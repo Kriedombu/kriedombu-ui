@@ -107,3 +107,4 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 /* 13A 다크 채움 단추는 짙은 칸 — 어드민 다크도(값은 웹 다크, 팔레트 판정에서 다시) */
 [data-tm=admin-dark]{--action:#3b4d23;--action-foreground:#d9e7cb;--action-hover:#47582e}
 .sin-sel{width:auto!important;min-width:88px}.sin-sel .select__trigger{padding-inline:var(--i-px);justify-content:space-between}.sin-sel .select__value{overflow:visible}.sin-sel .select__indicator{position:static;flex:none}
+.radio__control,.radio__control::before,.radio__control::after,.radio__indicator,.radio__indicator::before{border-radius:50%!important}
