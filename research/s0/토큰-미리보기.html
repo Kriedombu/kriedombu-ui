@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>S0 미리보기 — Radix와 SEED</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/20px Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#1a1f1e;background:#e9ebea}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #dcdcdc;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;z-index:1}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:4px;align-items:center}legend{float:left;margin-right:4px;color:#5b6461}header button{height:32px;padding:0 12px;border:1px solid #949493;background:#fff;border-radius:6px;font:inherit;cursor:pointer}header button[aria-pressed=true]{background:#1a1f1e;color:#fff;border-color:#1a1f1e}
+main{display:flex;gap:24px;justify-content:center;padding:16px;overflow:auto}.p{flex:none}.p h2{font-size:14px;margin:0 0 8px}iframe{border:1px solid #bfc3c1;background:#fff;height:calc(100vh - 130px);display:block}
+table{border-collapse:collapse}td,th{border-bottom:1px solid #dcdcdc;padding:4px 12px 4px 0;text-align:left}details{background:#fff;padding:12px 16px;margin:0 16px 24px}summary{cursor:pointer;font-weight:600}</style>
+<header><fieldset><legend>화면</legend><span id="v"></span></fieldset><fieldset><legend>밀도</legend><span id="d"></span></fieldset><fieldset><legend>보기</legend><span id="m"></span></fieldset></header><main id="main"></main>
+<details><summary>값 표와 추정한 곳</summary><div id="tbl"></div>
+<p>두 쪽 모두 HeroUI 3.2.6 스타일에 크기 값만 얹었고 색은 같습니다(대런 웹 라이트). 부품의 높이 · 글자 · 여백 · 모서리는 패키지 값입니다. 아래는 <b>추정</b>입니다.</p>
+<ul><li>밀도 셋에 부품 크기를 짝지은 것: Radix 크기 2 · 3 · 4, SEED small · medium · large</li><li>쪽 제목 · 묶음 제목 · 본문 · 보조 글에 어느 글자 단계를 쓸지, 묶음 사이(24 · 32 · 40)와 부품 사이</li><li>Radix 넉넉의 입력 칸 높이 48(Radix 입력 칸은 24 · 32 · 40까지만 있음)</li><li>SEED 표 줄: SEED에 표가 없어 목록 줄(위아래 12 · 좌우 16)을 씀. SEED 촘촘의 입력 칸은 40이 가장 작음</li><li>SEED 카드 모서리 16: 첫 사이클의 당근 웹 실측. 넉넉의 카드 안 여백 20</li><li>칩은 두 시스템의 배지 값. 좌우 화면 여백은 양쪽 16</li></ul></details>
+<script>
+const V=[["list","상품 목록"],["form","주문서"],["table","어드민 표"],["dialog","확인 창 · 부품"]],D=[["1","촘촘"],["2","보통"],["3","넉넉"]],M=[["s","휴대폰 나란히"],["r","넓게 Radix"],["e","넓게 SEED"]]
+const st={v:"list",d:"2",m:"s"},N={radix:"Radix Themes",seed:"SEED"}
+const fr=(r,w)=>`<div class="p"><h2>${N[r]}</h2><iframe title="${N[r]}" style="width:${w}px" src="미리보기/견본.html?ref=${r}&d=${st.d}&v=${st.v}"></iframe></div>`
+function draw(){for(const[k,L]of[["v",V],["d",D],["m",M]]){const e=document.getElementById(k);e.innerHTML=L.map(([x,t])=>`<button aria-pressed="${st[k]===x}" data-k="${k}" data-x="${x}">${t}</button>`).join(" ")}
+document.getElementById("main").innerHTML=st.m==="s"?fr("radix",360)+fr("seed",360):fr(st.m==="r"?"radix":"seed",Math.min(1280,innerWidth-32))}
+document.querySelector("header").onclick=e=>{const b=e.target.closest("button");if(b){st[b.dataset.k]=b.dataset.x;draw()}};draw()
+document.getElementById("tbl").innerHTML=`<table><tr><th></th><th colspan="3">Radix 촘촘 · 보통 · 넉넉</th><th colspan="3">SEED 촘촘 · 보통 · 넉넉</th></tr>`+[["단추 높이","32","40","48","36","40","52"],["단추 글자","14/20","16/24","18/26","14/19","14/19","18/24"],["입력 칸 높이","32","40","48(추정)","40","40","52"],["입력 글자","14/20","16/24","16/24","14/19","14/19","16/22"],["본문","14/20","16/24","16/24","14/19","16/22","16/22"],["보조 글","12/16","14/20","14/20","13/18","13/18","14/19"],["카드 안 여백","12","16","24","16","16","20(추정)"],["카드 모서리","8","8","12","16","16","16"],["표 줄 높이","36","44","48","위아래 12","위아래 12","위아래 12"],["확인 창 여백","16","24","32","20","24","24"]].map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th>${x}</th>`).join("")}</tr>`).join("")+`</table>`
+</script></html>
