@@ -83,3 +83,14 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 .tool{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto auto}@container w (max-width:480px){.tool{grid-template-columns:1fr 1fr}.tool>:first-child{grid-column:1/-1}}
 .choice .dot{margin-inline-start:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--field-border);display:grid;place-items:center}.choice[data-selected=true] .dot{background:var(--action);border-color:var(--action);color:var(--action-foreground)}
 .sbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* 사용자 2026-11-25: 입력 칸 좌우 여백이 두 겹 — 바깥 칸만 여백을 갖는다 */
+.date-input-group__input,.search-field__input{padding-inline:0!important}.search-field__search-icon{margin:0!important}.date-input-group__segment{padding-inline:0}.search-field__group>button{margin-inline:0}
+/* 사용자: 37 · 38 · 70 · 77 너무 둥글다 — 단추 모서리와 같은 단계로. 뜨는 판도 카드 모서리로 */
+.fchip{border-radius:var(--c-r)}.cnt{border-radius:var(--ch-r)}.tabs__list-container{border-radius:var(--c-r)}.tabs__list{border-radius:var(--c-r)}.tabs__tab{border-radius:calc(var(--c-r) - 2px)}.tabs__indicator{border-radius:calc(var(--c-r) - 2px)}.tabs__list-container,.tabs__list{padding:2px}
+.select__popover,.dropdown__popover,.combo-box__popover,.popover__content,.popover__dialog,.tooltip__content,.tooltip,.toast{border-radius:var(--card-r)}.close-button{border-radius:var(--c-r)}
+/* 사용자: 누를 때 크기가 변하지 않게 — 나올 수 있는 글 가운데 가장 긴 것의 폭 */
+.keep{display:inline-grid;justify-items:center}.keep>*{grid-area:1/1;display:inline-flex;gap:var(--c-g);align-items:center;white-space:nowrap}.keep>[data-off]{visibility:hidden}
+.toggle-button,.number-field__group button,.close-button{transform:none!important;scale:1!important}.seg button,.seg button[aria-pressed=true]{font-weight:var(--fw-m)}
+.date-input-group [role=spinbutton]{text-align:end}.select__value,.select__trigger{font-size:var(--i-fs);line-height:var(--i-lh)}
+.table__cell .checkbox,.table__column .checkbox{display:flex;align-items:center;min-height:0;margin:0}.table__cell .checkbox__content,.table__column .checkbox__content{display:flex;align-items:center}.table__cell,.table__column{vertical-align:middle}.table__column::after{display:none!important}.table__column.num{text-align:end}.table__column.num .table__sortable-column-header{justify-content:flex-end;gap:4px}.table__sortable-column-header{justify-content:flex-start;gap:4px}
+.tabs__panel{padding-inline:0}.fchip.clear{border-color:transparent;background:none;color:var(--muted)}
