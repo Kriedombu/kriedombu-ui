@@ -67,3 +67,19 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 .input-group__prefix,.input-group__suffix{white-space:nowrap;flex:none}.input-group__input{min-width:0;flex:1}.number-field__group button{height:100%;min-height:0;border-radius:0}.select__value{min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fchip[aria-current=page]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-soft-foreground)}
 .date-input-group [role=spinbutton]{min-width:24px;text-align:center}
+/* 초점 — Radix: 칸은 outline 2 · 띄움 -1, 단추 2, 탭 · 판 -2 */
+.input:focus,.textarea:focus,.select__trigger:focus,.select__trigger[data-focus-visible=true],.input-otp__input:focus{outline:2px solid var(--focus);outline-offset:-1px}
+.input-group:focus-within,.number-field__group:focus-within,.search-field__group:focus-within,.date-input-group:focus-within,.combo-box__input-group:focus-within,.input-otp:focus-within .input-otp__slot[data-active=true]{outline:2px solid var(--focus);outline-offset:-1px}
+.input-group .input:focus,.combo-box__input-group input:focus,.combo-box__input-group .input:focus{outline:0}
+.toggle-button[data-focus-visible=true],.tabs__panel[data-focus-visible=true],.tabs__tab[data-focus-visible=true]{outline:2px solid var(--focus);outline-offset:2px}.tabs__panel[data-focus-visible=true],.tabs__tab[data-focus-visible=true]{outline-offset:-2px}
+.input-otp:focus-within{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--i-r)}
+.input:hover:not(:focus),.textarea:hover:not(:focus),.select__trigger:hover,.search-field__group:hover,.input-group:hover{border-color:var(--muted)}
+/* 오류는 색 + 아이콘 + 글 */
+.field-error{display:flex;gap:4px;align-items:flex-start}.field-error svg{flex:none;margin-top:2px}
+/* 아래 시트 · 창 높이 상한과 안쪽 스크롤 */
+.drawer__dialog,.modal__dialog,.alert-dialog__dialog{max-height:90dvh}.drawer__body,.modal__body{overflow:auto}
+/* 판 표현 셋 — 사람이 고를 것 */
+[data-pn=fill] .panel{border-color:transparent;background:var(--surface-secondary)}[data-tm^=admin][data-pn=fill] .panel{background:var(--surface)}[data-pn=shadow] .panel{border-color:transparent;box-shadow:0 1px 2px rgb(0 0 0/.08),0 4px 12px rgb(0 0 0/.08)}
+.tool{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto auto}@container w (max-width:480px){.tool{grid-template-columns:1fr 1fr}.tool>:first-child{grid-column:1/-1}}
+.choice .dot{margin-inline-start:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--field-border);display:grid;place-items:center}.choice[data-selected=true] .dot{background:var(--action);border-color:var(--action);color:var(--action-foreground)}
+.sbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
