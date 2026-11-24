@@ -1,0 +1,7959 @@
+[
+ {
+  "name": "LinkButton",
+  "ko": "링크 단추",
+  "group": "단추",
+  "files": [
+   "components/shop/link-button.tsx:7"
+  ],
+  "uses": 14,
+  "use_files": 5,
+  "screens": [
+   "/recommend",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]",
+   "404(셸 밖)",
+   "404(셸 안)"
+  ],
+  "heroui": "buttonVariants(Button 모양만)",
+  "sizes": "HeroUI lg: 높이 44(h-11) · md부터 40 · 글 16(text-base) · 좌우 16(px-4) · 굵기 500 · 모서리 6(shop.css 덮음)",
+  "variants": "primary · outline / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 단추와 칸 모서리: 조금 둥글게 6 · 알약 · 각지게",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크(Enter) · 초점은 HeroUI button :focus-visible · prefetch 기본",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7",
+   "문제 8",
+   "문제 12"
+  ],
+  "rulings": [
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 5 조금 둥글게 6 (docs/decisions.md:131)",
+   "「사용자 판정 2026-10-20 · 단추 시안 3」 — 다크 채움 단추는 짙은 칸 + 밝은 글자(기록 · 원문 아님 · app/globals.css:179)"
+  ],
+  "zero_use": false,
+  "notes": "48에서 lg 원본 크기로 되돌림(decisions.md:143). 원본 대런패키징 kit/button-link.tsx. 꺼짐 · 처리 중 상태 없음 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 8",
+  "area": "화면"
+ },
+ {
+  "name": "Button(HeroUI 직접)",
+  "ko": "단추",
+  "group": "단추",
+  "files": [
+   "components/shop/price-mode-panel.tsx:99",
+   "components/shop/price-mode-panel.tsx:148",
+   "components/shop/price-mode-panel.tsx:151",
+   "components/shop/price-mode-panel.tsx:163",
+   "components/shop/retry-button.tsx:12",
+   "components/shop/staff-login.tsx:106",
+   "components/shop/staff-login.tsx:110",
+   "components/shop/idle-home.tsx:63",
+   "components/shop/idle-home.tsx:70"
+  ],
+  "uses": 9,
+  "use_files": 4,
+  "screens": [
+   "/staff",
+   "손님 화면 모두"
+  ],
+  "heroui": "Button",
+  "sizes": "size lg: 44/40 · 글 16 · 좌우 16(모두 lg)",
+  "variants": "primary · outline · fullWidth / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 단추와 칸 모서리: 조금 둥글게 6 · 알약 · 각지게",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "isPending(로딩) · isDisabled · 초점 HeroUI · autoFocus 1곳(idle-home:70)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7",
+   "문제 8",
+   "문제 12"
+  ],
+  "rulings": [
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 5 조금 둥글게 6 (docs/decisions.md:131)",
+   "「사용자 판정 2026-10-20 · 단추 시안 3」 — 다크 채움 단추는 짙은 칸 + 밝은 글자(기록 · 원문 아님 · app/globals.css:179)"
+  ],
+  "zero_use": false,
+  "notes": "감싸지 않고 바로 씀. components/ 전체로는 Button JSX 28곳 15파일(kit · site · command 안 19곳 포함) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 8",
+  "area": "화면"
+ },
+ {
+  "name": "RetryButton",
+  "ko": "다시 시도 단추",
+  "group": "단추",
+  "files": [
+   "components/shop/retry-button.tsx:8"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/",
+   "/recommend",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]",
+   "/staff"
+  ],
+  "heroui": "Button",
+  "sizes": "lg 44/40",
+  "variants": "라벨만",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "router.refresh · isPending",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7",
+   "문제 12"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "Notice 안에서만 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 12",
+  "area": "화면"
+ },
+ {
+  "name": "ShareButton",
+  "ko": "주소 복사 공유 단추",
+  "group": "단추",
+  "files": [
+   "components/kit/save-share.tsx:136"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Button · toast",
+  "sizes": "size prop(기본 md 40/36)",
+  "variants": "size 3 · itemLabel",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "있음",
+   "거절": "해당 없음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "클립보드 복사 → 토스트. 막히면 닫을 때까지 남는 알림",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "SaveToggle",
+  "ko": "저장 토글",
+  "group": "단추",
+  "files": [
+   "components/kit/save-share.tsx:71"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "ToggleButton",
+  "sizes": "size prop(기본 md 40/36)",
+  "variants": "size 3 · 손님이면 안내 · defaultSelected",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "있음",
+   "거절": "없음",
+   "오류": "없음",
+   "권한 없음": "있음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-pressed · 손님이면 바꾸지 않고 role=status 안내",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "권한 없음 = 손님 로그인 안내(GuestNotice). 서버 저장 실패 상태 없음(onChange만)",
+  "area": "화면"
+ },
+ {
+  "name": "ThemeToggle",
+  "ko": "모드 전환 아이콘 단추",
+  "group": "단추",
+  "files": [
+   "components/site/theme-toggle.tsx:50"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "Button(ghost · isIconOnly)",
+  "sizes": "잎이 size-10(40) · 아이콘 20",
+  "variants": "아이콘 해 · 달(CSS로 하나만)",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "localStorage · 다른 탭 · 기기 설정과 함께. 접근 이름이 모드 따라 바뀜",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7"
+  ],
+  "rulings": [
+   "라이트 · 다크 두 모드(사용자 결정 D55 · CLAUDE.md:39)"
+  ],
+  "zero_use": false,
+  "notes": "문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7",
+  "area": "화면"
+ },
+ {
+  "name": "ThemeMenuRow",
+  "ko": "모드 전환 줄(서랍용)",
+  "group": "단추",
+  "files": [
+   "components/site/theme-toggle.tsx:66"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [],
+  "heroui": "Button(ghost · fullWidth)",
+  "sizes": "min-h-12(48) · 글 16 · 좌우 0",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "누르면 서랍은 열린 채 모드만",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "라이트 · 다크 두 모드(사용자 결정 D55 · CLAUDE.md:39)"
+  ],
+  "zero_use": true,
+  "notes": "MobileNav 안에서만 — MobileNav가 쓰는 곳 0이라 화면에 닿지 않음",
+  "area": "화면"
+ },
+ {
+  "name": "BackToTop",
+  "ko": "맨 위로 떠 있는 단추",
+  "group": "단추",
+  "files": [
+   "components/site/back-to-top.tsx:18"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "Button(outline · isIconOnly · lg)",
+  "sizes": "size-11(44, 폭 무관) · 원 · 아이콘 20 · 오른쪽 16 · 아래 16에서 비켜 올라감",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "한 화면 넘게 내렸을 때만 그림 · 누르면 초점을 main으로 · 움직임 줄이기 · 토스트와 [data-float-avoid]를 비킴 · 창이 열리면 감춤(globals.css:214)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 10"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "주석은 「md 이상 40」이나 코드는 모든 폭 44(size-11). MutationObserver로 문서 전체를 봄 · 시안(/design)에서 2곳 2파일(수에 넣지 않음) / 문제 근거 — 코드에서 확인해 이음: 10",
+  "area": "화면"
+ },
+ {
+  "name": "TextLink",
+  "ko": "글 링크",
+  "group": "단추",
+  "files": [
+   "components/shop/ui.tsx:24"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11(44) · 글 16 · 굵기 600 · 밑줄 offset 4 · 아이콘 사이 4",
+  "variants": "없음(className)",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 · 초점은 전역 기본(따로 없음)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "원본 대런패키징 kit/text-link.tsx / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 11; 코드에서 확인해 이음: 1, 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "SearchForm",
+  "ko": "검색 폼",
+  "group": "입력",
+  "files": [
+   "components/kit/search-form.tsx:11"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "SearchField · Button",
+  "sizes": "검색칸 36(h-9) · 글 16/14(sm) · 단추 md 40/36 · 사이 8",
+  "variants": "단추 감춤 · keep(숨은 조건) · autoFocus",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "GET 폼(next/form · JS 없이도) · Esc로 비움 · 지우기 단추 · 검색어 바뀌면 key로 다시 그림",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 7",
+   "문제 8",
+   "문제 12",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 5 조금 둥글게 6 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "화면에서는 ShopSearch를 거쳐 hideSubmit으로만 · 시안(/design)에서 4곳 4파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 3, 8; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ShopSearch",
+  "ko": "머리글 검색",
+  "group": "입력",
+  "files": [
+   "components/shop/search.tsx:37"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "SearchField(SearchForm)",
+  "sizes": "md부터 폭 240(w-60) · 높이 36 · 좁은 폭은 머리글 아래 전체 폭",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "목록에서는 지금 조건을 지키고, 다른 화면에서는 목록으로(useSearchParams + Suspense)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "조건을 지키는 검색칸(SearchForm + keepFor)",
+  "problems": [
+   "문제 7",
+   "문제 8",
+   "문제 12"
+  ],
+  "rulings": [
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)"
+  ],
+  "zero_use": false,
+  "notes": "검색 단추를 빼고 HeroUI 기본 36으로 바꿈(decisions.md:143). 업종어는 없고 /sake 경로만 lib/site.ts 값 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 8",
+  "area": "화면"
+ },
+ {
+  "name": "TextField + Input + Label(HeroUI 직접)",
+  "ko": "글 입력 칸",
+  "group": "입력",
+  "files": [
+   "components/shop/staff-login.tsx:84-94",
+   "components/shop/staff-login.tsx:95-105"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "TextField · Input · Label",
+  "sizes": "HeroUI 기본: 좌우 12 · 위아래 8 · 글 16/14(sm) · 높이 값은 확인 못 함(브라우저로 재지 않음)",
+  "variants": "email · password · fullWidth",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-required · isDisabled(보내는 동안) · 실패 뒤 초점을 칸으로",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 12"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "칸별 오류(FieldError)를 쓰지 않고 폼 위 FormAlert로만. 칸 모서리는 --field-radius 6 / 문제 근거 — 코드에서 확인해 이음: 12",
+  "area": "화면"
+ },
+ {
+  "name": "FileField",
+  "ko": "파일 고르기 칸",
+  "group": "입력",
+  "files": [
+   "components/kit/file-field.tsx:53"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Button · buttonVariants(진짜 input type=file)",
+  "sizes": "점선 칸 안쪽 16(p-4) · 글 14 · 아이콘 20 · 이름표 14/500 · 단추 sm 36/32",
+  "variants": "multiple · 필수 · 이미 올린 파일 · 도움말",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": ":has(input:focus-visible) 고리 · 형식과 크기 즉시 검사(setCustomValidity) · aria-live 오류",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "문구가 해요체(「파일만 업로드할 수 있어요」). 업로드 진행 표시 없음 · 끌어다 놓기 없음",
+  "area": "화면"
+ },
+ {
+  "name": "FilterSelect",
+  "ko": "필터 선택 상자",
+  "group": "고르기",
+  "files": [
+   "components/kit/list-filters.tsx:91"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "Select · ListBox · Label",
+  "sizes": "min-h-9 + 위아래 8 · 잰 값 38/42(문제 7) · 글 14 · 이름표 14/600(잎 classNames) · 보기 줄 40(shop.css:55)",
+  "variants": "전체 있음/없음 · 이름표 감춤 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 필터와 정렬: 테두리 상자 · 옅은 칸 · 밑줄",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "바꾸면 바로 주소(router.replace · scroll false) · 키보드는 HeroUI Select",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7",
+   "문제 8",
+   "문제 12"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 6 테두리 상자 (docs/decisions.md:131)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 가로·데스크톱 필터는 위 한 줄 (docs/decisions.md:72)"
+  ],
+  "zero_use": false,
+  "notes": "JSX 1곳이 FILTERS 다섯을 그리고, 같은 묶음을 필터 줄과 서랍에 두 번 놓는다. 목록은 조건 칸(FILTERS 5) · 시안(/design)에서 4곳 4파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 8",
+  "area": "화면"
+ },
+ {
+  "name": "SortSelect",
+  "ko": "정렬 선택 상자",
+  "group": "고르기",
+  "files": [
+   "components/kit/list-filters.tsx:144"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "Select · ListBox · Label",
+  "sizes": "폭 160 · md 192(잎) · 높이 38/42(문제 7) · 글 14",
+  "variants": "기본값 · 이름표 감춤(기본) / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 필터와 정렬: 테두리 상자 · 옅은 칸 · 밑줄",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "기본값이면 주소에서 지움",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 7",
+   "문제 8",
+   "문제 12"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 6 테두리 상자 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "FilterSelect와 JSX가 거의 같음(두 벌) · 시안(/design)에서 5곳 4파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7, 12; 코드에서 확인해 이음: 8",
+  "area": "화면"
+ },
+ {
+  "name": "FilterRadio",
+  "ko": "필터 라디오",
+  "group": "고르기",
+  "files": [
+   "components/kit/list-filters.tsx:194"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "RadioGroup · Radio · Label",
+  "sizes": "HeroUI 기본(동그라미 16 · 글 14)",
+  "variants": "전체 있음/없음",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "화살표 키(react-aria) · 주소 바로 반영",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "FilterCheck",
+  "ko": "필터 체크",
+  "group": "고르기",
+  "files": [
+   "components/kit/list-filters.tsx:236"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Checkbox",
+  "sizes": "HeroUI 기본",
+  "variants": "value",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "켜면 param=value, 끄면 지움",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "QueryChips",
+  "ko": "칩 줄(하나만 고르는 거르기 · 탭)",
+  "group": "고르기",
+  "files": [
+   "components/kit/query-chips.tsx:11"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "min-h-10(40) · 좌우 16 · 글 14/500 · 알약 · 사이 8",
+  "variants": "전체 있음/없음",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 · aria-current · JS 없이도",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "시안(/design)에서 1곳 1파일(수에 넣지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ActiveFilters",
+  "ko": "걸린 조건 칩",
+  "group": "고르기",
+  "files": [
+   "components/kit/active-filters.tsx:18"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "칩 min-h-9(36 · 부품 기본 min-h-8 32를 잎이 키움) · 좌우 14(기본 12) · 글 14 · 아이콘 14 · 사이 8 · 모두 풀기 36",
+  "variants": "칩 1개면 모두 풀기 없음",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "칩마다 조건만 뺀 링크 · 긴 이름 truncate · sr-only 「필터 해제」",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 3",
+   "문제 7",
+   "문제 8",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "사용자 평가 뒤 44에서 36으로(원본 32 · decisions.md:143) · 비면 그리지 않음. 많아지면 줄바꿈(flex-wrap) · 시안(/design)에서 3곳 3파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 1, 3, 8; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "질문 보기(이름 없음)",
+  "ko": "고르는 카드(한 번 누르면 다음)",
+  "group": "고르기",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:157-190",
+   "app/shop.css:76-84"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "높이 min 80, md부터 화면 높이 식 96-176(clamp(6rem, (100svh-29rem)/rows, 11rem)) · 안쪽 20/16 · md 24/16 · 동그라미 28 · 이름 18 → md 20/600 · 설명 16 · 격자 사이 12/16",
+  "variants": "고른 것 · 올림 · 설명 있음/없음 · 홀수면 마지막이 두 칸 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 질문 보기: 테두리 카드와 동그라미 · 옅은 칸과 동그라미 · 동그라미 없이 채움",
+  "states": {
+   "빈": "없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크(prefetch 끔) · aria-current · focus-visible 외곽선",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "고르는 칸(동그라미 + 이름 + 설명 · 링크형)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 6",
+   "문제 9",
+   "문제 10",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 9 테두리 카드와 동그라미(원본에 없어 새로 만든 것) (docs/decisions.md:131)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 추천 질문은 한 번에 하나 (docs/decisions.md:72)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "시안 안: 테두리 카드와 동그라미 · 옅은 칸과 동그라미 · 동그라미 없이 채움(lib/design/s5/ma.ts:95). 보기 수는 데이터 따라(많음 상태 따로 없음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 3, 4, 6, 11; 코드에서 확인해 이음: 1, 2, 9, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "모드 고르기 칸(이름 없음)",
+  "ko": "고르는 칸(누르면 바로 바뀜)",
+  "group": "고르기",
+  "files": [
+   "components/shop/price-mode-panel.tsx:110-145"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-20(80) · 안쪽 20/12 · 이름 18/600 · 설명 14 · 체크 표시 14/600 + 아이콘 16 · 사이 12",
+  "variants": "고름 · 안 고름 · 꺼짐",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "button aria-pressed · 처리 중 disabled(흐림 모양 없음)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "고르는 칸(단추형 · 이름 + 설명 + 고른 표시)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "문서 11의 「고르는 칸」에 걸림(추천 질문 보기와 따로 적힘). 문서 4의 여덟 자리에는 없지만 같은 틀을 손으로 다시 적음 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 4, 10, 11; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Facts",
+  "ko": "정보 표(이름 칸 + 값 칸)",
+  "group": "표와 목록",
+  "files": [
+   "components/shop/ui.tsx:102"
+  ],
+  "uses": 3,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "좌우 16 · 위아래 12 · 글 16(상속) · 주 14 · 테두리 1 · 모서리 8",
+  "variants": "note(값 아래 풀이) · value 노드 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 정보 표: 회색 이름 칸 · 선만 · 줄마다 옅은 칸",
+  "states": {
+   "빈": "없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "dl/dt/dd · 초점 없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 3",
+   "문제 10",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 8 회색 이름 칸 (docs/decisions.md:131)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 용어 풀이는 값 아래 한 줄 (docs/decisions.md:72)"
+  ],
+  "zero_use": false,
+  "notes": "원본 대런패키징 products/[id] 「상품 정보」. 줄이 0이면 쓰는 쪽이 그리지 않음. 긴 값은 minmax(0,1fr)로 줄바꿈(잘림 처리 없음). 시안 안: 회색 이름 칸 · 선만 · 줄마다 옅은 칸 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 11; 코드에서 확인해 이음: 1, 3, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ResponsiveTable",
+  "ko": "표 → 좁으면 줄 목록",
+  "group": "표와 목록",
+  "files": [
+   "components/kit/responsive-table.tsx:25"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Table",
+  "sizes": "줄 목록 위아래 16 · 글 14 · 표는 HeroUI(칸 16/12 · 14)",
+  "variants": "breakpoint md/lg · variant 2 · 머리 열 · 끝 정렬",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "없음",
+   "거절": "없음",
+   "오류": "없음",
+   "권한 없음": "없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "두 벌 그리고 폭으로 하나만 · 가로 스크롤",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "UndoList",
+  "ko": "지우기 + 되돌리기 목록",
+  "group": "표와 목록",
+  "files": [
+   "components/kit/undo-list.tsx:26"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Button(sm)",
+  "sizes": "알림 줄 16/12 · 글 14 · 줄 위아래 12 · 단추 sm 36/32",
+  "variants": "list · grid",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "있음",
+   "거절": "없음",
+   "오류": "없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "지운 뒤 다음 단추로 초점 · role=status · 되돌리면 원래 자리",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "문구 해요체",
+  "area": "화면"
+ },
+ {
+  "name": "PageLinks",
+  "ko": "쪽 번호",
+  "group": "표와 목록",
+  "files": [
+   "components/kit/page-links.tsx:31"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "Pagination · paginationVariants(lg)",
+  "sizes": "size lg — 잰 값 36(문제 7) · 글 14 · 요약 14 muted · 좁은 폭 「이전 · n/m페이지 · 다음」 한 줄",
+  "variants": "siblings · summary",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크(?page=) · aria-current · 첫/끝은 invisible 자리 유지",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 8",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "사용자 평가 뒤 44에서 대런패키징 크기로(decisions.md:143) · 1쪽이면 그리지 않음 · 많으면 줄임표 · 시안(/design)에서 1곳 1파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 1, 2, 3, 8; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "상품 격자(이름 없음)",
+  "ko": "카드 격자",
+  "group": "표와 목록",
+  "files": [
+   "app/(site)/sake/page.tsx:251",
+   "app/(site)/sake/page.tsx:262",
+   "app/(site)/page.tsx:151",
+   "app/(site)/sake/[slug]/page.tsx:232",
+   "app/(site)/recommend/[menu]/page.tsx:325"
+  ],
+  "uses": 5,
+  "use_files": 4,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "사이 12(gap-3) · 목록 2/3/4열 · 첫 화면 2/4열 · 비슷한 · 다른 사케 1/2/3열 · 추천 나머지 1/2열 · 카드 폭 1280 285, 1180 270, 820 244, 360 158(문제 5)",
+  "variants": "열 수 세 벌",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "ul/ol",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 5",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-24) 격자 4 · 3 · 2열(docs/decisions.md:11 · 17) — 단계를 건너뛴 것을 알리지 않고 받은 답이라 게이트에 옮기지 않음(docs/디자인-게이트.md:15)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "열 수를 화면마다 손으로 적음. 많음은 페이지 24개로 나눔 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 5; 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "진행 표시(이름 없음)",
+  "ko": "단계 막대",
+  "group": "표와 목록",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:92-143"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "막대 8 · 사이 8 · 이름 16 · min-h-8(32) · 누르는 칸 min-h-11(44) · 체크 16",
+  "variants": "지금 · 답함(링크) · 아직",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-current=step · 답한 단계만 링크 · 초점 외곽선",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "단계 막대(이름 + 되돌아가는 링크)",
+  "problems": [
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "단계가 많아질 때 처리 없음(auto-cols-fr · 이름 truncate) / 문제 근거 — 코드에서 확인해 이음: 2, 3, 7; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "고른 답 칸(이름 없음)",
+  "ko": "고른 답 요약 + 바꾸기",
+  "group": "표와 목록",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:252-276"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-16(64) · 안쪽 16/8 · 이름 14 muted · 답 16/600 · 사이 8 · 최소 폭 13rem",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "TextLink 변경",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "고른 값 요약 줄(이름 · 값 · 바꾸기)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "같은 카드 틀(CARD) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 3, 4; 코드에서 확인해 이음: 1, 2, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ProductCard",
+  "ko": "상품 카드",
+  "group": "카드와 판",
+  "files": [
+   "components/shop/product.tsx:53"
+  ],
+  "uses": 5,
+  "use_files": 4,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 12(p-3) · 사이 12(가로형 16) · 테두리 1 · 모서리 8 · 이름 16/600 두 줄까지 · 정보 14 · 가격 18/700 · 잰 크기 1280 285×482, 1180 270×463, 820 244×431, 360 158×309 · 가로형 사진 112 → sm 144",
+  "variants": "세로 · 가로(row) · as h2/h3 · 이유 칸(children) / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 상품 카드: 테두리 · 옅은 칸 · 틀 없이 둥근 사진 · 그림자",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "카드 전체가 이름 링크(after:inset-0) · 초점 카드 전체(CARD_FOCUS) · 올리면 밑줄",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "누르는 상품형 카드(사진 · 이름 · 보조 줄 · 배지 · 값 · 덧붙임 칸)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 5",
+   "문제 8",
+   "문제 9",
+   "문제 10",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 2 테두리 카드 (docs/decisions.md:131)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 카드는 이름·가격·종류·지역 (docs/decisions.md:72)",
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "원본 대런패키징 product-card. 누르는 요소는 children에 넣지 않는다. 품절 등은 배지로(성공/거절 = 판매 상태 배지). 시안 안: 테두리 카드 · 옅은 칸 · 틀 없이 둥근 사진 · 그림자 카드(lib/design/s5/ma.ts:23) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 3, 4, 5, 9, 11; 코드에서 확인해 이음: 2, 8, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Featured",
+  "ko": "대표 상품(첫 화면)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/page.tsx:170"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 12 · 사이 16 · 사진 md 최소 320(min-h-20rem), 잰 값 321×450 · 이름 20/700 · 정보 16 · 가격 20 · 가격 기준 14",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "카드 전체 링크 · CARD_FOCUS",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "큰 상품 카드(가로 나눔)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 5",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 첫 화면은 계절 사케와 추천 셋 나란히 (docs/decisions.md:72)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "계절 사케 0종이면 자리째 빠짐(쓰는 쪽). 비율이 폭마다 다름(2/3 · 세로 · 7/4) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 4, 5; 코드에서 확인해 이음: 1, 2, 3, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "추천 셋 타일(이름 없음)",
+  "ko": "추천 메뉴 타일(첫 화면)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/page.tsx:92-117"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-28(112) · 안쪽 20/16 · md 24 · 제목 18 → md 20/700 · 설명 16 · 시작 줄 14/600 · 화살표 원 44 · 모서리 8",
+  "variants": "첫째만 채움(data-first) · 나머지 옅은 칸 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 추천 셋: 하나 채움 둘 옅은 칸 · 셋 다 테두리 · 셋 다 채움",
+  "states": {
+   "빈": "없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 전체 · focus-visible",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "채움/옅은 칸 안내 타일(제목 · 설명 · 화살표)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 9",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 3 하나 채움, 둘 옅은 칸 (docs/decisions.md:131)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 첫 화면은 계절 사케와 추천 셋 나란히 (docs/decisions.md:72)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "문서 4의 여덟 자리에는 없음(테두리 없는 칸). 시안 안: 하나 채움 둘 옅은 칸 · 셋 다 테두리 · 셋 다 채움 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 4, 9, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "추천 메뉴 카드(이름 없음)",
+  "ko": "추천 메뉴 카드(추천 화면)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/recommend/page.tsx:35-61"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 24 · md 최소 높이 256(min-h-64) · 제목 20 → md 24/700 · 설명 16 · 시작 줄 14/600 · 화살표 원 44 · 사이 12/16",
+  "variants": "첫째만 채움",
+  "states": {
+   "빈": "없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 전체",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "채움/옅은 칸 안내 타일",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 3 하나 채움, 둘 옅은 칸 (docs/decisions.md:131)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "첫 화면 타일과 같은 모양을 따로 다시 적음(높이 · 글 크기만 다름). 시안에 없던 화면(decisions.md:140) / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 9, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "맛 스타일 타일(이름 없음)",
+  "ko": "아이콘 타일",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/page.tsx:124-142"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-24(96) · 안쪽 8/12 · 아이콘 24 · 글 16 · 격자 3 → md 6열 · 사이 8/12",
+  "variants": "시안 마에서 바꿔 본 안(첫째가 고른 것) — 맛 스타일: 아이콘 타일 · 알약 · 옅은 색 타일",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 · 올리면 테두리 강조 · focus-visible",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "아이콘 + 이름 타일",
+  "problems": [
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 4 아이콘 타일 (docs/decisions.md:131)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "시안 안: 아이콘 타일 · 알약 · 옅은 색 타일(lib/design/s5/ma.ts:45) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 4; 코드에서 확인해 이음: 3, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "첫 추천 카드(이름 없음)",
+  "ko": "첫 추천(크게)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:291-319"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 12 · 사이 20 → md 32 · 사진 320×400 · 카드 1116×426(1180) · 글 칸 md 16/24",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "카드 전체 링크 아님 — 안의 LinkButton",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "사진 + 글 큰 카드",
+  "problems": [
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 5",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 추천 결과는 첫 병 크게 (docs/decisions.md:72)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "누를 수 없는 카드가 누르는 카드(ProductCard)와 같은 틀. data-slot=product-card도 같음 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 4, 5; 코드에서 확인해 이음: 2, 3, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "맛 그래프 판(이름 없음)",
+  "ko": "읽는 판(제목 + 그림)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:156-170"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 20(p-5) · 제목 18/700 · 그림 최대 폭 320(안내 있으면 256) · 모서리 8",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "읽는 판(제목 + 보조 글 + 내용)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "맛이 없으면 자리째 정보 표로 바뀜 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 3, 4; 코드에서 확인해 이음: 2, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "직원 안내 판(이름 없음)",
+  "ko": "안내 판(글 + 단추 줄)",
+  "group": "카드와 판",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:241-262",
+   "app/(site)/recommend/[menu]/page.tsx:347-371"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/sake/[slug]",
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 20 → md 24 · 사이 16 · 제목 18/700 · 단추 사이 8",
+  "variants": "결과 화면 · 상세(설명 줄 있음)",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "마지막 안내 판(제목 + 설명 + 단추 줄)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "같은 마크업을 두 화면에 두 번 적음 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 3, 4; 코드에서 확인해 이음: 2, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "지금 모드 판(이름 없음)",
+  "ko": "지금 값 판",
+  "group": "카드와 판",
+  "files": [
+   "components/shop/price-mode-panel.tsx:86-92"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "없음",
+  "sizes": "안쪽 20/16 · 이름 14 · 값 20/600 · 보조 14",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "값 하나 판(이름 · 값 · 보조)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 4",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "CARD와 같은 값을 손으로 다시 적음 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 4, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "CARD · CARD_FOCUS",
+  "ko": "카드 틀 클래스",
+  "group": "카드와 판",
+  "files": [
+   "components/shop/ui.tsx:19",
+   "components/shop/ui.tsx:21"
+  ],
+  "uses": 9,
+  "use_files": 4,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "테두리 1(--border) · 모서리 8(--card-radius) · 바탕 bg-surface(라이트 = 화면 바탕)",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "CARD_FOCUS: 안 링크 focus-visible을 카드 외곽선으로",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 4",
+   "문제 10",
+   "문제 12"
+  ],
+  "rulings": [
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "CARD를 클래스로 쓴 곳 9(app/(site)/page.tsx, app/(site)/recommend/[menu]/page.tsx, app/(site)/sake/[slug]/page.tsx, components/shop/product.tsx) · CARD_FOCUS 2곳 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 4; 코드에서 확인해 이음: 10, 12",
+  "area": "화면"
+ },
+ {
+  "name": "ItemCard",
+  "ko": "카드(제목 링크 하나로 전체 · 행동 칸)",
+  "group": "카드와 판",
+  "files": [
+   "components/kit/item-card.tsx:15"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Card",
+  "sizes": "HeroUI Card 기본 + 이름 16/600 두 줄 · 보조 14 · 설명 14 두 줄 · 가로형 그림 80 → sm 112 · 글 사이 6",
+  "variants": "세로 · 가로 · Card variant 4 · 제목 수준 3 · 칸 8",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "제목 링크 after:inset-0 · 초점 카드 전체 · 행동 칸 z-10",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 11"
+  ],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "문제 11이 「이 잎에서 쓰는 곳 0」으로 지목 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 11",
+  "area": "화면"
+ },
+ {
+  "name": "FilterDrawer",
+  "ko": "필터 서랍",
+  "group": "창과 시트",
+  "files": [
+   "components/kit/filter-drawer.tsx:18"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "Drawer · Button",
+  "sizes": "열기 단추 md 40/36을 잎이 h-full(정렬 상자 38/42에 맞춤) · 글 14 · 수 배지 12/600 · 최소 폭 20 · 서랍 폭 최대 384(sm:w-96), 안쪽 24 · 결과 단추 lg min 44 · 닫기 44(shop.css:58) · 칸 사이 24",
+  "variants": "아래 · 오른쪽 · 수 배지 · defaultOpen",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "초점 가두기 · Esc · 바깥(HeroUI Drawer) · 열려도 결과 바로 반영 · 보이는 서랍만 defaultOpen",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 8",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-24) 세로와 휴대폰은 서랍(docs/decisions.md:11 · 18) — 게이트에 옮기지 않은 답(docs/디자인-게이트.md:15)"
+  ],
+  "zero_use": false,
+  "notes": "시안(/design)에서 4곳 4파일(수에 넣지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 1, 2, 3, 8; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "SearchDrawer",
+  "ko": "검색 서랍(위에서)",
+  "group": "창과 시트",
+  "files": [
+   "components/site/header-search.tsx:25"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [],
+  "heroui": "Drawer · Button",
+  "sizes": "열기 아이콘 단추 md 40/36 · 아이콘 20 · 서랍 HeroUI 기본",
+  "variants": "defaultOpen",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "보내면 닫힘 · autoFocus 검색칸",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "HeaderSearch 안에서만 — HeaderSearch가 쓰는 곳 0",
+  "area": "화면"
+ },
+ {
+  "name": "MobileNav",
+  "ko": "메뉴 서랍",
+  "group": "창과 시트",
+  "files": [
+   "components/site/site-nav.tsx:145"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Drawer · Button",
+  "sizes": "줄 min-h-12(48) · 글 16/500 · 아이콘 20",
+  "variants": "md/lg · 왼쪽/오른쪽 · 아래 칸",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "링크 누르거나 폼 보내면 닫힘 · aria-current",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "메뉴가 둘뿐이라 쓰지 않음(presets/sake/shell.tsx:2)",
+  "area": "화면"
+ },
+ {
+  "name": "IdleHome",
+  "ko": "한동안 안 누르면 처음으로(안내 창)",
+  "group": "창과 시트",
+  "files": [
+   "components/shop/idle-home.tsx:17"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "손님 화면 모두"
+  ],
+  "heroui": "AlertDialog · Button",
+  "sizes": "창 max-w-md 448 · 안쪽 24 · 단추 lg 44/40",
+  "variants": "idleMs",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "2분 무입력 → 20초 안내 → 첫 화면 다시 열기 · autoFocus 이어 보기 · aria-live off · Esc/바깥이면 이어 보기",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "공용 기기 자동 처음으로(무입력 감지 + 남은 시간 확인 창)",
+  "problems": [
+   "문제 12"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "전역 이벤트 다섯 · setInterval 1초 · 직원 화면과 첫 화면 맨 위 제외 · 시간 값은 가정(주석) / 문제 근거 — 코드에서 확인해 이음: 12",
+  "area": "화면"
+ },
+ {
+  "name": "IrreversibleCommand",
+  "ko": "되돌릴 수 없는 명령(단추 + 확인 창)",
+  "group": "창과 시트",
+  "files": [
+   "components/command/irreversible-command.tsx:42"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "AlertDialog · Button · Spinner",
+  "sizes": "단추 sm 36/32 · 창 Container sm(max-w-sm 384) · 안쪽 24 · 목록 14",
+  "variants": "variant 5 · size 3",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "처리 중 닫히지 않음 · Esc/바깥 · 같은 시도 같은 키 · 결과는 알림 자리로 초점",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "문구 해요체",
+  "area": "화면"
+ },
+ {
+  "name": "CommandPanel",
+  "ko": "명령 패널(고르기 → 옵션 → 확인 → 결과)",
+  "group": "창과 시트",
+  "files": [
+   "components/command/command-panel.tsx:134",
+   "components/command/command-panel.tsx:452"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "RadioGroup · ToggleButtonGroup · AlertDialog · Alert · Button · Spinner · Description",
+  "sizes": "칸 사이 20 · 제목 20/700 · 고르기 줄 12/10 · 테두리 · 모서리 lg · 보조 14 · 단추 lg 44/40",
+  "variants": "옵션 라디오/토글 · 칸 14개 classNames",
+  "states": {
+   "빈": "있음",
+   "로딩": "있음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "막힌 선택지에 이유 줄 · aria-live 결과 · 처리 중 닫히지 않음 · Idempotency-Key",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "안에 OutcomeAlert(성공 · 성공+경고 · 거절 · 오류+다시). 빈 = 모두 막힘 안내(notice). 문구 해요체",
+  "area": "화면"
+ },
+ {
+  "name": "FormAlert",
+  "ko": "폼 위 알림",
+  "group": "알림",
+  "files": [
+   "components/shop/alert.tsx:4"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "Alert",
+  "sizes": "HeroUI: 좌우 16 · 위아래 12 · 제목 14/500 · 설명 14 muted · 테두리 1 · 모서리 8(shop.css:51)",
+  "variants": "danger · success · warning",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "danger는 role=alert, 나머지 role=status",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 12"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "긴 문자열 처리 따로 없음(줄바꿈) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 12",
+  "area": "화면"
+ },
+ {
+  "name": "Alert(HeroUI 직접)",
+  "ko": "화면 안 안내",
+  "group": "알림",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:138-153",
+   "app/(site)/recommend/[menu]/page.tsx:279-284"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/sake/[slug]",
+   "/recommend/[menu]"
+  ],
+  "heroui": "Alert",
+  "sizes": "좌우 16 · 위아래 12 · 글 16(p 상속) · 첫 줄 600 · 글 링크 44(min-h-11)",
+  "variants": "warning · accent · 안쪽 링크",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "role 없음(서버에서 그림) · 안쪽 앵커 링크",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 2",
+   "문제 12",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "제목을 Alert.Title이 아닌 p로 적음 — FormAlert(Alert.Title 14)와 글 크기가 다름. 품절 · 예산 완화 · 정보 적음 안내 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 12; 코드에서 확인해 이음: 2; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Notice",
+  "ko": "화면 하나를 채우는 안내",
+  "group": "알림",
+  "files": [
+   "components/shop/notice.tsx:9"
+  ],
+  "uses": 6,
+  "use_files": 6,
+  "screens": [
+   "/",
+   "/recommend",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]",
+   "/staff"
+  ],
+  "heroui": "Alert",
+  "sizes": "폭 최대 640(40rem) · 위아래 48 → md 80 · 제목 20/700 · 글 16 · 단추 줄 위 20, 사이 8",
+  "variants": "retry(danger) · 아니면 warning · 단추 칸",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "없음",
+   "오류": "있음",
+   "권한 없음": "있음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "다시 시도는 router.refresh(isPending) · h1",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 12",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "로딩은 RetryButton의 isPending(다시 그리기) · 오류 = 백엔드 꺼짐, 권한 없음 = 비노출 상품 안내. messages 문구는 잎 값. 원본 대런패키징 screen/states.tsx ErrorBlock / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 12; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "CommandResultSlot",
+  "ko": "명령 결과 알림 자리",
+  "group": "알림",
+  "files": [
+   "components/command/command-result.tsx:56"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Alert",
+  "sizes": "모서리 2xl · HeroUI Alert 기본",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-live polite · 초점 옮기기(focusTick) · 비면 흐름에서 빠짐",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "CommandResultProvider 안에서",
+  "area": "화면"
+ },
+ {
+  "name": "GuestNotice",
+  "ko": "손님 로그인 안내",
+  "group": "알림",
+  "files": [
+   "components/kit/save-share.tsx:28"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [],
+  "heroui": "Alert · buttonVariants(sm)",
+  "sizes": "HeroUI Alert 기본 · 단추 sm 36/32",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "없음",
+   "오류": "해당 없음",
+   "권한 없음": "있음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "로그인 링크에 next=지금 경로",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "SaveToggle 안에서만. 문구 해요체",
+  "area": "화면"
+ },
+ {
+  "name": "Toaster",
+  "ko": "토스트 자리",
+  "group": "알림",
+  "files": [
+   "components/kit/toaster.tsx:10"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "모든 화면(루트)"
+  ],
+  "heroui": "Toast · Spinner",
+  "sizes": "HeroUI 기본: 글 14 · 좁은 폭 전체(100vw-2rem)",
+  "variants": "자리 6",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "한국어 접근 이름 · 루트에 한 번 · 로딩은 Spinner",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "루트에 있지만 화면에서 toast()를 부르는 곳은 쓰는 곳 0인 ShareButton뿐",
+  "area": "화면"
+ },
+ {
+  "name": "Notice 404: NotFoundBody",
+  "ko": "없는 화면 본문",
+  "group": "알림",
+  "files": [
+   "components/shop/not-found-body.tsx:6"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "404(셸 밖)",
+   "404(셸 안)"
+  ],
+  "heroui": "없음",
+  "sizes": "위아래 96(py-24) · 404 14/600 · 제목 24 → md 30/700 · 사이 24 · 단추 사이 12",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "셸 안 · 셸 밖(app/not-found.tsx) 두 곳 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "EmptyBlock",
+  "ko": "빈 화면",
+  "group": "알림",
+  "files": [
+   "components/shop/ui.tsx:145"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "EmptyState",
+  "sizes": "안쪽 24(p-6) · 점선 테두리 1 · 모서리 8 · 제목 18/600(h2) · 글 16 · 단추 위 12, 사이 8",
+  "variants": "단추 칸 있음/없음",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음(h2)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "원본 대런패키징 screen/states.tsx. 목록 결과 0에만 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 11; 코드에서 확인해 이음: 1, 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "SakeHeader",
+  "ko": "머리글(한 줄)",
+  "group": "이동",
+  "files": [
+   "components/presets/sake/shell.tsx:14"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "(안: SearchField · Button)",
+  "sizes": "높이 64 → 내리면 56 · md 좌우 32 · 이름 18 → md 20/700(min-h-11) · 검색 md 240 × 36 · 모드 단추 40 · 사이 12/32",
+  "variants": "검색 있음/없음 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 머리글과 메뉴: 색 띠(뺌) · 흰 띠와 선 · 옅은 띠",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "고정 + 얇아짐(StickyHeader) · 휴대폰 검색은 고정 밖 줄",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "한 줄 머리글(이름 · 글 메뉴 · 검색 · 모드)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「사케목록과 사케 추천이 있는 띠지가 필수적인가? 해당 띠지는 b2b 커머스 사이트 표준이라 넣은거지 필요없어.」 (docs/decisions.md:143)",
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 1 색 띠 — 뒤의 「필요없어」가 대신함 (docs/decisions.md:131)",
+   "「사용자 판정 2026-10-20(머리글 시안 3)」 — 얇아질 때 양옆도 함께 준다(기록 · 원문 아님 · app/globals.css:205)"
+  ],
+  "zero_use": false,
+  "notes": "색 띠는 뺐고 다시 넣지 않는다(디자인-시스템-문제.md:124). variants.tsx 이름표(HEADERS)로 골라 그림 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 7, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "SakeFooter",
+  "ko": "바닥글",
+  "group": "이동",
+  "files": [
+   "components/presets/sake/shell.tsx:42"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "위 32 · 아래 80 · 글 14 · 이름 18/700 · 링크 44(min-h-11 · min-w-11) · 위 여백 64",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "바닥글(이름 · 안내 글 · 링크)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "과음 경고문구 · 시제품 안내는 도메인 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 7; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ShopNav",
+  "ko": "글 메뉴",
+  "group": "이동",
+  "files": [
+   "components/shop/nav.tsx:10"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11(44) · 글 15(0.9375rem) → md 16/500, 지금 700 · 밑줄 2 · 사이 12/28",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-current(page · true) · focus-visible",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 7",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「사케목록과 사케 추천이 있는 띠지가 필수적인가? 해당 띠지는 b2b 커머스 사이트 표준이라 넣은거지 필요없어.」 (docs/decisions.md:143)"
+  ],
+  "zero_use": false,
+  "notes": "메뉴가 둘이라 모든 폭에 그대로. 많아지면 처리 없음(줄바꿈 · 서랍 없음). 글 15는 문서의 일곱 크기(14 · 15 · 16 · 18 · 20 · 24 · 30) 가운데 하나 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 1, 2, 3, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "NavLinks",
+  "ko": "가로 메뉴(머리글)",
+  "group": "이동",
+  "files": [
+   "components/site/site-nav.tsx:87",
+   "components/site/site-nav.tsx:28"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "h-10(40) · 좌우 12 · 글 14/500",
+  "variants": "md/lg · 아이콘 · 강조",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-current 하나만(쿼리까지 봄) · Suspense",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "currentHref(지금 링크 고르기)도 함께",
+  "area": "화면"
+ },
+ {
+  "name": "HeaderSearch",
+  "ko": "머리글 검색(넓으면 칸 · 좁으면 서랍)",
+  "group": "이동",
+  "files": [
+   "components/site/header-search.tsx:81"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "(SearchForm · SearchDrawer)",
+  "sizes": "칸 폭 256(w-64)",
+  "variants": "md/lg부터 칸",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "둘 다 같은 GET 폼",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "BackLink",
+  "ko": "돌아가는 링크",
+  "group": "이동",
+  "files": [
+   "components/shop/trail.tsx:98"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11(44) · 글 16 · 아이콘 16 · 사이 8",
+  "variants": "목록으로 · 추천 결과로",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "바로 앞이 그 목록이면 router.back(보던 자리) · 새 탭 누름은 건드리지 않음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "기억한 목록으로 돌아가는 링크",
+  "problems": [
+   "문제 3",
+   "문제 7",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "모듈 전역 상태(lastList · previous · current · popped) — ShopTrail이 채움 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 7; 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "상세 현재 위치(이름 없음)",
+  "ko": "현재 위치 줄",
+  "group": "이동",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:113-125"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11(44) · 글 16 · 아이콘 16 · 사이 8 · 이름 500 한 줄",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "nav aria-label · aria-current=page",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "같은 일을 하는 PageCrumbs(kit)는 쓰지 않고 다시 적음 / 문제 근거 — 코드에서 확인해 이음: 3, 11; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "PageCrumbs",
+  "ko": "현재 위치(빵부스러기)",
+  "group": "이동",
+  "files": [
+   "components/kit/page-crumbs.tsx:13"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Breadcrumbs",
+  "sizes": "HeroUI 기본",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "한국어 접근 이름 · 좁은 폭 줄바꿈",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "시안(/design)에서 1곳 1파일(수에 넣지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "로고 링크(이름 없음)",
+  "ko": "이름 링크",
+  "group": "이동",
+  "files": [
+   "components/presets/sake/shell.tsx:19-25"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "손님 화면 모두",
+   "404(셸 밖)"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11(44) · 글 18 → md 20/700",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 7",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "문제 근거 — 코드에서 확인해 이음: 1, 2, 7, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "질문 아래 이동 줄(이름 없음)",
+  "ko": "이동 글 링크 줄",
+  "group": "이동",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:192-218"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "위 테두리 · 위 12 · 사이 24/4 · 링크 44",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "구분선 + 글 링크 줄",
+  "problems": [
+   "문제 3",
+   "문제 7",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "문제 근거 — 코드에서 확인해 이음: 3, 7; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "PresetShell",
+  "ko": "프리셋 셸(머리글 · 본문 · 바닥글)",
+  "group": "배치",
+  "files": [
+   "components/presets/preset-shell.tsx:30",
+   "components/presets/variants.tsx:9",
+   "components/presets/types.ts:4"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "flex-1 · main outline 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "main#main tabIndex=-1 · data-preset로 테마 블록",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "HEADERS/FOOTERS 이름표로 변형을 고름",
+  "area": "화면"
+ },
+ {
+  "name": "Container",
+  "ko": "페이지 폭 감싸개",
+  "group": "배치",
+  "files": [
+   "components/site/container.tsx:6"
+  ],
+  "uses": 12,
+  "use_files": 9,
+  "screens": [
+   "/",
+   "/recommend",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]",
+   "/staff",
+   "404(셸 밖)",
+   "404(셸 안)",
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "최대 --page-max(잎 1240 = 77.5rem · 기본 1200) · 좌우 16(잎이 md부터 32로 덮음)",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "쓰는 쪽마다 md:px-8과 위아래 여백(py-6 · py-12 · py-24)을 다시 적음 / 문제 근거 — 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "StickyHeader",
+  "ko": "고정 머리글",
+  "group": "배치",
+  "files": [
+   "components/site/sticky-header.tsx:20"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "404(셸 밖)",
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "위 고정 z-40 · 64 넘으면 얇아짐 · 8 위로 오면 두꺼워짐",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "--header-h를 html에 적음(초점 · 앵커 가려짐 막기) · 움직임 줄이기",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「사용자 판정 2026-10-20(머리글 시안 3)」 — 얇아질 때 양옆도 함께 준다(기록 · 원문 아님 · app/globals.css:205)",
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)"
+  ],
+  "zero_use": false,
+  "notes": "시안(/design)에서 2곳 2파일(수에 넣지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "SectionHead",
+  "ko": "구역 제목 + 더 보기",
+  "group": "글과 값",
+  "files": [
+   "components/shop/ui.tsx:77"
+  ],
+  "uses": 6,
+  "use_files": 4,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "20 → md 24/700 · 사이 16 · 더 보기 TextLink 44",
+  "variants": "더 보기 있음/없음",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "h2 · id로 aria-labelledby",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "원본 대런패키징 home-sections.tsx SectionHead. 상세의 Block과 크기가 다름 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 11; 코드에서 확인해 이음: 2, 3, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Block",
+  "ko": "상세 구역(제목 + 내용)",
+  "group": "글과 값",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:36"
+  ],
+  "uses": 4,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "제목 20/700 · 사이 12",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "화면 파일 안 부품(내보내지 않음) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1; 코드에서 확인해 이음: 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "화면 제목 묶음(이름 없음)",
+  "ko": "화면 제목 + 설명",
+  "group": "글과 값",
+  "files": [
+   "app/(site)/page.tsx:84-87",
+   "app/(site)/recommend/page.tsx:31-34",
+   "app/(site)/sake/page.tsx:167-169",
+   "app/(site)/recommend/[menu]/page.tsx:145",
+   "app/(site)/recommend/[menu]/page.tsx:239-249",
+   "components/shop/not-found-body.tsx:10",
+   "components/shop/price-mode-panel.tsx:82",
+   "components/shop/staff-login.tsx:69"
+  ],
+  "uses": 8,
+  "use_files": 7,
+  "screens": [
+   "/",
+   "/recommend",
+   "/recommend/[menu]",
+   "/sake",
+   "/staff",
+   "404(셸 안)",
+   "404(셸 밖)"
+  ],
+  "heroui": "없음",
+  "sizes": "24 → md 30/700 · 설명 16 muted · 사이 4(직원은 12)",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "같은 클래스 문자열 「text-2xl font-bold md:text-3xl」을 8곳에 손으로 적음(상세는 ProductHead 안 1곳 더). files 8줄 = 실측 grep 8줄 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "StepHeading",
+  "ko": "초점 옮기는 제목",
+  "group": "글과 값",
+  "files": [
+   "components/shop/step-heading.tsx:9"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "쓰는 쪽 className(24 → md 30/700)",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "화면 단계가 바뀌면 제목으로 초점(preventScroll) · 처음 들어온 화면은 옮기지 않음 · outline none",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "일반 부품. 모듈 전역 visited",
+  "area": "화면"
+ },
+ {
+  "name": "ProductHead",
+  "ko": "상세 머리(이름 · 배지 · 가격)",
+  "group": "글과 값",
+  "files": [
+   "components/shop/product-head.tsx:10"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/recommend/[menu]",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "이름 h1 24 → md 30/700, h3 24/700 · 정보 16 · 가격 30/700(폭 무관) · 기준 14 · 사이 12/8",
+  "variants": "as h1 · h3",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "상세 머리(제목 + 보조 줄 + 배지 줄 + 큰 값)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "360에서 이름은 24인데 가격은 30(문제 9) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 9; 코드에서 확인해 이음: 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Price",
+  "ko": "가격 + 용량",
+  "group": "글과 값",
+  "files": [
+   "components/shop/product.tsx:31"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "가격 700(크기는 쓰는 쪽: 카드 18 · 첫 화면 20 · 상세 30) · 용량 14 muted · 사이 8",
+  "variants": "className으로 크기",
+  "states": {
+   "빈": "없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "tabular-nums",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "숫자 값 + 작은 보조 값",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "가격 없음(null) 처리 없음 — 계약에서 늘 값이 옴(확인 못 함: 타입만 봄) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 1, 9; 코드에서 확인해 이음: 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "NameJa",
+  "ko": "일본어 이름",
+  "group": "글과 값",
+  "files": [
+   "components/shop/product.tsx:16"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "상속 · font-ja",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "lang=ja",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "다른 언어 글(lang + 글꼴)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "없으면 그리지 않음",
+  "area": "화면"
+ },
+ {
+  "name": "Meta",
+  "ko": "종류와 지역(가운뎃점 줄)",
+  "group": "글과 값",
+  "files": [
+   "components/shop/ui.tsx:166"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "14 muted(상세 16) · 점 3px(shop.css:66 .dot)",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "sr-only 쉼표 · 줄이 꺾이면 점이 사라짐",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "가운뎃점으로 잇는 보조 줄",
+  "problems": [
+   "문제 1",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "문제 근거 — 코드에서 확인해 이음: 1; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Reasons",
+  "ko": "추천 이유(체크 목록)",
+  "group": "글과 값",
+  "files": [
+   "components/shop/ui.tsx:127"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "글 16(카드 안 15) · 체크 16 · 사이 8",
+  "variants": "시안 마에서 바꿔 본 안(첫째가 고른 것) — 추천 이유: 체크 목록 · 알약",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "ul",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "체크 목록",
+  "problems": [
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 10 체크 목록(원본에 없어 새로 만든 것) (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "비면 그리지 않음 · 시안 안: 체크 목록 · 알약 / 문제 근거 — 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "목록 요약 줄(이름 없음)",
+  "ko": "몇 종 중 몇 + 가격 기준",
+  "group": "글과 값",
+  "files": [
+   "app/(site)/sake/page.tsx:181-189"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "글 16/600 tabular-nums · 기준 400 muted · 사이 12",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "바꾸는 중 ListPending",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "목록 요약 + 진행 표시",
+  "problems": [
+   "문제 2",
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "같은 요약을 PageLinks summary(14 muted)에도 한 번 더 / 문제 근거 — 코드에서 확인해 이음: 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Badge",
+  "ko": "상태 배지(글 + 아이콘)",
+  "group": "상태 표시",
+  "files": [
+   "components/shop/ui.tsx:55"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "Chip(sm · soft)",
+  "sizes": "글 14/600 · 좌우 10 · 위아래 2 · 아이콘 14 · 알약(HeroUI 기본 12 · 8을 덮음)",
+  "variants": "season · limited · on_sale · sold_out · restock · season_end 여섯 / 시안 마에서 바꿔 본 안(첫째가 고른 것) — 상태 배지: 옅은 알약 · 짙은 네모 · 테두리 네모",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음(색만으로 가르지 않음)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "상태 배지(아이콘 + 글 · 옅은 알약)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 11",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 7 옅은 알약 (docs/decisions.md:131)",
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)"
+  ],
+  "zero_use": false,
+  "notes": "색 · 아이콘 대응은 도메인(TONES ui.tsx:39). 성공 = 판매중, 품절 등은 거절이 아니라 값. 시안 안: 옅은 알약 · 짙은 네모 · 테두리 네모 / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 11; 코드에서 확인해 이음: 1, 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "예산 밖 표시(이름 없음)",
+  "ko": "강조 글 한 줄",
+  "group": "상태 표시",
+  "files": [
+   "app/(site)/recommend/[menu]/page.tsx:301-303",
+   "app/(site)/recommend/[menu]/page.tsx:331-335"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/recommend/[menu]"
+  ],
+  "heroui": "없음",
+  "sizes": "600 · 강조색 · 첫 병 16, 나머지 15",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인",
+  "generic": "",
+  "problems": [
+   "문제 2",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "배지가 아니라 굵은 강조 글 / 문제 근거 — 코드에서 확인해 이음: 2; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "태그 알약(이름 없음)",
+  "ko": "태그 묶음",
+  "group": "상태 표시",
+  "files": [
+   "app/(site)/sake/[slug]/page.tsx:205-214"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "알약 · 좌우 12 · 위아래 2 · 글 16 · 사이 8",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "있음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "누를 수 없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "HeroUI Chip을 쓰지 않고 li로 적음. 태그가 0이면 묶음째 빠짐 / 문제 근거 — 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "필터 수 배지(이름 없음)",
+  "ko": "단추 안 수 배지",
+  "group": "상태 표시",
+  "files": [
+   "components/kit/filter-drawer.tsx:63-76"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "최소 폭 20 · 좌우 6 · 글 12/600 · 줄 20 · 강조색 채움",
+  "variants": "",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "sr-only 「적용된 필터 N개」",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "FilterDrawer 안. 0이면 없음 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "MeterBar",
+  "ko": "정도 막대",
+  "group": "상태 표시",
+  "files": [
+   "components/kit/meter-bar.tsx:12"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "Meter · Label",
+  "sizes": "HeroUI 기본(size 3)",
+  "variants": "color 5 · size 3 · 이름 감춤",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "role=meter 하나로 고침 · 값 글 한국어",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "ListPending",
+  "ko": "바꾸는 중 표시",
+  "group": "상태 표시",
+  "files": [
+   "components/kit/list-filters.tsx:78"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "Spinner(sm)",
+  "sizes": "HeroUI sm",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "ListQueryProvider 안에서 주소가 바뀌는 동안만",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "skeleton 없음(loading.tsx를 두지 않음 — decisions.md:47) · 시안(/design)에서 3곳 2파일(수에 넣지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "맛 그래프: TasteChart",
+  "ko": "육각형 그래프 / 축 막대",
+  "group": "상태 표시",
+  "files": [
+   "components/shop/taste-chart.tsx:33"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "SVG 320×284 viewBox(최대 폭 쓰는 쪽) · 글 16 · 막대 높이 10 · 축 이름 칸 88 · 막대 사이 16 · 글 14",
+  "variants": "여섯 축 육각형 · 일부면 막대 · 없으면 그리지 않음",
+  "states": {
+   "빈": "있음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "있음"
+  },
+  "dark": "토큰(--taste-grid · edge · line · fill)으로 두 모드",
+  "behavior": "role=img + aria-label에 값 글 · 막대는 ul",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "레이더 차트(축 여섯 고정) · 다섯 칸 막대",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로」(2026-11-24) 상세 맛 그래프 (docs/decisions.md:11 · 19) — 게이트에 옮기지 않은 답(docs/디자인-게이트.md:15)"
+  ],
+  "zero_use": false,
+  "notes": "축 수 6과 점수 5점이 코드에 고정 · 「빈」은 축이 모두 없음(null) · 시안(/design)에서 3곳 3파일(수에 넣지 않음) / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Photo",
+  "ko": "상품 사진(없으면 병 그림 + 글)",
+  "group": "사진",
+  "files": [
+   "components/shop/photo.tsx:27"
+  ],
+  "uses": 4,
+  "use_files": 4,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "4:5(shop.css:26) · 모서리 6 · 잰 값 목록 244×305, 첫 추천 320×400, 가로 144×180, 상세 489×604(1280 516×684), 계절 사케 321×450 · 상세는 화면 높이 식 480-736(page:131)",
+  "variants": "priority · label(글 감춤) · 폭별 비율 덮음",
+  "states": {
+   "빈": "있음",
+   "로딩": "없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "다크에서 사진 밝기 0.86(shop.css:31)",
+  "behavior": "Next Image unoptimized · 빈 = 선 병 + 「사진 준비 중」",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "비율 사진 칸 + 빈 사진 자리",
+  "problems": [
+   "문제 5",
+   "문제 6",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「인간적으로 웹페이지가 너무 못생겼다. 요소들이 죄다 큼직큼직하고.」 (화면 전체에 대한 말 · docs/decisions.md:145)",
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 상세 두 칸(사진 왼쪽) (docs/decisions.md:72)"
+  ],
+  "zero_use": false,
+  "notes": "빈 자리 그림(BottleOutline)과 문구는 도메인. 깨진 사진 onError 처리 없음(확인: 코드에 없음). 병 그림 자체는 이미지 문제(디자인-시스템-문제.md 「풀지 못하는 것」) / 문제 근거 — 문서가 지목(파일:줄 · 부품 이름): 5, 6; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "BottleOutline",
+  "ko": "병 선 그림",
+  "group": "사진",
+  "files": [
+   "components/shop/photo.tsx:9"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/",
+   "/recommend/[menu]",
+   "/sake",
+   "/sake/[slug]"
+  ],
+  "heroui": "없음",
+  "sizes": "높이 절반 · 최대 288",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "도메인",
+  "generic": "빈 사진 선 그림(모양만 바꿈)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "Photo 안에서만",
+  "area": "화면"
+ },
+ {
+  "name": "CoverPlaceholder",
+  "ko": "표지 자리표시",
+  "group": "사진",
+  "files": [
+   "components/kit/placeholder.tsx:24"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "컨테이너 쿼리 글 10cqw · 보조 7cqw · 안쪽 9cqw",
+  "variants": "비율 5 · 색 6 · seed",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "토큰 --placeholder-1..6",
+  "behavior": "aria-hidden",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "placeholderTone 함수(placeholder-tone.ts:7) 함께",
+  "area": "화면"
+ },
+ {
+  "name": "PhotoPlaceholder",
+  "ko": "사진 자리표시",
+  "group": "사진",
+  "files": [
+   "components/kit/placeholder.tsx:87"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "줄무늬 + 그러데이션 · 꼬리표 12",
+  "variants": "비율 5 · label",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "줄무늬 흰 7% · 꼬리표 black/70 · white는 고정값",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "고정 색 있음",
+  "area": "화면"
+ },
+ {
+  "name": "필터 줄(이름 없음)",
+  "ko": "필터 격자",
+  "group": "배치",
+  "files": [
+   "app/(site)/sake/page.tsx:170"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "lg(1024)부터 5열 · 사이 12",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [
+   "문제 3",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「권고대로 해」(2026-11-24 17:06 · 와이어프레임) — 가로·데스크톱 필터는 위 한 줄 (docs/decisions.md:72)"
+  ],
+  "zero_use": false,
+  "notes": "문제 근거 — 코드에서 확인해 이음: 3; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "Rail",
+  "ko": "넘김 줄(캐러셀)",
+  "group": "배치",
+  "files": [
+   "components/kit/rail.tsx:34"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "buttonVariants",
+  "sizes": "칸 폭 256(w-64) · 사이 16 · 단추 md 40/36 · 점 24 칸 안 6(지금 16) · 제목 20/700",
+  "variants": "단추 위 · 아래 · 점 · 칸 13개",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "스크롤 스냅 · aria-roledescription carousel · 끝 aria-disabled · 움직임 줄이기 · 자동 넘김 없음",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "1쪽이면 단추 · 점 없음",
+  "area": "화면"
+ },
+ {
+  "name": "StaffLogin",
+  "ko": "직원 로그인 폼",
+  "group": "입력",
+  "files": [
+   "components/shop/staff-login.tsx:23"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "TextField · Input · Label · Button",
+  "sizes": "제목 24 → md 30/700 · 칸 사이 20 · 폼 위 32 · 단추 lg 전체 폭",
+  "variants": "데모 로그인 단추",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "없음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "실패 뒤 칸으로 초점(새 값마다) · aria-busy · 서버가 준 실패 글 그대로",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "이메일 · 비밀번호 로그인 폼",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [
+   "「내가 데모라고 했지? 그럼 데모용 로그인을 만들어두는게 좋았을거 같은데.」 (docs/decisions.md:66)"
+  ],
+  "zero_use": false,
+  "notes": "성공 = 화면 다시 그려 패널로 바뀜. 거절 = 서버 problem(남은 시도 · 잠금) · 필수 안 씀 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 9; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "PriceModePanel",
+  "ko": "기기 가격 모드 패널",
+  "group": "기타",
+  "files": [
+   "components/shop/price-mode-panel.tsx:21"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "Button(+ FormAlert)",
+  "sizes": "제목 24 → md 30 · 고르는 칸 80 · 사이 12-24",
+  "variants": "로그인 끝남 · 고르기",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "있음",
+   "거절": "있음",
+   "오류": "있음",
+   "권한 없음": "있음",
+   "많음": "해당 없음",
+   "긴 문자열": "없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "바로 저장 · aria-live 결과 · 다른 탭에 알림(announcePriceMode) · 401이면 까닭을 먼저",
+  "domain": "도메인",
+  "generic": "모드 고르기 칸 · 값 판(위 항목)",
+  "problems": [
+   "문제 1",
+   "문제 2",
+   "문제 3",
+   "문제 9",
+   "문제 10",
+   "문제 13",
+   "문제 14"
+  ],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "권한 없음 = 401 세션 만료. 일반 부분은 고르는 칸 · 지금 값 판으로 따로 적음 / 문제 근거 — 코드에서 확인해 이음: 1, 2, 3, 9, 10; 13 · 14는 1 · 2 · 3 · 5에 걸려 이음(문서는 부품을 지목하지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "ShopTrail",
+  "ko": "뒤로 · 다른 탭 · 보임 새로 받기",
+  "group": "동작 전용",
+  "files": [
+   "components/shop/trail.tsx:82",
+   "components/shop/trail.tsx:37"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "손님 화면 모두"
+  ],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "popstate · pageshow · visibilitychange · BroadcastChannel → router.refresh",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "모듈 전역 상태로 온 길 기억(BackLink가 씀)",
+  "area": "화면"
+ },
+ {
+  "name": "announcePriceMode",
+  "ko": "다른 탭에 알림(함수)",
+  "group": "동작 전용",
+  "files": [
+   "components/shop/trail.tsx:17"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/staff"
+  ],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "BroadcastChannel",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "다른 탭에 알리는 길",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "부품이 아니라 함수",
+  "area": "화면"
+ },
+ {
+  "name": "ThemeSync",
+  "ko": "모드 맞춤(루트 한 번)",
+  "group": "동작 전용",
+  "files": [
+   "components/site/theme-toggle.tsx:107",
+   "components/site/theme-toggle.tsx:30"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "모든 화면(루트)"
+  ],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "기기 설정 · 다른 탭 · 주소창 색",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "라이트 · 다크 두 모드(사용자 결정 D55 · CLAUDE.md:39)",
+   "「사용자 판정 2026-10-20 · 다크 시안 2」 — 순검정 · 순백을 피한다(기록 · 원문 아님 · app/globals.css:75)"
+  ],
+  "zero_use": false,
+  "notes": "useTheme 훅(:30) 함께",
+  "area": "화면"
+ },
+ {
+  "name": "AriaRouter",
+  "ko": "react-aria 링크의 Next 이동",
+  "group": "동작 전용",
+  "files": [
+   "components/kit/aria-router.tsx:9"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "모든 화면(루트)"
+  ],
+  "heroui": "RouterProvider(react-aria)",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "HeroUI 링크를 클라이언트 이동으로",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "루트 한 번",
+  "area": "화면"
+ },
+ {
+  "name": "ListQueryProvider · useListQuery",
+  "ko": "목록 조건 ↔ 주소",
+  "group": "동작 전용",
+  "files": [
+   "components/kit/list-filters.tsx:38",
+   "components/kit/list-filters.tsx:50"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "있음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "useOptimistic로 잇달아 바꿔도 겹침 · router.replace scroll false",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "useListQuery는 같은 파일 안 4곳에서 씀 · 시안(/design)에서 3곳 3파일(수에 넣지 않음)",
+  "area": "화면"
+ },
+ {
+  "name": "list-query(함수 묶음)",
+  "ko": "주소 조건 도구",
+  "group": "동작 전용",
+  "files": [
+   "components/kit/list-query.ts:12",
+   "components/kit/list-query.ts:17",
+   "components/kit/list-query.ts:24",
+   "components/kit/list-query.ts:29",
+   "components/kit/list-query.ts:49"
+  ],
+  "uses": 17,
+  "use_files": 6,
+  "screens": [
+   "/recommend/[menu]",
+   "/sake"
+  ],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "one · pageOf · pageCountOf · hrefWith · keepFor(+RESET_ON_CHANGE)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "정의 파일 밖 호출 수. /recommend/[menu]는 one만 씀",
+  "area": "화면"
+ },
+ {
+  "name": "useAttemptKey",
+  "ko": "같은 시도 같은 키(훅)",
+  "group": "동작 전용",
+  "files": [
+   "components/command/attempt.ts:9"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "Idempotency-Key",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "CommandPanel · IrreversibleCommand가 씀 — 둘 다 쓰는 곳 0",
+  "area": "화면"
+ },
+ {
+  "name": "CommandResultProvider",
+  "ko": "명령 결과 상자(문맥)",
+  "group": "동작 전용",
+  "files": [
+   "components/command/command-result.tsx:29",
+   "components/command/command-result.tsx:51"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "화면 없음",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "해당 없음",
+  "behavior": "useCommandResult(:51)로 채움",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "",
+  "area": "화면"
+ },
+ {
+  "name": "NavIcon",
+  "ko": "메뉴 아이콘",
+  "group": "이동",
+  "files": [
+   "components/site/nav-icons.tsx:28"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [],
+  "heroui": "없음",
+  "sizes": "18(1.125rem)",
+  "variants": "",
+  "states": {
+   "빈": "해당 없음",
+   "로딩": "해당 없음",
+   "성공": "해당 없음",
+   "거절": "해당 없음",
+   "오류": "해당 없음",
+   "권한 없음": "해당 없음",
+   "많음": "해당 없음",
+   "긴 문자열": "해당 없음"
+  },
+  "dark": "색 토큰으로 라이트 · 다크 함께",
+  "behavior": "aria-hidden",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": true,
+  "notes": "NavLinks withIcons에서만 — NavLinks가 쓰는 곳 0",
+  "area": "화면"
+ },
+ {
+  "name": "시안:a:HeaderA",
+  "ko": "시안 HeaderA",
+  "group": "이동",
+  "files": [
+   "components/design/a/parts.tsx:12"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/a"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-6 md:py-4 min-h-11 px-0 py-3 text-lg text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:a:WorkA",
+  "ko": "시안 WorkA",
+  "group": "카드와 판",
+  "files": [
+   "components/design/a/parts.tsx:54"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/a"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1 lg:text-[0.9375rem] md:text-[1.375rem] text-[0.8125rem] text-base text-lg text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:b:HeaderB",
+  "ko": "시안 HeaderB",
+  "group": "이동",
+  "files": [
+   "components/design/b/parts.tsx:12"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/b"
+  ],
+  "heroui": "없음",
+  "sizes": "md:py-4 min-h-11 py-3 text-[1.0625rem] text-[var(--copper)] text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:b:NicheB",
+  "ko": "시안 NicheB",
+  "group": "카드와 판",
+  "files": [
+   "components/design/b/parts.tsx:51"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/b"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1 h-full md:px-4 md:text-lg px-3 text-[0.9375rem] text-[1.0625rem] text-[var(--copper)] text-base text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):Footer",
+  "ko": "시안 Footer",
+  "group": "이동",
+  "files": [
+   "components/design/bits.tsx:50"
+  ],
+  "uses": 6,
+  "use_files": 6,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-3 md:gap-10 min-h-11 py-8 text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):NameJa",
+  "ko": "시안 NameJa",
+  "group": "기타",
+  "files": [
+   "components/design/bits.tsx:14"
+  ],
+  "uses": 6,
+  "use_files": 6,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):Status",
+  "ko": "시안 Status",
+  "group": "상태 표시",
+  "files": [
+   "components/design/bits.tsx:30"
+  ],
+  "uses": 6,
+  "use_files": 6,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):BottleOutline",
+  "ko": "시안 BottleOutline",
+  "group": "사진",
+  "files": [
+   "components/design/bottle-photo.tsx:10"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):BottlePhoto",
+  "ko": "시안 BottlePhoto",
+  "group": "사진",
+  "files": [
+   "components/design/bottle-photo.tsx:34"
+  ],
+  "uses": 6,
+  "use_files": 6,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "h-1",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:c:HeaderC",
+  "ko": "시안 HeaderC",
+  "group": "이동",
+  "files": [
+   "components/design/c/parts.tsx:13"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/c"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-11 py-3 text-[1.0625rem] text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:c:RowC",
+  "ko": "시안 RowC",
+  "group": "카드와 판",
+  "files": [
+   "components/design/c/parts.tsx:52"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/c"
+  ],
+  "heroui": "없음",
+  "sizes": "md:py-1.5 px-3 py-2.5 rounded-[4px] text-[0.9375rem] text-[1.0625rem] text-base text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):CompareFrames",
+  "ko": "시안 CompareFrames",
+  "group": "기타",
+  "files": [
+   "components/design/compare-frames.tsx:104"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-3 gap-8 lg:gap-6",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:(공용):EmptyList",
+  "ko": "시안 EmptyList",
+  "group": "알림",
+  "files": [
+   "components/design/empty-list.tsx:8"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/[sian]"
+  ],
+  "heroui": "EmptyState · buttonVariants",
+  "sizes": "gap-3 py-24 text-xl",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/board:Frame",
+  "ko": "시안 Frame",
+  "group": "기타",
+  "files": [
+   "components/design/s5/board/frame.tsx:6"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/s5 · /design/s5/kit · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/board:BaseRefs",
+  "ko": "시안 BaseRefs",
+  "group": "기타",
+  "files": [
+   "components/design/s5/board/refs.tsx:23"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5 · /design/s5/kit · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-6",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/board:PartRefs",
+  "ko": "시안 PartRefs",
+  "group": "기타",
+  "files": [
+   "components/design/s5/board/refs.tsx:70"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5 · /design/s5/kit · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-6",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/board:RefsOff",
+  "ko": "시안 RefsOff",
+  "group": "기타",
+  "files": [
+   "components/design/s5/board/refs.tsx:13"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5 · /design/s5/kit · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/da:Stand",
+  "ko": "시안 Stand",
+  "group": "사진",
+  "files": [
+   "components/design/s5/da/bits.tsx:7"
+  ],
+  "uses": 6,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/da"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/da:StandCard",
+  "ko": "시안 StandCard",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/da/bits.tsx:52"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/da"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/da:StandText",
+  "ko": "시안 StandText",
+  "group": "기타",
+  "files": [
+   "components/design/s5/da/bits.tsx:26"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/da"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-[1.5em]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ga:Card",
+  "ko": "시안 Card",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/ga/parts.tsx:48"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ga"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [
+   "「혹시 컴포넌트는 정했니? 이게 컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와. 그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 (앞 벌 「가」를 보고 · docs/decisions.md:127)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ga:Figure",
+  "ko": "시안 Figure",
+  "group": "사진",
+  "files": [
+   "components/design/s5/ga/parts.tsx:98"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/ga"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [
+   "「혹시 컴포넌트는 정했니? 이게 컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와. 그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 (앞 벌 「가」를 보고 · docs/decisions.md:127)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ga:Row",
+  "ko": "시안 Row",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/ga/parts.tsx:71"
+  ],
+  "uses": 5,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ga"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「혹시 컴포넌트는 정했니? 이게 컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와. 그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 (앞 벌 「가」를 보고 · docs/decisions.md:127)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ga:Section",
+  "ko": "시안 Section",
+  "group": "배치",
+  "files": [
+   "components/design/s5/ga/parts.tsx:7"
+  ],
+  "uses": 11,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/ga"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「혹시 컴포넌트는 정했니? 이게 컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와. 그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 (앞 벌 「가」를 보고 · docs/decisions.md:127)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ga:Shell",
+  "ko": "시안 Shell",
+  "group": "이동",
+  "files": [
+   "components/design/s5/ga/shell.tsx:7"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [
+   "/design/s5/ga"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「혹시 컴포넌트는 정했니? 이게 컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와. 그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 (앞 벌 「가」를 보고 · docs/decisions.md:127)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Answers",
+  "ko": "시안 Answers",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/answers.tsx:9"
+  ],
+  "uses": 7,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-3 md:px-6 md:py-4 min-h-(--s5-tap) px-4 py-2 text-(--s5-main)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Reasons",
+  "ko": "시안 Reasons",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/answers.tsx:56"
+  ],
+  "uses": 6,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:BackLink",
+  "ko": "시안 BackLink",
+  "group": "이동",
+  "files": [
+   "components/design/s5/kit/back-link.tsx:7"
+  ],
+  "uses": 9,
+  "use_files": 8,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 min-h-(--s5-tap) size-5",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Button",
+  "ko": "시안 Button",
+  "group": "단추",
+  "files": [
+   "components/design/s5/kit/button.tsx:40"
+  ],
+  "uses": 6,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "Button as HeroButton",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:ButtonLink",
+  "ko": "시안 ButtonLink",
+  "group": "단추",
+  "files": [
+   "components/design/s5/kit/button.tsx:26"
+  ],
+  "uses": 31,
+  "use_files": 12,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Buttons",
+  "ko": "시안 Buttons",
+  "group": "배치",
+  "files": [
+   "components/design/s5/kit/button.tsx:60"
+  ],
+  "uses": 13,
+  "use_files": 9,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:ActiveFilters",
+  "ko": "시안 ActiveFilters",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/chip.tsx:32"
+  ],
+  "uses": 5,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 px-2 px-4 size-4",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:ChipLink",
+  "ko": "시안 ChipLink",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/chip.tsx:13"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 min-h-(--s5-tap) px-6 text-[0.9375rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:About",
+  "ko": "시안 About",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:188"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Block",
+  "ko": "시안 Block",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:122"
+  ],
+  "uses": 10,
+  "use_files": 6,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:DetailHead",
+  "ko": "시안 DetailHead",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:14"
+  ],
+  "uses": 13,
+  "use_files": 9,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "md:text-[1.375rem] text-[1.25rem] text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:DetailNotice",
+  "ko": "시안 DetailNotice",
+  "group": "알림",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:77"
+  ],
+  "uses": 6,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-(--s5-tap) px-4 py-3",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Rows",
+  "ko": "시안 Rows",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:248"
+  ],
+  "uses": 9,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "py-3",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Spec",
+  "ko": "시안 Spec",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:229"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Tags",
+  "ko": "시안 Tags",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:206"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TasteWords",
+  "ko": "시안 TasteWords",
+  "group": "글과 값",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:148"
+  ],
+  "uses": 7,
+  "use_files": 6,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "text-[length:var(--s5-fs-lead)]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TastingNote",
+  "ko": "시안 TastingNote",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/detail-parts.tsx:169"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "text-[length:var(--s5-fs-lead)]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Field",
+  "ko": "시안 Field",
+  "group": "입력",
+  "files": [
+   "components/design/s5/kit/field.tsx:9"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "FieldError · Input · Label · TextField",
+  "sizes": "gap-3 min-h-[2.875rem] px-0 px-4 rounded-(--s5-r) sm:text-base text-[length:var(--s5-fs-sm)] text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:FilterBar",
+  "ko": "시안 FilterBar",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/filters.tsx:137"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "Button as HeroButton · Drawer · Select · useOverlayState",
+  "sizes": "gap-2 gap-6 h-[3.6875rem] h-full px-4 px-6 size-4 text-(--s5-ink) text-[1.25rem] text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:FilterRow",
+  "ko": "시안 FilterRow",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/filters.tsx:72"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-3 gap-6 min-h-[6.0625rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:FilterValues",
+  "ko": "시안 FilterValues",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/filters.tsx:37"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "ToggleButton · ToggleButtonGroup",
+  "sizes": "gap-2 text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Filters",
+  "ko": "시안 Filters",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/filters.tsx:283"
+  ],
+  "uses": 4,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Sort",
+  "ko": "시안 Sort",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/filters.tsx:237"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "Label · ListBox · Popover · Select",
+  "sizes": "gap-2 md:px-5 min-h-(--s5-tap) px-3 rounded-(--s5-r) size-4 text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Flag",
+  "ko": "시안 Flag",
+  "group": "상태 표시",
+  "files": [
+   "components/design/s5/kit/flag.tsx:6"
+  ],
+  "uses": 14,
+  "use_files": 13,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "px-1.5 text-(--s5-ink) text-(--s5-main) text-[length:var(--s5-fs-sm)]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Footer",
+  "ko": "시안 Footer",
+  "group": "이동",
+  "files": [
+   "components/design/s5/kit/footer.tsx:8"
+  ],
+  "uses": 7,
+  "use_files": 6,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-6 md:gap-12 md:min-h-[5.125rem] md:py-6 py-8 text-[length:var(--s5-fs-sm)]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Header",
+  "ko": "시안 Header",
+  "group": "이동",
+  "files": [
+   "components/design/s5/kit/header.tsx:15"
+  ],
+  "uses": 5,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-4 h-12 h-[3.6875rem] md:gap-13 md:h-[3.375rem] md:text-base min-h-(--s5-tap) text-(--s5-main) text-[0.9375rem] text-[1.25rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:ListEnd",
+  "ko": "시안 ListEnd",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/list-end.tsx:16"
+  ],
+  "uses": 7,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-[5.9375rem] px-1 px-2 py-3 size-5 text-[1.125rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:ListHead",
+  "ko": "시안 ListHead",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/list-head.tsx:6"
+  ],
+  "uses": 6,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-4 text-[0.875rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:MenuItem",
+  "ko": "시안 MenuItem",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/kit/menus.tsx:25"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-[8.0625rem] text-(--s5-main)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Menus",
+  "ko": "시안 Menus",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/kit/menus.tsx:53"
+  ],
+  "uses": 8,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-6",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Cut",
+  "ko": "시안 Cut",
+  "group": "사진",
+  "files": [
+   "components/design/s5/kit/photo.tsx:51"
+  ],
+  "uses": 8,
+  "use_files": 7,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "h-[70%] text-(--s5-mute)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Photo",
+  "ko": "시안 Photo",
+  "group": "사진",
+  "files": [
+   "components/design/s5/kit/photo.tsx:19"
+  ],
+  "uses": 15,
+  "use_files": 12,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:CardText",
+  "ko": "시안 CardText",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/product.tsx:103"
+  ],
+  "uses": 6,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-0.5",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Meta",
+  "ko": "시안 Meta",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/product.tsx:37"
+  ],
+  "uses": 14,
+  "use_files": 12,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Name",
+  "ko": "시안 Name",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/product.tsx:10"
+  ],
+  "uses": 9,
+  "use_files": 8,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:NameJa",
+  "ko": "시안 NameJa",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/product.tsx:87"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Price",
+  "ko": "시안 Price",
+  "group": "기타",
+  "files": [
+   "components/design/s5/kit/product.tsx:63"
+  ],
+  "uses": 9,
+  "use_files": 8,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Options",
+  "ko": "시안 Options",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/kit/question.tsx:12"
+  ],
+  "uses": 6,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-3 gap-4 md:gap-4 md:min-h-24 md:px-6 md:py-5 md:text-[1.25rem] min-h-18 px-5 py-4 rounded-(--s5-r) rounded-[3px] size-4 size-6 text-(--accent-foreground) text-[1.125rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Progress",
+  "ko": "시안 Progress",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/question.tsx:72"
+  ],
+  "uses": 8,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 gap-4 h-0.5 lg:gap-1 lg:px-4 min-h-(--s5-tap) px-2 px-4 rounded-(--s5-r) text-(--accent-foreground)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Search",
+  "ko": "시안 Search",
+  "group": "입력",
+  "files": [
+   "components/design/s5/kit/search.tsx:11"
+  ],
+  "uses": 5,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "SearchField",
+  "sizes": "min-h-(--s5-tap) size-[1.125rem] sm:text-base text-(--s5-main) text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:SimilarList",
+  "ko": "시안 SimilarList",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/similar.tsx:10"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:SimilarRow",
+  "ko": "시안 SimilarRow",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/kit/similar.tsx:32"
+  ],
+  "uses": 4,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-5 h-30 py-[0.9375rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Empty",
+  "ko": "시안 Empty",
+  "group": "알림",
+  "files": [
+   "components/design/s5/kit/states.tsx:16"
+  ],
+  "uses": 5,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 md:gap-4 md:py-20 py-16",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Loading",
+  "ko": "시안 Loading",
+  "group": "알림",
+  "files": [
+   "components/design/s5/kit/states.tsx:136"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "Spinner",
+  "sizes": "gap-4 md:py-32 py-24",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Problem",
+  "ko": "시안 Problem",
+  "group": "알림",
+  "files": [
+   "components/design/s5/kit/states.tsx:92"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "md:py-28 py-20",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:StaffNote",
+  "ko": "시안 StaffNote",
+  "group": "알림",
+  "files": [
+   "components/design/s5/kit/states.tsx:67"
+  ],
+  "uses": 8,
+  "use_files": 7,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "px-4 py-3",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TasteStyles",
+  "ko": "시안 TasteStyles",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/kit/taste-styles.tsx:8"
+  ],
+  "uses": 5,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-(--s5-tap) text-(--s5-main) text-[1.125rem]",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Taste",
+  "ko": "시안 Taste",
+  "group": "상태 표시",
+  "files": [
+   "components/design/s5/kit/taste.tsx:13"
+  ],
+  "uses": 10,
+  "use_files": 10,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TasteHexagon",
+  "ko": "시안 TasteHexagon",
+  "group": "상태 표시",
+  "files": [
+   "components/design/s5/kit/taste.tsx:42"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TasteScale",
+  "ko": "시안 TasteScale",
+  "group": "상태 표시",
+  "files": [
+   "components/design/s5/kit/taste.tsx:109"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-[1.1875rem] h-[1.5625rem] rounded-full",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:SectionHead",
+  "ko": "시안 SectionHead",
+  "group": "글과 값",
+  "files": [
+   "components/design/s5/kit/wrap.tsx:20"
+  ],
+  "uses": 7,
+  "use_files": 7,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-4",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:TextLink",
+  "ko": "시안 TextLink",
+  "group": "단추",
+  "files": [
+   "components/design/s5/kit/wrap.tsx:45"
+  ],
+  "uses": 11,
+  "use_files": 10,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "min-h-(--s5-tap) text-(--s5-main)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/kit:Wrap",
+  "ko": "시안 Wrap",
+  "group": "배치",
+  "files": [
+   "components/design/s5/kit/wrap.tsx:6"
+  ],
+  "uses": 35,
+  "use_files": 25,
+  "screens": [
+   "/design/s5/*"
+  ],
+  "heroui": "없음",
+  "sizes": "px-(--s5-gutter)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Head",
+  "ko": "시안 Head",
+  "group": "기타",
+  "files": [
+   "components/design/s5/ma/detail.tsx:160"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-0.5 gap-2 gap-3 md:text-3xl text-2xl text-3xl text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: 확인 못 함",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:ActiveFilters",
+  "ko": "시안 ActiveFilters",
+  "group": "고르기",
+  "files": [
+   "components/design/s5/ma/parts.tsx:206"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1.5 gap-2 min-h-11 px-2 px-4 rounded-full size-4 text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: ActiveFilters(kit)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Badge",
+  "ko": "시안 Badge",
+  "group": "상태 표시",
+  "files": [
+   "components/design/s5/ma/parts.tsx:88"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "Chip",
+  "sizes": "gap-1 px-2.5 py-0.5 rounded-full size-3.5 text-sm",
+  "variants": "상태 배지 a 옅은 알약 · b 짙은 네모 · c 테두리 네모",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 7 옅은 알약 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: Badge",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:ButtonLink",
+  "ko": "시안 ButtonLink",
+  "group": "단추",
+  "files": [
+   "components/design/s5/ma/parts.tsx:52"
+  ],
+  "uses": 10,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "buttonVariants",
+  "sizes": "h-12 md:h-12 px-6 text-base",
+  "variants": "단추와 칸 모서리 a 조금 둥글게 6 · b 알약 · c 각지게",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 5 조금 둥글게 6 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: LinkButton",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:EmptyBlock",
+  "ko": "시안 EmptyBlock",
+  "group": "알림",
+  "files": [
+   "components/design/s5/ma/parts.tsx:286"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "EmptyState",
+  "sizes": "gap-2 p-6 rounded-(--card-radius) text-base text-lg",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: EmptyBlock",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Facts",
+  "ko": "시안 Facts",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/ma/parts.tsx:239"
+  ],
+  "uses": 3,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "px-4 py-3 rounded-(--card-radius) text-sm",
+  "variants": "정보 표 a 회색 이름 칸 · b 선만 · c 줄마다 옅은 칸",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 8 회색 이름 칸 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: Facts",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Ja",
+  "ko": "시안 Ja",
+  "group": "기타",
+  "files": [
+   "components/design/s5/ma/parts.tsx:367"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: NameJa",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Loading",
+  "ko": "시안 Loading",
+  "group": "알림",
+  "files": [
+   "components/design/s5/ma/parts.tsx:347"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "Skeleton",
+  "sizes": "gap-3 h-4 p-3 py-8 rounded-(--radius)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: 없음(Skeleton 로딩은 화면에 안 옮김)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Problem",
+  "ko": "시안 Problem",
+  "group": "알림",
+  "files": [
+   "components/design/s5/ma/parts.tsx:307"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "Alert",
+  "sizes": "gap-2 md:py-20 py-12 text-xl",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: Notice",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:ProductCard",
+  "ko": "시안 ProductCard",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/ma/parts.tsx:141"
+  ],
+  "uses": 4,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1 gap-3 gap-4 h-full p-3 rounded-(--radius) text-base text-lg text-sm",
+  "variants": "상품 카드 a 테두리 · b 옅은 칸 · c 틀 없이 둥근 사진 · d 그림자",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 2 테두리 카드 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: ProductCard",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Reasons",
+  "ko": "시안 Reasons",
+  "group": "기타",
+  "files": [
+   "components/design/s5/ma/parts.tsx:267"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 size-4",
+  "variants": "추천 이유 a 체크 목록 · b 알약",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 10 체크 목록 (docs/decisions.md:131)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: Reasons",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:SectionHead",
+  "ko": "시안 SectionHead",
+  "group": "글과 값",
+  "files": [
+   "components/design/s5/ma/parts.tsx:116"
+  ],
+  "uses": 6,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-4 md:text-2xl size-4 text-xl",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: SectionHead",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:TextLink",
+  "ko": "시안 TextLink",
+  "group": "단추",
+  "files": [
+   "components/design/s5/ma/parts.tsx:36"
+  ],
+  "uses": 7,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-1 min-h-11 text-base",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: TextLink",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ma:Shell",
+  "ko": "시안 Shell",
+  "group": "이동",
+  "files": [
+   "components/design/s5/ma/shell.tsx:30"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [
+   "/design/s5/ma · /design/s5/parts"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 gap-4 gap-6 gap-7 h-12 h-14 h-16 md:gap-12 min-h-11 text-(--action-foreground) text-base text-lg text-sm text-xl",
+  "variants": "머리글과 메뉴 a 색 띠 · b 흰 띠와 선 · c 옅은 띠",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [
+   "「결국 컴포넌트는 내 눈에 좋았던걸 계속 돌려쓰게되네.」 (docs/decisions.md:128)",
+   "「권고대로」(2026-11-25 03:32) — 부품 열 영역 1 색 띠 — 뒤의 「필요없어」가 대신함 (docs/decisions.md:131)",
+   "「사케목록과 사케 추천이 있는 띠지가 필수적인가? 해당 띠지는 b2b 커머스 사이트 표준이라 넣은거지 필요없어.」 (docs/decisions.md:143)",
+   "「헤더가 줄어드는데 검색창과 버튼이 패딩도 없이 꽉 끼어. 난 저런 검색창이랑 버튼을 만든 기억이 없는데 어디서 가져온거야? 너무 뚱뚱하잖아.」 (docs/decisions.md:143)"
+  ],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐) · 화면 코드로 옮겨진 짝: SakeHeader · SakeFooter",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/na:Board",
+  "ko": "시안 Board",
+  "group": "배치",
+  "files": [
+   "components/design/s5/na/cells.tsx:7"
+  ],
+  "uses": 5,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/na"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/na:Cells",
+  "ko": "시안 Cells",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/na/cells.tsx:62"
+  ],
+  "uses": 4,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/na"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/na:ProductCell",
+  "ko": "시안 ProductCell",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/na/cells.tsx:92"
+  ],
+  "uses": 1,
+  "use_files": 1,
+  "screens": [
+   "/design/s5/na"
+  ],
+  "heroui": "없음",
+  "sizes": "h-(--na-cut)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/na:Row",
+  "ko": "시안 Row",
+  "group": "표와 목록",
+  "files": [
+   "components/design/s5/na/cells.tsx:16"
+  ],
+  "uses": 25,
+  "use_files": 5,
+  "screens": [
+   "/design/s5/na"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/na:Shell",
+  "ko": "시안 Shell",
+  "group": "이동",
+  "files": [
+   "components/design/s5/na/shell.tsx:9"
+  ],
+  "uses": 0,
+  "use_files": 0,
+  "screens": [
+   "/design/s5/na"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ra:Shelf",
+  "ko": "시안 Shelf",
+  "group": "배치",
+  "files": [
+   "components/design/s5/ra/shelf.tsx:25"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ra"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ra:Stage",
+  "ko": "시안 Stage",
+  "group": "사진",
+  "files": [
+   "components/design/s5/ra/stage.tsx:7"
+  ],
+  "uses": 4,
+  "use_files": 4,
+  "screens": [
+   "/design/s5/ra"
+  ],
+  "heroui": "없음",
+  "sizes": "h-full",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ra:CaptionLines",
+  "ko": "시안 CaptionLines",
+  "group": "기타",
+  "files": [
+   "components/design/s5/ra/tile.tsx:50"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/s5/ra"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:s5/ra:Tile",
+  "ko": "시안 Tile",
+  "group": "카드와 판",
+  "files": [
+   "components/design/s5/ra/tile.tsx:19"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/s5/ra"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Box",
+  "ko": "시안 Box",
+  "group": "카드와 판",
+  "files": [
+   "components/design/wire/bits.tsx:96"
+  ],
+  "uses": 6,
+  "use_files": 4,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Card",
+  "ko": "시안 Card",
+  "group": "카드와 판",
+  "files": [
+   "components/design/wire/bits.tsx:136"
+  ],
+  "uses": 3,
+  "use_files": 2,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Corner",
+  "ko": "시안 Corner",
+  "group": "상태 표시",
+  "files": [
+   "components/design/wire/bits.tsx:113"
+  ],
+  "uses": 3,
+  "use_files": 3,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "px-2 py-0.5 text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Footer",
+  "ko": "시안 Footer",
+  "group": "이동",
+  "files": [
+   "components/design/wire/bits.tsx:82"
+  ],
+  "uses": 5,
+  "use_files": 4,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2 md:gap-10 py-6 text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Header",
+  "ko": "시안 Header",
+  "group": "이동",
+  "files": [
+   "components/design/wire/bits.tsx:13"
+  ],
+  "uses": 5,
+  "use_files": 4,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "lg:h-16 lg:py-0 min-h-11 px-3 px-4 py-2 text-lg",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:OptInputs",
+  "ko": "시안 OptInputs",
+  "group": "고르기",
+  "files": [
+   "components/design/wire/bits.tsx:74"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Price",
+  "ko": "시안 Price",
+  "group": "기타",
+  "files": [
+   "components/design/wire/bits.tsx:126"
+  ],
+  "uses": 5,
+  "use_files": 4,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Section",
+  "ko": "시안 Section",
+  "group": "배치",
+  "files": [
+   "components/design/wire/bits.tsx:254"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-4",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Taste",
+  "ko": "시안 Taste",
+  "group": "상태 표시",
+  "files": [
+   "components/design/wire/bits.tsx:174"
+  ],
+  "uses": 2,
+  "use_files": 2,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "gap-2.5 gap-3 h-3 h-full text-sm",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "도메인(안에 일반 있음)",
+  "generic": "확인 못 함(표시만)",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ },
+ {
+  "name": "시안:wire:Frame",
+  "ko": "시안 Frame",
+  "group": "기타",
+  "files": [
+   "components/design/wire/frame.tsx:6"
+  ],
+  "uses": 2,
+  "use_files": 1,
+  "screens": [
+   "/design/wire/[screen]"
+  ],
+  "heroui": "없음",
+  "sizes": "확인 못 함(별도 CSS)",
+  "variants": "확인 못 함(표시만)",
+  "states": {
+   "빈": "확인 못 함",
+   "로딩": "확인 못 함",
+   "성공": "확인 못 함",
+   "거절": "확인 못 함",
+   "오류": "확인 못 함",
+   "권한 없음": "확인 못 함",
+   "많음": "확인 못 함",
+   "긴 문자열": "확인 못 함"
+  },
+  "dark": "확인 못 함(표시만)",
+  "behavior": "확인 못 함(표시만)",
+  "domain": "일반",
+  "generic": "",
+  "problems": [],
+  "rulings": [],
+  "zero_use": false,
+  "notes": "시안 · 검토 전용(운영 화면 아님 · 표시만) · uses는 시안 안 JSX 수(객체로 넘긴 곳은 빠짐)",
+  "area": "시안"
+ }
+]

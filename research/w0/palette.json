@@ -1,0 +1,5065 @@
+{
+ "roles": [
+  {
+   "role": "쪽 바탕",
+   "heroui": "--background",
+   "radix_step": "1",
+   "webLight": "#ffffff",
+   "webDark": "#12140f",
+   "adminLight": "#edf2f9",
+   "adminDark": "#0e1218",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.187 0.010 125",
+    "adminLight": "0.959 0.011 257",
+    "adminDark": "0.181 0.014 258"
+   },
+   "tokens": {
+    "web": "--background",
+    "admin": "--page"
+   },
+   "m3_tone": "98 / 6",
+   "differs": [
+    "라이트 #ffffff 대 #edf2f9 (dE 4.2)",
+    "다크 #12140f 대 #0e1218 (dE 2.3)"
+   ],
+   "note": "웹은 쪽 바탕이 --background 흰색, 어드민은 --page 회청이고 --background는 상단바 · 사이드바 흰색이다. 같은 변수 이름이 다른 일을 한다. 어드민 회청은 색상 257로 강조 색상 128과 다르다(규칙 「중립은 같은 색상의 낮은 채도」와 어긋남)"
+  },
+  {
+   "role": "셸 바탕(머리글 · 사이드바)",
+   "heroui": "--background",
+   "radix_step": "1",
+   "webLight": "#ffffff",
+   "webDark": "#12140f",
+   "adminLight": "#ffffff",
+   "adminDark": "#161b23",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.187 0.010 125",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.221 0.017 260"
+   },
+   "m3_tone": "98 / 6",
+   "differs": [
+    "다크 #12140f 대 #161b23 (dE 4.2)"
+   ],
+   "note": "웹은 쪽 바탕과 같은 색, 어드민은 카드와 같은 색"
+  },
+  {
+   "role": "카드",
+   "heroui": "--surface",
+   "radix_step": "2",
+   "webLight": "#ffffff",
+   "webDark": "#1e211a",
+   "adminLight": "#ffffff",
+   "adminDark": "#161b23",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.242 0.014 126",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.221 0.017 260"
+   },
+   "m3_tone": "94 / 12 (surfaceContainer)",
+   "differs": [
+    "다크 #1e211a 대 #161b23 (dE 3.6)"
+   ],
+   "note": "웹 라이트는 쪽 바탕과 같은 흰색이라 테두리로만 갈린다. 어드민 라이트는 회청 쪽 바탕 위 흰 카드와 그림자. 어드민 다크는 카드가 셸과 같은 값"
+  },
+  {
+   "role": "띄운 판(메뉴 · 창)",
+   "heroui": "--overlay",
+   "radix_step": "2",
+   "webLight": "#ffffff",
+   "webDark": "#1e211a",
+   "adminLight": "#ffffff",
+   "adminDark": "#1e2530",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.242 0.014 126",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.263 0.023 259"
+   },
+   "m3_tone": "92 / 17 (surfaceContainerHigh)",
+   "differs": [
+    "다크 #1e211a 대 #1e2530 (dE 4.0)"
+   ],
+   "note": "라이트는 둘 다 HeroUI 기본 흰색. 다크는 웹이 카드와 같고 어드민은 한 단 밝다"
+  },
+  {
+   "role": "판(옅은 칸 · 표 머리 · 읽기 전용 칸)",
+   "heroui": "--surface-secondary",
+   "radix_step": "2-3",
+   "webLight": "#f4f4f4",
+   "webDark": "#282b24",
+   "adminLight": "#f9fafd",
+   "adminDark": "#1b212a",
+   "oklch": {
+    "webLight": "0.967 0.000 -",
+    "webDark": "0.284 0.013 126",
+    "adminLight": "0.985 0.004 271",
+    "adminDark": "0.246 0.019 258"
+   },
+   "m3_tone": "94 / 12",
+   "differs": [
+    "라이트 #f4f4f4 대 #f9fafd (dE 1.9)",
+    "다크 #282b24 대 #1b212a (dE 4.8)"
+   ],
+   "note": "웹 회색(무채) #f4f4f4, 어드민 청회 #f9fafd로 훨씬 옅다. 웹은 같은 값의 --panel · --band를 따로 둔다(다크에서 셋이 갈린다: --panel #21261b)"
+  },
+  {
+   "role": "셋째 면",
+   "heroui": "--surface-tertiary",
+   "radix_step": "3",
+   "webLight": "#eaeaeb",
+   "webDark": "#2e312b",
+   "adminLight": "#f2f4f7",
+   "adminDark": "#222a34",
+   "oklch": {
+    "webLight": "0.937 0.001 -",
+    "webDark": "0.308 0.011 129",
+    "adminLight": "0.966 0.005 258",
+    "adminDark": "0.282 0.022 254"
+   },
+   "differs": [
+    "라이트 #eaeaeb 대 #f2f4f7 (dE 2.9)",
+    "다크 #2e312b 대 #222a34 (dE 4.0)"
+   ],
+   "note": "웹 라이트는 정하지 않아 HeroUI 기본값이 남는다"
+  },
+  {
+   "role": "회색 칸 · 기본 칩",
+   "heroui": "--default",
+   "radix_step": "3",
+   "webLight": "#f4f4f4",
+   "webDark": "#32362f",
+   "adminLight": "#f2f4f7",
+   "adminDark": "#262e39",
+   "oklch": {
+    "webLight": "0.967 0.000 -",
+    "webDark": "0.327 0.013 132",
+    "adminLight": "0.966 0.005 258",
+    "adminDark": "0.298 0.023 256"
+   },
+   "differs": [
+    "라이트 #f4f4f4 대 #f2f4f7 (dE 0.5)",
+    "다크 #32362f 대 #262e39 (dE 4.3)"
+   ],
+   "note": "웹은 판과 같은 값, 어드민은 셋째 면과 같은 값"
+  },
+  {
+   "role": "회색 칸 글자",
+   "heroui": "--default-foreground",
+   "radix_step": "12",
+   "webLight": "#1a1f1e",
+   "webDark": "#dfe4db",
+   "adminLight": "#1d2939",
+   "adminDark": "#e6ebf1",
+   "oklch": {
+    "webLight": "0.234 0.008 182",
+    "webDark": "0.913 0.013 131",
+    "adminLight": "0.278 0.034 256",
+    "adminDark": "0.938 0.010 253"
+   },
+   "differs": [
+    "라이트 #1a1f1e 대 #1d2939 (dE 5.5)",
+    "다크 #dfe4db 대 #e6ebf1 (dE 3.2)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "기본 칩 옅은 칸",
+   "heroui": "--default-soft",
+   "radix_step": "3",
+   "webLight": "#f9f9f9",
+   "webDark": "#282b25",
+   "adminLight": "#f2f4f7",
+   "adminDark": "#262e39",
+   "oklch": {
+    "webLight": "0.982 0.000 - (원값 투명도 0.5, 카드 위에 겹친 색)",
+    "webDark": "0.284 0.012 129 (원값 투명도 0.5, 카드 위에 겹친 색)",
+    "adminLight": "0.966 0.005 258",
+    "adminDark": "0.298 0.023 256"
+   },
+   "differs": [
+    "라이트 #f9f9f9 대 #f2f4f7 (dE 1.6)",
+    "다크 #282b25 대 #262e39 (dE 3.5)"
+   ],
+   "note": "웹은 HeroUI 식(default 50%) 그대로, 어드민은 단색"
+  },
+  {
+   "role": "기본 칩 옅은 글자",
+   "heroui": "--default-soft-foreground",
+   "radix_step": "11-12",
+   "webLight": "#1a1f1e",
+   "webDark": "#dfe4db",
+   "adminLight": "#5e6e82",
+   "adminDark": "#9ba7b6",
+   "oklch": {
+    "webLight": "0.234 0.008 182",
+    "webDark": "0.913 0.013 131",
+    "adminLight": "0.532 0.037 254",
+    "adminDark": "0.724 0.026 254"
+   },
+   "differs": [
+    "라이트 #1a1f1e 대 #5e6e82 (dE 30.1)",
+    "다크 #dfe4db 대 #9ba7b6 (dE 19.2)"
+   ],
+   "note": "웹은 본문색, 어드민은 보조 글자색"
+  },
+  {
+   "role": "강조 면(옅은 강조 칸)",
+   "heroui": "--accent-soft",
+   "radix_step": "3",
+   "webLight": "#e7ecdd",
+   "webDark": "#2a3220",
+   "adminLight": "#e9f2d9",
+   "adminDark": "#2a352f",
+   "oklch": {
+    "webLight": "0.935 0.021 122 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "webDark": "0.304 0.033 128 (원값 투명도 0.12, 카드 위에 겹친 색)",
+    "adminLight": "0.948 0.034 123",
+    "adminDark": "0.317 0.018 161"
+   },
+   "m3_tone": "90 / 30 (primaryContainer)",
+   "differs": [
+    "라이트 #e7ecdd 대 #e9f2d9 (dE 1.9)",
+    "다크 #2a3220 대 #2a352f (dE 2.4)"
+   ],
+   "note": "웹은 HeroUI 식(강조 15% · 다크 12% 투명), 어드민은 단색(다크 18% 섞음). 투명값은 놓인 바탕에 따라 달라진다"
+  },
+  {
+   "role": "강조 면 올림",
+   "heroui": "--accent-soft-hover",
+   "radix_step": "4",
+   "webLight": "#dfe6d2",
+   "webDark": "#2f3722",
+   "adminLight": "#e2eecd",
+   "adminDark": "#313e33",
+   "oklch": {
+    "webLight": "0.914 0.028 123 (원값 투명도 0.2, 카드 위에 겹친 색)",
+    "webDark": "0.323 0.037 125 (원값 투명도 0.16, 카드 위에 겹친 색)",
+    "adminLight": "0.931 0.045 124",
+    "adminDark": "0.348 0.026 149"
+   },
+   "differs": [
+    "라이트 #dfe6d2 대 #e2eecd (dE 2.5)",
+    "다크 #2f3722 대 #313e33 (dE 3.1)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "짙은 강조 면(메뉴 띠 · 첫 화면 칸 · 데모 띠)",
+   "heroui": "없음",
+   "radix_step": "9",
+   "webLight": "#5d811e",
+   "webDark": "#3b4d23",
+   "adminLight": "#5d811e",
+   "adminDark": "#3b4d23",
+   "oklch": {
+    "webLight": "0.556 0.131 128",
+    "webDark": "0.394 0.069 128",
+    "adminLight": "0.556 0.131 128",
+    "adminDark": "0.394 0.069 128"
+   },
+   "tokens": {
+    "web": "--hero",
+    "admin": "--demo-band"
+   },
+   "differs": [],
+   "note": "HeroUI에 없는 역할. 어드민은 데모 띠에만 쓴다. 두 앱 데모 띠 색이 같은 것은 사용자 직접 판정(2026-11-17). 사케에서는 색 띠 메뉴를 뺐다(rulings)"
+  },
+  {
+   "role": "짙은 강조 면 글자",
+   "heroui": "없음",
+   "radix_step": "9 위 글자",
+   "webLight": "#ffffff",
+   "webDark": "#d9e7cb",
+   "adminLight": "#ffffff",
+   "adminDark": "#d9e7cb",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.910 0.040 129",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.910 0.040 129"
+   },
+   "tokens": {
+    "web": "--hero-foreground",
+    "admin": "--demo-band-foreground"
+   },
+   "differs": [],
+   "note": "웹 라이트 4.54라 더 옅은 보조 글자를 둘 자리가 없다(CSS 주석)"
+  },
+  {
+   "role": "지금 위치(사이드바 · 고른 줄)",
+   "heroui": "없음",
+   "radix_step": "3",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "#f0f7e3",
+   "adminDark": "#28322e",
+   "oklch": {
+    "adminLight": "0.965 0.027 123",
+    "adminDark": "0.306 0.015 169"
+   },
+   "tokens": {
+    "web": "없음",
+    "admin": "--nav-active"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "어드민에만 있다. 웹은 밑줄 · 강조색 글자"
+  },
+  {
+   "role": "글자",
+   "heroui": "--foreground",
+   "radix_step": "12",
+   "webLight": "#1a1f1e",
+   "webDark": "#dfe4db",
+   "adminLight": "#1d2939",
+   "adminDark": "#e6ebf1",
+   "oklch": {
+    "webLight": "0.234 0.008 182",
+    "webDark": "0.913 0.013 131",
+    "adminLight": "0.278 0.034 256",
+    "adminDark": "0.938 0.010 253"
+   },
+   "m3_tone": "10 / 90",
+   "differs": [
+    "라이트 #1a1f1e 대 #1d2939 (dE 5.5)",
+    "다크 #dfe4db 대 #e6ebf1 (dE 3.2)"
+   ],
+   "note": "웹은 초록 기운 먹, 어드민은 남색 기운 먹"
+  },
+  {
+   "role": "보조 글자",
+   "heroui": "--muted",
+   "radix_step": "11",
+   "webLight": "#5b6461",
+   "webDark": "#a9aca5",
+   "adminLight": "#5e6e82",
+   "adminDark": "#9ba7b6",
+   "oklch": {
+    "webLight": "0.494 0.012 174",
+    "webDark": "0.740 0.010 126",
+    "adminLight": "0.532 0.037 254",
+    "adminDark": "0.724 0.026 254"
+   },
+   "m3_tone": "30 / 80 (onSurfaceVariant)",
+   "differs": [
+    "라이트 #5b6461 대 #5e6e82 (dE 5.3)",
+    "다크 #a9aca5 대 #9ba7b6 (dE 3.7)"
+   ],
+   "note": "웹은 녹회, 어드민은 청회"
+  },
+  {
+   "role": "셸 글자 · 이름표",
+   "heroui": "없음",
+   "radix_step": "11",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "#344054",
+   "adminDark": "#c8d1dc",
+   "oklch": {
+    "adminLight": "0.369 0.038 261",
+    "adminDark": "0.857 0.018 253"
+   },
+   "tokens": {
+    "web": "없음",
+    "admin": "--nav-foreground"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "어드민에만 있다(TailAdmin 실측). 웹은 본문색"
+  },
+  {
+   "role": "자리표시 글자",
+   "heroui": "--field-placeholder",
+   "radix_step": "11",
+   "webLight": "#5b6461",
+   "webDark": "#a9aca5",
+   "adminLight": "#5e6e82",
+   "adminDark": "#9ba7b6",
+   "oklch": {
+    "webLight": "0.494 0.012 174",
+    "webDark": "0.740 0.010 126",
+    "adminLight": "0.532 0.037 254",
+    "adminDark": "0.724 0.026 254"
+   },
+   "differs": [
+    "라이트 #5b6461 대 #5e6e82 (dE 5.3)",
+    "다크 #a9aca5 대 #9ba7b6 (dE 3.7)"
+   ],
+   "note": "둘 다 보조 글자와 같은 값. Radix는 10단계를 쓰지만 AA 미달"
+  },
+  {
+   "role": "경계(카드 · 상자)",
+   "heroui": "--border",
+   "radix_step": "6",
+   "webLight": "#dcdcdc",
+   "webDark": "#32362f",
+   "adminLight": "#e4e7ec",
+   "adminDark": "#2a323d",
+   "oklch": {
+    "webLight": "0.894 0.000 -",
+    "webDark": "0.327 0.013 132",
+    "adminLight": "0.927 0.007 261",
+    "adminDark": "0.314 0.023 256"
+   },
+   "m3_tone": "80 / 30 (outlineVariant)",
+   "differs": [
+    "라이트 #dcdcdc 대 #e4e7ec (dE 3.3)",
+    "다크 #32362f 대 #2a323d (dE 3.4)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "구분선",
+   "heroui": "--separator",
+   "radix_step": "6 (Radix는 a6)",
+   "webLight": "#ececec",
+   "webDark": "#242720",
+   "adminLight": "#edf2f9",
+   "adminDark": "#222a34",
+   "oklch": {
+    "webLight": "0.943 0.000 -",
+    "webDark": "0.267 0.013 126",
+    "adminLight": "0.959 0.011 257",
+    "adminDark": "0.282 0.022 254"
+   },
+   "differs": [
+    "라이트 #ececec 대 #edf2f9 (dE 2.0)",
+    "다크 #242720 대 #222a34 (dE 3.5)"
+   ],
+   "note": "웹 · 어드민 모두 경계보다 옅다"
+  },
+  {
+   "role": "입력 바탕",
+   "heroui": "--field-background",
+   "radix_step": "1-2",
+   "webLight": "#ffffff",
+   "webDark": "#1e211a",
+   "adminLight": "#ffffff",
+   "adminDark": "#10151c",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.242 0.014 126",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.194 0.016 257"
+   },
+   "differs": [
+    "다크 #1e211a 대 #10151c (dE 5.5)"
+   ],
+   "note": "다크: 웹은 카드와 같고 어드민은 카드보다 어둡다"
+  },
+  {
+   "role": "입력 글자",
+   "heroui": "--field-foreground",
+   "radix_step": "12",
+   "webLight": "#18181b",
+   "webDark": "#dfe4db",
+   "adminLight": "#18181b",
+   "adminDark": "#e6ebf1",
+   "oklch": {
+    "webLight": "0.210 0.006 286",
+    "webDark": "0.913 0.013 131",
+    "adminLight": "0.210 0.006 286",
+    "adminDark": "0.938 0.010 253"
+   },
+   "differs": [
+    "다크 #dfe4db 대 #e6ebf1 (dE 3.2)"
+   ],
+   "note": "라이트에서 둘 다 앱 본문색이 아니라 HeroUI 기본 #18181b가 남아 있다(덮지 않음)"
+  },
+  {
+   "role": "입력 경계",
+   "heroui": "--field-border",
+   "radix_step": "7 (3:1을 채우려면 9)",
+   "webLight": "#949493",
+   "webDark": "#757971",
+   "adminLight": "#878f9f",
+   "adminDark": "#6b7788",
+   "oklch": {
+    "webLight": "0.666 0.001 -",
+    "webDark": "0.570 0.013 129",
+    "adminLight": "0.649 0.026 264",
+    "adminDark": "0.565 0.030 257"
+   },
+   "m3_tone": "50 / 60 (outline)",
+   "differs": [
+    "라이트 #949493 대 #878f9f (dE 3.2)",
+    "다크 #757971 대 #6b7788 (dE 4.0)"
+   ],
+   "note": "어드민 라이트 #878f9f는 회청 쪽 바탕 위 2.89로 미달 → S0에서 #828b9b(3.05)로 고쳤다(kriedombu-ui 테마.css). 여기 값은 앱 원본"
+  },
+  {
+   "role": "보조 단추 선",
+   "heroui": "없음",
+   "radix_step": "7",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "#d0d5dd",
+   "adminDark": "#3a4452",
+   "oklch": {
+    "adminLight": "0.872 0.012 260",
+    "adminDark": "0.383 0.027 257"
+   },
+   "tokens": {
+    "web": "없음",
+    "admin": "--control-line"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "어드민에만 있다. 웹 outline 단추는 HeroUI 기본(--border)"
+  },
+  {
+   "role": "강조",
+   "heroui": "--accent",
+   "radix_step": "9",
+   "webLight": "#5d811e",
+   "webDark": "#86ac4f",
+   "adminLight": "#56771c",
+   "adminDark": "#9ac059",
+   "oklch": {
+    "webLight": "0.556 0.131 128",
+    "webDark": "0.696 0.129 128",
+    "adminLight": "0.525 0.122 128",
+    "adminDark": "0.758 0.138 126"
+   },
+   "m3_tone": "40 / 80",
+   "differs": [
+    "라이트 #5d811e 대 #56771c (dE 3.2)",
+    "다크 #86ac4f 대 #9ac059 (dE 6.3)"
+   ],
+   "note": "같은 색상 128, 밝기만 다르다. 원색 #76a612에서 AA로 낮춘 값(WEB:100 · ADM:36 [세션]). 다크 값은 어드민이 더 밝고 선명하다"
+  },
+  {
+   "role": "강조 위 글자",
+   "heroui": "--accent-foreground",
+   "radix_step": "9 위 글자",
+   "webLight": "#ffffff",
+   "webDark": "#111214",
+   "adminLight": "#ffffff",
+   "adminDark": "#0d1405",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.182 0.004 264",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.179 0.032 129"
+   },
+   "m3_tone": "100 / 20",
+   "differs": [
+    "다크 #111214 대 #0d1405 (dE 3.5)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "강조 올림",
+   "heroui": "--accent-hover",
+   "radix_step": "10",
+   "webLight": "#506f19",
+   "webDark": "#799b4a",
+   "adminLight": "#496517",
+   "adminDark": "#aaca72",
+   "oklch": {
+    "webLight": "0.500 0.117 128",
+    "webDark": "0.645 0.116 128",
+    "adminLight": "0.468 0.108 128",
+    "adminDark": "0.795 0.120 125"
+   },
+   "differs": [
+    "라이트 #506f19 대 #496517 (dE 3.3)",
+    "다크 #799b4a 대 #aaca72 (dE 15.0)"
+   ],
+   "note": "라이트는 둘 다 어두워지고, 다크는 웹이 어두워지고 어드민이 밝아진다(방향 반대)"
+  },
+  {
+   "role": "강조색 글자 · 링크",
+   "heroui": "--link",
+   "radix_step": "11",
+   "webLight": "#577a15",
+   "webDark": "#add37c",
+   "adminLight": "#56771c",
+   "adminDark": "#9ac059",
+   "oklch": {
+    "webLight": "0.534 0.130 128",
+    "webDark": "0.819 0.121 128",
+    "adminLight": "0.525 0.122 128",
+    "adminDark": "0.758 0.138 126"
+   },
+   "differs": [
+    "라이트 #577a15 대 #56771c (dE 1.1)",
+    "다크 #add37c 대 #9ac059 (dE 6.4)"
+   ],
+   "note": "웹은 강조와 따로(라이트 더 어둡게, 다크 더 밝게), 어드민은 강조와 같은 값. 다크에서 웹 #add37c와 본문의 차가 1.3배라 밑줄 없이는 글자와 갈리지 않는다(checks)"
+  },
+  {
+   "role": "옅은 강조 글자",
+   "heroui": "--accent-soft-foreground",
+   "radix_step": "11",
+   "webLight": "#55673d",
+   "webDark": "#bfdf97",
+   "adminLight": "#496517",
+   "adminDark": "#adcd7d",
+   "oklch": {
+    "webLight": "0.488 0.067 128",
+    "webDark": "0.863 0.101 128",
+    "adminLight": "0.468 0.108 128",
+    "adminDark": "0.806 0.111 127"
+   },
+   "differs": [
+    "라이트 #55673d 대 #496517 (dE 4.6)",
+    "다크 #bfdf97 대 #adcd7d (dE 5.8)"
+   ],
+   "note": "웹 라이트는 채도를 낮춘 올리브"
+  },
+  {
+   "role": "초점 고리",
+   "heroui": "--focus",
+   "radix_step": "8 (3:1을 채우려면 9)",
+   "webLight": "#5d811e",
+   "webDark": "#86ac4f",
+   "adminLight": "#56771c",
+   "adminDark": "#9ac059",
+   "oklch": {
+    "webLight": "0.556 0.131 128",
+    "webDark": "0.696 0.129 128",
+    "adminLight": "0.525 0.122 128",
+    "adminDark": "0.758 0.138 126"
+   },
+   "differs": [
+    "라이트 #5d811e 대 #56771c (dE 3.2)",
+    "다크 #86ac4f 대 #9ac059 (dE 6.3)"
+   ],
+   "note": "둘 다 강조와 같은 값"
+  },
+  {
+   "role": "채움 단추",
+   "heroui": "--action",
+   "radix_step": "9",
+   "webLight": "#5d811e",
+   "webDark": "#3b4d23",
+   "adminLight": "#56771c",
+   "adminDark": "#9ac059",
+   "oklch": {
+    "webLight": "0.556 0.131 128",
+    "webDark": "0.394 0.069 128",
+    "adminLight": "0.525 0.122 128",
+    "adminDark": "0.758 0.138 126"
+   },
+   "m3_tone": "라이트 primary 40 · 다크 primaryContainer 30(웹) 또는 primary 80(어드민)",
+   "differs": [
+    "라이트 #5d811e 대 #56771c (dE 3.2)",
+    "다크 #3b4d23 대 #9ac059 (dE 37.1)"
+   ],
+   "note": "다크가 갈린다: 웹은 짙은 칸(톤 30), 어드민은 밝은 강조. 판정 대기(dark_fill_button)"
+  },
+  {
+   "role": "채움 단추 글자",
+   "heroui": "--action-foreground",
+   "radix_step": "9 위 글자",
+   "webLight": "#ffffff",
+   "webDark": "#d9e7cb",
+   "adminLight": "#ffffff",
+   "adminDark": "#0d1405",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.910 0.040 129",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.179 0.032 129"
+   },
+   "differs": [
+    "다크 #d9e7cb 대 #0d1405 (dE 73.1)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "채움 단추 올림",
+   "heroui": "--action-hover",
+   "radix_step": "10",
+   "webLight": "#506f19",
+   "webDark": "#47582e",
+   "adminLight": "#496517",
+   "adminDark": "#aaca72",
+   "oklch": {
+    "webLight": "0.500 0.117 128",
+    "webDark": "0.435 0.067 127",
+    "adminLight": "0.468 0.108 128",
+    "adminDark": "0.795 0.120 125"
+   },
+   "differs": [
+    "라이트 #506f19 대 #496517 (dE 3.3)",
+    "다크 #47582e 대 #aaca72 (dE 36.4)"
+   ],
+   "note": "다크에서 웹은 한 단 밝게(톤 35), 어드민도 밝게"
+  },
+  {
+   "role": "성공 채움",
+   "heroui": "--success",
+   "radix_step": "9",
+   "webLight": "#17c964",
+   "webDark": "#17c964",
+   "adminLight": "#038148",
+   "adminDark": "#4cc38a",
+   "oklch": {
+    "webLight": "0.733 0.193 151",
+    "webDark": "0.733 0.193 151",
+    "adminLight": "0.530 0.131 155",
+    "adminDark": "0.735 0.136 159"
+   },
+   "differs": [
+    "라이트 #17c964 대 #038148 (dE 21.3)",
+    "다크 #17c964 대 #4cc38a (dE 6.2)"
+   ],
+   "note": "웹은 HeroUI 기본(채도 높은 초록)이 그대로 남고 어드민은 짙은 초록. 어드민 다크는 #4cc38a"
+  },
+  {
+   "role": "성공 채움 글자",
+   "heroui": "--success-foreground",
+   "radix_step": "9 위 글자",
+   "webLight": "#18181b",
+   "webDark": "#18181b",
+   "adminLight": "#18181b",
+   "adminDark": "#18181b",
+   "oklch": {
+    "webLight": "0.210 0.006 286",
+    "webDark": "0.210 0.006 286",
+    "adminLight": "0.210 0.006 286",
+    "adminDark": "0.210 0.006 286"
+   },
+   "differs": [],
+   "note": "성공 · 주의는 두 앱 모두 HeroUI 기본 #18181b. 어드민 라이트 성공 채움은 3.58로 4.5에 못 미친다(아무도 정하지 않은 짝 · 화면에서 쓰는 곳이 있는지는 확인 못 함)"
+  },
+  {
+   "role": "성공 옅은 칸",
+   "heroui": "--success-soft",
+   "radix_step": "3",
+   "webLight": "#dcf7e8",
+   "webDark": "#1d3522",
+   "adminLight": "#ecfdf3",
+   "adminDark": "#1f2f31",
+   "oklch": {
+    "webLight": "0.952 0.035 161 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "webDark": "0.303 0.046 150 (원값 투명도 0.12, 카드 위에 겹친 색)",
+    "adminLight": "0.979 0.022 160",
+    "adminDark": "0.292 0.022 206"
+   },
+   "differs": [
+    "라이트 #dcf7e8 대 #ecfdf3 (dE 2.9)",
+    "다크 #1d3522 대 #1f2f31 (dE 4.0)"
+   ],
+   "note": "웹은 HeroUI 식(투명), 어드민은 단색"
+  },
+  {
+   "role": "성공 옅은 글자",
+   "heroui": "--success-soft-foreground",
+   "radix_step": "11",
+   "webLight": "#1d7744",
+   "webDark": "#6fd59a",
+   "adminLight": "#038148",
+   "adminDark": "#5fd39a",
+   "oklch": {
+    "webLight": "0.505 0.116 154",
+    "webDark": "0.796 0.129 156",
+    "adminLight": "0.530 0.131 155",
+    "adminDark": "0.785 0.135 160"
+   },
+   "differs": [
+    "라이트 #1d7744 대 #038148 (dE 3.0)",
+    "다크 #6fd59a 대 #5fd39a (dE 1.4)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "주의 채움",
+   "heroui": "--warning",
+   "radix_step": "9",
+   "webLight": "#f5a524",
+   "webDark": "#f7b750",
+   "adminLight": "#f5a524",
+   "adminDark": "#f7b750",
+   "oklch": {
+    "webLight": "0.782 0.158 72",
+    "webDark": "0.820 0.139 76",
+    "adminLight": "0.782 0.158 72",
+    "adminDark": "0.820 0.139 76"
+   },
+   "differs": [],
+   "note": "두 앱 모두 HeroUI 기본 주황. 두 모드 모두 같은 값"
+  },
+  {
+   "role": "주의 채움 글자",
+   "heroui": "--warning-foreground",
+   "radix_step": "9 위 글자",
+   "webLight": "#18181b",
+   "webDark": "#18181b",
+   "adminLight": "#18181b",
+   "adminDark": "#18181b",
+   "oklch": {
+    "webLight": "0.210 0.006 286",
+    "webDark": "0.210 0.006 286",
+    "adminLight": "0.210 0.006 286",
+    "adminDark": "0.210 0.006 286"
+   },
+   "differs": [],
+   "note": ""
+  },
+  {
+   "role": "주의 옅은 칸",
+   "heroui": "--warning-soft",
+   "radix_step": "3",
+   "webLight": "#fef2de",
+   "webDark": "#383320",
+   "adminLight": "#fffaeb",
+   "adminDark": "#2c2b2c",
+   "oklch": {
+    "webLight": "0.965 0.029 81 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "webDark": "0.321 0.032 95 (원값 투명도 0.12, 카드 위에 겹친 색)",
+    "adminLight": "0.985 0.020 92",
+    "adminDark": "0.291 0.002 326"
+   },
+   "differs": [
+    "라이트 #fef2de 대 #fffaeb (dE 2.2)",
+    "다크 #383320 대 #2c2b2c (dE 4.5)"
+   ],
+   "note": "웹은 HeroUI 식(투명), 어드민은 단색"
+  },
+  {
+   "role": "주의 옅은 글자",
+   "heroui": "--warning-soft-foreground",
+   "radix_step": "11",
+   "webLight": "#7a5212",
+   "webDark": "#f2c46b",
+   "adminLight": "#b75602",
+   "adminDark": "#f0b35b",
+   "oklch": {
+    "webLight": "0.472 0.092 73",
+    "webDark": "0.843 0.120 82",
+    "adminLight": "0.564 0.147 51",
+    "adminDark": "0.807 0.126 74"
+   },
+   "differs": [
+    "라이트 #7a5212 대 #b75602 (dE 11.7)",
+    "다크 #f2c46b 대 #f0b35b (dE 4.1)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "위험 채움",
+   "heroui": "--danger",
+   "radix_step": "9",
+   "webLight": "#c51e21",
+   "webDark": "#ff7b72",
+   "adminLight": "#d22c1f",
+   "adminDark": "#ff7b72",
+   "oklch": {
+    "webLight": "0.530 0.200 27",
+    "webDark": "0.734 0.163 26",
+    "adminLight": "0.562 0.203 30",
+    "adminDark": "0.734 0.163 26"
+   },
+   "differs": [
+    "라이트 #c51e21 대 #d22c1f (dE 3.4)"
+   ],
+   "note": "다크는 두 앱이 같은 값. 어드민은 오류 글에 --danger(56곳)를, 웹은 --danger-soft-foreground(31곳)를 쓴다(tsx 세기)"
+  },
+  {
+   "role": "위험 채움 글자",
+   "heroui": "--danger-foreground",
+   "radix_step": "9 위 글자",
+   "webLight": "#fcfcfc",
+   "webDark": "#060607",
+   "adminLight": "#fcfcfc",
+   "adminDark": "#1b0a09",
+   "oklch": {
+    "webLight": "0.991 0.000 -",
+    "webDark": "0.123 0.003 286",
+    "adminLight": "0.991 0.000 -",
+    "adminDark": "0.171 0.030 24"
+   },
+   "differs": [
+    "다크 #060607 대 #1b0a09 (dE 5.7)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "위험 옅은 칸",
+   "heroui": "--danger-soft",
+   "radix_step": "3",
+   "webLight": "#f6ddde",
+   "webDark": "#402f27",
+   "adminLight": "#fef3f2",
+   "adminDark": "#33282e",
+   "oklch": {
+    "webLight": "0.918 0.028 15 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "webDark": "0.322 0.029 46 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "adminLight": "0.972 0.012 24",
+    "adminDark": "0.292 0.019 344"
+   },
+   "differs": [
+    "라이트 #f6ddde 대 #fef3f2 (dE 5.7)",
+    "다크 #402f27 대 #33282e (dE 4.0)"
+   ],
+   "note": "웹은 HeroUI 식(투명), 어드민은 단색"
+  },
+  {
+   "role": "위험 옅은 글자",
+   "heroui": "--danger-soft-foreground",
+   "radix_step": "11",
+   "webLight": "#a3201b",
+   "webDark": "#ff9a92",
+   "adminLight": "#d22c1f",
+   "adminDark": "#ff8f87",
+   "oklch": {
+    "webLight": "0.466 0.168 28",
+    "webDark": "0.788 0.122 25",
+    "adminLight": "0.562 0.203 30",
+    "adminDark": "0.769 0.137 25"
+   },
+   "differs": [
+    "라이트 #a3201b 대 #d22c1f (dE 10.2)",
+    "다크 #ff9a92 대 #ff8f87 (dE 2.5)"
+   ],
+   "note": ""
+  },
+  {
+   "role": "안내 채움",
+   "heroui": "없음",
+   "radix_step": "9 (blue)",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "없음",
+   "adminDark": "없음",
+   "oklch": {},
+   "differs": [],
+   "note": "HeroUI 3.2.6과 두 앱 모두 안내(info) 토큰이 없다. 안내 · 진행은 --accent-soft로 대신한다. 새 값은 만들지 않았다 — 안내를 강조로 대신할지 따로 둘지는 사람이 정한다"
+  },
+  {
+   "role": "안내 옅은 칸(지금은 강조 면으로 대신)",
+   "heroui": "--accent-soft",
+   "radix_step": "3",
+   "webLight": "#e7ecdd",
+   "webDark": "#2a3220",
+   "adminLight": "#e9f2d9",
+   "adminDark": "#2a352f",
+   "oklch": {
+    "webLight": "0.935 0.021 122 (원값 투명도 0.15, 카드 위에 겹친 색)",
+    "webDark": "0.304 0.033 128 (원값 투명도 0.12, 카드 위에 겹친 색)",
+    "adminLight": "0.948 0.034 123",
+    "adminDark": "0.317 0.018 161"
+   },
+   "differs": [
+    "라이트 #e7ecdd 대 #e9f2d9 (dE 1.9)",
+    "다크 #2a3220 대 #2a352f (dE 2.4)"
+   ],
+   "note": "위와 같음"
+  },
+  {
+   "role": "안내 옅은 글자(지금은 옅은 강조 글자로 대신)",
+   "heroui": "--accent-soft-foreground",
+   "radix_step": "11",
+   "webLight": "#55673d",
+   "webDark": "#bfdf97",
+   "adminLight": "#496517",
+   "adminDark": "#adcd7d",
+   "oklch": {
+    "webLight": "0.488 0.067 128",
+    "webDark": "0.863 0.101 128",
+    "adminLight": "0.468 0.108 128",
+    "adminDark": "0.806 0.111 127"
+   },
+   "differs": [
+    "라이트 #55673d 대 #496517 (dE 4.6)",
+    "다크 #bfdf97 대 #adcd7d (dE 5.8)"
+   ],
+   "note": "위와 같음"
+  },
+  {
+   "role": "고른 칸(세그먼트)",
+   "heroui": "--segment",
+   "radix_step": "3",
+   "webLight": "#ffffff",
+   "webDark": "#444841",
+   "adminLight": "#ffffff",
+   "adminDark": "#46464c",
+   "oklch": {
+    "webLight": "1.000 0.000 -",
+    "webDark": "0.396 0.013 132",
+    "adminLight": "1.000 0.000 -",
+    "adminDark": "0.396 0.010 286"
+   },
+   "differs": [
+    "다크 #444841 대 #46464c (dE 2.2)"
+   ],
+   "note": "HeroUI 기본(라이트 흰색). 다크는 웹이 톤 30, 어드민은 HeroUI 기본이 남음"
+  },
+  {
+   "role": "그림 위 배지",
+   "heroui": "없음",
+   "radix_step": "9",
+   "webLight": "#1d7744",
+   "webDark": "#1d7744",
+   "adminLight": "없음",
+   "adminDark": "없음",
+   "oklch": {
+    "webLight": "0.505 0.116 154",
+    "webDark": "0.505 0.116 154"
+   },
+   "tokens": {
+    "web": "--badge",
+    "admin": "없음"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "웹에만 있다"
+  },
+  {
+   "role": "차트 주의 계열",
+   "heroui": "없음",
+   "radix_step": "9-11",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "#af7f3e",
+   "adminDark": "#f7b750",
+   "oklch": {
+    "adminLight": "0.631 0.101 72",
+    "adminDark": "0.820 0.139 76"
+   },
+   "tokens": {
+    "web": "없음",
+    "admin": "--chart-warning"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "어드민에만 있다"
+  },
+  {
+   "role": "차트 완료 계열",
+   "heroui": "없음",
+   "radix_step": "9-11",
+   "webLight": "없음",
+   "webDark": "없음",
+   "adminLight": "#196646",
+   "adminDark": "#4cc38a",
+   "oklch": {
+    "adminLight": "0.456 0.090 161",
+    "adminDark": "0.735 0.136 159"
+   },
+   "tokens": {
+    "web": "없음",
+    "admin": "--chart-success"
+   },
+   "differs": [
+    "라이트 한쪽에만 있음",
+    "다크 한쪽에만 있음"
+   ],
+   "note": "어드민에만 있다"
+  },
+  {
+   "role": "뒷배경(창 뒤)",
+   "heroui": "--backdrop",
+   "radix_step": "black-a6 / black-a8",
+   "webLight": "#7f7f7f",
+   "webDark": "#0c0d0a",
+   "adminLight": "#7f7f7f",
+   "adminDark": "#080a0e",
+   "oklch": {
+    "webLight": "0.596 0.000 - (원값 투명도 0.5, 카드 위에 겹친 색)",
+    "webDark": "0.157 0.006 122 (원값 투명도 0.6, 카드 위에 겹친 색)",
+    "adminLight": "0.596 0.000 - (원값 투명도 0.5, 카드 위에 겹친 색)",
+    "adminDark": "0.144 0.009 263 (원값 투명도 0.6, 카드 위에 겹친 색)"
+   },
+   "differs": [],
+   "note": "두 앱 모두 HeroUI 기본 정의. 어드민 다크만 같은 값을 다시 적음. hex는 카드 위에 겹친 색이라 다크 값의 차이는 카드 색 차이다"
+  }
+ ],
+ "area": [
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "accounts",
+   "height": 900,
+   "neutral": 95.06,
+   "accent": 4.48,
+   "status": 0.36,
+   "other": 0.1,
+   "accent_without_demo_band": 0.96,
+   "first_screen_accent_without_demo_band": 0.96,
+   "vivid_C_over_0_1": 3.43,
+   "vivid_without_demo_band": 0.08,
+   "first_screen_vivid_without_demo_band": 0.08,
+   "mean_chroma": 0.0055,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "accounts_acc_gaon",
+   "height": 2897,
+   "neutral": 98.19,
+   "accent": 1.36,
+   "status": 0.26,
+   "other": 0.18,
+   "accent_without_demo_band": 0.26,
+   "first_screen_accent_without_demo_band": 0.78,
+   "vivid_C_over_0_1": 1.05,
+   "vivid_without_demo_band": 0.01,
+   "first_screen_vivid_without_demo_band": 0.03,
+   "mean_chroma": 0.0035,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "config",
+   "height": 900,
+   "neutral": 96.28,
+   "accent": 3.59,
+   "status": 0.12,
+   "other": 0.0,
+   "accent_without_demo_band": 0.04,
+   "first_screen_accent_without_demo_band": 0.04,
+   "vivid_C_over_0_1": 3.36,
+   "vivid_without_demo_band": 0.01,
+   "first_screen_vivid_without_demo_band": 0.01,
+   "mean_chroma": 0.0051,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "faqs",
+   "height": 900,
+   "neutral": 95.12,
+   "accent": 4.71,
+   "status": 0.17,
+   "other": 0.0,
+   "accent_without_demo_band": 1.2,
+   "first_screen_accent_without_demo_band": 1.2,
+   "vivid_C_over_0_1": 3.63,
+   "vivid_without_demo_band": 0.29,
+   "first_screen_vivid_without_demo_band": 0.29,
+   "mean_chroma": 0.0039,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "home",
+   "height": 900,
+   "neutral": 94.48,
+   "accent": 4.37,
+   "status": 0.79,
+   "other": 0.37,
+   "accent_without_demo_band": 0.84,
+   "first_screen_accent_without_demo_band": 0.84,
+   "vivid_C_over_0_1": 3.38,
+   "vivid_without_demo_band": 0.03,
+   "first_screen_vivid_without_demo_band": 0.03,
+   "mean_chroma": 0.0033,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "orders",
+   "height": 1199,
+   "neutral": 93.81,
+   "accent": 3.99,
+   "status": 1.44,
+   "other": 0.76,
+   "accent_without_demo_band": 1.36,
+   "first_screen_accent_without_demo_band": 1.54,
+   "vivid_C_over_0_1": 2.6,
+   "vivid_without_demo_band": 0.08,
+   "first_screen_vivid_without_demo_band": 0.05,
+   "mean_chroma": 0.004,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "orders_or_03",
+   "height": 1036,
+   "neutral": 95.41,
+   "accent": 4.13,
+   "status": 0.31,
+   "other": 0.15,
+   "accent_without_demo_band": 1.08,
+   "first_screen_accent_without_demo_band": 1.2,
+   "vivid_C_over_0_1": 3.18,
+   "vivid_without_demo_band": 0.28,
+   "first_screen_vivid_without_demo_band": 0.31,
+   "mean_chroma": 0.0037,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "products",
+   "height": 1685,
+   "neutral": 95.56,
+   "accent": 3.13,
+   "status": 0.89,
+   "other": 0.42,
+   "accent_without_demo_band": 1.25,
+   "first_screen_accent_without_demo_band": 1.67,
+   "vivid_C_over_0_1": 1.97,
+   "vivid_without_demo_band": 0.19,
+   "first_screen_vivid_without_demo_band": 0.27,
+   "mean_chroma": 0.0037,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "products_bd_0701",
+   "height": 1464,
+   "neutral": 97.09,
+   "accent": 2.68,
+   "status": 0.16,
+   "other": 0.07,
+   "accent_without_demo_band": 0.5,
+   "first_screen_accent_without_demo_band": 0.8,
+   "vivid_C_over_0_1": 2.07,
+   "vivid_without_demo_band": 0.01,
+   "first_screen_vivid_without_demo_band": 0.02,
+   "mean_chroma": 0.0048,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "products_new",
+   "height": 1722,
+   "neutral": 97.49,
+   "accent": 2.4,
+   "status": 0.1,
+   "other": 0.01,
+   "accent_without_demo_band": 0.55,
+   "first_screen_accent_without_demo_band": 0.99,
+   "vivid_C_over_0_1": 1.84,
+   "vivid_without_demo_band": 0.09,
+   "first_screen_vivid_without_demo_band": 0.15,
+   "mean_chroma": 0.0048,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "quotes",
+   "height": 900,
+   "neutral": 95.25,
+   "accent": 4.46,
+   "status": 0.25,
+   "other": 0.05,
+   "accent_without_demo_band": 0.94,
+   "first_screen_accent_without_demo_band": 0.94,
+   "vivid_C_over_0_1": 3.42,
+   "vivid_without_demo_band": 0.07,
+   "first_screen_vivid_without_demo_band": 0.07,
+   "mean_chroma": 0.006,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 1280,
+   "page": "stats",
+   "height": 1102,
+   "neutral": 94.3,
+   "accent": 5.24,
+   "status": 0.46,
+   "other": 0.0,
+   "accent_without_demo_band": 2.41,
+   "first_screen_accent_without_demo_band": 2.81,
+   "vivid_C_over_0_1": 4.41,
+   "vivid_without_demo_band": 1.72,
+   "first_screen_vivid_without_demo_band": 2.04,
+   "mean_chroma": 0.0055,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "accounts",
+   "height": 800,
+   "neutral": 93.44,
+   "accent": 5.18,
+   "status": 1.0,
+   "other": 0.39,
+   "accent_without_demo_band": 0.71,
+   "first_screen_accent_without_demo_band": 0.71,
+   "vivid_C_over_0_1": 4.56,
+   "vivid_without_demo_band": 0.33,
+   "first_screen_vivid_without_demo_band": 0.33,
+   "mean_chroma": 0.0062,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "accounts_acc_gaon",
+   "height": 3563,
+   "neutral": 98.7,
+   "accent": 1.04,
+   "status": 0.17,
+   "other": 0.09,
+   "accent_without_demo_band": 0.03,
+   "first_screen_accent_without_demo_band": 0.01,
+   "vivid_C_over_0_1": 0.97,
+   "vivid_without_demo_band": 0.01,
+   "first_screen_vivid_without_demo_band": 0.06,
+   "mean_chroma": 0.0028,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "config",
+   "height": 1062,
+   "neutral": 96.42,
+   "accent": 3.39,
+   "status": 0.19,
+   "other": 0.0,
+   "accent_without_demo_band": 0.0,
+   "first_screen_accent_without_demo_band": 0.0,
+   "vivid_C_over_0_1": 3.2,
+   "vivid_without_demo_band": 0.0,
+   "first_screen_vivid_without_demo_band": 0.0,
+   "mean_chroma": 0.004,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "faqs",
+   "height": 843,
+   "neutral": 94.1,
+   "accent": 5.65,
+   "status": 0.25,
+   "other": 0.0,
+   "accent_without_demo_band": 1.45,
+   "first_screen_accent_without_demo_band": 1.46,
+   "vivid_C_over_0_1": 5.07,
+   "vivid_without_demo_band": 1.09,
+   "first_screen_vivid_without_demo_band": 1.1,
+   "mean_chroma": 0.0052,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "home",
+   "height": 1713,
+   "neutral": 95.88,
+   "accent": 2.14,
+   "status": 1.3,
+   "other": 0.68,
+   "accent_without_demo_band": 0.03,
+   "first_screen_accent_without_demo_band": 0.05,
+   "vivid_C_over_0_1": 2.01,
+   "vivid_without_demo_band": 0.02,
+   "first_screen_vivid_without_demo_band": 0.02,
+   "mean_chroma": 0.0033,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "orders",
+   "height": 1403,
+   "neutral": 94.4,
+   "accent": 4.06,
+   "status": 1.52,
+   "other": 0.03,
+   "accent_without_demo_band": 1.54,
+   "first_screen_accent_without_demo_band": 1.01,
+   "vivid_C_over_0_1": 2.6,
+   "vivid_without_demo_band": 0.17,
+   "first_screen_vivid_without_demo_band": 0.0,
+   "mean_chroma": 0.0046,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "orders_or_03",
+   "height": 1688,
+   "neutral": 96.3,
+   "accent": 2.89,
+   "status": 0.48,
+   "other": 0.33,
+   "accent_without_demo_band": 0.78,
+   "first_screen_accent_without_demo_band": 1.5,
+   "vivid_C_over_0_1": 2.57,
+   "vivid_without_demo_band": 0.56,
+   "first_screen_vivid_without_demo_band": 1.1,
+   "mean_chroma": 0.0046,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "products",
+   "height": 1869,
+   "neutral": 95.54,
+   "accent": 3.49,
+   "status": 0.95,
+   "other": 0.01,
+   "accent_without_demo_band": 1.59,
+   "first_screen_accent_without_demo_band": 1.97,
+   "vivid_C_over_0_1": 2.39,
+   "vivid_without_demo_band": 0.58,
+   "first_screen_vivid_without_demo_band": 1.04,
+   "mean_chroma": 0.0043,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "products_bd_0701",
+   "height": 1881,
+   "neutral": 97.58,
+   "accent": 1.92,
+   "status": 0.31,
+   "other": 0.2,
+   "accent_without_demo_band": 0.0,
+   "first_screen_accent_without_demo_band": 0.0,
+   "vivid_C_over_0_1": 1.82,
+   "vivid_without_demo_band": 0.01,
+   "first_screen_vivid_without_demo_band": 0.02,
+   "mean_chroma": 0.0036,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "products_new",
+   "height": 2620,
+   "neutral": 98.18,
+   "accent": 1.65,
+   "status": 0.14,
+   "other": 0.03,
+   "accent_without_demo_band": 0.28,
+   "first_screen_accent_without_demo_band": 0.74,
+   "vivid_C_over_0_1": 1.48,
+   "vivid_without_demo_band": 0.19,
+   "first_screen_vivid_without_demo_band": 0.54,
+   "mean_chroma": 0.0033,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "quotes",
+   "height": 800,
+   "neutral": 94.49,
+   "accent": 5.01,
+   "status": 0.49,
+   "other": 0.0,
+   "accent_without_demo_band": 0.53,
+   "first_screen_accent_without_demo_band": 0.53,
+   "vivid_C_over_0_1": 4.55,
+   "vivid_without_demo_band": 0.3,
+   "first_screen_vivid_without_demo_band": 0.3,
+   "mean_chroma": 0.0058,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "admin",
+   "vw": 360,
+   "page": "stats",
+   "height": 1731,
+   "neutral": 93.64,
+   "accent": 5.58,
+   "status": 0.78,
+   "other": 0.0,
+   "accent_without_demo_band": 3.58,
+   "first_screen_accent_without_demo_band": 0.8,
+   "vivid_C_over_0_1": 4.22,
+   "vivid_without_demo_band": 2.31,
+   "first_screen_vivid_without_demo_band": 0.0,
+   "mean_chroma": 0.0074,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "cart",
+   "height": 1154,
+   "neutral": 91.92,
+   "accent": 7.74,
+   "status": 0.09,
+   "other": 0.24,
+   "accent_without_demo_band": 5.11,
+   "first_screen_accent_without_demo_band": 6.35,
+   "vivid_C_over_0_1": 6.75,
+   "vivid_without_demo_band": 4.24,
+   "first_screen_vivid_without_demo_band": 5.29,
+   "mean_chroma": 0.0067,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "home",
+   "height": 2468,
+   "neutral": 91.1,
+   "accent": 7.8,
+   "status": 0.17,
+   "other": 0.93,
+   "accent_without_demo_band": 6.59,
+   "first_screen_accent_without_demo_band": 17.57,
+   "vivid_C_over_0_1": 7.59,
+   "vivid_without_demo_band": 6.45,
+   "first_screen_vivid_without_demo_band": 16.63,
+   "mean_chroma": 0.0097,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "login",
+   "height": 1186,
+   "neutral": 91.62,
+   "accent": 8.36,
+   "status": 0.0,
+   "other": 0.01,
+   "accent_without_demo_band": 5.82,
+   "first_screen_accent_without_demo_band": 7.44,
+   "vivid_C_over_0_1": 7.87,
+   "vivid_without_demo_band": 5.46,
+   "first_screen_vivid_without_demo_band": 7.01,
+   "mean_chroma": 0.0074,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "my_account",
+   "height": 900,
+   "neutral": 90.82,
+   "accent": 9.18,
+   "status": 0.0,
+   "other": 0.0,
+   "accent_without_demo_band": 5.83,
+   "first_screen_accent_without_demo_band": 5.83,
+   "vivid_C_over_0_1": 8.79,
+   "vivid_without_demo_band": 5.63,
+   "first_screen_vivid_without_demo_band": 5.63,
+   "mean_chroma": 0.0075,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "my_orders",
+   "height": 1454,
+   "neutral": 93.5,
+   "accent": 6.12,
+   "status": 0.17,
+   "other": 0.21,
+   "accent_without_demo_band": 4.0,
+   "first_screen_accent_without_demo_band": 6.1,
+   "vivid_C_over_0_1": 5.4,
+   "vivid_without_demo_band": 3.39,
+   "first_screen_vivid_without_demo_band": 5.28,
+   "mean_chroma": 0.0051,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "my_orders_or_03",
+   "height": 1424,
+   "neutral": 93.77,
+   "accent": 6.12,
+   "status": 0.04,
+   "other": 0.07,
+   "accent_without_demo_band": 3.96,
+   "first_screen_accent_without_demo_band": 6.05,
+   "vivid_C_over_0_1": 5.74,
+   "vivid_without_demo_band": 3.7,
+   "first_screen_vivid_without_demo_band": 5.72,
+   "mean_chroma": 0.0051,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "my_quotes",
+   "height": 1098,
+   "neutral": 91.84,
+   "accent": 7.92,
+   "status": 0.11,
+   "other": 0.14,
+   "accent_without_demo_band": 5.15,
+   "first_screen_accent_without_demo_band": 6.1,
+   "vivid_C_over_0_1": 7.09,
+   "vivid_without_demo_band": 4.47,
+   "first_screen_vivid_without_demo_band": 5.29,
+   "mean_chroma": 0.0065,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "products",
+   "height": 2270,
+   "neutral": 95.31,
+   "accent": 3.66,
+   "status": 0.21,
+   "other": 0.82,
+   "accent_without_demo_band": 2.28,
+   "first_screen_accent_without_demo_band": 5.47,
+   "vivid_C_over_0_1": 3.65,
+   "vivid_without_demo_band": 2.35,
+   "first_screen_vivid_without_demo_band": 5.72,
+   "mean_chroma": 0.0041,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "products_gl_0801",
+   "height": 2438,
+   "neutral": 96.19,
+   "accent": 3.73,
+   "status": 0.03,
+   "other": 0.04,
+   "accent_without_demo_band": 2.45,
+   "first_screen_accent_without_demo_band": 6.53,
+   "vivid_C_over_0_1": 3.5,
+   "vivid_without_demo_band": 2.29,
+   "first_screen_vivid_without_demo_band": 6.12,
+   "mean_chroma": 0.0032,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "quote_basket",
+   "height": 946,
+   "neutral": 90.25,
+   "accent": 9.58,
+   "status": 0.05,
+   "other": 0.11,
+   "accent_without_demo_band": 6.41,
+   "first_screen_accent_without_demo_band": 6.51,
+   "vivid_C_over_0_1": 9.19,
+   "vivid_without_demo_band": 6.2,
+   "first_screen_vivid_without_demo_band": 6.29,
+   "mean_chroma": 0.0085,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 1280,
+   "page": "support",
+   "height": 1650,
+   "neutral": 94.78,
+   "accent": 5.21,
+   "status": 0.0,
+   "other": 0.01,
+   "accent_without_demo_band": 3.34,
+   "first_screen_accent_without_demo_band": 5.85,
+   "vivid_C_over_0_1": 4.89,
+   "vivid_without_demo_band": 3.11,
+   "first_screen_vivid_without_demo_band": 5.59,
+   "mean_chroma": 0.0043,
+   "demo_band_px": 32,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "cart",
+   "height": 2090,
+   "neutral": 95.88,
+   "accent": 3.51,
+   "status": 0.17,
+   "other": 0.44,
+   "accent_without_demo_band": 1.82,
+   "first_screen_accent_without_demo_band": 0.31,
+   "vivid_C_over_0_1": 1.65,
+   "vivid_without_demo_band": 0.05,
+   "first_screen_vivid_without_demo_band": 0.11,
+   "mean_chroma": 0.0024,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "home",
+   "height": 2999,
+   "neutral": 92.93,
+   "accent": 6.08,
+   "status": 0.22,
+   "other": 0.78,
+   "accent_without_demo_band": 4.94,
+   "first_screen_accent_without_demo_band": 16.76,
+   "vivid_C_over_0_1": 5.43,
+   "vivid_without_demo_band": 4.36,
+   "first_screen_vivid_without_demo_band": 15.07,
+   "mean_chroma": 0.0073,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "login",
+   "height": 1266,
+   "neutral": 92.33,
+   "accent": 7.64,
+   "status": 0.01,
+   "other": 0.02,
+   "accent_without_demo_band": 4.93,
+   "first_screen_accent_without_demo_band": 7.49,
+   "vivid_C_over_0_1": 6.52,
+   "vivid_without_demo_band": 3.97,
+   "first_screen_vivid_without_demo_band": 6.1,
+   "mean_chroma": 0.0062,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "my_account",
+   "height": 912,
+   "neutral": 94.95,
+   "accent": 5.04,
+   "status": 0.01,
+   "other": 0.01,
+   "accent_without_demo_band": 1.14,
+   "first_screen_accent_without_demo_band": 1.25,
+   "vivid_C_over_0_1": 4.34,
+   "vivid_without_demo_band": 0.68,
+   "first_screen_vivid_without_demo_band": 0.74,
+   "mean_chroma": 0.0016,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "my_orders",
+   "height": 3225,
+   "neutral": 97.39,
+   "accent": 1.99,
+   "status": 0.3,
+   "other": 0.32,
+   "accent_without_demo_band": 0.88,
+   "first_screen_accent_without_demo_band": 0.86,
+   "vivid_C_over_0_1": 1.07,
+   "vivid_without_demo_band": 0.03,
+   "first_screen_vivid_without_demo_band": 0.07,
+   "mean_chroma": 0.0012,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "my_orders_or_03",
+   "height": 1901,
+   "neutral": 96.39,
+   "accent": 3.32,
+   "status": 0.1,
+   "other": 0.19,
+   "accent_without_demo_band": 1.45,
+   "first_screen_accent_without_demo_band": 3.11,
+   "vivid_C_over_0_1": 2.65,
+   "vivid_without_demo_band": 0.89,
+   "first_screen_vivid_without_demo_band": 2.07,
+   "mean_chroma": 0.0021,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "my_quotes",
+   "height": 2305,
+   "neutral": 96.92,
+   "accent": 2.64,
+   "status": 0.18,
+   "other": 0.26,
+   "accent_without_demo_band": 1.1,
+   "first_screen_accent_without_demo_band": 1.32,
+   "vivid_C_over_0_1": 1.5,
+   "vivid_without_demo_band": 0.04,
+   "first_screen_vivid_without_demo_band": 0.08,
+   "mean_chroma": 0.0013,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "products",
+   "height": 3690,
+   "neutral": 97.27,
+   "accent": 1.16,
+   "status": 0.43,
+   "other": 1.13,
+   "accent_without_demo_band": 0.19,
+   "first_screen_accent_without_demo_band": 0.4,
+   "vivid_C_over_0_1": 1.11,
+   "vivid_without_demo_band": 0.2,
+   "first_screen_vivid_without_demo_band": 0.61,
+   "mean_chroma": 0.0018,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "products_gl_0801",
+   "height": 2969,
+   "neutral": 96.88,
+   "accent": 2.89,
+   "status": 0.1,
+   "other": 0.13,
+   "accent_without_demo_band": 1.7,
+   "first_screen_accent_without_demo_band": 0.9,
+   "vivid_C_over_0_1": 2.39,
+   "vivid_without_demo_band": 1.28,
+   "first_screen_vivid_without_demo_band": 0.12,
+   "mean_chroma": 0.0023,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "quote_basket",
+   "height": 1433,
+   "neutral": 94.43,
+   "accent": 5.24,
+   "status": 0.11,
+   "other": 0.21,
+   "accent_without_demo_band": 2.8,
+   "first_screen_accent_without_demo_band": 0.32,
+   "vivid_C_over_0_1": 4.59,
+   "vivid_without_demo_band": 2.3,
+   "first_screen_vivid_without_demo_band": 0.07,
+   "mean_chroma": 0.004,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  },
+  {
+   "app": "web",
+   "vw": 360,
+   "page": "support",
+   "height": 2042,
+   "neutral": 97.09,
+   "accent": 2.88,
+   "status": 0.01,
+   "other": 0.01,
+   "accent_without_demo_band": 1.14,
+   "first_screen_accent_without_demo_band": 2.22,
+   "vivid_C_over_0_1": 2.24,
+   "vivid_without_demo_band": 0.6,
+   "first_screen_vivid_without_demo_band": 1.5,
+   "mean_chroma": 0.0014,
+   "demo_band_px": 36,
+   "method": "토큰 최근접(ΔE_OK 0.02) + 채도 · 색상 기준 — summary_area.method"
+  }
+ ],
+ "neutral_theme": [
+  {
+   "name": "중립 gray",
+   "source": "@radix-ui/themes 3.2.1 tokens/colors/gray.css(중립) + green · amber · red · blue.css(상태). sRGB hex 그대로. 3.3.0과 파일이 같다",
+   "light": {
+    "쪽 바탕": "#fcfcfc",
+    "카드": "#ffffff",
+    "띄운 판": "#ffffff",
+    "판": "#f0f0f0",
+    "회색 칸": "#f0f0f0",
+    "회색 칸 올림": "#e8e8e8",
+    "강조 면": "#f0f0f0",
+    "강조 면 올림": "#e8e8e8",
+    "글자": "#202020",
+    "보조 글자": "#646464",
+    "자리표시 글자": "#838383",
+    "경계": "#d9d9d9",
+    "구분선": "#d9d9d9",
+    "입력 바탕": "#ffffff",
+    "입력 경계": "#cecece",
+    "강조": "#202020",
+    "강조 위 글자": "#fcfcfc",
+    "강조색 글자 · 링크": "#646464",
+    "옅은 강조 글자": "#646464",
+    "초점 고리": "#bbbbbb",
+    "채움 단추": "#202020",
+    "채움 단추 글자": "#fcfcfc",
+    "채움 단추(Radix 기본 9단계)": "#8d8d8d",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#e6f6eb",
+    "성공 옅은 글자": "#218358",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#fff7c2",
+    "주의 옅은 글자": "#ab6400",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#feebec",
+    "위험 옅은 글자": "#ce2c31",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#e6f4fe",
+    "안내 옅은 글자": "#0d74ce"
+   },
+   "dark": {
+    "쪽 바탕": "#111111",
+    "카드": "#191919",
+    "띄운 판": "#191919",
+    "판": "#222222",
+    "회색 칸": "#222222",
+    "회색 칸 올림": "#2a2a2a",
+    "강조 면": "#222222",
+    "강조 면 올림": "#2a2a2a",
+    "글자": "#eeeeee",
+    "보조 글자": "#b4b4b4",
+    "자리표시 글자": "#7b7b7b",
+    "경계": "#3a3a3a",
+    "구분선": "#3a3a3a",
+    "입력 바탕": "#191919",
+    "입력 경계": "#484848",
+    "강조": "#eeeeee",
+    "강조 위 글자": "#111111",
+    "강조색 글자 · 링크": "#b4b4b4",
+    "옅은 강조 글자": "#b4b4b4",
+    "초점 고리": "#606060",
+    "채움 단추": "#eeeeee",
+    "채움 단추 글자": "#111111",
+    "채움 단추(Radix 기본 9단계)": "#6e6e6e",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#132d21",
+    "성공 옅은 글자": "#3dd68c",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#302008",
+    "주의 옅은 글자": "#ffca16",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#3b1219",
+    "위험 옅은 글자": "#ff9592",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#0d2847",
+    "안내 옅은 글자": "#70b8ff"
+   },
+   "why": "색 기운 없음. Radix 중립 여섯 가운데 채도 0. 어떤 브랜드 색에도 짝이 맞지만 「중립은 같은 색상의 낮은 채도」 규칙은 브랜드 색이 정해지면 갈아 끼워야 지켜진다",
+   "scale": {
+    "light": {
+     "1": "#fcfcfc",
+     "2": "#f9f9f9",
+     "3": "#f0f0f0",
+     "4": "#e8e8e8",
+     "5": "#e0e0e0",
+     "6": "#d9d9d9",
+     "7": "#cecece",
+     "8": "#bbbbbb",
+     "9": "#8d8d8d",
+     "10": "#838383",
+     "11": "#646464",
+     "12": "#202020"
+    },
+    "dark": {
+     "1": "#111111",
+     "2": "#191919",
+     "3": "#222222",
+     "4": "#2a2a2a",
+     "5": "#313131",
+     "6": "#3a3a3a",
+     "7": "#484848",
+     "8": "#606060",
+     "9": "#6e6e6e",
+     "10": "#7b7b7b",
+     "11": "#b4b4b4",
+     "12": "#eeeeee"
+    }
+   },
+   "oklch": {
+    "light": {
+     "쪽 바탕": "0.991 0.000 -",
+     "카드": "1.000 0.000 -",
+     "띄운 판": "1.000 0.000 -",
+     "판": "0.955 0.000 -",
+     "회색 칸": "0.955 0.000 -",
+     "회색 칸 올림": "0.931 0.000 -",
+     "강조 면": "0.955 0.000 -",
+     "강조 면 올림": "0.931 0.000 -",
+     "글자": "0.244 0.000 -",
+     "보조 글자": "0.503 0.000 -",
+     "자리표시 글자": "0.610 0.000 -",
+     "경계": "0.885 0.000 -",
+     "구분선": "0.885 0.000 -",
+     "입력 바탕": "1.000 0.000 -",
+     "입력 경계": "0.851 0.000 -",
+     "강조": "0.244 0.000 -",
+     "강조 위 글자": "0.991 0.000 -",
+     "강조색 글자 · 링크": "0.503 0.000 -",
+     "옅은 강조 글자": "0.503 0.000 -",
+     "초점 고리": "0.792 0.000 -",
+     "채움 단추": "0.244 0.000 -",
+     "채움 단추 글자": "0.991 0.000 -",
+     "채움 단추(Radix 기본 9단계)": "0.643 0.000 -",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.958 0.022 156",
+     "성공 옅은 글자": "0.543 0.112 159",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.970 0.068 100",
+     "주의 옅은 글자": "0.571 0.129 64",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.955 0.021 14",
+     "위험 옅은 글자": "0.557 0.197 25",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.960 0.020 239",
+     "안내 옅은 글자": "0.556 0.162 252"
+    },
+    "dark": {
+     "쪽 바탕": "0.178 0.000 -",
+     "카드": "0.213 0.000 -",
+     "띄운 판": "0.213 0.000 -",
+     "판": "0.252 0.000 -",
+     "회색 칸": "0.252 0.000 -",
+     "회색 칸 올림": "0.285 0.000 -",
+     "강조 면": "0.252 0.000 -",
+     "강조 면 올림": "0.285 0.000 -",
+     "글자": "0.949 0.000 -",
+     "보조 글자": "0.770 0.000 -",
+     "자리표시 글자": "0.583 0.000 -",
+     "경계": "0.348 0.000 -",
+     "구분선": "0.348 0.000 -",
+     "입력 바탕": "0.213 0.000 -",
+     "입력 경계": "0.402 0.000 -",
+     "강조": "0.949 0.000 -",
+     "강조 위 글자": "0.178 0.000 -",
+     "강조색 글자 · 링크": "0.770 0.000 -",
+     "옅은 강조 글자": "0.770 0.000 -",
+     "초점 고리": "0.489 0.000 -",
+     "채움 단추": "0.949 0.000 -",
+     "채움 단추 글자": "0.178 0.000 -",
+     "채움 단추(Radix 기본 9단계)": "0.538 0.000 -",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.272 0.040 162",
+     "성공 옅은 글자": "0.779 0.165 157",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.258 0.044 74",
+     "주의 옅은 글자": "0.862 0.173 89",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.251 0.065 13",
+     "위험 옅은 글자": "0.780 0.128 22",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.274 0.066 254",
+     "안내 옅은 글자": "0.764 0.126 249"
+    }
+   },
+   "aa": {
+    "light": {
+     "checked": 29,
+     "fail": 12,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#838383",
+       "bg": "#ffffff",
+       "ratio": 3.79,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #646464 (5.92)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#cecece",
+       "bg": "#ffffff",
+       "ratio": 1.57,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8d8d8d (3.32)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#cecece",
+       "bg": "#fcfcfc",
+       "ratio": 1.53,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8d8d8d (3.24)"
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "fg": "#bbbbbb",
+       "bg": "#fcfcfc",
+       "ratio": 1.87,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8d8d8d (3.24)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#bbbbbb",
+       "bg": "#ffffff",
+       "ratio": 1.92,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8d8d8d (3.32)"
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "fg": "#ffffff",
+       "bg": "#8d8d8d",
+       "ratio": 3.32,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "fg": "#218358",
+       "bg": "#e6f6eb",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "fg": "#ab6400",
+       "bg": "#fff7c2",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "fg": "#0d74ce",
+       "bg": "#e6f4fe",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 15.88,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 5.77,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 5.77,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 5.08,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 16.29,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 5.92,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 5.92,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 5.21,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 14.3,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 5.19,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 5.19,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 4.57,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 3.79,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.57,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 1.53,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 1.87,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 1.92,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 15.88,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 15.88,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 3.32,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 5.19,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 4.54,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ]
+    },
+    "dark": {
+     "checked": 29,
+     "fail": 7,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#7b7b7b",
+       "bg": "#191919",
+       "ratio": 4.15,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #b4b4b4 (8.48)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#484848",
+       "bg": "#191919",
+       "ratio": 1.92,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #6e6e6e (3.45)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#484848",
+       "bg": "#111111",
+       "ratio": 2.06,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "8단계 #606060 (3.00)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#606060",
+       "bg": "#191919",
+       "ratio": 2.8,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #6e6e6e (3.45)"
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 16.28,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 9.11,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 9.11,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 8.96,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 15.15,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 8.48,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 8.48,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 8.34,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 13.71,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 7.67,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 7.67,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 7.55,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 4.15,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.92,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 2.06,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 3.0,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 2.8,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 16.28,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 16.28,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 5.1,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 7.67,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 7.86,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 10.26,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 7.75,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 7.08,
+       "need": 4.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "중립 slate",
+   "source": "@radix-ui/themes 3.2.1 tokens/colors/slate.css(중립) + green · amber · red · blue.css(상태). sRGB hex 그대로. 3.3.0과 파일이 같다",
+   "light": {
+    "쪽 바탕": "#fcfcfd",
+    "카드": "#ffffff",
+    "띄운 판": "#ffffff",
+    "판": "#f0f0f3",
+    "회색 칸": "#f0f0f3",
+    "회색 칸 올림": "#e8e8ec",
+    "강조 면": "#f0f0f3",
+    "강조 면 올림": "#e8e8ec",
+    "글자": "#1c2024",
+    "보조 글자": "#60646c",
+    "자리표시 글자": "#80838d",
+    "경계": "#d9d9e0",
+    "구분선": "#d9d9e0",
+    "입력 바탕": "#ffffff",
+    "입력 경계": "#cdced6",
+    "강조": "#1c2024",
+    "강조 위 글자": "#fcfcfd",
+    "강조색 글자 · 링크": "#60646c",
+    "옅은 강조 글자": "#60646c",
+    "초점 고리": "#b9bbc6",
+    "채움 단추": "#1c2024",
+    "채움 단추 글자": "#fcfcfd",
+    "채움 단추(Radix 기본 9단계)": "#8b8d98",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#e6f6eb",
+    "성공 옅은 글자": "#218358",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#fff7c2",
+    "주의 옅은 글자": "#ab6400",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#feebec",
+    "위험 옅은 글자": "#ce2c31",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#e6f4fe",
+    "안내 옅은 글자": "#0d74ce"
+   },
+   "dark": {
+    "쪽 바탕": "#111113",
+    "카드": "#18191b",
+    "띄운 판": "#18191b",
+    "판": "#212225",
+    "회색 칸": "#212225",
+    "회색 칸 올림": "#272a2d",
+    "강조 면": "#212225",
+    "강조 면 올림": "#272a2d",
+    "글자": "#edeef0",
+    "보조 글자": "#b0b4ba",
+    "자리표시 글자": "#777b84",
+    "경계": "#363a3f",
+    "구분선": "#363a3f",
+    "입력 바탕": "#18191b",
+    "입력 경계": "#43484e",
+    "강조": "#edeef0",
+    "강조 위 글자": "#111113",
+    "강조색 글자 · 링크": "#b0b4ba",
+    "옅은 강조 글자": "#b0b4ba",
+    "초점 고리": "#5a6169",
+    "채움 단추": "#edeef0",
+    "채움 단추 글자": "#111113",
+    "채움 단추(Radix 기본 9단계)": "#696e77",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#132d21",
+    "성공 옅은 글자": "#3dd68c",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#302008",
+    "주의 옅은 글자": "#ffca16",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#3b1219",
+    "위험 옅은 글자": "#ff9592",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#0d2847",
+    "안내 옅은 글자": "#70b8ff"
+   },
+   "why": "Radix Themes의 기본 강조(indigo)의 짝 회색(get-matching-gray-color.ts: iris · indigo · blue · sky · cyan → slate). 어드민의 지금 회청 중립과 같은 계열",
+   "scale": {
+    "light": {
+     "1": "#fcfcfd",
+     "2": "#f9f9fb",
+     "3": "#f0f0f3",
+     "4": "#e8e8ec",
+     "5": "#e0e1e6",
+     "6": "#d9d9e0",
+     "7": "#cdced6",
+     "8": "#b9bbc6",
+     "9": "#8b8d98",
+     "10": "#80838d",
+     "11": "#60646c",
+     "12": "#1c2024"
+    },
+    "dark": {
+     "1": "#111113",
+     "2": "#18191b",
+     "3": "#212225",
+     "4": "#272a2d",
+     "5": "#2e3135",
+     "6": "#363a3f",
+     "7": "#43484e",
+     "8": "#5a6169",
+     "9": "#696e77",
+     "10": "#777b84",
+     "11": "#b0b4ba",
+     "12": "#edeef0"
+    }
+   },
+   "oklch": {
+    "light": {
+     "쪽 바탕": "0.991 0.001 -",
+     "카드": "1.000 0.000 -",
+     "띄운 판": "1.000 0.000 -",
+     "판": "0.956 0.004 286",
+     "회색 칸": "0.956 0.004 286",
+     "회색 칸 올림": "0.932 0.005 286",
+     "강조 면": "0.956 0.004 286",
+     "강조 면 올림": "0.932 0.005 286",
+     "글자": "0.241 0.010 248",
+     "보조 글자": "0.502 0.014 264",
+     "자리표시 글자": "0.611 0.015 273",
+     "경계": "0.887 0.010 286",
+     "구분선": "0.887 0.010 286",
+     "입력 바탕": "1.000 0.000 -",
+     "입력 경계": "0.853 0.011 280",
+     "강조": "0.241 0.010 248",
+     "강조 위 글자": "0.991 0.001 -",
+     "강조색 글자 · 링크": "0.502 0.014 264",
+     "옅은 강조 글자": "0.502 0.014 264",
+     "초점 고리": "0.794 0.016 278",
+     "채움 단추": "0.241 0.010 248",
+     "채움 단추 글자": "0.991 0.001 -",
+     "채움 단추(Radix 기본 9단계)": "0.645 0.016 278",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.958 0.022 156",
+     "성공 옅은 글자": "0.543 0.112 159",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.970 0.068 100",
+     "주의 옅은 글자": "0.571 0.129 64",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.955 0.021 14",
+     "위험 옅은 글자": "0.557 0.197 25",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.960 0.020 239",
+     "안내 옅은 글자": "0.556 0.162 252"
+    },
+    "dark": {
+     "쪽 바탕": "0.179 0.004 286",
+     "카드": "0.213 0.004 264",
+     "띄운 판": "0.213 0.004 264",
+     "판": "0.252 0.006 271",
+     "회색 칸": "0.252 0.006 271",
+     "회색 칸 올림": "0.283 0.007 248",
+     "강조 면": "0.252 0.006 271",
+     "강조 면 올림": "0.283 0.007 248",
+     "글자": "0.949 0.003 265",
+     "보조 글자": "0.769 0.010 258",
+     "자리표시 글자": "0.583 0.015 267",
+     "경계": "0.347 0.010 254",
+     "구분선": "0.347 0.010 254",
+     "입력 바탕": "0.213 0.004 264",
+     "입력 경계": "0.399 0.012 253",
+     "강조": "0.949 0.003 265",
+     "강조 위 글자": "0.179 0.004 286",
+     "강조색 글자 · 링크": "0.769 0.010 258",
+     "옅은 강조 글자": "0.769 0.010 258",
+     "초점 고리": "0.489 0.016 252",
+     "채움 단추": "0.949 0.003 265",
+     "채움 단추 글자": "0.179 0.004 286",
+     "채움 단추(Radix 기본 9단계)": "0.537 0.015 262",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.272 0.040 162",
+     "성공 옅은 글자": "0.779 0.165 157",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.258 0.044 74",
+     "주의 옅은 글자": "0.862 0.173 89",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.251 0.065 13",
+     "위험 옅은 글자": "0.780 0.128 22",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.274 0.066 254",
+     "안내 옅은 글자": "0.764 0.126 249"
+    }
+   },
+   "aa": {
+    "light": {
+     "checked": 29,
+     "fail": 12,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#80838d",
+       "bg": "#ffffff",
+       "ratio": 3.78,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #60646c (5.94)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#cdced6",
+       "bg": "#ffffff",
+       "ratio": 1.57,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8b8d98 (3.30)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#cdced6",
+       "bg": "#fcfcfd",
+       "ratio": 1.53,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8b8d98 (3.22)"
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "fg": "#b9bbc6",
+       "bg": "#fcfcfd",
+       "ratio": 1.86,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8b8d98 (3.22)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#b9bbc6",
+       "bg": "#ffffff",
+       "ratio": 1.91,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #8b8d98 (3.30)"
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "fg": "#ffffff",
+       "bg": "#8b8d98",
+       "ratio": 3.3,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "fg": "#218358",
+       "bg": "#e6f6eb",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "fg": "#ab6400",
+       "bg": "#fff7c2",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "fg": "#0d74ce",
+       "bg": "#e6f4fe",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 15.98,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 5.79,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 5.79,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 5.08,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 16.39,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 5.94,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 5.94,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 5.21,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 14.41,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 5.22,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 5.22,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 4.58,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 3.78,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.57,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 1.53,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 1.86,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 1.91,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 15.98,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 15.98,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 3.3,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 5.22,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 4.54,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ]
+    },
+    "dark": {
+     "checked": 29,
+     "fail": 7,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#777b84",
+       "bg": "#18191b",
+       "ratio": 4.15,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #b0b4ba (8.45)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#43484e",
+       "bg": "#18191b",
+       "ratio": 1.91,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #696e77 (3.43)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#43484e",
+       "bg": "#111113",
+       "ratio": 2.04,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "8단계 #5a6169 (3.01)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#5a6169",
+       "bg": "#18191b",
+       "ratio": 2.81,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #696e77 (3.43)"
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 16.25,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 9.06,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 9.06,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 8.95,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 15.15,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 8.45,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 8.45,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 8.35,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 13.7,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 7.55,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 4.15,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.91,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 2.04,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 3.01,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 2.81,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 16.25,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 16.25,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 5.13,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 7.86,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 10.26,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 7.75,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 7.08,
+       "need": 4.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "중립 sage",
+   "source": "@radix-ui/themes 3.2.1 tokens/colors/sage.css(중립) + green · amber · red · blue.css(상태). sRGB hex 그대로. 3.3.0과 파일이 같다",
+   "light": {
+    "쪽 바탕": "#fbfdfc",
+    "카드": "#ffffff",
+    "띄운 판": "#ffffff",
+    "판": "#eef1f0",
+    "회색 칸": "#eef1f0",
+    "회색 칸 올림": "#e6e9e8",
+    "강조 면": "#eef1f0",
+    "강조 면 올림": "#e6e9e8",
+    "글자": "#1a211e",
+    "보조 글자": "#5f6563",
+    "자리표시 글자": "#7c8481",
+    "경계": "#d7dad9",
+    "구분선": "#d7dad9",
+    "입력 바탕": "#ffffff",
+    "입력 경계": "#cbcfcd",
+    "강조": "#1a211e",
+    "강조 위 글자": "#fbfdfc",
+    "강조색 글자 · 링크": "#5f6563",
+    "옅은 강조 글자": "#5f6563",
+    "초점 고리": "#b8bcba",
+    "채움 단추": "#1a211e",
+    "채움 단추 글자": "#fbfdfc",
+    "채움 단추(Radix 기본 9단계)": "#868e8b",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#e6f6eb",
+    "성공 옅은 글자": "#218358",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#fff7c2",
+    "주의 옅은 글자": "#ab6400",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#feebec",
+    "위험 옅은 글자": "#ce2c31",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#e6f4fe",
+    "안내 옅은 글자": "#0d74ce"
+   },
+   "dark": {
+    "쪽 바탕": "#101211",
+    "카드": "#171918",
+    "띄운 판": "#171918",
+    "판": "#202221",
+    "회색 칸": "#202221",
+    "회색 칸 올림": "#272a29",
+    "강조 면": "#202221",
+    "강조 면 올림": "#272a29",
+    "글자": "#eceeed",
+    "보조 글자": "#adb5b2",
+    "자리표시 글자": "#717d79",
+    "경계": "#373b39",
+    "구분선": "#373b39",
+    "입력 바탕": "#171918",
+    "입력 경계": "#444947",
+    "강조": "#eceeed",
+    "강조 위 글자": "#101211",
+    "강조색 글자 · 링크": "#adb5b2",
+    "옅은 강조 글자": "#adb5b2",
+    "초점 고리": "#5b625f",
+    "채움 단추": "#eceeed",
+    "채움 단추 글자": "#101211",
+    "채움 단추(Radix 기본 9단계)": "#63706b",
+    "채움 단추(Radix 기본) 글자": "#ffffff",
+    "성공 채움": "#30a46c",
+    "성공 채움 글자": "#ffffff",
+    "성공 옅은 칸": "#132d21",
+    "성공 옅은 글자": "#3dd68c",
+    "주의 채움": "#ffc53d",
+    "주의 채움 글자": "#21201c",
+    "주의 옅은 칸": "#302008",
+    "주의 옅은 글자": "#ffca16",
+    "위험 채움": "#e5484d",
+    "위험 채움 글자": "#ffffff",
+    "위험 옅은 칸": "#3b1219",
+    "위험 옅은 글자": "#ff9592",
+    "안내 채움": "#0090ff",
+    "안내 채움 글자": "#ffffff",
+    "안내 옅은 칸": "#0d2847",
+    "안내 옅은 글자": "#70b8ff"
+   },
+   "why": "Radix가 teal · jade · mint · green에 짝짓는 회색. 대런 강조(색상 128)에 가장 가까운 짝은 Radix 규칙으로 grass · lime → olive이고 sage는 그 다음이라, 대런용이 아니라 초록 계열 브랜드의 중립 후보다",
+   "scale": {
+    "light": {
+     "1": "#fbfdfc",
+     "2": "#f7f9f8",
+     "3": "#eef1f0",
+     "4": "#e6e9e8",
+     "5": "#dfe2e0",
+     "6": "#d7dad9",
+     "7": "#cbcfcd",
+     "8": "#b8bcba",
+     "9": "#868e8b",
+     "10": "#7c8481",
+     "11": "#5f6563",
+     "12": "#1a211e"
+    },
+    "dark": {
+     "1": "#101211",
+     "2": "#171918",
+     "3": "#202221",
+     "4": "#272a29",
+     "5": "#2e3130",
+     "6": "#373b39",
+     "7": "#444947",
+     "8": "#5b625f",
+     "9": "#63706b",
+     "10": "#717d79",
+     "11": "#adb5b2",
+     "12": "#eceeed"
+    }
+   },
+   "oklch": {
+    "light": {
+     "쪽 바탕": "0.992 0.002 165",
+     "카드": "1.000 0.000 -",
+     "띄운 판": "1.000 0.000 -",
+     "판": "0.956 0.003 174",
+     "회색 칸": "0.956 0.003 174",
+     "회색 칸 올림": "0.931 0.003 174",
+     "강조 면": "0.956 0.003 174",
+     "강조 면 올림": "0.931 0.003 174",
+     "글자": "0.240 0.012 168",
+     "보조 글자": "0.501 0.008 174",
+     "자리표시 글자": "0.606 0.010 172",
+     "경계": "0.886 0.004 174",
+     "구분선": "0.886 0.004 174",
+     "입력 바탕": "1.000 0.000 -",
+     "입력 경계": "0.851 0.005 165",
+     "강조": "0.240 0.012 168",
+     "강조 위 글자": "0.992 0.002 165",
+     "강조색 글자 · 링크": "0.501 0.008 174",
+     "옅은 강조 글자": "0.501 0.008 174",
+     "초점 고리": "0.791 0.005 165",
+     "채움 단추": "0.240 0.012 168",
+     "채움 단추 글자": "0.992 0.002 165",
+     "채움 단추(Radix 기본 9단계)": "0.639 0.010 172",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.958 0.022 156",
+     "성공 옅은 글자": "0.543 0.112 159",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.970 0.068 100",
+     "주의 옅은 글자": "0.571 0.129 64",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.955 0.021 14",
+     "위험 옅은 글자": "0.557 0.197 25",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.960 0.020 239",
+     "안내 옅은 글자": "0.556 0.162 252"
+    },
+    "dark": {
+     "쪽 바탕": "0.180 0.004 165",
+     "카드": "0.211 0.004 165",
+     "띄운 판": "0.211 0.004 165",
+     "판": "0.249 0.003 165",
+     "회색 칸": "0.249 0.003 165",
+     "회색 칸 올림": "0.282 0.005 174",
+     "강조 면": "0.249 0.003 165",
+     "강조 면 올림": "0.282 0.005 174",
+     "글자": "0.947 0.003 165",
+     "보조 글자": "0.766 0.010 172",
+     "자리표시 글자": "0.578 0.015 174",
+     "경계": "0.348 0.006 165",
+     "구분선": "0.348 0.006 165",
+     "입력 바탕": "0.211 0.004 165",
+     "입력 경계": "0.400 0.007 170",
+     "강조": "0.947 0.003 165",
+     "강조 위 글자": "0.180 0.004 165",
+     "강조색 글자 · 링크": "0.766 0.010 172",
+     "옅은 강조 글자": "0.766 0.010 172",
+     "초점 고리": "0.489 0.010 168",
+     "채움 단추": "0.947 0.003 165",
+     "채움 단추 글자": "0.180 0.004 165",
+     "채움 단추(Radix 기본 9단계)": "0.533 0.017 171",
+     "채움 단추(Radix 기본) 글자": "1.000 0.000 -",
+     "성공 채움": "0.641 0.133 158",
+     "성공 채움 글자": "1.000 0.000 -",
+     "성공 옅은 칸": "0.272 0.040 162",
+     "성공 옅은 글자": "0.779 0.165 157",
+     "주의 채움": "0.854 0.157 84",
+     "주의 채움 글자": "0.243 0.008 95",
+     "주의 옅은 칸": "0.258 0.044 74",
+     "주의 옅은 글자": "0.862 0.173 89",
+     "위험 채움": "0.626 0.193 23",
+     "위험 채움 글자": "1.000 0.000 -",
+     "위험 옅은 칸": "0.251 0.065 13",
+     "위험 옅은 글자": "0.780 0.128 22",
+     "안내 채움": "0.649 0.193 252",
+     "안내 채움 글자": "1.000 0.000 -",
+     "안내 옅은 칸": "0.274 0.066 254",
+     "안내 옅은 글자": "0.764 0.126 249"
+    }
+   },
+   "aa": {
+    "light": {
+     "checked": 29,
+     "fail": 12,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#7c8481",
+       "bg": "#ffffff",
+       "ratio": 3.84,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #5f6563 (5.95)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#cbcfcd",
+       "bg": "#ffffff",
+       "ratio": 1.57,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #868e8b (3.36)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#cbcfcd",
+       "bg": "#fbfdfc",
+       "ratio": 1.54,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #868e8b (3.29)"
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "fg": "#b8bcba",
+       "bg": "#fbfdfc",
+       "ratio": 1.88,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #868e8b (3.29)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#b8bcba",
+       "bg": "#ffffff",
+       "ratio": 1.92,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #868e8b (3.36)"
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "fg": "#ffffff",
+       "bg": "#868e8b",
+       "ratio": 3.36,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "fg": "#218358",
+       "bg": "#e6f6eb",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "fg": "#ab6400",
+       "bg": "#fff7c2",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "fg": "#0d74ce",
+       "bg": "#e6f4fe",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 16.06,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 5.83,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 5.83,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 5.1,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 16.4,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 5.95,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 5.95,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 5.21,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 14.43,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 5.24,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 5.24,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 4.59,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 3.84,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.57,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 1.54,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 1.88,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 1.92,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 16.06,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 16.06,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 3.36,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 5.24,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 4.21,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 4.54,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 4.25,
+       "need": 4.5
+      }
+     ]
+    },
+    "dark": {
+     "checked": 29,
+     "fail": 7,
+     "fails": [
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "fg": "#717d79",
+       "bg": "#171918",
+       "ratio": 4.13,
+       "need": 4.5,
+       "같은 척도의 다음 통과 단계": "11단계 #adb5b2 (8.44)"
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "fg": "#444947",
+       "bg": "#171918",
+       "ratio": 1.93,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #63706b (3.42)"
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "fg": "#444947",
+       "bg": "#101211",
+       "ratio": 2.05,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "8단계 #5b625f (3.01)"
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "fg": "#5b625f",
+       "bg": "#171918",
+       "ratio": 2.82,
+       "need": 3,
+       "같은 척도의 다음 통과 단계": "9단계 #63706b (3.42)"
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "fg": "#ffffff",
+       "bg": "#30a46c",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "fg": "#ffffff",
+       "bg": "#e5484d",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "fg": "#ffffff",
+       "bg": "#0090ff",
+       "ratio": 3.26,
+       "need": 4.5
+      }
+     ],
+     "all": [
+      {
+       "pair": "글자 / 쪽 바탕",
+       "ratio": 16.14,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 쪽 바탕",
+       "ratio": 8.98,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 쪽 바탕",
+       "ratio": 8.98,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 쪽 바탕",
+       "ratio": 8.92,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 카드",
+       "ratio": 15.16,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 카드",
+       "ratio": 8.44,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 카드",
+       "ratio": 8.44,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 카드",
+       "ratio": 8.38,
+       "need": 4.5
+      },
+      {
+       "pair": "글자 / 판",
+       "ratio": 13.73,
+       "need": 4.5
+      },
+      {
+       "pair": "보조 글자 / 판",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "강조색 글자 · 링크 / 판",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 판",
+       "ratio": 7.59,
+       "need": 4.5
+      },
+      {
+       "pair": "자리표시 글자 / 입력 바탕",
+       "ratio": 4.13,
+       "need": 4.5
+      },
+      {
+       "pair": "입력 경계 / 입력 바탕",
+       "ratio": 1.93,
+       "need": 3
+      },
+      {
+       "pair": "입력 경계 / 쪽 바탕",
+       "ratio": 2.05,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 쪽 바탕",
+       "ratio": 3.01,
+       "need": 3
+      },
+      {
+       "pair": "초점 고리 / 카드",
+       "ratio": 2.82,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추 글자 / 채움 단추",
+       "ratio": 16.14,
+       "need": 4.5
+      },
+      {
+       "pair": "채움 단추 / 쪽 바탕",
+       "ratio": 16.14,
+       "need": 3
+      },
+      {
+       "pair": "채움 단추(Radix 기본) 글자 / 채움 단추(Radix 기본 9단계)",
+       "ratio": 5.17,
+       "need": 4.5
+      },
+      {
+       "pair": "옅은 강조 글자 / 강조 면",
+       "ratio": 7.64,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 채움 글자 / 성공 채움",
+       "ratio": 3.16,
+       "need": 4.5
+      },
+      {
+       "pair": "성공 옅은 글자 / 성공 옅은 칸",
+       "ratio": 7.86,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 채움 글자 / 주의 채움",
+       "ratio": 10.33,
+       "need": 4.5
+      },
+      {
+       "pair": "주의 옅은 글자 / 주의 옅은 칸",
+       "ratio": 10.26,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 채움 글자 / 위험 채움",
+       "ratio": 3.91,
+       "need": 4.5
+      },
+      {
+       "pair": "위험 옅은 글자 / 위험 옅은 칸",
+       "ratio": 7.75,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 채움 글자 / 안내 채움",
+       "ratio": 3.26,
+       "need": 4.5
+      },
+      {
+       "pair": "안내 옅은 글자 / 안내 옅은 칸",
+       "ratio": 7.08,
+       "need": 4.5
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "generation": [
+  {
+   "rule": "역할 먼저",
+   "source": "승인 규칙(kriedombu-ui docs/액션플랜.md:39 「권고대로」) · Primer base → functional → component · Atlassian 역할 × 강조 단계 × 상태(외부-기준.md)",
+   "formula": "위 roles 표의 역할을 먼저 고정하고 테마는 값만 채운다. 빈 역할(안내)은 비워 두고 사람이 정한다"
+  },
+  {
+   "rule": "단계마다 쓰임 고정",
+   "source": "Radix Colors 12단계(바탕 1-2 · 칸 3-5 · 선 6-8 · 채움 9-10 · 글자 11-12 — 외부-기준.md) · Radix Themes 3.2.1 부품 CSS(card · table · text-field · badge · link · base-button)",
+   "formula": "칸 3 · 올림 4 · 고름 5 / 표 선 5 · 상자 선 6 · 입력 선 7 / 초점 8 / 채움 9 · 올림 10 / 글자 11 · 제목 12. WCAG 1.4.11 때문에 입력 선 · 초점은 같은 척도 9로 올려야 3:1(중립 셋 모두 계산)"
+  },
+  {
+   "rule": "중립은 같은 색상의 낮은 채도",
+   "source": "승인 규칙 · Material 3 dynamic_scheme.ts:755-777 · Radix get-matching-gray-color.ts · 대런 웹 다크 OKLCH C 0.012(web app/globals.css:74-79)",
+   "formula": "M3: 중립 = 씨앗 색상 + CAM16 채도 6(tonal spot) · 2(neutral) · 씨앗 ÷ 8(fidelity · content). Radix: 강조 이름 → 짝 회색. 실측(CAM16): 강조 #5d811e H 129 C 51.5 T 49.6 / 웹 라이트 판 #f4f4f4 무채 / 웹 다크 바탕 #12140f H 133 C 4.8 T 6.0 / 어드민 쪽 바탕 #edf2f9 H 243 C 7.6 T 95.3 — 어드민은 강조와 색상이 약 114° 다르다"
+  },
+  {
+   "rule": "선명한 색은 지배색 하나",
+   "source": "승인 규칙 · _internal/CUSTOMIZING.md:44 「선명한 색은 지배색 1개만」 · editable-landing web scripts/check-palette.mjs · M3 tonal spot(주 36 · 보조 16 · 셋째 24)",
+   "formula": "주색 · 보조색이 둘 다 OKLCH C ≥ 0.09이고 색상 차 > 40°면 실패. 상태색은 작은 칩 · 글자에서만(면적 검사와 함께). M3의 셋째 색(색상 +60)은 이 규칙과 어긋나 쓰지 않는 후보로 적는다(사람이 정함)"
+  },
+  {
+   "rule": "면적은 재서",
+   "source": "승인 규칙 · editable-landing web scripts/lib/area.mjs(면 8% 이상 · 부분 2% 이상 · 그 아래 점) · Carbon 「The neutral gray family is dominant」",
+   "formula": "실제 화면 캡처 픽셀로 중립 · 강조 · 상태 · 기타 비율과 C > 0.1 면적, 평균 채도를 잰다. 부품 견본이 아니라 화면에서 잰다"
+  },
+  {
+   "rule": "대비는 보정 뒤 부품 색",
+   "source": "승인 규칙 · WCAG 2.2 1.4.3 · 1.4.11 · research/s0/contrast.mjs(그려진 색을 잼)",
+   "formula": "토큰 짝이 아니라 그려진 부품의 글자 · 바탕(투명값은 겹친 색)을 잰다. 못 미치면 같은 색상 · 채도에서 밝기만 옮긴다(WEB:100 「같은 색상에서 밝기만」 · palette-gen.mjs untilContrast는 4.6을 목표로 밝기 1씩). 명도를 옮긴 뒤 채도 · 면적을 다시 잰다(사고 재발 막기)"
+  },
+  {
+   "rule": "밝기(톤) 차로 대비 예상",
+   "source": "material-color-utilities contrast_for_accessibility.md · hct.ts",
+   "formula": "HCT 톤 차 40 → 3:1 이상, 50 → 4.5:1 이상. 채도 · 색상과 무관하므로 이것만 보고 고르지 않는다"
+  },
+  {
+   "rule": "색만으로 전하지 않음과 색각 이상",
+   "source": "WCAG 2.2 1.4.1 · Machado · Oliveira · Fernandes 2009(세기 1.0 행렬) · 웹 · 어드민 StatusBadge = 아이콘 + 글",
+   "formula": "상태는 아이콘 + 글 + 색. 제1 · 제2 색각으로 옮긴 뒤 OKLab 거리 × 100"
+  },
+  {
+   "rule": "다크는 따로",
+   "source": "승인 규칙 · 웹 다크 블록(M3 톤 바탕 6 · 카드 12 · 회색 칸 17-22 · 글자 90) · _internal/CUSTOMIZING.md:48 · palette-gen.mjs",
+   "formula": "라이트를 뒤집지 않고 다크 값을 따로 고른다. 순검정 금지, 카드가 바탕보다 밝게, 라이트가 정한 색 토큰은 다크가 모두 다시 정한다. palette-gen은 다크 강조 채도를 0.09에서 자른다. 대런 다크 강조는 웹 C 0.129 · 어드민 C 0.138로 그보다 높다"
+  },
+  {
+   "rule": "후보 9 → 3 → 1",
+   "source": "승인 규칙 · 팔레트-리서치.md P3 「팔레트 3가지는 너무 적다. 팔레트 9가지로 먼저 좁히고 …」 · EL-AB.md:137(9-15개)",
+   "formula": "색상 축 3(업종 주류 · 인접 · 일부러 다르게) × 구조 축 3(단색 · 강조 하나 · 연한 띠). 모두 검사를 통과한 것만 실제 화면에 칠해 보인다. 하나만 골라도 비슷한 안 하나 · 다른 안 하나를 더해 다시 보인다(역반영-대기.md:184 · 대기 상태)"
+  },
+  {
+   "rule": "판정 화면에서는 한 번에 한 가지만",
+   "source": "SAKE:24-25(이월 문장은 세션 글 · 사용자 「시안보고 뭘 골라야할지 모르겠어」)",
+   "formula": "그래서 중립 후보 셋은 회색 척도만 다르고 강조(12단계 채움) · 상태색 · 단계 배정은 같게 두었다"
+  }
+ ],
+ "checks": [
+  {
+   "check": "글자 명암비",
+   "how": "그려진 글자색과 겹친 바탕색의 WCAG 상대 휘도 비. 두 모드 · 올림 상태 포함",
+   "threshold": "4.5 (24px 이상 또는 18.66px 굵게는 3) — WCAG 2.2 1.4.3 AA"
+  },
+  {
+   "check": "글자 아닌 것의 명암비(입력 경계 · 초점 · 고른 칸 · 차트)",
+   "how": "맞닿은 바탕과의 비. 어드민처럼 쪽 바탕과 카드가 다르면 둘 다",
+   "threshold": "3 — WCAG 2.2 1.4.11 AA"
+  },
+  {
+   "check": "링크와 둘레 글자의 차",
+   "how": "링크색과 본문색의 명암비. 모자라면 밑줄이 늘 있어야 한다",
+   "threshold": "3 — WCAG 기법 G183(1.4.1의 충분 기법 · 기억으로 적음, 이번에 원문 확인 못 함). 실측: web-light 3.34 · web-dark 1.31 · admin-light 2.84 · admin-dark 1.74"
+  },
+  {
+   "check": "색각 이상 거리(제1 · 제2 색각)",
+   "how": "Machado 2009 세기 1.0으로 선형 RGB를 옮긴 뒤 OKLab 거리 × 100. 상태 글자 넷 · 채움 넷 · 옅은 칸을 짝마다",
+   "threshold": "UI 상태색의 공식 문턱은 근거 없음. 참고값(차트 색용): 8 목표 · 6-8은 아이콘 같은 둘째 표시가 있을 때만 · 정상 시각 15 — dataviz 검사 도구 validate_palette.js. 지금 네 테마 옅은 글자는 8 미만이 web-light 여섯 짝 중 6짝(가장 작은 값 0.2) · web-dark 여섯 짝 중 5짝(가장 작은 값 1.8) · admin-light 여섯 짝 중 5짝(가장 작은 값 0.6) · admin-dark 여섯 짝 중 6짝(가장 작은 값 3.1). 그래서 아이콘 + 글이 필수"
+  },
+  {
+   "check": "색만으로 전하지 않음",
+   "how": "상태 칩에 아이콘과 글이 있는지, 회색조로 바꿔도 뜻이 남는지",
+   "threshold": "있음 / 없음 — WCAG 2.2 1.4.1 A"
+  },
+  {
+   "check": "채도 — 지배색 하나",
+   "how": "C ≥ 0.09인 브랜드 색 역할의 색상 묶음 수(상태색 제외)",
+   "threshold": "1묶음(색상 차 40° 안) — check-palette.mjs. 0.09 · 40° 자체는 우리 도구의 값이며 외부 근거 없음"
+  },
+  {
+   "check": "채도 상한(다크)",
+   "how": "다크 강조 · 채움의 OKLCH C",
+   "threshold": "0.2 넘으면 경고(check-palette.mjs) · 생성 때 0.09에서 자름(palette-gen.mjs). 두 값 모두 외부 근거 없음"
+  },
+  {
+   "check": "중립의 채도와 색상",
+   "how": "바탕 · 판 · 선 · 글자의 CAM16 채도와 강조와의 색상 차",
+   "threshold": "CAM16 채도 6(M3 tonal spot) · 0-10(다른 변형 — monochrome · rainbow 0 · neutral 2 · expressive 8 · vibrant 10). 색상 차 문턱은 근거 없음. 어드민은 지금 약 114° 차"
+  },
+  {
+   "check": "면적 비",
+   "how": "화면 캡처 픽셀(summary_area.method). 화면마다 · 첫 화면 따로 · 데모 띠 뺀 값",
+   "threshold": "근거 없음. Spectrum도 면적 숫자가 없다(외부-기준.md). 참고 실측: 고른 화면인 대런 웹 1280 강조 4.36%(화면마다 2.28-6.59%) · 어드민 1280 0.87%(0.04-2.41%), 데모 띠 뺀 값. 참고로 「색배치 정신나갈거같아.」를 들은 v3은 C 0.1 넘는 면적 9-64%, 고친 v4는 0-9%였으나 v4도 쓰이지 않았다(크몽 이미지라 화면과 다름). 60-30-10은 CUSTOMIZING에 이름만 있고 검사값은 아니다"
+  },
+  {
+   "check": "채도 × 면적",
+   "how": "화면 평균 채도(픽셀 C 평균)와 C > 0.1 면적을 함께 적고 후보끼리 나란히",
+   "threshold": "근거 없음. 지금 값: 대런 웹 1280 평균 채도 0.006 · 어드민 1280 0.0043(데모 띠 뺌)"
+  },
+  {
+   "check": "다크 짝 있음",
+   "how": "라이트 블록이 정한 색 토큰을 다크 블록이 모두 다시 정하는지(대런 check-tokens.mjs 1b) · 이름만 있고 값이 HeroUI 기본으로 남는 역할도 보고",
+   "threshold": "빠짐 0. 지금 HeroUI 기본이 남은 곳: 웹 라이트 success · warning · surface-tertiary · overlay · field-foreground · segment, 어드민 overlay(라이트) · field-foreground(라이트) · segment"
+  },
+  {
+   "check": "순백 · 순검정",
+   "how": "쪽 바탕 값",
+   "threshold": "라이트 #ffffff 금지 · 다크 최대 채널 10 미만 금지 — _internal 랜딩 규칙(check-palette.mjs) · 사케 「순백과 이모지 금지」. 단 대런 웹은 #ffffff가 고른 시안 D3의 값이고 Radix Themes 라이트 바탕도 white라 충돌한다 → 사람 판정 필요"
+  },
+  {
+   "check": "면의 단계가 갈리는지",
+   "how": "쪽 바탕 · 카드 · 판 · 회색 칸 사이 ΔE_OK와 선 유무(사케 문제 10 「칸과 바탕이 색으로 갈리지 않는다」)",
+   "threshold": "근거 없음. 실측(쪽/카드 · 카드/판 ΔE×100): web-light 0.0 / 3.3 · web-dark 5.5 / 4.1 · admin-light 4.2 / 1.5 · admin-dark 4.0 / 2.5"
+  },
+  {
+   "check": "같은 뜻은 같은 토큰",
+   "how": "두 앱 tsx에서 오류 글 · 상태 칩이 쓰는 토큰 이름을 센다",
+   "threshold": "하나. 지금 오류 글: 웹 --danger-soft-foreground 31곳 · 어드민 --danger 56곳(위험 글 전체 세기라 오류 글만은 아님)"
+  },
+  {
+   "check": "후보끼리 거리",
+   "how": "후보 주색의 OKLab 거리(9개 안 겹침 · 경쟁 겹침)",
+   "threshold": "0.1 아래 경고(팔레트-리서치.md P5 · 경쟁 겹침 기준). 9개 안 문턱은 근거 없음"
+  },
+  {
+   "check": "화면에 손으로 쓴 색",
+   "how": "tsx의 [#hex] 임의 값 세기",
+   "threshold": "0 — 액션플랜 닫힘 기준 ②. 지금 어드민 6곳(#fff7d6 · #fdf3c4 · #6b5a12 · #e5d48a), 웹 0곳"
+  }
+ ],
+ "dark_fill_button": {
+  "web": "칸 #3b4d23(0.394 0.069 128) · 글자 #d9e7cb · 올림 #47582e / 글자 7.15:1 · 올림 6.01:1 · 칸과 쪽 바탕 2.01:1 · 칸과 카드 1.76:1",
+  "admin": "칸 #9ac059(0.758 0.138 126) · 글자 #0d1405 · 올림 #aaca72 / 글자 8.99:1 · 올림 10.18:1 · 칸과 쪽 바탕 8.99:1 · 칸과 카드 8.28:1",
+  "note": "다-10 다크 채움 단추는 나란히 두고 판정. 웹은 Material 3 다크 primaryContainer 톤 30 / 글자 90 꼴, 어드민은 primary 톤 80 / onPrimary 20 꼴. 웹 칸은 쪽 바탕과 2:1 안팎이라 칸 테두리만으로는 3:1이 아니다(글자가 있어 1.4.11 대상 여부는 따로 판단 · 확인 못 함). 「사용자 판정 2026-10-20 · 단추 시안 3」은 CSS 주석에만 있고 원문 기록은 확인 못 함(판정-모음.md:216). 어드민 강조 값은 「값은 추정 — 사람 판정 전」(ADM:569). 교차:58은 웹 꼴로 맞추기를 권고했으나 판정 줄 없음"
+ },
+ "rulings": [
+  "「색배치 정신나갈거같아.」 — 2026-11-24 크몽 풀스택 이미지 v3 판. _internal/freelance/판매자산/kmong-assets/upload-풀스택/README.md:14(고채도 C 0.1 넘는 면적 v3 9-64% → v4 0-9%). 판정-모음.md에는 없다",
+  "「동그라미 하나 떡하니 있으니 광땡같다 야.」 · 「흰색배경 맞아?」 — 2026-11-24 v4 뒤. 같은 README:13(강조를 하나로 줄여도 큰 원 하나로 몰면 안 좋았다)",
+  "「배경색은 크리돔부 브랜드 컬러를 떠올릴 수 있도록 하되 텍스트 색상을 다양화」 → 「1번으로」 「상세도 맞춰」 — 같은 README:10-11(청록 #0A7376 · 흰 + 레몬 #FBEB75)",
+  "「그냥 워드프레스 팔레트에 색깔놀이 하고있는거 같아.」 · 「컴포넌트들이 마음에 안들어서 팔레트가 눈에 안들어와」 — SAKE:127(판정-모음.md:191) — 부품이 먼저, 팔레트는 그 위에서",
+  "「권고대로」(사케 팔레트 c10 팥색 띠와 말차 칸) — SAKE:133 [권고] · 이어 「전체적으로 나쁘진 않은데, 사케목록과 사케 추천이 있는 띠지가 필수적인가? 해당 띠지는 b2b 커머스 사이트 표준이라 넣은거지 필요없어. …」 → 색 띠를 뺌 — SAKE:143",
+  "「2번 괜찮네.」 · 「내가말한건 d3였어.」 — 웹 시안 D3(진녹색 메뉴 띠 · 연두 단추) WEB:105 [직접]. 연두 #76a612 → #5d811e는 WEB:100 [세션]",
+  "「시안 2로 진행하자」 · 「시안 색상은 나중에 팔레트 기반으로 색상 변경 가능하니까」 — 어드민 보일러플레이트 docs/decisions.md:15 [직접]",
+  "「권고대로 진행」 — 어드민 팔레트(D3 주색, 진녹 띠는 안 가져옴) ADM:10 · 13 [권고]. #56771c 등 값은 ADM:36 「AI 결정 · 사용자 미확인」",
+  "「어드민 데모 라벨하고 웹 데모 라벨크기 차이가 너무 많이나. 어드민 쪽으로 맞춰줘. 색상은 웹쪽으로 맞추고.」 — WEB:731 · ADM:918 [직접]",
+  "「포인트 컬러가 버튼 컬러에 맞춰져 있는 만큼」(메뉴 띠 · 첫 화면 칸 = 채움 단추 색 2026-11-16) — 웹 app/presets.css 주석에만 있다. 판정 기록의 원문은 확인 못 함(BE:466 · 커밋 bb166e7 [메모])",
+  "「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어. …」 — WEB:343 [직접] — 강조색 글자만으로 링크를 알리지 않는다",
+  "환불 대기 색 = 두 앱 warning 「모두 권고대로」 BE:449 [권고] · 「견적 요청」 · 「기한 만료」 색은 앱마다 다름(묶음 승인 · 판정-모음.md:220)",
+  "읽기 전용 칸 회색 바탕 --surface-secondary — 기본값대로 BE:447 · WEB:669 [권고]",
+  "카드 상자 테두리 --border 통일 · 구역 카드 테두리 — BE:466 · W7결:20 [메모]",
+  "어드민 화면 모드 「… 화면 모드(시스템 · 라이트 · 다크)를 넣는다 …」 ADM:567 [직접] · 다크 강조 #9ac059는 ADM:569 「값은 추정 — 사람 판정 전」 [세션]",
+  "「기존 보일러플레이트에서 팔레트 리서치 방법은 흠잡을 곳이 없었어. …」 · 「팔레트 3가지는 너무 적다. 팔레트 9가지로 먼저 좁히고, 추린 팔레트나 추가 리서치를 바탕으로 최종 팔레트를 정하는게 낫겠어.」 — _internal/editable-landing/팔레트-리서치.md",
+  "「내게 필요한건 9개에서 15개 이상의 팔레트 색상, 그리고 그 색상을 적용했을 때 볼 수 있는 레이아웃과 샘플 페이지야」 — _internal/freelance/pipeline/EL-AB.md:137",
+  "「권고대로」(팔레트 기준 아홉 · 패키지와 프로젝트의 나눔) — kriedombu-ui docs/액션플랜.md:37 · 39 · BE decisions 2026-11-25. 묶음 승인이며 색 값 승인이 아니다",
+  "팩토리 사이클-워크플로 :45 「진한 색면은 불만」(원 사용자 말은 확인 못 함 — 판정-모음.md:193)"
+ ],
+ "could_not": [
+  "다크 면적 — 다크 캡처가 없다(research/s0/캡처는 라이트만). 확인 못 함",
+  "강조색 · 상태색이 실제 부품(단추 · 칩 · 글자)별로 차지하는 면적은 픽셀만으로 나누지 못함",
+  "실제 화면(서버 없이)에서의 색각 이상 보기 · 사람 눈 판정",
+  "WCAG G183 · APCA(Radix 11 · 12단계의 Lc 60 · 90 주장)는 계산하지 않음 · 원문 확인 못 함",
+  "웹 다크 채움 단추 · 다크 바탕의 사용자 판정 원문 — CSS 주석만 있음",
+  "Radix 고대비 채움 단추의 올림은 filter(contrast · brightness)라 단색 값이 없다 — 중립 후보에 올림 값을 넣지 않음(임의 색을 만들지 않음)",
+  "Radix 12단계 쓰임 문서는 외부-기준.md 인용으로 썼고 이번에 사이트를 다시 열지 않음. @radix-ui/colors npm pack은 하지 않음(Radix Themes 3.2.1 안의 같은 척도 사용 — 두 패키지 값이 같은지는 확인 못 함)",
+  "P3 색역 값은 다루지 않음(sRGB hex만)",
+  "면 · 채도의 허용 폭(상한 숫자) — 공식 근거 없음, 사람이 정해야 함",
+  "안내(info) 역할의 값 — 두 앱 · HeroUI에 없어 비워 둠",
+  "대런 앱의 사용자 사이 색 덮기(상태 표시 tsx 전수)는 이름만 세고 화면별로 따라가지 않음"
+ ],
+ "neutral_accent_options": {
+  "note": "중립 후보는 강조도 같은 회색 12단계(Radix high-contrast solid · base-button.css:291-294)라 선명한 색이 0이다. 브랜드 색이 생기기 전 임시로 Radix 강조를 쓸 때의 명암비(9단계 채움 + Radix가 정한 글자색)",
+  "options": [
+   {
+    "accent": "indigo",
+    "matching_gray": "slate",
+    "mode": "light",
+    "fill": "#3e63dd",
+    "fill_text": "#ffffff",
+    "ratio": 5.21,
+    "aa": true,
+    "hover": "#3358d4",
+    "hover_ratio": 6.02,
+    "text_11": "#3a5bc7",
+    "text_11_on_1": 5.9,
+    "oklch_9": "0.544 0.191 267"
+   },
+   {
+    "accent": "indigo",
+    "matching_gray": "slate",
+    "mode": "dark",
+    "fill": "#3e63dd",
+    "fill_text": "#ffffff",
+    "ratio": 5.21,
+    "aa": true,
+    "hover": "#5472e4",
+    "hover_ratio": 4.28,
+    "text_11": "#9eb1ff",
+    "text_11_on_1": 8.96,
+    "oklch_9": "0.544 0.191 267"
+   },
+   {
+    "accent": "blue",
+    "matching_gray": "slate",
+    "mode": "light",
+    "fill": "#0090ff",
+    "fill_text": "#ffffff",
+    "ratio": 3.26,
+    "aa": false,
+    "hover": "#0588f0",
+    "hover_ratio": 3.63,
+    "text_11": "#0d74ce",
+    "text_11_on_1": 4.67,
+    "oklch_9": "0.649 0.193 252"
+   },
+   {
+    "accent": "blue",
+    "matching_gray": "slate",
+    "mode": "dark",
+    "fill": "#0090ff",
+    "fill_text": "#ffffff",
+    "ratio": 3.26,
+    "aa": false,
+    "hover": "#3b9eff",
+    "hover_ratio": 2.79,
+    "text_11": "#70b8ff",
+    "text_11_on_1": 8.72,
+    "oklch_9": "0.649 0.193 252"
+   },
+   {
+    "accent": "teal",
+    "matching_gray": "sage",
+    "mode": "light",
+    "fill": "#12a594",
+    "fill_text": "#ffffff",
+    "ratio": 3.07,
+    "aa": false,
+    "hover": "#0d9b8a",
+    "hover_ratio": 3.46,
+    "text_11": "#008573",
+    "text_11_on_1": 4.49,
+    "oklch_9": "0.649 0.114 182"
+   },
+   {
+    "accent": "teal",
+    "matching_gray": "sage",
+    "mode": "dark",
+    "fill": "#12a594",
+    "fill_text": "#ffffff",
+    "ratio": 3.07,
+    "aa": false,
+    "hover": "#0eb39e",
+    "hover_ratio": 2.64,
+    "text_11": "#0bd8b6",
+    "text_11_on_1": 10.15,
+    "oklch_9": "0.649 0.114 182"
+   },
+   {
+    "accent": "jade",
+    "matching_gray": "sage",
+    "mode": "light",
+    "fill": "#29a383",
+    "fill_text": "#ffffff",
+    "ratio": 3.15,
+    "aa": false,
+    "hover": "#26997b",
+    "hover_ratio": 3.54,
+    "text_11": "#208368",
+    "text_11_on_1": 4.59,
+    "oklch_9": "0.642 0.115 171"
+   },
+   {
+    "accent": "jade",
+    "matching_gray": "sage",
+    "mode": "dark",
+    "fill": "#29a383",
+    "fill_text": "#ffffff",
+    "ratio": 3.15,
+    "aa": false,
+    "hover": "#27b08b",
+    "hover_ratio": 2.74,
+    "text_11": "#1fd8a4",
+    "text_11_on_1": 10.08,
+    "oklch_9": "0.642 0.115 171"
+   },
+   {
+    "accent": "green",
+    "matching_gray": "sage",
+    "mode": "light",
+    "fill": "#30a46c",
+    "fill_text": "#ffffff",
+    "ratio": 3.16,
+    "aa": false,
+    "hover": "#2b9a66",
+    "hover_ratio": 3.55,
+    "text_11": "#218358",
+    "text_11_on_1": 4.65,
+    "oklch_9": "0.641 0.133 158"
+   },
+   {
+    "accent": "green",
+    "matching_gray": "sage",
+    "mode": "dark",
+    "fill": "#30a46c",
+    "fill_text": "#ffffff",
+    "ratio": 3.16,
+    "aa": false,
+    "hover": "#33b074",
+    "hover_ratio": 2.76,
+    "text_11": "#3dd68c",
+    "text_11_on_1": 9.87,
+    "oklch_9": "0.641 0.133 158"
+   },
+   {
+    "accent": "grass",
+    "matching_gray": "olive",
+    "mode": "light",
+    "fill": "#46a758",
+    "fill_text": "#ffffff",
+    "ratio": 3.03,
+    "aa": false,
+    "hover": "#3e9b4f",
+    "hover_ratio": 3.5,
+    "text_11": "#2a7e3b",
+    "text_11_on_1": 4.99,
+    "oklch_9": "0.651 0.147 147"
+   },
+   {
+    "accent": "grass",
+    "matching_gray": "olive",
+    "mode": "dark",
+    "fill": "#46a758",
+    "fill_text": "#ffffff",
+    "ratio": 3.03,
+    "aa": false,
+    "hover": "#53b365",
+    "hover_ratio": 2.62,
+    "text_11": "#71d083",
+    "text_11_on_1": 9.75,
+    "oklch_9": "0.651 0.147 147"
+   }
+  ]
+ },
+ "cvd": {
+  "web-light": {
+   "옅은글자": [
+    {
+     "pair": "accent-soft-foreground / success-soft-foreground",
+     "normal": 6.5,
+     "protan": 3.9,
+     "deutan": 1.6
+    },
+    {
+     "pair": "accent-soft-foreground / warning-soft-foreground",
+     "normal": 7.8,
+     "protan": 5.8,
+     "deutan": 4.2
+    },
+    {
+     "pair": "accent-soft-foreground / danger-soft-foreground",
+     "normal": 19.1,
+     "protan": 11.7,
+     "deutan": 4.2
+    },
+    {
+     "pair": "success-soft-foreground / warning-soft-foreground",
+     "normal": 13.9,
+     "protan": 9.1,
+     "deutan": 5.3
+    },
+    {
+     "pair": "success-soft-foreground / danger-soft-foreground",
+     "normal": 25.6,
+     "protan": 15.5,
+     "deutan": 5.3
+    },
+    {
+     "pair": "warning-soft-foreground / danger-soft-foreground",
+     "normal": 12.2,
+     "protan": 7.4,
+     "deutan": 0.2
+    }
+   ],
+   "채움": [
+    {
+     "pair": "accent / success",
+     "normal": 19.8,
+     "protan": 20.8,
+     "deutan": 17.5
+    },
+    {
+     "pair": "accent / warning",
+     "normal": 26.4,
+     "protan": 17.0,
+     "deutan": 24.1
+    },
+    {
+     "pair": "accent / danger",
+     "normal": 26.0,
+     "protan": 15.5,
+     "deutan": 1.6
+    },
+    {
+     "pair": "success / warning",
+     "normal": 23.0,
+     "protan": 5.7,
+     "deutan": 9.3
+    },
+    {
+     "pair": "success / danger",
+     "normal": 40.2,
+     "protan": 35.8,
+     "deutan": 19.0
+    },
+    {
+     "pair": "warning / danger",
+     "normal": 29.0,
+     "protan": 32.5,
+     "deutan": 25.3
+    }
+   ],
+   "옅은칸": [
+    {
+     "pair": "accent-soft / success-soft",
+     "normal": 2.9,
+     "protan": 2.6,
+     "deutan": 1.8
+    },
+    {
+     "pair": "accent-soft / warning-soft",
+     "normal": 3.6,
+     "protan": 2.4,
+     "deutan": 3.4
+    },
+    {
+     "pair": "accent-soft / danger-soft",
+     "normal": 4.3,
+     "protan": 3.3,
+     "deutan": 1.8
+    },
+    {
+     "pair": "accent-soft / default-soft",
+     "normal": 5.1,
+     "protan": 4.9,
+     "deutan": 4.9
+    },
+    {
+     "pair": "success-soft / warning-soft",
+     "normal": 4.4,
+     "protan": 1.3,
+     "deutan": 2.6
+    },
+    {
+     "pair": "success-soft / danger-soft",
+     "normal": 6.9,
+     "protan": 5.7,
+     "deutan": 3.2
+    },
+    {
+     "pair": "success-soft / default-soft",
+     "normal": 4.6,
+     "protan": 2.5,
+     "deutan": 3.1
+    },
+    {
+     "pair": "warning-soft / danger-soft",
+     "normal": 5.6,
+     "protan": 5.8,
+     "deutan": 5.2
+    },
+    {
+     "pair": "warning-soft / default-soft",
+     "normal": 3.4,
+     "protan": 3.6,
+     "deutan": 3.3
+    },
+    {
+     "pair": "danger-soft / default-soft",
+     "normal": 7.0,
+     "protan": 7.5,
+     "deutan": 6.3
+    }
+   ]
+  },
+  "web-dark": {
+   "옅은글자": [
+    {
+     "pair": "accent-soft-foreground / success-soft-foreground",
+     "normal": 9.2,
+     "protan": 4.9,
+     "deutan": 7.8
+    },
+    {
+     "pair": "accent-soft-foreground / warning-soft-foreground",
+     "normal": 8.9,
+     "protan": 6.5,
+     "deutan": 4.7
+    },
+    {
+     "pair": "accent-soft-foreground / danger-soft-foreground",
+     "normal": 19.0,
+     "protan": 14.9,
+     "deutan": 7.1
+    },
+    {
+     "pair": "success-soft-foreground / warning-soft-foreground",
+     "normal": 15.7,
+     "protan": 5.5,
+     "deutan": 9.5
+    },
+    {
+     "pair": "success-soft-foreground / danger-soft-foreground",
+     "normal": 22.9,
+     "protan": 10.0,
+     "deutan": 1.8
+    },
+    {
+     "pair": "warning-soft-foreground / danger-soft-foreground",
+     "normal": 12.8,
+     "protan": 11.9,
+     "deutan": 8.1
+    }
+   ],
+   "채움": [
+    {
+     "pair": "accent / success",
+     "normal": 9.7,
+     "protan": 6.8,
+     "deutan": 3.7
+    },
+    {
+     "pair": "accent / warning",
+     "normal": 17.1,
+     "protan": 7.9,
+     "deutan": 13.7
+    },
+    {
+     "pair": "accent / danger",
+     "normal": 23.1,
+     "protan": 8.3,
+     "deutan": 4.9
+    },
+    {
+     "pair": "success / warning",
+     "normal": 22.4,
+     "protan": 2.3,
+     "deutan": 11.1
+    },
+    {
+     "pair": "success / danger",
+     "normal": 31.6,
+     "protan": 13.6,
+     "deutan": 1.2
+    },
+    {
+     "pair": "warning / danger",
+     "normal": 15.6,
+     "protan": 15.3,
+     "deutan": 10.0
+    }
+   ],
+   "옅은칸": [
+    {
+     "pair": "accent-soft / success-soft",
+     "normal": 2.0,
+     "protan": 0.6,
+     "deutan": 0.5
+    },
+    {
+     "pair": "accent-soft / warning-soft",
+     "normal": 2.5,
+     "protan": 1.0,
+     "deutan": 1.9
+    },
+    {
+     "pair": "accent-soft / danger-soft",
+     "normal": 4.4,
+     "protan": 1.2,
+     "deutan": 2.0
+    },
+    {
+     "pair": "accent-soft / default-soft",
+     "normal": 2.9,
+     "protan": 2.9,
+     "deutan": 2.6
+    },
+    {
+     "pair": "success-soft / warning-soft",
+     "normal": 4.2,
+     "protan": 0.6,
+     "deutan": 2.3
+    },
+    {
+     "pair": "success-soft / danger-soft",
+     "normal": 6.2,
+     "protan": 1.0,
+     "deutan": 2.1
+    },
+    {
+     "pair": "success-soft / default-soft",
+     "normal": 4.0,
+     "protan": 3.4,
+     "deutan": 2.3
+    },
+    {
+     "pair": "warning-soft / danger-soft",
+     "normal": 2.5,
+     "protan": 1.6,
+     "deutan": 1.0
+    },
+    {
+     "pair": "warning-soft / default-soft",
+     "normal": 4.4,
+     "protan": 3.9,
+     "deutan": 4.5
+    },
+    {
+     "pair": "danger-soft / default-soft",
+     "normal": 4.8,
+     "protan": 2.7,
+     "deutan": 4.3
+    }
+   ]
+  },
+  "admin-light": {
+   "옅은글자": [
+    {
+     "pair": "accent-soft-foreground / success-soft-foreground",
+     "normal": 8.6,
+     "protan": 8.8,
+     "deutan": 6.8
+    },
+    {
+     "pair": "accent-soft-foreground / warning-soft-foreground",
+     "normal": 18.8,
+     "protan": 2.5,
+     "deutan": 11.2
+    },
+    {
+     "pair": "accent-soft-foreground / danger-soft-foreground",
+     "normal": 26.1,
+     "protan": 2.9,
+     "deutan": 11.3
+    },
+    {
+     "pair": "success-soft-foreground / warning-soft-foreground",
+     "normal": 22.2,
+     "protan": 6.9,
+     "deutan": 8.5
+    },
+    {
+     "pair": "success-soft-foreground / danger-soft-foreground",
+     "normal": 30.0,
+     "protan": 10.8,
+     "deutan": 8.3
+    },
+    {
+     "pair": "warning-soft-foreground / danger-soft-foreground",
+     "normal": 8.4,
+     "protan": 5.3,
+     "deutan": 0.6
+    }
+   ],
+   "채움": [
+    {
+     "pair": "accent / success",
+     "normal": 6.0,
+     "protan": 4.6,
+     "deutan": 4.4
+    },
+    {
+     "pair": "accent / warning",
+     "normal": 29.0,
+     "protan": 20.3,
+     "deutan": 27.2
+    },
+    {
+     "pair": "accent / danger",
+     "normal": 25.5,
+     "protan": 8.7,
+     "deutan": 5.5
+    },
+    {
+     "pair": "success / warning",
+     "normal": 31.6,
+     "protan": 19.2,
+     "deutan": 28.4
+    },
+    {
+     "pair": "success / danger",
+     "normal": 30.0,
+     "protan": 10.8,
+     "deutan": 8.3
+    },
+    {
+     "pair": "warning / danger",
+     "normal": 25.9,
+     "protan": 29.0,
+     "deutan": 21.8
+    }
+   ],
+   "옅은칸": [
+    {
+     "pair": "accent-soft / success-soft",
+     "normal": 3.8,
+     "protan": 4.1,
+     "deutan": 3.6
+    },
+    {
+     "pair": "accent-soft / warning-soft",
+     "normal": 4.2,
+     "protan": 3.4,
+     "deutan": 3.8
+    },
+    {
+     "pair": "accent-soft / danger-soft",
+     "normal": 4.6,
+     "protan": 3.3,
+     "deutan": 3.2
+    },
+    {
+     "pair": "accent-soft / default-soft",
+     "normal": 4.2,
+     "protan": 3.9,
+     "deutan": 3.6
+    },
+    {
+     "pair": "success-soft / warning-soft",
+     "normal": 2.5,
+     "protan": 1.0,
+     "deutan": 1.7
+    },
+    {
+     "pair": "success-soft / danger-soft",
+     "normal": 3.3,
+     "protan": 1.9,
+     "deutan": 0.5
+    },
+    {
+     "pair": "success-soft / default-soft",
+     "normal": 2.6,
+     "protan": 2.3,
+     "deutan": 1.6
+    },
+    {
+     "pair": "warning-soft / danger-soft",
+     "normal": 2.3,
+     "protan": 2.2,
+     "deutan": 2.0
+    },
+    {
+     "pair": "warning-soft / default-soft",
+     "normal": 3.1,
+     "protan": 2.9,
+     "deutan": 3.2
+    },
+    {
+     "pair": "danger-soft / default-soft",
+     "normal": 1.6,
+     "protan": 0.7,
+     "deutan": 1.3
+    }
+   ]
+  },
+  "admin-dark": {
+   "옅은글자": [
+    {
+     "pair": "accent-soft-foreground / success-soft-foreground",
+     "normal": 7.6,
+     "protan": 3.6,
+     "deutan": 5.3
+    },
+    {
+     "pair": "accent-soft-foreground / warning-soft-foreground",
+     "normal": 10.6,
+     "protan": 5.0,
+     "deutan": 4.1
+    },
+    {
+     "pair": "accent-soft-foreground / danger-soft-foreground",
+     "normal": 19.6,
+     "protan": 12.5,
+     "deutan": 3.6
+    },
+    {
+     "pair": "success-soft-foreground / warning-soft-foreground",
+     "normal": 17.8,
+     "protan": 7.7,
+     "deutan": 9.2
+    },
+    {
+     "pair": "success-soft-foreground / danger-soft-foreground",
+     "normal": 25.1,
+     "protan": 11.7,
+     "deutan": 3.1
+    },
+    {
+     "pair": "warning-soft-foreground / danger-soft-foreground",
+     "normal": 11.6,
+     "protan": 10.6,
+     "deutan": 6.8
+    }
+   ],
+   "채움": [
+    {
+     "pair": "accent / success",
+     "normal": 8.1,
+     "protan": 6.0,
+     "deutan": 7.2
+    },
+    {
+     "pair": "accent / warning",
+     "normal": 13.3,
+     "protan": 1.9,
+     "deutan": 7.5
+    },
+    {
+     "pair": "accent / danger",
+     "normal": 23.3,
+     "protan": 13.5,
+     "deutan": 2.8
+    },
+    {
+     "pair": "success / warning",
+     "normal": 20.1,
+     "protan": 7.4,
+     "deutan": 13.8
+    },
+    {
+     "pair": "success / danger",
+     "normal": 27.5,
+     "protan": 11.5,
+     "deutan": 4.5
+    },
+    {
+     "pair": "warning / danger",
+     "normal": 15.6,
+     "protan": 15.3,
+     "deutan": 10.0
+    }
+   ],
+   "옅은칸": [
+    {
+     "pair": "accent-soft / success-soft",
+     "normal": 2.9,
+     "protan": 2.6,
+     "deutan": 3.0
+    },
+    {
+     "pair": "accent-soft / warning-soft",
+     "normal": 3.3,
+     "protan": 3.3,
+     "deutan": 2.7
+    },
+    {
+     "pair": "accent-soft / danger-soft",
+     "normal": 4.5,
+     "protan": 4.0,
+     "deutan": 2.6
+    },
+    {
+     "pair": "accent-soft / default-soft",
+     "normal": 3.6,
+     "protan": 3.5,
+     "deutan": 3.4
+    },
+    {
+     "pair": "success-soft / warning-soft",
+     "normal": 2.3,
+     "protan": 1.1,
+     "deutan": 1.0
+    },
+    {
+     "pair": "success-soft / danger-soft",
+     "normal": 3.8,
+     "protan": 1.5,
+     "deutan": 0.7
+    },
+    {
+     "pair": "success-soft / default-soft",
+     "normal": 2.0,
+     "protan": 1.5,
+     "deutan": 1.3
+    },
+    {
+     "pair": "warning-soft / danger-soft",
+     "normal": 1.7,
+     "protan": 0.8,
+     "deutan": 0.3
+    },
+    {
+     "pair": "warning-soft / default-soft",
+     "normal": 2.4,
+     "protan": 2.4,
+     "deutan": 2.3
+    },
+    {
+     "pair": "danger-soft / default-soft",
+     "normal": 3.0,
+     "protan": 2.2,
+     "deutan": 2.0
+    }
+   ]
+  },
+  "radix-status-light": {
+   "옅은글자": [
+    {
+     "pair": "성공 옅은 글자 / 주의 옅은 글자",
+     "normal": 18.1,
+     "protan": 7.5,
+     "deutan": 9.6
+    },
+    {
+     "pair": "성공 옅은 글자 / 위험 옅은 글자",
+     "normal": 28.7,
+     "protan": 12.1,
+     "deutan": 7.4
+    },
+    {
+     "pair": "성공 옅은 글자 / 안내 옅은 글자",
+     "normal": 20.2,
+     "protan": 19.6,
+     "deutan": 19.8
+    },
+    {
+     "pair": "주의 옅은 글자 / 위험 옅은 글자",
+     "normal": 12.7,
+     "protan": 9.0,
+     "deutan": 2.3
+    },
+    {
+     "pair": "주의 옅은 글자 / 안내 옅은 글자",
+     "normal": 29.1,
+     "protan": 25.8,
+     "deutan": 28.5
+    },
+    {
+     "pair": "위험 옅은 글자 / 안내 옅은 글자",
+     "normal": 33.0,
+     "protan": 24.2,
+     "deutan": 26.4
+    }
+   ],
+   "채움": [
+    {
+     "pair": "성공 채움 / 주의 채움",
+     "normal": 27.6,
+     "protan": 17.4,
+     "deutan": 25.2
+    },
+    {
+     "pair": "성공 채움 / 위험 채움",
+     "normal": 30.2,
+     "protan": 14.9,
+     "deutan": 4.9
+    },
+    {
+     "pair": "성공 채움 / 안내 채움",
+     "normal": 24.2,
+     "protan": 23.0,
+     "deutan": 24.0
+    },
+    {
+     "pair": "주의 채움 / 위험 채움",
+     "normal": 29.1,
+     "protan": 31.4,
+     "deutan": 23.4
+    },
+    {
+     "pair": "주의 채움 / 안내 채움",
+     "normal": 40.4,
+     "protan": 35.0,
+     "deutan": 42.3
+    },
+    {
+     "pair": "위험 채움 / 안내 채움",
+     "normal": 35.3,
+     "protan": 26.4,
+     "deutan": 28.6
+    }
+   ]
+  },
+  "radix-status-dark": {
+   "옅은글자": [
+    {
+     "pair": "성공 옅은 글자 / 주의 옅은 글자",
+     "normal": 20.7,
+     "protan": 9.1,
+     "deutan": 15.2
+    },
+    {
+     "pair": "성공 옅은 글자 / 위험 옅은 글자",
+     "normal": 27.2,
+     "protan": 11.2,
+     "deutan": 1.1
+    },
+    {
+     "pair": "성공 옅은 글자 / 안내 옅은 글자",
+     "normal": 21.2,
+     "protan": 18.8,
+     "deutan": 18.0
+    },
+    {
+     "pair": "주의 옅은 글자 / 위험 옅은 글자",
+     "normal": 18.8,
+     "protan": 17.9,
+     "deutan": 14.3
+    },
+    {
+     "pair": "주의 옅은 글자 / 안내 옅은 글자",
+     "normal": 31.0,
+     "protan": 27.7,
+     "deutan": 32.0
+    },
+    {
+     "pair": "위험 옅은 글자 / 안내 옅은 글자",
+     "normal": 23.3,
+     "protan": 15.0,
+     "deutan": 18.6
+    }
+   ],
+   "채움": [
+    {
+     "pair": "성공 채움 / 주의 채움",
+     "normal": 27.6,
+     "protan": 17.4,
+     "deutan": 25.2
+    },
+    {
+     "pair": "성공 채움 / 위험 채움",
+     "normal": 30.2,
+     "protan": 14.9,
+     "deutan": 4.9
+    },
+    {
+     "pair": "성공 채움 / 안내 채움",
+     "normal": 24.2,
+     "protan": 23.0,
+     "deutan": 24.0
+    },
+    {
+     "pair": "주의 채움 / 위험 채움",
+     "normal": 29.1,
+     "protan": 31.4,
+     "deutan": 23.4
+    },
+    {
+     "pair": "주의 채움 / 안내 채움",
+     "normal": 40.4,
+     "protan": 35.0,
+     "deutan": 42.3
+    },
+    {
+     "pair": "위험 채움 / 안내 채움",
+     "normal": 35.3,
+     "protan": 26.4,
+     "deutan": 28.6
+    }
+   ]
+  }
+ },
+ "hct": {
+  "#5d811e": "H 129 C 51.5 T 49.6",
+  "#56771c": "H 129 C 48.7 T 46.0",
+  "#86ac4f": "H 130 C 47.8 T 65.9",
+  "#9ac059": "H 129 C 50.2 T 73.1",
+  "#3b4d23": "H 131 C 27.8 T 30.3",
+  "#edf2f9": "H 243 C 7.6 T 95.3",
+  "#12140f": "H 133 C 4.8 T 6.0",
+  "#161b23": "H 259 C 9.5 T 9.6"
+ },
+ "summary_area": {
+  "method": "캡처 JPG 전체 픽셀을 sRGB→OKLab. 앱 라이트 토큰 중 가장 가까운 것이 ΔE_OK 0.02 안이면 그 묶음(중립 · 강조 · 상태), 아니면 C<0.04 중립, 색상 113-143°면 강조(글자 번짐), 나머지 기타(상품 그림). C 0.04와 색상 나눔은 editable-landing web scripts/lib/area.mjs의 무채색 기준. 공개 데모 화면(라이트 · 로그인)이라 맨 위 데모 띠가 강조로 잡힌다",
+  "limits": [
+   "상품 그림 · 자리표시 그림은 C<0.04면 중립으로, 초록 기운이면 강조로 섞인다",
+   "JPG 색 번짐 때문에 1% 미만 값은 정확하지 않다(추정)",
+   "첫 화면 = 데모 띠를 뺀 위 900px(360 폭은 800px)",
+   "다크 캡처가 없어 다크 면적은 확인 못 함"
+  ],
+  "by": [
+   {
+    "app": "web",
+    "vw": 1280,
+    "pages": 11,
+    "weight": "화면 높이로 가중 평균",
+    "neutral": 93.26,
+    "accent": 6.34,
+    "status": 0.09,
+    "other": 0.31,
+    "accent_without_demo_band": 4.36,
+    "vivid_C_over_0_1": 5.95,
+    "vivid_without_demo_band": 4.08,
+    "mean_chroma": 0.006,
+    "accent_without_demo_band_range": [
+     2.28,
+     6.59
+    ],
+    "first_screen_accent_range": [
+     5.47,
+     17.57
+    ]
+   },
+   {
+    "app": "web",
+    "vw": 360,
+    "pages": 11,
+    "weight": "화면 높이로 가중 평균",
+    "neutral": 95.98,
+    "accent": 3.42,
+    "status": 0.19,
+    "other": 0.41,
+    "accent_without_demo_band": 1.86,
+    "vivid_C_over_0_1": 2.67,
+    "vivid_without_demo_band": 1.2,
+    "mean_chroma": 0.0028,
+    "accent_without_demo_band_range": [
+     0.19,
+     4.94
+    ],
+    "first_screen_accent_range": [
+     0.31,
+     16.76
+    ]
+   },
+   {
+    "app": "admin",
+    "vw": 1280,
+    "pages": 12,
+    "weight": "화면 높이로 가중 평균",
+    "neutral": 96.08,
+    "accent": 3.3,
+    "status": 0.43,
+    "other": 0.18,
+    "accent_without_demo_band": 0.87,
+    "vivid_C_over_0_1": 2.52,
+    "vivid_without_demo_band": 0.21,
+    "mean_chroma": 0.0043,
+    "accent_without_demo_band_range": [
+     0.04,
+     2.41
+    ],
+    "first_screen_accent_range": [
+     0.04,
+     2.81
+    ]
+   },
+   {
+    "app": "admin",
+    "vw": 360,
+    "pages": 12,
+    "weight": "화면 높이로 가중 평균",
+    "neutral": 96.35,
+    "accent": 2.93,
+    "status": 0.57,
+    "other": 0.14,
+    "accent_without_demo_band": 0.79,
+    "vivid_C_over_0_1": 2.45,
+    "vivid_without_demo_band": 0.41,
+    "mean_chroma": 0.0042,
+    "accent_without_demo_band_range": [
+     0.0,
+     3.58
+    ],
+    "first_screen_accent_range": [
+     0.0,
+     1.97
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "values": "앱 원본 CSS(@heroui/styles 3.2.6 variables.css + 웹 globals · presets d-b3 / 어드민 globals)를 크로미움에서 계산. 투명색은 카드 위에 겹침",
+  "radix": "@radix-ui/themes 3.2.1",
+  "tools": "/private/tmp/claude-501/-Users-clarko-Documents----ddd-b2b-order-ddd-b2b-order-backend/dc01b558-624a-4c21-a8d1-eec8a30f7fe2/scratchpad/ds/p/palette-work"
+ }
+}

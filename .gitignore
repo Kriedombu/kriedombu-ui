@@ -2,3 +2,4 @@ research/**/캡처/
 node_modules/
 .next/
 research/s0/미리보기/*.woff2
+__pycache__/
