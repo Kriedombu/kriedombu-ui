@@ -1,0 +1,799 @@
+{
+  "글자크기": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    }
+  },
+  "줄높이": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    }
+  },
+  "간격": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "9": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    }
+  },
+  "높이": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "모서리": {
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    }
+  },
+  "밀도": {
+    "촘촘": {
+      "단추높이": {
+        "$type": "dimension",
+        "$value": "{높이.2}"
+      },
+      "단추글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "단추좌우": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "단추사이": {
+        "$type": "dimension",
+        "$value": "{간격.2}"
+      },
+      "단추모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.2}"
+      },
+      "입력높이": {
+        "$type": "dimension",
+        "$value": "{높이.2}"
+      },
+      "입력글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "입력좌우": {
+        "$type": "dimension",
+        "$value": "{간격.2}"
+      },
+      "입력모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.2}"
+      },
+      "제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.5}",
+          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.5}"
+        }
+      },
+      "묶음제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "본문": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}",
+          "$description": "추정 — 짝은 추정 (촘촘 14 · 보통과 넉넉 16)"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "보조": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.1}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.1}"
+        }
+      },
+      "카드여백": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "카드모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.4}"
+      },
+      "표줄": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "표위아래": {
+        "$type": "dimension",
+        "$value": "{간격.2}"
+      },
+      "표좌우": {
+        "$type": "dimension",
+        "$value": "{간격.2}"
+      },
+      "표글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "칩글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.1}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.1}"
+        }
+      },
+      "칩위아래": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "칩좌우": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      },
+      "칩모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.1}"
+      },
+      "부품사이": {
+        "$type": "dimension",
+        "$value": "{간격.2}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "묶음사이": {
+        "$type": "dimension",
+        "$value": "{간격.5}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "화면좌우": {
+        "$type": "dimension",
+        "$value": "{간격.4}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "창여백": {
+        "$type": "dimension",
+        "$value": "{간격.4}"
+      },
+      "창모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.4}"
+      }
+    },
+    "보통": {
+      "단추높이": {
+        "$type": "dimension",
+        "$value": "{높이.3}"
+      },
+      "단추글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "단추좌우": {
+        "$type": "dimension",
+        "$value": "{간격.4}"
+      },
+      "단추사이": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "단추모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.3}"
+      },
+      "입력높이": {
+        "$type": "dimension",
+        "$value": "{높이.3}"
+      },
+      "입력글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "입력좌우": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "입력모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.3}"
+      },
+      "제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.6}",
+          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.6}"
+        }
+      },
+      "묶음제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.4}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.4}"
+        }
+      },
+      "본문": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}",
+          "$description": "추정 — 짝은 추정 (촘촘 14 · 보통과 넉넉 16)"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "보조": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "카드여백": {
+        "$type": "dimension",
+        "$value": "{간격.4}"
+      },
+      "카드모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.4}"
+      },
+      "표줄": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "표위아래": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "표좌우": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "표글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "칩글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.1}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.1}"
+        }
+      },
+      "칩위아래": {
+        "$type": "dimension",
+        "$value": "{간격.1}"
+      },
+      "칩좌우": {
+        "$type": "dimension",
+        "$value": "{간격.2}"
+      },
+      "칩모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.2}"
+      },
+      "부품사이": {
+        "$type": "dimension",
+        "$value": "{간격.3}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "묶음사이": {
+        "$type": "dimension",
+        "$value": "{간격.6}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "화면좌우": {
+        "$type": "dimension",
+        "$value": "{간격.4}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "창여백": {
+        "$type": "dimension",
+        "$value": "{간격.5}"
+      },
+      "창모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.5}"
+      }
+    },
+    "넉넉": {
+      "단추높이": {
+        "$type": "dimension",
+        "$value": "{높이.4}"
+      },
+      "단추글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.4}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.4}"
+        }
+      },
+      "단추좌우": {
+        "$type": "dimension",
+        "$value": "{간격.5}"
+      },
+      "단추사이": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "단추모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.4}"
+      },
+      "입력높이": {
+        "$type": "dimension",
+        "$value": "{높이.4}",
+        "$description": "추정 — Radix 입력 칸은 24 · 32 · 40까지"
+      },
+      "입력글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "입력좌우": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "입력모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.3}"
+      },
+      "제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.7}",
+          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.7}"
+        }
+      },
+      "묶음제목": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.5}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.5}"
+        }
+      },
+      "본문": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}",
+          "$description": "추정 — 짝은 추정 (촘촘 14 · 보통과 넉넉 16)"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "보조": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}",
+          "$description": "추정 — 짝은 추정"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "카드여백": {
+        "$type": "dimension",
+        "$value": "{간격.5}"
+      },
+      "카드모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.5}"
+      },
+      "표줄": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "표위아래": {
+        "$type": "dimension",
+        "$value": "{간격.3}"
+      },
+      "표좌우": {
+        "$type": "dimension",
+        "$value": "{간격.4}"
+      },
+      "표글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.3}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.3}"
+        }
+      },
+      "칩글자": {
+        "크기": {
+          "$type": "dimension",
+          "$value": "{글자크기.2}"
+        },
+        "줄": {
+          "$type": "dimension",
+          "$value": "{줄높이.2}"
+        }
+      },
+      "칩위아래": {
+        "$type": "dimension",
+        "$value": "{간격.1}"
+      },
+      "칩좌우": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      },
+      "칩모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.2}"
+      },
+      "부품사이": {
+        "$type": "dimension",
+        "$value": "{간격.4}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "묶음사이": {
+        "$type": "dimension",
+        "$value": "{간격.7}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "화면좌우": {
+        "$type": "dimension",
+        "$value": "{간격.4}",
+        "$description": "추정 — Radix에 역할 토큰이 없음"
+      },
+      "창여백": {
+        "$type": "dimension",
+        "$value": "{간격.6}"
+      },
+      "창모서리": {
+        "$type": "dimension",
+        "$value": "{모서리.5}"
+      }
+    }
+  }
+}
