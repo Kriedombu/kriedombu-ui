@@ -108,3 +108,14 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 [data-tm=admin-dark]{--action:#3b4d23;--action-foreground:#d9e7cb;--action-hover:#47582e}
 .sin-sel{width:auto!important;min-width:88px}.sin-sel .select__trigger{padding-inline:var(--i-px);justify-content:space-between}.sin-sel .select__value{overflow:visible}.sin-sel .select__indicator{position:static;flex:none}
 .radio__control,.radio__control::before,.radio__control::after,.radio__indicator,.radio__indicator::before{border-radius:50%!important}
+/* ── 사용자 판정 08시 20분: 1B 2A 3B 4A ── */
+/* 켜진 체크 · 라디오가 2px 작게 보이던 것(테두리가 투명) */
+.checkbox[data-selected=true] .checkbox__control,.checkbox[data-indeterminate=true] .checkbox__control,.radio[data-selected=true] .radio__control{border-color:var(--accent);background:var(--accent)}
+/* 2A 테두리가 진하다 — 고르는 칸 · 칩의 테두리를 옅게(Radix gray-6 · 어두운 테마는 경계 토큰) */
+.choice,.fchip{border-color:var(--border)}.choice[data-selected=true]{border-color:var(--accent)}.choice .dot{border-color:var(--field-border)}
+.fchip[aria-pressed=true],.fchip[aria-current=page]{border-color:transparent;background:var(--default);color:var(--foreground);font-weight:var(--fw-s)}
+/* 1B 옆 막대 — 대런 어드민 그대로 */
+.sidn{padding:12px}.sidn a{min-height:40px;border-radius:8px;padding:0 12px;gap:12px;font-size:14px;line-height:20px;font-weight:500;position:relative}.sidn a svg{width:20px;height:20px;color:var(--muted)}.sidn a[aria-current]{background:var(--nav-active,var(--accent-soft));color:var(--accent);font-weight:500}.sidn a[aria-current] svg{color:var(--accent)}.sidn a[aria-current]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:2px;background:var(--accent)}
+[data-tm^=web] .sidn a[aria-current],[data-tm^=web] .sidn a[aria-current] svg{color:var(--accent-soft-foreground)}
+/* 고른 칩이 굵어져도 폭은 그대로 */
+.fchip[data-t]{position:relative;flex-wrap:nowrap}.fchip .bx{display:inline-grid}.fchip .bx::after{content:attr(data-t);font-weight:var(--fw-s);height:0;overflow:hidden;visibility:hidden}

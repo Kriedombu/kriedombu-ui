@@ -1,0 +1,5 @@
+
+.pnx{display:grid;gap:12px;padding:16px;border-radius:8px;background:#fff}.pnx .panel,.pnx .lcard{border-color:#e0e0e0}
+.g2 .panel{background:#f9f9f9}.g3 .panel,.q1 .panel{background:#f0f0f0}.o3 .panel{background:#eff1ef;border-color:#dfe2df}.gr2 .panel{background:#f5fbf5;border-color:#c9e8ca}.q2{background:#f0f0f0}.q2 .panel,.q2 .lcard{background:#fff}.q3 .lcard{background:#f0f0f0}
+.b1 .choice,.b1 .fchip{border-color:#d9d9d9}.b2 .choice,.b2 .fchip{border-color:#bbb}.b3 .choice,.b3 .fchip{border-color:var(--field-border)}.b1 .choice[data-selected=true],.b2 .choice[data-selected=true],.b3 .choice[data-selected=true]{border-color:var(--accent)}
+.ck{display:none}.k3 .ck{display:block;visibility:hidden}.k3 .fchip[aria-pressed=true] .ck{visibility:visible}.k2 .fchip[aria-pressed=true]{background:var(--foreground);color:var(--background)}.k3 .fchip[aria-pressed=true]{background:#fff;border-color:var(--border)}.k1 .fchip[aria-pressed=true]{background:#e8e8e8}
