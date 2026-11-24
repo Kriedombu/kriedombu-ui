@@ -5,7 +5,7 @@ from page import ind,J,F,P,REC,NM,dk
 R='../../'; O=R+'외부검토/'; os.makedirs(O,exist_ok=True)
 def clean(s):
     s=re.sub(r'/Users/[^/\s]+/Documents/외주/ddd/b2b-order/ddd-b2b-order-','대런-',s); s=re.sub(r'/Users/[^\s)|`\'"]*','(로컬 경로)',s); s=re.sub(r'/private/tmp/[^\s)|`\'"]*','(임시 경로)',s)
-    s=re.sub(r'ddd-b2b-order-(web|admin|backend)',r'대런-\1',s); s=re.sub(r'[\w.+-]+@(?!media|apply|keyframes|layer|theme)[\w-]+\.[\w.]+','(메일)',s); s=re.sub(r'01[016-9]-?\d{3,4}-?\d{4}','(전화)',s)
+    s=re.sub(r'ddd-b2b-order-(web|admin|backend)',r'대런-\1',s); s=re.sub(r'[\w.+-]+@[\w-]+\.[a-z]{2,}','(메일)',s); s=re.sub(r'01[016-9]-?\d{3,4}-?\d{4}','(전화)',s)
     return '\n'.join(l for l in s.splitlines() if not re.search(r'_internal|크몽|드라이런|금고|비즈머니|kmong',l))
 doc=lambda n: clean(open(R+'docs/'+n).read())
 sh=lambda t,b: f'\n\n# {t}\n\n{b}\n'
