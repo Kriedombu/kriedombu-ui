@@ -10,6 +10,10 @@ const [, , app, out, base] = process.argv
 const SITES = {
   web: { base: "https://b2b-demo-web.vercel.app", login: true, pages: ["/", "/products", "@/products/", "/cart", "/quote-basket", "/my/orders", "@/my/orders/", "/my/quotes", "/my/account", "/support", "/login"] },
   admin: { base: "https://b2b-demo-admin.vercel.app", login: true, pages: ["/", "/quotes", "/orders", "@/orders/", "/products", "@/products/", "/accounts", "@/accounts/", "/faqs", "/config", "/stats"] },
+  // 레퍼런스 후보 — 공개 화면만(robots 확인 2026-11-25) · 로그인 없음
+  radix: { base: "https://www.radix-ui.com", pages: ["/themes/playground", "/themes/docs/components/table", "/themes/docs/components/text-field", "/themes"], wait: 2500 },
+  carbon: { base: "https://react.carbondesignsystem.com", pages: ["button--default", "button--danger", "button--ghost", "textinput--default", "dropdown--default", "datatable-basic--default", "datatable-pagination--default", "tile--clickable", "tile--expandable", "tag--read-only", "tabs--default", "pagination--default", "notifications-inline--default", "checkbox--default", "modal--default"].map((x) => "/iframe.html?viewMode=story&id=components-" + x), wait: 2500 },
+  seed: { base: "https://www.daangn.com", pages: ["/kr/buy-sell/", "@/kr/buy-sell/"], wait: 2500 },
   sake: { base, login: false, pages: ["/", "/sake", "@/sake/", "/recommend", "@/recommend/"] },
 }
 const S = SITES[app]
@@ -40,12 +44,13 @@ for (const [vw, vh] of [[360, 800], [1280, 900]]) {
   let last = ""
   for (const pg of S.pages) {
     let url = pg
-    if (pg.startsWith("@")) { await p.waitForTimeout(300); const pre = pg.slice(1); url = await p.$$eval("a[href]", (a, pre) => a.map((x) => x.getAttribute("href")).find((h) => h.startsWith(pre) && h.length > pre.length && !h.includes("?") && !h.endsWith("/new")), pre); if (!url) { res.rows.push({ page: pg, vw, missing: true }); continue } }
+    if (pg.startsWith("@")) { await p.waitForTimeout(300); const pre = pg.slice(1); url = await p.$$eval("a[href]", (a, pre) => a.map((x) => x.getAttribute("href").replace(location.origin, "")).find((h) => h.startsWith(pre) && h.length > pre.length && !h.includes("?") && !h.endsWith("/new") && !h.startsWith("/kr/buy-sell/s/") && !h.startsWith("/kr/buy-sell/?")), pre); if (!url) { res.rows.push({ page: pg, vw, missing: true }); continue } }
     if (pg === "/login" && S.login) await c.clearCookies()
-    const r = await p.goto(S.base + url, { waitUntil: "networkidle", timeout: 45000 }); await p.waitForTimeout(700)
-    const name = `${app}-${vw}-${url.replace(/[^\w가-힣]+/g, "_").replace(/^_|_$/g, "") || "home"}`
+    const r = await p.goto(S.base + url, { waitUntil: S.wait ? "load" : "networkidle", timeout: 45000 }); await p.waitForTimeout(S.wait || 700)
+    if (app === "carbon" && (await p.locator("#error-message, .sb-errordisplay, .sb-nopreview").evaluateAll((e) => e.some((x) => x.getBoundingClientRect().height > 0)))) { console.log("오류 화면 — 뺌", vw, url); continue }
+    const name = app === "seed" && pg[0] === "@" ? `seed-${vw}-detail` : `${app}-${vw}-${url.replace(/[^\w가-힣]+/g, "_").replace(/^_|_$/g, "") || "home"}`
     await p.screenshot({ path: path.join(here, "캡처", name + ".jpg"), type: "jpeg", quality: 70, fullPage: true })
-    res.rows.push({ page: url, as: pg, vw, status: r.status(), shot: `캡처/${name}.jpg`, ...(await p.evaluate(collect)) }); last = url
+    res.rows.push({ page: app === "seed" && pg[0] === "@" ? "/kr/buy-sell/(상세 1건)" : url, as: pg, vw, status: r.status(), shot: `캡처/${name}.jpg`, ...(await p.evaluate(collect)) }); last = url
   }
   await c.close()
 }
