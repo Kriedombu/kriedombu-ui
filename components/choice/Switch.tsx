@@ -56,7 +56,11 @@ export function Switch({
       form={form}
       value={value}
     >
-      <HeroSwitch.Content className="kui-choice-row kui-switch-row">
+      <HeroSwitch.Content
+        className="kui-choice-row kui-switch-row"
+        // 기다리는 동안 눌러도 초점을 잃지 않는다
+        onMouseDown={isPending ? (e) => e.preventDefault() : undefined}
+      >
         <HeroSwitch.Control className="kui-switch-track">
           <HeroSwitch.Thumb className="kui-switch-thumb" />
         </HeroSwitch.Control>

@@ -98,7 +98,7 @@ export default function RadioGroupDemo() {
             { value: "a", label: "낱개" },
             { value: "b", label: "묶음" },
             { value: "c", label: "상자" },
-            { value: "d", label: "파렛트" },
+            { value: "d", label: "파렛트(한 번에 40상자)" },
           ]}
         />
       </Section>

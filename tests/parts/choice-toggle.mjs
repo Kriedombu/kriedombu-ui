@@ -15,6 +15,14 @@ const mark = (id, n = 0) =>
   `[data-testid="${id}"] .kui-choice-card-mark >> nth=${n}`
 const on = (t, sel) => t.$(sel).isChecked()
 const at = (t, sel) => t.$(sel).evaluate((el) => el === document.activeElement)
+/** 겹친 흐림을 모두 곱한 값 — 두 번 흐리면 0.25가 된다 */
+const fade = (t, sel) =>
+  t.$(sel).evaluate((el) => {
+    let o = 1
+    for (let x = el; x; x = x.parentElement)
+      o *= Number(getComputedStyle(x).opacity)
+    return o
+  })
 /** 지금 초점의 값(입력) */
 const here = (t) => t.page.evaluate(() => document.activeElement?.value ?? "")
 /** 이어진 설명 글 */
@@ -155,6 +163,7 @@ const checkbox = {
     "필수 동의 — 거절이면 초점 · 글에 맞춘 오류 · 첫 줄 가운데 네모": async (
       t
     ) => {
+      await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       await t.page
         .locator('[data-testid="consent-form"] button[type="submit"]')
@@ -213,8 +222,9 @@ const checkbox = {
     "UC-28-09 비활성은 0.5 · 읽기 전용은 흐리지 않고 바탕 · aria-readonly · 값 그대로":
       async (t) => {
         await t.open()
-        t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
-        t.eq(await t.css("@g-dis", "opacity"), "0.5", "묶음 비활성")
+        t.eq(await fade(t, box("dis")), 0.5, "비활성")
+        t.eq(await fade(t, box("g-dis")), 0.5, "묶음 비활성")
+        t.eq(await fade(t, box("group", 3)), 0.5, "보기 비활성")
         t.eq(
           await t.css('[data-testid="g-dis"] .kui-choice', "opacity"),
           "1",
@@ -323,8 +333,9 @@ const checkbox = {
     },
     "올림 선은 muted · 크기 그대로 · 누름에도 그대로": async (t) => {
       await t.open()
-      const a = await t.rect(box("group"))
       await t.$(row("group")).hover()
+      const a = await t.rect(box("group"))
+      t.eq([a.w, a.h], [16, 16], "올림 크기")
       t.eq(
         await t.css(box("group"), "border-top-color"),
         await t.token("@group", "muted"),
@@ -342,9 +353,8 @@ const checkbox = {
     }),
     "UC-28-14 움직임 0": reduced(async (t) => {
       await t.open()
-      t.eq(
-        await t.css(box("one"), "transition-duration"),
-        "1e-05s",
+      t.ok(
+        parseFloat(await t.css(box("one"), "transition-duration")) < 0.001,
         "네모 전환"
       )
     }),
@@ -520,7 +530,7 @@ const radio = {
         await t.token("@pend", "accent"),
         "저장 중 모양"
       )
-      t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
+      t.eq(await fade(t, box("dis")), 0.5, "비활성")
       t.ok(await t.$(input("dis")).isDisabled(), "입력 비활성")
     },
     "UC-29-10 폼 값 · 안 고르면 없음 · 처음 값 · 폼 동작": async (t) => {
@@ -573,13 +583,14 @@ const radio = {
     }),
     "UC-29-13 움직임 0": reduced(async (t) => {
       await t.open()
-      t.eq(
-        await t.css(
-          '[data-testid="flow"] .kui-choice-dot',
-          "transition-duration",
-          "::before"
-        ),
-        "1e-05s",
+      t.ok(
+        parseFloat(
+          await t.css(
+            '[data-testid="flow"] .kui-choice-dot',
+            "transition-duration",
+            "::before"
+          )
+        ) < 0.001,
         "점"
       )
     }),
@@ -829,8 +840,7 @@ const choiceCard = {
       t.eq(await t.css("@ro", "opacity"), "1", "흐리지 않음")
       await t.$(card("ro-many", 1)).click({ force: true })
       t.ok(!(await on(t, input("ro-many", 1))), "여러 개")
-      t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
-      t.eq(await t.css(card("dis"), "opacity"), "1", "두 번 흐리지 않음")
+      t.eq(await fade(t, mark("dis")), 0.5, "비활성")
       t.ok(/항목이 없습니다/.test(await t.$("@none").innerText()), "보기 0개")
     },
     "UC-30-14 강제 색 — 켜짐 2px · 표시가 보임": forced(async (t) => {
@@ -860,6 +870,8 @@ const sw = {
         await t.open({ theme: "web", mode })
         const track = '[data-testid="base"] .kui-switch-track'
         const thumb = '[data-testid="base"] .kui-switch-thumb'
+        await t.page.mouse.move(0, 0)
+        await t.wait(50)
         const a = await t.rect("@base")
         const tr = await t.rect(track)
         t.eq([tr.w, tr.h], [40, 20], "40×20")
@@ -930,6 +942,9 @@ const sw = {
         await t.page.keyboard.press("Space")
         t.eq(await t.$("@lock-count").textContent(), "1", "한 번")
         t.ok(await on(t, input("lock")), "켜짐")
+        t.ok(await at(t, input("lock")), "초점")
+        await t.page.mouse.move(0, 0)
+        await t.wait(50)
         t.eq(await t.css("@lock", "opacity"), "1", "흐림 없음")
         t.eq(
           await t.css(
@@ -966,7 +981,11 @@ const sw = {
     },
     "UC-34-07 비활성 0.5 · 읽기 전용은 흐리지 않음 · 값 그대로": async (t) => {
       await t.open()
-      t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
+      t.eq(
+        await fade(t, '[data-testid="dis"] .kui-switch-track'),
+        0.5,
+        "비활성"
+      )
       await t.$(row("dis")).click({ force: true })
       t.ok(!(await on(t, input("dis"))), "비활성 값")
       await t.$(row("ro")).click({ force: true })

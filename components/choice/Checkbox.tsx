@@ -158,6 +158,8 @@ function CheckOption({
     <HeroCheckbox
       value={option.value}
       isDisabled={option.isDisabled}
+      // 묶음에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 말풍선이 뜨고 aria-required가 빠진다
+      validationBehavior="aria"
       inputRef={inputRef}
       className="kui-choice"
     >

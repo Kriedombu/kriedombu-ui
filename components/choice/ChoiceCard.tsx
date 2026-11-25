@@ -233,6 +233,7 @@ function ManyCard({
   return (
     <HeroCheckbox
       value={option.value}
+      validationBehavior="aria"
       isDisabled={option.isDisabled && !blocked}
       inputRef={inputRef}
       data-blocked={blocked || undefined}

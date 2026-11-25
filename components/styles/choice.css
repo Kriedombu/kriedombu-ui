@@ -10,18 +10,19 @@
     width: 100%;
     min-width: 0;
   }
-  .kui-choice-group[data-disabled="true"],
-  .kui-select[data-disabled="true"],
-  .kui-combo-box[data-disabled="true"],
-  .kui-seg[data-disabled="true"] {
+  /* 비활성 — 이름표와 칸을 흐린다. 아래 글은 그대로(20의 0-3 · 글 대비 4.5) */
+  .kui-choice-group[data-disabled="true"] > .kui-field-label,
+  .kui-choice-group[data-disabled="true"] > .kui-choice-options,
+  .kui-choice-group[data-disabled="true"] > .kui-choice-cards,
+  .kui-select[data-disabled="true"] > .kui-field-label,
+  .kui-select[data-disabled="true"] .kui-select-trigger,
+  .kui-combo-box[data-disabled="true"] > .kui-field-label,
+  .kui-combo-box[data-disabled="true"] > .kui-combo-field,
+  .kui-seg[data-disabled="true"] > .kui-field-label,
+  .kui-seg[data-disabled="true"] > .kui-seg-frame,
+  .kui-choice[data-disabled="true"] > .kui-choice-row,
+  .kui-switch[data-disabled="true"] > .kui-choice-row {
     opacity: 0.5;
-  }
-  /* 흐림은 뿌리 하나만 */
-  .kui-choice-group[data-disabled="true"] .label,
-  .kui-select[data-disabled="true"] .label,
-  .kui-combo-box[data-disabled="true"] .label,
-  .kui-seg[data-disabled="true"] .label {
-    opacity: 1;
   }
   .kui-choice-options {
     display: grid;
@@ -51,11 +52,8 @@
     max-width: 100%;
     cursor: default;
   }
-  .kui-choice[data-disabled="true"] {
-    opacity: 0.5;
-  }
-  .kui-choice-group[data-disabled="true"] .kui-choice,
-  .kui-choice-group[data-disabled="true"] .kui-choice-card {
+  .kui-choice[data-disabled="true"],
+  .kui-choice-group[data-disabled="true"] .kui-choice-row {
     opacity: 1;
   }
   .kui-choice-row {
@@ -303,6 +301,9 @@
   .kui-choice-card[data-disabled="true"] {
     opacity: 0.5;
   }
+  .kui-choice-group[data-disabled="true"] .kui-choice-card {
+    opacity: 1;
+  }
   .kui-choice-card[data-disabled="true"] .kui-choice-card-body,
   .kui-choice-card[data-blocked] .kui-choice-card-body,
   .kui-choice-card[data-readonly="true"] .kui-choice-card-body {
@@ -369,9 +370,7 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .kui-switch[data-disabled="true"] {
-    opacity: 0.5;
-  }
+  .kui-switch[data-disabled="true"],
   .kui-switch[data-disabled="true"] .kui-switch-thumb,
   .kui-switch[data-disabled="true"] .kui-switch-help {
     opacity: 1 !important;
@@ -489,7 +488,6 @@
   .kui-combo-box[data-invalid="true"][data-slot] .kui-combo-field {
     border-color: var(--danger);
   }
-  .kui-select-trigger[data-disabled="true"],
   .kui-combo-field .kui-combo-input:disabled,
   .kui-combo-field .kui-combo-trigger:disabled {
     opacity: 1;
@@ -535,7 +533,6 @@
     background: none;
     color: var(--muted);
     transform: none !important;
-    translate: none !important;
     transition: none;
     cursor: pointer;
   }
@@ -824,7 +821,6 @@
     line-height: var(--kui-x-lh);
     font-weight: 400;
     text-decoration: none;
-    scale: 1 !important;
     transform: none !important;
     transition: none;
     cursor: pointer;
@@ -921,6 +917,20 @@
   .kui-status-tabs {
     min-width: 0;
     max-width: 100%;
+  }
+
+  /* 누를 때 줄어듦을 끈다 — transform과 한 규칙에 적으면 lightningcss가 transform: scale(1)로 합쳐 HeroUI의 scale이 남는다 */
+  .kui-choice-box,
+  .kui-choice-card-mark,
+  .kui-select-trigger,
+  .kui-option,
+  .kui-chip,
+  .kui-chip-x,
+  .kui-combo-trigger {
+    scale: 1 !important;
+  }
+  .kui-combo-trigger {
+    translate: none !important;
   }
 
   /* 강제 색(05 20-6) — 테두리 CanvasText, 선택은 2px Highlight, 점 · 아이콘은 글자색 */
