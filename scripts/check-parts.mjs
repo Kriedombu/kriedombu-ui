@@ -13,6 +13,7 @@ const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
   .filter(Boolean)
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
+// 2152398850 = NS_BINDING_ABORTED — 시험이 화면을 옮기며 끊긴 글꼴 내려받기(파이어폭스만 적는다)
 const CONCURRENCY = Number(process.env.PARTS_CONCURRENCY ?? 4)
 
 const files = readdirSync("tests/parts")
@@ -55,7 +56,9 @@ try {
           page.on("console", (m) => {
             if (
               m.type() === "error" &&
-              !/Failed to load resource/.test(m.text())
+              !/Failed to load resource|downloadable font: download failed.*status=2152398850/.test(
+                m.text()
+              )
             )
               errors.push(m.text().split("\n")[0].slice(0, 200))
           })
