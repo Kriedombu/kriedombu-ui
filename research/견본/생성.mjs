@@ -51,7 +51,7 @@ function point(seed, basis) { // 씨앗 → 포인트 색 [라이트, 다크, �
   if (basis === "m3") return [ht(h, 36, 40), ht(h, 36, 30), false]
   const lt = (w, c0, t0) => { let x = ht(h, c0, t0), T = t0; while (cr(WHITE, x) < 4.6) x = ht(h, c0, T -= .25); return x }
   if (basis === "pastel" && t > 70) return [ht(h, Math.min(c, 36), Math.max(80, Math.min(t, 86))), ht(h, Math.min(c, 36), 78), true]
-  return [lt(0, Math.min(c, 52), Math.min(t, 50)), ht(h, Math.min(c * .54, 28), 30), false]
+  return [lt(0, Math.min(c, 52), Math.max(26, Math.min(t, 50))), ht(h, Math.min(c * .54, 28), 30), false]
 }
 // 먹색 — 라이트 [포인트 톤, 본문 톤] · 다크 [포인트 밝기, 본문 밝기(OKLCH L)]. 다크 본문 0.913은 대런 #dfe4db
 export const INKS = [["조금", [20, 14], [.89, .913]], ["보통", [26, 18], [.85, .89]], ["많이", [32, 22], [.81, .865]]]
@@ -132,6 +132,9 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   if (dE(fill, dfill) < 10) P.push(["뜻이 겹침", `주 단추와 삭제 단추의 거리 ${dE(fill, dfill).toFixed(1)}`])
   for (const k in K) { const n = dE(ifg, S[k][3]), d = dE(ifg, S[k][3], "d"); if (n < 10 || d < 5) P.push(["뜻이 겹침", `진행 배지와 ${K[k]} 배지의 거리 ${n.toFixed(1)} · 제2색각 ${d.toFixed(1)}`]) }
   for (const [k, g, t, m] of [["hover", "page", "올린 색과 쪽 바탕", 2], ["hover", "surface", "올린 색과 판", 2], ["hover", "surface-secondary", "올린 색과 옅은 칸", 2], ["sel", "page", "선택한 칸과 쪽 바탕", 2], ["press", "page", "누르는 카드와 쪽 바탕", 1.2], ["surface-secondary", "page", "표 머리와 쪽 바탕", 1.5]]) if (dE(R[k], R[g]) < m) P.push(["바탕에 묻힘", `${t} ${dE(R[k], R[g]).toFixed(1)}`])
+  if (!dark && hct(fill)[2] < 19) P.push(["너무 셈", `단추가 거의 검정(톤 ${hct(fill)[2].toFixed(0)})`])
+  if (dE(ink, N[11]) < 2) P.push(["너무 셈", `링크와 본문이 같은 색(거리 ${dE(ink, N[11]).toFixed(1)})`])
+  if (dark && lch(N[11])[0] > .925) P.push(["너무 셈", `다크 본문이 너무 밝음(${lch(N[11])[0].toFixed(2)})`])
   const pc = gray ? 0 : lch(page)[1]; if (!dark && pc > .0125) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`]); if (dark && pc > .02) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`])
   if (dark && !gray && sH > 35 && sH < 115 && pc > .008) P.push(["탁함", `다크 바탕이 올리브 · 갈색으로 탁함(채도 ${pc.toFixed(3)})`])
   if (dark && lch(ink)[1] > .13) P.push(["형광빛", `다크 링크 채도 ${lch(ink)[1].toFixed(2)}`])
