@@ -1,6 +1,7 @@
 // 씨앗 색 하나에서 팔레트 한 벌(라이트 · 다크)을 만든다.
 // 척도: Radix Colors 3.0.0에서 씨앗에 가장 가까운 두 척도를 섞고 색상을 씨앗에 맞춘다(Radix 「사용자 팔레트」 만드는 법을 따라 씀 — 원문 코드는 이번에 다시 열지 않음).
 // v=1: 규칙 그대로 · v=2: 15종에서 어색했던 것을 막는 규칙을 더함(R1-R6)
+import { Hct, argbFromHex, hexFromArgb } from "@material/material-color-utilities"
 import RX from "./radix-척도.json" with { type: "json" }
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
 const lin = (c) => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
@@ -36,12 +37,25 @@ function neutral(seed, mode, v) {
   const w = v === 1 ? T.map(() => 1 / T.length) : (() => { const o = T.map((x, i) => [hueGap(x.h, sH), i]).sort((a, b) => a[0] - b[0]).slice(0, 2), z = o[0][0] + o[1][0] || 1, r = T.map(() => 0); r[o[0][1]] = o[1][0] / z; r[o[1][1]] += o[0][0] / z; return r })()
   return RX.gray[mode].map((x, i) => hex(lch(x)[0], T.reduce((a, t, k) => a + t.s[i] * w[k], 0), sH))
 }
+const WHITE = "#ffffff"
 const ST = { // 대런 값 + 팔레트 판정 2C(색각 거리 8)
   light: { success: ["#1d7744", "#ffffff", "#dcf7e8", "#1d7744"], warning: ["#f5a524", "#18181b", "#fef2de", "#8f662b"], danger: ["#c51e21", "#fcfcfc", "#f6ddde", "#9e1a16"] },
   dark: { success: ["#6fd59a", "#111214", "#1d3522", "#6fd59a"], warning: ["#f7b750", "#18181b", "#383320", "#f2c46b"], danger: ["#ff7b72", "#060607", "#402f27", "#ff9a92"] },
 }
-const WHITE = "#ffffff"
-export function make(seed, mode, v = 2, tint = false) {
+// 포인트 색의 기준(머티리얼 HCT — 채도 C · 톤 T). 대런 #5d811e = C 52 · T 50 · 다크 #3b4d23 = C 28 · T 30
+export const BASIS = [["raw", "Radix 9단계 그대로"], ["darren", "대런만큼"], ["pastel", "대런만큼 + 밝은 색은 파스텔"], ["m3", "머티리얼 3"]]
+export const hct = (h) => { const x = Hct.fromInt(argbFromHex(h)); return [x.hue, x.chroma, x.tone] }
+const ht = (h, c, t) => hexFromArgb(Hct.from(h, c, t).toInt())
+function point(seed, basis) { // 씨앗 → 포인트 색 [라이트, 다크, 밝은 칸인지]
+  const [h, c, t] = hct(seed)
+  if (basis === "m3") return [ht(h, 36, 40), ht(h, 36, 30), false]
+  const lt = (w, c0, t0) => { let x = ht(h, c0, t0), T = t0; while (cr(WHITE, x) < 4.6) x = ht(h, c0, T -= .25); return x }
+  if (basis === "pastel" && t > 70) return [ht(h, Math.min(c, 36), Math.max(80, Math.min(t, 86))), ht(h, Math.min(c, 36), 78), true]
+  return [lt(0, Math.min(c, 52), Math.min(t, 50)), ht(h, Math.min(c * .54, 28), 30), false]
+}
+export function make(seed, mode, v = 2, tint = false, basis = "raw") {
+  const orig = seed, gr0 = lch(seed)[1] < .03, pt = v === 2 && basis !== "raw" && !gr0 ? point(seed, basis) : null
+  if (pt) seed = pt[0]
   const dark = mode === "dark", A = scale(seed, mode), N = neutral(seed, mode, v), [sL, sC, sH] = lch(seed), gray = sC < .03, notes = [], R = {}
   const set = (k, x) => (R[k] = x)
   // 바탕(연한 띠 구조 — 판정 3 · 6 · 9)
@@ -50,6 +64,7 @@ export function make(seed, mode, v = 2, tint = false) {
     const warm = dark && sH > 35 && sH < 115 // R7 어두운 노랑 · 갈색은 올리브로 보인다 — 다크에서 따뜻한 색상의 기운을 줄임
     const c = warm ? .005 : Math.min(.014, sC); if (warm) notes.push("R7 다크 바탕의 기운을 줄임(올리브로 탁해지는 색상)")
     page = dark ? hex(.187, c * .85, sH) : hex(.982, Math.min(.009, sC * .5), sH); card = dark ? hex(.235, c, sH) : WHITE
+    if (!warm) for (let i = 0; i < 8; i++) { const [l, k] = lch(N[i]); N[i] = hex(l, Math.max(k, dark ? c : lch(page)[1] * .6), sH) } // R9 표 머리 · 사진 자리 · 선도 판과 같은 기운
     if (warm) for (let i = 0; i < 9; i++) { const [l, k] = lch(N[i]); N[i] = hex(l, Math.min(k, .006), sH) }
   }
   if (gray) { page = A[v === 2 ? 0 : 1] } // 무채는 한 단계 아래에서 시작해야 판과 갈린다
@@ -80,11 +95,13 @@ export function make(seed, mode, v = 2, tint = false) {
       if (bright) { fill = hex(Math.min(sL, .82), Math.min(sC, .15), sH); on = until(hex(.25, .04, sH), [fill], 4.6); mode1 = "짙은 글자"; notes.push("R1 다크도 밝은 칸 + 짙은 글자(짙은 칸은 다른 색이 됨)") }
       else if (dE(fill, card) < 14) { let L = .394; while (dE(fill, card) < 14 && L < .56) { L += .01; fill = hex(L, Math.min(sC * .6, .13), sH) } on = until(on, [fill], 4.6, true); notes.push("R5 다크 채움을 판과 14 이상 갈리게") } }
   }
+  if (pt) { fill = dark ? pt[1] : pt[0]; on = pt[2] ? until(hex(.28, Math.min(.06, sC * .4), sH), [fill], 4.6) : dark ? until(hex(.913, .04, sH), [fill], 4.6, true) : WHITE; mode1 = pt[2] ? "짙은 글자" : "흰 글자" ; for (let i = notes.length; i--;) if (/^R[15]/.test(notes[i])) notes.splice(i, 1) }
   const [fL, fC, fH] = lch(fill), up = mode1 === "짙은 글자" || dark
   const hv = hex(fL + (up && mode1 !== "짙은 글자" ? .05 : -.05), fC, fH)
   set("action", fill); set("action-foreground", on); set("action-hover", cr(hv, on) >= 4.5 ? hv : hex(fL + (cr(WHITE, on) > cr("#000000", on) ? .05 : -.05), fC, fH))
   // 강조 글 · 옅은 칸
-  let soft = A[2], ik = gray ? N[11] : (() => { const [l, c, h] = lch(A[10]); if (v === 2 && dark && c > .12) { notes.push("R8 다크 강조 글의 채도를 0.12로 낮춤(형광빛)"); return hex(l, .12, h) } return A[10] })(), ink = until(ik, [page, card, R.sel, soft], 4.6, dark)
+  const calm = (x) => { if (v === 1 || basis === "raw") return x; const [l, c, h] = lch(x); return hex(l, Math.min(c, dark ? .045 : .035), h) } // R10 옅은 칸의 채도를 대런 뜻 색의 칸(라이트 0.02-0.03 · 다크 0.03-0.05)에 맞춤
+  let soft = calm(A[2]), ik = gray ? N[11] : (() => { const [l, c, h] = lch(A[10]); if (v === 2 && dark && c > .12) { notes.push("R8 다크 강조 글의 채도를 0.12로 낮춤(형광빛)"); return hex(l, .12, h) } return A[10] })(), ink = until(ik, [page, card, R.sel, soft], 4.6, dark)
   if (gray) soft = N[3]
   set("link", ink); set("accent", dark ? ink : mode1 === "짙은 글자" ? ink : fill); set("accent-foreground", dark ? page : WHITE); set("accent-hover", dark ? A[11] : hex(lch(R.accent)[0] - .05, lch(R.accent)[1], sH)); set("focus", until(R.accent, [page, card], 3.05, dark))
   set("accent-soft", soft); set("accent-soft-foreground", ink); set("accent-soft-hover", A[3]); set("nav-active", soft)
@@ -98,22 +115,22 @@ export function make(seed, mode, v = 2, tint = false) {
   const [gl, gc, gh] = lch(dfill), dhv = hex(gl + (dfg === "#ffffff" || dfg === "#fcfcfc" ? -.05 : .04), gc, gh); set("danger-fill", dfill); set("danger-fill-fg", dfg); set("danger-fill-hover", dhv)
   // 진행 · 안내: 강조를 빌림(3A). v2 R6: 성공 · 주의 · 위험과 10(보통) · 5(제2색각) 안이면 파랑
   let isoft = soft, ifg = ink, clash = ["success", "warning", "danger"].map((k) => [k, Math.min(dE(ink, S[k][3])), dE(ink, S[k][3], "d")]).filter((x) => x[1] < 10 || x[2] < 5)
-  if (v === 2 && (clash.length || gray)) { isoft = RX.blue[mode][2]; ifg = until(RX.blue[mode][10], [isoft, card, page], 4.6, dark); notes.push(gray ? "R6 먹색은 진행 · 안내를 파랑으로" : `R6 강조가 ${clash.map((x) => ({ success: "성공", warning: "주의", danger: "위험" }[x[0]])).join(" · ")}에 가까워 진행 · 안내를 파랑으로`) }
+  if (v === 2 && (clash.length || gray)) { isoft = calm(RX.blue[mode][2]); const bl = RX.blue[mode][10], [bh, bc, bt] = hct(bl); ifg = until(basis === "raw" ? bl : ht(bh, Math.min(bc, dark ? 40 : 52), bt), [isoft, card, page], 4.6, dark); notes.push(gray ? "R6 먹색은 진행 · 안내를 파랑으로" : `R6 강조가 ${clash.map((x) => ({ success: "성공", warning: "주의", danger: "위험" }[x[0]])).join(" · ")}에 가까워 진행 · 안내를 파랑으로`) }
   set("info-soft", isoft); set("info-fg", ifg)
   // 재기
   const K = { success: "성공", warning: "주의", danger: "위험" }, P = []
-  if (dE(fill, seed) > 11 && !dark) P.push(["색이 달라짐", `단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름(흰 글자를 맞추느라 어두워짐)`])
-  if (dark && !gray && dE(hex(fL, fC, fH), seed) > 34) P.push(["색이 달라짐", `다크 단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름`])
+  if (!pt && dE(fill, seed) > 11 && !dark) P.push(["색이 달라짐", `단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름(흰 글자를 맞추느라 어두워짐)`])
+  if (!pt && dark && !gray && dE(hex(fL, fC, fH), seed) > 34) P.push(["색이 달라짐", `다크 단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름`])
   if (dE(fill, dfill) < 10) P.push(["뜻이 겹침", `주 단추와 삭제 단추의 거리 ${dE(fill, dfill).toFixed(1)}`])
   for (const k in K) { const n = dE(ifg, S[k][3]), d = dE(ifg, S[k][3], "d"); if (n < 10 || d < 5) P.push(["뜻이 겹침", `진행 배지와 ${K[k]} 배지의 거리 ${n.toFixed(1)} · 제2색각 ${d.toFixed(1)}`]) }
   for (const [k, g, t, m] of [["hover", "page", "올린 색과 쪽 바탕", 2], ["hover", "surface", "올린 색과 판", 2], ["hover", "surface-secondary", "올린 색과 옅은 칸", 2], ["sel", "page", "선택한 칸과 쪽 바탕", 2], ["press", "page", "누르는 카드와 쪽 바탕", 1.2], ["surface-secondary", "page", "표 머리와 쪽 바탕", 1.5]]) if (dE(R[k], R[g]) < m) P.push(["바탕에 묻힘", `${t} ${dE(R[k], R[g]).toFixed(1)}`])
   const pc = gray ? 0 : lch(page)[1]; if (!dark && pc > .0125) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`]); if (dark && pc > .02) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`])
   if (dark && !gray && sH > 35 && sH < 115 && pc > .008) P.push(["탁함", `다크 바탕이 올리브 · 갈색으로 탁함(채도 ${pc.toFixed(3)})`])
   if (dark && lch(ink)[1] > .13) P.push(["형광빛", `다크 링크 채도 ${lch(ink)[1].toFixed(2)}`])
-  for (const [k, n] of [["sel", "선택한 줄"], ["press", "누르는 카드"]]) { const a = lch(R[k]), b = lch(card === WHITE ? page : card); if (!gray && Math.abs(a[1] - b[1]) > .0075) P.push(["회색만 떠 보임", `${n}의 회색에 바탕의 기운이 없음(채도 차 ${Math.abs(a[1] - b[1]).toFixed(3)})`]) }
+  for (const [k, n] of [["sel", "선택한 줄"], ["press", "누르는 카드"], ["surface-secondary", "표 머리"]]) { const a = lch(R[k]), b = lch(card === WHITE ? page : card); if (!gray && Math.abs(a[1] - b[1]) > .0075) P.push(["회색만 떠 보임", `${n}의 회색에 바탕의 기운이 없음(채도 차 ${Math.abs(a[1] - b[1]).toFixed(3)})`]) }
   if (dark && dE(fill, card) < 13) P.push(["단추가 묻힘", `다크 단추와 판 ${dE(fill, card).toFixed(1)}`])
   if (dark && dE(card, page) < 3.5) P.push(["면이 안 갈림", `판과 쪽 바탕 ${dE(card, page).toFixed(1)}`])
   for (const [f, b, t, m] of [["foreground", "page", "본문", 4.5], ["muted", "page", "보조 글", 4.5], ["muted", "sel", "보조 글(선택한 줄)", 4.5], ["link", "page", "링크", 4.5], ["link", "sel", "링크(선택한 줄)", 4.5], ["action-foreground", "action", "단추 글", 4.5], ["action-foreground", "action-hover", "단추 글(올림)", 4.5], ["accent-soft-foreground", "accent-soft", "옅은 강조 글", 4.5], ["info-fg", "info-soft", "진행 글", 4.5], ["danger-fill-fg", "danger-fill", "삭제 단추 글", 4.5], ["danger-fill-fg", "danger-fill-hover", "삭제 단추 글(올림)", 4.5], ["danger", "page", "오류 칸 선", 3], ["success-soft-foreground", "success-soft", "성공 글", 4.5], ["warning-soft-foreground", "warning-soft", "주의 글", 4.5], ["danger-soft-foreground", "danger-soft", "위험 글", 4.5], ["success-soft-foreground", "page", "성공 글(쪽 바탕)", 4.5], ["warning-soft-foreground", "page", "주의 글(쪽 바탕)", 4.5], ["danger-soft-foreground", "page", "위험 글(쪽 바탕)", 4.5], ["field-border", "surface", "입력 칸 선", 3], ["focus", "page", "초점 고리", 3]]) { const x = cr(R[f], R[b]); if (x < m) P.push(["대비", `${t} ${x.toFixed(2)}`]) }
-  return { vars: R, notes, problems: P, fill, on: mode1 }
+  return { vars: R, notes, problems: P, fill, on: mode1, hct: hct(fill) }
 }
 export const SEEDS = [["빨강", RX.red.light[8]], ["주황", RX.orange.light[8]], ["호박", RX.amber.light[8]], ["노랑", RX.yellow.light[8]], ["라임", RX.lime.light[8]], ["연두(대런)", "#5d811e"], ["초록", RX.green.light[8]], ["청록(크리돔부)", "#0a7376"], ["하늘", RX.sky.light[8]], ["파랑", RX.blue.light[8]], ["남색", RX.indigo.light[8]], ["보라", RX.violet.light[8]], ["분홍", RX.pink.light[8]], ["갈색", RX.brown.light[8]], ["먹색", "#202020"]]
