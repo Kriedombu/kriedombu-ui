@@ -8,6 +8,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { buttonAttrs } from "./attrs.ts"
 import { BusyDot } from "./BusyMark.tsx"
+import { useGroupItem } from "./group.tsx"
 import { StableLabel } from "./StableLabel.tsx"
 
 export type ButtonVariant =
@@ -53,7 +54,7 @@ export function Button({
   tone,
   size = "md",
   fullWidth = false,
-  isPending,
+  isPending: ownPending,
   pendingLabel,
   showPendingLabel = false,
   labels,
@@ -64,13 +65,17 @@ export function Button({
   value,
   form,
   formAction,
-  isDisabled,
+  isDisabled: ownDisabled,
   onPress,
   autoFocus,
   slot,
   ref,
   ...rest
 }: ButtonProps) {
+  const { isPending, isDisabled } = useGroupItem({
+    isPending: ownPending,
+    isDisabled: ownDisabled,
+  })
   const copy = useCopy()
   const busy = pendingLabel ?? copy.button.pending
   const shown = showPendingLabel && isPending ? busy : children

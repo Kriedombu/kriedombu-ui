@@ -1,0 +1,106 @@
+"use client"
+
+import { useState } from "react"
+import { BackButton, RetryButton } from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+const after = (ms: number, fail = false) =>
+  new Promise<void>((ok, no) =>
+    setTimeout(() => (fail ? no(new Error("again")) : ok()), ms)
+  )
+
+export default function BackButtonDemo() {
+  const [runs, setRuns] = useState(0)
+  const [slow, setSlow] = useState(0)
+  const [fails, setFails] = useState(0)
+  const [fast, setFast] = useState(0)
+  const [thrown, setThrown] = useState(0)
+  return (
+    <>
+      <Section id="back" title="뒤로">
+        <div className="demo-row">
+          <BackButton
+            href="/parts/button?from=list"
+            label="상품 목록"
+            data-testid="href"
+          />
+          <BackButton fallbackHref="/parts/button" data-testid="history" />
+          <BackButton
+            href="/parts/button"
+            variant="link"
+            label="상품 목록"
+            data-testid="link"
+          />
+          <BackButton
+            variant="link"
+            fallbackHref="/parts/button"
+            label="주문 목록"
+            data-testid="link-history"
+          />
+        </div>
+      </Section>
+      <Section id="retry" title="다시 시도">
+        <div className="demo-row">
+          <RetryButton
+            data-testid="retry"
+            onRetry={() => setRuns((n) => n + 1)}
+          />
+          <output data-testid="runs">{runs}</output>
+          <RetryButton
+            data-testid="slow"
+            variant="primary"
+            onRetry={() => {
+              setSlow((n) => n + 1)
+              return after(2000)
+            }}
+          />
+          <output data-testid="slow-runs">{slow}</output>
+          <RetryButton
+            data-testid="fast"
+            label="다시 올리기"
+            onRetry={() => {
+              setFast((n) => n + 1)
+              return after(50)
+            }}
+          />
+          <output data-testid="fast-runs">{fast}</output>
+          <RetryButton
+            data-testid="fails"
+            label="다시 불러오기"
+            onRetry={() => {
+              setFails((n) => n + 1)
+              return after(900, true)
+            }}
+          />
+          <output data-testid="fail-runs">{fails}</output>
+          <RetryButton
+            data-testid="throws"
+            label="다시 계산"
+            onRetry={() => {
+              setThrown((n) => n + 1)
+              throw new Error("sync")
+            }}
+          />
+          <output data-testid="throw-runs">{thrown}</output>
+        </div>
+      </Section>
+      <Section id="long" title="긴 글">
+        <div className="demo-col">
+          <div>
+            <BackButton href="/parts/button" label={KO60} />
+          </div>
+          <div>
+            <BackButton href="/parts/button" variant="link" label={KO60} />
+          </div>
+          <div>
+            <BackButton href="/parts/button" variant="link" label={EN60} />
+          </div>
+          <div>
+            <RetryButton label={EN60} onRetry={() => {}} />
+          </div>
+        </div>
+      </Section>
+    </>
+  )
+}

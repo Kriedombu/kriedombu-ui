@@ -461,6 +461,7 @@ const select = {
           "판의 밀도"
         )
         t.eq((await t.rect(opt(0))).h, 48, "보기 줄 48")
+        t.ok((await t.css(panel, "box-shadow")) !== "none", "판의 그림자")
         await t.page.keyboard.press("Escape")
         await closed(t)
         await t.$("@sort-roomy").click()

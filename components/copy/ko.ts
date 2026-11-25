@@ -49,6 +49,15 @@ export const ko = {
     all: "전체",
     unit: "건",
   },
+  iconButton: {
+    pendingName: (label: string, pending: string) => `${label} — ${pending}`,
+  },
+  saveToggle: {
+    itemName: (item: string, label: string) => `${item} ${label}`,
+  },
+  copyButton: {
+    resultName: (name: string, result: string) => `${name} — ${result}`,
+  },
   // ── 10 끝
   // ── 20 입력
   field: {
