@@ -42,7 +42,7 @@ dl.kv{display:grid;grid-template-columns:minmax(80px,max-content) 1fr;gap:8px va
 .sbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px var(--gut);border-top:1px solid var(--border);background:var(--surface);border-radius:0 0 var(--card-r) var(--card-r)}
 /* 알림 63-68 */
 .alert{border-radius:var(--card-r);padding:var(--card-p);font-size:var(--b);line-height:var(--b-lh);box-shadow:none;border:1px solid var(--border);align-items:flex-start}.alert__title{font-size:var(--b);line-height:var(--b-lh);font-weight:var(--fw-s)}.alert__description{font-size:var(--x);line-height:var(--x-lh);color:var(--muted)}
-.empty{display:grid;justify-items:center;gap:8px;padding:var(--sec) var(--gut);text-align:center}.empty svg{width:32px;height:32px;color:var(--muted)}
+.empty{display:grid;justify-items:center;gap:8px;padding:var(--sec) var(--gut);text-align:center}.empty>svg{width:32px;height:32px;color:var(--muted)}
 /* 상태 69-74 */
 .chip{font-size:var(--ch-fs);line-height:var(--ch-lh);padding:var(--ch-py) var(--ch-px);border-radius:var(--ch-r);gap:4px;white-space:nowrap}.chip svg{width:12px;height:12px}.chip__label{padding:0}.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--action);color:var(--action-foreground);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
 .sk{border-radius:4px;background:var(--default);height:var(--b-lh);animation:sk 1s ease-in-out infinite alternate}@keyframes sk{to{opacity:.5}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
@@ -86,7 +86,7 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 /* 사용자 2026-11-25: 입력 칸 좌우 여백이 두 겹 — 바깥 칸만 여백을 갖는다 */
 .date-input-group__input,.search-field__input{padding-inline:0!important}.search-field__search-icon{margin:0!important}.date-input-group__segment{padding-inline:0}.search-field__group>button{margin-inline:0}
 /* 사용자: 37 · 38 · 70 · 77 너무 둥글다 — 단추 모서리와 같은 단계로. 뜨는 판도 카드 모서리로 */
-.fchip{border-radius:var(--c-r)}.cnt{border-radius:var(--ch-r)}.tabs__list-container{border-radius:var(--c-r)}.tabs__list{border-radius:var(--c-r)}.tabs__tab{border-radius:calc(var(--c-r) - 2px)}.tabs__indicator{border-radius:calc(var(--c-r) - 2px)}.tabs__list-container,.tabs__list{padding:2px}
+.fchip{border-radius:var(--c-r)}.cnt{border-radius:10px}.tabs__list-container{border-radius:var(--c-r)}.tabs__list{border-radius:var(--c-r)}.tabs__tab{border-radius:calc(var(--c-r) - 2px)}.tabs__indicator{border-radius:calc(var(--c-r) - 2px)}.tabs__list-container,.tabs__list{padding:2px}
 .select__popover,.dropdown__popover,.combo-box__popover,.popover__content,.popover__dialog,.tooltip__content,.tooltip,.toast{border-radius:var(--card-r)}.close-button{border-radius:var(--c-r)}
 /* 사용자: 누를 때 크기가 변하지 않게 — 나올 수 있는 글 가운데 가장 긴 것의 폭 */
 .keep{display:inline-grid;justify-items:center}.keep>*{grid-area:1/1;display:inline-flex;gap:var(--c-g);align-items:center;white-space:nowrap}.keep>[data-off]{visibility:hidden}
@@ -188,7 +188,7 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 @keyframes toast-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}@keyframes toast-timer-still{from{opacity:1}to{opacity:1}}
 @media (hover:hover){.toast:hover .toast-timer{animation-play-state:paused}}.toast:focus-within .toast-timer,html[data-page-hidden] .toast-timer{animation-play-state:paused}@media (prefers-reduced-motion:reduce){.toast-timer{animation-name:toast-timer-still}}
 .toast.pe-11{padding-inline-end:44px}.toast[data-frontmost="true"] .toast__close-button,.toast[data-expanded="true"] .toast__close-button{opacity:1;pointer-events:auto;background:transparent;border-color:transparent;box-shadow:none}.toast[data-exiting="true"] .toast__close-button{opacity:0;pointer-events:none}
-.toast .toast__close-button{top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:9999px}.toast[data-frontmost="true"] .toast__close-button:hover,.toast[data-expanded="true"] .toast__close-button:hover,.toast .toast__close-button:focus-visible{background:color-mix(in oklab,currentColor 12%,transparent)}.toast .toast__close-button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toast .toast__close-button{top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:var(--c-r)}.toast[data-frontmost="true"] .toast__close-button:hover,.toast[data-expanded="true"] .toast__close-button:hover,.toast .toast__close-button:focus-visible{background:color-mix(in oklab,currentColor 12%,transparent)}.toast .toast__close-button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .toast a{text-decoration-line:none}.toast a:hover,.toast a:focus-visible{text-decoration-line:underline;text-underline-offset:4px}.tlink{display:flex;width:fit-content;align-items:center;gap:4px;min-height:44px;padding:12px 0;margin:-8px 0 -12px;font-weight:600;color:var(--accent)}
 /* 어드민 토스트 — 대런 어드민 toaster.tsx(위 가운데 알약 · 최소 40) */
 .toast.adm{background:transparent;padding:0;box-shadow:none;border:0;align-items:center;justify-content:center}.toast.adm .pill{position:relative;display:flex;align-items:center;gap:8px;min-height:40px;border-radius:var(--c-r);background:var(--overlay,var(--surface));padding-inline:12px 6px;box-shadow:var(--overlay-shadow,0 4px 16px rgb(0 0 0/.12))}.toast.adm .ok{color:var(--success-soft-foreground)}.toast.adm .dg{color:var(--danger)}.toast.adm .toast__content{align-self:center;padding-block:10px}.toast.adm .toast__title{font-size:14px;color:var(--foreground);word-break:keep-all;overflow-wrap:anywhere}.toast.adm .toast__close-button{position:static!important;border-radius:4px;flex:none}.toast.adm .ok svg,.toast.adm .dg svg{display:block}
@@ -197,6 +197,7 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 .toggle-button.likeb,.toggle-button.likeb[data-selected=true]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--lite)}.toggle-button.likeb[data-selected=true]{box-shadow:inset 0 0 0 1px var(--sel-border)}.toggle-button.likeb[data-hovered=true]{background:var(--press)}
 .spin1{animation:spin1 .6s ease-in-out}@keyframes spin1{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin1{animation:none}}
 
+:where(:root[data-tm=web-light],.tm-web-light) .chip--default.chip--soft{background:#e8e8e8}
 .revl{margin-inline-start:12px;font-weight:400;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 /* 16 수량 칸: 다섯 자리가 잘리지 않게 */
 .number-field__group .number-field__input{padding-inline:2px}.number-field__group.nb .number-field__input{padding-inline:var(--i-px)}
@@ -458,3 +459,6 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 @container w (min-width:640px) and (max-width:1023px){.cards.cs-l,[data-d] .cards.cs-l{--cw:240px}}
 
 :root[data-v=chk] .sp:not([data-chk]){display:none}
+
+/* 2026-11-25 전체 확인 답: 60 합계를 한 줄로 · 69 무채 배지(웹 라이트 gray 4 — 앞 #f9f9f9는 흰 바탕과 1.05) */
+.sbar .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}.sbar .button{flex:none}
