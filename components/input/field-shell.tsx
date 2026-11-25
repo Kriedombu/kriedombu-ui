@@ -39,14 +39,7 @@ export type FieldEvents = {
 }
 
 export type FieldInputMode =
-  | "none"
-  | "text"
-  | "tel"
-  | "url"
-  | "email"
-  | "numeric"
-  | "decimal"
-  | "search"
+  "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"
 
 export type FieldShellProps = DomProps &
   FieldCommonProps &
@@ -211,6 +204,7 @@ export function FieldShell({
         warningMessage={warningMessage}
         isInvalid={isInvalid}
         isHidden={over}
+        isDisabled={isDisabled}
         count={
           showCount ? (
             <CharacterCount

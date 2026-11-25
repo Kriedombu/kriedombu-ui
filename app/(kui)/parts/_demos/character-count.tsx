@@ -1,0 +1,148 @@
+"use client"
+
+import { useState } from "react"
+import { Field, TextArea } from "kriedombu-ui"
+
+import { COLS } from "./_cols"
+import { KO60, Section } from "./_section"
+
+export default function CharacterCountDemo() {
+  const [a, setA] = useState("")
+  const [b, setB] = useState("")
+  const [c, setC] = useState("")
+  return (
+    <>
+      <Section id="block" title="한도에서 막음(23)">
+        <div style={COLS}>
+          <TextArea
+            data-testid="block"
+            label="메모"
+            rows={2}
+            showCount
+            maxLength={100}
+            description="100자까지 적을 수 있습니다."
+            value={a}
+            onChange={setA}
+          />
+          <Field
+            data-testid="both"
+            label="막음 10 · 보임 8"
+            showCount
+            maxLength={10}
+            countMax={8}
+          />
+          <Field data-testid="only" label="한도 없이 세기" showCount />
+        </div>
+      </Section>
+      <Section id="over" title="넘겨 적고 오류(23+)">
+        <div style={COLS}>
+          <TextArea
+            data-testid="over"
+            label="한 줄 소개"
+            rows={2}
+            showCount
+            countMax={30}
+            description="30자까지 적을 수 있습니다."
+            value={b}
+            onChange={setB}
+          />
+          <Field
+            data-testid="start-over"
+            label="처음부터 넘침"
+            showCount
+            countMax={5}
+            defaultValue="여섯글자넘음"
+            errorMessage="앱의 오류입니다."
+            warningMessage="주의 글입니다."
+          />
+          <Field
+            data-testid="app-error"
+            label="앱의 오류"
+            showCount
+            countMax={30}
+            errorMessage="앱의 오류입니다."
+          />
+        </div>
+      </Section>
+      <Section id="count-by" title="세는 법">
+        <Field
+          data-testid="by"
+          label="그림 글자 하나로"
+          showCount
+          maxLength={3}
+          countBy={(v) => [...v].length}
+          value={c}
+          onChange={setC}
+        />
+        <Field
+          data-testid="default-by"
+          label="기본(그림 글자 둘)"
+          showCount
+          countMax={10}
+          defaultValue="🍊"
+        />
+      </Section>
+      <Section id="states" title="상태">
+        <div style={COLS}>
+          <Field
+            data-testid="ro"
+            label="읽기 전용"
+            showCount
+            countMax={30}
+            isReadOnly
+            defaultValue="고정된 글"
+          />
+          <Field
+            data-testid="dis"
+            label="비활성"
+            showCount
+            countMax={30}
+            isDisabled
+            defaultValue="고정된 글"
+          />
+          <Field
+            data-testid="warn"
+            label="주의"
+            showCount
+            countMax={30}
+            warningMessage="확인이 필요합니다."
+            defaultValue="글"
+          />
+          <Field
+            data-testid="pend"
+            label="저장 중"
+            showCount
+            countMax={30}
+            isPending
+            defaultValue="저장하는 글"
+          />
+        </div>
+      </Section>
+      <Section id="long" title="긴 도움말 · 긴 오류">
+        <div style={{ maxWidth: 328 }} className="demo-col">
+          <Field
+            data-testid="long-help"
+            label="메모"
+            showCount
+            countMax={100}
+            description={KO60}
+          />
+          <Field
+            data-testid="long-error"
+            label="메모"
+            showCount
+            countMax={100}
+            errorMessage={KO60}
+          />
+          <Field
+            data-testid="short"
+            label="메모"
+            showCount
+            countMax={100}
+            description="짧은 도움말"
+          />
+        </div>
+      </Section>
+    </>
+  )
+}

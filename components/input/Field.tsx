@@ -74,6 +74,7 @@ export function Field({
     >
       {prefix || suffix ? (
         <InputGroup
+          isDisabled={common.isDisabled}
           prefix={prefix}
           suffix={suffix}
           prefixId={prefixId}

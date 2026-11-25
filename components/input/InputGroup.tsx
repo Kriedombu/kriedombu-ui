@@ -17,6 +17,10 @@ export type InputGroupProps = DomProps & {
   inputRef?: Ref<HTMLInputElement>
   /** 수 — 오른쪽 맞춤 · 같은 폭 숫자 */
   isNumeric?: boolean
+  /** 글 붙임과 입력 사이의 선 — 금액의 단위(15)는 없다 */
+  hasLine?: boolean
+  /** 칸이 비활성 — 흐린 붙임이 쓸 수 없는 칸의 글임을 알린다(흐림은 칸이) */
+  isDisabled?: boolean
   /** 입력 대신 그릴 것(react-aria Input) — 주지 않으면 감싼 TextField의 입력 */
   children?: ReactNode
 }
@@ -24,10 +28,14 @@ export type InputGroupProps = DomProps & {
 function Affix({
   id,
   side,
+  hasLine,
+  isDisabled,
   children,
 }: {
   id?: string
   side: "prefix" | "suffix"
+  hasLine: boolean
+  isDisabled?: boolean
   children: ReactNode
 }) {
   const isText = isAffixText(children)
@@ -37,6 +45,8 @@ function Affix({
       className="kui-affix"
       data-side={side}
       data-kind={isText ? "text" : "node"}
+      data-line={hasLine ? undefined : "none"}
+      aria-disabled={isDisabled || undefined}
       // HeroUI InputGroup은 안쪽 누름을 모두 입력 초점으로 돌린다 — 단추는 자기 초점을 지킨다
       onClick={isText ? undefined : (e) => e.stopPropagation()}
     >
@@ -64,6 +74,8 @@ export function InputGroup({
   placeholder,
   inputRef,
   isNumeric,
+  hasLine = true,
+  isDisabled,
   children,
   ...rest
 }: InputGroupProps) {
@@ -74,7 +86,12 @@ export function InputGroup({
       className="kui-box kui-input-group"
     >
       {has(prefix) && (
-        <Affix id={prefixId} side="prefix">
+        <Affix
+          id={prefixId}
+          side="prefix"
+          hasLine={hasLine}
+          isDisabled={isDisabled}
+        >
           {prefix}
         </Affix>
       )}
@@ -84,11 +101,17 @@ export function InputGroup({
           placeholder={placeholder}
           data-focus-target=""
           data-numeric={isNumeric ? "" : undefined}
+          data-before-affix={has(suffix) ? "" : undefined}
           className="kui-input-inner"
         />
       )}
       {has(suffix) && (
-        <Affix id={suffixId} side="suffix">
+        <Affix
+          id={suffixId}
+          side="suffix"
+          hasLine={hasLine}
+          isDisabled={isDisabled}
+        >
           {suffix}
         </Affix>
       )}

@@ -1,0 +1,205 @@
+"use client"
+
+import { useState } from "react"
+import { AmountInput, Button, focusFirstError } from "kriedombu-ui"
+
+import { COLS } from "./_cols"
+import { EN60, KO60, Section } from "./_section"
+
+const STATES = [
+  ["plain", {}],
+  ["invalid", { errorMessage: "재고보다 많습니다." }],
+  ["warning", { warningMessage: "원문에서 근거를 찾지 못했습니다" }],
+  ["readonly", { isReadOnly: true }],
+  ["disabled", { isDisabled: true }],
+  ["pending", { isPending: true }],
+  [
+    "invalid-warning",
+    { errorMessage: "오류 글입니다.", warningMessage: "주의 글입니다." },
+  ],
+  ["invalid-readonly", { errorMessage: "오류 글입니다.", isReadOnly: true }],
+  ["warning-readonly", { warningMessage: "주의 글입니다.", isReadOnly: true }],
+  ["disabled-invalid", { errorMessage: "오류 글입니다.", isDisabled: true }],
+] as const
+
+const text = (v: number | null) =>
+  v === null ? "null" : Number.isNaN(v) ? "NaN" : String(v)
+
+export default function AmountInputDemo() {
+  const [price, setPrice] = useState<number | null>(null)
+  const [log, setLog] = useState<string[]>([])
+  const [stock, setStock] = useState<number | null>(5000)
+  const [abv, setAbv] = useState<number | null>(13.5)
+  const [plain, setPlain] = useState<number | null>(null)
+  const [early, setEarly] = useState<number | null>(null)
+  const [calls, setCalls] = useState(0)
+  const [open, setOpen] = useState(false)
+  const [sent, setSent] = useState<string[]>([])
+  return (
+    <>
+      <Section id="basic" title="금액">
+        <form
+          noValidate
+          className="demo-col"
+          style={{ maxWidth: 448 }}
+          data-testid="form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const form = e.currentTarget
+            if (focusFirstError(form)) return setSent((s) => [...s, "막음"])
+            setSent((s) => [...s, String(new FormData(form).get("price"))])
+          }}
+        >
+          <AmountInput
+            data-testid="price"
+            label="공급 단가"
+            unit="원"
+            name="price"
+            isRequired
+            value={price}
+            onChange={(v) => {
+              setPrice(v)
+              setLog((l) => [...l, text(v)])
+            }}
+            errorMessage={price === 1 ? "앱의 오류입니다." : undefined}
+            description="0 이상 정수"
+          />
+          <div className="demo-row">
+            <Button type="submit" data-testid="save">
+              저장
+            </Button>
+            <Button
+              variant="outline"
+              data-testid="reset"
+              onPress={() => setPrice(null)}
+            >
+              초기화
+            </Button>
+          </div>
+        </form>
+        <output data-testid="price-out">{text(price)}</output>
+        <output data-testid="log">{log.join("|")}</output>
+        <output data-testid="sent">{sent.join("|")}</output>
+      </Section>
+      <Section id="outside" title="밖에서 값을 바꿈">
+        <div style={{ maxWidth: 448 }} className="demo-col">
+          <AmountInput
+            data-testid="stock"
+            label="재고"
+            value={stock}
+            onChange={setStock}
+          />
+          <div className="demo-row">
+            <Button
+              variant="outline"
+              data-testid="set-98"
+              onPress={() => setStock(980000)}
+            >
+              980,000 입력
+            </Button>
+            <Button
+              variant="outline"
+              data-testid="set-1000"
+              onPress={() => setStock(1000)}
+            >
+              1,000 입력
+            </Button>
+          </div>
+        </div>
+      </Section>
+      <Section id="decimal" title="소수 · 쉼표 없음 · 빈 값">
+        <div style={COLS}>
+          <AmountInput
+            data-testid="abv"
+            label="도수"
+            unit="%"
+            maxFractionDigits={2}
+            description="소수 둘째 자리까지 적습니다."
+            value={abv}
+            onChange={setAbv}
+          />
+          <AmountInput
+            data-testid="plain"
+            label="쉼표 없음"
+            groupOnBlur={false}
+            value={plain}
+            onChange={setPlain}
+          />
+          <AmountInput
+            data-testid="three"
+            label="세 자리까지"
+            maxDigits={3}
+            placeholder="비어 있음"
+          />
+        </div>
+        <output data-testid="abv-out">{text(abv)}</output>
+      </Section>
+      <Section id="states" title="상태와 겹침">
+        <div style={COLS}>
+          {STATES.map(([id, p]) => (
+            <AmountInput
+              key={id}
+              data-testid={`s-${id}`}
+              label={`칸 ${id}`}
+              unit="원"
+              defaultValue={1284500}
+              {...p}
+            />
+          ))}
+          <AmountInput
+            data-testid="s-zero"
+            label="0"
+            unit="원"
+            defaultValue={0}
+          />
+        </div>
+      </Section>
+      <Section id="open" title="열리며 초점">
+        <Button
+          variant="outline"
+          data-testid="open"
+          onPress={() => setOpen(true)}
+        >
+          열기
+        </Button>
+        {open && (
+          <AmountInput
+            data-testid="auto"
+            label="입금액"
+            unit="원"
+            autoFocus
+            defaultValue={1000}
+          />
+        )}
+      </Section>
+      <Section id="early" title="붙기 전에 친 글">
+        <AmountInput
+          data-testid="early"
+          label="수량"
+          value={early}
+          onChange={(v) => {
+            setEarly(v)
+            setCalls((n) => n + 1)
+          }}
+        />
+        <output data-testid="early-out">{`${text(early)}|${calls}`}</output>
+      </Section>
+      <Section id="long" title="긴 글">
+        <div style={COLS}>
+          <AmountInput
+            data-testid="long"
+            label={KO60}
+            unit="원"
+            description={EN60}
+          />
+          <AmountInput
+            data-testid="max"
+            label="15자리"
+            unit="원"
+            defaultValue={999999999999999}
+          />
+        </div>
+      </Section>
+    </>
+  )
+}

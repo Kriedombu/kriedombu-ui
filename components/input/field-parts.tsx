@@ -98,11 +98,12 @@ export function FieldNote({
   warningMessage,
   isInvalid,
   isHidden,
+  isDisabled,
   count,
   inset = true,
 }: Pick<
   FieldCommonProps,
-  "description" | "errorMessage" | "warningMessage" | "isInvalid"
+  "description" | "errorMessage" | "warningMessage" | "isInvalid" | "isDisabled"
 > & {
   id?: string
   count?: ReactNode
@@ -137,19 +138,23 @@ export function FieldNote({
     "data-kind": kind ?? undefined,
     "data-hidden": isHidden || undefined,
   }
-  const note =
-    !kind ? null : id ? (
-      <div {...props} id={id}>
-        {body}
-      </div>
-    ) : kind === "error" ? (
-      <FieldError {...props}>{body}</FieldError>
-    ) : (
-      <Description {...props}>{body}</Description>
-    )
+  const note = !kind ? null : id ? (
+    <div {...props} id={id}>
+      {body}
+    </div>
+  ) : kind === "error" ? (
+    <FieldError {...props}>{body}</FieldError>
+  ) : (
+    <Description {...props}>{body}</Description>
+  )
   if (!note && !count) return null
   return (
-    <div className="kui-field-notes" data-inset={inset ? "" : undefined}>
+    // 비활성 칸의 아래 글은 칸과 함께 흐리다 — 쓸 수 없는 부품의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
+    <div
+      className="kui-field-notes"
+      data-inset={inset ? "" : undefined}
+      aria-disabled={isDisabled || undefined}
+    >
       {note ?? <span />}
       {count}
     </div>
