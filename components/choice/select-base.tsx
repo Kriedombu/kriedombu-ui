@@ -55,6 +55,7 @@ export function SelectBase({
   const f = splitField(field)
   const trigger = useRef<HTMLButtonElement>(null)
   const [isOpen, setOpen] = useState(false)
+  const [first] = useState(keys)
   const shown = text || placeholder || copy.select.placeholder
   const [cutRef, isCut] = useCut(shown)
   // 단추 역할에는 aria-required · aria-readonly를 쓸 수 없어(axe aria-allowed-attr) 이름에 넣는다(05 정-18)
@@ -78,6 +79,8 @@ export function SelectBase({
       className="kui-select"
       selectionMode={mode}
       value={keys as Key}
+      // 폼을 처음 값으로 되돌릴 때 쓰는 값 — 여럿이면 react-aria가 빈 목록으로 본다
+      defaultValue={first as Key}
       onChange={(k: unknown) => {
         if (!f.isLocked) onKeys(k as Key | readonly Key[] | null)
       }}

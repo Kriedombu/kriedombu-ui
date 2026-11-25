@@ -53,9 +53,9 @@ export default function SelectDemo() {
         <div className="demo-row">
           <output data-testid="base-value">{city ?? "null"}</output>
           <output data-testid="base-count">{n}</output>
-          <button type="button" data-testid="after">
+          <Button variant="outline" data-testid="after">
             다음 칸
-          </button>
+          </Button>
         </div>
       </Section>
       <Section id="empty-option" title="「정하지 않음」">

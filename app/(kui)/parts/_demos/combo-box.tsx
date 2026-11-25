@@ -46,9 +46,9 @@ export default function ComboBoxDemo() {
         <div className="demo-row">
           <output data-testid="base-value">{v}</output>
           <output data-testid="base-count">{n}</output>
-          <button type="button" data-testid="after">
+          <Button variant="outline" data-testid="after">
             다음 칸
-          </button>
+          </Button>
           <Button
             variant="outline"
             data-testid="outside"

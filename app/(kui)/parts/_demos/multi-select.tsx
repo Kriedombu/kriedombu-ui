@@ -36,9 +36,9 @@ export default function MultiSelectDemo() {
         <div className="demo-row">
           <output data-testid="base-value">{v.join(",")}</output>
           <output data-testid="base-count">{n}</output>
-          <button type="button" data-testid="after">
+          <Button variant="outline" data-testid="after">
             다음 칸
-          </button>
+          </Button>
         </div>
       </Section>
       <Section id="narrow" title="좁은 칸 — 말줄임과 풍선">

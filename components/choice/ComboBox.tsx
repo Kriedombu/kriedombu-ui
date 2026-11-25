@@ -3,7 +3,7 @@
 // 검색 선택(명세 32) — 원본 대런 어드민 form-fields.tsx SearchSelectInput(동작 여섯 그대로). 누르면 비고 모든 보기, 안 치고 닫으면 고른 이름
 import { ComboBox as HeroComboBox, Input, ListBox } from "@heroui/react"
 import { Check, X } from "lucide-react"
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
@@ -58,6 +58,13 @@ export function ComboBox({
   /** 사람이 칸을 비웠다(× · 쳐서 다 지움) — 닫힐 때 emptyValue로 */
   const [cleared, setCleared] = useState(false)
   const [seen, setSeen] = useState(picked)
+  // 닫히며 글을 되돌리면 react-aria가 친 글로 보고 다시 연다(Esc · 맞는 보기 없는 Enter) — 그 한 번만 열지 않게
+  const [quiet, setQuiet] = useState(false)
+  useEffect(() => {
+    if (!quiet) return
+    const raf = requestAnimationFrame(() => setQuiet(false))
+    return () => cancelAnimationFrame(raf)
+  }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
   // 바깥 값이 바뀌면 입력 글도 그 이름으로 — 판이 열린 동안은 그대로
   if (seen !== picked) {
@@ -108,6 +115,7 @@ export function ComboBox({
       onOpenChange={(o) => {
         setOpen(o)
         if (o) return
+        setQuiet(true)
         // 닫힐 때 — 사람이 비웠으면 emptyValue, 아니면 지금 고른 이름으로 되돌린다
         if (cleared && !input.trim()) {
           setInput(labelOf(emptyValue))
@@ -116,7 +124,7 @@ export function ComboBox({
         setCleared(false)
       }}
       allowsEmptyCollection
-      menuTrigger="focus"
+      menuTrigger={quiet ? "manual" : "focus"}
       name={f.name}
       form={f.form}
       isRequired={f.isRequired}

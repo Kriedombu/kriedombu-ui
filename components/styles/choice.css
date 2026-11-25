@@ -420,9 +420,14 @@
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
     font-weight: 400;
+    outline: none;
     box-shadow: none;
     transform: none !important;
     transition: none;
+  }
+  /* 감춘 이름표 — HeroUI의 별표(대체 글 없음)가 이름에 들어가지 않게 */
+  .label.kui-sr-only::after {
+    content: none !important;
   }
   .kui-select-trigger {
     justify-content: space-between;
@@ -479,7 +484,10 @@
   }
   .kui-select[data-readonly="true"]:not([data-warning="true"])
     .kui-select-trigger,
-  .kui-combo-box[data-readonly="true"]:not([data-warning="true"])
+  .kui-combo-box[data-readonly="true"]:not(
+      [data-warning="true"],
+      [data-pending-field]
+    )
     .kui-combo-field {
     border-color: var(--border);
     background: var(--surface-secondary);
@@ -502,9 +510,10 @@
     padding-inline-end: 4px;
   }
   .kui-combo-field .kui-combo-input {
-    flex: 1;
+    /* width 0 — 입력의 타고난 폭(20자)이 좁은 부모를 넓히지 않게 */
+    flex: 1 1 0;
     min-width: 0;
-    width: auto;
+    width: 0;
     height: 100%;
     min-height: 0;
     padding: 0;
