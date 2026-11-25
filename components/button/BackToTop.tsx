@@ -78,7 +78,8 @@ export function BackToTop({
       if (!going.current) return
       if (e instanceof KeyboardEvent && !SCROLL_KEYS.has(e.key)) return
       going.current = null
-      window.scrollTo({ top: window.scrollY, behavior: "instant" })
+      // 같은 자리로는 파이어폭스가 부드러운 스크롤을 멈추지 않는다 — 1px 옮겨 멈춘다
+      window.scrollTo({ top: window.scrollY - 1, behavior: "instant" })
       update()
     }
     update()
