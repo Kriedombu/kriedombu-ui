@@ -361,10 +361,15 @@ export function generate(
   }
   set("info-soft", infoSoft)
   set("info-foreground", infoInk)
-  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 그림자는 HeroUI 3.2.6 값
+  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 뜨는 판 그림자(한 벌)는 HeroUI 3.2.6 값 — 견본이 그 값이었다
   set("empty-border", N[8])
   set("backdrop", dark ? "rgb(0 0 0 / 0.6)" : "rgb(0 0 0 / 0.5)")
-  set("overlay-shadow", dark ? "rgb(0 0 0 / 0.5)" : "rgb(0 0 0 / 0.12)")
+  set(
+    "overlay-shadow",
+    dark
+      ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
+      : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)"
+  )
 
   return { roles: R, notes, problems: measure(R, mode, { gray, sH, seed }) }
 }
