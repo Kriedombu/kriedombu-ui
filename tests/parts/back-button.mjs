@@ -26,6 +26,11 @@ const watch = (t, id) =>
       }
     }
     window.__log = [read()]
+    // 시작은 누른 때 — 관찰이 늦게 적혀도 재는 값이 짧아지지 않는다
+    el.addEventListener("click", () => (window.__at = performance.now()), {
+      capture: true,
+      once: true,
+    })
     new MutationObserver(() => window.__log.push(read())).observe(el, {
       attributes: true,
       childList: true,
@@ -37,6 +42,7 @@ const freed = (t) =>
     () => window.__log.length > 1 && window.__log.at(-1).busy === null
   )
 const log = (t) => t.page.evaluate(() => window.__log)
+const pressed = (t) => t.page.evaluate(() => window.__at)
 /** 앞 화면이 있는 채로 연다 */
 const openFrom = async (t) => {
   await t.page.goto(`${t.base}/parts/busy-mark`)
@@ -154,12 +160,13 @@ export default {
         const turn = rest[0]
         const spin = rest.find((x) => x.dot)
         const end = rest.at(-1)
+        const at = await pressed(t)
         t.eq(turn.turn, "kui-turn", "한 바퀴")
         t.eq(turn.how, ["0.6s", "ease-in-out", "1"], "0.6초 한 번")
         t.eq(turn.busy, "true", "처음부터 막힘")
         t.eq([turn.dot, turn.label], [false, "1"], "도는 동안 글 그대로")
-        t.ok(spin && spin.at - turn.at >= 590, "바퀴 뒤 도는 표시")
-        t.ok(end.at - turn.at >= 1180, `풀림 ${end.at - turn.at}`)
+        t.ok(spin && spin.at - at >= 590, "바퀴 뒤 도는 표시")
+        t.ok(end.at - at >= 1180, `풀림 ${end.at - at}`)
         for (const x of rest) t.eq(x.box, idle.box, "상자")
         t.eq((await t.aria("@retry")).trim(), '- button "다시 시도"', "글")
         t.eq(await t.$("@runs").textContent(), "1", "실행")
@@ -176,7 +183,7 @@ export default {
       await t.$("@slow").click()
       await freed(t)
       const all = await log(t)
-      const ms = all.at(-1).at - all[1].at
+      const ms = all.at(-1).at - (await pressed(t))
       t.ok(ms >= 1980, `처리 중 ${ms}`)
       t.ok(
         all.some((x) => x.dot),
@@ -191,7 +198,7 @@ export default {
       await t.$("@fast").click()
       await freed(t)
       const all = await log(t)
-      const ms = all.at(-1).at - all[1].at
+      const ms = all.at(-1).at - (await pressed(t))
       t.ok(ms >= 590 && ms < 1150, `한 바퀴 ${ms}`)
       t.eq(all[1].turn, "kui-turn", "도는 중")
       t.eq(await t.$("@fast-runs").textContent(), "1", "실행")

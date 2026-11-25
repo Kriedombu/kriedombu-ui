@@ -361,10 +361,15 @@ export function generate(
   }
   set("info-soft", infoSoft)
   set("info-foreground", infoInk)
-  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 그림자는 HeroUI 3.2.6 값
+  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 뜨는 판 그림자(한 벌)는 HeroUI 3.2.6 값 — 견본이 그 값이었다
   set("empty-border", N[8])
   set("backdrop", dark ? "rgb(0 0 0 / 0.6)" : "rgb(0 0 0 / 0.5)")
-  set("overlay-shadow", dark ? "rgb(0 0 0 / 0.5)" : "rgb(0 0 0 / 0.12)")
+  set(
+    "overlay-shadow",
+    dark
+      ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
+      : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)"
+  )
 
   return { roles: R, notes, problems: measure(R, mode, { gray, sH, seed }) }
 }
@@ -398,12 +403,12 @@ export function measure(
     }
   }
   const apart: [string, string, string, number][] = [
-    ["hover", "page", "올린 색과 쪽 바탕", 2],
+    ["hover", "page", "올린 색과 페이지 바탕", 2],
     ["hover", "surface", "올린 색과 판", 2],
     ["hover", "surface-secondary", "올린 색과 옅은 칸", 2],
-    ["sel", "page", "선택한 칸과 쪽 바탕", 2],
-    ["press", "page", "누르는 카드와 쪽 바탕", 1.2],
-    ["surface-secondary", "page", "표 머리와 쪽 바탕", 1.5],
+    ["sel", "page", "선택한 칸과 페이지 바탕", 2],
+    ["press", "page", "누르는 카드와 페이지 바탕", 1.2],
+    ["surface-secondary", "page", "표 머리와 페이지 바탕", 1.5],
   ]
   for (const [k, g, t, m] of apart)
     if (distance(R[k], R[g]) < m)
@@ -428,9 +433,9 @@ export function measure(
       ])
     const pc = ctx.gray ? 0 : lch(page)[1]
     if (!dark && pc > 0.0125)
-      P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`])
+      P.push(["바탕이 진함", `페이지 바탕 채도 ${pc.toFixed(3)}`])
     if (dark && pc > 0.02)
-      P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`])
+      P.push(["바탕이 진함", `페이지 바탕 채도 ${pc.toFixed(3)}`])
     if (dark && warm && pc > 0.008)
       P.push([
         "탁함",
@@ -459,7 +464,7 @@ export function measure(
     if (dark && distance(card, page) < 3.5)
       P.push([
         "면이 안 갈림",
-        `판과 쪽 바탕 ${distance(card, page).toFixed(1)}`,
+        `판과 페이지 바탕 ${distance(card, page).toFixed(1)}`,
       ])
   }
   const ratios: [string, string, string, number][] = [
@@ -478,9 +483,9 @@ export function measure(
     ["success-soft-foreground", "success-soft", "성공 글", 4.5],
     ["warning-soft-foreground", "warning-soft", "주의 글", 4.5],
     ["danger-soft-foreground", "danger-soft", "위험 글", 4.5],
-    ["success-soft-foreground", "page", "성공 글(쪽 바탕)", 4.5],
-    ["warning-soft-foreground", "page", "주의 글(쪽 바탕)", 4.5],
-    ["danger-soft-foreground", "page", "위험 글(쪽 바탕)", 4.5],
+    ["success-soft-foreground", "page", "성공 글(페이지 바탕)", 4.5],
+    ["warning-soft-foreground", "page", "주의 글(페이지 바탕)", 4.5],
+    ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
     ["field-border", "surface", "입력 칸 선", 3],
     ["focus", "page", "초점 고리", 3],
   ]
