@@ -4,6 +4,7 @@ import * as H from "@heroui/react"
 import { I18nProvider } from "react-aria-components"
 import { parseDate } from "@internationalized/date"
 import { ArrowUp, Bell, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, CreditCard, Download, Ellipsis, ExternalLink, FileUp, Heart, Home, Inbox, Info, Moon, Package, Pencil, Printer, RotateCcw, Search, Settings, ShoppingCart, Sun, Trash2, Truck, Users, X, Ban, Lock, SearchX, Eye, EyeOff } from "lucide-react"
+import { Options } from "./옵션.jsx"
 const { Button, ButtonGroup, ToggleButton, TextField, Input, TextArea, Label, Description, FieldError, NumberField, SearchField, DateField, TimeField, InputGroup, InputOTP, Slider, Checkbox, CheckboxGroup, Radio, RadioGroup, Select, ComboBox, ListBox, Switch, Dropdown, Table, Disclosure, Accordion, AlertDialog, Modal, Drawer, Popover, Tooltip, Toast, toast, Alert, Chip, Spinner, Tabs, Breadcrumbs, Kbd } = H
 const won = (n) => n.toLocaleString("ko-KR") + "원"
 const S = ({ n, t, children }) => <section className="sp" id={"n" + n} data-n={n}><h3>{n}. {t}</h3><div className="col">{children}</div></section>
@@ -76,7 +77,7 @@ function App() {
   return <><div className="bar">{bar("d", [["1", "촘촘"], ["2", "보통"], ["3", "넉넉"]])}{bar("tm", [["web-light", "웹"], ["web-dark", "웹 다크"], ["admin-light", "어드민"], ["admin-dark", "어드민 다크"]])}{bar("w", [["full", "넓게"], ["360", "휴대폰 360"]])}{bar("r", [["auto", "테마 기본"], ["base", "기본"], ["up", "한 단계 둥글게"]])}</div>
     <div className={"main" + (st.w === "360" ? " m360" : "")}>
       <h1 className="t">디자인 시스템 부품 견본</h1><p className="x">실제로 움직이는 HeroUI 3.2.6 부품에 Radix 크기 값을 입혔습니다. 번호는 부품 목록의 번호입니다. 모양은 첫 안이고 판정 전입니다.</p>
-      <nav className="idx">{["토큰", "단추", "입력", "선택", "표와 목록", "카드와 판", "창과 시트", "알림", "상태 표시", "이동", "글과 값", "사진", "배치와 차트", "화면 예시", "화면 없는 동작"].map((t) => <a key={t} href={"#g-" + t}>{t}</a>)}</nav>
+      <nav className="idx">{["토큰", "단추", "입력", "선택", "표와 목록", "카드와 판", "창과 시트", "알림", "상태 표시", "이동", "글과 값", "사진", "배치와 차트", "더한 옵션과 상태", "화면 예시", "화면 없는 동작"].map((t) => <a key={t} href={"#g-" + t}>{t}</a>)}</nav>
       <G t="토큰" /><section className="sp"><div className="col"><Tok /></div></section>
       <G t="단추" />
       <S n="1" t="단추"><div className="row"><Button>주문하기</Button><Button variant="secondary">견적 담기</Button><Button variant="outline">더 보기</Button><Button variant="ghost">건너뛰기</Button><Button variant="danger">삭제</Button></div><div className="row"><Button isDisabled>비활성</Button><Button isPending><Spinner size="sm" color="current" />처리 중</Button><Button><Download />내려받기</Button></div><Button fullWidth>가로로 꽉 찬 단추</Button></S>
@@ -185,6 +186,7 @@ function App() {
       <G t="배치와 차트" />
       <S n="94" t="격자(카드 · 두 칸)"><div className="two"><div className="panel">본문</div><div className="panel">옆 칸 320</div></div></S><S n="95" t="나눔선"><hr /></S>
       <S n="97" t="차트 틀 · 막대"><Bars /></S><S n="98" t="영역 · 도넛 차트"><svg viewBox="0 0 120 120" width="120" role="img" aria-label="결제 방법: 월말 청구 70, 카드 30"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--border)" strokeWidth="16" /><circle cx="60" cy="60" r="44" fill="none" stroke="var(--action)" strokeWidth="16" strokeDasharray="193 277" transform="rotate(-90 60 60)" /><text x="60" y="65" textAnchor="middle" fontSize="16" fill="var(--foreground)">70%</text></svg></S><S n="99" t="맛 그래프"><Radar /></S>
+      <Options {...{ S, G, F, Al, Bang, Ok, No, Ck, Keep, Sel }} />
       <G t="화면 예시" />
       <S n="화면1" t="목록(상품)"><div className="scr"><Nav /><div className="in sec"><Fs t="포장 자재" d="128개 · 거래처 단가가 반영된 금액입니다" s={<Dr label="필터" />} /><Chips /><div className="cards">{PR.map((p) => <PCard key={p[0]} p={p} />)}</div><Pg /></div></div></S>
       <S n="화면2" t="목록(어드민 표)"><div className="scr"><div className="in sec"><Fs t="주문 관리" d="312건" s={<Button>주문 등록</Button>} /><div className="tool"><Srch /><Button variant="secondary">찾기</Button><Button variant="ghost">초기화</Button></div><OTable label="주문 관리 표" /><Pg /></div></div></S>
