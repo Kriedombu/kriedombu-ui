@@ -135,7 +135,7 @@ export default function FileFieldDemo() {
           <FileField data-testid="long" label={KO60} description={EN60} />
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 고른 파일">
+      <Section id="early" title="붙기 전에 선택한 파일">
         <FileField data-testid="early" label="파일" name="early" />
       </Section>
     </>

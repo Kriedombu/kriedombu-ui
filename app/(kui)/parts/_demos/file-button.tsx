@@ -158,7 +158,7 @@ export default function FileButtonDemo() {
           />
         </div>
       </Section>
-      <Section id="spoken" title="끝남 · 실패를 한 번 읽음">
+      <Section id="spoken" title="완료와 실패를 한 번 읽음">
         <div style={{ maxWidth: 448 }} className="demo-col">
           <div className="demo-row">
             {(["uploading", "done", "error"] as const).map((s) => (
