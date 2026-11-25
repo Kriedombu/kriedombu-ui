@@ -8,3 +8,7 @@
 .zm{zoom:.6}.l13,.l11,.l32,.l11s,.l111,.ann{grid-template-columns:minmax(0,1fr)}
 @container w (min-width:760px){.l13{grid-template-columns:208px minmax(0,1fr)}.l11{grid-template-columns:1fr 1fr}.l32{grid-template-columns:minmax(0,1fr) 320px}.l11s{grid-template-columns:1fr 1fr}.l111{grid-template-columns:repeat(3,minmax(0,1fr))}.ann{grid-template-columns:1fr 2fr}}
 .adm .sb a[aria-current]{background:#f0f7e3;color:var(--accent)}.adm .sb a[aria-current] svg{color:var(--accent)}.adm .sb a[aria-current]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:2px;background:var(--accent)}
+
+.l11.st{align-items:start}.stk{position:sticky;top:0}.m880{max-width:880px;margin:0 auto;width:100%}.pf{width:328px;max-width:100%;margin:24px auto;zoom:calc(1/.6)}.cmp[data-z=big] .pf,.cmp[data-z=ph] .pf{zoom:1}
+.cmp[data-z=pair] .cg[style*="--cols: 3"] .zm,.cmp[data-z=pair] .cg[style*="--cols:3"] .zm{zoom:.4}
+.l11 .tabs__list{width:100%}

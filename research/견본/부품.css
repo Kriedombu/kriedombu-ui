@@ -123,3 +123,6 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 :root{--press:#f9f9f9;--press-border:#e0e0e0;--sel:#f0f0f0;--sel-border:#cecece;--lite:#d9d9d9}[data-theme=dark]{--press:#222222;--press-border:#313131;--sel:#2a2a2a;--sel-border:#484848;--lite:#3a3a3a}
 .lcard{background:var(--press);border-color:var(--press-border)}.choice,.fchip{border-color:var(--lite)}
 .fchip[aria-pressed=true],.fchip[aria-current=page],.pg a[aria-current],.toggle-button[data-selected=true]{background:var(--sel);color:var(--foreground);border-color:var(--sel-border);box-shadow:none}.pg a[aria-current],.toggle-button[data-selected=true]{box-shadow:inset 0 0 0 1px var(--sel-border)}.fchip.clear{border-color:transparent}
+
+/* 표 가로 넘침 — 대런 어드민 그대로: 넘치는 쪽 24px가 바래진다(사용자 09시) */
+.sshadow{width:100%;min-width:0;overflow-x:auto}.table__content{min-width:max-content}.only-l .table__content{min-width:100%}

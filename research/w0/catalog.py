@@ -109,7 +109,7 @@ c("사진","사진 관리(순서 · 지우기)","PhotoManager","","ProductPhotos
 c("배치","쪽 폭 · 쪽 쌓기","Container · Stack","Container;PresetShell;인라인: 쪽 본문;인라인: 좁은 폼;인라인: 폼 칸 묶음;Shell(홈","인라인: 목록 쪽 틀;인라인: 상세 · 폼 쪽;인라인: 본문 열;인라인: 창 본문;인라인: 작은 세로;인라인: 폼 쪽 form","Container;PresetShell","본문 너비 틀(Container · Section)","합침","HeroUI에 없음 · 간격 역할 토큰만 씀")
 c("배치","격자(카드 · 두 칸)","Grid · Split","인라인: 두 칸 화면;인라인: 상품 카드 격자","인라인: 두 열 1fr;인라인: 폼 두 열;인라인: 두 칸 차지;인라인: 표 감싸개;인라인: 셸 밖","상품 격자","격자 · 줄 세우기(Grid · Flex)","합침","카드 격자는 카드 폭 범위가 열을 정함(문제 5)")
 c("배치","나눔선","Divider","","","","나눔선","새로","")
-c("배치","스크롤 그림자","ScrollShadow","","","","스크롤 영역 · 스크롤 그림자","해당 없음","표 안 가로 스크롤은 표가 맡음")
+c("배치","스크롤 그림자","ScrollShadow","","","","스크롤 영역 · 스크롤 그림자","남김","대런 어드민 표에서 씀(넘치는 쪽 24 바램) — 처음에 쓰는 화면 없음이라 잘못 적음")
 # 차트
 c("차트","차트 틀 · 막대","ChartFrame · Bars","","ChartFrame;Legend;TipBox;SvgBars;Tip;useActive;useEnter;niceTicks;useWidth;TONE_FILL","","","남김","")
 c("차트","영역 · 도넛 차트","Area · Donut","","SvgArea;SvgDonut","","","판정","쓰는 곳 0")
