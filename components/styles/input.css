@@ -740,6 +740,214 @@
     position: absolute;
   }
 
+  /* 20 — 점선 칸. 고른 뒤에도 폭이 그대로, ×는 칸 안 오른쪽 */
+  .kui-file-star {
+    color: var(--danger);
+    margin-inline-start: 2px;
+  }
+  .kui-file-drop {
+    position: relative;
+    min-width: 0;
+  }
+  .kui-file-zone {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(var(--kui-c-h) + 26px);
+    padding: 12px var(--kui-i-px);
+    border: 1px dashed var(--field-border);
+    border-radius: var(--kui-i-r);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    cursor: pointer;
+  }
+  .kui-file-zone[data-chosen] {
+    padding-inline-end: calc(var(--kui-i-px) + 32px);
+  }
+  @media (hover: hover) {
+    .kui-file-zone:hover {
+      border-color: var(--muted);
+    }
+  }
+  .kui-file-zone[data-focused] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-file[data-warning="true"] .kui-file-zone {
+    border-color: var(--warning-soft-foreground);
+    background: var(--warning-soft);
+  }
+  .kui-file[data-invalid="true"] .kui-file-zone {
+    border-color: var(--danger);
+  }
+  /* 끌어온 때 — 선이 2가 되어도 크기 그대로(여백 1 줄임) */
+  .kui-file-zone.kui-file-zone[data-over] {
+    padding: 11px calc(var(--kui-i-px) - 1px);
+    border: 2px solid var(--foreground);
+    background: var(--sel);
+  }
+  .kui-file-zone[data-over][data-chosen] {
+    padding-inline-end: calc(var(--kui-i-px) + 31px);
+  }
+  .kui-file-zone > * {
+    pointer-events: none;
+  }
+  .kui-file-icon {
+    flex: none;
+    color: var(--muted);
+  }
+  .kui-file-status {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-file-status[data-empty] {
+    color: var(--muted);
+  }
+  .kui-file-button {
+    flex: none;
+  }
+  .kui-file-remove {
+    position: absolute;
+    inset-inline-end: var(--kui-i-px);
+    top: calc(50% - 12px);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kui-c-r);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .kui-file-remove:hover:not(:disabled) {
+      background: var(--hover);
+      color: var(--foreground);
+    }
+  }
+  .kui-file-remove:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-field[data-disabled="true"] .kui-file-zone,
+  .kui-field[data-disabled="true"] .kui-file-remove {
+    cursor: default;
+  }
+  .kui-file-lines {
+    display: grid;
+  }
+  .kui-file-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    max-width: 100%;
+  }
+  /* 뿌리가 흐리므로 단추를 두 번 흐리지 않는다 */
+  .kui-file-pick[data-disabled="true"] .kui-button {
+    opacity: 1;
+  }
+  .kui-file-side {
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .kui-file-result {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-file-result:empty,
+  .kui-file-alert:empty {
+    position: absolute;
+  }
+  .kui-file-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .kui-file-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    min-width: 0;
+    padding-block: 8px;
+    border-top: 1px solid var(--separator);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-file-item:first-child {
+    border-top: 0;
+  }
+  .kui-file-actions {
+    display: flex;
+    gap: 4px;
+  }
+  .kui-file-meta,
+  .kui-file-bar {
+    grid-column: 1 / -1;
+  }
+  .kui-file-meta {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .kui-file-meta[data-kind="error"] {
+    color: var(--danger);
+  }
+  .kui-file-meta .kui-status-icon {
+    margin-top: calc((var(--kui-x-lh) - 14px) / 2);
+  }
+  .kui-file-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--lite);
+    overflow: hidden;
+  }
+  .kui-file-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--foreground);
+  }
+  .kui-file-bar[data-any] > i {
+    width: 40%;
+    animation: kui-file-any 1.2s linear infinite;
+  }
+  @keyframes kui-file-any {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-file-bar[data-any] > i {
+      width: 100%;
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+
   /* 21 — 단추는 칸 옆 그 자리(오류 · 도움말이 붙어도 내려가지 않는다) */
   .kui-address {
     container: kui / inline-size;
@@ -1036,8 +1244,19 @@
     .kui-slider .kui-slider-thumb {
       border: 2px solid CanvasText;
     }
-    .kui-otp-slot {
+    .kui-otp-slot,
+    .kui-file-zone {
       border-color: CanvasText;
+    }
+    .kui-file-zone.kui-file-zone[data-over] {
+      border-color: Highlight;
+    }
+    .kui-file-bar {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    .kui-file-bar > i {
+      border-top: 4px solid Highlight;
     }
     .kui-calendar-cell[data-selected="true"] {
       outline: 2px solid Highlight;

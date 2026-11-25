@@ -67,6 +67,22 @@ export const INPUT: Part[] = [
     load: () => import("../_demos/search-field"),
   },
   {
+    no: "20",
+    slug: "file-field",
+    name: "FileField",
+    title: "파일 칸",
+    group,
+    load: () => import("../_demos/file-field"),
+  },
+  {
+    no: "20",
+    slug: "file-button",
+    name: "FileButton · FileList",
+    title: "파일 단추 · 파일 목록",
+    group,
+    load: () => import("../_demos/file-button"),
+  },
+  {
     no: "21",
     slug: "address-fields",
     name: "AddressFields",
