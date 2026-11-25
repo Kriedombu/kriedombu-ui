@@ -35,6 +35,7 @@ export default {
       async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
+            await t.page.mouse.move(0, 0)
             await t.open({ theme, mode })
             const at = `${theme} ${mode}`
             const bg = (id) => t.css(id, "background-color")

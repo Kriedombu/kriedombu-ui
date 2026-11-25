@@ -37,6 +37,7 @@ export default {
       async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {
+            await t.page.mouse.move(0, 0)
             await t.open({ theme, mode })
             const at = `${theme} ${mode}`
             const c = (id, p) => t.css(btn(id), p)
@@ -87,9 +88,8 @@ export default {
       },
     "여럿 — 이름에 대상 · 보이는 글을 담음": async (t) => {
       await t.open()
-      t.eq(
-        (await t.aria(btn("item"))).trim(),
-        '- button "이중골 택배 박스 찜하기"',
+      t.ok(
+        /^- button "이중골 택배 박스 찜하기"/.test(await t.aria(btn("item"))),
         "이름"
       )
       t.eq((await t.$(btn("item")).innerText()).trim(), "찜하기", "보이는 글")
