@@ -58,4 +58,28 @@ export const CHOICE: Part[] = [
     group,
     load: () => import("../_demos/switch"),
   },
+  {
+    no: "35",
+    slug: "segmented-control",
+    name: "SegmentedControl",
+    title: "나눔 선택 · 점수 줄",
+    group,
+    load: () => import("../_demos/segmented-control"),
+  },
+  {
+    no: "37",
+    slug: "filter-chips",
+    name: "FilterChips",
+    title: "적용된 필터 칩",
+    group,
+    load: () => import("../_demos/filter-chips"),
+  },
+  {
+    no: "38",
+    slug: "status-tabs",
+    name: "StatusTabs",
+    title: "상태 필터 링크",
+    group,
+    load: () => import("../_demos/status-tabs"),
+  },
 ]

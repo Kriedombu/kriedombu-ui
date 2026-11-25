@@ -1,0 +1,84 @@
+"use client"
+
+import { Suspense } from "react"
+import { useSearchParams } from "next/navigation"
+import { StatusTabs } from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+const ITEMS = [
+  { key: "", label: "전체", count: 1312 },
+  { key: "wait", label: "승인 대기", count: 5 },
+  { key: "ready", label: "출고 준비", count: 0 },
+  { key: "ship", label: "배송 중", count: 12 },
+  { key: "done", label: "배송 완료", count: 840 },
+  { key: "hold", label: "보류" },
+  { key: "cancel", label: "취소", count: 3 },
+]
+
+function Live() {
+  const now = useSearchParams().get("state") ?? ""
+  return (
+    <>
+      <StatusTabs
+        data-testid="live"
+        label="주문 상태"
+        items={ITEMS.map((i) => ({
+          label: i.label,
+          count: i.count,
+          href: i.key
+            ? `/parts/status-tabs?state=${i.key}`
+            : "/parts/status-tabs",
+          isCurrent: i.key === now,
+        }))}
+      />
+      <output data-testid="now">{now || "전체"}</output>
+    </>
+  )
+}
+
+export default function StatusTabsDemo() {
+  return (
+    <>
+      <div style={{ height: 600 }} data-testid="spacer" />
+      <Section id="live" title="주소를 바꾸는 링크 — 보던 자리에 머문다">
+        <Suspense>
+          <Live />
+        </Suspense>
+        <div style={{ height: 900 }} />
+      </Section>
+      <Section id="units" title="집계 단위 · 지금 것 없음 · 0개">
+        <StatusTabs
+          data-testid="units"
+          label="집계 단위"
+          items={[
+            { label: "일", href: "#d", isCurrent: true },
+            { label: "주", href: "#w" },
+            { label: "월", href: "#m" },
+          ]}
+        />
+        <StatusTabs
+          data-testid="nocurrent"
+          label="지금 것 없음"
+          items={[
+            { label: "하나", href: "#1" },
+            { label: "둘", href: "#2" },
+          ]}
+        />
+        <div data-testid="empty">
+          <StatusTabs label="0개" items={[]} />
+        </div>
+      </Section>
+      <Section id="long" title="긴 글">
+        <StatusTabs
+          data-testid="long"
+          label="긴 글"
+          items={[
+            { label: KO60, href: "#k", isCurrent: true, count: 12 },
+            { label: EN60, href: "#e" },
+          ]}
+        />
+      </Section>
+    </>
+  )
+}
