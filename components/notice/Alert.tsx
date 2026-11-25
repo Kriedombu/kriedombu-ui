@@ -1,0 +1,224 @@
+"use client"
+
+import { Alert as HeroAlert } from "@heroui/react"
+import { useEffect, useId, useRef, type ReactNode } from "react"
+import { createContext, useContext } from "react"
+
+import { Button } from "../button/Button.tsx"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { StatusIcon } from "../status/StatusIcon.tsx"
+
+export type AlertTone = "info" | "success" | "warning" | "danger"
+export type AlertProps = DomProps & {
+  tone?: AlertTone
+  title: ReactNode
+  description?: ReactNode
+  /** 설명 아래 — AlertActions · AlertList · AlertRejects */
+  children?: ReactNode
+  /** 나중에 생기는 알림만 — 처음부터 그려진 것은 역할이 없다(명세 50 공통 라) */
+  live?: "status" | "alert"
+}
+
+const TitleContext = createContext<string | undefined>(undefined)
+
+/** 안쪽 — 오류 요약 · 명령 결과가 제목과 설명의 id를 준다 */
+export function AlertFrame({
+  tone = "info",
+  title,
+  description,
+  children,
+  live,
+  titleId,
+  descriptionId,
+  ...rest
+}: AlertProps & { titleId: string; descriptionId?: string }) {
+  return (
+    <TitleContext.Provider value={titleId}>
+      <HeroAlert
+        {...domProps(rest)}
+        data-slot="alert"
+        data-tone={tone}
+        className="kui-alert"
+        role={live}
+      >
+        <HeroAlert.Indicator className="kui-alert-icon">
+          <StatusIcon kind={tone} size={16} />
+        </HeroAlert.Indicator>
+        <HeroAlert.Content className="kui-alert-content">
+          <HeroAlert.Title id={titleId} className="kui-alert-title">
+            {title}
+          </HeroAlert.Title>
+          {description && (
+            <HeroAlert.Description
+              id={descriptionId}
+              className="kui-alert-description"
+            >
+              {description}
+            </HeroAlert.Description>
+          )}
+          {children}
+        </HeroAlert.Content>
+      </HeroAlert>
+    </TitleContext.Provider>
+  )
+}
+
+/** 화면 안에 남는 알림 — 닫기 단추가 없다(규칙 18) */
+export function Alert(props: AlertProps) {
+  return <AlertFrame {...props} titleId={useId()} />
+}
+
+/** 알림 안 단추 줄 */
+export function AlertActions({
+  children,
+  ...rest
+}: DomProps & { children: ReactNode }) {
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="alert-actions"
+      className="kui-alert-actions"
+    >
+      {children}
+    </div>
+  )
+}
+
+/** 알림 안 목록 — 앞 점 없음. 없으면 그리지 않는다 */
+export function AlertList({
+  items,
+  ...rest
+}: DomProps & { items: readonly ReactNode[] }) {
+  if (!items.length) return null
+  return (
+    <ul {...domProps(rest)} data-slot="alert-list" className="kui-alert-list">
+      {items.map((x, i) => (
+        <li key={i}>{x}</li>
+      ))}
+    </ul>
+  )
+}
+
+export type AlertReject = {
+  id: string
+  /** 「이름 — 까닭」 */
+  text: ReactNode
+  onRemove: () => void
+} & (
+  | {
+      /** 단추의 읽는 이름 — 보이는 글 「제거」를 품는다 */
+      removeLabel: string
+      name?: string
+    }
+  | {
+      removeLabel?: undefined
+      /** 주면 읽는 이름을 만든다(『이름』 품목 제거) */
+      name: string
+    }
+)
+export type AlertRejectsProps = DomProps & {
+  items: readonly AlertReject[]
+  onRemoveAll?: () => void
+  /** 기본 「담지 못한 품목 n개 제거」 */
+  removeAllLabel?: string
+}
+
+/** 두 번 누름이 밀려 올라온 다음 줄까지 지우지 않게 하는 때(ms) */
+const AGAIN_MS = 500
+
+/** 줄마다 까닭과 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 단추로, 줄이 없으면 묶음으로 초점 */
+export function AlertRejects({
+  items,
+  onRemoveAll,
+  removeAllLabel,
+  ...rest
+}: AlertRejectsProps) {
+  const copy = useCopy()
+  const titleId = useContext(TitleContext)
+  const box = useRef<HTMLDivElement>(null)
+  const last = useRef(0)
+  const gone = useRef<{ id: string | null; at: number } | null>(null)
+  /** 알림째 사라질 때 갈 곳 — 앱의 묶음이나 본문 */
+  const outer = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const g = gone.current
+    if (!g || (g.id !== null && items.some((x) => x.id === g.id))) return
+    if (g.id === null && items.length) return
+    gone.current = null
+    const rows = box.current?.querySelectorAll<HTMLElement>(
+      '[data-slot="alert-reject"] button'
+    )
+    const to = rows?.[Math.min(g.at, rows.length - 1)] ?? box.current
+    to?.focus()
+  }, [items])
+  useEffect(
+    () => () => {
+      if (!gone.current) return
+      gone.current = null
+      const to = outer.current
+      // 같은 자리에 다시 그려지는 일이 있어 다음 차례에 본다
+      setTimeout(() => {
+        const a = document.activeElement
+        if (to?.isConnected && (!a || a === document.body)) to.focus()
+      }, 0)
+    },
+    []
+  )
+
+  const remove = (id: string | null, at: number, run: () => void) => {
+    const now = performance.now()
+    if (now - last.current < AGAIN_MS) return
+    last.current = now
+    gone.current = { id, at }
+    outer.current =
+      box.current
+        ?.closest('[data-slot="alert"]')
+        ?.parentElement?.closest<HTMLElement>('[tabindex="-1"]') ?? null
+    run()
+  }
+
+  return (
+    <div
+      {...domProps(rest)}
+      ref={box}
+      data-slot="alert-rejects"
+      role="group"
+      aria-labelledby={titleId}
+      tabIndex={-1}
+      className="kui-alert-rejects"
+    >
+      {items.length > 0 && (
+        <ul className="kui-alert-list">
+          {items.map((x, i) => (
+            <li
+              key={x.id}
+              data-slot="alert-reject"
+              data-id={x.id}
+              className="kui-alert-reject"
+            >
+              <span>{x.text}</span>
+              <Button
+                variant="text"
+                aria-label={x.removeLabel ?? copy.alert.removeNamed(x.name)}
+                onPress={() => remove(x.id, i, x.onRemove)}
+              >
+                {copy.alert.remove}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {onRemoveAll && items.length > 0 && (
+        <Button
+          variant="text"
+          onPress={() => remove(null, 0, onRemoveAll)}
+          data-slot="alert-remove-all"
+        >
+          {removeAllLabel ?? copy.alert.removeAll(items.length)}
+        </Button>
+      )}
+    </div>
+  )
+}
