@@ -1,0 +1,34 @@
+import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  // 서버 이름을 흘리지 않는다 — 기본은 문서 응답에 X-Powered-By: Next.js (backlog 64 · `pnpm check:headers`)
+  poweredByHeader: false,
+  // 개발 서버의 /_next/mcp를 끈다 — 기본은 켜짐(Origin 없는 POST에 200 · 도구 9 — Next 16.3.8 실측). `pnpm dev`를 띄운 채
+  // 다른 사이트를 열면 프로젝트 경로 · 오류 · 로그가 샐 수 있다. 운영 서버(next start)에는 없다 (backlog 64 · `pnpm check:headers`)
+  experimental: { mcpServer: false },
+  // 보안 응답 머리글 — 모든 경로(문서 · Route Handler · 정적 파일). CSP는 frame-ancestors · base-uri · form-action · object-src만:
+  // script-src · style-src는 건드리지 않는다(Next의 인라인 스크립트 · 스타일을 깨지 않으려고). X-Frame-Options는 frame-ancestors를
+  // 모르는 옛 브라우저 몫. HSTS(https 배포에서만) · 스테이징 noindex는 잎의 배포 설정 몫이라 여기 넣지 않는다 (backlog 64)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ]
+  },
+  // 검토 모드(상태 스위치 · 검토 막대 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어
+  // 일반 빌드도 실행 env 하나로 다시 켜진다(Next 16.3.4 실측 — components/review/mode.ts). 기본은 꺼짐 "0"
+  env: { NEXT_PUBLIC_REVIEW: process.env.NEXT_PUBLIC_REVIEW ?? "0" },
+}
+
+export default nextConfig

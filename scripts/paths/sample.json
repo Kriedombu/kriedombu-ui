@@ -1,0 +1,40 @@
+{
+  "layout": [
+    "/sample",
+    "/sample/items/it-01",
+    "/sample/me"
+  ],
+  "a11y": [
+    "/sample?state=loading",
+    "/sample?state=empty",
+    "/sample?state=error",
+    "/sample/items/it-01?state=loading",
+    "/sample/items/it-01?state=error",
+    "/sample/items/it-01?state=guest",
+    "/sample/items/it-01?state=options-radio",
+    "/sample/items/it-01?state=confirm",
+    "/sample/items/it-01?state=pending",
+    "/sample/items/it-01?state=success",
+    "/sample/items/it-01?state=success-warning",
+    "/sample/items/it-01?state=reject-unavailable",
+    "/sample/items/it-01?state=reject-restricted",
+    "/sample/items/it-01?state=reject-option",
+    "/sample/items/it-01?state=reject-limit",
+    "/sample/items/it-01?state=network-error",
+    "/sample/me?state=loading",
+    "/sample/me?state=error",
+    "/sample/me?state=empty",
+    "/sample/me?state=guest",
+    "/sample/me?state=cancel-confirm",
+    "/sample/me?state=cancel-pending",
+    "/sample/me?state=cancel-success",
+    "/sample/me?state=cancel-fail"
+  ],
+  "flow": {
+    "detailApi": "/api/items/it-01",
+    "itemTitle": "견본 항목 01",
+    "user": "u-near",
+    "fullUser": "u-full",
+    "plusUser": "u-plus"
+  }
+}

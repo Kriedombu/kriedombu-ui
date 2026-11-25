@@ -1,0 +1,4 @@
+{
+  "layout": ["/kit", "/kit/nav", "/kit/type", "/kit/search", "/kit/placeholder", "/kit/feedback", "/kit/card", "/kit/card/item-07", "/kit/list", "/kit/table", "/kit/file-field", "/kit/undo-list", "/kit/save-share", "/kit/rail"],
+  "a11y": ["/kit/nav?state=open", "/kit/search?state=open", "/kit/search?q=메뉴", "/kit/search?q=없는말", "/kit/list?q=없는말", "/kit/list?category=b&place=seoul&status=open&left=1&sort=title", "/kit/list?page=3", "/kit/list?state=filters", "/kit/list?place=busan&state=filters-right"]
+}

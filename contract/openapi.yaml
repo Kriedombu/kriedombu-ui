@@ -1,0 +1,436 @@
+openapi: 3.1.0
+info:
+  title: 견본 — 사용자 웹 API (템플릿 견본 계약)
+  version: 0.2.0
+  description: |
+    **템플릿 견본 계약**이다. 도메인이 없는 일반 낱말(항목 · 위치 · 단위 · 신청)로 「고르고 → 확인하고 → 결과를 받고 → 되돌리는」
+    사용자 웹의 흔한 흐름을 담았다. 잎(파생 레포)은 이 파일을 백엔드 레포가 소유한 실제 계약의 사본으로 바꾸고
+    `pnpm contract:types`로 타입을 다시 만든다(목 · 견본 화면도 함께 바꾼다).
+    - 화면에 보이는 것만 정한다: 조회 · 명령 결과 · 거절 사유 · 상태
+    - 오류 본문은 RFC 9457 Problem Details(`application/problem+json`)에 `code`를 더한다. `detail`은 「이유 + 다음에 할 일」
+    - 날짜는 ISO 8601 날짜(`YYYY-MM-DD`)
+    - 명령(POST)은 `Idempotency-Key`를 받는다 — 같은 키로 다시 보내면 처음 결과를 그대로 돌려준다(두 번 눌러도 한 번).
+      같은 키를 다른 본문에 쓰면 422
+    - 목 서버는 계약 밖의 검토 도구 `POST /api/review/reset`(목 상태를 처음으로)을 개발 서버 · 검토 빌드에서만 연다
+servers:
+  - url: /api
+    description: 템플릿 단계는 목 데이터(`lib/sample/fixtures/sample.json`)로 응답한다
+security:
+  - session: []
+tags:
+  - name: 검색
+    description: 항목과 단위 검색
+  - name: 신청
+    description: 신청 만들기 · 취소
+  - name: 내 것
+    description: 로그인한 사용자와 그 사용자의 신청
+  - name: 기준값
+    description: 운영 설정값 · 위치 — 안내 문구와 필터에 쓴다
+paths:
+  /me:
+    get:
+      tags: [내 것]
+      summary: 지금 로그인한 사용자
+      operationId: getMe
+      responses:
+        "200":
+          description: 사용자
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/requests:
+    get:
+      tags: [내 것]
+      summary: 내 신청 — 요약 + 진행 중 + 지난 것(종료 · 취소 · 만료)
+      operationId: listMyRequests
+      responses:
+        "200":
+          description: 내 신청
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyRequests" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /settings:
+    get:
+      tags: [기준값]
+      summary: 운영 설정값 — 화면 안내 문구에 쓴다
+      operationId: getSettings
+      security: []
+      responses:
+        "200":
+          description: 설정값
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+  /locations:
+    get:
+      tags: [기준값]
+      summary: 위치 목록
+      operationId: listLocations
+      security: []
+      responses:
+        "200":
+          description: 위치
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Location" }
+  /items:
+    get:
+      tags: [검색]
+      summary: 항목 검색
+      operationId: listItems
+      security: []
+      parameters:
+        - { name: q, in: query, description: 제목 · 부제에서 찾을 말, schema: { type: string } }
+        - { name: location, in: query, description: 위치 id — 이 위치에 단위가 있는 항목만, schema: { type: string } }
+        - { name: category, in: query, description: 분류 id, schema: { type: string } }
+        - { name: available, in: query, description: true면 지금 신청할 수 있는 단위가 있는 항목만, schema: { type: boolean } }
+        - name: sort
+          in: query
+          schema: { $ref: "#/components/schemas/ItemSort" }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        "200":
+          description: 결과
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemPage" }
+        "400":
+          description: 잘못된 검색 조건
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /items/{id}:
+    get:
+      tags: [검색]
+      summary: 항목 상세 — 단위마다 상태와 「지금 이 사용자가 신청할 수 있는가」(미리 알림)
+      description: |
+        `units[].eligibility`는 로그인한 사용자 기준의 **미리 알림**이다 — 할 수 없는 사람에게 할 수 있는 것처럼 보이지 않게
+        서버가 계산한다. 로그인하지 않았으면 null. 최종 판정은 `POST /requests`가 한다(그사이 상태가 바뀔 수 있다).
+      operationId: getItem
+      security: [{ session: [] }, {}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: 항목
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /requests:
+    post:
+      tags: [신청]
+      summary: 신청하기
+      description: |
+        성공하면 201. 이번 신청으로 기본 등급 사용자가 한도에 닿으면 `limitReached: true`(성공 + 경고).
+        거절 사유가 여럿이면 `RequestRejectionCode`의 순서로 하나만 돌려준다.
+      operationId: createRequest
+      parameters:
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateRequest" }
+            example: { unitId: un-01, option: dated }
+      responses:
+        "201":
+          description: 신청됨
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CreateRequestResult" }
+        "400":
+          description: 요청 본문이 계약과 다름
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: 거절 — 규칙에 걸림
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/RequestRejected" }
+              examples:
+                limit:
+                  value:
+                    type: https://example.com/problems/request-rejected
+                    title: 신청할 수 없어요
+                    status: 409
+                    code: REQUEST_LIMIT_REACHED
+                    detail: 기본 등급은 한 번에 3개까지 신청할 수 있어요. 진행 중인 신청 하나를 취소하면 새로 신청할 수 있어요.
+                    limit: 3
+        "422": { $ref: "#/components/responses/IdempotencyKeyReused" }
+  /requests/{id}/cancel:
+    post:
+      tags: [신청]
+      summary: 신청 취소 — 되돌릴 수 없다
+      description: 신청이 있어야 하고 · 자기 것이어야 하고 · 진행 중이어야 한다. 두 번 취소할 수 없다
+      operationId: cancelRequest
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { $ref: "#/components/parameters/IdempotencyKey" }
+      responses:
+        "200":
+          description: 취소됨
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Request" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403":
+          description: 남이 만든 신청
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/CancelRejected" }
+        "404":
+          description: 없는 신청
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/CancelRejected" }
+        "409":
+          description: 이미 취소됐거나 끝난 신청
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/CancelRejected" }
+        "422": { $ref: "#/components/responses/IdempotencyKeyReused" }
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: session
+      description: 템플릿 단계는 검토 막대의 「사용자」로 로그인을 흉내 낸다
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: 같은 시도는 같은 키로 보낸다 — 같은 키면 처음 결과를 그대로 돌려준다
+      schema: { type: string }
+  responses:
+    Unauthorized:
+      description: 로그인 필요
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: 없음
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    IdempotencyKeyReused:
+      description: 같은 Idempotency-Key를 다른 본문으로 다시 씀 — 새 시도는 새 키로 보낸다
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details + code
+      required: [type, title, status, code]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string, description: 사람이 읽는 이유와 다음에 할 일 }
+        code: { type: string }
+    RequestRejectionCode:
+      type: string
+      description: |
+        순서가 우선순위다(사유가 여럿이면 앞의 것 하나를 돌려준다).
+        UNIT_NOT_AVAILABLE — 지금 신청할 수 없는 단위(신청됨 · 사용 중 — 그사이 다른 사람이 먼저 신청한 경우 포함)
+        RESTRICTED_FOR_BASIC — 기본 등급이 제한 단위를 신청
+        OPTION_NOT_ALLOWED — 기본 등급이 「기한 없음」을 고름
+        REQUEST_LIMIT_REACHED — 기본 등급의 진행 중 신청이 한도
+      enum: [UNIT_NOT_AVAILABLE, RESTRICTED_FOR_BASIC, OPTION_NOT_ALLOWED, REQUEST_LIMIT_REACHED]
+    RequestRejected:
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          required: [code]
+          properties:
+            code: { $ref: "#/components/schemas/RequestRejectionCode" }
+            limit: { type: integer, description: REQUEST_LIMIT_REACHED일 때 한도 }
+    CancelRejectionCode:
+      type: string
+      enum: [REQUEST_NOT_FOUND, NOT_YOUR_REQUEST, ALREADY_CANCELED, REQUEST_NOT_ACTIVE]
+    CancelRejected:
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          required: [code]
+          properties:
+            code: { $ref: "#/components/schemas/CancelRejectionCode" }
+    UserTier:
+      type: string
+      description: basic = 기본 등급 · plus = 플러스 등급
+      enum: [basic, plus]
+    User:
+      type: object
+      required: [id, name, tier]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        tier: { $ref: "#/components/schemas/UserTier" }
+    Settings:
+      type: object
+      description: 운영 설정값 — 화면 문구는 이 값으로 쓴다(숫자를 화면에 박지 않는다)
+      required: [requestLimit, datedDays, today]
+      properties:
+        requestLimit: { type: integer, example: 3, description: 기본 등급의 진행 중 신청 한도 }
+        datedDays: { type: integer, example: 7, description: 「기한 있음」 신청이 끝나기까지 일수 }
+        today: { type: string, format: date, description: 기준일(목 데이터는 이 날을 오늘로 본다) }
+    Location:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    Category:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    ItemSort:
+      type: string
+      description: relevance = 정확도순 · title = 제목순 · available = 신청 가능 많은 순
+      enum: [relevance, title, available]
+      default: relevance
+    ItemRef:
+      type: object
+      required: [id, title, subtitle]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        subtitle: { type: string }
+    Availability:
+      type: object
+      description: 한 위치의 신청 가능 단위 수 / 전체 단위 수
+      required: [location, available, total]
+      properties:
+        location: { $ref: "#/components/schemas/Location" }
+        available: { type: integer }
+        total: { type: integer }
+    ItemSummary:
+      allOf:
+        - $ref: "#/components/schemas/ItemRef"
+        - type: object
+          required: [category, availability, hasRestricted]
+          properties:
+            category: { $ref: "#/components/schemas/Category" }
+            availability:
+              type: array
+              items: { $ref: "#/components/schemas/Availability" }
+            hasRestricted: { type: boolean }
+    ItemPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ItemSummary" }
+        page: { type: integer }
+        size: { type: integer }
+        total: { type: integer }
+    UnitKind:
+      type: string
+      description: standard = 일반 · restricted = 제한(플러스 등급만)
+      enum: [standard, restricted]
+    UnitStatus:
+      type: string
+      description: available = 가능 · requested = 신청됨 · in_use = 사용 중
+      enum: [available, requested, in_use]
+    RequestOption:
+      type: string
+      description: dated = 기한 있음(일수는 운영 설정값) · open = 기한 없음(플러스 등급만)
+      enum: [dated, open]
+    Eligibility:
+      type: object
+      description: 로그인한 사용자가 이 단위를 지금 신청할 수 있는지 — 미리 알림. OPTION_NOT_ALLOWED는 reasons가 아니라 options로 알린다
+      required: [allowed, reasons, options]
+      properties:
+        allowed: { type: boolean }
+        reasons:
+          type: array
+          items: { $ref: "#/components/schemas/RequestRejectionCode" }
+        options:
+          type: array
+          description: 이 사용자가 고를 수 있는 옵션
+          items: { $ref: "#/components/schemas/RequestOption" }
+    Unit:
+      type: object
+      description: 한 위치의 신청할 수 있는 한 개
+      required: [id, location, kind, status, mine, eligibility]
+      properties:
+        id: { type: string }
+        location: { $ref: "#/components/schemas/Location" }
+        kind: { $ref: "#/components/schemas/UnitKind" }
+        status: { $ref: "#/components/schemas/UnitStatus" }
+        mine: { type: boolean, description: 로그인한 사용자가 진행 중으로 신청한 단위 }
+        eligibility:
+          oneOf: [{ $ref: "#/components/schemas/Eligibility" }, { type: "null" }]
+    ItemDetail:
+      allOf:
+        - $ref: "#/components/schemas/ItemRef"
+        - type: object
+          required: [category, units]
+          properties:
+            category: { $ref: "#/components/schemas/Category" }
+            units:
+              type: array
+              items: { $ref: "#/components/schemas/Unit" }
+    CreateRequest:
+      type: object
+      required: [unitId, option]
+      properties:
+        unitId: { type: string }
+        option: { $ref: "#/components/schemas/RequestOption" }
+    RequestStatus:
+      type: string
+      description: active = 진행 · done = 종료 · canceled = 취소 · expired = 만료
+      enum: [active, done, canceled, expired]
+    Request:
+      type: object
+      required: [id, item, unitId, location, option, createdAt, endsAt, status]
+      properties:
+        id: { type: string }
+        item: { $ref: "#/components/schemas/ItemRef" }
+        unitId: { type: string }
+        location: { $ref: "#/components/schemas/Location" }
+        option: { $ref: "#/components/schemas/RequestOption" }
+        createdAt: { type: string, format: date, description: 만든 날 }
+        endsAt: { type: [string, "null"], format: date, description: 끝나는 날 — 기한 없음이면 null }
+        status: { $ref: "#/components/schemas/RequestStatus" }
+    CreateRequestResult:
+      type: object
+      required: [request, limitReached]
+      properties:
+        request: { $ref: "#/components/schemas/Request" }
+        limitReached: { type: boolean, description: 이번 신청으로 기본 등급 한도에 닿음(성공 + 경고) }
+    MyRequests:
+      type: object
+      required: [user, summary, active, past]
+      properties:
+        user: { $ref: "#/components/schemas/User" }
+        summary:
+          type: object
+          required: [active, limit, remaining, endingSoon]
+          properties:
+            active: { type: integer, description: 진행 중 신청 수 }
+            limit: { type: [integer, "null"], description: 플러스 등급은 null(한도 없음) }
+            remaining: { type: [integer, "null"] }
+            endingSoon: { type: integer, description: 내일까지 끝나는 진행 중 신청 수 }
+        active:
+          type: array
+          description: 진행 중 — 끝나는 날이 가까운 순
+          items: { $ref: "#/components/schemas/Request" }
+        past:
+          type: array
+          description: 종료 · 취소 · 만료 — 만든 날이 늦은 순
+          items: { $ref: "#/components/schemas/Request" }

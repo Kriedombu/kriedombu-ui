@@ -1,0 +1,292 @@
+/* 프리셋 테마 블록 (backlog 30 · B39 · backlog 31 · B38) — 대장 lib/presets/registry.json의 id마다 하나
+   쓰는 법: :root:has([data-preset="<id>"]) { --토큰: 값; } — PresetShell의 감싸개(data-preset)가 문서에 있으면 <html>에 걸려
+   서랍 · 팝오버 · 확인 창(문서 끝 포털)까지 같은 값을 받는다. 블록 밖 기본값은 app/globals.css의 :root(= 기본 프리셋 base)
+   값을 바꾸면 토큰 검사(pnpm check:tokens)가 프리셋마다 · 모드마다 대비를 잰다. 잎은 쓰지 않는 프리셋 블록을 지워도 된다
+   다크(backlog 38 · D55-③): 프리셋마다 :root[data-theme="dark"]:has([data-preset="<id>"]) 블록 — 라이트 블록이 정한 색을 모두 다시 정한다
+   (라이트 블록은 모드를 가리지 않고 걸린다. 빠진 색은 라이트 값이 다크에 남는다 — 토큰 검사가 막는다). 모서리 · 글꼴은 라이트 블록 그대로.
+   바탕 · 카드 · 회색 칸 · 경계는 Material 3 다크 톤 + 그 프리셋의 브랜드 색상 회색(OKLCH C 0.012 — app/globals.css 다크 블록 머리), 강조는 프리셋 색을 밝혀 어두운 글자를 얹는다
+   (흰 글자 4.5:1과 강조색 글자 4.5:1이 다크 바탕에서 함께 설 수 없다). 값 옆 수치는 그 바탕 위 대비
+   자리표시는 라이트 색 + 흰색 6%(표지 보조 글자 = 흰색 85%가 5.0:1 이상 남는 만큼 — 아니면 라이트 그대로) · 수치는 흰 글자 / 85% 글자
+   글꼴은 셋 다 Pretendard 하나(--font-heading 기본값) — 사용자 판정(D-L1 · D-L3이 가장 좋음 · W-L3 표시용 글꼴 불만) */
+
+/* D-L1 — Online library – website (Dribbble 11031094) · 근거: 도서관 잎 app/s/d-l1/theme.css(샷에서 뽑은 색)
+   강조 빨강 · 배너 짙은 남색 · 거의 흰 바탕 · 흰 카드 + 아래로 넓게 번지는 그림자 · 컨트롤 모서리 2px(단추 = 3배) · 카드 16px
+   대비가 모자란 근거 색은 가장 가까운 AA 값으로(원래 → 바꾼 값): 강조 #ef2f54(흰 글자 4.0:1) → #dc284c ·
+   비활성 메뉴 #c5c5c9(1.7:1) → #6a6a73(보조 글자) · 초록 칩 글자 #2ebb6a(2.1:1) → #1d7744 · 분홍 칩 글자 → #b81d3d */
+:root:has([data-preset="d-l1"]) {
+  --background: #fbfbfb;
+  --foreground: #111116;
+  --surface: #ffffff;
+  --surface-secondary: #f3f3f5;
+  --muted: #6a6a73;
+  --default: #efefef;
+  --default-foreground: #111116;
+  --border: #e4e4e8;
+  --separator: #ececf0;
+  --accent: #dc284c;
+  --accent-foreground: #ffffff;
+  --focus: #dc284c;
+  --link: #c4213f;
+  --accent-soft-foreground: #b81d3d;
+  --success-soft-foreground: #1d7744;
+  --warning-soft-foreground: #7a5212;
+  --danger-soft-foreground: #a3201b;
+  --field-border: #8f8f99;
+  --radius: 0.125rem;
+  --field-radius: 0.25rem;
+  --card-radius: 1rem;
+  --surface-shadow: 0 14px 30px -18px rgb(17 17 22 / 0.35);
+
+  --hero: #222f3f;
+  --hero-deep: #101824;
+  --hero-foreground: #ffffff;
+  --hero-muted: #a7afba;
+  --hero-tag: #3b1e2c;
+  --hero-tag-foreground: #ff8ea3;
+  --panel: #f3f3f5;
+  --band: #f3f3f5;
+  --badge: #1d7744;
+  --gauge-track: #ececf0;
+
+  --placeholder-1: #222f3f;
+  --placeholder-2: #a3203c;
+  --placeholder-3: #1d5a61;
+  --placeholder-4: #5a3a6c;
+  --placeholder-5: #6b4426;
+  --placeholder-6: #2b5a3e;
+  --placeholder-radius: 3px;
+  --photo-a: #101824;
+  --photo-b: #222f3f;
+}
+
+/* D-L1 다크 — 강조 빨강 #dc284c → 밝힌 #ff6f87(어두운 글자) · 배너 남색은 라이트 그대로(이미 짙다) · 그림자 없음(HeroUI 다크) */
+:root[data-theme="dark"]:has([data-preset="d-l1"]) {
+  --background: #191212; /* M3 다크 톤 6 · 브랜드 색상(17) 회색 OKLCH C 0.012 */
+  --overlay: #251e1e; /* 띄운 칸(팝오버 · 창) — 톤 12 */
+  --field-background: #251e1e; /* 입력 칸 — 톤 12 */
+  --surface-tertiary: #372e2f; /* 톤 20 */
+  --segment: #4d4545; /* 톤 30 */
+  --foreground: #e7e1e1; /* 톤 90 — 바탕 14.3:1 · 카드 12.7:1 · 회색 칸 11.1:1 */
+  --surface: #251e1e; /* 카드 — 톤 12 */
+  --surface-secondary: #302828; /* 회색 칸 — 톤 17 */
+  --muted: #b2a9a9; /* 톤 70 — 바탕 8.0:1 · 카드 7.1:1 · 회색 칸 6.3:1 · 회색 칩 5.4:1 */
+  --default: #3b3333; /* 회색 칩 — 톤 22 */
+  --default-foreground: #e7e1e1; /* 회색 칩 9.5:1 */
+  --border: #3b3333; /* 톤 22 */
+  --separator: #2c2424; /* 톤 15 */
+  --accent: #ff6f87; /* 강조색 글자 — 바탕 6.9:1 · 카드 6.1:1 · 회색 칸 5.4:1 */
+  --accent-foreground: #111116; /* 강조 단추 글자 7.1:1 */
+  --focus: #ff6f87; /* = 강조 · 바탕 6.9:1 */
+  --link: #ff8fa2; /* 바탕 8.5:1 · 카드 7.6:1 · 옅은 칸 7.5:1 */
+  --accent-soft-foreground: #ffa3b3; /* 옅은 강조 칸(강조 12% · 카드 위) 7.2:1 */
+  --success-soft-foreground: #6fd59a; /* 옅은 성공 칸(HeroUI 다크 성공 12% · 카드 위) 7.4:1 */
+  --warning-soft-foreground: #f2c46b; /* 옅은 주의 칸(12% · 카드 위) 7.8:1 */
+  --danger-soft-foreground: #ff9a92; /* 옅은 위험 칸(위험 15% · 카드 위) 6.2:1 */
+  /* 채움 단추 — 짙은 강조 칸(강조 색상 L* 30) + 밝은 강조 글자(L* 90) · 번짐 없음 */
+  --action: #7f2833;
+  --action-foreground: #fedadb; /* 칸 7.2:1 · 올렸을 때 6.0:1 */
+  --action-hover: #8d353e; /* L* 35 */
+  --field-border: #7e7575; /* 바탕 4.1:1 · 카드 3.7:1 (3:1 이상 — 1.4.11) */
+  --surface-shadow: 0 0 0 0 transparent inset;
+
+  --hero: #222f3f; /* 라이트와 같음 — 흰 글자 13.6:1 · 보조 6.1:1 */
+  --hero-deep: #101824;
+  --hero-foreground: #ffffff;
+  --hero-muted: #a7afba;
+  --hero-tag: #3b1e2c;
+  --hero-tag-foreground: #ff8ea3; /* 딱지 6.9:1 */
+  --panel: #2b1c1c; /* 옅은 칸 — 글자 12.6:1 · 보조 7.1:1 */
+  --band: #2b1c1c; /* 글자 12.6:1 · 보조 7.1:1 */
+  --badge: #1d7744; /* 라이트와 같음 — 흰 글자 5.6:1 */
+  --gauge-track: #3b3333; /* 톤 22 */
+
+  --placeholder-1: #2f3b4b; /* 11.4 / 8.7:1 */
+  --placeholder-2: #a92d48; /* 6.7 / 5.2:1 */
+  --placeholder-3: #2b646a; /* 6.7 / 5.4:1 */
+  --placeholder-4: #644675; /* 7.9 / 6.2:1 */
+  --placeholder-5: #744f33; /* 7.2 / 5.8:1 */
+  --placeholder-6: #38644a; /* 6.8 / 5.5:1 */
+  --photo-a: #101824; /* 라이트와 같음 */
+  --photo-b: #222f3f;
+}
+
+/* D-L3 — iPusnas Revamp – Online Library Desktop App (Dribbble 21702579) · 근거: 도서관 잎 app/s/d-l3/theme.css
+   남보라 강조(단추 · 고른 칩 · 게이지) · 옅은 남보라 오른쪽 칸 · 초록 배지 · 연회색 바탕 · 단추 모서리 ≈ 9px(3배) · 카드 12px · 칸 20px
+   대비가 모자란 근거 색은(원래 → 바꾼 값): 비활성 메뉴 #919191(2.9:1) → #636363 · 초록 배지 #049c36(흰 글자 3.6:1) → #03882f ·
+   게이지 초록 #05cd48(그래픽 2.1:1) → 게이지는 강조색 한 색 · 입력칸 경계 #8f8f99(바탕 위 2.99:1 — 토큰 검사) → #8a8a94 */
+:root:has([data-preset="d-l3"]) {
+  --background: #f7f7f7;
+  --foreground: #1f1f24;
+  --surface: #ffffff;
+  --surface-secondary: #eef0f6;
+  --muted: #636363;
+  --default: #ebebeb;
+  --default-foreground: #1f1f24;
+  --border: #dfe1e8;
+  --separator: #e6e7ec;
+  --accent: #3f51b5;
+  --accent-foreground: #ffffff;
+  --focus: #3f51b5;
+  --link: #3f51b5;
+  --accent-soft-foreground: #303f94;
+  --success-soft-foreground: #1f6e3f;
+  --warning-soft-foreground: #7a5212;
+  --danger-soft-foreground: #a3201b;
+  --field-border: #8a8a94;
+  --radius: 0.1875rem;
+  --field-radius: 0.5rem;
+  --card-radius: 0.75rem;
+  --surface-shadow: 0 1px 3px rgb(31 31 36 / 0.06);
+
+  --panel: #e5e8f1;
+  --band: #e5e8f1;
+  --panel-radius: 1.25rem;
+  --badge: #03882f;
+  --gauge-track: #dfe2ec;
+
+  --placeholder-1: #3f51b5;
+  --placeholder-2: #1e6b52;
+  --placeholder-3: #8c3b2e;
+  --placeholder-4: #2d5f8a;
+  --placeholder-5: #5c4a8f;
+  --placeholder-6: #7a5320;
+  --placeholder-radius: 6px;
+  --photo-a: #2d3a7a;
+  --photo-b: #5c6bc0;
+}
+
+/* D-L3 다크 — 남보라 #3f51b5 → 밝힌 #99a6f2(어두운 글자) · 옅은 칸은 남보라 기운의 짙은 칸 · 초록 배지는 라이트 그대로 */
+:root[data-theme="dark"]:has([data-preset="d-l3"]) {
+  --background: #111319; /* M3 다크 톤 6 · 브랜드 색상(271) 회색 OKLCH C 0.012 */
+  --overlay: #1d1f26; /* 띄운 칸(팝오버 · 창) — 톤 12 */
+  --field-background: #1d1f26; /* 입력 칸 — 톤 12 */
+  --surface-tertiary: #2e3037; /* 톤 20 */
+  --segment: #44474e; /* 톤 30 */
+  --foreground: #e1e2e7; /* 톤 90 — 바탕 14.4:1 · 카드 12.7:1 · 회색 칸 11.1:1 */
+  --surface: #1d1f26; /* 카드 — 톤 12 */
+  --surface-secondary: #282a30; /* 회색 칸 — 톤 17 */
+  --muted: #a9abb2; /* 톤 70 — 바탕 8.1:1 · 카드 7.2:1 · 회색 칸 6.3:1 · 회색 칩 5.4:1 */
+  --default: #32353b; /* 회색 칩 — 톤 22 */
+  --default-foreground: #e1e2e7; /* 회색 칩 9.5:1 */
+  --border: #32353b; /* 톤 22 */
+  --separator: #24262c; /* 톤 15 */
+  --accent: #99a6f2; /* 강조색 글자 — 바탕 8.0:1 · 카드 7.1:1 · 회색 칸 6.2:1 */
+  --accent-foreground: #1f1f24; /* 강조 단추 글자 7.1:1 */
+  --focus: #99a6f2; /* = 강조 · 바탕 8.0:1 */
+  --link: #a9b4f5; /* 바탕 9.3:1 · 카드 8.3:1 · 옅은 칸 8.2:1 */
+  --accent-soft-foreground: #b7c0f7; /* 옅은 강조 칸(강조 12% · 카드 위) 7.5:1 */
+  --success-soft-foreground: #6fd59a; /* 옅은 성공 칸(HeroUI 다크 성공 12% · 카드 위) 7.5:1 */
+  --warning-soft-foreground: #f2c46b; /* 옅은 주의 칸(12% · 카드 위) 7.9:1 */
+  --danger-soft-foreground: #ff9a92; /* 옅은 위험 칸(위험 15% · 카드 위) 6.3:1 */
+  /* 채움 단추 — 짙은 강조 칸(강조 색상 L* 30) + 밝은 강조 글자(L* 90) · 번짐 없음 */
+  --action: #324188;
+  --action-foreground: #d9e2fe; /* 칸 7.2:1 · 올렸을 때 6.0:1 */
+  --action-hover: #3d4d96; /* L* 35 */
+  --field-border: #74777e; /* 바탕 4.1:1 · 카드 3.7:1 (3:1 이상 — 1.4.11) */
+  --surface-shadow: 0 0 0 0 transparent inset;
+
+  --panel: #1b1f2b; /* 옅은 칸 — 글자 12.7:1 · 보조 7.2:1 */
+  --band: #1b1f2b; /* 글자 12.7:1 · 보조 7.2:1 */
+  --badge: #03882f; /* 라이트와 같음 — 흰 글자 4.6:1 */
+  --gauge-track: #32353b; /* 톤 22 */
+
+  /* 자리표시는 라이트 그대로 — 이미 중간 밝기(바탕과 2.7~3.2:1)라 흰색을 섞으면 85% 글자가 5.0:1 아래로 */
+  --placeholder-1: #3f51b5; /* 6.9 / 5.5:1 */
+  --placeholder-2: #1e6b52; /* 6.4 / 5.1:1 */
+  --placeholder-3: #8c3b2e; /* 7.6 / 6.0:1 */
+  --placeholder-4: #2d5f8a; /* 6.7 / 5.4:1 */
+  --placeholder-5: #5c4a8f; /* 7.4 / 5.9:1 */
+  --placeholder-6: #7a5320; /* 6.8 / 5.4:1 */
+  --photo-a: #2d3a7a; /* 라이트와 같음 */
+  --photo-b: #5c6bc0;
+}
+
+/* W-L3 배치 — 826 Digital(Web Design Inspiration) · 근거: 도서관 잎 app/s/w-l3/theme.css의 파랑 · 그림 색만
+   사용자 판정(2026-10-08 「레이아웃만 괜찮았고 글꼴 · 요소 디자인이 마음에 안 들었다」)에 따라 D 계열로 바꿨다:
+   표시용 제목 글꼴(도현) → Pretendard · 진한 노랑 · 파랑 색면 → 옅은 띠(--band) · 굵은 검정 테두리 알약 단추 → 평범한 HeroUI 단추 ·
+   큰 둥근 모서리(8px) → 작은 모서리 2px(단추 = 3배) · 회색 카드 → 흰 카드 + 옅은 그림자 */
+:root:has([data-preset="w-l3"]) {
+  --background: #ffffff;
+  --foreground: #1b1b1b;
+  --surface: #ffffff;
+  --surface-secondary: #f6f6f6;
+  --muted: #555555;
+  --default: #f0f0f0;
+  --default-foreground: #1b1b1b;
+  --border: #d4d4d4;
+  --separator: #e5e5e5;
+  --accent: #1266fc;
+  --accent-foreground: #ffffff;
+  --focus: #1266fc;
+  --link: #0b52d0;
+  --accent-soft-foreground: #0b47b8;
+  --success-soft-foreground: #1f6a3a;
+  --warning-soft-foreground: #6b4a12;
+  --danger-soft-foreground: #a3201b;
+  --field-border: #767676;
+  --radius: 0.125rem;
+  --field-radius: 0.1875rem;
+  --card-radius: 0.75rem;
+  --surface-shadow:
+    0 0 0 1px rgb(27 27 27 / 0.06), 0 10px 24px -16px rgb(27 27 27 / 0.3);
+
+  --hero: #1b1b1b;
+  --panel: #f4f7fd;
+  --band: #eef4ff;
+  --gauge-track: #e5e5e5;
+
+  --placeholder-1: #0b4fc4;
+  --placeholder-2: #1f3a68;
+  --placeholder-3: #7a2f5a;
+  --placeholder-4: #2f5a2a;
+  --placeholder-5: #7a4316;
+  --placeholder-6: #353535;
+  --placeholder-radius: 4px;
+  --photo-a: #0a49c2;
+  --photo-b: #49a3f5;
+}
+
+/* W-L3 다크 — 파랑 #1266fc → 밝힌 #7aa7ff(어두운 글자) · 옅은 띠 · 칸은 파랑 기운의 짙은 칸 */
+:root[data-theme="dark"]:has([data-preset="w-l3"]) {
+  --background: #101319; /* M3 다크 톤 6 · 브랜드 색상(261) 회색 OKLCH C 0.012 */
+  --overlay: #1c2025; /* 띄운 칸(팝오버 · 창) — 톤 12 */
+  --field-background: #1c2025; /* 입력 칸 — 톤 12 */
+  --surface-tertiary: #2d3137; /* 톤 20 */
+  --segment: #43474d; /* 톤 30 */
+  --foreground: #e0e3e7; /* 톤 90 — 바탕 14.4:1 · 카드 12.7:1 · 회색 칸 11.2:1 */
+  --surface: #1c2025; /* 카드 — 톤 12 */
+  --surface-secondary: #272a30; /* 회색 칸 — 톤 17 */
+  --muted: #a8abb1; /* 톤 70 — 바탕 8.1:1 · 카드 7.1:1 · 회색 칸 6.2:1 · 회색 칩 5.4:1 */
+  --default: #31353b; /* 회색 칩 — 톤 22 */
+  --default-foreground: #e0e3e7; /* 회색 칩 9.6:1 */
+  --border: #31353b; /* 톤 22 */
+  --separator: #23262c; /* 톤 15 */
+  --accent: #7aa7ff; /* 강조색 글자 — 바탕 7.8:1 · 카드 6.9:1 · 회색 칸 6.0:1 */
+  --accent-foreground: #1b1b1b; /* 강조 단추 글자 7.2:1 */
+  --focus: #7aa7ff; /* = 강조 · 바탕 7.8:1 */
+  --link: #94b8ff; /* 바탕 9.4:1 · 카드 8.2:1 · 옅은 칸 8.2:1 */
+  --accent-soft-foreground: #a9c5ff; /* 옅은 강조 칸(강조 12% · 카드 위) 7.7:1 */
+  --success-soft-foreground: #6fd59a; /* 옅은 성공 칸(HeroUI 다크 성공 12% · 카드 위) 7.4:1 */
+  --warning-soft-foreground: #f2c46b; /* 옅은 주의 칸(12% · 카드 위) 7.8:1 */
+  --danger-soft-foreground: #ff9a92; /* 옅은 위험 칸(위험 15% · 카드 위) 6.3:1 */
+  /* 채움 단추 — 짙은 강조 칸(강조 색상 L* 30) + 밝은 강조 글자(L* 90) · 번짐 없음 */
+  --action: #204487;
+  --action-foreground: #d4e3fe; /* 칸 7.2:1 · 올렸을 때 6.0:1 */
+  --action-hover: #2c5095; /* L* 35 */
+  --field-border: #73777e; /* 바탕 4.1:1 · 카드 3.6:1 (3:1 이상 — 1.4.11) */
+  --surface-shadow: 0 0 0 0 transparent inset;
+
+  --hero: #1b1b1b; /* 라이트와 같음 — 흰 글자 17.2:1 · 보조 9.0:1 */
+  --panel: #19202b; /* 옅은 칸 — 글자 12.7:1 · 보조 7.1:1 */
+  --band: #19202b; /* 글자 12.7:1 · 보조 7.1:1 */
+  --gauge-track: #31353b; /* 톤 22 */
+
+  --placeholder-1: #1a5ac8; /* 6.3 / 5.0:1 */
+  --placeholder-2: #2c4671; /* 9.5 / 7.3:1 */
+  --placeholder-3: #823b64; /* 7.6 / 6.0:1 */
+  --placeholder-4: #3b6437; /* 6.9 / 5.5:1 */
+  --placeholder-5: #824e24; /* 6.9 / 5.5:1 */
+  --placeholder-6: #414141; /* 10.2 / 8.0:1 */
+  --photo-a: #0a49c2; /* 라이트와 같음 */
+  --photo-b: #49a3f5;
+}

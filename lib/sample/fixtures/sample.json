@@ -1,0 +1,436 @@
+{
+  "_note": "견본 목 데이터 — 이름 · 제목은 지어낸 값. 만든 스크립트: lib/sample/fixtures/build.mjs(손으로 고치지 않는다)",
+  "settings": {
+    "requestLimit": 3,
+    "datedDays": 7,
+    "today": "2026-10-08"
+  },
+  "locations": [
+    {
+      "id": "loc-a",
+      "name": "위치 A"
+    },
+    {
+      "id": "loc-b",
+      "name": "위치 B"
+    },
+    {
+      "id": "loc-c",
+      "name": "위치 C"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "분류 1"
+    },
+    {
+      "id": "cat-2",
+      "name": "분류 2"
+    },
+    {
+      "id": "cat-3",
+      "name": "분류 3"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-near",
+      "name": "김가온",
+      "tier": "basic",
+      "short": "진행 2 · 하나 더면 한도",
+      "story": "기본 등급 · 진행 중 신청 2개 — 하나 더 신청하면 한도에 닿는다(성공 + 경고) · 내일 끝나는 신청 · 지난 신청(종료 · 만료)"
+    },
+    {
+      "id": "u-full",
+      "name": "이나래",
+      "tier": "basic",
+      "short": "진행 3 · 한도",
+      "story": "기본 등급 · 진행 중 신청 3개 — 한도라 새 신청이 거절된다(REQUEST_LIMIT_REACHED) · 하나 취소하면 다시 된다 · 지난 신청(취소)"
+    },
+    {
+      "id": "u-plus",
+      "name": "박다솜",
+      "tier": "plus",
+      "short": "플러스 · 기한 없음 · 제한 단위",
+      "story": "플러스 등급 · 진행 중 신청 4개(한도 없음) — 기한 없음 · 제한 단위 신청 · 지난 신청(종료)"
+    },
+    {
+      "id": "u-empty",
+      "name": "최라온",
+      "tier": "basic",
+      "short": "신청 없음 · 빈 상태",
+      "story": "기본 등급 · 신청이 하나도 없다 — 빈 상태"
+    }
+  ],
+  "items": [
+    {
+      "id": "it-01",
+      "title": "견본 항목 01",
+      "subtitle": "한 화면에 단위 상태가 모두 보이는 항목",
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "it-02",
+      "title": "견본 항목 02",
+      "subtitle": "짧은 부제",
+      "categoryId": "cat-2"
+    },
+    {
+      "id": "it-03",
+      "title": "견본 항목 03 — 제목이 길어 좁은 화면에서 두 줄 이상으로 넘어가는 경우",
+      "subtitle": "긴 제목의 줄바꿈을 보는 자리",
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "it-04",
+      "title": "견본 항목 04",
+      "subtitle": "제한 단위만 있는 항목",
+      "categoryId": "cat-3"
+    },
+    {
+      "id": "it-05",
+      "title": "견본 항목 05",
+      "subtitle": "모든 단위가 신청됨이거나 사용 중인 항목",
+      "categoryId": "cat-2"
+    },
+    {
+      "id": "it-06",
+      "title": "견본 항목 06",
+      "subtitle": "위치마다 단위가 하나씩 있는 항목",
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "it-07",
+      "title": "견본 항목 07",
+      "subtitle": "부제가 조금 더 길어서 두 줄로 넘어갈 수 있는 경우를 보여 주는 자리입니다",
+      "categoryId": "cat-3"
+    },
+    {
+      "id": "it-08",
+      "title": "견본 항목 08",
+      "subtitle": "단위가 하나뿐인 항목",
+      "categoryId": "cat-2"
+    },
+    {
+      "id": "it-09",
+      "title": "견본 항목 09",
+      "subtitle": "일반 단위와 제한 단위가 함께 있는 항목",
+      "categoryId": "cat-1"
+    },
+    {
+      "id": "it-10",
+      "title": "견본 항목 10",
+      "subtitle": "신청할 수 있는 단위가 많은 항목",
+      "categoryId": "cat-2"
+    },
+    {
+      "id": "it-11",
+      "title": "견본 항목 11",
+      "subtitle": "부제 자리",
+      "categoryId": "cat-3"
+    },
+    {
+      "id": "it-12",
+      "title": "견본 항목 12",
+      "subtitle": "마지막 페이지에 남는 항목",
+      "categoryId": "cat-1"
+    }
+  ],
+  "units": [
+    {
+      "id": "un-01",
+      "itemId": "it-01",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-02",
+      "itemId": "it-01",
+      "locationId": "loc-b",
+      "kind": "restricted",
+      "inUse": false
+    },
+    {
+      "id": "un-03",
+      "itemId": "it-01",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-04",
+      "itemId": "it-01",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": true
+    },
+    {
+      "id": "un-05",
+      "itemId": "it-02",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-06",
+      "itemId": "it-02",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-07",
+      "itemId": "it-03",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-08",
+      "itemId": "it-03",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-09",
+      "itemId": "it-04",
+      "locationId": "loc-a",
+      "kind": "restricted",
+      "inUse": false
+    },
+    {
+      "id": "un-10",
+      "itemId": "it-04",
+      "locationId": "loc-c",
+      "kind": "restricted",
+      "inUse": false
+    },
+    {
+      "id": "un-11",
+      "itemId": "it-05",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-12",
+      "itemId": "it-05",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": true
+    },
+    {
+      "id": "un-13",
+      "itemId": "it-06",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-14",
+      "itemId": "it-06",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-15",
+      "itemId": "it-06",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-16",
+      "itemId": "it-07",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-17",
+      "itemId": "it-08",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-18",
+      "itemId": "it-09",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-19",
+      "itemId": "it-09",
+      "locationId": "loc-a",
+      "kind": "restricted",
+      "inUse": false
+    },
+    {
+      "id": "un-20",
+      "itemId": "it-10",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-21",
+      "itemId": "it-10",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-22",
+      "itemId": "it-10",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-23",
+      "itemId": "it-11",
+      "locationId": "loc-b",
+      "kind": "standard",
+      "inUse": false
+    },
+    {
+      "id": "un-24",
+      "itemId": "it-11",
+      "locationId": "loc-c",
+      "kind": "standard",
+      "inUse": true
+    },
+    {
+      "id": "un-25",
+      "itemId": "it-12",
+      "locationId": "loc-a",
+      "kind": "standard",
+      "inUse": false
+    }
+  ],
+  "requests": [
+    {
+      "id": "rq-01",
+      "userId": "u-near",
+      "unitId": "un-11",
+      "option": "dated",
+      "createdAt": "2026-10-02",
+      "endsAt": "2026-10-09",
+      "status": "active"
+    },
+    {
+      "id": "rq-02",
+      "userId": "u-near",
+      "unitId": "un-07",
+      "option": "dated",
+      "createdAt": "2026-10-06",
+      "endsAt": "2026-10-13",
+      "status": "active"
+    },
+    {
+      "id": "rq-03",
+      "userId": "u-near",
+      "unitId": "un-13",
+      "option": "dated",
+      "createdAt": "2026-09-08",
+      "endsAt": "2026-09-15",
+      "status": "done"
+    },
+    {
+      "id": "rq-04",
+      "userId": "u-near",
+      "unitId": "un-20",
+      "option": "dated",
+      "createdAt": "2026-09-18",
+      "endsAt": "2026-09-25",
+      "status": "expired"
+    },
+    {
+      "id": "rq-05",
+      "userId": "u-full",
+      "unitId": "un-03",
+      "option": "dated",
+      "createdAt": "2026-10-03",
+      "endsAt": "2026-10-10",
+      "status": "active"
+    },
+    {
+      "id": "rq-06",
+      "userId": "u-full",
+      "unitId": "un-23",
+      "option": "dated",
+      "createdAt": "2026-10-05",
+      "endsAt": "2026-10-12",
+      "status": "active"
+    },
+    {
+      "id": "rq-07",
+      "userId": "u-full",
+      "unitId": "un-25",
+      "option": "dated",
+      "createdAt": "2026-10-07",
+      "endsAt": "2026-10-14",
+      "status": "active"
+    },
+    {
+      "id": "rq-08",
+      "userId": "u-full",
+      "unitId": "un-05",
+      "option": "dated",
+      "createdAt": "2026-09-28",
+      "endsAt": "2026-10-05",
+      "status": "canceled"
+    },
+    {
+      "id": "rq-09",
+      "userId": "u-plus",
+      "unitId": "un-19",
+      "option": "open",
+      "createdAt": "2026-09-26",
+      "endsAt": null,
+      "status": "active"
+    },
+    {
+      "id": "rq-10",
+      "userId": "u-plus",
+      "unitId": "un-17",
+      "option": "open",
+      "createdAt": "2026-10-04",
+      "endsAt": null,
+      "status": "active"
+    },
+    {
+      "id": "rq-11",
+      "userId": "u-plus",
+      "unitId": "un-14",
+      "option": "dated",
+      "createdAt": "2026-10-06",
+      "endsAt": "2026-10-13",
+      "status": "active"
+    },
+    {
+      "id": "rq-12",
+      "userId": "u-plus",
+      "unitId": "un-10",
+      "option": "dated",
+      "createdAt": "2026-10-07",
+      "endsAt": "2026-10-14",
+      "status": "active"
+    },
+    {
+      "id": "rq-13",
+      "userId": "u-plus",
+      "unitId": "un-21",
+      "option": "dated",
+      "createdAt": "2026-09-23",
+      "endsAt": "2026-09-30",
+      "status": "done"
+    }
+  ]
+}

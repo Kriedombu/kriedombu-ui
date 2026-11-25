@@ -1,0 +1,93 @@
+{
+  "_note": "프리셋 대장(backlog 30 · B39) — 프리셋 하나 = 테마 블록(app/presets.css의 [data-preset]) + 머리글 · 바닥글 · 화면 넷의 배치 변형 이름(components/presets/variants.tsx). PresetShell · 게이트(레이아웃 · 접근성 · 토큰 · 기능) · 캡처가 이 파일을 읽는다. screens가 있으면 그 경로가 화면 넷(기본 = 템플릿 자기 화면), 없으면 /presets/<id>/… 견본(상세는 detailItemId)",
+  "presets": [
+    {
+      "id": "base",
+      "name": "기본",
+      "summary": "템플릿 자기 모양 — 한 줄 머리글(로고 · 가로 메뉴 · 검색 · 주요 행동) · 한 줄 바닥글 · HeroUI 기본에 흰 바탕 보정",
+      "basis": {
+        "note": "잎 8곳이 같은 셸(backlog 9 · B22) — 바꾼 이유는 어느 잎에도 없다"
+      },
+      "variants": {
+        "header": "base",
+        "footer": "base",
+        "home": "base",
+        "list": "base",
+        "detail": "base",
+        "me": "base"
+      },
+      "screens": {
+        "home": "/",
+        "list": "/sample",
+        "detail": "/sample/items/it-01",
+        "me": "/sample/me"
+      }
+    },
+    {
+      "id": "d-l1",
+      "name": "D-L1 — 배너 넘김 · 표지 줄",
+      "summary": "한 줄 머리글(로고 · 글자 메뉴 · 검색 칸 · 강조색 단추) · 짙은 사선 배너 넘김 + 오른쪽 순위 칸 · 화살표 표지 줄 · 흰 카드 + 카드 아래 칩 · 강조 빨강 + 짙은 남색 · 작은 모서리",
+      "basis": {
+        "sian": "D-L1",
+        "leaf": "gallery-04-library",
+        "gallery": "Dribbble",
+        "source": "Online library – website",
+        "url": "https://dribbble.com/shots/11031094-Online-library-website",
+        "judgment": "사용자 판정 2026-10-08 — 가장 좋음"
+      },
+      "variants": {
+        "header": "d-l1",
+        "footer": "d-l1",
+        "home": "d-l1",
+        "list": "d-l1",
+        "detail": "d-l1",
+        "me": "d-l1"
+      },
+      "detailItemId": "it-01"
+    },
+    {
+      "id": "d-l3",
+      "name": "D-L3 — 앱형 · 오른쪽 내 현황 칸",
+      "summary": "앱형 한 줄 머리글(로고 · 검색 칸 · 아이콘 탭 · 동그란 계정) · 큰 첫 화면 없음 → 카드 넘김 줄 → 칩 탭 → 4열 그림 격자 | 오른쪽 내 현황 칸(반원 게이지 · 곧 끝나는 것) · 남보라 + 초록 배지",
+      "basis": {
+        "sian": "D-L3",
+        "leaf": "gallery-04-library",
+        "gallery": "Dribbble",
+        "source": "iPusnas Revamp – Online Library Desktop App",
+        "url": "https://dribbble.com/shots/21702579-iPusnas-Revamp-Online-Library-Desktop-App",
+        "judgment": "사용자 판정 2026-10-08 — 가장 좋음"
+      },
+      "variants": {
+        "header": "d-l3",
+        "footer": "d-l3",
+        "home": "d-l3",
+        "list": "d-l3",
+        "detail": "d-l3",
+        "me": "d-l3"
+      },
+      "detailItemId": "it-01"
+    },
+    {
+      "id": "w-l3",
+      "name": "W-L3 배치 — 좌우 나눔 · 왼쪽 필터 · 색 띠 상세",
+      "summary": "W-L3의 배치 셋(첫 화면 좌우 나눔 2/3 · 넓은 검색 + 왼쪽 필터 + 2열 + 더 보기 · 색 띠 머리 + 본문 + 오른쪽 작은 단추)에 D 계열 머리글 · 바닥글 · 내 것 · 요소 — 파랑 강조 · 옅은 띠 · Pretendard · 작은 모서리",
+      "basis": {
+        "sian": "W-L3",
+        "leaf": "gallery-04-library",
+        "gallery": "Web Design Inspiration",
+        "source": "826 Digital",
+        "url": "https://826digital.com",
+        "judgment": "사용자 판정 2026-10-08 — 레이아웃만 괜찮음(글꼴 · 요소 디자인 불만) → 배치만 쓰고 글꼴 · 요소는 D 계열"
+      },
+      "variants": {
+        "header": "d-l1",
+        "footer": "d-l1",
+        "home": "w-l3",
+        "list": "w-l3",
+        "detail": "w-l3",
+        "me": "d-l1"
+      },
+      "detailItemId": "it-01"
+    }
+  ]
+}
