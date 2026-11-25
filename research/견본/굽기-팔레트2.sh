@@ -12,6 +12,6 @@ npx @tailwindcss/cli -i .in5.css -o .out5.css --minify >/dev/null 2>.css.log || 
 mkdir -p ../../app/design/palette
 python3 - <<'P'
 js=open('.out5.js').read().replace('</script','<\\/script');css=open('.out5.css').read()
-open('../../app/design/palette/index.html','w').write(f'<!doctype html><html lang="ko" data-ref="radix" data-d="1" data-r="up" data-tm="web-light" data-theme="light" class="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>팔레트 마지막</title><style>{css}</style></head><body><div id="r"></div><script>{js}</script></body></html>')
+open('../../app/design/palette/대런-마지막.html','w').write(f'<!doctype html><html lang="ko" data-ref="radix" data-d="1" data-r="up" data-tm="web-light" data-theme="light" class="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>팔레트 마지막</title><style>{css}</style></head><body><div id="r"></div><script>{js}</script></body></html>')
 P
-ls -la ../../app/design/palette/index.html
+ls -la ../../app/design/palette/대런-마지막.html
