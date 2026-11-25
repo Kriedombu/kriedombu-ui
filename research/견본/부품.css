@@ -120,7 +120,7 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 /* 고른 칩이 굵어져도 폭은 그대로 */
 .fchip[data-t]{position:relative;flex-wrap:nowrap}.fchip .bx{display:inline-grid}.fchip .bx::after{content:attr(data-t);font-weight:var(--fw-s);height:0;overflow:hidden;visibility:hidden}
 /* ── 사용자 판정 08시 35분: 1A 2C 3A 4A — 바탕 흰색 · 읽는 판 흰색 · 누르는 카드 gray 2 · 고른 칩은 gray 3 바탕 + 테두리(Radix gray) */
-:root{--press:#f9f9f9;--press-border:#e0e0e0;--sel:#f0f0f0;--sel-border:#cecece;--lite:#d9d9d9}[data-theme=dark]{--press:#222222;--press-border:#313131;--sel:#2a2a2a;--sel-border:#484848;--lite:#3a3a3a}
+:root{--press:#f9f9f9;--press-border:#e0e0e0;--sel:#f0f0f0;--sel-border:#646464;--lite:#d9d9d9}[data-theme=dark]{--press:#222222;--press-border:#313131;--sel:#2a2a2a;--sel-border:#b4b4b4;--lite:#3a3a3a}
 .lcard{background:var(--press);border-color:var(--press-border)}.choice,.fchip{border-color:var(--lite)}
 .fchip[aria-pressed=true],.fchip[aria-current=page],.pg a[aria-current],.toggle-button[data-selected=true]{background:var(--sel);color:var(--foreground);border-color:var(--sel-border);box-shadow:none}.pg a[aria-current],.toggle-button[data-selected=true]{box-shadow:inset 0 0 0 1px var(--sel-border)}.fchip.clear{border-color:transparent}
 
