@@ -1,0 +1,304 @@
+// 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 시험 줄 · UC-66 · UC-라-04 · 08
+import { axe } from "../axe.mjs"
+
+const text = (t, s = "slot") =>
+  t.$(`[data-testid="${s}"] .kui-alert-title`).textContent()
+const active = (t) =>
+  t.page.evaluate(
+    () =>
+      document.activeElement.dataset.testid ?? document.activeElement.tagName
+  )
+/** 문서에서의 세로 자리 */
+const top = (t, s) =>
+  t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
+
+export default [
+  {
+    slug: "command-result",
+    tests: {
+      "성공 — 65 성공 꼴로 같은 자리에 남음(저절로 사라지지 않음)": async (
+        t
+      ) => {
+        await t.open()
+        await t.$("@ok").click()
+        const a = t.$('[data-testid="slot"] [data-slot="alert"]')
+        t.eq(await a.getAttribute("data-tone"), "success", "성공")
+        t.eq(await text(t), "반품을 요청했습니다", "제목")
+        await t.wait(5000)
+        t.eq(await a.count(), 1, "5초 뒤에도 남음")
+      },
+      "읽기 — polite · atomic 자리 하나 · 안쪽 역할 없음 · 같은 글도 다시":
+        async (t) => {
+          await t.open()
+          const s = t.$("@slot")
+          t.eq(
+            [
+              await s.getAttribute("aria-live"),
+              await s.getAttribute("aria-atomic"),
+              await s.getAttribute("tabindex"),
+            ],
+            ["polite", "true", "-1"],
+            "자리"
+          )
+          await t.$("@ok").click()
+          t.eq(
+            await t.page
+              .locator(
+                '[data-testid="slot"] :is([role="alert"],[role="status"],[aria-live])'
+              )
+              .count(),
+            0,
+            "안쪽 읽는 자리 0"
+          )
+          // 같은 글을 다시 — 자리의 내용이 바뀌어야(다시 그려져야) 읽힌다
+          await t.page.evaluate(() => {
+            window.__n = 0
+            new MutationObserver((m) => {
+              for (const x of m) window.__n += x.addedNodes.length
+            }).observe(document.querySelector('[data-testid="slot"]'), {
+              childList: true,
+            })
+          })
+          await t.$("@ok").click()
+          await t.wait(100)
+          t.eq(await t.page.evaluate(() => window.__n), 1, "한 번 다시 그림")
+          t.eq(await active(t), "ok", "초점은 단추에 그대로")
+        },
+      "focus — 자리로 초점 · 그때는 live를 꺼 초점으로만 읽힘": async (t) => {
+        await t.open()
+        await t.$("@cancel-OR-1").focus()
+        await t.page.keyboard.press("Enter")
+        await t.wait(300)
+        t.eq(await active(t), "slot", "자리")
+        t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "초점으로만")
+        t.eq(
+          await t
+            .$("@slot")
+            .evaluate((el) => [
+              el.getAttribute("role"),
+              document.getElementById(el.getAttribute("aria-labelledby"))
+                ?.textContent,
+            ]),
+          ["group", "OR-1 주문을 취소했습니다"],
+          "이름"
+        )
+        t.eq(await t.css("@slot", "outline-width"), "2px", "고리")
+        await t.$("@ok").click()
+        t.eq(
+          await t.$("@slot").getAttribute("aria-live"),
+          "polite",
+          "다음 결과는 다시 polite"
+        )
+      },
+      "focus — 확인 창이 닫힌 뒤에 옮김": async (t) => {
+        await t.open()
+        // 창 부품(56)이 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
+        await t.page.evaluate(() => {
+          const d = document.createElement("div")
+          d.dataset.slot = "confirm-dialog"
+          d.id = "fake"
+          document.body.append(d)
+        })
+        await t.$("@cancel-OR-1").click()
+        await t.wait(250)
+        t.ok((await active(t)) !== "slot", "열린 동안은 아님")
+        await t.page.evaluate(() => document.getElementById("fake").remove())
+        await t.wait(250)
+        t.eq(await active(t), "slot", "닫힌 뒤")
+      },
+      "성공 + 경고 — 성공 안에 주의색 한 줄(아이콘 + 글)": async (t) => {
+        await t.open({ theme: "web" })
+        await t.$("@warn").click()
+        const w = ".kui-command-warning"
+        t.eq(
+          await t
+            .$('[data-testid="slot"] [data-slot="alert"]')
+            .getAttribute("data-tone"),
+          "success",
+          "성공"
+        )
+        t.eq(await t.$(w).textContent(), "메일은 보내지 못했습니다.", "글")
+        t.eq(
+          await t.css(w, "color"),
+          await t.token(w, "warning-soft-foreground"),
+          "색"
+        )
+        t.eq(
+          await t.$(`${w} [data-slot="status-icon"]`).getAttribute("data-kind"),
+          "warning",
+          "아이콘"
+        )
+      },
+      "실패 + 다시 시도 — 기본 글 · 두 번 눌러도 한 번 · 폭 그대로": async (
+        t
+      ) => {
+        await t.open()
+        await t.$("@fail").click()
+        t.eq(await text(t), "처리하지 못했습니다", "제목")
+        t.eq(
+          await t
+            .$('[data-testid="slot"] .kui-alert-description')
+            .textContent(),
+          "잠시 뒤 다시 시도해 주십시오.",
+          "글"
+        )
+        t.eq(
+          await t
+            .$('[data-testid="slot"] [data-slot="alert"]')
+            .getAttribute("data-tone"),
+          "danger",
+          "위험"
+        )
+        const b = '[data-testid="slot"] button'
+        t.eq((await t.$(b).innerText()).trim(), "다시 시도", "단추 글")
+        const r = await t.rect(b)
+        await t.$(b).dblclick()
+        await t.wait(100)
+        t.eq((await t.rect(b)).w, r.w, "폭")
+        await t.$(b).click({ force: true })
+        t.eq(await t.$("@tries").textContent(), "1", "한 번")
+        await t.wait(1300)
+        t.eq(await text(t), "다시 처리했습니다", "새 결과")
+      },
+      "retry가 없으면 다시 시도 없음 · 새로고침은 action으로": async (t) => {
+        await t.open()
+        await t.$("@stale").click()
+        const all = await t.page
+          .locator('[data-testid="slot"] button')
+          .allInnerTexts()
+        t.eq(all, ["화면 새로고침"], "단추")
+        await t.$("@refresh").click()
+        t.eq(await t.$("@refreshed").textContent(), "1", "한 번")
+      },
+      "잇따라 둘 — 뒤의 것 하나만": async (t) => {
+        await t.open()
+        await t.$("@two").click()
+        t.eq(
+          await t.page
+            .locator('[data-testid="slot"] [data-slot="alert"]')
+            .count(),
+          1,
+          "하나"
+        )
+        t.eq(await text(t), "뒤의 결과", "뒤의 것")
+      },
+      "빈 자리 — 높이와 여백 0 · display:none 아님": async (t) => {
+        await t.open()
+        t.ok((await t.css("@slot", "display")) !== "none", "숨기지 않음")
+        t.eq(await t.css("@slot", "position"), "absolute", "흐름에서 빠짐")
+        t.eq((await t.rect("@slot")).h, 0, "높이 0")
+        // 자리가 없을 때와 다음 줄의 자리가 같다
+        const y = await top(t, "@after-slot")
+        await t.$("@slot").evaluate((el) => (el.style.display = "none"))
+        t.eq(await top(t, "@after-slot"), y, "여백 0")
+      },
+      "비우면 다시 빠짐": async (t) => {
+        await t.open()
+        const y = await top(t, "@after-slot")
+        await t.$("@ok").click()
+        t.ok((await top(t, "@after-slot")) > y, "결과가 자리를 가짐")
+        await t.$("@empty").click()
+        t.eq(await top(t, "@after-slot"), y, "처음 자리")
+      },
+      "자리 둘 — 제 자리에만 · id · 초점": async (t) => {
+        await t.open()
+        await t.$("@to-a").click()
+        t.eq(await text(t, "slot-a"), "위 자리의 결과", "위")
+        t.eq(
+          await t.page
+            .locator('[data-testid="slot-b"] [data-slot="alert"]')
+            .count(),
+          0,
+          "아래는 빔"
+        )
+        t.eq(await t.$("@slot-a").getAttribute("id"), "slot-a", "id")
+        await t.$("@to-b").click()
+        await t.wait(250)
+        t.eq(await text(t, "slot-b"), "아래 자리의 결과", "아래")
+        t.eq(await active(t), "slot-b", "그 자리로 초점")
+        t.eq(await text(t, "slot-a"), "위 자리의 결과", "위는 그대로")
+      },
+      "initial — 처음부터 보이고 초점을 빼앗지 않음 · 새로고침하면 빔": async (
+        t
+      ) => {
+        await t.open()
+        t.eq(await text(t, "initial"), "미리 채운 결과", "보임")
+        t.eq(await active(t), "BODY", "초점")
+        await t.$("@ok").click()
+        await t.open()
+        t.eq(
+          await t.page
+            .locator('[data-testid="slot"] [data-slot="alert"]')
+            .count(),
+          0,
+          "빔"
+        )
+      },
+      "한 줄 상태 — 떠도 아래 움직임 0(세 밀도 · 배지 꼴도) · status": async (
+        t
+      ) => {
+        for (const [density, lh] of [
+          ["compact", 20],
+          ["regular", 24],
+          ["roomy", 24],
+        ]) {
+          await t.open({ density })
+          t.eq(await t.$("@line").getAttribute("role"), "status", "역할")
+          t.ok((await t.rect("@line")).h >= lh, `${density} 한 줄 높이`)
+          const a = [await top(t, "@after-line"), await top(t, "@after-badge")]
+          await t.$("@line-on").click()
+          t.eq(
+            [await top(t, "@after-line"), await top(t, "@after-badge")],
+            a,
+            `${density} 아래 자리`
+          )
+          t.eq(
+            await t
+              .$('[data-testid="badge"] [data-slot="status-badge"]')
+              .getAttribute("data-tone"),
+            "success",
+            "배지 꼴"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="line"] [data-slot="status-badge"]')
+              .count(),
+            0,
+            "그냥 글"
+          )
+          await t.$("@line-off").click()
+          t.eq(
+            [await top(t, "@after-line"), await top(t, "@after-badge")],
+            a,
+            `${density} 비운 뒤`
+          )
+        }
+      },
+      "긴 글 — 320 · 360에서 줄바꿈 · 넘침 0": async (t) => {
+        for (const w of [320, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          await t.$("@long").click()
+          await t.$("@line-long").click()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+          t.ok((await t.rect("@line")).h > 24, `${w} 한 줄 상태 줄바꿈`)
+        }
+      },
+      "axe — 결과가 뜬 뒤 네 테마": async (t) => {
+        if (t.engine !== "chromium") return
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.page.emulateMedia({ colorScheme: mode })
+            await t.open({ theme, mode })
+            await t.$("@warn").click()
+            await t.$("@to-b").click()
+            await t.$("@line-on").click()
+            await t.wait(300)
+            t.eq(await axe(t.page), "", `${theme} ${mode}`)
+            await t.$("@fail").click()
+            t.eq(await axe(t.page), "", `${theme} ${mode} 실패`)
+          }
+      },
+    },
+  },
+]

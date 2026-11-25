@@ -18,4 +18,20 @@ export const STATUS: Part[] = [
     group: notice,
     load: () => import("../_demos/alert"),
   },
+  {
+    no: "116",
+    slug: "error-summary",
+    name: "ErrorSummary",
+    title: "오류 요약",
+    group: notice,
+    load: () => import("../_demos/error-summary"),
+  },
+  {
+    no: "66",
+    slug: "command-result",
+    name: "CommandResult",
+    title: "명령 결과 자리",
+    group: notice,
+    load: () => import("../_demos/command-result"),
+  },
 ]
