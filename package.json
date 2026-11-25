@@ -49,6 +49,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@material/material-color-utilities": "0.3.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.3.0",

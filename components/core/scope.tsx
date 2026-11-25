@@ -1,0 +1,65 @@
+"use client"
+
+// 밀도 · 모서리 · 테마의 문맥 — 포털로 나가는 창 · 목록 · 토스트가 연 구역의 값을 물려받게 한다(명세 00-공통 3 · 05 50-1)
+import { createContext, useContext, useMemo, type ReactNode } from "react"
+
+export type Density = "compact" | "regular" | "roomy"
+export type Radius = "base" | "up"
+export type ThemeMode = "light" | "dark"
+
+export type ScopeValue = {
+  density?: Density
+  radius?: Radius
+  /** 구역만 다크로 감쌀 때 */
+  mode?: ThemeMode
+  /** 한 앱에 테마가 여럿일 때의 이름 */
+  theme?: string
+}
+
+const DENSITY = ["compact", "regular", "roomy"]
+const RADIUS = ["base", "up"]
+const ScopeContext = createContext<ScopeValue>({})
+
+const clean = (v: ScopeValue): ScopeValue => ({
+  // 모르는 값은 물려받은 값 그대로(05 60-33)
+  ...(v.density && DENSITY.includes(v.density) && { density: v.density }),
+  ...(v.radius && RADIUS.includes(v.radius) && { radius: v.radius }),
+  ...(v.mode && { mode: v.mode }),
+  ...(v.theme && { theme: v.theme }),
+})
+
+export const scopeAttrs = (v: ScopeValue) => ({
+  "data-density": v.density,
+  "data-radius": v.radius,
+  "data-theme": v.mode,
+  "data-kui-theme": v.theme,
+})
+
+export function useScope(): ScopeValue {
+  return useContext(ScopeContext)
+}
+
+/** 포털 뿌리에 적을 속성 */
+export function useScopeAttrs() {
+  return scopeAttrs(useScope())
+}
+
+export type ScopeProps = ScopeValue & { children: ReactNode }
+
+/** 구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다. 자리를 차지하지 않는다 */
+export function Scope({ children, ...value }: ScopeProps) {
+  const parent = useScope()
+  const { density, radius, mode, theme } = value
+  const own = useMemo(
+    () => clean({ density, radius, mode, theme }),
+    [density, radius, mode, theme]
+  )
+  const merged = useMemo(() => ({ ...parent, ...own }), [parent, own])
+  return (
+    <ScopeContext.Provider value={merged}>
+      <div data-slot="scope" className="kui-scope" {...scopeAttrs(merged)}>
+        {children}
+      </div>
+    </ScopeContext.Provider>
+  )
+}

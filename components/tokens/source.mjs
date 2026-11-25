@@ -1,0 +1,68 @@
+// 크기 토큰의 원본 — 값은 S0에서 승인(research/s0/토큰.json)과 견본(토큰.css · 부품.css:104)에서. 여기만 고치고 `pnpm tokens:build`
+// 역할: [촘촘, 보통, 넉넉](px)
+export const DENSITIES = ["compact", "regular", "roomy"]
+export const SIZE = {
+  "c-h": [32, 40, 48],
+  "c-h-sm": [28, 32, 40],
+  "c-fs": [14, 16, 18],
+  "c-lh": [20, 24, 26],
+  "c-px": [12, 16, 24],
+  "c-px-sm": [10, 12, 16],
+  "c-g": [8, 12, 12],
+  "i-h": [32, 40, 48],
+  "i-fs": [14, 16, 16],
+  "i-lh": [20, 24, 24],
+  "i-px": [8, 12, 12],
+  t: [20, 24, 28],
+  "t-lh": [28, 30, 36],
+  s: [16, 18, 20],
+  "s-lh": [24, 26, 28],
+  b: [14, 16, 16],
+  "b-lh": [20, 24, 24],
+  x: [12, 14, 14],
+  "x-lh": [16, 20, 20],
+  "card-p": [12, 16, 24],
+  "row-h": [36, 44, 48],
+  "row-py": [8, 12, 12],
+  "row-px": [8, 12, 16],
+  "row-fs": [14, 14, 16],
+  "row-lh": [20, 20, 24],
+  "ch-fs": [12, 12, 14],
+  "ch-lh": [16, 16, 20],
+  "ch-py": [2, 4, 4],
+  "ch-px": [6, 8, 10],
+  k: [8, 12, 16],
+  sec: [24, 32, 40],
+  gut: [16, 16, 16],
+  dlg: [16, 24, 32],
+}
+export const RADIUS = {
+  base: {
+    "c-r": [4, 6, 8],
+    "i-r": [4, 6, 6],
+    "card-r": [8, 8, 12],
+    "ch-r": [3, 4, 4],
+    "dlg-r": [8, 12, 12],
+  },
+  up: {
+    "c-r": [6, 8, 12],
+    "i-r": [6, 8, 8],
+    "card-r": [12, 12, 16],
+    "ch-r": [4, 6, 6],
+    "dlg-r": [12, 16, 16],
+  },
+}
+// 밀도와 상관없는 것 — 층은 기초-나머지 2, 폭은 기초 9, 움직임은 명세의 값
+export const FIXED = {
+  "z-sticky": [30, "number"],
+  "z-header": [40, "number"],
+  "z-progress": [50, "number"],
+  "page-max": [1200, "px"],
+  "wide-max": [880, "px"],
+  "text-max": [688, "px"],
+  "form-max": [448, "px"],
+  "prose-max": [640, "px"],
+  "weight-title": [700, "number"],
+  "weight-strong": [600, "number"],
+  "weight-control": [500, "number"],
+}
