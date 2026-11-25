@@ -1,6 +1,7 @@
 import type { Part } from "../registry"
 
 const notice = "알림"
+const status = "상태 표시"
 export const STATUS: Part[] = [
   {
     no: "64",
@@ -49,5 +50,29 @@ export const STATUS: Part[] = [
     title: "오류 · 없음 · 권한 화면",
     group: notice,
     load: () => import("../_demos/error-state"),
+  },
+  {
+    no: "69",
+    slug: "status-badge",
+    name: "StatusBadge · Tag",
+    title: "상태 배지 · 꼬리표",
+    group: status,
+    load: () => import("../_demos/status-badge"),
+  },
+  {
+    no: "70",
+    slug: "count-badge",
+    name: "CountBadge",
+    title: "수 배지",
+    group: status,
+    load: () => import("../_demos/count-badge"),
+  },
+  {
+    no: "74",
+    slug: "mark",
+    name: "Mark · DueText",
+    title: "됨/안 됨 · 남은 날",
+    group: status,
+    load: () => import("../_demos/mark"),
   },
 ]

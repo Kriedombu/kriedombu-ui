@@ -1,0 +1,256 @@
+// 69 StatusBadge · Tag · 공통 마 — 명세 50의 시험 줄 · UC-69 · UC-마
+const ROLE = {
+  info: ["info-soft", "info-foreground"],
+  success: ["success-soft", "success-soft-foreground"],
+  warning: ["warning-soft", "warning-soft-foreground"],
+  danger: ["danger-soft", "danger-soft-foreground"],
+  neutral: ["default-soft", "default-soft-foreground"],
+}
+const contrast = (a, b) => {
+  const lum = (c) => {
+    const [r, g, bl] = c
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((x) => Number(x) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
+
+export default [
+  {
+    slug: "status-badge",
+    tests: {
+      "다섯 tone × 네 테마 — 바탕 · 글이 역할 색 · 대비 4.5 · 굵기 500": async (
+        t
+      ) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            for (const [k, [bg, fg]] of Object.entries(ROLE)) {
+              const at = `${theme} ${mode} ${k}`
+              const b = await t.css(`@${k}`, "background-color")
+              const c = await t.css(`@${k}`, "color")
+              t.eq(b, await t.token(`@${k}`, bg), `${at} 바탕`)
+              t.eq(c, await t.token(`@${k}`, fg), `${at} 글`)
+              t.ok(contrast(b, c) >= 4.5, `${at} 대비 ${contrast(b, c)}`)
+              t.eq(await t.css(`@${k}`, "font-weight"), "500", `${at} 500`)
+            }
+          }
+      },
+      "tone 없음 — 무채 · 아이콘 없음 · 웹 라이트 흰 판에서 #e8e8e8": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        t.eq(await t.$("@default").getAttribute("data-tone"), "neutral", "무채")
+        t.eq(
+          await t.css("@default", "background-color"),
+          "rgb(232, 232, 232)",
+          "바탕"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="default"] svg').count(),
+          0,
+          "아이콘"
+        )
+      },
+      "밀도 — 글 · 여백 · 모서리 · 사이 4": async (t) => {
+        for (const [density, fs, lh, py, px, r] of [
+          ["compact", "12px", "16px", "2px", "6px", "3px"],
+          ["regular", "12px", "16px", "4px", "8px", "4px"],
+          ["roomy", "14px", "20px", "4px", "10px", "4px"],
+        ]) {
+          await t.open({ density, radius: "base" })
+          const s = "@success"
+          t.eq(
+            [
+              await t.css(s, "font-size"),
+              await t.css(s, "line-height"),
+              await t.css(s, "padding-top"),
+              await t.css(s, "padding-left"),
+              await t.css(s, "border-radius"),
+              await t.css(s, "column-gap"),
+            ],
+            [fs, lh, py, px, r, "4px"],
+            density
+          )
+        }
+      },
+      "아이콘 12 — 기본 · 앱의 것 · null이면 없음 · 늘 장식": async (t) => {
+        await t.open()
+        for (const k of ["success", "warning", "danger", "info"]) {
+          t.eq(
+            await t
+              .$(`[data-testid="${k}"] svg`)
+              .evaluate((el) => [
+                el.dataset.kind,
+                el.getBoundingClientRect().width,
+                el.getAttribute("aria-hidden"),
+              ]),
+            [k, 12, "true"],
+            k
+          )
+        }
+        for (const k of ["box", "clock"])
+          t.eq(
+            await t
+              .$(`[data-testid="${k}"] svg`)
+              .evaluate((el) => [
+                el.getBoundingClientRect().width,
+                el.getAttribute("aria-hidden"),
+                el.dataset.kind ?? null,
+              ]),
+            [12, "true", null],
+            k
+          )
+        t.eq(
+          await t.page.locator('[data-testid="no-icon"] svg').count(),
+          0,
+          "null"
+        )
+        // 아이콘이 글 왼쪽
+        const i = await t.rect('[data-testid="success"] svg')
+        const l = await t.rect('[data-testid="success"] .kui-badge-label')
+        t.ok(i.right <= l.x, "왼쪽")
+      },
+      "상태 아이콘 한 벌 — 네 종류 × 12 · 14 · 16 · 20 · 원과 세모 없음 · 장식":
+        async (t) => {
+          await t.open()
+          for (const k of ["success", "warning", "danger", "info"])
+            for (const n of [12, 14, 16, 20])
+              t.eq(
+                await t.$(`@icon-${k}-${n}`).evaluate((el) => {
+                  const b = el.getBoundingClientRect()
+                  return [
+                    b.width,
+                    b.height,
+                    el.getAttribute("aria-hidden"),
+                    [...el.querySelectorAll("circle")].every(
+                      (c) => Number(c.getAttribute("r")) < 2
+                    ),
+                    el.querySelectorAll("rect, polygon, ellipse").length,
+                  ]
+                }),
+                [n, n, "true", true, 0],
+                `${k} ${n}`
+              )
+        },
+      "읽기 — 글만 한 번 · 역할 없음 · 초점과 올림 없음": async (t) => {
+        await t.open()
+        t.eq(
+          await t
+            .$("@success")
+            .evaluate((el) => [
+              el.getAttribute("role"),
+              el.tabIndex,
+              el.textContent,
+            ]),
+          [null, -1, "배송 완료"],
+          "배지"
+        )
+        const a = [
+          await t.rect("@success"),
+          await t.css("@success", "background-color"),
+        ]
+        await t.$("@success").hover()
+        t.eq(
+          [
+            await t.rect("@success"),
+            await t.css("@success", "background-color"),
+          ],
+          a,
+          "올림"
+        )
+        t.eq(
+          await t
+            .$("@tag")
+            .evaluate((el) => [el.getAttribute("role"), el.tabIndex]),
+          [null, -1],
+          "꼬리표"
+        )
+      },
+      "꼬리표 — 옅은 칸 · 본문색 · 최소 높이 20 · 12/16 · 수 그대로": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        t.eq(
+          await t.css("@tag", "background-color"),
+          await t.token("@tag", "surface-secondary"),
+          "바탕"
+        )
+        t.eq(
+          await t.css("@tag", "color"),
+          await t.token("@tag", "foreground"),
+          "글"
+        )
+        t.eq((await t.rect("@tag")).h, 20, "높이")
+        t.eq(
+          [
+            await t.css("@tag", "font-size"),
+            await t.css("@tag", "line-height"),
+          ],
+          ["12px", "16px"],
+          "글자"
+        )
+        for (const n of [0, 1, 99, 100])
+          t.eq(await t.$(`@tag-${n}`).textContent(), `수정 ${n}회`, `${n}`)
+        t.eq(await t.page.locator('[data-slot="tag"] svg').count(), 0, "아이콘")
+      },
+      "표 — 왼쪽 시작이 같음 · 글이 바뀌어도 옆 칸이 안 밀림 · 긴 글은 한 줄":
+        async (t) => {
+          await t.open()
+          const xs = await t.page
+            .locator('[data-testid="table"] [data-slot="status-badge"]')
+            .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().x))
+          t.ok(Math.max(...xs) - Math.min(...xs) < 0.6, `왼쪽 시작 ${xs}`)
+          const x = (await t.rect("@co-0")).x
+          await t.$("@change").click()
+          t.eq((await t.rect("@co-0")).x, x, "옆 칸")
+          t.eq(
+            (await t.rect("@cell-long")).h,
+            (await t.rect("@success")).h,
+            "한 줄"
+          )
+          t.eq(
+            await t
+              .$("@cell-long")
+              .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+            true,
+            "잘리지 않음"
+          )
+        },
+      "표 밖 — 부모보다 길 때만 줄바꿈 · 320 · 360 넘침 0": async (t) => {
+        await t.open()
+        const one = (await t.rect("@success")).h
+        t.eq(
+          (await t.rect("@beside")).h,
+          one,
+          "자리가 모자라도 짧은 것은 한 줄"
+        )
+        for (const w of [320, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+          for (const k of ["long-ko", "long-en", "tag-long"])
+            t.ok((await t.rect(`@${k}`)).h > one, `${w} ${k} 줄바꿈`)
+          t.eq((await t.rect("@beside")).h, one, `${w} 짧은 것은 한 줄`)
+        }
+      },
+      "강제 색 — 테두리 · 글 · 아이콘으로 구별": Object.assign(
+        async (t) => {
+          if (t.engine !== "chromium") return
+          await t.open()
+          t.eq(await t.css("@danger", "border-top-width"), "1px", "테두리")
+          t.ok(
+            (await t.css('[data-testid="danger"] svg', "color")) !==
+              (await t.css("@danger", "background-color")),
+            "아이콘"
+          )
+        },
+        { context: { forcedColors: "active" } }
+      ),
+    },
+  },
+]
