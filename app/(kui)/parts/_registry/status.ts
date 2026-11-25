@@ -75,4 +75,20 @@ export const STATUS: Part[] = [
     group: status,
     load: () => import("../_demos/mark"),
   },
+  {
+    no: "71",
+    slug: "skeleton",
+    name: "Skeleton",
+    title: "뼈대(불러오는 중)",
+    group: status,
+    load: () => import("../_demos/skeleton"),
+  },
+  {
+    no: "73",
+    slug: "meter",
+    name: "Meter",
+    title: "정도 막대",
+    group: status,
+    load: () => import("../_demos/meter"),
+  },
 ]
