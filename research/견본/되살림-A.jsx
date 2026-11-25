@@ -29,7 +29,7 @@ const Photo = ({ src, alt = "", cat = "box" }) => {
 const Thumb = ({ src, cat, alt = "" }) => <div className="rva-thumb" aria-hidden={alt ? undefined : true}><Photo src={src} cat={cat} alt={alt} /></div>
 
 /* 60r · 92r 확인 창 — 웹 components/kit/confirm.tsx(× 없이 닫기 · 확인. Esc로 닫힘, 바깥 누르기로는 안 닫힘) */
-const Confirm = ({ open, onOpenChange, title, body, action, cancel = "닫기", onConfirm }) => <AlertDialog.Backdrop isOpen={open} onOpenChange={onOpenChange} isKeyboardDismissDisabled={false}><AlertDialog.Container><AlertDialog.Dialog><AlertDialog.Header><AlertDialog.Heading>{title}</AlertDialog.Heading></AlertDialog.Header>{body && <AlertDialog.Body>{body}</AlertDialog.Body>}<AlertDialog.Footer><Button variant="outline" onPress={() => onOpenChange(false)}>{cancel}</Button><Button variant="danger" onPress={onConfirm}>{action}</Button></AlertDialog.Footer></AlertDialog.Dialog></AlertDialog.Container></AlertDialog.Backdrop>
+const Confirm = ({ open, onOpenChange, title, body, action, cancel = "닫기", onConfirm }) => <AlertDialog.Backdrop isOpen={open} onOpenChange={onOpenChange} isDismissable={false} isKeyboardDismissDisabled><AlertDialog.Container><AlertDialog.Dialog><AlertDialog.Header><AlertDialog.Heading>{title}</AlertDialog.Heading></AlertDialog.Header>{body && <AlertDialog.Body>{body}</AlertDialog.Body>}<AlertDialog.Footer><Button variant="outline" onPress={() => onOpenChange(false)}>{cancel}</Button><Button variant="danger" onPress={onConfirm}>{action}</Button></AlertDialog.Footer></AlertDialog.Dialog></AlertDialog.Container></AlertDialog.Backdrop>
 
 /* ── 90r 사진 넘김 — 웹 components/product/product-gallery.tsx */
 const SWIPE = 40, SLIDE_MS = 300
