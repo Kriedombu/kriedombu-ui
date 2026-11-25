@@ -44,10 +44,10 @@ function EdSec({ title, desc, editing, locked, pending, problem, onEdit, onCance
   return <section className="panel rvc-panel" aria-labelledby={hid} data-section={slot} data-editing={editing || undefined}><form noValidate className="rvc-sec" aria-label={editing ? title + " 수정" : undefined} onSubmit={(e) => { e.preventDefault(); if (editing && !pending) onSubmit(e.currentTarget) }}>
     <H4 id={hid} className="s rvc-hd">{title}</H4>
     <div className="rvc-rest" ref={body}>{desc && <p className="x">{desc}</p>}<div aria-live="polite" className="rvc-live">{problem && <K.Al c="danger" t={problem.title} d={problem.detail} />}</div>{editing ? form : view}</div>
-    <div className="rvc-act"><span data-off={editing ? "" : undefined}><Button ref={btn} variant="outline" isDisabled={locked} onPress={onEdit} aria-label={title + " 수정"}>수정</Button></span><span data-off={editing ? undefined : ""}><Button variant="outline" isDisabled={pending} onPress={onCancel}>취소</Button><Button type="submit" isPending={pending}><Busy on={pending} t="저장" /></Button></span></div>
+    <div className="rvc-act"><span data-off={editing ? "" : undefined}><Button ref={btn} variant="outline" className="btn-sm" isDisabled={locked} onPress={onEdit} aria-label={title + " 수정"}>수정</Button></span><span data-off={editing ? undefined : ""}><Button variant="outline" isDisabled={pending} onPress={onCancel}>취소</Button><Button type="submit" isPending={pending}><Busy on={pending} t="저장" /></Button></span></div>
   </form></section>
 }
-const V = ({ t, v, h, children }) => <dl className="rvc-row"><dt className="label">{t}</dt><dd className="rvc-v" data-v={t}>{children || v}</dd>{h && <dd className="description rvc-h">{h}</dd>}</dl>
+const KVe = ({ d }) => <dl className="kv">{d.flatMap(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"} data-v={k}>{v}</dd>])}</dl>
 /** 계정 구역들 — 한 번에 한 구역(웹 account-sections.tsx) */
 function Account({ which, cards, H4 }) {
   const [ed, setEd] = useState(null), [val, setVal] = useState({ name: "김민지", phone: "010-0000-0000", email: "manager@example.com", cphone: "02-000-0000", zip: "13529", addr: "경기도 성남시 분당구 판교로 1", detail: "2층 201호", next: "", again: "" })
@@ -69,13 +69,13 @@ function Account({ which, cards, H4 }) {
   const sec = (k, o) => ({ key: k, slot: k, H4, editing: ed === k, locked: ed !== null && ed !== k, pending: pend && ed === k, problem: ed === k ? prob : null, onEdit: open(k), onCancel: close, ...o })
   const noHold = { tabIndex: -1, onMouseDown: (e) => e.preventDefault() }
   const S1 = <EdSec {...sec("m", { title: "담당자 정보", onSubmit: save("m", "담당자 정보를 저장했습니다.") })}
-    view={<div className="rvc-dl"><V t="이름" v={val.name} /><V t="연락처" v={val.phone} /><V t="알림 받을 이메일" v={val.email} h="주문 · 견적 알림을 받습니다" /></div>}
+    view={<KVe d={[["이름", val.name], ["연락처", val.phone], ["알림 받을 이메일", <>{val.email}<span className="x rvc-sub">주문 · 견적 알림을 받습니다</span></>]]} />}
     form={<div className="rvc-dl"><Fld label="이름" autoComplete="name" maxLength={30} {...f("name")} /><Fld label="연락처" type="tel" inputMode="tel" maxLength={20} {...f("phone")} /><Fld label="알림 받을 이메일" type="email" inputMode="email" help="주문 · 견적 알림을 받습니다" {...f("email")} /></div>} />
   const S2 = <EdSec {...sec("c", { title: "회사 연락처", onSubmit: save("c", "회사 연락처를 저장했습니다.") })}
-    view={<div className="rvc-dl"><V t="회사 전화" v={val.cphone} /><div className="rvc-zipw"><div className="rvc-zip"><V t="우편번호" v={val.zip} /><div className="rvc-ghost" aria-hidden><PostBtn off /></div></div></div><V t="사업장 주소" v={val.addr} /><V t="상세 주소" v={val.detail || "없음"} /></div>}
+    view={<KVe d={[["회사 전화", val.cphone], ["우편번호", val.zip], ["사업장 주소", val.addr], ["상세 주소", val.detail || "없음"]]} />}
     form={<div className="rvc-dl"><Fld label="회사 전화" type="tel" inputMode="tel" maxLength={20} {...f("cphone")} /><div className="rvc-zipw"><div className={pc.locked ? "rvc-zip" : "rvc-zip rvc-off"}><Fld label="우편번호" inputMode="numeric" maxLength={5} isReadOnly={pc.locked} srHelp help={pc.locked ? ZIP_HINT : "숫자 5자리"} inp={{ ...pc.trigger, className: pc.locked ? "ro rvc-open" : "" }} {...f("zip")} /><PostBtn pc={pc} /></div></div><Fld label="사업장 주소" isReadOnly={pc.locked} {...f("addr")}><Grow v={d.addr} className={pc.locked ? "ro rvc-hold" : ""} {...(pc.locked ? noHold : {})} /></Fld><Fld label="상세 주소" opt maxLength={60} inputRef={det} inp={{ placeholder: "동 · 층 · 호" }} {...f("detail")} />{pc.node}</div>} />
   const S3 = <EdSec {...sec("p", { title: "비밀번호", desc: "비밀번호를 변경하면 지금 이 기기만 로그인이 남고, 다른 기기에서는 로그아웃됩니다.", onSubmit: save("p", "비밀번호를 변경했습니다.") })}
-    view={<div className="rvc-dl"><V t="비밀번호"><span className="rvc-mut">보안을 위해 표시하지 않습니다</span></V></div>}
+    view={<KVe d={[["비밀번호", <span className="rvc-mut">보안을 위해 표시하지 않습니다</span>]]} />}
     form={<div className="rvc-dl"><Fld label="새 비밀번호" help="8자 이상" {...f("next")}><PwIn inp={{ autoComplete: "new-password" }} /></Fld><Fld label="새 비밀번호 확인" {...f("again")}><PwIn inp={{ autoComplete: "new-password" }} /></Fld></div>} />
   const all = { m: S1, c: S2, p: S3 }
   return <><div className={cards ? "rvc-cards" : "rvc-one"}>{which.map((k) => all[k] ?? k)}</div><div><K.Ck isSelected={fail} onChange={setFail}>저장이 실패하는 것으로 보기</K.Ck></div></>

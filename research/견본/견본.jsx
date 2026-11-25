@@ -147,7 +147,7 @@ function App() {
       <S n="50" t="상품 카드"><div className="cards">{PR.map((p) => <PCard key={p[0]} p={p} />)}</div><span className="x">크게</span><div className="cards cs-l">{[...PR, ...PR].map((p, i) => <PCard key={i} p={p} />)}</div></S>
       <S n="51" t="펼치는 카드"><Accordion aria-label="자주 묻는 질문">{[["배송은 얼마나 걸립니까?", "평일 오후 2시 전 주문은 당일 출고합니다."], ["견적은 어디서 봅니까?", "내 거래의 견적에서 볼 수 있습니다."]].map(([q, a]) => <Accordion.Item key={q} id={q}><Accordion.Heading><Accordion.Trigger>{q}<Accordion.Indicator /></Accordion.Trigger></Accordion.Heading><Accordion.Panel><Accordion.Body>{a}</Accordion.Body></Accordion.Panel></Accordion.Item>)}</Accordion></S>
       <S n="52" t="숫자 타일"><div className="st">{[["오늘 주문", "24", "어제보다 3건 많음"], ["승인 대기", "5", "가장 오래된 것 2일"], ["이번 달 매출", "48,200,000원", "지난달보다 12% 많음"]].map(([a, b, c]) => <div key={a} className="panel" style={{ gap: 4 }}><span className="x">{a}</span><span className="stat">{b}</span><span className="x">{c}</span></div>)}</div></S>
-      <S n="53" t="제자리 고치는 구역"><div className="panel" style={{ maxWidth: 480 }}><div className="btw"><h4 className="s">담당자</h4><Button variant="ghost"><Pencil />수정</Button></div><KV d={[["이름", "김민지"], ["메일", "manager@example.com"]]} /></div></S>
+      <S n="53" t="제자리 고치는 구역"><span className="x">53r 한 곳에서 보입니다.</span></S>
       <S n="54" t="요약 판"><div className="panel" style={{ maxWidth: 320 }}><h4 className="s">결제 금액</h4><Tot /><Button fullWidth>주문하기</Button></div></S>
       <S n="55" t="배너 띠"><div className="panel" style={{ background: "var(--action)", color: "var(--action-foreground)", border: 0 }}><b className="s">연말 단가표가 나왔습니다</b><span>12월 1일부터 적용됩니다.</span></div></S>
       <G t="창과 시트" />

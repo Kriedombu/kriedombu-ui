@@ -155,7 +155,7 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 
 /* 권고 적용 2026-11-25 「진행해」: 13A 칸 아래 글을 칸 안 글자에 맞춤 · 2A 판 안 정보 표는 바깥 테두리 없음 · 3A 오류 목록은 앞 표시 없음 */
 .textfield [data-slot=description],.textfield [data-slot=field-error],.textfield .description,.textfield .field-error,.select .description,.select .field-error,.number-field .description,.number-field .field-error{padding-inline:calc(var(--i-px) + 1px)!important}
-.panel dl.kv,.disclosure__body dl.kv,.accordion__body dl.kv,.accordion__panel dl.kv,.card dl.kv{border:0;border-radius:0}.panel dl.kv dt{border-radius:0}
+.panel dl.kv,.disclosure__body dl.kv,.accordion__body dl.kv,.accordion__panel dl.kv,.card dl.kv{border:0;border-radius:0}
 .es{list-style:none;padding-inline-start:0}
 
 /* 화살표 여백 B(2026-11-25): 그림 속 빈자리만큼 당김 */
@@ -462,3 +462,7 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 
 /* 2026-11-25 전체 확인 답: 60 합계를 한 줄로 · 69 무채 배지(웹 라이트 gray 4 — 앞 #f9f9f9는 흰 바탕과 1.05) */
 .sbar .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}.sbar .button{flex:none}
+/* 판정 2026-11-25: 1D 판 안의 정보는 줄 사이 선만(이름 칸은 글에 맞춤) · 2B 고치는 구역의 보기도 같은 꼴 · 수정 단추는 한 단계 낮게 */
+:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv{grid-template-columns:fit-content(40%) minmax(0,1fr)}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv :is(dt,dd){background:none;border-color:var(--separator);min-width:0;word-break:keep-all;overflow-wrap:anywhere}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv dt{padding-inline:0 12px}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv dd{padding-inline:0}
+.rvc-sub{display:block}.btn-sm.button{height:28px;min-height:0;padding-inline:10px}[data-d="2"] .btn-sm.button{height:32px;padding-inline:12px}[data-d="3"] .btn-sm.button{height:40px;padding-inline:16px}
+.rvc-act{align-items:center}
