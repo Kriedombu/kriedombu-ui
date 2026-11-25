@@ -446,6 +446,205 @@
     position: absolute;
   }
 
+  /* 17 · 18 — 구획은 24 × 24, 좌우 여백은 상자 하나 */
+  .kui-date-box {
+    display: flex;
+    align-items: center;
+    height: var(--kui-i-h);
+    padding: 0 var(--kui-i-px);
+    overflow: hidden;
+    cursor: text;
+  }
+  .kui-date-input {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    outline: 0;
+  }
+  .kui-date-segment {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border-radius: 3px;
+    outline: 0;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kui-date-segment[data-placeholder="true"] {
+    color: var(--field-placeholder);
+  }
+  .kui-date-segment[data-focused="true"] {
+    background: var(--sel);
+    color: var(--foreground);
+    /* 강제 색에서 지금 구획이 보이게 */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+  .kui-date-literal {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    /* 점을 다음 구획(24)의 왼쪽 빈자리에 얹는다 — 점 뒤가 벌어져 보이지 않게(05 20-15). 구획끼리는 겹치지 않는다 */
+    width: 0.28em;
+    margin-inline-end: max(-0.28em, min(0px, calc(2ch - 24px)));
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .kui-date-trigger {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    margin-inline-end: calc(
+      (var(--kui-i-h) - 24px) / 2 - 1px - var(--kui-i-px)
+    );
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    box-shadow: none;
+    color: var(--muted);
+    opacity: 1;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .kui-date-trigger[data-hovered="true"] {
+      color: var(--foreground);
+      background: var(--hover);
+    }
+  }
+  .kui-date-trigger:focus-visible,
+  .kui-date-trigger[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-field[data-readonly="true"] .kui-date-trigger {
+    cursor: default;
+  }
+  .kui-field[data-readonly="true"]:not([data-pending-field="true"])
+    .kui-date-trigger
+    svg {
+    opacity: 0.5;
+  }
+  .kui-date-popover {
+    padding: var(--kui-card-p);
+    /* HeroUI의 --overlay-shadow는 그림자 한 벌, 테마의 것은 색이라 그림자가 사라진다 — 색 역할로 다시 적는다 */
+    box-shadow:
+      0 2px 8px var(--overlay-shadow),
+      0 14px 28px var(--overlay-shadow);
+    overflow-y: auto;
+  }
+  .kui-calendar {
+    width: 252px;
+    max-width: 100%;
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+  }
+  .kui-calendar-title {
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+  }
+  .kui-calendar-nav {
+    border-radius: var(--kui-c-r);
+    background: transparent;
+    box-shadow: none;
+    color: var(--foreground);
+    transform: none !important;
+    transition: none;
+  }
+  @media (hover: hover) {
+    .kui-calendar-nav[data-hovered="true"] {
+      background: var(--hover);
+      color: var(--foreground);
+    }
+  }
+  .kui-calendar-nav[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .kui-calendar-day {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-calendar-cell {
+    box-sizing: border-box;
+    border-radius: var(--kui-c-r);
+    background: transparent;
+    box-shadow: none;
+    color: var(--foreground);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    font-variant-numeric: tabular-nums;
+    transform: none !important;
+    transition: none;
+  }
+  .kui-calendar-cell[data-outside-month="true"] {
+    color: var(--muted);
+  }
+  .kui-calendar-cell[data-today="true"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--field-border);
+    color: var(--foreground);
+  }
+  @media (hover: hover) {
+    .kui-calendar-cell[data-hovered="true"]:not([data-selected="true"]) {
+      background: var(--hover);
+    }
+  }
+  .kui-calendar-cell[data-pressed="true"]:not([data-disabled="true"]) {
+    background: var(--sel);
+  }
+  .kui-calendar-cell[data-selected="true"] {
+    background: var(--sel);
+    box-shadow: inset 0 0 0 1px var(--sel-border);
+    color: var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-calendar-cell[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+    z-index: 1;
+  }
+  .kui-date-range {
+    container: kui / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-date-range-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+  /* 나란히는 부모 360부터(05 20-19) */
+  @container kui (min-width: 360px) {
+    .kui-date-range-row {
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+  }
+  .kui-date-range[data-warning="true"] .kui-box.kui-box {
+    border-color: var(--warning-soft-foreground);
+    background: var(--warning-soft);
+  }
+  .kui-date-range[data-disabled="true"] > .kui-field-notes,
+  .kui-date-range[data-disabled="true"] > .kui-field-label {
+    opacity: 0.5;
+  }
+
   /* 폼 틀(0-5) — 칸 사이와 단추 앞은 --k(05 폼 간격 1A) */
   .kui-form,
   .kui-form-section {
@@ -487,6 +686,14 @@
     }
     .kui-field[data-disabled="true"] .kui-box {
       border-color: GrayText;
+    }
+    .kui-calendar-cell[data-selected="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .kui-calendar-cell[data-today="true"]:not([data-selected="true"]) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
   }
 }

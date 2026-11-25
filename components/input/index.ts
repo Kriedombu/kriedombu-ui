@@ -5,6 +5,13 @@ export {
   type AmountProblem,
 } from "./AmountInput.tsx"
 export { type CountProps } from "./CharacterCount.tsx"
+export { dateRangeText, dateText } from "./date-text.ts"
+export { DateField, type DateFieldProps } from "./DateField.tsx"
+export {
+  DateRange,
+  type DateRangeProps,
+  type DateRangeValue,
+} from "./DateRange.tsx"
 export { Field, type FieldProps } from "./Field.tsx"
 export {
   FieldLinks,
