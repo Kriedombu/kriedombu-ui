@@ -8,3 +8,4 @@ pnpm-lock.yaml
 # 리서치 원자료 · 도구(화면 코드 아님) · 생성 파일(계약에서 만든 타입)
 research/
 lib/api/schema.d.ts
+.claude/

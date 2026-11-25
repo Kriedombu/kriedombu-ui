@@ -73,6 +73,7 @@ const eslintConfig = defineConfig([
     "research/**",
     "외부검토/**",
     "dist/**",
+    ".claude/**",
     "lib/api/schema.d.ts",
   ]),
 ])

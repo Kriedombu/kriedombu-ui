@@ -53,3 +53,4 @@ next-env.d.ts
 /playwright-report/
 # 상태 캡처(pnpm capture — scripts/capture-states.mjs · CAPTURE_OUT 기본)
 /.captures/
+.claude/worktrees/
