@@ -132,3 +132,9 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 
 /* 세 프로젝트 요구(2026-11-25): 파일 선택이 Tab으로 닿게 · 비밀번호 보기 · 나눔 선택은 하나 고르는 묶음 */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}label:has(>.vh:focus-visible){outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}.pwb{display:grid;place-items:center;width:24px;height:24px;border:0;padding:0;background:none;color:var(--muted);border-radius:4px;cursor:pointer}.pwb:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+
+/* 판정 2026-11-25 13시: 3B 카드 폭은 화면이 작게 · 보통 · 크게를 고르고 끝까지 채움 · 4B 정보 표 테두리 + 회색 이름 칸 · 6B 빈 화면 왼쪽 점선 · 7B 목록 앞 체크 */
+.cards,[data-d="1"] .cards,[data-d="2"] .cards,[data-d="3"] .cards{--cw:200px;max-width:none}.cards.cs-s,[data-d] .cards.cs-s{--cw:150px}.cards.cs-l,[data-d] .cards.cs-l{--cw:270px}
+dl.kv{grid-template-columns:minmax(96px,max-content) 1fr;gap:0;border:1px solid var(--border);border-radius:var(--c-r);overflow:hidden}dl.kv dt,dl.kv dd{padding:8px 12px;border-bottom:1px solid var(--border)}dl.kv dt{background:var(--surface-secondary)}dl.kv>:nth-last-child(-n+2){border-bottom:0}
+.empty{justify-items:start;text-align:start;border:1px dashed #8d8d8d;border-radius:var(--card-r);padding:24px}.empty>svg{display:none}[data-theme=dark] .empty{border-color:#6e6e6e}
+ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;padding-inline-start:24px}ul.ul>li::before{content:"";position:absolute;left:5px;top:calc((var(--b-lh,20px) - 11px)/2 - 1px);width:5px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
