@@ -126,3 +126,6 @@ hr{border:0;border-top:1px solid var(--separator);margin:0;width:100%}
 
 /* 표 가로 넘침 — 대런 어드민 그대로: 넘치는 쪽 24px가 바래진다(사용자 09시) */
 .sshadow{width:100%;min-width:0;overflow-x:auto}.table__content{min-width:max-content}.only-l .table__content{min-width:100%}
+
+/* 사용자 판정: 상세 단추는 글 길이 · 아래 내용은 펼치고 접음 · 요약 판 단추는 판에 꽉. 규칙: 판(320 이하)과 폰에서만 꽉 채운다 */
+.dt{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);align-items:start}.w448{max-width:448px;width:100%}.cta{display:flex;gap:8px;flex-wrap:wrap}.gal{max-width:none}@container w (min-width:760px){.dt{grid-template-columns:1fr 1fr;gap:40px}.stk{position:sticky;top:64px}}@container w (max-width:480px){.cta{display:grid;grid-template-columns:1fr 1fr}.cta .button{width:100%}}
