@@ -101,6 +101,9 @@
     flex: none;
     margin-top: calc((var(--kui-b-lh) - 16px) / 2);
     border: 1px solid var(--field-border);
+    /* 견본에서 잰 값 — HeroUI rounded-md는 --radius에 묶여 앱마다 달라진다 */
+    border-radius: 4.5px;
+    outline: none;
     background: var(--surface);
     color: var(--accent-foreground);
     box-shadow: none;
@@ -261,6 +264,7 @@
     margin-top: calc((var(--kui-b-lh) - 20px) / 2);
     border: 1px solid var(--field-border);
     border-radius: 50%;
+    outline: none;
     background: transparent;
     color: transparent;
     box-shadow: none;
@@ -674,7 +678,7 @@
     min-width: 24px;
     max-width: 100%;
     min-height: calc(var(--kui-c-h) - 4px);
-    padding-inline: var(--kui-i-px);
+    padding-inline: calc(var(--kui-i-px) - 1px);
     border: 1px solid transparent;
     border-radius: calc(var(--kui-c-r) - 2px);
     color: var(--muted);

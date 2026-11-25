@@ -56,6 +56,7 @@ const checkbox = {
         await t.open({ theme: "web", mode })
         const a = await t.rect(box("one"))
         t.eq([a.w, a.h], [16, 16], "네모")
+        t.eq(await t.css(box("one"), "border-radius"), "4.5px", "모서리")
         await t.$(box("one")).click()
         t.ok(await on(t, input("one")), "네모 누름")
         t.eq(await t.rect(box("one")), a, "켠 네모")
