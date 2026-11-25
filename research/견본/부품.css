@@ -466,3 +466,5 @@ ul.ul{list-style:none;padding:0;display:grid;gap:8px}ul.ul>li{position:relative;
 :is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv{grid-template-columns:fit-content(40%) minmax(0,1fr)}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv :is(dt,dd){background:none;border-color:var(--separator);min-width:0;word-break:keep-all;overflow-wrap:anywhere}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv dt{padding-inline:0 12px}:is(.panel,.disclosure__body,.accordion__body,.accordion__panel,.card) dl.kv dd{padding-inline:0}
 .rvc-sub{display:block}.btn-sm.button{height:28px;min-height:0;padding-inline:10px}[data-d="2"] .btn-sm.button{height:32px;padding-inline:12px}[data-d="3"] .btn-sm.button{height:40px;padding-inline:16px}
 .rvc-act{align-items:center}
+/* 판정 C(2026-11-25 23시): 다크 테두리 단추의 선은 판과 2.2 */
+:root[data-tm=web-dark]{--control-line:#53574f}:root[data-tm=admin-dark]{--control-line:#4e5546}

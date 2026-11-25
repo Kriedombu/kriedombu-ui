@@ -83,6 +83,7 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   for (const k of ["foreground", "default-foreground", "default-soft-foreground", "field-foreground", "nav-foreground", "th-foreground"]) set(k, N[11])
   set("border", N[5]); set("chrome-line", N[5]); set("control-line", dark ? N[6] : N[5]); set("separator", N[4])
   set("field-background", dark && v === 1 ? N[1] : card); set("field-border", until(N[8], [card, page], 3.05, dark)); set("control-bg", card)
+  if (v === 2 && dark) set("control-line", until(R["control-line"], [card, page], 2.2, true)) // R13 다크 테두리 단추의 선(판정 C)
   // 상태 회색(8A 무채) — v2 R3: 놓이는 바탕(쪽 · 판) 모두와 2 이상 갈릴 때까지 한 단계씩
   const gr = v === 2 && tint && !gray ? N.map((x) => { const [l, c] = lch(x); return hex(l, Math.max(c, dark ? lch(card)[1] : lch(page)[1] * .6), sH) }) : RX.gray[mode], // 8A 무채(기본) · tint = 물든 회색
      pick = (from, grounds, min) => { for (let i = from; i < 9; i++) if (grounds.every((g) => dE(gr[i], g) >= min)) return gr[i]; return gr[8] }
@@ -135,6 +136,7 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   if (!dark && hct(fill)[2] < 19) P.push(["너무 셈", `단추가 거의 검정(톤 ${hct(fill)[2].toFixed(0)})`])
   if (dE(ink, N[11]) < 2) P.push(["너무 셈", `링크와 본문이 같은 색(거리 ${dE(ink, N[11]).toFixed(1)})`])
   if (dark && lch(N[11])[0] > .925) P.push(["너무 셈", `다크 본문이 너무 밝음(${lch(N[11])[0].toFixed(2)})`])
+  if (dark && cr(R["control-line"], card) < 2.15) P.push(["바탕에 묻힘", `다크 테두리 단추의 선 ${cr(R["control-line"], card).toFixed(2)}`])
   const pc = gray ? 0 : lch(page)[1]; if (!dark && pc > .0125) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`]); if (dark && pc > .02) P.push(["바탕이 진함", `쪽 바탕 채도 ${pc.toFixed(3)}`])
   if (dark && !gray && sH > 35 && sH < 115 && pc > .008) P.push(["탁함", `다크 바탕이 올리브 · 갈색으로 탁함(채도 ${pc.toFixed(3)})`])
   if (dark && lch(ink)[1] > .13) P.push(["형광빛", `다크 링크 채도 ${lch(ink)[1].toFixed(2)}`])
