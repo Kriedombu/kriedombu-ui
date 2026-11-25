@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState, type MouseEvent } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import {
   BusyNote,
@@ -86,38 +87,42 @@ export default function ProgressDemo() {
       <Section id="nav" title="이동 막대">
         <output data-testid="here">{here || "처음"}</output>
         <div className="demo-row">
-          <a
+          <Link
+            prefetch={false}
             className="inline-block py-1 underline"
             href="/parts/progress?go=fast"
             data-testid="fast"
             onClick={after(60, "/parts/progress?go=fast")}
           >
             빠른 이동
-          </a>
-          <a
+          </Link>
+          <Link
+            prefetch={false}
             className="inline-block py-1 underline"
             href="/parts/progress?go=slow"
             data-testid="slow"
             onClick={after(3000, "/parts/progress?go=slow")}
           >
             느린 이동(3초)
-          </a>
-          <a
+          </Link>
+          <Link
+            prefetch={false}
             className="inline-block py-1 underline"
             href="/parts/progress?go=never"
             data-testid="never"
             onClick={after(null, "")}
           >
             응답 없는 이동
-          </a>
-          <a
+          </Link>
+          <Link
+            prefetch={false}
             className="inline-block py-1 underline"
             href="/parts/progress?go=other"
             data-testid="other"
             onClick={after(null, "")}
           >
             다른 응답 없는 이동
-          </a>
+          </Link>
           <ButtonLink href="/parts/mark" variant="outline" data-testid="real">
             진짜 이동
           </ButtonLink>
@@ -149,9 +154,13 @@ export default function ProgressDemo() {
           >
             내려받기
           </a>
-          <a className="inline-block py-1 underline" href="/parts/progress">
+          <Link
+            prefetch={false}
+            className="inline-block py-1 underline"
+            href="/parts/progress"
+          >
             같은 주소
-          </a>
+          </Link>
           <a className="inline-block py-1 underline" href="#nav-hash">
             해시
           </a>
