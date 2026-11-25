@@ -5,7 +5,7 @@ export {
   type AmountProblem,
 } from "./AmountInput.tsx"
 export { type CountProps } from "./CharacterCount.tsx"
-export { dateRangeText, dateText } from "./date-text.ts"
+export { dateRangeText, dateText, timeText } from "./date-text.ts"
 export { DateField, type DateFieldProps } from "./DateField.tsx"
 export {
   DateRange,
@@ -31,4 +31,8 @@ export {
   fitQuantity,
   type QuantityFieldProps,
 } from "./QuantityField.tsx"
+export { OTPField, type OTPFieldProps } from "./OTPField.tsx"
+export { SearchField, type SearchFieldProps } from "./SearchField.tsx"
+export { Slider, type SliderProps } from "./Slider.tsx"
 export { TextArea, type TextAreaProps } from "./TextArea.tsx"
+export { TimeField, type TimeFieldProps } from "./TimeField.tsx"

@@ -87,6 +87,15 @@ export const ko = {
     incomplete: "날짜를 모두 입력해 주십시오",
     today: "오늘",
   },
+  time: {
+    incomplete: "시각을 모두 입력해 주십시오",
+    outOfRange: (min?: string, max?: string) =>
+      min && max
+        ? `${min} - ${max} 사이의 시각을 입력해 주십시오`
+        : min
+          ? `${min}부터의 시각을 입력해 주십시오`
+          : `${max}까지의 시각을 입력해 주십시오`,
+  },
   dateRange: {
     from: "시작일",
     to: "종료일",
@@ -97,6 +106,11 @@ export const ko = {
     over: (v: number, max: number) =>
       `${n(max)}자를 넘었습니다. ${n(v)}자입니다.`,
     ok: (max: number) => `${n(max)}자 안입니다.`,
+  },
+  search: {
+    submit: "검색",
+    clear: "검색어 삭제",
+    fieldLabel: "검색 종류",
   },
   password: {
     reveal: "비밀번호 보기",

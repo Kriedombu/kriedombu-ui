@@ -2,8 +2,7 @@
 
 // 날짜 입력(명세 17) — 구획(년 · 월 · 일), withCalendar면 달력 판
 //  - 중복 id: react-aria DateField의 GroupContext를 HeroUI DateField.Group과 그 안 DateInput이 둘 다 읽는다 — 달력 없는 꼴의 바깥 상자는 평범한 div
-//  - 보이는 꼴 2026.11.25 · 값은 ISO 글. 일부만 채우면 값은 ""이고 글은 남는다(05 20-17) — react-aria는 구획 하나를 지워도 옛 값을 알리지 않고 지키므로
-//    안쪽 값(inner)과 앱에 알린 글(text)을 따로 둔다
+//  - 보이는 꼴 2026.11.25 · 값은 ISO 글. 일부만 채운 값 · 붙기 전 잠금 · 낼 때의 오류는 segment-field.tsx
 import {
   endOfWeek,
   isSameDay,
@@ -17,28 +16,15 @@ import {
   DatePicker as HeroDatePicker,
 } from "@heroui/react"
 import { Calendar as CalendarIcon } from "lucide-react"
-import {
-  useContext,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react"
-import { flushSync } from "react-dom"
+import { useContext, useId, useRef, useState, type ReactNode } from "react"
 import {
   CalendarStateContext,
-  DateFieldStateContext,
-  DateInput,
-  DateSegment,
   Group,
   useLocale,
   type DateValue,
 } from "react-aria-components"
 
 import { useTimeZone } from "../behavior/aria-router.tsx"
-import { focusFirstError } from "../behavior/forms.ts"
-import { useReady } from "../behavior/use-ready.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import type { DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
@@ -52,6 +38,7 @@ import {
   type FieldCommonProps,
 } from "./field-parts.tsx"
 import { FieldLive, rootDomProps } from "./field-shell.tsx"
+import { SegmentInput, useSegmentValue } from "./segment-field.tsx"
 import { useFieldLive } from "./use-field-live.ts"
 
 export type DateFieldProps = DomProps &
@@ -66,59 +53,6 @@ export type DateFieldProps = DomProps &
     minValue?: string
     maxValue?: string
   }
-
-type Segment = Parameters<Parameters<typeof DateInput>[0]["children"]>[0]
-
-/** 구획의 지금 — "" 빔 · partial 일부 · ISO 다 참 · null 없는 날짜를 치는 중 */
-function useDateStatus() {
-  const state = useContext(DateFieldStateContext)
-  if (!state) return null
-  const parts = state.segments.filter((s) => s.isEditable)
-  const blank = parts.filter((s) => s.isPlaceholder).length
-  if (blank === parts.length) return ""
-  if (blank) return "partial"
-  const v = state.value
-  if (!v) return null
-  const same = parts.every(
-    (s) => Number(s.text) === v[s.type as "year" | "month" | "day"]
-  )
-  return same ? (readDate(v.toString().slice(0, 10))?.toString() ?? null) : null
-}
-
-function Part({
-  segment,
-  onStatus,
-}: {
-  segment: Segment
-  onStatus: (status: string | null) => void
-}) {
-  const status = useDateStatus()
-  const isYear = segment.type === "year"
-  const told = useRef(onStatus)
-  useEffect(() => {
-    told.current = onStatus
-  })
-  useEffect(() => {
-    if (isYear) told.current(status)
-  }, [isYear, status])
-  if (segment.type === "literal") {
-    // 한국어 로캘의 「2026. 11. 25.」 — 점 뒤 빈칸과 끝 점을 뺀다
-    const text = segment.text.trim()
-    if (text === "." && segment.text === ".") return null
-    return (
-      <span aria-hidden="true" className="kui-date-literal">
-        {text}
-      </span>
-    )
-  }
-  return (
-    <DateSegment
-      segment={segment}
-      className="kui-date-segment"
-      data-focus-target={isYear ? "" : undefined}
-    />
-  )
-}
 
 /** Home · End는 주의 처음 · 끝(APG · 명세 17) — react-aria 1.21.1은 달의 처음 · 끝으로 간다(실측) */
 function WeekKeys({ children }: { children: ReactNode }) {
@@ -246,7 +180,6 @@ export function DateField({
 }: DateFieldProps) {
   const copy = useCopy().date
   const scope = useScopeAttrs()
-  const ready = useReady()
   const ariaLabel = rest["aria-label"] as string | undefined
   assertField(
     { label, "aria-label": ariaLabel, isRequired, isOptional },
@@ -255,84 +188,45 @@ export function DateField({
   const noteId = `${useId()}-note`
   const rootRef = useRef<HTMLDivElement>(null)
 
-  const [inner, setInner] = useState<DateValue | null>(() =>
-    readDate(value ?? defaultValue)
-  )
-  /** 앱에 알린 글 */
-  const [text, setText] = useState(() => inner?.toString() ?? "")
-  const [seen, setSeen] = useState(value)
-  if (value !== undefined && value !== seen) {
-    setSeen(value)
-    const next = readDate(value)
-    if ((next?.toString() ?? "") !== text) {
-      setText(next?.toString() ?? "")
-      setInner(next)
-    }
-  }
-  const [partial, setPartial] = useState(false)
-  /** 일부만 채운 채 냈다 · 범위 밖인 채 떠났다 */
-  const [tried, setTried] = useState(false)
-  const [left, setLeft] = useState(false)
   const [isOpen, setOpen] = useState(false)
   const zone = useTimeZone()
   const [now, setNow] = useState<CalendarDate | null>(null)
-
-  const outside = (v: string) => {
+  const isOutside = (v: string) => {
     const d = readDate(v)
-    const min = readDate(minValue)
-    const max = readDate(maxValue)
+    const lo = readDate(minValue)
+    const hi = readDate(maxValue)
     return Boolean(
-      d && ((min && d.compare(min) < 0) || (max && d.compare(max) > 0))
+      d && ((lo && d.compare(lo) < 0) || (hi && d.compare(hi) > 0))
     )
   }
-  const onStatus = (status: string | null) => {
-    if (status === null) return
-    const isPart = status === "partial"
-    if (isPart !== partial) setPartial(isPart)
-    if (!isPart && tried) setTried(false)
-    const next = isPart ? "" : status
-    if (!outside(next) && left) setLeft(false)
-    if (next === text) return
-    setText(next)
-    onChange?.(next)
-  }
-
-  // 붙기 전에 초점을 둔 구획 — 웹킷은 초점이 있는 채 편집할 수 있게 바뀐 요소에 글을 넣지 못한다. 다시 초점을 준다
-  useEffect(() => {
-    const el = document.activeElement
-    if (!ready || !(el instanceof HTMLElement)) return
-    if (!el.isContentEditable || !rootRef.current?.contains(el)) return
-    el.blur()
-    el.focus({ preventScroll: true })
-  }, [ready])
-
-  // 낼 때 — 일부만 채운 날짜는 값이 ""라 앱이 알 수 없다. 오류를 바로 그려 focusFirstError가 찾게 하고 브라우저가 내는 것은 막는다
-  useEffect(() => {
-    if (!partial) return
-    const submit = (e: Event) => {
-      const f = e.target
-      const root = rootRef.current
-      if (!(f instanceof HTMLFormElement) || !root) return
-      if (!f.contains(root) && (!form || f.id !== form)) return
-      flushSync(() => setTried(true))
-      e.preventDefault()
-      setTimeout(() => {
-        if (!document.activeElement?.closest('[data-invalid="true"]'))
-          focusFirstError(f)
-      })
-    }
-    document.addEventListener("submit", submit, true)
-    return () => document.removeEventListener("submit", submit, true)
-  }, [partial, form])
+  const {
+    ready,
+    inner,
+    setInner,
+    text,
+    onStatus,
+    isIncomplete,
+    isOutOfRange,
+    onFocus,
+    onBlur: onLeave,
+  } = useSegmentValue<DateValue>({
+    value,
+    defaultValue,
+    read: readDate,
+    write: (d) => d.toString(),
+    isOutside,
+    onChange,
+    form,
+    rootRef,
+  })
 
   const min = dateText(minValue) || undefined
   const max = dateText(maxValue) || undefined
-  const own =
-    partial && tried
-      ? copy.incomplete
-      : left && outside(text)
-        ? copy.outOfRange(min, max)
-        : undefined
+  const own = isIncomplete
+    ? copy.incomplete
+    : isOutOfRange
+      ? copy.outOfRange(min, max)
+      : undefined
   const error = own ?? errorMessage
   const help =
     description === undefined && (min || max)
@@ -374,10 +268,9 @@ export function DateField({
     isInvalid,
     validationBehavior: "aria" as const,
     autoComplete,
-    // 들어올 때 — 범위 안이면 다시 떠날 때까지 치는 중의 날짜를 오류로 보지 않는다
-    onFocus: () => setLeft((was) => was && outside(text)),
+    onFocus,
     onBlur: () => {
-      setLeft(true)
+      onLeave()
       onBlur?.()
     },
   }
@@ -389,11 +282,7 @@ export function DateField({
       hideRequiredMark={hideRequiredMark}
     />
   )
-  const input = (
-    <DateInput className="kui-date-input">
-      {(segment) => <Part segment={segment} onStatus={onStatus} />}
-    </DateInput>
-  )
+  const input = <SegmentInput onStatus={onStatus} />
   const foot = (
     <>
       <FieldNote

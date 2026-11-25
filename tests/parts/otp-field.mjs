@@ -1,0 +1,339 @@
+// 25 OTPField — 명세 25의 시험 줄과 유즈케이스 UC-25
+import {
+  DENSITIES,
+  THEMES,
+  beforeHydration,
+  described,
+} from "../input-tools.mjs"
+
+const input = (t, id) => t.page.locator(`[data-testid="${id}"] input`)
+const slots = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-otp-slot`)
+const shown = async (t, id) =>
+  (await slots(t, id).allTextContents()).map((x) => x || "_").join("")
+const paste = (t, id, text) =>
+  input(t, id).evaluate((el, v) => {
+    el.focus()
+    const d = new DataTransfer()
+    d.setData("text/plain", v)
+    const e = new ClipboardEvent("paste", {
+      clipboardData: d,
+      bubbles: true,
+      cancelable: true,
+    })
+    if (e.clipboardData?.getData("text/plain") !== v)
+      Object.defineProperty(e, "clipboardData", { value: d })
+    el.dispatchEvent(e)
+  }, text)
+
+export default {
+  slug: "otp-field",
+  tests: {
+    "UC-25-01 여섯 자리를 침 — 차례로 참 · 고리 하나 · onComplete 한 번 · 폼은 나가지 않음":
+      async (t) => {
+        await t.open()
+        await input(t, "a").focus()
+        for (const [i, c] of [..."123456"].entries()) {
+          t.eq(
+            await slots(t, "a").evaluateAll(
+              (x) =>
+                x.filter(
+                  (y) =>
+                    getComputedStyle(y).outlineWidth === "2px" &&
+                    getComputedStyle(y).outlineStyle === "solid"
+                ).length
+            ),
+            1,
+            `${i} 고리 하나`
+          )
+          t.eq(
+            await slots(t, "a").evaluateAll((x) =>
+              x.findIndex((y) => y.dataset.active === "true")
+            ),
+            i,
+            `${i} 지금 자리`
+          )
+          await t.page.keyboard.type(c)
+          await t.wait(80)
+        }
+        t.eq(await shown(t, "a"), "123456", "보임")
+        t.eq(await t.$("@done").textContent(), "123456", "onComplete")
+        t.eq(
+          await t.$("@log").textContent(),
+          "1|12|123|1234|12345|123456",
+          "onChange"
+        )
+        t.eq(await t.$("@sent").textContent(), "0", "폼")
+      },
+    "UC-25-02 빈칸 · 하이픈이 섞인 붙여 넣기 · 넘치면 앞 여섯 · 글자는 버림":
+      async (t) => {
+        for (const [v, want] of [
+          ["123 456", "123456"],
+          ["123-456", "123456"],
+          ["12345678", "123456"],
+          ["a1b2c3", "123___"],
+        ]) {
+          await t.open()
+          await paste(t, "a", v)
+          await t.wait(120)
+          t.eq(await shown(t, "a"), want, v)
+          t.eq(
+            await t.$("@done").textContent(),
+            want === "123456" ? want : "",
+            `${v} 끝`
+          )
+        }
+      },
+    "UC-25-03 Backspace — 앞 자리부터 하나씩": async (t) => {
+      await t.open()
+      await input(t, "a").focus()
+      await t.page.keyboard.type("123", { delay: 40 })
+      for (const want of ["12____", "1_____", "______", "______"]) {
+        await t.page.keyboard.press("Backspace")
+        await t.wait(80)
+        t.eq(await shown(t, "a"), want, want)
+      }
+    },
+    "UC-25-04 · 05 자동 채움 · 숫자 자판 · 입력은 하나 · 이름과 설명": async (
+      t
+    ) => {
+      await t.open()
+      const el = input(t, "a")
+      t.eq(await el.count(), 1, "입력 하나")
+      t.eq(
+        [
+          await el.getAttribute("autocomplete"),
+          await el.getAttribute("inputmode"),
+          await el.getAttribute("aria-required"),
+        ],
+        ["one-time-code", "numeric", "true"],
+        "속성"
+      )
+      t.ok(
+        await t.page
+          .getByRole("textbox", { name: "인증번호", exact: true })
+          .first()
+          .count(),
+        "이름"
+      )
+      t.eq(await described(el), "문자로 받은 숫자 6자리입니다.", "설명")
+      t.ok(
+        await t.page
+          .getByRole("textbox", { name: "이름표 없는 인증번호" })
+          .count(),
+        "aria-label"
+      )
+      t.eq(
+        await slots(t, "a").evaluateAll((x) =>
+          x.every(
+            (y) => !y.getAttribute("role") && !y.getAttribute("aria-label")
+          )
+        ),
+        true,
+        "자리마다 이름 없음"
+      )
+      // 문자 자동 채움은 값을 한 번에 넣고 input 사건을 낸다
+      await el.evaluate((x) => {
+        Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          "value"
+        ).set.call(x, "654321")
+        x.dispatchEvent(new Event("input", { bubbles: true }))
+      })
+      await t.wait(120)
+      t.eq(await shown(t, "a"), "654321", "한 번에")
+      t.eq(await t.$("@done").textContent(), "654321", "끝")
+      await t.$('[data-testid="four"] label').click()
+      t.ok(
+        await input(t, "four").evaluate((x) => x === document.activeElement),
+        "이름표를 누르면 초점"
+      )
+    },
+    "UC-25-06 확인 중 잠김(모양 그대로) · 거절 — 초점과 오류 · 비활성 + 오류":
+      async (t) => {
+        await t.open({ theme: "web" })
+        await input(t, "check").focus()
+        await t.page.keyboard.type("111111", { delay: 30 })
+        await t.$("@go").click()
+        await t.wait(100)
+        await input(t, "check").focus()
+        await t.page.keyboard.press("Backspace")
+        await t.page.keyboard.type("9")
+        await t.wait(80)
+        t.eq(await shown(t, "check"), "111111", "확인 중 값")
+        t.eq(await t.css("@check", "opacity"), "1", "흐리지 않음")
+        await t.page.evaluate(() => document.activeElement.blur())
+        await t.wait(800)
+        t.ok(
+          await input(t, "check").evaluate((x) => x === document.activeElement),
+          "초점"
+        )
+        t.eq(
+          await described(input(t, "check")),
+          "인증번호가 맞지 않습니다.",
+          "설명"
+        )
+        t.eq(await shown(t, "check"), "111111", "친 번호가 남음")
+        t.eq(await t.css("@s-disabled-invalid", "opacity"), "0.5", "흐림")
+        t.eq(
+          await t.css(
+            '[data-testid="s-disabled-invalid"] .kui-otp-slot',
+            "opacity"
+          ),
+          "1",
+          "두 번 흐리지 않음"
+        )
+        t.ok(await input(t, "s-disabled").isDisabled(), "비활성")
+      },
+    "UC-25-07 글자 · 한글은 버림 · 네 자리 · 다시 다 채우면 다시 알림": async (
+      t
+    ) => {
+      await t.open()
+      await input(t, "a").focus()
+      await t.page.keyboard.type("a", { delay: 30 })
+      await t.page.keyboard.insertText("가")
+      await t.wait(80)
+      t.eq(await shown(t, "a"), "______", "버림")
+      t.eq(await slots(t, "four").count(), 4, "네 자리")
+      await t.page.keyboard.type("123456", { delay: 40 })
+      await t.page.keyboard.press("Backspace")
+      await t.wait(80)
+      await t.page.keyboard.type("7")
+      await t.wait(80)
+      t.eq(await t.$("@done").textContent(), "123456|123457", "두 번")
+    },
+    "UC-25-08 · 05 20-32 자리 폭 · 높이 · 사이 8, 좁으면 사이 4 · 폭이 줄고 높이는 그대로 · 넘침 0":
+      async (t) => {
+        for (const [d, h] of [
+          ["compact", 32],
+          ["regular", 40],
+          ["roomy", 48],
+        ]) {
+          await t.open({ density: d })
+          const r = await slots(t, "a").evaluateAll((x) =>
+            x.map((y) => {
+              const b = y.getBoundingClientRect()
+              return { x: b.x, w: b.width, h: b.height, right: b.right }
+            })
+          )
+          for (const [i, s] of r.entries()) {
+            t.eq([s.w, s.h], [h, h], `${d} 자리 ${i}`)
+            if (i) t.near(s.x - r[i - 1].right, 8, 0.05, `${d} 사이 ${i}`)
+          }
+          for (const w of [256, 280, 288]) {
+            const q = await slots(t, `w-${w}`).evaluateAll((x) =>
+              x.map((y) => {
+                const b = y.getBoundingClientRect()
+                return { x: b.x, w: b.width, h: b.height, right: b.right }
+              })
+            )
+            t.ok(q[5].right - q[0].x <= w + 0.05, `${d} ${w} 들어감`)
+            t.ok(
+              q.every((s) => s.w >= 24 && s.h === h),
+              `${d} ${w} 최소 24 · 높이`
+            )
+            const gap = q[1].x - q[0].right
+            const fits = h * 6 + 40 <= w
+            t.near(
+              gap,
+              fits ? 8 : Math.min(8, Math.max(4, (w - h * 6) / 5)),
+              0.05,
+              `${d} ${w} 사이`
+            )
+          }
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ density: d })
+            t.eq(await t.overflow(), 0, `${d} ${w} 넘침`)
+          }
+          await t.page.setViewportSize({ width: 1280, height: 900 })
+        }
+      },
+    "상태 색 — 네 테마 × 세 밀도 · 올림": async (t) => {
+      for (const th of THEMES)
+        for (const density of DENSITIES) {
+          await t.open({ ...th, density })
+          for (const [n, line] of [
+            ["empty", "field-border"],
+            ["part", "field-border"],
+            ["invalid", "danger"],
+            ["pending", "field-border"],
+            ["disabled", "field-border"],
+          ])
+            t.eq(
+              [
+                await t.css(
+                  `[data-testid="s-${n}"] .kui-otp-slot`,
+                  "background-color"
+                ),
+                await t.css(
+                  `[data-testid="s-${n}"] .kui-otp-slot`,
+                  "border-top-color"
+                ),
+              ],
+              [
+                await t.token(`@s-${n}`, "surface"),
+                await t.token(`@s-${n}`, line),
+              ],
+              `${th.theme}-${th.mode} ${density} ${n}`
+            )
+        }
+      await t.$('[data-testid="s-empty"] .kui-otp-slot').hover({ force: true })
+      t.eq(
+        await t.css(
+          '[data-testid="s-empty"] .kui-otp-slot',
+          "border-top-color"
+        ),
+        await t.token("@s-empty", "muted"),
+        "올림"
+      )
+    },
+    "UC-25-09 움직임 줄이기 — 커서 · 글자의 움직임 없음": Object.assign(
+      async (t) => {
+        await t.open()
+        await input(t, "a").focus()
+        await t.wait(120)
+        t.ok(
+          await t.page
+            .locator('[data-testid="a"] .kui-otp-slot *')
+            .evaluateAll((x) =>
+              x.every((y) => {
+                const s = getComputedStyle(y)
+                return (
+                  s.animationName === "none" ||
+                  parseFloat(s.animationDuration) < 0.02
+                )
+              })
+            ),
+          "움직임"
+        )
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
+    "강제 색 — 자리 테두리와 지금 자리가 갈림": Object.assign(
+      async (t) => {
+        if (t.engine === "webkit") return
+        await t.open()
+        await input(t, "a").focus()
+        await t.wait(80)
+        t.eq(
+          await slots(t, "a").evaluateAll((x) => [
+            getComputedStyle(x[0]).outlineStyle,
+            getComputedStyle(x[1]).borderTopStyle,
+          ]),
+          ["solid", "solid"],
+          "고리 · 테두리"
+        )
+      },
+      { context: { forcedColors: "active" } }
+    ),
+    "05 20-5 붙기 전에 친 번호가 남고 onChange 한 번": async (t) => {
+      await beforeHydration(t, "otp-field", async () => {
+        await input(t, "early").focus()
+        await t.page.keyboard.type("1234")
+      })
+      await t.wait(200)
+      t.eq(await t.$("@early-out").textContent(), "1234|1", "알림")
+      t.eq(await shown(t, "early"), "1234__", "자리")
+    },
+  },
+}

@@ -66,10 +66,17 @@ export function FieldLabel({
   isOptional,
   hideRequiredMark,
   isHidden,
+  htmlFor,
+  id,
 }: Pick<
   FieldCommonProps,
   "label" | "isRequired" | "isOptional" | "hideRequiredMark"
-> & { isHidden?: boolean }) {
+> & {
+  isHidden?: boolean
+  /** 문맥이 잇지 않는 칸(인증번호) */
+  htmlFor?: string
+  id?: string
+}) {
   const copy = useCopy()
   const mark = useRequiredMark()
   if (!label) return null
@@ -77,6 +84,8 @@ export function FieldLabel({
   const optional = isOptional && mark === "optional"
   return (
     <Label
+      {...(htmlFor && { htmlFor })}
+      {...(id && { id })}
       className={isHidden ? "kui-sr-only" : "kui-field-label"}
       data-star={star ? "" : undefined}
     >
