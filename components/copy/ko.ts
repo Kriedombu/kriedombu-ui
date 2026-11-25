@@ -26,6 +26,29 @@ export const ko = {
     current: (v: string) => `화면 모드: ${v}`,
   },
   // ── 10 단추 · 선택
+  select: {
+    placeholder: "선택해 주십시오",
+    empty: "항목이 없습니다",
+    /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
+    required: "필수",
+    readOnly: "읽기 전용",
+  },
+  sort: { label: "정렬", change: "정렬 변경" },
+  combo: {
+    empty: "일치하는 항목이 없습니다",
+    open: (label: string) => `${label} 보기 열기`.trim(),
+    clear: (label: string) => `${label} 선택 해제`.trim(),
+  },
+  multi: { separator: ", " },
+  filterChips: {
+    applied: "적용된 필터",
+    removeOne: (label: string) => `${label} 필터 해제`,
+    clear: "필터 초기화",
+    undo: "실행 취소",
+    result: "결과",
+    all: "전체",
+    unit: "건",
+  },
   iconButton: {
     pendingName: (label: string, pending: string) => `${label} — ${pending}`,
   },

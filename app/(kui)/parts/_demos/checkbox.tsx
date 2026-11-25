@@ -1,0 +1,280 @@
+"use client"
+
+import { useState } from "react"
+import { Checkbox, CheckboxGroup, focusFirstError, Button } from "kriedombu-ui"
+
+import { EchoForm } from "./_echo-form"
+import { EN60, KO60, Section } from "./_section"
+
+const EVENTS = [
+  {
+    value: "order",
+    label: "주문 상태",
+    help: "승인 · 출고 · 배송이 바뀔 때마다 보냅니다.",
+  },
+  { value: "price", label: "단가 변경", help: "단가표가 바뀌면 보냅니다." },
+  { value: "quote", label: "견적 답변", help: "담당자가 답하면 보냅니다." },
+  {
+    value: "sms",
+    label: "문자 알림",
+    help: "휴대폰 번호를 먼저 등록해 주십시오.",
+    isDisabled: true,
+  },
+]
+const AGREES = ["이용 약관", "개인정보 처리방침", "광고 메일"]
+
+export default function CheckboxDemo() {
+  const [n, setN] = useState(0)
+  const [on, setOn] = useState(false)
+  const [agreed, setAgreed] = useState([true, true, false])
+  const [picked, setPicked] = useState<string[]>([])
+  const [err, setErr] = useState(false)
+  const [consent, setConsent] = useState(false)
+  const [bad, setBad] = useState(false)
+  const all = agreed.every(Boolean)
+  return (
+    <>
+      <Section id="one" title="하나">
+        <div className="demo-col">
+          <Checkbox
+            data-testid="one"
+            isSelected={on}
+            onChange={(v) => {
+              setOn(v)
+              setN((c) => c + 1)
+            }}
+          >
+            로그인 유지
+          </Checkbox>
+          <output data-testid="one-count">{n}</output>
+          <Checkbox defaultSelected data-testid="uncontrolled">
+            광고 메일을 받겠습니다(선택)
+          </Checkbox>
+          <Checkbox description="언제든 해지할 수 있습니다.">
+            도움말이 있는 동의
+          </Checkbox>
+          <Checkbox warningMessage="다음 달부터 적용됩니다.">
+            주의가 있는 동의
+          </Checkbox>
+        </div>
+      </Section>
+      <Section id="all" title="모두 동의 — 일부 켜짐">
+        <div className="demo-col">
+          <Checkbox
+            data-testid="all"
+            isSelected={all}
+            isIndeterminate={!all && agreed.some(Boolean)}
+            onChange={(v) => setAgreed(agreed.map(() => v))}
+          >
+            모두 동의합니다
+          </Checkbox>
+          {AGREES.map((t, i) => (
+            <div key={t} className="demo-row">
+              <Checkbox
+                data-testid={`agree-${i}`}
+                isSelected={agreed[i]}
+                onChange={(v) =>
+                  setAgreed(agreed.map((x, j) => (j === i ? v : x)))
+                }
+              >
+                {t}에 동의합니다
+              </Checkbox>
+              <a href="#all" data-testid={`link-${i}`} data-inline-target="">
+                {t} 보기
+              </a>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="states" title="비활성 · 읽기 전용 · 저장 중 · 오류">
+        <div className="demo-col">
+          <Checkbox isDisabled data-testid="dis">
+            선택할 수 없음
+          </Checkbox>
+          <Checkbox isDisabled defaultSelected>
+            선택한 채 선택할 수 없음
+          </Checkbox>
+          <Checkbox isReadOnly data-testid="ro">
+            읽기 전용
+          </Checkbox>
+          <Checkbox isReadOnly defaultSelected data-testid="ro-on">
+            켜진 읽기 전용
+          </Checkbox>
+          <Checkbox isPending defaultSelected data-testid="pend">
+            저장 중
+          </Checkbox>
+          <Checkbox isInvalid data-testid="inv">
+            오류
+          </Checkbox>
+          <Checkbox isInvalid defaultSelected>
+            켜진 오류
+          </Checkbox>
+          <Checkbox isIndeterminate isInvalid>
+            일부 켜진 오류
+          </Checkbox>
+        </div>
+      </Section>
+      <Section id="consent" title="필수 동의 — 긴 글 · 거절">
+        <form
+          noValidate
+          className="demo-col"
+          data-testid="consent-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const form = e.currentTarget
+            setBad(!consent)
+            if (!consent) requestAnimationFrame(() => focusFirstError(form))
+          }}
+        >
+          <Checkbox
+            data-testid="consent"
+            isRequired
+            isSelected={consent}
+            onChange={(v) => {
+              setConsent(v)
+              if (v) setBad(false)
+            }}
+            description="동의하지 않으면 신청할 수 없습니다."
+            errorMessage={bad && "동의해 주십시오."}
+          >
+            개인정보 수집과 이용에 동의합니다. 접수일부터 1년 동안 보관하고
+            기간이 지나면 자동으로 삭제합니다. 자세한 내용은 개인정보
+            처리방침에서 볼 수 있습니다. (필수)
+          </Checkbox>
+          <div className="demo-row">
+            <Button type="submit">신청</Button>
+          </div>
+        </form>
+      </Section>
+      <Section id="group" title="묶음 — 필수 · 거절 · 두 열">
+        <form
+          noValidate
+          className="demo-col"
+          data-testid="group-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const form = e.currentTarget
+            setErr(!picked.length)
+            if (!picked.length)
+              requestAnimationFrame(() => focusFirstError(form))
+          }}
+        >
+          <CheckboxGroup
+            data-testid="group"
+            label="받을 알림"
+            isRequired
+            columns={2}
+            options={EVENTS}
+            value={picked}
+            onChange={(v) => {
+              setPicked(v)
+              setErr(false)
+            }}
+            description="하나 이상 선택해 주십시오."
+            errorMessage={err && "받을 알림을 하나 이상 선택해 주십시오."}
+          />
+          <output data-testid="group-value">{picked.join(",")}</output>
+          <div className="demo-row">
+            <Button type="submit">저장</Button>
+          </div>
+        </form>
+        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        <div style={{ maxWidth: 500 }}>
+          <CheckboxGroup
+            data-testid="plain"
+            label="좁은 부모"
+            columns={2}
+            options={EVENTS}
+          />
+        </div>
+        <div className="demo-scroll" data-scroll-x="">
+          <div className="demo-box" style={{ width: 639 }}>
+            <CheckboxGroup
+              data-testid="w639"
+              label="639"
+              columns={2}
+              options={EVENTS}
+            />
+          </div>
+          <div className="demo-box" style={{ width: 640 }}>
+            <CheckboxGroup
+              data-testid="w640"
+              label="640"
+              columns={2}
+              options={EVENTS}
+            />
+          </div>
+        </div>
+      </Section>
+      <Section id="group-states" title="묶음의 상태">
+        <div className="demo-col">
+          <CheckboxGroup
+            data-testid="g-ro"
+            label="읽기 전용"
+            isReadOnly
+            defaultValue={["order"]}
+            options={EVENTS.slice(0, 2)}
+          />
+          <CheckboxGroup
+            data-testid="g-pend"
+            label="저장 중"
+            isPending
+            defaultValue={["order"]}
+            options={EVENTS.slice(0, 2)}
+          />
+          <CheckboxGroup
+            data-testid="g-dis"
+            label="비활성"
+            isDisabled
+            defaultValue={["order"]}
+            options={EVENTS.slice(0, 2)}
+          />
+          <CheckboxGroup
+            label="주의"
+            warningMessage="문자는 요금이 들 수 있습니다."
+            options={EVENTS.slice(0, 2)}
+          />
+          <CheckboxGroup
+            aria-label="이름표 없는 묶음"
+            options={EVENTS.slice(0, 1)}
+          />
+          <CheckboxGroup data-testid="g-none" label="보기 없음" options={[]} />
+        </div>
+      </Section>
+      <Section id="long" title="긴 글">
+        <CheckboxGroup
+          data-testid="long"
+          label={KO60}
+          columns={2}
+          options={[
+            { value: "a", label: KO60, help: KO60 },
+            { value: "b", label: EN60, help: EN60 },
+          ]}
+          errorMessage={KO60}
+        />
+      </Section>
+      <Section id="form" title="폼 값">
+        <EchoForm id="echo">
+          <CheckboxGroup
+            data-testid="f-group"
+            label="받을 알림"
+            name="event"
+            defaultValue={["order", "quote"]}
+            options={EVENTS}
+          />
+          <Checkbox name="agree" value="yes" data-testid="f-one">
+            동의합니다
+          </Checkbox>
+        </EchoForm>
+        <EchoForm id="echo-action" isAction>
+          <CheckboxGroup
+            label="받을 알림(폼 동작)"
+            name="event"
+            defaultValue={["price"]}
+            options={EVENTS}
+          />
+        </EchoForm>
+      </Section>
+    </>
+  )
+}

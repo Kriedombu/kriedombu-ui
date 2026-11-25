@@ -1,0 +1,106 @@
+"use client"
+
+// 라디오 묶음(명세 29) — 원본 대런 어드민 form-fields.tsx ChoiceInput
+import { Radio, RadioGroup as HeroRadioGroup } from "@heroui/react"
+
+import { useCopy } from "../copy/copy-context.tsx"
+import { cx } from "../core/cx.ts"
+import { domProps } from "../core/dom-props.ts"
+import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  splitField,
+  type ChoiceFieldProps,
+  type ChoiceOption,
+} from "./choice-field.ts"
+import { useInputAttrs } from "./input-attrs.ts"
+import { useControlled } from "./use-controlled.ts"
+
+export type RadioGroupProps = ChoiceFieldProps & {
+  options: readonly ChoiceOption[]
+  /** null이면 아무것도 선택하지 않음 */
+  value?: string | null
+  defaultValue?: string | null
+  onChange?: (value: string | null) => void
+  orientation?: "vertical" | "horizontal"
+  /** 보기에 도움말이 있을 때 두 열(부모 640부터) */
+  columns?: 1 | 2
+}
+
+export function RadioGroup({
+  options,
+  value,
+  defaultValue = null,
+  onChange,
+  orientation = "vertical",
+  columns = 1,
+  ...props
+}: RadioGroupProps) {
+  assertField(props, "RadioGroup")
+  const copy = useCopy()
+  const f = splitField(props)
+  const [picked, setPicked] = useControlled(value, defaultValue, onChange)
+  const first = options.find((o) => !o.isDisabled)?.value
+  return (
+    <HeroRadioGroup
+      {...domProps(f.rest)}
+      {...f.state}
+      data-slot="radio-group"
+      className={cx("kui-choice-group", columns === 2 && "kui-choice-wide")}
+      value={picked}
+      onChange={setPicked}
+      orientation={orientation}
+      name={f.name}
+      form={f.form}
+      isRequired={f.isRequired}
+      isInvalid={f.isInvalid}
+      isDisabled={f.isDisabled}
+      isReadOnly={f.isLocked}
+      validationBehavior="aria"
+    >
+      <FieldLabel {...f.labelProps} />
+      <div
+        className="kui-choice-options"
+        data-columns={columns}
+        data-flow={orientation}
+      >
+        {options.map((o) => (
+          <RadioOption key={o.value} option={o} isTarget={o.value === first} />
+        ))}
+        {!options.length && (
+          <p className="kui-choice-none">{copy.select.empty}</p>
+        )}
+      </div>
+      <FieldNote {...f.noteProps} inset={false} />
+    </HeroRadioGroup>
+  )
+}
+
+function RadioOption({
+  option,
+  isTarget,
+}: {
+  option: ChoiceOption
+  isTarget: boolean
+}) {
+  const inputRef = useInputAttrs({ isTarget })
+  return (
+    <Radio
+      value={option.value}
+      isDisabled={option.isDisabled}
+      inputRef={inputRef}
+      className="kui-choice"
+    >
+      <Radio.Content className="kui-choice-row">
+        <Radio.Control className="kui-choice-box" data-kind="radio">
+          <Radio.Indicator className="kui-choice-dot" />
+        </Radio.Control>
+        <span className="kui-choice-text">
+          <span>{option.label}</span>
+          {option.help && (
+            <span className="kui-choice-help">{option.help}</span>
+          )}
+        </span>
+      </Radio.Content>
+    </Radio>
+  )
+}
