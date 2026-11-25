@@ -12,7 +12,7 @@ import { PartD } from "./되살림-D.jsx"
 const { Button, ButtonGroup, ToggleButton, TextField, Input, TextArea, Label, Description, FieldError, NumberField, SearchField, DateField, TimeField, InputGroup, InputOTP, Slider, Checkbox, CheckboxGroup, Radio, RadioGroup, Select, ComboBox, ListBox, Switch, Dropdown, Table, Disclosure, Accordion, AlertDialog, Modal, Drawer, Popover, Tooltip, Toast, toast, Alert, Chip, Spinner, Tabs, Breadcrumbs, Kbd } = H
 const won = (n) => n.toLocaleString("ko-KR") + "원"
 const REV = { "8": "파일r", "10": "10r", "11": "11r", "13": "13r", "15": "15r", "16": "16r", "19": "19r", "20": "20r", "21": "21r", "22": "22r", "24": "화면6r", "28": "28r", "29": "29r", "32": "32r", "39": "39r", "41": "41r", "42": "42r", "44": "44r", "49": "49r", "50": "50r", "51": "51r", "52": "52r", "53": "53r", "55": "55r", "56": "56r", "60": "60r", "61": "61r", "62": "62r", "65": "65r", "68": "68r", "70": "70r", "72": "72r", "75": "75r", "76": "76r", "80": "80r", "81": "81r", "90": "90r", "92": "92r", "97": "97r", "화면2": "화면2r", "화면5": "화면5r", "화면6": "화면6r" }
-const S = ({ n, t, children }) => <section className="sp" id={"n" + n} data-n={n}><h3>{n}. {t}{REV[n] && <a className="revl" href={"#n" + REV[n]}>대런에서 다듬은 것: {REV[n]}</a>}</h3><div className="col">{children}</div></section>
+const S = ({ n, t, children }) => <section className="sp" id={"n" + n} data-n={n} data-chk={/(\+|r(-\d)?)$/.test(n) || n.includes("+") ? "" : undefined}><h3>{n}. {t}{REV[n] && <a className="revl" href={"#n" + REV[n]}>대런에서 다듬은 것: {REV[n]}</a>}</h3><div className="col">{children}</div></section>
 const G = ({ t }) => <h2 className="g" id={"g-" + t}>{t}</h2>
 const Bang = ({ size = 14, ...p }) => <svg viewBox="0 0 14 14" width={size} height={size} aria-hidden {...p}><path d="M7 2.5v5.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="7" cy="11" r="1.2" fill="currentColor" /></svg>
 const Inf = ({ size = 14, ...p }) => <svg viewBox="0 0 14 14" width={size} height={size} aria-hidden {...p}><circle cx="7" cy="3" r="1.2" fill="currentColor" /><path d="M7 6.3v5.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -79,13 +79,13 @@ const Nav = () => <div className="topn"><b>크리돔부</b>{["상품", "견적",
 const Side = () => <nav className="sidn" aria-label="옆 메뉴">{[["대시보드", Home], ["주문", ShoppingCart], ["거래처", Users], ["설정", Settings]].map(([t, I], i) => <a key={t} href="#" onClick={(e) => e.preventDefault()} aria-current={i === 1 ? "page" : undefined}><I aria-hidden />{t}{i === 1 && <span className="cnt" style={{ marginInlineStart: "auto" }}>5</span>}</a>)}</nav>
 const Fs = ({ s, t, d }) => <div className="btw"><div><h2 className="t">{t}</h2><p className="x">{d}</p></div>{s}</div>
 function App() {
-  const [st, set] = useState({ d: "1", tm: "web-light", w: "full", r: "auto" })
-  useEffect(() => { const r = document.documentElement, k = st.tm.endsWith("dark") ? "dark" : "light"; r.dataset.d = st.d; r.dataset.tm = st.tm; r.dataset.r = st.r === "auto" ? (st.tm.startsWith("web") ? "up" : "base") : st.r; r.dataset.theme = k; r.classList.remove("light", "dark"); r.classList.add(k) }, [st])
-  const bar = (k, L) => <fieldset><legend>{{ d: "밀도", tm: "테마", w: "폭", r: "모서리" }[k]}</legend>{L.map(([v, t]) => <button key={v} aria-pressed={st[k] === v} onClick={() => set({ ...st, [k]: v })}>{t}</button>)}</fieldset>
+  const [st, set] = useState({ d: "1", tm: "web-light", w: "full", r: "auto", v: "all" })
+  useEffect(() => { const r = document.documentElement, k = st.tm.endsWith("dark") ? "dark" : "light"; r.dataset.d = st.d; r.dataset.v = st.v; r.dataset.tm = st.tm; r.dataset.r = st.r === "auto" ? (st.tm.startsWith("web") ? "up" : "base") : st.r; r.dataset.theme = k; r.classList.remove("light", "dark"); r.classList.add(k) }, [st])
+  const bar = (k, L) => <fieldset><legend>{{ d: "밀도", tm: "테마", w: "폭", r: "모서리", v: "보기" }[k]}</legend>{L.map(([v, t]) => <button key={v} aria-pressed={st[k] === v} onClick={() => set({ ...st, [k]: v })}>{t}</button>)}</fieldset>
   const noop = (e) => e.preventDefault()
-  return <><div className="bar">{bar("d", [["1", "촘촘"], ["2", "보통"], ["3", "넉넉"]])}{bar("tm", [["web-light", "웹"], ["web-dark", "웹 다크"], ["admin-light", "어드민"], ["admin-dark", "어드민 다크"]])}{bar("w", [["full", "넓게"], ["360", "휴대폰 360"]])}{bar("r", [["auto", "테마 기본"], ["base", "기본"], ["up", "한 단계 둥글게"]])}</div>
+  return <><div className="bar">{bar("d", [["1", "촘촘"], ["2", "보통"], ["3", "넉넉"]])}{bar("tm", [["web-light", "웹"], ["web-dark", "웹 다크"], ["admin-light", "어드민"], ["admin-dark", "어드민 다크"]])}{bar("w", [["full", "넓게"], ["360", "휴대폰 360"]])}{bar("r", [["auto", "테마 기본"], ["base", "기본"], ["up", "한 단계 둥글게"]])}{bar("v", [["all", "전체"], ["chk", "하나씩 안 고른 것"]])}</div>
     <div className={"main" + (st.w === "360" ? " m360" : "")}>
-      <h1 className="t">디자인 시스템 부품 견본</h1><p className="x">실제로 움직이는 HeroUI 3.2.6 부품에 Radix 크기 값을 입혔습니다. 번호는 부품 목록의 번호입니다. 모양은 첫 안이고 판정 전입니다.</p>
+      <h1 className="t">디자인 시스템 부품 견본</h1><p className="x">실제로 움직이는 HeroUI 3.2.6 부품에 Radix 크기 값을 입혔습니다. 번호는 부품 목록의 번호입니다. 하나씩 고르신 것을 모두 반영했습니다. 위 「보기」에서 「하나씩 안 고른 것」을 누르면 이어 그리거나 대런에서 되살린 것만 보입니다.</p>
       <nav className="idx">{["토큰", "단추", "입력", "선택", "표와 목록", "카드와 판", "창과 시트", "알림", "상태 표시", "이동", "글과 값", "사진", "배치와 차트", "더한 옵션과 상태", "되살림: 사진 · 수량 · 담기", "되살림: 이동과 틀", "되살림: 입력 · 검색 · 설정 · 로그인", "되살림: 목록 · 표 · 차트 · 화면 틀", "화면 예시", "화면 없는 동작"].map((t) => <a key={t} href={"#g-" + t}>{t}</a>)}</nav>
       <G t="토큰" /><section className="sp"><div className="col"><Tok /></div></section>
       <G t="단추" />
