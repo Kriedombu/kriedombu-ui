@@ -3,12 +3,15 @@
 
   /* ── 28 · 29 묶음과 낱개 */
   .kui-choice-group {
-    container: kui / inline-size;
     display: flex;
     flex-flow: column nowrap;
     gap: 8px;
     width: 100%;
     min-width: 0;
+  }
+  /* 부모 폭으로 열을 바꾸는 것만 — 컨테이너는 글 길이로 줄어드는 자리에서 폭이 0이 된다 */
+  .kui-choice-wide {
+    container: kui / inline-size;
   }
   /* 비활성 — 이름표와 칸을 흐린다. 아래 글은 그대로(20의 0-3 · 글 대비 4.5) */
   .kui-choice-group[data-disabled="true"] > .kui-field-label,
@@ -659,14 +662,22 @@
   }
 
   /* ── 35 나눔 선택 · 점수 */
+  /* 글 길이(2D) — 같은 폭 · 점수만 부모를 채운다 */
   .kui-seg {
-    container: kui / inline-size;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
     min-width: 0;
+  }
+  .kui-seg[data-full],
+  .kui-seg[data-scale="score"] {
+    width: 100%;
+  }
+  .kui-seg[data-scale="score"] {
+    container: kui / inline-size;
   }
   .kui-seg-frame {
     display: inline-flex;
@@ -818,7 +829,9 @@
   }
   .kui-chip {
     position: relative;
-    display: inline-flex;
+    /* 글 칸의 최소가 0인 격자 — 긴 글이 부모를 넓히지 않고 안에서 잘린다 */
+    display: inline-grid;
+    grid-template-columns: minmax(0, max-content) auto;
     align-items: center;
     gap: 4px;
     box-sizing: border-box;

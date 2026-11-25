@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Button, FilterChips, SortMenu } from "kriedombu-ui"
 
@@ -116,9 +116,7 @@ export default function FilterChipsDemo() {
         <SlowList />
       </Section>
       <Section id="link" title="링크 꼴">
-        <Suspense>
-          <LinkList />
-        </Suspense>
+        <LinkList />
       </Section>
       <Section id="loading" title="불러오는 중 · 결과 0건 · 단위">
         <div className="demo-col">

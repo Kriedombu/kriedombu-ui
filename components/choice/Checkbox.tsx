@@ -8,6 +8,7 @@ import {
 import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
+import { cx } from "../core/cx.ts"
 import { domProps } from "../core/dom-props.ts"
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import {
@@ -121,7 +122,7 @@ export function CheckboxGroup({
       {...domProps(f.rest)}
       {...f.state}
       data-slot="checkbox-group"
-      className="kui-choice-group"
+      className={cx("kui-choice-group", columns === 2 && "kui-choice-wide")}
       value={[...picked]}
       onChange={setPicked}
       name={f.name}

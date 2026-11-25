@@ -1,6 +1,5 @@
 "use client"
 
-import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { StatusTabs } from "kriedombu-ui"
 
@@ -42,9 +41,7 @@ export default function StatusTabsDemo() {
     <>
       <div style={{ height: 600 }} data-testid="spacer" />
       <Section id="live" title="주소를 바꾸는 링크 — 보던 자리에 머문다">
-        <Suspense>
-          <Live />
-        </Suspense>
+        <Live />
         <div style={{ height: 900 }} />
       </Section>
       <Section id="units" title="집계 단위 · 지금 것 없음 · 0개">

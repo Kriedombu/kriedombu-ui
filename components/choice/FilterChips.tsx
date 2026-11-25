@@ -38,7 +38,7 @@ export type FilterChipsProps = DomProps & {
   searchRef?: RefObject<HTMLElement | null>
 }
 
-/** 줄에서 위로 올라가며 검색 구역의 입력을 찾는다(본문 안에서만 — 머리글의 검색은 아니다) */
+/** 줄에서 위로 올라가며 검색 구역의 입력을 본다 — 그 구역(section) 안에서만. 다른 목록 · 머리글의 검색으로 가지 않는다 */
 function nearSearch(box: HTMLElement): HTMLElement | null {
   for (
     let el = box.parentElement;
@@ -49,7 +49,7 @@ function nearSearch(box: HTMLElement): HTMLElement | null {
       '[role="search"] input:not([type="hidden"]), search input:not([type="hidden"])'
     )
     if (input) return input
-    if (el.matches("main, #main")) return null
+    if (el.matches('section, [role="region"], main, #main')) return null
   }
   return null
 }
@@ -111,7 +111,7 @@ export function FilterChips({
         if (!root || (now && now !== document.body && !root.contains(now)))
           return
         const chips = root.querySelectorAll<HTMLElement>(
-          isLink ? "li > a" : '[role="row"]'
+          isLink ? "li a" : '[role="row"]'
         )
         const next = chips[isLink ? 0 : Math.min(at, chips.length - 1)]
         const to =
