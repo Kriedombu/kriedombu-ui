@@ -34,4 +34,20 @@ export const STATUS: Part[] = [
     group: notice,
     load: () => import("../_demos/command-result"),
   },
+  {
+    no: "67",
+    slug: "empty-state",
+    name: "EmptyState",
+    title: "빈 화면",
+    group: notice,
+    load: () => import("../_demos/empty-state"),
+  },
+  {
+    no: "68",
+    slug: "error-state",
+    name: "ErrorState",
+    title: "오류 · 없음 · 권한 화면",
+    group: notice,
+    load: () => import("../_demos/error-state"),
+  },
 ]
