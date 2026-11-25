@@ -38,7 +38,9 @@ export default {
               const d = document.createElement("i")
               d.style.color = `var(--${name})`
               el.append(d)
-              const c = getComputedStyle(d).color.match(/[\d.]+/g).map(Number)
+              const c = getComputedStyle(d)
+                .color.match(/[\d.]+/g)
+                .map(Number)
               d.remove()
               const f = (v) =>
                 (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
