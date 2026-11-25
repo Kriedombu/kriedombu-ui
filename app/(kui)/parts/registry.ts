@@ -1,0 +1,38 @@
+// 부품 견본의 등록표 — 부품을 더하는 쪽은 자기 묶음의 파일 하나만 고친다(_registry/<묶음>.ts)
+import type { ComponentType } from "react"
+
+import { BUTTON } from "./_registry/button"
+import { CHOICE } from "./_registry/choice"
+import { INPUT } from "./_registry/input"
+import { OVERLAY } from "./_registry/overlay"
+import { STATUS } from "./_registry/status"
+import { TABLE } from "./_registry/table"
+import { CARD } from "./_registry/card"
+import { LAYOUT } from "./_registry/layout"
+import { NAV } from "./_registry/nav"
+import { TEXT } from "./_registry/text"
+import { FRAME } from "./_registry/frame"
+
+export type Part = {
+  /** 부품 목록 번호 */
+  no: string
+  slug: string
+  name: string
+  title: string
+  group: string
+  load: () => Promise<{ default: ComponentType }>
+}
+
+export const PARTS: Part[] = [
+  ...BUTTON,
+  ...CHOICE,
+  ...INPUT,
+  ...OVERLAY,
+  ...STATUS,
+  ...TABLE,
+  ...CARD,
+  ...LAYOUT,
+  ...NAV,
+  ...TEXT,
+  ...FRAME,
+]

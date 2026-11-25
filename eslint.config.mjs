@@ -39,6 +39,29 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // 견본 앱은 패키지를 kriedombu-ui로 부른다 — 안쪽 파일을 부르지 않는다(견본 관례 0 · 첫 일 :99)
+  {
+    files: ["app/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
+    ignores: ["app/_base/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/components/*", "**/components/*", "@heroui/*"],
+              message:
+                "견본 앱은 kriedombu-ui · kriedombu-ui/next로만 부른다(HeroUI를 바로 쓰거나 안쪽 파일을 부르지 않는다)",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["tests/**/*.mjs"],
+    rules: { "import/no-anonymous-default-export": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

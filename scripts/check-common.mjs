@@ -1,0 +1,308 @@
+// 모든 부품의 공통 시험(명세 00-공통 10) — 등록표의 부품 쪽마다
+//  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 폭 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
+//  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 초점이 보임(Tab마다 outline 2px)
+//  ⑥ 눌리는 자리 24 ⑦ 강제 색 · 움직임 줄이기에서 오류 0
+// 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import { chromium } from "playwright"
+
+import { startServer } from "./lib/server.mjs"
+
+const require = createRequire(import.meta.url)
+const axe = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
+const only = process.env.ONLY?.split(",").filter(Boolean)
+const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
+const FAST = process.env.FAST === "1"
+const CONCURRENCY = Number(process.env.COMMON_CONCURRENCY ?? 4)
+const DENSITIES = FAST ? ["compact"] : ["compact", "regular", "roomy"]
+const seeds = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
+
+const server = process.env.KUI_BASE
+  ? { base: process.env.KUI_BASE, stop() {} }
+  : await startServer("COMMON_PORT")
+const failures = []
+let axeRuns = 0
+try {
+  const browser = await chromium.launch()
+  const home = await browser.newPage()
+  await home.goto(server.base)
+  const slugs = (
+    await home
+      .locator('a[href^="/parts/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  )
+    .filter((s) => !only || only.includes(s))
+    .filter((_, i) => i % pn === pi - 1)
+  await home.close()
+  if (!slugs.length) throw new Error("견본 쪽이 없다")
+
+  const runAxe = async (page, at, rules) => {
+    axeRuns++
+    const v = await page.evaluate(
+      ([tags, r]) =>
+        window.axe
+          .run(
+            document,
+            r
+              ? { runOnly: { type: "rule", values: r } }
+              : { runOnly: { type: "tag", values: tags } }
+          )
+          .then((x) =>
+            x.violations.map((y) => [
+              y.id,
+              y.nodes.length,
+              y.nodes[0].target.join(" "),
+              y.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? "",
+            ])
+          ),
+      [TAGS, rules]
+    )
+    for (const [id, n, t, why] of v)
+      failures.push(`${at} — axe ${id} ×${n} ${t} ${why.slice(0, 160)}`)
+  }
+  const one = async (slug) => {
+    for (const mode of ["light", "dark"]) {
+      const ctx = await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        locale: "ko-KR",
+        colorScheme: mode,
+        timezoneId: "Asia/Seoul",
+      })
+      const page = await ctx.newPage()
+      const errors = []
+      page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
+      page.on(
+        "console",
+        (m) =>
+          m.type() === "error" &&
+          !/Failed to load resource/.test(m.text()) &&
+          errors.push(m.text().split("\n")[0].slice(0, 160))
+      )
+      const res = await page.goto(`${server.base}/parts/${slug}`, {
+        waitUntil: "load",
+      })
+      if (!res || res.status() >= 400)
+        failures.push(`${slug} — 응답 ${res?.status()}`)
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(500)
+      await page.addScriptTag({ content: axe })
+      const set = (theme, density) =>
+        page.evaluate(
+          ([t, d]) => {
+            for (const el of [
+              document.documentElement,
+              ...document.querySelectorAll(".kui-scope"),
+            ]) {
+              el.dataset.kuiTheme = t
+              el.dataset.density = d
+              el.dataset.radius = t === "admin" ? "base" : "up"
+            }
+          },
+          [theme, density]
+        )
+      for (const t of ["web", "admin"])
+        for (const d of DENSITIES) {
+          await set(t, d)
+          await page.waitForTimeout(120)
+          await runAxe(page, `${slug} ${t}-${mode} ${d}`)
+        }
+      if (!FAST)
+        for (const s of seeds) {
+          await set(s.id, "compact")
+          await page.waitForTimeout(120)
+          await runAxe(page, `${slug} ${s.name}-${mode}`, ["color-contrast"])
+        }
+      if (mode === "light") {
+        for (const d of DENSITIES)
+          for (const w of [320, 360, 768, 1280]) {
+            await page.setViewportSize({ width: w, height: 900 })
+            await set("web", d)
+            await page.waitForTimeout(120)
+            const m = await page.evaluate(() => {
+              const over =
+                document.documentElement.scrollWidth -
+                document.documentElement.clientWidth
+              // 넘친 것의 이름
+              let who = ""
+              if (over > 0)
+                for (const el of document.querySelectorAll("main *"))
+                  if (
+                    el.getBoundingClientRect().right >
+                      document.documentElement.clientWidth + 0.5 &&
+                    !el.closest("[data-scroll-x]")
+                  ) {
+                    who =
+                      `${el.tagName.toLowerCase()}.${el.className} ${el.closest("[data-slot]")?.dataset.slot ?? ""}`.slice(
+                        0,
+                        90
+                      )
+                    break
+                  }
+              const two = [
+                ...document.querySelectorAll("[data-one-line]"),
+              ].filter((el) => {
+                const lh = parseFloat(getComputedStyle(el).lineHeight)
+                const r = document.createRange()
+                r.selectNodeContents(el)
+                return r.getBoundingClientRect().height > lh * 1.6
+              }).length
+              const row = [
+                ...document.querySelectorAll("[data-align-row]"),
+              ].filter((el) => {
+                const c = [...el.children]
+                  .filter((x) => x.getBoundingClientRect().height)
+                  .map((x) => {
+                    const b = x.getBoundingClientRect()
+                    return b.top + b.height / 2
+                  })
+                return c.length > 1 && Math.max(...c) - Math.min(...c) > 1
+              }).length
+              return { over, who, two, row }
+            })
+            if (m.over > 0)
+              failures.push(
+                `${slug} ${w}px ${d} — 가로 넘침 ${m.over} ${m.who}`
+              )
+            if (m.two)
+              failures.push(`${slug} ${w}px ${d} — 두 줄로 꺾인 한 줄 ${m.two}`)
+            if (m.row)
+              failures.push(
+                `${slug} ${w}px ${d} — 세로 가운데 1px 넘음 ${m.row}`
+              )
+          }
+        await page.setViewportSize({ width: 1280, height: 900 })
+        await set("web", "compact")
+        // ④ 올림 크기 변화 · ⑥ 24
+        const btns = page.locator(
+          '[data-demo] :is(button, a[href], [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"]):visible'
+        )
+        const n = Math.min(await btns.count(), 60)
+        for (let i = 0; i < n; i++) {
+          const b = btns.nth(i)
+          const before = await b.boundingBox().catch(() => null)
+          if (!before) continue
+          if (
+            (before.width < 23.5 || before.height < 23.5) &&
+            !(await b.evaluate((el) =>
+              Boolean(
+                el.closest("[data-inline-target], p, li p") ||
+                el.closest("label")?.getBoundingClientRect().height >= 24 ||
+                (getComputedStyle(el).position === "absolute" &&
+                  el.parentElement?.getBoundingClientRect().height >= 24)
+              )
+            ))
+          )
+            failures.push(
+              `${slug} — 눌리는 자리 ${before.width.toFixed(0)}×${before.height.toFixed(0)} ${(await b.textContent())?.slice(0, 20)}`
+            )
+          if (!(await b.isEnabled().catch(() => false))) continue
+          await b.hover({ timeout: 1500 }).catch(() => {})
+          const after = await b.boundingBox().catch(() => null)
+          if (
+            after &&
+            (Math.abs(after.width - before.width) > 0.5 ||
+              Math.abs(after.height - before.height) > 0.5)
+          )
+            failures.push(
+              `${slug} — 올리면 크기가 바뀜 ${(await b.textContent())?.slice(0, 20)}`
+            )
+        }
+        await page.mouse.move(0, 0)
+        // ⑤ 초점
+        await page.evaluate(() => {
+          document.activeElement?.blur?.()
+          window.scrollTo(0, 0)
+        })
+        for (let i = 0; i < 40; i++) {
+          await page.keyboard.press("Tab")
+          const f = await page.evaluate(() => {
+            const el = document.activeElement
+            if (!el || el === document.body || !el.closest("[data-demo]"))
+              return null
+            let seen = false
+            for (let x = el; x && x !== document.body; x = x.parentElement) {
+              const s = getComputedStyle(x)
+              if (
+                s.outlineStyle !== "none" &&
+                parseFloat(s.outlineWidth) >= 2
+              ) {
+                seen = true
+                break
+              }
+            }
+            // 감춘 입력의 고리는 옆 · 자식(표시)에 그린다
+            if (!seen)
+              for (const x of el
+                .closest("label, [data-slot]")
+                ?.querySelectorAll("*") ?? []) {
+                const s = getComputedStyle(x)
+                if (
+                  s.outlineStyle !== "none" &&
+                  parseFloat(s.outlineWidth) >= 2
+                ) {
+                  seen = true
+                  break
+                }
+              }
+            return seen
+              ? null
+              : `${el.tagName.toLowerCase()} ${el.getAttribute("aria-label") ?? el.textContent?.slice(0, 20)}`
+          })
+          if (f) {
+            failures.push(`${slug} — 초점이 안 보임 ${f}`)
+            break
+          }
+        }
+      }
+      for (const e of [...new Set(errors)])
+        failures.push(`${slug} ${mode} — 브라우저 오류 ${e}`)
+      await ctx.close()
+    }
+    for (const media of [
+      { forcedColors: "active" },
+      { reducedMotion: "reduce" },
+    ]) {
+      const ctx = await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        locale: "ko-KR",
+        ...media,
+      })
+      const page = await ctx.newPage()
+      const errors = []
+      page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
+      await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+      await page.waitForTimeout(300)
+      if (errors.length)
+        failures.push(`${slug} ${JSON.stringify(media)} — ${errors[0]}`)
+      await ctx.close()
+    }
+  }
+  let next = 0
+  await Promise.all(
+    Array.from({ length: CONCURRENCY }, async () => {
+      while (next < slugs.length) {
+        const s = slugs[next++]
+        try {
+          await one(s)
+        } catch (e) {
+          failures.push(`${s} — 실행 오류 ${e.message.split("\n")[0]}`)
+        }
+      }
+    })
+  )
+  await browser.close()
+  if (!failures.length)
+    console.log(
+      `공통 시험 통과 — ${slugs.length}부품 · axe ${axeRuns}번 · 폭 320/360/768/1280 × 밀도 ${DENSITIES.length}`
+    )
+} finally {
+  server.stop()
+}
+if (failures.length) {
+  console.error(
+    `공통 시험 실패 ${failures.length}\n- ${failures.slice(0, 80).join("\n- ")}`
+  )
+  process.exit(1)
+}

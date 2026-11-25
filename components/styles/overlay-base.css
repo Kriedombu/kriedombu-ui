@@ -1,0 +1,189 @@
+@layer kriedombu.components {
+  .kui-scope,
+  .kui-tip-anchor {
+    display: contents;
+  }
+  .kui-status-icon {
+    flex: none;
+  }
+  .kui-tooltip {
+    max-width: 320px;
+    padding: 8px;
+    border-radius: var(--kui-card-r);
+    background: var(--overlay);
+    color: var(--foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-popover {
+    box-sizing: border-box;
+    border-radius: var(--kui-card-r);
+    background: var(--overlay);
+    color: var(--foreground);
+    max-width: min(320px, 90vw);
+  }
+  .kui-popover-dialog {
+    padding: var(--kui-card-p);
+    display: grid;
+    gap: 4px;
+    outline: none;
+  }
+  .kui-popover-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-popover-body {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-menu-popover {
+    min-width: 208px;
+  }
+  .kui-menu {
+    outline: none;
+    padding: 4px;
+  }
+  .kui-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--kui-c-h);
+    padding: 4px calc(var(--kui-i-px) + 4px);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    border-bottom: 1px solid var(--separator);
+  }
+  .kui-menu-section + .kui-menu-section {
+    border-top: 1px solid var(--separator);
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  .kui-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--kui-c-h);
+    padding: 4px var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    color: var(--foreground);
+    transform: none !important;
+    cursor: pointer;
+  }
+  .kui-menu-item[data-tone="danger"] {
+    color: var(--danger-soft-foreground);
+  }
+  .kui-menu-item[data-hovered="true"],
+  .kui-menu-item[data-focused="true"] {
+    background: var(--hover);
+  }
+  .kui-menu-item[data-pressed="true"] {
+    background: var(--sel);
+  }
+  .kui-menu-item[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-menu-item[data-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .kui-menu-item[data-selected="true"] .kui-menu-label {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-menu-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-menu-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .kui-menu-label {
+    flex: 1;
+    min-width: 0;
+  }
+  .kui-menu-check {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .kui-truncate {
+    display: inline-block;
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: bottom;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-truncate[data-lines="many"] {
+    display: -webkit-inline-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+  }
+  .kui-wrap {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  /* 칸의 이름표와 아래 글 */
+  .kui-field-label {
+    width: fit-content;
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    color: var(--foreground) !important;
+  }
+  .kui-field-label::after {
+    content: none !important;
+  }
+  .kui-field-label[data-star]::after {
+    content: "*" !important;
+    content: "*" / "" !important;
+    color: var(--danger);
+    margin-inline-start: 2px;
+  }
+  .kui-field-optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .kui-field-notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--kui-k);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-field-notes[data-inset] {
+    padding-inline: calc(var(--kui-i-px) + 1px);
+  }
+  .kui-field-note {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    transition: none;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-field-note[data-kind="error"] {
+    color: var(--danger-soft-foreground);
+  }
+  .kui-field-note[data-kind="warning"] {
+    color: var(--warning-soft-foreground);
+  }
+  .kui-field-note .kui-status-icon {
+    margin-top: calc((var(--kui-x-lh) - 14px) / 2);
+  }
+}

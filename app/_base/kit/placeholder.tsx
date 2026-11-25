@@ -64,7 +64,7 @@ export function CoverPlaceholder({
         />
         <span
           className={cn(
-            "line-clamp-4 font-heading text-[10cqw] leading-[1.3] font-bold",
+            "font-heading line-clamp-4 text-[10cqw] leading-[1.3] font-bold",
             classNames?.title
           )}
         >

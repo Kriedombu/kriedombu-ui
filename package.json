@@ -30,7 +30,13 @@
     "check:sentry": "node scripts/check-sentry.mjs",
     "check:headers": "node scripts/check-headers.mjs",
     "check:flow": "node scripts/check-flow.mjs",
-    "capture": "node scripts/capture-states.mjs"
+    "capture": "node scripts/capture-states.mjs",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "themes:build": "node scripts/build-themes.mjs",
+    "check:tokens-src": "node scripts/build-tokens.mjs --check && node scripts/build-themes.mjs --check",
+    "check:theme": "node scripts/check-theme.mjs",
+    "check:parts": "node scripts/check-parts.mjs",
+    "check:common": "node scripts/check-common.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
@@ -46,10 +52,10 @@
     "react": "19.2.8",
     "react-aria": "3.52.1",
     "react-aria-components": "1.21.1",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "@material/material-color-utilities": "0.3.0"
   },
   "devDependencies": {
-    "@material/material-color-utilities": "0.3.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.3.0",
@@ -67,5 +73,8 @@
   "packageManager": "pnpm@11.24.0",
   "engines": {
     "node": ">=24.18.0 <25"
+  },
+  "bin": {
+    "kriedombu-ui": "bin/kriedombu-ui.mjs"
   }
 }

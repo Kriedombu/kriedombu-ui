@@ -1,0 +1,93 @@
+// 부품마다의 시험 — tests/parts/*.mjs를 세 엔진에서 돈다. 검토 빌드 뒤에(`pnpm build:review`)
+// 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3 · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
+import { readdirSync } from "node:fs"
+import path from "node:path"
+import { chromium, firefox, webkit } from "playwright"
+
+import { tools } from "../tests/lib.mjs"
+import { startServer } from "./lib/server.mjs"
+
+const ENGINES = { chromium, firefox, webkit }
+const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
+  .split(",")
+  .filter(Boolean)
+const only = process.env.ONLY?.split(",").filter(Boolean)
+const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
+const CONCURRENCY = Number(process.env.PARTS_CONCURRENCY ?? 4)
+
+const files = readdirSync("tests/parts")
+  .filter((f) => f.endsWith(".mjs"))
+  .sort()
+const suites = []
+for (const f of files) {
+  const mod = await import(path.resolve("tests/parts", f))
+  for (const s of [mod.default].flat())
+    if (!only || only.includes(s.slug)) suites.push(s)
+}
+const mine = suites.filter((_, i) => i % pn === pi - 1)
+const server = process.env.KUI_BASE
+  ? { base: process.env.KUI_BASE, stop() {} }
+  : await startServer("PARTS_PORT")
+const failures = []
+let count = 0
+try {
+  for (const e of engines) {
+    const browser = await ENGINES[e].launch()
+    const tasks = mine.flatMap((s) =>
+      Object.entries(s.tests).map(([name, run]) => ({ s, name, run }))
+    )
+    let next = 0
+    await Promise.all(
+      Array.from({ length: CONCURRENCY }, async () => {
+        while (next < tasks.length) {
+          const { s, name, run } = tasks[next++]
+          if (s.engines && !s.engines.includes(e)) continue
+          const ctx = await browser.newContext({
+            viewport: { width: 1280, height: 900 },
+            locale: "ko-KR",
+            timezoneId: "Asia/Seoul",
+            ...(s.context ?? {}),
+            ...(run.context ?? {}),
+          })
+          const page = await ctx.newPage()
+          const errors = []
+          page.on("pageerror", (x) => errors.push(x.message.split("\n")[0]))
+          page.on("console", (m) => {
+            if (
+              m.type() === "error" &&
+              !/Failed to load resource/.test(m.text())
+            )
+              errors.push(m.text().split("\n")[0].slice(0, 200))
+          })
+          count++
+          try {
+            await run(
+              tools({ page, engine: e, base: server.base, slug: s.slug }),
+              { ctx }
+            )
+            if (errors.length && !run.allowErrors)
+              throw new Error(`브라우저 오류 — ${errors[0]}`)
+          } catch (x) {
+            failures.push(
+              `${e} · ${s.slug} · ${name} — ${String(x.message).split("\n")[0].slice(0, 300)}`
+            )
+          } finally {
+            await ctx.close()
+          }
+        }
+      })
+    )
+    await browser.close()
+  }
+} finally {
+  server.stop()
+}
+if (failures.length) {
+  console.error(
+    `부품 시험 실패 ${failures.length}/${count}\n- ${failures.sort().join("\n- ")}`
+  )
+  process.exit(1)
+}
+console.log(
+  `부품 시험 통과 — ${mine.length}부품 · ${engines.join(" · ")} · ${count}건`
+)

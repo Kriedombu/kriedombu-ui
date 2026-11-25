@@ -94,7 +94,7 @@ export function ItemCard({
         )}
         <H
           className={cn(
-            "line-clamp-2 font-heading text-base leading-snug font-semibold",
+            "font-heading line-clamp-2 text-base leading-snug font-semibold",
             classNames?.title
           )}
         >

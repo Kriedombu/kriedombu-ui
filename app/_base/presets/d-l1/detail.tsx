@@ -72,7 +72,7 @@ export function CardDetail({ model: m }: { model: DetailModel }) {
         >
           <h2
             id="detail-related"
-            className="text-center font-heading text-[1.6rem] leading-tight font-normal tracking-tight"
+            className="font-heading text-center text-[1.6rem] leading-tight font-normal tracking-tight"
           >
             {m.related.title}
           </h2>

@@ -1,0 +1,40 @@
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+
+import { Scope, type Density, type Radius, type ThemeMode } from "kriedombu-ui"
+
+import { PARTS } from "../registry"
+
+type Props = {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  return { title: PARTS.find((p) => p.slug === slug)?.title }
+}
+
+export default async function PartPage({ params, searchParams }: Props) {
+  const { slug } = await params
+  const sp = await searchParams
+  const part = PARTS.find((p) => p.slug === slug)
+  if (!part) notFound()
+  const { default: Demo } = await part.load()
+  return (
+    <>
+      <h1 className="text-xl font-bold">
+        {part.no} {part.name} — {part.title}
+      </h1>
+      <Scope
+        density={one(sp.density) as Density | undefined}
+        radius={one(sp.radius) as Radius | undefined}
+        theme={one(sp.theme)}
+        mode={one(sp.mode) as ThemeMode | undefined}
+      >
+        <Demo />
+      </Scope>
+    </>
+  )
+}

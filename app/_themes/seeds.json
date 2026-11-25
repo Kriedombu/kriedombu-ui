@@ -1,0 +1,77 @@
+[
+  {
+    "id": "seed-1",
+    "name": "빨강",
+    "seed": "#e5484d"
+  },
+  {
+    "id": "seed-2",
+    "name": "주황",
+    "seed": "#f76b15"
+  },
+  {
+    "id": "seed-3",
+    "name": "호박",
+    "seed": "#ffc53d"
+  },
+  {
+    "id": "seed-4",
+    "name": "노랑",
+    "seed": "#ffe629"
+  },
+  {
+    "id": "seed-5",
+    "name": "라임",
+    "seed": "#bdee63"
+  },
+  {
+    "id": "seed-6",
+    "name": "연두(대런)",
+    "seed": "#5d811e"
+  },
+  {
+    "id": "seed-7",
+    "name": "초록",
+    "seed": "#30a46c"
+  },
+  {
+    "id": "seed-8",
+    "name": "청록(크리돔부)",
+    "seed": "#0a7376"
+  },
+  {
+    "id": "seed-9",
+    "name": "하늘",
+    "seed": "#7ce2fe"
+  },
+  {
+    "id": "seed-10",
+    "name": "파랑",
+    "seed": "#0090ff"
+  },
+  {
+    "id": "seed-11",
+    "name": "남색",
+    "seed": "#3e63dd"
+  },
+  {
+    "id": "seed-12",
+    "name": "보라",
+    "seed": "#6e56cf"
+  },
+  {
+    "id": "seed-13",
+    "name": "분홍",
+    "seed": "#d6409f"
+  },
+  {
+    "id": "seed-14",
+    "name": "갈색",
+    "seed": "#ad7f58"
+  },
+  {
+    "id": "seed-15",
+    "name": "먹색",
+    "seed": "#202020"
+  }
+]
