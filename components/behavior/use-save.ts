@@ -66,7 +66,9 @@ export function useSave<B>({
     const errs: SaveErrors = {}
     const body = read(errs)
     if (Object.keys(errs).length) return showErrors(form, errs)
-    setErrors({})
+    // 앞 시도의 오류를 걷은 뒤에도 틀린 칸(일부만 채운 날짜 — 값은 "")이 있으면 보내지 않는다
+    flushSync(() => setErrors({}))
+    if (focusFirstError(form)) return
     busy.current = true
     setPending(true)
     setResult(null)

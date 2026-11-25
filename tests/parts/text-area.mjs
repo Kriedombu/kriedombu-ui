@@ -193,10 +193,18 @@ export default {
         t.eq(await el.getAttribute("aria-required"), "true", "필수")
         t.eq(await liveLog(t), [], "live 없음")
         await el.fill("첫 줄\n둘째 줄")
+        // 저장 중은 잠깐이라 누르기 전에 지켜본다(기계가 바쁘면 100을 기다려 보는 사이 놓친다)
+        await el.evaluate((x) => {
+          new MutationObserver(() => {
+            if (x.readOnly) window.__pending = [x.readOnly, x.disabled]
+          }).observe(x, { attributes: true })
+        })
         await t.$("@save").click()
-        await t.wait(100)
+        await t.page.waitForFunction(() => window.__pending, null, {
+          timeout: 3000,
+        })
         t.eq(
-          await el.evaluate((x) => [x.readOnly, x.disabled]),
+          await t.page.evaluate(() => window.__pending),
           [true, false],
           "저장 중 읽기 전용"
         )

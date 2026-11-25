@@ -3,6 +3,7 @@
 import { useState } from "react"
 import {
   Button,
+  DateField,
   Field,
   FormFrame,
   FormSection,
@@ -122,6 +123,12 @@ export default function FormFrameDemo() {
               isRequired
               isPending={save.isPending}
               errorMessage={save.errors.phone}
+            />
+            <DateField
+              data-testid="wish"
+              label="희망일"
+              name="wish"
+              isPending={save.isPending}
             />
             <TextArea
               data-testid="memo"

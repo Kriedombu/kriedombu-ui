@@ -552,6 +552,35 @@ export default [
           )
           t.eq(await t.$("@out").textContent(), "0|0", "보내지 않음")
         },
+      "일부만 채운 날짜 — 보내지 않고 그 칸에 초점 · 다 지우면 보냄 · 앞 시도의 칸 오류는 막지 않음":
+        async (t) => {
+          await t.open()
+          await control(t, "who").fill("김담당")
+          await control(t, "phone").fill("01000000000")
+          await t.$("@kind-칸 오류").click()
+          await t.$("@save").click()
+          await t.wait(900)
+          t.eq(await t.$("@out").textContent(), "1|0", "칸 오류")
+          await t.$("@kind-성공").click()
+          const year = t.$('[data-testid="wish"] [role="spinbutton"] >> nth=0')
+          await year.click()
+          await t.page.keyboard.type("2026", { delay: 10 })
+          await t.$("@save").click()
+          await t.wait(900)
+          t.eq(await t.$("@out").textContent(), "1|0", "보내지 않음")
+          t.ok(
+            await t
+              .$("@wish")
+              .evaluate((el) => el.contains(document.activeElement)),
+            "날짜 칸의 초점"
+          )
+          t.eq(await t.$("@wish").getAttribute("data-invalid"), "true", "오류")
+          await year.click()
+          for (let k = 0; k < 4; k++) await t.page.keyboard.press("Backspace")
+          await t.$("@save").click()
+          await t.wait(900)
+          t.eq(await t.$("@out").textContent(), "2|1", "보냄")
+        },
       "거절 · 오류 · 성공 + 경고 — 늘 있는 live 자리에 알림 · 값 그대로":
         async (t) => {
           await t.open()
