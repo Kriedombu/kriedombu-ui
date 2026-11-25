@@ -614,7 +614,11 @@ const filterChips = {
         "true",
         "aria-busy"
       )
-      await t.wait(800)
+      await t.page
+        .locator('[data-testid="loading"] [role="status"]', {
+          hasText: "1,234",
+        })
+        .waitFor({ timeout: 8000 })
       t.eq(await said(t, "loading"), "결과 1,234건", "새 수(쉼표)")
       t.eq(
         await t

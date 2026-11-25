@@ -62,8 +62,12 @@ export function ComboBox({
   const [quiet, setQuiet] = useState(false)
   useEffect(() => {
     if (!quiet) return
-    const raf = requestAnimationFrame(() => setQuiet(false))
-    return () => cancelAnimationFrame(raf)
+    // react-aria의 효과(자식)가 먼저 돈 뒤 바로 푼다 — 그림 틀을 기다리면 곧장 다시 들어온 초점에 안 열린다
+    let live = true
+    queueMicrotask(() => live && setQuiet(false))
+    return () => {
+      live = false
+    }
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
   // 바깥 값이 바뀌면 입력 글도 그 이름으로 — 판이 열린 동안은 그대로

@@ -138,7 +138,7 @@ export default function FilterChipsDemo() {
                 setTimeout(() => {
                   setTotal(1234)
                   setBusy(false)
-                }, 600)
+                }, 2000)
               }}
             >
               다시 불러오기

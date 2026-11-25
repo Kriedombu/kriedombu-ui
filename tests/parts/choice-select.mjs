@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 
+import { openAxe } from "../open-axe.mjs"
+
 const axe = readFileSync(
   createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
   "utf8"
@@ -549,12 +551,19 @@ const select = {
       t.eq(await t.css(opt(0), "outline-width"), "2px", "지금 줄")
     }),
     "긴 글 — 360 · 320 · 세 밀도 넘침 0": noOverflow,
+    "열린 판 axe 0 — 네 테마": openAxe((t) => open(t, "inco")),
+    "빈 판 axe 0 — 네 테마": openAxe((t) => open(t, "none")),
+    "열린 정렬 메뉴 axe 0 — 네 테마": openAxe(async (t) => {
+      await t.$("@sort").click()
+      await t.page.getByRole("menu").waitFor()
+    }),
   },
 }
 
 const multi = {
   slug: "multi-select",
   tests: {
+    "열린 판 axe 0 — 네 테마": openAxe((t) => open(t, "cut")),
     "UC-33-01 둘을 골라도 열린 채 · 체크 둘 · 쉼표로 이은 글": async (t) => {
       await t.open()
       await open(t, "base")

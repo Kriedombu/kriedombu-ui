@@ -1,4 +1,6 @@
 // 32 ComboBox — 명세 10의 시험 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
+import { openAxe } from "../open-axe.mjs"
+
 const DENS = [
   ["compact", 32],
   ["regular", 40],
@@ -248,6 +250,13 @@ export default [
         await tabInto(t, "base")
         await t.page.keyboard.press("Tab")
         t.ok(await isFocus(t, clear("base")), "×")
+        t.eq(
+          await t
+            .$(clear("base"))
+            .evaluate((el) => Boolean(el.closest('[aria-hidden="true"]'))),
+          false,
+          "감춘 것에 초점이 앉지 않음"
+        )
         await t.page.keyboard.press("Tab")
         t.eq(await t.focused(), "after", "다음")
         t.eq(await t.$(arrow("base")).getAttribute("tabindex"), "-1", "화살표")
@@ -443,6 +452,23 @@ export default [
         await t.page.waitForURL(/acc=/)
         t.eq(new URL(t.page.url()).searchParams.get("acc"), "naran", "값")
       }),
+      // aria-hidden-focus — react-aria는 판이 열린 동안 칸과 판 말고를 aria-hidden으로 감춘다(1.21.1). 초점이 나가면 판이 닫히고
+      // 감춤도 풀리므로 감춘 것에 초점이 앉지 않는다 — UC-32-10이 그것을 잰다
+      "열린 판 axe 0 — 네 테마": openAxe(
+        async (t) => {
+          await t.$(box("base")).click()
+          await opened(t)
+        },
+        ["aria-hidden-focus"]
+      ),
+      "맞는 보기 없는 판 axe 0 — 네 테마": openAxe(
+        async (t) => {
+          await t.$(box("base")).click()
+          await t.page.keyboard.type("없는곳")
+          await opened(t)
+        },
+        ["aria-hidden-focus"]
+      ),
       "UC-32-13 강제 색 — 선이 보임": forced(async (t) => {
         await t.open()
         t.eq(await t.css(field("base"), "border-top-width"), "1px", "선")
