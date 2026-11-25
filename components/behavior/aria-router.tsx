@@ -19,6 +19,8 @@ export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** 앱 링크의 이동 뒤 자리(Next의 scroll) — 기본 링크에는 넘기지 않는다 */
   scroll?: boolean
   prefetch?: boolean
+  /** 기록을 더하지 않고 바꾼다 — 기본 링크에는 넘기지 않는다 */
+  replace?: boolean
 }
 
 type Value = { link: ElementType | null; timeZone: string }
@@ -57,7 +59,7 @@ const isInner = (href: string | undefined) =>
   Boolean(href && href.startsWith("/") && !href.startsWith("//"))
 
 /** 안쪽 주소는 앱의 링크 부품, 바깥 · 새 탭 · 내려받기는 <a> */
-export function AppLink({ scroll, prefetch, ...props }: LinkProps) {
+export function AppLink({ scroll, prefetch, replace, ...props }: LinkProps) {
   const { link: Link } = useContext(LinkContext)
   const plain =
     !Link ||
@@ -70,6 +72,7 @@ export function AppLink({ scroll, prefetch, ...props }: LinkProps) {
       {...props}
       {...(scroll !== undefined && { scroll })}
       {...(prefetch !== undefined && { prefetch })}
+      {...(replace !== undefined && { replace })}
     />
   )
 }

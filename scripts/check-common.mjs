@@ -28,11 +28,12 @@ try {
   const browser = await chromium.launch()
   const home = await browser.newPage()
   await home.goto(server.base)
-  const slugs = (
-    await home
-      .locator('a[href^="/parts/"]')
-      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
-  )
+  const all = await home
+    .locator('a[href^="/parts/"]')
+    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  const unknown = (only ?? []).filter((s) => !all.includes(s))
+  if (unknown.length) throw new Error(`없는 이름 ${unknown.join(" · ")}`)
+  const slugs = all
     .filter((s) => !only || only.includes(s))
     .filter((_, i) => i % pn === pi - 1)
   await home.close()

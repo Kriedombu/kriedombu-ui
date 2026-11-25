@@ -684,8 +684,27 @@ const filterChips = {
       await t.open()
       t.eq(await t.css(chip("state"), "border-top-width"), "2px", "칩")
     }),
-    "UC-37-14 뒤로 · 새로고침 — 주소의 조건대로": async (t) => {
-      await t.open()
+    "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
+      async (t) => {
+        // 미리 받기가 없는 앞 화면
+        await t.page.goto(`${t.base}/icon.svg`)
+        await t.open()
+        const before = await t.page.evaluate(() => history.length)
+        await t.$('[data-testid="link"] li >> nth=0 >> a').click()
+        await t.page.waitForURL(/cond=box\.sale/)
+        await t.$('[data-testid="link"] [data-chips-clear]').click()
+        await t.page.waitForURL(/cond=$/)
+        await t.$('[data-testid="link"] [data-chips-clear]').click()
+        await t.page.waitForURL(/cond=box\.sale/)
+        await t.wait(200)
+        t.eq(await t.page.evaluate(() => history.length), before, "기록 수")
+        await t.page.goBack()
+        t.eq(new URL(t.page.url()).pathname, "/icon.svg", "뒤로")
+      },
+    "UC-37-14 뒤로 · 새로고침 — 주소의 조건대로(기록을 더하는 꼴)": async (
+      t
+    ) => {
+      await t.open({ history: "push" })
       await t.$('[data-testid="link"] li >> nth=0 >> a').click()
       await t.page.waitForURL(/cond=box\.sale/)
       await t.wait(200)
@@ -802,8 +821,29 @@ const tabs = {
       t.ok(!/state=/.test(t.page.url()), "원래 탭")
       await p.close()
     },
-    "UC-38-06 뒤로 · 새로고침 — 선택이 주소와 맞음": async (t) => {
+    "05 70-7 거르기는 기록을 더하지 않는다 — 뒤로는 목록 앞 화면": async (
+      t
+    ) => {
+      // 미리 받기가 없는 앞 화면
+      await t.page.goto(`${t.base}/icon.svg`)
       await t.open()
+      const before = await t.page.evaluate(() => history.length)
+      for (const [i, u] of [
+        [3, /state=ship/],
+        [1, /state=wait/],
+      ]) {
+        await t.$(chip("live", i)).click()
+        await t.page.waitForURL(u)
+      }
+      await t.wait(200)
+      t.eq(await t.page.evaluate(() => history.length), before, "기록 수")
+      await t.page.goBack()
+      t.eq(new URL(t.page.url()).pathname, "/icon.svg", "뒤로")
+    },
+    "UC-38-06 뒤로 · 새로고침 — 선택이 주소와 맞음(기록을 더하는 꼴)": async (
+      t
+    ) => {
+      await t.open({ history: "push" })
       const now = () =>
         t.page
           .locator('[data-testid="live"] [aria-current="page"]')
@@ -811,7 +851,7 @@ const tabs = {
       await t.$(chip("live", 3)).click()
       await t.page.waitForURL(/state=ship/)
       await t.$(chip("live", 0)).click()
-      await t.page.waitForURL(/status-tabs$/)
+      await t.page.waitForURL(/status-tabs\?history=push$/)
       await t.page.goBack()
       await t.page.waitForURL(/state=ship/)
       await t.wait(200)

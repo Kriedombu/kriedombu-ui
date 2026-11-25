@@ -91,10 +91,14 @@ function LinkList() {
   const set = sp.get("cond")
   const on = (set ?? "stock.box.sale").split(".").filter(Boolean)
   const items = START.filter((c) => on.includes(c.key))
-  const href = (keys: string[]) => `/parts/filter-chips?cond=${keys.join(".")}`
+  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 꼴
+  const push = sp.get("history") === "push"
+  const href = (keys: string[]) =>
+    `/parts/filter-chips?${push ? "history=push&" : ""}cond=${keys.join(".")}`
   return (
     <FilterChips
       data-testid="link"
+      replace={push ? false : undefined}
       items={items}
       total={countOf(items.length)}
       allTotal={ALL}

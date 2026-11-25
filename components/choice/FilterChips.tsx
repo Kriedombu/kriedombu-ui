@@ -24,6 +24,8 @@ export type FilterChipsProps = DomProps & {
   clearHref?: string
   /** 링크 꼴 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
   undoHref?: string
+  /** 링크 꼴 — 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
+  replace?: boolean
   onRemove?: (keys: string[]) => void
   onClear?: () => void
   /** 초기화한 조건을 되살린다 — 있으면 「실행 취소」가 다음 조건을 걸 때까지 남는다 */
@@ -59,6 +61,7 @@ export function FilterChips({
   getRemoveHref,
   clearHref,
   undoHref,
+  replace = true,
   onRemove,
   onClear,
   onUndo,
@@ -163,6 +166,7 @@ export function FilterChips({
                   <LinkChip
                     item={c}
                     href={getRemoveHref!(c.key)}
+                    replace={replace}
                     onPress={() => {
                       pending.current = i
                     }}
@@ -192,6 +196,7 @@ export function FilterChips({
                 key="clear"
                 href={(has ? clearHref : undoTo)!}
                 scroll={false}
+                replace={replace}
                 className="button kui-button"
                 data-chips-clear=""
                 {...buttonAttrs(clearLook)}
@@ -287,10 +292,12 @@ function StateChip({ item }: { item: FilterChip }) {
 function LinkChip({
   item,
   href,
+  replace,
   onPress,
 }: {
   item: FilterChip
   href: string
+  replace: boolean
   onPress: () => void
 }) {
   const copy = useCopy().filterChips
@@ -300,6 +307,7 @@ function LinkChip({
       <AppLink
         href={href}
         scroll={false}
+        replace={replace}
         className="kui-chip"
         data-on=""
         aria-label={copy.removeOne(item.label)}

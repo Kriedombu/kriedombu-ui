@@ -26,6 +26,17 @@ for (const f of files) {
     if (!only || only.includes(s.slug)) suites.push(s)
 }
 const mine = suites.filter((_, i) => i % pn === pi - 1)
+// 하나도 재지 않은 것은 통과가 아니다
+const unknown = [
+  ...(only ?? []).filter((x) => !suites.some((s) => s.slug === x)),
+  ...engines.filter((e) => !ENGINES[e]),
+]
+if (unknown.length || !mine.length || !engines.length) {
+  console.error(
+    `부품 시험 실패 — 잴 것이 없다(없는 이름: ${unknown.join(" · ") || "없음"} · PART=${process.env.PART ?? "1/1"})`
+  )
+  process.exit(1)
+}
 const server = process.env.KUI_BASE
   ? { base: process.env.KUI_BASE, stop() {} }
   : await startServer("PARTS_PORT")
@@ -85,6 +96,7 @@ try {
 } finally {
   server.stop()
 }
+if (!count) failures.push("돌린 시험이 0건")
 if (failures.length) {
   console.error(
     `부품 시험 실패 ${failures.length}/${count}\n- ${failures.sort().join("\n- ")}`

@@ -16,6 +16,8 @@ export type StatusTabsProps = DomProps & {
   items: readonly StatusTab[]
   /** 조건을 바꿔도 보던 자리에 머문다 */
   scroll?: boolean
+  /** 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
+  replace?: boolean
 }
 
 /** 서버 컴포넌트에서도 그린다 */
@@ -23,6 +25,7 @@ export function StatusTabs({
   label,
   items,
   scroll = false,
+  replace = true,
   ...rest
 }: StatusTabsProps) {
   if (!items.length) return null
@@ -44,6 +47,7 @@ export function StatusTabs({
               <AppLink
                 href={it.href}
                 scroll={scroll}
+                replace={replace}
                 aria-current={it.isCurrent ? "page" : undefined}
                 className="kui-chip"
               >

@@ -16,18 +16,22 @@ const ITEMS = [
 ]
 
 function Live() {
-  const now = useSearchParams().get("state") ?? ""
+  const sp = useSearchParams()
+  const now = sp.get("state") ?? ""
+  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 꼴
+  const push = sp.get("history") === "push"
   return (
     <>
       <StatusTabs
         data-testid="live"
         label="주문 상태"
+        replace={push ? false : undefined}
         items={ITEMS.map((i) => ({
           label: i.label,
           count: i.count,
           href: i.key
-            ? `/parts/status-tabs?state=${i.key}`
-            : "/parts/status-tabs",
+            ? `/parts/status-tabs?${push ? "history=push&" : ""}state=${i.key}`
+            : `/parts/status-tabs${push ? "?history=push" : ""}`,
           isCurrent: i.key === now,
         }))}
       />
