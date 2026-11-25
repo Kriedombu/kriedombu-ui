@@ -227,4 +227,259 @@
       border-color: ButtonText;
     }
   }
+
+  /* 그림 + 글 한 덩이(글이 바뀌는 단추) */
+  .kui-icon-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kui-c-g);
+    min-width: 0;
+  }
+
+  /* 4 단추 줄 — 사이 8은 세 밀도 같음 */
+  .kui-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kui-button-group[data-align="end"] {
+    justify-content: flex-end;
+  }
+  @container kui (max-width: 480px) {
+    .kui-button-group[data-narrow="fill"] {
+      width: 100%;
+    }
+    .kui-button-group[data-narrow="fill"]:not([data-count="many"]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-button-group[data-narrow="fill"][data-count="2"]:not([data-stacked]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-button-group[data-narrow="fill"][data-count="3"]:not([data-stacked]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kui-button-group[data-narrow="fill"]:not([data-count="many"])
+      .kui-button:not([data-icon-only]) {
+      width: 100%;
+    }
+  }
+  /* 글 길이를 재는 동안 — 한 줄로 편 폭 */
+  .kui-button-group[data-measure] .kui-button {
+    width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+
+  /* 5 토글 단추 — 선택은 중립. 선은 늘 있는 1px 테두리의 색이라 켜져도 크기가 같다 */
+  .kui-toggle {
+    --_bg: var(--default);
+    --_bg-hover: var(--hover);
+    --_bg-press: var(--sel);
+    scale: none;
+  }
+  .kui-toggle[data-selected="true"] {
+    --_bg: var(--sel);
+    --_bg-hover: var(--sel);
+    --_bg-press: var(--sel);
+    --_line: var(--sel-border);
+  }
+  /* 6 찜 — 바탕은 늘 판 색, 선만 바뀐다 */
+  .kui-toggle[data-variant="save"] {
+    --_bg: var(--surface);
+    --_bg-hover: var(--press);
+    --_bg-press: var(--press);
+    --_line: var(--lite);
+  }
+  .kui-toggle[data-variant="save"][data-selected="true"] {
+    --_line: var(--sel-border);
+  }
+  .kui-save {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kui-save-heart {
+    color: var(--link);
+  }
+  .kui-save-notice {
+    width: 100%;
+  }
+  .kui-save-notice:not(:empty) {
+    padding-top: 8px;
+  }
+  @media (forced-colors: active) {
+    .kui-toggle[data-selected="true"] {
+      border-width: 2px;
+      border-color: Highlight;
+      padding-inline: calc(var(--kui-c-px) - 1px);
+    }
+    .kui-toggle[data-selected="true"][data-icon-only] {
+      padding-inline: 0;
+    }
+  }
+
+  /* 9 뒤로(글 링크 꼴) · 다시 시도(한 바퀴) */
+  .kui-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 24px;
+    min-height: 24px;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: var(--link);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .kui-back-link svg {
+    flex: none;
+  }
+  .kui-back-link:focus-visible,
+  .kui-back-link[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-button[data-turning] > .kui-busy-dot {
+    display: none;
+  }
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-label,
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-button-icon {
+    opacity: 1;
+  }
+  .kui-button[data-turning] .kui-retry-icon {
+    animation: kui-turn 0.6s ease-in-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-button[data-turning] .kui-retry-icon {
+      animation: none;
+    }
+  }
+
+  /* 10 맨 위로 — 그림자는 견본 값 */
+  .kui-back-to-top {
+    position: fixed;
+    z-index: var(--kui-z-sticky);
+  }
+  .kui-back-to-top .kui-button {
+    --_line: var(--border);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  }
+
+  /* 11 화면 모드 — 그림을 다 그리고 <html>의 표시로 하나만 보인다(첫 그림부터) */
+  .kui-mode-icon {
+    display: inline-flex;
+  }
+  :root[data-theme="dark"]
+    .kui-mode-icon:not([data-kind], [data-fixed])
+    > [data-when="light"],
+  :root:not([data-theme="dark"])
+    .kui-mode-icon:not([data-kind], [data-fixed])
+    > [data-when="dark"],
+  :root[data-theme-mode="light"]
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="light"]),
+  :root[data-theme-mode="dark"]
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="dark"]),
+  :root:not([data-theme-mode="light"], [data-theme-mode="dark"])
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="system"]) {
+    display: none;
+  }
+  /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
+  .kui-button[data-row] {
+    justify-content: flex-start;
+    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + 4px));
+    padding-inline: var(--kui-i-px);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    text-align: start;
+  }
+  .kui-button[data-row] > .kui-button-icon {
+    margin: 0;
+  }
+  .kui-button[data-row]:focus-visible,
+  .kui-button[data-row][data-focus-visible="true"] {
+    outline-offset: -2px;
+  }
+
+  /* 8 인쇄 — 틀과 누르는 것을 감추고, 링크는 글로, 넘침과 바램을 풀고, 나란한 칸은 한 열로(05 60-35).
+     그 밖에 감출 것은 부품 · 앱이 data-print-hide, 펼칠 스크롤 칸은 data-print-open을 단다 */
+  @media print {
+    [data-print-hide],
+    body > header,
+    body > footer,
+    [data-slot="site-header"],
+    [data-slot="site-footer"],
+    [data-slot="side-nav"],
+    [data-slot="top-bar"],
+    [data-slot="breadcrumb"],
+    [data-slot="anchor-nav"],
+    [data-slot="prev-next"],
+    [data-slot="back-to-top"],
+    [data-slot="back-button"],
+    [data-slot="print-button"],
+    [data-slot="toast-region"],
+    [data-slot="nav-progress"],
+    [data-slot="sticky-bar"],
+    [data-slot="row-menu"],
+    [data-slot="pagination"],
+    [data-slot="filter-bar"],
+    [data-slot="filter-drawer"],
+    [data-slot="filter-chips"],
+    [data-slot="status-tabs"] {
+      display: none !important;
+    }
+    [data-slot="text-link"] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-weight: inherit !important;
+    }
+    [data-slot="data-table"],
+    [data-slot="editable-table"],
+    [data-slot="value-compare"],
+    [data-slot="scroll-shadow"],
+    .scroll-shadow,
+    [data-scroll-x],
+    [data-print-open] {
+      overflow: visible !important;
+      max-height: none !important;
+      mask: none !important;
+    }
+    [data-slot="data-table"] [data-pinned] {
+      position: static !important;
+      box-shadow: none !important;
+    }
+    [data-slot="columns"],
+    [data-slot="split"] {
+      grid-template-columns: minmax(0, 1fr) !important;
+      flex-direction: column !important;
+    }
+    [data-slot="split-pane"] {
+      display: block !important;
+      height: auto !important;
+    }
+  }
+}
+@keyframes kui-turn {
+  to {
+    transform: rotate(360deg);
+  }
 }

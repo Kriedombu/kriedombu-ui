@@ -1,12 +1,11 @@
 import { ExternalLink } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { AppLink } from "../behavior/aria-router.tsx"
 import { CopyText } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { buttonAttrs } from "./attrs.ts"
 import type { ButtonProps } from "./Button.tsx"
-import { DownloadAnchor } from "./DownloadAnchor.tsx"
+import { LinkRoot } from "./LinkRoot.tsx"
 import { StableLabel } from "./StableLabel.tsx"
 
 export type ButtonLinkProps = DomProps &
@@ -73,34 +72,21 @@ export function ButtonLink({
       )}
     </>
   )
-  const common = {
-    ...domProps(rest),
-    "data-slot": "button-link",
-    ...buttonAttrs({ variant, tone, size, fullWidth }),
-    className: "button kui-button",
-    "aria-describedby": describedBy,
-  }
-  if (typeof download === "function" || onStart)
-    return (
-      <DownloadAnchor
-        {...common}
-        href={href}
-        download={download}
-        onStart={onStart}
-      >
-        {inner}
-      </DownloadAnchor>
-    )
   return (
-    <AppLink
-      {...common}
+    <LinkRoot
+      {...domProps(rest)}
+      data-slot={(rest["data-slot"] as string | undefined) ?? "button-link"}
+      {...buttonAttrs({ variant, tone, size, fullWidth })}
+      className="button kui-button"
+      aria-describedby={describedBy}
       href={href}
       scroll={scroll}
-      download={download === true ? "" : download}
+      download={download}
+      onStart={onStart}
       target={target}
       rel={target && "noopener"}
     >
       {inner}
-    </AppLink>
+    </LinkRoot>
   )
 }
