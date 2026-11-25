@@ -122,6 +122,7 @@ export default function SegmentedControlDemo() {
             data-testid="dis"
             label="비활성"
             isDisabled
+            description="관리자만 바꿉니다."
             defaultValue="w"
             options={PERIOD}
           />

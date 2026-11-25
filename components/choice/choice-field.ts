@@ -48,7 +48,13 @@ export function splitField(props: ChoiceFieldProps) {
       hideRequiredMark,
       isHidden: isLabelHidden,
     },
-    noteProps: { description, errorMessage, warningMessage },
+    noteProps: {
+      description,
+      errorMessage,
+      warningMessage,
+      isInvalid,
+      isDisabled,
+    },
     state: fieldState({
       errorMessage,
       warningMessage,

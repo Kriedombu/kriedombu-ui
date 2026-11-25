@@ -131,6 +131,7 @@ export default function RadioGroupDemo() {
             data-testid="dis"
             label="비활성"
             isDisabled
+            description="관리자만 바꿉니다."
             defaultValue="tax"
             options={PROOF}
           />

@@ -77,7 +77,7 @@ export default function SwitchDemo() {
       </Section>
       <Section id="states" title="비활성 · 읽기 전용">
         <div className="demo-col">
-          <Switch isDisabled data-testid="dis">
+          <Switch isDisabled data-testid="dis" description="관리자만 바꿉니다.">
             쓸 수 없음
           </Switch>
           <Switch isDisabled defaultSelected description="관리자만 바꿉니다.">

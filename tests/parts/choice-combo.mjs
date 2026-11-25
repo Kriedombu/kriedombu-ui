@@ -327,7 +327,7 @@ export default [
       "UC-32-13 비활성 · 읽기 전용 · 저장 중 — 안 열림 · 값 그대로 · 모양":
         async (t) => {
           await t.open()
-          t.eq(await t.css(field("dis"), "opacity"), "0.5", "비활성")
+          t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
           t.ok(await t.$(box("dis")).isDisabled(), "비활성")
           for (const id of ["ro", "pend"]) {
             await t.$(box(id)).click()

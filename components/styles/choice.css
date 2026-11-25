@@ -13,19 +13,30 @@
   .kui-choice-wide {
     container: kui / inline-size;
   }
-  /* 비활성 — 이름표와 칸을 흐린다. 아래 글은 그대로(20의 0-3 · 글 대비 4.5) */
-  .kui-choice-group[data-disabled="true"] > .kui-field-label,
-  .kui-choice-group[data-disabled="true"] > .kui-choice-options,
-  .kui-choice-group[data-disabled="true"] > .kui-choice-cards,
-  .kui-select[data-disabled="true"] > .kui-field-label,
+  /* 비활성 — 뿌리를 흐린다(20의 0-3). 아래 글도 함께 흐리고 aria-disabled로 알린다. 안에서 다시 흐리지 않는다 */
+  .kui-choice-group[data-disabled="true"],
+  .kui-select[data-disabled="true"],
+  .kui-combo-box[data-disabled="true"],
+  .kui-seg[data-disabled="true"],
+  .kui-choice[data-disabled="true"],
+  .kui-switch[data-disabled="true"] {
+    opacity: 0.5 !important;
+  }
+  .kui-choice-group[data-disabled="true"] .kui-choice,
+  .kui-choice-group[data-disabled="true"] .kui-choice-row,
+  .kui-choice[data-disabled="true"] .kui-choice-row,
+  .kui-choice[data-disabled="true"] .kui-field-note,
+  .kui-switch[data-disabled="true"] .kui-choice-row,
+  .kui-switch[data-disabled="true"] .kui-switch-thumb,
+  .kui-switch[data-disabled="true"] .kui-switch-help,
   .kui-select[data-disabled="true"] .kui-select-trigger,
+  .kui-combo-box[data-disabled="true"] .kui-combo-field,
+  .kui-seg[data-disabled="true"] .kui-seg-frame,
+  .kui-choice-group[data-disabled="true"] > .kui-field-label,
+  .kui-select[data-disabled="true"] > .kui-field-label,
   .kui-combo-box[data-disabled="true"] > .kui-field-label,
-  .kui-combo-box[data-disabled="true"] > .kui-combo-field,
-  .kui-seg[data-disabled="true"] > .kui-field-label,
-  .kui-seg[data-disabled="true"] > .kui-seg-frame,
-  .kui-choice[data-disabled="true"] > .kui-choice-row,
-  .kui-switch[data-disabled="true"] > .kui-choice-row {
-    opacity: 0.5;
+  .kui-seg[data-disabled="true"] > .kui-field-label {
+    opacity: 1 !important;
   }
   .kui-choice-options {
     display: grid;
@@ -54,10 +65,6 @@
     min-width: 0;
     max-width: 100%;
     cursor: default;
-  }
-  .kui-choice[data-disabled="true"],
-  .kui-choice-group[data-disabled="true"] .kui-choice-row {
-    opacity: 1;
   }
   .kui-choice-row {
     position: relative;
@@ -376,11 +383,6 @@
     padding-inline-start: 52px;
     word-break: keep-all;
     overflow-wrap: anywhere;
-  }
-  .kui-switch[data-disabled="true"],
-  .kui-switch[data-disabled="true"] .kui-switch-thumb,
-  .kui-switch[data-disabled="true"] .kui-switch-help {
-    opacity: 1 !important;
   }
   .kui-switch[data-readonly="true"]:not([data-pending-field])
     .kui-switch-track {

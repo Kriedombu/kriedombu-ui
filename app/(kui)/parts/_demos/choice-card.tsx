@@ -160,6 +160,7 @@ export default function ChoiceCardDemo() {
             data-testid="dis"
             label="비활성"
             isDisabled
+            description="관리자만 바꿉니다."
             defaultValue="month"
             options={PAY}
           />
