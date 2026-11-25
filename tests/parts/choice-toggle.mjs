@@ -218,6 +218,7 @@ const checkbox = {
       const x = async (id, n) => (await t.rect(row(id, n))).x
       t.eq(await x("w639", 0), await x("w639", 1), "639 한 열")
       t.ok((await x("w640", 1)) > (await x("w640", 0)) + 200, "640 두 열")
+      t.eq(await x("plain", 0), await x("plain", 1), "보통 부모 500 한 열")
       t.ok((await t.rect(row("uncontrolled"))).h >= 24, "24")
     },
     "UC-28-09 비활성은 0.5 · 읽기 전용은 흐리지 않고 바탕 · aria-readonly · 값 그대로":
@@ -484,6 +485,7 @@ const radio = {
       const x = async (id, n) => (await t.rect(row(id, n))).x
       t.eq(await x("w639", 0), await x("w639", 1), "639")
       t.ok((await x("w640", 1)) > (await x("w640", 0)) + 200, "640")
+      t.eq(await x("plain", 0), await x("plain", 1), "보통 부모 500 한 열")
       t.ok((await t.rect(row("base"))).h >= 24, "24")
       await t.page.setViewportSize({ width: 360, height: 800 })
       t.eq(await x("req", 0), await x("req", 1), "360 한 열")

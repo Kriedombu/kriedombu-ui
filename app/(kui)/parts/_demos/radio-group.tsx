@@ -69,6 +69,15 @@ export default function RadioGroupDemo() {
             <Button type="submit">저장</Button>
           </div>
         </form>
+        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        <div style={{ maxWidth: 500 }}>
+          <RadioGroup
+            data-testid="plain"
+            label="좁은 부모"
+            columns={2}
+            options={PROOF}
+          />
+        </div>
         <div className="demo-scroll" data-scroll-x="">
           <div className="demo-box" style={{ width: 639 }}>
             <RadioGroup

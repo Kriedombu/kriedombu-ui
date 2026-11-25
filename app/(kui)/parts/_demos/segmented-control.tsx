@@ -161,6 +161,15 @@ export default function SegmentedControlDemo() {
           errorMessage="점수를 선택해 주십시오."
           options={SCORE}
         />
+        {/* 컨테이너가 아닌 부모 — 부품이 제 폭을 스스로 잰다 */}
+        <div style={{ maxWidth: 380 }}>
+          <SegmentedControl
+            data-testid="plain"
+            label="좁은 부모"
+            scale="score"
+            options={SCORE}
+          />
+        </div>
         <div className="demo-scroll" data-scroll-x="">
           {[400, 401, 600].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>

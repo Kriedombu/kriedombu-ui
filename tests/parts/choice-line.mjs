@@ -183,6 +183,7 @@ const segmented = {
         t.eq(await y("s401", 0), await y("s401", 9), "401 한 줄")
         t.eq(await y("s400", 0), await y("s400", 4), "400 첫 줄")
         t.ok((await y("s400", 5)) > (await y("s400", 0)), "400 둘째 줄")
+        t.ok((await y("plain", 5)) > (await y("plain", 0)), "보통 부모 380")
         t.eq((await t.rect(frame("s600"))).w, 480, "최대 480")
         const a = await t.rect(item("s600", 0))
         const b = await t.rect(item("s600", 1))
