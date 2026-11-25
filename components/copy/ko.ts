@@ -71,6 +71,60 @@ export const ko = {
   // ── 40 카드 · 사진 · 배치 · 차트
   // ── 40 끝
   // ── 50 창 · 알림 · 상태
+  toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
+  alert: {
+    remove: "제거",
+    removeNamed: (name: string) => `『${name}』 품목 제거`,
+    removeAll: (count: number) => `담지 못한 품목 ${n(count)}개 제거`,
+    reload: "새로고침",
+  },
+  errorSummary: {
+    title: (count: number) => `입력을 확인해 주십시오 (${n(count)})`,
+    hint: "항목을 누르면 그 칸으로 갑니다.",
+    item: (label: string, message: string) => `${label} — ${message}`,
+  },
+  command: {
+    retry: "다시 시도",
+    failed: "처리하지 못했습니다",
+    failedBody: "잠시 뒤 다시 시도해 주십시오.",
+    refresh: "화면 새로고침",
+  },
+  empty: { reset: "필터 초기화", firstPage: "첫 페이지로" },
+  errorState: {
+    "404": {
+      title: "페이지를 찾을 수 없습니다",
+      description: "주소가 바뀌었거나 삭제된 페이지입니다.",
+    },
+    "403": {
+      title: "이 페이지를 볼 권한이 없습니다",
+      description: "관리자에게 권한을 요청해 주십시오.",
+    },
+    "500": {
+      title: "잠시 문제가 생겼습니다",
+      description: "다시 시도해도 같으면 관리자에게 알려 주십시오.",
+    },
+    unknown: "문제가 생겼습니다",
+    prefix: (code: string) => `오류 ${code} — `,
+    home: "홈으로",
+    previous: "이전 페이지",
+  },
+  countBadge: {
+    label: (count: number) => `${n(count)}개`,
+    max: (max: number) => `${max}+`,
+  },
+  skeleton: {
+    label: "불러오는 중입니다",
+    of: (what: string) => `${what} 불러오는 중입니다.`,
+  },
+  nav: { loading: "페이지를 불러오는 중입니다" },
+  progress: { uploading: (name: string) => `${name} 올리는 중` },
+  busyNote: {
+    steps: (a: number, b: number) => `${b}단계 가운데 ${a}단계`,
+    elapsed: (s: number) => `${s}초 지남`,
+    abort: "중단",
+    aborting: "중단하는 중",
+  },
+  mark: { yes: "있음", no: "없음" },
   // ── 50 끝
   // ── 60 이동 · 글
   // ── 60 끝

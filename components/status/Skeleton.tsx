@@ -1,0 +1,73 @@
+"use client"
+
+// 71 뼈대 — 실제 글이 올 때 자리가 밀리지 않게 줄 높이가 같다. 언제 보일지(1초 · 4초)는 앱이 고른다(delay 없음)
+import { Skeleton as HeroSkeleton } from "@heroui/react"
+import type { ReactNode } from "react"
+
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+
+export type SkeletonProps = DomProps & {
+  shape?: "line" | "box" | "circle"
+  /** CSS 폭 */
+  width?: string
+  /** 줄 여럿 — 마지막 줄은 짧다 */
+  lines?: number
+}
+
+export function Skeleton({
+  shape = "line",
+  width = "100%",
+  lines = 1,
+  ...rest
+}: SkeletonProps) {
+  const bar = (w: string, key?: number) => (
+    <HeroSkeleton
+      key={key}
+      {...(key === undefined && { ...domProps(rest), "data-slot": "skeleton" })}
+      animationType="none"
+      aria-hidden="true"
+      data-shape={shape}
+      className="kui-skeleton"
+      style={{ width: w }}
+    />
+  )
+  if (shape !== "line" || lines <= 1) return bar(width)
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="skeleton"
+      aria-hidden="true"
+      className="kui-skeleton-lines"
+      style={{ width }}
+    >
+      {Array.from({ length: lines }, (_, i) =>
+        bar(i === lines - 1 ? "60%" : "100%", i)
+      )}
+    </div>
+  )
+}
+
+/** 묶음 — 읽는 글 하나, 조각은 모두 장식 */
+export function SkeletonGroup({
+  label,
+  children,
+  ...rest
+}: DomProps & { label?: string; children: ReactNode }) {
+  const copy = useCopy()
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="skeleton-group"
+      aria-busy="true"
+      className="kui-skeleton-group"
+    >
+      <span role="status" className="kui-sr-only">
+        {label ?? copy.skeleton.label}
+      </span>
+      <div aria-hidden="true" className="kui-skeleton-body">
+        {children}
+      </div>
+    </div>
+  )
+}
