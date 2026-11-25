@@ -3,7 +3,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalSto
 import * as H from "@heroui/react"
 import { clearAnnouncer } from "react-aria/private/live-announcer/LiveAnnouncer"
 import { parseDate } from "@internationalized/date"
-import { ArrowLeft, ArrowRight, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, CirclePlus, Download, Ellipsis, ExternalLink, FileText, RotateCw, Search, X } from "lucide-react"
+import { CreditCard, ArrowLeft, ArrowRight, ArrowUpDown, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, CirclePlus, Download, Ellipsis, ExternalLink, FileText, RotateCw, Search, X } from "lucide-react"
 const { AlertDialog, Button, Chip, DateField, Disclosure, Dropdown, Input, Label, ListBox, Popover, ScrollShadow, Spinner, Table, Tag, TagGroup, TextField, FieldError } = H
 const no = (e) => e.preventDefault()
 const num = (n) => n.toLocaleString("ko-KR")
@@ -66,7 +66,7 @@ function Pick({ p, label, value, options, onChange, none = "전체", clearable =
   const [open, set] = useState(false), k = options.findIndex((o) => o[0] === value)
   const pick = (v) => { set(false); onChange(v) }
   return <Popover isOpen={open} onOpenChange={set}>
-    <Button ref={btnRef} variant="outline" className="rvd-fb"><CirclePlus aria-hidden />{label}<span aria-hidden className="rvd-vr" /><span className="rvd-fv" data-on={k >= 0 ? "" : undefined}><p.Keep i={k + 1} of={[none, ...options.map((o) => o[1])]} /></span></Button>
+    <Button ref={btnRef} variant="outline" className="rvd-fb"><CirclePlus aria-hidden />{label}{k >= 0 && <><span aria-hidden className="rvd-vr" /><span className="rvd-fv" data-on="">{options[k][1]}</span></>}</Button>
     <Popover.Content placement="bottom start" className="rvd-pop"><Popover.Dialog aria-label={label + " 필터"} className="rvd-popd">
       <ListBox aria-label={label} selectionMode="single" escapeKeyBehavior="none" selectedKeys={k >= 0 ? new Set([value]) : new Set()} onSelectionChange={(s) => { if (s !== "all") pick([...s].map(String)[0] ?? (clearable ? "" : value)) }}>{options.map(([id, t]) => <ListBox.Item key={id} id={id} textValue={t}>{t}<ListBox.ItemIndicator /></ListBox.Item>)}</ListBox>
       {clearable && k >= 0 && <button type="button" className="rvd-off" onClick={() => pick("")}>{label} 필터 해제</button>}
@@ -74,7 +74,7 @@ function Pick({ p, label, value, options, onChange, none = "전체", clearable =
 }
 function SortMenu({ p, value, options, onChange }) {
   const i = options.findIndex((o) => o[0] === value)
-  return <Dropdown><Button variant="outline" className="rvd-sort"><ArrowUpDown aria-hidden /><p.Keep i={i} of={options.map((o) => o[1])} /><span className="vh2"> — 정렬 변경</span></Button><Dropdown.Popover placement="bottom end"><Dropdown.Menu aria-label="정렬" selectionMode="single" disallowEmptySelection selectedKeys={new Set([value])} onSelectionChange={(s) => { const n = String([...s][0]); if (s !== "all" && s.size && n !== value) onChange(n) }}>{options.map(([id, t]) => <Dropdown.Item key={id} id={id} textValue={t}>{t}<Dropdown.ItemIndicator /></Dropdown.Item>)}</Dropdown.Menu></Dropdown.Popover></Dropdown>
+  return <Dropdown><Button variant="outline" className="rvd-sort"><ArrowUpDown aria-hidden />{options[i]?.[1]}<span className="vh2"> — 정렬 변경</span></Button><Dropdown.Popover placement="bottom end"><Dropdown.Menu aria-label="정렬" selectionMode="single" disallowEmptySelection selectedKeys={new Set([value])} onSelectionChange={(s) => { const n = String([...s][0]); if (s !== "all" && s.size && n !== value) onChange(n) }}>{options.map(([id, t]) => <Dropdown.Item key={id} id={id} textValue={t}>{t}<Dropdown.ItemIndicator /></Dropdown.Item>)}</Dropdown.Menu></Dropdown.Popover></Dropdown>
 }
 function FilterChips({ conds, total, all, onRemove, onClear }) {
   const box = useRef(null)
@@ -137,11 +137,15 @@ function ListPanel({ p }) {
       <p role="status" className="vh2">{go && go + " 상세로 이동합니다."}</p>
     </div></div></div>
 }
+function PayConfirm({ p, r, onDone }) {
+  const [o, so] = useState(false), [b, sb] = useState(false), won = (n) => n.toLocaleString("ko-KR") + "원"
+  return <AlertDialog isOpen={o} onOpenChange={(v) => { if (!b) so(v) }}><Button variant="outline" className="rvd-sm" aria-label={r.id + " 입금 확인"}>입금 확인</Button><AlertDialog.Backdrop isDismissable={false} isKeyboardDismissDisabled={b}><AlertDialog.Container><AlertDialog.Dialog><AlertDialog.CloseTrigger aria-label="창 닫기" isDisabled={b} /><AlertDialog.Header><AlertDialog.Heading>{r.id} 입금을 확인하시겠습니까?</AlertDialog.Heading></AlertDialog.Header><AlertDialog.Body><div className="rvd-tc"><dl><dt>주문번호</dt><dd>{r.id}</dd><dt>금액</dt><dd>{won(r.amt)}</dd></dl><p>거래처는 입금자명에 주문번호를 적습니다 — 통장 내역의 입금자명 · 금액과 대조하십시오.</p></div><dl className="rvd-ptl"><dt>거래처</dt><dd>{r.co}</dd><dt>주문자</dt><dd>김민지</dd></dl><p>계좌 내역에서 입금자 · 금액을 확인한 뒤 누르십시오. 확인하면 주문이 「결제 완료」가 되고 거래처에 입금 확인 메일이 갑니다.</p></AlertDialog.Body><AlertDialog.Footer><Button variant="outline" isDisabled={b} onPress={() => so(false)}>닫기</Button><Button isPending={b} onPress={() => { sb(true); setTimeout(() => { sb(false); so(false); onDone(); p.notify("success", `${r.id} 입금을 확인했습니다 — ${won(r.amt)}`) }, 900) }}><p.Keep i={b ? 1 : 0} of={["입금 확인", "확인하는 중"]} /></Button></AlertDialog.Footer></AlertDialog.Dialog></AlertDialog.Container></AlertDialog.Backdrop></AlertDialog>
+}
 function TableDemo({ p, scrollOnly }) {
   const [mode, setMode] = useState("rows"), [sort, setSort] = useState({ column: "amt", direction: "descending" }), [gone, setGone] = useState([]), [del, setDel] = useState(null), [paid, setPaid] = useState([]), [log, setLog] = useState("")
   const base = ORD.slice(2, 8).filter((r) => !gone.includes(r.id)), rows = mode === "none" ? [] : [...base].sort((a, b) => (sort.column === "amt" ? a.amt - b.amt : a.id < b.id ? -1 : 1) * (sort.direction === "descending" ? -1 : 1))
   const wait1 = (r) => r.pm === "무통장 입금" && !paid.includes(r.id)
-  const act = (r) => wait1(r) ? <Button variant="outline" aria-label={r.id + " 입금 확인"} onPress={() => { setPaid([...paid, r.id]); p.notify("success", `${r.id} 입금을 확인했습니다.`) }}>입금 확인</Button> : <span className="x nw">{r.pm === "카드" ? "카드 승인" : "확인함"}</span>
+  const act = (r) => wait1(r) ? <PayConfirm p={p} r={r} onDone={() => setPaid([...paid, r.id])} /> : r.pm === "카드" ? <span className="rvd-card"><CreditCard size={14} aria-hidden />결제 대행사(PG사) 확인</span> : null
   const menu = (r) => <RowMenu label={`${r.id} 줄 메뉴`} items={[["view", "상세 보기"], ["copy", "복제"], ["del", "삭제", 1]]} onAction={(a, el) => a === "del" ? afterMenusClose(() => setDel({ r, el })) : setLog(`${r.id} ${a === "view" ? "상세로 이동합니다." : "복제했습니다."}`)} />
   const cols = [
     { id: "id", label: "주문번호", head: true, nw: true, sort: true, cell: (r) => <CellLink onOpen={(t) => setLog(t + " 상세로 이동합니다.")}>{r.id}</CellLink> },
