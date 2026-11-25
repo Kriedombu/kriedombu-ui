@@ -9,3 +9,8 @@ pnpm-lock.yaml
 research/
 lib/api/schema.d.ts
 .claude/
+# 만들어진 파일
+app/_themes/
+components/themes/
+components/styles/tokens.css
+components/tokens/tokens.json

@@ -5,11 +5,14 @@ import { useRef, type AnchorHTMLAttributes } from "react"
 export function DownloadAnchor({
   download,
   onStart,
+  isLocked = false,
   children,
   ...props
 }: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "download"> & {
   download?: true | string | (() => string)
   onStart?: () => void
+  /** 처리 중인 단추 줄 안 — 나가지 않는다 */
+  isLocked?: boolean
 }) {
   const last = useRef(0)
   return (
@@ -18,7 +21,8 @@ export function DownloadAnchor({
       download={typeof download === "string" ? download : ""}
       onClick={(e) => {
         // 0.5초 안의 두 번째 누름은 버린다(05 30-38)
-        if (e.timeStamp - last.current < 500 && last.current) {
+        const again = e.timeStamp - last.current < 500 && last.current
+        if (isLocked || again) {
           e.preventDefault()
           return
         }
