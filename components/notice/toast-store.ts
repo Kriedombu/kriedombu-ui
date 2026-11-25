@@ -3,6 +3,7 @@
 // 토스트 저장소 하나(명세 50 공통 다) — 패키지 사본이 둘이어도 전역 열쇠로 하나만 둔다. 사본이 둘이면 개발 때 알린다
 import { ToastQueue } from "@heroui/react"
 import type { ReactNode } from "react"
+import { UNSTABLE_ToastQueue as BaseQueue } from "react-aria-components/Toast"
 
 import type { ScopeValue } from "../core/scope.tsx"
 
@@ -81,6 +82,16 @@ export const subscribeToasters = (l: () => void) => {
   }
 }
 
+/** 앞의 몇 개만 나가는 움직임을 한다 — 뒤에 숨은 것까지 하면 백 개에서 화면이 멎고 웹킷은 React의 겹친 갱신 한도(50)에 걸린다(실측) */
+const ANIMATED = 10
+export function closeToasts(keys: readonly string[]) {
+  const { queue } = store()
+  const now = queue.visibleToasts.map((t) => t.key)
+  for (const key of keys)
+    if (now.indexOf(key) < ANIMATED) queue.close(key)
+    else BaseQueue.prototype.close.call(queue.getQueue(), key)
+}
+
 const show = (
   kind: ToastKind,
   title: ReactNode,
@@ -109,5 +120,5 @@ export const notify = {
   warning: (title: ReactNode, o?: ToastOptions) => show("warning", title, o),
   info: (title: ReactNode, o?: ToastOptions) => show("info", title, o),
   close: (key: string) => store().queue.close(key),
-  clear: () => store().queue.clear(),
+  clear: () => closeToasts(store().queue.visibleToasts.map((t) => t.key)),
 }

@@ -13,7 +13,7 @@ import {
 } from "react"
 
 import { refocusAfterOverlay } from "../behavior/refocus.ts"
-import { Button } from "../button/Button.tsx"
+import { RetryButton } from "../button/RetryButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
@@ -80,35 +80,6 @@ export function CommandResultProvider({
 /** 결과를 자리에 놓는다 — null이면 비운다 */
 export const useCommandResult = () => useContext(ShowContext)
 
-function Retry({ run }: { run: () => void | Promise<unknown> }) {
-  const copy = useCopy()
-  const [isPending, setPending] = useState(false)
-  const busy = useRef(0)
-  const onPress = async () => {
-    if (performance.now() < busy.current) return
-    busy.current = Infinity
-    setPending(true)
-    try {
-      await run()
-    } catch {
-      // 실패 글은 앱이 새 결과로 놓는다
-    }
-    // 돌려준 약속이 없는 앱의 두 번 누름 — 잠깐 더 막는다
-    busy.current = performance.now() + 500
-    setPending(false)
-  }
-  return (
-    <Button
-      variant="outline"
-      isPending={isPending}
-      onPress={onPress}
-      data-slot="command-retry"
-    >
-      {copy.command.retry}
-    </Button>
-  )
-}
-
 /** 결과 자리 — 목록 위에 둔다. 늘 있어야 바뀔 때 읽힌다. 비었으면 흐름에서 빠진다 */
 export function CommandResultSlot({ id, ...rest }: DomProps) {
   const copy = useCopy()
@@ -163,7 +134,13 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
           )}
           {(r.action || r.retry) && (
             <AlertActions>
-              {r.retry && <Retry run={r.retry} />}
+              {r.retry && (
+                <RetryButton
+                  onRetry={r.retry}
+                  label={copy.command.retry}
+                  data-slot="command-retry"
+                />
+              )}
               {r.action}
             </AlertActions>
           )}

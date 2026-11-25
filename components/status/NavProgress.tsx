@@ -14,9 +14,7 @@ const GIVE_UP = 15_000
 /** run은 시작마다 새로, again은 도는 중의 다시 누름마다 — 다시 누르면 시간만 처음부터 센다(깜박이지 않게 보임은 그대로) */
 type Go = { run: number; again: number } | null
 const next = (go: Go, last: number): Go =>
-  go
-    ? { run: go.run, again: go.again + 1 }
-    : { run: last + 1, again: 0 }
+  go ? { run: go.run, again: go.again + 1 } : { run: last + 1, again: 0 }
 
 /** 누른 때부터 — 150ms 뒤 켜지고 15초 뒤 거둔다 */
 function useShown(go: Go) {

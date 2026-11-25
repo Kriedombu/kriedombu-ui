@@ -17,10 +17,7 @@ export {
   type ShowResult,
 } from "./CommandResult.tsx"
 export { EmptyState, type EmptyStateProps } from "./EmptyState.tsx"
-export {
-  ErrorState,
-  type ErrorStateProps,
-} from "./ErrorState.tsx"
+export { ErrorState, type ErrorStateProps } from "./ErrorState.tsx"
 export {
   ErrorSummary,
   type ErrorSummaryItem,

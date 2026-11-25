@@ -25,6 +25,7 @@ import {
 } from "../core/scope.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 import {
+  closeToasts,
   firstToaster,
   registerToaster,
   subscribeToasters,
@@ -43,6 +44,12 @@ export type ToasterProps = DomProps & {
 }
 
 type Timers = Map<string, Animation>
+
+/** 같은 프레임에 끝난 것을 모아 닫는다 */
+const done: string[] = []
+function ended(id: string) {
+  if (done.push(id) === 1) setTimeout(() => closeToasts(done.splice(0)), 0)
+}
 
 function Timer({
   id,
@@ -68,7 +75,7 @@ function Timer({
       { duration: ms, easing: "linear", fill: "forwards" }
     )
     a.currentTime = spent.current
-    a.onfinish = () => toastQueue().close(id)
+    a.onfinish = () => ended(id)
     timers.set(id, a)
     sync()
     return () => {
@@ -88,9 +95,7 @@ function Timer({
 type Toasts = ReturnType<typeof toastQueue>["visibleToasts"]
 const NO_TOASTS: Toasts = []
 const appDefaults = () =>
-  typeof document === "undefined"
-    ? undefined
-    : document.documentElement.dataset
+  typeof document === "undefined" ? undefined : document.documentElement.dataset
 
 /** 앱 뿌리에 하나 */
 export function Toaster(props: ToasterProps) {
@@ -115,7 +120,8 @@ function Region({
   const queue = toastQueue()
   const region = useRef<HTMLDivElement>(null)
   const [timers] = useState<Timers>(() => new Map())
-  const pointer = useRef("")
+  /** 마우스가 자리 위 — 이벤트와 :hover가 둘 다 그럴 때만(파이어폭스는 누른 뒤 :hover가 늦고, 크롬은 움직이는 토스트가 잠깐 걸린다) */
+  const over = useRef(false)
   const input = useRef<"key" | "pointer">("key")
   const before = useRef<HTMLElement | null>(null)
   const inside = useRef(false)
@@ -140,14 +146,20 @@ function Region({
     const held = Boolean(
       el &&
       (el.contains(document.activeElement) ||
-        (pointer.current !== "touch" &&
+        (over.current &&
           matchMedia("(hover: hover)").matches &&
           el.matches(":hover")))
     )
     for (const a of timers.values()) {
-      const box = (
-        a.effect as KeyframeEffect | null
-      )?.target?.closest('[data-slot="toast"]')
+      const box = (a.effect as KeyframeEffect | null)?.target?.closest(
+        '[data-slot="toast"]'
+      )
+      // 다 간 것은 건드리지 않는다 — 끝에서 멈췄다 다시 돌리면 처음부터 또 간다
+      const end = Number(a.effect?.getComputedTiming().endTime)
+      if (Number(a.currentTime) >= end) {
+        if (a.playState === "paused") a.finish()
+        continue
+      }
       const stop = isHidden || (held && !box?.hasAttribute("data-hidden"))
       if (stop && a.playState === "running") a.pause()
       else if (!stop && a.playState === "paused") a.play()
@@ -193,9 +205,17 @@ function Region({
         if (a instanceof HTMLElement && inRegion(a)) a.blur()
         sync()
       }, 0)
+    let frame = 0
     const onPointer = (e: PointerEvent) => {
-      pointer.current = e.pointerType
-      if (region.current) sync()
+      over.current = e.pointerType !== "touch" && inRegion(e.target)
+      if (!region.current) return
+      sync()
+      // 파이어폭스의 :hover는 이벤트보다 늦다 — 다음 프레임에 한 번 더
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0
+          sync()
+        })
     }
     const onDown = (e: PointerEvent) => {
       input.current = "pointer"
@@ -205,6 +225,21 @@ function Region({
     const onKey = (e: KeyboardEvent) => {
       input.current = "key"
       escaped = e.key === "Escape"
+      // react-aria의 F6은 자리가 늘 그려져 있을 때만 된다(토스트가 뜰 때 생기는 자리는 등록되지 않는다) — 여기서 옮긴다
+      const el = region.current
+      if (
+        e.key !== "F6" ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        !el ||
+        el.contains(document.activeElement)
+      )
+        return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      el.focus()
     }
     // 안의 링크를 누르면 닫는다 — 움직임 줄이기에서는 바로 사라지므로 이동이 끝난 다음 차례에
     const onClick = (e: MouseEvent) => {
@@ -241,14 +276,18 @@ function Region({
       }, 0)
     }
     const onVisible = () => sync()
+    const onLeave = () => {
+      over.current = false
+      sync()
+    }
     document.addEventListener("click", onClick, true)
     document.addEventListener("click", onClickAfter)
     document.addEventListener("pointerup", release)
     document.addEventListener("pointerdown", onDown, true)
     document.addEventListener("pointerover", onPointer, true)
     document.addEventListener("pointermove", onPointer, true)
-    html.addEventListener("mouseleave", onVisible)
-    document.addEventListener("keydown", onKey, true)
+    html.addEventListener("mouseleave", onLeave)
+    window.addEventListener("keydown", onKey, true)
     document.addEventListener("focusin", onFocusIn)
     document.addEventListener("focusout", onFocusOut)
     document.addEventListener("visibilitychange", onVisible)
@@ -259,8 +298,8 @@ function Region({
       document.removeEventListener("pointerdown", onDown, true)
       document.removeEventListener("pointerover", onPointer, true)
       document.removeEventListener("pointermove", onPointer, true)
-      html.removeEventListener("mouseleave", onVisible)
-      document.removeEventListener("keydown", onKey, true)
+      html.removeEventListener("mouseleave", onLeave)
+      window.removeEventListener("keydown", onKey, true)
       document.removeEventListener("focusin", onFocusIn)
       document.removeEventListener("focusout", onFocusOut)
       document.removeEventListener("visibilitychange", onVisible)

@@ -1,8 +1,15 @@
 "use client"
 
 import { Alert as HeroAlert } from "@heroui/react"
-import { useEffect, useId, useRef, type ReactNode } from "react"
-import { createContext, useContext } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from "react"
 
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
@@ -126,6 +133,12 @@ export type AlertRejectsProps = DomProps & {
 
 /** 두 번 누름이 밀려 올라온 다음 줄까지 지우지 않게 하는 때(ms) */
 const AGAIN_MS = 500
+function isAgain(last: RefObject<number>) {
+  const now = performance.now()
+  if (now - last.current < AGAIN_MS) return true
+  last.current = now
+  return false
+}
 
 /** 줄마다 까닭과 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 단추로, 줄이 없으면 묶음으로 초점 */
 export function AlertRejects({
@@ -137,7 +150,7 @@ export function AlertRejects({
   const copy = useCopy()
   const titleId = useContext(TitleContext)
   const box = useRef<HTMLDivElement>(null)
-  const last = useRef(0)
+  const last = useRef(-AGAIN_MS)
   const gone = useRef<{ id: string | null; at: number } | null>(null)
   /** 알림째 사라질 때 갈 곳 — 앱의 묶음이나 본문 */
   const outer = useRef<HTMLElement | null>(null)
@@ -168,9 +181,7 @@ export function AlertRejects({
   )
 
   const remove = (id: string | null, at: number, run: () => void) => {
-    const now = performance.now()
-    if (now - last.current < AGAIN_MS) return
-    last.current = now
+    if (isAgain(last)) return
     gone.current = { id, at }
     outer.current =
       box.current
