@@ -53,10 +53,18 @@ function point(seed, basis) { // 씨앗 → 포인트 색 [라이트, 다크, �
   if (basis === "pastel" && t > 70) return [ht(h, Math.min(c, 36), Math.max(80, Math.min(t, 86))), ht(h, Math.min(c, 36), 78), true]
   return [lt(0, Math.min(c, 52), Math.min(t, 50)), ht(h, Math.min(c * .54, 28), 30), false]
 }
-export function make(seed, mode, v = 2, tint = false, basis = "raw") {
+// 먹색 — 라이트 [포인트 톤, 본문 톤] · 다크 [포인트 밝기, 본문 밝기(OKLCH L)]. 다크 본문 0.913은 대런 #dfe4db
+export const INKS = [["조금", [20, 14], [.89, .913]], ["보통", [26, 18], [.85, .89]], ["많이", [32, 22], [.81, .865]]]
+export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1) {
   const orig = seed, gr0 = lch(seed)[1] < .03, pt = v === 2 && basis !== "raw" && !gr0 ? point(seed, basis) : null
   if (pt) seed = pt[0]
-  const dark = mode === "dark", A = scale(seed, mode), N = neutral(seed, mode, v), [sL, sC, sH] = lch(seed), gray = sC < .03, notes = [], R = {}
+  const dark = mode === "dark", A = scale(seed, mode), N = [...neutral(seed, mode, v)], [sL, sC, sH] = lch(seed), gray = sC < .03, notes = [], R = {}
+  const IK = INKS[inkStep], soft12 = v === 2 && basis !== "raw"
+  let inkPt = N[11]
+  if (soft12) { // R11 검정과 흰색을 누그러뜨림: 먹색은 포인트와 본문을 따로, 다크 본문 흰색은 대런 밝기(0.913)까지
+    if (gray) { inkPt = dark ? hex(IK[2][0], 0, 0) : ht(0, 0, IK[1][0]); N[11] = dark ? hex(IK[2][1], 0, 0) : ht(0, 0, IK[1][1]); notes.push("R11 먹색의 검정과 흰색을 누그러뜨림") }
+    else if (dark) { const [, c, h] = lch(N[11]); N[11] = hex(.913, Math.max(c, .012), h) }
+  }
   const set = (k, x) => (R[k] = x)
   // 바탕(연한 띠 구조 — 판정 3 · 6 · 9)
   let page = A[1], card = dark ? N[1] : WHITE
@@ -86,24 +94,24 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw") {
   // 채움
   let fill, on, mode1 = "흰 글자"
   if (!dark) {
-    fill = until(seed, [WHITE], 4.6); on = WHITE
+    fill = until(gray ? inkPt : seed, [WHITE], 4.6); on = WHITE
     if (v === 2 && !gray && dE(fill, seed) > 11) { // R1 어둡게 하면 다른 색이 되는 밝은 씨앗은 씨앗 그대로 + 짙은 글자
       fill = seed; on = until(hex(.28, Math.min(.06, sC * .4), sH), [seed], 4.6); mode1 = "짙은 글자"; notes.push(`R1 흰 글자를 쓰려면 ${dE(until(seed, [WHITE], 4.6), seed).toFixed(0)}만큼 달라져 씨앗 그대로 두고 짙은 글자`) }
   } else {
-    if (gray) { fill = N[5]; on = N[11] } else { fill = hex(.394, Math.min(sC * .53, .1), sH); on = hex(.913, .04, sH) }
+    if (gray) { fill = soft12 ? N[6] : N[5]; on = N[11] } else { fill = hex(.394, Math.min(sC * .53, .1), sH); on = hex(.913, .04, sH) }
     if (v === 2 && !gray) { const bright = dE(until(seed, [WHITE], 4.6), seed) > 11
       if (bright) { fill = hex(Math.min(sL, .82), Math.min(sC, .15), sH); on = until(hex(.25, .04, sH), [fill], 4.6); mode1 = "짙은 글자"; notes.push("R1 다크도 밝은 칸 + 짙은 글자(짙은 칸은 다른 색이 됨)") }
       else if (dE(fill, card) < 14) { let L = .394; while (dE(fill, card) < 14 && L < .56) { L += .01; fill = hex(L, Math.min(sC * .6, .13), sH) } on = until(on, [fill], 4.6, true); notes.push("R5 다크 채움을 판과 14 이상 갈리게") } }
   }
   if (pt) { fill = dark ? pt[1] : pt[0]; on = pt[2] ? until(hex(.28, Math.min(.06, sC * .4), sH), [fill], 4.6) : dark ? until(hex(.913, .04, sH), [fill], 4.6, true) : WHITE; mode1 = pt[2] ? "짙은 글자" : "흰 글자" ; for (let i = notes.length; i--;) if (/^R[15]/.test(notes[i])) notes.splice(i, 1) }
   const [fL, fC, fH] = lch(fill), up = mode1 === "짙은 글자" || dark
-  const hv = hex(fL + (up && mode1 !== "짙은 글자" ? .05 : -.05), fC, fH)
+  const hv = hex(fL + ((up && mode1 !== "짙은 글자") || (gray && soft12) ? .05 : -.05), fC, fH)
   set("action", fill); set("action-foreground", on); set("action-hover", cr(hv, on) >= 4.5 ? hv : hex(fL + (cr(WHITE, on) > cr("#000000", on) ? .05 : -.05), fC, fH))
   // 강조 글 · 옅은 칸
   const calm = (x) => { if (v === 1 || basis === "raw") return x; const [l, c, h] = lch(x); return hex(l, Math.min(c, dark ? .045 : .035), h) } // R10 옅은 칸의 채도를 대런 뜻 색의 칸(라이트 0.02-0.03 · 다크 0.03-0.05)에 맞춤
-  let soft = calm(A[2]), ik = gray ? N[11] : (() => { const [l, c, h] = lch(A[10]); if (v === 2 && dark && c > .12) { notes.push("R8 다크 강조 글의 채도를 0.12로 낮춤(형광빛)"); return hex(l, .12, h) } return A[10] })(), ink = until(ik, [page, card, R.sel, soft], 4.6, dark)
+  let soft = calm(A[2]), ik = gray ? inkPt : (() => { const [l, c, h] = lch(A[10]); if (v === 2 && dark && c > .12) { notes.push("R8 다크 강조 글의 채도를 0.12로 낮춤(형광빛)"); return hex(l, .12, h) } return A[10] })(), ink = until(ik, [page, card, R.sel, soft], 4.6, dark)
   if (gray) soft = N[3]
-  set("link", ink); set("accent", dark ? ink : mode1 === "짙은 글자" ? ink : fill); set("accent-foreground", dark ? page : WHITE); set("accent-hover", dark ? A[11] : hex(lch(R.accent)[0] - .05, lch(R.accent)[1], sH)); set("focus", until(R.accent, [page, card], 3.05, dark))
+  set("link", ink); set("accent", dark ? ink : mode1 === "짙은 글자" ? ink : fill); set("accent-foreground", dark ? page : WHITE); set("accent-hover", dark ? (gray && soft12 ? N[11] : A[11]) : hex(lch(R.accent)[0] - .05, lch(R.accent)[1], sH)); set("focus", until(R.accent, [page, card], 3.05, dark))
   set("accent-soft", soft); set("accent-soft-foreground", ink); set("accent-soft-hover", A[3]); set("nav-active", soft)
   // 뜻 색
   const S = JSON.parse(JSON.stringify(ST[mode])); let dfill = S.danger[0], dfg = S.danger[1]
@@ -119,7 +127,7 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw") {
   set("info-soft", isoft); set("info-fg", ifg)
   // 재기
   const K = { success: "성공", warning: "주의", danger: "위험" }, P = []
-  if (!pt && dE(fill, seed) > 11 && !dark) P.push(["색이 달라짐", `단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름(흰 글자를 맞추느라 어두워짐)`])
+  if (!pt && !gray && dE(fill, seed) > 11 && !dark) P.push(["색이 달라짐", `단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름(흰 글자를 맞추느라 어두워짐)`])
   if (!pt && dark && !gray && dE(hex(fL, fC, fH), seed) > 34) P.push(["색이 달라짐", `다크 단추가 씨앗과 ${dE(fill, seed).toFixed(0)} 다름`])
   if (dE(fill, dfill) < 10) P.push(["뜻이 겹침", `주 단추와 삭제 단추의 거리 ${dE(fill, dfill).toFixed(1)}`])
   for (const k in K) { const n = dE(ifg, S[k][3]), d = dE(ifg, S[k][3], "d"); if (n < 10 || d < 5) P.push(["뜻이 겹침", `진행 배지와 ${K[k]} 배지의 거리 ${n.toFixed(1)} · 제2색각 ${d.toFixed(1)}`]) }
