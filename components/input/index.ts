@@ -19,4 +19,9 @@ export {
 } from "./FormFrame.tsx"
 export { InputGroup, type InputGroupProps } from "./InputGroup.tsx"
 export { PasswordField, type PasswordFieldProps } from "./PasswordField.tsx"
+export {
+  QuantityField,
+  fitQuantity,
+  type QuantityFieldProps,
+} from "./QuantityField.tsx"
 export { TextArea, type TextAreaProps } from "./TextArea.tsx"

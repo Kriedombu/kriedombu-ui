@@ -35,6 +35,14 @@ export const INPUT: Part[] = [
     load: () => import("../_demos/amount-input"),
   },
   {
+    no: "16",
+    slug: "quantity-field",
+    name: "QuantityField",
+    title: "수량 칸",
+    group,
+    load: () => import("../_demos/quantity-field"),
+  },
+  {
     no: "23",
     slug: "character-count",
     name: "CharacterCount",
