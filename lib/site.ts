@@ -1,4 +1,4 @@
-// 사이트 값은 이 파일 한 곳에만 둔다. 파생 레포에서 전부 교체한다 (자리표시 값).
+// 견본 앱의 사이트 값은 이 파일 한 곳에만 둔다.
 
 export type NavItem = {
   title: string
@@ -22,28 +22,12 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "사이트 이름",
-  description: "사이트 설명 — 파생 레포에서 교체",
+  name: "kriedombu-ui 견본",
+  description: "웹과 어드민이 같이 쓰는 디자인 시스템의 부품 견본",
   // 프리셋 고르기 — 대장(lib/presets/registry.json)의 id 한 줄. 템플릿 화면(첫 화면 · /kit · /sample · 404)이
   // 그 프리셋의 테마 블록(app/presets.css) · 머리글 · 바닥글 변형(components/presets)으로 그려진다 (backlog 30 · B39)
   preset: "base",
-  // 템플릿의 메뉴 · 검색은 부품 견본(/kit)을 가리킨다 — 레이아웃 게이트가 서랍 메뉴의 링크로 실제 페이지를 옮겨 다니며
-  // 닫힘 · 지금 있는 곳을 잰다(없는 페이지는 새로 불러와 잴 수 없다). 잎에서 교체 — 잔재 검사(잎 모드)가 /kit을 막는다
-  nav: [
-    { title: "부품 견본", href: "/kit" },
-    { title: "메뉴", href: "/kit/nav" },
-  ],
-  cta: { label: "시작하기", href: "/contact" },
-  search: {
-    action: "/kit/search",
-    label: "사이트 검색",
-    placeholder: "검색어를 입력하세요",
-  },
-  footer: {
-    company: "회사명",
-    links: [
-      { title: "이용약관", href: "/terms" },
-      { title: "개인정보 처리방침", href: "/privacy" },
-    ],
-  },
+  nav: [{ title: "부품", href: "/" }],
+  cta: { label: "부품 보기", href: "/" },
+  footer: { company: "크리돔부", links: [] },
 }

@@ -5,7 +5,7 @@
 //    (쪽 번호 변형)의 「N쪽 중」 = 깎인 응답으로 센 쪽 수 · 끝 쪽보다 큰 ?page=는 그 끝 쪽으로. 목이 요청 그대로 답하면 화면이 요청 상수로
 //    세도 같은 수가 나와 잡지 못한다(검증에서 찾은 틈) — 그래서 깎는다
 // 견본 화면이 없으면(잎 — 견본을 지운 뒤) 2는 건너뛴다
-import { pageCountOf } from "../../components/kit/list-query.ts"
+import { pageCountOf } from "../../app/_base/kit/list-query.ts"
 import { presetSamples } from "../lib/paths.mjs"
 
 export const name = "페이지 수 = 응답의 페이지 크기"

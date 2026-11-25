@@ -260,7 +260,14 @@ if (!TEMPLATE) {
   const sian = existsSync("docs/시안-대장.md")
     ? readFileSync("docs/시안-대장.md", "utf8")
     : null
-  if (sian === null)
+  // 사용자가 짚어 뺀 기록(docs/디자인-게이트.md 「| 시안 대장 | 뺌 |」)이 있을 때만 이 줄을 통과한다(첫 일 여쭐 것 5 A · 2026-11-26)
+  const gateDoc = existsSync("docs/디자인-게이트.md")
+    ? readFileSync("docs/디자인-게이트.md", "utf8")
+    : ""
+  const skipped = /^\|\s*시안 대장\s*\|\s*뺌\s*\|/m.test(gateDoc)
+  if (sian === null && skipped) {
+    // 뺌 — 판정 줄 검사는 아래에서 그대로
+  } else if (sian === null)
     failures.push(
       "docs/시안-대장.md가 없다 — 규칙 2: 갤러리 셋(Dribbble · siteinspire · Web Design Inspiration)에서 시안 9~15건을 원본 링크와 함께 고른다"
     )

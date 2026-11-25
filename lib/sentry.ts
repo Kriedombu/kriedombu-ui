@@ -5,7 +5,7 @@
 // 세션 쿠키 · 주소의 질의 값(검색어 · 이메일)이 실리지 않게. 오류 이름 · 메시지 · 스택만 간다. 성능 추적 · 화면 녹화 없음
 import type { Breadcrumb, ErrorEvent } from "@sentry/nextjs"
 
-import { REVIEW_MODE } from "@/components/review/mode"
+import { REVIEW_MODE } from "@/app/_review/mode"
 
 const NO_DATA = {
   userInfo: false,

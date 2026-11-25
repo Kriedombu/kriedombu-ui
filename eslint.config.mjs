@@ -48,6 +48,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // 리서치 원자료 · 도구(화면 코드 아님) · 생성 파일(계약에서 만든 타입)
     "research/**",
+    "외부검토/**",
+    "dist/**",
     "lib/api/schema.d.ts",
   ]),
 ])

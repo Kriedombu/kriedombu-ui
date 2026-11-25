@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { chromium } from "playwright"
 
-import { placeholderTone } from "../components/kit/placeholder-tone.ts"
+import { placeholderTone } from "../app/_base/kit/placeholder-tone.ts"
 import { presets } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 

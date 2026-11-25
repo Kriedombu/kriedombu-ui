@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { buttonVariants } from "@heroui/react"
-import { PresetShell } from "@/components/presets/preset-shell"
-import { Container } from "@/components/site/container"
+import { PresetShell } from "@/app/_base/presets/preset-shell"
+import { Container } from "@/app/_base/site/container"
 import { siteConfig } from "@/lib/site"
 import { cn } from "@/lib/utils"
 

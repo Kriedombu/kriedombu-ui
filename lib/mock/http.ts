@@ -9,8 +9,8 @@ import type { Problem } from "@/lib/api/types"
 export type MockResponse<T, P extends Problem = Problem> =
   { status: number; ok: true; body: T } | { status: number; ok: false; body: P }
 
-// problem type URI의 앞부분 — 잎에서 실제 문서 주소로 바꾼다(RFC 9457 §3.1.1)
-const PROBLEM_BASE = "https://example.com/problems/"
+// problem type URI의 앞부분 — 견본 앱이라 바깥 문서 주소가 없다. 상대 URI로 둔다(RFC 9457 §3.1.1이 허용)
+const PROBLEM_BASE = "/problems/"
 
 export function ok<T>(body: T, status = 200): MockResponse<T, never> {
   return { status, ok: true, body }

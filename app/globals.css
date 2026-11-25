@@ -1,4 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+/* 레포 맨 위의 비교판 HTML(36MB)을 훑지 않는다 */
 @import "@heroui/styles";
 
 /* 디자인 시스템 — HeroUI v3 (@heroui/styles 3.2.6). 라이트 · 다크 두 모드(규칙 5 · backlog 38) — <html data-theme class>로 고른다
