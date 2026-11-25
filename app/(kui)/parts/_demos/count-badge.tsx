@@ -60,9 +60,11 @@ export default function CountBadgeDemo() {
             </ButtonLink>
           </CountBadge.Anchor>
           <CountBadge.Anchor count={2} data-testid="own-id">
-            <Button variant="outline" id="filter-button">
-              필터
-            </Button>
+            <IconButton
+              id="filter-button"
+              label="필터"
+              icon={<SlidersHorizontal size={20} />}
+            />
           </CountBadge.Anchor>
         </div>
       </Section>

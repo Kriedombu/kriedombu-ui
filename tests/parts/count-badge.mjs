@@ -57,7 +57,7 @@ export default [
             "글"
           )
         },
-      "겹침 — 16 · 11/16 600 · 아이콘 오른쪽 위로 6 · 길어져도 더 가리지 않음":
+      "겹침 — 16 · 11/16 600 · 아이콘(20) 오른쪽 위로 6 · 길어지면 왼쪽으로 · 아이콘 아래 절반은 늘 보임":
         async (t) => {
           for (const density of ["compact", "regular", "roomy"]) {
             await t.open({ density })
@@ -74,9 +74,16 @@ export default [
               )
               const center = icon.x + icon.w / 2
               if (n < 10) t.eq(c.w, 16, `${density} ${n} 폭`)
-              t.near(c.x, center, 0.6, `${density} ${n} 왼쪽이 붙박이`)
-              if (n < 10)
-                t.near(c.right - (center + 10), 6, 0.6, `${density} 오른쪽 6`)
+              t.near(
+                c.right - (center + 10),
+                6,
+                0.6,
+                `${density} ${n} 오른쪽으로 6`
+              )
+              t.ok(
+                c.bottom <= icon.y + icon.h / 2 + 0.6,
+                `${density} ${n} 아래 절반`
+              )
             }
             t.eq(
               [
@@ -168,22 +175,20 @@ export default [
         )
         await t.page.mouse.up()
       },
-      "머리글 320 — 옆 단추의 누르는 자리를 막지 않음 · 넘침 0": async (t) => {
-        for (const w of [320, 360]) {
-          await t.page.setViewportSize({ width: w, height: 800 })
-          await t.open()
-          t.eq(await t.overflow(), 0, `${w} 넘침`)
-          const c = await t.rect(b("h-cart"))
-          const f = await t.rect('[data-testid="h-filter"] button')
-          t.ok(c.right > f.x, `${w} 겹친 자리가 있음(${c.right} > ${f.x})`)
-          // 배지가 옆 단추에 걸친 자리를 눌러도 옆 단추가 눌림
-          await t.page.mouse.click(
-            (f.x + c.right) / 2,
-            Math.max(c.y + c.h / 2, f.y + 2)
-          )
-          t.eq(await t.$("@pressed").textContent(), "1", `${w} 옆 단추`)
-        }
-      },
+      "머리글 320 — 옆 단추의 누르는 자리를 덮지 않음 · 배지를 눌러도 제 단추 · 넘침 0":
+        async (t) => {
+          for (const w of [320, 360]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            const c = await t.rect(b("h-cart"))
+            const f = await t.rect('[data-testid="h-filter"] button')
+            t.ok(c.right <= f.x + 0.6, `${w} ${c.right} ≤ ${f.x}`)
+            const own = await t.rect(b("h-filter"))
+            await t.page.mouse.click(own.x + own.w / 2, own.y + own.h / 2)
+            t.eq(await t.$("@pressed").textContent(), "1", `${w} 제 단추`)
+          }
+        },
       "axe — 겹친 이름 · 네 테마 대비": async (t) => {
         if (t.engine !== "chromium") return
         for (const theme of ["web", "admin"])
