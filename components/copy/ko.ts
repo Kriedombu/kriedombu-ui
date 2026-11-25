@@ -33,6 +33,66 @@ export const ko = {
     phoneHint:
       "0으로 시작하는 전화번호를 입력해 주십시오. 하이픈(-)을 포함하지 않고 입력하셔도 정상적으로 접수됩니다.",
   },
+  amount: {
+    notInteger: "숫자만 입력해 주십시오. 소수점과 글자는 쓸 수 없습니다.",
+    notDecimal: (v: number) =>
+      `숫자만 입력해 주십시오. 소수 ${n(v)}째 자리까지 쓸 수 있습니다.`,
+    tooLong: (v: number) => `숫자 ${n(v)}자리까지 입력할 수 있습니다.`,
+    noNegative: "0 이상의 숫자를 입력해 주십시오.",
+  },
+  quantity: {
+    label: (name: string) => `『${name}』 수량(묶음)`,
+    decrease: (name: string) => `『${name}』 수량 줄이기`,
+    decreaseAtMin: (name: string, min: number) =>
+      `『${name}』 수량 줄이기 — 최소 주문 수량 ${n(min)}묶음이라 더 줄일 수 없습니다`,
+    increase: (name: string) => `『${name}』 수량 늘리기`,
+    decreaseLabel: (label: string) => `${label} 줄이기`,
+    decreaseLabelAtMin: (label: string, min: number) =>
+      `${label} 줄이기 — 최소 주문 수량 ${n(min)}묶음이라 더 줄일 수 없습니다`,
+    increaseLabel: (label: string) => `${label} 늘리기`,
+    placeholder: "수량",
+    notNumber: "수량을 숫자로 입력해 주십시오",
+    snappedToStep: (step: number, v: number) =>
+      `주문 단위 ${n(step)}묶음에 맞춰 ${n(v)}묶음으로 변경했습니다`,
+    snappedToMin: (min: number, v: number) =>
+      `최소 주문 수량 ${n(min)}묶음에 맞춰 ${n(v)}묶음으로 변경했습니다`,
+    snappedToMax: (max: number, v: number) =>
+      `최대 주문 수량 ${n(max)}묶음에 맞춰 ${n(v)}묶음으로 변경했습니다`,
+    hint: (min: number, step: number) =>
+      `최소 ${n(min)}묶음 · ${n(step)}묶음 단위`,
+  },
+  date: {
+    openCalendar: "달력 열기",
+    range: (min?: string, max?: string) =>
+      min && max
+        ? `${min} - ${max} 사이에서 선택합니다.`
+        : min
+          ? `${min}부터 선택합니다.`
+          : `${max}까지 선택합니다.`,
+    outOfRange: (min?: string, max?: string) =>
+      min && max
+        ? `${min} - ${max} 사이의 날짜를 입력해 주십시오`
+        : min
+          ? `${min}부터의 날짜를 입력해 주십시오`
+          : `${max}까지의 날짜를 입력해 주십시오`,
+    incomplete: "날짜를 모두 입력해 주십시오",
+    today: "오늘",
+  },
+  dateRange: {
+    from: "시작일",
+    to: "종료일",
+    reversed: "시작일이 종료일보다 늦습니다.",
+  },
+  count: {
+    value: (v: number, max: number) => `${n(v)} / ${n(max)}`,
+    over: (v: number, max: number) =>
+      `${n(max)}자를 넘었습니다. ${n(v)}자입니다.`,
+    ok: (max: number) => `${n(max)}자 안입니다.`,
+  },
+  password: {
+    reveal: "비밀번호 보기",
+    revealOf: (label: string) => `${label} 보기`,
+  },
   // ── 20 끝
   // ── 30 표와 목록
   // ── 30 끝

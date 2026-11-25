@@ -1,0 +1,62 @@
+"use client"
+
+// 글자 수 표시(명세 23) — 13 · 14의 옵션으로만 쓴다. 칠 때마다 읽지 않고 넘친 순간과 풀린 순간만 읽는다
+import { useEffect, useRef } from "react"
+
+import { useCopy } from "../copy/copy-context.tsx"
+import { StatusIcon } from "../status/StatusIcon.tsx"
+
+export type CountProps = {
+  showCount?: boolean
+  /** 보이는 한도 — maxLength 없이 주면 넘겨 적고 오류 */
+  countMax?: number
+  /** 한도에서 막는다 */
+  maxLength?: number
+  /** 세는 법(서버와 맞출 때) — 보이는 수와 막음이 함께 따른다 */
+  countBy?: (v: string) => number
+}
+
+const length = (v: string) => v.length
+
+export function isOverCount(
+  text: string,
+  { showCount, countMax, maxLength, countBy = length }: CountProps
+) {
+  const max = countMax ?? maxLength
+  return Boolean(showCount) && max !== undefined && countBy(text) > max
+}
+
+export function CharacterCount({
+  id,
+  text,
+  countMax,
+  maxLength,
+  countBy = length,
+  say,
+}: Omit<CountProps, "showCount"> & {
+  id: string
+  text: string
+  say: (text: string) => void
+}) {
+  const copy = useCopy()
+  const n = countBy(text)
+  const max = countMax ?? maxLength
+  const over = max !== undefined && n > max
+  const was = useRef(over)
+  useEffect(() => {
+    if (was.current === over || max === undefined) return
+    was.current = over
+    say(over ? copy.count.over(n, max) : copy.count.ok(max))
+  }, [over, n, max, say, copy])
+  return (
+    <span
+      id={id}
+      data-slot="character-count"
+      data-over={over || undefined}
+      className="kui-count"
+    >
+      {over && <StatusIcon kind="danger" size={14} />}
+      {max === undefined ? copy.format.number(n) : copy.count.value(n, max)}
+    </span>
+  )
+}
