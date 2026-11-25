@@ -67,6 +67,14 @@ export const INPUT: Part[] = [
     load: () => import("../_demos/search-field"),
   },
   {
+    no: "21",
+    slug: "address-fields",
+    name: "AddressFields",
+    title: "주소 칸",
+    group,
+    load: () => import("../_demos/address-fields"),
+  },
+  {
     no: "23",
     slug: "character-count",
     name: "CharacterCount",

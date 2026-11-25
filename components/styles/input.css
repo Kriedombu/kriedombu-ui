@@ -740,6 +740,83 @@
     position: absolute;
   }
 
+  /* 21 — 단추는 칸 옆 그 자리(오류 · 도움말이 붙어도 내려가지 않는다) */
+  .kui-address {
+    container: kui / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-address-zip {
+    display: grid;
+    grid-template-columns: minmax(72px, 160px) max-content;
+    justify-content: start;
+    align-items: start;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kui-address-zip[data-failed="true"] {
+    grid-template-columns: minmax(72px, 160px) minmax(0, 1fr);
+  }
+  .kui-address-side {
+    margin-top: calc(var(--kui-x-lh) + 8px);
+    min-width: 0;
+  }
+  /* 우편번호 칸의 아래 글은 칸 폭에 갇히지 않는다 */
+  .kui-address-zip .kui-field-notes {
+    width: max-content;
+    max-width: 100cqw;
+    box-sizing: border-box;
+  }
+  .kui-address-failed {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: var(--kui-i-h);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--warning-soft-foreground);
+  }
+  .kui-address-failed:empty {
+    position: absolute;
+    min-height: 0;
+  }
+  .kui-box[data-opens="search"] {
+    cursor: pointer;
+  }
+  .kui-box[data-opens="hold"] {
+    cursor: default;
+    caret-color: transparent;
+  }
+  @container kui (max-width: 420px) {
+    .kui-address-zip[data-failed="true"] .kui-address-side {
+      grid-column: 1 / -1;
+      margin-top: 0;
+      padding-inline: calc(var(--kui-i-px) + 1px);
+    }
+    .kui-address-zip[data-failed="true"] .kui-address-failed {
+      align-items: flex-start;
+      min-height: 0;
+    }
+    .kui-address-zip[data-failed="true"] .kui-status-icon {
+      margin-top: calc((var(--kui-x-lh) - 14px) / 2);
+    }
+  }
+  @container kui (max-width: 260px) {
+    .kui-address-zip,
+    .kui-address-zip[data-failed="true"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-address-side {
+      margin-top: 0;
+    }
+    .kui-address-side .kui-button {
+      width: 100%;
+    }
+  }
+
   /* 25 — 부모에 안 들어가면 자리 폭이 줄고(최소 24) 사이가 8에서 4로 */
   .kui-otp-box {
     display: block;

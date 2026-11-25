@@ -107,6 +107,20 @@ export const ko = {
       `${n(max)}자를 넘었습니다. ${n(v)}자입니다.`,
     ok: (max: number) => `${n(max)}자 안입니다.`,
   },
+  address: {
+    zip: "우편번호",
+    address: "주소",
+    detail: "상세 주소",
+    detailHelp: "동 · 층 · 호",
+    search: "우편번호 검색",
+    locked: "눌러서 우편번호 검색",
+    filled: "우편번호 검색으로 채워집니다",
+    digits: "숫자 5자리",
+    failed:
+      "우편번호 검색을 불러오지 못했습니다. 우편번호와 주소를 직접 입력해 주십시오.",
+    zipRequired: "「우편번호 검색」으로 우편번호를 넣어 주십시오(숫자 5자리).",
+    addressRequired: "주소를 입력해 주십시오",
+  },
   search: {
     submit: "검색",
     clear: "검색어 삭제",
