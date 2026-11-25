@@ -26,6 +26,15 @@ export const ko = {
     current: (v: string) => `화면 모드: ${v}`,
   },
   // ── 10 단추 · 선택
+  iconButton: {
+    pendingName: (label: string, pending: string) => `${label} — ${pending}`,
+  },
+  saveToggle: {
+    itemName: (item: string, label: string) => `${item} ${label}`,
+  },
+  copyButton: {
+    resultName: (name: string, result: string) => `${name} — ${result}`,
+  },
   // ── 10 끝
   // ── 20 입력
   field: {
