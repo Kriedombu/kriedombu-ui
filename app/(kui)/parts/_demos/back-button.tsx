@@ -27,6 +27,17 @@ export default function BackButtonDemo() {
           />
           <BackButton fallbackHref="/parts/button" data-testid="history" />
           <BackButton
+            variant="outline"
+            fallbackHref="/parts/button"
+            data-testid="outline"
+          />
+          <BackButton
+            variant="outline"
+            href="/parts/button"
+            label="상품 목록"
+            data-testid="outline-link"
+          />
+          <BackButton
             href="/parts/button"
             variant="link"
             label="상품 목록"

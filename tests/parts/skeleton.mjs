@@ -1,0 +1,201 @@
+// 71 Skeleton · SkeletonGroup — 명세 50의 시험 줄 · UC-71 · UC-라-07
+const top = (t, s) =>
+  t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
+
+export default [
+  {
+    slug: "skeleton",
+    tests: {
+      "모양 — 줄 높이 --b-lh · 모서리 4 · 바탕 default · 네모 · 원": async (
+        t
+      ) => {
+        for (const [density, lh] of [
+          ["compact", 20],
+          ["regular", 24],
+          ["roomy", 24],
+        ]) {
+          await t.open({ theme: "web", density })
+          t.eq((await t.rect("@line")).h, lh, `${density} 줄 높이`)
+          t.eq(await t.css("@line", "border-radius"), "4px", "모서리")
+          t.eq(
+            await t.css("@line", "background-color"),
+            await t.token("@line", "default"),
+            "바탕"
+          )
+          const line = await t.rect("@line")
+          t.eq(line.w, 360, "폭 100%")
+          t.near((await t.rect("@half")).w, 144, 0.6, "40%")
+          const box = await t.rect("@box")
+          t.eq([box.w, box.h], [120, 80], "네모는 감싼 것이 정함")
+          const c = await t.rect("@circle")
+          t.eq([c.w, c.h], [40, 40], "원")
+          t.eq(await t.css("@circle", "border-radius"), "50%", "둥글게")
+        }
+      },
+      "줄 여럿 — 1 · 3 · 100 · 사이 --k · 마지막이 짧음": async (t) => {
+        for (const [density, k] of [
+          ["compact", "8px"],
+          ["regular", "12px"],
+          ["roomy", "16px"],
+        ]) {
+          await t.open({ density })
+          for (const n of [3, 100]) {
+            const ws = await t.page
+              .locator(`[data-testid="l-${n}"] > *`)
+              .evaluateAll((a) => a.map((x) => x.getBoundingClientRect().width))
+            t.eq(ws.length, n, `${n}줄`)
+            t.ok(
+              ws.at(-1) < ws[0] && ws.slice(0, -1).every((w) => w === ws[0]),
+              `${n} 마지막이 짧음`
+            )
+            t.eq(await t.css(`@l-${n}`, "row-gap"), k, `${density} 사이`)
+          }
+          t.eq((await t.rect("@l-1")).w, 360, "한 줄은 온 폭")
+        }
+      },
+      "움직임 — 흐림 1 ↔ 0.5 · 1초마다": async (t) => {
+        await t.open()
+        t.eq(
+          await t.$("@line").evaluate((el) => {
+            const c = getComputedStyle(el)
+            return [
+              c.animationDuration,
+              c.animationDirection,
+              c.animationIterationCount,
+              c.animationTimingFunction,
+            ]
+          }),
+          ["1s", "alternate", "infinite", "ease-in-out"],
+          "움직임"
+        )
+        const seen = await t.page.evaluate(async () => {
+          const el = document.querySelector('[data-testid="line"]')
+          let lo = 1
+          let hi = 0
+          const end = performance.now() + 2300
+          while (performance.now() < end) {
+            const o = Number(getComputedStyle(el).opacity)
+            lo = Math.min(lo, o)
+            hi = Math.max(hi, o)
+            await new Promise(requestAnimationFrame)
+          }
+          return [lo, hi]
+        })
+        t.near(seen[0], 0.5, 0.05, "가장 흐림")
+        t.near(seen[1], 1, 0.05, "가장 짙음")
+      },
+      "움직임 줄이기 — 멈춤": Object.assign(
+        async (t) => {
+          await t.open()
+          t.eq(await t.css("@line", "animation-name"), "none", "멈춤")
+          t.eq(await t.css("@line", "opacity"), "1", "그대로")
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
+      "읽기 — 묶음에 글 하나 · 조각은 장식 · aria-busy · 초점 없음": async (
+        t
+      ) => {
+        await t.open()
+        const g = '[data-testid="group"]'
+        t.eq(await t.$(g).getAttribute("aria-busy"), "true", "aria-busy")
+        t.eq(
+          await t.page.locator(`${g} [role="status"]`).allTextContents(),
+          ["주문을 불러오는 중입니다."],
+          "글 하나"
+        )
+        t.eq(
+          await t.$('[data-testid="cards"] [role="status"]').textContent(),
+          "불러오는 중입니다",
+          "기본 글"
+        )
+        t.eq(
+          await t.page
+            .locator(".kui-skeleton")
+            .evaluateAll(
+              (a) => a.filter((x) => !x.closest('[aria-hidden="true"]')).length
+            ),
+          0,
+          "조각은 모두 장식"
+        )
+        t.eq(
+          (await t.$(g).ariaSnapshot()).trim(),
+          "- status: 주문을 불러오는 중입니다.",
+          "읽히는 것"
+        )
+        t.eq(
+          await t.page
+            .locator(".kui-skeleton, .kui-skeleton-group")
+            .evaluateAll((a) => a.filter((x) => x.tabIndex >= 0).length),
+          0,
+          "초점 없음"
+        )
+      },
+      "표의 뼈대 줄 — 표 이름과 머리가 남음": async (t) => {
+        await t.open()
+        t.eq(
+          await t.$("@table").getAttribute("aria-label"),
+          "주문 불러오는 중",
+          "이름"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="table"] th').allTextContents(),
+          ["주문번호", "금액"],
+          "머리"
+        )
+      },
+      "글이 오면 움직임 0(세 밀도) · 실패와 0건으로 바뀌면 aria-busy가 풀림":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"]) {
+            await t.open({ density })
+            const y = await top(t, "@after")
+            await t.$("@to-done").click()
+            t.near(await top(t, "@after"), y, 0.5, `${density} 움직임`)
+          }
+          await t.$("@to-fail").click()
+          t.eq(
+            [
+              await t.page.locator('[data-testid="load"] [aria-busy]').count(),
+              await t
+                .$('[data-testid="load"] [data-slot="error-state"]')
+                .getAttribute("role"),
+            ],
+            [0, "alert"],
+            "실패"
+          )
+          await t.$("@to-none").click()
+          t.eq(
+            await t.page
+              .locator('[data-testid="load"] [data-slot="empty-state"]')
+              .count(),
+            1,
+            "0건"
+          )
+        },
+      "네 테마 — 판과 쪽 바탕에서 갈려 보임": async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            const c = await t.css("@line", "background-color")
+            for (const bg of ["surface", "page"])
+              t.ok(c !== (await t.token("@line", bg)), `${theme} ${mode} ${bg}`)
+          }
+      },
+      "320 · 360 — 부모를 넘지 않음": async (t) => {
+        for (const w of [320, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+        }
+      },
+      "강제 색 — 테두리로 보임 · 크기 그대로": Object.assign(
+        async (t) => {
+          if (t.engine !== "chromium") return
+          await t.open()
+          t.eq(await t.css("@line", "border-top-width"), "1px", "테두리")
+          t.eq((await t.rect("@line")).h, 20, "높이")
+        },
+        { context: { forcedColors: "active" } }
+      ),
+    },
+  },
+]

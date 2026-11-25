@@ -36,7 +36,8 @@
     "check:tokens-src": "node scripts/build-tokens.mjs --check && node scripts/build-themes.mjs --check",
     "check:theme": "node scripts/check-theme.mjs",
     "check:parts": "node scripts/check-parts.mjs",
-    "check:common": "node scripts/check-common.mjs"
+    "check:common": "node scripts/check-common.mjs",
+    "check:copies": "node scripts/check-copies.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",

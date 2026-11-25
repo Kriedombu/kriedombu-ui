@@ -1,0 +1,177 @@
+"use client"
+
+// 66 명령 결과 자리 — 대런 웹 command-result.tsx. 명령한 줄은 목록에서 사라질 수 있어 결과를 목록 위 같은 자리에 둔다
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
+
+import { refocusAfterOverlay } from "../behavior/refocus.ts"
+import { RetryButton } from "../button/RetryButton.tsx"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
+import { StatusIcon } from "../status/StatusIcon.tsx"
+import { AlertActions, AlertFrame } from "./Alert.tsx"
+
+export type CommandResult = {
+  kind: "success" | "error"
+  /** 오류에서 비우면 command.failed · command.failedBody */
+  title?: ReactNode
+  text?: ReactNode
+  /** 성공 + 경고 — 일어났다. 경고는 한 줄로 덧붙인다 */
+  warning?: ReactNode
+  /** 다음에 할 일(예: 「화면 새로고침」) */
+  action?: ReactNode
+  /** 있으면 다시 시도 — 같은 시도 열쇠(104)는 쓰는 쪽 */
+  retry?: () => void | Promise<unknown>
+}
+export type ShowResult = (
+  result: CommandResult | null,
+  options?: {
+    /** 명령한 단추가 사라질 때 — 자리로 초점. 그때는 초점으로만 읽힌다 */
+    focus?: boolean
+    /** 자리가 둘일 때 — Slot의 id */
+    slot?: string
+  }
+) => void
+
+type Entry = { result: CommandResult | null; n: number; isFocused: boolean }
+type Entries = Record<string, Entry | undefined>
+const DEFAULT = ""
+
+const ShowContext = createContext<ShowResult>(() => {})
+const EntriesContext = createContext<Entries>({})
+
+export function CommandResultProvider({
+  initial = null,
+  children,
+}: {
+  /** 미리 채움 — 저절로 읽히지 않는다 */
+  initial?: CommandResult | null
+  children: ReactNode
+}) {
+  const [entries, setEntries] = useState<Entries>({
+    [DEFAULT]: { result: initial, n: 0, isFocused: false },
+  })
+  const show = useCallback<ShowResult>(
+    (result, { focus = false, slot = DEFAULT } = {}) =>
+      setEntries((v) => ({
+        ...v,
+        [slot]: { result, n: (v[slot]?.n ?? 0) + 1, isFocused: focus },
+      })),
+    []
+  )
+  return (
+    <ShowContext.Provider value={show}>
+      <EntriesContext.Provider value={entries}>
+        {children}
+      </EntriesContext.Provider>
+    </ShowContext.Provider>
+  )
+}
+
+/** 결과를 자리에 놓는다 — null이면 비운다 */
+export const useCommandResult = () => useContext(ShowContext)
+
+/** 결과 자리 — 목록 위에 둔다. 늘 있어야 바뀔 때 읽힌다. 비었으면 흐름에서 빠진다 */
+export function CommandResultSlot({ id, ...rest }: DomProps) {
+  const copy = useCopy()
+  const entry = useContext(EntriesContext)[id ?? DEFAULT]
+  const ref = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+  const textId = useId()
+  const n = entry?.n ?? 0
+  const isFocused = entry?.isFocused ?? false
+  useEffect(() => {
+    // 확인 창이 닫히며 초점을 연 단추에 돌려준 뒤에 옮긴다
+    if (n && isFocused) refocusAfterOverlay(ref.current)
+  }, [n, isFocused])
+  const r = entry?.result
+  const isError = r?.kind === "error"
+  const title = r?.title ?? (isError ? copy.command.failed : "")
+  const text =
+    r?.text ?? (isError && !r.title ? copy.command.failedBody : undefined)
+  return (
+    <div
+      {...domProps(rest)}
+      id={id}
+      ref={ref}
+      tabIndex={-1}
+      data-slot="command-result"
+      data-empty={r ? undefined : ""}
+      aria-live={isFocused ? "off" : "polite"}
+      aria-atomic="true"
+      className="kui-command-result"
+      {...(r && {
+        role: "group",
+        "aria-labelledby": titleId,
+        "aria-describedby": text ? textId : undefined,
+      })}
+    >
+      {r && (
+        // 같은 글을 다시 보내도 읽히게 새로 그린다
+        <AlertFrame
+          key={n}
+          tone={isError ? "danger" : "success"}
+          titleId={titleId}
+          descriptionId={textId}
+          title={title}
+          description={text}
+          data-result={r.kind}
+        >
+          {r.warning && (
+            <p className="kui-command-warning">
+              <StatusIcon kind="warning" size={14} />
+              <span>{r.warning}</span>
+            </p>
+          )}
+          {(r.action || r.retry) && (
+            <AlertActions>
+              {r.retry && (
+                <RetryButton
+                  onRetry={r.retry}
+                  label={copy.command.retry}
+                  data-slot="command-retry"
+                />
+              )}
+              {r.action}
+            </AlertActions>
+          )}
+        </AlertFrame>
+      )}
+    </div>
+  )
+}
+
+/** 한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다 */
+export function StatusLine({
+  children,
+  tone,
+  ...rest
+}: DomProps & {
+  children?: ReactNode
+  /** 주면 69 배지 꼴 */
+  tone?: StatusTone
+}) {
+  return (
+    <p
+      {...domProps(rest)}
+      data-slot="status-line"
+      role="status"
+      className="kui-status-line"
+    >
+      {children && tone ? (
+        <StatusBadge tone={tone}>{children}</StatusBadge>
+      ) : (
+        children
+      )}
+    </p>
+  )
+}
