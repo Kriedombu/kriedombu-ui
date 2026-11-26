@@ -1,2 +1,100 @@
 @layer kriedombu.components {
+  /* 93 Container — 최대 폭 안에 좌우 --gut이 든다(05 40-25). 이름 kui의 컨테이너를 연다 */
+  .kui-container {
+    container: kui / inline-size;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: var(--kui-page-max);
+    margin-inline: auto;
+    padding-inline: var(--kui-gut);
+  }
+  .kui-container[data-size="wide"] {
+    max-width: var(--kui-wide-max);
+  }
+  .kui-container[data-size="text"] {
+    max-width: var(--kui-text-max);
+  }
+  .kui-container[data-size="form"] {
+    max-width: var(--kui-form-max);
+  }
+  .kui-container[data-size="full"] {
+    max-width: none;
+  }
+  /* 93 Stack · Row */
+  .kui-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-stack[data-gap="section"] {
+    gap: var(--kui-sec);
+  }
+  .kui-stack[data-gap="card"] {
+    gap: var(--kui-card-p);
+  }
+  .kui-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kui-row[data-wrap] {
+    flex-wrap: wrap;
+  }
+  .kui-row[data-gap="item"] {
+    gap: var(--kui-k);
+  }
+  .kui-row[data-align="start"] {
+    align-items: flex-start;
+  }
+  .kui-row[data-align="end"] {
+    align-items: flex-end;
+  }
+  .kui-row[data-align="baseline"] {
+    align-items: baseline;
+  }
+  .kui-row[data-align="stretch"] {
+    align-items: stretch;
+  }
+  .kui-row[data-justify="center"] {
+    justify-content: center;
+  }
+  .kui-row[data-justify="end"] {
+    justify-content: flex-end;
+  }
+  .kui-row[data-justify="between"] {
+    justify-content: space-between;
+  }
+  .kui-row > * {
+    min-width: 0;
+  }
+
+  /* 95 Divider — 바탕이 아니라 테두리(강제 색 모드에서 남음). 바깥 여백은 감싸는 쪽 */
+  .kui-divider.kui-divider {
+    flex: none;
+    align-self: auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--separator);
+    border-radius: 0;
+    background: none;
+  }
+  .kui-divider.kui-divider[data-orientation="vertical"] {
+    width: 0;
+    height: 16px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--border);
+    align-self: center;
+  }
+  @media (forced-colors: active) {
+    .kui-divider.kui-divider {
+      border-color: CanvasText;
+    }
+  }
 }

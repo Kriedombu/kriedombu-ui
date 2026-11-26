@@ -909,6 +909,32 @@ const tabs = {
       t.eq(await t.css(chip("live", 1), "outline-width"), "2px", "고리")
       t.eq(await t.css(chip("live", 1), "outline-offset"), "2px", "띄움")
     },
+    "UC-38-10 단위 묶음과 기간 묶음 사이에 세로 나눔선(95)": async (t) => {
+      await t.open()
+      const [u, d, p] = await t
+        .$("@groups")
+        .evaluate((el) =>
+          [...el.children].map((c) => [
+            c.getAttribute("data-testid"),
+            c.getBoundingClientRect().toJSON(),
+          ])
+        )
+      t.eq([u[0], d[0], p[0]], ["g-unit", "g-divider", "g-period"], "차례")
+      t.eq([d[1].width, d[1].height], [1, 16], "선 1 × 16")
+      t.ok(d[1].left >= u[1].right && d[1].right <= p[1].left, "두 묶음 사이")
+      t.near(
+        d[1].top + d[1].height / 2,
+        u[1].top + u[1].height / 2,
+        1,
+        "세로 가운데"
+      )
+      t.eq(
+        await t.css("@g-divider", "border-left-color"),
+        await t.token("@g-divider", "border"),
+        "색 border"
+      )
+      t.eq(await t.$("@g-divider").getAttribute("role"), "none", "읽지 않음")
+    },
     "UC-38-11 지금 것 없음 · 0개는 안 그림": async (t) => {
       await t.open()
       t.eq(
