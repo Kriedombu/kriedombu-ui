@@ -67,7 +67,10 @@ export function Switch({
         <span className="kui-choice-text">{children}</span>
       </HeroSwitch.Content>
       {description && (
-        <Description className="kui-choice-help kui-switch-help">
+        <Description
+          className="kui-choice-help kui-switch-help"
+          aria-disabled={isDisabled || undefined}
+        >
           {description}
         </Description>
       )}

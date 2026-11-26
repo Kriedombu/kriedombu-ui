@@ -317,7 +317,7 @@ const select = {
           await t.token("@pend", "surface"),
           "저장 중 모양 그대로"
         )
-        t.eq(await t.css(trig("dis"), "opacity"), "0.5", "비활성")
+        t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
         t.ok(await t.$(trig("dis")).isDisabled(), "비활성")
         t.eq(
           await t.css(trig("warn"), "background-color"),
@@ -787,7 +787,7 @@ const multi = {
           await t.token("@ro", "surface-secondary"),
           "바탕"
         )
-        t.eq(await t.css(trig("dis"), "opacity"), "0.5", "비활성")
+        t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
         await open(t, "roomy")
         t.eq((await t.rect(opt(0))).h, 48, "판의 밀도")
         for (const [d, h] of DENS) {

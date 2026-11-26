@@ -91,4 +91,12 @@ export const STATUS: Part[] = [
     group: status,
     load: () => import("../_demos/meter"),
   },
+  {
+    no: "72",
+    slug: "progress",
+    name: "NavProgress · ProgressBar · BusyNote",
+    title: "이동 · 진행 막대",
+    group: status,
+    load: () => import("../_demos/progress"),
+  },
 ]

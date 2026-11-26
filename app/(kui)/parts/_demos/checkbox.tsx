@@ -88,7 +88,11 @@ export default function CheckboxDemo() {
       </Section>
       <Section id="states" title="비활성 · 읽기 전용 · 저장 중 · 오류">
         <div className="demo-col">
-          <Checkbox isDisabled data-testid="dis">
+          <Checkbox
+            isDisabled
+            data-testid="dis"
+            description="관리자만 바꿉니다."
+          >
             선택할 수 없음
           </Checkbox>
           <Checkbox isDisabled defaultSelected>
@@ -226,6 +230,7 @@ export default function CheckboxDemo() {
             data-testid="g-dis"
             label="비활성"
             isDisabled
+            description="관리자만 바꿉니다."
             defaultValue={["order"]}
             options={EVENTS.slice(0, 2)}
           />

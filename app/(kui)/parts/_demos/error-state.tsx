@@ -27,7 +27,11 @@ export default function ErrorStateDemo() {
           data-testid="p404"
           actions={
             <>
-              <BackButton data-testid="back" fallbackHref="/" />
+              <BackButton
+                data-testid="back"
+                variant="outline"
+                fallbackHref="/"
+              />
               <ButtonLink href="/">{copy.errorState.home}</ButtonLink>
             </>
           }

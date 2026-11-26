@@ -17,7 +17,8 @@ export type BackButtonProps = DomProps & {
   fallbackHref?: string
   /** 어디로 가는지 */
   label?: string
-  variant?: "ghost" | "link"
+  /** outline은 오류 화면의 단추 줄(68) */
+  variant?: "ghost" | "outline" | "link"
 }
 
 const NO_KEYS = {
@@ -64,11 +65,11 @@ export function BackButton({
     )
   }
   return href ? (
-    <ButtonLink {...common} variant="ghost" href={href} startIcon={icon}>
+    <ButtonLink {...common} variant={variant} href={href} startIcon={icon}>
       {text}
     </ButtonLink>
   ) : (
-    <Button {...common} variant="ghost" startIcon={icon} onPress={go}>
+    <Button {...common} variant={variant} startIcon={icon} onPress={go}>
       {text}
     </Button>
   )

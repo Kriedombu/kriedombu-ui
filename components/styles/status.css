@@ -91,11 +91,11 @@
     display: inline-flex;
     width: fit-content;
   }
-  /* 아이콘(20) 오른쪽 위로 6 나간다 — 왼쪽이 붙박이라 수가 길어져도 아이콘을 더 가리지 않는다 */
+  /* 아이콘(20) 오른쪽 위로 6 나간다 — 수가 길어지면 왼쪽으로 늘어 옆 단추를 덮지 않는다(견본 부품.css 451) */
   .kui-count[data-placement="overlap"] {
     position: absolute;
     inset-block-start: calc(50% - 16px);
-    inset-inline-start: 50%;
+    inset-inline-end: calc(50% - 16px);
     min-width: 16px;
     height: 16px;
     font-size: 11px;

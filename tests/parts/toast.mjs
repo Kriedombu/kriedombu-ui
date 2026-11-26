@@ -1,5 +1,7 @@
 // 64 Toast · 공통 다 · 라 — 명세 50의 시험 줄 · UC-64 · UC-다 · UC-라-01
 import { spawnSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
 
 import { startServer } from "../../scripts/lib/server.mjs"
@@ -875,6 +877,37 @@ export default [
         const prod = run("production")
         t.eq(prod.stdout.trim(), "true 3", "운영도 같은 저장소")
         t.ok(!/두 벌/.test(prod.stderr), "운영은 조용함")
+      },
+      "사본 둘로 설치 — 피어 설치 검사가 실패, 하나면 통과": async (t) => {
+        if (t.engine !== "chromium") return
+        const app = mkdtempSync(path.join(os.tmpdir(), "kui-copies-"))
+        const put = (dir, name, version) => {
+          const at = path.join(app, dir, "node_modules", name)
+          mkdirSync(at, { recursive: true })
+          writeFileSync(
+            path.join(at, "package.json"),
+            JSON.stringify({ name, version })
+          )
+        }
+        const run = (at) =>
+          spawnSync(process.execPath, ["scripts/check-copies.mjs", at], {
+            encoding: "utf8",
+          })
+        try {
+          put("", "kriedombu-ui", "1.0.0")
+          put("", "@heroui/react", "3.2.6")
+          t.eq(run(app).status, 0, "한 벌")
+          put("node_modules/kriedombu-ui", "@heroui/react", "3.2.5")
+          const two = run(app)
+          t.eq(two.status, 1, "HeroUI 두 벌")
+          t.ok(/@heroui\/react ×2/.test(two.stderr), "이름과 수")
+          put("node_modules/other", "kriedombu-ui", "1.0.0")
+          put("", "other", "1.0.0")
+          t.ok(/kriedombu-ui ×2/.test(run(app).stderr), "패키지 두 벌")
+          t.eq(run(".").status, 0, "이 레포는 한 벌씩")
+        } finally {
+          rmSync(app, { recursive: true, force: true })
+        }
       },
     },
   },

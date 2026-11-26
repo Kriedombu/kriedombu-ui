@@ -52,6 +52,25 @@ const openFrom = async (t) => {
 export default {
   slug: "back-button",
   tests: {
+    "50:491 테두리 꼴 — 선 control-line 1px · 단추와 링크가 같은 높이 · 뒤로 감":
+      async (t) => {
+        await openFrom(t)
+        for (const id of ["outline", "outline-link"]) {
+          t.eq(await t.css(`@${id}`, "border-top-width"), "1px", `${id} 선`)
+          t.ok(
+            (await t.css(`@${id}`, "border-top-color")) !== "rgba(0, 0, 0, 0)",
+            `${id} 보임`
+          )
+          t.eq((await t.rect(`@${id}`)).h, (await t.rect("@href")).h, "높이")
+        }
+        t.eq(
+          await t.css("@outline", "border-top-color"),
+          await t.token("@outline", "control-line"),
+          "선 색"
+        )
+        await t.$("@outline").click()
+        await t.page.waitForURL(/busy-mark/)
+      },
     "href — 링크 · 조건까지 · 문서를 새로 부르지 않음 · 화살표 16 · 당김 -6 · Space로는 이동하지 않음":
       async (t) => {
         await t.open()

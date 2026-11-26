@@ -41,15 +41,23 @@ export function assertField(p: FieldCommonProps, what: string) {
     throw new Error(`${what}: isRequired와 isOptional을 함께 줄 수 없습니다`)
 }
 
-/** 뿌리에 적는 상태 — 시험과 CSS가 본다 */
-export const fieldState = (p: FieldCommonProps) => ({
-  "data-invalid": p.isInvalid || Boolean(p.errorMessage) || undefined,
-  "data-warning": (!p.errorMessage && Boolean(p.warningMessage)) || undefined,
-  "data-readonly": p.isReadOnly || undefined,
-  "data-disabled": p.isDisabled || undefined,
-  "data-required": p.isRequired || undefined,
-  "data-pending-field": p.isPending || undefined,
-})
+/** 오류인가 — 오류가 주의를 이긴다(0-3의 2) */
+export const isFieldInvalid = (
+  p: Pick<FieldCommonProps, "isInvalid" | "errorMessage">
+) => Boolean(p.isInvalid || p.errorMessage)
+
+/** 뿌리에 적는 상태 — 시험과 CSS가 본다. 저장 중(data-pending-field)은 읽기 전용 모양으로 그리지 않는다 */
+export const fieldState = (p: FieldCommonProps) => {
+  const invalid = isFieldInvalid(p)
+  return {
+    "data-invalid": invalid || undefined,
+    "data-warning": (!invalid && Boolean(p.warningMessage)) || undefined,
+    "data-readonly": p.isReadOnly || undefined,
+    "data-disabled": p.isDisabled || undefined,
+    "data-required": p.isRequired || undefined,
+    "data-pending-field": (p.isPending && !p.isReadOnly) || undefined,
+  }
+}
 
 /** 이름표 — 별표는 보이기만 하고 읽지 않는다 */
 export function FieldLabel({
@@ -58,10 +66,17 @@ export function FieldLabel({
   isOptional,
   hideRequiredMark,
   isHidden,
+  htmlFor,
+  id,
 }: Pick<
   FieldCommonProps,
   "label" | "isRequired" | "isOptional" | "hideRequiredMark"
-> & { isHidden?: boolean }) {
+> & {
+  isHidden?: boolean
+  /** 문맥이 잇지 않는 칸(인증번호) */
+  htmlFor?: string
+  id?: string
+}) {
   const copy = useCopy()
   const mark = useRequiredMark()
   if (!label) return null
@@ -69,6 +84,8 @@ export function FieldLabel({
   const optional = isOptional && mark === "optional"
   return (
     <Label
+      {...(htmlFor && { htmlFor })}
+      {...(id && { id })}
       className={isHidden ? "kui-sr-only" : "kui-field-label"}
       data-star={star ? "" : undefined}
     >
@@ -80,38 +97,84 @@ export function FieldLabel({
   )
 }
 
-/** 아래 글 한 자리 — 오류 → 주의 → 도움말. 오른쪽에 글자 수 */
+/** 아래 글 한 자리 — 오류 → 주의 → 도움말. 오른쪽에 글자 수.
+ *  id를 주면 그 id의 글로 그린다(칸이 aria-describedby에 직접 잇는 꼴 — react-aria는 글이 나중에 생기면 설명에 잇지 않는다).
+ *  id가 없으면 HeroUI의 Description · FieldError(문맥이 잇는다) */
 export function FieldNote({
+  id,
   description,
   errorMessage,
   warningMessage,
+  isInvalid,
+  isHidden,
+  isDisabled,
   count,
   inset = true,
-}: Pick<FieldCommonProps, "description" | "errorMessage" | "warningMessage"> & {
+}: Pick<
+  FieldCommonProps,
+  "description" | "errorMessage" | "warningMessage" | "isInvalid" | "isDisabled"
+> & {
+  id?: string
   count?: ReactNode
+  /** 자리만 지킨다(글자 수 넘침 — 도움말을 감추되 높이는 그대로) */
+  isHidden?: boolean
   /** 칸 안 글자와 시작을 맞춘다 — 체크 · 라디오 · 파일 단추는 false */
   inset?: boolean
 }) {
-  const note = errorMessage ? (
-    <FieldError className="kui-field-note" data-kind="error">
-      <StatusIcon kind="danger" size={14} />
-      <span>{errorMessage}</span>
-    </FieldError>
-  ) : warningMessage ? (
-    <Description className="kui-field-note" data-kind="warning">
-      <StatusIcon kind="warning" size={14} />
-      <span>{warningMessage}</span>
-    </Description>
-  ) : description ? (
-    <Description className="kui-field-note" data-kind="help">
-      <span>{description}</span>
-    </Description>
-  ) : null
+  const kind = errorMessage
+    ? "error"
+    : warningMessage && !isInvalid
+      ? "warning"
+      : description
+        ? "help"
+        : null
+  const body = kind && (
+    <>
+      {kind !== "help" && (
+        <StatusIcon kind={kind === "error" ? "danger" : "warning"} size={14} />
+      )}
+      <span className="kui-field-note-text">
+        {kind === "error"
+          ? errorMessage
+          : kind === "warning"
+            ? warningMessage
+            : description}
+      </span>
+    </>
+  )
+  const props = {
+    className: "kui-field-note",
+    "data-kind": kind ?? undefined,
+    "data-hidden": isHidden || undefined,
+  }
+  const note = !kind ? null : id ? (
+    <div {...props} id={id}>
+      {body}
+    </div>
+  ) : kind === "error" ? (
+    <FieldError {...props}>{body}</FieldError>
+  ) : (
+    <Description {...props}>{body}</Description>
+  )
   if (!note && !count) return null
   return (
-    <div className="kui-field-notes" data-inset={inset ? "" : undefined}>
+    // 비활성 칸의 아래 글은 칸과 함께 흐리다 — 쓸 수 없는 부품의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
+    <div
+      className="kui-field-notes"
+      data-inset={inset ? "" : undefined}
+      aria-disabled={isDisabled || undefined}
+    >
       {note ?? <span />}
       {count}
     </div>
+  )
+}
+
+/** 오류 글 안의 링크 묶음 — 링크끼리 줄을 나누지 않는다(13r-2) */
+export function FieldLinks({ children }: { children: ReactNode }) {
+  return (
+    <span className="kui-field-links" data-inline-target="">
+      {children}
+    </span>
   )
 }

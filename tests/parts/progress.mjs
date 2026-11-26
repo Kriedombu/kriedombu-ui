@@ -1,0 +1,509 @@
+// 72 NavProgress · ProgressBar · BusyNote — 명세 50의 시험 줄 · UC-72
+import { axe } from "../axe.mjs"
+
+const BAR = '[data-slot="nav-progress"]'
+const STATUS = '[data-slot="nav-progress-status"]'
+
+/** 막대가 나오고 사라진 때와 읽은 글을 쪽 안에서 적는다(누른 때부터 ms) */
+const watch = (t) =>
+  t.page.evaluate(
+    ([bar, status]) => {
+      window.__log = []
+      window.__said = []
+      let shown = false
+      let said = ""
+      let t0 = performance.now()
+      document.addEventListener("click", () => (t0 = performance.now()), true)
+      new MutationObserver(() => {
+        const now = Boolean(document.querySelector(bar))
+        if (now !== shown)
+          window.__log.push([
+            now ? "on" : "off",
+            Math.round(performance.now() - t0),
+          ])
+        shown = now
+        const s = document.querySelector(status)?.textContent ?? ""
+        if (s && s !== said) window.__said.push(s)
+        said = s
+      }).observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      })
+    },
+    [BAR, STATUS]
+  )
+const log = (t) => t.page.evaluate(() => window.__log)
+const said = (t) => t.page.evaluate(() => window.__said)
+const bar = (t, id) =>
+  t.$(`@${id}`).evaluate((el) => ({
+    role: el.getAttribute("role"),
+    now: el.getAttribute("aria-valuenow"),
+    text: el.getAttribute("aria-valuetext"),
+    name: document.getElementById(el.getAttribute("aria-labelledby"))
+      ?.textContent,
+  }))
+
+export default [
+  {
+    slug: "progress",
+    tests: {
+      "0.1초 이동 — 막대 0번 · 읽기 0번": async (t) => {
+        await t.open()
+        await watch(t)
+        await t.$("@fast").click()
+        await t.wait(800)
+        t.eq(await t.$("@here").textContent(), "go=fast", "옮겨짐")
+        t.eq([await log(t), await said(t)], [[], []], "보이지 않음")
+      },
+      "3초 이동 — 150ms 뒤 보이고 주소가 바뀌면 바로 사라짐 · 한 번 읽힘":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await watch(t)
+          await t.$("@slow").click()
+          await t.wait(1000)
+          const s = await t.$(BAR).evaluate((el) => {
+            const c = getComputedStyle(el)
+            const b = el.getBoundingClientRect()
+            const i = getComputedStyle(el.firstElementChild)
+            return {
+              box: [b.x, b.y, b.width, b.height],
+              position: c.position,
+              z: c.zIndex,
+              hidden: el.getAttribute("aria-hidden"),
+              events: c.pointerEvents,
+              bar: i.animationDuration,
+              width: Math.round((parseFloat(i.width) / b.width) * 100),
+              print: el.hasAttribute("data-print-hide"),
+            }
+          })
+          t.eq(
+            s,
+            {
+              box: [0, 0, 1280, 4],
+              position: "fixed",
+              z: "50",
+              hidden: "true",
+              events: "none",
+              bar: "1.1s",
+              width: 33,
+              print: true,
+            },
+            "막대"
+          )
+          t.eq(
+            await t.css(BAR, "background-color"),
+            await t.token(BAR, "lite"),
+            "바탕"
+          )
+          t.eq(
+            await t.css(".kui-nav-progress-bar", "background-color"),
+            await t.token(BAR, "foreground"),
+            "막대 색"
+          )
+          await t.wait(2600)
+          const l = await log(t)
+          t.eq(
+            l.map((x) => x[0]),
+            ["on", "off"],
+            "한 번 나왔다 사라짐"
+          )
+          t.near(l[0][1], 150, 120, "150ms 뒤")
+          t.near(l[1][1], 3000, 250, "주소가 바뀌면 바로")
+          t.eq(await said(t), ["페이지를 불러오는 중입니다"], "한 번 읽힘")
+          t.eq(
+            await t.$(STATUS).getAttribute("role"),
+            "status",
+            "늘 있는 status"
+          )
+        },
+      "응답 없는 이동 — 15초 뒤 거둠": async (t) => {
+        await t.open()
+        await watch(t)
+        await t.$("@never").click()
+        await t.wait(14000)
+        t.eq((await log(t)).length, 1, "14초에는 보임")
+        await t.wait(1800)
+        const l = await log(t)
+        t.eq(l.at(-1)[0], "off", "사라짐")
+        t.near(l.at(-1)[1], 15000, 300, "누른 때부터 15초")
+      },
+      "도는 중 다른 링크 — 시간을 다시 세고 깜박이지 않음": async (t) => {
+        await t.open()
+        await watch(t)
+        await t.$("@never").click()
+        await t.wait(6000)
+        await t.$("@other").click()
+        await t.wait(10500)
+        t.eq(
+          (await log(t)).map((x) => x[0]),
+          ["on"],
+          "처음 누른 뒤 16초에도 보임"
+        )
+        await t.wait(5000)
+        const l = await log(t)
+        t.eq(
+          l.map((x) => x[0]),
+          ["on", "off"],
+          "거둠"
+        )
+        t.near(l[1][1], 15000, 300, "다시 누른 때부터 15초")
+      },
+      "새 탭 · 내려받기 · 같은 주소 · 해시 · 바깥 · 보조 키 — 0번": async (
+        t
+      ) => {
+        await t.open()
+        await watch(t)
+        await t.page.evaluate(() =>
+          document.addEventListener("click", (e) => {
+            if (e.target.closest("a")) e.preventDefault()
+          })
+        )
+        const links = t.page.locator('[data-testid="skip"] a')
+        const n = await links.count()
+        for (let i = 0; i < n; i++) {
+          await links.nth(i).evaluate((el) => el.click())
+          await t.wait(350)
+        }
+        for (const key of ["ctrlKey", "metaKey", "shiftKey", "altKey"]) {
+          await t.$("@never").evaluate((el, k) => {
+            el.dispatchEvent(
+              new MouseEvent("click", {
+                bubbles: true,
+                cancelable: true,
+                [k]: true,
+              })
+            )
+          }, key)
+          await t.wait(250)
+        }
+        t.eq([await log(t), await said(t)], [[], []], "0번")
+      },
+      "진짜 이동(앱 링크) — 기다리는 동안 보이고 도착하면 사라짐": async (
+        t
+      ) => {
+        // 미리 불러오기까지 늦춰 서버를 기다리게 한다
+        await t.page.route("**/*_rsc=*", async (r) => {
+          await new Promise((d) => setTimeout(d, 1500))
+          await r.continue().catch(() => {})
+        })
+        await t.open()
+        await watch(t)
+        await t.$("@real").click()
+        await t.wait(700)
+        t.eq((await log(t)).length, 1, "보임")
+        await t.page.waitForURL("**/parts/mark")
+        await t.wait(400)
+        t.eq(await t.page.locator(BAR).count(), 0, "사라짐")
+      },
+      "뒤로 가기 — 막대가 돌지도 남지도 않음": async (t) => {
+        await t.open()
+        await t.$("@slow").click()
+        await t.page.waitForURL("**?go=slow")
+        await watch(t)
+        await t.page.evaluate(() => history.back())
+        await t.wait(1500)
+        t.eq(await t.$("@here").textContent(), "처음", "돌아옴")
+        t.eq([await log(t), await said(t)], [[], []], "0번")
+      },
+      "useNavBusy — 같은 막대가 보였다 사라짐": async (t) => {
+        await t.open()
+        await watch(t)
+        await t.$("@list").click()
+        await t.wait(1600)
+        const l = await log(t)
+        t.eq(
+          l.map((x) => x[0]),
+          ["on", "off"],
+          "나왔다 사라짐"
+        )
+        t.near(l[0][1], 150, 120, "150ms 뒤")
+        t.near(l[1][1], 900, 200, "끝나면 바로")
+        t.eq(await said(t), ["페이지를 불러오는 중입니다"], "한 번 읽힘")
+      },
+      "useNavBusy — 응답이 없으면 15초 뒤 거둠": async (t) => {
+        await t.open()
+        await watch(t)
+        await t.$("@stuck").click()
+        await t.wait(15800)
+        const l = await log(t)
+        t.eq(
+          l.map((x) => x[0]),
+          ["on", "off"],
+          "나왔다 거둠"
+        )
+        t.near(l[1][1], 15000, 300, "15초")
+      },
+      "막대가 도는 동안 창을 열고 닫음 — 초점을 빼앗지 않음": async (t) => {
+        await t.open()
+        await t.$("@never").click()
+        await t.wait(400)
+        await t.$("@pop").click()
+        await t.page.locator('[data-slot="popover"]').waitFor()
+        t.eq(await t.page.locator(BAR).count(), 1, "막대")
+        t.ok(
+          await t.page.evaluate(() =>
+            Boolean(document.activeElement.closest('[data-slot="popover"]'))
+          ),
+          "초점은 창"
+        )
+        await t.page.keyboard.press("Escape")
+        await t.wait(300)
+        t.eq(await t.focused(), "pop", "연 단추로")
+      },
+      "움직임 줄이기 — 온 폭 · 흐림 0.6 · 멈춤": Object.assign(
+        async (t) => {
+          await t.open()
+          await t.$("@never").click()
+          await t.wait(400)
+          t.eq(
+            await t.$(".kui-nav-progress-bar").evaluate((el) => {
+              const c = getComputedStyle(el)
+              return [
+                c.animationName,
+                c.opacity,
+                el.getBoundingClientRect().width ===
+                  el.parentElement.getBoundingClientRect().width,
+              ]
+            }),
+            ["none", "0.6", true],
+            "이동 막대"
+          )
+          t.eq(
+            await t.css(
+              '[data-testid="unknown"] .kui-progress-fill',
+              "animation-name"
+            ),
+            "none",
+            "정해지지 않은 막대"
+          )
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
+      "진행 막대 — 역할 · 이름 · 값 · 퍼센트 · 앱의 값 글 · 자른 값": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        for (const v of [0, 1, 60, 99, 100])
+          t.eq(
+            await bar(t, `v-${v}`),
+            {
+              role: "progressbar",
+              now: String(v),
+              text: `${v}%`,
+              name: "송장.pdf 올리는 중",
+            },
+            `${v}`
+          )
+        t.eq(
+          await bar(t, "text"),
+          {
+            role: "progressbar",
+            now: "3",
+            text: "3 / 8개",
+            name: "명세서.xlsx 올리는 중",
+          },
+          "앱의 글"
+        )
+        for (const [id, now, text] of [
+          ["over", "100", "100%"],
+          ["minus", "0", "0%"],
+        ]) {
+          const b = await bar(t, id)
+          t.eq([b.now, b.text], [now, text], id)
+        }
+        const f = '[data-testid="v-60"] .kui-progress-fill'
+        t.eq(
+          await t.css(f, "background-color"),
+          await t.token("@v-60", "action"),
+          "채움"
+        )
+        t.eq(
+          (await t.rect('[data-testid="v-60"] .kui-progress-track')).h,
+          8,
+          "높이 8"
+        )
+        t.eq(
+          (await t.rect('[data-testid="row"] .kui-progress-track')).h,
+          4,
+          "줄 안 4"
+        )
+        t.near(
+          (await t.rect(f)).w,
+          (await t.rect('[data-testid="v-60"] .kui-progress-track')).w * 0.6,
+          1,
+          "60%"
+        )
+      },
+      "정해지지 않음 — 흐르고 값 속성이 없음": async (t) => {
+        await t.open()
+        const b = await bar(t, "unknown")
+        t.eq([b.role, b.now, b.text], ["progressbar", null, null], "값 없음")
+        t.eq(b.name, "내보내는 중", "이름")
+        const x = () =>
+          t
+            .$('[data-testid="unknown"] .kui-progress-fill')
+            .evaluate((el) => el.getBoundingClientRect().x)
+        const a = await x()
+        await t.wait(300)
+        t.ok((await x()) !== a, "흐름")
+        t.eq(
+          await t.page
+            .locator('[data-testid="unknown"] .kui-progress-value')
+            .count(),
+          0,
+          "값 글 없음"
+        )
+      },
+      "이름 감춤 — 안 보이되 읽힘 · 초점 없음": async (t) => {
+        await t.open()
+        t.eq((await bar(t, "hidden")).name, "숨은 이름", "이름")
+        t.ok(
+          (await t.rect('[data-testid="hidden"] .kui-sr-only')).w <= 1,
+          "안 보임"
+        )
+        t.eq(
+          await t.page
+            .locator('[data-slot="progress-bar"], [data-slot="progress-bar"] *')
+            .evaluateAll((a) => a.filter((x) => x.tabIndex >= 0).length),
+          0,
+          "Tab"
+        )
+      },
+      "BusyNote — 글 · 도는 표시 16 · 단계가 바뀔 때만 읽힘 · 시간은 장식":
+        async (t) => {
+          await t.open({ theme: "web" })
+          const s = '[data-testid="busy"]'
+          t.ok(
+            /2단계 가운데 1단계 · \d+초 지남/.test(await t.$(s).innerText()),
+            "글"
+          )
+          t.eq(
+            await t.page.locator(`${s} [role="status"]`).count(),
+            1,
+            "status 하나"
+          )
+          t.eq(
+            await t.$(`${s} .kui-busy-note-time`).getAttribute("aria-hidden"),
+            "true",
+            "시간은 장식"
+          )
+          const dot = await t.rect(`${s} .kui-busy-dot`)
+          t.eq([dot.w, dot.h], [16, 16], "도는 표시")
+          t.eq(
+            await t.css(`${s} .kui-busy-note-title`, "font-size"),
+            "14px",
+            "--b"
+          )
+          t.eq(
+            await t.css(`${s} .kui-busy-note-note`, "font-size"),
+            "12px",
+            "--x"
+          )
+          t.eq(
+            await t.css(`${s} .kui-busy-note-note`, "color"),
+            await t.token(s, "muted"),
+            "보조 글"
+          )
+          // 읽히는 글(장식 밖)의 바뀜만 센다
+          await t.page.evaluate(() => {
+            window.__read = 0
+            new MutationObserver((m) => {
+              for (const x of m)
+                if (!x.target.parentElement?.closest('[aria-hidden="true"]'))
+                  window.__read++
+            }).observe(
+              document.querySelector('[data-testid="busy"] [role="status"]'),
+              { subtree: true, childList: true, characterData: true }
+            )
+          })
+          await t.wait(3300)
+          t.eq(await t.page.evaluate(() => window.__read), 0, "초마다 안 읽힘")
+          await t.$("@next-step").click()
+          await t.wait(100)
+          t.eq(
+            await t.page.evaluate(() => window.__read),
+            1,
+            "단계가 바뀌면 한 번"
+          )
+          t.ok(
+            !/Loading/.test(await t.$(s).ariaSnapshot()),
+            "영어 Loading 없음"
+          )
+        },
+      "BusyNote 중단 — 두 번 눌러도 한 번 · 중단하는 중 · 없으면 단추 없음":
+        async (t) => {
+          await t.open()
+          const b = t.$('[data-testid="busy"] button')
+          t.eq((await b.innerText()).trim().split("\n")[0], "중단", "글")
+          const w = (await t.rect('[data-testid="busy"] button')).w
+          await b.dblclick()
+          await b.click({ force: true })
+          t.eq(await t.$("@aborts").textContent(), "1", "한 번")
+          t.ok(/중단하는 중/.test(await b.ariaSnapshot()), "중단하는 중")
+          t.eq((await t.rect('[data-testid="busy"] button')).w, w, "폭")
+          t.eq(
+            await t.page.locator('[data-testid="busy-only"] button').count(),
+            0,
+            "없음"
+          )
+        },
+      "긴 글 — 320 · 360에서 넘침 0": async (t) => {
+        for (const w of [320, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+          for (const k of ["ko", "en"]) {
+            const l = await t.rect(`[data-testid="${k}"] .kui-progress-label`)
+            const v = await t.rect(`[data-testid="${k}"] .kui-progress-value`)
+            t.ok(l.right <= v.x + 0.5, `${w} ${k}`)
+          }
+        }
+      },
+      "axe — 막대가 도는 동안 네 테마": async (t) => {
+        if (t.engine !== "chromium") return
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.page.emulateMedia({ colorScheme: mode })
+            await t.open({ theme, mode })
+            await t.$("@never").click()
+            await t.wait(400)
+            t.eq(await axe(t.page), "", `${theme} ${mode}`)
+          }
+      },
+      "강제 색 — 채움이 보임": Object.assign(
+        async (t) => {
+          if (t.engine !== "chromium") return
+          await t.open()
+          await t.$("@never").click()
+          await t.wait(400)
+          t.ok(
+            (await t.css(".kui-nav-progress-bar", "background-color")) !==
+              (await t.css(BAR, "background-color")),
+            "이동 막대"
+          )
+          t.ok(
+            (await t.css(
+              '[data-testid="v-60"] .kui-progress-fill',
+              "background-color"
+            )) !==
+              (await t.css(
+                '[data-testid="v-60"] .kui-progress-track',
+                "background-color"
+              )),
+            "진행 막대"
+          )
+          t.eq(
+            await t.css(
+              '[data-testid="v-60"] .kui-progress-track',
+              "border-top-width"
+            ),
+            "1px",
+            "테두리"
+          )
+        },
+        { context: { forcedColors: "active" } }
+      ),
+    },
+  },
+]

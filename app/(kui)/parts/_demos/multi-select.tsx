@@ -118,6 +118,7 @@ export default function MultiSelectDemo() {
             data-testid="dis"
             label="비활성"
             isDisabled
+            description="관리자만 바꿉니다."
             defaultValue={["wait"]}
             options={STATE}
           />
