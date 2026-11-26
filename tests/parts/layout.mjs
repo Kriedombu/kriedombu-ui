@@ -363,4 +363,188 @@ const pageVars = {
   },
 }
 
-export default [container, divider, pageVars]
+const cols = (t, id) =>
+  t.page.evaluate(
+    (x) =>
+      getComputedStyle(
+        document.querySelector(`[data-testid="${x}"]`).firstElementChild
+      ).gridTemplateColumns.split(" ").length,
+    id
+  )
+const grid = {
+  slug: "grid",
+  tests: {
+    "UC-94-01 · 02 세 크기의 열 수 — 부모 1168 · 928 · 788 · 640 · 500 · 328":
+      async (t) => {
+        const W = [1168, 928, 788, 640, 500, 328]
+        const want = {
+          lg: [4, 3, 3, 2, 2, 2],
+          md: [5, 4, 3, 3, 2, 2],
+          sm: [7, 5, 4, 3, 3, 2],
+        }
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          for (const [s, v] of Object.entries(want))
+            for (const [i, w] of W.entries())
+              t.eq(await cols(t, `g-${s}-${w}`), v[i], `${d} ${s} ${w}`)
+        }
+      },
+    "UC-94-01 카드는 열 폭을 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          const m = await t.page.evaluate(() => {
+            const ul = document.querySelector('[data-testid="g-lg-1168"] ul')
+            const li = [...ul.children].map((x) => x.getBoundingClientRect())
+            const card =
+              ul.children[0].firstElementChild.getBoundingClientRect()
+            const c = getComputedStyle(ul)
+            return {
+              gap: [c.columnGap, c.rowGap],
+              fill: Math.abs(card.width - li[0].width),
+              between: li[1].left - li[0].right,
+              right: Math.abs(li[3].right - ul.getBoundingClientRect().right),
+            }
+          })
+          t.eq(m.gap, ["16px", `${[12, 16, 24][i]}px`], `${d} 사이`)
+          t.ok(m.fill < 0.5, `${d} 카드가 열을 채움`)
+          t.near(m.between, 16, 0.5, `${d} 실제 열 사이`)
+          t.ok(m.right < 0.5, `${d} 줄 끝까지`)
+        }
+      },
+    "UC-94-03 · 05 40-1 · 40-26 lg 최소 폭 — 480 136 · 481 212 · 640 240 · 1024 240":
+      async (t) => {
+        await t.open()
+        for (const [w, min] of [
+          [480, 136],
+          [481, 212],
+          [639, 212],
+          [640, 240],
+          [1023, 240],
+          [1024, 240],
+          [288, 136],
+        ]) {
+          const v = await t.page.evaluate(
+            (id) =>
+              getComputedStyle(
+                document.querySelector(`[data-testid="${id}"] ul`)
+              ).getPropertyValue("--_min"),
+            `g-lg-${w}`
+          )
+          t.eq(v.trim(), `${min}px`, `${w}`)
+          const cw = await t.page.evaluate(
+            (id) =>
+              document
+                .querySelector(`[data-testid="${id}"] li`)
+                .getBoundingClientRect().width,
+            `g-lg-${w}`
+          )
+          t.ok(cw >= Math.min(min, w) - 0.5, `${w} 카드 ${cw} ≥ ${min}`)
+        }
+        t.eq(await cols(t, "g-lg-288"), 2, "부모 288 두 열(05 40-26)")
+        t.eq(await cols(t, "g-lg-1023"), 4, "1023 4열")
+        t.eq(await cols(t, "g-lg-1024"), 4, "1024 4열(되돌아가지 않음)")
+      },
+    "UC-94-04 목록 · 항목 수 · 한두 장이면 늘어나지 않음": async (t) => {
+      await t.open()
+      t.ok(/list/.test(await t.aria("@g-md-1168")), "목록")
+      t.eq(
+        await t.page.locator('[data-testid="g-md-1168"] li').count(),
+        8,
+        "항목 8"
+      )
+      const [one, all] = await t.page.evaluate(() => {
+        const ul = document.querySelector('[data-testid="few"] ul')
+        return [
+          ul.children[0].getBoundingClientRect().width,
+          ul.getBoundingClientRect().width,
+        ]
+      })
+      t.ok(one < all / 2 - 8, `두 장이 반을 넘지 않음 ${one}/${all}`)
+    },
+    "UC-94-05 Columns — panel 639 → 640 · field 559 → 560 · section 759 → 760":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          for (const [k, a, b, gap] of [
+            ["panel", 639, 640, "16px"],
+            ["field", 559, 560, `${[8, 12, 16][i]}px`],
+            ["section", 759, 760, `${[12, 16, 24][i]}px`],
+          ]) {
+            t.eq(await cols(t, `col-${k}-${a}`), 1, `${d} ${k} ${a}`)
+            t.eq(await cols(t, `col-${k}-${b}`), 2, `${d} ${k} ${b}`)
+            t.eq(
+              await t.page.evaluate(
+                (id) =>
+                  getComputedStyle(
+                    document.querySelector(`[data-testid="${id}"]`)
+                      .firstElementChild
+                  ).columnGap,
+                `col-${k}-${b}`
+              ),
+              gap,
+              `${d} ${k} 사이`
+            )
+          }
+          t.eq(await cols(t, "col-3"), 3, `${d} 세 칸`)
+        }
+      },
+    "UC-94-06 · 05 40-27 Split — aside 799 → 800(320 · 256) · half 759 → 760 · 1024 사이 40 · 빈 옆칸 한 열":
+      async (t) => {
+        await t.open()
+        const tpl = (id) =>
+          t.page.evaluate(
+            (x) =>
+              getComputedStyle(
+                document.querySelector(`[data-testid="${x}"]`).firstElementChild
+              ),
+            id
+          )
+        const css = (id, p) =>
+          t.page.evaluate(
+            ([x, q]) =>
+              getComputedStyle(
+                document.querySelector(`[data-testid="${x}"]`).firstElementChild
+              )[q],
+            [id, p]
+          )
+        void tpl
+        t.eq(await cols(t, "aside-799"), 1, "799 한 열")
+        t.ok(
+          /\s320px$/.test(await css("aside-800", "gridTemplateColumns")),
+          "800 본문 + 320"
+        )
+        t.ok(
+          /\s256px$/.test(await css("aside-256", "gridTemplateColumns")),
+          "256"
+        )
+        t.eq(await css("aside-800", "columnGap"), "24px", "사이 --sec")
+        t.eq(await cols(t, "half-759"), 1, "half 759")
+        t.eq(await cols(t, "half-760"), 2, "half 760")
+        t.eq(await css("half-760", "columnGap"), "24px", "half 사이 24")
+        t.eq(await css("half-1024", "columnGap"), "40px", "1024부터 40")
+        t.eq(await cols(t, "aside-empty"), 1, "빈 옆칸 한 열")
+        const top = await t.page.evaluate(() =>
+          [
+            ...document.querySelectorAll(
+              '[data-testid="aside-800"] .kui-split-cell > *'
+            ),
+          ].map((e) => e.getBoundingClientRect().top)
+        )
+        t.near(top[0], top[1], 0.5, "위 맞춤")
+      },
+    "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 폭으로 한 열":
+      async (t) => {
+        await t.open()
+        t.eq(await cols(t, "in-700"), 1, "한 열")
+      },
+    "인쇄에서 두 칸은 한 열": async (t) => {
+      await t.open()
+      await t.page.emulateMedia({ media: "print" })
+      t.eq(await cols(t, "aside-800"), 1, "Split")
+      t.eq(await cols(t, "col-panel-640"), 1, "Columns")
+    },
+  },
+}
+
+export default [container, divider, pageVars, grid]

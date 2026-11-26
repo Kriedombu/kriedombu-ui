@@ -8,5 +8,13 @@ export {
   type StackGap,
   type StackProps,
 } from "./Container.tsx"
+export {
+  CardGrid,
+  Columns,
+  Split,
+  type CardGridProps,
+  type ColumnsProps,
+  type SplitProps,
+} from "./Grid.tsx"
 export { Divider, type DividerProps } from "./Divider.tsx"
 export { useFocusInHeader, usePageVar, type PageVar } from "./page-vars.ts"

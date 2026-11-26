@@ -11,6 +11,14 @@ export const LAYOUT: Part[] = [
     load: () => import("../_demos/container"),
   },
   {
+    no: "94",
+    slug: "grid",
+    name: "CardGrid · Columns · Split",
+    title: "카드 격자 · 두 칸",
+    group,
+    load: () => import("../_demos/grid"),
+  },
+  {
     no: "95",
     slug: "divider",
     name: "Divider",

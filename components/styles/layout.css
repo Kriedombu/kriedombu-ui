@@ -71,6 +71,131 @@
     min-width: 0;
   }
 
+  /* 94 — 격자의 뿌리가 이름 kui의 컨테이너(안의 격자가 뿌리 폭을 본다) */
+  .kui-grid-box {
+    container: kui / inline-size;
+    width: 100%;
+    min-width: 0;
+  }
+  /* CardGrid — 부모 480 이하 136(05 40-26) · 481-639 sm 150 · md 200 · lg 212(05 40-1) · 640 이상 sm 150 · md 200 · lg 240(05 40-26).
+     최대 폭 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 줄 사이 --card-p */
+  .kui-card-grid {
+    --_min: 136px;
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--_min)), 1fr)
+    );
+    gap: var(--kui-card-p) 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  @container kui (min-width: 481px) {
+    .kui-card-grid[data-size="sm"] {
+      --_min: 150px;
+    }
+    .kui-card-grid[data-size="md"] {
+      --_min: 200px;
+    }
+    .kui-card-grid[data-size="lg"] {
+      --_min: 212px;
+    }
+  }
+  @container kui (min-width: 640px) {
+    .kui-card-grid[data-size="lg"] {
+      --_min: 240px;
+    }
+  }
+  .kui-card-grid-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-card-grid-item > * {
+    flex: 1 1 auto;
+  }
+  /* Columns — 1열에서 count열로 */
+  .kui-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+  }
+  .kui-columns[data-kind="field"] {
+    gap: var(--kui-k);
+  }
+  .kui-columns[data-kind="section"] {
+    gap: var(--kui-card-p);
+  }
+  @container kui (min-width: 640px) {
+    .kui-columns[data-kind="panel"][data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-columns[data-kind="panel"][data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 560px) {
+    .kui-columns[data-kind="field"][data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-columns[data-kind="field"][data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 760px) {
+    .kui-columns[data-kind="section"][data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-columns[data-kind="section"][data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Split — aside: 부모 800 이상 본문 + 320(256), 사이 --sec. half: 부모 760 이상 1:1, 사이 24 → 부모 1024부터 40(05 40-27).
+     칸은 줄 높이까지 늘어나고(따라오는 판의 자리) 안의 것은 위에서부터 */
+  .kui-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kui-sec);
+    min-width: 0;
+  }
+  .kui-split[data-layout="half"] {
+    gap: 24px;
+  }
+  .kui-split-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  @container kui (min-width: 800px) {
+    .kui-split[data-layout="aside"]:not([data-single]) {
+      grid-template-columns: minmax(0, 1fr) 320px;
+    }
+    .kui-split[data-layout="aside"][data-aside="256"]:not([data-single]) {
+      grid-template-columns: minmax(0, 1fr) 256px;
+    }
+  }
+  @container kui (min-width: 760px) {
+    .kui-split[data-layout="half"]:not([data-single]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 1024px) {
+    .kui-split[data-layout="half"] {
+      gap: 40px;
+    }
+  }
+  @media print {
+    .kui-columns,
+    .kui-split {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+
   /* 95 Divider — 바탕이 아니라 테두리(강제 색 모드에서 남음). 바깥 여백은 감싸는 쪽 */
   .kui-divider.kui-divider {
     flex: none;

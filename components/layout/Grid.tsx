@@ -1,0 +1,102 @@
+// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27)
+// 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
+// 서버 컴포넌트에서도 그린다
+import { Children, type ReactNode } from "react"
+
+import { domProps, type DomProps } from "../core/dom-props.ts"
+
+export type CardGridProps = DomProps & {
+  /** sm 작게 · md 보통 · lg 크게 */
+  size?: "sm" | "md" | "lg"
+  /** 카드마다 항목 하나(li로 감싼다) */
+  children: ReactNode
+}
+
+/** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
+export function CardGrid({ size = "md", children, ...rest }: CardGridProps) {
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="card-grid"
+      data-size={size}
+      className="kui-grid-box"
+    >
+      <ul className="kui-card-grid" data-size={size}>
+        {Children.toArray(children).map((c, i) => (
+          <li key={i} data-size={size} className="kui-card-grid-item">
+            {c}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export type ColumnsProps = DomProps & {
+  count?: 2 | 3
+  /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) */
+  kind?: "panel" | "field" | "section"
+  children: ReactNode
+}
+
+/** 같은 폭 두세 칸 — 좁으면 한 열 */
+export function Columns({
+  count = 2,
+  kind = "panel",
+  children,
+  ...rest
+}: ColumnsProps) {
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="columns"
+      data-kind={kind}
+      data-count={count}
+      className="kui-grid-box"
+    >
+      <div className="kui-columns" data-kind={kind} data-count={count}>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export type SplitProps = DomProps & {
+  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) */
+  layout?: "aside" | "half"
+  /** 옆칸 폭 */
+  asideWidth?: 256 | 320
+  /** 두 칸 — 둘째가 비면 한 열 */
+  children: ReactNode
+}
+
+/** 본문과 옆칸 · 반반 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
+export function Split({
+  layout = "aside",
+  asideWidth = 320,
+  children,
+  ...rest
+}: SplitProps) {
+  const cells = Children.toArray(children)
+  return (
+    <div
+      {...domProps(rest)}
+      data-slot="split"
+      data-layout={layout}
+      className="kui-grid-box"
+    >
+      <div
+        className="kui-split"
+        data-layout={layout}
+        data-aside={asideWidth}
+        data-single={cells.length < 2 ? "" : undefined}
+      >
+        {cells.map((c, i) => (
+          <div key={i} className="kui-split-cell">
+            {c}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
