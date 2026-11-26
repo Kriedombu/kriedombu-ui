@@ -986,6 +986,15 @@
     }
   }
 
+  /* 22 — 기타를 고르면 이름 칸이 아래로 자란다(움직임 없음). 사이 --card-p */
+  .kui-bank {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-card-p);
+    width: 100%;
+    min-width: 0;
+  }
+
   /* 21 — 단추는 칸 옆 그 자리(오류 · 도움말이 붙어도 내려가지 않는다) */
   .kui-address {
     container: kui / inline-size;
