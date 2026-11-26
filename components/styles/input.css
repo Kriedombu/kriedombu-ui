@@ -718,6 +718,44 @@
   .kui-search-clear[data-empty] {
     visibility: hidden;
   }
+  /* inside의 종류(31 Select) — 선 없이 칸 안 앞, 오른쪽에 separator 선 · 글 --x · 최소 88 */
+  .kui-search-box .kui-select {
+    flex: none;
+    width: auto;
+    max-width: 50%;
+    height: 100%;
+    gap: 0;
+  }
+  .kui-search-box .kui-select .kui-select-trigger {
+    min-width: 88px;
+    height: 100%;
+    border: 0;
+    border-inline-end: 1px solid var(--separator);
+    border-radius: 0;
+    background: none;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-search-box .kui-select .kui-select-trigger:focus,
+  .kui-search-box .kui-select .kui-select-trigger[data-focus-visible="true"] {
+    border-color: var(--separator);
+    background: none;
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .kui-search-box .kui-select .kui-select-trigger:hover {
+      border-color: var(--separator);
+      background: var(--hover);
+    }
+  }
+  /* 흐림은 검색 뿌리 한 번 — 종류에서 다시 흐리지 않는다 */
+  .kui-search .kui-search-box .kui-select[data-disabled="true"] {
+    opacity: 1 !important;
+  }
+  /* 상자의 고리는 글 칸에 초점이 있을 때 하나 — 종류 · 돋보기는 제 고리만 */
+  .kui-search .kui-box.kui-search-box[data-inner-focus]:focus-within {
+    outline: none;
+  }
   @media (hover: hover) {
     .kui-search-go:hover:not(:disabled),
     .kui-search-clear[data-hovered="true"] {
@@ -1231,6 +1269,10 @@
     }
     .kui-field[data-disabled="true"] .kui-box {
       border-color: GrayText;
+    }
+    .kui-search-box .kui-select .kui-select-trigger {
+      border: 0;
+      border-inline-end: 1px solid CanvasText;
     }
     /* 채움은 색이 바뀌므로 테두리로 — 막대 · 채움 · 손잡이(05 20-6) */
     .kui-slider-row {
