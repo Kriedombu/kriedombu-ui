@@ -185,6 +185,15 @@ export const ko = {
     reveal: "비밀번호 보기",
     revealOf: (label: string) => `${label} 보기`,
   },
+  bank: {
+    label: "은행",
+    placeholder: "은행 선택",
+    other: "기타(직접 입력)",
+    otherLabel: "은행 이름",
+    otherHelp: "목록에 없는 은행 — 「기타: 은행 이름」으로 저장합니다.",
+    required: "은행을 선택해 주십시오",
+    otherRequired: "은행 이름을 입력해 주십시오",
+  },
   // ── 20 끝
   // ── 30 표와 목록
   // ── 30 끝
