@@ -47,7 +47,7 @@ export default {
       )
       t.eq(await text(t, "sent"), "", "보내지 않음")
     },
-    "UC-22-02 기타 → 이름 칸이 아래로(초점은 그대로 · 사이 --card-p) · 빈 이름이면 이름 칸에 초점 · 보내면 두 칸":
+    "UC-22-02 기타 → 이름 칸이 아래로(초점은 그대로 · 사이 --k) · 빈 이름이면 이름 칸에 초점 · 보내면 두 칸":
       async (t) => {
         await t.open()
         t.eq(await nameBox(t, "bank").count(), 0, "처음엔 없음")
@@ -56,7 +56,7 @@ export default {
         await until(t, () => active(trig(t, "bank")), true, "초점은 펼침 단추")
         const s = await t.rect('[data-testid="bank"] .kui-select')
         const f = await t.rect('[data-testid="bank"] [data-slot="field"]')
-        t.eq(f.y - s.bottom, 12, "사이 --card-p")
+        t.eq(f.y - s.bottom, 8, "사이 --k(촘촘 8)")
         t.eq(s.w, f.w, "같은 폭")
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         await t.page.keyboard.press(tab)
@@ -196,7 +196,7 @@ export default {
         "처음 값"
       )
     },
-    "크기 — 13 · 31과 같은 높이 · 320 · 360 넘침 0": async (t) => {
+    "크기 — 13 · 31과 같은 높이 · 사이 --k · 320 · 360 넘침 0": async (t) => {
       for (const [d, h] of [
         ["compact", 32],
         ["regular", 40],
@@ -205,6 +205,13 @@ export default {
         await t.open({ density: d })
         t.eq((await trig(t, "other").boundingBox()).height, h, `${d} 은행`)
         t.eq((await t.rect('[data-testid="other"] .kui-box')).h, h, `${d} 이름`)
+        const s = await t.rect('[data-testid="other"] .kui-select')
+        const f = await t.rect('[data-testid="other"] [data-slot="field"]')
+        t.eq(
+          f.y - s.bottom,
+          { compact: 8, regular: 12, roomy: 16 }[d],
+          `${d} 사이 --k`
+        )
       }
       for (const w of [360, 320])
         for (const density of DENSITIES) {

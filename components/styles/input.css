@@ -986,11 +986,11 @@
     }
   }
 
-  /* 22 — 기타를 고르면 이름 칸이 아래로 자란다(움직임 없음). 사이 --card-p */
+  /* 22 — 기타를 고르면 이름 칸이 아래로 자란다(움직임 없음). 사이 --k(05 폼 간격 1A가 20:381의 --card-p [만든 쪽]보다 앞섬 — 21과 같음) */
   .kui-bank {
     display: flex;
     flex-direction: column;
-    gap: var(--kui-card-p);
+    gap: var(--kui-k);
     width: 100%;
     min-width: 0;
   }
