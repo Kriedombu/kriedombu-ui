@@ -1,3 +1,29 @@
 import type { Part } from "../registry"
 
-export const CARD: Part[] = []
+const group = "카드와 판"
+export const CARD: Part[] = [
+  {
+    no: "48",
+    slug: "panel",
+    name: "Panel",
+    title: "읽는 판",
+    group,
+    load: () => import("../_demos/panel"),
+  },
+  {
+    no: "54",
+    slug: "summary-panel",
+    name: "SummaryPanel · AsidePanel · ActivityPanel",
+    title: "요약 판 · 옆칸 · 활동 카드",
+    group,
+    load: () => import("../_demos/summary-panel"),
+  },
+  {
+    no: "55",
+    slug: "banner",
+    name: "Banner",
+    title: "배너 띠 · 얇은 안내 띠",
+    group,
+    load: () => import("../_demos/banner"),
+  },
+]

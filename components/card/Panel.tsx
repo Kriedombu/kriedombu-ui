@@ -1,0 +1,116 @@
+"use client"
+
+// 48 Panel — 읽는 판(명세 40의 48 · 05 40-1 · 40-2). HeroUI Card를 section · aside · div로 그린다. 그림자 없음
+// 원본: 대런 어드민 components/kit/panel.tsx:10-40 · 웹 인라인 카드(home-sections.tsx:25)
+import { Card } from "@heroui/react"
+import {
+  createContext,
+  useContext,
+  useId,
+  type ReactNode,
+  type Ref,
+} from "react"
+
+import { domProps, type DomProps } from "../core/dom-props.ts"
+
+export type HeadingLevel = 2 | 3 | 4 | 5 | 6
+export type PanelTag = "section" | "div" | "aside"
+
+/** AsidePanel 안 — 겹친 aside를 만들지 않는다(05 40-17) */
+const InAsideContext = createContext(false)
+export const InAsideProvider = InAsideContext.Provider
+export const useInAside = () => useContext(InAsideContext)
+
+export type PanelProps = DomProps & {
+  /** 묶음 제목 — 있으면 구역 이름 */
+  title?: ReactNode
+  headingLevel?: HeadingLevel
+  /** 제목 아래 보조 글 */
+  description?: ReactNode
+  /** 머리 오른쪽(부모 480 이하에서는 아랫줄로 — 05 40-2) */
+  actions?: ReactNode
+  /** 제목이 없을 때의 이름 */
+  "aria-label"?: string
+  /** 뿌리. div는 이름이 있어도 역할이 없다(05 40-1) */
+  as?: PanelTag
+  /** 앱이 제목에 초점을 보낼 때 — 주면 제목이 tabIndex=-1 */
+  titleRef?: Ref<HTMLHeadingElement>
+  children?: ReactNode
+}
+
+/** 판의 안쪽 — 54 · 53이 같은 머리를 쓴다 */
+export function PanelFrame({
+  title,
+  headingLevel = 3,
+  description,
+  actions,
+  as = "section",
+  titleRef,
+  children,
+  slot = "panel",
+  className,
+  head,
+  ...rest
+}: PanelProps & {
+  slot?: string
+  className?: string
+  /** 머리를 통째로 바꾼다(53) */
+  head?: (titleId: string) => ReactNode
+}) {
+  const titleId = useId()
+  const inAside = useInAside()
+  const label = rest["aria-label"]
+  const named = Boolean(title || label)
+  // 이름 없는 구역은 만들지 않는다 · aside 안의 aside는 section(05 40-17)
+  const tag: PanelTag =
+    as === "div" || (as === "section" && !named)
+      ? "div"
+      : as === "aside" && inAside
+        ? named
+          ? "section"
+          : "div"
+        : as
+  const Heading = `h${headingLevel}` as const
+  const hasHead = Boolean(title || description || actions)
+  return (
+    <Card
+      {...domProps(rest)}
+      data-slot={slot}
+      className={className ?? "kui-panel"}
+      aria-labelledby={title && tag !== "div" ? titleId : undefined}
+      aria-label={!title && tag !== "div" ? label : undefined}
+      render={(p) => {
+        const Tag = tag
+        return <Tag {...p} />
+      }}
+    >
+      {head
+        ? head(titleId)
+        : hasHead && (
+            <div className="kui-panel-head">
+              <div className="kui-panel-titles">
+                {title && (
+                  <Heading
+                    id={titleId}
+                    ref={titleRef}
+                    tabIndex={titleRef ? -1 : undefined}
+                    className="kui-panel-title"
+                  >
+                    {title}
+                  </Heading>
+                )}
+                {description && (
+                  <div className="kui-panel-description">{description}</div>
+                )}
+              </div>
+              {actions && <div className="kui-panel-actions">{actions}</div>}
+            </div>
+          )}
+      {children}
+    </Card>
+  )
+}
+
+export function Panel(props: PanelProps) {
+  return <PanelFrame {...props} />
+}

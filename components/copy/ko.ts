@@ -189,6 +189,34 @@ export const ko = {
   // ── 30 표와 목록
   // ── 30 끝
   // ── 40 카드 · 사진 · 배치 · 차트
+  disclosure: {
+    expand: "펼치기",
+    collapse: "접기",
+    expandLabel: (name: string) => `${name} 펼치기`,
+    collapseLabel: (name: string) => `${name} 접기`,
+  },
+  stat: {
+    unit: "건",
+    share: (n: number) => `전체의 ${n}%`,
+  },
+  edit: {
+    label: "수정",
+    editLabel: (title: string) => `${title} 수정`,
+    cancel: "취소",
+    save: "저장",
+    saving: "저장 중",
+    hiddenValue: "보안을 위해 표시하지 않습니다",
+    failed: "저장하지 못했습니다",
+    failedText: "잠시 뒤 다시 시도해 주십시오.",
+  },
+  activity: { title: "활동", empty: "아직 기록이 없습니다." },
+  splitPane: {
+    label: "칸 너비 조절",
+    start: "왼쪽 넓게",
+    even: "반반",
+    end: "오른쪽 넓게",
+    sections: "구역 이동",
+  },
   // ── 40 끝
   // ── 50 창 · 알림 · 상태
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },

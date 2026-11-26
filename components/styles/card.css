@@ -1,2 +1,299 @@
 @layer kriedombu.components {
+  /* 48 Panel — 읽는 판: 바탕 surface · 선 separator · 그림자 없음(묶음 공통 가). 뿌리가 이름 kui의 컨테이너 */
+  .kui-panel {
+    container: kui / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--kui-card-p);
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: none;
+    overflow: visible;
+  }
+  /* 판에 바로 놓인 단추는 늘어나지 않는다 — 꽉 채움은 단추의 fullWidth(판 480 이하) */
+  .kui-panel > .kui-button {
+    align-self: flex-start;
+  }
+  .kui-panel-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--kui-k) 16px;
+    min-width: 0;
+  }
+  .kui-panel-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-panel-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .kui-panel-title:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-panel-description {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .kui-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+  }
+  /* 부모 480 이하 — 동작은 아랫줄(05 40-2) */
+  @container kui (max-width: 480px) {
+    .kui-panel-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-panel-actions {
+      justify-content: flex-start;
+    }
+  }
+  /* 판 안의 정보(44)는 1D 꼴 — 이름 칸은 글에 맞추되 40%까지. 판 안의 표(39)는 바깥 테두리 없음 */
+  .kui-panel [data-slot="detail-list"] {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  }
+  .kui-panel [data-slot="data-table"] {
+    border-width: 0;
+  }
+  @media (forced-colors: active) {
+    .kui-panel {
+      border-color: CanvasText;
+    }
+  }
+
+  /* 54 SummaryPanel — 두 열(부모 800 이상)일 때만 머리글 아래에 붙는다 */
+  .kui-summary-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-summary-meta {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .kui-summary-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  @container kui (max-width: 480px) {
+    .kui-summary-footer {
+      flex-direction: column;
+    }
+    .kui-summary-footer > *,
+    .kui-summary-footer .kui-button {
+      width: 100%;
+    }
+  }
+  @container kui (min-width: 800px) {
+    .kui-summary[data-sticky] {
+      position: sticky;
+      top: var(--kui-header-h);
+    }
+  }
+  .kui-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-activity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-activity-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--kui-k);
+  }
+  .kui-activity-face {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--kui-b-lh) + var(--kui-x-lh));
+    height: calc(var(--kui-b-lh) + var(--kui-x-lh));
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-activity-face svg {
+    width: 16px;
+    height: 16px;
+  }
+  .kui-activity-text {
+    min-width: 0;
+  }
+  .kui-activity-text p {
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: anywhere;
+  }
+  .kui-activity-who {
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-activity-text .kui-activity-when,
+  .kui-activity-empty {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    .kui-activity-face {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* 55 Banner block — 바탕 action(견본) · 테두리 없음 · 링크면 올림에 밑줄 */
+  .kui-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--kui-card-p);
+    border-radius: var(--kui-card-r);
+    background: var(--action);
+    color: var(--action-foreground);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .kui-banner-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-banner-text {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  @media (hover: hover) {
+    a.kui-banner:hover .kui-banner-title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  a.kui-banner:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .kui-banner {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* 55 Banner strip — 늘 한 줄. 높이 --x-lh + --gut, 글은 말줄임, 링크는 줄지 않음 */
+  .kui-strip-box {
+    container: kui / inline-size;
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: calc(var(--kui-x-lh) + var(--kui-gut));
+    padding-inline: calc(var(--kui-gut) * 0.75);
+    border-bottom: 1px solid var(--border);
+    background: var(--sel);
+    color: var(--foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kui-strip-text {
+    display: flex;
+    min-width: 0;
+  }
+  .kui-strip-text .kui-truncate {
+    white-space: nowrap;
+  }
+  .kui-strip-text[data-when="narrow"] {
+    display: none;
+  }
+  @container kui (max-width: 640px) {
+    .kui-strip-text[data-when="wide"] {
+      display: none;
+    }
+    .kui-strip-text[data-when="narrow"] {
+      display: flex;
+    }
+  }
+  .kui-strip-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-width: 24px;
+    height: calc(var(--kui-x-lh) + var(--kui-gut) / 2);
+    padding-inline: 6px;
+    border: 1px solid var(--lite);
+    border-radius: var(--kui-c-r);
+    background: var(--surface);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .kui-strip-link svg {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  @media (hover: hover) {
+    .kui-strip-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+  .kui-strip-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  @media (forced-colors: active) {
+    .kui-strip {
+      border-bottom-color: CanvasText;
+    }
+    .kui-strip-link {
+      border-color: LinkText;
+    }
+  }
 }
