@@ -1,5 +1,4 @@
 @layer kriedombu.components {
-  .kui-scope,
   .kui-tip-anchor {
     display: contents;
   }
