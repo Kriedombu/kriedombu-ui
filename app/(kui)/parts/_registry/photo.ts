@@ -18,4 +18,12 @@ export const PHOTO: Part[] = [
     group,
     load: () => import("../_demos/aspect-ratio"),
   },
+  {
+    no: "90",
+    slug: "gallery",
+    name: "Gallery",
+    title: "사진 넘김",
+    group,
+    load: () => import("../_demos/gallery"),
+  },
 ]
