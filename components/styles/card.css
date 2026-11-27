@@ -485,7 +485,7 @@
     overflow-wrap: anywhere;
   }
   .kui-stat-unit {
-    margin-inline-start: 2px;
+    margin-inline-start: var(--kui-space-1);
   }
   .kui-stat-unit,
   .kui-stat-note,
@@ -631,7 +631,7 @@
     min-height: var(--kui-c-h);
     padding: var(--kui-space-2) 0;
     border: 0;
-    border-radius: 2px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--foreground);
     font: inherit;
@@ -662,7 +662,7 @@
   .kui-fold-head {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-fold-meta,

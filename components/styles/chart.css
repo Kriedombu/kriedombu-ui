@@ -251,7 +251,7 @@
     position: relative;
     display: block;
     height: var(--kui-space-2);
-    border-radius: 999px;
+    border-radius: var(--kui-space-9);
     border: 1px solid var(--border);
     overflow: hidden;
   }

@@ -165,7 +165,7 @@
     margin-inline: calc(-1 * var(--kui-space-1));
   }
   .kui-button-icon > [data-icon="chevron-y"] {
-    margin-inline: -2px;
+    margin-inline: calc(-1 * var(--kui-space-1));
   }
   .kui-button[data-icon-only] .kui-button-icon,
   .kui-button[data-icon-only] .kui-button-icon > * {
@@ -334,7 +334,7 @@
     max-width: 100%;
     padding: 0;
     border: 0;
-    border-radius: 2px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--link);
     font-size: var(--kui-b);
@@ -406,10 +406,7 @@
   /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
   .kui-button[data-row] {
     justify-content: flex-start;
-    min-height: var(
-      --kui-list-row-h,
-      calc(var(--kui-row-h) + var(--kui-space-1))
-    );
+    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
     padding-inline: var(--kui-i-px);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);

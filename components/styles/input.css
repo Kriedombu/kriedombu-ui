@@ -472,7 +472,7 @@
     min-width: 24px;
     min-height: 24px;
     padding: 0;
-    border-radius: 3px;
+    border-radius: var(--kui-space-1);
     outline: 0;
     color: var(--foreground);
     font-variant-numeric: tabular-nums;
@@ -493,14 +493,17 @@
     z-index: 1;
     flex: none;
     /* 점을 다음 구획(24)의 왼쪽 빈자리에 얹는다 — 점 뒤가 벌어져 보이지 않게(05 20-15). 구획끼리는 겹치지 않는다 */
-    width: 0.28em;
-    margin-inline-end: max(-0.28em, min(0px, calc(2ch - var(--kui-space-5))));
+    width: var(--kui-space-1);
+    margin-inline-end: max(
+      calc(-1 * var(--kui-space-1)),
+      min(0px, calc(var(--kui-space-4) - var(--kui-space-5)))
+    );
     font-variant-numeric: tabular-nums;
     color: var(--muted);
     pointer-events: none;
   }
   .kui-date-literal[data-kind="space"] {
-    width: 0.1em;
+    width: var(--kui-space-1);
     margin: 0;
   }
   .kui-date-trigger {
@@ -1220,7 +1223,7 @@
   .kui-slider .kui-slider-thumb::after {
     width: var(--kui-space-5);
     height: 20px;
-    border-radius: 10px;
+    border-radius: var(--kui-space-3);
     background: var(--accent-foreground);
     box-shadow: none;
     transform: none !important;
@@ -1293,10 +1296,10 @@
     }
     .kui-slider .kui-slider-fill {
       background: Highlight;
-      border-block: 2px solid Highlight;
+      border-block: var(--kui-space-1) solid Highlight;
     }
     .kui-slider .kui-slider-thumb {
-      border: 2px solid CanvasText;
+      border: var(--kui-space-1) solid CanvasText;
     }
     .kui-otp-slot,
     .kui-file-zone {
