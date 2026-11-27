@@ -1,0 +1,219 @@
+"use client"
+
+// 화면3 본문 — 담기 · 견적 요청은 한 시도 한 키(처리 중 다시 눌러도 안 나감 · 단추 폭 그대로) · 결과는 토스트(자리 변화 0)
+// 거절(재고 부족)과 손님(로그인 필요)은 단추 아래 알림(65) — 누르면 알림(05 60·70-27의 꼴). 품절은 84 자리의 글 + 단추 막힘
+// 아래 내용은 오른쪽 열 단추 밑에서 펼치고 접는다(51 card) — 첫 칸(상품 정보)만 열림, 새로고침하면 처음 꼴(05 60·70-25)
+import { useState } from "react"
+import { Package } from "lucide-react"
+import {
+  Alert,
+  Button,
+  ButtonGroup,
+  ButtonLink,
+  DetailList,
+  DisclosureGroup,
+  DisclosureItem,
+  Gallery,
+  Price,
+  QuantityField,
+  Split,
+  StatusBadge,
+  notify,
+  useAttemptKey,
+} from "kriedombu-ui"
+
+import { won } from "@/lib/screens/copy"
+import { isRetryable } from "@/lib/screens/result"
+import { screenCopy } from "@/lib/screens/screen-copy"
+import type { ProductDetail, ScreenState } from "@/lib/screens/types"
+
+import { post } from "../../../../_sample/client-api"
+
+const c = screenCopy.detail
+type Notice = {
+  tone: "danger" | "warning"
+  title: string
+  text?: string
+  login?: boolean
+}
+
+export function ProductView({
+  product: p,
+  state,
+}: {
+  product: ProductDetail
+  state: ScreenState | null
+}) {
+  const [qty, setQty] = useState(1)
+  const [busy, setBusy] = useState<"cart" | "quote" | null>(null)
+  const attempt = useAttemptKey()
+  const [notice, setNotice] = useState<Notice | null>(
+    p.outcome?.kind === "reject"
+      ? {
+          tone: "danger",
+          title: p.outcome.problem.title,
+          text: p.outcome.problem.detail,
+        }
+      : p.outcome?.kind === "warn"
+        ? {
+            tone: "warning",
+            title: p.outcome.warning.title,
+            text: p.outcome.warning.detail,
+          }
+        : null
+  )
+  const soldOut = p.stock === "out"
+  const send = async (what: "cart" | "quote") => {
+    if (busy) return
+    setBusy(what)
+    setNotice(null)
+    const body = { productId: p.id, qty }
+    const r = await post<{ warning?: { title: string; detail?: string } }>(
+      what === "cart" ? "/cart" : "/quotes",
+      body,
+      attempt.keyFor(`${what}:${JSON.stringify(body)}`),
+      state
+    )
+    attempt.settle(r.ok || !isRetryable(r))
+    setBusy(null)
+    if (r.ok) {
+      notify.success(what === "cart" ? c.added : c.quoted)
+      if (r.data?.warning)
+        notify.warning(r.data.warning.title, {
+          description: r.data.warning.detail,
+        })
+      return
+    }
+    if (r.status === 401)
+      setNotice({ tone: "danger", title: c.loginFirst, login: true })
+    else
+      setNotice({
+        tone: "danger",
+        title: r.problem.title,
+        text: r.problem.detail,
+      })
+  }
+  const images = Array.from({ length: p.photos }, (_, i) => ({
+    id: `${p.id}-${i}`,
+    large: null,
+    small: null,
+  }))
+  return (
+    <Split layout="half" data-testid="detail">
+      <div
+        className="@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)"
+        data-testid="gallery-box"
+      >
+        <Gallery
+          label={`${p.name} ${c.photos}`}
+          images={images}
+          fallbackIcon={<Package />}
+        />
+      </div>
+      <div
+        className="flex w-full max-w-[448px] min-w-0 flex-col gap-(--kui-k)"
+        data-testid="buy"
+      >
+        <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">
+          {p.name}
+        </h1>
+        <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) [overflow-wrap:anywhere] text-(--muted)">
+          {p.spec}
+        </p>
+        <Price
+          size="lg"
+          label={c.priceLabel}
+          value={
+            p.isGuest
+              ? screenCopy.products.guestPrice
+              : soldOut
+                ? screenCopy.products.soldOut
+                : won(p.price)
+          }
+          note={p.isGuest || soldOut ? undefined : c.note}
+        />
+        {p.stock === "low" && (
+          <div>
+            <StatusBadge tone="warning">{screenCopy.products.low}</StatusBadge>
+          </div>
+        )}
+        <QuantityField
+          label={c.qtyLabel}
+          itemName={p.name}
+          value={qty}
+          onChange={setQty}
+          minValue={1}
+          maxValue={999}
+          isDisabled={soldOut}
+          isPending={busy !== null}
+        />
+        <ButtonGroup>
+          <Button
+            onPress={() => send("cart")}
+            isPending={busy === "cart"}
+            isDisabled={soldOut}
+            data-testid="cart"
+          >
+            {c.cart}
+          </Button>
+          <Button
+            variant="outline"
+            onPress={() => send("quote")}
+            isPending={busy === "quote"}
+            data-testid="quote"
+          >
+            {c.quote}
+          </Button>
+        </ButtonGroup>
+        {notice && (
+          <Alert
+            tone={notice.tone}
+            live={notice.tone === "danger" ? "alert" : "status"}
+            title={notice.title}
+            description={notice.text}
+          >
+            {notice.login && (
+              <ButtonLink
+                size="sm"
+                variant="outline"
+                href={`/screens/login?next=/screens/products/${p.id}`}
+              >
+                {c.login}
+              </ButtonLink>
+            )}
+          </Alert>
+        )}
+        <DisclosureGroup
+          variant="card"
+          defaultExpandedKeys={["info"]}
+          aria-label={c.info}
+        >
+          <DisclosureItem id="info" title={c.info}>
+            <DetailList
+              items={[
+                { label: c.code, value: p.code },
+                { label: c.spec, value: p.spec },
+                { label: c.stock, value: c.stockText[p.stock] },
+                {
+                  label: screenCopy.create.description2,
+                  value: p.description || undefined,
+                },
+              ]}
+            />
+          </DisclosureItem>
+          <DisclosureItem id="shipping" title={c.shipping}>
+            <p className="m-0">{c.shippingText}</p>
+          </DisclosureItem>
+          <DisclosureItem id="ask" title={c.ask}>
+            <div className="flex flex-col items-start gap-(--kui-k)">
+              <p className="m-0">{c.askText}</p>
+              <Button variant="outline" size="sm">
+                {c.askButton}
+              </Button>
+            </div>
+          </DisclosureItem>
+        </DisclosureGroup>
+      </div>
+    </Split>
+  )
+}
