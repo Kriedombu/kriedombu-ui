@@ -646,4 +646,343 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+
+  /* 51 line — 머리 최소 --c-h · 위아래 8 · --b 500 · 아래 선 separator. 꺾쇠 반 바퀴 0.15초 */
+  .kui-fold-group,
+  .kui-fold-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-fold-box {
+    container: kui / inline-size;
+  }
+  .kui-fold-item {
+    min-width: 0;
+    border-bottom: 1px solid var(--separator);
+  }
+  .kui-fold-heading {
+    display: flex;
+    margin: 0;
+    min-width: 0;
+  }
+  .kui-fold-trigger.kui-fold-trigger {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kui-k);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--kui-c-h);
+    padding: 8px 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-control);
+    text-align: start;
+    box-shadow: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .kui-fold-trigger.kui-fold-trigger:hover {
+      background: none;
+    }
+  }
+  .kui-fold-trigger.kui-fold-trigger:focus-visible,
+  .kui-fold-trigger.kui-fold-trigger[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .kui-fold-trigger[data-disabled="true"],
+  .kui-fold-trigger:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .kui-fold-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .kui-fold-meta,
+  .kui-fold-sub {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .kui-fold-chevron.kui-fold-chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    color: currentColor;
+    transition:
+      rotate 0.15s,
+      transform 0.15s;
+  }
+  .kui-fold-body.kui-fold-body,
+  .kui-fold-body.kui-fold-body > * {
+    padding: 0;
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-fold-body.kui-fold-body {
+    padding-block: 0 8px;
+    overflow-wrap: anywhere;
+  }
+  /* 좁은 폭에서만 접는 칸(05 40-7) — 넓으면 단추 없이 늘 펼침. 붙기 전 좁은 폭은 CSS로 접어 첫 그림이 펼쳤다 접히지 않게(자바스크립트가 켜진 때만) */
+  @container kui (min-width: 768px) {
+    .kui-fold-box[data-collapse="768"] .kui-fold-heading {
+      display: none;
+    }
+    .kui-fold-box[data-collapse="768"] .kui-fold-one {
+      border-bottom: 0;
+    }
+  }
+  @container kui (min-width: 1024px) {
+    .kui-fold-box[data-collapse="1024"] .kui-fold-heading {
+      display: none;
+    }
+    .kui-fold-box[data-collapse="1024"] .kui-fold-one {
+      border-bottom: 0;
+    }
+  }
+  @media (scripting: enabled) {
+    @container kui (max-width: 767.98px) {
+      .kui-fold-box[data-collapse="768"]:not([data-attached]) .kui-fold-panel {
+        display: none;
+      }
+    }
+    @container kui (max-width: 1023.98px) {
+      .kui-fold-box[data-collapse="1024"]:not([data-attached]) .kui-fold-panel {
+        display: none;
+      }
+    }
+  }
+
+  /* 51 card — 질문마다 흰 판 · 머리 최소 48 · 좌우 --card-p · 카드 사이 8 · 답 위 선 · 올림 row-hover · 초점 안쪽 2 */
+  .kui-faq {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .kui-faq-item {
+    min-width: 0;
+  }
+  .kui-faq details {
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  .kui-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 8px var(--kui-card-p);
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .kui-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (hover: hover) {
+    .kui-faq summary:hover {
+      background: var(--row-hover);
+    }
+  }
+  .kui-faq summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-faq details[open] summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .kui-faq details[open] .kui-fold-chevron {
+    transform: rotate(180deg);
+  }
+  .kui-faq details[data-disabled] summary {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .kui-faq-head {
+    display: grid;
+    min-width: 0;
+  }
+  .kui-faq-title {
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-faq-body {
+    padding: var(--kui-card-p);
+    border-top: 1px solid var(--separator);
+    overflow-wrap: anywhere;
+  }
+
+  /* 51 LatestFold — 위아래 8 · 줄 최소 32 · 좁으면(부모 560 아래) 날짜가 아래로 */
+  .kui-latest-box {
+    container: kui / inline-size;
+    min-width: 0;
+  }
+  .kui-latest {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px var(--kui-card-p);
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  .kui-latest-fold.kui-latest-fold {
+    border: 0;
+  }
+  .kui-latest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    min-width: 0;
+  }
+  .kui-latest-title {
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-title);
+  }
+  .kui-latest-link {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .kui-latest-link:hover {
+      text-decoration: underline;
+    }
+  }
+  .kui-latest-toggle.kui-latest-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    min-height: 32px;
+    margin-inline-start: auto;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .kui-latest-link:focus-visible,
+  .kui-latest-row:focus-visible,
+  .kui-latest-toggle.kui-latest-toggle:focus-visible,
+  .kui-latest-toggle.kui-latest-toggle[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    border-radius: var(--kui-c-r);
+    box-shadow: none;
+  }
+  .kui-latest-body.kui-latest-body,
+  .kui-latest-body.kui-latest-body > * {
+    padding: 0;
+  }
+  .kui-latest-body.kui-latest-body > * {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .kui-latest-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-latest-list > li {
+    border-top: 1px solid var(--separator);
+  }
+  .kui-latest-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0 16px;
+    min-width: 0;
+    padding: 8px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .kui-latest-row:hover .kui-latest-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @container kui (min-width: 560px) {
+    .kui-latest-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .kui-latest-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-latest-date {
+    flex: none;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-latest-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    min-height: 32px;
+    color: var(--link);
+    font-weight: var(--kui-weight-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kui-latest-more svg {
+    width: 16px;
+    height: 16px;
+  }
+  @media print {
+    .kui-fold-chevron,
+    .kui-latest-toggle {
+      display: none !important;
+    }
+    .kui-latest a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+  }
 }

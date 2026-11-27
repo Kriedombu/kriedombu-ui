@@ -27,6 +27,14 @@ export const CARD: Part[] = [
     load: () => import("../_demos/product-card"),
   },
   {
+    no: "51",
+    slug: "disclosure",
+    name: "Disclosure · DisclosureGroup · LatestFold",
+    title: "펼치는 카드 · 공지 접기",
+    group,
+    load: () => import("../_demos/disclosure"),
+  },
+  {
     no: "52",
     slug: "stat-tiles",
     name: "StatTiles",
