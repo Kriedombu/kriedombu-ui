@@ -27,6 +27,14 @@ export const TABLE: Part[] = [
     load: () => import("../_demos/list"),
   },
   {
+    no: "42-2",
+    slug: "line-card",
+    name: "LineCardList · LineCard",
+    title: "담은 줄 카드",
+    group,
+    load: () => import("../_demos/line-card"),
+  },
+  {
     no: "43",
     slug: "undo-list",
     name: "UndoList",

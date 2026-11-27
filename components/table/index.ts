@@ -13,6 +13,14 @@ export {
   type DetailItem,
   type DetailListProps,
 } from "./DetailList.tsx"
+export {
+  LineCard,
+  LineCardList,
+  useLineCard,
+  type LineCardLine,
+  type LineCardListProps,
+  type LineCardProps,
+} from "./LineCard.tsx"
 export { List, ListRow, type ListProps, type ListRowProps } from "./List.tsx"
 export { Timeline, type TimelineItem, type TimelineProps } from "./Timeline.tsx"
 export {
