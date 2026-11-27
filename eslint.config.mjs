@@ -13,7 +13,6 @@ const eslintConfig = defineConfig([
       "components/**/*.{ts,tsx}",
       "hooks/**/*.{ts,tsx}",
       "lib/api/**/*.ts",
-      "lib/presets/**/*.{ts,tsx}",
       "lib/sample/**/*.{ts,tsx}",
       "lib/site.ts",
       "lib/utils.ts",
