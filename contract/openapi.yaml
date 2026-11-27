@@ -434,3 +434,3797 @@ components:
           type: array
           description: 종료 · 취소 · 만료 — 만든 날이 늦은 순
           items: { $ref: "#/components/schemas/Request" }
+# ── x-kui · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract-kui) ──
+x-kui:
+  description: "부품의 공개 API와 토큰 · 역할 이름. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
+  package: "kriedombu-ui"
+  entries:
+    ".":
+      source: "components/index.ts"
+      components:
+        - "ActivityPanel"
+        - "AddressFields"
+        - "Alert"
+        - "AlertActions"
+        - "AlertList"
+        - "AlertRejects"
+        - "AmountInput"
+        - "AnchorNav"
+        - "AppLink"
+        - "AreaChart"
+        - "AriaRouter"
+        - "AsidePanel"
+        - "AspectRatio"
+        - "Avatar"
+        - "AxisBars"
+        - "BackButton"
+        - "BackToTop"
+        - "BankField"
+        - "Banner"
+        - "Bars"
+        - "BottomSheet"
+        - "Breadcrumb"
+        - "BulletList"
+        - "BusyMark"
+        - "BusyNote"
+        - "Button"
+        - "ButtonGroup"
+        - "ButtonLink"
+        - "CardGrid"
+        - "CellEnd"
+        - "CellLink"
+        - "CellStack"
+        - "CellText"
+        - "ChartFrame"
+        - "Checkbox"
+        - "CheckboxGroup"
+        - "ChoiceCard"
+        - "Code"
+        - "Columns"
+        - "ComboBox"
+        - "CommandResultProvider"
+        - "CommandResultSlot"
+        - "ConfirmDialog"
+        - "Container"
+        - "CopyButton"
+        - "CopyProvider"
+        - "CountBadge"
+        - "CountBadgeAnchor"
+        - "DataTable"
+        - "DateField"
+        - "DateRange"
+        - "DetailList"
+        - "DetailRow"
+        - "Disclosure"
+        - "DisclosureGroup"
+        - "DisclosureItem"
+        - "Divider"
+        - "DonutChart"
+        - "Drawer"
+        - "DueText"
+        - "EditableSection"
+        - "EditableSections"
+        - "EditableTable"
+        - "EmptyState"
+        - "EmptyValue"
+        - "ErrorState"
+        - "ErrorSummary"
+        - "Field"
+        - "FieldLinks"
+        - "FileButton"
+        - "FileField"
+        - "FileList"
+        - "FileValue"
+        - "FilterBar"
+        - "FilterChips"
+        - "FilterDrawer"
+        - "FilterPanel"
+        - "FilterPick"
+        - "Footer"
+        - "FormDialog"
+        - "FormFrame"
+        - "FormSection"
+        - "Gallery"
+        - "HeaderIconLink"
+        - "HiddenValue"
+        - "IconButton"
+        - "InputGroup"
+        - "Kbd"
+        - "LatestFold"
+        - "LeaveGuard"
+        - "Legend"
+        - "LineCard"
+        - "LineCardList"
+        - "LinkCard"
+        - "LinkTiles"
+        - "List"
+        - "ListPanel"
+        - "ListRow"
+        - "Mark"
+        - "Menu"
+        - "Meter"
+        - "MultiSelect"
+        - "NavDrawer"
+        - "NavLinks"
+        - "NavLocation"
+        - "NavProgress"
+        - "Num"
+        - "NumberList"
+        - "PageHead"
+        - "Pagination"
+        - "Panel"
+        - "PasswordField"
+        - "Person"
+        - "Photo"
+        - "PhotoManager"
+        - "Popover"
+        - "PrevNext"
+        - "Price"
+        - "PrintButton"
+        - "ProductCard"
+        - "ProgressBar"
+        - "Prose"
+        - "QuantityField"
+        - "Quote"
+        - "RadarChart"
+        - "RadioGroup"
+        - "Rail"
+        - "RetryButton"
+        - "Row"
+        - "RowMenu"
+        - "SaveToggle"
+        - "Scope"
+        - "ScrollShadow"
+        - "SearchField"
+        - "SectionHead"
+        - "SegmentedControl"
+        - "Select"
+        - "SetCrumb"
+        - "Shell"
+        - "SideNav"
+        - "Skeleton"
+        - "SkeletonGroup"
+        - "Slider"
+        - "SortMenu"
+        - "Split"
+        - "SplitPane"
+        - "StableLabel"
+        - "Stack"
+        - "StatTiles"
+        - "StatusBadge"
+        - "StatusIcon"
+        - "StatusLine"
+        - "StatusTabs"
+        - "Stepper"
+        - "StickyBar"
+        - "StickyBarItem"
+        - "StickyHeader"
+        - "SummaryPanel"
+        - "Switch"
+        - "Tabs"
+        - "Tag"
+        - "TextArea"
+        - "TextLink"
+        - "ThemeConfigProvider"
+        - "ThemeMenu"
+        - "ThemeScript"
+        - "ThemeSync"
+        - "ThemeToggle"
+        - "TimeField"
+        - "Timeline"
+        - "Toaster"
+        - "ToggleButton"
+        - "Tooltip"
+        - "TotalsList"
+        - "Truncate"
+        - "UndoList"
+        - "ValueCompare"
+        - "Wrap"
+      hooks:
+        - "useAttemptKey"
+        - "useCommandResult"
+        - "useCopy"
+        - "useCrumbLast"
+        - "useFocusInHeader"
+        - "useInstantSearch"
+        - "useLeaveGuard"
+        - "useLineCard"
+        - "useNavBusy"
+        - "useNavLocation"
+        - "useNotify"
+        - "usePageVar"
+        - "useReady"
+        - "useReducedMotion"
+        - "useSave"
+        - "useScope"
+        - "useSearchField"
+        - "useSearchText"
+        - "useTheme"
+        - "useTimeZone"
+        - "useWidth"
+      functions:
+        - "OTPField"
+        - "afterMenusClose"
+        - "anyDirty"
+        - "clipText"
+        - "createThemeScript"
+        - "currentHref"
+        - "dateRangeText"
+        - "dateText"
+        - "fieldsOf"
+        - "firstGrapheme"
+        - "fitQuantity"
+        - "focusFirstError"
+        - "formatBytes"
+        - "hrefWith"
+        - "keepFor"
+        - "leaveTo"
+        - "listBack"
+        - "mergeCopy"
+        - "one"
+        - "pageCountOf"
+        - "pageOf"
+        - "pageWindow"
+        - "parseAmount"
+        - "refocusAfterOverlay"
+        - "requestLeave"
+        - "timeText"
+        - "withFrom"
+      values:
+        - "BANK_OTHER"
+        - "FROM_PARAM"
+        - "LIST_ALL"
+        - "RESET_ON_CHANGE"
+        - "SEARCH_DEBOUNCE_MS"
+        - "ko"
+        - "notify"
+      types:
+        - "Activity"
+        - "ActivityPanelProps"
+        - "AddressFieldsProps"
+        - "AddressValue"
+        - "AlertProps"
+        - "AlertReject"
+        - "AlertRejectsProps"
+        - "AlertTone"
+        - "AmountInputProps"
+        - "AmountProblem"
+        - "AnchorNavItem"
+        - "AnchorNavProps"
+        - "AreaChartProps"
+        - "AreaDatum"
+        - "AsidePanelProps"
+        - "AspectRatioProps"
+        - "AvatarProps"
+        - "AvatarSize"
+        - "AxisBarDatum"
+        - "AxisBarsProps"
+        - "BackButtonProps"
+        - "BackToTopProps"
+        - "BankFieldProps"
+        - "BankValue"
+        - "BannerAction"
+        - "BannerProps"
+        - "BarDatum"
+        - "BarsProps"
+        - "BottomSheetProps"
+        - "BreadcrumbProps"
+        - "BulletListProps"
+        - "BusyMarkProps"
+        - "BusyNoteProps"
+        - "ButtonGroupProps"
+        - "ButtonLinkProps"
+        - "ButtonProps"
+        - "ButtonSize"
+        - "ButtonVariant"
+        - "CardGridProps"
+        - "CellLinkProps"
+        - "ChartFrameProps"
+        - "ChartTone"
+        - "CheckboxGroupProps"
+        - "CheckboxProps"
+        - "ChoiceCardOption"
+        - "ChoiceCardProps"
+        - "ChoiceFieldProps"
+        - "ChoiceOption"
+        - "CodeProps"
+        - "Column"
+        - "ColumnsProps"
+        - "ComboBoxOption"
+        - "ComboBoxProps"
+        - "CommandResult"
+        - "CompareItem"
+        - "CompareState"
+        - "ConfirmDialogProps"
+        - "ContainerProps"
+        - "ContainerSize"
+        - "Copy"
+        - "CopyButtonProps"
+        - "CopyOverrides"
+        - "CountBadgeAnchorProps"
+        - "CountBadgeProps"
+        - "CountProps"
+        - "Crumb"
+        - "CurrentFile"
+        - "DataTableProps"
+        - "DateFieldProps"
+        - "DateRangeProps"
+        - "DateRangeValue"
+        - "Density"
+        - "DetailItem"
+        - "DetailListProps"
+        - "DialogError"
+        - "DisclosureGroupProps"
+        - "DisclosureItemProps"
+        - "DisclosureProps"
+        - "DividerProps"
+        - "DomProps"
+        - "DonutChartProps"
+        - "DonutDatum"
+        - "DrawerProps"
+        - "DueTextProps"
+        - "EditFormState"
+        - "EditResult"
+        - "EditableCellValue"
+        - "EditableColumn"
+        - "EditableRow"
+        - "EditableSectionProps"
+        - "EditableTableProps"
+        - "EmptyStateProps"
+        - "EmptyValueProps"
+        - "ErrorStateProps"
+        - "ErrorSummaryItem"
+        - "ErrorSummaryProps"
+        - "FieldCommonProps"
+        - "FieldProps"
+        - "FileButtonProps"
+        - "FileFieldProps"
+        - "FileItem"
+        - "FileListProps"
+        - "FileValueProps"
+        - "FilterBarProps"
+        - "FilterChip"
+        - "FilterChipsProps"
+        - "FilterDrawerProps"
+        - "FilterPanelGroup"
+        - "FilterPanelItem"
+        - "FilterPanelProps"
+        - "FilterPickProps"
+        - "FooterLink"
+        - "FooterProps"
+        - "FormDialogProps"
+        - "FormFrameProps"
+        - "FormSectionProps"
+        - "GalleryImage"
+        - "GalleryProps"
+        - "HeaderIconLinkProps"
+        - "HeadingLevel"
+        - "HrefOptions"
+        - "IconButtonProps"
+        - "IconType"
+        - "InputGroupProps"
+        - "KbdProps"
+        - "LatestFoldItem"
+        - "LatestFoldProps"
+        - "LeaveGuardProps"
+        - "LegendProps"
+        - "LegendRow"
+        - "LineCardLine"
+        - "LineCardListProps"
+        - "LineCardProps"
+        - "LinkCardProps"
+        - "LinkProps"
+        - "LinkTilesProps"
+        - "ListPanelProps"
+        - "ListProps"
+        - "ListRowProps"
+        - "ManagedImage"
+        - "MarkProps"
+        - "MenuItem"
+        - "MenuProps"
+        - "MenuSection"
+        - "MeterProps"
+        - "ModeChoice"
+        - "MultiSelectProps"
+        - "NavDrawerProps"
+        - "NavItem"
+        - "NavLinksProps"
+        - "NavLocationValue"
+        - "NavProgressProps"
+        - "Navigate"
+        - "NavigateMode"
+        - "NumProps"
+        - "NumberListProps"
+        - "OTPFieldProps"
+        - "PageHeadProps"
+        - "PageVar"
+        - "PaginationProps"
+        - "PanelProps"
+        - "PanelTag"
+        - "PasswordFieldProps"
+        - "PersonProps"
+        - "PhotoArrange"
+        - "PhotoFit"
+        - "PhotoManagerProps"
+        - "PhotoProblem"
+        - "PhotoProps"
+        - "PhotoRatio"
+        - "PhotoResult"
+        - "PopoverProps"
+        - "Postcode"
+        - "PrevNextProps"
+        - "PriceProps"
+        - "PrintButtonProps"
+        - "ProductCardProps"
+        - "ProductPhoto"
+        - "ProgressBarProps"
+        - "ProseProps"
+        - "QuantityFieldProps"
+        - "QueryChanges"
+        - "QueryRecord"
+        - "QuoteProps"
+        - "QuoteSource"
+        - "RadarChartProps"
+        - "RadarDatum"
+        - "RadioGroupProps"
+        - "Radius"
+        - "RailProps"
+        - "RequiredMark"
+        - "ResolvedMode"
+        - "RetryButtonProps"
+        - "RowMenuItem"
+        - "RowMenuProps"
+        - "RowProps"
+        - "RowStatus"
+        - "SaveErrors"
+        - "SaveNotice"
+        - "SaveProblem"
+        - "SaveResult"
+        - "SaveToggleProps"
+        - "ScopeProps"
+        - "ScopeValue"
+        - "ScrollShadowProps"
+        - "SearchFieldProps"
+        - "SearchKind"
+        - "SectionHeadProps"
+        - "SegmentOption"
+        - "SegmentedControlProps"
+        - "SelectOption"
+        - "SelectProps"
+        - "ShowResult"
+        - "SideNavGroup"
+        - "SideNavItem"
+        - "SideNavLink"
+        - "SideNavProps"
+        - "SkeletonProps"
+        - "SliderProps"
+        - "SortDirection"
+        - "SortMenuProps"
+        - "SplitPaneProps"
+        - "SplitPaneSection"
+        - "SplitProps"
+        - "StackGap"
+        - "StackProps"
+        - "StatTile"
+        - "StatTilesProps"
+        - "StatusBadgeProps"
+        - "StatusKind"
+        - "StatusTab"
+        - "StatusTabsProps"
+        - "StatusTone"
+        - "Step"
+        - "StepState"
+        - "StepperProps"
+        - "StickyBarItemProps"
+        - "StickyBarProps"
+        - "StickyHeaderProps"
+        - "SummaryPanelProps"
+        - "SwitchProps"
+        - "TabItem"
+        - "TableSort"
+        - "TabsProps"
+        - "TextAreaProps"
+        - "TextLinkProps"
+        - "ThemeConfig"
+        - "ThemeMenuProps"
+        - "ThemeMode"
+        - "ThemeToggleProps"
+        - "TimeFieldProps"
+        - "TimelineItem"
+        - "TimelineProps"
+        - "TitleLevel"
+        - "ToastKind"
+        - "ToastOptions"
+        - "ToasterPlacement"
+        - "ToasterProps"
+        - "ToggleButtonProps"
+        - "TooltipPlacement"
+        - "TooltipProps"
+        - "TotalsItem"
+        - "TotalsListProps"
+        - "TruncateProps"
+        - "UndoItem"
+        - "UndoListProps"
+        - "UseLeaveGuardOptions"
+        - "ValueCompareProps"
+    "./next":
+      source: "components/next/index.ts"
+      components:
+        - "BackForwardRefresh"
+        - "ListPending"
+        - "ListQueryProvider"
+        - "NextRouter"
+        - "RouteAnnouncer"
+        - "ScrollTop"
+      hooks: ["useListQuery"]
+      types: ["ListQueryOptions"]
+    "./theme":
+      source: "components/theme/index.ts"
+      functions: ["createTheme", "generate", "measure", "themeToCss"]
+      values: ["SEEDS", "darrenAdmin", "darrenWeb"]
+      types:
+        - "CreateThemeOptions"
+        - "CssOptions"
+        - "Generated"
+        - "Mode"
+        - "Override"
+        - "Roles"
+        - "Rule"
+        - "Theme"
+    "./styles.css": { source: "components/styles.css" }
+    "./layers.css": { source: "components/styles/layers.css" }
+    "./theme/*.css":
+      source: "components/themes/*.css"
+      files: ["darren-admin.css", "darren-web.css"]
+    "./tokens.json": { source: "components/tokens/tokens.json" }
+  components:
+    ActivityPanel:
+      entry: "."
+      source: "components/card/SummaryPanel.tsx"
+      props: "ActivityPanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: false }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        items: { type: "readonly Activity[]", required: true }
+        emptyText: { type: "string", required: false }
+    AddressFields:
+      entry: "."
+      source: "components/input/AddressFields.tsx"
+      props: "AddressFieldsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        value: { type: "AddressValue", required: false }
+        defaultValue: { type: "AddressValue", required: false, default: "EMPTY" }
+        onChange: { type: "(v: AddressValue) => void", required: false }
+        postcode: { type: "Postcode", required: true }
+        addressOpensSearch: { type: "boolean", required: false, default: "true" }
+        errors: { type: "{ zip?: ReactNode; address?: ReactNode; detail?: ReactNode }", required: false, default: "{}" }
+        names: { type: "{ zip: string; address: string; detail: string }", required: false, default: "NAMES" }
+        form: { type: "string", required: false }
+        addressLabel: { type: "string", required: false }
+        maxLengths: { type: "{ address?: number; detail?: number }", required: false }
+        isRequired: { type: "boolean", required: false, default: "true" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        isReadOnly: { type: "boolean", required: false, default: "false" }
+        isPending: { type: "boolean", required: false, default: "false" }
+    Alert:
+      entry: "."
+      source: "components/notice/Alert.tsx"
+      props: "AlertProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        tone: { type: "AlertTone", required: false }
+        title: { type: "ReactNode", required: true }
+        description: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: false }
+        live: { type: "\"status\" | \"alert\"", required: false }
+    AlertActions:
+      entry: "."
+      source: "components/notice/Alert.tsx"
+      props: "DomProps & { children: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    AlertList:
+      entry: "."
+      source: "components/notice/Alert.tsx"
+      props: "DomProps & { items: readonly ReactNode[] }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly ReactNode[]", required: true }
+    AlertRejects:
+      entry: "."
+      source: "components/notice/Alert.tsx"
+      props: "AlertRejectsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly AlertReject[]", required: true }
+        onRemoveAll: { type: "() => void", required: false }
+        removeAllLabel: { type: "string", required: false }
+    AmountInput:
+      entry: "."
+      source: "components/input/AmountInput.tsx"
+      props: "AmountInputProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        onBlur: { type: "() => void", required: false }
+        onFocus: { type: "() => void", required: false }
+        autoFocus: { type: "boolean", required: false }
+        value: { type: "number | null", required: false }
+        defaultValue: { type: "number | null", required: false, default: "null" }
+        onChange: { type: "(v: number | null) => void", required: false }
+        unit: { type: "string", required: false }
+        maxFractionDigits: { type: "number", required: false, default: "0" }
+        groupOnBlur: { type: "boolean", required: false, default: "true" }
+        maxDigits: { type: "number", required: false, default: "TOTAL_DIGITS" }
+        placeholder: { type: "string", required: false }
+        inputRef: { type: "Ref<HTMLInputElement>", required: false }
+    AnchorNav:
+      entry: "."
+      source: "components/nav/AnchorNav.tsx"
+      props: "AnchorNavProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly AnchorNavItem[]", required: true }
+        label: { type: "string", required: true }
+    AppLink:
+      entry: "."
+      source: "components/behavior/aria-router.tsx"
+      props: "LinkProps"
+      attributes:
+        download: { type: "any", required: false, from: "@types/react" }
+        href: { type: "string", required: false, from: "@types/react" }
+        hrefLang: { type: "string", required: false, from: "@types/react" }
+        media: { type: "string", required: false, from: "@types/react" }
+        ping: { type: "string", required: false, from: "@types/react" }
+        target: { type: "HTMLAttributeAnchorTarget", required: false, from: "@types/react" }
+        type: { type: "string", required: false, from: "@types/react" }
+        referrerPolicy: { type: "HTMLAttributeReferrerPolicy", required: false, from: "@types/react" }
+        defaultChecked: { type: "boolean", required: false, from: "@types/react" }
+        defaultValue: { type: "string | number | readonly string[]", required: false, from: "@types/react" }
+        suppressContentEditableWarning: { type: "boolean", required: false, from: "@types/react" }
+        suppressHydrationWarning: { type: "boolean", required: false, from: "@types/react" }
+        accessKey: { type: "string", required: false, from: "@types/react" }
+        autoCapitalize: { type: "(string & {}) | \"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\"", required: false, from: "@types/react" }
+        autoFocus: { type: "boolean", required: false, from: "@types/react" }
+        className: { type: "string", required: false, from: "@types/react" }
+        contentEditable: { type: "Booleanish | \"inherit\" | \"plaintext-only\"", required: false, from: "@types/react" }
+        contextMenu: { type: "string", required: false, from: "@types/react" }
+        dir: { type: "string", required: false, from: "@types/react" }
+        draggable: { type: "Booleanish", required: false, from: "@types/react" }
+        enterKeyHint: { type: "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"", required: false, from: "@types/react" }
+        hidden: { type: "boolean", required: false, from: "@types/react" }
+        id: { type: "string", required: false, from: "@types/react" }
+        lang: { type: "string", required: false, from: "@types/react" }
+        nonce: { type: "string", required: false, from: "@types/react" }
+        slot: { type: "string", required: false, from: "@types/react" }
+        spellCheck: { type: "Booleanish", required: false, from: "@types/react" }
+        style: { type: "CSSProperties", required: false, from: "@types/react" }
+        tabIndex: { type: "number", required: false, from: "@types/react" }
+        title: { type: "string", required: false, from: "@types/react" }
+        translate: { type: "\"yes\" | \"no\"", required: false, from: "@types/react" }
+        radioGroup: { type: "string", required: false, from: "@types/react" }
+        role: { type: "AriaRole", required: false, from: "@types/react" }
+        about: { type: "string", required: false, from: "@types/react" }
+        content: { type: "string", required: false, from: "@types/react" }
+        datatype: { type: "string", required: false, from: "@types/react" }
+        inlist: { type: "any", required: false, from: "@types/react" }
+        prefix: { type: "string", required: false, from: "@types/react" }
+        property: { type: "string", required: false, from: "@types/react" }
+        rel: { type: "string", required: false, from: "@types/react" }
+        resource: { type: "string", required: false, from: "@types/react" }
+        rev: { type: "string", required: false, from: "@types/react" }
+        typeof: { type: "string", required: false, from: "@types/react" }
+        vocab: { type: "string", required: false, from: "@types/react" }
+        autoCorrect: { type: "string", required: false, from: "@types/react" }
+        autoSave: { type: "string", required: false, from: "@types/react" }
+        color: { type: "string", required: false, from: "@types/react" }
+        itemProp: { type: "string", required: false, from: "@types/react" }
+        itemScope: { type: "boolean", required: false, from: "@types/react" }
+        itemType: { type: "string", required: false, from: "@types/react" }
+        itemID: { type: "string", required: false, from: "@types/react" }
+        itemRef: { type: "string", required: false, from: "@types/react" }
+        results: { type: "number", required: false, from: "@types/react" }
+        security: { type: "string", required: false, from: "@types/react" }
+        unselectable: { type: "\"off\" | \"on\"", required: false, from: "@types/react" }
+        popover: { type: "\"\" | \"auto\" | \"manual\" | \"hint\"", required: false, from: "@types/react" }
+        popoverTargetAction: { type: "\"toggle\" | \"show\" | \"hide\"", required: false, from: "@types/react" }
+        popoverTarget: { type: "string", required: false, from: "@types/react" }
+        inert: { type: "boolean", required: false, from: "@types/react" }
+        inputMode: { type: "\"none\" | \"search\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\"", required: false, from: "@types/react" }
+        is: { type: "string", required: false, from: "@types/react" }
+        exportparts: { type: "string", required: false, from: "@types/react" }
+        part: { type: "string", required: false, from: "@types/react" }
+        aria-activedescendant: { type: "string", required: false, from: "@types/react" }
+        aria-atomic: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-autocomplete: { type: "\"none\" | \"list\" | \"inline\" | \"both\"", required: false, from: "@types/react" }
+        aria-braillelabel: { type: "string", required: false, from: "@types/react" }
+        aria-brailleroledescription: { type: "string", required: false, from: "@types/react" }
+        aria-busy: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-checked: { type: "boolean | \"true\" | \"false\" | \"mixed\"", required: false, from: "@types/react" }
+        aria-colcount: { type: "number", required: false, from: "@types/react" }
+        aria-colindex: { type: "number", required: false, from: "@types/react" }
+        aria-colindextext: { type: "string", required: false, from: "@types/react" }
+        aria-colspan: { type: "number", required: false, from: "@types/react" }
+        aria-controls: { type: "string", required: false, from: "@types/react" }
+        aria-current: { type: "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"", required: false, from: "@types/react" }
+        aria-describedby: { type: "string", required: false, from: "@types/react" }
+        aria-description: { type: "string", required: false, from: "@types/react" }
+        aria-details: { type: "string", required: false, from: "@types/react" }
+        aria-disabled: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-dropeffect: { type: "\"none\" | \"link\" | \"copy\" | \"execute\" | \"move\" | \"popup\"", required: false, from: "@types/react" }
+        aria-errormessage: { type: "string", required: false, from: "@types/react" }
+        aria-expanded: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-flowto: { type: "string", required: false, from: "@types/react" }
+        aria-grabbed: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-haspopup: { type: "boolean | \"true\" | \"false\" | \"dialog\" | \"grid\" | \"listbox\" | \"menu\" | \"tree\"", required: false, from: "@types/react" }
+        aria-hidden: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-invalid: { type: "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\"", required: false, from: "@types/react" }
+        aria-keyshortcuts: { type: "string", required: false, from: "@types/react" }
+        aria-label: { type: "string", required: false, from: "@types/react" }
+        aria-labelledby: { type: "string", required: false, from: "@types/react" }
+        aria-level: { type: "number", required: false, from: "@types/react" }
+        aria-live: { type: "\"off\" | \"assertive\" | \"polite\"", required: false, from: "@types/react" }
+        aria-modal: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-multiline: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-multiselectable: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-orientation: { type: "\"horizontal\" | \"vertical\"", required: false, from: "@types/react" }
+        aria-owns: { type: "string", required: false, from: "@types/react" }
+        aria-placeholder: { type: "string", required: false, from: "@types/react" }
+        aria-posinset: { type: "number", required: false, from: "@types/react" }
+        aria-pressed: { type: "boolean | \"true\" | \"false\" | \"mixed\"", required: false, from: "@types/react" }
+        aria-readonly: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-relevant: { type: "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\"", required: false, from: "@types/react" }
+        aria-required: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-roledescription: { type: "string", required: false, from: "@types/react" }
+        aria-rowcount: { type: "number", required: false, from: "@types/react" }
+        aria-rowindex: { type: "number", required: false, from: "@types/react" }
+        aria-rowindextext: { type: "string", required: false, from: "@types/react" }
+        aria-rowspan: { type: "number", required: false, from: "@types/react" }
+        aria-selected: { type: "Booleanish", required: false, from: "@types/react" }
+        aria-setsize: { type: "number", required: false, from: "@types/react" }
+        aria-sort: { type: "\"none\" | \"ascending\" | \"descending\" | \"other\"", required: false, from: "@types/react" }
+        aria-valuemax: { type: "number", required: false, from: "@types/react" }
+        aria-valuemin: { type: "number", required: false, from: "@types/react" }
+        aria-valuenow: { type: "number", required: false, from: "@types/react" }
+        aria-valuetext: { type: "string", required: false, from: "@types/react" }
+        children: { type: "ReactNode", required: false, from: "@types/react" }
+        dangerouslySetInnerHTML: { type: "{ __html: string | TrustedHTML; }", required: false, from: "@types/react" }
+        onCopy: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCopyCapture: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCut: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCutCapture: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPaste: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPasteCapture: { type: "ClipboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionEnd: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionEndCapture: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionStart: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionStartCapture: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionUpdate: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCompositionUpdateCapture: { type: "CompositionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onFocus: { type: "FocusEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onFocusCapture: { type: "FocusEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onBlur: { type: "FocusEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onBlurCapture: { type: "FocusEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onChange: { type: "ChangeEventHandler<HTMLAnchorElement, Element>", required: false, from: "@types/react" }
+        onChangeCapture: { type: "ChangeEventHandler<HTMLAnchorElement, Element>", required: false, from: "@types/react" }
+        onBeforeInput: { type: "InputEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onBeforeInputCapture: { type: "InputEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onInput: { type: "InputEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onInputCapture: { type: "InputEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onReset: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onResetCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSubmit: { type: "SubmitEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSubmitCapture: { type: "SubmitEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onInvalid: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onInvalidCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoad: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onError: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onErrorCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyDown: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyDownCapture: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyPress: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyPressCapture: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyUp: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onKeyUpCapture: { type: "KeyboardEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAbort: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAbortCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCanPlay: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCanPlayCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCanPlayThrough: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onCanPlayThroughCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDurationChange: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDurationChangeCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEmptied: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEmptiedCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEncrypted: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEncryptedCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEnded: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onEndedCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadedData: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadedDataCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadedMetadata: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadedMetadataCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadStart: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLoadStartCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPause: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPauseCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPlay: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPlayCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPlaying: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPlayingCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onProgress: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onProgressCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onRateChange: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onRateChangeCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSeeked: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSeekedCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSeeking: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSeekingCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onStalled: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onStalledCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSuspend: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSuspendCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTimeUpdate: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTimeUpdateCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onVolumeChange: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onVolumeChangeCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onWaiting: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onWaitingCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAuxClick: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAuxClickCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onClick: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onClickCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onContextMenu: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onContextMenuCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDoubleClick: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDoubleClickCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDrag: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragEnd: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragEndCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragEnter: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragEnterCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragExit: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragExitCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragLeave: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragLeaveCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragOver: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragOverCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragStart: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDragStartCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDrop: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onDropCapture: { type: "DragEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseDown: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseDownCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseEnter: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseLeave: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseMove: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseMoveCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseOut: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseOutCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseOver: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseOverCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseUp: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onMouseUpCapture: { type: "MouseEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSelect: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onSelectCapture: { type: "ReactEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchCancel: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchCancelCapture: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchEnd: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchEndCapture: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchMove: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchMoveCapture: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchStart: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTouchStartCapture: { type: "TouchEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerDown: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerDownCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerMove: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerMoveCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerUp: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerUpCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerCancel: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerCancelCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerEnter: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerLeave: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerOver: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerOverCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerOut: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onPointerOutCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onGotPointerCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onGotPointerCaptureCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLostPointerCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onLostPointerCaptureCapture: { type: "PointerEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onScroll: { type: "UIEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onScrollCapture: { type: "UIEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onScrollEnd: { type: "UIEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onScrollEndCapture: { type: "UIEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onWheel: { type: "WheelEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onWheelCapture: { type: "WheelEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationStart: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationStartCapture: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationEnd: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationEndCapture: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationIteration: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onAnimationIterationCapture: { type: "AnimationEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onToggle: { type: "ToggleEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onBeforeToggle: { type: "ToggleEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionCancel: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionCancelCapture: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionEnd: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionEndCapture: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionRun: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionRunCapture: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionStart: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        onTransitionStartCapture: { type: "TransitionEventHandler<HTMLAnchorElement>", required: false, from: "@types/react" }
+        ref: { type: "Ref<HTMLAnchorElement>", required: false }
+        scroll: { type: "boolean", required: false }
+        prefetch: { type: "boolean", required: false }
+        replace: { type: "boolean", required: false }
+    AreaChart:
+      entry: "."
+      source: "components/chart/AreaChart.tsx"
+      props: "AreaChartProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        name: { type: "string", required: true }
+        id: { type: "string", required: false }
+        format: { type: "(v: number) => string", required: false, default: "comma" }
+        axis: { type: "(v: number) => string", required: false, default: "format" }
+        isInteger: { type: "boolean", required: false, default: "false" }
+        activeIndex: { type: "number | null", required: false }
+        onActiveChange: { type: "(i: number | null) => void", required: false }
+        data: { type: "readonly AreaDatum[]", required: true }
+    AriaRouter:
+      entry: "."
+      source: "components/behavior/aria-router.tsx"
+      props: "{ /** 앱의 클라이언트 이동 — 떠날 때 안내를 거쳐 불린다 */ navigate: (href: string) => void /** 안쪽 글 링크를 그릴 앱의 링크 부품(Next의 Link) */ link?: ElementType | null locale?: string timeZone?: string children: ReactNode }"
+      attributes:
+        navigate: { type: "(href: string) => void", required: true }
+        link: { type: "ElementType | null", required: false, default: "null" }
+        locale: { type: "string", required: false, default: "\"ko-KR\"" }
+        timeZone: { type: "string", required: false, default: "\"Asia/Seoul\"" }
+        children: { type: "ReactNode", required: true }
+    AsidePanel:
+      entry: "."
+      source: "components/card/SummaryPanel.tsx"
+      props: "AsidePanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        aria-label: { type: "string", required: true }
+        children: { type: "ReactNode", required: true }
+    AspectRatio:
+      entry: "."
+      source: "components/photo/AspectRatio.tsx"
+      props: "AspectRatioProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
+        radius: { type: "\"card\" | \"photo\" | \"none\"", required: false, default: "\"photo\"" }
+        role: { type: "\"img\"", required: false }
+        children: { type: "ReactNode", required: true }
+    Avatar:
+      entry: "."
+      source: "components/text/Avatar.tsx"
+      props: "AvatarProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        name: { type: "string", required: true }
+        src: { type: "string", required: false }
+        size: { type: "AvatarSize", required: false, default: "\"lg\"" }
+        isAlone: { type: "boolean", required: false, default: "false" }
+    AxisBars:
+      entry: "."
+      source: "components/chart/AxisBars.tsx"
+      props: "AxisBarsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        data: { type: "readonly AxisBarDatum[]", required: true }
+        label: { type: "string", required: true }
+        formatValue: { type: "(v: number) => string", required: false, default: "(v) => String(Math.round(v * 100))" }
+    BackButton:
+      entry: "."
+      source: "components/button/BackButton.tsx"
+      props: "BackButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: false }
+        fallbackHref: { type: "string", required: false, default: "\"/\"" }
+        label: { type: "string", required: false }
+        variant: { type: "\"ghost\" | \"outline\" | \"link\"", required: false, default: "\"ghost\"" }
+    BackForwardRefresh:
+      entry: "./next"
+      source: "components/next/back-forward-refresh.tsx"
+      attributes: {}
+    BackToTop:
+      entry: "."
+      source: "components/button/BackToTop.tsx"
+      props: "BackToTopProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        mainId: { type: "string", required: false, default: "\"main\"" }
+        offset: { type: "number", required: false, default: "16" }
+        label: { type: "string", required: false }
+    BankField:
+      entry: "."
+      source: "components/input/BankField.tsx"
+      props: "BankFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        banks: { type: "readonly string[]", required: true }
+        value: { type: "BankValue", required: false }
+        defaultValue: { type: "BankValue", required: false, default: "EMPTY" }
+        onChange: { type: "(value: BankValue) => void", required: false }
+        otherMaxLength: { type: "number", required: false }
+        errors: { type: "{ bank?: string; other?: string }", required: false, default: "{}" }
+        label: { type: "string", required: false }
+        isRequired: { type: "boolean", required: false, default: "true" }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+    Banner:
+      entry: "."
+      source: "components/card/Banner.tsx"
+      props: "BannerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        variant: { type: "\"block\"", required: false }
+        aria-label: { type: "string", required: true }
+    Bars:
+      entry: "."
+      source: "components/chart/Bars.tsx"
+      props: "BarsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        data: { type: "readonly BarDatum[]", required: true }
+        name: { type: "string", required: true }
+        format: { type: "(v: number) => string", required: false, default: "comma" }
+        axis: { type: "(v: number) => string", required: false, default: "format" }
+        isInteger: { type: "boolean", required: false, default: "false" }
+        activeIndex: { type: "number | null", required: false }
+        onActiveChange: { type: "(i: number | null) => void", required: false }
+    BottomSheet:
+      entry: "."
+      source: "components/overlay/BottomSheet.tsx"
+      props: "BottomSheetProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        trigger: { type: "ReactElement", required: false }
+        title: { type: "string", required: true }
+        children: { type: "ReactNode", required: true }
+        footer: { type: "ReactNode", required: false }
+        closeOnLink: { type: "boolean", required: false }
+        closeLabel: { type: "string", required: false }
+        count: { type: "number", required: false }
+        hasHandle: { type: "boolean", required: false, default: "true" }
+    Breadcrumb:
+      entry: "."
+      source: "components/nav/Breadcrumb.tsx"
+      props: "BreadcrumbProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly Crumb[]", required: true }
+        placement: { type: "\"page\" | \"bar\"", required: false, default: "\"page\"" }
+        lastMax: { type: "number", required: false }
+        label: { type: "string", required: false }
+    BulletList:
+      entry: "."
+      source: "components/text/List.tsx"
+      props: "BulletListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly ReactNode[]", required: false }
+        children: { type: "ReactNode", required: false }
+        mark: { type: "\"check\" | \"none\"", required: false, default: "\"check\"" }
+    BusyMark:
+      entry: "."
+      source: "components/button/BusyMark.tsx"
+      props: "BusyMarkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        isVisible: { type: "boolean", required: false, default: "true" }
+    BusyNote:
+      entry: "."
+      source: "components/status/ProgressBar.tsx"
+      props: "BusyNoteProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: true }
+        note: { type: "string", required: false }
+        elapsed: { type: "number", required: false }
+        onAbort: { type: "() => void", required: false }
+    Button:
+      entry: "."
+      source: "components/button/Button.tsx"
+      props: "ButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        variant: { type: "ButtonVariant", required: false, default: "\"primary\"" }
+        tone: { type: "\"danger\"", required: false }
+        size: { type: "ButtonSize", required: false, default: "\"md\"" }
+        fullWidth: { type: "boolean | \"narrow\"", required: false, default: "false" }
+        isPending: { type: "boolean", required: false }
+        pendingLabel: { type: "string", required: false }
+        showPendingLabel: { type: "boolean", required: false, default: "false" }
+        labels: { type: "readonly ReactNode[]", required: false }
+        startIcon: { type: "ReactNode", required: false }
+        endIcon: { type: "ReactNode", required: false }
+        ref: { type: "Ref<HTMLButtonElement>", required: false }
+        form: { type: "string", required: false, from: "react-aria" }
+        slot: { type: "string | null", required: false, from: "react-aria-components" }
+        value: { type: "string", required: false, from: "react-aria" }
+        type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
+        name: { type: "string", required: false, from: "react-aria" }
+        formAction: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "react-aria" }
+        isDisabled: { type: "boolean", required: false, from: "react-aria" }
+        onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
+        autoFocus: { type: "boolean", required: false, from: "@react-types/shared" }
+    ButtonGroup:
+      entry: "."
+      source: "components/button/ButtonGroup.tsx"
+      props: "ButtonGroupProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        align: { type: "\"start\" | \"end\"", required: false, default: "\"end\"" }
+        stackNarrow: { type: "boolean", required: false, default: "true" }
+        isPending: { type: "boolean", required: false, default: "false" }
+    ButtonLink:
+      entry: "."
+      source: "components/button/ButtonLink.tsx"
+      props: "ButtonLinkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        size: { type: "ButtonSize", required: false, default: "\"md\"" }
+        children: { type: "ReactNode", required: true }
+        tone: { type: "\"danger\"", required: false }
+        fullWidth: { type: "boolean | \"narrow\"", required: false, default: "false" }
+        startIcon: { type: "ReactNode", required: false }
+        endIcon: { type: "ReactNode", required: false }
+        href: { type: "string", required: true }
+        variant: { type: "Exclude<ButtonProps[\"variant\"], \"text\">", required: false, default: "\"primary\"" }
+        scroll: { type: "boolean", required: false }
+        target: { type: "\"_blank\"", required: false }
+        srText: { type: "ReactNode", required: false }
+        download: { type: "true | string | (() => string)", required: false }
+        onStart: { type: "() => void", required: false }
+        describedBy: { type: "string", required: false }
+    CardGrid:
+      entry: "."
+      source: "components/layout/Grid.tsx"
+      props: "CardGridProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        size: { type: "\"sm\" | \"md\" | \"lg\"", required: false, default: "\"md\"" }
+        children: { type: "ReactNode", required: true }
+    CellEnd:
+      entry: "."
+      source: "components/table/cells.tsx"
+      props: "DomProps & { children: ReactNode; action?: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        action: { type: "ReactNode", required: false }
+    CellLink:
+      entry: "."
+      source: "components/table/cells.tsx"
+      props: "CellLinkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        children: { type: "string", required: true }
+        title: { type: "string", required: false }
+        label: { type: "string", required: false }
+    CellStack:
+      entry: "."
+      source: "components/table/cells.tsx"
+      props: "DomProps & { children: ReactNode sub?: ReactNode isSubTruncated?: boolean }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        sub: { type: "ReactNode", required: false }
+        isSubTruncated: { type: "boolean", required: false, default: "false" }
+    CellText:
+      entry: "."
+      source: "components/table/cells.tsx"
+      props: "DomProps & { children: string; maxWidth?: string }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "string", required: true }
+        maxWidth: { type: "string", required: false, default: "\"16rem\"" }
+    ChartFrame:
+      entry: "."
+      source: "components/chart/ChartFrame.tsx"
+      props: "ChartFrameProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: true }
+        headingLevel: { type: "2 | 3 | 4 | 5", required: false, default: "3" }
+        summary: { type: "ReactNode", required: true }
+        empty: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: true }
+    Checkbox:
+      entry: "."
+      source: "components/choice/Checkbox.tsx"
+      props: "CheckboxProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        form: { type: "string", required: false }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false }
+        id: { type: "string", required: false }
+        isPending: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        children: { type: "ReactNode", required: true }
+        isSelected: { type: "boolean", required: false }
+        defaultSelected: { type: "boolean", required: false, default: "false" }
+        onChange: { type: "(isSelected: boolean) => void", required: false }
+        isIndeterminate: { type: "boolean", required: false, default: "false" }
+        value: { type: "string", required: false }
+        autoFocus: { type: "boolean", required: false }
+    CheckboxGroup:
+      entry: "."
+      source: "components/choice/Checkbox.tsx"
+      props: "CheckboxGroupProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly ChoiceOption[]", required: true }
+        value: { type: "readonly string[]", required: false }
+        defaultValue: { type: "readonly string[]", required: false, default: "NONE" }
+        onChange: { type: "(value: string[]) => void", required: false }
+        columns: { type: "1 | 2", required: false, default: "1" }
+    ChoiceCard:
+      entry: "."
+      source: "components/choice/ChoiceCard.tsx"
+      props: "ChoiceCardProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly ChoiceCardOption[]", required: true }
+        columns: { type: "\"auto\"", required: false }
+        type: { type: "\"single\"", required: false }
+        value: { type: "string | null", required: false }
+        defaultValue: { type: "string | null", required: false }
+        onChange: { type: "(value: string | null) => void", required: false }
+    Code:
+      entry: "."
+      source: "components/text/Code.tsx"
+      props: "CodeProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "string", required: true }
+        isKorean: { type: "boolean", required: false, default: "false" }
+    Columns:
+      entry: "."
+      source: "components/layout/Grid.tsx"
+      props: "ColumnsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        count: { type: "2 | 3", required: false, default: "2" }
+        kind: { type: "\"panel\" | \"field\" | \"section\"", required: false, default: "\"panel\"" }
+        children: { type: "ReactNode", required: true }
+    ComboBox:
+      entry: "."
+      source: "components/choice/ComboBox.tsx"
+      props: "ComboBoxProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly ComboBoxOption[]", required: true }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false }
+        onChange: { type: "(value: string) => void", required: false }
+        emptyValue: { type: "string", required: false, default: "\"\"" }
+        emptyText: { type: "string", required: false }
+        placeholder: { type: "string", required: false }
+    CommandResultProvider:
+      entry: "."
+      source: "components/notice/CommandResult.tsx"
+      props: "{ /** 미리 채움 — 저절로 읽히지 않는다 */ initial?: CommandResult | null children: ReactNode }"
+      attributes:
+        initial: { type: "CommandResult | null", required: false, default: "null" }
+        children: { type: "ReactNode", required: true }
+    CommandResultSlot:
+      entry: "."
+      source: "components/notice/CommandResult.tsx"
+      props: "DomProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+    ConfirmDialog:
+      entry: "."
+      source: "components/overlay/ConfirmDialog.tsx"
+      props: "ConfirmDialogProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        trigger: { type: "ReactNode", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        title: { type: "ReactNode", required: true }
+        children: { type: "ReactNode", required: false }
+        notes: { type: "readonly ReactNode[]", required: false }
+        icon: { type: "StatusKind | null", required: false }
+        tone: { type: "\"danger\" | \"primary\"", required: false }
+        action: { type: "string", required: true }
+        pendingLabel: { type: "string", required: false }
+        cancel: { type: "string", required: false }
+        onConfirm: { type: "(signal: AbortSignal) => void | Promise<unknown>", required: true }
+        isPending: { type: "boolean", required: false }
+        busyNote: { type: "ReactNode", required: false }
+        onAbort: { type: "() => void", required: false }
+        abortLabel: { type: "string", required: false }
+        error: { type: "DialogError | null", required: false }
+        isConfirmDisabled: { type: "boolean", required: false }
+        confirmText: { type: "string", required: false }
+        returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
+    Container:
+      entry: "."
+      source: "components/layout/Container.tsx"
+      props: "ContainerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        size: { type: "ContainerSize", required: false, default: "\"page\"" }
+        as: { type: "ContainerTag", required: false, default: "\"div\"" }
+        children: { type: "ReactNode", required: true }
+    CopyButton:
+      entry: "."
+      source: "components/button/CopyButton.tsx"
+      props: "CopyButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        value: { type: "string | (() => string)", required: true }
+        label: { type: "string", required: false }
+        copiedLabel: { type: "string", required: false }
+        failedLabel: { type: "string", required: false }
+        accessibleLabel: { type: "string", required: false }
+        onCopied: { type: "() => void", required: false }
+        onFailed: { type: "() => void", required: false }
+        resetMs: { type: "number", required: false, default: "1500" }
+    CopyProvider:
+      entry: "."
+      source: "components/copy/copy-context.tsx"
+      props: "{ copy: CopyOverrides children: ReactNode }"
+      attributes:
+        copy: { type: "CopyOverrides", required: true }
+        children: { type: "ReactNode", required: true }
+    CountBadge:
+      entry: "."
+      source: "components/status/CountBadge.tsx"
+      props: "CountBadgeProps"
+      passthrough: ["aria-*", "data-*"]
+      parts: ["Anchor"]
+      attributes:
+        id: { type: "string", required: false }
+        count: { type: "number", required: true }
+        max: { type: "number", required: false, default: "99" }
+        placement: { type: "\"inline\" | \"overlap\"", required: false, default: "\"inline\"" }
+    CountBadgeAnchor:
+      entry: "."
+      source: "components/status/CountBadge.tsx"
+      props: "CountBadgeAnchorProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        count: { type: "number", required: true }
+        max: { type: "number", required: false }
+        children: { type: "ReactElement<{ id?: string; \"aria-labelledby\"?: string }>", required: true }
+        label: { type: "(count: number) => string", required: false }
+    DataTable:
+      entry: "."
+      source: "components/table/DataTable.tsx"
+      props: "DataTableProps<T>"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        columns: { type: "Column<T>[]", required: true }
+        rows: { type: "readonly T[]", required: true }
+        sort: { type: "TableSort", required: false }
+        defaultSort: { type: "TableSort", required: false }
+        onSortChange: { type: "(sort: TableSort) => void", required: false }
+        sortHref: { type: "(sort: TableSort) => string", required: false }
+        rowMenu: { type: "(row: T) => ReactNode", required: false }
+        rowName: { type: "(row: T) => string", required: false }
+        empty: { type: "ReactNode", required: false }
+        isLoading: { type: "boolean", required: false }
+        skeletonRows: { type: "number", required: false }
+        narrow: { type: "\"list\" | \"scroll\"", required: false }
+        listItem: { type: "(row: T) => ReactNode", required: false }
+        minWidth: { type: "number", required: false }
+        currentId: { type: "string", required: false }
+        selectionMode: { type: "\"none\" | \"multiple\"", required: false, default: "\"none\"" }
+        selectedKeys: { type: "readonly string[]", required: false }
+        defaultSelectedKeys: { type: "readonly string[]", required: false }
+        onSelectionChange: { type: "(keys: string[]) => void", required: false }
+        variant: { type: "\"card\" | \"flush\"", required: false }
+    DateField:
+      entry: "."
+      source: "components/input/DateField.tsx"
+      props: "DateFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        isReadOnly: { type: "boolean", required: false, default: "false" }
+        isPending: { type: "boolean", required: false, default: "false" }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false, default: "\"\"" }
+        onChange: { type: "(v: string) => void", required: false }
+        onBlur: { type: "() => void", required: false }
+        withCalendar: { type: "boolean", required: false, default: "false" }
+        minValue: { type: "string", required: false }
+        maxValue: { type: "string", required: false }
+    DateRange:
+      entry: "."
+      source: "components/input/DateRange.tsx"
+      props: "DateRangeProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        form: { type: "string", required: false }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        isPending: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        label: { type: "string", required: true }
+        showLabel: { type: "boolean", required: false, default: "false" }
+        value: { type: "DateRangeValue", required: false }
+        defaultValue: { type: "DateRangeValue", required: false, default: "EMPTY" }
+        onChange: { type: "(v: DateRangeValue) => void", required: false }
+        withCalendar: { type: "boolean", required: false }
+        minValue: { type: "string", required: false }
+        maxValue: { type: "string", required: false }
+        onKeyDown: { type: "React.KeyboardEventHandler<HTMLDivElement>", required: false }
+    DetailList:
+      entry: "."
+      source: "components/table/DetailList.tsx"
+      props: "DetailListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly DetailItem[]", required: false }
+        children: { type: "ReactNode", required: false }
+        variant: { type: "\"auto\" | \"boxed\" | \"lined\" | \"bare\" | \"columns\"", required: false, default: "\"auto\"" }
+        nameWidth: { type: "string", required: false }
+        narrow: { type: "\"two\" | \"stack\"", required: false, default: "\"two\"" }
+        columns: { type: "2 | 3 | 4", required: false, default: "3" }
+        empty: { type: "ReactNode", required: false }
+    DetailRow:
+      entry: "."
+      source: "components/table/DetailList.tsx"
+      props: "Omit<DetailItem, \"key\"> & DomProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        note: { type: "ReactNode", required: false }
+        label: { type: "ReactNode", required: true }
+        value: { type: "ReactNode", required: false }
+        action: { type: "ReactNode", required: false }
+        isPrintHidden: { type: "boolean", required: false }
+        id: { type: "string", required: false }
+    Disclosure:
+      entry: "."
+      source: "components/card/Disclosure.tsx"
+      props: "DisclosureProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: true }
+        subtitle: { type: "ReactNode", required: false }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        isExpanded: { type: "boolean", required: false }
+        defaultExpanded: { type: "boolean", required: false, default: "false" }
+        onExpandedChange: { type: "(expanded: boolean) => void", required: false }
+        isDisabled: { type: "boolean", required: false }
+        collapseBelow: { type: "768 | 1024", required: false }
+        children: { type: "ReactNode", required: true }
+    DisclosureGroup:
+      entry: "."
+      source: "components/card/Disclosure.tsx"
+      props: "DisclosureGroupProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        variant: { type: "\"line\" | \"card\"", required: false, default: "\"line\"" }
+        expandedKeys: { type: "Keys", required: false }
+        defaultExpandedKeys: { type: "Keys", required: false }
+        onExpandedChange: { type: "(keys: Set<string>) => void", required: false }
+        allowsMultipleExpanded: { type: "boolean", required: false, default: "false" }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        aria-label: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    DisclosureItem:
+      entry: "."
+      source: "components/card/Disclosure.tsx"
+      props: "DisclosureItemProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: true }
+        title: { type: "ReactNode", required: true }
+        meta: { type: "ReactNode", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        children: { type: "ReactNode", required: true }
+    Divider:
+      entry: "."
+      source: "components/layout/Divider.tsx"
+      props: "DividerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        orientation: { type: "\"horizontal\" | \"vertical\"", required: false, default: "\"horizontal\"" }
+        isDecorative: { type: "boolean", required: false, default: "true" }
+    DonutChart:
+      entry: "."
+      source: "components/chart/DonutChart.tsx"
+      props: "DonutChartProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        data: { type: "readonly DonutDatum[]", required: true }
+        legendLabel: { type: "string", required: true }
+        totalLabel: { type: "string", required: false }
+        format: { type: "(v: number) => string", required: false, default: "comma" }
+        activeIndex: { type: "number | null", required: false }
+        onActiveChange: { type: "(i: number | null) => void", required: false }
+    Drawer:
+      entry: "."
+      source: "components/overlay/Drawer.tsx"
+      props: "DrawerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        trigger: { type: "ReactElement", required: false }
+        title: { type: "string", required: true }
+        children: { type: "ReactNode", required: true }
+        footer: { type: "ReactNode", required: false }
+        closeOnLink: { type: "boolean", required: false }
+        closeLabel: { type: "string", required: false }
+        count: { type: "number", required: false }
+        placement: { type: "\"left\" | \"right\"", required: false, default: "\"left\"" }
+        size: { type: "\"menu\" | \"panel\"", required: false, default: "\"panel\"" }
+    DueText:
+      entry: "."
+      source: "components/status/DueText.tsx"
+      props: "DueTextProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        text: { type: "string", required: true }
+        tone: { type: "\"later\" | \"today\" | \"over\"", required: false, default: "\"later\"" }
+        icon: { type: "IconType | null", required: false, default: "null" }
+    EditableSection:
+      entry: "."
+      source: "components/card/EditableSection.tsx"
+      props: "EditableSectionProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: true }
+        title: { type: "string", required: true }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        description: { type: "ReactNode", required: false }
+        view: { type: "ReactNode", required: true }
+        form: { type: "ReactNode | ((state: EditFormState) => ReactNode)", required: true }
+        onSubmit: { type: "( values: Record<string, string>, ctx: { form: HTMLFormElement; key: string } ) => Promise<EditResult>", required: true }
+        isEditing: { type: "boolean", required: false }
+        onEditingChange: { type: "(editing: boolean) => void", required: false }
+        saveLabel: { type: "string", required: false }
+        doneMessage: { type: "string", required: false }
+        onSaved: { type: "() => void", required: false }
+        defaultErrors: { type: "SaveErrors", required: false }
+    EditableSections:
+      entry: "."
+      source: "components/card/EditableSection.tsx"
+      props: "{ defaultEditing?: string | null children: ReactNode }"
+      attributes:
+        defaultEditing: { type: "string | null", required: false, default: "null" }
+        children: { type: "ReactNode", required: true }
+    EditableTable:
+      entry: "."
+      source: "components/table/EditableTable.tsx"
+      props: "EditableTableProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        columns: { type: "readonly EditableColumn[]", required: true }
+        rows: { type: "readonly EditableRow[]", required: true }
+        onChange: { type: "(rowId: string, colId: string, value: string) => void", required: true }
+        onCommit: { type: "(rowId: string, colId: string, value: string) => void", required: false }
+        rowStatus: { type: "Record<string, RowStatus | undefined>", required: false }
+        rowAction: { type: "{ label: string }", required: false }
+        onSubmitRow: { type: "(rowId: string) => void", required: false }
+        isReadOnly: { type: "boolean", required: false, default: "false" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        empty: { type: "ReactNode", required: false }
+    EmptyState:
+      entry: "."
+      source: "components/notice/EmptyState.tsx"
+      props: "EmptyStateProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: true }
+        description: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: false }
+        actions: { type: "ReactNode", required: false }
+        variant: { type: "\"box\" | \"line\"", required: false, default: "\"box\"" }
+        level: { type: "2 | 3 | 4 | 5 | 6", required: false }
+    EmptyValue:
+      entry: "."
+      source: "components/text/Num.tsx"
+      props: "EmptyValueProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+    ErrorState:
+      entry: "."
+      source: "components/notice/ErrorState.tsx"
+      props: "ErrorStateProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        variant: { type: "\"page\" | \"block\"", required: false, default: "\"block\"" }
+        code: { type: "string | number", required: false }
+        title: { type: "string", required: false }
+        description: { type: "string", required: false }
+        actions: { type: "ReactNode", required: false }
+        level: { type: "1 | 2 | 3 | 4 | 5 | 6", required: false, default: "variant === \"page\" ? 1 : 2" }
+        live: { type: "boolean", required: false, default: "false" }
+    ErrorSummary:
+      entry: "."
+      source: "components/notice/ErrorSummary.tsx"
+      props: "ErrorSummaryProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        ref: { type: "Ref<HTMLDivElement>", required: false }
+        items: { type: "readonly ErrorSummaryItem[]", required: true }
+        title: { type: "string", required: false }
+        hint: { type: "string", required: false }
+        onGo: { type: "(key: string) => void", required: false }
+    Field:
+      entry: "."
+      source: "components/input/Field.tsx"
+      props: "FieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        showCount: { type: "boolean", required: false }
+        countMax: { type: "number", required: false }
+        maxLength: { type: "number", required: false }
+        countBy: { type: "(v: string) => number", required: false }
+        onBlur: { type: "() => void", required: false }
+        onFocus: { type: "() => void", required: false }
+        autoFocus: { type: "boolean", required: false }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false }
+        onChange: { type: "(v: string) => void", required: false }
+        type: { type: "\"text\" | \"email\" | \"tel\" | \"url\"", required: false, default: "\"text\"" }
+        inputMode: { type: "FieldInputMode", required: false }
+        placeholder: { type: "string", required: false }
+        prefix: { type: "ReactNode", required: false }
+        suffix: { type: "ReactNode", required: false }
+        inputRef: { type: "Ref<HTMLInputElement>", required: false }
+    FieldLinks:
+      entry: "."
+      source: "components/input/field-parts.tsx"
+      props: "{ children: ReactNode }"
+      attributes:
+        children: { type: "ReactNode", required: true }
+    FileButton:
+      entry: "."
+      source: "components/input/FileButton.tsx"
+      props: "FileButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        aria-label: { type: "string", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+        description: { type: "ReactNode", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isInvalid: { type: "boolean", required: false }
+        accept: { type: "string", required: false }
+        acceptLabel: { type: "string", required: false }
+        maxSize: { type: "number", required: false }
+        buttonLabel: { type: "string", required: false }
+        variant: { type: "ButtonVariant", required: false, default: "\"outline\"" }
+        multiple: { type: "boolean", required: false, default: "false" }
+        onFilesChange: { type: "(files: File[]) => void", required: false }
+        resultText: { type: "ReactNode", required: false }
+        pendingText: { type: "string", required: false }
+    FileField:
+      entry: "."
+      source: "components/input/FileField.tsx"
+      props: "FileFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        form: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        aria-label: { type: "string", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+        description: { type: "ReactNode", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isInvalid: { type: "boolean", required: false }
+        accept: { type: "string", required: false }
+        acceptLabel: { type: "string", required: false }
+        maxSize: { type: "number", required: false }
+        multiple: { type: "boolean", required: false, default: "false" }
+        current: { type: "CurrentFile", required: false }
+        onFilesChange: { type: "(files: File[]) => void", required: false }
+        acceptsDrop: { type: "boolean", required: false, default: "true" }
+    FileList:
+      entry: "."
+      source: "components/input/FileList.tsx"
+      props: "FileListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly FileItem[]", required: true }
+        fallbackRef: { type: "RefObject<HTMLElement | null>", required: false }
+    FileValue:
+      entry: "."
+      source: "components/input/FileValue.tsx"
+      props: "FileValueProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        name: { type: "string", required: false }
+        size: { type: "string", required: false }
+        isLocked: { type: "boolean", required: false, default: "false" }
+        actions: { type: "ReactNode", required: false }
+    FilterBar:
+      entry: "."
+      source: "components/choice/FilterBar.tsx"
+      props: "FilterBarProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        children: { type: "ReactNode", required: true }
+        sort: { type: "ReactNode", required: false }
+    FilterChips:
+      entry: "."
+      source: "components/choice/FilterChips.tsx"
+      props: "FilterChipsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly FilterChip[]", required: true }
+        getRemoveHref: { type: "(key: string) => string", required: false }
+        clearHref: { type: "string", required: false }
+        undoHref: { type: "string", required: false }
+        replace: { type: "boolean", required: false, default: "true" }
+        onRemove: { type: "(keys: string[]) => void", required: false }
+        onClear: { type: "() => void", required: false }
+        onUndo: { type: "() => void", required: false }
+        total: { type: "number", required: false }
+        allTotal: { type: "number", required: false }
+        unit: { type: "string", required: false }
+        isLoading: { type: "boolean", required: false, default: "false" }
+        clearLabel: { type: "string", required: false }
+        searchRef: { type: "RefObject<HTMLElement | null>", required: false }
+    FilterDrawer:
+      entry: "."
+      source: "components/choice/FilterDrawer.tsx"
+      props: "FilterDrawerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        count: { type: "number", required: false, default: "0" }
+        placement: { type: "\"right\" | \"left\" | \"bottom\"", required: false, default: "\"right\"" }
+        resultLabel: { type: "string", required: false }
+        isLoading: { type: "boolean", required: false, default: "false" }
+        onReset: { type: "() => void", required: false }
+        resetHref: { type: "string", required: false }
+        onUndo: { type: "() => void", required: false }
+        undoHref: { type: "string", required: false }
+        replace: { type: "boolean", required: false, default: "true" }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        children: { type: "ReactNode", required: true }
+    FilterPanel:
+      entry: "."
+      source: "components/choice/FilterPanel.tsx"
+      props: "FilterPanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        groups: { type: "readonly FilterPanelGroup[]", required: true }
+        headingLevel: { type: "2 | 3 | 4 | 5 | 6", required: false, default: "2" }
+        replace: { type: "boolean", required: false, default: "true" }
+    FilterPick:
+      entry: "."
+      source: "components/choice/FilterPick.tsx"
+      props: "FilterPickProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        options: { type: "readonly SelectOption[]", required: true }
+        value: { type: "string | null", required: false }
+        defaultValue: { type: "string | null", required: false, default: "null" }
+        onChange: { type: "(value: string | null) => void", required: false }
+        clearable: { type: "boolean", required: false, default: "true" }
+        clearLabel: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+    Footer:
+      entry: "."
+      source: "components/nav/Footer.tsx"
+      props: "FooterProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        links: { type: "readonly FooterLink[]", required: false }
+        label: { type: "string", required: false }
+    FormDialog:
+      entry: "."
+      source: "components/overlay/FormDialog.tsx"
+      props: "FormDialogProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        trigger: { type: "ReactNode", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+        title: { type: "ReactNode", required: true }
+        children: { type: "ReactNode", required: true }
+        footer: { type: "ReactNode", required: false }
+        returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
+        kind: { type: "\"form\"", required: false }
+        onSubmit: { type: "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>", required: false }
+    FormFrame:
+      entry: "."
+      source: "components/input/FormFrame.tsx"
+      props: "FormFrameProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        ref: { type: "Ref<HTMLFormElement>", required: false, from: "@types/react" }
+        action: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "@types/react" }
+        autoComplete: { type: "string", required: false, from: "@types/react" }
+        onSubmit: { type: "SubmitEventHandler<HTMLFormElement>", required: false, from: "@types/react" }
+        onReset: { type: "ReactEventHandler<HTMLFormElement>", required: false, from: "@types/react" }
+        method: { type: "string", required: false, from: "@types/react" }
+        notice: { type: "ReactNode", required: false }
+        actions: { type: "ReactNode", required: false }
+        requiredMark: { type: "RequiredMark", required: false }
+        children: { type: "ReactNode", required: true }
+    FormSection:
+      entry: "."
+      source: "components/input/FormFrame.tsx"
+      props: "FormSectionProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: false }
+        description: { type: "ReactNode", required: false }
+        requiredMark: { type: "RequiredMark", required: false }
+        headingLevel: { type: "2 | 3 | 4", required: false, default: "2" }
+        children: { type: "ReactNode", required: true }
+    Gallery:
+      entry: "."
+      source: "components/photo/Gallery.tsx"
+      props: "GalleryProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        images: { type: "readonly GalleryImage[]", required: true }
+        index: { type: "number", required: false }
+        defaultIndex: { type: "number", required: false, default: "0" }
+        onChange: { type: "(index: number) => void", required: false }
+        ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
+        fallbackIcon: { type: "ReactNode", required: false }
+    HeaderIconLink:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "HeaderIconLinkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        label: { type: "string", required: true }
+        icon: { type: "ReactElement", required: true }
+        count: { type: "number", required: false, default: "0" }
+        isWideOnly: { type: "boolean", required: false, default: "false" }
+    HiddenValue:
+      entry: "."
+      source: "components/card/EditableSection.tsx"
+      attributes: {}
+    IconButton:
+      entry: "."
+      source: "components/button/IconButton.tsx"
+      props: "IconButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        icon: { type: "ReactNode", required: true }
+        variant: { type: "\"outline\" | \"ghost\"", required: false, default: "\"outline\"" }
+        tooltip: { type: "boolean", required: false, default: "true" }
+        tooltipPlacement: { type: "TooltipPlacement", required: false }
+        slot: { type: "string | null", required: false, from: "react-aria-components" }
+        size: { type: "ButtonSize", required: false }
+        type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
+        isDisabled: { type: "boolean", required: false, from: "react-aria" }
+        onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
+        autoFocus: { type: "boolean", required: false, from: "@react-types/shared" }
+        tone: { type: "\"danger\"", required: false }
+        isPending: { type: "boolean", required: false }
+        pendingLabel: { type: "string", required: false }
+        ref: { type: "Ref<HTMLButtonElement>", required: false }
+    InputGroup:
+      entry: "."
+      source: "components/input/InputGroup.tsx"
+      props: "InputGroupProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        prefix: { type: "ReactNode", required: false }
+        suffix: { type: "ReactNode", required: false }
+        prefixId: { type: "string", required: false }
+        suffixId: { type: "string", required: false }
+        placeholder: { type: "string", required: false }
+        inputRef: { type: "Ref<HTMLInputElement>", required: false }
+        isNumeric: { type: "boolean", required: false }
+        hasLine: { type: "boolean", required: false, default: "true" }
+        isDisabled: { type: "boolean", required: false }
+        children: { type: "ReactNode", required: false }
+    Kbd:
+      entry: "."
+      source: "components/text/Code.tsx"
+      props: "KbdProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "string", required: true }
+    LatestFold:
+      entry: "."
+      source: "components/card/Disclosure.tsx"
+      props: "LatestFoldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: true }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        latest: { type: "{ title: string; href: string }", required: true }
+        items: { type: "readonly LatestFoldItem[]", required: true }
+        more: { type: "{ label: string; href: string }", required: false }
+    LeaveGuard:
+      entry: "."
+      source: "components/overlay/LeaveGuard.tsx"
+      props: "LeaveGuardProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        navigate: { type: "Navigate", required: true }
+    Legend:
+      entry: "."
+      source: "components/chart/ChartFrame.tsx"
+      props: "LegendProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        rows: { type: "readonly LegendRow[]", required: true }
+        label: { type: "string", required: true }
+        activeIndex: { type: "number | null", required: false }
+        onActiveChange: { type: "(i: number | null) => void", required: false }
+    LineCard:
+      entry: "."
+      source: "components/table/LineCard.tsx"
+      props: "LineCardProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        media: { type: "ReactNode", required: false }
+        code: { type: "ReactNode", required: false }
+        title: { type: "ReactNode", required: true }
+        href: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        mark: { type: "ReactNode", required: false }
+        notice: { type: "{ tone: \"warning\" | \"danger\"; text: ReactNode }", required: false }
+        error: { type: "{ title: ReactNode; text?: ReactNode; onRetry?: () => void }", required: false }
+        quantity: { type: "ReactNode", required: false }
+        adjusted: { type: "ReactNode", required: false }
+        amount: { type: "ReactNode", required: false }
+    LineCardList:
+      entry: "."
+      source: "components/table/LineCard.tsx"
+      props: "LineCardListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        lines: { type: "readonly LineCardLine[]", required: true }
+        renderLine: { type: "(line: LineCardLine) => ReactNode", required: true }
+        onRemove: { type: "(id: string) => Promise<Result> | Result", required: true }
+        onUndo: { type: "(id: string) => Promise<Result> | Result", required: true }
+        busyId: { type: "string | null", required: false, default: "null" }
+        empty: { type: "ReactNode", required: false }
+    LinkCard:
+      entry: "."
+      source: "components/card/LinkCard.tsx"
+      props: "LinkCardProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        layout: { type: "\"card\" | \"tile\"", required: false, default: "\"card\"" }
+        title: { type: "string", required: true }
+        description: { type: "ReactNode", required: false }
+        icon: { type: "ReactNode", required: false }
+        status: { type: "\"todo\" | \"done\"", required: false }
+        statusText: { type: "string", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+    LinkTiles:
+      entry: "."
+      source: "components/card/LinkCard.tsx"
+      props: "LinkTilesProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        aria-label: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    List:
+      entry: "."
+      source: "components/table/List.tsx"
+      props: "ListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        variant: { type: "\"plain\" | \"card\" | \"flush\"", required: false, default: "\"plain\"" }
+        isOrdered: { type: "boolean", required: false, default: "false" }
+        empty: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: false }
+    ListPanel:
+      entry: "."
+      source: "components/table/ListPanel.tsx"
+      props: "ListPanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        searchLabel: { type: "string", required: true }
+        toolbar: { type: "ReactNode", required: false }
+        sort: { type: "ReactNode", required: false }
+        conditions: { type: "Omit< FilterChipsProps, \"total\" | \"allTotal\" | \"unit\" | \"isLoading\" >", required: false }
+        total: { type: "number", required: false }
+        allTotal: { type: "number", required: false }
+        unit: { type: "string", required: false }
+        isLoading: { type: "boolean", required: false, default: "false" }
+        children: { type: "ReactNode", required: true }
+        pagination: { type: "ReactNode", required: false }
+    ListPending:
+      entry: "./next"
+      source: "components/next/use-list-query.tsx"
+      props: "DomProps & { label?: string }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+    ListQueryProvider:
+      entry: "./next"
+      source: "components/next/use-list-query.tsx"
+      props: "{ children: ReactNode }"
+      attributes:
+        children: { type: "ReactNode", required: true }
+    ListRow:
+      entry: "."
+      source: "components/table/List.tsx"
+      props: "ListRowProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: false }
+        titleHref: { type: "string", required: false }
+        title: { type: "ReactNode", required: true }
+        description: { type: "ReactNode", required: false }
+        meta: { type: "ReactNode", required: false }
+        isMetaStrong: { type: "boolean", required: false, default: "false" }
+        note: { type: "ReactNode", required: false }
+        noteTone: { type: "\"warning\" | \"danger\"", required: false }
+        isUnread: { type: "boolean", required: false, default: "false" }
+        badge: { type: "ReactNode", required: false }
+    Mark:
+      entry: "."
+      source: "components/status/Mark.tsx"
+      props: "MarkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        isOn: { type: "boolean", required: true }
+        children: { type: "string", required: false }
+    Menu:
+      entry: "."
+      source: "components/overlay/Menu.tsx"
+      props: "MenuProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        trigger: { type: "ReactNode", required: true }
+        label: { type: "string", required: true }
+        sections: { type: "readonly MenuSection[]", required: true }
+        header: { type: "{ label: string; badge?: ReactNode }", required: false }
+        onAction: { type: "(id: string, opener: HTMLElement | null) => void", required: false }
+        placement: { type: "\"bottom start\" | \"bottom end\" | \"top start\" | \"top end\"", required: false, default: "\"bottom end\"" }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+    Meter:
+      entry: "."
+      source: "components/status/Meter.tsx"
+      props: "MeterProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        value: { type: "number", required: true }
+        maxValue: { type: "number", required: false, default: "100" }
+        valueLabel: { type: "string", required: false }
+        tone: { type: "\"default\" | \"warning\" | \"danger\"", required: false, default: "\"default\"" }
+        hideLabel: { type: "boolean", required: false, default: "false" }
+    MultiSelect:
+      entry: "."
+      source: "components/choice/MultiSelect.tsx"
+      props: "MultiSelectProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly SelectOption[]", required: true }
+        value: { type: "readonly string[]", required: false }
+        defaultValue: { type: "readonly string[]", required: false, default: "NONE" }
+        onChange: { type: "(value: string[]) => void", required: false }
+        formatValue: { type: "(values: readonly string[]) => string", required: false }
+        placeholder: { type: "string", required: false }
+    NavDrawer:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "NavDrawerProps"
+      passthrough: ["aria-*", "data-*"]
+      parts: ["Row"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly NavItem[]", required: true }
+        current: { type: "string | null", required: false }
+        wideFrom: { type: "768 | 1024", required: false, default: "1024" }
+        label: { type: "string", required: false }
+        title: { type: "string", required: true }
+        children: { type: "ReactNode", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+    NavLinks:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "NavLinksProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly NavItem[]", required: true }
+        current: { type: "string | null", required: false }
+        wideFrom: { type: "768 | 1024", required: false, default: "1024" }
+        label: { type: "string", required: false }
+    NavLocation:
+      entry: "."
+      source: "components/nav/current.ts"
+      attributes:
+        value: { type: "NavLocationValue | null", required: true, from: "@types/react" }
+        children: { type: "ReactNode", required: false, from: "@types/react" }
+    NavProgress:
+      entry: "."
+      source: "components/status/NavProgress.tsx"
+      props: "NavProgressProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        currentKey: { type: "string", required: true }
+    NextRouter:
+      entry: "./next"
+      source: "components/next/next-router.tsx"
+      props: "{ children: ReactNode locale?: string timeZone?: string }"
+      attributes:
+        children: { type: "ReactNode", required: true }
+        locale: { type: "string", required: false }
+        timeZone: { type: "string", required: false }
+    Num:
+      entry: "."
+      source: "components/text/Num.tsx"
+      props: "NumProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        isStrong: { type: "boolean", required: false, default: "false" }
+    NumberList:
+      entry: "."
+      source: "components/text/List.tsx"
+      props: "NumberListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly ReactNode[]", required: false }
+        children: { type: "ReactNode", required: false }
+    PageHead:
+      entry: "."
+      source: "components/text/PageHead.tsx"
+      props: "PageHeadProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: true }
+        level: { type: "TitleLevel", required: false, default: "1" }
+        overline: { type: "ReactNode", required: false }
+        badge: { type: "ReactNode", required: false }
+        originalName: { type: "{ text: string; lang: string }", required: false }
+        description: { type: "ReactNode", required: false }
+        meta: { type: "ReactNode", required: false }
+        back: { type: "{ href: string; label?: string }", required: false }
+        actions: { type: "ReactNode", required: false }
+    Pagination:
+      entry: "."
+      source: "components/table/Pagination.tsx"
+      props: "PaginationProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        page: { type: "number", required: true }
+        size: { type: "number", required: true }
+        total: { type: "number", required: true }
+        path: { type: "string", required: false }
+        query: { type: "QueryRecord", required: false }
+        pageParam: { type: "string", required: false, default: "\"page\"" }
+        hrefFor: { type: "(page: number) => string", required: false }
+        label: { type: "string", required: false }
+        unit: { type: "string", required: false }
+        siblings: { type: "number", required: false, default: "1" }
+        onNavigate: { type: "(page: number, event: MouseEvent<HTMLAnchorElement>) => void", required: false }
+        scrollTargetId: { type: "string", required: false }
+        pageSizes: { type: "readonly number[]", required: false }
+        sizeParam: { type: "string", required: false, default: "\"size\"" }
+        onSizeChange: { type: "(size: number) => void", required: false }
+    Panel:
+      entry: "."
+      source: "components/card/Panel.tsx"
+      props: "PanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: false }
+        headingLevel: { type: "HeadingLevel", required: false }
+        description: { type: "ReactNode", required: false }
+        actions: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        as: { type: "PanelTag", required: false }
+        titleRef: { type: "Ref<HTMLHeadingElement>", required: false }
+        children: { type: "ReactNode", required: false }
+    PasswordField:
+      entry: "."
+      source: "components/input/PasswordField.tsx"
+      props: "PasswordFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        form: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false }
+        aria-label: { type: "string", required: false }
+        isPending: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        onBlur: { type: "() => void", required: false }
+        onFocus: { type: "() => void", required: false }
+        autoFocus: { type: "boolean", required: false }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false }
+        onChange: { type: "(v: string) => void", required: false }
+        autoComplete: { type: "\"current-password\" | \"new-password\"", required: true }
+        maxLength: { type: "number", required: false }
+        placeholder: { type: "string", required: false }
+        inputRef: { type: "Ref<HTMLInputElement>", required: false }
+    Person:
+      entry: "."
+      source: "components/text/Avatar.tsx"
+      props: "PersonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        name: { type: "string", required: true }
+        src: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        size: { type: "AvatarSize", required: false }
+    Photo:
+      entry: "."
+      source: "components/photo/Photo.tsx"
+      props: "PhotoProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        src: { type: "string | null", required: false, default: "null" }
+        alt: { type: "string", required: true }
+        ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
+        fit: { type: "PhotoFit", required: false, default: "\"contain\"" }
+        fallbackIcon: { type: "ReactNode", required: false }
+        fallbackText: { type: "string", required: false }
+        loading: { type: "\"lazy\" | \"eager\"", required: false, default: "\"lazy\"" }
+        isPriority: { type: "boolean", required: false, default: "false" }
+    PhotoManager:
+      entry: "."
+      source: "components/photo/PhotoManager.tsx"
+      props: "PhotoManagerProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        images: { type: "readonly ManagedImage[]", required: true }
+        cover: { type: "string | null", required: true }
+        limit: { type: "number", required: false, default: "5" }
+        accept: { type: "readonly string[]", required: false, default: "ACCEPT" }
+        acceptLabel: { type: "string", required: false }
+        title: { type: "string", required: false }
+        headingLevel: { type: "2 | 3 | 4", required: false, default: "3" }
+        description: { type: "ReactNode", required: false }
+        emptyText: { type: "ReactNode", required: false }
+        onUpload: { type: "(file: File, options: { replace?: string }) => Promise<PhotoResult>", required: true }
+        onArrange: { type: "(change: PhotoArrange) => Promise<PhotoResult>", required: true }
+        onReload: { type: "() => Promise<unknown>", required: true }
+    Popover:
+      entry: "."
+      source: "components/overlay/Popover.tsx"
+      props: "PopoverProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        trigger: { type: "ReactNode", required: true }
+        title: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: true }
+        placement: { type: "\"top\" | \"bottom\" | \"start\" | \"end\" | \"bottom start\" | \"bottom end\"", required: false, default: "\"bottom\"" }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+    PrevNext:
+      entry: "."
+      source: "components/nav/PrevNext.tsx"
+      props: "PrevNextProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        total: { type: "number", required: true }
+        value: { type: "number", required: false }
+        defaultValue: { type: "number", required: false, default: "1" }
+        onChange: { type: "(value: number) => void", required: false }
+        prevHref: { type: "string | null", required: false }
+        nextHref: { type: "string | null", required: false }
+    Price:
+      entry: "."
+      source: "components/text/Price.tsx"
+      props: "PriceProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        value: { type: "ReactNode", required: true }
+        label: { type: "ReactNode", required: false }
+        note: { type: "ReactNode", required: false }
+        size: { type: "\"md\" | \"lg\"", required: false, default: "\"md\"" }
+        isStacked: { type: "boolean", required: false, default: "false" }
+    PrintButton:
+      entry: "."
+      source: "components/button/PrintButton.tsx"
+      props: "PrintButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        onPress: { type: "() => void", required: false }
+    ProductCard:
+      entry: "."
+      source: "components/card/ProductCard.tsx"
+      props: "ProductCardProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        name: { type: "string", required: true }
+        headingLevel: { type: "HeadingLevel", required: false, default: "3" }
+        photo: { type: "ProductPhoto", required: true }
+        code: { type: "ReactNode", required: false }
+        spec: { type: "ReactNode", required: false }
+        badges: { type: "ReactNode", required: false }
+        price: { type: "ReactNode", required: false }
+        action: { type: "ReactNode", required: false }
+    ProgressBar:
+      entry: "."
+      source: "components/status/ProgressBar.tsx"
+      props: "ProgressBarProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        value: { type: "number", required: false }
+        maxValue: { type: "number", required: false, default: "100" }
+        label: { type: "string", required: true }
+        valueText: { type: "string", required: false }
+        hideLabel: { type: "boolean", required: false, default: "false" }
+        size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
+    Prose:
+      entry: "."
+      source: "components/text/Prose.tsx"
+      props: "ProseProps"
+      passthrough: ["aria-*", "data-*"]
+      parts: ["Pre", "Table"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    QuantityField:
+      entry: "."
+      source: "components/input/QuantityField.tsx"
+      props: "QuantityFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        itemName: { type: "string", required: false }
+        showLabel: { type: "boolean", required: false, default: "false" }
+        value: { type: "number", required: false }
+        defaultValue: { type: "number", required: false, default: "NaN" }
+        onChange: { type: "(v: number) => void", required: false }
+        onEmpty: { type: "(had: boolean) => string | null", required: false }
+        minValue: { type: "number", required: false, default: "1" }
+        maxValue: { type: "number", required: false }
+        step: { type: "number", required: false, default: "1" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        isReadOnly: { type: "boolean", required: false, default: "false" }
+        isPending: { type: "boolean", required: false, default: "false" }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isInvalid: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        fullWidth: { type: "boolean", required: false, default: "false" }
+        hint: { type: "ReactNode", required: false }
+        placeholder: { type: "string", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+    Quote:
+      entry: "."
+      source: "components/text/Quote.tsx"
+      props: "QuoteProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        source: { type: "QuoteSource", required: false }
+        isGone: { type: "boolean", required: false, default: "false" }
+        goneText: { type: "ReactNode", required: false }
+    RadarChart:
+      entry: "."
+      source: "components/chart/RadarChart.tsx"
+      props: "RadarChartProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        data: { type: "readonly RadarDatum[]", required: true }
+        label: { type: "string", required: true }
+        formatValue: { type: "(v: number) => string", required: false, default: "(v) => String(Math.round(v * 100))" }
+    RadioGroup:
+      entry: "."
+      source: "components/choice/RadioGroup.tsx"
+      props: "RadioGroupProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly ChoiceOption[]", required: true }
+        value: { type: "string | null", required: false }
+        defaultValue: { type: "string | null", required: false, default: "null" }
+        onChange: { type: "(value: string | null) => void", required: false }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
+        columns: { type: "1 | 2", required: false, default: "1" }
+    Rail:
+      entry: "."
+      source: "components/photo/Rail.tsx"
+      props: "RailProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: true }
+        headingLevel: { type: "2 | 3 | 4", required: false, default: "2" }
+        description: { type: "ReactNode", required: false }
+        action: { type: "ReactNode", required: false }
+        label: { type: "string", required: false }
+        controls: { type: "\"header\" | \"footer\"", required: false, default: "\"header\"" }
+        hasControls: { type: "boolean", required: false, default: "true" }
+        hasDots: { type: "boolean", required: false, default: "true" }
+        children: { type: "ReactNode", required: true }
+    RetryButton:
+      entry: "."
+      source: "components/button/RetryButton.tsx"
+      props: "RetryButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        onRetry: { type: "() => void | Promise<unknown>", required: true }
+        label: { type: "string", required: false }
+        variant: { type: "\"outline\" | \"primary\"", required: false, default: "\"outline\"" }
+    RouteAnnouncer:
+      entry: "./next"
+      source: "components/next/route-announcer.tsx"
+      attributes: {}
+    Row:
+      entry: "."
+      source: "components/layout/Container.tsx"
+      props: "RowProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        gap: { type: "\"item\" | \"tight\"", required: false, default: "\"tight\"" }
+        align: { type: "\"start\" | \"center\" | \"end\" | \"baseline\" | \"stretch\"", required: false, default: "\"center\"" }
+        justify: { type: "\"start\" | \"center\" | \"end\" | \"between\"", required: false, default: "\"start\"" }
+        isWrap: { type: "boolean", required: false, default: "true" }
+        children: { type: "ReactNode", required: true }
+    RowMenu:
+      entry: "."
+      source: "components/table/RowMenu.tsx"
+      props: "RowMenuProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        items: { type: "readonly RowMenuItem[]", required: true }
+        onAction: { type: "(id: string, opener: HTMLElement | null) => void", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isOpen: { type: "boolean", required: false }
+        defaultOpen: { type: "boolean", required: false }
+        onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+    SaveToggle:
+      entry: "."
+      source: "components/button/SaveToggle.tsx"
+      props: "SaveToggleProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        isSelected: { type: "boolean", required: false }
+        defaultSelected: { type: "boolean", required: false, default: "false" }
+        onChange: { type: "(isSelected: boolean) => void", required: false }
+        itemLabel: { type: "string", required: false }
+        isGuest: { type: "boolean", required: false, default: "false" }
+        guestNotice: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+        isDisabled: { type: "boolean", required: false }
+    Scope:
+      entry: "."
+      source: "components/core/scope.tsx"
+      props: "ScopeProps"
+      attributes:
+        density: { type: "Density", required: false }
+        radius: { type: "Radius", required: false }
+        mode: { type: "ThemeMode", required: false }
+        theme: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    ScrollShadow:
+      entry: "."
+      source: "components/layout/ScrollShadow.tsx"
+      props: "ScrollShadowProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        orientation: { type: "\"horizontal\" | \"vertical\"", required: false, default: "\"horizontal\"" }
+        size: { type: "number", required: false, default: "24" }
+        fadeEdge: { type: "\"both\" | \"start\"", required: false, default: "\"both\"" }
+        label: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    ScrollTop:
+      entry: "./next"
+      source: "components/next/scroll-top.tsx"
+      attributes: {}
+    SearchField:
+      entry: "."
+      source: "components/input/SearchField.tsx"
+      props: "SearchFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        layout: { type: "\"leading\" | \"inside\"", required: false, default: "\"leading\"" }
+        label: { type: "string", required: true }
+        value: { type: "string", required: false }
+        onSearch: { type: "(q: string, field: string) => void", required: false }
+        fields: { type: "readonly SearchKind[]", required: false }
+        field: { type: "string", required: false }
+        onFieldChange: { type: "(field: string) => void", required: false }
+        isInstant: { type: "boolean", required: false, default: "true" }
+        placeholder: { type: "string", required: false }
+        resultText: { type: "string", required: false }
+        showResult: { type: "boolean", required: false, default: "true" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        autoFocus: { type: "boolean", required: false }
+        name: { type: "string", required: false, default: "\"q\"" }
+        action: { type: "string", required: false }
+        keep: { type: "Record<string, string | undefined>", required: false }
+    SectionHead:
+      entry: "."
+      source: "components/text/PageHead.tsx"
+      props: "SectionHeadProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "string", required: true }
+        level: { type: "TitleLevel", required: false, default: "2" }
+        description: { type: "ReactNode", required: false }
+        action: { type: "ReactNode", required: false }
+    SegmentedControl:
+      entry: "."
+      source: "components/choice/SegmentedControl.tsx"
+      props: "SegmentedControlProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly SegmentOption[]", required: true }
+        value: { type: "string | null", required: false }
+        defaultValue: { type: "string | null", required: false, default: "null" }
+        onChange: { type: "(value: string | null) => void", required: false }
+        fullWidth: { type: "boolean", required: false, default: "false" }
+        scale: { type: "\"auto\" | \"score\"", required: false, default: "\"auto\"" }
+    Select:
+      entry: "."
+      source: "components/choice/Select.tsx"
+      props: "SelectProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        isLabelHidden: { type: "boolean", required: false }
+        options: { type: "readonly SelectOption[]", required: true }
+        value: { type: "string | null", required: false }
+        defaultValue: { type: "string | null", required: false, default: "null" }
+        onChange: { type: "(value: string | null) => void", required: false }
+        placeholder: { type: "string", required: false }
+        emptyOption: { type: "string", required: false }
+        width: { type: "\"full\" | \"fit\"", required: false }
+    SetCrumb:
+      entry: "."
+      source: "components/nav/Breadcrumb.tsx"
+      props: "{ label: string }"
+      attributes:
+        label: { type: "string", required: true }
+    Shell:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "DomProps & { children: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    SideNav:
+      entry: "."
+      source: "components/nav/SideNav.tsx"
+      props: "Partial<SideNavProps>"
+      passthrough: ["aria-*", "data-*"]
+      parts: ["Root", "Trigger", "RailToggle"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly SideNavGroup[]", required: false }
+        isRail: { type: "boolean", required: false }
+        defaultIsRail: { type: "boolean", required: false }
+        onRailChange: { type: "(isRail: boolean) => void", required: false }
+        current: { type: "string | null", required: false }
+        wideFrom: { type: "768 | 1024", required: false }
+        brand: { type: "ReactNode", required: false }
+        footer: { type: "ReactNode", required: false }
+        label: { type: "string", required: false }
+    Skeleton:
+      entry: "."
+      source: "components/status/Skeleton.tsx"
+      props: "SkeletonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        shape: { type: "\"line\" | \"box\" | \"circle\"", required: false, default: "\"line\"" }
+        width: { type: "string", required: false, default: "\"100%\"" }
+        lines: { type: "number", required: false, default: "1" }
+    SkeletonGroup:
+      entry: "."
+      source: "components/status/Skeleton.tsx"
+      props: "DomProps & { label?: string; children: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    Slider:
+      entry: "."
+      source: "components/input/Slider.tsx"
+      props: "SliderProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        value: { type: "number", required: false }
+        defaultValue: { type: "number", required: false }
+        onChange: { type: "(v: number) => void", required: false }
+        onChangeEnd: { type: "(v: number) => void", required: false }
+        minValue: { type: "number", required: false, default: "0" }
+        maxValue: { type: "number", required: false, default: "100" }
+        step: { type: "number", required: false, default: "1" }
+        formatValue: { type: "(v: number) => string", required: false, default: "plain" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        isPending: { type: "boolean", required: false, default: "false" }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+    SortMenu:
+      entry: "."
+      source: "components/choice/SortMenu.tsx"
+      props: "SortMenuProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        options: { type: "readonly SelectOption[]", required: true }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false, default: "\"\"" }
+        onChange: { type: "(value: string) => void", required: false }
+        label: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false }
+    Split:
+      entry: "."
+      source: "components/layout/Grid.tsx"
+      props: "SplitProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        layout: { type: "\"aside\" | \"half\"", required: false, default: "\"aside\"" }
+        asideWidth: { type: "256 | 320", required: false, default: "320" }
+        children: { type: "ReactNode", required: true }
+    SplitPane:
+      entry: "."
+      source: "components/layout/SplitPane.tsx"
+      props: "SplitPaneProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        ratio: { type: "number", required: false }
+        defaultRatio: { type: "number", required: false, default: "0.5" }
+        onRatioChange: { type: "(ratio: number) => void", required: false }
+        minSize: { type: "number", required: false, default: "320" }
+        label: { type: "string", required: false }
+        sections: { type: "readonly SplitPaneSection[]", required: false }
+        children: { type: "ReactNode", required: true }
+    StableLabel:
+      entry: "."
+      source: "components/button/StableLabel.tsx"
+      props: "{ /** 지금 보이는 글 */ children: ReactNode /** 나올 수 있는 글 전부 */ labels?: readonly ReactNode[] }"
+      attributes:
+        children: { type: "ReactNode", required: true }
+        labels: { type: "readonly ReactNode[]", required: false, default: "[]" }
+    Stack:
+      entry: "."
+      source: "components/layout/Container.tsx"
+      props: "StackProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        gap: { type: "StackGap", required: false, default: "\"item\"" }
+        children: { type: "ReactNode", required: true }
+    StatTiles:
+      entry: "."
+      source: "components/card/StatTiles.tsx"
+      props: "StatTilesProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        tiles: { type: "readonly StatTile[]", required: true }
+        total: { type: "number", required: false }
+        formatValue: { type: "(n: number) => string", required: false, default: "comma" }
+    StatusBadge:
+      entry: "."
+      source: "components/status/StatusBadge.tsx"
+      props: "StatusBadgeProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        tone: { type: "StatusTone", required: false, default: "\"neutral\"" }
+        icon: { type: "IconType | null", required: false }
+        children: { type: "ReactNode", required: true }
+    StatusIcon:
+      entry: "."
+      source: "components/status/StatusIcon.tsx"
+      props: "DomProps & { kind: StatusKind; size?: 12 | 14 | 16 | 20 }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        kind: { type: "StatusKind", required: true }
+        size: { type: "12 | 14 | 16 | 20", required: false, default: "16" }
+    StatusLine:
+      entry: "."
+      source: "components/notice/CommandResult.tsx"
+      props: "DomProps & { children?: ReactNode /** 주면 69 배지 꼴 */ tone?: StatusTone }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: false }
+        tone: { type: "StatusTone", required: false }
+    StatusTabs:
+      entry: "."
+      source: "components/choice/StatusTabs.tsx"
+      props: "StatusTabsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        items: { type: "readonly StatusTab[]", required: true }
+        scroll: { type: "boolean", required: false, default: "false" }
+        replace: { type: "boolean", required: false, default: "true" }
+    Stepper:
+      entry: "."
+      source: "components/nav/Stepper.tsx"
+      props: "StepperProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        steps: { type: "readonly Step[]", required: true }
+        label: { type: "string", required: false }
+    StickyBar:
+      entry: "."
+      source: "components/overlay/StickyBar.tsx"
+      props: "StickyBarProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        position: { type: "\"fixed\" | \"sticky\"", required: false }
+        summaryLabel: { type: "ReactNode", required: false }
+        summaryValue: { type: "ReactNode", required: false }
+        summaryNote: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: true }
+        detail: { type: "ReactNode", required: false }
+        detailLabel: { type: "ReactNode", required: false }
+        isExpanded: { type: "boolean", required: false }
+        defaultExpanded: { type: "boolean", required: false }
+        onExpandedChange: { type: "(isExpanded: boolean) => void", required: false }
+        onClear: { type: "() => void", required: false }
+        clearLabel: { type: "string", required: false }
+        notice: { type: "ReactNode", required: false }
+        changed: { type: "number", required: false }
+        onHidden: { type: "() => void", required: false }
+        returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
+    StickyBarItem:
+      entry: "."
+      source: "components/overlay/StickyBarItem.tsx"
+      props: "StickyBarItemProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        name: { type: "string", required: true }
+        href: { type: "string", required: false }
+        note: { type: "ReactNode", required: false }
+        amount: { type: "ReactNode", required: false }
+        quantity: { type: "ReactNode", required: false }
+        onLess: { type: "() => void", required: false }
+        onMore: { type: "() => void", required: false }
+        lessLock: { type: "string", required: false }
+        moreLock: { type: "string", required: false }
+        onRemove: { type: "() => void", required: false }
+    StickyHeader:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "StickyHeaderProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        shrinkAt: { type: "number", required: false, default: "64" }
+        growAt: { type: "number", required: false, default: "8" }
+        children: { type: "ReactNode", required: true }
+    SummaryPanel:
+      entry: "."
+      source: "components/card/SummaryPanel.tsx"
+      props: "SummaryPanelProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        title: { type: "ReactNode", required: true }
+        headingLevel: { type: "HeadingLevel", required: false, default: "2" }
+        meta: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: false }
+        footer: { type: "ReactNode", required: false }
+        isSticky: { type: "boolean", required: false, default: "false" }
+    Switch:
+      entry: "."
+      source: "components/choice/Switch.tsx"
+      props: "SwitchProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        isSelected: { type: "boolean", required: false }
+        defaultSelected: { type: "boolean", required: false, default: "false" }
+        onChange: { type: "(isSelected: boolean) => void", required: false }
+        description: { type: "ReactNode", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        value: { type: "string", required: false }
+    Tabs:
+      entry: "."
+      source: "components/nav/Tabs.tsx"
+      props: "TabsProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        items: { type: "readonly TabItem[]", required: true }
+        variant: { type: "\"box\" | \"underline\"", required: false, default: "\"box\"" }
+        selectedKey: { type: "Key | null", required: false }
+        defaultSelectedKey: { type: "Key", required: false }
+        onSelectionChange: { type: "(key: Key) => void", required: false }
+    Tag:
+      entry: "."
+      source: "components/status/StatusBadge.tsx"
+      props: "DomProps & { children: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    TextArea:
+      entry: "."
+      source: "components/input/TextArea.tsx"
+      props: "TextAreaProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        aria-label: { type: "string", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        isInvalid: { type: "boolean", required: false }
+        isDisabled: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false }
+        isPending: { type: "boolean", required: false }
+        name: { type: "string", required: false }
+        form: { type: "string", required: false }
+        autoComplete: { type: "string", required: false }
+        showCount: { type: "boolean", required: false }
+        countMax: { type: "number", required: false }
+        maxLength: { type: "number", required: false }
+        countBy: { type: "(v: string) => number", required: false }
+        onBlur: { type: "() => void", required: false }
+        onFocus: { type: "() => void", required: false }
+        autoFocus: { type: "boolean", required: false }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false }
+        onChange: { type: "(v: string) => void", required: false }
+        rows: { type: "number", required: false, default: "4" }
+        autoGrow: { type: "boolean", required: false, default: "false" }
+        placeholder: { type: "string", required: false }
+        inputRef: { type: "Ref<HTMLTextAreaElement>", required: false }
+    TextLink:
+      entry: "."
+      source: "components/nav/TextLink.tsx"
+      props: "TextLinkProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        children: { type: "ReactNode", required: true }
+        variant: { type: "\"text\" | \"cell\" | \"sub\"", required: false, default: "\"text\"" }
+        tone: { type: "\"link\" | \"inherit\"", required: false, default: "\"link\"" }
+        isExternal: { type: "boolean", required: false, default: "false" }
+        isStandalone: { type: "boolean", required: false, default: "false" }
+        scroll: { type: "boolean", required: false }
+        replace: { type: "boolean", required: false }
+        onClick: { type: "(e: MouseEvent<HTMLAnchorElement>) => void", required: false }
+    ThemeConfigProvider:
+      entry: "."
+      source: "components/behavior/use-theme.tsx"
+      props: "{ config: ThemeConfig children: ReactNode }"
+      attributes:
+        config: { type: "ThemeConfig", required: true }
+        children: { type: "ReactNode", required: true }
+    ThemeMenu:
+      entry: "."
+      source: "components/button/ThemeMenu.tsx"
+      props: "ThemeMenuProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        mode: { type: "ModeChoice", required: false }
+        onModeChange: { type: "(mode: ModeChoice) => void", required: false }
+        variant: { type: "\"ghost\" | \"outline\"", required: false, default: "\"ghost\"" }
+        modes: { type: "readonly ModeChoice[]", required: false, default: "MODES" }
+    ThemeScript:
+      entry: "."
+      source: "components/behavior/use-theme.tsx"
+      props: "{ config?: ThemeConfig nonce?: string }"
+      attributes:
+        config: { type: "ThemeConfig", required: false, default: "DEFAULT" }
+        nonce: { type: "string", required: false }
+    ThemeSync:
+      entry: "."
+      source: "components/behavior/use-theme.tsx"
+      attributes: {}
+    ThemeToggle:
+      entry: "."
+      source: "components/button/ThemeToggle.tsx"
+      props: "ThemeToggleProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        mode: { type: "ModeChoice", required: false }
+        onModeChange: { type: "(mode: ModeChoice) => void", required: false }
+        variant: { type: "\"text\" | \"icon\" | \"row\"", required: false, default: "\"text\"" }
+    TimeField:
+      entry: "."
+      source: "components/input/TimeField.tsx"
+      props: "TimeFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        form: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        aria-label: { type: "string", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+        description: { type: "ReactNode", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        warningMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isInvalid: { type: "boolean", required: false }
+        isReadOnly: { type: "boolean", required: false, default: "false" }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false, default: "\"\"" }
+        onChange: { type: "(v: string) => void", required: false }
+        onBlur: { type: "() => void", required: false }
+        minValue: { type: "string", required: false }
+        maxValue: { type: "string", required: false }
+    Timeline:
+      entry: "."
+      source: "components/table/Timeline.tsx"
+      props: "TimelineProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly TimelineItem[]", required: true }
+        variant: { type: "\"dots\" | \"activity\"", required: false, default: "\"dots\"" }
+        label: { type: "string", required: false }
+        empty: { type: "ReactNode", required: false }
+    Toaster:
+      entry: "."
+      source: "components/notice/Toaster.tsx"
+      props: "ToasterProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        look: { type: "\"card\" | \"pill\"", required: false }
+        placement: { type: "ToasterPlacement", required: false }
+        maxVisible: { type: "number", required: false }
+    ToggleButton:
+      entry: "."
+      source: "components/button/ToggleButton.tsx"
+      props: "ToggleButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        isSelected: { type: "boolean", required: false }
+        defaultSelected: { type: "boolean", required: false }
+        onChange: { type: "(isSelected: boolean) => void", required: false }
+        isDisabled: { type: "boolean", required: false }
+        ref: { type: "Ref<HTMLButtonElement>", required: false }
+        children: { type: "ReactNode", required: true }
+        startIcon: { type: "ReactNode", required: false }
+        isIconOnly: { type: "false", required: false, default: "false" }
+        label: { type: "undefined", required: false }
+    Tooltip:
+      entry: "."
+      source: "components/overlay/Tooltip.tsx"
+      props: "TooltipProps"
+      attributes:
+        content: { type: "ReactNode", required: true }
+        children: { type: "ReactElement<{ \"aria-describedby\"?: string }>", required: true }
+        placement: { type: "TooltipPlacement", required: false, default: "\"top\"" }
+        offset: { type: "number", required: false, default: "3" }
+        delay: { type: "number", required: false, default: "200" }
+        describes: { type: "boolean", required: false, default: "true" }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        opensOnTouch: { type: "boolean", required: false, default: "false" }
+    TotalsList:
+      entry: "."
+      source: "components/table/TotalsList.tsx"
+      props: "TotalsListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly TotalsItem[]", required: true }
+        total: { type: "TotalsItem | null", required: true }
+        note: { type: "ReactNode", required: false }
+        empty: { type: "ReactNode", required: false }
+    Truncate:
+      entry: "."
+      source: "components/text/Truncate.tsx"
+      props: "TruncateProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "string", required: true }
+        lines: { type: "number", required: false, default: "1" }
+        maxWidth: { type: "string", required: false }
+        title: { type: "string | null", required: false }
+        isFocusable: { type: "boolean", required: false, default: "true" }
+    UndoList:
+      entry: "."
+      source: "components/table/UndoList.tsx"
+      props: "UndoListProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly UndoItem[]", required: true }
+        label: { type: "string", required: true }
+        layout: { type: "\"list\" | \"grid\"", required: false, default: "\"list\"" }
+        onRemove: { type: "(id: string) => void | boolean | Promise<void | boolean>", required: false }
+        onUndo: { type: "(id: string) => void", required: false }
+        empty: { type: "ReactNode", required: false }
+    ValueCompare:
+      entry: "."
+      source: "components/table/ValueCompare.tsx"
+      props: "ValueCompareProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        label: { type: "string", required: true }
+        items: { type: "readonly CompareItem[]", required: true }
+        leftLabel: { type: "string", required: true }
+        rightLabel: { type: "string", required: true }
+        showSame: { type: "boolean", required: false, default: "true" }
+        emphasize: { type: "\"right\" | \"left\" | \"both\"", required: false, default: "\"right\"" }
+        empty: { type: "ReactNode", required: false }
+    Wrap:
+      entry: "."
+      source: "components/text/Truncate.tsx"
+      props: "DomProps & { children: ReactNode }"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+  hooks:
+    useAttemptKey:
+      entry: "."
+      source: "components/behavior/use-attempt-key.ts"
+      signature:
+        - "({ createKey }?: { createKey?: (() => string) | undefined; }) => { keyFor(sig: string): string; settle(definitive: boolean): void; }"
+    useCommandResult:
+      entry: "."
+      source: "components/notice/CommandResult.tsx"
+      signature: ["() => ShowResult"]
+    useCopy:
+      entry: "."
+      source: "components/copy/copy-context.tsx"
+      signature:
+        - "() => { emptyValue: string; action: { cancel: string; save: string; }; button: { pending: string; }; link: { newTab: string; }; save: { label: string; selected: string; }; copy: { label: string; done: string; failed: string; }; print: { label: string; }; back: { label: string; }; retry: { label: string; }; backToTop: { label: string; }; theme: { toDark: string; toLight: string; system: string; light: string; dark: string; label: string; current: (v: string) => string; }; select: { placeholder: string; empty: string; required: string; readOnly: string; }; sort: { label: string; change: string; }; combo: { empty: string; open: (label: string) => string; clear: (label: string) => string; }; multi: { separator: string; }; filter: { pick: (label: string) => string; clearOne: (label: string) => string; }; filterDrawer: { label: string; result: string; reset: string; undo: string; applied: (count: number) => string; named: (label: string, count: number) => string; close: (label: string) => string; }; filterChips: { applied: string; removeOne: (label: string) => string; clear: string; undo: string; result: string; all: string; unit: string; }; iconButton: { pendingName: (label: string, pending: string) => string; }; saveToggle: { itemName: (item: string, label: string) => string; }; copyButton: { resultName: (name: string, result: string) => string; }; field: { optional: string; phoneHint: string; }; amount: { notInteger: string; notDecimal: (v: number) => string; tooLong: (v: number) => string; noNegative: string; }; quantity: { label: (name: string) => string; decrease: (name: string) => string; decreaseAtMin: (name: string, min: number) => string; increase: (name: string) => string; decreaseLabel: (label: string) => string; decreaseLabelAtMin: (label: string, min: number) => string; increaseLabel: (label: string) => string; placeholder: string; notNumber: string; snappedToStep: (step: number, v: number) => string; snappedToMin: (min: number, v: number) => string; snappedToMax: (max: number, v: number) => string; hint: (min: number, step: number) => string; }; date: { openCalendar: string; range: (min?: string, max?: string) => string; outOfRange: (min?: string, max?: string) => string; incomplete: string; today: string; }; time: { incomplete: string; outOfRange: (min?: string, max?: string) => string; }; dateRange: { from: string; to: string; reversed: string; }; count: { value: (v: number, max: number) => string; over: (v: number, max: number) => string; ok: (max: number) => string; }; address: { zip: string; address: string; detail: string; detailHelp: string; search: string; locked: string; filled: string; digits: string; failed: string; zipRequired: string; addressRequired: string; }; file: { choose: string; change: string; empty: string; current: (name: string) => string; chosen: (name: string) => string; remove: (label: string) => string; removeOne: (name: string) => string; wrongType: (kinds: string, name: string) => string; tooBig: (max: string, name: string, size: string) => string; blank: (name: string) => string; folder: (name: string) => string; onlyOne: string; required: string; again: string; drop: string; reading: (name: string) => string; uploading: (v: number) => string; uploadingAny: string; progress: (name: string) => string; done: (name: string) => string; failed: (name: string, why: string) => string; list: string; cancel: string; cancelOne: (name: string) => string; preview: string; previewOne: (name: string) => string; replace: string; replaceOne: (name: string) => string; none: string; locked: string; }; search: { submit: string; clear: string; fieldLabel: string; }; password: { reveal: string; revealOf: (label: string) => string; }; bank: { label: string; placeholder: string; other: string; otherLabel: string; otherHelp: string; required: string; otherRequired: string; }; table: { more: string; empty: string; loadingLabel: (label: string) => string; loadingStatus: (label: string) => string; loaded: (label: string, count: number) => string; selectAll: string; selectRow: (name: string) => string; sortBy: (label: string, ascending: boolean) => string; }; pagination: { label: string; prev: string; next: string; pageSuffix: string; page: (v: number) => string; summary: (a: number, b: number, total: number, unit: string) => string; missing: (total: number, unit: string) => string; of: (count: number) => string; unit: string; size: string; sizeOption: (v: number) => string; firstPage: string; }; list: { pending: string; unread: string; emptyNone: string; emptyMissing: string; firstPage: string; }; lineCard: { remove: string; removeLabel: (name: string) => string; removed: (name: string) => string; undo: string; retry: string; amount: string; removeFailed: string; undoFailed: string; restored: string; }; undo: { remove: string; removeLabel: (label: string) => string; undo: string; undoLabel: (label: string) => string; removed: (label: string) => string; restored: string; }; timeline: { empty: string; activity: string; }; editTable: { cellLabel: (row: string, col: string) => string; saved: string; saving: string; failed: string; retry: string; }; compare: { item: string; result: string; different: string; same: string; onlyOne: string; }; disclosure: { expand: string; collapse: string; expandLabel: (name: string) => string; collapseLabel: (name: string) => string; }; stat: { unit: string; share: (n: number) => string; }; edit: { label: string; editLabel: (title: string) => string; cancel: string; save: string; saving: string; hiddenValue: string; failed: string; failedText: string; }; activity: { title: string; empty: string; }; splitPane: { label: string; start: string; even: string; end: string; sections: string; }; photo: { failed: (alt: string) => string; pending: string; }; gallery: { label: (name: string) => string; slide: string; prev: string; next: string; position: string; show: (i: number) => string; alt: (name: string, i: number, total: number) => string; }; rail: { fallback: string; prev: (name: string) => string; next: (name: string) => string; pages: (name: string) => string; page: (i: number) => string; }; photoManager: { title: string; description: string; upload: string; uploading: string; count: (v: number, limit: number) => string; full: (limit: number) => string; up: string; down: string; first: string; replace: string; remove: string; cover: string; image: (i: number) => string; action: (i: number, what: string) => string; list: (name: string) => string; alt: (name: string, i: number) => string; pickAdd: string; pickReplace: string; moved: (i: number, to: number) => string; coverSet: (i: number) => string; removed: (i: number, total: number) => string; coverNow: (i: number) => string; replaced: (i: number) => string; uploaded: (i: number, total: number) => string; replaceFailed: (i: number) => string; missed: (done: number, missed: number, total: number) => string; busy: string; notPhoto: string; notPhotoDetail: (kinds?: string) => string; unreadable: string; unreadableDetail: string; overLimit: string; overLimitDetail: (limit: number) => string; failed: string; saveFailed: string; retry: string; retryOne: (file: string) => string; dismiss: string; dismissOne: (file: string) => string; reload: string; reloaded: string; landed: (landed: number, total: number) => string; removeTitle: (i: number) => string; removeBody: string; removeCoverMoves: (i: number) => string; cancel: string; empty: string; }; chart: { total: string; }; confirm: { close: string; abort: string; aborting: string; pending: string; irreversible: string; race: string; typeLabel: (text: string) => string; typeMismatch: string; }; form: { save: string; cancel: string; pending: string; close: string; leaveTitle: string; leaveBody: string; leaveStay: string; leaveGo: string; }; drawer: { close: (title: string) => string; menuOpen: string; menuClose: string; reset: string; result: (count: number) => string; applied: (count: number) => string; }; stickyBar: { expand: string; collapse: string; list: string; clear: string; remove: string; removeNamed: (name: string) => string; less: (name: string) => string; more: (name: string) => string; locked: (name: string, reason: string) => string; changed: (count: number) => string; }; leave: { title: string; body: string; stay: string; go: string; }; menu: { label: string; empty: string; }; rowMenu: { label: (name: string) => string; }; toast: { region: string; close: string; pending: string; }; alert: { remove: string; removeNamed: (name: string) => string; removeAll: (count: number) => string; reload: string; }; errorSummary: { title: (count: number) => string; hint: string; item: (label: string, message: string) => string; }; command: { retry: string; failed: string; failedBody: string; refresh: string; }; empty: { reset: string; firstPage: string; value: string; }; errorState: { \"404\": { title: string; description: string; }; \"403\": { title: string; description: string; }; \"500\": { title: string; description: string; }; unknown: string; prefix: (code: string) => string; home: string; previous: string; }; countBadge: { label: (count: number) => string; max: (max: number) => string; }; skeleton: { label: string; of: (what: string) => string; }; nav: { loading: string; main: string; open: string; close: string; dialog: string; collapse: string; expand: string; }; progress: { uploading: (name: string) => string; }; busyNote: { steps: (a: number, b: number) => string; elapsed: (s: number) => string; abort: string; aborting: string; }; mark: { yes: string; no: string; }; breadcrumb: string; stepper: { label: string; done: string; now: string; error: string; todo: string; }; prevNext: { label: string; prev: string; next: string; of: (value: number, total: number) => string; }; footer: { label: string; }; userMenu: string; price: { won: (value: number) => string; }; quote: { gone: string; }; format: { number: (v: number) => string; }; }"
+    useCrumbLast:
+      entry: "."
+      source: "components/nav/Breadcrumb.tsx"
+      signature: ["() => string | undefined"]
+    useFocusInHeader:
+      entry: "."
+      source: "components/layout/page-vars.ts"
+      signature: ["(ref: RefObject<HTMLElement | null>) => void"]
+    useInstantSearch:
+      entry: "."
+      source: "components/behavior/use-instant-search.ts"
+      signature:
+        - "<T>({ rows, total, size, currentQ, localMatch, onServer, }: { rows: T[]; total: number; size: number; currentQ: string | undefined; localMatch: ((row: T, q: string) => boolean) | null; onServer: (q: string) => void; }) => { rows: T[]; total: number; localQ: string; onInput: (q: string) => void; cancel: () => void; }"
+    useLeaveGuard:
+      entry: "."
+      source: "components/behavior/leave-guard-store.ts"
+      signature:
+        - "(options: UseLeaveGuardOptions) => { clear: () => void; release: () => void | undefined; done: (href: string, mode?: NavigateMode, after?: () => void) => void; }"
+    useLineCard:
+      entry: "."
+      source: "components/table/LineCard.tsx"
+      signature: ["() => { isBusy: boolean; name: string; }"]
+    useListQuery:
+      entry: "./next"
+      source: "components/next/use-list-query.tsx"
+      signature:
+        - "({ history, searchKey, ...options }?: ListQueryOptions) => { pathname: string; params: ReadonlyURLSearchParams; isPending: boolean; hrefWith: (changes: QueryChanges, o?: { keepPage?: boolean; }) => string; set: (changes: QueryChanges, o?: { keepPage?: boolean; history?: \"replace\" | \"push\"; }) => void; refresh: () => void; }"
+    useNavBusy:
+      entry: "."
+      source: "components/behavior/nav-busy.ts"
+      signature: ["(isPending: boolean) => void"]
+    useNavLocation:
+      entry: "."
+      source: "components/nav/current.ts"
+      signature: ["() => NavLocationValue | null"]
+    useNotify:
+      entry: "."
+      source: "components/notice/use-notify.ts"
+      signature: ["() => typeof notify"]
+    usePageVar:
+      entry: "."
+      source: "components/layout/page-vars.ts"
+      signature:
+        - "(name: PageVar, ref: RefObject<HTMLElement | null>, isActive?: boolean) => void"
+    useReady:
+      entry: "."
+      source: "components/behavior/use-ready.ts"
+      signature: ["() => boolean"]
+    useReducedMotion:
+      entry: "."
+      source: "components/behavior/use-reduced-motion.ts"
+      signature: ["() => boolean"]
+    useSave:
+      entry: "."
+      source: "components/behavior/use-save.ts"
+      signature:
+        - "<B>({ send, doneMessage, failed, refresh, focus, onReject, }: { send: (body: B, key: string) => Promise<SaveResult>; doneMessage?: string; failed: SaveProblem; refresh?: () => void; focus?: \"field\" | \"summary\"; onReject?: (problem: SaveProblem) => boolean | void; }) => { errors: SaveErrors; setErrors: Dispatch<SetStateAction<SaveErrors>>; isPending: boolean; result: SaveNotice | null; setResult: Dispatch<SetStateAction<SaveNotice | null>>; run: (form: HTMLFormElement | null, read: (errs: SaveErrors) => B, afterOk?: () => void) => Promise<void>; }"
+    useScope:
+      entry: "."
+      source: "components/core/scope.tsx"
+      signature: ["() => ScopeValue"]
+    useSearchField:
+      entry: "."
+      source: "components/behavior/use-instant-search.ts"
+      signature:
+        - "(urlField: string | undefined, all?: string) => { value: string; field: string | undefined; patch: (f?: string) => { field: string | null; }; change: (f: string, q: string, go: (p: { q: string; field: string | null; }) => void) => void; }"
+    useSearchText:
+      entry: "."
+      source: "components/behavior/use-search-text.ts"
+      signature:
+        - "({ value, field, onInstant, debounceMs, }: { value: string | undefined; field?: string; onInstant?: (q: string, field: string) => void; debounceMs?: number; }) => { text: string; inputRef: RefObject<HTMLInputElement | null>; onChange: (v: string) => void; onCompositionEnd: (e: { currentTarget: { value: string; }; }) => void; flush: () => void; changeField: (next: string) => void; clear: () => void; cancel: (q?: string) => void; }"
+    useTheme:
+      entry: "."
+      source: "components/behavior/use-theme.tsx"
+      signature:
+        - "() => { mode: ModeChoice; theme: ResolvedMode; setMode: (mode: ModeChoice) => void; }"
+    useTimeZone:
+      entry: "."
+      source: "components/behavior/aria-router.tsx"
+      signature: ["() => string"]
+    useWidth:
+      entry: "."
+      source: "components/behavior/use-reduced-motion.ts"
+      signature: ["(ref: RefObject<HTMLElement | null>) => number"]
+  functions:
+    OTPField:
+      entry: "."
+      source: "components/input/OTPField.tsx"
+      signature:
+        - "({ label, description, errorMessage, isRequired, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled, isPending, name, form, value, defaultValue, onChange, maxLength, onComplete, onBlur, id, ...rest }: OTPFieldProps) => JSX.Element"
+    afterMenusClose:
+      entry: "."
+      source: "components/behavior/refocus.ts"
+      signature: ["(fn: () => void) => () => void"]
+    anyDirty:
+      entry: "."
+      source: "components/behavior/leave-guard-store.ts"
+      signature: ["() => boolean"]
+    clipText:
+      entry: "."
+      source: "components/nav/Breadcrumb.tsx"
+      signature: ["(text: string, max: number) => string"]
+    createTheme:
+      entry: "./theme"
+      source: "components/theme/create-theme.ts"
+      signature: ["(options: CreateThemeOptions) => Theme"]
+    createThemeScript:
+      entry: "."
+      source: "components/behavior/theme.ts"
+      signature: ["({ storageKey, colors }: ThemeConfig) => string"]
+    currentHref:
+      entry: "."
+      source: "components/nav/current.ts"
+      signature:
+        - "(hrefs: readonly string[], pathname: string, search?: URLSearchParams | string) => string | null"
+    dateRangeText:
+      entry: "."
+      source: "components/input/date-text.ts"
+      signature:
+        - "(from: string | null | undefined, to: string | null | undefined) => string"
+    dateText:
+      entry: "."
+      source: "components/input/date-text.ts"
+      signature: ["(iso: string | null | undefined) => string"]
+    fieldsOf:
+      entry: "."
+      source: "components/behavior/forms.ts"
+      signature: ["(form: HTMLFormElement) => (name: string) => string"]
+    firstGrapheme:
+      entry: "."
+      source: "components/text/Avatar.tsx"
+      signature: ["(name: string) => string"]
+    fitQuantity:
+      entry: "."
+      source: "components/input/QuantityField.tsx"
+      signature:
+        - "(v: number, { min, max, step }: { min: number; max?: number; step: number; }, to?: \"near\" | \"up\" | \"down\") => number"
+    focusFirstError:
+      entry: "."
+      source: "components/behavior/forms.ts"
+      signature: ["(form: HTMLElement | null) => boolean"]
+    formatBytes:
+      entry: "."
+      source: "components/input/file-check.ts"
+      signature: ["(n: number) => string"]
+    generate:
+      entry: "./theme"
+      source: "components/theme/generate.ts"
+      signature: ["(seed0: string, mode: Mode, off?: Set<Rule>) => Generated"]
+    hrefWith:
+      entry: "."
+      source: "components/behavior/list-query.ts"
+      signature:
+        - "(path: string, params: QueryRecord | URLSearchParams, changes: QueryChanges, opts?: HrefOptions) => string"
+    keepFor:
+      entry: "."
+      source: "components/behavior/list-query.ts"
+      signature:
+        - "(params: QueryRecord, name?: string, resetOnChange?: readonly string[]) => Record<string, string>"
+    leaveTo:
+      entry: "."
+      source: "components/behavior/leave-guard-store.ts"
+      signature: ["(href: string) => void"]
+    listBack:
+      entry: "."
+      source: "components/behavior/list-back.ts"
+      signature:
+        - "(raw: string | string[] | undefined, fallback: string, allow?: readonly string[]) => string"
+    measure:
+      entry: "./theme"
+      source: "components/theme/generate.ts"
+      signature:
+        - "(R: Roles, mode: Mode, ctx?: { gray: boolean; sH: number; seed: string; }) => [string, string][]"
+    mergeCopy:
+      entry: "."
+      source: "components/copy/copy-context.tsx"
+      signature: ["(over: CopyOverrides, base?: Copy) => Copy"]
+    one:
+      entry: "."
+      source: "components/behavior/list-query.ts"
+      signature: ["(v: string | string[] | undefined) => string | undefined"]
+    pageCountOf:
+      entry: "."
+      source: "components/behavior/list-query.ts"
+      signature: ["(page: { total: number; size: number; }) => number"]
+    pageOf:
+      entry: "."
+      source: "components/behavior/list-query.ts"
+      signature: ["(params: QueryRecord, key?: string) => number"]
+    pageWindow:
+      entry: "."
+      source: "components/table/Pagination.tsx"
+      signature:
+        - "(page: number, count: number, siblings?: number) => (number | \"gap\")[]"
+    parseAmount:
+      entry: "."
+      source: "components/input/AmountInput.tsx"
+      signature:
+        - "(text: string, { maxFractionDigits, maxDigits }?: { maxFractionDigits?: number | undefined; maxDigits?: number | undefined; }) => { value: number | null; problem?: AmountProblem; limit?: number; }"
+    refocusAfterOverlay:
+      entry: "."
+      source: "components/behavior/refocus.ts"
+      signature:
+        - "(opener: HTMLElement | null | undefined, overlay?: Element | null) => void"
+    requestLeave:
+      entry: "."
+      source: "components/behavior/leave-guard-store.ts"
+      signature: ["(go: () => void) => void"]
+    themeToCss:
+      entry: "./theme"
+      source: "components/theme/create-theme.ts"
+      signature:
+        - "(theme: Pick<Theme, \"light\" | \"dark\"> & Partial<Theme>, { name }?: CssOptions) => string"
+    timeText:
+      entry: "."
+      source: "components/input/date-text.ts"
+      signature: ["(text: string | null | undefined) => string"]
+    withFrom:
+      entry: "."
+      source: "components/behavior/list-back.ts"
+      signature: ["(href: string, path: string, query: string) => string"]
+  tokens:
+    source: "components/tokens/tokens.json"
+    density:
+      - "--kui-c-h"
+      - "--kui-c-h-sm"
+      - "--kui-c-fs"
+      - "--kui-c-lh"
+      - "--kui-c-px"
+      - "--kui-c-px-sm"
+      - "--kui-c-g"
+      - "--kui-i-h"
+      - "--kui-i-fs"
+      - "--kui-i-lh"
+      - "--kui-i-px"
+      - "--kui-t"
+      - "--kui-t-lh"
+      - "--kui-s"
+      - "--kui-s-lh"
+      - "--kui-b"
+      - "--kui-b-lh"
+      - "--kui-x"
+      - "--kui-x-lh"
+      - "--kui-card-p"
+      - "--kui-row-h"
+      - "--kui-row-py"
+      - "--kui-row-px"
+      - "--kui-row-fs"
+      - "--kui-row-lh"
+      - "--kui-ch-fs"
+      - "--kui-ch-lh"
+      - "--kui-ch-py"
+      - "--kui-ch-px"
+      - "--kui-k"
+      - "--kui-sec"
+      - "--kui-gut"
+      - "--kui-dlg"
+    radius:
+      - "--kui-c-r"
+      - "--kui-i-r"
+      - "--kui-card-r"
+      - "--kui-ch-r"
+      - "--kui-dlg-r"
+    fixed:
+      - "--kui-z-sticky"
+      - "--kui-z-header"
+      - "--kui-z-progress"
+      - "--kui-page-max"
+      - "--kui-wide-max"
+      - "--kui-text-max"
+      - "--kui-form-max"
+      - "--kui-prose-max"
+      - "--kui-weight-title"
+      - "--kui-weight-strong"
+      - "--kui-weight-control"
+    runtime:
+      source: "components/styles/tokens.css"
+      names:
+        - "--kui-header-h"
+        - "--kui-float-h"
+        - "--kui-top-h"
+        - "--kui-toast-h"
+        - "--kui-screen-h"
+  roles:
+    source: "components/theme/generate.ts · components/theme/darren.ts"
+    spec: "docs/명세/01-테마.md 2"
+    names:
+      - "accent"
+      - "accent-foreground"
+      - "accent-hover"
+      - "accent-soft"
+      - "accent-soft-foreground"
+      - "accent-soft-hover"
+      - "action"
+      - "action-foreground"
+      - "action-hover"
+      - "backdrop"
+      - "background"
+      - "band"
+      - "band-bg"
+      - "border"
+      - "chrome-line"
+      - "control-bg"
+      - "control-line"
+      - "danger"
+      - "danger-fill"
+      - "danger-fill-foreground"
+      - "danger-fill-hover"
+      - "danger-foreground"
+      - "danger-soft"
+      - "danger-soft-foreground"
+      - "default"
+      - "default-foreground"
+      - "default-soft"
+      - "default-soft-foreground"
+      - "empty-border"
+      - "field-background"
+      - "field-border"
+      - "field-foreground"
+      - "field-placeholder"
+      - "focus"
+      - "foreground"
+      - "hover"
+      - "info-foreground"
+      - "info-soft"
+      - "link"
+      - "lite"
+      - "muted"
+      - "nav-active"
+      - "nav-foreground"
+      - "nav-icon"
+      - "overlay"
+      - "overlay-shadow"
+      - "page"
+      - "panel"
+      - "press"
+      - "press-border"
+      - "row-hover"
+      - "segment"
+      - "sel"
+      - "sel-border"
+      - "separator"
+      - "success"
+      - "success-foreground"
+      - "success-soft"
+      - "success-soft-foreground"
+      - "surface"
+      - "surface-secondary"
+      - "surface-tertiary"
+      - "th-foreground"
+      - "warning"
+      - "warning-foreground"
+      - "warning-soft"
+      - "warning-soft-foreground"
+x-planned:
+  description: "만들지 않는 부품 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다"
+  components:
+    Tree:
+      number: 47
+      name: "트리"
+      status: "만들지 않음 · 자리만"
+      reason: "부품 목록 「해당 없음」(쓰는 화면 없음)이고 견본에 그려져 있지 않다."
+      evidence:
+        - "docs/명세/30-표와-목록.md 「47 Tree — 트리」"
+        - "docs/부품-목록.md 「47 Tree」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+    ContextMenu:
+      number: 111
+      name: "오른쪽 누름 메뉴"
+      status: "만들지 않음 · 자리만"
+      reason: "부품 목록 111 「해당 없음」(쓰는 화면 없음), 견본에도 그리지 않았습니다(`견본.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 줄의 동작은 RowMenu(40)를 씁니다."
+      evidence:
+        - "docs/명세/60-이동-글.md 「111 ContextMenu — 오른쪽 누름 메뉴」"
+        - "docs/부품-목록.md 「111 ContextMenu」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+    ProgressCircle:
+      number: 113
+      name: "진행 원"
+      status: "만들지 않음 · 자리만"
+      reason: "부품 목록 113 「해당 없음」(쓰는 화면 없음 · 처리 중 표시로 충분), 견본에도 그림이 없다."
+      evidence:
+        - "docs/명세/50-창-알림-상태.md 「113 ProgressCircle — 진행 원」"
+        - "docs/부품-목록.md 「113 ProgressCircle」 줄 — 해당 없음"
+        - "docs/W1-첫일.md 3절 「부품은 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
+        - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 부품 목록)"
+# ── 만들어진 절 끝 ──
