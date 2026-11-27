@@ -3,6 +3,14 @@ import type { Part } from "../registry"
 const group = "화면 없는 동작"
 export const BEHAVIOR: Part[] = [
   {
+    no: "100",
+    slug: "aria-router",
+    name: "AriaRouter · AppLink · RouteAnnouncer",
+    title: "링크 잇기 · 한국어",
+    group,
+    load: () => import("../_demos/aria-router"),
+  },
+  {
     no: "104",
     slug: "attempt-key",
     name: "useAttemptKey",

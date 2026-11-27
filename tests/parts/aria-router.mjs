@@ -1,0 +1,191 @@
+// 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 시험 줄 · UC-100 · 05 60·70-34
+import { holdScripts } from "../behavior-lib.mjs"
+import { hydrated, settle } from "../overlay-lib.mjs"
+
+const ASK = '[data-leave="screen"]'
+const start = async (t) => {
+  await t.open()
+  await hydrated(t, '[data-testid="menu"]')
+  await t.page.evaluate(() => (window.__same = 1))
+}
+const same = (t) => t.page.evaluate(() => window.__same === 1)
+const atMark = (t) => t.page.waitForURL("**/parts/mark")
+const menuItem = async (t, trigger, label) => {
+  await t.$(`@${trigger}`).click()
+  const item = t.page.getByRole("menuitem", { name: label })
+  await item.waitFor()
+  await item.click()
+}
+
+export default {
+  slug: "aria-router",
+  tests: {
+    "UC-100-01 주소 있는 메뉴 항목 · 안쪽 글 링크 · 링크 단추 — 앱 이동, 문서 새로 부름 0":
+      async (t) => {
+        for (const go of [
+          (x) => menuItem(x, "menu", "표시 견본으로"),
+          (x) => x.$("@inner").click(),
+          (x) => x.$("@button-link").click(),
+        ]) {
+          await start(t)
+          await go(t)
+          await atMark(t)
+          await t.page.locator("h1").filter({ hasText: "Mark" }).waitFor()
+          t.ok(await same(t), "같은 문서")
+        }
+      },
+    "UC-100-02 적던 글이 있으면 메뉴 항목(누름이 클릭보다 먼저) · 링크에도 떠날 때 안내 · 화면 그대로":
+      async (t) => {
+        for (const go of [
+          (x) => menuItem(x, "dirty-menu", "표시 견본으로"),
+          (x) => x.$("@dirty-link").click(),
+        ]) {
+          await start(t)
+          await t.$("@router-memo").fill("문 앞에 놓아 주십시오")
+          await t.wait(100)
+          await go(t)
+          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await settle(t)
+          t.eq(new URL(t.page.url()).pathname, "/parts/aria-router", "그대로")
+          t.eq(
+            await t.$("@router-memo").inputValue(),
+            "문 앞에 놓아 주십시오",
+            "글 그대로"
+          )
+          await t.$(`${ASK} [data-slot="confirm-action"]`).click()
+          await atMark(t)
+          t.ok(await same(t), "떠나기는 앱 이동")
+        }
+      },
+    "UC-100-03 링크 부품을 주지 않은 앱 — 안쪽 링크가 <a>로 문서를 새로 부름":
+      async (t) => {
+        await start(t)
+        await t.$("@plain").click()
+        await atMark(t)
+        await t.page.waitForLoadState("load")
+        t.ok(!(await same(t)), "새 문서")
+      },
+    "UC-100-04 브라우저 언어가 영어여도 서버와 브라우저 모두 ko-KR · react-aria 글도 한국어":
+      Object.assign(
+        async (t) => {
+          const html = await (
+            await t.page.request.get(`${t.base}/parts/aria-router`, {
+              headers: { "accept-language": "en-US,en" },
+            })
+          ).text()
+          const server = [
+            ...html.matchAll(/role="spinbutton"[^>]*aria-label="([^"]+)"/g),
+          ]
+            .map((m) => m[1])
+            .concat(
+              [
+                ...html.matchAll(/aria-label="([^"]+)"[^>]*role="spinbutton"/g),
+              ].map((m) => m[1])
+            )
+          await start(t)
+          t.eq(
+            await t.page.evaluate(() => navigator.language),
+            "en-US",
+            "브라우저 언어"
+          )
+          const client = await t.page
+            .locator('[data-testid="date"] [role="spinbutton"]')
+            .evaluateAll((a) => a.map((x) => x.getAttribute("aria-label")))
+          t.ok(client.length >= 3, `구획 ${client.length}`)
+          t.ok(
+            client.every((x) => !/year|month|day/i.test(x ?? "")),
+            `영어 없음 ${client}`
+          )
+          t.ok(
+            client.some((x) => /년/.test(x ?? "")),
+            `한국어 구획 ${client}`
+          )
+          t.ok(server.length >= 3, "서버 HTML의 구획")
+          t.eq(
+            [...new Set(server)].sort(),
+            [...new Set(client)].sort(),
+            "서버 = 브라우저"
+          )
+        },
+        { context: { locale: "en-US" } }
+      ),
+    "UC-100-06 Enter는 앱 이동 · 가운데 누름 · ⌘/Ctrl 누름은 새 탭(지금 화면 그대로)":
+      async (t, { ctx }) => {
+        await start(t)
+        // 웹킷(Playwright)의 가운데 누름은 지금 탭을 옮겨 버린다(브라우저 흉내 — 부품 밖) — 보조 키 누름만 잰다
+        const hows =
+          t.engine === "webkit" ? ["modifier"] : ["middle", "modifier"]
+        for (const how of hows) {
+          const tab = ctx
+            .waitForEvent("page", { timeout: 4000 })
+            .catch(() => null)
+          if (how === "middle") await t.$("@inner").click({ button: "middle" })
+          else await t.$("@inner").click({ modifiers: ["ControlOrMeta"] })
+          const p = await tab
+          // 웹킷(Playwright)은 보조 누름의 새 탭을 만들지 않는다 — 앱 이동이 아니라는 것(지금 화면 · 같은 문서)만 잰다
+          if (p) {
+            await p.waitForLoadState("commit")
+            t.ok(/\/parts\/mark$/.test(p.url()), `${how} 새 탭 ${p.url()}`)
+            await p.close()
+          } else t.eq(t.engine, "webkit", `${how} 새 탭이 열리지 않음`)
+          await t.wait(300)
+          t.ok(await same(t), `${how} 같은 문서`)
+          t.eq(
+            new URL(t.page.url()).pathname,
+            "/parts/aria-router",
+            `${how} 지금 화면 그대로`
+          )
+        }
+        await t.$("@inner").focus()
+        await t.page.keyboard.press("Enter")
+        await atMark(t)
+        t.ok(await same(t), "Enter는 앱 이동")
+      },
+    "바깥 · 새 탭 링크는 <a> 그대로(앱 이동 아님)": async (t) => {
+      await start(t)
+      t.eq(await t.$("@new-tab").getAttribute("target"), "_blank", "새 탭")
+      t.eq(
+        await t.$("@out").getAttribute("href"),
+        "https://example.com/",
+        "바깥"
+      )
+    },
+    "UC-100-07 · 05 60·70-34 이동 뒤 제목을 한 번 읽음 · 초점을 옮기지 않음":
+      async (t) => {
+        await start(t)
+        const live = t.page.locator('[data-slot="route-announcer"]')
+        t.eq(await live.getAttribute("role"), "status", "읽는 자리")
+        t.eq((await live.textContent()).trim(), "", "첫 그림에는 읽지 않음")
+        await t.$("@inner").click()
+        await atMark(t)
+        await t.page.waitForFunction(() =>
+          document
+            .querySelector('[data-slot="route-announcer"]')
+            ?.textContent?.includes("Mark")
+        )
+        t.eq(
+          (await live.textContent()).trim(),
+          (await t.page.locator("h1").textContent()).trim(),
+          "새 화면의 제목"
+        )
+        t.ok(
+          await t.page.evaluate(() => document.activeElement?.tagName !== "H1"),
+          "초점은 제목으로 옮기지 않음"
+        )
+      },
+    "UC-100-08 붙기 전에 안쪽 링크를 누름 — 브라우저가 그 주소로 감": async (
+      t
+    ) => {
+      const release = await holdScripts(
+        t,
+        "/parts/aria-router",
+        '[data-testid="inner"]'
+      )
+      await t.page.unrouteAll({ behavior: "ignoreErrors" })
+      await t.$("@inner").click({ noWaitAfter: true })
+      await atMark(t)
+      await t.page.locator("h1").filter({ hasText: "Mark" }).waitFor()
+      void release
+    },
+  },
+}
