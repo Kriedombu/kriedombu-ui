@@ -399,7 +399,7 @@ export const ko = {
     failedBody: "잠시 뒤 다시 시도해 주십시오.",
     refresh: "화면 새로고침",
   },
-  empty: { reset: "필터 초기화", firstPage: "첫 페이지로" },
+  empty: { reset: "필터 초기화", firstPage: "첫 페이지로", value: "값 없음" },
   errorState: {
     "404": {
       title: "페이지를 찾을 수 없습니다",

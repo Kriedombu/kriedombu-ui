@@ -10,4 +10,12 @@ export const TEXT: Part[] = [
     group,
     load: () => import("../_demos/truncate"),
   },
+  {
+    no: "86",
+    slug: "num",
+    name: "Num · EmptyValue",
+    title: "숫자 글 · 빈 값",
+    group,
+    load: () => import("../_demos/num"),
+  },
 ]
