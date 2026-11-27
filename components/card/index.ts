@@ -21,3 +21,8 @@ export {
   type LinkTilesProps,
 } from "./LinkCard.tsx"
 export { StatTiles, type StatTile, type StatTilesProps } from "./StatTiles.tsx"
+export {
+  ProductCard,
+  type ProductCardProps,
+  type ProductPhoto,
+} from "./ProductCard.tsx"

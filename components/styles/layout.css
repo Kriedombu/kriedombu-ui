@@ -108,13 +108,18 @@
       --_min: 240px;
     }
   }
+  /* 칸마다 두 줄(링크 구역 · 값 구역)을 격자와 나눠 쓴다 — 같은 줄 상품 카드의 값 줄이 맞는다(50 · UC-50-08).
+     한 덩이 카드는 두 줄에 걸친다 */
   .kui-card-grid-item {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     min-width: 0;
   }
   .kui-card-grid-item > * {
-    flex: 1 1 auto;
+    grid-row: 1 / -1;
+    min-width: 0;
   }
   /* Columns — 1열에서 count열로 */
   .kui-columns {

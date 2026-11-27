@@ -19,6 +19,14 @@ export const CARD: Part[] = [
     load: () => import("../_demos/link-card"),
   },
   {
+    no: "50",
+    slug: "product-card",
+    name: "ProductCard",
+    title: "상품 카드",
+    group,
+    load: () => import("../_demos/product-card"),
+  },
+  {
     no: "52",
     slug: "stat-tiles",
     name: "StatTiles",
