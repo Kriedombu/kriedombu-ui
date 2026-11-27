@@ -7,7 +7,8 @@
 //     CLAUDE.md를 잎 판으로 바꿨는지(「[템플릿 전용]」 표시 · 규칙 7 템플릿 문장이 없고 「## 파생 기록」 표가 있다) ·
 //     이월(docs/이월.md에 이월 장부의 「열림」 ID가 모두 — 장부가 없는 기계면 건너뜀 · scripts/lib/ledger.mjs) ·
 //     리서치 산출물(규칙 2 — docs/시안-대장.md: 갤러리 둘 이상 · 원본 링크가 있는 줄 9건 이상 / docs/decisions.md: 사용자 「판정」 줄)
-//   두 모드 모두 — lib/site.ts의 preset이 프리셋 대장(lib/presets/registry.json)에 있는지(backlog 30 · B39) ·
+//   두 모드 모두 — 견본 화면 대장(app/(sample)/_sample/registry.ts)과 견본 화면 파일 · 시험 · 셸(80 · 81 · 82)이 맞는지
+//     (보일러플레이트의 프리셋 대장 검사를 바꿔 남김 — W1-첫일 5절 5) ·
 //     잎에 남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(견본 · 프리셋 견본)을 부르지 않는지(backlog 31 · B38)
 // 사용: pnpm check:residue (gate에 들어 있다)
 import { createHash } from "node:crypto"
@@ -92,17 +93,112 @@ for (const f of ["app", "components"]
     )
 }
 
-// 5. 프리셋 — lib/site.ts의 preset이 대장에 있나(없으면 셸이 그려지지 않는다). 대장과 변형 컴포넌트는 잎에도 남는다
-const REGISTRY = "lib/presets/registry.json"
-const presetId = existsSync("lib/site.ts")
-  ? read("lib/site.ts").match(/^\s*preset:\s*["'`]([^"'`]+)["'`]/m)?.[1]
-  : undefined
-if (!existsSync(REGISTRY)) failures.push(`프리셋 대장이 없다 — ${REGISTRY}`)
-else if (!presetId) failures.push("lib/site.ts에 preset 값이 없다")
-else if (!JSON.parse(read(REGISTRY)).presets.some((p) => p.id === presetId))
-  failures.push(
-    `lib/site.ts의 preset「${presetId}」이 대장(${REGISTRY})에 없다`
+// 5. 견본 화면 대장 — 프리셋 대장(보일러플레이트 backlog 30 · B39)을 이 레포의 견본 화면 대장으로 바꿔 남긴다(W1-첫일 5절 5 「프리셋」)
+//    대장 = app/(sample)/_sample/registry.ts의 SCREENS(첫 화면 목차 · 검토 막대 · 공통 시험이 읽는 표). 셸은 프로젝트에 남는 것이라
+//    견본 앱은 80 · 81 · 82의 뼈대로 그린다
+//    가. 대장 줄의 주소(path · steps)마다 견본 화면 파일(page.tsx)이 있다
+//    나. 견본 화면 파일(app/(sample)/screens/**/page.tsx)마다 대장 줄이 있다 — 대장 밖 화면은 목차 · 시험에 잡히지 않는다
+//    다. 대장 줄마다 시험 파일(tests/screens/<slug>.mjs)이 있다
+//    라. 셸 — 웹 견본 레이아웃은 WebShell(80 StickyHeader · 82 Footer), 어드민은 AdminShell(81 SideNav)로 그린다
+const SCREEN_REG = "app/(sample)/_sample/registry.ts"
+const SCREEN_DIR = "app/(sample)/screens"
+// 파일 → 주소 꼴(경로 묶음 「(…)」은 주소에 없고, [이름]은 한 칸)
+const routeOf = (f) =>
+  "/" +
+  path
+    .relative("app/(sample)", path.dirname(f))
+    .split(path.sep)
+    .filter((s) => !/^\(.+\)$/.test(s))
+    .join("/")
+const routeRe = (r) =>
+  new RegExp(
+    "^" +
+      r
+        .split("/")
+        .map((s) =>
+          /^\[.+\]$/.test(s) ? "[^/]+" : s.replace(/[.*+?^${}()|\\]/g, "\\$&")
+        )
+        .join("/") +
+      "$"
   )
+if (!existsSync(SCREEN_REG))
+  failures.push(`견본 화면 대장이 없다 — ${SCREEN_REG}`)
+else {
+  // 줄 = slug에 글자 값이 있는 객체(타입 선언 「slug: string」은 줄이 아니다)
+  const rows = [
+    ...read(SCREEN_REG).matchAll(/\{[^{}]*\bslug:\s*["'`][^{}]*\}/g),
+  ].map(([body]) => ({
+    slug: body.match(/\bslug:\s*["'`]([^"'`]+)["'`]/)?.[1],
+    urls: [
+      body.match(/\bpath:\s*["'`]([^"'`]+)["'`]/)?.[1],
+      ...[
+        ...(body.match(/\bsteps:\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(
+          /["'`]([^"'`]+)["'`]/g
+        ),
+      ].map((m) => m[1]),
+    ]
+      .filter(Boolean)
+      .map((u) => u.split(/[?#]/)[0]),
+  }))
+  if (!rows.length) failures.push(`견본 화면 대장에 줄이 없다 — ${SCREEN_REG}`)
+  const pages = walk(SCREEN_DIR)
+    .filter((f) => path.basename(f) === "page.tsx")
+    .map((f) => ({ f, re: routeRe(routeOf(f)) }))
+  for (const r of rows) {
+    if (!r.slug || !r.urls.length) {
+      failures.push(
+        `견본 화면 대장의 줄에 slug · path가 없다 — ${SCREEN_REG} (${r.slug ?? "slug 없음"})`
+      )
+      continue
+    }
+    for (const u of r.urls)
+      if (!pages.some((p) => p.re.test(u)))
+        failures.push(
+          `견본 화면 대장 ${r.slug}의 주소 ${u}에 화면 파일이 없다 — ${SCREEN_DIR}/…/page.tsx`
+        )
+    if (!existsSync(`tests/screens/${r.slug}.mjs`))
+      failures.push(
+        `견본 화면 대장 ${r.slug}의 시험 파일이 없다 — tests/screens/${r.slug}.mjs`
+      )
+  }
+  for (const p of pages)
+    if (!rows.some((r) => r.urls.some((u) => p.re.test(u))))
+      failures.push(
+        `대장 밖 견본 화면 — ${p.f} (${SCREEN_REG}에 줄 · steps를 더하거나 화면을 지운다)`
+      )
+  const SHELLS = [
+    [
+      `${SCREEN_DIR}/(web)/layout.tsx`,
+      "WebShell",
+      "app/(sample)/_sample/web-shell.tsx",
+      ["StickyHeader", "Footer"],
+    ],
+    [
+      `${SCREEN_DIR}/admin/layout.tsx`,
+      "AdminShell",
+      "app/(sample)/_sample/admin-shell.tsx",
+      ["SideNav"],
+    ],
+  ]
+  for (const [layout, shell, file, parts] of SHELLS) {
+    if (!existsSync(layout) || !new RegExp(`<${shell}\\b`).test(read(layout)))
+      failures.push(`견본 셸 — ${layout}이 ${shell}로 그리지 않는다`)
+    const imports = existsSync(file)
+      ? [
+          ...read(file).matchAll(
+            /import\s*\{([^}]*)\}\s*from\s*["']kriedombu-ui["']/g
+          ),
+        ]
+          .flatMap((m) => m[1].split(","))
+          .map((s) => s.trim())
+      : []
+    for (const part of parts)
+      if (!imports.includes(part))
+        failures.push(
+          `견본 셸 — ${file}이 kriedombu-ui의 ${part}를 부르지 않는다(셸은 80 · 81 · 82의 뼈대로)`
+        )
+  }
+}
 
 // 6. 템플릿 전용 — 잎은 지운다(목록은 scripts/lib/template-only.mjs — 파생 시험 check:derive와 같은 목록).
 //    대장(lib/presets/registry.json) · lib/presets/index.ts · 변형 컴포넌트(components/presets)는 남는다
