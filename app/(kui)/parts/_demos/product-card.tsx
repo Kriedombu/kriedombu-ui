@@ -1,23 +1,26 @@
 "use client"
 
 import { useState } from "react"
-import { CardGrid, ProductCard, QuantityField, StatusBadge } from "kriedombu-ui"
+import {
+  CardGrid,
+  Price,
+  ProductCard,
+  QuantityField,
+  StatusBadge,
+  useCopy,
+} from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
-const won = (n: number) => `${n.toLocaleString("ko-KR")}원`
-
-/** 84 Price가 오기 전의 값 줄 — 풀이는 늘 다음 줄 */
-function Price({ value, unit }: { value: number; unit?: string }) {
+/** 값 자리는 84 Price — 풀이(묶음 · 부가세)는 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
+function Won({ value, unit }: { value: number; unit?: string }) {
+  const copy = useCopy()
   return (
-    <p style={{ margin: 0, display: "grid", gap: 2 }} data-testid="price">
-      <span style={{ fontWeight: 600, overflowWrap: "anywhere" }}>
-        {won(value)}
-      </span>
-      <span style={{ fontSize: "var(--kui-x)", color: "var(--muted)" }}>
-        {unit ?? "묶음 · 부가세 별도"}
-      </span>
-    </p>
+    <Price
+      data-testid="price"
+      value={copy.price.won(value)}
+      note={unit ?? "묶음 · 부가세 별도"}
+    />
   )
 }
 const Notice = ({ children }: { children: React.ReactNode }) => (
@@ -73,7 +76,7 @@ export default function ProductCardDemo() {
             spec="220×190×90mm · 1묶음 20개"
             photo={{ src: "/icon.svg", loading: "eager" }}
             badges={<Stock />}
-            price={<Price value={24000} />}
+            price={<Won value={24000} />}
             action={<Qty name="골판지 박스 2호(소)" />}
           />
           <ProductCard
@@ -101,7 +104,7 @@ export default function ProductCardDemo() {
               </>
             }
             price={
-              <Price value={31000} unit="묶음 · 개당 3,100원 · 부가세 별도" />
+              <Won value={31000} unit="묶음 · 개당 3,100원 · 부가세 별도" />
             }
           />
           <ProductCard
@@ -109,14 +112,14 @@ export default function ProductCardDemo() {
             href="#p-en"
             name={EN60}
             photo={{ src: null }}
-            price={<Price value={42000} />}
+            price={<Won value={42000} />}
           />
           <ProductCard
             data-testid="broken"
             href="#p-broken"
             name="OPP 투명 테이프 48mm"
             photo={{ src: "/no-such-photo.png" }}
-            price={<Price value={42000} />}
+            price={<Won value={42000} />}
           />
         </CardGrid>
       </Section>
@@ -128,7 +131,7 @@ export default function ProductCardDemo() {
             name="에어캡 롤 1m"
             photo={{ src: "/icon.svg" }}
             badges={<Stock out />}
-            price={<Price value={18000} />}
+            price={<Won value={18000} />}
             action={<Qty name="에어캡 롤 1m" out />}
           />
           <ProductCard
@@ -155,14 +158,14 @@ export default function ProductCardDemo() {
               href="#p-big"
               name={KO60}
               photo={{ src: "/icon.svg" }}
-              price={<Price value={123456789012} />}
+              price={<Won value={123456789012} />}
               action={<Qty name="큰 값" />}
             />
             <ProductCard
               href="#p-big2"
               name="라벨"
               photo={{ src: "/icon.svg" }}
-              price={<Price value={9000} />}
+              price={<Won value={9000} />}
             />
           </CardGrid>
         </div>

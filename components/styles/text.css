@@ -1,5 +1,26 @@
 @layer kriedombu.components {
-  /* 글과 값(명세 60의 83-88 · 112 · 118 · 119). 85 Truncate · Wrap의 모양은 overlay-base.css에 먼저 있다 */
+  /* 글과 값(명세 60의 83-88 · 112 · 118 · 119) */
+
+  /* 85 Truncate · Wrap — 이 파일은 맨 뒤에 읽힌다. 여러 줄 꼴은 :where로 단독 선택자 무게(0,1,0)에 두어
+     문맥 규칙(.kui-product-name .kui-truncate 등 — 앞 파일들)이 overlay-base.css에 있던 때처럼 이긴다 */
+  .kui-truncate {
+    display: inline-block;
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: bottom;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-truncate:where([data-lines="many"]) {
+    display: -webkit-inline-box;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+  }
+  .kui-wrap {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
 
   /* 83 제목 · 구역 머리 — 사이 8 × 16, 줄바꿈되면 세로 8. 부모 480 이하에서 행동 자리는 한 줄 같은 폭 칸 */
   .kui-page-head {

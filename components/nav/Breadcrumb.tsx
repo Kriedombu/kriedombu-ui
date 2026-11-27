@@ -23,7 +23,8 @@ export type BreadcrumbProps = DomProps & {
   label?: string
 }
 
-// 마지막 칸의 글 — 상단바(레이아웃)는 화면의 자료를 모르므로 작은 바깥 저장소로 잇는다. 패키지 사본이 둘이면 깨진다(피어 하나)
+// 마지막 칸의 글 — 상단바(레이아웃)는 화면의 자료를 모르므로 작은 바깥 저장소로 잇는다. 패키지 사본이 둘이면 깨진다(피어 하나 —
+// 설치 검사 check:copies가 kriedombu-ui 두 벌을 잡는다)
 let last: string | undefined
 const subs = new Set<() => void>()
 const put = (v: string | undefined) => {

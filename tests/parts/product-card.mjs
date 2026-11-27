@@ -162,6 +162,23 @@ export default [
             t.ok(h <= lh * 2 + 0.5, `${s} 두 줄 ${h}`)
             t.ok(w <= (await t.rect(s)).right + 0.5, `${s} 카드 안`)
           }
+          // 이름 칸은 블록 상자로 제목 폭을 채운다(짧은 이름도 — 85 여러 줄 꼴보다 50의 규칙이 이긴다)
+          for (const s of ["@box", "@broken"]) {
+            const [d, w, full] = await t
+              .$(s)
+              .locator(".kui-product-name")
+              .evaluate((h) => {
+                const n = h.querySelector(".kui-truncate")
+                return [
+                  getComputedStyle(n).display,
+                  n.getBoundingClientRect().width,
+                  h.getBoundingClientRect().width,
+                ]
+              })
+            // 파이어폭스는 -webkit-box를 flow-root로 적는다
+            t.ok(!/inline/.test(d), `${s} 블록 상자 ${d}`)
+            t.near(w, full, 0.5, `${s} 제목 폭을 채움`)
+          }
           await t.page.waitForFunction(() =>
             document
               .querySelector('[data-testid="long"] [data-slot="truncate"]')
@@ -203,6 +220,33 @@ export default [
               e.querySelector(".kui-product-buy").getBoundingClientRect().top,
             ])
           t.near(buy - link, 8, 0.5, "링크와 값 구역 사이 --k(촘촘 8)")
+        },
+      "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
+        async (t) => {
+          for (const w of [1280, 360]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            const ys = []
+            for (const s of ["@box", "@long", "@en", "@broken"]) {
+              const [slot, value, note] = await t
+                .$(s)
+                .locator(".kui-product-price > *")
+                .evaluate((p) => [
+                  p.getAttribute("data-slot"),
+                  p.querySelector(".kui-price-value").getBoundingClientRect(),
+                  p.querySelector(".kui-price-note").getBoundingClientRect(),
+                ])
+              t.eq(slot, "price", `${w} ${s} 84`)
+              t.ok(note.top >= value.bottom - 0.5, `${w} ${s} 풀이는 다음 줄`)
+              ys.push(value.top)
+            }
+            // 같은 줄의 넷은 넓은 폭에서(좁은 폭은 두 열이라 줄이 갈림)
+            if (w === 1280)
+              t.ok(
+                Math.max(...ys) - Math.min(...ys) < 0.5,
+                `${w} 금액 줄 ${ys}`
+              )
+          }
         },
       "UC-50-09 · 14 부모 328 두 열 · 12자리 값 · 넘침 0": async (t) => {
         for (const w of [1280, 360]) {

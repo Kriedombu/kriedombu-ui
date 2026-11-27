@@ -3,7 +3,7 @@
 // 50 ProductCard — 상품 카드(명세 40의 50 · 05 40-4 · 40-5 · 40-6)
 // 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 테두리 · 바탕 · 안 여백 없음(판정 2A)
 // 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
-// 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시)
+// 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
 import { useId, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -36,7 +36,7 @@ export type ProductCardProps = DomProps & {
   spec?: ReactNode
   /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5) */
   badges?: ReactNode
-  /** 값 묶음 또는 손님 · 승인 전 안내 */
+  /** 값 묶음(84 Price) 또는 손님 · 승인 전 안내 */
   price?: ReactNode
   /** 값 아래(수량 칸 등) — 링크 밖 */
   action?: ReactNode

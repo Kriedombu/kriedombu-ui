@@ -123,22 +123,4 @@
     flex: none;
     margin-inline-start: auto;
   }
-  .kui-truncate {
-    display: inline-block;
-    max-width: 100%;
-    min-width: 0;
-    vertical-align: bottom;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .kui-truncate[data-lines="many"] {
-    display: -webkit-inline-box;
-    -webkit-box-orient: vertical;
-    white-space: normal;
-  }
-  .kui-wrap {
-    overflow-wrap: anywhere;
-    word-break: keep-all;
-  }
 }

@@ -83,11 +83,24 @@ export default [
           "읽는 자리 0"
         )
       },
-      "모양 — 65 위험 · 링크는 둘레 글색 + 밑줄 · 올리면 본문색 · 높이 24":
+      "모양 — 65 위험 · 링크는 75 TextLink(inherit · 혼자 선) · 둘레 글색 + 밑줄 · 목록 글 크기 · 올리면 본문색 · 높이 24":
         async (t) => {
           await t.open({ theme: "web" })
           await submit(t)
           const a = `${SUM} a`
+          const link = await t
+            .$(a)
+            .evaluate((e) => [
+              e.getAttribute("data-slot"),
+              e.getAttribute("data-tone"),
+              e.hasAttribute("data-standalone"),
+              e.hasAttribute("data-inline-target"),
+            ])
+          t.eq(link, ["text-link", "inherit", true, false], "75 TextLink")
+          for (const p of ["font-size", "line-height", "font-weight"])
+            t.eq(await t.css(a, p), await t.css(`${SUM} ul`, p), `목록 글 ${p}`)
+          t.eq(await t.css(a, "text-underline-offset"), "2px", "밑줄 띄움 2")
+          t.eq(await t.css(a, "padding-top"), "2px", "위아래 2")
           t.eq(
             await t.$(`${SUM} [data-slot="alert"]`).getAttribute("data-tone"),
             "danger",
