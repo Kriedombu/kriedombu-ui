@@ -1,0 +1,226 @@
+// 4A 안내 한 장 — 명세 70 4A의 시험 줄(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 틀 공통
+import { countRsc } from "../behavior-lib.mjs"
+import {
+  addressCheck,
+  begin,
+  destinationCheck,
+  hydrated,
+  stateTests,
+  until,
+} from "./_lib.mjs"
+
+const box = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom }
+    })
+
+export default {
+  slug: "frame-4a",
+  path: "/screens/notice?kind=404",
+  tests: {
+    ...stateTests(),
+    "UC-4A-01 404 셸 밖 — 큰 숫자 → 제목 → 설명 → 단추(위 16 — 68 page · 70:347의 8과 다름은 05 줄) · 글 최대 400 · 위아래 48 · 좌우 16 · 전체 높이":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const err = '[data-slot="error-state"]'
+        const code = await box(t, `${err} .kui-error-code`)
+        const title = await box(t, `${err} h1`)
+        const text = await box(t, `${err} .kui-error-text`)
+        const acts = await box(t, `${err} .kui-error-actions`)
+        t.ok(code.y < title.y && title.y < text.y && text.y < acts.y, "차례")
+        const gap = acts.y - text.bottom
+        // 68 page는 사이 8 + 위 16 = 24(50:495). 70:347 「위 8」과 다름은 05 줄 — 완료 꼴(앱)이 같은 값인지 잰다
+        t.near(gap, 24, 1, "단추 줄 위(68 page)")
+        await t.open({ kind: "done" })
+        const dt = await box(t, '[data-slot="notice-one"] h1 + p')
+        const da = await box(
+          t,
+          '[data-slot="notice-one"] [data-slot="button-group"]'
+        )
+        t.near(da.y - dt.bottom, gap, 1, "완료 꼴도 같은 간격")
+        await t.open()
+        const inner = await box(t, `${err} .kui-error-in`)
+        t.ok(inner.w <= 400.5, `글 폭 ${inner.w}`)
+        const pad = await t.$(err).evaluate((el) => {
+          const s = getComputedStyle(el)
+          return [s.paddingTop, s.paddingLeft]
+        })
+        t.eq(pad, ["48px", "16px"], "위아래 48 · 좌우 16(촘촘)")
+        const h = await box(t, err)
+        const top = await t.page.evaluate(() =>
+          parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue(
+              "--kui-top-h"
+            ) || "0"
+          )
+        )
+        t.near(h.h, 900 - top, 1, "전체 높이(화면 − 위 띠)")
+      },
+    "UC-4A-02 제목 h1이 「오류 404 — 」로 읽히고 큰 숫자는 aria-hidden": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      t.eq(await t.page.locator("h1").count(), 1, "h1 하나")
+      const name = await t.page.locator("h1").evaluate((h) => h.textContent)
+      t.ok(name.startsWith("오류 404 — "), `제목 ${name}`)
+      t.eq(
+        await t.$(".kui-error-code").getAttribute("aria-hidden"),
+        "true",
+        "큰 숫자"
+      )
+      t.eq(
+        await t.page.locator("main#main[tabindex='-1']").count(),
+        1,
+        "main 하나"
+      )
+    },
+    "UC-4A-03 완료 — 위 작은 글 「접수번호」(--x · muted · tabular-nums) · 큰 숫자 없음":
+      async (t) => {
+        await begin(t)
+        await t.open({ kind: "done" })
+        const p = t.page.locator('[data-slot="notice-one"] p').first()
+        t.eq(await p.textContent(), "접수번호 A-012", "위 글")
+        const s = await p.evaluate((el) => {
+          const c = getComputedStyle(el)
+          return [c.fontSize, c.fontVariantNumeric]
+        })
+        t.eq(s, ["12px", "tabular-nums"], "작은 글 · 숫자 폭")
+        t.eq(await t.page.locator(".kui-error-code").count(), 0, "큰 숫자 없음")
+        const [o, h] = [
+          await box(t, '[data-slot="notice-one"] p'),
+          await box(t, "h1"),
+        ]
+        t.ok(o.y < h.y, "위 글이 제목 위")
+      },
+    "UC-4A-04 오류 → 다시 시도 두 번 — 받기 한 번 · 아이콘 한 바퀴 · 주 단추는 채움(오른쪽)":
+      async (t) => {
+        await begin(t)
+        await t.open({ kind: "500" })
+        const btn = t.page.getByRole("button", { name: "다시 시도" })
+        await hydrated(t, '[data-slot="error-state"] button')
+        t.ok(
+          await btn.evaluate(
+            (b) =>
+              b.closest("[data-variant]")?.dataset.variant === "primary" ||
+              b.dataset.variant === "primary"
+          ),
+          "주 단추 채움"
+        )
+        const home = await box(t, '[data-slot="error-state"] a')
+        const retry = await btn.boundingBox()
+        t.ok(home.x < retry.x, "보조 왼쪽 · 주 오른쪽")
+        const rsc = countRsc(t.page)
+        await btn.click()
+        await btn.click({ force: true })
+        await t.wait(1500)
+        t.eq(rsc.n, 1, "다시 받기 한 번")
+      },
+    "UC-4A-05 권한 없음 — 같은 틀 · 단추 둘(보조 왼쪽 · 주 오른쪽)": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open({ kind: "403" })
+      const b = t.page.locator(
+        '[data-slot="error-state"] .kui-error-actions > *'
+      )
+      t.eq(await b.count(), 2, "단추 둘")
+      const [a, c] = [
+        await b.nth(0).boundingBox(),
+        await b.nth(1).boundingBox(),
+      ]
+      t.ok(a.x < c.x, "보조 왼쪽")
+      t.eq(await b.nth(1).textContent(), "홈으로", "주 오른쪽 홈으로")
+    },
+    "UC-4A-07 긴 제목 60자 · 375 · 320 — 넘침 0 · 세로 스크롤 0 · 단추 같은 폭으로 꽉 참":
+      async (t) => {
+        await begin(t)
+        for (const w of [375, 320]) {
+          await t.page.setViewportSize({ width: w, height: 667 })
+          await t.open({ state: "long" })
+          const m = await t.page.evaluate(() => ({
+            x:
+              document.documentElement.scrollWidth -
+              document.documentElement.clientWidth,
+            y: document.documentElement.scrollHeight - window.innerHeight,
+          }))
+          t.eq(m.x, 0, `${w} 가로 넘침`)
+          t.ok(m.y <= 0, `${w} 세로 스크롤 ${m.y}`)
+          const b = t.page.locator(
+            '[data-slot="error-state"] .kui-error-actions .kui-button'
+          )
+          const [a, c] = [
+            await b.nth(0).boundingBox(),
+            await b.nth(1).boundingBox(),
+          ]
+          t.near(a.width, c.width, 1, `${w} 같은 폭`)
+        }
+      },
+    "UC-4A-08 완료에서 새로고침 — 같은 완료 · 보내는 요청 0": async (t) => {
+      await begin(t)
+      await t.open({ kind: "done" })
+      const sent = []
+      t.page.on("request", (r) => r.method() === "POST" && sent.push(r.url()))
+      await t.page.reload({ waitUntil: "load" })
+      t.eq(
+        await t.page.locator("h1").textContent(),
+        "접수를 마쳤습니다",
+        "같은 완료"
+      )
+      t.eq(sent.length, 0, "다시 보내지 않음")
+    },
+    "UC-4A-09 들어오면 제목에 초점 → Tab 보조 → 주": async (t) => {
+      await begin(t)
+      await t.open()
+      await until(t, () => document.activeElement?.tagName === "H1")
+      await t.page.keyboard.press("Tab")
+      t.eq(
+        (
+          await t.page.evaluate(() => document.activeElement?.textContent)
+        )?.trim(),
+        "뒤로",
+        "보조"
+      )
+      await t.page.keyboard.press("Tab")
+      t.eq(
+        (
+          await t.page.evaluate(() => document.activeElement?.textContent)
+        )?.trim(),
+        "홈으로",
+        "주"
+      )
+    },
+    "UC-4A-10 자바스크립트 끔 — 글과 「홈으로」 링크가 그대로 동작": async (
+      t,
+      { ctx }
+    ) => {
+      const browser = ctx.browser()
+      const off = await browser.newContext({
+        javaScriptEnabled: false,
+        locale: "ko-KR",
+      })
+      const page = await off.newPage()
+      try {
+        await page.goto(`${t.base}/screens/notice?kind=404`)
+        t.ok(
+          (await page.locator("h1").textContent()).includes(
+            "페이지를 찾을 수 없습니다"
+          ),
+          "글"
+        )
+        await page.getByRole("link", { name: "홈으로" }).click()
+        await page.waitForURL(/\/screens\/products/)
+        t.ok((await page.locator("h1").count()) === 1, "옮긴 화면")
+      } finally {
+        await off.close()
+      }
+    },
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
+    "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
+  },
+}
