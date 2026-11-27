@@ -35,6 +35,14 @@ export const TEXT: Part[] = [
     load: () => import("../_demos/lists"),
   },
   {
+    no: "88",
+    slug: "avatar",
+    name: "Avatar · Person",
+    title: "얼굴 사진 · 사람",
+    group,
+    load: () => import("../_demos/avatar"),
+  },
+  {
     no: "112",
     slug: "code-kbd",
     name: "Code · Kbd",

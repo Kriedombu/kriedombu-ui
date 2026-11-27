@@ -99,6 +99,81 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* 88 얼굴 사진 — 모서리 8(9B), 바탕 강조색 옅은 칸, 글자 --x 500 */
+  .kui-avatar {
+    box-sizing: border-box;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    color: var(--accent-soft-foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-avatar[data-size="sm"] {
+    width: 24px;
+    height: 24px;
+  }
+  .kui-avatar[data-size="md"] {
+    width: 32px;
+    height: 32px;
+  }
+  .kui-avatar[data-size="text"] {
+    width: calc(var(--kui-b-lh) + var(--kui-x-lh));
+    height: calc(var(--kui-b-lh) + var(--kui-x-lh));
+  }
+  .kui-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+  .kui-avatar-fallback svg {
+    width: min(16px, 66%);
+    height: min(16px, 66%);
+  }
+  .kui-avatar-img {
+    object-fit: cover;
+  }
+  .kui-person {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-k);
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: middle;
+  }
+  .kui-person-text {
+    display: grid;
+    min-width: 0;
+  }
+  .kui-person-name {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: anywhere;
+  }
+  .kui-person-desc {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .kui-avatar {
+      border: 1px solid CanvasText;
+    }
+  }
+
   /* 112 코드 글(바탕 없음 · 둘레 글 크기) · 글쇠(높이 24 · 좌우 8 · 1px 투명 테두리) */
   .kui-code {
     font-family: var(

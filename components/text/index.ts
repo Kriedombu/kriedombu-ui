@@ -1,3 +1,11 @@
+export {
+  Avatar,
+  Person,
+  firstGrapheme,
+  type AvatarProps,
+  type AvatarSize,
+  type PersonProps,
+} from "./Avatar.tsx"
 export { Code, Kbd, type CodeProps, type KbdProps } from "./Code.tsx"
 export {
   BulletList,
