@@ -8,8 +8,10 @@
 // - 글 맞추기: 우리 요소의 글 마디 · 입력 값 · 자리 글을 견본 것(목록.json 「글」)으로 바꾼 뒤 찍는다 — 수가 같은 갈래만.
 //   견본과 견본 앱의 보기 글이 달라 생기는 폭 · 글자 차이를 빼고 모양(상자 · 바탕 · 테두리 · 모서리 · 글꼴 크기 · 색 · 아이콘)을 본다
 // - 견줌: 왼쪽 위를 맞춰 겹친 화소 비교(브라우저 캔버스 · 새 의존성 없음 — scripts/lib/visual.mjs comparePng)
-//   화소 문턱 PIXEL(기본 0.1 — pixelmatch 기본값과 같은 YIQ 거리) · 다른 화소 비율 문턱 RATIO(기본 0.02) · 크기 차 문턱 SIZE(기본 2px)
-//   🔴 RATIO · SIZE는 명세에 근거가 없다 — 만든 쪽 제안이고 사람이 정할 것(docs/게이트-기록.md 그림 비교 줄에 잰 값)
+//   화소 문턱 PIXEL(기본 0.1 — pixelmatch 기본값과 같은 YIQ 거리) · 다른 화소 비율 문턱 RATIO(기본 0.002) · 크기 차 문턱 SIZE(기본 0px)
+//   🔴 RATIO · SIZE는 명세에 근거가 없다(00-공통 10.7은 「견본에서 승인한 모양과」뿐) — 만든 쪽 제안이고 사람이 정할 것. 잰 값(2026-11-28):
+//      같은 입력 두 번 = 0(바이트까지 같음) · 같은 모양 짝(1 테두리 단추 · 3 · 8 · 13 오류 칸 · 21 · 51 …) ≤ 0.05% ·
+//      가장 작은 실제 차이(69 경고 배지 — 글색만 #7a5212 → #8f662b) 0.55% → 그 사이 0.2%. 크기 차 1px도 모두 실제 차이(75 글 링크 17 → 16)라 0
 // - 실패(1): 문턱을 넘은 짝 · 우리 선택자가 요소 하나가 아님 · 기준 그림이 없음. 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import {
   existsSync,
@@ -44,8 +46,8 @@ const TMP = path.resolve(
   process.env.VISUAL_TMP ?? path.join(os.tmpdir(), "kriedombu-ui-visual")
 )
 const PIXEL = Number(process.env.PIXEL ?? 0.1)
-const RATIO = Number(process.env.RATIO ?? 0.02)
-const SIZE = Number(process.env.SIZE ?? 2)
+const RATIO = Number(process.env.RATIO ?? 0.002)
+const SIZE = Number(process.env.SIZE ?? 0)
 const PARTS = process.env.PARTS?.split(",")
 
 const manifestPath = path.join(BASE_DIR, MANIFEST)
