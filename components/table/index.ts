@@ -29,6 +29,7 @@ export {
   type EditableTableProps,
   type RowStatus,
 } from "./EditableTable.tsx"
+export { ListPanel, type ListPanelProps } from "./ListPanel.tsx"
 export { List, ListRow, type ListProps, type ListRowProps } from "./List.tsx"
 export { Timeline, type TimelineItem, type TimelineProps } from "./Timeline.tsx"
 export {

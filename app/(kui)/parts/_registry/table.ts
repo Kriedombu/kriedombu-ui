@@ -75,6 +75,14 @@ export const TABLE: Part[] = [
     load: () => import("../_demos/editable-table"),
   },
   {
+    no: "화면2r",
+    slug: "list-panel",
+    name: "ListPanel",
+    title: "목록 판",
+    group,
+    load: () => import("../_demos/list-panel"),
+  },
+  {
     no: "117",
     slug: "value-compare",
     name: "ValueCompare",

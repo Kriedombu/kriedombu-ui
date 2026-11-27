@@ -359,6 +359,12 @@
   .kui-cell-end-value {
     min-width: 0;
   }
+  /* 칸 끝 작은 링크 — 눌리는 자리 24 */
+  .kui-cell-end-action > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
   .kui-cell-end-action {
     flex: none;
     margin-inline-start: auto;
@@ -1535,6 +1541,44 @@
   @media (forced-colors: active) {
     .kui-etable-input {
       border-color: CanvasText;
+    }
+  }
+
+  /* ── 화면2r ListPanel — 도구 줄 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 260(부모 640 아래 꽉) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
+  .kui-listing {
+    container: kui / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-listing-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: var(--kui-i-fs);
+  }
+  .kui-listing-tools [data-slot="search-field"] {
+    width: 260px;
+    max-width: 100%;
+  }
+  .kui-listing-sort {
+    display: flex;
+    margin-inline-start: auto;
+  }
+  .kui-listing-conds {
+    min-height: 32px;
+    min-width: 0;
+  }
+  .kui-listing-body {
+    min-width: 0;
+  }
+  /* 판 안의 표 · 줄 목록은 좌우 끝까지(견본 부품.css:409) */
+  @container kui (max-width: 639.98px) {
+    .kui-listing-tools [data-slot="search-field"] {
+      width: 100%;
     }
   }
 }
