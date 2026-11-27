@@ -1,0 +1,107 @@
+// 39 DataTable — 표(좁으면 줄 목록). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
+// 서버가 줄 · 칸 요소를 만들면 스트림 중에 줄이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
+// 원본: 대런 어드민 kit/data-table.tsx:37-344 · 웹 kit/responsive-table.tsx:27-125
+import type { ReactNode } from "react"
+
+import type { DomProps } from "../core/dom-props.ts"
+import { DataTableView } from "./DataTableView.tsx"
+import {
+  nextSort,
+  type Column,
+  type TableSort,
+  type ViewColumn,
+} from "./table-types.ts"
+
+export type DataTableProps<T extends { id: string }> = DomProps & {
+  /** 표와 줄 목록의 접근 이름 */
+  label: string
+  columns: Column<T>[]
+  rows: readonly T[]
+  /** 지금 정렬 — sort · defaultSort · onSortChange · sortHref가 다 없으면 정렬 머리를 그리지 않는다. 정렬은 앱(서버)이 한다 */
+  sort?: TableSort
+  defaultSort?: TableSort
+  onSortChange?: (sort: TableSort) => void
+  /** 정렬을 링크로 — 자바스크립트 없이도 된다(05 30-7). 이동은 replace(05 70-7) */
+  sortHref?: (sort: TableSort) => string
+  /** 끝 열에 40 RowMenu */
+  rowMenu?: (row: T) => ReactNode
+  /** 줄 이름 — 선택 · 줄 메뉴가 있으면 필수(05 30-5) */
+  rowName?: (row: T) => string
+  /** 줄이 없을 때 — 기본 67 */
+  empty?: ReactNode
+  isLoading?: boolean
+  /** 뼈대 줄 수 — 페이지 크기를 넘긴다(대런 10) */
+  skeletonRows?: number
+  /** 부모 640 아래 — list 줄 목록 · scroll 가로 넘김 */
+  narrow?: "list" | "scroll"
+  /** 줄 목록 한 칸 — 없으면 열에서 만든다 */
+  listItem?: (row: T) => ReactNode
+  /** 이보다 좁으면 표 안에서 넘김 */
+  minWidth?: number
+  /** 지금 줄(상세 패널과 이어진 줄) */
+  currentId?: string
+  selectionMode?: "none" | "multiple"
+  selectedKeys?: readonly string[]
+  defaultSelectedKeys?: readonly string[]
+  onSelectionChange?: (keys: string[]) => void
+  /** card = 바깥 테두리 + 모서리 · flush = 판 안 */
+  variant?: "card" | "flush"
+}
+
+export function DataTable<T extends { id: string }>({
+  columns,
+  rows,
+  rowMenu,
+  rowName,
+  listItem,
+  sortHref,
+  sort,
+  defaultSort,
+  selectionMode = "none",
+  ...rest
+}: DataTableProps<T>) {
+  if ((selectionMode !== "none" || rowMenu) && !rowName)
+    throw new Error("DataTable: 선택이나 줄 메뉴가 있으면 rowName이 필요합니다")
+  // 함수(cell)는 클라이언트로 넘기지 않는다
+  const cols = columns.map(
+    (c) =>
+      Object.fromEntries(
+        Object.entries(c).filter(([k]) => k !== "cell")
+      ) as ViewColumn
+  )
+  const now = sort ?? defaultSort
+  // 열마다 머리를 누르면 갈 곳(next)과 줄 목록의 정렬 메뉴가 갈 두 방향
+  const sortHrefs = sortHref
+    ? Object.fromEntries(
+        columns
+          .filter((c) => c.isSortable)
+          .map((c) => [
+            c.id,
+            {
+              next: sortHref(nextSort(now, c.id)),
+              ascending: sortHref({ column: c.id, direction: "ascending" }),
+              descending: sortHref({ column: c.id, direction: "descending" }),
+            },
+          ])
+      )
+    : undefined
+  return (
+    <DataTableView
+      {...rest}
+      columns={cols}
+      rows={rows.map((r) => ({
+        id: r.id,
+        name: rowName?.(r),
+        cells: columns.map((c) => c.cell(r)),
+        menu: rowMenu?.(r),
+        item: listItem?.(r),
+      }))}
+      hasMenu={Boolean(rowMenu)}
+      sort={sort}
+      defaultSort={defaultSort}
+      sortHrefs={sortHrefs}
+      canSort={Boolean(sort || defaultSort || rest.onSortChange || sortHref)}
+      selectionMode={selectionMode}
+    />
+  )
+}

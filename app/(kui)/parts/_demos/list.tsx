@@ -1,0 +1,141 @@
+// 42 List — 서버 컴포넌트 견본
+import { List, ListRow, Panel, StatusBadge, Tag } from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+const P = "/parts/list"
+const orders = (link: boolean) => [
+  <ListRow
+    key="a"
+    data-testid={link ? "row-link" : "row-read"}
+    href={link ? `${P}?o=1` : undefined}
+    title="OR-1124-03 · 이중골 택배 박스 A-12 외 3건"
+    description="2026.11.24 · 나란상사"
+    meta="1,284,500원"
+    isMetaStrong
+  />,
+  <ListRow
+    key="b"
+    href={link ? `${P}?o=2` : undefined}
+    title="OR-1124-02 · 냉장 배송용 은박 보냉 박스"
+    description="2026.11.24"
+    meta={<StatusBadge tone="info">출고 준비</StatusBadge>}
+  />,
+  <ListRow
+    key="c"
+    href={link ? `${P}?o=3` : undefined}
+    title="OR-1123-11 · 불투명 폴리 봉투(대) 외 12건"
+    description="2026.11.23"
+    meta="4,920,000원"
+    isMetaStrong
+  />,
+]
+
+export default function ListDemo() {
+  return (
+    <>
+      <Section id="variants" title="plain · card · flush — 누르는 줄">
+        <div className="demo-col">
+          <List data-testid="plain" label="최근 주문(plain)">
+            {orders(true)}
+          </List>
+          <List data-testid="card" label="최근 주문(card)" variant="card">
+            {orders(true)}
+          </List>
+          <Panel title="최근 주문" data-testid="flush-panel">
+            <List data-testid="flush" label="최근 주문(flush)" variant="flush">
+              {orders(true)}
+            </List>
+          </Panel>
+        </div>
+      </Section>
+      <Section id="read" title="읽는 줄(card) · 한 줄">
+        <div className="demo-col">
+          <List data-testid="read-card" label="주문 품목" variant="card">
+            {orders(false)}
+          </List>
+          <List data-testid="one" label="한 줄" variant="card">
+            <ListRow title="크라프트 쇼핑백 무지(중)" meta="87,000원" />
+          </List>
+        </div>
+      </Section>
+      <Section id="notice" title="공지 — 이름만 링크 · 안 읽음 · 중요 배지">
+        <h3 id="notice-title" className="text-sm font-semibold">
+          공지사항
+        </h3>
+        <List data-testid="notice" aria-labelledby="notice-title">
+          <ListRow
+            data-testid="unread"
+            titleHref={`${P}?n=1`}
+            title="설 연휴 배송 일정 안내"
+            meta="2026.11.25"
+            isUnread
+            badge={<Tag>중요</Tag>}
+          />
+          <ListRow
+            data-testid="read"
+            titleHref={`${P}?n=2`}
+            title="11월 정기 점검 안내"
+            meta="2026.11.20"
+          />
+        </List>
+      </Section>
+      <Section id="notes" title="상태 글 · 모두 있는 줄 · 하나도 없는 줄">
+        <List data-testid="notes" label="담은 품목" variant="card">
+          <ListRow
+            data-testid="full"
+            badge={<Tag>묶음</Tag>}
+            title="냉동 보관용 아이스팩 대형"
+            description="10개 묶음"
+            note="재고가 3개 남았습니다"
+            noteTone="warning"
+            meta="58,000원"
+          />
+          <ListRow
+            data-testid="danger"
+            title="감열 라벨지 100×150"
+            note="판매가 중지되어 주문할 수 없습니다"
+            noteTone="danger"
+          />
+          <ListRow data-testid="bare" title="크라프트 쇼핑백" />
+        </List>
+      </Section>
+      <Section id="long" title="긴 글 · 큰 금액">
+        <List data-testid="long" label="긴 글" variant="card">
+          <ListRow
+            href={`${P}?l=1`}
+            title={KO60}
+            description={EN60}
+            meta="120,000,000,000원"
+            isMetaStrong
+          />
+          <ListRow title={EN60} meta={KO60} />
+        </List>
+      </Section>
+      <Section id="empty" title="줄 0개 — 기본 빈 글 · 앱의 글">
+        <List data-testid="empty" label="빈 목록" />
+        <List
+          data-testid="empty-app"
+          label="빈 목록"
+          empty={<p>담은 상품이 없습니다.</p>}
+        />
+      </Section>
+      <Section id="widths" title="부모 561 · 560 · 559 · 360">
+        <div className="demo-scroll" data-scroll-x="">
+          {[561, 560, 559, 360].map((w) => (
+            <div key={w} className="demo-box" style={{ width: w }}>
+              <List data-testid={`w-${w}`} label={`폭 ${w}`} variant="card">
+                <ListRow
+                  href={`${P}?w=${w}`}
+                  title="OR-1124-03 · 이중골 택배 박스 A-12 외 3건"
+                  description="2026.11.24"
+                  meta="120,000,000,000원"
+                />
+              </List>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </>
+  )
+}

@@ -1,0 +1,294 @@
+"use client"
+
+// 42-2 LineCard — 담은 줄 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
+// 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 알림 줄(05 30-3 — 담은 줄은 목록 위). 업무 값은 앱이 채운다
+// 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 견본 되살림-A.jsx:265-305 · 부품.css:245-248 · 259
+import { Trash2 } from "lucide-react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
+
+import { AppLink } from "../behavior/aria-router.tsx"
+import { useReady } from "../behavior/use-ready.ts"
+import { Button } from "../button/Button.tsx"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { StatusIcon } from "../status/StatusIcon.tsx"
+
+export type LineCardLine = { id: string; name: string }
+type Result = boolean | void
+
+export type LineCardListProps = DomProps & {
+  /** 목록 이름 */
+  label: string
+  lines: readonly LineCardLine[]
+  renderLine: (line: LineCardLine) => ReactNode
+  /** false(또는 던짐)면 줄을 남기고 실패 줄을 보인다 */
+  onRemove: (id: string) => Promise<Result> | Result
+  /** false(또는 던짐)면 되살리지 않고 실패를 알림 줄에 보인다(05 30-17) */
+  onUndo: (id: string) => Promise<Result> | Result
+  /** 저장 중인 줄 — 모든 줄의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
+  busyId?: string | null
+  empty?: ReactNode
+}
+
+type LineContext = {
+  line: LineCardLine
+  isBusy: boolean
+  remove: () => void
+  failed: boolean
+}
+const Ctx = createContext<LineContext | null>(null)
+
+/** 줄 안에서 — 저장 중인지(수량 칸을 읽기 전용으로) */
+export function useLineCard() {
+  const c = useContext(Ctx)
+  return { isBusy: c?.isBusy ?? false, name: c?.line.name ?? "" }
+}
+
+export function LineCardList({
+  label,
+  lines,
+  renderLine,
+  onRemove,
+  onUndo,
+  busyId = null,
+  empty,
+  ...rest
+}: LineCardListProps) {
+  const copy = useCopy().lineCard
+  const [removed, setRemoved] = useState<LineCardLine | null>(null)
+  const [undoFailed, setUndoFailed] = useState(false)
+  const [restored, setRestored] = useState(false)
+  const [failed, setFailed] = useState<string[]>([])
+  const working = useRef(new Set<string>())
+  const focusTo = useRef<string | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+
+  // 그린 뒤 초점 — 줄이 빠지거나 돌아온 다음
+  useEffect(() => {
+    const to = focusTo.current
+    if (!to) return
+    const el =
+      to === "undo"
+        ? root.current?.querySelector<HTMLElement>("[data-line-undo]")
+        : root.current?.querySelector<HTMLElement>(
+            `[data-line-remove="${CSS.escape(to)}"]`
+          )
+    if (!el) return
+    focusTo.current = null
+    el.focus()
+  }, [lines, removed])
+
+  const remove = async (line: LineCardLine) => {
+    if (busyId !== null || working.current.has(line.id)) return
+    working.current.add(line.id)
+    const at = lines.findIndex((l) => l.id === line.id)
+    let ok: Result = false
+    try {
+      ok = await onRemove(line.id)
+    } catch {
+      ok = false
+    }
+    working.current.delete(line.id)
+    if (ok === false) {
+      setFailed((f) => [...f, line.id])
+      return
+    }
+    setFailed((f) => f.filter((x) => x !== line.id))
+    const next = lines[at + 1] ?? lines[at - 1]
+    focusTo.current = next ? next.id : "undo"
+    setUndoFailed(false)
+    setRestored(false)
+    setRemoved(line)
+  }
+  const undo = async () => {
+    if (!removed || working.current.has("undo")) return
+    working.current.add("undo")
+    let ok: Result = false
+    try {
+      ok = await onUndo(removed.id)
+    } catch {
+      ok = false
+    }
+    working.current.delete("undo")
+    if (ok === false) {
+      setUndoFailed(true)
+      return
+    }
+    focusTo.current = removed.id
+    setRemoved(null)
+    setRestored(true)
+  }
+
+  const said = removed
+    ? `${copy.removed(removed.name)}${undoFailed ? ` ${copy.undoFailed}` : ""}`
+    : restored
+      ? copy.restored
+      : ""
+  return (
+    <div
+      {...domProps(rest)}
+      ref={root}
+      data-slot="line-card-list"
+      className="kui-lines-box"
+    >
+      {/* 알림 글은 늘 있고 단추는 그 밖(살아 있는 영역에 누를 것을 넣지 않는다) */}
+      <div className="kui-lines-notice" data-shown={removed ? "" : undefined}>
+        <p role="status" className="kui-lines-said">
+          <span className={removed ? undefined : "kui-sr-only"}>{said}</span>
+        </p>
+        {removed && (
+          <Button
+            variant="outline"
+            size="sm"
+            data-line-undo=""
+            onPress={undo}
+            isDisabled={busyId !== null}
+          >
+            {copy.undo}
+          </Button>
+        )}
+      </div>
+      {lines.length ? (
+        <ul aria-label={label} className="kui-lines">
+          {lines.map((line) => (
+            <Ctx.Provider
+              key={line.id}
+              value={{
+                line,
+                isBusy: busyId !== null,
+                remove: () => void remove(line),
+                failed: failed.includes(line.id),
+              }}
+            >
+              {renderLine(line)}
+            </Ctx.Provider>
+          ))}
+        </ul>
+      ) : (
+        empty
+      )}
+    </div>
+  )
+}
+
+export type LineCardProps = DomProps & {
+  /** 사진(89) */
+  media?: ReactNode
+  /** 작은 번호(상품 코드) */
+  code?: ReactNode
+  title: ReactNode
+  href?: string
+  description?: ReactNode
+  /** 표시 줄(반품 불가 등) */
+  mark?: ReactNode
+  notice?: { tone: "warning" | "danger"; text: ReactNode }
+  /** 저장 실패 줄 — 다시 시도는 실패한 그 값을 다시 보낸다 */
+  error?: { title: ReactNode; text?: ReactNode; onRetry?: () => void }
+  /** 수량 칸(16) */
+  quantity?: ReactNode
+  /** 맞춤 안내(정중히 읽음) */
+  adjusted?: ReactNode
+  amount?: ReactNode
+}
+
+export function LineCard({
+  media,
+  code,
+  title,
+  href,
+  description,
+  mark,
+  notice,
+  error,
+  quantity,
+  adjusted,
+  amount,
+  ...rest
+}: LineCardProps) {
+  const copy = useCopy().lineCard
+  const ready = useReady()
+  const c = useContext(Ctx)
+  const bad = notice?.tone === "danger" || Boolean(error) || c?.failed
+  return (
+    <li
+      {...domProps(rest)}
+      data-slot="line-card"
+      data-line={c?.line.id}
+      data-bad={bad ? "" : undefined}
+      className="kui-line"
+    >
+      <div className="kui-line-media">{media}</div>
+      <div className="kui-line-info">
+        {code && <p className="kui-line-code">{code}</p>}
+        {href ? (
+          <AppLink href={href} className="kui-line-name">
+            {title}
+          </AppLink>
+        ) : (
+          <p className="kui-line-name">{title}</p>
+        )}
+        {description && <p className="kui-line-desc">{description}</p>}
+        {mark && <p className="kui-line-mark">{mark}</p>}
+        {notice && (
+          <p className="kui-line-notice" data-tone={notice.tone}>
+            <StatusIcon kind={notice.tone} size={14} />
+            <span>{notice.text}</span>
+          </p>
+        )}
+        {error && (
+          <div role="alert" className="kui-line-error">
+            <p className="kui-line-error-title">{error.title}</p>
+            {error.text && <p className="kui-line-desc">{error.text}</p>}
+            {error.onRetry && (
+              <Button size="sm" variant="outline" onPress={error.onRetry}>
+                {copy.retry}
+              </Button>
+            )}
+          </div>
+        )}
+        {c?.failed && (
+          <p role="alert" className="kui-line-error-title">
+            {copy.removeFailed}
+          </p>
+        )}
+      </div>
+      <div className="kui-line-side">
+        {quantity && <div className="kui-line-qty">{quantity}</div>}
+        <p aria-live="polite" className="kui-line-adjusted">
+          {adjusted}
+        </p>
+        {amount !== undefined && (
+          <p className="kui-line-amount">
+            <span className="kui-sr-only">{copy.amount} </span>
+            {amount}
+          </p>
+        )}
+        {c && (
+          <span className="kui-line-remove" data-print-hide="">
+            <Button
+              variant="ghost"
+              data-line-remove={c.line.id}
+              aria-label={copy.removeLabel(c.line.name)}
+              startIcon={<Trash2 />}
+              isDisabled={!ready}
+              // 저장 중 — 초점을 지키고 흐리지 않는다(05 30-16)
+              aria-disabled={c.isBusy ? "true" : undefined}
+              onPress={() => {
+                if (!c.isBusy) c.remove()
+              }}
+            >
+              {copy.remove}
+            </Button>
+          </span>
+        )}
+      </div>
+    </li>
+  )
+}

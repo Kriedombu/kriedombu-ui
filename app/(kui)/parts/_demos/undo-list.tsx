@@ -1,0 +1,83 @@
+"use client"
+
+import { useState } from "react"
+import { EmptyState, UndoList, type UndoItem } from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+const make = (names: string[]): UndoItem[] =>
+  names.map((n, i) => ({
+    id: `u${i}`,
+    label: n,
+    content: (
+      <span>
+        <b>{n}</b>
+        <br />
+        <span style={{ color: "var(--muted)" }}>저장한 상품</span>
+      </span>
+    ),
+  }))
+const THREE = make(["이중골 택배 박스", "친환경 완충재", "냉동 아이스팩"])
+
+function Live({ id, layout }: { id: string; layout?: "list" | "grid" }) {
+  const [removed, setRemoved] = useState<string[]>([])
+  const [undone, setUndone] = useState<string[]>([])
+  return (
+    <>
+      <UndoList
+        data-testid={id}
+        label="저장한 상품"
+        layout={layout}
+        items={THREE}
+        onRemove={(x) => setRemoved((r) => [...r, x])}
+        onUndo={(x) => setUndone((r) => [...r, x])}
+        empty={<EmptyState variant="line" title="저장한 상품이 없습니다" />}
+      />
+      <output data-testid={`${id}-removed`}>{removed.join(",")}</output>
+      <output data-testid={`${id}-undone`}>{undone.join(",")}</output>
+    </>
+  )
+}
+
+export default function UndoListDemo() {
+  return (
+    <>
+      <Section id="list" title="삭제하면 그 자리에 글 + 실행 취소">
+        <Live id="list" />
+      </Section>
+      <Section id="grid" title="grid — 칸 아래 단추">
+        <Live id="grid" layout="grid" />
+      </Section>
+      <Section id="refuse" title="서버가 거절하면(onRemove가 false) 되살아남">
+        <UndoList
+          data-testid="refuse"
+          label="거절되는 목록"
+          items={make(["거절되는 상품", "그대로인 상품"])}
+          onRemove={() =>
+            new Promise<boolean>((r) => setTimeout(() => r(false), 300))
+          }
+        />
+      </Section>
+      <Section id="long" title="긴 이름">
+        <UndoList
+          data-testid="long"
+          label="긴 이름"
+          items={make([KO60, EN60])}
+        />
+      </Section>
+      <Section id="empty" title="처음부터 0개 · 1개">
+        <UndoList
+          data-testid="empty"
+          label="빈 목록"
+          items={[]}
+          empty={<EmptyState variant="line" title="저장한 상품이 없습니다" />}
+        />
+        <UndoList
+          data-testid="one"
+          label="하나"
+          items={make(["하나뿐인 상품"])}
+        />
+      </Section>
+    </>
+  )
+}
