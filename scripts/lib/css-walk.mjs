@@ -84,7 +84,12 @@ export function selectors(source, file = "") {
     const text = m[1].trim().replace(/\s+/g, " ")
     if (!text || text.startsWith("@")) continue
     const lead = m[1].length - m[1].trimStart().length
-    out.push({ file, line: lineOf(css, m.index + lead), text })
+    // text는 문자열을 가린 글(클래스 찾기용), shown은 문자열을 살린 글(보이기용)
+    const shown = mask(source, { strings: false })
+      .slice(m.index, m.index + m[1].length)
+      .trim()
+      .replace(/\s+/g, " ")
+    out.push({ file, line: lineOf(css, m.index + lead), text, shown })
   }
   return out
 }

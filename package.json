@@ -42,7 +42,8 @@
     "check:token-values": "node scripts/check-token-values.mjs",
     "check:has": "node scripts/check-has.mjs",
     "check:screen-height": "node scripts/check-screen-height.mjs",
-    "check:short-classes": "node scripts/check-short-classes.mjs"
+    "check:short-classes": "node scripts/check-short-classes.mjs",
+    "check:overrides": "node scripts/check-overrides.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
