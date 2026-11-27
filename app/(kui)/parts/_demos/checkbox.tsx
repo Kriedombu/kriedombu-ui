@@ -32,6 +32,8 @@ export default function CheckboxDemo() {
   const [consent, setConsent] = useState(false)
   const [bad, setBad] = useState(false)
   const all = agreed.every(Boolean)
+  const [early, setEarly] = useState({ on: false, n: 0 })
+  const [earlyG, setEarlyG] = useState({ v: [] as string[], n: 0 })
   return (
     <>
       <Section id="one" title="하나">
@@ -56,6 +58,37 @@ export default function CheckboxDemo() {
           <Checkbox warningMessage="다음 달부터 적용됩니다.">
             주의가 있는 동의
           </Checkbox>
+        </div>
+      </Section>
+      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+        <div className="demo-col">
+          <Checkbox
+            data-testid="early"
+            name="early"
+            isSelected={early.on}
+            onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}
+          >
+            로그인 유지(조절됨)
+          </Checkbox>
+          <output data-testid="early-out">{`${early.on}|${early.n}`}</output>
+          <Checkbox data-testid="early-u" name="early-u">
+            광고 메일(조절 안 됨)
+          </Checkbox>
+          <CheckboxGroup
+            data-testid="early-g"
+            label="받을 알림(조절됨)"
+            name="early-g"
+            options={EVENTS.slice(0, 3)}
+            value={earlyG.v}
+            onChange={(v) => setEarlyG((x) => ({ v, n: x.n + 1 }))}
+          />
+          <output data-testid="early-g-value">{`${earlyG.v.join(",")}|${earlyG.n}`}</output>
+          <CheckboxGroup
+            data-testid="early-gu"
+            label="받을 알림(조절 안 됨)"
+            name="early-gu"
+            options={EVENTS.slice(0, 3)}
+          />
         </div>
       </Section>
       <Section id="all" title="모두 동의 — 일부 켜짐">
