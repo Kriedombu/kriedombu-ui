@@ -27,6 +27,14 @@ export const NAV: Part[] = [
     load: () => import("../_demos/tabs"),
   },
   {
+    no: "78",
+    slug: "anchor-nav",
+    name: "AnchorNav",
+    title: "페이지 안 바로가기",
+    group,
+    load: () => import("../_demos/anchor-nav"),
+  },
+  {
     no: "79",
     slug: "stepper",
     name: "Stepper",

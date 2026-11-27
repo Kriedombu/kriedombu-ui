@@ -1,4 +1,9 @@
 export {
+  AnchorNav,
+  type AnchorNavItem,
+  type AnchorNavProps,
+} from "./AnchorNav.tsx"
+export {
   Breadcrumb,
   SetCrumb,
   clipText,

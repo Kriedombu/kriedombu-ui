@@ -239,6 +239,16 @@
     }
   }
 
+  /* 78 페이지 안 바로가기 — 사이 8 · 줄바꿈 */
+  .kui-anchor-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   /* 79 단계 표시 — 막대 4 · 모서리 2, 이름까지 8, 이름 --x 최소 24. 지금 단계는 자르지 않고 제 글 폭까지 넓어진다 */
   .kui-stepper {
     container: kui-stepper / inline-size;
