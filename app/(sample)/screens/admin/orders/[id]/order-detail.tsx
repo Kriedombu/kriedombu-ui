@@ -14,6 +14,7 @@ import {
   DetailList,
   EditableSection,
   EditableSections,
+  EmptyValue,
   Field,
   FileValue,
   List,
@@ -159,8 +160,8 @@ export function OrderDetailView({
         view={
           <DetailList
             items={[
-              { label: c.phone, value: o.phone || undefined },
-              { label: c.memoLabel, value: o.memo || undefined },
+              { label: c.phone, value: o.phone || <EmptyValue /> },
+              { label: c.memoLabel, value: o.memo || <EmptyValue /> },
             ]}
           />
         }

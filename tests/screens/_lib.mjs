@@ -270,17 +270,23 @@ export const until = (t, fn, arg, timeout = 8000) =>
 
 /** 요소(sel)의 폭이 target이 되도록 화면 폭을 맞춘다 — 옆 막대 · 여백을 빼고 잰 부모 폭(컨테이너 쿼리 기준) */
 export async function atParent(t, sel, target, height = 900) {
-  let vw = target + 300
-  for (let i = 0; i < 4; i++) {
-    await t.page.setViewportSize({ width: Math.max(320, vw), height })
-    await t.wait(80)
-    const w = await t.page
+  const widthAt = async (vw) => {
+    await t.page.setViewportSize({ width: vw, height })
+    await t.wait(60)
+    return t.page
       .locator(sel)
       .first()
       .evaluate((el) => el.getBoundingClientRect().width)
-    const d = Math.round(target - w)
-    if (Math.abs(target - w) < 0.5) return vw
-    vw += d
+  }
+  // 화면 폭에 따라 늘기만 하므로 두 갈래로 찾는다
+  let lo = 320
+  let hi = 2400
+  for (let i = 0; i < 14 && lo <= hi; i++) {
+    const mid = Math.floor((lo + hi) / 2)
+    const w = await widthAt(mid)
+    if (Math.abs(w - target) < 0.5) return mid
+    if (w < target) lo = mid + 1
+    else hi = mid - 1
   }
   throw new Error(`${sel}의 폭을 ${target}로 맞추지 못했다`)
 }

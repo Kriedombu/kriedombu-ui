@@ -4,7 +4,7 @@
 // 빈 칸과 형식은 제출할 때 → 첫 오류 칸 초점. 실패하면 폼 위 알림(남은 시도) + 두 칸 오류 + 첫 칸 초점. 처리 중에는 칸과 단추가 잠긴다.
 // 붙기 전에 적은 글과 유지 체크는 붙은 직후 받는다(값을 DOM에서 읽음). 붙기 전 제출은 아무 일도 하지 않는다(method="dialog").
 // 들어간 뒤 뒤로 가기가 로그인으로 돌아오지 않게 replace. 별표 없음. 잠김 · 막힌 계정도 단추를 막지 않고 누르면 알림(05 60·70-27)
-import { useRef, useState } from "react"
+import { useRef, useState, useSyncExternalStore } from "react"
 import { useRouter } from "next/navigation"
 import {
   Alert,
@@ -27,6 +27,15 @@ import type { ScreenState } from "@/lib/screens/types"
 import { AutoSubmit } from "../../../_sample/auto-submit"
 
 const c = screenCopy.login
+/** 붙기 전에 누른 「로그인 유지」 — 이 모듈이 읽히는 때(붙기 전)의 DOM 값. 붙은 직후 받는다(명세 70 화면6 동작) */
+const noop = () => () => {}
+const keptBefore =
+  typeof document !== "undefined" &&
+  Boolean(
+    document.querySelector<HTMLInputElement>(
+      '[data-testid="login-form"] input[name="keep"]'
+    )?.checked
+  )
 type Notice = {
   tone: "danger" | "warning" | "success"
   title: string
@@ -47,6 +56,14 @@ export function LoginForm({
   const form = useRef<HTMLFormElement>(null)
   const attempt = useAttemptKey()
   const [busy, setBusy] = useState(state === "loading")
+  // 서버 그림은 꺼짐, 붙은 뒤 바로 붙기 전 값으로(같은 그림 안에서 다시 그림 — 붙임이 어긋나지 않음)
+  const kept = useSyncExternalStore(
+    noop,
+    () => keptBefore,
+    () => false
+  )
+  const [own, setKeep] = useState<boolean | null>(null)
+  const keep = own ?? kept
   // 같은 일(task) 안의 두 번째 제출도 막는다
   const running = useRef(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -213,7 +230,12 @@ export function LoginForm({
             isInvalid={Boolean(errors.password)}
             errorMessage={errors.password}
           />
-          <Checkbox name="keep" isReadOnly={busy}>
+          <Checkbox
+            name="keep"
+            isSelected={keep}
+            onChange={setKeep}
+            isReadOnly={busy}
+          >
             {c.keep}
           </Checkbox>
           <Button type="submit" fullWidth isPending={busy} data-testid="login">

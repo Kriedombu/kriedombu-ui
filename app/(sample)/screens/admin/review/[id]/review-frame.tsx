@@ -17,7 +17,6 @@ import {
   TextLink,
   Truncate,
   notify,
-  useLeaveGuard,
   useSave,
 } from "kriedombu-ui"
 
@@ -26,6 +25,7 @@ import type { Review, ScreenState } from "@/lib/screens/types"
 
 import { AutoSubmit } from "../../../../_sample/auto-submit"
 import { post, toSave } from "../../../../_sample/client-api"
+import { useDirtyGuard } from "../../../../_sample/dirty-guard"
 
 const c = screenCopy.review
 const H2 = "m-0 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold"
@@ -41,7 +41,7 @@ function Write({
 }) {
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useLeaveGuard({ formRef: form, fields: ["text"] })
+  const guard = useDirtyGuard()
   const save = useSave<{ text: string }>({
     failed: c.failed,
     send: async (body, key) =>
@@ -51,6 +51,7 @@ function Write({
   return (
     <form
       ref={form}
+      onInput={guard.onInput}
       noValidate
       data-testid="write"
       aria-label={c.writeLabel}
@@ -111,7 +112,7 @@ function Score({
 }) {
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useLeaveGuard({ formRef: form, fields: ["value", "note"] })
+  const guard = useDirtyGuard()
   const save = useSave<{ value: number; note: string }>({
     failed: c.failed,
     send: async (body, key) =>
@@ -135,6 +136,7 @@ function Score({
       </h2>
       <form
         ref={form}
+        onInput={guard.onInput}
         noValidate
         data-testid="score"
         aria-labelledby="sec-score"

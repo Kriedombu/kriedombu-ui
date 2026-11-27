@@ -19,7 +19,6 @@ import {
   TextArea,
   TextLink,
   notify,
-  useLeaveGuard,
   useSave,
   type Column,
   type StatusTone,
@@ -34,6 +33,7 @@ import type {
 
 import { AutoSubmit } from "../../../_sample/auto-submit"
 import { post, toSave } from "../../../_sample/client-api"
+import { useDirtyGuard } from "../../../_sample/dirty-guard"
 
 const c = screenCopy.applications
 const PATH = "/screens/admin/applications"
@@ -42,7 +42,6 @@ const TONE: Record<Application["status"], StatusTone> = {
   review: "warning",
   done: "success",
 }
-const FIELDS = ["status", "people", "memo"] as const
 
 function Detail({
   item,
@@ -58,7 +57,7 @@ function Detail({
   onDone: () => void
 }) {
   const form = useRef<HTMLFormElement>(null)
-  const guard = useLeaveGuard({ formRef: form, fields: FIELDS })
+  const guard = useDirtyGuard()
   const [status, setStatus] = useState<string | null>(item.status)
   const save = useSave<Record<string, string>>({
     failed: c.failed,
@@ -76,6 +75,7 @@ function Detail({
   return (
     <form
       ref={form}
+      onInput={guard.onInput}
       noValidate
       aria-labelledby="app-title"
       data-testid="app-form"
@@ -136,7 +136,10 @@ function Detail({
             (k) => ({ value: k, label: c.status[k] })
           )}
           value={status}
-          onChange={(v) => setStatus(v)}
+          onChange={(v) => {
+            setStatus(v)
+            guard.mark()
+          }}
           isReadOnly={!canEdit}
           isPending={save.isPending}
         />

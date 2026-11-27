@@ -16,7 +16,6 @@ import {
   Split,
   SummaryPanel,
   TotalsList,
-  useLeaveGuard,
   useSave,
   type AddressValue,
   type Postcode,
@@ -27,9 +26,9 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Checkout, PlacedOrder, ScreenState } from "@/lib/screens/types"
 
 import { post, toSave } from "../../../_sample/client-api"
+import { useDirtyGuard } from "../../../_sample/dirty-guard"
 
 const c = screenCopy.checkout
-const FIELDS = ["name", "phone", "zip", "address", "detail", "pay"] as const
 
 /** 견본의 우편번호 창 — 실제 창은 앱의 것(명세). 고르면 견본 주소를 넣는다 */
 const POSTCODE: Postcode = {
@@ -47,7 +46,7 @@ export function CheckoutForm({
 }) {
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useLeaveGuard({ formRef: form, fields: FIELDS })
+  const guard = useDirtyGuard()
   const [addr, setAddr] = useState<AddressValue>({
     zip: data.receiver.zip,
     address: data.receiver.address,
@@ -159,7 +158,10 @@ export function CheckoutForm({
         />
         <AddressFields
           value={addr}
-          onChange={setAddr}
+          onChange={(v) => {
+            setAddr(v)
+            guard.mark()
+          }}
           postcode={POSTCODE}
           names={{ zip: "zip", address: "address", detail: "detail" }}
           errors={{ detail: save.errors.detail }}
@@ -173,7 +175,10 @@ export function CheckoutForm({
           name="pay"
           options={c.payOptions}
           value={pay}
-          onChange={setPay}
+          onChange={(v) => {
+            setPay(v)
+            guard.mark()
+          }}
           isRequired
           errorMessage={save.errors.pay}
           isPending={save.isPending}
@@ -184,6 +189,7 @@ export function CheckoutForm({
   return (
     <form
       ref={form}
+      onInput={guard.onInput}
       method="dialog"
       noValidate
       aria-labelledby="checkout-title"

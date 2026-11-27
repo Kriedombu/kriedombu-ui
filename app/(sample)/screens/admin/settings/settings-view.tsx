@@ -9,6 +9,7 @@ import {
   DetailList,
   EditableSection,
   EditableSections,
+  EmptyValue,
   Field,
   HiddenValue,
   Panel,
@@ -72,7 +73,7 @@ export function SettingsView({
   const onSaved = () => router.refresh()
   const manager = [
     { label: c.name, value: data.manager.name },
-    { label: c.phone, value: data.manager.phone || undefined },
+    { label: c.phone, value: data.manager.phone || <EmptyValue /> },
     { label: c.email, value: data.manager.email },
   ]
   const company = [

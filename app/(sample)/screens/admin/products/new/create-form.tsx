@@ -22,7 +22,6 @@ import {
   Split,
   TextArea,
   notify,
-  useLeaveGuard,
   useSave,
   type ManagedImage,
   type PhotoResult,
@@ -33,6 +32,7 @@ import { isRetryable } from "@/lib/screens/result"
 import type { PhotoSet, ProductDraft, ScreenState } from "@/lib/screens/types"
 
 import { post, toSave } from "../../../../_sample/client-api"
+import { useDirtyGuard } from "../../../../_sample/dirty-guard"
 
 const c = screenCopy.create
 const FIELDS = [
@@ -143,7 +143,7 @@ export function CreateForm({
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
   const summary = useRef<HTMLDivElement>(null)
-  const guard = useLeaveGuard({ formRef: form, fields: FIELDS })
+  const guard = useDirtyGuard()
   const [first, setFirst] = useState(draft.outcome)
   const save = useSave<Record<string, string>>({
     focus: "summary",
@@ -274,6 +274,7 @@ export function CreateForm({
   return (
     <form
       ref={form}
+      onInput={guard.onInput}
       noValidate
       aria-label={c.title}
       onSubmit={submit}

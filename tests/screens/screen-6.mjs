@@ -1,19 +1,273 @@
-// 화면6 · 6r 로그인 — 명세 70의 시험 줄 · 유즈케이스 · 틀 공통
+// 화면6 · 6r 로그인 — 명세 70 화면6(시험: 붙기 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
+import { holdScripts } from "../behavior-lib.mjs"
 import {
   addressCheck,
+  atParent,
   begin,
   destinationCheck,
+  historyLength,
   hydrated,
+  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
+
+const PANEL = '[data-testid="login-panel"]'
+const BTN = '[data-testid="login"]'
+const box = (t, sel) => t.page.locator(sel).first().boundingBox()
+const fill = async (t, email, pw) => {
+  await t.page.locator('input[name="email"]').fill(email)
+  await t.page.locator('input[name="password"]').fill(pw)
+}
 
 export default {
   slug: "screen-6",
   path: "/screens/login",
   tests: {
     ...stateTests(),
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
+    "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · 주 단추 꽉 참 · 별표 없음":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const p = await box(t, PANEL)
+        t.near(p.width, 400, 1, "최대 400")
+        t.near(p.x + p.width / 2, 640, 1, "가운데")
+        t.eq(
+          await t.page
+            .locator(
+              `${PANEL} .kui-required-mark, ${PANEL} [data-required-mark]`
+            )
+            .count(),
+          0,
+          "별표 없음"
+        )
+        await t.page.setViewportSize({ width: 375, height: 667 })
+        const q = await box(t, PANEL)
+        t.near(q.x, 16, 1, "바깥 16")
+        const b = await box(t, BTN)
+        const f = await box(t, `${PANEL} form`)
+        t.near(b.width, f.width, 1, "단추 꽉 참")
+        const gap = await t.page
+          .locator(`${PANEL} form`)
+          .evaluate((e) => getComputedStyle(e).rowGap)
+        t.eq(gap, "8px", "칸 사이 --k(촘촘)")
+      },
+    "UC-화면6-02 둘로 나눔 — 부모 760부터 반반, 759는 위아래": async (t) => {
+      await begin(t)
+      await t.open({ layout: "split" })
+      const grid = '[data-testid="intro"]'
+      await atParent(t, "main .\\@container", 760)
+      t.near((await box(t, grid)).y, (await box(t, PANEL)).y, 400, "나란히")
+      const i = await box(t, grid)
+      t.ok(i.x + i.width <= (await box(t, PANEL)).x + 1, "왼쪽 소개")
+      await atParent(t, "main .\\@container", 759)
+      t.ok(
+        (await box(t, PANEL)).y >
+          (await box(t, grid)).y + (await box(t, grid)).height - 1,
+        "위아래"
+      )
+    },
+    "UC-화면6-03 빈 칸으로 Enter — 제출할 때 검사 · 첫 오류 칸 초점 · 치는 동안은 오류 없음":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, BTN)
+        await t.page.locator('input[name="email"]').fill("abc")
+        t.eq(
+          await t.page.locator('[aria-invalid="true"]').count(),
+          0,
+          "치는 동안 오류 없음"
+        )
+        await t.page.locator('input[name="email"]').fill("")
+        await t.page.locator('input[name="email"]').press("Enter")
+        await until(
+          t,
+          () => document.activeElement?.getAttribute("name") === "email"
+        )
+        t.ok(
+          (await t.page.locator('[aria-invalid="true"]').count()) >= 2,
+          "두 칸 오류"
+        )
+      },
+    "UC-화면6-04 거절 — 폼 위 알림(남은 시도) 한 번 · 두 칸 오류 · 첫 칸 초점 · 적은 값 그대로":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, BTN)
+        await fill(t, "manager@example.com", "틀린비밀번호1")
+        await t.$(BTN).click()
+        const alert = t.page.locator('[role="alert"]', {
+          hasText: "맞지 않습니다",
+        })
+        await alert.waitFor()
+        t.ok((await alert.textContent()).includes("4번 더"), "남은 시도")
+        t.ok(
+          (await box(t, '[role="alert"]')).y <
+            (await box(t, 'input[name="email"]')).y,
+          "폼 위"
+        )
+        await until(
+          t,
+          () => document.activeElement?.getAttribute("name") === "email"
+        )
+        t.eq(
+          await t.page.locator('input[name="email"]').inputValue(),
+          "manager@example.com",
+          "값 그대로"
+        )
+      },
+    "UC-화면6-05 · 12 처리 중 — 칸과 단추 잠김 · 폭 그대로 · 두 번 눌러도 한 번":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, BTN)
+        await fill(t, "manager@example.com", "password1")
+        const sent = posts(t.page, "/api/login")
+        const w = (await box(t, BTN)).width
+        await t.$(BTN).evaluate((b) => {
+          b.click()
+          b.click()
+        })
+        t.ok(
+          await t.page
+            .locator('input[name="email"]')
+            .evaluate(
+              (i) =>
+                i.readOnly ||
+                i.getAttribute("aria-disabled") === "true" ||
+                i.closest("[data-pending]") !== null
+            ),
+          "칸 잠김"
+        )
+        t.near((await box(t, BTN)).width, w, 0.5, "폭 그대로")
+        await t.page.waitForURL(/\/screens\/admin$/)
+        t.eq(sent.length, 1, "한 번")
+      },
+    "UC-화면6-06 성공 → 뒤로 — 들어가고(replace) 뒤로가 로그인으로 돌아오지 않음":
+      async (t) => {
+        await begin(t)
+        await t.page.goto(`${t.base}/screens/products`)
+        await t.open()
+        await hydrated(t, BTN)
+        const before = await historyLength(t)
+        await fill(t, "manager@example.com", "password1")
+        await t.$(BTN).click()
+        await t.page.waitForURL(/\/screens\/admin$/)
+        t.eq(await historyLength(t), before, "replace")
+        await t.page.goBack()
+        await t.page.waitForURL(/\/screens\/products/)
+      },
+    "UC-화면6-07 오류(500) — 폼 위 알림 · 값 그대로 · 다시 누를 수 있음":
+      async (t) => {
+        await begin(t)
+        await t.open({ state: "error" })
+        await t.page.locator('[role="alert"]', { hasText: "서버" }).waitFor()
+        t.eq(
+          await t.page.locator('input[name="email"]').inputValue(),
+          "manager@example.com",
+          "값 그대로"
+        )
+        t.ok(await t.$(BTN).isEnabled(), "다시 누를 수 있음")
+      },
+    "05 60·70-27 잠김 · 막힌 계정 — 단추를 막지 않고 누르면 알림": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, BTN)
+      for (let i = 0; i < 5; i++) {
+        await fill(t, "manager@example.com", `wrong${i}`)
+        await t.$(BTN).click()
+        await t.page.locator('[role="alert"]').first().waitFor()
+        await until(
+          t,
+          () =>
+            !document
+              .querySelector('[data-testid="login"]')
+              .closest("[data-pending]") &&
+            document
+              .querySelector('[data-testid="login"]')
+              .getAttribute("aria-busy") !== "true"
+        )
+      }
+      await t.page
+        .locator('[role="alert"]', { hasText: "로그인이 잠겼습니다" })
+        .waitFor()
+      t.ok(await t.$(BTN).isEnabled(), "단추 막지 않음")
+      await t.open({ state: "forbidden" })
+      await t.page.locator('[role="alert"]', { hasText: "막힌 계정" }).waitFor()
+    },
+    "UC-화면6-09 긴 문자열 320 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안":
+      async (t) => {
+        await begin(t)
+        await t.page.setViewportSize({ width: 375, height: 667 })
+        await t.open()
+        const y = await t.page.evaluate(
+          () => document.documentElement.scrollHeight - innerHeight
+        )
+        const top = await t.page.evaluate(
+          () =>
+            parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                "--kui-top-h"
+              )
+            ) || 0
+        )
+        t.ok(y <= top + 1, `세로 스크롤 ${y}(검토 막대 ${top})`)
+        await t.page.setViewportSize({ width: 320, height: 667 })
+        await t.open({ state: "long" })
+        await t.page.locator('[role="alert"]').first().waitFor()
+        t.eq(await t.overflow(), 0, "넘침")
+        const p = await t.page
+          .locator(PANEL)
+          .evaluate((e) => e.getBoundingClientRect().top + scrollY)
+        t.ok(p >= 0, "판 위쪽이 화면 밖으로 나가지 않음")
+      },
+    "UC-화면6-11 붙기 전에 자동 완성 + 유지 체크 + 로그인 — 아무 일 없음 · 붙은 뒤 글과 체크가 남음":
+      async (t) => {
+        await begin(t)
+        const release = await holdScripts(t, "/screens/login", BTN)
+        const sent = posts(t.page, "/api/login")
+        await fill(t, "manager@example.com", "password1")
+        await t.page.locator('input[name="keep"]').check({ force: true })
+        await t.$(BTN).click()
+        await t.wait(300)
+        t.eq(sent.length, 0, "보내지 않음")
+        t.ok(t.page.url().endsWith("/screens/login"), "그대로")
+        await release()
+        t.eq(
+          await t.page.locator('input[name="email"]').inputValue(),
+          "manager@example.com",
+          "글"
+        )
+        t.ok(await t.page.locator('input[name="keep"]').isChecked(), "체크")
+      },
+    "UC-화면6-12 실패 뒤 새로고침 — 알림 없는 첫 모습": async (t) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, BTN)
+      await fill(t, "manager@example.com", "x")
+      await t.$(BTN).click()
+      await t.page.locator('[role="alert"]').first().waitFor()
+      await t.page.reload()
+      t.eq(await t.page.locator('[data-slot="alert"]').count(), 0, "알림 없음")
+    },
+    "UC-화면6-13 비밀번호 보기 — 이름 고정 「비밀번호 보기」 + aria-pressed · 떠나도 다시 가리지 않음":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const eye = t.page.getByRole("button", { name: "비밀번호 보기" })
+        await hydrated(t, BTN)
+        await eye.click()
+        t.eq(await eye.getAttribute("aria-pressed"), "true", "눌림")
+        await t.page.locator('input[name="email"]').focus()
+        t.eq(
+          await t.page.locator('input[name="password"]').getAttribute("type"),
+          "text",
+          "가리지 않음"
+        )
+      },
+    "주소 대조(실행) — /api가 목의 주소": (t) =>
       addressCheck(t, {}, { needLinks: false }),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) =>
       destinationCheck(t, { state: "success" }),
