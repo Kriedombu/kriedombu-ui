@@ -50,4 +50,12 @@ export const TEXT: Part[] = [
     group,
     load: () => import("../_demos/code-kbd"),
   },
+  {
+    no: "118",
+    slug: "prose",
+    name: "Prose",
+    title: "긴 글 본문",
+    group,
+    load: () => import("../_demos/prose"),
+  },
 ]

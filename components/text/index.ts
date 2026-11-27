@@ -15,4 +15,5 @@ export {
 } from "./List.tsx"
 export { EmptyValue, Num, type EmptyValueProps, type NumProps } from "./Num.tsx"
 export { Price, type PriceProps } from "./Price.tsx"
+export { Prose, type ProseProps } from "./Prose.tsx"
 export { Truncate, Wrap, type TruncateProps } from "./Truncate.tsx"
