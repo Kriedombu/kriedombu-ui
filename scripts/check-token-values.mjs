@@ -1,0 +1,190 @@
+// 시스템 검사 1 — 토큰 밖 값(W1-첫일 3절 11 · 00-공통 3 「크기는 역할 토큰만 쓴다. 숫자를 적지 않는다」 · 4 「색은 역할 이름만」 ·
+//   부품-쓰는법 규칙 「숫자는 토큰(--kui-*)만(명세가 「고정」이라 적은 값은 예외) · 색은 역할 변수만」)
+// 보는 것: components/styles/*.css의 선언 값 안 길이(px · rem · em · % · vw · vh …)와 색(#hex · rgb() · oklch() · 이름 색).
+//   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 자리라 보지 않는다.
+//   @media · @container · @supports의 머리(폭 기준)는 선언이 아니라 보지 않는다 — 폭 기준은 00-공통 8 · 각 명세의 부모 폭이고 CSS가 var를 받지 않는다.
+//   길이가 아닌 수(opacity · flex · z-index · line-height 배수 · 시간 · 각도 · fr)는 보지 않는다(굵기는 검사 3).
+// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거). 그 밖은 모두 위반으로 적는다.
+// 환경: STYLES_DIR(위반 주입 시험용 — 기본 components/styles)
+import path from "node:path"
+
+import { declarations, read, walk } from "./lib/css-walk.mjs"
+
+const DIR = process.env.STYLES_DIR ?? "components/styles"
+const SKIP_FILES = new Set(["tokens.css"]) // 토큰을 정하는 자리(만들어진 파일 — components/tokens/source.mjs)
+
+// 허용 — [이름, 선택자(정규식 · 없으면 모두), 속성(정규식), 값 조각(정규식), 근거]
+const ALLOW = [
+  [
+    "초점 고리 2 · 띄움 2 · -1 · -2",
+    null,
+    /^outline(-width|-offset)?$/,
+    /^-?[12]px$/,
+    "00-공통 5 「바깥 2px · 사이 2(입력 칸은 2px · 띄움 -1)」 · 05 20-7 · 05 「19 종류」 안쪽 -2 · 05 108",
+  ],
+  [
+    "눌리는 자리 24",
+    null,
+    /^min-(width|height|inline-size|block-size)$/,
+    /^24px$/,
+    "00-공통 3 · 9 「눌리는 자리 24」(WCAG 2.2 2.5.8)",
+  ],
+  [
+    "카드 격자 열 16 · 최소 폭",
+    /\.kui-card-grid\b/,
+    /^(gap|column-gap|--_min)$/,
+    /^(16|136|150|200|212|240)px$/,
+    "40 다 「열 16 고정」 표(140 · 150 · 200 · 240 · 270) · 05 40-1(212) · 05 「40」 26(136 · 240)",
+  ],
+  [
+    "LinkTiles 사이 8",
+    /\.kui-link-tiles?\b/,
+    /^(gap|column-gap|row-gap)$/,
+    /^8px$/,
+    "40:96 「사이 8 고정」",
+  ],
+  [
+    "펼치는 카드 머리 48 · 공지 줄 32",
+    /\.kui-(disclosure|latest)/,
+    /^min-height$/,
+    /^(48|32)px$/,
+    "40:160 「card 머리 최소 48 고정 · LatestFold 줄 최소 32 고정」",
+  ],
+  [
+    "넘김 줄 칸 160 · 사진 관리 칸 64",
+    /\.kui-(rail-item|photo-box)\b/,
+    /^(width|height)$/,
+    /^(160|64)px$/,
+    "40:390 「칸 폭 160 고정」 · 40:424 「사진 칸 64 고정」",
+  ],
+  [
+    "창 · 시트 · 담기 목록 높이(dvh)",
+    /\.kui-(dialog|sheet|bottom-sheet|sticky|drawer)/,
+    /^max-height$/,
+    /^(90dvh|85dvh|35dvh|240px)$/,
+    "50:91 「90dvh까지」 · 50:188 「85dvh까지」 · 50:222 「35dvh와 240 가운데 작은 쪽」",
+  ],
+  [
+    "두 칸 · 끄는 두 칸 320 · 256 · 막대 8",
+    /\.kui-split/,
+    /^(grid-template-columns|--_left|left|width)$/,
+    /^(320|256|8|4)px$|^50%$/,
+    "40 94 크기 「본문 + 320 · 256」 · 「막대 폭 8」 · 05 40-14 「최소 칸 320」",
+  ],
+  [
+    "머리글 아래 띄움 12",
+    null,
+    /^scroll-(padding|margin)(-top|-bottom|-block)?(-start|-end)?$/,
+    /^12px$/,
+    "05 「108」 「앵커 여백은 --kui-header-h + 12」",
+  ],
+  [
+    "고정 열 그림자 색",
+    null,
+    /^(box-shadow|--[\w-]+)$/,
+    /^20%$/,
+    "05 「부품 코드를 쓰며 정한 것 · 테마」 「color-mix(in srgb, var(--foreground) 20%, transparent)」",
+  ],
+  [
+    "강제 색 시스템 색",
+    null,
+    /.*/,
+    /^(CanvasText|Canvas|Highlight|HighlightText|ButtonText|ButtonFace|ButtonBorder|LinkText|GrayText|Field|FieldText|Mark|MarkText|AccentColor|AccentColorText|SelectedItem|SelectedItemText|VisitedText|ActiveText)$/,
+    "05 20-6 · 50-21 · 30-8 「강제 색: 1px CanvasText · 2px Highlight」 · 00-공통 10-5",
+  ],
+  [
+    "바램 마스크(투명도)",
+    null,
+    /^(--scroll-linear-gradient|mask|mask-image|-webkit-mask-image)$/,
+    /^#000$/,
+    "05 「30」 2 · 3 「붙지 않은 폭에서는 양쪽을 바랜다」 — 마스크의 #000은 그려지는 색이 아니라 불투명도",
+  ],
+]
+
+const NAMED =
+  "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
+    " "
+  )
+const SYSTEM = ALLOW.find((a) => a[0] === "강제 색 시스템 색")[3]
+// 글꼴 · 움직임 이름 · 격자 영역 이름에는 색 이름 낱말이 올 수 있다 — 색을 받지 않는 속성은 색을 보지 않는다
+const NO_COLOR =
+  /^(font-family|font|transition|transition-property|animation|animation-name|grid-template-areas|grid-area|will-change|content|counter-reset|counter-increment|container|container-name|list-style|quotes)$/
+
+const UNITS =
+  "px|rem|em|ex|ch|lh|rlh|vw|vh|vi|vb|vmin|vmax|svh|lvh|dvh|svw|lvw|dvw|cqw|cqh|cqi|cqb|cqmin|cqmax|cm|mm|q|in|pt|pc|%"
+const LEN = new RegExp(
+  `(?<![\\w#.-])-?(?:\\d+\\.?\\d*|\\.\\d+)(?:${UNITS})(?![\\w-])`,
+  "gi"
+)
+const COLOR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi
+const HEX = /#[0-9a-f]{3,8}\b/gi
+const WORD = /(?<![\w-])[a-z]+(?![\w(-])/gi
+
+/** var(--이름 …) 에서 이름만 걷고 기본값은 남긴다 */
+const stripVarNames = (v) => v.replace(/var\(\s*--[\w-]+\s*,?/g, "var(")
+
+const isBaseOk = (tok) =>
+  /^-?0*\.?0+(?:[a-z%]+)?$/i.test(tok) || /^-?1px$/.test(tok) || tok === "100%"
+
+function allowedBy(d, tok) {
+  for (const [name, sel, prop, val, why] of ALLOW) {
+    if (sel && !sel.test(d.rule)) continue
+    if (!prop.test(d.prop)) continue
+    if (!val.test(tok)) continue
+    return { name, why }
+  }
+  return null
+}
+
+const files = walk(DIR, /\.css$/).filter(
+  (f) => !SKIP_FILES.has(path.basename(f))
+)
+const bad = []
+const used = new Map()
+let seen = 0
+for (const file of files)
+  for (const d of declarations(read(file), file)) {
+    const v = stripVarNames(d.value)
+    const toks = []
+    for (const m of v.matchAll(LEN)) toks.push(m[0])
+    if (!NO_COLOR.test(d.prop)) {
+      for (const m of v.matchAll(HEX)) toks.push(m[0])
+      for (const m of v.matchAll(COLOR_FN)) toks.push(m[0] + "…)")
+      // color-mix의 섞는 비율은 색 값의 일부 — 위의 길이(%)로 본다
+      for (const m of v.matchAll(WORD)) {
+        const w = m[0]
+        if (NAMED.includes(w.toLowerCase())) toks.push(w)
+        else if (SYSTEM.test(w)) toks.push(w)
+      }
+    }
+    for (const tok of toks) {
+      seen++
+      if (isBaseOk(tok)) continue
+      const ok = allowedBy(d, tok)
+      if (ok) {
+        used.set(ok.name, (used.get(ok.name) ?? 0) + 1)
+        continue
+      }
+      bad.push({ ...d, tok })
+    }
+  }
+
+const unused = ALLOW.filter(([n]) => !used.has(n)).map(([n]) => n)
+if (bad.length) {
+  const byFile = new Map()
+  for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)
+  console.error(
+    `토큰 밖 값 검사 실패 ${bad.length}건(파일 ${byFile.size} — ${[...byFile].map(([f, n]) => `${path.basename(f)} ${n}`).join(" · ")})`
+  )
+  for (const b of bad)
+    console.error(
+      `- ${b.file}:${b.line} ${b.selector} { ${b.prop}: ${b.value} } — ${b.tok}`
+    )
+  console.error(
+    `허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""}`
+  )
+  process.exit(1)
+}
+console.log(
+  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""}`
+)
