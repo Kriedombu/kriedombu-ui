@@ -1,10 +1,11 @@
 // 46 Timeline — 진행 이력(명세 30의 46 · 05 30-2 · 30-22 · 30-23). 넘긴 차례 그대로 — 부품이 뒤집지 않는다. 서버 컴포넌트에서도 그린다
 // 원본: 대런 웹 app/(site)/my/orders/[id]/page.tsx:394-431 · 어드민 kit/side-panel.tsx:77-126 · 견본 부품.css:31 · 423
-import { User } from "lucide-react"
+// 활동 꼴의 얼굴은 88 Avatar(크기 text · 바탕 accent-soft — 명세 30:296 「활동 꼴의 얼굴은 88」 · 05 잇기 둘째 54와 같음)
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { EmptyState } from "../notice/EmptyState.tsx"
+import { Avatar } from "../text/Avatar.tsx"
 import { TableText } from "./table-text.tsx"
 
 export type TimelineItem = {
@@ -26,14 +27,6 @@ export type TimelineProps = DomProps & {
   label?: string
   /** 기록이 없을 때 — 기본 「아직 기록이 없습니다.」 */
   empty?: ReactNode
-}
-
-/** 빈칸을 떼고 첫 그림 글자(05 60-12) */
-const initial = (who: string) => {
-  const t = who.trim()
-  if (!t) return ""
-  const seg = new Intl.Segmenter("ko", { granularity: "grapheme" })
-  return seg.segment(t)[Symbol.iterator]().next().value?.segment ?? ""
 }
 
 export function Timeline({
@@ -69,9 +62,7 @@ export function Timeline({
           <li key={it.id} className="kui-timeline-item">
             <span className="kui-timeline-mark" aria-hidden="true">
               {face ? (
-                <span className="kui-timeline-face">
-                  {initial(it.who!) || <User size={16} />}
-                </span>
+                <Avatar name={it.who!} size="text" />
               ) : (
                 <span className="kui-timeline-dot" />
               )}

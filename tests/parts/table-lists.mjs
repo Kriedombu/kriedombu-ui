@@ -836,31 +836,40 @@ export default [
           t.eq(await t.overflow(), 0, `${w}`)
         }
       },
-      "활동 — 얼굴 정사각 · 모서리 8 · 첫 글자 · 사람 이름 500 · 「누가」 없으면 점 · 빈 이름은 사람 그림(UC-46-06 · 05 30-22)":
+      "활동 — 얼굴 = 88 Avatar text 정사각 · 모서리 8 · 바탕 accent-soft · 첫 글자 · 사람 이름 500 · 「누가」 없으면 점 · 빈 이름은 사람 그림(UC-46-06 · 05 30-22 · 05 잇기 둘째 54)":
         async (t) => {
+          const FACE = '[data-testid="activity"] [data-slot="avatar"]'
           for (const [d, size] of [
             ["compact", 36],
             ["regular", 44],
             ["roomy", 44],
           ]) {
             await t.open({ density: d })
-            const f = await t.rect(
-              '[data-testid="activity"] .kui-timeline-face'
-            )
+            const f = await t.rect(FACE)
             t.eq([f.w, f.h], [size, size], `${d} 얼굴`)
           }
           t.eq(
-            await css(
-              t,
-              '[data-testid="activity"] .kui-timeline-face',
-              "borderTopLeftRadius"
-            ),
-            "8px",
-            "모서리 8"
+            await t.page.locator(FACE).first().getAttribute("data-size"),
+            "text",
+            "88 text"
           )
-          const faces = await t.page
-            .locator('[data-testid="activity"] .kui-timeline-face')
-            .allTextContents()
+          t.eq(
+            await t.page.locator(FACE).first().getAttribute("aria-hidden"),
+            "true",
+            "장식"
+          )
+          t.eq(
+            await css(t, FACE, "backgroundColor"),
+            await t.token('[data-testid="activity"]', "accent-soft"),
+            "바탕 accent-soft"
+          )
+          t.eq(
+            await css(t, FACE, "color"),
+            await t.token('[data-testid="activity"]', "accent-soft-foreground"),
+            "글 accent-soft-foreground"
+          )
+          t.eq(await css(t, FACE, "borderTopLeftRadius"), "8px", "모서리 8")
+          const faces = await t.page.locator(FACE).allTextContents()
           t.eq(faces.slice(0, 2), ["김", "박"], "빈칸을 뗀 첫 글자")
           t.eq(
             await t.page
@@ -875,7 +884,7 @@ export default [
             await t.page
               .locator('[data-testid="activity"] .kui-timeline-item')
               .nth(3)
-              .locator(".kui-timeline-face svg")
+              .locator('[data-slot="avatar"] svg')
               .count(),
             1,
             "빈 이름은 사람 그림"

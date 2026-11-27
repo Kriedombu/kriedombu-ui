@@ -25,7 +25,7 @@ function Motion() {
             width: 24,
             height: 24,
             borderRadius: 12,
-            background: "var(--accent)",
+            background: "var(--foreground)",
             transform: right ? "translateX(216px)" : "none",
             transition: reduced ? "none" : "transform 300ms ease",
           }}

@@ -1054,7 +1054,7 @@
     line-height: var(--kui-x-lh);
     font-variant-numeric: tabular-nums;
   }
-  /* activity — 얼굴 = --b-lh + --x-lh 정사각 · 모서리 8(9B) · 바탕 강조색(05 60-6) · 사이 --k · 사람 이름 500 */
+  /* activity — 얼굴은 88 Avatar text(--b-lh + --x-lh 정사각 · 모서리 8(9B) · 바탕 accent-soft — 05 잇기 둘째 54) · 사이 --k · 사람 이름 500 */
   .kui-timeline[data-variant="activity"] .kui-timeline-item {
     grid-template-columns: calc(var(--kui-b-lh) + var(--kui-x-lh)) minmax(
         0,
@@ -1062,26 +1062,12 @@
       );
     gap: var(--kui-k);
   }
-  .kui-timeline-face {
-    display: inline-grid;
-    place-items: center;
-    width: calc(var(--kui-b-lh) + var(--kui-x-lh));
-    height: calc(var(--kui-b-lh) + var(--kui-x-lh));
-    border-radius: 8px;
-    background: var(--accent);
-    color: var(--accent-foreground);
-    font-size: var(--kui-x);
-    font-weight: var(--kui-weight-strong);
-  }
   .kui-timeline-who {
     font-weight: var(--kui-weight-control);
   }
   @media (forced-colors: active) {
     .kui-timeline-dot {
       background: CanvasText;
-    }
-    .kui-timeline-face {
-      border: 1px solid CanvasText;
     }
   }
 
