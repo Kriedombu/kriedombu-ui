@@ -1,4 +1,4 @@
-// 19 SearchField — 명세 19의 시험 줄과 유즈케이스 UC-19(종류 선택은 31 뒤에)
+// 19 SearchField — 명세 19의 시험 줄과 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
 import { DENSITIES, beforeHydration } from "../input-tools.mjs"
 
 const input = (t, id) =>
@@ -7,6 +7,24 @@ const go = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-search-go`)
 const clear = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-search-clear`)
 const log = (t, id) => t.$(`@${id}-log`).textContent()
+const kind = (t, id) =>
+  t.page.locator(`[data-testid="${id}"] .kui-select-trigger`)
+/** 종류를 누름으로 고른다 */
+const pick = async (t, id, label) => {
+  await kind(t, id).click()
+  // 시계를 멈추면 닫힌 판이 사라지는 움직임이 끝나지 않는다 — 막 연 판(마지막)에서 고른다
+  await t.page.getByRole("option", { name: label, exact: true }).last().click()
+}
+/** 조건이 맞을 때까지 본다(바쁜 기계에서 시각에 매이지 않게) */
+const until = async (t, get, want, what) => {
+  const end = Date.now() + 3000
+  let v = await get()
+  while (v !== want && Date.now() < end) {
+    await t.wait(30)
+    v = await get()
+  }
+  t.eq(v, want, what)
+}
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 /** 조합 사건을 흉내 낸다(세 엔진 같은 길) */
 const compose = (loc, text, end = false) =>
@@ -233,6 +251,165 @@ export default {
       await t.wait(60)
       t.eq(await input(t, "outer").inputValue(), "봉투", "초점 없음")
     },
+    "UC-19-08 종류 — 기본 「전체」 · 이름 · 고른 줄 체크 · 글이 비면 종류만":
+      async (t) => {
+        await t.open()
+        t.eq((await kind(t, "kind").textContent()).trim(), "전체", "기본")
+        const s = t.page.getByRole("search", {
+          name: "상품 검색 종류",
+          exact: true,
+        })
+        t.eq(
+          await s.getByRole("button", { name: /검색 종류/ }).count(),
+          1,
+          "종류 단추 이름"
+        )
+        await kind(t, "kind").click()
+        const all = t.page.getByRole("option", { name: "전체", exact: true })
+        t.eq(await all.getAttribute("aria-selected"), "true", "고른 줄")
+        t.eq(
+          await all
+            .locator(".kui-option-check")
+            .evaluate((x) => getComputedStyle(x).visibility),
+          "visible",
+          "체크"
+        )
+        await t.page
+          .getByRole("option", { name: "상품명", exact: true })
+          .click()
+        await until(t, () => t.$("@kind-kinds").textContent(), "[name]", "종류")
+        await t.wait(450)
+        t.eq(await log(t, "kind"), "", "글이 비면 알리지 않음")
+        t.eq((await kind(t, "kind").textContent()).trim(), "상품명", "보임")
+        await input(t, "kind").fill("감귤")
+        await input(t, "kind").press("Enter")
+        t.eq(await log(t, "kind"), "「감귤/name」", "Enter는 고른 종류로")
+      },
+    "UC-19-08 종류를 바꾸면 기다리던 것을 버리고 바로 — 늦은 알림이 덮지 않음(가짜 시계)":
+      async (t) => {
+        await t.page.clock.install({ time: new Date("2026-11-26T00:00:00Z") })
+        await t.open()
+        await t.page.clock.pauseAt(new Date("2026-11-26T01:00:00Z"))
+        await input(t, "kind").focus()
+        await t.page.keyboard.type("감귤")
+        await t.page.clock.runFor(100)
+        t.eq(await log(t, "kind"), "", "기다리는 중")
+        await pick(t, "kind", "상품 코드")
+        await until(t, () => log(t, "kind"), "「감귤/code」", "바로")
+        t.eq(await t.$("@kind-kinds").textContent(), "[code]", "종류 알림")
+        await t.page.clock.runFor(1000)
+        t.eq(await log(t, "kind"), "「감귤/code」", "기다리던 것은 버림")
+        await input(t, "kind").press("Enter")
+        t.eq(await log(t, "kind"), "「감귤/code」", "같은 값은 한 번")
+      },
+    "UC-19-08 칸이 비어도 걸린 검색어가 있으면 종류를 바꿀 때 알림 · 단추로만이면 종류만":
+      async (t) => {
+        // 비운 글의 0.3초 알림이 먼저 가지 않게 시계를 멈춘다
+        await t.page.clock.install({ time: new Date("2026-11-26T00:00:00Z") })
+        await t.open()
+        await t.page.clock.pauseAt(new Date("2026-11-26T01:00:00Z"))
+        await input(t, "kind-set").fill("")
+        await pick(t, "kind-set", "상품명")
+        await until(t, () => log(t, "kind-set"), "「/name」", "걸린 것을 품")
+        await t.page.clock.runFor(1000)
+        t.eq(await log(t, "kind-set"), "「/name」", "한 번")
+        await input(t, "kind-manual").fill("감귤")
+        await pick(t, "kind-manual", "상품명")
+        await until(
+          t,
+          () => t.$("@kind-manual-kinds").textContent(),
+          "[name]",
+          "종류"
+        )
+        await t.page.clock.runFor(1000)
+        t.eq(await log(t, "kind-manual"), "", "알리지 않음")
+        await go(t, "kind-manual").click()
+        t.eq(await log(t, "kind-manual"), "「감귤/name」", "단추는 새 종류로")
+      },
+    "UC-19-08 종류 — 최소 88 · 글 --x · 선 없음 · 오른쪽 separator · 높이 상자 안 · 비활성은 한 번 흐림":
+      async (t) => {
+        for (const [d, h] of [
+          ["compact", 32],
+          ["regular", 40],
+          ["roomy", 48],
+        ]) {
+          await t.open({ theme: "web", density: d })
+          const box = await t.rect('[data-testid="kind"] .kui-box')
+          const k = await kind(t, "kind").boundingBox()
+          t.ok(k.width >= 88, `${d} 최소 88 (${k.width})`)
+          t.eq([k.x, k.y, k.height], [box.x + 1, box.y + 1, h - 2], `${d} 자리`)
+          const sel = '[data-testid="kind"] .kui-select-trigger'
+          t.eq(
+            await t.css(sel, "font-size"),
+            await t.page.evaluate(
+              (s) =>
+                getComputedStyle(document.querySelector(s)).getPropertyValue(
+                  "--kui-x"
+                ),
+              sel
+            ),
+            `${d} 글 --x`
+          )
+          t.eq(
+            [
+              await t.css(sel, "border-top-width"),
+              await t.css(sel, "border-left-width"),
+              await t.css(sel, "border-right-width"),
+              await t.css(sel, "border-right-color"),
+            ],
+            ["0px", "0px", "1px", await t.token("@kind", "separator")],
+            `${d} 선`
+          )
+          const i = await input(t, "kind").boundingBox()
+          t.eq(i.x, k.x + k.width, `${d} 글은 종류 바로 뒤`)
+        }
+        await t.open()
+        t.eq(await t.css("@kind-disabled", "opacity"), "0.5", "뿌리 흐림")
+        t.eq(
+          await t.css('[data-testid="kind-disabled"] .kui-select', "opacity"),
+          "1",
+          "다시 흐리지 않음"
+        )
+        t.ok(await kind(t, "kind-disabled").isDisabled(), "종류 막힘")
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+          const box = await t.rect('[data-testid="kind-long"] .kui-box')
+          const g = await go(t, "kind-long").boundingBox()
+          t.eq(g.x + g.width, box.right - 1, `${w} 돋보기가 상자 안`)
+        }
+      },
+    "UC-19-09 Tab — 종류 → 글 → 돋보기 · 고리는 하나(종류 · 돋보기는 안쪽 -2)":
+      async (t) => {
+        await t.open({ theme: "web" })
+        const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
+        await input(t, "kind").fill("감귤")
+        await kind(t, "kind").focus()
+        const ring = () =>
+          t.css('[data-testid="kind"] .kui-box', "outline-style")
+        await until(t, ring, "none", "종류에 초점 — 상자 고리 없음")
+        t.eq(
+          [
+            await t.css(
+              '[data-testid="kind"] .kui-select-trigger',
+              "outline-width"
+            ),
+            await t.css(
+              '[data-testid="kind"] .kui-select-trigger',
+              "outline-offset"
+            ),
+          ],
+          ["2px", "-2px"],
+          "종류 고리 안쪽"
+        )
+        await t.page.keyboard.press(tab)
+        t.ok(await active(input(t, "kind")), "종류 → 글")
+        await until(t, ring, "solid", "글 — 상자 고리")
+        await t.page.keyboard.press(tab)
+        t.ok(await active(go(t, "kind")), "글 → 돋보기(삭제는 건너뜀)")
+        await until(t, ring, "none", "돋보기 — 상자 고리 없음")
+      },
     "UC-19-09 Tab — 보이는 순서(leading 돋보기 → 글 / inside 글 → 돋보기) · 삭제는 건너뜀 · 고리":
       async (t) => {
         await t.open({ theme: "web" })
@@ -318,6 +495,22 @@ export default {
         t.eq(
           [...new URL(t.page.url()).searchParams].sort(),
           [
+            ["q", "감귤"],
+            ["sort", "new"],
+          ],
+          "주소"
+        )
+      },
+    "UC-19-12 GET — 고른 종류가 숨은 칸 field로 실리고 keep의 field는 빠짐":
+      async (t) => {
+        await t.open()
+        await input(t, "get-kind").fill("감귤")
+        await input(t, "get-kind").press("Enter")
+        await t.page.waitForURL("**/parts/button?**")
+        t.eq(
+          [...new URL(t.page.url()).searchParams].sort(),
+          [
+            ["field", "code"],
             ["q", "감귤"],
             ["sort", "new"],
           ],

@@ -36,6 +36,40 @@ function Log({
   )
 }
 
+const KINDS = [
+  { id: "all", label: "전체" },
+  { id: "name", label: "상품명" },
+  { id: "code", label: "상품 코드" },
+]
+
+/** 종류가 있는 inside — 알림은 「글/종류」, 종류 바꿈은 [종류] */
+function Kinds({
+  id,
+  label,
+  ...p
+}: { id: string; label: string } & Partial<
+  React.ComponentProps<typeof SearchField>
+>) {
+  const [log, setLog] = useState<string[]>([])
+  const [kinds, setKinds] = useState<string[]>([])
+  return (
+    <div className="demo-col">
+      <SearchField
+        data-testid={id}
+        label={label}
+        layout="inside"
+        fields={KINDS}
+        placeholder="상품명 · 상품 코드"
+        {...p}
+        onFieldChange={(f) => setKinds((l) => [...l, `[${f}]`])}
+        onSearch={(q, f) => setLog((l) => [...l, `「${q}/${f}」`])}
+      />
+      <output data-testid={`${id}-log`}>{log.join("")}</output>
+      <output data-testid={`${id}-kinds`}>{kinds.join("")}</output>
+    </div>
+  )
+}
+
 function List() {
   const { rows, total, onInput } = useInstantSearch({
     rows: GOODS,
@@ -73,6 +107,24 @@ export default function SearchFieldDemo() {
           <Log id="leading" label="주문 검색" />
           <Log id="inside" label="거래처 검색" layout="inside" />
           <Log id="manual" label="단추로만 검색" isInstant={false} />
+        </div>
+      </Section>
+      <Section id="kinds" title="검색 종류(inside)">
+        <div style={COLS}>
+          <Kinds id="kind" label="상품 검색 종류" />
+          <Kinds
+            id="kind-manual"
+            label="단추로만 종류 검색"
+            isInstant={false}
+          />
+          <Kinds id="kind-set" label="걸린 검색어 종류" value="감귤" />
+          <Kinds
+            id="kind-disabled"
+            label="비활성 종류 검색"
+            isDisabled
+            value="감귤"
+          />
+          <Kinds id="kind-long" label="긴 글 종류 검색" value={EN60} />
         </div>
       </Section>
       <Section id="list" title="적는 대로(useInstantSearch) · 결과 글">
@@ -114,6 +166,15 @@ export default function SearchFieldDemo() {
           name="q"
           action="/parts/button"
           keep={{ sort: "new", empty: undefined }}
+        />
+        <SearchField
+          data-testid="get-kind"
+          label="종류 목록 검색"
+          layout="inside"
+          fields={KINDS}
+          field="code"
+          action="/parts/button"
+          keep={{ sort: "new", field: "all" }}
         />
       </Section>
       <Section id="states" title="상태 · 긴 글">

@@ -91,6 +91,14 @@ export const INPUT: Part[] = [
     load: () => import("../_demos/address-fields"),
   },
   {
+    no: "22",
+    slug: "bank-field",
+    name: "BankField",
+    title: "은행 칸",
+    group,
+    load: () => import("../_demos/bank-field"),
+  },
+  {
     no: "23",
     slug: "character-count",
     name: "CharacterCount",
