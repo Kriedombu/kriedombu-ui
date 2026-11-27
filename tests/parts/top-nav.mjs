@@ -335,6 +335,24 @@ export default {
       t
     ) => {
       await t.open()
+      // 변수는 크기를 본 뒤에 적힌다 — 바쁜 기계에서 늦으니 맞춰질 때까지 기다린다(5초 안에 안 맞으면 아래에서 빨강)
+      await t.page
+        .waitForFunction(
+          () =>
+            Math.abs(
+              parseFloat(
+                getComputedStyle(document.documentElement).getPropertyValue(
+                  "--kui-header-h"
+                )
+              ) -
+                document
+                  .querySelector('[data-testid="header"]')
+                  .getBoundingClientRect().height
+            ) < 0.5,
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {})
       const h = await t.page.evaluate(() =>
         parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue(

@@ -1,0 +1,19 @@
+// 103 견본 — 서버 컴포넌트. 서버가 그린 번호가 바뀌면 서버에서 새로 받은 것이다(router.refresh · 이동)
+import { BackForwardClient } from "./_back-forward"
+import { Section } from "./_section"
+
+let served = 0
+/** 서버가 이 견본을 그린 차례 */
+const nextServed = () => ++served
+
+export default function BackForwardRefreshDemo() {
+  const n = nextServed()
+  return (
+    <Section id="bfr" title="뒤로 · 앞으로로 돌아오면 서버에서 다시 받음">
+      <p>
+        서버가 그린 번호 <output data-testid="served">{n}</output>
+      </p>
+      <BackForwardClient />
+    </Section>
+  )
+}

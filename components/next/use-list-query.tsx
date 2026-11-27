@@ -1,10 +1,14 @@
 "use client"
 
 // 목록 조건을 주소 쿼리 하나로(명세 101 · 웹 list-filters.tsx · 어드민 list-nav.ts를 합침)
-// 필터 · 정렬 · 검색은 replace, 페이지 이동은 push(05 70-7) — 자리는 그대로(scroll: false)
+// 필터 · 정렬은 앱이 고른 기록(기본 replace), 페이지 이동만 push(05 70-7), 검색어는 늘 replace(05 60·70-17) — 자리는 그대로(scroll: false)
+// 늦게 온 앞 응답은 라우터가 버린다(transition 안의 이동 — 마지막 이동이 이긴다)
 import { createContext, useContext, useTransition, type ReactNode } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
+import { BusyDot } from "../button/BusyMark.tsx"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
 import {
   hrefWith as href,
   type HrefOptions,
@@ -25,13 +29,52 @@ export function ListQueryProvider({ children }: { children: ReactNode }) {
   )
 }
 
+/** 안의 조건 바꾸기가 도는 동안만 도는 표시와 읽는 글(list.pending) — 자리는 늘 있다(role="status") */
+export function ListPending({ label, ...rest }: DomProps & { label?: string }) {
+  const shared = useContext(PendingContext)
+  const copy = useCopy()
+  const text = label ?? copy.list.pending
+  const on = Boolean(shared?.isPending)
+  return (
+    <span
+      {...domProps(rest)}
+      data-slot="list-pending"
+      className="kui-busy-mark"
+      role="status"
+      data-pending={on ? "" : undefined}
+    >
+      {on && (
+        <>
+          <BusyDot />
+          <span className="kui-sr-only">{text}</span>
+        </>
+      )}
+    </span>
+  )
+}
+
 export type ListQueryOptions = Omit<HrefOptions, "keepPage"> & {
   /** 필터 · 정렬의 기록 */
   history?: "replace" | "push"
+  /** 검색어 이름 — 이 값만 바꾸는 것은 늘 replace */
+  searchKey?: string
+}
+
+/** 페이지만 바꾸면 push, 검색어가 들면 replace, 나머지는 앱이 고른 기록 */
+function historyFor(
+  changes: QueryChanges,
+  history: "replace" | "push",
+  searchKey: string
+) {
+  const keys = Object.keys(changes)
+  if (keys.length > 0 && keys.every((k) => k === "page")) return "push"
+  if (keys.includes(searchKey)) return "replace"
+  return history
 }
 
 export function useListQuery({
   history = "replace",
+  searchKey = "q",
   ...options
 }: ListQueryOptions = {}) {
   const router = useRouter()
@@ -57,7 +100,7 @@ export function useListQuery({
       changes: QueryChanges,
       o?: { keepPage?: boolean; history?: "replace" | "push" }
     ) => {
-      const mode = o?.history ?? ("page" in changes ? "push" : history)
+      const mode = o?.history ?? historyFor(changes, history, searchKey)
       const to = hrefWith(changes, o)
       start(() =>
         mode === "push"

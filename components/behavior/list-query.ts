@@ -20,10 +20,10 @@ export function one(v: string | string[] | undefined) {
   return (Array.isArray(v) ? v[0] : v)?.trim() || undefined
 }
 
-/** 페이지 번호 — 1 이상 정수가 아니면 1 */
+/** 페이지 번호 — 소수는 내림, 1 미만 · 수가 아니면 1(05 60·70-17) */
 export function pageOf(params: QueryRecord, key = "page") {
-  const n = Number(one(params[key]) ?? 1)
-  return Number.isInteger(n) && n > 0 ? n : 1
+  const n = Math.floor(Number(one(params[key]) ?? 1))
+  return Number.isFinite(n) && n > 0 ? n : 1
 }
 
 /** 전체 페이지 수 — 응답이 답한 크기로 센다. 크기가 0 이하면 1 */

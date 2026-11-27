@@ -93,6 +93,15 @@ export default {
           ["roomy", "16px"],
         ]) {
           await t.open({ density: d })
+          // 바쁜 기계의 웹킷은 붙은 직후 한 번 폭 0으로 잴 때가 있다 — 그려질 때까지 기다린 뒤 잰다
+          await t.page.waitForFunction(
+            () =>
+              document
+                .querySelector('[data-testid="bar28"] .breadcrumbs__link')
+                ?.getBoundingClientRect().width > 0,
+            null,
+            { timeout: 5000 }
+          )
           const c = await crumbs(t, "@bar28")
           t.ok(
             c.every((x) => x.w >= 24 && x.h >= 24),

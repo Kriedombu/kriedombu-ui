@@ -1,0 +1,156 @@
+// 102 refocusAfterOverlay · afterMenusClose — 명세 70의 시험 줄 · UC-102 · 05 60·70-18 · 05 「창이 닫힌 뒤 초점 함수」
+import { focusIs, gone, hydrated, shown } from "../overlay-lib.mjs"
+
+const start = async (t) => {
+  await t.open()
+  await hydrated(t, '[data-testid="direct-gone"]')
+}
+const log = async (t) =>
+  ((await t.$("@direct-log").textContent()) ?? "").split(" ").filter(Boolean)
+const logHas = (t, re) =>
+  t.page.waitForFunction(
+    (src) =>
+      new RegExp(src).test(
+        document.querySelector('[data-testid="direct-log"]')?.textContent ?? ""
+      ),
+    re.source,
+    { timeout: 5000 }
+  )
+const num = async (t, prefix) =>
+  Number((await log(t)).find((x) => x.startsWith(prefix))?.split(":")[1])
+
+/** 키보드로 열고 닫는 다섯 창 */
+const KINDS = [
+  ["confirm", "confirm-dialog", '[data-slot="confirm-cancel"]'],
+  ["notice", "confirm-dialog", '[data-slot="confirm-cancel"]'],
+  ["form", "form-dialog", '[data-slot="form-cancel"]'],
+  ["drawer", "drawer", null],
+  ["sheet", "bottom-sheet", null],
+]
+
+export default {
+  slug: "refocus",
+  tests: {
+    "UC-102-01 창 다섯 종류를 키보드로 열고 닫으면 초점이 연 단추로": async (
+      t
+    ) => {
+      await start(t)
+      for (const [id, slot, cancel] of KINDS) {
+        await t.$(`@${id}`).focus()
+        await t.page.keyboard.press("Enter")
+        await shown(t, slot)
+        if (cancel) {
+          await t.$(cancel).focus()
+          await t.page.keyboard.press("Enter")
+        } else await t.page.keyboard.press("Escape")
+        await gone(t, slot)
+        await focusIs(t, id, `${id} 닫힌 뒤`)
+      }
+    },
+    "UC-102-02 삭제 확인 뒤 연 단추가 사라짐 — 초점은 #main(body 아님)": async (
+      t
+    ) => {
+      await start(t)
+      await t.$("@vanish").focus()
+      await t.page.keyboard.press("Enter")
+      await shown(t, "confirm-dialog")
+      await t.$('[data-slot="confirm-action"]').focus()
+      await t.page.keyboard.press("Enter")
+      await gone(t, "confirm-dialog")
+      await t.$("@vanished").waitFor()
+      await focusIs(t, "main", "본문")
+    },
+    "UC-102-03 줄 메뉴에서 창 — 메뉴가 다 닫힌 뒤 열림 · 메뉴와 창이 함께 뜬 프레임 0":
+      async (t) => {
+        await start(t)
+        await t.page.evaluate(() => {
+          window.__both = 0
+          window.__frames = 0
+          const tick = () => {
+            window.__frames++
+            if (
+              document.querySelector('[role="menu"]') &&
+              document.querySelector('[data-slot="confirm-dialog"]')
+            )
+              window.__both++
+            requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        })
+        await t.$("@row-menu").focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.getByRole("menuitem", { name: "삭제" }).waitFor()
+        await t.page.getByRole("menuitem", { name: "삭제" }).focus()
+        await t.page.keyboard.press("Enter")
+        await shown(t, "confirm-dialog")
+        t.eq(await t.page.locator('[role="menu"]').count(), 0, "메뉴 닫힘")
+        t.eq(await t.page.evaluate(() => window.__both), 0, "겹친 프레임")
+        t.ok(
+          await t.page.evaluate(() =>
+            Boolean(
+              document.activeElement?.closest('[data-slot="confirm-dialog"]')
+            )
+          ),
+          "초점은 창 안"
+        )
+        await t.$('[data-slot="confirm-cancel"]').focus()
+        await t.page.keyboard.press("Enter")
+        await gone(t, "confirm-dialog")
+        await focusIs(t, "row-menu", "닫힌 뒤 메뉴 단추로")
+      },
+    "UC-102-04 afterMenusClose의 취소 함수 — 뒤에 불리지 않음": async (t) => {
+      await start(t)
+      await t.$("@menus-cancel").click()
+      await logHas(t, /cancel:done/)
+      t.ok(!(await log(t)).includes("cancel:called"), "취소한 예약 0")
+    },
+    "afterMenusClose — 메뉴가 사라진 프레임에 · 안 닫히면 20프레임 뒤에":
+      async (t) => {
+        await start(t)
+        await t.$("@menus-wait").click()
+        await logHas(t, /menus:\d+/)
+        const n = await num(t, "menus:")
+        t.ok(n >= 5 && n <= 8, `메뉴가 닫힌 뒤 ${n}프레임`)
+        await t.$("@menus-cap").click()
+        await logHas(t, /cap:\d+/)
+        const cap = await num(t, "cap:")
+        t.ok(cap >= 20 && cap <= 25, `안 닫히는 메뉴 ${cap}프레임`)
+      },
+    "UC-102-05 토스트가 떠 있어도 창으로 보지 않음 — 초점이 바로 연 단추로":
+      async (t) => {
+        await start(t)
+        await t.$("@toast-confirm").focus()
+        await t.page.keyboard.press("Enter")
+        await shown(t, "confirm-dialog")
+        await t.$('[data-slot="confirm-action"]').focus()
+        await t.page.keyboard.press("Enter")
+        await gone(t, "confirm-dialog")
+        await t.page.locator('[data-slot="toast"]').first().waitFor()
+        await focusIs(t, "toast-confirm", "토스트가 있어도 연 단추")
+      },
+    "05 60·70-18 이 창만 기다림 · 안 닫히는 창은 60프레임 뒤 그대로 줌": async (
+      t
+    ) => {
+      await start(t)
+      await t.$("@direct-wait").click()
+      await logHas(t, /wait:\d+:\w+/)
+      const w = (await log(t)).find((x) => x.startsWith("wait:")).split(":")
+      t.eq(w[2], "after", "창이 사라진 뒤에 초점")
+      t.ok(Number(w[1]) >= 10 && Number(w[1]) <= 14, `${w[1]}프레임`)
+      await focusIs(t, "direct-wait", "연 단추")
+      await t.$("@direct-stuck").click()
+      await logHas(t, /stuck:\d+/)
+      const s = await num(t, "stuck:")
+      t.ok(s >= 60 && s <= 66, `안 닫히는 창 ${s}프레임`)
+      await focusIs(t, "direct-stuck", "연 단추")
+    },
+    "UC-102-02 · 07 refocusAfterOverlay — 연 자리가 없으면 #main": async (
+      t
+    ) => {
+      await start(t)
+      await t.$("@direct-gone").focus()
+      await t.page.keyboard.press("Enter")
+      await focusIs(t, "main", "본문")
+    },
+  },
+}

@@ -14,6 +14,7 @@ import { LAYOUT } from "./_registry/layout"
 import { NAV } from "./_registry/nav"
 import { TEXT } from "./_registry/text"
 import { FRAME } from "./_registry/frame"
+import { BEHAVIOR } from "./_registry/behavior"
 
 export type Part = {
   /** 부품 목록 번호 */
@@ -39,4 +40,5 @@ export const PARTS: Part[] = [
   ...NAV,
   ...TEXT,
   ...FRAME,
+  ...BEHAVIOR,
 ]
