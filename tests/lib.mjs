@@ -47,6 +47,24 @@ export function tools({ page, engine, base, slug, path }) {
         { timeout: 15000 }
       )
     },
+    /** 그 요소(와 안쪽)의 움직임이 끝나고 자리가 두 프레임 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림) */
+    still: (s, timeout = 5000) =>
+      page.waitForFunction(
+        (sel) =>
+          new Promise((done) => {
+            const el = document.querySelector(sel)
+            if (!el) return done(false)
+            const box = () => JSON.stringify(el.getBoundingClientRect())
+            const a = box()
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() =>
+                done(!el.getAnimations({ subtree: true }).length && box() === a)
+              )
+            )
+          }),
+        s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s,
+        { timeout }
+      ),
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {
         const b = el.getBoundingClientRect()
