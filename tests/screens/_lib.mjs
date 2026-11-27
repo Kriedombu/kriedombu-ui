@@ -161,9 +161,30 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
     if (m.row) bad.push(`${w}px 세로 가운데 1px 넘음 ${m.row}`)
   }
   await t.page.setViewportSize({ width: 1280, height: 900 })
+  // 들어오는 움직임(토스트 · 알림 — 1초 안의 것)이 끝난 뒤에 색을 잰다. 토스트 남은 시간 막대 같은 긴 것은 기다리지 않는다
+  const settle = () =>
+    t.page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => Number(a.effect?.getTiming().duration ?? 0) < 1000)
+          .map((a) => a.finished.catch(() => {}))
+      )
+    )
+  await settle()
+  // 상태의 토스트(성공 · 경고)는 64의 시험이 잰다 — 나가는 움직임이 색 재기와 겹치지 않게 닫힌 뒤에
+  await t.page
+    .waitForFunction(
+      () => !document.querySelector('[data-slot="toast"]'),
+      null,
+      { timeout: 10000 }
+    )
+    .catch(() => {})
+  await settle()
   for (const [theme, mode] of THEMES) {
     await setTheme(t.page, theme, mode)
     await t.wait(120)
+    await settle()
     const v = await axe(t.page)
     if (v) bad.push(`axe ${theme}-${mode} — ${v.slice(0, 300)}`)
   }

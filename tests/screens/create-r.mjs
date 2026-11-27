@@ -248,14 +248,11 @@ export default {
           "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
           "base64"
         )
-        await t.page
-          .locator(`${pm} input[type="file"]`)
-          .first()
-          .setInputFiles({
-            name: "새-사진.png",
-            mimeType: "image/png",
-            buffer: png,
-          })
+        await t.page.locator(`${pm} input[type="file"]`).first().setInputFiles({
+          name: "새-사진.png",
+          mimeType: "image/png",
+          buffer: png,
+        })
         await until(
           t,
           () =>

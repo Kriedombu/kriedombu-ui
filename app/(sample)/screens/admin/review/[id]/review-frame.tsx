@@ -216,86 +216,94 @@ export function ReviewFrame({
   const n = Number(review.id)
   const forced = Boolean(review.outcome)
   return (
-    <div
-      data-testid="frame"
-      className={`flex min-w-0 flex-col ${phone ? "mx-auto w-full max-w-[480px]" : "h-[calc(var(--kui-screen-h)-var(--kui-top-h)-var(--kui-header-h))]"}`}
-    >
-      <div className="flex min-w-0 items-center gap-(--kui-k) border-b border-(--border) px-(--kui-gut) py-(--kui-k)">
-        <TextLink href="/screens/admin/applications" variant="sub" isStandalone>
-          {c.back}
-        </TextLink>
-        <h1 className="m-0 min-w-0 flex-1 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold">
-          <Truncate>{review.title}</Truncate>
-        </h1>
-        <PrevNext
-          total={3}
-          value={n}
-          prevHref={review.prev?.href ?? null}
-          nextHref={review.next?.href ?? null}
-        />
-      </div>
-      <div className={`min-h-0 flex-1 ${phone ? "pb-(--kui-float-h)" : ""}`}>
-        <SplitPane
-          label={c.splitLabel}
-          defaultRatio={ratio}
-          onRatioChange={(r) => {
-            document.cookie = `kui-ratio=${r.toFixed(3)}; path=/; max-age=31536000; samesite=lax`
-          }}
-          sections={[
-            { id: "sec-doc", label: c.doc },
-            { id: "sec-talk", label: c.talk },
-            { id: "sec-score", label: c.score },
-          ]}
-        >
-          <article
-            aria-labelledby="sec-doc"
-            className="flex min-h-full flex-col gap-(--kui-sec) bg-(--surface-secondary) p-(--kui-gut) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]"
+    // 전체 높이 틀은 넓은 꼴(부모 768부터)에만 — 좁은 꼴(2A)은 화면 하나가 스크롤한다
+    <div className="@container flex min-w-0 flex-col">
+      <div
+        data-testid="frame"
+        className={`flex min-w-0 flex-col ${phone ? "mx-auto w-full max-w-[480px]" : "@min-[768px]:h-[calc(var(--kui-screen-h)-var(--kui-top-h)-var(--kui-header-h))]"}`}
+      >
+        <div className="flex min-w-0 items-center gap-(--kui-k) border-b border-(--border) px-(--kui-gut) py-(--kui-k)">
+          <TextLink
+            href="/screens/admin/applications"
+            variant="sub"
+            isStandalone
           >
-            <h2 id="sec-doc" className={H2}>
-              {c.doc}
-            </h2>
-            {review.doc.map((d, i) => (
-              <section key={i} className="flex flex-col gap-(--kui-k)">
-                <h3 className="m-0 text-(length:--kui-b) leading-(--kui-b-lh) font-semibold">
-                  {d.heading}
-                </h3>
-                <p className="m-0 [overflow-wrap:anywhere]">{d.body}</p>
-              </section>
-            ))}
-          </article>
-          <div className="flex min-h-full flex-col bg-(--surface) @min-[768px]:h-full">
-            <section
-              aria-labelledby="sec-talk"
-              className="flex min-h-0 flex-1 flex-col"
+            {c.back}
+          </TextLink>
+          <h1 className="m-0 min-w-0 flex-1 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold">
+            <Truncate>{review.title}</Truncate>
+          </h1>
+          <PrevNext
+            total={3}
+            value={n}
+            prevHref={review.prev?.href ?? null}
+            nextHref={review.next?.href ?? null}
+          />
+        </div>
+        {/* 2A의 고정 이동 단추만큼 아래를 띄운다(넓은 꼴은 0) — 마지막 칸도 단추 위로 올라온다 */}
+        <div className="min-h-0 flex-1 pb-(--kui-float-h)">
+          <SplitPane
+            label={c.splitLabel}
+            defaultRatio={ratio}
+            onRatioChange={(r) => {
+              document.cookie = `kui-ratio=${r.toFixed(3)}; path=/; max-age=31536000; samesite=lax`
+            }}
+            sections={[
+              { id: "sec-doc", label: c.doc },
+              { id: "sec-talk", label: c.talk },
+              { id: "sec-score", label: c.score },
+            ]}
+          >
+            <article
+              aria-labelledby="sec-doc"
+              className="flex min-h-full flex-col gap-(--kui-sec) bg-(--surface-secondary) p-(--kui-gut) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]"
             >
-              <h2
-                id="sec-talk"
-                className={`${H2} px-(--kui-card-p) pt-(--kui-card-p) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]`}
-              >
-                {c.talk}
+              <h2 id="sec-doc" className={H2}>
+                {c.doc}
               </h2>
-              <div
-                tabIndex={0}
-                role="region"
-                aria-label={c.talkList}
-                className="min-h-0 flex-1 px-(--kui-card-p) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) @min-[768px]:overflow-auto"
+              {review.doc.map((d, i) => (
+                <section key={i} className="flex flex-col gap-(--kui-k)">
+                  <h3 className="m-0 text-(length:--kui-b) leading-(--kui-b-lh) font-semibold">
+                    {d.heading}
+                  </h3>
+                  <p className="m-0 [overflow-wrap:anywhere]">{d.body}</p>
+                </section>
+              ))}
+            </article>
+            <div className="flex min-h-full flex-col bg-(--surface) @min-[768px]:h-full">
+              <section
+                aria-labelledby="sec-talk"
+                className="flex min-h-0 flex-1 flex-col"
               >
-                <List label={c.talk} variant="flush" empty={c.noComments}>
-                  {review.comments.map((m) => (
-                    <ListRow
-                      key={m.id}
-                      title={m.who}
-                      description={m.text}
-                      meta={m.atText}
-                    />
-                  ))}
-                </List>
-              </div>
-              <Write id={review.id} state={state} forced={forced} />
-            </section>
-            <Score review={review} state={state} />
-          </div>
-        </SplitPane>
+                <h2
+                  id="sec-talk"
+                  className={`${H2} px-(--kui-card-p) pt-(--kui-card-p) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]`}
+                >
+                  {c.talk}
+                </h2>
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label={c.talkList}
+                  className="min-h-0 flex-1 px-(--kui-card-p) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) @min-[768px]:overflow-auto"
+                >
+                  <List label={c.talk} variant="flush" empty={c.noComments}>
+                    {review.comments.map((m) => (
+                      <ListRow
+                        key={m.id}
+                        title={m.who}
+                        description={m.text}
+                        meta={m.atText}
+                      />
+                    ))}
+                  </List>
+                </div>
+                <Write id={review.id} state={state} forced={forced} />
+              </section>
+              <Score review={review} state={state} />
+            </div>
+          </SplitPane>
+        </div>
       </div>
     </div>
   )
