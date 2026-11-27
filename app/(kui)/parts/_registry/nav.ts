@@ -26,4 +26,12 @@ export const NAV: Part[] = [
     group,
     load: () => import("../_demos/tabs"),
   },
+  {
+    no: "79",
+    slug: "stepper",
+    name: "Stepper",
+    title: "단계 표시",
+    group,
+    load: () => import("../_demos/stepper"),
+  },
 ]

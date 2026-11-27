@@ -233,4 +233,90 @@
       border-color: Highlight;
     }
   }
+
+  /* 79 단계 표시 — 막대 4 · 모서리 2, 이름까지 8, 이름 --x 최소 24. 지금 단계는 자르지 않고 제 글 폭까지 넓어진다 */
+  .kui-stepper {
+    container: kui-stepper / inline-size;
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* 지금 단계는 제 글 폭보다 좁아지지 않는다 — 다만 그 글이 단계 줄보다 길면 줄 폭에서 줄을 바꾼다(가로 넘침 0) */
+  .kui-step[data-current] {
+    min-width: auto;
+  }
+  .kui-step-bar {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--lite);
+  }
+  .kui-step[data-state="done"] .kui-step-bar,
+  .kui-step[data-state="now"] .kui-step-bar {
+    background: var(--foreground);
+  }
+  .kui-step[data-state="error"] .kui-step-bar {
+    background: var(--danger);
+  }
+  .kui-step-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 24px;
+    margin-top: 8px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-step[data-state="done"] .kui-step-name,
+  .kui-step[data-state="error"] .kui-step-name {
+    color: var(--foreground);
+  }
+  .kui-step[data-state="now"] .kui-step-name,
+  .kui-step[data-current] .kui-step-name {
+    color: var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-step-name .kui-truncate {
+    flex: 0 1 auto;
+  }
+  .kui-step-now {
+    display: inline-block;
+    width: max-content;
+    max-width: calc(100cqw - 24px);
+    overflow-wrap: anywhere;
+  }
+  .kui-step-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .kui-step-link:hover .kui-truncate {
+    text-decoration-line: underline;
+  }
+  .kui-step-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .kui-step-bar {
+      height: 0;
+      border-top: 4px solid CanvasText;
+      background: none;
+    }
+    .kui-step[data-state="todo"] .kui-step-bar {
+      border-top-color: GrayText;
+    }
+  }
 }

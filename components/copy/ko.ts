@@ -438,6 +438,13 @@ export const ko = {
   // ── 50 끝
   // ── 60 이동 · 글
   breadcrumb: "현재 위치",
+  stepper: {
+    label: "진행 단계",
+    done: "완료",
+    now: "지금",
+    error: "확인 필요",
+    todo: "아직",
+  },
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
   // ── 60 끝
