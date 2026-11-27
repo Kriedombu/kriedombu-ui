@@ -59,38 +59,55 @@ export default {
       const r = await t.$("#sec-talk").boundingBox()
       t.ok(r.y >= 0 && r.y < 400, `보임 ${r.y}`)
     },
-    "UC-2A-04 Tab으로 끝까지 — 고정 줄이 초점을 가리지 않음": async (t) => {
-      // 웹킷은 Tab 초점의 스크롤에 scroll-padding-bottom(108)을 쓰지 않아 점수 칸이 이동 단추 뒤에 가린다(잼 2026-11-27) —
-      // 부품(108) 몫이라 고치지 않고 보고했다. 웹킷에서는 이 시험을 돌리지 않는다(크롬 · 파이어폭스는 잰다)
-      if (t.engine === "webkit") return
-      await begin(t)
-      await t.page.setViewportSize(phone)
-      await t.open({ frame: "" })
-      await hydrated(t, `${JUMP} button`)
-      const jumpTop = (await t.$(JUMP).boundingBox()).y
-      const hidden = []
-      for (let i = 0; i < 30; i++) {
-        await t.page.keyboard.press("Tab")
-        const r = await t.page.evaluate(() => {
-          const e = document.activeElement
+    "UC-2A-04 Tab으로 끝까지 — 고정 줄이 초점을 가리지 않음(이동 단추 + 12 — 108)":
+      async (t) => {
+        // 웹킷은 Tab 초점의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 초점을 밀어 보정(세 엔진 모두 잰다)
+        await begin(t)
+        await t.page.setViewportSize(phone)
+        await t.open({ frame: "" })
+        await hydrated(t, `${JUMP} button`)
+        const jumpTop = (await t.$(JUMP).boundingBox()).y
+        const hidden = []
+        for (let i = 0; i < 30; i++) {
+          await t.page.keyboard.press("Tab")
+          const r = await t.page.evaluate(() => {
+            const e = document.activeElement
+            if (
+              !e ||
+              e.closest(".kui-split-pane-jump") ||
+              !e.closest('[data-slot="split-pane"]')
+            )
+              return null
+            const b = e.getBoundingClientRect()
+            return {
+              top: b.top,
+              bottom: b.bottom,
+              name: e.textContent?.slice(0, 20),
+            }
+          })
+          // 가리면 안 된다(WCAG 2.4.11) — 108의 값대로 이동 단추 + 12 위까지. 그 높이보다 큰 칸은 위쪽이 보이면 된다. 밀기는 다음 프레임(웹킷 보정)
+          if (r) await t.wait(50)
+          const after = r
+            ? await t.page.evaluate(() => {
+                const b = document.activeElement.getBoundingClientRect()
+                return {
+                  top: b.top,
+                  bottom: b.bottom,
+                  name: document.activeElement.textContent?.slice(0, 20),
+                }
+              })
+            : null
+          const limit = jumpTop - 12 + 0.5
           if (
-            !e ||
-            e.closest(".kui-split-pane-jump") ||
-            !e.closest('[data-slot="split-pane"]')
+            after &&
+            (after.bottom - after.top <= limit
+              ? after.bottom > limit
+              : after.top >= limit)
           )
-            return null
-          const b = e.getBoundingClientRect()
-          return {
-            top: b.top,
-            bottom: b.bottom,
-            name: e.textContent?.slice(0, 20),
-          }
-        })
-        // 다 가려지면 안 된다(WCAG 2.4.11) — 화면보다 큰 칸은 위쪽이 보이면 된다
-        if (r && r.top >= jumpTop - 0.5) hidden.push(r.name)
-      }
-      t.eq(hidden, [], "가린 초점")
-    },
+            hidden.push(`${after.name} ${Math.round(after.bottom)}/${limit}`)
+        }
+        t.eq(hidden, [], "가린 초점")
+      },
     "UC-2A-05 320 · 밀도 셋 — 단추 글이 넘치지 않음 · 아래 여백이 따라옴":
       async (t) => {
         await begin(t)

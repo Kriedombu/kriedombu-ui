@@ -210,6 +210,63 @@ export default {
         const bar = await t.rect("@bar")
         t.ok(field.bottom <= bar.y + 0.5, `막대 위 ${field.bottom}/${bar.y}`)
       },
+    "UC-108-06 아래 막대 바로 뒤의 칸으로 Tab — 막대 + 12 위로 밀림(세 엔진 · 웹킷 보정) · Tab이 아닌 초점은 밀지 않음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 600 })
+        await start(t)
+        await t.page.waitForFunction(
+          () =>
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--kui-float-h")
+              .trim() === "56px"
+        )
+        // item-20을 반쯤 막대 뒤(위 끝이 막대 위 6px — 화면 안이라 엔진이 「보인다」고 볼 자리)에 두고 그 앞 칸에서 Tab
+        const place = async () => {
+          await t.page.evaluate(() => {
+            const el = document.querySelector('[data-testid="item-20"]')
+            const r = el.getBoundingClientRect()
+            window.scrollBy({
+              top: r.top - (innerHeight - 56 - 6),
+              behavior: "instant",
+            })
+          })
+          await t.wait(100)
+        }
+        await place()
+        await t.$("@item-19").focus({ preventScroll: true })
+        await t.page.keyboard.press("Tab")
+        await t.page.waitForFunction(
+          () =>
+            document.activeElement?.getAttribute("data-testid") === "item-20"
+        )
+        await t.wait(150)
+        const r = await t.rect("@item-20")
+        const bar = await t.rect("@bar")
+        t.ok(r.bottom <= bar.y - 12 + 1, `막대 + 12 위 ${r.bottom}/${bar.y}`)
+        // Tab이 아닌 초점(코드 초점 · preventScroll)은 밀지 않음 — 앱이 고른 자리를 지킴
+        await t.page.evaluate(() => document.activeElement?.blur())
+        await t.wait(600)
+        await place()
+        const y = await t.page.evaluate(() => scrollY)
+        await t.page.evaluate(() =>
+          document
+            .querySelector('[data-testid="item-20"]')
+            .focus({ preventScroll: true })
+        )
+        await t.wait(150)
+        t.eq(
+          await t.page.evaluate(() =>
+            document.activeElement?.getAttribute("data-testid")
+          ),
+          "item-20",
+          "코드 초점"
+        )
+        t.eq(
+          await t.page.evaluate(() => scrollY),
+          y,
+          "Tab이 아닌 초점은 그대로"
+        )
+      },
     "UC-108-07 강제 색 모드 — 고리가 남음(outline)": Object.assign(
       async (t) => {
         await start(t)
