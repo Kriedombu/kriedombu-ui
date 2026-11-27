@@ -119,11 +119,13 @@ export function Button({
     </HeroButton>
   )
   // react-aria는 처리 중인 제출 단추를 type="button"으로 바꾼다 — 칸이 하나인 폼은 그래도 Enter로 제출된다(HTML 암묵 제출).
-  // 꺼진 제출 단추가 폼의 기본 단추면 막힌다
-  if (!isPending || type !== "submit") return button
+  // 꺼진 제출 단추가 폼의 기본 단추면 막힌다.
+  // 나무 꼴은 늘 같게 둔다 — 처리 중에 꼴이 바뀌면 단추가 다시 붙어 초점이 body로 빠진다(파이어폭스 · 창 57에서 잼)
   return (
     <>
-      <button type="submit" form={form} disabled hidden />
+      {isPending && type === "submit" && (
+        <button type="submit" form={form} disabled hidden />
+      )}
       {button}
     </>
   )

@@ -1,5 +1,6 @@
 export { ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog.tsx"
 export type { DialogError } from "./dialog-parts.tsx"
+export { FormDialog, type FormDialogProps } from "./FormDialog.tsx"
 export {
   Menu,
   type MenuItem,

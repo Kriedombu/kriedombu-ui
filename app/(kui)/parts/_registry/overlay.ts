@@ -10,4 +10,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/confirm-dialog"),
   },
+  {
+    no: "57",
+    slug: "form-dialog",
+    name: "FormDialog",
+    title: "입력 창 · 안내 창",
+    group,
+    load: () => import("../_demos/form-dialog"),
+  },
 ]
