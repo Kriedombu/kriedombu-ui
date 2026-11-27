@@ -1,0 +1,45 @@
+// 견본의 그림 — 인터넷 없이 열리게 그려 넣는다(되살림-A SHOTS). 크기를 적어 세 엔진이 같은 크기로 읽는다
+const draw = (body: string, bg = "#efece6", w = 400, h = 400) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${body}</svg>`
+  )
+const C1 = "#c99b63"
+const C2 = "#b08150"
+const C3 = "#dcb684"
+const LN = "#8a6238"
+
+export const SHOTS = [
+  draw(
+    `<path d="M200 90l120 60v130l-120 60-120-60V150z" fill="${C1}"/><path d="M200 90l120 60-120 60-120-60z" fill="${C3}"/><path d="M200 210v130l120-60V150z" fill="${C2}"/><path d="M140 120l120 60v36" fill="none" stroke="${LN}" stroke-width="6"/>`
+  ),
+  draw(
+    `<rect x="90" y="110" width="220" height="180" fill="${C1}"/><path d="M90 170h220M90 230h220" stroke="${C2}" stroke-width="4"/><rect x="176" y="110" width="48" height="60" fill="${C3}"/>`,
+    "#e9eef0"
+  ),
+  draw(
+    `<path d="M80 180l120-50 120 50-120 50z" fill="${C2}"/><path d="M80 180v90l120 50v-90zM320 180v90l-120 50v-90z" fill="${C1}"/>`,
+    "#f2efe9"
+  ),
+  draw(
+    `<path d="M60 205h280M60 275h280" stroke="${C1}" stroke-width="14"/>`,
+    "#eceae4"
+  ),
+  draw(
+    `<g fill="${C1}" stroke="${LN}" stroke-width="4"><rect x="80" y="230" width="110" height="80"/><rect x="210" y="230" width="110" height="80"/><rect x="145" y="140" width="110" height="80"/></g>`,
+    "#e8ebe6"
+  ),
+]
+/** 세로로 긴 병(1:1 안에서 contain이면 다 보인다) */
+export const BOTTLE = draw(
+  `<rect x="150" y="80" width="100" height="640" rx="30" fill="#7d8f6b"/><rect x="180" y="20" width="40" height="80" fill="#5f6e50"/>`,
+  "#dfe6da",
+  400,
+  800
+)
+/** 붙기 전에 깨지는 주소(바로 실패) */
+export const BROKEN = "data:image/png;base64,iVBORw0KGgo="
+/** 404 — 서버가 없다고 답한다 */
+export const MISSING = "/kui-missing/photo.png"
+/** 시험이 늦게 답하게 가로채는 주소(가로채지 않으면 404) */
+export const SLOW = "/kui-slow/photo.svg"

@@ -1,5 +1,19 @@
 // 패키지 부품의 한국어 기본 글 — 이 파일 한 곳. 앱은 CopyProvider로 통째로 바꾼다(합니다체 · 물결 없음 · 명세 00-공통 6)
 const n = (v: number) => v.toLocaleString("ko-KR")
+/** 조사 — 받침이 있으면 a, 없으면 b. rieul이면 「으로/로」처럼 ㄹ 받침을 받침 없음으로 본다(숫자는 읽는 소리로) */
+const josa = (w: string, a: string, b: string, rieul = false) => {
+  const last = w.at(-1) ?? ""
+  if (/\d/.test(last)) {
+    // 영 일 이 삼 사 오 육 칠 팔 구
+    const has = "013678".includes(last)
+    const isRieul = "178".includes(last)
+    return w + (has && !(rieul && isRieul) ? a : b)
+  }
+  const c = last.charCodeAt(0) - 0xac00
+  if (c < 0 || c > 11171) return w + b
+  const jong = c % 28
+  return w + (jong > 0 && !(rieul && jong === 8) ? a : b)
+}
 
 export const ko = {
   emptyValue: "—",
@@ -198,6 +212,96 @@ export const ko = {
   // ── 30 표와 목록
   // ── 30 끝
   // ── 40 카드 · 사진 · 배치 · 차트
+  // 사진 89-92 · 차트 97-99
+  photo: {
+    failed: (alt: string) => `${alt} — 불러오지 못했습니다`,
+    pending: "이미지 준비 중",
+  },
+  gallery: {
+    label: (name: string) => `${name} 이미지`,
+    slide: "이미지",
+    prev: "이전 이미지",
+    next: "다음 이미지",
+    position: "이미지 ",
+    show: (i: number) => `이미지 ${i} 보기`,
+    alt: (name: string, i: number, total: number) =>
+      `${name} — 이미지 ${i}/${total}`,
+  },
+  rail: {
+    fallback: "슬라이드",
+    prev: (name: string) => `${name} 이전`,
+    next: (name: string) => `${name} 다음`,
+    pages: (name: string) => `${name} 페이지`,
+    page: (i: number) => `${i}페이지 보기`,
+  },
+  photoManager: {
+    title: "이미지",
+    description:
+      "첫 이미지가 대표가 되고, 「대표 지정」은 순서를 변경하지 않습니다. 누를 때마다 바로 저장합니다.",
+    upload: "이미지 업로드",
+    uploading: "업로드 중",
+    count: (v: number, limit: number) => `${n(v)} / ${n(limit)}장`,
+    full: (limit: number) =>
+      `이미지는 ${n(limit)}장까지입니다. 하나를 삭제하면 더 업로드할 수 있습니다.`,
+    up: "위로",
+    down: "아래로",
+    first: "대표 지정",
+    replace: "변경",
+    remove: "삭제",
+    cover: "대표",
+    image: (i: number) => `이미지 ${i}`,
+    action: (i: number, what: string) => `이미지 ${i} ${what}`,
+    list: (name: string) => `${name} 이미지`,
+    alt: (name: string, i: number) => `${name} 이미지 ${i}`,
+    pickAdd: "업로드할 이미지 선택",
+    pickReplace: "변경할 이미지 선택",
+    moved: (i: number, to: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} ${to}번째로 이동했습니다`,
+    coverSet: (i: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} 대표로 지정했습니다`,
+    removed: (i: number, total: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} 삭제했습니다(총 ${n(total)}장)`,
+    coverNow: (i: number) => ` · 대표는 이미지 ${i}`,
+    replaced: (i: number) => `${josa(`이미지 ${i}`, "을", "를")} 변경했습니다`,
+    uploaded: (i: number, total: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} 업로드했습니다(총 ${n(total)}장)`,
+    replaceFailed: (i: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} 변경하지 못했습니다`,
+    missed: (done: number, missed: number, total: number) =>
+      done
+        ? `이미지 ${n(done)}장을 업로드하고 ${n(missed)}장은 업로드하지 못했습니다(총 ${n(total)}장)`
+        : `이미지 ${n(missed)}장을 업로드하지 못했습니다(총 ${n(total)}장)`,
+    busy: "이미지를 저장하는 중입니다. 끝난 뒤 다시 눌러 주십시오.",
+    notPhoto: "업로드할 수 없는 형식입니다",
+    /** kinds = 앱의 acceptLabel — 없으면 기본 형식 글 */
+    notPhotoDetail: (kinds?: string) =>
+      kinds
+        ? `${josa(kinds, "으로", "로", true)} 업로드해 주십시오.`
+        : "JPG · PNG로 업로드해 주십시오(WebP도 됩니다).",
+    unreadable: "이미지를 읽지 못했습니다",
+    unreadableDetail: "파일이 깨졌거나 이미지가 아닙니다.",
+    overLimit: "최대 장수를 넘어 업로드하지 않았습니다",
+    overLimitDetail: (limit: number) =>
+      `이미지는 ${n(limit)}장까지입니다. 하나를 삭제한 뒤 다시 업로드해 주십시오.`,
+    failed: "업로드하지 못했습니다",
+    saveFailed: "저장하지 못했습니다",
+    retry: "다시 업로드",
+    retryOne: (file: string) => `${file} 다시 업로드`,
+    dismiss: "닫기",
+    dismissOne: (file: string) => `${file} 알림 닫기`,
+    reload: "새로고침",
+    reloaded: "이미지 목록을 새로고침했습니다",
+    landed: (landed: number, total: number) =>
+      `연결이 끊긴 동안 이미지 ${n(landed)}장이 이미 저장되었습니다(총 ${n(total)}장)`,
+    removeTitle: (i: number) =>
+      `${josa(`이미지 ${i}`, "을", "를")} 삭제하시겠습니까?`,
+    removeBody: "삭제한 이미지는 복구할 수 없습니다.",
+    removeCoverMoves: (i: number) =>
+      ` 대표 이미지가 ${josa(`이미지 ${i}`, "으로", "로", true)} 변경됩니다.`,
+    cancel: "닫기",
+    empty: "이미지가 없습니다.",
+  },
+  chart: { total: "전체" },
   // ── 40 끝
   // ── 50 창 · 알림 · 상태
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },

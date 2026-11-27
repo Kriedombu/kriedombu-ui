@@ -1,0 +1,59 @@
+import { AspectRatio } from "kriedombu-ui"
+
+import { KO60, Section } from "./_section"
+import { SHOTS } from "./_photos"
+
+const W = (w: number) => ({ width: w, maxWidth: "100%" })
+
+/** 110 비율 틀 — 서버 컴포넌트로 그린다 */
+export default function AspectRatioDemo() {
+  return (
+    <>
+      <Section id="ratio" title="1:1 · 4:5 — 폭 200">
+        <div className="demo-row">
+          <div style={W(200)}>
+            <AspectRatio data-testid="r11">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={SHOTS[0]} alt="박스" className="kui-photo-img" />
+            </AspectRatio>
+          </div>
+          <div style={W(200)}>
+            <AspectRatio data-testid="r45" ratio="4:5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={SHOTS[1]} alt="박스 옆면" className="kui-photo-img" />
+            </AspectRatio>
+          </div>
+        </div>
+      </Section>
+      <Section id="radius" title="모서리 — card · photo · none">
+        <div className="demo-row">
+          {(["card", "photo", "none"] as const).map((r) => (
+            <div key={r} style={W(120)}>
+              <AspectRatio data-testid={`rad-${r}`} radius={r}>
+                <span />
+              </AspectRatio>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="long" title="긴 글 자식 — 비율 그대로 · 잘림">
+        <div className="demo-row">
+          <div style={W(200)}>
+            <AspectRatio data-testid="long">
+              <p style={{ margin: 0, padding: 8 }}>
+                {KO60} {KO60} {KO60} {KO60} {KO60}
+              </p>
+            </AspectRatio>
+          </div>
+        </div>
+      </Section>
+      <Section id="full" title="부모 폭을 꽉(부모 360 · 320 시험)">
+        <div style={{ maxWidth: 480 }}>
+          <AspectRatio data-testid="full" ratio="4:5">
+            <span />
+          </AspectRatio>
+        </div>
+      </Section>
+    </>
+  )
+}
