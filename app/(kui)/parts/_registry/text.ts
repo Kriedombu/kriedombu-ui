@@ -58,4 +58,12 @@ export const TEXT: Part[] = [
     group,
     load: () => import("../_demos/prose"),
   },
+  {
+    no: "119",
+    slug: "quote",
+    name: "Quote",
+    title: "인용 글",
+    group,
+    load: () => import("../_demos/quote"),
+  },
 ]

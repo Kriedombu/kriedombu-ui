@@ -283,4 +283,44 @@
       text-decoration: none !important;
     }
   }
+
+  /* 119 인용 — 왼쪽 줄 3 --lite, 안 여백 12, 아래 줄 --x 흐린 글 위 4 · 사이 8 */
+  .kui-quote {
+    margin: 0;
+    min-width: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 3px solid var(--lite);
+  }
+  .kui-quote[data-gone] .kui-quote-text {
+    color: var(--muted);
+  }
+  .kui-quote-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    margin-top: 4px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-quote-source .kui-text-link {
+    font-size: inherit;
+    font-weight: inherit;
+    text-underline-offset: 2px;
+  }
+  .kui-quote-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
 }

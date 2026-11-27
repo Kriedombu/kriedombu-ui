@@ -438,6 +438,7 @@ export const ko = {
   // ── 50 끝
   // ── 60 이동 · 글
   price: { won: (value: number) => `${n(value)}원` },
+  quote: { gone: "원문이 삭제되었습니다." },
   // ── 60 끝
   // ── 70 화면 틀
   // ── 70 끝
