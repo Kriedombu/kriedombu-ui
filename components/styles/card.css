@@ -597,6 +597,10 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
+  /* 값 자리의 84 Price — 풀이는 늘 다음 줄(84 isStacked를 카드가 지킨다 · 카드끼리 값 줄이 맞는다) */
+  .kui-product-price .kui-price-note {
+    flex-basis: 100%;
+  }
 
   /* 51 line — 머리 최소 --c-h · 위아래 8 · --b 500 · 아래 선 separator. 꺾쇠 반 바퀴 0.15초 */
   .kui-fold-group,
