@@ -26,4 +26,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/drawer"),
   },
+  {
+    no: "59",
+    slug: "bottom-sheet",
+    name: "BottomSheet",
+    title: "아래 시트",
+    group,
+    load: () => import("../_demos/bottom-sheet"),
+  },
 ]

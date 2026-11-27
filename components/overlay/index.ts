@@ -2,6 +2,7 @@ export { ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog.tsx"
 export type { DialogError } from "./dialog-parts.tsx"
 export { FormDialog, type FormDialogProps } from "./FormDialog.tsx"
 export { Drawer, type DrawerProps } from "./Drawer.tsx"
+export { BottomSheet, type BottomSheetProps } from "./BottomSheet.tsx"
 export {
   Menu,
   type MenuItem,
