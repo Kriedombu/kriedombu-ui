@@ -187,8 +187,21 @@ export default [
           )
           const jb = await jump.boundingBox()
           t.near(jb.y + jb.height, 900, 1, "아래에 붙음")
+          t.eq(
+            await jump.evaluate((e) => [e.tagName, e.getAttribute("role")]),
+            ["NAV", null],
+            "nav(70 2A)"
+          )
+          t.eq(
+            await jump
+              .locator("a")
+              .evaluateAll((x) => x.map((e) => e.getAttribute("href"))),
+            ["#n-doc", "#n-panel"],
+            "앵커 링크"
+          )
+          t.eq(await jump.locator("button").count(), 0, "단추 아님")
           const bs = await jump
-            .locator("button")
+            .locator("a")
             .evaluateAll((x) => x.map((e) => e.getBoundingClientRect().width))
           t.eq(bs.length, 2, "구역 둘")
           t.near(bs[0], bs[1], 0.5, "같은 폭")
@@ -199,7 +212,8 @@ export default [
                 .trim() === `${h}px`,
             Math.round(jb.height)
           )
-          await jump.getByRole("button", { name: "검토" }).click()
+          const len = await t.page.evaluate(() => history.length)
+          await jump.getByRole("link", { name: "검토" }).click()
           await t.wait(150)
           const p = await t.rect("#n-panel")
           t.ok(p.y >= -0.5 && p.y < 900 - jb.height, "검토 구역이 보임")
@@ -207,6 +221,11 @@ export default [
             await t.page.evaluate(() => document.activeElement.id),
             "n-panel",
             "검토 구역에 초점"
+          )
+          t.eq(
+            await t.page.evaluate(() => [history.length, location.hash]),
+            [len, ""],
+            "기록 · 주소 그대로"
           )
           await t.$("@toggle-narrow").click()
           await t.page.waitForFunction(

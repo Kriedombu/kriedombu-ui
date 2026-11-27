@@ -16,7 +16,7 @@ import {
   type ReactNode,
 } from "react"
 
-import { Button } from "../button/Button.tsx"
+import { ButtonLink } from "../button/ButtonLink.tsx"
 import { IconButton } from "../button/IconButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -106,7 +106,7 @@ export function SplitPane({
   const [dragging, setDragging] = useState(false)
   const prev = useRef<number | null>(null)
   const root = useRef<HTMLDivElement>(null)
-  const jump = useRef<HTMLDivElement>(null)
+  const jump = useRef<HTMLElement>(null)
   const startId = useId()
   const endId = useId()
   const [a, b] = Children.toArray(children)
@@ -235,30 +235,32 @@ export function SplitPane({
         </Cell>
       </div>
       {sections && sections.length > 0 && (
-        <div
+        // 2A — nav 안의 앵커 링크(70 2A). 자바스크립트가 없으면 #구역으로 옮기고, 있으면 기록을 더하지 않고 그 제목으로 스크롤 + 초점
+        <nav
           ref={jump}
           className="kui-split-pane-jump"
-          role="group"
           aria-label={copy.splitPane.sections}
           style={{ ["--_n" as string]: String(sections.length) }}
+          onClick={(e) => {
+            if (e.defaultPrevented || e.button !== 0) return
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            const a = (e.target as Element).closest<HTMLAnchorElement>(
+              'a[href^="#"]'
+            )
+            const el = a && document.getElementById(a.hash.slice(1))
+            if (!el) return
+            e.preventDefault()
+            el.scrollIntoView({ block: "start" })
+            if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1")
+            el.focus({ preventScroll: true })
+          }}
         >
           {sections.map((s) => (
-            <Button
-              key={s.id}
-              variant="outline"
-              onPress={() => {
-                const el = document.getElementById(s.id)
-                if (!el) return
-                el.scrollIntoView({ block: "start" })
-                if (!el.hasAttribute("tabindex"))
-                  el.setAttribute("tabindex", "-1")
-                el.focus({ preventScroll: true })
-              }}
-            >
+            <ButtonLink key={s.id} variant="outline" href={`#${s.id}`}>
               {s.label}
-            </Button>
+            </ButtonLink>
           ))}
-        </div>
+        </nav>
       )}
     </div>
   )
