@@ -299,6 +299,20 @@ export const until = (t, fn, arg, timeout = 8000) =>
   t.page.waitForFunction(fn, arg, { timeout })
 
 /**
+ * 검토 막대가 제 높이를 --kui-top-h(114)에 적을 때까지 — 붙은 뒤 효과에서 적으므로, 그 전에 재면 「셸 밖 최소 높이」가
+ * 막대만큼 커 세로 스크롤이 생긴 것으로 잰다(부하의 웹킷 · 375에서 228 = 막대 높이)
+ */
+export const topBarWritten = (t) =>
+  until(t, () => {
+    const bar = document.querySelector("[data-review-top]")
+    const v =
+      parseFloat(
+        document.documentElement.style.getPropertyValue("--kui-top-h")
+      ) || 0
+    return !bar || v >= bar.offsetHeight - 0.5
+  })
+
+/**
  * 문서를 y로 내리고 머리글이 줄어드는 움직임(80 · 0.2초 — 그동안 아래 내용이 16 올라감)이 끝날 때까지.
  * 시간을 세지 않는다 — 움직이는 동안 누르면 Playwright가 「자리 안 정함」으로 다시 시도하며 문서를 맨 위로 굴린다(부하에서 잼)
  */
