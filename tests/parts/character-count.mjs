@@ -1,7 +1,8 @@
 // 23 CharacterCount — 명세 23의 시험 줄과 유즈케이스 UC-23
 import { control, described, liveLog, spyLive } from "../input-tools.mjs"
 
-const count = (t, id) => t.$(`[data-testid="${id}"] .kui-char-count`).textContent()
+const count = (t, id) =>
+  t.$(`[data-testid="${id}"] .kui-char-count`).textContent()
 
 export default {
   slug: "character-count",

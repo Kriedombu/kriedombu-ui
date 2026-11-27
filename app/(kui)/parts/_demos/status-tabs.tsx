@@ -1,7 +1,7 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { StatusTabs } from "kriedombu-ui"
+import { Divider, Row, StatusTabs } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
@@ -69,6 +69,31 @@ export default function StatusTabsDemo() {
         <div data-testid="empty">
           <StatusTabs label="0개" items={[]} />
         </div>
+      </Section>
+      <Section
+        id="groups"
+        title="단위 묶음과 기간 묶음 — 사이에 세로 나눔선(95)"
+      >
+        <Row data-testid="groups">
+          <StatusTabs
+            data-testid="g-unit"
+            label="집계 단위"
+            items={[
+              { label: "일", href: "#gd", isCurrent: true },
+              { label: "주", href: "#gw" },
+              { label: "월", href: "#gm" },
+            ]}
+          />
+          <Divider orientation="vertical" data-testid="g-divider" />
+          <StatusTabs
+            data-testid="g-period"
+            label="기간"
+            items={[
+              { label: "최근 7일", href: "#p7", isCurrent: true },
+              { label: "최근 30일", href: "#p30" },
+            ]}
+          />
+        </Row>
       </Section>
       <Section id="long" title="긴 글">
         <StatusTabs
