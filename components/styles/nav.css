@@ -152,4 +152,85 @@
     width: 12px;
     height: 12px;
   }
+
+  /* 77 탭 — 높이 --c-h · 글 --b · 좌우 --i-px. 상자 = 바탕 --default 위 흰 칸(segment), 밑줄 = 1px --separator · 고른 줄 2px 본문색 */
+  .kui-tab-list {
+    border-radius: var(--kui-c-r);
+    padding: 2px;
+    background: var(--default);
+  }
+  .kui-tab {
+    width: auto;
+    height: var(--kui-c-h);
+    padding-inline: var(--kui-i-px);
+    border-radius: calc(var(--kui-c-r) - 2px);
+    color: var(--muted);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-control);
+    white-space: nowrap;
+    opacity: 1;
+    transform: none !important;
+  }
+  .kui-tab:hover,
+  .kui-tab[data-hovered="true"],
+  .kui-tab[data-selected="true"] {
+    color: var(--foreground);
+    opacity: 1;
+  }
+  .kui-tab[data-disabled="true"] {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+  .kui-tab[data-focus-visible="true"],
+  .kui-tab:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-tab-indicator {
+    border-radius: calc(var(--kui-c-r) - 2px);
+    background: var(--segment);
+  }
+  /* 붙기 전에는 표시가 없다 — 고른 탭이 같은 칸을 스스로 칠한다 */
+  .kui-tabs:not([data-ready]) .kui-tab[data-selected="true"] {
+    background: var(--segment);
+  }
+  .kui-tab-panel {
+    padding-inline: 0;
+  }
+  .kui-tab-panel[data-focus-visible="true"],
+  .kui-tab-panel:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab-list {
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--separator);
+    background: none;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab {
+    border-radius: 0;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab-indicator {
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+  }
+  .kui-tabs[data-variant="underline"]:not([data-ready])
+    .kui-tab[data-selected="true"] {
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+  }
+
+  @media (forced-colors: active) {
+    .kui-tab {
+      border: 2px solid transparent;
+    }
+    .kui-tab[data-selected="true"] {
+      border-color: Highlight;
+    }
+  }
 }
