@@ -16,14 +16,14 @@ export default function FooterDemo() {
     <>
       <Section id="no-links" title="링크 없는 바닥글">
         <Footer data-testid="bare">
-          <strong>나란상사</strong>
+          <strong data-slot="demo-brand">나란상사</strong>
         </Footer>
       </Section>
       <div style={{ minHeight: 2000 }} data-testid="filler">
         <p>본문 — 바닥글이 맨 아래에 옵니다.</p>
       </div>
       <Footer data-testid="footer" links={LINKS}>
-        <strong>나란상사</strong>
+        <strong data-slot="demo-brand">나란상사</strong>
         <dl
           data-testid="biz"
           style={{

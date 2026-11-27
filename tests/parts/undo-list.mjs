@@ -70,7 +70,9 @@ export default [
           t.eq(await t.$("@list-undone").textContent(), "u1", "onUndo 한 번")
           t.eq(
             await t.page
-              .locator('[data-testid="list"] .kui-undo-content b')
+              .locator(
+                '[data-testid="list"] .kui-undo-content [data-item-name]'
+              )
               .allTextContents(),
             ["이중골 택배 박스", "친환경 완충재", "냉동 아이스팩"],
             "차례 그대로"
