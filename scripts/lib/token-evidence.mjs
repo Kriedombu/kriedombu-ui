@@ -6,8 +6,14 @@
 //   수는 앞의 0을 뺀 꼴(-.02em)도, 백분율은 소수 꼴(20% ↔ .2)도 받는다. 색 값은 같은 색 함수 이름이 조각에 있어야 한다.
 //   HeroUI 조각은 Tailwind로 적혀 수가 다를 수 있다 — 그때는 Tailwind(node_modules/tailwindcss/theme.css)와
 //   HeroUI 테마(dist/themes)의 값으로 px을 셈해 같은지 본다(간격 n × --spacing · rem × 16 · text-* · leading-* · max-w-* · rounded-*).
+//   관계 값(05 「사람이 정한 것」 토큰 밖 값의 남은 26) — 어느 크기의 몇 분의 몇 · 화면/칸 폭 · 줄 높이 · 글자 폭에 대한 값.
+//   근거 자리에 「관계 값」, 조각 자리에 그 자리가 무엇과의 관계인지를 적고, 검사는 단위가 % · vw · cqw · lh · em · ch인지 본다.
+//   숫자 px(rem)로 적힌 큰 폭은 이 꼴로 둘 수 없다 — 근거 줄이 있어야 한다.
 import { readFileSync } from "node:fs"
 import path from "node:path"
+
+export const RELATION = "관계 값"
+const RELATION_UNIT = /^-?[\d.]+(%|vw|cqw|lh|em|ch)$/
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const hasNum = (snip, n) =>
@@ -130,6 +136,17 @@ function resolve(ev, root) {
 
 /** 자리 하나의 근거를 본다 — 어긋나면 글, 맞으면 null. kind는 결과 셈에 쓴다 */
 export function checkEvidence([, , , tok, ev, snip], root = ".") {
+  if (ev === RELATION) {
+    // 관계 값 — 근거 줄 대신 단위를 본다. 이유(무엇과의 관계)는 비워 두지 않는다
+    if (!RELATION_UNIT.test(tok))
+      return {
+        err: "관계 값인데 단위가 % · vw · cqw · lh · em · ch가 아니다",
+        kind: "관계",
+      }
+    if (!snip || snip.trim().length < 4)
+      return { err: "관계 값의 이유(무엇과의 관계)가 없다", kind: "관계" }
+    return { kind: "관계" }
+  }
   const r = resolve(ev, root)
   if (r.err) return { err: r.err }
   let line

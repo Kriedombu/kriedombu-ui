@@ -215,7 +215,7 @@ if (siteBad.length) {
   )
   if (!bad.length) process.exit(1)
 }
-const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["견본", "heroui", "명세"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
+const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["견본", "heroui", "명세", "관계"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
 if (bad.length) {
   const byFile = new Map()
   for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)
