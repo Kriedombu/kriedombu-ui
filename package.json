@@ -80,7 +80,9 @@
     "check:overrides": "node scripts/check-overrides.mjs",
     "check:weights": "node scripts/check-weights.mjs",
     "check:card-width": "node scripts/check-card-width.mjs",
-    "check:accent-area": "node scripts/check-accent-area.mjs"
+    "check:accent-area": "node scripts/check-accent-area.mjs",
+    "visual:baseline": "node scripts/visual-baseline.mjs",
+    "check:visual": "node scripts/check-visual.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
