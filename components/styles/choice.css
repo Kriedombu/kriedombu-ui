@@ -283,7 +283,7 @@
     cursor: inherit;
   }
   .kui-choice-card-mark[data-kind="check"] {
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
   }
   .kui-choice-card-mark::before {
     content: none;
@@ -361,13 +361,13 @@
     height: 20px;
     flex: none;
     margin-top: calc((var(--kui-b-lh) - 20px) / 2);
-    border-radius: 9999px;
+    border-radius: var(--kui-space-9);
     transition: none;
   }
   .kui-switch-thumb {
     width: 22px;
     height: var(--kui-space-4);
-    border-radius: 9999px;
+    border-radius: var(--kui-space-9);
     transition: margin 150ms;
   }
   .kui-switch[data-selected="true"] .kui-switch-thumb {
@@ -840,7 +840,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 2px var(--kui-space-2);
+    gap: var(--kui-space-1) var(--kui-space-2);
     min-width: 0;
   }
   .kui-filter-pick-bar {

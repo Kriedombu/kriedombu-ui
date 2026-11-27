@@ -58,8 +58,8 @@
     border-radius: var(--kui-ch-r);
     background: var(--surface-secondary);
     color: var(--foreground);
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -81,8 +81,8 @@
     border-radius: 10px;
     background: var(--action);
     color: var(--action-foreground);
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -108,7 +108,7 @@
     box-sizing: border-box;
     max-width: 100%;
     height: var(--kui-b-lh);
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: var(--default);
     animation: kui-skeleton 1s ease-in-out infinite alternate;
   }
@@ -199,7 +199,7 @@
     position: relative;
     box-sizing: border-box;
     height: var(--kui-space-2);
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: var(--default);
     overflow: hidden;
   }
@@ -208,7 +208,7 @@
     inset-block: 0;
     inset-inline-start: 0;
     height: 100%;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: var(--action);
   }
   .kui-progress[data-size="sm"] .kui-progress-track {

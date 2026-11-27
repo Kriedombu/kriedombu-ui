@@ -76,7 +76,7 @@
     color: inherit;
     font-weight: var(--kui-weight-strong);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
   }
   .kui-field-note-text a:focus-visible {
     outline: 2px solid var(--focus);
@@ -321,7 +321,7 @@
     height: var(--kui-space-5);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--muted);
     cursor: pointer;
@@ -472,7 +472,7 @@
     min-width: 24px;
     min-height: 24px;
     padding: 0;
-    border-radius: 3px;
+    border-radius: var(--kui-space-1);
     outline: 0;
     color: var(--foreground);
     font-variant-numeric: tabular-nums;
@@ -493,14 +493,17 @@
     z-index: 1;
     flex: none;
     /* 점을 다음 구획(24)의 왼쪽 빈자리에 얹는다 — 점 뒤가 벌어져 보이지 않게(05 20-15). 구획끼리는 겹치지 않는다 */
-    width: 0.28em;
-    margin-inline-end: max(-0.28em, min(0px, calc(2ch - var(--kui-space-5))));
+    width: var(--kui-space-1);
+    margin-inline-end: max(
+      calc(-1 * var(--kui-space-1)),
+      min(0px, calc(var(--kui-space-4) - var(--kui-space-5)))
+    );
     font-variant-numeric: tabular-nums;
     color: var(--muted);
     pointer-events: none;
   }
   .kui-date-literal[data-kind="space"] {
-    width: 0.1em;
+    width: var(--kui-space-1);
     margin: 0;
   }
   .kui-date-trigger {
@@ -515,7 +518,7 @@
     );
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     box-shadow: none;
     color: var(--muted);
@@ -682,7 +685,7 @@
     height: var(--kui-space-5);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--muted);
     cursor: pointer;
@@ -701,10 +704,11 @@
     box-sizing: border-box;
     width: var(--kui-space-5);
     height: var(--kui-space-5);
-    margin-inline: var(--kui-space-1) calc((var(--kui-i-h) - var(--kui-space-5)) / 2 - 1px);
+    margin-inline: var(--kui-space-1)
+      calc((var(--kui-i-h) - var(--kui-space-5)) / 2 - 1px);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     box-shadow: none;
     color: var(--muted);
@@ -795,7 +799,7 @@
     gap: var(--kui-space-2);
     width: 100%;
     min-width: 0;
-    min-height: calc(var(--kui-c-h) + 26px);
+    min-height: calc(var(--kui-c-h) + 2 * var(--kui-space-3) + 2 * 1px);
     padding: var(--kui-space-3) var(--kui-i-px);
     border: 1px dashed var(--field-border);
     border-radius: var(--kui-i-r);
@@ -826,12 +830,12 @@
   }
   /* 끌어온 때 — 선이 2가 되어도 크기 그대로(여백 1 줄임) */
   .kui-file-zone.kui-file-zone[data-over] {
-    padding: 11px calc(var(--kui-i-px) - 1px);
+    padding: calc(var(--kui-space-3) - 1px) calc(var(--kui-i-px) - 1px);
     border: 2px solid var(--foreground);
     background: var(--sel);
   }
   .kui-file-zone[data-over][data-chosen] {
-    padding-inline-end: calc(var(--kui-i-px) + 31px);
+    padding-inline-end: calc(var(--kui-i-px) + var(--kui-space-6) - 1px);
   }
   .kui-file-zone > * {
     pointer-events: none;
@@ -1174,7 +1178,7 @@
     min-width: 0;
     height: var(--kui-space-5);
     padding-inline: 14px;
-    border-radius: 12px;
+    border-radius: var(--kui-space-3);
     background: var(--default);
   }
   .kui-slider-note {
@@ -1199,8 +1203,8 @@
     position: absolute;
     inset-block: 0;
     inset-inline-start: -14px;
-    width: 15px;
-    border-radius: 12px 0 0 12px;
+    width: calc(14px + 1px);
+    border-radius: var(--kui-space-3) 0 0 var(--kui-space-3);
     background: var(--accent);
     pointer-events: none;
   }
@@ -1211,7 +1215,7 @@
   .kui-slider .kui-slider-thumb {
     width: 28px;
     height: var(--kui-space-5);
-    border-radius: 12px;
+    border-radius: var(--kui-space-3);
     background: var(--accent);
     box-shadow: none;
     transition: none;
@@ -1219,7 +1223,7 @@
   .kui-slider .kui-slider-thumb::after {
     width: var(--kui-space-5);
     height: 20px;
-    border-radius: 10px;
+    border-radius: var(--kui-space-3);
     background: var(--accent-foreground);
     box-shadow: none;
     transform: none !important;
@@ -1292,10 +1296,10 @@
     }
     .kui-slider .kui-slider-fill {
       background: Highlight;
-      border-block: 2px solid Highlight;
+      border-block: var(--kui-space-1) solid Highlight;
     }
     .kui-slider .kui-slider-thumb {
-      border: 2px solid CanvasText;
+      border: var(--kui-space-1) solid CanvasText;
     }
     .kui-otp-slot,
     .kui-file-zone {
@@ -1309,7 +1313,7 @@
       outline-offset: -1px;
     }
     .kui-file-bar > i {
-      border-top: 4px solid Highlight;
+      border-top: var(--kui-space-1) solid Highlight;
     }
     .kui-calendar-cell[data-selected="true"] {
       outline: 2px solid Highlight;

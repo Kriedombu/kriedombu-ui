@@ -286,7 +286,7 @@ export default {
         await t.page.emulateMedia({ forcedColors: "active" })
         t.eq(
           await t.css('[data-testid="a"] .kui-slider-fill', "border-top-width"),
-          "2px",
+          "4px", // 05 「토큰 밖 값 고치기」 가까운 단계로 맞춤(2 → 4)
           "강제 색"
         )
       },

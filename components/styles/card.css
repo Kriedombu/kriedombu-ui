@@ -183,7 +183,7 @@
   @media (hover: hover) {
     a.kui-banner:hover .kui-banner-title {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   a.kui-banner:focus-visible {
@@ -468,7 +468,7 @@
   }
   a.kui-stat-link:focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: -4px;
+    outline-offset: calc(-1 * var(--kui-space-1));
   }
   .kui-stat-tiles .kui-badge[data-tone="neutral"] {
     background: var(--lite);
@@ -485,7 +485,7 @@
     overflow-wrap: anywhere;
   }
   .kui-stat-unit {
-    margin-inline-start: 2px;
+    margin-inline-start: var(--kui-space-1);
   }
   .kui-stat-unit,
   .kui-stat-note,
@@ -544,12 +544,12 @@
   }
   .kui-product-link:focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 4px;
+    outline-offset: var(--kui-space-1);
   }
   @media (hover: hover) {
     .kui-product-link:hover .kui-product-name {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   .kui-product-info {
@@ -631,7 +631,7 @@
     min-height: var(--kui-c-h);
     padding: var(--kui-space-2) 0;
     border: 0;
-    border-radius: 2px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--foreground);
     font: inherit;
@@ -662,7 +662,7 @@
   .kui-fold-head {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-fold-meta,
@@ -826,7 +826,7 @@
     min-height: 32px;
     color: inherit;
     text-decoration: none;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
     overflow-wrap: anywhere;
   }
   @media (hover: hover) {
@@ -891,7 +891,7 @@
   @media (hover: hover) {
     .kui-latest-row:hover .kui-latest-text {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   @container kui (min-width: 560px) {
@@ -924,7 +924,7 @@
     color: var(--link);
     font-weight: var(--kui-weight-strong);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
   }
   .kui-latest-more svg {
     width: var(--kui-space-4);
