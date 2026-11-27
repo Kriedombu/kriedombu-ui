@@ -1,0 +1,287 @@
+// 시스템 검사 3 — 굵은 글(W1-첫일 3절 11 · 00-공통 3 「600 이상은 제목 · 묶음 제목 · 가격 · 합계 · 표의 열쇠 값 · 표 머리 · 글 링크(긴 글 속은 아님) ·
+//   남은 날의 오늘과 지남만. 긴 글은 굵게 하지 않는다」 · 05 60-1 · 50-3 · 50-10 · 「62」 · 10-27 · 10-28 · 30-30 · 30-31)
+// 두 쪽을 본다(까닭: CSS만 보면 브라우저 기본(h · th · b · strong)과 HeroUI · 앱 Tailwind가 굵게 만든 글을 놓치고, 그려진 쪽만 보면 올림 · 선택처럼
+//   견본이 그 상태로 띄우지 않은 규칙을 놓친다).
+//   ① CSS — components/styles/*.css에서 font-weight 600 이상(수 · bold · bolder · var(--kui-weight-title|strong))인 규칙의 선택자가 PLACES에 있는가
+//   ② 그려진 쪽 — pnpm build:review 뒤 견본 앱의 부품 쪽마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
+//      PLACES의 선택자 안이거나 제목(h1-h6 · role=heading) · 표 머리(th · role=columnheader) 안인가
+// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "부품 명세"는 부품 명세 줄만 근거라 05에 예외 줄이 필요한 것(보고에 적는다).
+// 환경: WEIGHTS_STATIC=1(①만) · ONLY=slug,… · STYLES_DIR · KUI_BASE
+import { chromium } from "playwright"
+
+import { declarations, read, walk } from "./lib/css-walk.mjs"
+import { startServer } from "./lib/server.mjs"
+
+const PLACES = [
+  {
+    place: "제목 · 묶음 제목",
+    tier: "공통",
+    basis: "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418",
+    sel: [
+      ".kui-page-title",
+      ".kui-section-title",
+      ".kui-panel-title",
+      ".kui-banner-title",
+      ".kui-link-card-title",
+      ".kui-latest-title",
+      ".kui-chart-title",
+      ".kui-choice-card-title",
+      ".kui-filter-title",
+      ".kui-form-title",
+      ".kui-alert-title",
+      ".kui-empty-title",
+      ".kui-error-title",
+      ".kui-popover-title",
+      ".kui-dialog-title",
+      ".kui-rail-title",
+      ".kui-prose h2",
+      ".kui-prose h3",
+    ],
+  },
+  {
+    place: "가격 · 합계 · 열쇠 값",
+    tier: "공통",
+    basis:
+      "00-공통 3 · 40:189 · 40:620 · 30:175 · 30:282 · 50:222 · 50:495 · 60:291 · 60:332 · 05 30-31",
+    sel: [
+      ".kui-price-value",
+      ".kui-line-amount",
+      ".kui-totals-row[data-total] > .kui-totals-name",
+      ".kui-totals-row[data-total] > .kui-totals-value",
+      ".kui-sticky-value",
+      ".kui-stat-value",
+      ".kui-num[data-strong]",
+      ".kui-rows-meta[data-strong]",
+      ".kui-compare-table td[data-strong]",
+      ".kui-chart-center",
+      '.kui-error[data-variant="page"] .kui-error-code',
+    ],
+  },
+  {
+    place: "표 머리",
+    tier: "공통",
+    basis: "00-공통 3 · 05 30-30 · 30:75",
+    sel: [".kui-table-th.kui-table-th", ".kui-prose-table th"],
+  },
+  {
+    place: "글 링크",
+    tier: "공통",
+    basis: "05 60-1 · 60:43 · 20:126 · 50:354 · 10 9+",
+    sel: [
+      '.kui-text-link[data-variant="text"]',
+      ".kui-field-note-text a",
+      ".kui-latest-more",
+      ".kui-toast-link",
+      ".kui-back-link",
+    ],
+  },
+  {
+    place: "남은 날 오늘 · 지남",
+    tier: "공통",
+    basis: "00-공통 3 · 05 50-3",
+    sel: ['.kui-due[data-tone="today"]', '.kui-due[data-tone="over"]'],
+  },
+  {
+    place: "메뉴 고른 항목 · 이름 줄",
+    tier: "공통",
+    basis: "05 50-10 · 05 「62」 「이름 줄 600」",
+    sel: [
+      '.kui-menu-item[data-selected="true"] .kui-menu-label',
+      ".kui-menu-header",
+    ],
+  },
+  {
+    place: "선택한 칩 꼴 · 필터 지금 것",
+    tier: "공통",
+    basis: "05 10-27(10:803 sel + sel-border + 600) · 05 10-28",
+    sel: [
+      ".kui-chip[data-on]",
+      '.kui-chip[aria-current="page"]',
+      ".kui-chip-keep::after",
+      '.kui-filter-line[aria-current="true"]',
+    ],
+  },
+  {
+    place: "선택 · 지금 위치 표시",
+    tier: "부품 명세",
+    basis:
+      "10:658 점수 선택 · 20:239 달력 선택한 날 · 30:147 지금 페이지 · 60:17-21 머리글 · 서랍 · 단계 · 60:67 위치 줄 지금 · 60:135 단계 now — 00-공통 3에 없음",
+    sel: [
+      '.kui-seg[data-scale="score"] .kui-seg-item[data-selected="true"]',
+      '.kui-calendar-cell[data-selected="true"]',
+      'a.kui-pager-link[aria-current="page"]',
+      'a.kui-pager-link[aria-current="page"]:hover',
+      ".kui-pager-num::after",
+      '.kui-breadcrumb[data-placement="bar"] .breadcrumbs__link[data-current="true"]',
+      '.kui-step[data-state="now"] .kui-step-name',
+      ".kui-step[data-current] .kui-step-name",
+      '.kui-nav-link[aria-current="page"]',
+      ".kui-nav-label::after",
+      '.kui-nav-row[aria-current="page"]',
+    ],
+  },
+  {
+    place: "글 단추 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
+    tier: "부품 명세",
+    basis:
+      "10:60 「text … 글 --x 600」 · 30:176 「안 읽음 … 굵게」 · 50:557 「overlap … 11/16 600」 · 20:126 「굵은 첫 문장」 — 00-공통 3에 없음",
+    sel: [
+      '.kui-button[data-variant="text"]',
+      ".kui-rows-title[data-unread]",
+      '.kui-count[data-placement="overlap"]',
+      ".kui-field-note-text :is(b, strong)",
+    ],
+  },
+]
+
+const norm = (s) =>
+  s
+    .replace(/\s+/g, " ")
+    .replace(/\s*([>+~,])\s*/g, " $1 ")
+    .trim()
+const ALL = new Map()
+for (const p of PLACES) for (const s of p.sel) ALL.set(norm(s), p)
+
+const isBold = (v) => {
+  v = v.trim()
+  if (/var\(--kui-weight-(title|strong)\)/.test(v)) return true
+  if (/^(bold|bolder)$/.test(v)) return true
+  const n = Number(v)
+  return Number.isFinite(n) && n >= 600
+}
+
+// ① CSS
+const DIR = process.env.STYLES_DIR ?? "components/styles"
+const bad = []
+const used = new Set()
+let rules = 0
+for (const f of walk(DIR, /\.css$/))
+  for (const d of declarations(read(f), f)) {
+    if (d.prop !== "font-weight") continue
+    if (!isBold(d.value)) continue
+    rules++
+    // @media print 안의 굵기 되돌림 등은 굵게 하지 않으므로 isBold가 거른다
+    const parts = d.selector.split(/,(?![^(]*\))/).map(norm)
+    for (const part of parts) {
+      const p = ALL.get(part)
+      if (p) used.add(part)
+      else
+        bad.push(
+          `① CSS ${f}:${d.line} ${part} { font-weight: ${d.value} } — 00-공통 3 · 05의 자리가 아님`
+        )
+    }
+  }
+const unused = [...ALL.keys()].filter((k) => !used.has(k))
+
+// ② 그려진 쪽
+let pages = 0
+let boldSeen = 0
+if (process.env.WEIGHTS_STATIC !== "1") {
+  const only = process.env.ONLY?.split(",").filter(Boolean)
+  const server = process.env.KUI_BASE
+    ? { base: process.env.KUI_BASE, stop() {} }
+    : await startServer("WEIGHTS_PORT")
+  try {
+    const browser = await chromium.launch()
+    const home = await browser.newPage()
+    await home.goto(server.base)
+    const all = await home
+      .locator('a[href^="/parts/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+    await home.close()
+    const slugs = all.filter((s) => !only || only.includes(s))
+    if (!slugs.length) throw new Error("견본 쪽이 없다")
+    const placeSel = PLACES.map((p) => ({
+      place: p.place,
+      sel: p.sel
+        .filter((s) => !/::/.test(s))
+        .map((s) => s.replace(/:hover/g, ""))
+        .join(", "),
+    }))
+    const seen = new Map() // 같은 자리(부품 · 요소)는 한 번만
+    const one = async (slug) => {
+      const ctx = await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        locale: "ko-KR",
+      })
+      const page = await ctx.newPage()
+      await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(300)
+      const found = await page.evaluate((placeSel) => {
+        const out = []
+        let bold = 0
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT
+        )
+        const done = new Set()
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (!n.textContent.trim()) continue
+          const el = n.parentElement
+          if (!el || done.has(el)) continue
+          done.add(el)
+          const cs = getComputedStyle(el)
+          if (Number(cs.fontWeight) < 600) continue
+          const r = el.getBoundingClientRect()
+          if (!r.width || !r.height || cs.visibility === "hidden") continue
+          if (
+            el.closest(
+              ".kui-sr-only, [aria-hidden='true'] [style*='height: 0']"
+            )
+          )
+            continue
+          bold++
+          if (el.closest("h1, h2, h3, h4, h5, h6, [role='heading']")) continue
+          if (el.closest("th, [role='columnheader']")) continue
+          if (placeSel.some((p) => p.sel && el.closest(p.sel))) continue
+          const slotEl = el.closest("[data-slot]")
+          out.push({
+            slot: slotEl?.dataset.slot ?? "",
+            tag: el.tagName.toLowerCase(),
+            cls: String(el.className?.baseVal ?? el.className ?? "")
+              .split(/\s+/)
+              .slice(0, 3)
+              .join("."),
+            w: cs.fontWeight,
+            text: n.textContent.trim().slice(0, 24),
+          })
+        }
+        return { out, bold }
+      }, placeSel)
+      boldSeen += found.bold
+      for (const f of found.out) {
+        const key = `${f.slot}|${f.tag}.${f.cls}`
+        if (!seen.has(key)) seen.set(key, { ...f, slugs: [] })
+        if (!seen.get(key).slugs.includes(slug)) seen.get(key).slugs.push(slug)
+      }
+      pages++
+      await ctx.close()
+    }
+    const queue = [...slugs]
+    await Promise.all(
+      Array.from({ length: 4 }, async () => {
+        while (queue.length) await one(queue.shift())
+      })
+    )
+    await browser.close()
+    for (const f of seen.values())
+      bad.push(
+        `② 그려진 쪽 [${f.slot || "슬롯 없음"}] ${f.tag}${f.cls ? "." + f.cls : ""} ${f.w} 「${f.text}」 — ${f.slugs.slice(0, 4).join(" · ")}${f.slugs.length > 4 ? ` 외 ${f.slugs.length - 4}` : ""}`
+      )
+  } finally {
+    server.stop()
+  }
+}
+
+const tiers = PLACES.filter((p) => p.tier === "부품 명세")
+  .map((p) => p.place)
+  .join(" · ")
+const tail = `CSS 굵은 규칙 ${rules}${pages ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
+if (bad.length) {
+  console.error(`굵은 글 검사 실패 ${bad.length}건`)
+  for (const b of bad) console.error(`- ${b}`)
+  console.error(tail)
+  process.exit(1)
+}
+console.log(`굵은 글 검사 통과 — ${tail}`)
