@@ -1,5 +1,6 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
+import { NEW_TAB_TIMEOUT } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -854,10 +855,16 @@ const tabs = {
     }),
     "UC-38-05 새 탭 열기(플랫폼 글쇠) — 원래 탭은 그대로": async (t) => {
       await t.open()
-      const wait = t.page.context().waitForEvent("page", { timeout: 5000 })
+      // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음 — 36 UC-36-06과 같음). 시각 한도로 끊지 않는다
+      const wait = t.page
+        .context()
+        .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
       await t.$(chip("live", 3)).click({ modifiers: ["ControlOrMeta"] })
       const p = await wait
-      await p.waitForURL(/state=ship/, { timeout: 8000 })
+      await p.waitForURL(/state=ship/, {
+        waitUntil: "commit",
+        timeout: NEW_TAB_TIMEOUT,
+      })
       t.ok(!/state=/.test(t.page.url()), "원래 탭")
       await p.close()
     },

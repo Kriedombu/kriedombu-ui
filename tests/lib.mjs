@@ -3,6 +3,12 @@
 import { isDeepStrictEqual } from "node:util"
 
 export class Fail extends Error {}
+
+/**
+ * 새 탭(보조 키 · 가운데 누름 · target=_blank)을 기다리는 한도 — 기다리는 것은 탭이 생기고 그 주소로 가기 시작하는 조건이고 이 수는 끊는 자리일 뿐이다.
+ * 부하(파이어폭스 여섯 벌 × 일꾼 셋)에서 탭이 생기는 데 0.7-28초가 걸렸다(잼 — 36 UC-36-06 · 38 UC-38-05 · 100 UC-100-06 · 61 UC-61-07)
+ */
+export const NEW_TAB_TIMEOUT = 60000
 export const ok = (v, what) => {
   if (!v) throw new Fail(what)
 }
