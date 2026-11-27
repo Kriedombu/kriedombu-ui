@@ -127,6 +127,60 @@ export default [
         t.eq(await t.$("@a-memo").inputValue(), "요청", "값")
         await focusIs(t, "to-mark")
       },
+      "계속 입력 뒤 초점은 한 번만 옴 · 그사이 사람이 옮긴 초점을 빼앗지 않음(05 56 · 102)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, '[data-testid="to-mark"]')
+          for (const when of ["창이 빠지자마자", "돌아온 바로 뒤"]) {
+            await dirty(t)
+            await t.$("@to-mark").click()
+            await asked(t)
+            // 사람이 옮기는 때를 굳힌다 — 창이 문서에서 빠진 그 순간(되돌림 앞) · 링크에 돌아온 그 순간(다음 프레임 앞)
+            await t.page.evaluate((w) => {
+              const link = document.querySelector('[data-testid="to-mark"]')
+              const name = document.querySelector('[data-testid="a-name"]')
+              window.__arrive = 0
+              window.__arriveOff?.()
+              const count = () => window.__arrive++
+              link.addEventListener("focus", count)
+              window.__arriveOff = () =>
+                link.removeEventListener("focus", count)
+              if (w === "돌아온 바로 뒤")
+                link.addEventListener(
+                  "focus",
+                  () => queueMicrotask(() => name.focus()),
+                  { once: true }
+                )
+              else {
+                const mo = new MutationObserver(() => {
+                  if (document.querySelector('[data-leave="screen"]')) return
+                  mo.disconnect()
+                  name.focus()
+                })
+                mo.observe(document.body, { childList: true, subtree: true })
+              }
+            }, when)
+            await stay(t)
+            // 되돌림이 늦게 한 번 더 올 수 있는 동안(60프레임) 본다
+            await t.page.evaluate(
+              () =>
+                new Promise((r) => {
+                  let k = 0
+                  requestAnimationFrame(function tick() {
+                    if (++k >= 60) r()
+                    else requestAnimationFrame(tick)
+                  })
+                })
+            )
+            await focusIs(t, "a-name", `${when} 옮긴 초점`)
+            t.eq(
+              await t.page.evaluate(() => window.__arrive),
+              when === "돌아온 바로 뒤" ? 1 : 0,
+              `${when} 링크에 온 초점 수`
+            )
+            here(t, when)
+          }
+        },
       "뒤로 → 계속 입력 → 다시 뒤로 → 떠나기 — 한 번에 앞 화면 · 헛도는 뒤로 0(UC-61-05)":
         async (t) => {
           await start(t)
@@ -330,10 +384,6 @@ export default [
           await t.$("@to-mark").click()
           await asked(t)
           await stay(t)
-          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
-          await focusIs(t, "to-mark")
-          await t.wait(400)
-          await focusIs(t, "to-mark")
           await name(t).fill("김민지")
           await t.$("@to-mark").click()
           await t.page.waitForURL("**/parts/mark")
@@ -347,10 +397,6 @@ export default [
           await t.$("@to-mark").click()
           await asked(t)
           await stay(t)
-          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
-          await focusIs(t, "to-mark")
-          await t.wait(400)
-          await focusIs(t, "to-mark")
           await name(t).fill("박서준")
           await t.$("@to-mark").click()
           await t.page.waitForURL("**/parts/mark")

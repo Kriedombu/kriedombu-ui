@@ -191,6 +191,8 @@ function Direct() {
   const decoy = useRef<HTMLInputElement>(null)
   const waitBtn = useRef<HTMLButtonElement>(null)
   const stuckBtn = useRef<HTMLButtonElement>(null)
+  const movedBtn = useRef<HTMLButtonElement>(null)
+  const elsewhere = useRef<HTMLButtonElement>(null)
   const say = (s: string) => setLog((l) => [...l, s])
 
   const openFake = (kind: "wait" | "stuck") => {
@@ -252,6 +254,36 @@ function Direct() {
           }}
         >
           안 닫히는 창 — 60프레임
+        </Button>
+        <Button
+          variant="outline"
+          data-testid="direct-moved"
+          ref={movedBtn}
+          onPress={async () => {
+            openFake("wait")
+            const btn = movedBtn.current
+            let arrived = 0
+            const count = () => arrived++
+            btn?.addEventListener("focus", count)
+            // 사람이 돌아온 바로 그 뒤(다음 프레임 앞)에 다른 자리로 옮긴다
+            btn?.addEventListener(
+              "focus",
+              () => queueMicrotask(() => elsewhere.current?.focus()),
+              { once: true }
+            )
+            refocusAfterOverlay(btn, fakeRef.current)
+            await wait(3)
+            setFake("")
+            await wait(60)
+            btn?.removeEventListener("focus", count)
+            const at = document.activeElement?.getAttribute("data-testid")
+            say(`moved:${arrived}:${at}`)
+          }}
+        >
+          돌아온 뒤 옮김 — 빼앗지 않음
+        </Button>
+        <Button variant="ghost" data-testid="direct-elsewhere" ref={elsewhere}>
+          옮겨 갈 자리
         </Button>
       </div>
       <div className="demo-row">

@@ -144,6 +144,17 @@ export default {
       t.ok(s >= 60 && s <= 66, `안 닫히는 창 ${s}프레임`)
       await focusIs(t, "direct-stuck", "연 단추")
     },
+    "refocusAfterOverlay — 초점은 한 번만 줌 · 돌아온 뒤 사람이 옮긴 초점을 빼앗지 않음(05 56 · 102)":
+      async (t) => {
+        await start(t)
+        await t.$("@direct-moved").click()
+        await logHas(t, /moved:/)
+        t.eq(
+          (await log(t)).find((x) => x.startsWith("moved:")),
+          "moved:1:direct-elsewhere",
+          "연 단추에 온 수 · 마지막 초점"
+        )
+      },
     "UC-102-02 · 07 refocusAfterOverlay — 연 자리가 없으면 #main": async (
       t
     ) => {

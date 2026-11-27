@@ -12,7 +12,7 @@ import {
 } from "react"
 
 import { lockLeave } from "../behavior/leave-guard-store.ts"
-import { focusMain, isMovingFocus } from "../behavior/refocus.ts"
+import { giveFocusBack } from "../behavior/refocus.ts"
 
 export type OverlayProps = {
   /** 여는 단추 하나. 없으면 isOpen · onOpenChange */
@@ -37,55 +37,6 @@ export function useOverlayMark() {
 const TRIGGER = "button:not([hidden]), a[href], [tabindex]"
 const usable = (el: HTMLElement | null | undefined): el is HTMLElement =>
   Boolean(el?.isConnected && el.checkVisibility?.() !== false)
-const isLost = () => {
-  const a = document.activeElement
-  return !a || a === document.body
-}
-
-/** 연 단추가 나중에 사라져도(목록이 다시 그려짐) 초점을 잃지 않게 보는 동안 — 약 3초(대런 어드민 payments-list) */
-const WATCH_FRAMES = 180
-
-type Back = {
-  dialog: Element | null
-  opener: HTMLElement | null
-  /** 연 자리가 사라졌을 때 */
-  fallback: () => HTMLElement | null | undefined
-  /** react-aria가 돌려준 자리를 무시하고 opener로 */
-  isForced: boolean
-}
-
-/** 창이 문서에서 빠진 뒤 연 자리 → returnFocus → 본문. 앱이 초점을 옮겼으면 빼앗지 않는다 */
-function giveBack({ dialog, opener, fallback, isForced }: Back) {
-  const settle = () => {
-    if (isMovingFocus()) return
-    const a = document.activeElement
-    const movedByApp =
-      !isLost() && a !== opener && a?.id !== "main" && !dialog?.contains(a)
-    if (movedByApp && !isForced) return
-    if (usable(opener)) return opener.focus()
-    const to = fallback()
-    if (usable(to)) to.focus()
-    else focusMain()
-  }
-  let n = 0
-  requestAnimationFrame(function wait() {
-    if (dialog?.isConnected && n++ < 60) {
-      requestAnimationFrame(wait)
-      return
-    }
-    settle()
-    requestAnimationFrame(() => {
-      settle()
-      let k = 0
-      requestAnimationFrame(function watch() {
-        if (isLost() && opener && !opener.isConnected) return settle()
-        // 다른 곳으로 옮겼으면 그만 본다
-        if (document.activeElement !== opener) return
-        if (k++ < WATCH_FRAMES) requestAnimationFrame(watch)
-      })
-    })
-  })
-}
 
 export type UseOverlayOptions = OverlayProps & {
   returnFocus?: RefObject<HTMLElement | null>
@@ -121,12 +72,13 @@ export function useOverlay({
     dialog.current = el
   }, [])
 
-  // 연 자리 — 그리는 중에 기억한다. effect에서는 이미 창 안에 초점이 있다(대런 웹 confirm.tsx:88-98)
+  // 열 때 초점이 있던 자리 — 그리는 중에 기억한다. effect에서는 이미 창 안에 초점이 있다(대런 웹 confirm.tsx:88-98).
+  // 단추 없이 여는 창의 연 자리이고, react-aria(FocusScope)가 닫힐 때 돌려주는 자리이기도 하다
   const [seen, setSeen] = useState(false)
   const [remembered, setRemembered] = useState<HTMLElement | null>(null)
   if (seen !== open) {
     setSeen(open)
-    if (open && !trigger && typeof document !== "undefined") {
+    if (open && typeof document !== "undefined") {
       const a = document.activeElement
       setRemembered(a instanceof HTMLElement && a !== document.body ? a : null)
     }
@@ -150,12 +102,15 @@ export function useOverlay({
     const opened = trigger
       ? anchor.current?.querySelector<HTMLElement>(TRIGGER)
       : remembered
+    const opener = own ?? opened ?? null
+    // 창이 문서에서 빠진 뒤 연 자리 → returnFocus → 본문. 그사이 옮긴 초점은 빼앗지 않는다(05 56)
     const go = () =>
-      giveBack({
-        dialog: el,
-        opener: own ?? opened ?? null,
-        fallback: () => returnFocus?.current ?? fallback?.(),
-        isForced: own !== null,
+      giveFocusBack({
+        overlay: el,
+        target: () =>
+          usable(opener) ? opener : (returnFocus?.current ?? fallback?.()),
+        restored: remembered,
+        watch: opener,
       })
     if (!isUnmount) return go()
     // 창째 없어진 때(앱이 조건부로 그림) — 개발 모드의 두 번 붙이기는 창이 그대로 있다
