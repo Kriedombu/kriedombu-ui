@@ -69,7 +69,15 @@
     "pkg:build": "node scripts/pkg-build.mjs",
     "prepack": "node scripts/pkg-build.mjs",
     "pkg:app": "node scripts/pkg-app.mjs",
-    "check:pkg": "node scripts/check-pkg.mjs"
+    "check:pkg": "node scripts/check-pkg.mjs",
+    "check:token-values": "node scripts/check-token-values.mjs",
+    "check:has": "node scripts/check-has.mjs",
+    "check:screen-height": "node scripts/check-screen-height.mjs",
+    "check:short-classes": "node scripts/check-short-classes.mjs",
+    "check:overrides": "node scripts/check-overrides.mjs",
+    "check:weights": "node scripts/check-weights.mjs",
+    "check:card-width": "node scripts/check-card-width.mjs",
+    "check:accent-area": "node scripts/check-accent-area.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
