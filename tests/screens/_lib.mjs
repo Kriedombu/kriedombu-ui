@@ -298,6 +298,21 @@ export const hydrated = (t, sel) =>
 export const until = (t, fn, arg, timeout = 8000) =>
   t.page.waitForFunction(fn, arg, { timeout })
 
+/**
+ * 문서를 y로 내리고 머리글이 줄어드는 움직임(80 · 0.2초 — 그동안 아래 내용이 16 올라감)이 끝날 때까지.
+ * 시간을 세지 않는다 — 움직이는 동안 누르면 Playwright가 「자리 안 정함」으로 다시 시도하며 문서를 맨 위로 굴린다(부하에서 잼)
+ */
+export async function scrolledTo(t, y) {
+  await t.page.evaluate((v) => window.scrollTo(0, v), y)
+  await until(t, () => {
+    const h = document.querySelector('[data-slot="site-header"]')
+    return (
+      (!h || h.hasAttribute("data-scrolled")) &&
+      !(h?.getAnimations({ subtree: true }).length ?? 0)
+    )
+  })
+}
+
 /** 요소(sel)의 폭이 target이 되도록 화면 폭을 맞춘다 — 옆 막대 · 여백을 빼고 잰 부모 폭(컨테이너 쿼리 기준) */
 export async function atParent(t, sel, target, height = 900) {
   const widthAt = async (vw) => {
