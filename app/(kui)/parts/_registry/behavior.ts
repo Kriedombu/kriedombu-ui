@@ -42,4 +42,12 @@ export const BEHAVIOR: Part[] = [
     group,
     load: () => import("../_demos/focus-ring"),
   },
+  {
+    no: "파일r",
+    slug: "file-value",
+    name: "FileValue",
+    title: "파일 값",
+    group: "상세 값",
+    load: () => import("../_demos/file-value"),
+  },
 ]

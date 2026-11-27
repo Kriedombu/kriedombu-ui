@@ -1318,4 +1318,51 @@
       outline-offset: -1px;
     }
   }
+  /* 70 파일r FileValue — 첫 줄(아이콘 16 + 이름 + 크기) · 아래 8 · 단추 줄 */
+  .kui-file-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-file-value-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kui-file-value-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: var(--kui-b-lh);
+    color: var(--muted);
+  }
+  .kui-file-value-name {
+    min-width: 0;
+  }
+  .kui-file-value-size {
+    margin-inline-start: 8px;
+    font-size: var(--kui-x);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kui-file-value-none {
+    color: var(--muted);
+  }
+  .kui-file-value-locked {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-file-value-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 }

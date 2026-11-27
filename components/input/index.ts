@@ -38,6 +38,7 @@ export {
   type FileFieldProps,
 } from "./FileField.tsx"
 export { FileList, type FileItem, type FileListProps } from "./FileList.tsx"
+export { FileValue, type FileValueProps } from "./FileValue.tsx"
 export {
   FormFrame,
   FormSection,

@@ -189,6 +189,9 @@ export const ko = {
     previewOne: (name: string) => `${name} 미리보기`,
     replace: "교체",
     replaceOne: (name: string) => `${name} 교체`,
+    /** 70 파일r FileValue */
+    none: "파일 없음",
+    locked: "볼 권한이 없습니다",
   },
   search: {
     submit: "검색",
@@ -439,6 +442,7 @@ export const ko = {
   // ── 60 이동 · 글
   // ── 60 끝
   // ── 70 화면 틀
+  list: { pending: "목록을 불러오는 중" },
   // ── 70 끝
   format: { number: n },
 }
