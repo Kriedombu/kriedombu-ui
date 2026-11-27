@@ -1,0 +1,399 @@
+// 시스템 검사 8 — 선명한 색의 면적과 자리(W1-첫일 3절 11 · 00-공통 4 · 05 60-6 · 05 50-1 · 2 · 01-테마 열린 것 「화면 사진으로 면적(선명한 색의 비율)을
+//   재는 것은 W1」 · docs/팔레트.md 「근거 없음: 면적 비」)
+// 선명한 역할 = 강조 · 뜻 채움: action · action-hover · accent · accent-hover · danger · danger-fill · danger-fill-hover · success · warning
+//   (옅은 칸 *-soft · 글 · 선 · 초점 고리는 바탕이 아니라 뺌. 다크의 action은 채도가 낮아도 역할로 셈)
+// 견본 앱의 쪽마다 —
+//   가. 자리 — 웹 테마 · 라이트 · 1280 · 촘촘에서, 바탕색(::before · ::after 포함)이나 SVG 채움이 그 요소 문맥의 선명한 역할 값과 같은 요소가
+//       PLACES(00-공통 4 · 05의 자리)의 부품 자리(data-slot) 안인가. 아니면 위반
+//   나. 면적 — 네 테마(웹 · 어드민 × 라이트 · 다크) · 1280에서 글을 투명하게 한 전체 쪽 사진의 화소 가운데 선명한 역할 색(±2)의 비율.
+//       문턱 AREA_MAX(기본 아래 값)를 넘으면 위반. **문턱은 명세에 근거가 없어 만든 쪽이 잰 값으로 제안한 것 — 사람이 정할 것**
+// 환경: ONLY=slug,… · AREA_MAX(%) · KUI_BASE · ACCENT_DUMP=1(자리 밖 요소를 모두 보임)
+import { chromium } from "playwright"
+
+import { startServer } from "./lib/server.mjs"
+
+const VIVID = [
+  "action",
+  "action-hover",
+  "accent",
+  "accent-hover",
+  "danger",
+  "danger-fill",
+  "danger-fill-hover",
+  "success",
+  "warning",
+]
+// 자리 — 요소가 slots 가운데 하나의 안이고(cls가 있으면 요소 클래스도 맞고, roles가 있으면 그 역할만) tier "공통"은 00-공통 4 · 05가 근거,
+//   "부품 명세"는 부품 명세 줄만 근거라 05(00-공통 4의 목록)에 더할 줄이 필요한 것
+const ACCENT = ["action", "action-hover", "accent", "accent-hover"]
+const PLACES = [
+  {
+    place: "주 단추 · 위험 단추",
+    tier: "공통",
+    basis: "00-공통 4 「주 단추」 · 01-테마 2 `danger-fill`(삭제 단추)",
+    // 어느 부품 안이든 채움 단추 꼴 — HeroUI 꼴 클래스(부품이 직접 감싼 HeroUI Button) 또는 1 · 2의 data-variant="primary"(ButtonLink 포함)
+    slots: null,
+    test: (f) =>
+      /\bbutton--(primary|danger)\b/.test(f.cls) ||
+      (/\bkui-button\b/.test(f.cls) && f.variant === "primary"),
+  },
+  {
+    place: "체크 · 라디오 · 스위치 · 선택 칸 표시 · 목록 앞 체크",
+    tier: "공통",
+    basis: "00-공통 4 · 05 10-17 · 05 60-6 · 10:496",
+    slots: [
+      "checkbox",
+      "checkbox-group",
+      "radio-group",
+      "switch",
+      "choice-card",
+    ],
+    roles: ACCENT,
+  },
+  {
+    place: "체크 · 라디오 오류 네모",
+    tier: "부품 명세",
+    basis: "10:436 「오류 선과 네모 danger」",
+    slots: ["checkbox", "checkbox-group", "radio-group"],
+    roles: ["danger", "danger-fill"],
+  },
+  {
+    place: "수 배지",
+    tier: "공통",
+    basis: "00-공통 4 · 05 50-1 · 2",
+    slots: ["count-badge"],
+  },
+  {
+    place: "진행 막대 · 정도 막대",
+    tier: "공통",
+    basis: "00-공통 4 · 05 50-1 · 2 「72 · 73 채움」(73 tone은 뜻 색)",
+    slots: ["progress-bar", "meter", "busy-note"],
+  },
+  {
+    place: "미끄럼 막대",
+    tier: "공통",
+    basis: "00-공통 4 · 05 20-9 「미끄럼 막대 채움 강조」",
+    slots: ["slider"],
+  },
+  {
+    place: "막대 · 영역 · 도넛 · 축 막대 차트",
+    tier: "공통",
+    basis: "00-공통 4 「막대 차트」 · 05 40-9 · 16 · 05 「40」 34",
+    slots: [
+      "bars",
+      "chart-legend",
+      "donut-chart",
+      "area-chart",
+      "chart-dot",
+      "radar-chart",
+      "axis-bars",
+    ],
+  },
+  {
+    place: "이력의 점",
+    tier: "공통",
+    basis: "00-공통 4 · 05 30-2 · 60-6",
+    slots: ["timeline"],
+    cls: /\bkui-timeline-dot\b/,
+  },
+  {
+    place: "배너 바탕",
+    tier: "공통",
+    basis: "00-공통 4 · 05 40-4",
+    slots: ["banner"],
+  },
+  {
+    place: "토스트 남은 시간 막대",
+    tier: "공통",
+    basis: "05 50-1 · 2",
+    slots: ["toast-timer", "toast"],
+  },
+  {
+    place: "찜 하트",
+    tier: "공통",
+    basis: "00-공통 4 「찜 하트」",
+    slots: ["save-toggle", "save-toggle-button"],
+  },
+  {
+    place: "단계 오류 막대",
+    tier: "부품 명세",
+    basis: "60:135 「error 막대 --danger」",
+    slots: ["stepper"],
+    roles: ["danger", "danger-fill"],
+  },
+  {
+    place: "옆 메뉴 지금 위치 띠",
+    tier: "부품 명세",
+    basis: "60 81 상태 「판 왼쪽 끝 2px --accent 띠」",
+    slots: ["side-nav"],
+    cls: /\bkui-side-item\b/,
+  },
+]
+// 면적 문턱 — 명세에 근거 없음. docs/팔레트.md W0 실측(1280 라이트 · 데모 띠 뺌) 웹 4.4% · 어드민 0.9%와 이 검사의 부품 쪽 최대(배너 8.04%)를 보고
+//   만든 쪽이 제안하는 값 [사람이 정할 것]
+const AREA_MAX = Number(process.env.AREA_MAX ?? 10)
+
+const only = process.env.ONLY?.split(",").filter(Boolean)
+const server = process.env.KUI_BASE
+  ? { base: process.env.KUI_BASE, stop() {} }
+  : await startServer("ACCENT_PORT")
+const bad = []
+const areas = []
+const offPlace = new Map()
+const usedPlaces = new Set()
+try {
+  const browser = await chromium.launch()
+  const home = await browser.newPage()
+  await home.goto(server.base)
+  const all = await home
+    .locator('a[href^="/parts/"]')
+    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  await home.close()
+  const slugs = all.filter((s) => !only || only.includes(s))
+  const one = async (slug) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      locale: "ko-KR",
+      reducedMotion: "reduce",
+    })
+    const page = await ctx.newPage()
+    await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(300)
+    const set = (theme, mode) =>
+      page.evaluate(
+        ([t, m]) => {
+          const html = document.documentElement
+          html.dataset.kuiTheme = t
+          html.dataset.density = "compact"
+          html.dataset.radius = t === "admin" ? "base" : "up"
+          html.setAttribute("data-theme", m)
+          html.classList.remove("light", "dark")
+          html.classList.add(m)
+        },
+        [theme, mode]
+      )
+    // 가. 자리
+    await set("web", "light")
+    await page.waitForTimeout(120)
+    const found = await page.evaluate((VIVID) => {
+      const cv = document.createElement("canvas").getContext("2d")
+      const cache = new Map()
+      const rgb = (v) => {
+        if (!v) return ""
+        if (cache.has(v)) return cache.get(v)
+        cv.fillStyle = "#010203"
+        cv.fillStyle = v
+        const out = cv.fillStyle === "#010203" ? "" : cv.fillStyle
+        cache.set(v, out)
+        return out
+      }
+      const hex = (c) => {
+        const m = c.match(
+          /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/
+        )
+        if (!m || (m[4] !== undefined && Number(m[4]) < 0.99)) return ""
+        return rgb(`rgb(${m[1]},${m[2]},${m[3]})`)
+      }
+      const out = []
+      for (const el of document.body.querySelectorAll("*")) {
+        const cs = getComputedStyle(el)
+        if (cs.visibility === "hidden" || cs.display === "none") continue
+        const r = el.getBoundingClientRect()
+        if (r.width < 1 || r.height < 1) continue
+        const roles = new Map()
+        for (const k of VIVID) {
+          const v = rgb(cs.getPropertyValue(`--${k}`).trim())
+          if (v) roles.set(v, k)
+        }
+        const paints = [
+          ["바탕", cs.backgroundColor],
+          [
+            "::before",
+            getComputedStyle(el, "::before").content !== "none"
+              ? getComputedStyle(el, "::before").backgroundColor
+              : "",
+          ],
+          [
+            "::after",
+            getComputedStyle(el, "::after").content !== "none"
+              ? getComputedStyle(el, "::after").backgroundColor
+              : "",
+          ],
+          [
+            "채움",
+            el instanceof SVGElement && !(el instanceof SVGSVGElement)
+              ? cs.fill
+              : "",
+          ],
+        ]
+        for (const [how, c] of paints) {
+          const h = c ? hex(c) : ""
+          const role = h && roles.get(h)
+          if (!role) continue
+          const slots = []
+          for (let p = el; p; p = p.parentElement?.closest("[data-slot]"))
+            if (p.dataset?.slot) slots.push(p.dataset.slot)
+          out.push({
+            role,
+            how,
+            slots,
+            tag: el.tagName.toLowerCase(),
+            variant: el.dataset?.variant ?? "",
+            cls: String(el.className?.baseVal ?? el.className ?? "")
+              .split(/\s+/)
+              .filter(Boolean)
+              .join("."),
+            area: Math.round(r.width * r.height),
+          })
+        }
+      }
+      return out
+    }, VIVID)
+    for (const f of found) {
+      const place = PLACES.find(
+        (p) =>
+          (!p.slots || f.slots.some((x) => p.slots.includes(x))) &&
+          (!p.cls || p.cls.test(f.cls)) &&
+          (!p.test || p.test(f)) &&
+          (!p.roles || p.roles.includes(f.role))
+      )
+      if (place) {
+        usedPlaces.add(place.place)
+        continue
+      }
+      const cls = f.cls.split(".").slice(0, 3).join(".")
+      const key = `${f.slots.slice(0, 3).join(" < ") || "슬롯 없음"} | ${f.tag}${cls ? "." + cls : ""} ${f.how} ${f.role}`
+      if (!offPlace.has(key)) offPlace.set(key, new Set())
+      offPlace.get(key).add(slug)
+    }
+    // 나. 면적
+    await page.addStyleTag({
+      content:
+        "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } img, picture, video, canvas, iframe { visibility: hidden !important; }",
+    })
+    for (const [theme, mode] of [
+      ["web", "light"],
+      ["web", "dark"],
+      ["admin", "light"],
+      ["admin", "dark"],
+    ]) {
+      await set(theme, mode)
+      await page.waitForTimeout(150)
+      const colors = await page.evaluate((VIVID) => {
+        const cv = document.createElement("canvas").getContext("2d")
+        const s = new Set()
+        for (const el of [
+          document.documentElement,
+          ...document.querySelectorAll(
+            "[data-kui-theme], .kui-scope, [data-theme]"
+          ),
+        ]) {
+          const cs = getComputedStyle(el)
+          for (const k of VIVID) {
+            const v = cs.getPropertyValue(`--${k}`).trim()
+            if (!v) continue
+            cv.fillStyle = "#010203"
+            cv.fillStyle = v
+            if (cv.fillStyle !== "#010203") s.add(cv.fillStyle)
+          }
+        }
+        return [...s]
+      }, VIVID)
+      const shot = await page.screenshot({ fullPage: true, type: "png" })
+      const ratio = await page.evaluate(
+        async ([b64, colors]) => {
+          const img = new Image()
+          img.src = `data:image/png;base64,${b64}`
+          await img.decode()
+          const c = document.createElement("canvas")
+          c.width = img.width
+          c.height = img.height
+          const x = c.getContext("2d", { willReadFrequently: true })
+          x.drawImage(img, 0, 0)
+          const d = x.getImageData(0, 0, c.width, c.height).data
+          const want = colors.map((h) =>
+            [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+          )
+          let hit = 0
+          for (let i = 0; i < d.length; i += 4)
+            for (const [r, g, b] of want)
+              if (
+                Math.abs(d[i] - r) <= 2 &&
+                Math.abs(d[i + 1] - g) <= 2 &&
+                Math.abs(d[i + 2] - b) <= 2
+              ) {
+                hit++
+                break
+              }
+          return { hit, total: d.length / 4, w: c.width, h: c.height }
+        },
+        [shot.toString("base64"), colors]
+      )
+      areas.push({
+        slug,
+        theme,
+        mode,
+        pct: (100 * ratio.hit) / ratio.total,
+        h: ratio.h,
+      })
+    }
+    await ctx.close()
+  }
+  const queue = [...slugs]
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      while (queue.length) await one(queue.shift())
+    })
+  )
+  await browser.close()
+} finally {
+  server.stop()
+}
+for (const [k, s] of offPlace)
+  bad.push(
+    `가. 자리 밖 ${k} — ${[...s].slice(0, 5).join(" · ")}${s.size > 5 ? ` 외 ${s.size - 5}` : ""}`
+  )
+for (const a of areas)
+  if (a.pct > AREA_MAX)
+    bad.push(
+      `나. 면적 ${a.slug} ${a.theme}-${a.mode} ${a.pct.toFixed(2)}% > ${AREA_MAX}%`
+    )
+if (!areas.length) {
+  console.error("선명한 색 검사 실패 — 잰 쪽이 없다")
+  process.exit(1)
+}
+const sorted = [...areas].sort((a, b) => b.pct - a.pct)
+const pct = (q) => sorted[Math.floor((sorted.length - 1) * q)].pct.toFixed(2)
+// 쪽마다 네 테마 가운데 큰 값
+const perSlug = new Map()
+for (const a of areas)
+  if (!perSlug.has(a.slug) || perSlug.get(a.slug).pct < a.pct)
+    perSlug.set(a.slug, a)
+const top = [...perSlug.values()]
+  .sort((a, b) => b.pct - a.pct)
+  .filter((a) => a.pct > 0)
+const unusedPlaces = PLACES.filter((p) => !usedPlaces.has(p.place)).map(
+  (p) => p.place
+)
+const tail = [
+  `면적(쪽 ${perSlug.size} × 테마 4 = ${areas.length}): 최대 ${pct(0)}% · 상위 10% ${pct(0.1)}% · 중앙 ${pct(0.5)}% · 문턱 ${AREA_MAX}%(만든 쪽 제안 — 사람이 정할 것)`,
+  `0보다 큰 쪽(네 테마 가운데 큰 값): ${top.map((a) => `${a.slug} ${a.pct.toFixed(2)}%(${a.theme}-${a.mode})`).join(" · ")}`,
+  `부품 명세만이 근거인 자리(05에 더할 줄): ${PLACES.filter(
+    (p) => p.tier === "부품 명세"
+  )
+    .map((p) => p.place)
+    .join(" · ")}`,
+  unusedPlaces.length
+    ? `견본이 처음 그린 모습에서 만나지 않은 자리(누른 뒤 · 켠 뒤에 나타남 — 확인 못 함): ${unusedPlaces.join(" · ")}`
+    : "",
+]
+  .filter(Boolean)
+  .join("\n")
+if (bad.length) {
+  console.error(`선명한 색 검사 실패 ${bad.length}건`)
+  for (const b of bad) console.error(`- ${b}`)
+  console.error(tail)
+  process.exit(1)
+}
+console.log(`선명한 색 검사 통과\n${tail}`)

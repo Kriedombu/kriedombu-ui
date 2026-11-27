@@ -45,7 +45,8 @@
     "check:short-classes": "node scripts/check-short-classes.mjs",
     "check:overrides": "node scripts/check-overrides.mjs",
     "check:weights": "node scripts/check-weights.mjs",
-    "check:card-width": "node scripts/check-card-width.mjs"
+    "check:card-width": "node scripts/check-card-width.mjs",
+    "check:accent-area": "node scripts/check-accent-area.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
