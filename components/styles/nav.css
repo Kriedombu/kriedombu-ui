@@ -1,2 +1,66 @@
 @layer kriedombu.components {
+  /* 이동(명세 60의 75-82 · 120). 셸 막대의 폭은 셸을 감싼 칸(Shell — 컨테이너 kui-shell)으로 잰다(05 60·70-2 · 3) */
+  /* 75 글 링크 — text --b 600 띄움 4 · cell 둘레 글 500 띄움 3 한 줄 말줄임 · sub --x 줄 24 띄움 2 */
+  .kui-text-link {
+    color: var(--link);
+    text-decoration-line: underline;
+    border-radius: 2px;
+  }
+  .kui-text-link[data-tone="inherit"] {
+    color: inherit;
+  }
+  .kui-text-link[data-variant="text"] {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+    text-underline-offset: 4px;
+  }
+  .kui-text-link[data-variant="cell"] {
+    display: inline-block;
+    max-width: min(18rem, 100%);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-weight: var(--kui-weight-control);
+    font-variant-numeric: tabular-nums;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  }
+  /* 표 칸에 혼자 선 링크 — 눌리는 자리는 24, 줄 높이는 그대로(위아래 여백을 음수 바깥 여백으로 되돌림) */
+  .kui-text-link[data-variant="cell"] {
+    padding-block: max(0px, calc((24px - 1lh) / 2));
+    margin-block: calc(max(0px, calc((24px - 1lh) / 2)) * -1);
+  }
+  .kui-text-link[data-variant="cell"]:hover {
+    text-decoration-color: currentColor;
+  }
+  .kui-text-link[data-variant="sub"] {
+    font-size: var(--kui-x);
+    line-height: 24px;
+    white-space: nowrap;
+    text-underline-offset: 2px;
+  }
+  /* 혼자 선 링크 — 눌리는 높이 24(글 줄이 24보다 낮으면 위아래로 채운다) */
+  .kui-text-link[data-standalone] {
+    display: inline-block;
+    min-height: 24px;
+    padding-block: max(0px, calc((24px - 1lh) / 2));
+    box-sizing: border-box;
+  }
+  .kui-text-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-text-link[data-variant="cell"]:focus-visible {
+    outline-offset: -1px;
+  }
+  .kui-text-link-icon {
+    display: inline;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: 2px;
+    vertical-align: -3px;
+  }
 }
