@@ -15,11 +15,20 @@ export {
   type ComboBoxOption,
   type ComboBoxProps,
 } from "./ComboBox.tsx"
+export { FilterBar, type FilterBarProps } from "./FilterBar.tsx"
 export {
   FilterChips,
   type FilterChip,
   type FilterChipsProps,
 } from "./FilterChips.tsx"
+export { FilterDrawer, type FilterDrawerProps } from "./FilterDrawer.tsx"
+export {
+  FilterPanel,
+  type FilterPanelGroup,
+  type FilterPanelItem,
+  type FilterPanelProps,
+} from "./FilterPanel.tsx"
+export { FilterPick, type FilterPickProps } from "./FilterPick.tsx"
 export { MultiSelect, type MultiSelectProps } from "./MultiSelect.tsx"
 export { RadioGroup, type RadioGroupProps } from "./RadioGroup.tsx"
 export {

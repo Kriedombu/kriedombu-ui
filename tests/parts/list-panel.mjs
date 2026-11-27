@@ -1,5 +1,5 @@
 // 화면2r ListPanel — 명세 30의 화면2r 시험 줄 · 05 30-32 · 30-33 · 30-35 · 70-7 · UC-화면2r
-import { hydrated } from "../overlay-lib.mjs"
+import { focusIs, hydrated } from "../overlay-lib.mjs"
 
 const P = '[data-testid="panel"]'
 const tableY = (t) => t.rect('[data-testid="table"]').then((r) => r.y)
@@ -65,17 +65,28 @@ export default [
             "정렬 숨은 글"
           )
         },
-      "필터를 고르면 replace · 1페이지 · 「결과 5건 / 전체 23건」 · 표의 y 같음 · 스크롤 자리 그대로(UC-화면2r-02)":
+      "필터(36 FilterPick)를 고르면 replace · 1페이지 · 「결과 5건 / 전체 23건」 · 표의 y 같음 · 스크롤 자리 그대로 · 단추 안 값(UC-화면2r-02)":
         async (t) => {
           await t.open({ page: "2" })
-          const trig = `${P} [data-slot="select"] button`
+          const trig = `${P} [data-slot="filter-pick"]`
           await hydrated(t, trig)
           await t.page.evaluate(() => window.scrollTo(0, 60))
+          // 단추에 초점을 줄 때 브라우저가 머리글 밑의 단추를 보이게 당긴다 — 그 뒤부터 잰다
+          await t.page.locator(trig).focus()
+          await t.wait(100)
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)
           const hist = await t.page.evaluate(() => history.length)
+          t.eq(
+            await t.page.locator(`${trig} .kui-filter-pick-value`).count(),
+            0,
+            "값 없으면 이름만"
+          )
           await t.page.locator(trig).click()
-          await t.page.getByRole("option", { name: "승인 대기" }).click()
+          await t.page
+            .getByRole("dialog", { name: "상태 필터" })
+            .getByRole("option", { name: "승인 대기" })
+            .click()
           await t.page.waitForURL(/st=/)
           await t.page.waitForFunction(() =>
             /결과 5건/.test(
@@ -90,12 +101,16 @@ export default [
             ),
             "결과 / 전체"
           )
-          // 31 Select는 판을 열 때 쪽을 움직인다(그 묶음의 일) — 표의 자리는 문서 좌표로 잰다. 스크롤 자리는 검색 시험에서
+          t.eq(await t.page.evaluate(() => scrollY), sy, "스크롤 자리 그대로")
+          t.eq(await tableY(t), y, "표의 y 같음")
           t.eq(
-            (await tableY(t)) + (await t.page.evaluate(() => scrollY)),
-            y + sy,
-            "표의 자리"
+            await t.page
+              .locator(`${trig} .kui-filter-pick-value`)
+              .textContent(),
+            "승인 대기",
+            "단추 안 값"
           )
+          await focusIs(t, "st", "고른 뒤 초점은 필터 단추")
         },
       "칩 해제 · 필터 초기화 → 실행 취소(37) · 표의 y 같음(UC-화면2r-05 · 06)":
         async (t) => {
@@ -283,7 +298,7 @@ export default [
             )
             t.eq(Math.round(s.h), h, `${d} 검색`)
             t.eq(
-              Math.round((await t.rect(`${P} [data-slot="select"] button`)).h),
+              Math.round((await t.rect(`${P} [data-slot="filter-pick"]`)).h),
               h,
               `${d} 필터`
             )
@@ -334,8 +349,8 @@ export default [
           "조건 줄"
         )
       },
-      "자바스크립트 끔 — 검색은 GET 폼 · 표 머리 정렬은 링크(05 30-7)": noJs(
-        async (t) => {
+      "자바스크립트 끔 — 검색은 GET 폼 · 표 머리 정렬은 링크 · 필터 단추는 붙기 전 비활성(05 30-7 · 예외)":
+        noJs(async (t) => {
           await t.page.goto(`${t.base}/parts/list-panel?st=${ST}`, {
             waitUntil: "load",
           })
@@ -348,8 +363,15 @@ export default [
             .first()
             .click()
           await t.page.waitForURL(/sort=amt/)
-        }
-      ),
+          // 필터 고르기는 자바스크립트가 있어야 됨 — 붙기 전 비활성(05 30-7 예외)
+          t.eq(
+            await t.page
+              .locator(`${P} [data-slot="filter-pick"]`)
+              .getAttribute("disabled"),
+            "",
+            "필터 단추 비활성"
+          )
+        }),
     },
   },
 ]

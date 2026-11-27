@@ -575,6 +575,10 @@
 
   /* ── 펼친 목록(31 · 32 · 33 · 36) */
   .kui-list-panel {
+    /* 열 때 크기 · 자리 변화 없이 나타나기만(36 판과 같음) — 커지는 동안 보기를 누르면 react-aria가 쪽을 밀었다 */
+    --tw-enter-scale: 1;
+    --tw-enter-translate-y: 0;
+    --tw-exit-scale: 1;
     box-sizing: border-box;
     min-width: var(--trigger-width);
     max-width: min(max(var(--trigger-width), 320px), calc(100vw - 24px));
@@ -792,6 +796,211 @@
     border-color: var(--danger);
   }
 
+  /* ── 36 필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 서랍 */
+  /* 필터 줄은 한 줄을 다 쓰는 도구 줄 — 검색 260, 부모 640 아래 꽉(화면2r · 견본 부품.css:392) */
+  .kui-filter-bar {
+    container: kui / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-filter-bar [data-slot="search-field"] {
+    width: 260px;
+    max-width: 100%;
+  }
+  @container kui (max-width: 639.98px) {
+    .kui-filter-bar [data-slot="search-field"] {
+      width: 100%;
+    }
+  }
+  .kui-filter-bar-sort {
+    min-width: 0;
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  /* 점선 단추 — 글 길이 + 고른 값만(2D). 칩 줄 옆이면 32(05 10-26 · 30-39) */
+  .kui-button[data-slot="filter-pick"] {
+    gap: 8px;
+    padding-inline: var(--kui-i-px);
+    border-style: dashed;
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+  }
+  [data-height="chip"] .kui-button[data-slot="filter-pick"] {
+    min-height: 32px;
+    padding-inline: 8px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-filter-pick-in {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    min-width: 0;
+  }
+  .kui-filter-pick-bar {
+    flex: none;
+    width: 0;
+    height: 16px;
+    border-inline-start: 1px solid var(--border);
+  }
+  .kui-filter-pick-value {
+    min-width: 0;
+    padding: 0 4px;
+    border-radius: var(--kui-ch-r);
+    background: var(--surface-secondary);
+    color: var(--foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+  }
+  /* 판 — 펼친 목록(31)과 같은 꼴. 폭은 단추 이상, 대런 w-48보다 좁지 않게. 값이 많으면 판 안에서 스크롤 */
+  .kui-filter-pick-panel {
+    min-width: max(var(--trigger-width), 192px);
+    padding: 0;
+    overflow: hidden;
+    /* 열 때 줄였다 키우거나 미끄러지지 않는다(나타나기만) — 커지는 동안 보기를 누르면 react-aria가 줄을 화면에 맞추려고
+       쪽을 60px 내렸다(화면2r · 세 엔진에서 잼). 크기 변화 0(00-공통 5) */
+    --tw-enter-scale: 1;
+    --tw-enter-translate-y: 0;
+    --tw-exit-scale: 1;
+  }
+  .kui-filter-pick-dialog {
+    max-height: inherit;
+    overflow-y: auto;
+    outline: none;
+  }
+  .kui-filter-pick-off {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--kui-c-h);
+    margin: 0;
+    padding: 4px var(--kui-i-px);
+    border: 0;
+    border-top: 1px solid var(--separator);
+    background: none;
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .kui-filter-pick-off:hover {
+      background: var(--hover);
+    }
+  }
+  .kui-filter-pick-off:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* 왼쪽 필터 칸 — 묶음 사이 --sec, 줄 높이 --c-h. 폭은 배치(94)가 정한다 */
+  .kui-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-sec);
+    min-width: 0;
+  }
+  .kui-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-filter-title {
+    margin: 0;
+    padding-inline: var(--kui-i-px);
+    color: var(--foreground);
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-filter-group > [data-slot="checkbox-group"] {
+    padding-inline: var(--kui-i-px);
+  }
+  .kui-filter-lines {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-filter-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--kui-c-h);
+    padding: 4px var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: 400;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    a.kui-filter-line:hover {
+      background: var(--hover);
+    }
+  }
+  .kui-filter-line:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* 지금 것은 본문색 + 600(05 10-28 · 11A — 강조색 글 아님) */
+  .kui-filter-line[aria-current="true"] {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-filter-line-text {
+    flex: 1;
+  }
+  .kui-filter-count {
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 켜고 끄는 링크 줄의 네모 — 28의 네모와 같은 꼴(모서리 4.5 · 견본에서 잰 값) */
+  .kui-filter-box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--field-border);
+    border-radius: 4.5px;
+    background: var(--surface);
+    color: var(--accent-foreground);
+  }
+  .kui-filter-box svg {
+    visibility: hidden;
+  }
+  .kui-filter-line[aria-current="true"] .kui-filter-box {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .kui-filter-line[aria-current="true"] .kui-filter-box svg {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-filter-pick-panel {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
   /* ── 37 적용된 필터 · 38 상태 링크 — 칩 32(세 밀도 같음 · 판정 4A) */
   .kui-chips {
     display: flex;
@@ -1006,6 +1215,15 @@
     }
     .kui-list-panel {
       border: 1px solid CanvasText;
+    }
+    /* 36 — 값 칸 · 네모의 테두리, 지금 줄은 왼쪽 2px(05 20-6) */
+    .kui-filter-pick-value,
+    .kui-filter-box {
+      border: 1px solid CanvasText;
+    }
+    .kui-filter-line[aria-current="true"] {
+      padding-inline-start: calc(var(--kui-i-px) - 2px);
+      border-inline-start: 2px solid Highlight;
     }
     .kui-option[data-focused="true"] {
       outline: 2px solid Highlight;

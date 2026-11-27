@@ -409,11 +409,42 @@ export default [
             await t.token('[data-testid="v-note"]', "muted"),
             "풀이 muted"
           )
-          const val = await t.rect('[data-testid="v-action"] .kui-detail-value')
-          const act = await t.rect(
-            '[data-testid="v-action"] .kui-detail-action'
+          for (const id of ["v-action", "v-action-btn"]) {
+            const val = await t.rect(`[data-testid="${id}"] .kui-detail-value`)
+            const act = await t.rect(`[data-testid="${id}"] .kui-detail-action`)
+            t.near(act.right, val.right - 12, 0.6, `${id} 동작은 값 오른쪽 끝`)
+          }
+          // 줄 끝 동작 — 글 링크(75 sub)
+          const link = '[data-testid="v-action"] .kui-detail-action a'
+          t.eq(
+            await t.page.locator(link).getAttribute("data-slot"),
+            "text-link",
+            "75 TextLink"
           )
-          t.near(act.right, val.right - 12, 0.6, "동작은 값 오른쪽 끝")
+          t.eq(
+            await t.page.locator(link).getAttribute("data-variant"),
+            "sub",
+            "작은 링크"
+          )
+          t.ok(
+            /link "배송지 수정"/.test(
+              await t.page.locator('[data-testid="v-action"]').ariaSnapshot()
+            ),
+            "이름에 항목"
+          )
+          t.eq(await css(t, link, "fontSize"), "12px", "글 --x")
+          t.eq(
+            await css(t, link, "color"),
+            await t.token(link, "link"),
+            "링크색"
+          )
+          const lr = await t.rect(link)
+          t.ok(lr.h >= 24 && lr.w >= 24, `눌리는 자리 24 — ${lr.w}×${lr.h}`)
+          t.eq(
+            await t.page.locator(link).getAttribute("title"),
+            null,
+            "title 없음"
+          )
           const text = await t.page
             .locator('[data-testid="v-button"] .kui-detail-text')
             .evaluate((e) => {
@@ -430,6 +461,23 @@ export default [
           // 이름 칸과 값 칸은 같은 여백(8) 안에서 첫 줄이 시작한다
           t.near(dt.y + 8, dd.y, 0.6, "이름과 첫 줄이 같은 높이")
         },
+      "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 초점 고리(UC-44-06)":
+        noJs(async (t) => {
+          await t.page.goto(`${t.base}/parts/detail-list`, {
+            waitUntil: "load",
+          })
+          const link = t.page.locator(
+            '[data-testid="v-action"] .kui-detail-action a'
+          )
+          await link.focus()
+          t.eq(
+            await link.evaluate((e) => getComputedStyle(e).outlineWidth),
+            "2px",
+            "고리"
+          )
+          await link.click()
+          await t.page.waitForURL(/edit=address/)
+        }),
       "긴 값 줄바꿈 · 넘침 0 · 360 · 320(UC-44-05)": async (t) => {
         for (const w of [360, 320]) {
           await t.page.setViewportSize({ width: w, height: 800 })
@@ -504,7 +552,7 @@ export default [
           )
           t.eq(
             await t.page.locator('[data-testid="values"] dt').count(),
-            8,
+            9,
             "자식 줄"
           )
           t.eq(

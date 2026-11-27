@@ -54,6 +54,23 @@ export const ko = {
     clear: (label: string) => `${label} 선택 해제`.trim(),
   },
   multi: { separator: ", " },
+  /** 필터 단추(36 FilterPick) — 판 이름 · 판 아래 해제 줄 */
+  filter: {
+    pick: (label: string) => `${label} 필터`,
+    clearOne: (label: string) => `${label} 필터 해제`,
+  },
+  /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
+  filterDrawer: {
+    label: "필터",
+    result: "결과 보기",
+    reset: "초기화",
+    undo: "실행 취소",
+    applied: (count: number) => `적용된 필터 ${n(count)}개`,
+    /** 걸린 것이 있을 때 서랍 단추의 이름 — 「필터, 적용된 필터 n개」(보이는 글 + 읽는 글) */
+    named: (label: string, count: number) =>
+      `${label}, 적용된 필터 ${n(count)}개`,
+    close: (label: string) => `${label} 닫기`,
+  },
   filterChips: {
     applied: "적용된 필터",
     removeOne: (label: string) => `${label} 필터 해제`,

@@ -184,6 +184,49 @@ export default [
             "범위 글 하이픈"
           )
         },
+      "기간은 36 필터 단추(해제 없음) — 이름 · 값 칸 · 판에 해제 줄 없음 · 같은 기간을 다시 고르면 그대로 · 다른 기간은 주소(UC-통계r-02)":
+        async (t) => {
+          await t.open()
+          const trig = '[data-testid="period"] [data-slot="filter-pick"]'
+          await hydrated(t, trig)
+          t.ok(
+            /button "기간 최근 7일"/.test(
+              await t.page.locator(trig).ariaSnapshot()
+            ),
+            "이름"
+          )
+          await t.page.locator(trig).click()
+          const dlg = t.page.getByRole("dialog", { name: "기간 필터" })
+          await dlg.waitFor()
+          t.eq(
+            await dlg.locator(".kui-filter-pick-off").count(),
+            0,
+            "해제 줄 없음"
+          )
+          await dlg.getByRole("option", { name: "최근 7일" }).click()
+          await dlg.waitFor({ state: "detached" })
+          await t.wait(300)
+          t.ok(!/period=/.test(t.page.url()), "그대로")
+          t.eq(
+            await t.page
+              .locator(`${trig} .kui-filter-pick-value`)
+              .textContent(),
+            "최근 7일",
+            "값 그대로"
+          )
+          await t.page.locator(trig).click()
+          await t.page
+            .getByRole("dialog", { name: "기간 필터" })
+            .getByRole("option", { name: "최근 30일" })
+            .click()
+          await t.page.waitForURL(/period=30/)
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelector(`${s} .kui-filter-pick-value`)
+                ?.textContent === "최근 30일",
+            trig
+          )
+        },
       "직접 입력 — 열고 적용하면 닫히고 초점은 기간 단추 · 범위 글 · 같은 날 하루도(UC-통계r-03)":
         async (t) => {
           await t.open()

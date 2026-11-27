@@ -66,6 +66,32 @@ const reduced = (f) =>
 const select = {
   slug: "select",
   tests: {
+    "열자마자 고름 — 판이 커지는 움직임이 없어 쪽 스크롤이 그대로": async (
+      t
+    ) => {
+      await t.open()
+      await t.page.evaluate(() => window.scrollTo(0, 20))
+      await t.$(trig("base")).focus()
+      await t.wait(100)
+      const sy = await t.page.evaluate(() => scrollY)
+      const tf = await t.page.evaluate(() => {
+        const el = document.createElement("div")
+        el.className = "kui-list-panel"
+        document.body.append(el)
+        const s = getComputedStyle(el)
+        const v = [
+          s.getPropertyValue("--tw-enter-scale").trim(),
+          s.getPropertyValue("--tw-enter-translate-y").trim(),
+        ]
+        el.remove()
+        return v
+      })
+      t.eq(tf, ["1", "0"], "나타나기만")
+      await t.$(trig("base")).click()
+      await t.$(opt(3)).click()
+      await closed(t)
+      t.eq(await t.page.evaluate(() => scrollY), sy, "스크롤")
+    },
     "UC-31-01 빈 칸 → 셋째 보기 → 글 · onChange 1 · 다시 열면 체크(바탕 없음)":
       async (t) => {
         await t.open({ theme: "web" })
