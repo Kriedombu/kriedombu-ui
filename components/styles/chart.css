@@ -1,2 +1,332 @@
 @layer kriedombu.components {
+  /* 97 차트 틀 — 제목 + 요약 + 그림 + 범례 */
+  .kui-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    margin: 0;
+    min-width: 0;
+    color: var(--foreground);
+  }
+  .kui-chart-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-chart-title {
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-chart-summary {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  /* 그림 자리 — 높이 고정 · 폭은 부모. 글은 --x 고정폭 숫자 */
+  .kui-chart-plot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    /* 그린 svg의 픽셀 폭이 부모를 붙잡지 않게 — 부모가 줄면 다시 재서 그린다 */
+    contain: inline-size;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-chart-svg {
+    display: block;
+    border-radius: var(--kui-c-r);
+    outline: 0;
+    touch-action: pan-y;
+  }
+  .kui-chart-svg:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-chart-axis {
+    fill: var(--muted);
+    font-size: var(--kui-x);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-chart-grid {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .kui-chart-band {
+    fill: var(--sel);
+  }
+  .kui-chart-bar,
+  .kui-chart-slice {
+    transition: opacity 0.15s;
+  }
+  .kui-chart-grow {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .kui-chart-spin {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .kui-chart-tip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+    width: max-content;
+    min-width: 128px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--kui-c-r);
+    background: var(--overlay);
+    box-shadow: var(--overlay-shadow);
+    color: var(--foreground);
+    white-space: nowrap;
+    transition:
+      left 0.1s,
+      top 0.1s;
+  }
+  .kui-chart-tip-title {
+    color: var(--muted);
+  }
+  .kui-chart-tip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kui-chart-tip-row > b {
+    margin-inline-start: auto;
+    padding-inline-start: 12px;
+    font-weight: var(--kui-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-chart-swatch {
+    display: block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  /* 범례 — 글 + 값 + 몫. 색 점은 장식 */
+  .kui-chart-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-chart-legend > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: var(--kui-ch-r);
+  }
+  .kui-chart-legend > li[data-on] {
+    background: var(--sel);
+  }
+  .kui-chart-legend .kui-chart-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .kui-chart-legend-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-chart-legend-value {
+    margin-inline-start: auto;
+    font-weight: var(--kui-weight-strong);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .kui-chart-legend-share {
+    min-width: 36px;
+    text-align: end;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 98 영역 · 도넛 */
+  .kui-chart-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kui-chart-cursor {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .kui-chart-dot {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+  .kui-chart-donut {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-chart-ring {
+    fill: var(--border);
+  }
+  .kui-chart-slice {
+    stroke: var(--surface);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .kui-chart-center {
+    fill: var(--foreground);
+    font-size: 20px;
+    font-weight: var(--kui-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-chart-center-label {
+    fill: var(--muted);
+    font-size: var(--kui-x);
+  }
+
+  /* 99 맛 그래프 · 축 막대 */
+  .kui-radar {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+    font-size: var(--kui-x);
+  }
+  .kui-radar-value {
+    fill: color-mix(in srgb, var(--accent) 20%, transparent);
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .kui-radar-dot {
+    fill: var(--accent);
+  }
+  .kui-radar-label {
+    fill: var(--foreground);
+  }
+  .kui-axis-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+    color: var(--foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-axis-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    min-width: 0;
+  }
+  .kui-axis-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-axis-value {
+    font-weight: var(--kui-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-axis-track {
+    grid-column: 1 / -1;
+    position: relative;
+    display: block;
+    height: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kui-axis-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--_v) * 100%);
+    background: var(--accent);
+    transform-origin: 0 50%;
+    animation: kui-axis-grow 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes kui-axis-grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  .kui-axis-ends {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    color: var(--muted);
+  }
+  .kui-axis-ends > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-axis-ends > span:last-child {
+    text-align: end;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kui-chart-bar,
+    .kui-chart-slice,
+    .kui-chart-tip {
+      transition: none;
+    }
+    .kui-axis-fill {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .kui-chart-bar,
+    .kui-chart-slice,
+    .kui-chart-dot,
+    .kui-radar-dot,
+    .kui-axis-fill {
+      fill: CanvasText;
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+    .kui-chart-slice {
+      stroke: Canvas;
+    }
+    .kui-chart-grid,
+    .kui-chart-cursor {
+      stroke: GrayText;
+    }
+    .kui-chart-ring {
+      fill: GrayText;
+    }
+    .kui-chart-band {
+      fill: Highlight;
+      opacity: 0.3;
+    }
+    .kui-chart-line,
+    .kui-radar-value {
+      stroke: CanvasText;
+    }
+    .kui-chart-axis,
+    .kui-chart-center,
+    .kui-chart-center-label,
+    .kui-radar-label {
+      fill: CanvasText;
+    }
+  }
 }

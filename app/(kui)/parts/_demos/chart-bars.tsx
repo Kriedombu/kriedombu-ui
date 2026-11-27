@@ -1,0 +1,204 @@
+"use client"
+
+import { useState } from "react"
+import {
+  Bars,
+  ChartFrame,
+  EmptyState,
+  Legend,
+  type BarDatum,
+} from "kriedombu-ui"
+
+import { KO60, Section } from "./_section"
+
+const num = (v: number) => v.toLocaleString("ko-KR")
+const won = (v: number) => `${num(v)}원`
+const wonAxis = (v: number) =>
+  v >= 10000 ? `${num(Math.round(v / 10000))}만` : num(v)
+
+const WEEKS: BarDatum[] = Array.from({ length: 12 }, (_, i) => {
+  const m = 9 + Math.floor(i / 4)
+  const w = (i % 4) + 1
+  return {
+    label: `${m}/${w}`,
+    range: `${m}월 ${w}주`,
+    value:
+      [820, 1200, 640, 1500, 990, 1320, 760, 1100, 1450, 880, 1260, 1380][i] *
+      1000,
+  }
+})
+const KIND: (BarDatum & { share: number })[] = [
+  { label: "승인 대기", value: 5, tone: "warning", share: 6 },
+  { label: "출고 준비", value: 12, share: 14 },
+  { label: "배송 중", value: 24, share: 27 },
+  { label: "배송 완료", value: 41, tone: "success", share: 46 },
+  { label: "취소", value: 7, tone: "danger", share: 8 },
+]
+
+export default function BarsDemo() {
+  const [act, setAct] = useState<number | null>(null)
+  const [own, setOwn] = useState<number | null>(null)
+  return (
+    <>
+      <Section id="weeks" title="지난 12주 매출">
+        <div data-testid="weeks" style={{ maxWidth: 720 }}>
+          <ChartFrame
+            title="주간 매출(12주)"
+            summary="10월 2주가 1,500,000원으로 가장 많습니다. 12주 합계는 13,300,000원입니다."
+          >
+            <Bars
+              data={WEEKS}
+              name="결제 합계"
+              format={won}
+              axis={wonAxis}
+              onActiveChange={setOwn}
+            />
+          </ChartFrame>
+          <output data-testid="weeks-active">{String(own)}</output>
+        </div>
+      </Section>
+      <Section id="status" title="상태별 건수 — 뜻 있는 막대 · 범례 잇기">
+        <div data-testid="status" style={{ maxWidth: 560 }}>
+          <ChartFrame
+            title="상태별 주문 수"
+            summary="배송 완료가 41건으로 가장 많습니다. 모두 89건입니다."
+          >
+            <Bars
+              data={KIND}
+              name="주문"
+              format={(v) => `${num(v)}건`}
+              axis={num}
+              isInteger
+              activeIndex={act}
+              onActiveChange={setAct}
+            />
+            <Legend
+              label="상태별 주문 수"
+              rows={KIND.map((k) => ({
+                label: k.label,
+                value: k.value,
+                share: k.share,
+                tone: k.tone,
+              }))}
+              activeIndex={act}
+              onActiveChange={setAct}
+            />
+          </ChartFrame>
+        </div>
+      </Section>
+      <Section id="edge" title="모두 0 · 한 칸 · 정수 눈금 · 큰 값">
+        <div
+          style={{
+            display: "grid",
+            gap: 24,
+            gridTemplateColumns:
+              "repeat(auto-fill, minmax(min(320px, 100%), 1fr))",
+          }}
+        >
+          <div data-testid="zero">
+            <ChartFrame title="반품 건수" summary="이번 주 반품은 없습니다.">
+              <Bars
+                data={["월", "화", "수", "목", "금"].map((label) => ({
+                  label,
+                  value: 0,
+                }))}
+                name="반품"
+              />
+            </ChartFrame>
+          </div>
+          <div data-testid="one">
+            <ChartFrame title="오늘 주문" summary="오늘 주문은 32건입니다.">
+              <Bars
+                data={[{ label: "오늘", value: 32 }]}
+                name="주문"
+                isInteger
+              />
+            </ChartFrame>
+          </div>
+          <div data-testid="int">
+            <ChartFrame
+              title="문의 수"
+              summary="수요일이 3건으로 가장 많습니다."
+            >
+              <Bars
+                data={[
+                  { label: "월", value: 1 },
+                  { label: "화", value: 2 },
+                  { label: "수", value: 3 },
+                ]}
+                name="문의"
+                isInteger
+              />
+            </ChartFrame>
+          </div>
+          <div data-testid="big">
+            <ChartFrame title="월 매출" summary="11월이 가장 많습니다.">
+              <Bars
+                data={[
+                  { label: "9월", value: 980000000000 },
+                  { label: "10월", value: 1200000000000 },
+                  { label: "11월", value: 1500000000 },
+                ]}
+                name="매출"
+                format={won}
+                axis={wonAxis}
+              />
+            </ChartFrame>
+          </div>
+        </div>
+      </Section>
+      <Section id="hundred" title="100칸 — 라벨 솎음">
+        <div data-testid="hundred">
+          <ChartFrame
+            title="일별 주문(100일)"
+            summary="최근 100일 주문 수입니다."
+          >
+            <Bars
+              data={Array.from({ length: 100 }, (_, i) => ({
+                label: `${(i % 30) + 1}일`,
+                value: 20 + ((i * 37) % 60),
+              }))}
+              name="주문"
+              isInteger
+            />
+          </ChartFrame>
+        </div>
+      </Section>
+      <Section
+        id="empty"
+        title="자료 없음 — 제목 · 요약은 남고 그림 자리에 빈 화면"
+      >
+        <div data-testid="empty" style={{ maxWidth: 560 }}>
+          <ChartFrame
+            title="주간 매출"
+            summary="선택한 기간에 결제가 없습니다."
+            empty={
+              <EmptyState
+                variant="line"
+                title="선택한 기간에 자료가 없습니다."
+              />
+            }
+          >
+            <Bars data={[]} name="결제 합계" />
+          </ChartFrame>
+        </div>
+      </Section>
+      <Section id="long" title="긴 글 · 좁은 폭">
+        <div data-testid="narrow" style={{ maxWidth: 288 }}>
+          <ChartFrame title={KO60} summary={KO60}>
+            <Bars
+              data={KIND}
+              name={KO60}
+              format={(v) => `${num(v)}건`}
+              isInteger
+            />
+            <Legend
+              label="긴 범례"
+              rows={[{ label: KO60, value: 123456789012, share: 100 }]}
+            />
+          </ChartFrame>
+        </div>
+      </Section>
+    </>
+  )
+}

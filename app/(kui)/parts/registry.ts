@@ -9,6 +9,7 @@ import { STATUS } from "./_registry/status"
 import { TABLE } from "./_registry/table"
 import { CARD } from "./_registry/card"
 import { PHOTO } from "./_registry/photo"
+import { CHART } from "./_registry/chart"
 import { LAYOUT } from "./_registry/layout"
 import { NAV } from "./_registry/nav"
 import { TEXT } from "./_registry/text"
@@ -33,6 +34,7 @@ export const PARTS: Part[] = [
   ...TABLE,
   ...CARD,
   ...PHOTO,
+  ...CHART,
   ...LAYOUT,
   ...NAV,
   ...TEXT,
