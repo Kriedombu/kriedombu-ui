@@ -6,6 +6,7 @@
 // - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) + 찍을 때 animations "disabled" · 글자 커서 감춤
 // - 글꼴: 두 쪽 모두 레포의 `pretendard` 패키지(가변 · 동적 서브셋)에서 — 견본 HTML은 글꼴을 품지 않고 「Pretendard Variable」을
 //   기기에서 찾으므로, 찍을 때 같은 CSS를 붙여 기기마다 달라지지 않게 한다. 찍기 전에 document.fonts.ready + 두 프레임
+// - 소수점 자리의 요소는 찍는 동안만 정수 화소 자리로 옮긴다(shot)
 // - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게). 견본의 위 막대(.bar · 고정)는 감춘다 — 찍는 요소를 덮지 않게
 // - 견본의 밀도 · 테마는 위 막대의 단추를 눌러 바꾼다(견본 앱이 뿌리에 data-d · data-tm · data-r을 적는다). 모서리는 「테마 기본」(웹 up · 어드민 base)
 // - 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로
@@ -169,8 +170,29 @@ export const resetScroll = (page) =>
     }
   })
 
-export const shot = (locator) =>
-  locator.screenshot({ animations: "disabled", caret: "hide", scale: "css" })
+/** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
+ *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
+ *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다 */
+export async function shot(locator) {
+  const moved = await locator.evaluate((el) => {
+    if (getComputedStyle(el).translate !== "none") return false
+    const r = el.getBoundingClientRect()
+    const fx = r.x - Math.round(r.x)
+    const fy = r.y - Math.round(r.y)
+    if (Math.abs(fx) < 0.01 && Math.abs(fy) < 0.01) return false
+    el.style.translate = `${-fx}px ${-fy}px`
+    return true
+  })
+  try {
+    return await locator.screenshot({
+      animations: "disabled",
+      caret: "hide",
+      scale: "css",
+    })
+  } finally {
+    if (moved) await locator.evaluate((el) => (el.style.translate = ""))
+  }
+}
 
 export const folderOf = (no, slug) =>
   `${no}-${slug ?? "견본만"}`.replace(/\s+/g, "")

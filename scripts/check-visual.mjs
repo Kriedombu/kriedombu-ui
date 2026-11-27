@@ -1,7 +1,8 @@
 // 그림 비교 검사(명세 00-공통 10.7 「그림 비교: 견본에서 승인한 모양과」 · 첫 일 3절 표 12) — 짝마다 기준 그림과 우리 쪽 그림을 견준다
 // 사용: `pnpm build:review` 뒤 `pnpm check:visual`
 //   PARTS=button,select 로 부품(slug)을, DENSITY=촘촘 · THEME=web-light,admin-dark 로 조합을 좁힌다(길면 묶음으로 나눠 돌린다)
-//   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 <폴더>/<상태>-<밀도>-<테마>.{우리,diff}.png와 결과.json을 남긴다 — 레포 밖
+//   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 <폴더>/<상태>-<밀도>-<테마>.{우리,diff}.png와 결과.json을 남긴다 — 레포 밖.
+//   돌 때마다 그 폴더를 비우므로 나눠 돌릴 때는 묶음마다 VISUAL_TMP를 달리 준다
 // - 기준: research/기준-그림/(pnpm visual:baseline이 승인한 견본에서 찍은 것) · 짝: research/기준-그림/짝.json(「우리」가 있는 짝만)
 // - 찍는 법은 기준 그림과 같다(scripts/lib/visual.mjs 머리). 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius=
 // - 글 맞추기: 우리 요소의 글 마디 · 입력 값 · 자리 글을 견본 것(목록.json 「글」)으로 바꾼 뒤 찍는다 — 수가 같은 갈래만.
