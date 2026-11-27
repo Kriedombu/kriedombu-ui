@@ -160,14 +160,16 @@ export default {
             document.activeElement.getAttribute("href")
           ),
         ]
+        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(Option+Tab) — 웹킷은 그 글쇠로 잰다
+        const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         for (let i = 1; i < links.length; i++) {
-          await t.page.keyboard.press("Tab")
+          await t.page.keyboard.press(tab)
           // 차트의 초점 자리를 건너뛴다(차트는 99와 같이 초점 없음 — 있으면 다음)
           let h = await t.page.evaluate(() =>
             document.activeElement.getAttribute("href")
           )
-          while (!h) {
-            await t.page.keyboard.press("Tab")
+          for (let k = 0; !h && k < 10; k++) {
+            await t.page.keyboard.press(tab)
             h = await t.page.evaluate(() =>
               document.activeElement.getAttribute("href")
             )

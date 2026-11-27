@@ -5,6 +5,7 @@
 // 붙기 전에 적은 글과 유지 체크는 붙은 직후 받는다(값을 DOM에서 읽음). 붙기 전 제출은 아무 일도 하지 않는다(method="dialog").
 // 들어간 뒤 뒤로 가기가 로그인으로 돌아오지 않게 replace. 별표 없음. 잠김 · 막힌 계정도 단추를 막지 않고 누르면 알림(05 60·70-27)
 import { useRef, useState, useSyncExternalStore } from "react"
+import { flushSync } from "react-dom"
 import { useRouter } from "next/navigation"
 import {
   Alert,
@@ -98,8 +99,8 @@ export function LoginForm({
     if (!password) errs.password = c.errors.password
     setNotice(null)
     if (Object.keys(errs).length) {
-      setErrors(errs)
-      requestAnimationFrame(() => focusFirstError(form.current))
+      flushSync(() => setErrors(errs))
+      focusFirstError(form.current)
       return
     }
     setErrors({})
@@ -156,8 +157,9 @@ export function LoginForm({
       text: data.detail,
     })
     if (data.errors) {
-      setErrors(data.errors)
-      requestAnimationFrame(() => focusFirstError(form.current))
+      const errs2 = data.errors
+      flushSync(() => setErrors(errs2))
+      focusFirstError(form.current)
     }
   }
   const panel = (

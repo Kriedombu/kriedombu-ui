@@ -229,8 +229,9 @@ export default {
         const release = await holdScripts(t, "/screens/login", BTN)
         const sent = posts(t.page, "/api/login")
         await fill(t, "manager@example.com", "password1")
-        await t.page.locator('input[name="keep"]').check({ force: true })
-        await t.$(BTN).click()
+        await t.page.locator('input[name="keep"]').evaluate((i) => i.click())
+        // 웹킷은 붙기 전 누름의 기다림이 끝나지 않는다(잼) — 같은 누름 사건을 바로 보낸다
+        await t.$(BTN).dispatchEvent("click")
         await t.wait(300)
         t.eq(sent.length, 0, "보내지 않음")
         t.ok(t.page.url().endsWith("/screens/login"), "그대로")

@@ -164,12 +164,21 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
   // 들어오는 움직임(토스트 · 알림 — 1초 안의 것)이 끝난 뒤에 색을 잰다. 토스트 남은 시간 막대 같은 긴 것은 기다리지 않는다
   const settle = () =>
     t.page.evaluate(() =>
-      Promise.all(
-        document
-          .getAnimations()
-          .filter((a) => Number(a.effect?.getTiming().duration ?? 0) < 1000)
-          .map((a) => a.finished.catch(() => {}))
-      )
+      Promise.race([
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => {
+              const tm = a.effect?.getTiming()
+              // 도는 표시처럼 끝없는 것은 기다리지 않는다
+              return (
+                Number(tm?.duration ?? 0) < 1000 && tm?.iterations !== Infinity
+              )
+            })
+            .map((a) => a.finished.catch(() => {}))
+        ),
+        new Promise((r) => setTimeout(r, 2000)),
+      ])
     )
   await settle()
   // 상태의 토스트(성공 · 경고)는 64의 시험이 잰다 — 나가는 움직임이 색 재기와 겹치지 않게 닫힌 뒤에

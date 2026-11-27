@@ -178,7 +178,8 @@ export default {
       await begin(t)
       await t.open()
       await until(t, () => document.activeElement?.tagName === "H1")
-      await t.page.keyboard.press("Tab")
+      // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — Option+Tab
+      await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
       t.eq(
         (
           await t.page.evaluate(() => document.activeElement?.textContent)
@@ -186,7 +187,7 @@ export default {
         "뒤로",
         "보조"
       )
-      await t.page.keyboard.press("Tab")
+      await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
       t.eq(
         (
           await t.page.evaluate(() => document.activeElement?.textContent)

@@ -248,15 +248,13 @@ export default {
         t,
         () => document.activeElement?.getAttribute("name") === "value"
       )
-      await t.page
-        .context()
-        .request.post(`${t.base}/api/review/fault`, {
-          data: {
-            kind: "conflict",
-            path: "/api/admin/reviews/1/score",
-            times: 1,
-          },
-        })
+      await t.page.context().request.post(`${t.base}/api/review/fault`, {
+        data: {
+          kind: "conflict",
+          path: "/api/admin/reviews/1/score",
+          times: 1,
+        },
+      })
       await t.page
         .locator('[data-testid="score"] input[name="value"]')
         .fill("4")

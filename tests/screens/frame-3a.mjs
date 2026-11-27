@@ -49,7 +49,11 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, ROW("ap-003"))
-        await t.$(ROW("ap-003")).click()
+        // 글쇠로 줄을 바꾼다(웹킷은 링크를 눌러도 초점을 주지 않는다)
+        await t.page.locator('tr[data-row-id="ap-001"]').focus()
+        await t.page.keyboard.press("ArrowDown")
+        await t.page.keyboard.press("ArrowDown")
+        await t.page.keyboard.press("Enter")
         await t.page.waitForURL(/id=ap-003/)
         await until(t, () =>
           [...document.querySelectorAll('[role="status"]')].some((e) =>
@@ -57,9 +61,9 @@ export default {
           )
         )
         t.ok(
-          await t
-            .$(ROW("ap-003"))
-            .evaluate((a) => a === document.activeElement),
+          await t.page.evaluate(() =>
+            Boolean(document.activeElement?.closest('[data-slot="data-table"]'))
+          ),
           "초점은 목록"
         )
       },

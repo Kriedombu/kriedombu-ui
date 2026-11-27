@@ -145,7 +145,8 @@ export default {
         const top =
           document.getElementById("product-grid")?.getBoundingClientRect()
             .top ?? -1
-        return top >= 0 && top < 200
+        // 목록 머리가 화면 위쪽 절반 안(크롬 · 파이어폭스는 목록 맨 위, 웹킷은 Next가 쪽 맨 위로 — 목록 머리가 보임)
+        return top >= 0 && top < innerHeight / 2
       })
     },
     "UC-화면1-09 긴 문자열 320 — 이름 두 줄 뒤 말줄임 · 310,000,000원이 카드 안 · 넘침 0":
@@ -194,11 +195,13 @@ export default {
         )
         await hydrated(t, `${CARDS} a`)
         await t.page.evaluate(() => window.scrollTo(0, 300))
+        await t.wait(200)
+        const at = await t.page.evaluate(() => scrollY)
         await t.page.locator(`${CARDS} a`).first().click()
         await t.page.waitForURL(/\/screens\/products\/p\d+/)
         await t.page.goBack()
         await t.page.waitForURL(/cat=wrap/)
-        await until(t, () => Math.abs(window.scrollY - 300) < 40)
+        await until(t, (y) => Math.abs(window.scrollY - y) < 40, at)
       },
     "UC-화면1-11 페이지 2를 두 번 빠르게 — 2페이지에 한 번 · 기록 하나": async (
       t
