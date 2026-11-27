@@ -290,17 +290,16 @@
   .kui-error-summary .kui-alert-list {
     color: var(--muted);
   }
-  .kui-error-summary-link {
-    display: inline-block;
-    box-sizing: border-box;
-    min-height: 24px;
+  /* 항목은 75 TextLink(tone inherit · isStandalone) — 크기 · 굵기는 목록 글(--x 400), 밑줄 띄움 2, 위아래 2 + 최소 24(견본 .es a) */
+  .kui-error-summary .kui-alert-list .kui-text-link {
     padding-block: 2px;
-    color: inherit;
-    text-decoration: underline;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
     text-underline-offset: 2px;
   }
   @media (hover: hover) {
-    .kui-error-summary-link:hover {
+    .kui-error-summary .kui-alert-list .kui-text-link:hover {
       color: var(--foreground);
     }
   }

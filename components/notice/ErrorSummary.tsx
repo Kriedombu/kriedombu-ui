@@ -1,10 +1,12 @@
 "use client"
 
 // 116 오류 요약 — 대런 어드민 error-summary.tsx. 제출 뒤 초점은 앱이 ref로 준다(다음 프레임)
+// 항목은 75 TextLink(둘레 글색 · 혼자 선 링크 — 눌리는 높이 24). 크기 · 띄움은 요약의 목록 글을 따른다(notice.css)
 import { useId, type MouseEvent, type Ref } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { TextLink } from "../nav/TextLink.tsx"
 import { AlertFrame } from "./Alert.tsx"
 
 export type ErrorSummaryItem = {
@@ -77,13 +79,14 @@ export function ErrorSummary({
         <ul className="kui-alert-list">
           {items.map((it) => (
             <li key={it.key}>
-              <a
+              <TextLink
                 href={it.href}
+                tone="inherit"
+                isStandalone
                 onClick={(e) => onClick(e, it)}
-                className="kui-error-summary-link"
               >
                 {copy.errorSummary.item(it.label, it.message)}
-              </a>
+              </TextLink>
             </li>
           ))}
         </ul>
