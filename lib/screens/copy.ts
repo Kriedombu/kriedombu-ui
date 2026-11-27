@@ -113,9 +113,9 @@ export const copy = {
     footerName: "크리돔부 자재몰",
     footerInfo: "견본 사업자 정보입니다. 실제 회사가 아닙니다.",
     footerLinks: [
-      { href: "/screens/frames/notice?kind=terms", label: "이용약관" },
+      { href: "/screens/notice?kind=terms", label: "이용약관" },
       {
-        href: "/screens/frames/notice?kind=privacy",
+        href: "/screens/notice?kind=privacy",
         label: "개인정보처리방침",
       },
     ],

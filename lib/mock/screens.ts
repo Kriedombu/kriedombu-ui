@@ -57,6 +57,7 @@ const num = (v: string | null, d: number) => {
 }
 const longProduct = (p: Product, i: number): Product => ({
   ...p,
+  description: Array.from({ length: 12 }, (_, k) => longText(i + k)).join(" "),
   name: longText(i),
   spec: `${longText(i + 1)} · 25개 묶음`,
   price: 310_000_000,

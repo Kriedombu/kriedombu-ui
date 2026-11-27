@@ -270,7 +270,12 @@ export function ReviewFrame({
               >
                 {c.talk}
               </h2>
-              <div className="min-h-0 flex-1 px-(--kui-card-p) @min-[768px]:overflow-auto">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label={c.talkList}
+                className="min-h-0 flex-1 px-(--kui-card-p) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) @min-[768px]:overflow-auto"
+              >
                 <List label={c.talk} variant="flush" empty={c.noComments}>
                   {review.comments.map((m) => (
                     <ListRow

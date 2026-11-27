@@ -144,7 +144,11 @@ export function ProductsList({
           }
         />
       ) : (
-        <div aria-busy={nav.isPending || undefined} className="min-w-0">
+        <div
+          id="product-grid"
+          aria-busy={nav.isPending || undefined}
+          className="min-w-0"
+        >
           <CardGrid size={size} aria-label={c.listLabel}>
             {data.items.map((p, i) => (
               <ProductCard
@@ -179,6 +183,7 @@ export function ProductsList({
         path={PATH}
         query={Object.fromEntries(sp)}
         unit="개"
+        scrollTargetId="product-grid"
       />
     </div>
   )
@@ -225,11 +230,11 @@ export function ProductsList({
           {list}
         </>
       ) : (
-        <div className="@container min-w-0">
+        <div className="@container min-w-0" data-testid="filter-wrap">
           <div className="grid min-w-0 gap-(--kui-sec) @min-[760px]:grid-cols-[208px_minmax(0,1fr)] @min-[760px]:gap-x-[32px]">
             <aside
               aria-label={c.filterLabel}
-              className="min-w-0 @max-[759px]:hidden"
+              className="min-w-0 @max-[760px]:hidden"
               data-testid="filter-left"
             >
               <FilterPanel groups={groups} />

@@ -2,7 +2,7 @@
 
 // 상세r의 본문 — 승인(한 시도 한 키 · 처리 중 다시 눌러도 안 나감 · 성공은 토스트 + 새로 받기 C-030 · 거절과 먼저 바뀜은 알림 role=alert 한 번)
 // 배송 메모는 53 EditableSection(한 번에 한 구역 · 실패는 구역 안 알림 · 성공 + 경고는 구역 안 warning) · 파일은 파일r FileValue
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
   ActivityPanel,
@@ -85,8 +85,10 @@ export function OrderDetailView({
           }
         : null
   )
+  const running = useRef(false)
   const approve = async () => {
-    if (busy) return
+    if (running.current) return
+    running.current = true
     setBusy(true)
     setNotice(null)
     const body = { version: o.version }
@@ -99,6 +101,7 @@ export function OrderDetailView({
       state
     )
     attempt.settle(r.ok || !isRetryable(r))
+    running.current = false
     setBusy(false)
     if (r.ok) {
       notify.success(c.approved)

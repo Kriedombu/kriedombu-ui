@@ -1,0 +1,267 @@
+// 화면1 목록(상품 · 웹) — 명세 70 화면1 · UC-화면1-01-13 · 05 70-4(왼쪽 필터 208) · 05 36
+import {
+  addressCheck,
+  atParent,
+  begin,
+  destinationCheck,
+  historyLength,
+  hydrated,
+  stateTests,
+  until,
+} from "./_lib.mjs"
+
+const WRAP = '[data-testid="filter-wrap"]'
+const CARDS = '[data-slot="product-card"]'
+const box = (t, sel) => t.page.locator(sel).first().boundingBox()
+
+export default {
+  slug: "screen-1",
+  path: "/screens/products",
+  tests: {
+    ...stateTests(),
+    "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 단추가 오른쪽 서랍(초기화 · n개 보기)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await atParent(t, WRAP, 760)
+        const left = await box(t, '[data-testid="filter-left"]')
+        t.near(left.width, 208, 1, "왼쪽 칸 208")
+        const list = await box(t, CARDS)
+        t.near(list.x - (left.x + left.width), 32, 1, "사이 32")
+        t.ok(
+          !(await t.$('[data-testid="filter-drawer-box"]').isVisible()),
+          "760에서 서랍 단추 없음"
+        )
+        await atParent(t, WRAP, 759)
+        t.ok(
+          !(await t.$('[data-testid="filter-left"]').isVisible()),
+          "759에서 왼쪽 칸 없음"
+        )
+        await hydrated(t, '[data-testid="filter-drawer-box"] button')
+        await t.$('[data-testid="filter-drawer-box"] button').click()
+        const dlg = t.page.getByRole("dialog")
+        await dlg.waitFor()
+        const d = await dlg.boundingBox()
+        t.ok(
+          d.x + d.width >= (await t.page.viewportSize()).width - 1,
+          "오른쪽 서랍"
+        )
+        t.ok((await dlg.textContent()).includes("24개 보기"), "결과 단추 글")
+        t.ok((await dlg.textContent()).includes("초기화"), "초기화")
+      },
+    "UC-화면1-02 위쪽 필터 — 제목 아래 가로 줄(검색 · 필터 단추 · 정렬)":
+      async (t) => {
+        await begin(t)
+        await t.open({ filter: "top" })
+        const bar = await box(t, '[data-testid="filter-bar"]')
+        const h1 = await box(t, "h1")
+        t.ok(bar.y > h1.y, "제목 아래")
+        t.ok(
+          (await t.page
+            .locator('[data-testid="filter-bar"] [data-slot="filter-pick"]')
+            .count()) === 2,
+          "필터 단추 둘"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="filter-left"]').count(),
+          0,
+          "왼쪽 칸 없음"
+        )
+      },
+    "UC-화면1-03 빈 — 점선 빈 화면 · 조건을 줄이라는 글 + 「필터 초기화」":
+      async (t) => {
+        await begin(t)
+        await t.open({ q: "없는상품" })
+        const empty = t.page.locator('[data-slot="empty-state"]')
+        t.ok((await empty.textContent()).includes("조건을 줄이거나"), "글")
+        const reset = empty.getByRole("link", { name: "필터 초기화" })
+        await hydrated(t, '[data-slot="empty-state"] a')
+        await reset.click()
+        await t.page.waitForURL((u) => !u.search.includes("q="))
+        await t.page.locator(CARDS).first().waitFor()
+      },
+    "UC-화면1-04 조건 바꿈 — 앞 카드가 남고 「목록을 불러오는 중」(role=status)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, '[data-testid="filter-left"] a')
+        await t.page.route("**/screens/products?**", async (r) => {
+          await new Promise((x) => setTimeout(x, 800))
+          await r.continue()
+        })
+        await t.page
+          .locator('[data-testid="filter-left"] a', { hasText: "박스" })
+          .click()
+        await until(t, () =>
+          [...document.querySelectorAll('[role="status"]')].some((e) =>
+            e.textContent.includes("불러오는 중")
+          )
+        )
+        t.ok((await t.page.locator(CARDS).count()) > 0, "앞 카드가 남음")
+        await t.page.waitForURL(/cat=box/)
+      },
+    "UC-화면1-05 성공 — 카드 격자 · 상품 카드는 테두리 없음 · 페이지 번호":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        t.eq(await t.page.locator(CARDS).count(), 12, "한 페이지 12장")
+        t.eq(await t.css(CARDS, "border-top-width"), "0px", "테두리 없음")
+        t.eq(await t.page.locator('[data-slot="pagination"]').count(), 1, "41")
+      },
+    "UC-화면1-06 오류 → 다시 시도 — 성공하면 목록 · 조건은 남음": async (t) => {
+      await begin(t)
+      const req = t.page.context().request
+      await req.post(`${t.base}/api/review/fault`, {
+        data: { kind: "server", path: "/api/products", times: 1 },
+      })
+      await t.open({ q: "박스" })
+      await t.page.locator('[data-slot="error-state"]').waitFor()
+      await hydrated(t, '[data-slot="error-state"] button')
+      await t.page.getByRole("button", { name: "다시 시도" }).click()
+      await t.page.locator(CARDS).first().waitFor()
+      t.ok(t.page.url().includes("q="), "조건 남음")
+    },
+    "UC-화면1-08 많음 — 건수 1,240 · 페이지를 옮기면 목록 맨 위로": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open({ state: "many" })
+      t.ok(
+        (await t.$('[data-slot="page-head"]').textContent()).includes(
+          "1,240개"
+        ),
+        "건수"
+      )
+      await t.page.evaluate(() =>
+        window.scrollTo(0, document.body.scrollHeight)
+      )
+      await hydrated(t, '[data-slot="pagination"] a')
+      await t.page
+        .locator('[data-slot="pagination"] a', { hasText: "2" })
+        .first()
+        .click()
+      await t.page.waitForURL(/page=2/)
+      await until(t, () => {
+        const top =
+          document.getElementById("product-grid")?.getBoundingClientRect()
+            .top ?? -1
+        return top >= 0 && top < 200
+      })
+    },
+    "UC-화면1-09 긴 문자열 320 — 이름 두 줄 뒤 말줄임 · 310,000,000원이 카드 안 · 넘침 0":
+      async (t) => {
+        await begin(t)
+        await t.page.setViewportSize({ width: 320, height: 800 })
+        await t.open({ state: "long" })
+        t.eq(await t.overflow(), 0, "넘침")
+        const name = t.page.locator(`${CARDS} h3`).first()
+        const lines = await name.evaluate((h) =>
+          Math.round(
+            h.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(h).lineHeight)
+          )
+        )
+        t.ok(lines <= 2, `이름 ${lines}줄`)
+        const card = await box(t, CARDS)
+        const price = await box(t, `${CARDS} [data-slot="price"]`)
+        t.ok(price.x + price.width <= card.x + card.width + 0.5, "값이 카드 안")
+      },
+    "UC-화면1-10 조건 둘 → 새로고침 → 상세 → 뒤로 — 같은 조건 · 같은 자리 · 조건 바꿈은 기록에 쌓이지 않음":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, '[data-testid="filter-left"] a')
+        const before = await historyLength(t)
+        await t.page
+          .locator('[data-testid="filter-left"] a', { hasText: "완충재" })
+          .click()
+        await t.page.waitForURL(/cat=wrap/)
+        await t.page
+          .locator('[data-testid="filter-left"] a', { hasText: "재고 있음만" })
+          .click()
+        await t.page.waitForURL(/stock=1/)
+        t.eq(await historyLength(t), before, "replace")
+        await t.page.reload()
+        t.ok(
+          /cat=wrap/.test(t.page.url()) && /stock=1/.test(t.page.url()),
+          "새로고침 뒤 같은 조건"
+        )
+        t.ok(
+          (await t.$('[data-slot="filter-chips"]').textContent()).includes(
+            "분류: 완충재"
+          ),
+          "칩"
+        )
+        await hydrated(t, `${CARDS} a`)
+        await t.page.evaluate(() => window.scrollTo(0, 300))
+        await t.page.locator(`${CARDS} a`).first().click()
+        await t.page.waitForURL(/\/screens\/products\/p\d+/)
+        await t.page.goBack()
+        await t.page.waitForURL(/cat=wrap/)
+        await until(t, () => Math.abs(window.scrollY - 300) < 40)
+      },
+    "UC-화면1-11 페이지 2를 두 번 빠르게 — 2페이지에 한 번 · 기록 하나": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, '[data-slot="pagination"] a')
+      const before = await historyLength(t)
+      const two = t.page
+        .locator('[data-slot="pagination"] a', { hasText: "2" })
+        .first()
+      await two.evaluate((a) => {
+        a.click()
+        a.click()
+      })
+      await t.page.waitForURL(/page=2/)
+      await t.wait(500)
+      t.eq(await historyLength(t), before + 1, "기록 하나")
+    },
+    "UC-화면1-12 키보드 — 서랍은 Esc로 닫히고 초점은 필터 단추": async (t) => {
+      await begin(t)
+      await t.open()
+      await atParent(t, WRAP, 600)
+      const btn = t.$('[data-testid="filter-drawer-box"] button')
+      await hydrated(t, '[data-testid="filter-drawer-box"] button')
+      await btn.focus()
+      await t.page.keyboard.press("Enter")
+      await t.page.getByRole("dialog").waitFor()
+      await t.page.keyboard.press("Escape")
+      await t.page.getByRole("dialog").waitFor({ state: "detached" })
+      t.ok(
+        await btn.evaluate((b) => b === document.activeElement),
+        "초점이 필터 단추"
+      )
+    },
+    "UC-화면1-13 자바스크립트 없이 검색 — GET 폼으로 같은 결과": async (
+      t,
+      { ctx }
+    ) => {
+      const off = await ctx.browser().newContext({ javaScriptEnabled: false })
+      const page = await off.newPage()
+      try {
+        await page.goto(`${t.base}/screens/products`)
+        await page.locator('input[name="q"]').fill("테이프")
+        await page.keyboard.press("Enter")
+        await page.waitForURL(/q=/)
+        t.ok((await page.locator(CARDS).count()) > 0, "결과")
+      } finally {
+        await off.close()
+      }
+    },
+    "손님 — 값 대신 「로그인하면 거래처 단가」": async (t) => {
+      await begin(t, { user: "guest" })
+      await t.open()
+      t.ok(
+        (await t.$(`${CARDS} [data-slot="price"]`).textContent()).includes(
+          "로그인하면"
+        ),
+        "안내 글"
+      )
+    },
+    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
+      addressCheck(t),
+    "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
+  },
+}

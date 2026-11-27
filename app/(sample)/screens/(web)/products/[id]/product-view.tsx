@@ -3,7 +3,7 @@
 // 화면3 본문 — 담기 · 견적 요청은 한 시도 한 키(처리 중 다시 눌러도 안 나감 · 단추 폭 그대로) · 결과는 토스트(자리 변화 0)
 // 거절(재고 부족)과 손님(로그인 필요)은 단추 아래 알림(65) — 누르면 알림(05 60·70-27의 꼴). 품절은 84 자리의 글 + 단추 막힘
 // 아래 내용은 오른쪽 열 단추 밑에서 펼치고 접는다(51 card) — 첫 칸(상품 정보)만 열림, 새로고침하면 처음 꼴(05 60·70-25)
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Package } from "lucide-react"
 import {
   Alert,
@@ -63,8 +63,11 @@ export function ProductView({
         : null
   )
   const soldOut = p.stock === "out"
+  // 같은 일(task) 안의 두 번째 누름도 막는다 — 상태(busy)는 다음 그림에서야 바뀐다
+  const running = useRef(false)
   const send = async (what: "cart" | "quote") => {
-    if (busy) return
+    if (running.current) return
+    running.current = true
     setBusy(what)
     setNotice(null)
     const body = { productId: p.id, qty }
@@ -75,6 +78,7 @@ export function ProductView({
       state
     )
     attempt.settle(r.ok || !isRetryable(r))
+    running.current = false
     setBusy(null)
     if (r.ok) {
       notify.success(what === "cart" ? c.added : c.quoted)

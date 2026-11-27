@@ -47,6 +47,8 @@ export function LoginForm({
   const form = useRef<HTMLFormElement>(null)
   const attempt = useAttemptKey()
   const [busy, setBusy] = useState(state === "loading")
+  // 같은 일(task) 안의 두 번째 제출도 막는다
+  const running = useRef(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [notice, setNotice] = useState<Notice | null>(
     state === "success"
@@ -67,7 +69,7 @@ export function LoginForm({
     state === "long"
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (busy) return
+    if (busy || running.current) return
     const f = new FormData(form.current!)
     const email = String(f.get("email") ?? "").trim()
     const password = String(f.get("password") ?? "")
@@ -84,6 +86,7 @@ export function LoginForm({
       return
     }
     setErrors({})
+    running.current = true
     setBusy(true)
     const body = { email, password, keep }
     let status = 0
@@ -110,6 +113,7 @@ export function LoginForm({
       status = 0
     }
     attempt.settle(!isRetryable({ ok: status >= 200 && status < 300, status }))
+    running.current = false
     setBusy(false)
     if (status >= 200 && status < 300) {
       notify.success(c.done)

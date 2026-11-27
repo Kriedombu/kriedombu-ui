@@ -261,7 +261,7 @@ export function ApplicationsView({
         className={`grid min-w-0 grid-rows-[auto_minmax(0,1fr)] @min-[800px]:h-[calc(var(--kui-screen-h)-var(--kui-top-h)-var(--kui-header-h))] ${empty ? "" : "@min-[800px]:grid-cols-[minmax(0,1fr)_400px]"}`}
       >
         <div
-          className={`col-span-full min-w-0 px-(--kui-gut) py-(--kui-sec) ${current ? "@max-[799px]:hidden" : ""}`}
+          className={`col-span-full min-w-0 px-(--kui-gut) py-(--kui-sec) ${current ? "@max-[800px]:hidden" : ""}`}
         >
           <PageHead title={c.title} meta={c.count(data.items.length)} />
         </div>
@@ -272,7 +272,7 @@ export function ApplicationsView({
           tabIndex={empty ? undefined : 0}
           role="region"
           aria-label={c.tableLabel}
-          className={`min-h-0 min-w-0 overflow-auto px-(--kui-gut) pb-(--kui-gut) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) ${current ? "@max-[799px]:hidden" : ""}`}
+          className={`min-h-0 min-w-0 overflow-auto px-(--kui-gut) pb-(--kui-gut) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) ${current ? "@max-[800px]:hidden" : ""}`}
         >
           {data.outcome?.kind === "warn" && !current && (
             <Alert
@@ -295,7 +295,7 @@ export function ApplicationsView({
           <section
             aria-label={c.title}
             data-testid="panel"
-            className={`flex min-h-0 min-w-0 flex-col border-(--border) bg-(--surface) @min-[800px]:border-s ${current ? "" : "@max-[799px]:hidden"}`}
+            className={`flex min-h-0 min-w-0 flex-col border-(--border) bg-(--surface) @min-[800px]:border-s ${current ? "" : "@max-[800px]:hidden"}`}
           >
             {current ? (
               <>

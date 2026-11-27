@@ -493,6 +493,7 @@ export const screenCopy = {
     back: "신청서 목록",
     doc: "문서",
     talk: "대화",
+    talkList: "대화 목록",
     score: "점수",
     writeLabel: "댓글",
     sample: "3절의 인원을 다시 확인해 주십시오.",

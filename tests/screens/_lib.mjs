@@ -181,7 +181,7 @@ export function stateTests(states = STATES, opts = {}) {
 }
 
 /** 주소 대조(실행) — 화면의 안쪽 링크가 열리고, 화면이 부른 /api가 목의 주소이며 404가 아님 */
-export async function addressCheck(t, query = {}) {
+export async function addressCheck(t, query = {}, { needLinks = true } = {}) {
   await begin(t)
   const calls = []
   t.page.on("response", (r) => {
@@ -211,7 +211,7 @@ export async function addressCheck(t, query = {}) {
     if (s === 404 && !/\/(products|orders|reviews)\//.test(p))
       bad.push(`${p} → 404`)
   }
-  t.ok(hrefs.length > 0, "안쪽 링크가 없다")
+  if (needLinks) t.ok(hrefs.length > 0, "안쪽 링크가 없다")
   t.ok(!bad.length, bad.join(" / "))
   return { hrefs, calls }
 }
@@ -222,7 +222,8 @@ export const destinations = (page) =>
     const map = {}
     for (const a of document.querySelectorAll("[data-demo] a[href]")) {
       const href = a.getAttribute("href")
-      if (!href.startsWith("/")) continue
+      // 보이지 않는 보조 링크(39의 정렬 주소 — hidden)는 사람이 보는 목적지가 아니다
+      if (!href.startsWith("/") || a.closest("[hidden]")) continue
       const shape =
         a.closest("[data-slot]")?.getAttribute("data-slot") ??
         a.tagName.toLowerCase()
@@ -234,12 +235,16 @@ export const destinations = (page) =>
     return map
   })
 
-export async function destinationCheck(t, query = {}) {
+export async function destinationCheck(
+  t,
+  query = {},
+  { needLinks = true } = {}
+) {
   await begin(t)
   await t.open(query)
   const map = await destinations(t.page)
   const keys = Object.keys(map)
-  t.ok(keys.length > 0, "목적지가 없다")
+  if (needLinks) t.ok(keys.length > 0, "목적지가 없다")
   const nameless = keys.flatMap((k) =>
     map[k].filter(([, n]) => !n).map(([s]) => `${k} (${s})`)
   )
@@ -279,6 +284,18 @@ export async function atParent(t, sel, target, height = 900) {
   }
   throw new Error(`${sel}의 폭을 ${target}로 맞추지 못했다`)
 }
+
+/** 첫 POST(glob)는 서버가 처리한 뒤 응답을 잃는다(끊김) — 그 뒤는 그대로 */
+export async function dropAfterServer(t, glob) {
+  let n = 0
+  await t.page.route(glob, async (route) => {
+    if (route.request().method() !== "POST" || n++ > 0) return route.continue()
+    await route.fetch()
+    await route.abort("failed")
+  })
+}
+/** 뒤로 가기 기록 수 */
+export const historyLength = (t) => t.page.evaluate(() => history.length)
 
 /** 겹치지 않는 칸의 열 수 — 같은 top을 가진 것의 수 */
 export const columnsOf = (t, sel) =>
