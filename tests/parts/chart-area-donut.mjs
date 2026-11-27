@@ -1,0 +1,411 @@
+// 98 AreaChart · DonutChart — 명세 40의 시험 줄 · 유즈케이스 UC-98 · 05 40-33 · 34
+import { axe } from "../axe.mjs"
+
+const q = (id, s = "") => `[data-testid="${id}"] ${s}`
+const svg = (id) => q(id, 'svg[role="img"]')
+const ready = async (t, id) => {
+  await t.$(svg(id)).waitFor()
+  await t.$(`@${id}`).scrollIntoViewIfNeeded()
+  // 들어오는 움직임이 끝난 뒤 잰다
+  await t.page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState !== "running")
+  )
+}
+const out = (t, id) => t.$(`@${id}-active`).textContent()
+const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
+const slices = (t, id) =>
+  t.page.locator(q(id, ".kui-chart-slice")).evaluateAll((els) =>
+    els.map((el) => {
+      // 그림 좌표 — 들어오는 움직임(부모 g의 회전 · 크기)과 상관없이
+      const b = el.getBBox()
+      return {
+        i: Number(el.dataset.index),
+        op: el.getAttribute("opacity"),
+        fill: getComputedStyle(el).fill,
+        w: b.width,
+        h: b.height,
+      }
+    })
+  )
+const center = (t, id) =>
+  t.page
+    .locator(q(id, ":is(.kui-chart-center, .kui-chart-center-label)"))
+    .allTextContents()
+/** animate 부름을 센다 */
+const countAnimate = (t) =>
+  t.page.addInitScript(() => {
+    window.__enter = []
+    const orig = Element.prototype.animate
+    Element.prototype.animate = function (k, o) {
+      window.__enter.push([
+        this.closest("[data-testid]")?.dataset.testid,
+        o?.duration,
+      ])
+      return orig.call(this, k, o)
+    }
+  })
+
+export default {
+  slug: "chart-area-donut",
+  tests: {
+    "UC-98-01 영역 — 높이 224 · 선 2 accent · 칠 0.28 → 0 · 점은 고른 칸에만":
+      async (t) => {
+        await t.open()
+        await ready(t, "area")
+        t.eq(
+          (await t.rect(q("area", '[data-slot="area-chart"]'))).h,
+          224,
+          "높이"
+        )
+        t.eq(
+          await t.css(q("area", ".kui-chart-line"), "stroke"),
+          await t.token("@area", "accent"),
+          "선 색"
+        )
+        t.eq(
+          await t.css(q("area", ".kui-chart-line"), "stroke-width"),
+          "2px",
+          "선 2"
+        )
+        const stops = await t.page
+          .locator(q("area", "linearGradient stop"))
+          .evaluateAll((els) =>
+            els.map((el) => el.getAttribute("stop-opacity"))
+          )
+        t.eq(stops, ["0.28", "0"], "칠")
+        t.eq(
+          await t.page.locator(q("area", '[data-slot="chart-dot"]')).count(),
+          0,
+          "점 없음"
+        )
+        t.eq(
+          (await t.page
+            .locator(q("area", "[data-tick] line[stroke-dasharray]"))
+            .count()) > 0,
+          true,
+          "97의 격자"
+        )
+      },
+    "UC-98-02 영역 칸에 포인터 · 글쇠 — 세로선 border + 점 4.5 + 툴팁 · 끝에서 멈춤 · Esc":
+      async (t) => {
+        await t.open()
+        await ready(t, "area")
+        const b = await t.rect(svg("area"))
+        await t.page.mouse.move(b.right - 10, b.y + 100)
+        await t.$(q("area", '[data-slot="chart-tip"]')).waitFor()
+        t.eq(await out(t, "area"), "29", "마지막 칸")
+        t.eq(
+          await t.css(q("area", ".kui-chart-cursor"), "stroke"),
+          await t.token("@area", "border"),
+          "세로선"
+        )
+        t.eq(
+          await t.$(q("area", '[data-slot="chart-dot"]')).getAttribute("r"),
+          "4.5",
+          "점"
+        )
+        t.ok(
+          /2026\.11\.30.*주문.*건/.test(
+            await t.$(q("area", '[data-slot="chart-tip"]')).textContent()
+          ),
+          "툴팁"
+        )
+        await t.page.mouse.move(0, 0)
+        await t.$(svg("area")).focus()
+        t.eq(await out(t, "area"), "29", "초점이 오면 마지막")
+        await t.page.keyboard.press("ArrowRight")
+        t.eq(await out(t, "area"), "29", "끝에서 멈춤")
+        await t.page.keyboard.press("Home")
+        await t.page.keyboard.press("ArrowLeft")
+        t.eq(await out(t, "area"), "0", "처음에서 멈춤")
+        t.eq(await live(t, "area"), "2026.11.01 50건", "읽는 글")
+        await t.page.keyboard.press("Escape")
+        t.eq(await out(t, "area"), "null", "Esc")
+      },
+    "UC-98-03 · 05 40-34 점 하나는 점만 · 모두 0은 0 선에 붙은 선": async (
+      t
+    ) => {
+      await t.open()
+      await ready(t, "area1")
+      t.eq(
+        await t.page.locator(q("area1", ".kui-chart-line")).count(),
+        0,
+        "선 없음"
+      )
+      t.eq(
+        await t.page.locator(q("area1", '[data-slot="chart-dot"]')).count(),
+        1,
+        "점"
+      )
+      await ready(t, "area0")
+      // 그림 좌표(getBBox)로 잰다 — 들어오는 움직임(부모 g의 transform)과 상관없이
+      const [line, zero] = await t.page.evaluate(() => {
+        const l = document
+          .querySelector('[data-testid="area0"] .kui-chart-line')
+          .getBBox()
+        const z = Number(
+          document
+            .querySelector('[data-testid="area0"] [data-tick="0"] line')
+            .getAttribute("y1")
+        )
+        return [{ y: l.y, height: l.height }, z]
+      })
+      t.ok(line.height < 0.5, `납작 ${line.height}`)
+      t.near(line.y, zero, 0.5, "0 선에 붙음")
+    },
+    "UC-98-04 도넛 — 높이 176 · 바깥 78 · 안 54 · 조각 사이 2 · 가운데 「전체」와 합 20/28 600 · 범례 안":
+      async (t) => {
+        await t.open()
+        await ready(t, "donut")
+        t.eq((await t.rect(q("donut", ".kui-chart-plot"))).h, 176, "높이")
+        const ring = await t.rect(q("donut", ".kui-chart-ring"))
+        t.near(ring.w, 156, 0.6, "바깥 78")
+        t.eq(
+          await t.css(q("donut", ".kui-chart-slice"), "stroke-width"),
+          "2px",
+          "사이 2"
+        )
+        t.eq(
+          await t.css(q("donut", ".kui-chart-slice"), "stroke"),
+          await t.token("@donut", "surface"),
+          "사이 surface"
+        )
+        t.eq(await center(t, "donut"), ["10", "전체"], "가운데")
+        t.eq(
+          await t.css(q("donut", ".kui-chart-center"), "font-size"),
+          "20px",
+          "20"
+        )
+        t.eq(
+          await t.css(q("donut", ".kui-chart-center"), "font-weight"),
+          "600",
+          "600"
+        )
+        const hole = await t.$(q("donut", ".kui-chart-ring")).getAttribute("d")
+        t.ok(/A54,54/.test(hole), "안 54")
+        t.eq(
+          await t.page
+            .locator(
+              q("donut", '[data-slot="donut-chart"] [data-slot="chart-legend"]')
+            )
+            .count(),
+          1,
+          "범례 안"
+        )
+      },
+    "UC-98-05 도넛 조각에 포인터 — 4 커지고 나머지 0.5 · 가운데가 그 조각으로":
+      async (t) => {
+        await t.open()
+        await ready(t, "donut")
+        const before = await slices(t, "donut")
+        const b = await t.page
+          .locator(q("donut", ".kui-chart-slice"))
+          .nth(0)
+          .boundingBox()
+        await t.page.mouse.move(b.x + b.width - 6, b.y + b.height / 2)
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="donut-active"]')
+              .textContent === "0"
+        )
+        const after = await slices(t, "donut")
+        t.ok(
+          after[0].w > before[0].w + 3,
+          `커짐 ${before[0].w} → ${after[0].w}`
+        )
+        t.eq(
+          after.map((s) => s.op),
+          ["1", "0.5", "0.5"],
+          "나머지 0.5"
+        )
+        t.eq(await center(t, "donut"), ["5", "승인 대기"], "가운데")
+        await t.page
+          .locator(q("donut", '[data-slot="chart-legend"] li'))
+          .nth(2)
+          .hover()
+        t.eq(await out(t, "donut"), "2", "범례 올림")
+      },
+    "UC-98-06 · 07 도넛 Tab → 마지막 조각 · → 끝에서 멈춤 · Esc면 「전체」 · 「승인 대기 5 50%」":
+      async (t) => {
+        await t.open()
+        await ready(t, "donut")
+        await t.$(svg("donut")).focus()
+        t.eq(await out(t, "donut"), "2", "마지막 조각")
+        await t.page.keyboard.press("ArrowRight")
+        t.eq(await out(t, "donut"), "2", "끝에서 멈춤")
+        await t.page.keyboard.press("Home")
+        t.eq(await live(t, "donut"), "승인 대기 5 50%", "읽는 글")
+        t.eq(
+          await t
+            .$(q("donut", '[data-slot="chart-legend"]'))
+            .getAttribute("aria-label"),
+          "상태별 주문 수",
+          "범례 이름"
+        )
+        await t.page.keyboard.press("Escape")
+        t.eq(await center(t, "donut"), ["10", "전체"], "Esc")
+        const [name, desc] = await t
+          .$(svg("donut"))
+          .evaluate((el) => [
+            document.getElementById(el.getAttribute("aria-labelledby"))
+              .textContent,
+            document.getElementById(el.getAttribute("aria-describedby"))
+              .textContent,
+          ])
+        t.eq(
+          [name, desc],
+          ["상태별 주문", "승인 대기가 절반입니다. 모두 10건입니다."],
+          "이름 · 요약"
+        )
+      },
+    "UC-98-08 · 05 40-34 하나가 100%는 끊김 없는 고리 · 0인 조각은 그리지 않음(범례에는 0) · 모두 0은 border 고리 + 「전체 0」":
+      async (t) => {
+        await t.open()
+        await ready(t, "donut100")
+        const one = await slices(t, "donut100")
+        t.eq(one.length, 1, "한 조각")
+        t.near(one[0].w, 156, 0.5, "고리 전체")
+        t.near(one[0].h, 156, 0.5, "고리 전체 높이")
+        await ready(t, "donut-zero-slice")
+        t.eq(
+          (await slices(t, "donut-zero-slice")).map((s) => s.i),
+          [0, 2],
+          "0인 조각 없음"
+        )
+        t.eq(
+          await t.page
+            .locator(q("donut-zero-slice", '[data-slot="chart-legend"] li'))
+            .nth(1)
+            .textContent(),
+          "오배송00%",
+          "범례에는 0"
+        )
+        await ready(t, "donut0")
+        t.eq((await slices(t, "donut0")).length, 0, "조각 없음")
+        t.eq(
+          await t.css(q("donut0", ".kui-chart-ring"), "fill"),
+          await t.token("@donut0", "border"),
+          "border 고리"
+        )
+        t.eq(await center(t, "donut0"), ["0", "전체"], "전체 0")
+      },
+    "UC-98-09 · 05 40-34 tone 없는 조각은 accent의 밝기 차 · 뜻 있는 조각은 그 색":
+      async (t) => {
+        await t.open()
+        await ready(t, "donut")
+        const f = (await slices(t, "donut")).map((s) => s.fill)
+        t.eq(new Set(f).size, 3, `셋이 갈림 ${f}`)
+        t.eq(f[0], await t.token("@donut", "accent"), "첫째는 accent")
+        const legend = await t.page
+          .locator(q("donut", ".kui-chart-legend .kui-chart-swatch"))
+          .evaluateAll((els) =>
+            els.map((el) => getComputedStyle(el).backgroundColor)
+          )
+        t.eq(legend.length, 3, "범례 점")
+        await ready(t, "donut-tone")
+        const g = (await slices(t, "donut-tone")).map((s) => s.fill)
+        t.eq(
+          g,
+          [
+            await t.token("@donut-tone", "accent"),
+            await t.token("@donut-tone", "success-soft-foreground"),
+            await t.token("@donut-tone", "danger"),
+          ],
+          "뜻 색"
+        )
+      },
+    "UC-98-10 360 · 320 · 범례 한글 60자 · 12자리 값 — 넘침 0": async (t) => {
+      for (const w of [360, 320]) {
+        await t.page.setViewportSize({ width: w, height: 900 })
+        await t.open()
+        const box = await t.rect("@donut-long")
+        const lg = await t.rect(q("donut-long", '[data-slot="chart-legend"]'))
+        t.ok(lg.right <= box.right + 0.5, `${w} 범례 칸 안`)
+        t.eq(await t.overflow(), 0, `${w} 넘침`)
+      }
+    },
+    "UC-98-11 들어옴 420ms 한 번(영역 · 도넛)": async (t) => {
+      await countAnimate(t)
+      await t.open()
+      await ready(t, "donut")
+      await t.page.waitForFunction(() =>
+        window.__enter.some((e) => e[0] === "donut")
+      )
+      const e = await t.page.evaluate(() => window.__enter)
+      t.eq(
+        e.filter((x) => x[0] === "area"),
+        [["area", 420]],
+        "영역"
+      )
+      t.eq(
+        e.filter((x) => x[0] === "donut"),
+        [["donut", 420]],
+        "도넛"
+      )
+    },
+    "UC-98-11 움직임 줄이기 — 들어오는 움직임 0": Object.assign(
+      async (t) => {
+        await countAnimate(t)
+        await t.open()
+        await ready(t, "donut")
+        await t.page.waitForTimeout(500)
+        t.eq(
+          await t.page.evaluate(() => window.__enter.length),
+          0,
+          "움직임 없음"
+        )
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
+    "UC-98-11 다크 — 남은 몫 바탕 border가 판과 갈림 · 고른 상태 axe": async (
+      t
+    ) => {
+      for (const mode of ["light", "dark"]) {
+        await t.page.emulateMedia({ colorScheme: mode })
+        await t.open()
+        await ready(t, "donut0")
+        t.ok(
+          (await t.css(q("donut0", ".kui-chart-ring"), "fill")) !==
+            (await t.token("@donut0", "surface")),
+          `${mode} 고리가 보임`
+        )
+        await t.$(svg("donut")).focus()
+        await t.$(svg("area")).focus()
+        await t.page.keyboard.press("Home")
+        t.eq(await axe(t.page, '[data-testid="area"]'), "", `${mode} 영역 axe`)
+        await t.$(svg("donut")).focus()
+        t.eq(await axe(t.page, '[data-testid="donut"]'), "", `${mode} 도넛 axe`)
+      }
+    },
+    "UC-98-11 강제 색 — 조각 경계가 보임": Object.assign(
+      async (t) => {
+        await t.open()
+        await ready(t, "donut")
+        const [fill, stroke] = await t.page.evaluate(() => {
+          const s = getComputedStyle(
+            document.querySelector('[data-testid="donut"] .kui-chart-slice')
+          )
+          return [s.fill, s.stroke]
+        })
+        t.ok(fill !== stroke, `칠 ${fill} · 경계 ${stroke}`)
+      },
+      { context: { forcedColors: "active" } }
+    ),
+    "UC-98-12 · 05 40-33 빈 자료 — 그리지 않고 앱의 빈 화면 · 제목 · 요약은 남음":
+      async (t) => {
+        await t.open()
+        for (const id of ["area-empty", "donut-empty"]) {
+          t.eq(await t.page.locator(q(id, "svg")).count(), 0, `${id} 그림 없음`)
+          t.eq(
+            await t.$(q(id, '[data-slot="empty-state"]')).textContent(),
+            "자료가 없습니다.",
+            `${id} 빈 화면`
+          )
+          t.ok(
+            (await t.$(q(id, ".kui-chart-summary")).textContent()).length > 0,
+            `${id} 요약`
+          )
+        }
+      },
+  },
+}

@@ -1,3 +1,4 @@
+export { AreaChart, type AreaChartProps, type AreaDatum } from "./AreaChart.tsx"
 export { Bars, type BarDatum, type BarsProps } from "./Bars.tsx"
 export {
   ChartFrame,
@@ -7,3 +8,8 @@ export {
   type LegendProps,
   type LegendRow,
 } from "./ChartFrame.tsx"
+export {
+  DonutChart,
+  type DonutChartProps,
+  type DonutDatum,
+} from "./DonutChart.tsx"

@@ -10,4 +10,12 @@ export const CHART: Part[] = [
     group,
     load: () => import("../_demos/chart-bars"),
   },
+  {
+    no: "98",
+    slug: "chart-area-donut",
+    name: "AreaChart · DonutChart",
+    title: "영역 · 도넛 차트",
+    group,
+    load: () => import("../_demos/chart-area-donut"),
+  },
 ]
