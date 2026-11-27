@@ -159,6 +159,16 @@ export async function setSampleCombo(page, d, t) {
 export const oursUrl = (base, slug, d, t) =>
   `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${t.radius}`
 
+/** 안쪽 스크롤 칸을 모두 처음 자리로 — 앞서 찍은 요소를 보이게 하려고 굴린 칸이 다음 그림에 남지 않게(찍을 때마다 부름).
+ *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다) */
+export const resetScroll = (page) =>
+  page.evaluate(() => {
+    for (const el of document.querySelectorAll("*")) {
+      if (el.scrollTop) el.scrollTop = 0
+      if (el.scrollLeft) el.scrollLeft = 0
+    }
+  })
+
 export const shot = (locator) =>
   locator.screenshot({ animations: "disabled", caret: "hide", scale: "css" })
 

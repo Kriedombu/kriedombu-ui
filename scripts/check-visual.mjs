@@ -33,6 +33,7 @@ import {
   oursUrl,
   prepare,
   putTexts,
+  resetScroll,
   readPairs,
   settle,
   shot,
@@ -101,6 +102,7 @@ try {
         }
         const src = manifest.글[`${folder}/${p.상태}`]
         const put = src ? await loc.evaluate(putTexts, src) : []
+        await resetScroll(page)
         await settle(page)
         const ours = await shot(loc)
         const base = readFileSync(path.join(BASE_DIR, rel))
