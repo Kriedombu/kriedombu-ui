@@ -40,7 +40,8 @@
     "check:copies": "node scripts/check-copies.mjs",
     "check:classes": "node scripts/check-classes.mjs",
     "check:token-values": "node scripts/check-token-values.mjs",
-    "check:has": "node scripts/check-has.mjs"
+    "check:has": "node scripts/check-has.mjs",
+    "check:screen-height": "node scripts/check-screen-height.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
