@@ -3,6 +3,14 @@ import type { Part } from "../registry"
 const group = "글과 값"
 export const TEXT: Part[] = [
   {
+    no: "83",
+    slug: "page-head",
+    name: "PageHead · SectionHead",
+    title: "제목 · 구역 머리",
+    group,
+    load: () => import("../_demos/page-head"),
+  },
+  {
     no: "84",
     slug: "price",
     name: "Price",

@@ -1,6 +1,113 @@
 @layer kriedombu.components {
   /* 글과 값(명세 60의 83-88 · 112 · 118 · 119). 85 Truncate · Wrap의 모양은 overlay-base.css에 먼저 있다 */
 
+  /* 83 제목 · 구역 머리 — 사이 8 × 16, 줄바꿈되면 세로 8. 부모 480 이하에서 행동 자리는 한 줄 같은 폭 칸 */
+  .kui-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    min-width: 0;
+  }
+  .kui-page-back {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-page-text {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .kui-page-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-width: 0;
+  }
+  .kui-page-title {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--kui-t);
+    line-height: var(--kui-t-lh);
+    font-weight: var(--kui-weight-title);
+    color: var(--foreground);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-page-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    min-width: 0;
+  }
+  .kui-page-overline,
+  .kui-page-sub {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-page-sub[data-num] {
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  @container kui (max-width: 480px) {
+    .kui-page-actions {
+      flex: 1 1 100%;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .kui-page-actions > *,
+    .kui-page-actions > * > .kui-button {
+      width: 100%;
+    }
+  }
+  .kui-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-section-text {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .kui-section-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+    color: var(--foreground);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-section-desc {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-section-action {
+    display: inline-flex;
+    flex: none;
+    max-width: 100%;
+  }
+
   /* 84 금액 — 금액 md --b · lg --t 700, 이름표와 보조는 --x 흐린 글, 사이 8 */
   .kui-price {
     display: flex;
