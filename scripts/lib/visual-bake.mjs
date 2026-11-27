@@ -259,13 +259,12 @@ export function approve({
   chromium: chromiumVersion,
   all,
 }) {
-  if (slugs) throw new Error("PARTS로 좁힌 굽기는 승인하지 않는다")
   const prev = readShaList()
   const sampleSha = sha(readFileSync(SAMPLE_HTML))
   const keys = new Set(list.map(comboKey))
   // 이번에 구운 일감(VISUAL_PART면 그 토막만)의 줄만 바꾼다
   const mine = new Set(
-    partJobs().map((j) => `${j.folder}/${j.state}`.replace(/\s+/g, ""))
+    partJobs(slugs).map((j) => `${j.folder}/${j.state}`.replace(/\s+/g, ""))
   )
   const kept = {}
   if (prev && prev.견본.sha256 === sampleSha) {
@@ -274,7 +273,7 @@ export function approve({
       const job = m && rel.slice(0, m.index).split(path.sep).join("/")
       if (m && !(keys.has(m[1]) && mine.has(job))) kept[rel] = v
     }
-  } else if (prev && (!all || partOf()))
+  } else if (prev && (!all || partOf() || slugs))
     throw new Error(
       "견본 HTML이 지난 승인과 다르다 — 모든 조합(DENSITY · THEME · WIDTH · RADIUS · COMBOS 없이)을 한 번에 승인한다"
     )

@@ -3,6 +3,7 @@
 //   찍은 뒤 커밋한 sha256 목록(research/기준-그림/기준.sha256.json)과 바이트까지 같은지 대조한다 — 다르면 「기준이 흔들림」(1)
 //   VISUAL_APPROVE=1이면 대조하지 않고 이번 조합의 줄을 목록에 새로 쓴다 — 사람이 견본을 승인했을 때만
 //   VISUAL_OUT=<폴더>면 그 폴더에 찍는다 · DENSITY · THEME · WIDTH · RADIUS · COMBOS로 조합을 좁힌다(길면 묶음으로 나눠 돌린다) ·
+//   PARTS=<slug,…>이면 그 부품의 짝만(절 통째 그림 빼고) 찍고 그 줄만 대조 · 승인한다 ·
 //   VISUAL_PART=<k>/<n>이면 일감 목록의 k번째 토막만 찍고 그 줄만 대조 · 승인한다(기계가 바빠 한 조합도 한 명령에 다 못 찍을 때) ·
 //   VISUAL_JOBS=<n>이면 n개 페이지가 조합을 나눠 찍는다(기본 1) · VISUAL_SPLIT=<n>이면 한 조합의 일감도 n토막으로 나눈다(폭 360처럼 한 조합이 길 때)
 // 찍는 법 · 조합(48)은 scripts/lib/visual.mjs 머리, 굽기 · 대조 · 승인은 scripts/lib/visual-bake.mjs 머리에 있다
@@ -43,6 +44,8 @@ const OUT = process.env.VISUAL_OUT
   ? path.resolve(process.env.VISUAL_OUT)
   : BAKE_DIR
 const APPROVE = process.env.VISUAL_APPROVE === "1"
+/** PARTS=<slug,…> — 그 부품의 짝만 찍고 그 줄만 대조 · 승인(절 통째 그림은 빼고) */
+const PARTS = process.env.PARTS?.split(",").filter(Boolean)
 const list = combos()
 const ALL = DENSITIES.length * THEMES.length * WIDTHS.length * RADII.length
 const all = list.length === ALL
@@ -60,7 +63,7 @@ for (const dir of readdirSync(OUT)) {
 console.log(
   `기준 굽기: 조합 ${list.length}/${ALL}${partOf() ? ` · 일감 토막 ${partOf().k}/${partOf().n}` : ""} · 페이지 ${JOBS} → ${OUT}${APPROVE ? " · 승인" : ""}`
 )
-const b = await bake({ out: OUT, list })
+const b = await bake({ out: OUT, list, slugs: PARTS })
 writeFileSync(
   path.join(OUT, MANIFEST),
   JSON.stringify(
@@ -89,11 +92,17 @@ let bad = b.fail.length > 0
 if (APPROVE) {
   if (b.fail.length) console.error("찍기 실패가 있어 승인하지 않는다")
   else {
-    const r = approve({ files: b.files, list, chromium: b.chromium, all })
+    const r = approve({
+      files: b.files,
+      list,
+      slugs: PARTS,
+      chromium: b.chromium,
+      all,
+    })
     console.log(`승인: sha256 목록 ${r.장}장 · 조합 ${r.조합}`)
   }
 } else {
-  const v = verify({ files: b.files, list })
+  const v = verify({ files: b.files, list, slugs: PARTS })
   reportVerify(v, n)
   if (!v.ok) bad = true
 }

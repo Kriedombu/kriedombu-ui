@@ -280,14 +280,42 @@ export async function shot(locator) {
   const before = await pos()
   await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
   if ((await pos()) !== before) await settle(page)
+  // sticky 요소는 합성 레이어라 소수 translate를 합성기가 옛 래스터를 옮겨 그리기도 해(번짐) 부하 아래에서 그림이 흔들렸다
+  // (견본 80r 머리글 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
+  // (위 -f · 아래 +f — 주변 배치는 그대로, 배치로 옮기므로 다시 래스터된다 → 3번 × 8페이지 모두 같음)
   const moved = await locator.evaluate((el) => {
-    if (getComputedStyle(el).translate !== "none") return false
-    const r = el.getBoundingClientRect()
-    const fx = r.x - Math.round(r.x)
-    const fy = r.y - Math.round(r.y)
-    if (Math.abs(fx) < 0.01 && Math.abs(fy) < 0.01) return false
+    if (getComputedStyle(el).translate !== "none") return null
+    const frac = () => {
+      const r = el.getBoundingClientRect()
+      return [r.x - Math.round(r.x), r.y - Math.round(r.y)]
+    }
+    const [fx, fy] = frac()
+    if (Math.abs(fx) < 0.01 && Math.abs(fy) < 0.01) return null
+    if (getComputedStyle(el).position === "sticky") {
+      let a = el.parentElement
+      while (
+        a &&
+        (getComputedStyle(a).position === "sticky" ||
+          getComputedStyle(a).display.startsWith("inline"))
+      )
+        a = a.parentElement
+      if (a) {
+        const s = getComputedStyle(a)
+        a.dataset.visualSnap = a.getAttribute("style") ?? ""
+        a.style.marginTop = `calc(${s.marginTop} - ${fy}px)`
+        a.style.marginBottom = `calc(${s.marginBottom} + ${fy}px)`
+        a.style.marginLeft = `calc(${s.marginLeft} - ${fx}px)`
+        a.style.marginRight = `calc(${s.marginRight} + ${fx}px)`
+        const [gx, gy] = frac()
+        if (Math.abs(gx) < 0.01 && Math.abs(gy) < 0.01) return "margin"
+        const was = a.dataset.visualSnap
+        if (was) a.setAttribute("style", was)
+        else a.removeAttribute("style")
+        delete a.dataset.visualSnap
+      }
+    }
     el.style.translate = `${-fx}px ${-fy}px`
-    return true
+    return "translate"
   })
   if (moved) await settle(page)
   try {
@@ -298,7 +326,17 @@ export async function shot(locator) {
       timeout: SHOT_TIMEOUT,
     })
   } finally {
-    if (moved) await locator.evaluate((el) => (el.style.translate = ""))
+    if (moved === "translate")
+      await locator.evaluate((el) => (el.style.translate = ""))
+    if (moved === "margin")
+      await page.evaluate(() => {
+        const a = document.querySelector("[data-visual-snap]")
+        if (!a) return
+        const was = a.dataset.visualSnap
+        if (was) a.setAttribute("style", was)
+        else a.removeAttribute("style")
+        delete a.dataset.visualSnap
+      })
   }
 }
 
