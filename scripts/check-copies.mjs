@@ -3,6 +3,8 @@
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs"
 import path from "node:path"
 
+// kriedombu-ui는 모듈 자리의 저장소를 품는다 — 두 벌이면 갈린다: 64 토스트 큐(전역 열쇠로 버티지만 개발 오류) ·
+// 76 SetCrumb의 마지막 칸 글(상단바와 화면이 다른 사본을 보면 글이 안 바뀜). 저장소는 패키지 이름 단위로 한 번에 센다
 const NAMES = [
   "kriedombu-ui",
   "@heroui/react",

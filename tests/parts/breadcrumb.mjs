@@ -1,4 +1,9 @@
 // 76 Breadcrumb · SetCrumb — 명세 60의 시험 줄 · UC-76
+import { spawnSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+
 import { axe } from "../axe.mjs"
 
 const tab = (t, shift = "") =>
@@ -227,6 +232,35 @@ export default {
       for (const id of ["@page", "@bar28"])
         t.eq(await t.css(id, "display"), "none", id)
     },
+    "SetCrumb 저장소는 패키지 안 — 사본 둘로 설치하면 피어 설치 검사가 kriedombu-ui ×2로 실패, 하나면 통과":
+      async (t) => {
+        if (t.engine !== "chromium") return
+        const app = mkdtempSync(path.join(os.tmpdir(), "kui-crumb-copies-"))
+        const put = (dir, name) => {
+          const at = path.join(app, dir, "node_modules", name)
+          mkdirSync(at, { recursive: true })
+          writeFileSync(
+            path.join(at, "package.json"),
+            JSON.stringify({ name, version: "1.0.0" })
+          )
+        }
+        const run = () =>
+          spawnSync(process.execPath, ["scripts/check-copies.mjs", app], {
+            encoding: "utf8",
+          })
+        try {
+          put("", "kriedombu-ui")
+          t.eq(run().status, 0, "한 벌")
+          // 앱의 다른 패키지가 제 kriedombu-ui를 따로 가짐 — 상단바와 화면이 다른 저장소를 봄
+          put("", "admin-shell")
+          put("node_modules/admin-shell", "kriedombu-ui")
+          const two = run()
+          t.eq(two.status, 1, "두 벌이면 실패")
+          t.ok(/kriedombu-ui ×2/.test(two.stderr), "이름과 수")
+        } finally {
+          rmSync(app, { recursive: true, force: true })
+        }
+      },
     "axe — 네 테마": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])
