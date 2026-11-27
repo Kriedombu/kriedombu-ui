@@ -19,6 +19,14 @@ export const LAYOUT: Part[] = [
     load: () => import("../_demos/grid"),
   },
   {
+    no: "94",
+    slug: "split-pane",
+    name: "SplitPane",
+    title: "끄는 두 칸",
+    group,
+    load: () => import("../_demos/split-pane"),
+  },
+  {
     no: "95",
     slug: "divider",
     name: "Divider",

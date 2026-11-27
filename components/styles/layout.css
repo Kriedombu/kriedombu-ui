@@ -201,6 +201,131 @@
     }
   }
 
+  /* 94 SplitPane — 처음 반반 · 칸마다 따로 스크롤 · 막대 8(손잡이 2 × 24). 부모 768 아래는 위아래로 이어지고 막대 없음(2A) */
+  .kui-split-pane {
+    container: kui / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .kui-split-pane-grid {
+    --_left: clamp(
+      min(320px, 50% - 4px),
+      calc(var(--_r, 0.5) * (100% - 8px)),
+      max(100% - 8px - 320px, 50% - 4px)
+    );
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_left) 8px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+  .kui-split-pane-cell {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .kui-split-pane-cell:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-split-pane[data-dragging] {
+    user-select: none;
+    cursor: col-resize;
+  }
+  /* 끄는 동안 안쪽 문서 틀이 누름과 글쇠를 가져가지 않게 */
+  .kui-split-pane[data-dragging] .kui-split-pane-cell {
+    pointer-events: none;
+  }
+  .kui-split-pane-bar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 8px;
+    border-inline: 1px solid var(--border);
+    background: var(--surface-secondary);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  /* 눌리는 자리를 24로 넓힌다 */
+  .kui-split-pane-bar::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -8px;
+  }
+  @media (hover: hover) {
+    .kui-split-pane-bar:hover {
+      background: var(--hover);
+    }
+  }
+  .kui-split-pane-bar:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-split-pane-grip {
+    width: 2px;
+    height: 24px;
+    border-radius: 1px;
+    background: var(--muted);
+  }
+  /* 끌기를 대신하는 단추 셋 — 막대 위쪽 가운데 */
+  .kui-split-pane-tools {
+    position: absolute;
+    top: 8px;
+    left: calc(var(--_left) + 4px);
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+    transform: translateX(-50%);
+  }
+  .kui-split-pane-jump {
+    display: none;
+  }
+  @container kui (max-width: 767px) {
+    .kui-split-pane-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-split-pane-bar,
+    .kui-split-pane-tools {
+      display: none;
+    }
+    .kui-split-pane-grid {
+      flex: none;
+    }
+    .kui-split-pane-cell {
+      overflow: visible;
+    }
+    .kui-split-pane-jump {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: var(--kui-z-sticky);
+      display: grid;
+      grid-template-columns: repeat(var(--_n, 2), minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .kui-split-pane-jump .kui-button {
+      width: 100%;
+    }
+  }
+  @media (forced-colors: active) {
+    .kui-split-pane-bar {
+      border-color: CanvasText;
+    }
+    .kui-split-pane-grip {
+      background: CanvasText;
+    }
+  }
+
   /* 96 ScrollShadow — 폭 100% · min-width 0. 고리는 바래지 않는 바깥 상자에 */
   /* 안의 넓은 표가 부모(격자 칸)를 넓히지 않게 — 안쪽 폭은 크기 계산에서 뺀다 */
   .kui-scroll-box {
