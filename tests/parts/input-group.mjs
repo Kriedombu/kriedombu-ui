@@ -13,6 +13,27 @@ const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 export default {
   slug: "input-group",
   tests: {
+    "05-사람 14 혼자 쓴 상자 — 안쪽 입력의 이름은 inputLabel · 칸 안과 같은 모양":
+      async (t) => {
+        await t.open()
+        const inner = '[data-testid="alone"] input'
+        t.eq(
+          await t.$(inner).getAttribute("aria-label"),
+          "상자 안 입력",
+          "이름"
+        )
+        t.ok(
+          await t
+            .$(inner)
+            .evaluate((el) => el.classList.contains("kui-input-inner")),
+          "부품이 그린 입력"
+        )
+        t.eq(
+          await t.css(inner, "padding-right"),
+          "0px",
+          "뒤 붙임 쪽 여백 0(data-before-affix)"
+        )
+      },
     "UC-109-01 상자 하나 32 · 40 · 48 · 한 줄 · 붙임 흐린 글 · 붙은 쪽 입력 여백 0 · 글 붙임을 누르면 초점":
       async (t) => {
         for (const [d, h, px] of [

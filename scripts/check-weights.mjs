@@ -144,6 +144,15 @@ const PLACES = [
     sel: ['[data-slot="demo-brand"]'],
   },
   {
+    place:
+      "매출r 큰 값(앱이 조립한 글 — 견본 앱은 data-slot=demo-sales-figure로 표시)",
+    tier: "사람이 정함",
+    basis:
+      "30:405 「큰 값 --t 600」 · UC-매출r-01 · 05 「사람이 정한 것」 매출r 큰 값 굵기(2026-11-27 물음 창) — 84 · 52의 700과 따로",
+    app: true,
+    sel: ['[data-slot="demo-sales-figure"]'],
+  },
+  {
     place: "글 단추 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
     tier: "부품 명세",
     basis:

@@ -47,6 +47,8 @@ function Block({
         <p
           className="m-0 text-[length:var(--kui-t)] leading-[var(--kui-t-lh)] font-semibold tabular-nums"
           data-testid={`${id}-net`}
+          // 매출r 큰 값은 명세대로 600 — 앱이 조립한 글(05-사람 13)
+          data-slot="demo-sales-figure"
         >
           {sale!.net}
           <span className="ms-1 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] font-normal text-[var(--muted)]">

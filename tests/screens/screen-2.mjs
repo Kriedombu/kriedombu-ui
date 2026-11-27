@@ -1,0 +1,244 @@
+// 화면2 목록(어드민 표) — 명세 70 화면2 · UC-화면2-01-12 · 화면2r · 05 36
+import {
+  addressCheck,
+  atParent,
+  begin,
+  destinationCheck,
+  historyLength,
+  hydrated,
+  stateTests,
+  until,
+} from "./_lib.mjs"
+
+const PANEL = '[data-slot="list-panel"]'
+const TOOLS = `${PANEL} [role="search"]`
+const box = (t, sel) => t.page.locator(sel).first().boundingBox()
+
+export default {
+  slug: "screen-2",
+  path: "/screens/admin/orders",
+  tests: {
+    ...stateTests(),
+    "UC-화면2-01 한 판 — 도구 줄(검색 260 · 필터 단추 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 단추 없음":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await atParent(t, PANEL, 1000)
+        const search = await box(t, `${TOOLS} [data-slot="search-field"]`)
+        t.near(search.width, 260, 1, "검색 260")
+        const pick = await box(t, `${TOOLS} [data-slot="filter-pick"]`)
+        t.ok(pick.x > search.x, "필터 단추는 검색 오른쪽")
+        const tools = await box(t, TOOLS)
+        const sort = await box(t, `${TOOLS} [data-slot="sort-menu"]`)
+        t.near(sort.x + sort.width, tools.x + tools.width, 1, "정렬 오른쪽 끝")
+        t.eq(
+          await t.page
+            .locator(`${TOOLS} button`, { hasText: /^검색$/ })
+            .count(),
+          0,
+          "바깥 검색 단추 없음"
+        )
+        for (const s of ["filter-chips", "data-table", "pagination"])
+          t.eq(
+            (await t.page.locator(`${PANEL} [data-slot="${s}"]`).count()) > 0,
+            true,
+            s
+          )
+      },
+    "UC-화면2-02 부모 639 · 640 — 639에서 검색이 한 줄을 채움, 640부터 한 줄":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await atParent(t, PANEL, 639)
+        const tools = await box(t, TOOLS)
+        const s1 = await box(t, `${TOOLS} [data-slot="search-field"]`)
+        t.ok(s1.width > tools.width - 40, `639 검색 ${s1.width}`)
+        await atParent(t, PANEL, 640)
+        const s2 = await box(t, `${TOOLS} [data-slot="search-field"]`)
+        const p2 = await box(t, `${TOOLS} [data-slot="filter-pick"]`)
+        t.near(s2.y, p2.y, 4, "640 한 줄")
+      },
+    "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open({ q: "없는주문" })
+      t.ok(await t.$(TOOLS).isVisible(), "도구 줄")
+      t.eq(
+        await t.page
+          .locator(`${PANEL} [data-slot="empty-state"] a:visible`, {
+            hasText: "필터 초기화",
+          })
+          .count(),
+        1,
+        "필터 초기화"
+      )
+    },
+    "UC-화면2-04 조건 바꿈 — 도구 줄과 표의 자리 변화 0 · 앞 줄이 남음": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, `${TOOLS} [data-slot="filter-pick"]`)
+      const y0 = [(await box(t, TOOLS)).y, (await box(t, `${PANEL} table`)).y]
+      await t.page.route("**/screens/admin/orders?**", async (r) => {
+        await new Promise((x) => setTimeout(x, 700))
+        await r.continue()
+      })
+      await t.$(`${TOOLS} [data-slot="filter-pick"]`).click()
+      await t.page.getByRole("option", { name: "승인 대기" }).click()
+      t.ok(
+        (await t.page.locator(`${PANEL} tbody tr`).count()) > 0,
+        "앞 줄이 남음"
+      )
+      await t.page.waitForURL(/st=waiting/)
+      await t.wait(300)
+      const y1 = [(await box(t, TOOLS)).y, (await box(t, `${PANEL} table`)).y]
+      t.eq(y1, y0, "자리 그대로")
+      t.ok(
+        (await t.$('[data-slot="filter-chips"]').textContent()).includes(
+          "상태: 승인 대기"
+        ),
+        "칩"
+      )
+    },
+    "UC-화면2-05 성공 — 83(제목 · 설명 · 등록 단추) + 표 줄 36(촘촘)": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      const head = t.$('[data-slot="page-head"]')
+      t.ok((await head.textContent()).includes("주문 관리"), "제목")
+      t.eq(
+        await head.locator("a", { hasText: "상품 등록" }).count(),
+        1,
+        "등록 단추"
+      )
+      const h = await t.page
+        .locator(`${PANEL} tbody tr`)
+        .first()
+        .evaluate((r) => r.getBoundingClientRect().height)
+      t.near(h, 36, 1, "줄 높이")
+    },
+    "UC-화면2-06 오류 · 권한 없음 — 68 + 다시 시도 · 4A": async (t) => {
+      await begin(t)
+      await t.open({ state: "error" })
+      t.eq(
+        await t.page.getByRole("button", { name: "다시 시도" }).count(),
+        1,
+        "다시 시도"
+      )
+      await t.open({ state: "forbidden" })
+      t.ok(
+        (await t.page.locator("h1").textContent()).startsWith("오류 403"),
+        "4A 권한 없음"
+      )
+    },
+    "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 줄 수 10 · 25 · 50":
+      async (t) => {
+        await begin(t)
+        await t.open({ state: "many" })
+        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
+        await t.page.evaluate(() =>
+          window.scrollTo(0, document.body.scrollHeight)
+        )
+        await hydrated(t, '[data-slot="pagination"] a')
+        await t.page
+          .locator('[data-slot="pagination"] a', { hasText: "2" })
+          .first()
+          .click()
+        await t.page.waitForURL(/page=2/)
+        await until(t, () => {
+          const top =
+            document
+              .querySelector('[data-slot="list-panel"] table')
+              ?.getBoundingClientRect().top ?? -1
+          return top >= 0 && top < 300
+        })
+        await t.open({ state: "many", size: "25" })
+        t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 25, "25줄")
+      },
+    "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 뒤로 단추 — 조건이 모두 되살아남":
+      async (t) => {
+        await begin(t)
+        await t.open({ st: "waiting", sort: "-amount" })
+        await t.page.reload()
+        await hydrated(t, `${PANEL} [data-slot="cell-link"]`)
+        await t.page.locator(`${PANEL} [data-slot="cell-link"]`).first().click()
+        await t.page.waitForURL(/\/orders\/OR-/)
+        await hydrated(
+          t,
+          '[data-slot="back-button"] a, [data-slot="back-button"]'
+        )
+        await t.page
+          .locator('[data-slot="page-head"] a', { hasText: "주문 목록" })
+          .click()
+        await t.page.waitForURL(/st=waiting/)
+        t.ok(/sort=-amount/.test(t.page.url()), "정렬도")
+      },
+    "UC-화면2-10 검색어 Enter — 바로 한 번 · 지우면 바로 전체 · 초점은 검색 칸":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const input = t.page.locator(`${TOOLS} input[name="q"]`)
+        await hydrated(t, `${TOOLS} input[name="q"]`)
+        await input.fill("OR-3001")
+        await input.press("Enter")
+        await t.page.waitForURL(/q=OR-3001/)
+        t.ok(
+          await input.evaluate((i) => i === document.activeElement),
+          "초점 남음"
+        )
+        await input.fill("")
+        await input.press("Enter")
+        await t.page.waitForURL((u) => !u.search.includes("q="))
+      },
+    "UC-화면2-11 정렬을 두 번 빠르게 — 마지막 정렬로 끝남": async (t) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, `${PANEL} .kui-table-sort`)
+      const before = await historyLength(t)
+      await t.page
+        .locator(`${PANEL} .kui-table-sort`, { hasText: "금액" })
+        .click()
+      await t.page
+        .locator(`${PANEL} .kui-table-sort`, { hasText: "주문일" })
+        .click()
+      await until(
+        t,
+        () =>
+          location.search.includes("sort=") &&
+          !location.search.includes("amount")
+      )
+      await t.wait(800)
+      t.ok(!t.page.url().includes("amount"), "앞 응답이 덮지 않음")
+      t.eq(await historyLength(t), before, "replace")
+    },
+    "UC-화면2-12 자바스크립트 없이 검색 GET · 인쇄에 표가 남고 셸이 사라짐":
+      async (t, { ctx }) => {
+        const off = await ctx.browser().newContext({ javaScriptEnabled: false })
+        const page = await off.newPage()
+        try {
+          await page.goto(`${t.base}/screens/admin/orders`)
+          await page.locator('input[name="q"]').fill("OR-3002")
+          await page.keyboard.press("Enter")
+          await page.waitForURL(/q=OR-3002/)
+          t.eq(await page.locator("tbody tr").count(), 1, "한 줄")
+        } finally {
+          await off.close()
+        }
+        await begin(t)
+        await t.open()
+        await t.page.emulateMedia({ media: "print" })
+        t.ok(await t.$(`${PANEL} table`).isVisible(), "표")
+        t.eq(
+          await t.css('[data-slot="side-nav"]', "display"),
+          "none",
+          "옆 막대"
+        )
+      },
+    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
+      addressCheck(t),
+    "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
+  },
+}

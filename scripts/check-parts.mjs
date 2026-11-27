@@ -1,5 +1,5 @@
 // 부품마다의 시험 — tests/parts/*.mjs를 세 엔진에서 돈다. 검토 빌드 뒤에(`pnpm build:review`)
-// 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3 · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
+// 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3(부품 몫) · TPART=1/3(시험 줄 몫) · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
 import { readdirSync } from "node:fs"
 import path from "node:path"
 import { chromium, firefox, webkit } from "playwright"
@@ -14,14 +14,19 @@ const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
 // 2152398850 = NS_BINDING_ABORTED — 시험이 화면을 옮기며 끊긴 글꼴 내려받기(파이어폭스만 적는다)
+// 웹킷의 「…?_rsc=… due to access control checks」 — 화면을 옮기며 끊긴 Next의 화면 받기(미리 받기 포함 · 웹킷만 적는다 — 견본 화면 시험)
 const CONCURRENCY = Number(process.env.PARTS_CONCURRENCY ?? 4)
 
-const files = readdirSync("tests/parts")
-  .filter((f) => f.endsWith(".mjs"))
-  .sort()
+// 부품(tests/parts)과 견본 화면 · 틀(tests/screens — 시험 파일이 path로 화면 주소를 준다)
+const files = ["tests/parts", "tests/screens"].flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".mjs") && !f.startsWith("_"))
+    .sort()
+    .map((f) => path.resolve(dir, f))
+)
 const suites = []
 for (const f of files) {
-  const mod = await import(path.resolve("tests/parts", f))
+  const mod = await import(f)
   for (const s of [mod.default].flat())
     if (!only || only.includes(s.slug)) suites.push(s)
 }
@@ -45,9 +50,17 @@ let count = 0
 try {
   for (const e of engines) {
     // 일꾼마다 제 브라우저 — 파이어폭스는 한 브라우저의 쪽들이 마우스를 나눠 써서 옆 시험의 누름이 섞인다(16 · 58에서 잼)
-    const tasks = mine.flatMap((s) =>
-      Object.entries(s.tests).map(([name, run]) => ({ s, name, run }))
-    )
+    // TPART=i/n — 시험 줄을 나눠 돈다(한 쪽의 시험이 많아 한 번에 길 때 — 견본 화면의 상태 행렬)
+    const [ti, tn] = (process.env.TPART ?? "1/1").split("/").map(Number)
+    const tasks = mine
+      .flatMap((s) =>
+        Object.entries(s.tests).map(([name, run]) => ({ s, name, run }))
+      )
+      .filter((_, i) => i % tn === ti - 1)
+      // GREP=정규식 — 이름이 맞는 시험 줄만(위반 주입 때 그 줄만 다시 잰다)
+      .filter(
+        (x) => !process.env.GREP || new RegExp(process.env.GREP).test(x.name)
+      )
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
@@ -64,11 +77,14 @@ try {
           })
           const page = await ctx.newPage()
           const errors = []
-          page.on("pageerror", (x) => errors.push(x.message.split("\n")[0]))
+          const aborted = /_rsc=.* due to access control checks/
+          page.on("pageerror", (x) => {
+            if (!aborted.test(x.message)) errors.push(x.message.split("\n")[0])
+          })
           page.on("console", (m) => {
             if (
               m.type() === "error" &&
-              !/Failed to load resource|downloadable font: download failed.*status=2152398850/.test(
+              !/Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/.test(
                 m.text()
               )
             )
@@ -77,7 +93,13 @@ try {
           count++
           try {
             await run(
-              tools({ page, engine: e, base: server.base, slug: s.slug }),
+              tools({
+                page,
+                engine: e,
+                base: server.base,
+                slug: s.slug,
+                path: s.path,
+              }),
               { ctx }
             )
             if (errors.length && !run.allowErrors)
