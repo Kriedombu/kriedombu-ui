@@ -1,0 +1,451 @@
+// 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 시험 줄 · UC-80 · 05 60·70-2 · 3 · 10
+import { axe } from "../axe.mjs"
+
+const tab = (t, shift = "") =>
+  t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
+const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
+/** 머리글이 얇아지며 브라우저의 스크롤 고정(overflow-anchor)이 자리를 16만큼 당길 수 있다 — 자리 대신 사건이 지나기를 기다린다 */
+const scrollTo = async (t, y) => {
+  await t.page.evaluate((v) => window.scrollTo(0, v), y)
+  await t.page.evaluate(
+    () =>
+      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+  )
+}
+/** 문턱 시험 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
+const exact = async (t, y) => {
+  await t.page.evaluate((v) => {
+    document.documentElement.style.overflowAnchor = "none"
+    window.scrollTo(0, v)
+  }, y)
+  await t.page.waitForFunction((v) => Math.abs(scrollY - v) < 1, y)
+  await t.page.evaluate(
+    () =>
+      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+  )
+}
+const scrolled = (t) => t.$("@header").getAttribute("data-scrolled")
+const visible = (t, sel) => t.page.locator(sel).first().isVisible()
+
+export default {
+  slug: "top-nav",
+  tests: {
+    "문턱 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선 투명 → --separator":
+      async (t) => {
+        await t.open()
+        t.eq((await inner(t)).h, 56, "처음 56")
+        t.eq(
+          await t.css("@header", "border-bottom-color"),
+          "rgba(0, 0, 0, 0)",
+          "선 투명"
+        )
+        await exact(t, 64)
+        t.eq(await scrolled(t), null, "64 그대로")
+        await exact(t, 65)
+        await t.page.waitForFunction(() =>
+          document
+            .querySelector('[data-testid="header"]')
+            .hasAttribute("data-scrolled")
+        )
+        await t.wait(350)
+        await exact(t, 9)
+        t.eq(await scrolled(t), "", "9 얇은 채")
+        await exact(t, 8)
+        await t.page.waitForFunction(
+          () =>
+            !document
+              .querySelector('[data-testid="header"]')
+              .hasAttribute("data-scrolled")
+        )
+        await scrollTo(t, 300)
+        await t.page.waitForFunction(() =>
+          document
+            .querySelector('[data-testid="header"]')
+            .hasAttribute("data-scrolled")
+        )
+        await t.wait(350)
+        t.eq((await inner(t)).h, 40, "얇은 40")
+        t.eq(
+          await t.css("@header", "border-bottom-color"),
+          await t.token("@header", "separator"),
+          "선"
+        )
+        t.ok(
+          /0\.2s/.test(
+            await t.css(
+              '[data-testid="header"] .kui-site-header-in',
+              "transition-duration"
+            )
+          ),
+          "200ms"
+        )
+      },
+    "밀도 — 평소 · 얇음 56/40 · 68/52 · 80/64": async (t) => {
+      for (const [d, a, b] of [
+        ["compact", 56, 40],
+        ["regular", 68, 52],
+        ["roomy", 80, 64],
+      ]) {
+        await t.open({ density: d })
+        t.eq((await inner(t)).h, a, `${d} 평소`)
+        await scrollTo(t, 400)
+        await t.page.waitForFunction(() =>
+          document
+            .querySelector('[data-testid="header"]')
+            .hasAttribute("data-scrolled")
+        )
+        await t.wait(350)
+        t.eq((await inner(t)).h, b, `${d} 얇음`)
+      }
+    },
+    "문서가 창보다 70쯤 긴 화면 — 끝까지 내려도 떨리지 않음": async (t) => {
+      await t.open()
+      await t.page.evaluate(() => {
+        const body = document.querySelector('[data-testid="body"]')
+        body.style.display = "none"
+        const extra =
+          window.innerHeight + 70 - document.documentElement.scrollHeight
+        const s = document.createElement("div")
+        s.style.height = `${Math.max(0, extra)}px`
+        body.after(s)
+      })
+      await t.page.evaluate(() => {
+        window.__flips = 0
+        new MutationObserver(() => window.__flips++).observe(
+          document.querySelector('[data-testid="header"]'),
+          { attributes: true, attributeFilter: ["data-scrolled"] }
+        )
+      })
+      await t.page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight)
+      )
+      await t.wait(1200)
+      t.ok((await t.page.evaluate(() => window.__flips)) <= 1, "떨림 없음")
+    },
+    "지금 위치 — 600 + 아래 2px 본문색 · 바탕 없음 · 모서리 0 · aria-current 하나 · 굵어져도 폭 그대로":
+      async (t) => {
+        await t.open()
+        const cur = '[data-testid="links"] [aria-current="page"]'
+        t.eq(await t.page.locator(cur).count(), 1, "하나")
+        t.eq(
+          await t.page.locator(cur).textContent(),
+          "상품상품".slice(0, 2),
+          "상품"
+        )
+        t.eq(await t.css(cur, "font-weight"), "600", "굵기")
+        t.ok(
+          (await t.css(cur, "box-shadow")).includes(
+            await t.token("@links", "foreground")
+          ),
+          "아래 줄"
+        )
+        t.eq(await t.css(cur, "background-color"), "rgba(0, 0, 0, 0)", "바탕")
+        t.eq(await t.css(cur, "border-top-left-radius"), "0px", "모서리")
+        const a = await t.page
+          .locator('[data-testid="links"] a')
+          .nth(0)
+          .boundingBox()
+        const b = await t.page
+          .locator('[data-testid="fixed"] a')
+          .nth(0)
+          .boundingBox()
+        t.near(a.width, b.width, 0.1, "굵어져도 폭")
+        // 굵은 글은 두 번 읽지 않는다
+        t.ok(
+          (await t.page.locator(cur).ariaSnapshot()).match(/상품/g).length ===
+            1,
+          "한 번만 읽음"
+        )
+      },
+    "currentHref — 쿼리까지 맞는 것 · 해시 링크는 고르지 않음": async (t) => {
+      await t.open()
+      t.eq(
+        await t.$("@pick").textContent(),
+        "/products",
+        "아래 경로 · 쿼리 링크는 같은 경로만"
+      )
+      t.eq(
+        await t.$("@pick2").textContent(),
+        "/products?sort=new",
+        "같은 경로 + 쿼리"
+      )
+      t.eq(await t.$("@pick3").textContent(), "null", "해시")
+    },
+    "메뉴로 옮기면 지금 위치도 옮겨 감(앱이 준 주소)": async (t) => {
+      await t.open()
+      await t.page
+        .locator('[data-testid="links"] a', { hasText: "견적" })
+        .click()
+      await t.page.waitForURL("**/parts/top-nav?tab=quote")
+      await t.page.waitForFunction(() =>
+        document
+          .querySelector('[data-testid="links"] [aria-current="page"]')
+          ?.textContent.startsWith("견적")
+      )
+    },
+    "wideFrom 1024 — 셸 1023은 메뉴 단추만, 1024는 가로 메뉴만 · 찜은 1024 아래에서 접힘":
+      async (t) => {
+        for (const [w, wide] of [
+          [1023, false],
+          [1024, true],
+        ]) {
+          // 견본 쪽의 좌우 여백 16 × 2
+          await t.page.setViewportSize({ width: w + 32, height: 800 })
+          await t.open()
+          t.eq((await t.rect("@shell")).w, w, "셸 폭")
+          t.eq(
+            await visible(t, '[data-testid="links"] a'),
+            wide,
+            `${w} 가로 메뉴`
+          )
+          t.eq(
+            await visible(t, '[data-testid="drawer"] button'),
+            !wide,
+            `${w} 메뉴 단추`
+          )
+          t.eq(await visible(t, '[data-testid="wish"] a'), wide, `${w} 찜`)
+          t.eq(
+            await visible(t, '[data-testid="cart"] a'),
+            true,
+            `${w} 장바구니`
+          )
+        }
+      },
+    "아이콘 링크 — 이름 「장바구니 4개」 · 수는 읽지 않음 · 16 · 11/16 · 둥글게 · --action · 0은 없음 · 99+":
+      async (t) => {
+        await t.open()
+        t.eq(
+          await t.page
+            .getByRole("link", { name: "장바구니 4개", exact: true })
+            .count(),
+          1,
+          "이름"
+        )
+        const badge = '[data-testid="cart"] [data-slot="count-badge"]'
+        t.eq(await t.$(badge).getAttribute("aria-hidden"), "true", "읽지 않음")
+        t.eq((await t.rect(badge)).h, 16, "높이")
+        t.eq(await t.css(badge, "font-size"), "11px", "글")
+        t.eq(
+          await t.css(badge, "background-color"),
+          await t.token("@cart", "action"),
+          "바탕"
+        )
+        t.ok(
+          parseFloat(await t.css(badge, "border-top-left-radius")) >= 8,
+          "둥글게"
+        )
+        const link = await t.rect('[data-testid="cart"] a')
+        t.eq([link.w, link.h], [32, 32], "정사각 --c-h")
+        t.eq((await t.rect('[data-testid="cart"] a svg')).w, 20, "아이콘 20")
+        t.eq(
+          await t.page
+            .locator('[data-testid="zero"] [data-slot="count-badge"]')
+            .count(),
+          0,
+          "0"
+        )
+        t.eq(
+          await t.page.getByRole("link", { name: "알림", exact: true }).count(),
+          1,
+          "0이면 이름만"
+        )
+        t.eq(
+          await t
+            .$('[data-testid="many"] [data-slot="count-badge"]')
+            .textContent(),
+          "99+",
+          "99+"
+        )
+      },
+    "서랍 — 375에서 메뉴 단추 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 링크를 누르면 이동하고 닫힘":
+      async (t) => {
+        await t.page.setViewportSize({ width: 375, height: 800 })
+        await t.open()
+        const trig = t.page.getByRole("button", { name: "메뉴 열기" })
+        await trig.click()
+        const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
+        await dlg.waitFor()
+        const box = await dlg.boundingBox()
+        t.ok(box.x <= 1, "왼쪽")
+        t.near(box.width, Math.min(288, 375 * 0.85), 1, "폭")
+        const rows = dlg.locator("nav a")
+        const r0 = await rows.nth(0).boundingBox()
+        const r1 = await rows.nth(1).boundingBox()
+        t.eq(r0.height, 40, "줄 높이")
+        t.near(r1.y - (r0.y + r0.height), 0, 0.5, "사이 0")
+        t.eq(
+          await rows
+            .nth(0)
+            .evaluate((e) => getComputedStyle(e).borderBottomColor),
+          "rgba(0, 0, 0, 0)",
+          "지금 줄은 구분선 감춤"
+        )
+        t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 줄")
+        t.eq(
+          await rows
+            .nth(0)
+            .evaluate((e) => getComputedStyle(e).backgroundColor),
+          await t.token("@header", "sel"),
+          "지금 바탕"
+        )
+        await rows.nth(1).click()
+        await t.page.waitForURL("**/parts/top-nav?tab=quote")
+        await dlg.waitFor({ state: "detached" })
+      },
+    "서랍 — Esc · 바깥 · ×에 닫히고 초점은 메뉴 단추 · 이름 열기 · 닫기 · 서랍 머리":
+      async (t) => {
+        await t.page.setViewportSize({ width: 375, height: 800 })
+        await t.open()
+        const trig = t.page.getByRole("button", { name: "메뉴 열기" })
+        const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
+        for (const how of ["esc", "x", "outside"]) {
+          await trig.focus()
+          await t.page.keyboard.press("Enter")
+          await dlg.waitFor()
+          if (how === "esc") await t.page.keyboard.press("Escape")
+          if (how === "x")
+            await dlg.getByRole("button", { name: "메뉴 닫기" }).click()
+          if (how === "outside") await t.page.mouse.click(360, 400)
+          await dlg.waitFor({ state: "detached" })
+          await t.page.waitForFunction(
+            () =>
+              document.activeElement?.getAttribute("aria-label") === "메뉴 열기"
+          )
+        }
+      },
+    "서랍 — 모드 줄은 열린 채 바뀜 · 폼을 보내면 닫힘": async (t) => {
+      await t.page.setViewportSize({ width: 375, height: 800 })
+      await t.open()
+      await t.page.getByRole("button", { name: "메뉴 열기" }).click()
+      const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
+      await dlg.waitFor()
+      const before = await t.page.evaluate(
+        () => document.documentElement.dataset.theme
+      )
+      await dlg.locator('[data-slot="theme-toggle"]').click()
+      await t.page.waitForFunction(
+        (b) => document.documentElement.dataset.theme !== b,
+        before
+      )
+      t.ok(await dlg.isVisible(), "열린 채")
+      await dlg.getByRole("button", { name: "검색" }).click()
+      await dlg.waitFor({ state: "detached" })
+    },
+    "--kui-header-h가 실제 높이 · 아래까지 내린 채 열어도 얇은 꼴": async (
+      t
+    ) => {
+      await t.open()
+      const h = await t.page.evaluate(() =>
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--kui-header-h"
+          )
+        )
+      )
+      t.eq(h, (await t.rect("@header")).h, "변수")
+      await t.page.goto(`${t.base}/parts/top-nav#end`, { waitUntil: "load" })
+      await t.page.waitForFunction(() =>
+        document
+          .querySelector('[data-testid="header"]')
+          ?.hasAttribute("data-scrolled")
+      )
+      await t.wait(350)
+      const h2 = await t.page.evaluate(() =>
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--kui-header-h"
+          )
+        )
+      )
+      t.eq(h2, (await t.rect("@header")).h, "얇은 변수")
+    },
+    "Shift+Tab — 머리글 밑에 가린 초점 0(두 높이) · 머리글 안 초점은 화면을 끌지 않음":
+      async (t) => {
+        await t.open()
+        await t.page.evaluate(() =>
+          window.scrollTo(0, document.documentElement.scrollHeight)
+        )
+        await t.$("@b-13").focus()
+        for (let i = 0; i < 14; i++) {
+          await tab(t, "Shift+")
+          const r = await t.page.evaluate(() => {
+            const el = document.activeElement
+            const head = document.querySelector('[data-testid="header"]')
+            if (!el || head.contains(el) || !el.closest("[data-testid=body]"))
+              return null
+            return (
+              el.getBoundingClientRect().top -
+              head.getBoundingClientRect().bottom
+            )
+          })
+          if (r !== null) t.ok(r >= -0.5, `가림 ${r}`)
+        }
+        await scrollTo(t, 500)
+        // 머리글이 얇아지는 200ms 동안 스크롤 고정이 자리를 당긴다 — 끝난 뒤의 자리에서
+        await t.wait(400)
+        const y0 = await t.page.evaluate(() => scrollY)
+        await t.$('[data-testid="cart"] a').focus()
+        t.eq(
+          await t.page.evaluate(() =>
+            document.documentElement.hasAttribute("data-focus-in-header")
+          ),
+          true,
+          "표시"
+        )
+        await t.wait(200)
+        t.near(await t.page.evaluate(() => scrollY), y0, 1, "끌지 않음")
+        // Tab으로 머리글에 들어와도 같다
+        await t.$("@b-0").focus()
+        await t.page.evaluate(() => window.scrollTo(0, 600))
+        await t.wait(400)
+        const y1 = await t.page.evaluate(() => scrollY)
+        await t.$('[data-testid="quote"] a').focus()
+        await tab(t)
+        t.eq(
+          await t.page.evaluate(
+            () =>
+              document.activeElement?.getAttribute("aria-label") ??
+              document.activeElement?.textContent
+          ),
+          "장바구니",
+          "머리글 안 다음 칸"
+        )
+        await t.wait(200)
+        t.near(await t.page.evaluate(() => scrollY), y1, 1, "Tab도 끌지 않음")
+      },
+    "움직임 줄이기 — 전환 없음": Object.assign(
+      async (t) => {
+        await t.open()
+        const d = await t.css(
+          '[data-testid="header"] .kui-site-header-in',
+          "transition-duration"
+        )
+        t.ok(
+          d.split(",").every((x) => parseFloat(x) < 0.02),
+          `전환 ${d}`
+        )
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
+    "인쇄에서 사라짐": async (t) => {
+      await t.open()
+      await t.page.emulateMedia({ media: "print" })
+      t.eq(await t.css("@header", "display"), "none", "인쇄")
+    },
+    "axe — 네 테마 · 연 서랍": async (t) => {
+      if (t.engine !== "chromium") return
+      for (const theme of ["web", "admin"])
+        for (const mode of ["light", "dark"]) {
+          await t.page.emulateMedia({ colorScheme: mode })
+          await t.open({ theme, mode })
+          t.eq(await axe(t.page), "", `${theme} ${mode}`)
+        }
+      await t.page.setViewportSize({ width: 375, height: 800 })
+      await t.open()
+      await t.page.getByRole("button", { name: "메뉴 열기" }).click()
+      await t.page.getByRole("dialog").waitFor()
+      await t.wait(400)
+      t.eq(await axe(t.page, '[role="dialog"]'), "", "서랍")
+    },
+  },
+}

@@ -426,7 +426,15 @@ export const ko = {
     label: "불러오는 중입니다",
     of: (what: string) => `${what} 불러오는 중입니다.`,
   },
-  nav: { loading: "페이지를 불러오는 중입니다" },
+  nav: {
+    loading: "페이지를 불러오는 중입니다",
+    main: "주 메뉴",
+    open: "메뉴 열기",
+    close: "메뉴 닫기",
+    dialog: "메뉴",
+    collapse: "메뉴 접기",
+    expand: "메뉴 펼치기",
+  },
   progress: { uploading: (name: string) => `${name} 올리는 중` },
   busyNote: {
     steps: (a: number, b: number) => `${b}단계 가운데 ${a}단계`,

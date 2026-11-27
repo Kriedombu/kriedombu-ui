@@ -6,6 +6,12 @@ export {
   type BreadcrumbProps,
   type Crumb,
 } from "./Breadcrumb.tsx"
+export {
+  NavLocation,
+  currentHref,
+  useNavLocation,
+  type NavLocationValue,
+} from "./current.ts"
 export { PrevNext, type PrevNextProps } from "./PrevNext.tsx"
 export {
   Stepper,
@@ -15,3 +21,15 @@ export {
 } from "./Stepper.tsx"
 export { Tabs, type TabItem, type TabsProps } from "./Tabs.tsx"
 export { TextLink, type TextLinkProps } from "./TextLink.tsx"
+export {
+  HeaderIconLink,
+  NavDrawer,
+  NavLinks,
+  Shell,
+  StickyHeader,
+  type HeaderIconLinkProps,
+  type NavDrawerProps,
+  type NavItem,
+  type NavLinksProps,
+  type StickyHeaderProps,
+} from "./TopNav.tsx"

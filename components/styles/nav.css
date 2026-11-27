@@ -1,5 +1,10 @@
 @layer kriedombu.components {
   /* 이동(명세 60의 75-82 · 120). 셸 막대의 폭은 셸을 감싼 칸(Shell — 컨테이너 kui-shell)으로 잰다(05 60·70-2 · 3) */
+  .kui-shell {
+    container: kui-shell / inline-size;
+    min-width: 0;
+  }
+
   /* 75 글 링크 — text --b 600 띄움 4 · cell 둘레 글 500 띄움 3 한 줄 말줄임 · sub --x 줄 24 띄움 2 */
   .kui-text-link {
     color: var(--link);
@@ -317,6 +322,204 @@
     }
     .kui-step[data-state="todo"] .kui-step-bar {
       border-top-color: GrayText;
+    }
+  }
+
+  /* 80 위 이동 막대 — 안쪽 높이 --c-h + --gut + --k(촘촘 56), 내리면 --c-h + --k(40). 200ms */
+  .kui-site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--kui-z-header);
+    border-bottom: 1px solid transparent;
+    background: var(--background);
+    transition: border-color 0.2s;
+  }
+  .kui-site-header[data-scrolled] {
+    border-bottom-color: var(--separator);
+  }
+  /* 머리글 안에 초점이 들어올 때 — 붙은 머리글은 늘 보이는데 위 여백(scroll-padding-top)이 「가려졌다」고 보고 화면을 끌어올린다(크롬 실측 500 → 50).
+     들어오는 첫 초점은 focusin(<html data-focus-in-header>)보다 먼저 스크롤되므로 칸의 스크롤 자리를 위 여백만큼 아래로 민다.
+     위만 줄이면(음수) 자리가 뒤집혀 웹킷이 머리글의 원래 자리로 끌어올린다(실측 500 → 103) — 아래를 같은 만큼 늘린다 */
+  .kui-site-header * {
+    scroll-margin-top: calc((var(--kui-header-h) + 12px) * -1);
+    scroll-margin-bottom: calc(var(--kui-header-h) + 12px);
+  }
+  .kui-site-header-in {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
+    padding-inline: var(--kui-gut);
+    transition:
+      height 0.2s ease-out,
+      padding-inline 0.2s ease-out;
+  }
+  .kui-site-header[data-scrolled] .kui-site-header-in {
+    height: calc(var(--kui-c-h) + var(--kui-k));
+    padding-inline: clamp(
+      calc(var(--kui-gut) / 2),
+      calc(var(--kui-gut) / 2 + (100cqw - 1200px) / 2),
+      var(--kui-gut)
+    );
+  }
+  .kui-nav-links {
+    min-width: 0;
+  }
+  .kui-nav-links-list {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--kui-c-h);
+    padding-inline: var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .kui-nav-link:hover {
+    background: var(--hover);
+  }
+  .kui-nav-link[aria-current="page"] {
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-nav-link:focus-visible,
+  .kui-nav-row:focus-visible,
+  .kui-header-icon:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* 굵어져도 폭 그대로 — 굵은 글을 같은 칸에 숨겨 폭을 잡는다(견본 부품.css:281) */
+  .kui-nav-label {
+    display: inline-grid;
+  }
+  .kui-nav-label::after {
+    content: attr(data-t);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--kui-weight-strong);
+    user-select: none;
+  }
+  .kui-nav-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-nav-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .kui-nav-drawer {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-nav-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-nav-row {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-c-g);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(var(--kui-row-h) + 4px);
+    padding-inline: var(--kui-i-px);
+    border-bottom: 1px solid var(--separator);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-control);
+    text-decoration: none;
+  }
+  .kui-nav-row:hover,
+  .kui-nav-row:active {
+    background: var(--hover);
+  }
+  .kui-nav-row[aria-current="page"] {
+    border-bottom-color: transparent;
+    border-radius: var(--kui-c-r);
+    background: var(--sel);
+    box-shadow: inset 0 0 0 1px var(--sel-border);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-header-icon-wrap {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-header-icon {
+    display: inline-grid;
+    place-items: center;
+    width: var(--kui-c-h);
+    height: var(--kui-c-h);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+  }
+  .kui-header-icon:hover {
+    background: var(--hover);
+  }
+  .kui-header-icon .kui-nav-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  @container kui-shell (width < 1024px) {
+    .kui-nav-links[data-wide-from="1024"],
+    .kui-header-icon-wrap[data-wide-only],
+    .kui-side-nav[data-wide-from="1024"],
+    .kui-side-rail-toggle[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 768px) {
+    .kui-nav-links[data-wide-from="768"],
+    .kui-side-nav[data-wide-from="768"],
+    .kui-side-rail-toggle[data-wide-from="768"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 1024px) {
+    .kui-nav-drawer[data-wide-from="1024"],
+    .kui-side-trigger[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 768px) {
+    .kui-nav-drawer[data-wide-from="768"],
+    .kui-side-trigger[data-wide-from="768"] {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kui-nav-link[aria-current="page"] {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    .kui-nav-row[aria-current="page"] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-site-header,
+    .kui-site-header-in {
+      transition: none;
     }
   }
 
