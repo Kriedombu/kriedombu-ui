@@ -151,18 +151,39 @@ export default {
     "UC-25-06 확인 중 잠김(모양 그대로) · 거절 — 초점과 오류 · 비활성 + 오류":
       async (t) => {
         await t.open({ theme: "web" })
+        // 거절하는 때를 시험이 정한다(견본의 0.6초 대신) — 확인 중을 재는 동안 끝나지 않게
+        await t.page.evaluate(() => (window.__kuiHold = true))
         await input(t, "check").focus()
         await t.page.keyboard.type("111111", { delay: 30 })
         await t.$("@go").click()
-        await t.wait(100)
+        await t.page.waitForFunction(
+          () => typeof window.__kuiReject === "function"
+        )
         await input(t, "check").focus()
         await t.page.keyboard.press("Backspace")
         await t.page.keyboard.type("9")
-        await t.wait(80)
+        // 친 글이 그려질 틈(한 프레임) 뒤에 본다
+        await t.page.evaluate(
+          () =>
+            new Promise((r) =>
+              requestAnimationFrame(() => requestAnimationFrame(r))
+            )
+        )
         t.eq(await shown(t, "check"), "111111", "확인 중 값")
         t.eq(await t.css("@check", "opacity"), "1", "흐리지 않음")
-        await t.page.evaluate(() => document.activeElement.blur())
-        await t.wait(800)
+        await t.page.evaluate(() => {
+          document.activeElement.blur()
+          window.__kuiReject()
+        })
+        await t.page
+          .waitForFunction(
+            () =>
+              document.activeElement ===
+              document.querySelector('[data-testid="check"] input'),
+            null,
+            { timeout: 5000 }
+          )
+          .catch(() => {})
         t.ok(
           await input(t, "check").evaluate((x) => x === document.activeElement),
           "초점"
