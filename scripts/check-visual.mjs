@@ -5,7 +5,7 @@
 //   ③ 견줌: 짝 표(research/기준-그림/짝.json — 「우리」가 있는 짝만)마다 우리 쪽을 같은 조합으로 찍어 기준과 견준다
 //   조합 48 = 밀도 3 × 테마 4 × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게) — scripts/lib/visual.mjs 머리
 //   좁히기(길면 묶음으로 나눠 돌린다 — 한 묶음 600초 안): PARTS=button,select(부품 slug — 그 짝의 기준만 굽고 대조) ·
-//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_PART=2/4(일감 목록의 토막) · VISUAL_JOBS=4(동시 페이지 수) · VISUAL_SPLIT=4(기준 굽기에서 한 조합을 나누는 토막 수)
+//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_PART=2/4(일감 목록의 토막) · VISUAL_JOBS=4(동시 페이지 수) · VISUAL_SPLIT=4(기준 굽기 · 견줌에서 한 조합을 나누는 토막 수)
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 기준/ · <폴더>/<상태>-<조합>.{우리,diff}.png · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 나눠 돌릴 때는 묶음마다 VISUAL_TMP를 달리 준다
 // - 찍는 법은 기준 그림과 같다(scripts/lib/visual.mjs 머리). 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= + 폭 CSS
@@ -26,6 +26,7 @@ import { startServer } from "./lib/server.mjs"
 import { bake, partJobs, reportVerify, verify } from "./lib/visual-bake.mjs"
 import {
   JOBS,
+  SPLIT,
   comboKey,
   combos,
   comparePng,
@@ -94,7 +95,16 @@ const browser = await chromium.launch(launchOptions())
 const fail = []
 let results = []
 try {
-  const per = await runPool(list, JOBS, async (c) => {
+  // 견줌도 조합마다 부품(slug)을 SPLIT 토막으로 나눠 토막마다 새 페이지가 맡는다
+  const allSlugs = [...new Set(pairs.map((p) => p.slug))]
+  const size = Math.ceil(allSlugs.length / SPLIT)
+  const units = list.flatMap((c) =>
+    Array.from({ length: SPLIT }, (_, k) => ({
+      c,
+      slugs: allSlugs.slice(k * size, (k + 1) * size),
+    })).filter((u) => u.slugs.length)
+  )
+  const per = await runPool(units, JOBS, async ({ c, slugs }) => {
     const ctx = await browser.newContext(contextOptions(c.t.mode))
     const page = await ctx.newPage()
     const cmpPage = await browser.newPage()
@@ -103,7 +113,6 @@ try {
     const cf = []
     page.on("pageerror", (e) => errors.push(String(e)))
     await prepare(page, widthCss(c.w))
-    const slugs = [...new Set(pairs.map((p) => p.slug))]
     for (const slug of slugs) {
       await page.goto(oursUrl(srv.base, slug, c))
       await page.waitForLoadState("networkidle")
