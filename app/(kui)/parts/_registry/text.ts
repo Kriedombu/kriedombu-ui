@@ -27,6 +27,14 @@ export const TEXT: Part[] = [
     load: () => import("../_demos/num"),
   },
   {
+    no: "87",
+    slug: "lists",
+    name: "BulletList · NumberList",
+    title: "점 목록 · 번호 목록",
+    group,
+    load: () => import("../_demos/lists"),
+  },
+  {
     no: "112",
     slug: "code-kbd",
     name: "Code · Kbd",
