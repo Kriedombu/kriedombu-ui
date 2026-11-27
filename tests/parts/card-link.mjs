@@ -1,0 +1,498 @@
+// 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 시험 줄과 유즈케이스
+const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
+const reduced = (f) =>
+  Object.assign(f, { context: { reducedMotion: "reduce" } })
+const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
+const DENS = [
+  ["compact", 0],
+  ["regular", 1],
+  ["roomy", 2],
+]
+const colsOf = (t, s) =>
+  t
+    .$(s)
+    .evaluate(
+      (e) =>
+        getComputedStyle(
+          e.matches("ul") ? e : e.querySelector("ul")
+        ).gridTemplateColumns.split(" ").length
+    )
+const visits = (t) => t.page.evaluate(() => window.history.length)
+const tab = (t, shift = "") =>
+  t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
+
+const linkCard = {
+  slug: "link-card",
+  tests: {
+    "UC-49-01 상자 어디를 눌러도 한 번 이동 · 안에 다른 초점 자리 0": async (
+      t
+    ) => {
+      await t.open()
+      t.eq(
+        await t
+          .$("@orders")
+          .evaluate(
+            (e) => e.querySelectorAll("a, button, input, [tabindex]").length
+          ),
+        0,
+        "안쪽 초점 자리"
+      )
+      const len = await visits(t)
+      await t
+        .$("@orders")
+        .locator(".kui-link-card-chevron")
+        .click({ force: true })
+      await t.page.waitForURL(/#to-orders$/)
+      t.eq(await visits(t), len + 1, "한 번")
+      await t.open()
+      const b = await t.rect("@tax")
+      await t.page.mouse.click(b.x + b.w - 6, b.bottom - 6)
+      await t.page.waitForURL(/#to-tax$/)
+    },
+    "UC-49-02 올림 — 바탕 press 그대로 · 선만 foreground · 크기 · 그림자 0":
+      async (t) => {
+        for (const mode of ["light", "dark"]) {
+          await t.open({ mode })
+          const a = await t.rect("@orders")
+          t.eq(
+            await t.css("@orders", "background-color"),
+            await t.token("@orders", "press"),
+            `${mode} 바탕`
+          )
+          t.eq(
+            await t.css("@orders", "border-top-color"),
+            await t.token("@orders", "press-border"),
+            `${mode} 선`
+          )
+          t.eq(await t.css("@orders", "transition-duration"), "0.12s", "0.12초")
+          const fg = await t.token("@orders", "foreground")
+          await t.$("@orders").hover()
+          await t.page.waitForFunction(
+            (c) =>
+              getComputedStyle(document.querySelector('[data-testid="orders"]'))
+                .borderTopColor === c,
+            fg
+          )
+          t.eq(
+            await t.css("@orders", "background-color"),
+            await t.token("@orders", "press"),
+            `${mode} 올린 바탕`
+          )
+          t.eq(await t.rect("@orders"), a, `${mode} 크기`)
+          t.eq(await t.css("@orders", "box-shadow"), "none", `${mode} 그림자`)
+          await t.page.mouse.move(0, 0)
+        }
+      },
+    "UC-49-03 Tab으로 카드마다 한 번 · 고리 2 · 사이 2 · Enter 이동": async (
+      t
+    ) => {
+      await t.open()
+      await t.$("@orders").focus()
+      t.eq(await t.css("@orders", "outline-width"), "2px", "고리")
+      t.eq(await t.css("@orders", "outline-offset"), "2px", "사이")
+      await tab(t)
+      t.eq(await t.focused(), "tax", "다음 카드")
+      await tab(t)
+      t.eq(await t.focused(), "long", "그다음 카드")
+      await t.page.keyboard.press("Enter")
+      await t.page.waitForURL(/#to-long$/)
+    },
+    "UC-49-04 링크 이름 = 카드 안 글 전체 · 꺾쇠는 읽지 않음": async (t) => {
+      await t.open()
+      t.ok(
+        /link "세금계산서 최근 3건"/.test(await t.aria("@tax")),
+        await t.aria("@tax")
+      )
+      t.eq(
+        await t
+          .$("@tax")
+          .locator(".kui-link-card-chevron")
+          .getAttribute("aria-hidden"),
+        "true",
+        "꺾쇠"
+      )
+    },
+    "UC-49-05 · 06 · 07 할 일 surface + sel-border · 끝남 press + muted + 체크와 글 — 라이트 · 다크":
+      async (t) => {
+        for (const mode of ["light", "dark"]) {
+          await t.open({ mode })
+          t.eq(
+            await t.css("@todo", "background-color"),
+            await t.token("@todo", "surface"),
+            `${mode} 할 일 바탕`
+          )
+          t.eq(
+            await t.css("@todo", "border-top-color"),
+            await t.token("@todo", "sel-border"),
+            `${mode} 할 일 선`
+          )
+          t.eq(
+            await t.css("@done", "background-color"),
+            await t.token("@done", "press"),
+            `${mode} 끝남 바탕`
+          )
+          t.eq(
+            await t.css("@done", "color"),
+            await t.token("@done", "muted"),
+            `${mode} 끝남 글`
+          )
+          const sig = async (s) =>
+            JSON.stringify([
+              await t.css(s, "background-color"),
+              await t.css(s, "border-top-color"),
+            ])
+          t.ok(
+            (await sig("@plain")) !== (await sig("@todo")),
+            `${mode} 평소와 할 일`
+          )
+          t.ok(
+            (await sig("@todo")) !== (await sig("@done")),
+            `${mode} 할 일과 끝남`
+          )
+        }
+        t.ok(
+          /link "사업자등록증 제출 승인을 기다립니다 완료"/.test(
+            await t.aria("@done")
+          ),
+          await t.aria("@done")
+        )
+        t.eq(
+          await t
+            .$("@done")
+            .locator(".kui-link-card-status svg")
+            .getAttribute("aria-hidden"),
+          "true",
+          "체크 그림 장식"
+        )
+        t.ok(/할 일/.test(await t.aria("@todo")), "할 일 글")
+      },
+    "UC-49-08 · 12 잘린 타일 이름에만 풍선(올림 · 초점 · Esc) · 폭이 바뀌면 다시 잼":
+      async (t) => {
+        await t.open()
+        const tip = t.page.getByRole("tooltip")
+        await t.$("@tiles-7").hover()
+        await tip.waitFor()
+        t.ok((await tip.innerText()).length >= 60, "전체 이름")
+        await t.page.mouse.move(0, 0)
+        await tip.waitFor({ state: "detached" })
+        await t.$("@tiles-0").hover()
+        await t.wait(500)
+        t.eq(await tip.count(), 0, "안 잘린 이름")
+        await t.page.mouse.move(0, 0)
+        await t.$("@tiles-6").focus()
+        await tab(t)
+        await tip.waitFor()
+        await t.page.keyboard.press("Escape")
+        await tip.waitFor({ state: "detached" })
+        const box = t.$("@tiles-760").locator("xpath=../..")
+        await box.evaluate((e) => (e.style.width = "300px"))
+        await t.wait(200)
+        await t.$("@tiles-760-3").focus()
+        await tab(t)
+        await tip.waitFor()
+        await t.page.keyboard.press("Escape")
+        await tip.waitFor({ state: "detached" })
+        await box.evaluate((e) => (e.style.width = "2400px"))
+        await t.wait(200)
+        await t.$("@tiles-760-3").focus()
+        await tab(t)
+        await t.wait(400)
+        t.eq(await tip.count(), 0, "늘리면 풍선 없음")
+      },
+    "UC-49-09 타일 4열 → 부모 760 이상 8열 · 사이 8": async (t) => {
+      await t.open()
+      t.eq(await colsOf(t, "@tiles-759"), 4, "759")
+      t.eq(await colsOf(t, "@tiles-760"), 8, "760")
+      t.eq(await t.css("@tiles-760", "column-gap"), "8px", "사이")
+    },
+    "UC-49-10 타일 최소 높이 --c-h × 3 · 360 · 320에서 4열 · 넘침 0": async (
+      t
+    ) => {
+      for (const [d, i] of DENS) {
+        await t.open({ density: d })
+        t.ok(
+          (await t.rect("@tiles-1")).h >= [96, 120, 144][i] - 0.5,
+          `${d} 높이`
+        )
+      }
+      for (const w of [360, 320]) {
+        await t.page.setViewportSize({ width: w, height: 800 })
+        await t.open()
+        t.eq(await colsOf(t, "@tiles"), 4, `${w} 4열`)
+        const r = await t.rect("@tiles-0")
+        t.ok(r.w >= 24 && r.h >= 24, `${w} 24 이상`)
+        t.eq(await t.overflow(), 0, `${w} 넘침`)
+      }
+    },
+    "UC-49-10 터치 — 한 번 눌러 이동": Object.assign(
+      async (t) => {
+        await t.open()
+        await t.$("@tiles-7").tap()
+        await t.page.waitForURL(/#cat-7$/)
+      },
+      { context: { hasTouch: true } }
+    ),
+    "UC-49-11 이동 중 — 흐리지 않음 · 두 번 눌러도 이동 한 번": async (t) => {
+      await t.open()
+      const len = await visits(t)
+      // 막히지 않고 브라우저까지 간 누름 — 창에서 센다(React 뒤)
+      await t.page.evaluate(() => {
+        window.__kuiGo = 0
+        window.addEventListener("click", (e) => {
+          if (e.target.closest?.('[data-testid="pend"]') && !e.defaultPrevented)
+            window.__kuiGo++
+        })
+      })
+      await t.$("@pend").click()
+      await t.$("@pend").click({ force: true, noWaitAfter: true })
+      await t.$("@pend").click({ force: true, noWaitAfter: true })
+      await t.page.waitForURL(/#to-pending$/)
+      await t.wait(300)
+      t.eq(await t.page.evaluate(() => window.__kuiGo), 1, "나간 누름 한 번")
+      t.eq(await visits(t), len + 1, "이동 한 번")
+      t.eq(await t.css("@pend", "opacity"), "1", "흐림 없음")
+    },
+    "UC-49-13 움직임 줄이기 — 선 색이 바로": reduced(async (t) => {
+      await t.open()
+      t.ok(
+        parseFloat(await t.css("@orders", "transition-duration")) < 0.02,
+        "전환 0"
+      )
+    }),
+    "UC-49-13 강제 색 — 둘레 선 · 초점 고리": forced(async (t) => {
+      await t.open()
+      t.eq(await t.css("@orders", "border-top-style"), "solid", "선")
+      await t.$("@orders").focus()
+      t.eq(await t.css("@orders", "outline-style"), "solid", "고리")
+    }),
+    "UC-49-14 자바스크립트 없이 — 진짜 링크로 이동": noJs(async (t) => {
+      await t.page.goto(`${t.base}/parts/link-card`)
+      await t.page.locator('[data-testid="tax"]').click()
+      await t.page.waitForURL(/#to-tax$/)
+    }),
+  },
+}
+
+const statTiles = {
+  slug: "stat-tiles",
+  tests: {
+    "UC-52-01 한 판 4열 · 바탕 press · 선 press-border · 값 --t 700 고정폭 · 단위 「건」":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          t.eq(await colsOf(t, "@four"), 4, `${d} 4열`)
+          const ul = t.$("@four").locator("ul")
+          t.eq(
+            await ul.evaluate((e) => getComputedStyle(e).backgroundColor),
+            await t.token("@four", "press"),
+            `${d} 바탕`
+          )
+          t.eq(
+            await ul.evaluate((e) => getComputedStyle(e).borderTopColor),
+            await t.token("@four", "press-border"),
+            `${d} 선`
+          )
+          const v = t.$("@four").locator(".kui-stat-value").first()
+          t.eq(
+            await v.evaluate((e) => [
+              getComputedStyle(e).fontSize,
+              getComputedStyle(e).fontWeight,
+              getComputedStyle(e).fontVariantNumeric,
+            ]),
+            [`${[20, 24, 28][i]}px`, "700", "tabular-nums"],
+            `${d} 값`
+          )
+          t.eq(
+            await t.$("@four").locator(".kui-stat-unit").first().innerText(),
+            "건",
+            `${d} 단위`
+          )
+        }
+      },
+    "UC-52-02 · 04 칸 전체가 링크 · Tab 칸마다 · 고리 안쪽(-4) · Enter": async (
+      t
+    ) => {
+      await t.open()
+      const links = t.$("@four").locator("a")
+      t.eq(await links.count(), 4, "링크 넷")
+      await links.first().focus()
+      t.eq(
+        await links
+          .first()
+          .evaluate((e) => [
+            getComputedStyle(e).outlineWidth,
+            getComputedStyle(e).outlineOffset,
+          ]),
+        ["2px", "-4px"],
+        "안쪽 고리"
+      )
+      const [a, li] = await links
+        .first()
+        .evaluate((e) => [
+          e.getBoundingClientRect().toJSON(),
+          e.parentElement.getBoundingClientRect().toJSON(),
+        ])
+      t.near(a.width, li.width, 0.5, "칸 전체 폭")
+      t.near(a.height, li.height, 0.5, "칸 전체 높이")
+      await tab(t)
+      t.eq(
+        await t.page.evaluate(() =>
+          document.activeElement.getAttribute("href")
+        ),
+        "/parts/stat-tiles?s=ready",
+        "다음 칸"
+      )
+      await t.page.keyboard.press("Enter")
+      await t.page.waitForURL(/s=ready/)
+    },
+    "UC-52-03 올림 바탕 hover · 크기 0 · press와 갈림": async (t) => {
+      await t.open()
+      const a = t.$("@four").locator("a").first()
+      const b = await a.boundingBox()
+      await a.hover()
+      await t.wait(150)
+      t.eq(
+        await a.evaluate((e) => getComputedStyle(e).backgroundColor),
+        await t.token("@four", "hover"),
+        "hover"
+      )
+      t.eq(await a.boundingBox(), b, "크기")
+      t.ok(
+        (await t.token("@four", "hover")) !== (await t.token("@four", "press")),
+        "press와 갈림"
+      )
+    },
+    "UC-52-05 · 06 이름 = 이름 + 값 + 단위 + 보조 글 + 몫 · 「전체의 18%」":
+      async (t) => {
+        await t.open()
+        const a = await t.aria("@four")
+        t.ok(/list "상태별 건수"/.test(a), "목록 이름")
+        t.ok(/link "출고 준비 7건 오늘 2건 전체의 18%"/.test(a), a)
+      },
+    "UC-52-07 · 13 · D-10 전체 0은 몫 없음 · 넘으면 그대로 · 값 없음 「—」 · 0개":
+      async (t) => {
+        await t.open()
+        const z = await t.$("@zero").innerText()
+        t.ok(!/전체의|NaN/.test(z), "전체 0")
+        const o = await t.$("@over").innerText()
+        t.ok(/전체의 150%/.test(o), "넘는 값 그대로")
+        const v = await t
+          .$("@over")
+          .locator(".kui-stat-value")
+          .nth(1)
+          .innerText()
+        t.eq(v.trim(), "—", "값 없음")
+        t.eq(
+          await t.$("@empty").evaluate((e) => e.children.length),
+          0,
+          "0개는 그리지 않음"
+        )
+      },
+    "UC-52-08 · 10 일곱 칸 — 1200 · 900 4열 · 560 2열 · 559 1열 · 칸마다 선":
+      async (t) => {
+        await t.open()
+        for (const [w, n] of [
+          [1200, 4],
+          [900, 4],
+          [560, 2],
+          [559, 1],
+        ]) {
+          t.eq(await colsOf(t, `@seven-${w}`), n, `${w}`)
+          const m = await t
+            .$(`@seven-${w}`)
+            .locator("ul")
+            .evaluate((e) => [
+              getComputedStyle(e).rowGap,
+              getComputedStyle(e).overflow,
+              [...e.children].every((li) =>
+                /1px/.test(getComputedStyle(li).boxShadow)
+              ),
+            ])
+          t.eq(m, ["1px", "hidden", true], `${w} 선`)
+        }
+      },
+    "UC-52-09 12자리 값 — 360 · 320 넘침 0": async (t) => {
+      for (const w of [360, 320]) {
+        await t.page.setViewportSize({ width: w, height: 800 })
+        await t.open()
+        t.eq(await t.overflow(), 0, `${w}`)
+        const [v, li] = await t
+          .$("@mixed")
+          .locator(".kui-stat-value")
+          .first()
+          .evaluate((e) => [
+            e.getBoundingClientRect().right,
+            e.closest("li").getBoundingClientRect().right,
+          ])
+        t.ok(v <= li + 0.5, `${w} 칸 안`)
+      }
+    },
+    "D-11 섞이면 링크 없는 칸은 같은 판 안의 읽는 칸": async (t) => {
+      await t.open()
+      t.eq(await t.$("@mixed").locator("a").count(), 1, "링크 하나")
+      t.eq(await t.$("@mixed").locator("ul").count(), 1, "한 판")
+      t.eq(await t.$("@mixed").locator("li").count(), 2, "두 칸")
+    },
+    "UC-52-11 읽는 꼴 — 흰 판 · 최소 240 · 사이 16 · 초점 없음": async (t) => {
+      await t.open()
+      const p = t.$("@read").locator('[data-slot="stat-tile"]').first()
+      t.eq(
+        await p.evaluate((e) => getComputedStyle(e).backgroundColor),
+        await t.token("@read", "surface"),
+        "바탕"
+      )
+      t.eq(
+        await p.evaluate((e) => getComputedStyle(e).borderTopColor),
+        await t.token("@read", "separator"),
+        "선"
+      )
+      t.eq(
+        await t
+          .$("@read")
+          .locator("ul")
+          .evaluate((e) => getComputedStyle(e).columnGap),
+        "16px",
+        "사이"
+      )
+      t.ok((await p.boundingBox()).width >= 240, "최소 240")
+      t.eq(
+        await t.$("@read").locator("a, [tabindex]").count(),
+        0,
+        "초점 자리 없음"
+      )
+    },
+    "UC-52-12 이름 배지에 글 · 아이콘 없음 · 무채 배지 바탕 lite": async (
+      t
+    ) => {
+      await t.open()
+      t.eq(
+        await t.$("@seven-1200").locator(".kui-badge svg").count(),
+        0,
+        "아이콘 없음"
+      )
+      const n = t
+        .$("@seven-1200")
+        .locator('.kui-badge[data-tone="neutral"]')
+        .first()
+      t.eq(
+        await n.evaluate((e) => getComputedStyle(e).backgroundColor),
+        await t.token("@seven-1200", "lite"),
+        "lite"
+      )
+    },
+    "UC-52-14 강제 색 — 칸 나눔선이 보임": forced(async (t) => {
+      await t.open()
+      const li = t.$("@seven-1200").locator("li").first()
+      t.eq(
+        await li.evaluate((e) => [
+          getComputedStyle(e).outlineStyle,
+          getComputedStyle(e).outlineWidth,
+        ]),
+        ["solid", "1px"],
+        "선"
+      )
+    }),
+  },
+}
+
+export default [linkCard, statTiles]

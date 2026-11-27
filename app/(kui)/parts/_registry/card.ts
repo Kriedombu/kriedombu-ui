@@ -11,6 +11,22 @@ export const CARD: Part[] = [
     load: () => import("../_demos/panel"),
   },
   {
+    no: "49",
+    slug: "link-card",
+    name: "LinkCard · LinkTiles",
+    title: "누르는 카드 · 분류 타일",
+    group,
+    load: () => import("../_demos/link-card"),
+  },
+  {
+    no: "52",
+    slug: "stat-tiles",
+    name: "StatTiles",
+    title: "숫자 타일",
+    group,
+    load: () => import("../_demos/stat-tiles"),
+  },
+  {
     no: "54",
     slug: "summary-panel",
     name: "SummaryPanel · AsidePanel · ActivityPanel",
