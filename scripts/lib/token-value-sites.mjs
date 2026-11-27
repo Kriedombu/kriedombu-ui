@@ -720,7 +720,7 @@ export const SITES = [
     '.kui-toggle[data-selected="true"]',
     "border-width",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "선택은 2px `Highlight` 테두리",
   ],
   [
@@ -792,7 +792,7 @@ export const SITES = [
     ".kui-choice-box",
     "border-radius",
     "4.5px",
-    "docs/명세/05-정한-것.md:395",
+    "docs/명세/05-정한-것.md:396",
     "네모 모서리 4.5",
   ],
   [
@@ -872,7 +872,7 @@ export const SITES = [
     ".kui-filter-box",
     "border-radius",
     "4.5px",
-    "docs/명세/05-정한-것.md:395",
+    "docs/명세/05-정한-것.md:396",
     "네모 모서리 4.5",
   ],
   [
@@ -880,7 +880,7 @@ export const SITES = [
     '.kui-choice[data-selected] .kui-choice-box, .kui-choice[data-indeterminate] .kui-choice-box, .kui-choice-card[data-selected] .kui-choice-card-mark, .kui-choice-card[data-selected], .kui-seg-item[data-selected="true"], .kui-chip[data-on], .kui-chip[aria-current="page"]',
     "border",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "선택은 2px `Highlight` 테두리",
   ],
   [
@@ -888,7 +888,7 @@ export const SITES = [
     '.kui-switch[data-selected="true"] .kui-switch-track',
     "border",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "선택은 2px `Highlight` 테두리",
   ],
   [
@@ -896,7 +896,7 @@ export const SITES = [
     '.kui-filter-line[aria-current="true"]',
     "padding-inline-start",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "지금 줄은 왼쪽 2px 테두리",
   ],
   [
@@ -904,7 +904,7 @@ export const SITES = [
     '.kui-filter-line[aria-current="true"]',
     "border-inline-start",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "지금 줄은 왼쪽 2px 테두리",
   ],
   [
@@ -920,7 +920,7 @@ export const SITES = [
     ".kui-textarea, .kui-grow[data-grow]::after",
     "--_py",
     "7px",
-    "docs/명세/05-정한-것.md:417",
+    "docs/명세/05-정한-것.md:418",
     "여백 7",
   ],
   [
@@ -928,7 +928,7 @@ export const SITES = [
     '.kui-affix[data-kind="text"]',
     "max-width",
     "40%",
-    "docs/명세/05-정한-것.md:223",
+    "docs/명세/05-정한-것.md:224",
     "글 붙임은 부모의 40%까지",
   ],
   [
@@ -976,7 +976,7 @@ export const SITES = [
     ".kui-slider-row",
     "padding-inline",
     "14px",
-    "docs/명세/05-정한-것.md:433",
+    "docs/명세/05-정한-것.md:434",
     "막대 양 끝 14",
   ],
   [
@@ -984,7 +984,7 @@ export const SITES = [
     ".kui-slider .kui-slider-track::before",
     "inset-inline",
     "-14px",
-    "docs/명세/05-정한-것.md:433",
+    "docs/명세/05-정한-것.md:434",
     "막대 양 끝 14도 눌림",
   ],
   [
@@ -992,7 +992,7 @@ export const SITES = [
     '.kui-slider .kui-slider-track[data-fill-start="true"]::after',
     "inset-inline-start",
     "-14px",
-    "docs/명세/05-정한-것.md:433",
+    "docs/명세/05-정한-것.md:434",
     "막대 양 끝 14",
   ],
   [
@@ -1000,7 +1000,7 @@ export const SITES = [
     '.kui-slider .kui-slider-track[data-fill-start="true"]::after',
     "width",
     "14px",
-    "docs/명세/05-정한-것.md:433",
+    "docs/명세/05-정한-것.md:434",
     "막대 양 끝 14",
   ],
   [
@@ -1112,7 +1112,7 @@ export const SITES = [
     ".kui-tab",
     "border",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "선택은 2px `Highlight` 테두리",
   ],
   [
@@ -1144,7 +1144,7 @@ export const SITES = [
     '.kui-nav-row[aria-current="page"]',
     "border-inline-start",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "지금 줄은 왼쪽 2px 테두리",
   ],
   [
@@ -1232,7 +1232,7 @@ export const SITES = [
     '.kui-error[data-variant="page"][data-in-shell]',
     "min-height",
     "420px",
-    "docs/명세/05-정한-것.md:620",
+    "docs/명세/05-정한-것.md:621",
     "셸 안 최소 420",
   ],
   [
@@ -1352,7 +1352,7 @@ export const SITES = [
     '.kui-gallery-thumb[data-selected="true"]',
     "border",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "선택은 2px `Highlight` 테두리",
   ],
   [
@@ -1504,7 +1504,7 @@ export const SITES = [
     ".kui-table-tr[data-current] > .kui-table-td:first-child, .kui-table-item[data-current]",
     "border-inline-start",
     "2px",
-    "docs/명세/05-정한-것.md:196",
+    "docs/명세/05-정한-것.md:197",
     "지금 줄은 왼쪽 2px 테두리",
   ],
   [
@@ -1576,7 +1576,7 @@ export const SITES = [
     '.kui-number-list[data-digits="2"]',
     "padding-inline-start",
     "1ch",
-    "docs/명세/05-정한-것.md:512",
+    "docs/명세/05-정한-것.md:513",
     "두 자리면 +1ch",
   ],
   [
@@ -1584,7 +1584,7 @@ export const SITES = [
     '.kui-number-list[data-digits="3"]',
     "padding-inline-start",
     "2ch",
-    "docs/명세/05-정한-것.md:512",
+    "docs/명세/05-정한-것.md:513",
     "세 자리면 +2ch",
   ],
   [
@@ -1850,5 +1850,29 @@ export const SITES = [
     "240px",
     "research/견본/부품.css:63",
     "minmax(min(100%,240px),1fr)",
+  ],
+  [
+    "overlay.css",
+    ".kui-sticky-name",
+    "flex",
+    "96px",
+    "docs/명세/05-정한-것.md:29",
+    "`flex: 1 1 96px`",
+  ],
+  [
+    "table.css",
+    ".kui-compare-table",
+    "min-width",
+    "480px",
+    "docs/명세/05-정한-것.md:29",
+    "`min-width: 480px`",
+  ],
+  [
+    "text.css",
+    ".kui-section-text",
+    "flex",
+    "12rem",
+    "docs/명세/05-정한-것.md:29",
+    "`flex: 1 1 12rem`",
   ],
 ]

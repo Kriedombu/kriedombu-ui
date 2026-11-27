@@ -74,6 +74,7 @@
     "pkg:app": "node scripts/pkg-app.mjs",
     "check:pkg": "node scripts/check-pkg.mjs",
     "check:token-values": "node scripts/check-token-values.mjs",
+    "token:reline": "node scripts/token-reline.mjs",
     "check:has": "node scripts/check-has.mjs",
     "check:screen-height": "node scripts/check-screen-height.mjs",
     "check:short-classes": "node scripts/check-short-classes.mjs",
