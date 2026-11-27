@@ -5,7 +5,7 @@
 //   ③ 견줌: 짝 표(research/기준-그림/짝.json — 「우리」가 있는 짝만)마다 우리 쪽을 같은 조합으로 찍어 기준과 견준다
 //   조합 48 = 밀도 3 × 테마 4 × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게) — scripts/lib/visual.mjs 머리
 //   좁히기(길면 묶음으로 나눠 돌린다 — 한 묶음 600초 안): PARTS=button,select(부품 slug — 그 짝의 기준만 굽고 대조) ·
-//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_JOBS=4(동시 페이지 수) · VISUAL_SPLIT=4(기준 굽기에서 한 조합을 나누는 토막 수)
+//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_PART=2/4(일감 목록의 토막) · VISUAL_JOBS=4(동시 페이지 수) · VISUAL_SPLIT=4(기준 굽기에서 한 조합을 나누는 토막 수)
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 기준/ · <폴더>/<상태>-<조합>.{우리,diff}.png · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 나눠 돌릴 때는 묶음마다 VISUAL_TMP를 달리 준다
 // - 찍는 법은 기준 그림과 같다(scripts/lib/visual.mjs 머리). 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= + 폭 CSS
@@ -23,7 +23,7 @@ import path from "node:path"
 import { chromium } from "playwright"
 
 import { startServer } from "./lib/server.mjs"
-import { bake, reportVerify, verify } from "./lib/visual-bake.mjs"
+import { bake, partJobs, reportVerify, verify } from "./lib/visual-bake.mjs"
 import {
   JOBS,
   comboKey,
@@ -53,8 +53,13 @@ const RATIO = Number(process.env.RATIO ?? 0.002)
 const SIZE = Number(process.env.SIZE ?? 0)
 const PARTS = process.env.PARTS?.split(",").filter(Boolean)
 
+// VISUAL_PART(기준 굽기의 일감 토막)면 그 토막에 든 짝만 견준다
+const inPart = new Set(partJobs(PARTS).map((j) => `${j.folder}/${j.state}`))
 const pairs = readPairs().짝.filter(
-  (p) => p.우리 && (!PARTS || PARTS.includes(p.slug))
+  (p) =>
+    p.우리 &&
+    (!PARTS || PARTS.includes(p.slug)) &&
+    inPart.has(`${folderOf(p.번호, p.slug)}/${p.상태}`)
 )
 if (PARTS) {
   const known = new Set(readPairs().짝.map((p) => p.slug))

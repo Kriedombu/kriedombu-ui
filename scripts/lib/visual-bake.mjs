@@ -58,6 +58,25 @@ export function jobsOf(slugs) {
   ]
 }
 
+/** VISUAL_PART=<k>/<n> — 일감 목록(jobsOf)을 n토막으로 차례대로 끊어 k번째(1부터)만. 없으면 null */
+export function partOf() {
+  const v = process.env.VISUAL_PART
+  if (!v) return null
+  const m = v.match(/^(\d+)\/(\d+)$/)
+  if (!m || +m[1] < 1 || +m[1] > +m[2])
+    throw new Error(`VISUAL_PART=${v} — <k>/<n>(예: 2/4)`)
+  return { k: +m[1], n: +m[2] }
+}
+
+/** 이번에 굽는 일감 — jobsOf에 VISUAL_PART를 건 것(기계가 바빠 한 조합도 한 명령에 다 찍지 못할 때 나눠 돌린다) */
+export function partJobs(slugs) {
+  const jobs = jobsOf(slugs)
+  const part = partOf()
+  if (!part) return jobs
+  const size = Math.ceil(jobs.length / part.n)
+  return jobs.slice((part.k - 1) * size, part.k * size)
+}
+
 /**
  * 견본을 조합마다 찍어 out에 쓴다. 돌려줌: { files: {경로: {바이트, w, h, sha256}}, texts: {<폴더>/<상태>: 글}, fail: [], chromium, ms }
  * - 조합을 JOBS개 페이지에 나눠 맡긴다. SPLIT(VISUAL_SPLIT · 기본 1)이면 한 조합의 일감을 SPLIT 토막(차례대로 끊음)으로 나눠
@@ -66,7 +85,7 @@ export function jobsOf(slugs) {
 export async function bake({ out, list, slugs, log = console.log }) {
   const t0 = Date.now()
   const { 절: sections } = readPairs()
-  const jobs = jobsOf(slugs)
+  const jobs = partJobs(slugs)
   const size = Math.ceil(jobs.length / SPLIT)
   const units = list.flatMap((c) =>
     Array.from({ length: SPLIT }, (_, k) => ({
@@ -184,7 +203,7 @@ export function verify({ files, list, slugs, shaList = readShaList() }) {
     }
   const keys = new Set(list.map(comboKey))
   const want = new Set(
-    jobsOf(slugs).map((j) => `${j.folder}/${j.state}`.replace(/\s+/g, ""))
+    partJobs(slugs).map((j) => `${j.folder}/${j.state}`.replace(/\s+/g, ""))
   )
   const inScope = (rel) => {
     const m = rel.match(COMBO_RE)
@@ -244,13 +263,18 @@ export function approve({
   const prev = readShaList()
   const sampleSha = sha(readFileSync(SAMPLE_HTML))
   const keys = new Set(list.map(comboKey))
+  // 이번에 구운 일감(VISUAL_PART면 그 토막만)의 줄만 바꾼다
+  const mine = new Set(
+    partJobs().map((j) => `${j.folder}/${j.state}`.replace(/\s+/g, ""))
+  )
   const kept = {}
   if (prev && prev.견본.sha256 === sampleSha) {
     for (const [rel, v] of Object.entries(prev.그림)) {
       const m = rel.match(COMBO_RE)
-      if (m && !keys.has(m[1])) kept[rel] = v
+      const job = m && rel.slice(0, m.index).split(path.sep).join("/")
+      if (m && !(keys.has(m[1]) && mine.has(job))) kept[rel] = v
     }
-  } else if (prev && !all)
+  } else if (prev && (!all || partOf()))
     throw new Error(
       "견본 HTML이 지난 승인과 다르다 — 모든 조합(DENSITY · THEME · WIDTH · RADIUS · COMBOS 없이)을 한 번에 승인한다"
     )

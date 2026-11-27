@@ -3,6 +3,7 @@
 //   찍은 뒤 커밋한 sha256 목록(research/기준-그림/기준.sha256.json)과 바이트까지 같은지 대조한다 — 다르면 「기준이 흔들림」(1)
 //   VISUAL_APPROVE=1이면 대조하지 않고 이번 조합의 줄을 목록에 새로 쓴다 — 사람이 견본을 승인했을 때만
 //   VISUAL_OUT=<폴더>면 그 폴더에 찍는다 · DENSITY · THEME · WIDTH · RADIUS · COMBOS로 조합을 좁힌다(길면 묶음으로 나눠 돌린다) ·
+//   VISUAL_PART=<k>/<n>이면 일감 목록의 k번째 토막만 찍고 그 줄만 대조 · 승인한다(기계가 바빠 한 조합도 한 명령에 다 못 찍을 때) ·
 //   VISUAL_JOBS=<n>이면 n개 페이지가 조합을 나눠 찍는다(기본 1) · VISUAL_SPLIT=<n>이면 한 조합의 일감도 n토막으로 나눈다(폭 360처럼 한 조합이 길 때)
 // 찍는 법 · 조합(48)은 scripts/lib/visual.mjs 머리, 굽기 · 대조 · 승인은 scripts/lib/visual-bake.mjs 머리에 있다
 // - 견본에 없는 그림(올림 · 초점 · 누름 · 열린 창 · 우리 테마 19 가운데 뽑은 15)은 찍지 않는다 — 기준이 될 수 없다
@@ -17,7 +18,13 @@ import {
 } from "node:fs"
 import path from "node:path"
 
-import { approve, bake, reportVerify, verify } from "./lib/visual-bake.mjs"
+import {
+  approve,
+  bake,
+  partOf,
+  reportVerify,
+  verify,
+} from "./lib/visual-bake.mjs"
 import {
   BAKE_DIR,
   DENSITIES,
@@ -51,7 +58,7 @@ for (const dir of readdirSync(OUT)) {
 }
 
 console.log(
-  `기준 굽기: 조합 ${list.length}/${ALL} · 페이지 ${JOBS} → ${OUT}${APPROVE ? " · 승인" : ""}`
+  `기준 굽기: 조합 ${list.length}/${ALL}${partOf() ? ` · 일감 토막 ${partOf().k}/${partOf().n}` : ""} · 페이지 ${JOBS} → ${OUT}${APPROVE ? " · 승인" : ""}`
 )
 const b = await bake({ out: OUT, list })
 writeFileSync(
