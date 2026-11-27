@@ -44,7 +44,8 @@
     "check:screen-height": "node scripts/check-screen-height.mjs",
     "check:short-classes": "node scripts/check-short-classes.mjs",
     "check:overrides": "node scripts/check-overrides.mjs",
-    "check:weights": "node scripts/check-weights.mjs"
+    "check:weights": "node scripts/check-weights.mjs",
+    "check:card-width": "node scripts/check-card-width.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",

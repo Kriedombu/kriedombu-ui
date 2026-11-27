@@ -1,0 +1,145 @@
+// 시스템 검사 4 — 카드 폭(W1-첫일 3절 11 · 판정 3B 「작게 · 보통 · 크게를 고르고 끝까지 채움」 — 40 공통 다 · 40 94 시험 줄)
+// 기준(부모 = 격자를 담은 kui 컨테이너의 안쪽 폭 P, 열 사이 16 고정, auto-fill · 최대 폭 없음):
+//   P ≤ 480: 세 크기 모두 136(05 「40」 26 — 표의 140을 고침) · 481-639: sm 150 · md 200 · lg 212(05 40-1) ·
+//   640 이상: sm 150 · md 200 · lg 240(05 「40」 26 — 표의 1024 이상 270을 고침)
+// 잰다: 견본 앱에서 CardGrid가 있는 쪽마다 두 길 —
+//   가. 그려진 그대로 — 창 320 · 360 · 768 · 1024 · 1280에서 격자마다(견본이 놓은 부모 폭 그대로)
+//   나. 부모 폭을 정해서 — 격자의 뿌리(kui 컨테이너) 폭을 40 94 시험 줄(1168 · 928 · 788 · 640 · 500 · 328)과 경계(480 · 481 · 639 · 1023 · 1024)로
+//       시험이 브라우저 안에서 정함(앱 코드는 그대로 — 견본이 고정 폭 상자에 격자를 둔 곳도 잰다)
+//   격자마다 —
+//   ① 열 수 = max(1, ⌊(P + 16) / (최소 + 16)⌋) ② 칸 폭 = (P − 16(n − 1)) / n(끝까지 채움 · ±0.5) — 칸이 최소보다 좁지 않음
+//   ③ 열 사이 16 ④ 칸 안의 카드가 칸 폭을 채움(±0.5)
+// 환경: ONLY=slug,… · KUI_BASE
+import { chromium } from "playwright"
+
+import { startServer } from "./lib/server.mjs"
+
+const MIN = (size, P) =>
+  P <= 480
+    ? 136
+    : P < 640
+      ? { sm: 150, md: 200, lg: 212 }[size]
+      : { sm: 150, md: 200, lg: 240 }[size]
+const PARENTS = [1168, 928, 788, 640, 500, 328, 480, 481, 639, 1023, 1024]
+const GAP = 16
+const VIEWPORTS = [320, 360, 768, 1024, 1280]
+
+const only = process.env.ONLY?.split(",").filter(Boolean)
+const server = process.env.KUI_BASE
+  ? { base: process.env.KUI_BASE, stop() {} }
+  : await startServer("CARDS_PORT")
+const bad = []
+let measured = 0
+const pagesWith = []
+try {
+  const browser = await chromium.launch()
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    locale: "ko-KR",
+  })
+  const page = await ctx.newPage()
+  await page.goto(server.base)
+  const all = await page
+    .locator('a[href^="/parts/"]')
+    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  const slugs = all.filter((s) => !only || only.includes(s))
+  if (!slugs.length) throw new Error("견본 쪽이 없다")
+  for (const slug of slugs) {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+    const grids = await page.locator('[data-slot="card-grid"]').count()
+    if (!grids) continue
+    pagesWith.push(`${slug}(${grids})`)
+    const runs = [
+      ...VIEWPORTS.map((vw) => ({ vw, force: null, how: `창 ${vw}` })),
+      ...PARENTS.map((p) => ({ vw: 1280, force: p, how: `부모 ${p}` })),
+    ]
+    for (const { vw, force, how } of runs) {
+      await page.setViewportSize({ width: vw, height: 900 })
+      await page.evaluate((force) => {
+        for (const box of document.querySelectorAll(
+          '[data-slot="card-grid"]'
+        )) {
+          box.style.width = force === null ? "" : `${force}px`
+          box.style.maxWidth = force === null ? "" : "none"
+          box.style.flex = force === null ? "" : "none"
+        }
+      }, force)
+      await page.waitForTimeout(60)
+      const rows = await page.evaluate(() =>
+        [...document.querySelectorAll('[data-slot="card-grid"] > ul')].map(
+          (ul) => {
+            const lis = [...ul.children].filter(
+              (li) => li.getBoundingClientRect().width
+            )
+            const top = lis[0]?.getBoundingClientRect().top
+            const first = lis.filter(
+              (li) => Math.abs(li.getBoundingClientRect().top - top) < 1
+            )
+            return {
+              id:
+                ul.closest("[data-testid]")?.dataset.testid ??
+                ul.closest("section[id]")?.id ??
+                "",
+              size: ul.dataset.size,
+              P: ul.clientWidth,
+              items: lis.length,
+              cols: first.length,
+              widths: first.map((li) => li.getBoundingClientRect().width),
+              gap: parseFloat(getComputedStyle(ul).columnGap),
+              fill: lis
+                .map((li) => {
+                  const c = li.firstElementChild
+                  return c
+                    ? li.getBoundingClientRect().width -
+                        c.getBoundingClientRect().width
+                    : 0
+                })
+                .filter((d) => Math.abs(d) > 0.5),
+            }
+          }
+        )
+      )
+      for (const g of rows) {
+        measured++
+        const at = `${slug} [${g.id || "격자"}] ${g.size} · ${how} · 부모 ${g.P.toFixed(1)}`
+        const m = MIN(g.size, g.P)
+        const n = Math.max(
+          1,
+          Math.floor((g.P + GAP) / (Math.min(m, g.P) + GAP))
+        )
+        const w = (g.P - GAP * (n - 1)) / n
+        const cols = Math.min(n, g.items)
+        if (g.cols !== cols)
+          bad.push(`${at} — 열 ${g.cols} ≠ ${cols}(최소 ${m})`)
+        const off = g.widths.filter((x) => Math.abs(x - w) > 0.5)
+        if (off.length)
+          bad.push(
+            `${at} — 칸 폭 ${off.map((x) => x.toFixed(1)).join(" · ")} ≠ ${w.toFixed(1)}(최소 ${m} · ${n}열)`
+          )
+        if (g.items > 1 && Math.abs(g.gap - GAP) > 0.01)
+          bad.push(`${at} — 열 사이 ${g.gap} ≠ ${GAP}`)
+        if (g.fill.length)
+          bad.push(
+            `${at} — 칸을 채우지 않은 카드 ${g.fill.length}장(차 ${g.fill.map((d) => d.toFixed(1)).join(" · ")})`
+          )
+      }
+    }
+  }
+  await browser.close()
+} finally {
+  server.stop()
+}
+if (!measured) {
+  console.error("카드 폭 검사 실패 — 잰 격자가 없다(견본에 CardGrid가 있는가)")
+  process.exit(1)
+}
+if (bad.length) {
+  console.error(`카드 폭 검사 실패 ${bad.length}건`)
+  for (const b of bad) console.error(`- ${b}`)
+  console.error(`잰 격자 ${measured}번 · 쪽 ${pagesWith.join(" · ")}`)
+  process.exit(1)
+}
+console.log(
+  `카드 폭 검사 통과 — 부모 ${PARENTS.join(" · ")} × 격자 · 잰 번 ${measured} · 쪽 ${pagesWith.join(" · ")}`
+)
