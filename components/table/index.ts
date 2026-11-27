@@ -13,6 +13,13 @@ export {
   type DetailItem,
   type DetailListProps,
 } from "./DetailList.tsx"
+export { List, ListRow, type ListProps, type ListRowProps } from "./List.tsx"
+export { Timeline, type TimelineItem, type TimelineProps } from "./Timeline.tsx"
+export {
+  TotalsList,
+  type TotalsItem,
+  type TotalsListProps,
+} from "./TotalsList.tsx"
 export { Pagination, pageWindow, type PaginationProps } from "./Pagination.tsx"
 export { RowMenu, type RowMenuItem, type RowMenuProps } from "./RowMenu.tsx"
 export type { Column, SortDirection, TableSort } from "./table-types.ts"

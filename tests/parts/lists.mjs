@@ -1,0 +1,879 @@
+// 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 시험 줄 · UC-42 · 44 · 45 · 46
+const css = (t, sel, p) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((e, q) => getComputedStyle(e)[q], p)
+const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
+
+export default [
+  {
+    slug: "list",
+    tests: {
+      "꼴 셋 — plain 위 선 + 줄 아래 선 · card 테두리 + 모서리 · flush 테두리 없음 · 글 크기(UC-42-01)":
+        async (t) => {
+          for (const [d, py, cp] of [
+            ["compact", "8px", "12px"],
+            ["regular", "12px", "16px"],
+            ["roomy", "12px", "24px"],
+          ]) {
+            await t.open({ density: d })
+            t.eq(
+              await css(t, '[data-testid="plain"] .kui-rows', "borderTopWidth"),
+              "1px",
+              "plain 위 선"
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="plain"] .kui-rows-item',
+                "borderBottomWidth"
+              ),
+              "1px",
+              "plain 줄 아래"
+            )
+            t.eq(
+              await css(t, '[data-testid="plain"] .kui-rows-row', "paddingTop"),
+              py,
+              `${d} 줄 여백`
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="plain"] .kui-rows-row',
+                "paddingLeft"
+              ),
+              "0px",
+              "plain 좌우 0"
+            )
+            t.eq(
+              await css(t, '[data-testid="card"] .kui-rows', "borderTopWidth"),
+              "1px",
+              "card 테두리"
+            )
+            t.eq(
+              await css(t, '[data-testid="card"] .kui-rows-row', "paddingLeft"),
+              cp,
+              `${d} card 여백`
+            )
+            t.eq(
+              await css(t, '[data-testid="flush"] .kui-rows', "borderTopWidth"),
+              "0px",
+              "flush 테두리 없음"
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="flush"] .kui-rows-row',
+                "paddingLeft"
+              ),
+              "0px",
+              "flush 좌우 0"
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="one"] .kui-rows-item',
+                "borderTopWidth"
+              ),
+              "0px",
+              "한 줄이면 줄 사이 선 없음"
+            )
+          }
+          t.eq(
+            await css(t, '[data-testid="plain"] .kui-rows-title', "fontWeight"),
+            "500",
+            "이름 500"
+          )
+          t.eq(
+            await css(
+              t,
+              '[data-testid="plain"] .kui-rows-meta[data-strong]',
+              "fontWeight"
+            ),
+            "600",
+            "열쇠 금액 600"
+          )
+          t.eq(
+            await css(t, '[data-testid="plain"] .kui-rows-desc', "fontSize"),
+            "14px",
+            "보조 --x(넉넉 14)"
+          )
+        },
+      "누르는 줄 — 누르는 자리 = 줄 전체 · plain 올림 row-hover · card 바탕 press · 올림 sel · 읽는 card 줄 surface(UC-42-02)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          const row = '[data-testid="card"] a.kui-rows-row'
+          t.eq(
+            await css(t, row, "backgroundColor"),
+            await t.token(row, "press"),
+            "card press"
+          )
+          const item = await t.rect('[data-testid="card"] .kui-rows-item')
+          const link = await t.rect(row)
+          t.eq([link.w, link.h], [item.w, item.h], "링크 = 줄 전체")
+          await t.page.locator(row).first().hover()
+          await t.wait(150)
+          t.eq(
+            await css(t, row, "backgroundColor"),
+            await t.token(row, "sel"),
+            "card 올림 sel"
+          )
+          const plain = '[data-testid="plain"] a.kui-rows-row'
+          await t.page.locator(plain).first().hover()
+          await t.wait(150)
+          t.eq(
+            await css(t, plain, "backgroundColor"),
+            await t.token(plain, "row-hover"),
+            "plain 올림"
+          )
+          const read = '[data-testid="read-card"] .kui-rows-row'
+          t.eq(
+            await css(t, read, "backgroundColor"),
+            await t.token(read, "surface"),
+            "읽는 줄 surface"
+          )
+          await t.page.locator(plain).first().hover()
+          await t.page.mouse.down()
+          await t.wait(100)
+          t.eq(
+            await css(t, plain, "backgroundColor"),
+            await t.token(plain, "sel"),
+            "누름 sel(05 30-13)"
+          )
+          await t.page.mouse.up()
+          await t.page.waitForURL(/o=1/)
+        },
+      "키보드 — 링크 줄마다 멈춤 · 초점 2 안쪽 -2 · Enter 이동(UC-42-03)":
+        async (t) => {
+          await t.open()
+          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 초점과 Enter만 잰다
+          if (t.engine === "webkit") {
+            await t.page
+              .locator('[data-testid="card"] a.kui-rows-row')
+              .nth(1)
+              .focus()
+            await t.page.keyboard.press("Enter")
+            await t.page.waitForURL(/o=2/)
+            return
+          }
+          await t.page
+            .locator('[data-testid="card"] a.kui-rows-row')
+            .first()
+            .focus()
+          await t.page.keyboard.press("Shift+Tab")
+          await t.page.keyboard.press("Tab")
+          const sel = '[data-testid="card"] a.kui-rows-row'
+          t.eq(await css(t, sel, "outlineWidth"), "2px", "고리")
+          t.eq(await css(t, sel, "outlineOffset"), "-2px", "안쪽")
+          await t.page.keyboard.press("Tab")
+          t.eq(
+            await t.page.evaluate(() =>
+              document.activeElement?.getAttribute("href")
+            ),
+            "/parts/list?o=2",
+            "다음 줄"
+          )
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForURL(/o=2/)
+        },
+      "공지 — 이름 있는 목록 · 안 읽음 점 6px · 600 · 숨은 글 · 이름만 링크(UC-42-04 · 07)":
+        async (t) => {
+          await t.open()
+          const snap = await t.page
+            .locator('[data-testid="notice"]')
+            .ariaSnapshot()
+          t.ok(/list "공지사항"/.test(snap), `이름 ${snap.split("\n")[0]}`)
+          t.ok(
+            /안 읽음/.test(snap) && /설 연휴 배송 일정 안내/.test(snap),
+            "안 읽음이 읽힘"
+          )
+          const title = '[data-testid="unread"] .kui-rows-title'
+          t.eq(await css(t, title, "fontWeight"), "600", "안 읽음 600")
+          t.eq(
+            await t.page
+              .locator(title)
+              .evaluate((e) => [
+                getComputedStyle(e, "::before").width,
+                getComputedStyle(e, "::before").backgroundColor,
+              ]),
+            ["6px", await t.token(title, "foreground")],
+            "점"
+          )
+          const link = '[data-testid="read"] .kui-rows-title-link'
+          t.eq(
+            await css(t, link, "textDecorationLine"),
+            "none",
+            "평소 밑줄 없음"
+          )
+          await t.page.locator(link).hover()
+          t.eq(
+            await css(t, link, "textDecorationLine"),
+            "underline",
+            "올리면 밑줄"
+          )
+          t.eq(await css(t, link, "textUnderlineOffset"), "4px", "띄움 4")
+          t.eq(
+            await t.page.locator('[data-testid="read"] a').count(),
+            1,
+            "이름만 링크"
+          )
+          t.ok(
+            (await t.rect('[data-testid="unread"] .kui-rows-badge')).x <
+              (await t.rect(title)).x,
+            "배지는 이름 앞"
+          )
+        },
+      "상태 글 · 빈 자리 · 색만이 아닌 글과 아이콘(UC-42-05 · 09)": async (
+        t
+      ) => {
+        await t.open()
+        t.eq(
+          await css(t, '[data-testid="full"] .kui-rows-note', "color"),
+          await t.token('[data-testid="full"]', "warning-soft-foreground"),
+          "주의 색"
+        )
+        t.eq(
+          await t.page
+            .locator(
+              '[data-testid="danger"] .kui-rows-note svg[data-kind="danger"]'
+            )
+            .count(),
+          1,
+          "위험 ×"
+        )
+        t.eq(
+          await t.page
+            .locator('[data-testid="bare"] .kui-rows-main > *')
+            .count(),
+          1,
+          "없는 자리는 그리지 않음"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="bare"] .kui-rows-meta').count(),
+          0,
+          "값 없음"
+        )
+      },
+      "부모 561 · 560은 한 줄, 559 · 360은 값이 다음 줄(사이 4) · 긴 글 넘침 0(UC-42-06)":
+        async (t) => {
+          await t.open()
+          for (const [w, wrap] of [
+            [561, false],
+            [560, false],
+            [559, true],
+            [360, true],
+          ]) {
+            const title = await t.rect(`[data-testid="w-${w}"] .kui-rows-main`)
+            const meta = await t.rect(`[data-testid="w-${w}"] .kui-rows-meta`)
+            t.eq(meta.y >= title.bottom - 0.5, wrap, `${w} 다음 줄`)
+            if (wrap) t.near(meta.y - title.bottom, 4, 0.5, `${w} 사이 4`)
+          }
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+          }
+        },
+      "줄 0개 — 기본 빈 글 · 앱의 글(05 30-14 · UC-42-08)": async (t) => {
+        await t.open()
+        t.eq(
+          await t.page
+            .locator('[data-testid="empty"] .kui-empty-title')
+            .textContent(),
+          "표시할 항목이 없습니다",
+          "기본"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="empty"] ul').count(),
+          0,
+          "빈 ul 없음"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="empty-app"] p').textContent(),
+          "담은 상품이 없습니다.",
+          "앱의 글"
+        )
+      },
+      "자바스크립트 끔 — 서버가 그린 링크로 이동(UC-42-10)": noJs(async (t) => {
+        await t.page.goto(`${t.base}/parts/list`, { waitUntil: "load" })
+        await t.page
+          .locator('[data-testid="card"] a.kui-rows-row')
+          .first()
+          .click()
+        await t.page.waitForURL(/o=1/)
+      }),
+    },
+  },
+  {
+    slug: "detail-list",
+    tests: {
+      "auto — 판 밖 boxed · 판 안 lined(서버에서 CSS로 · UC-44-02)": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        const out = '[data-testid="auto-out"]'
+        const inn = '[data-testid="auto-in"]'
+        t.eq(await css(t, out, "borderTopWidth"), "1px", "밖 테두리")
+        t.eq(
+          await css(t, `${out} dt`, "backgroundColor"),
+          await t.token(out, "surface-secondary"),
+          "밖 이름 칸 회색"
+        )
+        t.eq(await css(t, `${out} dt`, "paddingLeft"), "12px", "밖 칸 여백 12")
+        t.eq(await css(t, `${out} dt`, "paddingTop"), "8px", "밖 위아래 8")
+        t.eq(await css(t, inn, "borderTopWidth"), "0px", "안 테두리 없음")
+        t.eq(
+          await css(t, `${inn} dt`, "backgroundColor"),
+          "rgba(0, 0, 0, 0)",
+          "안 회색 칸 없음"
+        )
+        t.eq(await css(t, `${inn} dt`, "paddingLeft"), "0px", "안 이름 좌 0")
+        t.eq(
+          await css(t, `${inn} dt`, "borderBottomColor"),
+          await t.token(inn, "separator"),
+          "안 줄 사이 separator"
+        )
+        t.eq(
+          await css(
+            t,
+            `${inn} .kui-detail-row:last-child dd`,
+            "borderBottomWidth"
+          ),
+          "0px",
+          "마지막 줄 선 없음"
+        )
+        t.eq(
+          await css(t, '[data-testid="one"] dd', "borderBottomWidth"),
+          "0px",
+          "한 줄 lined 선 없음"
+        )
+      },
+      "이름 끝에서 값까지 lined 12 · boxed 24 이하 · 긴 이름은 40% 이하(UC-44-03 · 명세 시험)":
+        async (t) => {
+          await t.open()
+          const gap = async (id) => {
+            const r = t.page
+              .locator(`[data-testid="${id}"] .kui-detail-row`)
+              .first()
+            return r.evaluate((row) => {
+              const dt = row.querySelector("dt")
+              const range = document.createRange()
+              range.selectNodeContents(dt)
+              const end = range.getBoundingClientRect().right
+              const dd = row.querySelector(".kui-detail-text")
+              const r2 = document.createRange()
+              r2.selectNodeContents(dd)
+              return r2.getBoundingClientRect().left - end
+            })
+          }
+          t.near(await gap("lined"), 12, 0.6, "lined 12")
+          t.ok((await gap("boxed")) <= 24.6, `boxed ${await gap("boxed")}`)
+          for (const id of ["long-boxed", "long-lined"]) {
+            const all = (await t.rect(`[data-testid="${id}"]`)).w
+            const dt = (await t.rect(`[data-testid="${id}"] dt`)).w
+            t.ok(dt <= all * 0.4 + 0.5, `${id} 이름 칸 ${dt} / ${all}`)
+          }
+          t.ok(
+            (await t.rect('[data-testid="long-boxed"] dt')).w <= 160.5,
+            "boxed 160 이하"
+          )
+        },
+      "빈 값 「—」 · 0 · 「없음」 · 풀이 · 줄 끝 동작 · 단추는 다음 줄(UC-44-04 · 06)":
+        async (t) => {
+          await t.open()
+          for (const id of ["v-null", "v-undef", "v-empty"])
+            t.eq(
+              await t.page
+                .locator(`[data-testid="${id}"] .kui-detail-text`)
+                .textContent(),
+              "—",
+              id
+            )
+          t.eq(
+            await t.page
+              .locator('[data-testid="v-zero"] .kui-detail-text')
+              .textContent(),
+            "0",
+            "0"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="v-none"] .kui-detail-text')
+              .textContent(),
+            "없음",
+            "없음"
+          )
+          t.eq(
+            await css(t, '[data-testid="v-note"] .kui-detail-note', "color"),
+            await t.token('[data-testid="v-note"]', "muted"),
+            "풀이 muted"
+          )
+          const val = await t.rect('[data-testid="v-action"] .kui-detail-value')
+          const act = await t.rect(
+            '[data-testid="v-action"] .kui-detail-action'
+          )
+          t.near(act.right, val.right - 12, 0.6, "동작은 값 오른쪽 끝")
+          const text = await t.page
+            .locator('[data-testid="v-button"] .kui-detail-text')
+            .evaluate((e) => {
+              // 첫 줄 상자의 아래 = 글 칸 위 + 줄 높이
+              return (
+                e.getBoundingClientRect().top +
+                parseFloat(getComputedStyle(e).lineHeight)
+              )
+            })
+          const btn = await t.rect('[data-testid="v-button"] .kui-button')
+          t.near(btn.y - text, 8, 0.6, "단추는 다음 줄 사이 8")
+          const dt = await t.rect('[data-testid="v-button"] dt')
+          const dd = await t.rect('[data-testid="v-button"] .kui-detail-text')
+          // 이름 칸과 값 칸은 같은 여백(8) 안에서 첫 줄이 시작한다
+          t.near(dt.y + 8, dd.y, 0.6, "이름과 첫 줄이 같은 높이")
+        },
+      "긴 값 줄바꿈 · 넘침 0 · 360 · 320(UC-44-05)": async (t) => {
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w}`)
+        }
+      },
+      "stack은 639에서 한 열 · 640에서 두 칸 · two는 639에서도 두 칸(UC-44-07)":
+        async (t) => {
+          await t.open()
+          const cols = (id) =>
+            t.page
+              .locator(`[data-testid="${id}"]`)
+              .evaluate(
+                (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length
+              )
+          t.eq(await cols("stack-639"), 1, "stack 639")
+          t.eq(await cols("stack-640"), 2, "stack 640")
+          t.eq(await cols("two-639"), 2, "two 639")
+          const dt = await t.rect('[data-testid="stack-639"] dt')
+          const dd = await t.rect('[data-testid="stack-639"] dd')
+          t.ok(dd.y >= dt.bottom - 0.5, "이름 아래 값")
+        },
+      "columns — 640부터 세 칸 · 639는 한 칸씩 · 넷은 900부터 네 칸 · 899는 둘(05 30-21 · UC-44-08)":
+        async (t) => {
+          await t.open()
+          const cols = (id) =>
+            t.page
+              .locator(`[data-testid="${id}"]`)
+              .evaluate(
+                (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length
+              )
+          t.eq(await cols("col-640"), 3, "640")
+          t.eq(await cols("col-639"), 1, "639")
+          t.eq(await cols("col-900"), 4, "900")
+          t.eq(await cols("col-899"), 2, "899")
+          t.eq(
+            await css(
+              t,
+              '[data-testid="col-640"] .kui-detail-row',
+              "paddingTop"
+            ),
+            "12px",
+            "칸 여백 12"
+          )
+          t.eq(
+            await css(t, '[data-testid="col-640"] .kui-detail-row', "rowGap"),
+            "4px",
+            "이름과 값 사이 4"
+          )
+        },
+      "bare 사이 16 · 6 · nameWidth가 같으면 값의 시작이 같은 세로줄(UC-44-09)":
+        async (t) => {
+          await t.open()
+          t.eq(await css(t, '[data-testid="bare"]', "columnGap"), "16px", "16")
+          t.eq(await css(t, '[data-testid="bare"]', "rowGap"), "6px", "6")
+          const a = await t.rect('[data-testid="fixed-a"] dd')
+          const b = await t.rect('[data-testid="fixed-b"] dd')
+          const ab = await t.rect('[data-testid="fixed-a"]')
+          const bb = await t.rect('[data-testid="fixed-b"]')
+          t.near(a.x - ab.x, b.x - bb.x, 0.5, "값 시작")
+        },
+      "dl · dt · dd로 읽힘 · 자식 DetailRow도 같음 · 0줄 · 인쇄에서 감추는 줄(UC-44-01 · 10 · 11)":
+        async (t) => {
+          await t.open()
+          t.eq(
+            await t.page
+              .locator('[data-testid="values"]')
+              .evaluate((e) => e.tagName),
+            "DL",
+            "dl"
+          )
+          t.eq(
+            await t.page.locator('[data-testid="values"] dt').count(),
+            8,
+            "자식 줄"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="empty"] .kui-empty-title')
+              .textContent(),
+            "표시할 항목이 없습니다",
+            "0줄"
+          )
+          await t.page.emulateMedia({ media: "print" })
+          const memo = t.page
+            .locator('[data-testid="auto-out"] .kui-detail-row')
+            .nth(4)
+          t.eq(
+            await memo.evaluate((e) => getComputedStyle(e).display),
+            "none",
+            "배송 메모 감춤"
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="auto-out"] .kui-detail-row')
+              .nth(3)
+              .isVisible(),
+            "나머지는 있음"
+          )
+        },
+    },
+  },
+  {
+    slug: "totals-list",
+    tests: {
+      "값 오른쪽 끝이 같음 · 고른 폭 · 합계 크기 · 선 위아래 8(UC-45-01 · 07)":
+        async (t) => {
+          for (const [d, b, s] of [
+            ["compact", "14px", "16px"],
+            ["regular", "16px", "18px"],
+            ["roomy", "16px", "20px"],
+          ]) {
+            await t.open({ density: d })
+            const rights = await t.page
+              .locator('[data-testid="basic"] .kui-totals-value')
+              .evaluateAll((a) =>
+                a
+                  .slice(0, 4)
+                  .map((e) => Math.round(e.getBoundingClientRect().right))
+              )
+            t.eq(new Set(rights).size, 1, `${d} 오른쪽 끝`)
+            t.eq(
+              await css(
+                t,
+                '[data-testid="basic"] .kui-totals-value',
+                "fontVariantNumeric"
+              ),
+              "tabular-nums",
+              "고른 폭"
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="basic"] .kui-totals-value',
+                "fontSize"
+              ),
+              b,
+              `${d} 값 --b`
+            )
+            const tot = '[data-testid="basic"] [data-total] .kui-totals-value'
+            t.eq(await css(t, tot, "fontSize"), s, `${d} 합계 --s`)
+            t.eq(await css(t, tot, "fontWeight"), "600", "600")
+            t.eq(
+              await css(t, '[data-testid="basic"] [data-total]', "paddingTop"),
+              "8px",
+              "선 아래 8"
+            )
+            t.eq(
+              await css(t, '[data-testid="basic"]', "rowGap"),
+              "8px",
+              "줄 사이 · 선 위 8"
+            )
+          }
+          const r = await t.page
+            .locator('[data-testid="basic"]')
+            .evaluate((e) => [
+              e.tagName,
+              e.querySelectorAll("dt").length,
+              e.lastElementChild.querySelector("dt").textContent,
+            ])
+          t.eq(r, ["DL", 4, "합계"], "dl · 합계가 마지막 짝(UC-45-02)")
+          t.ok(
+            (await t.rect('[data-testid="basic"] .kui-totals-note')).y >
+              (
+                await t.rect(
+                  '[data-testid="basic"] [data-total] .kui-totals-name'
+                )
+              ).y,
+            "보조 줄은 합계 아래"
+          )
+        },
+      "360 · 320 — 큰 금액 넘침 0 · 이름과 겹치면 값이 다음 줄 오른쪽 · 금액 안에서 끊기지 않음(UC-45-04)":
+        async (t) => {
+          await t.open()
+          for (const w of [360, 320]) {
+            const box = await t.rect(`[data-testid="big-${w}"]`)
+            const vals = t.page.locator(
+              `[data-testid="big-${w}"] .kui-totals-value`
+            )
+            for (let i = 0; i < 3; i++) {
+              const v = await vals.nth(i).boundingBox()
+              t.ok(v.x + v.width <= box.right + 0.5, `${w} ${i} 넘침`)
+              t.near(v.x + v.width, box.right, 0.6, `${w} ${i} 오른쪽 끝`)
+              t.ok(v.height < 30, `${w} ${i} 한 줄`)
+            }
+          }
+          const name = await t.rect('[data-testid="big-320"] .kui-totals-name')
+          const val = await t.rect('[data-testid="big-320"] .kui-totals-value')
+          t.ok(val.y >= name.bottom - 0.5, "긴 이름이면 값이 다음 줄")
+        },
+      "합계만이면 위 선 없음 · 다시 세는 중 높이 변화 0 · 줄도 합계도 없으면 빈 글(UC-45-05 · 06 · 05 30-14)":
+        async (t) => {
+          await t.open()
+          t.eq(
+            await css(
+              t,
+              '[data-testid="alone"] [data-total]',
+              "borderTopWidth"
+            ),
+            "0px",
+            "선 없음"
+          )
+          const busy = await t.rect('[data-testid="busy"] [data-total]')
+          const alone = await t.rect('[data-testid="alone"] [data-total]')
+          t.ok(
+            Math.abs(busy.h - 9 - alone.h) <= 0.5, // 선 위 여백 8 + 선 1
+            `도는 표시로 줄이 높아지지 않음 ${busy.h}`
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="empty"] .kui-empty-title')
+              .textContent(),
+            "표시할 항목이 없습니다",
+            "빈 글"
+          )
+        },
+    },
+  },
+  {
+    slug: "timeline",
+    tests: {
+      "점 8 강조색 · 잇는 선 2 border · 마지막 뒤 선 없음 · 때 --x muted 고른 폭(UC-46-01)":
+        async (t) => {
+          for (const [d, k] of [
+            ["compact", "8px"],
+            ["regular", "12px"],
+            ["roomy", "16px"],
+          ]) {
+            await t.open({ density: d, theme: "web" })
+            const dot = '[data-testid="dots"] .kui-timeline-dot'
+            t.eq((await t.rect(dot)).w, 8, "점 8")
+            t.eq(
+              await css(t, dot, "backgroundColor"),
+              await t.token(dot, "accent"),
+              "강조색(05 30-2)"
+            )
+            t.eq(
+              await css(
+                t,
+                '[data-testid="dots"] .kui-timeline-item',
+                "paddingBottom"
+              ),
+              k,
+              `${d} 줄 사이`
+            )
+          }
+          const line = await t.page
+            .locator('[data-testid="dots"] .kui-timeline-item')
+            .first()
+            .evaluate((e) => [
+              getComputedStyle(e, "::after").borderLeftWidth,
+              getComputedStyle(e, "::after").borderLeftColor,
+            ])
+          t.eq(
+            line,
+            ["2px", await t.token('[data-testid="dots"]', "border")],
+            "잇는 선"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="dots"] .kui-timeline-item')
+              .last()
+              .evaluate((e) => getComputedStyle(e, "::after").content),
+            "none",
+            "마지막 뒤 없음"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="one"] .kui-timeline-item')
+              .evaluate((e) => getComputedStyle(e, "::after").content),
+            "none",
+            "하나면 선 없음"
+          )
+          const when = '[data-testid="dots"] time'
+          t.eq(
+            await css(t, when, "color"),
+            await t.token(when, "muted"),
+            "때 muted"
+          )
+          t.eq(
+            await css(t, when, "fontVariantNumeric"),
+            "tabular-nums",
+            "고른 폭"
+          )
+        },
+      "넘긴 차례 그대로 · ol · 점과 선은 읽지 않음 · time dateTime · 되돌아감은 글로(UC-46-02 · 03 · 08)":
+        async (t) => {
+          await t.open()
+          const a = await t.page
+            .locator('[data-testid="dots"] .kui-timeline-text')
+            .allTextContents()
+          const b = await t.page
+            .locator('[data-testid="reverse"] .kui-timeline-text')
+            .allTextContents()
+          t.eq(b, [...a].reverse(), "부품이 뒤집지 않음")
+          const snap = await t.page
+            .locator('[data-testid="dots"]')
+            .ariaSnapshot()
+          t.ok(/list "주문 진행 이력"/.test(snap), "이름 있는 목록")
+          t.eq(
+            await t.page
+              .locator('[data-testid="dots"]')
+              .evaluate((e) => e.tagName),
+            "OL",
+            "ol"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="dots"] .kui-timeline-mark')
+              .first()
+              .getAttribute("aria-hidden"),
+            "true",
+            "표시 감춤"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="dots"] time')
+              .first()
+              .getAttribute("datetime"),
+            "2026-11-21T09:12:00+09:00",
+            "ISO"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="dots"] time')
+              .first()
+              .textContent(),
+            "2026.11.21 09:12",
+            "보이는 날짜"
+          )
+          t.ok(
+            /되돌아갔습니다 담당자 정정/.test(snap.replace(/\s+/g, " ")),
+            "되돌아감 + 정정은 글로"
+          )
+        },
+      "글 세 줄에서도 점이 첫 줄 가운데 · 넘침 0(UC-46-05)": async (t) => {
+        await t.open()
+        const dot = await t.rect('[data-testid="long"] .kui-timeline-dot')
+        const text = await t.page
+          .locator('[data-testid="long"] .kui-timeline-text')
+          .first()
+          .evaluate((e) => {
+            const lh = parseFloat(getComputedStyle(e).lineHeight)
+            return {
+              top: e.getBoundingClientRect().top,
+              lh,
+              h: e.getBoundingClientRect().height,
+            }
+          })
+        t.ok(text.h >= text.lh * 3 - 1, "세 줄 이상")
+        t.near(dot.y + dot.h / 2, text.top + text.lh / 2, 0.6, "첫 줄 가운데")
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w}`)
+        }
+      },
+      "활동 — 얼굴 정사각 · 모서리 8 · 첫 글자 · 사람 이름 500 · 「누가」 없으면 점 · 빈 이름은 사람 그림(UC-46-06 · 05 30-22)":
+        async (t) => {
+          for (const [d, size] of [
+            ["compact", 36],
+            ["regular", 44],
+            ["roomy", 44],
+          ]) {
+            await t.open({ density: d })
+            const f = await t.rect(
+              '[data-testid="activity"] .kui-timeline-face'
+            )
+            t.eq([f.w, f.h], [size, size], `${d} 얼굴`)
+          }
+          t.eq(
+            await css(
+              t,
+              '[data-testid="activity"] .kui-timeline-face',
+              "borderTopLeftRadius"
+            ),
+            "8px",
+            "모서리 8"
+          )
+          const faces = await t.page
+            .locator('[data-testid="activity"] .kui-timeline-face')
+            .allTextContents()
+          t.eq(faces.slice(0, 2), ["김", "박"], "빈칸을 뗀 첫 글자")
+          t.eq(
+            await t.page
+              .locator('[data-testid="activity"] .kui-timeline-item')
+              .nth(2)
+              .locator(".kui-timeline-dot")
+              .count(),
+            1,
+            "「누가」 없으면 점"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="activity"] .kui-timeline-item')
+              .nth(3)
+              .locator(".kui-timeline-face svg")
+              .count(),
+            1,
+            "빈 이름은 사람 그림"
+          )
+          t.eq(
+            await css(
+              t,
+              '[data-testid="activity"] .kui-timeline-who',
+              "fontWeight"
+            ),
+            "500",
+            "이름 500"
+          )
+          t.ok(
+            /list "활동"/.test(
+              await t.page.locator('[data-testid="activity"]').ariaSnapshot()
+            ),
+            "aria-labelledby"
+          )
+        },
+      "0개는 기본 글 · 100개 모두(UC-46-04)": async (t) => {
+        await t.open()
+        t.eq(
+          await t.page
+            .locator('[data-testid="empty"] .kui-empty-title')
+            .textContent(),
+          "아직 기록이 없습니다.",
+          "빈 글"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="many"] li').count(),
+          100,
+          "100"
+        )
+      },
+      "자바스크립트 끔 — 글 · 때가 있음(UC-46-10)": noJs(async (t) => {
+        await t.page.goto(`${t.base}/parts/timeline`, { waitUntil: "load" })
+        t.eq(await t.page.locator('[data-testid="dots"] li').count(), 4, "줄")
+        t.eq(
+          await t.page
+            .locator('[data-testid="empty"] .kui-empty-title')
+            .textContent(),
+          "아직 기록이 없습니다.",
+          "서버의 기본 글"
+        )
+      }),
+    },
+  },
+]
