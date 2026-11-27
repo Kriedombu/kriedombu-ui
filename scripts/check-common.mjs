@@ -28,9 +28,20 @@ try {
   const browser = await chromium.launch()
   const home = await browser.newPage()
   await home.goto(server.base)
-  const all = await home
+  // 부품 쪽(/parts/<slug>)과 견본 화면 · 틀(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
+  const parts = await home
     .locator('a[href^="/parts/"]')
     .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  const screens = await home
+    .locator("a[data-screen]")
+    .evaluateAll((a) =>
+      a.map((x) => [x.getAttribute("data-screen"), x.getAttribute("href")])
+    )
+  const pathOf = new Map([
+    ...parts.map((s) => [s, `/parts/${s}`]),
+    ...screens.map(([s, href]) => [s, href]),
+  ])
+  const all = [...pathOf.keys()]
   const unknown = (only ?? []).filter((s) => !all.includes(s))
   if (unknown.length) throw new Error(`없는 이름 ${unknown.join(" · ")}`)
   const slugs = all
@@ -81,7 +92,7 @@ try {
           !/Failed to load resource/.test(m.text()) &&
           errors.push(m.text().split("\n")[0].slice(0, 160))
       )
-      const res = await page.goto(`${server.base}/parts/${slug}`, {
+      const res = await page.goto(server.base + pathOf.get(slug), {
         waitUntil: "load",
       })
       if (!res || res.status() >= 400)
@@ -273,7 +284,7 @@ try {
       const page = await ctx.newPage()
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
-      await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+      await page.goto(server.base + pathOf.get(slug), { waitUntil: "load" })
       await page.waitForTimeout(300)
       if (errors.length)
         failures.push(`${slug} ${JSON.stringify(media)} — ${errors[0]}`)

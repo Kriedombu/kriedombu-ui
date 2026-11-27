@@ -16,12 +16,16 @@ const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
 // 2152398850 = NS_BINDING_ABORTED — 시험이 화면을 옮기며 끊긴 글꼴 내려받기(파이어폭스만 적는다)
 const CONCURRENCY = Number(process.env.PARTS_CONCURRENCY ?? 4)
 
-const files = readdirSync("tests/parts")
-  .filter((f) => f.endsWith(".mjs"))
-  .sort()
+// 부품(tests/parts)과 견본 화면 · 틀(tests/screens — 시험 파일이 path로 화면 주소를 준다)
+const files = ["tests/parts", "tests/screens"].flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".mjs") && !f.startsWith("_"))
+    .sort()
+    .map((f) => path.resolve(dir, f))
+)
 const suites = []
 for (const f of files) {
-  const mod = await import(path.resolve("tests/parts", f))
+  const mod = await import(f)
   for (const s of [mod.default].flat())
     if (!only || only.includes(s.slug)) suites.push(s)
 }
@@ -77,7 +81,13 @@ try {
           count++
           try {
             await run(
-              tools({ page, engine: e, base: server.base, slug: s.slug }),
+              tools({
+                page,
+                engine: e,
+                base: server.base,
+                slug: s.slug,
+                path: s.path,
+              }),
               { ctx }
             )
             if (errors.length && !run.allowErrors)

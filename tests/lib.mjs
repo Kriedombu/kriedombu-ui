@@ -14,8 +14,9 @@ export const near = (a, b, tol, what) => {
   if (Math.abs(a - b) > tol) throw new Fail(`${what}: ${a} ≠ ${b} (±${tol})`)
 }
 
-/** 화면 하나 — 부품 쪽을 연다 */
-export function tools({ page, engine, base, slug }) {
+/** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
+export function tools({ page, engine, base, slug, path }) {
+  const at = path ?? `/parts/${slug}`
   const $ = (s) =>
     page
       .locator(s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
@@ -29,8 +30,10 @@ export function tools({ page, engine, base, slug }) {
     eq,
     near,
     open: async (query = {}) => {
-      const q = new URLSearchParams(query).toString()
-      await page.goto(`${base}/parts/${slug}${q ? `?${q}` : ""}`, {
+      // 화면 주소에 이미 있는 값은 query가 덮는다
+      const u = new URL(at, "http://x")
+      for (const [k, v] of Object.entries(query)) u.searchParams.set(k, v)
+      await page.goto(`${base}${u.pathname}${u.search}`, {
         waitUntil: "load",
       })
       await page.evaluate(() => document.fonts.ready)
