@@ -1,0 +1,225 @@
+"use client"
+
+import { useState } from "react"
+import {
+  Button,
+  Checkbox,
+  FormDialog,
+  Scope,
+  Select,
+  notify,
+  type DialogError,
+} from "kriedombu-ui"
+
+import { DemoField } from "./_field"
+import { EN60, KO60, Section } from "./_section"
+
+const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
+const BASE = { name: "김민지", memo: "", mail: false, kind: "box" }
+type Values = typeof BASE
+
+/** 담당자 수정 — 칸 검사 · 거절 · 처리 중 · 성공 */
+function Person({
+  id,
+  mode,
+  ms = 0,
+}: {
+  id: string
+  mode?: "reject" | "down" | "danger" | "slow"
+  ms?: number
+}) {
+  const [saved, setSaved] = useState<Values>(BASE)
+  const [v, setV] = useState<Values>(BASE)
+  const [bad, setBad] = useState<{ name?: string; memo?: string }>({})
+  const [error, setError] = useState<DialogError | null>(null)
+  const [n, setN] = useState(0)
+  const isDirty = (Object.keys(v) as (keyof Values)[]).some(
+    (k) => v[k] !== saved[k]
+  )
+  return (
+    <div className="demo-row">
+      <FormDialog
+        trigger={
+          <Button variant="outline" data-testid={id}>
+            {mode === "danger" ? "거래 정지" : `담당자 수정 ${mode ?? ""}`}
+          </Button>
+        }
+        title={mode === "danger" ? "거래를 정지합니다" : "담당자 정보"}
+        tone={mode === "danger" ? "danger" : "primary"}
+        submitLabel={mode === "danger" ? "정지" : undefined}
+        isDirty={isDirty}
+        error={error}
+        data-testid={`${id}-dialog`}
+        onOpenChange={(open) => {
+          if (open) return
+          setV(saved)
+          setBad({})
+          setError(null)
+        }}
+        onSubmit={async () => {
+          setError(null)
+          const e = {
+            name: v.name.trim() ? undefined : "이름을 입력해 주십시오.",
+            memo: v.memo === "x" ? "메모는 두 글자부터 입력합니다." : undefined,
+          }
+          setBad(e)
+          if (e.name || e.memo) throw new Error("VALIDATION")
+          setN((x) => x + 1)
+          if (ms) await wait(ms)
+          if (mode === "reject") {
+            setError({
+              title: "거래처에서 먼저 바꿨습니다",
+              detail: "새로고침한 뒤 다시 시도해 주십시오.",
+            })
+            throw new Error("CONFLICT")
+          }
+          if (mode === "down") throw new Error("DOWN")
+          setSaved(v)
+          notify.success("저장했습니다.")
+        }}
+      >
+        <DemoField
+          label="이름"
+          name={`${id}-name`}
+          value={v.name}
+          error={bad.name}
+          onChange={(name) => setV({ ...v, name })}
+        />
+        <DemoField
+          label="메모"
+          name={`${id}-memo`}
+          multiline
+          value={v.memo}
+          error={bad.memo}
+          onChange={(memo) => setV({ ...v, memo })}
+        />
+        <Select
+          label="분류"
+          options={[
+            { value: "box", label: "박스" },
+            { value: "tape", label: "테이프" },
+          ]}
+          value={v.kind}
+          onChange={(kind) => setV({ ...v, kind: kind ?? "box" })}
+        />
+        <Checkbox isSelected={v.mail} onChange={(mail) => setV({ ...v, mail })}>
+          메일 받기
+        </Checkbox>
+      </FormDialog>
+      <output data-testid={`${id}-n`}>{n}</output>
+      <output data-testid={`${id}-saved`}>{saved.name}</output>
+    </div>
+  )
+}
+
+function Outside() {
+  const [isOpen, setOpen] = useState(false)
+  return (
+    <div className="demo-row">
+      <Button
+        variant="outline"
+        data-testid="outside"
+        onPress={() => setOpen(true)}
+      >
+        바깥에서 열기
+      </Button>
+      <FormDialog
+        isOpen={isOpen}
+        onOpenChange={setOpen}
+        title="바깥에서 연 입력 창"
+        onSubmit={() => {}}
+      >
+        <DemoField label="이름" name="outside-name" />
+      </FormDialog>
+    </div>
+  )
+}
+
+export default function FormDialogDemo() {
+  return (
+    <>
+      <Section id="form" title="입력 창 — 성공 · 처리 중">
+        <Person id="form" />
+        <Person id="slow" mode="slow" ms={1200} />
+      </Section>
+      <Section id="failed" title="거절 · 이유 없는 실패">
+        <Person id="reject" mode="reject" ms={300} />
+        <Person id="down" mode="down" ms={300} />
+      </Section>
+      <Section id="danger" title="되돌릴 수 없는 입력">
+        <Person id="danger" mode="danger" />
+      </Section>
+      <Section id="outside" title="바깥에서 연 창">
+        <Outside />
+      </Section>
+      <Section id="info" title="안내 창">
+        <div className="demo-row">
+          <FormDialog
+            kind="info"
+            trigger={
+              <Button variant="outline" data-testid="info">
+                배송비 기준 보기
+              </Button>
+            }
+            title="배송비 기준"
+            data-testid="info-dialog"
+          >
+            30만 원이 넘으면 배송비가 없습니다. 도서 산간은 따로 안내합니다.
+          </FormDialog>
+          <FormDialog
+            kind="info"
+            trigger={
+              <Button variant="outline" data-testid="info-footer">
+                아래 단추가 있는 안내
+              </Button>
+            }
+            title="이용 안내"
+            footer={<Button slot="close">확인</Button>}
+          >
+            내용을 읽어 주십시오.
+          </FormDialog>
+        </div>
+      </Section>
+      <Section id="long" title="긴 글 · 많은 칸">
+        <div className="demo-row">
+          <FormDialog
+            trigger={
+              <Button variant="outline" data-testid="long">
+                칸 30
+              </Button>
+            }
+            title={`${KO60} ${EN60}`}
+            footer={<span data-testid="extra">칸 30</span>}
+            onSubmit={() => {}}
+          >
+            {Array.from({ length: 30 }, (_, i) => (
+              <DemoField
+                key={i}
+                label={`${i + 1} ${KO60}`}
+                name={`long-${i}`}
+                error={i === 1 ? `${KO60} ${EN60}` : undefined}
+              />
+            ))}
+          </FormDialog>
+        </div>
+      </Section>
+      <Section id="scope" title="넉넉 구역에서 연 창">
+        <Scope density="roomy" radius="up">
+          <FormDialog
+            trigger={
+              <Button variant="outline" data-testid="scoped">
+                구역에서 열기
+              </Button>
+            }
+            title="구역의 값을 물려받습니다"
+            onSubmit={() => {}}
+          >
+            <DemoField label="이름" name="scoped-name" />
+          </FormDialog>
+        </Scope>
+      </Section>
+      {/* 창이 길어도 화면이 스크롤되는지 보는 자리 */}
+      <div style={{ height: 900 }} />
+    </>
+  )
+}

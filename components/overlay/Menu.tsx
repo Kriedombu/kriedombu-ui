@@ -2,10 +2,12 @@
 
 import { Dropdown } from "@heroui/react"
 import { Check } from "lucide-react"
-import { useId, useRef, type ReactNode } from "react"
-import type { Key } from "react-aria-components"
+import { useContext, useId, useRef, type ReactNode } from "react"
+import { flushSync } from "react-dom"
+import { RootMenuTriggerStateContext, type Key } from "react-aria-components"
 
 import { afterMenusClose } from "../behavior/refocus.ts"
+import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
 
@@ -57,13 +59,23 @@ export function Menu({
   onOpenChange,
   ...rest
 }: MenuProps) {
+  const copy = useCopy()
   const scope = useScopeAttrs()
+  const labelId = useId()
   const headId = useId()
+  const badgeId = useId()
+  // 빈 묶음은 선만 남는다
+  const groups = sections.filter((s) => s.items.length > 0)
   const anchor = useRef<HTMLSpanElement>(null)
   const act = (key: Key) => {
     const opener =
       anchor.current?.querySelector<HTMLElement>("button, a") ?? null
-    if (onAction) afterMenusClose(() => onAction(String(key), opener))
+    if (onAction)
+      afterMenusClose(() => {
+        // 메뉴가 닫히며 초점이 아직 돌아오지 않았으면 — 여기서 여는 창이 연 자리를 기억하게
+        if (document.activeElement === document.body) opener?.focus()
+        onAction(String(key), opener)
+      })
   }
   const item = (it: MenuItem) => (
     <Dropdown.Item
@@ -102,44 +114,86 @@ export function Menu({
           placement={placement}
           className="kui-popover kui-menu-popover"
         >
+          <span id={labelId} hidden>
+            {label}
+          </span>
           {header && (
-            <div className="kui-menu-header" id={headId}>
-              <span>{header.label}</span>
-              {header.badge}
+            <div className="kui-menu-header">
+              <span className="kui-menu-header-label" id={headId}>
+                {header.label}
+              </span>
+              {header.badge && <span id={badgeId}>{header.badge}</span>}
             </div>
           )}
-          <Dropdown.Menu
-            {...domProps(rest)}
-            data-slot="menu"
-            aria-label={header ? `${label} ${header.label}` : label}
-            className="kui-menu"
-            onAction={act}
-          >
-            {sections.map((s) =>
-              sections.length === 1 &&
-              !s.label &&
-              s.selectionMode !== "single" ? (
-                s.items.map(item)
-              ) : (
-                <Dropdown.Section
-                  key={s.id}
-                  aria-label={s.label ?? label}
-                  className="kui-menu-section"
-                  {...(s.selectionMode === "single" && {
-                    selectionMode: "single" as const,
-                    disallowEmptySelection: true,
-                    selectedKeys: s.items
-                      .filter((i) => i.isSelected)
-                      .map((i) => i.id),
-                  })}
-                >
-                  {s.items.map(item)}
-                </Dropdown.Section>
-              )
-            )}
-          </Dropdown.Menu>
+          <TabOut anchor={anchor}>
+            <Dropdown.Menu
+              {...domProps(rest)}
+              data-slot="menu"
+              // 이름 줄은 초점이 가지 않아 메뉴 이름에 잇는다(05 50-9)
+              aria-labelledby={
+                header
+                  ? [labelId, headId, header.badge && badgeId]
+                      .filter(Boolean)
+                      .join(" ")
+                  : labelId
+              }
+              className="kui-menu"
+              onAction={act}
+              renderEmptyState={() => (
+                <div className="kui-menu-empty">{copy.menu.empty}</div>
+              )}
+            >
+              {groups.map((s) =>
+                groups.length === 1 &&
+                !s.label &&
+                s.selectionMode !== "single" ? (
+                  s.items.map(item)
+                ) : (
+                  <Dropdown.Section
+                    key={s.id}
+                    aria-label={s.label ?? label}
+                    className="kui-menu-section"
+                    {...(s.selectionMode === "single" && {
+                      selectionMode: "single" as const,
+                      disallowEmptySelection: true,
+                      selectedKeys: s.items
+                        .filter((i) => i.isSelected)
+                        .map((i) => i.id),
+                    })}
+                  >
+                    {s.items.map(item)}
+                  </Dropdown.Section>
+                )
+              )}
+            </Dropdown.Menu>
+          </TabOut>
         </Dropdown.Popover>
       </Dropdown>
     </span>
+  )
+}
+
+/** Tab은 메뉴를 닫고 연 단추 다음으로 — react-aria는 판 안에 초점을 가둔다(명세 62 키보드 · APG) */
+function TabOut({
+  anchor,
+  children,
+}: {
+  anchor: React.RefObject<HTMLSpanElement | null>
+  children: ReactNode
+}) {
+  const state = useContext(RootMenuTriggerStateContext)
+  return (
+    <div
+      className="kui-menu-wrap"
+      onKeyDownCapture={(e) => {
+        if (e.key !== "Tab" || !state) return
+        e.stopPropagation()
+        flushSync(() => state.close())
+        // 연 단추에서 브라우저의 Tab이 이어진다
+        anchor.current?.querySelector<HTMLElement>("button, a")?.focus()
+      }}
+    >
+      {children}
+    </div>
   )
 }

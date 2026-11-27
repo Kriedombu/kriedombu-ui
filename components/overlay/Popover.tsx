@@ -37,6 +37,7 @@ export function Popover({
       {trigger}
       <HeroPopover.Content
         {...scope}
+        data-slot="popover-panel"
         placement={placement}
         className="kui-popover"
       >

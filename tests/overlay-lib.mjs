@@ -1,0 +1,169 @@
+// 창 묶음(56-63) 시험이 함께 쓰는 도구
+import { AsyncLocalStorage } from "node:async_hooks"
+
+export const SLOTS = ["confirm-dialog", "form-dialog", "drawer", "bottom-sheet"]
+
+// 끌기 시험은 혼자 돈다 — 파이어폭스는 한 브라우저의 쪽들이 마우스 하나를 나눠 써서, 옆 시험의 누름이 끌기에 섞이고
+// 끌기의 포인터 붙잡기가 옆 시험의 누름을 삼킨다(PARTS_CONCURRENCY=2에서 잼 · 하나면 통과)
+let solo = null
+let using = 0
+/** 혼자 도는 시험 안에서 부른 shared는 기다리지 않는다 */
+const mine = new AsyncLocalStorage()
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+export async function alone(fn) {
+  while (solo) await solo
+  let done
+  solo = new Promise((r) => (done = r))
+  while (using > 0) await pause(20)
+  try {
+    return await mine.run(true, fn)
+  } finally {
+    solo = null
+    done()
+  }
+}
+export async function shared(fn) {
+  if (mine.getStore()) return fn()
+  while (solo) await solo
+  using++
+  try {
+    return await fn()
+  } finally {
+    using--
+  }
+}
+
+/** 단추로 열고 다 나타날 때까지 */
+export async function openBy(t, id, slot) {
+  await hydrated(t, `[data-testid="${id}"]`)
+  await shared(() => t.$(`@${id}`).click())
+  await shown(t, slot)
+}
+/** 그 요소에 React가 붙었는지 — 쪽의 일부가 늦게 붙으면 먼저 누른 것은 사라진다 */
+export async function hydrated(t, sel) {
+  await t.page.waitForFunction(
+    (s) => {
+      const el = document.querySelector(s)
+      return Boolean(
+        el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
+      )
+    },
+    sel,
+    { timeout: 15000 }
+  )
+}
+export async function shown(t, slot) {
+  try {
+    await t.page
+      .locator(`[data-slot="${slot}"]`)
+      .first()
+      .waitFor({ state: "visible", timeout: 8000 })
+  } catch {
+    const why = await t.page.evaluate((s) => {
+      const el = document.querySelector(`[data-slot="${s}"]`)
+      const b = el?.getBoundingClientRect()
+      return JSON.stringify({
+        n: document.querySelectorAll(`[data-slot="${s}"]`).length,
+        box: b && [b.x, b.y, b.width, b.height].map(Math.round),
+        url: location.search,
+        active: document.activeElement?.getAttribute("data-testid"),
+      })
+    }, slot)
+    throw new Error(`${slot} 안 보임 ${why}`)
+  }
+  await settle(t)
+}
+/** 열고 닫는 움직임이 끝날 때까지 */
+export async function settle(t) {
+  await t.page.waitForFunction(
+    () =>
+      !document.querySelector("[data-entering], [data-exiting]") &&
+      [
+        ...document.querySelectorAll(
+          ".kui-backdrop, .kui-dialog-container, .kui-sheet, .kui-popover"
+        ),
+      ].every((el) => !el.getAnimations().length),
+    null,
+    { timeout: 5000 }
+  )
+}
+export async function gone(t, slot, n = 0) {
+  await t.page.waitForFunction(
+    ([s, k]) =>
+      document.querySelectorAll(`[data-slot="${s}"]`).length === k &&
+      !document.querySelector("[data-exiting]"),
+    [slot, n],
+    { timeout: 5000 }
+  )
+}
+export const count = (t, slot) =>
+  t.page.locator(`[data-slot="${slot}"]`).count()
+
+/** 초점 있는 것의 이름 — 시험 자리 → 조각 이름 → id → 태그 */
+export const focus = (t) =>
+  t.page.evaluate(() => {
+    const a = document.activeElement
+    return (
+      a?.getAttribute("data-testid") ??
+      a?.getAttribute("data-slot") ??
+      (a?.id || a?.tagName.toLowerCase()) ??
+      ""
+    )
+  })
+/** 초점이 그것이 될 때까지(창이 닫히고 프레임을 기다려 돌려준다) */
+export async function focusIs(t, want, what = "초점") {
+  let got = ""
+  for (let i = 0; i < 50; i++) {
+    got = await focus(t)
+    if (got === want) return
+    await t.wait(60)
+  }
+  t.eq(got, want, what)
+}
+export const isCovered = (t) =>
+  t.page.evaluate(() =>
+    document.documentElement.hasAttribute("data-kui-overlay")
+  )
+/** 가림막의 빈 자리를 누름 */
+export const outside = (t) => t.page.mouse.click(4, 4)
+/** 이름과 설명 */
+export const named = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((el) => {
+      const text = (ids) =>
+        (ids ?? "")
+          .split(" ")
+          .filter(Boolean)
+          .map((i) => document.getElementById(i)?.textContent?.trim() ?? "?")
+          .join(" ")
+      return {
+        role: el.getAttribute("role"),
+        name:
+          el.getAttribute("aria-label") ??
+          text(el.getAttribute("aria-labelledby")),
+        description: text(el.getAttribute("aria-describedby")),
+      }
+    })
+/** 앞 화면을 하나 만들고 견본으로 온다 — 뒤로 가기를 재려면 같은 문서의 앞 칸이 있어야 한다 */
+export async function comeFrom(t, slug, query = "") {
+  await t.page.goto(`${t.base}/`, { waitUntil: "load" })
+  await t.page.waitForFunction(() =>
+    Object.keys(document.querySelector("main") ?? {}).some((k) =>
+      k.startsWith("__react")
+    )
+  )
+  await t.page.locator(`a[href="/parts/${slug}"]`).click()
+  await t.page.waitForURL(`**/parts/${slug}`)
+  await t.page.locator("h1").filter({ hasText: " — " }).waitFor()
+  if (query)
+    await t.page.evaluate(
+      (q) => history.replaceState(history.state, "", q),
+      query
+    )
+  await t.wait(300)
+}
+export const path = (t) => new URL(t.page.url()).pathname
+/** 쳐서 바꾸고 화면이 따라올 때까지 */
+export const num = (t, id) => t.$(`@${id}`).textContent()

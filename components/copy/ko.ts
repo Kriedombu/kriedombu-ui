@@ -200,6 +200,55 @@ export const ko = {
   // ── 40 카드 · 사진 · 배치 · 차트
   // ── 40 끝
   // ── 50 창 · 알림 · 상태
+  confirm: {
+    close: "닫기",
+    abort: "중단",
+    aborting: "중단하는 중",
+    pending: "처리 중",
+    irreversible: "한 번 하면 되돌릴 수 없습니다.",
+    race: "그사이 다른 사람이 먼저 할 수 있습니다.",
+    typeLabel: (text: string) =>
+      `확인을 위해 「${text}」을(를) 입력해 주십시오`,
+    typeMismatch: "입력한 글이 다릅니다. 같은 글을 입력해 주십시오.",
+  },
+  form: {
+    save: "저장",
+    cancel: "취소",
+    pending: "저장 중",
+    close: "창 닫기",
+    leaveTitle: "이 창을 닫으시겠습니까?",
+    leaveBody: "입력한 내용은 저장되지 않습니다.",
+    leaveStay: "계속 입력",
+    leaveGo: "닫기",
+  },
+  drawer: {
+    close: (title: string) => `${title} 닫기`,
+    menuOpen: "메뉴 열기",
+    menuClose: "메뉴 닫기",
+    reset: "초기화",
+    result: (count: number) => `${n(count)}개 보기`,
+    applied: (count: number) => `적용된 필터 ${n(count)}개`,
+  },
+  stickyBar: {
+    expand: "선택한 품목 보기",
+    collapse: "선택한 품목 접기",
+    list: "선택한 품목",
+    clear: "전체 비우기",
+    remove: "품목 제거",
+    removeNamed: (name: string) => `『${name}』 품목 제거`,
+    less: (name: string) => `『${name}』 선택한 수량 줄이기`,
+    more: (name: string) => `『${name}』 선택한 수량 늘리기`,
+    locked: (name: string, reason: string) => `${name} — ${reason}`,
+    changed: (count: number) => `바뀐 곳 ${n(count)}`,
+  },
+  leave: {
+    title: "이 화면을 떠나시겠습니까?",
+    body: "입력한 내용이 사라집니다.",
+    stay: "계속 입력",
+    go: "떠나기",
+  },
+  menu: { label: "메뉴", empty: "항목이 없습니다" },
+  rowMenu: { label: (name: string) => `『${name}』 줄 메뉴` },
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
   alert: {
     remove: "제거",

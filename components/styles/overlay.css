@@ -1,2 +1,466 @@
 @layer kriedombu.components {
+  /* 56 · 57 창 — HeroUI의 화면 폭 여백(sm:) · 크기 · 아래 붙음을 덮는다. 그림자는 한 벌 역할 */
+  .kui-backdrop {
+    container: kui / inline-size;
+    background: var(--backdrop);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-dialog-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+  }
+  .kui-dialog {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--kui-form-max);
+    max-height: min(90dvh, 100%);
+    margin-block: auto;
+    padding: var(--kui-dlg);
+    border-radius: var(--kui-dlg-r);
+    background: var(--overlay);
+    color: var(--foreground);
+    box-shadow: var(--overlay-shadow);
+    outline: none;
+    overflow: clip;
+  }
+  .kui-dialog-header {
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  /* × 자리 — 위와 끝에서 8 · 28 정사각 */
+  .kui-dialog-header[data-close] {
+    padding-inline-end: max(0px, calc(40px - var(--kui-dlg)));
+  }
+  .kui-dialog-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: var(--kui-s-lh);
+    color: var(--info-foreground);
+  }
+  .kui-dialog-icon[data-kind="danger"] {
+    color: var(--danger);
+  }
+  .kui-dialog-icon[data-kind="warning"] {
+    color: var(--warning-soft-foreground);
+  }
+  .kui-dialog-icon[data-kind="success"] {
+    color: var(--success-soft-foreground);
+  }
+  .kui-dialog-title {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+  .kui-dialog-form,
+  .kui-sheet-links {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+  }
+  /* 본문만 스크롤 — 안의 초점 고리(바깥 2 · 사이 2)가 잘리지 않게 4를 비운다 */
+  .kui-dialog-body {
+    container: kui / inline-size;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 4px -4px 0;
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    color: var(--foreground);
+  }
+  .kui-dialog-body[data-dialog-scroll]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-dialog-fields {
+    display: grid;
+    gap: var(--kui-k);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kui-dialog-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-dialog-notes {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+  .kui-dialog-busy {
+    margin: 8px 0 0;
+    min-height: var(--kui-b-lh);
+    color: var(--muted);
+  }
+  /* 진행 글이 없는 창 — 자리는 차지하지 않되 읽기에는 남는다(display: none 금지 — 공통 라) */
+  .kui-dialog-busy[data-empty] {
+    position: absolute;
+    margin: 0;
+    min-height: 0;
+  }
+  .kui-dialog-body > .kui-alert {
+    margin-top: var(--kui-k);
+  }
+  .kui-dialog-type {
+    margin-top: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-dialog-footer {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0;
+  }
+  .kui-dialog-footer > .kui-button-group {
+    flex: 0 1 auto;
+  }
+  .kui-dialog-extra {
+    margin-inline-end: auto;
+    min-width: 0;
+  }
+  .kui-dialog-x {
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--kui-c-r);
+    background: transparent;
+    color: var(--foreground);
+    box-shadow: none;
+    transform: none !important;
+    cursor: pointer;
+  }
+  .kui-dialog-x svg {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+  @media (hover: hover) {
+    .kui-dialog-x:hover,
+    .kui-dialog-x[data-hovered="true"] {
+      background: var(--hover);
+    }
+  }
+  .kui-dialog-x[data-pressed="true"] {
+    background: var(--sel);
+  }
+  .kui-dialog-x:focus-visible,
+  .kui-dialog-x[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .kui-dialog-x[data-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* 58 서랍 · 59 아래 시트 — 창(HeroUI drawer-dialog)은 폭 · 바탕, 안쪽 판(data-slot)은 여백 */
+  .kui-sheet {
+    container: kui / inline-size;
+    box-sizing: border-box;
+    padding: 0;
+    border-radius: 0;
+    background: var(--overlay);
+    color: var(--foreground);
+    box-shadow: var(--overlay-shadow);
+    outline: none;
+  }
+  .kui-sheet[data-size="panel"] {
+    width: 320px;
+    max-width: 85vw;
+  }
+  .kui-sheet[data-size="menu"] {
+    width: 288px;
+    max-width: 85vw;
+  }
+  /* 640 · 384는 HeroUI가 굳힌 값(drawer.css) */
+  @media (min-width: 640px) {
+    .kui-sheet[data-size="panel"] {
+      width: 384px;
+    }
+  }
+  .kui-sheet[data-place="bottom"] {
+    width: 100%;
+    max-height: min(85dvh, 100%);
+    border-radius: var(--kui-dlg-r) var(--kui-dlg-r) 0 0;
+  }
+  .kui-sheet-in {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--kui-dlg);
+    padding-bottom: calc(var(--kui-dlg) + env(safe-area-inset-bottom, 0px));
+  }
+  .kui-sheet[data-size="menu"] > .kui-sheet-in,
+  .kui-sheet[data-place="bottom"] > .kui-sheet-in {
+    padding: var(--kui-gut);
+    padding-bottom: calc(var(--kui-gut) + env(safe-area-inset-bottom, 0px));
+  }
+  .kui-sheet[data-size="menu"] .kui-dialog-header[data-close],
+  .kui-sheet[data-place="bottom"] .kui-dialog-header[data-close] {
+    padding-inline-end: max(0px, calc(40px - var(--kui-gut)));
+  }
+  /* 본문은 세로 스크롤 — 끌어 닫기는 머리 · 손잡이 · 아래 줄에서만(HeroUI drawer-body) */
+  .kui-sheet-body {
+    touch-action: pan-y;
+  }
+  .kui-sheet-handle {
+    flex: none;
+  }
+  .kui-sheet .kui-dialog-header {
+    min-height: 24px;
+  }
+
+  /* 60 아래 고정 막대 — 그림자는 견본의 값(만든 쪽 · Radix에 없음) */
+  .kui-sticky {
+    --_lift: 0px;
+    --_gap: 0px;
+    container: kui / inline-size;
+    box-sizing: border-box;
+    z-index: var(--kui-z-sticky);
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    padding: var(--kui-k) var(--kui-gut)
+      calc(var(--kui-k) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--separator);
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -4px 12px rgb(0 0 0 / 0.06);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-sticky[data-position="fixed"] {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(var(--_gap) + var(--_lift));
+  }
+  .kui-sticky[data-position="sticky"] {
+    position: sticky;
+    bottom: var(--_gap);
+  }
+  /* 60+ 저장 막대 — 바뀐 글 + 단추 둘 */
+  .kui-sticky[data-look="save"] {
+    --_gap: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: var(--kui-k) var(--kui-gut);
+    border: 1px solid var(--border);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .kui-sticky[data-look="save"][data-position="fixed"] {
+    inset-inline: var(--kui-gut);
+    max-width: calc(var(--kui-page-max) - var(--kui-gut) * 2);
+    margin-inline: auto;
+  }
+  .kui-sticky-notice:empty {
+    position: absolute;
+  }
+  .kui-sticky-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--kui-k);
+    min-width: 0;
+  }
+  .kui-sticky-head > [data-slot="sticky-bar-toggle"] {
+    margin-inline-start: calc(var(--kui-c-px) * -1);
+    font-weight: 400;
+    text-align: start;
+  }
+  .kui-sticky-head > [data-slot="sticky-bar-clear"] {
+    margin-inline-start: auto;
+    font-weight: 400;
+  }
+  .kui-sticky-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-bottom: calc(var(--kui-k) * -1);
+    transition:
+      grid-template-rows 200ms ease-out,
+      margin-bottom 200ms ease-out;
+  }
+  .kui-sticky-fold[data-open] {
+    grid-template-rows: 1fr;
+    margin-bottom: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-sticky-fold {
+      transition: none;
+    }
+  }
+  .kui-sticky-fold-in {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .kui-sticky-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: min(35dvh, 240px);
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  .kui-sticky-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+  }
+  .kui-sticky-item + .kui-sticky-item {
+    border-top: 1px solid var(--separator);
+  }
+  .kui-sticky-name {
+    flex: 1 1 96px;
+    min-width: 0;
+    min-height: 24px;
+    padding-block: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 2px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.kui-sticky-name:hover,
+  a.kui-sticky-name:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kui-sticky-name:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-sticky-note {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-sticky-amount {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-sticky-nudge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .kui-sticky-nudge > .kui-button {
+    width: calc(var(--kui-c-h) - 4px);
+    min-height: calc(var(--kui-c-h) - 4px);
+  }
+  .kui-sticky-nudge > .kui-button[data-locked] {
+    --_bg-hover: var(--_bg);
+    --_bg-press: var(--_bg);
+    opacity: 0.5;
+    cursor: default;
+  }
+  .kui-sticky-quantity {
+    min-width: calc(var(--kui-c-h) * 1.75);
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-sticky-item > [data-slot="sticky-bar-remove"] {
+    flex: none;
+    min-height: calc(var(--kui-c-h) - 4px);
+    margin-inline-start: auto;
+  }
+  .kui-sticky-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px var(--kui-k);
+    min-width: 0;
+  }
+  .kui-sticky-foot > .kui-button-group {
+    margin-inline-start: auto;
+  }
+  /* 합계와 금액은 한 줄(판정 60r) — 좁으면 줄바꿈 */
+  .kui-sticky-sum,
+  .kui-sticky-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    min-width: 0;
+    margin: 0;
+  }
+  .kui-sticky-value {
+    font-weight: var(--kui-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 움직임 줄이기 — 열고 닫는 움직임을 모두 뺀다 */
+  @media (prefers-reduced-motion: reduce) {
+    .kui-backdrop,
+    .kui-dialog-container,
+    .kui-sheet,
+    .kui-popover,
+    .kui-tooltip {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  /* 강제 색 — 그림자가 사라져도 경계가 남는다(05 20-6) */
+  @media (forced-colors: active) {
+    .kui-dialog,
+    .kui-sheet,
+    .kui-popover,
+    .kui-tooltip {
+      border: 1px solid CanvasText;
+    }
+    .kui-dialog-x {
+      border-color: ButtonText;
+    }
+    .kui-menu-item[data-focused="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
 }

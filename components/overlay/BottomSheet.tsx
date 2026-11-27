@@ -1,0 +1,20 @@
+"use client"
+
+// 59 아래 시트 — 좁은 폭에서 아래에서 올라오는 판. 손잡이와 × 둘 다(05 50-9)
+import { Sheet, type SheetProps } from "./sheet.tsx"
+
+export type BottomSheetProps = SheetProps & {
+  /** 손잡이 그림 */
+  hasHandle?: boolean
+}
+
+export function BottomSheet({ hasHandle = true, ...props }: BottomSheetProps) {
+  return (
+    <Sheet
+      {...props}
+      slot="bottom-sheet"
+      placement="bottom"
+      hasHandle={hasHandle}
+    />
+  )
+}
