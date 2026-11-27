@@ -85,7 +85,7 @@
   .kui-field-links {
     white-space: nowrap;
   }
-  .kui-count {
+  .kui-char-count {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -94,7 +94,7 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .kui-count[data-over="true"] {
+  .kui-char-count[data-over="true"] {
     color: var(--danger);
   }
 

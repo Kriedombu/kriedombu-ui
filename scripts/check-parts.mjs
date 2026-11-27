@@ -44,13 +44,14 @@ const failures = []
 let count = 0
 try {
   for (const e of engines) {
-    const browser = await ENGINES[e].launch()
+    // 일꾼마다 제 브라우저 — 파이어폭스는 한 브라우저의 쪽들이 마우스를 나눠 써서 옆 시험의 누름이 섞인다(16 · 58에서 잼)
     const tasks = mine.flatMap((s) =>
       Object.entries(s.tests).map(([name, run]) => ({ s, name, run }))
     )
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
+        const browser = await ENGINES[e].launch()
         while (next < tasks.length) {
           const { s, name, run } = tasks[next++]
           if (s.engines && !s.engines.includes(e)) continue
@@ -89,9 +90,9 @@ try {
             await ctx.close()
           }
         }
+        await browser.close()
       })
     )
-    await browser.close()
   }
 } finally {
   server.stop()

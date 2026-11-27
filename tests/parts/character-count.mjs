@@ -1,7 +1,7 @@
 // 23 CharacterCount — 명세 23의 시험 줄과 유즈케이스 UC-23
 import { control, described, liveLog, spyLive } from "../input-tools.mjs"
 
-const count = (t, id) => t.$(`[data-testid="${id}"] .kui-count`).textContent()
+const count = (t, id) => t.$(`[data-testid="${id}"] .kui-char-count`).textContent()
 
 export default {
   slug: "character-count",
@@ -18,7 +18,7 @@ export default {
           "100자까지 적을 수 있습니다. / 16 / 100",
           "설명"
         )
-        const c = '[data-testid="block"] .kui-count'
+        const c = '[data-testid="block"] .kui-char-count'
         t.eq(await t.css(c, "color"), await t.token("@block", "muted"), "색")
         t.ok(
           (await t.css(c, "font-variant-numeric")).includes("tabular-nums"),
@@ -79,13 +79,13 @@ export default {
         t.eq(
           [
             await t.css('[data-testid="over"] .kui-box', "border-top-color"),
-            await t.css('[data-testid="over"] .kui-count', "color"),
+            await t.css('[data-testid="over"] .kui-char-count', "color"),
           ],
           [await t.token("@over", "danger"), await t.token("@over", "danger")],
           "위험색"
         )
         t.ok(
-          await t.$('[data-testid="over"] .kui-count svg').isVisible(),
+          await t.$('[data-testid="over"] .kui-char-count svg').isVisible(),
           "× 아이콘"
         )
         t.eq(
@@ -189,7 +189,7 @@ export default {
           t.eq(await t.overflow(), 0, `${w} 넘침`)
           for (const id of ["long-help", "long-error"]) {
             const n = await t.rect(`[data-testid="${id}"] .kui-field-note`)
-            const c = await t.rect(`[data-testid="${id}"] .kui-count`)
+            const c = await t.rect(`[data-testid="${id}"] .kui-char-count`)
             t.ok(c.y >= n.bottom - 0.5, `${w} ${id} 다음 줄`)
             t.near(
               (await t.rect(`@${id}`)).right - c.right,
@@ -199,7 +199,7 @@ export default {
             )
           }
           const n = await t.rect('[data-testid="short"] .kui-field-note')
-          const c = await t.rect('[data-testid="short"] .kui-count')
+          const c = await t.rect('[data-testid="short"] .kui-char-count')
           t.eq(n.y, c.y, `${w} 짧으면 한 줄`)
         }
       },

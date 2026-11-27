@@ -84,10 +84,23 @@ export default [
         const b = await t.rect("@described")
         // 단추와 풍선 사이 틈(offset 3)을 지나간다 — 사람의 손은 틈에 잠깐 머문다
         const x = Math.max(p.x + 10, Math.min(b.x + b.w / 2, p.right - 10))
-        await t.page.mouse.move(x, b.y + 2)
-        await t.page.mouse.move(x, (p.bottom + b.y) / 2)
-        await t.wait(40)
-        t.eq(await tips(t), 1, "틈에서")
+        // 틈에 머문 시간이 0.1초를 넘으면 닫히는 것이 맞다 — 바쁜 기계에서 넘긴 회차는 다시 잰다(세 번까지)
+        let inGap = null
+        for (let k = 0; k < 3 && inGap === null; k++) {
+          await t.page.mouse.move(x, b.y + 2)
+          if ((await tips(t)) !== 1) {
+            await t.page.mouse.move(...(await at(t, "described")))
+            await tipShown(t)
+          }
+          const t0 = await t.page.evaluate(() => performance.now())
+          await t.page.mouse.move(x, (p.bottom + b.y) / 2)
+          await t.wait(40)
+          const n = await tips(t)
+          const spent = (await t.page.evaluate(() => performance.now())) - t0
+          if (spent < 90) inGap = n
+        }
+        t.ok(inGap !== null, "틈에 0.1초 안으로 머물게 하지 못함(기계가 바쁨)")
+        t.eq(inGap, 1, "틈에서")
         await t.page.mouse.move(p.x + p.w / 2, p.y + p.h / 2, { steps: 4 })
         await t.wait(400)
         t.eq(await tips(t), 1, "그대로")

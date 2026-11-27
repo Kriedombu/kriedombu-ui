@@ -361,12 +361,21 @@ export default {
           '[data-testid="save"] .kui-box',
           "background-color"
         )
+        // 저장 중은 잠깐이라 누르기 전에 지켜본다(기계가 바쁘면 다 누른 뒤엔 이미 끝나 있다)
+        await el.evaluate((x) => {
+          new MutationObserver(() => {
+            if (x.readOnly) window.__pending ??= [x.readOnly, x.disabled]
+          }).observe(x, { attributes: true })
+        })
         for (let i = 0; i < 5; i++) {
           await inc(t, "save").click({ force: true })
           await t.wait(40)
         }
+        await t.page.waitForFunction(() => window.__pending, null, {
+          timeout: 3000,
+        })
         t.eq(
-          await el.evaluate((x) => [x.readOnly, x.disabled]),
+          await t.page.evaluate(() => window.__pending),
           [true, false],
           "읽기 전용"
         )

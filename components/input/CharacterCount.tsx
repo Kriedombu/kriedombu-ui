@@ -53,7 +53,7 @@ export function CharacterCount({
       id={id}
       data-slot="character-count"
       data-over={over || undefined}
-      className="kui-count"
+      className="kui-char-count"
     >
       {over && <StatusIcon kind="danger" size={14} />}
       {max === undefined ? copy.format.number(n) : copy.count.value(n, max)}

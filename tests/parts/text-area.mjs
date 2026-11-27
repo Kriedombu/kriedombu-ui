@@ -295,7 +295,7 @@ export default {
       const el = control(t, "grow-count")
       await el.fill("하나\n둘\n셋")
       const a = await el.boundingBox()
-      const c = await t.rect('[data-testid="grow-count"] .kui-count')
+      const c = await t.rect('[data-testid="grow-count"] .kui-char-count')
       t.ok(c.y >= a.y + a.height, "칸 아래")
       t.near(c.right, a.x + a.width - 9, 0.5, "오른쪽 여백 --i-px + 1")
     },
