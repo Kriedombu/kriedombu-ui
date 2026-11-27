@@ -3577,7 +3577,7 @@
    "상태": "group-2col",
    "절": "28r",
    "견본": "section.sp[data-n=\"28r\"] .checkbox-group",
-   "우리": "[data-testid=\"group\"]",
+   "우리": "[data-testid=\"group-sample\"]",
    "무엇": "두 열 필수 체크박스 묶음 + 도움말"
   },
   {
