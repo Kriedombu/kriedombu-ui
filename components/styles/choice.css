@@ -5,7 +5,7 @@
   .kui-choice-group {
     display: flex;
     flex-flow: column nowrap;
-    gap: 8px;
+    gap: var(--kui-space-2);
     width: 100%;
     min-width: 0;
   }
@@ -40,7 +40,7 @@
   }
   .kui-choice-options {
     display: grid;
-    gap: var(--kui-k) 16px;
+    gap: var(--kui-k) var(--kui-space-4);
     max-width: 640px;
     min-width: 0;
     align-items: start;
@@ -60,7 +60,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
     margin: 0;
     min-width: 0;
     max-width: 100%;
@@ -70,10 +70,10 @@
     position: relative;
     display: inline-flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--kui-space-3);
     max-width: 100%;
     min-height: 24px;
-    padding-block: max(0px, calc((24px - var(--kui-b-lh)) / 2));
+    padding-block: max(0px, calc((var(--kui-space-5) - var(--kui-b-lh)) / 2));
     color: var(--foreground);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);
@@ -106,10 +106,10 @@
   /* 네모 · 원 16 — 긴 글이면 첫 줄 가운데 */
   .kui-choice-box {
     box-sizing: border-box;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     flex: none;
-    margin-top: calc((var(--kui-b-lh) - 16px) / 2);
+    margin-top: calc((var(--kui-b-lh) - var(--kui-space-4)) / 2);
     border: 1px solid var(--field-border);
     /* 견본에서 잰 값 — HeroUI rounded-md는 --radius에 묶여 앱마다 달라진다 */
     border-radius: 4.5px;
@@ -189,7 +189,7 @@
   .kui-choice-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-    gap: 16px;
+    gap: var(--kui-space-4);
     align-items: stretch;
     min-width: 0;
   }
@@ -214,7 +214,7 @@
     position: static;
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--kui-space-3);
     flex: 1;
     min-height: 24px;
     color: inherit;
@@ -255,7 +255,7 @@
     line-height: var(--kui-x-lh);
   }
   .kui-choice-card .kui-choice-card-reason {
-    margin: 4px 0 0;
+    margin: var(--kui-space-1) 0 0;
     padding: 0;
     color: var(--danger-soft-foreground);
     font-size: var(--kui-x);
@@ -357,7 +357,7 @@
   }
   .kui-switch-track {
     box-sizing: border-box;
-    width: 40px;
+    width: var(--kui-space-7);
     height: 20px;
     flex: none;
     margin-top: calc((var(--kui-b-lh) - 20px) / 2);
@@ -366,7 +366,7 @@
   }
   .kui-switch-thumb {
     width: 22px;
-    height: 16px;
+    height: var(--kui-space-4);
     border-radius: 9999px;
     transition: margin 150ms;
   }
@@ -400,7 +400,7 @@
   .kui-combo-box {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--kui-space-2);
     width: 100%;
     min-width: 0;
   }
@@ -436,7 +436,7 @@
   }
   .kui-select-trigger {
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--kui-space-2);
     padding: 0 var(--kui-i-px);
     text-align: start;
     cursor: pointer;
@@ -460,8 +460,8 @@
   }
   .kui-select-trigger .kui-select-arrow {
     position: static;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     margin: 0;
     flex: none;
     color: var(--muted);
@@ -510,9 +510,9 @@
     opacity: 1;
   }
   .kui-combo-field {
-    gap: 4px;
+    gap: var(--kui-space-1);
     padding: 0;
-    padding-inline-end: 4px;
+    padding-inline-end: var(--kui-space-1);
   }
   .kui-combo-field .kui-combo-input {
     /* width 0 — 입력의 타고난 폭(20자)이 좁은 부모를 넓히지 않게 */
@@ -543,8 +543,8 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 24px;
-    height: 24px;
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
     padding: 0;
     border: 0;
     border-radius: var(--kui-c-r);
@@ -564,8 +564,8 @@
     outline-offset: 1px;
   }
   .kui-combo-trigger svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   .kui-combo-box[data-readonly="true"] .kui-combo-field .kui-combo-trigger,
   .kui-combo-box[data-disabled="true"] .kui-combo-field .kui-combo-trigger {
@@ -581,7 +581,7 @@
     --tw-exit-scale: 1;
     box-sizing: border-box;
     min-width: var(--trigger-width);
-    max-width: min(max(var(--trigger-width), 320px), calc(100vw - 24px));
+    max-width: min(max(var(--trigger-width), 320px), calc(100vw - var(--kui-space-5)));
     border: 0;
     border-radius: var(--kui-card-r);
     background: var(--overlay);
@@ -591,16 +591,16 @@
     line-height: var(--kui-i-lh);
   }
   .kui-list-panel .kui-list {
-    padding: 4px;
+    padding: var(--kui-space-1);
     outline: none;
   }
   .kui-list-panel .kui-option {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     min-height: var(--kui-c-h);
-    padding: 4px var(--kui-i-px);
+    padding: var(--kui-space-1) var(--kui-i-px);
     border-radius: var(--kui-c-r);
     color: var(--foreground);
     font-size: var(--kui-i-fs);
@@ -647,7 +647,7 @@
   }
   .kui-list-none {
     margin: 0;
-    padding: 8px var(--kui-i-px);
+    padding: var(--kui-space-2) var(--kui-i-px);
     color: var(--muted);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
@@ -655,16 +655,16 @@
 
   /* ── 31 정렬 단추 — 글 길이(2D), 칩 옆에서는 32(05 10-26) */
   .kui-button[data-slot="sort-menu"] {
-    gap: 8px;
+    gap: var(--kui-space-2);
     padding-inline: var(--kui-i-px);
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
   }
   [data-height="chip"] .kui-button[data-slot="sort-menu"] {
-    min-height: 32px;
+    min-height: var(--kui-space-6);
   }
   [data-height="chip"] .kui-select[data-width="fit"] .kui-select-trigger {
-    height: 32px;
+    height: var(--kui-space-6);
   }
 
   /* ── 35 나눔 선택 · 점수 */
@@ -673,7 +673,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: var(--kui-space-2);
     width: fit-content;
     max-width: 100%;
     min-width: 0;
@@ -703,7 +703,7 @@
     box-sizing: border-box;
     min-width: 24px;
     max-width: 100%;
-    min-height: calc(var(--kui-c-h) - 4px);
+    min-height: calc(var(--kui-c-h) - var(--kui-space-1));
     padding-inline: calc(var(--kui-i-px) - 1px);
     border: 1px solid transparent;
     border-radius: calc(var(--kui-c-r) - 2px);
@@ -736,7 +736,7 @@
     grid-auto-flow: row;
     grid-auto-columns: auto;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 4px;
+    gap: var(--kui-space-1);
     width: 100%;
     max-width: 480px;
     padding: 0;
@@ -803,7 +803,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -824,15 +824,15 @@
   }
   /* 점선 단추 — 글 길이 + 고른 값만(2D). 칩 줄 옆이면 32(05 10-26 · 30-39) */
   .kui-button[data-slot="filter-pick"] {
-    gap: 8px;
+    gap: var(--kui-space-2);
     padding-inline: var(--kui-i-px);
     border-style: dashed;
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
   }
   [data-height="chip"] .kui-button[data-slot="filter-pick"] {
-    min-height: 32px;
-    padding-inline: 8px;
+    min-height: var(--kui-space-6);
+    padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
   }
@@ -840,18 +840,18 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 2px 8px;
+    gap: 2px var(--kui-space-2);
     min-width: 0;
   }
   .kui-filter-pick-bar {
     flex: none;
     width: 0;
-    height: 16px;
+    height: var(--kui-space-4);
     border-inline-start: 1px solid var(--border);
   }
   .kui-filter-pick-value {
     min-width: 0;
-    padding: 0 4px;
+    padding: 0 var(--kui-space-1);
     border-radius: var(--kui-ch-r);
     background: var(--surface-secondary);
     color: var(--foreground);
@@ -883,7 +883,7 @@
     width: 100%;
     min-height: var(--kui-c-h);
     margin: 0;
-    padding: 4px var(--kui-i-px);
+    padding: var(--kui-space-1) var(--kui-i-px);
     border: 0;
     border-top: 1px solid var(--separator);
     background: none;
@@ -912,7 +912,7 @@
   .kui-filter-group {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-filter-title {
@@ -936,11 +936,11 @@
   .kui-filter-line {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     min-width: 0;
     min-height: var(--kui-c-h);
-    padding: 4px var(--kui-i-px);
+    padding: var(--kui-space-1) var(--kui-i-px);
     border-radius: var(--kui-c-r);
     color: var(--foreground);
     font-size: var(--kui-b);
@@ -977,8 +977,8 @@
     place-items: center;
     flex: none;
     box-sizing: border-box;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     border: 1px solid var(--field-border);
     border-radius: 4.5px;
     background: var(--surface);
@@ -1006,15 +1006,15 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 16px;
-    min-height: 32px;
+    gap: var(--kui-space-1) var(--kui-space-4);
+    min-height: var(--kui-space-6);
     min-width: 0;
   }
   .kui-chips-group {
     display: flex;
     flex-flow: row wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     max-width: 100%;
   }
@@ -1027,7 +1027,7 @@
   .kui-chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     max-width: 100%;
     margin: 0;
@@ -1044,12 +1044,12 @@
     display: inline-grid;
     grid-template-columns: minmax(0, max-content) auto;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     box-sizing: border-box;
     min-width: 0;
     max-width: 100%;
-    min-height: 32px;
-    padding: 0 8px;
+    min-height: var(--kui-space-6);
+    padding: 0 var(--kui-space-2);
     border: 1px solid var(--lite);
     border-radius: var(--kui-c-r);
     background: var(--surface);
@@ -1063,7 +1063,7 @@
     cursor: pointer;
   }
   .kui-chip[data-on] {
-    padding-inline-end: 4px;
+    padding-inline-end: var(--kui-space-1);
     border-color: var(--sel-border);
     background: var(--sel);
     font-weight: var(--kui-weight-strong);
@@ -1113,8 +1113,8 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 24px;
-    height: 24px;
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
     min-width: 0;
     padding: 0;
     border: 0;
@@ -1210,7 +1210,7 @@
     }
     .kui-switch-thumb {
       forced-color-adjust: none;
-      height: 12px;
+      height: var(--kui-space-3);
       background: CanvasText !important;
     }
     .kui-list-panel {
