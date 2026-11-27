@@ -18,4 +18,12 @@ export const BEHAVIOR: Part[] = [
     group,
     load: () => import("../_demos/save-form"),
   },
+  {
+    no: "106",
+    slug: "theme-mode",
+    name: "useTheme · ThemeScript",
+    title: "화면 모드 저장",
+    group,
+    load: () => import("../_demos/theme-mode"),
+  },
 ]
