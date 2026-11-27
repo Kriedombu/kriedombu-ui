@@ -216,7 +216,8 @@
     }
     .kui-table [data-pinned]:not(.kui-table-menu),
     .kui-table:not([data-has-pin]) .kui-table-menu[data-pinned] {
-      box-shadow: -8px 0 8px -8px
+      box-shadow: calc(-1 * var(--kui-space-2)) 0 var(--kui-space-2)
+        calc(-1 * var(--kui-space-2))
         color-mix(in srgb, var(--foreground) 20%, transparent);
     }
   }
@@ -826,7 +827,7 @@
   }
   .kui-rows-main {
     display: grid;
-    gap: 2px;
+    gap: var(--kui-space-1);
     flex: 1;
     min-width: 0;
   }
@@ -874,7 +875,7 @@
   @media (hover: hover) {
     .kui-rows-title-link:hover {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   .kui-rows-title-link:focus-visible {
@@ -908,7 +909,7 @@
   }
   .kui-rows-note > svg {
     flex: none;
-    margin-top: calc((var(--kui-x-lh) - 14px) / 2);
+    margin-top: calc((var(--kui-x-lh) - var(--kui-space-3)) / 2);
   }
   .kui-rows-note[data-tone="warning"] {
     color: var(--warning-soft-foreground);
@@ -1022,7 +1023,7 @@
     width: var(--kui-space-2);
     height: var(--kui-space-2);
     margin-top: calc((var(--kui-b-lh) - var(--kui-space-2)) / 2);
-    border-radius: 50%;
+    border-radius: var(--kui-space-1);
     background: var(--accent);
   }
   .kui-timeline[data-variant="dots"]
@@ -1030,13 +1031,13 @@
     content: "";
     position: absolute;
     inset-inline-start: 7px;
-    top: calc((var(--kui-b-lh) + var(--kui-space-2)) / 2 + 2px);
-    bottom: 2px;
+    top: calc((var(--kui-b-lh) + var(--kui-space-2)) / 2 + var(--kui-space-1));
+    bottom: var(--kui-space-1);
     border-inline-start: 2px solid var(--border);
   }
   .kui-timeline-body {
     display: grid;
-    gap: 2px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-timeline-text {
@@ -1234,7 +1235,7 @@
   @media (hover: hover) {
     a.kui-line-name:hover {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   a.kui-line-name:focus-visible {
