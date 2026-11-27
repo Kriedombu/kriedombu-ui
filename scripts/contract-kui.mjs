@@ -425,16 +425,17 @@ if (process.argv.includes("--check")) {
   else if (now !== section) {
     const have = new Set(now.split("\n"))
     const want = new Set(section.split("\n"))
-    const onlyContract = [...have].filter((l) => !want.has(l))
-    const onlyCode = [...want].filter((l) => !have.has(l))
+    const list = (ls) =>
+      ls.length
+        ? ls
+            .slice(0, 20)
+            .map((l) => `    ${l}`)
+            .join("\n")
+        : "    (없음 — 줄의 차례나 겹친 줄이 다르다)"
     fail.push(
-      `계약의 x-kui · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  계약에만:\n${onlyContract
-        .slice(0, 20)
-        .map((l) => `    ${l}`)
-        .join("\n")}\n  코드에만:\n${onlyCode
-        .slice(0, 20)
-        .map((l) => `    ${l}`)
-        .join("\n")}`
+      `계약의 x-kui · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  계약에만:\n${list(
+        [...have].filter((l) => !want.has(l))
+      )}\n  코드에만:\n${list([...want].filter((l) => !have.has(l)))}`
     )
   }
   if (fail.length) {
