@@ -1,6 +1,45 @@
 @layer kriedombu.components {
   /* 글과 값(명세 60의 83-88 · 112 · 118 · 119). 85 Truncate · Wrap의 모양은 overlay-base.css에 먼저 있다 */
 
+  /* 84 금액 — 금액 md --b · lg --t 700, 이름표와 보조는 --x 흐린 글, 사이 8 */
+  .kui-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 0;
+    margin: 0;
+    min-width: 0;
+    color: var(--foreground);
+  }
+  .kui-price-label {
+    flex-basis: 100%;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-price-value {
+    min-width: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-title);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .kui-price[data-size="lg"] .kui-price-value {
+    font-size: var(--kui-t);
+    line-height: var(--kui-t-lh);
+  }
+  .kui-price-note {
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-price[data-stacked] .kui-price-note {
+    flex-basis: 100%;
+  }
+
   /* 86 숫자 글 · 빈 값 */
   .kui-num,
   .kui-empty-value {

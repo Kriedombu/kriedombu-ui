@@ -437,6 +437,7 @@ export const ko = {
   mark: { yes: "있음", no: "없음" },
   // ── 50 끝
   // ── 60 이동 · 글
+  price: { won: (value: number) => `${n(value)}원` },
   // ── 60 끝
   // ── 70 화면 틀
   // ── 70 끝
