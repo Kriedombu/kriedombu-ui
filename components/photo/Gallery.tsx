@@ -1,0 +1,318 @@
+"use client"
+
+// 90 사진 넘김 — 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 되살림-A 90r
+// 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 움직임 줄이기면 바로
+import { ToggleButton } from "@heroui/react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+
+import { buttonAttrs } from "../button/attrs.ts"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import type { PhotoRatio } from "./AspectRatio.tsx"
+import { Photo, PhotoFill, photoA11y } from "./Photo.tsx"
+import { usePhotoLoad } from "./use-photo.ts"
+
+/** 손가락 가로 거리(px) — 세로보다 커야 넘긴다 */
+const SWIPE = 40
+const SLIDE_MS = 300
+
+export type GalleryImage = {
+  id: string
+  /** 큰 그림 주소 */
+  large: string | null
+  /** 작은 사진 주소 */
+  small: string | null
+}
+
+export type GalleryProps = DomProps & {
+  /** 상품 이름 */
+  label: string
+  /** 정한 순서 */
+  images: readonly GalleryImage[]
+  index?: number
+  defaultIndex?: number
+  onChange?: (index: number) => void
+  ratio?: PhotoRatio
+  fallbackIcon?: ReactNode
+}
+
+function Slide({
+  image,
+  i,
+  n,
+  at,
+  label,
+  fallbackIcon,
+  slideRef,
+}: {
+  image: GalleryImage
+  i: number
+  n: number
+  at: number
+  label: string
+  fallbackIcon?: ReactNode
+  slideRef: (el: HTMLDivElement | null) => void
+}) {
+  const copy = useCopy()
+  const [load, imgRef] = usePhotoLoad(image.large)
+  const alt = copy.gallery.alt(label, i + 1, n)
+  const on = i === at
+  return (
+    <div
+      ref={slideRef}
+      role="group"
+      aria-roledescription={copy.gallery.slide}
+      aria-label={`${i + 1} / ${n}`}
+      aria-hidden={on ? undefined : true}
+      inert={!on}
+      data-slot="gallery-slide"
+      data-current={on || undefined}
+      data-photo={load.state}
+      className="kui-gallery-slide"
+    >
+      <span
+        className="kui-gallery-photo"
+        {...photoA11y(load.state, alt, copy.photo.failed)}
+      >
+        <PhotoFill
+          alt={alt}
+          fallbackIcon={fallbackIcon}
+          loading={on ? "eager" : "lazy"}
+          isPriority={i === 0}
+          load={load}
+          imgRef={imgRef}
+        />
+      </span>
+    </div>
+  )
+}
+
+function Thumb({
+  image,
+  i,
+  selected,
+  fallbackIcon,
+  onSelect,
+}: {
+  image: GalleryImage
+  i: number
+  selected: boolean
+  fallbackIcon?: ReactNode
+  onSelect: () => void
+}) {
+  const copy = useCopy()
+  const [load, imgRef] = usePhotoLoad(image.small)
+  return (
+    <li>
+      <ToggleButton
+        isSelected={selected}
+        onChange={onSelect}
+        aria-label={copy.gallery.show(i + 1)}
+        data-photo={load.state}
+        className="kui-gallery-thumb"
+      >
+        <span className="kui-gallery-thumb-photo" aria-hidden="true">
+          <PhotoFill
+            alt=""
+            fallbackIcon={fallbackIcon}
+            load={load}
+            imgRef={imgRef}
+          />
+        </span>
+      </ToggleButton>
+    </li>
+  )
+}
+
+export function Gallery({
+  label,
+  images,
+  index,
+  defaultIndex = 0,
+  onChange,
+  ratio = "1:1",
+  fallbackIcon,
+  ...rest
+}: GalleryProps) {
+  const copy = useCopy()
+  const id = useId()
+  const n = images.length
+  const [own, setOwn] = useState(defaultIndex)
+  /** 빠지는 장 · 들어오는 장 · 들어오는 쪽(1 오른쪽에서 · -1 왼쪽에서) */
+  const [move, setMove] = useState({ from: -1, to: -1, dir: 1, seq: 0 })
+  const slides = useRef<(HTMLDivElement | null)[]>([])
+  const moving = useRef<Animation[]>([])
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  // 벗어난 index는 끝 장(05 40-20)
+  const at = Math.max(0, Math.min(index ?? own, n - 1))
+
+  // 그리기 전에 두 장을 건다 — 하던 움직임은 끝 상태로 놓고 새로
+  useLayoutEffect(() => {
+    for (const a of moving.current) a.finish()
+    moving.current = []
+    const out = slides.current[move.from]
+    const into = slides.current[move.to]
+    if (
+      !out ||
+      !into ||
+      out === into ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return
+    const timing = { duration: SLIDE_MS, easing: "ease-out" }
+    moving.current = [
+      out.animate(
+        [
+          { transform: "translateX(0)", visibility: "visible" },
+          {
+            transform: `translateX(${-move.dir * 100}%)`,
+            visibility: "visible",
+          },
+        ],
+        timing
+      ),
+      into.animate(
+        [
+          { transform: `translateX(${move.dir * 100}%)` },
+          { transform: "translateX(0)" },
+        ],
+        timing
+      ),
+    ]
+  }, [move])
+
+  if (n <= 1)
+    return (
+      <div {...domProps(rest)} data-slot="gallery" className="kui-gallery">
+        <Photo
+          src={images[0]?.large ?? null}
+          alt={label}
+          ratio={ratio}
+          fallbackIcon={fallbackIcon}
+          loading="eager"
+          isPriority={n === 1}
+        />
+      </div>
+    )
+
+  const go = (to: number, dir: number) => {
+    const next = (to + n) % n
+    if (next === at) return
+    setMove((m) => ({ from: at, to: next, dir, seq: m.seq + 1 }))
+    if (index === undefined) setOwn(next)
+    onChange?.(next)
+  }
+  const arrow = buttonAttrs({ variant: "outline", isIconOnly: true })
+
+  return (
+    <section
+      {...domProps(rest)}
+      data-slot="gallery"
+      aria-roledescription="carousel"
+      aria-label={copy.gallery.label(label)}
+      data-at={at + 1}
+      className="kui-gallery"
+      onKeyDown={(e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+        e.preventDefault()
+        const dir = e.key === "ArrowRight" ? 1 : -1
+        go(at + dir, dir)
+      }}
+    >
+      <div
+        className="kui-aspect kui-gallery-frame"
+        data-ratio={ratio}
+        data-round="card"
+        data-slot="gallery-frame"
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse")
+            touch.current = { x: e.clientX, y: e.clientY }
+        }}
+        onPointerUp={(e) => {
+          const start = touch.current
+          touch.current = null
+          if (!start) return
+          const dx = e.clientX - start.x
+          if (
+            Math.abs(dx) >= SWIPE &&
+            Math.abs(dx) > Math.abs(e.clientY - start.y)
+          )
+            go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1)
+        }}
+        onPointerCancel={() => (touch.current = null)}
+      >
+        <div
+          id={`${id}-slides`}
+          className="kui-gallery-track"
+          data-slot="gallery-track"
+        >
+          {images.map((img, i) => (
+            <Slide
+              key={img.id}
+              image={img}
+              i={i}
+              n={n}
+              at={at}
+              label={label}
+              fallbackIcon={fallbackIcon}
+              slideRef={(el) => {
+                slides.current[i] = el
+              }}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          {...arrow}
+          aria-label={copy.gallery.prev}
+          aria-controls={`${id}-slides`}
+          data-slot="gallery-prev"
+          data-side="start"
+          className="kui-button kui-gallery-arrow"
+          onClick={() => go(at - 1, -1)}
+        >
+          <span className="kui-button-icon" aria-hidden="true">
+            <ChevronLeft />
+          </span>
+        </button>
+        <button
+          type="button"
+          {...arrow}
+          aria-label={copy.gallery.next}
+          aria-controls={`${id}-slides`}
+          data-slot="gallery-next"
+          data-side="end"
+          className="kui-button kui-gallery-arrow"
+          onClick={() => go(at + 1, 1)}
+        >
+          <span className="kui-button-icon" aria-hidden="true">
+            <ChevronRight />
+          </span>
+        </button>
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          data-slot="gallery-position"
+          className="kui-gallery-position"
+        >
+          <span className="kui-sr-only">{copy.gallery.position}</span>
+          {at + 1} / {n}
+        </p>
+      </div>
+      <ul className="kui-gallery-thumbs" data-slot="gallery-thumbs">
+        {images.map((img, i) => (
+          <Thumb
+            key={img.id}
+            image={img}
+            i={i}
+            selected={i === at}
+            fallbackIcon={fallbackIcon}
+            onSelect={() => go(i, i > at ? 1 : -1)}
+          />
+        ))}
+      </ul>
+    </section>
+  )
+}

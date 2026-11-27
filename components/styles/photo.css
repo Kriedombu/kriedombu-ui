@@ -1,2 +1,554 @@
 @layer kriedombu.components {
+  /* 110 비율 틀 — 1:1 · 4:5. 폭은 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
+  .kui-aspect {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: calc(var(--kui-card-r) * 0.75);
+    background: var(--surface-secondary);
+    color: var(--muted);
+  }
+  .kui-aspect[data-ratio="4:5"] {
+    aspect-ratio: 4 / 5;
+  }
+  .kui-aspect[data-round="card"] {
+    border-radius: var(--kui-card-r);
+  }
+  .kui-aspect[data-round="none"] {
+    border-radius: 0;
+  }
+  /* 자식 하나는 틀을 꽉 채운다 */
+  .kui-aspect > :only-child {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* 89 사진 — img 또는 자리표시. 받는 중은 자리 바탕만(파이어폭스가 alt 글을 그리지 않게) */
+  .kui-photo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+    user-select: none;
+  }
+  .kui-photo-img[data-fit="cover"] {
+    object-fit: cover;
+  }
+  [data-photo="loading"] .kui-photo-img,
+  .kui-photo-img:where([data-photo="loading"] *) {
+    color: transparent;
+  }
+  .kui-photo-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    text-align: center;
+    color: var(--muted);
+  }
+  .kui-photo-icon {
+    display: block;
+    width: 33%;
+    max-width: 64px;
+    aspect-ratio: 1;
+    opacity: 0.8;
+    /* 작은 칸에 글이 함께면 그림이 줄어 글이 칸 안에 남는다 */
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  .kui-photo-icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kui-photo-text {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 4px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    overflow-wrap: anywhere;
+  }
+
+  /* 90 사진 넘김 */
+  .kui-gallery {
+    color: var(--foreground);
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-gallery-frame {
+    touch-action: pan-y;
+  }
+  .kui-gallery-track {
+    position: absolute;
+    inset: 0;
+  }
+  .kui-gallery-slide {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .kui-gallery-slide[data-current] {
+    visibility: visible;
+  }
+  .kui-gallery-photo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kui-gallery-photo > .kui-photo-fallback {
+    position: absolute;
+    inset: 0;
+  }
+  .kui-button.kui-gallery-arrow {
+    --_bg: color-mix(in srgb, var(--surface) 90%, transparent);
+    --_bg-hover: var(--surface);
+    --_bg-press: var(--surface);
+    --_line: var(--border);
+    position: absolute;
+    top: calc(50% - var(--kui-c-h) / 2);
+    z-index: 1;
+  }
+  .kui-gallery-arrow[data-side="start"] {
+    left: 8px;
+  }
+  .kui-gallery-arrow[data-side="end"] {
+    right: 8px;
+  }
+  .kui-gallery-position {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 1;
+    margin: 0;
+    padding: 2px var(--kui-ch-px);
+    border-radius: var(--kui-ch-r);
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    color: var(--foreground);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-gallery-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .kui-gallery-thumb {
+    box-sizing: border-box;
+    display: block;
+    width: calc(var(--kui-c-h) * 2);
+    height: calc(var(--kui-c-h) * 2);
+    min-width: 0;
+    padding: 2px;
+    border: 1px solid var(--lite);
+    border-radius: var(--kui-c-r);
+    background: var(--surface);
+    cursor: pointer;
+    transform: none !important;
+  }
+  /* 누를 때 줄어듦을 끈다 — transform과 한 규칙에 적으면 lightningcss가 합쳐 HeroUI의 scale이 남는다 */
+  .kui-gallery-thumb {
+    scale: none !important;
+  }
+  @media (hover: hover) {
+    .kui-gallery-thumb[data-hovered="true"] {
+      background: var(--hover);
+    }
+  }
+  /* 선택은 중립 두 겹 — 테두리 색 + 안쪽 1px, 폭 그대로(11A) */
+  .kui-gallery-thumb[data-selected="true"] {
+    border-color: var(--sel-border);
+    box-shadow: inset 0 0 0 1px var(--sel-border);
+    background: var(--sel);
+  }
+  .kui-gallery-thumb[data-focus-visible="true"],
+  .kui-gallery-thumb:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-gallery-thumb-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--kui-c-r) - 2px);
+    background: var(--surface-secondary);
+    color: var(--muted);
+  }
+  .kui-gallery-thumb-photo > .kui-photo-fallback {
+    position: absolute;
+    inset: 0;
+  }
+  @media (forced-colors: active) {
+    .kui-gallery-thumb {
+      border-color: CanvasText;
+    }
+    .kui-gallery-thumb[data-selected="true"] {
+      border: 2px solid Highlight;
+      padding: 1px;
+    }
+  }
+
+  /* 91 슬라이드 — 가로 스크롤 스냅. 칸 160 · 사이 16 · 아래 8(견본 css:56) */
+  .kui-rail {
+    color: var(--foreground);
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-rail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-rail-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-rail-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-rail-description {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-rail-controls,
+  .kui-rail-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .kui-rail-list {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0 0 8px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    min-width: 0;
+    /* 칸들의 폭이 부모를 넓히지 않게 — min-width 0이 없는 칸 안에서도 줄 안에서 넘긴다 */
+    contain: inline-size;
+  }
+  .kui-rail-list:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-rail-item {
+    flex: none;
+    width: 160px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .kui-button.kui-rail-arrow[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+    background: var(--_bg);
+  }
+  .kui-rail-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .kui-rail-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+  }
+  .kui-rail-dot:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+  }
+  .kui-rail-mark {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--muted);
+    transition: width 0.2s;
+  }
+  .kui-rail-dot[aria-current="true"] .kui-rail-mark {
+    width: 16px;
+    background: var(--foreground);
+  }
+  .kui-rail-count {
+    margin: 0;
+    text-align: center;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-rail-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  /* 터치(올림이 없는 기기)는 점만 — 점이 없으면 단추 */
+  @media (hover: none) {
+    .kui-rail:not([data-touch-buttons]) .kui-rail-buttons {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .kui-rail-mark {
+      background: CanvasText;
+    }
+    .kui-rail-dot[aria-current="true"] .kui-rail-mark {
+      background: Highlight;
+    }
+  }
+
+  /* 92 사진 관리 — 판(48) 모양 안. 상태 글 자리는 늘 한 줄(부모 480 이하 두 줄) */
+  .kui-photo-manager {
+    color: var(--foreground);
+    container: kui / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--kui-card-p);
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  .kui-photo-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-photo-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-photo-description {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-photo-upload {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--kui-k);
+    min-width: 0;
+  }
+  .kui-photo-count {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-photo-full {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-photo-status {
+    margin: 0;
+    min-height: var(--kui-x-lh);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  @container kui (max-width: 480px) {
+    .kui-photo-status {
+      min-height: calc(var(--kui-x-lh) * 2);
+    }
+  }
+  .kui-photo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .kui-photo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px var(--kui-k);
+    padding: var(--kui-k) 0;
+    border-top: 1px solid var(--separator);
+    min-width: 0;
+  }
+  .kui-photo-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .kui-photo-row:last-child {
+    padding-bottom: 0;
+  }
+  .kui-photo-box {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--kui-c-r);
+    background: var(--surface-secondary);
+    color: var(--muted);
+  }
+  .kui-photo-box[data-pending] {
+    border-style: dashed;
+    border-color: var(--field-border);
+    background: none;
+  }
+  .kui-photo-broken,
+  .kui-photo-spin {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+  .kui-photo-spin {
+    animation: kui-photo-spin 1s linear infinite;
+  }
+  @keyframes kui-photo-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  .kui-photo-x {
+    display: flex;
+    color: var(--danger);
+  }
+  .kui-photo-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 96px;
+    font-weight: var(--kui-weight-control);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-photo-cover {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: var(--kui-ch-py) var(--kui-ch-px);
+    border-radius: var(--kui-ch-r);
+    background: var(--sel);
+    color: var(--foreground);
+    font-size: var(--kui-ch-fs);
+    line-height: var(--kui-ch-lh);
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-photo-cover > svg {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  .kui-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+  }
+  .kui-photo-actions .kui-button {
+    padding-inline: var(--kui-i-px);
+    gap: 8px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-photo-actions .kui-button[data-tone="danger"] {
+    --_fg: var(--danger);
+  }
+  .kui-photo-gap {
+    display: inline-flex;
+    visibility: hidden;
+  }
+  .kui-photo-pending {
+    display: flex;
+    flex: 1 1 192px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-photo-pending-name {
+    font-weight: var(--kui-weight-control);
+    overflow-wrap: anywhere;
+  }
+  .kui-photo-why {
+    color: var(--danger);
+    overflow-wrap: anywhere;
+  }
+  .kui-photo-confirm-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-photo-confirm-body {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-photo-confirm-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--kui-k);
+  }
+  @media (forced-colors: active) {
+    .kui-aspect,
+    .kui-photo-box {
+      border: 1px solid CanvasText;
+    }
+  }
 }

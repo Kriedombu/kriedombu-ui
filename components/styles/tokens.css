@@ -173,6 +173,7 @@
     --kui-dlg-r: 16px;
   }
   [data-density="compact"][data-radius="base"],
+  [data-density="compact"] [data-radius="base"],
   [data-radius="up"] [data-density="compact"][data-radius="base"] {
     --kui-c-r: 4px;
     --kui-i-r: 4px;
@@ -181,6 +182,7 @@
     --kui-dlg-r: 8px;
   }
   [data-density="regular"][data-radius="base"],
+  [data-density="regular"] [data-radius="base"],
   [data-radius="up"] [data-density="regular"][data-radius="base"] {
     --kui-c-r: 6px;
     --kui-i-r: 6px;
@@ -189,6 +191,7 @@
     --kui-dlg-r: 12px;
   }
   [data-density="roomy"][data-radius="base"],
+  [data-density="roomy"] [data-radius="base"],
   [data-radius="up"] [data-density="roomy"][data-radius="base"] {
     --kui-c-r: 8px;
     --kui-i-r: 6px;

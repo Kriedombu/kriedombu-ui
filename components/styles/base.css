@@ -34,6 +34,10 @@
     outline: 2px solid var(--focus);
     outline-offset: var(--kui-focus-offset, 2px);
   }
+  /* 구역 — 다크로 감싼 구역은 쪽의 글색을 물려받지 않는다(제 테마의 글색). 자리는 차지하지 않는다(display: contents) */
+  .kui-scope {
+    color: var(--foreground);
+  }
   .kui-sr-only {
     position: absolute;
     width: 1px;

@@ -35,7 +35,7 @@ DENSITIES.forEach((d, i) => {
   css += `${pre}  [data-density="${d}"][data-radius="up"],\n  [data-density="${d}"] [data-radius="up"],\n  [data-radius="up"] [data-density="${d}"] {\n${decl(RADIUS.up, i)}\n  }\n`
 })
 DENSITIES.forEach((d, i) => {
-  css += `  [data-density="${d}"][data-radius="base"],\n  [data-radius="up"] [data-density="${d}"][data-radius="base"] {\n${decl(RADIUS.base, i)}\n  }\n`
+  css += `  [data-density="${d}"][data-radius="base"],\n  [data-density="${d}"] [data-radius="base"],\n  [data-radius="up"] [data-density="${d}"][data-radius="base"] {\n${decl(RADIUS.base, i)}\n  }\n`
 })
 css += "}\n"
 
