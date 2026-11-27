@@ -42,4 +42,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/sticky-bar"),
   },
+  {
+    no: "61",
+    slug: "leave-guard",
+    name: "LeaveGuard",
+    title: "떠날 때 안내",
+    group,
+    load: () => import("../_demos/leave-guard"),
+  },
 ]

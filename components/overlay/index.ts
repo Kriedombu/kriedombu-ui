@@ -5,6 +5,7 @@ export { Drawer, type DrawerProps } from "./Drawer.tsx"
 export { BottomSheet, type BottomSheetProps } from "./BottomSheet.tsx"
 export { StickyBar, type StickyBarProps } from "./StickyBar.tsx"
 export { StickyBarItem, type StickyBarItemProps } from "./StickyBarItem.tsx"
+export { LeaveGuard, type LeaveGuardProps } from "./LeaveGuard.tsx"
 export {
   Menu,
   type MenuItem,
