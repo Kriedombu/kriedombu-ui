@@ -19,6 +19,7 @@ import {
   TextArea,
   TextLink,
   notify,
+  useLeaveGuard,
   useSave,
   type Column,
   type StatusTone,
@@ -33,9 +34,10 @@ import type {
 
 import { AutoSubmit } from "../../../_sample/auto-submit"
 import { post, toSave } from "../../../_sample/client-api"
-import { useDirtyGuard } from "../../../_sample/dirty-guard"
 
 const c = screenCopy.applications
+/** 떠날 때 안내(61)가 보는 칸 — 처음 값과 다르면 바뀜(31 선택 칸 포함) */
+const APP_FIELDS = ["status", "people", "memo"]
 const PATH = "/screens/admin/applications"
 const TONE: Record<Application["status"], StatusTone> = {
   new: "info",
@@ -57,7 +59,7 @@ function Detail({
   onDone: () => void
 }) {
   const form = useRef<HTMLFormElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: APP_FIELDS })
   const [status, setStatus] = useState<string | null>(item.status)
   const save = useSave<Record<string, string>>({
     failed: c.failed,
@@ -76,7 +78,6 @@ function Detail({
     <form
       ref={form}
       method="dialog"
-      onInput={guard.onInput}
       noValidate
       aria-labelledby="app-title"
       data-testid="app-form"
@@ -137,10 +138,7 @@ function Detail({
             (k) => ({ value: k, label: c.status[k] })
           )}
           value={status}
-          onChange={(v) => {
-            setStatus(v)
-            guard.mark()
-          }}
+          onChange={setStatus}
           isReadOnly={!canEdit}
           isPending={save.isPending}
         />

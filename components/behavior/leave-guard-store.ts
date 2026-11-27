@@ -268,22 +268,30 @@ export function watchLeave() {
 }
 
 type TextField = HTMLInputElement | HTMLTextAreaElement
+type Item = Element | RadioNodeList | null
 const isText = (el: unknown): el is TextField =>
   el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
-/** 칸 하나가 처음 값과 다른가 — 체크 · 라디오는 켜짐, 선택 칸은 보기 */
-function isChanged(el: Element | RadioNodeList | null): boolean {
+/** 칸 하나의 값을 글 하나로 — `initial`이면 처음 값(default*), 아니면 지금 값. 체크 · 라디오는 켜짐, 선택 칸은 고른 보기 */
+function valueOf(el: Item, initial: boolean): string {
   if (el instanceof RadioNodeList)
-    return [...el].some((x) => x instanceof Element && isChanged(x))
+    return [...el]
+      .map((x) => (x instanceof Element ? valueOf(x, initial) : ""))
+      .join("\u0001")
   if (el instanceof HTMLInputElement && /^(checkbox|radio)$/.test(el.type))
-    return el.checked !== el.defaultChecked
-  if (el instanceof HTMLSelectElement)
-    return [...el.options].some((o) => o.selected !== o.defaultSelected)
-  return isText(el) && el.value !== el.defaultValue
+    return (initial ? el.defaultChecked : el.checked) ? "1" : "0"
+  if (el instanceof HTMLSelectElement) {
+    const opts = [...el.options]
+    let on = opts.filter((o) => (initial ? o.defaultSelected : o.selected))
+    // 처음 고른 것이 표시되지 않은 칸 — 클라이언트에서 그린 조절된 선택 칸(React가 defaultSelected를 적지 않음)은 지금 값이 처음 값
+    if (initial && !on.length) on = opts.filter((o) => o.selected)
+    return on.map((o) => o.value).join("\u0001")
+  }
+  return isText(el) ? (initial ? el.defaultValue : el.value) : ""
 }
 
 export type UseLeaveGuardOptions =
   | {
-      /** 칸 값이 defaultValue와 다르면 바뀜 */
+      /** 칸 값이 처음 값과 다르면 바뀜 — 처음 값은 붙을 때 기억한다(안에서 조절되는 칸도 · 붙기 전 편집도 바뀜) */
       formRef: RefObject<HTMLFormElement | null>
       fields: readonly string[]
       isDirty?: undefined
@@ -300,21 +308,57 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
   const guard = useRef<Guard | null>(null)
   const dirtyRef = useRef(false)
   const cleared = useRef(false)
+  /** formRef 꼴 — 그린 뒤마다 바뀜을 다시 본다(입력 사건 없이 바뀌는 칸: 선택 칸 · 주소 찾기 · 앱이 넣은 값) */
+  const recheck = useRef<(() => void) | null>(null)
   const key = fields?.join("\n")
 
   useEffect(() => {
     cleared.current = false
     const form = formRef?.current ?? null
     const names = (key ?? "").split("\n")
+    const item = (n: string) => (form ? form.elements.namedItem(n) : null)
+    // 처음 값 — 붙을 때의 default*. 13 Field처럼 안에서 조절되는 칸은 React가 default*를 값과 함께 바꾸므로
+    // 그 뒤의 default*와 견주면 늘 같다(그래서 기억한다). 붙기 전 편집은 서버가 그린 default*와 달라 바뀜으로 본다(05 20-5).
+    // null = 저장 · 안내 끄기 직후 — 앱이 그 뒤 그린 값을 다음 프레임에 새 처음 값으로 삼는다(그동안은 바뀜 없음)
+    let base: Map<string, string> | null = new Map()
+    const baseOf = (b: Map<string, string>, n: string) => {
+      // 붙은 뒤 생긴 칸은 처음 본 때의 default*
+      if (!b.has(n)) {
+        const it = item(n)
+        if (it) b.set(n, valueOf(it, true))
+      }
+      return b.get(n)
+    }
+    if (form) names.forEach((n) => baseOf(base!, n))
+    let rebase = 0
+    let was = false
     const g: Guard = {
-      dirty: () =>
-        !cleared.current &&
-        (form
-          ? form.isConnected &&
-            names.some((n) => isChanged(form.elements.namedItem(n)))
-          : dirtyRef.current),
+      dirty: () => {
+        if (!form) return !cleared.current && dirtyRef.current
+        const b = base
+        if (!b || !form.isConnected) return false
+        return names.some((n) => {
+          const it = item(n)
+          const first = baseOf(b, n)
+          return (
+            it !== null && first !== undefined && valueOf(it, false) !== first
+          )
+        })
+      },
       reset: () => {
         cleared.current = true
+        if (!form) return
+        base = null
+        was = false
+        cancelAnimationFrame(rebase)
+        rebase = requestAnimationFrame(() => {
+          const b = new Map<string, string>()
+          for (const n of names) {
+            const it = item(n)
+            if (it) b.set(n, valueOf(it, false))
+          }
+          base = b
+        })
       },
     }
     guard.current = g
@@ -323,8 +367,23 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
       const t = e.target as Partial<TextField> | null
       if (!t?.name || !names.includes(t.name)) return
       cleared.current = false
-      if (g.dirty()) arm()
+      was = g.dirty()
+      if (was) arm()
       else if (!anyDirty()) walkBack()
+    }
+    const check = () => {
+      const now = g.dirty()
+      if (now === was) return
+      was = now
+      if (now) arm()
+      else if (!anyDirty() && !locks) walkBack()
+    }
+    recheck.current = form ? check : null
+    // 입력 사건이 없는 값(포털 판에서 고른 선택 칸 · 주소 찾기) — 초점이 폼으로 돌아오거나 change가 나면 다음 프레임에 다시 본다
+    let later = 0
+    const soon = () => {
+      cancelAnimationFrame(later)
+      later = requestAnimationFrame(check)
     }
     const onUnload = (e: BeforeUnloadEvent) => {
       if (!g.dirty()) return
@@ -332,14 +391,26 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
       e.returnValue = ""
     }
     form?.addEventListener("input", onInput)
+    form?.addEventListener("change", soon)
+    form?.addEventListener("focusin", soon)
     window.addEventListener("beforeunload", onUnload)
     return () => {
       guards.delete(g)
       if (guard.current === g) guard.current = null
+      recheck.current = null
+      cancelAnimationFrame(rebase)
+      cancelAnimationFrame(later)
       form?.removeEventListener("input", onInput)
+      form?.removeEventListener("change", soon)
+      form?.removeEventListener("focusin", soon)
       window.removeEventListener("beforeunload", onUnload)
     }
   }, [formRef, key])
+
+  // formRef 꼴 — 그린 뒤마다(붙기 전 편집을 이어받은 칸 · 입력 사건이 없는 값)
+  useEffect(() => {
+    recheck.current?.()
+  })
 
   // 조절된 폼 — 바뀜이 켜지고 꺼질 때
   useEffect(() => {

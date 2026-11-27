@@ -4,7 +4,6 @@
 // 저장: 검사 → 오류면 요약에 초점(항목을 누르면 그 칸) · 처리 중 취소 잠김 · 저장 폭 그대로 · 한 시도 한 키(useSave) ·
 // 성공은 토스트(링크) 뒤 옮김(replace) · 떠날 때 안내(61). 사진은 92 PhotoManager — 업로드 · 삭제 · 순서 바꾸기가 그 자리에서 저장된다
 import { useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
 import {
   Alert,
   AmountInput,
@@ -22,6 +21,7 @@ import {
   Split,
   TextArea,
   notify,
+  useLeaveGuard,
   useSave,
   type ManagedImage,
   type PhotoResult,
@@ -32,7 +32,6 @@ import { isRetryable } from "@/lib/screens/result"
 import type { PhotoSet, ProductDraft, ScreenState } from "@/lib/screens/types"
 
 import { post, toSave } from "../../../../_sample/client-api"
-import { useDirtyGuard } from "../../../../_sample/dirty-guard"
 
 const c = screenCopy.create
 const FIELDS = [
@@ -140,10 +139,9 @@ export function CreateForm({
   state: ScreenState | null
   layout: "one" | "two"
 }) {
-  const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
   const summary = useRef<HTMLDivElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: FIELDS })
   const [first, setFirst] = useState(draft.outcome)
   const save = useSave<Record<string, string>>({
     focus: "summary",
@@ -177,7 +175,8 @@ export function CreateForm({
         notify.success(c.created, {
           link: { href: "/screens/products", label: c.view },
         })
-        guard.leave(() => router.replace("/screens/admin"))
+        // 61 done — 더해 둔 기록 칸을 걷은 뒤 옮긴다
+        guard.done("/screens/admin", "replace")
       }
     )
   }
@@ -274,7 +273,6 @@ export function CreateForm({
     <form
       ref={form}
       method="dialog"
-      onInput={guard.onInput}
       noValidate
       aria-label={c.title}
       onSubmit={submit}

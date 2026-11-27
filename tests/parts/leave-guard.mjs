@@ -1,4 +1,5 @@
 // 61 LeaveGuard — 명세 50의 시험 줄 · UC-61
+import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -311,6 +312,80 @@ export default [
           .locator('[data-testid="a"] [data-slot="checkbox"]')
           .getByText("메일 받기")
           .click()
+        await t.$("@to-mark").click()
+        await asked(t)
+      },
+      "formRef 꼴 · 안에서 조절되는 칸(13 Field) — 바꾸면 묻고 · 되돌리면 0 · 저장 뒤에는 저장한 값이 처음 값":
+        async (t) => {
+          const name = (t) => control(t, "early")
+          await t.open()
+          await hydrated(t, '[data-testid="c-save"]')
+          await name(t).fill("박서준")
+          await t.$("@to-mark").click()
+          await asked(t)
+          await stay(t)
+          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
+          await focusIs(t, "to-mark")
+          await t.wait(400)
+          await focusIs(t, "to-mark")
+          await name(t).fill("김민지")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+          await t.open()
+          await hydrated(t, '[data-testid="c-save"]')
+          await name(t).fill("박서준")
+          await t.$("@c-save").click()
+          await t.wait(100)
+          t.eq(await num(t, "c-saved"), "1", "저장")
+          await name(t).fill("김민지")
+          await t.$("@to-mark").click()
+          await asked(t)
+          await stay(t)
+          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
+          await focusIs(t, "to-mark")
+          await t.wait(400)
+          await focusIs(t, "to-mark")
+          await name(t).fill("박서준")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+        },
+      "formRef 꼴 · 선택 칸(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 걷음":
+        async (t) => {
+          await start(t)
+          const len = await t.page.evaluate(() => history.length)
+          const pick = async (label) => {
+            await t.page.locator('[data-testid="c-kind"] button').click()
+            await t.page.getByRole("option", { name: label }).click()
+            await t.page.waitForFunction(
+              () => !document.querySelector('[role="listbox"]')
+            )
+            await t.wait(100)
+          }
+          await pick("봉투")
+          t.eq(
+            await t.page.evaluate(() => history.length),
+            len + 1,
+            "칸을 더함"
+          )
+          await back(t)
+          await asked(t)
+          here(t, "물음")
+          await stay(t)
+          await pick("상자")
+          await t.wait(300)
+          here(t, "되돌림")
+          await back(t)
+          await atStart(t)
+        },
+      "formRef 꼴 · 붙기 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
+        await beforeHydration(t, "leave-guard", async () => {
+          // 웹킷은 붙기 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 초점으로
+          await control(t, "early").focus()
+          await t.page.keyboard.type("님")
+        })
+        const v = await control(t, "early").inputValue()
+        t.ok(v.includes("님") && v !== "김민지", `이어받은 글 ${v}`)
+        await hydrated(t, '[data-testid="to-mark"]')
         await t.$("@to-mark").click()
         await asked(t)
       },

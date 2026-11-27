@@ -5,7 +5,6 @@
 // 거절(금액이 바뀜)은 폼 위 65 알림 한 번 · 성공은 완료 화면으로 replace(05 60·70-26) · 적다가 떠나면 61
 // 붙기 전 제출은 아무 일도 하지 않는다(method="dialog" — 대화 상자 밖 폼은 보내지도 옮기지도 않음)
 import { useRef, useState } from "react"
-import { useRouter } from "next/navigation"
 import {
   AddressFields,
   Alert,
@@ -16,6 +15,7 @@ import {
   Split,
   SummaryPanel,
   TotalsList,
+  useLeaveGuard,
   useSave,
   type AddressValue,
   type Postcode,
@@ -26,9 +26,10 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Checkout, PlacedOrder, ScreenState } from "@/lib/screens/types"
 
 import { post, toSave } from "../../../_sample/client-api"
-import { useDirtyGuard } from "../../../_sample/dirty-guard"
 
 const c = screenCopy.checkout
+/** 떠날 때 안내(61)가 보는 칸 — 처음 값과 다르면 바뀜(13 Field처럼 안에서 조절되는 칸 · 주소 찾기 · 결제 방법도) */
+const FIELDS = ["name", "phone", "zip", "address", "detail", "pay"]
 
 /** 견본의 우편번호 창 — 실제 창은 앱의 것(명세). 고르면 견본 주소를 넣는다 */
 const POSTCODE: Postcode = {
@@ -44,9 +45,8 @@ export function CheckoutForm({
   state: ScreenState | null
   layout: "side" | "one"
 }) {
-  const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: FIELDS })
   const [addr, setAddr] = useState<AddressValue>({
     zip: data.receiver.zip,
     address: data.receiver.address,
@@ -82,7 +82,8 @@ export function CheckoutForm({
       },
       () => {
         const id = placedId.current
-        guard.leave(() => router.replace(`/screens/checkout/done?id=${id}`))
+        // 61 done — 더해 둔 기록 칸을 걷은 뒤 옮긴다(먼저 옮기면 걷는 뒤로 가기가 폼으로 되돌림)
+        guard.done(`/screens/checkout/done?id=${id}`, "replace")
       }
     )
   }
@@ -158,10 +159,7 @@ export function CheckoutForm({
         />
         <AddressFields
           value={addr}
-          onChange={(v) => {
-            setAddr(v)
-            guard.mark()
-          }}
+          onChange={setAddr}
           postcode={POSTCODE}
           names={{ zip: "zip", address: "address", detail: "detail" }}
           errors={{ detail: save.errors.detail }}
@@ -175,10 +173,7 @@ export function CheckoutForm({
           name="pay"
           options={c.payOptions}
           value={pay}
-          onChange={(v) => {
-            setPay(v)
-            guard.mark()
-          }}
+          onChange={setPay}
           isRequired
           errorMessage={save.errors.pay}
           isPending={save.isPending}
@@ -189,7 +184,6 @@ export function CheckoutForm({
   return (
     <form
       ref={form}
-      onInput={guard.onInput}
       method="dialog"
       noValidate
       aria-labelledby="checkout-title"
