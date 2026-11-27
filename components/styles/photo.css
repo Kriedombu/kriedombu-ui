@@ -262,6 +262,8 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     min-width: 0;
+    /* 칸들의 폭이 부모를 넓히지 않게 — min-width 0이 없는 칸 안에서도 줄 안에서 넘긴다 */
+    contain: inline-size;
   }
   .kui-rail-list:focus-visible {
     outline: 2px solid var(--focus);

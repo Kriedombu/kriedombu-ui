@@ -26,4 +26,12 @@ export const PHOTO: Part[] = [
     group,
     load: () => import("../_demos/gallery"),
   },
+  {
+    no: "91",
+    slug: "rail",
+    name: "Rail",
+    title: "슬라이드",
+    group,
+    load: () => import("../_demos/rail"),
+  },
 ]
