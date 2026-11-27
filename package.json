@@ -3,6 +3,33 @@
   "version": "0.0.0",
   "type": "module",
   "private": true,
+  "description": "웹과 어드민이 같이 쓰는 디자인 시스템 패키지 — 부품 · 동작 · 토큰 · 테마",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "default": "./dist/next/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./layers.css": "./dist/styles/layers.css",
+    "./theme/*.css": "./dist/themes/*.css",
+    "./tokens.json": "./dist/tokens/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "bin": {
+    "kriedombu-ui": "bin/kriedombu-ui.mjs"
+  },
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "NEXT_PUBLIC_REVIEW=0 next build",
@@ -38,7 +65,11 @@
     "check:parts": "node scripts/check-parts.mjs",
     "check:common": "node scripts/check-common.mjs",
     "check:copies": "node scripts/check-copies.mjs",
-    "check:classes": "node scripts/check-classes.mjs"
+    "check:classes": "node scripts/check-classes.mjs",
+    "pkg:build": "node scripts/pkg-build.mjs",
+    "prepack": "node scripts/pkg-build.mjs",
+    "pkg:app": "node scripts/pkg-app.mjs",
+    "check:pkg": "node scripts/check-pkg.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
@@ -76,7 +107,19 @@
   "engines": {
     "node": ">=24.18.0 <25"
   },
-  "bin": {
-    "kriedombu-ui": "bin/kriedombu-ui.mjs"
+  "peerDependencies": {
+    "@heroui/react": "3.2.6",
+    "@heroui/styles": "3.2.6",
+    "next": "16.4.5",
+    "react": "19.2.8",
+    "react-aria": "3.52.1",
+    "react-aria-components": "1.21.1",
+    "react-dom": "19.2.8",
+    "tailwindcss": "4.3.3"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   }
 }

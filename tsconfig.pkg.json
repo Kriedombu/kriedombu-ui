@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": "components",
+    "rewriteRelativeImportExtensions": true,
+    "target": "ES2022",
+    "allowJs": false,
+    "incremental": false,
+    "plugins": [],
+    "paths": {}
+  },
+  "include": [
+    "components/**/*.ts",
+    "components/**/*.tsx",
+    "components/**/*.json"
+  ],
+  "exclude": ["node_modules", "dist", "components/tokens/source.mjs"]
+}
