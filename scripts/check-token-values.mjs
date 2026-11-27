@@ -4,11 +4,15 @@
 //   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 자리라 보지 않는다.
 //   @media · @container · @supports의 머리(폭 기준)는 선언이 아니라 보지 않는다 — 폭 기준은 00-공통 8 · 각 명세의 부모 폭이고 CSS가 var를 받지 않는다.
 //   길이가 아닌 수(opacity · flex · z-index · line-height 배수 · 시간 · 각도 · fr)는 보지 않는다(굵기는 검사 3).
-// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거). 그 밖은 모두 위반으로 적는다.
-// 환경: STYLES_DIR(위반 주입 시험용 — 기본 components/styles)
+// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(간격 단계 밖 값 — 자리마다 견본 근거, scripts/lib/token-value-sites.mjs).
+//   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰). 그 밖은 모두 위반으로 적는다.
+//   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며, 쓰이지 않는 자리가 있으면 실패한다(묵은 허용을 남기지 않는다).
+// 환경: STYLES_DIR(위반 주입 시험용 — 기본 components/styles) · SAMPLE_DIR(근거 줄 주입 시험용 — 기본 레포 뿌리)
+import { readFileSync } from "node:fs"
 import path from "node:path"
 
 import { declarations, read, walk } from "./lib/css-walk.mjs"
+import { SITES } from "./lib/token-value-sites.mjs"
 
 const DIR = process.env.STYLES_DIR ?? "components/styles"
 const SKIP_FILES = new Set(["tokens.css"]) // 토큰을 정하는 자리(만들어진 파일 — components/tokens/source.mjs)
@@ -143,6 +147,37 @@ function allowedBy(d, tok) {
   return null
 }
 
+// 자리마다 허용(SITES)의 근거를 먼저 본다 — 근거 줄에 조각이 그대로, 조각에 값의 수가
+const SAMPLE_DIR = process.env.SAMPLE_DIR ?? "."
+const siteBad = []
+for (const [file, sel, prop, tok, ev, snip] of SITES) {
+  const [f, n] = ev.split(":")
+  let line
+  try {
+    line = readFileSync(path.join(SAMPLE_DIR, f), "utf8").split("\n")[
+      Number(n) - 1
+    ]
+  } catch {
+    line = undefined
+  }
+  const num = tok.replace(/^-/, "").match(/^[\d.]+/)?.[0]
+  if (line === undefined || !line.includes(snip))
+    siteBad.push(
+      `근거 줄에 조각이 없다 — ${file} ${sel} { ${prop} } ${tok} ← ${ev} 「${snip}」`
+    )
+  else if (
+    !num ||
+    !new RegExp(`(?<![\\d.])${num.replace(".", "\\.")}(?![\\d])`).test(snip)
+  )
+    siteBad.push(
+      `근거 조각에 값의 수가 없다 — ${file} ${sel} { ${prop} } ${tok} ← 「${snip}」`
+    )
+}
+const siteKey = (file, sel, prop, tok) =>
+  [path.basename(file), sel, prop, tok].join("\u0000")
+const siteMap = new Map(SITES.map((s) => [siteKey(...s.slice(0, 4)), s]))
+const siteUsed = new Set()
+
 const files = walk(DIR, /\.css$/).filter(
   (f) => !SKIP_FILES.has(path.basename(f))
 )
@@ -172,11 +207,28 @@ for (const file of files)
         used.set(ok.name, (used.get(ok.name) ?? 0) + 1)
         continue
       }
+      const k = siteKey(file, d.selector, d.prop, tok)
+      if (siteMap.has(k)) {
+        siteUsed.add(k)
+        continue
+      }
       bad.push({ ...d, tok })
     }
   }
 
 const unused = ALLOW.filter(([n]) => !used.has(n)).map(([n]) => n)
+// 위반 주입(STYLES_DIR)은 일부 파일만 볼 수 있다 — 본 파일에 있는 자리만 쓰였는지 본다
+const shown = new Set(files.map((f) => path.basename(f)))
+for (const [k, s] of siteMap)
+  if (shown.has(s[0]) && !siteUsed.has(k))
+    siteBad.push(`쓰이지 않는 자리 허용 — ${s[0]} ${s[1]} { ${s[2]} } ${s[3]}`)
+if (siteBad.length) {
+  console.error(
+    `토큰 밖 값 검사 실패 — 자리 허용 ${siteBad.length}건\n- ${siteBad.join("\n- ")}`
+  )
+  if (!bad.length) process.exit(1)
+}
+const siteLine = `자리 허용(견본 근거) ${siteUsed.size}/${SITES.length}`
 if (bad.length) {
   const byFile = new Map()
   for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)
@@ -188,10 +240,10 @@ if (bad.length) {
       `- ${b.file}:${b.line} ${b.selector} { ${b.prop}: ${b.value} } — ${b.tok}`
     )
   console.error(
-    `허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""}`
+    `허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
   )
   process.exit(1)
 }
 console.log(
-  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""}`
+  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
 )
