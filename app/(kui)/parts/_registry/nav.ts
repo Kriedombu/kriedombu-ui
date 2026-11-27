@@ -10,4 +10,12 @@ export const NAV: Part[] = [
     group,
     load: () => import("../_demos/text-link"),
   },
+  {
+    no: "76",
+    slug: "breadcrumb",
+    name: "Breadcrumb · SetCrumb",
+    title: "현재 위치",
+    group,
+    load: () => import("../_demos/breadcrumb"),
+  },
 ]

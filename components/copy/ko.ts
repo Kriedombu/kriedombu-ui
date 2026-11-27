@@ -437,6 +437,7 @@ export const ko = {
   mark: { yes: "있음", no: "없음" },
   // ── 50 끝
   // ── 60 이동 · 글
+  breadcrumb: "현재 위치",
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
   // ── 60 끝

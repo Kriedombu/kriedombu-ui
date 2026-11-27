@@ -63,4 +63,93 @@
     margin-inline-start: 2px;
     vertical-align: -3px;
   }
+
+  /* 76 현재 위치 — page --x 흐린 글 · 사이 8 · 줄바꿈, bar --b · 사이 6 · 줄바꿈 없음 · 마지막 칸만 줄어 말줄임 */
+  .kui-breadcrumb {
+    min-width: 0;
+  }
+  .kui-breadcrumb .kui-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-breadcrumb .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .kui-breadcrumb .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: var(--kui-ch-r);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .kui-breadcrumb .breadcrumbs__link[data-current="true"] {
+    color: var(--foreground);
+  }
+  .kui-breadcrumb .breadcrumbs__link[data-focus-visible="true"],
+  .kui-breadcrumb .breadcrumbs__link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-breadcrumb .breadcrumbs__separator {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+  }
+  .kui-breadcrumb[data-placement="bar"] {
+    flex: 1 1 auto;
+  }
+  .kui-breadcrumb[data-placement="bar"] .kui-crumbs {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item {
+    flex: none;
+    gap: 6px;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__link {
+    justify-content: center;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: normal;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item:last-child > * {
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .kui-breadcrumb[data-placement="bar"] .kui-crumb-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-breadcrumb[data-placement="bar"]
+    .breadcrumbs__link[data-current="true"] {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__separator {
+    width: 12px;
+    height: 12px;
+  }
 }
