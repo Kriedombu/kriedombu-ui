@@ -26,4 +26,20 @@ export const BEHAVIOR: Part[] = [
     group,
     load: () => import("../_demos/theme-mode"),
   },
+  {
+    no: "107",
+    slug: "reduced-motion",
+    name: "useReducedMotion · ScrollTop",
+    title: "움직임 줄이기 · 맨 위",
+    group,
+    load: () => import("../_demos/reduced-motion"),
+  },
+  {
+    no: "108",
+    slug: "focus-ring",
+    name: "초점 고리 · 앵커 자리",
+    title: "초점 고리 · 앵커 자리",
+    group,
+    load: () => import("../_demos/focus-ring"),
+  },
 ]
