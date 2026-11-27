@@ -1,0 +1,634 @@
+"use client"
+
+// 39 DataTable의 줄 · 칸 요소 — 여기서만 만든다(명세 30의 0.6). 칸 내용은 DataTable.tsx가 서버에서 만든 것
+// 두 벌(표 · 줄 목록)을 그리고 부모 폭 640으로 하나만 보인다. 숨은 벌은 display:none이라 칸 안에 id를 쓰지 않는다(0.3)
+import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
+import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react"
+import type { Selection, SortDescriptor } from "react-aria-components"
+
+import { AppLink } from "../behavior/aria-router.tsx"
+import { useReady } from "../behavior/use-ready.ts"
+import { useWidth } from "../behavior/use-reduced-motion.ts"
+import { SortMenu } from "../choice/SortMenu.tsx"
+import { useControlled } from "../choice/use-controlled.ts"
+import { useCopy } from "../copy/copy-context.tsx"
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { ScrollShadow } from "../layout/ScrollShadow.tsx"
+import { EmptyState } from "../notice/EmptyState.tsx"
+import { Skeleton } from "../status/Skeleton.tsx"
+import { DetailList } from "./DetailList.tsx"
+import type {
+  SortDirection,
+  TableSort,
+  ViewColumn,
+  ViewRow,
+} from "./table-types.ts"
+
+/** 뼈대 첫 열 폭(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
+const SKELETON_W = [72, 56, 64, 48, 80, 60]
+const NARROW = 640
+
+type SortHrefs = Record<
+  string,
+  { next: string; ascending: string; descending: string }
+>
+
+export type DataTableViewProps = DomProps & {
+  label: string
+  columns: ViewColumn[]
+  rows: ViewRow[]
+  hasMenu: boolean
+  canSort: boolean
+  sort?: TableSort
+  defaultSort?: TableSort
+  onSortChange?: (sort: TableSort) => void
+  sortHrefs?: SortHrefs
+  empty?: ReactNode
+  isLoading?: boolean
+  skeletonRows?: number
+  narrow?: "list" | "scroll"
+  minWidth?: number
+  currentId?: string
+  selectionMode: "none" | "multiple"
+  selectedKeys?: readonly string[]
+  defaultSelectedKeys?: readonly string[]
+  onSelectionChange?: (keys: string[]) => void
+  variant?: "card" | "flush"
+}
+
+const NONE: readonly string[] = []
+
+/** 28 Checkbox와 같은 네모(누르는 자리 = Content) */
+const Box = () => (
+  <HeroCheckbox.Content className="kui-choice-row">
+    <HeroCheckbox.Control className="kui-choice-box" data-kind="check">
+      <HeroCheckbox.Indicator className="kui-choice-tick" />
+    </HeroCheckbox.Control>
+  </HeroCheckbox.Content>
+)
+
+/** 줄에 초점이 있을 때 Enter · Space → 그 줄의 첫 링크(대런 :86-95). 선택 표의 Space는 선택(05 30-4) */
+const rowKey = (selection: boolean) => (e: KeyboardEvent<HTMLDivElement>) => {
+  if (e.key !== "Enter" && e.key !== " ") return
+  if (e.key === " " && selection) return
+  const el = e.target as HTMLElement
+  const role = el.getAttribute?.("role")
+  if (role !== "row" && role !== "gridcell" && role !== "rowheader") return
+  // 칸이면 그 칸의 링크, 없으면 그 줄의 첫 링크
+  const a =
+    (role === "row" ? null : el.querySelector<HTMLAnchorElement>("a[href]")) ??
+    el.closest('[role="row"]')?.querySelector<HTMLAnchorElement>("a[href]")
+  if (!a) return
+  e.preventDefault()
+  e.stopPropagation()
+  a.click()
+}
+
+const CELLS = new Set(["row", "gridcell", "rowheader", "columnheader"])
+const OVERLAY =
+  '[role="menu"], [role="dialog"], [role="alertdialog"], [data-slot="popover"]'
+
+/** 메뉴 · 창이 닫혀 초점이 돌아올 때 react-aria는 표를 멈춤 하나로 보고 칸 · 줄로 옮긴다 — 연 단추로 다시(명세 40 Esc · 56) */
+const useReturnFocus = () => {
+  const last = useRef<HTMLElement | null>(null)
+  return (e: FocusEvent<HTMLDivElement>) => {
+    const t = e.target as HTMLElement
+    // 포털(메뉴 · 창)의 초점도 React 나무를 타고 오른다 — 표 DOM 안의 것만 본다
+    if (!e.currentTarget.contains(t)) return
+    if (!CELLS.has(t.getAttribute("role") ?? "")) {
+      last.current = t
+      return
+    }
+    const back = last.current
+    const from = e.relatedTarget as Element | null
+    const fromOverlay = !from || !from.isConnected || from.closest(OVERLAY)
+    if (back?.isConnected && back !== t && t.contains(back) && fromOverlay)
+      requestAnimationFrame(() => {
+        if (document.activeElement === t) back.focus()
+      })
+  }
+}
+
+/** 선택 표에서 줄을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
+const pressGuard = (e: PointerEvent<HTMLDivElement>) => {
+  const t = e.target as Element
+  if (
+    !t.closest(
+      'a, button, input, label, [role="button"], [role="checkbox"], [slot="selection"]'
+    )
+  )
+    e.stopPropagation()
+}
+
+export function DataTableView({
+  label,
+  columns,
+  rows,
+  hasMenu,
+  canSort,
+  sort,
+  defaultSort,
+  onSortChange,
+  sortHrefs,
+  empty,
+  isLoading = false,
+  skeletonRows = 10,
+  narrow = "list",
+  minWidth = 760,
+  currentId,
+  selectionMode,
+  selectedKeys,
+  defaultSelectedKeys = NONE,
+  onSelectionChange,
+  variant = "card",
+  ...rest
+}: DataTableViewProps) {
+  const copy = useCopy()
+  const ready = useReady()
+  const root = useRef<HTMLDivElement>(null)
+  const returnFocus = useReturnFocus()
+  const width = useWidth(root)
+  const [sortNow, setSort] = useControlled<TableSort | undefined>(
+    sort,
+    defaultSort,
+    onSortChange && ((v) => v && onSortChange(v))
+  )
+  const [picked, setPicked] = useControlled<readonly string[]>(
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange && ((k) => onSelectionChange([...k]))
+  )
+  const selection = selectionMode === "multiple"
+  const hasPin = columns.some((c) => c.pin === "end")
+  // 붙지 않은 폭에서는 양쪽, 붙으면 왼쪽만 바랜다(05 30-2)
+  const fadeEdge = hasPin && width > 0 && width < NARROW ? "start" : "both"
+  const head = columns.find((c) => c.isRowHeader) ?? columns[0]
+  const headIndex = columns.indexOf(head)
+  const sortable = (c: ViewColumn) =>
+    canSort && Boolean(c.isSortable) && !isLoading
+  const emptyNode = empty ?? <EmptyState title={copy.table.empty} />
+  const busyLabel = copy.table.loadingLabel(label)
+
+  // 다 불러오면 건수를 한 번 읽는다(05 30-43). 숨은 role=status는 늘 있다
+  const [wasLoading, setWasLoading] = useState(isLoading)
+  const [said, setSaid] = useState(
+    isLoading ? copy.table.loadingStatus(label) : ""
+  )
+  if (wasLoading !== isLoading) {
+    setWasLoading(isLoading)
+    setSaid(
+      isLoading
+        ? copy.table.loadingStatus(label)
+        : copy.table.loaded(label, rows.length)
+    )
+  }
+
+  // 지금 줄 — react-aria 줄은 aria-current를 넘기지 않아 붙은 뒤 적는다(모양은 data-current가 첫 그림부터)
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    for (const r of el.querySelectorAll<HTMLElement>("[data-row-id]")) {
+      if (currentId !== undefined && r.dataset.rowId === currentId)
+        r.setAttribute("aria-current", "true")
+      else r.removeAttribute("aria-current")
+    }
+  }, [currentId, rows])
+
+  /** 링크 정렬 — 갈 곳의 링크를 누른다(앱의 링크 부품이 replace로 옮긴다) */
+  const follow = (key: string) =>
+    root.current
+      ?.querySelector<HTMLAnchorElement>(`a[data-sort-to="${CSS.escape(key)}"]`)
+      ?.click()
+
+  const changeSort = (next: TableSort) => {
+    if (sortHrefs?.[next.column]) {
+      follow(`${next.column}:next`)
+      onSortChange?.(next)
+      return
+    }
+    setSort(next)
+  }
+
+  const icon = (dir?: SortDirection) => (
+    <span className="kui-table-sort-icon" aria-hidden="true">
+      {dir === "ascending" ? (
+        <ArrowUp size={14} />
+      ) : dir === "descending" ? (
+        <ArrowDown size={14} />
+      ) : (
+        <ChevronsUpDown size={14} />
+      )}
+    </span>
+  )
+
+  const title = (c: ViewColumn) =>
+    c.label || <span className="kui-sr-only">{c.srLabel ?? c.id}</span>
+
+  const header = (c: ViewColumn) => {
+    const can = sortable(c)
+    const href = sortHrefs?.[c.id]?.next
+    return (
+      <Table.Column
+        key={c.id}
+        id={c.id}
+        isRowHeader={c === head}
+        allowsSorting={can}
+        className="kui-table-th"
+        data-numeric={c.isNumeric ? "" : undefined}
+        data-pinned={c.pin ? "" : undefined}
+        style={c.width ? { width: c.width } : undefined}
+      >
+        {({ sortDirection }) => (
+          <>
+            {can && href ? (
+              <AppLink
+                href={href}
+                replace
+                scroll={false}
+                prefetch={false}
+                data-sort-to={`${c.id}:next`}
+                className="kui-table-sort"
+                // 붙은 뒤에는 머리 칸이 글쇠를 받는다 — 링크는 자바스크립트 없을 때의 길
+                tabIndex={ready ? -1 : undefined}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.stopPropagation()
+                }}
+              >
+                {title(c)}
+                {icon(sortDirection)}
+              </AppLink>
+            ) : can ? (
+              <span className="kui-table-sort">
+                {title(c)}
+                {icon(sortDirection)}
+              </span>
+            ) : (
+              <span className="kui-table-th-text">{title(c)}</span>
+            )}
+            {c.fit && c.fit.length > 0 && (
+              <span className="kui-table-fit" aria-hidden="true">
+                {c.fit.map((f, i) => (
+                  <span key={i}>{f}</span>
+                ))}
+              </span>
+            )}
+          </>
+        )}
+      </Table.Column>
+    )
+  }
+
+  const cellAttrs = (c: ViewColumn) => ({
+    className: "kui-table-td",
+    "data-numeric": c.isNumeric ? "" : undefined,
+    "data-nowrap": c.isNowrap ? "" : undefined,
+    "data-pinned": c.pin ? "" : undefined,
+  })
+
+  const skeletonRowsWide = Array.from({ length: skeletonRows }, (_, i) => (
+    <Table.Row key={`sk-${i}`} id={`sk-${i}`} className="kui-table-tr">
+      {[
+        ...(selection
+          ? [<Table.Cell key="__select" className="kui-table-td" />]
+          : []),
+        ...columns.map((c, ci) => (
+          <Table.Cell key={c.id} {...cellAttrs(c)}>
+            <span className="kui-table-skeleton">
+              <Skeleton
+                width={`${ci === headIndex ? SKELETON_W[i % SKELETON_W.length] : c.isNumeric ? 40 : 56}%`}
+              />
+            </span>
+          </Table.Cell>
+        )),
+        ...(hasMenu
+          ? [
+              <Table.Cell
+                key="__menu"
+                className="kui-table-td kui-table-menu"
+                data-pinned={hasPin ? "" : undefined}
+              />,
+            ]
+          : []),
+      ]}
+    </Table.Row>
+  ))
+
+  const wide = (
+    <div className="kui-table-wide">
+      <Table
+        variant="secondary"
+        className="kui-table-frame"
+        aria-busy={isLoading || undefined}
+      >
+        <ScrollShadow orientation="horizontal" size={24} fadeEdge={fadeEdge}>
+          <div
+            className="kui-table-keys"
+            onKeyDownCapture={rowKey(selection)}
+            onFocusCapture={returnFocus}
+            onPointerDownCapture={selection ? pressGuard : undefined}
+          >
+            <Table.Content
+              aria-label={isLoading ? busyLabel : label}
+              className="kui-table-grid"
+              style={{ minWidth }}
+              sortDescriptor={sortNow as SortDescriptor | undefined}
+              onSortChange={
+                isLoading
+                  ? undefined
+                  : (d) =>
+                      changeSort({
+                        column: String(d.column),
+                        direction: d.direction,
+                      })
+              }
+              selectionMode={selection ? "multiple" : "none"}
+              selectionBehavior="toggle"
+              selectedKeys={selection ? new Set(picked) : undefined}
+              onSelectionChange={
+                selection
+                  ? (s: Selection) =>
+                      setPicked(
+                        s === "all" ? rows.map((r) => r.id) : [...s].map(String)
+                      )
+                  : undefined
+              }
+            >
+              <Table.Header className="kui-table-head">
+                {[
+                  ...(selection
+                    ? [
+                        <Table.Column
+                          key="__select"
+                          id="__select"
+                          className="kui-table-th kui-table-check"
+                        >
+                          <HeroCheckbox
+                            slot="selection"
+                            aria-label={copy.table.selectAll}
+                            className="kui-choice kui-choice-alone"
+                            isDisabled={!ready || isLoading || !rows.length}
+                          >
+                            <Box />
+                          </HeroCheckbox>
+                        </Table.Column>,
+                      ]
+                    : []),
+                  ...columns.map(header),
+                  ...(hasMenu
+                    ? [
+                        <Table.Column
+                          key="__menu"
+                          id="__menu"
+                          className="kui-table-th kui-table-menu"
+                          data-pinned={hasPin ? "" : undefined}
+                        >
+                          <span className="kui-sr-only">{copy.table.more}</span>
+                        </Table.Column>,
+                      ]
+                    : []),
+                ]}
+              </Table.Header>
+              <Table.Body
+                className="kui-table-body"
+                renderEmptyState={() => (
+                  <div className="kui-table-empty">{emptyNode}</div>
+                )}
+              >
+                {isLoading
+                  ? skeletonRowsWide
+                  : rows.map((r) => (
+                      <Table.Row
+                        key={r.id}
+                        id={r.id}
+                        className="kui-table-tr"
+                        data-row-id={r.id}
+                        data-current={r.id === currentId ? "" : undefined}
+                      >
+                        {[
+                          ...(selection
+                            ? [
+                                <Table.Cell
+                                  key="__select"
+                                  className="kui-table-td kui-table-check"
+                                >
+                                  <HeroCheckbox
+                                    slot="selection"
+                                    aria-label={copy.table.selectRow(
+                                      r.name ?? r.id
+                                    )}
+                                    className="kui-choice kui-choice-alone"
+                                    isDisabled={!ready}
+                                  >
+                                    <Box />
+                                  </HeroCheckbox>
+                                </Table.Cell>,
+                              ]
+                            : []),
+                          ...columns.map((c, ci) => (
+                            <Table.Cell key={c.id} {...cellAttrs(c)}>
+                              {r.cells[ci]}
+                            </Table.Cell>
+                          )),
+                          ...(hasMenu
+                            ? [
+                                <Table.Cell
+                                  key="__menu"
+                                  className="kui-table-td kui-table-menu"
+                                  data-pinned={hasPin ? "" : undefined}
+                                >
+                                  {r.menu}
+                                </Table.Cell>,
+                              ]
+                            : []),
+                        ]}
+                      </Table.Row>
+                    ))}
+              </Table.Body>
+            </Table.Content>
+          </div>
+        </ScrollShadow>
+      </Table>
+    </div>
+  )
+
+  // ── 좁은 폭의 줄 목록(narrow="list")
+  const fields = columns.filter(
+    (c) => c !== head && !c.hideInList && !c.bareInList
+  )
+  const bare = columns.filter((c) => c !== head && c.bareInList)
+  const sortColumns = columns.filter(sortable)
+  const sortValue = sortNow ? `${sortNow.column}:${sortNow.direction}` : ""
+  const listSort = sortColumns.length > 0 && (
+    <div className="kui-table-list-sort">
+      <SortMenu
+        options={sortColumns.flatMap((c) => [
+          {
+            value: `${c.id}:ascending`,
+            label: copy.table.sortBy(c.label || c.srLabel || c.id, true),
+          },
+          {
+            value: `${c.id}:descending`,
+            label: copy.table.sortBy(c.label || c.srLabel || c.id, false),
+          },
+        ])}
+        value={sortValue}
+        onChange={(v) => {
+          const [column, direction] = v.split(":") as [string, SortDirection]
+          if (sortHrefs?.[column]) {
+            follow(v)
+            onSortChange?.({ column, direction })
+          } else setSort({ column, direction })
+        }}
+      />
+      {sortHrefs && (
+        <span hidden>
+          {sortColumns.flatMap((c) =>
+            (["ascending", "descending"] as const).map((d) => (
+              <AppLink
+                key={`${c.id}:${d}`}
+                href={sortHrefs[c.id][d]}
+                replace
+                scroll={false}
+                prefetch={false}
+                tabIndex={-1}
+                data-sort-to={`${c.id}:${d}`}
+              />
+            ))
+          )}
+        </span>
+      )}
+    </div>
+  )
+  const allOn = rows.length > 0 && rows.every((r) => picked.includes(r.id))
+  const someOn = !allOn && rows.some((r) => picked.includes(r.id))
+  const toggle = (id: string, on: boolean) =>
+    setPicked(on ? [...picked, id] : picked.filter((k) => k !== id))
+  const check = (
+    name: string,
+    isSelected: boolean,
+    onChange: (v: boolean) => void,
+    isIndeterminate = false
+  ) => (
+    <HeroCheckbox
+      aria-label={name}
+      className="kui-choice kui-choice-alone"
+      isSelected={isSelected}
+      isIndeterminate={isIndeterminate}
+      onChange={onChange}
+      isDisabled={!ready}
+    >
+      <Box />
+    </HeroCheckbox>
+  )
+  const item = (r: ViewRow) =>
+    r.item ?? (
+      <>
+        <div className="kui-table-item-head">
+          <div className="kui-table-item-title">{r.cells[headIndex]}</div>
+          {r.menu}
+        </div>
+        {fields.length > 0 && (
+          <DetailList
+            variant="bare"
+            items={fields.map((c) => ({
+              key: c.id,
+              label: c.label || c.srLabel || c.id,
+              value: r.cells[columns.indexOf(c)],
+            }))}
+          />
+        )}
+        {bare.length > 0 && (
+          <div className="kui-table-item-bare">
+            {bare.map((c) => (
+              <span key={c.id}>{r.cells[columns.indexOf(c)]}</span>
+            ))}
+          </div>
+        )}
+      </>
+    )
+  const list = narrow === "list" && (
+    <div className="kui-table-list" aria-busy={isLoading || undefined}>
+      {listSort}
+      {isLoading ? (
+        <ul className="kui-table-items" aria-label={busyLabel}>
+          {Array.from({ length: skeletonRows }, (_, i) => (
+            <li key={i} className="kui-table-item">
+              <div className="kui-table-item-body kui-table-skeleton">
+                <Skeleton width={`${SKELETON_W[i % SKELETON_W.length]}%`} />
+                <Skeleton width="40%" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : rows.length ? (
+        <>
+          {selection && (
+            <div className="kui-table-item kui-table-all">
+              {check(
+                copy.table.selectAll,
+                allOn,
+                (v) => setPicked(v ? rows.map((r) => r.id) : []),
+                someOn
+              )}
+              <span aria-hidden="true">{copy.table.selectAll}</span>
+            </div>
+          )}
+          <ul className="kui-table-items" aria-label={label}>
+            {rows.map((r) => {
+              const on = picked.includes(r.id)
+              return (
+                <li
+                  key={r.id}
+                  className="kui-table-item"
+                  data-row-id={r.id}
+                  data-current={r.id === currentId ? "" : undefined}
+                  data-selected={selection && on ? "" : undefined}
+                >
+                  {selection &&
+                    check(copy.table.selectRow(r.name ?? r.id), on, (v) =>
+                      toggle(r.id, v)
+                    )}
+                  <div className="kui-table-item-body">{item(r)}</div>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      ) : (
+        <div className="kui-table-empty">{emptyNode}</div>
+      )}
+    </div>
+  )
+
+  return (
+    <div
+      {...domProps(rest)}
+      ref={root}
+      data-slot="data-table"
+      data-variant={variant}
+      data-narrow={narrow}
+      data-has-pin={hasPin ? "" : undefined}
+      data-has-menu={hasMenu ? "" : undefined}
+      className="kui-table"
+    >
+      <div className="kui-table-box">
+        {wide}
+        {list}
+      </div>
+      <p role="status" className="kui-sr-only">
+        {said}
+      </p>
+    </div>
+  )
+}

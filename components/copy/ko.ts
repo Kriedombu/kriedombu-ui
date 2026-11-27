@@ -210,6 +210,73 @@ export const ko = {
   },
   // ── 20 끝
   // ── 30 표와 목록
+  table: {
+    more: "더보기",
+    empty: "표시할 항목이 없습니다",
+    loadingLabel: (label: string) => `${label} — 불러오는 중`,
+    loadingStatus: (label: string) => `${label} — 불러오는 중입니다.`,
+    loaded: (label: string, count: number) => `${label} — ${n(count)}건`,
+    selectAll: "전체 선택",
+    selectRow: (name: string) => `${name} 선택`,
+    /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
+    sortBy: (label: string, ascending: boolean) =>
+      `${label} ${ascending ? "오름차순" : "내림차순"}`,
+  },
+  pagination: {
+    label: "페이지 이동",
+    prev: "이전",
+    next: "다음",
+    pageSuffix: " 페이지",
+    page: (v: number) => `${n(v)} 페이지`,
+    summary: (a: number, b: number, total: number, unit: string) =>
+      `${n(a)}-${n(b)} / ${n(total)}${unit}`,
+    missing: (total: number, unit: string) =>
+      `없는 페이지 · 전체 ${n(total)}${unit}`,
+    of: (count: number) => `전체 ${n(count)}페이지 중 `,
+    unit: "건",
+    size: "페이지당 줄 수",
+    sizeOption: (v: number) => `${n(v)}줄씩`,
+    firstPage: "첫 페이지로",
+  },
+  list: {
+    unread: "안 읽음",
+    emptyNone: "표시할 항목이 없습니다",
+    emptyMissing: "없는 페이지입니다",
+    firstPage: "첫 페이지로",
+  },
+  lineCard: {
+    remove: "삭제",
+    removeLabel: (name: string) => `『${name}』 삭제`,
+    removed: (name: string) => `『${name}』 상품을 삭제했습니다.`,
+    undo: "실행 취소",
+    retry: "다시 시도",
+    amount: "금액",
+    removeFailed: "삭제하지 못했습니다",
+    undoFailed: "실행 취소하지 못했습니다",
+    restored: "되살렸습니다",
+  },
+  undo: {
+    remove: "삭제",
+    removeLabel: (label: string) => `『${label}』 삭제`,
+    undo: "실행 취소",
+    removed: (label: string) => `『${label}』 항목을 삭제했습니다.`,
+    restored: "되살렸습니다",
+  },
+  timeline: { empty: "아직 기록이 없습니다.", activity: "활동" },
+  editTable: {
+    cellLabel: (row: string, col: string) => `${row} ${col}`,
+    saved: "저장함",
+    saving: "저장 중",
+    failed: "저장하지 못했습니다",
+    retry: "다시 시도",
+  },
+  compare: {
+    item: "항목",
+    result: "비교",
+    different: "다름",
+    same: "같음",
+    onlyOne: "한쪽에 없음",
+  },
   // ── 30 끝
   // ── 40 카드 · 사진 · 배치 · 차트
   disclosure: {

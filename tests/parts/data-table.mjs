@@ -1,0 +1,952 @@
+// 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 시험 줄 · UC-0 · UC-39 · UC-40
+import { hydrated } from "../overlay-lib.mjs"
+
+const W = (id) => `[data-testid="${id}"] .kui-table-wide`
+const row = (id, key) => `${W(id)} [data-row-id="${key}"]`
+const cellCss = (t, sel, prop) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((el, p) => getComputedStyle(el)[p], prop)
+const lum = (c) => {
+  const [r, g, b] = c
+    .match(/[\d.]+/g)
+    .slice(0, 3)
+    .map((v) => {
+      const x = Number(v) / 255
+      return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+    })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrast = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
+const focusedText = (t) =>
+  t.page.evaluate(() => {
+    const a = document.activeElement
+    return a?.getAttribute("aria-label") ?? a?.textContent?.trim() ?? ""
+  })
+/** 웹킷에서 react-aria 판 자리 잡기가 내는 ResizeObserver 경고 하나만 거른다(menu.mjs와 같음) */
+const quietResize = (t) =>
+  t.page.addInitScript(() =>
+    window.addEventListener(
+      "error",
+      (e) => {
+        if (/ResizeObserver loop/.test(e.message)) {
+          e.preventDefault()
+          e.stopImmediatePropagation()
+        }
+      },
+      true
+    )
+  )
+/** 기다림이 실패하면 어느 자리인지 */
+const at = (name, p) =>
+  p.catch((e) => {
+    throw new Error(`${name} — ${e.message.split("\n")[0]}`)
+  })
+const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
+
+export default [
+  {
+    slug: "data-table",
+    tests: {
+      "밀도마다 줄 높이 · 머리 · 칸 · 줄 메뉴 단추(UC-0-14)": async (t) => {
+        for (const [d, h, sm, fs] of [
+          ["compact", 36, 28, "12px"],
+          ["regular", 44, 32, "14px"],
+          ["roomy", 48, 40, "14px"],
+        ]) {
+          await t.open({ density: d })
+          const th = `${W("one")} .kui-table-th`
+          const td = `${row("one", "OR-1124-03")} .kui-table-td`
+          t.eq(Math.round((await t.rect(th)).h), h, `${d} 머리 높이`)
+          t.eq(await cellCss(t, th, "fontSize"), fs, `${d} 머리 글`)
+          t.eq(await cellCss(t, th, "fontWeight"), "600", `${d} 머리 600`)
+          t.eq(
+            await cellCss(t, th, "backgroundColor"),
+            await t.token(th, "surface-secondary"),
+            "머리 바탕"
+          )
+          t.eq(
+            await cellCss(t, th, "color"),
+            await t.token(th, "th-foreground"),
+            "머리 글색"
+          )
+          t.eq(
+            await cellCss(t, td, "backgroundColor"),
+            await t.token(td, "surface"),
+            "칸 바탕"
+          )
+          const trig = `${W("live")} [data-testid="menu-OR-1124-03"] button`
+          const r = await t.rect(trig)
+          t.eq([Math.round(r.w), Math.round(r.h)], [sm, sm], `${d} ⋯ 정사각`)
+        }
+      },
+      "줄 사이 선 separator · 마지막 줄 선 없음 · 한 줄이면 선 없음": async (
+        t
+      ) => {
+        await t.open()
+        const first = `${row("live", "OR-1123-11")} .kui-table-td`
+        t.eq(await cellCss(t, first, "borderBottomWidth"), "1px", "줄 사이")
+        t.eq(
+          await cellCss(t, first, "borderBottomColor"),
+          await t.token(first, "separator"),
+          "separator"
+        )
+        t.eq(
+          await cellCss(
+            t,
+            `${W("live")} .kui-table-tr:last-child .kui-table-td`,
+            "borderBottomWidth"
+          ),
+          "0px",
+          "마지막 줄"
+        )
+        t.eq(
+          await cellCss(
+            t,
+            `${row("one", "OR-1124-03")} .kui-table-td`,
+            "borderBottomWidth"
+          ),
+          "0px",
+          "한 줄"
+        )
+      },
+      "올린 줄의 칸 바탕이 실제로 row-hover(덮이면 빨간불 · UC-0-04)": async (
+        t
+      ) => {
+        await t.open({ theme: "web" })
+        const r = row("live", "OR-1124-03")
+        await t.page.locator(`${r} .kui-table-td >> nth=1`).hover()
+        await t.wait(150)
+        const want = await t.token(`${r} .kui-table-td`, "row-hover")
+        for (const i of [0, 1, 4, 5])
+          t.eq(
+            await t.page
+              .locator(`${r} .kui-table-td >> nth=${i}`)
+              .evaluate((e) => getComputedStyle(e).backgroundColor),
+            want,
+            `칸 ${i}`
+          )
+        // 빈 곳을 눌러도 이동하지 않는다
+        const url = t.page.url()
+        await t.page.locator(`${r} .kui-table-td >> nth=1`).click()
+        await t.wait(300)
+        t.eq(t.page.url(), url, "빈 곳 누름 이동 없음")
+      },
+      "링크 정렬 — 머리를 누르면 주소가 바뀌고(replace) aria-sort · ↕ 자리 그대로(UC-39-02)":
+        async (t) => {
+          await t.open()
+          const amt = `${W("live")} .kui-table-th >> nth=1`
+          const idh = `${W("live")} .kui-table-th >> nth=0`
+          t.eq(
+            await t.page.locator(amt).getAttribute("aria-sort"),
+            "descending",
+            "처음 aria-sort"
+          )
+          t.eq(
+            await t.page.locator(idh).getAttribute("aria-sort"),
+            "none",
+            "정렬 안 한 열"
+          )
+          t.eq(
+            await t.page
+              .locator(idh)
+              .locator(".kui-table-sort-icon")
+              .evaluate((e) => [e.offsetWidth, e.offsetHeight]),
+            [14, 14],
+            "↕ 14"
+          )
+          const wBefore = (await t.rect(idh)).w
+          const hist = await t.page.evaluate(() => history.length)
+          await t.page.locator(amt).locator("a").click()
+          await t.page.waitForURL(/dir=ascending/)
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelectorAll(s)[1]?.getAttribute("aria-sort") ===
+              "ascending",
+            `${W("live")} .kui-table-th`
+          )
+          t.eq(
+            await t.page.evaluate(() => history.length),
+            hist,
+            "기록이 늘지 않음(replace)"
+          )
+          t.eq(
+            await t.page
+              .locator(`${W("live")} .kui-table-tr >> nth=0`)
+              .getAttribute("data-row-id"),
+            "OR-1123-09",
+            "앱이 다시 정렬"
+          )
+          t.near((await t.rect(idh)).w, wBefore, 0.5, "정렬 뒤 열 폭")
+        },
+      "글쇠 — 머리 칸에서 Enter로 정렬 · 줄에서 Enter는 첫 링크(UC-39-03)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, '[data-testid="live"] .kui-table-grid')
+          // 머리 칸(주문번호)에 초점을 두고 → 로 금액
+          await t.page.locator(`${W("live")} .kui-table-th >> nth=0`).focus()
+          await t.page.keyboard.press("ArrowRight")
+          const label = await t.page.evaluate(() =>
+            document.activeElement?.textContent?.trim()
+          )
+          t.ok(/^금액/.test(label), `머리 칸 초점 ${label}`)
+          t.eq(
+            await t.page.evaluate(
+              () => getComputedStyle(document.activeElement).outlineWidth
+            ),
+            "2px",
+            "고리 2"
+          )
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForURL(/dir=ascending/)
+          // 줄 → Enter → 그 줄 첫 링크
+          await t.page.locator(`${W("live")} [role="grid"]`).focus()
+          await t.page.keyboard.press("ArrowDown")
+          await t.page.keyboard.press("ArrowDown")
+          const rid = await t.page.evaluate(() =>
+            document.activeElement
+              ?.closest("[data-row-id]")
+              ?.getAttribute("data-row-id")
+          )
+          t.ok(rid, "줄에 초점")
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForURL(new RegExp(`current=${rid}`))
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelector(s)?.getAttribute("aria-current") ===
+              "true",
+            row("live", rid)
+          )
+          t.eq(
+            await cellCss(
+              t,
+              `${row("live", rid)} .kui-table-td`,
+              "backgroundColor"
+            ),
+            await t.token(`${row("live", rid)} .kui-table-td`, "sel"),
+            "지금 줄 sel"
+          )
+          t.ok(
+            /inset 2px 0px 0px|2px 0px 0px 0px inset/.test(
+              await cellCss(t, `${row("live", rid)} .kui-table-td`, "boxShadow")
+            ),
+            "첫 칸 왼쪽 2px"
+          )
+        },
+      "sel 줄 위 링크 글 대비 4.5 이상 — 네 테마(UC-39-05)": async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.page.emulateMedia({ colorScheme: mode })
+            await t.open({ theme, mode, current: "OR-1124-03" })
+            const r = row("live", "OR-1124-03")
+            await t.page.waitForFunction(
+              (s) => document.querySelector(s)?.hasAttribute("data-current"),
+              r
+            )
+            const bg = await cellCss(t, `${r} .kui-table-td`, "backgroundColor")
+            const fg = await cellCss(t, `${r} .kui-cell-link`, "color")
+            const c = contrast(fg, bg)
+            t.ok(c >= 4.5, `${theme} ${mode} ${c.toFixed(2)}`)
+          }
+      },
+      "배지 열 폭 — 한 줄 표와 여러 줄 표의 배지 자리가 같음(UC-0-03)": async (
+        t
+      ) => {
+        await t.open()
+        const fitOne = (await t.rect(`${W("one")} .kui-table-fit`)).w
+        const fitLive = (await t.rect(`${W("live")} .kui-table-fit`)).w
+        t.eq(fitOne, fitLive, "겹쳐 둔 배지 폭")
+        t.eq((await t.rect(`${W("one")} .kui-table-fit`)).h, 0, "높이 0")
+        t.ok(
+          (await t.rect(`${W("one")} .kui-table-th >> nth=4`)).w >= fitOne,
+          "열이 배지를 품음"
+        )
+        t.eq(
+          await t.page
+            .locator(`${W("one")} .kui-table-fit`)
+            .getAttribute("aria-hidden"),
+          "true",
+          "읽히지 않음"
+        )
+      },
+      "입금 확인 연달아 — 초점이 다음 줄의 같은 단추로 · 거절은 창 안 이유 · 닫으면 단추가 사라짐(UC-39-08 · 09 · 10)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, '[data-pay="OR-1123-11"]')
+          for (const [id, next] of [
+            ["OR-1123-11", "OR-1124-03 입금 확인"],
+            ["OR-1124-03", "OR-1122-04 입금 확인"],
+          ]) {
+            await t.page.locator(`${W("live")} [data-pay="${id}"]`).click()
+            const dlg = t.page.locator('[data-slot="confirm-dialog"]')
+            await dlg.waitFor()
+            await dlg.getByRole("button", { name: "입금 확인" }).dblclick()
+            await dlg.waitFor({ state: "detached" })
+            await t.page.waitForFunction(
+              (n) => document.activeElement?.getAttribute("aria-label") === n,
+              next,
+              { timeout: 5000 }
+            )
+            t.eq(
+              await t.page.locator(`${W("live")} [data-pay="${id}"]`).count(),
+              0,
+              `${id} 단추 사라짐`
+            )
+          }
+          await t.page.locator(`${W("live")} [data-pay="OR-1120-02"]`).click()
+          const dlg = t.page.locator('[data-slot="confirm-dialog"]')
+          await dlg.waitFor()
+          await dlg.getByRole("button", { name: "입금 확인" }).click()
+          await t.page
+            .getByText("이미 다른 담당자가 입금을 확인했습니다")
+            .waitFor()
+          await t.page.keyboard.press("Escape")
+          await t.wait(200)
+          t.ok(await dlg.isVisible(), "Esc로 닫히지 않음")
+          await dlg.getByRole("button", { name: "닫기" }).click()
+          await dlg.waitFor({ state: "detached" })
+          await t.page.waitForFunction(
+            () =>
+              !document.querySelector(
+                '[data-testid="live"] [data-pay="OR-1120-02"]'
+              )
+          )
+        },
+      "줄 메뉴 — 이름 · 열고 첫 항목 · Esc는 ⋯로 · 꺼진 항목 · 삭제 창 뒤 본문으로(UC-40)":
+        async (t) => {
+          await t.open({ density: "roomy" })
+          const trig = `${W("live")} [data-testid="menu-OR-1124-02"] button`
+          await hydrated(t, trig)
+          t.ok(
+            /button "『OR-1124-02』 줄 메뉴"/.test(
+              await t.page.locator(trig).ariaSnapshot()
+            ),
+            "이름"
+          )
+          // 격자 밖에서 단추에 바로 초점을 주면 react-aria가 줄로 옮긴다 — 한 번 열고 닫아 단추에 초점을 둔다
+          const menu = t.page.locator('[role="menu"]')
+          await t.page.locator(trig).click()
+          await at("메뉴 1", menu.waitFor())
+          await t.page.keyboard.press("Escape")
+          await at("메뉴 2", menu.waitFor({ state: "detached" }))
+          await t.page.waitForFunction(
+            (s) => document.activeElement === document.querySelector(s),
+            trig
+          )
+          await t.page.keyboard.press("Enter")
+          await at("메뉴 3", menu.waitFor())
+          t.eq(
+            await menu
+              .getAttribute("aria-labelledby")
+              .then((id) => t.page.locator(`[id="${id}"]`).textContent()),
+            "『OR-1124-02』 줄 메뉴",
+            "메뉴 이름"
+          )
+          await t.wait(150)
+          t.eq(await focusedText(t), "상세 보기", "첫 항목")
+          t.eq(
+            await t.page
+              .locator(trig)
+              .evaluate((e) => getComputedStyle(e).backgroundColor),
+            await t.token(trig, "hover"),
+            "열린 동안 hover"
+          )
+          // 포털로 뜬 메뉴도 넉넉(--c-h 48)
+          t.eq(
+            Math.round((await t.rect('[role="menuitem"] >> nth=0')).h),
+            48,
+            "구역 밀도를 물려받음"
+          )
+          t.eq(
+            await t.page
+              .locator('[role="menuitem"] >> nth=2')
+              .getAttribute("aria-disabled"),
+            "true",
+            "꺼진 항목"
+          )
+          await t.page.keyboard.press("Escape")
+          await at("메뉴 4", menu.waitFor({ state: "detached" }))
+          await t.page.waitForFunction(
+            () =>
+              document.activeElement?.closest("[data-testid]")?.dataset
+                .testid === "menu-OR-1124-02",
+            null,
+            { timeout: 5000 }
+          )
+          // 복제 — onAction 한 번
+          await t.page.locator(trig).click()
+          await at("메뉴 5", menu.waitFor())
+          await t.page.getByRole("menuitem", { name: "복제" }).click()
+          await t.page.waitForFunction(
+            () =>
+              document.querySelector('[data-testid="log"]')?.textContent ===
+              "OR-1124-02 copy"
+          )
+          // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
+          await t.page.locator(trig).click()
+          await at("메뉴 6", menu.waitFor())
+          await t.page.getByRole("menuitem", { name: "복제" }).dblclick()
+          await t.wait(400)
+          t.eq(await t.$("@acts").textContent(), "2", "onAction 수")
+          // 삭제 — 메뉴가 닫힌 뒤 창(겹치지 않음) · 취소하면 ⋯로
+          await t.page.locator(trig).click()
+          await at("메뉴 7", menu.waitFor())
+          await t.page.getByRole("menuitem", { name: "삭제" }).click()
+          const dlg = t.page.locator('[data-slot="confirm-dialog"]')
+          await at("메뉴 8", dlg.waitFor())
+          t.eq(await menu.count(), 0, "메뉴와 창이 겹치지 않음")
+          await dlg.getByRole("button", { name: "닫기" }).click()
+          await at("메뉴 9", dlg.waitFor({ state: "detached" }))
+          await t.page.waitForFunction(
+            () =>
+              document.activeElement?.closest("[data-testid]")?.dataset
+                .testid === "menu-OR-1124-02"
+          )
+          // 확인 — 줄이 사라지면 본문으로
+          await t.page.locator(trig).click()
+          await at("메뉴 10", menu.waitFor())
+          await t.page.getByRole("menuitem", { name: "삭제" }).click()
+          await at("메뉴 11", dlg.waitFor())
+          await dlg.getByRole("button", { name: "삭제" }).click()
+          await at("메뉴 12", dlg.waitFor({ state: "detached" }))
+          await t.page.waitForFunction(
+            () => document.activeElement?.id === "main",
+            null,
+            { timeout: 5000 }
+          )
+          t.eq(
+            await t.page.locator(row("live", "OR-1124-02")).count(),
+            0,
+            "줄 사라짐"
+          )
+        },
+      "불러오는 중 — 이름 · aria-busy · 뼈대 높이 = 줄 높이 · 다 오면 건수를 읽음(UC-39-07 · 05 30-43)":
+        async (t) => {
+          await t.open()
+          const grid = `${W("loading")} [role="grid"]`
+          t.eq(
+            await t.page.locator(grid).getAttribute("aria-label"),
+            "불러오는 주문 — 불러오는 중",
+            "이름"
+          )
+          t.eq(
+            await t.page
+              .locator(`${W("loading")} .kui-table-frame`)
+              .getAttribute("aria-busy"),
+            "true",
+            "aria-busy"
+          )
+          t.eq(
+            await t.page.locator(`${W("loading")} .kui-table-tr`).count(),
+            5,
+            "뼈대 줄 수"
+          )
+          t.eq(
+            await t.page.locator(`${W("loading")} .kui-table-sort`).count(),
+            0,
+            "정렬이 눌리지 않음"
+          )
+          const st = '[data-testid="loading"] > [role="status"]'
+          t.eq(
+            await t.page.locator(st).textContent(),
+            "불러오는 주문 — 불러오는 중입니다.",
+            "읽는 글"
+          )
+          const skH = (await t.rect(`${W("loading")} .kui-table-tr >> nth=0`)).h
+          t.eq(
+            skH,
+            (await t.rect(`${W("one")} .kui-table-tr`)).h,
+            "뼈대 줄 높이"
+          )
+          await t.$("@toggle-loading").click()
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelector(s)?.textContent === "불러오는 주문 — 3건",
+            st
+          )
+          t.eq(
+            await t.page.locator(grid).getAttribute("aria-label"),
+            "불러오는 주문",
+            "이름 덧붙임 사라짐"
+          )
+          t.eq(
+            await t.page
+              .locator(`${W("loading")} .kui-table-frame`)
+              .getAttribute("aria-busy"),
+            null,
+            "busy 사라짐"
+          )
+        },
+      "빈 줄 — 머리는 남고 빈 화면 · 필터 초기화 · 첫 페이지로 · 기본 글(UC-0-10)":
+        async (t) => {
+          await t.open()
+          for (const id of [
+            "empty-none",
+            "empty-filter",
+            "empty-missing",
+            "empty-default",
+          ]) {
+            t.eq(
+              await t.page.locator(`${W(id)} .kui-table-th`).count(),
+              5,
+              `${id} 머리`
+            )
+            t.ok(
+              await t.page.locator(`${W(id)} .kui-empty`).isVisible(),
+              `${id} 빈 화면`
+            )
+          }
+          t.eq(
+            await t.page
+              .locator(`${W("empty-default")} .kui-empty-title`)
+              .textContent(),
+            "표시할 항목이 없습니다",
+            "기본 글"
+          )
+          await t.page
+            .locator(`${W("empty-filter")}`)
+            .getByRole("button", { name: "필터 초기화" })
+            .click()
+          t.eq(await t.$("@cleared").textContent(), "1", "필터 초기화")
+          t.ok(
+            await t.page
+              .locator(`${W("empty-missing")}`)
+              .getByRole("link", { name: "첫 페이지로" })
+              .isVisible(),
+            "첫 페이지로"
+          )
+        },
+      "여러 줄 선택 — 이름 · 전체 선택은 이 페이지 · 줄 바탕 sel · 빈 곳 누름은 선택 아님 · 좁히면 줄 왼쪽 체크(UC-39-06)":
+        async (t) => {
+          await t.open()
+          await hydrated(t, `${W("select")} input[type="checkbox"]`)
+          const boxes = t.page.locator(
+            `${W("select")} [role="checkbox"], ${W("select")} input[type="checkbox"]`
+          )
+          t.ok(
+            (await t.page.locator(W("select")).ariaSnapshot()).includes(
+              "전체 선택"
+            ),
+            "전체 선택 이름"
+          )
+          t.ok(
+            (await t.page.locator(W("select")).ariaSnapshot()).includes(
+              "OR-1124-02 선택"
+            ),
+            "줄 이름"
+          )
+          await t.page
+            .locator(`${row("select", "OR-1124-03")} .kui-table-td >> nth=3`)
+            .click()
+          await t.wait(200)
+          t.eq(
+            await t.$("@selected").textContent(),
+            "",
+            "빈 곳 누름은 선택하지 않음"
+          )
+          await t.page
+            .locator(`${W("select")} .kui-table-th .kui-choice-row`)
+            .click()
+          await t.page.waitForFunction(
+            () =>
+              document
+                .querySelector('[data-testid="selected"]')
+                .textContent.split(",").length === 4
+          )
+          const td = `${row("select", "OR-1124-02")} .kui-table-td`
+          t.eq(
+            await cellCss(t, td, "backgroundColor"),
+            await t.token(td, "sel"),
+            "선택 줄 sel"
+          )
+          await t.page
+            .locator(`${row("select", "OR-1124-02")} .kui-choice-row`)
+            .click()
+          await t.page.waitForFunction(
+            () =>
+              !document
+                .querySelector('[data-testid="selected"]')
+                .textContent.includes("OR-1124-02")
+          )
+          t.ok(await boxes.count(), "체크 있음")
+          await t.$("@select-box").evaluate((e) => (e.style.width = "600px"))
+          await t.wait(300)
+          t.ok(
+            !(await t.page.locator(W("select")).isVisible()),
+            "600에서 표 감춤"
+          )
+          const items = t.page.locator(
+            '[data-testid="select"] .kui-table-item[data-row-id]'
+          )
+          t.eq(await items.count(), 4, "줄 목록")
+          const first = await items
+            .first()
+            .evaluate((li) => li.firstElementChild?.matches(".kui-choice"))
+          t.ok(first, "체크가 줄 왼쪽")
+          t.eq(
+            await t.page
+              .locator(
+                '[data-testid="select"] .kui-table-item[data-row-id="OR-1124-02"]'
+              )
+              .getAttribute("data-selected"),
+            null,
+            "푼 줄"
+          )
+          t.eq(
+            await t.page
+              .locator(
+                '[data-testid="select"] .kui-table-item[data-row-id="OR-1124-03"]'
+              )
+              .getAttribute("data-selected"),
+            "",
+            "선택 그대로"
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="select"] .kui-table-all')
+              .isVisible(),
+            "위에 전체 선택 줄"
+          )
+        },
+      "좁은 폭 — 639는 줄 목록(이름 label) · 640은 표 · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":
+        async (t) => {
+          await t.open()
+          t.ok(
+            !(await t.page.locator(W("list-639")).isVisible()),
+            "639 표 감춤"
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="list-639"] ul[aria-label="좁은 폭 639"]')
+              .isVisible(),
+            "639 목록"
+          )
+          t.ok(await t.page.locator(W("list-640")).isVisible(), "640 표")
+          t.ok(
+            !(await t.page
+              .locator('[data-testid="list-640"] .kui-table-list')
+              .isVisible()),
+            "640 목록 감춤"
+          )
+          const snap = await t.page
+            .locator('[data-testid="list-639"]')
+            .ariaSnapshot()
+          t.ok(!/grid/.test(snap), "숨은 표는 읽히지 않음")
+          t.ok(!/주문일/.test(snap), "hideInList 열 없음")
+          const li =
+            '[data-testid="list-639"] .kui-table-item[data-row-id="OR-1124-03"]'
+          t.ok(
+            await t.page.locator(`${li} [data-slot="row-menu"]`).isVisible(),
+            "줄 메뉴 그대로"
+          )
+          t.ok(
+            await t.page.locator(`${li} .kui-table-item-bare`).isVisible(),
+            "bareInList 아래 한 줄"
+          )
+          t.ok(
+            await t.page.locator(`${li} dl[data-variant="bare"]`).isVisible(),
+            "이름 - 값(44 bare)"
+          )
+          t.eq(
+            await t.page
+              .locator(
+                '[data-testid="list-639"] .kui-table-item[data-row-id="OR-1124-02"]'
+              )
+              .getAttribute("aria-current"),
+            "true",
+            "줄 목록의 지금 줄(05 30-41)"
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="list-639"] [data-slot="sort-menu"]')
+              .isVisible(),
+            "정렬 메뉴(05 30-40)"
+          )
+          const dup = await t.page.evaluate(() => {
+            const ids = [
+              ...document.querySelectorAll("[data-slot=data-table] [id]"),
+            ].map((e) => e.id)
+            return ids.length - new Set(ids).size
+          })
+          t.eq(dup, 0, "같은 id")
+          t.eq(
+            await t.page
+              .locator('[data-slot=data-table] [title]:not([title=""])')
+              .count(),
+            0,
+            "title 속성 없음(05 30-1 — react-aria 체크의 빈 title만)"
+          )
+        },
+      "줄 메뉴 — 360에서 60자 항목도 화면 안 · 줄 목록 안 크기 같음(UC-40-07)":
+        Object.assign(
+          async (t) => {
+            // 웹킷은 react-aria 판 자리 잡기의 ResizeObserver 경고를 오류로 낸다 — 그것만 거르고 나머지 오류는 여기서 잰다
+            const errors = []
+            t.page.on(
+              "pageerror",
+              (e) =>
+                !/ResizeObserver loop/.test(e.message) && errors.push(e.message)
+            )
+            t.page.on(
+              "console",
+              (m) =>
+                m.type() === "error" &&
+                !/ResizeObserver loop|Failed to load resource/.test(m.text()) &&
+                errors.push(m.text())
+            )
+            await t.page.setViewportSize({ width: 360, height: 800 })
+            await quietResize(t)
+            await t.open()
+            const trig =
+              '[data-testid="list-360"] .kui-table-item[data-row-id="OR-1124-03"] [data-slot="row-menu"] button'
+            await hydrated(t, trig)
+            const r = await t.rect(trig)
+            t.eq([Math.round(r.w), Math.round(r.h)], [28, 28], "줄 목록 안 28")
+            await t.page.locator(trig).scrollIntoViewIfNeeded()
+            await t.page.locator(trig).click()
+            await t.page.locator('[role="menu"]').waitFor()
+            await t.wait(200)
+            const m = await t.rect('[role="menu"]')
+            t.ok(m.x >= 0 && m.right <= 360, `메뉴가 화면 안 ${m.x} ${m.right}`)
+            t.eq(await t.overflow(), 0, "넘침")
+            t.eq(errors, [], "브라우저 오류")
+          },
+          { allowErrors: true }
+        ),
+      "줄 목록 정렬 메뉴 — 고르면 링크로 replace(05 30-40)": async (t) => {
+        await t.open()
+        const b = '[data-testid="list-639"] [data-slot="sort-menu"]'
+        await hydrated(t, b)
+        await t.page.locator(b).click()
+        await t.page
+          .getByRole("menuitemradio", { name: "주문번호 오름차순" })
+          .click()
+        await t.page.waitForURL(/sort=id&dir=ascending/)
+      },
+      "가로 넘김 — 넘치면 바램 24 · 안 넘치면 없음 · 고정 열은 639에서만 붙고 밑 칸이 비치지 않음(UC-0-07 · 08 · UC-39-12)":
+        async (t) => {
+          await t.open()
+          const mask = (id) =>
+            t.page
+              .locator(`[data-testid="${id}"] [data-slot="scroll-shadow"]`)
+              .evaluate(
+                (e) =>
+                  getComputedStyle(e).maskImage ||
+                  getComputedStyle(e).webkitMaskImage
+              )
+          await t.wait(300)
+          // 넘치지 않으면 바램 폭이 0(스크롤 타임라인이 쉬어 칠이 다 불투명) — 마스크 글에 24px가 있는지로 잰다
+          t.ok(
+            /24px/.test(await mask("scroll-700")),
+            `700 바램 ${await mask("scroll-700")}`
+          )
+          t.ok(!/24px/.test(await mask("scroll-900")), "900 바램 없음")
+          t.ok(
+            (await t.rect(`${W("scroll-700")} [role="grid"]`)).w >= 760,
+            "최소 폭 760"
+          )
+          const pin = `${W("pin-639")} .kui-table-td[data-pinned] >> nth=0`
+          t.eq(
+            await t.page
+              .locator(pin)
+              .evaluate((e) => getComputedStyle(e).position),
+            "sticky",
+            "639 붙음"
+          )
+          t.ok(
+            /-8px 0px 8px -8px/.test(
+              await t.page
+                .locator(pin)
+                .evaluate((e) => getComputedStyle(e).boxShadow)
+            ),
+            "그림자"
+          )
+          const bg = await t.page
+            .locator(pin)
+            .evaluate((e) => getComputedStyle(e).backgroundColor)
+          t.ok(!/rgba\(.*, 0\)|transparent/.test(bg), `바탕이 불투명 ${bg}`)
+          const menu = `${W("pin-639")} .kui-table-td.kui-table-menu >> nth=0`
+          t.eq(
+            await t.page
+              .locator(menu)
+              .evaluate((e) => getComputedStyle(e).position),
+            "sticky",
+            "줄 메뉴 열도 붙음"
+          )
+          const pr = await t.rect(pin)
+          const mr = await t.rect(menu)
+          t.near(pr.right, mr.x, 1, "고정 열이 줄 메뉴 바로 왼쪽")
+          t.eq(
+            await t.page
+              .locator(`${W("pin-700")} .kui-table-td[data-pinned] >> nth=0`)
+              .evaluate((e) => getComputedStyle(e).position),
+            "static",
+            "700은 붙지 않음"
+          )
+          t.eq(
+            await t.page
+              .locator(`[data-testid="pin-639"] [data-slot="scroll-shadow"]`)
+              .getAttribute("data-fade-edge"),
+            "start",
+            "639 왼쪽만"
+          )
+          t.eq(
+            await t.page
+              .locator(`[data-testid="pin-700"] [data-slot="scroll-shadow"]`)
+              .getAttribute("data-fade-edge"),
+            "both",
+            "700 양쪽(05 30-2)"
+          )
+        },
+      "서버에서 그린 50줄 — 스트림이 열린 채로도 줄이 다 옴(UC-0-13)": async (
+        t
+      ) => {
+        const res = await t.page.request.get(`${t.base}/parts/data-table`)
+        const html = await res.text()
+        const n = new Set(html.match(/data-row-id="OR-20\d\d"/g)).size
+        t.eq(n, 50, "서버 HTML의 줄")
+        await t.open()
+        await t.$("@slow").waitFor()
+        t.eq(
+          await t.page.locator(`${W("server")} [data-row-id]`).count(),
+          50,
+          "붙은 뒤 줄"
+        )
+      },
+      "자바스크립트 끔 — 줄 · 링크 · 정렬 링크가 있고 정렬이 링크로 됨(05 30-7)":
+        noJs(async (t) => {
+          await t.page.goto(`${t.base}/parts/data-table`, { waitUntil: "load" })
+          t.eq(
+            await t.page.locator(`${W("server")} [data-row-id]`).count(),
+            50,
+            "줄"
+          )
+          const a = t.page
+            .locator(`${W("live")} .kui-table-th >> nth=1`)
+            .locator("a")
+          t.ok(/dir=ascending/.test(await a.getAttribute("href")), "정렬 링크")
+          await a.click()
+          await t.page.waitForURL(/dir=ascending/)
+          t.eq(
+            await t.page
+              .locator(`${W("live")} .kui-table-tr >> nth=0`)
+              .getAttribute("data-row-id"),
+            "OR-1123-09",
+            "서버가 정렬"
+          )
+        }),
+      "화면에서 정렬 — 머리를 누르면 onSortChange 한 번씩": async (t) => {
+        await t.open()
+        await hydrated(t, `${W("client")} [role="grid"]`)
+        const h = t.page.locator(`${W("client")} .kui-table-th >> nth=0`)
+        await h.click()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="client-sort"]')
+              .textContent === "id:descending"
+        )
+        await h.click()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="client-sort"]')
+              .textContent === "id:ascending"
+        )
+      },
+      "잘린 이름은 풍선(title 아님) — 잘리지 않으면 없음(UC-0-02)": async (
+        t
+      ) => {
+        await t.open()
+        const cut = `${row("live", "OR-1122-04")} .kui-truncate`
+        await t.page.locator(cut).hover()
+        await t.page.locator('[role="tooltip"]').waitFor()
+        t.ok(
+          (await t.page.locator('[role="tooltip"]').textContent()).startsWith(
+            "온누리"
+          ),
+          "풍선 글"
+        )
+        await t.page.mouse.move(0, 0)
+        await t.wait(300)
+        await t.page
+          .locator(`${row("live", "OR-1124-03")} .kui-truncate`)
+          .hover()
+        await t.wait(500)
+        t.eq(
+          await t.page.locator('[role="tooltip"]').count(),
+          0,
+          "잘리지 않으면 풍선 없음"
+        )
+      },
+      "판 안 flush — 바깥 테두리 없음 · 위아래 선만": async (t) => {
+        await t.open()
+        const box = '[data-testid="flush"] .kui-table-box'
+        t.eq(await cellCss(t, box, "borderLeftWidth"), "0px", "좌")
+        t.eq(await cellCss(t, box, "borderTopWidth"), "1px", "위")
+      },
+      "인쇄 — 줄 메뉴 열 · 고정 열 · 칸 끝 링크 감춤, 이름 링크는 글, 넘침 풀림(UC-0-12)":
+        async (t) => {
+          await t.open()
+          await t.page.emulateMedia({ media: "print" })
+          t.eq(
+            await t.page
+              .locator(`${W("live")} .kui-table-th.kui-table-menu`)
+              .evaluate((e) => getComputedStyle(e).display),
+            "none",
+            "줄 메뉴 열"
+          )
+          t.eq(
+            await t.page
+              .locator(
+                `${W("live")} .kui-table-th[data-pinned]:not(.kui-table-menu)`
+              )
+              .evaluate((e) => getComputedStyle(e).display),
+            "none",
+            "고정 열"
+          )
+          const link = `${row("live", "OR-1124-03")} .kui-cell-link`
+          t.eq(
+            await cellCss(t, link, "textDecorationLine"),
+            "none",
+            "밑줄 없음"
+          )
+          t.eq(
+            await cellCss(t, link, "color"),
+            await cellCss(
+              t,
+              `${row("live", "OR-1124-03")} .kui-table-td`,
+              "color"
+            ),
+            "글색"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="scroll-700"] [data-slot="scroll-shadow"]')
+              .evaluate((e) => getComputedStyle(e).overflowX),
+            "visible",
+            "넘침 풀림"
+          )
+          t.ok(await t.page.locator(W("list-639")).isVisible(), "인쇄는 표로")
+        },
+      "강제 색 — 지금 줄은 왼쪽 2px 테두리(05 20-6)": Object.assign(
+        async (t) => {
+          // 강제 색 흉내는 크롬만(다른 엔진은 흉내가 없음)
+          if (t.engine !== "chromium") return
+          await t.open({ current: "OR-1124-03" })
+          const first = `${row("live", "OR-1124-03")} .kui-table-td >> nth=0`
+          t.eq(
+            await t.page
+              .locator(first)
+              .evaluate((e) => getComputedStyle(e).borderInlineStartWidth),
+            "2px",
+            "왼쪽 2px"
+          )
+        },
+        { context: { forcedColors: "active" } }
+      ),
+    },
+  },
+]
