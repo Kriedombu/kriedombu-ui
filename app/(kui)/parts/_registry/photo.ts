@@ -34,4 +34,12 @@ export const PHOTO: Part[] = [
     group,
     load: () => import("../_demos/rail"),
   },
+  {
+    no: "92",
+    slug: "photo-manager",
+    name: "PhotoManager",
+    title: "사진 관리",
+    group,
+    load: () => import("../_demos/photo-manager"),
+  },
 ]
