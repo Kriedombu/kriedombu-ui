@@ -12,6 +12,7 @@ export {
   useNavLocation,
   type NavLocationValue,
 } from "./current.ts"
+export { Footer, type FooterLink, type FooterProps } from "./Footer.tsx"
 export { PrevNext, type PrevNextProps } from "./PrevNext.tsx"
 export {
   SideNav,

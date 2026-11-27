@@ -459,6 +459,7 @@ export const ko = {
     next: "다음",
     of: (value: number, total: number) => `${n(value)} / ${n(total)}`,
   },
+  footer: { label: "하단 메뉴" },
   userMenu: "사용자 메뉴",
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },

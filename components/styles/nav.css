@@ -728,6 +728,44 @@
     }
   }
 
+  /* 82 바닥글 — 위 1px, 위 여백 --sec, 아래 --sec × 2, 링크 --x 흐린 글 · 최소 24 · 사이 24 × 4 */
+  .kui-site-footer {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
+    padding-block: var(--kui-sec) calc(var(--kui-sec) * 2);
+    border-top: 1px solid var(--separator);
+  }
+  .kui-site-footer-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    border-radius: 2px;
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    text-decoration: none;
+  }
+  .kui-site-footer-link:hover {
+    color: var(--foreground);
+  }
+  .kui-site-footer-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
   /* 120 앞뒤 항목 이동 — 단추는 Button, 사이 8, 가운데 글 --x 흐린 글 · 숫자 폭 고정 · 최소 64 */
   .kui-prev-next {
     display: inline-flex;
