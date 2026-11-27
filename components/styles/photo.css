@@ -346,38 +346,7 @@
     }
   }
 
-  /* 92 사진 관리 — 판(48) 모양 안. 상태 글 자리는 늘 한 줄(부모 480 이하 두 줄) */
-  .kui-photo-manager {
-    color: var(--foreground);
-    container: kui / inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: var(--kui-k);
-    box-sizing: border-box;
-    min-width: 0;
-    padding: var(--kui-card-p);
-    border: 1px solid var(--separator);
-    border-radius: var(--kui-card-r);
-    background: var(--surface);
-  }
-  .kui-photo-head {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .kui-photo-title {
-    margin: 0;
-    font-size: var(--kui-s);
-    line-height: var(--kui-s-lh);
-    font-weight: var(--kui-weight-strong);
-  }
-  .kui-photo-description {
-    margin: 0;
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
-    color: var(--muted);
-  }
+  /* 92 사진 관리 — 판 · 머리 · 설명은 48 Panel(card.css). 상태 글 자리는 늘 한 줄(부모 480 이하 두 줄) */
   .kui-photo-upload {
     display: flex;
     flex-wrap: wrap;

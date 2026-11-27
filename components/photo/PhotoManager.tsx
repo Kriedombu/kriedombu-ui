@@ -18,10 +18,11 @@ import {
   Star,
   Trash2,
 } from "lucide-react"
-import { useEffect, useId, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { useLeaveGuard } from "../behavior/leave-guard-store.ts"
 import { Button } from "../button/Button.tsx"
+import { PanelFrame } from "../card/Panel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Alert, AlertActions } from "../notice/Alert.tsx"
@@ -121,8 +122,6 @@ export function PhotoManager({
 }: PhotoManagerProps) {
   const copy = useCopy()
   const c = copy.photoManager
-  const hid = useId()
-  const H = `h${headingLevel}` as "h2" | "h3" | "h4"
   const [list, setList] = useState<readonly ManagedImage[]>(images)
   const [cover, setCover] = useState(coverProp)
   const [seen, setSeen] = useState(images)
@@ -479,18 +478,15 @@ export function PhotoManager({
   const actionText = (a: "up" | "down" | "first") => c[a]
 
   return (
-    <section
+    // 판은 48 — 제목이 구역 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 초점 자리)
+    <PanelFrame
       {...domProps(rest)}
-      data-slot="photo-manager"
-      aria-labelledby={hid}
-      className="kui-photo-manager"
+      slot="photo-manager"
+      title={title ?? c.title}
+      headingLevel={headingLevel}
+      description={description ?? c.description}
+      titleRef={titleRef}
     >
-      <div className="kui-photo-head">
-        <H id={hid} ref={titleRef} tabIndex={-1} className="kui-photo-title">
-          {title ?? c.title}
-        </H>
-        <p className="kui-photo-description">{description ?? c.description}</p>
-      </div>
       <input
         ref={addInput}
         type="file"
@@ -721,7 +717,7 @@ export function PhotoManager({
           {removeBody(removing.key)}
         </ConfirmDialog>
       )}
-    </section>
+    </PanelFrame>
   )
 }
 

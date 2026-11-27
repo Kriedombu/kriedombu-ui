@@ -412,7 +412,7 @@ export default {
           "알림 걷힘"
         )
         await t.page.waitForFunction(() =>
-          document.activeElement?.classList.contains("kui-photo-title")
+          document.activeElement?.classList.contains("kui-panel-title")
         )
       },
     "UC-92-10 끊김 — 이미 붙은 줄을 걷고 「… 이미 저장되었습니다」 · 저장 안 된 것은 다시 업로드":
@@ -496,7 +496,7 @@ export default {
       )
       t.eq(
         await t.$("@pm").getAttribute("aria-labelledby"),
-        await t.$(q("pm", ".kui-photo-title")).getAttribute("id"),
+        await t.$(q("pm", ".kui-panel-title")).getAttribute("id"),
         "구역 이름"
       )
     },
