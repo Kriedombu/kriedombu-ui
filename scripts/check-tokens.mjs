@@ -5,16 +5,25 @@
 // 두 모드(backlog 38 · D55-③): 프리셋마다 라이트 · 다크로 같은 쌍을 잰다 — <html data-theme class>를 바꿔 :root[data-theme="dark"] 블록을 건다.
 //   다크 블록 빠짐도 막는다: 층 밖 라이트 블록(app/globals.css :root · app/presets.css :root:has(…))이 정한 색 토큰을 다크 블록이 모두 다시 정해야
 //   한다 — 라이트 블록은 모드를 가리지 않고 걸려, 빠진 색은 라이트 값이 다크에 남는다(대비는 우연히 통과할 수 있다)
-// 자리표시 색(backlog 59): 씨앗 묶음마다 색 번호(components/kit/placeholder-tone.ts)가 여섯 색에 고르게 나뉘는지 — 브라우저 없이 계산
+// 자리표시 색(backlog 59): 씨앗 묶음마다 색 번호(components/kit/placeholder-tone.ts)가 여섯 색에 고르게 나뉘는지 — 브라우저 없이 계산.
+//   색 번호 함수가 있을 때만 잰다 — 이 레포의 89 Photo 자리표시는 색 번호가 없고, 보일러플레이트 것(app/_base/kit/placeholder-tone.ts)은
+//   짝을 걷으며 지웠다(docs/보일러플레이트-짝.md). 건너뛰면 그 까닭을 찍는다
 // 사용: pnpm build 뒤 `pnpm check:tokens`
 import { existsSync, readFileSync } from "node:fs"
 import { chromium } from "playwright"
 
-import { placeholderTone } from "../app/_base/kit/placeholder-tone.ts"
 import { presets } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const failures = []
+const TONE = "components/kit/placeholder-tone.ts"
+const placeholderTone = existsSync(TONE)
+  ? (await import(`../${TONE}`)).placeholderTone
+  : null
+if (!placeholderTone)
+  console.log(
+    `자리표시 색 고르게 — 건너뜀: ${TONE}이 없다(89 Photo 자리표시는 색 번호를 쓰지 않는다)`
+  )
 
 // 0. 자리표시 색 고르게 — 묶음마다 씨앗 48개: 여섯 색이 모두 나오고, 한 색이 고른 몫의 두 배(48 / 3 = 16개)를 넘지 않는다.
 //    묶음은 서로 닮은 씨앗 — 13자리 체크 숫자 꼴(EAN-13 · 앞 12자리 + 체크 숫자 — 숫자 합이 늘 짝수라 글자 코드 짝홀이 같다) ·
@@ -32,7 +41,7 @@ const SEED_SETS = [
   ["「항목 n」", (i) => `항목 ${i}`],
   ["it-NN", (i) => `it-${String(i).padStart(2, "0")}`],
 ]
-for (const [name, seed] of SEED_SETS) {
+for (const [name, seed] of placeholderTone ? SEED_SETS : []) {
   const counts = [0, 0, 0, 0, 0, 0]
   for (let i = 1; i <= SEEDS; i++) counts[placeholderTone(seed(i)) - 1]++
   const cap = SEEDS / 3

@@ -1,11 +1,11 @@
 // 동작 시험 — 쪽 수는 요청 상수가 아니라 응답의 쪽 크기로 센다 (backlog 51). check:flow가 scripts/flow/*.mjs를 모두 읽어 돌린다
-// 1. 셈(components/kit/list-query.ts pageCountOf — node로 바로 부른다): 응답 size가 요청과 다를 때 쪽 수 = ⌈total / 응답 size⌉ ·
+// 1. 셈(101 components/behavior/list-query.ts pageCountOf — node로 바로 부른다. 보일러플레이트 components/kit/list-query.ts의 짝): 응답 size가 요청과 다를 때 쪽 수 = ⌈total / 응답 size⌉ ·
 //    크기 0이면 1쪽
 // 2. 화면: 검토 도구로 견본 목이 쪽 크기를 깎아 답하게 하고(POST /api/review/page-size { cap: 5 } — 요청 8보다 작게) 프리셋 견본 목록
 //    (쪽 번호 변형)의 「N쪽 중」 = 깎인 응답으로 센 쪽 수 · 끝 쪽보다 큰 ?page=는 그 끝 쪽으로. 목이 요청 그대로 답하면 화면이 요청 상수로
 //    세도 같은 수가 나와 잡지 못한다(검증에서 찾은 틈) — 그래서 깎는다
 // 견본 화면이 없으면(잎 — 견본을 지운 뒤) 2는 건너뛴다
-import { pageCountOf } from "../../app/_base/kit/list-query.ts"
+import { pageCountOf } from "../../components/behavior/list-query.ts"
 import { presetSamples } from "../lib/paths.mjs"
 
 export const name = "페이지 수 = 응답의 페이지 크기"
