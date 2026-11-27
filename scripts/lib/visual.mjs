@@ -170,9 +170,15 @@ export async function prepare(page, extraCss = "") {
   }, FREEZE_CSS + extraCss)
 }
 
-/** 글꼴이 다 오고 두 프레임이 지나기를 기다린다 */
+/** 글꼴이 다 오고 두 프레임이 지나기를 기다린다.
+ *  글꼴 조각(unicode-range 동적 서브셋)은 화면에 그 글자가 처음 그려질 때에야 받으므로, 모든 조각을 먼저 받게 한다 —
+ *  안 그러면 찍는 요소 곁(투명 테두리로 비치는 바로 아래 줄 등)의 글자가 앞 일감이 어느 조각을 받아 두었는지에 따라
+ *  다르게 그려졌다(견본 80r 머리글 · 넉넉 — 게이트 기록) */
 export async function settle(page) {
   await page.evaluate(async () => {
+    await Promise.all(
+      [...document.fonts].map((f) => f.load().catch(() => null))
+    )
     await document.fonts.ready
     await new Promise((r) =>
       requestAnimationFrame(() => requestAnimationFrame(r))
@@ -237,19 +243,40 @@ export const oursUrl = (base, slug, { d, t, r }) =>
   `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${r.id}`
 
 /** 안쪽 스크롤 칸을 모두 처음 자리로 — 앞서 찍은 요소를 보이게 하려고 굴린 칸이 다음 그림에 남지 않게(찍을 때마다 부름).
- *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다) */
-export const resetScroll = (page) =>
-  page.evaluate(() => {
+ *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다)
+ *  되돌린 칸이 있으면 scroll 이벤트가 처리되도록 settle까지 기다린다 — 견본 80r 머리글은 안쪽 칸의 scroll 이벤트로
+ *  data-scrolled(얇은 머리글)를 바꾸므로, 기다리지 않으면 앞 일감이 굴린 칸의 상태로 찍히기도 했다(토막 나눔에 따라 달라짐 — 게이트 기록).
+ *  되돌린 칸 수를 돌려준다 */
+export async function resetScroll(page) {
+  const n = await page.evaluate(() => {
+    let k = 0
     for (const el of document.querySelectorAll("*")) {
-      if (el.scrollTop) el.scrollTop = 0
-      if (el.scrollLeft) el.scrollLeft = 0
+      if (el.scrollTop) {
+        el.scrollTop = 0
+        k++
+      }
+      if (el.scrollLeft) {
+        el.scrollLeft = 0
+        k++
+      }
     }
+    return k
   })
+  if (n) await settle(page)
+  return n
+}
 
 /** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
  *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
- *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다 */
+ *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다.
+ *  창을 굴리거나 요소를 옮겼으면 찍기 전에 settle로 프레임을 기다린다 — 기다리지 않으면 여러 페이지가 같이 돌 때(CPU 부하)
+ *  덜 그려진 프레임이 찍혀 견본 80r 머리글의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록) */
 export async function shot(locator) {
+  const page = locator.page()
+  const pos = () => page.evaluate(() => `${scrollX},${scrollY}`)
+  const before = await pos()
+  await locator.scrollIntoViewIfNeeded()
+  if ((await pos()) !== before) await settle(page)
   const moved = await locator.evaluate((el) => {
     if (getComputedStyle(el).translate !== "none") return false
     const r = el.getBoundingClientRect()
@@ -259,6 +286,7 @@ export async function shot(locator) {
     el.style.translate = `${-fx}px ${-fy}px`
     return true
   })
+  if (moved) await settle(page)
   try {
     return await locator.screenshot({
       animations: "disabled",
