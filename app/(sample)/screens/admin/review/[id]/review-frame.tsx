@@ -51,6 +51,7 @@ function Write({
   return (
     <form
       ref={form}
+      method="dialog"
       onInput={guard.onInput}
       noValidate
       data-testid="write"
@@ -136,6 +137,7 @@ function Score({
       </h2>
       <form
         ref={form}
+        method="dialog"
         onInput={guard.onInput}
         noValidate
         data-testid="score"

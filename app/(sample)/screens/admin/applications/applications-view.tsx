@@ -75,6 +75,7 @@ function Detail({
   return (
     <form
       ref={form}
+      method="dialog"
       onInput={guard.onInput}
       noValidate
       aria-labelledby="app-title"

@@ -81,8 +81,8 @@ export function CheckoutForm({
         return { receiver: { name, phone, ...addr }, pay, total: data.total }
       },
       () => {
-        guard.clear()
-        router.replace(`/screens/checkout/done?id=${placedId.current}`)
+        const id = placedId.current
+        guard.leave(() => router.replace(`/screens/checkout/done?id=${id}`))
       }
     )
   }

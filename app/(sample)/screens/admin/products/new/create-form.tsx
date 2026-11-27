@@ -174,11 +174,10 @@ export function CreateForm({
         return { ...v, price: v.price.replaceAll(",", "") }
       },
       () => {
-        guard.clear()
         notify.success(c.created, {
           link: { href: "/screens/products", label: c.view },
         })
-        router.replace("/screens/admin")
+        guard.leave(() => router.replace("/screens/admin"))
       }
     )
   }
@@ -274,6 +273,7 @@ export function CreateForm({
   return (
     <form
       ref={form}
+      method="dialog"
       onInput={guard.onInput}
       noValidate
       aria-label={c.title}
