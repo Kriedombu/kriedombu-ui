@@ -162,6 +162,23 @@ export default [
             t.ok(h <= lh * 2 + 0.5, `${s} 두 줄 ${h}`)
             t.ok(w <= (await t.rect(s)).right + 0.5, `${s} 카드 안`)
           }
+          // 이름 칸은 블록 상자로 제목 폭을 채운다(짧은 이름도 — 85 여러 줄 꼴보다 50의 규칙이 이긴다)
+          for (const s of ["@box", "@broken"]) {
+            const [d, w, full] = await t
+              .$(s)
+              .locator(".kui-product-name")
+              .evaluate((h) => {
+                const n = h.querySelector(".kui-truncate")
+                return [
+                  getComputedStyle(n).display,
+                  n.getBoundingClientRect().width,
+                  h.getBoundingClientRect().width,
+                ]
+              })
+            // 파이어폭스는 -webkit-box를 flow-root로 적는다
+            t.ok(!/inline/.test(d), `${s} 블록 상자 ${d}`)
+            t.near(w, full, 0.5, `${s} 제목 폭을 채움`)
+          }
           await t.page.waitForFunction(() =>
             document
               .querySelector('[data-testid="long"] [data-slot="truncate"]')
