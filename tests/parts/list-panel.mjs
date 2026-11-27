@@ -143,6 +143,8 @@ export default [
           const hist = await t.page.evaluate(() => history.length)
           // 칸에 글을 넣을 때 시험 도구가 칸을 화면 안으로 옮긴다 — 자리는 넣은 뒤부터 잰다
           await t.page.locator(input).fill("OR-300")
+          // 칸에 초점이 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 틀에서 옮겨, 표의 y를 옮기기 전에 재고 스크롤은 옮긴 뒤에 쟀다(잼 — y 134 → 149 · 스크롤 60 → 45)
+          await t.still('[data-testid="table"]', { frames: 3 })
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)
           await t.page.locator(input).press("Enter")

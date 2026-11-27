@@ -19,6 +19,24 @@ const LONG = [
   { value: "en", label: EN60, help: EN60 },
 ]
 
+/** 붙기 전에 친 글(05 20-5) — 값과 onChange 수를 보인다 */
+function Early({ id, label }: { id: string; label: string }) {
+  const [x, setX] = useState({ v: "hanbit", n: 0 })
+  return (
+    <div className="demo-col">
+      <ComboBox
+        data-testid={id}
+        label={label}
+        options={ACC}
+        value={x.v}
+        emptyValue="ALL"
+        onChange={(v) => setX((e) => ({ v, n: e.n + 1 }))}
+      />
+      <output data-testid={`${id}-out`}>{`${x.v}|${x.n}`}</output>
+    </div>
+  )
+}
+
 export default function ComboBoxDemo() {
   const [v, setV] = useState("hanbit")
   const [n, setN] = useState(0)
@@ -28,6 +46,16 @@ export default function ComboBoxDemo() {
   const [submits, setSubmits] = useState(0)
   return (
     <>
+      <Section id="early" title="붙기 전에 친 글(05 20-5)">
+        <div className="demo-row">
+          <Early id="early" label="거래처(친 채 머묾)" />
+          <Early id="early-left" label="거래처(치고 떠남)" />
+          <Early id="early-empty" label="거래처(비우고 떠남)" />
+          <Button variant="outline" data-testid="early-after">
+            다음 칸
+          </Button>
+        </div>
+      </Section>
       <Section id="base" title="고른 값에서 시작 — 해제하면 「전체」">
         <ComboBox
           data-testid="base"

@@ -23,6 +23,7 @@ const SCORE = Array.from({ length: 10 }, (_, i) => ({
 }))
 
 export default function SegmentedControlDemo() {
+  const [early, setEarly] = useState({ v: "w" as string | null, n: 0 })
   const [v, setV] = useState<string | null>("w")
   const [n, setN] = useState(0)
   const [none, setNone] = useState<string | null>(null)
@@ -30,6 +31,34 @@ export default function SegmentedControlDemo() {
   const [err, setErr] = useState(false)
   return (
     <>
+      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+        <div className="demo-col">
+          <SegmentedControl
+            data-testid="early"
+            label="기간(조절됨)"
+            name="early"
+            options={PERIOD}
+            value={early.v}
+            onChange={(x) => setEarly((e) => ({ v: x, n: e.n + 1 }))}
+          />
+          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <SegmentedControl
+            data-testid="early-u"
+            label="기간(조절 안 됨)"
+            name="early-u"
+            defaultValue="w"
+            options={PERIOD}
+          />
+          <SegmentedControl
+            data-testid="early-ro"
+            label="기간(마감)"
+            name="early-ro"
+            isReadOnly
+            defaultValue="w"
+            options={PERIOD}
+          />
+        </div>
+      </Section>
       <Section id="base" title="기간 — 옆 단추와 같은 높이">
         <div className="demo-row" data-align-row="">
           <div>

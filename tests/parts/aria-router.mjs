@@ -1,5 +1,6 @@
 // 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 시험 줄 · UC-100 · 05 60·70-34
 import { holdScripts } from "../behavior-lib.mjs"
+import { NEW_TAB_TIMEOUT } from "../lib.mjs"
 import { hydrated, settle } from "../overlay-lib.mjs"
 
 const ASK = '[data-leave="screen"]'
@@ -116,15 +117,29 @@ export default {
         const hows =
           t.engine === "webkit" ? ["modifier"] : ["middle", "modifier"]
         for (const how of hows) {
+          // 새 탭이 생길 때까지 — 시각 한도로 끊지 않는다(부하의 파이어폭스는 탭이 생기는 데 2-20초 · 36 UC-36-06에서 잼).
+          // 웹킷(Playwright)은 보조 누름의 새 탭을 만들지 않으므로 「안 생김」을 재는 그 엔진만 4초를 본다
           const tab = ctx
-            .waitForEvent("page", { timeout: 4000 })
-            .catch(() => null)
+            .waitForEvent(
+              "page",
+              t.engine === "webkit"
+                ? { timeout: 4000 }
+                : { timeout: NEW_TAB_TIMEOUT }
+            )
+            .catch((e) => {
+              if (t.engine === "webkit") return null
+              throw e
+            })
           if (how === "middle") await t.$("@inner").click({ button: "middle" })
           else await t.$("@inner").click({ modifiers: ["ControlOrMeta"] })
           const p = await tab
           // 웹킷(Playwright)은 보조 누름의 새 탭을 만들지 않는다 — 앱 이동이 아니라는 것(지금 화면 · 같은 문서)만 잰다
           if (p) {
-            await p.waitForLoadState("commit")
+            // 그 주소로 가기 시작할 때까지(다 받기는 재지 않음)
+            await p.waitForURL(/\/parts\/mark$/, {
+              waitUntil: "commit",
+              timeout: NEW_TAB_TIMEOUT,
+            })
             t.ok(/\/parts\/mark$/.test(p.url()), `${how} 새 탭 ${p.url()}`)
             await p.close()
           } else t.eq(t.engine, "webkit", `${how} 새 탭이 열리지 않음`)

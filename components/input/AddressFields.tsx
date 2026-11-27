@@ -14,6 +14,7 @@ import {
   type Ref,
 } from "react"
 
+import { giveFocusBack } from "../behavior/refocus.ts"
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -58,18 +59,22 @@ export type AddressFieldsProps = DomProps & {
 const EMPTY: AddressValue = { zip: "", address: "", detail: "" }
 const NAMES = { zip: "zip", address: "address", detail: "detail" }
 
-/** 앱의 창이 사라진 다음(60프레임까지) — 이 칸을 담은 창은 세지 않는다 */
-function afterDialogs(root: Element | null, run: () => void) {
-  let tries = 0
-  const open = () =>
-    [
-      ...document.querySelectorAll('[role="dialog"], [role="alertdialog"]'),
-    ].some((d) => !root || !d.contains(root))
-  requestAnimationFrame(function tick() {
-    if (open() && tries++ < 60) return void requestAnimationFrame(tick)
-    run()
-    // react-aria가 연 자리로 되돌리는 것에 밀리지 않게 다음 프레임에 한 번 더
-    requestAnimationFrame(run)
+/**
+ * 앱의 창이 사라진 다음 초점을 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
+ * 기다리는 창은 이 칸을 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
+ */
+function afterDialogs(
+  root: Element | null,
+  opener: Element | null,
+  target: () => HTMLElement | null | undefined
+) {
+  const open = [
+    ...document.querySelectorAll('[role="dialog"], [role="alertdialog"]'),
+  ].filter((d) => !root || !d.contains(root))
+  giveFocusBack({
+    overlay: open.at(-1) ?? null,
+    target,
+    restored: opener instanceof HTMLElement ? opener : null,
   })
 }
 
@@ -170,6 +175,7 @@ export function AddressFields({
     setPhase("opening")
     // 늦게 온 답은 마지막에 연 창의 것만 받는다
     const mine = ++turn.current
+    const opener = document.activeElement
     try {
       await postcode.open(
         (zip, address) => {
@@ -177,12 +183,12 @@ export function AddressFields({
           turn.current++
           set({ zip, address })
           setHidden({ zip: errors.zip, address: errors.address })
-          afterDialogs(root.current, () => detail.current?.focus())
+          afterDialogs(root.current, opener, () => detail.current)
         },
         () => {
           if (mine !== turn.current) return
           turn.current++
-          afterDialogs(root.current, () => button.current?.focus())
+          afterDialogs(root.current, opener, () => button.current)
         }
       )
       setPhase("idle")
