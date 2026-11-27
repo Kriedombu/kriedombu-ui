@@ -38,6 +38,12 @@ const stay = async (t) => {
   await gone(t, "confirm-dialog")
 }
 const back = (t) => t.page.evaluate(() => history.back())
+/** 61이 더한 기록 칸을 걷는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
+const slowBack = (t) =>
+  t.page.evaluate(() => {
+    const real = history.back.bind(history)
+    history.back = () => void setTimeout(real, 300)
+  })
 const forward = (t) => t.page.evaluate(() => history.forward())
 const atStart = (t) => t.page.waitForURL(`${t.base}/`)
 const here = (t, what) => t.eq(path(t), "/parts/leave-guard", `${what} 주소`)
@@ -389,6 +395,39 @@ export default [
         await t.$("@to-mark").click()
         await asked(t)
       },
+      "저장하고 옮김(done replace) — 걷는 뒤로 가기가 느려도(0.3초) 걷은 뒤 옮겨 폼으로 되돌아가지 않음 · 뒤로는 앞 화면":
+        async (t) => {
+          await start(t)
+          await control(t, "early").fill("박서준")
+          await t.wait(100)
+          await slowBack(t)
+          await t.$("@c-done").click()
+          await t.page.waitForURL("**/parts/mark")
+          // 걷는 뒤로 가기(비동기)가 옮긴 뒤에 오면 폼으로 되돌아간다 — 1초(걷기의 끝)를 넘겨 본다
+          await t.wait(1200)
+          t.eq(path(t), "/parts/mark", "옮긴 화면에 머묾")
+          await noAsk(t, "묻지 않음")
+          await back(t)
+          await atStart(t)
+        },
+      "걷는 중에 누른 링크 — 되돌린 바로 뒤 링크는 걷은 뒤에 옮김(뒤로 가기가 느려도 0.3초)":
+        async (t) => {
+          await start(t)
+          await control(t, "early").fill("박서준")
+          await t.wait(100)
+          await slowBack(t)
+          await control(t, "early").fill("김민지")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+          await t.wait(1200)
+          t.eq(path(t), "/parts/mark", "옮긴 화면에 머묾")
+          t.eq(
+            await t.page.locator('[data-testid="c"]').count(),
+            0,
+            "그린 화면도 옮긴 화면"
+          )
+          await noAsk(t, "묻지 않음")
+        },
       "어드민 글로 덮음(UC-61-13)": async (t) => {
         await t.open({ copy: "admin" })
         await hydrated(t, '[data-testid="to-mark"]')
