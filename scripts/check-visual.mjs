@@ -26,6 +26,7 @@ import { startServer } from "./lib/server.mjs"
 import { bake, partJobs, reportVerify, verify } from "./lib/visual-bake.mjs"
 import {
   JOBS,
+  SHOT_TIMEOUT,
   SPLIT,
   comboKey,
   combos,
@@ -108,6 +109,8 @@ try {
     const ctx = await browser.newContext(contextOptions(c.t.mode))
     const page = await ctx.newPage()
     const cmpPage = await browser.newPage()
+    page.setDefaultTimeout(SHOT_TIMEOUT)
+    cmpPage.setDefaultTimeout(SHOT_TIMEOUT)
     const errors = []
     const rs = []
     const cf = []

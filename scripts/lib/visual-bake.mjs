@@ -14,6 +14,7 @@ import {
   COMBO_RE,
   JOBS,
   SAMPLE_HTML,
+  SHOT_TIMEOUT,
   SPLIT,
   SHA_FILE,
   comboKey,
@@ -101,6 +102,7 @@ export async function bake({ out, list, slugs, log = console.log }) {
     const perUnit = await runPool(units, JOBS, async ({ c, k, jobs }) => {
       const ctx = await browser.newContext(contextOptions("light"))
       const page = await ctx.newPage()
+      page.setDefaultTimeout(SHOT_TIMEOUT)
       const errors = []
       page.on("pageerror", (e) => errors.push(String(e)))
       await openSample(page)

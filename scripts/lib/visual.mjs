@@ -267,7 +267,7 @@ export async function resetScroll(page) {
 }
 
 /** 찍기 · 스크롤 대기 제한(ms) — 다른 일로 기계가 바쁠 때 Playwright 기본 30초에 걸려 굽기가 끊겼다. 그림에는 영향 없음 */
-const SHOT_TIMEOUT = 120_000
+export const SHOT_TIMEOUT = 120_000
 
 /** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
  *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
