@@ -1668,6 +1668,7 @@ x-kui:
         children: { type: "string", required: true }
         title: { type: "string", required: false }
         label: { type: "string", required: false }
+        replace: { type: "boolean", required: false, default: "false" }
     CellStack:
       entry: "."
       source: "components/table/cells.tsx"

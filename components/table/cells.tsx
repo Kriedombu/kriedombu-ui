@@ -18,6 +18,8 @@ export type CellLinkProps = DomProps & {
   title?: string
   /** 줄마다 같은 글이면 항목 이름을 넣은 접근 이름 */
   label?: string
+  /** 기록을 더하지 않고 바꾼다 — 같은 화면 안 조건(05 70-7 · 3A 줄 바꿈). 자리도 지킨다(scroll 없음 — 37 · 38 · 41과 같음). 기본은 기록을 더함(상세로 가는 이름 링크) */
+  replace?: boolean
 }
 
 /** 이름 칸 링크 — 미리 불러오기를 끈다(목록만 열어도 「조회」 기록이 남던 것 — 대런 :291) */
@@ -26,6 +28,7 @@ export function CellLink({
   children,
   title,
   label,
+  replace = false,
   ...rest
 }: CellLinkProps) {
   const [cutRef, isCut] = useCut(children)
@@ -36,6 +39,8 @@ export function CellLink({
         data-slot="cell-link"
         href={href}
         prefetch={false}
+        replace={replace || undefined}
+        scroll={replace ? false : undefined}
         aria-label={label}
         className="kui-cell-link"
       >
