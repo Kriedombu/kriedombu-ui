@@ -185,7 +185,10 @@ export default {
       await begin(t)
       await t.page.goto(`${t.base}/screens/products/p9999`)
       t.eq(await t.page.locator("h1").textContent(), "없는 상품입니다", "4A")
-      t.ok((await box(t, '[data-slot="notice-one"]')).height >= 420, "최소 420")
+      // 68 page inShell — 셸 안 최소 420(70 4A)
+      const err = '[data-slot="error-state"][data-variant="page"]'
+      t.eq(await t.css(err, "min-height"), "420px", "셸 안 최소 420")
+      t.ok((await box(t, err)).height >= 420, "높이 420 이상")
     },
     "UC-화면3-10 많음 · 긴 문자열 — 사진 열둘 · 긴 이름은 줄바꿈(자르지 않음) · 320 넘침 0":
       async (t) => {

@@ -237,6 +237,100 @@ export default [
             "첫 칸 왼쪽 2px"
           )
         },
+      "지금 줄 aria-current — 서버 첫 그림부터(자바스크립트 끔) · 줄이 처음 그려질 때부터(효과를 기다리지 않음)":
+        async (t, { ctx }) => {
+          const off = await ctx.browser().newContext({
+            javaScriptEnabled: false,
+            locale: "ko-KR",
+          })
+          const page = await off.newPage()
+          try {
+            await page.goto(`${t.base}/parts/data-table?current=OR-1124-03`)
+            const cur = (sel) =>
+              page
+                .locator(sel)
+                .evaluateAll((a) =>
+                  a.map((x) => x.getAttribute("aria-current"))
+                )
+            t.eq(
+              await cur(row("live", "OR-1124-03")),
+              ["true"],
+              "표의 지금 줄(서버)"
+            )
+            t.eq(
+              await cur(
+                '[data-testid="live"] .kui-table-item[data-row-id="OR-1124-03"]'
+              ),
+              ["true"],
+              "줄 목록의 지금 줄(서버)"
+            )
+            t.eq(
+              await page.locator('[data-testid="live"] [aria-current]').count(),
+              2,
+              "다른 줄에는 없음"
+            )
+          } finally {
+            await off.close()
+          }
+          // 붙은 뒤 줄을 바꿔 그려도(정렬 링크 · 다른 지금 줄) 줄이 DOM에 들어오는 그때 이미 있음
+          await t.page.addInitScript(() => {
+            window.__cur = []
+            new MutationObserver((ms) => {
+              for (const m of ms)
+                for (const n of m.addedNodes) {
+                  if (n.nodeType !== 1) continue
+                  for (const el of [n, ...n.querySelectorAll("[data-row-id]")])
+                    if (el.matches?.('tr[data-row-id="OR-1124-02"]'))
+                      window.__cur.push([el, el.getAttribute("aria-current")])
+                }
+            }).observe(document, { subtree: true, childList: true })
+          })
+          await t.open({ current: "OR-1124-02" })
+          await t.page.waitForFunction(() =>
+            window.__cur.some((x) => x[0].closest('[data-testid="live"]'))
+          )
+          t.eq(
+            await t.page.evaluate(() =>
+              window.__cur
+                .filter((x) => x[0].closest('[data-testid="live"]'))
+                .map((x) => x[1])
+            ),
+            ["true"],
+            "들어온 때"
+          )
+        },
+      "CellLink replace — 기록을 더하지 않고 자리 그대로 · 기본은 기록을 더함(05 70-7)":
+        async (t) => {
+          await t.open()
+          await t.page.waitForFunction(() => {
+            const el = document.querySelector('[data-testid="cell-replace"]')
+            return Boolean(
+              el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
+            )
+          })
+          await t.$("@cell-replace").scrollIntoViewIfNeeded()
+          await t.page.evaluate(() => window.scrollBy(0, 200))
+          const y = await t.page.evaluate(() => window.scrollY)
+          const len = await t.page.evaluate(() => history.length)
+          await t.$("@cell-replace").click()
+          await t.page.waitForURL(/current=OR-1124-01/)
+          await t.wait(300)
+          t.eq(await t.page.evaluate(() => history.length), len, "replace")
+          t.near(
+            await t.page.evaluate(() => window.scrollY),
+            y,
+            2,
+            "자리 그대로"
+          )
+          await t.$("@cell-push").click()
+          await t.page.waitForURL(/current=OR-1124-02/)
+          await t.wait(300)
+          t.eq(
+            await t.page.evaluate(() => history.length),
+            len + 1,
+            "기본은 기록을 더함"
+          )
+        },
       "sel 줄 위 링크 글 대비 4.5 이상 — 네 테마(UC-39-05)": async (t) => {
         for (const theme of ["web", "admin"])
           for (const mode of ["light", "dark"]) {

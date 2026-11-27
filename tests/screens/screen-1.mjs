@@ -132,22 +132,38 @@ export default {
         ),
         "건수"
       )
+      await hydrated(t, '[data-slot="pagination"] a')
+      // 글꼴이 늦게 와 머리글 높이(scroll-padding-top)가 바뀌지 않게
+      await t.page.evaluate(() => document.fonts.ready)
       await t.page.evaluate(() =>
         window.scrollTo(0, document.body.scrollHeight)
       )
-      await hydrated(t, '[data-slot="pagination"] a')
       await t.page
         .locator('[data-slot="pagination"] a', { hasText: "2" })
         .first()
         .click()
       await t.page.waitForURL(/page=2/)
+      // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에 — 웹킷에서 Next가 쪽 맨 위로 옮기던 것을 41이 되돌림
       await until(t, () => {
         const top =
           document.getElementById("product-grid")?.getBoundingClientRect()
             .top ?? -1
-        // 목록 머리가 화면 위쪽 절반 안(크롬 · 파이어폭스는 목록 맨 위, 웹킷은 Next가 쪽 맨 위로 — 목록 머리가 보임)
-        return top >= 0 && top < innerHeight / 2
+        const pad =
+          parseFloat(
+            getComputedStyle(document.documentElement).scrollPaddingTop
+          ) || 0
+        // 머리글 밑으로 들어가지 않고(−2) 위 줄에 붙음(새 페이지의 위쪽 글이 몇 px 바뀌는 것은 둠 — +24)
+        return top >= pad - 2 && top <= pad + 24
       })
+      await t.wait(400)
+      const off = await t.page.evaluate(
+        () =>
+          document.getElementById("product-grid").getBoundingClientRect().top -
+          (parseFloat(
+            getComputedStyle(document.documentElement).scrollPaddingTop
+          ) || 0)
+      )
+      t.ok(off >= -2 && off <= 24, `그 자리에 머묾 ${off}`)
     },
     "UC-화면1-09 긴 문자열 320 — 이름 두 줄 뒤 말줄임 · 310,000,000원이 카드 안 · 넘침 0":
       async (t) => {

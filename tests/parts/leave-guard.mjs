@@ -1,4 +1,5 @@
 // 61 LeaveGuard — 명세 50의 시험 줄 · UC-61
+import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -37,6 +38,12 @@ const stay = async (t) => {
   await gone(t, "confirm-dialog")
 }
 const back = (t) => t.page.evaluate(() => history.back())
+/** 61이 더한 기록 칸을 걷는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
+const slowBack = (t) =>
+  t.page.evaluate(() => {
+    const real = history.back.bind(history)
+    history.back = () => void setTimeout(real, 300)
+  })
 const forward = (t) => t.page.evaluate(() => history.forward())
 const atStart = (t) => t.page.waitForURL(`${t.base}/`)
 const here = (t, what) => t.eq(path(t), "/parts/leave-guard", `${what} 주소`)
@@ -314,6 +321,113 @@ export default [
         await t.$("@to-mark").click()
         await asked(t)
       },
+      "formRef 꼴 · 안에서 조절되는 칸(13 Field) — 바꾸면 묻고 · 되돌리면 0 · 저장 뒤에는 저장한 값이 처음 값":
+        async (t) => {
+          const name = (t) => control(t, "early")
+          await t.open()
+          await hydrated(t, '[data-testid="c-save"]')
+          await name(t).fill("박서준")
+          await t.$("@to-mark").click()
+          await asked(t)
+          await stay(t)
+          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
+          await focusIs(t, "to-mark")
+          await t.wait(400)
+          await focusIs(t, "to-mark")
+          await name(t).fill("김민지")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+          await t.open()
+          await hydrated(t, '[data-testid="c-save"]')
+          await name(t).fill("박서준")
+          await t.$("@c-save").click()
+          await t.wait(100)
+          t.eq(await num(t, "c-saved"), "1", "저장")
+          await name(t).fill("김민지")
+          await t.$("@to-mark").click()
+          await asked(t)
+          await stay(t)
+          // 「계속 입력」 뒤 초점이 누른 링크로 돌아온 다음에 친다 — 초점 되돌림이 한 번 더 늦게 와(56 · 102 — 보고) 치는 도중 초점을 가져간 적이 있음(웹킷 · 부하의 파이어폭스)
+          await focusIs(t, "to-mark")
+          await t.wait(400)
+          await focusIs(t, "to-mark")
+          await name(t).fill("박서준")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+        },
+      "formRef 꼴 · 선택 칸(31) — 입력 사건 없이 바뀐 값도 뒤로 가기에 묻는다 · 되돌리면 칸을 걷음":
+        async (t) => {
+          await start(t)
+          const len = await t.page.evaluate(() => history.length)
+          const pick = async (label) => {
+            await t.page.locator('[data-testid="c-kind"] button').click()
+            await t.page.getByRole("option", { name: label }).click()
+            await t.page.waitForFunction(
+              () => !document.querySelector('[role="listbox"]')
+            )
+            await t.wait(100)
+          }
+          await pick("봉투")
+          t.eq(
+            await t.page.evaluate(() => history.length),
+            len + 1,
+            "칸을 더함"
+          )
+          await back(t)
+          await asked(t)
+          here(t, "물음")
+          await stay(t)
+          await pick("상자")
+          await t.wait(300)
+          here(t, "되돌림")
+          await back(t)
+          await atStart(t)
+        },
+      "formRef 꼴 · 붙기 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
+        await beforeHydration(t, "leave-guard", async () => {
+          // 웹킷은 붙기 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 초점으로
+          await control(t, "early").focus()
+          await t.page.keyboard.type("님")
+        })
+        const v = await control(t, "early").inputValue()
+        t.ok(v.includes("님") && v !== "김민지", `이어받은 글 ${v}`)
+        await hydrated(t, '[data-testid="to-mark"]')
+        await t.$("@to-mark").click()
+        await asked(t)
+      },
+      "저장하고 옮김(done replace) — 걷는 뒤로 가기가 느려도(0.3초) 걷은 뒤 옮겨 폼으로 되돌아가지 않음 · 뒤로는 앞 화면":
+        async (t) => {
+          await start(t)
+          await control(t, "early").fill("박서준")
+          await t.wait(100)
+          await slowBack(t)
+          await t.$("@c-done").click()
+          await t.page.waitForURL("**/parts/mark")
+          // 걷는 뒤로 가기(비동기)가 옮긴 뒤에 오면 폼으로 되돌아간다 — 1초(걷기의 끝)를 넘겨 본다
+          await t.wait(1200)
+          t.eq(path(t), "/parts/mark", "옮긴 화면에 머묾")
+          await noAsk(t, "묻지 않음")
+          await back(t)
+          await atStart(t)
+        },
+      "걷는 중에 누른 링크 — 되돌린 바로 뒤 링크는 걷은 뒤에 옮김(뒤로 가기가 느려도 0.3초)":
+        async (t) => {
+          await start(t)
+          await control(t, "early").fill("박서준")
+          await t.wait(100)
+          await slowBack(t)
+          await control(t, "early").fill("김민지")
+          await t.$("@to-mark").click()
+          await t.page.waitForURL("**/parts/mark")
+          await t.wait(1200)
+          t.eq(path(t), "/parts/mark", "옮긴 화면에 머묾")
+          t.eq(
+            await t.page.locator('[data-testid="c"]').count(),
+            0,
+            "그린 화면도 옮긴 화면"
+          )
+          await noAsk(t, "묻지 않음")
+        },
       "어드민 글로 덮음(UC-61-13)": async (t) => {
         await t.open({ copy: "admin" })
         await hydrated(t, '[data-testid="to-mark"]')

@@ -5,7 +5,7 @@ import {
   Checkbox as HeroCheckbox,
   CheckboxGroup as HeroCheckboxGroup,
 } from "@heroui/react"
-import type { ReactNode } from "react"
+import { useLayoutEffect, useRef, type ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { cx } from "../core/cx.ts"
@@ -56,6 +56,15 @@ export function Checkbox({
   const f = splitField(props as ChoiceFieldProps)
   const [on, setOn] = useControlled(isSelected, defaultSelected, onChange)
   const inputRef = useInputAttrs({ isTarget: true })
+  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5 · 105 useReady와 같은 약속). 서버 그림과 다르면 onChange 한 번
+  const took = useRef(false)
+  useLayoutEffect(() => {
+    if (took.current) return
+    took.current = true
+    const el = inputRef.current
+    if (el && !isIndeterminate && el.checked !== on) setOn(el.checked)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return (
     <HeroCheckbox
       {...domProps(f.rest)}
@@ -117,6 +126,22 @@ export function CheckboxGroup({
     onChange && ((v) => onChange([...v]))
   )
   const first = options.find((o) => !o.isDisabled)?.value
+  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 보기의 차례대로
+  const box = useRef<HTMLDivElement>(null)
+  const took = useRef(false)
+  useLayoutEffect(() => {
+    if (took.current) return
+    took.current = true
+    const inputs = box.current?.querySelectorAll<HTMLInputElement>(
+      'input[type="checkbox"]'
+    )
+    if (!inputs?.length) return
+    const dom = [...inputs].filter((i) => i.checked).map((i) => i.value)
+    const same =
+      dom.length === picked.length && dom.every((v) => picked.includes(v))
+    if (!same) setPicked(dom)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return (
     <HeroCheckboxGroup
       {...domProps(f.rest)}
@@ -134,7 +159,7 @@ export function CheckboxGroup({
       validationBehavior="aria"
     >
       <FieldLabel {...f.labelProps} />
-      <div className="kui-choice-options" data-columns={columns}>
+      <div ref={box} className="kui-choice-options" data-columns={columns}>
         {options.map((o) => (
           <CheckOption key={o.value} option={o} isTarget={o.value === first} />
         ))}

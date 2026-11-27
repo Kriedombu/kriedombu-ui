@@ -1,7 +1,7 @@
 // 화면3 상세(상품 · 웹)(명세 70 화면3 · 판정 1B 2B 3B) — 왼쪽 90 사진 넘김(머리글 아래에 붙음), 오른쪽(최대 448) 이름 · 규격 · 84 · 16 · 단추 둘 · 51 카드 묶음
 // 부모 760부터 반반(사이 05 40-27), 아래는 한 칸. 상태: 로딩(71) · 오류(68) · 품절(84 자리 글 + 단추 막힘) · 긴 이름(줄바꿈) · 없는 상품은 4A
 import type { Metadata } from "next"
-import { ButtonLink, Skeleton, Split } from "kriedombu-ui"
+import { ButtonLink, ErrorState, Skeleton, Split } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { ProductDetail } from "@/lib/screens/types"
@@ -11,7 +11,6 @@ import {
   ForbiddenFill,
   LoadingFill,
 } from "../../../../_sample/fills"
-import { NoticeOne } from "../../../../_sample/notice-one"
 import { PageBody } from "../../../../_sample/page-body"
 import { readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
@@ -51,7 +50,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
     if (r.status === 403) return <ForbiddenFill home="/screens/products" />
     if (r.status === 404)
       return (
-        <NoticeOne
+        <ErrorState
+          variant="page"
           inShell
           title={c.notFoundTitle}
           description={c.notFoundText}

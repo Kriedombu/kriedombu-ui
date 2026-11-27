@@ -37,11 +37,9 @@ export default {
         // 68 page는 사이 8 + 위 16 = 24(50:495). 70:347 「위 8」과 다름은 05 줄 — 완료 꼴(앱)이 같은 값인지 잰다
         t.near(gap, 24, 1, "단추 줄 위(68 page)")
         await t.open({ kind: "done" })
-        const dt = await box(t, '[data-slot="notice-one"] h1 + p')
-        const da = await box(
-          t,
-          '[data-slot="notice-one"] [data-slot="button-group"]'
-        )
+        // 완료 꼴도 68 page(overline) — 같은 부품이라 같은 간격
+        const dt = await box(t, `${err} .kui-error-text`)
+        const da = await box(t, `${err} .kui-error-actions`)
         t.near(da.y - dt.bottom, gap, 1, "완료 꼴도 같은 간격")
         await t.open()
         const inner = await box(t, `${err} .kui-error-in`)
@@ -80,23 +78,29 @@ export default {
         "main 하나"
       )
     },
-    "UC-4A-03 완료 — 위 작은 글 「접수번호」(--x · muted · tabular-nums) · 큰 숫자 없음":
+    "UC-4A-03 완료 — 위 작은 글 「접수번호」(--x · muted · tabular-nums) · 큰 숫자 없음 · 68 page 한 부품":
       async (t) => {
         await begin(t)
         await t.open({ kind: "done" })
-        const p = t.page.locator('[data-slot="notice-one"] p').first()
+        const sel =
+          '[data-slot="error-state"][data-variant="page"] .kui-error-overline'
+        const p = t.page.locator(sel)
+        t.eq(await p.count(), 1, "68 page의 위 작은 글")
         t.eq(await p.textContent(), "접수번호 A-012", "위 글")
         const s = await p.evaluate((el) => {
           const c = getComputedStyle(el)
           return [c.fontSize, c.fontVariantNumeric]
         })
         t.eq(s, ["12px", "tabular-nums"], "작은 글 · 숫자 폭")
+        t.eq(
+          await p.evaluate((el) => getComputedStyle(el).color),
+          await t.token(sel, "muted"),
+          "muted"
+        )
         t.eq(await t.page.locator(".kui-error-code").count(), 0, "큰 숫자 없음")
-        const [o, h] = [
-          await box(t, '[data-slot="notice-one"] p'),
-          await box(t, "h1"),
-        ]
+        const [o, h] = [await box(t, sel), await box(t, "h1")]
         t.ok(o.y < h.y, "위 글이 제목 위")
+        t.near(h.y - o.bottom, 8, 1, "위 글과 제목 사이 8")
       },
     "UC-4A-04 오류 → 다시 시도 두 번 — 받기 한 번 · 아이콘 한 바퀴 · 주 단추는 채움(오른쪽)":
       async (t) => {
