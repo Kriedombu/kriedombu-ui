@@ -1077,4 +1077,71 @@
       border: 1px solid CanvasText;
     }
   }
+
+  /* ── 43 UndoList — 지운 줄 그 자리에 글 + 실행 취소(05 30-19). 알림 바탕 surface-secondary · 여백 8 / --card-p · 모서리 --card-r */
+  .kui-undo {
+    min-width: 0;
+  }
+  .kui-undo-items {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-undo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    padding: var(--kui-row-py) 0;
+  }
+  .kui-undo-item + .kui-undo-item {
+    border-top: 1px solid var(--separator);
+  }
+  .kui-undo-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-undo-remove {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-undo-remove .kui-button {
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    .kui-undo-remove .kui-button:hover {
+      color: var(--foreground);
+    }
+  }
+  .kui-undo-item[data-gone] {
+    flex-wrap: wrap;
+    gap: 8px var(--kui-k);
+    padding: 8px var(--kui-card-p);
+    border-radius: var(--kui-card-r);
+    background: var(--surface-secondary);
+  }
+  .kui-undo-text {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: anywhere;
+  }
+  .kui-undo[data-layout="grid"] > .kui-undo-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: var(--kui-k);
+  }
+  .kui-undo[data-layout="grid"] .kui-undo-item {
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 0;
+  }
+  .kui-undo[data-layout="grid"] .kui-undo-content {
+    width: 100%;
+  }
 }

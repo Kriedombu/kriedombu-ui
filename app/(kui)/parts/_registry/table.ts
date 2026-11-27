@@ -27,6 +27,14 @@ export const TABLE: Part[] = [
     load: () => import("../_demos/list"),
   },
   {
+    no: "43",
+    slug: "undo-list",
+    name: "UndoList",
+    title: "지우고 실행 취소하는 목록",
+    group,
+    load: () => import("../_demos/undo-list"),
+  },
+  {
     no: "44",
     slug: "detail-list",
     name: "DetailList · DetailRow",

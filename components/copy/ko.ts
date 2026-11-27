@@ -259,6 +259,7 @@ export const ko = {
     remove: "삭제",
     removeLabel: (label: string) => `『${label}』 삭제`,
     undo: "실행 취소",
+    undoLabel: (label: string) => `『${label}』 실행 취소`,
     removed: (label: string) => `『${label}』 항목을 삭제했습니다.`,
     restored: "되살렸습니다",
   },

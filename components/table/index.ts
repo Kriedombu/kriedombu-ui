@@ -20,6 +20,7 @@ export {
   type TotalsItem,
   type TotalsListProps,
 } from "./TotalsList.tsx"
+export { UndoList, type UndoItem, type UndoListProps } from "./UndoList.tsx"
 export { Pagination, pageWindow, type PaginationProps } from "./Pagination.tsx"
 export { RowMenu, type RowMenuItem, type RowMenuProps } from "./RowMenu.tsx"
 export type { Column, SortDirection, TableSort } from "./table-types.ts"
