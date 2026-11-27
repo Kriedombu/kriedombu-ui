@@ -28,7 +28,7 @@ function Card({ i, hidden }: { i: number; hidden?: string }) {
     >
       <Photo src={SHOTS[i % 5]} alt="" />
       <span>{NAMES[i % NAMES.length]}</span>
-      {hidden && <span className="kui-sr-only">{hidden}</span>}
+      {hidden && <span className="sr-only">{hidden}</span>}
     </a>
   )
 }

@@ -1,5 +1,9 @@
 // 8 PrintButton — 명세 10의 시험 줄 · UC-8
 const shown = (t, id) => t.$(id).isVisible()
+// 실물 부품 안쪽 — 39 DataTable의 넘김 칸(96) · 고정 열 · 94 Columns의 격자
+const SCROLL = '[data-testid="p-table"] [data-slot="scroll-shadow"]'
+const PIN = '[data-testid="p-table"] td[data-pinned]:not(.kui-table-menu)'
+const COLS = '[data-testid="p-columns"] .kui-columns'
 
 export default {
   slug: "print-button",
@@ -42,7 +46,15 @@ export default {
     "인쇄 — 틀 · 감출 것 · 페이지 번호 · 줄 메뉴 · 단추가 빠지고 본문은 남음":
       async (t) => {
         await t.open()
-        const gone = ["header", "footer", "hide", "pages", "menu"]
+        const gone = [
+          "header",
+          "crumb",
+          "footer",
+          "hide",
+          "pages",
+          "prev-next",
+          "menu",
+        ]
         for (const id of gone) t.ok(await shown(t, `@p-${id}`), `화면 ${id}`)
         await t.page.emulateMedia({ media: "print" })
         for (const id of gone) t.ok(!(await shown(t, `@p-${id}`)), `인쇄 ${id}`)
@@ -63,20 +75,25 @@ export default {
     "인쇄 — 표의 넘침과 바램이 풀리고 고정 열 그림자가 없음 · 나란한 칸은 한 열":
       async (t) => {
         await t.open()
-        t.eq(await t.css("@p-table", "overflow-x"), "auto", "화면")
-        t.ok(
-          (await t.css("@p-table", "mask-image")) !== "none",
-          "화면에는 바램"
-        )
-        await t.page.emulateMedia({ media: "print" })
-        t.eq(await t.css("@p-table", "overflow-x"), "visible", "넘침")
-        t.eq(await t.css("@p-table", "mask-image"), "none", "바램")
-        t.eq(await t.css("@p-pin", "box-shadow"), "none", "그림자")
-        t.eq(await t.css("@p-pin", "position"), "static", "고정")
-        const [a, b] = await t
-          .$("@p-columns")
+        t.eq(await t.css(SCROLL, "overflow-x"), "auto", "화면")
+        t.ok((await t.css(SCROLL, "mask-image")) !== "none", "화면에는 바램")
+        t.eq(await t.css(PIN, "position"), "sticky", "화면에는 고정")
+        t.ok((await t.css(PIN, "box-shadow")) !== "none", "화면에는 그림자")
+        const [c, d] = await t
+          .$(COLS)
           .evaluate((e) =>
-            [...e.children].map((c) => c.getBoundingClientRect().top)
+            [...e.children].map((x) => x.getBoundingClientRect().top)
+          )
+        t.eq(c, d, "화면에는 나란히")
+        await t.page.emulateMedia({ media: "print" })
+        t.eq(await t.css(SCROLL, "overflow-x"), "visible", "넘침")
+        t.eq(await t.css(SCROLL, "mask-image"), "none", "바램")
+        t.eq(await t.css(PIN, "box-shadow"), "none", "그림자")
+        t.eq(await t.css(PIN, "position"), "static", "고정")
+        const [a, b] = await t
+          .$(COLS)
+          .evaluate((e) =>
+            [...e.children].map((x) => x.getBoundingClientRect().top)
           )
         t.ok(b > a, "한 열")
       },

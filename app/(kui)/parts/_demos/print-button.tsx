@@ -1,9 +1,35 @@
 "use client"
 
 import { useState } from "react"
-import { PrintButton } from "kriedombu-ui"
+import {
+  Breadcrumb,
+  Columns,
+  DataTable,
+  Footer,
+  Pagination,
+  PrevNext,
+  PrintButton,
+  RowMenu,
+  StickyHeader,
+  TextLink,
+  type Column,
+} from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+
+type Line = { id: string }
+const LINES: Line[] = [{ id: "line-1" }]
+// 인쇄에서 넘침이 풀리는지 — 화면에서는 가로로 넘치는 표(열 24 + 끝에 고정한 합계 + 줄 메뉴)
+const COLUMNS: Column<Line>[] = [
+  ...Array.from({ length: 24 }, (_, i): Column<Line> => ({
+    id: `c${i + 1}`,
+    label: `열 ${i + 1}`,
+    isRowHeader: i === 0,
+    isNowrap: true,
+    cell: () => `값 ${i + 1}`,
+  })),
+  { id: "sum", label: "합계", pin: "end", isNowrap: true, cell: () => "합계" },
+]
 
 export default function PrintButtonDemo() {
   const [wrapped, setWrapped] = useState(0)
@@ -21,72 +47,54 @@ export default function PrintButtonDemo() {
         </div>
       </Section>
       <Section id="rules" title="인쇄에서 빠지고 풀리는 것">
-        <div data-slot="site-header" data-testid="p-header">
-          머리글
-        </div>
-        <div data-slot="site-footer" data-testid="p-footer">
-          바닥글
-        </div>
+        <StickyHeader data-testid="p-header">머리글</StickyHeader>
+        <Breadcrumb
+          data-testid="p-crumb"
+          items={[
+            { label: "견적", href: "/parts/print-button" },
+            { label: "견적서" },
+          ]}
+        />
         <div data-print-hide="" data-testid="p-hide">
           화면에서만
         </div>
-        <div data-slot="pagination" data-testid="p-pages">
-          페이지 번호
-        </div>
         <p data-testid="p-body">
           품목{" "}
-          <a
-            href="#item"
-            data-slot="text-link"
-            data-testid="p-link"
-            className="text-(--link)"
-            style={{ textDecoration: "underline", fontWeight: 600 }}
-          >
+          <TextLink href="#item" data-testid="p-link">
             이중골 택배 박스
-          </a>
+          </TextLink>
         </p>
-        <div
-          data-slot="data-table"
-          data-testid="p-table"
-          className="overflow-x-auto"
-          tabIndex={0}
-          role="region"
-          aria-label="품목 표"
-          style={{
-            maskImage: "linear-gradient(to right, #000 80%, transparent)",
-          }}
-        >
-          <table>
-            <tbody>
-              <tr>
-                {Array.from({ length: 24 }, (_, i) => (
-                  <td key={i} className="p-2 whitespace-nowrap">
-                    열 {i + 1}
-                  </td>
-                ))}
-                <td
-                  data-pinned=""
-                  data-testid="p-pin"
-                  className="sticky end-0 p-2"
-                  style={{ boxShadow: "-8px 0 8px -8px rgb(0 0 0 / 0.2)" }}
-                >
-                  합계
-                </td>
-                <td data-slot="row-menu" data-testid="p-menu">
-                  메뉴
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        {/* 부모 480 · 가로 넘김 — 화면에서는 넘침 · 바램 · 고정 열 그림자가 있다 */}
+        <div style={{ maxWidth: 480 }}>
+          <DataTable
+            data-testid="p-table"
+            narrow="scroll"
+            label="품목 표"
+            columns={COLUMNS}
+            rows={LINES}
+            rowName={(r) => r.id}
+            rowMenu={(r) => (
+              <RowMenu
+                data-testid="p-menu"
+                label={r.id}
+                items={[{ id: "copy", label: "복제" }]}
+              />
+            )}
+          />
         </div>
-        <div
-          data-slot="columns"
-          data-testid="p-columns"
-          className="grid grid-cols-2"
-        >
+        <Pagination
+          data-testid="p-pages"
+          page={1}
+          size={10}
+          total={50}
+          hrefFor={(p) => `/parts/print-button?page=${p}`}
+        />
+        <Columns data-testid="p-columns">
           <div>왼쪽 칸</div>
           <div>오른쪽 칸</div>
-        </div>
+        </Columns>
+        <PrevNext data-testid="p-prev-next" total={12} defaultValue={3} />
+        <Footer data-testid="p-footer">바닥글</Footer>
       </Section>
       <Section id="long" title="긴 글">
         <div className="demo-col">

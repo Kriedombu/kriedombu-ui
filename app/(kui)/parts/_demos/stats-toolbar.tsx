@@ -13,6 +13,7 @@ import {
   Panel,
   StatusIcon,
   StatusTabs,
+  focusFirstError,
   notify,
 } from "kriedombu-ui"
 import { useListQuery } from "kriedombu-ui/next"
@@ -52,7 +53,9 @@ function Toolbar() {
   const [b, setB] = useState(to)
   const [error, setError] = useState("")
   const periodRef = useRef<HTMLDivElement>(null)
-  const startRef = useRef<HTMLDivElement>(null)
+  // 칸마다 감싼 자리 — 틀린 칸의 첫 구획에 초점(105 focusFirstError — 부품 안쪽을 부르지 않는다)
+  const startWrap = useRef<HTMLDivElement>(null)
+  const endWrap = useRef<HTMLDivElement>(null)
   const back = () =>
     requestAnimationFrame(() =>
       periodRef.current?.querySelector<HTMLElement>("button")?.focus()
@@ -79,10 +82,7 @@ function Toolbar() {
       setError(why)
       const at = !a || a > b ? 0 : 1
       requestAnimationFrame(() =>
-        startRef.current
-          ?.querySelectorAll<HTMLElement>('[data-slot="date-field"]')
-          [at]?.querySelector<HTMLElement>('[role="spinbutton"]')
-          ?.focus()
+        focusFirstError((at ? endWrap : startWrap).current)
       )
       return
     }
@@ -169,11 +169,8 @@ function Toolbar() {
               }
             }}
           >
-            <div
-              ref={startRef}
-              className="flex flex-wrap items-end gap-[var(--kui-k)]"
-            >
-              <div className="w-[176px] @max-[399px]:w-full">
+            <div className="flex flex-wrap items-end gap-[var(--kui-k)]">
+              <div ref={startWrap} className="w-[176px] @max-[399px]:w-full">
                 <DateField
                   label="시작일"
                   value={a}
@@ -182,7 +179,7 @@ function Toolbar() {
                   isInvalid={Boolean(error)}
                 />
               </div>
-              <div className="w-[176px] @max-[399px]:w-full">
+              <div ref={endWrap} className="w-[176px] @max-[399px]:w-full">
                 <DateField
                   label="종료일"
                   value={b}

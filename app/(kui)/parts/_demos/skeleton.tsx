@@ -41,8 +41,10 @@ function Load() {
         )}
         {phase === "done" && (
           <div
-            className="kui-skeleton-body"
             style={{
+              display: "grid",
+              gap: "var(--kui-k)",
+              minWidth: 0,
               fontSize: "var(--kui-b)",
               lineHeight: "var(--kui-b-lh)",
             }}

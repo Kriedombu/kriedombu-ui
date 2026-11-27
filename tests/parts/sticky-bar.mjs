@@ -20,6 +20,24 @@ const inBar = (t) =>
     return `${a?.closest('[data-slot="sticky-bar-item"]')?.dataset.testid ?? ""}/${a?.dataset.slot ?? ""}`
   })
 const steady = (t) => t.wait(320)
+/** 수량 칸(16)의 입력 · 늘림 단추 */
+const qty = (id) => `[data-testid="${id}"] input:not([type="hidden"])`
+const qtyMore = (id) => `[data-testid="${id}"] button[slot="increment"]`
+/** 초점이 그 수량 칸의 입력인가 */
+const qtyFocused = async (t, id, what) => {
+  let got = ""
+  for (let i = 0; i < 50; i++) {
+    got = await t.page.evaluate(() => {
+      const a = document.activeElement
+      return a?.tagName === "INPUT"
+        ? (a.closest("[data-testid]")?.getAttribute("data-testid") ?? "")
+        : (a?.getAttribute("data-testid") ?? a?.tagName ?? "")
+    })
+    if (got === id) return
+    await t.wait(60)
+  }
+  t.eq(got, id, what)
+}
 
 export default [
   {
@@ -120,7 +138,7 @@ export default [
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 700 })
           await t.open()
-          await t.$("@q0").focus()
+          await t.$(qty("q0")).focus()
           for (let i = 0; i < 24; i++) {
             await t.page.keyboard.press("Tab")
             await t.wait(60)
@@ -142,7 +160,9 @@ export default [
           const bar = await t.rect(BAR)
           // 막대에 반쯤 가린 칸을 만든다
           await t.page.evaluate((top) => {
-            const el = document.querySelector('[data-testid="q5"]')
+            const el = document.querySelector(
+              '[data-testid="q5"] input:not([type="hidden"])'
+            )
             window.scrollTo(
               0,
               el.getBoundingClientRect().top + scrollY - top + 16
@@ -150,15 +170,11 @@ export default [
           }, bar.y)
           await t.wait(200)
           const y = await t.page.evaluate(() => scrollY)
-          const r = await t.rect("@q5")
+          const r = await t.rect(qty("q5"))
           t.ok(r.bottom > bar.y && r.y < bar.y, "반쯤 가림")
           await t.page.touchscreen.tap(r.x + 10, r.y + 6)
           await t.wait(300)
-          t.eq(
-            await t.page.evaluate(() => document.activeElement?.dataset.testid),
-            "q5",
-            "초점"
-          )
+          await qtyFocused(t, "q5", "초점")
           t.eq(await t.page.evaluate(() => scrollY), y, "그대로")
         },
         { context: { hasTouch: true, viewport: { width: 400, height: 700 } } }
@@ -166,7 +182,8 @@ export default [
       "줄 제거 — 다음(없으면 앞) 줄의 같은 단추 · 마지막이면 막대 밖 마지막 칸(UC-60-05)":
         async (t) => {
           await t.open()
-          await t.$("@more3").focus()
+          // 수량 칸 안의 단추(늘림)에서 나왔으면 그 칸의 입력으로 돌아온다
+          await t.$(qtyMore("q3")).focus()
           const rm = (id) =>
             t.page.locator(`${item(id)} [data-slot="sticky-bar-remove"]`)
           await rm("box").focus()
@@ -182,7 +199,7 @@ export default [
           await t.wait(500)
           await t.page.keyboard.press("Enter")
           await t.page.locator(BAR).waitFor({ state: "detached" })
-          await focusIs(t, "q3", "수량 칸의 입력")
+          await qtyFocused(t, "q3", "수량 칸의 입력")
           t.eq(await num(t, "hidden"), "1", "onHidden")
           t.eq(await floatH(t), 0, "높이를 지움")
         },
@@ -213,7 +230,7 @@ export default [
       "전체 비우기 — muted · 올리면 위험 글 · 확인 창 뒤 막대 밖 칸(UC-60-06)":
         async (t) => {
           await t.open({ theme: "web" })
-          await t.$("@q2").focus()
+          await t.$(qty("q2")).focus()
           const C = `${BAR} [data-slot="sticky-bar-clear"]`
           t.eq(await t.css(C, "color"), await t.token(C, "muted"), "muted")
           t.eq(
@@ -237,7 +254,7 @@ export default [
           await shown(t, "confirm-dialog")
           await t.$('[data-slot="confirm-action"]').click()
           await gone(t, "confirm-dialog")
-          await focusIs(t, "q2", "비우면 막대 밖 칸")
+          await qtyFocused(t, "q2", "비우면 막대 밖 칸")
         },
       "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 단추 비활성 · 폭 그대로(UC-60-07)":
         async (t) => {
