@@ -86,5 +86,6 @@
 | 2026-11-25 | S0 토큰 미리보기 승인 — 추정 짝 1-6은 지금 값 그대로 | 사용자 「잘했네」(06:38 · 승인으로 읽음) |
 | 2026-11-25 | S0 주 레퍼런스 Radix Themes 3.2.1 · Carbon은 후보에서 뺌(쓰는 규칙은 남김) | 사용자 「근데 carbon은 진짜 못생겼다 빼자.」 · 「radix 좋다」 — `docs/S0-기준.md` 3절 |
 | 2026-11-25 | 레포 이름 kriedombu-ui · 원격 없음 | 물음 창 답 |
+| 2026-11-27 | 사본 ↔ 묶음 스위치 `KUI_SOURCE`(기본 copy), 묶음 앱은 레포 밖. 묶음 package.json은 `beforePacking`으로 줄이고 레포 package.json은 그대로 | [만든 쪽 · W2에서 보임] 첫 일 :93 · :96 |
 
 앞의 기록(실물 확인 · 판정 모음 · 묶음 승인 여섯 가지)은 ddd-b2b-order-backend `docs/decisions.md` 「디자인 시스템 공용 패키지」.
