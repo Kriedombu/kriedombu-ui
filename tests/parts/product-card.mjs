@@ -20,7 +20,7 @@ export default [
           t.eq(await t.css(card, "padding-top"), "0px", "안 여백")
           const link = t.$(card).locator("a").first()
           t.eq(await link.getAttribute("href"), "#p-box", "진짜 a")
-          await t.$(card).locator(".kui-product-photo").click()
+          await t.$(card).locator('[data-slot="photo"]').click()
           await t.page.waitForFunction(() => location.hash === "#p-box")
           await t.page.evaluate(() => history.replaceState(null, "", "#"))
           await t.$(card).locator("h3").click()
@@ -70,7 +70,7 @@ export default [
       "UC-50-04 링크 구역에 올리면 이름에 밑줄(띄움 4) · 크기 0": async (t) => {
         await t.open()
         const a = await t.rect("@box")
-        await t.$("@box").locator(".kui-product-photo").hover()
+        await t.$("@box").locator('[data-slot="photo"]').hover()
         await t.wait(150)
         const n = t.$("@box").locator(".kui-product-name")
         t.eq(
@@ -232,20 +232,20 @@ export default [
           await t.page.waitForFunction(
             () =>
               document
-                .querySelector('[data-testid="broken"] .kui-product-photo')
+                .querySelector('[data-testid="broken"] [data-slot="photo"]')
                 ?.getAttribute("data-photo") === "failed"
           )
           for (const s of ["@broken", "@en"]) {
             t.eq(await t.$(s).locator("img").count(), 0, `${s} img 없음`)
             t.eq(
-              await t.$(s).locator(".kui-product-photo svg").count(),
+              await t.$(s).locator('[data-slot="photo"] svg').count(),
               1,
               `${s} 자리 그림`
             )
             t.eq(
               await t
                 .$(s)
-                .locator(".kui-product-photo")
+                .locator('[data-slot="photo"]')
                 .evaluate((e) => getComputedStyle(e).backgroundColor),
               await t.token(s, "surface-secondary"),
               `${s} 자리 바탕`
@@ -253,11 +253,11 @@ export default [
           }
           const ok = await t
             .$("@box")
-            .locator(".kui-product-photo")
+            .locator('[data-slot="photo"]')
             .boundingBox()
           const bad = await t
             .$("@broken")
-            .locator(".kui-product-photo")
+            .locator('[data-slot="photo"]')
             .boundingBox()
           t.eq([bad.width, bad.height], [ok.width, ok.height], "자리 크기")
           t.eq(

@@ -3,12 +3,12 @@
 // 50 ProductCard — 상품 카드(명세 40의 50 · 05 40-4 · 40-5 · 40-6)
 // 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 테두리 · 바탕 · 안 여백 없음(판정 2A)
 // 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
-// 사진: 89 Photo가 아직 없어 같은 약속(비율 틀 · contain · 없거나 받지 못하면 자리표시)의 <img> 자리를 둔다 — 89가 닫히면 바꾼다
-import { Package } from "lucide-react"
-import { useId, useState, type ReactNode } from "react"
+// 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시)
+import { useId, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { Photo } from "../photo/Photo.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 import type { HeadingLevel } from "./Panel.tsx"
 
@@ -42,41 +42,6 @@ export type ProductCardProps = DomProps & {
   action?: ReactNode
 }
 
-/** 사진 자리 — 없거나 받지 못하면 자리표시(깨진 그림을 보이지 않는다) */
-function Thumb({ photo }: { photo: ProductPhoto }) {
-  // 실패는 주소마다 — 주소가 바뀌면 다시 시도한다
-  const [failedSrc, setFailedSrc] = useState<string | null>(null)
-  const src = photo.src || null
-  const state = !src ? "none" : failedSrc === src ? "failed" : "ok"
-  // 붙기 전에 난 오류 — 받았는데 폭이 0
-  const img = (el: HTMLImageElement | null) => {
-    if (el?.complete && el.naturalWidth === 0 && src) setFailedSrc(src)
-  }
-  return (
-    <div
-      className="kui-product-photo"
-      data-ratio={photo.ratio ?? "1:1"}
-      data-photo={state}
-      aria-hidden="true"
-    >
-      {state === "ok" ? (
-        // eslint-disable-next-line @next/next/no-img-element -- 주소는 응답 그대로(89 Photo와 같은 약속)
-        <img
-          ref={img}
-          src={src ?? undefined}
-          alt=""
-          data-fit={photo.fit ?? "contain"}
-          loading={photo.isPriority ? "eager" : (photo.loading ?? "lazy")}
-          fetchPriority={photo.isPriority ? "high" : undefined}
-          onError={() => setFailedSrc(src)}
-        />
-      ) : (
-        (photo.fallbackIcon ?? <Package />)
-      )}
-    </div>
-  )
-}
-
 export function ProductCard({
   href,
   name,
@@ -104,7 +69,15 @@ export function ProductCard({
         className="kui-product-link"
         data-slot="product-link"
       >
-        <Thumb photo={photo} />
+        <Photo
+          src={photo.src}
+          alt=""
+          ratio={photo.ratio}
+          fit={photo.fit}
+          loading={photo.loading}
+          isPriority={photo.isPriority}
+          fallbackIcon={photo.fallbackIcon}
+        />
         <div className="kui-product-info">
           {code && <span className="kui-product-sub">{code}</span>}
           <Heading className="kui-product-name">
