@@ -42,7 +42,7 @@
   .kui-button[data-size="xs"] {
     min-height: var(--kui-c-h-sm);
     padding-inline: 10px;
-    gap: 4px;
+    gap: var(--kui-space-1);
     font-size: 12px;
     line-height: 16px;
   }
@@ -98,9 +98,9 @@
   .kui-button[data-variant="text"] {
     min-width: 24px;
     min-height: 24px;
-    padding-inline: 4px;
-    margin-inline: -4px;
-    gap: 4px;
+    padding-inline: var(--kui-space-1);
+    margin-inline: calc(-1 * var(--kui-space-1));
+    gap: var(--kui-space-1);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     font-weight: var(--kui-weight-strong);
@@ -149,8 +149,8 @@
     background: var(--_bg);
   }
   .kui-button svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     margin: 0;
     flex: none;
     pointer-events: none;
@@ -162,7 +162,7 @@
   }
   /* 화살표는 그림 속 빈자리만큼 더 당긴다(판정 B) */
   .kui-button-icon > [data-icon="chevron-x"] {
-    margin-inline: -4px;
+    margin-inline: calc(-1 * var(--kui-space-1));
   }
   .kui-button-icon > [data-icon="chevron-y"] {
     margin-inline: -2px;
@@ -189,16 +189,16 @@
   /* 처리 중 — 글 자리에 도는 표시. 글은 자리를 지킨다 */
   .kui-busy-dot {
     display: inline-flex;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     flex: none;
     align-items: center;
     justify-content: center;
   }
   .kui-busy-dot .spinner,
   .kui-busy-dot svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   .kui-button[data-pending="true"]:not([data-pending-label]) > .kui-busy-dot {
     position: absolute;
@@ -213,7 +213,7 @@
   }
   .kui-button[data-pending-label] > .kui-busy-dot {
     position: absolute;
-    inset-inline-start: calc(var(--kui-c-px) / 2 - 4px);
+    inset-inline-start: calc(var(--kui-c-px) / 2 - var(--kui-space-1));
     inset-block: 0;
     margin-block: auto;
   }
@@ -242,7 +242,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
   }
   .kui-button-group[data-align="end"] {
@@ -311,7 +311,7 @@
     width: 100%;
   }
   .kui-save-notice:not(:empty) {
-    padding-top: 8px;
+    padding-top: var(--kui-space-2);
   }
   @media (forced-colors: active) {
     .kui-toggle[data-selected="true"] {
@@ -328,7 +328,7 @@
   .kui-back-link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 24px;
     min-height: 24px;
     max-width: 100%;
@@ -406,7 +406,7 @@
   /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
   .kui-button[data-row] {
     justify-content: flex-start;
-    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + 4px));
+    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
     padding-inline: var(--kui-i-px);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);
