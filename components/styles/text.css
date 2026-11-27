@@ -9,4 +9,34 @@
   .kui-num[data-strong] {
     font-weight: var(--kui-weight-strong);
   }
+
+  /* 112 코드 글(바탕 없음 · 둘레 글 크기) · 글쇠(높이 24 · 좌우 8 · 1px 투명 테두리) */
+  .kui-code {
+    font-family: var(
+      --kui-font-mono,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace
+    );
+    font-size: inherit;
+    overflow-wrap: anywhere;
+  }
+  .kui-code[data-korean] {
+    word-spacing: -0.32em;
+  }
+  .kui-kbd {
+    box-sizing: border-box;
+    height: 24px;
+    padding-inline: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--kui-ch-r);
+    background: var(--default);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: var(--kui-weight-control);
+    word-spacing: normal;
+  }
 }
