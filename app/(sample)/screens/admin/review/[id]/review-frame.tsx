@@ -2,6 +2,7 @@
 
 // 1B · 2A 틀의 본문 — 문서 칸 바탕 surface-secondary · 패널 surface. 막대는 94(글쇠 · 끌기 · 대신하는 단추 셋)
 // 폭은 앱이 기억한다(쿠키 kui-ratio — 새로고침해도 첫 그림부터 그 폭). 댓글 · 점수는 한 시도 한 키 · 거절은 글 쓰는 줄 위 알림 · 적던 글은 61
+// 막대 위쪽 가운데의 대신하는 단추 셋(94)이 두 칸의 제목을 가리지 않게 넓은 꼴에서 칸 위에 그만큼 띄운다
 // 2A: 부모 768 아래에서 위아래로 이어지고 이동 단추 셋(문서 · 대화 · 점수)이 아래에 붙는다 — 누르면 그 구역 제목으로 초점과 스크롤
 import { useRef } from "react"
 import { useRouter } from "next/navigation"
@@ -244,7 +245,7 @@ export function ReviewFrame({
         >
           <article
             aria-labelledby="sec-doc"
-            className="flex min-h-full flex-col gap-(--kui-sec) bg-(--surface-secondary) p-(--kui-gut)"
+            className="flex min-h-full flex-col gap-(--kui-sec) bg-(--surface-secondary) p-(--kui-gut) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]"
           >
             <h2 id="sec-doc" className={H2}>
               {c.doc}
@@ -265,7 +266,7 @@ export function ReviewFrame({
             >
               <h2
                 id="sec-talk"
-                className={`${H2} px-(--kui-card-p) pt-(--kui-card-p)`}
+                className={`${H2} px-(--kui-card-p) pt-(--kui-card-p) @min-[768px]:pt-[calc(var(--kui-c-h-sm)+var(--kui-gut))]`}
               >
                 {c.talk}
               </h2>

@@ -6,6 +6,7 @@ import type { ReactNode } from "react"
 import { ShoppingCart } from "lucide-react"
 import {
   AppLink,
+  Container,
   Footer,
   HeaderIconLink,
   NavDrawer,
@@ -57,10 +58,12 @@ export function WebShell({
           <BackForwardRefresh />
           {children}
         </main>
-        <Footer links={copy.shell.footerLinks}>
-          <p className="m-0">{copy.shell.footerName}</p>
-          <p className="m-0">{copy.shell.footerInfo}</p>
-        </Footer>
+        <Container>
+          <Footer links={copy.shell.footerLinks}>
+            <p className="m-0">{copy.shell.footerName}</p>
+            <p className="m-0">{copy.shell.footerInfo}</p>
+          </Footer>
+        </Container>
       </Shell>
     </NextNavLocation>
   )
