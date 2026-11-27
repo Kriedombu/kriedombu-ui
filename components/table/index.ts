@@ -21,6 +21,14 @@ export {
   type LineCardListProps,
   type LineCardProps,
 } from "./LineCard.tsx"
+export {
+  EditableTable,
+  type EditableCellValue,
+  type EditableColumn,
+  type EditableRow,
+  type EditableTableProps,
+  type RowStatus,
+} from "./EditableTable.tsx"
 export { List, ListRow, type ListProps, type ListRowProps } from "./List.tsx"
 export { Timeline, type TimelineItem, type TimelineProps } from "./Timeline.tsx"
 export {

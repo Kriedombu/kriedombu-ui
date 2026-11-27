@@ -67,6 +67,14 @@ export const TABLE: Part[] = [
     load: () => import("../_demos/timeline"),
   },
   {
+    no: "115",
+    slug: "editable-table",
+    name: "EditableTable",
+    title: "표 안에서 고치는 칸",
+    group,
+    load: () => import("../_demos/editable-table"),
+  },
+  {
     no: "117",
     slug: "value-compare",
     name: "ValueCompare",

@@ -1407,4 +1407,134 @@
     width: 1%;
     white-space: nowrap;
   }
+
+  /* ── 115 EditableTable — 입력 --i-*, 칸 최소 72 · 칸 여백 4 / 8 · 머리 --x 500 muted(05 30-30) */
+  .kui-etable {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .kui-etable-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+  }
+  .kui-etable-table th {
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+    text-align: start;
+    white-space: nowrap;
+  }
+  .kui-etable-table th[data-numeric] {
+    text-align: end;
+  }
+  .kui-etable-table td {
+    box-sizing: border-box;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--separator);
+    vertical-align: top;
+  }
+  .kui-etable-table tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+  .kui-etable-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 72px;
+    height: var(--kui-i-h);
+    padding: 0 var(--kui-i-px);
+    border: 1px solid var(--field-border);
+    border-radius: var(--kui-i-r);
+    background: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+  }
+  .kui-etable-input:focus-visible,
+  .kui-etable-input:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: -1px;
+  }
+  td[data-numeric] .kui-etable-input {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 주의 — 테두리 warning 옅은 글 + 바탕 warning 옅은 칸 · 오류 — 테두리 danger */
+  [data-slot="editable-cell"][data-tone="warning"] .kui-etable-input {
+    border-color: var(--warning-soft-foreground);
+    background: var(--warning-soft);
+  }
+  [data-slot="editable-cell"][data-tone="danger"] .kui-etable-input {
+    border-color: var(--danger);
+  }
+  [data-slot="editable-cell"][data-readonly] .kui-etable-input {
+    background: var(--surface-secondary);
+  }
+  /* 비활성 — 칸만 흐린다(머리 글까지 흐리면 대비가 걸린다 — 꺼진 입력은 대비 검사 밖) */
+  [data-slot="editable-cell"][data-disabled],
+  .kui-etable[data-disabled] [data-slot="editable-cell"] {
+    opacity: 0.5;
+  }
+  .kui-etable-read {
+    display: block;
+    padding-block: calc((var(--kui-i-h) - var(--kui-i-lh)) / 2);
+    overflow-wrap: anywhere;
+  }
+  td[data-numeric] .kui-etable-read {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 아래 메시지 — 좌우 --i-px + 1(테두리) — 칸 안 글과 시작을 맞춤(판정 115). 수 칸도 왼쪽(05 30-27) */
+  /* 열 폭에 들지 않는다 — 메시지가 생겨도 열 폭 변화 0(제 글 폭을 셈하지 않음) */
+  .kui-etable-msg {
+    box-sizing: border-box;
+    contain: inline-size;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 4px 0 0;
+    padding-inline: calc(var(--kui-i-px) + 1px);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .kui-etable-msg > svg {
+    flex: none;
+    margin-top: calc((var(--kui-x-lh) - 14px) / 2);
+  }
+  .kui-etable-msg[data-tone="warning"] {
+    color: var(--warning-soft-foreground);
+  }
+  .kui-etable-msg[data-tone="danger"] {
+    color: var(--danger-soft-foreground);
+  }
+  .kui-etable-msg[data-tone="saving"] .kui-busy-dot {
+    width: 14px;
+    height: 14px;
+  }
+  .kui-etable-status:empty {
+    display: none;
+  }
+  /* 인쇄 — 입력은 글로(05 30-18) */
+  @media print {
+    .kui-etable-input {
+      border-color: transparent !important;
+      background: none !important;
+      padding-inline: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .kui-etable-input {
+      border-color: CanvasText;
+    }
+  }
 }
