@@ -21,14 +21,13 @@ import {
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 
 import { useLeaveGuard } from "../behavior/leave-guard-store.ts"
-import { refocusAfterOverlay } from "../behavior/refocus.ts"
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Alert, AlertActions } from "../notice/Alert.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
+import { ConfirmDialog } from "../overlay/ConfirmDialog.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
-import { RemoveConfirm } from "./remove-confirm.tsx"
 import { usePhotoLoad } from "./use-photo.ts"
 
 export type ManagedImage = { key: string; src: string | null }
@@ -164,6 +163,8 @@ export function PhotoManager({
   } | null>(null)
   /** 삭제 뒤 초점 — undefined 삭제 안 함(연 단추) · null 마지막 한 장(올리기) · 키 그 줄의 삭제 */
   const afterRemove = useRef<string | null | undefined>(undefined)
+  /** 확인 창(56)이 닫힌 뒤 연 삭제 단추가 사라졌을 때의 자리 */
+  const removeReturn = useRef<HTMLElement | null>(null)
   const addInput = useRef<HTMLInputElement>(null)
   const replaceInput = useRef<HTMLInputElement>(null)
   const replaceKey = useRef<string | null>(null)
@@ -690,17 +691,12 @@ export function PhotoManager({
           ))}
         </ol>
       )}
+      {/* 삭제 확인(56) — 단추로만 닫히고 처리 중에는 잠김. 닫힌 뒤 초점은 연 삭제 단추, 그 줄이 지워졌으면 returnFocus(다음 줄의 삭제 · 없으면 올리기) */}
       {removing && (
-        <RemoveConfirm
+        <ConfirmDialog
           isOpen
-          title={c.removeTitle(
-            list.findIndex((i) => i.key === removing.key) + 1
-          )}
-          body={removeBody(removing.key)}
-          action={c.remove}
-          cancel={c.cancel}
-          onConfirm={() => remove(removing.key)}
-          onClose={() => {
+          onOpenChange={(open) => {
+            if (open) return
             const k = afterRemove.current
             afterRemove.current = undefined
             const target =
@@ -709,12 +705,21 @@ export function PhotoManager({
                 : k === null
                   ? uploadBtn.current
                   : (buttons.current.get(`${k}:remove`) ?? null)
+            removeReturn.current = target?.isConnected
+              ? target
+              : uploadBtn.current
             setRemoving(null)
-            refocusAfterOverlay(
-              target?.isConnected ? target : uploadBtn.current
-            )
           }}
-        />
+          returnFocus={removeReturn}
+          title={c.removeTitle(
+            list.findIndex((i) => i.key === removing.key) + 1
+          )}
+          action={c.remove}
+          cancel={c.cancel}
+          onConfirm={() => remove(removing.key)}
+        >
+          {removeBody(removing.key)}
+        </ConfirmDialog>
       )}
     </section>
   )

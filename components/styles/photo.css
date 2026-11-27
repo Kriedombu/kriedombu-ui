@@ -529,22 +529,6 @@
     color: var(--danger);
     overflow-wrap: anywhere;
   }
-  .kui-photo-confirm-title {
-    margin: 0;
-    font-size: var(--kui-s);
-    line-height: var(--kui-s-lh);
-    font-weight: var(--kui-weight-strong);
-  }
-  .kui-photo-confirm-body {
-    font-size: var(--kui-b);
-    line-height: var(--kui-b-lh);
-  }
-  .kui-photo-confirm-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--kui-k);
-  }
   @media (forced-colors: active) {
     .kui-aspect,
     .kui-photo-box {
