@@ -50,4 +50,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/leave-guard"),
   },
+  {
+    no: "62",
+    slug: "menu",
+    name: "Popover · Menu",
+    title: "말풍선 판 · 메뉴",
+    group,
+    load: () => import("../_demos/menu"),
+  },
 ]

@@ -1,0 +1,437 @@
+// 62 Popover · Menu — 명세 50의 시험 줄 · UC-62
+import { openAxe } from "../open-axe.mjs"
+import { focus, focusIs, gone, hydrated, named, num } from "../overlay-lib.mjs"
+
+const MENU = '[role="menu"]'
+const POP = '[data-slot="popover"]'
+const PANEL = ".kui-menu-popover"
+const items = (t) =>
+  t.page
+    .locator(`${MENU} [role^="menuitem"]`)
+    .evaluateAll((a) => a.map((x) => x.textContent.trim()))
+const current = (t) =>
+  t.page.evaluate(() => document.activeElement?.textContent?.trim())
+const openMenu = async (t, id, key = "Enter") => {
+  await hydrated(t, `[data-testid="${id}"]`)
+  await t.$(`@${id}`).focus()
+  await t.page.keyboard.press(key)
+  await t.page.locator(MENU).waitFor()
+  await t.wait(200)
+}
+/** 웹킷에서 react-aria의 판 자리 잡기가 내는 ResizeObserver 경고 — 그것 하나만 거른다(남은 것에 적음) */
+const quietResize = (t) =>
+  t.page.addInitScript(() =>
+    window.addEventListener(
+      "error",
+      (e) => {
+        if (/ResizeObserver loop/.test(e.message)) {
+          e.preventDefault()
+          e.stopImmediatePropagation()
+        }
+      },
+      true
+    )
+  )
+const closed = (t) => t.page.locator(MENU).waitFor({ state: "detached" })
+
+export default [
+  {
+    slug: "menu",
+    tests: {
+      "계정 메뉴 — 역할 · 이름 · 누르면 닫히고 이동(UC-62-01)": async (t) => {
+        await t.open()
+        await hydrated(t, '[data-testid="account-in"]')
+        await t.$("@account-in").click()
+        await t.page.locator(MENU).waitFor()
+        const n = await named(t, MENU)
+        t.eq(
+          n.name,
+          "계정 메뉴 나란상사 김민지 님",
+          "메뉴 이름에 이름 줄(05 50-9)"
+        )
+        t.ok(
+          /button "나란상사 계정 메뉴"/.test(await t.aria("@account-in")),
+          "트리거 이름"
+        )
+        t.eq(
+          await items(t),
+          ["마이페이지", "주문 내역", "견적 내역", "고객센터", "로그아웃"],
+          "항목(이름 줄은 항목이 아님)"
+        )
+        await t.page.getByRole("menuitem", { name: "주문 내역" }).click()
+        await closed(t)
+        await t.page.waitForURL("**/parts/menu?to=2")
+      },
+      "말풍선 판 — role=dialog · 이름 = 제목 · 바깥 · Esc로 닫히고 트리거로(UC-62-02)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await hydrated(t, '[data-testid="popover"]')
+          for (const [k, go] of [
+            ["Esc", () => t.page.keyboard.press("Escape")],
+            ["바깥", () => t.page.mouse.click(1200, 880)],
+          ]) {
+            await t.$("@popover").click()
+            await t.page.locator(POP).waitFor()
+            const n = await named(t, POP)
+            t.eq([n.role, n.name], ["dialog", "배송비"], "이름")
+            t.eq(
+              await t.css(`${POP} .kui-popover-title`, "font-size"),
+              "16px",
+              "제목 --s"
+            )
+            t.eq(
+              await t.css(`${POP} .kui-popover-body`, "font-size"),
+              "12px",
+              "본문 --x"
+            )
+            t.eq(
+              await t.css(".kui-popover", "background-color"),
+              await t.token(".kui-popover", "overlay"),
+              "바탕"
+            )
+            t.ok(
+              (await t.css(".kui-popover", "box-shadow")) !== "none",
+              "그림자 한 벌"
+            )
+            await go()
+            await t.page.locator(POP).waitFor({ state: "detached" })
+            await focusIs(t, "popover", k)
+          }
+          await t.$("@untitled").click()
+          await t.page.locator(POP).waitFor()
+          t.eq((await named(t, POP)).name, "설명", "제목 없는 판")
+        },
+      "조절된 판 — 안의 단추로 닫고 알림": async (t) => {
+        await t.open()
+        await hydrated(t, '[data-testid="controlled"]')
+        await t.$("@controlled").click()
+        await t.page.locator(POP).waitFor()
+        await t.$("@inside").click()
+        await t.page.locator(POP).waitFor({ state: "detached" })
+        t.eq(await num(t, "changes"), "1", "열림 알림")
+      },
+      "글쇠 — ↑ ↓ Home End · 첫 글자 · Enter · Esc · Tab · 상자 테두리 없음(UC-62-03)":
+        async (t) => {
+          await t.open()
+          await openMenu(t, "row")
+          t.eq(await current(t), "수정", "처음 항목")
+          t.eq(await t.css(MENU, "outline-style"), "none", "상자 테두리")
+          await t.page.keyboard.press("ArrowDown")
+          t.eq(await current(t), "복제", "↓")
+          t.eq(
+            await t.css(
+              '[role="menuitem"][data-focused="true"]',
+              "background-color"
+            ),
+            await t.token(MENU, "hover"),
+            "올림 색"
+          )
+          await t.page.keyboard.press("End")
+          t.eq(await current(t), "삭제", "End")
+          await t.page.keyboard.press("Home")
+          t.eq(await current(t), "수정", "Home")
+          await t.page.keyboard.press("ArrowUp")
+          t.eq(await current(t), "삭제", "↑ 돌아감")
+          await t.page.keyboard.press("o")
+          t.eq(await current(t), "Open in admin", "첫 글자")
+          await t.page.keyboard.press("Escape")
+          await closed(t)
+          await focusIs(t, "row", "Esc 트리거")
+          await openMenu(t, "row")
+          await t.page.keyboard.press("Tab")
+          await closed(t)
+          t.ok((await focus(t)) !== "row", "Tab은 연 단추 다음으로")
+          await openMenu(t, "row")
+          await t.page.keyboard.press("ArrowDown")
+          await t.page.keyboard.press("Enter")
+          await closed(t)
+          await t.page.waitForFunction(
+            () =>
+              document.querySelector('[data-testid="done"]').textContent ===
+              "copy"
+          )
+          t.eq(await num(t, "opener"), "row", "opener")
+          await openMenu(t, "row")
+          await t.page.keyboard.press("Space")
+          await closed(t)
+        },
+      "비활성 · 이름 줄 — 방향키가 건너뜀 · 이름 줄은 흐리지 않음 · 비활성 0.5(UC-62-04)":
+        async (t) => {
+          await t.open()
+          await openMenu(t, "row")
+          await t.page.keyboard.press("ArrowDown")
+          await t.page.keyboard.press("ArrowDown")
+          t.eq(await current(t), "Open in admin", "판매 중지를 건너뜀")
+          t.eq(
+            await t.css('[role="menuitem"][data-disabled="true"]', "opacity"),
+            "0.5",
+            "0.5"
+          )
+          await t.page.keyboard.press("Escape")
+          await closed(t)
+          await openMenu(t, "account-wait")
+          t.eq(await current(t), "마이페이지", "이름 줄은 초점이 안 감")
+          t.eq(await t.css(".kui-menu-header", "opacity"), "1", "흐리지 않음")
+          t.eq(
+            await t.css(".kui-menu-header", "font-weight"),
+            "600",
+            "굵게(견본)"
+          )
+          t.eq(
+            (await named(t, MENU)).name,
+            "계정 메뉴 나란상사 김민지 님 ! 승인 대기".replace(" ! ", " "),
+            "배지까지 이름에"
+          )
+        },
+      "줄 메뉴 — 이름 「『이름』 줄 메뉴」 · 묶음 이름(UC-62-05)": async (
+        t
+      ) => {
+        await t.open()
+        t.ok(
+          /button "『택배박스』 줄 메뉴"/.test(await t.aria("@row")),
+          "트리거"
+        )
+        await openMenu(t, "account-in")
+        t.eq(
+          await t.page
+            .locator(`${MENU} [role="group"]`)
+            .evaluateAll((g) => g.map((x) => x.getAttribute("aria-label"))),
+          ["계정", "고객센터", "로그아웃"],
+          "묶음 이름"
+        )
+      },
+      "위험 항목 → 확인 창 — 색 danger · 메뉴가 닫힌 뒤 열림 · 닫으면 메뉴 트리거(UC-62-06)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          await openMenu(t, "row")
+          const del = '[role="menuitem"][data-tone="danger"]'
+          t.eq(
+            await t.css(del, "color"),
+            await t.token(MENU, "danger"),
+            "danger"
+          )
+          await t.page.keyboard.press("End")
+          await t.page.keyboard.press("Enter")
+          await t.page.locator('[data-slot="confirm-dialog"]').waitFor()
+          t.eq(await t.page.locator(MENU).count(), 0, "메뉴 닫힘")
+          await t.wait(300)
+          t.eq(await focus(t), "confirm-dialog", "창에 초점")
+          await t.page.keyboard.press("Tab")
+          await t.page.keyboard.press("Enter")
+          await gone(t, "confirm-dialog")
+          await focusIs(t, "row")
+        },
+      "묶음 선 — 묶음 사이에만 1px · 위아래 4 · 빈 묶음은 선 없음 · 손님(UC-62-07)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          for (const [id, n] of [
+            ["account-in", 3],
+            ["account-wait", 3],
+            ["account-guest", 2],
+          ]) {
+            await openMenu(t, id)
+            const g = t.page.locator(`${MENU} [role="group"]`)
+            t.eq(await g.count(), n, `${id} 묶음 수`)
+            const lines = await g.evaluateAll((a) =>
+              a.map((x) => getComputedStyle(x).borderTopWidth)
+            )
+            t.eq(lines, ["0px", ...Array(n - 1).fill("1px")], `${id} 선`)
+            t.eq(
+              await g
+                .nth(1)
+                .evaluate((x) => [
+                  getComputedStyle(x).paddingTop,
+                  getComputedStyle(x).marginTop,
+                  getComputedStyle(x).borderTopColor,
+                ]),
+              ["4px", "4px", await t.token(MENU, "separator")],
+              `${id} 위아래 4`
+            )
+            await t.page.keyboard.press("Escape")
+            await closed(t)
+          }
+          await openMenu(t, "row")
+          t.eq(
+            await t.page.locator(`${MENU} [role="group"]`).count(),
+            0,
+            "묶음 하나면 선 없음"
+          )
+        },
+      "크기 — 항목 --c-h · 글 · 모서리 · 아이콘 16 · 판 208-320 · 카드 모서리":
+        async (t) => {
+          for (const [d, h, fs] of [
+            ["compact", 32, "14px"],
+            ["regular", 40, "16px"],
+            ["roomy", 48, "16px"],
+          ]) {
+            await t.open({ density: d, radius: "base" })
+            await openMenu(t, "row")
+            const it = await t.page
+              .locator('[role="menuitem"]')
+              .first()
+              .boundingBox()
+            t.eq(it.height, h, `${d} 높이`)
+            t.eq(await t.css('[role="menuitem"]', "font-size"), fs, `${d} 글`)
+            const icon = await t.rect('[role="menuitem"] .kui-menu-icon svg')
+            t.eq([icon.w, icon.h], [16, 16], "아이콘")
+            const p = await t.rect(PANEL)
+            t.ok(p.w >= 208 && p.w <= 320, `${d} 판 ${p.w}`)
+            t.eq(
+              await t.css(PANEL, "border-top-left-radius"),
+              await t.css(PANEL, "--kui-card-r").then((v) => v.trim()),
+              "카드 모서리"
+            )
+          }
+        },
+      "항목 0 · 1 · 99 · 100 · 긴 글 — 360 · 320에서 줄바꿈 · 넘침 0 · 안에서 스크롤(UC-62-08)":
+        async (t) => {
+          await quietResize(t)
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 700 })
+            await t.open()
+            for (const n of [0, 1, 99, 100]) {
+              await openMenu(t, `many-${n}`)
+              const p = await t.rect(PANEL)
+              t.ok(p.w <= Math.min(320, w * 0.9) + 0.5, `${w} ${n} 폭 ${p.w}`)
+              t.ok(p.x >= 0 && p.right <= w, `${w} ${n} 화면 안`)
+              t.eq(await t.overflow(), 0, `${w} ${n} 넘침`)
+              if (n === 0)
+                t.eq(
+                  await t.page.locator(`${PANEL} .kui-menu-empty`).innerText(),
+                  "항목이 없습니다",
+                  "빈 메뉴"
+                )
+              if (n >= 2) {
+                const first = await t.page
+                  .locator('[role="menuitem"]')
+                  .first()
+                  .boundingBox()
+                t.ok(first.height > 40, `${w} 긴 글 줄바꿈`)
+                t.ok(
+                  await t
+                    .$(PANEL)
+                    .evaluate((e) => e.scrollHeight > e.clientHeight),
+                  `${w} ${n} 안에서 스크롤`
+                )
+                t.ok(p.bottom <= 700.5, "화면 안")
+              }
+              await t.page.keyboard.press("Escape")
+              await closed(t)
+            }
+          }
+        },
+      "화면 끝 — 판이 화면 안으로(UC-62-09)": async (t) => {
+        await quietResize(t)
+        await t.page.setViewportSize({ width: 600, height: 500 })
+        await t.open()
+        await t.$("@edge").scrollIntoViewIfNeeded()
+        await t.page.evaluate(() =>
+          window.scrollTo(0, document.documentElement.scrollHeight)
+        )
+        await openMenu(t, "edge")
+        const p = await t.rect(PANEL)
+        t.ok(p.right <= 600 && p.x >= 0 && p.bottom <= 500 && p.y >= 0, "안")
+      },
+      "선택이 있는 메뉴 — menuitemradio · 체크 · 굵은 글 · 다시 열면 옮김(UC-62-10 · 05 50-10)":
+        async (t) => {
+          await t.open()
+          await openMenu(t, "mode")
+          const r = t.page.locator('[role="menuitemradio"]')
+          t.eq(await r.count(), 3, "역할")
+          t.eq(
+            await r.evaluateAll((a) =>
+              a.map((x) => x.getAttribute("aria-checked"))
+            ),
+            ["false", "true", "false"],
+            "지금 것"
+          )
+          t.eq(await r.nth(1).locator(".kui-menu-check").count(), 1, "체크")
+          t.eq(
+            await r
+              .nth(1)
+              .locator(".kui-menu-label")
+              .evaluate((e) => getComputedStyle(e).fontWeight),
+            "600",
+            "굵게"
+          )
+          const c = await r.nth(1).locator(".kui-menu-check").boundingBox()
+          const l = await r.nth(1).boundingBox()
+          t.ok(c.x + c.width > l.x + l.width - 24, "오른쪽 체크")
+          await r.nth(2).click()
+          await closed(t)
+          await openMenu(t, "mode")
+          t.eq(
+            await r.evaluateAll((a) =>
+              a.map((x) => x.getAttribute("aria-checked"))
+            ),
+            ["false", "false", "true"],
+            "옮김"
+          )
+        },
+      "트리거 두 번 · 다른 트리거 — 겹치지 않음(UC-62-11)": async (t) => {
+        await t.open()
+        await hydrated(t, '[data-testid="row"]')
+        await t.$("@row").click()
+        await t.page.locator(MENU).waitFor()
+        await t.$("@row").click({ force: true })
+        await closed(t)
+        await t.$("@row").click()
+        await t.page.locator(MENU).waitFor()
+        await t.$("@mode").click({ force: true })
+        await t.wait(400)
+        t.ok((await t.page.locator(MENU).count()) <= 1, "판 하나 이하")
+      },
+      "로그아웃 실패 — 메뉴는 닫히고 앱이 토스트로(UC-62-12)": async (t) => {
+        await t.open()
+        await openMenu(t, "account-in")
+        await t.page.getByRole("menuitem", { name: "로그아웃" }).click()
+        await closed(t)
+        await t.page.locator('[data-slot="toast"]').waitFor()
+      },
+      "구역의 밀도 · 모서리 · 모드 · 움직임 줄이기 · 강제 색(UC-62-13)": async (
+        t
+      ) => {
+        await t.page.emulateMedia({ reducedMotion: "reduce" })
+        await t.open({ density: "compact" })
+        await openMenu(t, "scoped")
+        t.eq(await t.$(PANEL).getAttribute("data-density"), "roomy", "뿌리")
+        t.eq(await t.$(PANEL).getAttribute("data-theme"), "dark", "모드")
+        t.eq(
+          (await t.page.locator('[role="menuitem"]').nth(2).boundingBox())
+            .height,
+          48,
+          "48"
+        )
+        t.eq(
+          await t.page.evaluate(
+            (s) => document.querySelector(s).getAnimations().length,
+            PANEL
+          ),
+          0,
+          "움직임 없음"
+        )
+        await t.page.keyboard.press("Escape")
+        if (t.engine !== "chromium") return
+        await t.page.emulateMedia({ forcedColors: "active" })
+        await openMenu(t, "row")
+        t.eq(await t.css(PANEL, "border-top-style"), "solid", "판 경계")
+        t.eq(
+          await t.css(
+            '[role="menuitem"][data-focused="true"]',
+            "outline-style"
+          ),
+          "solid",
+          "초점 항목"
+        )
+      },
+      "열린 채 axe — 줄 메뉴": openAxe((t) => openMenu(t, "row")),
+      "열린 채 axe — 계정 메뉴": openAxe((t) => openMenu(t, "account-wait")),
+      "열린 채 axe — 선택 메뉴": openAxe((t) => openMenu(t, "mode")),
+      "열린 채 axe — 말풍선 판": openAxe(async (t) => {
+        await hydrated(t, '[data-testid="popover"]')
+        await t.$("@popover").click()
+        await t.page.locator(POP).waitFor()
+      }),
+    },
+  },
+]

@@ -1,0 +1,312 @@
+"use client"
+
+import { useState } from "react"
+import { Copy, Ellipsis, Pencil, Trash2, UserRound } from "lucide-react"
+import {
+  Button,
+  ConfirmDialog,
+  IconButton,
+  Menu,
+  Popover,
+  Scope,
+  StatusBadge,
+  notify,
+  type MenuSection,
+} from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+/** 계정 메뉴 — 로그인 · 승인 대기 · 손님 */
+function Account({ kind }: { kind: "in" | "wait" | "guest" }) {
+  const links = {
+    in: ["마이페이지", "주문 내역", "견적 내역"],
+    wait: ["마이페이지", "내 문의"],
+    guest: ["로그인"],
+  }[kind]
+  const sections: MenuSection[] = [
+    {
+      id: "links",
+      label: "계정",
+      items: links.map((l, i) => ({
+        id: l,
+        label: l,
+        href: `/parts/menu?to=${i + 1}`,
+      })),
+    },
+    {
+      id: "help",
+      label: "고객센터",
+      items: [{ id: "help", label: "고객센터" }],
+    },
+    // 손님에게는 없는 묶음 — 선이 겹치지 않는다
+    {
+      id: "out",
+      label: "로그아웃",
+      items: kind === "guest" ? [] : [{ id: "logout", label: "로그아웃" }],
+    },
+  ]
+  return (
+    <Menu
+      trigger={
+        <IconButton
+          label={kind === "guest" ? "계정 메뉴" : "나란상사 계정 메뉴"}
+          icon={<UserRound />}
+          tooltip={false}
+          data-testid={`account-${kind}`}
+        />
+      }
+      label="계정 메뉴"
+      header={
+        kind === "guest"
+          ? undefined
+          : {
+              label: "나란상사 김민지 님",
+              badge:
+                kind === "wait" ? (
+                  <StatusBadge tone="warning">승인 대기</StatusBadge>
+                ) : undefined,
+            }
+      }
+      sections={sections}
+      onAction={(id) => {
+        if (id === "logout")
+          notify.danger("로그아웃하지 못했습니다", { timeout: 0 })
+      }}
+    />
+  )
+}
+
+function Row() {
+  const [done, setDone] = useState("")
+  const [opener, setOpener] = useState("")
+  const [isOpen, setOpen] = useState(false)
+  return (
+    <div className="demo-row">
+      <Menu
+        trigger={
+          <IconButton
+            label="『택배박스』 줄 메뉴"
+            icon={<Ellipsis />}
+            tooltip={false}
+            data-testid="row"
+          />
+        }
+        label="『택배박스』 줄 메뉴"
+        sections={[
+          {
+            id: "row",
+            items: [
+              { id: "edit", label: "수정", icon: <Pencil /> },
+              { id: "copy", label: "복제", icon: <Copy /> },
+              { id: "stop", label: "판매 중지", isDisabled: true },
+              { id: "open", label: "Open in admin" },
+              {
+                id: "delete",
+                label: "삭제",
+                icon: <Trash2 />,
+                tone: "danger",
+              },
+            ],
+          },
+        ]}
+        onAction={(id, from) => {
+          setDone(id)
+          setOpener(from?.getAttribute("data-testid") ?? "")
+          if (id === "delete") setOpen(true)
+        }}
+      />
+      <output data-testid="done">{done}</output>
+      <output data-testid="opener">{opener}</output>
+      <ConfirmDialog
+        isOpen={isOpen}
+        onOpenChange={setOpen}
+        title="택배박스를 삭제하시겠습니까?"
+        action="삭제"
+        onConfirm={() => {}}
+      />
+    </div>
+  )
+}
+
+function Mode() {
+  const [mode, setMode] = useState("light")
+  return (
+    <Menu
+      trigger={
+        <Button variant="outline" data-testid="mode">
+          화면 모드
+        </Button>
+      }
+      label="화면 모드"
+      sections={[
+        {
+          id: "mode",
+          label: "화면 모드",
+          selectionMode: "single",
+          items: [
+            ["system", "시스템 설정"],
+            ["light", "라이트"],
+            ["dark", "다크"],
+          ].map(([id, label]) => ({ id, label, isSelected: mode === id })),
+        },
+      ]}
+      onAction={setMode}
+    />
+  )
+}
+
+const many = (n: number): MenuSection[] => [
+  {
+    id: "many",
+    items: Array.from({ length: n }, (_, i) => ({
+      id: `i${i}`,
+      label: i === 0 ? KO60 : i === 1 ? EN60 : `항목 ${i + 1}`,
+    })),
+  },
+]
+
+function Controlled() {
+  const [isOpen, setOpen] = useState(false)
+  const [n, setN] = useState(0)
+  return (
+    <div className="demo-row">
+      <Popover
+        trigger={
+          <Button variant="outline" data-testid="controlled">
+            조절된 판
+          </Button>
+        }
+        title="조절된 판"
+        isOpen={isOpen}
+        onOpenChange={(v) => {
+          setOpen(v)
+          setN((x) => x + 1)
+        }}
+      >
+        <Button
+          variant="outline"
+          size="sm"
+          data-testid="inside"
+          onPress={() => setOpen(false)}
+        >
+          안에서 닫기
+        </Button>
+      </Popover>
+      <output data-testid="changes">{n}</output>
+    </div>
+  )
+}
+
+export default function MenuDemo() {
+  return (
+    <>
+      <Section id="popover" title="말풍선 판">
+        <div className="demo-row">
+          <Popover
+            trigger={
+              <Button variant="outline" data-testid="popover">
+                배송비 기준
+              </Button>
+            }
+            title="배송비"
+          >
+            30만 원 넘으면 무료입니다.
+          </Popover>
+          <Popover
+            trigger={
+              <Button variant="outline" data-testid="untitled">
+                제목 없는 판
+              </Button>
+            }
+            aria-label="설명"
+            placement="end"
+          >
+            제목이 없으면 이름을 줍니다.
+          </Popover>
+          <Popover
+            trigger={
+              <Button variant="outline" data-testid="long-popover">
+                긴 글
+              </Button>
+            }
+            title={KO60}
+          >
+            {KO60} {EN60}
+          </Popover>
+          <Controlled />
+        </div>
+      </Section>
+      <Section id="row" title="줄 메뉴 — 위험 항목 · 비활성 · 확인 창">
+        <Row />
+      </Section>
+      <Section id="account" title="계정 메뉴 — 로그인 · 승인 대기 · 손님">
+        <div className="demo-row">
+          <Account kind="in" />
+          <Account kind="wait" />
+          <Account kind="guest" />
+        </div>
+      </Section>
+      <Section id="mode" title="선택이 있는 메뉴">
+        <div className="demo-row">
+          <Mode />
+        </div>
+      </Section>
+      <Section id="many" title="항목 0 · 1 · 99 · 100">
+        <div className="demo-row">
+          {[0, 1, 99, 100].map((n) => (
+            <Menu
+              key={n}
+              trigger={
+                <Button variant="outline" data-testid={`many-${n}`}>
+                  항목 {n}
+                </Button>
+              }
+              label={`항목 ${n}`}
+              sections={many(n)}
+            />
+          ))}
+        </div>
+      </Section>
+      <Section id="edge" title="화면 끝">
+        <div style={{ height: 500 }} />
+        <div className="demo-row" style={{ justifyContent: "flex-end" }}>
+          <Menu
+            trigger={
+              <Button variant="outline" data-testid="edge">
+                오른쪽 아래
+              </Button>
+            }
+            label="화면 끝 메뉴"
+            placement="bottom start"
+            sections={many(6)}
+          />
+        </div>
+      </Section>
+      <Section id="scope" title="넉넉 · 둥글게 · 다크 구역에서 연 메뉴">
+        <Scope density="roomy" radius="up" mode="dark">
+          <div className="demo-row">
+            <Menu
+              trigger={
+                <Button variant="outline" data-testid="scoped">
+                  구역 메뉴
+                </Button>
+              }
+              label="구역 메뉴"
+              sections={many(3)}
+            />
+            <Popover
+              trigger={
+                <Button variant="outline" data-testid="scoped-popover">
+                  구역 판
+                </Button>
+              }
+              title="구역 판"
+            >
+              넉넉
+            </Popover>
+          </div>
+        </Scope>
+      </Section>
+    </>
+  )
+}
