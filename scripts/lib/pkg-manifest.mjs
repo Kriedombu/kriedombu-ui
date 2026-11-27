@@ -1,0 +1,58 @@
+// 묶음(pnpm pack)에 들어가는 package.json — 레포의 package.json 하나를 견본 앱과 패키지가 함께 쓰므로(첫 일 1A) 묶을 때 패키지 몫만 남긴다.
+// .pnpmfile.mjs의 beforePacking이 부르고, `pnpm check:pkg`가 같은 함수로 tgz 안의 것과 대조한다.
+//   - dependencies = dist가 부르는 바깥 패키지 − 피어. 판은 레포 package.json의 것 그대로(견본 앱만 쓰는 next · Sentry · 글꼴 … 은 빠진다)
+//   - 피어(react · HeroUI · react-aria · Tailwind · next)는 peerDependencies로만 — 둘이 깔리면 저장소 · 문맥이 갈린다(00-공통 7)
+//   - devDependencies · scripts · packageManager는 견본 앱의 것이라 뺀다
+// 레포 package.json의 dependencies를 그대로 두는 까닭: `pnpm check:audit`(pnpm audit --prod)가 견본 앱의 next 등을 계속 재게
+import fs from "node:fs"
+import path from "node:path"
+
+// tsc가 낸 문장 머리의 import · export … from, 부르기만 하는 import "x", 늦게 부르는 import("x")
+const IMPORT =
+  /^\s*(?:(?:import|export)\b[^;"'`]*?\bfrom\s*|import\s*)["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const p = path.join(dir, d.name)
+    return d.isDirectory() ? walk(p) : [p]
+  })
+}
+
+/** dist의 .js가 부르는 바깥 패키지 이름들(node: 내장 · 상대 경로 제외) → Map(이름 → 부른 파일들) */
+export function bareImports(dist) {
+  const out = new Map()
+  for (const f of walk(dist).filter((x) => x.endsWith(".js")))
+    for (const [, a, b] of fs.readFileSync(f, "utf8").matchAll(IMPORT)) {
+      const spec = a ?? b
+      if (
+        spec.startsWith(".") ||
+        spec.startsWith("/") ||
+        spec.startsWith("node:")
+      )
+        continue
+      const parts = spec.split("/")
+      const name = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]
+      if (!out.has(name)) out.set(name, new Set())
+      out.get(name).add(path.relative(dist, f))
+    }
+  return out
+}
+
+export function packedManifest(pkg, dist) {
+  const peers = new Set(Object.keys(pkg.peerDependencies ?? {}))
+  const deps = {}
+  for (const name of [...bareImports(dist).keys()].sort()) {
+    if (peers.has(name)) continue
+    const v = pkg.dependencies?.[name]
+    if (!v)
+      throw new Error(
+        `묶음 실패 — dist가 부르는 ${name}이 dependencies · peerDependencies 어디에도 없다`
+      )
+    deps[name] = v
+  }
+  const out = { ...pkg, dependencies: deps }
+  delete out.devDependencies
+  delete out.scripts
+  delete out.packageManager
+  return out
+}

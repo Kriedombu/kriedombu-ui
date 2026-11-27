@@ -6,9 +6,12 @@
 // - 종료: 프로세스 묶음을 끈다. 이미 죽었으면(ESRCH) 조용히 넘어간다. 검사 스크립트가 도중에 죽어도(던진 오류 · 처리되지 않은 거부 ·
 //   process.exit · SIGINT · SIGTERM · SIGHUP) 끈다 — 서버는 detached(제 프로세스 묶음)라 저절로 같이 죽지 않는다(backlog 52).
 //   SIGKILL은 받을 수 없다 — 그때는 남는다. 이 약속은 `pnpm check:server`가 잰다
+// - 사본 ↔ 묶음: KUI_SOURCE=pack이면 묶음 앱(`pnpm pkg:app`)에서 띄운다 — 모든 검사가 같은 스위치 하나로 묶음을 잰다(scripts/lib/source.mjs)
 import { spawn } from "node:child_process"
 import net from "node:net"
 import os from "node:os"
+
+import { SOURCE, appDir } from "./source.mjs"
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -55,6 +58,7 @@ export async function startServer(envName, { dev = false } = {}) {
     "pnpm",
     ["exec", "next", dev ? "dev" : "start", "-p", String(port)],
     {
+      cwd: appDir(),
       stdio: "ignore",
       detached: true,
     }
@@ -79,7 +83,9 @@ export async function startServer(envName, { dev = false } = {}) {
   const base = `http://127.0.0.1:${port}`
   const hint = dev
     ? "같은 폴더에 next dev가 이미 떠 있는가(개발 서버는 폴더마다 하나 — 끄고 다시)"
-    : "pnpm build를 했는가"
+    : SOURCE === "pack"
+      ? "pnpm pkg:app을 했는가"
+      : "pnpm build를 했는가"
   for (let i = 0; i < 120; i++) {
     if (child.exitCode !== null || child.signalCode !== null)
       throw new Error(`띄운 서버가 끝나 버렸다(포트 ${port}) — ${hint}`)

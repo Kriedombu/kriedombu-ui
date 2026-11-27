@@ -1,0 +1,21 @@
+// 패키지 빌드(첫 일 3절 1) — components/ → dist/. 들이는 도구 없이 tsc(이미 있음)로 ESM · 타입을 내고 CSS · 테마 · 토큰은 그대로 옮긴다
+//   - tsconfig.pkg.json: 상대 경로의 .ts · .tsx를 .js로 바꿔 적고(rewriteRelativeImportExtensions) 파일 머리의 "use client"는 그대로 남는다
+//   - CSS: styles.css · styles/*.css → dist 같은 자리 · 굳힌 테마 components/themes/*.css → dist/themes(내보내기 ./theme/*.css)
+//   - 토큰: tokens/tokens.json(DTCG)은 tsc가 옮긴다. 원본 tokens/source.mjs는 빌드 도구의 것이라 넣지 않는다
+// 검사는 `pnpm check:pkg`(scripts/check-pkg.mjs)
+import { execFileSync } from "node:child_process"
+import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs"
+
+rmSync("dist", { recursive: true, force: true })
+execFileSync("pnpm", ["exec", "tsc", "-p", "tsconfig.pkg.json"], {
+  stdio: "inherit",
+})
+cpSync("components/styles.css", "dist/styles.css")
+for (const dir of ["styles", "themes"]) {
+  mkdirSync(`dist/${dir}`, { recursive: true })
+  for (const f of readdirSync(`components/${dir}`).filter((x) =>
+    x.endsWith(".css")
+  ))
+    cpSync(`components/${dir}/${f}`, `dist/${dir}/${f}`)
+}
+console.log("패키지 빌드 — dist/")
