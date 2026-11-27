@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button, SearchField, useInstantSearch } from "kriedombu-ui"
 
-import { COLS } from "./_cols"
+import { COLS, ST } from "./_cols"
 import { EN60, Section } from "./_section"
 
 const GOODS = [
@@ -107,6 +107,11 @@ export default function SearchFieldDemo() {
           <Log id="leading" label="주문 검색" />
           <Log id="inside" label="거래처 검색" layout="inside" />
           <Log id="manual" label="단추로만 검색" isInstant={false} />
+        </div>
+      </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 19와 같은 폭)">
+        <div style={ST}>
+          <Log id="v-leading" label="검색" />
         </div>
       </Section>
       <Section id="kinds" title="검색 종류(inside)">

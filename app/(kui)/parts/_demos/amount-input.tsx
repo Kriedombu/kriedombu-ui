@@ -1,9 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { AmountInput, Button, focusFirstError } from "kriedombu-ui"
+import {
+  AmountInput,
+  Button,
+  focusFirstError,
+  FormSection,
+} from "kriedombu-ui"
 
-import { COLS } from "./_cols"
+import { COLS, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
 
 const STATES = [
@@ -133,6 +138,36 @@ export default function AmountInputDemo() {
           />
         </div>
         <output data-testid="abv-out">{text(abv)}</output>
+      </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 15+ · 15r과 같은 내용)">
+        <div style={ST}>
+          <FormSection requiredMark="optional">
+            <AmountInput
+              data-testid="v-decimal"
+              label="도수"
+              isOptional
+              maxFractionDigits={2}
+              defaultValue={13.5}
+              description="소수 둘째 자리까지 적습니다."
+            />
+          </FormSection>
+          <AmountInput
+            data-testid="v-empty-invalid"
+            label="재고"
+            placeholder="비어 있음"
+            errorMessage="0 이상의 숫자를 입력해 주십시오."
+          />
+        </div>
+        <div style={{ maxWidth: 448 }}>
+          <AmountInput
+            data-testid="v-won"
+            label="입금액"
+            unit="원"
+            isRequired
+            defaultValue={1284500}
+            description="0 이상 정수"
+          />
+        </div>
       </Section>
       <Section id="states" title="상태와 겹침">
         <div style={COLS}>
