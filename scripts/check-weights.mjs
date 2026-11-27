@@ -5,7 +5,8 @@
 //   ① CSS — components/styles/*.css에서 font-weight 600 이상(수 · bold · bolder · var(--kui-weight-title|strong))인 규칙의 선택자가 PLACES에 있는가
 //   ② 그려진 쪽 — pnpm build:review 뒤 견본 앱의 부품 쪽마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
 //      PLACES의 선택자 안이거나 제목(h1-h6 · role=heading) · 표 머리(th · role=columnheader) 안인가
-// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "부품 명세"는 부품 명세 줄만 근거라 05에 예외 줄이 필요한 것(보고에 적는다).
+// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "부품 명세"는 부품 명세 줄만, "견본"은 견본(05 머리 「견본 전체 승인」)만 근거라
+//   05에 예외 줄이 필요한 것(보고에 적는다). app: true는 패키지 CSS가 아니라 앱 글의 자리 — ②에서만 본다(①의 자리 · 쓰이지 않은 자리에 넣지 않음).
 // 환경: WEIGHTS_STATIC=1(①만) · ONLY=slug,… · STYLES_DIR · KUI_BASE
 import { chromium } from "playwright"
 
@@ -16,7 +17,8 @@ const PLACES = [
   {
     place: "제목 · 묶음 제목",
     tier: "공통",
-    basis: "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418",
+    basis:
+      "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(견본 되살림-A.jsx:297 `<b>`)",
     sel: [
       ".kui-page-title",
       ".kui-section-title",
@@ -36,6 +38,7 @@ const PLACES = [
       ".kui-rail-title",
       ".kui-prose h2",
       ".kui-prose h3",
+      ".kui-line-error-title",
     ],
   },
   {
@@ -121,6 +124,26 @@ const PLACES = [
     ],
   },
   {
+    place: "결과 수 · 차트 값(툴팁 · 범례 · 축 막대)",
+    tier: "견본",
+    basis:
+      "견본 되살림-D.css:20 `.rvd-total b` · :39 `.rvd-tipr b` · :40 `.rvd-lg b` = --fw-s 600(부품.css:397 · 416 · 417) · 축 막대는 05 40-9 · 16 「모양은 97의 값을 따름」 — 00-공통 3에 없음",
+    sel: [
+      ".kui-chips-result b",
+      ".kui-chart-tip-row > b",
+      ".kui-chart-legend-value",
+      ".kui-axis-value",
+    ],
+  },
+  {
+    place: "로고 글(앱의 것 — 견본 앱은 data-slot=demo-brand로 표시)",
+    tier: "견본",
+    basis:
+      "견본 견본.jsx:78 · 179 머리글 · 바닥글 `<b>`(700) · 되살림-B.css:15 `.rvb-logo` --fw-t 700(80r) · :49 `.rvb-lg a` 600(81r) — 패키지 CSS가 아니라 앱 글",
+    app: true,
+    sel: ['[data-slot="demo-brand"]'],
+  },
+  {
     place: "글 단추 · 안 읽음 · 겹친 수 배지 · 오류 첫 문장",
     tier: "부품 명세",
     basis:
@@ -140,7 +163,7 @@ const norm = (s) =>
     .replace(/\s*([>+~,])\s*/g, " $1 ")
     .trim()
 const ALL = new Map()
-for (const p of PLACES) for (const s of p.sel) ALL.set(norm(s), p)
+for (const p of PLACES) if (!p.app) for (const s of p.sel) ALL.set(norm(s), p)
 
 const isBold = (v) => {
   v = v.trim()
@@ -274,10 +297,10 @@ if (process.env.WEIGHTS_STATIC !== "1") {
   }
 }
 
-const tiers = PLACES.filter((p) => p.tier === "부품 명세")
-  .map((p) => p.place)
+const tiers = PLACES.filter((p) => p.tier !== "공통")
+  .map((p) => `${p.place}(${p.tier})`)
   .join(" · ")
-const tail = `CSS 굵은 규칙 ${rules}${pages ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
+const tail = `CSS 굵은 규칙 ${rules}${pages ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세 · 견본만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
 if (bad.length) {
   console.error(`굵은 글 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)

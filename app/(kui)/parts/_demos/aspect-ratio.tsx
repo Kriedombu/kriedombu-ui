@@ -4,6 +4,8 @@ import { KO60, Section } from "./_section"
 import { SHOTS } from "./_photos"
 
 const W = (w: number) => ({ width: w, maxWidth: "100%" })
+/** 틀이 자식 하나를 꽉 채운다(110) — 맞춤은 앱의 img가 고른다 */
+const IMG = { display: "block", objectFit: "contain" } as const
 
 /** 110 비율 틀 — 서버 컴포넌트로 그린다 */
 export default function AspectRatioDemo() {
@@ -14,13 +16,13 @@ export default function AspectRatioDemo() {
           <div style={W(200)}>
             <AspectRatio data-testid="r11">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={SHOTS[0]} alt="박스" className="kui-photo-img" />
+              <img src={SHOTS[0]} alt="박스" style={IMG} />
             </AspectRatio>
           </div>
           <div style={W(200)}>
             <AspectRatio data-testid="r45" ratio="4:5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={SHOTS[1]} alt="박스 옆면" className="kui-photo-img" />
+              <img src={SHOTS[1]} alt="박스 옆면" style={IMG} />
             </AspectRatio>
           </div>
         </div>

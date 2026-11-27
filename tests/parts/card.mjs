@@ -170,7 +170,14 @@ const panel = {
     "UC-48-09 판 안 표의 바깥 테두리 0": async (t) => {
       await t.open()
       for (const side of ["top", "right", "bottom", "left"])
-        t.eq(await t.css("@table", `border-${side}-width`), "0px", side)
+        t.eq(
+          await t.css(
+            '[data-testid="table"] .kui-table-box',
+            `border-${side}-width`
+          ),
+          "0px",
+          side
+        )
     },
     "UC-48-10 부모 480 이하의 판에서 단추 꽉 · 481은 글 길이": async (t) => {
       await t.open()
@@ -217,13 +224,14 @@ const summary = {
             0.5,
             `${d} 단추 꽉`
           )
-          const order = await t
-            .$("@sum")
-            .evaluate((el) =>
-              [...el.children].map(
-                (c) => c.className || c.getAttribute("data-slot")
-              )
+          const order = await t.$("@sum").evaluate((el) =>
+            [...el.children].map((c) =>
+              // 합계는 45 TotalsList(뿌리 data-slot) — 앱이 넣은 것
+              c.getAttribute("data-slot") === "totals-list"
+                ? "totals-list"
+                : c.className || c.getAttribute("data-slot")
             )
+          )
           t.eq(
             order,
             ["kui-summary-head", "totals-list", "kui-summary-footer"],

@@ -9,6 +9,7 @@ import {
   Toaster,
   notify,
   useNotify,
+  usePageVar,
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
@@ -24,6 +25,29 @@ function InScope({ id }: { id: string }) {
     >
       구역에서 띄우기
     </Button>
+  )
+}
+
+/** 아래에 붙은 막대 56 — 높이를 --kui-float-h에 적는다(114 usePageVar · 토스트 card가 그만큼 올라감 05 50-15) */
+function FloatBar() {
+  const ref = useRef<HTMLDivElement>(null)
+  usePageVar("--kui-float-h", ref)
+  return (
+    <div
+      ref={ref}
+      data-testid="float-bar"
+      data-print-hide=""
+      style={{
+        position: "fixed",
+        insetInline: 0,
+        bottom: 0,
+        zIndex: 30,
+        boxSizing: "border-box",
+        height: 56,
+        background: "var(--surface)",
+        borderTop: "1px solid var(--border)",
+      }}
+    />
   )
 }
 
@@ -264,18 +288,13 @@ export default function ToastDemo() {
           <Button
             variant="outline"
             data-testid="float"
-            onPress={() => {
-              document.documentElement.style.setProperty(
-                "--kui-float-h",
-                floating ? "0px" : "56px"
-              )
-              setFloating(!floating)
-            }}
+            onPress={() => setFloating((v) => !v)}
           >
             아래 막대 56
           </Button>
         </div>
       </Section>
+      {floating && <FloatBar />}
     </>
   )
 }

@@ -5,39 +5,21 @@ import {
   Panel,
   Split,
   SummaryPanel,
+  TotalsList,
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
-/** 45 TotalsList가 오기 전의 같은 표지 조각 */
+/** 45 TotalsList — 금액 줄과 합계 */
 function Totals({ total = "123,000원" }: { total?: string }) {
   return (
-    <dl
-      data-slot="totals-list"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "minmax(0,1fr) auto",
-        gap: 8,
-        margin: 0,
-      }}
-    >
-      <dt>상품 금액</dt>
-      <dd style={{ margin: 0, textAlign: "right" }}>120,000원</dd>
-      <dt>배송비</dt>
-      <dd style={{ margin: 0, textAlign: "right" }}>3,000원</dd>
-      <dt style={{ fontWeight: 600 }}>합계</dt>
-      <dd
-        style={{
-          margin: 0,
-          textAlign: "right",
-          fontWeight: 600,
-          overflowWrap: "anywhere",
-        }}
-        data-testid="total"
-      >
-        {total}
-      </dd>
-    </dl>
+    <TotalsList
+      items={[
+        { label: "상품 금액", value: "120,000원" },
+        { label: "배송비", value: "3,000원" },
+      ]}
+      total={{ label: "합계", value: <span data-testid="total">{total}</span> }}
+    />
   )
 }
 

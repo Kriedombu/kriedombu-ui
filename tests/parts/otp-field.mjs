@@ -201,8 +201,17 @@ export default {
       await t.wait(80)
       t.eq(await t.$("@done").textContent(), "123456|123457", "두 번")
     },
-    "UC-25-08 · 05 20-32 자리 폭 · 높이 · 사이 8, 좁으면 사이 4 · 폭이 줄고 높이는 그대로 · 넘침 0":
+    "UC-25-08 · 05 20-32 자리 폭 · 높이 · 사이 8, 좁으면 사이 4 · 폭이 줄고 높이는 그대로 · 넘침 0 · 숫자 굵기 400(입력 글 — HeroUI 600을 덮음)":
       async (t) => {
+        await t.open()
+        await paste(t, "a", "123456")
+        t.eq(
+          await slots(t, "a").evaluateAll((x) =>
+            x.map((y) => getComputedStyle(y.firstElementChild ?? y).fontWeight)
+          ),
+          Array(6).fill("400"),
+          "숫자 400"
+        )
         for (const [d, h] of [
           ["compact", 32],
           ["regular", 40],

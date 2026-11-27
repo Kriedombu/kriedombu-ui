@@ -1104,6 +1104,8 @@
     color: var(--foreground);
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
+    /* 입력 글과 같은 400 — HeroUI 기본 font-semibold(600)를 덮음(명세 20의 25 「크기」는 입력 칸 값 · 00-공통 3의 자리 아님) */
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
     opacity: 1;
     transition: none;

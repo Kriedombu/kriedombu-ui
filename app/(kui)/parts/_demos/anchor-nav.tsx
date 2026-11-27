@@ -22,7 +22,7 @@ export default function AnchorNavDemo() {
   return (
     <Shell>
       <StickyHeader data-testid="header">
-        <strong>크리돔부</strong>
+        <strong data-slot="demo-brand">크리돔부</strong>
       </StickyHeader>
       <Section id="nav" title="바로가기">
         <AnchorNav data-testid="nav" label="설정 바로가기" items={PARTS} />

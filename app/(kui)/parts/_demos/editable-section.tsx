@@ -3,6 +3,7 @@
 import { useState } from "react"
 import {
   Button,
+  DetailList,
   EditableSection,
   EditableSections,
   Field,
@@ -33,22 +34,12 @@ const RESULTS = {
 } satisfies Record<string, EditResult>
 type Kind = keyof typeof RESULTS | "끊김"
 
-/** 44 DetailList가 오기 전의 보기 조각 */
+/** 보기 — 44 DetailList(판 안이면 lined) */
 function View({ rows }: { rows: [string, string][] }) {
   return (
-    <dl
-      data-slot="detail-list"
-      style={{ display: "grid", gap: "8px 12px", margin: 0 }}
-    >
-      {rows.map(([k, v]) => (
-        <div key={k} style={{ display: "contents" }}>
-          <dt style={{ color: "var(--muted)" }}>{k}</dt>
-          <dd style={{ margin: 0, minWidth: 0, overflowWrap: "anywhere" }}>
-            {v}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <DetailList
+      items={rows.map(([k, v]) => ({ key: k, label: k, value: v }))}
+    />
   )
 }
 

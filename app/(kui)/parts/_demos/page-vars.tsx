@@ -36,7 +36,7 @@ function Bar({ id, height }: { id: string; height: number }) {
     <div
       ref={ref}
       data-testid={id}
-      data-slot="sticky-bar"
+      data-print-hide=""
       style={{
         position: "fixed",
         insetInline: 0,

@@ -1,26 +1,31 @@
 "use client"
 
 import { useRef } from "react"
-import { Button, Panel } from "kriedombu-ui"
+import { Button, DataTable, DetailList, Panel, type Column } from "kriedombu-ui"
 
 import { COLS } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
 
-/** 44 DetailList · 39 DataTable이 오기 전의 같은 표지 조각 */
+/** 판 안의 정보 — 44 DetailList */
 function Details({ name }: { name: string }) {
   return (
-    <dl
-      data-slot="detail-list"
+    <DetailList
       data-testid="detail"
-      style={{ display: "grid", gap: "8px 12px", margin: 0 }}
-    >
-      <dt style={{ color: "var(--muted)" }}>{name}</dt>
-      <dd style={{ margin: 0, minWidth: 0 }}>김민지</dd>
-      <dt style={{ color: "var(--muted)" }}>주소</dt>
-      <dd style={{ margin: 0, minWidth: 0 }}>경기도 성남시 분당구</dd>
-    </dl>
+      items={[
+        { label: name, value: "김민지" },
+        { label: "주소", value: "경기도 성남시 분당구" },
+      ]}
+    />
   )
 }
+
+/** 판 안의 표 — 39 DataTable */
+type Item = { id: string; name: string; qty: string }
+const ITEMS: Item[] = [{ id: "box", name: "상자", qty: "12" }]
+const ITEM_COLS: Column<Item>[] = [
+  { id: "name", label: "품목", isRowHeader: true, cell: (r) => r.name },
+  { id: "qty", label: "수량", isNumeric: true, cell: (r) => r.qty },
+]
 
 export default function PanelDemo() {
   const title = useRef<HTMLHeadingElement>(null)
@@ -71,19 +76,12 @@ export default function PanelDemo() {
             <Details name="받는 분의 회사 이름과 부서 이름과 직함" />
           </Panel>
           <Panel title="품목" data-testid="table-panel">
-            <table
-              data-slot="data-table"
+            <DataTable
               data-testid="table"
-              border={1}
-              style={{ width: "100%" }}
-            >
-              <tbody>
-                <tr>
-                  <td>상자</td>
-                  <td>12</td>
-                </tr>
-              </tbody>
-            </table>
+              label="품목"
+              columns={ITEM_COLS}
+              rows={ITEMS}
+            />
           </Panel>
         </div>
       </Section>

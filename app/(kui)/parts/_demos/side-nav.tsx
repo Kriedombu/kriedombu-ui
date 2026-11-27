@@ -81,7 +81,14 @@ export default function SideNavDemo() {
           items={ITEMS}
           defaultIsRail={isRail}
           current="/parts/side-nav"
-          brand={<strong>크리돔부 관리</strong>}
+          brand={
+            <strong
+              data-slot="demo-brand"
+              style={{ fontWeight: "var(--kui-weight-strong)" }}
+            >
+              크리돔부 관리
+            </strong>
+          }
           footer={<Person name="김민지" description="관리자" />}
         >
           <div

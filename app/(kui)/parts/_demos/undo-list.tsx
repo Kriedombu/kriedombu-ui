@@ -11,7 +11,7 @@ const make = (names: string[]): UndoItem[] =>
     label: n,
     content: (
       <span>
-        <b>{n}</b>
+        <span data-item-name="">{n}</span>
         <br />
         <span style={{ color: "var(--muted)" }}>저장한 상품</span>
       </span>

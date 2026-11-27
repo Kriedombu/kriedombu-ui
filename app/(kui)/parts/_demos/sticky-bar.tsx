@@ -6,6 +6,7 @@ import {
   Alert,
   Button,
   ConfirmDialog,
+  QuantityField,
   StickyBar,
   StickyBarItem,
   notify,
@@ -72,13 +73,12 @@ function Cart({
     <>
       <div className="demo-col" style={{ maxWidth: 360 }}>
         {Array.from({ length: 12 }, (_, i) => (
-          <div key={i} data-slot="quantity-field" className="demo-row">
-            <label htmlFor={`q${i}`}>{i + 1}번 상품 수량</label>
-            <input
-              id={`q${i}`}
+          <div key={i} className="demo-row">
+            <QuantityField
               data-testid={`q${i}`}
-              className="border px-2"
-              style={{ minHeight: 32, width: 80 }}
+              label={`${i + 1}번 상품 수량`}
+              showLabel
+              defaultValue={1}
             />
             <Button variant="outline" size="sm" data-testid={`more${i}`}>
               담기
@@ -95,11 +95,7 @@ function Cart({
       {picks.length > 0 && (
         <StickyBar
           data-testid="bar"
-          detailLabel={
-            <>
-              <strong>{picks.length}</strong>개 품목
-            </>
-          }
+          detailLabel={`${picks.length}개 품목`}
           detail={picks.map((p) => (
             <StickyBarItem
               key={p.id}

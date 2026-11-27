@@ -1,12 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { BackToTop, Button } from "kriedombu-ui"
+import { BackToTop, Button, notify } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
 export default function BackToTopDemo() {
-  const [toast, setToast] = useState(false)
   const [bar, setBar] = useState(false)
   return (
     <>
@@ -19,7 +18,11 @@ export default function BackToTopDemo() {
           >
             아래 막대
           </Button>
-          <Button variant="outline" onPress={() => setToast((v) => !v)}>
+          <Button
+            variant="outline"
+            data-testid="notify"
+            onPress={() => notify.success("저장했습니다")}
+          >
             알림
           </Button>
         </div>
@@ -40,15 +43,6 @@ export default function BackToTopDemo() {
           ))}
         </ol>
       </Section>
-      {toast && (
-        <div
-          data-slot="toast"
-          data-testid="toast"
-          className="fixed end-4 bottom-4 z-50 w-72 border bg-(--overlay) p-4"
-        >
-          저장했습니다
-        </div>
-      )}
       {bar && (
         <div
           data-float-avoid=""
