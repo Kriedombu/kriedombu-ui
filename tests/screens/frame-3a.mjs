@@ -44,6 +44,37 @@ export default {
         t.ok(/inset/.test(s) && /2px 0px/.test(s), `왼쪽 2px ${s}`)
         t.eq(await t.page.evaluate(() => history.length), before, "replace")
       },
+    "지금 줄 aria-current가 서버 첫 그림부터(자바스크립트 끔) · 줄 이름은 39 CellLink":
+      async (t, { ctx }) => {
+        await begin(t)
+        const off = await ctx.browser().newContext({
+          javaScriptEnabled: false,
+          locale: "ko-KR",
+        })
+        // 목의 사용자 쿠키를 그대로
+        await off.addCookies(await t.page.context().cookies())
+        const page = await off.newPage()
+        try {
+          await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
+          t.eq(
+            await page
+              .locator('tr[aria-current="true"]')
+              .evaluateAll((a) => a.map((x) => x.getAttribute("data-row-id"))),
+            ["ap-002"],
+            "지금 줄"
+          )
+          t.eq(
+            await page
+              .locator('[data-row-link="ap-002"]')
+              .first()
+              .getAttribute("data-slot"),
+            "cell-link",
+            "39 CellLink"
+          )
+        } finally {
+          await off.close()
+        }
+      },
     "UC-3A-02 줄을 바꿈 — 초점은 목록에 남고 패널 제목을 role=status로 한 번":
       async (t) => {
         await begin(t)

@@ -17,6 +17,7 @@ import {
   TextLink,
   Truncate,
   notify,
+  useLeaveGuard,
   useSave,
 } from "kriedombu-ui"
 
@@ -25,9 +26,11 @@ import type { Review, ScreenState } from "@/lib/screens/types"
 
 import { AutoSubmit } from "../../../../_sample/auto-submit"
 import { post, toSave } from "../../../../_sample/client-api"
-import { useDirtyGuard } from "../../../../_sample/dirty-guard"
 
 const c = screenCopy.review
+/** 떠날 때 안내(61)가 보는 칸 — 처음 값과 다르면 바뀜 */
+const WRITE_FIELDS = ["text"]
+const SCORE_FIELDS = ["value", "note"]
 const H2 = "m-0 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold"
 
 function Write({
@@ -41,7 +44,7 @@ function Write({
 }) {
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: WRITE_FIELDS })
   const save = useSave<{ text: string }>({
     failed: c.failed,
     send: async (body, key) =>
@@ -52,7 +55,6 @@ function Write({
     <form
       ref={form}
       method="dialog"
-      onInput={guard.onInput}
       noValidate
       data-testid="write"
       aria-label={c.writeLabel}
@@ -113,7 +115,7 @@ function Score({
 }) {
   const router = useRouter()
   const form = useRef<HTMLFormElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: SCORE_FIELDS })
   const save = useSave<{ value: number; note: string }>({
     failed: c.failed,
     send: async (body, key) =>
@@ -138,7 +140,6 @@ function Score({
       <form
         ref={form}
         method="dialog"
-        onInput={guard.onInput}
         noValidate
         data-testid="score"
         aria-labelledby="sec-score"

@@ -1,4 +1,6 @@
 // 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 시험 줄과 유즈케이스
+import { beforeHydration } from "../input-tools.mjs"
+
 const DENS = ["compact", "regular", "roomy"]
 const FS = { compact: "14px", regular: "16px", roomy: "16px" }
 const K = { compact: 8, regular: 12, roomy: 16 }
@@ -74,6 +76,46 @@ const checkbox = {
         t.eq(await t.$("@one-count").textContent(), "2", "onChange")
       }
     },
+    "05 20-5 붙기 전에 누른 체크 · 묶음 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+      async (t) => {
+        const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
+        await beforeHydration(t, "checkbox", async () => {
+          await press(input("early"))
+          await press(input("early-u"))
+          await press('[data-testid="early-g"] input[value="price"]')
+          await press('[data-testid="early-gu"] input[value="quote"]')
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          "true|1",
+          "조절됨 — 알림 한 번"
+        )
+        t.ok(await on(t, input("early")), "조절됨 — 켜짐")
+        t.ok(await on(t, input("early-u")), "조절 안 됨 — 켜짐")
+        t.eq(
+          await t.$("@early-g-value").textContent(),
+          "price|1",
+          "묶음 — 알림 한 번"
+        )
+        t.ok(
+          await t
+            .$('[data-testid="early-gu"] input[value="quote"]')
+            .isChecked(),
+          "묶음(조절 안 됨) — 켜짐"
+        )
+        // 붙은 뒤 누름은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
+        await t.$(row("early")).click()
+        t.eq(await t.$("@early-out").textContent(), "false|2", "이어짐")
+        await t.$(row("early-u")).click()
+        t.ok(!(await on(t, input("early-u"))), "조절 안 됨 — 이어짐")
+        t.eq(
+          await t
+            .$('[data-testid="early-u"]')
+            .evaluate((el) => el.querySelector("input").checked),
+          false,
+          "DOM 값"
+        )
+      },
     "UC-28-02 Tab은 보기마다 · Space로 켬 · 방향키는 옮기지 않음": async (
       t
     ) => {

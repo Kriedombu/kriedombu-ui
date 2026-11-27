@@ -65,11 +65,12 @@ export function ErrorFill({
   )
 }
 
-/** 권한 없음 — 4A(셸 안) · 보조 왼쪽 · 주 오른쪽 */
+/** 권한 없음 — 4A(셸 안 최소 420) · 보조 왼쪽 · 주 오른쪽 */
 export function ForbiddenFill({ home }: { home: string }) {
   return (
     <ErrorState
       variant="page"
+      inShell
       code={403}
       title={copy.fill.forbiddenTitle}
       description={copy.fill.forbiddenText}
@@ -78,11 +79,12 @@ export function ForbiddenFill({ home }: { home: string }) {
   )
 }
 
-/** 손님 — 로그인이 필요한 화면. 로그인 뒤 돌아올 주소를 넘긴다 */
+/** 손님 — 로그인이 필요한 화면(셸 안 최소 420). 로그인 뒤 돌아올 주소를 넘긴다 */
 export function GuestFill({ next }: { next: string }) {
   return (
     <ErrorState
       variant="page"
+      inShell
       title={copy.fill.guestTitle}
       description={copy.fill.guestText}
       actions={

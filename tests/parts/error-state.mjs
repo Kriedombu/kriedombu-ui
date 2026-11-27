@@ -87,6 +87,100 @@ export default [
             )
           }
         },
+      "셸 안(inShell) — 최소 420 · 위 작은 글(--x · muted · tabular-nums) · 덧붙임은 설명과 단추 사이 · 사이 8 · 단추 위 16":
+        async (t) => {
+          for (const density of ["compact", "regular", "roomy"]) {
+            await t.open({ theme: "web", density })
+            t.eq(await t.css("@done", "min-height"), "420px", `${density} 최소`)
+            t.eq(
+              (await t.css("@p404", "min-height")) !== "420px",
+              true,
+              "셸 밖은 전체 높이"
+            )
+            const h = (await t.rect("@done")).h
+            t.ok(h >= 420 && h < 600, `${density} 높이 ${h}`)
+            t.ok((await t.rect("@shell-403")).h >= 420, "403 셸 안")
+            const o = '[data-testid="done"] .kui-error-overline'
+            t.eq(
+              await t.$(o).evaluate((el) => {
+                const c = getComputedStyle(el)
+                return [
+                  el.tagName,
+                  c.fontSize,
+                  c.fontVariantNumeric,
+                  c.fontWeight,
+                ]
+              }),
+              [
+                "P",
+                // --x — block 번호 줄과 같은 크기(밀도마다)
+                await t.css(
+                  '[data-testid="block-403"] .kui-error-code',
+                  "font-size"
+                ),
+                "tabular-nums",
+                "400",
+              ],
+              "위 작은 글"
+            )
+            t.eq(
+              await t.css(o, "color"),
+              await t.token("@done", "muted"),
+              "muted"
+            )
+            const [ov, ti, tx, warn, act] = await Promise.all([
+              t.rect(o),
+              t.rect('[data-testid="done"] .kui-error-title'),
+              t.rect('[data-testid="done"] .kui-error-text'),
+              t.rect("@done-warn"),
+              t.rect('[data-testid="done"] .kui-error-actions'),
+            ])
+            t.near(ti.y - (ov.y + ov.h), 8, 0.6, "위 글 → 제목 8")
+            t.near(tx.y - (ti.y + ti.h), 8, 0.6, "제목 → 설명 8")
+            t.near(warn.y - (tx.y + tx.h), 8, 0.6, "설명 → 덧붙임 8")
+            t.near(
+              act.y - (warn.y + warn.h),
+              24,
+              0.6,
+              "덧붙임 → 단추 24(사이 8 + 위 16)"
+            )
+            t.eq(
+              await t.css('[data-testid="done"] .kui-error-text', "font-size"),
+              await t.css('[data-testid="p404"] .kui-error-text', "font-size"),
+              "설명 글은 68 page 값(--b)"
+            )
+          }
+          t.eq(
+            await t.page
+              .locator('[data-testid="shell-403"] .kui-error-more')
+              .evaluate((el) => getComputedStyle(el).display),
+            "contents",
+            "빈 덧붙임은 제 상자 없음"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="p404"] .kui-error-overline')
+              .count(),
+            0,
+            "주지 않으면 위 글 없음"
+          )
+          t.eq(
+            await t.css(
+              '[data-testid="block-over"] .kui-error-overline',
+              "font-size"
+            ),
+            await t.css(
+              '[data-testid="block-403"] .kui-error-code',
+              "font-size"
+            ),
+            "block에서도 --x"
+          )
+          t.eq(
+            await t.$("@block").getAttribute("data-in-shell"),
+            null,
+            "block은 셸 표시 없음"
+          )
+        },
       "block 모양 — 왼쪽 + 점선 · 번호 줄 --x · 제목 h2 · level": async (t) => {
         await t.open({ theme: "web" })
         const inner = '[data-testid="block-403"] .kui-error-in'

@@ -278,6 +278,7 @@ export default [
           await t.open({ page: "5" })
           const six = `${wide("live")} a[aria-label="6 페이지"]`
           await hydrated(t, six)
+          await t.page.evaluate(() => document.fonts.ready)
           // 번호가 화면 아래쪽에 오게 — 목록 맨 위는 화면 위로 올라간다
           await t.page.evaluate((s) => {
             const r = document.querySelector(s).getBoundingClientRect()
@@ -290,17 +291,28 @@ export default [
           await t.page.locator(six).click()
           await t.page.waitForURL(/page=6/)
           await t.wait(300)
+          const pad = await t.page.evaluate(
+            () =>
+              parseFloat(
+                getComputedStyle(document.documentElement).scrollPaddingTop
+              ) || 0
+          )
           const top = (await t.rect('[data-testid="list"]')).y
-          t.ok(top >= 0 && top < 120, `목록 맨 위로 ${top}`)
-          // 맨 위가 보이면 그대로
+          // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에(웹킷 — 머리글 밑으로 들어가지 않음 · 맨 위로 가지 않음)
+          t.ok(top >= pad - 2 && top <= pad + 24, `목록 맨 위로 ${top}/${pad}`)
+          // 맨 위가 보이면 그대로 — 0이 아닌 자리에서(문서 맨 위로 옮겨지지 않음)
           await t.page.setViewportSize({ width: 1280, height: 1000 })
           await t.page.evaluate(() => window.scrollTo(0, 0))
+          const listY = (await t.rect('[data-testid="list"]')).y
+          const y0 = Math.max(1, Math.floor((listY - pad) / 2))
+          await t.page.evaluate((y) => window.scrollTo(0, y), y0)
+          t.ok((await t.rect('[data-testid="list"]')).y >= pad, "맨 위가 보임")
           await t.page
             .locator(`${wide("live")} a[aria-label="7 페이지"]`)
             .click()
           await t.page.waitForURL(/page=7/)
           await t.wait(300)
-          t.eq(await t.page.evaluate(() => scrollY), 0, "보이면 그대로")
+          t.eq(await t.page.evaluate(() => scrollY), y0, "보이면 그대로")
         },
       "줄 수 선택 — 25를 고르면 1페이지 · replace · 요약 1-25(05 30-9 · UC-41-12)":
         async (t) => {

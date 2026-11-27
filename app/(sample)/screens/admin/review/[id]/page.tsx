@@ -3,7 +3,7 @@
 // ?frame=2a는 같은 틀을 폰 폭 칸(480)에 담아 큰 화면에서도 2A를 본다(검토용)
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
-import { Skeleton } from "kriedombu-ui"
+import { ErrorState, Skeleton } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Review } from "@/lib/screens/types"
@@ -14,7 +14,6 @@ import {
   GuestFill,
   LoadingFill,
 } from "../../../../_sample/fills"
-import { NoticeOne } from "../../../../_sample/notice-one"
 import { PageBody } from "../../../../_sample/page-body"
 import { one, readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
@@ -50,7 +49,8 @@ export default async function ReviewPage({ params, searchParams }: Props) {
     if (r.status === 403) return <ForbiddenFill home="/screens/admin" />
     if (r.status === 404)
       return (
-        <NoticeOne
+        <ErrorState
+          variant="page"
           inShell
           title={screenCopy.notice.kinds["404"].title}
           description={screenCopy.notice.kinds["404"].text}

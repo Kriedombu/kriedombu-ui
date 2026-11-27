@@ -117,12 +117,21 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, ORDER)
+        // 받는 분을 바꾼 채(61이 기록 칸을 더함 — 13 Field는 안에서 조절되는 칸)
+        await t.page.locator('input[name="name"]').fill("박서준")
+        await t.wait(100)
         const before = await historyLength(t)
         await t.$(ORDER).click()
         await t.page.waitForURL(/\/checkout\/done\?id=/)
+        // 61의 걷는 뒤로 가기(비동기 · 1초까지)가 옮긴 뒤에 와서 폼으로 되돌리지 않는다(done replace)
+        await t.wait(1200)
+        t.ok(
+          /\/checkout\/done\?id=/.test(t.page.url()),
+          `완료에 머묾 ${t.page.url()}`
+        )
         t.eq(await historyLength(t), before, "replace")
         t.ok(
-          (await t.$('[data-slot="notice-one"]').textContent()).includes(
+          (await t.$('[data-slot="error-state"]').textContent()).includes(
             "접수번호 A-012"
           ),
           "접수번호"

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
+  CellLink,
   Alert,
   Button,
   ButtonGroup,
@@ -19,6 +20,7 @@ import {
   TextArea,
   TextLink,
   notify,
+  useLeaveGuard,
   useSave,
   type Column,
   type StatusTone,
@@ -33,9 +35,10 @@ import type {
 
 import { AutoSubmit } from "../../../_sample/auto-submit"
 import { post, toSave } from "../../../_sample/client-api"
-import { useDirtyGuard } from "../../../_sample/dirty-guard"
 
 const c = screenCopy.applications
+/** 떠날 때 안내(61)가 보는 칸 — 처음 값과 다르면 바뀜(31 선택 칸 포함) */
+const APP_FIELDS = ["status", "people", "memo"]
 const PATH = "/screens/admin/applications"
 const TONE: Record<Application["status"], StatusTone> = {
   new: "info",
@@ -57,7 +60,7 @@ function Detail({
   onDone: () => void
 }) {
   const form = useRef<HTMLFormElement>(null)
-  const guard = useDirtyGuard()
+  const guard = useLeaveGuard({ formRef: form, fields: APP_FIELDS })
   const [status, setStatus] = useState<string | null>(item.status)
   const save = useSave<Record<string, string>>({
     failed: c.failed,
@@ -76,7 +79,6 @@ function Detail({
     <form
       ref={form}
       method="dialog"
-      onInput={guard.onInput}
       noValidate
       aria-labelledby="app-title"
       data-testid="app-form"
@@ -137,10 +139,7 @@ function Detail({
             (k) => ({ value: k, label: c.status[k] })
           )}
           value={status}
-          onChange={(v) => {
-            setStatus(v)
-            guard.mark()
-          }}
+          onChange={setStatus}
           isReadOnly={!canEdit}
           isPending={save.isPending}
         />
@@ -217,6 +216,13 @@ export function ApplicationsView({
     if (!currentId && prev)
       document.querySelector<HTMLElement>(`[data-row-link="${prev}"]`)?.focus()
   }, [currentId])
+  // 넓은 폭에서 줄을 바꿈 — 초점은 목록에 남고 패널 제목을 role=status로 한 번(70 3A). 바뀐 때 그리는 중에 정한다
+  const [shown, setShown] = useState(currentId)
+  if (shown !== currentId) {
+    setShown(currentId)
+    const it = currentId ? data.items.find((x) => x.id === currentId) : null
+    if (it && !narrow) setSaid(c.selected(it.title))
+  }
 
   const columns: Column<Application>[] = [
     {
@@ -224,18 +230,14 @@ export function ApplicationsView({
       label: c.columns.title,
       isRowHeader: true,
       cell: (a) => (
-        <TextLink
-          variant="cell"
+        // 39 CellLink replace — 넓은 폭의 줄 바꿈은 같은 화면 안 조건(05 60·70-29), 좁은 폭은 상세가 화면 전체라 기록을 더함
+        <CellLink
           href={`${PATH}?id=${a.id}`}
           replace={!narrow}
-          scroll={false}
           data-row-link={a.id}
-          onClick={() => {
-            if (!narrow) setSaid(c.selected(a.title))
-          }}
         >
           {a.title}
-        </TextLink>
+        </CellLink>
       ),
     },
     { id: "applicant", label: c.columns.applicant, cell: (a) => a.applicant },

@@ -1,4 +1,4 @@
-// 4A 안내 한 장 — 오류 · 없음 · 권한(68 page의 큰 숫자) · 완료(위 작은 글). 셸 밖 전체 높이 틀(명세 70 4A · 판정 1B 2A 3A 4A 5A)
+// 4A 안내 한 장 — 오류 · 없음 · 권한(68 page의 큰 숫자) · 완료(68 page의 위 작은 글 overline). 셸 밖 전체 높이 틀(명세 70 4A · 판정 1B 2A 3A 4A 5A)
 // ?kind=404 · 403 · 500 · done · terms · privacy. 단추는 많아야 둘 — 보조 왼쪽 · 주 오른쪽(68r · 규칙 12). 들어오면 제목에 초점(05 60·70-34)
 // 상태: 빈 · 로딩 · 거절 · 많음은 이 틀의 것이 아니라 67 · 71 · 65(UC-4A-06) — 기본 꼴로 채운다(05 60·70-22 · 23)
 import type { Metadata } from "next"
@@ -16,7 +16,6 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 
 import { ErrorFill, LoadingFill } from "../../../_sample/fills"
 import { FocusTitle } from "../../../_sample/focus-title"
-import { NoticeOne } from "../../../_sample/notice-one"
 import { one, readState, type SearchParams } from "../../../_sample/states"
 
 const c = screenCopy.notice
@@ -41,29 +40,30 @@ export default async function NoticePage({
 
   if (state === "loading")
     return (
-      <NoticeOne title={c.doneTitle} description={c.doneText}>
+      <ErrorState variant="page" title={c.doneTitle} description={c.doneText}>
         <LoadingFill>
           <Skeleton width="60%" />
           <Skeleton lines={2} />
         </LoadingFill>
-      </NoticeOne>
+      </ErrorState>
     )
   if (state === "empty")
     return (
-      <NoticeOne title={c.doneTitle}>
+      <ErrorState variant="page" title={c.doneTitle}>
         <FocusTitle />
         <EmptyState title={screenCopy.report.empty} variant="line" />
-      </NoticeOne>
+      </ErrorState>
     )
   if (state === "guest")
     return (
-      <NoticeOne
+      <ErrorState
+        variant="page"
         title={screenCopy.login.title}
         description={c.kinds["403"].text}
         actions={<ButtonLink href="/screens/login">{c.login}</ButtonLink>}
       >
         <FocusTitle />
-      </NoticeOne>
+      </ErrorState>
     )
 
   const rejectAlert =
@@ -79,7 +79,8 @@ export default async function NoticePage({
   if (kind === "done" || kind === "terms" || kind === "privacy") {
     const done = kind === "done"
     return (
-      <NoticeOne
+      <ErrorState
+        variant="page"
         overline={done ? c.doneNo : undefined}
         title={
           long
@@ -111,7 +112,7 @@ export default async function NoticePage({
           />
         )}
         {rejectAlert}
-      </NoticeOne>
+      </ErrorState>
     )
   }
   const k = c.kinds[kind]

@@ -5,8 +5,10 @@ import {
   AppLink,
   Button,
   Checkbox,
+  Field,
   FormDialog,
   Menu,
+  Select,
   leaveTo,
   requestLeave,
   useLeaveGuard,
@@ -61,6 +63,55 @@ function Form({ id }: { id: string }) {
           안내 끄기
         </Button>
         <output data-testid={`${id}-saved`}>{saved}</output>
+      </div>
+    </form>
+  )
+}
+
+/** formRef 꼴 + 안에서 조절되는 칸(13 Field) · 입력 사건 없이 바뀌는 선택 칸(31) — 처음 값은 붙을 때 기억 */
+function Inner() {
+  const form = useRef<HTMLFormElement>(null)
+  const [saved, setSaved] = useState(0)
+  const guard = useLeaveGuard({ formRef: form, fields: ["c-name", "c-kind"] })
+  return (
+    <form
+      ref={form}
+      className="demo-col"
+      data-testid="c"
+      onSubmit={(e) => {
+        e.preventDefault()
+        guard.clear()
+        setSaved((n) => n + 1)
+      }}
+    >
+      <Field
+        label="담당자"
+        name="c-name"
+        defaultValue="김민지"
+        data-testid="early"
+      />
+      <Select
+        label="포장"
+        name="c-kind"
+        defaultValue="box"
+        options={[
+          { value: "box", label: "상자" },
+          { value: "bag", label: "봉투" },
+        ]}
+        data-testid="c-kind"
+      />
+      <div className="demo-row">
+        <Button type="submit" data-testid="c-save">
+          저장하고 머묾
+        </Button>
+        <Button
+          variant="outline"
+          data-testid="c-done"
+          onPress={() => guard.done("/parts/mark", "replace")}
+        >
+          저장하고 옮김(replace)
+        </Button>
+        <output data-testid="c-saved">{saved}</output>
       </div>
     </form>
   )
@@ -176,6 +227,9 @@ export default function LeaveGuardDemo() {
       </Section>
       <Section id="second" title="폼 둘">
         <Form id="b" />
+      </Section>
+      <Section id="inner" title="안에서 조절되는 칸 · 선택 칸(formRef)">
+        <Inner />
       </Section>
       <Section id="controlled" title="조절된 폼">
         <Controlled />

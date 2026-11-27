@@ -61,6 +61,26 @@ export default function DataTableDemo() {
           <Slow />
         </Suspense>
       </Section>
+      <Section
+        id="cell-link"
+        title="이름 칸 링크 — replace(같은 화면 안 조건) · 기본(기록을 더함)"
+      >
+        <p className="demo-row">
+          <CellLink
+            href="/parts/data-table?current=OR-1124-01"
+            replace
+            data-testid="cell-replace"
+          >
+            OR-1124-01
+          </CellLink>
+          <CellLink
+            href="/parts/data-table?current=OR-1124-02"
+            data-testid="cell-push"
+          >
+            OR-1124-02
+          </CellLink>
+        </p>
+      </Section>
     </>
   )
 }

@@ -1,12 +1,11 @@
-// 화면4의 완료 — 4A 완료 꼴(셸 안 · 최소 420). 서버에서 낸 주문을 다시 읽으므로 새로고침해도 같은 완료이고 다시 주문하지 않는다
+// 화면4의 완료 — 4A 완료 꼴(68 page · 셸 안 최소 420 · 위 작은 글). 서버에서 낸 주문을 다시 읽으므로 새로고침해도 같은 완료이고 다시 주문하지 않는다
 import type { Metadata } from "next"
-import { Alert, ButtonLink } from "kriedombu-ui"
+import { Alert, ButtonLink, ErrorState } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { PlacedOrder } from "@/lib/screens/types"
 
 import { FocusTitle } from "../../../../_sample/focus-title"
-import { NoticeOne } from "../../../../_sample/notice-one"
 import { one, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
 
@@ -22,17 +21,22 @@ export default async function DonePage({
   const r = await getJson<PlacedOrder>(`/orders/${encodeURIComponent(id)}`)
   if (!r.ok)
     return (
-      <NoticeOne
-        inShell
-        title={screenCopy.notice.kinds["404"].title}
-        description={screenCopy.notice.kinds["404"].text}
-        actions={<ButtonLink href="/screens/products">{c.doneList}</ButtonLink>}
-      >
+      <>
         <FocusTitle />
-      </NoticeOne>
+        <ErrorState
+          variant="page"
+          inShell
+          title={screenCopy.notice.kinds["404"].title}
+          description={screenCopy.notice.kinds["404"].text}
+          actions={
+            <ButtonLink href="/screens/products">{c.doneList}</ButtonLink>
+          }
+        />
+      </>
     )
   return (
-    <NoticeOne
+    <ErrorState
+      variant="page"
       inShell
       overline={c.doneNo(r.data.id)}
       title={c.doneTitle}
@@ -46,7 +50,6 @@ export default async function DonePage({
         </>
       }
     >
-      <FocusTitle />
       {r.data.warning && (
         <Alert
           tone="warning"
@@ -54,6 +57,7 @@ export default async function DonePage({
           description={r.data.warning.detail}
         />
       )}
-    </NoticeOne>
+      <FocusTitle />
+    </ErrorState>
   )
 }

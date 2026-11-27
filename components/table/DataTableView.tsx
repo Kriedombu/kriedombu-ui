@@ -5,9 +5,9 @@
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import {
-  useEffect,
   useRef,
   useState,
+  type ComponentPropsWithRef,
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
@@ -42,6 +42,13 @@ type SortHrefs = Record<
   { next: string; ascending: string; descending: string }
 >
 
+/** 지금 줄(39+ · 3A) — react-aria 줄은 aria-current를 걸러 내므로 줄 요소를 직접 그려 서버 첫 그림부터 둔다 */
+const currentRow = (
+  props: ComponentPropsWithRef<"tr"> | ComponentPropsWithRef<"div">
+) => (
+  // 가상 목록(div)은 쓰지 않는다 — 늘 tr
+  <tr {...(props as ComponentPropsWithRef<"tr">)} aria-current="true" />
+)
 export type DataTableViewProps = DomProps & {
   label: string
   columns: ViewColumn[]
@@ -191,17 +198,6 @@ export function DataTableView({
         : copy.table.loaded(label, rows.length)
     )
   }
-
-  // 지금 줄 — react-aria 줄은 aria-current를 넘기지 않아 붙은 뒤 적는다(모양은 data-current가 첫 그림부터)
-  useEffect(() => {
-    const el = root.current
-    if (!el) return
-    for (const r of el.querySelectorAll<HTMLElement>("[data-row-id]")) {
-      if (currentId !== undefined && r.dataset.rowId === currentId)
-        r.setAttribute("aria-current", "true")
-      else r.removeAttribute("aria-current")
-    }
-  }, [currentId, rows])
 
   /** 링크 정렬 — 갈 곳의 링크를 누른다(앱의 링크 부품이 replace로 옮긴다) */
   const follow = (key: string) =>
@@ -414,6 +410,7 @@ export function DataTableView({
                         className="kui-table-tr"
                         data-row-id={r.id}
                         data-current={r.id === currentId ? "" : undefined}
+                        render={r.id === currentId ? currentRow : undefined}
                       >
                         {[
                           ...(selection
@@ -593,6 +590,7 @@ export function DataTableView({
                   className="kui-table-item"
                   data-row-id={r.id}
                   data-current={r.id === currentId ? "" : undefined}
+                  aria-current={r.id === currentId ? "true" : undefined}
                   data-selected={selection && on ? "" : undefined}
                 >
                   {selection &&
