@@ -60,6 +60,8 @@ const EVENTS = [
 ]
 
 export default function ChoiceCardDemo() {
+  const [early, setEarly] = useState({ v: null as string | null, n: 0 })
+  const [earlyM, setEarlyM] = useState({ v: [] as string[], n: 0 })
   const [pay, setPay] = useState<string | null>("month")
   const [n, setN] = useState(0)
   const [ev, setEv] = useState<string[]>([])
@@ -67,6 +69,42 @@ export default function ChoiceCardDemo() {
   const [err, setErr] = useState(false)
   return (
     <>
+      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+        <div className="demo-col">
+          <ChoiceCard
+            data-testid="early"
+            label="결제 방법(조절됨)"
+            name="early"
+            options={PAY}
+            value={early.v}
+            onChange={(v) => setEarly((x) => ({ v, n: x.n + 1 }))}
+          />
+          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <ChoiceCard
+            data-testid="early-u"
+            label="결제 방법(조절 안 됨)"
+            name="early-u"
+            options={PAY}
+          />
+          <ChoiceCard
+            type="multiple"
+            data-testid="early-m"
+            label="결제 방법 여럿(조절됨)"
+            name="early-m"
+            options={PAY}
+            value={earlyM.v}
+            onChange={(v) => setEarlyM((x) => ({ v, n: x.n + 1 }))}
+          />
+          <output data-testid="early-m-out">{`${earlyM.v.join(",")}|${earlyM.n}`}</output>
+          <ChoiceCard
+            type="multiple"
+            data-testid="early-mu"
+            label="결제 방법 여럿(조절 안 됨)"
+            name="early-mu"
+            options={PAY}
+          />
+        </div>
+      </Section>
       <Section id="one" title="하나 — 막힌 칸의 까닭">
         <ChoiceCard
           data-testid="one"

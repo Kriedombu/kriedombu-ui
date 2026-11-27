@@ -17,12 +17,32 @@ const SHIP = [
 ]
 
 export default function RadioGroupDemo() {
+  const [early, setEarly] = useState({ v: null as string | null, n: 0 })
   const [v, setV] = useState<string | null>(null)
   const [n, setN] = useState(0)
   const [proof, setProof] = useState<string | null>(null)
   const [err, setErr] = useState(false)
   return (
     <>
+      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+        <div className="demo-col">
+          <RadioGroup
+            data-testid="early"
+            label="배송 방법(조절됨)"
+            name="early"
+            options={SHIP}
+            value={early.v}
+            onChange={(v) => setEarly((x) => ({ v, n: x.n + 1 }))}
+          />
+          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <RadioGroup
+            data-testid="early-u"
+            label="배송 방법(조절 안 됨)"
+            name="early-u"
+            options={SHIP}
+          />
+        </div>
+      </Section>
       <Section id="base" title="아무것도 선택하지 않음에서 시작">
         <RadioGroup
           data-testid="base"

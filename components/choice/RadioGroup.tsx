@@ -2,6 +2,7 @@
 
 // 라디오 묶음(명세 29) — 원본 대런 어드민 form-fields.tsx ChoiceInput
 import { Radio, RadioGroup as HeroRadioGroup } from "@heroui/react"
+import { useRef } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { cx } from "../core/cx.ts"
@@ -14,6 +15,7 @@ import {
 } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
+import { useEarlyOne } from "./use-early.ts"
 
 export type RadioGroupProps = ChoiceFieldProps & {
   options: readonly ChoiceOption[]
@@ -40,6 +42,9 @@ export function RadioGroup({
   const f = splitField(props)
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
+  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5)
+  const box = useRef<HTMLDivElement>(null)
+  useEarlyOne(box, picked, setPicked)
   return (
     <HeroRadioGroup
       {...domProps(f.rest)}
@@ -59,6 +64,7 @@ export function RadioGroup({
     >
       <FieldLabel {...f.labelProps} />
       <div
+        ref={box}
         className="kui-choice-options"
         data-columns={columns}
         data-flow={orientation}

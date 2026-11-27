@@ -9,7 +9,7 @@ import {
   RadioGroup as HeroRadioGroup,
 } from "@heroui/react"
 import { Check } from "lucide-react"
-import type { ReactNode } from "react"
+import { useRef, type ReactNode, type RefObject } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
@@ -17,6 +17,7 @@ import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
+import { useEarlyMany, useEarlyOne } from "./use-early.ts"
 
 export type ChoiceCardOption = {
   value: string
@@ -71,6 +72,11 @@ function One({
   const f = splitField(props)
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
+  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드는 받지 않는다
+  const box = useRef<HTMLDivElement>(null)
+  useEarlyOne(box, picked, setPicked, (v) =>
+    options.some((o) => o.value === v && !o.isDisabled)
+  )
   return (
     <HeroRadioGroup
       {...domProps(f.rest)}
@@ -90,7 +96,7 @@ function One({
       validationBehavior="aria"
     >
       <FieldLabel {...f.labelProps} />
-      <Cards options={options}>
+      <Cards options={options} boxRef={box}>
         {(o) => (
           <OneCard key={o.value} option={o} isTarget={o.value === first} />
         )}
@@ -115,6 +121,9 @@ function Many({
   )
   const first = options.find((o) => !o.isDisabled)?.value
   const locked = options.filter((o) => o.isDisabled).map((o) => o.value)
+  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5)
+  const box = useRef<HTMLDivElement>(null)
+  useEarlyMany(box, picked, setPicked)
   return (
     <HeroCheckboxGroup
       {...domProps(f.rest)}
@@ -136,7 +145,7 @@ function Many({
       validationBehavior="aria"
     >
       <FieldLabel {...f.labelProps} />
-      <Cards options={options}>
+      <Cards options={options} boxRef={box}>
         {(o) => (
           <ManyCard key={o.value} option={o} isTarget={o.value === first} />
         )}
@@ -148,14 +157,16 @@ function Many({
 
 function Cards({
   options,
+  boxRef,
   children,
 }: {
   options: readonly ChoiceCardOption[]
+  boxRef: RefObject<HTMLDivElement | null>
   children: (o: ChoiceCardOption) => ReactNode
 }) {
   const copy = useCopy()
   return (
-    <div className="kui-choice-cards">
+    <div ref={boxRef} className="kui-choice-cards">
       {options.map(children)}
       {!options.length && (
         <p className="kui-choice-none">{copy.select.empty}</p>
