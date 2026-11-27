@@ -23,13 +23,13 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: var(--kui-k) 16px;
+    gap: var(--kui-k) var(--kui-space-4);
     min-width: 0;
   }
   .kui-panel-titles {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-panel-title {
@@ -54,7 +54,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
   }
   /* 부모 480 이하 — 동작은 아랫줄(05 40-2) */
@@ -83,7 +83,7 @@
   .kui-summary-head {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-summary-meta {
@@ -96,7 +96,7 @@
   .kui-summary-footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
   }
   @container kui (max-width: 480px) {
@@ -160,7 +160,7 @@
   .kui-banner {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     box-sizing: border-box;
     min-width: 0;
     padding: var(--kui-card-p);
@@ -206,7 +206,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     height: calc(var(--kui-x-lh) + var(--kui-gut));
     padding-inline: calc(var(--kui-gut) * 0.75);
@@ -241,7 +241,7 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     box-sizing: border-box;
     min-width: 24px;
     height: calc(var(--kui-x-lh) + var(--kui-gut) / 2);
@@ -253,8 +253,8 @@
     text-decoration: none;
   }
   .kui-strip-link svg {
-    width: 12px;
-    height: 12px;
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
     flex: none;
   }
   @media (hover: hover) {
@@ -321,8 +321,8 @@
   }
   .kui-link-card-chevron {
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   .kui-link-card-text {
     font-size: var(--kui-x);
@@ -332,13 +332,13 @@
   .kui-link-card-status {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
   }
   .kui-link-card-status svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     flex: none;
   }
   /* 할 일 — 흰 바탕 + sel-border, 끝남 — press + 글 muted(05 여쭘-5) */
@@ -361,10 +361,10 @@
   .kui-link-card[data-layout="tile"] {
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     width: 100%;
     min-height: calc(var(--kui-c-h) * 3);
-    padding: var(--kui-k) 8px;
+    padding: var(--kui-k) var(--kui-space-2);
     text-align: center;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
@@ -375,8 +375,8 @@
     color: var(--foreground);
   }
   .kui-link-card-icon svg {
-    width: 24px;
-    height: 24px;
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
     stroke-width: 1.6;
   }
   .kui-link-card-name {
@@ -454,7 +454,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
     padding: var(--kui-card-p);
     color: var(--foreground);
@@ -503,13 +503,13 @@
   .kui-stat-read {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-    gap: 16px;
+    gap: var(--kui-space-4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .kui-stat-panel {
-    gap: 4px;
+    gap: var(--kui-space-1);
     height: 100%;
   }
   @media (forced-colors: active) {
@@ -555,7 +555,7 @@
   .kui-product-info {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-product-name {
@@ -581,16 +581,16 @@
   .kui-product-buy {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
-    padding-top: 8px;
+    padding-top: var(--kui-space-2);
   }
   .kui-product-badges {
     min-height: calc(var(--kui-ch-lh) + 2 * var(--kui-ch-py));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: var(--kui-space-1) var(--kui-space-2);
     min-width: 0;
   }
   .kui-product-price {
@@ -629,7 +629,7 @@
     box-sizing: border-box;
     min-width: 0;
     min-height: var(--kui-c-h);
-    padding: 8px 0;
+    padding: var(--kui-space-2) 0;
     border: 0;
     border-radius: 2px;
     background: none;
@@ -674,8 +674,8 @@
   }
   .kui-fold-chevron.kui-fold-chevron {
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     margin: 0;
     color: currentColor;
     transition:
@@ -690,7 +690,7 @@
     line-height: var(--kui-b-lh);
   }
   .kui-fold-body.kui-fold-body {
-    padding-block: 0 8px;
+    padding-block: 0 var(--kui-space-2);
     overflow-wrap: anywhere;
   }
   /* 좁은 폭에서만 접는 칸(05 40-7) — 넓으면 단추 없이 늘 펼침. 붙기 전 좁은 폭은 CSS로 접어 첫 그림이 펼쳤다 접히지 않게(자바스크립트가 켜진 때만) */
@@ -726,7 +726,7 @@
   /* 51 card — 질문마다 흰 판 · 머리 최소 48 · 좌우 --card-p · 카드 사이 8 · 답 위 선 · 올림 row-hover · 초점 안쪽 2 */
   .kui-faq {
     display: grid;
-    gap: 8px;
+    gap: var(--kui-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -744,10 +744,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--kui-space-3);
     box-sizing: border-box;
-    min-height: 48px;
-    padding: 8px var(--kui-card-p);
+    min-height: var(--kui-space-8);
+    padding: var(--kui-space-2) var(--kui-card-p);
     border-radius: inherit;
     list-style: none;
     cursor: pointer;
@@ -797,7 +797,7 @@
   .kui-latest {
     box-sizing: border-box;
     min-width: 0;
-    padding: 8px var(--kui-card-p);
+    padding: var(--kui-space-2) var(--kui-card-p);
     border: 1px solid var(--separator);
     border-radius: var(--kui-card-r);
     background: var(--surface);
@@ -809,7 +809,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 16px;
+    gap: 0 var(--kui-space-4);
     min-width: 0;
   }
   .kui-latest-title {
@@ -838,11 +838,11 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     width: auto;
     min-height: 32px;
     margin-inline-start: auto;
-    padding: 0 4px;
+    padding: 0 var(--kui-space-1);
     border: 0;
     background: none;
     color: var(--link);
@@ -868,8 +868,8 @@
   .kui-latest-body.kui-latest-body > * {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 8px;
+    gap: var(--kui-space-2);
+    padding-top: var(--kui-space-2);
   }
   .kui-latest-list {
     margin: 0;
@@ -882,9 +882,9 @@
   .kui-latest-row {
     display: flex;
     flex-direction: column;
-    gap: 0 16px;
+    gap: 0 var(--kui-space-4);
     min-width: 0;
-    padding: 8px 0;
+    padding: var(--kui-space-2) 0;
     color: inherit;
     text-decoration: none;
   }
@@ -904,7 +904,7 @@
   .kui-latest-name {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     overflow-wrap: anywhere;
   }
@@ -918,7 +918,7 @@
   .kui-latest-more {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     align-self: flex-start;
     min-height: 32px;
     color: var(--link);
@@ -927,8 +927,8 @@
     text-underline-offset: 4px;
   }
   .kui-latest-more svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   @media print {
     .kui-fold-chevron,
@@ -948,7 +948,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-content: start;
     align-items: center;
-    gap: var(--kui-card-p) 16px;
+    gap: var(--kui-card-p) var(--kui-space-4);
   }
   .kui-edit-head {
     grid-area: 1 / 1;
@@ -966,7 +966,7 @@
   .kui-edit-actions > span {
     grid-area: 1 / 1;
     display: flex;
-    gap: 8px;
+    gap: var(--kui-space-2);
   }
   .kui-edit-actions > [data-off] {
     visibility: hidden;

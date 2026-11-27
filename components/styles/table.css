@@ -73,7 +73,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-    gap: 4px;
+    gap: var(--kui-space-1);
     color: inherit;
     text-decoration: none;
   }
@@ -170,7 +170,7 @@
   }
   /* 체크 열 · 줄 메뉴 열(--c-h-sm + --row-px — 명세 40) */
   .kui-table-check.kui-table-check {
-    width: calc(16px + var(--kui-row-px) * 2);
+    width: calc(var(--kui-space-4) + var(--kui-row-px) * 2);
     padding-inline: var(--kui-row-px);
   }
   .kui-table-menu.kui-table-menu {
@@ -189,11 +189,11 @@
   .kui-table-skeleton {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-table-skeleton .kui-skeleton {
-    height: calc(var(--kui-row-lh) - 4px);
+    height: calc(var(--kui-row-lh) - var(--kui-space-1));
   }
   .kui-table-td[data-numeric] .kui-table-skeleton {
     align-items: flex-end;
@@ -270,7 +270,7 @@
   }
   .kui-table-item-body {
     display: grid;
-    gap: 4px;
+    gap: var(--kui-space-1);
     flex: 1;
     min-width: 0;
     font-size: var(--kui-row-fs);
@@ -292,7 +292,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
   }
   .kui-table[data-variant="flush"] .kui-table-item,
   .kui-table[data-variant="flush"] .kui-table-list-sort {
@@ -465,7 +465,7 @@
   .kui-detail-text > .kui-button {
     display: flex;
     width: fit-content;
-    margin-top: 8px;
+    margin-top: var(--kui-space-2);
   }
   .kui-detail-action {
     flex: none;
@@ -487,7 +487,7 @@
   .kui-detail:is([data-variant="boxed"], [data-variant="auto"])
     > .kui-detail-row
     > :is(.kui-detail-name, .kui-detail-value) {
-    padding: 8px 12px;
+    padding: var(--kui-space-2) var(--kui-space-3);
     border-bottom: 1px solid var(--border);
   }
   .kui-detail:is([data-variant="boxed"], [data-variant="auto"])
@@ -524,7 +524,7 @@
     .kui-detail[data-variant="auto"]
     > .kui-detail-row
     > :is(.kui-detail-name, .kui-detail-value) {
-    padding: 8px 0;
+    padding: var(--kui-space-2) 0;
     border-bottom: 1px solid var(--separator);
     background: none;
   }
@@ -540,7 +540,7 @@
     .kui-detail[data-variant="auto"]
     > .kui-detail-row
     > .kui-detail-name {
-    padding-inline-end: 12px;
+    padding-inline-end: var(--kui-space-3);
   }
   .kui-detail.kui-detail.kui-detail
     > .kui-detail-row:last-child
@@ -550,7 +550,7 @@
   /* bare — 선 · 여백 없음, 이름과 값 사이 16 · 줄 사이 6 */
   .kui-detail.kui-detail[data-variant="bare"] {
     grid-template-columns: fit-content(40%) minmax(0, 1fr);
-    column-gap: 16px;
+    column-gap: var(--kui-space-4);
     row-gap: 6px;
   }
   /* columns(44+) — 칸마다 이름 위 값 아래. 선은 칸 사이 틈(1px)이 그린다 */
@@ -565,9 +565,9 @@
   .kui-detail[data-variant="columns"] > .kui-detail-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     grid-column: auto;
-    padding: 12px;
+    padding: var(--kui-space-3);
     background: var(--surface);
   }
   @container kui (min-width: 640px) {
@@ -622,14 +622,14 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--kui-k) 16px;
+    gap: var(--kui-k) var(--kui-space-4);
     width: 100%;
   }
   .kui-pager-summary.kui-pager-summary {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px var(--kui-k);
+    gap: var(--kui-space-2) var(--kui-k);
     align-self: center;
     margin: 0;
     font-size: var(--kui-x);
@@ -642,7 +642,7 @@
     flex-wrap: nowrap;
     align-items: center;
     align-self: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     margin: 0 0 0 auto;
     padding: 0;
     list-style: none;
@@ -663,7 +663,7 @@
     box-sizing: border-box;
     min-width: var(--kui-c-h);
     height: var(--kui-c-h);
-    padding-inline: 4px;
+    padding-inline: var(--kui-space-1);
     border-radius: var(--kui-c-r);
     color: var(--foreground);
     font-size: var(--kui-x);
@@ -730,7 +730,7 @@
     display: inline-block;
     height: var(--kui-c-h);
     line-height: var(--kui-c-h);
-    padding-inline: 8px;
+    padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -795,7 +795,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 4px 16px;
+    gap: var(--kui-space-1) var(--kui-space-4);
     box-sizing: border-box;
     padding: var(--kui-row-py) 0;
     color: inherit;
@@ -834,7 +834,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 8px;
+    gap: var(--kui-space-1) var(--kui-space-2);
     min-width: 0;
   }
   .kui-rows-badge {
@@ -857,7 +857,7 @@
     display: inline-block;
     width: 6px;
     height: 6px;
-    margin-inline-end: 8px;
+    margin-inline-end: var(--kui-space-2);
     border-radius: 50%;
     background: var(--foreground);
     vertical-align: middle;
@@ -901,7 +901,7 @@
   .kui-rows-note {
     display: flex;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     color: var(--muted);
@@ -935,7 +935,7 @@
   /* ── 45 TotalsList — 이름 --x · 값 --b, 합계 이름 --b 600 · 값 --s 600. 줄 사이 8, 합계 위 선 위아래 8 */
   .kui-totals {
     display: grid;
-    gap: 8px;
+    gap: var(--kui-space-2);
     margin: 0;
     min-width: 0;
   }
@@ -970,7 +970,7 @@
   }
   .kui-totals-row[data-total] {
     margin-top: 0;
-    padding-top: 8px;
+    padding-top: var(--kui-space-2);
     border-top: 1px solid var(--separator);
   }
   .kui-totals-row[data-total][data-alone] {
@@ -1007,8 +1007,8 @@
   .kui-timeline-item {
     position: relative;
     display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: var(--kui-space-4) minmax(0, 1fr);
+    gap: var(--kui-space-3);
     padding-bottom: var(--kui-k);
   }
   .kui-timeline-item:last-child {
@@ -1019,9 +1019,9 @@
     justify-content: center;
   }
   .kui-timeline-dot {
-    width: 8px;
-    height: 8px;
-    margin-top: calc((var(--kui-b-lh) - 8px) / 2);
+    width: var(--kui-space-2);
+    height: var(--kui-space-2);
+    margin-top: calc((var(--kui-b-lh) - var(--kui-space-2)) / 2);
     border-radius: 50%;
     background: var(--accent);
   }
@@ -1030,7 +1030,7 @@
     content: "";
     position: absolute;
     inset-inline-start: 7px;
-    top: calc((var(--kui-b-lh) + 8px) / 2 + 2px);
+    top: calc((var(--kui-b-lh) + var(--kui-space-2)) / 2 + 2px);
     bottom: 2px;
     border-inline-start: 2px solid var(--border);
   }
@@ -1111,8 +1111,8 @@
   }
   .kui-undo-item[data-gone] {
     flex-wrap: wrap;
-    gap: 8px var(--kui-k);
-    padding: 8px var(--kui-card-p);
+    gap: var(--kui-space-2) var(--kui-k);
+    padding: var(--kui-space-2) var(--kui-card-p);
     border-radius: var(--kui-card-r);
     background: var(--surface-secondary);
   }
@@ -1151,8 +1151,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px var(--kui-k);
-    padding: 8px var(--kui-card-p);
+    gap: var(--kui-space-2) var(--kui-k);
+    padding: var(--kui-space-2) var(--kui-card-p);
     border-radius: var(--kui-card-r);
     background: var(--surface-secondary);
   }
@@ -1179,10 +1179,10 @@
   .kui-line {
     display: grid;
     grid-template-columns:
-      calc(var(--kui-c-h) * 2 + 8px)
+      calc(var(--kui-c-h) * 2 + var(--kui-space-2))
       minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--kui-k) 16px;
+    gap: var(--kui-k) var(--kui-space-4);
     box-sizing: border-box;
     padding: var(--kui-card-p);
     border: 1px solid var(--border);
@@ -1202,7 +1202,7 @@
   .kui-line-info {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-line-info p {
@@ -1249,7 +1249,7 @@
   .kui-line-notice {
     display: flex;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
   }
@@ -1267,7 +1267,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
   }
   .kui-line-error-title {
     margin: 0;
@@ -1280,7 +1280,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 8px;
+    gap: var(--kui-space-2);
     max-width: calc(var(--kui-i-h) * 6);
   }
   .kui-line-qty {
@@ -1325,7 +1325,7 @@
   /* 부모 640 아래 — 사진 | 내용 두 칸, 오른쪽 묶음은 아래 한 줄(금액은 오른쪽 끝 · 수량 칸은 줄지 않음) */
   @container kui (max-width: 639.98px) {
     .kui-line {
-      grid-template-columns: calc(var(--kui-c-h) * 2 + 8px) minmax(0, 1fr);
+      grid-template-columns: calc(var(--kui-c-h) * 2 + var(--kui-space-2)) minmax(0, 1fr);
       align-items: start;
     }
     .kui-line-side {
@@ -1373,7 +1373,7 @@
     line-height: var(--kui-b-lh);
   }
   .kui-compare-table :is(th, td) {
-    padding: 8px 12px;
+    padding: var(--kui-space-2) var(--kui-space-3);
     border-bottom: 1px solid var(--separator);
     text-align: start;
     vertical-align: top;
@@ -1415,7 +1415,7 @@
     line-height: var(--kui-i-lh);
   }
   .kui-etable-table th {
-    padding: 8px;
+    padding: var(--kui-space-2);
     border-bottom: 1px solid var(--border);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
@@ -1429,7 +1429,7 @@
   }
   .kui-etable-table td {
     box-sizing: border-box;
-    padding: 4px 8px;
+    padding: var(--kui-space-1) var(--kui-space-2);
     border-bottom: 1px solid var(--separator);
     vertical-align: top;
   }
@@ -1491,8 +1491,8 @@
     contain: inline-size;
     display: flex;
     align-items: flex-start;
-    gap: 4px;
-    margin: 4px 0 0;
+    gap: var(--kui-space-1);
+    margin: var(--kui-space-1) 0 0;
     padding-inline: calc(var(--kui-i-px) + 1px);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
@@ -1543,7 +1543,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     font-size: var(--kui-i-fs);
   }
@@ -1556,7 +1556,7 @@
     margin-inline-start: auto;
   }
   .kui-listing-conds {
-    min-height: 32px;
+    min-height: var(--kui-space-6);
     min-width: 0;
   }
   .kui-listing-body {
@@ -1571,9 +1571,9 @@
 
   /* ── 통계r — 도구 줄의 내려받기 링크 단추도 칩 높이 32 · 글 --x · 좌우 8(05 30-39 · 판정 4A) */
   [data-height="chip"] .kui-button[data-slot="button-link"] {
-    height: 32px;
-    min-height: 32px;
-    padding-inline: 8px;
+    height: var(--kui-space-6);
+    min-height: var(--kui-space-6);
+    padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
   }

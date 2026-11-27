@@ -35,8 +35,8 @@
   }
   /* 표 칸에 혼자 선 링크 — 눌리는 자리는 24, 줄 높이는 그대로(위아래 여백을 음수 바깥 여백으로 되돌림) */
   .kui-text-link[data-variant="cell"] {
-    padding-block: max(0px, calc((24px - 1lh) / 2));
-    margin-block: calc(max(0px, calc((24px - 1lh) / 2)) * -1);
+    padding-block: max(0px, calc((var(--kui-space-5) - 1lh) / 2));
+    margin-block: calc(max(0px, calc((var(--kui-space-5) - 1lh) / 2)) * -1);
   }
   .kui-text-link[data-variant="cell"]:hover {
     text-decoration-color: currentColor;
@@ -53,7 +53,7 @@
     min-width: 24px;
     min-height: 24px;
     text-align: center;
-    padding-block: max(0px, calc((24px - 1lh) / 2));
+    padding-block: max(0px, calc((var(--kui-space-5) - 1lh) / 2));
     box-sizing: border-box;
   }
   .kui-text-link:focus-visible {
@@ -65,8 +65,8 @@
   }
   .kui-text-link-icon {
     display: inline;
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     margin-inline-start: 2px;
     vertical-align: -3px;
   }
@@ -79,7 +79,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -88,7 +88,7 @@
   .kui-breadcrumb .breadcrumbs__item {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     flex-shrink: 1;
     min-width: 0;
   }
@@ -156,8 +156,8 @@
     font-weight: var(--kui-weight-strong);
   }
   .kui-breadcrumb[data-placement="bar"] .breadcrumbs__separator {
-    width: 12px;
-    height: 12px;
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
   }
 
   /* 77 탭 — 높이 --c-h · 글 --b · 좌우 --i-px. 상자 = 바탕 --default 위 흰 칸(segment), 밑줄 = 1px --separator · 고른 줄 2px 본문색 */
@@ -245,7 +245,7 @@
   .kui-anchor-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--kui-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -255,7 +255,7 @@
   .kui-stepper {
     container: kui-stepper / inline-size;
     display: flex;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -272,7 +272,7 @@
   }
   .kui-step-bar {
     display: block;
-    height: 4px;
+    height: var(--kui-space-1);
     border-radius: 2px;
     background: var(--lite);
   }
@@ -286,10 +286,10 @@
   .kui-step-name {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
     min-height: 24px;
-    margin-top: 8px;
+    margin-top: var(--kui-space-2);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     color: var(--muted);
@@ -309,7 +309,7 @@
   .kui-step-now {
     display: inline-block;
     width: max-content;
-    max-width: calc(100cqw - 24px);
+    max-width: calc(100cqw - var(--kui-space-5));
     overflow-wrap: anywhere;
   }
   .kui-step-link {
@@ -380,7 +380,7 @@
   }
   .kui-nav-links-list {
     display: flex;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -389,7 +389,7 @@
   .kui-nav-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     height: var(--kui-c-h);
     padding-inline: var(--kui-i-px);
     border-radius: var(--kui-c-r);
@@ -431,8 +431,8 @@
     flex: none;
   }
   .kui-nav-icon svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   .kui-nav-drawer {
     display: inline-flex;
@@ -451,7 +451,7 @@
     gap: var(--kui-c-g);
     box-sizing: border-box;
     width: 100%;
-    min-height: calc(var(--kui-row-h) + 4px);
+    min-height: calc(var(--kui-row-h) + var(--kui-space-1));
     padding-inline: var(--kui-i-px);
     border-bottom: 1px solid var(--separator);
     color: var(--foreground);
@@ -603,7 +603,7 @@
     border-top: 1px solid var(--chrome-line);
   }
   .kui-side-group-title {
-    margin: 0 0 4px;
+    margin: 0 0 var(--kui-space-1);
     padding-inline: 8px;
     font-size: 12px;
     line-height: 24px;
@@ -755,7 +755,7 @@
   .kui-site-footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 24px;
+    gap: var(--kui-space-1) var(--kui-space-5);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -782,11 +782,11 @@
   .kui-prev-next {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     max-width: 100%;
   }
   .kui-prev-next-of {
-    min-width: 64px;
+    min-width: var(--kui-space-9);
     border-radius: 2px;
     color: var(--muted);
     font-size: var(--kui-x);

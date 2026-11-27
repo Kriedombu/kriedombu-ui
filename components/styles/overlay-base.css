@@ -7,7 +7,7 @@
   }
   .kui-tooltip {
     max-width: 320px;
-    padding: 8px;
+    padding: var(--kui-space-2);
     border-radius: var(--kui-card-r);
     background: var(--overlay);
     color: var(--foreground);
@@ -28,7 +28,7 @@
   .kui-popover-dialog {
     padding: var(--kui-card-p);
     display: grid;
-    gap: 4px;
+    gap: var(--kui-space-1);
     outline: none;
   }
   .kui-popover-title {
@@ -46,14 +46,14 @@
   }
   .kui-menu {
     outline: none;
-    padding: 4px;
+    padding: var(--kui-space-1);
   }
   .kui-menu-header {
     display: flex;
     align-items: center;
     gap: var(--kui-k);
     min-height: var(--kui-c-h);
-    padding: 4px calc(var(--kui-i-px) + 4px);
+    padding: var(--kui-space-1) calc(var(--kui-i-px) + var(--kui-space-1));
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
     font-weight: var(--kui-weight-strong);
@@ -63,22 +63,22 @@
     min-width: 0;
   }
   .kui-menu-empty {
-    padding: 4px var(--kui-i-px);
+    padding: var(--kui-space-1) var(--kui-i-px);
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
     color: var(--muted);
   }
   .kui-menu-section + .kui-menu-section {
     border-top: 1px solid var(--separator);
-    margin-top: 4px;
-    padding-top: 4px;
+    margin-top: var(--kui-space-1);
+    padding-top: var(--kui-space-1);
   }
   .kui-menu-item {
     display: flex;
     align-items: center;
     gap: var(--kui-c-g);
     min-height: var(--kui-c-h);
-    padding: 4px var(--kui-i-px);
+    padding: var(--kui-space-1) var(--kui-i-px);
     border-radius: var(--kui-c-r);
     font-size: var(--kui-i-fs);
     line-height: var(--kui-i-lh);
@@ -112,8 +112,8 @@
     flex: none;
   }
   .kui-menu-icon svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
   }
   .kui-menu-label {
     flex: 1;

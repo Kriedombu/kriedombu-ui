@@ -1,23 +1,23 @@
 @layer kriedombu.components {
   /* 64 토스트 — card(웹 · 아래 가운데) · pill(어드민 · 위 가운데 알약). 쌓임과 움직임은 HeroUI */
   .kui-toast-region {
-    width: min(460px, 100vw - 32px);
+    width: min(460px, 100vw - var(--kui-space-6));
     min-width: 0;
   }
   .kui-toast-region[data-look="pill"] {
-    width: min(360px, 100vw - 32px);
+    width: min(360px, 100vw - var(--kui-space-6));
   }
   .kui-toast-region:is(
     .toast-region--bottom,
     .toast-region--bottom-start,
     .toast-region--bottom-end
   ) {
-    bottom: calc(16px + var(--kui-float-h));
+    bottom: calc(var(--kui-space-4) + var(--kui-float-h));
   }
   .kui-toast {
     box-sizing: border-box;
     gap: 6px;
-    padding: 12px 44px 12px 16px;
+    padding: var(--kui-space-3) 44px var(--kui-space-3) var(--kui-space-4);
     border-radius: var(--kui-card-r);
     background: var(--surface);
     color: var(--foreground);
@@ -36,10 +36,10 @@
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    gap: 8px;
+    gap: var(--kui-space-2);
     max-width: 100%;
-    min-height: 40px;
-    padding-inline: 12px 6px;
+    min-height: var(--kui-space-7);
+    padding-inline: var(--kui-space-3) 6px;
     border-radius: var(--kui-c-r);
     background: var(--overlay);
     box-shadow: var(--overlay-shadow);
@@ -83,7 +83,7 @@
     transform-origin: left center;
   }
   .kui-toast-icon {
-    padding: 2px 4px;
+    padding: 2px var(--kui-space-1);
     color: var(--_kind);
   }
   .kui-toast[data-look="pill"] .kui-toast-icon {
@@ -120,10 +120,10 @@
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-height: 44px;
-    padding-block: 12px;
-    margin-block: -8px -12px;
+    padding-block: var(--kui-space-3);
+    margin-block: calc(-1 * var(--kui-space-2)) calc(-1 * var(--kui-space-3));
     font-weight: var(--kui-weight-strong);
     color: var(--link);
     text-decoration: none;
@@ -139,8 +139,8 @@
   }
   /* 닫기 — 늘 보인다. 접힌 뒤의 것과 닫히는 것은 HeroUI대로 숨는다 */
   .kui-toast .kui-toast-close {
-    top: 8px;
-    inset-inline-end: 8px;
+    top: var(--kui-space-2);
+    inset-inline-end: var(--kui-space-2);
     width: 28px;
     height: 28px;
     border: 0;
@@ -175,8 +175,8 @@
     outline-offset: 2px;
   }
   .kui-toast-close svg {
-    width: 16px;
-    height: 16px;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
     margin: 0;
   }
 
@@ -185,7 +185,7 @@
     box-sizing: border-box;
     min-width: 0;
     align-items: flex-start;
-    gap: 8px;
+    gap: var(--kui-space-2);
     padding: var(--kui-card-p);
     border: 1px solid var(--border);
     border-radius: var(--kui-card-r);
@@ -240,16 +240,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: var(--kui-space-2) var(--kui-space-3);
     max-width: 100%;
-    margin-top: 8px;
+    margin-top: var(--kui-space-2);
   }
   .kui-alert-list {
     display: grid;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
     max-width: 100%;
-    margin: 8px 0 0;
+    margin: var(--kui-space-2) 0 0;
     padding: 0;
     list-style: none;
     font-size: var(--kui-x);
@@ -267,13 +267,13 @@
     outline-offset: 2px;
   }
   .kui-alert-rejects > .kui-button {
-    margin-top: 8px;
+    margin-top: var(--kui-space-2);
   }
   .kui-alert-reject {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 12px;
+    gap: 0 var(--kui-space-3);
   }
   .kui-alert-reject > span {
     min-width: 0;
@@ -320,8 +320,8 @@
   }
   .kui-command-warning {
     display: flex;
-    gap: 4px;
-    margin: 4px 0 0;
+    gap: var(--kui-space-1);
+    margin: var(--kui-space-1) 0 0;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     color: var(--warning-soft-foreground);
@@ -354,10 +354,10 @@
     display: grid;
     justify-items: start;
     align-content: start;
-    gap: 8px;
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     min-width: 0;
-    padding: 24px;
+    padding: var(--kui-space-5);
     border: 1px dashed var(--empty-border);
     border-radius: var(--kui-card-r);
     text-align: start;
@@ -397,7 +397,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: var(--kui-space-2) var(--kui-space-3);
   }
   /* 표 안 — 표의 테두리와 겹쳐 두 줄로 보이지 않게 */
   :is(td, th, [role="gridcell"], [role="rowheader"]) > .kui-empty {
@@ -438,7 +438,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     width: 100%;
     max-width: 400px;
     text-align: center;
@@ -453,7 +453,7 @@
     color: var(--foreground);
   }
   .kui-error[data-variant="page"] .kui-error-code + .kui-error-title {
-    margin-top: 8px;
+    margin-top: var(--kui-space-2);
   }
   .kui-error[data-variant="page"] .kui-error-text {
     font-size: var(--kui-b);
@@ -461,8 +461,8 @@
   }
   .kui-error[data-variant="page"] .kui-error-actions {
     justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
+    gap: var(--kui-space-2);
+    margin-top: var(--kui-space-4);
   }
   @container kui (max-width: 480px) {
     .kui-error[data-variant="page"] .kui-error-actions {

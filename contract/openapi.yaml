@@ -4123,6 +4123,16 @@ x-kui:
       - "--kui-weight-title"
       - "--kui-weight-strong"
       - "--kui-weight-control"
+    space:
+      - "--kui-space-1"
+      - "--kui-space-2"
+      - "--kui-space-3"
+      - "--kui-space-4"
+      - "--kui-space-5"
+      - "--kui-space-6"
+      - "--kui-space-7"
+      - "--kui-space-8"
+      - "--kui-space-9"
     runtime:
       source: "components/styles/tokens.css"
       names:

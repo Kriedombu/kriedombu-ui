@@ -11,7 +11,7 @@
   .kui-chart-caption {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-chart-title {
@@ -80,7 +80,7 @@
     width: max-content;
     min-width: 128px;
     box-sizing: border-box;
-    padding: 8px 12px;
+    padding: var(--kui-space-2) var(--kui-space-3);
     border: 1px solid var(--border);
     border-radius: var(--kui-c-r);
     background: var(--overlay);
@@ -97,26 +97,26 @@
   .kui-chart-tip-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
   }
   .kui-chart-tip-row > b {
     margin-inline-start: auto;
-    padding-inline-start: 12px;
+    padding-inline-start: var(--kui-space-3);
     font-weight: var(--kui-weight-strong);
     font-variant-numeric: tabular-nums;
   }
   .kui-chart-swatch {
     display: block;
     flex: none;
-    width: 8px;
-    height: 8px;
+    width: var(--kui-space-2);
+    height: var(--kui-space-2);
     border-radius: 2px;
   }
   /* 범례 — 글 + 값 + 몫. 색 점은 장식 */
   .kui-chart-legend {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
-    gap: 4px 24px;
+    gap: var(--kui-space-1) var(--kui-space-5);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -127,10 +127,10 @@
   .kui-chart-legend > li {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     min-height: 24px;
-    padding: 0 8px;
+    padding: 0 var(--kui-space-2);
     border-radius: var(--kui-ch-r);
   }
   .kui-chart-legend > li[data-on] {
@@ -235,7 +235,7 @@
   .kui-axis-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 8px;
+    gap: var(--kui-space-1) var(--kui-space-2);
     min-width: 0;
   }
   .kui-axis-name {
@@ -250,7 +250,7 @@
     grid-column: 1 / -1;
     position: relative;
     display: block;
-    height: 8px;
+    height: var(--kui-space-2);
     border-radius: 999px;
     border: 1px solid var(--border);
     overflow: hidden;
@@ -272,7 +272,7 @@
     grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--kui-space-2);
     min-width: 0;
     color: var(--muted);
   }
