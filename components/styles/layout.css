@@ -201,6 +201,47 @@
     }
   }
 
+  /* 96 ScrollShadow — 폭 100% · min-width 0. 고리는 바래지 않는 바깥 상자에 */
+  /* 안의 넓은 표가 부모(격자 칸)를 넓히지 않게 — 안쪽 폭은 크기 계산에서 뺀다 */
+  .kui-scroll-box {
+    contain: inline-size;
+    width: 100%;
+    min-width: 0;
+    border-radius: 2px;
+  }
+  .kui-scroll-box[data-orientation="vertical"] {
+    height: 100%;
+  }
+  .kui-scroll-box[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-scroll.kui-scroll {
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-scroll.kui-scroll:focus-visible {
+    outline: none;
+  }
+  .kui-scroll[data-orientation="vertical"] {
+    max-height: 100%;
+  }
+  /* 오른쪽 끝 열이 붙어 있으면 왼쪽만 바랜다(견본 부품.css:407) — 스크립트 길 */
+  .kui-scroll.kui-scroll[data-fade-edge="start"][data-right-scroll="true"] {
+    --scroll-linear-gradient: 90deg, #000, #000;
+  }
+  .kui-scroll.kui-scroll[data-fade-edge="start"][data-left-right-scroll="true"] {
+    --scroll-linear-gradient:
+      90deg, transparent 0, #000 var(--scroll-shadow-size), #000 100%;
+  }
+  /* 스크롤 타임라인 길 */
+  @supports (animation-timeline: scroll(self)) {
+    .kui-scroll.kui-scroll.kui-scroll.kui-scroll[data-fade-edge="start"][data-scroll-shadow-mode="auto"] {
+      --scroll-linear-gradient:
+        90deg, transparent 0, #000 var(--scroll-shadow-start-fade), #000 100%;
+    }
+  }
+
   /* 95 Divider — 바탕이 아니라 테두리(강제 색 모드에서 남음). 바깥 여백은 감싸는 쪽 */
   .kui-divider.kui-divider {
     flex: none;

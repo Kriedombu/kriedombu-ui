@@ -27,6 +27,14 @@ export const LAYOUT: Part[] = [
     load: () => import("../_demos/divider"),
   },
   {
+    no: "96",
+    slug: "scroll-shadow",
+    name: "ScrollShadow",
+    title: "스크롤 그림자(바램)",
+    group,
+    load: () => import("../_demos/scroll-shadow"),
+  },
+  {
     no: "114",
     slug: "page-vars",
     name: "usePageVar · useFocusInHeader",
