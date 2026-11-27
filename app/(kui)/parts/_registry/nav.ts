@@ -43,6 +43,14 @@ export const NAV: Part[] = [
     load: () => import("../_demos/top-nav"),
   },
   {
+    no: "81",
+    slug: "side-nav",
+    name: "SideNav",
+    title: "옆 이동 막대(뼈대)",
+    group,
+    load: () => import("../_demos/side-nav"),
+  },
+  {
     no: "120",
     slug: "prev-next",
     name: "PrevNext",

@@ -523,6 +523,211 @@
     }
   }
 
+  /* 81 옆 이동 막대 — 대런 어드민의 고정 값: 256 · 72 · 항목 40 · 모서리 8 · 좌우 12 · 사이 12 · 14/20 500 · 아이콘 20 */
+  .kui-side-nav {
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    width: 256px;
+    overflow: hidden;
+    border-inline-end: 1px solid var(--chrome-line);
+    background: var(--background);
+    transition: width 0.2s;
+  }
+  .kui-side-nav[data-rail] {
+    width: 72px;
+  }
+  .kui-side-trigger,
+  .kui-side-rail-toggle {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-side-panel {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 256px;
+    min-height: 100%;
+    background: var(--background);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .kui-side-panel[data-rail] {
+    width: 72px;
+  }
+  .kui-side-panel[data-fill] {
+    width: 100%;
+  }
+  .kui-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    height: calc(var(--kui-c-h) + var(--kui-gut) * 1.5);
+    padding-inline: 24px;
+    border-bottom: 1px solid var(--chrome-line);
+    white-space: nowrap;
+  }
+  .kui-side-panel[data-rail] .kui-side-brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .kui-side-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .kui-side-panel[data-rail] .kui-side-scroll {
+    padding-inline: 12px;
+  }
+  .kui-side-group + .kui-side-group {
+    margin-top: 24px;
+  }
+  .kui-side-panel[data-rail] .kui-side-group + .kui-side-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--chrome-line);
+  }
+  .kui-side-group-title {
+    margin: 0 0 4px;
+    padding-inline: 8px;
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .kui-side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-side-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--nav-foreground);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: var(--kui-weight-control);
+    text-align: start;
+    text-decoration: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+    cursor: pointer;
+  }
+  .kui-side-item:hover {
+    background: var(--hover);
+  }
+  .kui-side-item[aria-disabled="true"] {
+    cursor: default;
+  }
+  .kui-side-item:focus-visible,
+  .kui-side-item[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-side-panel[data-rail] .kui-side-item {
+    justify-content: center;
+  }
+  .kui-side-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--nav-icon);
+  }
+  .kui-side-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .kui-side-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-side-chevron {
+    flex: none;
+    color: var(--nav-icon);
+    transition: rotate 0.15s;
+  }
+  .kui-side-item[aria-expanded="true"] .kui-side-chevron {
+    rotate: 90deg;
+  }
+  .kui-side-item[aria-current="page"] {
+    background: var(--nav-active);
+  }
+  /* 글 · 아이콘은 견본의 마지막 값(부품.css:317 — 316의 --link를 덮는다). --link는 --nav-active 위 4.38로 AA에 못 미친다(잼) */
+  .kui-side-item[aria-current],
+  .kui-side-item[aria-current] .kui-side-icon,
+  .kui-side-item[aria-current] .kui-side-chevron {
+    color: var(--accent-soft-foreground);
+  }
+  /* 지금 위치의 왼쪽 띠 — 판 왼쪽 끝(펼침 -16 · 접힘 -12 · 하위 -48) */
+  .kui-side-item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: -16px;
+    width: 2px;
+    background: var(--accent);
+  }
+  .kui-side-panel[data-rail] .kui-side-item[aria-current="page"]::before {
+    inset-inline-start: -12px;
+  }
+  .kui-side-sub .kui-side-item[aria-current="page"]::before {
+    inset-inline-start: -48px;
+  }
+  .kui-side-branch {
+    border: 0;
+  }
+  /* 펼친 칸은 넘침을 자른다 — 왼쪽 띠가 보이게 칸을 판 왼쪽 끝까지 넓힌다 */
+  .kui-side-sub {
+    margin-inline-start: -16px;
+    padding-inline-start: 16px;
+  }
+  .kui-side-list[data-sub] {
+    padding-inline-start: 32px;
+    padding-top: 2px;
+  }
+  .kui-side-foot {
+    flex: none;
+    padding: 8px 12px;
+    border-top: 1px solid var(--chrome-line);
+  }
+
+  @media (forced-colors: active) {
+    .kui-side-item[aria-current="page"] {
+      border-inline-start: 2px solid Highlight;
+    }
+    .kui-side-item[aria-current="page"]::before {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-side-nav,
+    .kui-side-chevron {
+      transition: none;
+    }
+  }
+
   /* 120 앞뒤 항목 이동 — 단추는 Button, 사이 8, 가운데 글 --x 흐린 글 · 숫자 폭 고정 · 최소 64 */
   .kui-prev-next {
     display: inline-flex;

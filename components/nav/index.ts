@@ -14,6 +14,13 @@ export {
 } from "./current.ts"
 export { PrevNext, type PrevNextProps } from "./PrevNext.tsx"
 export {
+  SideNav,
+  type SideNavGroup,
+  type SideNavItem,
+  type SideNavLink,
+  type SideNavProps,
+} from "./SideNav.tsx"
+export {
   Stepper,
   type Step,
   type StepState,
