@@ -20,6 +20,8 @@ import {
 import { useScopeAttrs } from "../core/scope.tsx"
 
 let active: (() => void) | null = null
+/** 풍선으로 옮겨 가는 사이(위아래 틈) 닫지 않고 기다리는 때(ms) — WCAG 1.4.13 */
+const GRACE_MS = 100
 
 export type TooltipPlacement = "top" | "bottom" | "start" | "end"
 export type TooltipProps = {
@@ -57,22 +59,27 @@ export function Tooltip({
   const [skip, setSkip] = useState(false)
   const self = useRef<() => void>(() => {})
 
-  const stop = () => {
+  const stop = useCallback(() => {
     if (timer.current) clearTimeout(timer.current)
     timer.current = null
-  }
+  }, [])
   const open = useCallback(() => {
+    stop()
     if (!anchor.current?.firstElementChild) return
     trigger.current = anchor.current.firstElementChild
     if (active && active !== self.current) active()
     active = self.current
     setSkip(false)
     setOpen(true)
-  }, [])
+  }, [stop])
   const close = useCallback(() => {
     stop()
     setOpen(false)
-  }, [])
+  }, [stop])
+  const leave = useCallback(() => {
+    stop()
+    timer.current = setTimeout(close, GRACE_MS)
+  }, [stop, close])
 
   useEffect(() => {
     const me = () => {
@@ -85,9 +92,20 @@ export function Tooltip({
       if (active === me) active = null
       stop()
     }
-  }, [])
+  }, [stop])
 
   const shown = isOpen && !isDisabled
+  // Esc는 풍선만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 초점이 다른 곳에 있어도 닫힌다(WCAG 1.4.13)
+  useEffect(() => {
+    if (!shown) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      e.stopPropagation()
+      close()
+    }
+    document.addEventListener("keydown", onKey, true)
+    return () => document.removeEventListener("keydown", onKey, true)
+  }, [shown, close])
   const child =
     describes && shown
       ? cloneElement(children, {
@@ -103,8 +121,9 @@ export function Tooltip({
         ref={anchor}
         className="kui-tip-anchor"
         onPointerOver={(e) => {
-          if (e.pointerType === "touch" || isDisabled || isOpen) return
+          if (e.pointerType === "touch" || isDisabled) return
           stop()
+          if (isOpen) return
           if (delay <= 0) open()
           else timer.current = setTimeout(open, delay)
         }}
@@ -114,13 +133,8 @@ export function Tooltip({
             e.currentTarget.contains(e.relatedTarget)
           )
             return
-          // 풍선 위로 옮기면 닫지 않는다(WCAG 1.4.13)
-          if (
-            e.relatedTarget instanceof Element &&
-            e.relatedTarget.closest(`#${CSS.escape(id)}`)
-          )
-            return
-          close()
+          // 풍선 위로 옮기면 닫지 않는다 — 풍선의 올림이 기다림을 멈춘다
+          leave()
         }}
         onPointerDown={(e) => {
           if (opensOnTouch && e.pointerType === "touch") open()
@@ -138,27 +152,30 @@ export function Tooltip({
           )
         }}
         onBlur={close}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && isOpen) close()
-        }}
       >
         {child}
       </span>
       {shown && (
         <TooltipTriggerStateContext.Provider
-          value={{ isOpen: shown, open, close, shouldSkipAnimation: skip }}
+          value={{
+            isOpen: shown,
+            open,
+            // 스크롤(true)은 바로, 풍선에서 나간 것은 잠깐 기다린다
+            close: (now) => (now ? close() : leave()),
+            shouldSkipAnimation: skip,
+          }}
         >
           <AriaTooltip
             {...scope}
+            // 타입에는 없지만 뿌리에 적힌다(filterDOMProps)
+            {...{ id }}
             data-slot="tooltip"
             className="tooltip kui-tooltip"
             triggerRef={trigger}
             placement={placement}
             offset={offset}
           >
-            <span id={id} onPointerLeave={close}>
-              {content}
-            </span>
+            {content}
           </AriaTooltip>
         </TooltipTriggerStateContext.Provider>
       )}

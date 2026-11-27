@@ -58,4 +58,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/menu"),
   },
+  {
+    no: "63",
+    slug: "tooltip",
+    name: "Tooltip",
+    title: "도움말 풍선",
+    group,
+    load: () => import("../_demos/tooltip"),
+  },
 ]

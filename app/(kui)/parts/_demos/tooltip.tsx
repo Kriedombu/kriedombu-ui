@@ -1,0 +1,154 @@
+"use client"
+
+import { useState } from "react"
+import { Info } from "lucide-react"
+import {
+  Button,
+  ConfirmDialog,
+  FormDialog,
+  IconButton,
+  Scope,
+  Tooltip,
+  Truncate,
+} from "kriedombu-ui"
+
+import { EN60, KO60, Section } from "./_section"
+
+/** 접은 옆 메뉴의 꼴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
+function Rail({ isOpen }: { isOpen: boolean }) {
+  return (
+    <nav
+      aria-label={isOpen ? "펼친 메뉴" : "접은 메뉴"}
+      data-testid={isOpen ? "rail-open" : "rail"}
+      style={{ width: 200, height: 160, overflowY: "auto" }}
+    >
+      {Array.from({ length: 12 }, (_, i) => (
+        <Tooltip
+          key={i}
+          content={`메뉴 ${i + 1}`}
+          delay={0}
+          placement="end"
+          offset={8}
+          describes={false}
+          isDisabled={isOpen}
+        >
+          <a
+            href="#rail"
+            data-testid={`${isOpen ? "o" : "r"}${i}`}
+            style={{ display: "block", minHeight: 40 }}
+          >
+            메뉴 {i + 1}
+          </a>
+        </Tooltip>
+      ))}
+    </nav>
+  )
+}
+
+export default function TooltipDemo() {
+  const [n, setN] = useState(0)
+  return (
+    <>
+      <Section id="basic" title="아이콘 단추 · 풀이">
+        <div className="demo-row">
+          <Tooltip content="이번 달에 남은 주문 한도입니다.">
+            <Button
+              variant="outline"
+              data-testid="described"
+              onPress={() => setN((x) => x + 1)}
+            >
+              주문 한도
+            </Button>
+          </Tooltip>
+          <output data-testid="pressed">{n}</output>
+          <IconButton
+            label="한도 설명"
+            icon={<Info />}
+            variant="ghost"
+            data-testid="named"
+          />
+          <Tooltip content="꺼진 풍선" isDisabled>
+            <Button variant="outline" data-testid="off">
+              꺼진 풍선
+            </Button>
+          </Tooltip>
+          <Button variant="outline" data-testid="after">
+            다음 단추
+          </Button>
+        </div>
+      </Section>
+      <Section id="sides" title="자리 넷">
+        <div className="demo-row" style={{ justifyContent: "center" }}>
+          {(["top", "bottom", "start", "end"] as const).map((p) => (
+            <Tooltip key={p} content={`${p} 자리`} placement={p}>
+              <Button variant="outline" data-testid={`side-${p}`}>
+                {p}
+              </Button>
+            </Tooltip>
+          ))}
+        </div>
+      </Section>
+      <Section id="rail" title="접은 메뉴 · 펼친 메뉴">
+        <div className="demo-row">
+          <Rail isOpen={false} />
+          <Rail isOpen />
+        </div>
+      </Section>
+      <Section id="cut" title="잘린 글">
+        <div className="demo-col" style={{ maxWidth: 200 }}>
+          <Truncate data-testid="cut">{KO60}</Truncate>
+          <Truncate data-testid="uncut">짧은 글</Truncate>
+        </div>
+      </Section>
+      <Section id="long" title="긴 글">
+        <div className="demo-row">
+          <Tooltip content={`${KO60} ${EN60}`}>
+            <Button variant="outline" data-testid="long">
+              긴 풍선
+            </Button>
+          </Tooltip>
+        </div>
+      </Section>
+      <Section id="dialogs" title="풍선이 달린 단추로 여는 창 · 창 안의 풍선">
+        <div className="demo-row">
+          <ConfirmDialog
+            trigger={
+              <IconButton
+                label="삭제"
+                icon={<Info />}
+                data-testid="open-dialog"
+              />
+            }
+            title="삭제하시겠습니까?"
+            action="삭제"
+            onConfirm={() => {}}
+          />
+          <FormDialog
+            kind="info"
+            trigger={
+              <Button variant="outline" data-testid="open-info">
+                안내
+              </Button>
+            }
+            title="안내"
+          >
+            <IconButton
+              label="창 안 설명"
+              icon={<Info />}
+              data-testid="in-dialog"
+            />
+          </FormDialog>
+        </div>
+      </Section>
+      <Section id="scope" title="넉넉 · 다크 구역">
+        <Scope density="roomy" radius="up" mode="dark">
+          <Tooltip content="구역의 풍선">
+            <Button variant="outline" data-testid="scoped">
+              구역
+            </Button>
+          </Tooltip>
+        </Scope>
+      </Section>
+    </>
+  )
+}
