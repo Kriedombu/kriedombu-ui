@@ -37,3 +37,11 @@ export {
   type LatestFoldItem,
   type LatestFoldProps,
 } from "./Disclosure.tsx"
+export {
+  EditableSection,
+  EditableSections,
+  HiddenValue,
+  type EditFormState,
+  type EditResult,
+  type EditableSectionProps,
+} from "./EditableSection.tsx"

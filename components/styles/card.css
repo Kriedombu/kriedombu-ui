@@ -985,4 +985,51 @@
       text-decoration: none !important;
     }
   }
+
+  /* 53 EditableSection — 48의 판. 머리(제목) · 겹친 동작 자리 · 아래(설명 → 알림 → 보기/폼). 머리 줄 사이 16 · 구역 안 사이 --card-p.
+     DOM은 제목 → 칸 → 단추, 단추 자리는 격자로 머리 오른쪽에 둔다 */
+  .kui-panel.kui-edit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: var(--kui-card-p) 16px;
+  }
+  .kui-edit-head {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--kui-c-h);
+  }
+  .kui-edit-actions {
+    grid-area: 1 / 2;
+    display: inline-grid;
+    align-items: center;
+    justify-items: end;
+  }
+  .kui-edit-actions > span {
+    grid-area: 1 / 1;
+    display: flex;
+    gap: 8px;
+  }
+  .kui-edit-actions > [data-off] {
+    visibility: hidden;
+  }
+  .kui-edit-rest {
+    grid-area: 2 / 1 / auto / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-card-p);
+    min-width: 0;
+  }
+  .kui-edit-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-hidden-value {
+    color: var(--muted);
+  }
 }

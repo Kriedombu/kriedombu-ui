@@ -43,6 +43,14 @@ export const CARD: Part[] = [
     load: () => import("../_demos/stat-tiles"),
   },
   {
+    no: "53",
+    slug: "editable-section",
+    name: "EditableSection · EditableSections",
+    title: "제자리 고치는 구역",
+    group,
+    load: () => import("../_demos/editable-section"),
+  },
+  {
     no: "54",
     slug: "summary-panel",
     name: "SummaryPanel · AsidePanel · ActivityPanel",
