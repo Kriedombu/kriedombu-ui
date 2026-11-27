@@ -39,7 +39,8 @@
     "check:common": "node scripts/check-common.mjs",
     "check:copies": "node scripts/check-copies.mjs",
     "check:classes": "node scripts/check-classes.mjs",
-    "check:token-values": "node scripts/check-token-values.mjs"
+    "check:token-values": "node scripts/check-token-values.mjs",
+    "check:has": "node scripts/check-has.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
