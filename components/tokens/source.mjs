@@ -52,6 +52,9 @@ export const RADIUS = {
     "dlg-r": [12, 16, 16],
   },
 }
+// 간격 단계 — 밀도와 상관없는 고정 단계. 값은 Radix Themes 3.2.1 `--space-1..9`(배율 100%) = S0에서 승인한 「간격」(research/s0/토큰.json)
+//   부품 CSS의 단계 안 숫자는 이 토큰으로 쓴다(05 「사람이 정한 것」 간격 토큰 2026-11-27). 단계 밖 값은 check:token-values 허용 목록(자리마다 견본 근거)
+export const SPACE = [4, 8, 12, 16, 24, 32, 40, 48, 64]
 // 밀도와 상관없는 것 — 층은 기초-나머지 2, 폭은 기초 9, 움직임은 명세의 값
 export const FIXED = {
   "z-sticky": [30, "number"],

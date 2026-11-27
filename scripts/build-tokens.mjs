@@ -1,7 +1,13 @@
 // 토큰 원본(components/tokens/source.mjs) → components/styles/tokens.css · components/tokens/tokens.json(DTCG 2025.10). --check면 같은지만 본다
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 
-import { DENSITIES, FIXED, RADIUS, SIZE } from "../components/tokens/source.mjs"
+import {
+  DENSITIES,
+  FIXED,
+  RADIUS,
+  SIZE,
+  SPACE,
+} from "../components/tokens/source.mjs"
 
 const px = (v) => `${v}px`
 const decl = (o, i) =>
@@ -14,6 +20,7 @@ let css = `/* 만들어진 파일 — 원본은 components/tokens/source.mjs, �
 ${Object.entries(FIXED)
   .map(([k, [v, t]]) => `    --kui-${k}: ${t === "px" ? px(v) : v};`)
   .join("\n")}
+${SPACE.map((v, i) => `    --kui-space-${i + 1}: ${px(v)};`).join("\n")}
     --kui-header-h: 4rem;
     --kui-float-h: 0px;
     --kui-top-h: 0px;
@@ -46,6 +53,7 @@ const json = {
   density: {},
   radius: {},
   fixed: {},
+  space: Object.fromEntries(SPACE.map((v, i) => [`space-${i + 1}`, dim(v)])),
 }
 DENSITIES.forEach((d, i) => {
   json.density[d] = Object.fromEntries(
@@ -73,6 +81,14 @@ if (process.argv.includes("--check")) {
       Object.values(s0[g] ?? {}).map((x) => x.$value?.value)
     )
   )
+  // 간격 단계는 S0에서 승인한 「간격」(Radix --space-1..9)과 같아야 한다
+  const s0space = Object.entries(s0["간격"] ?? {})
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([, x]) => x.$value?.value)
+  if (JSON.stringify(s0space) !== JSON.stringify(SPACE))
+    bad.push([
+      `간격 단계가 승인한 값과 다르다 — ${SPACE.join(" · ")} ≠ ${s0space.join(" · ")}`,
+    ])
   const s0css = readFileSync("research/s0/미리보기/토큰.css", "utf8")
   DENSITIES.forEach((_, i) => {
     const line = s0css
