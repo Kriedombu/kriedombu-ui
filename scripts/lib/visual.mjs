@@ -32,7 +32,10 @@ export const SHA_FILE = path.join(BASE_DIR, "기준.sha256.json")
 /** 다시 찍은 기준 그림의 기본 자리(.gitignore) — `pnpm visual:baseline`이 쓴다. check:visual은 VISUAL_TMP/기준에 찍는다 */
 export const BAKE_DIR = path.join(BASE_DIR, "찍음")
 export const MANIFEST = "목록.json"
-export const SAMPLE_HTML = path.join(REPO, "부품-견본.html")
+/** 승인한 견본 — VISUAL_SAMPLE=<파일>이면 그 사본(위반 주입: 사본을 한 글자 바꿔 「기준이 흔들림」을 재는 데만 쓴다) */
+export const SAMPLE_HTML = process.env.VISUAL_SAMPLE
+  ? path.resolve(process.env.VISUAL_SAMPLE)
+  : path.join(REPO, "부품-견본.html")
 const FONT_CSS = path.join(
   REPO,
   "node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
