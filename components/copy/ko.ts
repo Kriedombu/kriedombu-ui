@@ -399,7 +399,7 @@ export const ko = {
     failedBody: "잠시 뒤 다시 시도해 주십시오.",
     refresh: "화면 새로고침",
   },
-  empty: { reset: "필터 초기화", firstPage: "첫 페이지로" },
+  empty: { reset: "필터 초기화", firstPage: "첫 페이지로", value: "값 없음" },
   errorState: {
     "404": {
       title: "페이지를 찾을 수 없습니다",
@@ -426,7 +426,15 @@ export const ko = {
     label: "불러오는 중입니다",
     of: (what: string) => `${what} 불러오는 중입니다.`,
   },
-  nav: { loading: "페이지를 불러오는 중입니다" },
+  nav: {
+    loading: "페이지를 불러오는 중입니다",
+    main: "주 메뉴",
+    open: "메뉴 열기",
+    close: "메뉴 닫기",
+    dialog: "메뉴",
+    collapse: "메뉴 접기",
+    expand: "메뉴 펼치기",
+  },
   progress: { uploading: (name: string) => `${name} 올리는 중` },
   busyNote: {
     steps: (a: number, b: number) => `${b}단계 가운데 ${a}단계`,
@@ -437,6 +445,24 @@ export const ko = {
   mark: { yes: "있음", no: "없음" },
   // ── 50 끝
   // ── 60 이동 · 글
+  breadcrumb: "현재 위치",
+  stepper: {
+    label: "진행 단계",
+    done: "완료",
+    now: "지금",
+    error: "확인 필요",
+    todo: "아직",
+  },
+  prevNext: {
+    label: "항목 이동",
+    prev: "이전",
+    next: "다음",
+    of: (value: number, total: number) => `${n(value)} / ${n(total)}`,
+  },
+  footer: { label: "하단 메뉴" },
+  userMenu: "사용자 메뉴",
+  price: { won: (value: number) => `${n(value)}원` },
+  quote: { gone: "원문이 삭제되었습니다." },
   // ── 60 끝
   // ── 70 화면 틀
   // ── 70 끝

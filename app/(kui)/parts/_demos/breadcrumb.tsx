@@ -1,0 +1,107 @@
+"use client"
+
+import { useState } from "react"
+import { Breadcrumb, Button, SetCrumb } from "kriedombu-ui"
+
+import { KO60, Section } from "./_section"
+
+const NAME28 = "가나다라마바사아자차카타파하가나다라마바사아자차카타파하" // 28자
+const NAME29 = `${NAME28}하`
+
+export default function BreadcrumbDemo() {
+  const [crumb, setCrumb] = useState(false)
+  return (
+    <>
+      <Section id="page" title="본문 위(page)">
+        <Breadcrumb
+          data-testid="page"
+          items={[
+            { label: "홈", href: "/parts/breadcrumb?at=home" },
+            { label: "상품", href: "/parts/button" },
+            { label: "다크 로스트 원두 1kg" },
+          ]}
+        />
+      </Section>
+      <Section id="bar" title="상단바(bar) — 28 · 29자">
+        <div className="demo-col">
+          <div className="demo-box" style={{ display: "flex" }}>
+            <Breadcrumb
+              data-testid="bar28"
+              placement="bar"
+              items={[
+                { label: "홈", href: "/parts/breadcrumb?at=home" },
+                { label: "거래처", href: "/parts/breadcrumb?at=list" },
+                { label: NAME28 },
+              ]}
+            />
+          </div>
+          <div className="demo-box" style={{ display: "flex" }}>
+            <Breadcrumb
+              data-testid="bar29"
+              placement="bar"
+              items={[
+                { label: "홈", href: "/parts/breadcrumb?at=home" },
+                { label: "거래처", href: "/parts/breadcrumb?at=list" },
+                { label: NAME29 },
+              ]}
+            />
+          </div>
+        </div>
+      </Section>
+      <Section id="narrow" title="상단바 360 · 320">
+        <div className="demo-scroll" data-scroll-x="">
+          {[360, 320].map((w) => (
+            <div
+              key={w}
+              className="demo-box"
+              style={{ width: w, display: "flex" }}
+            >
+              <Breadcrumb
+                data-testid={`bar-${w}`}
+                placement="bar"
+                items={[
+                  { label: "홈", href: "/parts/breadcrumb?at=home" },
+                  { label: "주문", href: "/parts/breadcrumb?at=orders" },
+                  { label: KO60 },
+                ]}
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="set" title="SetCrumb — 화면이 정한 마지막 칸">
+        <div className="demo-box" style={{ display: "flex" }}>
+          <Breadcrumb
+            data-testid="set"
+            placement="bar"
+            items={[
+              { label: "홈", href: "/parts/breadcrumb?at=home" },
+              { label: "거래처", href: "/parts/breadcrumb?at=list" },
+              { label: "상세" },
+            ]}
+          />
+        </div>
+        {crumb && <SetCrumb label="A-012 한빛식품" />}
+        <div>
+          <Button
+            variant="outline"
+            data-testid="toggle"
+            onPress={() => setCrumb((v) => !v)}
+          >
+            {crumb ? "SetCrumb 떼기" : "SetCrumb 붙이기"}
+          </Button>
+        </div>
+      </Section>
+      <Section id="long" title="긴 이름이 여럿(page)">
+        <Breadcrumb
+          data-testid="long"
+          items={[
+            { label: "홈", href: "/parts/breadcrumb?at=home" },
+            { label: KO60, href: "/parts/breadcrumb?at=a" },
+            { label: KO60 },
+          ]}
+        />
+      </Section>
+    </>
+  )
+}

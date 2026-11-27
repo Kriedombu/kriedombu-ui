@@ -1,16 +1,21 @@
 "use client"
 
-// 자르기(명세 85 · 05 30-1) — 잘렸을 때만 풍선. 초점을 받는 요소 안이 아니면 Tab으로도 닿는다. title은 쓰지 않는다
-import { useEffect, useRef, useState } from "react"
+// 85 자르기 · 줄바꿈(명세 60의 85 · 05 30-1 · 60-5) — 잘렸을 때만 풍선(63). 초점을 받는 요소 안이 아니면 Tab으로도 닿는다.
+// title 속성은 쓰지 않는다(키보드로 볼 수 없고 화면 읽기가 두 번 읽는다). 자른 글 전체가 이름으로 읽힌다(보이는 것만 잘림)
+// 원본: 어드민 kit/data-table.tsx:331-344 · 웹 app/globals.css:158-163 · product-card.tsx:170 · 견본 견본.jsx:184
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 
 export type TruncateProps = DomProps & {
   children: string
+  /** 2 이상이면 그 줄 수에서 자른다 */
   lines?: number
-  /** 표 칸의 최대 폭 */
+  /** 표 칸의 최대 폭(대런은 칸마다 8-18rem) */
   maxWidth?: string
+  /** 풍선 글 — 기본은 children, null이면 풍선을 달지 않는다(초점 자리도 없음) */
+  title?: string | null
   /** 링크 · 단추 안에 있으면 false — 감싼 것이 초점을 받는다 */
   isFocusable?: boolean
 }
@@ -19,6 +24,7 @@ export function Truncate({
   children,
   lines = 1,
   maxWidth,
+  title,
   isFocusable = true,
   ...rest
 }: TruncateProps) {
@@ -39,11 +45,13 @@ export function Truncate({
     void document.fonts?.ready.then(measure)
     return () => ro.disconnect()
   }, [children, lines])
+  const tip = title === null ? null : (title ?? children)
+  const hasTip = cut && tip !== null
   return (
     <Tooltip
-      content={children}
+      content={tip}
       describes={false}
-      isDisabled={!cut}
+      isDisabled={!hasTip}
       opensOnTouch={isFocusable}
     >
       <span
@@ -54,7 +62,7 @@ export function Truncate({
         className="kui-truncate"
         style={{ maxWidth, WebkitLineClamp: lines > 1 ? lines : undefined }}
         data-lines={lines > 1 ? "many" : "one"}
-        tabIndex={cut && isFocusable ? 0 : undefined}
+        tabIndex={hasTip && isFocusable ? 0 : undefined}
       >
         {children}
       </span>
@@ -62,11 +70,11 @@ export function Truncate({
   )
 }
 
-/** 넘치는 낱말을 칸 안에서 끊는다 */
+/** 넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
 export function Wrap({
   children,
   ...rest
-}: DomProps & { children: React.ReactNode }) {
+}: DomProps & { children: ReactNode }) {
   return (
     <span {...domProps(rest)} data-slot="wrap" className="kui-wrap">
       {children}
