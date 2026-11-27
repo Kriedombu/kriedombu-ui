@@ -319,4 +319,26 @@
       border-top-color: GrayText;
     }
   }
+
+  /* 120 앞뒤 항목 이동 — 단추는 Button, 사이 8, 가운데 글 --x 흐린 글 · 숫자 폭 고정 · 최소 64 */
+  .kui-prev-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .kui-prev-next-of {
+    min-width: 64px;
+    border-radius: 2px;
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .kui-prev-next-off {
+    display: inline-flex;
+    visibility: hidden;
+  }
 }

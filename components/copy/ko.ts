@@ -445,6 +445,12 @@ export const ko = {
     error: "확인 필요",
     todo: "아직",
   },
+  prevNext: {
+    label: "항목 이동",
+    prev: "이전",
+    next: "다음",
+    of: (value: number, total: number) => `${n(value)} / ${n(total)}`,
+  },
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
   // ── 60 끝

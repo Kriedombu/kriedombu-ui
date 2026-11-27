@@ -34,4 +34,12 @@ export const NAV: Part[] = [
     group,
     load: () => import("../_demos/stepper"),
   },
+  {
+    no: "120",
+    slug: "prev-next",
+    name: "PrevNext",
+    title: "앞뒤 항목 이동",
+    group,
+    load: () => import("../_demos/prev-next"),
+  },
 ]
