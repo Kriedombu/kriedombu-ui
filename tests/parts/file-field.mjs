@@ -10,6 +10,24 @@ import {
 
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
+/**
+ * 파일 창 — 시험 내내 가로채기를 켜 둔다. waitForEvent마다 켜고 끄면 끄는 일과 켜는 일이 다음 누름과 엇갈려
+ * 창을 놓친다(부하에서 30초 기다림). by(act)는 act 뒤 창이 하나 오고 0.15초 동안 더 오지 않는지 본다
+ */
+const choosers = (t) => {
+  let seen = 0
+  t.page.on("filechooser", () => seen++)
+  return {
+    async by(act, what) {
+      const n = seen
+      await act()
+      const until = Date.now() + 10000
+      while (seen === n && Date.now() < until) await t.wait(20)
+      await t.wait(150)
+      t.eq(seen - n, 1, `${what} 창 하나`)
+    },
+  }
+}
 const zone = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-file-zone`)
 const status = (t, id) =>
   t.$(`[data-testid="${id}"] .kui-file-status`).textContent()
@@ -55,6 +73,7 @@ export default {
   tests: {
     "UC-20-01 칸 어디를 눌러도 파일 창 하나 · 고른 앞뒤 칸 폭 · 최소 높이 58 · 66 · 74 · 단추 폭 그대로":
       async (t) => {
+        const files = choosers(t)
         for (const [d, h] of [
           ["compact", 58],
           ["regular", 66],
@@ -75,10 +94,7 @@ export default {
             [z.x + z.width / 2, z.y + h / 2],
             [b.x + b.w / 2, b.y + b.h / 2],
           ]) {
-            const c = t.page.waitForEvent("filechooser")
-            await t.page.mouse.click(x, y)
-            const chooser = await c
-            t.ok(chooser, `${d} 창`)
+            await files.by(() => t.page.mouse.click(x, y), d)
           }
           await input(t, "a").setInputFiles(pdf())
           await t.wait(60)
@@ -257,13 +273,12 @@ export default {
         t.ok(await active(remove(t, "a")), "×")
         await t.page.keyboard.press(`Shift+${tab}`)
         t.ok(await active(input(t, "a")), "입력으로")
+        const files = choosers(t)
         for (const k of ["Space", "Enter"]) {
           // 웹킷 · 파이어폭스의 Enter는 엔진마다 다르다 — 브라우저 기본 그대로
           if (k === "Enter" && t.engine !== "chromium") continue
-          const c = t.page.waitForEvent("filechooser", { timeout: 5000 })
           await input(t, "a").focus()
-          await t.page.keyboard.press(k)
-          t.ok(await c, k)
+          await files.by(() => t.page.keyboard.press(k), k)
         }
         t.eq(
           await input(t, "a").evaluate((x) =>

@@ -409,6 +409,39 @@ const checkbox = {
 const radio = {
   slug: "radio-group",
   tests: {
+    "05 20-5 붙기 전에 누른 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+      async (t) => {
+        const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
+        await beforeHydration(t, "radio-group", async () => {
+          await press('[data-testid="early"] input[value="pickup"]')
+          await press('[data-testid="early-u"] input[value="pickup"]')
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          "pickup|1",
+          "조절됨 — 알림 한 번"
+        )
+        t.ok(
+          await on(t, '[data-testid="early"] input[value="pickup"]'),
+          "조절됨 — 켜짐"
+        )
+        t.ok(
+          await on(t, '[data-testid="early-u"] input[value="pickup"]'),
+          "조절 안 됨 — 켜짐"
+        )
+        // 붙은 뒤 누름은 이어받은 값에서 시작
+        await t.$(row("early", 0)).click()
+        t.eq(await t.$("@early-out").textContent(), "parcel|2", "이어짐")
+        await t.$(row("early-u", 0)).click()
+        t.ok(
+          !(await on(t, '[data-testid="early-u"] input[value="pickup"]')),
+          "조절 안 됨 — 이어짐(앞 보기 꺼짐)"
+        )
+        t.ok(
+          await on(t, '[data-testid="early-u"] input[value="parcel"]'),
+          "조절 안 됨 — 이어짐(새 보기 켜짐)"
+        )
+      },
     "UC-29-01 안 고른 묶음 → 글을 누르면 그것만 · 원 16 · 점 6 · 색": async (
       t
     ) => {
@@ -650,6 +683,45 @@ const radio = {
 const choiceCard = {
   slug: "choice-card",
   tests: {
+    "05 20-5 붙기 전에 누른 카드 — 하나 · 여럿 모두 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+      async (t) => {
+        const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
+        await beforeHydration(t, "choice-card", async () => {
+          await press('[data-testid="early"] input[value="card"]')
+          await press('[data-testid="early-u"] input[value="card"]')
+          await press('[data-testid="early-m"] input[value="card"]')
+          await press('[data-testid="early-mu"] input[value="card"]')
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          "card|1",
+          "하나 조절됨 — 알림 한 번"
+        )
+        t.eq(
+          await t.$("@early-m-out").textContent(),
+          "card|1",
+          "여럿 조절됨 — 알림 한 번"
+        )
+        for (const id of ["early", "early-u", "early-m", "early-mu"])
+          t.ok(
+            await on(t, `[data-testid="${id}"] input[value="card"]`),
+            `${id} — 켜짐`
+          )
+        // 붙은 뒤 누름은 이어받은 값에서 시작
+        await t.$(card("early", 0)).click()
+        t.eq(await t.$("@early-out").textContent(), "month|2", "하나 — 이어짐")
+        await t.$(card("early-m", 0)).click()
+        t.eq(
+          await t.$("@early-m-out").textContent(),
+          "card,month|2",
+          "여럿 — 이어짐"
+        )
+        await t.$(card("early-mu", 1)).click()
+        t.ok(
+          !(await on(t, '[data-testid="early-mu"] input[value="card"]')),
+          "여럿 조절 안 됨 — 이어짐(다시 누르면 꺼짐)"
+        )
+      },
     "UC-30-01 카드 빈자리를 눌러도 선택 · 선 accent 1 + 안쪽 1 · 크기 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {
@@ -908,6 +980,26 @@ const choiceCard = {
 const sw = {
   slug: "switch",
   tests: {
+    "05 20-5 붙기 전에 누른 스위치 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
+      async (t) => {
+        const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
+        await beforeHydration(t, "switch", async () => {
+          await press(input("early"))
+          await press(input("early-u"))
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          "true|1",
+          "조절됨 — 알림 한 번"
+        )
+        t.ok(await on(t, input("early")), "조절됨 — 켜짐")
+        t.ok(await on(t, input("early-u")), "조절 안 됨 — 켜짐")
+        // 붙은 뒤 누름은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
+        await t.$('[data-testid="early"] .kui-switch-row').click()
+        t.eq(await t.$("@early-out").textContent(), "false|2", "이어짐")
+        await t.$('[data-testid="early-u"] .kui-switch-row').click()
+        t.ok(!(await on(t, input("early-u"))), "조절 안 됨 — 이어짐")
+      },
     "UC-34-01 글과 손잡이가 바로 뒤집음 · 색 · 40×20 · 크기 변화 0": async (
       t
     ) => {

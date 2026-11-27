@@ -6,6 +6,7 @@ import {
   destinationCheck,
   hydrated,
   stateTests,
+  topBarWritten,
   until,
 } from "./_lib.mjs"
 
@@ -147,6 +148,7 @@ export default {
         for (const w of [375, 320]) {
           await t.page.setViewportSize({ width: w, height: 667 })
           await t.open({ state: "long" })
+          await topBarWritten(t)
           const m = await t.page.evaluate(() => ({
             x:
               document.documentElement.scrollWidth -

@@ -6,6 +6,7 @@ import {
   destinationCheck,
   historyLength,
   hydrated,
+  scrolledTo,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -210,8 +211,7 @@ export default {
           "칩"
         )
         await hydrated(t, `${CARDS} a`)
-        await t.page.evaluate(() => window.scrollTo(0, 300))
-        await t.wait(200)
+        await scrolledTo(t, 300)
         const at = await t.page.evaluate(() => scrollY)
         await t.page.locator(`${CARDS} a`).first().click()
         await t.page.waitForURL(/\/screens\/products\/p\d+/)

@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
+import { useEarlyChecked } from "./use-early.ts"
 
 export type SwitchProps = DomProps & {
   /** 켜짐과 꺼짐이 같은 글(「알림 받기」) */
@@ -41,6 +42,8 @@ export function Switch({
 }: SwitchProps) {
   const [on, setOn] = useControlled(isSelected, defaultSelected, onChange)
   const inputRef = useInputAttrs({ isTarget: true })
+  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5)
+  useEarlyChecked(inputRef, on, setOn)
   return (
     <HeroSwitch
       {...domProps(rest)}

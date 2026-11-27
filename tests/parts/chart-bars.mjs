@@ -95,8 +95,8 @@ export default {
             await t.token("@weeks", "sel"),
             "띠 sel"
           )
-          // 자리 옮김(0.1초)이 끝난 뒤
-          await t.page.waitForTimeout(250)
+          // 자리 옮김(0.1초)이 끝난 뒤 — 시각을 세지 않고 움직임이 멈추기를
+          await t.still(q("weeks", '[data-slot="chart-tip"]'))
           const tip = await t.rect(q("weeks", '[data-slot="chart-tip"]'))
           t.ok(
             inside(tip, plot),

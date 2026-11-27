@@ -59,13 +59,20 @@ export default function OTPFieldDemo() {
             const form = e.currentTarget
             setError("")
             setBusy(true)
-            setTimeout(() => {
+            const reject = () => {
               flushSync(() => {
                 setBusy(false)
                 setError("인증번호가 맞지 않습니다.")
               })
               focusFirstError(form)
-            }, 600)
+            }
+            // 시험이 거절하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.6초가 시험보다 먼저 끝나던 것
+            const w = window as Window & {
+              __kuiHold?: boolean
+              __kuiReject?: () => void
+            }
+            if (w.__kuiHold) w.__kuiReject = reject
+            else setTimeout(reject, 600)
           }}
         >
           <OTPField

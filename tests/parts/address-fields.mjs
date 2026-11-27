@@ -24,7 +24,11 @@ export default {
       async (t) => {
         await t.open()
         await t.$("@save").click()
-        await t.wait(100)
+        await t.page.waitForFunction(() =>
+          document.querySelector(
+            '[data-testid="a"] [data-part="zip"] .kui-field-note[data-kind="error"]'
+          )
+        )
         t.eq(
           await errs(t, "a", "zip"),
           ["「우편번호 검색」으로 우편번호를 넣어 주십시오(숫자 5자리)."],
@@ -32,23 +36,57 @@ export default {
         )
         await input(t, "a", "detail").fill("302호")
         const w = (await btn(t, "a").boundingBox()).width
+        // 처리 중(창이 뜨기 전 0.3초)을 시각이 아니라 바뀐 그대로 적는다 — 부하에서 0.1초 뒤에 재면 이미 창이 떠 풀려 있었다
+        await btn(t, "a").evaluate((b) => {
+          window.__busy = []
+          new MutationObserver(() =>
+            window.__busy.push([
+              b.getAttribute("aria-disabled"),
+              b.getBoundingClientRect().width,
+              Boolean(document.querySelector('[data-testid="dialog"]')),
+            ])
+          ).observe(b, { attributes: true, attributeFilter: ["aria-disabled"] })
+        })
         await btn(t, "a").click()
-        await t.wait(100)
-        t.eq(await btn(t, "a").getAttribute("aria-disabled"), "true", "처리 중")
-        t.eq((await btn(t, "a").boundingBox()).width, w, "폭")
         await dialog(t).waitFor()
+        await t.page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-testid="a"] .kui-address-side .kui-button')
+              ?.getAttribute("aria-disabled") !== "true"
+        )
+        const busy = await t.page.evaluate(() => window.__busy)
+        const on = busy.find((x) => x[0] === "true")
+        t.ok(on && !on[2], `처리 중(창 전) ${JSON.stringify(busy)}`)
+        t.eq(on[1], w, "폭")
         t.eq(
           await btn(t, "a").getAttribute("aria-disabled"),
           null,
           "창이 뜨면 풀림"
         )
+        // 상세 주소에 초점이 오는 때 창이 아직 있었는지 적는다(창은 고른 뒤 0.15초에 사라짐)
+        await input(t, "a", "detail").evaluate((x) => {
+          window.__early = null
+          x.addEventListener(
+            "focus",
+            () =>
+              (window.__early = Boolean(
+                document.querySelector('[data-testid="dialog"]')
+              )),
+            { once: true }
+          )
+        })
         await t.$("@pick-13529").click()
-        await t.wait(60)
-        t.ok(
-          !(await active(input(t, "a", "detail"))),
+        await t.page.waitForFunction(
+          () =>
+            !document.querySelector('[data-testid="dialog"]') &&
+            window.__early !== null
+        )
+        t.eq(
+          await t.page.evaluate(() => window.__early),
+          false,
           "창이 있는 동안은 기다림"
         )
-        await t.wait(400)
         t.eq(
           await value(t, "a"),
           {
@@ -65,7 +103,9 @@ export default {
           "오류 지움"
         )
         await t.$("@save").click()
-        await t.wait(100)
+        await t.page.waitForFunction(
+          () => document.querySelector('[data-testid="sent"]')?.textContent
+        )
         t.eq(
           await t.$("@sent").textContent(),
           "13529,경기도 성남시 분당구 판교로 1,302호",

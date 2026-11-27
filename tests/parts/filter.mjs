@@ -362,13 +362,14 @@ export default [
       "UC-36-06 새 탭(플랫폼 글쇠) — 원래 탭은 그대로": async (t) => {
         await t.open()
         await hydrated(t, '[data-testid="panel"] a')
-        const wait = t.page.context().waitForEvent("page", { timeout: 5000 })
+        // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음) — 부하의 파이어폭스는 탭이 생기는 데 2-20초 · 다 받는 데 11-25초가 걸렸다(잼)
+        const wait = t.page.context().waitForEvent("page")
         await t.page
           .locator('[data-testid="panel"]')
           .getByRole("link", { name: "박스 128" })
           .click({ modifiers: ["ControlOrMeta"] })
         const p = await wait
-        await p.waitForURL(/cat=box/, { timeout: 8000 })
+        await p.waitForURL(/cat=box/, { waitUntil: "commit" })
         t.ok(!/cat=/.test(t.page.url()), "원래 탭")
         await p.close()
       },

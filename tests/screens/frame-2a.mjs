@@ -196,6 +196,8 @@ export default {
           .locator('[data-slot="toast"]', { hasText: "점수를 저장했습니다" })
           .first()
         await toast.waitFor()
+        // 들어오는 움직임(올라옴)이 끝난 자리에서 잰다 — 움직이는 중에 재면 아래로 몇 px 걸쳐 있다(웹킷)
+        await t.still('[data-slot="toast"]')
         const tb = await toast.boundingBox()
         const jb = await t.$(JUMP).boundingBox()
         t.ok(

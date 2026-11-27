@@ -7,6 +7,7 @@ import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
 
 export default function SwitchDemo() {
+  const [early, setEarly] = useState({ on: false, n: 0 })
   const [on, setOn] = useState(false)
   const [n, setN] = useState(0)
   const [fail, setFail] = useState(false)
@@ -17,6 +18,22 @@ export default function SwitchDemo() {
   const [submits, setSubmits] = useState(0)
   return (
     <>
+      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+        <div className="demo-col">
+          <Switch
+            data-testid="early"
+            name="early"
+            isSelected={early.on}
+            onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}
+          >
+            알림 받기(조절됨)
+          </Switch>
+          <output data-testid="early-out">{`${early.on}|${early.n}`}</output>
+          <Switch data-testid="early-u" name="early-u">
+            광고 알림(조절 안 됨)
+          </Switch>
+        </div>
+      </Section>
       <Section id="base" title="누르는 즉시 적용">
         <div className="demo-col">
           <Switch

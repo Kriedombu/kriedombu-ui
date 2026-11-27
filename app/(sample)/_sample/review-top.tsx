@@ -8,7 +8,7 @@ export function ReviewTop({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-top-h", ref)
   return (
-    <div ref={ref} data-print-hide="">
+    <div ref={ref} data-print-hide="" data-review-top="">
       {children}
     </div>
   )
