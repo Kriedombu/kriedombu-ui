@@ -1,17 +1,17 @@
 "use client"
 
 // 화면2r ListPanel — 주소가 조건을 든다(101 useListQuery · 필터 · 정렬 · 검색 replace, 페이지 push)
-// 36 필터 단추(FilterPick)가 아직 없어 필터 자리는 31 Select(글 길이)로 채운다
+// 필터 자리는 36 필터 단추(FilterPick — 점선 · 고른 값만 · 판 아래 해제)
 import {
   ButtonLink,
   CellEnd,
   CellLink,
   DataTable,
   EmptyState,
+  FilterPick,
   ListPanel,
   Pagination,
   SearchField,
-  Select,
   SortMenu,
   StatusBadge,
   type Column,
@@ -145,12 +145,9 @@ function Screen() {
             name="q"
             action={PATH}
           />
-          <Select
+          <FilterPick
             data-testid="st"
-            aria-label="상태 필터"
-            width="fit"
-            placeholder="상태"
-            emptyOption="상태 전체"
+            label="상태"
             options={STATES.map((s) => ({ value: s, label: s }))}
             value={st || null}
             onChange={(v) => nav.set({ st: v })}

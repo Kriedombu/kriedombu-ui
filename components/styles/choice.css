@@ -860,6 +860,11 @@
     min-width: max(var(--trigger-width), 192px);
     padding: 0;
     overflow: hidden;
+    /* 열 때 줄였다 키우거나 미끄러지지 않는다(나타나기만) — 커지는 동안 보기를 누르면 react-aria가 줄을 화면에 맞추려고
+       쪽을 60px 내렸다(화면2r · 세 엔진에서 잼). 크기 변화 0(00-공통 5) */
+    --tw-enter-scale: 1;
+    --tw-enter-translate-y: 0;
+    --tw-exit-scale: 1;
   }
   .kui-filter-pick-dialog {
     max-height: inherit;

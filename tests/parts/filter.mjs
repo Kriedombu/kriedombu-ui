@@ -223,7 +223,8 @@ export default [
           t.ok(sy > 0, "내려온 자리")
           const y = (await t.rect("@bar-list")).y
           const hist = await t.page.evaluate(() => history.length)
-          await openPick(t, "bar-st")
+          // 판이 나타나는 동안 곧바로 누른다 — 커지는 움직임이 있으면 react-aria가 줄을 맞추려고 쪽을 내린다
+          await t.$(pick("bar-st")).click()
           await option(t, "배송 중").click()
           await t.page.waitForURL(/st=/)
           await t.page.waitForFunction(() =>
