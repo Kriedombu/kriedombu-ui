@@ -18,4 +18,12 @@ export const CHART: Part[] = [
     group,
     load: () => import("../_demos/chart-area-donut"),
   },
+  {
+    no: "99",
+    slug: "radar-chart",
+    name: "RadarChart · AxisBars",
+    title: "맛 그래프 · 축 막대",
+    group,
+    load: () => import("../_demos/radar-chart"),
+  },
 ]

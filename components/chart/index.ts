@@ -1,4 +1,5 @@
 export { AreaChart, type AreaChartProps, type AreaDatum } from "./AreaChart.tsx"
+export { AxisBars, type AxisBarDatum, type AxisBarsProps } from "./AxisBars.tsx"
 export { Bars, type BarDatum, type BarsProps } from "./Bars.tsx"
 export {
   ChartFrame,
@@ -13,3 +14,8 @@ export {
   type DonutChartProps,
   type DonutDatum,
 } from "./DonutChart.tsx"
+export {
+  RadarChart,
+  type RadarChartProps,
+  type RadarDatum,
+} from "./RadarChart.tsx"
