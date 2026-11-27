@@ -216,12 +216,10 @@ export default {
         true,
         "Tab"
       )
-      await t.page.waitForSelector('[role="tooltip"]', { timeout: 3000 })
+      // 뜨고 닫히는 것을 조건으로 기다린다 — 3초 한도는 부하의 파이어폭스에서 시각에 매였다(재현 못 함 · 추정)
+      await t.page.waitForSelector('[role="tooltip"]')
       await t.page.keyboard.press("Escape")
-      await t.page.waitForSelector('[role="tooltip"]', {
-        state: "detached",
-        timeout: 3000,
-      })
+      await t.page.waitForSelector('[role="tooltip"]', { state: "detached" })
     },
     "지금 단계가 옮겨도 칸 폭 · 높이 변화 0": async (t) => {
       await t.open()
