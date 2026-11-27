@@ -1,15 +1,24 @@
 // 그림 비교(첫 일 3절 표 12 · 원문 W1 :102 「상태 캡처」)의 공용 — 기준 그림(visual-baseline.mjs)과 비교 검사(check-visual.mjs)가 같은 값으로 찍는다
 //
-// 찍는 법 — 두 쪽이 같다. 이 값을 바꾸면 기준 그림을 다시 굽는다(`pnpm visual:baseline`)
+// 기준 그림은 커밋하지 않는다(05 「그림 비교 기준 그림」 2026-11-28) — 검사 때마다 레포의 부품-견본.html에서 다시 찍고,
+// 커밋한 sha256 목록(research/기준-그림/기준.sha256.json)과 바이트까지 같은지 먼저 대조한다(scripts/lib/visual-bake.mjs)
+//
+// 찍는 법 — 두 쪽이 같다. 이 값을 바꾸면 sha256 목록을 다시 승인한다(`VISUAL_APPROVE=1 pnpm visual:baseline`)
 // - 창 1280 × 800 · 기기 배율 1(scale "css") · 크로미엄(Playwright 판은 package.json) · 언어 ko-KR · 시간대 Asia/Seoul
+// - 크로미엄 인자: CPU 래스터 · 래스터 스레드 하나(launchOptions — 기본 GPU 래스터는 같은 입력에서도 귀퉁이 화소가 흔들렸다)
+// - 조합: 밀도 3(촘촘 · 보통 · 넉넉) × 테마 4(웹 · 웹 다크 · 어드민 · 어드민 다크) × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게)
+//   = 48(05 「그림 비교 범위」 2026-11-28). 견본의 모서리 「테마 기본」은 뿌리 data-r을 테마 기본값(웹 up · 어드민 base)으로 적을 뿐이라
+//   「기본」 · 「한 단계 둥글게」 둘이 덮는다(잰 것: 같은 조합의 그림 1,040장이 바이트까지 같음 — docs/게이트-기록.md)
+// - 폭 「휴대폰 360」: 견본은 창을 그대로 두고 본문 상자(.main.m360)만 max-width 360으로 좁힌다(container query가 360을 본다).
+//   우리 쪽도 같게 — 창 1280 그대로, 견본 셸(.demo-page — 견본 .main과 같은 max-width · padding · container)만 360으로 좁히는 CSS를 붙인다
 // - 시계: 2026-11-27 10:00(+09:00)에 멈춤(page.clock) — 달력 · 남은 날처럼 오늘에 매인 그림이 날마다 달라지지 않게
 // - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) + 찍을 때 animations "disabled" · 글자 커서 감춤
 // - 글꼴: 두 쪽 모두 레포의 `pretendard` 패키지(가변 · 동적 서브셋)에서 — 견본 HTML은 글꼴을 품지 않고 「Pretendard Variable」을
 //   기기에서 찾으므로, 찍을 때 같은 CSS를 붙여 기기마다 달라지지 않게 한다. 찍기 전에 document.fonts.ready + 두 프레임
 // - 소수점 자리의 요소는 찍는 동안만 정수 화소 자리로 옮긴다(shot)
 // - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게). 견본의 위 막대(.bar · 고정)는 감춘다 — 찍는 요소를 덮지 않게
-// - 견본의 밀도 · 테마는 위 막대의 단추를 눌러 바꾼다(견본 앱이 뿌리에 data-d · data-tm · data-r을 적는다). 모서리는 「테마 기본」(웹 up · 어드민 base)
-// - 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로
+// - 견본의 밀도 · 테마 · 폭 · 모서리는 위 막대의 단추를 눌러 바꾼다(견본 앱이 뿌리에 data-d · data-tm · data-r을, 본문 상자에 m360을 적는다)
+// - 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 폭 CSS(위)
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -18,6 +27,10 @@ import { pathToFileURL } from "node:url"
 export const REPO = path.resolve(import.meta.dirname, "../..")
 export const BASE_DIR = path.join(REPO, "research/기준-그림")
 export const PAIRS_FILE = path.join(BASE_DIR, "짝.json")
+/** 커밋하는 sha256 목록 — 승인한 기준 그림의 경로 · 바이트 수 · 폭 × 높이 · sha256 */
+export const SHA_FILE = path.join(BASE_DIR, "기준.sha256.json")
+/** 다시 찍은 기준 그림의 기본 자리(.gitignore) — `pnpm visual:baseline`이 쓴다. check:visual은 VISUAL_TMP/기준에 찍는다 */
+export const BAKE_DIR = path.join(BASE_DIR, "찍음")
 export const MANIFEST = "목록.json"
 export const SAMPLE_HTML = path.join(REPO, "부품-견본.html")
 const FONT_CSS = path.join(
@@ -31,45 +44,98 @@ export const DENSITIES = [
   { id: "2", name: "보통", ours: "regular" },
   { id: "3", name: "넉넉", ours: "roomy" },
 ]
-/** 견본의 테마 단추 ↔ 우리 Scope theme · mode · radius(견본 「테마 기본」 모서리) */
+/** 견본의 테마 단추 ↔ 우리 Scope theme · mode(모서리는 RADII로 따로 — 「테마 기본」은 웹 up · 어드민 base) */
 export const THEMES = [
-  { id: "web-light", label: "웹", theme: "web", mode: "light", radius: "up" },
-  {
-    id: "web-dark",
-    label: "웹 다크",
-    theme: "web",
-    mode: "dark",
-    radius: "up",
-  },
-  {
-    id: "admin-light",
-    label: "어드민",
-    theme: "admin",
-    mode: "light",
-    radius: "base",
-  },
-  {
-    id: "admin-dark",
-    label: "어드민 다크",
-    theme: "admin",
-    mode: "dark",
-    radius: "base",
-  },
+  { id: "web-light", label: "웹", theme: "web", mode: "light" },
+  { id: "web-dark", label: "웹 다크", theme: "web", mode: "dark" },
+  { id: "admin-light", label: "어드민", theme: "admin", mode: "light" },
+  { id: "admin-dark", label: "어드민 다크", theme: "admin", mode: "dark" },
+]
+/** 견본의 폭 단추 ↔ 우리 견본 셸(.demo-page)의 max-width(없으면 그대로 1200) */
+export const WIDTHS = [
+  { id: "1280", label: "넓게", max: null },
+  { id: "360", label: "휴대폰 360", max: 360 },
+]
+/** 견본의 모서리 단추 ↔ 우리 Scope radius */
+export const RADII = [
+  { id: "base", label: "기본" },
+  { id: "up", label: "한 단계 둥글게" },
+]
+/** 브라우저 띄우는 값 — 두 쪽이 같다. VISUAL_ARGS로 크로미엄 인자를 더한다(쉼표로 나눔) */
+export const launchOptions = () => ({
+  args: [
+    ...LAUNCH_ARGS,
+    ...(process.env.VISUAL_ARGS?.split(",").filter(Boolean) ?? []),
+  ],
+})
+// CPU 래스터 · 래스터 스레드 하나 · 부분 래스터 끔 — 헤드리스 크로미엄의 기본(SwiftShader GPU 래스터)은 같은 입력에서도
+// 둥근 테두리 귀퉁이 · 도는 표시의 안티에일리어싱이 ±1-3 흔들렸다(잰 것 2026-11-28: 4조합 2,080장을 세 번 찍어 16 · 18장 다름 →
+// 이 인자로 세 번 모두 같음 — docs/게이트-기록.md)
+const LAUNCH_ARGS = [
+  "--disable-gpu",
+  "--num-raster-threads=1",
+  "--disable-partial-raster",
 ]
 export const VIEWPORT = { width: 1280, height: 800 }
 export const NOW = new Date("2026-11-27T10:00:00+09:00")
 const FREEZE_CSS =
   "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"
 
-/** 환경 변수 DENSITY=촘촘,보통 · THEME=web-light 로 좁힌 조합 */
+/** 조합 하나의 이름 — 파일 이름 끝(<상태>-<이름>.png)과 결과에 쓴다 */
+export const comboKey = ({ d, t, w, r }) => `${d.name}-${t.id}-${w.id}-${r.id}`
+/** 파일 이름 끝에서 조합 이름을 떼는 꼴 */
+export const COMBO_RE = /-((촘촘|보통|넉넉)-[a-z]+-[a-z]+-\d+-[a-z]+)\.png$/
+
+/** 환경 변수 DENSITY=촘촘,보통 · THEME=web-light · WIDTH=360 · RADIUS=base 로 좁힌 조합(길면 묶음으로 나눠 돌린다).
+ *  COMBOS=<처음>-<끝>(1부터, 48까지)으로 순서대로 놓은 조합의 구간만 고를 수도 있다 */
 export function combos() {
-  const ds = process.env.DENSITY?.split(",")
-  const ts = process.env.THEME?.split(",")
+  const pick = (name) => process.env[name]?.split(",").filter(Boolean)
+  const ds = pick("DENSITY")
+  const ts = pick("THEME")
+  const ws = pick("WIDTH")
+  const rs = pick("RADIUS")
+  for (const [name, vals, known] of [
+    ["DENSITY", ds, DENSITIES.map((x) => x.name)],
+    ["THEME", ts, THEMES.map((x) => x.id)],
+    ["WIDTH", ws, WIDTHS.map((x) => x.id)],
+    ["RADIUS", rs, RADII.map((x) => x.id)],
+  ])
+    for (const v of vals ?? [])
+      if (!known.includes(v))
+        throw new Error(`${name}=${v}는 없는 값 — ${known.join(", ")}`)
   const out = []
-  for (const d of DENSITIES)
-    for (const t of THEMES)
-      if ((!ds || ds.includes(d.name)) && (!ts || ts.includes(t.id)))
-        out.push({ d, t })
+  for (const w of WIDTHS)
+    for (const r of RADII)
+      for (const d of DENSITIES)
+        for (const t of THEMES)
+          if (
+            (!ds || ds.includes(d.name)) &&
+            (!ts || ts.includes(t.id)) &&
+            (!ws || ws.includes(w.id)) &&
+            (!rs || rs.includes(r.id))
+          )
+            out.push({ d, t, w, r })
+  const span = process.env.COMBOS?.match(/^(\d+)-(\d+)$/)
+  if (process.env.COMBOS && !span)
+    throw new Error(`COMBOS=${process.env.COMBOS} — <처음>-<끝>(예: 1-8)`)
+  return span ? out.slice(Number(span[1]) - 1, Number(span[2])) : out
+}
+
+/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 1). 조합을 페이지마다 나눠 맡긴다 — 한 조합은 한 페이지가 처음부터 끝까지 */
+export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 1) || 1)
+
+/** 조합들을 n개 일꾼에게 차례로 나눠 돌린다(돌려받는 순서는 조합 순서) */
+export async function runPool(list, n, work) {
+  const out = new Array(list.length)
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(n, list.length) }, async (_, k) => {
+      while (next < list.length) {
+        const i = next++
+        out[i] = await work(list[i], k)
+      }
+    })
+  )
   return out
 }
 
@@ -82,8 +148,12 @@ export const contextOptions = (mode = "light") => ({
   timezoneId: "Asia/Seoul",
 })
 
-/** 시계를 멈추고 움직임을 끈다 — goto 전에 부른다 */
-export async function prepare(page) {
+/** 우리 쪽 폭 CSS — 견본 셸을 견본 .m360처럼 좁힌다(넓게는 빈 글) */
+export const widthCss = (w) =>
+  w?.max ? `.demo-page{max-width:${w.max}px!important}` : ""
+
+/** 시계를 멈추고 움직임을 끈다(+ 붙일 CSS) — goto 전에 부른다 */
+export async function prepare(page, extraCss = "") {
   await page.clock.setFixedTime(NOW)
   await page.addInitScript((css) => {
     const put = () => {
@@ -94,7 +164,7 @@ export async function prepare(page) {
     }
     if (document.head) put()
     else document.addEventListener("DOMContentLoaded", put)
-  }, FREEZE_CSS)
+  }, FREEZE_CSS + extraCss)
 }
 
 /** 글꼴이 다 오고 두 프레임이 지나기를 기다린다 */
@@ -119,14 +189,15 @@ export async function openSample(page) {
   await page.addStyleTag({ content: ".bar{visibility:hidden!important}" })
 }
 
-/** 견본의 위 막대 단추로 밀도 · 테마를 바꾼다(감춘 막대라 DOM click).
- *  단추 하나씩 누르고 눌림(aria-pressed)을 기다린다 — 한꺼번에 누르면 견본 앱이 낡은 상태로 덮어쓴다 */
-export async function setSampleCombo(page, d, t) {
+/** 견본의 위 막대 단추로 밀도 · 테마 · 모서리 · 폭을 바꾼다(감춘 막대라 DOM click).
+ *  단추 하나씩 누르고 눌림(aria-pressed)을 기다린다 — 한꺼번에 누르면 견본 앱이 낡은 상태로 덮어쓴다.
+ *  모서리는 테마 뒤에 누른다(테마를 바꾸면 견본이 「테마 기본」 모서리로 돌아갈 수 있다) */
+export async function setSampleCombo(page, { d, t, w, r }) {
   const steps = [
     ["밀도", d.name],
     ["테마", t.label],
-    ["모서리", "테마 기본"],
-    ["폭", "넓게"],
+    ["모서리", r.label],
+    ["폭", w.label],
     ["보기", "전체"],
   ]
   for (const [legend, text] of steps) {
@@ -148,17 +219,19 @@ export async function setSampleCombo(page, d, t) {
     )
   }
   await page.waitForFunction(
-    ({ d, t }) =>
+    ({ d, t, r, narrow }) =>
       document.documentElement.dataset.d === d &&
-      document.documentElement.dataset.tm === t,
-    { d: d.id, t: t.id }
+      document.documentElement.dataset.tm === t &&
+      document.documentElement.dataset.r === r &&
+      !!document.querySelector(".main.m360") === narrow,
+    { d: d.id, t: t.id, r: r.id, narrow: !!w.max }
   )
   await settle(page)
 }
 
 /** 우리 쪽 부품 쪽 주소 */
-export const oursUrl = (base, slug, d, t) =>
-  `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${t.radius}`
+export const oursUrl = (base, slug, { d, t, r }) =>
+  `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${r.id}`
 
 /** 안쪽 스크롤 칸을 모두 처음 자리로 — 앞서 찍은 요소를 보이게 하려고 굴린 칸이 다음 그림에 남지 않게(찍을 때마다 부름).
  *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다) */
@@ -196,8 +269,8 @@ export async function shot(locator) {
 
 export const folderOf = (no, slug) =>
   `${no}-${slug ?? "견본만"}`.replace(/\s+/g, "")
-export const fileOf = (state, d, t) =>
-  `${state}-${d.name}-${t.id}.png`.replace(/\s+/g, "")
+export const fileOf = (state, c) =>
+  `${state}-${comboKey(c)}.png`.replace(/\s+/g, "")
 export const sha = (buf) => createHash("sha256").update(buf).digest("hex")
 
 export function readPairs() {

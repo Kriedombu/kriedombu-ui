@@ -57,3 +57,7 @@ next-env.d.ts
 # 패키지 빌드(pnpm pkg:build)와 묶음(pnpm pack) — 커밋하지 않는다
 /dist/
 *.tgz
+# 그림 비교의 기준 PNG — 커밋하지 않는다(05 2026-11-28). 검사 때 부품-견본.html에서 다시 찍고 기준.sha256.json과 대조
+/research/기준-그림/찍음/
+/research/기준-그림/*/
+/research/기준-그림/목록.json
