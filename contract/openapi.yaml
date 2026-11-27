@@ -2208,6 +2208,9 @@ x-kui:
         actions: { type: "ReactNode", required: false }
         level: { type: "1 | 2 | 3 | 4 | 5 | 6", required: false, default: "variant === \"page\" ? 1 : 2" }
         live: { type: "boolean", required: false, default: "false" }
+        overline: { type: "ReactNode", required: false }
+        inShell: { type: "boolean", required: false, default: "false" }
+        children: { type: "ReactNode", required: false }
     ErrorSummary:
       entry: "."
       source: "components/notice/ErrorSummary.tsx"

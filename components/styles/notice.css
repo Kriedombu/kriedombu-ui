@@ -380,7 +380,8 @@
   }
   .kui-empty-text,
   .kui-error-text,
-  .kui-error-code {
+  .kui-error-code,
+  .kui-error-overline {
     margin: 0;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
@@ -421,8 +422,13 @@
     container: kui / inline-size;
     min-width: 0;
   }
-  .kui-error-code {
+  .kui-error-code,
+  .kui-error-overline {
     font-variant-numeric: tabular-nums;
+  }
+  /* 덧붙임은 제 상자 없이 한 장의 칸으로 — 비면 자리도 사이도 없음 */
+  .kui-error-more {
+    display: contents;
   }
   .kui-error[data-variant="page"] {
     display: flex;
@@ -433,6 +439,10 @@
     min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
     padding: calc(var(--kui-sec) * 2) var(--kui-gut);
     background: var(--page, var(--background));
+  }
+  /* 셸 안(70 4A — 대런 어드민 result.tsx InlineResult 최소 420) */
+  .kui-error[data-variant="page"][data-in-shell] {
+    min-height: 420px;
   }
   .kui-error[data-variant="page"] > .kui-error-in {
     display: flex;

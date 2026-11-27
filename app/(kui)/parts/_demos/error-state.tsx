@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import {
+  Alert,
   BackButton,
   Button,
   ButtonLink,
@@ -13,6 +14,10 @@ import {
 import { EN60, KO60, Section } from "./_section"
 
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+/** 아무것도 그리지 않는 덧붙임(화면의 「들어오면 제목에 초점」 같은 것) — 빈 칸 · 사이가 생기지 않는지 */
+function Nothing() {
+  return null
+}
 
 export default function ErrorStateDemo() {
   const copy = useCopy()
@@ -61,6 +66,41 @@ export default function ErrorStateDemo() {
             </>
           }
         />
+      </Section>
+      <Section id="in-shell" title="셸 안 · 위 작은 글 · 덧붙임(4A 완료 꼴)">
+        <ErrorState
+          variant="page"
+          inShell
+          level={2}
+          data-testid="done"
+          overline="접수번호 A-012"
+          title="접수를 마쳤습니다"
+          description="담당자가 확인한 뒤 연락드립니다."
+          actions={
+            <>
+              <ButtonLink variant="outline" href="/">
+                {copy.back.label}
+              </ButtonLink>
+              <ButtonLink href="/">{copy.errorState.home}</ButtonLink>
+            </>
+          }
+        >
+          <Alert
+            tone="warning"
+            data-testid="done-warn"
+            title="배송이 하루 늦어질 수 있습니다"
+          />
+        </ErrorState>
+        <ErrorState
+          variant="page"
+          inShell
+          level={2}
+          code={403}
+          data-testid="shell-403"
+        >
+          <Nothing />
+        </ErrorState>
+        <ErrorState data-testid="block-over" overline="A-012" level={3} />
       </Section>
       <Section id="block" title="카드 안">
         <ErrorState

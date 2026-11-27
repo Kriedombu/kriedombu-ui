@@ -122,7 +122,7 @@ export default {
         await t.page.waitForURL(/\/checkout\/done\?id=/)
         t.eq(await historyLength(t), before, "replace")
         t.ok(
-          (await t.$('[data-slot="notice-one"]').textContent()).includes(
+          (await t.$('[data-slot="error-state"]').textContent()).includes(
             "접수번호 A-012"
           ),
           "접수번호"

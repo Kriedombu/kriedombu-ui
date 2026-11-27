@@ -1,6 +1,7 @@
 "use client"
 
 // 68 오류 · 없음 · 권한 — 대런 어드민 error-frame.tsx(page) · problem-body.tsx(block). 메시지 · 스택 · 코드값은 보이지 않는다
+// 4A 안내 한 장(70)의 완료 꼴도 이 틀 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
 import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -17,6 +18,12 @@ export type ErrorStateProps = DomProps & {
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** 나중에 생긴 실패면 role="alert" */
   live?: boolean
+  /** 제목 위 작은 글(4A 완료 꼴의 「접수번호 A-012」 — --x · muted · tabular-nums). 큰 숫자(code)와 함께 쓰지 않는다 */
+  overline?: ReactNode
+  /** page를 셸(머리글 · 옆 막대) 안에 놓을 때 — 전체 높이 대신 최소 높이 420(70 4A) */
+  inShell?: boolean
+  /** 덧붙임 — 설명 아래 · 단추 줄 위(성공 + 경고의 65 알림 · 불러오는 중의 71 등) */
+  children?: ReactNode
 }
 
 export function ErrorState({
@@ -27,6 +34,9 @@ export function ErrorState({
   actions,
   level = variant === "page" ? 1 : 2,
   live = false,
+  overline,
+  inShell = false,
+  children,
   ...rest
 }: ErrorStateProps) {
   const copy = useCopy().errorState
@@ -40,6 +50,7 @@ export function ErrorState({
       {...domProps(rest)}
       data-slot="error-state"
       data-variant={variant}
+      data-in-shell={variant === "page" && inShell ? "" : undefined}
       role={live ? "alert" : undefined}
       className="kui-error"
     >
@@ -49,11 +60,17 @@ export function ErrorState({
             {key}
           </p>
         )}
+        {overline != null && overline !== false && (
+          <p className="kui-error-overline">{overline}</p>
+        )}
         <Title className="kui-error-title">
           {key && <span className="kui-sr-only">{copy.prefix(key)}</span>}
           {title ?? known?.title ?? copy.unknown}
         </Title>
         {text && <p className="kui-error-text">{text}</p>}
+        {children != null && children !== false && (
+          <div className="kui-error-more">{children}</div>
+        )}
         {actions && <div className="kui-error-actions">{actions}</div>}
       </div>
     </section>
