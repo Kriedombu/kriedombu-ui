@@ -18,4 +18,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/form-dialog"),
   },
+  {
+    no: "58",
+    slug: "drawer",
+    name: "Drawer",
+    title: "서랍",
+    group,
+    load: () => import("../_demos/drawer"),
+  },
 ]
