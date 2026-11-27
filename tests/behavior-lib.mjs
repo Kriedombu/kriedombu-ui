@@ -14,6 +14,13 @@ export const pick = (t, id, label) => ({
   },
 })
 
+/** 주소가 정하는 보기(조절됨) — 누르기만 한다. 고른 것은 주소가 바뀐 뒤에 따라온다 */
+export const press = (t, id, label) =>
+  t.page
+    .locator(`[data-testid="${id}"]`)
+    .getByRole("radio", { name: label, exact: true })
+    .click({ force: true })
+
 /** 자바스크립트를 붙잡아 둔 채 연다 — 돌려준 함수를 부르면 놓고 붙을 때까지 기다린다 */
 export async function holdScripts(t, path, waitFor) {
   let release

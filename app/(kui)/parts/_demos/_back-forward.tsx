@@ -41,7 +41,7 @@ export function BackForwardClient() {
             set({ status: params.get("status") === "ship" ? null : "ship" })
           }
         >
-          조건 바꾸기
+          조건 변경
         </Button>
       </div>
       <DemoField label="적던 글" name="bfr-memo" />

@@ -65,7 +65,7 @@ export default function ReducedMotionDemo() {
             style={LINK}
             data-testid="to-query"
           >
-            조건 바꾸기(경로 그대로)
+            조건 변경(경로 그대로)
           </AppLink>
           <a href="#scroll-end" style={LINK} data-testid="to-hash">
             해시 이동
