@@ -1366,4 +1366,45 @@
       background: none !important;
     }
   }
+
+  /* ── 117 ValueCompare — 칸 여백 8 / 12 · 머리 --x 500 muted(05 30-30) · 값 --b · 줄 사이 separator · 위 정렬 */
+  .kui-compare {
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-compare-table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-compare-table :is(th, td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--separator);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .kui-compare-table tbody tr:last-child > :is(th, td) {
+    border-bottom: 0;
+  }
+  .kui-compare-table thead th {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .kui-compare-table tbody th {
+    font-weight: var(--kui-weight-control);
+    white-space: nowrap;
+  }
+  .kui-compare-table td[data-strong] {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-compare-table .kui-compare-result {
+    width: 1%;
+    white-space: nowrap;
+  }
 }

@@ -66,4 +66,12 @@ export const TABLE: Part[] = [
     group,
     load: () => import("../_demos/timeline"),
   },
+  {
+    no: "117",
+    slug: "value-compare",
+    name: "ValueCompare",
+    title: "값 비교",
+    group,
+    load: () => import("../_demos/value-compare"),
+  },
 ]

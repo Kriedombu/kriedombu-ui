@@ -28,6 +28,12 @@ export {
   type TotalsItem,
   type TotalsListProps,
 } from "./TotalsList.tsx"
+export {
+  ValueCompare,
+  type CompareItem,
+  type CompareState,
+  type ValueCompareProps,
+} from "./ValueCompare.tsx"
 export { UndoList, type UndoItem, type UndoListProps } from "./UndoList.tsx"
 export { Pagination, pageWindow, type PaginationProps } from "./Pagination.tsx"
 export { RowMenu, type RowMenuItem, type RowMenuProps } from "./RowMenu.tsx"
