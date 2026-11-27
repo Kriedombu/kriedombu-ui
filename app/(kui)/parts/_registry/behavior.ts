@@ -19,6 +19,14 @@ export const BEHAVIOR: Part[] = [
     load: () => import("../_demos/refocus"),
   },
   {
+    no: "103",
+    slug: "back-forward-refresh",
+    name: "BackForwardRefresh",
+    title: "돌아온 페이지 새로 받기",
+    group,
+    load: () => import("../_demos/back-forward-refresh"),
+  },
+  {
     no: "104",
     slug: "attempt-key",
     name: "useAttemptKey",
