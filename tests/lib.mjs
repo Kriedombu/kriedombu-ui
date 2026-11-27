@@ -47,24 +47,40 @@ export function tools({ page, engine, base, slug, path }) {
         { timeout: 15000 }
       )
     },
-    /** 그 요소(와 안쪽)의 움직임이 끝나고 자리가 두 프레임 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림) */
-    still: (s, timeout = 5000) =>
-      page.waitForFunction(
-        (sel) =>
-          new Promise((done) => {
-            const el = document.querySelector(sel)
-            if (!el) return done(false)
-            const box = () => JSON.stringify(el.getBoundingClientRect())
-            const a = box()
-            requestAnimationFrame(() =>
+    /**
+     * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 두 프레임 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
+     * waitForFunction은 약속을 돌려주는 판정을 기다리지 않고 바로 지나가므로(잼 — 약속 자체가 참으로 셈) evaluate를 되풀이한다
+     */
+    still: async (s, timeout = 5000) => {
+      const sel = s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s
+      const end = Date.now() + timeout
+      for (;;) {
+        const ok = await page.evaluate(
+          (q) =>
+            new Promise((done) => {
+              const el = document.querySelector(q)
+              if (!el) return done(false)
+              const box = () => JSON.stringify(el.getBoundingClientRect())
+              const a = box()
               requestAnimationFrame(() =>
-                done(!el.getAnimations({ subtree: true }).length && box() === a)
+                requestAnimationFrame(() =>
+                  done(
+                    // 그 요소나 감싼 것에 걸린 움직임 — 안쪽 막대 시계처럼 자리를 바꾸지 않는 것은 세지 않는다
+                    !document.getAnimations().some((x) => {
+                      const on = x.effect?.target
+                      return on instanceof Element && on.contains(el)
+                    }) && box() === a
+                  )
+                )
               )
-            )
-          }),
-        s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s,
-        { timeout }
-      ),
+            }),
+          sel
+        )
+        if (ok) return
+        if (Date.now() > end)
+          throw new Error(`${s} — ${timeout}ms 안에 움직임이 멈추지 않음`)
+      }
+    },
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {
         const b = el.getBoundingClientRect()
