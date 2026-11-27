@@ -89,13 +89,12 @@ export default function InputGroupDemo() {
         </div>
       </Section>
       <Section id="alone" title="상자만">
-        <InputGroup data-testid="alone" prefix="앞" suffix="뒤">
-          <input
-            aria-label="상자 안 입력"
-            className="kui-input-inner"
-            data-before-affix=""
-          />
-        </InputGroup>
+        <InputGroup
+          data-testid="alone"
+          prefix="앞"
+          suffix="뒤"
+          inputLabel="상자 안 입력"
+        />
       </Section>
       <Section id="states" title="상태와 겹침">
         <div style={COLS}>

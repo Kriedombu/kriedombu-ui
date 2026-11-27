@@ -15,6 +15,8 @@ export type InputGroupProps = DomProps & {
   suffixId?: string
   placeholder?: string
   inputRef?: Ref<HTMLInputElement>
+  /** 이름표 칸(13) 없이 혼자 쓸 때 안쪽 입력의 읽는 이름 — 칸 안에서는 칸의 이름표가 잇는다(05-사람 14) */
+  inputLabel?: string
   /** 수 — 오른쪽 맞춤 · 같은 폭 숫자 */
   isNumeric?: boolean
   /** 글 붙임과 입력 사이의 선 — 금액의 단위(15)는 없다 */
@@ -73,6 +75,7 @@ export function InputGroup({
   suffixId,
   placeholder,
   inputRef,
+  inputLabel,
   isNumeric,
   hasLine = true,
   isDisabled,
@@ -99,6 +102,7 @@ export function InputGroup({
         <HeroInputGroup.Input
           ref={inputRef}
           placeholder={placeholder}
+          aria-label={inputLabel}
           data-focus-target=""
           data-numeric={isNumeric ? "" : undefined}
           data-before-affix={has(suffix) ? "" : undefined}
