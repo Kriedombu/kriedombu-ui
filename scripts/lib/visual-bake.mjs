@@ -14,6 +14,7 @@ import {
   COMBO_RE,
   JOBS,
   SAMPLE_HTML,
+  SPLIT,
   SHA_FILE,
   comboKey,
   contextOptions,
@@ -59,17 +60,26 @@ export function jobsOf(slugs) {
 
 /**
  * 견본을 조합마다 찍어 out에 쓴다. 돌려줌: { files: {경로: {바이트, w, h, sha256}}, texts: {<폴더>/<상태>: 글}, fail: [], chromium, ms }
- * - 조합을 JOBS개 페이지에 나눠 맡긴다(한 조합은 한 페이지가 처음부터 끝까지 — 같은 입력이면 같은 바이트, 게이트 기록)
+ * - 조합을 JOBS개 페이지에 나눠 맡긴다. SPLIT(VISUAL_SPLIT · 기본 1)이면 한 조합의 일감을 SPLIT 토막(차례대로 끊음)으로 나눠
+ *   토막마다 새 페이지가 맡는다 — 폭 360처럼 한 조합이 오래 걸릴 때(같은 입력이면 토막 수와 상관없이 같은 바이트, 게이트 기록)
  */
 export async function bake({ out, list, slugs, log = console.log }) {
   const t0 = Date.now()
   const { 절: sections } = readPairs()
   const jobs = jobsOf(slugs)
+  const size = Math.ceil(jobs.length / SPLIT)
+  const units = list.flatMap((c) =>
+    Array.from({ length: SPLIT }, (_, k) => ({
+      c,
+      k,
+      jobs: jobs.slice(k * size, (k + 1) * size),
+    }))
+  )
   const fail = []
   const browser = await chromium.launch(launchOptions())
   const chromiumVersion = browser.version()
   try {
-    const perCombo = await runPool(list, JOBS, async (c) => {
+    const perUnit = await runPool(units, JOBS, async ({ c, k, jobs }) => {
       const ctx = await browser.newContext(contextOptions("light"))
       const page = await ctx.newPage()
       const errors = []
@@ -78,8 +88,8 @@ export async function bake({ out, list, slugs, log = console.log }) {
       const files = {}
       const texts = {}
       const cfail = []
-      // 견본의 절이 짝 표에 모두 있는가(두 방향) — 조합마다 같으니 첫 조합에서만
-      if (c === list[0]) {
+      // 견본의 절이 짝 표에 모두 있는가(두 방향) — 조합마다 같으니 첫 토막에서만
+      if (c === list[0] && k === 0) {
         const ids = await page.$$eval("section.sp[data-n]", (s) =>
           s.map((x) => x.dataset.n)
         )
@@ -101,8 +111,13 @@ export async function bake({ out, list, slugs, log = console.log }) {
           continue
         }
         await resetScroll(page)
-        const buf = await shot(loc)
         const rel = path.join(j.folder, fileOf(j.state, c))
+        // 견본이 이 조합에서 감춘 요소(폭 360의 container query 등) — 그림 없이 「안 보임」으로 적는다
+        if (!(await loc.isVisible())) {
+          files[rel] = { 안보임: true }
+          continue
+        }
+        const buf = await shot(loc)
         mkdirSync(path.join(out, j.folder), { recursive: true })
         writeFileSync(path.join(out, rel), buf)
         files[rel] = {
@@ -118,13 +133,13 @@ export async function bake({ out, list, slugs, log = console.log }) {
       cfail.push(...errors.map((e) => `견본 페이지 오류(${comboKey(c)}): ${e}`))
       await ctx.close()
       log(
-        `  굽기 ${comboKey(c)}: ${Object.keys(files).length}장(실패 ${cfail.length})`
+        `  굽기 ${comboKey(c)}${SPLIT > 1 ? ` 토막 ${k + 1}/${SPLIT}` : ""}: ${Object.keys(files).length}장(안 보임 ${Object.values(files).filter((v) => v.안보임).length} · 실패 ${cfail.length})`
       )
       return { files, texts, fail: cfail }
     })
     const files = {}
     const texts = {}
-    for (const r of perCombo) {
+    for (const r of perUnit) {
       Object.assign(files, r.files)
       for (const [k, v] of Object.entries(r.texts)) texts[k] ??= v // 조합 순서로 처음 것
       fail.push(...r.fail)
@@ -151,7 +166,8 @@ export function readShaList() {
   }
 }
 
-const entry = (v) => `${v.바이트} ${v.w}x${v.h} ${v.sha256}`
+const entry = (v) =>
+  v.안보임 ? "안 보임" : `${v.바이트} ${v.w}x${v.h} ${v.sha256}`
 
 /**
  * 다시 찍은 그림(files)을 목록과 대조한다 — 이번 조합(list) · 이번 일감(slugs)에 드는 줄만.
@@ -254,7 +270,7 @@ export function approve({
     ...new Set(sorted.map(([rel]) => rel.match(COMBO_RE)[1])),
   ].sort()
   const head = {
-    설명: "그림 비교의 승인한 기준 그림 — 그림마다 「바이트 수 · 폭x높이 · sha256」. PNG는 커밋하지 않고 검사 때 부품-견본.html에서 다시 찍어 이 목록과 대조한다(scripts/lib/visual-bake.mjs). 손으로 고치지 않는다 — VISUAL_APPROVE=1 pnpm visual:baseline",
+    설명: "그림 비교의 승인한 기준 그림 — 그림마다 「바이트 수 · 폭x높이 · sha256」(견본이 그 조합에서 감춘 요소는 「안 보임」). PNG는 커밋하지 않고 검사 때 부품-견본.html에서 다시 찍어 이 목록과 대조한다(scripts/lib/visual-bake.mjs). 손으로 고치지 않는다 — VISUAL_APPROVE=1 pnpm visual:baseline",
     견본: { 파일: path.basename(SAMPLE_HTML), sha256: sampleSha },
     찍는곳: {
       크로미엄: chromiumVersion,

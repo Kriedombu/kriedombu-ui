@@ -124,6 +124,9 @@ export function combos() {
 /** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 1). 조합을 페이지마다 나눠 맡긴다 — 한 조합은 한 페이지가 처음부터 끝까지 */
 export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 1) || 1)
 
+/** 기준 굽기에서 한 조합의 일감을 나누는 토막 수(VISUAL_SPLIT · 기본 1) — 토막마다 새 페이지 */
+export const SPLIT = Math.max(1, Number(process.env.VISUAL_SPLIT ?? 1) || 1)
+
 /** 조합들을 n개 일꾼에게 차례로 나눠 돌린다(돌려받는 순서는 조합 순서) */
 export async function runPool(list, n, work) {
   const out = new Array(list.length)

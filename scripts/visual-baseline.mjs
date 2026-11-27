@@ -3,7 +3,7 @@
 //   찍은 뒤 커밋한 sha256 목록(research/기준-그림/기준.sha256.json)과 바이트까지 같은지 대조한다 — 다르면 「기준이 흔들림」(1)
 //   VISUAL_APPROVE=1이면 대조하지 않고 이번 조합의 줄을 목록에 새로 쓴다 — 사람이 견본을 승인했을 때만
 //   VISUAL_OUT=<폴더>면 그 폴더에 찍는다 · DENSITY · THEME · WIDTH · RADIUS · COMBOS로 조합을 좁힌다(길면 묶음으로 나눠 돌린다) ·
-//   VISUAL_JOBS=<n>이면 n개 페이지가 조합을 나눠 찍는다(기본 1)
+//   VISUAL_JOBS=<n>이면 n개 페이지가 조합을 나눠 찍는다(기본 1) · VISUAL_SPLIT=<n>이면 한 조합의 일감도 n토막으로 나눈다(폭 360처럼 한 조합이 길 때)
 // 찍는 법 · 조합(48)은 scripts/lib/visual.mjs 머리, 굽기 · 대조 · 승인은 scripts/lib/visual-bake.mjs 머리에 있다
 // - 견본에 없는 그림(올림 · 초점 · 누름 · 열린 창 · 우리 테마 19 가운데 뽑은 15)은 찍지 않는다 — 기준이 될 수 없다
 // - 견본 선택자가 요소 하나를 가리키지 않으면 실패(1). 찍기 전에 이번 조합의 지난 그림(*-<조합>.png)을 지운다
@@ -73,7 +73,7 @@ writeFileSync(
   ) + "\n"
 )
 const n = Object.keys(b.files).length
-const bytes = Object.values(b.files).reduce((s, v) => s + v.바이트, 0)
+const bytes = Object.values(b.files).reduce((s, v) => s + (v.바이트 ?? 0), 0)
 console.log(
   `찍음 ${n}장 · ${(bytes / 1024 / 1024).toFixed(1)}MB · ${(b.ms / 1000).toFixed(0)}초`
 )

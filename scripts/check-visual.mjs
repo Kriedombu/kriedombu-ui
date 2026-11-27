@@ -5,7 +5,7 @@
 //   ③ 견줌: 짝 표(research/기준-그림/짝.json — 「우리」가 있는 짝만)마다 우리 쪽을 같은 조합으로 찍어 기준과 견준다
 //   조합 48 = 밀도 3 × 테마 4 × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게) — scripts/lib/visual.mjs 머리
 //   좁히기(길면 묶음으로 나눠 돌린다 — 한 묶음 600초 안): PARTS=button,select(부품 slug — 그 짝의 기준만 굽고 대조) ·
-//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_JOBS=4(동시 페이지 수)
+//   DENSITY=촘촘 · THEME=web-light,admin-dark · WIDTH=360 · RADIUS=base · COMBOS=1-8(48 조합 순서의 구간) · VISUAL_JOBS=4(동시 페이지 수) · VISUAL_SPLIT=4(기준 굽기에서 한 조합을 나누는 토막 수)
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 기준/ · <폴더>/<상태>-<조합>.{우리,diff}.png · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 나눠 돌릴 때는 묶음마다 VISUAL_TMP를 달리 준다
 // - 찍는 법은 기준 그림과 같다(scripts/lib/visual.mjs 머리). 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= + 폭 CSS
@@ -116,6 +116,33 @@ try {
         const n = await loc.count()
         if (n !== 1) {
           cf.push(`${id}: 우리 선택자가 ${n}개 — ${p.우리}`)
+          continue
+        }
+        // 보임이 갈린 짝 — 견본이 이 조합에서 감춘 요소(「안 보임」)와 우리 요소의 보임을 견준다(같으면 통과 · 다르면 넘음)
+        const baseHidden = !!b.files[rel].안보임
+        const oursShown = await loc.isVisible()
+        if (baseHidden || !oursShown) {
+          const box = oursShown ? await loc.boundingBox() : null
+          const over = baseHidden === oursShown
+          rs.push({
+            slug: p.slug,
+            번호: p.번호,
+            상태: p.상태,
+            밀도: c.d.name,
+            테마: c.t.id,
+            폭: c.w.id,
+            모서리: c.r.id,
+            비율: over ? 1 : 0,
+            견본: baseHidden ? [0, 0] : [b.files[rel].w, b.files[rel].h],
+            우리: box
+              ? [Math.round(box.width), Math.round(box.height)]
+              : [0, 0],
+            보임: { 견본: !baseHidden, 우리: oursShown },
+            글: [],
+            넘음: over,
+            차이그림: null,
+          })
+          if (over) cf.push(id)
           continue
         }
         const src = b.texts[`${folder}/${p.상태}`]
