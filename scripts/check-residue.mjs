@@ -199,9 +199,28 @@ else {
         )
   }
 }
+// 5 마. 걷은 보일러플레이트 잔재(docs/보일러플레이트-짝.md — 끝에 남는 것 0)가 다시 생기지 않고, 코드가 부르지 않는다
+const WALKED = ["app/_base", "app/presets.css", "lib/presets"]
+for (const w of WALKED)
+  if (existsSync(w))
+    failures.push(
+      `걷은 보일러플레이트 잔재가 다시 생겼다 — ${w} (짝 부품을 쓴다 · docs/보일러플레이트-짝.md)`
+    )
+const WALKED_SPEC =
+  /(^|\/)_base(\/|$)|(^|\/)presets\.css$|(^|\/)lib\/presets(\/|\.|$)/
+for (const f of code) {
+  if (f.endsWith("check-residue.mjs")) continue
+  for (const m of read(f).matchAll(
+    /(?:\bfrom|\bimport|@import)\s*\(?\s*["'`]([^"'`]+)["'`]/g
+  ))
+    if (WALKED_SPEC.test(m[1]))
+      failures.push(
+        `걷은 보일러플레이트 잔재를 부른다 — ${f}: ${m[1]} (짝 부품을 쓴다 · docs/보일러플레이트-짝.md)`
+      )
+}
 
 // 6. 템플릿 전용 — 잎은 지운다(목록은 scripts/lib/template-only.mjs — 파생 시험 check:derive와 같은 목록).
-//    대장(lib/presets/registry.json) · lib/presets/index.ts · 변형 컴포넌트(components/presets)는 남는다
+//    보일러플레이트에서는 프리셋 대장 · 변형 컴포넌트가 잎에 남지만, 이 레포는 짝을 확인하며 걷었다(5 마)
 //    잎에 남는 코드가 템플릿 전용을 부르면 잎에서 지울 때 깨진다(두 모드 모두 — 템플릿에서 먼저 막는다)
 const KEEP = [
   ...walk("components"),
