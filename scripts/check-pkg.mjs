@@ -47,10 +47,20 @@ const walk = (dir) =>
   )
 
 try {
-  // 묶음 — prepack이 pnpm pkg:build를 돈다
-  execFileSync("pnpm", ["pack", "--pack-destination", tmp], {
-    stdio: ["ignore", "ignore", "inherit"],
+  // 묶음 — prepack이 pnpm pkg:build를 돈다. 만들지 못하면(빌드 오류 · 선언 안 된 패키지를 부름) 거기서 멈춘다
+  const packed = spawnSync("pnpm", ["pack", "--pack-destination", tmp], {
+    encoding: "utf8",
   })
+  if (packed.status) {
+    const why = `${packed.stderr}\n${packed.stdout}`
+      .split("\n")
+      .filter((l) => /실패|error|Error/.test(l))
+      .slice(0, 3)
+      .join(" · ")
+    console.error(`패키지 검사 실패 — 묶음을 만들지 못한다: ${why}`)
+    rmSync(tmp, { recursive: true, force: true })
+    process.exit(1)
+  }
   const tgz = path.join(
     tmp,
     readdirSync(tmp).find((f) => f.endsWith(".tgz"))
@@ -136,7 +146,7 @@ try {
     fail.push(`bin이 묶음에 없다 — ${binFile}`)
 
   // 설치 자리 — 의존성 · 피어는 레포의 것을 잇는다(설치한 앱처럼 이름으로 찾게)
-  for (const d of [...deps, ...peers]) {
+  for (const d of new Set([...deps, ...peers])) {
     const src = path.join(REPO, "node_modules", d)
     if (!existsSync(src)) {
       fail.push(`레포에 설치되지 않은 의존성 · 피어 — ${d}`)
@@ -341,9 +351,25 @@ try {
       { seed: "#2D76C5" },
       { name: "brand" },
     ],
+    // 한 값의 info는 다크 대비에 걸린다(던짐) — 이유를 주면 통과하고 이유가 머리 주석에
     [
       ["--seed", "#2d76c5", "--info", "#1d4ed8"],
       { seed: "#2d76c5", info: "#1d4ed8" },
+    ],
+    [
+      [
+        "--seed",
+        "#2d76c5",
+        "--info",
+        "#1d4ed8",
+        "--allow",
+        "info-foreground=브랜드 파랑",
+      ],
+      {
+        seed: "#2d76c5",
+        info: "#1d4ed8",
+        allow: { "info-foreground": "브랜드 파랑" },
+      },
     ],
     [
       ["--seed", "#c2410c", "--ink", "#1f2937"],
