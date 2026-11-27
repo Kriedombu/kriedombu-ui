@@ -364,8 +364,8 @@ export function saveOrderMemo({
 export function getDraft({ req, state }: Ctx<undefined>) {
   const db = store(req).db
   return ok({
-    photos: state === "empty" ? [] : clone(db.photos),
-    version: db.photosVersion,
+    ...photoSet(db),
+    ...(state === "empty" ? { photos: [], cover: null } : {}),
     outcome: outcome(state, sc.create.reject, sc.create.warn),
   })
 }
@@ -397,23 +397,38 @@ export function createProduct({ req, body, state }: Ctx<CreateBody>) {
     201
   )
 }
-export function uploadPhoto({ req, body, state }: Ctx<{ name: string }>) {
+/** 사진 묶음의 응답 — 목록 · 대표 · 판 */
+const photoSet = (db: ReturnType<typeof store>["db"]) => ({
+  photos: clone(db.photos),
+  cover: db.photosCover,
+  version: db.photosVersion,
+})
+export function uploadPhoto({
+  req,
+  body,
+  state,
+}: Ctx<{ name: string; replace?: string }>) {
   const db = store(req).db
   if (state === "reject") return fail(409, "TOO_MANY", sc.create.photoReject)
+  if (!body.replace && db.photos.length >= 10)
+    return fail(409, "TOO_MANY", sc.create.photoReject)
   const i = db.photos.length + db.photosVersion
   const p = {
     id: `ph${100 + i}`,
     name: String(body.name || "사진.png"),
     src: newPhotoSrc(`새 ${i}`, (i * 61) % 360),
   }
-  db.photos.push(p)
+  if (body.replace) {
+    if (!db.photos.some((x) => x.id === body.replace)) return notFound()
+    db.photos = db.photos.map((x) => (x.id === body.replace ? p : x))
+    if (db.photosCover === body.replace) db.photosCover = p.id
+  } else db.photos.push(p)
+  db.photosCover ??= p.id
   db.photosVersion++
   effect(req, "photo")
-  return ok(
-    { photo: clone(p), photos: clone(db.photos), version: db.photosVersion },
-    201
-  )
+  return ok({ photo: clone(p), ...photoSet(db) }, 201)
 }
+/** 삭제 — 판이 다르면 409. 대표를 지우면 남은 첫 장이 대표 */
 export function deletePhoto({
   req,
   params,
@@ -425,16 +440,18 @@ export function deletePhoto({
   if (body.version !== db.photosVersion) return changed()
   if (!db.photos.some((p) => p.id === params.id)) return notFound()
   db.photos = db.photos.filter((p) => p.id !== params.id)
+  if (db.photosCover === params.id) db.photosCover = db.photos[0]?.id ?? null
   db.photosVersion++
   effect(req, "photo-delete")
-  return ok({ photos: clone(db.photos), version: db.photosVersion })
+  return ok(photoSet(db))
 }
+/** 순서 바꾸기 · 대표 고르기 — 같은 사진들의 새 차례만 받는다. 판이 다르면 409 */
 export function arrangePhotos({
   req,
   body,
   state,
   fault,
-}: Ctx<{ order: string[]; version: number }>) {
+}: Ctx<{ order: string[]; cover: string | null; version: number }>) {
   const db = store(req).db
   if (fault === "conflict") db.photosVersion++
   if (body.version !== db.photosVersion) return changed()
@@ -443,13 +460,15 @@ export function arrangePhotos({
   const ids = db.photos.map((p) => p.id)
   if (
     body.order?.length !== ids.length ||
-    !body.order.every((id) => ids.includes(id))
+    !body.order.every((id) => ids.includes(id)) ||
+    (body.cover !== null && !ids.includes(body.cover))
   )
     return fail(422, "INVALID", copy.problem.invalid)
   db.photos = body.order.map((id) => db.photos.find((p) => p.id === id)!)
+  db.photosCover = body.cover
   db.photosVersion++
   effect(req, "arrange")
-  return ok({ photos: clone(db.photos), version: db.photosVersion })
+  return ok(photoSet(db))
 }
 
 // ── 화면5 설정(어드민) ───────────────────────────────────
@@ -458,6 +477,14 @@ export function getSettings({ req, state, user }: Ctx<undefined>) {
   const v = clone(db.settings)
   if (state === "empty") v.manager.phone = ""
   else if (!v.manager.phone) v.manager.phone = ""
+  const addresses =
+    state === "many"
+      ? Array.from({ length: 6 }, (_, i) => ({
+          id: `address-${i + 1}`,
+          label: sc.settings.addressLabel(i + 1),
+          address: db.addresses[i] ?? `경기도 성남시 분당구 판교로 ${i + 1}`,
+        }))
+      : undefined
   if (state === "long") {
     v.manager.name = longText(0)
     v.company.name = longText(0)
@@ -466,6 +493,7 @@ export function getSettings({ req, state, user }: Ctx<undefined>) {
   }
   return ok({
     ...v,
+    addresses,
     canEdit: user?.role === "admin",
     outcome: outcome(state, sc.settings.reject, sc.settings.warn),
   } satisfies Settings)
@@ -490,6 +518,8 @@ export function saveSettings({
   } else if (params.section === "company") {
     if (!/^\d{3}-\d{2}-\d{5}$/.test(v.bizNo ?? ""))
       errors.bizNo = sc.settings.errors.bizNo
+  } else if (/^address-[1-6]$/.test(params.section)) {
+    if (!v.address?.trim()) errors.address = sc.settings.errors.address
   } else if (params.section === "password") {
     if (v.current !== "password1") errors.current = sc.settings.errors.current
     if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(v.next ?? ""))
@@ -512,6 +542,8 @@ export function saveSettings({
     }
   if (params.section === "password")
     db.settings.password = { changed: "2026.11.27" }
+  if (params.section.startsWith("address-"))
+    db.addresses[Number(params.section.slice(8)) - 1] = v.address
   db.settings.version++
   effect(req, `settings-${params.section}`)
   return ok({
@@ -537,9 +569,14 @@ export function saveNotify({
 
 // ── 화면7 대시보드(어드민) ───────────────────────────────
 export function getDashboard({
+  req,
   state,
 }: Ctx<undefined>): MockResponse<Dashboard> {
   const big = state === "long"
+  // 남은 수는 주문 데이터에서 센다 — 처리하고 돌아오면 줄어든다(C-030 흐름)
+  const orders = store(req).db.orders
+  const waiting = orders.filter((o) => o.status === "waiting").length
+  const ready = orders.filter((o) => o.status === "ready").length
   const todo =
     state === "empty"
       ? []
@@ -547,13 +584,13 @@ export function getDashboard({
           {
             id: "waiting",
             label: sc.dashboard.todo.waiting,
-            count: state === "many" ? 120 : 5,
+            count: state === "many" ? 120 : waiting,
             href: "/screens/admin/orders?st=waiting",
           },
           {
             id: "ready",
             label: sc.dashboard.todo.ready,
-            count: 4,
+            count: ready,
             href: "/screens/admin/orders?st=ready",
           },
           {
@@ -567,26 +604,30 @@ export function getDashboard({
     todo,
     tiles: [
       {
+        id: "orders",
         label: sc.dashboard.tiles.orders,
-        value: big ? "1,234,567" : "24",
+        value: big ? 1_234_567 : 24,
         unit: "건",
         href: "/screens/admin/orders",
       },
       {
+        id: "waiting",
         label: sc.dashboard.tiles.waiting,
-        value: String(todo[0]?.count ?? 0),
+        value: todo[0]?.count ?? 0,
         unit: "건",
         href: "/screens/admin/orders?st=waiting",
       },
       {
+        id: "ready",
         label: sc.dashboard.tiles.ready,
-        value: String(todo[1]?.count ?? 0),
+        value: todo[1]?.count ?? 0,
         unit: "건",
         href: "/screens/admin/orders?st=ready",
       },
       {
+        id: "month",
         label: big ? longText(0) : sc.dashboard.tiles.month,
-        value: big ? "48,200,000,000" : "48,200,000",
+        value: big ? 48_200_000_000 : 48_200_000,
         unit: "원",
         href: "/screens/admin/reports",
       },

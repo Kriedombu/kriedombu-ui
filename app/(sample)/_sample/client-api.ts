@@ -5,7 +5,9 @@ import type { SaveResult } from "kriedombu-ui"
 import { NETWORK, isRetryable, toResult } from "@/lib/screens/result"
 import type { ApiResult, ScreenState } from "@/lib/screens/types"
 
-export async function post<T>(
+export async function post<
+  T = { warning?: { title: string; detail?: string } },
+>(
   path: string,
   body: unknown,
   key: string,

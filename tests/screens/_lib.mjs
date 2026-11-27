@@ -262,3 +262,27 @@ export const hydrated = (t, sel) =>
 /** 조건이 될 때까지(시각에 매인 것은 지켜본다) */
 export const until = (t, fn, arg, timeout = 8000) =>
   t.page.waitForFunction(fn, arg, { timeout })
+
+/** 요소(sel)의 폭이 target이 되도록 화면 폭을 맞춘다 — 옆 막대 · 여백을 빼고 잰 부모 폭(컨테이너 쿼리 기준) */
+export async function atParent(t, sel, target, height = 900) {
+  let vw = target + 300
+  for (let i = 0; i < 4; i++) {
+    await t.page.setViewportSize({ width: Math.max(320, vw), height })
+    await t.wait(80)
+    const w = await t.page
+      .locator(sel)
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().width)
+    const d = Math.round(target - w)
+    if (Math.abs(target - w) < 0.5) return vw
+    vw += d
+  }
+  throw new Error(`${sel}의 폭을 ${target}로 맞추지 못했다`)
+}
+
+/** 겹치지 않는 칸의 열 수 — 같은 top을 가진 것의 수 */
+export const columnsOf = (t, sel) =>
+  t.page.locator(sel).evaluateAll((els) => {
+    const tops = els.map((e) => Math.round(e.getBoundingClientRect().top))
+    return tops.filter((v) => v === tops[0]).length
+  })

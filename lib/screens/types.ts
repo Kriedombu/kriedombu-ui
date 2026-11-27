@@ -130,6 +130,8 @@ export type Settings = {
   company: { name: string; bizNo: string; address: string }
   password: { changed: string }
   notify: { order: boolean; ad: boolean }
+  /** 많음 — 배송지 구역들 */
+  addresses?: { id: string; label: string; address: string }[]
   version: number
   canEdit: boolean
   outcome?: Outcome
@@ -137,7 +139,13 @@ export type Settings = {
 
 export type Dashboard = {
   todo: { id: string; label: string; count: number; href: string }[]
-  tiles: { label: string; value: string; unit: string; href: string }[]
+  tiles: {
+    id: string
+    label: string
+    value: number
+    unit: string
+    href: string
+  }[]
   sales: {
     today: { net: string; paid: string; count: string; back: string }
     month: { net: string; paid: string; count: string; back: string }
@@ -148,11 +156,12 @@ export type Dashboard = {
 }
 
 export type Photo = { id: string; name: string; src: string }
-export type ProductDraft = {
+export type PhotoSet = {
   photos: Photo[]
+  cover: string | null
   version: number
-  outcome?: Outcome
 }
+export type ProductDraft = PhotoSet & { outcome?: Outcome }
 
 export type Application = {
   id: string

@@ -36,6 +36,7 @@ type Db = {
   }
   photos: Photo[]
   photosVersion: number
+  photosCover: string | null
   applications: ReturnType<typeof application>[]
   review: {
     comments: ReturnType<typeof comment>[]
@@ -50,6 +51,8 @@ type Db = {
     { id: string; total: number; warning?: { title: string; detail?: string } }
   >
   cart: number
+  /** 많음 상태의 배송지 구역 */
+  addresses: string[]
   quotes: number
   /** 화면 하나에 쌓인 효과 수(시험이 센다) */
   effects: Record<string, number>
@@ -102,7 +105,11 @@ function seed(): Db {
   return {
     orders: Array.from({ length: ORDER_COUNT }, (_, i) => order(i)),
     settings: {
-      manager: { name: "김민지", phone: "", email: "minji@example.com" },
+      manager: {
+        name: "김민지",
+        phone: "010-1234-5678",
+        email: "minji@example.com",
+      },
       company: {
         name: "크리돔부상사",
         bizNo: "123-45-67890",
@@ -114,6 +121,7 @@ function seed(): Db {
     },
     photos: [0, 1, 2].map(photo),
     photosVersion: 1,
+    photosCover: "ph1",
     applications: Array.from({ length: APPLICATION_COUNT }, (_, i) =>
       application(i)
     ),
@@ -125,6 +133,7 @@ function seed(): Db {
     codes: new Set(["KD-01000", "KD-01007"]),
     placed: new Map(),
     cart: 0,
+    addresses: [],
     quotes: 0,
     effects: {},
   }

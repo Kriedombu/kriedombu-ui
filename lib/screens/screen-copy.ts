@@ -143,6 +143,7 @@ export const screenCopy = {
     create: "상품 등록",
     searchLabel: "주문 필터",
     searchPlaceholder: "주문번호 · 거래처 · 상품",
+    searchChip: (q: string) => `검색: ${q}`,
     statusFilter: "상태",
     statusAll: "상태 전체",
     tableLabel: "주문 목록",
@@ -198,6 +199,8 @@ export const screenCopy = {
     phone: "연락처",
     address: "주소",
     file: "거래명세서",
+    download: "다운로드",
+    downloadLabel: (name: string) => `${name} 다운로드`,
     summary: "주문 요약",
     activity: "활동",
     account: "거래처",
@@ -317,6 +320,11 @@ export const screenCopy = {
     notifyOrder: "주문 상태가 바뀌면 메일로 받기",
     notifyAd: "광고 메일 받기",
     notifySaved: "알림 설정을 변경했습니다",
+    notifyFailed: "알림 설정을 변경하지 못했습니다",
+    addressLabel: (n: number) => `배송지 ${n}`,
+    addressField: "주소",
+    passwordHelp:
+      "비밀번호는 보이지 않습니다. 「수정」을 누르면 새 비밀번호를 입력할 수 있습니다.",
     saved: (s: string) => `${s} 정보를 저장했습니다`,
     errors: {
       name: "이름을 입력해 주십시오.",
@@ -324,6 +332,7 @@ export const screenCopy = {
       bizNo: "사업자등록번호를 000-00-00000 꼴로 입력해 주십시오.",
       current: "지금 비밀번호가 맞지 않습니다.",
       next: "영문과 숫자를 섞어 8자 이상 입력해 주십시오.",
+      address: "주소를 입력해 주십시오.",
     },
     failed: {
       title: "저장하지 못했습니다",
@@ -394,6 +403,10 @@ export const screenCopy = {
   dashboard: {
     title: "대시보드",
     todoTitle: "할 일",
+    todoList: "할 일 목록",
+    tilesLabel: "할 일 현황",
+    chartSummary: (top: string, unit: string) =>
+      `${top}이 가장 많습니다. 단위는 ${unit}입니다.`,
     todoCount: (n: number) => `남은 일 ${n}건`,
     allDone: "오늘 할 일을 모두 마쳤습니다",
     todo: { waiting: "승인 대기", ready: "출고 준비", ask: "문의 답변" },
@@ -473,6 +486,7 @@ export const screenCopy = {
     talk: "대화",
     score: "점수",
     writeLabel: "댓글",
+    sample: "3절의 인원을 다시 확인해 주십시오.",
     send: "보내기",
     sent: "댓글을 남겼습니다",
     scoreLabel: "점수(1-5)",
