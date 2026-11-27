@@ -15,7 +15,6 @@ import {
 
 const SPLIT = 'main [data-slot="split"]'
 const APPROVE = '[data-testid="approve"]'
-const box = (t, sel) => t.page.locator(sel).first().boundingBox()
 const cells = (t) =>
   t.page
     .locator(`${SPLIT} > .kui-split > .kui-split-cell`)
