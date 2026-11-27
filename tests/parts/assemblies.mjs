@@ -1,0 +1,377 @@
+// 매출r · 통계r — 조립(명세 30의 매출r · 통계r 시험 줄 · 05 30-36 · 30-37 · 30-38 · 30-39 · UC-매출r · UC-통계r)
+import { hydrated } from "../overlay-lib.mjs"
+
+const css = (t, s, p) =>
+  t.page
+    .locator(s)
+    .first()
+    .evaluate((e, q) => getComputedStyle(e)[q], p)
+const cols = (t, id) =>
+  t.page
+    .locator(`[data-testid="${id}-grid"]`)
+    .evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(" ").length)
+const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
+
+export default [
+  {
+    slug: "sales",
+    tests: {
+      "구역 둘 — 제목 --x 600 · 큰 값 --t 600 고른 폭 · 이름 - 값 lined 왼쪽 정렬(UC-매출r-01)":
+        async (t) => {
+          for (const [d, size] of [
+            ["compact", "20px"],
+            ["regular", "24px"],
+            ["roomy", "28px"],
+          ]) {
+            await t.open({ density: d })
+            t.eq(
+              await css(t, '[data-testid="sales-today-net"]', "fontSize"),
+              size,
+              `${d} 큰 값`
+            )
+          }
+          t.eq(
+            await css(t, '[data-testid="sales-today-net"]', "fontWeight"),
+            "600",
+            "600"
+          )
+          t.eq(
+            await css(
+              t,
+              '[data-testid="sales-today-net"]',
+              "fontVariantNumeric"
+            ),
+            "tabular-nums",
+            "고른 폭"
+          )
+          t.eq(
+            await css(t, '[data-testid="sales-today"] h3', "fontWeight"),
+            "600",
+            "제목 600"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="sales-today-list"]')
+              .getAttribute("data-variant"),
+            "auto",
+            "auto"
+          )
+          t.eq(
+            await css(t, '[data-testid="sales-today-list"]', "borderTopWidth"),
+            "0px",
+            "판 안 lined"
+          )
+          t.eq(
+            await css(t, '[data-testid="sales-today-list"] dd', "textAlign"),
+            "start",
+            "왼쪽 정렬"
+          )
+        },
+      "구역 이름은 제목 · id에 빈칸 없음 · 「−」가 글로 읽힘(UC-매출r-02)":
+        async (t) => {
+          await t.open()
+          const snap = await t.page
+            .locator('[data-testid="sales"]')
+            .ariaSnapshot()
+          t.ok(
+            /region "오늘"/.test(snap) && /region "이번 달"/.test(snap),
+            "구역 이름"
+          )
+          const ids = await t.page
+            .locator('[data-testid="sales"] [id]')
+            .evaluateAll((a) => a.map((e) => e.id))
+          t.ok(
+            ids.every((i) => !/\s/.test(i)),
+            "빈칸 없는 id"
+          )
+          t.ok(/− 120,000원/.test(snap), "환불 −")
+        },
+      "판 안쪽 640은 두 칸 · 639는 한 칸 · 360 넘침 0 · 구역 사이 --sec(UC-매출r-03)":
+        async (t) => {
+          await t.open()
+          t.eq(await cols(t, "w-666"), 2, "640 두 칸")
+          t.eq(await cols(t, "w-665"), 1, "639 한 칸")
+          t.eq(
+            await css(t, '[data-testid="w-666-grid"]', "columnGap"),
+            "24px",
+            "구역 사이 --sec"
+          )
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ density: "roomy" })
+            t.eq(await t.overflow(), 0, `${w}`)
+          }
+        },
+      "0원은 0 · 모르는 값은 —(UC-매출r-04)": async (t) => {
+        await t.open()
+        t.ok(
+          (
+            await t.page.locator('[data-testid="zero-today-net"]').textContent()
+          ).startsWith("0원"),
+          "0원"
+        )
+        t.ok(
+          (
+            await t.page.locator('[data-testid="zero-month-net"]').textContent()
+          ).startsWith("—"),
+          "—"
+        )
+      },
+      "불러오는 중은 뼈대 · 한 구역만 실패하면 그 구역만 68(UC-매출r-05 · 05 30-36)":
+        async (t) => {
+          await t.open()
+          t.eq(
+            await t.page
+              .locator('[data-testid="loading"] [data-slot="skeleton-group"]')
+              .count(),
+            2,
+            "뼈대 둘"
+          )
+          t.ok(
+            await t.page
+              .locator('[data-testid="partial-today-net"]')
+              .isVisible(),
+            "오늘은 그대로"
+          )
+          t.eq(
+            await t.page
+              .locator(
+                '[data-testid="partial-month"] [data-slot="error-state"]'
+              )
+              .count(),
+            1,
+            "이번 달만 오류"
+          )
+        },
+      "자바스크립트 끔 — 값이 있음(UC-매출r-06)": noJs(async (t) => {
+        await t.page.goto(`${t.base}/parts/sales`, { waitUntil: "load" })
+        t.ok(
+          (
+            await t.page
+              .locator('[data-testid="sales-month-net"]')
+              .textContent()
+          ).startsWith("48,200,000,000원"),
+          "값"
+        )
+      }),
+    },
+  },
+  {
+    slug: "stats-toolbar",
+    tests: {
+      "단위 링크 — 지금 단위 sel + sel-border + 600 · aria-current · 바꾸면 기간이 첫 값(주소에서 뺌) · 폭 변화 0(UC-통계r-01 · 02)":
+        async (t) => {
+          await t.open({ period: "30" })
+          const units = '[data-testid="units"]'
+          await hydrated(t, `${units} a`)
+          const cur = `${units} a[aria-current="page"]`
+          t.eq(await t.page.locator(cur).textContent(), "일", "지금 일")
+          const w = (await t.rect(`${units} a >> nth=1`)).w
+          await t.page.locator(`${units} a >> nth=1`).click()
+          await t.page.waitForURL(/unit=week/)
+          t.ok(!new URL(t.page.url()).searchParams.has("period"), "기간 풀림")
+          t.eq((await t.rect(`${units} a >> nth=1`)).w, w, "굵어져도 폭 그대로")
+          t.eq(await css(t, cur, "fontWeight"), "600", "600")
+          t.ok(
+            /navigation "통계 도구"/.test(
+              await t.page.locator('[data-testid="toolbar"]').ariaSnapshot()
+            ),
+            "nav 이름"
+          )
+          t.eq(
+            await t.page.locator('[data-testid="range"]').textContent(),
+            "2026.11.19 - 2026.11.25",
+            "범위 글 하이픈"
+          )
+        },
+      "직접 입력 — 열고 적용하면 닫히고 초점은 기간 단추 · 범위 글 · 같은 날 하루도(UC-통계r-03)":
+        async (t) => {
+          await t.open()
+          const trig = '[data-testid="period"] button'
+          await hydrated(t, trig)
+          await t.page.locator(trig).click()
+          await t.page.getByRole("option", { name: "직접 입력" }).click()
+          await t.page.locator('[data-testid="custom"]').waitFor()
+          t.ok(
+            /form "기간 직접 입력"/.test(
+              await t.page.locator('[data-testid="custom"]').ariaSnapshot()
+            ),
+            "폼 이름"
+          )
+          await t.page
+            .locator(
+              '[data-testid="custom"] [data-slot="date-field"] [role="spinbutton"]'
+            )
+            .first()
+            .focus()
+          await t.page.keyboard.type("20261125")
+          await t.page.locator('[data-testid="apply"]').click()
+          await t.page.waitForURL(/period=custom/)
+          await t.page
+            .locator('[data-testid="custom"]')
+            .waitFor({ state: "detached" })
+          await t.page.waitForFunction(() =>
+            document.activeElement?.closest('[data-testid="period"]')
+          )
+          t.eq(
+            await t.page.locator('[data-testid="range"]').textContent(),
+            "2026.11.25 - 2026.11.25",
+            "같은 날 하루"
+          )
+        },
+      "검사 — 시작 > 끝 · 93일 · 끝 > 오늘은 적용 안 됨 · 한 줄 × + 글 role=alert · 날짜 칸에 이어짐 · 첫 날짜 칸 초점 · 값 남음(UC-통계r-04 · 05 30-37)":
+        async (t) => {
+          await t.open()
+          const trig = '[data-testid="period"] button'
+          await hydrated(t, trig)
+          await t.page.locator(trig).click()
+          await t.page.getByRole("option", { name: "직접 입력" }).click()
+          const seg = '[data-testid="custom"] [data-slot="date-field"]'
+          await t.page.locator(seg).first().waitFor()
+          const typeAt = async (i, v) => {
+            await t.page
+              .locator(seg)
+              .nth(i)
+              .locator('[role="spinbutton"]')
+              .first()
+              .focus()
+            await t.page.keyboard.type(v)
+          }
+          await typeAt(0, "20261126")
+          await t.page.locator('[data-testid="apply"]').click()
+          const alert = '[data-testid="custom"] [role="alert"]'
+          await t.page.waitForFunction(
+            (s) =>
+              document.querySelector(s)?.textContent ===
+              "시작일이 종료일보다 늦습니다.",
+            alert
+          )
+          t.eq(
+            await t.page.locator(`${alert} svg[data-kind="danger"]`).count(),
+            1,
+            "×"
+          )
+          await t.page.waitForFunction(
+            () =>
+              document.activeElement?.closest('[data-slot="date-field"]') ===
+              document.querySelectorAll(
+                '[data-testid="custom"] [data-slot="date-field"]'
+              )[0]
+          )
+          t.ok(!/period=custom/.test(t.page.url()), "적용 안 됨")
+          await typeAt(0, "20260801")
+          await t.page.locator('[data-testid="apply"]').click()
+          await t.page.waitForFunction(
+            (s) =>
+              /92일까지/.test(document.querySelector(s)?.textContent ?? ""),
+            alert
+          )
+          await typeAt(0, "20261101")
+          await typeAt(1, "20261130")
+          await t.page.locator('[data-testid="apply"]').click()
+          await t.page.waitForFunction(
+            (s) =>
+              /오늘까지/.test(document.querySelector(s)?.textContent ?? ""),
+            alert
+          )
+          await t.page.waitForFunction(
+            () =>
+              document.activeElement?.closest('[data-slot="date-field"]') ===
+              document.querySelectorAll(
+                '[data-testid="custom"] [data-slot="date-field"]'
+              )[1]
+          )
+          t.ok(
+            (await t.page.locator(seg).nth(1).textContent()).includes("30"),
+            "친 값이 남음"
+          )
+        },
+      "Esc는 닫고 초점은 기간 단추 · 적용된 기간 그대로(UC-통계r-05)": async (
+        t
+      ) => {
+        await t.open()
+        const trig = '[data-testid="period"] button'
+        await hydrated(t, trig)
+        await t.page.locator(trig).click()
+        await t.page.getByRole("option", { name: "직접 입력" }).click()
+        await t.page
+          .locator('[data-testid="custom"] [role="spinbutton"]')
+          .first()
+          .focus()
+        await t.page.keyboard.press("Escape")
+        await t.page
+          .locator('[data-testid="custom"]')
+          .waitFor({ state: "detached" })
+        await t.page.waitForFunction(() =>
+          document.activeElement?.closest('[data-testid="period"]')
+        )
+        t.eq(t.page.url().includes("period"), false, "기간 그대로")
+      },
+      "CSV — 지금 단위 · 기간이 실린 링크 단추 · 시작 토스트 · 0.5초 안 두 번째는 버림(UC-통계r-06 · 05 30-38)":
+        async (t) => {
+          await t.open({ unit: "month", period: "24" })
+          const a = '[data-testid="csv"]'
+          await hydrated(t, a)
+          t.ok(
+            /unit=month&period=24/.test(
+              await t.page.locator(a).getAttribute("href")
+            ),
+            "조건이 실림"
+          )
+          const dl = t.page.waitForEvent("download")
+          await t.page.locator(a).dblclick()
+          await dl
+          await t.page.locator('[data-slot="toast"]').first().waitFor()
+          t.eq(
+            await t.page.locator('[data-slot="toast"]').count(),
+            1,
+            "시작 토스트 한 번"
+          )
+        },
+      "높이 32(세 밀도) · 360에서 감기고 넘침 0(UC-통계r-08 · 05 30-39)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            t.eq(
+              Math.round((await t.rect('[data-testid="csv"]')).h),
+              32,
+              `${d} 내려받기`
+            )
+            t.eq(
+              Math.round((await t.rect('[data-testid="period"] button')).h),
+              32,
+              `${d} 기간`
+            )
+            t.eq(
+              Math.round((await t.rect('[data-testid="units"] a')).h),
+              32,
+              `${d} 단위`
+            )
+          }
+          for (const w of [360, 320]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            t.eq(await t.overflow(), 0, `${w}`)
+          }
+        },
+      "자바스크립트 끔 — 단위 링크 · 내려받기 링크는 이동(UC-통계r-09)": noJs(
+        async (t) => {
+          await t.page.goto(`${t.base}/parts/stats-toolbar`, {
+            waitUntil: "load",
+          })
+          await t.page.locator('[data-testid="units"] a >> nth=2').click()
+          await t.page.waitForURL(/unit=month/)
+        }
+      ),
+      "인쇄 — 도구 줄 없음(UC-통계r-11)": async (t) => {
+        await t.open()
+        await t.page.emulateMedia({ media: "print" })
+        t.eq(
+          await css(t, '[data-testid="units"]', "display"),
+          "none",
+          "단위 링크"
+        )
+      },
+    },
+  },
+]

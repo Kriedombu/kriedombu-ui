@@ -83,6 +83,22 @@ export const TABLE: Part[] = [
     load: () => import("../_demos/list-panel"),
   },
   {
+    no: "매출r",
+    slug: "sales",
+    name: "매출 칸(조립)",
+    title: "48 + 큰 값 + 44 lined",
+    group,
+    load: () => import("../_demos/sales"),
+  },
+  {
+    no: "통계r",
+    slug: "stats-toolbar",
+    name: "통계 도구 줄(조립)",
+    title: "단위 링크 · 기간 직접 지정",
+    group,
+    load: () => import("../_demos/stats-toolbar"),
+  },
+  {
     no: "117",
     slug: "value-compare",
     name: "ValueCompare",

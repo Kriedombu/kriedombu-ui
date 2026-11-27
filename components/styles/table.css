@@ -1581,4 +1581,13 @@
       width: 100%;
     }
   }
+
+  /* ── 통계r — 도구 줄의 내려받기 링크 단추도 칩 높이 32 · 글 --x · 좌우 8(05 30-39 · 판정 4A) */
+  [data-height="chip"] .kui-button[data-slot="button-link"] {
+    height: 32px;
+    min-height: 32px;
+    padding-inline: 8px;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
 }
