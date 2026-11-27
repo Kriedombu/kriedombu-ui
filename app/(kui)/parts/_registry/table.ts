@@ -10,4 +10,12 @@ export const TABLE: Part[] = [
     group,
     load: () => import("../_demos/data-table"),
   },
+  {
+    no: "41",
+    slug: "pagination",
+    name: "Pagination",
+    title: "페이지 번호",
+    group,
+    load: () => import("../_demos/pagination"),
+  },
 ]

@@ -13,5 +13,6 @@ export {
   type DetailItem,
   type DetailListProps,
 } from "./DetailList.tsx"
+export { Pagination, pageWindow, type PaginationProps } from "./Pagination.tsx"
 export { RowMenu, type RowMenuItem, type RowMenuProps } from "./RowMenu.tsx"
 export type { Column, SortDirection, TableSort } from "./table-types.ts"
