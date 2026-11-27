@@ -1,0 +1,112 @@
+// 견본 화면과 틀의 등록표 — 첫 화면 목차 · 검토 막대 · 공통 시험(check-common의 [data-screen] 링크)이 여기서 읽는다
+// slug는 시험 파일(tests/screens/<slug>.mjs)의 이름과 같다. 화면을 더하는 쪽은 이 표에 한 줄
+export type ScreenEntry = {
+  /** 명세 70의 절 이름 */
+  no: string
+  slug: string
+  title: string
+  /** 처음 여는 주소(상태 없음) */
+  path: string
+  group: "견본 화면" | "화면 틀"
+}
+
+export const SCREENS: ScreenEntry[] = [
+  {
+    no: "화면1",
+    slug: "screen-1",
+    title: "목록(상품 · 웹)",
+    path: "/screens/products",
+    group: "견본 화면",
+  },
+  {
+    no: "화면2",
+    slug: "screen-2",
+    title: "목록(어드민 표)",
+    path: "/screens/admin/orders",
+    group: "견본 화면",
+  },
+  {
+    no: "화면3",
+    slug: "screen-3",
+    title: "상세(상품 · 웹)",
+    path: "/screens/products/p0001",
+    group: "견본 화면",
+  },
+  {
+    no: "화면4",
+    slug: "screen-4",
+    title: "폼(주문서 · 웹)",
+    path: "/screens/checkout",
+    group: "견본 화면",
+  },
+  {
+    no: "화면5 · 5r",
+    slug: "screen-5",
+    title: "설정",
+    path: "/screens/admin/settings",
+    group: "견본 화면",
+  },
+  {
+    no: "화면6 · 6r",
+    slug: "screen-6",
+    title: "로그인",
+    path: "/screens/login",
+    group: "견본 화면",
+  },
+  {
+    no: "화면7",
+    slug: "screen-7",
+    title: "대시보드",
+    path: "/screens/admin",
+    group: "견본 화면",
+  },
+  {
+    no: "상세r",
+    slug: "detail-r",
+    title: "어드민 상세",
+    path: "/screens/admin/orders/OR-3006",
+    group: "견본 화면",
+  },
+  {
+    no: "등록r",
+    slug: "create-r",
+    title: "어드민 등록",
+    path: "/screens/admin/products/new",
+    group: "견본 화면",
+  },
+  {
+    no: "1B",
+    slug: "frame-1b",
+    title: "문서 + 패널",
+    path: "/screens/admin/review/1",
+    group: "화면 틀",
+  },
+  {
+    no: "2A",
+    slug: "frame-2a",
+    title: "휴대폰 — 이어짐과 이동 단추",
+    path: "/screens/admin/review/1?frame=2a",
+    group: "화면 틀",
+  },
+  {
+    no: "3A",
+    slug: "frame-3a",
+    title: "목록 옆 상세 패널",
+    path: "/screens/admin/applications",
+    group: "화면 틀",
+  },
+  {
+    no: "4A",
+    slug: "frame-4a",
+    title: "안내 한 장",
+    path: "/screens/notice?kind=404",
+    group: "화면 틀",
+  },
+  {
+    no: "5A",
+    slug: "frame-5a",
+    title: "이어지는 표",
+    path: "/screens/admin/reports",
+    group: "화면 틀",
+  },
+]

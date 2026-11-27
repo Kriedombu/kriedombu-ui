@@ -953,6 +953,7 @@ x-kui:
         - "BackForwardRefresh"
         - "ListPending"
         - "ListQueryProvider"
+        - "NextNavLocation"
         - "NextRouter"
         - "RouteAnnouncer"
         - "ScrollTop"
@@ -2804,6 +2805,12 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         currentKey: { type: "string", required: true }
+    NextNavLocation:
+      entry: "./next"
+      source: "components/next/nav-location.tsx"
+      props: "{ children: ReactNode }"
+      attributes:
+        children: { type: "ReactNode", required: true }
     NextRouter:
       entry: "./next"
       source: "components/next/next-router.tsx"
