@@ -43,8 +43,8 @@
     min-height: var(--kui-c-h-sm);
     padding-inline: 10px;
     gap: var(--kui-space-1);
-    font-size: 12px;
-    line-height: 16px;
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
   }
   .kui-button[data-full=""] {
     width: 100%;
@@ -105,7 +105,7 @@
     line-height: var(--kui-x-lh);
     font-weight: var(--kui-weight-strong);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
     text-decoration-thickness: 1px;
   }
   .kui-button[data-variant="text"][data-tone="danger"] {
@@ -342,7 +342,7 @@
     font-weight: var(--kui-weight-strong);
     text-align: start;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
     overflow-wrap: anywhere;
     cursor: pointer;
   }
@@ -379,7 +379,7 @@
   }
   .kui-back-to-top .kui-button {
     --_line: var(--border);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+    box-shadow: 0 2px var(--kui-space-2) rgb(0 0 0 / 0.12);
   }
 
   /* 11 화면 모드 — 그림을 다 그리고 <html>의 표시로 하나만 보인다(첫 그림부터) */
@@ -406,7 +406,10 @@
   /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
   .kui-button[data-row] {
     justify-content: flex-start;
-    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
+    min-height: var(
+      --kui-list-row-h,
+      calc(var(--kui-row-h) + var(--kui-space-1))
+    );
     padding-inline: var(--kui-i-px);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);

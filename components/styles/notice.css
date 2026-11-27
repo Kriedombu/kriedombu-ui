@@ -127,7 +127,7 @@
     font-weight: var(--kui-weight-strong);
     color: var(--link);
     text-decoration: none;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
   }
   .kui-toast-link:focus-visible {
     text-decoration: underline;

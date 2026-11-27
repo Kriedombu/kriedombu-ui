@@ -76,7 +76,7 @@
     color: inherit;
     font-weight: var(--kui-weight-strong);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
   }
   .kui-field-note-text a:focus-visible {
     outline: 2px solid var(--focus);
@@ -321,7 +321,7 @@
     height: var(--kui-space-5);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--muted);
     cursor: pointer;
@@ -515,7 +515,7 @@
     );
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     box-shadow: none;
     color: var(--muted);
@@ -682,7 +682,7 @@
     height: var(--kui-space-5);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     color: var(--muted);
     cursor: pointer;
@@ -701,10 +701,11 @@
     box-sizing: border-box;
     width: var(--kui-space-5);
     height: var(--kui-space-5);
-    margin-inline: var(--kui-space-1) calc((var(--kui-i-h) - var(--kui-space-5)) / 2 - 1px);
+    margin-inline: var(--kui-space-1)
+      calc((var(--kui-i-h) - var(--kui-space-5)) / 2 - 1px);
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
     background: none;
     box-shadow: none;
     color: var(--muted);
@@ -795,7 +796,7 @@
     gap: var(--kui-space-2);
     width: 100%;
     min-width: 0;
-    min-height: calc(var(--kui-c-h) + 26px);
+    min-height: calc(var(--kui-c-h) + 2 * var(--kui-space-3) + 2 * 1px);
     padding: var(--kui-space-3) var(--kui-i-px);
     border: 1px dashed var(--field-border);
     border-radius: var(--kui-i-r);
@@ -826,12 +827,12 @@
   }
   /* 끌어온 때 — 선이 2가 되어도 크기 그대로(여백 1 줄임) */
   .kui-file-zone.kui-file-zone[data-over] {
-    padding: 11px calc(var(--kui-i-px) - 1px);
+    padding: calc(var(--kui-space-3) - 1px) calc(var(--kui-i-px) - 1px);
     border: 2px solid var(--foreground);
     background: var(--sel);
   }
   .kui-file-zone[data-over][data-chosen] {
-    padding-inline-end: calc(var(--kui-i-px) + 31px);
+    padding-inline-end: calc(var(--kui-i-px) + var(--kui-space-6) - 1px);
   }
   .kui-file-zone > * {
     pointer-events: none;
@@ -1174,7 +1175,7 @@
     min-width: 0;
     height: var(--kui-space-5);
     padding-inline: 14px;
-    border-radius: 12px;
+    border-radius: var(--kui-space-3);
     background: var(--default);
   }
   .kui-slider-note {
@@ -1199,8 +1200,8 @@
     position: absolute;
     inset-block: 0;
     inset-inline-start: -14px;
-    width: 15px;
-    border-radius: 12px 0 0 12px;
+    width: calc(14px + 1px);
+    border-radius: var(--kui-space-3) 0 0 var(--kui-space-3);
     background: var(--accent);
     pointer-events: none;
   }
@@ -1211,7 +1212,7 @@
   .kui-slider .kui-slider-thumb {
     width: 28px;
     height: var(--kui-space-5);
-    border-radius: 12px;
+    border-radius: var(--kui-space-3);
     background: var(--accent);
     box-shadow: none;
     transition: none;
@@ -1309,7 +1310,7 @@
       outline-offset: -1px;
     }
     .kui-file-bar > i {
-      border-top: 4px solid Highlight;
+      border-top: var(--kui-space-1) solid Highlight;
     }
     .kui-calendar-cell[data-selected="true"] {
       outline: 2px solid Highlight;

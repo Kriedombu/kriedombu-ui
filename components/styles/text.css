@@ -233,7 +233,7 @@
     flex: none;
     width: var(--kui-space-7);
     height: var(--kui-space-7);
-    border-radius: 8px;
+    border-radius: var(--kui-space-2);
     overflow: hidden;
     background: var(--accent-soft);
     color: var(--accent-soft-foreground);

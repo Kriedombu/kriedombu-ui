@@ -4,14 +4,14 @@
 //   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 자리라 보지 않는다.
 //   @media · @container · @supports의 머리(폭 기준)는 선언이 아니라 보지 않는다 — 폭 기준은 00-공통 8 · 각 명세의 부모 폭이고 CSS가 var를 받지 않는다.
 //   길이가 아닌 수(opacity · flex · z-index · line-height 배수 · 시간 · 각도 · fr)는 보지 않는다(굵기는 검사 3).
-// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(간격 단계 밖 값 — 자리마다 견본 근거, scripts/lib/token-value-sites.mjs).
-//   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰). 그 밖은 모두 위반으로 적는다.
-//   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며, 쓰이지 않는 자리가 있으면 실패한다(묵은 허용을 남기지 않는다).
+// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(토큰과 같지 않은 값 — 자리마다 견본 · HeroUI 기본값 · 명세 근거, scripts/lib/token-value-sites.mjs).
+//   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰 · 다른 척도의 숫자). 그 밖은 모두 위반으로 적는다.
+//   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며(대조는 scripts/lib/token-evidence.mjs), 쓰이지 않는 자리가 있으면 실패한다(묵은 허용을 남기지 않는다).
 // 환경: STYLES_DIR(위반 주입 시험용 — 기본 components/styles) · SAMPLE_DIR(근거 줄 주입 시험용 — 기본 레포 뿌리)
-import { readFileSync } from "node:fs"
 import path from "node:path"
 
 import { declarations, read, walk } from "./lib/css-walk.mjs"
+import { checkEvidence } from "./lib/token-evidence.mjs"
 import { SITES } from "./lib/token-value-sites.mjs"
 
 const DIR = process.env.STYLES_DIR ?? "components/styles"
@@ -147,31 +147,18 @@ function allowedBy(d, tok) {
   return null
 }
 
-// 자리마다 허용(SITES)의 근거를 먼저 본다 — 근거 줄에 조각이 그대로, 조각에 값의 수가
+// 자리마다 허용(SITES)의 근거를 먼저 본다 — 근거 줄에 조각이 그대로, 조각에 값의 수가(scripts/lib/token-evidence.mjs)
 const SAMPLE_DIR = process.env.SAMPLE_DIR ?? "."
 const siteBad = []
-for (const [file, sel, prop, tok, ev, snip] of SITES) {
-  const [f, n] = ev.split(":")
-  let line
-  try {
-    line = readFileSync(path.join(SAMPLE_DIR, f), "utf8").split("\n")[
-      Number(n) - 1
-    ]
-  } catch {
-    line = undefined
-  }
-  const num = tok.replace(/^-/, "").match(/^[\d.]+/)?.[0]
-  if (line === undefined || !line.includes(snip))
+const byKind = new Map()
+for (const s of SITES) {
+  const [file, sel, prop, tok, ev, snip] = s
+  const r = checkEvidence(s, SAMPLE_DIR)
+  if (r.err)
     siteBad.push(
-      `근거 줄에 조각이 없다 — ${file} ${sel} { ${prop} } ${tok} ← ${ev} 「${snip}」`
+      `${r.err} — ${file} ${sel} { ${prop} } ${tok} ← ${ev} 「${snip}」`
     )
-  else if (
-    !num ||
-    !new RegExp(`(?<![\\d.])${num.replace(".", "\\.")}(?![\\d])`).test(snip)
-  )
-    siteBad.push(
-      `근거 조각에 값의 수가 없다 — ${file} ${sel} { ${prop} } ${tok} ← 「${snip}」`
-    )
+  else byKind.set(r.kind, (byKind.get(r.kind) ?? 0) + 1)
 }
 const siteKey = (file, sel, prop, tok) =>
   [path.basename(file), sel, prop, tok].join("\u0000")
@@ -228,7 +215,7 @@ if (siteBad.length) {
   )
   if (!bad.length) process.exit(1)
 }
-const siteLine = `자리 허용(견본 근거) ${siteUsed.size}/${SITES.length}`
+const siteLine = `자리 허용 ${siteUsed.size}/${SITES.length}(${["견본", "heroui", "명세"].map((k) => `${k} ${byKind.get(k) ?? 0}`).join(" · ")})`
 if (bad.length) {
   const byFile = new Map()
   for (const b of bad) byFile.set(b.file, (byFile.get(b.file) ?? 0) + 1)

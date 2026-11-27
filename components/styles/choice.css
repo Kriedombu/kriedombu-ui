@@ -283,7 +283,7 @@
     cursor: inherit;
   }
   .kui-choice-card-mark[data-kind="check"] {
-    border-radius: 4px;
+    border-radius: var(--kui-space-1);
   }
   .kui-choice-card-mark::before {
     content: none;
@@ -581,7 +581,10 @@
     --tw-exit-scale: 1;
     box-sizing: border-box;
     min-width: var(--trigger-width);
-    max-width: min(max(var(--trigger-width), 320px), calc(100vw - var(--kui-space-5)));
+    max-width: min(
+      max(var(--trigger-width), 320px),
+      calc(100vw - var(--kui-space-5))
+    );
     border: 0;
     border-radius: var(--kui-card-r);
     background: var(--overlay);

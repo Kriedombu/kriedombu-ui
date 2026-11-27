@@ -262,8 +262,9 @@
       calc(var(--kui-k) + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--separator);
     background: color-mix(in srgb, var(--surface) 95%, transparent);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 -4px 12px rgb(0 0 0 / 0.06);
+    backdrop-filter: blur(var(--kui-space-2));
+    box-shadow: 0 calc(-1 * var(--kui-space-1)) var(--kui-space-3)
+      rgb(0 0 0 / 0.06);
     color: var(--foreground);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);
@@ -368,7 +369,7 @@
   a.kui-sticky-name:hover,
   a.kui-sticky-name:focus-visible {
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: var(--kui-space-1);
   }
   .kui-sticky-name:focus-visible {
     outline: 2px solid var(--focus);

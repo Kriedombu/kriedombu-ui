@@ -216,7 +216,8 @@
     }
     .kui-table [data-pinned]:not(.kui-table-menu),
     .kui-table:not([data-has-pin]) .kui-table-menu[data-pinned] {
-      box-shadow: -8px 0 8px -8px
+      box-shadow: calc(-1 * var(--kui-space-2)) 0 var(--kui-space-2)
+        calc(-1 * var(--kui-space-2))
         color-mix(in srgb, var(--foreground) 20%, transparent);
     }
   }
@@ -874,7 +875,7 @@
   @media (hover: hover) {
     .kui-rows-title-link:hover {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   .kui-rows-title-link:focus-visible {
@@ -1234,7 +1235,7 @@
   @media (hover: hover) {
     a.kui-line-name:hover {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: var(--kui-space-1);
     }
   }
   a.kui-line-name:focus-visible {
