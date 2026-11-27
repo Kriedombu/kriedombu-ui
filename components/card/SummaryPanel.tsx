@@ -2,11 +2,12 @@
 
 // 54 SummaryPanel · AsidePanel · ActivityPanel — 요약 판 · 옆칸 · 활동 카드(명세 40의 54 · 05 40-15 · 40-16 · 40-17)
 // 원본: 대런 어드민 components/kit/side-panel.tsx:12-61 · 77-126 · 웹 checkout-form.tsx:510-533(따라오는 판)
-import { User } from "lucide-react"
+// 활동의 얼굴 사진은 88 Avatar(크기 text — 본문 줄 + 보조 줄, 장식)
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { Avatar } from "../text/Avatar.tsx"
 import { InAsideProvider, PanelFrame, type HeadingLevel } from "./Panel.tsx"
 
 export type SummaryPanelProps = DomProps & {
@@ -113,22 +114,6 @@ export type ActivityPanelProps = DomProps & {
   emptyText?: string
 }
 
-/** 이름의 첫 글자(그림 글자 단위) — 비면 사람 그림(05 60-12) */
-function Face({ name }: { name: string }) {
-  const t = name.trim()
-  const first = t
-    ? (new Intl.Segmenter("ko", { granularity: "grapheme" })
-        .segment(t)
-        [Symbol.iterator]()
-        .next().value?.segment ?? "")
-    : ""
-  return (
-    <span className="kui-activity-face" aria-hidden="true">
-      {first || <User />}
-    </span>
-  )
-}
-
 export function ActivityPanel({
   title,
   headingLevel = 3,
@@ -150,7 +135,7 @@ export function ActivityPanel({
         <ol className="kui-activity">
           {items.map((a, i) => (
             <li key={i} className="kui-activity-item">
-              <Face name={a.who} />
+              <Avatar name={a.who} size="text" />
               <div className="kui-activity-text">
                 <p>
                   <span className="kui-activity-who">{a.who}</span> {a.what}

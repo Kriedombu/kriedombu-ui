@@ -321,11 +321,11 @@ const summary = {
         await t.open()
         const items = t.$("@activity").locator("ol > li")
         t.eq(await items.count(), 3, "줄 수")
-        const face = items.first().locator(".kui-activity-face")
+        const face = items.first().locator('[data-slot="avatar"]')
         t.eq(await face.getAttribute("aria-hidden"), "true", "장식")
         t.eq(await face.innerText(), "김", "첫 글자")
         t.eq(
-          await items.nth(2).locator(".kui-activity-face svg").count(),
+          await items.nth(2).locator('[data-slot="avatar"] svg').count(),
           1,
           "빈 이름은 사람 그림"
         )
@@ -366,11 +366,25 @@ const summary = {
         "다음 Tab도 판이 아님"
       )
     },
-    "UC-54-12 얼굴 사진 = 본문 줄 + 보조 줄 · 모서리 8 · 이름이 사진을 밀지 않음":
+    "UC-54-12 얼굴 사진 = 88 Avatar text — 본문 줄 + 보조 줄 · 모서리 8 · accent-soft 바탕 · 이름이 사진을 밀지 않음":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
-          const f = t.$("@activity-many").locator(".kui-activity-face").first()
+          const f = t
+            .$("@activity-many")
+            .locator('[data-slot="avatar"]')
+            .first()
+          t.eq(await f.getAttribute("data-size"), "text", `${d} 88 text`)
+          t.eq(
+            await f.evaluate((e) => getComputedStyle(e).backgroundColor),
+            await t.token("@activity-many", "accent-soft"),
+            `${d} 바탕`
+          )
+          t.eq(
+            await f.evaluate((e) => getComputedStyle(e).color),
+            await t.token("@activity-many", "accent-soft-foreground"),
+            `${d} 글`
+          )
           const b = await f.boundingBox()
           const s = [36, 44, 44][i]
           t.eq([b.width, b.height], [s, s], `${d} 크기`)
