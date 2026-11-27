@@ -1,5 +1,5 @@
 // 44 DetailList — 서버 컴포넌트 견본(auto는 CSS로 정함)
-import { Button, DetailList, DetailRow, Panel } from "kriedombu-ui"
+import { Button, DetailList, DetailRow, Panel, TextLink } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
@@ -63,12 +63,28 @@ export default function DetailListDemo() {
             value="국민 123-45-6789"
             note="예금주 (주)크리돔부"
           />
+          {/* 줄 끝 동작은 값 오른쪽 끝의 글 링크(75 sub)나 작은 단추(명세 30의 44 상태) */}
           <DetailRow
             data-testid="v-action"
             label="배송지"
             value="경기도 성남시 분당구 판교역로 1"
             action={
-              <Button size="sm" variant="outline" aria-label="배송지 수정">
+              <TextLink
+                href="/parts/detail-list?edit=address"
+                variant="sub"
+                isStandalone
+                aria-label="배송지 수정"
+              >
+                수정
+              </TextLink>
+            }
+          />
+          <DetailRow
+            data-testid="v-action-btn"
+            label="연락처"
+            value="010-1234-5678"
+            action={
+              <Button size="sm" variant="outline" aria-label="연락처 수정">
                 수정
               </Button>
             }

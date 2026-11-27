@@ -1,7 +1,7 @@
 "use client"
 
 // 통계r — 단위 링크 · 기간 · 범위 글 · 내려받기 + 기간 직접 입력(새 부품이 아니라 38 · 31 · 17 · 2 · 48로 앱이 짠다)
-// 36 필터 단추(해제 없음)가 아직 없어 기간은 31 Select(글 길이)로. 높이는 세 밀도 모두 32(05 30-39 — data-height="chip")
+// 기간은 36 필터 단추(해제 없음 — clearable={false}). 높이는 세 밀도 모두 32(05 30-39 — data-height="chip")
 // 원본: 대런 어드민 (admin)/stats/_components/stats-view.tsx:106-268 · 견본 되살림-D.jsx:206-225 · 부품.css:420
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
@@ -9,8 +9,8 @@ import {
   Button,
   ButtonLink,
   DateField,
+  FilterPick,
   Panel,
-  Select,
   StatusIcon,
   StatusTabs,
   notify,
@@ -115,9 +115,9 @@ function Toolbar() {
           }))}
         />
         <div ref={periodRef} data-testid="period">
-          <Select
-            aria-label="기간"
-            width="fit"
+          <FilterPick
+            label="기간"
+            clearable={false}
             options={unit.periods.map((p) => ({
               value: p,
               label: PERIOD_LABEL[p],
