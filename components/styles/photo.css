@@ -52,7 +52,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     padding: 0;
     text-align: center;
     color: var(--muted);
@@ -60,7 +60,7 @@
   .kui-photo-icon {
     display: block;
     width: 33%;
-    max-width: 64px;
+    max-width: var(--kui-space-9);
     aspect-ratio: 1;
     opacity: 0.8;
     /* 작은 칸에 글이 함께면 그림이 줄어 글이 칸 안에 남는다 */
@@ -76,7 +76,7 @@
     box-sizing: border-box;
     min-width: 0;
     max-width: 100%;
-    padding-inline: 4px;
+    padding-inline: var(--kui-space-1);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     overflow-wrap: anywhere;
@@ -126,15 +126,15 @@
     z-index: 1;
   }
   .kui-gallery-arrow[data-side="start"] {
-    left: 8px;
+    left: var(--kui-space-2);
   }
   .kui-gallery-arrow[data-side="end"] {
-    right: 8px;
+    right: var(--kui-space-2);
   }
   .kui-gallery-position {
     position: absolute;
-    right: 8px;
-    bottom: 8px;
+    right: var(--kui-space-2);
+    bottom: var(--kui-space-2);
     z-index: 1;
     margin: 0;
     padding: 2px var(--kui-ch-px);
@@ -148,7 +148,7 @@
   .kui-gallery-thumbs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--kui-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -232,7 +232,7 @@
   .kui-rail-intro {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-rail-title {
@@ -251,14 +251,14 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: var(--kui-space-2);
   }
   .kui-rail-list {
     position: relative;
     display: flex;
-    gap: 16px;
+    gap: var(--kui-space-4);
     margin: 0;
-    padding: 0 0 8px;
+    padding: 0 0 var(--kui-space-2);
     list-style: none;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -292,8 +292,8 @@
   .kui-rail-dot {
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
     padding: 0;
     border: 0;
     border-radius: 999px;
@@ -313,7 +313,7 @@
     transition: width 0.2s;
   }
   .kui-rail-dot[aria-current="true"] .kui-rail-mark {
-    width: 16px;
+    width: var(--kui-space-4);
     background: var(--foreground);
   }
   .kui-rail-count {
@@ -328,7 +328,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   /* 터치(올림이 없는 기기)는 점만 — 점이 없으면 단추 */
@@ -351,7 +351,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px var(--kui-k);
+    gap: var(--kui-space-1) var(--kui-k);
     min-width: 0;
   }
   .kui-photo-count {
@@ -386,7 +386,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px var(--kui-k);
+    gap: var(--kui-space-2) var(--kui-k);
     padding: var(--kui-k) 0;
     border-top: 1px solid var(--separator);
     min-width: 0;
@@ -420,8 +420,8 @@
   .kui-photo-broken,
   .kui-photo-spin {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: var(--kui-space-5);
+    height: var(--kui-space-5);
   }
   .kui-photo-spin {
     animation: kui-photo-spin 1s linear infinite;
@@ -440,7 +440,7 @@
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 96px;
     font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
@@ -448,7 +448,7 @@
   .kui-photo-cover {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--kui-space-1);
     padding: var(--kui-ch-py) var(--kui-ch-px);
     border-radius: var(--kui-ch-r);
     background: var(--sel);
@@ -458,19 +458,19 @@
     font-weight: var(--kui-weight-control);
   }
   .kui-photo-cover > svg {
-    width: 12px;
-    height: 12px;
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
     flex: none;
   }
   .kui-photo-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
   }
   .kui-photo-actions .kui-button {
     padding-inline: var(--kui-i-px);
-    gap: 8px;
+    gap: var(--kui-space-2);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
   }
@@ -485,7 +485,7 @@
     display: flex;
     flex: 1 1 192px;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--kui-space-1);
     min-width: 0;
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
