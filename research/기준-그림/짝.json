@@ -3129,7 +3129,7 @@
    "상태": "at-min-hint",
    "절": "16r",
    "견본": "section.sp[data-n=\"16r\"] .rva-qrow > div:nth-child(1) .rva-q",
-   "우리": "[data-testid=\"ten\"]",
+   "우리": "[data-testid=\"q-min\"]",
    "무엇": "최소에 닿은 수량 칸 + 단위 안내"
   },
   {
@@ -3138,7 +3138,7 @@
    "상태": "step-hint",
    "절": "16r",
    "견본": "section.sp[data-n=\"16r\"] .rva-qrow > div:nth-child(2) .rva-q",
-   "우리": "[data-testid=\"five\"]",
+   "우리": "[data-testid=\"q-step\"]",
    "무엇": "5묶음 단위 수량 칸 + 단위 안내"
   },
   {
