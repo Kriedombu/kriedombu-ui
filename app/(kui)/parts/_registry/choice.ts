@@ -67,6 +67,14 @@ export const CHOICE: Part[] = [
     load: () => import("../_demos/segmented-control"),
   },
   {
+    no: "36",
+    slug: "filter",
+    name: "FilterBar · FilterPick · FilterPanel · FilterDrawer",
+    title: "필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 필터 서랍",
+    group,
+    load: () => import("../_demos/filter"),
+  },
+  {
     no: "37",
     slug: "filter-chips",
     name: "FilterChips",
