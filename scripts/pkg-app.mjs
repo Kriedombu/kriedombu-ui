@@ -128,6 +128,8 @@ writeFileSync(
 run("pnpm", ["install", "--prefer-offline", "--no-frozen-lockfile"], {
   cwd: PACK_DIR,
 })
+// 설치한 자리의 피어 한 벌(00-공통 7 · UC-다-03) — 묶음 설치에서도 check:copies가 맞는가
+run(process.execPath, [path.join(REPO, "scripts/check-copies.mjs"), PACK_DIR])
 const review = process.env.NEXT_PUBLIC_REVIEW ?? "1"
 run("pnpm", ["exec", "next", "build"], {
   cwd: PACK_DIR,

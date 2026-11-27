@@ -1,0 +1,489 @@
+// 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 묶음(tgz)을 새로 만들어 임시 폴더에 풀고 잰다(레포의 dist가 아니라 나가는 것을)
+//  ① 묶음에 든 파일 = package.json · README.md · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
+//  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 견본 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
+//  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
+//  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
+//  ⑤ 부품 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
+//  ⑥ kriedombu-ui · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만
+//  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
+//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, check:copies가 ×2로 실패
+import { execFileSync, spawnSync } from "node:child_process"
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+} from "node:fs"
+import os from "node:os"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import ts from "typescript"
+
+import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
+import { SEEDS } from "../components/theme/generate.ts"
+import { bareImports, packedManifest } from "./lib/pkg-manifest.mjs"
+
+const fail = []
+const REPO = process.cwd()
+const tmp = mkdtempSync(path.join(os.tmpdir(), "kui-pkg-"))
+const node = (code, { cwd, env = {} } = {}) =>
+  spawnSync(process.execPath, ["--input-type=module", "-e", code], {
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+  })
+// 번들러처럼 next의 확장자 없는 하위 경로(next/navigation)를 .js로 — Node ESM은 next에 exports가 없어 못 찾는다
+const NEXT_HOOK = `import { registerHooks } from "node:module"
+registerHooks({ resolve(s, c, n) { try { return n(s, c) } catch (e) { if (/^next\\/[\\w-]+$/.test(s)) return n(s + ".js", c); throw e } } })
+`
+const walk = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]
+  )
+
+try {
+  // 묶음 — prepack이 pnpm pkg:build를 돈다
+  execFileSync("pnpm", ["pack", "--pack-destination", tmp], {
+    stdio: ["ignore", "ignore", "inherit"],
+  })
+  const tgz = path.join(
+    tmp,
+    readdirSync(tmp).find((f) => f.endsWith(".tgz"))
+  )
+  const app = path.join(tmp, "app")
+  const at = path.join(app, "node_modules", "kriedombu-ui")
+  mkdirSync(at, { recursive: true })
+  execFileSync("tar", ["-xzf", tgz, "-C", at, "--strip-components=1"])
+  const files = walk(at).map((f) => path.relative(at, f))
+
+  // ① 파일
+  const OK =
+    /^(package\.json|README\.md|bin\/kriedombu-ui\.mjs|dist\/.+\.(js|d\.ts|css|json))$/
+  const BAD_PATH =
+    /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
+  for (const f of files) {
+    if (!OK.test(f)) fail.push(`묶음에 들어가면 안 되는 파일 — ${f}`)
+    if (BAD_PATH.test(f)) fail.push(`견본 앱 · 시험 · 비밀 자리 — ${f}`)
+  }
+  const BAD_TEXT = [
+    // 절대 경로만 — 주석의 「components/home/…」 같은 상대 경로는 아니다
+    [
+      /(?<![\w./-])\/(?:Users|home)\/[\w.-]+\/|[A-Z]:\\\\Users/,
+      "이 컴퓨터의 경로",
+    ],
+    [
+      /BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}|xox[bp]-/,
+      "비밀 꼴",
+    ],
+    [
+      /lib\/mock|@\/(app|lib|components)\/|NEXT_PUBLIC_REVIEW|__review|\?state=/,
+      "견본 앱 · 목 · 검토 장치",
+    ],
+  ]
+  for (const f of files.filter(
+    (x) => x.startsWith("dist/") || x.startsWith("bin/")
+  )) {
+    const text = readFileSync(path.join(at, f), "utf8")
+    for (const [re, what] of BAD_TEXT)
+      if (re.test(text)) fail.push(`${what} — ${f}: ${text.match(re)[0]}`)
+  }
+  const dist = path.join(at, "dist")
+  for (const need of [
+    "dist/index.js",
+    "dist/next/index.js",
+    "dist/theme/index.js",
+    "dist/styles.css",
+    "bin/kriedombu-ui.mjs",
+  ])
+    if (!files.includes(need)) fail.push(`묶음에 없다 — ${need}`)
+
+  // ② package.json
+  const pkg = JSON.parse(readFileSync(path.join(at, "package.json"), "utf8"))
+  const repoPkg = JSON.parse(readFileSync("package.json", "utf8"))
+  const want = packedManifest(repoPkg, path.join(REPO, "dist"))
+  if (JSON.stringify(pkg) !== JSON.stringify(want))
+    fail.push(
+      "묶음의 package.json이 패키지 몫(pkg-manifest)과 다르다 — .pnpmfile.mjs가 돌았나"
+    )
+  for (const k of ["scripts", "devDependencies"])
+    if (pkg[k]) fail.push(`묶음 package.json에 ${k}가 있다`)
+  const deps = Object.keys(pkg.dependencies ?? {})
+  const peers = Object.keys(pkg.peerDependencies ?? {})
+  for (const d of deps.filter((d) => peers.includes(d)))
+    fail.push(`의존성과 피어에 둘 다 — ${d}`)
+  for (const d of deps.filter((d) => !(d in (repoPkg.dependencies ?? {}))))
+    fail.push(`레포에 없는 의존성 — ${d}`)
+  const used = bareImports(dist)
+  for (const [name, from] of used) {
+    if (!deps.includes(name) && !peers.includes(name))
+      fail.push(
+        `dist가 부르는데 의존성 · 피어에 없다 — ${name} (${[...from][0]})`
+      )
+    if (name === "next")
+      for (const f of from)
+        if (!f.startsWith("next/"))
+          fail.push(`next를 부르는 곳이 dist/next/ 밖 — ${f}`)
+  }
+  for (const d of deps)
+    if (!used.has(d)) fail.push(`dist가 부르지 않는 의존성 — ${d}`)
+  const binFile = pkg.bin?.["kriedombu-ui"]
+  if (!binFile || !files.includes(binFile))
+    fail.push(`bin이 묶음에 없다 — ${binFile}`)
+
+  // 설치 자리 — 의존성 · 피어는 레포의 것을 잇는다(설치한 앱처럼 이름으로 찾게)
+  for (const d of [...deps, ...peers]) {
+    const src = path.join(REPO, "node_modules", d)
+    if (!existsSync(src)) {
+      fail.push(`레포에 설치되지 않은 의존성 · 피어 — ${d}`)
+      continue
+    }
+    mkdirSync(path.dirname(path.join(app, "node_modules", d)), {
+      recursive: true,
+    })
+    symlinkSync(realpathSync(src), path.join(app, "node_modules", d), "dir")
+  }
+
+  // ③ 진입점
+  const JS = [
+    [".", "components/index.ts"],
+    ["./next", "components/next/index.ts"],
+    ["./theme", "components/theme/index.ts"],
+  ]
+  const ASSET = {
+    "./styles.css": "components/styles.css",
+    "./layers.css": "components/styles/layers.css",
+    "./tokens.json": "components/tokens/tokens.json",
+    "./package.json": null,
+  }
+  const themeCss = readdirSync("components/themes").filter((f) =>
+    f.endsWith(".css")
+  )
+  for (const key of Object.keys(pkg.exports ?? {}))
+    if (
+      !JS.some(([k]) => k === key) &&
+      !(key in ASSET) &&
+      key !== "./theme/*.css"
+    )
+      fail.push(`검사가 모르는 진입점 — ${key}(이 검사에 더한다)`)
+  for (const [key] of [...JS, ...Object.entries(ASSET)])
+    if (!pkg.exports?.[key]) fail.push(`exports에 없다 — ${key}`)
+  const specs = [
+    ...Object.entries(ASSET).map(([k, src]) => [k, src]),
+    ...themeCss.map((f) => [`./theme/${f}`, `components/themes/${f}`]),
+  ]
+  const r = node(
+    `for (const s of ${JSON.stringify(specs.map(([k]) => "kriedombu-ui" + k.slice(1)))}) console.log(import.meta.resolve(s))`,
+    { cwd: app }
+  )
+  if (r.status)
+    fail.push(
+      `진입점을 찾지 못한다 — ${r.stderr.split("\n").find((l) => /Error/.test(l))}`
+    )
+  else
+    r.stdout
+      .trim()
+      .split("\n")
+      .forEach((url, i) => {
+        const [key, src] = specs[i]
+        const file = fileURLToPath(url)
+        if (!existsSync(file)) fail.push(`진입점 파일이 없다 — ${key}`)
+        else if (
+          src &&
+          readFileSync(file, "utf8") !== readFileSync(src, "utf8")
+        )
+          fail.push(`진입점이 원본과 다르다 — ${key} ≠ ${src}`)
+      })
+
+  // ④ 이름 — 원본의 타입 검사기 · 묶음의 .d.ts · 실행 값
+  const names = (roots, options) => {
+    const program = ts.createProgram(roots, {
+      noEmit: true,
+      skipLibCheck: true,
+      jsx: ts.JsxEmit.ReactJSX,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      allowImportingTsExtensions: true,
+      resolveJsonModule: true,
+      ...options,
+    })
+    const checker = program.getTypeChecker()
+    return roots.map((f) => {
+      const sf = program.getSourceFile(f)
+      const sym = sf && checker.getSymbolAtLocation(sf)
+      const all = sym ? checker.getExportsOfModule(sym) : []
+      const value = all.filter((s) => {
+        const t =
+          s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s
+        return t.flags & ts.SymbolFlags.Value
+      })
+      return {
+        all: all.map((s) => s.name).sort(),
+        value: value.map((s) => s.name).sort(),
+      }
+    })
+  }
+  const src = names(JS.map(([, f]) => path.resolve(f)))
+  const dts = names(
+    JS.map(([k]) => path.join(dist, k === "." ? "" : k.slice(2), "index.d.ts"))
+  )
+  const run = node(
+    `${NEXT_HOOK}for (const s of ${JSON.stringify(JS.map(([k]) => "kriedombu-ui" + k.slice(1)))}) console.log(JSON.stringify(Object.keys(await import(s)).sort()))`,
+    { cwd: app, env: { NODE_ENV: "production" } }
+  )
+  const runtime = run.status
+    ? []
+    : run.stdout
+        .trim()
+        .split("\n")
+        .map((l) => JSON.parse(l))
+  if (run.status)
+    fail.push(
+      `진입점을 불러오지 못한다 — ${run.stderr
+        .split("\n")
+        .filter((l) => /Error/.test(l))
+        .slice(0, 2)
+        .join(" ")}`
+    )
+  const diff = (a, b) => [
+    a.filter((x) => !b.includes(x)),
+    b.filter((x) => !a.includes(x)),
+  ]
+  JS.forEach(([key, file], i) => {
+    if (!src[i].all.length) fail.push(`원본 이름을 읽지 못했다 — ${file}`)
+    const [lost, extra] = diff(src[i].all, dts[i].all)
+    if (lost.length || extra.length)
+      fail.push(
+        `타입(.d.ts) 이름이 원본과 다르다 — ${key}: 빠짐 ${lost.join(" ") || "0"} · 더함 ${extra.join(" ") || "0"}`
+      )
+    if (runtime[i]) {
+      const [l2, e2] = diff(src[i].value, runtime[i])
+      if (l2.length || e2.length)
+        fail.push(
+          `실행 이름이 원본과 다르다 — ${key}: 빠짐 ${l2.join(" ") || "0"} · 더함 ${e2.join(" ") || "0"}`
+        )
+    }
+  })
+
+  // ⑤ "use client"
+  const DIRECTIVE =
+    /^(?:\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/))*\s*["']use client["']/
+  let clients = 0
+  for (const f of walk("components").filter(
+    (x) => /\.tsx?$/.test(x) && !x.endsWith(".d.ts")
+  )) {
+    const out = path.join(
+      dist,
+      path.relative("components", f).replace(/\.tsx?$/, ".js")
+    )
+    if (!existsSync(out)) {
+      fail.push(`dist에 없다 — ${f}`)
+      continue
+    }
+    const a = DIRECTIVE.test(readFileSync(f, "utf8"))
+    const b = /^["']use client["'];?\n/.test(readFileSync(out, "utf8"))
+    if (a) clients++
+    if (a !== b)
+      fail.push(
+        `"use client"가 ${a ? "빠졌다" : "생겼다"} — ${path.relative(at, out)}`
+      )
+  }
+
+  // ⑥ next/*에 닿지 않는 진입점(UC-103-06)
+  for (const entry of ["index.js", "theme/index.js"]) {
+    const seen = new Set()
+    const todo = [path.join(dist, entry)]
+    while (todo.length) {
+      const f = todo.pop()
+      if (seen.has(f)) continue
+      seen.add(f)
+      const text = readFileSync(f, "utf8")
+      for (const [, a, b] of text.matchAll(
+        /^\s*(?:(?:import|export)\b[^;"'`]*?\bfrom\s*|import\s*)["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm
+      )) {
+        const s = a ?? b
+        if (s === "next" || s.startsWith("next/"))
+          fail.push(
+            `${entry}에서 닿는 ${path.relative(dist, f)}가 ${s}를 부른다(UC-103-06)`
+          )
+        if (s.startsWith(".") && s.endsWith(".js"))
+          todo.push(path.resolve(path.dirname(f), s))
+      }
+    }
+    if (seen.size < 2) fail.push(`${entry}의 파일 묶음을 따라가지 못했다`)
+  }
+
+  // ⑦ CLI = 원본
+  const bin = path.join(at, binFile ?? "bin/kriedombu-ui.mjs")
+  const cli = (args) =>
+    spawnSync(process.execPath, [bin, ...args], { cwd: app, encoding: "utf8" })
+  const head = "/* 만들어진 파일 — pnpm themes:build */\n"
+  const seedsCss = readFileSync("app/_themes/seeds.css", "utf8")
+  const fromCli = SEEDS.map(([, seed], i) =>
+    cli(["theme", "--seed", seed, "--name", `seed-${i + 1}`])
+  )
+  if (fromCli.some((x) => x.status))
+    fail.push(
+      `CLI가 견본 씨앗에서 실패 — ${fromCli.find((x) => x.status).stderr}`
+    )
+  else if (head + fromCli.map((x) => x.stdout).join("") !== seedsCss)
+    fail.push(
+      "CLI가 만든 견본 테마 15종이 build-themes의 app/_themes/seeds.css와 다르다"
+    )
+  const CASES = [
+    [["--seed", "#2d76c5"], { seed: "#2d76c5" }],
+    [
+      ["--seed", "#2D76C5", "--name", "brand"],
+      { seed: "#2D76C5" },
+      { name: "brand" },
+    ],
+    [
+      ["--seed", "#2d76c5", "--info", "#1d4ed8"],
+      { seed: "#2d76c5", info: "#1d4ed8" },
+    ],
+    [
+      ["--seed", "#c2410c", "--ink", "#1f2937"],
+      { seed: "#c2410c", ink: "#1f2937" },
+    ],
+    [
+      [
+        "--seed",
+        "#2d76c5",
+        "--override",
+        "muted.light=#cccccc",
+        "--allow",
+        "muted=시험",
+      ],
+      {
+        seed: "#2d76c5",
+        overrides: { muted: { light: "#cccccc" } },
+        allow: { muted: "시험" },
+      },
+    ],
+    [
+      ["--seed", "#2d76c5", "--override", "muted=#cccccc"],
+      { seed: "#2d76c5", overrides: { muted: "#cccccc" } },
+    ],
+    [
+      ["--seed", "#2d76c5", "--override", "nope=#000000"],
+      { seed: "#2d76c5", overrides: { nope: "#000000" } },
+    ],
+    [["--seed", "red"], { seed: "red" }],
+  ]
+  let thrown = 0
+  for (const [args, o, css = {}] of CASES) {
+    let want
+    try {
+      want = { status: 0, out: themeToCss(createTheme(o), css) }
+    } catch (e) {
+      thrown++
+      want = { status: 1, out: e.message }
+    }
+    const got = cli(["theme", ...args])
+    const out = got.status ? got.stderr.trim() : got.stdout
+    if (got.status !== want.status || out !== want.out)
+      fail.push(
+        `CLI ${args.join(" ")} — 원본 createTheme과 다르다(종료 ${got.status} · 원본 ${want.status})`
+      )
+  }
+  if (thrown < 3)
+    fail.push(
+      `던지는 경우가 ${thrown}개 — 잘못된 씨앗 · 없는 역할 · 대비에 걸리는 덮기 셋을 재야 한다`
+    )
+  if (
+    !cli([
+      "theme",
+      "--seed",
+      "#2d76c5",
+      "--override",
+      "muted.light=#cccccc",
+      "--allow",
+      "muted=시험",
+    ]).stdout.includes("통과 muted — 시험")
+  )
+    fail.push("CLI의 --allow 이유가 CSS 머리 주석에 없다")
+  for (const args of [
+    [],
+    ["theme"],
+    ["theme", "--seed"],
+    ["theme", "--seed", "#2d76c5", "--what", "x"],
+    ["theme", "--seed", "#2d76c5", "--override", "muted"],
+  ])
+    if (cli(args).status !== 1)
+      fail.push(
+        `CLI가 잘못된 입력에 종료 1이 아니다 — ${args.join(" ") || "(빈 것)"}`
+      )
+
+  // ⑧ 사본 판정 — 두 벌을 깐다
+  const two = path.join(
+    app,
+    "node_modules",
+    "other",
+    "node_modules",
+    "kriedombu-ui"
+  )
+  const copies = () =>
+    spawnSync(
+      process.execPath,
+      [path.join(REPO, "scripts/check-copies.mjs"), app],
+      { encoding: "utf8" }
+    )
+  const one = copies()
+  if (one.status !== 0)
+    fail.push(
+      `한 벌인데 check:copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
+    )
+  cpSync(at, two, { recursive: true })
+  cpSync(
+    path.join(at, "package.json"),
+    path.join(app, "node_modules", "other", "package.json")
+  )
+  const both = copies()
+  if (both.status !== 1 || !/kriedombu-ui ×2/.test(both.stderr))
+    fail.push(`두 벌인데 check:copies가 잡지 못한다(종료 ${both.status})`)
+  const store = (env) =>
+    node(
+      `globalThis.window = globalThis
+       const a = await import(${JSON.stringify(path.join(at, "dist/notice/toast-store.js"))})
+       const b = await import(${JSON.stringify(path.join(two, "dist/notice/toast-store.js"))})
+       a.notify.success("가"); b.notify.success("나"); b.notify.danger("다")
+       console.log(a.toastQueue() === b.toastQueue(), a.toastQueue().visibleToasts.length)`,
+      { cwd: app, env: { NODE_ENV: env } }
+    )
+  const dev = store("development")
+  if (dev.stdout.trim() !== "true 3")
+    fail.push(
+      `두 벌의 토스트 저장소가 하나가 아니다 — ${dev.stdout.trim() || dev.stderr.split("\n")[0]}`
+    )
+  if (dev.stderr.split("패키지가 두 벌").length - 1 !== 1)
+    fail.push(
+      "두 벌일 때 개발 오류가 한 번이 아니다(사본 판정 import.meta.url)"
+    )
+  const prod = store("production")
+  if (prod.stdout.trim() !== "true 3" || /두 벌/.test(prod.stderr))
+    fail.push("운영에서 두 벌 처리가 다르다")
+  const single = node(
+    `globalThis.window = globalThis
+     const a = await import(${JSON.stringify(path.join(at, "dist/notice/toast-store.js"))})
+     a.notify.success("가"); console.log(a.toastQueue().visibleToasts.length)`,
+    { cwd: app, env: { NODE_ENV: "development" } }
+  )
+  if (single.stdout.trim() !== "1" || /두 벌/.test(single.stderr))
+    fail.push("한 벌인데 사본 오류가 난다")
+
+  if (fail.length) {
+    console.error(
+      `패키지 검사 실패 ${fail.length}건\n- ${fail.slice(0, 40).join("\n- ")}`
+    )
+    process.exitCode = 1
+  } else
+    console.log(
+      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 견본 15 + 경우 ${CASES.length} · 두 벌 판정`
+    )
+} finally {
+  rmSync(tmp, { recursive: true, force: true })
+}
