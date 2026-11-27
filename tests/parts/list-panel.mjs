@@ -4,28 +4,6 @@ import { focusIs, hydrated } from "../overlay-lib.mjs"
 const P = '[data-testid="panel"]'
 const tableY = (t) => t.rect('[data-testid="table"]').then((r) => r.y)
 const url = (t) => new URL(t.page.url())
-/** 스크롤과 표의 자리가 그림 틀 셋 동안 같을 때까지 — 시각을 세지 않는다 */
-const settled = async (t) => {
-  const end = Date.now() + 10000
-  for (;;) {
-    const same = await t.page.evaluate(
-      () =>
-        new Promise((done) => {
-          const at = () =>
-            `${scrollY}:${document.querySelector('[data-testid="table"]').getBoundingClientRect().y}`
-          const a = at()
-          let n = 0
-          requestAnimationFrame(function tick() {
-            if (at() !== a) return done(false)
-            if (++n >= 3) return done(true)
-            requestAnimationFrame(tick)
-          })
-        })
-    )
-    if (same) return
-    if (Date.now() > end) throw new Error("스크롤이 10초 안에 멈추지 않음")
-  }
-}
 const css = (t, s, p) =>
   t.page
     .locator(s)
@@ -166,7 +144,7 @@ export default [
           // 칸에 글을 넣을 때 시험 도구가 칸을 화면 안으로 옮긴다 — 자리는 넣은 뒤부터 잰다
           await t.page.locator(input).fill("OR-300")
           // 칸에 초점이 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 틀에서 옮겨, 표의 y를 옮기기 전에 재고 스크롤은 옮긴 뒤에 쟀다(잼 — y 134 → 149 · 스크롤 60 → 45)
-          await settled(t)
+          await t.still('[data-testid="table"]', { frames: 3 })
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)
           await t.page.locator(input).press("Enter")
