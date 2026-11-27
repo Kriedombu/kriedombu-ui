@@ -1,4 +1,5 @@
 // 32 ComboBox — 명세 10의 시험 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
+import { beforeHydration } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 
 const DENS = [
@@ -61,6 +62,55 @@ export default [
   {
     slug: "combo-box",
     tests: {
+      "05 20-5 붙기 전에 친 글 — 머물면 그 글로 거르고 판이 열림 · 떠났으면 닫힌 것처럼(③ 고른 이름 · ④ 비우면 emptyValue)":
+        async (t) => {
+          const typeIn = async (id, text) => {
+            await t.$(box(id)).focus()
+            await t.$(box(id)).evaluate((el) => el.select())
+            if (text) await t.page.keyboard.type(text)
+            else await t.page.keyboard.press("Backspace")
+          }
+          await beforeHydration(t, "combo-box", async () => {
+            await typeIn("early-left", "도담")
+            await typeIn("early-empty", "")
+            await typeIn("early", "가온")
+          })
+          // 머문 칸 — 친 글이 남고, 값은 그대로(고른 것이 없음), 판은 그 글로 거른 보기
+          await opened(t)
+          t.eq(await val(t, "early"), "가온", "머문 칸 — 친 글")
+          t.eq(
+            await t.$("@early-out").textContent(),
+            "hanbit|0",
+            "머문 칸 — 값 그대로"
+          )
+          t.eq(await lines(t), ["가온물류 남동센터"], "머문 칸 — 거른 보기")
+          t.ok(await isFocus(t, box("early")), "머문 칸 — 초점 그대로")
+          // 이어 치면 그 글에서 이어짐 · 고르면 onChange 한 번
+          await t.page.keyboard.press("Backspace")
+          t.eq(await val(t, "early"), "가", "이어 침")
+          await t.page.keyboard.press("ArrowDown")
+          await t.page.keyboard.press("Enter")
+          await closed(t)
+          t.eq(await t.$("@early-out").textContent(), "gaon|1", "고름")
+          t.eq(await val(t, "early"), "가온물류 남동센터", "고른 이름")
+          // 떠난 칸 — 안 고르고 닫은 것과 같음(③), 비우고 떠난 칸은 ④
+          t.eq(await val(t, "early-left"), "한빛상사", "떠난 칸 — 고른 이름")
+          t.eq(
+            await t.$("@early-left-out").textContent(),
+            "hanbit|0",
+            "떠난 칸 — 값 그대로"
+          )
+          t.eq(
+            await val(t, "early-empty"),
+            "전체",
+            "비운 칸 — emptyValue의 이름"
+          )
+          t.eq(
+            await t.$("@early-empty-out").textContent(),
+            "ALL|1",
+            "비운 칸 — onChange 한 번"
+          )
+        },
       "UC-32-01 누르면 비고 모든 보기 · 고른 이름은 자리글": async (t) => {
         await t.open()
         t.eq(await val(t, "base"), "한빛상사", "처음")
