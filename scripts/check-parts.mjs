@@ -57,6 +57,10 @@ try {
         Object.entries(s.tests).map(([name, run]) => ({ s, name, run }))
       )
       .filter((_, i) => i % tn === ti - 1)
+      // GREP=정규식 — 이름이 맞는 시험 줄만(위반 주입 때 그 줄만 다시 잰다)
+      .filter(
+        (x) => !process.env.GREP || new RegExp(process.env.GREP).test(x.name)
+      )
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
