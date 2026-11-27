@@ -575,6 +575,10 @@
 
   /* ── 펼친 목록(31 · 32 · 33 · 36) */
   .kui-list-panel {
+    /* 열 때 크기 · 자리 변화 없이 나타나기만(36 판과 같음) — 커지는 동안 보기를 누르면 react-aria가 쪽을 밀었다 */
+    --tw-enter-scale: 1;
+    --tw-enter-translate-y: 0;
+    --tw-exit-scale: 1;
     box-sizing: border-box;
     min-width: var(--trigger-width);
     max-width: min(max(var(--trigger-width), 320px), calc(100vw - 24px));

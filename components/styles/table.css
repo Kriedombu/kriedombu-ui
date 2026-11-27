@@ -472,10 +472,6 @@
     margin-inline-start: auto;
   }
   /* 줄 끝 글 링크(75 sub) — 「수정」 두 글자는 12px에서 폭 21이라 눌리는 자리 24를 폭에도(높이는 75 isStandalone) */
-  .kui-detail-action > .kui-text-link {
-    min-width: 24px;
-    text-align: center;
-  }
   .kui-detail-note {
     display: block;
     font-size: var(--kui-x);
