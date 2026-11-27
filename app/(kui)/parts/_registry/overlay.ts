@@ -34,4 +34,12 @@ export const OVERLAY: Part[] = [
     group,
     load: () => import("../_demos/bottom-sheet"),
   },
+  {
+    no: "60",
+    slug: "sticky-bar",
+    name: "StickyBar",
+    title: "아래 고정 막대",
+    group,
+    load: () => import("../_demos/sticky-bar"),
+  },
 ]
