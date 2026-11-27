@@ -1,5 +1,5 @@
 // 화면1 목록(상품 · 웹)(명세 70 화면1 · 판정 1AB 2A 3B) — 80 → 83(제목 · 건수 · 필터 단추) → 37(걸린 조건) → 94 CardGrid의 50 → 41. 정렬은 31
-// 카드는 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(?size=sm|md|lg — 3B). 필터 자리(왼쪽 208 · 위쪽 줄)는 36이 들어온 뒤에 놓는다(지시)
+// 카드는 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(?cards=sm|md|lg — 3B). 필터 자리는 둘이고 앱이 고른다 — 왼쪽(기본 · 부모 760부터 208 + 32, 아래는 36 서랍) · 위쪽(?filter=top — 제목 아래 가로 줄)
 import type { Metadata } from "next"
 import { CardGrid, PageHead, Skeleton } from "kriedombu-ui"
 
@@ -15,7 +15,7 @@ import { ProductsList } from "./products-list"
 
 const c = screenCopy.products
 export const metadata: Metadata = { title: c.title }
-const KEYS = ["q", "sort", "page", "size"] as const
+const KEYS = ["q", "cat", "stock", "sort", "page", "size"] as const
 const SIZES = ["sm", "md", "lg"] as const
 
 export default async function ProductsPage({
@@ -63,6 +63,7 @@ export default async function ProductsPage({
       <ProductsList
         data={r.data}
         size={size}
+        filterAt={one(sp.filter) === "top" ? "top" : "left"}
         total={count(r.data.total, "개")}
       />
     </PageBody>

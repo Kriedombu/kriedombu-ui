@@ -50,6 +50,7 @@ export type Product = {
   price: number
   stock: Stock
   isNew: boolean
+  category: "box" | "wrap" | "bag"
   photos: number
   description: string
 }
@@ -59,6 +60,8 @@ export type ProductPage = {
   allTotal: number
   page: number
   size: number
+  /** 분류마다 수(조건 전) */
+  cats: { key: Product["category"]; count: number }[]
   /** 손님이면 값 대신 안내(앱 글) */
   isGuest: boolean
   outcome?: Outcome

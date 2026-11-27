@@ -43,6 +43,7 @@ export function product(i: number): Product {
     price: b[3] + (i % 5) * 300,
     stock: i % 9 === 4 ? "out" : i % 7 === 3 ? "low" : "in",
     isNew: i % 6 === 1,
+    category: (["box", "wrap", "bag"] as const)[i % 3],
     photos: i % 8 === 0 ? 12 : 3,
     description: `${b[0]}입니다. 평일 오후 2시 전 주문은 당일 출고합니다.`,
   }

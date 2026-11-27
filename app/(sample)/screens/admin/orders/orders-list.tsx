@@ -1,6 +1,6 @@
 "use client"
 
-// 화면2의 판(화면2r ListPanel) — 도구 줄(검색 260 · 필터 36 자리 · 정렬 오른쪽 끝) → 조건 줄 → 표 → 페이지(줄 수 10 · 25 · 50)
+// 화면2의 판(화면2r ListPanel) — 도구 줄(검색 260 · 36 필터 단추 · 정렬 오른쪽 끝) → 조건 줄 → 표 → 페이지(줄 수 10 · 25 · 50)
 // 조건을 바꿔도 도구 줄과 표의 자리가 같고, 페이지를 옮길 때만 표 맨 위로(41 · 101)
 import {
   Alert,
@@ -8,6 +8,7 @@ import {
   CellLink,
   DataTable,
   EmptyState,
+  FilterPick,
   ListPanel,
   Pagination,
   SearchField,
@@ -116,19 +117,27 @@ export function OrdersList({ data }: { data: OrderPage }) {
         total={data.total}
         allTotal={data.allTotal}
         toolbar={
-          <SearchField
-            label={c.searchLabel}
-            placeholder={c.searchPlaceholder}
-            value={q}
-            onSearch={(v) => nav.set({ q: v || null })}
-            name="q"
-            action={PATH}
-            keep={{
-              st: st || undefined,
-              sort: sp.get("sort") ?? undefined,
-              size: sp.get("size") ?? undefined,
-            }}
-          />
+          <>
+            <SearchField
+              label={c.searchLabel}
+              placeholder={c.searchPlaceholder}
+              value={q}
+              onSearch={(v) => nav.set({ q: v || null })}
+              name="q"
+              action={PATH}
+              keep={{
+                st: st || undefined,
+                sort: sp.get("sort") ?? undefined,
+                size: sp.get("size") ?? undefined,
+              }}
+            />
+            <FilterPick
+              label={c.statusFilter}
+              options={STATUSES.map((x) => ({ value: x, label: c.status[x] }))}
+              value={st || null}
+              onChange={(v) => nav.set({ st: v })}
+            />
+          </>
         }
         sort={
           <SortMenu

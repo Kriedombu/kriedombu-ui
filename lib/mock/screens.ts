@@ -79,7 +79,18 @@ export function listProducts({
         : Array.from({ length: PRODUCT_COUNT }, (_, i) =>
             state === "long" ? longProduct(product(i), i) : product(i)
           )
-  const hit = all.filter((p) => !q || `${p.name}${p.code}${p.spec}`.includes(q))
+  const cat = url.searchParams.get("cat")
+  const inStock = url.searchParams.get("stock") === "1"
+  const hit = all.filter(
+    (p) =>
+      (!q || `${p.name}${p.code}${p.spec}`.includes(q)) &&
+      (!cat || p.category === cat) &&
+      (!inStock || p.stock !== "out")
+  )
+  const cats = (["box", "wrap", "bag"] as const).map((key) => ({
+    key,
+    count: all.filter((p) => p.category === key).length,
+  }))
   const sorted = [...hit].sort((a, b) =>
     sort === "price"
       ? a.price - b.price
@@ -96,6 +107,7 @@ export function listProducts({
     allTotal: all.length,
     page,
     size,
+    cats,
     isGuest: !user,
     outcome: outcome(state, sc.products.reject, sc.products.warn),
   })
