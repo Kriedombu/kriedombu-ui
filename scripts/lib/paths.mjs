@@ -1,25 +1,25 @@
-// 게이트 · 캡처가 잴 경로 — 두 원천을 합친다
-//   1. scripts/paths/*.json — 화면을 더하는 쪽은 자기 파일 하나만 고친다. 모양: { "layout": ["/", …], "a11y": ["/?state=empty", …] }
-//   2. 프리셋 대장 lib/presets/registry.json(backlog 30 · B39) — 프리셋마다 견본 화면 넷(메인 · 목록 · 상세 · 내 것) + 상태 경로
-//      대장의 screens가 있으면 그 경로(기본 = 템플릿 자기 화면), 없으면 /presets/<id>/…(상세는 detailItemId)
-//      견본 화면이 없으면(잎 — 템플릿 전용 견본을 지운 뒤) 대장에서 경로를 만들지 않는다
-// a11y에는 layout 경로가 저절로 들어간다. 환경 변수 LAYOUT_PATHS · A11Y_PATHS가 있으면 그것이 이긴다(쉼표로 구분) · PRESETS=a,b면 그 프리셋만
+// 게이트 · 캡처가 잴 경로 — 이 레포의 두 대장에서 만든다(보일러플레이트의 프리셋 대장 lib/presets/registry.json은 걷었다 · docs/보일러플레이트-짝.md)
+//   1. 견본 화면 대장 app/(sample)/_sample/registry.ts — 견본 화면 · 화면 틀(주소 · 제출 뒤 주소 steps · 무리)
+//   2. 부품 목차 app/(kui)/parts/registry.ts + _registry/<묶음>.ts — 부품 견본 쪽 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
+//   상태(?state=)는 견본 화면의 상태 목록 app/(sample)/_sample/states.ts의 STATE_IDS(검토 모드에서만 읽는다)
+//   그 밖에 잴 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(대장에 없는 주소만)
+// 대장 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 부르지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(대장 꼴이 바뀌면 검사가 헛돌지 않게)
+// 환경 변수: LAYOUT_PATHS · A11Y_PATHS(쉼표 — 그것만) · SCREENS=slug,…(견본 화면을 좁힘) · PARTS=slug,…(부품 쪽을 좁힘 · PARTS=none이면 부품 쪽 없음)
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 
 const DIR = "scripts/paths"
-const REGISTRY = "lib/presets/registry.json"
-// 견본 화면이 있는 곳(템플릿 전용) — screens가 있는 프리셋(기본)은 템플릿 견본, 나머지는 프리셋 견본
-const TEMPLATE_SAMPLES = "app/(site)/(sample)"
-const PRESET_SAMPLES = "app/(presets)"
+const SCREEN_REGISTRY = "app/(sample)/_sample/registry.ts"
+const STATES = "app/(sample)/_sample/states.ts"
+const PART_REGISTRY = "app/(kui)/parts/registry.ts"
+const PART_DIR = "app/(kui)/parts/_registry"
 
-// 프리셋 견본 화면마다 접근성 게이트 · 캡처가 여는 상태(?state=) — 견본 화면의 상태 목록(lib/presets/samples)과 같은 id
-// 기본(템플릿 견본)의 상태 경로는 scripts/paths/sample.json에 있다
-export const PRESET_STATES = {
-  home: ["loading", "aux-error"],
-  list: ["empty", "error", "filters"],
-  detail: ["confirm", "success-warning", "reject-limit", "guest"],
-  me: ["cancel-confirm", "cancel-fail", "empty", "guest"],
+const uniq = (a) => [...new Set(a)]
+const str = (body, key) =>
+  body.match(new RegExp(`\\b${key}:\\s*"([^"]*)"`))?.[1]
+const only = (name) => {
+  const v = process.env[name]
+  return v ? v.split(",").filter(Boolean) : null
 }
 
 function lists() {
@@ -30,65 +30,130 @@ function lists() {
     .map((f) => JSON.parse(readFileSync(path.join(DIR, f), "utf8")))
 }
 
-const uniq = (a) => [...new Set(a)]
-
-/** 대장의 프리셋 전부(PRESETS로 좁힐 수 있다) */
-export function presets() {
-  if (!existsSync(REGISTRY)) return []
-  const all = JSON.parse(readFileSync(REGISTRY, "utf8")).presets
-  const only = process.env.PRESETS?.split(",").filter(Boolean)
-  return only ? all.filter((p) => only.includes(p.id)) : all
-}
-
-/** 프리셋의 화면 넷 — lib/presets/index.ts의 presetScreens와 같은 규칙 */
-export function presetScreens(p) {
-  if (p.screens) return p.screens
-  const base = `/presets/${p.id}`
-  return {
-    home: base,
-    list: `${base}/items`,
-    detail: `${base}/items/${p.detailItemId}`,
-    me: `${base}/me`,
-  }
-}
-
-/** 견본 화면이 있는 프리셋 — { id, name, template, home, list, detail, me } */
-export function presetSamples() {
-  return presets()
-    .filter((p) => existsSync(p.screens ? TEMPLATE_SAMPLES : PRESET_SAMPLES))
-    .map((p) => ({
-      id: p.id,
-      name: p.name,
-      template: Boolean(p.screens),
-      ...presetScreens(p),
+/** 견본 화면 대장의 줄 전부 — { no, slug, title, path, steps, group } (SCREENS로 좁힌다) */
+export function screens() {
+  const src = readFileSync(SCREEN_REGISTRY, "utf8")
+  const body = src.slice(src.indexOf("export const SCREENS"))
+  const all = [...body.matchAll(/\{([^{}]*)\}/g)]
+    .map((m) => m[1])
+    .filter((b) => /\bslug:/.test(b))
+    .map((b) => ({
+      no: str(b, "no"),
+      slug: str(b, "slug"),
+      title: str(b, "title"),
+      path: str(b, "path"),
+      group: str(b, "group"),
+      steps: [
+        ...(b.match(/steps:\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g),
+      ].map((x) => x[1]),
     }))
+  if (!all.length || all.some((s) => !s.slug || !s.path))
+    throw new Error(
+      `${SCREEN_REGISTRY}에서 견본 화면 줄을 읽지 못했다 — 대장 꼴이 바뀌었는가`
+    )
+  const want = only("SCREENS")
+  if (want) {
+    const unknown = want.filter((s) => !all.some((x) => x.slug === s))
+    if (unknown.length)
+      throw new Error(`SCREENS에 없는 이름 ${unknown.join(" · ")}`)
+    return all.filter((s) => want.includes(s.slug))
+  }
+  return all
 }
 
-/** 프리셋 견본의 상태 경로 — 템플릿 견본(기본)은 scripts/paths/sample.json이 맡는다 */
-export function presetStatePaths(s) {
-  if (s.template) return []
-  return Object.entries(PRESET_STATES).flatMap(([screen, states]) =>
-    states.map((st) => `${s[screen]}?state=${st}`)
-  )
+/** 부품 목차의 부품 전부(목차 순서) — { no, slug, name, title, group } (PARTS로 좁힌다) */
+export function parts() {
+  const order = [
+    ...readFileSync(PART_REGISTRY, "utf8").matchAll(
+      /import \{ (\w+) \} from "\.\/_registry\/([\w-]+)"/g
+    ),
+  ].map((m) => m[2])
+  const files = readdirSync(PART_DIR).filter((f) => f.endsWith(".ts"))
+  const all = order
+    .filter((n) => files.includes(`${n}.ts`))
+    .flatMap((n) => {
+      const src = readFileSync(path.join(PART_DIR, `${n}.ts`), "utf8")
+      const group = src.match(/const group = "([^"]+)"/)?.[1]
+      return [...src.matchAll(/\{([^{}]*\bslug:[^{}]*)\}/g)].map((m) => ({
+        no: str(m[1], "no"),
+        slug: str(m[1], "slug"),
+        name: str(m[1], "name"),
+        title: str(m[1], "title"),
+        group,
+      }))
+    })
+  if (!all.length)
+    throw new Error(
+      `${PART_DIR}에서 부품 줄을 읽지 못했다 — 목차 꼴이 바뀌었는가`
+    )
+  const want = only("PARTS")
+  if (want?.includes("none")) return []
+  if (want) {
+    const unknown = want.filter((s) => !all.some((x) => x.slug === s))
+    if (unknown.length)
+      throw new Error(`PARTS에 없는 이름 ${unknown.join(" · ")}`)
+    return all.filter((p) => want.includes(p.slug))
+  }
+  return all
 }
 
+/** 견본 화면의 상태 id — states.ts의 STATE_IDS */
+export function stateIds() {
+  const src = readFileSync(STATES, "utf8")
+  const list = src.match(/STATE_IDS[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? ""
+  const ids = [...list.matchAll(/"([\w-]+)"/g)].map((m) => m[1])
+  if (!ids.length) throw new Error(`${STATES}에서 STATE_IDS를 읽지 못했다`)
+  return ids
+}
+
+/** 주소에 ?state=를 붙인다(이미 질의가 있으면 &) */
+export const withState = (p, s) =>
+  `${p}${p.includes("?") ? "&" : "?"}state=${s}`
+
+/** 부품 견본 쪽 주소 */
+export const partPaths = () => parts().map((p) => `/parts/${p.slug}`)
+
+/** 견본 화면의 상태 경로 — 화면마다 상태 전부 */
+export const screenStatePaths = () =>
+  screens().flatMap((s) => stateIds().map((st) => withState(s.path, st)))
+
+/** 레이아웃 · 머리글 · 캡처가 여는 주소 — 목차 첫 화면(/) + 견본 화면 · 틀 + 부품 쪽 + scripts/paths의 layout */
 export function layoutPaths() {
   if (process.env.LAYOUT_PATHS) return process.env.LAYOUT_PATHS.split(",")
-  const all = uniq([
+  return uniq([
+    "/",
+    ...screens().map((s) => s.path),
+    ...partPaths(),
     ...lists().flatMap((l) => l.layout ?? []),
-    ...(existsSync(PRESET_SAMPLES) && !process.env.PRESETS ? ["/presets"] : []),
-    ...presetSamples().flatMap((s) => [s.home, s.list, s.detail, s.me]),
   ])
-  return all.length ? all : ["/"]
 }
 
+/** 맨 아래까지 내린 화면(「<주소>#bottom」 — 얇아진 고정 머리글 · 맨 위로 단추가 보이는 상태) — 견본 화면 · 틀 + 맨 위로 단추 견본 쪽 */
+export const bottomPaths = () => [
+  ...screens().map((s) => `${s.path}#bottom`),
+  ...parts()
+    .filter((p) => p.slug === "back-to-top")
+    .map((p) => `/parts/${p.slug}#bottom`),
+]
+
+/** 접근성이 여는 주소 — 레이아웃 주소 + 견본 화면의 상태 전부 + 맨 아래까지 내린 화면 + scripts/paths의 a11y */
 export function a11yPaths() {
   if (process.env.A11Y_PATHS) return process.env.A11Y_PATHS.split(",")
   return uniq([
     ...layoutPaths(),
+    ...(process.env.LAYOUT_PATHS
+      ? []
+      : [...screenStatePaths(), ...bottomPaths()]),
     ...lists().flatMap((l) => l.a11y ?? []),
-    ...presetSamples().flatMap(presetStatePaths),
-    // 맨 아래까지 내린 화면(맨 위로 단추가 보이는 상태 · backlog 37) — 프리셋마다 목록(긴 화면)
-    ...presetSamples().map((s) => `${s.list}#bottom`),
   ])
+}
+
+/** 몫 — 환경 변수 name=k/n이면 목록을 n몫으로 나눈 k번째(1부터 · 번갈아 나눔). 없으면 그대로 */
+export function share(list, name) {
+  const v = process.env[name]
+  if (!v) return list
+  const [k, n] = v.split("/").map(Number)
+  if (!(n >= 1 && k >= 1 && k <= n))
+    throw new Error(`${name}=${v} — <k>/<n>(예: 2/4)`)
+  return list.filter((_, i) => i % n === k - 1)
 }

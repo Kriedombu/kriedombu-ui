@@ -2,21 +2,27 @@
 // 폭 360 · 1280 두 번 잰다(좁은 폭에서만 보이는 메뉴 단추 등). 상태 경로(?state=…)도 경로 목록에 넣는다
 // 모드마다 잰다(backlog 38 · D55-③): 브라우저의 기기 설정(colorScheme)을 라이트 · 다크로 — 머리 스크립트가 저장값이 없으면 그것을 따른다
 //   MODES=dark 처럼 좁힐 수 있다
-// 「<경로>#bottom」은 맨 아래까지 내린 뒤 잰다(맨 위로 단추 · 얇아진 머리글 — scripts/lib/paths.mjs가 프리셋마다 목록 화면에 붙인다)
+// 「<경로>#bottom」은 맨 아래까지 내린 뒤 잰다(맨 위로 단추 · 얇아진 머리글 — scripts/lib/paths.mjs가 견본 화면 · 틀마다와 맨 위로 단추 견본 쪽에 붙인다)
 // 경로 × 폭 × 모드를 A11Y_CONCURRENCY(기본 4)개씩 함께 연다 — 화면을 바꾸지 않고 보기만 하므로 서로 걸리지 않는다. 결과는 경로 순서로 적는다
-// 사용: pnpm build 뒤 `pnpm check:a11y` — 경로는 scripts/paths/*.json(layout + a11y) + 프리셋 대장(견본 화면 넷 + 상태) · A11Y_PATHS · 인수로 주면 그것만
+// 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 견본 화면 대장의 화면 · 틀(상태 전부 · 맨 아래) + 부품 목차의 부품 쪽 · A11Y_PATHS · 인수로 주면 그것만
+//   SCREENS · PARTS로 대장을 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
+// 사용: pnpm build:review 뒤 `pnpm check:a11y`(상태 경로는 검토 빌드에서만 그 상태를 그린다)
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { chromium } from "playwright"
 
 import { gateUser, logIn } from "./lib/login.mjs"
-import { a11yPaths } from "./lib/paths.mjs"
+import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const require = createRequire(import.meta.url)
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
 const argPaths = process.argv.slice(2).filter((a) => a.startsWith("/"))
-const PATHS = argPaths.length ? argPaths : a11yPaths()
+const PATHS = share(argPaths.length ? argPaths : a11yPaths(), "A11Y_PART")
+if (!PATHS.length) {
+  console.error("접근성 게이트 실패 — 잴 경로가 없다")
+  process.exit(1)
+}
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 const WIDTHS = [360, 1280]
 const MODES = (process.env.MODES ?? "light,dark").split(",").filter(Boolean)
@@ -27,7 +33,7 @@ async function measure(browser, base, [path, width, mode]) {
   const at = `${path} @ ${width}px · ${mode === "dark" ? "다크" : "라이트"}`
   const lines = []
   let count = 0
-  // 견본 사용자로 시험 로그인한 채 잰다(검토 빌드 — 목은 쿠키가 없으면 손님이다 · backlog 55). 견본이 없으면 손님
+  // 검토 빌드의 기본 사용자로 잰다(쿠키가 없으면 웹 member · 어드민 admin — scripts/lib/login.mjs). 손님 · 권한 없음은 ?state=guest · forbidden
   const ctx = await browser.newContext({
     viewport: { width, height: 900 },
     locale: "ko-KR",
@@ -132,5 +138,5 @@ if (violations) {
   process.exit(1)
 }
 console.log(
-  `접근성 게이트 통과 — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px × 모드 ${MODES.join(" · ")} = ${tasks.length}장 (axe ${TAGS.join(" · ")} · 동시 ${CONCURRENCY})`
+  `접근성 게이트 통과${process.env.A11Y_PART ? `(몫 ${process.env.A11Y_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px × 모드 ${MODES.join(" · ")} = ${tasks.length}장 (axe ${TAGS.join(" · ")} · 동시 ${CONCURRENCY})`
 )
