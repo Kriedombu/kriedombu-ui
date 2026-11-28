@@ -1079,6 +1079,9 @@ const sw = {
         await t.$('[data-testid="early-u"] .kui-switch-row').click()
         t.ok(!(await on(t, input("early-u"))), "조절 안 됨 — 이어짐")
       },
+    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 응답 기다림) · 비활성은 받지 않음":
+      (t) =>
+        earlyLocked(t, "switch", [["early-ro"], ["early-pend"], ["early-dis"]]),
     "UC-34-01 글과 손잡이가 바로 뒤집음 · 색 · 40×20 · 크기 변화 0": async (
       t
     ) => {
