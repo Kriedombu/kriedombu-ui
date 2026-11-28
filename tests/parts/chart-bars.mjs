@@ -17,9 +17,45 @@ const bars = (t, id) =>
     )
 const opacities = async (t, id) => (await bars(t, id)).map((b) => b[0])
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
+/**
+ * 막대 i의 자리(화면 기준) — 상자가 비지 않고 그림 틀 둘 동안 같으며 막대를 감싼 것에 도는 움직임이 없을 때 한 evaluate 안에서 잰다(최대 300틀).
+ * 파이어폭스는 scaleY(0)인 막대(들어오는 움직임의 첫 틀 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29: 시각 0에 멈춘 움직임에서
+ * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 자리를 누르면 칸 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
+ */
+const barBox = (t, id, i) =>
+  t.page
+    .locator(q(id, ".kui-chart-bar"))
+    .nth(i)
+    .evaluate(
+      (el) =>
+        new Promise((done, fail) => {
+          const box = () => {
+            const r = el.getBoundingClientRect()
+            return { x: r.x, y: r.y, width: r.width, height: r.height }
+          }
+          let last = JSON.stringify(box())
+          let same = 0
+          let k = 0
+          requestAnimationFrame(function tick() {
+            const b = box()
+            const now = JSON.stringify(b)
+            same = now === last ? same + 1 : 0
+            last = now
+            const moving = document.getAnimations().some((x) => {
+              const on = x.effect?.target
+              return on instanceof Element && on.contains(el)
+            })
+            if (same >= 2 && !moving && b.width > 0 && b.height > 0)
+              return done(b)
+            if (++k >= 300)
+              return fail(new Error(`막대 자리가 멈추지 않음 ${now}`))
+            requestAnimationFrame(tick)
+          })
+        })
+    )
 /** 막대 i의 가운데에 마우스를 올린다 */
 const hoverBar = async (t, id, i) => {
-  const b = await t.page.locator(q(id, ".kui-chart-bar")).nth(i).boundingBox()
+  const b = await barBox(t, id, i)
   await t.page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
 }
 const inside = (a, b) =>
@@ -137,10 +173,7 @@ export default {
     ) => {
       await t.open()
       await ready(t, "weeks")
-      const b = await t.page
-        .locator(q("weeks", ".kui-chart-bar"))
-        .nth(3)
-        .boundingBox()
+      const b = await barBox(t, "weeks", 3)
       const at = [b.x + b.width / 2, b.y + b.height / 2]
       const tap = (type) =>
         t.$(svg("weeks")).evaluate(

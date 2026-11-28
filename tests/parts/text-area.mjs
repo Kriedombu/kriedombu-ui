@@ -14,6 +14,26 @@ const size = (loc) =>
     h: el.getBoundingClientRect().height,
     scroll: el.scrollHeight - el.clientHeight,
   }))
+/**
+ * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 그림 틀 둘 동안 같을 때(최대 120틀).
+ * 파이어폭스는 select() 뒤 다음 그림 틀에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 틀 전에 152).
+ * 그 굴림보다 먼저 scrollTop을 넣으면 덮여 「스크롤: 152 ≠ 40」으로 흔들렸다
+ */
+const settledScroll = (loc) =>
+  loc.evaluate(
+    (x) =>
+      new Promise((done) => {
+        let last = x.scrollTop
+        let same = 0
+        let k = 0
+        requestAnimationFrame(function tick() {
+          same = x.scrollTop === last ? same + 1 : 0
+          last = x.scrollTop
+          if (same >= 2 || ++k >= 120) return done(last)
+          requestAnimationFrame(tick)
+        })
+      })
+  )
 
 export default {
   slug: "text-area",
@@ -164,8 +184,10 @@ export default {
         await el.evaluate((x) => x.selectionEnd - x.selectionStart > 20),
         "선택"
       )
+      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 자리가 그림 틀이 지나도 남는지 잰다
+      await settledScroll(el)
       await el.evaluate((x) => (x.scrollTop = 40))
-      t.eq(await el.evaluate((x) => x.scrollTop), 40, "스크롤")
+      t.eq(await settledScroll(el), 40, "스크롤")
     },
     "UC-14-06 상태와 겹침 — 네 테마 × 세 밀도": async (t) => {
       await checkStates(t, [
