@@ -3,9 +3,7 @@ import {
   addressCheck,
   begin,
   destinationCheck,
-  effects,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -202,62 +200,23 @@ export default {
       ).text()
       t.ok(html.includes(`aria-valuenow="${r}"`), `서버 그림 ${r}`)
     },
-    "UC-1B-10 댓글 — 두 번 눌러도 한 번 · 성공 토스트 · 거절은 글 쓰는 줄 위 알림 + 글 그대로":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, '[data-testid="send"]')
-        const sent = posts(t.page, "/api/admin/reviews/")
-        // 대화 목록의 줄 수 — 성공 뒤 새로 받기가 끝나면 하나 는다
-        const before = await t.page.evaluate(
-          () =>
-            document
-              .getElementById("sec-talk")
-              ?.closest("section")
-              ?.querySelectorAll('[data-slot="list"] li').length ?? 0
-        )
-        await t.page
-          .locator('[data-testid="write"] input')
-          .fill("확인했습니다.")
-        await t.$('[data-testid="send"]').evaluate((b) => {
-          b.click()
-          b.click()
-        })
-        await t.page
-          .locator('[data-slot="toast"]', { hasText: "댓글을 남겼습니다" })
-          .first()
-          .waitFor()
-        t.eq(sent.length, 1, "한 번")
-        t.eq((await effects(t)).comment, 1, "효과 하나")
-        // 성공 뒤 앱이 부른 새로 받기(router.refresh)가 끝나 새 댓글 줄이 목록에 더해진 뒤 옮긴다 — 받는 중에 옮기면 웹킷은 끊긴 받기를
-        // 「Load failed」로 던지고(React reportError) Next가 그 주소로 다시 옮겨 다음 goto를 끊었다(부하에서 잼)
-        await until(
-          t,
-          (n) =>
-            document
-              .getElementById("sec-talk")
-              ?.closest("section")
-              ?.querySelectorAll('[data-slot="list"] li').length ===
-            n + 1,
-          before,
-          30000
-        )
-        await t.open({ state: "reject" })
-        const alert = t.page.locator('[data-testid="write"] [role="alert"]')
-        await alert.waitFor()
-        t.ok(
-          (await alert.boundingBox()).y <
-            (await t.page.locator('[data-testid="write"] input').boundingBox())
-              .y,
-          "글 쓰는 줄 위"
-        )
-        t.eq(
-          await t.page.locator('[data-testid="write"] input').inputValue(),
-          "3절의 인원을 다시 확인해 주십시오.",
-          "글 그대로"
-        )
-      },
-    "2A 점수 — 먼저 바뀜(409) 알림 · 점수 범위 오류": async (t) => {
+    "UC-1B-10 댓글 거절 — 글 쓰는 줄 위 알림 + 글 그대로": async (t) => {
+      await begin(t)
+      await t.open({ state: "reject" })
+      const alert = t.page.locator('[data-testid="write"] [role="alert"]')
+      await alert.waitFor()
+      t.ok(
+        (await alert.boundingBox()).y <
+          (await t.page.locator('[data-testid="write"] input').boundingBox()).y,
+        "글 쓰는 줄 위"
+      )
+      t.eq(
+        await t.page.locator('[data-testid="write"] input').inputValue(),
+        "3절의 인원을 다시 확인해 주십시오.",
+        "글 그대로"
+      )
+    },
+    "2A 점수 — 점수 범위 오류(첫 오류 칸 초점)": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, '[data-testid="score-save"]')
@@ -269,22 +228,6 @@ export default {
         t,
         () => document.activeElement?.getAttribute("name") === "value"
       )
-      await t.page.context().request.post(`${t.base}/api/review/fault`, {
-        data: {
-          kind: "conflict",
-          path: "/api/admin/reviews/1/score",
-          times: 1,
-        },
-      })
-      await t.page
-        .locator('[data-testid="score"] input[name="value"]')
-        .fill("4")
-      await t.$('[data-testid="score-save"]').click()
-      await t.page
-        .locator('[data-testid="score"] [role="alert"]', {
-          hasText: "다른 사람이 먼저 변경했습니다",
-        })
-        .waitFor()
     },
     "UC-1B-12 적던 댓글을 두고 120 — 떠날 때 안내": async (t) => {
       await begin(t)
@@ -314,8 +257,7 @@ export default {
           await fc.close()
         }
       },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

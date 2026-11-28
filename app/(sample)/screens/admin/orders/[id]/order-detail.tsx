@@ -47,6 +47,9 @@ import { post, toSave } from "../../../../_sample/client-api"
 import { isRetryable } from "@/lib/screens/result"
 
 const c = screenCopy.order
+// 거래명세서 — 견본 글 파일을 data URI로 내려준다(HTTP 목 API는 뺐다 — 결정 97)
+const statementHref = (id: string) =>
+  `data:text/plain;charset=utf-8,${encodeURIComponent(`거래명세서 ${id}\n견본 파일입니다.\n`)}`
 const s = screenCopy.orders.status
 const TONE: Record<OrderStatus, StatusTone> = {
   paid: "info",
@@ -206,7 +209,7 @@ export function OrderDetailView({
         actions={
           o.file && o.canEdit ? (
             <ButtonLink
-              href={`/api/admin/orders/${o.id}/file`}
+              href={statementHref(o.id)}
               download={o.file.name}
               size="sm"
               variant="outline"

@@ -167,8 +167,7 @@ export default {
       t.eq(await t.css('[data-slot="side-nav"]', "display"), "none", "옆 막대")
       t.eq(await t.css('[data-slot="top-bar"]', "display"), "none", "상단바")
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

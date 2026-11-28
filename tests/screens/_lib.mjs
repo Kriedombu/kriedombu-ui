@@ -1,11 +1,9 @@
 // 견본 화면 · 틀 시험이 함께 쓰는 도구 — 시험 파일은 { slug, path, tests }를 내보낸다(check-parts가 path로 연다)
-//  - 시험마다 목 칸(쿠키 kui-ns)을 따로 연다: 동시에 도는 시험 · 세 엔진이 서로의 데이터를 바꾸지 않는다(검토 모드에서만 받는 쿠키)
+//  - 견본 데이터는 정적 값이다(HTTP 목 API는 뺐다 — 결정 97). 고치는 명령은 브라우저 탭의 사본에서만 돌아 시험끼리 섞이지 않는다
+//  - 사용자는 쿠키 kui-user(검토 막대가 쓰는 것과 같다 — 검토 모드에서만 읽는다)
 //  - 상태 행렬: ?state=마다 폭 320 · 360 · 768 · 1280 가로 넘침 0 · 한 줄 꺾임 · 세로 가운데 1px(C-027) + 네 테마(웹 · 어드민 × 라이트 · 다크) axe 0
-//  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열리고(400 미만), 화면이 부른 /api가 목의 주소이고 404가 아님
+//  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열린다(400 미만)
 //  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 단추를 모양별로 모은다(검토 패키지 표의 원료 — scripts/same-destination.mjs)
-import { readdirSync } from "node:fs"
-import path from "node:path"
-
 import { axe } from "../axe.mjs"
 
 export const WIDTHS = [320, 360, 768, 1280]
@@ -28,71 +26,17 @@ export const THEMES = [
   ["admin", "dark"],
 ]
 
-/** 목의 주소 — app/api 아래 route.ts의 경로(동적 칸은 정규식) */
-export const API_ROUTES = (() => {
-  const out = []
-  const walk = (dir, rel) => {
-    for (const d of readdirSync(dir, { withFileTypes: true })) {
-      if (d.isDirectory()) walk(path.join(dir, d.name), `${rel}/${d.name}`)
-      else if (d.name === "route.ts")
-        out.push(
-          new RegExp(
-            `^/api${rel.replace(/\[[^\]]+\]/g, "[^/]+")}$`.replace(
-              "/api/",
-              "/api/"
-            )
-          )
-        )
-    }
-  }
-  walk("app/api", "")
-  return out
-})()
-
-const nsValue = () => `t-${Math.random().toString(36).slice(2, 12)}`
-
-/** 목 칸을 새로 열고(쿠키) 사용자를 정한다 — user가 없으면 그 화면의 기본 사용자(검토 모드), "guest"면 손님 */
+/** 사용자를 정한다 — user가 없으면 그 화면의 기본 사용자(검토 모드), "guest"면 손님 */
 export async function begin(t, { user } = {}) {
-  const ctx = t.page.context()
-  await ctx.addCookies([{ name: "kui-ns", value: nsValue(), url: t.base }])
-  if (user) {
-    const r = await ctx.request.post(`${t.base}/api/review/login`, {
-      data: { userId: user === "guest" ? null : user },
-    })
-    t.eq(r.status(), 204, `시험 로그인 ${user}`)
-  }
+  if (user)
+    await t.page
+      .context()
+      .addCookies([{ name: "kui-user", value: user, url: t.base }])
 }
 /** 칸을 열고 화면을 연다 */
 export async function start(t, query = {}, opts = {}) {
   await begin(t, opts)
   await t.open(query)
-}
-
-/** 고장 흉내 — 다음 요청 n번 */
-export async function fault(t, kind, apiPath, times = 1) {
-  const r = await t.page.context().request.post(`${t.base}/api/review/fault`, {
-    data: { kind, path: apiPath, times },
-  })
-  t.eq(r.status(), 204, `고장 흉내 ${kind} ${apiPath}`)
-}
-/** 서버 효과 수 */
-export async function effects(t) {
-  const r = await t.page.context().request.get(`${t.base}/api/review/effects`)
-  return r.json()
-}
-/** 브라우저가 보낸 POST /api/… 를 센다 */
-export function posts(page, prefix = "/api/") {
-  const list = []
-  page.on("request", (r) => {
-    if (r.method() !== "POST") return
-    const u = new URL(r.url())
-    if (u.pathname.startsWith(prefix))
-      list.push({
-        path: u.pathname,
-        key: r.headers()["idempotency-key"] ?? null,
-      })
-  })
-  return list
 }
 
 export const setTheme = (page, theme, mode) =>
@@ -210,18 +154,9 @@ export function stateTests(states = STATES, opts = {}) {
   )
 }
 
-/** 주소 대조(실행) — 화면의 안쪽 링크가 열리고, 화면이 부른 /api가 목의 주소이며 404가 아님 */
+/** 주소 대조(실행) — 화면의 안쪽 링크가 열림 */
 export async function addressCheck(t, query = {}, { needLinks = true } = {}) {
   await begin(t)
-  const calls = []
-  t.page.on("response", (r) => {
-    const u = new URL(r.url())
-    if (
-      u.pathname.startsWith("/api/") &&
-      !u.pathname.startsWith("/api/review/")
-    )
-      calls.push([u.pathname, r.status()])
-  })
   await t.open(query)
   await t.wait(300)
   const hrefs = await t.page.evaluate(() => [
@@ -236,14 +171,9 @@ export async function addressCheck(t, query = {}, { needLinks = true } = {}) {
     const r = await t.page.context().request.get(t.base + h.split("#")[0])
     if (r.status() >= 400) bad.push(`링크 ${h} → ${r.status()}`)
   }
-  for (const [p, s] of calls) {
-    if (!API_ROUTES.some((re) => re.test(p))) bad.push(`목에 없는 주소 ${p}`)
-    if (s === 404 && !/\/(products|orders|reviews)\//.test(p))
-      bad.push(`${p} → 404`)
-  }
   if (needLinks) t.ok(hrefs.length > 0, "안쪽 링크가 없다")
   t.ok(!bad.length, bad.join(" / "))
-  return { hrefs, calls }
+  return { hrefs }
 }
 
 /** 같은 목적지 표(C-027) — 주소마다 [모양, 이름] */
@@ -350,15 +280,6 @@ export async function atParent(t, sel, target, height = 900) {
   throw new Error(`${sel}의 폭을 ${target}로 맞추지 못했다`)
 }
 
-/** 첫 POST(glob)는 서버가 처리한 뒤 응답을 잃는다(끊김) — 그 뒤는 그대로 */
-export async function dropAfterServer(t, glob) {
-  let n = 0
-  await t.page.route(glob, async (route) => {
-    if (route.request().method() !== "POST" || n++ > 0) return route.continue()
-    await route.fetch()
-    await route.abort("failed")
-  })
-}
 /** 뒤로 가기 기록 수 */
 export const historyLength = (t) => t.page.evaluate(() => history.length)
 

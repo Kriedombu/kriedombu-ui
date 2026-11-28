@@ -26,6 +26,7 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 import type { ScreenState } from "@/lib/screens/types"
 
 import { AutoSubmit } from "../../../_sample/auto-submit"
+import { post } from "../../../_sample/client-api"
 
 const c = screenCopy.login
 type Notice = {
@@ -92,29 +93,18 @@ export function LoginForm({
     running.current = true
     setBusy(true)
     const body = { email, password, keep }
-    let status = 0
-    let data: {
+    const r = await post<{
+      next?: string
+      warning?: { title: string; detail?: string }
+    }>("/login", body, attempt.keyFor(JSON.stringify(body)), state)
+    const status = r.status
+    const data: {
       next?: string
       warning?: { title: string; detail?: string }
       title?: string
       detail?: string
       errors?: Record<string, string>
-    } = {}
-    try {
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "Idempotency-Key": attempt.keyFor(JSON.stringify(body)),
-          ...(state ? { "x-kui-state": state } : {}),
-        },
-        body: JSON.stringify(body),
-      })
-      status = res.status
-      data = await res.json().catch(() => ({}))
-    } catch {
-      status = 0
-    }
+    } = r.ok ? r.data : r.problem
     attempt.settle(!isRetryable({ ok: status >= 200 && status < 300, status }))
     running.current = false
     setBusy(false)

@@ -5,11 +5,7 @@ import {
   atParent,
   begin,
   destinationCheck,
-  dropAfterServer,
-  effects,
-  historyLength,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -79,71 +75,17 @@ export default {
       })
       t.near((await box(t, ORDER)).width, p, 1, "꽉 참")
     },
-    "UC-화면4-05 · 11 처리 중 — 폭 그대로 · 열 번 빠르게 눌러도 주문 하나 · 같은 키":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, ORDER)
-        const sent = posts(t.page, "/api/orders")
-        const w = (await box(t, ORDER)).width
-        await t.$(ORDER).evaluate((b) => {
-          for (let i = 0; i < 10; i++) b.click()
-        })
-        t.near((await box(t, ORDER)).width, w, 0.5, "폭 그대로")
-        await t.page.waitForURL(/\/checkout\/done\?id=/)
-        t.ok(
-          sent.length >= 1 && new Set(sent.map((s) => s.key)).size === 1,
-          `같은 키(${sent.length}번)`
-        )
-        t.eq((await effects(t)).order, 1, "주문 하나")
-      },
-    "UC-화면4-11 끊긴 뒤 다시 — 같은 키 · 주문 하나": async (t) => {
+    "UC-화면4-05 처리 중 — 폭 그대로": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, ORDER)
-      const sent = posts(t.page, "/api/orders")
-      await dropAfterServer(t, "**/api/orders")
-      await t.$(ORDER).click()
-      await t.page
-        .locator('[role="alert"]', { hasText: "연결이 끊겼습니다" })
-        .waitFor()
-      await t.$(ORDER).click()
+      const w = (await box(t, ORDER)).width
+      await t.$(ORDER).evaluate((b) => {
+        for (let i = 0; i < 10; i++) b.click()
+      })
+      t.near((await box(t, ORDER)).width, w, 0.5, "폭 그대로")
       await t.page.waitForURL(/\/checkout\/done\?id=/)
-      t.eq(sent[0].key, sent[1].key, "같은 키")
-      t.eq((await effects(t)).order, 1, "주문 하나")
     },
-    "UC-화면4-06 · 12 · 05 60·70-26 성공 — 완료 화면으로 replace · 새로고침해도 다시 주문 안 됨":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, ORDER)
-        // 받는 분을 바꾼 채(61이 기록 칸을 더함 — 13 Field는 안에서 조절되는 칸)
-        await t.page.locator('input[name="name"]').fill("박서준")
-        await t.wait(100)
-        const before = await historyLength(t)
-        await t.$(ORDER).click()
-        await t.page.waitForURL(/\/checkout\/done\?id=/)
-        // 61의 걷는 뒤로 가기(비동기 · 1초까지)가 옮긴 뒤에 와서 폼으로 되돌리지 않는다(done replace)
-        await t.wait(1200)
-        t.ok(
-          /\/checkout\/done\?id=/.test(t.page.url()),
-          `완료에 머묾 ${t.page.url()}`
-        )
-        t.eq(await historyLength(t), before, "replace")
-        t.ok(
-          (await t.$('[data-slot="error-state"]').textContent()).includes(
-            "접수번호 A-012"
-          ),
-          "접수번호"
-        )
-        await t.page.reload()
-        t.eq(
-          await t.page.locator("h1").textContent(),
-          "주문을 접수했습니다",
-          "같은 완료"
-        )
-        t.eq((await effects(t)).order, 1, "다시 주문하지 않음")
-      },
     "UC-화면4-07 거절(금액이 바뀜) — 폼 위 알림 role=alert 한 번 · 적은 값 그대로":
       async (t) => {
         await begin(t)
@@ -169,31 +111,30 @@ export default {
           "폼 위"
         )
       },
-    "UC-화면4-08 오류(칸 셋) — 보내지 않고 첫 오류 칸에 초점 · 116 요약 없음":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, ORDER)
-        const sent = posts(t.page, "/api/orders")
-        await t.page.locator('input[name="name"]').fill("")
-        await t.page.locator('input[name="phone"]').fill("123")
-        await t.page.locator('input[name="detail"]').fill("")
-        await t.$(ORDER).click()
-        await until(
-          t,
-          () => document.activeElement?.getAttribute("name") === "name"
-        )
-        t.eq(sent.length, 0, "보내지 않음")
-        t.eq(
-          await t.page.locator('[data-slot="error-summary"]').count(),
-          0,
-          "요약 없음"
-        )
-        t.ok(
-          (await t.page.locator('[aria-invalid="true"]').count()) >= 3,
-          "칸 셋"
-        )
-      },
+    "UC-화면4-08 오류(칸 셋) — 첫 오류 칸에 초점 · 116 요약 없음": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, ORDER)
+      await t.page.locator('input[name="name"]').fill("")
+      await t.page.locator('input[name="phone"]').fill("123")
+      await t.page.locator('input[name="detail"]').fill("")
+      await t.$(ORDER).click()
+      await until(
+        t,
+        () => document.activeElement?.getAttribute("name") === "name"
+      )
+      t.eq(
+        await t.page.locator('[data-slot="error-summary"]').count(),
+        0,
+        "요약 없음"
+      )
+      t.ok(
+        (await t.page.locator('[aria-invalid="true"]').count()) >= 3,
+        "칸 셋"
+      )
+    },
     "UC-화면4-13 · 05 60·70-26 적다가 떠남 — 떠날 때 안내(61)": async (t) => {
       await begin(t)
       await t.open()
@@ -205,25 +146,24 @@ export default {
       await t.page.locator('[data-leave="screen"]').first().waitFor()
       t.ok(t.page.url().includes("/checkout"), "머무름")
     },
-    "UC-화면4-14 붙기 전에 주문을 누름 — 전송 0 · 새로고침 0 · 적은 글 남음":
-      async (t) => {
-        await begin(t)
-        const release = await holdScripts(t, "/screens/checkout", ORDER)
-        const sent = posts(t.page, "/api/orders")
-        let navs = 0
-        t.page.on("framenavigated", () => navs++)
-        await t.page.locator('input[name="name"]').fill("붙기 전")
-        await t.$(ORDER).click()
-        await t.wait(300)
-        t.eq(sent.length, 0, "전송 0")
-        t.eq(navs, 0, "새로고침 0")
-        await release()
-        t.eq(
-          await t.page.locator('input[name="name"]').inputValue(),
-          "붙기 전",
-          "글 남음"
-        )
-      },
+    "UC-화면4-14 붙기 전에 주문을 누름 — 새로고침 0 · 적은 글 남음": async (
+      t
+    ) => {
+      await begin(t)
+      const release = await holdScripts(t, "/screens/checkout", ORDER)
+      let navs = 0
+      t.page.on("framenavigated", () => navs++)
+      await t.page.locator('input[name="name"]').fill("붙기 전")
+      await t.$(ORDER).click()
+      await t.wait(300)
+      t.eq(navs, 0, "새로고침 0")
+      await release()
+      t.eq(
+        await t.page.locator('input[name="name"]').inputValue(),
+        "붙기 전",
+        "글 남음"
+      )
+    },
     "손님 — 4A 로그인 안내": async (t) => {
       await begin(t, { user: "guest" })
       await t.open()
@@ -233,8 +173,7 @@ export default {
         "4A"
       )
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

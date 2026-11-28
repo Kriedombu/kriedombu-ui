@@ -31,7 +31,7 @@ import { screenCopy } from "@/lib/screens/screen-copy"
 import { isRetryable } from "@/lib/screens/result"
 import type { PhotoSet, ProductDraft, ScreenState } from "@/lib/screens/types"
 
-import { post, toSave } from "../../../../_sample/client-api"
+import { getDraft, post, toSave } from "../../../../_sample/client-api"
 
 const c = screenCopy.create
 const FIELDS = [
@@ -121,10 +121,8 @@ function Photos({
         )
       }}
       onReload={async () => {
-        const r = await fetch("/api/admin/products/draft", {
-          cache: "no-store",
-        })
-        if (r.ok) setSet((await r.json()) as PhotoSet)
+        const r = await getDraft<PhotoSet>()
+        if (r.ok) setSet(r.data)
       }}
     />
   )

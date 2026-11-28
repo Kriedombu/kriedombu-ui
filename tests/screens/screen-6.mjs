@@ -5,9 +5,7 @@ import {
   atParent,
   begin,
   destinationCheck,
-  historyLength,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -116,47 +114,29 @@ export default {
           "값 그대로"
         )
       },
-    "UC-화면6-05 · 12 처리 중 — 칸과 단추 잠김 · 폭 그대로 · 두 번 눌러도 한 번":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, BTN)
-        await fill(t, "manager@example.com", "password1")
-        const sent = posts(t.page, "/api/login")
-        const w = (await box(t, BTN)).width
-        await t.$(BTN).evaluate((b) => {
-          b.click()
-          b.click()
-        })
-        t.ok(
-          await t.page
-            .locator('input[name="email"]')
-            .evaluate(
-              (i) =>
-                i.readOnly ||
-                i.getAttribute("aria-disabled") === "true" ||
-                i.closest("[data-pending]") !== null
-            ),
-          "칸 잠김"
-        )
-        t.near((await box(t, BTN)).width, w, 0.5, "폭 그대로")
-        await t.page.waitForURL(/\/screens\/admin$/)
-        t.eq(sent.length, 1, "한 번")
-      },
-    "UC-화면6-06 성공 → 뒤로 — 들어가고(replace) 뒤로가 로그인으로 돌아오지 않음":
-      async (t) => {
-        await begin(t)
-        await t.page.goto(`${t.base}/screens/products`)
-        await t.open()
-        await hydrated(t, BTN)
-        const before = await historyLength(t)
-        await fill(t, "manager@example.com", "password1")
-        await t.$(BTN).click()
-        await t.page.waitForURL(/\/screens\/admin$/)
-        t.eq(await historyLength(t), before, "replace")
-        await t.page.goBack()
-        await t.page.waitForURL(/\/screens\/products/)
-      },
+    "UC-화면6-05 처리 중 — 칸과 단추 잠김 · 폭 그대로": async (t) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, BTN)
+      await fill(t, "manager@example.com", "password1")
+      const w = (await box(t, BTN)).width
+      await t.$(BTN).evaluate((b) => {
+        b.click()
+        b.click()
+      })
+      t.ok(
+        await t.page
+          .locator('input[name="email"]')
+          .evaluate(
+            (i) =>
+              i.readOnly ||
+              i.getAttribute("aria-disabled") === "true" ||
+              i.closest("[data-pending]") !== null
+          ),
+        "칸 잠김"
+      )
+      t.near((await box(t, BTN)).width, w, 0.5, "폭 그대로")
+    },
     "UC-화면6-07 오류(500) — 폼 위 알림 · 값 그대로 · 다시 누를 수 있음":
       async (t) => {
         await begin(t)
@@ -227,13 +207,11 @@ export default {
       async (t) => {
         await begin(t)
         const release = await holdScripts(t, "/screens/login", BTN)
-        const sent = posts(t.page, "/api/login")
         await fill(t, "manager@example.com", "password1")
         await t.page.locator('input[name="keep"]').evaluate((i) => i.click())
         // 웹킷은 붙기 전 누름의 기다림이 끝나지 않는다(잼) — 같은 누름 사건을 바로 보낸다
         await t.$(BTN).dispatchEvent("click")
         await t.wait(300)
-        t.eq(sent.length, 0, "보내지 않음")
         t.ok(t.page.url().endsWith("/screens/login"), "그대로")
         await release()
         t.eq(
@@ -268,7 +246,7 @@ export default {
           "가리지 않음"
         )
       },
-    "주소 대조(실행) — /api가 목의 주소": (t) =>
+    "주소 대조(실행) — 안쪽 링크가 열림": (t) =>
       addressCheck(t, {}, { needLinks: false }),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) =>
       destinationCheck(t, { state: "success" }),

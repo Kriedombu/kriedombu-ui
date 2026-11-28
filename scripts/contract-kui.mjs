@@ -1,12 +1,13 @@
-// 계약의 x-kui · x-planned 절(W1 첫 일 여쭐 것 9 · 원문 :94 · :101) — 손으로 쓰지 않고 코드에서 만든다
+// 계약의 x-kui · x-kui-tokens · x-planned 절(W1 첫 일 여쭐 것 9 · 원문 :94 · :101 · 액션플랜 120 「공개 API와 토큰 이름」) — 손으로 쓰지 않고 코드에서 만든다
 //   x-kui.entries    package.json exports의 진입점마다 내보낸 이름(부품 · 훅 · 함수 · 값 · 타입) — TypeScript 컴파일러 API
 //   x-kui.components 부품마다 공개 속성(이름 · 타입 · 기본값 · 필수) — *Props 타입 + 함수 인자의 기본값
 //   x-kui.hooks · functions  부르는 꼴(시그니처)
-//   x-kui.tokens     tokens.json의 --kui-* 이름(밀도 · 모서리 · 고정) + 토큰 층(styles/tokens.css)에만 있는 런타임 이름
-//   x-kui.roles      색 역할 이름(01-테마 2 — 뽑은 테마 · 굳힌 테마의 라이트 · 다크 합)
+//   x-kui-tokens     토큰 이름 — tokens.json(DTCG)의 --kui-*(밀도 · 모서리 · 고정 · 간격) + 토큰 층(styles/tokens.css)에만 있는 런타임 이름 +
+//                    부품 안 변수(부품 CSS가 읽는 --kui-* 가운데 토큰이 아닌 것 — 부품이 style로 넣거나 CSS가 기본값을 둠) +
+//                    색 역할 이름(01-테마 2 — 테마가 이름 그대로 CSS 변수로 쓴다. 뽑은 테마 · 굳힌 테마의 라이트 · 다크 · 굳힌 테마 CSS가 모두 같아야 한다)
 //   x-planned        만들지 않는 부품 — 자리만(부품 목록 「해당 없음」). 근거 줄은 명세 파일에서 찾아 적는다
-// 사용: pnpm contract:kui(다시 씀) · pnpm check:contract-kui(어긋나면 1 — check:contract에 묶임)
-// 다시 쓰는 곳은 표시 줄 BEGIN ~ END 사이뿐이다. 그 밖(openapi · info · paths · components)은 바이트 그대로 둔다
+// 사용: pnpm contract:kui(다시 씀) · pnpm check:contract(어긋나면 1 — check:contract-kui와 같다)
+// 다시 쓰는 곳은 표시 줄 BEGIN ~ END 사이뿐이다. 그 밖(openapi · info · paths)은 바이트 그대로 둔다
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -16,6 +17,9 @@ const root = path.resolve(import.meta.dirname, "..")
 const rel = (p) => path.relative(root, p).split(path.sep).join("/")
 const CONTRACT = path.join(root, "contract/openapi.yaml")
 const BEGIN =
+  "# ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──"
+// 앞 판의 표시 줄 — 이 판으로 다시 쓸 때 찾는다(대조는 새 표시 줄만 받는다)
+const OLD_BEGIN =
   "# ── x-kui · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract-kui) ──"
 const END = "# ── 만들어진 절 끝 ──"
 const fail = []
@@ -266,6 +270,55 @@ if (runtime.length) tokens.runtime = { source: TOKENS_CSS, names: runtime }
 for (const n of named)
   if (!css.includes(`${n}:`)) fail.push(`토큰 ${n}이 ${TOKENS_CSS}에 없다`)
 
+// 부품 안 변수 — 부품 CSS · 코드가 읽는 --kui-* 가운데 토큰(위 둘)이 아닌 것. 부품이 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다
+const walk = (dir) =>
+  readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory()
+      ? walk(`${dir}/${d.name}`)
+      : /\.(css|tsx?)$/.test(d.name)
+        ? [`${dir}/${d.name}`]
+        : []
+  )
+const SRC = walk("components").sort()
+const tokenNames = new Set([...named, ...runtime])
+const local = new Map()
+for (const f of SRC) {
+  const text = readFileSync(path.join(root, f), "utf8")
+  for (const m of text.matchAll(/var\(\s*(--kui-[a-z0-9-]+)/g))
+    if (!tokenNames.has(m[1]))
+      (
+        local.get(m[1]) ??
+        local.set(m[1], { readBy: new Set(), setBy: new Set() }).get(m[1])
+      ).readBy.add(f)
+  for (const m of text.matchAll(/["'](--kui-[a-z0-9-]+)["']\s*:/g))
+    if (!tokenNames.has(m[1]))
+      (
+        local.get(m[1]) ??
+        local.set(m[1], { readBy: new Set(), setBy: new Set() }).get(m[1])
+      ).setBy.add(f)
+  // 토큰 층 밖 CSS가 --kui-* 이름을 새로 정의하면 토큰 이름이 계약 밖에서 생긴다
+  if (f.endsWith(".css") && f !== TOKENS_CSS)
+    for (const m of text.matchAll(/(--kui-[a-z0-9-]+)\s*:/g))
+      if (!tokenNames.has(m[1]) && !local.has(m[1]))
+        fail.push(
+          `${f}가 토큰 층 밖에서 ${m[1]}을 정의한다 — 토큰이면 tokens.json, 부품 안 변수면 style로 넣는다`
+        )
+}
+const localNames = Object.fromEntries(
+  [...local.keys()].sort().map((n) => {
+    const v = local.get(n)
+    return [
+      n,
+      {
+        readBy: [...v.readBy].sort(),
+        setBy: v.setBy.size
+          ? [...v.setBy].sort()
+          : "없음 — CSS의 기본값으로 읽는다(부르는 쪽이 넣을 수 있음)",
+      },
+    ]
+  })
+)
+
 // ── 색 역할 이름 ──────────────────────────────────────────────────
 const theme = await import("../components/theme/index.ts")
 const roleSets = [
@@ -284,7 +337,27 @@ if (new Set(roleSets).size !== 1)
 const roles = {
   source: "components/theme/generate.ts · components/theme/darren.ts",
   spec: "docs/명세/01-테마.md 2",
+  css: "테마가 이름 그대로 CSS 변수로 쓴다(--accent 꼴 · components/themes/*.css)",
   names: roleSets[0].split(" "),
+}
+// 굳힌 테마 CSS(pnpm themes:build가 만든 것)의 변수 이름 = 역할 이름
+const THEMES_DIR = "components/themes"
+for (const f of readdirSync(path.join(root, THEMES_DIR))
+  .filter((x) => x.endsWith(".css"))
+  .sort()) {
+  const text = readFileSync(path.join(root, THEMES_DIR, f), "utf8")
+  const have = [
+    ...new Set(
+      [...text.matchAll(/(?<![\w-])--([a-z][a-z0-9-]*)\s*:/g)].map((m) => m[1])
+    ),
+  ].sort()
+  const want = [...roles.names].sort()
+  const extra = have.filter((n) => !want.includes(n))
+  const miss = want.filter((n) => !have.includes(n))
+  if (extra.length || miss.length)
+    fail.push(
+      `${THEMES_DIR}/${f}의 변수가 역할 이름과 다르다 — 더 있음: ${extra.join(", ") || "없음"} · 빠짐: ${miss.join(", ") || "없음"}`
+    )
 }
 
 // ── 만들지 않는 부품 — 자리만 ────────────────────────────────────
@@ -338,13 +411,22 @@ for (const [no, name, ko, spec] of PLANNED) {
 
 const xkui = {
   description:
-    "부품의 공개 API와 토큰 · 역할 이름. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
+    "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
   package: pkg.name,
   entries,
   components: sortKeys(components),
   hooks: sortKeys(hooks),
   functions: sortKeys(functions),
-  tokens,
+}
+const xtokens = {
+  description:
+    "토큰 이름 — 화면 · 잎은 여기 있는 이름만 부른다. 원본은 tokens.json(DTCG) · 토큰 층 · 테마 생성기이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
+  ...tokens,
+  local: {
+    description:
+      "부품 안 변수 — 토큰이 아니다. 부품이 style로 값을 넣거나(setBy) CSS가 기본값을 두고 읽는다(readBy). 화면이 값을 정하지 않는다",
+    names: localNames,
+  },
   roles,
 }
 
@@ -391,7 +473,7 @@ function yaml(v, ind) {
   }
   return ` ${scalar(v)}`
 }
-const section = `${BEGIN}\nx-kui:${yaml(xkui, 2)}\nx-planned:${yaml(
+const section = `${BEGIN}\nx-kui:${yaml(xkui, 2)}\nx-kui-tokens:${yaml(xtokens, 2)}\nx-planned:${yaml(
   {
     description:
       "만들지 않는 부품 — 자리만 둔다(내보내지 않음). 만들게 되면 여기서 빼고 x-kui에 나온다",
@@ -402,7 +484,10 @@ const section = `${BEGIN}\nx-kui:${yaml(xkui, 2)}\nx-planned:${yaml(
 
 // ── 쓰기 · 대조 ─────────────────────────────────────────────────
 const text = readFileSync(CONTRACT, "utf8")
-const b = text.indexOf(`${BEGIN}\n`)
+const write = !process.argv.includes("--check")
+const b = [BEGIN, ...(write ? [OLD_BEGIN] : [])]
+  .map((m) => text.indexOf(`${m}\n`))
+  .reduce((a, x) => (a >= 0 ? a : x), -1)
 const e = text.indexOf(`${END}\n`)
 const before =
   b < 0 ? text + (text.endsWith("\n") ? "" : "\n") : text.slice(0, b)
@@ -418,7 +503,7 @@ const attrs = Object.values(components).reduce(
   (n, c) => n + Object.keys(c.attributes).length,
   0
 )
-const summary = `진입점 ${Object.keys(entries).length}(${size}) · 부품 ${Object.keys(components).length} · 속성 ${attrs} · 훅 ${Object.keys(hooks).length} · 함수 ${Object.keys(functions).length} · 토큰 ${named.size + runtime.length} · 역할 ${roles.names.length} · 만들지 않음 ${Object.keys(planned).length}`
+const summary = `진입점 ${Object.keys(entries).length}(${size}) · 부품 ${Object.keys(components).length} · 속성 ${attrs} · 훅 ${Object.keys(hooks).length} · 함수 ${Object.keys(functions).length} · 토큰 ${named.size + runtime.length} · 부품 안 변수 ${local.size} · 역할 ${roles.names.length} · 만들지 않음 ${Object.keys(planned).length}`
 
 if (process.argv.includes("--check")) {
   if (b < 0) fail.push("계약에 x-kui 절이 없다 — pnpm contract:kui")
@@ -433,21 +518,23 @@ if (process.argv.includes("--check")) {
             .join("\n")
         : "    (없음 — 줄의 차례나 겹친 줄이 다르다)"
     fail.push(
-      `계약의 x-kui · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  계약에만:\n${list(
+      `계약의 x-kui · x-kui-tokens · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  계약에만:\n${list(
         [...have].filter((l) => !want.has(l))
       )}\n  코드에만:\n${list([...want].filter((l) => !have.has(l)))}`
     )
   }
   if (fail.length) {
-    console.error(`계약(x-kui) 검사 실패\n- ${fail.join("\n- ")}`)
+    console.error(
+      `계약(x-kui · x-kui-tokens) 검사 실패\n- ${fail.join("\n- ")}`
+    )
     process.exit(1)
   }
-  console.log(`계약(x-kui) 검사 통과 — ${summary}`)
+  console.log(`계약(x-kui · x-kui-tokens) 검사 통과 — ${summary}`)
 } else {
   if (fail.length) {
     console.error(`x-kui를 만들지 못했다\n- ${fail.join("\n- ")}`)
     process.exit(1)
   }
   writeFileSync(CONTRACT, before + section + after)
-  console.log(`계약 x-kui · x-planned를 다시 씀 — ${summary}`)
+  console.log(`계약 x-kui · x-kui-tokens · x-planned를 다시 씀 — ${summary}`)
 }
