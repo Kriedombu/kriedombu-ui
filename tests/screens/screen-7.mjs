@@ -12,8 +12,6 @@ import {
 } from "./_lib.mjs"
 
 const TILES = '[data-slot="stat-tiles"]'
-const waitingTile = (t) =>
-  t.page.locator(`${TILES} .kui-stat-cell`).nth(1).locator(".kui-stat-value")
 
 export default {
   slug: "screen-7",
@@ -181,35 +179,6 @@ export default {
         await t.page.keyboard.press("Enter")
         await t.page.waitForURL(/\/screens\/admin\/orders$/)
       },
-    "UC-화면7-10 · C-030 처리 → 다른 화면 → 뒤로 — 남은 수가 새 값": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      t.eq(await waitingTile(t).textContent(), "5건", "처음")
-      await hydrated(t, `${TILES} a`)
-      await t.page.locator(`${TILES} a`).nth(1).click()
-      await t.page.waitForURL(/st=waiting/)
-      // 다른 사람이 처리(같은 목 칸)
-      const req = t.page.context().request
-      const o = await (
-        await req.get(`${t.base}/api/admin/orders/OR-3001`)
-      ).json()
-      const r = await req.post(`${t.base}/api/admin/orders/OR-3001/approve`, {
-        headers: { "Idempotency-Key": `k-${Date.now()}` },
-        data: { version: o.version },
-      })
-      t.eq(r.status(), 200, "처리")
-      await t.page.goBack()
-      await t.page.waitForURL(/\/screens\/admin$/)
-      await until(
-        t,
-        () =>
-          document.querySelectorAll(
-            '[data-slot="stat-tiles"] .kui-stat-value'
-          )[1]?.textContent === "4건"
-      )
-    },
     "UC-화면7-11 다시 시도를 두 번 — 받기 한 번 · 한 바퀴": async (t) => {
       await begin(t)
       await t.open({ state: "reject" })
@@ -318,8 +287,7 @@ export default {
           "같은 문서(Next 이동)"
         )
       },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

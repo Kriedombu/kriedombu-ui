@@ -1,7 +1,8 @@
 "use client"
 
-// 검토 막대(브라우저 쪽) — 사용자는 시험 로그인(loginUrl — 서버가 로그인 쿠키를 준다 · 손님은 null)으로, 상태는 주소의 ?state=를 바꾼다.
-// 처음 상태로는 목 리셋 뒤 새로 고침. 쿠키를 화면에서 쓰지 않는다(document.cookie) — 일반 빌드에는 시험 로그인이 없어 로그인할 길이 없다(backlog 55)
+// 검토 막대(브라우저 쪽) — 사용자는 쿠키(userCookie — 견본 사용자 id · 손님은 guest)를 적고 새로 받는다, 상태는 주소의 ?state=를 바꾼다.
+// 처음 상태로는 문서를 다시 읽는다 — 견본 데이터는 정적 값이고 고친 값은 이 탭의 사본에만 있다(HTTP 시험 로그인 · 목 리셋은 뺐다 — 결정 97).
+// 사용자 쿠키는 검토 모드에서만 읽는다 — 일반 빌드는 막대도 없고 쿠키가 있어도 손님이다(backlog 55 · check:review-off)
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTransition } from "react"
@@ -21,10 +22,8 @@ export type ReviewBarProps = {
   screens: ReviewScreen[]
   /** 검토할 화면 사이를 오가는 링크 */
   links?: { href: string; label: string }[]
-  /** 목 리셋 주소 */
-  resetUrl?: string
-  /** 시험 로그인 주소 — POST { userId }(손님이면 null) → 로그인 쿠키 */
-  loginUrl?: string
+  /** 고른 사용자를 적는 쿠키 이름 — 값은 사용자 id, 손님이면 guest */
+  userCookie?: string
 }
 
 const control =
@@ -36,8 +35,7 @@ export function ReviewBarClient({
   currentUserId,
   screens,
   links = [],
-  resetUrl = "/api/review/reset",
-  loginUrl = "/api/review/login",
+  userCookie = "kui-user",
 }: ReviewBarProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -46,12 +44,8 @@ export function ReviewBarClient({
   const screen = screens.find((s) => new RegExp(s.pattern).test(pathname))
   const state = sp.get("state") ?? ""
 
-  const setUser = async (id: string) => {
-    await fetch(loginUrl, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ userId: id || null }),
-    })
+  const setUser = (id: string) => {
+    document.cookie = `${userCookie}=${encodeURIComponent(id || "guest")}; Path=/; SameSite=Lax`
     start(() => router.refresh())
   }
   const setState = (id: string) => {
@@ -61,10 +55,7 @@ export function ReviewBarClient({
     const q = next.toString()
     start(() => router.replace(q ? `${pathname}?${q}` : pathname))
   }
-  const reset = async () => {
-    await fetch(resetUrl, { method: "POST" })
-    start(() => router.refresh())
-  }
+  const reset = () => window.location.reload()
 
   return (
     <section

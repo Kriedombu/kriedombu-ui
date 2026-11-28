@@ -1,43 +1,107 @@
-// 견본 화면의 서버 조회 — 같은 출처의 /api를 부른다(W1 첫 일 6 「같은 출처 연결의 앞쪽 절반」). Next 데이터 캐시를 쓰지 않는다(no-store)
-// 로그인 쿠키를 넘기고, 검토 모드에서 고른 상태는 머리글 x-kui-state로 넘긴다(목이 검토 모드에서만 받는다)
-// 부를 주소는 요청의 Host가 이 서버(localhost · 127.0.0.1)일 때만 그것을 쓰고, 아니면 KUI_SELF_ORIGIN 또는 127.0.0.1:PORT —
-// 바깥에서 Host 머리글을 바꿔 서버가 남의 주소를 부르게 하지 못하게(SSRF)
-import { headers } from "next/headers"
+// 견본 화면의 서버 조회 — 정적 견본 데이터(lib/mock)를 같은 실행 안에서 바로 부른다. HTTP 목 API는 뺐다(결정 97)
+// 주소 문자열은 조회 이름일 뿐이다(HTTP로 보내지 않는다) — 화면 코드가 그대로 읽히도록 예전 꼴을 남겼다.
+// 검토 모드에서 고른 상태(?state=)와 검토 막대가 고른 사용자(쿠키 kui-user)는 검토 모드에서만 받는다(일반 빌드는 손님 · 상태 없음 — check:review-off)
+import { cookies } from "next/headers"
+import { connection } from "next/server"
 
-import { NETWORK, toResult } from "@/lib/screens/result"
-import type { ApiResult, ScreenState } from "@/lib/screens/types"
+import { REVIEW_MODE } from "@/app/_review/mode"
+import { runQuery, type Access, type Handler } from "@/lib/mock/run"
+import * as m from "@/lib/mock/screens"
+import { USER_COOKIE, isUserChoice, userFor } from "@/lib/mock/store"
+import type { ApiResult, Role, ScreenState } from "@/lib/screens/types"
 
-const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$/
+import { matchAt, toApiResult } from "./mock-result"
 
-async function origin() {
-  const h = await headers()
-  const host = h.get("host") ?? ""
-  if (LOCAL.test(host)) return `http://${host}`
-  return (
-    process.env.KUI_SELF_ORIGIN ??
-    `http://127.0.0.1:${process.env.PORT ?? 3000}`
-  )
+type Route = {
+  /** 이름 꼴 — :칸은 한 마디 */
+  at: string
+  fn: Handler<undefined>
+  /** 검토 모드에서 고른 사용자가 없을 때의 기본 사용자 */
+  fallback: Role | ((q: URLSearchParams) => Role)
+  access?: Access
 }
+const ADMIN: Access = { admin: true }
+const ROUTES: Route[] = [
+  { at: "/products", fn: m.listProducts, fallback: "member" },
+  { at: "/products/:id", fn: m.getProduct, fallback: "member" },
+  {
+    at: "/checkout",
+    fn: m.getCheckout,
+    fallback: "member",
+    access: { auth: true },
+  },
+  {
+    at: "/orders/:id",
+    fn: m.getPlaced,
+    fallback: "member",
+    access: { auth: true },
+  },
+  {
+    at: "/me",
+    fn: m.getMe,
+    fallback: (q) => (q.get("area") === "web" ? "member" : "admin"),
+  },
+  {
+    at: "/admin/dashboard",
+    fn: m.getDashboard,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  { at: "/admin/orders", fn: m.listOrders, fallback: "admin", access: ADMIN },
+  {
+    at: "/admin/orders/:id",
+    fn: m.getOrder,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/products/draft",
+    fn: m.getDraft,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/settings",
+    fn: m.getSettings,
+    fallback: "admin",
+    access: { auth: true },
+  },
+  {
+    at: "/admin/applications",
+    fn: m.listApplications,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/reviews/:id",
+    fn: m.getReview,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  { at: "/admin/reports", fn: m.getReport, fallback: "admin", access: ADMIN },
+]
 
 export async function getJson<T>(
   path: string,
   state: ScreenState | null = null
 ): Promise<ApiResult<T>> {
-  const h = await headers()
-  try {
-    const res = await fetch(`${await origin()}/api${path}`, {
-      cache: "no-store",
-      headers: {
-        cookie: h.get("cookie") ?? "",
-        ...(state ? { "x-kui-state": state } : {}),
-      },
-    })
-    return toResult<T>(
-      res.status,
-      res.headers.get("content-type"),
-      await res.text()
+  // 요청마다 그린다(앞의 HTTP 조회와 같이) — 일반 빌드는 쿠키를 읽지 않아 이것이 없으면 미리 그리기로 굳는다
+  await connection()
+  const [pathname, search = ""] = path.split("?")
+  const query = new URLSearchParams(search)
+  for (const r of ROUTES) {
+    const params = matchAt(r.at, pathname)
+    if (!params) continue
+    const raw = REVIEW_MODE ? (await cookies()).get(USER_COOKIE)?.value : null
+    const user = userFor(
+      REVIEW_MODE,
+      typeof r.fallback === "function" ? r.fallback(query) : r.fallback,
+      isUserChoice(raw) ? raw : null,
+      state === "guest"
     )
-  } catch {
-    return { ok: false, status: 0, problem: NETWORK }
+    return toApiResult<T>(
+      await runQuery(r.fn, { state, user, query, params }, r.access)
+    )
   }
+  throw new Error(`견본 조회 ${pathname}이 없다`)
 }

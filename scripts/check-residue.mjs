@@ -200,7 +200,13 @@ else {
   }
 }
 // 5 마. 걷은 보일러플레이트 잔재(docs/보일러플레이트-짝.md — 끝에 남는 것 0)가 다시 생기지 않고, 코드가 부르지 않는다
-const WALKED = ["app/_base", "app/presets.css", "lib/presets"]
+const WALKED = [
+  "app/_base",
+  "app/presets.css",
+  "lib/presets",
+  "app/api",
+  "lib/api",
+] // app/api · lib/api = HTTP 목 API(결정 97로 걷음)
 for (const w of WALKED)
   if (existsSync(w))
     failures.push(

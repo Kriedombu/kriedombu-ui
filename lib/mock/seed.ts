@@ -112,7 +112,7 @@ export function order(i: number): Order {
         : {
             name: `거래명세서-${3000 + i}.pdf`,
             size: 182_400 + i * 1000,
-            href: `/api/orders/OR-${3000 + i}/file`,
+            href: `statement-${3000 + i}.txt`,
           },
     version: 1,
   }

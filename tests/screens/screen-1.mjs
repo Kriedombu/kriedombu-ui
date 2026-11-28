@@ -109,17 +109,15 @@ export default {
         t.eq(await t.css(CARDS, "border-top-width"), "0px", "테두리 없음")
         t.eq(await t.page.locator('[data-slot="pagination"]').count(), 1, "41")
       },
-    "UC-화면1-06 오류 → 다시 시도 — 성공하면 목록 · 조건은 남음": async (t) => {
+    "UC-화면1-06 오류 — 68 + 「다시 시도」 · 조건은 남음": async (t) => {
       await begin(t)
-      const req = t.page.context().request
-      await req.post(`${t.base}/api/review/fault`, {
-        data: { kind: "server", path: "/api/products", times: 1 },
-      })
-      await t.open({ q: "박스" })
+      await t.open({ q: "박스", state: "error" })
       await t.page.locator('[data-slot="error-state"]').waitFor()
-      await hydrated(t, '[data-slot="error-state"] button')
-      await t.page.getByRole("button", { name: "다시 시도" }).click()
-      await t.page.locator(CARDS).first().waitFor()
+      t.eq(
+        await t.page.getByRole("button", { name: "다시 시도" }).count(),
+        1,
+        "다시 시도"
+      )
       t.ok(t.page.url().includes("q="), "조건 남음")
     },
     "UC-화면1-08 많음 — 건수 1,240 · 페이지를 옮기면 목록 맨 위로": async (
@@ -279,8 +277,7 @@ export default {
         "안내 글"
       )
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

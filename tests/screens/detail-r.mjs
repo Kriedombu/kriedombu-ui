@@ -4,13 +4,8 @@ import {
   atParent,
   begin,
   destinationCheck,
-  dropAfterServer,
-  effects,
-  fault,
   hydrated,
-  posts,
   stateTests,
-  until,
 } from "./_lib.mjs"
 
 const SPLIT = 'main [data-slot="split"]'
@@ -86,69 +81,39 @@ export default {
         "넷"
       )
     },
-    "UC-상세r-06 · 12 · C-030 승인 — 두 번 눌러도 한 번 · 토스트 · 새로 받은 상태":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, APPROVE)
-        const sent = posts(t.page, "/api/admin/orders/")
-        await t.$(APPROVE).evaluate((b) => {
-          b.click()
-          b.click()
-        })
-        await t.page
-          .locator('[data-slot="toast"]', { hasText: "주문을 승인했습니다" })
-          .first()
-          .waitFor()
-        t.eq(sent.length, 1, "한 번")
-        await until(t, () =>
-          document
-            .querySelector('[data-slot="page-head"]')
-            .textContent.includes("출고 준비")
-        )
-        t.eq((await effects(t)).approve, 1, "효과 하나")
-      },
-    "끊긴 뒤 다시 — 같은 키 · 승인 하나": async (t) => {
+    "UC-상세r-06 승인 — 두 번 눌러도 토스트 하나": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, APPROVE)
-      const sent = posts(t.page, "/api/admin/orders/")
-      await dropAfterServer(t, "**/approve")
-      await t.$(APPROVE).click()
-      await t.page
-        .locator('[role="alert"]', { hasText: "연결이 끊겼습니다" })
-        .waitFor()
-      await t.$(APPROVE).click()
+      await t.$(APPROVE).evaluate((b) => {
+        b.click()
+        b.click()
+      })
       await t.page
         .locator('[data-slot="toast"]', { hasText: "주문을 승인했습니다" })
         .first()
         .waitFor()
-      t.eq(sent[0].key, sent[1].key, "같은 키")
-      t.eq((await effects(t)).approve, 1, "하나")
-    },
-    "UC-상세r-07 거절 · 먼저 바뀜(409) — 알림 role=alert 한 번 · 화면이 남음":
-      async (t) => {
-        await begin(t)
-        await t.open({ state: "reject" })
-        t.eq(
-          await t.page
-            .locator('[role="alert"]', { hasText: "이미 처리된 주문" })
-            .count(),
-          1,
-          "거절"
-        )
-        await begin(t)
-        await t.open()
-        await hydrated(t, APPROVE)
-        await fault(t, "conflict", "/api/admin/orders/OR-3006/approve")
-        await t.$(APPROVE).click()
+      await t.wait(800)
+      t.eq(
         await t.page
-          .locator('[role="alert"]', {
-            hasText: "다른 사람이 먼저 변경했습니다",
-          })
-          .waitFor()
-        t.ok(await t.$('[data-testid="info"]').isVisible(), "화면 남음")
-      },
+          .locator('[data-slot="toast"]', { hasText: "주문을 승인했습니다" })
+          .count(),
+        1,
+        "토스트 하나"
+      )
+    },
+    "UC-상세r-07 거절 — 알림 role=alert 한 번 · 화면이 남음": async (t) => {
+      await begin(t)
+      await t.open({ state: "reject" })
+      t.eq(
+        await t.page
+          .locator('[role="alert"]', { hasText: "이미 처리된 주문" })
+          .count(),
+        1,
+        "거절"
+      )
+      t.ok(await t.$('[data-testid="info"]').isVisible(), "화면 남음")
+    },
     "UC-상세r-08 오류 — 65 알림 + 뒤로": async (t) => {
       await begin(t)
       await t.open({ state: "error" })
@@ -286,8 +251,7 @@ export default {
       t.ok(await t.$('[data-testid="info"]').isVisible(), "정보")
       t.ok(await t.$('[data-slot="activity-panel"]').isVisible(), "활동")
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

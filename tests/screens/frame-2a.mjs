@@ -3,9 +3,7 @@ import {
   addressCheck,
   begin,
   destinationCheck,
-  effects,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -205,29 +203,32 @@ export default {
           `토스트가 단추 위 — 토스트 ${tb.y}+${tb.height} · 단추 ${jb.y}`
         )
       },
-    "UC-2A-09 거절 뒤 값 · 두 번 누름(점수 저장) — 값 그대로 · 전송 1번":
-      async (t) => {
-        await begin(t)
-        await t.page.setViewportSize(phone)
-        await t.open({ frame: "" })
-        await hydrated(t, '[data-testid="score-save"]')
-        const sent = posts(t.page, "/api/admin/reviews/1/score")
-        await t.page
-          .locator('[data-testid="score"] input[name="value"]')
-          .fill("3")
-        await t.$('[data-testid="score-save"]').evaluate((b) => {
-          b.click()
-          b.click()
-        })
+    "UC-2A-09 두 번 누름(점수 저장) — 토스트 하나": async (t) => {
+      await begin(t)
+      await t.page.setViewportSize(phone)
+      await t.open({ frame: "" })
+      await hydrated(t, '[data-testid="score-save"]')
+      await t.page
+        .locator('[data-testid="score"] input[name="value"]')
+        .fill("3")
+      await t.$('[data-testid="score-save"]').evaluate((b) => {
+        b.click()
+        b.click()
+      })
+      await t.page
+        .locator('[data-slot="toast"]', { hasText: "점수를 저장했습니다" })
+        .first()
+        .waitFor()
+      await t.wait(800)
+      t.eq(
         await t.page
           .locator('[data-slot="toast"]', { hasText: "점수를 저장했습니다" })
-          .first()
-          .waitFor()
-        t.eq(sent.length, 1, "한 번")
-        t.eq((await effects(t)).score, 1, "효과 하나")
-      },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+          .count(),
+        1,
+        "토스트 하나"
+      )
+    },
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

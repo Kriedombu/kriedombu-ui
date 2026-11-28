@@ -5,19 +5,22 @@ import nextTs from "eslint-config-next/typescript"
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // 화면 코드는 목(lib/mock)을 부르지 않는다 — 데이터는 연결층(lib/api/server.ts · client.ts), 계약 문구는 lib/api/messages.ts (backlog 56).
-  // 목을 부르는 곳은 연결층 lib/api/server.ts(목 모드)와 목 Route Handler(app/api/**)뿐이다
+  // 화면 코드는 목(lib/mock)을 부르지 않는다 — 데이터는 견본 연결층(app/(sample)/_sample/server-api.ts · client-api.ts) (backlog 56).
+  // 목을 부르는 곳은 그 연결층뿐이다(HTTP 목 API는 뺐다 — 결정 97)
   {
     files: [
       "app/**/*.{ts,tsx}",
       "components/**/*.{ts,tsx}",
       "hooks/**/*.{ts,tsx}",
-      "lib/api/**/*.ts",
       "lib/sample/**/*.{ts,tsx}",
       "lib/site.ts",
       "lib/utils.ts",
     ],
-    ignores: ["app/api/**", "lib/api/server.ts"],
+    ignores: [
+      "app/(sample)/_sample/server-api.ts",
+      "app/(sample)/_sample/client-api.ts",
+      "app/(sample)/_sample/mock-result.ts",
+    ],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -31,7 +34,7 @@ const eslintConfig = defineConfig([
                 "**/lib/mock/*",
               ],
               message:
-                "화면 코드는 목을 부르지 않는다 — 데이터는 lib/api(server.ts · client.ts), 계약 문구는 lib/api/messages.ts",
+                "화면 코드는 목을 부르지 않는다 — 데이터는 app/(sample)/_sample의 server-api.ts · client-api.ts",
             },
           ],
         },
@@ -67,12 +70,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // 리서치 원자료 · 도구(화면 코드 아님) · 생성 파일(계약에서 만든 타입)
+    // 리서치 원자료 · 도구(화면 코드 아님)
     "research/**",
     "외부검토/**",
     "dist/**",
     ".claude/**",
-    "lib/api/schema.d.ts",
   ]),
 ])
 
