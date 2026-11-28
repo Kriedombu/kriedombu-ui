@@ -85,8 +85,12 @@ for (const [i, o] of D.orders.entries()) {
   if (o.amount !== sum) fail(`${o.id}: 금액 ${o.amount} ≠ 줄의 합 ${sum}`)
   if (o.dateText !== A.dateText(o.date))
     fail(`${o.id}: 날짜 글 ${o.dateText} ≠ ${A.dateText(o.date)}`)
-  if (o.file && !o.file.href.includes(o.id))
-    fail(`${o.id}: 파일 주소 ${o.file.href}에 주문 번호가 없다`)
+  // 거래명세서는 그 주문의 것 — 이름 · 받는 파일 이름(결정 97 뒤 data URI로 내려줌 — 05)에 주문 번호(숫자)가 든다
+  const no = o.id.replace(/^\D+/, "")
+  if (o.file && !(o.file.href.includes(no) && o.file.name.includes(no)))
+    fail(
+      `${o.id}: 파일(${o.file.name} · ${o.file.href})에 주문 번호 ${no}가 없다`
+    )
   if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date))
     fail(`${o.id}: 날짜 ${o.date}가 ISO 날이 아니다`)
   for (const a of o.activity)
