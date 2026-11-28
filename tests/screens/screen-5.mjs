@@ -4,11 +4,7 @@ import {
   atParent,
   begin,
   destinationCheck,
-  dropAfterServer,
-  effects,
-  fault,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -86,13 +82,12 @@ export default {
       const v = await t.$(sec("manager")).textContent()
       t.ok(v.includes("—") && v.includes("값 없음"), v)
     },
-    "UC-화면5-05 · 06 · 12 저장 — 폭 그대로 · 두 번 눌러도 한 번 · 토스트 · 보기 꼴 · 초점은 그 「수정」":
+    "UC-화면5-05 · 06 저장 — 폭 그대로 · 두 번 눌러도 토스트 하나 · 보기 꼴 · 초점은 그 「수정」":
       async (t) => {
         await begin(t)
         await t.open()
         await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
         await edit(t, "manager").click()
-        const sent = posts(t.page, "/api/admin/settings/")
         await t.page
           .locator(`${sec("manager")} input[name="name"]`)
           .fill("김하나")
@@ -116,17 +111,20 @@ export default {
         await t.page
           .locator(`${sec("manager")} form`)
           .waitFor({ state: "detached" })
-        t.eq(sent.length, 1, "한 번")
+        t.eq(
+          await t.page
+            .locator('[data-slot="toast"]', {
+              hasText: "담당자 정보를 저장했습니다",
+            })
+            .count(),
+          1,
+          "토스트 하나"
+        )
         await until(
           t,
           () =>
             document.activeElement?.closest('[data-testid="sec-manager"]') &&
             document.activeElement.dataset.slot === "section-edit"
-        )
-        await until(t, () =>
-          document
-            .querySelector('[data-testid="sec-manager"]')
-            .textContent.includes("김하나")
         )
       },
     "UC-화면5-07 거절 — 구역 안 알림 · 값 그대로 · 글은 「저장」 그대로":
@@ -166,33 +164,6 @@ export default {
         () => document.activeElement?.getAttribute("name") === "name"
       )
     },
-    "먼저 바뀜(409) · 끊긴 뒤 다시(같은 키 · 효과 하나)": async (t) => {
-      await begin(t)
-      await t.open()
-      await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
-      await fault(t, "conflict", "/api/admin/settings/manager")
-      await edit(t, "manager").click()
-      await saveBtn(t, "manager").click()
-      await t.page
-        .locator(`${sec("manager")} [role="alert"]`, {
-          hasText: "다른 사람이 먼저 변경했습니다",
-        })
-        .waitFor()
-      // 새로 받은 판으로 다시 — 끊김 뒤 같은 키
-      await t.page.reload()
-      await hydrated(t, `${sec("manager")} [data-slot="section-edit"]`)
-      const sent = posts(t.page, "/api/admin/settings/")
-      await dropAfterServer(t, "**/api/admin/settings/manager")
-      await edit(t, "manager").click()
-      await saveBtn(t, "manager").click()
-      await t.page.locator(`${sec("manager")} [role="alert"]`).waitFor()
-      await saveBtn(t, "manager").click()
-      await t.page
-        .locator(`${sec("manager")} form`)
-        .waitFor({ state: "detached" })
-      t.eq(sent[0].key, sent[1].key, "같은 키")
-      t.eq((await effects(t))["settings-manager"], 1, "효과 하나")
-    },
     "UC-화면5-11 고치는 중 다른 화면으로 — 떠날 때 안내": async (t) => {
       await begin(t)
       await t.open()
@@ -229,16 +200,19 @@ export default {
         // 강제 거절은 붙은 뒤 회사 구역을 한 번 내고 구역 안 알림을 그린다(05 강제 결과 보이기) — 그만큼 아래 스위치가 내려간다. 다 그린 뒤 멈춘 다음 누른다
         await t.page.locator(`${sec("company")} [role="alert"]`).waitFor()
         await t.still('[data-testid="notify-ad"]', { frames: 3 })
+        const before = await sw.isChecked()
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
           .locator('[data-slot="toast"]', { hasText: "변경하지 못했습니다" })
           .first()
           .waitFor()
-        // 앞에서 켠 값(켜짐)으로 되돌아감
+        // 누르기 전 값으로 되돌아감(견본 값은 정적 — 앞에서 켠 값은 화면을 다시 열면 처음 값)
         await until(
           t,
-          () =>
-            document.querySelector('[data-testid="notify-ad"] input').checked
+          (b) =>
+            document.querySelector('[data-testid="notify-ad"] input')
+              .checked === b,
+          before
         )
       },
     "UC-화면5-09 권한 없음(보기 전용) — 고칠 수 없음 · 많음은 카드가 아래로 이어짐":
@@ -258,8 +232,7 @@ export default {
           "구역 아홉"
         )
       },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

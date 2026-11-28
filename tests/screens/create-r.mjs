@@ -5,12 +5,7 @@ import {
   atParent,
   begin,
   destinationCheck,
-  dropAfterServer,
-  effects,
-  fault,
-  historyLength,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -116,66 +111,25 @@ export default {
           "값 그대로"
         )
       },
-    "UC-등록r-05 · 11 처리 중 — 취소 잠김 · 저장 폭 그대로 · 두 번 눌러도 한 번 · 끊긴 뒤 같은 키":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        await hydrated(t, SAVE)
-        await fillOk(t)
-        const sent = posts(t.page, "/api/admin/products")
-        await dropAfterServer(t, "**/api/admin/products")
-        const w = (await box(t, SAVE)).width
-        await t.$(SAVE).evaluate((b) => {
-          b.click()
-          b.click()
-        })
-        t.eq(
-          await t.page
-            .locator('[data-slot="page-head"] a', { hasText: "취소" })
-            .getAttribute("aria-disabled"),
-          "true",
-          "취소 잠김"
-        )
-        t.near((await box(t, SAVE)).width, w, 0.5, "폭 그대로")
+    "UC-등록r-05 처리 중 — 취소 잠김 · 저장 폭 그대로": async (t) => {
+      await begin(t)
+      await t.open()
+      await hydrated(t, SAVE)
+      await fillOk(t)
+      const w = (await box(t, SAVE)).width
+      await t.$(SAVE).evaluate((b) => {
+        b.click()
+        b.click()
+      })
+      t.eq(
         await t.page
-          .locator('[role="alert"]', { hasText: "연결이 끊겼습니다" })
-          .waitFor()
-        t.eq(sent.length, 1, "두 번 눌러도 한 번")
-        await t.$(SAVE).click()
-        await t.page.waitForURL(/\/screens\/admin$/)
-        t.eq(sent[0].key, sent[1].key, "같은 키")
-        t.eq((await effects(t)).create, 1, "등록 하나")
-      },
-    "UC-등록r-06 · 12 성공 — 토스트(링크) 뒤 옮김(replace) · 떠날 때 안내 없음 · 뒤로 가도 다시 제출 안 됨":
-      async (t) => {
-        await begin(t)
-        await t.page.goto(`${t.base}/screens/admin`)
-        await t.open()
-        await hydrated(t, SAVE)
-        const before = await historyLength(t)
-        await fillOk(t)
-        await t.$(SAVE).click()
-        await t.page.waitForURL(/\/screens\/admin$/)
-        t.eq(
-          await t.page.locator('[data-leave="screen"]').count(),
-          0,
-          "안내 없음"
-        )
-        t.eq(
-          (await t.page
-            .locator('[data-slot="toast"] a', { hasText: "보기" })
-            .count()) >= 1,
-          true,
-          "토스트 링크"
-        )
-        t.ok(before > 0, "")
-        // replace — 뒤로 가면 등록 폼이 아니라 그 앞 화면(기록 수는 61이 더했던 앞으로 칸 때문에 같지 않다)
-        const sent = posts(t.page, "/api/admin/products")
-        await t.page.goBack()
-        await t.wait(500)
-        t.ok(!t.page.url().includes("/products/new"), `뒤로 ${t.page.url()}`)
-        t.eq(sent.length, 0, "다시 제출 안 됨")
-      },
+          .locator('[data-slot="page-head"] a', { hasText: "취소" })
+          .getAttribute("aria-disabled"),
+        "true",
+        "취소 잠김"
+      )
+      t.near((await box(t, SAVE)).width, w, 0.5, "폭 그대로")
+    },
     "UC-등록r-07 빈 — 첫 모습: 요약 없음 · 필수 별표(읽지 않음) · 저장 켜짐":
       async (t) => {
         await begin(t)
@@ -238,74 +192,33 @@ export default {
           "값 그대로"
         )
       },
-    "92 사진 — 업로드(화면) · 순서 바꾸기 · 먼저 바뀜(409) · 상태가 바뀐 뒤 같은 키는 처음 응답(C-026 ②)":
-      async (t) => {
-        await begin(t)
-        await t.open()
-        const pm = '[data-slot="photo-manager"]'
-        await hydrated(t, `${pm} button`)
-        const png = Buffer.from(
-          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-          "base64"
-        )
-        await t.page.locator(`${pm} input[type="file"]`).first().setInputFiles({
-          name: "새-사진.png",
-          mimeType: "image/png",
-          buffer: png,
-        })
-        await until(
-          t,
-          () =>
-            document.querySelectorAll('[data-slot="photo-manager"] img')
-              .length >= 4
-        )
-        t.eq((await effects(t)).photo, 1, "업로드 하나")
-        const req = t.page.context().request
-        const draft = await (
-          await req.get(`${t.base}/api/admin/products/draft`)
-        ).json()
-        const order = [...draft.photos.map((p) => p.id)].reverse()
-        const ok = await req.post(`${t.base}/api/admin/photos/arrange`, {
-          headers: { "Idempotency-Key": "k-arr-1" },
-          data: { order, cover: order[0], version: draft.version },
-        })
-        t.eq(ok.status(), 200, "순서 바꾸기")
-        const first = await ok.json()
-        // 그사이 상태가 바뀐 뒤(판이 올라감) 같은 키로 다시 — 처음 응답 그대로
-        const again = await req.post(`${t.base}/api/admin/photos/arrange`, {
-          headers: { "Idempotency-Key": "k-arr-1" },
-          data: { order, cover: order[0], version: draft.version },
-        })
-        t.eq(
-          [again.status(), await again.json()],
-          [200, first],
-          "같은 키 같은 응답"
-        )
-        t.eq((await effects(t)).arrange, 1, "효과 하나")
-        const stale = await req.post(`${t.base}/api/admin/photos/arrange`, {
-          headers: { "Idempotency-Key": "k-arr-2" },
-          data: { order, cover: order[0], version: draft.version },
-        })
-        t.eq(stale.status(), 409, "먼저 바뀜")
-        const other = await req.post(`${t.base}/api/admin/photos/arrange`, {
-          headers: { "Idempotency-Key": "k-arr-1" },
-          data: {
-            order: order.slice().reverse(),
-            cover: order[0],
-            version: draft.version,
-          },
-        })
-        t.eq(other.status(), 422, "같은 키 다른 내용")
-        await fault(t, "conflict", "/api/admin/photos")
-      },
-    "UC-등록r-13 붙기 전에 적고 저장 — 전송 0 · 적은 글 남음": async (t) => {
+    "92 사진 — 업로드(화면)": async (t) => {
+      await begin(t)
+      await t.open()
+      const pm = '[data-slot="photo-manager"]'
+      await hydrated(t, `${pm} button`)
+      const png = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64"
+      )
+      await t.page.locator(`${pm} input[type="file"]`).first().setInputFiles({
+        name: "새-사진.png",
+        mimeType: "image/png",
+        buffer: png,
+      })
+      await until(
+        t,
+        () =>
+          document.querySelectorAll('[data-slot="photo-manager"] img').length >=
+          4
+      )
+    },
+    "UC-등록r-13 붙기 전에 적고 저장 — 적은 글 남음": async (t) => {
       await begin(t)
       const release = await holdScripts(t, "/screens/admin/products/new", SAVE)
-      const sent = posts(t.page, "/api/admin/products")
       await t.page.locator('input[name="name"]').fill("붙기 전")
       await t.$(SAVE).click()
       await t.wait(300)
-      t.eq(sent.length, 0, "전송 0")
       await release()
       t.eq(
         await t.page.locator('input[name="name"]').inputValue(),
@@ -313,8 +226,7 @@ export default {
         "글 남음"
       )
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }

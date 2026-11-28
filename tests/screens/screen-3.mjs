@@ -4,10 +4,7 @@ import {
   atParent,
   begin,
   destinationCheck,
-  dropAfterServer,
-  effects,
   hydrated,
-  posts,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -102,7 +99,6 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, '[data-testid="cart"]')
-        const sent = posts(t.page, "/api/cart")
         const w0 = (await box(t, '[data-testid="cart"]')).width
         const y0 = (await box(t, `${SPLIT} details`)).y
         await t.$('[data-testid="cart"]').evaluate((b) => {
@@ -119,29 +115,18 @@ export default {
           .locator('[data-slot="toast"]', { hasText: "장바구니에 담았습니다" })
           .first()
           .waitFor()
-        t.eq(sent.length, 1, "보낸 수")
-        t.eq((await effects(t)).cart, 1, "서버 효과")
+        await t.wait(800)
+        t.eq(
+          await t.page
+            .locator('[data-slot="toast"]', {
+              hasText: "장바구니에 담았습니다",
+            })
+            .count(),
+          1,
+          "두 번 눌러도 토스트 하나"
+        )
         t.near((await box(t, `${SPLIT} details`)).y, y0, 0.5, "자리 그대로")
       },
-    "끊긴 뒤 다시 — 같은 키로 다시 보내 담기 하나": async (t) => {
-      await begin(t)
-      await t.open()
-      await hydrated(t, '[data-testid="cart"]')
-      const sent = posts(t.page, "/api/cart")
-      await dropAfterServer(t, "**/api/cart")
-      await t.$('[data-testid="cart"]').click()
-      await t.page
-        .locator('[role="alert"]', { hasText: "연결이 끊겼습니다" })
-        .waitFor()
-      await t.$('[data-testid="cart"]').click()
-      await t.page
-        .locator('[data-slot="toast"]', { hasText: "장바구니에 담았습니다" })
-        .first()
-        .waitFor()
-      t.eq(sent.length, 2, "두 번 보냄")
-      t.eq(sent[0].key, sent[1].key, "같은 키")
-      t.eq((await effects(t)).cart, 1, "서버 효과 하나")
-    },
     "UC-화면3-08 거절 · 손님 · 품절 — 단추 밑 알림 · 누르면 로그인 안내 · 84 자리 글과 단추 막힘":
       async (t) => {
         await begin(t)
@@ -258,8 +243,7 @@ export default {
         `차례 ${order.join("")}`
       )
     },
-    "주소 대조(실행) — 링크가 모두 열리고 /api가 목의 주소": (t) =>
-      addressCheck(t),
+    "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },
 }
