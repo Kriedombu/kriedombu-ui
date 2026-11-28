@@ -21,6 +21,7 @@ import {
   contextOptions,
   launchOptions,
   fileOf,
+  fracOf,
   folderOf,
   openSample,
   readPairs,
@@ -108,6 +109,7 @@ export async function bake({ out, list, slugs, log = console.log }) {
       await openSample(page)
       const files = {}
       const texts = {}
+      const fracs = {}
       const cfail = []
       // 견본의 절이 짝 표에 모두 있는가(두 방향) — 조합마다 같으니 첫 토막에서만
       if (c === list[0] && k === 0) {
@@ -138,6 +140,8 @@ export async function bake({ out, list, slugs, log = console.log }) {
           files[rel] = { 안보임: true }
           continue
         }
+        // 찍기 전의 소수 자리 — 견줌이 우리 요소를 같은 자리에 놓고 찍는다(visual.mjs placeAt · 그림 · 목록에는 넣지 않음)
+        fracs[rel] = await fracOf(loc)
         const buf = await shot(loc)
         mkdirSync(path.join(out, j.folder), { recursive: true })
         writeFileSync(path.join(out, rel), buf)
@@ -156,18 +160,21 @@ export async function bake({ out, list, slugs, log = console.log }) {
       log(
         `  굽기 ${comboKey(c)}${SPLIT > 1 ? ` 토막 ${k + 1}/${SPLIT}` : ""}: ${Object.keys(files).length}장(안 보임 ${Object.values(files).filter((v) => v.안보임).length} · 실패 ${cfail.length})`
       )
-      return { files, texts, fail: cfail }
+      return { files, texts, fracs, fail: cfail }
     })
     const files = {}
     const texts = {}
+    const fracs = {}
     for (const r of perUnit) {
       Object.assign(files, r.files)
+      Object.assign(fracs, r.fracs)
       for (const [k, v] of Object.entries(r.texts)) texts[k] ??= v // 조합 순서로 처음 것
       fail.push(...r.fail)
     }
     return {
       files,
       texts,
+      fracs,
       fail,
       chromium: chromiumVersion,
       ms: Date.now() - t0,
