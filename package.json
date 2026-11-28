@@ -54,7 +54,6 @@
     "check:contract": "openapi-typescript contract/openapi.yaml -o lib/api/schema.d.ts --check && node scripts/contract-kui.mjs --check",
     "contract:kui": "node scripts/contract-kui.mjs",
     "check:contract-kui": "node scripts/contract-kui.mjs --check",
-    "fixtures:build": "node lib/sample/fixtures/build.mjs",
     "check:fixtures": "node scripts/check-fixtures.mjs",
     "check:review-off": "node scripts/check-review-off.mjs",
     "check:sentry": "node scripts/check-sentry.mjs",
