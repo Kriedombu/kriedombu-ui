@@ -1,0 +1,364 @@
+// 부품 동작 판정 표(docs/판정-표.json)를 읽어 도는 시험 — 첫 일 3절 8 「요청(동작) → 기대 · 사본 · 묶음 두 곳에서 같은 결과」
+// 줄 하나 = 부품 × 갈래(가장자리 · 동시 요청 · 시간 · 기준 주소) × 요청 → 기대. 「해당 없음」 · 「결정 97로 뺌」 · 「W4a」 줄은 시험 없이 자리만
+// 시험 칸(줄.시험)의 꼴 — 사람이 읽는 「요청」 · 「기대」를 기계가 하는 말로 옮긴 것:
+//   쪽: 부품 쪽 slug(없으면 줄.부품.쪽) · 열기: 주소 질의({ density, theme, … }) · 폭 · 높이: 화면 크기 · 움직임: "reduce" · 언어: 브라우저 로캘(기본 ko-KR)
+//   시각: ISO — 열기 전에 브라우저 시계를 그 시각으로 심고 연 뒤 멈춘다(page.clock — 멈춰열기면 열기 전에 멈춤) · 고정시각: ISO — Date만 그 시각(setFixedTime)
+//   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 줄에서 거르는 알려진 브라우저 경고(정규식)
+//   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
+//   하기: [{ 누름 | 고름 | 두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
+//   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
+// 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
+// 보기마다 실제 값을 남긴다 — 사본과 묶음의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { isDeepStrictEqual } from "node:util"
+
+import { Fail } from "./lib.mjs"
+
+export const TABLE_PATH = path.resolve(
+  import.meta.dirname,
+  "../docs/판정-표.json"
+)
+export const GROUPS = ["가장자리", "동시 요청", "시간", "기준 주소"]
+/** 사본과 묶음을 맞대는 기대 — 한 곳에서는 값이 있는지만 본다 */
+export const SAME_AS_COPY = "사본과 같음"
+
+export function loadTable(file = TABLE_PATH) {
+  return JSON.parse(readFileSync(file, "utf8"))
+}
+
+/** 시험을 도는 줄 — 시험 칸이 있는 줄 */
+export const runnable = (table) => table.줄.filter((r) => r.시험)
+
+const sel = (s) =>
+  s.replace(/(^|\s|>>\s*)@([\w가-힣-]+)/g, '$1[data-testid="$2"]')
+const norm = (v) => (v ?? "").replace(/\s+/g, " ").trim()
+
+async function observe(t, check) {
+  const { page } = t
+  const loc = (s) => page.locator(sel(s)).first()
+  if ("글" in check) return norm(await loc(check.글).textContent())
+  if ("보이는글" in check) return norm(await loc(check.보이는글).innerText())
+  if ("값" in check) return loc(check.값).inputValue()
+  if ("속성" in check)
+    return loc(check.속성).getAttribute(check.이름, { timeout: 5000 })
+  if ("개수" in check) return page.locator(sel(check.개수)).count()
+  if ("보임" in check) return loc(check.보임).isVisible()
+  if ("켜짐" in check) return loc(check.켜짐).isChecked()
+  if ("막힘" in check)
+    return loc(check.막힘).evaluate(
+      (el) =>
+        el.disabled === true || el.getAttribute("aria-disabled") === "true"
+    )
+  if ("가로넘침" in check)
+    return loc(check.가로넘침).evaluate((el) =>
+      Math.max(0, Math.round(el.scrollWidth - el.clientWidth))
+    )
+  if ("쪽넘침" in check)
+    return page.evaluate(() =>
+      Math.max(
+        0,
+        document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+    )
+  if ("초점" in check)
+    return page.evaluate(() => {
+      const el = document.activeElement
+      return (
+        el?.closest("[data-testid]")?.getAttribute("data-testid") ??
+        el?.tagName.toLowerCase() ??
+        ""
+      )
+    })
+  if ("스크롤" in check) return page.evaluate(() => Math.round(window.scrollY))
+  if ("창" in check) return page.evaluate((k) => window[k] ?? null, check.창)
+  if ("기록" in check) return page.evaluate(() => history.length)
+  if ("스타일" in check)
+    return loc(check.스타일).evaluate(
+      (el, n) => getComputedStyle(el).getPropertyValue(n),
+      check.이름
+    )
+  // 서버에서 화면을 받은 수(RSC 요청 — 미리 받기 빼고). 시험.요청셈이 있을 때만 센다
+  if ("요청" in check) return t.rsc.length
+  // 빈칸으로 나눈 낱말의 [수, 서로 다른 수] — 같은 키가 몇 번 나갔는지
+  if ("낱말" in check) {
+    const w = norm(await loc(check.낱말).textContent())
+      .split(" ")
+      .filter(Boolean)
+    return [w.length, new Set(w).size]
+  }
+  if ("변수" in check)
+    return page.evaluate(
+      (n) =>
+        getComputedStyle(document.documentElement).getPropertyValue(n).trim(),
+      check.변수
+    )
+  if ("폭비" in check) {
+    const [a, b] = await Promise.all(
+      check.폭비.map((x) =>
+        loc(x).evaluate((el) => el.getBoundingClientRect().width)
+      )
+    )
+    return Math.round((a / b) * 100) / 100
+  }
+  if ("상자" in check)
+    return loc(check.상자).evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return [Math.round(r.width * 2) / 2, Math.round(r.height * 2) / 2]
+    })
+  if ("가로스크롤" in check)
+    return loc(check.가로스크롤).evaluate((el) => Math.round(el.scrollLeft))
+  if ("화면안" in check)
+    return loc(check.화면안).evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return (
+        r.left >= -0.5 &&
+        r.top >= -0.5 &&
+        r.right <= innerWidth + 0.5 &&
+        r.bottom <= innerHeight + 0.5
+      )
+    })
+  if ("초점id" in check)
+    return page.evaluate(() => document.activeElement?.id ?? "")
+  if ("주소" in check) {
+    const u = new URL(page.url())
+    return `${u.pathname}${u.search}${u.hash}`
+  }
+  if ("접근트리" in check) {
+    // 늦게 오는 조각(스트리밍 · 늦은 상태 글)이 있으면 그림이 멈출 때까지 — 0.3초 사이 두 번 같을 때(5초까지)
+    // 가림 — 서버마다 다른 값(견본 서버가 그린 차례처럼)을 지운다. 지운 자리는 표에 적는다
+    const snap = async () => {
+      let v = await loc(check.접근트리).ariaSnapshot()
+      for (const re of check.가림 ?? [])
+        v = v.replace(new RegExp(re, "g"), "(가림)")
+      return v
+    }
+    const end = Date.now() + 5000
+    let a = await snap()
+    for (;;) {
+      await page.waitForTimeout(300)
+      const b = await snap()
+      if (b === a || Date.now() > end) return b
+      a = b
+    }
+  }
+  throw new Fail(`모르는 보기 — ${JSON.stringify(check)}`)
+}
+
+/** 「같음」이 "=이름"이면 앞에서 「기억」으로 남긴 값과 견준다(누르기 앞뒤의 상자 · 값이 같은지) */
+const want = (check, mem) => {
+  if (typeof check.같음 !== "string" || !check.같음.startsWith("="))
+    return check.같음
+  // "=앞+1" — 기억한 수에 더한 값
+  const [, name, plus] = /^=([^+]+)(?:\+(\d+))?$/.exec(check.같음)
+  return plus ? mem[name] + Number(plus) : mem[name]
+}
+const matches = (got, check, mem = {}) => {
+  if ("기억" in check) return true
+  if ("최대" in check) return typeof got === "number" && got <= check.최대
+  if ("포함" in check)
+    return typeof got === "string" && got.includes(check.포함)
+  if (check.같음 === SAME_AS_COPY) return typeof got === "string" && !!got
+  return isDeepStrictEqual(got, want(check, mem))
+}
+
+/** 그 요소에 React가 붙을 때까지 — 붙기 전에 누른 것은 사라진다(overlay-lib hydrated와 같은 판정). 붙지 않는 요소면 10초 뒤 그대로 간다 */
+async function hydrated(el) {
+  await el
+    .evaluate(
+      (x) =>
+        new Promise((done) => {
+          const end = Date.now() + 10000
+          const tick = () =>
+            Object.keys(x).some((k) => k.startsWith("__reactProps")) ||
+            Date.now() > end
+              ? done()
+              : setTimeout(tick, 50)
+          tick()
+        }),
+      null,
+      { timeout: 15000 }
+    )
+    .catch(() => {})
+}
+
+async function act(t, step) {
+  const { page } = t
+  const loc = (s) => page.locator(sel(s)).first()
+  const ready = async (s) => {
+    const el = loc(s)
+    await hydrated(el)
+    return el
+  }
+  if ("누름" in step) return (await ready(step.누름)).click()
+  // 숨은 라디오 · 체크 — 라벨 너머의 입력을 고른다
+  if ("고름" in step) return (await ready(step.고름)).check({ force: true })
+  if ("뒤로" in step) return page.goBack({ waitUntil: "commit" })
+  if ("앞으로" in step) return page.goForward({ waitUntil: "commit" })
+  if ("요청0" in step) return (t.rsc.length = 0)
+  if ("두번" in step) return (await ready(step.두번)).dblclick()
+  if ("내림" in step)
+    return page.evaluate(
+      (v) =>
+        window.scrollTo({
+          top: v === "끝" ? document.documentElement.scrollHeight : v,
+          behavior: "instant",
+        }),
+      step.내림
+    )
+  if ("연타" in step) {
+    // 앞의 누름이 처리되기 전에 — 기다리지 않고 잇달아 보낸다
+    const el = await ready(step.연타)
+    await el.scrollIntoViewIfNeeded()
+    const box = await el.boundingBox()
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+    for (let i = 0; i < step.번; i++) await page.mouse.click(x, y)
+    return
+  }
+  if ("채움" in step) return (await ready(step.채움)).fill(step.값)
+  if ("침" in step) return (await ready(step.침)).pressSequentially(step.글)
+  if ("글쇠" in step)
+    return step.곳
+      ? (await ready(step.곳)).press(step.글쇠)
+      : page.keyboard.press(step.글쇠)
+  if ("초점" in step) return (await ready(step.초점)).focus()
+  if ("올림" in step) return (await ready(step.올림)).hover()
+  if ("창값" in step)
+    return page.evaluate((o) => Object.assign(window, o), step.창값)
+  if ("멈춤" in step) return page.clock.pauseAt(new Date(step.멈춤))
+  if ("시계" in step) return page.clock.runFor(step.시계)
+  if ("시각" in step) return page.clock.setFixedTime(new Date(step.시각))
+  if ("폭" in step) return page.setViewportSize({ width: step.폭, height: 900 })
+  if ("기다림" in step)
+    return loc(step.기다림).waitFor({ state: "visible", timeout: 10000 })
+  if ("사라짐" in step)
+    return loc(step.사라짐).waitFor({ state: "detached", timeout: 10000 })
+  if ("쉼" in step) return page.waitForTimeout(step.쉼)
+  throw new Fail(`모르는 하기 — ${JSON.stringify(step)}`)
+}
+
+/** 열기 전에 심는 것(준비) — 브라우저 밖의 것을 시험이 정한다. 이름만 표에 적는다 */
+const PREPARE = {
+  // 클립보드 API가 됨 — 넣은 글은 window.__got
+  클립보드됨: () => {
+    window.__got = []
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      get: () => ({
+        writeText: async (v) => {
+          window.__got.push(v)
+        },
+      }),
+    })
+  },
+  // 저장이 막힌 창 — localStorage를 읽기만 해도 던진다(사생활 모드 · 막힌 저장소)
+  저장막힘: () => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new DOMException("막힘", "SecurityError")
+      },
+    })
+  },
+  // 인쇄 창 대신 센다 — window.__prints
+  인쇄셈: () => {
+    window.__prints = 0
+    window.print = () => {
+      window.__prints++
+    }
+  },
+}
+
+/** 줄 하나를 돈다 — 보기마다의 실제 값(사본 ↔ 묶음 맞대기에 씀)을 돌려준다. 기대와 다르면 Fail */
+export async function runRow(t, row) {
+  const spec = row.시험
+  for (const name of spec.준비 ?? []) {
+    if (!PREPARE[name]) throw new Fail(`모르는 준비 — ${name}`)
+    await t.page.addInitScript(PREPARE[name])
+  }
+  t.rsc = []
+  if (spec.요청셈)
+    t.page.on("request", (r) => {
+      const h = r.headers()
+      if (h.rsc !== "1") return
+      if (h["next-router-prefetch"] || h["next-router-segment-prefetch"]) return
+      t.rsc.push(r.url())
+    })
+  if (spec.시각) await t.page.clock.install({ time: new Date(spec.시각) })
+  // 멈춰열기 — 열기 전부터 시계를 멈춘다(붙자마자 도는 타이머의 처음 모습을 볼 때). 그 밖에는 열고 나서 멈춘다
+  if (spec.시각 && spec.멈춰열기)
+    await t.page.clock.pauseAt(new Date(Date.parse(spec.시각) + 1000))
+  if (spec.고정시각) await t.page.clock.setFixedTime(new Date(spec.고정시각))
+  await t.open(spec.열기 ?? {})
+  // 심은 시계는 실제 시간을 따라 흐른다 — 열고 나서 멈춰 「시계」 줄만 시간을 옮기게 한다(10분 뒤 자리에서 멈춤)
+  if (spec.시각 && !spec.멈춰열기)
+    await t.page.clock.pauseAt(new Date(Date.parse(spec.시각) + 600_000))
+  const seen = []
+  const wrong = []
+  const mem = {}
+  const look = async (check) => {
+    // 바뀌는 데 시간이 걸리는 화면 — 맞을 때까지 다시 본다(시계를 멈춘 줄에서도 실제 시간으로 기다린다). 끝까지 다르면 마지막 값으로 실패
+    const end =
+      Date.now() + (check.기다림 ?? Number(process.env.JUDGE_WAIT ?? 4000))
+    let got
+    for (;;) {
+      try {
+        got = await observe(t, check)
+      } catch (e) {
+        if (e instanceof Fail) throw e
+        got = `(못 읽음: ${String(e.message).split("\n")[0].slice(0, 120)})`
+      }
+      if (matches(got, check, mem) || Date.now() > end) break
+      await t.page.waitForTimeout(100)
+    }
+    // 「최대」는 판정(넘지 않음)을 남긴다 — 0과 1이 엔진 · 때에 따라 갈려도 같은 결과로 맞댄다
+    if ("기억" in check) mem[check.기억] = got
+    seen.push("최대" in check ? matches(got, check) : got)
+    // 틀린 보기를 모두 적는다 — 한 줄에서 무엇이 어긋났는지 한 번에 보이게
+    if (!matches(got, check, mem))
+      wrong.push(
+        `${Object.keys(check)[0]} ${JSON.stringify(Object.values(check)[0])}: ${JSON.stringify(got)} ≠ ${JSON.stringify(check.포함 ?? check.최대 ?? want(check, mem))}${"포함" in check ? "(포함)" : "최대" in check ? "(최대)" : ""}`
+      )
+  }
+  // 하기 사이의 「봄」은 그 자리에서 보는 보기(시계를 옮기기 전후를 한 줄에서)
+  for (const step of spec.하기 ?? [])
+    if ("봄" in step) await look(step.봄)
+    else await act(t, step)
+  for (const check of spec.보기) await look(check)
+  if (wrong.length) throw new Fail(wrong.join(" ／ "))
+  return seen
+}
+
+/** 표의 꼴 검사 — 시험 전에(빠진 칸 · 모르는 갈래 · 부품 × 갈래의 빈칸) */
+export function checkShape(table, parts, cover = parts) {
+  const errors = []
+  const ids = new Set()
+  for (const r of table.줄) {
+    const where = r.id ?? JSON.stringify(r).slice(0, 60)
+    if (!r.id) errors.push(`id 없음 — ${where}`)
+    else if (ids.has(r.id)) errors.push(`id 겹침 — ${r.id}`)
+    ids.add(r.id)
+    if (!GROUPS.includes(r.갈래))
+      errors.push(`${where} — 모르는 갈래 ${r.갈래}`)
+    if (!r.부품?.쪽 || !r.부품?.번호 || !r.부품?.이름)
+      errors.push(`${where} — 부품(번호 · 이름 · 쪽) 빠짐`)
+    for (const k of ["요청", "기대", "근거"])
+      if (!r[k]) errors.push(`${where} — ${k} 빠짐`)
+    const marks = ["시험", "해당없음", "뺌", "자리"].filter((k) => k in r)
+    if (marks.length !== 1)
+      errors.push(
+        `${where} — 시험 · 해당없음 · 뺌 · 자리 가운데 하나만(지금 ${marks.join(" · ") || "없음"})`
+      )
+    if (r.시험 && !r.시험.보기?.length) errors.push(`${where} — 보기 없음`)
+  }
+  // 부품 쪽마다 갈래 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 줄로
+  for (const slug of cover)
+    for (const g of GROUPS)
+      if (!table.줄.some((r) => r.부품?.쪽 === slug && r.갈래 === g))
+        errors.push(`${slug} × ${g} — 줄 없음(해당 없으면 「해당없음」 줄)`)
+  for (const r of table.줄)
+    if (r.부품?.쪽 && !parts.includes(r.부품.쪽))
+      errors.push(`${r.id} — 부품 쪽 ${r.부품.쪽}이 등록표에 없음`)
+  return errors
+}
