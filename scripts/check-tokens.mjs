@@ -8,9 +8,11 @@
 //   다크 블록 빠짐도 막는다: 테마 파일마다 라이트 블록(…[data-theme="light"])이 정한 색 토큰을 그 테마의 다크 블록이 모두 다시 정해야 한다
 //   — 라이트 블록이 :root · [data-kui-theme]에도 걸려, 빠진 색은 라이트 값이 다크에 남는다(대비는 우연히 통과할 수 있다). 인쇄 블록(@media print)은 보지 않는다
 //   크기 토큰에는 색이 없다 — tokens.css에 색 값이 들어가면(테마가 아닌 곳의 색) 빨강
-// 자리표시 색(backlog 59): 씨앗 묶음마다 색 번호(components/kit/placeholder-tone.ts)가 여섯 색에 고르게 나뉘는지 — 브라우저 없이 계산.
-//   색 번호 함수가 있을 때만 잰다 — 이 레포의 89 Photo 자리표시는 색 번호가 없고, 보일러플레이트 것(app/_base/kit/placeholder-tone.ts)은
-//   짝을 걷으며 지웠다(docs/보일러플레이트-짝.md). 건너뛰면 그 까닭을 찍는다
+// 89 자리표시(결정 96 — 보일러플레이트 「자리표시 색 고르게」를 이 레포의 89 Photo 자리표시를 재는 검사로 다시 씀 · 건너뜀 없음):
+//   견본 화면 /parts/photo의 실제 부품(사진 없음 · 받지 못함 · 「이미지 준비 중」 글)을 범위마다 라이트 · 다크로 그려 잰다 —
+//   ① 역할 변수: 자리 바탕 = surface-secondary · 자리 그림과 글 = muted(명세 40 「라. 사진」) ② 글 대비 4.5:1(글 --x — WCAG 1.4.3)
+//   ③ 자리 그림 대비 3:1(흐림 0.8을 겹친 색 — WCAG 1.4.11) ④ 자리 바탕이 페이지 바탕과 갈림(명세 89 시험 「다크에서 자리 바탕과 쪽이 갈림」을 모든 범위 · 두 모드로)
+//   — 기준 ②-④의 수와 범위는 05 「89 자리표시 검사」 [권고]. 잴 칸이 없으면(견본이 바뀜) 빨강
 // 사용: pnpm build 뒤 `pnpm check:tokens` · THEMES=web,seed-3 처럼 범위를 좁힌다
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { chromium } from "playwright"
@@ -18,41 +20,6 @@ import { chromium } from "playwright"
 import { startServer } from "./lib/server.mjs"
 
 const failures = []
-const TONE = "components/kit/placeholder-tone.ts"
-const placeholderTone = existsSync(TONE)
-  ? (await import(`../${TONE}`)).placeholderTone
-  : null
-if (!placeholderTone)
-  console.log(
-    `자리표시 색 고르게 — 건너뜀: ${TONE}이 없다(89 Photo 자리표시는 색 번호를 쓰지 않는다)`
-  )
-
-// 0. 자리표시 색 고르게 — 묶음마다 씨앗 48개: 여섯 색이 모두 나오고, 한 색이 고른 몫의 두 배(48 / 3 = 16개)를 넘지 않는다.
-//    묶음은 서로 닮은 씨앗 — 13자리 체크 숫자 꼴(EAN-13 · 앞 12자리 + 체크 숫자 — 숫자 합이 늘 짝수라 글자 코드 짝홀이 같다) ·
-//    「항목 n」 · it-NN. FNV-1a만 쓰면 첫 묶음이 2 · 4 · 6 세 색에만 몰린다(잎 실측 — 마지막 비트가 글자 코드 짝홀의 합)
-const SEEDS = 48
-const checkDigit = (body) => {
-  const sum = [...body].reduce((a, d, i) => a + Number(d) * (i % 2 ? 3 : 1), 0)
-  return body + ((10 - (sum % 10)) % 10)
-}
-const SEED_SETS = [
-  [
-    "13자리 체크 숫자 꼴",
-    (i) => checkDigit(`9791199999${String(i).padStart(2, "0")}`),
-  ],
-  ["「항목 n」", (i) => `항목 ${i}`],
-  ["it-NN", (i) => `it-${String(i).padStart(2, "0")}`],
-]
-for (const [name, seed] of placeholderTone ? SEED_SETS : []) {
-  const counts = [0, 0, 0, 0, 0, 0]
-  for (let i = 1; i <= SEEDS; i++) counts[placeholderTone(seed(i)) - 1]++
-  const cap = SEEDS / 3
-  if (counts.some((c) => c === 0) || Math.max(...counts) > cap)
-    failures.push(
-      `자리표시 색 — ${name} 씨앗 ${SEEDS}개(예: ${seed(1)})가 고르지 않다: 색 1~6 = ${counts.join(" · ")}(여섯 색 모두 · 한 색 ${cap}개 이하여야)`
-    )
-}
-
 // 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 덮는다)
 //    견본 앱의 CSS와 패키지 CSS(부품 · 토큰 · 테마)를 모두 본다 — 패키지 CSS는 쓰는 앱의 Tailwind와 같은 문서에 들어간다
 const cssIn = (dir) =>
@@ -268,6 +235,17 @@ if (!SCOPES.length)
 const MODES = ["light", "dark"]
 const BACKGROUNDS = new Map()
 const seedBacks = new Set()
+// 89 자리표시 — [견본 칸, 상태, 글이 있는가]: 사진 없음(이름 · 장식) · 받지 못함(이름 · 장식) · 「이미지 준비 중」(없음 · 받지 못함)
+const PHOTO_PATH = "/parts/photo"
+const PHOTO_CELLS = [
+  ["none", "none", false],
+  ["none-deco", "none", false],
+  ["fail", "failed", false],
+  ["fail-deco", "failed", false],
+  ["text64", "none", true],
+  ["text160", "failed", true],
+]
+let photoCells = 0
 
 const server = await startServer("TOKENS_PORT")
 try {
@@ -354,6 +332,166 @@ try {
       if (id?.startsWith("seed-") && mode === "light")
         seedBacks.add(r.background)
     }
+
+  // 0. 89 자리표시 — 견본 화면의 실제 부품을 범위 × 모드마다 잰다(머리 주석 ①-④)
+  const photo = await browser.newPage()
+  await photo.goto(server.base + PHOTO_PATH, { waitUntil: "load" })
+  // 받지 못함은 붙은 뒤에 정해진다 — 기다려도 오지 않으면 그 칸이 없는 것으로 빨강(아래)
+  await photo
+    .waitForFunction(
+      (ids) =>
+        ids.every(
+          ([id, state]) =>
+            document.querySelector(`[data-testid="${id}"]`)?.dataset.photo ===
+            state
+        ),
+      PHOTO_CELLS,
+      { timeout: 15000 }
+    )
+    .catch(() => {})
+  for (const [scopeName, id, extra] of SCOPES)
+    for (const mode of MODES) {
+      const r = await photo.evaluate(
+        ({ cells, id, mode, extraCss }) => {
+          const html = document.documentElement
+          html.setAttribute("data-theme", mode)
+          html.classList.remove("light", "dark")
+          html.classList.add(mode)
+          if (id === null) html.removeAttribute("data-kui-theme")
+          else html.setAttribute("data-kui-theme", id)
+          document.getElementById("__tokens-extra")?.remove()
+          if (extraCss) {
+            const st = document.createElement("style")
+            st.id = "__tokens-extra"
+            st.textContent = extraCss
+            document.head.appendChild(st)
+          }
+          const canvas = document.createElement("canvas")
+          canvas.width = canvas.height = 1
+          const ctx = canvas.getContext("2d", { willReadFrequently: true })
+          /** 아래에서 위로 겹쳐 칠한 색 — [색, 불투명도] */
+          const paint = (...layers) => {
+            ctx.globalAlpha = 1
+            ctx.fillStyle = "#fff"
+            ctx.fillRect(0, 0, 1, 1)
+            for (const [color, alpha = 1] of layers) {
+              ctx.globalAlpha = alpha
+              ctx.fillStyle = color
+              ctx.fillRect(0, 0, 1, 1)
+            }
+            const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+            return [r, g, b]
+          }
+          const lum = (rgb) => {
+            const [r, g, b] = rgb.map((v) => {
+              v /= 255
+              return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+            })
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+          }
+          const ratio = (x, y) => {
+            const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p)
+            return (a + 0.05) / (b + 0.05)
+          }
+          /** 그 요소에서 본 역할 변수의 값 — 범위 · 모드가 같은 자리에서 푼다 */
+          const role = (el, name) => {
+            const probe = document.createElement("span")
+            probe.style.color = `var(${name})`
+            el.appendChild(probe)
+            const v = getComputedStyle(probe).color
+            probe.remove()
+            return v
+          }
+          /** 요소와 감싼 것의 불투명도를 곱한 값 */
+          const opacityOf = (el) => {
+            let o = 1
+            for (let n = el; n; n = n.parentElement)
+              o *= Number(getComputedStyle(n).opacity)
+            return o
+          }
+          const pageBack = getComputedStyle(document.body).backgroundColor
+          const pageRgb = paint(
+            [getComputedStyle(html).backgroundColor],
+            [pageBack]
+          )
+          return cells.map(([cid, state, hasText]) => {
+            const box = document.querySelector(`[data-testid="${cid}"]`)
+            if (!box) return { cid, missing: "칸 없음" }
+            if (box.dataset.photo !== state)
+              return { cid, missing: `상태 ${box.dataset.photo} ≠ ${state}` }
+            const fb = box.querySelector(".kui-photo-fallback")
+            const icon = box.querySelector(".kui-photo-icon")
+            const svg = icon?.querySelector("svg")
+            const text = box.querySelector(".kui-photo-text")
+            if (!fb || !icon || !svg || Boolean(text) !== hasText)
+              return {
+                cid,
+                missing: `자리표시 조각(그림 ${Boolean(svg)} · 글 ${Boolean(text)} — 글은 ${hasText}여야)`,
+              }
+            const back = getComputedStyle(box).backgroundColor
+            const backRgb = paint([pageBack], [back])
+            const out = { cid, roles: [], ratios: [] }
+            const want = (what, got, name) => {
+              const v = role(box, name)
+              if (got !== v) out.roles.push(`${what} ${got} ≠ ${name} ${v}`)
+            }
+            want("자리 바탕", back, "--surface-secondary")
+            want("자리 색", getComputedStyle(fb).color, "--muted")
+            want("자리 그림 선", getComputedStyle(svg).stroke, "--muted")
+            const iconRgb = paint(
+              [pageBack],
+              [back],
+              [getComputedStyle(svg).stroke, opacityOf(svg)]
+            )
+            out.ratios.push([
+              "자리 그림(흐림 겹침)",
+              ratio(iconRgb, backRgb),
+              3,
+            ])
+            if (text) {
+              want("자리 글", getComputedStyle(text).color, "--muted")
+              const textRgb = paint(
+                [pageBack],
+                [back],
+                [getComputedStyle(text).color, opacityOf(text)]
+              )
+              out.ratios.push(["자리 글", ratio(textRgb, backRgb), 4.5])
+            }
+            out.same = backRgb.join() === pageRgb.join()
+            out.back = `rgb(${backRgb.join(",")})`
+            return out
+          })
+        },
+        {
+          cells: PHOTO_CELLS,
+          id,
+          mode,
+          extraCss: extra ? readFileSync(extra, "utf8") : null,
+        }
+      )
+      const where = `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · 89 자리표시`
+      for (const c of r) {
+        photoCells++
+        if (c.missing) {
+          failures.push(
+            `${where} ${c.cid}: 잴 칸이 없다 — ${c.missing}(${PHOTO_PATH} 견본)`
+          )
+          continue
+        }
+        for (const x of c.roles)
+          failures.push(`${where} ${c.cid}: 역할 변수가 아니다 — ${x}`)
+        for (const [name, v, min] of c.ratios)
+          if (v < min)
+            failures.push(
+              `${where} ${c.cid} ${name}: ${v.toFixed(2)}:1 < ${min}:1`
+            )
+        if (c.same)
+          failures.push(
+            `${where} ${c.cid}: 자리 바탕 ${c.back}이 페이지 바탕과 같다 — 자리표시가 페이지에 묻힌다`
+          )
+      }
+    }
+  await photo.close()
   await browser.close()
   const seedCount = SCOPES.filter(([, id]) => id?.startsWith("seed-")).length
   if (seedCount > 1 && seedBacks.size < 2)
@@ -371,5 +509,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `토큰 검사 통과 — 대비 ${MEASURED.length}쌍(대상 없음 ${SKIPPED.length}) × 범위 ${SCOPES.length}(${SCOPES.map(([n]) => n.split("(")[0]).join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${darkBlocks}벌이 라이트 색을 모두 다시 정함 · 크기 토큰에 색 없음 · @theme 이름공간 ${CSS_FILES.length}파일 · 자리표시 색 고르게 ${placeholderTone ? `(씨앗 ${SEED_SETS.length}묶음 × ${SEEDS})` : "건너뜀(함수 없음)"}`
+  `토큰 검사 통과 — 대비 ${MEASURED.length}쌍(대상 없음 ${SKIPPED.length}) × 범위 ${SCOPES.length}(${SCOPES.map(([n]) => n.split("(")[0]).join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${darkBlocks}벌이 라이트 색을 모두 다시 정함 · 크기 토큰에 색 없음 · @theme 이름공간 ${CSS_FILES.length}파일 · 89 자리표시 ${PHOTO_CELLS.length}칸 × 범위 × 모드 = ${photoCells}번(역할 변수 · 글 4.5 · 그림 3 · 페이지와 갈림)`
 )
