@@ -1,8 +1,9 @@
 // 목 데이터 점검 — 견본 목 데이터(lib/mock/seed.ts)가 견본 화면의 상태를 모두 내는지, 서버 없이 생성 함수를 불러 센다 (backlog 13 · B40)
 //   보일러플레이트의 목(lib/sample/fixtures — 생성기 build.mjs → sample.json · 판정 규칙 lib/mock/service.ts · 계약 enum)은 템플릿 전용이라 지웠다.
-//   이 레포의 목은 생성 함수(seed.ts) + 목 서버 상태(store.ts의 처음 상태 · 화면별 응답 screens.ts)이고, 모양은 lib/screens/types.ts가 정한다
+//   이 레포의 견본 데이터는 정적 값을 만드는 생성 함수(seed.ts)이고, 모양은 lib/screens/types.ts가 정한다(결정 97 — HTTP 목 API · 목 서버 상태는 뺐다)
 //   1. 정해진 식인가 — seed.ts는 돌릴 때마다 같다(파일 머리의 약속): 무작위 · 지금 시각을 쓰지 않고, 같은 생성 함수를 두 번 불러 같은 값
-//   2. 무결성 — id 겹침 · 주문 줄의 상품 · 금액 = 줄의 합 · 날짜 글 = 날짜 · 파일 주소 = 주문 번호 · 등록 거절에 쓰는 겹친 코드가 실제 상품 코드
+//   2. 무결성 — id 겹침 · 상품 코드 겹침 · 주문 줄의 상품 · 금액 = 줄의 합 · 날짜 글 = 날짜 · 파일 주소 = 주문 번호 · 보고서 칸
+//      (결정 97로 뺌: 등록r 제출의 「겹친 코드」 거절에 쓰던 store.ts codes가 실제 상품 코드인가 — 제출 흐름)
 //   3. 모양 값이 모두 나오는가 — types.ts의 합 타입(재고 · 주문 상태 · 신청 상태 · 분류)의 값마다 처음 상태 데이터에 하나 이상
 //      (타입에 값을 더하면 데이터도 더해야 화면에서 그 모양을 본다 — 보일러플레이트의 「계약 enum이 모두 나오는가」)
 //   4. 이야기 — 화면마다 처음 상태로 보여야 하는 것(새 상품 · 품절 · 적음 · 사진 많음 · 쪽이 둘 이상 · 메모 있음/없음 · 파일 없음 ·
@@ -14,7 +15,6 @@ import { register } from "node:module"
 register("./lib/ts-alias.mjs", import.meta.url)
 
 const SEED = "lib/mock/seed.ts"
-const STORE = "lib/mock/store.ts"
 const TYPES = "lib/screens/types.ts"
 const failures = []
 const fail = (m) => failures.push(m)
@@ -36,31 +36,18 @@ for (const [re, what] of [
 
 const A = await load()
 const B = await load()
-/** store.ts의 처음 상태(seed())와 같은 데이터 — 주문 ORDER_COUNT · 사진 셋 · 신청 APPLICATION_COUNT · 의견 다섯 · 겹친 상품 코드 */
-const storeSrc = readFileSync(STORE, "utf8")
-const photoIdx = JSON.parse(
-  storeSrc.match(/photos:\s*(\[[\d,\s]+\])\.map\(photo\)/)?.[1] ?? "null"
-)
-const commentIdx = JSON.parse(
-  storeSrc.match(/comments:\s*(\[[\d,\s]+\])\.map\(comment\)/)?.[1] ?? "null"
-)
-const codes = [
-  ...(storeSrc.match(/codes:\s*new Set\(\[([^\]]*)\]\)/)?.[1] ?? "").matchAll(
-    /"([^"]+)"/g
-  ),
-].map((m) => m[1])
-if (!photoIdx || !commentIdx || !codes.length)
-  fail(
-    `${STORE}의 처음 상태(seed — photos · comments · codes)를 읽지 못했다 — 꼴이 바뀌었는가`
-  )
+// 의견 · 사진은 생성 함수가 번호마다 만든다 — 화면이 쓰는 앞 몇 개(의견 다섯 · 사진 셋)를 잰다
+// 목 서버의 처음 상태(store.ts)와 등록r의 「겹친 코드」 거절(제출 흐름)은 결정 97로 뺐다 — HTTP 목 API · 목 리셋을 견본 앱에서 뺐다
+const COMMENTS = 5
+const PHOTOS = 3
 const data = (m) => ({
   products: Array.from({ length: m.PRODUCT_COUNT }, (_, i) => m.product(i)),
   orders: Array.from({ length: m.ORDER_COUNT }, (_, i) => m.order(i)),
   applications: Array.from({ length: m.APPLICATION_COUNT }, (_, i) =>
     m.application(i)
   ),
-  comments: (commentIdx ?? []).map(m.comment),
-  photos: (photoIdx ?? []).map(m.photo),
+  comments: Array.from({ length: COMMENTS }, (_, i) => m.comment(i)),
+  photos: Array.from({ length: PHOTOS }, (_, i) => m.photo(i)),
   reports: m.reportTables(),
   reportsMany: m.reportTables(40),
   long: [0, 1].map(m.longText),
@@ -109,12 +96,6 @@ for (const [i, o] of D.orders.entries()) {
 for (const ap of D.applications)
   if (ap.dateText !== A.dateText(ap.date))
     fail(`${ap.id}: 날짜 글 ${ap.dateText} ≠ ${A.dateText(ap.date)}`)
-// 등록r의 「코드가 겹침」 거절은 store의 codes에서 — 실제 상품 코드여야 견본 목록의 코드를 넣어 거절을 본다
-for (const c of codes)
-  if (!productCodes.includes(c))
-    fail(
-      `${STORE} codes의 ${c}가 상품 코드가 아니다 — 등록r의 겹친 코드 거절을 견본 목록의 코드로 볼 수 없다`
-    )
 for (const t of D.reports) {
   const cols = new Set(t.columns.map((c) => c.id))
   for (const r of t.rows)
