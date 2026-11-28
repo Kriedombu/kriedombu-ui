@@ -9,6 +9,7 @@
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual)에 기준/ · <폴더>/<상태>-<조합>.{우리,diff}.png · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 나눠 돌릴 때는 묶음마다 VISUAL_TMP를 달리 준다
 // - 찍는 법은 기준 그림과 같다(scripts/lib/visual.mjs 머리). 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= + 폭 CSS
+//   우리 요소는 견본 요소가 찍기 전에 놓였던 소수 자리(굽기가 잰 fracs)에 놓고 찍는다(visual.mjs placeAt — 견본만 .5 자리면 글자 래스터가 달랐다)
 // - 글 맞추기: 우리 요소의 글 마디 · 입력 값 · 자리 글을 견본 것(굽기에서 읽은 글)으로 바꾼 뒤 찍는다 — 수가 같은 갈래만.
 //   견본과 견본 앱의 보기 글이 달라 생기는 폭 · 글자 차이를 빼고 모양(상자 · 바탕 · 테두리 · 모서리 · 글꼴 크기 · 색 · 아이콘)을 본다
 // - 견줌: 왼쪽 위를 맞춰 겹친 화소 비교(브라우저 캔버스 · 새 의존성 없음 — scripts/lib/visual.mjs comparePng)
@@ -166,7 +167,7 @@ try {
         const put = src ? await loc.evaluate(putTexts, src) : []
         await resetScroll(page)
         await settle(page)
-        const ours = await shot(loc)
+        const ours = await shot(loc, { frac: b.fracs[rel] })
         const base = readFileSync(path.join(BASE_OUT, rel))
         const r = await comparePng(
           cmpPage,

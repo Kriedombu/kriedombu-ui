@@ -3,10 +3,13 @@
 import { useState } from "react"
 import {
   Box,
+  Cable,
+  Disc,
   Hand,
   Layers,
   Mail,
   Package,
+  PackageOpen,
   Ribbon,
   Tag,
   Scroll,
@@ -25,17 +28,37 @@ const TILES = [
   [Ribbon, "결속 밴드", 9],
   [Hand, KO60, 18],
 ] as const
+/** 그림 비교 짝(견본 49r)과 같은 아이콘 · 이름 · 개수 */
+const SAMPLE_TILES = [
+  [Box, "골판지 박스", 128],
+  [Mail, "봉투", 64],
+  [Disc, "테이프", 31],
+  [PackageOpen, "완충재", 42],
+  [Layers, "스트레치 필름과 랩", 12],
+  [Tag, "라벨", 27],
+  [Cable, "결속 밴드", 9],
+  [Hand, "작업용 장갑과 안전 보호구", 18],
+] as const
 
-function Tiles({ id }: { id: string }) {
+function Tiles({
+  id,
+  tiles = TILES,
+  label = "분류",
+}: {
+  id: string
+  tiles?: typeof TILES | typeof SAMPLE_TILES
+  label?: string
+}) {
   return (
-    <LinkTiles aria-label="분류" data-testid={id}>
-      {TILES.map(([I, name, n], i) => (
+    <LinkTiles aria-label={label} data-testid={id}>
+      {tiles.map(([I, name, n], i) => (
         <LinkCard
           key={i}
           layout="tile"
           href={`#cat-${i}`}
           title={name}
-          description={`${n}개`}
+          // 견본 짝은 견본처럼 수와 「개」가 다른 글 마디(마디 사이에는 글자 짝 간격이 없어 폭이 0.02px 다름)
+          description={tiles === SAMPLE_TILES ? <>{n}개</> : `${n}개`}
           icon={<I />}
           data-testid={`${id}-${i}`}
         />
@@ -114,6 +137,9 @@ export default function LinkCardDemo() {
             <Tiles id={`tiles-${w}`} />
           </div>
         ))}
+      </Section>
+      <Section id="tiles-sample" title="견본 49r과 같은 여덟 칸">
+        <Tiles id="tiles-s" tiles={SAMPLE_TILES} label="분류(견본과 같은 칸)" />
       </Section>
     </>
   )

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button, Photo, Rail } from "kriedombu-ui"
+import { Button, Photo, Price, Rail, StatusBadge } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
 import { SHOTS } from "./_photos"
@@ -34,6 +34,54 @@ function Card({ i, hidden }: { i: number; hidden?: string }) {
 }
 const cards = (n: number) =>
   Array.from({ length: n }, (_, i) => <Card key={i} i={i} />)
+/** 그림 비교 짝(견본 91 — 상품 카드 넷 × 2)과 같은 칸: 자리표시 사진 · 재고 꼬리 · 이름 · 규격 · 금액 */
+const SAMPLE_PRODUCTS = [
+  ["이중골 택배 박스 A-12", "25개 묶음", 14500, "재고 있음", "success"],
+  ["친환경 완충재 벌집지 롤", "폭 500mm · 100m", 23900, "", ""],
+  ["불투명 폴리 봉투(대)", "100장", 9800, "품절 임박", "warning"],
+  ["냉장 배송용 은박 보냉 박스 중형 대용량 묶음", "10개 묶음", 31000, "", ""],
+] as const
+function SampleCard({ i }: { i: number }) {
+  const [name, spec, price, stock, tone] =
+    SAMPLE_PRODUCTS[i % SAMPLE_PRODUCTS.length]
+  return (
+    <a
+      href={`#sample-${i}`}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        minWidth: 0,
+        color: "inherit",
+        textDecoration: "none",
+      }}
+    >
+      <Photo alt="" />
+      <div
+        style={{
+          minHeight: "calc(var(--kui-ch-lh) + 2 * var(--kui-ch-py))",
+        }}
+      >
+        {tone && (
+          <StatusBadge tone={tone} icon={null}>
+            {stock}
+          </StatusBadge>
+        )}
+      </div>
+      <div>{name}</div>
+      <div
+        style={{
+          fontSize: "var(--kui-x)",
+          lineHeight: "var(--kui-x-lh)",
+          color: "var(--muted)",
+        }}
+      >
+        {spec}
+      </div>
+      <Price value={`${price.toLocaleString("ko-KR")}원`} />
+    </a>
+  )
+}
 /** 가벼운 칸 — 많음 시험 */
 const boxes = (n: number) =>
   Array.from({ length: n }, (_, i) => (
@@ -69,6 +117,13 @@ export default function RailDemo() {
           }
         >
           {cards(12)}
+        </Rail>
+      </Section>
+      <Section id="sample" title="견본 91과 같은 칸(상품 카드 넷 × 2)">
+        <Rail data-testid="rs" title="추천 상품(견본과 같은 칸)">
+          {Array.from({ length: 8 }, (_, i) => (
+            <SampleCard key={i} i={i} />
+          ))}
         </Rail>
       </Section>
       <Section id="footer" title="단추 아래(footer)">

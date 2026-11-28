@@ -54,7 +54,7 @@ export default function StatusBadgeDemo() {
           <Tag>2027.01.11 - 2027.01.20</Tag>
           {[0, 1, 99, 100].map((n) => (
             <Tag key={n} data-testid={`tag-${n}`}>
-              수정 {n}회
+              {`수정 ${n}회`}
             </Tag>
           ))}
         </div>

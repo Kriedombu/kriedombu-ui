@@ -272,17 +272,62 @@ export async function resetScroll(page) {
 /** 찍기 · 스크롤 대기 제한(ms) — 다른 일로 기계가 바쁠 때 Playwright 기본 30초에 걸려 굽기가 끊겼다. 그림에는 영향 없음 */
 export const SHOT_TIMEOUT = 120_000
 
+/** 요소가 놓인 소수 자리 — x · y에서 가장 가까운 정수를 뺀 값(견본 쪽을 찍기 전에 잰다 · 스크롤은 정수라 굴려도 같다) */
+export const fracOf = (locator) =>
+  locator.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    return [r.x - Math.round(r.x), r.y - Math.round(r.y)]
+  })
+
+/** 우리 요소를 견본 요소와 같은 소수 자리에 놓는다(`frac` — fracOf로 잰 견본 값) — 놓았으면 true.
+ *  찍을 때 정수 자리로 옮겨도(아래 translate) 글자 · 밑줄 · 아이콘 선은 처음 소수 자리에서 래스터된 대로 남아,
+ *  견본만 소수 자리(예: y .5)이면 같은 모양도 다르게 찍혔다(잰 것 2026-11-28: 69 꼬리표 360 — 13.33% → 같은 자리에 두면 0 · 게이트 기록).
+ *  블록(static · relative)은 바깥 여백(위 +f · 아래 −f — 주변 배치 그대로), static 줄 안 요소는 relative 자리 옮김(바깥 여백이 위아래로 먹지 않음).
+ *  그 밖(absolute · fixed · sticky — sticky는 아래에서 조상으로 옮김 · translate가 있는 요소)은 건드리지 않는다 */
+async function placeAt(locator, frac) {
+  if (!frac || (Math.abs(frac[0]) < 0.01 && Math.abs(frac[1]) < 0.01))
+    return false
+  return locator.evaluate((el, [fx, fy]) => {
+    const s = getComputedStyle(el)
+    const inline = s.display.startsWith("inline")
+    // 바깥 여백은 static · relative 블록에, relative 자리 옮김은 static 줄 안 요소에만(그 밖은 자리를 이미 옮긴 요소)
+    const ok = inline
+      ? s.position === "static"
+      : s.position === "static" || s.position === "relative"
+    if (!ok || s.translate !== "none") return false
+    const r = el.getBoundingClientRect()
+    const dx = fx - (r.x - Math.round(r.x))
+    const dy = fy - (r.y - Math.round(r.y))
+    if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return false
+    el.dataset.visualPlace = el.getAttribute("style") ?? ""
+    if (inline) {
+      el.style.position = "relative"
+      el.style.left = `${dx}px`
+      el.style.top = `${dy}px`
+    } else {
+      el.style.marginTop = `calc(${s.marginTop} + ${dy}px)`
+      el.style.marginBottom = `calc(${s.marginBottom} - ${dy}px)`
+      el.style.marginLeft = `calc(${s.marginLeft} + ${dx}px)`
+      el.style.marginRight = `calc(${s.marginRight} - ${dx}px)`
+    }
+    return true
+  }, frac)
+}
+
 /** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
  *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
  *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다.
  *  창을 굴리거나 요소를 옮겼으면 찍기 전에 settle로 프레임을 기다린다 — 기다리지 않으면 여러 페이지가 같이 돌 때(CPU 부하)
- *  덜 그려진 프레임이 찍혀 견본 80r 머리글의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록) */
-export async function shot(locator) {
+ *  덜 그려진 프레임이 찍혀 견본 80r 머리글의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록)
+ *  `frac`(우리 쪽)을 주면 먼저 견본과 같은 소수 자리에 놓고 찍는다(placeAt) */
+export async function shot(locator, { frac } = {}) {
   const page = locator.page()
   const pos = () => page.evaluate(() => `${scrollX},${scrollY}`)
   const before = await pos()
   await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
   if ((await pos()) !== before) await settle(page)
+  const placed = await placeAt(locator, frac)
+  if (placed) await settle(page)
   // sticky 요소는 합성 레이어라 소수 translate를 합성기가 옛 래스터를 옮겨 그리기도 해(번짐) 부하 아래에서 그림이 흔들렸다
   // (견본 80r 머리글 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
   // (위 -f · 아래 +f — 주변 배치는 그대로, 배치로 옮기므로 다시 래스터된다 → 3번 × 8페이지 모두 같음)
@@ -331,6 +376,13 @@ export async function shot(locator) {
   } finally {
     if (moved === "translate")
       await locator.evaluate((el) => (el.style.translate = ""))
+    if (placed)
+      await locator.evaluate((el) => {
+        const was = el.dataset.visualPlace
+        if (was) el.setAttribute("style", was)
+        else el.removeAttribute("style")
+        delete el.dataset.visualPlace
+      })
     if (moved === "margin")
       await page.evaluate(() => {
         const a = document.querySelector("[data-visual-snap]")

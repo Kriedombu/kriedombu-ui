@@ -329,7 +329,6 @@
     font-size: 14px;
     line-height: 20px;
     font-weight: var(--kui-weight-control);
-    word-spacing: normal;
   }
 
   /* 118 긴 글 — 최대 폭 640, 밀도의 본문 크기, 링크는 굵지 않음(밑줄 띄움 2) */

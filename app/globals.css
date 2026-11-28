@@ -15,12 +15,15 @@
   margin: 0 auto;
   padding: 24px 16px 120px;
 }
+/* 본문 글은 견본 쪽(body = --b)처럼 구역 밀도의 본문 크기 — 둘레 글을 물려받는 부품(86 · 112)을 견본과 같은 크기로 본다 */
 .demo-section {
   border-top: 1px solid var(--separator);
   padding-block: 16px 24px;
   display: grid;
   gap: 12px;
   min-width: 0;
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
 }
 .demo-section > h2 {
   font-size: 14px;

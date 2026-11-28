@@ -2420,7 +2420,7 @@
    "상태": "rail",
    "절": "91",
    "견본": "section.sp[data-n=\"91\"] .rail",
-   "우리": "[data-testid=\"r12\"]",
+   "우리": "[data-testid=\"rs\"] .kui-rail-list",
    "무엇": "상품 카드 넘김 줄"
   },
   {
@@ -2772,7 +2772,7 @@
    "상태": "value-action",
    "절": "44+",
    "견본": "section.sp[data-n=\"44+\"] dl.kv > dd:nth-of-type(1)",
-   "우리": "[data-testid=\"v-action\"] dd",
+   "우리": "[data-testid=\"kv-action\"] dd",
    "무엇": "이름 - 값: 줄 끝 동작이 있는 값"
   },
   {
@@ -2781,7 +2781,7 @@
    "상태": "value-note",
    "절": "44+",
    "견본": "section.sp[data-n=\"44+\"] dl.kv > dd:nth-of-type(2)",
-   "우리": "[data-testid=\"v-note\"] dd",
+   "우리": "[data-testid=\"kv-note\"] dd",
    "무엇": "이름 - 값: 값 아래 풀이"
   },
   {
@@ -2973,7 +2973,7 @@
    "상태": "five",
    "절": "90r",
    "견본": "section.sp[data-n=\"90r\"] section.rva-gal",
-   "우리": "[data-testid=\"g5\"]",
+   "우리": "[data-testid=\"g5-ok\"]",
    "무엇": "다섯 장 사진 넘김(화살표 · 위치 · 작은 사진)"
   },
   {
@@ -3056,7 +3056,7 @@
    "상태": "plain",
    "절": "42r",
    "견본": "section.sp[data-n=\"42r\"] div.rva-lines li.rva-ln:nth-child(2)",
-   "우리": "[data-testid=\"cart\"] [data-testid=\"line-p1\"]",
+   "우리": "[data-testid=\"cart-s\"] [data-testid=\"line-fl\"]",
    "무엇": "담은 줄: 알림 없음"
   },
   {
@@ -3183,7 +3183,7 @@
    "상태": "tiles",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles",
-   "우리": "[data-testid=\"tiles\"]",
+   "우리": "[data-testid=\"tiles-s\"]",
    "무엇": "분류 타일 여덟 칸 한 줄"
   },
   {
@@ -3192,7 +3192,7 @@
    "상태": "tile",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles > li:nth-child(1) > a",
-   "우리": "[data-testid=\"tiles-0\"]",
+   "우리": "[data-testid=\"tiles-s-0\"]",
    "무엇": "분류 타일 하나(아이콘 · 이름 · 개수)"
   },
   {
@@ -3201,7 +3201,7 @@
    "상태": "tile-long",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles > li:nth-child(8) > a",
-   "우리": "[data-testid=\"tiles-7\"]",
+   "우리": "[data-testid=\"tiles-s-7\"]",
    "무엇": "이름이 길어 잘리는 분류 타일 하나"
   },
   {
@@ -3714,7 +3714,7 @@
    "상태": "activity",
    "절": "옆칸r",
    "견본": "section.sp[data-n=\"옆칸r\"] aside:nth-child(1) > section:nth-child(2)",
-   "우리": "[data-testid=\"activity\"]",
+   "우리": "[data-testid=\"activity-s\"]",
    "무엇": "옆칸의 활동 카드(기록 셋)"
   },
   {
@@ -3831,7 +3831,7 @@
    "상태": "faq",
    "절": "51r",
    "견본": "section.sp[data-n=\"51r\"] ul.rvd-faq",
-   "우리": "[data-testid=\"faq\"]",
+   "우리": "[data-testid=\"faq-s\"]",
    "무엇": "질문마다 카드인 자주 묻는 질문 목록"
   },
   {
