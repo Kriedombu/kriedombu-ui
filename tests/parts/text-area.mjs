@@ -188,6 +188,18 @@ export default {
       await settledScroll(el)
       await el.evaluate((x) => (x.scrollTop = 40))
       t.eq(await settledScroll(el), 40, "스크롤")
+      // 사람이 하는 스크롤(UC-14-05 마우스 사용자) — 맨 위에서 칸 위의 휠 120. 굴기 시작하기를 기다린 뒤(최대 2초 · 안 굴면 아래 단언이 빨강) 멈춘 자리를 잰다
+      await el.evaluate((x) => (x.scrollTop = 0))
+      t.eq(await settledScroll(el), 0, "휠 앞 맨 위")
+      await el.hover()
+      await t.page.mouse.wheel(0, 120)
+      await t.page
+        .waitForFunction((x) => x.scrollTop > 0, await el.elementHandle(), {
+          timeout: 2000,
+        })
+        .catch(() => {})
+      const wheeled = await settledScroll(el)
+      t.ok(wheeled > 0, `휠 스크롤: ${wheeled}`)
     },
     "UC-14-06 상태와 겹침 — 네 테마 × 세 밀도": async (t) => {
       await checkStates(t, [
