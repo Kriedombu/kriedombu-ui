@@ -180,6 +180,42 @@ export default function PaginationDemo() {
           />
         </div>
       </Section>
+      <Section
+        id="sample"
+        title="견본 41r과 같은 값 — 60개 · 6줄씩 · 3페이지(넓은 폭 · 360 · 없는 페이지 99)"
+      >
+        <div className="demo-col">
+          <Pagination
+            data-testid="sample-wide"
+            label="넓은 폭 페이지 이동"
+            unit="개"
+            page={3}
+            size={6}
+            total={60}
+            hrefFor={fixed}
+          />
+          <div style={{ maxWidth: 360, width: "100%" }}>
+            <Pagination
+              data-testid="sample-360"
+              label="좁은 폭 페이지 이동"
+              unit="개"
+              page={3}
+              size={6}
+              total={60}
+              hrefFor={fixed}
+            />
+          </div>
+          <Pagination
+            data-testid="sample-missing"
+            label="없는 페이지의 페이지 이동"
+            unit="개"
+            page={99}
+            size={6}
+            total={60}
+            hrefFor={fixed}
+          />
+        </div>
+      </Section>
       <Section id="narrow" title="좁은 폭 — 639 · 360 · 긴 수">
         <div className="demo-scroll" data-scroll-x="">
           {[640, 639, 360].map((w) => (
