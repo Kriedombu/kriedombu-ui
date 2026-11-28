@@ -1,12 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import {
-  AmountInput,
-  Button,
-  focusFirstError,
-  FormSection,
-} from "kriedombu-ui"
+import { AmountInput, Button, focusFirstError, FormSection } from "kriedombu-ui"
 
 import { COLS, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
@@ -139,7 +134,10 @@ export default function AmountInputDemo() {
         </div>
         <output data-testid="abv-out">{text(abv)}</output>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 15+ · 15r과 같은 내용)">
+      <Section
+        id="sample"
+        title="견본 짝(그림 비교 — 견본 15+ · 15r과 같은 내용)"
+      >
         <div style={ST}>
           <FormSection requiredMark="optional">
             <AmountInput

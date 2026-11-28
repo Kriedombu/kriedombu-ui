@@ -117,7 +117,10 @@ export default function FieldDemo() {
           ))}
         </div>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 13 · 13+와 같은 내용)">
+      <Section
+        id="sample"
+        title="견본 짝(그림 비교 — 견본 13 · 13+와 같은 내용)"
+      >
         <div style={ST}>
           <Field
             data-testid="v-req"
