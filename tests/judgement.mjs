@@ -3,7 +3,7 @@
 // 시험 칸(줄.시험)의 꼴 — 사람이 읽는 「요청」 · 「기대」를 기계가 하는 말로 옮긴 것:
 //   쪽: 부품 쪽 slug(없으면 줄.부품.쪽) · 열기: 주소 질의({ density, theme, … }) · 폭 · 높이: 화면 크기 · 움직임: "reduce" · 언어: 브라우저 로캘(기본 ko-KR)
 //   시각: ISO — 열기 전에 브라우저 시계를 그 시각으로 심고 연 뒤 멈춘다(page.clock — 멈춰열기면 열기 전에 멈춤) · 고정시각: ISO — Date만 그 시각(setFixedTime)
-//   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창)
+//   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 줄에서 거르는 알려진 브라우저 경고(정규식)
 //   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
 //   하기: [{ 누름 | 고름 | 두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
 //   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리 , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
@@ -125,7 +125,17 @@ async function observe(t, check) {
     const u = new URL(page.url())
     return `${u.pathname}${u.search}${u.hash}`
   }
-  if ("접근트리" in check) return loc(check.접근트리).ariaSnapshot()
+  if ("접근트리" in check) {
+    // 늦게 오는 조각(스트리밍 · 늦은 상태 글)이 있으면 그림이 멈출 때까지 — 0.3초 사이 두 번 같을 때(5초까지)
+    const end = Date.now() + 5000
+    let a = await loc(check.접근트리).ariaSnapshot()
+    for (;;) {
+      await page.waitForTimeout(300)
+      const b = await loc(check.접근트리).ariaSnapshot()
+      if (b === a || Date.now() > end) return b
+      a = b
+    }
+  }
   throw new Fail(`모르는 보기 — ${JSON.stringify(check)}`)
 }
 

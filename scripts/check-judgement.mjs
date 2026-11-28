@@ -14,6 +14,20 @@ const REPO = path.resolve(import.meta.dirname, "..")
 const { loadTable, runnable, checkShape, runRow } =
   await import("../tests/judgement.mjs")
 
+/** 두 곳의 보기 값이 처음 갈리는 자리 — 글이면 처음 다른 줄을 보인다(접근 트리처럼 긴 값) */
+function where(a, b) {
+  const i = a.findIndex((x, n) => !isDeepStrictEqual(x, b[n]))
+  const [x, y] = [a[i], b[i]]
+  if (typeof x === "string" && typeof y === "string") {
+    const xs = x.split("\n")
+    const ys = y.split("\n")
+    const j = xs.findIndex((l, n) => l !== ys[n])
+    const at = j === -1 ? xs.length : j
+    return `보기 ${i + 1} 줄 ${at + 1}: 사본 ${JSON.stringify(xs[at] ?? "(없음)")} · 묶음 ${JSON.stringify(ys[at] ?? "(없음)")}`
+  }
+  return `보기 ${i + 1}: 사본 ${JSON.stringify(x)?.slice(0, 200)} · 묶음 ${JSON.stringify(y)?.slice(0, 200)}`
+}
+
 /** 등록표의 부품 쪽 — app/(kui)/parts/_registry/*.ts의 slug */
 function registeredParts() {
   const dir = path.join(REPO, "app/(kui)/parts/_registry")
@@ -106,7 +120,7 @@ if (!process.env.JUDGE_CHILD) {
       if (!a || !b) diffs.push(`${k} — ${a ? "묶음" : "사본"}에서 돌지 않음`)
       else if (a.ok !== b.ok || !isDeepStrictEqual(a.seen, b.seen))
         diffs.push(
-          `${k} — 사본 ${a.ok ? "통과" : "실패"} ${JSON.stringify(a.seen).slice(0, 160)} · 묶음 ${b.ok ? "통과" : "실패"} ${JSON.stringify(b.seen).slice(0, 160)}`
+          `${k} — 사본 ${a.ok ? "통과" : "실패"} · 묶음 ${b.ok ? "통과" : "실패"} · ${where(a.seen, b.seen)}`
         )
     }
   }
@@ -185,8 +199,11 @@ try {
               }),
               row
             )
-            if (errors.length && !spec.오류허용)
-              throw new Error(`브라우저 오류 — ${errors[0]}`)
+            // 오류거름 — 그 줄에서만 거르는 알려진 경고(정규식). 웹킷의 react-aria 판 자리 잡기 ResizeObserver 경고처럼(tests/parts/menu.mjs와 같음)
+            const left = spec.오류거름
+              ? errors.filter((x) => !new RegExp(spec.오류거름).test(x))
+              : errors
+            if (left.length) throw new Error(`브라우저 오류 — ${left[0]}`)
             results[key] = { ok: true, seen }
           } catch (x) {
             const msg = String(x.message)
