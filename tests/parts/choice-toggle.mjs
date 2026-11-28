@@ -500,6 +500,14 @@ const radio = {
           "조절 안 됨 — 이어짐(새 보기 켜짐)"
         )
       },
+    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기는 받지 않음":
+      (t) =>
+        earlyLocked(t, "radio-group", [
+          ["early-ro", "pickup"],
+          ["early-pend", "pickup"],
+          ["early-dis", "pickup"],
+          ["early-opt", "quick"],
+        ]),
     "UC-29-01 안 고른 묶음 → 글을 누르면 그것만 · 원 16 · 점 6 · 색": async (
       t
     ) => {

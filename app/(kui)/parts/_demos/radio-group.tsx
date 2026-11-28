@@ -16,6 +16,37 @@ const SHIP = [
   { value: "pickup", label: "직접 수령" },
 ]
 
+type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
+/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기(퀵) */
+const LOCKED: [string, string, Lock][] = [
+  ["early-ro", "읽기 전용", { isReadOnly: true }],
+  ["early-pend", "저장 중", { isPending: true }],
+  ["early-dis", "비활성 묶음", { isDisabled: true }],
+  ["early-opt", "막힌 보기", {}],
+]
+
+function EarlyLocked({
+  id,
+  label,
+  ...lock
+}: Lock & { id: string; label: string }) {
+  const [s, setS] = useState({ v: "parcel" as string | null, n: 0 })
+  return (
+    <>
+      <RadioGroup
+        data-testid={id}
+        label={label}
+        name={id}
+        options={SHIP}
+        value={s.v}
+        onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
+        {...lock}
+      />
+      <output data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</output>
+    </>
+  )
+}
+
 export default function RadioGroupDemo() {
   const [early, setEarly] = useState({ v: null as string | null, n: 0 })
   const [v, setV] = useState<string | null>(null)
@@ -205,6 +236,16 @@ export default function RadioGroupDemo() {
             options={PROOF}
           />
         </EchoForm>
+      </Section>
+      <Section
+        id="early-lock"
+        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+      >
+        <div className="demo-col">
+          {LOCKED.map(([id, label, lock]) => (
+            <EarlyLocked key={id} id={id} label={label} {...lock} />
+          ))}
+        </div>
       </Section>
     </>
   )
