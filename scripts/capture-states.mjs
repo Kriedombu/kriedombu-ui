@@ -1,102 +1,67 @@
-// 상태 캡처 + 연기 시험 (backlog 32 · B8) — 프리셋마다 화면 × 폭 × 상태 × 사용자를 찍는다
-// 사용: pnpm build:review 뒤 `pnpm capture` → CAPTURE_OUT(기본 .captures/ — git 무시)/<프리셋>/<이름>-<폭>-<모드>.jpg
-//   모드(backlog 38 · D55-③)는 light · dark — 브라우저의 기기 설정(colorScheme)으로 연다(머리 스크립트가 저장값이 없으면 그것을 따른다)
-//   PRESETS=d-l1,d-l3 로 프리셋을, MODES=dark 로 모드를 좁힌다 · ONLY=detail 이면 이름에 그 글자가 든 장만
+// 상태 캡처 + 연기 시험 (backlog 32 · B8) — 견본 화면 × 폭 × 상태, 부품 쪽 × 폭을 찍어 사람이 한눈에 본다
+// 사용: pnpm build:review 뒤 `pnpm capture` → CAPTURE_OUT(기본 .captures/ — git 무시)/<묶음>/<이름>-<폭>-<모드>.jpg
+//   묶음 둘(scripts/lib/paths.mjs의 두 대장):
+//   - screens: 견본 화면 대장(registry.ts)의 화면 · 틀마다 — 처음 상태 360 · 768 · 1280 + 상태 전부(states.ts STATE_IDS — ?state=, 검토 모드)를
+//     번갈아 1280 · 360 한 폭씩 + 셸이 있는 화면은 360 메뉴 서랍을 연 장(대화 상자는 화면 한 장 — 전체 페이지면 포털이 위에 떠 아래가 비어 보인다)
+//   - parts: 부품 목차의 부품 쪽(/parts/<slug>)마다 360 · 1280
+//   보일러플레이트의 프리셋 견본 넷 · 시험 로그인 사용자 장 · 찍기 전 목 리셋은 걷었다 — 프리셋은 이 레포에 없고, 시험 로그인 · 목 리셋은
+//   결정 97로 뺐다(손님 · 권한 없음은 ?state=guest · forbidden 장이 맡는다)
+//   모드(backlog 38)는 light · dark — 브라우저의 기기 설정(colorScheme)으로 연다(머리 스크립트가 저장값이 없으면 그것을 따른다)
+// 환경: GROUPS=screens,parts · SCREENS · PARTS(대장을 좁힘) · MODES=dark · ONLY=글자(이름에 든 장만) · CAPTURE_PART=k/n(장 목록을 n몫으로 나눈 k번째)
 //   찍기 전에 지난 실행의 장(<묶음>/*.jpg — 이 스크립트가 쓰는 것만)을 지우고, 끝에 폴더의 장 수 = 찍은 장 수를 본다(backlog 53).
-//   PRESETS면 그 프리셋 묶음만 · MODES면 그 모드의 장(-<모드>.jpg)만 지우고 센다 · ONLY면 지우지도 세지도 않는다(나머지 장은 지난 실행 것)
-// - 대상은 함수(targets) — 프리셋의 견본 화면 넷(대장 lib/presets/registry.json → scripts/lib/paths.mjs)에서 만든다
-//   상태는 ?state=(검토 모드), 사용자는 시험 로그인(scripts/lib/login.mjs — 사용자를 정하지 않은 장은 flow.user, "guest"는 손님) — 견본 사용자는 scripts/paths/sample.json의 flow
-// - 대화 상자 · 서랍(확인 창 · 메뉴 · 거르기)은 화면 한 장(보이는 화면만) — 전체 페이지로 찍으면 포털이 맨 위에 떠 아래가 비어 보인다
-// - 찍기 전마다 목을 처음 상태로(POST /api/review/reset) — 앞 장의 명령이 다음 장에 남지 않게
-// - 견본 화면이 없으면(잎 — 템플릿 전용 견본을 지운 뒤) 레이아웃 경로(scripts/paths)를 360 · 1280으로 찍는다
-// 연기 시험: 장마다 응답 200대 · 브라우저 오류 없음 · (누르는 장은) 대화 상자가 열림 · 찍기 성공. 하나라도 실패면 exit 1
+//   GROUPS면 그 묶음만 · MODES면 그 모드의 장만 지우고 센다 · ONLY · CAPTURE_PART면 지우지도 세지도 않는다(나머지 장은 지난 실행 것 —
+//   몫으로 나눠 찍을 때는 몫 1 앞에 CAPTURE_CLEAR=1로 한 번 지운다)
+// 연기 시험: 장마다 응답 200대 · 브라우저 오류 없음 · (여는 장은) 대화 상자가 열림 · 모드가 기기 설정을 따름 · 찍기 성공. 하나라도 실패면 exit 1
 // 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-} from "node:fs"
+import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs"
 import path from "node:path"
 import { chromium } from "playwright"
 
-import { logIn } from "./lib/login.mjs"
-import { layoutPaths, presetSamples } from "./lib/paths.mjs"
+import { parts, screens, share, stateIds, withState } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const OUT = process.env.CAPTURE_OUT ?? ".captures"
 const ONLY = process.env.ONLY
 const MODES = (process.env.MODES ?? "light,dark").split(",").filter(Boolean)
-const SAMPLE = "scripts/paths/sample.json"
-const FLOW = existsSync(SAMPLE)
-  ? JSON.parse(readFileSync(SAMPLE, "utf8")).flow
-  : undefined
+const GROUPS = (process.env.GROUPS ?? "screens,parts")
+  .split(",")
+  .filter(Boolean)
+const PARTIAL = Boolean(ONLY || process.env.CAPTURE_PART)
+const MENU =
+  "[data-slot=nav-drawer] button, [data-slot=side-nav-trigger] button, button[data-slot=side-nav-trigger]"
 
-/** 프리셋 견본 하나(s = { id, template, home, list, detail, me })의 장 목록 */
-export function targets(s) {
+/** 견본 화면 하나(s = { slug, path })의 장 목록 */
+export function screenTargets(s) {
   const t = []
   const add = (name, p, widths, extra = {}) =>
-    t.push({ name, path: p, widths, ...extra })
-  // 화면 넷 — 폭마다
-  add("home", s.home, [360, 1280])
-  add("home-menu", s.home, [360], { click: "메뉴 열기", dialog: true })
-  add("list", s.list, [360, 768, 1280])
-  add("detail", s.detail, [360, 1280])
-  add("me", s.me, [360, 1280])
-  // 프리셋 견본만 — 첫 화면 상태 · 거르기(템플릿 견본 /sample은 거르기가 없다)
-  if (!s.template) {
-    add("home-loading", `${s.home}?state=loading`, [1280])
-    add("home-aux-error", `${s.home}?state=aux-error`, [1280])
-    add("list-filtered", `${s.list}?location=loc-b&available=true`, [1280])
-    add("list-filters", `${s.list}?state=filters`, [360], { dialog: true })
-    add("list-page-2", `${s.list}?page=2`, [1280])
-  }
-  // 목록 · 상세 · 내 것 상태
-  add("list-empty", `${s.list}?state=empty`, [360])
-  add("list-error", `${s.list}?state=error`, [1280])
-  add("detail-confirm", `${s.detail}?state=confirm`, [1280], { dialog: true })
-  add("detail-success-warning", `${s.detail}?state=success-warning`, [1280])
-  add("detail-reject-limit", `${s.detail}?state=reject-limit`, [360])
-  add("detail-network-error", `${s.detail}?state=network-error`, [1280])
-  add("me-cancel-confirm", `${s.me}?state=cancel-confirm`, [1280], {
-    dialog: true,
-  })
-  add("me-cancel-success", `${s.me}?state=cancel-success`, [360])
-  add("me-cancel-fail", `${s.me}?state=cancel-fail`, [1280])
-  add("me-empty", `${s.me}?state=empty`, [1280])
-  // 사용자마다 — 모두 막힘(한도) · 플러스 · 로그인 안 함
-  if (FLOW) {
-    add("detail-blocked", s.detail, [1280], { user: FLOW.fullUser })
-    add("detail-plus", s.detail, [1280], { user: FLOW.plusUser })
-    add("me-plus", s.me, [1280], { user: FLOW.plusUser })
-  }
-  add("detail-guest", s.detail, [360], { user: "guest" })
-  add("me-guest", s.me, [360], { user: "guest" })
+    t.push({ name: `${s.slug}-${name}`, path: p, widths, ...extra })
+  add("base", s.path, [360, 768, 1280])
+  stateIds().forEach((st, i) =>
+    add(st, withState(s.path, st), [i % 2 ? 360 : 1280])
+  )
+  add("menu", s.path, [360], { menu: true, dialog: true, optional: true })
   return t
 }
 
-/** 견본이 없을 때(잎) — 레이아웃 경로를 360 · 1280으로 */
-function pageTargets() {
-  return layoutPaths().map((p) => ({
-    name: p.replace(/[^\w가-힣-]+/g, "_").replace(/^_|_$/g, "") || "home",
-    path: p,
+const partTargets = () =>
+  parts().map((p) => ({
+    name: p.slug,
+    path: `/parts/${p.slug}`,
     widths: [360, 1280],
   }))
-}
 
-const samples = presetSamples()
-if (process.env.PRESETS && !samples.length) {
-  console.error(
-    `PRESETS=${process.env.PRESETS}에 맞는 견본이 없다 — 대장(lib/presets/registry.json)의 id인가`
-  )
+const groups = [
+  ["screens", () => screens().flatMap(screenTargets)],
+  ["parts", partTargets],
+]
+  .filter(([g]) => GROUPS.includes(g))
+  .map(([g, f]) => [g, f()])
+if (!groups.length) {
+  console.error(`GROUPS=${process.env.GROUPS} — screens · parts 가운데서`)
   process.exit(2)
 }
-const groups = samples.length
-  ? samples.map((s) => [s.id, targets(s)])
-  : [["pages", pageTargets()]]
 
-/** 폴더에 있는 장 — <묶음>/*.jpg만(CAPTURE_OUT이 다른 폴더여도 그 밖은 보지 않는다). only면 그 묶음만 · modes면 그 모드의 장만 */
+/** 폴더에 있는 장 — <묶음>/*.jpg만. only면 그 묶음만 · modes면 그 모드의 장만 */
 function shotFiles(out, only, modes) {
   if (!existsSync(out)) return []
   return readdirSync(out, { withFileTypes: true })
@@ -112,100 +77,96 @@ function shotFiles(out, only, modes) {
     )
 }
 
+// 장 하나 = [묶음, 대상, 폭, 모드] — 몫은 이 목록에서 나눈다
+const shots = share(
+  groups.flatMap(([g, list]) =>
+    list
+      .filter((x) => !ONLY || x.name.includes(ONLY))
+      .flatMap((t) => t.widths.flatMap((w) => MODES.map((m) => [g, t, w, m])))
+  ),
+  "CAPTURE_PART"
+)
+
 const failures = []
 let count = 0
-// 지난 실행의 장이 남으면 사람이 지금 화면에 없는 상태를 본다 — 대상에서 빠진 장 · 없어진 프리셋 묶음까지
-const scope = process.env.PRESETS ? groups.map(([g]) => g) : undefined
+let skipped = 0
+const scope = process.env.GROUPS ? GROUPS : undefined
 const modeScope = process.env.MODES ? MODES : undefined
-const cleared = ONLY ? [] : shotFiles(OUT, scope, modeScope)
+const cleared =
+  !PARTIAL || process.env.CAPTURE_CLEAR === "1"
+    ? shotFiles(OUT, scope, modeScope)
+    : []
 for (const f of cleared) rmSync(f)
 const server = await startServer("CAPTURE_PORT")
 const BASE = server.base
-const reset = () =>
-  fetch(`${BASE}/api/review/reset`, { method: "POST" })
-    .then((r) => r.status)
-    .catch(() => 0)
 
 try {
-  // 찍기 전 리셋 · 상태 스위치는 검토 빌드에서만 — 일반 빌드면 상태 장이 기본 화면과 같아진다
-  if (samples.length && (await reset()) !== 204)
-    throw new Error("목 리셋이 204가 아니다 — 검토 빌드(pnpm build:review)인가")
   const browser = await chromium.launch()
   try {
-    for (const [group, list] of groups) {
+    for (const [group, t, width, mode] of shots) {
       const dir = path.join(OUT, group)
       mkdirSync(dir, { recursive: true })
-      let shot = 0
-      for (const t of list.filter((x) => !ONLY || x.name.includes(ONLY))) {
-        for (const width of t.widths)
-          for (const mode of MODES) {
-            const at = `${group}/${t.name}-${width}-${mode}`
-            if (samples.length) await reset()
-            const ctx = await browser.newContext({
-              viewport: { width, height: width < 768 ? 800 : 900 },
-              locale: "ko-KR",
-              colorScheme: mode,
-            })
-            const page = await ctx.newPage()
-            const errors = []
-            page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
-            try {
-              if (!(await logIn(ctx, BASE, t.user ?? FLOW?.user)))
-                throw new Error("시험 로그인이 404 — 검토 빌드인가")
-              const res = await page.goto(BASE + t.path, { waitUntil: "load" })
-              if (!res || res.status() >= 400)
-                throw new Error(`응답 ${res?.status() ?? "없음"}`)
-              await page.evaluate(() => document.fonts.ready)
-              if (t.click)
-                await page
-                  .getByRole("button", { name: t.click })
-                  .filter({ visible: true })
-                  .first()
-                  .click()
-              // 처음부터 여는 창(?state=confirm · filters)은 하이드레이션 뒤에 열린다
-              if (t.dialog)
-                await page
-                  .locator("[role=dialog],[role=alertdialog]")
-                  .first()
-                  .waitFor({ timeout: 8000 })
-              await page.waitForTimeout(t.dialog ? 700 : 500)
-              if (errors.length) throw new Error(`브라우저 오류 — ${errors[0]}`)
-              // 모드가 기기 설정을 따랐는가 — 아니면 다크 장이 라이트를 찍는다
-              const theme = await page.evaluate(() =>
-                document.documentElement.getAttribute("data-theme")
-              )
-              if (theme !== mode)
-                throw new Error(
-                  `모드가 기기 설정(${mode})을 따르지 않았다 — <html data-theme="${theme}">`
-                )
-              await page.screenshot({
-                path: path.join(dir, `${t.name}-${width}-${mode}.jpg`),
-                fullPage: !t.dialog,
-                type: "jpeg",
-                quality: 80,
-              })
-              count++
-              shot++
-            } catch (e) {
-              failures.push(`${at}: ${e.message.split("\n")[0]}`)
-            } finally {
-              await ctx.close()
-            }
+      const at = `${group}/${t.name}-${width}-${mode}`
+      const ctx = await browser.newContext({
+        viewport: { width, height: width < 768 ? 800 : 900 },
+        locale: "ko-KR",
+        colorScheme: mode,
+      })
+      const page = await ctx.newPage()
+      const errors = []
+      page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
+      try {
+        const res = await page.goto(BASE + t.path, { waitUntil: "load" })
+        if (!res || res.status() >= 400)
+          throw new Error(`응답 ${res?.status() ?? "없음"}`)
+        await page.evaluate(() => document.fonts.ready)
+        if (t.menu) {
+          const trigger = page.locator(MENU).filter({ visible: true }).first()
+          // 셸 밖 화면(로그인 · 안내 한 장)에는 메뉴가 없다 — 그 장은 찍지 않는다
+          if (!(await trigger.count())) {
+            skipped++
+            continue
           }
+          await trigger.click()
+        }
+        if (t.dialog)
+          await page
+            .locator("[role=dialog],[role=alertdialog]")
+            .first()
+            .waitFor({ timeout: 8000 })
+        await page.waitForTimeout(t.dialog ? 700 : 500)
+        if (errors.length) throw new Error(`브라우저 오류 — ${errors[0]}`)
+        const theme = await page.evaluate(() =>
+          document.documentElement.getAttribute("data-theme")
+        )
+        if (theme !== mode)
+          throw new Error(
+            `모드가 기기 설정(${mode})을 따르지 않았다 — <html data-theme="${theme}">`
+          )
+        await page.screenshot({
+          path: path.join(dir, `${t.name}-${width}-${mode}.jpg`),
+          fullPage: !t.dialog,
+          type: "jpeg",
+          quality: 80,
+        })
+        count++
+      } catch (e) {
+        failures.push(`${at}: ${e.message.split("\n")[0]}`)
+      } finally {
+        await ctx.close()
       }
-      console.log(`✓ ${group} — ${shot}장`)
     }
   } finally {
     await browser.close()
   }
-  if (samples.length) await reset()
 } catch (e) {
   failures.push(`실행 오류: ${e.message.split("\n")[0]}`)
 } finally {
   server.stop()
 }
 
-if (!ONLY) {
+if (!shots.length) failures.push("찍을 장이 없다")
+if (!PARTIAL) {
   const onDisk = shotFiles(OUT, scope, modeScope).length
   if (onDisk !== count)
     failures.push(
@@ -219,5 +180,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `캡처 연기 시험 통과 — ${count}장 → ${OUT} (${groups.map(([g, l]) => `${g} ${l.length}`).join(" · ")} 대상 × 모드 ${MODES.join(" · ")}${ONLY ? "" : ` · 지난 장 ${cleared.length} 지움 · 폴더 = 찍은 장`})`
+  `캡처 연기 시험 통과${process.env.CAPTURE_PART ? `(몫 ${process.env.CAPTURE_PART})` : ""} — ${count}장 → ${OUT} (${groups.map(([g, l]) => `${g} ${l.length}`).join(" · ")} 대상 × 모드 ${MODES.join(" · ")} · 셸 밖 메뉴 장 건너뜀 ${skipped}${PARTIAL ? "" : ` · 지난 장 ${cleared.length} 지움 · 폴더 = 찍은 장`})`
 )

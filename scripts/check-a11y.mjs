@@ -11,7 +11,6 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { chromium } from "playwright"
 
-import { gateUser, logIn } from "./lib/login.mjs"
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
@@ -33,14 +32,13 @@ async function measure(browser, base, [path, width, mode]) {
   const at = `${path} @ ${width}px · ${mode === "dark" ? "다크" : "라이트"}`
   const lines = []
   let count = 0
-  // 검토 빌드의 기본 사용자로 잰다(쿠키가 없으면 웹 member · 어드민 admin — scripts/lib/login.mjs). 손님 · 권한 없음은 ?state=guest · forbidden
+  // 로그인하지 않고 잰다(시험 로그인은 결정 97로 뺐다) — 손님 · 권한 없음은 ?state=guest · forbidden 장이 맡는다
   const ctx = await browser.newContext({
     viewport: { width, height: 900 },
     locale: "ko-KR",
     colorScheme: mode,
   })
   try {
-    await logIn(ctx, base, gateUser())
     const page = await ctx.newPage()
     // 화면이 죽어도(Next 오류 화면) axe는 통과할 수 있다 — 불러오며 생긴 브라우저 오류도 위반으로 센다
     const errors = []
