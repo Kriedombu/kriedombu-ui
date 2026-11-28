@@ -18,11 +18,11 @@ export const SHOTS = [
     "#e9eef0"
   ),
   draw(
-    `<path d="M80 180l120-50 120 50-120 50z" fill="${C2}"/><path d="M80 180v90l120 50v-90zM320 180v90l-120 50v-90z" fill="${C1}"/>`,
+    `<path d="M80 180l120-50 120 50-120 50z" fill="${C2}"/><path d="M80 180v90l120 50v-90zM320 180v90l-120 50v-90z" fill="${C1}"/><path d="M80 180l-30-50 120-50 30 50zM320 180l30-50-120-50-30 50z" fill="${C3}"/>`,
     "#f2efe9"
   ),
   draw(
-    `<path d="M60 205h280M60 275h280" stroke="${C1}" stroke-width="14"/>`,
+    `<path d="M60 240q20-50 40 0t40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="${C2}" stroke-width="10"/><path d="M60 205h280M60 275h280" stroke="${C1}" stroke-width="14"/>`,
     "#eceae4"
   ),
   draw(

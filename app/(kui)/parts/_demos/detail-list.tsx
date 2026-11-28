@@ -103,6 +103,32 @@ export default function DetailListDemo() {
           />
         </DetailList>
       </Section>
+      {/* 그림 비교 짝(견본 44+의 두 줄 — 줄 끝 동작 · 값 아래 풀이)과 같은 글 · 같은 줄 수 */}
+      <Section id="sample" title="견본 44+와 같은 두 줄">
+        <DetailList data-testid="kv" variant="boxed">
+          <DetailRow
+            data-testid="kv-action"
+            label="용도"
+            value="선물"
+            action={
+              <TextLink
+                href="/parts/detail-list?edit=use"
+                variant="sub"
+                isStandalone
+                aria-label="용도 변경"
+              >
+                변경
+              </TextLink>
+            }
+          />
+          <DetailRow
+            data-testid="kv-note"
+            label="정미율"
+            value="50%"
+            note="쌀을 깎고 남은 비율입니다."
+          />
+        </DetailList>
+      </Section>
       <Section id="long" title="긴 이름 · 긴 값">
         <div className="demo-col">
           <DetailList
