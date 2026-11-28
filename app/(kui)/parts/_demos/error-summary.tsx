@@ -58,7 +58,7 @@ function Form() {
         <input
           id="f-name"
           name="name"
-          className="border px-2 py-1"
+          className="w-full border px-2 py-1"
           onChange={() => fix("name")}
         />
       </div>
@@ -88,7 +88,7 @@ function Form() {
           name="date"
           aria-label="연도"
           data-testid="date-year"
-          className="border px-2 py-1"
+          className="w-full border px-2 py-1"
           onChange={() => fix("date")}
         />
       </div>
@@ -184,7 +184,7 @@ export default function ErrorSummaryDemo() {
       </Section>
       <Section id="target" title="앵커의 칸">
         <label htmlFor="static-name">담당자 이름</label>
-        <input id="static-name" className="border px-2 py-1" />
+        <input id="static-name" className="w-full border px-2 py-1" />
       </Section>
       <Section id="count" title="0 · 1 · 99 · 100">
         {[0, 1, 99, 100].map((n) => (

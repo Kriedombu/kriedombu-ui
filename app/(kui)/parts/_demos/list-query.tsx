@@ -213,7 +213,7 @@ function List() {
             name="q"
             data-slot="demo-input"
             data-testid="q"
-            className="border px-2 py-1"
+            className="w-full border px-2 py-1"
             style={{ minHeight: 32 }}
             value={text}
             onChange={(e) => onChange(e.currentTarget.value)}
