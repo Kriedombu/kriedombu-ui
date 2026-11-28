@@ -17,7 +17,12 @@
 //   🔴 RATIO · SIZE는 명세에 근거가 없다(00-공통 10.7은 「견본에서 승인한 모양과」뿐) — 만든 쪽 제안이고 사람이 정할 것. 잰 값(2026-11-28):
 //      같은 입력 두 번 = 0(바이트까지 같음) · 같은 모양 짝(1 테두리 단추 · 3 · 8 · 13 오류 칸 · 21 · 51 …) ≤ 0.05% ·
 //      가장 작은 실제 차이(69 경고 배지 — 글색만 #7a5212 → #8f662b) 0.55% → 그 사이 0.2%. 크기 차 1px도 모두 실제 차이(75 글 링크 17 → 16)라 0
-// - 실패(1): 기준이 흔들림 · 견본 찍기 실패 · 문턱을 넘은 짝 · 우리 선택자가 요소 하나가 아님. 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
+// - 판정된 차이 목록(research/기준-그림/판정된-차이.json · scripts/lib/visual-judged.mjs 머리 · 05 「그림 비교 판정된 차이」 [권고]):
+//   문턱을 넘은 장은 목록과 대조한다 — ① 목록에 없는 짝 · 조합 ② 목록보다 커진 비율 · 화소(허용 TOL_PX) · 달라진 크기 차
+//   ③ 목록에 있는데 이제 문턱 안(목록에서 걷을 줄)이면 실패. 목록대로 넘은 장은 실패가 아니고 「판정된 차이」로 늘 찍는다.
+//   목록은 손으로 적지 않는다 — `node scripts/visual-judged.mjs <VISUAL_TMP 폴더…>`가 돌린 결과로 다시 쓴다
+// - 실패(1): 기준이 흔들림 · 견본 찍기 실패 · 목록과 다른 장(위 ① · ② · ③) · 목록 꼴이 틀림 · 우리 선택자가 요소 하나가 아님.
+//   서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -46,6 +51,14 @@ import {
   shot,
   widthCss,
 } from "./lib/visual.mjs"
+import {
+  CLASSES,
+  TOL_PX,
+  countByClass,
+  judge,
+  keyOf,
+  readJudged,
+} from "./lib/visual-judged.mjs"
 
 const TMP = path.resolve(
   process.env.VISUAL_TMP ?? path.join(os.tmpdir(), "kriedombu-ui-visual")
@@ -73,6 +86,13 @@ if (PARTS) {
   }
 }
 const list = combos()
+// 판정된 차이 목록 — 없거나 꼴이 틀리면 견주기 전에 멈춘다(처음 만들 때는 「차이: []」인 목록으로 돌린다 — 넘은 장이 모두 목록 밖)
+const judged = readJudged(readPairs().짝)
+if (judged.problems.length) {
+  for (const p of judged.problems) console.error(`  - ${p}`)
+  console.error(`판정된 차이 목록의 꼴이 틀렸다(${judged.problems.length}건)`)
+  process.exit(1)
+}
 rmSync(TMP, { recursive: true, force: true })
 mkdirSync(TMP, { recursive: true })
 const t0 = Date.now()
@@ -151,6 +171,7 @@ try {
             폭: c.w.id,
             모서리: c.r.id,
             비율: over ? 1 : 0,
+            화소: null,
             견본: baseHidden ? [0, 0] : [b.files[rel].w, b.files[rel].h],
             우리: box
               ? [Math.round(box.width), Math.round(box.height)]
@@ -160,7 +181,6 @@ try {
             넘음: over,
             차이그림: null,
           })
-          if (over) cf.push(id)
           continue
         }
         const src = b.texts[`${folder}/${p.상태}`]
@@ -195,14 +215,14 @@ try {
           테마: c.t.id,
           폭: c.w.id,
           모서리: c.r.id,
-          비율: Number(r.ratio.toFixed(4)),
+          비율: Number(r.ratio.toFixed(6)),
+          화소: r.diff,
           견본: r.a,
           우리: r.b,
           글: put,
           넘음: over,
           차이그림: path.join(out, `${stem}.diff.png`),
         })
-        if (over) cf.push(id)
       }
     }
     if (errors.length)
@@ -237,7 +257,6 @@ writeFileSync(
   )
 )
 // 짝마다 가장 나쁜 조합 한 줄
-const keyOf = (r) => `${r.번호}-${r.slug}/${r.상태}`
 const worst = new Map()
 for (const r of results) {
   const k = keyOf(r)
@@ -247,11 +266,23 @@ const overKeys = new Set(results.filter((r) => r.넘음).map(keyOf))
 const over = [...worst.entries()].filter(([k]) => overKeys.has(k))
 for (const [k, r] of over)
   console.log(
-    `  ${k}  ${(r.비율 * 100).toFixed(2)}%  견본 ${r.견본.join("x")} · 우리 ${r.우리.join("x")}  (${r.밀도} ${r.테마} ${r.폭} ${r.모서리})`
+    `  ${k}  ${(r.비율 * 100).toFixed(2)}%  견본 ${r.견본.join("x")} · 우리 ${r.우리.join("x")}  (${r.밀도} ${r.테마} ${r.폭} ${r.모서리})${judged.byKey.has(k) ? `  [${judged.byKey.get(k).분류}]` : "  [목록 밖]"}`
   )
 const nOver = results.filter((r) => r.넘음).length
+// 판정된 차이 목록과 대조(① 목록 밖 ② 커짐 · 크기 달라짐 ③ 목록에서 걷을 줄)
+const j = judge(results, judged.byKey)
+const jFail = [...j.목록밖, ...j.커짐, ...j.크기달라짐, ...j.걷을줄]
+const byClass = countByClass(judged.byKey)
+const measured = new Set(results.map(keyOf))
+const listedHere = [...judged.byKey.keys()].filter((k) => measured.has(k))
 console.log(
-  `그림 비교: 짝 ${worst.size} · 장 ${results.length} · 문턱 넘은 짝 ${over.length} · 넘은 장 ${nOver} · 그 밖의 실패 ${fail.length - nOver} · 굽기 ${(b.ms / 1000).toFixed(0)}초 + 견줌 ${((Date.now() - t1) / 1000).toFixed(0)}초 = ${((Date.now() - t0) / 1000).toFixed(0)}초 → ${TMP}`
+  `판정된 차이 ${judged.byKey.size} · 그중 ${CLASSES.map((c) => `${c} ${byClass[c]}`).join(" · ")}`
 )
-for (const f of fail.filter((f) => f.includes(":"))) console.error(`  - ${f}`)
-process.exit(fail.length ? 1 : 0)
+console.log(
+  `  이번에 잰 것: 목록 짝 ${listedHere.length} · 목록대로 넘은 장 ${j.목록안}(그중 줄어든 장 ${j.줄어듦}) · 목록 밖 ${j.목록밖.length} · 커짐 ${j.커짐.length}(허용 +${TOL_PX}화소) · 크기 달라짐 ${j.크기달라짐.length} · 목록에서 걷을 줄 ${j.걷을줄.length}`
+)
+console.log(
+  `그림 비교: 짝 ${worst.size} · 장 ${results.length} · 문턱 넘은 짝 ${over.length} · 넘은 장 ${nOver} · 목록과 다른 장 ${jFail.length} · 그 밖의 실패 ${fail.length} · 굽기 ${(b.ms / 1000).toFixed(0)}초 + 견줌 ${((Date.now() - t1) / 1000).toFixed(0)}초 = ${((Date.now() - t0) / 1000).toFixed(0)}초 → ${TMP}`
+)
+for (const f of [...fail, ...jFail]) console.error(`  - ${f}`)
+process.exit(fail.length || jFail.length ? 1 : 0)
