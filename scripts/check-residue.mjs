@@ -225,7 +225,7 @@ for (const f of code) {
       )
 }
 
-// 6. 템플릿 전용 — 잎은 지운다(목록은 scripts/lib/template-only.mjs — 파생 시험 check:derive와 같은 목록).
+// 6. 템플릿 전용 — 잎은 지운다(목록은 scripts/lib/template-only.mjs).
 //    보일러플레이트에서는 프리셋 대장 · 변형 컴포넌트가 잎에 남지만, 이 레포는 짝을 확인하며 걷었다(5 마)
 //    잎에 남는 코드가 템플릿 전용을 부르면 잎에서 지울 때 깨진다(두 모드 모두 — 템플릿에서 먼저 막는다)
 const KEEP = [

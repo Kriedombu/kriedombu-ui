@@ -1,18 +1,20 @@
-// 토큰 검사 — 테마 토큰 쌍의 대비를 실제 브라우저 색으로 잰다 + @theme 이름공간 충돌을 막는다 (backlog 7 · B18 · B43)
+// 토큰 검사 — 테마 토큰 쌍의 대비를 실제 브라우저 색으로 잰다 + 다크 블록 빠짐 + @theme 이름공간 충돌을 막는다 (backlog 7 · B18 · B43)
 // axe는 화면에 그려진 글자만 잰다 — 이 검사는 아직 쓰이지 않은 조합(입력칸 경계 · 고른 칸 · 옅은 글자)까지 토큰에서 막는다
-// 프리셋마다 잰다(backlog 30 · B39): 대장(lib/presets/registry.json)의 id마다 첫 화면의 셸 감싸개(data-preset)를 그 id로 바꿔
-// app/presets.css의 :root:has([data-preset="<id>"]) 블록을 건 채로 같은 쌍을 잰다. 블록이 없는 프리셋은 기본값(:root)으로 잰다
-// 두 모드(backlog 38 · D55-③): 프리셋마다 라이트 · 다크로 같은 쌍을 잰다 — <html data-theme class>를 바꿔 :root[data-theme="dark"] 블록을 건다.
-//   다크 블록 빠짐도 막는다: 층 밖 라이트 블록(app/globals.css :root · app/presets.css :root:has(…))이 정한 색 토큰을 다크 블록이 모두 다시 정해야
-//   한다 — 라이트 블록은 모드를 가리지 않고 걸려, 빠진 색은 라이트 값이 다크에 남는다(대비는 우연히 통과할 수 있다)
+// 이 레포의 토큰(보일러플레이트의 프리셋 대장 · app/presets.css는 걷었다 — docs/보일러플레이트-짝.md):
+//   크기 토큰 components/tokens/source.mjs → components/styles/tokens.css(층 kriedombu.tokens) · 테마 넷 —
+//   굳힌 테마 components/themes/darren-web.css(:root 기본 — 견본 앱이 부른다) · darren-admin.css(:root — 어드민 앱이 부르는 것을 같은 층에 덧대어 잰다) ·
+//   견본 이름 테마 app/_themes/named.css(web · admin) · 견본 씨앗 테마 app/_themes/seeds.css(seed-1~15 — app/_themes/seeds.json)
+// 범위마다 잰다: 범위 = 굳힌 테마 둘 + 이름 테마([data-kui-theme]) 둘 + 씨앗 15. 범위마다 라이트 · 다크(<html data-theme class>)
+//   다크 블록 빠짐도 막는다: 테마 파일마다 라이트 블록(…[data-theme="light"])이 정한 색 토큰을 그 테마의 다크 블록이 모두 다시 정해야 한다
+//   — 라이트 블록이 :root · [data-kui-theme]에도 걸려, 빠진 색은 라이트 값이 다크에 남는다(대비는 우연히 통과할 수 있다). 인쇄 블록(@media print)은 보지 않는다
+//   크기 토큰에는 색이 없다 — tokens.css에 색 값이 들어가면(테마가 아닌 곳의 색) 빨강
 // 자리표시 색(backlog 59): 씨앗 묶음마다 색 번호(components/kit/placeholder-tone.ts)가 여섯 색에 고르게 나뉘는지 — 브라우저 없이 계산.
 //   색 번호 함수가 있을 때만 잰다 — 이 레포의 89 Photo 자리표시는 색 번호가 없고, 보일러플레이트 것(app/_base/kit/placeholder-tone.ts)은
 //   짝을 걷으며 지웠다(docs/보일러플레이트-짝.md). 건너뛰면 그 까닭을 찍는다
-// 사용: pnpm build 뒤 `pnpm check:tokens`
-import { existsSync, readFileSync } from "node:fs"
+// 사용: pnpm build 뒤 `pnpm check:tokens` · THEMES=web,seed-3 처럼 범위를 좁힌다
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { chromium } from "playwright"
 
-import { presets } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const failures = []
@@ -52,7 +54,21 @@ for (const [name, seed] of placeholderTone ? SEED_SETS : []) {
 }
 
 // 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 덮는다)
-for (const file of ["app/globals.css", "app/presets.css"].filter(existsSync)) {
+//    견본 앱의 CSS와 패키지 CSS(부품 · 토큰 · 테마)를 모두 본다 — 패키지 CSS는 쓰는 앱의 Tailwind와 같은 문서에 들어간다
+const cssIn = (dir) =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => f.endsWith(".css"))
+        .map((f) => `${dir}/${f}`)
+    : []
+const CSS_FILES = [
+  "app/globals.css",
+  "components/styles.css",
+  ...cssIn("components/styles"),
+  ...cssIn("components/themes"),
+  ...cssIn("app/_themes"),
+].filter(existsSync)
+for (const file of CSS_FILES) {
   const css = readFileSync(file, "utf8")
   for (const block of css.matchAll(/@theme[^{]*\{([^}]*)\}/g))
     for (const m of block[1].matchAll(/(--container-[\w-]+)\s*:/g))
@@ -61,64 +77,93 @@ for (const file of ["app/globals.css", "app/presets.css"].filter(existsSync)) {
       )
 }
 
-// 1b. 다크 블록 빠짐 — [파일, 라이트 블록 선택자, 다크 블록 선택자]. 색 토큰 = 값에 색(#… · oklch() · rgb() · hsl())이 있는 것(var()만인 값은 따라 바뀐다)
+// 1b. 다크 블록 빠짐 — 테마 파일마다. 색 토큰 = 값에 색(#… · oklch() · rgb() · hsl())이 있는 것(var()만인 값은 따라 바뀐다)
 const COLOR = /#[0-9a-f]{3,8}\b|oklch\(|rgba?\(|hsla?\(/i
+/** 인쇄 블록(@media print { … })을 괄호 짝으로 걷는다 — 인쇄는 모드를 가리지 않고 라이트 값을 다시 쓰는 블록이라 짝 대조에서 뺀다 */
+function dropPrint(css) {
+  let out = ""
+  let i = 0
+  for (;;) {
+    const at = css.indexOf("@media print", i)
+    if (at < 0) return out + css.slice(i)
+    out += css.slice(i, at)
+    let depth = 0
+    let j = css.indexOf("{", at)
+    for (; j < css.length; j++) {
+      if (css[j] === "{") depth++
+      else if (css[j] === "}" && --depth === 0) break
+    }
+    i = j + 1
+  }
+}
 const cssBlocks = (file) =>
   [
-    ...readFileSync(file, "utf8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .matchAll(/([^{}]+)\{([^{}]*)\}/g),
+    ...dropPrint(
+      readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
+    ).matchAll(/([^{}]+)\{([^{}]*)\}/g),
   ].map((m) => ({ sel: m[1].trim().replace(/\s+/g, " "), body: m[2] }))
 const decls = (body) =>
   [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2]])
-const MODE_PAIRS = []
-if (existsSync("app/globals.css"))
-  MODE_PAIRS.push([
-    "app/globals.css",
-    ':root, .light, [data-theme="light"]',
-    ':root[data-theme="dark"]',
-  ])
-if (existsSync("app/presets.css"))
-  for (const b of cssBlocks("app/presets.css")) {
-    const id = b.sel.match(/^:root:has\(\[data-preset="([\w-]+)"\]\)$/)?.[1]
-    if (id)
-      MODE_PAIRS.push([
-        "app/presets.css",
-        b.sel,
-        `:root[data-theme="dark"]:has([data-preset="${id}"])`,
-      ])
-  }
-for (const [file, lightSel, darkSel] of MODE_PAIRS) {
-  const all = cssBlocks(file)
-  const light = all.find((b) => b.sel === lightSel)
-  const dark = all.find((b) => b.sel === darkSel)
-  if (!light) continue
-  if (!dark) {
-    failures.push(
-      `${file}: 다크 블록 ${darkSel}이 없다 — ${lightSel}의 색이 다크에 그대로 남는다`
-    )
+/** 블록이 어느 테마의 것인가 — [data-kui-theme="x"]면 x, 아니면 기본(:root) */
+const themeOf = (sel) =>
+  sel.match(/\[data-kui-theme="([\w-]+)"\]/)?.[1] ?? ":root"
+const THEME_FILES = [
+  "components/themes/darren-web.css",
+  "components/themes/darren-admin.css",
+  "app/_themes/named.css",
+  "app/_themes/seeds.css",
+]
+let darkBlocks = 0
+for (const file of THEME_FILES) {
+  if (!existsSync(file)) {
+    failures.push(`${file}이 없다 — 테마 넷(pnpm themes:build)`)
     continue
   }
-  const has = new Set(decls(dark.body).map(([k]) => k))
-  const missing = decls(light.body)
-    .filter(([k, v]) => COLOR.test(v) && !has.has(k))
-    .map(([k]) => k)
-  if (missing.length)
-    failures.push(
-      `${file} ${darkSel}: 라이트 블록의 색 ${missing.length}개를 다시 정하지 않았다 — ${missing.join(" · ")}(같은 값이면 같은 값을 적는다)`
+  const all = cssBlocks(file)
+  const lights = all.filter((b) => b.sel.includes('[data-theme="light"]'))
+  if (!lights.length)
+    failures.push(`${file}: 라이트 블록([data-theme="light"])이 없다`)
+  for (const light of lights) {
+    const name = themeOf(light.sel)
+    const dark = all.find(
+      (b) => b.sel.includes('[data-theme="dark"]') && themeOf(b.sel) === name
     )
+    if (!dark) {
+      failures.push(
+        `${file}: 테마 ${name}의 다크 블록([data-theme="dark"])이 없다 — 라이트의 색이 다크에 그대로 남는다`
+      )
+      continue
+    }
+    darkBlocks++
+    const has = new Set(decls(dark.body).map(([k]) => k))
+    const missing = decls(light.body)
+      .filter(([k, v]) => COLOR.test(v) && !has.has(k))
+      .map(([k]) => k)
+    if (missing.length)
+      failures.push(
+        `${file} 테마 ${name} 다크 블록: 라이트 블록의 색 ${missing.length}개를 다시 정하지 않았다 — ${missing.join(" · ")}(같은 값이면 같은 값을 적는다)`
+      )
+  }
 }
+// 크기 토큰(components/styles/tokens.css — 원본 components/tokens/source.mjs)에는 색이 없다 — 색은 테마 몫(00-공통 · 01-테마)
+for (const b of cssBlocks("components/styles/tokens.css"))
+  for (const [k, v] of decls(b.body))
+    if (COLOR.test(v))
+      failures.push(
+        `components/styles/tokens.css ${b.sel} ${k}: ${v.trim()} — 크기 토큰에 색이 들었다(색은 테마 파일에서 — components/tokens/source.mjs)`
+      )
 
 // 2. 대비 — [이름, 글자 토큰, 바탕 토큰, 기준]. 바탕이 반투명이면 --background 위에 겹친 색으로 잰다
+//    보일러플레이트의 쌍 가운데 이 레포 테마에 있는 토큰은 그대로, 프리셋 변형 쌍(그림 위 배지 · 자리표시)은 이 레포에서 같은 자리를 칠하는
+//    토큰으로(113 Gallery · 89 Photo), 여기에 명세 01-테마의 대비 쌍(components/theme/generate.ts measure의 ratios — 선택한 줄 ·
+//    진행 · 삭제 단추 · 페이지 바탕)과 「X-foreground는 X 위」 쌍을 더한다. 첫 화면 칸(hero) 쌍은 이 레포에 그 칸이 없다(대상 없음)
 const PAIRS = [
   ["본문 글자", "--foreground", "--background", 4.5],
   ["보조 글자", "--muted", "--background", 4.5],
   ["보조 글자 · 회색 칸", "--muted", "--surface-secondary", 4.5],
   ["링크", "--link", "--background", 4.5],
   ["강조 단추 글자", "--accent-foreground", "--accent", 4.5],
-  // 올렸을 때 — 채움 단추 · 고른 토글 · 쪽 번호(components/kit/page-links.tsx)가 같은 칸을 쓴다
   ["강조 단추 글자 · 올렸을 때", "--accent-foreground", "--accent-hover", 4.5],
-  // 채움 단추(.button--primary — app/globals.css) — 다크는 강조색과 따로 짙은 칸 + 밝은 글자
   ["채움 단추 글자", "--action-foreground", "--action", 4.5],
   ["채움 단추 글자 · 올렸을 때", "--action-foreground", "--action-hover", 4.5],
   ["위험 단추 글자", "--danger-foreground", "--danger", 4.5],
@@ -128,9 +173,9 @@ const PAIRS = [
   ["옅은 위험 글자", "--danger-soft-foreground", "--danger-soft", 4.5],
   ["입력칸 경계", "--field-border", "--background", 3],
   ["고른 토글 칸", "--accent", "--background", 3],
-  // 강조색을 글자로도 쓴다(로고 · 서랍의 지금 있는 곳 · 아이콘 단추) — 다크에서 강조를 밝혀야 하는 까닭(backlog 38)
-  ["강조색 글자", "--accent", "--background", 4.5],
-  ["강조색 글자 · 띄운 칸", "--accent", "--overlay", 4.5],
+  // 강조색을 글자로 쓸 때만(보일러플레이트: 로고 · 서랍의 지금 있는 곳 · 아이콘 단추) — 이 레포에서 그렇게 쓰는 곳이 없으면 까닭을 찍고 건너뛴다(아래 ACCENT_TEXT)
+  ["강조색 글자", "--accent", "--background", 4.5, "accent-text"],
+  ["강조색 글자 · 띄운 칸", "--accent", "--overlay", 4.5, "accent-text"],
   ["링크 · 띄운 칸", "--link", "--overlay", 4.5],
   ["초점 고리", "--focus", "--background", 3],
   ["위험색 글자", "--danger", "--background", 4.5],
@@ -139,61 +184,116 @@ const PAIRS = [
   ["링크 · 카드", "--link", "--surface", 4.5],
   ["회색 칸 글자", "--foreground", "--default", 4.5],
   ["회색 칩 글자", "--default-foreground", "--default", 4.5],
-  // 프리셋 변형의 토큰(backlog 31 · B38 · components/presets) — 짙은 첫 화면 칸 · 옅은 칸 · 옅은 띠 · 그림 위 배지
-  ["첫 화면 칸 글자", "--hero-foreground", "--hero", 4.5],
-  ["첫 화면 칸 보조 글자", "--hero-muted", "--hero", 4.5],
-  ["첫 화면 칸 딱지", "--hero-tag-foreground", "--hero-tag", 4.5],
   ["옅은 칸 글자", "--foreground", "--panel", 4.5],
   ["옅은 칸 보조 글자", "--muted", "--panel", 4.5],
   ["옅은 칸 링크", "--link", "--panel", 4.5],
   ["옅은 띠 글자", "--foreground", "--band", 4.5],
   ["옅은 띠 보조 글자", "--muted", "--band", 4.5],
-  ["그림 위 배지", "--badge-foreground", "--badge", 4.5],
-  // 자리표시 그림(backlog 15 · B9) — 장식이라 aria-hidden이지만 얹은 글자는 읽히게
-  ...[1, 2, 3, 4, 5, 6].map((n) => [
-    `자리표시 글자 ${n}`,
-    "--placeholder-fg",
-    `--placeholder-${n}`,
+  // 보일러플레이트 「그림 위 배지」 → 113 Gallery 자리 칩(.kui-gallery-position — 표면 90% 위 본문 글)
+  [
+    "그림 위 자리 칩(113)",
+    "--foreground",
+    "color-mix(in srgb, var(--surface) 90%, transparent)",
     4.5,
-  ]),
-  // 표지의 보조 글자는 흰색 85%(opacity-85 — components/kit/placeholder.tsx) — 그 색으로 잰다(다크에서 axe가 잡은 자리)
-  ...[1, 2, 3, 4, 5, 6].map((n) => [
-    `자리표시 보조 글자 ${n}`,
-    "color-mix(in srgb, var(--placeholder-fg) 85%, transparent)",
-    `--placeholder-${n}`,
+  ],
+  // 보일러플레이트 「자리표시 글자」 → 89 Photo · 110 AspectRatio 자리표시(.kui-aspect — 회색 칸 위 보조 글)
+  ["자리표시 그림 글자(89 · 110)", "--muted", "--surface-secondary", 4.5],
+  // 명세 01-테마 대비 쌍(generate.ts measure) 가운데 위에 없는 것
+  ["본문 · 페이지 바탕", "--foreground", "--page", 4.5],
+  ["보조 글 · 선택한 줄", "--muted", "--sel", 4.5],
+  ["링크 · 선택한 줄", "--link", "--sel", 4.5],
+  ["진행 글", "--info-foreground", "--info-soft", 4.5],
+  ["삭제 단추 글", "--danger-fill-foreground", "--danger-fill", 4.5],
+  [
+    "삭제 단추 글 · 올렸을 때",
+    "--danger-fill-foreground",
+    "--danger-fill-hover",
     4.5,
-  ]),
+  ],
+  ["오류 칸 선", "--danger", "--page", 3],
+  ["성공 글 · 페이지 바탕", "--success-soft-foreground", "--page", 4.5],
+  ["주의 글 · 페이지 바탕", "--warning-soft-foreground", "--page", 4.5],
+  ["위험 글 · 페이지 바탕", "--danger-soft-foreground", "--page", 4.5],
+  ["입력 칸 선 · 카드", "--field-border", "--surface", 3],
+  // X-foreground는 X 위
+  ["성공 칸 글자", "--success-foreground", "--success", 4.5],
+  ["주의 칸 글자", "--warning-foreground", "--warning", 4.5],
+  ["옅은 회색 칸 글자", "--default-soft-foreground", "--default-soft", 4.5],
+  ["입력 칸 글자", "--field-foreground", "--field-background", 4.5],
 ]
-// 범위 — 대장의 프리셋마다 [이름, id]. 대장이 없으면 첫 화면 그대로 한 번
-const SCOPES = presets().length
-  ? presets().map((p) => [`${p.id}(${p.name})`, p.id])
-  : [["바탕", null]]
+// 강조색을 글자 색으로 쓰는 곳 — 부품 CSS · 견본 앱 CSS · tsx의 color: var(--accent) · text-accent · text-(--accent)(app/design은 승인 견본 HTML이라 보지 않는다)
+const walkFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory()
+      ? d.name === "design" || d.name === "node_modules"
+        ? []
+        : walkFiles(`${dir}/${d.name}`)
+      : /\.(css|tsx|ts)$/.test(d.name)
+        ? [`${dir}/${d.name}`]
+        : []
+  )
+const ACCENT_TEXT_RE =
+  /(?:^|[^-\w])color:\s*var\(--accent\)|\btext-accent(?![-\w])|\btext-\(--accent\)/
+const ACCENT_TEXT = [...walkFiles("components"), ...walkFiles("app")].filter(
+  (f) => ACCENT_TEXT_RE.test(readFileSync(f, "utf8"))
+)
+const SKIPPED = PAIRS.filter(
+  (p) => p[4] === "accent-text" && !ACCENT_TEXT.length
+)
+if (SKIPPED.length)
+  console.log(
+    `대상 없음 — ${SKIPPED.map((p) => p[0]).join(" · ")}: 강조색(--accent)을 글자 색으로 쓰는 곳이 0(부품 · 견본 앱). 쓰기 시작하면 이 쌍을 잰다`
+  )
+const MEASURED = PAIRS.filter((p) => !SKIPPED.includes(p))
+
+// 범위 — [이름, data-kui-theme 값(null = :root 기본), 같은 층에 덧댈 CSS 파일]
+const seedThemes = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
+const ALL_SCOPES = [
+  ["darren-web(:root 기본)", null, null],
+  ["darren-admin(:root)", null, "components/themes/darren-admin.css"],
+  ["web(이름 테마)", "web", null],
+  ["admin(이름 테마)", "admin", null],
+  ...seedThemes.map((t) => [`${t.id}(${t.name})`, t.id, null]),
+]
+const wantThemes = process.env.THEMES?.split(",").filter(Boolean)
+const SCOPES = wantThemes
+  ? ALL_SCOPES.filter(([n, id]) =>
+      wantThemes.some((w) => w === id || n.startsWith(w))
+    )
+  : ALL_SCOPES
+if (!SCOPES.length)
+  failures.push(`THEMES=${process.env.THEMES} — 맞는 범위가 없다`)
 
 // 모드 — <html>의 data-theme · class(app/layout.tsx의 머리 스크립트가 고치는 것과 같다)
 const MODES = ["light", "dark"]
+const BACKGROUNDS = new Map()
+const seedBacks = new Set()
 
 const server = await startServer("TOKENS_PORT")
 try {
   const browser = await chromium.launch()
   const page = await browser.newPage()
   await page.goto(server.base + "/")
-  for (const [scopeName, id] of SCOPES)
+  for (const [scopeName, id, extra] of SCOPES)
     for (const mode of MODES) {
-      const results = await page.evaluate(
-        ({ pairs, id, mode }) => {
+      const r = await page.evaluate(
+        ({ pairs, id, mode, extraCss }) => {
           const html = document.documentElement
           html.setAttribute("data-theme", mode)
           html.classList.remove("light", "dark")
           html.classList.add(mode)
-          // 셸 감싸개를 이 프리셋으로 — :root:has([data-preset="<id>"]) 블록이 <html>에 걸린다
-          const shell = document.querySelector("[data-preset]")
-          if (id !== null) {
-            if (!shell) return null
-            shell.setAttribute("data-preset", id)
+          if (id === null) html.removeAttribute("data-kui-theme")
+          else html.setAttribute("data-kui-theme", id)
+          // 덧댈 테마(darren-admin — :root)는 같은 층(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 덮는다
+          document.getElementById("__tokens-extra")?.remove()
+          if (extraCss) {
+            const st = document.createElement("style")
+            st.id = "__tokens-extra"
+            st.textContent = extraCss
+            document.head.appendChild(st)
           }
-          const host = document.body
           const probe = document.createElement("span")
-          host.appendChild(probe)
+          document.body.appendChild(probe)
           const canvas = document.createElement("canvas")
           canvas.width = canvas.height = 1
           const ctx = canvas.getContext("2d", { willReadFrequently: true })
@@ -225,24 +325,41 @@ try {
             const [a, b] = [lum(fore), lum(back)].sort((x, y) => y - x)
             return { name, ratio: (a + 0.05) / (b + 0.05), min }
           })
+          const background = resolve("--background")
           probe.remove()
-          return out
+          return { out, background }
         },
-        { pairs: PAIRS, id, mode }
+        {
+          pairs: MEASURED,
+          id,
+          mode,
+          extraCss: extra ? readFileSync(extra, "utf8") : null,
+        }
       )
-      if (!results) {
+      // 모드가 걸렸는가 — 같은 범위의 라이트 · 다크 바탕이 달라야(같으면 다크 블록이 안 걸려 라이트를 두 번 잰 것)
+      if (
+        mode === "dark" &&
+        BACKGROUNDS.get(`${scopeName} light`) === r.background
+      )
         failures.push(
-          `${scopeName}: 첫 화면에 셸 감싸개([data-preset])가 없다 — 셸을 PresetShell로 그리는가`
+          `${scopeName}: 다크 바탕이 라이트와 같다(${r.background}) — 다크 블록이 걸리지 않았다`
         )
-        continue
-      }
-      for (const r of results)
-        if (r.ratio < r.min)
+      BACKGROUNDS.set(`${scopeName} ${mode}`, r.background)
+      for (const x of r.out)
+        if (x.ratio < x.min)
           failures.push(
-            `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · ${r.name}: ${r.ratio.toFixed(2)}:1 < ${r.min}:1`
+            `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · ${x.name}: ${x.ratio.toFixed(2)}:1 < ${x.min}:1`
           )
+      // 범위가 걸렸는가 — 씨앗 테마 라이트는 바탕이 씨앗 빛을 띤다(씨앗-6 연두는 대런과 같은 씨앗이라 같을 수 있어 「모두 같음」만 본다)
+      if (id?.startsWith("seed-") && mode === "light")
+        seedBacks.add(r.background)
     }
   await browser.close()
+  const seedCount = SCOPES.filter(([, id]) => id?.startsWith("seed-")).length
+  if (seedCount > 1 && seedBacks.size < 2)
+    failures.push(
+      `씨앗 테마 ${seedCount}개의 라이트 바탕이 모두 같다 — [data-kui-theme="seed-n"] 블록이 걸리지 않았다(app/_themes/seeds.css를 부르는가)`
+    )
 } finally {
   server.stop()
 }
@@ -254,5 +371,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `토큰 검사 통과 — 대비 ${PAIRS.length}쌍 × 프리셋 ${SCOPES.length}(${SCOPES.map(([, id]) => id ?? "바탕").join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${MODE_PAIRS.length}벌이 라이트 색을 모두 다시 정함 · @theme 이름공간 · 자리표시 색 고르게(씨앗 ${SEED_SETS.length}묶음 × ${SEEDS})`
+  `토큰 검사 통과 — 대비 ${MEASURED.length}쌍(대상 없음 ${SKIPPED.length}) × 범위 ${SCOPES.length}(${SCOPES.map(([n]) => n.split("(")[0]).join(" · ")}) × 모드 ${MODES.length}(라이트 · 다크) · 다크 블록 ${darkBlocks}벌이 라이트 색을 모두 다시 정함 · 크기 토큰에 색 없음 · @theme 이름공간 ${CSS_FILES.length}파일 · 자리표시 색 고르게 ${placeholderTone ? `(씨앗 ${SEED_SETS.length}묶음 × ${SEEDS})` : "건너뜀(함수 없음)"}`
 )

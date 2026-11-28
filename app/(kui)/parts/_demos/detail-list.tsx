@@ -151,7 +151,13 @@ export default function DetailListDemo() {
         </div>
       </Section>
       <Section id="columns" title="columns — 셋 · 넷">
-        <div className="demo-scroll" data-scroll-x="">
+        <div
+          className="demo-scroll"
+          data-scroll-x=""
+          role="region"
+          aria-label="columns 셋 · 넷"
+          tabIndex={0}
+        >
           {[640, 639, 900, 899].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>
               <DetailList

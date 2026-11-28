@@ -1,10 +1,11 @@
-// 파생 시험(backlog 60) — 파생 체크리스트 6대로 템플릿 전용을 지운 빈 잎이 컴파일 · 린트를 통과하는가
-// 작업 트리(추적 + 무시되지 않은 새 파일)를 임시 폴더에 옮겨 scripts/lib/template-only.mjs의 두 목록을 지운 뒤
-// next typegen → tsc --noEmit(부수 효과 import까지) → eslint --max-warnings 0 을 돈다. 남은 코드가 지운 견본을 부르면 여기서 깨진다.
-// 지우기 전에 개발 서버를 한 번 띄운 잎을 흉내 낸다 — 지우기 전 판의 타입(typegen 결과 — validator.ts가 모든 페이지 · 라우트를 가리킨다)을
-// `.next/dev/types`에 남긴 채 지운다. 개발 서버 타입이 타입 검사에 걸리면 지운 페이지를 찾지 못해 TS2307로 깨진다(backlog 76 — 잎 158766 실측)
-// node_modules는 이 레포 것을 링크로 쓴다(pnpm은 거치지 않는다 — 링크한 node_modules를 다시 깔려 든다). 임시 폴더는 끝에 지운다
-// 템플릿 모드(package.json name이 템플릿 이름)에서만 — 잎은 이미 지웠으므로 건너뛴다
+// 파생 시험(backlog 60) — 견본 화면을 걷은 빈 견본 앱(패키지 + 부품 목차 + 검토 막대)이 컴파일 · 린트를 통과하는가
+// 보일러플레이트의 파생 시험은 「체크리스트 6대로 템플릿 전용을 지운 빈 잎」을 쟀다(템플릿 모드에서만 — 이 레포는 잎이라 늘 건너뛰었다).
+// 이 레포에서 같은 목적: 견본 화면(템플릿 몫 — 웹 · 어드민 잎이 각자 제 화면으로 바꿀 것)을 지워도 남는 것(components/ · 부품 목차 app/(kui) ·
+// 검토 막대 app/_review · 앱 뿌리)이 견본 화면 · 견본 데이터를 부르지 않는가. 지우는 목록은 SAMPLE_SCREENS(아래) — 대장 registry.ts는 목차가
+// 부르므로 남기고 SCREENS를 빈 배열로 바꾼다(빈 잎의 대장)
+// 작업 트리(추적 + 무시되지 않은 새 파일)를 임시 폴더에 옮겨 지운 뒤 next typegen → tsc --noEmit(부수 효과 import까지) → eslint --max-warnings 0.
+// 지우기 전에 개발 서버를 한 번 띄운 잎을 흉내 낸다 — 지우기 전 판의 타입(typegen 결과)을 `.next/dev/types`에 남긴 채 지운다(backlog 76)
+// node_modules는 이 레포 것을 링크로 쓴다. 임시 폴더는 끝에 지운다
 // 사용: pnpm check:derive (gate에 들어 있다)
 import { execFileSync, spawnSync } from "node:child_process"
 import {
@@ -22,13 +23,17 @@ import {
 import os from "node:os"
 import path from "node:path"
 
-import { SAMPLE_CONTRACT, TEMPLATE_ONLY } from "./lib/template-only.mjs"
-
-const pkg = JSON.parse(readFileSync("package.json", "utf8"))
-if (pkg.name !== "fullstack-boilerplate-user-web") {
-  console.log("파생 시험 건너뜀 — 잎 모드(템플릿 전용은 이미 지웠다)")
-  process.exit(0)
-}
+// 견본 화면 · 견본 데이터(템플릿 몫) — 있는 것만 지운다(결정 97로 HTTP 목 API · lib/api가 걷히면 그 줄은 저절로 빠진다)
+const SAMPLE_SCREENS = [
+  "app/(sample)/screens",
+  "app/(sample)/_sample",
+  "app/api",
+  "lib/api",
+  "lib/mock",
+  "lib/screens",
+  "tests/screens",
+]
+const REGISTRY = "app/(sample)/_sample/registry.ts"
 
 const root = process.cwd()
 const dir = mkdtempSync(path.join(os.tmpdir(), "derive-"))
@@ -64,11 +69,21 @@ try {
     )
   }
 
-  const removed = [...TEMPLATE_ONLY, ...SAMPLE_CONTRACT].filter((f) =>
-    existsSync(path.join(dir, f))
-  )
+  const registry = readFileSync(path.join(dir, REGISTRY), "utf8")
+  const removed = SAMPLE_SCREENS.filter((f) => existsSync(path.join(dir, f)))
   for (const f of removed)
     rmSync(path.join(dir, f), { recursive: true, force: true })
+  // 빈 잎의 대장 — 꼴(타입)은 그대로, 줄만 0
+  const empty = registry.replace(
+    /export const SCREENS: ScreenEntry\[\] = \[[\s\S]*\]\s*$/,
+    "export const SCREENS: ScreenEntry[] = []\n"
+  )
+  if (empty === registry)
+    throw new Error(`${REGISTRY}의 SCREENS를 비우지 못했다 — 꼴이 바뀌었는가`)
+  mkdirSync(path.dirname(path.join(dir, REGISTRY)), { recursive: true })
+  writeFileSync(path.join(dir, REGISTRY), empty)
+  if (removed.length < 4)
+    throw new Error(`지운 곳이 ${removed.length} — 견본 화면 자리가 바뀌었는가`)
 
   const steps = [
     ["next typegen", bin("next"), ["typegen"]],
@@ -94,7 +109,7 @@ try {
   }
   if (!failures.length)
     console.log(
-      `파생 시험 통과 — 템플릿 전용 ${removed.length}곳을 지운 빈 잎(지우기 전 개발 서버 타입이 남은 채)에서 typegen · tsc · eslint(경고 0) 초록`
+      `파생 시험 통과 — 견본 화면 · 견본 데이터 ${removed.length}곳(${removed.join(" · ")})을 지우고 대장을 비운 빈 견본 앱(지우기 전 개발 서버 타입이 남은 채)에서 typegen · tsc · eslint(경고 0) 초록`
     )
 } catch (e) {
   failures.push(`실행 오류: ${e.message.split("\n")[0]}`)
@@ -104,7 +119,7 @@ try {
 
 if (failures.length) {
   console.error(
-    `파생 시험 실패 — 체크리스트 6대로 지운 빈 잎이 깨진다(남은 코드가 지운 견본을 부른다 — 목록은 scripts/lib/template-only.mjs)\n- ${failures.join("\n- ")}`
+    `파생 시험 실패 — 견본 화면을 지운 빈 견본 앱이 깨진다(패키지 · 부품 목차 · 검토 막대가 견본 화면 · 견본 데이터를 부른다 — 목록은 SAMPLE_SCREENS)\n- ${failures.join("\n- ")}`
   )
   process.exit(1)
 }

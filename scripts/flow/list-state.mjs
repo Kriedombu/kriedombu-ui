@@ -1,201 +1,114 @@
 // 동작 시험 — 목록 상태를 주소에 (backlog 17 · B4). check:flow가 scripts/flow/*.mjs를 모두 읽어 돌린다
-// 견본 /kit/list에서: 고르기 · 라디오 · 체크 · 정렬을 바꾸면 주소가 바뀌고(쪽 번호 · 상태 스위치 지움) 결과가 따라오는지,
-// 칩 · 걸린 조건 · 쪽 번호(링크)가 주소를 바꾸고 aria-current가 옮겨 가는지, 주소로 연 조건이 칸에 그대로 보이는지(새로고침 포함),
-// 자바스크립트 없이 검색 폼이 다른 조건을 지닌 채 ?q=로 가는지
-// 고르기 단추의 접근 이름은 「값 이름」 순서(react-aria: 고른 값 · 이름표 차례) — 이름으로 끝나는 것으로 찾는다
-// 견본 화면이 없으면(잎 — 견본을 지운 뒤) 건너뛴다
-export const name = "목록 상태 주소"
+// 보일러플레이트 /kit/list의 짝은 견본 화면1(상품 목록 — 101 useListQuery · 35 필터 칸 · 37 칩 · 41 Pagination). 1280에서:
+// 1. 필터 칸의 분류 · 재고 체크를 바꾸면 주소가 바뀌고(다른 조건은 남고 쪽 번호는 지움) 결과(칩 · 지금 고른 칸)가 따라온다
+// 2. 쪽 번호(링크)가 주소를 바꾸고 aria-current가 옮겨 간다
+// 3. 주소로 연 조건이 칸 · 칩에 그대로 보인다(새로고침 포함)
+// 4. 자바스크립트 없이 검색 칸이 다른 조건을 지닌 채 ?q=로 간다(검색 칸이 GET 폼일 때 — 아니면 까닭을 돌려준다)
+import { screens } from "../lib/paths.mjs"
 
-const PATH = "/kit/list"
+export const name = "목록 상태 = 주소"
 
 export async function run({ browser, base }) {
-  const failures = []
-  const step = async (what, fn) => {
-    try {
-      await fn()
-    } catch (e) {
-      failures.push(`${what}: ${e.message.split("\n")[0]}`)
-    }
-  }
-
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
-  const search = () =>
-    decodeURIComponent(new URL(page.url()).search) || "(조건 없음)"
-  const waitParams = (pred, what) =>
+  const target = screens().find((s) => s.slug === "screen-1")
+  if (!target) throw new Error("견본 화면 대장에 화면1(screen-1)이 없다")
+  const PATH = target.path
+  const q = (page, k) => new URL(page.url()).searchParams.get(k)
+  const chips = (page) =>
     page
-      .waitForURL((u) => pred(u.searchParams), { timeout: 10000 })
-      .catch(() => {
-        throw new Error(`${what} — 지금 주소 ${search()}`)
-      })
-  const cards = page.locator("[data-slot=item-card]")
-  // 결과가 조건을 따라왔나 — 카드 글이 모두 맞을 때까지 기다린다
-  const resultsMatch = async (text, what) => {
-    for (let i = 0; i < 40; i++) {
-      const all = await cards.allInnerTexts()
-      if (all.length && all.every((t) => t.includes(text))) return
-      await page.waitForTimeout(150)
-    }
-    throw new Error(`${what} — 결과 카드가 「${text}」로 바뀌지 않았다`)
-  }
-
+      .locator("[data-slot=filter-chips]")
+      .first()
+      .innerText()
+      .catch(() => "")
+  let note
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   try {
-    const res = await page.goto(`${base}${PATH}?page=2&state=empty`, {
-      waitUntil: "load",
+    // 2. 쪽 번호
+    const res = await page.goto(base + PATH, { waitUntil: "load" })
+    if (!res || res.status() >= 400)
+      throw new Error(`${PATH} 응답 ${res?.status()}`)
+    const pager = page.locator("[data-slot=pagination]").first()
+    const p2 = pager.locator('a[href*="page=2"]').first()
+    await p2.click()
+    await page.waitForURL((u) => u.searchParams.get("page") === "2", {
+      timeout: 5000,
     })
-    if (res?.status() === 404) return "견본 없음 — 건너뜀"
-
-    await step("고르기", async () => {
-      await page.getByRole("button", { name: /위치$/ }).click()
-      await page.getByRole("option", { name: "부산" }).click()
-      await waitParams(
-        (p) => p.get("place") === "busan" && !p.has("page") && !p.has("state"),
-        "위치 → 부산: place=busan이고 쪽 번호 · 상태 스위치가 지워져야"
+    await page.waitForTimeout(300)
+    const cur = await pager
+      .locator('[aria-current="page"]')
+      .evaluateAll((as) => as.map((a) => a.textContent.trim()))
+    if (!cur.some((t) => t.includes("2")))
+      throw new Error(
+        `2쪽으로 옮겼는데 aria-current가 2가 아니다(${cur.join(",")})`
       )
-      await resultsMatch("부산", "위치 → 부산")
-    })
 
-    await step("라디오", async () => {
-      await page
-        .getByRole("radiogroup", { name: "상태" })
-        .locator("label")
-        .filter({ hasText: "신청 가능" })
-        .click()
-      await waitParams(
-        (p) => p.get("status") === "open" && p.get("place") === "busan",
-        "상태 → 신청 가능: status=open(위치는 그대로)"
+    // 1. 분류 — 쪽 번호를 지우고 칩이 따라온다
+    const aside = page.locator("[data-slot=filter-panel]").first()
+    const catLink = aside.locator('a[href*="cat="]').first()
+    const cat = new URL(
+      await catLink.getAttribute("href"),
+      base
+    ).searchParams.get("cat")
+    await catLink.click()
+    await page.waitForURL((u) => u.searchParams.get("cat") === cat, {
+      timeout: 5000,
+    })
+    await page.waitForTimeout(300)
+    if (q(page, "page"))
+      throw new Error(
+        `분류를 바꿨는데 쪽 번호(page=${q(page, "page")})가 남았다`
       )
-      await resultsMatch("신청 가능", "상태 → 신청 가능")
+    const c1 = await chips(page)
+    if (!c1.trim()) throw new Error("분류를 걸었는데 칩이 없다")
+    // 재고 체크 — 분류는 남는다
+    const stockLink = aside.locator('a[href*="stock=1"]').first()
+    await stockLink.click()
+    await page.waitForURL((u) => u.searchParams.get("stock") === "1", {
+      timeout: 5000,
     })
+    if (q(page, "cat") !== cat)
+      throw new Error("재고를 걸었는데 분류 조건이 사라졌다")
+    await page.waitForTimeout(300)
+    const c2 = await chips(page)
+    if (c2 === c1) throw new Error("재고를 걸었는데 칩이 그대로다")
 
-    await step("체크 · 스크롤 그대로", async () => {
-      // 조금 내려 둔 채 바꾼다 — router.replace(…, { scroll: false })면 보던 자리에 머문다
-      // (고르기 · 정렬로 재지 않는다 — 펼친 목록이 포커스를 받으며 화면을 스스로 옮긴다: 실측 240 → 300px)
-      await page.evaluate(() => window.scrollTo(0, 240))
-      const before = await page.evaluate(() => window.scrollY)
-      await page.locator("label").filter({ hasText: "자리 남은 것만" }).click()
-      await waitParams((p) => p.get("left") === "1", "자리 남은 것만: left=1")
-      await page.waitForTimeout(400)
-      const after = await page.evaluate(() => window.scrollY)
-      if (Math.abs(after - before) > 8)
-        throw new Error(
-          `체크를 바꾸자 스크롤이 ${before} → ${after}px — 보던 자리에 머물러야(scroll: false)`
-        )
-    })
+    // 3. 새로고침 — 같은 칩 · 지금 고른 칸
+    await page.reload({ waitUntil: "load" })
+    await page.waitForTimeout(300)
+    if ((await chips(page)) !== c2) throw new Error("새로고침 뒤 칩이 다르다")
+    const current = await aside
+      .locator('[aria-current], [aria-checked="true"], [data-current]')
+      .count()
+    if (!current)
+      throw new Error("주소로 연 조건이 필터 칸에 고른 것으로 보이지 않는다")
 
-    await step("정렬", async () => {
-      await page.getByRole("button", { name: /정렬$/ }).click()
-      await page.getByRole("option", { name: "이름순" }).click()
-      await waitParams(
-        (p) => p.get("sort") === "title",
-        "정렬 → 이름순: sort=title"
-      )
-    })
-
-    await step("링크 칩", async () => {
-      const chips = page.getByRole("navigation", { name: "분류" })
-      await chips.getByRole("link", { name: "분류 나" }).click()
-      await waitParams(
-        (p) => p.get("category") === "b" && p.get("place") === "busan",
-        "칩 분류 나: category=b(다른 조건은 그대로)"
-      )
-      await chips
-        .locator('a[aria-current="true"]')
-        .filter({ hasText: "분류 나" })
-        .waitFor({ timeout: 5000 })
-        .catch(() => {
-          throw new Error('고른 칩 「분류 나」에 aria-current="true"가 없다')
-        })
-      const current = await chips.locator('a[aria-current="true"]').count()
-      if (current !== 1)
-        throw new Error(`aria-current="true" 칩이 ${current}개 — 하나여야`)
-    })
-
-    await step("적용된 필터", async () => {
-      const list = page.locator("[data-slot=active-filters] ul")
-      await list.waitFor({ timeout: 5000 })
-      const n = await list.locator("li").count()
-      if (n !== 4)
-        throw new Error(
-          `적용된 필터가 ${n}개 — 분류 · 위치 · 상태 · 자리 남은 것만 넷이어야`
-        )
-      await list.getByRole("link", { name: /위치: 부산/ }).click()
-      await waitParams(
-        (p) => !p.has("place") && p.get("category") === "b",
-        "위치 필터 해제: place만 지워져야"
-      )
-    })
-
-    await step("링크 페이지 번호", async () => {
-      await page.goto(base + PATH, { waitUntil: "load" })
-      const pager = page.getByRole("navigation", { name: "페이지 이동" })
-      await pager.getByRole("link", { name: "2페이지" }).click()
-      await waitParams((p) => p.get("page") === "2", "2페이지: page=2")
-      await pager
-        .locator('a[aria-current="page"]')
-        .filter({ hasText: "2" })
-        .waitFor({ timeout: 5000 })
-        .catch(() => {
-          throw new Error('2페이지 링크에 aria-current="page"가 없다')
-        })
-    })
-
-    await step("주소로 연 조건 · 새로고침", async () => {
-      await page.goto(`${base}${PATH}?place=busan&status=soon&sort=applied`, {
-        waitUntil: "load",
-      })
-      for (const round of ["처음", "새로고침 뒤"]) {
-        if (round !== "처음") await page.reload({ waitUntil: "load" })
-        const place = await page
-          .getByRole("button", { name: /위치$/ })
-          .innerText()
-        const sort = await page
-          .getByRole("button", { name: /정렬$/ })
-          .innerText()
-        const soon = await page
-          .getByRole("radio", { name: "신청 예정" })
-          .isChecked()
-        if (!place.includes("부산") || !sort.includes("신청 많은 순") || !soon)
-          throw new Error(
-            `${round}: 칸이 주소와 다르다(위치 「${place.trim()}」 · 정렬 「${sort.trim()}」 · 신청 예정 ${soon})`
-          )
-      }
-    })
-  } finally {
-    await page.close()
-  }
-
-  // 자바스크립트 없이 — 검색 폼이 다른 조건(hidden)을 지닌 채 간다
-  await step("자바스크립트 없이 검색", async () => {
+    // 4. 자바스크립트 없이 검색
     const ctx = await browser.newContext({
-      javaScriptEnabled: false,
       viewport: { width: 1280, height: 900 },
+      javaScriptEnabled: false,
     })
+    const nojs = await ctx.newPage()
     try {
-      const p = await ctx.newPage()
-      await p.goto(`${base}${PATH}?category=b&sort=title&page=2`, {
-        waitUntil: "load",
-      })
-      const field = p.getByRole("searchbox", { name: "항목 검색" })
-      await field.fill("항목 1")
-      await field.press("Enter")
-      await p
-        .waitForURL(
-          (u) =>
-            u.searchParams.get("q") === "항목 1" &&
-            u.searchParams.get("category") === "b" &&
-            u.searchParams.get("sort") === "title" &&
-            !u.searchParams.has("page"),
-          { timeout: 10000 }
-        )
-        .catch(() => {
-          throw new Error(
-            `?q=항목 1 · category=b · sort=title(쪽 번호 없이)로 가야 — 지금 ${decodeURIComponent(new URL(p.url()).search)}`
-          )
+      await nojs.goto(`${base}${PATH}?cat=${cat}`, { waitUntil: "load" })
+      const form = nojs
+        .locator("form:has(input[type=search]), form[role=search]")
+        .first()
+      if (!(await form.count())) {
+        note =
+          "자바스크립트 없이 검색 — 검색 칸이 GET 폼이 아니다(19 SearchField는 바로 검색 — 101 useInstantSearch). 4는 대상 없음"
+      } else {
+        await form.locator("input:not([type=hidden])").first().fill("박스")
+        await form.locator("input:not([type=hidden])").first().press("Enter")
+        await nojs.waitForURL((u) => u.searchParams.get("q") === "박스", {
+          timeout: 5000,
         })
+        if (new URL(nojs.url()).searchParams.get("cat") !== cat)
+          throw new Error("자바스크립트 없이 검색했는데 분류 조건이 사라졌다")
+      }
     } finally {
       await ctx.close()
     }
-  })
-
-  if (failures.length) throw new Error(failures.join(" / "))
+  } finally {
+    await page.close()
+  }
+  return note
 }

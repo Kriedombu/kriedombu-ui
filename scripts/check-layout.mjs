@@ -1,63 +1,59 @@
-// 레이아웃 게이트 — "반응형 = 폭마다 레이아웃이 바뀐다"를 수치로 막는다.
-// "가로 스크롤 없음"만 보면 폰 폭 한 줄 화면도 통과한다. 그래서 다섯 가지를 같이 본다.
+// 레이아웃 게이트 — "반응형 = 폭마다 레이아웃이 바뀐다"를 수치로 막는다. 대상은 이 레포의 견본 앱(scripts/lib/paths.mjs):
+//   목차 첫 화면(/) · 견본 화면 대장(registry.ts)의 화면 · 틀 · 부품 목차의 부품 쪽(/parts/<slug>)
+//   틀은 셋이다 — 웹 셸(data-demo="web": 80 StickyHeader + NavLinks · NavDrawer + 82) · 어드민 셸(data-demo="admin": 81 SideNav + 상단바) ·
+//   셸 밖(data-demo="bare": 로그인 · 안내 한 장). 부품 쪽은 셸이 없다(견본 칸만). 셸에 걸리는 줄은 그 셸이 있는 쪽에서만 잰다
 //   1. 모든 폭에서 가로 넘침이 없다 (WCAG 2.2 SC 1.4.10 Reflow — 최소 요건)
-//   2. 1280px에서 본문 컨테이너가 넓게 쓰인다 — 데스크톱에서 모바일 한 줄 레이아웃이면 실패
-//   3. 내비게이션이 폭에 맞게 바뀐다 — 넓으면 가로 메뉴, 좁으면 메뉴 버튼. 가로 메뉴의 지금 있는 곳(aria-current)은 하나 이하
-//   4. 좁은 폭의 서랍 메뉴 — 링크마다: 누르면 서랍이 닫히고, 도착 화면에서 다시 열면 그 링크만 aria-current="page"(가로 메뉴도 그 링크만)
-//      (backlog 10 · B2 — 쿼리가 붙은 메뉴(「/목록?상태=열림」)에서 쿼리 없는 같은 경로 메뉴가 켜지던 결함을 잡으려고 첫 링크에서 넓혔다 · backlog 45)
-//   5. 불러올 때 브라우저 오류(pageerror)가 없다 — 화면이 죽으면 Next 오류 화면을 재고 다른 검사가 통과해 버린다(실측: 넘김 줄)
-//   7. 필터 서랍 상태 스위치(?state=filters — 프리셋 견본 목록) — 360은 아래 서랍이 열리고, 1280은 아래 서랍이 열리지 않는다
-//      (넓은 폭은 오른쪽 서랍이거나 서랍 없이 왼쪽 칸 — 폭마다 다른 서랍을 두고 감춘 쪽까지 열던 결함 · backlog 49)
-//   8. 고정 머리글(data-slot=site-header · backlog 36 · D55-① · 납품 조건 4-7) —
-//      ① 360 · 1280에서 스크롤 뒤 머리글이 화면 위(top 0)에 남고 높이가 줄어든다(경로마다 — 짧아 스크롤이 안 되는 화면은 건너뛰고, 폭마다 잰 곳이 하나는 있어야)
-//         + 양옆 — 360(틀이 화면을 꽉 채움)은 얇아진 머리글의 양옆 여백이 8px, 1280(바깥 여백 있음)은 머리글 내용이 옆으로 움직이지 않는다
-//      ② Tab으로 앞으로 · Shift+Tab으로 뒤로 돌며 초점 요소가 머리글 밑에 통째로 숨지 않는다(WCAG 2.2 SC 2.4.11 — scroll-padding-top)
-//      ③ 200% 확대(1280 × 900 창 → 640 × 450 CSS px)에서 얇아진 머리글이 화면 높이의 20% 이하 — 표준에 수치가 없어 정한 값(추정 아님 · 정한 기준)
-//      ④ 움직임 줄이기(prefers-reduced-motion)면 머리글 · 얇아지는 칸에 전환이 없다
-//   9. 맨 위로 떠 있는 단추(data-slot=back-to-top · backlog 37 · D55-② · 납품 조건 4-8) —
-//      ① 360 · 1280 경로마다 맨 위에서는 없고, 한 화면 넘게 내리면 보인다(짧은 화면은 건너뛰고, 폭마다 잰 곳이 하나는 있어야)
-//      ② 24 × 24 CSS px 이상(SC 2.5.8) · 접근 이름이 한국어 ③ 맨 아래에서 다른 누르는 요소를 가리지 않고(겹친 곳의 맨 위가 단추면 가림),
-//         중간에서 떠 있는 · 고정된 누르는 요소를 가리지 않는다 ④ Tab으로 닿고, Enter로 맨 위 + 초점이 본문 첫머리(<main>)
-//      ⑤ 알림(토스트)이 떠도 상자가 겹치지 않는다(360 · 1280 — /kit/feedback의 알림 단추) ⑥ 서랍 · 확인 창이 열리면 상자가 겹치지 않는다(360 메뉴 서랍)
-//      ⑦ 잎의 아래 고정 행동 막대([data-float-avoid])가 생겨도 상자가 겹치지 않는다(360 · 1280 — 템플릿에는 막대가 없어 시험이 막대를 넣는다)
-//   6. 응답이 200대다 — 경로가 없으면 404 화면(셸 + Container)을 재고 넘침 · 폭 검사가 통과해 버린다.
-//      경로는 대장(lib/presets/registry.json)에서도 만들어지므로(backlog 30 · B39) 대장의 틀린 경로를 여기서 막는다
+//   2. 1280px에서 본문이 넓게 쓰인다 — main이 960 이상이고, 견본 화면 · 틀의 본문 Container(93)는 제 크기(data-size: page 1200 · wide 880 ·
+//      text 688 · form 448 · full)만큼 실제로 넓다(데스크톱에서 모바일 한 줄 레이아웃이면 실패)
+//   3. 이동이 폭에 맞게 바뀐다 — 셸 칸 폭이 data-wide-from(768 · 1024) 이상이면 가로 메뉴(nav-links) · 옆 막대(side-nav)가 보이고 메뉴 단추가 없다.
+//      아래면 거꾸로. 가로 메뉴 · 옆 막대의 지금 있는 곳(aria-current="page")은 하나 이하
+//   4. 좁은 폭의 서랍 메뉴(웹 NavDrawer · 어드민 SideNav.Trigger) — 링크마다: 누르면 서랍이 닫히고, 도착 화면에서 다시 열면 그 링크만 aria-current="page"
+//      (가로 메뉴 · 옆 막대도 그 링크만) — backlog 10 · B2 · 45
+//   5. 불러올 때 브라우저 오류(pageerror)가 없다 — 화면이 죽으면 Next 오류 화면을 재고 다른 검사가 통과해 버린다
+//   6. 응답이 200대다 — 경로가 없으면 404 화면을 재고 넘침 · 폭 검사가 통과해 버린다(대장의 틀린 주소를 여기서 막는다)
+//   7. 필터 서랍(36 FilterDrawer가 있는 화면 — 화면1) — 360은 단추가 보이고 누르면 「필터」 창이 하나 열린다, 1280은 단추가 감춰지고(왼쪽 칸 필터)
+//      「필터」 창이 열리지 않는다(폭마다 다른 서랍을 두고 감춘 쪽까지 열던 결함 · backlog 49). 보일러플레이트의 ?state=filters 스위치는 이 레포에 없어 단추로 연다
+//   8. 고정 머리글(웹 80 [data-slot=site-header] · 어드민 상단바 [data-slot=top-bar] · backlog 36 · 납품 조건 4-7) —
+//      ① 360 · 1280에서 스크롤 뒤 머리글이 화면 위(top 0)에 남는다(짧아 스크롤이 안 되는 화면은 건너뛰고, 폭마다 잰 곳이 하나는 있어야).
+//         웹 머리글은 높이가 줄고 양옆 — 360은 얇아진 머리글 안쪽 여백 8px, 1280은 내용이 옆으로 움직이지 않는다(05 60·70-10).
+//         어드민 상단바는 높이가 그대로다(05 60·70-4 — 머리글과 같은 식의 고정 높이)
+//      ② Tab으로 앞으로 · Shift+Tab으로 뒤로 돌며 초점 요소가 머리글 밑에 통째로 숨지 않는다(WCAG 2.2 SC 2.4.11)
+//      ③ 200% 확대(640 × 450 CSS px)에서 내린 뒤 머리글이 화면 높이의 20% 이하 — 정한 값
+//      ④ 움직임 줄이기면 머리글 · 안쪽 칸에 전환이 없다
+//      ② · ③ · ④는 틀마다(웹 · 어드민) 대장 앞의 두 화면에서
+//   9. 맨 위로 떠 있는 단추(10 BackToTop [data-slot=back-to-top] — 견본 화면은 쓰지 않아 부품 쪽 /parts/back-to-top에서 잰다 · backlog 37) —
+//      ① 360 · 1280 맨 위에서는 없고, 한 화면 넘게 내리면 보인다 ② 24 × 24 이상(SC 2.5.8) · 접근 이름이 한국어 ③ 맨 아래에서 다른 누르는 요소를
+//      가리지 않고, 중간에서 떠 있는 누르는 요소를 가리지 않는다 ④ Tab으로 닿고 Enter면 맨 위 + 초점이 <main> ⑤ 알림(토스트)이 떠도 상자가
+//      겹치지 않는다(쪽의 「알림」 단추) ⑥ 서랍 · 확인 창이 열리면 겹치지 않는다(같은 쪽에 메뉴 서랍 단추가 있을 때 — 없으면 「대상 없음」을 찍는다)
+//      ⑦ 아래 고정 행동 막대([data-float-avoid])가 생겨도 겹치지 않는다(시험이 막대를 넣는다)
+// 환경: LAYOUT_PATHS(쉼표 — 그것만) · SCREENS · PARTS(대장을 좁힘) · LAYOUT_PART=k/n(경로를 n몫으로 나눈 k번째 — 모든 몫이 0이어야 통과)
 // 사용: pnpm build 뒤 `pnpm check:layout` (next start를 빈 포트에 스스로 띄우고 끈다 — scripts/lib/server.mjs)
-// 브라우저가 없으면: pnpm exec playwright install chromium
-
 import { chromium } from "playwright"
 
-import { gateUser, logIn } from "./lib/login.mjs"
-import { layoutPaths, presetSamples, presetStatePaths } from "./lib/paths.mjs"
+import { layoutPaths, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
-// 검사할 경로 — scripts/paths/*.json(파생 레포는 주요 페이지를 그 파일에 더한다) + 프리셋 대장의 견본 화면 넷 · LAYOUT_PATHS가 있으면 그것
-// + 프리셋 견본 첫 화면의 보조 칸 오류 상태(?state=aux-error — 그 칸만 오류 글로 바뀐 배치도 폭마다 잰다 · backlog 43)
-const PATHS = [
-  ...new Set([
-    ...layoutPaths(),
-    ...(process.env.LAYOUT_PATHS
-      ? []
-      : presetSamples()
-          .flatMap(presetStatePaths)
-          .filter((p) => p.endsWith("?state=aux-error"))),
-  ]),
-]
+const PATHS = share(layoutPaths(), "LAYOUT_PART")
+const SCREEN_PATHS = new Set(
+  process.env.LAYOUT_PATHS ? [] : screens().map((s) => s.path)
+)
 const WIDTHS = [360, 768, 1280]
-const DESKTOP_MIN_CONTAINER = 960 // 1280px에서 본문 컨테이너 최소 폭
-const HEADER = "[data-slot=site-header]"
-const ZOOM_MAX_RATIO = 0.2 // 200% 확대에서 얇아진 머리글 높이 / 화면 높이 상한(8-③)
+const DESKTOP_MIN_MAIN = 960 // 1280px에서 main 최소 폭
+const SIZE_MAX = { page: 1200, wide: 880, text: 688, form: 448, full: Infinity }
+const HEADER = "[data-slot=site-header], [data-slot=top-bar]"
+const NAV_WIDE = "[data-slot=nav-links], [data-slot=side-nav]"
+const NAV_NARROW = "[data-slot=nav-drawer], [data-slot=side-nav-trigger]"
+const ZOOM_MAX_RATIO = 0.2 // 200% 확대에서 내린 뒤 머리글 높이 / 화면 높이 상한(8-③)
 
 const failures = []
+const notes = []
 const seenMenus = new Set() // 잰 서랍 메뉴(링크 묶음)
+const frameOf = new Map() // 경로 → web · admin · bare · parts
 const server = await startServer("LAYOUT_PORT")
 const BASE = server.base
-const USER = gateUser()
 
-/** 새 페이지 — 견본 사용자로 시험 로그인한 맥락에서(목은 쿠키가 없으면 손님이다 · backlog 55). 닫으면 맥락째 닫는다 */
-async function newPage(browser, viewport) {
-  const ctx = await browser.newContext({ viewport })
-  await logIn(ctx, BASE, USER)
+async function newPage(browser, viewport, extra = {}) {
+  const ctx = await browser.newContext({ viewport, locale: "ko-KR", ...extra })
   const page = await ctx.newPage()
   const close = page.close.bind(page)
   page.close = async () => {
@@ -67,63 +63,97 @@ async function newPage(browser, viewport) {
   return page
 }
 
-// 4. 서랍 메뉴 — 같은 메뉴(링크 묶음)는 한 번만 잰다. 경로마다 머리글이 다를 수 있어(프리셋) 경로마다 열어 보고 새 묶음이면 잰다
-//    이 사이트의 페이지 링크마다(바깥 주소 · #해시 링크는 건너뛴다) 차례로 누른다 — 지금 페이지가 아닌 첫 링크부터 한 바퀴 돌아
-//    늘 다른 화면으로 옮겨 간다(도착 화면에서 aria-current가 옮겨 갔는지 보려고). 도착 화면에서는 서랍 메뉴와
-//    가로 메뉴(좁은 폭에서는 감춰졌지만 문서에 있다) 모두 그 링크만 aria-current="page"여야 한다
-//    페이지를 새로 불러오면(없는 페이지 404 · next/link가 아닌 링크) 서랍이 저절로 사라져 닫힘을 잴 수 없다 — 그것도 실패로 적는다
-//    (실측: Next는 없는 경로로 옮길 때 페이지를 새로 불러온다 — 자리표시 메뉴가 없는 페이지를 가리키면 이 검사가 헛돈다)
+/** 보이는 메뉴 단추(웹 서랍 · 어드민 옆 막대 서랍) */
+const menuTrigger = (page) =>
+  page
+    .locator(
+      "[data-slot=nav-drawer] button, [data-slot=side-nav-trigger] button, button[data-slot=side-nav-trigger]"
+    )
+    .filter({ visible: true })
+    .first()
+
+// 4. 서랍 메뉴 — 같은 메뉴(링크 묶음)는 한 번만 잰다. 링크마다(바깥 주소 · #해시 링크는 건너뛴다) 지금 페이지가 아닌 첫 링크부터 한 바퀴 돌아
+//    늘 다른 화면으로 옮겨 간다. 도착 화면에서는 서랍 메뉴와 가로 메뉴 · 옆 막대(좁은 폭에서는 감춰졌지만 문서에 있다) 모두 그 링크만 aria-current
+//    페이지를 새로 불러오면(없는 페이지 404 · Next 이동이 아닌 링크) 서랍이 저절로 사라져 닫힘을 잴 수 없다 — 그것도 실패로 적는다
 async function checkMenuDrawer(browser, path, seen) {
   const at = `${path} @ 360px 서랍 메뉴`
   const page = await newPage(browser, { width: 360, height: 900 })
   try {
     await page.goto(BASE + path, { waitUntil: "load" })
-    const trigger = page
-      .locator("[data-slot=site-nav-mobile-trigger]")
-      .filter({ visible: true })
-      .first()
-    if (!(await trigger.count())) return // 메뉴 단추가 없으면 3번 검사가 이미 적는다
-    const menu = page.locator("[data-slot=site-nav-mobile]")
-    await trigger.click()
-    await menu.waitFor({ state: "visible", timeout: 5000 })
-    const links = await menu.locator("a[href]").evaluateAll((as) =>
-      as.map((a) => ({
-        href: a.getAttribute("href"),
-        same: a.origin === location.origin && !a.hash,
-        here: a.pathname === location.pathname && a.search === location.search,
-      }))
-    )
+    const trigger = menuTrigger(page)
+    if (!(await trigger.count())) return // 셸이 없거나 단추가 없으면 3번 검사가 이미 적는다
+    const menu = page.getByRole("dialog").first()
+    // 접힌 묶음(옆 막대의 하위 메뉴 — 81 Disclosure)을 모두 펼쳐 링크를 다 보이게 한다
+    const expand = async () => {
+      for (let i = 0; i < 10; i++) {
+        const closed = menu
+          .locator('[aria-expanded="false"]')
+          .filter({ visible: true })
+        if (!(await closed.count())) return
+        await closed.first().click()
+        await page.waitForTimeout(150)
+      }
+    }
+    const open = async () => {
+      await menuTrigger(page).click()
+      await menu.waitFor({ state: "visible", timeout: 5000 })
+      await page.waitForTimeout(300)
+      await expand()
+    }
+    await open()
+    const linksOf = () =>
+      menu.locator("a[href]").evaluateAll((as) =>
+        as
+          .filter((a) => a.getClientRects().length)
+          .map((a) => ({
+            href: a.getAttribute("href"),
+            same: a.origin === location.origin && !a.hash,
+          }))
+      )
+    const links = await linksOf()
     if (!links.length) {
-      failures.push(`${at}: 서랍 안 메뉴에 링크가 없다`)
+      failures.push(`${at}: 서랍 안 메뉴에 보이는 링크가 없다`)
       return
     }
     const key = links.map((l) => l.href).join(" ")
     if (seen.has(key)) return
     seen.add(key)
-    const pages = links.map((l, i) => i).filter((i) => links[i].same)
-    if (!pages.length) {
+    const hrefs = [...new Set(links.filter((l) => l.same).map((l) => l.href))]
+    if (!hrefs.length) {
       failures.push(`${at}: 서랍 안 메뉴에 이 사이트의 페이지 링크가 없다`)
       return
     }
-    // 지금 페이지가 아닌 첫 링크부터 한 바퀴 — [다른 곳, …, 끝, 처음, …]
+    const here = (h) => {
+      const t = new URL(h, BASE)
+      const n = new URL(page.url())
+      return t.pathname === n.pathname && t.search === n.search
+    }
     const from = Math.max(
       0,
-      pages.findIndex((i) => !links[i].here)
+      hrefs.findIndex((h) => !here(h))
     )
-    const order = [...pages.slice(from), ...pages.slice(0, from)]
+    const order = [...hrefs.slice(from), ...hrefs.slice(0, from)]
     const currentOf = (sel) =>
       page
-        .locator(`${sel} a[aria-current="page"]`)
-        .evaluateAll((as) => as.map((a) => a.getAttribute("href")))
-    // 서랍은 열린 채로 시작하고, 링크마다 도착 화면에서 다시 연 채로 다음 링크를 누른다
-    for (const index of order) {
-      const { href } = links[index]
+        .locator(
+          sel
+            .split(", ")
+            .map((x) => `${x} a[aria-current="page"]`)
+            .join(", ")
+        )
+        .evaluateAll((as) => [
+          ...new Set(as.map((a) => a.getAttribute("href"))),
+        ])
+    for (const href of order) {
+      if (here(href)) continue
       const target = new URL(href, BASE)
-      const now = new URL(page.url())
-      if (now.pathname === target.pathname && now.search === target.search)
-        continue // 지금 화면 — 옮겨 가지 않는다
+      const link = menu.locator(`a[href="${href}"]`).filter({ visible: true })
+      if (!(await link.count())) {
+        failures.push(`${at}: 링크(${href})가 다시 연 서랍에 보이지 않는다`)
+        return
+      }
       await page.evaluate(() => (window.__layoutGateMark = true))
-      await menu.locator("a[href]").nth(index).click()
+      await link.first().click()
       await page.waitForURL(
         (u) => u.pathname === target.pathname && u.search === target.search,
         { timeout: 10000, waitUntil: "commit" }
@@ -134,11 +164,13 @@ async function checkMenuDrawer(browser, path, seen) {
         .catch(() => false)
       if (!sameDocument) {
         failures.push(
-          `${at}: 링크(${href})가 페이지를 새로 불러왔다 — 없는 페이지(404)를 가리키거나 next/link가 아니다. 서랍이 닫히는지 잴 수 없다`
+          `${at}: 링크(${href})가 페이지를 새로 불러왔다 — 없는 페이지(404)를 가리키거나 Next 이동이 아니다. 서랍이 닫히는지 잴 수 없다`
         )
         return
       }
-      const closed = await menu
+      const closed = await page
+        .getByRole("dialog")
+        .first()
         .waitFor({ state: "hidden", timeout: 3000 })
         .then(() => true)
         .catch(() => false)
@@ -148,12 +180,20 @@ async function checkMenuDrawer(browser, path, seen) {
         )
         return
       }
-      await trigger.click()
-      await menu.waitFor({ state: "visible", timeout: 5000 })
+      await page.waitForTimeout(200)
+      // 셸 밖 화면(로그인 · 안내 한 장)으로 옮겼으면 메뉴가 없다 — 처음 화면으로 돌아가 다음 링크를 잰다
+      if (!(await menuTrigger(page).count())) {
+        await page.goto(BASE + path, { waitUntil: "load" })
+        await open()
+        continue
+      }
+      await open()
       for (const [name, sel] of [
-        ["서랍 메뉴", "[data-slot=site-nav-mobile]"],
-        ["가로 메뉴", "header [data-slot=site-nav-desktop]"],
+        ["서랍 메뉴", "[role=dialog]"],
+        ["가로 메뉴 · 옆 막대", NAV_WIDE],
       ]) {
+        const exists = await page.locator(sel).count()
+        if (!exists) continue
         const current = await currentOf(sel)
         if (current.length !== 1 || current[0] !== href)
           failures.push(
@@ -168,15 +208,14 @@ async function checkMenuDrawer(browser, path, seen) {
   }
 }
 
-// 8-① 고정 머리글 — 지금 페이지를 내려 머리글의 자리 · 높이를 잰다. 짧은 화면(더 내릴 곳이 200px 미만)은 null(건너뜀)
-//      내린 채로 둔다 — 쓰는 쪽은 이 뒤에 페이지를 닫는다
+// 8-① 고정 머리글 — 지금 페이지를 내려 머리글의 자리 · 높이를 잰다. 짧은 화면(더 내릴 곳이 200px 미만)은 null(건너뜀). 내린 채로 둔다
 async function measureStickyHeader(page) {
   return page.evaluate(async (sel) => {
     const header = document.querySelector(sel)
     if (!header) return { missing: true }
     const before = header.getBoundingClientRect().height
-    // 양옆 — 머리글 틀(Container)의 여백 · 첫 링크(로고)의 왼쪽 끝
-    const frame = header.querySelector(':scope > [data-slot="container"]')
+    // 양옆 — 웹 머리글의 안쪽 칸(.kui-site-header-in)의 여백 · 첫 링크(로고)의 왼쪽 끝
+    const frame = header.querySelector(":scope > .kui-site-header-in")
     const side = () =>
       frame && {
         padLeft: parseFloat(getComputedStyle(frame).paddingLeft),
@@ -187,9 +226,10 @@ async function measureStickyHeader(page) {
     const room = document.documentElement.scrollHeight - window.innerHeight
     if (room < 200) return null
     window.scrollTo(0, Math.min(400, room))
-    await new Promise((r) => setTimeout(r, 300)) // 얇아지는 전환(150ms)이 끝난 자리
+    await new Promise((r) => setTimeout(r, 400)) // 얇아지는 전환(200ms)이 끝난 자리
     const box = header.getBoundingClientRect()
     return {
+      shrinks: header.matches("[data-slot=site-header]"),
       before,
       after: box.height,
       top: box.top,
@@ -200,9 +240,7 @@ async function measureStickyHeader(page) {
 }
 const stickyMeasured = { 360: 0, 1280: 0 }
 
-// 8-② 초점이 머리글 밑에 숨지 않는다 — Tab으로 앞으로 STEPS번, Shift+Tab으로 뒤로 STEPS번. 초점 요소마다 머리글 아래 · 화면 안에 보이는 부분이
-//      없으면(통째로 가림 — SC 2.4.11) 실패. 머리글 안 · 떠 있는(fixed) 요소 · 대화 상자 안은 재지 않는다
-//      뒤로 돌 때가 잡는 자리다 — 위에 있던 요소를 화면 위 끝으로 끌어와 머리글 밑에 둔다(scroll-padding-top이 없으면)
+// 8-② 초점이 머리글 밑에 숨지 않는다 — Tab STEPS번 · Shift+Tab STEPS번. 머리글 안 · 떠 있는(fixed) 요소 · 대화 상자 안은 재지 않는다
 const FOCUS_STEPS = 40
 let focusChecked = 0
 async function checkFocusObscured(browser, path, width) {
@@ -263,17 +301,16 @@ async function checkFocusObscured(browser, path, width) {
   }
 }
 
-// 8-③ 200% 확대 — 1280 × 900 창을 200%로 키운 화면(640 × 450 CSS px). 내린 뒤 머리글이 위에 남고 화면 높이의 ZOOM_MAX_RATIO 이하
-// 8-④ 움직임 줄이기 — 머리글과 그 안 Container에 걸린 전환 시간이 0
+// 8-③ 200% 확대 — 640 × 450 CSS px. 내린 뒤 머리글이 위에 남고 화면 높이의 ZOOM_MAX_RATIO 이하
+// 8-④ 움직임 줄이기 — 머리글과 그 안쪽 칸에 걸린 전환 시간이 0
 let zoomChecked = 0
 async function checkZoomAndMotion(browser, path) {
   const at = `${path} @ 200%(640 × 450)`
-  const ctx = await browser.newContext({
-    viewport: { width: 640, height: 450 },
-    reducedMotion: "reduce",
-  })
-  await logIn(ctx, BASE, USER)
-  const page = await ctx.newPage()
+  const page = await newPage(
+    browser,
+    { width: 640, height: 450 },
+    { reducedMotion: "reduce" }
+  )
   try {
     await page.goto(BASE + path, { waitUntil: "load" })
     await page.waitForTimeout(300)
@@ -281,15 +318,13 @@ async function checkZoomAndMotion(browser, path) {
       const header = document.querySelector(sel)
       if (!header) return null
       // transition-none은 속성만 none으로 둔다(시간은 남는다) — 속성이 none이 아니고 시간이 0보다 큰 것만 전환이다
-      return [
-        header,
-        ...header.querySelectorAll(":scope > [data-slot=container]"),
-      ]
+      return [header, ...header.querySelectorAll(":scope > *")]
         .map((el) => getComputedStyle(el))
         .filter(
           (cs) =>
             cs.transitionProperty !== "none" &&
-            cs.transitionDuration.split(",").some((v) => parseFloat(v) > 0)
+            // 움직임 줄이기 공통 규칙(0.01ms 아래)은 전환 없음으로 본다
+            cs.transitionDuration.split(",").some((v) => parseFloat(v) > 0.01)
         )
         .map((cs) => `${cs.transitionProperty} ${cs.transitionDuration}`)
     }, HEADER)
@@ -299,10 +334,10 @@ async function checkZoomAndMotion(browser, path) {
     }
     if (motion.length)
       failures.push(
-        `${path}: 움직임 줄이기인데 머리글에 전환이 남았다(${motion.join(" · ")}) — motion-reduce:transition-none`
+        `${path}: 움직임 줄이기인데 머리글에 전환이 남았다(${motion.join(" · ")})`
       )
     const m = await measureStickyHeader(page)
-    if (!m) return
+    if (!m || m.missing) return
     zoomChecked++
     if (Math.abs(m.top) > 1)
       failures.push(
@@ -315,12 +350,13 @@ async function checkZoomAndMotion(browser, path) {
   } catch (error) {
     failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
   } finally {
-    await ctx.close()
+    await page.close()
   }
 }
 
 // 9. 맨 위로 떠 있는 단추 — 페이지 안 도우미(addScriptTag): 보이는가 · 단추가 가리는 누르는 요소
 const FAB = "[data-slot=back-to-top]"
+const TOAST = "[data-slot=toast]"
 const FAB_HELPER = `window.__fab = {
   el: () => document.querySelector(${JSON.stringify(FAB)}),
   visible(el = this.el()) {
@@ -329,7 +365,6 @@ const FAB_HELPER = `window.__fab = {
     return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"
   },
   box() { const r = this.el().getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } },
-  // scope "all": 모든 누르는 요소 · "fixed": 떠 있는(fixed · sticky 조상) 것만 — 단추와 상자가 겹치고, 겹친 곳 가운데의 맨 위가 단추면 가린 것
   covered(scope) {
     const fab = this.el()
     const b = fab.getBoundingClientRect()
@@ -356,7 +391,6 @@ const FAB_HELPER = `window.__fab = {
     }
     return out
   },
-  // 단추 상자와 겹치는 선택자 요소(보이는 것)
   overlaps(sel) {
     if (!this.visible()) return []
     const b = this.el().getBoundingClientRect()
@@ -367,6 +401,7 @@ const FAB_HELPER = `window.__fab = {
   },
 }`
 const fabSeen = { 360: 0, 1280: 0 }
+const fabPaths = new Set() // 맨 위로 단추가 나온 경로
 const fabRuns = { keys: 0, toast: 0, dialog: 0, bar: 0 }
 const settle = (page, ms = 400) => page.waitForTimeout(ms)
 const scrollTo = (page, where) =>
@@ -382,26 +417,35 @@ const scrollTo = (page, where) =>
     return { room, inner: window.innerHeight }
   }, where)
 
-// 9-① · ② · ③ — 지금 페이지(맨 위)에서. 짧은 화면(더 내릴 곳이 한 화면의 1.25배 미만)은 건너뛴다
-async function checkBackToTop(page, at, width) {
+// 9-① · ② · ③ — 지금 페이지(맨 위)에서. 단추가 문서에 한 번도 나오지 않는 쪽(맨 위로 단추를 두지 않은 쪽)은 null
+async function checkBackToTop(page, at, width, path) {
   await page.addScriptTag({ content: FAB_HELPER })
-  if (await page.evaluate(() => window.__fab.visible()))
-    failures.push(`${at}: 맨 위에서 맨 위로 단추가 보인다 — 내린 뒤에만`)
+  const atTop = await page.evaluate(() => window.__fab.visible())
   const { room, inner } = await scrollTo(page, "max")
   if (room < inner * 1.25) return
   await settle(page)
   const m = await page.evaluate(() => {
     const f = window.__fab
-    if (!f.visible()) return null
+    if (!f.el()) return null
+    if (!f.visible()) return { shown: false }
     const btn = f.el().querySelector("button") ?? f.el()
     return {
+      shown: true,
       box: f.box(),
       name: btn.getAttribute("aria-label") || btn.textContent.trim(),
       covered: f.covered("all"),
     }
   })
   if (!m) {
-    failures.push(`${at}: 맨 아래까지 내렸는데 맨 위로 단추가 없다`)
+    if (atTop)
+      failures.push(`${at}: 맨 위에서 맨 위로 단추가 보인다 — 내린 뒤에만`)
+    return
+  }
+  fabPaths.add(path)
+  if (atTop)
+    failures.push(`${at}: 맨 위에서 맨 위로 단추가 보인다 — 내린 뒤에만`)
+  if (!m.shown) {
+    failures.push(`${at}: 맨 아래까지 내렸는데 맨 위로 단추가 보이지 않는다`)
     return
   }
   fabSeen[width]++
@@ -464,7 +508,7 @@ async function checkBackToTopKeys(browser, path, width) {
       window.__fab.el().contains(document.activeElement)
     )
     if (!reached) {
-      failures.push(`${at}: 바닥글 다음 Tab이 맨 위로 단추에 닿지 않는다`)
+      failures.push(`${at}: 단추 앞 요소 다음 Tab이 맨 위로 단추에 닿지 않는다`)
       return
     }
     await page.keyboard.press("Enter")
@@ -515,25 +559,25 @@ async function checkBackToTopToast(browser, path, width) {
     }
     await settle(page)
     const fired = await page.evaluate(() => {
-      const b = [...document.querySelectorAll("button")].find((x) =>
-        x.textContent.includes("알림")
+      const b = [...document.querySelectorAll("button")].find(
+        (x) => x.textContent.trim() === "알림"
       )
       b?.click()
       return !!b
     })
     if (!fired) {
-      failures.push(`${at}: 알림 단추(글자에 「알림」)가 없다`)
+      notes.push(`9-⑤ 알림 ${path}: 쪽에 「알림」 단추가 없다 — 대상 없음`)
       return
     }
-    await page
-      .locator(".toast-region .toast")
-      .first()
-      .waitFor({ timeout: 5000 })
-    await settle(page, 900) // 알림이 들어오는 움직임(350ms) + 단추가 비키는 재기(450ms)
-    const r = await page.evaluate(() => ({
-      shown: window.__fab.visible(),
-      hits: window.__fab.overlaps(".toast-region .toast"),
-    }))
+    await page.locator(TOAST).first().waitFor({ timeout: 5000 })
+    await settle(page, 900) // 알림이 들어오는 움직임 + 단추가 비키는 재기(450ms)
+    const r = await page.evaluate(
+      (t) => ({
+        shown: window.__fab.visible(),
+        hits: window.__fab.overlaps(t),
+      }),
+      TOAST
+    )
     fabRuns.toast++
     if (!r.shown) failures.push(`${at}: 알림이 뜨자 맨 위로 단추가 사라졌다`)
     if (r.hits.length)
@@ -547,8 +591,7 @@ async function checkBackToTopToast(browser, path, width) {
   }
 }
 
-// 9-⑦ 아래 고정 행동 막대 — 템플릿 화면에는 없다(잎이 둔다 · CLAUDE.md 구조 BackToTop). 맨 아래에서 폭 전체 · 높이 72px 막대
-//      ([data-float-avoid] · 오른쪽 끝에 단추)를 문서에 넣고, 단추가 그 위로 비켜 상자가 겹치지 않는지 잰다
+// 9-⑦ 아래 고정 행동 막대 — 맨 아래에서 폭 전체 · 높이 72px 막대([data-float-avoid] · 오른쪽 끝에 단추)를 문서에 넣고, 단추가 그 위로 비켜 겹치지 않는지
 async function checkBackToTopBar(browser, path, width) {
   const at = `${path} @ ${width}px 맨 위로 · 아래 고정 막대`
   const page = await newPage(browser, {
@@ -578,7 +621,7 @@ async function checkBackToTopBar(browser, path, width) {
       bar.append(b)
       document.body.append(bar)
     })
-    await settle(page, 900) // 단추가 비키는 재기(다음 프레임 + 450ms)
+    await settle(page, 900)
     const r = await page.evaluate(() => ({
       shown: window.__fab.visible(),
       hits: window.__fab.overlaps("[data-gate-bar]"),
@@ -607,11 +650,14 @@ async function checkBackToTopDialog(browser, path) {
     if (room < inner * 1.25) return
     await settle(page)
     if (!(await page.evaluate(() => window.__fab.visible()))) return
-    await page
-      .locator("[data-slot=site-nav-mobile-trigger]")
-      .filter({ visible: true })
-      .first()
-      .click()
+    const trigger = menuTrigger(page)
+    if (!(await trigger.count())) {
+      notes.push(
+        `9-⑥ 서랍 ${path}: 맨 위로 단추가 있는 쪽에 메뉴 서랍 단추가 없다 — 대상 없음(견본 화면은 맨 위로 단추를 쓰지 않는다)`
+      )
+      return
+    }
+    await trigger.click()
     await page
       .getByRole("dialog")
       .first()
@@ -632,43 +678,56 @@ async function checkBackToTopDialog(browser, path) {
   }
 }
 
-// 7. 필터 서랍 상태 스위치 — 열린 「필터」 창의 자리: 아래(화면 아래에 붙고 폭 전체) · 오른쪽(화면 오른쪽에 붙고 폭 일부)
-let filterSwitches = 0
-async function checkFilterSwitch(browser, list) {
-  const path = `${list}?state=filters`
+// 7. 필터 서랍 — 360은 단추가 보이고 누르면 「필터」 창이 하나 열린다 · 1280은 단추가 감춰지고 열린 「필터」 창이 없다
+let filterChecks = 0
+async function checkFilterDrawer(browser, path) {
   for (const [width, height] of [
     [360, 800],
     [1280, 900],
   ]) {
-    const at = `${path} @ ${width}px 필터 서랍 스위치`
+    const at = `${path} @ ${width}px 필터 서랍`
     const page = await newPage(browser, { width, height })
     try {
       await page.goto(BASE + path, { waitUntil: "load" })
-      const dialog = page.getByRole("dialog", { name: "필터" })
-      // 스위치는 하이드레이션 뒤에 연다 — 좁은 폭은 열릴 때까지, 넓은 폭은 열릴 틈을 준 뒤 잰다
-      await dialog
-        .first()
-        .waitFor({ state: "visible", timeout: width < 768 ? 8000 : 2500 })
-        .catch(() => {})
-      await page.waitForTimeout(400) // 들어오는 움직임이 끝난 자리
-      const boxes = await dialog.evaluateAll((ds) =>
-        ds.map((d) => {
-          const b = d.getBoundingClientRect()
-          return { x: b.x, y: b.y, w: b.width, h: b.height }
-        })
-      )
-      const bottom = boxes.filter(
-        (b) => Math.abs(b.y + b.h - height) <= 2 && b.w >= width - 2
-      )
-      filterSwitches++
-      if (width < 768 && bottom.length !== 1)
-        failures.push(
-          `${at}: 아래 서랍이 열리지 않았다(열린 「필터」 창 ${boxes.length})`
+      await page.waitForTimeout(400)
+      const trigger = page
+        .locator(
+          "[data-slot=filter-drawer] button, button[data-slot=filter-drawer]"
         )
-      if (width >= 1280 && bottom.length)
-        failures.push(
-          `${at}: 넓은 폭에 아래 서랍이 열렸다(폭 ${Math.round(bottom[0].w)}px · 위 ${Math.round(bottom[0].y)}px) — 단추가 보이는 서랍만 열어야 한다`
-        )
+        .filter({ visible: true })
+      const visible = await trigger.count()
+      filterChecks++
+      if (width < 768) {
+        if (!visible) {
+          failures.push(`${at}: 필터 단추가 보이지 않는다`)
+          continue
+        }
+        await trigger.first().click()
+        const dialog = page.getByRole("dialog", { name: /필터/ })
+        await dialog
+          .first()
+          .waitFor({ state: "visible", timeout: 5000 })
+          .catch(() => {})
+        await page.waitForTimeout(400)
+        const n = await dialog.filter({ visible: true }).count()
+        if (n !== 1)
+          failures.push(
+            `${at}: 단추를 눌렀는데 열린 「필터」 창이 ${n}개 — 하나여야`
+          )
+      } else {
+        if (visible)
+          failures.push(
+            `${at}: 넓은 폭에 필터 서랍 단추가 보인다(왼쪽 칸 필터와 두 벌)`
+          )
+        const n = await page
+          .getByRole("dialog", { name: /필터/ })
+          .filter({ visible: true })
+          .count()
+        if (n)
+          failures.push(
+            `${at}: 넓은 폭에 「필터」 창이 열려 있다(${n}) — 감춘 서랍을 열었다`
+          )
+      }
     } catch (error) {
       failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
     } finally {
@@ -679,153 +738,224 @@ async function checkFilterSwitch(browser, list) {
 
 try {
   const browser = await chromium.launch()
-  if (!process.env.LAYOUT_PATHS)
-    for (const s of presetSamples().filter((x) => !x.template))
-      await checkFilterSwitch(browser, s.list)
+  const filterPaths = []
   for (const path of PATHS) {
     for (const width of WIDTHS) {
       const page = await newPage(browser, { width, height: 900 })
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
       const res = await page.goto(BASE + path, { waitUntil: "load" })
-      // 6. 응답 — 없는 경로(404)는 셸이 그려져 다른 검사를 통과한다. 폭마다 같으니 첫 폭에서만 적는다
+      // 6. 응답 — 폭마다 같으니 첫 폭에서만 적는다
       if (width === WIDTHS[0] && (!res || res.status() >= 400))
         failures.push(
-          `${path}: 응답 ${res?.status() ?? "없음"} — ${(res?.status() ?? 0) >= 500 ? "화면이 죽었다(서버 오류 — 대장의 변형 이름 등)" : "없는 경로다(대장 · scripts/paths의 경로를 확인한다)"}`
+          `${path}: 응답 ${res?.status() ?? "없음"} — ${(res?.status() ?? 0) >= 500 ? "화면이 죽었다(서버 오류)" : "없는 경로다(견본 화면 대장 · 부품 목차의 주소를 확인한다)"}`
         )
       await page.waitForTimeout(150) // 그린 뒤 첫 재기(ResizeObserver 등)에서 나는 오류까지
-      const m = await page.evaluate(() => {
-        const visible = (sel) => {
-          const el = document.querySelector(sel)
-          if (!el) return null
-          const s = getComputedStyle(el)
-          return (
-            s.display !== "none" &&
-            s.visibility !== "hidden" &&
-            el.getBoundingClientRect().width > 0
-          )
-        }
-        const container = document.querySelector("main [data-slot=container]")
-        return {
-          overflow: document.documentElement.scrollWidth - window.innerWidth,
-          containerWidth: container
-            ? Math.round(container.getBoundingClientRect().width)
-            : null,
-          desktopNav: visible("[data-slot=site-nav-desktop]"),
-          mobileTrigger: visible("[data-slot=site-nav-mobile-trigger]"),
-          // 가로 메뉴마다 aria-current="page" 링크 수
-          currentPerNav: [
-            ...document.querySelectorAll("[data-slot=site-nav-desktop]"),
-          ].map((nav) => nav.querySelectorAll('[aria-current="page"]').length),
-        }
-      })
+      const m = await page.evaluate(
+        ({ wideSel, narrowSel }) => {
+          const shown = (el) => {
+            if (!el) return null
+            const s = getComputedStyle(el)
+            return (
+              s.display !== "none" &&
+              s.visibility !== "hidden" &&
+              el.getBoundingClientRect().width > 0
+            )
+          }
+          const shell = document.querySelector("[data-slot=shell]")
+          const main = document.querySelector("main")
+          const container = main?.querySelector("[data-slot=container]")
+          const navs = (sel) =>
+            [...document.querySelectorAll(sel)].map((el) => ({
+              slot: el.getAttribute("data-slot"),
+              from: Number(el.getAttribute("data-wide-from")),
+              shown: shown(el),
+            }))
+          return {
+            frame:
+              document
+                .querySelector("[data-slot=shell][data-demo], main[data-demo]")
+                ?.getAttribute("data-demo") ?? "parts",
+            shellWidth: shell ? shell.getBoundingClientRect().width : null,
+            overflow: document.documentElement.scrollWidth - window.innerWidth,
+            mainWidth: main
+              ? Math.round(main.getBoundingClientRect().width)
+              : null,
+            container: container && {
+              width: container.getBoundingClientRect().width,
+              size: container.getAttribute("data-size"),
+              room: container.parentElement.getBoundingClientRect().width,
+            },
+            wide: navs(wideSel),
+            narrow: navs(narrowSel),
+            currentPerNav: [...document.querySelectorAll(wideSel)].map(
+              (nav) =>
+                new Set(
+                  [...nav.querySelectorAll('[aria-current="page"]')].map(
+                    (a) => a.getAttribute("href") ?? a.textContent
+                  )
+                ).size
+            ),
+            filter: !!document.querySelector("[data-slot=filter-drawer]"),
+          }
+        },
+        { wideSel: NAV_WIDE, narrowSel: NAV_NARROW }
+      )
       const at = `${path} @ ${width}px`
-      // 5. 브라우저 오류 — 화면이 죽으면(Next 오류 화면) 넘침 · 접근성 검사가 빈 화면을 재고 통과한다
+      if (width === WIDTHS[0]) frameOf.set(path, m.frame)
+      if (width === WIDTHS[0] && m.filter && SCREEN_PATHS.has(path))
+        filterPaths.push(path) // 견본 화면만 — 부품 쪽(36 견본)은 서랍을 폭마다 늘어놓는다
+      // 5. 브라우저 오류
       if (errors.length)
         failures.push(`${at}: 브라우저 오류 ${errors.length}건 — ${errors[0]}`)
+      // 1. 가로 넘침
       if (m.overflow > 0) failures.push(`${at}: 가로 넘침 ${m.overflow}px`)
-      if (m.currentPerNav.some((n) => n > 1))
+      // 3. 이동 — 셸 칸 폭과 data-wide-from으로 보일 쪽을 정한다
+      // 셸(웹 · 어드민)에 걸리는 줄 — 부품 쪽(셸 없음)의 견본 막대(80 · 81 견본은 지금 위치를 일부러 고정해 늘어놓는다)는 부품 시험이 잰다
+      const shellFrame = m.frame === "web" || m.frame === "admin"
+      if (shellFrame && m.currentPerNav.some((n) => n > 1))
         failures.push(
-          `${at}: 가로 메뉴에 지금 있는 곳(aria-current="page")이 둘 이상`
+          `${at}: 가로 메뉴 · 옆 막대에 지금 있는 곳(aria-current="page")이 둘 이상`
         )
-      if (width >= 1280) {
-        if (m.containerWidth === null)
-          failures.push(`${at}: main 안에 Container가 없다`)
-        else if (m.containerWidth < DESKTOP_MIN_CONTAINER)
+      if (shellFrame) {
+        if (!m.wide.length || !m.narrow.length)
           failures.push(
-            `${at}: 본문 폭 ${m.containerWidth}px < ${DESKTOP_MIN_CONTAINER}px — 데스크톱에서 좁은 한 줄 레이아웃`
+            `${at}: ${m.frame} 셸에 가로 메뉴 · 옆 막대(${NAV_WIDE}) 또는 메뉴 단추(${NAV_NARROW})가 없다`
           )
-        if (m.desktopNav !== true)
-          failures.push(`${at}: 가로 내비게이션이 보이지 않는다`)
-        if (m.mobileTrigger !== false)
-          failures.push(`${at}: 넓은 화면에 메뉴 버튼이 보인다`)
+        // 어느 폭에서든 이동할 길은 꼭 하나 — 가로 메뉴 · 옆 막대와 메뉴 단추가 둘 다 숨거나 둘 다 보이면 실패(두 부품의 wide-from이 어긋남)
+        const wideShown = m.wide.some((n) => n.shown)
+        const narrowShown = m.narrow.some((n) => n.shown)
+        if (wideShown === narrowShown)
+          failures.push(
+            `${at}: 가로 메뉴 · 옆 막대와 메뉴 단추가 ${wideShown ? "둘 다 보인다" : "둘 다 없다 — 이동할 길이 없다"}(wide-from ${[...m.wide, ...m.narrow].map((n) => `${n.slot} ${n.from}`).join(" · ")})`
+          )
+        for (const n of m.wide) {
+          const wide = m.shellWidth >= n.from
+          if (n.shown !== wide)
+            failures.push(
+              `${at}: ${n.slot}(wide-from ${n.from})가 셸 폭 ${Math.round(m.shellWidth)}에서 ${n.shown ? "보인다" : "보이지 않는다"} — ${wide ? "넓은 폭은 보여야" : "좁은 폭은 감춰야"}`
+            )
+        }
+        for (const n of m.narrow) {
+          const wide = m.shellWidth >= n.from
+          if (n.shown === wide)
+            failures.push(
+              `${at}: 메뉴 단추 ${n.slot}(wide-from ${n.from})가 셸 폭 ${Math.round(m.shellWidth)}에서 ${n.shown ? "보인다" : "보이지 않는다"} — ${wide ? "넓은 폭은 감춰야" : "좁은 폭은 보여야"}`
+            )
+        }
       }
-      if (width < 768) {
-        if (m.desktopNav !== false)
-          failures.push(`${at}: 좁은 화면에 가로 내비게이션이 보인다`)
-        if (m.mobileTrigger !== true)
-          failures.push(`${at}: 메뉴 버튼이 보이지 않는다`)
+      // 2. 넓은 폭의 본문
+      if (width >= 1280) {
+        if (m.mainWidth === null) failures.push(`${at}: <main>이 없다`)
+        else if (m.mainWidth < DESKTOP_MIN_MAIN)
+          failures.push(
+            `${at}: 본문(main) 폭 ${m.mainWidth}px < ${DESKTOP_MIN_MAIN}px — 데스크톱에서 좁은 한 줄 레이아웃`
+          )
+        if (SCREEN_PATHS.has(path) && m.container) {
+          const max = SIZE_MAX[m.container.size] ?? Infinity
+          const want = Math.min(max, m.container.room)
+          if (m.container.width < want - 1)
+            failures.push(
+              `${at}: 본문 Container(${m.container.size})가 ${Math.round(m.container.width)}px — 제 크기 ${Math.round(want)}px만큼 넓어야`
+            )
+        }
       }
       // 9-① · ② · ③ 맨 위로 단추 · 8-① 고정 머리글 — 360 · 1280
-      if (width in fabSeen) await checkBackToTop(page, at, width)
-      if (width in stickyMeasured) {
+      if (width in fabSeen) await checkBackToTop(page, at, width, path)
+      if (shellFrame && width in stickyMeasured) {
         await scrollTo(page, "top")
-        await settle(page, 350) // 맨 위로 단추 검사가 내려 둔 자리에서 — 머리글이 다시 두꺼워진 뒤
+        await settle(page, 350)
         const h = await measureStickyHeader(page)
-        if (h?.missing) failures.push(`${at}: 머리글(${HEADER})이 없다`)
-        else if (h) {
+        const needsHeader = m.frame === "web" || m.frame === "admin"
+        if (h?.missing) {
+          if (needsHeader) failures.push(`${at}: 머리글(${HEADER})이 없다`)
+        } else if (h) {
           stickyMeasured[width]++
           if (Math.abs(h.top) > 1)
             failures.push(
               `${at}: 내린 뒤 머리글이 화면 위에 남지 않았다(top ${Math.round(h.top)}px) — sticky top-0`
             )
-          if (h.after >= h.before - 1)
-            failures.push(
-              `${at}: 내린 뒤 머리글이 얇아지지 않았다(${Math.round(h.before)} → ${Math.round(h.after)}px)`
-            )
-          const [sb, sa] = [h.sideBefore, h.sideAfter]
-          if (!sb || !sa)
-            failures.push(
-              `${at}: 머리글 틀(${HEADER} > [data-slot=container])이 없다 — 양옆을 잴 수 없다`
-            )
-          else if (width < 768) {
-            if (
-              Math.abs(sa.padLeft - 8) > 0.5 ||
-              Math.abs(sa.padRight - 8) > 0.5
+          if (h.shrinks) {
+            if (h.after >= h.before - 1)
+              failures.push(
+                `${at}: 내린 뒤 머리글이 얇아지지 않았다(${Math.round(h.before)} → ${Math.round(h.after)}px)`
+              )
+            const [sb, sa] = [h.sideBefore, h.sideAfter]
+            if (!sb || !sa)
+              failures.push(
+                `${at}: 머리글 안쪽 칸(.kui-site-header-in)이 없다 — 양옆을 잴 수 없다`
+              )
+            else if (width < 768) {
+              if (
+                Math.abs(sa.padLeft - 8) > 0.5 ||
+                Math.abs(sa.padRight - 8) > 0.5
+              )
+                failures.push(
+                  `${at}: 얇아진 머리글의 양옆 여백이 8px이 아니다(${sa.padLeft} · ${sa.padRight}px — 맨 위 ${sb.padLeft}px)`
+                )
+            } else if (
+              sb.logo !== null &&
+              sa.logo !== null &&
+              Math.abs(sa.logo - sb.logo) > 1
             )
               failures.push(
-                `${at}: 얇아진 머리글의 양옆 여백이 8px이 아니다(${sa.padLeft} · ${sa.padRight}px — 맨 위 ${sb.padLeft}px)`
+                `${at}: 넓은 화면에서 내린 뒤 머리글 내용이 옆으로 움직였다(로고 왼쪽 ${Math.round(sb.logo)} → ${Math.round(sa.logo)}px)`
               )
-          } else if (
-            sb.logo !== null &&
-            sa.logo !== null &&
-            Math.abs(sa.logo - sb.logo) > 1
-          )
+          } else if (Math.abs(h.after - h.before) > 1)
             failures.push(
-              `${at}: 넓은 화면에서 내린 뒤 머리글 내용이 옆으로 움직였다(로고 왼쪽 ${Math.round(sb.logo)} → ${Math.round(sa.logo)}px)`
+              `${at}: 어드민 상단바 높이가 내린 뒤 바뀌었다(${Math.round(h.before)} → ${Math.round(h.after)}px) — 고정 높이`
             )
         }
       }
       await page.close()
     }
-    await checkMenuDrawer(browser, path, seenMenus)
+    if (["web", "admin"].includes(frameOf.get(path)))
+      await checkMenuDrawer(browser, path, seenMenus)
   }
-  // 8-② · ③ · ④ — 프리셋마다 첫 화면 · 상세(LAYOUT_PATHS면 그 앞 둘)
+  // 7. 필터 서랍
+  for (const p of filterPaths) await checkFilterDrawer(browser, p)
+  // 8-② · ③ · ④ — 틀마다(웹 · 어드민) 대장 앞의 두 화면. LAYOUT_PATHS면 그 앞 둘
   const focusPaths = process.env.LAYOUT_PATHS
     ? PATHS.slice(0, 2)
-    : [...new Set(presetSamples().flatMap((s) => [s.home, s.detail]))]
-  for (const path of focusPaths.length ? focusPaths : PATHS.slice(0, 1)) {
-    for (const width of [360, 1280]) {
+    : ["web", "admin"].flatMap((f) =>
+        PATHS.filter((p) => SCREEN_PATHS.has(p) && frameOf.get(p) === f).slice(
+          0,
+          2
+        )
+      )
+  for (const path of focusPaths) {
+    for (const width of [360, 1280])
       await checkFocusObscured(browser, path, width)
-      await checkBackToTopKeys(browser, path, width)
-    }
     await checkZoomAndMotion(browser, path)
+  }
+  // 9-④ · ⑤ · ⑥ · ⑦ — 맨 위로 단추가 나온 경로마다
+  for (const path of fabPaths) {
+    for (const width of [360, 1280]) {
+      await checkBackToTopKeys(browser, path, width)
+      await checkBackToTopToast(browser, path, width)
+      await checkBackToTopBar(browser, path, width)
+    }
     await checkBackToTopDialog(browser, path)
   }
-  // 9-⑤ 알림 — 알림 단추가 있는 견본(/kit/feedback)이 경로에 있을 때
-  if (PATHS.includes("/kit/feedback"))
-    for (const width of [360, 1280])
-      await checkBackToTopToast(browser, "/kit/feedback", width)
-  // 9-⑦ 아래 고정 막대 — 두 폭 모두 긴 화면 하나(/kit/feedback · 없으면 첫 프리셋 견본 목록 — 1280에서는 짧을 수 있다)
-  const barPath = ["/kit/feedback", presetSamples()[0]?.list].find(
-    (p) => p && PATHS.includes(p)
-  )
-  if (barPath)
-    for (const width of [360, 1280])
-      await checkBackToTopBar(browser, barPath, width)
-  for (const [width, n] of Object.entries(fabSeen))
-    if (!n)
-      failures.push(
-        `${width}px: 스크롤할 만큼 긴 경로가 없어 맨 위로 단추를 하나도 재지 못했다`
-      )
-  if (!fabRuns.keys) failures.push(`맨 위로 키보드: 잰 화면이 없다`)
-  for (const [width, n] of Object.entries(stickyMeasured))
-    if (!n)
-      failures.push(
-        `${width}px: 스크롤할 만큼 긴 경로가 없어 고정 머리글을 하나도 재지 못했다`
-      )
-  if (!zoomChecked)
-    failures.push(`200% 확대: 스크롤할 만큼 긴 경로가 없어 재지 못했다`)
+  // 몫으로 나눠 돌면 그 몫에 그 대상이 없을 수 있다 — 몫이 없을 때만 「하나는 재야」를 본다
+  if (!process.env.LAYOUT_PART && !process.env.LAYOUT_PATHS) {
+    for (const [width, n] of Object.entries(fabSeen))
+      if (!n)
+        failures.push(
+          `${width}px: 맨 위로 단추를 하나도 재지 못했다(부품 쪽 /parts/back-to-top이 있는가)`
+        )
+    if (!fabRuns.keys) failures.push(`맨 위로 키보드: 잰 화면이 없다`)
+    for (const [width, n] of Object.entries(stickyMeasured))
+      if (!n)
+        failures.push(
+          `${width}px: 스크롤할 만큼 긴 경로가 없어 고정 머리글을 하나도 재지 못했다`
+        )
+    if (!zoomChecked)
+      failures.push(`200% 확대: 스크롤할 만큼 긴 경로가 없어 재지 못했다`)
+    if (!filterChecks)
+      failures.push(`필터 서랍: 필터 서랍이 있는 화면이 없다(화면1)`)
+    if (!seenMenus.size) failures.push(`서랍 메뉴: 잰 메뉴가 없다`)
+  }
   await browser.close()
 } catch (error) {
   failures.push(`실행 오류: ${error.message.split("\n")[0]}`)
@@ -833,6 +963,7 @@ try {
   server.stop()
 }
 
+for (const n of notes) console.log(`대상 없음 — ${n}`)
 if (failures.length) {
   console.error(
     `레이아웃 게이트 실패 ${failures.length}건\n- ${failures.join("\n- ")}`
@@ -840,5 +971,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `레이아웃 게이트 통과 — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 서랍 메뉴 ${seenMenus.size}벌(링크마다 누르면 닫힘 · 그 링크만 aria-current — 서랍 · 가로 메뉴) · 필터 서랍 스위치 ${filterSwitches}(360 아래 · 1280 아래 없음) · 고정 머리글 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳(위에 남고 얇아짐) · 초점 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩 — 머리글 밑에 숨지 않음) · 200% 확대 ${zoomChecked}곳(≤ ${ZOOM_MAX_RATIO * 100}% · 움직임 줄이기면 전환 없음) · 맨 위로 단추 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳(내린 뒤에만 · 24px 이상 · 가리지 않음) · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 서랍 ${fabRuns.dialog} · 아래 고정 막대 ${fabRuns.bar}`
+  `레이아웃 게이트 통과${process.env.LAYOUT_PART ? `(몫 ${process.env.LAYOUT_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 서랍 메뉴 ${seenMenus.size}벌(링크마다 닫힘 · 그 링크만 aria-current) · 필터 서랍 ${filterChecks}(360 하나 열림 · 1280 단추 없음) · 고정 머리글 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳 · 초점 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩) · 200% 확대 ${zoomChecked}곳 · 맨 위로 단추 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳 · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 서랍 ${fabRuns.dialog} · 아래 고정 막대 ${fabRuns.bar}`
 )

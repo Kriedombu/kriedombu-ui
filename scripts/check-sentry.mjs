@@ -1,9 +1,10 @@
 // 오류 추적 점검(Sentry — 팩토리 이월 장부 C-001 · lib/sentry.ts). 판정은 종료 코드(0 통과 · 1 실패)
 //   가짜 수신기(로컬 HTTP)를 DSN으로 주고:
 //   1. 일반 빌드(DSN은 빌드 때 브라우저 묶음에 박힌다 — .next를 덮는다. gate에서는 바로 뒤 `pnpm build`가 DSN 없이 다시 빌드한다) + next start →
-//      브라우저의 처리되지 않은 오류가 이벤트로 간다 · 주소의 질의 값(이메일) · 쿠키 값이 실리지 않는다
+//      브라우저의 처리되지 않은 오류가 이벤트로 간다 · 주소의 질의 값(이메일) · 쿠키 값이 실리지 않는다 —
+//      목차 첫 화면(/)과 견본 화면 대장의 틀마다 첫 화면(웹 셸 · 어드민 셸 · 셸 밖 — 셸마다 묶음이 다르다)에서 잰다(scripts/lib/paths.mjs)
 //   2. 개발 서버(검토 모드) — DSN이 있어도 보내지 않는다
-//   3. 서버 오류는 instrumentation.ts의 onRequestError = Sentry.captureRequestError로 잇는다 — 템플릿에는 서버를 던지게 할 화면이 없어 글로 본다(실제 확인은 잎의 배포 단계)
+//   3. 서버 오류는 instrumentation.ts의 onRequestError = Sentry.captureRequestError로 잇는다 — 견본 앱에는 서버를 던지게 할 화면이 없어(목 API는 결정 97로 뺐다) 글로 본다(실제 확인은 잎의 배포 단계)
 // 사용: `pnpm check:sentry` — 서버 · 수신기는 끝에 끈다
 import { spawn } from "node:child_process"
 import { once } from "node:events"
@@ -11,6 +12,7 @@ import { readFileSync } from "node:fs"
 import { createServer } from "node:http"
 import { chromium } from "playwright"
 
+import { screens } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const LEAKS = ["leak-query@example.com", "leak-cookie-value"]
@@ -56,15 +58,18 @@ async function build() {
 }
 
 /** 브라우저에서 처리되지 않은 오류를 던지고, 수신기에 그 이름이 든 이벤트가 오는지 본다 */
-async function probe(browser, base, marker, waitMs) {
+async function probe(browser, base, marker, waitMs, at = "/") {
   const ctx = await browser.newContext({ locale: "ko-KR" })
   await ctx.addCookies([
     { name: "leakcookie", value: "leak-cookie-value", url: base },
   ])
   const page = await ctx.newPage()
-  await page.goto(`${base}/?email=leak-query@example.com`, {
-    waitUntil: "load",
-  })
+  await page.goto(
+    `${base}${at}${at.includes("?") ? "&" : "?"}email=leak-query@example.com`,
+    {
+      waitUntil: "load",
+    }
+  )
   await page.waitForTimeout(500)
   await page.evaluate((m) => {
     setTimeout(() => {
@@ -91,11 +96,26 @@ try {
   browser = await chromium.launch()
 
   server = await startServer("SENTRY_PORT")
-  const got = await probe(browser, server.base, "sentry-probe-build", 10000)
-  if (got.length !== 1)
-    fail(`일반 빌드 — 브라우저 오류 이벤트 ${got.length}건(1이어야)`)
-  else if (!/\/api\/1\/envelope\//.test(got[0]))
-    fail("일반 빌드 — 이벤트가 envelope 주소로 오지 않았다")
+  // 목차 + 견본 화면의 처음 셋(웹 · 어드민 · 셸 밖이 섞이게 — 대장 순서의 화면1 · 화면2 · 로그인)
+  const PROBES = [
+    "/",
+    ...screens()
+      .filter((s) => ["screen-1", "screen-2", "screen-6"].includes(s.slug))
+      .map((s) => s.path),
+  ]
+  for (const [i, at] of PROBES.entries()) {
+    const got = await probe(
+      browser,
+      server.base,
+      `sentry-probe-build-${i}`,
+      10000,
+      at
+    )
+    if (got.length !== 1)
+      fail(`일반 빌드 ${at} — 브라우저 오류 이벤트 ${got.length}건(1이어야)`)
+    else if (!/\/api\/1\/envelope\//.test(got[0]))
+      fail(`일반 빌드 ${at} — 이벤트가 envelope 주소로 오지 않았다`)
+  }
   for (const leak of LEAKS) {
     const all = bodies.join("\n")
     const at = all.indexOf(leak)
@@ -126,5 +146,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `오류 추적 점검 통과 (${secs}초) — 일반 빌드: 브라우저 오류 이벤트 1건 · 질의 값 · 쿠키 안 실림 / 검토 모드: 0건 / 서버: onRequestError 연결`
+  `오류 추적 점검 통과 (${secs}초) — 일반 빌드: 쪽마다(/ · 화면1 · 화면2 · 로그인) 브라우저 오류 이벤트 1건 · 질의 값 · 쿠키 안 실림 / 검토 모드: 0건 / 서버: onRequestError 연결`
 )

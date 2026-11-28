@@ -1,52 +1,15 @@
 // 동작 시험 — 첫 화면 보조 칸의 오류는 그 칸에만 (backlog 43). check:flow가 scripts/flow/*.mjs를 모두 읽어 돌린다
-// 프리셋 견본 첫 화면마다 ?state=aux-error(보조 조회 — 위치 — 만 실패한 모양)에서:
-// 1. 첫 화면 전체 오류(「다시 시도」)가 아니다 — 본 조회의 칸(항목 카드)은 그대로 보인다
-// 2. 묶음별 수 칸을 그리는 변형이면 그 칸에 오류 글([data-slot=directory-error])이 있고 그 칸의 줄은 없다
-// 견본 화면이 없으면(잎 — 견본을 지운 뒤) 건너뛴다
-import { presetSamples } from "../lib/paths.mjs"
+// 보일러플레이트: 프리셋 견본 첫 화면마다 ?state=aux-error(보조 조회만 실패한 모양)에서 첫 화면 전체 오류가 아니고 그 칸에만 오류 글.
+// 이 레포에는 프리셋이 없고(lib/presets 걷음) 견본 화면의 상태(states.ts STATE_IDS)에 「보조 칸만 실패」가 없다 → 대상 없음.
+// 상태 목록에 aux-error가 생기면 그 화면에서 재라고 빨강을 낸다
+import { stateIds } from "../lib/paths.mjs"
 
-export const name = "첫 화면 보조 칸 오류"
+export const name = "보조 칸 오류는 그 칸에만"
 
-export async function run({ browser, base }) {
-  const homes = presetSamples().filter((s) => !s.template)
-  if (!homes.length) return "견본 없음 — 건너뜀"
-  const failures = []
-  let directories = 0
-  for (const s of homes) {
-    const page = await browser.newPage({
-      viewport: { width: 1280, height: 900 },
-    })
-    try {
-      await page.goto(`${base}${s.home}?state=aux-error`, {
-        waitUntil: "load",
-      })
-      const retry = await page
-        .locator("main")
-        .getByRole("link", { name: "다시 시도" })
-        .count()
-      const cards = await page.locator(`main a[href^="${s.list}/"]`).count()
-      if (retry || !cards)
-        failures.push(
-          `${s.id}: 보조 조회만 실패했는데 첫 화면이 전체 오류다(「다시 시도」 ${retry} · 항목 카드 ${cards})`
-        )
-      const section = page.locator("section[aria-labelledby=home-directory]")
-      if (await section.count()) {
-        directories++
-        const error = await section
-          .locator("[data-slot=directory-error]")
-          .count()
-        const rows = await section.locator(`a[href*="location="]`).count()
-        if (error !== 1 || rows)
-          failures.push(
-            `${s.id}: 묶음별 수 칸 — 오류 글 ${error}(기대 1) · 줄 ${rows}(기대 0)`
-          )
-      }
-    } catch (e) {
-      failures.push(`${s.id}: ${e.message.split("\n")[0]}`)
-    } finally {
-      await page.close()
-    }
-  }
-  if (failures.length) throw new Error(failures.join(" / "))
-  return `첫 화면 ${homes.length} · 묶음별 수 칸 ${directories}`
+export async function run() {
+  if (stateIds().includes("aux-error"))
+    throw new Error(
+      "견본 화면 상태에 aux-error가 생겼다 — 이 모듈을 그 화면(전체 오류가 아니고 그 칸에만 오류 글)으로 다시 쓴다"
+    )
+  return "대상 없음 — 프리셋 첫 화면이 없고 견본 화면 상태에 「보조 칸만 실패」(aux-error)가 없다"
 }

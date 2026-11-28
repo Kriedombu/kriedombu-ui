@@ -152,7 +152,13 @@ export default function SalesDemo() {
       </Section>
       {/* 판 안쪽 폭 640 = 판 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
       <Section id="narrow" title="판 안쪽 640 · 639 · 360">
-        <div className="demo-scroll" data-scroll-x="">
+        <div
+          className="demo-scroll"
+          data-scroll-x=""
+          role="region"
+          aria-label="판 안쪽 640 · 639 · 360"
+          tabIndex={0}
+        >
           {[666, 665, 360].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>
               <Sales

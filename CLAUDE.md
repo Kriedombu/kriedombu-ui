@@ -66,4 +66,4 @@
 | 7 | 계약 바꾸기 | 부품 공개 API · 토큰 이름(`contract/openapi.yaml`) — W1. 견본 목 API 계약은 뺐다(결정 97) |
 | 8 | 이 파일 잎 판 | 이 절과 「스택과 관례」 |
 | 9 | 리서치 · 첫 화면 · 파비콘 | 리서치는 시안 판정 승인으로 닫힘 · 첫 화면은 부품 목차 · `app/icon.svg` |
-| 10 | `pnpm gate` | 아직 — 보일러플레이트의 레이아웃 · 흐름 · 캡처 · 토큰 검사를 견본 앱에 맞게 다시 쓴 뒤 돌린다(W1 안) |
+| 10 | `pnpm gate` | 다시 씀(2026-11-28) — 대상은 견본 화면 대장(`app/(sample)/_sample/registry.ts`) · 부품 목차(`app/(kui)/parts/_registry`) · 상태(`states.ts`)에서 만든 경로(`scripts/lib/paths.mjs` — 프리셋 분기 걷음). 36단계: 정적 19 → 검토 빌드 12(layout · a11y · flow · capture · parts · common · visual · weights · card-width · accent-area) → sentry → 일반 빌드 3(tokens · review-off · headers). 긴 단계는 몫 환경 변수(`LAYOUT_PART` · `A11Y_PART` · `CAPTURE_PART` · `REVIEW_OFF_PART` · `PART` · `COMBOS`)로 나눠 돌 수 있고 gate는 한 번에 돈다. HTTP 목 API · 앱 흐름을 재던 줄은 결정 97로 뺌. 한 바퀴(2026-11-28): 34단계 0 · `check:parts`(filter-chips UC-37-11 firefox · webkit) · `check:visual`(문턱 넘은 짝 230) 1 — 부품 모양이라 멈춤. 단계별 원시 종료 코드는 `docs/게이트-기록.md` |

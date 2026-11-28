@@ -9,7 +9,7 @@
 // 견본 화면이 없으면(잎 — 견본을 지운 뒤) 건너뛴다
 export const name = "슬라이드"
 
-const PATH = "/kit/rail"
+const PATH = "/parts/rail" // 91 Rail 견본 쪽(부품 목차)
 
 export async function run({ browser, base }) {
   const failures = []
@@ -52,7 +52,10 @@ export async function run({ browser, base }) {
   page.on("pageerror", (e) => errors.push(e.message))
   try {
     const res = await page.goto(base + PATH, { waitUntil: "load" })
-    if (res?.status() === 404) return "견본 없음 — 건너뜀"
+    if (!res || res.status() >= 400)
+      throw new Error(
+        `${PATH} 응답 ${res?.status()} — 부품 목차의 견본 쪽이 있는가`
+      )
     const { list, prev, next, dots } = parts(page)
     await next.waitFor({ timeout: 5000 })
 
