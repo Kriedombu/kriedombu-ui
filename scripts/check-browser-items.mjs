@@ -8,14 +8,17 @@
 //      최소 글자 크기(font.minimum-size.*)로 갈음한다. 걸렸는지 먼저 잰다 — 10px 시험 글의 높이가 28 미만이면 잰 것이 없으므로 실패
 //   ⑭ 자바스크립트 끔: 서버가 그린 HTML만으로 — 응답 200대 · 부품 페이지는 견본 절([data-demo])마다 글이나 그림 · 칸이 있고, 견본 화면은 main에 글이 있다
 //      (원문 「내용 없음」 — 하이드레이션 전에 누르기 · 입력은 부품마다의 시험 「붙기 전」 줄이 잰다)
-// 사용: pnpm build:review 뒤 `pnpm check:browser-items` · 좁히기 PARTS · SCREENS(scripts/lib/paths.mjs) · ITEMS=4,12,14 · BROWSER_PART=k/n(페이지 목록을 n몫으로)
+//   C-027 ① 칸 밖으로 넘친 내용(이월 C-027 「높이가 정해진 칸의 안쪽 요소가 넘거나 잘림」 — 모든 경로 × 360 · 768 · 1280, 여기서는 320도):
+//      누르는 칸(단추 · 탭 · 스위치 · 라디오 · 체크 · 칩)과 배지 · 꼬리표마다 안쪽 글 · 요소의 상자가 칸 밖으로 1px 넘게 나가면 실패.
+//      말줄임(text-overflow: ellipsis · line-clamp)을 건 칸 · 절대 위치 요소 · 읽기 전용 숨은 글은 뺀다. ②(두 줄 꺾임) · ③(세로 가운데 1px)은 check:common ③
+// 사용: pnpm build:review 뒤 `pnpm check:browser-items` · 좁히기 PARTS · SCREENS(scripts/lib/paths.mjs) · ITEMS=4,12,14,27 · BROWSER_PART=k/n(페이지 목록을 n몫으로)
 //   동시 수는 하나(페이지를 차례로 연다 — 결정 93 · 94). 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import { chromium, firefox } from "playwright"
 
 import { parts, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
-const ITEMS = (process.env.ITEMS ?? "4,12,14").split(",").filter(Boolean)
+const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
 const PAGES = share(
   [
     ...parts().map((p) => ({
@@ -27,7 +30,7 @@ const PAGES = share(
   ],
   "BROWSER_PART"
 )
-const unknown = ITEMS.filter((i) => !["4", "12", "14"].includes(i))
+const unknown = ITEMS.filter((i) => !["4", "12", "14", "27"].includes(i))
 if (unknown.length || !PAGES.length) {
   console.error(
     `점검 목록 부품 몫 실패 — 잴 것이 없다(ITEMS ${unknown.join(" · ") || "-"} · 페이지 ${PAGES.length})`
@@ -36,7 +39,7 @@ if (unknown.length || !PAGES.length) {
 }
 
 const failures = []
-const counts = { 4: 0, "4-none": 0, "12a": 0, "12b": 0, 14: 0 }
+const counts = { 4: 0, "4-none": 0, "12a": 0, "12b": 0, 14: 0, 27: 0 }
 const LINKS = 3
 
 /** 문서 가로 넘침과 넘친 것의 이름(check:common ②와 같은 식) */
@@ -76,7 +79,7 @@ const open = async (page, base, p) => {
 
 const server = await startServer("BROWSER_ITEMS_PORT")
 try {
-  if (ITEMS.includes("4") || ITEMS.includes("12") || ITEMS.includes("14")) {
+  if (["4", "12", "14", "27"].some((i) => ITEMS.includes(i))) {
     const browser = await chromium.launch()
     try {
       for (const p of PAGES) {
@@ -198,6 +201,116 @@ try {
           }
           await ctx.close()
         }
+        // C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋
+        if (ITEMS.includes("27")) {
+          const ctx = await browser.newContext({
+            viewport: { width: 1280, height: 900 },
+            locale: "ko-KR",
+          })
+          const page = await ctx.newPage()
+          if (await open(page, server.base, p)) {
+            for (const d of ["compact", "regular", "roomy"])
+              for (const w of [320, 360, 768, 1280]) {
+                await page.setViewportSize({ width: w, height: 900 })
+                await page.evaluate((density) => {
+                  for (const el of [
+                    document.documentElement,
+                    ...document.querySelectorAll(".kui-scope"),
+                  ])
+                    el.dataset.density = density
+                }, d)
+                await page.waitForTimeout(120)
+                const measure = () =>
+                  page.evaluate(() => {
+                    const out = []
+                    // 칸(el)에서 이 요소(x)까지 — 숨김 · 절대 위치 · 잘라 숨김 · 말줄임이면 재지 않음
+                    const skip = (x, el) => {
+                      for (
+                        let y = x;
+                        y && y !== el.parentElement;
+                        y = y.parentElement
+                      ) {
+                        const s = getComputedStyle(y)
+                        if (
+                          s.display === "none" ||
+                          s.visibility === "hidden" ||
+                          (y !== el &&
+                            (s.position === "absolute" ||
+                              s.position === "fixed")) ||
+                          s.clip !== "auto" ||
+                          s.clipPath !== "none" ||
+                          s.textOverflow === "ellipsis" ||
+                          s.webkitLineClamp !== "none" ||
+                          y.classList.contains("kui-sr-only") ||
+                          y.classList.contains("sr-only")
+                        )
+                          return true
+                      }
+                      return false
+                    }
+                    const SEL =
+                      'main :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [data-slot$="badge"], [data-slot="tag"])'
+                    for (const el of document.querySelectorAll(SEL)) {
+                      const r = el.getBoundingClientRect()
+                      if (
+                        !r.width ||
+                        !r.height ||
+                        el.closest('[aria-hidden="true"], [inert]')
+                      )
+                        continue
+                      const boxes = []
+                      for (const c of el.querySelectorAll("*"))
+                        if (!skip(c, el)) boxes.push(c.getBoundingClientRect())
+                      const walker = document.createTreeWalker(
+                        el,
+                        NodeFilter.SHOW_TEXT
+                      )
+                      for (
+                        let t = walker.nextNode();
+                        t;
+                        t = walker.nextNode()
+                      ) {
+                        if (!t.textContent.trim() || skip(t.parentElement, el))
+                          continue
+                        const range = document.createRange()
+                        range.selectNodeContents(t)
+                        boxes.push(range.getBoundingClientRect())
+                      }
+                      for (const bx of boxes) {
+                        if (!bx.width || !bx.height) continue
+                        const o = Math.max(
+                          r.top - bx.top,
+                          bx.bottom - r.bottom,
+                          r.left - bx.left,
+                          bx.right - r.right
+                        )
+                        if (o > 1) {
+                          out.push(
+                            `${el.closest("[data-slot]")?.dataset.slot ?? el.tagName.toLowerCase()} 「${(el.textContent ?? "").trim().slice(0, 16)}」 ${o.toFixed(1)}px`
+                          )
+                          break
+                        }
+                      }
+                      if (out.length >= 3) break
+                    }
+                    return out
+                  })
+                let bad = await measure()
+                // 폭 · 밀도를 바꾼 직후의 움직임(컨테이너 질의로 바뀌는 배치)을 재지 않게 — 넘침이 보이면 0.4초 뒤 한 번 더 재서 그때도 넘친 것만
+                if (bad.length) {
+                  await page.waitForTimeout(400)
+                  bad = await measure()
+                }
+                counts["27"]++
+                for (const b of bad)
+                  failures.push(
+                    `${p.slug} C-027 ① ${w}px ${d} — 칸 밖으로 넘침 ${b}`
+                  )
+                if (bad.length) break
+              }
+          }
+          await ctx.close()
+        }
       }
     } finally {
       await browser.close()
@@ -261,5 +374,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `점검 목록 부품 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(몫 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]}`
+  `점검 목록 부품 몫 통과 — 페이지 ${PAGES.length}${process.env.BROWSER_PART ? `(몫 ${process.env.BROWSER_PART})` : ""} · ④ 새 탭 링크 ${counts["4"]}(링크 없는 페이지 ${counts["4-none"]}) · ⑫ 확대 200% ${counts["12a"]} · 글자만 200% ${counts["12b"]} · ⑭ 자바스크립트 끔 ${counts["14"]} · C-027 ① 칸 밖 넘침 ${counts["27"]}(폭 × 밀도)`
 )

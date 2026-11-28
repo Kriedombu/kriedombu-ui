@@ -2,6 +2,10 @@
 //   사용자 판정 2026-10-31: 「만든 때 · 고친 때」 같은 지어낸 말 대신 일반적인 웹 서비스 용어(국내 쇼핑몰 · 예약 · 신청 사이트에서 흔한 말).
 //   어드민(editable-landing-admin scripts/check-terms.mjs)과 같은 꼴 · 옛 말 → 쓸 말을 아래 표 한 곳에 둔다
 //   주석은 보지 않는다(코드 설명은 그대로 둬도 된다). 한국어는 문자열 · JSX 글에만 있으므로 주석을 뺀 줄 전체를 본다
+// 문구 한 곳 · 합니다체(이월 C-039 「화면 글은 레포마다 문구 파일 한 곳 · 문체는 합니다체 — 문구 검사 동반」 · W1-첫일 3절 9 「부품 파일에 한국어 0」)
+//   ② 부품 파일(components/ — 문구 components/copy와 테마 만들기 도구 components/theme는 뺌)의 주석 밖 한글은 개발자 알림 꼴만 —
+//      그 줄의 글이 「kriedombu-ui」 · 「이름:」 · 「${이름}:」으로 시작하거나(throw · console의 글) 한글 범위를 재는 정규식. 화면 글(JSX 글 · aria-label 등)은 0
+//   ③ 문구 파일(components/copy/ko.ts · lib/screens/copy.ts · lib/screens/screen-copy.ts)에 해요체 끝맺음 0(「~해 주세요」 · 「~하세요」 같은 청하는 꼴은 씀 — 규칙 4.13)
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
@@ -70,11 +74,52 @@ for (const file of files) {
     })
 }
 
+// 주석을 뺀 줄(블록 주석은 줄 수를 지킨다)
+const codeLines = (src) =>
+  src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
+    .split("\n")
+    .map((l) =>
+      l.replace(/\{\/\*.*?\*\/\}/g, "").replace(/(^|[^:"'`])\/\/.*$/, "$1")
+    )
+// ② 부품 파일의 화면 글
+const DEV = /["'`](kriedombu-ui\b|\$\{\w+\}:|[A-Za-z]\w*:)/
+const HANGUL_RE = /\/[^/\n]*\[[^\]]*[ㄱ-힣][^\]]*\][^/\n]*\//
+let partFiles = 0
+for (const file of files) {
+  const rel = path.relative(root, file)
+  if (!rel.startsWith("components/") || /^components\/(copy|theme)\//.test(rel))
+    continue
+  partFiles++
+  codeLines(readFileSync(file, "utf8")).forEach((line, i) => {
+    if (!/[가-힣]/.test(line) || DEV.test(line) || HANGUL_RE.test(line)) return
+    failures.push(
+      `${rel}:${i + 1} 「${line.trim().slice(0, 60)}」 — 부품의 화면 글은 components/copy/ko.ts 한 곳(C-039)`
+    )
+  })
+}
+// ③ 문구 파일의 해요체
+const COPY_FILES = [
+  "components/copy/ko.ts",
+  "lib/screens/copy.ts",
+  "lib/screens/screen-copy.ts",
+]
+const HAEYO =
+  /(해요|돼요|되요|어요|아요|여요|예요|에요|네요|군요|래요|게요|까요|나요|죠|지요|걸요)(?=[\s.!?」』"'`,)]|$)/
+for (const rel of COPY_FILES)
+  codeLines(readFileSync(path.join(root, rel), "utf8")).forEach((line, i) => {
+    const m = line.match(HAEYO)
+    if (m)
+      failures.push(
+        `${rel}:${i + 1} 「${line.trim().slice(0, 60)}」 — 해요체 「${m[1]}」 → 합니다체(C-039 · 규칙 4.13)`
+      )
+  })
+
 if (failures.length) {
   console.error(`화면 용어 검사 실패 ${failures.length}건`)
   for (const f of failures) console.error(`- ${f}`)
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0`
 )

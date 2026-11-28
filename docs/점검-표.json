@@ -232,6 +232,11 @@
       "글": "for (const w of [320, 360, 768, 1280])"
      },
      {
+      "단계": "check:browser-items C-027 ① 누르는 칸 · 배지 · 꼬리표 안쪽이 칸 밖으로 — 320 · 360 · 768 · 1280 × 세 밀도",
+      "파일": "scripts/check-browser-items.mjs",
+      "글": "// C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋"
+     },
+     {
       "단계": "check:browser-items ⑫ 확대 200%(640 × 450) 넘침 0",
       "파일": "scripts/check-browser-items.mjs",
       "글": "// ⑫ 확대 200% — 640 × 450"
@@ -247,6 +252,11 @@
       "단계": "check:common ② 폭 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0 · ③ 두 줄 꺾임 · 세로 가운데 1px",
       "파일": "scripts/check-common.mjs",
       "글": "for (const w of [320, 360, 768, 1280])"
+     },
+     {
+      "단계": "check:browser-items C-027 ① 누르는 칸 · 배지 · 꼬리표 안쪽이 칸 밖으로 — 320 · 360 · 768 · 1280 × 세 밀도",
+      "파일": "scripts/check-browser-items.mjs",
+      "글": "// C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋"
      },
      {
       "단계": "check:parts 견본 화면 상태 행렬 — ?state=마다 320 · 360 · 768 · 1280 넘침 0 · C-027 · 네 테마 axe",
@@ -10546,6 +10556,11 @@
      {
       "시험": "screen-1",
       "이름": "UC-화면1-11 페이지 2를 두 번 빠르게 — 2페이지에 한 번 · 기록 하나"
+     },
+     {
+      "단계": "check:flow back-forward(C-030) — 웹 셸 목록 → 상세 → 뒤로 · 앞으로마다 서버 받기 한 번",
+      "파일": "scripts/flow/back-forward.mjs",
+      "글": "list: \"/screens/products\""
      }
     ]
    },
@@ -10660,6 +10675,11 @@
      {
       "시험": "screen-2",
       "이름": "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 뒤로 단추 — 조건이 모두 되살아남"
+     },
+     {
+      "단계": "check:flow back-forward(C-030) — 어드민 셸 목록 → 상세 → 뒤로 · 앞으로마다 서버 받기 한 번",
+      "파일": "scripts/flow/back-forward.mjs",
+      "글": "list: \"/screens/admin/orders\""
      }
     ]
    },

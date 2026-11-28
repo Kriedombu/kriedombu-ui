@@ -8,6 +8,9 @@
 //      (타입에 값을 더하면 데이터도 더해야 화면에서 그 모양을 본다 — 보일러플레이트의 「계약 enum이 모두 나오는가」)
 //   4. 이야기 — 화면마다 처음 상태로 보여야 하는 것(새 상품 · 품절 · 적음 · 사진 많음 · 쪽이 둘 이상 · 메모 있음/없음 · 파일 없음 ·
 //      빈 값 칸 · 넓은 표 · 긴 글 60자 · 많음)
+//   5. 복사본(이월 C-026 ① 「목 · 연결층은 상태 참조를 내보내지 않는다」) — 상태를 가진 조회(getOrder · store.ts)의 결과를 받은 쪽이 고쳐도
+//      다음 조회가 같고, 명령(runCommand)의 결과와 같은 키로 되돌려준 결과가 처리기가 쥔 값 · 앞 결과와 따로다(run.ts asSaved · store.ts clone).
+//      C-026 ②(상태가 바뀐 뒤 같은 키)의 서버 판정은 결정 97로 뺐다 — 판정 표 attempt-key/동5
 // 사용: pnpm check:fixtures (서버 없이 돈다 — gate에 들어 있다). 데이터를 바꾸려면 lib/mock/seed.ts의 생성 함수를 고친다
 import { readFileSync } from "node:fs"
 import { register } from "node:module"
@@ -179,6 +182,39 @@ const stories = {
 for (const [name, ok] of Object.entries(stories))
   if (!ok) fail(`이야기가 없다: ${name}`)
 
+// ── 5. 복사본(C-026 ①) ─────────────────────────────────────
+{
+  const S = await import("../lib/mock/store.ts")
+  const M = await import("../lib/mock/screens.ts")
+  const R = await import("../lib/mock/run.ts")
+  const id = S.store().db.orders[0].id
+  const ctx = {
+    params: { id },
+    state: null,
+    user: null,
+    query: new URLSearchParams(),
+    body: undefined,
+  }
+  const a = M.getOrder(ctx)
+  const n = a.body.activity.length
+  a.body.memo = "받은 쪽이 고친 값"
+  a.body.activity.length = 0
+  const b = M.getOrder(ctx)
+  if (b.body.memo === "받은 쪽이 고친 값" || b.body.activity.length !== n || !n)
+    fail("복사본(C-026 ①) — 조회 결과를 고치자 목의 상태가 바뀌었다(getOrder)")
+  const held = { n: 1, list: [1] }
+  const fn = () => ({ status: 200, ok: true, body: held })
+  const who = { state: null, user: S.userFor(true, "admin", null, false) }
+  const r1 = await R.runCommand(fn, "copy-check", { x: 1 }, "copy-key", who)
+  held.n = 2
+  r1.body.list.push(9)
+  const r2 = await R.runCommand(fn, "copy-check", { x: 1 }, "copy-key", who)
+  if (r1.body === held || r2.body.n !== 1 || r2.body.list.length !== 1)
+    fail(
+      "복사본(C-026 ①) — 명령 결과가 처리기의 값이나 앞 결과를 그대로 내보낸다(runCommand)"
+    )
+}
+
 // ── 출력 ───────────────────────────────────────────────────
 const count = (name) => {
   const [need, got] = NEED[name]
@@ -195,5 +231,7 @@ console.log(
     NEED
   )
     .map((n) => `${n.split("(")[0]} ${count(n)}`)
-    .join(" · ")} · 이야기 ${Object.keys(stories).length}`
+    .join(
+      " · "
+    )} · 이야기 ${Object.keys(stories).length} · 복사본(C-026 ①) 조회 · 명령`
 )
