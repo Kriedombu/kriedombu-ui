@@ -1,6 +1,7 @@
 // 같은 목적지 표(C-027) — 견본 화면 · 틀마다 같은 주소로 가는 링크를 모양(data-slot)별로 모아 docs/같은-목적지.md에 쓴다(W2 검토 패키지의 원료 · 사람 판정)
 // 검토 빌드 뒤에(`pnpm build:review`) — 쿠키가 없으면 그 화면의 기본 사용자로 그린다. 둘 이상의 모양으로 같은 곳에 가는 주소만 「여럿」 표시
-import { writeFileSync } from "node:fs"
+// `--check`(pnpm check:same-destination)는 쓰지 않고 견준다 — 문서가 지금 화면과 다르면 1(2026-11-28 결정 97 뒤에도 /api 주소가 남아 있던 일)
+import { readFileSync, writeFileSync } from "node:fs"
 import { chromium } from "playwright"
 
 import { startServer } from "./lib/server.mjs"
@@ -57,5 +58,16 @@ try {
 } finally {
   server.stop()
 }
-writeFileSync("docs/같은-목적지.md", out.join("\n"))
-console.log("같은 목적지 표 — docs/같은-목적지.md")
+const FILE = "docs/같은-목적지.md"
+if (process.argv.includes("--check")) {
+  if (readFileSync(FILE, "utf8") !== out.join("\n")) {
+    console.error(
+      `같은 목적지 표 검사 실패 — ${FILE}이 지금 화면과 다름(node scripts/same-destination.mjs로 다시 쓴다)`
+    )
+    process.exit(1)
+  }
+  console.log(`같은 목적지 표 검사 통과 — ${FILE}이 지금 화면과 같음`)
+} else {
+  writeFileSync(FILE, out.join("\n"))
+  console.log(`같은 목적지 표 — ${FILE}`)
+}
