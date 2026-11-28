@@ -1,4 +1,7 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
+import { beforeHydration } from "../input-tools.mjs"
+import { NEW_TAB_TIMEOUT } from "../lib.mjs"
+
 const DENS = [
   ["compact", 32],
   ["regular", 40],
@@ -60,6 +63,44 @@ const reduced = (f) =>
 const segmented = {
   slug: "segmented-control",
   tests: {
+    "05 20-5 붙기 전에 누른 칸 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐 · 마감은 받지 않음":
+      async (t) => {
+        const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
+        const on = (sel) => t.$(sel).isChecked()
+        await beforeHydration(t, "segmented-control", async () => {
+          for (const id of ["early", "early-u", "early-ro"])
+            await press(`[data-testid="${id}"] input[value="q"]`)
+        })
+        t.eq(
+          await t.$("@early-out").textContent(),
+          "q|1",
+          "조절됨 — 3개월 · 알림 한 번"
+        )
+        t.ok(
+          await on('[data-testid="early"] input[value="q"]'),
+          "조절됨 — 켜짐"
+        )
+        t.ok(
+          await on('[data-testid="early-u"] input[value="q"]'),
+          "조절 안 됨 — 켜짐"
+        )
+        t.ok(
+          await on('[data-testid="early-ro"] input[value="w"]'),
+          "마감 — 처음 값 그대로"
+        )
+        // 붙은 뒤 누름은 이어받은 값에서 시작
+        await t.$(item("early", 0)).click()
+        t.eq(await t.$("@early-out").textContent(), "w|2", "이어짐")
+        await t.$(item("early-u", 1)).click()
+        t.ok(
+          !(await on('[data-testid="early-u"] input[value="q"]')),
+          "조절 안 됨 — 이어짐(앞 칸 꺼짐)"
+        )
+        t.ok(
+          await on('[data-testid="early-u"] input[value="m"]'),
+          "조절 안 됨 — 이어짐(새 칸 켜짐)"
+        )
+      },
     "UC-35-01 누르면 흰 칸(segment) + 선 · 다른 글 muted · onChange 1 · 폭 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {
@@ -814,10 +855,16 @@ const tabs = {
     }),
     "UC-38-05 새 탭 열기(플랫폼 글쇠) — 원래 탭은 그대로": async (t) => {
       await t.open()
-      const wait = t.page.context().waitForEvent("page", { timeout: 5000 })
+      // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음 — 36 UC-36-06과 같음). 시각 한도로 끊지 않는다
+      const wait = t.page
+        .context()
+        .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
       await t.$(chip("live", 3)).click({ modifiers: ["ControlOrMeta"] })
       const p = await wait
-      await p.waitForURL(/state=ship/, { timeout: 8000 })
+      await p.waitForURL(/state=ship/, {
+        waitUntil: "commit",
+        timeout: NEW_TAB_TIMEOUT,
+      })
       t.ok(!/state=/.test(t.page.url()), "원래 탭")
       await p.close()
     },

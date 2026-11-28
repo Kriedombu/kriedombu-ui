@@ -1,7 +1,7 @@
 "use client"
 
 // 나눔 선택 · 점수 줄(명세 35) — 옮기면 바로 선택되는 라디오 묶음. HeroUI ToggleButtonGroup은 화살표가 초점만 옮겨 쓰지 않는다
-import type { ReactNode } from "react"
+import { useRef, type ReactNode } from "react"
 import { Radio, RadioGroup } from "react-aria-components"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -10,6 +10,7 @@ import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
+import { useEarlyOne } from "./use-early.ts"
 
 export type SegmentOption = {
   value: string
@@ -45,6 +46,17 @@ export function SegmentedControl({
   const f = splitField(props)
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
+  // 붙기 전에 누른 칸 — 붙은 직후 받는다(05 20-5). 막힌 칸 · 마감 · 비활성 묶음은 받지 않는다
+  const box = useRef<HTMLDivElement>(null)
+  useEarlyOne(
+    box,
+    picked,
+    setPicked,
+    (v) =>
+      !f.isLocked &&
+      !f.isDisabled &&
+      options.some((o) => o.value === v && !o.isDisabled)
+  )
   return (
     <RadioGroup
       {...domProps(f.rest)}
@@ -66,7 +78,7 @@ export function SegmentedControl({
     >
       <FieldLabel {...f.labelProps} />
       {options.length ? (
-        <div className="kui-seg-frame">
+        <div ref={box} className="kui-seg-frame">
           {options.map((o) => (
             <Segment key={o.value} option={o} isTarget={o.value === first} />
           ))}

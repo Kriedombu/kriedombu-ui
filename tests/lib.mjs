@@ -3,6 +3,12 @@
 import { isDeepStrictEqual } from "node:util"
 
 export class Fail extends Error {}
+
+/**
+ * 새 탭(보조 키 · 가운데 누름 · target=_blank)을 기다리는 한도 — 기다리는 것은 탭이 생기고 그 주소로 가기 시작하는 조건이고 이 수는 끊는 자리일 뿐이다.
+ * 부하(파이어폭스 여섯 벌 × 일꾼 셋)에서 탭이 생기는 데 0.7-28초가 걸렸다(잼 — 36 UC-36-06 · 38 UC-38-05 · 100 UC-100-06 · 61 UC-61-07)
+ */
+export const NEW_TAB_TIMEOUT = 60000
 export const ok = (v, what) => {
   if (!v) throw new Fail(what)
 }
@@ -48,33 +54,35 @@ export function tools({ page, engine, base, slug, path }) {
       )
     },
     /**
-     * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 두 프레임 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
+     * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 그림 틀 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
+     * 자리는 화면 기준이라 문서 스크롤도 셈(파이어폭스는 칸 초점의 스크롤을 다음 그림 틀에 함 — 그때는 frames 3).
      * waitForFunction은 약속을 돌려주는 판정을 기다리지 않고 바로 지나가므로(잼 — 약속 자체가 참으로 셈) evaluate를 되풀이한다
      */
-    still: async (s, timeout = 5000) => {
+    still: async (s, { timeout = 5000, frames = 2 } = {}) => {
       const sel = s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s
       const end = Date.now() + timeout
       for (;;) {
         const ok = await page.evaluate(
-          (q) =>
+          ([q, n]) =>
             new Promise((done) => {
               const el = document.querySelector(q)
               if (!el) return done(false)
               const box = () => JSON.stringify(el.getBoundingClientRect())
               const a = box()
-              requestAnimationFrame(() =>
-                requestAnimationFrame(() =>
-                  done(
-                    // 그 요소나 감싼 것에 걸린 움직임 — 안쪽 막대 시계처럼 자리를 바꾸지 않는 것은 세지 않는다
-                    !document.getAnimations().some((x) => {
-                      const on = x.effect?.target
-                      return on instanceof Element && on.contains(el)
-                    }) && box() === a
-                  )
+              let k = 0
+              requestAnimationFrame(function tick() {
+                if (box() !== a) return done(false)
+                if (++k < n) return requestAnimationFrame(tick)
+                done(
+                  // 그 요소나 감싼 것에 걸린 움직임 — 안쪽 막대 시계처럼 자리를 바꾸지 않는 것은 세지 않는다
+                  !document.getAnimations().some((x) => {
+                    const on = x.effect?.target
+                    return on instanceof Element && on.contains(el)
+                  })
                 )
-              )
+              })
             }),
-          sel
+          [sel, frames]
         )
         if (ok) return
         if (Date.now() > end)
