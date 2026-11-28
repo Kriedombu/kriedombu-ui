@@ -3,17 +3,55 @@
 // 1. 첫 그림 — 기기 다크 · 저장 없음이면 <body>가 생길 때(그리기 전)와 첫 프레임에 이미 다크. 기기 라이트 + 저장 다크 · 기기 다크 + 저장 라이트는 저장값
 //    (머리 인라인 스크립트가 없으면 하이드레이션 뒤에야 바뀌어 라이트가 먼저 그려진다 — 여기서 잡힌다)
 // 2. 기기 설정이 바뀌면(저장 없음) 따라간다
-// 3. 첫 화면마다(/ · 프리셋 견본) 1280 머리글 해 · 달 단추로 바꾸면 바뀌고, 저장되고, 새로 열어도 남는다 · 다시 누르면 돌아간다
-// 4. 첫 화면마다 360 메뉴 서랍 안 한 줄로 바꾸면 바뀌고, 새로 열어도 남는다
+// 3. 셸마다 첫 화면(웹 화면1 — 80 머리글 11 ThemeToggle · 어드민 화면2 — 상단바 11 ThemeMenu) 1280 모드 단추로 바꾸면 바뀌고, 저장되고, 새로 열어도 남는다 · 다시 누르면 돌아간다
+// 4. 360에서도 같은 단추로(이 레포의 셸은 모드 단추를 메뉴 서랍이 아니라 머리글에 늘 둔다 — 보일러플레이트의 「서랍 안 한 줄」 자리)
 // 5. 저장소가 막힌 브라우저(localStorage 접근이 던짐)에서 오류 없이 기기 설정으로 돌고, 단추는 이번 방문 안에서 바뀐다
 // 6. 주소창 색 — <meta name="theme-color">가 모두 지금 바탕색(모드를 바꾸면 따라)
 // 7. 캔버스 읽기가 던지는 브라우저(실제 사파리가 1×1 getImageData에서 InvalidStateError — 잎 158766 스테이징 Sentry · Playwright 웹킷은 안 던짐)에서도
 //    전체 오류 화면으로 가지 않고 주소창 색은 기본 바탕색(lib/theme.ts THEME_COLOR) — backlog 81
-import { presetSamples } from "../lib/paths.mjs"
+import { readFileSync } from "node:fs"
+
+import { screens } from "../lib/paths.mjs"
 
 export const name = "라이트 · 다크 모드"
 
-const KEY = "theme"
+// 저장 열쇠 — 견본 앱의 테마 설정(lib/theme-config.ts storageKey · 패키지 106 테마 모드)
+const KEY =
+  readFileSync("lib/theme-config.ts", "utf8").match(
+    /storageKey:\s*"([^"]+)"/
+  )?.[1] ?? "(lib/theme-config.ts storageKey를 읽지 못함)"
+// 모드를 바꾸는 단추 — 웹 셸 머리글 11 ThemeToggle(해 · 달) · 어드민 상단바 11 ThemeMenu(메뉴 — 라이트 · 다크 · 기기 설정)
+const TOGGLE = "header [data-slot=theme-toggle]"
+const MENU = "header [data-slot=theme-menu]"
+/** 지금과 반대 모드로 — 해 · 달은 누르고, 메뉴는 열어 그 모드를 고른다 */
+async function pressMode(page) {
+  const now = await page.evaluate(() =>
+    document.documentElement.getAttribute("data-theme")
+  )
+  const toggle = page.locator(TOGGLE).filter({ visible: true })
+  if (await toggle.count()) {
+    if ((await toggle.count()) !== 1)
+      throw new Error(
+        `머리글에 보이는 해 · 달 단추가 ${await toggle.count()}개 — 하나여야`
+      )
+    const label = await toggle.getAttribute("aria-label")
+    await toggle.click()
+    return label
+  }
+  const menu = page.locator(MENU).filter({ visible: true }).first()
+  if (!(await menu.count()))
+    throw new Error("머리글에 모드 단추(해 · 달 · 모드 메뉴)가 없다")
+  const label = await menu.getAttribute("aria-label")
+  await menu.click()
+  await page
+    .getByRole("menuitemradio", { name: now === "dark" ? "라이트" : "다크" })
+    .or(
+      page.getByRole("menuitem", { name: now === "dark" ? "라이트" : "다크" })
+    )
+    .first()
+    .click()
+  return label
+}
 
 // 새 문서마다 페이지 스크립트보다 먼저 — <body>가 생기는 때와 첫 프레임의 모드를 적는다
 const FIRST_PAINT = `(() => {
@@ -36,7 +74,14 @@ const FAIL_CANVAS = `(() => {
   }
 })()`
 // 기본 바탕색(lib/theme.ts THEME_COLOR와 같은 값 — 머리 스크립트 · 던짐 때 주소창 색)
-const DEFAULT_COLOR = { light: "#ffffff", dark: "#101319" }
+// 기본 주소창 색 — 견본 앱의 테마 설정(lib/theme-config.ts colors)
+const DEFAULT_COLOR = JSON.parse(
+  (
+    readFileSync("lib/theme-config.ts", "utf8").match(
+      /colors:\s*(\{[^}]*\})/
+    )?.[1] ?? "{}"
+  ).replace(/(\w+):/g, '"$1":')
+)
 
 async function open(
   browser,
@@ -78,9 +123,12 @@ async function visit(page, url) {
       stored = "막힘"
     }
     const bg = toRgb(getComputedStyle(document.body).backgroundColor)
-    const metas = [
-      ...document.querySelectorAll('meta[name="theme-color"]'),
-    ].map((m) => toRgb(m.getAttribute("content")))
+    const metas = [...document.querySelectorAll('meta[name="theme-color"]')]
+      .filter(
+        // 걸리는 것만 — media가 없거나 지금 맞는 것(기기 설정을 따를 때는 라이트 · 다크 meta 둘을 두고 브라우저가 고른다 · 106)
+        (m) => !m.media || matchMedia(m.media).matches
+      )
+      .map((m) => toRgb(m.getAttribute("content")))
     return {
       theme: document.documentElement.getAttribute("data-theme"),
       cls: document.documentElement.classList.contains("dark")
@@ -110,8 +158,15 @@ function expectMode(failures, at, s, mode) {
 
 export async function run({ browser, base }) {
   const failures = []
-  const homes = [...new Set(["/", ...presetSamples().map((s) => s.home)])]
-  const home = base + homes[0]
+  // 셸마다 첫 화면(웹 화면1 · 어드민 화면2) — 모드 단추가 셸 머리글에 있다. 첫 그림 · 기기 설정은 목차 첫 화면(/)에서도(머리 스크립트는 앱 뿌리)
+  const homes = screens()
+    .filter((s) => ["screen-1", "screen-2"].includes(s.slug))
+    .map((s) => s.path)
+  if (homes.length !== 2)
+    throw new Error(
+      "견본 화면 대장에 화면1 · 화면2가 없다 — 셸 첫 화면을 고를 수 없다"
+    )
+  const home = base + "/"
 
   // 1. 첫 그림
   for (const [scheme, stored, want] of [
@@ -170,7 +225,7 @@ export async function run({ browser, base }) {
   let toggled = 0
   for (const path of homes) {
     for (const width of [1280, 360]) {
-      const at = `${path} @ ${width}px ${width < 768 ? "메뉴 서랍 한 줄" : "머리글 해 · 달"}`
+      const at = `${path} @ ${width}px 머리글 모드 단추`
       const { ctx, page, errors } = await open(browser, {
         scheme: "light",
         width,
@@ -179,32 +234,11 @@ export async function run({ browser, base }) {
         let s = await visit(page, base + path)
         expectMode(failures, `${at} 처음`, s, "light")
         const press = async () => {
-          if (width < 768) {
-            const menu = page.getByRole("dialog", { name: "메뉴" })
-            if (!(await menu.isVisible().catch(() => false))) {
-              await page
-                .locator("[data-slot=site-nav-mobile-trigger]")
-                .filter({ visible: true })
-                .first()
-                .click()
-              await menu.waitFor({ state: "visible", timeout: 5000 })
-            }
-            await menu.locator("[data-slot=theme-toggle-row]").click()
-          } else {
-            const btn = page
-              .locator("header [data-slot=theme-toggle]")
-              .filter({ visible: true })
-            if ((await btn.count()) !== 1)
-              throw new Error(
-                `머리글에 보이는 해 · 달 단추가 ${await btn.count()}개 — 하나여야`
-              )
-            const label = await btn.getAttribute("aria-label")
-            if (!/[가-힣]/.test(label ?? ""))
-              failures.push(
-                `${at}: 단추 접근 이름이 한국어가 아니다(「${label}」)`
-              )
-            await btn.click()
-          }
+          const label = await pressMode(page)
+          if (!/[가-힣]/.test(label ?? ""))
+            failures.push(
+              `${at}: 단추 접근 이름이 한국어가 아니다(「${label}」)`
+            )
           await page.waitForTimeout(150)
         }
         await press()
@@ -245,13 +279,11 @@ export async function run({ browser, base }) {
   // 3-1. 누른 그 자리에서(다시 열지 않고) 바뀌고 주소창 색이 따라온다 — 첫 화면 하나
   {
     const at = `${homes[0]} @ 1280px 누른 자리`
+    const home = base + homes[0]
     const { ctx, page } = await open(browser, { scheme: "light" })
     try {
       await visit(page, home)
-      await page
-        .locator("header [data-slot=theme-toggle]")
-        .filter({ visible: true })
-        .click()
+      await pressMode(page)
       await page.waitForTimeout(150)
       const s = await page.evaluate(() => {
         const toRgb = (c) => {
@@ -266,9 +298,12 @@ export async function run({ browser, base }) {
         return {
           theme: document.documentElement.getAttribute("data-theme"),
           bg,
-          metaOk: [
-            ...document.querySelectorAll('meta[name="theme-color"]'),
-          ].every((m) => toRgb(m.getAttribute("content")) === bg),
+          metaOk: [...document.querySelectorAll('meta[name="theme-color"]')]
+            .filter(
+              // 걸리는 것만 — media가 없거나 지금 맞는 것(기기 설정을 따를 때는 라이트 · 다크 meta 둘을 두고 브라우저가 고른다 · 106)
+              (m) => !m.media || matchMedia(m.media).matches
+            )
+            .every((m) => toRgb(m.getAttribute("content")) === bg),
         }
       })
       if (s.theme !== "dark")
@@ -292,14 +327,11 @@ export async function run({ browser, base }) {
       block: true,
     })
     try {
-      const s = await visit(page, home)
+      const s = await visit(page, base + homes[0]) // 모드 단추가 있는 셸 첫 화면
       if (s.atBody !== "dark")
         failures.push(`${at}: 첫 그림이 기기 설정(다크)이 아니다(${s.atBody})`)
       expectMode(failures, at, s, "dark")
-      await page
-        .locator("header [data-slot=theme-toggle]")
-        .filter({ visible: true })
-        .click()
+      await pressMode(page)
       await page.waitForTimeout(150)
       const now = await page.evaluate(() =>
         document.documentElement.getAttribute("data-theme")
@@ -324,13 +356,16 @@ export async function run({ browser, base }) {
       failCanvas: true,
     })
     try {
-      await page.goto(home, { waitUntil: "load" })
+      await page.goto(base + homes[0], { waitUntil: "load" }) // 머리글이 있는 셸 첫 화면
       await page.waitForTimeout(250) // 하이드레이션 · ThemeSync
       const s = await page.evaluate(() => ({
         header: Boolean(document.querySelector("header")),
-        metas: [...document.querySelectorAll('meta[name="theme-color"]')].map(
-          (m) => m.getAttribute("content")
-        ),
+        metas: [...document.querySelectorAll('meta[name="theme-color"]')]
+          .filter(
+            // 걸리는 것만 — media가 없거나 지금 맞는 것(기기 설정을 따를 때는 라이트 · 다크 meta 둘을 두고 브라우저가 고른다 · 106)
+            (m) => !m.media || matchMedia(m.media).matches
+          )
+          .map((m) => m.getAttribute("content")),
       }))
       if (!s.header)
         failures.push(`${at}: 머리글이 없다 — 전체 오류 화면으로 갔다`)
@@ -348,5 +383,5 @@ export async function run({ browser, base }) {
   }
 
   if (failures.length) throw new Error(failures.join(" / "))
-  return `첫 그림 4가지 · 기기 설정 따라감 · 단추 ${toggled}곳(첫 화면 ${homes.length} × 1280 해 · 달 / 360 서랍 한 줄 — 바뀜 · 저장 · 다시 열어도 남음) · 저장소 막힘 · 주소창 색 · 캔버스 읽기 던짐 2가지`
+  return `첫 그림 4가지 · 기기 설정 따라감 · 단추 ${toggled}곳(셸 첫 화면 ${homes.length} × 1280 · 360 머리글 모드 단추 — 바뀜 · 저장 · 다시 열어도 남음) · 저장소 막힘 · 주소창 색 · 캔버스 읽기 던짐 2가지`
 }

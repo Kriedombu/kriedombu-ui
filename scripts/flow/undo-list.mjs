@@ -25,13 +25,11 @@ export async function run({ browser, base }) {
       page.evaluate(() => {
         const el = document.activeElement
         if (!el || el === document.body) return "(포커스 잃음)"
-        return (
-          el.getAttribute("data-undo-undo")
-            ? `undo:${el.getAttribute("data-undo-undo")}`
-            : el.getAttribute("data-undo-remove")
-              ? `remove:${el.getAttribute("data-undo-remove")}`
-              : el.tagName
-        )
+        return el.getAttribute("data-undo-undo")
+          ? `undo:${el.getAttribute("data-undo-undo")}`
+          : el.getAttribute("data-undo-remove")
+            ? `remove:${el.getAttribute("data-undo-remove")}`
+            : el.tagName
       })
     const status = root.locator("[role=status]")
     // 지우기 단추는 준비된 뒤 켜진다(isDisabled={!ready})
@@ -58,33 +56,54 @@ export async function run({ browser, base }) {
     await page.waitForTimeout(150)
     const after = await ids(removes, "data-undo-remove")
     if (after.length !== start.length - 1)
-      throw new Error(`지웠는데 삭제 단추가 ${start.length} → ${after.length}개 — 하나 줄어야`)
+      throw new Error(
+        `지웠는데 삭제 단추가 ${start.length} → ${after.length}개 — 하나 줄어야`
+      )
     if (!(await status.innerText()).includes(name))
       throw new Error(`알림 줄에 지운 줄 이름(${name})이 없다`)
     if (!(await ids(undos, "data-undo-undo")).includes(start[1]))
       throw new Error(`지운 줄(${start[1]}) 자리에 실행 취소가 없다`)
     if ((await focused()) !== `undo:${start[1]}`)
-      throw new Error(`지운 뒤 포커스가 그 줄의 실행 취소가 아니다 — ${await focused()}`)
+      throw new Error(
+        `지운 뒤 포커스가 그 줄의 실행 취소가 아니다 — ${await focused()}`
+      )
 
-    // 2. 실행 취소
+    // 2. 실행 취소 — 지운 뒤 0.5초 안의 누름은 삭제의 두 번째 누름으로 버린다(05 30-15 · 부품 시험 UC-43-02)
+    await page.waitForTimeout(600)
     await undos.first().click()
-    await page.waitForTimeout(150)
+    // 살린 줄의 삭제 단추가 다시 그려질 때까지
+    await page
+      .waitForFunction(
+        (n) =>
+          document
+            .querySelectorAll("[data-slot=undo-list]")[0]
+            ?.querySelectorAll("[data-undo-remove]").length === n,
+        start.length,
+        { timeout: 3000 }
+      )
+      .catch(() => {})
     const back = await ids(removes, "data-undo-remove")
     if (JSON.stringify(back) !== JSON.stringify(start))
-      throw new Error(`실행 취소 뒤 줄이 처음과 다르다 — ${back.join(",")} ≠ ${start.join(",")}`)
+      throw new Error(
+        `실행 취소 뒤 줄이 처음과 다르다 — ${back.join(",")} ≠ ${start.join(",")}`
+      )
     if ((await focused()) !== `remove:${start[1]}`)
-      throw new Error(`실행 취소 뒤 포커스가 살린 줄의 삭제 단추가 아니다 — ${await focused()}`)
+      throw new Error(
+        `실행 취소 뒤 포커스가 살린 줄의 삭제 단추가 아니다 — ${await focused()}`
+      )
 
     // 3. 다 지우기 → 줄마다 실행 취소 → 하나만 되돌림
     for (let i = 0; i < start.length; i++) {
       await removes.first().click()
-      await page.waitForTimeout(120)
+      await page.waitForTimeout(600)
     }
     const allUndo = await ids(undos, "data-undo-undo")
     if (allUndo.length !== start.length)
-      throw new Error(`다 지웠는데 실행 취소가 ${allUndo.length}개 — 줄마다(${start.length}) 남아야`)
+      throw new Error(
+        `다 지웠는데 실행 취소가 ${allUndo.length}개 — 줄마다(${start.length}) 남아야`
+      )
     await undos.first().click()
-    await page.waitForTimeout(150)
+    await page.waitForTimeout(400)
     if ((await ids(removes, "data-undo-remove")).length !== 1)
       throw new Error("하나를 실행 취소했는데 돌아온 줄이 하나가 아니다")
   } finally {
