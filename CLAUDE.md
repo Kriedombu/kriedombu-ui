@@ -37,7 +37,7 @@
 - 검토 요청은 맨 위에 프로젝트 경로 · 열 파일 · 실행 명령을 적는다
 - 사용자가 지우거나 보관한 작업, 이전에 실패한 회차는 근거 · 예시로 쓰지 않는다
 - 워크플로는 팩토리 `guides/수주-워크플로.md`를 따른다
-- 새 화면 · 기능은 「브라우저 점검 목록」에서 해당 항목을 골라 흐름을 붙인다
+- 새 화면 · 기능은 「브라우저 점검 목록」에서 해당 항목을 골라 흐름을 붙인다 — 부품 품질 항목(키보드 · 초점 · 확대 · 다크 · 움직임 줄임 · 강제 색 등)만. 앱 쪽 항목은 뺐다(결정 97)
 - 구현 단위마다 커밋하고 이어서 진행한다 — 사람 손이 필요할 때만 멈춘다(2026-11-25 사용자 「2 가」 · 장부 C-011)
 - 부품 코드는 이 폴더에서 연 새 세션이 쓴다. 설계까지는 ddd-b2b-order-backend의 총괄 세션이 한다(2026-11-25 사용자 「1 가」)
 - 부품은 `components/`에 둔다(디자인 게이트가 보는 자리)
@@ -49,7 +49,7 @@
 
 - Next 16.4.5 App Router · React 19.2.8 · HeroUI 3.2.6(Provider 없음) · react-aria 3.52.1 · react-aria-components 1.21.1 · Tailwind 4.3.3 · pnpm 11.24.0 · Node 24. 피어는 이 판으로 시험한다(첫 일 여쭐 것 3)
 - 견본 앱은 패키지를 `kriedombu-ui`로 부른다(`@/components/…`로 안쪽 파일을 부르지 않는다 — 린트). `components/`는 패키지만. 보일러플레이트에서 온 부품(`app/_base/` 54 · `app/presets.css` · `lib/presets`)은 짝을 확인하며 모두 걷었다(2026-11-28 — `docs/보일러플레이트-짝.md`). 다시 생기거나 불리면 잔재 검사 5가 빨강
-- 데이터는 목 API(`app/api` · `lib/mock`)로만. Server Actions · Next 데이터 캐시를 쓰지 않는다. 검토 모드(`?state=` · 목 리셋 · 시험 로그인)는 개발 서버와 `pnpm build:review`에서만
+- 견본 데이터는 정적 값(`lib/mock`)으로만 — HTTP 목 API · 목 리셋 · 시험 로그인은 뺐다(결정 97). Server Actions · Next 데이터 캐시를 쓰지 않는다. 상태 강제(`?state=`)는 개발 서버와 `pnpm build:review`에서만
 - 보일러플레이트는 역반영으로만 바뀐다. 이 레포에서 만들거나 고친 플랫폼성 코드는 그 자리에서 `docs/platform-notes.md`에 한 줄
 - 화면 글은 `components/copy/ko.ts` 한 곳(패키지)과 견본 앱의 문구 파일. 합니다체 · 물결 없음
 
@@ -63,7 +63,7 @@
 | 4 | 이름 | `kriedombu-ui` |
 | 5 | 프리셋 | 걷음(2026-11-28) — 셸은 80 · 81 · 82(`app/(sample)/_sample/web-shell.tsx` · `admin-shell.tsx`). 잔재 검사 5는 견본 화면 대장(`app/(sample)/_sample/registry.ts`) 검사로 바꿔 남김 |
 | 6 | 템플릿 전용 지우기 | `scripts/lib/template-only.mjs` 두 목록 그대로 지움 |
-| 7 | 계약 바꾸기 | 견본 목 API + 부품 공개 API(`contract/openapi.yaml`) — W1 |
+| 7 | 계약 바꾸기 | 부품 공개 API · 토큰 이름(`contract/openapi.yaml`) — W1. 견본 목 API 계약은 뺐다(결정 97) |
 | 8 | 이 파일 잎 판 | 이 절과 「스택과 관례」 |
 | 9 | 리서치 · 첫 화면 · 파비콘 | 리서치는 시안 판정 승인으로 닫힘 · 첫 화면은 부품 목차 · `app/icon.svg` |
 | 10 | `pnpm gate` | 아직 — 보일러플레이트의 레이아웃 · 흐름 · 캡처 · 토큰 검사를 견본 앱에 맞게 다시 쓴 뒤 돌린다(W1 안) |
