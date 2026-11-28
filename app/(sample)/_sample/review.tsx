@@ -1,4 +1,4 @@
-// 견본 화면의 검토 막대 — 사용자(쿠키 kui-user) · 상태(?state=) · 화면 사이 링크. 검토 모드에서만 그린다
+// 견본 화면의 검토 막대 — 사용자(쿠키 kui-user) · 상태(?state=) · 처음 상태로(다시 읽기) · 화면 사이 링크. 검토 모드에서만 그린다
 import { REVIEW_MODE } from "@/app/_review/mode"
 import { ReviewBar } from "@/app/_review/review-bar"
 import { copy } from "@/lib/screens/copy"
