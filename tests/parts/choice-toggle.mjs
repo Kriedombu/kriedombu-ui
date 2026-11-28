@@ -788,6 +788,19 @@ const choiceCard = {
           "여럿 조절 안 됨 — 이어짐(다시 누르면 꺼짐)"
         )
       },
+    "05 20-5 붙기 전 누름 — 하나 · 여럿의 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개 · 막힌 보기는 받지 않음":
+      (t) =>
+        earlyLocked(
+          t,
+          "choice-card",
+          ["early", "early-m"].flatMap((p) => [
+            [`${p}-ro`, "card"],
+            [`${p}-pend`, "card"],
+            [`${p}-dis`, "card"],
+            [`${p}-opt`, "point"],
+            [`${p}-blk`, "credit"],
+          ])
+        ),
     "UC-30-01 카드 빈자리를 눌러도 선택 · 선 accent 1 + 안쪽 1 · 크기 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {

@@ -59,6 +59,61 @@ const EVENTS = [
   },
 ]
 
+type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
+/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개(적립금) · 막힌 보기(외상 — 까닭) */
+const LOCKED: [string, string, Lock][] = [
+  ["ro", "읽기 전용", { isReadOnly: true }],
+  ["pend", "저장 중", { isPending: true }],
+  ["dis", "비활성 묶음", { isDisabled: true }],
+  ["opt", "비활성 낱개", {}],
+  ["blk", "막힌 보기", {}],
+]
+
+function EarlyOne({
+  id,
+  label,
+  ...lock
+}: Lock & { id: string; label: string }) {
+  const [s, setS] = useState({ v: "month" as string | null, n: 0 })
+  return (
+    <>
+      <ChoiceCard
+        data-testid={id}
+        label={label}
+        name={id}
+        options={BLOCKED}
+        value={s.v}
+        onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
+        {...lock}
+      />
+      <output data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</output>
+    </>
+  )
+}
+
+function EarlyMany({
+  id,
+  label,
+  ...lock
+}: Lock & { id: string; label: string }) {
+  const [s, setS] = useState({ v: ["month"] as string[], n: 0 })
+  return (
+    <>
+      <ChoiceCard
+        type="multiple"
+        data-testid={id}
+        label={label}
+        name={id}
+        options={BLOCKED}
+        value={s.v}
+        onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
+        {...lock}
+      />
+      <output data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</output>
+    </>
+  )
+}
+
 export default function ChoiceCardDemo() {
   const [early, setEarly] = useState({ v: null as string | null, n: 0 })
   const [earlyM, setEarlyM] = useState({ v: [] as string[], n: 0 })
@@ -274,6 +329,29 @@ export default function ChoiceCardDemo() {
             options={EVENTS}
           />
         </EchoForm>
+      </Section>
+      <Section
+        id="early-lock"
+        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+      >
+        <div className="demo-col">
+          {LOCKED.map(([id, label, lock]) => (
+            <EarlyOne
+              key={id}
+              id={`early-${id}`}
+              label={`${label}(하나)`}
+              {...lock}
+            />
+          ))}
+          {LOCKED.map(([id, label, lock]) => (
+            <EarlyMany
+              key={id}
+              id={`early-m-${id}`}
+              label={`${label}(여럿)`}
+              {...lock}
+            />
+          ))}
+        </div>
       </Section>
     </>
   )

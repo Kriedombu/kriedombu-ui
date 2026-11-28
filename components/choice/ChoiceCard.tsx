@@ -72,10 +72,16 @@ function One({
   const f = splitField(props)
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
-  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드는 받지 않는다
+  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
-  useEarlyOne(box, picked, setPicked, (v) =>
-    options.some((o) => o.value === v && !o.isDisabled)
+  useEarlyOne(
+    box,
+    picked,
+    setPicked,
+    (v) =>
+      !f.isLocked &&
+      !f.isDisabled &&
+      options.some((o) => o.value === v && !o.isDisabled)
   )
   return (
     <HeroRadioGroup
@@ -121,9 +127,17 @@ function Many({
   )
   const first = options.find((o) => !o.isDisabled)?.value
   const locked = options.filter((o) => o.isDisabled).map((o) => o.value)
-  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5)
+  // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
-  useEarlyMany(box, picked, setPicked)
+  useEarlyMany(
+    box,
+    picked,
+    setPicked,
+    (v) =>
+      !f.isLocked &&
+      !f.isDisabled &&
+      options.some((o) => o.value === v && !o.isDisabled)
+  )
   return (
     <HeroCheckboxGroup
       {...domProps(f.rest)}
