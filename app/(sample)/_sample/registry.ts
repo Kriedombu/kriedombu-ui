@@ -7,6 +7,8 @@ export type ScreenEntry = {
   title: string
   /** 처음 여는 주소(상태 없음) */
   path: string
+  /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 견본 화면 파일마다 대장 줄을 찾을 때 함께 본다 */
+  steps?: string[]
   group: "견본 화면" | "화면 틀"
 }
 
@@ -37,6 +39,7 @@ export const SCREENS: ScreenEntry[] = [
     slug: "screen-4",
     title: "폼(주문서 · 웹)",
     path: "/screens/checkout",
+    steps: ["/screens/checkout/done"],
     group: "견본 화면",
   },
   {

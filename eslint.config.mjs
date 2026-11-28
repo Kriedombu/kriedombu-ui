@@ -13,7 +13,6 @@ const eslintConfig = defineConfig([
       "components/**/*.{ts,tsx}",
       "hooks/**/*.{ts,tsx}",
       "lib/api/**/*.ts",
-      "lib/presets/**/*.{ts,tsx}",
       "lib/sample/**/*.{ts,tsx}",
       "lib/site.ts",
       "lib/utils.ts",
@@ -42,7 +41,6 @@ const eslintConfig = defineConfig([
   // 견본 앱은 패키지를 kriedombu-ui로 부른다 — 안쪽 파일을 부르지 않는다(견본 관례 0 · 첫 일 :99)
   {
     files: ["app/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
-    ignores: ["app/_base/**"],
     rules: {
       "no-restricted-imports": [
         "error",

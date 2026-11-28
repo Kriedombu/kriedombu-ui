@@ -48,7 +48,7 @@
 ## 스택과 관례
 
 - Next 16.4.5 App Router · React 19.2.8 · HeroUI 3.2.6(Provider 없음) · react-aria 3.52.1 · react-aria-components 1.21.1 · Tailwind 4.3.3 · pnpm 11.24.0 · Node 24. 피어는 이 판으로 시험한다(첫 일 여쭐 것 3)
-- 견본 앱은 패키지를 `kriedombu-ui`로 부른다(`@/components/…`로 안쪽 파일을 부르지 않는다 — 린트). `components/`는 패키지만, 보일러플레이트에서 온 부품은 `app/_base/`(짝이 닫힐 때마다 걷는다 — `docs/보일러플레이트-짝.md`)
+- 견본 앱은 패키지를 `kriedombu-ui`로 부른다(`@/components/…`로 안쪽 파일을 부르지 않는다 — 린트). `components/`는 패키지만. 보일러플레이트에서 온 부품(`app/_base/` 54 · `app/presets.css` · `lib/presets`)은 짝을 확인하며 모두 걷었다(2026-11-28 — `docs/보일러플레이트-짝.md`). 다시 생기거나 불리면 잔재 검사 5가 빨강
 - 데이터는 목 API(`app/api` · `lib/mock`)로만. Server Actions · Next 데이터 캐시를 쓰지 않는다. 검토 모드(`?state=` · 목 리셋 · 시험 로그인)는 개발 서버와 `pnpm build:review`에서만
 - 보일러플레이트는 역반영으로만 바뀐다. 이 레포에서 만들거나 고친 플랫폼성 코드는 그 자리에서 `docs/platform-notes.md`에 한 줄
 - 화면 글은 `components/copy/ko.ts` 한 곳(패키지)과 견본 앱의 문구 파일. 합니다체 · 물결 없음
@@ -61,7 +61,7 @@
 | 2 | 기준 태그 · 이월 | `docs/platform-notes.md` 머리 · `docs/이월.md`(24건 · 06:12 확인) |
 | 3 | 참고용 원격 | 하지 않음 — 원격은 W9 승인 뒤 |
 | 4 | 이름 | `kriedombu-ui` |
-| 5 | 프리셋 | `base` 그대로 두고 셸은 80 · 81 · 82가 닫힐 때 바꾼다 |
+| 5 | 프리셋 | 걷음(2026-11-28) — 셸은 80 · 81 · 82(`app/(sample)/_sample/web-shell.tsx` · `admin-shell.tsx`). 잔재 검사 5는 견본 화면 대장(`app/(sample)/_sample/registry.ts`) 검사로 바꿔 남김 |
 | 6 | 템플릿 전용 지우기 | `scripts/lib/template-only.mjs` 두 목록 그대로 지움 |
 | 7 | 계약 바꾸기 | 견본 목 API + 부품 공개 API(`contract/openapi.yaml`) — W1 |
 | 8 | 이 파일 잎 판 | 이 절과 「스택과 관례」 |
