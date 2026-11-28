@@ -6,7 +6,7 @@
 //   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 줄에서 거르는 알려진 브라우저 경고(정규식)
 //   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
 //   하기: [{ 누름 | 고름 | 두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
-//   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리 , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
+//   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
 // 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
 // 보기마다 실제 값을 남긴다 — 사본과 묶음의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
 import { readFileSync } from "node:fs"
@@ -127,11 +127,18 @@ async function observe(t, check) {
   }
   if ("접근트리" in check) {
     // 늦게 오는 조각(스트리밍 · 늦은 상태 글)이 있으면 그림이 멈출 때까지 — 0.3초 사이 두 번 같을 때(5초까지)
+    // 가림 — 서버마다 다른 값(견본 서버가 그린 차례처럼)을 지운다. 지운 자리는 표에 적는다
+    const snap = async () => {
+      let v = await loc(check.접근트리).ariaSnapshot()
+      for (const re of check.가림 ?? [])
+        v = v.replace(new RegExp(re, "g"), "(가림)")
+      return v
+    }
     const end = Date.now() + 5000
-    let a = await loc(check.접근트리).ariaSnapshot()
+    let a = await snap()
     for (;;) {
       await page.waitForTimeout(300)
-      const b = await loc(check.접근트리).ariaSnapshot()
+      const b = await snap()
       if (b === a || Date.now() > end) return b
       a = b
     }
