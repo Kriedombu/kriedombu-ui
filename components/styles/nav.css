@@ -170,8 +170,8 @@
     padding: 2px;
     background: var(--default);
   }
+  /* 폭은 HeroUI 기본(w-full — 줄 폭을 고르게 나눔, 넘치면 글 폭에서 멈추고 줄이 96 안에서 넘어감) — 견본 77 그대로 */
   .kui-tab {
-    width: auto;
     height: var(--kui-c-h);
     padding-inline: var(--kui-i-px);
     border-radius: calc(var(--kui-c-r) - 2px);
