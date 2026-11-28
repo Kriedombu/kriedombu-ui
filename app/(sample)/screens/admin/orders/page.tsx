@@ -1,5 +1,5 @@
 // 화면2 목록(어드민 표) — 81 + 상단바 → 83(제목 · 설명 · 등록 단추) → 화면2r ListPanel(검색 19 · 필터 36 · 정렬 31 · 칩 37 · 표 39 · 41)
-// 조건은 주소(101 useListQuery — 필터 · 정렬 · 검색 replace, 페이지 push). 데이터는 서버가 /api에서 받아 넘긴다
+// 조건은 주소(101 useListQuery — 필터 · 정렬 · 검색 replace, 페이지 push). 데이터는 서버가 정적 견본 값(lib/mock)에서 받아 넘긴다
 // 필터는 36 FilterPick(상태 — 도구 줄이 이미 role=search라 단추만 · 05 36)
 import type { Metadata } from "next"
 import { ButtonLink, PageHead, Skeleton } from "kriedombu-ui"

@@ -1,9 +1,123 @@
-// 견본 화면의 브라우저 명령 — POST /api/… + Idempotency-Key(한 시도 한 키 · 104). Server Actions를 쓰지 않는다
-// 검토 모드에서 고른 상태는 머리글 x-kui-state로 넘긴다(목이 검토 모드에서만 받는다 — 일반 빌드에서는 화면이 상태를 받지 않아 보내지 않는다)
+// 견본 화면의 브라우저 명령 — 정적 견본 데이터(lib/mock)의 처리기를 브라우저 쪽 사본에서 바로 부른다. HTTP 목 API는 뺐다(결정 97)
+// 주소 문자열은 명령 이름일 뿐이다(HTTP로 보내지 않는다). 한 시도 한 키(Idempotency-Key · 104) · 처리 중 늦춤 · 강제 상태의 거절 ·
+// 성공 + 경고는 목 틀(lib/mock/run.ts runCommand)이 그대로 낸다. 바꾼 값은 이 탭의 사본에만 남는다(새로 고침하면 처음 값)
+// 검토 모드에서 고른 상태(?state=)와 사용자(쿠키 kui-user)는 검토 모드에서만 받는다
 import type { SaveResult } from "kriedombu-ui"
 
-import { NETWORK, isRetryable, toResult } from "@/lib/screens/result"
-import type { ApiResult, ScreenState } from "@/lib/screens/types"
+import { REVIEW_MODE } from "@/app/_review/mode"
+import { runCommand, runQuery, type Access, type Handler } from "@/lib/mock/run"
+import * as m from "@/lib/mock/screens"
+import { USER_COOKIE, isUserChoice, userFor } from "@/lib/mock/store"
+import { isRetryable } from "@/lib/screens/result"
+import type { ApiResult, Role, ScreenState } from "@/lib/screens/types"
+
+import { matchAt, toApiResult } from "./mock-result"
+
+type Command = {
+  /** 이름 꼴 — :칸은 한 마디 */
+  at: string
+  // 처리기마다 본문 모양이 달라 여기서는 넓게 받는다
+  fn: Handler<never>
+  fallback: Role
+  access?: Access
+}
+const ADMIN: Access = { admin: true }
+const COMMANDS: Command[] = [
+  { at: "/cart", fn: m.addToCart, fallback: "member" },
+  { at: "/quotes", fn: m.requestQuote, fallback: "member" },
+  { at: "/orders", fn: m.placeOrder, fallback: "member" },
+  {
+    at: "/login",
+    fn: m.login,
+    fallback: "admin",
+    access: { auth: false, ownForbidden: true },
+  },
+  {
+    at: "/admin/orders/:id/approve",
+    fn: m.approveOrder,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/orders/:id/memo",
+    fn: m.saveOrderMemo,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/products",
+    fn: m.createProduct,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/photos",
+    fn: m.uploadPhoto,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/photos/arrange",
+    fn: m.arrangePhotos,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/photos/:id/delete",
+    fn: m.deletePhoto,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/settings/notify",
+    fn: m.saveNotify,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/settings/:section",
+    fn: m.saveSettings,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/applications/:id",
+    fn: m.saveApplication,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/reviews/:id/comments",
+    fn: m.addComment,
+    fallback: "admin",
+    access: ADMIN,
+  },
+  {
+    at: "/admin/reviews/:id/score",
+    fn: m.saveScore,
+    fallback: "admin",
+    access: ADMIN,
+  },
+]
+
+/** 검토 막대가 고른 사용자(검토 모드에서만) */
+function choice() {
+  if (!REVIEW_MODE || typeof document === "undefined") return null
+  const raw = document.cookie
+    .split(";")
+    .map((p) => p.trim().split("="))
+    .find(([k]) => k === USER_COOKIE)?.[1]
+  const v = raw ? decodeURIComponent(raw) : null
+  return isUserChoice(v) ? v : null
+}
+
+function match(path: string) {
+  for (const c of COMMANDS) {
+    const params = matchAt(c.at, path)
+    if (params) return { c, params }
+  }
+  throw new Error(`견본 명령 ${path}이 없다`)
+}
 
 export async function post<
   T = { warning?: { title: string; detail?: string } },
@@ -13,21 +127,26 @@ export async function post<
   key: string,
   state: ScreenState | null = null
 ): Promise<ApiResult<T>> {
-  try {
-    const res = await fetch(`/api${path}`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "Idempotency-Key": key,
-        ...(state ? { "x-kui-state": state } : {}),
-      },
-      body: JSON.stringify(body),
-    })
-    const text = await res.text()
-    return toResult<T>(res.status, res.headers.get("content-type"), text)
-  } catch {
-    return { ok: false, status: 0, problem: NETWORK }
-  }
+  const { c, params } = match(path)
+  const user = userFor(REVIEW_MODE, c.fallback, choice(), state === "guest")
+  return toApiResult<T>(
+    await runCommand(
+      c.fn as Handler<unknown>,
+      path,
+      body,
+      key,
+      { state, user, params },
+      c.access
+    )
+  )
+}
+
+/** 브라우저 쪽 사본을 다시 읽는다(등록r 사진 묶음 — 올리고 지운 뒤) */
+export async function getDraft<T>(
+  state: ScreenState | null = null
+): Promise<ApiResult<T>> {
+  const user = userFor(REVIEW_MODE, "admin", choice(), state === "guest")
+  return toApiResult<T>(await runQuery(m.getDraft, { state, user }, ADMIN))
 }
 
 /** 결과 → useSave의 결과(성공 + 경고 · 칸 오류 · 다시 보낼 만한 실패) */

@@ -1,4 +1,4 @@
-// 검토 모드 — 상태 스위치(?state=) · 검토 막대 · 목 리셋은 개발 서버와 검토 빌드에서만 켜진다 (backlog 14 · B6)
+// 검토 모드 — 상태 스위치(?state=) · 검토 막대 · 고른 사용자는 개발 서버와 검토 빌드에서만 켜진다 (backlog 14 · B6)
 //   개발 서버: next dev(NODE_ENV=development) · 검토 빌드: pnpm build:review(NEXT_PUBLIC_REVIEW=1 next build)
 //   일반 빌드: pnpm build(NEXT_PUBLIC_REVIEW=0 next build) — 꺼진다
 // 일반 빌드도 값을 0으로 **명시**한다: 서버 번들은 빌드 때 정의되지 않은 NEXT_PUBLIC_ 값을 박지 않고 실행 때 읽는다

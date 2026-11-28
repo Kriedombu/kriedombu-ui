@@ -18,7 +18,7 @@ import type {
 } from "@/lib/screens/types"
 
 import { ok, type MockResponse } from "./http"
-import { changed, fail, notFound, type Ctx } from "./route"
+import { changed, fail, notFound, unauthorized, type Ctx } from "./run"
 import {
   MANY,
   PRODUCT_COUNT,
@@ -32,7 +32,13 @@ import {
   product,
   reportTables,
 } from "./seed"
-import { clone, effect, store } from "./store"
+import {
+  LOGIN_ACCOUNTS,
+  LOGIN_PASSWORD,
+  LOGIN_TRIES,
+  clone,
+  store,
+} from "./store"
 
 const sc = screenCopy
 
@@ -63,15 +69,59 @@ const longProduct = (p: Product, i: number): Product => ({
   price: 310_000_000,
 })
 
+// ── 화면6 로그인 · 지금 사용자 ─────────────────────────────
+/** 지금 사용자 — 검토 모드의 기본 사용자 · 고른 사용자. 손님이면 401 */
+export function getMe({ user }: Ctx<undefined>) {
+  return user ? ok(user) : unauthorized()
+}
+type LoginBody = { email?: string; password?: string; keep?: boolean }
+/** 로그인(화면6) — 견본 계정(LOGIN_ACCOUNTS · 비밀번호 password1)만 받는다. 틀리면 401 + 남은 시도, 다 쓰면 423 잠김.
+ *  성공하면 갈 곳만 돌려준다 — 실제 로그인(쿠키)은 범위 밖(W1 첫 일 7 · 결정 97). 화면 틀과 거절 흐름을 보이려는 목이다 */
+export function login({ body, state }: Ctx<LoginBody>) {
+  if (state === "forbidden") return fail(403, "BLOCKED", sc.login.blocked)
+  const errors: Record<string, string> = {}
+  if (!body.email?.trim()) errors.email = sc.login.errors.email
+  if (!body.password) errors.password = sc.login.errors.password
+  if (Object.keys(errors).length)
+    return fail(422, "INVALID", copy.problem.invalid, { errors })
+  const s = store()
+  const role = LOGIN_ACCOUNTS[body.email!.trim().toLowerCase()]
+  if (state === "reject" || !role || body.password !== LOGIN_PASSWORD) {
+    s.loginFails++
+    const remaining = Math.max(0, LOGIN_TRIES - s.loginFails)
+    if (remaining === 0) return fail(423, "LOCKED", sc.login.locked)
+    return fail(
+      401,
+      "WRONG_CREDENTIALS",
+      {
+        title: sc.login.reject.title,
+        detail: sc.login.reject.detail(remaining),
+      },
+      {
+        remaining,
+        errors: {
+          email: sc.login.errors.wrong,
+          password: sc.login.errors.wrong,
+        },
+      }
+    )
+  }
+  s.loginFails = 0
+  return ok({
+    next: role === "member" ? "/screens/products" : "/screens/admin",
+    ...(state === "warn" ? { warning: sc.login.warn } : {}),
+  })
+}
+
 // ── 화면1 · 3 상품(웹) ─────────────────────────────────────
 export function listProducts({
-  url,
+  query,
   state,
   user,
 }: Ctx<undefined>): MockResponse<ProductPage> {
-  const q = url.searchParams.get("q")?.trim() ?? ""
-  const sort = url.searchParams.get("sort") ?? "new"
-  const size = Math.min(48, num(url.searchParams.get("size"), 12))
+  const q = query.get("q")?.trim() ?? ""
+  const sort = query.get("sort") ?? "new"
+  const size = Math.min(48, num(query.get("size"), 12))
   const all =
     state === "empty"
       ? []
@@ -80,8 +130,8 @@ export function listProducts({
         : Array.from({ length: PRODUCT_COUNT }, (_, i) =>
             state === "long" ? longProduct(product(i), i) : product(i)
           )
-  const cat = url.searchParams.get("cat")
-  const inStock = url.searchParams.get("stock") === "1"
+  const cat = query.get("cat")
+  const inStock = query.get("stock") === "1"
   const hit = all.filter(
     (p) =>
       (!q || `${p.name}${p.code}${p.spec}`.includes(q)) &&
@@ -101,7 +151,7 @@ export function listProducts({
           ? 1
           : -1
   )
-  const page = num(url.searchParams.get("page"), 1)
+  const page = num(query.get("page"), 1)
   return ok({
     items: clone(sorted.slice((page - 1) * size, page * size)),
     total: hit.length,
@@ -137,7 +187,6 @@ export function getProduct({ params, state, user }: Ctx<undefined>) {
 }
 
 export function addToCart({
-  req,
   body,
   state,
 }: Ctx<{ productId: string; qty: number }>) {
@@ -146,9 +195,8 @@ export function addToCart({
   const p = product(i)
   if (state === "reject" || p.stock === "out")
     return fail(409, "OUT_OF_STOCK", sc.detail.reject)
-  const s = store(req)
+  const s = store()
   s.db.cart += Math.max(1, Math.floor(Number(body.qty) || 1))
-  effect(req, "cart")
   return ok({
     count: s.db.cart,
     ...(state === "warn" || p.stock === "low"
@@ -157,16 +205,14 @@ export function addToCart({
   })
 }
 export function requestQuote({
-  req,
   body,
   state,
 }: Ctx<{ productId: string; qty: number }>) {
   const i = Number(String(body.productId).replace(/^p/, "")) - 1
   if (!(i >= 0 && i < PRODUCT_COUNT)) return notFound()
   if (state === "reject") return fail(409, "OUT_OF_STOCK", sc.detail.reject)
-  const s = store(req)
+  const s = store()
   s.db.quotes++
-  effect(req, "quote")
   return ok(
     {
       id: `QT-${100 + s.db.quotes}`,
@@ -224,7 +270,7 @@ type PlaceBody = {
   pay: string
   total: number
 }
-export function placeOrder({ req, body, state }: Ctx<PlaceBody>) {
+export function placeOrder({ body, state }: Ctx<PlaceBody>) {
   const errors: Record<string, string> = {}
   if (!body.receiver?.name?.trim()) errors.name = sc.checkout.errors.name
   if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(body.receiver?.phone ?? ""))
@@ -236,7 +282,7 @@ export function placeOrder({ req, body, state }: Ctx<PlaceBody>) {
   const now = checkoutData(null)
   if (state === "reject" || body.total !== now.total)
     return fail(409, "TOTAL_CHANGED", sc.checkout.reject)
-  const s = store(req)
+  const s = store()
   const id = `A-${String(12 + s.db.placed.size).padStart(3, "0")}`
   const placed = {
     id,
@@ -244,12 +290,17 @@ export function placeOrder({ req, body, state }: Ctx<PlaceBody>) {
     ...(state === "warn" ? { warning: sc.checkout.warn } : {}),
   }
   s.db.placed.set(id, placed)
-  effect(req, "order")
   return ok(clone(placed), 201)
 }
-export function getPlaced({ req, params }: Ctx<undefined>) {
-  const p = store(req).db.placed.get(params.id)
-  return p ? ok(clone(p)) : notFound()
+/** 낸 주문(완료 화면) — 명령은 브라우저 쪽 사본에서 돌므로 화면(서버)은 번호 꼴(A-000)만 보고 정적 값으로 낸다.
+ *  강제 경고(warn)면 성공 + 경고 */
+export function getPlaced({ params, state }: Ctx<undefined>) {
+  if (!/^A-\d{3}$/.test(params.id ?? "")) return notFound()
+  return ok({
+    id: params.id,
+    total: checkoutData(null).total,
+    ...(state === "warn" ? { warning: sc.checkout.warn } : {}),
+  })
 }
 
 // ── 화면2 · 상세r 주문(어드민) ─────────────────────────────
@@ -261,19 +312,19 @@ const longOrder = (o: Order, i: number): Order => ({
   address: `경기도 성남시 분당구 ${longText(i)}`,
   amount: 310_000_000,
 })
-export function listOrders({ req, url, state }: Ctx<undefined>) {
-  const s = store(req)
+export function listOrders({ query, state }: Ctx<undefined>) {
+  const s = store()
   const base =
     state === "empty"
       ? []
       : state === "many"
         ? Array.from({ length: MANY }, (_, i) => s.db.orders[i] ?? order(i))
         : s.db.orders.map((o, i) => (state === "long" ? longOrder(o, i) : o))
-  const q = url.searchParams.get("q")?.trim() ?? ""
-  const st = url.searchParams.get("st") ?? ""
-  const sort = url.searchParams.get("sort") ?? "-date"
-  const size = [10, 25, 50].includes(Number(url.searchParams.get("size")))
-    ? Number(url.searchParams.get("size"))
+  const q = query.get("q")?.trim() ?? ""
+  const st = query.get("st") ?? ""
+  const sort = query.get("sort") ?? "-date"
+  const size = [10, 25, 50].includes(Number(query.get("size")))
+    ? Number(query.get("size"))
     : 10
   const hit = base.filter(
     (o) =>
@@ -285,7 +336,7 @@ export function listOrders({ req, url, state }: Ctx<undefined>) {
   const rows = [...hit].sort((a, b) =>
     a[key] < b[key] ? -dir : a[key] > b[key] ? dir : a.id < b.id ? -1 : 1
   )
-  const page = num(url.searchParams.get("page"), 1)
+  const page = num(query.get("page"), 1)
   return ok({
     items: clone(rows.slice((page - 1) * size, page * size)),
     total: hit.length,
@@ -295,10 +346,9 @@ export function listOrders({ req, url, state }: Ctx<undefined>) {
     outcome: outcome(state, sc.orders.reject, sc.orders.warn),
   })
 }
-const findOrder = (req: Request, id: string) =>
-  store(req).db.orders.find((o) => o.id === id)
-export function getOrder({ req, params, state, user }: Ctx<undefined>) {
-  const o = findOrder(req, params.id)
+const findOrder = (id: string) => store().db.orders.find((o) => o.id === id)
+export function getOrder({ params, state, user }: Ctx<undefined>) {
+  const o = findOrder(params.id)
   if (!o) return notFound()
   let v: Order = state === "long" ? longOrder(o, 0) : o
   if (state === "many")
@@ -318,15 +368,12 @@ export function getOrder({ req, params, state, user }: Ctx<undefined>) {
   })
 }
 export function approveOrder({
-  req,
   params,
   body,
   state,
-  fault,
 }: Ctx<{ version: number }>) {
-  const o = findOrder(req, params.id)
+  const o = findOrder(params.id)
   if (!o) return notFound()
-  if (fault === "conflict") o.version++
   if (body.version !== o.version) return changed()
   if (state === "reject" || o.status !== "waiting")
     return fail(409, "ALREADY_PROCESSED", sc.order.reject)
@@ -341,22 +388,18 @@ export function approveOrder({
     },
     ...o.activity,
   ]
-  effect(req, "approve")
   return ok({
     ...clone(o),
     ...(state === "warn" ? { warning: sc.order.warn } : {}),
   })
 }
 export function saveOrderMemo({
-  req,
   params,
   body,
   state,
-  fault,
 }: Ctx<{ memo: string; phone: string; version: number }>) {
-  const o = findOrder(req, params.id)
+  const o = findOrder(params.id)
   if (!o) return notFound()
-  if (fault === "conflict") o.version++
   if (body.version !== o.version) return changed()
   if (state === "reject") return fail(409, "MEMO_LOCKED", sc.order.memoReject)
   if (body.phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(body.phone))
@@ -366,7 +409,6 @@ export function saveOrderMemo({
   o.memo = String(body.memo ?? "")
   o.phone = String(body.phone ?? "")
   o.version++
-  effect(req, "memo")
   return ok({
     ...clone(o),
     ...(state === "warn" ? { warning: sc.order.warn } : {}),
@@ -374,8 +416,8 @@ export function saveOrderMemo({
 }
 
 // ── 등록r 상품 등록 · 사진(어드민) ───────────────────────
-export function getDraft({ req, state }: Ctx<undefined>) {
-  const db = store(req).db
+export function getDraft({ state }: Ctx<undefined>) {
+  const db = store().db
   return ok({
     ...photoSet(db),
     ...(state === "empty" ? { photos: [], cover: null } : {}),
@@ -390,18 +432,17 @@ type CreateBody = {
   category: string
   description: string
 }
-export function createProduct({ req, body, state }: Ctx<CreateBody>) {
+export function createProduct({ body, state }: Ctx<CreateBody>) {
   const errors: Record<string, string> = {}
   if (!body.name?.trim()) errors.name = sc.create.errors.name
   if (!/^KD-\d{5}$/.test(body.code ?? "")) errors.code = sc.create.errors.code
   if (!(Number(body.price) > 0)) errors.price = sc.create.errors.price
   if (Object.keys(errors).length)
     return fail(422, "INVALID", copy.problem.invalid, { errors })
-  const db = store(req).db
+  const db = store().db
   if (state === "reject" || db.codes.has(body.code))
     return fail(409, "CODE_TAKEN", sc.create.reject)
   db.codes.add(body.code)
-  effect(req, "create")
   return ok(
     {
       id: `p${9000 + db.codes.size}`,
@@ -417,11 +458,10 @@ const photoSet = (db: ReturnType<typeof store>["db"]) => ({
   version: db.photosVersion,
 })
 export function uploadPhoto({
-  req,
   body,
   state,
 }: Ctx<{ name: string; replace?: string }>) {
-  const db = store(req).db
+  const db = store().db
   if (state === "reject") return fail(409, "TOO_MANY", sc.create.photoReject)
   if (!body.replace && db.photos.length >= 10)
     return fail(409, "TOO_MANY", sc.create.photoReject)
@@ -438,35 +478,24 @@ export function uploadPhoto({
   } else db.photos.push(p)
   db.photosCover ??= p.id
   db.photosVersion++
-  effect(req, "photo")
   return ok({ photo: clone(p), ...photoSet(db) }, 201)
 }
 /** 삭제 — 판이 다르면 409. 대표를 지우면 남은 첫 장이 대표 */
-export function deletePhoto({
-  req,
-  params,
-  body,
-  fault,
-}: Ctx<{ version: number }>) {
-  const db = store(req).db
-  if (fault === "conflict") db.photosVersion++
+export function deletePhoto({ params, body }: Ctx<{ version: number }>) {
+  const db = store().db
   if (body.version !== db.photosVersion) return changed()
   if (!db.photos.some((p) => p.id === params.id)) return notFound()
   db.photos = db.photos.filter((p) => p.id !== params.id)
   if (db.photosCover === params.id) db.photosCover = db.photos[0]?.id ?? null
   db.photosVersion++
-  effect(req, "photo-delete")
   return ok(photoSet(db))
 }
 /** 순서 바꾸기 · 대표 고르기 — 같은 사진들의 새 차례만 받는다. 판이 다르면 409 */
 export function arrangePhotos({
-  req,
   body,
   state,
-  fault,
 }: Ctx<{ order: string[]; cover: string | null; version: number }>) {
-  const db = store(req).db
-  if (fault === "conflict") db.photosVersion++
+  const db = store().db
   if (body.version !== db.photosVersion) return changed()
   if (state === "reject")
     return fail(409, "ARRANGE_LOCKED", sc.create.arrangeReject)
@@ -480,13 +509,12 @@ export function arrangePhotos({
   db.photos = body.order.map((id) => db.photos.find((p) => p.id === id)!)
   db.photosCover = body.cover
   db.photosVersion++
-  effect(req, "arrange")
   return ok(photoSet(db))
 }
 
 // ── 화면5 설정(어드민) ───────────────────────────────────
-export function getSettings({ req, state, user }: Ctx<undefined>) {
-  const db = store(req).db
+export function getSettings({ state, user }: Ctx<undefined>) {
+  const db = store().db
   const v = clone(db.settings)
   if (state === "empty") v.manager.phone = ""
   else if (!v.manager.phone) v.manager.phone = ""
@@ -512,15 +540,8 @@ export function getSettings({ req, state, user }: Ctx<undefined>) {
   } satisfies Settings)
 }
 type SectionBody = { values: Record<string, string>; version: number }
-export function saveSettings({
-  req,
-  params,
-  body,
-  state,
-  fault,
-}: Ctx<SectionBody>) {
-  const db = store(req).db
-  if (fault === "conflict") db.settings.version++
+export function saveSettings({ params, body, state }: Ctx<SectionBody>) {
+  const db = store().db
   if (body.version !== db.settings.version) return changed()
   const v = body.values ?? {}
   const errors: Record<string, string> = {}
@@ -558,7 +579,6 @@ export function saveSettings({
   if (params.section.startsWith("address-"))
     db.addresses[Number(params.section.slice(8)) - 1] = v.address
   db.settings.version++
-  effect(req, `settings-${params.section}`)
   return ok({
     ...clone(db.settings),
     canEdit: true,
@@ -566,28 +586,25 @@ export function saveSettings({
   })
 }
 export function saveNotify({
-  req,
   body,
   state,
 }: Ctx<{ key: "order" | "ad"; value: boolean }>) {
-  const db = store(req).db
+  const db = store().db
   if (state === "reject")
     return fail(409, "NOTIFY_LOCKED", sc.settings.notifyReject)
   if (body.key !== "order" && body.key !== "ad")
     return fail(422, "INVALID", copy.problem.invalid)
   db.settings.notify[body.key] = Boolean(body.value)
-  effect(req, "notify")
   return ok({ notify: clone(db.settings.notify) })
 }
 
 // ── 화면7 대시보드(어드민) ───────────────────────────────
 export function getDashboard({
-  req,
   state,
 }: Ctx<undefined>): MockResponse<Dashboard> {
   const big = state === "long"
   // 남은 수는 주문 데이터에서 센다 — 처리하고 돌아오면 줄어든다(C-030 흐름)
-  const orders = store(req).db.orders
+  const orders = store().db.orders
   const waiting = orders.filter((o) => o.status === "waiting").length
   const ready = orders.filter((o) => o.status === "ready").length
   const todo =
@@ -669,8 +686,8 @@ export function getDashboard({
 }
 
 // ── 3A 신청서(어드민) ────────────────────────────────────
-export function listApplications({ req, state, user }: Ctx<undefined>) {
-  const db = store(req).db
+export function listApplications({ state, user }: Ctx<undefined>) {
+  const db = store().db
   const items: Application[] =
     state === "empty"
       ? []
@@ -699,16 +716,9 @@ type AppBody = {
   people: string
   version: number
 }
-export function saveApplication({
-  req,
-  params,
-  body,
-  state,
-  fault,
-}: Ctx<AppBody>) {
-  const a = store(req).db.applications.find((x) => x.id === params.id)
+export function saveApplication({ params, body, state }: Ctx<AppBody>) {
+  const a = store().db.applications.find((x) => x.id === params.id)
   if (!a) return notFound()
-  if (fault === "conflict") a.version++
   if (body.version !== a.version) return changed()
   if (!/^\d{1,4}$/.test(String(body.people ?? "")))
     return fail(422, "INVALID", copy.problem.invalid, {
@@ -720,7 +730,6 @@ export function saveApplication({
   a.memo = String(body.memo ?? "")
   a.people = String(body.people)
   a.version++
-  effect(req, "application")
   return ok({
     ...clone(a),
     ...(state === "warn" ? { warning: sc.applications.warn } : {}),
@@ -729,11 +738,10 @@ export function saveApplication({
 
 // ── 1B · 2A 문서 검토(어드민) ────────────────────────────
 export function getReview({
-  req,
   params,
   state,
 }: Ctx<undefined>): MockResponse<Review> {
-  const db = store(req).db
+  const db = store().db
   const n = Number(params.id)
   if (!(n >= 1 && n <= 3)) return notFound() as never
   const comments =
@@ -774,14 +782,14 @@ export function getReview({
     outcome: outcome(state, sc.review.reject, sc.review.warn),
   })
 }
-export function addComment({ req, body, state }: Ctx<{ text: string }>) {
+export function addComment({ body, state }: Ctx<{ text: string }>) {
   const text = String(body.text ?? "").trim()
   if (!text)
     return fail(422, "INVALID", copy.problem.invalid, {
       errors: { text: sc.review.errors.text },
     })
   if (state === "reject") return fail(409, "REVIEW_CLOSED", sc.review.reject)
-  const db = store(req).db
+  const db = store().db
   const c = {
     id: `c${db.review.comments.length + 1}`,
     who: "박서준",
@@ -789,7 +797,6 @@ export function addComment({ req, body, state }: Ctx<{ text: string }>) {
     atText: "2026.11.27 10:00",
   }
   db.review.comments.push(c)
-  effect(req, "comment")
   return ok(
     {
       comment: clone(c),
@@ -799,13 +806,10 @@ export function addComment({ req, body, state }: Ctx<{ text: string }>) {
   )
 }
 export function saveScore({
-  req,
   body,
   state,
-  fault,
 }: Ctx<{ value: number; note: string; version: number }>) {
-  const db = store(req).db
-  if (fault === "conflict") db.review.version++
+  const db = store().db
   if (body.version !== db.review.version) return changed()
   const v = Number(body.value)
   if (!(Number.isInteger(v) && v >= 1 && v <= 5))
@@ -815,7 +819,6 @@ export function saveScore({
   if (state === "reject") return fail(409, "REVIEW_CLOSED", sc.review.reject)
   db.review.score = { value: v, note: String(body.note ?? "") }
   db.review.version++
-  effect(req, "score")
   return ok({
     score: clone(db.review.score),
     version: db.review.version,
