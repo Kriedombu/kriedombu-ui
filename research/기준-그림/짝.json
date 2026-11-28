@@ -1708,7 +1708,7 @@
    "상태": "one",
    "절": "43",
    "견본": "section.sp[data-n=\"43\"] .rows",
-   "우리": "[data-testid=\"one\"]",
+   "우리": "[data-testid=\"sample-one\"]",
    "무엇": "지우고 되돌리는 목록: 한 줄"
   },
   {
@@ -1959,7 +1959,7 @@
    "상태": "search-one",
    "절": "67",
    "견본": "section.sp[data-n=\"67\"] .empty:nth-child(2)",
-   "우리": "[data-testid=\"filter\"]",
+   "우리": "[data-testid=\"search-one\"]",
    "무엇": "빈 화면: 검색 결과 없음 + 단추"
   },
   {
@@ -2067,7 +2067,7 @@
    "상태": "lines-3",
    "절": "71",
    "견본": "section.sp[data-n=\"71\"] div[aria-busy]",
-   "우리": "[data-testid=\"l-3\"]",
+   "우리": "[data-testid=\"sample-3\"]",
    "무엇": "뼈대: 세 줄"
   },
   {
@@ -2085,7 +2085,7 @@
    "상태": "label-value",
    "절": "73",
    "견본": "section.sp[data-n=\"73\"] div.col:has(> .prog)",
-   "우리": "[data-testid=\"seats\"]",
+   "우리": "[data-testid=\"sample-68\"]",
    "무엇": "정도 막대: 이름 · 값"
   },
   {
@@ -2130,7 +2130,7 @@
    "상태": "page",
    "절": "76",
    "견본": "section.sp[data-n=\"76\"] nav.crumb",
-   "우리": "[data-testid=\"page\"]",
+   "우리": "[data-testid=\"sample-page\"]",
    "무엇": "본문 위 현재 위치"
   },
   {
@@ -2157,7 +2157,7 @@
    "상태": "basic",
    "절": "78",
    "견본": "section.sp[data-n=\"78\"] .row",
-   "우리": "[data-testid=\"nav\"]",
+   "우리": "[data-testid=\"sample-three\"]",
    "무엇": "페이지 안 바로가기 링크 줄"
   },
   {
@@ -2220,7 +2220,7 @@
    "상태": "middle",
    "절": "120",
    "견본": "section.sp[data-n=\"120\"] nav.pnA",
-   "우리": "[data-testid=\"pn\"]",
+   "우리": "[data-testid=\"sample-mid\"]",
    "무엇": "앞뒤 항목 이동 — 가운데(둘 다 누를 수 있음) 단추 꼴"
   },
   {
@@ -3307,7 +3307,7 @@
    "상태": "header-quote",
    "절": "70r",
    "견본": "section.sp[data-n=\"70r\"] [aria-label=\"넓은 폭 머리글\"] a.rvb-ic:nth-child(2)",
-   "우리": "[data-testid=\"h-cart\"]",
+   "우리": "[data-testid=\"h-quote-1\"]",
    "무엇": "머리글 아이콘에 겹친 수 배지(견적함 1)"
   },
   {
@@ -3316,7 +3316,7 @@
    "상태": "header-cart",
    "절": "70r",
    "견본": "section.sp[data-n=\"70r\"] [aria-label=\"넓은 폭 머리글\"] a.rvb-ic:nth-child(3)",
-   "우리": "[data-testid=\"h-filter\"]",
+   "우리": "[data-testid=\"h-cart-3\"]",
    "무엇": "머리글 아이콘에 겹친 수 배지(장바구니 3)"
   },
   {
@@ -3397,7 +3397,7 @@
    "상태": "wide-middle",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"넓은 폭 페이지 이동\"]",
-   "우리": "[data-testid=\"seven-4\"]",
+   "우리": "[data-testid=\"sample-wide\"]",
    "무엇": "페이지 번호: 넓은 폭 · 가운데 페이지 · 줄임표"
   },
   {
@@ -3406,7 +3406,7 @@
    "상태": "narrow-360",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"좁은 폭 페이지 이동\"]",
-   "우리": "[data-testid=\"w-360\"]",
+   "우리": "[data-testid=\"sample-360\"]",
    "무엇": "페이지 번호: 좁은 폭 360"
   },
   {
@@ -3415,7 +3415,7 @@
    "상태": "missing",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"없는 페이지의 페이지 이동\"]",
-   "우리": "[data-testid=\"missing\"]",
+   "우리": "[data-testid=\"sample-missing\"]",
    "무엇": "페이지 번호: 없는 페이지"
   },
   {

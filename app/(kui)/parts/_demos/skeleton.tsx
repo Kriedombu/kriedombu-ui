@@ -82,6 +82,15 @@ export default function SkeletonDemo() {
           <Skeleton lines={100} data-testid="l-100" />
         </div>
       </Section>
+      <Section id="sample" title="견본 71과 같은 줄 — 40% · 100% · 80%">
+        <div style={{ maxWidth: 360 }}>
+          <SkeletonGroup data-testid="sample-3">
+            <Skeleton width="40%" />
+            <Skeleton />
+            <Skeleton width="80%" />
+          </SkeletonGroup>
+        </div>
+      </Section>
       <Section id="load" title="조회 — 글이 와도 자리 움직임 0">
         <Load />
       </Section>

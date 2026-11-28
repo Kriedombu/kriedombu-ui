@@ -1,8 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { Heart, ShoppingCart, SlidersHorizontal } from "lucide-react"
-import { Button, ButtonLink, CountBadge, IconButton } from "kriedombu-ui"
+import {
+  Heart,
+  ReceiptText,
+  ShoppingCart,
+  SlidersHorizontal,
+} from "lucide-react"
+import {
+  Button,
+  ButtonLink,
+  CountBadge,
+  HeaderIconLink,
+  IconButton,
+} from "kriedombu-ui"
 
 import { Section } from "./_section"
 
@@ -109,6 +120,27 @@ export default function CountBadgeDemo() {
           </CountBadge.Anchor>
         </div>
         <output data-testid="pressed">{pressed}</output>
+      </Section>
+      <Section
+        id="sample"
+        title="견본 70r과 같은 값 — 머리글 아이콘 링크(80) 견적함 1 · 장바구니 3"
+      >
+        <div className="demo-row">
+          <HeaderIconLink
+            data-testid="h-quote-1"
+            href="/parts/count-badge?at=quote"
+            label="견적함"
+            icon={<ReceiptText />}
+            count={1}
+          />
+          <HeaderIconLink
+            data-testid="h-cart-3"
+            href="/parts/count-badge?at=cart"
+            label="장바구니"
+            icon={<ShoppingCart />}
+            count={3}
+          />
+        </div>
       </Section>
     </>
   )

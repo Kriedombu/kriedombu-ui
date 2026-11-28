@@ -22,6 +22,15 @@ export default function BreadcrumbDemo() {
           ]}
         />
       </Section>
+      <Section id="sample" title="견본 76과 같은 칸 — 주문 › OR-1124-03">
+        <Breadcrumb
+          data-testid="sample-page"
+          items={[
+            { label: "주문", href: "/parts/breadcrumb?at=list" },
+            { label: "OR-1124-03" },
+          ]}
+        />
+      </Section>
       <Section id="bar" title="상단바(bar) — 28 · 29자">
         <div className="demo-col">
           <div className="demo-box" style={{ display: "flex" }}>
