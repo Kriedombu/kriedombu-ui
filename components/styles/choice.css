@@ -72,8 +72,8 @@
     align-items: flex-start;
     gap: var(--kui-space-3);
     max-width: 100%;
+    /* 눌리는 자리 24 — 글과 네모는 위에 붙고 남는 자리는 아래(견본 28 · 28r · 34: 한 줄 글 20이 줄의 맨 위) */
     min-height: 24px;
-    padding-block: max(0px, calc((var(--kui-space-5) - var(--kui-b-lh)) / 2));
     color: var(--foreground);
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);

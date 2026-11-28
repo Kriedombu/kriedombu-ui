@@ -79,6 +79,34 @@ export default function QuantityFieldDemo() {
         </form>
         <output data-testid="sent">{sent}</output>
       </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 16r과 같은 내용)">
+        <div className="demo-row" style={{ alignItems: "start" }}>
+          <Case
+            id="q-min"
+            init={2}
+            minValue={2}
+            step={1}
+            itemName="이중골 택배 박스 A-12"
+            hint={
+              <>
+                최소 {2}묶음 · {1}묶음 단위
+              </>
+            }
+          />
+          <Case
+            id="q-step"
+            init={10}
+            minValue={5}
+            step={5}
+            itemName="불투명 폴리 봉투(대)"
+            hint={
+              <>
+                최소 {5}묶음 · {5}묶음 단위
+              </>
+            }
+          />
+        </div>
+      </Section>
       <Section id="odd" title="단위에 어긋난 저장된 값">
         <div className="demo-row" style={{ alignItems: "start" }}>
           <Case id="odd" init={12} minValue={5} step={5} />

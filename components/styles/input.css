@@ -393,7 +393,9 @@
     height: 100%;
     min-height: 0;
     padding: 0;
-    border: 0;
+    /* −/+의 옅은 테두리 — 견본 16r(HeroUI 기본 그대로): 네 변 1px, 색은 자리표시 색 15% */
+    border: 1px solid
+      color-mix(in oklab, var(--field-placeholder) 15%, transparent);
     border-radius: 0;
     background: transparent;
     color: var(--foreground);
@@ -402,12 +404,6 @@
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-  }
-  .kui-qty-button[slot="decrement"] {
-    border-inline-end: 1px solid var(--separator);
-  }
-  .kui-qty-button[slot="increment"] {
-    border-inline-start: 1px solid var(--separator);
   }
   @media (hover: hover) {
     .kui-qty-button[data-hovered="true"] {

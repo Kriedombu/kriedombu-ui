@@ -10,7 +10,7 @@ import {
   focusFirstError,
 } from "kriedombu-ui"
 
-import { COLS } from "./_cols"
+import { COLS, PANEL, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
 
 const PHONE = /^0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}$/
@@ -115,6 +115,50 @@ export default function FieldDemo() {
               {...p}
             />
           ))}
+        </div>
+      </Section>
+      <Section
+        id="sample"
+        title="견본 짝(그림 비교 — 견본 13 · 13+와 같은 내용)"
+      >
+        <div style={ST}>
+          <Field
+            data-testid="v-req"
+            label="받는 분"
+            isRequired
+            defaultValue="김민지"
+          />
+          <FormSection requiredMark="optional">
+            <Field
+              data-testid="v-opt"
+              label="회사 이름"
+              isOptional
+              description="사업자등록증에 적힌 이름입니다."
+            />
+          </FormSection>
+          <Field
+            data-testid="v-invalid"
+            label="주소"
+            defaultValue="경기도 성남시 분당구"
+            errorMessage="상세 주소를 입력해 주십시오."
+          />
+        </div>
+        <div style={PANEL}>
+          <div style={ST}>
+            <Field
+              data-testid="v-warning"
+              label="수량"
+              defaultValue="1,000"
+              warningMessage="원문에서 근거를 찾지 못했습니다"
+            />
+            <Field
+              data-testid="v-warning-readonly"
+              label="수량(확정한 뒤 읽기 전용)"
+              defaultValue="1,000"
+              isReadOnly
+              warningMessage="원문에서 근거를 찾지 못했습니다"
+            />
+          </div>
         </div>
       </Section>
       <Section id="switch" title="오류 → 주의 → 도움말">
