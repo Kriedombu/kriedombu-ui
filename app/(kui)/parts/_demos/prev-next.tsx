@@ -19,6 +19,9 @@ export default function PrevNextDemo() {
         />
         <output data-testid="log">{log.join(",")}</output>
       </Section>
+      <Section id="sample" title="견본 120과 같은 값 — 단추 꼴 12 / 60">
+        <PrevNext data-testid="sample-mid" total={60} defaultValue={12} />
+      </Section>
       <Section id="end" title="끝 가까이(조절됨)">
         <PrevNext data-testid="end" total={12} value={ctl} onChange={setCtl} />
         <PrevNext data-testid="first" total={12} defaultValue={2} />

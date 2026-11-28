@@ -78,6 +78,19 @@ export default function UndoListDemo() {
           items={make(["하나뿐인 상품"])}
         />
       </Section>
+      <Section id="sample" title="견본 43과 같은 줄 — 이름 한 줄">
+        <UndoList
+          data-testid="sample-one"
+          label="견본 한 줄"
+          items={[
+            {
+              id: "s0",
+              label: "친환경 완충재 벌집지 롤",
+              content: <span>친환경 완충재 벌집지 롤</span>,
+            },
+          ]}
+        />
+      </Section>
     </>
   )
 }

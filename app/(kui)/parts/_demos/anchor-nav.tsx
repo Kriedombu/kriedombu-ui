@@ -26,6 +26,11 @@ export default function AnchorNavDemo() {
       </StickyHeader>
       <Section id="nav" title="바로가기">
         <AnchorNav data-testid="nav" label="설정 바로가기" items={PARTS} />
+        <AnchorNav
+          data-testid="sample-three"
+          label="설정 앞 셋 바로가기(견본 78과 같은 셋)"
+          items={PARTS.slice(0, 3)}
+        />
         <div className="demo-box" style={{ maxWidth: 320 }}>
           <AnchorNav
             data-testid="eight"

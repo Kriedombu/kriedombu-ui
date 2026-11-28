@@ -20,7 +20,7 @@ export default function IconButtonDemo() {
             data-testid="outline"
             onPress={() => setCount((n) => n + 1)}
           />
-          <IconButton label="삭제" icon={<Trash2 />} tone="danger" />
+          <IconButton label="삭제" icon={<Trash2 />} />
           <IconButton
             label="알림"
             icon={<Bell />}
@@ -32,6 +32,12 @@ export default function IconButtonDemo() {
             icon={<Trash2 />}
             variant="ghost"
             tone="danger"
+          />
+          <IconButton
+            label="영구 삭제"
+            icon={<Trash2 />}
+            tone="danger"
+            data-testid="outline-danger"
           />
           <output data-testid="count">{count}</output>
         </div>
