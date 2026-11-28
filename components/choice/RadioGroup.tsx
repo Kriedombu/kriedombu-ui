@@ -42,9 +42,17 @@ export function RadioGroup({
   const f = splitField(props)
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
-  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5)
+  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 막힌 보기 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
-  useEarlyOne(box, picked, setPicked)
+  useEarlyOne(
+    box,
+    picked,
+    setPicked,
+    (v) =>
+      !f.isLocked &&
+      !f.isDisabled &&
+      options.some((o) => o.value === v && !o.isDisabled)
+  )
   return (
     <HeroRadioGroup
       {...domProps(f.rest)}

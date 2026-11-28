@@ -23,6 +23,66 @@ const EVENTS = [
 ]
 const AGREES = ["이용 약관", "개인정보 처리방침", "광고 메일"]
 
+type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
+/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 */
+const LOCKED_ONE: [string, string, Lock][] = [
+  ["early-ro", "읽기 전용", { isReadOnly: true }],
+  ["early-pend", "저장 중", { isPending: true }],
+  ["early-dis", "비활성", { isDisabled: true }],
+]
+/** 묶음 — 마감 · 비활성 묶음 · 막힌 보기(문자 알림) */
+const LOCKED_GROUP: [string, string, Lock, typeof EVENTS][] = [
+  ["early-g-ro", "읽기 전용 묶음", { isReadOnly: true }, EVENTS.slice(0, 3)],
+  ["early-g-pend", "저장 중 묶음", { isPending: true }, EVENTS.slice(0, 3)],
+  ["early-g-dis", "비활성 묶음", { isDisabled: true }, EVENTS.slice(0, 3)],
+  ["early-g-opt", "막힌 보기", {}, EVENTS],
+]
+
+function EarlyOne({
+  id,
+  label,
+  ...lock
+}: Lock & { id: string; label: string }) {
+  const [s, setS] = useState({ on: false, n: 0 })
+  return (
+    <>
+      <Checkbox
+        data-testid={id}
+        name={id}
+        isSelected={s.on}
+        onChange={(v) => setS((x) => ({ on: v, n: x.n + 1 }))}
+        {...lock}
+      >
+        {label}
+      </Checkbox>
+      <output data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</output>
+    </>
+  )
+}
+
+function EarlyGroup({
+  id,
+  label,
+  options,
+  ...lock
+}: Lock & { id: string; label: string; options: typeof EVENTS }) {
+  const [s, setS] = useState({ v: [] as string[], n: 0 })
+  return (
+    <>
+      <CheckboxGroup
+        data-testid={id}
+        label={label}
+        name={id}
+        options={options}
+        value={s.v}
+        onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
+        {...lock}
+      />
+      <output data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</output>
+    </>
+  )
+}
+
 export default function CheckboxDemo() {
   const [n, setN] = useState(0)
   const [on, setOn] = useState(false)
@@ -323,6 +383,25 @@ export default function CheckboxDemo() {
             options={EVENTS}
           />
         </EchoForm>
+      </Section>
+      <Section
+        id="early-lock"
+        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+      >
+        <div className="demo-col">
+          {LOCKED_ONE.map(([id, label, lock]) => (
+            <EarlyOne key={id} id={id} label={label} {...lock} />
+          ))}
+          {LOCKED_GROUP.map(([id, label, lock, options]) => (
+            <EarlyGroup
+              key={id}
+              id={id}
+              label={label}
+              options={options}
+              {...lock}
+            />
+          ))}
+        </div>
       </Section>
     </>
   )

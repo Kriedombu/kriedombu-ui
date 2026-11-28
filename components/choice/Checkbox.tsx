@@ -57,8 +57,13 @@ export function Checkbox({
   const f = splitField(props as ChoiceFieldProps)
   const [on, setOn] = useControlled(isSelected, defaultSelected, onChange)
   const inputRef = useInputAttrs({ isTarget: true })
-  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5 · 105 useReady와 같은 약속). 서버 그림과 다르면 onChange 한 번
-  useEarlyChecked(inputRef, on, setOn, isIndeterminate)
+  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5 · 105 useReady와 같은 약속). 서버 그림과 다르면 onChange 한 번. 마감 · 비활성은 받지 않는다
+  useEarlyChecked(
+    inputRef,
+    on,
+    setOn,
+    isIndeterminate || f.isLocked || Boolean(f.isDisabled)
+  )
   return (
     <HeroCheckbox
       {...domProps(f.rest)}
@@ -120,9 +125,17 @@ export function CheckboxGroup({
     onChange && ((v) => onChange([...v]))
   )
   const first = options.find((o) => !o.isDisabled)?.value
-  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 보기의 차례대로
+  // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 보기의 차례대로. 막힌 보기 · 마감 · 비활성 묶음은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
-  useEarlyMany(box, picked, setPicked)
+  useEarlyMany(
+    box,
+    picked,
+    setPicked,
+    (v) =>
+      !f.isLocked &&
+      !f.isDisabled &&
+      options.some((o) => o.value === v && !o.isDisabled)
+  )
   return (
     <HeroCheckboxGroup
       {...domProps(f.rest)}

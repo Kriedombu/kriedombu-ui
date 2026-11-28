@@ -14,6 +14,36 @@ const held = () =>
     __kuiDone?: () => void
   }
 
+type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
+/** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 기다림) · 비활성 */
+const LOCKED: [string, string, Lock][] = [
+  ["early-ro", "읽기 전용", { isReadOnly: true }],
+  ["early-pend", "응답 기다림", { isPending: true }],
+  ["early-dis", "비활성", { isDisabled: true }],
+]
+
+function EarlyLocked({
+  id,
+  label,
+  ...lock
+}: Lock & { id: string; label: string }) {
+  const [s, setS] = useState({ on: false, n: 0 })
+  return (
+    <>
+      <Switch
+        data-testid={id}
+        name={id}
+        isSelected={s.on}
+        onChange={(v) => setS((x) => ({ on: v, n: x.n + 1 }))}
+        {...lock}
+      >
+        {label}
+      </Switch>
+      <output data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</output>
+    </>
+  )
+}
+
 export default function SwitchDemo() {
   const [early, setEarly] = useState({ on: false, n: 0 })
   const [on, setOn] = useState(false)
@@ -152,6 +182,16 @@ export default function SwitchDemo() {
             문자
           </Switch>
         </EchoForm>
+      </Section>
+      <Section
+        id="early-lock"
+        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+      >
+        <div className="demo-col">
+          {LOCKED.map(([id, label, lock]) => (
+            <EarlyLocked key={id} id={id} label={label} {...lock} />
+          ))}
+        </div>
       </Section>
     </>
   )

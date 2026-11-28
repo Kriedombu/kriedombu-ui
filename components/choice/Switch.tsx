@@ -42,8 +42,13 @@ export function Switch({
 }: SwitchProps) {
   const [on, setOn] = useControlled(isSelected, defaultSelected, onChange)
   const inputRef = useInputAttrs({ isTarget: true })
-  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5)
-  useEarlyChecked(inputRef, on, setOn)
+  // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5). 마감(읽기 전용 · 기다림) · 비활성은 받지 않는다
+  useEarlyChecked(
+    inputRef,
+    on,
+    setOn,
+    Boolean(isReadOnly || isPending || isDisabled)
+  )
   return (
     <HeroSwitch
       {...domProps(rest)}

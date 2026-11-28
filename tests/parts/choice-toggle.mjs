@@ -50,6 +50,53 @@ const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
   Object.assign(f, { context: { reducedMotion: "reduce" } })
 
+/** 칸 하나의 지금 — 알림 글 · 켜진 입력(DOM, 폼에 나갈 값) · 켜짐으로 그린 보기 수(data-selected) */
+const snap = (t, id) =>
+  t.$(`@${id}`).evaluate((root, out) => {
+    const inputs = root.querySelectorAll('input:not([type="hidden"])')
+    const shown = [root, ...root.querySelectorAll("[data-selected]")].filter(
+      (el) => el.getAttribute("data-selected") === "true"
+    )
+    return [
+      document.querySelector(`[data-testid="${out}"]`)?.textContent ?? "",
+      [...inputs].filter((i) => i.checked).map((i) => i.value),
+      shown.length,
+    ]
+  }, `${id}-out`)
+/**
+ * 05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 · 막힌 보기는 붙은 뒤에도 처음 그대로(알림 0 · DOM · 그림).
+ * cells = [칸, 누를 보기 값(없으면 첫 입력)]
+ */
+const earlyLocked = async (t, slug, cells) => {
+  const sel = ([id, v]) =>
+    `[data-testid="${id}"] input${v ? `[value="${v}"]` : ':not([type="hidden"])'} >> nth=0`
+  const all = async () =>
+    Object.fromEntries(
+      await Promise.all(cells.map(async ([id]) => [id, await snap(t, id)]))
+    )
+  let before, pressed
+  await beforeHydration(t, slug, async () => {
+    before = await all()
+    for (const c of cells)
+      await t.page.locator(sel(c)).evaluate((i) => i.click())
+    pressed = await all()
+  })
+  const after = await all()
+  // 바뀐 칸만 짧게 — 칸마다 붙은 뒤의 「알림 · 켜진 입력 · 그린 수」, 그리고 붙기 전에 브라우저가 입력을 바꾼 칸
+  const short = (id) => id.replace(/^early-/, "")
+  const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b)
+  const changed = cells
+    .map(([id]) => id)
+    .filter((id) => differs(after[id], before[id]))
+  const took = cells
+    .map(([id]) => id)
+    .filter((id) => differs(pressed[id][1], before[id][1]))
+  t.ok(
+    !changed.length,
+    `붙기 전 누름이 바꿈 ${changed.map((id) => `${short(id)}=${JSON.stringify(after[id])}`).join(" ")} · 브라우저가 누름을 받은 칸 [${took.map(short).join(",")}]`
+  )
+}
+
 const checkbox = {
   slug: "checkbox",
   tests: {
@@ -116,6 +163,17 @@ const checkbox = {
           "DOM 값"
         )
       },
+    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 · 비활성 묶음 · 막힌 보기는 받지 않음":
+      (t) =>
+        earlyLocked(t, "checkbox", [
+          ["early-ro"],
+          ["early-pend"],
+          ["early-dis"],
+          ["early-g-ro", "price"],
+          ["early-g-pend", "price"],
+          ["early-g-dis", "price"],
+          ["early-g-opt", "sms"],
+        ]),
     "UC-28-02 Tab은 보기마다 · Space로 켬 · 방향키는 옮기지 않음": async (
       t
     ) => {
@@ -442,6 +500,14 @@ const radio = {
           "조절 안 됨 — 이어짐(새 보기 켜짐)"
         )
       },
+    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기는 받지 않음":
+      (t) =>
+        earlyLocked(t, "radio-group", [
+          ["early-ro", "pickup"],
+          ["early-pend", "pickup"],
+          ["early-dis", "pickup"],
+          ["early-opt", "quick"],
+        ]),
     "UC-29-01 안 고른 묶음 → 글을 누르면 그것만 · 원 16 · 점 6 · 색": async (
       t
     ) => {
@@ -722,6 +788,19 @@ const choiceCard = {
           "여럿 조절 안 됨 — 이어짐(다시 누르면 꺼짐)"
         )
       },
+    "05 20-5 붙기 전 누름 — 하나 · 여럿의 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개 · 막힌 보기는 받지 않음":
+      (t) =>
+        earlyLocked(
+          t,
+          "choice-card",
+          ["early", "early-m"].flatMap((p) => [
+            [`${p}-ro`, "card"],
+            [`${p}-pend`, "card"],
+            [`${p}-dis`, "card"],
+            [`${p}-opt`, "point"],
+            [`${p}-blk`, "credit"],
+          ])
+        ),
     "UC-30-01 카드 빈자리를 눌러도 선택 · 선 accent 1 + 안쪽 1 · 크기 변화 0":
       async (t) => {
         for (const mode of ["light", "dark"]) {
@@ -1000,6 +1079,9 @@ const sw = {
         await t.$('[data-testid="early-u"] .kui-switch-row').click()
         t.ok(!(await on(t, input("early-u"))), "조절 안 됨 — 이어짐")
       },
+    "05 20-5 붙기 전 누름 — 마감(읽기 전용 · 응답 기다림) · 비활성은 받지 않음":
+      (t) =>
+        earlyLocked(t, "switch", [["early-ro"], ["early-pend"], ["early-dis"]]),
     "UC-34-01 글과 손잡이가 바로 뒤집음 · 색 · 40×20 · 크기 변화 0": async (
       t
     ) => {
