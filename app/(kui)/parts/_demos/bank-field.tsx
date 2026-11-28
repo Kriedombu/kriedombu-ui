@@ -118,6 +118,15 @@ export default function BankFieldDemo() {
         <output data-testid="value">{JSON.stringify(v)}</output>
         <output data-testid="sent">{sent}</output>
       </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 22와 같은 내용)">
+        <div style={{ maxWidth: 448 }}>
+          <BankField
+            data-testid="v-bank"
+            banks={BANKS.slice(0, 4)}
+            isRequired={false}
+          />
+        </div>
+      </Section>
       <Section id="old" title="목록에 없는 옛 값(앱이 기타로 되풂)">
         <div className="demo-col" style={{ maxWidth: 448 }}>
           <BankField

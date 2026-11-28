@@ -243,6 +243,17 @@ export default function CheckboxDemo() {
           </div>
         </div>
       </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 28r과 같은 내용)">
+        <CheckboxGroup
+          data-testid="group-sample"
+          label="받을 알림"
+          isRequired
+          columns={2}
+          options={EVENTS}
+          defaultValue={["order"]}
+          description="하나 이상 선택해 주십시오."
+        />
+      </Section>
       <Section id="group-states" title="묶음의 상태">
         <div className="demo-col">
           <CheckboxGroup

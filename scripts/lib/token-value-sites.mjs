@@ -197,6 +197,14 @@ export const SITES = [
   ],
   [
     "input.css",
+    ".kui-qty-button",
+    "border",
+    "15%",
+    "@heroui/styles@3.2.6/dist/components/number-field.css:171",
+    "border-field-placeholder/15",
+  ],
+  [
+    "input.css",
     ".kui-field-label[data-star]::after",
     "margin-inline-start",
     "2px",

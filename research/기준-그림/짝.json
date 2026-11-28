@@ -1229,7 +1229,7 @@
    "상태": "required",
    "절": "13",
    "견본": "section.sp[data-n=\"13\"] .st > .textfield:nth-child(1)",
-   "우리": "[data-testid=\"req\"]",
+   "우리": "[data-testid=\"v-req\"]",
    "무엇": "필수 입력 칸"
   },
   {
@@ -1238,7 +1238,7 @@
    "상태": "optional-help",
    "절": "13",
    "견본": "section.sp[data-n=\"13\"] .st > .textfield:nth-child(2)",
-   "우리": "[data-testid=\"s-help\"]",
+   "우리": "[data-testid=\"v-opt\"]",
    "무엇": "(선택) 이름표 + 도움말 입력 칸"
   },
   {
@@ -1247,7 +1247,7 @@
    "상태": "invalid",
    "절": "13",
    "견본": "section.sp[data-n=\"13\"] .st > .textfield:nth-child(3)",
-   "우리": "[data-testid=\"s-invalid\"]",
+   "우리": "[data-testid=\"v-invalid\"]",
    "무엇": "오류 입력 칸"
   },
   {
@@ -1319,7 +1319,7 @@
    "상태": "leading",
    "절": "19",
    "견본": "section.sp[data-n=\"19\"] .st > .col:nth-child(1) .search-field",
-   "우리": "[data-testid=\"leading\"]",
+   "우리": "[data-testid=\"v-leading\"]",
    "무엇": "기본 검색 칸(앞 돋보기)"
   },
   {
@@ -1364,7 +1364,7 @@
    "상태": "empty",
    "절": "22",
    "견본": "section.sp[data-n=\"22\"] .select",
-   "우리": "[data-testid=\"bank\"]",
+   "우리": "[data-testid=\"v-bank\"]",
    "무엇": "고르지 않은 은행 칸"
   },
   {
@@ -1400,7 +1400,7 @@
    "상태": "empty",
    "절": "26",
    "견본": "section.sp[data-n=\"26\"] .time-field",
-   "우리": "[data-testid=\"need\"]",
+   "우리": "[data-testid=\"v-time\"]",
    "무엇": "빈 시간 칸"
   },
   {
@@ -2589,7 +2589,7 @@
    "상태": "warning",
    "절": "13+",
    "견본": "section.sp[data-n=\"13+\"] .st > .textfield:nth-child(1)",
-   "우리": "[data-testid=\"s-warning\"]",
+   "우리": "[data-testid=\"v-warning\"]",
    "무엇": "주의 입력 칸"
   },
   {
@@ -2598,7 +2598,7 @@
    "상태": "warning-readonly",
    "절": "13+",
    "견본": "section.sp[data-n=\"13+\"] .st > .textfield:nth-child(2)",
-   "우리": "[data-testid=\"s-warning-readonly\"]",
+   "우리": "[data-testid=\"v-warning-readonly\"]",
    "무엇": "주의 + 읽기 전용 입력 칸"
   },
   {
@@ -2607,7 +2607,7 @@
    "상태": "decimal-help",
    "절": "15+",
    "견본": "section.sp[data-n=\"15+\"] .st > .number-field:nth-child(1)",
-   "우리": "[data-testid=\"abv\"]",
+   "우리": "[data-testid=\"v-decimal\"]",
    "무엇": "소수 · (선택) · 도움말 수 칸"
   },
   {
@@ -2616,7 +2616,7 @@
    "상태": "empty-invalid",
    "절": "15+",
    "견본": "section.sp[data-n=\"15+\"] .st > .number-field:nth-child(2)",
-   "우리": "[data-testid=\"s-invalid\"]",
+   "우리": "[data-testid=\"v-empty-invalid\"]",
    "무엇": "빈 값 오류 수 칸"
   },
   {
@@ -3129,7 +3129,7 @@
    "상태": "at-min-hint",
    "절": "16r",
    "견본": "section.sp[data-n=\"16r\"] .rva-qrow > div:nth-child(1) .rva-q",
-   "우리": "[data-testid=\"ten\"]",
+   "우리": "[data-testid=\"q-min\"]",
    "무엇": "최소에 닿은 수량 칸 + 단위 안내"
   },
   {
@@ -3138,7 +3138,7 @@
    "상태": "step-hint",
    "절": "16r",
    "견본": "section.sp[data-n=\"16r\"] .rva-qrow > div:nth-child(2) .rva-q",
-   "우리": "[data-testid=\"five\"]",
+   "우리": "[data-testid=\"q-step\"]",
    "무엇": "5묶음 단위 수량 칸 + 단위 안내"
   },
   {
@@ -3487,7 +3487,7 @@
    "상태": "won-help",
    "절": "15r",
    "견본": "section.sp[data-n=\"15r\"] .textfield",
-   "우리": "[data-testid=\"price\"]",
+   "우리": "[data-testid=\"v-won\"]",
    "무엇": "원 단위 + 도움말 금액 칸"
   },
   {
@@ -3577,7 +3577,7 @@
    "상태": "group-2col",
    "절": "28r",
    "견본": "section.sp[data-n=\"28r\"] .checkbox-group",
-   "우리": "[data-testid=\"group\"]",
+   "우리": "[data-testid=\"group-sample\"]",
    "무엇": "두 열 필수 체크박스 묶음 + 도움말"
   },
   {

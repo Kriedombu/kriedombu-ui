@@ -107,6 +107,11 @@ export default function TimeFieldDemo() {
           ))}
         </div>
       </Section>
+      <Section id="sample" title="견본 짝(그림 비교 — 견본 26과 같은 내용)">
+        <div style={{ maxWidth: 448 }}>
+          <TimeField data-testid="v-time" label="방문 시각" />
+        </div>
+      </Section>
       <Section id="required" title="필수를 비우고 냄">
         <form
           noValidate
