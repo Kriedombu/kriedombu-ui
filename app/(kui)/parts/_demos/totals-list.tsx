@@ -23,7 +23,13 @@ export default function TotalsListDemo() {
         </div>
       </Section>
       <Section id="big" title="큰 금액 · 긴 이름 — 360 · 320">
-        <div className="demo-scroll" data-scroll-x="">
+        <div
+          className="demo-scroll"
+          data-scroll-x=""
+          role="region"
+          aria-label="큰 금액 · 긴 이름 360 · 320"
+          tabIndex={0}
+        >
           {[360, 320].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>
               <TotalsList
