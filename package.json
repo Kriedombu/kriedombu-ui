@@ -85,7 +85,9 @@
     "check:visual": "node scripts/check-visual.mjs",
     "check:browser-items": "node scripts/check-browser-items.mjs",
     "check:checklist": "node scripts/check-checklist.mjs",
-    "check:same-destination": "node scripts/same-destination.mjs --check"
+    "check:same-destination": "node scripts/same-destination.mjs --check",
+    "review-pack": "node scripts/review-pack.mjs",
+    "check:review-pack": "node scripts/review-pack.mjs --check"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
