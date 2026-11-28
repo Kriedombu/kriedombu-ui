@@ -15,8 +15,9 @@ import {
 
 import { EN60, KO60, Section } from "./_section"
 
-/** 정해진 때 뒤에 주소가 바뀌는 이동 — 이동 막대는 뿌리(app/providers)에 있다 */
+/** 정해진 때 뒤에 주소가 바뀌는 이동 — 이동 막대는 뿌리(app/providers)에 있다. 보조 글쇠 · 가운데 단추는 브라우저의 새 탭으로 둔다(점검 4) */
 const after = (ms: number | null, to: string) => (e: MouseEvent) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
   e.preventDefault()
   if (ms !== null) setTimeout(() => history.pushState(null, "", to), ms)
 }

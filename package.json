@@ -82,7 +82,8 @@
     "check:card-width": "node scripts/check-card-width.mjs",
     "check:accent-area": "node scripts/check-accent-area.mjs",
     "visual:baseline": "node scripts/visual-baseline.mjs",
-    "check:visual": "node scripts/check-visual.mjs"
+    "check:visual": "node scripts/check-visual.mjs",
+    "check:browser-items": "node scripts/check-browser-items.mjs"
   },
   "dependencies": {
     "@heroui/react": "3.2.6",
