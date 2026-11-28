@@ -1,6 +1,7 @@
 // 응답 머리글 검사 (backlog 64) — next.config.ts의 headers() · poweredByHeader · experimental.mcpServer가 실제 응답에 걸렸는가
-//   1. 일반 빌드(next start): 모든 레이아웃 경로(문서) · Route Handler(/api/me — 손님 401) · 정적 파일(첫 화면이 부르는 /_next/static 하나) ·
-//      아이콘 · 없는 주소(404 문서)마다 보안 머리글 넷이 아래 값 그대로 · X-Powered-By 없음
+//   1. 일반 빌드(next start): 모든 레이아웃 경로(문서 — 목차 첫 화면 · 견본 화면 대장의 화면 · 틀 · 부품 쪽, scripts/lib/paths.mjs) ·
+//      정적 파일(첫 화면이 부르는 /_next/static 하나) · 아이콘 · 없는 주소(404 문서)마다 보안 머리글 넷이 아래 값 그대로 · X-Powered-By 없음
+//      결정 97로 뺌: Route Handler(/api/me) — HTTP 목 API를 견본 앱에서 뺐다(Route Handler가 다시 생기면 그 주소를 extra에 더한다)
 //      아이콘은 첫 화면 문서의 <link rel="icon">(· apple-touch-icon) 주소를 잰다 — 200이어야 한다. 주소를 박아 두면(/favicon.ico) 잎(제 아이콘 app/icon.* —
 //      잔재 검사가 기본 favicon.ico를 지우게 한다)에서 늘 404를 재고도 통과한다(backlog 80 · 잎 158766 실측)
 //   2. 개발 서버(next dev): Origin 없는 POST /_next/mcp(tools/list) → 404 — 켜져 있으면 200 · text/event-stream · 도구 9(Next 16.3.8 실측)
@@ -50,7 +51,7 @@ try {
       .map((m) => m[0].match(/\bhref="([^"]+)"/)?.[1])
       .filter(Boolean)
   }
-  const extra = ["/api/me", "/__headers-check-missing"]
+  const extra = ["/__headers-check-missing"]
   if (asset) extra.push(asset)
   else failures.push("첫 화면 문서에서 /_next/static의 스크립트를 찾지 못했다")
   for (const p of extra) {
@@ -120,5 +121,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `응답 머리글 검사 통과 — 일반 빌드 ${checked}개 응답(문서 · Route Handler · 정적 파일 · 아이콘 ${icons?.map((h) => new URL(h, "http://x").pathname).join(" · ")} · 404)에 보안 머리글 넷 · X-Powered-By 없음 · 개발 서버 POST /_next/mcp → ${mcp}`
+  `응답 머리글 검사 통과 — 일반 빌드 ${checked}개 응답(문서 · 정적 파일 · 아이콘 ${icons?.map((h) => new URL(h, "http://x").pathname).join(" · ")} · 404)에 보안 머리글 넷 · X-Powered-By 없음 · 개발 서버 POST /_next/mcp → ${mcp}`
 )
