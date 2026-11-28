@@ -100,9 +100,13 @@
     border-radius: var(--kui-ch-r);
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
-    font-weight: var(--kui-weight-control);
+    font-weight: 400;
     color: var(--muted);
     overflow-wrap: anywhere;
+  }
+  /* 굵기: page는 견본 76 .crumb의 400, bar는 HeroUI Breadcrumbs 기본 500(견본 76r) */
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__link {
+    font-weight: var(--kui-weight-control);
   }
   .kui-breadcrumb .breadcrumbs__link[data-current="true"] {
     color: var(--foreground);
