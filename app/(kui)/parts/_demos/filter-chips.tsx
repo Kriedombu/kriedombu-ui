@@ -25,7 +25,7 @@ function StateList() {
         <input
           aria-label="상품 이름"
           data-testid="search"
-          className="border px-2 py-1"
+          className="w-full border px-2 py-1"
         />
       </div>
       <FilterChips
