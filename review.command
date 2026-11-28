@@ -1,7 +1,7 @@
 #!/bin/bash
 # kriedombu-ui 검토 — 검토 빌드(pnpm build:review)를 만들고 견본 앱을 http://localhost:3210 에 띄운 뒤 부품 목차와 docs/검토-패키지.html을 브라우저로 엽니다
 # 이 창을 닫으면 서버가 멈춥니다(scripts/review-serve.mjs가 신호를 받아 서버를 끔). 비밀 파일은 읽지 않습니다
-echo "kriedombu-ui 검토를 엽니다 — 검토 빌드를 만들고(1-3분) 견본 앱을 http://localhost:3210 에 띄운 뒤 부품 목차와 검토 패키지를 엽니다. 이 창을 닫으면 서버가 멈춥니다."
+echo "kriedombu-ui 검토를 엽니다 — 검토 빌드를 만들고(20초 안팎) 견본 앱을 http://localhost:3210 에 띄운 뒤 부품 목차와 검토 패키지를 엽니다. 이 창을 닫으면 서버가 멈춥니다."
 cd "$(dirname "$0")" || exit 1
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 pause() { read -r -p "Enter를 누르면 창을 닫습니다 " _; }
