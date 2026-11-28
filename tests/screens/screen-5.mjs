@@ -214,6 +214,8 @@ export default {
         const sw = t.page.locator('[data-testid="notify-ad"] input')
         await hydrated(t, '[data-testid="notify-ad"] input')
         await edit(t, "manager").click()
+        // 구역이 열리며 첫 칸에 초점이 간다 — 파이어폭스는 그 스크롤을 다음 그림 틀에 해, 자리를 잰 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
+        await t.still('[data-testid="notify-ad"]', { frames: 3 })
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
           .locator('[data-slot="toast"]', {
@@ -224,6 +226,9 @@ export default {
         t.ok(await sw.isChecked(), "켜짐")
         await t.open({ state: "reject" })
         await hydrated(t, '[data-testid="notify-ad"] input')
+        // 강제 거절은 붙은 뒤 회사 구역을 한 번 내고 구역 안 알림을 그린다(05 강제 결과 보이기) — 그만큼 아래 스위치가 내려간다. 다 그린 뒤 멈춘 다음 누른다
+        await t.page.locator(`${sec("company")} [role="alert"]`).waitFor()
+        await t.still('[data-testid="notify-ad"]', { frames: 3 })
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
           .locator('[data-slot="toast"]', { hasText: "변경하지 못했습니다" })

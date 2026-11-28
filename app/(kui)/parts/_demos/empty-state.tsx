@@ -20,7 +20,27 @@ export default function EmptyStateDemo() {
           id="none-box"
           title="아직 주문이 없습니다"
           description="상품을 담아 첫 주문을 해 보십시오."
-          actions={<ButtonLink href="/parts/button">상품 보기</ButtonLink>}
+          actions={
+            <ButtonLink href="/parts/button" variant="outline">
+              상품 보기
+            </ButtonLink>
+          }
+        />
+      </Section>
+      <Section id="search" title="검색 결과 없음 — 단추 하나(견본 67)">
+        <EmptyState
+          data-testid="search-one"
+          title="검색 결과가 없습니다"
+          description="조건을 줄이거나 다른 검색어를 입력해 주십시오."
+          actions={
+            <ButtonLink
+              href="/parts/empty-state"
+              variant="outline"
+              scroll={false}
+            >
+              {copy.empty.reset}
+            </ButtonLink>
+          }
         />
       </Section>
       <Section id="filter" title="조건에 맞는 것이 없음">

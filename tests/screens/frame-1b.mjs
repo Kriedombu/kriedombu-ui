@@ -208,6 +208,14 @@ export default {
         await t.open()
         await hydrated(t, '[data-testid="send"]')
         const sent = posts(t.page, "/api/admin/reviews/")
+        // 대화 목록의 줄 수 — 성공 뒤 새로 받기가 끝나면 하나 는다
+        const before = await t.page.evaluate(
+          () =>
+            document
+              .getElementById("sec-talk")
+              ?.closest("section")
+              ?.querySelectorAll('[data-slot="list"] li').length ?? 0
+        )
         await t.page
           .locator('[data-testid="write"] input')
           .fill("확인했습니다.")
@@ -221,6 +229,19 @@ export default {
           .waitFor()
         t.eq(sent.length, 1, "한 번")
         t.eq((await effects(t)).comment, 1, "효과 하나")
+        // 성공 뒤 앱이 부른 새로 받기(router.refresh)가 끝나 새 댓글 줄이 목록에 더해진 뒤 옮긴다 — 받는 중에 옮기면 웹킷은 끊긴 받기를
+        // 「Load failed」로 던지고(React reportError) Next가 그 주소로 다시 옮겨 다음 goto를 끊었다(부하에서 잼)
+        await until(
+          t,
+          (n) =>
+            document
+              .getElementById("sec-talk")
+              ?.closest("section")
+              ?.querySelectorAll('[data-slot="list"] li').length ===
+            n + 1,
+          before,
+          30000
+        )
         await t.open({ state: "reject" })
         const alert = t.page.locator('[data-testid="write"] [role="alert"]')
         await alert.waitFor()

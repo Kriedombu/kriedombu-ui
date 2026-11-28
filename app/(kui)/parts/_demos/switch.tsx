@@ -6,6 +6,14 @@ import { Switch } from "kriedombu-ui"
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
 
+/** 견본 손잡이 — 시험이 앱의 응답 때를 정한다 */
+const held = () =>
+  window as Window & {
+    __kuiHold?: boolean
+    __kuiFail?: () => void
+    __kuiDone?: () => void
+  }
+
 export default function SwitchDemo() {
   const [early, setEarly] = useState({ on: false, n: 0 })
   const [on, setOn] = useState(false)
@@ -65,10 +73,13 @@ export default function SwitchDemo() {
             isSelected={fail}
             onChange={(v) => {
               setFail(v)
-              setTimeout(() => {
+              const fail = () => {
                 setFail(!v)
                 setNote("저장하지 못했습니다. 다시 시도해 주십시오.")
-              }, 300)
+              }
+              // 시험이 실패하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.3초가 시험의 「바로 켜짐」보다 먼저 끝날 수 있음
+              if (held().__kuiHold) held().__kuiFail = fail
+              else setTimeout(fail, 300)
             }}
           >
             마케팅 수신
@@ -84,7 +95,10 @@ export default function SwitchDemo() {
               setLock(v)
               setCalls((c) => c + 1)
               setBusy(true)
-              setTimeout(() => setBusy(false), 800)
+              // 시험이 응답하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.8초가 「응답 전 다시 누름」보다 먼저 끝났음(파이어폭스)
+              const done = () => setBusy(false)
+              if (held().__kuiHold) held().__kuiDone = done
+              else setTimeout(done, 800)
             }}
           >
             자동 결제

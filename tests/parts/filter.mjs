@@ -1,5 +1,6 @@
 // 36 Filter(FilterBar · FilterPick · FilterPanel · FilterDrawer) — 명세 10의 36 시험 줄 · 키보드 표 · UC-36 · 05 10-24-29 · 30-7 예외 · 70-7
 import { openAxe } from "../open-axe.mjs"
+import { NEW_TAB_TIMEOUT } from "../lib.mjs"
 import { focusIs, hydrated, settle } from "../overlay-lib.mjs"
 
 const DENS = [
@@ -363,13 +364,18 @@ export default [
         await t.open()
         await hydrated(t, '[data-testid="panel"] a')
         // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음) — 부하의 파이어폭스는 탭이 생기는 데 2-20초 · 다 받는 데 11-25초가 걸렸다(잼)
-        const wait = t.page.context().waitForEvent("page")
+        const wait = t.page
+          .context()
+          .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
         await t.page
           .locator('[data-testid="panel"]')
           .getByRole("link", { name: "박스 128" })
           .click({ modifiers: ["ControlOrMeta"] })
         const p = await wait
-        await p.waitForURL(/cat=box/, { waitUntil: "commit" })
+        await p.waitForURL(/cat=box/, {
+          waitUntil: "commit",
+          timeout: NEW_TAB_TIMEOUT,
+        })
         t.ok(!/cat=/.test(t.page.url()), "원래 탭")
         await p.close()
       },

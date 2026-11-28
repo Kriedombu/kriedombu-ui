@@ -3,7 +3,7 @@
 // 검색 선택(명세 32) — 원본 대런 어드민 form-fields.tsx SearchSelectInput(동작 여섯 그대로). 누르면 비고 모든 보기, 안 치고 닫으면 고른 이름
 import { ComboBox as HeroComboBox, Input, ListBox } from "@heroui/react"
 import { Check, X } from "lucide-react"
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
@@ -70,6 +70,26 @@ export function ComboBox({
     }
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
+  // 붙기 전에 친 글(05 20-5) — 칸에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 초점을 다시 주어 판을 연다.
+  // 이미 떠났으면 닫힌 것과 같다 — 비웠으면 emptyValue(④), 아니면 고른 이름(③). 값을 고르지 않았으므로 onChange는 ④에서만
+  const took = useRef(false)
+  useLayoutEffect(() => {
+    if (took.current) return
+    took.current = true
+    const el = inputRef.current
+    if (!el || f.isLocked || f.isDisabled || el.value === input) return
+    const dom = el.value
+    if (document.activeElement === el) {
+      el.blur()
+      el.focus({ preventScroll: true })
+      setInput(dom)
+      setCleared(!dom.trim())
+    } else if (!dom.trim() && picked !== emptyValue) {
+      setInput(labelOf(emptyValue))
+      setPicked(emptyValue)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // 바깥 값이 바뀌면 입력 글도 그 이름으로 — 판이 열린 동안은 그대로
   if (seen !== picked) {
     setSeen(picked)

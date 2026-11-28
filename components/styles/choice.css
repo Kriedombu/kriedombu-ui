@@ -1040,9 +1040,12 @@
   }
   .kui-chip {
     position: relative;
-    /* 글 칸의 최소가 0인 격자 — 긴 글이 부모를 넓히지 않고 안에서 잘린다 */
+    /* 글 칸의 최소가 0인 격자 — 긴 글이 부모를 넓히지 않고 안에서 잘린다.
+       × 칸은 있을 때만 생기는 암묵 칸이다 — 정해 둔 빈 칸이 사이 4를 남겨 × 없는 칩(38)이 견본보다 4 넓었다 */
     display: inline-grid;
-    grid-template-columns: minmax(0, max-content) auto;
+    grid-template-columns: minmax(0, max-content);
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
     align-items: center;
     gap: var(--kui-space-1);
     box-sizing: border-box;

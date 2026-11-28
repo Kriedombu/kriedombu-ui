@@ -45,6 +45,17 @@ const FAQ = [
   ],
   ["견적", "견적은 어디서 봅니까?", "내 거래의 견적에서 볼 수 있습니다."],
 ]
+/** 그림 비교 짝(견본 51r 자주 묻는 질문 넷)과 같은 글 */
+const SAMPLE_FAQ = [
+  FAQ[0],
+  [
+    "배송",
+    "받는 곳을 여러 군데로 나눌 수 있습니까?",
+    "주문서에서 받는 곳을 하나씩 입력합니다. 받는 곳마다 주문을 나누어 주십시오.",
+  ],
+  FAQ[1],
+  FAQ[2],
+]
 
 export default function DisclosureDemo() {
   const [calls, setCalls] = useState(0)
@@ -118,6 +129,19 @@ export default function DisclosureDemo() {
           </DisclosureItem>
         </DisclosureGroup>
         <output data-testid="card-keys">{cardKeys.join(",")}</output>
+      </Section>
+      <Section id="card-sample" title="견본 51r과 같은 질문 넷">
+        <DisclosureGroup
+          variant="card"
+          data-testid="faq-s"
+          aria-label="자주 묻는 질문(견본과 같은 넷)"
+        >
+          {SAMPLE_FAQ.map(([m, q, a], i) => (
+            <DisclosureItem key={q} id={`s${i}`} meta={m} title={q}>
+              {a}
+            </DisclosureItem>
+          ))}
+        </DisclosureGroup>
       </Section>
       <Section id="one" title="두 줄 머리 하나(Disclosure)">
         <Disclosure

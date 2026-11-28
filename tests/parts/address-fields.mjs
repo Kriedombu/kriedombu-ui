@@ -227,6 +227,68 @@ export default {
       t.eq(await opens(t, "a"), "1", "open 1회")
       t.eq(await dialog(t).count(), 1, "창 하나")
     },
+    "초점은 한 번만 옴 · 그사이 사람이 옮긴 초점을 빼앗지 않음(05 56 · 102 — giveFocusBack 한 길)":
+      async (t) => {
+        for (const [how, to] of [
+          ["pick-13529", "detail"],
+          ["dismiss", "button"],
+        ])
+          for (const when of ["창이 빠지자마자", "온 바로 뒤"]) {
+            await t.open()
+            await btn(t, "a").click()
+            await dialog(t).waitFor()
+            // 사람이 옮기는 때를 굳힌다 — 창이 문서에서 빠진 그 순간(되돌림 앞) · 갈 자리에 온 그 순간(다음 프레임 앞)
+            await t.page.evaluate(
+              ([to, w]) => {
+                const goal =
+                  to === "detail"
+                    ? document.querySelector(
+                        '[data-testid="a"] [data-part="detail"] input'
+                      )
+                    : document.querySelector(
+                        '[data-testid="a"] .kui-address-side .kui-button'
+                      )
+                const away = document.querySelector('[data-testid="save"]')
+                window.__arrive = 0
+                goal.addEventListener("focus", () => window.__arrive++)
+                if (w === "온 바로 뒤")
+                  goal.addEventListener(
+                    "focus",
+                    () => queueMicrotask(() => away.focus()),
+                    { once: true }
+                  )
+                else {
+                  const mo = new MutationObserver(() => {
+                    if (document.querySelector('[data-testid="dialog"]')) return
+                    mo.disconnect()
+                    away.focus()
+                  })
+                  mo.observe(document.body, { childList: true, subtree: true })
+                }
+              },
+              [to, when]
+            )
+            await t.$(`@${how}`).click()
+            await dialog(t).waitFor({ state: "detached" })
+            // 되돌림이 늦게 한 번 더 올 수 있는 동안(60프레임) 본다
+            await t.page.evaluate(
+              () =>
+                new Promise((r) => {
+                  let k = 0
+                  requestAnimationFrame(function tick() {
+                    if (++k >= 60) r()
+                    else requestAnimationFrame(tick)
+                  })
+                })
+            )
+            t.ok(await active(t.$("@save")), `${how} · ${when} — 옮긴 초점`)
+            t.eq(
+              await t.page.evaluate(() => window.__arrive),
+              when === "온 바로 뒤" ? 1 : 0,
+              `${how} · ${when} — ${to}에 온 초점 수`
+            )
+          }
+      },
     "05 20-28 닫으면 초점은 검색 단추 · 늦은 답은 마지막에 연 것만": async (
       t
     ) => {

@@ -5,8 +5,18 @@ import { Tabs, TextLink } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
 
+/** 내용 글은 앱의 본문 글(견본 쪽은 body의 --b) — 견본 앱 틀은 밀도 글 크기를 주지 않아 칸에서 준다 */
+const BODY = {
+  margin: 0,
+  fontSize: "var(--kui-b)",
+  lineHeight: "var(--kui-b-lh)",
+}
 const ITEMS = [
-  { id: "info", label: "상품 정보", content: "재질과 규격입니다." },
+  {
+    id: "info",
+    label: "상품 정보",
+    content: <p style={BODY}>재질과 규격입니다.</p>,
+  },
   {
     id: "ship",
     label: "배송",

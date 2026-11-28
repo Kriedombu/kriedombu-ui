@@ -66,6 +66,11 @@ export default function MeterDemo() {
           />
         </div>
       </Section>
+      <Section id="sample" title="견본 73과 같은 값 — 이번 달 한도 68%">
+        <div style={{ maxWidth: 360 }}>
+          <Meter data-testid="sample-68" label="이번 달 한도" value={68} />
+        </div>
+      </Section>
       <Section id="hidden" title="이름 감춤">
         <div style={{ maxWidth: 360 }}>
           <Meter

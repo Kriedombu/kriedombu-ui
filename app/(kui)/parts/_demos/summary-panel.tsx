@@ -32,6 +32,20 @@ const ACTS = [
   { who: "이도윤", what: "메모를 남겼습니다", when: "2026.11.25 09:40" },
   { who: " ", what: "자동 처리", when: "2026.11.24 18:00" },
 ]
+/** 그림 비교 짝(견본 옆칸r 활동 카드)과 같은 기록 셋 — 시각 글 꼴은 앱의 것(명세 40의 54) */
+const SAMPLE_ACTS = [
+  {
+    who: "김민지",
+    what: "상태를 「출고 준비」로 변경했습니다.",
+    when: "2026-11-25 09:30",
+  },
+  { who: "이도현", what: "입금을 확인했습니다.", when: "2026-11-24 17:45" },
+  {
+    who: "김민지",
+    what: "담당자 메모를 수정했습니다.",
+    when: "2026-11-24 14:02",
+  },
+]
 const MANY = Array.from({ length: 50 }, (_, i) => ({
   who: i % 2 ? KO60 : EN60,
   what: `${i + 1}번째 기록`,
@@ -125,6 +139,16 @@ export default function SummaryPanelDemo() {
             </SummaryPanel>
             <ActivityPanel data-testid="activity" items={ACTS} />
             <ActivityPanel data-testid="activity-empty" items={[]} />
+          </AsidePanel>
+        </Split>
+      </Section>
+      <Section id="aside-sample" title="견본 옆칸r과 같은 활동 기록 셋">
+        <Split>
+          <Panel title="주문 상세(견본과 같은 칸)">
+            <p style={{ margin: 0 }}>본문</p>
+          </Panel>
+          <AsidePanel aria-label="견본과 같은 활동">
+            <ActivityPanel data-testid="activity-s" items={SAMPLE_ACTS} />
           </AsidePanel>
         </Split>
       </Section>

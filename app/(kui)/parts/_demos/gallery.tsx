@@ -20,6 +20,9 @@ const FIVE = [
   img("d", SHOTS[3]),
   img("e", SHOTS[4]),
 ]
+/** 그림 비교 짝(견본 90r)과 같은 다섯 장 — 모두 받음. 견본처럼 크기 없이 viewBox만(크기를 적으면 400으로 그린 뒤 늘려 가장자리가 번짐) */
+const BARE = encodeURIComponent(' width="400" height="400"')
+const FIVE_OK = SHOTS.map((src, i) => img(`ok${i}`, src.replace(BARE, "")))
 const TWENTY = Array.from({ length: 20 }, (_, i) => img(`t${i}`, SHOTS[i % 5]))
 
 export default function GalleryDemo() {
@@ -44,6 +47,15 @@ export default function GalleryDemo() {
           <output data-testid="g5-count">{changes}</output>
           <output data-testid="g5-at">{at}</output>
         </p>
+      </Section>
+      <Section id="five-ok" title="견본 90r과 같은 다섯 장(모두 받음)">
+        <div style={{ maxWidth: 480 }}>
+          <Gallery
+            data-testid="g5-ok"
+            label={`${NAME}(견본과 같은 장)`}
+            images={FIVE_OK}
+          />
+        </div>
       </Section>
       <Section id="one" title="한 장 · 0장 · 같은 주소 두 장">
         <div className="demo-row" style={{ alignItems: "start" }}>

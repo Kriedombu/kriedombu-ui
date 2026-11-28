@@ -1708,7 +1708,7 @@
    "상태": "one",
    "절": "43",
    "견본": "section.sp[data-n=\"43\"] .rows",
-   "우리": "[data-testid=\"one\"]",
+   "우리": "[data-testid=\"sample-one\"]",
    "무엇": "지우고 되돌리는 목록: 한 줄"
   },
   {
@@ -1959,7 +1959,7 @@
    "상태": "search-one",
    "절": "67",
    "견본": "section.sp[data-n=\"67\"] .empty:nth-child(2)",
-   "우리": "[data-testid=\"filter\"]",
+   "우리": "[data-testid=\"search-one\"]",
    "무엇": "빈 화면: 검색 결과 없음 + 단추"
   },
   {
@@ -2067,7 +2067,7 @@
    "상태": "lines-3",
    "절": "71",
    "견본": "section.sp[data-n=\"71\"] div[aria-busy]",
-   "우리": "[data-testid=\"l-3\"]",
+   "우리": "[data-testid=\"sample-3\"]",
    "무엇": "뼈대: 세 줄"
   },
   {
@@ -2085,7 +2085,7 @@
    "상태": "label-value",
    "절": "73",
    "견본": "section.sp[data-n=\"73\"] div.col:has(> .prog)",
-   "우리": "[data-testid=\"seats\"]",
+   "우리": "[data-testid=\"sample-68\"]",
    "무엇": "정도 막대: 이름 · 값"
   },
   {
@@ -2130,7 +2130,7 @@
    "상태": "page",
    "절": "76",
    "견본": "section.sp[data-n=\"76\"] nav.crumb",
-   "우리": "[data-testid=\"page\"]",
+   "우리": "[data-testid=\"sample-page\"]",
    "무엇": "본문 위 현재 위치"
   },
   {
@@ -2157,7 +2157,7 @@
    "상태": "basic",
    "절": "78",
    "견본": "section.sp[data-n=\"78\"] .row",
-   "우리": "[data-testid=\"nav\"]",
+   "우리": "[data-testid=\"sample-three\"]",
    "무엇": "페이지 안 바로가기 링크 줄"
   },
   {
@@ -2220,7 +2220,7 @@
    "상태": "middle",
    "절": "120",
    "견본": "section.sp[data-n=\"120\"] nav.pnA",
-   "우리": "[data-testid=\"pn\"]",
+   "우리": "[data-testid=\"sample-mid\"]",
    "무엇": "앞뒤 항목 이동 — 가운데(둘 다 누를 수 있음) 단추 꼴"
   },
   {
@@ -2420,7 +2420,7 @@
    "상태": "rail",
    "절": "91",
    "견본": "section.sp[data-n=\"91\"] .rail",
-   "우리": "[data-testid=\"r12\"]",
+   "우리": "[data-testid=\"rs\"] .kui-rail-list",
    "무엇": "상품 카드 넘김 줄"
   },
   {
@@ -2772,7 +2772,7 @@
    "상태": "value-action",
    "절": "44+",
    "견본": "section.sp[data-n=\"44+\"] dl.kv > dd:nth-of-type(1)",
-   "우리": "[data-testid=\"v-action\"] dd",
+   "우리": "[data-testid=\"kv-action\"] dd",
    "무엇": "이름 - 값: 줄 끝 동작이 있는 값"
   },
   {
@@ -2781,7 +2781,7 @@
    "상태": "value-note",
    "절": "44+",
    "견본": "section.sp[data-n=\"44+\"] dl.kv > dd:nth-of-type(2)",
-   "우리": "[data-testid=\"v-note\"] dd",
+   "우리": "[data-testid=\"kv-note\"] dd",
    "무엇": "이름 - 값: 값 아래 풀이"
   },
   {
@@ -2973,7 +2973,7 @@
    "상태": "five",
    "절": "90r",
    "견본": "section.sp[data-n=\"90r\"] section.rva-gal",
-   "우리": "[data-testid=\"g5\"]",
+   "우리": "[data-testid=\"g5-ok\"]",
    "무엇": "다섯 장 사진 넘김(화살표 · 위치 · 작은 사진)"
   },
   {
@@ -3056,7 +3056,7 @@
    "상태": "plain",
    "절": "42r",
    "견본": "section.sp[data-n=\"42r\"] div.rva-lines li.rva-ln:nth-child(2)",
-   "우리": "[data-testid=\"cart\"] [data-testid=\"line-p1\"]",
+   "우리": "[data-testid=\"cart-s\"] [data-testid=\"line-fl\"]",
    "무엇": "담은 줄: 알림 없음"
   },
   {
@@ -3183,7 +3183,7 @@
    "상태": "tiles",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles",
-   "우리": "[data-testid=\"tiles\"]",
+   "우리": "[data-testid=\"tiles-s\"]",
    "무엇": "분류 타일 여덟 칸 한 줄"
   },
   {
@@ -3192,7 +3192,7 @@
    "상태": "tile",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles > li:nth-child(1) > a",
-   "우리": "[data-testid=\"tiles-0\"]",
+   "우리": "[data-testid=\"tiles-s-0\"]",
    "무엇": "분류 타일 하나(아이콘 · 이름 · 개수)"
   },
   {
@@ -3201,7 +3201,7 @@
    "상태": "tile-long",
    "절": "49r",
    "견본": "section.sp[data-n=\"49r\"] ul.rva-tiles > li:nth-child(8) > a",
-   "우리": "[data-testid=\"tiles-7\"]",
+   "우리": "[data-testid=\"tiles-s-7\"]",
    "무엇": "이름이 길어 잘리는 분류 타일 하나"
   },
   {
@@ -3307,7 +3307,7 @@
    "상태": "header-quote",
    "절": "70r",
    "견본": "section.sp[data-n=\"70r\"] [aria-label=\"넓은 폭 머리글\"] a.rvb-ic:nth-child(2)",
-   "우리": "[data-testid=\"h-cart\"]",
+   "우리": "[data-testid=\"h-quote-1\"]",
    "무엇": "머리글 아이콘에 겹친 수 배지(견적함 1)"
   },
   {
@@ -3316,7 +3316,7 @@
    "상태": "header-cart",
    "절": "70r",
    "견본": "section.sp[data-n=\"70r\"] [aria-label=\"넓은 폭 머리글\"] a.rvb-ic:nth-child(3)",
-   "우리": "[data-testid=\"h-filter\"]",
+   "우리": "[data-testid=\"h-cart-3\"]",
    "무엇": "머리글 아이콘에 겹친 수 배지(장바구니 3)"
   },
   {
@@ -3397,7 +3397,7 @@
    "상태": "wide-middle",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"넓은 폭 페이지 이동\"]",
-   "우리": "[data-testid=\"seven-4\"]",
+   "우리": "[data-testid=\"sample-wide\"]",
    "무엇": "페이지 번호: 넓은 폭 · 가운데 페이지 · 줄임표"
   },
   {
@@ -3406,7 +3406,7 @@
    "상태": "narrow-360",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"좁은 폭 페이지 이동\"]",
-   "우리": "[data-testid=\"w-360\"]",
+   "우리": "[data-testid=\"sample-360\"]",
    "무엇": "페이지 번호: 좁은 폭 360"
   },
   {
@@ -3415,7 +3415,7 @@
    "상태": "missing",
    "절": "41r",
    "견본": "section.sp[data-n=\"41r\"] nav[aria-label=\"없는 페이지의 페이지 이동\"]",
-   "우리": "[data-testid=\"missing\"]",
+   "우리": "[data-testid=\"sample-missing\"]",
    "무엇": "페이지 번호: 없는 페이지"
   },
   {
@@ -3714,7 +3714,7 @@
    "상태": "activity",
    "절": "옆칸r",
    "견본": "section.sp[data-n=\"옆칸r\"] aside:nth-child(1) > section:nth-child(2)",
-   "우리": "[data-testid=\"activity\"]",
+   "우리": "[data-testid=\"activity-s\"]",
    "무엇": "옆칸의 활동 카드(기록 셋)"
   },
   {
@@ -3831,7 +3831,7 @@
    "상태": "faq",
    "절": "51r",
    "견본": "section.sp[data-n=\"51r\"] ul.rvd-faq",
-   "우리": "[data-testid=\"faq\"]",
+   "우리": "[data-testid=\"faq-s\"]",
    "무엇": "질문마다 카드인 자주 묻는 질문 목록"
   },
   {

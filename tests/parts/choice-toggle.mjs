@@ -1065,15 +1065,26 @@ const sw = {
     },
     "UC-34-04 실패하면 값이 되돌아가고 읽힘": async (t) => {
       await t.open()
+      // 실패하는 때를 시험이 정한다(견본의 0.3초 대신) — 「바로 켜짐」을 재기 전에 끝나지 않게
+      await t.page.evaluate(() => (window.__kuiHold = true))
       await t.$(row("fail")).click()
       t.ok(await on(t, input("fail")), "바로 켜짐")
-      await t.wait(600)
+      await t.page.waitForFunction(() => typeof window.__kuiFail === "function")
+      await t.page.evaluate(() => window.__kuiFail())
+      await t.page.waitForFunction(
+        () =>
+          !document.querySelector(
+            '[data-testid="fail"] input:not([type="hidden"])'
+          ).checked
+      )
       t.ok(!(await on(t, input("fail"))), "되돌아감")
       t.ok(/저장하지 못했습니다/.test(await t.$("@note").textContent()), "알림")
     },
     "UC-34-05 응답 전 다시 눌러도 나가지 않음 · 흐리지 않음 · 초점 그대로":
       async (t) => {
         await t.open()
+        // 응답하는 때를 시험이 정한다(견본의 0.8초 대신) — 다시 누르는 동안 끝나지 않게
+        await t.page.evaluate(() => (window.__kuiHold = true))
         await t.$(row("lock")).click()
         await t.$(row("lock")).click({ force: true })
         await t.page.keyboard.press("Space")
@@ -1095,7 +1106,12 @@ const sw = {
           "모양 그대로"
         )
         t.ok(await at(t, input("lock")), "초점")
-        await t.wait(900)
+        t.eq(await t.$("@lock-count").textContent(), "1", "응답 전 한 번")
+        await t.page.evaluate(() => window.__kuiDone())
+        await t.page.waitForFunction(
+          () =>
+            !document.querySelector('[data-testid="lock"][data-pending-field]')
+        )
         await t.$(row("lock")).click()
         t.eq(await t.$("@lock-count").textContent(), "2", "끝난 뒤")
       },

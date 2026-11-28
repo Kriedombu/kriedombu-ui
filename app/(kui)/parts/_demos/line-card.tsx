@@ -1,6 +1,7 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef, useState, type ReactNode } from "react"
+import { PackageOpen } from "lucide-react"
 import {
   EmptyState,
   LineCard,
@@ -20,6 +21,10 @@ type Item = LineCardLine & {
   spec: string
   notice?: { tone: "warning" | "danger"; text: string }
   returnable?: boolean
+  /** 보조 줄을 통째로(그림 비교 짝 — 견본 글 꼴) */
+  desc?: string
+  /** 분류 그림(사진이 없을 때) */
+  icon?: ReactNode
 }
 const START: Item[] = [
   {
@@ -76,11 +81,11 @@ function Line({
   return (
     <LineCard
       data-testid={`line-${item.id}`}
-      media={<Photo alt={item.name} ratio="1:1" />}
+      media={<Photo alt={item.name} ratio="1:1" fallbackIcon={item.icon} />}
       code={item.code}
       title={item.name}
       href={`/parts/line-card?p=${item.id}`}
-      description={`${item.spec} · 묶음 ${won(item.price)}`}
+      description={item.desc ?? `${item.spec} · 묶음 ${won(item.price)}`}
       mark={item.returnable === false ? "반품 불가 품목" : undefined}
       notice={item.notice}
       error={
@@ -205,6 +210,23 @@ export default function LineCardDemo() {
         title="장바구니 — 수량 · 삭제 · 실행 취소 · 저장 중 · 실패"
       >
         <Submits />
+      </Section>
+      <Section id="sample" title="견본 42r의 알림 없는 줄과 같은 줄">
+        <Cart
+          id="cart-s"
+          items={[
+            {
+              id: "fl",
+              name: "친환경 완충재 벌집지 롤",
+              code: "FL-0500",
+              qty: 3,
+              price: 23900,
+              spec: "폭 500mm · 1묶음 1롤",
+              desc: "폭 500mm · 1묶음 1롤 · 23,900원 / 묶음",
+              icon: <PackageOpen />,
+            },
+          ]}
+        />
       </Section>
       <Section id="fail" title="삭제가 실패하면 줄을 남기고 실패 줄">
         <Cart id="fail" items={START.slice(0, 2)} failRemove="p1" />

@@ -1,6 +1,7 @@
 // 61 LeaveGuard — 명세 50의 시험 줄 · UC-61
 import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
+import { NEW_TAB_TIMEOUT } from "../lib.mjs"
 import {
   comeFrom,
   count,
@@ -221,13 +222,14 @@ export default [
           await hydrated(t, '[data-testid="to-mark"]')
           await dirty(t)
           const [tab] = await Promise.all([
-            t.page.context().waitForEvent("page"),
+            t.page.context().waitForEvent("page", { timeout: NEW_TAB_TIMEOUT }),
             t.$("@to-tab").click(),
           ])
           await tab.close()
           await noAsk(t, "새 탭")
           const [tab2] = await Promise.all([
-            t.page.context().waitForEvent("page", { timeout: 5000 }),
+            // 새 탭이 생길 때까지 — 시각 한도로 끊지 않는다(36 UC-36-06과 같음)
+            t.page.context().waitForEvent("page", { timeout: NEW_TAB_TIMEOUT }),
             t.$("@to-mark").click({ modifiers: ["ControlOrMeta"] }),
           ])
           await tab2.close()

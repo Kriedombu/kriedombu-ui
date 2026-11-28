@@ -733,6 +733,7 @@
     line-height: var(--kui-c-h);
     padding-inline: var(--kui-space-2);
     font-size: var(--kui-x);
+    font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
