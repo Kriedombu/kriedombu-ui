@@ -395,7 +395,7 @@ export function NarrowTables() {
   ]
   return (
     <div className="demo-scroll" data-scroll-x="">
-      {[639, 640, 360].map((w) => (
+      {[399, 400, 639, 640, 360].map((w) => (
         <div key={w} className="demo-box" style={{ width: w }}>
           <DataTable
             data-testid={`list-${w}`}

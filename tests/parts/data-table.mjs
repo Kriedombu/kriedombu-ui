@@ -668,11 +668,12 @@ export default [
                 .textContent.includes("OR-1124-02")
           )
           t.ok(await boxes.count(), "체크 있음")
-          await t.$("@select-box").evaluate((e) => (e.style.width = "600px"))
+          // 줄 목록은 부모 400 아래(폰)만 — 600은 표 그대로(W2 판정 3-5)
+          await t.$("@select-box").evaluate((e) => (e.style.width = "399px"))
           await t.wait(300)
           t.ok(
             !(await t.page.locator(W("select")).isVisible()),
-            "600에서 표 감춤"
+            "399에서 표 감춤"
           )
           const items = t.page.locator(
             '[data-testid="select"] .kui-table-item[data-row-id]'
@@ -707,33 +708,42 @@ export default [
             "위에 전체 선택 줄"
           )
         },
-      "좁은 폭 — 639는 줄 목록(이름 label) · 640은 표 · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":
+      "좁은 폭 — 399는 줄 목록(이름 label) · 400 · 639 · 640은 표(639는 열이 넘쳐 가로 넘김 — W2 판정 3-5) · 숨은 벌은 화면 읽기에도 없음 · 같은 id 0(UC-0-06 · UC-39-11)":
         async (t) => {
           await t.open()
           t.ok(
-            !(await t.page.locator(W("list-639")).isVisible()),
-            "639 표 감춤"
+            !(await t.page.locator(W("list-399")).isVisible()),
+            "399 표 감춤"
           )
           t.ok(
             await t.page
-              .locator('[data-testid="list-639"] ul[aria-label="좁은 폭 639"]')
+              .locator('[data-testid="list-399"] ul[aria-label="좁은 폭 399"]')
               .isVisible(),
-            "639 목록"
+            "399 목록"
           )
-          t.ok(await t.page.locator(W("list-640")).isVisible(), "640 표")
-          t.ok(
-            !(await t.page
-              .locator('[data-testid="list-640"] .kui-table-list')
-              .isVisible()),
-            "640 목록 감춤"
-          )
+          for (const w of [400, 639, 640]) {
+            t.ok(await t.page.locator(W(`list-${w}`)).isVisible(), `${w} 표`)
+            t.ok(
+              !(await t.page
+                .locator(`[data-testid="list-${w}"] .kui-table-list`)
+                .isVisible()),
+              `${w} 목록 감춤`
+            )
+          }
+          const sc = await t.page
+            .locator('[data-testid="list-639"] [data-slot="scroll-shadow"]')
+            .evaluate((e) => [
+              e.scrollWidth > e.clientWidth + 1,
+              ["auto", "scroll"].includes(getComputedStyle(e).overflowX),
+            ])
+          t.eq(sc, [true, true], "639 열이 넘쳐 가로 넘김")
           const snap = await t.page
-            .locator('[data-testid="list-639"]')
+            .locator('[data-testid="list-399"]')
             .ariaSnapshot()
           t.ok(!/grid/.test(snap), "숨은 표는 읽히지 않음")
           t.ok(!/주문일/.test(snap), "hideInList 열 없음")
           const li =
-            '[data-testid="list-639"] .kui-table-item[data-row-id="OR-1124-03"]'
+            '[data-testid="list-399"] .kui-table-item[data-row-id="OR-1124-03"]'
           t.ok(
             await t.page.locator(`${li} [data-slot="row-menu"]`).isVisible(),
             "줄 메뉴 그대로"
@@ -749,7 +759,7 @@ export default [
           t.eq(
             await t.page
               .locator(
-                '[data-testid="list-639"] .kui-table-item[data-row-id="OR-1124-02"]'
+                '[data-testid="list-399"] .kui-table-item[data-row-id="OR-1124-02"]'
               )
               .getAttribute("aria-current"),
             "true",
@@ -757,7 +767,7 @@ export default [
           )
           t.ok(
             await t.page
-              .locator('[data-testid="list-639"] [data-slot="sort-menu"]')
+              .locator('[data-testid="list-399"] [data-slot="sort-menu"]')
               .isVisible(),
             "정렬 메뉴(05 30-40)"
           )
@@ -814,7 +824,7 @@ export default [
         ),
       "줄 목록 정렬 메뉴 — 고르면 링크로 replace(05 30-40)": async (t) => {
         await t.open()
-        const b = '[data-testid="list-639"] [data-slot="sort-menu"]'
+        const b = '[data-testid="list-399"] [data-slot="sort-menu"]'
         await hydrated(t, b)
         await t.page.locator(b).click()
         await t.page
@@ -1024,7 +1034,7 @@ export default [
             "visible",
             "넘침 풀림"
           )
-          t.ok(await t.page.locator(W("list-639")).isVisible(), "인쇄는 표로")
+          t.ok(await t.page.locator(W("list-399")).isVisible(), "인쇄는 표로")
         },
       "강제 색 — 지금 줄은 왼쪽 2px 테두리(05 20-6)": Object.assign(
         async (t) => {

@@ -177,6 +177,39 @@ export default {
           t.near(m.nav.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
         }
       },
+    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(줄 목록 아님) · 넘치는 열은 표 안 가로 넘김 · 쪽 넘침 0 · 부모 399에서만 줄 목록":
+      async (t) => {
+        await begin(t)
+        const TABLE = '[data-slot="data-table"]'
+        const shown = () =>
+          t.page.evaluate((s) => {
+            const e = document.querySelector(s)
+            const vis = (x) => x && getComputedStyle(x).display !== "none"
+            const sc = e.querySelector(
+              '.kui-table-wide [data-slot="scroll-shadow"]'
+            )
+            return {
+              w: e.getBoundingClientRect().width,
+              table: vis(e.querySelector(".kui-table-wide")),
+              list: vis(e.querySelector(".kui-table-list")),
+              over: sc ? sc.scrollWidth > sc.clientWidth + 1 : null,
+            }
+          }, TABLE)
+        for (const vw of [720, 800, 864, 960, 1280]) {
+          await t.page.setViewportSize({ width: vw, height: 900 })
+          await t.open()
+          const m = await shown()
+          t.eq([m.table, m.list], [true, false], `${vw} 표(부모 ${m.w})`)
+          t.eq(await t.overflow(), 0, `${vw} 쪽 넘침`)
+          if (m.w < 640) t.ok(m.over, `${vw} 부모 ${m.w} — 표 안 가로 넘김`)
+        }
+        await atParent(t, TABLE, 399)
+        const n = await shown()
+        t.eq([n.table, n.list], [false, true], "부모 399 줄 목록")
+        await atParent(t, TABLE, 400)
+        const w = await shown()
+        t.eq([w.table, w.list], [true, false], "부모 400 표")
+      },
     "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
       t
     ) => {
