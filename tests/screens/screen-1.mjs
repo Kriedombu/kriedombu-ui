@@ -250,6 +250,16 @@ export default {
       await t.page.getByRole("dialog").waitFor()
       await t.page.keyboard.press("Escape")
       await t.page.getByRole("dialog").waitFor({ state: "detached" })
+      // 초점 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 빨강(잼 2026-11-29: chromium 6번째 바퀴에서 떨어진 직후 읽어 빨강)
+      await t.page
+        .waitForFunction(
+          () =>
+            document.activeElement ===
+            document.querySelector('[data-testid="filter-drawer-box"] button'),
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {})
       t.ok(
         await btn.evaluate((b) => b === document.activeElement),
         "초점이 필터 단추"
