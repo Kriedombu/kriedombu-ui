@@ -420,7 +420,7 @@
     }
   }
 
-  /* 52 StatTiles — 한 판을 칸으로: 바탕 press · 칸 사이와 바깥 press-border 1 · 올림 hover · 초점 안쪽 2(-4) */
+  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 · 올림 hover · 초점 안쪽 2(-4) */
   .kui-stat-tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -430,7 +430,7 @@
     list-style: none;
     border: 1px solid var(--press-border);
     border-radius: var(--kui-card-r);
-    background: var(--press);
+    background: var(--surface);
     overflow: hidden;
   }
   @container kui (min-width: 560px) {
@@ -443,12 +443,12 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* 칸마다 바깥 1px 그림자 선 — 줄이 다 차지 않아도 선이 맞다(css:411) */
+  /* 칸마다 바깥 1px 그림자 선(칸 사이 선) — 줄이 다 차지 않아도 선이 맞다(css:411). 판 가장자리의 그림자는 판의 overflow가 잘라 바깥 선만 남는다 */
   .kui-stat-cell {
     display: grid;
     min-width: 0;
-    background: var(--press);
-    box-shadow: 0 0 0 1px var(--press-border);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--separator);
   }
   .kui-stat-link {
     display: flex;
