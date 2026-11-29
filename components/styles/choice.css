@@ -810,7 +810,8 @@
   }
 
   /* ── 36 필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 서랍 */
-  /* 필터 줄은 한 줄을 다 쓰는 도구 줄 — 검색 260, 부모 640 아래 꽉(화면2r · 견본 부품.css:392) */
+  /* 필터 줄은 한 줄을 다 쓰는 도구 줄. 검색 칸은 칸 폭 규칙(명세 20 0-8)의 짧은 값 224에서 보통 글 320까지 — 남는 폭을 다 먹지 않고,
+     부모가 「검색 224 + 필터 단추 + 정렬」을 담는 동안 한 줄(W2 판정 2-6). 부모 400 아래(폰)는 어느 도구 줄도 한 줄이 못 되어 검색이 한 줄 꽉 */
   .kui-filter-bar {
     container: kui / inline-size;
     display: flex;
@@ -821,13 +822,14 @@
     width: 100%;
     min-width: 0;
   }
-  .kui-filter-bar [data-slot="search-field"] {
-    width: 260px;
-    max-width: 100%;
+  .kui-filter-bar > [data-slot="search-field"] {
+    flex: 1 1 224px;
+    max-width: 320px;
   }
-  @container kui (max-width: 639.98px) {
-    .kui-filter-bar [data-slot="search-field"] {
-      width: 100%;
+  @container kui (max-width: 399.98px) {
+    .kui-filter-bar > [data-slot="search-field"] {
+      flex-basis: 100%;
+      max-width: none;
     }
   }
   .kui-filter-bar-sort {

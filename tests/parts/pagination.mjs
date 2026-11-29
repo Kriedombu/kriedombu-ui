@@ -259,7 +259,7 @@ export default [
             )
           }
         },
-      "좁은 폭 — 639는 「이전 · 124 / 1,235 · 다음」 · 읽기 「전체 1,235페이지 중 124 페이지」 · 지금 칸 tabIndex -1 · 640은 번호(UC-41-07 · 08 · 05 30-12)":
+      "좁은 폭 — 639는 「이전 · 124 / 1,235 · 다음」(요약과 한 줄 · W2 판정 2-6) · 360은 요약이 윗줄 · 읽기 「전체 1,235페이지 중 124 페이지」 · 지금 칸 tabIndex -1 · 640은 번호(UC-41-07 · 08 · 05 30-12)":
         async (t) => {
           await t.open()
           t.ok(await t.page.locator(narrow("w-639")).isVisible(), "639 좁은 꼴")
@@ -291,7 +291,11 @@ export default [
           t.ok(!/link "1 페이지"/.test(snap), "숨은 번호는 읽히지 않음")
           const s = await t.rect(`[data-testid="w-639"] .kui-pager-summary`)
           const l = await t.rect(narrow("w-639"))
-          t.ok(l.y >= s.bottom - 1, "요약이 윗줄")
+          t.near(l.y + l.h / 2, s.y + s.h / 2, 0.5, "639 요약과 한 줄")
+          t.ok(l.x >= s.right, "639 번호는 요약 오른쪽")
+          const s3 = await t.rect(`[data-testid="w-360"] .kui-pager-summary`)
+          const l3 = await t.rect(narrow("w-360"))
+          t.ok(l3.y >= s3.bottom - 1, "360 요약이 윗줄")
           for (const w of ["w-360", "w-639"]) {
             const box = await t.rect(`[data-testid="${w}"]`)
             const list = await t.rect(narrow(w))

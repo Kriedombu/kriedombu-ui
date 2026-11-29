@@ -230,24 +230,25 @@ export function ProductsList({
           {list}
         </>
       ) : (
-        <div className="@container min-w-0" data-testid="filter-wrap">
-          <div className="grid min-w-0 gap-(--kui-sec) @min-[760px]:grid-cols-[208px_minmax(0,1fr)] @min-[760px]:gap-x-[32px]">
+        <div className="@container/filter min-w-0" data-testid="filter-wrap">
+          <div className="grid min-w-0 gap-(--kui-sec) @min-[760px]/filter:grid-cols-[208px_minmax(0,1fr)] @min-[760px]/filter:gap-x-[32px]">
             <aside
               aria-label={c.filterLabel}
-              className="min-w-0 @max-[760px]:hidden"
+              className="min-w-0 @max-[760px]/filter:hidden"
               data-testid="filter-left"
             >
               <FilterPanel groups={groups} />
             </aside>
             <div className="flex min-w-0 flex-col gap-(--kui-k)">
-              <div
-                role="search"
-                aria-label={c.searchLabel}
-                className="flex min-w-0 flex-wrap items-center gap-(--kui-k)"
+              {/* 검색 줄도 36 FilterBar — 검색 칸 224-320 · 남는 폭은 정렬 앞 빈자리(W2 판정 2-6). 서랍 단추의 폭 기준은 바깥 틀(filter) */}
+              <FilterBar
+                label={c.searchLabel}
+                sort={sortMenu}
+                data-testid="search-bar"
               >
-                <div className="min-w-0 flex-1 basis-[260px]">{search}</div>
+                {search}
                 <div
-                  className="@min-[760px]:hidden"
+                  className="@min-[760px]/filter:hidden"
                   data-testid="filter-drawer-box"
                 >
                   <FilterDrawer
@@ -259,9 +260,8 @@ export function ProductsList({
                     <FilterPanel groups={groups} headingLevel={3} />
                   </FilterDrawer>
                 </div>
-                {sortMenu}
                 <ListPending />
-              </div>
+              </FilterBar>
               {list}
             </div>
           </div>

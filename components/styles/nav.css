@@ -539,7 +539,8 @@
     }
   }
 
-  /* 81 옆 이동 막대 — 대런 어드민의 고정 값: 256 · 72 · 항목 40 · 모서리 8 · 좌우 12 · 사이 12 · 14/20 500 · 아이콘 20 */
+  /* 81 옆 이동 막대 — 대런 어드민의 고정 값: 256 · 항목 40 · 모서리 8 · 좌우 12 · 사이 12 · 14/20 500 · 아이콘 20.
+     접힘은 64 — 판 안 좌우 12 그대로, 메뉴 칸을 높이와 같은 40×40 정사각형으로(12 + 40 + 12 · 대런 72의 48×40을 바꿈 — W2 판정 2-4) */
   .kui-side-nav {
     display: flex;
     flex: none;
@@ -551,7 +552,7 @@
     transition: width 0.2s;
   }
   .kui-side-nav[data-rail] {
-    width: 72px;
+    width: 64px;
   }
   .kui-side-trigger,
   .kui-side-rail-toggle {
@@ -569,7 +570,7 @@
     line-height: 20px;
   }
   .kui-side-panel[data-rail] {
-    width: 72px;
+    width: 64px;
   }
   .kui-side-panel[data-fill] {
     width: 100%;
@@ -671,6 +672,8 @@
   }
   .kui-side-panel[data-rail] .kui-side-item {
     justify-content: center;
+    width: 40px;
+    padding: 0;
   }
   .kui-side-icon {
     display: inline-flex;

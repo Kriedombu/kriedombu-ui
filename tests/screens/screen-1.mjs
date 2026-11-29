@@ -13,6 +13,32 @@ import {
 const WRAP = '[data-testid="filter-wrap"]'
 const CARDS = '[data-slot="product-card"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
+/** 도구 줄 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 폭(W2 판정 2-6) */
+const lineOf = (t, tools, pager) =>
+  t.page.evaluate(
+    ([ts, ps]) => {
+      const vis = (e) => e.getBoundingClientRect().width > 0
+      const mid = (e) => {
+        const b = e.getBoundingClientRect()
+        return b.top + b.height / 2
+      }
+      const tool = document.querySelector(ts)
+      const nav = document.querySelector(ps)
+      return {
+        tools: [...tool.children].filter(vis).map(mid),
+        // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+        hs: [...tool.children]
+          .filter(vis)
+          .map((e) => e.getBoundingClientRect().height),
+        search: tool
+          .querySelector(':scope > [data-slot="search-field"]')
+          .getBoundingClientRect().width,
+        pager: nav ? [...nav.children].filter(vis).map(mid) : [],
+      }
+    },
+    [tools, pager]
+  )
+const spread = (xs) => Math.max(...xs) - Math.min(...xs)
 
 export default {
   slug: "screen-1",
@@ -79,6 +105,31 @@ export default {
         )
         t.ok((await dlg.textContent()).includes("24개 보기"), "결과 단추 글")
         t.ok((await dlg.textContent()).includes("초기화"), "초기화")
+      },
+    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280에서 검색 줄(왼쪽 필터) · 필터 줄(위쪽 필터) 한 줄 · 검색 224-320 · 41 한 줄":
+      async (t) => {
+        await begin(t)
+        for (const [q, bar, n] of [
+          [{}, '[data-testid="search-bar"]', [3, 2]],
+          [{ filter: "top" }, '[data-testid="filter-bar"]', [4, 4]],
+        ])
+          for (const vw of [720, 800, 864, 960, 1280]) {
+            await t.page.setViewportSize({ width: vw, height: 900 })
+            await t.open(q)
+            const m = await lineOf(t, bar, '[data-slot="pagination-nav"]')
+            const tag = `${q.filter ?? "left"} ${vw}`
+            // 왼쪽 필터는 부모 760 아래만 서랍 단추가 보인다(720) — 검색 · 서랍 단추 · 정렬, 그 위는 검색 · 정렬
+            t.eq(m.tools.length, vw === 720 ? n[0] : n[1], `${tag} 조각 수`)
+            t.ok(spread(m.tools) < 1, `${tag} 한 줄 ${m.tools}`)
+            t.ok(spread(m.hs) < 1, `${tag} 조각 높이 같음 ${m.hs}`)
+            t.ok(
+              m.search >= 224 - 0.5 && m.search <= 320.5,
+              `${tag} 검색 ${m.search}`
+            )
+            t.eq(m.pager.length, 2, `${tag} 41 요약 + 번호`)
+            t.ok(spread(m.pager) < 1, `${tag} 41 한 줄 ${m.pager}`)
+            t.eq(await t.overflow(), 0, `${tag} 넘침`)
+          }
       },
     "UC-화면1-02 위쪽 필터 — 제목 아래 가로 줄(검색 · 필터 단추 · 정렬)":
       async (t) => {
