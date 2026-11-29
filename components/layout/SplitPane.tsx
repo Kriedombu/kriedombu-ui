@@ -2,8 +2,8 @@
 
 // 94 SplitPane — 끄는 두 칸(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 틀 1B · 2A)
 // 처음 반반 · 최소 칸 320 · 글쇠 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 폭 · 끌기를 대신하는 단추 셋.
-// 폭은 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지고 구역으로 가는 단추 줄이 아래에 붙는다(2A).
-// 넓고 좁은 꼴은 같은 DOM이라 넘나들어도 적던 글과 초점이 남는다
+// 폭은 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 구역 이동 단추 줄은
+// 두지 않는다(W2 판정 3-1 · 2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 꼴은 같은 DOM이라 넘나들어도 적던 글과 초점이 남는다
 import { ChevronsLeft, ChevronsRight, Columns2 } from "lucide-react"
 import {
   Children,
@@ -16,11 +16,9 @@ import {
   type ReactNode,
 } from "react"
 
-import { ButtonLink } from "../button/ButtonLink.tsx"
 import { IconButton } from "../button/IconButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
-import { usePageVar } from "./page-vars.ts"
 
 export type SplitPaneSection = { id: string; label: string }
 
@@ -35,7 +33,7 @@ export type SplitPaneProps = DomProps & {
   minSize?: number
   /** 막대의 이름 */
   label?: string
-  /** 부모 768 아래의 구역 이동 단추 */
+  /** 두 칸의 이름(앞 둘) — 칸이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 단추는 없다(W2 판정 3-1) */
   sections?: readonly SplitPaneSection[]
   /** 두 칸 */
   children: ReactNode
@@ -43,10 +41,8 @@ export type SplitPaneProps = DomProps & {
 
 const BAR = 8
 const STEP = 0.05
-/** 좁은 꼴 — 부모 폭 767 이하 */
-const NARROW = 768
 
-/** 칸 하나 — 따로 스크롤하는 동안만 글쇠로 닿는다(넘칠 때 Tab · 이름은 구역 이동 단추의 글) */
+/** 칸 하나 — 따로 스크롤하는 동안만 글쇠로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
 function Cell({
   id,
   pane,
@@ -106,7 +102,6 @@ export function SplitPane({
   const [dragging, setDragging] = useState(false)
   const prev = useRef<number | null>(null)
   const root = useRef<HTMLDivElement>(null)
-  const jump = useRef<HTMLElement>(null)
   const startId = useId()
   const endId = useId()
   const [a, b] = Children.toArray(children)
@@ -118,8 +113,6 @@ export function SplitPane({
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
-  const narrow = width > 0 && width < NARROW
-  usePageVar("--kui-float-h", jump, narrow && Boolean(sections?.length))
 
   const avail = Math.max(width - BAR, 1)
   const min = width ? Math.min(0.5, minSize / avail) : 0
@@ -234,34 +227,6 @@ export function SplitPane({
           {b}
         </Cell>
       </div>
-      {sections && sections.length > 0 && (
-        // 2A — nav 안의 앵커 링크(70 2A). 자바스크립트가 없으면 #구역으로 옮기고, 있으면 기록을 더하지 않고 그 제목으로 스크롤 + 초점
-        <nav
-          ref={jump}
-          className="kui-split-pane-jump"
-          aria-label={copy.splitPane.sections}
-          style={{ ["--_n" as string]: String(sections.length) }}
-          onClick={(e) => {
-            if (e.defaultPrevented || e.button !== 0) return
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-            const a = (e.target as Element).closest<HTMLAnchorElement>(
-              'a[href^="#"]'
-            )
-            const el = a && document.getElementById(a.hash.slice(1))
-            if (!el) return
-            e.preventDefault()
-            el.scrollIntoView({ block: "start" })
-            if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1")
-            el.focus({ preventScroll: true })
-          }}
-        >
-          {sections.map((s) => (
-            <ButtonLink key={s.id} variant="outline" href={`#${s.id}`}>
-              {s.label}
-            </ButtonLink>
-          ))}
-        </nav>
-      )}
     </div>
   )
 }
