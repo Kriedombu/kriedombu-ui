@@ -496,11 +496,12 @@
     > .kui-detail-name {
     background: var(--surface-secondary);
   }
-  /* lined(판 안 · 1D) — 줄 사이 separator만 · 이름 좌우 0 / 12 · 값 좌우 0 · 위아래 8 · 이름 칸 최대 40% */
+  /* lined(판 안 · 1D — 판 = 48 · 51 펼침 하나와 펼침 묶음(W2 판정 2-2) · 53 · 54) — 줄 사이 separator만 · 이름 좌우 0 / 12 · 값 좌우 0 · 위아래 8 · 이름 칸 최대 40% */
   .kui-detail.kui-detail[data-variant="lined"],
   :is(
       [data-slot="panel"],
       [data-slot="disclosure"],
+      [data-slot="disclosure-group"],
       [data-slot="editable-section"],
       [data-slot="summary-panel"],
       [data-slot="aside-panel"],
@@ -517,6 +518,7 @@
   :is(
       [data-slot="panel"],
       [data-slot="disclosure"],
+      [data-slot="disclosure-group"],
       [data-slot="editable-section"],
       [data-slot="summary-panel"],
       [data-slot="aside-panel"],
@@ -533,6 +535,7 @@
   :is(
       [data-slot="panel"],
       [data-slot="disclosure"],
+      [data-slot="disclosure-group"],
       [data-slot="editable-section"],
       [data-slot="summary-panel"],
       [data-slot="aside-panel"],

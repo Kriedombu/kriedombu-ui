@@ -1642,7 +1642,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        variant: { type: "\"line\" | \"card\"", required: false, default: "\"line\"" }
+        variant: { type: "\"line\" | \"card\" | \"divided\"", required: false, default: "\"line\"" }
         expandedKeys: { type: "Keys", required: false }
         defaultExpandedKeys: { type: "Keys", required: false }
         onExpandedChange: { type: "(keys: Set<string>) => void", required: false }

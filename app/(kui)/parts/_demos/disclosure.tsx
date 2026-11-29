@@ -2,10 +2,12 @@
 
 import { useState } from "react"
 import {
+  DetailList,
   Disclosure,
   DisclosureGroup,
   DisclosureItem,
   LatestFold,
+  TextLink,
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
@@ -141,6 +143,37 @@ export default function DisclosureDemo() {
               {a}
             </DisclosureItem>
           ))}
+        </DisclosureGroup>
+      </Section>
+      <Section
+        id="divided"
+        title="줄만(divided) — 묶음 사이 선 · 펼침 움직임 150ms(W2 판정 2-2)"
+      >
+        <DisclosureGroup
+          variant="divided"
+          data-testid="divided"
+          aria-label="상품 정보 묶음"
+          defaultExpandedKeys={["info"]}
+        >
+          <DisclosureItem id="info" title="상품 정보">
+            <DetailList
+              data-testid="divided-detail"
+              items={[
+                { label: "상품 코드", value: "P-0001" },
+                { label: "규격", value: "220×190×90mm" },
+              ]}
+            />
+          </DisclosureItem>
+          <DisclosureItem id="ship" title="배송과 반품">
+            <p style={{ margin: 0 }} data-testid="divided-ship">
+              평일 오후 2시 전 주문은 당일 출고합니다.
+            </p>
+          </DisclosureItem>
+          <DisclosureItem id="ask" title="문의">
+            <TextLink href="#divided" isStandalone data-testid="divided-link">
+              문의하기
+            </TextLink>
+          </DisclosureItem>
         </DisclosureGroup>
       </Section>
       <Section id="one" title="두 줄 머리 하나(Disclosure)">

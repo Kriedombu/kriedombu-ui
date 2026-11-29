@@ -133,6 +133,75 @@ const settleInPage = (a, b) => {
   })
 }
 
+/**
+ * 51 펼침 묶음(details · divided)의 움직임 재기 — 쪽 안에서 머리를 누르고 그 자리에서 칸 안의 움직임을 모두 멈춰 at ms 지점의 값을 읽는다
+ * (움직임 붙잡기 — 시각을 세지 않아 부하에서도 같다). 돌려줌: 누른 뒤 open · 접는 중 표시 · 전환 이름 · 누른 그때(now)와 at 지점(mid)의
+ * 펼친 안 높이 · 투명도 · 꺾쇠 각도, 안(.kui-faq-body) 높이. 멈춘 움직임은 다시 돌려 둔다 — 끝은 foldSettled로 기다린다
+ */
+export const foldMotion = (page, sel, at = 75) =>
+  page.evaluate(
+    ([s, ms]) => {
+      const det = document.querySelector(s)
+      const p = det.querySelector(".kui-faq-panel")
+      const chev = det.querySelector(".kui-fold-chevron")
+      const read = () => {
+        const m = new DOMMatrix(getComputedStyle(chev).transform)
+        return {
+          h: p.getBoundingClientRect().height,
+          op: Number(getComputedStyle(p).opacity),
+          deg: Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI),
+        }
+      }
+      det.querySelector("summary").click()
+      const now = read()
+      const anims = document
+        .getAnimations()
+        .filter((a) => a.effect?.target && det.contains(a.effect.target))
+      for (const a of anims) {
+        a.pause()
+        a.currentTime = ms
+      }
+      const mid = read()
+      for (const a of anims) a.play()
+      return {
+        open: det.open,
+        closing: det.hasAttribute("data-closing"),
+        props: anims.map((a) => a.transitionProperty).sort(),
+        now,
+        mid,
+        body: p.firstElementChild.getBoundingClientRect().height,
+      }
+    },
+    [sel, at]
+  )
+
+/** 펼침 묶음 한 칸의 움직임이 끝날 때까지(data-moving이 빠지고 칸 안에 도는 움직임이 없을 때) — 그 뒤의 높이 · open */
+export const foldSettled = async (page, sel) => {
+  await page.waitForFunction(
+    (s) => {
+      const det = document.querySelector(s)
+      return (
+        !det.querySelector(".kui-faq-panel[data-moving]") &&
+        !document
+          .getAnimations()
+          .some((a) => a.effect?.target && det.contains(a.effect.target))
+      )
+    },
+    sel,
+    { timeout: 5000 }
+  )
+  return page.evaluate((s) => {
+    const det = document.querySelector(s)
+    const p = det.querySelector(".kui-faq-panel")
+    return {
+      open: det.open,
+      h: det.open ? p.getBoundingClientRect().height : 0,
+      body: det.open ? p.firstElementChild.getBoundingClientRect().height : 0,
+      style: p.getAttribute("style"),
+    }
+  }, sel)
+}
+
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   const at = path ?? `/parts/${slug}`

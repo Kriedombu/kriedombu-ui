@@ -1,7 +1,9 @@
 "use client"
 
 // 51 Disclosure · DisclosureGroup · LatestFold — 펼치는 카드 · 공지 접기(명세 40의 51 · 05 40-7 · 40-8 · 40-9)
-// line = HeroUI Accordion · card = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
+// line = HeroUI Accordion · card · divided = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
+// divided의 펼침 움직임(W2 판정 2-2) — line(HeroUI Accordion · react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 재어 주고
+// CSS가 높이 · 투명도를 전환한다(세 엔진). ::details-content + interpolate-size는 Chromium만이라 쓰지 않는다. 자바스크립트가 없으면 움직임 없이 열림
 // 원본: 대런 웹 components/home/notice-fold.tsx:29-109 · app/(site)/faq/page.tsx:67-90 · components/kit/narrow-fold.tsx:19-75 · 되살림-D:250-252
 import { Accordion, Disclosure as HeroDisclosure } from "@heroui/react"
 import { ArrowRight, ChevronDown } from "lucide-react"
@@ -23,7 +25,7 @@ import type { HeadingLevel } from "./Panel.tsx"
 
 type Keys = Iterable<string>
 type GroupValue = {
-  variant: "line" | "card"
+  variant: "line" | "card" | "divided"
   open?: Set<string>
   toggle?: (id: string, on: boolean) => void
   headingLevel: HeadingLevel
@@ -34,12 +36,13 @@ const GroupContext = createContext<GroupValue>({
 })
 
 export type DisclosureGroupProps = DomProps & {
-  variant?: "line" | "card"
-  /** 펼친 것 — 조절할 때(card는 details의 open) */
+  /** line = 상세 아래 내용 · card = 질문마다 흰 판 · divided = 줄만(묶음 사이 선 · 머리 600 · 펼침 움직임) */
+  variant?: "line" | "card" | "divided"
+  /** 펼친 것 — 조절할 때(card · divided는 details의 open) */
   expandedKeys?: Keys
   defaultExpandedKeys?: Keys
   onExpandedChange?: (keys: Set<string>) => void
-  /** line만 — card는 늘 여럿을 함께 펼칠 수 있다 */
+  /** line만 — card · divided는 늘 여럿을 함께 펼칠 수 있다 */
   allowsMultipleExpanded?: boolean
   /** 머리의 제목 단계(line) */
   headingLevel?: HeadingLevel
@@ -59,7 +62,7 @@ export function DisclosureGroup({
 }: DisclosureGroupProps) {
   const [inner, setInner] = useState(() => new Set(defaultExpandedKeys ?? []))
   const open = expandedKeys ? new Set(expandedKeys) : inner
-  if (variant === "card") {
+  if (variant !== "line") {
     const toggle = (id: string, on: boolean) => {
       const next = new Set(open)
       if (on) next.add(id)
@@ -72,7 +75,7 @@ export function DisclosureGroup({
         <ul
           {...domProps(rest)}
           data-slot="disclosure-group"
-          data-variant="card"
+          data-variant={variant}
           className="kui-faq"
         >
           {children}
@@ -121,33 +124,25 @@ export function DisclosureItem({
   ...rest
 }: DisclosureItemProps) {
   const g = useContext(GroupContext)
-  if (g.variant === "card") {
+  if (g.variant !== "line") {
     const isOpen = g.open?.has(id) ?? false
     return (
-      <li {...domProps(rest)} className="kui-faq-item">
-        <details
-          open={isOpen}
-          data-disabled={isDisabled || undefined}
-          onToggle={(e) => {
-            const on = e.currentTarget.open
-            if (on !== isOpen) g.toggle?.(id, on)
-          }}
-        >
-          <summary
-            aria-disabled={isDisabled || undefined}
-            onClick={(e) => {
-              if (isDisabled) e.preventDefault()
-            }}
-          >
-            <span className="kui-faq-head">
-              {meta && <span className="kui-fold-meta">{meta}</span>}
-              <span className="kui-faq-title">{title}</span>
-            </span>
-            <ChevronDown className="kui-fold-chevron" aria-hidden="true" />
-          </summary>
-          <div className="kui-faq-body">{children}</div>
-        </details>
-      </li>
+      <FoldDetails
+        rest={rest}
+        isOpen={isOpen}
+        isDisabled={isDisabled}
+        onToggle={(on) => {
+          if (on !== isOpen) g.toggle?.(id, on)
+        }}
+        head={
+          <span className="kui-faq-head">
+            {meta && <span className="kui-fold-meta">{meta}</span>}
+            <span className="kui-faq-title">{title}</span>
+          </span>
+        }
+      >
+        {children}
+      </FoldDetails>
     )
   }
   return (
@@ -170,6 +165,121 @@ export function DisclosureItem({
         <Accordion.Body className="kui-fold-body">{children}</Accordion.Body>
       </Accordion.Panel>
     </Accordion.Item>
+  )
+}
+
+/** 전환 시간(ms) — 계산된 transition-duration 가운데 가장 긴 것. 움직임 줄이기(base.css 0.01ms · 꼴의 none)면 0 */
+const motionMs = (el: Element) => {
+  const ms = Math.max(
+    ...getComputedStyle(el)
+      .transitionDuration.split(",")
+      .map((v) => parseFloat(v) * (v.trim().endsWith("ms") ? 1 : 1000))
+  )
+  return ms >= 1 ? ms : 0
+}
+
+/**
+ * card · divided의 한 칸 — details/summary(자바스크립트 없이 열림). 펼친 안(.kui-faq-panel)에 전환이 있으면(divided) 누를 때
+ * 높이를 재어 0 ↔ 내용 높이로 옮긴다: 열 때는 바로 open을 켜고 높이 0에서, 접을 때는 움직임이 끝난 뒤 open을 끈다(그동안 data-closing —
+ * 꺾쇠가 함께 돈다). 움직이는 동안만 펼친 안을 자른다(data-moving — 다 펼치면 안의 초점 고리가 잘리지 않게)
+ */
+function FoldDetails({
+  rest,
+  isOpen,
+  isDisabled,
+  onToggle,
+  head,
+  children,
+}: {
+  rest: object
+  isOpen: boolean
+  isDisabled: boolean
+  onToggle: (on: boolean) => void
+  head: ReactNode
+  children: ReactNode
+}) {
+  const det = useRef<HTMLDetailsElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const run = useRef(0)
+  const move = (open: boolean) => {
+    const d = det.current
+    const p = panel.current
+    if (!d || !p) return false
+    const ms = motionMs(p)
+    if (!ms) return false
+    const n = ++run.current
+    const from = d.open ? p.getBoundingClientRect().height : 0
+    if (open) {
+      delete d.dataset.closing
+      d.open = true
+    } else d.dataset.closing = ""
+    p.dataset.moving = ""
+    // 처음 값은 전환 없이 놓는다 — 투명도 1 → 0을 전환으로 놓으면 곧 0 → 1로 돌아가 「되돌림」으로 셈해 움직임이 지워진다(세 엔진에서 잼)
+    const fromOpacity = open && from === 0 ? "0" : getComputedStyle(p).opacity
+    p.style.transition = "none"
+    p.style.height = `${from}px`
+    p.style.opacity = fromOpacity
+    void p.offsetHeight
+    p.style.transition = ""
+    // 안(.kui-faq-body)의 높이 — 펼친 안의 높이와 따로 정해진다
+    const to = open
+      ? (p.firstElementChild?.getBoundingClientRect().height ?? 0)
+      : 0
+    p.style.height = `${to}px`
+    p.style.opacity = open ? "1" : "0"
+    const done = () => {
+      if (n !== run.current) return
+      p.removeEventListener("transitionend", onEnd)
+      clearTimeout(timer)
+      if (!open) {
+        d.open = false
+        delete d.dataset.closing
+      }
+      // 남긴 값은 전환 없이 걷는다 — 접힌 안의 투명도 0 → 1이 전환으로 남아 파이어폭스에서 멈춘 채 남았다(잼)
+      p.style.transition = "none"
+      p.style.height = ""
+      p.style.opacity = ""
+      void getComputedStyle(p).opacity
+      p.removeAttribute("style")
+      delete p.dataset.moving
+    }
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === p && e.propertyName === "height") done()
+    }
+    p.addEventListener("transitionend", onEnd)
+    // transitionend가 오지 않는 때(높이가 그대로 · 탭이 숨음)도 끝낸다
+    const timer = setTimeout(done, ms + 100)
+    return true
+  }
+  return (
+    <li {...domProps(rest)} className="kui-faq-item">
+      <details
+        ref={det}
+        open={isOpen}
+        data-disabled={isDisabled || undefined}
+        onToggle={(e) => onToggle(e.currentTarget.open)}
+      >
+        <summary
+          aria-disabled={isDisabled || undefined}
+          onClick={(e) => {
+            if (isDisabled) {
+              e.preventDefault()
+              return
+            }
+            const d = det.current
+            // 접는 중에 다시 누르면 펼침으로 돌린다
+            const open = !d?.open || d.dataset.closing !== undefined
+            if (move(open)) e.preventDefault()
+          }}
+        >
+          {head}
+          <ChevronDown className="kui-fold-chevron" aria-hidden="true" />
+        </summary>
+        <div ref={panel} className="kui-faq-panel">
+          <div className="kui-faq-body">{children}</div>
+        </div>
+      </details>
+    </li>
   )
 }
 
