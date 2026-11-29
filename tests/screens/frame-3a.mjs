@@ -102,10 +102,7 @@ export default {
         const list = '[role="region"][aria-label="신청서 목록"]'
         const save = await box(t, '[data-testid="app-save"]')
         await t.page.locator(list).evaluate((e) => (e.scrollTop = 1000))
-        t.ok(
-          await t.page.locator(list).evaluate((e) => e.scrollTop > 0),
-          "표 스크롤"
-        )
+        t.ok((await t.settledScroll(t.page.locator(list))).top > 0, "표 스크롤")
         t.eq(await t.page.evaluate(() => scrollY), 0, "문서 그대로")
         t.eq(await box(t, '[data-testid="app-save"]'), save, "단추 그대로")
         t.ok((await t.page.locator("tbody tr").count()) >= 60, "줄 60")

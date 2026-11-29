@@ -199,7 +199,7 @@ export default {
         const a = await t.rect("@long")
         await t.$("@long").hover()
         await tip(t).waitFor()
-        await t.wait(250)
+        await t.still('[data-slot="tooltip"]')
         const b = await t.rect("@long")
         t.eq([b.w, b.h], [a.w, a.h], `${w} 크기`)
         t.eq(await t.overflow(), 0, `${w} 넘침`)

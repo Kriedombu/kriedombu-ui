@@ -803,7 +803,7 @@ export default [
             await t.page.locator(trig).scrollIntoViewIfNeeded()
             await t.page.locator(trig).click()
             await t.page.locator('[role="menu"]').waitFor()
-            await t.wait(200)
+            await t.still('[role="menu"]')
             const m = await t.rect('[role="menu"]')
             t.ok(m.x >= 0 && m.right <= 360, `메뉴가 화면 안 ${m.x} ${m.right}`)
             t.eq(await t.overflow(), 0, "넘침")

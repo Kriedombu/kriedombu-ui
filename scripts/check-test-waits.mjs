@@ -1,0 +1,318 @@
+// 시험이 재는 때 검사 — 브라우저 시험(tests/**/*.mjs)이 움직이는 · 굴러가는 중의 값을 재는 꼴 넷을 막는다(결정 99 · 05 「흔들리는 시험 · 그림 고침」)
+// 근거: Luo 외 2014 · Romano 외 2021(흔들리는 시험의 원인 1위는 비동기 기다림 — 고정 시간 지연보다 「조건이 될 때까지 기다리기」) ·
+//   Playwright web-first assertion · expect.poll. 기다리는 공용 도구는 tests/lib.mjs의 t.box · t.still · t.frames · t.settledScroll · t.scrolledTo와
+//   tests/overlay-lib.mjs의 settle · shown · openBy
+// 꼴(거짓 경보가 적은 것만 — 같은 블록 안의 문장 차례를 TypeScript 구문 나무로 본다. 정규식이 아니다):
+//   ① 창 · 서랍 · 풍선 · 메뉴 판을 waitFor()(보임)만 기다린 뒤 네 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 자리)
+//   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 틀에 굴림)
+//   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 셈해 false로 풀려도 다시 재지 않고 끝난다
+//   ④ window.scrollTo 뒤 네 문장 안의 누름(click · dblclick · tap — 쪽 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(머리글이 줄어드는 0.2초 동안 자리가 옮겨 감)
+// 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
+// 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests)
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import path from "node:path"
+
+import ts from "typescript"
+
+const ROOTS = (process.env.WAITS_ROOTS ?? "tests").split(",").filter(Boolean)
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = path.join(dir, f)
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".mjs") ? [p] : []
+  })
+const files = ROOTS.filter(existsSync).flatMap((r) =>
+  statSync(r).isDirectory() ? walk(r) : [r]
+)
+
+/** t.이름(…) — 기다리는 공용 도구 */
+const T_GUARDS = new Set([
+  "box",
+  "still",
+  "frames",
+  "settledScroll",
+  "scrolledTo",
+])
+/** 이름(…) — overlay-lib의 기다리는 도구(같은 파일에 같은 이름이 있으면 그 몸을 본다) */
+const FREE_GUARDS = new Set(["settle", "shown", "openBy"])
+/** ①의 waitFor 받는 쪽 — 창 · 서랍 · 풍선 · 메뉴 판 · 뜨는 판 */
+const OVERLAY =
+  /dialog|dlg|drawer|sheet|tooltip|\bTIP\b|menu|\bMENU\b|popover|\bPOP\b|panel|\bPANEL\b/i
+const CLICKS = new Set(["click", "dblclick", "tap"])
+
+const nameOf = (call) => {
+  const e = call.expression
+  if (ts.isIdentifier(e)) return { free: e.text }
+  if (ts.isPropertyAccessExpression(e))
+    return { prop: e.name.text, on: e.expression }
+  return {}
+}
+const each = (node, fn) => {
+  const go = (n) => {
+    fn(n)
+    ts.forEachChild(n, go)
+  }
+  go(node)
+}
+const some = (node, pred) => {
+  let hit = false
+  each(node, (n) => {
+    if (!hit && pred(n)) hit = true
+  })
+  return hit
+}
+
+const bad = []
+let blocks = 0
+for (const file of files) {
+  const src = readFileSync(file, "utf8")
+  const sf = ts.createSourceFile(
+    file,
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.JS
+  )
+  const line = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
+  // 같은 파일의 도움 함수 — 이름 → 몸
+  const helpers = new Map()
+  each(sf, (n) => {
+    if (
+      ts.isVariableDeclaration(n) &&
+      ts.isIdentifier(n.name) &&
+      n.initializer &&
+      (ts.isArrowFunction(n.initializer) ||
+        ts.isFunctionExpression(n.initializer))
+    )
+      helpers.set(n.name.text, n.initializer)
+    if (ts.isFunctionDeclaration(n) && n.name) helpers.set(n.name.text, n)
+  })
+  /** 도움 함수를 따라가며 판정 — seen으로 되부름을 끊는다 */
+  const through = (pred) => {
+    const memo = new Map()
+    const test = (node, seen = new Set()) =>
+      some(node, (n) => {
+        if (pred(n)) return true
+        if (!ts.isCallExpression(n)) return false
+        const { free } = nameOf(n)
+        if (!free || !helpers.has(free) || seen.has(free)) return false
+        if (!memo.has(free)) {
+          seen.add(free)
+          memo.set(free, test(helpers.get(free).body, seen))
+        }
+        return memo.get(free)
+      })
+    return test
+  }
+  const isGuardCall = (n) => {
+    if (!ts.isCallExpression(n)) return false
+    const { free, prop } = nameOf(n)
+    if (prop && T_GUARDS.has(prop)) return true
+    return Boolean(free && FREE_GUARDS.has(free) && !helpers.has(free))
+  }
+  const hasGuard = through(isGuardCall)
+  // ① 시작 — 창 · 판을 waitFor()(보임)만
+  const isBareShow = (n) => {
+    if (!ts.isCallExpression(n)) return false
+    const { prop, on } = nameOf(n)
+    if (prop !== "waitFor" || !on) return false
+    const arg = n.arguments[0]
+    if (arg) {
+      if (!ts.isObjectLiteralExpression(arg)) return false
+      const state = arg.properties.find(
+        (p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === "state"
+      )
+      if (
+        state &&
+        !(
+          ts.isStringLiteral(state.initializer) &&
+          state.initializer.text === "visible"
+        )
+      )
+        return false
+    }
+    return OVERLAY.test(on.getText(sf))
+  }
+  // 도움 함수의 몸에 보임 기다림이 있고 기다리는 도구가 없으면 그 도움 함수 부름도 ①의 시작
+  const showsBare = (node) =>
+    some(node, (n) => {
+      if (isBareShow(n)) return true
+      if (!ts.isCallExpression(n)) return false
+      const { free } = nameOf(n)
+      if (!free || !helpers.has(free)) return false
+      const body = helpers.get(free).body
+      return some(body, isBareShow) && !hasGuard(body)
+    })
+  const reads1 = through((n) => {
+    if (!ts.isCallExpression(n)) return false
+    const { prop, on } = nameOf(n)
+    return (
+      prop === "boundingBox" ||
+      (prop === "rect" && on && ts.isIdentifier(on) && on.text === "t")
+    )
+  })
+  // ② 시작 — scrollTop · scrollLeft 대입 · .select()
+  const isScrollProp = (n) =>
+    ts.isPropertyAccessExpression(n) &&
+    (n.name.text === "scrollTop" || n.name.text === "scrollLeft")
+  const isSet2 = (n) =>
+    (ts.isBinaryExpression(n) &&
+      n.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      isScrollProp(n.left)) ||
+    (ts.isCallExpression(n) &&
+      nameOf(n).prop === "select" &&
+      n.arguments.length === 0)
+  const isRead2 = (n) =>
+    isScrollProp(n) &&
+    !(
+      ts.isBinaryExpression(n.parent) &&
+      n.parent.left === n &&
+      n.parent.operatorToken.kind === ts.SyntaxKind.EqualsToken
+    )
+  const sets2 = through(isSet2)
+  const reads2 = through(isRead2)
+  /** 그 문장에서 pred가 걸린 요소 — 쪽 안 함수를 넘긴 X.evaluate의 X 글. 도움 함수 너머 · evaluate 밖이면 "?"(모름 — 같은 요소로 셈) */
+  const receivers = (stmt, pred, deep) => {
+    const out = new Set()
+    each(stmt, (n) => {
+      if (pred(n)) {
+        let r = "?"
+        for (let p = n.parent; p && p !== stmt; p = p.parent)
+          if (ts.isFunctionLike(p) && ts.isCallExpression(p.parent)) {
+            const { prop, on } = nameOf(p.parent)
+            if (/^evaluate/.test(prop ?? "") && on) r = on.getText(sf)
+            break
+          }
+        out.add(r)
+      } else if (ts.isCallExpression(n)) {
+        const { free } = nameOf(n)
+        if (free && helpers.has(free) && deep(n)) out.add("?")
+      }
+    })
+    return out
+  }
+  /** ②는 같은 요소일 때만 — 한 칸에 넣고 다른 칸을 읽는 것(옆 칸은 그대로)은 세지 않는다 */
+  const sameEl2 = (s, x) => {
+    const a = receivers(s, isSet2, sets2)
+    const b = receivers(x, isRead2, reads2)
+    return [...b].some((r) => r === "?" || a.has(r) || a.has("?"))
+  }
+  // ④ 시작 — window.scrollTo(…) · scrollTo(…)(쪽 안 함수) — t.scrolledTo는 아님
+  const scrolls4 = through((n) => {
+    if (!ts.isCallExpression(n)) return false
+    const { free, prop, on } = nameOf(n)
+    if (free === "scrollTo" && !helpers.has("scrollTo")) return true
+    return (
+      prop === "scrollTo" && on && ts.isIdentifier(on) && on.text === "window"
+    )
+  })
+  // 쪽 안에서 도는 함수(evaluate · waitForFunction · addInitScript에 넘긴 것) 안의 el.click()은 좌표로 누르지 않아 세지 않는다
+  const inPage = (n) => {
+    for (let p = n.parent; p; p = p.parent)
+      if (
+        ts.isFunctionLike(p) &&
+        ts.isCallExpression(p.parent) &&
+        /^(evaluate|evaluateAll|evaluateHandle|waitForFunction|addInitScript)$/.test(
+          nameOf(p.parent).prop ?? ""
+        )
+      )
+        return true
+    return false
+  }
+  const clicks4 = (node) =>
+    some(
+      node,
+      (n) =>
+        ts.isCallExpression(n) && CLICKS.has(nameOf(n).prop ?? "") && !inPage(n)
+    )
+
+  // ③ — 판정이 약속을 돌려줌
+  const promised = (fn) => {
+    if (!fn) return false
+    if (ts.isIdentifier(fn) && helpers.has(fn.text)) fn = helpers.get(fn.text)
+    if (!(
+      ts.isArrowFunction(fn) ||
+      ts.isFunctionExpression(fn) ||
+      ts.isFunctionDeclaration(fn)
+    ))
+      return false
+    if (fn.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword))
+      return true
+    const isNewPromise = (e) =>
+      e &&
+      ts.isNewExpression(e) &&
+      ts.isIdentifier(e.expression) &&
+      e.expression.text === "Promise"
+    const strip = (e) => {
+      while (e && ts.isParenthesizedExpression(e)) e = e.expression
+      return e
+    }
+    if (!ts.isBlock(fn.body)) return isNewPromise(strip(fn.body))
+    // 제 몸의 return만(안쪽 함수의 return은 아님)
+    let hit = false
+    const go = (n) => {
+      if (hit || (n !== fn.body && ts.isFunctionLike(n))) return
+      if (ts.isReturnStatement(n) && isNewPromise(strip(n.expression)))
+        hit = true
+      ts.forEachChild(n, go)
+    }
+    go(fn.body)
+    return hit
+  }
+  each(sf, (n) => {
+    if (
+      ts.isCallExpression(n) &&
+      nameOf(n).prop === "waitForFunction" &&
+      promised(n.arguments[0])
+    )
+      bad.push(
+        `${file}:${line(n)} ③ waitForFunction에 약속을 돌려주는 판정 — false로 풀려도 다시 재지 않고 끝난다(t.box · t.settledScroll 같은 공용 도구로)`
+      )
+  })
+
+  // ① ② ④ — 같은 블록의 문장 차례
+  each(sf, (n) => {
+    // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
+    const list = ts.isBlock(n) ? n.statements : null
+    if (!list) return
+    blocks++
+    const st = [...list]
+    st.forEach((s, i) => {
+      const after = (k, isRead, guarded) => {
+        for (const x of st.slice(i + 1, i + 1 + k)) {
+          if (guarded(x)) return null
+          if (isRead(x)) return x
+        }
+        return null
+      }
+      if (showsBare(s) && !hasGuard(s)) {
+        const x = after(4, reads1, hasGuard)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
+          )
+      }
+      if (sets2(s) && !hasGuard(s)) {
+        const x = after(3, (y) => reads2(y) && sameEl2(s, y), hasGuard)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ② 스크롤을 넣고(${line(s)}줄) 바로 스크롤 값을 읽음 — 브라우저가 다음 틀에 굴림(t.settledScroll로)`
+          )
+      }
+      if (scrolls4(s) && !hasGuard(s)) {
+        const x = after(4, clicks4, hasGuard)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ④ window.scrollTo 뒤(${line(s)}줄) 바로 누름 — 머리글이 줄어드는 동안 자리가 옮겨 감(t.scrolledTo로)`
+          )
+      }
+    })
+  })
+}
+if (bad.length) {
+  console.error(`시험이 재는 때 검사 실패 ${bad.length}건`)
+  for (const b of bad) console.error(`- ${b}`)
+  process.exit(1)
+}
+console.log(
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 넷(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름)`
+)

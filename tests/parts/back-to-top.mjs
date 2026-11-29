@@ -14,6 +14,8 @@ const down = async (t) => {
   await t.open()
   await to(t, 2200)
   await t.page.locator(BTN).waitFor()
+  // 누르기 전에 스크롤이 멈춘 자리에서
+  await t.scrolledTo(null)
 }
 const mainFocused = (t) =>
   t.page.evaluate(() => document.activeElement?.id === "main")
@@ -164,6 +166,7 @@ export default {
         await t.open()
         await to(t, 3000)
         await t.page.locator(BTN).waitFor()
+        await t.scrolledTo(null)
         // 부드러운 스크롤이 시작되자마자 화면 안에서 넘겨받는다
         await t.page.evaluate((h) => {
           const go = () => {

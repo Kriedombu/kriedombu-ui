@@ -12,7 +12,8 @@ const scrollDown = async (t) => {
     const el = document.querySelector('[data-testid="moves"]')
     window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 300)
   })
-  await t.wait(100)
+  // 스크롤 · 머리글이 멈춘 뒤의 자리
+  await t.scrolledTo(null)
   const y = await scrollY(t)
   t.ok(y >= 800, `내린 자리 ${y}`)
   return y

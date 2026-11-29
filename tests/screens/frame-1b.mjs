@@ -157,7 +157,7 @@ export default {
           .evaluate((e) => (e.scrollTop = 500))
         t.eq(await t.page.evaluate(() => scrollY), 0, "문서 그대로")
         t.ok(
-          await t.page.locator(talk).evaluate((e) => e.scrollTop > 0),
+          (await t.settledScroll(t.page.locator(talk))).top > 0,
           "대화 스크롤"
         )
         const w = await t.$('[data-testid="write"]').boundingBox()
