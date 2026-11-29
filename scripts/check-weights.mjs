@@ -96,9 +96,9 @@ const PLACES = [
   {
     place: "선택한 칩 꼴 · 필터 지금 것",
     tier: "공통",
+    // 37 적용된 필터 칩(.kui-chip[data-on])은 500으로 바뀌어 뺌 — W2 판정 1(docs/W2-판정.md:11 · 10:723)
     basis: "05 10-27(10:803 sel + sel-border + 600) · 05 10-28",
     sel: [
-      ".kui-chip[data-on]",
       '.kui-chip[aria-current="page"]',
       ".kui-chip-keep::after",
       '.kui-filter-line[aria-current="true"]',

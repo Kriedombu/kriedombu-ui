@@ -581,7 +581,10 @@
     --tw-exit-scale: 1;
     box-sizing: border-box;
     min-width: var(--trigger-width);
-    max-width: min(max(var(--trigger-width), 320px), calc(100vw - var(--kui-space-5)));
+    max-width: min(
+      max(var(--trigger-width), 320px),
+      calc(100vw - var(--kui-space-5))
+    );
     border: 0;
     border-radius: var(--kui-card-r);
     background: var(--overlay);
@@ -1001,7 +1004,7 @@
     }
   }
 
-  /* ── 37 적용된 필터 · 38 상태 링크 — 칩 32(세 밀도 같음 · 판정 4A) */
+  /* ── 37 적용된 필터 · 38 상태 링크 — 줄 32 · 38 칩 32(세 밀도 같음 · 판정 4A) · 37 칩 24(W2 판정 1) */
   .kui-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1065,18 +1068,21 @@
     transition: none;
     cursor: pointer;
   }
+  /* 37 적용된 필터 칩 — 옅은 선 · 바탕 없음 · 500 · 높이 24(W2 판정 1 · 명세 10 37). 38의 선택(aria-current)은 아래 그대로.
+     보이는 거리: 칩 끝 → 글 = 선 1 + 8 = × 그림 끝 → 칩 끝. 글 ↔ × 그림 = 4 + 2.5(× 칸이 12였을 때 그림 둘레 빈 곳) */
   .kui-chip[data-on] {
-    padding-inline-end: var(--kui-space-1);
-    border-color: var(--sel-border);
-    background: var(--sel);
-    font-weight: var(--kui-weight-strong);
+    column-gap: calc(var(--kui-space-1) + 2.5px);
+    min-height: var(--kui-space-5);
+    border-color: var(--border);
+    background: transparent;
+    font-weight: var(--kui-weight-control);
   }
   @media (hover: hover) {
     .kui-chip:hover {
       background: var(--hover);
     }
     .kui-chip[data-on]:hover {
-      background: var(--sel);
+      background: transparent;
     }
   }
   .kui-chip[aria-current="page"] {
@@ -1111,34 +1117,54 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* × 칸 = × 그림 크기 7(svg viewBox를 그림 둘레 5 5 14 14로 잘라 선 굵기 1 그대로 — FilterChips.tsx) · W2 판정 1 */
   .kui-chip .kui-chip-x {
-    position: static;
+    position: relative;
     display: grid;
     place-items: center;
     flex: none;
-    width: var(--kui-space-5);
-    height: var(--kui-space-5);
+    width: 7px;
+    height: 7px;
     min-width: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--kui-ch-r);
+    border-radius: 0;
     background: none;
     color: inherit;
+    overflow: visible;
     transform: none !important;
     transition: none;
   }
-  .kui-chip .kui-chip-x::before,
-  .kui-chip .kui-chip-x::after {
+  .kui-chip .kui-chip-x::before {
     content: none;
   }
+  /* 누르는 자리 24 × 24 — × 칸 가운데(00-공통 9 · WCAG 2.5.8). HeroUI touch-target(tag.css 94-102)과 같은 법이고,
+     그쪽 translate(-50% -50%)는 inset과 겹쳐 자리를 옮기므로 지운다(시안 4차에서 잼 — 누르는 자리가 7.8로 줄었음). 올림 바탕은 이 자리에(선 안쪽 22 — 칩 선을 덮지 않음) */
+  .kui-chip .kui-chip-x::after {
+    content: "";
+    position: absolute;
+    inset: calc((100% - var(--kui-space-5)) / 2);
+    width: auto;
+    height: auto;
+    box-sizing: border-box;
+    padding: 1px;
+    border-radius: var(--kui-ch-r);
+    background-clip: content-box;
+    /* HeroUI translate는 utilities 층(우리 층보다 뒤)에서 와 !important로만 지운다 */
+    translate: none !important;
+    transform: none;
+  }
+  /* HeroUI .close-button svg의 크기 16 · 바깥 여백(-2 · 2)을 걷는다 — 그대로면 그림이 3 × 7로 눌림 */
   .kui-chip .kui-chip-x svg {
-    width: 14px;
-    height: 14px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: visible;
   }
   @media (hover: hover) {
-    .kui-chip .kui-chip-x:hover,
-    a.kui-chip:hover .kui-chip-x {
-      background: var(--lite);
+    .kui-chip .kui-chip-x:hover::after,
+    a.kui-chip:hover .kui-chip-x::after {
+      background-color: var(--lite);
     }
   }
   .kui-chips-result {

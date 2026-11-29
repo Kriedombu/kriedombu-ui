@@ -368,30 +368,31 @@ const segmented = {
 const filterChips = {
   slug: "filter-chips",
   tests: {
-    "UC-37-01 × 를 누르면 그 칩만 · onRemove 1 · 선택한 칩 꼴 · × 24 · 올림은 그 자리만":
+    "UC-37-01 × 를 누르면 그 칩만 · onRemove 1 · 옅은 선 · 바탕 없음 · 500 · × 칸 7 · 올림은 그 자리만(W2 판정 1)":
       async (t) => {
         await t.open({ theme: "web" })
-        for (const [prop, role] of [
-          ["background-color", "sel"],
-          ["border-top-color", "sel-border"],
-        ])
-          t.eq(
-            await t.css(chip("state"), prop),
-            await t.token("@state", role),
-            prop
-          )
-        t.eq(await t.css(chip("state"), "font-weight"), "600", "굵기")
+        t.eq(
+          await t.css(chip("state"), "border-top-color"),
+          await t.token("@state", "border"),
+          "옅은 선"
+        )
+        t.eq(
+          await t.css(chip("state"), "background-color"),
+          "rgba(0, 0, 0, 0)",
+          "바탕 없음"
+        )
+        t.eq(await t.css(chip("state"), "font-weight"), "500", "굵기")
         const r = await t.rect(x("state"))
-        t.eq([r.w, r.h], [24, 24], "× 24")
+        t.eq([r.w, r.h], [7, 7], "× 칸 7")
         await t.$(x("state", 1)).hover()
         t.eq(
-          await t.css(x("state", 1), "background-color"),
+          await t.css(x("state", 1), "background-color", "::after"),
           await t.token("@state", "lite"),
           "× 올림"
         )
         t.eq(
           await t.css(chip("state", 1), "background-color"),
-          await t.token("@state", "sel"),
+          "rgba(0, 0, 0, 0)",
           "칩은 그대로"
         )
         await t.$(x("state", 1)).click()
@@ -675,7 +676,7 @@ const filterChips = {
         const p = await t.rect("@long-box")
         const c = await t.rect(chip("long"))
         t.ok(c.w <= p.w + 0.5, "부모 폭까지")
-        t.eq(c.h, 32, "한 줄")
+        t.eq(c.h, 24, "한 줄(W2 판정 1 — 칩 24)")
         t.ok((await t.rect(chip("long", 5))).y > c.y, "다음 줄로")
         await t.page.setViewportSize({ width: 800, height: 900 })
         await t.open()
@@ -695,32 +696,109 @@ const filterChips = {
           "올림 풍선"
         )
       },
-    "UC-37-12 밀도 — 칩 32 · 글 x · 모서리 · 다크 · 옆의 정렬 32": async (
-      t
-    ) => {
-      for (const [d] of DENS) {
-        await t.open({ density: d, radius: "base" })
-        await idle(t)
-        t.eq((await t.rect(chip("state"))).h, 32, `${d} 칩`)
+    "UC-37-12 밀도 — 칩 24(W2 판정 1) · 글 x · 모서리 · 다크 · 옆의 정렬 32":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d, radius: "base" })
+          await idle(t)
+          t.eq((await t.rect(chip("state"))).h, 24, `${d} 칩`)
+          t.eq(
+            await t.css(chip("state"), "font-size"),
+            d === "compact" ? "12px" : "14px",
+            `${d} 글`
+          )
+          t.eq(
+            await t.css(chip("state"), "border-top-left-radius"),
+            { compact: "4px", regular: "6px", roomy: "8px" }[d],
+            `${d} 모서리`
+          )
+          t.eq((await t.rect("@sort")).h, 32, `${d} 정렬`)
+        }
+        await t.open({ theme: "web", mode: "dark" })
         t.eq(
-          await t.css(chip("state"), "font-size"),
-          d === "compact" ? "12px" : "14px",
-          `${d} 글`
+          await t.css(chip("state"), "border-top-color"),
+          await t.token("@state", "border"),
+          "다크 선"
         )
         t.eq(
-          await t.css(chip("state"), "border-top-left-radius"),
-          { compact: "4px", regular: "6px", roomy: "8px" }[d],
-          `${d} 모서리`
+          await t.css(chip("state"), "background-color"),
+          "rgba(0, 0, 0, 0)",
+          "다크 바탕 없음"
         )
-        t.eq((await t.rect("@sort")).h, 32, `${d} 정렬`)
-      }
-      await t.open({ theme: "web", mode: "dark" })
-      t.eq(
-        await t.css(chip("state"), "background-color"),
-        await t.token("@state", "sel"),
-        "다크"
-      )
-    },
+      },
+    "W2 판정 1 × 쪽 — 보이는 거리 = 칩 끝 → 글 · 누르는 자리 24 이상(상태 꼴 · 링크 꼴 · 세 밀도 · 10:738)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          await idle(t)
+          for (const id of ["state", "link"]) {
+            const m = await t.$(chip(id)).evaluate((c) => {
+              const r = c.getBoundingClientRect()
+              const t = c
+                .querySelector(".kui-chip-text")
+                .getBoundingClientRect()
+              const svg = c.querySelector(".kui-chip-x svg")
+              // × 그림 끝 — 선의 상자(getBBox) + 선 반폭
+              const sw = parseFloat(getComputedStyle(svg).strokeWidth)
+              const bb = svg.getBBox()
+              const k = svg.getScreenCTM()
+              const inkL = k.a * (bb.x - sw / 2) + k.e
+              const inkR = k.a * (bb.x + bb.width + sw / 2) + k.e
+              const inkT = k.d * (bb.y - sw / 2) + k.f
+              const inkB = k.d * (bb.y + bb.height + sw / 2) + k.f
+              const cx = (inkL + inkR) / 2
+              const cy = (inkT + inkB) / 2
+              const isLink = c.tagName === "A"
+              // 누르는 자리 — 상태 꼴은 × 단추(::after 24 상자), 링크 꼴은 칩 전체가 링크(×는 장식)
+              const hit = (px, py) => {
+                const e = document.elementFromPoint(px, py)
+                return (
+                  !!e &&
+                  (isLink
+                    ? e.closest("a.kui-chip") === c
+                    : !!e.closest(".kui-chip-x") && c.contains(e))
+                )
+              }
+              const a = getComputedStyle(
+                c.querySelector(".kui-chip-x"),
+                "::after"
+              )
+              return {
+                h: r.height,
+                left: t.left - r.left,
+                right: r.right - inkR,
+                ink: [inkR - inkL, inkB - inkT],
+                // 자리의 상자 — 상태 꼴은 ::after의 크기, 링크 꼴은 칩
+                box: isLink
+                  ? [r.width, r.height]
+                  : [parseFloat(a.width), parseFloat(a.height)],
+                // × 그림 가운데에서 네 쪽으로 11(24 상자 안 — 엔진마다 끝 0.5 안쪽 픽셀 맞춤이 달라 끝은 재지 않는다)
+                edges: [
+                  [-11, 0],
+                  [11, 0],
+                  [0, -11],
+                  [0, 11],
+                ].map(([dx, dy]) => hit(cx + dx, cy + dy)),
+              }
+            })
+            t.eq(m.h, 24, `${d} ${id} 높이 24`)
+            t.near(m.left, 9, 0.1, `${d} ${id} 칩 끝 → 글 9`)
+            t.near(
+              m.right,
+              m.left,
+              0.1,
+              `${d} ${id} × 그림 끝 → 칩 끝 = 칩 끝 → 글`
+            )
+            t.near(m.ink[0], 7, 0.1, `${d} ${id} × 그림 폭 7`)
+            t.near(m.ink[1], 7, 0.1, `${d} ${id} × 그림 높이 7`)
+            t.ok(
+              m.box[0] >= 24 && m.box[1] >= 24,
+              `${d} ${id} 누르는 자리 ${m.box.join(" × ")} ≥ 24`
+            )
+            t.eq(m.edges, [true, true, true, true], `${d} ${id} 네 쪽 11`)
+          }
+        }
+      },
     "UC-37-12 강제 색 — 칩이 2px": forced(async (t) => {
       await t.open()
       t.eq(await t.css(chip("state"), "border-top-width"), "2px", "칩")
