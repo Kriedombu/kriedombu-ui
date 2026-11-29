@@ -3002,7 +3002,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        layout: { type: "\"aside\" | \"half\"", required: false, default: "\"aside\"" }
+        layout: { type: "\"aside\" | \"half\" | \"filter\"", required: false, default: "\"aside\"" }
         asideWidth: { type: "256 | 320", required: false, default: "320" }
         children: { type: "ReactNode", required: true }
     SplitPane:

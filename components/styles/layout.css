@@ -189,6 +189,35 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  /* Split filter — 화면1 왼쪽 필터 칸(70 화면1 · W2 판정 3-3). 쪽 본문 자리(위아래 --sec)를 칸마다 가져 왼쪽 칸이 머리글 아래부터 바닥글 위까지 선다.
+     부모 760부터 208 + 사이 32, 사이 가운데에 1px separator 세로선(머리글 아래 선과 같은 색 · 위로 그 선과 만남). 760 아래는 왼쪽 칸을 숨긴다(필터는 36 서랍).
+     선은 자리를 차지하지 않게 칸의 ::after 테두리로 — 강제 색에서도 남는다 */
+  .kui-split[data-layout="filter"] {
+    gap: 0;
+  }
+  .kui-split[data-layout="filter"] > .kui-split-cell {
+    padding-block: var(--kui-sec);
+  }
+  .kui-split[data-layout="filter"] > .kui-split-cell:first-child {
+    position: relative;
+    display: none;
+  }
+  @container kui (min-width: 760px) {
+    .kui-split[data-layout="filter"] {
+      grid-template-columns: 208px minmax(0, 1fr);
+      column-gap: var(--kui-space-6);
+    }
+    .kui-split[data-layout="filter"] > .kui-split-cell:first-child {
+      display: flex;
+    }
+    .kui-split[data-layout="filter"] > .kui-split-cell:first-child::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: calc(-1 * var(--kui-space-4));
+      border-inline-end: 1px solid var(--separator);
+    }
+  }
   @container kui (min-width: 1024px) {
     .kui-split[data-layout="half"] {
       gap: var(--kui-space-7);

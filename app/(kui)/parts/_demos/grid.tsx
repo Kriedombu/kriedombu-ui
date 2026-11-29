@@ -128,6 +128,23 @@ export default function GridDemo() {
         </Wide>
       </Section>
       <Section
+        id="split-filter"
+        title="Split filter — 왼쪽 필터 칸 208 + 32 · 칸 오른쪽 세로선 · 759는 왼쪽 칸 숨김(W2 판정 3-3)"
+      >
+        <Wide label="왼쪽 필터 칸">
+          {[759, 760].map((w) => (
+            <div key={w} style={{ width: w }}>
+              <Split layout="filter" data-testid={`filter-${w}`}>
+                <Card n={1} />
+                <div style={{ minHeight: 160 }}>
+                  <Card n={2} />
+                </div>
+              </Split>
+            </div>
+          ))}
+        </Wide>
+      </Section>
+      <Section
         id="in-container"
         title="Container 안의 Split — 화면이 아니라 칸 폭(700)으로 한 열"
       >

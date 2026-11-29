@@ -1,4 +1,4 @@
-// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27)
+// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3)
 // 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
 // 서버 컴포넌트에서도 그린다
 import { Children, type ReactNode } from "react"
@@ -62,15 +62,15 @@ export function Columns({
 }
 
 export type SplitProps = DomProps & {
-  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) */
-  layout?: "aside" | "half"
+  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 서랍) */
+  layout?: "aside" | "half" | "filter"
   /** 옆칸 폭 */
   asideWidth?: 256 | 320
-  /** 두 칸 — 둘째가 비면 한 열 */
+  /** 두 칸 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 칸) */
   children: ReactNode
 }
 
-/** 본문과 옆칸 · 반반 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
+/** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
 export function Split({
   layout = "aside",
   asideWidth = 320,
