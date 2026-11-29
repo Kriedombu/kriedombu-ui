@@ -632,7 +632,7 @@ export const SITES = [
   ],
   [
     "table.css",
-    '.kui-detail.kui-detail[data-variant="lined"], :is( [data-slot="panel"], [data-slot="disclosure"], [data-slot="editable-section"], [data-slot="summary-panel"], [data-slot="aside-panel"], [data-slot="activity-panel"] ) .kui-detail[data-variant="auto"]',
+    '.kui-detail.kui-detail[data-variant="lined"], :is( [data-slot="panel"], [data-slot="disclosure"], [data-slot="disclosure-group"], [data-slot="editable-section"], [data-slot="summary-panel"], [data-slot="aside-panel"], [data-slot="activity-panel"] ) .kui-detail[data-variant="auto"]',
     "grid-template-columns",
     "40%",
     "research/견본/부품.css:466",
