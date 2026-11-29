@@ -534,6 +534,82 @@ const grid = {
         )
         t.near(top[0], top[1], 0.5, "위 맞춤")
       },
+    "W2 판정 3-3 Split filter — 759 왼쪽 칸 숨김 · 760 208 + 사이 32 · 칸마다 위아래 --sec · 사이 가운데 1px separator 세로선(칸 위 끝 → 아래 끝)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const m = await t.page.evaluate(() => {
+            const r = (e) => e.getBoundingClientRect().toJSON()
+            const get = (id) => {
+              const root = document.querySelector(`[data-testid="${id}"]`)
+              const grid = root.firstElementChild
+              const cells = [...grid.children]
+              const a = getComputedStyle(cells[0], "::after")
+              return {
+                grid: r(grid),
+                cells: cells.map((c) => ({
+                  box: r(c),
+                  display: getComputedStyle(c).display,
+                  pad: [
+                    getComputedStyle(c).paddingTop,
+                    getComputedStyle(c).paddingBottom,
+                  ],
+                })),
+                tpl: getComputedStyle(grid).gridTemplateColumns,
+                line: {
+                  content: a.content,
+                  right: a.right,
+                  width: a.borderRightWidth,
+                  style: a.borderRightStyle,
+                  color: a.borderRightColor,
+                  top: a.top,
+                  bottom: a.bottom,
+                },
+                sec: getComputedStyle(root)
+                  .getPropertyValue("--kui-sec")
+                  .trim(),
+                separator: getComputedStyle(root)
+                  .getPropertyValue("--separator")
+                  .trim(),
+              }
+            }
+            return { narrow: get("filter-759"), wide: get("filter-760") }
+          })
+          t.eq(m.narrow.cells[0].display, "none", `${d} 759 왼쪽 칸 숨김`)
+          t.eq(
+            m.narrow.cells[1].pad,
+            [m.narrow.sec, m.narrow.sec],
+            `${d} 759 위아래 --sec`
+          )
+          const [a, b] = m.wide.cells
+          t.ok(/^208px\s/.test(m.wide.tpl), `${d} 760 왼쪽 208 — ${m.wide.tpl}`)
+          t.eq(b.box.left - a.box.right, 32, `${d} 사이 32`)
+          t.eq(a.pad, [m.wide.sec, m.wide.sec], `${d} 왼쪽 칸 위아래 --sec`)
+          t.eq(b.pad, [m.wide.sec, m.wide.sec], `${d} 본문 칸 위아래 --sec`)
+          t.eq(
+            [a.box.top, a.box.bottom],
+            [m.wide.grid.top, m.wide.grid.bottom],
+            `${d} 왼쪽 칸이 줄 높이까지`
+          )
+          t.eq(
+            [
+              m.wide.line.width,
+              m.wide.line.style,
+              m.wide.line.top,
+              m.wide.line.bottom,
+            ],
+            ["1px", "solid", "0px", "0px"],
+            `${d} 세로선 1px · 칸 위 끝 → 아래 끝`
+          )
+          t.eq(
+            m.wide.line.color,
+            await t.token(`[data-testid="filter-760"]`, "separator"),
+            `${d} 선 색 separator`
+          )
+          // 선의 오른쪽 끝 = 칸 오른쪽 + 16 → 선은 사이 32의 가운데(왼쪽 15 · 오른쪽 16)
+          t.eq(m.wide.line.right, "-16px", `${d} 사이 가운데`)
+        }
+      },
     "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 폭으로 한 열":
       async (t) => {
         await t.open()

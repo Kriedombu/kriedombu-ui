@@ -328,7 +328,6 @@ export const ko = {
     start: "왼쪽 넓게",
     even: "반반",
     end: "오른쪽 넓게",
-    sections: "구역 이동",
   },
   // 사진 89-92 · 차트 97-99
   photo: {

@@ -222,11 +222,12 @@
     }
   }
 
-  /* 좁은 폭 줄 목록 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다) */
+  /* 좁은 폭 줄 목록 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다).
+     줄 목록은 부모 400 아래(폰 — 도구 줄 · 41의 폰 기준과 같음)만. 400-639(반 화면 폭)는 표 그대로, 넘치는 열은 가로 넘김(W2 판정 3-5) */
   .kui-table-list {
     display: none;
   }
-  @container kui (max-width: 639.98px) {
+  @container kui (max-width: 399.98px) {
     .kui-table[data-narrow="list"] .kui-table-wide {
       display: none;
     }

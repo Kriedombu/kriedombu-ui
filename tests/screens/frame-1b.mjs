@@ -178,28 +178,28 @@ export default {
         const w = await t.$('[data-testid="write"]').boundingBox()
         t.ok(w.y + w.height <= 900, "글 쓰는 줄 보임")
       },
-    "UC-1B-07 부모 768 → 767 — 767에서 2A(막대 없음 · 이동 단추)": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      const pane = '[data-slot="split-pane"]'
-      const w = async () =>
-        t.page.locator(pane).evaluate((e) => e.getBoundingClientRect().width)
-      let vw = 1280
-      await t.page.setViewportSize({ width: vw, height: 900 })
-      vw -= (await w()) - 768
-      await t.page.setViewportSize({ width: Math.round(vw), height: 900 })
-      await t.wait(150)
-      t.ok(await t.$(BAR).isVisible(), "768 막대")
-      await t.page.setViewportSize({ width: Math.round(vw) - 1, height: 900 })
-      await t.wait(150)
-      t.ok(!(await t.$(BAR).isVisible()), "767 막대 없음")
-      t.ok(
-        await t.$('[data-slot="split-pane"] .kui-split-pane-jump').isVisible(),
-        "이동 단추"
-      )
-    },
+    "UC-1B-07 부모 768 → 767 — 767에서 2A(막대 없음 · 아래 고정 이동 단추 없음 — W2 판정 3-1)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const pane = '[data-slot="split-pane"]'
+        const w = async () =>
+          t.page.locator(pane).evaluate((e) => e.getBoundingClientRect().width)
+        let vw = 1280
+        await t.page.setViewportSize({ width: vw, height: 900 })
+        vw -= (await w()) - 768
+        await t.page.setViewportSize({ width: Math.round(vw), height: 900 })
+        await t.wait(150)
+        t.ok(await t.$(BAR).isVisible(), "768 막대")
+        await t.page.setViewportSize({ width: Math.round(vw) - 1, height: 900 })
+        await t.wait(150)
+        t.ok(!(await t.$(BAR).isVisible()), "767 막대 없음")
+        t.eq(
+          await t.page.locator('[data-slot="split-pane"] nav').count(),
+          0,
+          "아래 고정 이동 단추 없음"
+        )
+      },
     "UC-1B-08 폭을 바꾸고 새로고침 · 다음 항목 — 첫 그림부터 그 폭": async (
       t
     ) => {

@@ -78,7 +78,7 @@ export default function SplitPaneDemo() {
       </Section>
       <Section
         id="narrow"
-        title="부모 768 → 767 — 위아래로 이어지고 이동 단추 줄이 아래에"
+        title="부모 768 → 767 — 위아래로 이어지기만(아래 고정 이동 단추 줄 없음 — W2 판정 3-1)"
       >
         <Button
           variant="outline"

@@ -150,7 +150,7 @@ export default [
           t.near(await w(t, "#wide-doc"), 320, 1, "왼쪽 칸 320")
           t.ok(Number(await t.$("@saved").textContent()) < 0.3, "앱에 알림")
         },
-      "UC-94-11 · 05 60·70-30 부모 768 → 767 — 위아래로 · 막대 없음 · 같은 폭 이동 단추 줄 · float-h · 적던 글과 초점 그대로":
+      "UC-94-11 · 05 60·70-30 부모 768 → 767 — 위아래로 · 막대 없음 · 아래 고정 이동 단추 줄 없음 · float-h 0 · 적던 글과 초점 그대로(W2 판정 3-1)":
         async (t) => {
           await t.open()
           t.eq(
@@ -167,72 +167,43 @@ export default [
             () =>
               getComputedStyle(
                 document.querySelector(
-                  '[data-testid="narrow"] .kui-split-pane-jump'
+                  '[data-testid="narrow"] .kui-split-pane-bar'
                 )
-              ).display === "grid"
-          )
-          t.eq(
-            await t
-              .$(bar("narrow"))
-              .evaluate((e) => getComputedStyle(e).display),
-            "none",
-            "767 막대 없음"
+              ).display === "none"
           )
           const doc = await t.rect("#n-doc")
           const panel = await t.rect("#n-panel")
           t.ok(panel.y >= doc.bottom - 0.5, "위아래로 이어짐")
           t.eq(await memo.inputValue(), "적던 글", "적던 글 그대로")
-          const jump = t.page.locator(
-            '[data-testid="narrow"] .kui-split-pane-jump'
-          )
-          const jb = await jump.boundingBox()
-          t.near(jb.y + jb.height, 900, 1, "아래에 붙음")
+          // 아래에 고정되는 것 — 이동 단추 줄(nav · 링크 · 고정 자리) 모두 없음(W2 판정 3-1)
           t.eq(
-            await jump.evaluate((e) => [e.tagName, e.getAttribute("role")]),
-            ["NAV", null],
-            "nav(70 2A)"
+            await t.$("@narrow").evaluate((root) => ({
+              nav: root.querySelectorAll("nav").length,
+              links: root.querySelectorAll('a[href^="#"]').length,
+              fixed: [...root.querySelectorAll("*")].filter((e) =>
+                ["fixed", "sticky"].includes(getComputedStyle(e).position)
+              ).length,
+            })),
+            { nav: 0, links: 0, fixed: 0 },
+            "아래 고정 이동 단추 줄 없음"
           )
           t.eq(
-            await jump
-              .locator("a")
-              .evaluateAll((x) => x.map((e) => e.getAttribute("href"))),
-            ["#n-doc", "#n-panel"],
-            "앵커 링크"
-          )
-          t.eq(await jump.locator("button").count(), 0, "단추 아님")
-          const bs = await jump
-            .locator("a")
-            .evaluateAll((x) => x.map((e) => e.getBoundingClientRect().width))
-          t.eq(bs.length, 2, "구역 둘")
-          t.near(bs[0], bs[1], 0.5, "같은 폭")
-          await t.page.waitForFunction(
-            (h) =>
+            await t.page.evaluate(() =>
               getComputedStyle(document.documentElement)
                 .getPropertyValue("--kui-float-h")
-                .trim() === `${h}px`,
-            Math.round(jb.height)
-          )
-          const len = await t.page.evaluate(() => history.length)
-          await jump.getByRole("link", { name: "검토" }).click()
-          await t.wait(150)
-          const p = await t.rect("#n-panel")
-          t.ok(p.y >= -0.5 && p.y < 900 - jb.height, "검토 구역이 보임")
-          t.eq(
-            await t.page.evaluate(() => document.activeElement.id),
-            "n-panel",
-            "검토 구역에 초점"
-          )
-          t.eq(
-            await t.page.evaluate(() => [history.length, location.hash]),
-            [len, ""],
-            "기록 · 주소 그대로"
+                .trim()
+            ),
+            "0px",
+            "float-h 0"
           )
           await t.$("@toggle-narrow").click()
           await t.page.waitForFunction(
             () =>
-              getComputedStyle(document.documentElement)
-                .getPropertyValue("--kui-float-h")
-                .trim() === "0px"
+              getComputedStyle(
+                document.querySelector(
+                  '[data-testid="narrow"] .kui-split-pane-bar'
+                )
+              ).display === "grid"
           )
           t.eq(await memo.inputValue(), "적던 글", "다시 넓어져도 글 그대로")
         },

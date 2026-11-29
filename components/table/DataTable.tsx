@@ -1,4 +1,4 @@
-// 39 DataTable — 표(좁으면 줄 목록). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
+// 39 DataTable — 표(폰 폭이면 줄 목록 · 반 화면 폭은 표 그대로 가로 넘김 — W2 판정 3-5). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
 // 서버가 줄 · 칸 요소를 만들면 스트림 중에 줄이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
 // 원본: 대런 어드민 kit/data-table.tsx:37-344 · 웹 kit/responsive-table.tsx:27-125
 import type { ReactNode } from "react"
@@ -32,7 +32,7 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   isLoading?: boolean
   /** 뼈대 줄 수 — 페이지 크기를 넘긴다(대런 10) */
   skeletonRows?: number
-  /** 부모 640 아래 — list 줄 목록 · scroll 가로 넘김 */
+  /** 좁을 때 — list: 부모 400 아래(폰) 줄 목록 · 400-639는 표 그대로 가로 넘김(W2 판정 3-5) / scroll: 늘 가로 넘김 */
   narrow?: "list" | "scroll"
   /** 줄 목록 한 칸 — 없으면 열에서 만든다 */
   listItem?: (row: T) => ReactNode

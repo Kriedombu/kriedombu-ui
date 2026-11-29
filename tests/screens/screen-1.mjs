@@ -73,6 +73,60 @@ export default {
         t.near(m[2], 12, 0.5, "고리↔글 12")
         t.eq(m[3], "true", "고리는 읽지 않음")
       },
+    "W2 판정 3-3 — 머리글 아래 선은 내리기 전에도 1px separator · 왼쪽 필터 칸 오른쪽 1px separator 세로선이 위로 머리글 선 · 아래로 바닥글 선과 만남 · 위쪽 필터는 세로선 없음":
+      async (t) => {
+        await begin(t)
+        // 창 1280(시험 기본) — 부모 1168
+        await t.open({ cat: "box" })
+        const header = '[data-slot="site-header"]'
+        const sep = await t.token(header, "separator")
+        const read = () =>
+          t.page.evaluate((h) => {
+            const head = document.querySelector(h)
+            const cell = document.querySelector(
+              '[data-testid="filter-wrap"] .kui-split-cell'
+            )
+            const a = cell && getComputedStyle(cell, "::after")
+            return {
+              scrolled: head.hasAttribute("data-scrolled"),
+              head: [
+                getComputedStyle(head).borderBottomWidth,
+                getComputedStyle(head).borderBottomColor,
+                head.getBoundingClientRect().bottom,
+              ],
+              cell: cell && cell.getBoundingClientRect().toJSON(),
+              line: a && [a.content, a.borderRightWidth, a.borderRightColor],
+              foot: document
+                .querySelector('[data-slot="site-footer"]')
+                .getBoundingClientRect().top,
+              aside: document
+                .querySelector('[data-testid="filter-left"]')
+                ?.getBoundingClientRect()
+                .toJSON(),
+            }
+          }, header)
+        const m = await read()
+        t.eq(m.scrolled, false, "내리기 전")
+        t.eq(m.head.slice(0, 2), ["1px", sep], "머리글 아래 선 1px separator")
+        t.eq(m.line, ['""', "1px", sep], "세로선 1px · 머리글 선과 같은 색")
+        t.near(m.cell.top, m.head[2], 0.5, "위로 머리글 선과 만남")
+        t.near(m.cell.bottom, m.foot, 0.5, "아래로 바닥글 선과 만남")
+        t.ok(
+          m.cell.right >= m.aside.right - 0.5,
+          "선은 필터 칸 오른쪽(칸 안 글을 가르지 않음)"
+        )
+        await t.open({ cat: "box", filter: "top" })
+        t.eq(
+          await t.page.locator('[data-testid="filter-wrap"]').count(),
+          0,
+          "위쪽 필터는 세로선 없음"
+        )
+        t.eq(
+          await t.css(header, "border-bottom-color"),
+          sep,
+          "위쪽 필터도 머리글 선"
+        )
+      },
     "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 단추가 오른쪽 서랍(초기화 · n개 보기)":
       async (t) => {
         await begin(t)

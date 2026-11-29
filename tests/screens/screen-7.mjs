@@ -288,7 +288,7 @@ export default {
           "같은 문서(Next 이동)"
         )
       },
-    "W2 판정 7 · 11 — 옆 막대 로고 줄 64 · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
+    "W2 판정 7 · 11 · 3-2 — 옆 막대 로고 줄 60(상단바와 같음) · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
       async (t) => {
         await begin(t)
         await t.open()
@@ -307,7 +307,7 @@ export default {
             r(name).left - r(ring).right,
           ]
         })
-        t.eq(m.slice(0, 3), [64, [24, 24], ["14px", "20px", "600"]], "로고 줄")
+        t.eq(m.slice(0, 3), [60, [24, 24], ["14px", "20px", "600"]], "로고 줄")
         t.near(m[3], 12, 0.5, "고리↔글 12")
         await t.page
           .locator('[data-slot="side-nav-rail-toggle"] button')
@@ -316,7 +316,7 @@ export default {
           () =>
             document
               .querySelector('[data-slot="side-nav"]')
-              .getBoundingClientRect().width === 64
+              .getBoundingClientRect().width === 56
         )
         t.eq(
           await t
@@ -347,7 +347,7 @@ export default {
           await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
           "접힌 채"
         )
-        t.eq((await t.box(side)).width, 64, "64 그대로")
+        t.eq((await t.box(side)).width, 56, "56 그대로(W2 판정 3-2)")
         t.eq(
           await t.page.evaluate(() => window.__same),
           1,

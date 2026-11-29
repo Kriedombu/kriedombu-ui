@@ -117,6 +117,99 @@ export default {
           t.eq(await t.overflow(), 0, `${vw} 넘침`)
         }
       },
+    "W2 판정 3-2 — 81 로고 줄 = 상단바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 판 안 좌우 8 · 고리 · 얼굴 가운데":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const side = '[data-slot="side-nav"]'
+        const read = () =>
+          t.page.evaluate((s) => {
+            const r = (e) => e.getBoundingClientRect().toJSON()
+            const nav = document.querySelector(s)
+            return {
+              bar: r(document.querySelector('[data-slot="top-bar"]')),
+              brand: r(nav.querySelector(".kui-side-brand")),
+              nav: r(nav),
+              logo: r(nav.querySelector(".kui-side-logo")),
+              av: r(nav.querySelector(".kui-side-foot .kui-avatar")),
+              items: [
+                ...nav.querySelectorAll(".kui-side-scroll .kui-side-item"),
+              ]
+                .map(r)
+                .filter((b) => b.width > 0),
+            }
+          }, side)
+        for (const [d, h] of [
+          ["compact", 60],
+          ["regular", 68],
+          ["roomy", 80],
+        ]) {
+          await t.page.evaluate(
+            (x) => (document.documentElement.dataset.density = x),
+            d
+          )
+          await t.frames(2)
+          const m = await read()
+          t.eq(m.bar.height, h, `${d} 상단바`)
+          t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단바`)
+          t.near(m.brand.bottom, m.bar.bottom, 0.5, `${d} 아래 선 한 줄`)
+        }
+        await t.page.evaluate(
+          () => (document.documentElement.dataset.density = "compact")
+        )
+        await t.page
+          .locator('[data-slot="side-nav-rail-toggle"] button')
+          .click()
+        await t.page.waitForFunction(
+          (s) => document.querySelector(s).getBoundingClientRect().width === 56,
+          side
+        )
+        await t.still(side)
+        const m = await read()
+        const mid = m.nav.left + m.nav.width / 2
+        t.eq(m.nav.width, 56, "접힘 56")
+        t.eq(m.brand.height, m.bar.height, "접혀도 로고 줄 = 상단바")
+        t.near(m.logo.left + m.logo.width / 2, mid, 0.5, "고리 가운데")
+        t.near(m.av.left + m.av.width / 2, mid, 0.5, "얼굴 가운데")
+        t.ok(m.items.length > 3, `칸 ${m.items.length}`)
+        for (const [i, b] of m.items.entries()) {
+          t.near(b.left - m.nav.left, 8, 0.5, `${i} 왼쪽 8`)
+          t.near(m.nav.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
+        }
+      },
+    "W2 판정 3-5 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 39 표 그대로(줄 목록 아님) · 넘치는 열은 표 안 가로 넘김 · 쪽 넘침 0 · 부모 399에서만 줄 목록":
+      async (t) => {
+        await begin(t)
+        const TABLE = '[data-slot="data-table"]'
+        const shown = () =>
+          t.page.evaluate((s) => {
+            const e = document.querySelector(s)
+            const vis = (x) => x && getComputedStyle(x).display !== "none"
+            const sc = e.querySelector(
+              '.kui-table-wide [data-slot="scroll-shadow"]'
+            )
+            return {
+              w: e.getBoundingClientRect().width,
+              table: vis(e.querySelector(".kui-table-wide")),
+              list: vis(e.querySelector(".kui-table-list")),
+              over: sc ? sc.scrollWidth > sc.clientWidth + 1 : null,
+            }
+          }, TABLE)
+        for (const vw of [720, 800, 864, 960, 1280]) {
+          await t.page.setViewportSize({ width: vw, height: 900 })
+          await t.open()
+          const m = await shown()
+          t.eq([m.table, m.list], [true, false], `${vw} 표(부모 ${m.w})`)
+          t.eq(await t.overflow(), 0, `${vw} 쪽 넘침`)
+          if (m.w < 640) t.ok(m.over, `${vw} 부모 ${m.w} — 표 안 가로 넘김`)
+        }
+        await atParent(t, TABLE, 399)
+        const n = await shown()
+        t.eq([n.table, n.list], [false, true], "부모 399 줄 목록")
+        await atParent(t, TABLE, 400)
+        const w = await shown()
+        t.eq([w.table, w.list], [true, false], "부모 400 표")
+      },
     "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
       t
     ) => {

@@ -24,14 +24,17 @@ const visible = (t, sel) => t.page.locator(sel).first().isVisible()
 export default {
   slug: "top-nav",
   tests: {
-    "문턱 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선 투명 → --separator":
+    "문턱 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선은 내리기 전에도 --separator(W2 판정 3-3)":
       async (t) => {
         await t.open()
         t.eq((await inner(t)).h, headerH(), "처음 c-h + gut + k")
         t.eq(
-          await t.css("@header", "border-bottom-color"),
-          "rgba(0, 0, 0, 0)",
-          "선 투명"
+          [
+            await t.css("@header", "border-bottom-width"),
+            await t.css("@header", "border-bottom-color"),
+          ],
+          ["1px", await t.token("@header", "separator")],
+          "내리기 전 선 1px separator"
         )
         await exact(t, 64)
         t.eq(await scrolled(t), null, "64 그대로")
@@ -52,7 +55,7 @@ export default {
         t.eq(
           await t.css("@header", "border-bottom-color"),
           await t.token("@header", "separator"),
-          "선"
+          "내린 뒤 선 그대로"
         )
         t.ok(
           /0\.2s/.test(

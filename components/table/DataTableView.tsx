@@ -1,7 +1,8 @@
 "use client"
 
 // 39 DataTable의 줄 · 칸 요소 — 여기서만 만든다(명세 30의 0.6). 칸 내용은 DataTable.tsx가 서버에서 만든 것
-// 두 벌(표 · 줄 목록)을 그리고 부모 폭 640으로 하나만 보인다. 숨은 벌은 display:none이라 칸 안에 id를 쓰지 않는다(0.3)
+// 두 벌(표 · 줄 목록)을 그리고 부모 폭 400으로 하나만 보인다(줄 목록은 폰 — 400 아래만 · 400-639는 표 그대로 가로 넘김 — W2 판정 3-5).
+// 숨은 벌은 display:none이라 칸 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import {
@@ -35,6 +36,7 @@ import type {
 
 /** 뼈대 첫 열 폭(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
 const SKELETON_W = [72, 56, 64, 48, 80, 60]
+/** 고정 열이 붙는 폭 — 부모 640 아래 */
 const NARROW = 640
 
 type SortHrefs = Record<
