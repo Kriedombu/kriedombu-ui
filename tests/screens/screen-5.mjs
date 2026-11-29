@@ -22,7 +22,7 @@ export default {
   path: "/screens/admin/settings",
   tests: {
     ...stateTests(),
-    "W2 판정 8 칸 폭 — 담당자 이름 · 연락처 320 · 회사 상호 480 · 사업자등록번호 224(판이 좁으면 판 폭 · 20:92)":
+    "W2 판정 8 칸 폭 — 담당자 이름 · 연락처 320 · 회사 상호 480 · 사업자등록번호 224(판이 좁으면 판 폭 · 20:20)":
       async (t) => {
         await begin(t)
         await t.open()

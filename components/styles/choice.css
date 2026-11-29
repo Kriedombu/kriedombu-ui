@@ -408,6 +408,16 @@
     width: fit-content;
     max-width: 100%;
   }
+  /* 칸 종류별 최대 폭(명세 20 0-8 · 10 31 — W2 판정 8). 글 칸(input.css)과 같은 값 */
+  .kui-select[data-width="short"] {
+    max-width: 224px;
+  }
+  .kui-select[data-width="medium"] {
+    max-width: 320px;
+  }
+  .kui-select[data-width="long"] {
+    max-width: 480px;
+  }
   .kui-select-trigger,
   .kui-combo-field {
     position: relative;

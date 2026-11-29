@@ -25,7 +25,7 @@ export default {
   path: "/screens/admin/products/new",
   tests: {
     ...stateTests(),
-    "W2 판정 8 판매가 칸 224(짧은 값 · 판이 좁으면 판 폭 · 20:92)": async (
+    "W2 판정 8 판매가 칸 224(짧은 값 · 판이 좁으면 판 폭 · 20:20)": async (
       t
     ) => {
       await begin(t)

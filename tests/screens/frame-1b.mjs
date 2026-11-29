@@ -18,7 +18,7 @@ export default {
   path: "/screens/admin/review/1",
   tests: {
     ...stateTests(),
-    "W2 판정 8 점수 칸 — 점수 224 · 한 줄 평은 여러 줄 칸 224(20:92)": async (
+    "W2 판정 8 점수 칸 — 점수 224 · 한 줄 평은 여러 줄 칸 224(20:20)": async (
       t
     ) => {
       await begin(t)

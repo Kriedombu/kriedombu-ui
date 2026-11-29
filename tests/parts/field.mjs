@@ -521,7 +521,7 @@ export default [
           "aria-label만 있는 칸의 이름"
         )
       },
-      "W2 판정 8 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640 · 기본 꽉 참 · 좁은 부모는 부모 폭(20:92)":
+      "W2 판정 8 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640 · 기본 꽉 참 · 좁은 부모는 부모 폭(20:20)":
         async (t) => {
           for (const w of [1280, 360]) {
             await t.page.setViewportSize({ width: w, height: 900 })
