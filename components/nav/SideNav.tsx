@@ -1,7 +1,7 @@
 "use client"
 
 // 81 옆 이동 막대 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
-// - 펼침 256 · 접힘 72. 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
+// - 펼침 256 · 접힘 64(판 안 좌우 12 그대로 · 메뉴 칸 40×40 정사각형 — W2 판정 2-4). 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
 // - 접히면 이름은 숨은 글, 풍선은 기다림 0(앞 풍선은 바로 치움 · Esc와 초점 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
 // - 펼친 Branch는 지금 위치를 품으면 늘 열림(단추는 aria-disabled)
 // - 접힌 Branch는 옆에 뜨는 하위 판(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 꼴): 단추(aria-expanded · aria-controls)에 올리거나
@@ -54,7 +54,7 @@ export type SideNavGroup = { title?: string; items: readonly SideNavItem[] }
 
 export type SideNavProps = DomProps & {
   items: readonly SideNavGroup[]
-  /** 72로 접힘 — 앱이 쿠키에 적어 첫 그림부터 맞춘다 */
+  /** 64로 접힘 — 앱이 쿠키에 적어 첫 그림부터 맞춘다 */
   isRail?: boolean
   defaultIsRail?: boolean
   onRailChange?: (isRail: boolean) => void

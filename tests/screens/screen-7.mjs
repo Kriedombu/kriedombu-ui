@@ -316,7 +316,7 @@ export default {
           () =>
             document
               .querySelector('[data-slot="side-nav"]')
-              .getBoundingClientRect().width === 72
+              .getBoundingClientRect().width === 64
         )
         t.eq(
           await t
@@ -347,7 +347,7 @@ export default {
           await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
           "접힌 채"
         )
-        t.eq((await t.box(side)).width, 72, "72 그대로")
+        t.eq((await t.box(side)).width, 64, "64 그대로")
         t.eq(
           await t.page.evaluate(() => window.__same),
           1,

@@ -82,7 +82,7 @@ export default {
           "묶음 글색"
         )
       },
-    "접기 단추 — 256 → 72 · 200ms · 판은 고정 폭(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
+    "접기 단추 — 256 → 64 · 200ms · 판은 고정 폭(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
       async (t) => {
         await t.open()
         const b = toggle(t)
@@ -114,7 +114,7 @@ export default {
           () =>
             document
               .querySelector('[data-testid="side"]')
-              .getBoundingClientRect().width === 72
+              .getBoundingClientRect().width === 64
         )
         t.ok(
           (await t.page.evaluate(() => window.__tall)) <= 20.5,
@@ -122,9 +122,9 @@ export default {
         )
         t.eq(await b.getAttribute("aria-label"), "메뉴 펼치기", "이름")
         t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
-        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 72, "판 72")
+        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 64, "판 64")
       },
-    "접힌 채 새로 고침 — 첫 그림부터 72(쿠키 값) · 깜박임 0": async (t) => {
+    "접힌 채 새로 고침 — 첫 그림부터 64(쿠키 값) · 깜박임 0": async (t) => {
       await t.page.addInitScript(() => {
         window.__widths = []
         new MutationObserver(() => {
@@ -145,7 +145,7 @@ export default {
       )
       await t.open({ rail: "1" })
       const ws = await t.page.evaluate(() => window.__widths)
-      t.ok(ws.length > 0 && ws.every((w) => w === 72), `폭 ${[...new Set(ws)]}`)
+      t.ok(ws.length > 0 && ws.every((w) => w === 64), `폭 ${[...new Set(ws)]}`)
     },
     "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
@@ -277,7 +277,7 @@ export default {
           () =>
             document
               .querySelector('[data-testid="side"]')
-              .getBoundingClientRect().width === 72
+              .getBoundingClientRect().width === 64
         )
         t.eq(
           await t.page
@@ -429,6 +429,58 @@ export default {
           "rgba(0, 0, 0, 0)",
           "다른 묶음 바탕 없음"
         )
+      },
+    "W2 판정 2-4 — 접힘 판 64 = 좌우 여백 12 그대로 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 띠는 판 왼쪽 끝":
+      async (t) => {
+        await t.open({ rail: "1" })
+        const m = await t.$(side).evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect().toJSON()
+          const panel = s.querySelector(".kui-side-panel")
+          const scroll = s.querySelector(".kui-side-scroll")
+          const items = [
+            ...s.querySelectorAll(".kui-side-scroll .kui-side-item"),
+          ]
+          const page = s.querySelector('.kui-side-item[aria-current="page"]')
+          return {
+            aside: r(s).width,
+            panel: r(panel),
+            pad: [
+              getComputedStyle(scroll).paddingLeft,
+              getComputedStyle(scroll).paddingRight,
+            ],
+            items: items.map((e) => [
+              r(e),
+              r(e.querySelector(".kui-side-icon")),
+            ]),
+            band: page
+              ? r(page).left +
+                parseFloat(getComputedStyle(page, "::before").left)
+              : null,
+          }
+        })
+        t.eq(m.aside, 64, "막대 64")
+        t.eq(m.panel.width, 64, "판 64")
+        t.eq(m.pad, ["12px", "12px"], "판 안 좌우 12 그대로")
+        t.ok(m.items.length > 3, `칸 ${m.items.length}`)
+        for (const [i, [b, ic]] of m.items.entries()) {
+          t.eq([b.width, b.height], [40, 40], `${i} 칸 40×40 정사각형`)
+          t.near(b.left - m.panel.left, 12, 0.5, `${i} 왼쪽 12`)
+          t.near(m.panel.right - b.right, 12, 0.5, `${i} 오른쪽 12`)
+          t.near(
+            ic.left + ic.width / 2,
+            b.left + 20,
+            0.5,
+            `${i} 아이콘 가로 가운데`
+          )
+          t.near(
+            ic.top + ic.height / 2,
+            b.top + 20,
+            0.5,
+            `${i} 아이콘 세로 가운데`
+          )
+        }
+        if (m.band !== null)
+          t.near(m.band, m.panel.left, 0.5, "띠는 판 왼쪽 끝")
       },
     "W2 판정 11 — 묶음 아이콘에 올리면 옆 하위 판: 막대 오른쪽 8 · 단추 위 4 · 폭 200 · 머리 = 묶음 이름 · 하위 링크 · 지금 위치 줄 · 떠나면 닫힘":
       async (t) => {
@@ -608,7 +660,7 @@ export default {
         await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
         "접힌 채"
       )
-      t.eq((await t.box(side)).width, 72, "72 그대로")
+      t.eq((await t.box(side)).width, 64, "64 그대로")
       t.ok(
         await flyBtn(t, "상품").evaluate((e) => e === document.activeElement),
         "초점은 단추"
