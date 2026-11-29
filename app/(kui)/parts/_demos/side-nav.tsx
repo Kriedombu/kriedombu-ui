@@ -81,6 +81,20 @@ export default function SideNavDemo() {
           items={ITEMS}
           defaultIsRail={isRail}
           current="/parts/side-nav"
+          logo={
+            <span
+              data-slot="demo-logo"
+              aria-hidden="true"
+              style={{
+                display: "inline-block",
+                boxSizing: "border-box",
+                width: 24,
+                height: 24,
+                borderRadius: 9999,
+                border: "5px solid var(--accent)",
+              }}
+            />
+          }
           brand={
             <strong
               data-slot="demo-brand"

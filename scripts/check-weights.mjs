@@ -87,10 +87,12 @@ const PLACES = [
   {
     place: "메뉴 고른 항목 · 이름 줄",
     tier: "공통",
-    basis: "05 50-10 · 05 「62」 「이름 줄 600」",
+    basis:
+      "05 50-10 · 05 「62」 「이름 줄 600」 · 60 81 접힘 하위 판 머리(우리 Menu 판의 이름 줄 꼴 — W2 판정 11)",
     sel: [
       '.kui-menu-item[data-selected="true"] .kui-menu-label',
       ".kui-menu-header",
+      ".kui-side-fly-head",
     ],
   },
   {

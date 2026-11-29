@@ -19,6 +19,34 @@ export default {
   path: "/screens/products",
   tests: {
     ...stateTests(),
+    "W2 판정 7 — 웹 머리글 로고: 고리 24 + 14/20 600 · 고리↔글 12(어드민 옆 막대 로고와 같은 값)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const m = await t
+          .$('[data-slot="site-header"] [data-slot="demo-brand"]')
+          .evaluate((a) => {
+            const r = (e) => e.getBoundingClientRect().toJSON()
+            const ring = a.querySelector('[data-slot="demo-logo"]')
+            const cs = getComputedStyle(a)
+            const range = document.createRange()
+            range.selectNodeContents(a.lastChild)
+            return [
+              [
+                r(ring).width,
+                r(ring).height,
+                getComputedStyle(ring).borderTopWidth,
+              ],
+              [cs.fontSize, cs.lineHeight, cs.fontWeight],
+              range.getBoundingClientRect().left - r(ring).right,
+              ring.getAttribute("aria-hidden"),
+            ]
+          })
+        t.eq(m[0], [24, 24, "5px"], "고리 24 · 테두리 5")
+        t.eq(m[1], ["14px", "20px", "600"], "이름 14/20 600")
+        t.near(m[2], 12, 0.5, "고리↔글 12")
+        t.eq(m[3], "true", "고리는 읽지 않음")
+      },
     "UC-화면1-01 왼쪽 필터 — 부모 760부터 칸 208 + 사이 32, 759는 필터 단추가 오른쪽 서랍(초기화 · n개 보기)":
       async (t) => {
         await begin(t)

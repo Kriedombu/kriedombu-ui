@@ -33,6 +33,8 @@ import {
 import { copy } from "@/lib/screens/copy"
 import type { Me } from "@/lib/screens/types"
 
+import { LogoRing } from "./logo-ring"
+
 const N = copy.shell.adminNav
 const A = "/screens/admin"
 const GROUPS: SideNavGroup[] = [
@@ -135,7 +137,13 @@ export function AdminShell({
         <Shell data-testid="admin-shell" data-demo="admin">
           <SideNav.Root
             items={GROUPS}
-            brand={<span className="font-bold">{copy.site.admin}</span>}
+            // 로고 — 고리 24 + 14/20 · 600(어드민 그대로 · W2 판정 7). 접히면 고리만(이름은 숨은 글 — W2 판정 11)
+            logo={<LogoRing />}
+            brand={
+              <span data-slot="demo-brand" className="font-semibold">
+                {copy.site.admin}
+              </span>
+            }
             footer={
               me ? (
                 <Person name={me.name} description={copy.users[me.role]} />
