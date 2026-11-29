@@ -2,7 +2,8 @@
 
 // 화면3 본문 — 담기 · 견적 요청은 한 시도 한 키(처리 중 다시 눌러도 안 나감 · 단추 폭 그대로) · 결과는 토스트(자리 변화 0)
 // 거절(재고 부족)과 손님(로그인 필요)은 단추 아래 알림(65) — 누르면 알림(05 60·70-27의 꼴). 품절은 84 자리의 글 + 단추 막힘
-// 아래 내용은 오른쪽 열 단추 밑에서 펼치고 접는다(51 card) — 첫 칸(상품 정보)만 열림, 새로고침하면 처음 꼴(05 60·70-25)
+// 아래 내용은 오른쪽 열 단추 밑에서 펼치고 접는다(51 divided — 줄만 · 펼침 움직임, W2 판정 2-2) — 첫 칸(상품 정보)만 열림, 새로고침하면 처음 꼴(05 60·70-25)
+// 문의는 단추가 아니라 75 글 링크(W2 판정 2-2) — 견본 앱에 문의 화면이 없어 갈 곳은 같은 쪽의 문의 글(#ask · 여쭘)
 import { useRef, useState } from "react"
 import { Package } from "lucide-react"
 import {
@@ -18,6 +19,7 @@ import {
   QuantityField,
   Split,
   StatusBadge,
+  TextLink,
   notify,
   useAttemptKey,
 } from "kriedombu-ui"
@@ -199,7 +201,7 @@ export function ProductView({
           </Alert>
         )}
         <DisclosureGroup
-          variant="card"
+          variant="divided"
           defaultExpandedKeys={["info"]}
           aria-label={c.info}
         >
@@ -221,10 +223,12 @@ export function ProductView({
           </DisclosureItem>
           <DisclosureItem id="ask" title={c.ask}>
             <div className="flex flex-col items-start gap-(--kui-k)">
-              <p className="m-0">{c.askText}</p>
-              <Button variant="outline" size="sm">
+              <p id="ask" className="m-0">
+                {c.askText}
+              </p>
+              <TextLink href="#ask" isStandalone data-testid="ask-link">
                 {c.askButton}
-              </Button>
+              </TextLink>
             </div>
           </DisclosureItem>
         </DisclosureGroup>

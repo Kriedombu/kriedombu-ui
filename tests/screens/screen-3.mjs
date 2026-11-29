@@ -8,8 +8,10 @@ import {
   stateTests,
   until,
 } from "./_lib.mjs"
+import { foldMotion, foldSettled } from "../lib.mjs"
 
 const SPLIT = '[data-testid="detail"]'
+const FOLD = `${SPLIT} [data-slot="disclosure-group"]`
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
 const cells = (t) =>
   t.page
@@ -77,8 +79,14 @@ export default {
         // 오른쪽 열이 사진보다 길어야 붙는다 — 카드를 모두 펼치고 화면을 낮춘다
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await hydrated(t, `${SPLIT} summary`)
-        for (const i of [1, 2])
+        for (const i of [1, 2]) {
           await t.page.locator(`${SPLIT} summary`).nth(i).click()
+          // 펼침 움직임(150ms — W2 판정 2-2)이 끝나 오른쪽 열이 다 길어진 뒤
+          await foldSettled(
+            t.page,
+            `${FOLD} .kui-faq-item:nth-child(${i + 1}) details`
+          )
+        }
         await t.page.evaluate(() => window.scrollTo(0, 300))
         await until(t, () =>
           document
@@ -125,6 +133,143 @@ export default {
         t.eq(await t.page.locator('[role="tablist"]').count(), 0, "탭 없음")
         const btn = await box(t, '[data-testid="cart"]')
         t.ok((await box(t, `${SPLIT} details`)).y > btn.y, "단추 밑")
+      },
+    "W2 판정 2-2 펼침 묶음 — 줄만(테두리 · 바탕 없음 · 묶음 사이 선 · 머리 600) · 상품 정보는 상세r 꼴(44 lined)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const sep = await t.token(FOLD, "separator")
+        t.eq(
+          await t.$(FOLD).getAttribute("data-variant"),
+          "divided",
+          "51 divided"
+        )
+        t.eq(
+          await t
+            .$(FOLD)
+            .evaluate((g) =>
+              [...g.querySelectorAll("details")].map((d) => [
+                getComputedStyle(d).borderTopWidth,
+                getComputedStyle(d).borderBottomWidth,
+                getComputedStyle(d).borderLeftWidth,
+                getComputedStyle(d).backgroundColor,
+              ])
+            ),
+          [
+            ["0px", "0px", "0px", "rgba(0, 0, 0, 0)"],
+            ["1px", "0px", "0px", "rgba(0, 0, 0, 0)"],
+            ["1px", "0px", "0px", "rgba(0, 0, 0, 0)"],
+          ],
+          "테두리 없음 · 사이만 선"
+        )
+        t.eq(
+          await t
+            .$(FOLD)
+            .locator(".kui-faq-item:nth-child(2) details")
+            .evaluate((d) => getComputedStyle(d).borderTopColor),
+          sep,
+          "선 separator"
+        )
+        t.eq(
+          await t
+            .$(FOLD)
+            .locator(".kui-faq-title")
+            .evaluateAll((a) => a.map((e) => getComputedStyle(e).fontWeight)),
+          ["600", "600", "600"],
+          "머리 600"
+        )
+        t.eq(
+          await t
+            .$(FOLD)
+            .locator(".kui-detail")
+            .evaluate((e) => {
+              const n = e.querySelector(".kui-detail-name")
+              return [
+                getComputedStyle(e).borderTopWidth,
+                getComputedStyle(n).backgroundColor,
+                getComputedStyle(n).paddingLeft,
+                getComputedStyle(n).borderBottomColor,
+              ]
+            }),
+          ["0px", "rgba(0, 0, 0, 0)", "0px", sep],
+          "lined — 테두리 · 이름 칸 바탕 없음 · 줄 사이 separator"
+        )
+      },
+    "W2 판정 2-2 펼침 움직임 — 높이 · 투명도 · 꺾쇠 150ms(75ms 지점이 처음과 끝 사이) · 접을 때도":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const sel = `${FOLD} .kui-faq-item:nth-child(2) details`
+        await hydrated(t, `${sel} > summary`)
+        const o = await foldMotion(t.page, sel)
+        t.eq(
+          o.props,
+          ["height", "opacity", "transform"],
+          "높이 · 투명도 · 꺾쇠가 함께"
+        )
+        t.ok(
+          o.mid.h > 0 && o.mid.h < o.body,
+          `75ms 높이 ${o.mid.h} — 0과 ${o.body} 사이`
+        )
+        t.ok(o.mid.op > 0 && o.mid.op < 1, `75ms 투명도 ${o.mid.op}`)
+        t.ok(o.mid.deg > 0 && o.mid.deg < 180, `75ms 꺾쇠 ${o.mid.deg}도`)
+        const end = await foldSettled(t.page, sel)
+        t.eq([end.open, end.h], [true, end.body], "다 펼침")
+        const c = await foldMotion(t.page, sel)
+        t.ok(
+          c.closing && c.mid.h > 0 && c.mid.h < c.now.h,
+          `접는 75ms 높이 ${c.mid.h}`
+        )
+        t.eq((await foldSettled(t.page, sel)).open, false, "접힘")
+        t.eq(
+          await t.page
+            .locator(`${sel} .kui-faq-panel`)
+            .evaluate((e) => getComputedStyle(e).transitionDuration),
+          "0.15s, 0.15s",
+          "150ms"
+        )
+      },
+    "W2 판정 2-2 펼침 움직임 — 움직임 줄이기면 바로": Object.assign(
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const sel = `${FOLD} .kui-faq-item:nth-child(2) details`
+        await hydrated(t, `${sel} > summary`)
+        const o = await foldMotion(t.page, sel)
+        t.eq([o.open, o.now.h], [true, o.body], "누른 그때 다 펼침")
+        const c = await foldMotion(t.page, sel)
+        t.eq(c.open, false, "누른 그때 접힘")
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
+    "W2 판정 2-2 문의 — 단추가 아니라 75 글 링크(밑줄 · --link · 혼자 선 24)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, `${FOLD} .kui-faq-item:nth-child(3) summary`)
+        await t.page
+          .locator(`${FOLD} .kui-faq-item:nth-child(3) summary`)
+          .click()
+        await foldSettled(t.page, `${FOLD} .kui-faq-item:nth-child(3) details`)
+        const ask = t.$(FOLD).locator(".kui-faq-item:nth-child(3)")
+        t.eq(await ask.getByRole("button").count(), 0, "단추 없음")
+        const a = ask.getByRole("link", { name: "문의하기" })
+        t.eq(
+          await a.evaluate((e) => [
+            e.getAttribute("data-slot"),
+            e.getAttribute("href"),
+            getComputedStyle(e).textDecorationLine,
+            getComputedStyle(e).fontWeight,
+          ]),
+          ["text-link", "#ask", "underline", "600"],
+          "75 text · 밑줄 · 600 · 갈 곳 #ask(여쭘)"
+        )
+        t.eq(
+          await a.evaluate((e) => getComputedStyle(e).color),
+          await t.token(FOLD, "link"),
+          "--link"
+        )
+        t.ok((await a.boundingBox()).height >= 24, "혼자 선 24")
       },
     "UC-화면3-07 · 11 담기 — 처리 중 폭 그대로 · 두 번 빠르게 눌러도 한 번 · 토스트 · 자리 변화 0":
       async (t) => {
