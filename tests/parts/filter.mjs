@@ -605,6 +605,65 @@ export default [
           t.eq(await t.$(value("p-none")).textContent(), "취소", "마지막 하나")
           t.eq(await t.page.locator(value("p-none")).count(), 1, "칸 하나")
         },
+      "W2 판정 2-6 — 필터 줄 검색 칸 224-320(넓으면 320 · 남는 폭은 정렬 앞 빈자리) · 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄 · 부모 400 아래 검색 꽉":
+        async (t) => {
+          const bar = '[data-testid="bar"]'
+          const measure = () =>
+            t.$(bar).evaluate((el) => {
+              const kids = [...el.children].filter(
+                (e) => e.getBoundingClientRect().width > 0
+              )
+              const mid = (e) => {
+                const b = e.getBoundingClientRect()
+                return b.top + b.height / 2
+              }
+              return {
+                w: el.getBoundingClientRect().width,
+                need: kids.reduce(
+                  (a, e) =>
+                    a +
+                    (e.matches('[data-slot="search-field"]')
+                      ? 224
+                      : e.getBoundingClientRect().width) +
+                    8,
+                  -8
+                ),
+                mids: kids.map(mid),
+                hs: kids.map((e) => e.getBoundingClientRect().height),
+                search: el
+                  .querySelector(':scope > [data-slot="search-field"]')
+                  .getBoundingClientRect().width,
+              }
+            })
+          await t.open()
+          let m = await measure()
+          t.near(m.search, 320, 0.5, "넓으면 검색 320")
+          t.ok(Math.max(...m.mids) - Math.min(...m.mids) < 1, `한 줄 ${m.mids}`)
+          for (const w of [640, 720]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            m = await measure()
+            t.ok(m.w >= m.need, `${w} 부모 ${m.w} ≥ 한 줄 최소 ${m.need}`)
+            t.ok(
+              Math.max(...m.mids) - Math.min(...m.mids) < 1,
+              `${w} 한 줄 ${m.mids}`
+            )
+            t.ok(
+              m.search >= 223.5 && m.search <= 320.5,
+              `${w} 검색 ${m.search}`
+            )
+            // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+            t.ok(
+              Math.max(...m.hs) - Math.min(...m.hs) < 1,
+              `${w} 조각 높이 같음 ${m.hs}`
+            )
+          }
+          await t.page.setViewportSize({ width: 360, height: 800 })
+          await t.open()
+          m = await measure()
+          t.ok(m.w < 400, `360 부모 ${m.w}`)
+          t.near(m.search, m.w, 0.6, "부모 400 아래 검색 꽉")
+        },
       "UC-36-12 · 명세 시험 — 좁으면 단추가 다음 줄 · 글이 안 꺾임 · 사이 8 · 긴 값은 부모까지 · 360 · 320 넘침 0":
         async (t) => {
           await t.open()

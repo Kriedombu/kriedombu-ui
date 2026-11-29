@@ -13,19 +13,45 @@ import {
 const PANEL = '[data-slot="list-panel"]'
 const TOOLS = `${PANEL} [role="search"]`
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
+/** 도구 줄 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 폭(W2 판정 2-6) */
+const lineOf = (t, tools, pager) =>
+  t.page.evaluate(
+    ([ts, ps]) => {
+      const vis = (e) => e.getBoundingClientRect().width > 0
+      const mid = (e) => {
+        const b = e.getBoundingClientRect()
+        return b.top + b.height / 2
+      }
+      const tool = document.querySelector(ts)
+      const nav = document.querySelector(ps)
+      return {
+        tools: [...tool.children].filter(vis).map(mid),
+        // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+        hs: [...tool.children]
+          .filter(vis)
+          .map((e) => e.getBoundingClientRect().height),
+        search: tool
+          .querySelector(':scope > [data-slot="search-field"]')
+          .getBoundingClientRect().width,
+        pager: nav ? [...nav.children].filter(vis).map(mid) : [],
+      }
+    },
+    [tools, pager]
+  )
+const spread = (xs) => Math.max(...xs) - Math.min(...xs)
 
 export default {
   slug: "screen-2",
   path: "/screens/admin/orders",
   tests: {
     ...stateTests(),
-    "UC-화면2-01 한 판 — 도구 줄(검색 260 · 필터 단추 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 단추 없음":
+    "UC-화면2-01 한 판 — 도구 줄(검색 320 · 필터 단추 왼쪽, 정렬 오른쪽 끝) · 칩 · 표 · 페이지, 바깥 검색 단추 없음":
       async (t) => {
         await begin(t)
         await t.open()
         await atParent(t, PANEL, 1000)
         const search = await box(t, `${TOOLS} [data-slot="search-field"]`)
-        t.near(search.width, 260, 1, "검색 260")
+        t.near(search.width, 320, 1, "검색 최대 320(W2 판정 2-6)")
         const pick = await box(t, `${TOOLS} [data-slot="filter-pick"]`)
         t.ok(pick.x > search.x, "필터 단추는 검색 오른쪽")
         const tools = await box(t, TOOLS)
@@ -45,18 +71,51 @@ export default {
             s
           )
       },
-    "UC-화면2-02 부모 639 · 640 — 639에서 검색이 한 줄을 채움, 640부터 한 줄":
+    "UC-화면2-02 부모 399 · 400 · 639 — 399에서 검색이 한 줄을 채움, 400부터 「검색 224 + 필터 + 정렬」이 담기면 한 줄(W2 판정 2-6)":
       async (t) => {
         await begin(t)
         await t.open()
-        await atParent(t, PANEL, 639)
+        await atParent(t, PANEL, 399)
         const tools = await box(t, TOOLS)
         const s1 = await box(t, `${TOOLS} [data-slot="search-field"]`)
-        t.ok(s1.width > tools.width - 40, `639 검색 ${s1.width}`)
-        await atParent(t, PANEL, 640)
-        const s2 = await box(t, `${TOOLS} [data-slot="search-field"]`)
-        const p2 = await box(t, `${TOOLS} [data-slot="filter-pick"]`)
-        t.near(s2.y, p2.y, 4, "640 한 줄")
+        t.near(s1.width, tools.width, 0.6, `399 검색 ${s1.width}`)
+        for (const w of [410, 639]) {
+          await atParent(t, PANEL, w)
+          const m = await lineOf(
+            t,
+            TOOLS,
+            `${PANEL} [data-slot="pagination-nav"]`
+          )
+          t.ok(spread(m.tools) < 1, `${w} 도구 줄 한 줄 ${m.tools}`)
+          t.ok(spread(m.hs) < 1, `${w} 조각 높이 같음 ${m.hs}`)
+          t.ok(
+            m.search >= 224 - 0.5 && m.search <= 320.5,
+            `${w} 검색 ${m.search}`
+          )
+        }
+      },
+    "W2 판정 2-6 — 창 720 · 800 · 864 · 960 · 1280(사이드바 펼침)에서 도구 줄(검색 · 필터 · 정렬) 한 줄 · 검색 224-320 · 41 한 줄":
+      async (t) => {
+        await begin(t)
+        for (const vw of [720, 800, 864, 960, 1280]) {
+          await t.page.setViewportSize({ width: vw, height: 900 })
+          await t.open()
+          const m = await lineOf(
+            t,
+            TOOLS,
+            `${PANEL} [data-slot="pagination-nav"]`
+          )
+          t.eq(m.tools.length, 3, `${vw} 조각 셋`)
+          t.ok(spread(m.tools) < 1, `${vw} 도구 줄 한 줄 ${m.tools}`)
+          t.ok(spread(m.hs) < 1, `${vw} 조각 높이 같음 ${m.hs}`)
+          t.ok(
+            m.search >= 224 - 0.5 && m.search <= 320.5,
+            `${vw} 검색 ${m.search}`
+          )
+          t.eq(m.pager.length, 2, `${vw} 41 요약 + 번호`)
+          t.ok(spread(m.pager) < 1, `${vw} 41 한 줄 ${m.pager}`)
+          t.eq(await t.overflow(), 0, `${vw} 넘침`)
+        }
       },
     "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
       t

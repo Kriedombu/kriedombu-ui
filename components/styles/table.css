@@ -741,8 +741,17 @@
   .kui-pager-size {
     display: inline-flex;
   }
-  /* 부모 640 아래 — 요약이 윗줄, 「이전 · 3 / 10 · 다음」 한 줄 */
+  /* 부모 640 아래 — 번호 대신 「이전 · 3 / 10 · 다음」, 요약과 한 줄(반 화면 폭 · W2 판정 2-6) */
   @container kui (max-width: 639.98px) {
+    .kui-pager-list[data-wide] {
+      display: none;
+    }
+    .kui-pager-list[data-narrow] {
+      display: flex;
+    }
+  }
+  /* 부모 400 아래(폰) — 요약이 윗줄(도구 줄의 검색 꽉과 같은 기준) */
+  @container kui (max-width: 399.98px) {
     .kui-pager.kui-pager {
       flex-direction: column;
       align-items: flex-start;
@@ -751,12 +760,6 @@
     .kui-pager-summary.kui-pager-summary {
       margin: 0;
       align-self: flex-start;
-    }
-    .kui-pager-list[data-wide] {
-      display: none;
-    }
-    .kui-pager-list[data-narrow] {
-      display: flex;
     }
   }
   @media (forced-colors: active) {
@@ -1534,7 +1537,7 @@
     }
   }
 
-  /* ── 화면2r ListPanel — 도구 줄 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 260(부모 640 아래 꽉) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
+  /* ── 화면2r ListPanel — 도구 줄 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉 · W2 판정 2-6) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
   .kui-listing {
     container: kui / inline-size;
     display: flex;
@@ -1550,9 +1553,9 @@
     min-width: 0;
     font-size: var(--kui-i-fs);
   }
-  .kui-listing-tools [data-slot="search-field"] {
-    width: 260px;
-    max-width: 100%;
+  .kui-listing-tools > [data-slot="search-field"] {
+    flex: 1 1 224px;
+    max-width: 320px;
   }
   .kui-listing-sort {
     display: flex;
@@ -1566,9 +1569,10 @@
     min-width: 0;
   }
   /* 판 안의 표 · 줄 목록은 좌우 끝까지(견본 부품.css:409) */
-  @container kui (max-width: 639.98px) {
-    .kui-listing-tools [data-slot="search-field"] {
-      width: 100%;
+  @container kui (max-width: 399.98px) {
+    .kui-listing-tools > [data-slot="search-field"] {
+      flex-basis: 100%;
+      max-width: none;
     }
   }
 

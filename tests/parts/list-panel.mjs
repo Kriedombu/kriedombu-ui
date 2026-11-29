@@ -287,7 +287,7 @@ export default [
             "검색 칸 씀"
           )
         },
-      "도구 줄 높이 --c-h · 검색 260 · 정렬 오른쪽 끝 · 640 아래 검색 꽉 · 360 넘침 0(UC-화면2r-12)":
+      "도구 줄 높이 --c-h · 검색 224-320(넓으면 320) · 정렬 오른쪽 끝 · 부모 400 아래 검색 꽉 · 400부터 담기면 한 줄 · 360 넘침 0(UC-화면2r-12 · W2 판정 2-6)":
         async (t) => {
           for (const [d, h] of [
             ["compact", 32],
@@ -314,8 +314,8 @@ export default [
           }
           t.eq(
             Math.round((await t.rect(`${P} [data-slot="search-field"]`)).w),
-            260,
-            "검색 260"
+            320,
+            "검색 최대 320"
           )
           const tools = await t.rect(`${P} .kui-listing-tools`)
           t.near(
@@ -324,6 +324,51 @@ export default [
             0.6,
             "정렬 오른쪽 끝"
           )
+          // 반 화면 폭 — 부모가 「검색 224 + 필터 + 정렬」을 담으면 한 줄, 검색은 224-320
+          for (const w of [520, 720]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            const m = await t.$(`${P} .kui-listing-tools`).evaluate((el) => {
+              const mid = (e) => {
+                const b = e.getBoundingClientRect()
+                return b.top + b.height / 2
+              }
+              const kids = [...el.children].filter(
+                (e) => e.getBoundingClientRect().width > 0
+              )
+              return {
+                w: el.getBoundingClientRect().width,
+                need: kids.reduce(
+                  (a, e) =>
+                    a +
+                    (e.matches('[data-slot="search-field"]')
+                      ? 224
+                      : e.getBoundingClientRect().width) +
+                    8,
+                  -8
+                ),
+                mids: kids.map(mid),
+                hs: kids.map((e) => e.getBoundingClientRect().height),
+                search: el
+                  .querySelector(':scope > [data-slot="search-field"]')
+                  .getBoundingClientRect().width,
+              }
+            })
+            t.ok(m.w >= m.need, `${w} 부모 ${m.w} ≥ 한 줄 최소 ${m.need}`)
+            t.ok(
+              Math.max(...m.mids) - Math.min(...m.mids) < 1,
+              `${w} 한 줄 ${m.mids}`
+            )
+            t.ok(
+              m.search >= 223.5 && m.search <= 320.5,
+              `${w} 검색 ${m.search}`
+            )
+            // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+            t.ok(
+              Math.max(...m.hs) - Math.min(...m.hs) < 1,
+              `${w} 조각 높이 같음 ${m.hs}`
+            )
+          }
           for (const w of [360, 320]) {
             await t.page.setViewportSize({ width: w, height: 800 })
             await t.open()
