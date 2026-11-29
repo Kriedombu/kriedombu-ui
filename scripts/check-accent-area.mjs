@@ -122,6 +122,15 @@ const PLACES = [
     roles: ["danger", "danger-fill"],
   },
   {
+    place: "페이지 번호 지금 페이지 채움",
+    tier: "부품 명세",
+    basis:
+      "30 41 상태 「지금 페이지 = 강조색 채움 바탕 accent」 — 11A 「강조색 채움 금지」의 예외(W2 판정 10 · 사용자가 짚어 고름)",
+    slots: ["pagination"],
+    cls: /\bkui-pager-link\b/,
+    roles: ACCENT,
+  },
+  {
     place: "옆 메뉴 지금 위치 띠",
     tier: "부품 명세",
     basis: "60 81 상태 「판 왼쪽 끝 2px --accent 띠」",

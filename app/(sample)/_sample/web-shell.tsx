@@ -23,6 +23,8 @@ import {
 
 import { copy } from "@/lib/screens/copy"
 
+import { LogoRing } from "./logo-ring"
+
 const NAV = copy.shell.webNav.map((n) => ({ ...n }))
 
 export function WebShell({
@@ -37,10 +39,13 @@ export function WebShell({
       {review}
       <Shell data-testid="web-shell" data-demo="web">
         <StickyHeader>
+          {/* 로고 — 어드민 옆 막대 로고와 같은 값: 고리 24 + 14/20 · 600 · 고리↔글 12(W2 판정 7) */}
           <AppLink
             href="/screens/products"
-            className="me-(--kui-gut) inline-flex min-h-(--kui-c-h) items-center font-bold text-inherit no-underline"
+            data-slot="demo-brand"
+            className="me-(--kui-gut) inline-flex min-h-(--kui-c-h) items-center gap-(--kui-space-3) text-sm font-semibold text-inherit no-underline"
           >
+            <LogoRing />
             {copy.site.web}
           </AppLink>
           <NavLinks items={NAV} />

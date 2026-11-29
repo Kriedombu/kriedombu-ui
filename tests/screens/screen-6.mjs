@@ -23,6 +23,51 @@ export default {
   path: "/screens/login",
   tests: {
     ...stateTests(),
+    "W2 판정 4 — 판 위 이름: 고리 24(테두리 5 · accent) + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const name = '[data-testid="login-name"]'
+        const [fs, lh, fw, ring, gap, ringColor, accent] = await t.page
+          .locator(name)
+          .evaluate((p) => {
+            const s = getComputedStyle(p)
+            const r = p.querySelector('[data-slot="demo-logo"]')
+            const rs = getComputedStyle(r)
+            const range = document.createRange()
+            range.selectNodeContents(p.lastChild)
+            const probe = document.createElement("i")
+            probe.style.color = "var(--accent)"
+            p.append(probe)
+            const acc = getComputedStyle(probe).color
+            probe.remove()
+            return [
+              s.fontSize,
+              s.lineHeight,
+              s.fontWeight,
+              [
+                r.getBoundingClientRect().width,
+                r.getBoundingClientRect().height,
+                rs.borderTopWidth,
+                rs.borderTopLeftRadius,
+                r.getAttribute("aria-hidden"),
+              ],
+              range.getBoundingClientRect().left -
+                r.getBoundingClientRect().right,
+              rs.borderTopColor,
+              acc,
+            ]
+          })
+        t.eq([fs, lh, fw], ["20px", "28px", "700"], "이름 글")
+        t.eq(ring.slice(0, 3), [24, 24, "5px"], "고리 24 · 테두리 5")
+        t.ok(parseFloat(ring[3]) >= 12, `둥근 고리 ${ring[3]}`)
+        t.eq(ring[4], "true", "고리는 읽지 않음")
+        t.eq(ringColor, accent, "고리 색 accent")
+        t.near(gap, 8, 0.5, "고리↔글 8")
+        const n = await box(t, name)
+        const p = await box(t, PANEL)
+        t.near(p.y - (n.y + n.height), 16, 0.5, "판과 사이 16")
+      },
     "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · 주 단추 꽉 참 · 별표 없음":
       async (t) => {
         await begin(t)

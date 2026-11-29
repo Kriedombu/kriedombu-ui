@@ -287,6 +287,72 @@ export default {
           "같은 문서(Next 이동)"
         )
       },
+    "W2 판정 7 · 11 — 옆 막대 로고 줄 64 · 고리 24 + 14/20 600 · 접으면 고리만 · 접힌 채 하위 판으로 다른 화면 이동":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await hydrated(t, '[data-slot="side-nav"] a')
+        const side = '[data-slot="side-nav"]'
+        const m = await t.$(side).evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect().toJSON()
+          const b = s.querySelector(".kui-side-brand")
+          const ring = b.querySelector('[data-slot="demo-logo"]')
+          const name = b.querySelector('[data-slot="demo-brand"]')
+          const cs = getComputedStyle(name)
+          return [
+            r(b).height,
+            [r(ring).width, r(ring).height],
+            [cs.fontSize, cs.lineHeight, cs.fontWeight],
+            r(name).left - r(ring).right,
+          ]
+        })
+        t.eq(m.slice(0, 3), [64, [24, 24], ["14px", "20px", "600"]], "로고 줄")
+        t.near(m[3], 12, 0.5, "고리↔글 12")
+        await t.page
+          .locator('[data-slot="side-nav-rail-toggle"] button')
+          .click()
+        await t.page.waitForFunction(
+          () =>
+            document
+              .querySelector('[data-slot="side-nav"]')
+              .getBoundingClientRect().width === 72
+        )
+        t.eq(
+          await t
+            .$(`${side} [data-slot="demo-brand"]`)
+            .evaluate((e) => e.closest(".kui-sr-only") !== null),
+          true,
+          "접으면 이름은 숨은 글"
+        )
+        const group = t.page
+          .locator(side)
+          .getByRole("button", { name: "신청서", exact: true })
+        await group.hover()
+        const link = t.page
+          .locator(`${side} [data-slot="side-nav-fly"]`)
+          .getByRole("link", { name: "문서 검토", exact: true })
+        await link.waitFor()
+        await t.page.evaluate(() => (window.__same = 1))
+        await link.click()
+        await t.page.waitForURL(/\/screens\/admin\/review\/1$/)
+        await until(
+          t,
+          () =>
+            document.querySelector(
+              '[data-slot="side-nav"] [data-slot="side-nav-fly-trigger"][aria-current="true"]'
+            )?.textContent === "신청서"
+        )
+        t.ok(
+          await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
+          "접힌 채"
+        )
+        t.eq((await t.box(side)).width, 72, "72 그대로")
+        t.eq(
+          await t.page.evaluate(() => window.__same),
+          1,
+          "같은 문서(Next 이동)"
+        )
+      },
     "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },

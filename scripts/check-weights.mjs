@@ -87,10 +87,12 @@ const PLACES = [
   {
     place: "메뉴 고른 항목 · 이름 줄",
     tier: "공통",
-    basis: "05 50-10 · 05 「62」 「이름 줄 600」",
+    basis:
+      "05 50-10 · 05 「62」 「이름 줄 600」 · 60 81 접힘 하위 판 머리(우리 Menu 판의 이름 줄 꼴 — W2 판정 11)",
     sel: [
       '.kui-menu-item[data-selected="true"] .kui-menu-label',
       ".kui-menu-header",
+      ".kui-side-fly-head",
     ],
   },
   {
@@ -134,6 +136,13 @@ const PLACES = [
       ".kui-chart-legend-value",
       ".kui-axis-value",
     ],
+  },
+  {
+    place: "사진 관리 대표 배지",
+    tier: "사람이 정함",
+    basis:
+      "40 92 상태 「대표 배지 … 600」 — W2 판정 6 「어드민 그대로 — 초록 알약 배지」(2026-11-30) · 00-공통 3에 없음",
+    sel: [".kui-photo-cover"],
   },
   {
     place: "로고 글(앱의 것 — 견본 앱은 data-slot=demo-brand로 표시)",

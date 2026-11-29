@@ -611,7 +611,7 @@
     }
   }
 
-  /* ── 41 Pagination — 뿌리가 kui 컨테이너. 칸 최소 폭 · 높이 --c-h · 글 --x 500 · 모서리 --c-r · 사이 4 */
+  /* ── 41 Pagination — 뿌리가 kui 컨테이너. 칸 최소 폭 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(알약) · 사이 4 — 어드민 그대로(W2 판정 10) */
   .kui-pager-box {
     container: kui / inline-size;
     width: 100%;
@@ -665,10 +665,10 @@
     min-width: var(--kui-c-h);
     height: var(--kui-c-h);
     padding-inline: var(--kui-space-1);
-    border-radius: var(--kui-c-r);
+    border-radius: 9999px;
     color: var(--foreground);
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
+    font-size: var(--kui-c-fs);
+    line-height: var(--kui-c-lh);
     font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
     text-decoration: none;
@@ -699,11 +699,12 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  /* 지금 페이지 — sel + 안쪽 1 sel-border + 600(폭 그대로 — 굵은 글 자리를 미리 잡음) */
+  /* 지금 페이지 — 강조색 채움 accent + 글 accent-foreground + 600(폭 그대로 — 굵은 글 자리를 미리 잡음). 11A 「강조색 채움 금지」의 예외(W2 판정 10) */
   a.kui-pager-link[aria-current="page"],
   a.kui-pager-link[aria-current="page"]:hover {
-    background: var(--sel);
-    box-shadow: inset 0 0 0 1px var(--sel-border);
+    background: var(--accent);
+    color: var(--accent-foreground);
+    box-shadow: none;
     font-weight: var(--kui-weight-strong);
   }
   .kui-pager-num {
@@ -723,7 +724,7 @@
     min-width: var(--kui-c-h);
     height: var(--kui-c-h);
     color: var(--muted);
-    font-size: var(--kui-x);
+    font-size: var(--kui-c-fs);
   }
   /* 글 사이 빈칸이 지워지지 않게 flex가 아니다 */
   .kui-pager-now {
@@ -732,7 +733,7 @@
     height: var(--kui-c-h);
     line-height: var(--kui-c-h);
     padding-inline: var(--kui-space-2);
-    font-size: var(--kui-x);
+    font-size: var(--kui-c-fs);
     font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

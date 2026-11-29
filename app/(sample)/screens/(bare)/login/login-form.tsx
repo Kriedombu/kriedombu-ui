@@ -27,6 +27,7 @@ import type { ScreenState } from "@/lib/screens/types"
 
 import { AutoSubmit } from "../../../_sample/auto-submit"
 import { post } from "../../../_sample/client-api"
+import { LogoRing } from "../../../_sample/logo-ring"
 
 const c = screenCopy.login
 type Notice = {
@@ -137,9 +138,17 @@ export function LoginForm({
       focusFirstError(form.current)
     }
   }
+  // 판 위 이름 — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4)
   const panel = (
-    <div className="flex w-full max-w-[400px] min-w-0 flex-col gap-(--kui-k)">
-      <p className="m-0 text-center font-bold">{screenCopy.login.intro}</p>
+    <div className="flex w-full max-w-[400px] min-w-0 flex-col gap-(--kui-space-4)">
+      <p
+        className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
+        data-slot="demo-brand"
+        data-testid="login-name"
+      >
+        <LogoRing />
+        {screenCopy.login.intro}
+      </p>
       <Panel as="div" data-testid="login-panel">
         <form
           ref={form}

@@ -420,7 +420,7 @@
     }
   }
 
-  /* 52 StatTiles — 한 판을 칸으로: 바탕 press · 칸 사이와 바깥 press-border 1 · 올림 hover · 초점 안쪽 2(-4) */
+  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 · 올림 hover · 초점 안쪽 2(-4) */
   .kui-stat-tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -430,7 +430,7 @@
     list-style: none;
     border: 1px solid var(--press-border);
     border-radius: var(--kui-card-r);
-    background: var(--press);
+    background: var(--surface);
     overflow: hidden;
   }
   @container kui (min-width: 560px) {
@@ -443,12 +443,12 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* 칸마다 바깥 1px 그림자 선 — 줄이 다 차지 않아도 선이 맞다(css:411) */
+  /* 칸마다 바깥 1px 그림자 선(칸 사이 선) — 줄이 다 차지 않아도 선이 맞다(css:411). 판 가장자리의 그림자는 판의 overflow가 잘라 바깥 선만 남는다 */
   .kui-stat-cell {
     display: grid;
     min-width: 0;
-    background: var(--press);
-    box-shadow: 0 0 0 1px var(--press-border);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--separator);
   }
   .kui-stat-link {
     display: flex;
@@ -518,11 +518,13 @@
     }
   }
 
-  /* 50 ProductCard — 테두리 · 바탕 · 안 여백 없음. 링크 구역이 남는 높이를 가져 같은 줄의 값 줄이 맞는다. 사진의 틀 · 자리표시는 89(photo.css) */
+  /* 50 ProductCard — 테두리 · 바탕 · 안 여백 없음. 링크 구역이 남는 높이를 가져 같은 줄의 값 줄이 맞는다. 사진의 틀 · 자리표시는 89(photo.css)
+     배지는 사진 안 오른쪽 위(위 8 · 오른쪽 8)에 세로로 쌓고(사이 4) 누름을 받지 않는다 — 누르면 밑의 사진(링크)으로 감. 배지 칸이 없어 규격 → 가격 8(W2 판정 2) */
   .kui-product {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--kui-k);
+    gap: var(--kui-space-2);
     box-sizing: border-box;
     height: 100%;
     min-width: 0;
@@ -530,7 +532,7 @@
   .kui-card-grid-item > .kui-product {
     display: grid;
     grid-template-rows: subgrid;
-    row-gap: var(--kui-k);
+    row-gap: var(--kui-space-2);
   }
   .kui-product-link {
     display: flex;
@@ -583,15 +585,21 @@
     flex-direction: column;
     gap: var(--kui-space-2);
     min-width: 0;
-    padding-top: var(--kui-space-2);
   }
   .kui-product-badges {
-    min-height: calc(var(--kui-ch-lh) + 2 * var(--kui-ch-py));
+    position: absolute;
+    z-index: 1;
+    top: var(--kui-space-2);
+    inset-inline-end: var(--kui-space-2);
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--kui-space-1) var(--kui-space-2);
-    min-width: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--kui-space-1);
+    max-width: calc(100% - 2 * var(--kui-space-2));
+    pointer-events: none;
+  }
+  .kui-product-badges:empty {
+    display: none;
   }
   .kui-product-price {
     min-width: 0;

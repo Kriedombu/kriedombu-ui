@@ -5,6 +5,30 @@ const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const side = '[data-testid="side"]'
 const toggle = (t) => t.page.locator('[data-testid="rail"]')
+// 접힘 하위 판(W2 판정 11) — 묶음 단추와 그 판
+const flyBtn = (t, name) =>
+  t.page
+    .locator(side)
+    .getByRole("button", { name, exact: true })
+    .and(t.page.locator('[data-slot="side-nav-fly-trigger"]'))
+const flyOf = (t, name) =>
+  flyBtn(t, name).locator("xpath=following-sibling::*[1]")
+const expanded = (t, name) => flyBtn(t, name).getAttribute("aria-expanded")
+/** 열림 · 닫힘이 그림 틀 둘 동안 그대로일 때의 값(판은 움직임이 없다 — React가 그린 뒤를 읽는다) */
+const openState = async (t, name) => {
+  await t.frames(2)
+  return [
+    await expanded(t, name),
+    await flyOf(t, name).evaluate((e) => e.matches(":popover-open")),
+  ]
+}
+/** 요소 가운데 */
+const mid = async (loc) => {
+  const b = await loc.boundingBox()
+  return [b.x + b.width / 2, b.y + b.height / 2]
+}
+const focusedText = (t) =>
+  t.page.evaluate(() => document.activeElement?.textContent?.trim() ?? "")
 
 export default {
   slug: "side-nav",
@@ -123,7 +147,7 @@ export default {
       const ws = await t.page.evaluate(() => window.__widths)
       t.ok(ws.length > 0 && ws.every((w) => w === 72), `폭 ${[...new Set(ws)]}`)
     },
-    "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번":
+    "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
         await t.open({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
@@ -136,12 +160,12 @@ export default {
           "대시보드",
           "글"
         )
-        await items.nth(1).hover()
+        await items.nth(3).hover()
         await t.page.waitForFunction(
           () =>
             [...document.querySelectorAll('[role="tooltip"]')]
               .map((x) => x.textContent)
-              .join() === "주문"
+              .join() === "거래처"
         )
         t.eq(await t.page.locator('[role="tooltip"]').count(), 1, "겹침 0")
         t.eq(
@@ -167,7 +191,7 @@ export default {
             window.__open = performance.now()
         }).observe(document.body, { childList: true, subtree: true })
       })
-      const item = t.page.locator(`${side} .kui-side-item`).nth(2)
+      const item = t.page.locator(`${side} .kui-side-item`).nth(4)
       const box = await item.boundingBox()
       const at = await t.page.evaluate(() => performance.now())
       await t.page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
@@ -179,7 +203,8 @@ export default {
       async (t) => {
         await t.open({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
-        await items.nth(0).focus()
+        // 거래처 → 통계(묶음이 아닌 링크 — 묶음 단추는 하위 판을 연다)
+        await items.nth(3).focus()
         await tab(t)
         await t.page.waitForSelector('[role="tooltip"]')
         const ring = await t.page.evaluate(() => {
@@ -210,7 +235,7 @@ export default {
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-disabled) · 접힌 것은 첫 하위로 가는 아이콘":
+    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-disabled) · 접힌 것은 옆 하위 판을 여는 단추(W2 판정 11)":
       async (t) => {
         await t.open()
         const prod = t.page.locator(`${side} button`, { hasText: "상품" })
@@ -254,14 +279,22 @@ export default {
               .querySelector('[data-testid="side"]')
               .getBoundingClientRect().width === 72
         )
-        const railOrder = t.page
-          .locator(side)
-          .getByRole("link", { name: "주문", exact: true })
         t.eq(
-          await railOrder.getAttribute("href"),
-          "/parts/side-nav?at=orders",
-          "첫 하위"
+          await t.page
+            .locator(side)
+            .getByRole("link", { name: "주문", exact: true })
+            .count(),
+          0,
+          "접힌 묶음은 링크가 아님"
         )
+        const railOrder = flyBtn(t, "주문")
+        t.eq(await railOrder.getAttribute("aria-expanded"), "false", "닫힌 판")
+        t.eq(
+          await railOrder.getAttribute("aria-controls"),
+          await flyOf(t, "주문").getAttribute("id"),
+          "aria-controls = 하위 판"
+        )
+        t.eq(await railOrder.getAttribute("aria-current"), "true", "품은 묶음")
       },
     "좁은 폭 — 셸 767은 메뉴 단추 + 왼쪽 서랍 288 · 링크에 닫힘 · 768은 막대":
       async (t) => {
@@ -327,10 +360,10 @@ export default {
         await t.open()
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "밀도와 무관한 고정 값 · 로고 줄만 --c-h + --gut × 1.5": async (t) => {
+    "밀도와 무관한 고정 값 · 로고 줄 64도(W2 판정 7)": async (t) => {
       for (const [d, logo] of [
-        ["compact", 56],
-        ["roomy", 72],
+        ["compact", 64],
+        ["roomy", 64],
       ]) {
         await t.open({ density: d })
         t.eq((await t.rect(`${side} [aria-current="page"]`)).h, 40, `${d} 항목`)
@@ -338,6 +371,301 @@ export default {
         t.eq((await t.rect(`${side} .kui-side-brand`)).h, logo, `${d} 로고 줄`)
       }
     },
+    "W2 판정 7 — 펼친 로고 줄 64 · 고리 24 · 이름 14/20 600 · 고리↔글 12":
+      async (t) => {
+        await t.open()
+        const [row, logo, name] = await t.$(side).evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect().toJSON()
+          const b = s.querySelector(".kui-side-brand")
+          const n = b.querySelector(".kui-side-brand-name")
+          const cs = getComputedStyle(n.firstElementChild ?? n)
+          return [
+            r(b),
+            r(b.querySelector(".kui-side-logo")),
+            [r(n), cs.fontSize, cs.lineHeight, cs.fontWeight],
+          ]
+        })
+        t.eq(row.height, 64, "로고 줄 64")
+        t.eq([logo.width, logo.height], [24, 24], "고리 24")
+        t.eq(name.slice(1), ["14px", "20px", "600"], "이름 14/20 600")
+        t.near(name[0].left - logo.right, 12, 0.5, "고리↔글 12")
+      },
+    "W2 판정 11 — 접힘: 로고는 고리만 · 이름은 숨은 글 · 아래 자리는 얼굴 32만(이름 · 역할 숨은 글) · 지금 위치 묶음 바탕 nav-active":
+      async (t) => {
+        await t.open({ rail: "1" })
+        const m = await t.$(side).evaluate((s) => {
+          const r = (e) => e.getBoundingClientRect().toJSON()
+          const panel = r(s.querySelector(".kui-side-panel"))
+          const brand = s.querySelector(".kui-side-brand")
+          const logo = r(brand.querySelector(".kui-side-logo"))
+          const name = brand.querySelector(".kui-sr-only")
+          const text = s.querySelector(".kui-side-foot .kui-person-text")
+          const av = r(s.querySelector(".kui-side-foot .kui-avatar"))
+          return {
+            panelMid: panel.left + panel.width / 2,
+            logo,
+            name: [name?.textContent, name ? r(name).width : -1],
+            text: [text.textContent, r(text).width],
+            av,
+          }
+        })
+        t.eq([m.logo.width, m.logo.height], [24, 24], "고리 24")
+        t.near(m.logo.left + m.logo.width / 2, m.panelMid, 0.5, "고리 가운데")
+        t.eq(m.name, ["크리돔부 관리", 1], "이름은 숨은 글")
+        t.eq(m.text, ["김민지관리자", 1], "이름 · 역할은 숨은 글")
+        t.eq([m.av.width, m.av.height], [32, 32], "얼굴 32")
+        t.near(m.av.left + m.av.width / 2, m.panelMid, 0.5, "얼굴 가운데")
+        t.eq(
+          await flyBtn(t, "주문").evaluate(
+            (e) => getComputedStyle(e).backgroundColor
+          ),
+          await t.token(side, "nav-active"),
+          "지금 위치 묶음 바탕"
+        )
+        t.eq(
+          await flyBtn(t, "상품").evaluate(
+            (e) => getComputedStyle(e).backgroundColor
+          ),
+          "rgba(0, 0, 0, 0)",
+          "다른 묶음 바탕 없음"
+        )
+      },
+    "W2 판정 11 — 묶음 아이콘에 올리면 옆 하위 판: 막대 오른쪽 8 · 단추 위 4 · 폭 200 · 머리 = 묶음 이름 · 하위 링크 · 지금 위치 줄 · 떠나면 닫힘":
+      async (t) => {
+        await t.open({ rail: "1" })
+        t.eq(await openState(t, "주문"), ["false", false], "처음 닫힘")
+        await flyBtn(t, "주문").hover()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector(
+              '[data-slot="side-nav-fly"]:popover-open'
+            ) !== null
+        )
+        t.eq(await openState(t, "주문"), ["true", true], "올리면 열림")
+        const fly = flyOf(t, "주문")
+        const f = await t.box(fly)
+        const btn = await t.box(flyBtn(t, "주문"))
+        const aside = await t.box(side)
+        t.near(f.x, aside.x + aside.width + 8, 0.5, "막대 오른쪽 8")
+        t.near(f.y, btn.y - 4, 0.5, "단추 위 4")
+        t.near(f.width, 200, 0.5, "폭 200")
+        t.eq(
+          await fly.locator(".kui-side-fly-head").textContent(),
+          "주문",
+          "머리 = 묶음 이름"
+        )
+        t.eq(
+          await fly
+            .getByRole("link")
+            .evaluateAll((a) => a.map((x) => x.textContent)),
+          ["주문 목록", "주문 등록"],
+          "하위 링크"
+        )
+        t.ok(
+          /group "주문"/.test(await fly.ariaSnapshot()),
+          "판 이름 = 묶음 이름"
+        )
+        const cur = fly.locator('[aria-current="page"]')
+        t.eq(await cur.textContent(), "주문 등록", "지금 위치 줄")
+        t.eq(
+          await cur.evaluate((e) => getComputedStyle(e).backgroundColor),
+          await t.token(side, "nav-active"),
+          "지금 위치 줄 바탕"
+        )
+        t.eq(
+          await t.page.locator('[role="tooltip"]').count(),
+          0,
+          "묶음은 이름 풍선 없음(판 머리가 대신)"
+        )
+        // 떠나면 닫힘(쪽 본문으로)
+        await t.page.mouse.move(
+          ...(await mid(t.page.getByText("본문입니다.", { exact: true })))
+        )
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector(
+              '[data-slot="side-nav-fly"]:popover-open'
+            ) === null
+        )
+        t.eq(await openState(t, "주문"), ["false", false], "떠나면 닫힘")
+      },
+    "W2 판정 11 — 아이콘 → 판 길에 다른 아이콘을 지나도 그대로(지연) · 머물면 바뀜 · 떠나면 닫힘(가짜 시계)":
+      async (t) => {
+        await t.page.clock.install({ time: new Date("2026-11-30T00:00:00Z") })
+        await t.open({ rail: "1" })
+        await t.page.clock.pauseAt(new Date("2026-11-30T01:00:00Z"))
+        await t.page.mouse.move(...(await mid(flyBtn(t, "주문"))))
+        t.eq(await openState(t, "주문"), ["true", true], "주문 열림")
+        // 주문 아이콘 → 상품 아이콘을 지나 → 주문 판의 끝 링크(GitLab 함정 — 아래 아이콘을 비스듬히 지나는 길)
+        const via = await mid(flyBtn(t, "상품"))
+        const to = await mid(flyOf(t, "주문").getByRole("link").last())
+        await t.page.mouse.move(...via, { steps: 4 })
+        await t.page.mouse.move(...to, { steps: 4 })
+        await t.page.clock.runFor(1000)
+        t.eq(await openState(t, "주문"), ["true", true], "주문 그대로")
+        t.eq(await openState(t, "상품"), ["false", false], "상품 열리지 않음")
+        // 상품 아이콘에 머물면(200) 바뀜
+        await t.page.mouse.move(...via, { steps: 2 })
+        await t.page.clock.runFor(150)
+        t.eq(await openState(t, "상품"), ["false", false], "150에는 아직")
+        await t.page.clock.runFor(100)
+        t.eq(await openState(t, "상품"), ["true", true], "250에 상품")
+        t.eq(await openState(t, "주문"), ["false", false], "주문 닫힘")
+        // 아이콘 · 판을 떠나면 300 뒤 닫힘 — 그 앞에는 열린 채(사이 8을 건너는 동안)
+        await t.page.mouse.move(
+          ...(await mid(t.page.getByText("본문입니다.", { exact: true })))
+        )
+        await t.page.clock.runFor(250)
+        t.eq(await openState(t, "상품"), ["true", true], "250에는 열린 채")
+        await t.page.clock.runFor(100)
+        t.eq(await openState(t, "상품"), ["false", false], "350에 닫힘")
+      },
+    "W2 판정 11 — 키보드: Tab 초점에 열림 → 판 안 링크 · ↑ ↓ Home End · Esc · ←로 닫고 단추로 · Enter · Space · ↑로 열고 첫 · 끝 링크 · 묶음 밖으로 나가면 닫힘":
+      async (t) => {
+        await t.open({ rail: "1" })
+        await t.page.locator(`${side} .kui-side-item`).nth(0).focus()
+        await tab(t)
+        t.eq(await openState(t, "주문"), ["true", true], "Tab 초점에 열림")
+        await tab(t)
+        t.eq(await focusedText(t), "주문 목록", "Tab → 판 안 첫 링크")
+        for (const [k, want] of [
+          ["ArrowDown", "주문 등록"],
+          ["ArrowDown", "주문 목록"],
+          ["ArrowUp", "주문 등록"],
+          ["Home", "주문 목록"],
+          ["End", "주문 등록"],
+        ]) {
+          await t.page.keyboard.press(k)
+          t.eq(await focusedText(t), want, k)
+        }
+        await t.page.keyboard.press("Escape")
+        t.eq(await openState(t, "주문"), ["false", false], "Esc 닫힘")
+        t.ok(
+          await flyBtn(t, "주문").evaluate((e) => e === document.activeElement),
+          "Esc 뒤 초점은 단추"
+        )
+        await t.page.keyboard.press("Enter")
+        t.eq(await openState(t, "주문"), ["true", true], "Enter 열림")
+        t.eq(await focusedText(t), "주문 목록", "Enter → 첫 링크")
+        await t.page.keyboard.press("ArrowLeft")
+        t.eq(await openState(t, "주문"), ["false", false], "← 닫힘")
+        t.ok(
+          await flyBtn(t, "주문").evaluate((e) => e === document.activeElement),
+          "← 뒤 초점은 단추"
+        )
+        await t.page.keyboard.press(" ")
+        t.eq(await openState(t, "주문"), ["true", true], "Space 열림")
+        t.eq(await focusedText(t), "주문 목록", "Space → 첫 링크")
+        await t.page.keyboard.press("Escape")
+        await t.page.keyboard.press("ArrowUp")
+        t.eq(await focusedText(t), "주문 등록", "↑ → 끝 링크")
+        // 끝 링크에서 Tab — 다음 묶음 단추로, 앞 판은 닫힘
+        await tab(t)
+        t.eq(
+          await openState(t, "주문"),
+          ["false", false],
+          "묶음 밖으로 나가면 닫힘"
+        )
+        t.eq(
+          await openState(t, "상품"),
+          ["true", true],
+          "다음 묶음은 초점에 열림"
+        )
+        await tab(t)
+        await tab(t)
+        await tab(t)
+        t.eq(await focusedText(t), "거래처", "판을 지나 다음 항목")
+        t.eq(await openState(t, "상품"), ["false", false], "지나면 닫힘")
+      },
+    "W2 판정 11 — 누르면 고정(떠나도 열린 채) · 다시 누르거나 판 밖을 누르면 닫힘(가짜 시계)":
+      async (t) => {
+        await t.page.clock.install({ time: new Date("2026-11-30T00:00:00Z") })
+        await t.open({ rail: "1" })
+        await t.page.clock.pauseAt(new Date("2026-11-30T01:00:00Z"))
+        await flyBtn(t, "상품").click()
+        const away = await mid(t.page.getByText("본문입니다.", { exact: true }))
+        await t.page.mouse.move(...away)
+        await t.page.clock.runFor(1000)
+        t.eq(await openState(t, "상품"), ["true", true], "떠나도 열린 채")
+        await flyBtn(t, "상품").click()
+        t.eq(await openState(t, "상품"), ["false", false], "다시 누르면 닫힘")
+        await flyBtn(t, "상품").click()
+        t.eq(await openState(t, "상품"), ["true", true], "다시 열림")
+        await t.page.mouse.click(...away)
+        t.eq(await openState(t, "상품"), ["false", false], "판 밖 누름에 닫힘")
+      },
+    "W2 판정 11 — 접힌 채 하위 페이지로 이동 · 판 닫힘 · 초점은 단추로": async (
+      t
+    ) => {
+      await t.open({ rail: "1" })
+      await flyBtn(t, "상품").hover()
+      const link = flyOf(t, "상품").getByRole("link", { name: "재고" })
+      await link.waitFor()
+      await link.click()
+      await t.page.waitForURL("**/parts/side-nav?at=stock")
+      t.eq(await openState(t, "상품"), ["false", false], "판 닫힘")
+      t.ok(
+        await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
+        "접힌 채"
+      )
+      t.eq((await t.box(side)).width, 72, "72 그대로")
+      t.ok(
+        await flyBtn(t, "상품").evaluate((e) => e === document.activeElement),
+        "초점은 단추"
+      )
+    },
+    "W2 판정 11 — 터치: 묶음을 누르면 판 · 하위 링크로 이동": Object.assign(
+      async (t) => {
+        if (t.engine === "firefox") return
+        await t.open({ rail: "1" })
+        await flyBtn(t, "상품").tap()
+        t.eq(await openState(t, "상품"), ["true", true], "누르면 열림")
+        await flyOf(t, "상품").getByRole("link", { name: "재고" }).tap()
+        await t.page.waitForURL("**/parts/side-nav?at=stock")
+        t.eq(await openState(t, "상품"), ["false", false], "이동 뒤 닫힘")
+      },
+      { context: { hasTouch: true, isMobile: true } }
+    ),
+    "W2 판정 11 — 강제 색: 하위 판 테두리 · 지금 위치 줄 띠": Object.assign(
+      async (t) => {
+        if (t.engine !== "chromium") return
+        await t.open({ rail: "1" })
+        await flyBtn(t, "주문").hover()
+        t.eq(await openState(t, "주문"), ["true", true], "열림")
+        t.eq(
+          await flyOf(t, "주문").evaluate(
+            (e) => getComputedStyle(e).borderTopWidth
+          ),
+          "1px",
+          "판 테두리"
+        )
+        t.eq(
+          await flyOf(t, "주문")
+            .locator('[aria-current="page"]')
+            .evaluate((e) => getComputedStyle(e).borderLeftWidth),
+          "2px",
+          "지금 위치 띠"
+        )
+      },
+      { context: { forcedColors: "active" } }
+    ),
+    "W2 판정 11 — 움직임 줄이기: 하위 판에 움직임 없음": Object.assign(
+      async (t) => {
+        await t.open({ rail: "1" })
+        await flyBtn(t, "주문").hover()
+        t.eq(await openState(t, "주문"), ["true", true], "열림")
+        t.eq(
+          await flyOf(t, "주문").evaluate((e) => [
+            parseFloat(getComputedStyle(e).transitionDuration) < 0.02,
+            getComputedStyle(e).animationName,
+            e.getAnimations({ subtree: true }).length,
+          ]),
+          [true, "none", 0],
+          "움직임"
+        )
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
     "읽기 — aside + nav 「주 메뉴」 + 목록(묶음 제목이 이름)": async (t) => {
       await t.open()
       t.eq(await t.$(side).evaluate((e) => e.tagName), "ASIDE", "aside")
@@ -375,7 +703,7 @@ export default {
       await t.page.emulateMedia({ media: "print" })
       t.eq(await t.css(side, "display"), "none", "인쇄")
     },
-    "axe — 네 테마 · 접힘 · 연 서랍": async (t) => {
+    "axe — 네 테마 · 접힘 · 접힘 하위 판(네 테마) · 연 서랍": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
@@ -386,6 +714,15 @@ export default {
       await t.page.emulateMedia({ colorScheme: "light" })
       await t.open({ rail: "1" })
       t.eq(await axe(t.page), "", "접힘")
+      for (const theme of ["web", "admin"])
+        for (const mode of ["light", "dark"]) {
+          await t.page.emulateMedia({ colorScheme: mode })
+          await t.open({ rail: "1", theme, mode })
+          await flyBtn(t, "주문").hover()
+          t.eq(await openState(t, "주문"), ["true", true], "열림")
+          t.eq(await axe(t.page), "", `접힘 하위 판 ${theme} ${mode}`)
+        }
+      await t.page.emulateMedia({ colorScheme: "light" })
       await t.page.setViewportSize({ width: 600, height: 800 })
       await t.open()
       await t.page.locator('[data-testid="trigger"] button').click()

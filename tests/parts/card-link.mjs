@@ -276,7 +276,7 @@ const linkCard = {
 const statTiles = {
   slug: "stat-tiles",
   tests: {
-    "UC-52-01 한 판 4열 · 바탕 press · 선 press-border · 값 --t 700 고정폭 · 단위 「건」":
+    "UC-52-01 한 판 4열 · 흰 바탕 surface · 바깥 선 press-border · 칸 사이 선 separator(W2 판정 5) · 값 --t 700 고정폭 · 단위 「건」":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -284,13 +284,30 @@ const statTiles = {
           const ul = t.$("@four").locator("ul")
           t.eq(
             await ul.evaluate((e) => getComputedStyle(e).backgroundColor),
-            await t.token("@four", "press"),
+            await t.token("@four", "surface"),
             `${d} 바탕`
+          )
+          t.eq(
+            await ul
+              .locator("li")
+              .first()
+              .evaluate((e) => getComputedStyle(e).backgroundColor),
+            await t.token("@four", "surface"),
+            `${d} 칸 바탕`
           )
           t.eq(
             await ul.evaluate((e) => getComputedStyle(e).borderTopColor),
             await t.token("@four", "press-border"),
-            `${d} 선`
+            `${d} 바깥 선`
+          )
+          const sep = await t.token("@four", "separator")
+          t.eq(
+            await ul
+              .locator("li")
+              .first()
+              .evaluate((e) => getComputedStyle(e).boxShadow),
+            `${sep} 0px 0px 0px 1px`,
+            `${d} 칸 사이 선`
           )
           const v = t.$("@four").locator(".kui-stat-value").first()
           t.eq(
@@ -345,7 +362,9 @@ const statTiles = {
       await t.page.keyboard.press("Enter")
       await t.page.waitForURL(/s=ready/)
     },
-    "UC-52-03 올림 바탕 hover · 크기 0 · press와 갈림": async (t) => {
+    "UC-52-03 올림 바탕 hover · 크기 0 · 평소 바탕(surface)과 갈림": async (
+      t
+    ) => {
       await t.open()
       const a = t.$("@four").locator("a").first()
       const b = await a.boundingBox()
@@ -358,8 +377,9 @@ const statTiles = {
       )
       t.eq(await a.boundingBox(), b, "크기")
       t.ok(
-        (await t.token("@four", "hover")) !== (await t.token("@four", "press")),
-        "press와 갈림"
+        (await t.token("@four", "hover")) !==
+          (await t.token("@four", "surface")),
+        "surface와 갈림"
       )
     },
     "UC-52-05 · 06 이름 = 이름 + 값 + 단위 + 보조 글 + 몫 · 「전체의 18%」":

@@ -22,12 +22,24 @@ const css = (t, sel, p) =>
     .first()
     .evaluate((e, q) => getComputedStyle(e)[q], p)
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
+const contrast = (a, b) => {
+  const lum = (c) => {
+    const [r, g, bl] = c
+      .match(/[\d.]+/g)
+      .slice(0, 3)
+      .map((x) => Number(x) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
 
 export default [
   {
     slug: "pagination",
     tests: {
-      "315건 · 5페이지 — 요약(하이픈) · 첫 · 끝 · 지금 ±1 · 지금 페이지는 sel + 안쪽 sel-border + 600(UC-41-01)":
+      "315건 · 5페이지 — 요약(하이픈) · 첫 · 끝 · 지금 ±1 · 지금 페이지는 강조색 채움 accent + 글 accent-foreground + 600(UC-41-01 · W2 판정 10)":
         async (t) => {
           await t.open({ page: "5" })
           t.eq(await summary(t, "live"), "41-50 / 315건", "요약")
@@ -44,10 +56,15 @@ export default [
           )
           t.eq(
             await css(t, cur, "backgroundColor"),
-            await t.token(cur, "sel"),
-            "sel"
+            await t.token(cur, "accent"),
+            "accent 채움"
           )
-          t.ok((await css(t, cur, "boxShadow")).includes("inset"), "안쪽 선")
+          t.eq(
+            await css(t, cur, "color"),
+            await t.token(cur, "accent-foreground"),
+            "accent-foreground 글"
+          )
+          t.eq(await css(t, cur, "boxShadow"), "none", "안쪽 선 없음")
           t.eq(await css(t, cur, "fontWeight"), "600", "600")
           t.eq(
             await t.page
@@ -85,6 +102,55 @@ export default [
               document.querySelector('[data-testid="now"]').textContent ===
               "5/10"
           )
+        },
+      "W2 판정 10 — 글 --c-fs/--c-lh(번호 · 「…」 · 좁은 폭 지금 칸) · 둥근 칸 9999 · 지금 페이지 글 대비 4.5(네 테마)":
+        async (t) => {
+          for (const [d, fs, lh] of [
+            ["compact", "14px", "20px"],
+            ["regular", "16px", "24px"],
+          ]) {
+            await t.open({ page: "5", density: d })
+            const cur = `${wide("live")} a[aria-current="page"]`
+            const num = `${wide("live")} a[aria-label="4 페이지"]`
+            for (const [sel, what] of [
+              [cur, "지금"],
+              [num, "번호"],
+            ]) {
+              t.eq(
+                [
+                  await css(t, sel, "fontSize"),
+                  await css(t, sel, "lineHeight"),
+                ],
+                [fs, lh],
+                `${d} ${what} 글`
+              )
+              t.eq(
+                await css(t, sel, "borderTopLeftRadius"),
+                "9999px",
+                `${d} ${what} 둥근 칸`
+              )
+            }
+            t.eq(
+              await css(t, `${wide("live")} .kui-pager-gap`, "fontSize"),
+              fs,
+              `${d} … 글`
+            )
+            t.eq(
+              await css(t, `${narrow("w-639")} .kui-pager-now`, "fontSize"),
+              fs,
+              `${d} 좁은 폭 지금 칸 글`
+            )
+          }
+          for (const theme of ["web", "admin"])
+            for (const mode of ["light", "dark"]) {
+              await t.open({ page: "5", theme, mode })
+              const cur = `${wide("live")} a[aria-current="page"]`
+              const c = contrast(
+                await css(t, cur, "color"),
+                await css(t, cur, "backgroundColor")
+              )
+              t.ok(c >= 4.5, `${theme} ${mode} 대비 ${c.toFixed(2)}`)
+            }
         },
       "1 → 끝 → 1 — 이전 · 다음은 자리만 남기고 감춤 · 번호 자리가 밀리지 않음 · 1페이지 주소에 page 없음(UC-41-02)":
         async (t) => {

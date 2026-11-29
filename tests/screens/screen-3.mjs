@@ -21,6 +21,38 @@ export default {
   path: "/screens/products/p0001",
   tests: {
     ...stateTests(),
+    "W2 판정 2 — 신상품 표시가 상세에도(재고 적음과 같은 자리 · 꼴 — 값 바로 아래 배지 줄)":
+      async (t) => {
+        await begin(t)
+        for (const [id, want] of [
+          ["p0002", ["신상품"]],
+          ["p0004", ["재고 적음"]],
+          ["p0001", []],
+        ]) {
+          await t.page.goto(`${t.base}/screens/products/${id}`, {
+            waitUntil: "load",
+          })
+          const row = t.page.locator('[data-testid="detail-badges"]')
+          if (!want.length) {
+            t.eq(await row.count(), 0, `${id} 배지 줄 없음`)
+            continue
+          }
+          t.eq(
+            await row
+              .locator('[data-slot="status-badge"]')
+              .evaluateAll((a) => a.map((b) => b.textContent.trim())),
+            want,
+            `${id} 배지`
+          )
+          t.eq(
+            await row.evaluate(
+              (e) => e.previousElementSibling?.getAttribute("data-slot") ?? ""
+            ),
+            "price",
+            `${id} 값 바로 아래`
+          )
+        }
+      },
     "UC-화면3-01 부모 759 · 760 — 760부터 반반 · 오른쪽 최대 448, 759는 한 칸":
       async (t) => {
         await begin(t)

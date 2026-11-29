@@ -574,12 +574,13 @@
   .kui-side-panel[data-fill] {
     width: 100%;
   }
+  /* 로고 줄 64(대런 어드민 h-16 — W2 판정 7) · 그림 + 이름 사이 12. 접히면 그림만 가운데(이름은 숨은 글) */
   .kui-side-brand {
     display: flex;
     align-items: center;
     gap: 12px;
     flex: none;
-    height: calc(var(--kui-c-h) + var(--kui-gut) * 1.5);
+    height: var(--kui-space-9);
     padding-inline: 24px;
     border-bottom: 1px solid var(--chrome-line);
     white-space: nowrap;
@@ -587,6 +588,15 @@
   .kui-side-panel[data-rail] .kui-side-brand {
     justify-content: center;
     padding-inline: 0;
+  }
+  .kui-side-logo {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-side-brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .kui-side-scroll {
     flex: 1;
@@ -689,6 +699,13 @@
   .kui-side-item[aria-current="page"] {
     background: var(--nav-active);
   }
+  /* 접힘 — 하위 판이 열린 묶음은 올림 바탕, 지금 위치를 품은 묶음은 바탕 nav-active(W2 판정 11 · 대런 어드민 접힘 꼴) */
+  .kui-side-panel[data-rail] .kui-side-item[aria-expanded="true"] {
+    background: var(--hover);
+  }
+  .kui-side-panel[data-rail] .kui-side-item[aria-current="true"] {
+    background: var(--nav-active);
+  }
   /* 글 · 아이콘은 견본의 마지막 값(부품.css:317 — 316의 --link를 덮는다). --link는 --nav-active 위 4.38로 AA에 못 미친다(잼) */
   .kui-side-item[aria-current],
   .kui-side-item[aria-current] .kui-side-icon,
@@ -727,8 +744,96 @@
     padding: 8px 12px;
     border-top: 1px solid var(--chrome-line);
   }
+  /* 접힘 — 아래 자리의 사람(88)은 얼굴 32만 가운데, 이름 · 역할은 숨은 글(W2 판정 11 · 대런 어드민 user-menu 접힘) */
+  .kui-side-panel[data-rail] .kui-side-foot {
+    display: flex;
+    justify-content: center;
+  }
+  .kui-side-panel[data-rail] .kui-side-foot .kui-person-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kui-side-panel[data-rail] .kui-side-foot .kui-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* 접힘 하위 판(W2 판정 11) — 단추 바로 뒤 DOM · popover="manual"로 맨 위 층. 판 모양은 우리 Menu 판(바탕 overlay · 그림자 · 모서리 카드 · 안 4),
+     폭 200 · 막대 오른쪽 8(자리는 부품이 잰다). 머리는 묶음 이름(Menu 이름 줄 꼴), 줄은 Menu 항목 꼴 · 지금 위치는 nav-active */
+  .kui-side-fly-box {
+    display: block;
+  }
+  .kui-side-fly {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: 200px;
+    margin: 0;
+    padding: var(--kui-space-1);
+    overflow: visible;
+    border: 0;
+    border-radius: var(--kui-card-r);
+    background: var(--overlay);
+    color: var(--foreground);
+    box-shadow: var(--overlay-shadow);
+  }
+  .kui-side-fly-head {
+    display: flex;
+    align-items: center;
+    min-height: var(--kui-c-h);
+    margin: 0;
+    padding: var(--kui-space-1) var(--kui-i-px);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    font-weight: var(--kui-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .kui-side-fly-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-side-fly-item {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--kui-c-h);
+    padding: var(--kui-space-1) var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .kui-side-fly-item:hover {
+    background: var(--hover);
+  }
+  .kui-side-fly-item:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-side-fly-item[aria-current="page"] {
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
+  }
 
   @media (forced-colors: active) {
+    .kui-side-fly {
+      border: 1px solid CanvasText;
+    }
+    .kui-side-fly-item[aria-current="page"],
+    .kui-side-panel[data-rail] .kui-side-item[aria-current="true"] {
+      border-inline-start: 2px solid Highlight;
+    }
     .kui-side-item[aria-current="page"] {
       border-inline-start: 2px solid Highlight;
     }

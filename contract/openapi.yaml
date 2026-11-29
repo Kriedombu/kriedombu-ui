@@ -2933,6 +2933,7 @@ x-kui:
         current: { type: "string | null", required: false }
         wideFrom: { type: "768 | 1024", required: false }
         brand: { type: "ReactNode", required: false }
+        logo: { type: "ReactNode", required: false }
         footer: { type: "ReactNode", required: false }
         label: { type: "string", required: false }
     Skeleton:

@@ -136,9 +136,20 @@ export function ProductView({
           }
           note={p.isGuest || soldOut ? undefined : c.note}
         />
-        {p.stock === "low" && (
-          <div>
-            <StatusBadge tone="warning">{screenCopy.products.low}</StatusBadge>
+        {/* 재고 적음 · 신상품은 값 아래 배지 한 줄(품절은 값 자리 글) — 목록 카드의 배지와 같은 뜻을 상세에서도 보인다(W2 판정 2) */}
+        {(p.stock === "low" || p.isNew) && (
+          <div
+            className="flex flex-wrap gap-(--kui-space-1)"
+            data-testid="detail-badges"
+          >
+            {p.stock === "low" && (
+              <StatusBadge tone="warning">
+                {screenCopy.products.low}
+              </StatusBadge>
+            )}
+            {p.isNew && (
+              <StatusBadge tone="info">{screenCopy.products.isNew}</StatusBadge>
+            )}
           </div>
         )}
         <QuantityField

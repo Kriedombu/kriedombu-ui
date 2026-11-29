@@ -3,7 +3,14 @@
 // 81 옆 이동 막대 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
 // - 펼침 256 · 접힘 72. 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
 // - 접히면 이름은 숨은 글, 풍선은 기다림 0(앞 풍선은 바로 치움 · Esc와 초점 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
-// - 펼친 Branch는 지금 위치를 품으면 늘 열림(단추는 aria-disabled), 접힌 Branch는 첫 하위로 가는 아이콘 하나
+// - 펼친 Branch는 지금 위치를 품으면 늘 열림(단추는 aria-disabled)
+// - 접힌 Branch는 옆에 뜨는 하위 판(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 꼴): 단추(aria-expanded · aria-controls)에 올리거나
+//   키보드 초점이 가거나 누르면 막대 오른쪽 8에 하위 판(묶음 이름 + 하위 링크). 판은 단추 바로 뒤 DOM(Tab 순서 그대로)이고 popover="manual"로
+//   맨 위 층에 그린다(막대의 overflow에 잘리지 않음). 마우스가 아이콘에서 판으로 옮겨 가는 길에 다른 아이콘을 지나도 바뀌지 않게 —
+//   판이 열린 동안 다른 묶음은 SWITCH_MS 머물러야 바뀌고, 아이콘 · 판을 떠나면 CLOSE_MS 뒤에 닫힌다(지연 — hover intent).
+//   Enter · Space · → · ↓는 열고 첫 링크로, ↑는 끝 링크로, 판 안 ↑ ↓ Home End는 링크 사이, Esc · ←는 닫고 단추로. 판 밖을 누르거나
+//   초점이 묶음 밖으로 나가면 닫힘. 하위 링크를 누르면 접힌 채 이동하고 판은 닫힌다(초점은 단추로)
+// - 로고 줄 64 · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 자리의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
 // - 셸을 감싼 칸(Shell)이 wideFrom 아래면 막대 대신 메뉴 단추(SideNav.Trigger) + 왼쪽 서랍 288. 상단바 접기 단추는 SideNav.RailToggle
 // - 막대 · 단추 · 접기 단추가 한 상태를 보게 SideNav.Root가 감싼다(Root 없이 쓰면 SideNav가 스스로 Root가 된다 — [만든 쪽])
 // 원본: 어드민 shell/side-panel.tsx:71-341 · shell.tsx:32-68 · topbar.tsx:21-44 · mobile-menu.tsx:12-42 · rail.ts · user-menu.tsx:25-74,
@@ -18,8 +25,13 @@ import {
 import {
   createContext,
   useContext,
+  useEffect,
   useId,
+  useLayoutEffect,
+  useRef,
   useState,
+  type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react"
 
@@ -50,8 +62,10 @@ export type SideNavProps = DomProps & {
   current?: string | null
   /** 셸을 감싼 칸이 이 폭 아래면 메뉴 단추 + 서랍 */
   wideFrom?: 768 | 1024
-  /** 로고 줄 */
+  /** 로고 줄의 이름 — 접히면 숨은 글 */
   brand?: ReactNode
+  /** 로고 줄의 그림(장식) — 펼침 · 접힘 모두 보임 */
+  logo?: ReactNode
   /** 아래 자리(사용자 메뉴) */
   footer?: ReactNode
   /** nav 이름 — 기본 nav.main */
@@ -64,6 +78,10 @@ type Ctx = {
   setRail: (v: boolean) => void
   now: string | null
   panelId: string
+  /** 열린 접힘 하위 판(묶음 열쇠) — 한 번에 하나 */
+  fly: string | null
+  openFly: (key: string) => void
+  closeFly: (key: string) => void
 }
 const SideNavContext = createContext<Ctx | null>(null)
 
@@ -75,17 +93,28 @@ const hrefsOf = (groups: readonly SideNavGroup[]) =>
 function Root({ children, ...props }: SideNavProps & { children: ReactNode }) {
   const { isRail, defaultIsRail = false, onRailChange, current, items } = props
   const [own, setOwn] = useState(defaultIsRail)
+  // 열린 하위 판과 연 때의 지금 위치 — 지금 위치가 바뀌면(이동) 닫힌 것으로 본다
+  const [fly, setFly] = useState<{ key: string; at: string | null } | null>(
+    null
+  )
   const panelId = useId()
   const now = useCurrent(hrefsOf(items), current)
+  const rail = isRail ?? own
+  const openFly = (key: string) => setFly({ key, at: now })
+  const closeFly = (key: string) => setFly((f) => (f?.key === key ? null : f))
   const value: Ctx = {
     props,
-    isRail: isRail ?? own,
+    isRail: rail,
     setRail: (v) => {
+      setFly(null)
       if (isRail === undefined) setOwn(v)
       onRailChange?.(v)
     },
     now,
     panelId,
+    fly: rail && fly && fly.at === now ? fly.key : null,
+    openFly,
+    closeFly,
   }
   return (
     <SideNavContext.Provider value={value}>{children}</SideNavContext.Provider>
@@ -141,6 +170,241 @@ function ItemLink({
   )
 }
 
+/** 접힘 하위 판의 머무름(ms) — 판이 열린 동안 다른 묶음 아이콘에 이만큼 머물러야 바뀐다(아이콘 → 판 길에 지나는 아이콘) */
+const SWITCH_MS = 200
+/** 아이콘 · 판을 떠난 뒤 닫히기까지(ms) — 아이콘과 판 사이 8을 건너는 동안 닫히지 않게 */
+const CLOSE_MS = 300
+
+/** 판 안 링크 */
+const linksIn = (el: HTMLElement | null) => [
+  ...(el?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []),
+]
+
+/** 접힌 Branch — 묶음 아이콘 단추 + 옆에 뜨는 하위 판(W2 판정 11) */
+function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
+  const { fly, openFly, closeFly } = useSideNav("SideNav")
+  const key = item.href + item.label
+  const kids = item.children ?? []
+  const inside = kids.some((c) => c.href === now)
+  const isOpen = fly === key
+  const flyId = useId()
+  const headId = useId()
+  const box = useRef<HTMLDivElement>(null)
+  const btn = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  // 누름으로 연 판은 떠나도 열린 채(다시 누르거나 밖을 누르면 닫힘)
+  const pinned = useRef(false)
+  // 마우스가 아이콘이나 판 위에 있음
+  const over = useRef(false)
+  // 판에서 단추로 초점을 돌려줄 때는 초점으로 다시 열지 않는다
+  const quiet = useRef(false)
+  // 연 뒤 초점을 옮길 링크(첫 · 끝)
+  const focusTo = useRef<"first" | "last" | null>(null)
+
+  const stop = () => clearTimeout(timer.current)
+  const show = () => {
+    stop()
+    openFly(key)
+  }
+  const hide = () => {
+    stop()
+    pinned.current = false
+    closeFly(key)
+  }
+  const later = (fn: () => void, ms: number) => {
+    stop()
+    timer.current = setTimeout(fn, ms)
+  }
+  const inBox = (el: EventTarget | null) =>
+    el instanceof Node && Boolean(box.current?.contains(el))
+  const backToButton = () => {
+    quiet.current = true
+    btn.current?.focus()
+    quiet.current = false
+  }
+
+  // 판을 맨 위 층에 보이고 자리를 잡는다 — 막대 오른쪽 8 · 단추 위 4, 화면 아래를 넘지 않게
+  useLayoutEffect(() => {
+    const el = panel.current
+    if (!el || typeof el.showPopover !== "function") return
+    const shown = el.matches(":popover-open")
+    if (!isOpen) {
+      if (shown) el.hidePopover()
+      return
+    }
+    if (!shown) el.showPopover()
+    const place = () => {
+      const b = btn.current?.getBoundingClientRect()
+      const side = btn.current
+        ?.closest(".kui-side-nav")
+        ?.getBoundingClientRect()
+      if (!b || !side) return
+      const h = el.offsetHeight
+      const top = Math.max(
+        8,
+        Math.min(b.top - 4, document.documentElement.clientHeight - h - 8)
+      )
+      el.style.left = `${side.right + 8}px`
+      el.style.top = `${top}px`
+    }
+    place()
+    if (focusTo.current) {
+      const all = linksIn(el)
+      ;(focusTo.current === "first" ? all[0] : all[all.length - 1])?.focus()
+      focusTo.current = null
+    }
+    window.addEventListener("scroll", place, true)
+    window.addEventListener("resize", place)
+    return () => {
+      window.removeEventListener("scroll", place, true)
+      window.removeEventListener("resize", place)
+    }
+  }, [isOpen])
+
+  // 판 밖을 누르면 닫힘
+  useEffect(() => {
+    if (!isOpen) return
+    const down = (e: globalThis.PointerEvent) => {
+      const t = e.target
+      if (t instanceof Node && box.current?.contains(t)) return
+      clearTimeout(timer.current)
+      pinned.current = false
+      closeFly(key)
+    }
+    document.addEventListener("pointerdown", down, true)
+    return () => document.removeEventListener("pointerdown", down, true)
+  }, [isOpen, key, closeFly])
+
+  const enter = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return
+    over.current = true
+    // 다른 묶음의 판이 열려 있으면 머물러야 바뀐다 — 아이콘에서 그 판으로 가는 길에 지나는 아이콘
+    if (fly !== null && fly !== key) later(show, SWITCH_MS)
+    else show()
+  }
+  const leave = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return
+    over.current = false
+    if (!isOpen || pinned.current || inBox(document.activeElement))
+      return stop()
+    later(hide, CLOSE_MS)
+  }
+  const openWith = (to: "first" | "last") => {
+    if (isOpen) {
+      const all = linksIn(panel.current)
+      ;(to === "first" ? all[0] : all[all.length - 1])?.focus()
+      return
+    }
+    focusTo.current = to
+    show()
+  }
+  const onButtonKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault()
+      openWith("first")
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      openWith("last")
+    } else if (e.key === "Escape" && isOpen) {
+      e.preventDefault()
+      hide()
+    }
+  }
+  const onPanelKey = (e: KeyboardEvent) => {
+    const all = linksIn(panel.current)
+    const at = all.indexOf(document.activeElement as HTMLAnchorElement)
+    const go = (i: number) => {
+      e.preventDefault()
+      all[(i + all.length) % all.length]?.focus()
+    }
+    if (e.key === "ArrowDown") go(at + 1)
+    else if (e.key === "ArrowUp") go(at < 0 ? all.length - 1 : at - 1)
+    else if (e.key === "Home") go(0)
+    else if (e.key === "End") go(all.length - 1)
+    else if (e.key === "Escape" || e.key === "ArrowLeft") {
+      e.preventDefault()
+      hide()
+      backToButton()
+    }
+  }
+
+  return (
+    <div
+      ref={box}
+      className="kui-side-fly-box"
+      onBlur={(e) => {
+        // 초점이 묶음(단추 · 판) 밖으로 나가면 닫힘 — 마우스가 위에 있거나 누름으로 고정했으면 그대로
+        if (!inBox(e.relatedTarget) && !over.current && !pinned.current) hide()
+      }}
+    >
+      <button
+        ref={btn}
+        type="button"
+        className="kui-side-item"
+        data-slot="side-nav-fly-trigger"
+        aria-expanded={isOpen}
+        aria-controls={flyId}
+        aria-current={inside ? "true" : undefined}
+        onPointerEnter={enter}
+        onPointerLeave={leave}
+        onFocus={(e) => {
+          if (!quiet.current && e.currentTarget.matches(":focus-visible"))
+            show()
+        }}
+        onKeyDown={onButtonKey}
+        onClick={(e) => {
+          // 키보드(Enter · Space — detail 0)는 열고 첫 링크로, 마우스 · 터치는 판을 고정 · 풀기
+          if (e.detail === 0) return openWith("first")
+          if (isOpen && pinned.current) return hide()
+          pinned.current = true
+          show()
+        }}
+      >
+        <span className="kui-side-icon" aria-hidden="true">
+          {item.icon}
+        </span>
+        <span className="kui-sr-only">{item.label}</span>
+      </button>
+      <div
+        ref={panel}
+        id={flyId}
+        popover="manual"
+        role="group"
+        aria-labelledby={headId}
+        className="kui-side-fly"
+        data-slot="side-nav-fly"
+        onPointerEnter={enter}
+        onPointerLeave={leave}
+        onKeyDown={onPanelKey}
+      >
+        <p id={headId} className="kui-side-fly-head">
+          {item.label}
+        </p>
+        <ul className="kui-side-fly-list">
+          {kids.map((c) => (
+            <li key={c.href + c.label}>
+              <AppLink
+                href={c.href}
+                aria-current={c.href === now ? "page" : undefined}
+                className="kui-side-fly-item"
+                prefetch={false}
+                onClick={() => {
+                  // 접힌 채 이동 — 판을 닫고 초점은 단추로(사라지는 판에 초점을 두지 않음)
+                  hide()
+                  backToButton()
+                }}
+              >
+                {c.label}
+              </AppLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 function Branch({
   item,
   now,
@@ -153,16 +417,7 @@ function Branch({
   const kids = item.children ?? []
   const inside = kids.some((c) => c.href === now)
   const [open, setOpen] = useState(inside)
-  if (isRail)
-    return (
-      <ItemLink
-        href={kids[0]?.href ?? item.href}
-        label={item.label}
-        icon={item.icon}
-        current={inside ? "true" : undefined}
-        isRail
-      />
-    )
+  if (isRail) return <RailBranch item={item} now={now} />
   return (
     <Disclosure
       data-slot="side-nav-branch"
@@ -218,7 +473,20 @@ function Panel({ fill = false }: { fill?: boolean }) {
       data-rail={isRail ? "" : undefined}
       data-fill={fill ? "" : undefined}
     >
-      {props.brand && <div className="kui-side-brand">{props.brand}</div>}
+      {(props.brand || props.logo) && (
+        <div className="kui-side-brand">
+          {props.logo && (
+            <span className="kui-side-logo" aria-hidden="true">
+              {props.logo}
+            </span>
+          )}
+          {props.brand && (
+            <span className={isRail ? "kui-sr-only" : "kui-side-brand-name"}>
+              {props.brand}
+            </span>
+          )}
+        </div>
+      )}
       <nav
         aria-label={props.label ?? copy.nav.main}
         className="kui-side-scroll"
