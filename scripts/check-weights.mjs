@@ -136,6 +136,13 @@ const PLACES = [
     ],
   },
   {
+    place: "사진 관리 대표 배지",
+    tier: "사람이 정함",
+    basis:
+      "40 92 상태 「대표 배지 … 600」 — W2 판정 6 「어드민 그대로 — 초록 알약 배지」(2026-11-30) · 00-공통 3에 없음",
+    sel: [".kui-photo-cover"],
+  },
+  {
     place: "로고 글(앱의 것 — 견본 앱은 data-slot=demo-brand로 표시)",
     tier: "견본",
     basis:

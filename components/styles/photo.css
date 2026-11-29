@@ -387,7 +387,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--kui-space-2) var(--kui-k);
-    padding: var(--kui-k) 0;
+    /* 줄 위아래 12(W2 판정 6 — 어드민 그대로) · 넓은 밀도는 --k */
+    padding: max(var(--kui-space-3), var(--kui-k)) 0;
     border-top: 1px solid var(--separator);
     min-width: 0;
   }
@@ -445,34 +446,43 @@
     font-weight: var(--kui-weight-control);
     font-variant-numeric: tabular-nums;
   }
+  /* 대표 배지 — 알약 · 테마 강조색의 옅은 칸(accent-soft · accent-soft-foreground) · 600. 11A 「강조색 채움 금지」의 예외(W2 판정 6) */
   .kui-photo-cover {
     display: inline-flex;
     align-items: center;
     gap: var(--kui-space-1);
     padding: var(--kui-ch-py) var(--kui-ch-px);
-    border-radius: var(--kui-ch-r);
-    background: var(--sel);
-    color: var(--foreground);
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    color: var(--accent-soft-foreground);
     font-size: var(--kui-ch-fs);
     line-height: var(--kui-ch-lh);
-    font-weight: var(--kui-weight-control);
+    font-weight: var(--kui-weight-strong);
   }
   .kui-photo-cover > svg {
     width: var(--kui-space-3);
     height: var(--kui-space-3);
     flex: none;
   }
+  /* 줄 단추 — 우리 단추 토큰 크게: 글 --c-fs(촘촘 14) · 아이콘 글 크기 · 아이콘↔글 4 · 단추 사이 8(W2 판정 6) */
   .kui-photo-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--kui-space-1);
+    gap: var(--kui-space-2);
     min-width: 0;
   }
   .kui-photo-actions .kui-button {
-    padding-inline: var(--kui-i-px);
-    gap: var(--kui-space-2);
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
+    padding-inline: var(--kui-c-px-sm);
+    gap: var(--kui-space-1);
+    font-size: var(--kui-c-fs);
+    line-height: var(--kui-c-lh);
+  }
+  .kui-photo-actions .kui-button-icon {
+    margin-inline: 0;
+  }
+  .kui-photo-actions .kui-button-icon svg {
+    width: var(--kui-c-fs);
+    height: var(--kui-c-fs);
   }
   .kui-photo-actions .kui-button[data-tone="danger"] {
     --_fg: var(--danger);

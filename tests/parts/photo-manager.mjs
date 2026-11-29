@@ -597,7 +597,7 @@ export default {
         "줄 대신 알림"
       )
     },
-    "크기 — 사진 칸 64 · 줄 단추 c-h · 좌우 i-px · 글 --x · 빈자리 같은 폭 · 대표 배지 sel":
+    "크기 — 사진 칸 64 · 줄 위아래 12 · 줄 단추 c-h · 좌우 c-px-sm · 글 --c-fs · 아이콘 글 크기 · 아이콘↔글 4 · 단추 사이 8 · 빈자리 같은 폭 · 대표 배지 알약 accent-soft 600(W2 판정 6)":
       async (t) => {
         for (const d of ["compact", "regular", "roomy"]) {
           await t.open({ density: d })
@@ -620,10 +620,40 @@ export default {
           )
           t.eq(
             await t.css(b, "padding-left"),
-            await v("--kui-i-px"),
+            await v("--kui-c-px-sm"),
             `${d} 좌우`
           )
-          t.eq(await t.css(b, "font-size"), await v("--kui-x"), `${d} 글`)
+          t.eq(await t.css(b, "font-size"), await v("--kui-c-fs"), `${d} 글`)
+          t.eq(
+            await t.css(b, "line-height"),
+            await v("--kui-c-lh"),
+            `${d} 줄 높이`
+          )
+          // 아이콘 = 글 크기 · 아이콘 그림 끝 → 글 4 · 단추 사이 8
+          const [ic, lab, next] = await t.$(b).evaluate((el) => {
+            const r = (x) => x.getBoundingClientRect().toJSON()
+            const range = document.createRange()
+            range.selectNodeContents(el.querySelector(".kui-label") ?? el)
+            return [
+              r(el.querySelector(".kui-button-icon svg")),
+              range.getBoundingClientRect().toJSON(),
+              r(el.nextElementSibling),
+            ]
+          })
+          const fs = parseFloat(await v("--kui-c-fs"))
+          t.eq([ic.width, ic.height], [fs, fs], `${d} 아이콘 크기`)
+          t.near(lab.left - ic.right, 4, 0.5, `${d} 아이콘↔글`)
+          const br = await t.rect(b)
+          t.near(next.left - br.right, 8, 0.5, `${d} 단추 사이`)
+          const row = await t
+            .$(q("pm", '[data-photo-key="mb"]'))
+            .evaluate((el) => [
+              getComputedStyle(el).paddingTop,
+              getComputedStyle(el).paddingBottom,
+            ])
+          const k = parseFloat(await v("--kui-k"))
+          const pad = `${Math.max(12, k)}px`
+          t.eq(row, [pad, pad], `${d} 줄 위아래`)
           const gap = await t.rect(
             q("pm", '[data-photo-key="ma"] .kui-photo-gap')
           )
@@ -631,13 +661,24 @@ export default {
             q("pm", '[data-photo-key="mb"] [data-action="up"]')
           )
           t.eq(gap.w, up.w, `${d} 빈자리 폭`)
+          const cover = q("pm", '[data-slot="photo-cover"]')
           t.eq(
-            await t.css(
-              q("pm", '[data-slot="photo-cover"]'),
-              "background-color"
-            ),
-            await t.token("@pm", "sel"),
-            "배지 바탕"
+            await t.css(cover, "background-color"),
+            await t.token("@pm", "accent-soft"),
+            "배지 바탕 accent-soft"
+          )
+          t.eq(
+            await t.css(cover, "color"),
+            await t.token("@pm", "accent-soft-foreground"),
+            "배지 글 accent-soft-foreground"
+          )
+          t.eq(
+            [
+              await t.css(cover, "border-top-left-radius"),
+              await t.css(cover, "font-weight"),
+            ],
+            ["9999px", "600"],
+            "배지 알약 · 600"
           )
           t.eq(
             await t.css(
@@ -649,5 +690,26 @@ export default {
           )
         }
       },
+    "대표 배지 글 대비 4.5 — 네 테마(W2 판정 6 — 11A 예외)": async (t) => {
+      const lum = (c) => {
+        const [r, g, b] = c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .map((x) => Number(x) / 255)
+          .map((u) => (u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      for (const theme of ["web", "admin"])
+        for (const mode of ["light", "dark"]) {
+          await t.open({ theme, mode })
+          const cover = q("pm", '[data-slot="photo-cover"]')
+          const [a, b] = [
+            lum(await t.css(cover, "color")),
+            lum(await t.css(cover, "background-color")),
+          ].sort((x, y) => y - x)
+          const c = (a + 0.05) / (b + 0.05)
+          t.ok(c >= 4.5, `${theme} ${mode} 대비 ${c.toFixed(2)}`)
+        }
+    },
   },
 }

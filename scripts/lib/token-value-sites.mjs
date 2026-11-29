@@ -1891,4 +1891,12 @@ export const SITES = [
     "docs/명세/30-표와-목록.md:145",
     "`border-radius: 9999px`",
   ],
+  [
+    "photo.css",
+    ".kui-photo-cover",
+    "border-radius",
+    "9999px",
+    "docs/명세/40-카드-사진-배치-차트.md:425",
+    "`border-radius: 9999px`",
+  ],
 ]
