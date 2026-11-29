@@ -1,7 +1,7 @@
 "use client"
 
 // 50 ProductCard — 상품 카드(명세 40의 50 · 05 40-4 · 40-5 · 40-6)
-// 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 테두리 · 바탕 · 안 여백 없음(판정 2A)
+// 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 테두리 · 바탕 · 안 여백 없음(판정 2A). 배지는 사진 안 오른쪽 위(W2 판정 2)
 // 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
 // 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
 import { useId, type ReactNode } from "react"
@@ -89,7 +89,7 @@ export function ProductCard({
         </div>
       </AppLink>
       <div className="kui-product-buy" data-slot="product-buy">
-        {/* 배지가 없어도 한 줄 자리를 지킨다 — 같은 줄 카드의 값 줄이 맞게(견본:32) */}
+        {/* 배지는 링크 밖(값 구역 · 링크의 설명)이고 사진 안 오른쪽 위에 세로로 쌓인다. 누름을 받지 않아 눌러도 상품으로 간다(W2 판정 2) */}
         <div id={badgeId} className="kui-product-badges">
           {badges}
         </div>

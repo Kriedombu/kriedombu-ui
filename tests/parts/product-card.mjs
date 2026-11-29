@@ -219,7 +219,73 @@ export default [
                 .bottom,
               e.querySelector(".kui-product-buy").getBoundingClientRect().top,
             ])
-          t.near(buy - link, 8, 0.5, "링크와 값 구역 사이 --k(촘촘 8)")
+          t.near(buy - link, 8, 0.5, "링크와 값 구역 사이 8(배지 칸 없음)")
+        },
+      "W2 판정 2 — 배지는 사진 안 오른쪽 위(8)에 세로로 쌓임(사이 4) · 누름을 받지 않음(눌러도 상품으로) · 배지 칸 없음(규격 → 가격 8) · 빈 배지 칸 없음":
+        async (t) => {
+          await t.open()
+          const [photo, badges] = await t
+            .$("@long")
+            .evaluate((e) => [
+              e
+                .querySelector('[data-slot="photo"]')
+                .getBoundingClientRect()
+                .toJSON(),
+              [...e.querySelectorAll(".kui-product-badges > *")].map((b) =>
+                b.getBoundingClientRect().toJSON()
+              ),
+            ])
+          t.eq(badges.length, 3, "배지 셋")
+          t.near(badges[0].top - photo.top, 8, 0.5, "사진 위에서 8")
+          for (const [i, b] of badges.entries()) {
+            t.near(photo.right - b.right, 8, 0.5, `${i} 사진 오른쪽에서 8`)
+            t.ok(b.bottom <= photo.bottom + 0.5, `${i} 사진 안`)
+            if (i)
+              t.near(b.top - badges[i - 1].bottom, 4, 0.5, `${i} 세로로 사이 4`)
+          }
+          t.eq(
+            await t
+              .$("@long")
+              .locator(".kui-product-badges")
+              .evaluate((e) => getComputedStyle(e).pointerEvents),
+            "none",
+            "누름 받지 않음"
+          )
+          // 배지 가운데를 누르면 밑의 사진(링크)이 받는다
+          const mid = badges[1]
+          const hit = await t.page.evaluate(
+            ([x, y]) =>
+              Boolean(
+                document.elementFromPoint(x, y)?.closest("a.kui-product-link")
+              ),
+            [mid.left + mid.width / 2, mid.top + mid.height / 2]
+          )
+          t.ok(hit, "배지 자리의 맨 위 요소가 링크")
+          await t.page.mouse.click(
+            mid.left + mid.width / 2,
+            mid.top + mid.height / 2
+          )
+          await t.page.waitForFunction(() => location.hash === "#p-long")
+          // 규격 → 가격 8 — 가장 키 큰 카드(이름 두 줄)의 규격 줄 아래에서 값 줄 위까지
+          const [spec, price] = await t.$("@long").evaluate((e) => {
+            const subs = e.querySelectorAll(
+              ".kui-product-link .kui-product-sub"
+            )
+            return [
+              subs[subs.length - 1].getBoundingClientRect().bottom,
+              e.querySelector(".kui-product-price").getBoundingClientRect().top,
+            ]
+          })
+          t.near(price - spec, 8, 0.5, "규격 → 가격 8")
+          // 배지 없는 카드 — 배지 칸이 그려지지 않음
+          t.eq(
+            await t
+              .$("@en")
+              .locator(".kui-product-badges")
+              .evaluate((e) => getComputedStyle(e).display),
+            "none",
+            "빈 배지 칸 없음"
+          )
         },
       "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {
