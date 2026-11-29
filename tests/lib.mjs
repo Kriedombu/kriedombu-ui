@@ -11,6 +11,16 @@ export class Fail extends Error {}
  * (W2 판정 9로 촘촘이 8 → 12가 되며 수를 적은 시험이 한꺼번에 어긋났다 — 막는 검사는 scripts/check-test-waits.mjs 「토큰 수」)
  */
 export const K = Object.fromEntries(DENSITIES.map((d, i) => [d, SIZE.k[i]]))
+/** 밀도마다 크기 토큰 전부(px) — 토큰에서 셈하는 값(머리글 높이 = c-h + gut + k 등)도 수로 적지 않는다 */
+export const SZ = Object.fromEntries(
+  DENSITIES.map((d, i) => [
+    d,
+    Object.fromEntries(Object.entries(SIZE).map(([n, v]) => [n, v[i]])),
+  ])
+)
+/** 머리글(80) · 상단바 안쪽 높이 — 60:160 「--c-h + --gut + --k」 · 내리면 「--c-h + --k」 */
+export const headerH = (d = "compact") => SZ[d]["c-h"] + SZ[d].gut + K[d]
+export const headerThinH = (d = "compact") => SZ[d]["c-h"] + K[d]
 
 /**
  * 새 탭(보조 키 · 가운데 누름 · target=_blank)을 기다리는 한도 — 기다리는 것은 탭이 생기고 그 주소로 가기 시작하는 조건이고 이 수는 끊는 자리일 뿐이다.

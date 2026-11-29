@@ -1,5 +1,6 @@
 // 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 시험 줄 · UC-80 · 05 60·70-2 · 3 · 10
 import { axe } from "../axe.mjs"
+import { headerH, headerThinH } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -26,7 +27,7 @@ export default {
     "문턱 64 · 65 · 9 · 8 — 65에 얇아지고 8에 되돌아옴 · 아래 선 투명 → --separator":
       async (t) => {
         await t.open()
-        t.eq((await inner(t)).h, 56, "처음 56")
+        t.eq((await inner(t)).h, headerH(), "처음 c-h + gut + k")
         t.eq(
           await t.css("@header", "border-bottom-color"),
           "rgba(0, 0, 0, 0)",
@@ -47,7 +48,7 @@ export default {
               .hasAttribute("data-scrolled")
         )
         await t.scrolledTo(300, { scrolled: true })
-        t.eq((await inner(t)).h, 40, "얇은 40")
+        t.eq((await inner(t)).h, headerThinH(), "얇은 c-h + k")
         t.eq(
           await t.css("@header", "border-bottom-color"),
           await t.token("@header", "separator"),
@@ -63,12 +64,12 @@ export default {
           "200ms"
         )
       },
-    "밀도 — 평소 · 얇음 56/40 · 68/52 · 80/64": async (t) => {
-      for (const [d, a, b] of [
-        ["compact", 56, 40],
-        ["regular", 68, 52],
-        ["roomy", 80, 64],
-      ]) {
+    "밀도 — 평소 · 얇음(c-h + gut + k / c-h + k)": async (t) => {
+      for (const [d, a, b] of ["compact", "regular", "roomy"].map((n) => [
+        n,
+        headerH(n),
+        headerThinH(n),
+      ])) {
         await t.open({ density: d })
         t.eq((await inner(t)).h, a, `${d} 평소`)
         await t.scrolledTo(400, { scrolled: true })

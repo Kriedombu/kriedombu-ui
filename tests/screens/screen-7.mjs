@@ -1,5 +1,6 @@
 // 화면7 대시보드 + 어드민 셸(틀 공통) — 명세 70 화면7 · 틀 공통 · UC-화면7-01-12 · UC-틀공통 · 05 「이동 · 글」 80(NavLocation)
 import { countRsc } from "../behavior-lib.mjs"
+import { headerH } from "../lib.mjs"
 import {
   addressCheck,
   atParent,
@@ -214,7 +215,7 @@ export default {
       t.near(side.width, 256, 1, "옆 막대 256")
       t.ok(vw >= 800 + 256, `화면 ${vw}에서 두 열`)
     },
-    "틀공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 판 이름이 서로 다름 · 상단바 층 40 · 높이 56(촘촘)":
+    "틀공통-05 · 12 랜드마크 — main#main 하나 · h1 하나 · 판 이름이 서로 다름 · 상단바 층 40 · 높이 머리글과 같은 식(촘촘)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -242,7 +243,7 @@ export default {
         t.eq(new Set(names).size, names.length, `판 이름 ${names.join(" · ")}`)
         const bar = '[data-slot="top-bar"]'
         t.eq(await t.css(bar, "z-index"), "40", "층")
-        t.eq(await t.css(bar, "height"), "56px", "높이")
+        t.eq(await t.css(bar, "height"), `${headerH()}px`, "높이")
         await t.page.evaluate(
           () => (document.documentElement.dataset.density = "regular")
         )
