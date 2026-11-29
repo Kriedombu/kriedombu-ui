@@ -80,7 +80,7 @@ export default {
         t.eq((await tip(t).innerText()).trim(), "수정", "풍선 글")
         const ms = await t.page.evaluate(() => window.__t1 - window.__t0)
         t.ok(ms >= 195, `기다림 ${ms}`)
-        await t.wait(250)
+        await t.still('[data-slot="tooltip"]')
         const b = await t.rect("@outline")
         const r = await t.rect('[data-slot="tooltip"]')
         t.ok(

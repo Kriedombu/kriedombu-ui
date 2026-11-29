@@ -3,7 +3,7 @@
 //   Playwright web-first assertion · expect.poll. 기다리는 공용 도구는 tests/lib.mjs의 t.box · t.still · t.frames · t.settledScroll · t.scrolledTo와
 //   tests/overlay-lib.mjs의 settle · shown · openBy
 // 꼴(거짓 경보가 적은 것만 — 같은 블록 안의 문장 차례를 TypeScript 구문 나무로 본다. 정규식이 아니다):
-//   ① 창 · 서랍 · 풍선 · 메뉴 판을 waitFor()(보임)만 기다린 뒤 네 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 자리)
+//   ① 창 · 서랍 · 풍선 · 메뉴 판을 waitFor()(보임)만 기다린 뒤 여섯 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 자리)
 //   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 틀에 굴림)
 //   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 셈해 false로 풀려도 다시 재지 않고 끝난다
 //   ④ window.scrollTo 뒤 네 문장 안의 누름(click · dblclick · tap — 쪽 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(머리글이 줄어드는 0.2초 동안 자리가 옮겨 감)
@@ -110,6 +110,26 @@ for (const file of files) {
     return Boolean(free && FREE_GUARDS.has(free) && !helpers.has(free))
   }
   const hasGuard = through(isGuardCall)
+  // ①에서는 판이 사라지기를 기다린 것(waitFor 「detached」 · 「hidden」 · gone)도 끊음 — 읽는 것은 다음 판이거나 판 밖
+  const isGoneWait = (n) => {
+    if (!ts.isCallExpression(n)) return false
+    const { free, prop } = nameOf(n)
+    if (free === "gone" && !helpers.has("gone")) return true
+    if (prop !== "waitFor") return false
+    const arg = n.arguments[0]
+    return Boolean(
+      arg &&
+      ts.isObjectLiteralExpression(arg) &&
+      arg.properties.some(
+        (p) =>
+          ts.isPropertyAssignment(p) &&
+          p.name.getText(sf) === "state" &&
+          ts.isStringLiteral(p.initializer) &&
+          /^(detached|hidden)$/.test(p.initializer.text)
+      )
+    )
+  }
+  const hasGuard1 = through((n) => isGuardCall(n) || isGoneWait(n))
   // ① 시작 — 창 · 판을 waitFor()(보임)만
   const isBareShow = (n) => {
     if (!ts.isCallExpression(n)) return false
@@ -285,7 +305,7 @@ for (const file of files) {
         return null
       }
       if (showsBare(s) && !hasGuard(s)) {
-        const x = after(4, reads1, hasGuard)
+        const x = after(6, reads1, hasGuard1)
         if (x)
           bad.push(
             `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
