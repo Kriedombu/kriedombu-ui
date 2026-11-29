@@ -33,7 +33,7 @@ export function StatusBadge({
       {Icon ? (
         <Icon size={12} aria-hidden />
       ) : Icon === undefined && tone !== "neutral" ? (
-        <StatusIcon kind={tone} size={12} />
+        <StatusIcon kind={tone} size={12} narrow />
       ) : null}
       <span className="chip__label kui-badge-label">{children}</span>
     </span>
