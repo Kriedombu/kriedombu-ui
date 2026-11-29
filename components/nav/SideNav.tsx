@@ -1,7 +1,7 @@
 "use client"
 
 // 81 옆 이동 막대 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
-// - 펼침 256 · 접힘 64(판 안 좌우 12 그대로 · 메뉴 칸 40×40 정사각형 — W2 판정 2-4). 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
+// - 펼침 256 · 접힘 56(판 안 좌우 8 + 메뉴 칸 40×40 정사각형 + 8 — W2 판정 2-4 · 3-2). 폭 전환 200ms는 바깥 aside만 움직이고 판은 고정 폭(글이 세로로 서지 않음). 움직임 줄이기면 전환 없음
 // - 접히면 이름은 숨은 글, 풍선은 기다림 0(앞 풍선은 바로 치움 · Esc와 초점 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
 // - 펼친 Branch는 지금 위치를 품으면 늘 열림(단추는 aria-disabled)
 // - 접힌 Branch는 옆에 뜨는 하위 판(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 꼴): 단추(aria-expanded · aria-controls)에 올리거나
@@ -10,7 +10,7 @@
 //   판이 열린 동안 다른 묶음은 SWITCH_MS 머물러야 바뀌고, 아이콘 · 판을 떠나면 CLOSE_MS 뒤에 닫힌다(지연 — hover intent).
 //   Enter · Space · → · ↓는 열고 첫 링크로, ↑는 끝 링크로, 판 안 ↑ ↓ Home End는 링크 사이, Esc · ←는 닫고 단추로. 판 밖을 누르거나
 //   초점이 묶음 밖으로 나가면 닫힘. 하위 링크를 누르면 접힌 채 이동하고 판은 닫힌다(초점은 단추로)
-// - 로고 줄 64 · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 자리의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
+// - 로고 줄 = 머리글 · 상단바와 같은 식 --c-h + --gut + --k(촘촘 60 — W2 판정 3-2) · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 자리의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
 // - 셸을 감싼 칸(Shell)이 wideFrom 아래면 막대 대신 메뉴 단추(SideNav.Trigger) + 왼쪽 서랍 288. 상단바 접기 단추는 SideNav.RailToggle
 // - 막대 · 단추 · 접기 단추가 한 상태를 보게 SideNav.Root가 감싼다(Root 없이 쓰면 SideNav가 스스로 Root가 된다 — [만든 쪽])
 // 원본: 어드민 shell/side-panel.tsx:71-341 · shell.tsx:32-68 · topbar.tsx:21-44 · mobile-menu.tsx:12-42 · rail.ts · user-menu.tsx:25-74,
@@ -54,7 +54,7 @@ export type SideNavGroup = { title?: string; items: readonly SideNavItem[] }
 
 export type SideNavProps = DomProps & {
   items: readonly SideNavGroup[]
-  /** 64로 접힘 — 앱이 쿠키에 적어 첫 그림부터 맞춘다 */
+  /** 56으로 접힘 — 앱이 쿠키에 적어 첫 그림부터 맞춘다 */
   isRail?: boolean
   defaultIsRail?: boolean
   onRailChange?: (isRail: boolean) => void

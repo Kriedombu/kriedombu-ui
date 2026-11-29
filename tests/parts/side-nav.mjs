@@ -82,7 +82,7 @@ export default {
           "묶음 글색"
         )
       },
-    "접기 단추 — 256 → 64 · 200ms · 판은 고정 폭(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
+    "접기 단추 — 256 → 56(W2 판정 3-2) · 200ms · 판은 고정 폭(글이 세로로 서지 않음) · aria-expanded · 이름 바뀜":
       async (t) => {
         await t.open()
         const b = toggle(t)
@@ -114,7 +114,7 @@ export default {
           () =>
             document
               .querySelector('[data-testid="side"]')
-              .getBoundingClientRect().width === 64
+              .getBoundingClientRect().width === 56
         )
         t.ok(
           (await t.page.evaluate(() => window.__tall)) <= 20.5,
@@ -122,31 +122,35 @@ export default {
         )
         t.eq(await b.getAttribute("aria-label"), "메뉴 펼치기", "이름")
         t.eq(await b.getAttribute("aria-expanded"), "false", "접힘")
-        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 64, "판 64")
+        t.eq((await t.rect(`${side} .kui-side-panel`)).w, 56, "판 56")
       },
-    "접힌 채 새로 고침 — 첫 그림부터 64(쿠키 값) · 깜박임 0": async (t) => {
-      await t.page.addInitScript(() => {
-        window.__widths = []
-        new MutationObserver(() => {
-          const el = document.querySelector('[data-testid="side"]')
-          if (el) window.__widths.push(el.getBoundingClientRect().width)
-        }).observe(document, {
-          subtree: true,
-          childList: true,
-          attributes: true,
+    "접힌 채 새로 고침 — 첫 그림부터 56(쿠키 값 · W2 판정 3-2) · 깜박임 0":
+      async (t) => {
+        await t.page.addInitScript(() => {
+          window.__widths = []
+          new MutationObserver(() => {
+            const el = document.querySelector('[data-testid="side"]')
+            if (el) window.__widths.push(el.getBoundingClientRect().width)
+          }).observe(document, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+          })
         })
-      })
-      const res = await t.page.request.get(`${t.base}/parts/side-nav?rail=1`)
-      t.ok(
-        /data-slot="side-nav"[^>]*data-rail=""|data-rail=""[^>]*data-slot="side-nav"/.test(
-          await res.text()
-        ),
-        "서버 HTML"
-      )
-      await t.open({ rail: "1" })
-      const ws = await t.page.evaluate(() => window.__widths)
-      t.ok(ws.length > 0 && ws.every((w) => w === 64), `폭 ${[...new Set(ws)]}`)
-    },
+        const res = await t.page.request.get(`${t.base}/parts/side-nav?rail=1`)
+        t.ok(
+          /data-slot="side-nav"[^>]*data-rail=""|data-rail=""[^>]*data-slot="side-nav"/.test(
+            await res.text()
+          ),
+          "서버 HTML"
+        )
+        await t.open({ rail: "1" })
+        const ws = await t.page.evaluate(() => window.__widths)
+        t.ok(
+          ws.length > 0 && ws.every((w) => w === 56),
+          `폭 ${[...new Set(ws)]}`
+        )
+      },
     "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
         await t.open({ rail: "1" })
@@ -277,7 +281,7 @@ export default {
           () =>
             document
               .querySelector('[data-testid="side"]')
-              .getBoundingClientRect().width === 64
+              .getBoundingClientRect().width === 56
         )
         t.eq(
           await t.page
@@ -360,18 +364,27 @@ export default {
         await t.open()
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "밀도와 무관한 고정 값 · 로고 줄 64도(W2 판정 7)": async (t) => {
-      for (const [d, logo] of [
-        ["compact", 64],
-        ["roomy", 64],
-      ]) {
-        await t.open({ density: d })
-        t.eq((await t.rect(`${side} [aria-current="page"]`)).h, 40, `${d} 항목`)
-        t.eq((await t.rect(side)).w, 256, `${d} 폭`)
-        t.eq((await t.rect(`${side} .kui-side-brand`)).h, logo, `${d} 로고 줄`)
-      }
-    },
-    "W2 판정 7 — 펼친 로고 줄 64 · 고리 24 · 이름 14/20 600 · 고리↔글 12":
+    "밀도와 무관한 고정 값 · 로고 줄은 상단바와 같은 식 c-h + gut + k(촘촘 60 · 넉넉 80 — W2 판정 3-2)":
+      async (t) => {
+        for (const [d, logo] of [
+          ["compact", 60],
+          ["roomy", 80],
+        ]) {
+          await t.open({ density: d })
+          t.eq(
+            (await t.rect(`${side} [aria-current="page"]`)).h,
+            40,
+            `${d} 항목`
+          )
+          t.eq((await t.rect(side)).w, 256, `${d} 폭`)
+          t.eq(
+            (await t.rect(`${side} .kui-side-brand`)).h,
+            logo,
+            `${d} 로고 줄`
+          )
+        }
+      },
+    "W2 판정 7 · 3-2 — 펼친 로고 줄 60(촘촘 c-h + gut + k) · 고리 24 · 이름 14/20 600 · 고리↔글 12":
       async (t) => {
         await t.open()
         const [row, logo, name] = await t.$(side).evaluate((s) => {
@@ -385,7 +398,7 @@ export default {
             [r(n), cs.fontSize, cs.lineHeight, cs.fontWeight],
           ]
         })
-        t.eq(row.height, 64, "로고 줄 64")
+        t.eq(row.height, 60, "로고 줄 60")
         t.eq([logo.width, logo.height], [24, 24], "고리 24")
         t.eq(name.slice(1), ["14px", "20px", "600"], "이름 14/20 600")
         t.near(name[0].left - logo.right, 12, 0.5, "고리↔글 12")
@@ -430,7 +443,7 @@ export default {
           "다른 묶음 바탕 없음"
         )
       },
-    "W2 판정 2-4 — 접힘 판 64 = 좌우 여백 12 그대로 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 띠는 판 왼쪽 끝":
+    "W2 판정 2-4 · 3-2 — 접힘 판 56 = 좌우 여백 8 + 메뉴 칸 40×40 정사각형 · 칸 가운데 · 아이콘 20 가운데 · 띠는 판 왼쪽 끝":
       async (t) => {
         await t.open({ rail: "1" })
         const m = await t.$(side).evaluate((s) => {
@@ -458,14 +471,14 @@ export default {
               : null,
           }
         })
-        t.eq(m.aside, 64, "막대 64")
-        t.eq(m.panel.width, 64, "판 64")
-        t.eq(m.pad, ["12px", "12px"], "판 안 좌우 12 그대로")
+        t.eq(m.aside, 56, "막대 56")
+        t.eq(m.panel.width, 56, "판 56")
+        t.eq(m.pad, ["8px", "8px"], "판 안 좌우 8")
         t.ok(m.items.length > 3, `칸 ${m.items.length}`)
         for (const [i, [b, ic]] of m.items.entries()) {
           t.eq([b.width, b.height], [40, 40], `${i} 칸 40×40 정사각형`)
-          t.near(b.left - m.panel.left, 12, 0.5, `${i} 왼쪽 12`)
-          t.near(m.panel.right - b.right, 12, 0.5, `${i} 오른쪽 12`)
+          t.near(b.left - m.panel.left, 8, 0.5, `${i} 왼쪽 8`)
+          t.near(m.panel.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
           t.near(
             ic.left + ic.width / 2,
             b.left + 20,
@@ -660,7 +673,7 @@ export default {
         await t.$(side).evaluate((e) => e.hasAttribute("data-rail")),
         "접힌 채"
       )
-      t.eq((await t.box(side)).width, 64, "64 그대로")
+      t.eq((await t.box(side)).width, 56, "56 그대로")
       t.ok(
         await flyBtn(t, "상품").evaluate((e) => e === document.activeElement),
         "초점은 단추"

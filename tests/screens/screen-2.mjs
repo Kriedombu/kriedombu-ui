@@ -117,6 +117,66 @@ export default {
           t.eq(await t.overflow(), 0, `${vw} 넘침`)
         }
       },
+    "W2 판정 3-2 — 81 로고 줄 = 상단바 높이 · 아래 선 한 줄(세 밀도 · 촘촘 60) · 접으면 56 · 판 안 좌우 8 · 고리 · 얼굴 가운데":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        const side = '[data-slot="side-nav"]'
+        const read = () =>
+          t.page.evaluate((s) => {
+            const r = (e) => e.getBoundingClientRect().toJSON()
+            const nav = document.querySelector(s)
+            return {
+              bar: r(document.querySelector('[data-slot="top-bar"]')),
+              brand: r(nav.querySelector(".kui-side-brand")),
+              nav: r(nav),
+              logo: r(nav.querySelector(".kui-side-logo")),
+              av: r(nav.querySelector(".kui-side-foot .kui-avatar")),
+              items: [
+                ...nav.querySelectorAll(".kui-side-scroll .kui-side-item"),
+              ]
+                .map(r)
+                .filter((b) => b.width > 0),
+            }
+          }, side)
+        for (const [d, h] of [
+          ["compact", 60],
+          ["regular", 68],
+          ["roomy", 80],
+        ]) {
+          await t.page.evaluate(
+            (x) => (document.documentElement.dataset.density = x),
+            d
+          )
+          await t.frames(2)
+          const m = await read()
+          t.eq(m.bar.height, h, `${d} 상단바`)
+          t.eq(m.brand.height, m.bar.height, `${d} 로고 줄 = 상단바`)
+          t.near(m.brand.bottom, m.bar.bottom, 0.5, `${d} 아래 선 한 줄`)
+        }
+        await t.page.evaluate(
+          () => (document.documentElement.dataset.density = "compact")
+        )
+        await t.page
+          .locator('[data-slot="side-nav-rail-toggle"] button')
+          .click()
+        await t.page.waitForFunction(
+          (s) => document.querySelector(s).getBoundingClientRect().width === 56,
+          side
+        )
+        await t.still(side)
+        const m = await read()
+        const mid = m.nav.left + m.nav.width / 2
+        t.eq(m.nav.width, 56, "접힘 56")
+        t.eq(m.brand.height, m.bar.height, "접혀도 로고 줄 = 상단바")
+        t.near(m.logo.left + m.logo.width / 2, mid, 0.5, "고리 가운데")
+        t.near(m.av.left + m.av.width / 2, mid, 0.5, "얼굴 가운데")
+        t.ok(m.items.length > 3, `칸 ${m.items.length}`)
+        for (const [i, b] of m.items.entries()) {
+          t.near(b.left - m.nav.left, 8, 0.5, `${i} 왼쪽 8`)
+          t.near(m.nav.right - b.right, 8, 0.5, `${i} 오른쪽 8`)
+        }
+      },
     "UC-화면2-03 빈 — 도구 줄은 남고 판 안에 빈 화면 · 「필터 초기화」": async (
       t
     ) => {
