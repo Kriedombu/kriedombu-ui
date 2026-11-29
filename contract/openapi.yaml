@@ -356,6 +356,8 @@ x-kui:
         - "ErrorSummaryProps"
         - "FieldCommonProps"
         - "FieldProps"
+        - "FieldWidth"
+        - "FieldWidthProps"
         - "FileButtonProps"
         - "FileFieldProps"
         - "FileItem"
@@ -650,6 +652,7 @@ x-kui:
         name: { type: "string", required: false }
         form: { type: "string", required: false }
         autoComplete: { type: "string", required: false }
+        width: { type: "FieldWidth", required: false }
         onBlur: { type: "() => void", required: false }
         onFocus: { type: "() => void", required: false }
         autoFocus: { type: "boolean", required: false }
@@ -1825,6 +1828,7 @@ x-kui:
         name: { type: "string", required: false }
         form: { type: "string", required: false }
         autoComplete: { type: "string", required: false }
+        width: { type: "FieldWidth", required: false }
         showCount: { type: "boolean", required: false }
         countMax: { type: "number", required: false }
         maxLength: { type: "number", required: false }
@@ -2494,6 +2498,7 @@ x-kui:
         isRequired: { type: "boolean", required: false }
         isInvalid: { type: "boolean", required: false }
         isReadOnly: { type: "boolean", required: false }
+        width: { type: "FieldWidth", required: false }
         onBlur: { type: "() => void", required: false }
         onFocus: { type: "() => void", required: false }
         autoFocus: { type: "boolean", required: false }
@@ -2903,7 +2908,7 @@ x-kui:
         onChange: { type: "(value: string | null) => void", required: false }
         placeholder: { type: "string", required: false }
         emptyOption: { type: "string", required: false }
-        width: { type: "\"full\" | \"fit\"", required: false }
+        width: { type: "\"fit\" | Exclude<FieldWidth, \"multiline\">", required: false }
     SetCrumb:
       entry: "."
       source: "components/nav/Breadcrumb.tsx"
@@ -3213,6 +3218,7 @@ x-kui:
         name: { type: "string", required: false }
         form: { type: "string", required: false }
         autoComplete: { type: "string", required: false }
+        width: { type: "FieldWidth", required: false }
         showCount: { type: "boolean", required: false }
         countMax: { type: "number", required: false }
         maxLength: { type: "number", required: false }

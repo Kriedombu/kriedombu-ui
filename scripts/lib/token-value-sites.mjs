@@ -204,6 +204,39 @@ export const SITES = [
     "docs/명세/10-단추-선택.md:722",
     "글 ↔ × 6.5(4 + 2.5)",
   ],
+  // W2 판정 8(docs/W2-판정.md:18 「칸 종류별 최대 폭」 짧은 값 224 · 보통 글 320 · 긴 한 줄 480 · 여러 줄 640 · 2026-11-30)
+  [
+    "input.css",
+    '.kui-field[data-width="short"], .kui-select[data-width="short"]',
+    "max-width",
+    "224px",
+    "docs/명세/20-입력.md:92",
+    "short 224(",
+  ],
+  [
+    "input.css",
+    '.kui-field[data-width="medium"], .kui-select[data-width="medium"]',
+    "max-width",
+    "320px",
+    "docs/명세/20-입력.md:92",
+    "medium 320(",
+  ],
+  [
+    "input.css",
+    '.kui-field[data-width="long"], .kui-select[data-width="long"]',
+    "max-width",
+    "480px",
+    "docs/명세/20-입력.md:92",
+    "long 480(",
+  ],
+  [
+    "input.css",
+    '.kui-field[data-width="multiline"]',
+    "max-width",
+    "640px",
+    "docs/명세/20-입력.md:92",
+    "multiline 640(",
+  ],
   [
     "input.css",
     ".kui-qty-button",
@@ -1033,7 +1066,7 @@ export const SITES = [
     ".kui-slider .kui-slider-thumb::after",
     "height",
     "20px",
-    "docs/명세/20-입력.md:505",
+    "docs/명세/20-입력.md:506",
     "손잡이 28 × 20",
   ],
   [

@@ -6,13 +6,14 @@ import { useEffect, useRef, useState, type Ref, type RefObject } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import type { DomProps } from "../core/dom-props.ts"
-import type { FieldCommonProps } from "./field-parts.tsx"
+import type { FieldCommonProps, FieldWidthProps } from "./field-parts.tsx"
 import { FieldShell, setRef, type FieldEvents } from "./field-shell.tsx"
 import { InputGroup } from "./InputGroup.tsx"
 import { useFieldText } from "./use-field-text.ts"
 
 export type PasswordFieldProps = DomProps &
   Omit<FieldCommonProps, "autoComplete"> &
+  FieldWidthProps &
   FieldEvents & {
     value?: string
     defaultValue?: string

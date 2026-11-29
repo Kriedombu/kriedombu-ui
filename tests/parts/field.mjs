@@ -1,4 +1,5 @@
 // 13 Field · 폼 틀 — 명세 20의 0절 · 13의 시험 줄과 유즈케이스 UC-13
+import { K } from "../lib.mjs"
 import {
   axName,
   beforeHydration,
@@ -520,6 +521,39 @@ export default [
           "aria-label만 있는 칸의 이름"
         )
       },
+      "W2 판정 8 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640 · 기본 꽉 참 · 좁은 부모는 부모 폭(20:92)":
+        async (t) => {
+          for (const w of [1280, 360]) {
+            await t.page.setViewportSize({ width: w, height: 900 })
+            await t.open()
+            const box = (await t.rect("@width-box")).w
+            t.eq((await t.rect("@w-full")).w, box, `${w} 기본 꽉 참`)
+            for (const [id, max] of [
+              ["w-short", 224],
+              ["w-medium", 320],
+              ["w-long", 480],
+              ["w-multiline", 640],
+              ["w-amount", 224],
+              ["w-password", 320],
+              ["w-select", 480],
+            ]) {
+              t.eq((await t.rect(`@${id}`)).w, Math.min(max, box), `${w} ${id}`)
+              // 칸 상자도 뿌리를 따라 줄어든다(이름표 · 아래 글과 같은 폭)
+              const inner = await t
+                .$(`@${id}`)
+                .evaluate(
+                  (el) =>
+                    el
+                      .querySelector(
+                        ".kui-input-group, .kui-select-trigger, .kui-grow, .kui-box"
+                      )
+                      .getBoundingClientRect().width
+                )
+              t.eq(inner, Math.min(max, box), `${w} ${id} 칸 상자`)
+            }
+            t.eq((await t.rect("@w-narrow")).w, 200, `${w} 좁은 부모`)
+          }
+        },
     },
   },
   {
@@ -636,11 +670,7 @@ export default [
         await t.open()
         t.eq((await t.rect("@w-480")).w, 480, "480")
         t.ok((await t.rect("@w-481")).w < 200, "481")
-        for (const [d, k] of [
-          ["compact", "8px"],
-          ["regular", "12px"],
-          ["roomy", "16px"],
-        ]) {
+        for (const [d, k] of Object.entries(K).map(([n, v]) => [n, `${v}px`])) {
           await t.open({ density: d })
           t.eq(await t.css("@frame", "row-gap"), k, `${d} 폼`)
           t.eq(await t.css("@sec", "row-gap"), k, `${d} 묶음`)

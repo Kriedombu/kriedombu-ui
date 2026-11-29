@@ -28,6 +28,8 @@ export { Field, type FieldProps } from "./Field.tsx"
 export {
   FieldLinks,
   type FieldCommonProps,
+  type FieldWidth,
+  type FieldWidthProps,
   type RequiredMark,
 } from "./field-parts.tsx"
 export { formatBytes } from "./file-check.ts"

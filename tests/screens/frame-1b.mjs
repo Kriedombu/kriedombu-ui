@@ -3,6 +3,7 @@ import {
   addressCheck,
   begin,
   destinationCheck,
+  fieldWidth,
   hydrated,
   stateTests,
   until,
@@ -17,6 +18,20 @@ export default {
   path: "/screens/admin/review/1",
   tests: {
     ...stateTests(),
+    "W2 판정 8 점수 칸 — 점수 224 · 한 줄 평은 여러 줄 칸 224(20:92)": async (
+      t
+    ) => {
+      await begin(t)
+      await t.open()
+      for (const [label, max, tag] of [
+        ["점수(1-5)", 224, "INPUT"],
+        ["한 줄 평", 224, "TEXTAREA"],
+      ]) {
+        const f = await fieldWidth(t, '[data-testid="score"]', label)
+        t.eq(f.tag, tag, `${label} 칸`)
+        t.eq(f.w, Math.min(max, f.slot), `${label} 폭`)
+      }
+    },
     "UC-1B-01 처음 — 반반 · 막대 8 + 가운데 선 2 × 24 · 위 줄(뒤로 · 제목 한 줄 말줄임 · 120)":
       async (t) => {
         await begin(t)

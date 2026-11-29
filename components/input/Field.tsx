@@ -5,7 +5,7 @@ import { useId, useRef, type ReactNode, type Ref } from "react"
 
 import type { DomProps } from "../core/dom-props.ts"
 import type { CountProps } from "./CharacterCount.tsx"
-import type { FieldCommonProps } from "./field-parts.tsx"
+import type { FieldCommonProps, FieldWidthProps } from "./field-parts.tsx"
 import {
   FieldShell,
   setRef,
@@ -17,6 +17,7 @@ import { useFieldText } from "./use-field-text.ts"
 
 export type FieldProps = DomProps &
   FieldCommonProps &
+  FieldWidthProps &
   CountProps &
   FieldEvents & {
     value?: string

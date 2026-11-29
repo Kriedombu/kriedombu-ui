@@ -2,11 +2,15 @@
 
 import { useState } from "react"
 import {
+  AmountInput,
   AppLink,
   Button,
   Field,
   FieldLinks,
   FormSection,
+  PasswordField,
+  Select,
+  TextArea,
   focusFirstError,
 } from "kriedombu-ui"
 
@@ -344,6 +348,43 @@ export default function FieldDemo() {
           value={limited}
           onChange={setLimited}
         />
+      </Section>
+      <Section id="width" title="칸 종류별 최대 폭(W2 판정 8)">
+        <div data-testid="width-box">
+          <Field data-testid="w-full" label="꽉 참(기본)" />
+          <Field data-testid="w-short" label="짧은 값" width="short" />
+          <Field data-testid="w-medium" label="보통 글" width="medium" />
+          <Field data-testid="w-long" label="긴 한 줄" width="long" />
+          <TextArea
+            data-testid="w-multiline"
+            label="여러 줄"
+            width="multiline"
+          />
+          <AmountInput
+            data-testid="w-amount"
+            label="금액"
+            unit="원"
+            width="short"
+          />
+          <PasswordField
+            data-testid="w-password"
+            label="비밀번호"
+            autoComplete="current-password"
+            width="medium"
+          />
+          <Select
+            data-testid="w-select"
+            label="분류"
+            width="long"
+            options={[
+              { value: "box", label: "박스" },
+              { value: "bag", label: "봉투" },
+            ]}
+          />
+        </div>
+        <div data-testid="width-narrow" style={{ width: 200 }}>
+          <Field data-testid="w-narrow" label="좁은 부모" width="long" />
+        </div>
       </Section>
       <Section id="long" title="긴 글">
         <div style={COLS}>

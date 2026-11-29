@@ -5,6 +5,7 @@ import {
   atParent,
   begin,
   destinationCheck,
+  fieldWidth,
   hydrated,
   stateTests,
   until,
@@ -24,6 +25,17 @@ export default {
   path: "/screens/admin/products/new",
   tests: {
     ...stateTests(),
+    "W2 판정 8 판매가 칸 224(짧은 값 · 판이 좁으면 판 폭 · 20:92)": async (
+      t
+    ) => {
+      await begin(t)
+      for (const w of [1280, 360]) {
+        await t.page.setViewportSize({ width: w, height: 900 })
+        await t.open()
+        const f = await fieldWidth(t, '[data-testid="sale"]', "판매가")
+        t.eq(f.w, Math.min(224, f.slot), `${w} 판매가`)
+      }
+    },
     "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 옆칸(부모 800) · 칸은 부모 560부터 두 칸":
       async (t) => {
         await begin(t)

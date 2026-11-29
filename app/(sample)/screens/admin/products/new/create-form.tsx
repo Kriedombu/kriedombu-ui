@@ -253,6 +253,7 @@ export function CreateForm({
         label={c.price}
         name="price"
         unit="원"
+        width="short"
         isRequired
         isPending={save.isPending}
         errorMessage={save.errors.price}

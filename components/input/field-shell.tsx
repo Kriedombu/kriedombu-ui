@@ -24,6 +24,7 @@ import {
   fieldState,
   isFieldInvalid,
   type FieldCommonProps,
+  type FieldWidthProps,
 } from "./field-parts.tsx"
 import { useFieldLive } from "./use-field-live.ts"
 import type { useFieldText } from "./use-field-text.ts"
@@ -43,6 +44,7 @@ export type FieldInputMode =
 
 export type FieldShellProps = DomProps &
   FieldCommonProps &
+  FieldWidthProps &
   CountProps &
   FieldEvents & {
     slot: string
@@ -112,6 +114,7 @@ export function FieldShell({
   onBlur,
   onFocus,
   autoFocus,
+  width = "full",
   id,
   ...rest
 }: FieldShellProps) {
@@ -188,7 +191,15 @@ export function FieldShell({
       validationBehavior="aria"
       onBlur={onBlur}
       onFocus={onFocus}
-      render={(p) => <div {...p} {...root} id={id} data-slot={slot} />}
+      render={(p) => (
+        <div
+          {...p}
+          {...root}
+          id={id}
+          data-slot={slot}
+          data-width={width === "full" ? undefined : width}
+        />
+      )}
     >
       <FieldLabel
         label={label}
