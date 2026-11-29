@@ -285,8 +285,10 @@ export default {
         await t.page.locator('[data-testid="trigger"] button').click()
         const dlg = t.page.getByRole("dialog", { name: "메뉴" })
         await dlg.waitFor()
-        t.near((await dlg.boundingBox()).width, 288, 1, "288")
-        t.ok((await dlg.boundingBox()).x <= 1, "왼쪽")
+        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 자리(x = 0 ±1)를 잰다
+        const box = await t.box(dlg)
+        t.near(box.width, 288, 1, "288")
+        t.near(box.x, 0, 1, "왼쪽")
         await dlg.getByRole("link", { name: "거래처", exact: true }).click()
         await t.page.waitForURL("**/parts/side-nav?at=accounts")
         await dlg.waitFor({ state: "detached" })
@@ -294,8 +296,19 @@ export default {
     "조절됨 — 눌러도 접히지 않고 onRailChange(true) 한 번": async (t) => {
       await t.open()
       await t.page.locator('[data-testid="rail-c"]').click()
+      // 알림이 그려진 뒤(접는 렌더가 있었다면 같은 때) 접기 움직임(0.2초)이 있었다면 끝난 뒤의 폭 — 첫머리는 아직 256이라 바로 재면 맞아 버린다
+      await t.page
+        .waitForFunction(
+          () =>
+            document.querySelector('[data-testid="asked"]')?.textContent ===
+            "true",
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {})
       t.eq(await t.$("@asked").textContent(), "true", "알림")
-      t.eq((await t.rect('[data-testid="side-c"]')).w, 256, "그대로")
+      await t.frames(2)
+      t.eq((await t.box('[data-testid="side-c"]')).w, 256, "그대로")
     },
     "메뉴 60개 · 긴 이름 — 판 안에서 스크롤 · 아래 자리가 남음 · 넘침 0":
       async (t) => {

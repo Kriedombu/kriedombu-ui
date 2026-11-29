@@ -19,7 +19,11 @@ const inBar = (t) =>
     const a = document.activeElement
     return `${a?.closest('[data-slot="sticky-bar-item"]')?.dataset.testid ?? ""}/${a?.dataset.slot ?? ""}`
   })
-const steady = (t) => t.wait(320)
+/** 펼침 · 접음 · 폭 바꿈 뒤 막대가 멈출 때까지 — 접는 칸의 움직임이 끝나고 막대 상자가 그림 틀 둘 동안 같을 때(시각을 세지 않는다) */
+const steady = async (t) => {
+  await t.still(FOLD)
+  await t.still(BAR)
+}
 /** 수량 칸(16)의 입력 · 늘림 단추 */
 const qty = (id) => `[data-testid="${id}"] input:not([type="hidden"])`
 const qtyMore = (id) => `[data-testid="${id}"] button[slot="increment"]`
@@ -141,7 +145,8 @@ export default [
           await t.$(qty("q0")).focus()
           for (let i = 0; i < 24; i++) {
             await t.page.keyboard.press("Tab")
-            await t.wait(60)
+            // 브라우저의 초점 스크롤 · 막대 위로 올림(page-vars — 초점 다음 그림 틀)이 끝난 뒤의 자리
+            await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const a = document.activeElement
               return a?.closest('[data-slot="sticky-bar"]') ||

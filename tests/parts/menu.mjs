@@ -1,6 +1,14 @@
 // 62 Popover · Menu — 명세 50의 시험 줄 · UC-62
 import { openAxe } from "../open-axe.mjs"
-import { focus, focusIs, gone, hydrated, named, num } from "../overlay-lib.mjs"
+import {
+  focus,
+  focusIs,
+  gone,
+  hydrated,
+  named,
+  num,
+  settle,
+} from "../overlay-lib.mjs"
 
 const MENU = '[role="menu"]'
 const POP = '[data-slot="popover"]'
@@ -16,7 +24,9 @@ const openMenu = async (t, id, key = "Enter") => {
   await t.$(`@${id}`).focus()
   await t.page.keyboard.press(key)
   await t.page.locator(MENU).waitFor()
-  await t.wait(200)
+  // 들어오는 움직임이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
+  await settle(t)
+  await t.still(PANEL)
 }
 /** 웹킷에서 react-aria의 판 자리 잡기가 내는 ResizeObserver 경고 — 그것 하나만 거른다(남은 것에 적음) */
 const quietResize = (t) =>

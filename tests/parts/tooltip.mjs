@@ -4,7 +4,11 @@ import { focus, gone, hydrated, num, openBy } from "../overlay-lib.mjs"
 
 const TIP = '[role="tooltip"]'
 const tips = (t) => t.page.locator(TIP).count()
-const tipShown = (t) => t.page.locator(TIP).first().waitFor({ timeout: 3000 })
+/** 풍선이 뜨고 들어오는 움직임(scale 0.9 + 4px · 0.15초)이 끝나 제자리에 멈출 때까지 */
+const tipShown = async (t) => {
+  await t.page.locator(TIP).first().waitFor({ timeout: 3000 })
+  await t.still(TIP)
+}
 const tipGone = (t) =>
   t.page.locator(TIP).first().waitFor({ state: "detached", timeout: 3000 })
 const at = async (t, id) => {
@@ -179,8 +183,9 @@ export default [
         await keyFocus(t, "r11")
         t.eq(await focus(t), "r11", "아래쪽 항목")
         await tipShown(t)
-        const a = await t.rect("@r11")
-        const p = await t.rect(TIP)
+        // 들어오는 움직임(scale 0.9 + 4px · 0.15초)과 막대 스크롤이 끝난 뒤의 자리
+        const a = await t.box("@r11")
+        const p = await t.box(TIP)
         t.ok(Math.abs(p.y + p.h / 2 - (a.y + a.h / 2)) < 2, "옆에 붙음")
       },
       "터치 — 뜨지 않고 단추의 일만(UC-63-07)": Object.assign(
@@ -247,7 +252,8 @@ export default [
           await hydrated(t, '[data-testid="long"]')
           await keyFocus(t, "long")
           await tipShown(t)
-          const p = await t.rect(TIP)
+          // 들어오는 동안(scale 0.9)은 폭이 작아 「320까지」가 맞아 버린다 — 다 들어온 뒤의 상자
+          const p = await t.box(TIP)
           t.ok(p.w <= 320.5, `${w} 폭`)
           t.ok(p.x >= 0 && p.right <= w, `${w} 화면 안`)
           t.eq(await t.overflow(), 0, `${w} 넘침`)

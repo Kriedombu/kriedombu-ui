@@ -105,7 +105,7 @@ export default {
         await start(t)
         for (const thick of [false, true]) {
           if (thick) {
-            await t.page.evaluate(() => window.scrollTo(0, 0))
+            await t.scrolledTo(0)
             await t.$("@toggle-thick").click()
             await t.page.waitForFunction(
               () =>
@@ -119,7 +119,8 @@ export default {
           const hidden = []
           const check = async (key) => {
             await t.page.keyboard.press(key)
-            await t.wait(40)
+            // 브라우저의 초점 스크롤 · 웹킷 보정의 밀기(page-vars — 초점 다음 그림 틀)가 끝난 뒤의 자리
+            await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const el = document.activeElement
               if (!el?.closest("[data-demo='long']")) return null
@@ -145,8 +146,8 @@ export default {
     "UC-108-05 머리글 안 칸에 초점 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
       async (t) => {
         await start(t)
-        await t.page.evaluate(() => window.scrollTo(0, 1200))
-        const y = await t.page.evaluate(() => scrollY)
+        // 내린 뒤 스크롤 · 머리글이 멈춘 자리에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
+        const { y } = await t.scrolledTo(1200)
         // 사람처럼 그 자리를 눌러 초점 — locator.click은 누르기 전에 스스로 스크롤해(붙은 요소도) 재는 값을 흐린다
         const box = await t.rect('[data-testid="header-search"] input')
         await t.page.mouse.click(box.x + 8, box.y + box.h / 2)
@@ -292,7 +293,7 @@ export default {
       await start(t)
       for (const thick of [false, true]) {
         if (thick) {
-          await t.page.evaluate(() => window.scrollTo(0, 0))
+          await t.scrolledTo(0)
           await t.$("@toggle-thick").click()
           await t.wait(150)
         }

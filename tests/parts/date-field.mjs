@@ -11,6 +11,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
+import { settle } from "../overlay-lib.mjs"
 
 const axe = readFileSync(
   createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
@@ -42,7 +43,9 @@ const panel = (t) => t.page.locator(".kui-date-popover")
 const open = async (t, id) => {
   await trigger(t, id).click()
   await panel(t).waitFor()
-  await t.wait(250)
+  // 들어오는 움직임이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
+  await settle(t)
+  await t.still(".kui-date-popover")
 }
 const cell = (t, text) =>
   panel(t).locator(
@@ -460,7 +463,7 @@ export default {
             await t.open({ density })
             t.eq(await t.overflow(), 0, `${w} ${density} 넘침`)
             await open(t, "cal")
-            const p = await panel(t).boundingBox()
+            const p = await t.box(panel(t))
             t.ok(p.x >= 0 && p.x + p.width <= w, `${w} ${density} 판`)
             t.eq(await t.overflow(), 0, `${w} ${density} 판 넘침`)
             t.ok(
