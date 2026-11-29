@@ -12,10 +12,12 @@
 // - 폭 「휴대폰 360」: 견본은 창을 그대로 두고 본문 상자(.main.m360)만 max-width 360으로 좁힌다(container query가 360을 본다).
 //   우리 쪽도 같게 — 창 1280 그대로, 견본 셸(.demo-page — 견본 .main과 같은 max-width · padding · container)만 360으로 좁히는 CSS를 붙인다
 // - 시계: 2026-11-27 10:00(+09:00)에 멈춤(page.clock) — 달력 · 남은 날처럼 오늘에 매인 그림이 날마다 달라지지 않게
-// - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) + 찍을 때 animations "disabled" · 글자 커서 감춤
+// - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) · 글자 커서 감춤(CSS)
 // - 글꼴: 두 쪽 모두 레포의 `pretendard` 패키지(가변 · 동적 서브셋)에서 — 견본 HTML은 글꼴을 품지 않고 「Pretendard Variable」을
 //   기기에서 찾으므로, 찍을 때 같은 CSS를 붙여 기기마다 달라지지 않게 한다. 찍기 전에 document.fonts.ready + 두 프레임
 // - 소수점 자리의 요소는 찍는 동안만 정수 화소 자리로 옮긴다(shot)
+// - 찍기: locator.screenshot과 같은 스크롤 · 정수 상자 · Page.captureScreenshot을 손으로 밟고, 그 사이에 쉼(찍기 앞 스크롤이 무엇을 굴렸으면
+//   SCROLL_REST_MS) + 다시 그리기(요소를 한 프레임 감췄다 되돌림)를 넣는다(capture — 60 pick-open 기준이 굽기마다 갈리던 것 · 2026-11-29)
 // - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게). 견본의 위 막대(.bar · 고정)는 감춘다 — 찍는 요소를 덮지 않게
 // - 견본의 밀도 · 테마 · 폭 · 모서리는 위 막대의 단추를 눌러 바꾼다(견본 앱이 뿌리에 data-d · data-tm · data-r을, 본문 상자에 m360을 적는다)
 // - 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 폭 CSS(위)
@@ -314,6 +316,91 @@ async function placeAt(locator, frac) {
   }, frac)
 }
 
+/** 찍기 직전에 요소를 한 번 다시 그리게 한다 — 한 프레임 감췄다(visibility) 되돌리고 settle.
+ *  sticky + backdrop-filter 막대(60 pick-open)는 스크롤 · 자리 옮김 뒤 옛 래스터를 옮겨 그린 그림과 새로 그린 그림이 굽기마다 갈렸고,
+ *  한 굽기 안에서는 4초 · 8장 내내 같은 값으로 굳었다(「연달아 두 장 같음」 대기로는 풀리지 않음 — 게이트 기록 2026-11-29).
+ *  스크롤이 가라앉은 뒤(capture의 쉼) 다시 그리게 하면 새로 그린 쪽 한 값으로 모인다. 두 쪽(기준 굽기 · 우리 그림)이 같은 법 */
+async function repaint(locator) {
+  await locator.evaluate(
+    (el) =>
+      new Promise((done) => {
+        const was = [
+          el.style.getPropertyValue("visibility"),
+          el.style.getPropertyPriority("visibility"),
+        ]
+        const hadStyle = el.hasAttribute("style")
+        el.style.setProperty("visibility", "hidden", "important")
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (was[0]) el.style.setProperty("visibility", was[0], was[1])
+            else el.style.removeProperty("visibility")
+            if (!hadStyle && !el.getAttribute("style"))
+              el.removeAttribute("style")
+            done()
+          })
+        )
+      })
+  )
+  await settle(locator.page())
+}
+
+const cdpOf = new WeakMap()
+
+/** 찍기 앞 스크롤이 무엇을 굴렸으면 이만큼(ms) 쉰 뒤 다시 그린다 — 잰 값(2026-11-29): 60 pick-open의 안쪽 칸이 굴러간 직후
+ *  100-200ms 동안은 다시 그려도 옛 그림이 나왔고(쉬지 않으면 첫 그림 96장 중 6장), 300ms 쉬면 96장 모두 새 그림 */
+export const SCROLL_REST_MS = 300
+
+/** 요소와 그 조상들 · 창의 스크롤 자리(글) — 찍기 앞 스크롤이 무엇을 굴렸는지 보려고 */
+const scrollState = (locator) =>
+  locator.evaluate((el) => {
+    const o = [`${scrollX},${scrollY}`]
+    for (let a = el; a; a = a.parentElement)
+      if (a.scrollTop || a.scrollLeft) o.push(`${a.scrollLeft},${a.scrollTop}`)
+    return o.join(" ")
+  })
+
+/** 요소 그림 — Playwright locator.screenshot(크로미엄)과 같은 값으로 찍되, 그 안의 스크롤과 찍기 사이에 쉼과 다시 그리기를 넣는다.
+ *  locator.screenshot은 찍기 바로 앞에 요소를 다시 스크롤해 보이게 하는데(60 pick-open은 그때마다 안쪽 칸이 굴러감), 그 직후에 찍으면
+ *  옛 래스터가 남은 그림과 새로 그린 그림이 굽기마다 갈렸다. 다시 그리기를 locator.screenshot 앞에 넣으면 pick-open 424장 중 1장,
+ *  스크롤 직후에 넣으면 72장 중 11장, 두 프레임(settle) 뒤에 넣으면 616장 중 1장이 옛 그림이었다(게이트 기록 2026-11-29). 그래서 같은 차례를 손으로 밟는다:
+ *  ① 스크롤해 보이게(locator.screenshot 안의 것과 같은 Playwright 스크롤) ② 무엇이 굴렀으면 SCROLL_REST_MS 쉼 + settle
+ *  ③ 다시 그리기(repaint) ④ 상자 + 창 스크롤로 문서 자리(Playwright와 같은 정수 상자 — enclosingIntRect)
+ *  ⑤ Page.captureScreenshot(창에 들어가면 창 밖 찍기 없음 · 배율 1 — scale "css" · 기기 배율 1). 움직임 끄기 · 글자 커서 감추기는 FREEZE_CSS가 이미 함 */
+async function capture(locator) {
+  const page = locator.page()
+  if (page.context().browser()?.browserType().name() !== "chromium")
+    throw new Error("그림 비교는 크로미엄에서만 찍는다(Page.captureScreenshot)")
+  const before = await scrollState(locator)
+  await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
+  if ((await scrollState(locator)) !== before)
+    await new Promise((r) => setTimeout(r, SCROLL_REST_MS))
+  await settle(page)
+  await repaint(locator)
+  const box = await locator.boundingBox({ timeout: SHOT_TIMEOUT })
+  if (!box || !box.width || !box.height)
+    throw new Error("찍을 요소가 보이지 않거나 크기가 0이다")
+  const view = page.viewportSize() ?? VIEWPORT
+  const fits = box.width <= view.width && box.height <= view.height
+  const [sx, sy] = await page.evaluate(() => [scrollX, scrollY])
+  const x = Math.floor(box.x + sx + 1e-3)
+  const y = Math.floor(box.y + sy + 1e-3)
+  const clip = {
+    x,
+    y,
+    width: Math.ceil(box.x + sx + box.width - 1e-3) - x,
+    height: Math.ceil(box.y + sy + box.height - 1e-3) - y,
+    scale: 1,
+  }
+  if (!cdpOf.has(page))
+    cdpOf.set(page, await page.context().newCDPSession(page))
+  const { data } = await cdpOf.get(page).send("Page.captureScreenshot", {
+    format: "png",
+    clip,
+    captureBeyondViewport: !fits,
+  })
+  return Buffer.from(data, "base64")
+}
+
 /** 요소 하나를 찍는다 — 소수점 자리에 놓인 요소는 찍는 동안만 정수 화소 자리로 옮긴다(translate로 소수 부분만).
  *  (예전 결함: 견본 50의 카드 높이 348.8이 아래 절을 모두 0.8px 밀어, 자르는 상자가 바깥으로 반올림돼 높이 +1px ·
  *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다.
@@ -367,12 +454,7 @@ export async function shot(locator, { frac } = {}) {
   })
   if (moved) await settle(page)
   try {
-    return await locator.screenshot({
-      animations: "disabled",
-      caret: "hide",
-      scale: "css",
-      timeout: SHOT_TIMEOUT,
-    })
+    return await capture(locator)
   } finally {
     if (moved === "translate")
       await locator.evaluate((el) => (el.style.translate = ""))
