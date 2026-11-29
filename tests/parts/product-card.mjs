@@ -220,9 +220,14 @@ export default [
                 .bottom,
               e.querySelector(".kui-product-buy").getBoundingClientRect().top,
             ])
-          t.near(buy - link, 8, 0.5, "링크와 값 구역 사이 8(배지 칸 없음)")
+          t.near(
+            buy - link,
+            4,
+            0.5,
+            "링크와 값 구역 사이 4(배지 칸 없음 · W2 판정 2-1)"
+          )
         },
-      "W2 판정 2 — 배지는 사진 안 오른쪽 위(8)에 세로로 쌓임(사이 4) · 누름을 받지 않음(눌러도 상품으로) · 배지 칸 없음(규격 → 가격 8) · 빈 배지 칸 없음":
+      "W2 판정 2 — 배지는 사진 안 오른쪽 위(8)에 세로로 쌓임(사이 4) · 누름을 받지 않음(눌러도 상품으로) · 배지 칸 없음(규격 → 가격 4 · 2-1) · 빈 배지 칸 없음":
         async (t) => {
           await t.open()
           const [photo, badges] = await t
@@ -267,17 +272,31 @@ export default [
             mid.top + mid.height / 2
           )
           await t.page.waitForFunction(() => location.hash === "#p-long")
-          // 규격 → 가격 8 — 가장 키 큰 카드(이름 두 줄)의 규격 줄 아래에서 값 줄 위까지
-          const [spec, price] = await t.$("@long").evaluate((e) => {
-            const subs = e.querySelectorAll(
-              ".kui-product-link .kui-product-sub"
-            )
-            return [
-              subs[subs.length - 1].getBoundingClientRect().bottom,
-              e.querySelector(".kui-product-price").getBoundingClientRect().top,
-            ]
-          })
-          t.near(price - spec, 8, 0.5, "규격 → 가격 8")
+          // 규격 → 가격 4 — 가장 키 큰 카드(이름 두 줄)의 규격 줄 아래에서 값 줄 위까지. 정보 글줄 사이(품번 → 이름 → 규격)와 같고 카드 줄 사이보다 좁다(W2 판정 2-1)
+          const [spec, price, lines, rowGap] = await t
+            .$("@long")
+            .evaluate((e) => {
+              const r = (x) => x.getBoundingClientRect()
+              const subs = e.querySelectorAll(
+                ".kui-product-link .kui-product-sub"
+              )
+              const name = e.querySelector(".kui-product-name")
+              const grid = e.closest(".kui-card-grid")
+              return [
+                r(subs[subs.length - 1]).bottom,
+                r(e.querySelector(".kui-product-price")).top,
+                [
+                  r(name).top - r(subs[0]).bottom,
+                  r(subs[subs.length - 1]).top - r(name).bottom,
+                ],
+                grid ? parseFloat(getComputedStyle(grid).rowGap) : null,
+              ]
+            })
+          t.near(price - spec, 4, 0.5, "규격 → 가격 4")
+          for (const [i, g] of lines.entries())
+            t.near(price - spec, g, 0.5, `규격 → 가격 = 글줄 사이 ${i}(${g})`)
+          if (rowGap !== null)
+            t.ok(price - spec < rowGap, `카드 줄 사이(${rowGap})보다 좁음`)
           // 배지 없는 카드 — 배지 칸이 그려지지 않음
           t.eq(
             await t
