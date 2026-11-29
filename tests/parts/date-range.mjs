@@ -195,7 +195,7 @@ export default {
         for (const i of [0, 1]) {
           await trig.nth(i).click()
           await panel.waitFor()
-          await t.wait(250)
+          await t.still(".kui-date-popover")
           t.eq(await panel.count(), 1, `${i} 하나`)
           for (const [d, off] of [
             ["3", "true"],

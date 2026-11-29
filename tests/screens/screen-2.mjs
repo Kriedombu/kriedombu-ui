@@ -139,8 +139,9 @@ export default {
         await begin(t)
         await t.open({ state: "many" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
-        await t.page.evaluate(() =>
-          window.scrollTo(0, document.body.scrollHeight)
+        // 끝까지 내리고 스크롤이 멈춘 뒤에 누른다(screen-1과 같은 도구 — 어드민 셸에는 줄어드는 머리글이 없어 스크롤만 본다)
+        await t.scrolledTo(
+          await t.page.evaluate(() => document.body.scrollHeight)
         )
         await hydrated(t, '[data-slot="pagination"] a')
         await t.page

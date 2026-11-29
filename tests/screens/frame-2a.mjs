@@ -124,7 +124,7 @@ export default {
             }
           })
           // 가리면 안 된다(WCAG 2.4.11) — 108의 값대로 이동 단추 + 12 위까지. 그 높이보다 큰 칸은 위쪽이 보이면 된다. 밀기는 다음 프레임(웹킷 보정)
-          if (r) await t.wait(50)
+          if (r) await t.still(":focus", { frames: 3 })
           const after = r
             ? await t.page.evaluate(() => {
                 const b = document.activeElement.getBoundingClientRect()

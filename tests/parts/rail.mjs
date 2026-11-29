@@ -6,23 +6,8 @@ const current = (t, id) =>
   dots(t, id).evaluateAll((els) =>
     els.findIndex((el) => el.getAttribute("aria-current") === "true")
   )
-/** 스크롤이 멈출 때까지 지켜본다 */
-const settle = (t, id) =>
-  t.$(list(id)).evaluate(
-    (el) =>
-      new Promise((ok) => {
-        let last = -1
-        let same = 0
-        const tick = () => {
-          if (el.scrollLeft === last) same++
-          else same = 0
-          last = el.scrollLeft
-          if (same > 5) ok()
-          else requestAnimationFrame(tick)
-        }
-        tick()
-      })
-  )
+/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 틀 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 빨강) */
+const settle = (t, id) => t.settledScroll(list(id), { frames: 6 })
 const scroll = (t, id) => t.$(list(id)).evaluate((el) => el.scrollLeft)
 
 export default [
@@ -300,10 +285,18 @@ export default [
             .evaluate((el) =>
               Math.min(el.clientWidth, el.scrollWidth - el.clientWidth)
             )
-          await t
+          // 「바로」 — 누른 그 evaluate 안에서(그림 틀이 지나기 전) 잰다. 붙임(scroll-snap)이 다음 틀에 옮기면 그 뒤에 재는 값이 흐려진다
+          const now = await t
             .$(q("r12", '[data-slot="rail-next"]'))
-            .evaluate((el) => el.click())
-          t.near(await scroll(t, "r12"), w, 2, "바로")
+            .evaluate((el) => {
+              el.click()
+              return el
+                .closest('[data-testid="r12"]')
+                .querySelector('[data-slot="rail-list"]').scrollLeft
+            })
+          t.near(now, w, 2, "바로")
+          // 멈춘 뒤에도 그 자리
+          t.near((await settle(t, "r12")).left, w, 2, "그 자리에 멈춤")
         },
         { context: { reducedMotion: "reduce" } }
       ),

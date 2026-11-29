@@ -3,25 +3,8 @@ import { axe } from "../axe.mjs"
 
 const link = (t, id, name) =>
   t.page.locator(`[data-testid="${id}"] a`, { hasText: name })
-/** 스크롤이 멈출 때까지 */
-const settle = (t) =>
-  t.page.waitForFunction(
-    () =>
-      new Promise((r) => {
-        let y = scrollY
-        let n = 0
-        const tick = () => {
-          if (scrollY === y) n++
-          else n = 0
-          y = scrollY
-          if (n > 6) r(true)
-          else requestAnimationFrame(tick)
-        }
-        tick()
-      }),
-    null,
-    { timeout: 5000 }
-  )
+/** 스크롤이 멈출 때까지 — 공용 t.settledScroll(문서 · 그림 틀 일곱 동안 같을 때 · 5초 넘으면 빨강). 약속을 돌려주는 판정을 waitForFunction에 넘기던 것을 바꿈 */
+const settle = (t) => t.settledScroll(null, { frames: 7 })
 const gap = (t, id) =>
   t.page.evaluate((h) => {
     const head = document

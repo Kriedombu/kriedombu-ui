@@ -1,5 +1,5 @@
 // 부품 시험의 도구 — 시험 파일(tests/parts/*.mjs)은 { slug, tests: { 이름: async (t) => {} } }를 기본으로 내보낸다
-// t = { page, engine, base, open(질의), $, rect, css, eq, ok, near, press, sees, name, role }
+// t = { page, engine, base, open(질의), $, rect, css, eq, ok, near, … } · 기다림은 조건으로: box · still · frames · settledScroll · scrolledTo(시각을 세지 않는다 — scripts/check-test-waits.mjs가 꼴 넷을 막는다)
 import { isDeepStrictEqual } from "node:util"
 
 export class Fail extends Error {}
@@ -20,13 +20,129 @@ export const near = (a, b, tol, what) => {
   if (Math.abs(a - b) > tol) throw new Fail(`${what}: ${a} ≠ ${b} (±${tol})`)
 }
 
+/**
+ * 쪽 안에서 그림 틀을 돌며 「조건이 될 때까지 다시 읽는다」(Playwright web-first assertion · expect.poll과 같은 생각 — 시각을 세지 않는다).
+ * 읽은 열쇠가 그림 틀 o.frames 번 잇달아 같고 o.kind의 조건이 맞으면 값을 돌려주고, o.timeout(ms)을 넘으면 실패한다(조용히 통과하지 않는다).
+ * 시계를 심은 쪽(page.clock)에서도 진짜 그림 틀 · 진짜 시각으로 돈다(__pwClock.builtins — 심은 시계는 requestAnimationFrame · Date를 바꾼다).
+ * locator.evaluate(fn, o)로 부르면 a가 그 요소, page.evaluate(fn, o)로 부르면 a가 o다(쪽 안으로 보내는 함수라 바깥 이름을 쓰지 않는다).
+ * waitForFunction에 약속을 돌려주는 판정을 넘기지 않는다 — 약속 자체가 참으로 셈해 그 약속이 false로 풀려도 다시 재지 않고 끝난다(playwright-core coreBundle waitForFunctionExpression)
+ */
+const settleInPage = (a, b) => {
+  const [handle, o] = b === undefined ? [null, a] : [a, b]
+  const B = globalThis.__pwClock?.builtins
+  const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
+  const now = () => (B?.Date ?? Date).now()
+  const end = now() + o.timeout
+  const find = () =>
+    handle ??
+    (o.q === ":focus"
+      ? document.activeElement
+      : o.q
+        ? document.querySelector(o.q)
+        : null)
+  // 그 요소나 감싼 것에 걸린 움직임 — 안쪽 막대 시계처럼 그 요소의 자리를 바꾸지 않는 것은 세지 않는다
+  const moving = (el) =>
+    document.getAnimations().some((x) => {
+      const on = x.effect?.target
+      return on instanceof Element && on.contains(el)
+    })
+  const read = () => {
+    if (o.kind === "frames") return { key: "", ok: true }
+    if (o.kind === "scroll") {
+      const el = find() ?? document.scrollingElement
+      if (!el) return { key: "없음", ok: false }
+      const v = { top: el.scrollTop, left: el.scrollLeft }
+      return { key: `${v.left},${v.top}`, ok: true, value: v }
+    }
+    if (o.kind === "page") {
+      // 문서 스크롤 · 머리글(80 StickyHeader)의 얇아짐 표시 · 머리글 안의 움직임
+      const heads = [...document.querySelectorAll('[data-slot="site-header"]')]
+      const flags = heads.map((h) => h.hasAttribute("data-scrolled"))
+      const quiet = heads.every(
+        (h) => !h.getAnimations({ subtree: true }).length
+      )
+      const want =
+        o.scrolled === undefined || flags.every((f) => f === o.scrolled)
+      return {
+        key: `${scrollX},${scrollY},${flags}`,
+        ok: quiet && want,
+        value: { x: scrollX, y: scrollY },
+      }
+    }
+    // box — 화면 기준 상자(문서 스크롤도 셈). 초점이 문서 몸에 있으면 문서 스크롤만 본다
+    const el = find()
+    if (!el) return { key: "없음", ok: false }
+    if (el === document.body || el === document.documentElement)
+      return { key: `몸 ${scrollX},${scrollY}`, ok: true, value: null }
+    const r = el.getBoundingClientRect()
+    const v = {
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+      width: r.width,
+      height: r.height,
+      right: r.right,
+      bottom: r.bottom,
+    }
+    return {
+      key: JSON.stringify([r.x, r.y, r.width, r.height]),
+      ok: !moving(el) && (o.empty || (r.width > 0 && r.height > 0)),
+      value: v,
+    }
+  }
+  return new Promise((done, fail) => {
+    let last = read()
+    let same = 0
+    raf(function tick() {
+      let r
+      try {
+        r = read()
+      } catch (e) {
+        return fail(e)
+      }
+      same = r.key === last.key ? same + 1 : 0
+      last = r
+      if (same >= o.frames && r.ok) return done(r.value ?? null)
+      if (now() > end)
+        return fail(
+          new Error(
+            `${o.what} — ${o.timeout}ms 안에 멈추지 않음(${o.kind} ${r.key}${r.ok ? "" : " · 조건 아님"})`
+          )
+        )
+      raf(tick)
+    })
+  })
+}
+
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   const at = path ?? `/parts/${slug}`
-  const $ = (s) =>
-    page
-      .locator(s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
-      .first()
+  const css = (s) => (s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
+  const $ = (s) => page.locator(css(s)).first()
+  /** 고르개 글(「@아이디」 · CSS · 「:focus」 = 초점 있는 것)이나 Locator에서 settleInPage를 돈다 */
+  const settle = (target, o) =>
+    target && typeof target === "object"
+      ? target.evaluate(settleInPage, o, { timeout: o.timeout + 1000 })
+      : page.evaluate(settleInPage, {
+          ...o,
+          q:
+            target == null
+              ? null
+              : target === ":focus"
+                ? ":focus"
+                : css(target),
+        })
+  const what = (target) =>
+    target && typeof target === "object" ? String(target) : (target ?? "문서")
+  /**
+   * 상자가 비지 않고(empty: true면 비어도 됨) 그림 틀 frames(기본 2) 동안 같으며, 그 요소나 감싼 것에 도는 움직임이 없을 때의 자리(화면 기준).
+   * 들어오는 움직임(창 · 서랍 · 풍선 · 메뉴 판 · 막대)의 첫 틀 값을 「다 들어온 값」으로 재지 않게 한다.
+   * 파이어폭스는 scaleY(0)인 막대의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29 · chart-bars) — 그래서 「비지 않음」이 기본.
+   * 파이어폭스는 칸 초점의 스크롤을 다음 그림 틀에 한다 — 초점 뒤에는 frames 3
+   */
+  const box = (target, { timeout = 5000, frames = 2, empty = false } = {}) =>
+    settle(target, { kind: "box", timeout, frames, empty, what: what(target) })
   return {
     page,
     engine,
@@ -35,6 +151,38 @@ export function tools({ page, engine, base, slug, path }) {
     ok,
     eq,
     near,
+    box,
+    /**
+     * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 그림 틀 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
+     * t.box와 같은 판정에 상자가 비어도 된다. 「:focus」는 초점 있는 것(Tab 뒤 브라우저 · 웹킷 보정의 밀기가 끝날 때까지)
+     */
+    still: async (target, opts = {}) => {
+      await box(target, { ...opts, empty: true })
+    },
+    /** 그림 틀 n개가 지날 때까지(기본 2) — 「다음 그림 틀에 하는 일」 뒤에 */
+    frames: (n = 2) =>
+      settle(null, { kind: "frames", timeout: 5000, frames: n, what: "틀" }),
+    /**
+     * 브라우저가 스스로 거는 스크롤(선택 · 초점 · 붙임 · 부드러운 굴림)이 끝난 뒤의 { top, left } — 그림 틀 frames(기본 2) 동안 같을 때.
+     * target이 없으면 문서. 파이어폭스는 select() 뒤 다음 그림 틀에 선택 끝을 보이게 굴린다(잼 2026-11-29 · text-area UC-14-05)
+     */
+    settledScroll: (target, { timeout = 5000, frames = 2 } = {}) =>
+      settle(target, { kind: "scroll", timeout, frames, what: what(target) }),
+    /**
+     * 문서를 y로 내리고(y가 null이면 내리지 않고) 스크롤 · 머리글이 멈출 때까지 — 머리글(80)이 줄어드는 움직임(0.2초 — 그동안 아래 내용이 16 올라감)이
+     * 끝나고 문서 스크롤이 그림 틀 frames 동안 같을 때. scrolled가 참 · 거짓이면 머리글의 얇아짐 표시가 그렇게 될 때까지도.
+     * 움직이는 동안 누르면 Playwright가 「자리 안 정함」으로 다시 시도하며 문서를 맨 위로 굴린다(부하에서 잼)
+     */
+    scrolledTo: async (y, { scrolled, timeout = 8000, frames = 2 } = {}) => {
+      if (y != null) await page.evaluate((v) => window.scrollTo(0, v), y)
+      return settle(null, {
+        kind: "page",
+        scrolled,
+        timeout,
+        frames,
+        what: `스크롤 ${y ?? "그대로"}`,
+      })
+    },
     open: async (query = {}) => {
       // 화면 주소에 이미 있는 값은 query가 덮는다
       const u = new URL(at, "http://x")
@@ -52,42 +200,6 @@ export function tools({ page, engine, base, slug, path }) {
         null,
         { timeout: 15000 }
       )
-    },
-    /**
-     * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 그림 틀 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
-     * 자리는 화면 기준이라 문서 스크롤도 셈(파이어폭스는 칸 초점의 스크롤을 다음 그림 틀에 함 — 그때는 frames 3).
-     * waitForFunction은 약속을 돌려주는 판정을 기다리지 않고 바로 지나가므로(잼 — 약속 자체가 참으로 셈) evaluate를 되풀이한다
-     */
-    still: async (s, { timeout = 5000, frames = 2 } = {}) => {
-      const sel = s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s
-      const end = Date.now() + timeout
-      for (;;) {
-        const ok = await page.evaluate(
-          ([q, n]) =>
-            new Promise((done) => {
-              const el = document.querySelector(q)
-              if (!el) return done(false)
-              const box = () => JSON.stringify(el.getBoundingClientRect())
-              const a = box()
-              let k = 0
-              requestAnimationFrame(function tick() {
-                if (box() !== a) return done(false)
-                if (++k < n) return requestAnimationFrame(tick)
-                done(
-                  // 그 요소나 감싼 것에 걸린 움직임 — 안쪽 막대 시계처럼 자리를 바꾸지 않는 것은 세지 않는다
-                  !document.getAnimations().some((x) => {
-                    const on = x.effect?.target
-                    return on instanceof Element && on.contains(el)
-                  })
-                )
-              })
-            }),
-          [sel, frames]
-        )
-        if (ok) return
-        if (Date.now() > end)
-          throw new Error(`${s} — ${timeout}ms 안에 움직임이 멈추지 않음`)
-      }
     },
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {

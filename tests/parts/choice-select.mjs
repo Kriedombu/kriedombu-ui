@@ -20,7 +20,8 @@ const opt = (n) => `.kui-list-panel .kui-option >> nth=${n}`
 const open = async (t, id) => {
   await t.$(trig(id)).click()
   await t.page.locator(panel).waitFor()
-  await t.wait(200)
+  // 나타나는 움직임이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  await t.still(panel)
 }
 const closed = async (t) => {
   await t.page.locator(panel).waitFor({ state: "detached", timeout: 3000 })
@@ -492,7 +493,7 @@ const select = {
         await closed(t)
         await t.$("@sort-roomy").click()
         await t.page.getByRole("menu").waitFor()
-        await t.wait(300)
+        await t.still('[role="menu"]')
         t.eq((await t.rect(".kui-menu-item")).h, 48, "정렬 메뉴 줄 48")
       },
     "UC-31-13 폼 값은 value · 처음 값 · 폼 동작": async (t) => {

@@ -6,7 +6,6 @@ import {
   destinationCheck,
   historyLength,
   hydrated,
-  scrolledTo,
   stateTests,
   until,
 } from "./_lib.mjs"
@@ -42,9 +41,12 @@ export default {
         await t.$('[data-testid="filter-drawer-box"] button').click()
         const dlg = t.page.getByRole("dialog")
         await dlg.waitFor()
-        const d = await dlg.boundingBox()
-        t.ok(
-          d.x + d.width >= (await t.page.viewportSize()).width - 1,
+        // 오른쪽에서 들어오는 동안에도 「오른쪽 끝 ≥ 화면 − 1」은 맞다 — 다 들어온 뒤의 자리(오른쪽 끝 = 화면 ±1)를 잰다
+        const d = await t.box(dlg)
+        t.near(
+          d.x + d.width,
+          (await t.page.viewportSize()).width,
+          1,
           "오른쪽 서랍"
         )
         t.ok((await dlg.textContent()).includes("24개 보기"), "결과 단추 글")
@@ -134,8 +136,10 @@ export default {
       await hydrated(t, '[data-slot="pagination"] a')
       // 글꼴이 늦게 와 머리글 높이(scroll-padding-top)가 바뀌지 않게
       await t.page.evaluate(() => document.fonts.ready)
-      await t.page.evaluate(() =>
-        window.scrollTo(0, document.body.scrollHeight)
+      // 끝까지 내리고 머리글이 다 줄어든 뒤에 누른다 — 줄어드는 0.2초 동안 누르면 번호의 자리가 16 옮겨 간다
+      await t.scrolledTo(
+        await t.page.evaluate(() => document.body.scrollHeight),
+        { scrolled: true }
       )
       await t.page
         .locator('[data-slot="pagination"] a', { hasText: "2" })
@@ -209,7 +213,7 @@ export default {
           "칩"
         )
         await hydrated(t, `${CARDS} a`)
-        await scrolledTo(t, 300)
+        await t.scrolledTo(300, { scrolled: true })
         const at = await t.page.evaluate(() => scrollY)
         await t.page.locator(`${CARDS} a`).first().click()
         await t.page.waitForURL(/\/screens\/products\/p\d+/)
@@ -246,6 +250,16 @@ export default {
       await t.page.getByRole("dialog").waitFor()
       await t.page.keyboard.press("Escape")
       await t.page.getByRole("dialog").waitFor({ state: "detached" })
+      // 초점 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 빨강(잼 2026-11-29: chromium 6번째 바퀴에서 떨어진 직후 읽어 빨강)
+      await t.page
+        .waitForFunction(
+          () =>
+            document.activeElement ===
+            document.querySelector('[data-testid="filter-drawer-box"] button'),
+          null,
+          { timeout: 5000 }
+        )
+        .catch(() => {})
       t.ok(
         await btn.evaluate((b) => b === document.activeElement),
         "초점이 필터 단추"

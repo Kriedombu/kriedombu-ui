@@ -440,7 +440,8 @@ export default [
             "『OR-1124-02』 줄 메뉴",
             "메뉴 이름"
           )
-          await t.wait(150)
+          // 들어오는 움직임(scale)이 끝난 뒤의 줄 높이 — 늦음 주입(움직임 4배 느리게)에서 46으로 잼
+          await t.still('[role="menu"]')
           t.eq(await focusedText(t), "상세 보기", "첫 항목")
           t.eq(
             await t.page
@@ -803,7 +804,7 @@ export default [
             await t.page.locator(trig).scrollIntoViewIfNeeded()
             await t.page.locator(trig).click()
             await t.page.locator('[role="menu"]').waitFor()
-            await t.wait(200)
+            await t.still('[role="menu"]')
             const m = await t.rect('[role="menu"]')
             t.ok(m.x >= 0 && m.right <= 360, `메뉴가 화면 안 ${m.x} ${m.right}`)
             t.eq(await t.overflow(), 0, "넘침")

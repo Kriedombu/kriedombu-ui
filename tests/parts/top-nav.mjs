@@ -4,14 +4,7 @@ import { axe } from "../axe.mjs"
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
-/** 머리글이 얇아지며 브라우저의 스크롤 고정(overflow-anchor)이 자리를 16만큼 당길 수 있다 — 자리 대신 사건이 지나기를 기다린다 */
-const scrollTo = async (t, y) => {
-  await t.page.evaluate((v) => window.scrollTo(0, v), y)
-  await t.page.evaluate(
-    () =>
-      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-  )
-}
+/** 머리글이 얇아지며 브라우저의 스크롤 고정(overflow-anchor)이 자리를 16만큼 당길 수 있다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로 */
 /** 문턱 시험 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
 const exact = async (t, y) => {
   await t.page.evaluate((v) => {
@@ -42,12 +35,8 @@ export default {
         await exact(t, 64)
         t.eq(await scrolled(t), null, "64 그대로")
         await exact(t, 65)
-        await t.page.waitForFunction(() =>
-          document
-            .querySelector('[data-testid="header"]')
-            .hasAttribute("data-scrolled")
-        )
-        await t.wait(350)
+        // 얇아지는 움직임(0.2초)이 끝난 뒤에 되돌림 문턱을 잰다
+        await t.scrolledTo(null, { scrolled: true })
         await exact(t, 9)
         t.eq(await scrolled(t), "", "9 얇은 채")
         await exact(t, 8)
@@ -57,13 +46,7 @@ export default {
               .querySelector('[data-testid="header"]')
               .hasAttribute("data-scrolled")
         )
-        await scrollTo(t, 300)
-        await t.page.waitForFunction(() =>
-          document
-            .querySelector('[data-testid="header"]')
-            .hasAttribute("data-scrolled")
-        )
-        await t.wait(350)
+        await t.scrolledTo(300, { scrolled: true })
         t.eq((await inner(t)).h, 40, "얇은 40")
         t.eq(
           await t.css("@header", "border-bottom-color"),
@@ -88,13 +71,7 @@ export default {
       ]) {
         await t.open({ density: d })
         t.eq((await inner(t)).h, a, `${d} 평소`)
-        await scrollTo(t, 400)
-        await t.page.waitForFunction(() =>
-          document
-            .querySelector('[data-testid="header"]')
-            .hasAttribute("data-scrolled")
-        )
-        await t.wait(350)
+        await t.scrolledTo(400, { scrolled: true })
         t.eq((await inner(t)).h, b, `${d} 얇음`)
       }
     },
@@ -265,8 +242,9 @@ export default {
         await trig.click()
         const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
         await dlg.waitFor()
-        const box = await dlg.boundingBox()
-        t.ok(box.x <= 1, "왼쪽")
+        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 자리(x = 0 ±1)를 잰다
+        const box = await t.box(dlg)
+        t.near(box.x, 0, 1, "왼쪽")
         t.near(box.width, Math.min(288, 375 * 0.85), 1, "폭")
         const rows = dlg.locator("nav a")
         const r0 = await rows.nth(0).boundingBox()
@@ -362,12 +340,7 @@ export default {
       )
       t.eq(h, (await t.rect("@header")).h, "변수")
       await t.page.goto(`${t.base}/parts/top-nav#end`, { waitUntil: "load" })
-      await t.page.waitForFunction(() =>
-        document
-          .querySelector('[data-testid="header"]')
-          ?.hasAttribute("data-scrolled")
-      )
-      await t.wait(350)
+      await t.scrolledTo(null, { scrolled: true })
       const h2 = await t.page.evaluate(() =>
         parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue(
@@ -386,6 +359,8 @@ export default {
         await t.$("@b-13").focus()
         for (let i = 0; i < 14; i++) {
           await tab(t, "Shift+")
+          // 브라우저의 초점 스크롤 · 웹킷 보정의 밀기(page-vars — 초점 다음 그림 틀)가 끝난 뒤의 자리
+          await t.still(":focus", { frames: 3 })
           const r = await t.page.evaluate(() => {
             const el = document.activeElement
             const head = document.querySelector('[data-testid="header"]')
@@ -398,10 +373,8 @@ export default {
           })
           if (r !== null) t.ok(r >= -0.5, `가림 ${r}`)
         }
-        await scrollTo(t, 500)
         // 머리글이 얇아지는 200ms 동안 스크롤 고정이 자리를 당긴다 — 끝난 뒤의 자리에서
-        await t.wait(400)
-        const y0 = await t.page.evaluate(() => scrollY)
+        const { y: y0 } = await t.scrolledTo(500, { scrolled: true })
         await t.$('[data-testid="cart"] a').focus()
         t.eq(
           await t.page.evaluate(() =>
@@ -410,13 +383,12 @@ export default {
           true,
           "표시"
         )
-        await t.wait(200)
-        t.near(await t.page.evaluate(() => scrollY), y0, 1, "끌지 않음")
+        // 끌었다면 초점 다음 그림 틀(page-vars)에 — 그 틀이 지나고 스크롤이 멈춘 자리
+        await t.frames(2)
+        t.near((await t.settledScroll()).top, y0, 1, "끌지 않음")
         // Tab으로 머리글에 들어와도 같다
         await t.$("@b-0").focus()
-        await t.page.evaluate(() => window.scrollTo(0, 600))
-        await t.wait(400)
-        const y1 = await t.page.evaluate(() => scrollY)
+        const { y: y1 } = await t.scrolledTo(600, { scrolled: true })
         await t.$('[data-testid="quote"] a').focus()
         await tab(t)
         t.eq(
@@ -428,8 +400,8 @@ export default {
           "장바구니",
           "머리글 안 다음 칸"
         )
-        await t.wait(200)
-        t.near(await t.page.evaluate(() => scrollY), y1, 1, "Tab도 끌지 않음")
+        await t.frames(2)
+        t.near((await t.settledScroll()).top, y1, 1, "Tab도 끌지 않음")
       },
     "움직임 줄이기 — 전환 없음": Object.assign(
       async (t) => {

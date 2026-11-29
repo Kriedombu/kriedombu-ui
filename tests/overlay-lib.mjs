@@ -73,14 +73,14 @@ export async function shown(t, slot) {
   }
   await settle(t)
 }
-/** 열고 닫는 움직임이 끝날 때까지 */
+/** 열고 닫는 움직임이 끝날 때까지 — 가림막 · 창 · 서랍 · 뜨는 판(메뉴 · 달력 포함) · 풍선(63 — 들어올 때 scale 0.9 + 4px 0.15초) */
 export async function settle(t) {
   await t.page.waitForFunction(
     () =>
       !document.querySelector("[data-entering], [data-exiting]") &&
       [
         ...document.querySelectorAll(
-          ".kui-backdrop, .kui-dialog-container, .kui-sheet, .kui-popover"
+          ".kui-backdrop, .kui-dialog-container, .kui-sheet, .kui-popover, .kui-tooltip"
         ),
       ].every((el) => !el.getAnimations().length),
     null,

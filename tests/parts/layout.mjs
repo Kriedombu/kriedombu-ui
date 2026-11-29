@@ -322,7 +322,7 @@ const pageVars = {
       await t.open()
       for (const thin of [false, true]) {
         if (thin) {
-          await t.page.evaluate(() => window.scrollTo(0, 0))
+          await t.scrolledTo(0)
           await t.$("@toggle-thin").click()
           await t.wait(150)
         }

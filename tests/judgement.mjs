@@ -212,7 +212,9 @@ async function act(t, step) {
     // 앞의 누름이 처리되기 전에 — 기다리지 않고 잇달아 보낸다
     const el = await ready(step.연타)
     await el.scrollIntoViewIfNeeded()
-    const box = await el.boundingBox()
+    // 스크롤 · 머리글(80)이 멈추고 그 요소가 움직이지 않을 때의 자리 — 움직이는 중의 좌표를 누르면 옆을 누른다
+    await t.scrolledTo(null)
+    const box = await t.box(el)
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
     for (let i = 0; i < step.번; i++) await page.mouse.click(x, y)
     return
@@ -303,6 +305,9 @@ export async function runRow(t, row) {
     const end =
       Date.now() + (check.기다림 ?? Number(process.env.JUDGE_WAIT ?? 4000))
     let got
+    let prev
+    let read = false
+    let still = false
     for (;;) {
       try {
         got = await observe(t, check)
@@ -310,9 +315,18 @@ export async function runRow(t, row) {
         if (e instanceof Fail) throw e
         got = `(못 읽음: ${String(e.message).split("\n")[0].slice(0, 120)})`
       }
-      if (matches(got, check, mem) || Date.now() > end) break
+      // 「기억」은 바뀌는 중의 첫 값을 남기지 않는다 — 0.1초 사이 두 번 같을 때(멈춘 값)를 남긴다(expect.poll처럼 다시 읽음 · 심은 시계와 상관없는 실제 시간)
+      still = read && isDeepStrictEqual(got, prev)
+      prev = got
+      read = true
+      if ("기억" in check ? still : matches(got, check, mem)) break
+      if (Date.now() > end) break
       await t.page.waitForTimeout(100)
     }
+    if ("기억" in check && !still)
+      wrong.push(
+        `기억 ${JSON.stringify(Object.values(check)[0])}: 값이 멈추지 않음 ${JSON.stringify(got)}`
+      )
     // 「최대」는 판정(넘지 않음)을 남긴다 — 0과 1이 엔진 · 때에 따라 갈려도 같은 결과로 맞댄다
     if ("기억" in check) mem[check.기억] = got
     seen.push("최대" in check ? matches(got, check) : got)

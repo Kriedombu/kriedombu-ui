@@ -47,7 +47,21 @@ const press = async (t, s) => {
   await t.$(s).click()
   await away(t)
 }
-const settle = (t) => t.wait(500)
+/**
+ * 토스트가 뜨고 들어오는 · 쌓이는 움직임이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 그림 틀 둘 동안 같고 그것이나 감싼 것에 도는 움직임이 없을 때,
+ * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 막대(긴 움직임)는 토스트의 자리를 바꾸지 않아 세지 않는다.
+ * 시각을 세지 않는다 — 고정 0.5초는 부하에서 들어오는 중에 쟀다
+ */
+const settle = async (t) => {
+  await t.page.locator(LIVE).first().waitFor()
+  let n = -1
+  for (;;) {
+    const els = await t.page.locator(LIVE).all()
+    for (const el of els) await t.still(el)
+    if (els.length === n) return
+    n = els.length
+  }
+}
 
 const closesIn = (key, title, extra) =>
   Object.assign(
@@ -642,7 +656,7 @@ export default [
             await t.open({ look })
             for (const k of ["@ko", "@en"]) {
               await t.$(k).click()
-              await t.wait(600)
+              await settle(t)
               const at = `${w} ${look} ${k}`
               const r = await t.rect('[data-slot="toast-region"]')
               t.near(r.w, box, 0.6, `${at} 폭`)
@@ -696,7 +710,8 @@ export default [
           )
           t.eq(await count(t, ".kui-toast-description"), 0, "제목만")
           await press(t, "@burst-3")
-          await t.wait(900)
+          // 셋째가 들어오고 넘친 것이 가려지는 움직임까지 끝난 뒤에 센다
+          await settle(t)
           t.eq(await count(t, `${LIVE}:not([data-hidden])`), 2, "둘까지")
           const ys = await t.page
             .locator(`${LIVE}:not([data-hidden]) .kui-toast-pill`)
@@ -755,7 +770,8 @@ export default [
         t.near(r.bottom, 900 - 16 - 56, 1, "16 + 56")
         t.near(parseFloat(await h()), r.h, 1, "토스트 높이")
         await press(t, "@full")
-        await t.wait(700)
+        // 둘째가 들어와 앞의 것이 접히는 움직임까지 끝난 뒤
+        await settle(t)
         const front = await t.rect(`${TOAST}[data-frontmost]`)
         t.near(parseFloat(await h()), front.h + 12, 1, "접힌 둘")
         await press(t, "@clear")

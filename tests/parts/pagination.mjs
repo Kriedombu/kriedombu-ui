@@ -262,8 +262,7 @@ export default [
         await t.open({ page: "5" })
         const six = `${wide("live")} a[aria-label="6 페이지"]`
         await hydrated(t, six)
-        await t.page.evaluate(() => window.scrollTo(0, 400))
-        const y = await t.page.evaluate(() => scrollY)
+        const { y } = await t.scrolledTo(400)
         const pop = t.page.context().waitForEvent("page")
         await t.page.locator(six).click({ modifiers: ["ControlOrMeta"] })
         const other = await pop
@@ -284,6 +283,7 @@ export default [
             const r = document.querySelector(s).getBoundingClientRect()
             window.scrollTo(0, scrollY + r.top - 240)
           }, six)
+          await t.scrolledTo(null)
           t.ok(
             (await t.rect('[data-testid="list"]')).y < 0,
             "목록 맨 위가 위로 올라감"
@@ -302,10 +302,10 @@ export default [
           t.ok(top >= pad - 2 && top <= pad + 24, `목록 맨 위로 ${top}/${pad}`)
           // 맨 위가 보이면 그대로 — 0이 아닌 자리에서(문서 맨 위로 옮겨지지 않음)
           await t.page.setViewportSize({ width: 1280, height: 1000 })
-          await t.page.evaluate(() => window.scrollTo(0, 0))
+          await t.scrolledTo(0)
           const listY = (await t.rect('[data-testid="list"]')).y
           const y0 = Math.max(1, Math.floor((listY - pad) / 2))
-          await t.page.evaluate((y) => window.scrollTo(0, y), y0)
+          await t.scrolledTo(y0)
           t.ok((await t.rect('[data-testid="list"]')).y >= pad, "맨 위가 보임")
           await t.page
             .locator(`${wide("live")} a[aria-label="7 페이지"]`)

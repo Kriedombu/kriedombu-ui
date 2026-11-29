@@ -20,8 +20,8 @@ const val = (t, id) => t.$(box(id)).inputValue()
 const out = (t, id = "base") => t.$(`@${id}-value`).textContent()
 const opened = async (t) => {
   await t.page.locator(panel).waitFor({ timeout: 3000 })
-  // 나타나는 움직임(0.15초)이 끝난 뒤
-  await t.wait(250)
+  // 나타나는 움직임(0.15초)이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  await t.still(panel)
 }
 const closed = (t) =>
   t.page.locator(panel).waitFor({ state: "detached", timeout: 3000 })

@@ -17,6 +17,8 @@ const icons = (page, id) =>
 const open = async (t, id) => {
   await t.$(`@${id}`).click()
   await t.page.getByRole("menu").waitFor()
+  // 나타나는 움직임이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  await t.still('[role="menu"]')
 }
 const row = (t, name) => t.page.getByRole("menuitemradio", { name })
 const closed = (t) => t.page.getByRole("menu").waitFor({ state: "detached" })

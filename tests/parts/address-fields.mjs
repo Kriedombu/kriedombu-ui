@@ -154,10 +154,11 @@ export default {
         t.ok(Number(await t.$("@a-preloads").textContent()) >= 1, "preload")
         for (const k of ["Enter", "Space"]) {
           await input(t, "a", "zip").focus()
-          const y = await t.page.evaluate(() => scrollY)
+          // 초점이 건 스크롤(파이어폭스는 다음 그림 틀)이 끝난 자리 → 창이 뜬 뒤 스크롤이 멈춘 자리
+          const { top: y } = await t.settledScroll(null, { frames: 3 })
           await t.page.keyboard.press(k)
           await dialog(t).waitFor()
-          t.eq(await t.page.evaluate(() => scrollY), y, `${k} 스크롤`)
+          t.eq((await t.settledScroll()).top, y, `${k} 스크롤`)
           await t.$("@dismiss").click()
           await t.wait(200)
         }

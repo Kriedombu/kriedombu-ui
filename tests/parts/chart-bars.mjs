@@ -18,41 +18,19 @@ const bars = (t, id) =>
 const opacities = async (t, id) => (await bars(t, id)).map((b) => b[0])
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
 /**
- * 막대 i의 자리(화면 기준) — 상자가 비지 않고 그림 틀 둘 동안 같으며 막대를 감싼 것에 도는 움직임이 없을 때 한 evaluate 안에서 잰다(최대 300틀).
+ * 막대 i의 자리(화면 기준) — 공용 t.box(상자가 비지 않고 그림 틀 둘 동안 같으며 막대를 감싼 것에 도는 움직임이 없을 때 · 5초 넘으면 빨강).
  * 파이어폭스는 scaleY(0)인 막대(들어오는 움직임의 첫 틀 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29: 시각 0에 멈춘 움직임에서
  * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 자리를 누르면 칸 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
  */
 const barBox = (t, id, i) =>
-  t.page
-    .locator(q(id, ".kui-chart-bar"))
-    .nth(i)
-    .evaluate(
-      (el) =>
-        new Promise((done, fail) => {
-          const box = () => {
-            const r = el.getBoundingClientRect()
-            return { x: r.x, y: r.y, width: r.width, height: r.height }
-          }
-          let last = JSON.stringify(box())
-          let same = 0
-          let k = 0
-          requestAnimationFrame(function tick() {
-            const b = box()
-            const now = JSON.stringify(b)
-            same = now === last ? same + 1 : 0
-            last = now
-            const moving = document.getAnimations().some((x) => {
-              const on = x.effect?.target
-              return on instanceof Element && on.contains(el)
-            })
-            if (same >= 2 && !moving && b.width > 0 && b.height > 0)
-              return done(b)
-            if (++k >= 300)
-              return fail(new Error(`막대 자리가 멈추지 않음 ${now}`))
-            requestAnimationFrame(tick)
-          })
-        })
-    )
+  t.box(t.page.locator(q(id, ".kui-chart-bar")).nth(i))
+/** 다 들어온 뒤의 막대 폭 — 들어오는 동안(0 · 0×0)의 폭으로 「최대 28」을 재면 맞아 버린다 */
+const barWidths = async (t, id) => {
+  const n = await t.page.locator(q(id, ".kui-chart-bar")).count()
+  const w = []
+  for (let i = 0; i < n; i++) w.push((await barBox(t, id, i)).width)
+  return w
+}
 /** 막대 i의 가운데에 마우스를 올린다 */
 const hoverBar = async (t, id, i) => {
   const b = await barBox(t, id, i)
@@ -79,9 +57,10 @@ export default {
           "한 색"
         )
         t.eq(b[0][1], await t.token("@weeks", "accent"), "accent")
+        const w = await barWidths(t, "weeks")
         t.ok(
-          b.every((x) => x[2] <= 28.1),
-          `최대 28 ${b.map((x) => x[2])}`
+          w.every((x) => x <= 28.1),
+          `최대 28 ${w}`
         )
         const d = await t.$(q("weeks", ".kui-chart-bar")).getAttribute("d")
         t.ok(/^M[\d.]+,[\d.]+V[\d.]+Q/.test(d), "위 모서리 곡선")
@@ -338,9 +317,9 @@ export default {
         (await t.page.locator(q("zero", "[data-tick] line")).count()) > 1,
         "격자"
       )
-      const one = await bars(t, "one")
+      const one = await barWidths(t, "one")
       t.eq(one.length, 1, "한 칸")
-      t.near(one[0][2], 28, 0.01, "한 칸도 28")
+      t.near(one[0], 28, 0.01, "한 칸도 28")
       await ready(t, "hundred")
       const labels = await t.page
         .locator(q("hundred", "text[data-label]"))
