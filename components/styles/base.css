@@ -61,6 +61,13 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    /* 펼침 안(details의 ::details-content)은 ::before · ::after가 아니라 위 규칙이 닿지 않는다 — 따로 둔다(모르는 가상 요소가 섞이면 규칙 묶음 전체가 버려지므로 한 규칙에 넣지 않는다 · W2 판정 2-2) */
+    [data-slot] ::details-content,
+    [data-slot]::details-content {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   @media print {
     [data-print-hide] {

@@ -1,4 +1,6 @@
 // 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 시험 줄과 유즈케이스
+import { foldMotion, foldSettled } from "../lib.mjs"
+
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const reduced = (f) =>
   Object.assign(f, { context: { reducedMotion: "reduce" } })
@@ -13,6 +15,8 @@ const trig = (t, group, name) =>
   t.page
     .locator(`[data-testid="${group}"]`)
     .getByRole("button", { name, exact: true })
+const DIV = '[data-testid="divided"]'
+const divItem = (n) => `${DIV} .kui-faq-item:nth-child(${n}) details`
 const shown = (t, sel) =>
   t.page
     .locator(sel)
@@ -214,6 +218,175 @@ export default [
             await s.last().evaluate((e) => getComputedStyle(e).opacity),
             "0.5",
             "0.5"
+          )
+        },
+      "W2 판정 2-2 divided — 테두리 · 바탕 없음 · 묶음 사이에만 선 · 머리 600 · 머리 48 · 좌우 0 · 펼친 안 아래 16 · 초점 바깥 2":
+        async (t) => {
+          await t.open()
+          const sep = await t.token(DIV, "separator")
+          const look = await t.$(DIV).evaluate((g) =>
+            [...g.querySelectorAll("details")].map((d) => {
+              const c = getComputedStyle(d)
+              return [
+                c.borderTopWidth,
+                c.borderTopColor,
+                c.borderRightWidth,
+                c.borderBottomWidth,
+                c.borderLeftWidth,
+                c.backgroundColor,
+                c.borderTopLeftRadius,
+              ]
+            })
+          )
+          const none = ["0px", "0px", "0px", "rgba(0, 0, 0, 0)", "0px"]
+          t.eq(
+            look.map(([w, c, ...r]) => [w, w === "0px" ? null : c, ...r]),
+            [
+              ["0px", null, ...none],
+              ["1px", sep, ...none],
+              ["1px", sep, ...none],
+            ],
+            "첫 묶음 위 선 없음 · 사이만 1px separator · 테두리 · 바탕 · 모서리 없음"
+          )
+          t.eq(
+            await t.$(DIV).evaluate((g) => getComputedStyle(g).rowGap),
+            "0px",
+            "묶음 사이 틈 0"
+          )
+          const s = t.page.locator(`${DIV} summary`).first()
+          t.eq(
+            await s.evaluate((e) => [
+              getComputedStyle(e.querySelector(".kui-faq-title")).fontWeight,
+              getComputedStyle(e).paddingLeft,
+              getComputedStyle(e).paddingRight,
+            ]),
+            ["600", "0px", "0px"],
+            "머리 600 · 좌우 0"
+          )
+          t.ok((await s.boundingBox()).height >= 48, "머리 48")
+          t.eq(
+            await t
+              .$(DIV)
+              .locator(".kui-faq-body")
+              .first()
+              .evaluate((e) => [
+                getComputedStyle(e).paddingTop,
+                getComputedStyle(e).paddingBottom,
+                getComputedStyle(e).borderTopWidth,
+              ]),
+            ["0px", "16px", "0px"],
+            "펼친 안 위 0 · 아래 16 · 위 선 없음"
+          )
+          await s.focus()
+          await t.page.keyboard.press("Shift+Tab")
+          await tab(t)
+          t.eq(
+            await s.evaluate((e) => getComputedStyle(e).outlineOffset),
+            "2px",
+            "초점 바깥 2"
+          )
+        },
+      "W2 판정 2-2 divided — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 움직임(75ms 지점이 처음과 끝 사이)":
+        async (t) => {
+          await t.open()
+          const sel = divItem(2)
+          await t.page.waitForFunction(
+            (q) =>
+              Object.keys(document.querySelector(q)).some((k) =>
+                k.startsWith("__react")
+              ),
+            `${sel} > summary`
+          )
+          const o = await foldMotion(t.page, sel)
+          t.eq([o.open, o.closing], [true, false], "누르면 바로 open")
+          t.eq(
+            o.props,
+            ["height", "opacity", "transform"],
+            "높이 · 투명도 · 꺾쇠가 함께"
+          )
+          t.eq([o.now.h, o.now.op, o.now.deg], [0, 0, 0], "처음 높이 0 · 투명")
+          t.ok(
+            o.mid.h > 0 && o.mid.h < o.body,
+            `75ms 높이 ${o.mid.h} — 0과 ${o.body} 사이`
+          )
+          t.ok(o.mid.op > 0 && o.mid.op < 1, `75ms 투명도 ${o.mid.op}`)
+          t.ok(o.mid.deg > 0 && o.mid.deg < 180, `75ms 꺾쇠 ${o.mid.deg}도`)
+          const end = await foldSettled(t.page, sel)
+          t.eq(
+            [end.open, end.h, end.style],
+            [true, end.body, null],
+            "끝 — 내용 높이 · 남은 style 없음"
+          )
+          const c = await foldMotion(t.page, sel)
+          t.eq([c.open, c.closing], [true, true], "접는 중에는 open 그대로")
+          t.ok(
+            c.mid.h > 0 && c.mid.h < c.now.h,
+            `접는 75ms 높이 ${c.mid.h} — ${c.now.h}와 0 사이`
+          )
+          t.ok(
+            c.mid.deg > 0 && c.mid.deg < 180,
+            `접는 75ms 꺾쇠 ${c.mid.deg}도`
+          )
+          t.eq((await foldSettled(t.page, sel)).open, false, "끝 — 접힘")
+          t.eq(
+            await t.page
+              .locator(`${sel} > summary`)
+              .evaluate((e) => [
+                getComputedStyle(e.nextElementSibling).transitionDuration,
+                getComputedStyle(e.querySelector(".kui-fold-chevron"))
+                  .transitionDuration,
+              ]),
+            ["0.15s, 0.15s", "0.15s, 0.15s"],
+            "펼친 안 · 꺾쇠 150ms"
+          )
+        },
+      "W2 판정 2-2 divided — 움직임 줄이기면 바로 펼치고 접음": reduced(
+        async (t) => {
+          await t.open()
+          const sel = divItem(2)
+          await t.page.waitForFunction(
+            (q) =>
+              Object.keys(document.querySelector(q)).some((k) =>
+                k.startsWith("__react")
+              ),
+            `${sel} > summary`
+          )
+          const o = await foldMotion(t.page, sel)
+          t.eq(o.open, true, "펼침")
+          t.eq(o.now.h, o.body, "누른 그때 다 펼침")
+          t.eq(o.now.op, 1, "투명도 1")
+          const c = await foldMotion(t.page, sel)
+          t.eq([c.open, c.closing], [false, false], "누른 그때 접힘")
+        }
+      ),
+      "W2 판정 2-2 divided — 자바스크립트 없이 눌러서 열림": noJs(async (t) => {
+        await t.page.goto(`${t.base}/parts/disclosure`)
+        await t.page.locator(`${DIV} summary`).nth(1).click()
+        t.eq(
+          await t.page.locator(`${DIV} details[open]`).count(),
+          2,
+          "첫 칸과 누른 칸"
+        )
+        t.eq(await shown(t, '[data-testid="divided-ship"]'), true, "보임")
+      }),
+      "W2 판정 2-2 · 44 auto — 펼침 묶음 안의 DetailList는 판 안(lined): 테두리 · 이름 칸 바탕 없음 · 줄 사이 separator":
+        async (t) => {
+          await t.open()
+          const sep = await t.token(DIV, "separator")
+          const d = t.$("@divided-detail")
+          t.eq(
+            await d.evaluate((e) => {
+              const n = e.querySelector(".kui-detail-name")
+              return [
+                getComputedStyle(e).borderTopWidth,
+                getComputedStyle(n).backgroundColor,
+                getComputedStyle(n).paddingLeft,
+                getComputedStyle(n).borderBottomWidth,
+                getComputedStyle(n).borderBottomColor,
+              ]
+            }),
+            ["0px", "rgba(0, 0, 0, 0)", "0px", "1px", sep],
+            "lined"
           )
         },
       "UC-51-09 하나만 펼침이면 둘째를 열 때 첫째가 접힘 · 여럿이면 둘 다":

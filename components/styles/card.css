@@ -732,7 +732,7 @@
     }
   }
 
-  /* 51 card — 질문마다 흰 판 · 머리 최소 48 · 좌우 --card-p · 카드 사이 8 · 답 위 선 · 올림 row-hover · 초점 안쪽 2 */
+  /* 51 card · divided 공통 — details/summary. 머리 최소 48 · 꺾쇠 오른쪽 */
   .kui-faq {
     display: grid;
     gap: var(--kui-space-2);
@@ -743,11 +743,6 @@
   }
   .kui-faq-item {
     min-width: 0;
-  }
-  .kui-faq details {
-    border: 1px solid var(--separator);
-    border-radius: var(--kui-card-r);
-    background: var(--surface);
   }
   .kui-faq summary {
     display: flex;
@@ -765,20 +760,12 @@
   .kui-faq summary::-webkit-details-marker {
     display: none;
   }
-  @media (hover: hover) {
-    .kui-faq summary:hover {
-      background: var(--row-hover);
-    }
-  }
   .kui-faq summary:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
-  .kui-faq details[open] summary {
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-  }
-  .kui-faq details[open] .kui-fold-chevron {
+  /* 접는 중(data-closing — divided의 움직임)에도 꺾쇠가 함께 돈다 */
+  .kui-faq details[open]:not([data-closing]) .kui-fold-chevron {
     transform: rotate(180deg);
   }
   .kui-faq details[data-disabled] summary {
@@ -793,9 +780,69 @@
     font-weight: var(--kui-weight-control);
   }
   .kui-faq-body {
+    overflow-wrap: anywhere;
+  }
+
+  /* 51 card — 질문마다 흰 판 · 좌우 --card-p · 카드 사이 8 · 답 위 선 · 올림 row-hover · 초점 안쪽 2 */
+  .kui-faq[data-variant="card"] details {
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  @media (hover: hover) {
+    .kui-faq[data-variant="card"] summary:hover {
+      background: var(--row-hover);
+    }
+  }
+  .kui-faq[data-variant="card"] details[open] summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .kui-faq[data-variant="card"] .kui-faq-body {
     padding: var(--kui-card-p);
     border-top: 1px solid var(--separator);
-    overflow-wrap: anywhere;
+  }
+
+  /* 51 divided — 줄만(W2 판정 2-2): 테두리 · 바탕 없음 · 묶음 사이에만 separator · 머리 좌우 0 · --b 600 · 초점 바깥 2 ·
+     펼친 안 아래 16. 펼침 움직임 150ms — 높이(--ease-out-quad) · 투명도와 꺾쇠(--ease-out)는 HeroUI Accordion과 같은 곡선
+     (accordion.css 104-120 · Carbon $duration-moderate-01 = 150ms). 높이는 Disclosure.tsx가 재어 준다. 움직임 줄이기면 없음 */
+  .kui-faq[data-variant="divided"] {
+    gap: 0;
+  }
+  .kui-faq[data-variant="divided"] .kui-faq-item + .kui-faq-item details {
+    border-top: 1px solid var(--separator);
+  }
+  .kui-faq[data-variant="divided"] summary {
+    padding-inline: 0;
+    border-radius: 0;
+  }
+  .kui-faq[data-variant="divided"] summary:focus-visible {
+    outline-offset: 2px;
+  }
+  .kui-faq[data-variant="divided"] .kui-faq-title {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-faq[data-variant="divided"] .kui-faq-body {
+    padding: 0 0 var(--kui-space-4);
+  }
+  .kui-faq[data-variant="divided"] .kui-faq-panel {
+    transition:
+      height 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity 150ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .kui-faq[data-variant="divided"] .kui-faq-panel[data-moving] {
+    overflow: clip;
+  }
+  .kui-faq[data-variant="divided"] .kui-fold-chevron.kui-fold-chevron {
+    transition:
+      rotate 150ms cubic-bezier(0, 0, 0.2, 1),
+      transform 150ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-faq[data-variant="divided"] .kui-faq-panel,
+    .kui-faq[data-variant="divided"] .kui-fold-chevron.kui-fold-chevron {
+      transition: none;
+    }
   }
 
   /* 51 LatestFold — 위아래 8 · 줄 최소 32 · 좁으면(부모 560 아래) 날짜가 아래로 */
