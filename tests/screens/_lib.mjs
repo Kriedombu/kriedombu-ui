@@ -274,3 +274,27 @@ export const columnsOf = (t, sel) =>
     const tops = els.map((e) => Math.round(e.getBoundingClientRect().top))
     return tops.filter((v) => v === tops[0]).length
   })
+
+/** 이름표가 label인 칸의 폭과 그 칸이 놓인 자리(부모 안쪽 폭) — 칸 종류별 최대 폭(20 0-8 · W2 판정 8) 시험 */
+export const fieldWidth = (t, scope, label) =>
+  t.page
+    .locator(scope)
+    .first()
+    .evaluate((root, name) => {
+      const l = [...root.querySelectorAll(".kui-field-label")].find(
+        (x) =>
+          x.textContent.trim().startsWith(name) && x.getClientRects().length
+      )
+      const f = l?.closest(".kui-field, .kui-select")
+      if (!f) return null
+      const p = f.parentElement
+      const ps = getComputedStyle(p)
+      return {
+        w: f.getBoundingClientRect().width,
+        slot:
+          p.clientWidth -
+          parseFloat(ps.paddingLeft) -
+          parseFloat(ps.paddingRight),
+        tag: f.querySelector("textarea, input:not([type=hidden])")?.tagName,
+      }
+    }, label)

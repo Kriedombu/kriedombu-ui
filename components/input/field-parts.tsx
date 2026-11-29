@@ -13,6 +13,13 @@ const MarkContext = createContext<RequiredMark>("asterisk")
 export const RequiredMarkProvider = MarkContext.Provider
 export const useRequiredMark = () => useContext(MarkContext)
 
+/** 칸 종류별 최대 폭(명세 20 0-8 — W2 판정 8). full은 부모의 100% */
+export type FieldWidth = "full" | "short" | "medium" | "long" | "multiline"
+export type FieldWidthProps = {
+  /** 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640. 부모가 더 좁으면 부모 폭 */
+  width?: FieldWidth
+}
+
 export type FieldCommonProps = {
   label?: ReactNode
   "aria-label"?: string

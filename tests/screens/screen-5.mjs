@@ -4,6 +4,7 @@ import {
   atParent,
   begin,
   destinationCheck,
+  fieldWidth,
   hydrated,
   stateTests,
   until,
@@ -21,6 +22,36 @@ export default {
   path: "/screens/admin/settings",
   tests: {
     ...stateTests(),
+    "W2 판정 8 칸 폭 — 담당자 이름 · 연락처 320 · 회사 상호 480 · 사업자등록번호 224(판이 좁으면 판 폭 · 20:20)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        for (const [id, fields] of [
+          [
+            "manager",
+            [
+              ["이름", 320],
+              ["연락처", 320],
+            ],
+          ],
+          [
+            "company",
+            [
+              ["상호", 480],
+              ["사업자등록번호", 224],
+            ],
+          ],
+        ]) {
+          await hydrated(t, `${sec(id)} [data-slot="section-edit"]`)
+          await edit(t, id).click()
+          await t.page.locator(`${sec(id)} form`).waitFor()
+          for (const [label, max] of fields) {
+            const f = await fieldWidth(t, `${sec(id)} form`, label)
+            t.eq(f.w, Math.min(max, f.slot), `${id} ${label}`)
+          }
+          await t.open()
+        }
+      },
     "UC-화면5-01 부모 759 · 760 — 759 한 열, 760부터 카드 두 열 · 사이 --card-p · 위 맞춤":
       async (t) => {
         await begin(t)

@@ -1,5 +1,6 @@
 // 73 Meter — 명세 50의 시험 줄 · UC-73
 import { axe } from "../axe.mjs"
+import { K } from "../lib.mjs"
 
 const meter = (t, id) =>
   t.$(`@${id}`).evaluate((el) => ({
@@ -26,9 +27,9 @@ export default [
       "정원 7 / 30 — 이름 왼쪽 · 값 오른쪽 · 막대 8 · 모서리 4 · 채움 23%":
         async (t) => {
           for (const [density, k, b] of [
-            ["compact", "8px", "14px"],
-            ["regular", "12px", "16px"],
-            ["roomy", "16px", "16px"],
+            ["compact", `${K.compact}px`, "14px"],
+            ["regular", `${K.regular}px`, "16px"],
+            ["roomy", `${K.roomy}px`, "16px"],
           ]) {
             await t.open({ theme: "web", density })
             const root = await t.rect("@seats")

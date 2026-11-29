@@ -1,4 +1,5 @@
 // 50 ProductCard — 명세 40의 시험 줄과 유즈케이스
+
 const tab = (t) =>
   t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
 const hash = (t) => t.page.evaluate(() => location.hash)

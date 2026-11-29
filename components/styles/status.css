@@ -42,6 +42,10 @@
     height: var(--kui-space-3);
     flex: none;
   }
+  /* 느낌표 · i는 좁은 상자 — 폭은 viewBox 비율(높이 12 → 7 · 양옆 약 2.5). W2 판정 3 · 50 69 */
+  .kui-badge > svg.kui-status-icon[data-narrow] {
+    width: auto;
+  }
   .kui-badge-label {
     min-width: 0;
     padding: 0;

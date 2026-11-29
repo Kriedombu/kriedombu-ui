@@ -1,4 +1,5 @@
 // 57 FormDialog — 명세 50의 시험 줄 · UC-57 · UC-가-09 · 10
+import { K } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -473,11 +474,7 @@ const suites = [
           }
         },
       "칸 사이 — 밀도의 --k": async (t) => {
-        for (const [d, k] of [
-          ["compact", 8],
-          ["regular", 12],
-          ["roomy", 16],
-        ]) {
+        for (const [d, k] of Object.entries(K)) {
           await t.open({ density: d })
           await open(t, "form")
           const a = await t.rect(`${DLG} [data-slot="demo-field"]`)

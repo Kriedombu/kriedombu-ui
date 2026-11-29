@@ -10,7 +10,11 @@ import { flushSync } from "react-dom"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
-import { FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  FieldLabel,
+  FieldNote,
+  type FieldWidth,
+} from "../input/field-parts.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useCut } from "./use-cut.ts"
@@ -35,7 +39,7 @@ type Props = {
   /** 칸에 보일 글 — 비면 자리글 */
   text: string
   placeholder?: string
-  width?: "full" | "fit"
+  width?: "fit" | Exclude<FieldWidth, "multiline">
 }
 
 export function SelectBase({

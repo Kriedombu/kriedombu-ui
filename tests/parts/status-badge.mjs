@@ -78,43 +78,81 @@ export default [
           )
         }
       },
-      "아이콘 12 — 기본 · 앱의 것 · null이면 없음 · 늘 장식": async (t) => {
-        await t.open()
-        for (const k of ["success", "warning", "danger", "info"]) {
-          t.eq(
-            await t
+      "아이콘 12(느낌표 · i는 상자 7 — W2 판정 3) — 기본 · 앱의 것 · null이면 없음 · 늘 장식":
+        async (t) => {
+          await t.open()
+          for (const k of ["success", "warning", "danger", "info"]) {
+            const [kind, w, h, hidden] = await t
               .$(`[data-testid="${k}"] svg`)
-              .evaluate((el) => [
-                el.dataset.kind,
-                el.getBoundingClientRect().width,
-                el.getAttribute("aria-hidden"),
-              ]),
-            [k, 12, "true"],
-            k
-          )
-        }
-        for (const k of ["box", "clock"])
-          t.eq(
-            await t
+              .evaluate((el) => {
+                const b = el.getBoundingClientRect()
+                return [
+                  el.dataset.kind,
+                  b.width,
+                  b.height,
+                  el.getAttribute("aria-hidden"),
+                ]
+              })
+            t.eq([kind, h, hidden], [k, 12, "true"], k)
+            t.near(
+              w,
+              k === "warning" || k === "info" ? 7 : 12,
+              0.01,
+              `${k} 상자 폭`
+            )
+          }
+          // 느낌표 · i — 그림 둘레 양옆 약 2.5(상자 4와 12의 중간), 그림 크기는 12/14 배율 그대로
+          for (const k of ["warning", "info"]) {
+            const [l, r, gh] = await t
               .$(`[data-testid="${k}"] svg`)
-              .evaluate((el) => [
-                el.getBoundingClientRect().width,
-                el.getAttribute("aria-hidden"),
-                el.dataset.kind ?? null,
-              ]),
-            [12, "true", null],
-            k
+              .evaluate((el) => {
+                const s = el.getBoundingClientRect()
+                // 그림 상자(getBBox — 선 굵기는 들지 않는다) + 선 반폭 1(둥근 끝) → 화면 좌표
+                const m = el.getScreenCTM()
+                const ink = [...el.querySelectorAll("path, circle")].map(
+                  (n) => {
+                    const b = n.getBBox()
+                    const sw = n.tagName === "path" ? 1 : 0
+                    return [
+                      m.a * (b.x - sw) + m.e,
+                      m.a * (b.x + b.width + sw) + m.e,
+                      m.d * (b.y - sw) + m.f,
+                      m.d * (b.y + b.height + sw) + m.f,
+                    ]
+                  }
+                )
+                const L = Math.min(...ink.map((x) => x[0]))
+                const R = Math.max(...ink.map((x) => x[1]))
+                const T = Math.min(...ink.map((x) => x[2]))
+                const B = Math.max(...ink.map((x) => x[3]))
+                return [L - s.left, s.right - R, B - T]
+              })
+            t.near(l, 2.5, 0.1, `${k} 왼쪽 여유`)
+            t.near(r, 2.5, 0.1, `${k} 오른쪽 여유`)
+            t.near(gh, (10.7 * 12) / 14, 0.1, `${k} 그림 높이 그대로`)
+          }
+          for (const k of ["box", "clock"])
+            t.eq(
+              await t
+                .$(`[data-testid="${k}"] svg`)
+                .evaluate((el) => [
+                  el.getBoundingClientRect().width,
+                  el.getAttribute("aria-hidden"),
+                  el.dataset.kind ?? null,
+                ]),
+              [12, "true", null],
+              k
+            )
+          t.eq(
+            await t.page.locator('[data-testid="no-icon"] svg').count(),
+            0,
+            "null"
           )
-        t.eq(
-          await t.page.locator('[data-testid="no-icon"] svg').count(),
-          0,
-          "null"
-        )
-        // 아이콘이 글 왼쪽
-        const i = await t.rect('[data-testid="success"] svg')
-        const l = await t.rect('[data-testid="success"] .kui-badge-label')
-        t.ok(i.right <= l.x, "왼쪽")
-      },
+          // 아이콘이 글 왼쪽
+          const i = await t.rect('[data-testid="success"] svg')
+          const l = await t.rect('[data-testid="success"] .kui-badge-label')
+          t.ok(i.right <= l.x, "왼쪽")
+        },
       "상태 아이콘 한 벌 — 네 종류 × 12 · 14 · 16 · 20 · 원과 세모 없음 · 장식":
         async (t) => {
           await t.open()

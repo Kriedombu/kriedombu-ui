@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-import { assertField } from "../input/field-parts.tsx"
+import { assertField, type FieldWidth } from "../input/field-parts.tsx"
 import type { ChoiceFieldProps } from "./choice-field.ts"
 import { EMPTY_KEY, SelectBase, type SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
@@ -16,8 +16,8 @@ export type SelectProps = ChoiceFieldProps & {
   placeholder?: string
   /** 맨 위 한 줄 — 고르면 null */
   emptyOption?: string
-  /** 폼은 full, 도구 줄은 글 길이 */
-  width?: "full" | "fit"
+  /** 폼은 full, 도구 줄은 글 길이(fit). 칸 종류별 최대 폭은 short · medium · long(20 0-8 — W2 판정 8) */
+  width?: "fit" | Exclude<FieldWidth, "multiline">
 }
 
 /** 선택 칸(명세 31) */

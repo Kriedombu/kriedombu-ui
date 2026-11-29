@@ -1,4 +1,5 @@
 // 93 Container · Stack · Row · 95 Divider · 114 쪽 변수 — 명세 40의 시험 줄과 유즈케이스
+import { K } from "../lib.mjs"
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const DENS = [
@@ -50,7 +51,7 @@ const container = {
       const V = {
         section: [24, 32, 40],
         card: [12, 16, 24],
-        item: [8, 12, 16],
+        item: Object.values(K),
       }
       for (const [d, i] of DENS) {
         await t.open({ density: d })
@@ -74,7 +75,7 @@ const container = {
           t.eq(await t.css("@r-tight", "align-items"), "center", `${d} 가운데`)
           t.eq(
             await t.css("@r-item", "column-gap"),
-            `${[8, 12, 16][i]}px`,
+            `${Object.values(K)[i]}px`,
             `${d} item`
           )
           const tops = await t
@@ -468,7 +469,7 @@ const grid = {
           await t.open({ density: d })
           for (const [k, a, b, gap] of [
             ["panel", 639, 640, "16px"],
-            ["field", 559, 560, `${[8, 12, 16][i]}px`],
+            ["field", 559, 560, `${Object.values(K)[i]}px`],
             ["section", 759, 760, `${[12, 16, 24][i]}px`],
           ]) {
             t.eq(await cols(t, `col-${k}-${a}`), 1, `${d} ${k} ${a}`)

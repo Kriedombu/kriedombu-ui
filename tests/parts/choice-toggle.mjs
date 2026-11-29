@@ -1,9 +1,9 @@
 // 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 시험 줄과 유즈케이스
+import { K } from "../lib.mjs"
 import { beforeHydration } from "../input-tools.mjs"
 
 const DENS = ["compact", "regular", "roomy"]
 const FS = { compact: "14px", regular: "16px", roomy: "16px" }
-const K = { compact: 8, regular: 12, roomy: 16 }
 const P = { compact: "12px", regular: "16px", roomy: "24px" }
 
 const input = (id, n = 0) =>

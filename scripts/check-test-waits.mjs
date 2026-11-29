@@ -7,6 +7,7 @@
 //   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 틀에 굴림)
 //   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 셈해 false로 풀려도 다시 재지 않고 끝난다
 //   ④ window.scrollTo 뒤 네 문장 안의 누름(click · dblclick · tap — 쪽 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(머리글이 줄어드는 0.2초 동안 자리가 옮겨 감)
+//   ⑤ (재는 때가 아니라 재는 값) 이름에 「--k」가 있는 시험의 몸에 K가 없거나, 설명 글에 「--k」가 있는 t.eq · t.near에 수를 적음 — tests/lib.mjs K(토큰 원본)로
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -289,6 +290,48 @@ for (const file of files) {
       )
   })
 
+  // ⑤ 토큰 수 — --kui-k를 재는 시험이 밀도마다의 값을 수로 적음(W2 판정 9로 촘촘 8 → 12가 되며 한꺼번에 어긋난 꼴).
+  //   값은 tests/lib.mjs의 K(토큰 원본 components/tokens/source.mjs에서)로 — 근거: 디자인 토큰은 값의 단일 출처(Fowler 「Design Token-Based UI Architecture」)
+  //   (a) 이름에 「--k」가 있는 시험(「이름」: 함수)의 몸에 K가 없음 (b) 설명 글에 「--k」가 있는 t.eq · t.near에 수 · 「Npx」 글이 있음
+  const isK = (n) =>
+    (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) &&
+    /--k\b/.test(n.text)
+  const usesK = (body) => {
+    let hit = false
+    each(body, (x) => {
+      if (ts.isIdentifier(x) && x.text === "K") hit = true
+    })
+    return hit
+  }
+  each(sf, (n) => {
+    if (
+      ts.isPropertyAssignment(n) &&
+      isK(n.name) &&
+      n.initializer &&
+      ts.isFunctionLike(n.initializer) &&
+      !usesK(n.initializer)
+    )
+      bad.push(
+        `${file}:${line(n)} ⑤ 이름에 --k가 있는 시험이 K(tests/lib.mjs — 토큰 원본)를 쓰지 않음 — 밀도마다의 값을 수로 적지 않는다`
+      )
+    if (
+      ts.isCallExpression(n) &&
+      ["eq", "near"].includes(nameOf(n).prop) &&
+      n.arguments.some(isK) &&
+      // 기대 값(둘째 인자)만 — near의 셋째(허용 차)는 수가 맞다
+      [n.arguments[1]].some(
+        (a) =>
+          a &&
+          (ts.isNumericLiteral(a) ||
+            ((ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) &&
+              /^\d+(\.\d+)?px$/.test(a.text)))
+      )
+    )
+      bad.push(
+        `${file}:${line(n)} ⑤ --k를 재는 단언에 수를 적음 — K(tests/lib.mjs)로`
+      )
+  })
+
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
     // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
@@ -334,5 +377,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 넷(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름)`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 다섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수)`
 )

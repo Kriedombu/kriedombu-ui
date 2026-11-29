@@ -90,6 +90,18 @@ if (process.argv.includes("--check")) {
       `간격 단계가 승인한 값과 다르다 — ${SPACE.join(" · ")} ≠ ${s0space.join(" · ")}`,
     ])
   const s0css = readFileSync("research/s0/미리보기/토큰.css", "utf8")
+  // S0 뒤에 사용자 판정으로 바꾼 값 — 승인값 대조를 지우지 않고 이 값만 예외로 둔다(밀도 · 이름 · S0 값 · 새 값 · 근거)
+  //   예외가 가리키는 S0 값이나 새 값이 지금과 다르면(묵은 예외) 실패한다
+  const AFTER_S0 = [
+    [
+      "compact",
+      "k",
+      8,
+      12,
+      "docs/W2-판정.md:19 W2 판정 9 「--kui-k 8→12로 통일」(2026-11-30)",
+    ],
+  ]
+  const usedAfter = new Set()
   DENSITIES.forEach((_, i) => {
     const line = s0css
       .split("\n")
@@ -98,17 +110,27 @@ if (process.argv.includes("--check")) {
       .matchAll(/--([a-z-]+):(\d+)px/g)
       .map((m) => [m[1], Number(m[2])])) {
       const mine = SIZE[k]?.[i] ?? RADIUS.base[k]?.[i]
-      if (mine !== v)
+      const after = AFTER_S0.find(
+        ([d, n, from, to]) =>
+          d === DENSITIES[i] && n === k && from === v && to === mine
+      )
+      if (after) usedAfter.add(after)
+      else if (mine !== v)
         bad.push([
           `승인한 토큰과 다르다 — ${DENSITIES[i]} --${k}: ${mine} ≠ ${v}`,
         ])
     }
   })
+  for (const a of AFTER_S0)
+    if (!usedAfter.has(a))
+      bad.push([
+        `묵은 S0 예외 — ${a[0]} --${a[1]}: S0 ${a[2]} → ${a[3]}이 지금 값 · 승인값과 맞지 않는다(${a[4]})`,
+      ])
   if (bad.length) {
     console.error(`토큰 검사 실패\n- ${bad.map((b) => b[0]).join("\n- ")}`)
     process.exit(1)
   }
   console.log(
-    `토큰 검사 통과 — 만들어진 파일 같음 · 승인한 값과 같음 · 단계 ${steps.size}`
+    `토큰 검사 통과 — 만들어진 파일 같음 · 승인한 값과 같음(판정 예외 ${usedAfter.size}) · 단계 ${steps.size}`
   )
 } else out.forEach(([f, s]) => writeFileSync(f, s))
