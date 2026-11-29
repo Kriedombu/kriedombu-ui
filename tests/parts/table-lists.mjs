@@ -1,4 +1,5 @@
 // 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 시험 줄 · UC-42 · 44 · 45 · 46
+import { K } from "../lib.mjs"
 const css = (t, sel, p) =>
   t.page
     .locator(sel)
@@ -702,11 +703,10 @@ export default [
     tests: {
       "점 8 강조색 · 잇는 선 2 border · 마지막 뒤 선 없음 · 때 --x muted 고른 폭(UC-46-01)":
         async (t) => {
-          for (const [d, k] of [
-            ["compact", "8px"],
-            ["regular", "12px"],
-            ["roomy", "16px"],
-          ]) {
+          for (const [d, k] of Object.entries(K).map(([n, v]) => [
+            n,
+            `${v}px`,
+          ])) {
             await t.open({ density: d, theme: "web" })
             const dot = '[data-testid="dots"] .kui-timeline-dot'
             t.eq((await t.rect(dot)).w, 8, "점 8")

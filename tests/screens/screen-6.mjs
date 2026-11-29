@@ -1,4 +1,5 @@
 // 화면6 · 6r 로그인 — 명세 70 화면6(시험: 붙기 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
+import { K } from "../lib.mjs"
 import { holdScripts } from "../behavior-lib.mjs"
 import {
   addressCheck,
@@ -48,7 +49,7 @@ export default {
         const gap = await t.page
           .locator(`${PANEL} form`)
           .evaluate((e) => getComputedStyle(e).rowGap)
-        t.eq(gap, "8px", "칸 사이 --k(촘촘)")
+        t.eq(gap, `${K.compact}px`, "칸 사이 --k(촘촘)")
       },
     "UC-화면6-02 둘로 나눔 — 부모 760부터 반반, 759는 위아래": async (t) => {
       await begin(t)

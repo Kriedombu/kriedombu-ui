@@ -1,4 +1,5 @@
 // 71 Skeleton · SkeletonGroup — 명세 50의 시험 줄 · UC-71 · UC-라-07
+import { K } from "../lib.mjs"
 const top = (t, s) =>
   t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
 
@@ -33,11 +34,10 @@ export default [
         }
       },
       "줄 여럿 — 1 · 3 · 100 · 사이 --k · 마지막이 짧음": async (t) => {
-        for (const [density, k] of [
-          ["compact", "8px"],
-          ["regular", "12px"],
-          ["roomy", "16px"],
-        ]) {
+        for (const [density, k] of Object.entries(K).map(([d, v]) => [
+          d,
+          `${v}px`,
+        ])) {
           await t.open({ density })
           for (const n of [3, 100]) {
             const ws = await t.page

@@ -1,4 +1,5 @@
 // 83 PageHead · SectionHead — 명세 60의 시험 줄 · UC-83 · 05 60·70-1
+import { K } from "../lib.mjs"
 import { axe } from "../axe.mjs"
 
 export default {
@@ -144,8 +145,8 @@ export default {
     "SectionHead — --s 600 · 사이 --k · 기본 h2 · 오른쪽에 링크나 작은 단추":
       async (t) => {
         for (const [d, fs, k] of [
-          ["compact", "16px", "8px"],
-          ["roomy", "20px", "16px"],
+          ["compact", "16px", `${K.compact}px`],
+          ["roomy", "20px", `${K.roomy}px`],
         ]) {
           await t.open({ density: d })
           t.eq(

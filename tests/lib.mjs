@@ -2,7 +2,15 @@
 // t = { page, engine, base, open(질의), $, rect, css, eq, ok, near, … } · 기다림은 조건으로: box · still · frames · settledScroll · scrolledTo(시각을 세지 않는다 — scripts/check-test-waits.mjs가 꼴 넷을 막는다)
 import { isDeepStrictEqual } from "node:util"
 
+import { DENSITIES, SIZE } from "../components/tokens/source.mjs"
+
 export class Fail extends Error {}
+
+/**
+ * 밀도마다 --kui-k(px) — 토큰 원본(components/tokens/source.mjs)에서 읽는다. 시험에 수를 따로 적지 않는다
+ * (W2 판정 9로 촘촘이 8 → 12가 되며 수를 적은 시험이 한꺼번에 어긋났다 — 막는 검사는 scripts/check-test-waits.mjs 「토큰 수」)
+ */
+export const K = Object.fromEntries(DENSITIES.map((d, i) => [d, SIZE.k[i]]))
 
 /**
  * 새 탭(보조 키 · 가운데 누름 · target=_blank)을 기다리는 한도 — 기다리는 것은 탭이 생기고 그 주소로 가기 시작하는 조건이고 이 수는 끊는 자리일 뿐이다.

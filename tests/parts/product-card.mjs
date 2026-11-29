@@ -1,4 +1,6 @@
 // 50 ProductCard — 명세 40의 시험 줄과 유즈케이스
+import { K } from "../lib.mjs"
+
 const tab = (t) =>
   t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
 const hash = (t) => t.page.evaluate(() => location.hash)
@@ -219,7 +221,7 @@ export default [
                 .bottom,
               e.querySelector(".kui-product-buy").getBoundingClientRect().top,
             ])
-          t.near(buy - link, 8, 0.5, "링크와 값 구역 사이 --k(촘촘 8)")
+          t.near(buy - link, K.compact, 0.5, "링크와 값 구역 사이 --k(촘촘)")
         },
       "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {
