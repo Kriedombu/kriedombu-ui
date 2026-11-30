@@ -227,6 +227,15 @@ const suites = [
           t.eq(await count(t, S), 1, "열린 채")
           t.eq(await count(t, "confirm-dialog"), 0, "안내 없음")
         },
+      "처리 중 — spinnerPlacement end면 「저장 중」 뒤에 도는 표시 · 겹침 0(W2 D2 1)":
+        async (t) => {
+          await t.open()
+          await open(t, "slow-end")
+          await t.$("@slow-end-name").fill("박서준")
+          await t.$(SAVE).click()
+          await busyBeside(t, SAVE, "저장 중 end", "end")
+          t.ok(/저장 중/.test(await t.$(SAVE).innerText()), "저장 중")
+        },
       "처리 중 — 넷 다 잠김 · 한 번 · 폭 그대로 · 칸은 읽기 전용(모양 그대로) · 초점 그대로(UC-57-06 · 05 50-5)":
         async (t) => {
           await t.open()

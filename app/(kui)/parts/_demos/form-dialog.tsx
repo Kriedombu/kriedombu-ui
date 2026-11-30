@@ -9,6 +9,7 @@ import {
   Select,
   notify,
   type DialogError,
+  type SpinnerPlacement,
 } from "kriedombu-ui"
 
 import { DemoField } from "./_field"
@@ -23,10 +24,13 @@ function Person({
   id,
   mode,
   ms = 0,
+  spinner,
 }: {
   id: string
   mode?: "reject" | "down" | "danger" | "slow"
   ms?: number
+  /** 「저장 중」 옆 도는 표시 자리(W2 D2 1) */
+  spinner?: SpinnerPlacement
 }) {
   const [saved, setSaved] = useState<Values>(BASE)
   const [v, setV] = useState<Values>(BASE)
@@ -41,12 +45,15 @@ function Person({
       <FormDialog
         trigger={
           <Button variant="outline" data-testid={id}>
-            {mode === "danger" ? "거래 정지" : `담당자 수정 ${mode ?? ""}`}
+            {mode === "danger"
+              ? "거래 정지"
+              : `담당자 수정 ${mode ?? ""}${spinner ? ` — 도는 표시 ${spinner}` : ""}`}
           </Button>
         }
         title={mode === "danger" ? "거래를 정지합니다" : "담당자 정보"}
         tone={mode === "danger" ? "danger" : "primary"}
         submitLabel={mode === "danger" ? "정지" : undefined}
+        spinnerPlacement={spinner}
         isDirty={isDirty}
         error={error}
         data-testid={`${id}-dialog`}
@@ -141,6 +148,7 @@ export default function FormDialogDemo() {
       <Section id="form" title="입력 창 — 성공 · 처리 중">
         <Person id="form" />
         <Person id="slow" mode="slow" ms={1200} />
+        <Person id="slow-end" mode="slow" ms={1200} spinner="end" />
       </Section>
       <Section id="failed" title="거절 · 이유 없는 실패">
         <Person id="reject" mode="reject" ms={300} />

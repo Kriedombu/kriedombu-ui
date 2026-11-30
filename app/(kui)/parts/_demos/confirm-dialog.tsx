@@ -68,6 +68,18 @@ function Basic() {
         }}
       />
       <output data-testid="slow-n">{slow}</output>
+      <ConfirmDialog
+        trigger={
+          <Button variant="outline" data-testid="slow-end">
+            오래 걸리는 삭제 — 도는 표시 뒤
+          </Button>
+        }
+        title="분류를 삭제하시겠습니까?"
+        action="삭제"
+        pendingLabel="삭제 중"
+        spinnerPlacement="end"
+        onConfirm={() => wait(1200)}
+      />
     </div>
   )
 }

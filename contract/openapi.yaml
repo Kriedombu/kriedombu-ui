@@ -453,6 +453,7 @@ x-kui:
         - "SliderProps"
         - "SortDirection"
         - "SortMenuProps"
+        - "SpinnerPlacement"
         - "SplitPaneProps"
         - "SplitPaneSection"
         - "SplitProps"
@@ -1165,6 +1166,7 @@ x-kui:
         note: { type: "string", required: false }
         elapsed: { type: "number", required: false }
         onAbort: { type: "() => void", required: false }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false }
     Button:
       entry: "."
       source: "components/button/Button.tsx"
@@ -1180,6 +1182,7 @@ x-kui:
         isPending: { type: "boolean", required: false }
         pendingLabel: { type: "string", required: false }
         showPendingLabel: { type: "boolean", required: false, default: "false" }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false, default: "\"start\"" }
         labels: { type: "readonly ReactNode[]", required: false }
         startIcon: { type: "ReactNode", required: false }
         endIcon: { type: "ReactNode", required: false }
@@ -1449,6 +1452,7 @@ x-kui:
         tone: { type: "\"danger\" | \"primary\"", required: false }
         action: { type: "string", required: true }
         pendingLabel: { type: "string", required: false }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false }
         cancel: { type: "string", required: false }
         onConfirm: { type: "(signal: AbortSignal) => void | Promise<unknown>", required: true }
         isPending: { type: "boolean", required: false }

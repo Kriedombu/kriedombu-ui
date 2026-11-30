@@ -432,6 +432,13 @@ export default [
             "영어 Loading 없음"
           )
         },
+      "중단 단추 — spinnerPlacement end면 「중단하는 중」 뒤에 도는 표시(W2 D2 1)":
+        async (t) => {
+          await t.open()
+          const b = '[data-testid="busy-end"] button'
+          await t.$(b).click()
+          await busyBeside(t, b, "중단하는 중 end", "end")
+        },
       "BusyNote 중단 — 두 번 눌러도 한 번 · 중단하는 중 · 없으면 단추 없음":
         async (t) => {
           await t.open()

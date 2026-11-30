@@ -76,6 +76,12 @@ function Waiting() {
         <output data-testid="aborts">{aborts}</output>
       </div>
       <BusyNote data-testid="busy-only" title="내보내는 중입니다." />
+      <BusyNote
+        data-testid="busy-end"
+        title="내보내는 중입니다."
+        spinnerPlacement="end"
+        onAbort={() => {}}
+      />
     </>
   )
 }

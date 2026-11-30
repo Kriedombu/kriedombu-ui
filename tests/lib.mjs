@@ -52,7 +52,8 @@ export const near = (a, b, tol, what) => {
  * 처리 중 글을 보이는 단추(showPendingLabel — 1 · 56 · 57 · 72 BusyNote) — 도는 표시(16)가 글 앞에 나란히: 겹침 0 · 사이 = 단추의 아이콘 ↔ 글 사이(column-gap) ·
  * 세로 가운데(±0.5) · 단추 안쪽 여백 안(W2 D2 1 — 도는 표시가 왼쪽 여백 위에 떠 「저장 중」과 겹쳤다)
  */
-export const busyBeside = async (t, sel, what) => {
+/** 처리 중 글 옆 도는 표시 — placement start면 글 앞 · end면 글 뒤(1 Button spinnerPlacement · W2 D2 1) */
+export const busyBeside = async (t, sel, what, placement = "start") => {
   const m = await t.$(sel).evaluate((b) => {
     const r = (el) => el && el.getBoundingClientRect()
     const dot = r(b.querySelector(".kui-busy-dot"))
@@ -88,8 +89,19 @@ export const busyBeside = async (t, sel, what) => {
   const [dx, dy, dw, dh] = m.dot
   const [lx, ly, lw, lh] = m.label
   eq([dw, dh], [16, 16], `${what}: 도는 표시 16`)
-  ok(dx + dw <= lx + 0.5, `${what}: 겹침 0(표시 끝 ${dx + dw} · 글 시작 ${lx})`)
-  near(lx - (dx + dw), m.gap, 0.5, `${what}: 사이 = 아이콘 ↔ 글`)
+  if (placement === "end") {
+    ok(
+      lx + lw <= dx + 0.5,
+      `${what}: 글 뒤 · 겹침 0(글 끝 ${lx + lw} · 표시 시작 ${dx})`
+    )
+    near(dx - (lx + lw), m.gap, 0.5, `${what}: 사이 = 글 ↔ 아이콘`)
+  } else {
+    ok(
+      dx + dw <= lx + 0.5,
+      `${what}: 겹침 0(표시 끝 ${dx + dw} · 글 시작 ${lx})`
+    )
+    near(lx - (dx + dw), m.gap, 0.5, `${what}: 사이 = 아이콘 ↔ 글`)
+  }
   near(dy + dh / 2, ly + lh / 2, 0.5, `${what}: 세로 가운데`)
   ok(dx >= m.box[0] + m.pad - 0.5, `${what}: 왼쪽 여백 안`)
   ok(lx + lw <= m.box[1] - m.pad + 0.5, `${what}: 오른쪽 여백 안`)

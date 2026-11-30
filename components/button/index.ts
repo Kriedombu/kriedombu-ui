@@ -6,6 +6,7 @@ export {
   type ButtonProps,
   type ButtonSize,
   type ButtonVariant,
+  type SpinnerPlacement,
 } from "./Button.tsx"
 export { ButtonGroup, type ButtonGroupProps } from "./ButtonGroup.tsx"
 export { ButtonLink, type ButtonLinkProps } from "./ButtonLink.tsx"
