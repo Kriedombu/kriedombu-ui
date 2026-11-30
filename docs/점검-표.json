@@ -213,7 +213,7 @@
     },
     "화면": {
      "칸": "결정 97",
-     "까닭": "연결 오류 → 다시 시도 흐름은 HTTP 목 API와 함께 뺌(결정 97 · scripts/check-flow.mjs 머리말)"
+     "까닭": "연결 오류 → 다시 시도 흐름은 HTTP 목 API와 함께 뺌(결정 97) — 그 머리말을 둔 check:flow도 D1로 뺌(D1 ②)"
     }
    }
   },
@@ -296,7 +296,7 @@
    "보는 방법": "자동(캡처) + 사람 눈",
    "원문 줄": "수주-워크플로.md:233",
    "갈래": "부품 품질",
-   "사람": "다크 · 고대비 캡처 눈 판정(pnpm capture · 비교판)",
+   "사람": "다크 · 고대비 눈 판정(그림 비교판 · 부품 목차) — 상태 캡처(pnpm capture)는 D1로 뺌(D1 ②)",
    "공통": {
     "부품": [
      {
@@ -313,11 +313,6 @@
       "단계": "check:common ⑦ 강제 색 · 움직임 줄이기에서 오류 0",
       "파일": "scripts/check-common.mjs",
       "글": "{ forcedColors: \"active\" },"
-     },
-     {
-      "단계": "pnpm capture — 라이트 · 다크 상태 캡처(사람 눈 판정의 원료)",
-      "파일": "scripts/capture-states.mjs",
-      "글": "const MODES = (process.env.MODES ?? \"light,dark\")"
      }
     ],
     "화면": [
@@ -339,11 +334,6 @@
      {
       "단계": "check:a11y — 상태 경로까지 360 · 1280 × 라이트 · 다크 axe",
       "파일": "scripts/check-a11y.mjs",
-      "글": "const MODES = (process.env.MODES ?? \"light,dark\")"
-     },
-     {
-      "단계": "pnpm capture — 라이트 · 다크 상태 캡처(사람 눈 판정의 원료)",
-      "파일": "scripts/capture-states.mjs",
       "글": "const MODES = (process.env.MODES ?? \"light,dark\")"
      }
     ]
@@ -10584,13 +10574,9 @@
      {
       "시험": "screen-1",
       "이름": "UC-화면1-11 페이지 2를 두 번 빠르게 — 2페이지에 한 번 · 기록 하나"
-     },
-     {
-      "단계": "check:flow back-forward(C-030) — 웹 셸 목록 → 상세 → 뒤로 · 앞으로마다 서버 받기 한 번",
-      "파일": "scripts/flow/back-forward.mjs",
-      "글": "list: \"/screens/products\""
      }
-    ]
+    ],
+    "까닭": "웹 셸 목록 → 상세 → 뒤로 · 앞으로의 서버 받기(check:flow back-forward)는 D1로 뺌(D1 ②) — 부품 쪽 다시 받기는 103 BackForwardRefresh 줄"
    },
    "2": {
     "칸": "검사",
@@ -10703,13 +10689,9 @@
      {
       "시험": "screen-2",
       "이름": "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 뒤로 단추 — 조건이 모두 되살아남"
-     },
-     {
-      "단계": "check:flow back-forward(C-030) — 어드민 셸 목록 → 상세 → 뒤로 · 앞으로마다 서버 받기 한 번",
-      "파일": "scripts/flow/back-forward.mjs",
-      "글": "list: \"/screens/admin/orders\""
      }
-    ]
+    ],
+    "까닭": "어드민 셸 목록 → 상세 → 뒤로 · 앞으로의 서버 받기(check:flow back-forward)는 D1로 뺌(D1 ②) — 부품 쪽 다시 받기는 103 BackForwardRefresh 줄"
    },
    "2": {
     "칸": "검사",

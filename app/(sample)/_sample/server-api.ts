@@ -1,6 +1,6 @@
 // 견본 화면의 서버 조회 — 정적 견본 데이터(lib/mock)를 같은 실행 안에서 바로 부른다. HTTP 목 API는 뺐다(결정 97)
 // 주소 문자열은 조회 이름일 뿐이다(HTTP로 보내지 않는다) — 화면 코드가 그대로 읽히도록 예전 꼴을 남겼다.
-// 검토 모드에서 고른 상태(?state=)와 검토 막대가 고른 사용자(쿠키 kui-user)는 검토 모드에서만 받는다(일반 빌드는 손님 · 상태 없음 — check:review-off)
+// 검토 모드에서 고른 상태(?state=)와 검토 막대가 고른 사용자(쿠키 kui-user)는 검토 모드에서만 받는다(일반 빌드는 손님 · 상태 없음 — app/_review/mode.ts)
 import { cookies } from "next/headers"
 import { connection } from "next/server"
 

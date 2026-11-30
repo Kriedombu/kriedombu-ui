@@ -114,7 +114,7 @@ function seed(): Db {
   }
 }
 
-/** 검토 막대가 고른 사용자 쿠키 — 검토 모드에서만 읽는다(일반 빌드는 값이 있어도 손님 · check:review-off) */
+/** 검토 막대가 고른 사용자 쿠키 — 검토 모드에서만 읽는다(일반 빌드는 값이 있어도 손님) */
 export const USER_COOKIE = "kui-user"
 /** 고른 사용자 값 — 견본 사용자 id 또는 손님(guest) */
 export type UserChoice = Role | "guest"

@@ -1,11 +1,10 @@
 // 게이트 · 캡처가 띄우는 운영 서버(next start) — 모든 검사 스크립트가 이 파일 하나로 띄우고 끈다
-//   개발 서버(next dev)를 재야 하는 검사는 { dev: true }로 같은 길을 쓴다(check:headers — backlog 64). 개발 서버는 `.next/dev`에 따로 써서 빌드 결과를 건드리지 않는다
 // - 포트: 기본은 OS가 고른 빈 포트. 환경 변수로 정하면 그 포트에 IPv4 · IPv6 어느 쪽이든 이미 답하는 서버가 있는지 먼저 본다
 //   (예전 결함: 127.0.0.1만 보고 `::`로 듣는 서버를 놓쳐 남의 서버를 쟀다 — backlog 1)
 // - 확인: 띄운 서버가 응답하고, 우리가 띄운 프로세스가 살아 있어야 한다(포트를 못 잡고 죽었으면 멈춘다)
 // - 종료: 프로세스 묶음을 끈다. 이미 죽었으면(ESRCH) 조용히 넘어간다. 검사 스크립트가 도중에 죽어도(던진 오류 · 처리되지 않은 거부 ·
 //   process.exit · SIGINT · SIGTERM · SIGHUP) 끈다 — 서버는 detached(제 프로세스 묶음)라 저절로 같이 죽지 않는다(backlog 52).
-//   SIGKILL은 받을 수 없다 — 그때는 남는다. 이 약속은 `pnpm check:server`가 잰다
+//   SIGKILL은 받을 수 없다 — 그때는 남는다(이 약속을 재던 check:server는 D1 ②로 뺐다)
 // - 사본 ↔ 묶음: KUI_SOURCE=pack이면 묶음 앱(`pnpm pkg:app`)에서 띄운다 — 모든 검사가 같은 스위치 하나로 묶음을 잰다(scripts/lib/source.mjs)
 import { spawn } from "node:child_process"
 import net from "node:net"
@@ -40,8 +39,8 @@ function answers(host, port) {
   })
 }
 
-/** env 이름(예: "LAYOUT_PORT")에 값이 있으면 그 포트, 없으면 OS가 고른 빈 포트로 next start(dev면 next dev)를 띄운다 */
-export async function startServer(envName, { dev = false } = {}) {
+/** env 이름(예: "LAYOUT_PORT")에 값이 있으면 그 포트, 없으면 OS가 고른 빈 포트로 next start를 띄운다 */
+export async function startServer(envName) {
   const fixed = process.env[envName] ? Number(process.env[envName]) : null
   if (fixed) {
     const busy =
@@ -54,15 +53,11 @@ export async function startServer(envName, { dev = false } = {}) {
     }
   }
   const port = fixed ?? (await freePort())
-  const child = spawn(
-    "pnpm",
-    ["exec", "next", dev ? "dev" : "start", "-p", String(port)],
-    {
-      cwd: appDir(),
-      stdio: "ignore",
-      detached: true,
-    }
-  )
+  const child = spawn("pnpm", ["exec", "next", "start", "-p", String(port)], {
+    cwd: appDir(),
+    stdio: "ignore",
+    detached: true,
+  })
   const onExit = () => {
     try {
       stopServer(child)
@@ -81,11 +76,8 @@ export async function startServer(envName, { dev = false } = {}) {
     stopServer(child)
   }
   const base = `http://127.0.0.1:${port}`
-  const hint = dev
-    ? "같은 폴더에 next dev가 이미 떠 있는가(개발 서버는 폴더마다 하나 — 끄고 다시)"
-    : SOURCE === "pack"
-      ? "pnpm pkg:app을 했는가"
-      : "pnpm build를 했는가"
+  const hint =
+    SOURCE === "pack" ? "pnpm pkg:app을 했는가" : "pnpm build를 했는가"
   for (let i = 0; i < 120; i++) {
     if (child.exitCode !== null || child.signalCode !== null)
       throw new Error(`띄운 서버가 끝나 버렸다(포트 ${port}) — ${hint}`)

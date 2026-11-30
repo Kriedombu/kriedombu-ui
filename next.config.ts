@@ -1,10 +1,10 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  // 서버 이름을 흘리지 않는다 — 기본은 문서 응답에 X-Powered-By: Next.js (backlog 64 · `pnpm check:headers`)
+  // 서버 이름을 흘리지 않는다 — 기본은 문서 응답에 X-Powered-By: Next.js (backlog 64)
   poweredByHeader: false,
   // 개발 서버의 /_next/mcp를 끈다 — 기본은 켜짐(Origin 없는 POST에 200 · 도구 9 — Next 16.3.8 실측). `pnpm dev`를 띄운 채
-  // 다른 사이트를 열면 프로젝트 경로 · 오류 · 로그가 샐 수 있다. 운영 서버(next start)에는 없다 (backlog 64 · `pnpm check:headers`)
+  // 다른 사이트를 열면 프로젝트 경로 · 오류 · 로그가 샐 수 있다. 운영 서버(next start)에는 없다 (backlog 64)
   experimental: { mcpServer: false },
   // 보안 응답 머리글 — 모든 경로(문서 · Route Handler · 정적 파일). CSP는 frame-ancestors · base-uri · form-action · object-src만:
   // script-src · style-src는 건드리지 않는다(Next의 인라인 스크립트 · 스타일을 깨지 않으려고). X-Frame-Options는 frame-ancestors를
