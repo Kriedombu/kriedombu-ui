@@ -1,72 +1,79 @@
-// 그림 비교(첫 일 3절 표 12 · 원문 W1 :102 「상태 캡처」)의 공용 — 기준 그림(visual-baseline.mjs)과 비교 검사(check-visual.mjs)가 같은 값으로 찍는다
+// 그림 비교(check:visual · visual:approve · visual:restore)의 공용 — 찍는 법 · 조합 · 견줌
 //
-// 기준 그림은 커밋하지 않는다(05 「그림 비교 기준 그림」 2026-11-28) — 검사 때마다 레포의 부품-견본.html에서 다시 찍고,
-// 커밋한 sha256 목록(research/기준-그림/기준.sha256.json)과 바이트까지 같은지 먼저 대조한다(scripts/lib/visual-bake.mjs)
+// D3(2026-12-01 · 액션플랜-디자인시스템 D3 · 05 「D3 그림 비교 기준 바꿈」): 기준은 승인 견본 HTML이 아니라 「마지막으로 승인한 우리 부품 쪽 그림」이다
+// (Storybook · Chromatic의 기준 그림 방식 — 바뀌면 차이를 보이고 사람이 승인하면 새 기준). 견본(부품-견본.html) · 짝 표 · 판정된 차이 목록은 걷었다
 //
-// 찍는 법 — 두 쪽이 같다. 이 값을 바꾸면 sha256 목록을 다시 승인한다(`VISUAL_APPROVE=1 pnpm visual:baseline`)
-// - 창 1280 × 800 · 기기 배율 1(scale "css") · 크로미엄(Playwright 판은 package.json) · 언어 ko-KR · 시간대 Asia/Seoul
+// 무엇을 찍나 — 부품 목차(scripts/lib/paths.mjs parts())의 쪽마다 /parts/<slug> 견본 판(요청 머리 x-kui-view: canvas — 쓰는 법 블록 없음)을
+//   조각(unit)으로 나눠 찍는다(units — 아래). 조각 = 견본 절(section.demo-section · 이름은 data-demo) + 절 밖에 보이는 덩어리(이름 「밖<n>」)
+//   — 쪽 통째 한 장이면 작은 차이가 큰 넓이에 묻혀 비율 문턱(RATIO)을 넘지 못한다(잰 쪽 높이 800-4,285)
+// 조합 — 밀도 촘촘 × 테마 4(웹 · 웹 다크 · 어드민 · 어드민 다크) × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게) = 16
+//   보통 · 넉넉은 토큰 검사(check:tokens · check:token-values) · 부품 시험이 잰다(액션플랜 D3). 모서리 둘은 05:27 사람이 정한 범위 그대로(권고 기록 D3)
+//
+// 기준 — research/기준-그림/기준.sha256.json(커밋 · 조각 그림마다 「바이트 폭x높이 sha256」 또는 「안 보임」). PNG는 커밋하지 않는다(05:26 사람이 정함) —
+//   승인 · 검사 때 찍은 그림을 레포 밖 캐시(BASE_CACHE — sha256 이름의 PNG · 여러 worktree가 함께 씀)에 둔다. 캐시가 비면 `pnpm visual:restore`가
+//   목록에 적힌 승인 판(커밋)을 레포 밖에 풀어 다시 찍어 채운다
+//
+// 찍는 법 — 기준과 검사가 같다. 이 값을 바꾸면 기준이 모두 바뀌므로 차이를 본 뒤 다시 승인한다(`pnpm visual:approve`)
+// - 창 1280 × 800 · 기기 배율 1 · 크로미엄(Playwright 판은 package.json) · 언어 ko-KR · 시간대 Asia/Seoul
 // - 크로미엄 인자: CPU 래스터 · 래스터 스레드 하나(launchOptions — 기본 GPU 래스터는 같은 입력에서도 귀퉁이 화소가 흔들렸다)
-// - 조합: 밀도 3(촘촘 · 보통 · 넉넉) × 테마 4(웹 · 웹 다크 · 어드민 · 어드민 다크) × 폭 2(넓게 · 휴대폰 360) × 모서리 2(기본 · 한 단계 둥글게)
-//   = 48(05 「그림 비교 범위」 2026-11-28). 견본의 모서리 「테마 기본」은 뿌리 data-r을 테마 기본값(웹 up · 어드민 base)으로 적을 뿐이라
-//   「기본」 · 「한 단계 둥글게」 둘이 덮는다(잰 것: 같은 조합의 그림 1,040장이 바이트까지 같음 — docs/게이트-기록.md)
-// - 폭 「휴대폰 360」: 견본은 창을 그대로 두고 본문 상자(.main.m360)만 max-width 360으로 좁힌다(container query가 360을 본다).
-//   우리 쪽도 같게 — 창 1280 그대로, 견본 셸(.demo-page — 견본 .main과 같은 max-width · padding · container)만 360으로 좁히는 CSS를 붙인다
+// - 폭 「휴대폰 360」: 창 1280 그대로, 견본 셸(.demo-page)의 max-width만 360(container query가 360을 본다)
 // - 시계: 2026-11-27 10:00(+09:00)에 멈춤(page.clock) — 달력 · 남은 날처럼 오늘에 매인 그림이 날마다 달라지지 않게
 // - 움직임: 브라우저 「움직임 줄이기」 + 모든 전환 · 애니메이션 끔(CSS) · 글자 커서 감춤(CSS)
-// - 글꼴: 두 쪽 모두 레포의 `pretendard` 패키지(가변 · 동적 서브셋)에서 — 견본 HTML은 글꼴을 품지 않고 「Pretendard Variable」을
-//   기기에서 찾으므로, 찍을 때 같은 CSS를 붙여 기기마다 달라지지 않게 한다. 찍기 전에 document.fonts.ready + 두 프레임
+// - 글꼴: 앱이 부르는 `pretendard` 패키지(가변 · 동적 서브셋) — 찍기 전에 모든 조각 글꼴을 받고 document.fonts.ready + 두 프레임(settle)
 // - 소수점 자리의 요소는 찍는 동안만 정수 화소 자리로 옮긴다(shot)
 // - 찍기: locator.screenshot과 같은 스크롤 · 정수 상자 · Page.captureScreenshot을 손으로 밟고, 그 사이에 쉼(찍기 앞 스크롤이 무엇을 굴렸으면
-//   SCROLL_REST_MS) + 다시 그리기(요소를 한 프레임 감췄다 되돌림)를 넣는다(capture — 60 pick-open 기준이 굽기마다 갈리던 것 · 2026-11-29)
-// - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게). 견본의 위 막대(.bar · 고정)는 감춘다 — 찍는 요소를 덮지 않게
-// - 견본의 밀도 · 테마 · 폭 · 모서리는 위 막대의 단추를 눌러 바꾼다(견본 앱이 뿌리에 data-d · data-tm · data-r을, 본문 상자에 m360을 적는다)
-// - 우리 쪽은 /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 폭 CSS(위)
+//   SCROLL_REST_MS) + 다시 그리기(요소를 한 프레임 감췄다 되돌림)를 넣는다(capture — 60 pick-open이 굽기마다 갈리던 것 · 2026-11-29)
+// - 마우스는 움직이지 않는다(올림 · 초점 상태가 섞이지 않게)
+// - 주소: /parts/<slug>?density=&theme=&mode=&radius= (Scope) + 브라우저 색 모드(colorScheme)를 같은 모드로 + 폭 CSS(위)
 import { createHash } from "node:crypto"
-import { existsSync, readFileSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
-import { pathToFileURL } from "node:url"
 
 export const REPO = path.resolve(import.meta.dirname, "../..")
 export const BASE_DIR = path.join(REPO, "research/기준-그림")
-export const PAIRS_FILE = path.join(BASE_DIR, "짝.json")
-/** 커밋하는 sha256 목록 — 승인한 기준 그림의 경로 · 바이트 수 · 폭 × 높이 · sha256 */
+/** 커밋하는 sha256 목록 — 승인한 조각 그림의 경로 · 바이트 수 · 폭 × 높이 · sha256 */
 export const SHA_FILE = path.join(BASE_DIR, "기준.sha256.json")
-/** 다시 찍은 기준 그림의 기본 자리(.gitignore) — `pnpm visual:baseline`이 쓴다. check:visual은 VISUAL_TMP/기준에 찍는다 */
-export const BAKE_DIR = path.join(BASE_DIR, "찍음")
-export const MANIFEST = "목록.json"
-/** 승인한 견본 — VISUAL_SAMPLE=<파일>이면 그 사본(위반 주입: 사본을 한 글자 바꿔 「기준이 흔들림」을 재는 데만 쓴다) */
-export const SAMPLE_HTML = process.env.VISUAL_SAMPLE
-  ? path.resolve(process.env.VISUAL_SAMPLE)
-  : path.join(REPO, "부품-견본.html")
-const FONT_CSS = path.join(
-  REPO,
-  "node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
+/** 기준 PNG 캐시(레포 밖) — 파일 이름이 sha256이라 판이 섞이지 않고 worktree끼리 함께 쓴다. VISUAL_BASE로 바꾼다 */
+export const BASE_CACHE = path.resolve(
+  process.env.VISUAL_BASE ?? path.join(os.tmpdir(), "kriedombu-ui-visual-base")
 )
+/** 이번 회차의 그림 · 차이 그림 · 결과.json 자리(레포 밖 · worktree마다 다름 — 다른 worktree의 회차가 지우지 않게). VISUAL_TMP로 바꾼다 */
+export const RUN_DIR = path.resolve(
+  process.env.VISUAL_TMP ??
+    path.join(
+      os.tmpdir(),
+      `kriedombu-ui-visual-${createHash("sha256").update(REPO).digest("hex").slice(0, 12)}`
+    )
+)
+if (
+  [BASE_CACHE, RUN_DIR].some((d) => d === REPO || d.startsWith(REPO + path.sep))
+) {
+  console.error(
+    `그림 캐시 · 회차 폴더는 레포 밖에 둔다 — ${BASE_CACHE} · ${RUN_DIR}`
+  )
+  process.exit(2)
+}
 
-/** 견본의 밀도 단추(값 · 글) ↔ 우리 Scope density */
-export const DENSITIES = [
-  { id: "1", name: "촘촘", ours: "compact" },
-  { id: "2", name: "보통", ours: "regular" },
-  { id: "3", name: "넉넉", ours: "roomy" },
-]
-/** 견본의 테마 단추 ↔ 우리 Scope theme · mode(모서리는 RADII로 따로 — 「테마 기본」은 웹 up · 어드민 base) */
+/** 밀도 — 촘촘 하나(액션플랜 D3). 보통 · 넉넉은 토큰 검사 · 부품 시험 */
+export const DENSITIES = [{ id: "1", name: "촘촘", ours: "compact" }]
+/** 테마 ↔ Scope theme · mode */
 export const THEMES = [
   { id: "web-light", label: "웹", theme: "web", mode: "light" },
   { id: "web-dark", label: "웹 다크", theme: "web", mode: "dark" },
   { id: "admin-light", label: "어드민", theme: "admin", mode: "light" },
   { id: "admin-dark", label: "어드민 다크", theme: "admin", mode: "dark" },
 ]
-/** 견본의 폭 단추 ↔ 우리 견본 셸(.demo-page)의 max-width(없으면 그대로 1200) */
+/** 폭 ↔ 견본 셸(.demo-page)의 max-width(없으면 그대로) */
 export const WIDTHS = [
   { id: "1280", label: "넓게", max: null },
   { id: "360", label: "휴대폰 360", max: 360 },
 ]
-/** 견본의 모서리 단추 ↔ 우리 Scope radius */
+/** 모서리 ↔ Scope radius */
 export const RADII = [
   { id: "base", label: "기본" },
   { id: "up", label: "한 단계 둥글게" },
 ]
-/** 브라우저 띄우는 값 — 두 쪽이 같다. VISUAL_ARGS로 크로미엄 인자를 더한다(쉼표로 나눔) */
+/** 브라우저 띄우는 값 — 기준 · 검사가 같다. VISUAL_ARGS로 크로미엄 인자를 더한다(쉼표로 나눔) */
 export const launchOptions = () => ({
   args: [
     ...LAUNCH_ARGS,
@@ -74,8 +81,7 @@ export const launchOptions = () => ({
   ],
 })
 // CPU 래스터 · 래스터 스레드 하나 · 부분 래스터 끔 — 헤드리스 크로미엄의 기본(SwiftShader GPU 래스터)은 같은 입력에서도
-// 둥근 테두리 귀퉁이 · 도는 표시의 안티에일리어싱이 ±1-3 흔들렸다(잰 것 2026-11-28: 4조합 2,080장을 세 번 찍어 16 · 18장 다름 →
-// 이 인자로 세 번 모두 같음 — docs/게이트-기록.md)
+// 둥근 테두리 귀퉁이 · 도는 표시의 안티에일리어싱이 ±1-3 흔들렸다(잰 것 2026-11-28 — docs/게이트-기록.md)
 const LAUNCH_ARGS = [
   "--disable-gpu",
   "--num-raster-threads=1",
@@ -86,13 +92,12 @@ export const NOW = new Date("2026-11-27T10:00:00+09:00")
 const FREEZE_CSS =
   "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"
 
-/** 조합 하나의 이름 — 파일 이름 끝(<상태>-<이름>.png)과 결과에 쓴다 */
+/** 조합 하나의 이름 — 파일 이름 끝(<조각>-<이름>.png)과 결과에 쓴다 */
 export const comboKey = ({ d, t, w, r }) => `${d.name}-${t.id}-${w.id}-${r.id}`
 /** 파일 이름 끝에서 조합 이름을 떼는 꼴 */
-export const COMBO_RE = /-((촘촘|보통|넉넉)-[a-z]+-[a-z]+-\d+-[a-z]+)\.png$/
+export const COMBO_RE = /-(촘촘-[a-z]+-[a-z]+-\d+-[a-z]+)\.png$/
 
-/** 환경 변수 DENSITY=촘촘,보통 · THEME=web-light · WIDTH=360 · RADIUS=base 로 좁힌 조합(길면 묶음으로 나눠 돌린다).
- *  COMBOS=<처음>-<끝>(1부터, 48까지)으로 순서대로 놓은 조합의 구간만 고를 수도 있다 */
+/** 조합(16) — THEME=web-light · WIDTH=360 · RADIUS=base로 좁히거나 COMBOS=<처음>-<끝>(1부터)으로 순서 구간만 */
 export function combos() {
   const pick = (name) => process.env[name]?.split(",").filter(Boolean)
   const ds = pick("DENSITY")
@@ -122,17 +127,17 @@ export function combos() {
             out.push({ d, t, w, r })
   const span = process.env.COMBOS?.match(/^(\d+)-(\d+)$/)
   if (process.env.COMBOS && !span)
-    throw new Error(`COMBOS=${process.env.COMBOS} — <처음>-<끝>(예: 1-8)`)
+    throw new Error(`COMBOS=${process.env.COMBOS} — <처음>-<끝>(예: 1-4)`)
   return span ? out.slice(Number(span[1]) - 1, Number(span[2])) : out
 }
+/** 조합 전부의 수(좁히지 않았을 때) */
+export const ALL_COMBOS =
+  DENSITIES.length * THEMES.length * WIDTHS.length * RADII.length
 
-/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 1). 조합을 페이지마다 나눠 맡긴다 — 한 조합은 한 페이지가 처음부터 끝까지 */
+/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 1). 한 브라우저 안의 페이지들이 일감(조합 × 부품 쪽)을 나눠 맡는다 */
 export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 1) || 1)
 
-/** 기준 굽기에서 한 조합의 일감을 나누는 토막 수(VISUAL_SPLIT · 기본 1) — 토막마다 새 페이지 */
-export const SPLIT = Math.max(1, Number(process.env.VISUAL_SPLIT ?? 1) || 1)
-
-/** 조합들을 n개 일꾼에게 차례로 나눠 돌린다(돌려받는 순서는 조합 순서) */
+/** 일감들을 n개 일꾼에게 차례로 나눠 돌린다(돌려받는 순서는 일감 순서) */
 export async function runPool(list, n, work) {
   const out = new Array(list.length)
   let next = 0
@@ -147,6 +152,7 @@ export async function runPool(list, n, work) {
   return out
 }
 
+/** 브라우저 맥락 — 견본 판(x-kui-view: canvas)으로 부른다(scripts/check-parts.mjs와 같은 머리) */
 export const contextOptions = (mode = "light") => ({
   viewport: VIEWPORT,
   deviceScaleFactor: 1,
@@ -154,9 +160,10 @@ export const contextOptions = (mode = "light") => ({
   colorScheme: mode,
   locale: "ko-KR",
   timezoneId: "Asia/Seoul",
+  extraHTTPHeaders: { "x-kui-view": "canvas" },
 })
 
-/** 우리 쪽 폭 CSS — 견본 셸을 견본 .m360처럼 좁힌다(넓게는 빈 글) */
+/** 폭 CSS — 견본 셸을 좁힌다(넓게는 빈 글) */
 export const widthCss = (w) =>
   w?.max ? `.demo-page{max-width:${w.max}px!important}` : ""
 
@@ -177,8 +184,7 @@ export async function prepare(page, extraCss = "") {
 
 /** 글꼴이 다 오고 두 프레임이 지나기를 기다린다.
  *  글꼴 조각(unicode-range 동적 서브셋)은 화면에 그 글자가 처음 그려질 때에야 받으므로, 모든 조각을 먼저 받게 한다 —
- *  안 그러면 찍는 요소 곁(투명 테두리로 비치는 바로 아래 줄 등)의 글자가 앞 일감이 어느 조각을 받아 두었는지에 따라
- *  다르게 그려졌다(견본 80r 머리글 · 넉넉 — 게이트 기록) */
+ *  안 그러면 찍는 요소 곁의 글자가 앞 일감이 어느 조각을 받아 두었는지에 따라 다르게 그려졌다(게이트 기록 2026-11-28) */
 export async function settle(page) {
   await page.evaluate(async () => {
     await Promise.all(
@@ -192,60 +198,52 @@ export async function settle(page) {
   })
 }
 
-/** 견본 HTML을 연다 — 글꼴 CSS를 붙이고 위 막대를 감춘다 */
-export async function openSample(page) {
-  if (!existsSync(SAMPLE_HTML))
-    throw new Error(`견본이 없다: ${SAMPLE_HTML} — 맨 위의 부품-견본.html`)
-  await prepare(page)
-  await page.goto(pathToFileURL(SAMPLE_HTML).href)
-  await page.waitForSelector("section.sp[data-n]")
-  await page.addStyleTag({ url: pathToFileURL(FONT_CSS).href })
-  await page.addStyleTag({ content: ".bar{visibility:hidden!important}" })
-}
-
-/** 견본의 위 막대 단추로 밀도 · 테마 · 모서리 · 폭을 바꾼다(감춘 막대라 DOM click).
- *  단추 하나씩 누르고 눌림(aria-pressed)을 기다린다 — 한꺼번에 누르면 견본 앱이 낡은 상태로 덮어쓴다.
- *  모서리는 테마 뒤에 누른다(테마를 바꾸면 견본이 「테마 기본」 모서리로 돌아갈 수 있다) */
-export async function setSampleCombo(page, { d, t, w, r }) {
-  const steps = [
-    ["밀도", d.name],
-    ["테마", t.label],
-    ["모서리", r.label],
-    ["폭", w.label],
-    ["보기", "전체"],
-  ]
-  for (const [legend, text] of steps) {
-    const find = ({ legend, text }) => {
-      const fs = [...document.querySelectorAll(".bar fieldset")].find(
-        (f) => f.querySelector("legend")?.textContent === legend
-      )
-      return [...(fs?.querySelectorAll("button") ?? [])].find(
-        (x) => x.textContent === text
-      )
-    }
-    const ok = await page.evaluate(
-      `((b) => (b ? (b.click(), "눌렀다") : "없음"))((${find})(${JSON.stringify({ legend, text })}))`
-    )
-    if (ok === "없음")
-      throw new Error(`견본 막대에 ${legend} 「${text}」가 없다`)
-    await page.waitForFunction(
-      `(${find})(${JSON.stringify({ legend, text })})?.getAttribute("aria-pressed") === "true"`
-    )
-  }
-  await page.waitForFunction(
-    ({ d, t, r, narrow }) =>
-      document.documentElement.dataset.d === d &&
-      document.documentElement.dataset.tm === t &&
-      document.documentElement.dataset.r === r &&
-      !!document.querySelector(".main.m360") === narrow,
-    { d: d.id, t: t.id, r: r.id, narrow: !!w.max }
-  )
-  await settle(page)
-}
-
-/** 우리 쪽 부품 쪽 주소 */
+/** 부품 쪽 주소 */
 export const oursUrl = (base, slug, { d, t, r }) =>
   `${base}/parts/${slug}?density=${d.ours}&theme=${t.theme}&mode=${t.mode}&radius=${r.id}`
+
+/**
+ * 쪽을 조각으로 나눈다(브라우저 안에서 부름) — 조각마다 data-visual-unit에 이름을 적고 이름 목록을 돌려준다.
+ * main.demo-page부터 내려가며: h1 · 앱 공용 줄(part-entry) · 쓰는 법 블록은 뺌 · 견본 절(section.demo-section)은 한 조각(이름 data-demo,
+ * 같은 이름이 또 나오면 「~2」…) · 절을 품은 요소는 아이들로 내려감 · 절을 품지 않고 상자가 있는 요소는 한 조각(「밖<n>」 — 차례대로) ·
+ * 상자가 없는 요소(display: contents 등)는 아이들로 내려감. 절 안 조각은 「안 보임」(상자 없음)도 조각으로 남는다(검사가 보임을 견줌)
+ */
+export const markUnits = () => {
+  const out = []
+  const seen = new Map()
+  let k = 0
+  const skip = (el) =>
+    el.matches(
+      "h1, [data-testid=part-entry], [data-usage], script, style, template"
+    )
+  const walk = (el) => {
+    for (const c of el.children) {
+      if (skip(c)) continue
+      if (c.matches("section.demo-section")) {
+        const id = (c.dataset.demo || "절").replace(/[\s/\\]+/g, "_")
+        const n = (seen.get(id) ?? 0) + 1
+        seen.set(id, n)
+        const name = n > 1 ? `${id}~${n}` : id
+        c.dataset.visualUnit = name
+        out.push(name)
+        continue
+      }
+      if (c.querySelector("section.demo-section")) {
+        walk(c)
+        continue
+      }
+      const b = c.getBoundingClientRect()
+      if (b.width > 0 && b.height > 0) {
+        const name = `밖${++k}`
+        c.dataset.visualUnit = name
+        out.push(name)
+      } else walk(c)
+    }
+  }
+  const main = document.querySelector("main.demo-page")
+  if (main) walk(main)
+  return out
+}
 
 /** 안쪽 스크롤 칸을 모두 처음 자리로 — 앞서 찍은 요소를 보이게 하려고 굴린 칸이 다음 그림에 남지 않게(찍을 때마다 부름).
  *  (예전 결함: 견본 41r · 60r의 안쪽 칸이 앞 조합에서 굴린 자리로 남아 같은 입력인데 그림이 달랐다)
@@ -273,48 +271,6 @@ export async function resetScroll(page) {
 
 /** 찍기 · 스크롤 대기 제한(ms) — 다른 일로 기계가 바쁠 때 Playwright 기본 30초에 걸려 굽기가 끊겼다. 그림에는 영향 없음 */
 export const SHOT_TIMEOUT = 120_000
-
-/** 요소가 놓인 소수 자리 — x · y에서 가장 가까운 정수를 뺀 값(견본 쪽을 찍기 전에 잰다 · 스크롤은 정수라 굴려도 같다) */
-export const fracOf = (locator) =>
-  locator.evaluate((el) => {
-    const r = el.getBoundingClientRect()
-    return [r.x - Math.round(r.x), r.y - Math.round(r.y)]
-  })
-
-/** 우리 요소를 견본 요소와 같은 소수 자리에 놓는다(`frac` — fracOf로 잰 견본 값) — 놓았으면 true.
- *  찍을 때 정수 자리로 옮겨도(아래 translate) 글자 · 밑줄 · 아이콘 선은 처음 소수 자리에서 래스터된 대로 남아,
- *  견본만 소수 자리(예: y .5)이면 같은 모양도 다르게 찍혔다(잰 것 2026-11-28: 69 꼬리표 360 — 13.33% → 같은 자리에 두면 0 · 게이트 기록).
- *  블록(static · relative)은 바깥 여백(위 +f · 아래 −f — 주변 배치 그대로), static 줄 안 요소는 relative 자리 옮김(바깥 여백이 위아래로 먹지 않음).
- *  그 밖(absolute · fixed · sticky — sticky는 아래에서 조상으로 옮김 · translate가 있는 요소)은 건드리지 않는다 */
-async function placeAt(locator, frac) {
-  if (!frac || (Math.abs(frac[0]) < 0.01 && Math.abs(frac[1]) < 0.01))
-    return false
-  return locator.evaluate((el, [fx, fy]) => {
-    const s = getComputedStyle(el)
-    const inline = s.display.startsWith("inline")
-    // 바깥 여백은 static · relative 블록에, relative 자리 옮김은 static 줄 안 요소에만(그 밖은 자리를 이미 옮긴 요소)
-    const ok = inline
-      ? s.position === "static"
-      : s.position === "static" || s.position === "relative"
-    if (!ok || s.translate !== "none") return false
-    const r = el.getBoundingClientRect()
-    const dx = fx - (r.x - Math.round(r.x))
-    const dy = fy - (r.y - Math.round(r.y))
-    if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return false
-    el.dataset.visualPlace = el.getAttribute("style") ?? ""
-    if (inline) {
-      el.style.position = "relative"
-      el.style.left = `${dx}px`
-      el.style.top = `${dy}px`
-    } else {
-      el.style.marginTop = `calc(${s.marginTop} + ${dy}px)`
-      el.style.marginBottom = `calc(${s.marginBottom} - ${dy}px)`
-      el.style.marginLeft = `calc(${s.marginLeft} + ${dx}px)`
-      el.style.marginRight = `calc(${s.marginRight} - ${dx}px)`
-    }
-    return true
-  }, frac)
-}
 
 /** 찍기 직전에 요소를 한 번 다시 그리게 한다 — 한 프레임 감췄다(visibility) 되돌리고 settle.
  *  sticky + backdrop-filter 막대(60 pick-open)는 스크롤 · 자리 옮김 뒤 옛 래스터를 옮겨 그린 그림과 새로 그린 그림이 굽기마다 갈렸고,
@@ -406,17 +362,15 @@ async function capture(locator) {
  *  가장자리 번짐이 모양 차이처럼 잡혔다 — 326짝 가운데 241). 이미 translate가 있는 요소는 옮기지 않는다.
  *  창을 굴리거나 요소를 옮겼으면 찍기 전에 settle로 프레임을 기다린다 — 기다리지 않으면 여러 페이지가 같이 돌 때(CPU 부하)
  *  덜 그려진 프레임이 찍혀 견본 80r 머리글의 투명 아래 테두리 줄이 회차마다 달랐다(8페이지 동시에 7가지 — 게이트 기록)
- *  `frac`(우리 쪽)을 주면 먼저 견본과 같은 소수 자리에 놓고 찍는다(placeAt) */
-export async function shot(locator, { frac } = {}) {
+ */
+export async function shot(locator) {
   const page = locator.page()
   const pos = () => page.evaluate(() => `${scrollX},${scrollY}`)
   const before = await pos()
   await locator.scrollIntoViewIfNeeded({ timeout: SHOT_TIMEOUT })
   if ((await pos()) !== before) await settle(page)
-  const placed = await placeAt(locator, frac)
-  if (placed) await settle(page)
   // sticky 요소는 합성 레이어라 소수 translate를 합성기가 옛 래스터를 옮겨 그리기도 해(번짐) 부하 아래에서 그림이 흔들렸다
-  // (견본 80r 머리글 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
+  // (옛 견본 80r 머리글 — 8페이지 동시에 1-3/8 다름). 그래서 sticky는 가장 가까운 sticky 아닌 조상을 margin으로 옮긴다
   // (위 -f · 아래 +f — 주변 배치는 그대로, 배치로 옮기므로 다시 래스터된다 → 3번 × 8페이지 모두 같음)
   const moved = await locator.evaluate((el) => {
     if (getComputedStyle(el).translate !== "none") return null
@@ -458,13 +412,6 @@ export async function shot(locator, { frac } = {}) {
   } finally {
     if (moved === "translate")
       await locator.evaluate((el) => (el.style.translate = ""))
-    if (placed)
-      await locator.evaluate((el) => {
-        const was = el.dataset.visualPlace
-        if (was) el.setAttribute("style", was)
-        else el.removeAttribute("style")
-        delete el.dataset.visualPlace
-      })
     if (moved === "margin")
       await page.evaluate(() => {
         const a = document.querySelector("[data-visual-snap]")
@@ -477,61 +424,16 @@ export async function shot(locator, { frac } = {}) {
   }
 }
 
-export const folderOf = (no, slug) =>
-  `${no}-${slug ?? "견본만"}`.replace(/\s+/g, "")
-export const fileOf = (state, c) =>
-  `${state}-${comboKey(c)}.png`.replace(/\s+/g, "")
+export const folderOf = (no, slug) => `${no}-${slug}`.replace(/\s+/g, "")
+export const fileOf = (unit, c) =>
+  `${unit}-${comboKey(c)}.png`.replace(/\s+/g, "")
 export const sha = (buf) => createHash("sha256").update(buf).digest("hex")
-
-export function readPairs() {
-  if (!existsSync(PAIRS_FILE)) throw new Error(`짝 표가 없다: ${PAIRS_FILE}`)
-  return JSON.parse(readFileSync(PAIRS_FILE, "utf8"))
-}
-
-/** 요소 안 글(빈 글이 아닌 글 마디) · 입력 값 · 자리 글 — 우리 쪽 글을 견본 것으로 맞출 때 쓴다 */
-export const readTexts = (el) => {
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
-  const t = []
-  for (let n = w.nextNode(); n; n = w.nextNode())
-    if (n.textContent.trim()) t.push(n.textContent)
-  const f = [...el.querySelectorAll("input,textarea")]
-  if (el.matches("input,textarea")) f.unshift(el)
-  return {
-    t,
-    v: f.map((x) => x.value),
-    p: f.map((x) => x.getAttribute("placeholder") ?? ""),
-  }
-}
-
-/** 우리 요소의 글을 견본 글로 — 수가 같은 갈래만 바꾼다. 무엇을 바꿨는지 돌려준다 */
-export const putTexts = (el, src) => {
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
-  const nodes = []
-  for (let n = w.nextNode(); n; n = w.nextNode())
-    if (n.textContent.trim()) nodes.push(n)
-  const f = [...el.querySelectorAll("input,textarea")]
-  if (el.matches("input,textarea")) f.unshift(el)
-  const done = []
-  if (nodes.length === src.t.length) {
-    nodes.forEach((n, i) => (n.textContent = src.t[i]))
-    done.push("글")
-  }
-  if (f.length === src.v.length) {
-    f.forEach((x, i) => {
-      x.value = src.v[i]
-      if (src.p[i]) x.setAttribute("placeholder", src.p[i])
-      else x.removeAttribute("placeholder")
-    })
-    if (f.length) done.push("입력")
-  }
-  return done
-}
 
 /**
  * 두 PNG(base64)를 브라우저 캔버스로 견준다 — 새 의존성 없이(pixelmatch를 들이지 않음)
  * - 왼쪽 위를 맞춰 두 그림을 겹친다. 넓이는 둘을 덮는 상자, 한쪽에만 있는 자리는 다른 화소
  * - 화소 차이: pixelmatch와 같은 YIQ 거리(흰 바탕에 섞은 뒤) — 문턱 t(0-1)를 넘으면 다름
- * - 차이 그림: 다른 화소 빨강 · 같은 화소는 견본을 흐리게
+ * - 차이 그림: 다른 화소 빨강 · 같은 화소는 기준(a)을 흐리게
  */
 export async function comparePng(page, a, b, t) {
   return page.evaluate(
