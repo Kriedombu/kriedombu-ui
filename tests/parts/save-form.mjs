@@ -1,6 +1,7 @@
 // 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 시험 줄 · UC-105 · 05 60·70-21 · 05 「useSave」
 import { pick } from "../behavior-lib.mjs"
 import { described } from "../input-tools.mjs"
+import { untouched } from "../lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
@@ -51,14 +52,7 @@ export default {
           waitUntil: "commit",
         })
         await t.page.waitForSelector('[data-testid="save"]')
-        t.ok(
-          !(await t.page.evaluate(() =>
-            Object.keys(document.querySelector("main") ?? {}).some((k) =>
-              k.startsWith("__react")
-            )
-          )),
-          "아직 붙지 않음"
-        )
+        t.ok(await untouched(t.page), "아직 붙지 않음")
         t.eq(
           await t.$("@save").getAttribute("aria-disabled"),
           "true",

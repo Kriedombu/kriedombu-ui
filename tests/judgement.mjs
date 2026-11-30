@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 
-import { Fail } from "./lib.mjs"
+import { Fail, hydratedPage } from "./lib.mjs"
 
 export const TABLE_PATH = path.resolve(
   import.meta.dirname,
@@ -163,24 +163,11 @@ const matches = (got, check, mem = {}) => {
   return isDeepStrictEqual(got, want(check, mem))
 }
 
-/** 그 요소에 React가 붙을 때까지 — 붙기 전에 누른 것은 사라진다(overlay-lib hydrated와 같은 판정). 붙지 않는 요소면 10초 뒤 그대로 간다 */
+/** 붙은 뒤(하이드레이션의 커밋 · 효과까지 — tests/lib.mjs hydratedPage)에 그 요소가 있을 때까지 — 붙기 전에 누른 것은 사라진다.
+ *  붙은 뒤 문서에 있는 요소는 React가 그린 것이거나 끝내 붙지 않는 것이라 요소의 키를 따로 보지 않는다 */
 async function hydrated(el) {
-  await el
-    .evaluate(
-      (x) =>
-        new Promise((done) => {
-          const end = Date.now() + 10000
-          const tick = () =>
-            Object.keys(x).some((k) => k.startsWith("__reactProps")) ||
-            Date.now() > end
-              ? done()
-              : setTimeout(tick, 50)
-          tick()
-        }),
-      null,
-      { timeout: 15000 }
-    )
-    .catch(() => {})
+  await hydratedPage(el.page())
+  await el.waitFor({ state: "attached", timeout: 15000 }).catch(() => {})
 }
 
 async function act(t, step) {

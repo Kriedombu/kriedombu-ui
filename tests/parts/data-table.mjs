@@ -302,12 +302,7 @@ export default [
       "CellLink replace — 기록을 더하지 않고 자리 그대로 · 기본은 기록을 더함(05 70-7)":
         async (t) => {
           await t.open()
-          await t.page.waitForFunction(() => {
-            const el = document.querySelector('[data-testid="cell-replace"]')
-            return Boolean(
-              el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
-            )
-          })
+          await hydrated(t, '[data-testid="cell-replace"]')
           await t.$("@cell-replace").scrollIntoViewIfNeeded()
           await t.page.evaluate(() => window.scrollBy(0, 200))
           const y = await t.page.evaluate(() => window.scrollY)

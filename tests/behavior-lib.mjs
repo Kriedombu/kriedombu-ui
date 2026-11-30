@@ -1,4 +1,5 @@
 // 화면 없는 동작(100-108) 시험이 함께 쓰는 도구
+import { hydratedPage, untouched } from "./lib.mjs"
 
 /** 묶음(@id)의 보기를 고르고 고른 것이 될 때까지 — { click }으로 돌려준다 */
 export const pick = (t, id, label) => ({
@@ -34,23 +35,11 @@ export async function holdScripts(t, path, waitFor) {
   t.ok(!(await isHydrated(t)), "아직 붙지 않음")
   return async () => {
     release()
-    await t.page.waitForFunction(
-      () =>
-        Object.keys(document.querySelector("main") ?? {}).some((k) =>
-          k.startsWith("__react")
-        ),
-      null,
-      { timeout: 15000 }
-    )
+    await hydratedPage(t.page)
     await t.wait(300)
   }
 }
-export const isHydrated = (t) =>
-  t.page.evaluate(() =>
-    Object.keys(document.querySelector("main") ?? {}).some((k) =>
-      k.startsWith("__react")
-    )
-  )
+export const isHydrated = async (t) => !(await untouched(t.page))
 
 /** RSC 요청(미리 받기 빼고)을 센다 — 서버에서 화면을 받은 수 */
 export function countRsc(page) {

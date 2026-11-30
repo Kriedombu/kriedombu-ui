@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto"
 
 import { holdScripts } from "../behavior-lib.mjs"
+import { hydratedEl } from "../lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 
 const KEY = "kui-sample-theme"
@@ -116,11 +117,7 @@ export default {
       await start(t)
       const other = await ctx.newPage()
       await other.goto(`${t.base}/parts/theme-mode`, { waitUntil: "load" })
-      await other.waitForFunction(() =>
-        Object.keys(
-          document.querySelector('[data-testid="b-dark"]') ?? {}
-        ).some((k) => k.startsWith("__reactProps"))
-      )
+      await hydratedEl(other, '[data-testid="b-dark"]')
       await t.$("@a-dark").click()
       t.eq(await t.$("@b-mode").textContent(), "dark", "같은 탭의 다른 묶음")
       await other.waitForFunction(

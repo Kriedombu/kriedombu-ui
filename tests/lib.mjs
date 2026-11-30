@@ -271,6 +271,41 @@ export const foldSettled = async (page, sel) => {
   }, sel)
 }
 
+/**
+ * 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 견본 앱 뿌리(app/providers.tsx HydratedMark)가 react-aria useIsSSR가 false로 바뀐 그림의 효과에서
+ * html에 찍는 data-kui-hydrated를 기다린다. 붙음을 기다리는 시험은 모두 이것(또는 hydratedEl)으로 — React 키(__react…)는 렌더 단계에 붙어
+ * 커밋 · 효과 전이다. 그 틈에 누르면 react-aria 펼침이 움직임 없이 열려 전환을 기다리던 시험이 30초를 넘겼다(W2 D2 51 · 주입 12/12).
+ * 이 파일 밖 시험에 「__react」 글이 있으면 scripts/check-test-waits.mjs ⑥이 막는다
+ */
+export const hydratedPage = (page, timeout = 15000) =>
+  page.waitForFunction(
+    () => document.documentElement.hasAttribute("data-kui-hydrated"),
+    null,
+    { timeout }
+  )
+/** 붙은 뒤 + 그 요소가 React 것일 때까지(붙은 뒤 늦게 그려지는 요소 — 창 안 · 옮겨 간 화면) */
+export const hydratedEl = async (page, sel, timeout = 15000) => {
+  await hydratedPage(page, timeout)
+  await page.waitForFunction(
+    (s) => {
+      const el = document.querySelector(s)
+      return Boolean(
+        el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
+      )
+    },
+    sel,
+    { timeout }
+  )
+}
+/** React가 아직 손대지 않음(스크립트를 붙잡아 둔 동안 — 「붙기 전」 단언) */
+export const untouched = (page) =>
+  page.evaluate(
+    () =>
+      !Object.keys(document.querySelector("main") ?? {}).some((k) =>
+        k.startsWith("__react")
+      )
+  )
+
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   const at = path ?? `/parts/${slug}`
@@ -347,16 +382,10 @@ export function tools({ page, engine, base, slug, path }) {
         waitUntil: "load",
       })
       await page.evaluate(() => document.fonts.ready)
-      // 붙은 뒤(하이드레이션) — 시험마다 같은 자리에서 시작한다
-      await page.waitForFunction(
-        () =>
-          Object.keys(document.querySelector("main") ?? {}).some((k) =>
-            k.startsWith("__react")
-          ),
-        null,
-        { timeout: 15000 }
-      )
+      // 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 시험마다 같은 자리에서 시작한다
+      await hydratedPage(page)
     },
+    hydrated: (timeout) => hydratedPage(page, timeout),
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {
         const b = el.getBoundingClientRect()
