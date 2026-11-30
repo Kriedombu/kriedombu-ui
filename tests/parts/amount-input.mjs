@@ -12,6 +12,8 @@ import {
 const INT = "숫자만 입력해 주십시오. 소수점과 글자는 쓸 수 없습니다."
 const DEC = "숫자만 입력해 주십시오. 소수 2째 자리까지 쓸 수 있습니다."
 const NEG = "0 이상의 숫자를 입력해 주십시오."
+/** 견본 앱의 규칙(100원 이상) — 앱이 errorMessage로 넘긴 글(W2 D2 15) */
+const APP = "공급 단가는 100원 이상이어야 합니다."
 const err = (t, id) =>
   t.page
     .locator(`[data-testid="${id}"] .kui-field-note[data-kind="error"]`)
@@ -64,7 +66,7 @@ export default {
           ["4px", "8px"],
           "단위 여백"
         )
-        t.eq(await described(el), "원 / 0 이상 정수", "설명에 단위")
+        t.eq(await described(el), "원 / 100 이상 정수", "설명에 단위")
         // 다시 초점이 와도 쉼표를 떼지 않는다(대런)
         await el.focus()
         t.eq(await el.inputValue(), "1,284,500", "다시 초점")
@@ -90,8 +92,9 @@ export default {
           t.eq(await err(t, "price"), [m], `${v} 글`)
           t.eq(await el.getAttribute("aria-invalid"), "true", `${v} invalid`)
         }
-        await el.fill("1")
-        t.eq(await err(t, "price"), ["앱의 오류입니다."], "앱의 오류")
+        await el.fill("50")
+        await el.blur()
+        t.eq(await err(t, "price"), [APP], "앱의 오류")
         await el.fill("1a")
         t.eq(await err(t, "price"), [INT], "부품의 글이 앞섬")
       },
@@ -109,7 +112,12 @@ export default {
           await el.blur()
           t.eq(await t.$("@price-out").textContent(), out, `「${v}」 값`)
           t.eq(await el.inputValue(), shown, `「${v}」 글`)
-          t.eq(await err(t, "price"), [], `「${v}」 오류 없음`)
+          // 0은 견본 앱의 규칙(100원 이상)에 걸림 — 부품의 오류는 없다
+          t.eq(
+            await err(t, "price"),
+            v === "0" ? [APP] : [],
+            `「${v}」 부품 오류 없음`
+          )
         }
       },
     "UC-15-04 소수 — 12.34 · 12.345 · 「12.」 「.5」 「.」 · 자판 decimal":
@@ -261,25 +269,62 @@ export default {
     "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 칸 · 쉼표 없는 칸) · 견본 설명(W2 D2 15)":
       async (t) => {
         await t.open()
+        const note = await t.$('[data-demo="basic"]').innerText()
         t.ok(
-          /값이 1이면 앱이 거절하는 오류를 흉내 냄/.test(
-            await t.$('[data-demo="basic"]').innerText()
-          ),
+          /공급 단가는 100원 이상/.test(note) &&
+            /치는 동안에는 친 글을 바꾸지 않음/.test(note) &&
+            /커서가 글 끝으로 튐/.test(note),
           "견본 설명"
         )
-        for (const [id, typed, left] of [
-          ["price", "0001", "1"],
-          ["price", "0001234", "1,234"],
-          ["plain", "0001", "1"],
-          ["plain", "000", "0"],
-          ["plain", "0012a", "0012a"],
+        t.ok(!/앱의 오류입니다/.test(note), "옛 설명 없음")
+        for (const [id, typed, left, e] of [
+          ["price", "0001", "1", [APP]],
+          ["price", "0001234", "1,234", []],
+          ["plain", "0001", "1", []],
+          ["plain", "000", "0", []],
+          ["plain", "0012a", "0012a", [INT]],
         ]) {
           const el = control(t, id)
           await el.fill(typed)
           t.eq(await el.inputValue(), typed, `${id} ${typed} 치는 동안 그대로`)
           await el.blur()
           t.eq(await el.inputValue(), left, `${id} ${typed} 떠나면`)
+          t.eq(await err(t, id), e, `${id} ${typed} 떠난 뒤 오류`)
         }
+      },
+    "견본 앱의 규칙 — 100원 미만은 떠날 때 · 저장할 때 알림 · 치는 동안 안 뜸 · 100 이상으로 고치면 바로 거둠(W2 D2 15)":
+      async (t) => {
+        await t.open()
+        const el = control(t, "price")
+        await el.click()
+        await t.page.keyboard.type("5")
+        t.eq(await err(t, "price"), [], "치는 동안(5) 없음")
+        await t.page.keyboard.type("0")
+        t.eq(await err(t, "price"), [], "치는 동안(50) 없음")
+        await t.page.keyboard.press("Tab")
+        t.eq(await err(t, "price"), [APP], "떠나면 알림")
+        t.eq(await el.getAttribute("aria-invalid"), "true", "invalid")
+        await el.click()
+        // 글 끝에 커서(맥의 End는 커서를 옮기지 않는다)
+        await el.evaluate((x) =>
+          x.setSelectionRange(x.value.length, x.value.length)
+        )
+        await t.page.keyboard.type("0")
+        t.eq(await err(t, "price"), [], "500이 되면 바로 거둠")
+        await t.page.keyboard.press("Tab")
+        t.eq(await err(t, "price"), [], "500 떠나도 없음")
+        await el.fill("99")
+        await t.$("@save").click()
+        await t.wait(80)
+        t.eq(await err(t, "price"), [APP], "저장할 때 알림")
+        t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
+        t.ok(/막음$/.test(await t.$("@sent").textContent()), "보내지 않음")
+        await el.fill("100")
+        await t.$("@save").click()
+        await t.wait(80)
+        t.ok(/100$/.test(await t.$("@sent").textContent()), "100은 보냄")
+        await t.$("@reset").click()
+        t.eq(await err(t, "price"), [], "초기화")
       },
     "UC-15-11 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "amount-input", async () => {

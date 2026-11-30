@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { AmountInput, Button, FormSection } from "kriedombu-ui"
 import { focusFirstError } from "kriedombu-ui/app"
 
@@ -26,8 +26,17 @@ const STATES = [
 const text = (v: number | null) =>
   v === null ? "null" : Number.isNaN(v) ? "NaN" : String(v)
 
+/** 견본 앱의 규칙 — 공급 단가는 100원 이상(부품 밖의 검사: 앱이 errorMessage로 넘긴다) */
+const MIN_PRICE = 100
+const PRICE_ERROR = "공급 단가는 100원 이상이어야 합니다."
+const belowMin = (v: number | null) =>
+  v !== null && !Number.isNaN(v) && v < MIN_PRICE
+
 export default function AmountInputDemo() {
   const [price, setPrice] = useState<number | null>(null)
+  // 앱이 검사한 뒤인지 — 떠날 때 · 저장할 때 검사하고, 100 이상으로 고치면 바로 거둔다(늦게 알리고 일찍 거둠)
+  const [checked, setChecked] = useState(false)
+  const priceRef = useRef<HTMLInputElement>(null)
   const [log, setLog] = useState<string[]>([])
   const [stock, setStock] = useState<number | null>(5000)
   const [abv, setAbv] = useState<number | null>(13.5)
@@ -41,7 +50,7 @@ export default function AmountInputDemo() {
       <Section
         id="basic"
         title="금액"
-        note="값이 1이면 앱이 거절하는 오류를 흉내 냄(「앱의 오류입니다.」 — 앱의 검사 글이 칸 아래에 뜨는 모습). 「0001」도 수로는 1이라 같은 오류가 뜨고, 칸을 떠나면 앞자리 0을 지워 「1」로 보임"
+        note="견본 앱의 규칙: 공급 단가는 100원 이상 — 100 미만이면 칸을 떠날 때(또는 저장할 때) 앱의 검사 글 「공급 단가는 100원 이상이어야 합니다.」가 칸 아래에 뜨고, 100 이상으로 고치면 바로 사라짐. 치는 동안에는 친 글을 바꾸지 않음(「0001」도 그대로 — 치는 중에 칸의 글을 바꾸면 커서가 글 끝으로 튐). 칸을 떠날 때 앞자리 0을 지우고 쉼표를 넣음(「0001」 → 「1」)"
       >
         <form
           noValidate
@@ -52,6 +61,11 @@ export default function AmountInputDemo() {
             e.preventDefault()
             const form = e.currentTarget
             if (focusFirstError(form)) return setSent((s) => [...s, "막음"])
+            if (belowMin(price)) {
+              setChecked(true)
+              priceRef.current?.focus()
+              return setSent((s) => [...s, "막음"])
+            }
             setSent((s) => [...s, String(new FormData(form).get("price"))])
           }}
         >
@@ -62,12 +76,15 @@ export default function AmountInputDemo() {
             name="price"
             isRequired
             value={price}
+            inputRef={priceRef}
             onChange={(v) => {
               setPrice(v)
               setLog((l) => [...l, text(v)])
+              if (!belowMin(v)) setChecked(false)
             }}
-            errorMessage={price === 1 ? "앱의 오류입니다." : undefined}
-            description="0 이상 정수"
+            onBlur={() => setChecked(true)}
+            errorMessage={checked && belowMin(price) ? PRICE_ERROR : undefined}
+            description="100 이상 정수"
           />
           <div className="demo-row">
             <Button type="submit" data-testid="save">
@@ -76,7 +93,10 @@ export default function AmountInputDemo() {
             <Button
               variant="outline"
               data-testid="reset"
-              onPress={() => setPrice(null)}
+              onPress={() => {
+                setPrice(null)
+                setChecked(false)
+              }}
             >
               초기화
             </Button>
