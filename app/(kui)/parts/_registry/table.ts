@@ -8,6 +8,7 @@ export const TABLE: Part[] = [
     name: "DataTable · RowMenu · Cell*",
     title: "표(좁으면 줄 목록) · 줄 메뉴",
     group,
+    layer: "유기체",
     load: () => import("../_demos/data-table"),
   },
   {
@@ -16,6 +17,7 @@ export const TABLE: Part[] = [
     name: "Pagination",
     title: "페이지 번호",
     group,
+    layer: "분자",
     load: () => import("../_demos/pagination"),
   },
   {
@@ -24,6 +26,7 @@ export const TABLE: Part[] = [
     name: "List · ListRow",
     title: "줄 목록",
     group,
+    layer: "유기체",
     load: () => import("../_demos/list"),
   },
   {
@@ -32,6 +35,7 @@ export const TABLE: Part[] = [
     name: "LineCardList · LineCard",
     title: "담은 줄 카드",
     group,
+    layer: "유기체",
     load: () => import("../_demos/line-card"),
   },
   {
@@ -40,6 +44,7 @@ export const TABLE: Part[] = [
     name: "UndoList",
     title: "지우고 실행 취소하는 목록",
     group,
+    layer: "유기체",
     load: () => import("../_demos/undo-list"),
   },
   {
@@ -48,6 +53,7 @@ export const TABLE: Part[] = [
     name: "DetailList · DetailRow",
     title: "이름 - 값 목록",
     group,
+    layer: "유기체",
     load: () => import("../_demos/detail-list"),
   },
   {
@@ -56,6 +62,7 @@ export const TABLE: Part[] = [
     name: "TotalsList",
     title: "합계 표",
     group,
+    layer: "유기체",
     load: () => import("../_demos/totals-list"),
   },
   {
@@ -64,6 +71,7 @@ export const TABLE: Part[] = [
     name: "Timeline",
     title: "진행 이력",
     group,
+    layer: "유기체",
     load: () => import("../_demos/timeline"),
   },
   {
@@ -72,6 +80,7 @@ export const TABLE: Part[] = [
     name: "EditableTable",
     title: "표 안에서 고치는 칸",
     group,
+    layer: "유기체",
     load: () => import("../_demos/editable-table"),
   },
   {
@@ -80,6 +89,7 @@ export const TABLE: Part[] = [
     name: "ListPanel",
     title: "목록 판",
     group,
+    layer: "유기체",
     load: () => import("../_demos/list-panel"),
   },
   {
@@ -88,6 +98,7 @@ export const TABLE: Part[] = [
     name: "매출 칸(조립)",
     title: "48 + 큰 값 + 44 lined",
     group,
+    layer: "유기체",
     load: () => import("../_demos/sales"),
   },
   {
@@ -96,6 +107,7 @@ export const TABLE: Part[] = [
     name: "통계 도구 줄(조립)",
     title: "단위 링크 · 기간 직접 지정",
     group,
+    layer: "유기체",
     load: () => import("../_demos/stats-toolbar"),
   },
   {
@@ -104,6 +116,7 @@ export const TABLE: Part[] = [
     name: "ValueCompare",
     title: "값 비교",
     group,
+    layer: "유기체",
     load: () => import("../_demos/value-compare"),
   },
 ]

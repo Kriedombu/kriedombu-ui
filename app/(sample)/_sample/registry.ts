@@ -1,5 +1,8 @@
 // 견본 화면과 틀의 등록표 — 첫 화면 목차 · 검토 막대 · 공통 시험(check-common의 [data-screen] 링크)이 여기서 읽는다
+// layer는 Atomic Design 층(app/(kui)/parts/layers.ts) — 견본 화면 = 페이지 · 화면 틀 = 템플릿
 // slug는 시험 파일(tests/screens/<slug>.mjs)의 이름과 같다. 화면을 더하는 쪽은 이 표에 한 줄
+import type { LayerName } from "../../(kui)/parts/layers"
+
 export type ScreenEntry = {
   /** 명세 70의 절 이름 */
   no: string
@@ -10,6 +13,7 @@ export type ScreenEntry = {
   /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 견본 화면 파일마다 대장 줄을 찾을 때 함께 본다 */
   steps?: string[]
   group: "견본 화면" | "화면 틀"
+  layer: LayerName
 }
 
 export const SCREENS: ScreenEntry[] = [
@@ -19,6 +23,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "목록(상품 · 웹)",
     path: "/screens/products",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면2",
@@ -26,6 +31,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "목록(어드민 표)",
     path: "/screens/admin/orders",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면3",
@@ -33,6 +39,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "상세(상품 · 웹)",
     path: "/screens/products/p0001",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면4",
@@ -41,6 +48,7 @@ export const SCREENS: ScreenEntry[] = [
     path: "/screens/checkout",
     steps: ["/screens/checkout/done"],
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면5 · 5r",
@@ -48,6 +56,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "설정",
     path: "/screens/admin/settings",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면6 · 6r",
@@ -55,6 +64,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "로그인",
     path: "/screens/login",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "화면7",
@@ -62,6 +72,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "대시보드",
     path: "/screens/admin",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "상세r",
@@ -69,6 +80,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "어드민 상세",
     path: "/screens/admin/orders/OR-3006",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "등록r",
@@ -76,6 +88,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "어드민 등록",
     path: "/screens/admin/products/new",
     group: "견본 화면",
+    layer: "페이지",
   },
   {
     no: "1B",
@@ -83,6 +96,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "문서 + 패널",
     path: "/screens/admin/review/1",
     group: "화면 틀",
+    layer: "템플릿",
   },
   {
     no: "2A",
@@ -90,6 +104,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "휴대폰 — 이어짐과 이동 단추",
     path: "/screens/admin/review/1?frame=2a",
     group: "화면 틀",
+    layer: "템플릿",
   },
   {
     no: "3A",
@@ -97,6 +112,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "목록 옆 상세 패널",
     path: "/screens/admin/applications",
     group: "화면 틀",
+    layer: "템플릿",
   },
   {
     no: "4A",
@@ -104,6 +120,7 @@ export const SCREENS: ScreenEntry[] = [
     title: "안내 한 장",
     path: "/screens/notice?kind=404",
     group: "화면 틀",
+    layer: "템플릿",
   },
   {
     no: "5A",
@@ -111,5 +128,6 @@ export const SCREENS: ScreenEntry[] = [
     title: "이어지는 표",
     path: "/screens/admin/reports",
     group: "화면 틀",
+    layer: "템플릿",
   },
 ]

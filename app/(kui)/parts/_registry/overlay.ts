@@ -8,6 +8,7 @@ export const OVERLAY: Part[] = [
     name: "ConfirmDialog",
     title: "확인 창",
     group,
+    layer: "유기체",
     load: () => import("../_demos/confirm-dialog"),
   },
   {
@@ -16,6 +17,7 @@ export const OVERLAY: Part[] = [
     name: "FormDialog",
     title: "입력 창 · 안내 창",
     group,
+    layer: "유기체",
     load: () => import("../_demos/form-dialog"),
   },
   {
@@ -24,6 +26,7 @@ export const OVERLAY: Part[] = [
     name: "Drawer",
     title: "서랍",
     group,
+    layer: "유기체",
     load: () => import("../_demos/drawer"),
   },
   {
@@ -32,6 +35,7 @@ export const OVERLAY: Part[] = [
     name: "BottomSheet",
     title: "아래 시트",
     group,
+    layer: "유기체",
     load: () => import("../_demos/bottom-sheet"),
   },
   {
@@ -40,6 +44,7 @@ export const OVERLAY: Part[] = [
     name: "StickyBar",
     title: "아래 고정 막대",
     group,
+    layer: "유기체",
     load: () => import("../_demos/sticky-bar"),
   },
   {
@@ -48,6 +53,7 @@ export const OVERLAY: Part[] = [
     name: "LeaveGuard",
     title: "떠날 때 안내",
     group,
+    layer: "유기체",
     load: () => import("../_demos/leave-guard"),
   },
   {
@@ -56,6 +62,7 @@ export const OVERLAY: Part[] = [
     name: "Popover · Menu",
     title: "말풍선 판 · 메뉴",
     group,
+    layer: "분자",
     load: () => import("../_demos/menu"),
   },
   {
@@ -64,6 +71,7 @@ export const OVERLAY: Part[] = [
     name: "Tooltip",
     title: "도움말 풍선",
     group,
+    layer: "원자",
     load: () => import("../_demos/tooltip"),
   },
 ]

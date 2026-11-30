@@ -8,6 +8,7 @@ export const NAV: Part[] = [
     name: "TextLink",
     title: "글 링크",
     group,
+    layer: "원자",
     load: () => import("../_demos/text-link"),
   },
   {
@@ -16,6 +17,7 @@ export const NAV: Part[] = [
     name: "Breadcrumb · SetCrumb",
     title: "현재 위치",
     group,
+    layer: "분자",
     load: () => import("../_demos/breadcrumb"),
   },
   {
@@ -24,6 +26,7 @@ export const NAV: Part[] = [
     name: "Tabs",
     title: "탭",
     group,
+    layer: "분자",
     load: () => import("../_demos/tabs"),
   },
   {
@@ -32,6 +35,7 @@ export const NAV: Part[] = [
     name: "AnchorNav",
     title: "페이지 안 바로가기",
     group,
+    layer: "분자",
     load: () => import("../_demos/anchor-nav"),
   },
   {
@@ -40,6 +44,7 @@ export const NAV: Part[] = [
     name: "Stepper",
     title: "단계 표시",
     group,
+    layer: "분자",
     load: () => import("../_demos/stepper"),
   },
   {
@@ -48,6 +53,7 @@ export const NAV: Part[] = [
     name: "StickyHeader · NavLinks · NavDrawer · HeaderIconLink",
     title: "위 이동 막대(뼈대)",
     group,
+    layer: "유기체",
     load: () => import("../_demos/top-nav"),
   },
   {
@@ -56,6 +62,7 @@ export const NAV: Part[] = [
     name: "SideNav",
     title: "옆 이동 막대(뼈대)",
     group,
+    layer: "유기체",
     load: () => import("../_demos/side-nav"),
   },
   {
@@ -64,6 +71,7 @@ export const NAV: Part[] = [
     name: "Footer",
     title: "바닥글(뼈대)",
     group,
+    layer: "유기체",
     load: () => import("../_demos/footer"),
   },
   {
@@ -72,6 +80,7 @@ export const NAV: Part[] = [
     name: "PrevNext",
     title: "앞뒤 항목 이동",
     group,
+    layer: "분자",
     load: () => import("../_demos/prev-next"),
   },
 ]

@@ -8,6 +8,7 @@ export const PHOTO: Part[] = [
     name: "Photo",
     title: "사진(실패 대비)",
     group,
+    layer: "원자",
     load: () => import("../_demos/photo"),
   },
   {
@@ -16,6 +17,7 @@ export const PHOTO: Part[] = [
     name: "AspectRatio",
     title: "비율 틀",
     group,
+    layer: "원자",
     load: () => import("../_demos/aspect-ratio"),
   },
   {
@@ -24,6 +26,7 @@ export const PHOTO: Part[] = [
     name: "Gallery",
     title: "사진 넘김",
     group,
+    layer: "유기체",
     load: () => import("../_demos/gallery"),
   },
   {
@@ -32,6 +35,7 @@ export const PHOTO: Part[] = [
     name: "Rail",
     title: "슬라이드",
     group,
+    layer: "유기체",
     load: () => import("../_demos/rail"),
   },
   {
@@ -40,6 +44,7 @@ export const PHOTO: Part[] = [
     name: "PhotoManager",
     title: "사진 관리",
     group,
+    layer: "유기체",
     load: () => import("../_demos/photo-manager"),
   },
 ]

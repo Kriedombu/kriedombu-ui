@@ -8,6 +8,7 @@ export const CHART: Part[] = [
     name: "ChartFrame · Bars · Legend",
     title: "차트 틀 · 막대",
     group,
+    layer: "유기체",
     load: () => import("../_demos/chart-bars"),
   },
   {
@@ -16,6 +17,7 @@ export const CHART: Part[] = [
     name: "AreaChart · DonutChart",
     title: "영역 · 도넛 차트",
     group,
+    layer: "유기체",
     load: () => import("../_demos/chart-area-donut"),
   },
   {
@@ -24,6 +26,7 @@ export const CHART: Part[] = [
     name: "RadarChart · AxisBars",
     title: "맛 그래프 · 축 막대",
     group,
+    layer: "분자",
     load: () => import("../_demos/radar-chart"),
   },
 ]

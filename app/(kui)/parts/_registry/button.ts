@@ -8,6 +8,7 @@ export const BUTTON: Part[] = [
     name: "Button",
     title: "단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/button"),
   },
   {
@@ -16,6 +17,7 @@ export const BUTTON: Part[] = [
     name: "ButtonLink",
     title: "링크 단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/button-link"),
   },
   {
@@ -24,6 +26,7 @@ export const BUTTON: Part[] = [
     name: "IconButton",
     title: "아이콘 단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/icon-button"),
   },
   {
@@ -32,6 +35,7 @@ export const BUTTON: Part[] = [
     name: "ButtonGroup",
     title: "단추 줄",
     group,
+    layer: "분자",
     load: () => import("../_demos/button-group"),
   },
   {
@@ -40,6 +44,7 @@ export const BUTTON: Part[] = [
     name: "ToggleButton",
     title: "토글 단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/toggle-button"),
   },
   {
@@ -48,6 +53,7 @@ export const BUTTON: Part[] = [
     name: "SaveToggle",
     title: "찜 토글",
     group,
+    layer: "원자",
     load: () => import("../_demos/save-toggle"),
   },
   {
@@ -56,6 +62,7 @@ export const BUTTON: Part[] = [
     name: "CopyButton",
     title: "복사 단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/copy-button"),
   },
   {
@@ -64,6 +71,7 @@ export const BUTTON: Part[] = [
     name: "PrintButton",
     title: "인쇄 단추",
     group,
+    layer: "원자",
     load: () => import("../_demos/print-button"),
   },
   {
@@ -72,6 +80,7 @@ export const BUTTON: Part[] = [
     name: "BackButton · RetryButton",
     title: "뒤로 · 다시 시도",
     group,
+    layer: "원자",
     load: () => import("../_demos/back-button"),
   },
   {
@@ -80,6 +89,7 @@ export const BUTTON: Part[] = [
     name: "BackToTop",
     title: "맨 위로",
     group,
+    layer: "원자",
     load: () => import("../_demos/back-to-top"),
   },
   {
@@ -88,6 +98,7 @@ export const BUTTON: Part[] = [
     name: "ThemeToggle · ThemeMenu",
     title: "화면 모드 변경",
     group,
+    layer: "분자",
     load: () => import("../_demos/theme-toggle"),
   },
   {
@@ -96,6 +107,7 @@ export const BUTTON: Part[] = [
     name: "BusyMark",
     title: "처리 중 표시",
     group,
+    layer: "원자",
     load: () => import("../_demos/busy-mark"),
   },
 ]
