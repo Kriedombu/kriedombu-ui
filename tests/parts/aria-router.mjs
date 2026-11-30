@@ -1,7 +1,7 @@
 // 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 시험 줄 · UC-100 · 05 60·70-34
 import { holdScripts } from "../behavior-lib.mjs"
 import { NEW_TAB_TIMEOUT } from "../lib.mjs"
-import { hydrated, settle } from "../overlay-lib.mjs"
+import { gone, hydrated, settle } from "../overlay-lib.mjs"
 
 const ASK = '[data-leave="screen"]'
 const start = async (t) => {
@@ -56,6 +56,61 @@ export default {
           await t.$(`${ASK} [data-slot="confirm-action"]`).click()
           await atMark(t)
           t.ok(await same(t), "떠나기는 앱 이동")
+        }
+      },
+    "UC-100-09 떠날 때 안내 — 묻는 동안 · 「계속 입력」 뒤 이동 막대(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
+      async (t) => {
+        for (const [how, go] of [
+          ["메뉴", (x) => menuItem(x, "dirty-menu", "표시 견본으로")],
+          ["링크", (x) => x.$("@dirty-link").click()],
+        ]) {
+          await start(t)
+          await t.$("@router-memo").fill("문 앞에 놓아 주십시오")
+          await t.wait(100)
+          // 막대가 붙고 떨어진 것을 쪽 안에서 적는다(누른 때부터)
+          await t.page.evaluate(() => {
+            const now = () =>
+              Boolean(document.querySelector('[data-slot="nav-progress"]'))
+            window.__bar = []
+            window.__at = performance.now()
+            let was = now()
+            new MutationObserver(() => {
+              if (now() === was) return
+              was = now()
+              window.__bar.push({
+                on: was,
+                at: performance.now() - window.__at,
+              })
+            }).observe(document.body, { childList: true, subtree: true })
+          })
+          await go(t)
+          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await settle(t)
+          // 막대가 보이는 때(누른 뒤 150ms)를 넉넉히 지난 뒤 — 옛 꼴은 이때 막대가 떠 15초 돌았다
+          await t.page.waitForFunction(
+            () => performance.now() - window.__at > 400
+          )
+          await t.$(`${ASK} [data-slot="confirm-cancel"]`).click()
+          await gone(t, "confirm-dialog")
+          await t.frames(10)
+          t.eq(await t.page.evaluate(() => window.__bar), [], `${how} 막대 0번`)
+          t.eq(
+            await t.$('[data-slot="nav-progress-status"]').textContent(),
+            "",
+            `${how} 읽는 글 없음`
+          )
+          t.eq(
+            new URL(t.page.url()).pathname,
+            "/parts/aria-router",
+            `${how} 그대로`
+          )
+          // 다시 누르고 떠나기 — 앱 이동
+          await go(t)
+          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await settle(t)
+          await t.$(`${ASK} [data-slot="confirm-action"]`).click()
+          await atMark(t)
+          t.ok(await same(t), `${how} 떠나기는 앱 이동`)
         }
       },
     "UC-100-03 링크 부품을 주지 않은 앱 — 안쪽 링크가 <a>로 문서를 새로 부름":
