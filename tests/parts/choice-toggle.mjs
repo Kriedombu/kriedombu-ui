@@ -1162,6 +1162,21 @@ const sw = {
       t.ok(!(await on(t, input("fail"))), "되돌아감")
       t.ok(/저장하지 못했습니다/.test(await t.$("@note").textContent()), "알림")
     },
+    "UC-34-04 실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
+      async (t) => {
+        // 견본의 0.3초를 시험이 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이)
+        await t.page.clock.install()
+        await t.open()
+        await t.$(row("fail")).click()
+        await t.$(row("fail")).click()
+        t.ok(!(await on(t, input("fail"))), "두 번째 누름은 바로 꺼짐")
+        await t.page.clock.runFor(1000)
+        t.ok(!(await on(t, input("fail"))), "되돌림 뒤 저장된 값")
+        await t.$(row("fail")).click()
+        t.ok(await on(t, input("fail")), "다시 누르면 바로 켜짐")
+        await t.page.clock.runFor(1000)
+        t.ok(!(await on(t, input("fail"))), "한 번 되돌아감")
+      },
     "UC-34-05 응답 전 다시 눌러도 나가지 않음 · 흐리지 않음 · 초점 그대로":
       async (t) => {
         await t.open()

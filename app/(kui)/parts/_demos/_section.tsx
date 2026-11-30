@@ -2,15 +2,19 @@
 export function Section({
   id,
   title,
+  note,
   children,
 }: {
   id: string
   title: string
+  /** 절 머리 아래 한 줄 — 이 절이 무엇을 보이는지(흉내 낸 앱의 일 등) */
+  note?: string
   children: React.ReactNode
 }) {
   return (
     <section data-demo={id} className="demo-section" aria-label={title}>
       <h2>{title}</h2>
+      {note && <p className="demo-note">{note}</p>}
       {children}
     </section>
   )

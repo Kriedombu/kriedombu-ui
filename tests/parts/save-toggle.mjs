@@ -157,6 +157,34 @@ export default {
         "바로 · 되살림"
       )
     },
+    "실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
+      async (t) => {
+        // 견본의 0.4초를 시험이 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이)
+        await t.page.clock.install()
+        await t.open()
+        await t.$(btn("fails")).click()
+        await t.$(btn("fails")).click()
+        t.eq(await pressed(t, "fails"), "false", "두 번째 누름은 바로 꺼짐")
+        await t.page.clock.runFor(1000)
+        t.eq(await pressed(t, "fails"), "false", "되돌림 뒤 저장된 값")
+        await t.$(btn("fails")).click()
+        t.eq(await pressed(t, "fails"), "true", "다시 누르면 바로 켜짐")
+        await t.page.clock.runFor(1000)
+        t.eq(await pressed(t, "fails"), "false", "한 번 되돌아감")
+      },
+    "절 머리의 설명 — 조절됨 · 긴 대상이 무엇을 보이는지": async (t) => {
+      await t.open()
+      t.ok(
+        /저장 실패를 흉내 냄 — 켜졌다가 0\.4초 뒤 되돌아감/.test(
+          await t.$('[data-demo="states"]').innerText()
+        ),
+        "조절됨"
+      )
+      t.ok(
+        /대상 이름이 60자/.test(await t.$('[data-demo="long"]').innerText()),
+        "긴 대상"
+      )
+    },
     "잠금 · 비활성 — onChange 0 · 잠금은 흐리지 않음": async (t) => {
       await t.open()
       await t.$(btn("pending")).click({ force: true })
