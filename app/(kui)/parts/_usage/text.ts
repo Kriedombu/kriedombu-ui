@@ -1,0 +1,128 @@
+// 쓰는 법 — 글과 값(83-88 · 112 · 118 · 119) · 원문 docs/명세/60-이동-글.md
+import type { Usage } from "../usage.ts"
+
+export const TEXT: Record<string, Usage> = {
+  "page-head": {
+    when: "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 판과 구역의 h2 · h3 줄",
+    avoid: "판 안 제목만이면 Panel title",
+    props: [
+      { name: "title", of: "PageHead", note: "화면 제목(h1)" },
+      { name: "back", of: "PageHead", note: "{ href, label? } — 앞 목록으로" },
+      { name: "badge", of: "PageHead", note: "제목 옆 상태" },
+      { name: "actions", of: "PageHead", note: "오른쪽 동작" },
+      { name: "action", of: "SectionHead", note: "구역 제목 오른쪽 동작" },
+    ],
+    code: `import { Button, PageHead, StatusBadge } from "kriedombu-ui"
+
+<PageHead
+  title="주문 상세"
+  back={{ href: "/orders" }}
+  badge={<StatusBadge tone="info">배송 중</StatusBadge>}
+  actions={<Button variant="outline">인쇄</Button>}
+/>`,
+  },
+  price: {
+    when: "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
+    avoid: "합계 줄은 TotalsList",
+    props: [
+      { name: "value", of: "Price", note: "금액 글" },
+      { name: "note", of: "Price", note: "아래 글(「부가세 별도」)" },
+      { name: "size", of: "Price", note: "md · lg" },
+      { name: "isStacked", of: "Price", note: "글을 아래로 쌓음" },
+    ],
+    code: `import { Price } from "kriedombu-ui"
+
+<Price value="12,000원" note="6병 묶음 · 부가세 별도" />`,
+  },
+  truncate: {
+    when: "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+    avoid: "긴 글 전체가 중요하면 자르지 않음(Prose)",
+    props: [
+      { name: "lines", of: "Truncate", note: "보일 줄 수" },
+      { name: "maxWidth", of: "Truncate", note: "최대 폭" },
+      {
+        name: "isFocusable",
+        of: "Truncate",
+        note: "키보드로 전체 글을 볼 수 있게",
+      },
+      { name: "children", of: "Wrap", note: "끊을 글" },
+    ],
+    code: `import { Truncate } from "kriedombu-ui"
+
+<Truncate lines={2}>{product.description}</Truncate>`,
+  },
+  num: {
+    when: "Num — 숫자 폭을 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
+    avoid: "금액 모양은 Price",
+    props: [
+      { name: "isStrong", of: "Num", note: "굵게(합계 · 열쇠 값)" },
+      { name: "label", of: "EmptyValue", note: "「—」 대신 읽는 글" },
+    ],
+    propsNote: "속성이 둘뿐 — 꼴은 글자 폭만 정함",
+    code: `import { EmptyValue, Num } from "kriedombu-ui"
+
+<Num>1,240</Num>
+<EmptyValue />`,
+  },
+  lists: {
+    when: "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
+    avoid: "오류 목록은 ErrorSummary · 이름과 값은 DetailList",
+    props: [
+      { name: "items", of: "BulletList", note: "줄 목록" },
+      { name: "mark", of: "BulletList", note: "앞 표시 — check(기본) · none" },
+      { name: "items", of: "NumberList", note: "순서 있는 줄 목록" },
+    ],
+    code: `import { BulletList } from "kriedombu-ui"
+
+<BulletList items={["당일 출고", "묶음 할인", "세금계산서 발행"]} />`,
+  },
+  avatar: {
+    when: "사람 이름의 첫 글자나 사진 — 활동의 「누가」 · 사용자 메뉴",
+    avoid: "항목마다 아바타를 달지 않음",
+    props: [
+      { name: "name", of: "Avatar", note: "이름 — 첫 글자 · 읽는 이름" },
+      { name: "src", of: "Avatar", note: "사진 주소(없으면 첫 글자)" },
+      { name: "size", of: "Avatar", note: "sm · md · lg · text" },
+      { name: "description", of: "Person", note: "이름 아래 글(역할)" },
+    ],
+    code: `import { Person } from "kriedombu-ui"
+
+<Person name="김하나" description="관리자" />`,
+  },
+  "code-kbd": {
+    when: "Code — 주문 번호 같은 코드 글 · Kbd — 글쇠 이름",
+    avoid: "긴 코드 덩어리는 앱",
+    props: [
+      { name: "children", of: "Code", note: "코드 글" },
+      { name: "isKorean", of: "Code", note: "한글이 섞인 코드 — 글꼴을 맞춤" },
+      { name: "children", of: "Kbd", note: "글쇠 이름" },
+    ],
+    code: `import { Code, Kbd } from "kriedombu-ui"
+
+<Code>ORD-20261201-0042</Code>
+<Kbd>Enter</Kbd>`,
+  },
+  prose: {
+    when: "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",
+    avoid: "화면의 짧은 글에는 쓰지 않음",
+    props: [
+      { name: "children", of: "Prose", note: "HTML 글 — 꼴은 부품이 정함" },
+    ],
+    propsNote: "속성이 하나뿐 — 안의 글 모양을 한 번에 정함",
+    code: `import { Prose } from "kriedombu-ui"
+
+<Prose>{terms}</Prose>`,
+  },
+  quote: {
+    when: "원문에서 옮긴 글과 그 자리로 가는 링크(원문이 없어진 때의 꼴까지)",
+    avoid: "그냥 강조는 Alert · 글 속 링크는 TextLink",
+    props: [
+      { name: "source", of: "Quote", note: "원문 자리 — { label, href? }" },
+      { name: "isGone", of: "Quote", note: "원문이 없어짐" },
+      { name: "goneText", of: "Quote", note: "없어진 때의 글" },
+    ],
+    code: `import { Quote } from "kriedombu-ui"
+
+<Quote source={source}>배송 전 연락 부탁드립니다.</Quote>`,
+  },
+}

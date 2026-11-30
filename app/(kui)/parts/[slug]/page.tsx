@@ -1,9 +1,12 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 import { notFound } from "next/navigation"
 
 import { Scope, type Density, type Radius, type ThemeMode } from "kriedombu-ui"
 
 import { PARTS } from "../registry"
+import { USAGE } from "../usage"
+import { UsageBlock } from "./usage-block"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -22,6 +25,9 @@ export default async function PartPage({ params, searchParams }: Props) {
   const part = PARTS.find((p) => p.slug === slug)
   if (!part) notFound()
   const { default: Demo } = await part.load()
+  // 견본 판(canvas) — 부품 시험이 요청 머리 x-kui-view: canvas로 부르면 쓰는 법 블록 없이 견본만(Storybook이 시험을 docs가 아닌
+  // story canvas — iframe.html?viewMode=story — 에서 도는 것과 같은 나눔). 주소는 그대로. 블록은 tests/parts/usage.mjs가 docs 판에서 잰다
+  const canvas = (await headers()).get("x-kui-view") === "canvas"
   return (
     <>
       <h1 className="text-xl font-bold">
@@ -32,6 +38,9 @@ export default async function PartPage({ params, searchParams }: Props) {
           앱 공용 — <code>{part.entry}</code>에서 부릅니다(디자인 시스템 진입점
           kriedombu-ui에는 없음 · 결정 104 ②)
         </p>
+      )}
+      {!canvas && USAGE[part.slug] && (
+        <UsageBlock layer={part.layer} usage={USAGE[part.slug]} />
       )}
       <Scope
         density={one(sp.density) as Density | undefined}
