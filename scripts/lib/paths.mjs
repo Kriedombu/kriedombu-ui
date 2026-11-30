@@ -103,6 +103,8 @@ export function parts() {
         title: str(m[1], "title"),
         group,
         layer: str(m[1], "layer"),
+        // 앱 공용 진입점(결정 104 ②) — 있으면 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴
+        entry: str(m[1], "entry"),
         file: `${PART_DIR}/${n}.ts`,
       }))
     })

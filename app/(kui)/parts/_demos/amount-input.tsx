@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { AmountInput, Button, focusFirstError, FormSection } from "kriedombu-ui"
+import { AmountInput, Button, FormSection } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"

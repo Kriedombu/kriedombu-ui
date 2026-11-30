@@ -2,9 +2,9 @@
 //  ① 묶음에 든 파일 = package.json · README.md · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
 //  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 견본 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
 //  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
-//  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
+//  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · app-common/index.ts · app-common/next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
 //  ⑤ 부품 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
-//  ⑥ kriedombu-ui · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만
+//  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
 //  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
 //  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, check:copies가 ×2로 실패
 import { execFileSync, spawnSync } from "node:child_process"
@@ -106,6 +106,8 @@ try {
   for (const need of [
     "dist/index.js",
     "dist/next/index.js",
+    "dist/app-common/index.js",
+    "dist/app-common/next/index.js",
     "dist/theme/index.js",
     "dist/styles.css",
     "bin/kriedombu-ui.mjs",
@@ -162,6 +164,8 @@ try {
   const JS = [
     [".", "components/index.ts"],
     ["./next", "components/next/index.ts"],
+    ["./app", "components/app-common/index.ts"],
+    ["./app/next", "components/app-common/next/index.ts"],
     ["./theme", "components/theme/index.ts"],
   ]
   const ASSET = {
@@ -239,7 +243,8 @@ try {
   }
   const src = names(JS.map(([, f]) => path.resolve(f)))
   const dts = names(
-    JS.map(([k]) => path.join(dist, k === "." ? "" : k.slice(2), "index.d.ts"))
+    // 타입 자리는 exports의 types(./app → dist/app-common — 묶음에 「app」 폴더를 두지 않는다 · 결정 104 ②)
+    JS.map(([k]) => path.join(at, pkg.exports[k].types))
   )
   const run = node(
     `${NEXT_HOOK}for (const s of ${JSON.stringify(JS.map(([k]) => "kriedombu-ui" + k.slice(1)))}) console.log(JSON.stringify(Object.keys(await import(s)).sort()))`,
@@ -304,7 +309,7 @@ try {
   }
 
   // ⑥ next/*에 닿지 않는 진입점(UC-103-06)
-  for (const entry of ["index.js", "theme/index.js"]) {
+  for (const entry of ["index.js", "app-common/index.js", "theme/index.js"]) {
     const seen = new Set()
     const todo = [path.join(dist, entry)]
     while (todo.length) {

@@ -1,10 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import { AppLink, Button, SegmentedControl } from "kriedombu-ui"
 import {
-  AppLink,
-  Button,
-  SegmentedControl,
   hrefWith,
   keepFor,
   listBack,
@@ -15,8 +13,12 @@ import {
   useSearchText,
   withFrom,
   type QueryRecord,
-} from "kriedombu-ui"
-import { ListPending, ListQueryProvider, useListQuery } from "kriedombu-ui/next"
+} from "kriedombu-ui/app"
+import {
+  ListPending,
+  ListQueryProvider,
+  useListQuery,
+} from "kriedombu-ui/app/next"
 
 import { Section } from "./_section"
 

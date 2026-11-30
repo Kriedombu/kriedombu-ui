@@ -18,6 +18,7 @@ export const BEHAVIOR: Part[] = [
     title: "목록 조건과 주소",
     group,
     layer: "원자",
+    entry: "kriedombu-ui/app · kriedombu-ui/app/next",
     load: () => import("../_demos/list-query"),
   },
   {
@@ -36,6 +37,7 @@ export const BEHAVIOR: Part[] = [
     title: "돌아온 페이지 새로 받기",
     group,
     layer: "원자",
+    entry: "kriedombu-ui/app/next",
     load: () => import("../_demos/back-forward-refresh"),
   },
   {
@@ -45,6 +47,7 @@ export const BEHAVIOR: Part[] = [
     title: "한 시도 한 키",
     group,
     layer: "원자",
+    entry: "kriedombu-ui/app",
     load: () => import("../_demos/attempt-key"),
   },
   {
@@ -54,6 +57,7 @@ export const BEHAVIOR: Part[] = [
     title: "붙기 전 막기 · 폼 공통",
     group,
     layer: "원자",
+    entry: "kriedombu-ui/app",
     load: () => import("../_demos/save-form"),
   },
   {

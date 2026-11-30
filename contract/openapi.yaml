@@ -200,24 +200,18 @@ x-kui:
         - "ValueCompare"
         - "Wrap"
       hooks:
-        - "useAttemptKey"
         - "useCommandResult"
         - "useCopy"
         - "useCrumbLast"
         - "useFocusInHeader"
-        - "useInstantSearch"
         - "useLeaveGuard"
         - "useLineCard"
         - "useNavBusy"
         - "useNavLocation"
         - "useNotify"
         - "usePageVar"
-        - "useReady"
         - "useReducedMotion"
-        - "useSave"
         - "useScope"
-        - "useSearchField"
-        - "useSearchText"
         - "useTheme"
         - "useTimeZone"
         - "useWidth"
@@ -230,33 +224,17 @@ x-kui:
         - "currentHref"
         - "dateRangeText"
         - "dateText"
-        - "fieldsOf"
         - "firstGrapheme"
         - "fitQuantity"
-        - "focusFirstError"
         - "formatBytes"
-        - "hrefWith"
-        - "keepFor"
         - "leaveTo"
-        - "listBack"
         - "mergeCopy"
-        - "one"
-        - "pageCountOf"
-        - "pageOf"
         - "pageWindow"
         - "parseAmount"
         - "refocusAfterOverlay"
         - "requestLeave"
         - "timeText"
-        - "withFrom"
-      values:
-        - "BANK_OTHER"
-        - "FROM_PARAM"
-        - "LIST_ALL"
-        - "RESET_ON_CHANGE"
-        - "SEARCH_DEBOUNCE_MS"
-        - "ko"
-        - "notify"
+      values: ["BANK_OTHER", "ko", "notify"]
       types:
         - "Activity"
         - "ActivityPanelProps"
@@ -380,7 +358,6 @@ x-kui:
         - "GalleryProps"
         - "HeaderIconLinkProps"
         - "HeadingLevel"
-        - "HrefOptions"
         - "IconButtonProps"
         - "IconType"
         - "InputGroupProps"
@@ -442,8 +419,6 @@ x-kui:
         - "ProgressBarProps"
         - "ProseProps"
         - "QuantityFieldProps"
-        - "QueryChanges"
-        - "QueryRecord"
         - "QuoteProps"
         - "QuoteSource"
         - "RadarChartProps"
@@ -458,10 +433,6 @@ x-kui:
         - "RowMenuProps"
         - "RowProps"
         - "RowStatus"
-        - "SaveErrors"
-        - "SaveNotice"
-        - "SaveProblem"
-        - "SaveResult"
         - "SaveToggleProps"
         - "ScopeProps"
         - "ScopeValue"
@@ -532,13 +503,45 @@ x-kui:
     "./next":
       source: "components/next/index.ts"
       components:
-        - "BackForwardRefresh"
-        - "ListPending"
-        - "ListQueryProvider"
         - "NextNavLocation"
         - "NextRouter"
         - "RouteAnnouncer"
         - "ScrollTop"
+    "./app":
+      source: "components/app-common/index.ts"
+      hooks:
+        - "useAttemptKey"
+        - "useInstantSearch"
+        - "useReady"
+        - "useSave"
+        - "useSearchField"
+        - "useSearchText"
+      functions:
+        - "fieldsOf"
+        - "focusFirstError"
+        - "hrefWith"
+        - "keepFor"
+        - "listBack"
+        - "one"
+        - "pageCountOf"
+        - "pageOf"
+        - "withFrom"
+      values:
+        - "FROM_PARAM"
+        - "LIST_ALL"
+        - "RESET_ON_CHANGE"
+        - "SEARCH_DEBOUNCE_MS"
+      types:
+        - "HrefOptions"
+        - "QueryChanges"
+        - "QueryRecord"
+        - "SaveErrors"
+        - "SaveNotice"
+        - "SaveProblem"
+        - "SaveResult"
+    "./app/next":
+      source: "components/app-common/next/index.ts"
+      components: ["BackForwardRefresh", "ListPending", "ListQueryProvider"]
       hooks: ["useListQuery"]
       types: ["ListQueryOptions"]
     "./theme":
@@ -1047,7 +1050,7 @@ x-kui:
         label: { type: "string", required: false }
         variant: { type: "\"ghost\" | \"outline\" | \"link\"", required: false, default: "\"ghost\"" }
     BackForwardRefresh:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/back-forward-refresh.tsx"
       attributes: {}
     BackToTop:
@@ -1183,9 +1186,9 @@ x-kui:
         ref: { type: "Ref<HTMLButtonElement>", required: false }
         form: { type: "string", required: false, from: "react-aria" }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
-        value: { type: "string", required: false, from: "react-aria" }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         name: { type: "string", required: false, from: "react-aria" }
+        value: { type: "string", required: false, from: "react-aria" }
         formAction: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
@@ -1208,8 +1211,8 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        size: { type: "ButtonSize", required: false, default: "\"md\"" }
         children: { type: "ReactNode", required: true }
+        size: { type: "ButtonSize", required: false, default: "\"md\"" }
         tone: { type: "\"danger\"", required: false }
         fullWidth: { type: "boolean | \"narrow\"", required: false, default: "false" }
         startIcon: { type: "ReactNode", required: false }
@@ -2105,11 +2108,11 @@ x-kui:
         tooltip: { type: "boolean", required: false, default: "true" }
         tooltipPlacement: { type: "TooltipPlacement", required: false }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
-        size: { type: "ButtonSize", required: false }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
         autoFocus: { type: "boolean", required: false, from: "@react-types/shared" }
+        size: { type: "ButtonSize", required: false }
         tone: { type: "\"danger\"", required: false }
         isPending: { type: "boolean", required: false }
         pendingLabel: { type: "string", required: false }
@@ -2257,7 +2260,7 @@ x-kui:
         children: { type: "ReactNode", required: true }
         pagination: { type: "ReactNode", required: false }
     ListPending:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       props: "DomProps & { label?: string }"
       passthrough: ["aria-*", "data-*"]
@@ -2265,7 +2268,7 @@ x-kui:
         id: { type: "string", required: false }
         label: { type: "string", required: false }
     ListQueryProvider:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       props: "{ children: ReactNode }"
       attributes:
@@ -3433,7 +3436,7 @@ x-kui:
         children: { type: "ReactNode", required: true }
   hooks:
     useAttemptKey:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-attempt-key.ts"
       signature:
         - "({ createKey }?: { createKey?: (() => string) | undefined; }) => { keyFor(sig: string): string; settle(definitive: boolean): void; }"
@@ -3455,7 +3458,7 @@ x-kui:
       source: "components/layout/page-vars.ts"
       signature: ["(ref: RefObject<HTMLElement | null>) => void"]
     useInstantSearch:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-instant-search.ts"
       signature:
         - "<T>({ rows, total, size, currentQ, localMatch, onServer, }: { rows: T[]; total: number; size: number; currentQ: string | undefined; localMatch: ((row: T, q: string) => boolean) | null; onServer: (q: string) => void; }) => { rows: T[]; total: number; localQ: string; onInput: (q: string) => void; cancel: () => void; }"
@@ -3469,7 +3472,7 @@ x-kui:
       source: "components/table/LineCard.tsx"
       signature: ["() => { isBusy: boolean; name: string; }"]
     useListQuery:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       signature:
         - "({ history, searchKey, ...options }?: ListQueryOptions) => { pathname: string; params: ReadonlyURLSearchParams; isPending: boolean; hrefWith: (changes: QueryChanges, o?: { keepPage?: boolean; }) => string; set: (changes: QueryChanges, o?: { keepPage?: boolean; history?: \"replace\" | \"push\"; }) => void; refresh: () => void; }"
@@ -3491,7 +3494,7 @@ x-kui:
       signature:
         - "(name: PageVar, ref: RefObject<HTMLElement | null>, isActive?: boolean) => void"
     useReady:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-ready.ts"
       signature: ["() => boolean"]
     useReducedMotion:
@@ -3499,7 +3502,7 @@ x-kui:
       source: "components/behavior/use-reduced-motion.ts"
       signature: ["() => boolean"]
     useSave:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-save.ts"
       signature:
         - "<B>({ send, doneMessage, failed, refresh, focus, onReject, }: { send: (body: B, key: string) => Promise<SaveResult>; doneMessage?: string; failed: SaveProblem; refresh?: () => void; focus?: \"field\" | \"summary\"; onReject?: (problem: SaveProblem) => boolean | void; }) => { errors: SaveErrors; setErrors: Dispatch<SetStateAction<SaveErrors>>; isPending: boolean; result: SaveNotice | null; setResult: Dispatch<SetStateAction<SaveNotice | null>>; run: (form: HTMLFormElement | null, read: (errs: SaveErrors) => B, afterOk?: () => void) => Promise<void>; }"
@@ -3508,12 +3511,12 @@ x-kui:
       source: "components/core/scope.tsx"
       signature: ["() => ScopeValue"]
     useSearchField:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-instant-search.ts"
       signature:
         - "(urlField: string | undefined, all?: string) => { value: string; field: string | undefined; patch: (f?: string) => { field: string | null; }; change: (f: string, q: string, go: (p: { q: string; field: string | null; }) => void) => void; }"
     useSearchText:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-search-text.ts"
       signature:
         - "({ value, field, onInstant, debounceMs, }: { value: string | undefined; field?: string; onInstant?: (q: string, field: string) => void; debounceMs?: number; }) => { text: string; inputRef: RefObject<HTMLInputElement | null>; onChange: (v: string) => void; onCompositionEnd: (e: { currentTarget: { value: string; }; }) => void; flush: () => void; changeField: (next: string) => void; clear: () => void; cancel: (q?: string) => void; }"
@@ -3571,7 +3574,7 @@ x-kui:
       source: "components/input/date-text.ts"
       signature: ["(iso: string | null | undefined) => string"]
     fieldsOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/forms.ts"
       signature: ["(form: HTMLFormElement) => (name: string) => string"]
     firstGrapheme:
@@ -3584,7 +3587,7 @@ x-kui:
       signature:
         - "(v: number, { min, max, step }: { min: number; max?: number; step: number; }, to?: \"near\" | \"up\" | \"down\") => number"
     focusFirstError:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/forms.ts"
       signature: ["(form: HTMLElement | null) => boolean"]
     formatBytes:
@@ -3596,12 +3599,12 @@ x-kui:
       source: "components/theme/generate.ts"
       signature: ["(seed0: string, mode: Mode, off?: Set<Rule>) => Generated"]
     hrefWith:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature:
         - "(path: string, params: QueryRecord | URLSearchParams, changes: QueryChanges, opts?: HrefOptions) => string"
     keepFor:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature:
         - "(params: QueryRecord, name?: string, resetOnChange?: readonly string[]) => Record<string, string>"
@@ -3610,7 +3613,7 @@ x-kui:
       source: "components/behavior/leave-guard-store.ts"
       signature: ["(href: string) => void"]
     listBack:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-back.ts"
       signature:
         - "(raw: string | string[] | undefined, fallback: string, allow?: readonly string[]) => string"
@@ -3624,15 +3627,15 @@ x-kui:
       source: "components/copy/copy-context.tsx"
       signature: ["(over: CopyOverrides, base?: Copy) => Copy"]
     one:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(v: string | string[] | undefined) => string | undefined"]
     pageCountOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(page: { total: number; size: number; }) => number"]
     pageOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(params: QueryRecord, key?: string) => number"]
     pageWindow:
@@ -3664,7 +3667,7 @@ x-kui:
       source: "components/input/date-text.ts"
       signature: ["(text: string | null | undefined) => string"]
     withFrom:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-back.ts"
       signature: ["(href: string, path: string, query: string) => string"]
 x-kui-tokens:

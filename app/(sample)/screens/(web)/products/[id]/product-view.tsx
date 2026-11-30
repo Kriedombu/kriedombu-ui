@@ -21,8 +21,8 @@ import {
   StatusBadge,
   TextLink,
   notify,
-  useAttemptKey,
 } from "kriedombu-ui"
+import { useAttemptKey } from "kriedombu-ui/app"
 
 import { won } from "@/lib/screens/copy"
 import { isRetryable } from "@/lib/screens/result"

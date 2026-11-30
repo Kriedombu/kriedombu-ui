@@ -3,7 +3,7 @@
 // 그대로 낸다. 바꾼 값은 이 탭의 사본에만 남는다(새로 고침하면 처음 값). 시도 키(부품 104 useAttemptKey · useSave가 주는 key)는 앱이
 // 서버에 실어 보낼 자리로 받기만 한다 — 같은 키 재생 · 422 · 409는 앱의 서버 몫이라 견본 데이터에서 걷었다(D1 ①)
 // 검토 모드에서 고른 상태(?state=)와 사용자(쿠키 kui-user)는 검토 모드에서만 받는다
-import type { SaveResult } from "kriedombu-ui"
+import { type SaveResult } from "kriedombu-ui/app"
 
 import { REVIEW_MODE } from "@/app/_review/mode"
 import { runCommand, runQuery, type Access, type Handler } from "@/lib/mock/run"

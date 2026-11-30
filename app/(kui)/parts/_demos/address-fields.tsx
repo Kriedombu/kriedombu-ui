@@ -4,10 +4,10 @@ import { useRef, useState } from "react"
 import {
   AddressFields,
   Button,
-  focusFirstError,
   type AddressValue,
   type Postcode,
 } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { EN60, KO60, Section } from "./_section"
 

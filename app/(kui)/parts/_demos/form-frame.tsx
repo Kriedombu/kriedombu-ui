@@ -8,10 +8,8 @@ import {
   FormFrame,
   FormSection,
   TextArea,
-  fieldsOf,
-  useSave,
-  type SaveResult,
 } from "kriedombu-ui"
+import { fieldsOf, useSave, type SaveResult } from "kriedombu-ui/app"
 
 import { Section } from "./_section"
 

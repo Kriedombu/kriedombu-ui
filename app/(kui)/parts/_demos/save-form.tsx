@@ -1,17 +1,8 @@
 "use client"
 
 import { useRef, useState } from "react"
-import {
-  Alert,
-  Button,
-  Field,
-  FormFrame,
-  SegmentedControl,
-  fieldsOf,
-  useReady,
-  useSave,
-  type SaveResult,
-} from "kriedombu-ui"
+import { Alert, Button, Field, FormFrame, SegmentedControl } from "kriedombu-ui"
+import { fieldsOf, useReady, useSave, type SaveResult } from "kriedombu-ui/app"
 
 import { Section } from "./_section"
 

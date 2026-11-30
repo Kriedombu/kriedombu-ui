@@ -14,7 +14,7 @@ import {
   SearchField,
   SortMenu,
 } from "kriedombu-ui"
-import { useListQuery } from "kriedombu-ui/next"
+import { useListQuery } from "kriedombu-ui/app/next"
 
 import { EN60, KO60, Section } from "./_section"
 import { ORDERS, STATES } from "./_orders"

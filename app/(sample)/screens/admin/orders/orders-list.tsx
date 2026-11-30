@@ -14,11 +14,11 @@ import {
   SearchField,
   SortMenu,
   StatusBadge,
-  withFrom,
   type Column,
   type StatusTone,
 } from "kriedombu-ui"
-import { useListQuery } from "kriedombu-ui/next"
+import { withFrom } from "kriedombu-ui/app"
+import { useListQuery } from "kriedombu-ui/app/next"
 
 import { won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"

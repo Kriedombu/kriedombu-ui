@@ -52,7 +52,7 @@ const eslintConfig = defineConfig([
             {
               group: ["@/components/*", "**/components/*", "@heroui/*"],
               message:
-                "견본 앱은 kriedombu-ui · kriedombu-ui/next로만 부른다(HeroUI를 바로 쓰거나 안쪽 파일을 부르지 않는다)",
+                "견본 앱은 kriedombu-ui · kriedombu-ui/next · kriedombu-ui/app · kriedombu-ui/app/next로만 부른다(HeroUI를 바로 쓰거나 안쪽 파일을 부르지 않는다)",
             },
           ],
         },

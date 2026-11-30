@@ -21,10 +21,10 @@ import {
   TextLink,
   notify,
   useLeaveGuard,
-  useSave,
   type Column,
   type StatusTone,
 } from "kriedombu-ui"
+import { useSave } from "kriedombu-ui/app"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type {

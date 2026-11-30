@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button, SearchField, useInstantSearch } from "kriedombu-ui"
+import { Button, SearchField } from "kriedombu-ui"
+import { useInstantSearch } from "kriedombu-ui/app"
 
 import { COLS, ST } from "./_cols"
 import { EN60, Section } from "./_section"

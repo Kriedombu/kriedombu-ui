@@ -15,10 +15,9 @@ import {
   Field,
   Panel,
   PasswordField,
-  focusFirstError,
   notify,
-  useAttemptKey,
 } from "kriedombu-ui"
+import { focusFirstError, useAttemptKey } from "kriedombu-ui/app"
 
 import { EN60 } from "@/lib/screens/copy"
 import { isRetryable } from "@/lib/screens/result"

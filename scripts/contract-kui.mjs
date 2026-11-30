@@ -13,6 +13,8 @@ import path from "node:path"
 
 import ts from "typescript"
 
+import { parts } from "./lib/paths.mjs"
+
 const root = path.resolve(import.meta.dirname, "..")
 const rel = (p) => path.relative(root, p).split(path.sep).join("/")
 const CONTRACT = path.join(root, "contract/openapi.yaml")
@@ -239,6 +241,30 @@ for (const { key, src } of jsEntries) {
 }
 for (const a of assetEntries)
   entries[a.key] = { source: a.src, ...(a.files ? { files: a.files } : {}) }
+
+// 부품 목차 대장의 진입점 표시(결정 104 ②) — 대장 줄의 entry(앱 공용)와 이름이 실제로 나가는 진입점이 맞는가.
+//   entry가 있으면 이름(name의 「 · 」 사이 첫 낱말)은 그 진입점에서만, 없으면 앱 공용(./app · ./app/next)에서 나가지 않는다
+const APP_KEYS = new Set(["./app", "./app/next"])
+for (const p of parts()) {
+  const want = p.entry
+    ? p.entry.split(" · ").map((e) => `.${e.slice("kriedombu-ui".length)}`)
+    : null
+  for (const n of p.name
+    .split(" · ")
+    .map((x) => x.match(/^[A-Za-z_$][\w$]*/)?.[0])
+    .filter(Boolean)) {
+    const at = owner.get(n)
+    if (!at) continue
+    if (want && !want.includes(at))
+      fail.push(
+        `부품 목차 ${p.no} ${p.slug}의 ${n}은 ${at}에서 나간다 — 대장 entry(${p.entry})와 다르다`
+      )
+    if (!want && APP_KEYS.has(at))
+      fail.push(
+        `부품 목차 ${p.no} ${p.slug}의 ${n}은 앱 공용(${at})에서 나가는데 대장 줄에 entry가 없다`
+      )
+  }
+}
 const sortKeys = (o) =>
   Object.fromEntries(
     Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

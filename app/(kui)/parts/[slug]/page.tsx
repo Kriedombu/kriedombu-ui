@@ -27,6 +27,12 @@ export default async function PartPage({ params, searchParams }: Props) {
       <h1 className="text-xl font-bold">
         {part.no} {part.name} — {part.title}
       </h1>
+      {part.entry && (
+        <p data-testid="part-entry" className="mt-1 text-sm">
+          앱 공용 — <code>{part.entry}</code>에서 부릅니다(디자인 시스템 진입점
+          kriedombu-ui에는 없음 · 결정 104 ②)
+        </p>
+      )}
       <Scope
         density={one(sp.density) as Density | undefined}
         radius={one(sp.radius) as Radius | undefined}

@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { StatusBadge, type StatusTone } from "kriedombu-ui"
+import { StatusBadge, Tag, type StatusTone } from "kriedombu-ui"
 
 import judgedData from "../../docs/W2-부품판정.json"
 import { SCREENS } from "../(sample)/_sample/registry"
@@ -31,6 +31,8 @@ type Row = {
   group: string
   layer: string
   screen: boolean
+  /** 앱 공용 진입점(결정 104 ②) */
+  entry?: string
 }
 const ROWS: Row[] = [
   ...PARTS.map((p) => ({
@@ -40,6 +42,7 @@ const ROWS: Row[] = [
     group: p.group,
     layer: p.layer,
     screen: false,
+    entry: p.entry,
   })),
   ...SCREENS.map((s) => ({
     slug: s.slug,
@@ -104,6 +107,9 @@ export default function Page() {
                     >
                       {r.label}
                     </Link>
+                    {r.entry && (
+                      <Tag data-entry={r.entry}>앱 공용 · {r.entry}</Tag>
+                    )}
                     <StatusBadge
                       tone={TONE[status]}
                       data-judgement={status}

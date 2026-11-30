@@ -27,6 +27,8 @@ export type Part = {
   group: string
   /** Atomic Design 층(./layers.ts) — 층 값은 이 줄에만 둔다. 빠지면 check:layers가 빨강 */
   layer: LayerName
+  /** 앱 공용 진입점(결정 104 ②) — 디자인 시스템 공개 진입점(kriedombu-ui)이 아닌 곳에서 부를 때만. 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴 · 맞는지는 check:contract */
+  entry?: string
   load: () => Promise<{ default: ComponentType }>
 }
 

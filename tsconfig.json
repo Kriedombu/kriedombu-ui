@@ -29,6 +29,12 @@
       "kriedombu-ui": [
         "./components/index.ts"
       ],
+      "kriedombu-ui/app": [
+        "./components/app-common/index.ts"
+      ],
+      "kriedombu-ui/app/next": [
+        "./components/app-common/next/index.ts"
+      ],
       "kriedombu-ui/*": [
         "./components/*"
       ]

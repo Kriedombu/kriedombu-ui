@@ -19,8 +19,8 @@ import {
   Truncate,
   notify,
   useLeaveGuard,
-  useSave,
 } from "kriedombu-ui"
+import { useSave } from "kriedombu-ui/app"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Review, ScreenState } from "@/lib/screens/types"

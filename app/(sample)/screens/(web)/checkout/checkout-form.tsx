@@ -16,10 +16,10 @@ import {
   SummaryPanel,
   TotalsList,
   useLeaveGuard,
-  useSave,
   type AddressValue,
   type Postcode,
 } from "kriedombu-ui"
+import { useSave } from "kriedombu-ui/app"
 
 import { won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
