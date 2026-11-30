@@ -390,7 +390,7 @@ const grid = {
               t.eq(await cols(t, `g-${s}-${w}`), v[i], `${d} ${s} ${w}`)
         }
       },
-    "UC-94-01 카드는 열 폭을 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p":
+    "UC-94-01 카드는 열 폭을 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
       async (t) => {
         for (const [d, i] of DENS) {
           await t.open({ density: d })
@@ -407,7 +407,7 @@ const grid = {
               right: Math.abs(li[3].right - ul.getBoundingClientRect().right),
             }
           })
-          t.eq(m.gap, ["16px", `${[12, 16, 24][i]}px`], `${d} 사이`)
+          t.eq(m.gap, ["16px", `${[16, 16, 24][i]}px`], `${d} 사이`)
           t.ok(m.fill < 0.5, `${d} 카드가 열을 채움`)
           t.near(m.between, 16, 0.5, `${d} 실제 열 사이`)
           t.ok(m.right < 0.5, `${d} 줄 끝까지`)

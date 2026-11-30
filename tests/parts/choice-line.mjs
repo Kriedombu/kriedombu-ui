@@ -59,6 +59,33 @@ const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
   Object.assign(f, { context: { reducedMotion: "reduce" } })
+/** 바탕이 want가 될 때까지(전환 100ms가 끝날 때까지 — 끝내 안 되면 그대로 두고 단언이 마지막 값을 보인다) */
+const bgSettled = async (t, sel, want, pseudo = null) => {
+  const el = await t.$(sel).elementHandle()
+  await t.page
+    .waitForFunction(
+      ([e, ps, w]) => getComputedStyle(e, ps).backgroundColor === w,
+      [el, pseudo, want],
+      { timeout: 3000 }
+    )
+    .catch(() => {})
+  return t.css(sel, "background-color", pseudo)
+}
+/** 바탕 전환 한 칸 — transition 목록에서 background-color의 길이 · 곡선 */
+const bgMove = (t, sel, pseudo = null) =>
+  t.$(sel).evaluate((el, ps) => {
+    const c = getComputedStyle(el, ps)
+    const list = (v) => v.split(/,(?![^(]*\))/).map((x) => x.trim())
+    const props = list(c.transitionProperty)
+    const i = props.findIndex((x) => x === "background-color" || x === "all")
+    const at = (v) => {
+      const l = list(v)
+      return l[i % l.length]
+    }
+    return i < 0
+      ? null
+      : [at(c.transitionDuration), at(c.transitionTimingFunction)]
+  }, pseudo)
 
 const segmented = {
   slug: "segmented-control",
@@ -368,7 +395,7 @@ const segmented = {
 const filterChips = {
   slug: "filter-chips",
   tests: {
-    "UC-37-01 × 를 누르면 그 칩만 · onRemove 1 · 옅은 선 · 바탕 없음 · 500 · × 칸 7 · 올림은 그 자리만(W2 판정 1)":
+    "UC-37-01 × 를 누르면 그 칩만 · onRemove 1 · 옅은 선 · 바탕 없음 · 500 · × 칸 7 · 올림은 × 둘레 원 15(W2 판정 1 · 4-1)":
       async (t) => {
         await t.open({ theme: "web" })
         t.eq(
@@ -386,9 +413,24 @@ const filterChips = {
         t.eq([r.w, r.h], [7, 7], "× 칸 7")
         await t.$(x("state", 1)).hover()
         t.eq(
-          await t.css(x("state", 1), "background-color", "::after"),
+          await bgSettled(
+            t,
+            x("state", 1),
+            await t.token("@state", "lite"),
+            "::before"
+          ),
           await t.token("@state", "lite"),
-          "× 올림"
+          "× 올림(원)"
+        )
+        const o = await t.$(x("state", 1)).evaluate((e) => {
+          const b = getComputedStyle(e, "::before")
+          return [b.width, b.height, b.borderTopLeftRadius]
+        })
+        t.eq(o, ["15px", "15px", "50%"], "× 원 지름 15 = 그림 7 + 양쪽 4")
+        t.eq(
+          await t.css(x("state", 1), "background-color", "::after"),
+          "rgba(0, 0, 0, 0)",
+          "누르는 자리 24는 바탕 없음"
         )
         t.eq(
           await t.css(chip("state", 1), "background-color"),
@@ -803,6 +845,74 @@ const filterChips = {
       await t.open()
       t.eq(await t.css(chip("state"), "border-top-width"), "2px", "칩")
     }),
+    "W2 판정 4-1 링크 칩 — 칩 전체 올림 hover · 누름 sel · × 쪽 올림 없음 · 상태 칩 × 원 · 전환은 단추와 같음(바탕 100ms)":
+      async (t) => {
+        await t.open({ theme: "web" })
+        const hover = await t.token("@link", "hover")
+        const sel = await t.token("@link", "sel")
+        const free = "rgba(0, 0, 0, 0)"
+        t.eq(
+          await t.css(chip("link"), "background-color"),
+          free,
+          "평소 바탕 없음"
+        )
+        const a = await t.rect(chip("link"))
+        await t.$('[data-testid="link"] .kui-chip-text >> nth=0').hover()
+        t.eq(await bgSettled(t, chip("link"), hover), hover, "칩 전체 올림")
+        t.eq(
+          await t.css(x("link"), "background-color", "::after"),
+          free,
+          "× 쪽 올림 없음(::after)"
+        )
+        t.eq(
+          await t.css(x("link"), "content", "::before"),
+          "none",
+          "× 쪽 원 없음"
+        )
+        await t.page.mouse.down()
+        t.eq(await bgSettled(t, chip("link"), sel), sel, "누름")
+        t.eq(await t.rect(chip("link")), a, "올려도 누르고 있어도 크기 같음")
+        // 떼기 전에 비켜 이동하지 않는다
+        await t.page.mouse.move(0, 0)
+        await t.page.mouse.up()
+        // 전환 — 같은 줄의 단추(초기화 · button kui-button)가 받는 바탕 전환과 같음
+        const btn = await bgMove(t, '[data-testid="link"] [data-chips-clear]')
+        t.eq(btn, ["0.1s", "cubic-bezier(0, 0, 0.2, 1)"], "단추 바탕 전환")
+        t.eq(await bgMove(t, chip("link")), btn, "링크 칩 = 단추")
+        t.eq(await bgMove(t, x("state"), "::before"), btn, "× 원 = 단추")
+      },
+    "W2 판정 4-1 움직임 줄이기 — 링크 칩 · × 원 전환 0": reduced(async (t) => {
+      await t.open({ theme: "web" })
+      for (const [s, ps] of [
+        [chip("link"), null],
+        [x("state"), "::before"],
+      ]) {
+        const m = await bgMove(t, s, ps)
+        t.ok(m && parseFloat(m[0]) < 0.001, `${ps ?? "링크 칩"} 전환 ${m}`)
+      }
+    }),
+    "W2 판정 4-1 강제 색 — 링크 칩 올려도 선 2px · × 쪽 원 없음 · × 원 15":
+      forced(async (t) => {
+        await t.open()
+        await t.$('[data-testid="link"] .kui-chip-text >> nth=0').hover()
+        t.eq(await t.css(chip("link"), "border-top-width"), "2px", "링크 칩 선")
+        t.eq(
+          await t.css(x("link"), "content", "::before"),
+          "none",
+          "× 쪽 원 없음"
+        )
+        await t.$(x("state", 1)).hover()
+        t.eq(
+          await t
+            .$(x("state", 1))
+            .evaluate((e) => [
+              getComputedStyle(e, "::before").width,
+              getComputedStyle(e, "::after").width,
+            ]),
+          ["15px", "24px"],
+          "× 원 15 · 누르는 자리 24"
+        )
+      }),
     "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
       async (t) => {
         // 미리 받기가 없는 앞 화면
