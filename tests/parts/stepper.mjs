@@ -1,5 +1,6 @@
 // 79 Stepper — 명세 60의 시험 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
+import { ease, motionS } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -14,7 +15,12 @@ const steps = (t, id) =>
         w: li.getBoundingClientRect().width,
         x: li.getBoundingClientRect().x,
         h: li.getBoundingClientRect().height,
-        bar: getComputedStyle(bar).backgroundColor,
+        // 보이는 막대 색 — 채움(::after)이 다 찼으면 채움 색, 비었으면 바탕 색(W2 D2 79)
+        bar:
+          getComputedStyle(bar, "::after").scale === "1" ||
+          getComputedStyle(bar, "::after").scale === "none"
+            ? getComputedStyle(bar, "::after").backgroundColor
+            : getComputedStyle(bar).backgroundColor,
         barH: bar.getBoundingClientRect().height,
         barR: getComputedStyle(bar).borderTopLeftRadius,
         color: getComputedStyle(name).color,
@@ -27,6 +33,36 @@ const steps = (t, id) =>
       }
     })
   )
+
+/** n번째 단계 막대의 채움 몫(0-1) — 지금 그 자리(움직이는 중에도) */
+const fillNow = (t, n) =>
+  t
+    .$(`[data-testid="move"] > li:nth-child(${n}) .kui-step-bar`)
+    .evaluate((bar) => {
+      const r = bar.getBoundingClientRect()
+      const s = getComputedStyle(bar, "::after")
+      // 가상 요소는 상자를 재지 못한다 — 계산된 scale의 가로 몫(움직이는 중의 값도 계산값에 나온다)
+      const x = s.scale === "none" ? 1 : parseFloat(s.scale.split(" ")[0])
+      return r.width > 0 ? Math.round(x * 1000) / 1000 : 0
+    })
+/** 채움 몫 — 막대의 움직임이 끝난 뒤 */
+const fill = async (t, n) => {
+  await t.page.waitForFunction(
+    () =>
+      !document.getAnimations().some((a) => a.transitionProperty === "scale")
+  )
+  return fillNow(t, n)
+}
+/** 늦음 주입 — 막대 채움 전환을 60초로. 문서가 그려지기 전에 넣는다 */
+const slowBar = (t) =>
+  t.page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const st = document.createElement("style")
+      st.textContent =
+        ".kui-step-bar::after{transition-duration:60s !important}"
+      document.head.append(st)
+    })
+  })
 
 export default {
   slug: "stepper",
@@ -236,6 +272,71 @@ export default {
         t.near(b[i].h, a[i].h, 0.5, `높이 ${i}`)
       }
     },
+    "다음 · 이전 — 막대 채움이 늘고 줆 0.3초(73 Meter와 같은 값 · --ease-out) · 처음 그림은 움직이지 않음(W2 D2 79)":
+      async (t) => {
+        await t.open()
+        const F = '[data-testid="move"] > li:nth-child(4) .kui-step-bar'
+        t.eq(
+          await t.$(F).evaluate((e) => {
+            const s = getComputedStyle(e, "::after")
+            return [
+              s.transitionProperty,
+              s.transitionDuration,
+              s.transitionTimingFunction,
+            ]
+          }),
+          ["scale", motionS("slow-01"), ease("out")],
+          "전환"
+        )
+        t.eq(
+          await t.page.evaluate(
+            () =>
+              document
+                .getAnimations()
+                .filter((a) => a.effect?.target?.closest(".kui-stepper")).length
+          ),
+          0,
+          "처음 그림 — 도는 움직임 없음"
+        )
+        await t.$("@next").click()
+        t.eq(await fill(t, 4), 1, "다음 — 다 참")
+        await t.$("@prev").click()
+        t.eq(await fill(t, 4), 0, "이전 — 다 빔")
+      },
+    "늦음 주입 — 다음 · 이전으로 갈 때 채움이 0과 1 사이(W2 D2 79)": async (
+      t
+    ) => {
+      await slowBar(t)
+      await t.open()
+      t.eq(await fillNow(t, 4), 0, "처음 — 빔")
+      await t.$("@next").click()
+      await t.frames(5)
+      const up = await fillNow(t, 4)
+      t.ok(up > 0 && up < 1, `다음 — 늘어나는 중(${up})`)
+      await t.$("@prev").click()
+      await t.frames(5)
+      const down = await fillNow(t, 4)
+      t.ok(down > 0 && down < up + 0.01, `이전 — 줄어드는 중(${down})`)
+    },
+    "움직임 줄이기 — 채움이 바로(W2 D2 79)": Object.assign(
+      async (t) => {
+        await t.open()
+        t.eq(
+          await t
+            .$('[data-testid="move"] > li:nth-child(4) .kui-step-bar')
+            .evaluate((e) => getComputedStyle(e, "::after").transitionProperty),
+          "none",
+          "전환 없음"
+        )
+        await t.$("@next").click()
+        await t.frames(2)
+        t.eq(await fillNow(t, 4), 1, "다음 — 바로 참")
+        await t.$("@prev").click()
+        await t.frames(2)
+        t.eq(await fillNow(t, 4), 0, "이전 — 바로 빔")
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
     "밀도 — 이름 --x · 최소 24 · 막대 4와 아이콘 14 그대로": async (t) => {
       for (const [d, fs] of [
         ["compact", "12px"],
