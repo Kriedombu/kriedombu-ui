@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
-import { Button } from "./Button.tsx"
+import { Button, type ButtonSize } from "./Button.tsx"
 import { IconLabel } from "./IconLabel.tsx"
 
 export type CopyButtonProps = DomProps & {
@@ -22,6 +22,8 @@ export type CopyButtonProps = DomProps & {
   onFailed?: () => void
   /** 됨에서 평소로(ms) */
   resetMs?: number
+  /** md 단추 높이 · sm 작은 높이(121 코드 블록의 머리 줄) */
+  size?: Extract<ButtonSize, "md" | "sm">
 }
 
 /** 클립보드가 막힌 브라우저 · 안전하지 않은 주소 — 화면 밖 글 칸으로 한 번 더 */
@@ -77,6 +79,7 @@ export function CopyButton({
   onCopied,
   onFailed,
   resetMs = 1500,
+  size = "md",
   ...rest
 }: CopyButtonProps) {
   const copy = useCopy()
@@ -118,6 +121,7 @@ export function CopyButton({
         data-slot="copy-button"
         data-result={result}
         variant="outline"
+        size={size}
         // 이름은 늘 보이는 글을 담는다(WCAG 2.5.3)
         aria-label={
           accessibleLabel &&

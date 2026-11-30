@@ -66,6 +66,15 @@ export const TEXT: Part[] = [
     load: () => import("../_demos/code-kbd"),
   },
   {
+    no: "121",
+    slug: "code-block",
+    name: "CodeBlock",
+    title: "코드 블록",
+    group,
+    layer: "분자",
+    load: () => import("../_demos/code-block"),
+  },
+  {
     no: "118",
     slug: "prose",
     name: "Prose",

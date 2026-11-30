@@ -37,7 +37,12 @@ export type Usage = {
   propsNote?: string
   /** 짧은 코드 한 토막 — import 줄부터 */
   code: string
+  /** 코드 블록(121) 왼쪽 위 언어 — 없으면 tsx(JSX가 없는 토막은 ts) */
+  lang?: "tsx" | "ts"
 }
+
+/** 쓰는 법 코드의 언어 — 데이터에 없으면 tsx */
+export const usageLang = (u: Usage) => u.lang ?? "tsx"
 
 export const USAGE: Record<string, Usage> = {
   ...BUTTON,

@@ -1,18 +1,25 @@
 // 한 페이지 설명(/guide — 액션플랜-디자인시스템 D4 「한 페이지 설명(사장님 · 개발자 · 디자이너)」)
-//  절 여덟 차례 · 누가 무엇을 세 줄 · 링크가 다 열림(페이지 안 앵커는 그 절이 있음) · 첫 화면(/)에서 링크
+//  절 차례(데이터 SECTIONS) · 누가 무엇을 세 줄 · 링크가 다 열림(페이지 안 앵커는 그 절이 있음) · 첫 화면(/)에서 링크
 //  토큰 값 = tokens.json(DTCG — 페이지가 적은 수를 원본과 견줌) · 테마 넷의 색 = docs/명세/테마-값.json · 층별 수 = 대장
-//  axe 0(라이트 · 미리 보기 다크 · 기기 다크) · 폭 360 가로 넘침 0 · 설치 토막 = 데이터
+//  axe 0(라이트 · 미리 보기 다크 · 기기 다크) · 폭 360 가로 넘침 0 · 설치 토막 = 데이터 · 7절 정한 기준 · 넓히는 법 = 데이터(근거 줄 · 코드 블록)
 import { readFileSync } from "node:fs"
 
 import { axe } from "../axe.mjs"
 import { layers, parts, screens } from "../../scripts/lib/paths.mjs"
 import {
   AUDIENCE,
+  CRITERIA_REFS,
   DENSITY_NAMES,
   DENSITY_ROWS,
   INSTALL,
   LAYER_SAMPLES,
   MOTION_ROWS,
+  PALETTE_NEW_BRAND,
+  PALETTE_NEW_ROLE,
+  PALETTE_RULES,
+  PART_PICK,
+  PART_QUESTIONS,
+  PART_SOURCES,
   RADIUS_ROWS,
   ROLE_GROUPS,
   SECTIONS,
@@ -71,9 +78,7 @@ export default {
   slug: "guide",
   path: "/guide",
   tests: {
-    "D4 절 여덟 차례 · 누가 무엇을 세 줄(사장님 · 개발자 · 디자이너)": async (
-      t
-    ) => {
+    "D4 절 차례 · 누가 무엇을 세 줄(사장님 · 개발자 · 디자이너)": async (t) => {
       await t.open()
       const got = await t.page
         .locator("section[data-guide]")
@@ -277,12 +282,17 @@ export default {
       const got = await t.page
         .locator("[data-install]")
         .evaluateAll((d) =>
-          d.map((x) => [x.dataset.install, x.querySelector("pre").textContent])
+          d.map((x) => [
+            x.dataset.install,
+            x.querySelector('[data-slot="code-block-code"]')?.textContent,
+            x.querySelector('[data-slot="code-block-lang"]')?.textContent,
+            x.querySelectorAll('[data-slot="copy-button"]').length,
+          ])
         )
       t.eq(
         got,
-        INSTALL.map((c) => [c.id, c.code]),
-        "설치 토막"
+        INSTALL.map((c) => [c.id, c.code, c.lang, 1]),
+        "설치 토막 · 언어 · 복사 단추(121 코드 블록)"
       )
       const readme = readFileSync("README.md", "utf8")
       t.eq(
@@ -291,6 +301,72 @@ export default {
         "README에 없는 토막"
       )
     },
+    "D4 7절 정한 기준 · 넓히는 법 — 따른 곳 · 고른 기준 · 묻는 순서 · 팔레트 규칙 · 넓히는 법 = 데이터 · 근거 줄 · 코드 블록 · axe":
+      async (t) => {
+        await t.open()
+        const sec = '[data-guide="criteria"]'
+        const items = (id) =>
+          t.page
+            .locator(`${sec} [data-testid="${id}"] li`)
+            .evaluateAll((li) => li.map((x) => x.textContent))
+        t.eq(
+          await t.page
+            .locator(`${sec} [data-testid="part-sources"] tbody tr`)
+            .evaluateAll((r) =>
+              r.map((x) =>
+                [...x.querySelectorAll("td")].map((d) => d.textContent)
+              )
+            ),
+          PART_SOURCES.map((r) => [r.what, r.from, r.note]),
+          "따른 곳"
+        )
+        t.eq(await items("part-pick"), [...PART_PICK], "고른 기준")
+        t.eq(await items("part-questions"), [...PART_QUESTIONS], "묻는 순서")
+        t.eq(await items("palette-rules"), [...PALETTE_RULES], "팔레트 규칙")
+        t.eq(
+          await items("palette-new-brand"),
+          [...PALETTE_NEW_BRAND.steps],
+          "새 브랜드 색"
+        )
+        t.eq(
+          await items("palette-new-role"),
+          [...PALETTE_NEW_ROLE.steps],
+          "새 역할 색"
+        )
+        t.eq(
+          await t.page
+            .locator(
+              `${sec} [data-testid="palette-new-brand"] [data-slot="code-block"]`
+            )
+            .evaluate((b) => [
+              b.querySelector('[data-slot="code-block-lang"]').textContent,
+              b.querySelector('[data-slot="code-block-code"]').textContent,
+              b.querySelectorAll('[data-slot="copy-button"]').length,
+            ]),
+          [PALETTE_NEW_BRAND.lang, PALETTE_NEW_BRAND.code, 1],
+          "넓히는 법 코드 블록"
+        )
+        const refs = await t.page
+          .locator(`${sec} [data-testid="criteria-refs"] [data-ref]`)
+          .evaluateAll((r) => r.map((x) => x.dataset.ref))
+        t.eq(
+          refs,
+          CRITERIA_REFS.map((r) => `${r.file}:${r.line}`),
+          "근거 줄"
+        )
+        // 근거 줄은 절 끝의 작은 글(--x · 흐린 색)
+        const [fs, xs, last] = await t.page
+          .locator(`${sec} [data-testid="criteria-refs"]`)
+          .evaluate((p) => [
+            getComputedStyle(p).fontSize,
+            getComputedStyle(document.documentElement)
+              .getPropertyValue("--kui-x")
+              .trim(),
+            p.parentElement.lastElementChild === p,
+          ])
+        t.eq([fs, last], [xs, true], "근거 줄 작은 글 · 절 끝")
+        t.eq(await axe(t.page, sec), "", "7절 axe")
+      },
     "D4 axe 0 · 넘침 0 — 1280 라이트": async (t) => {
       await t.open()
       t.eq(await axe(t.page), "", "axe")

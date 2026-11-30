@@ -562,6 +562,10 @@ export const ko = {
   userMenu: "사용자 메뉴",
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
+  codeBlock: {
+    /** 복사 단추가 읽는 이름 — 보이는 글 「복사」를 담는다(WCAG 2.5.3) */
+    copyName: (lang: string) => `${lang} 코드 복사`,
+  },
   // ── 60 끝
   // ── 70 화면 틀
   // ── 70 끝

@@ -9,7 +9,9 @@
 //     앱 공용 부품(대장 entry)은 그 진입점에서 부름. 한 페이지 설명의 css 토막은 @import "kriedombu-ui/…"가 exports에 있다
 //  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 견본 slug(층도 같음) · 절 id(누가 무엇을)
 //  ⑥ 패키지 README.md에 한 페이지 설명 ⑥(설치 · 쓰는 법)의 토막이 글자 그대로 있다
-// 환경: USAGE_FILE · GUIDE_FILE · README_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts)
+//  ⑦ 코드 블록(121 CodeBlock): 쓰는 법 lang(tsx · ts)이 토막과 맞음 · 한 페이지 설명 lang = README 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
+//  ⑧ 한 페이지 설명 7절(정한 기준 · 넓히는 법): 근거 줄(파일:줄)에 근거 낱말이 있음 · 따른 곳 = 원칙 2의 다섯 · 넓히는 법 코드 토막 대조
+// 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -312,6 +314,81 @@ for (const c of guide.INSTALL)
     fail(
       `README.md — 한 페이지 설명 쓰는 법 ${c.id}(${c.title})의 토막이 없다(글자 그대로)`
     )
+
+// ⑦ 코드 블록(121 CodeBlock — D4 사용자 말 2026-12-01 「복사 버튼 우측 상단」 · 「어떤 언어인지 좌측 상단」)
+//   쓰는 법의 lang은 tsx(기본) · ts뿐이고, JSX가 없는 토막은 ts · 있는 토막은 tsx — 보이는 언어가 코드와 어긋나지 않는다
+//   한 페이지 설명 ⑥의 lang은 README의 같은 토막 울타리(```lang)와 같다 · 문서 쪽 코드는 모두 CodeBlock(<pre>를 손으로 그리지 않는다)
+const hasJsx = (code) =>
+  /(^|[^\w.])<[A-Za-z]/.test(
+    code
+      .split("\n")
+      .filter((l) => !/^import\s/.test(l))
+      .join("\n")
+  )
+for (const p of P) {
+  const u = USAGE[p.slug]
+  if (!u) continue
+  if (u.lang !== undefined && !["tsx", "ts"].includes(u.lang))
+    fail(`쓰는 법 ${p.slug} — lang 「${u.lang}」(tsx · ts만)`)
+  const lang = u.lang ?? "tsx"
+  if (hasJsx(u.code) && lang !== "tsx")
+    fail(`쓰는 법 ${p.slug} — JSX가 있는 토막인데 lang ${lang}(tsx)`)
+  if (!hasJsx(u.code) && lang !== "ts")
+    fail(`쓰는 법 ${p.slug} — JSX가 없는 토막인데 lang ${lang}(ts로 적는다)`)
+}
+const KIND_LANGS = {
+  js: ["tsx", "js"],
+  css: ["css"],
+  sh: ["bash"],
+  text: ["js", "yaml"],
+}
+for (const c of guide.INSTALL) {
+  if (!KIND_LANGS[c.kind]?.includes(c.lang))
+    fail(
+      `한 페이지 설명 쓰는 법 ${c.id} — lang 「${c.lang}」이 kind ${c.kind}와 어긋난다(${KIND_LANGS[c.kind]?.join(" · ")})`
+    )
+  if (!README.includes("```" + c.lang + "\n" + c.code + "\n```"))
+    fail(
+      `README.md — 한 페이지 설명 쓰는 법 ${c.id}의 울타리 언어가 ${c.lang}이 아니다(\`\`\`${c.lang})`
+    )
+}
+for (const f of (
+  process.env.CODE_VIEW_FILES ??
+  "app/(kui)/parts/[slug]/usage-block.tsx,app/(kui)/guide/page.tsx"
+).split(",")) {
+  const src = readFileSync(path.resolve(root, f), "utf8")
+  if (/<pre\b/.test(src))
+    fail(`${f} — 코드를 <pre>로 그린다(121 CodeBlock으로 — 언어 · 복사)`)
+  if (!/<CodeBlock\b[^>]*\blang=/.test(src))
+    fail(`${f} — 코드를 CodeBlock lang으로 그리지 않는다`)
+}
+
+// ⑧ 정한 기준 · 넓히는 법(D4 사용자 말 2026-12-01 「컴포넌트나 팔레트를 설정한 기준, 확장하는 기준」) — 글을 지어내지 않게
+//   근거 줄(CRITERIA_REFS)마다 파일이 있고 · 줄이 파일 안이며 · 그 줄(범위)에 근거 낱말이 있다 · 따른 곳 다섯 = 원칙 2의 다섯 ·
+//   넓히는 법 코드 토막은 ④와 같은 대조(진입점 · 이름)
+const refLines = (r) => {
+  const p = path.resolve(root, r.file)
+  if (!existsSync(p)) return null
+  const all = readFileSync(p, "utf8").split("\n")
+  const [a, b = a] = r.line.split("-").map(Number)
+  if (!(a >= 1 && b >= a && b <= all.length)) return []
+  return all.slice(a - 1, b)
+}
+for (const r of guide.CRITERIA_REFS ?? []) {
+  const where = `한 페이지 설명 근거 줄 ${r.file}:${r.line}`
+  const lines = refLines(r)
+  if (lines === null) fail(`${where} — 파일이 없다`)
+  else if (!lines.length) fail(`${where} — 줄이 파일 밖`)
+  else if (!lines.join("\n").includes(r.word))
+    fail(`${where} — 그 줄에 「${r.word}」가 없다(줄이 밀렸거나 지어낸 근거)`)
+}
+const P2 = ["Radix Themes", "Carbon", "WAI-ARIA APG", "WCAG 2.2 AA", "DTCG"]
+const fromList = (guide.PART_SOURCES ?? []).map((s) => s.from)
+for (const n of P2)
+  if (!fromList.some((f) => f.startsWith(n)))
+    fail(`한 페이지 설명 정한 기준 — 원칙 2의 「${n}」이 따른 곳에 없다`)
+if (guide.PALETTE_NEW_BRAND)
+  checkCode("한 페이지 설명 팔레트 넓히기 코드", guide.PALETTE_NEW_BRAND.code)
 
 if (failures.length) {
   console.error(

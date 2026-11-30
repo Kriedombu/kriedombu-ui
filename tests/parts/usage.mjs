@@ -1,12 +1,13 @@
 // 부품마다 쓰는 법 블록(액션플랜-디자인시스템 D4 「부품마다 쓰는 법(언제 · 쓰지 말 것 · 속성 · 짧은 코드)」) — 모든 부품 페이지 머리
 //  ① 블록이 있다(빠짐 0) · 층 = 대장 줄의 layer · 언제 · 쓰지 말 것 · 속성 · 까닭 · 코드 = 데이터(app/(kui)/parts/usage.ts)
-//  ② 블록 안에 초점 가는 것 · 누르는 것 0(부품 시험의 Tab 차례 · 누름을 바꾸지 않음) · h1 바로 뒤(앱 공용 줄이 있으면 그 뒤) · 부품 견본(Scope)보다 위
+//  ② 블록 안에 초점 가는 것 · 누르는 것은 코드 블록(121)의 복사 단추 하나 · 코드 블록의 언어 = 데이터(lang · 없으면 tsx) ·
+//     h1 바로 뒤(앱 공용 줄이 있으면 그 뒤) · 부품 견본(Scope)보다 위. 부품 시험은 견본 판(블록 없음)에서 돌아 이 단추가 끼지 않는다(아래 견본 판 시험)
 //  ③ axe 0(블록) — 라이트 · 기기 다크(colorScheme dark → ThemeScript가 뿌리를 다크로)
 //  ④ 폭 360에서 블록 · 코드가 가로로 넘치지 않음
 // 정적 검사(계약 대조 · import 이름)는 pnpm check:usage — 여기는 그려진 것
 import { axe } from "../axe.mjs"
 import { parts } from "../../scripts/lib/paths.mjs"
-import { USAGE } from "../../app/(kui)/parts/usage.ts"
+import { USAGE, usageLang } from "../../app/(kui)/parts/usage.ts"
 
 const P = parts()
 // 묶음 = 대장 파일(_registry/<묶음>.ts) — 줄의 group이 비어 있는 묶음이 있어 파일 이름으로 나눈다
@@ -33,7 +34,12 @@ const read = (t) =>
       layer: txt("layer"),
       when: txt("when"),
       avoid: txt("avoid"),
-      code: txt("code"),
+      code: b.querySelector('[data-usage="code"] [data-slot="code-block-code"]')
+        ?.textContent,
+      lang: b.querySelector('[data-usage="code"] [data-slot="code-block-lang"]')
+        ?.textContent,
+      copy: b.querySelectorAll('[data-usage="code"] [data-slot="copy-button"]')
+        .length,
       note: txt("props-note") ?? null,
       props: [...b.querySelectorAll("[data-prop]")].map((li) => [
         li.dataset.prop,
@@ -57,7 +63,7 @@ const tests = {}
 for (const g of groups) {
   const mine = P.filter((p) => groupOf(p) === g)
   tests[
-    `D4 쓰는 법 블록 — ${g}(${mine.length}) · 데이터 · 층 · 초점 0 · 자리 · axe`
+    `D4 쓰는 법 블록 — ${g}(${mine.length}) · 데이터 · 층 · 코드 언어 · 초점은 복사 단추 하나 · 자리 · axe`
   ] = async (t) => {
     for (const p of mine) {
       await go(t, p.slug)
@@ -70,6 +76,8 @@ for (const g of groups) {
       t.eq(b.when, u.when, `${p.slug} 언제`)
       t.eq(b.avoid, u.avoid, `${p.slug} 쓰지 말 것`)
       t.eq(b.code, u.code, `${p.slug} 코드`)
+      t.eq(b.lang, usageLang(u), `${p.slug} 코드 언어`)
+      t.eq(b.copy, 1, `${p.slug} 코드 복사 단추`)
       t.eq(b.note, u.propsNote ?? null, `${p.slug} 속성 까닭`)
       t.eq(
         b.props.map(([k]) => k),
@@ -83,7 +91,7 @@ for (const g of groups) {
           `${p.slug} 속성 ${k} 글`
         )
       }
-      t.eq(b.focusables, 0, `${p.slug} 블록 안 초점 가는 것`)
+      t.eq(b.focusables, 1, `${p.slug} 블록 안 초점 가는 것(복사 단추 하나)`)
       t.ok(b.afterH1, `${p.slug} 블록이 h1(· 앱 공용 줄) 바로 뒤가 아니다`)
       t.ok(b.aboveDemo, `${p.slug} 블록이 견본보다 아래`)
       t.eq(await axe(t.page, '[data-testid="usage"]'), "", `${p.slug} axe`)
@@ -99,7 +107,7 @@ for (const g of groups) {
           )
           const o = await t.page.evaluate(() => {
             const b = document.querySelector('[data-testid="usage"]')
-            const c = b.querySelector('[data-usage="code"]')
+            const c = b.querySelector('[data-usage="code"] pre')
             const r = b.getBoundingClientRect()
             return {
               right: r.right,
