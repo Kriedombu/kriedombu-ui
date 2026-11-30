@@ -20,6 +20,15 @@ const errs = (t, id, part) =>
 export default {
   slug: "address-fields",
   tests: {
+    "W2 D2 21 견본 — 실제 주소 찾기 창은 앱이 넣는다는 한 줄(패키지는 서비스를 부르지 않음)":
+      async (t) => {
+        await t.open()
+        t.eq(
+          (await t.$('[data-demo="basic"] .demo-note').textContent()).trim(),
+          "실제 주소 찾기 창은 앱이 넣습니다(패키지는 우편번호 서비스를 부르지 않습니다) — 이 견본의 창은 흉내 낸 것입니다.",
+          "한 줄"
+        )
+      },
     "UC-21-01 · 10 단추로 엶 — 처리 중(폭 그대로) · 고르면 두 칸 · 오류가 지워지고 상세 주소에 초점 · 상세는 남음":
       async (t) => {
         await t.open()
