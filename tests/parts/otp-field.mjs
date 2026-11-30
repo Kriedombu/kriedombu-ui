@@ -317,6 +317,49 @@ export default {
         "올림"
       )
     },
+    "W2 D2 25 숫자는 친 그때 바로 보임 — 들어오는 움직임(투명도 · 크기) 없음 · 지울 때도 바로":
+      async (t) => {
+        await t.open()
+        await input(t, "a").focus()
+        await t.page.keyboard.type("12")
+        const look = await t.page
+          .locator('[data-testid="a"] [data-slot="input-otp-slot-value"]')
+          .evaluateAll((x) =>
+            x.map((y) => {
+              const s = getComputedStyle(y)
+              return [
+                y.textContent,
+                s.animationName,
+                y.getAnimations().length,
+                s.opacity,
+                s.transform,
+              ]
+            })
+          )
+        t.eq(
+          look.filter(([text]) => text),
+          [
+            ["1", "none", 0, "1", "none"],
+            ["2", "none", 0, "1", "none"],
+          ],
+          "친 숫자 — 움직임 없음 · 투명도 1 · 크기 그대로"
+        )
+        await t.page.keyboard.press("Backspace")
+        t.eq(await shown(t, "a"), "1_____", "지우면 바로 빔")
+        t.eq(
+          await t.page.evaluate(
+            () =>
+              document
+                .getAnimations()
+                .filter((a) =>
+                  a.effect?.target?.closest?.('[data-testid="a"] .kui-otp-slot')
+                )
+                .filter((a) => a.animationName !== "caret-blink").length
+          ),
+          0,
+          "자리 안에 커서 말고 도는 움직임 없음"
+        )
+      },
     "UC-25-09 움직임 줄이기 — 커서 · 글자의 움직임 없음": Object.assign(
       async (t) => {
         await t.open()

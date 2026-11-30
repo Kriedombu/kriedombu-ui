@@ -1130,6 +1130,11 @@
     line-height: inherit;
     letter-spacing: 0;
   }
+  /* 숫자는 바로 보인다 — HeroUI의 숫자 들어옴(slot-value-in 250ms · 투명도 0 → 1 · 아래에서 올라오며 0.8 → 1)을 걷음(W2 D2 25 「숫자 시인성」).
+     커서 깜박임은 그대로 */
+  .kui-otp-slot > [data-slot="input-otp-slot-value"] {
+    animation: none;
+  }
   @media (hover: hover) {
     .kui-otp:not([data-invalid]):not([data-disabled])
       .kui-otp-box:hover
