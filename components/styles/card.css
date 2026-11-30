@@ -420,7 +420,7 @@
     }
   }
 
-  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 · 올림 hover · 초점 안쪽 2(-4) */
+  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 구분선(양 끝 --card-p 띄움 · W2 D2 52) · 올림 hover · 초점 안쪽 2(-4) */
   .kui-stat-tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -443,12 +443,54 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* 칸마다 바깥 1px 그림자 선(칸 사이 선) — 줄이 다 차지 않아도 선이 맞다(css:411). 판 가장자리의 그림자는 판의 overflow가 잘라 바깥 선만 남는다 */
+  /* 칸 사이는 구분선(W2 D2 52 「가장자리 border와 안쪽 border가 맞닿지 않았으면」) — 칸 사이 1px 틈(gap)에 separator 선을 긋고
+     양 끝을 판 안 여백(--card-p — 칸의 안쪽 여백)만큼 띄워 바깥 테두리와 닿지 않음(Material 3 Divider 「inset」 — 띄움은 내용의 시작과 맞춤).
+     세로선 = 줄의 첫 칸이 아닌 칸의 앞(::before · 위아래 띄움) · 가로선 = 첫 줄이 아닌 칸의 위(::after · 좌우 띄움).
+     열 수(1 · 2 · 4 — 아래 컨테이너 질의)마다 어느 칸이 줄의 처음 · 첫 줄인지 정한다 */
   .kui-stat-cell {
+    position: relative;
     display: grid;
     min-width: 0;
     background: var(--surface);
-    box-shadow: 0 0 0 1px var(--separator);
+  }
+  .kui-stat-cell::before,
+  .kui-stat-cell::after {
+    position: absolute;
+    background: var(--separator);
+    pointer-events: none;
+  }
+  .kui-stat-cell::before {
+    inset-block: var(--kui-card-p);
+    inset-inline-start: -1px;
+    width: 1px;
+  }
+  .kui-stat-cell::after {
+    inset-inline: var(--kui-card-p);
+    top: -1px;
+    height: 1px;
+  }
+  /* 1열 — 둘째 칸부터 가로선 */
+  .kui-stat-tiles > .kui-stat-cell:nth-child(n + 2)::after {
+    content: "";
+  }
+  @container kui (min-width: 560px) {
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::after {
+      content: none;
+    }
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n + 3)::after,
+    .kui-stat-tiles > .kui-stat-cell:nth-child(2n)::before {
+      content: "";
+    }
+  }
+  @container kui (min-width: 900px) {
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::after,
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::before {
+      content: none;
+    }
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n + 5)::after,
+    .kui-stat-tiles > .kui-stat-cell:not(:nth-child(4n + 1))::before {
+      content: "";
+    }
   }
   .kui-stat-link {
     display: flex;
@@ -513,8 +555,10 @@
     height: 100%;
   }
   @media (forced-colors: active) {
-    .kui-stat-cell {
-      outline: 1px solid CanvasText;
+    .kui-stat-cell::before,
+    .kui-stat-cell::after {
+      background: CanvasText;
+      forced-color-adjust: none;
     }
   }
 

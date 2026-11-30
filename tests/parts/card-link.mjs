@@ -1,4 +1,6 @@
 // 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 시험 줄과 유즈케이스
+import { SZ } from "../lib.mjs"
+
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
   Object.assign(f, { context: { reducedMotion: "reduce" } })
@@ -273,6 +275,51 @@ const linkCard = {
   },
 }
 
+/**
+ * 52 칸 사이 구분선(W2 D2 52) — 칸의 ::before(세로) · ::after(가로)를 계산값으로 화면 자리에 옮김(가상 요소는 상자를 재지 못한다).
+ * ends = 선의 양 끝 가운데 바깥 테두리 안쪽에 가까운 쪽까지의 거리(가장자리 칸이면 --card-p · 닿으면 0)
+ */
+const dividers = (t, sel) =>
+  t.$(sel).evaluate((root) => {
+    const ul = root.matches("ul") ? root : root.querySelector("ul")
+    const U = ul.getBoundingClientRect()
+    const bw = parseFloat(getComputedStyle(ul).borderTopWidth)
+    const inner = {
+      top: U.top + bw,
+      bottom: U.bottom - bw,
+      left: U.left + bw,
+      right: U.right - bw,
+    }
+    const v = []
+    const h = []
+    for (const li of ul.children) {
+      const r = li.getBoundingClientRect()
+      const b = getComputedStyle(li, "::before")
+      const a = getComputedStyle(li, "::after")
+      if (b.content !== "none" && b.content !== "normal") {
+        const top = r.top + parseFloat(b.top)
+        const bottom = r.bottom - parseFloat(b.bottom)
+        v.push({
+          len: bottom - top,
+          ends: Math.min(top - inner.top, inner.bottom - bottom),
+          color: b.backgroundColor,
+          size: b.width,
+        })
+      }
+      if (a.content !== "none" && a.content !== "normal") {
+        const left = r.left + parseFloat(a.left)
+        const right = r.right - parseFloat(a.right)
+        h.push({
+          len: right - left,
+          ends: Math.min(left - inner.left, inner.right - right),
+          color: a.backgroundColor,
+          size: a.height,
+        })
+      }
+    }
+    return { v, h }
+  })
+
 const statTiles = {
   slug: "stat-tiles",
   tests: {
@@ -301,13 +348,15 @@ const statTiles = {
             `${d} 바깥 선`
           )
           const sep = await t.token("@four", "separator")
+          const lines = await dividers(t, "@four")
           t.eq(
-            await ul
-              .locator("li")
-              .first()
-              .evaluate((e) => getComputedStyle(e).boxShadow),
-            `${sep} 0px 0px 0px 1px`,
-            `${d} 칸 사이 선`
+            [lines.v.length, lines.h.length],
+            [3, 0],
+            `${d} 칸 사이 세로선 셋(W2 D2 52)`
+          )
+          t.ok(
+            lines.v.every((l) => l.color === sep && l.size === "1px"),
+            `${d} 칸 사이 선 separator 1`
           )
           const v = t.$("@four").locator(".kui-stat-value").first()
           t.eq(
@@ -424,11 +473,12 @@ const statTiles = {
             .evaluate((e) => [
               getComputedStyle(e).rowGap,
               getComputedStyle(e).overflow,
-              [...e.children].every((li) =>
-                /1px/.test(getComputedStyle(li).boxShadow)
-              ),
             ])
-          t.eq(m, ["1px", "hidden", true], `${w} 선`)
+          t.eq(m, ["1px", "hidden"], `${w} 틈 1 · 판 자름`)
+          // 칸 사이 선은 구분선(W2 D2 52) — 줄의 첫 칸이 아니면 세로선, 첫 줄이 아니면 가로선
+          const l = await dividers(t, `@seven-${w}`)
+          const rows = Math.ceil(7 / n)
+          t.eq([l.v.length, l.h.length], [7 - rows, 7 - n], `${w} 선`)
         }
       },
     "UC-52-09 12자리 값 — 360 · 320 넘침 0": async (t) => {
@@ -500,18 +550,61 @@ const statTiles = {
         "lite"
       )
     },
+    // 칸 나눔선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
     "UC-52-14 강제 색 — 칸 나눔선이 보임": forced(async (t) => {
       await t.open()
-      const li = t.$("@seven-1200").locator("li").first()
-      t.eq(
-        await li.evaluate((e) => [
-          getComputedStyle(e).outlineStyle,
-          getComputedStyle(e).outlineWidth,
-        ]),
-        ["solid", "1px"],
-        "선"
+      const lines = await dividers(t, "@seven-1200")
+      t.ok(lines.v.length === 5 && lines.h.length === 3, "선 수")
+      const text = await t.page.evaluate(() => {
+        const d = document.createElement("div")
+        d.style.color = "CanvasText"
+        document.body.append(d)
+        const c = getComputedStyle(d).color
+        d.remove()
+        return c
+      })
+      t.ok(
+        [...lines.v, ...lines.h].every((l) => l.color === text),
+        "CanvasText"
       )
     }),
+    "W2 D2 52 칸 사이는 구분선 — 양 끝이 판 안 여백(--card-p)만큼 띄어 바깥 테두리와 닿지 않음 · 1 · 2 · 4열(일곱 칸) · 세 밀도":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const p = SZ[d]["card-p"]
+          for (const [id, cols, v, h] of [
+            ["seven-1200", 4, 5, 3],
+            ["seven-560", 2, 3, 5],
+            ["seven-559", 1, 0, 6],
+          ]) {
+            t.eq(await colsOf(t, `@${id}`), cols, `${d} ${id} 열`)
+            const l = await dividers(t, `@${id}`)
+            t.eq(
+              [l.v.length, l.h.length],
+              [v, h],
+              `${d} ${id} 세로 ${v} · 가로 ${h}(줄의 첫 칸 · 첫 줄은 없음)`
+            )
+            // 선의 끝은 바깥 테두리에서 --card-p 이상 떨어짐(닿지 않음) · 가장자리 칸의 선은 꼭 --card-p
+            for (const [k, ls] of [
+              ["세로", l.v],
+              ["가로", l.h],
+            ]) {
+              if (!ls.length) continue
+              t.ok(
+                ls.every((x) => x.ends >= p - 0.6 && x.len > 0),
+                `${d} ${id} ${k}선 끝 ↔ 바깥 테두리 ${ls.map((x) => x.ends)}`
+              )
+              t.near(
+                Math.min(...ls.map((x) => x.ends)),
+                p,
+                0.6,
+                `${d} ${id} ${k}선 가장자리 띄움`
+              )
+            }
+          }
+        }
+      },
   },
 }
 
