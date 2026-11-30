@@ -23,6 +23,7 @@ import { LAYERS } from "../parts/layers"
 import { PARTS } from "../parts/registry"
 import {
   AUDIENCE,
+  CRITERIA_REFS,
   DENSITY_NAMES,
   DENSITY_ROWS,
   DEPRECATE,
@@ -32,6 +33,12 @@ import {
   LAYOUT_RULES,
   MOTION_ROWS,
   NEW_PART,
+  PALETTE_NEW_BRAND,
+  PALETTE_NEW_ROLE,
+  PALETTE_RULES,
+  PART_PICK,
+  PART_QUESTIONS,
+  PART_SOURCES,
   PRINCIPLES,
   RADIUS_ROWS,
   ROLE_GROUPS,
@@ -381,7 +388,7 @@ export default function GuidePage() {
         <p className="m-0 text-sm">
           굳힌 테마 둘(웹 · 어드민)과 라이트 · 다크를 바꿔 봅니다. 아래 값은
           그려진 칸에서 읽은 색입니다. 다른 앱은 씨앗 색 하나로 라이트 · 다크 한
-          벌을 만듭니다(6절).
+          벌을 만듭니다(6절 · 정한 기준과 넓히는 법은 7절).
         </p>
         <ThemePreview groups={ROLE_GROUPS} />
       </Section>
@@ -503,6 +510,93 @@ export default function GuidePage() {
             <CodeBlock lang={c.lang}>{c.code}</CodeBlock>
           </div>
         ))}
+      </Section>
+
+      <Section id="criteria">
+        <p className="m-0 text-sm">
+          부품과 팔레트를 무엇에 기대어 정했는지, 모자랄 때 어떤 순서로
+          넓히는지입니다. 정할 때마다 같은 순서를 밟아 근거 없는 값이 들어오지
+          않게 합니다.
+        </p>
+
+        <h3 className={H3}>부품 — 어디서 가져왔나</h3>
+        <table className={TABLE} data-testid="part-sources">
+          <thead>
+            <tr>
+              <th scope="col">무엇</th>
+              <th scope="col">따른 곳</th>
+              <th scope="col">풀이</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PART_SOURCES.map((r) => (
+              <tr key={r.what}>
+                <td>{r.what}</td>
+                <td className="font-semibold">{r.from}</td>
+                <td>{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h3 className={H3}>부품을 고른 기준</h3>
+        <div data-testid="part-pick">
+          <BulletList items={PART_PICK} />
+        </div>
+
+        <h3 className={H3}>새 부품이 필요할 때 — 묻는 순서</h3>
+        <div data-testid="part-questions">
+          <NumberList items={PART_QUESTIONS} />
+        </div>
+        <p className="m-0 text-sm">
+          어디서 먼저 만드는지(디자인 시스템 먼저 · 급하면 프로젝트에서 만들고
+          역반영)는{" "}
+          <a href="#new-part" className="underline">
+            {titleOf("new-part")}
+          </a>
+          에 있습니다.
+        </p>
+
+        <h3 className={H3}>팔레트 — 씨앗 색에서 역할 색을 뽑는 규칙</h3>
+        <div data-testid="palette-rules">
+          <BulletList items={PALETTE_RULES} mark="none" />
+        </div>
+        <p className="m-0 text-sm">
+          테마는 넷입니다 — 굳힌 테마 대런 웹 · 대런 어드민 × 라이트 · 다크(
+          <a href="#theme" className="underline">
+            {titleOf("theme")}
+          </a>
+          에서 바꿔 봄). 다른 앱은 씨앗 색 하나로 뽑은 테마를 씁니다.
+        </p>
+
+        <h3 className={H3}>팔레트 넓히기 — 새 브랜드 색</h3>
+        <div className="grid gap-2" data-testid="palette-new-brand">
+          <NumberList items={PALETTE_NEW_BRAND.steps} />
+          <CodeBlock lang={PALETTE_NEW_BRAND.lang}>
+            {PALETTE_NEW_BRAND.code}
+          </CodeBlock>
+        </div>
+
+        <h3 className={H3}>팔레트 넓히기 — 새 역할 색</h3>
+        <div className="grid gap-2" data-testid="palette-new-role">
+          <p className="m-0 text-sm">{PALETTE_NEW_ROLE.when}</p>
+          <NumberList items={PALETTE_NEW_ROLE.steps} />
+        </div>
+
+        <p
+          className="m-0 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] [overflow-wrap:anywhere] text-[var(--muted)]"
+          data-testid="criteria-refs"
+        >
+          근거 줄:{" "}
+          {CRITERIA_REFS.map((r, i) => (
+            <span key={`${r.file}:${r.line}`} data-ref={`${r.file}:${r.line}`}>
+              {i > 0 && " · "}
+              <code>
+                {r.file}:{r.line}
+              </code>
+            </span>
+          ))}
+        </p>
       </Section>
 
       <Section id="new-part">
