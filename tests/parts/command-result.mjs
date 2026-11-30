@@ -1,5 +1,6 @@
 // 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 시험 줄 · UC-66 · UC-라-04 · 08
 import { axe } from "../axe.mjs"
+import { SZ } from "../lib.mjs"
 
 const text = (t, s = "slot") =>
   t.$(`[data-testid="${s}"] .kui-alert-title`).textContent()
@@ -16,6 +17,23 @@ export default [
   {
     slug: "command-result",
     tests: {
+      "W2 D2 66 실패의 다시 시도는 얇은 단추(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            await t.$("@fail").click()
+            const r = t.$('[data-testid="slot"] [data-slot="retry-button"]')
+            await r.waitFor()
+            t.eq(await r.getAttribute("data-size"), "sm", `${d} sm`)
+            const box = await t.box(r)
+            t.near(box.h, SZ[d]["c-h-sm"], 0.5, `${d} 높이`)
+            t.eq(
+              await r.evaluate((e) => getComputedStyle(e).paddingLeft),
+              `${SZ[d]["c-px-sm"]}px`,
+              `${d} 옆 여백`
+            )
+          }
+        },
       "성공 — 65 성공 꼴로 같은 자리에 남음(저절로 사라지지 않음)": async (
         t
       ) => {

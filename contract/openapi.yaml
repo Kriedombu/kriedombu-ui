@@ -2750,6 +2750,7 @@ x-kui:
         onRetry: { type: "() => void | Promise<unknown>", required: true }
         label: { type: "string", required: false }
         variant: { type: "\"outline\" | \"primary\"", required: false, default: "\"outline\"" }
+        size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
     RouteAnnouncer:
       entry: "./next"
       source: "components/next/route-announcer.tsx"
