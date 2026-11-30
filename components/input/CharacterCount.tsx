@@ -4,6 +4,7 @@
 import { useEffect, useRef } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
+import { counter, type CountBy } from "../core/count-text.ts"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 
 export type CountProps = {
@@ -12,18 +13,19 @@ export type CountProps = {
   countMax?: number
   /** 한도에서 막는다 */
   maxLength?: number
-  /** 세는 법(서버와 맞출 때) — 보이는 수와 막음이 함께 따른다 */
-  countBy?: (v: string) => number
+  /**
+   * 세는 법(서버와 맞출 때) — 보이는 수와 막음이 함께 따른다. "utf16"(기본 — 브라우저 maxlength와 같음) ·
+   * "codepoint"(코드 포인트) · "grapheme"(보이는 글자 — 👍🏽 · 🇰🇷 · 가족 그림이 1) · 함수(W2 D2 23)
+   */
+  countBy?: CountBy
 }
-
-const length = (v: string) => v.length
 
 export function isOverCount(
   text: string,
-  { showCount, countMax, maxLength, countBy = length }: CountProps
+  { showCount, countMax, maxLength, countBy }: CountProps
 ) {
   const max = countMax ?? maxLength
-  return Boolean(showCount) && max !== undefined && countBy(text) > max
+  return Boolean(showCount) && max !== undefined && counter(countBy)(text) > max
 }
 
 export function CharacterCount({
@@ -31,7 +33,7 @@ export function CharacterCount({
   text,
   countMax,
   maxLength,
-  countBy = length,
+  countBy,
   say,
 }: Omit<CountProps, "showCount"> & {
   id: string
@@ -39,7 +41,7 @@ export function CharacterCount({
   say: (text: string) => void
 }) {
   const copy = useCopy()
-  const n = countBy(text)
+  const n = counter(countBy)(text)
   const max = countMax ?? maxLength
   const over = max !== undefined && n > max
   const was = useRef(over)

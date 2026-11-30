@@ -9,6 +9,7 @@ import { ChevronRight } from "lucide-react"
 import { useEffect, useSyncExternalStore } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
+import { graphemes } from "../core/count-text.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type Crumb = { label: string; href?: string }
@@ -58,15 +59,8 @@ export function SetCrumb({ label }: { label: string }) {
 
 /** 그림 글자 n개까지 + 「…」 */
 export function clipText(text: string, max: number) {
-  const seg = [
-    ...new Intl.Segmenter("ko", { granularity: "grapheme" }).segment(text),
-  ]
-  return seg.length > max
-    ? seg
-        .slice(0, max)
-        .map((s) => s.segment)
-        .join("") + "…"
-    : text
+  const seg = graphemes(text)
+  return seg.length > max ? seg.slice(0, max).join("") + "…" : text
 }
 
 export function Breadcrumb({

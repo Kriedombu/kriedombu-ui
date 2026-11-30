@@ -350,7 +350,7 @@ export default function FieldDemo() {
           data-testid="limit"
           label="다섯 글자까지"
           maxLength={5}
-          countBy={(v) => [...v].length}
+          countBy="codepoint"
           value={limited}
           onChange={setLimited}
         />

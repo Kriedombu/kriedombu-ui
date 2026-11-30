@@ -1836,7 +1836,7 @@ x-kui:
         showCount: { type: "boolean", required: false }
         countMax: { type: "number", required: false }
         maxLength: { type: "number", required: false }
-        countBy: { type: "(v: string) => number", required: false }
+        countBy: { type: "CountBy", required: false }
         onBlur: { type: "() => void", required: false }
         onFocus: { type: "() => void", required: false }
         autoFocus: { type: "boolean", required: false }
@@ -3228,7 +3228,7 @@ x-kui:
         showCount: { type: "boolean", required: false }
         countMax: { type: "number", required: false }
         maxLength: { type: "number", required: false }
-        countBy: { type: "(v: string) => number", required: false }
+        countBy: { type: "CountBy", required: false }
         onBlur: { type: "() => void", required: false }
         onFocus: { type: "() => void", required: false }
         autoFocus: { type: "boolean", required: false }

@@ -150,6 +150,51 @@ export default {
       t.eq(await count(t, "by"), "3 / 3", "수")
       t.eq(await count(t, "default-by"), "2 / 10", "기본")
     },
+    "세는 법 셋 — 👍🏽 · 가족 · 🇰🇷 · 풀어 쓴 한글(W2 D2 23)": async (t) => {
+      await t.open()
+      // [글, 보이는 글자, 코드 포인트, UTF-16]
+      for (const [v, g, cp, u] of [
+        ["👍🏽", 1, 2, 4],
+        ["👨‍👩‍👧", 1, 5, 8],
+        ["🇰🇷", 1, 2, 4],
+        ["한글".normalize("NFD"), 2, 6, 6],
+        ["한글", 2, 2, 2],
+      ]) {
+        await control(t, "by").fill("")
+        await control(t, "by").fill(v)
+        t.eq(await count(t, "by"), `${g} / 3`, `${v} 보이는 글자`)
+        await control(t, "by-cp").fill("")
+        if (cp <= 4) {
+          await control(t, "by-cp").fill(v)
+          t.eq(await count(t, "by-cp"), `${cp} / 4`, `${v} 코드 포인트`)
+        }
+        await control(t, "default-by").fill(v)
+        t.eq(await count(t, "default-by"), `${u} / 10`, `${v} UTF-16`)
+      }
+    },
+    "한도 — 이은 그림 글자 · 풀어 쓴 한글을 중간에서 자르지 않음(W2 D2 23)":
+      async (t) => {
+        await t.open()
+        // 코드 포인트 4까지 — 넘치는 글자 묶음은 통째로 뺀다
+        for (const [typed, kept] of [
+          ["a🇰🇷👍🏽", "a🇰🇷"],
+          ["ab👨‍👩‍👧", "ab"],
+          ["한글".normalize("NFD"), "한".normalize("NFD")],
+          ["a👍🏽🇰🇷", "a👍🏽"],
+        ]) {
+          await control(t, "by-cp").fill("")
+          await control(t, "by-cp").fill(typed)
+          t.eq(
+            await control(t, "by-cp").inputValue(),
+            kept,
+            `코드 포인트 ${JSON.stringify(typed)}`
+          )
+        }
+        // 보이는 글자 3까지
+        await control(t, "by").fill("")
+        await control(t, "by").fill("a👨‍👩‍👧🇰🇷👍🏽b")
+        t.eq(await control(t, "by").inputValue(), "a👨‍👩‍👧🇰🇷", "보이는 글자")
+      },
     "UC-23-07 조합 중 숫자": async (t) => {
       await t.open()
       const el = control(t, "over")

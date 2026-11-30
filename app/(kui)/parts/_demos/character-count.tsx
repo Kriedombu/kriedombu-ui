@@ -64,19 +64,30 @@ export default function CharacterCountDemo() {
           />
         </div>
       </Section>
-      <Section id="count-by" title="세는 법">
+      <Section
+        id="count-by"
+        title="세는 법"
+        note="보이는 글자(grapheme) — 👍🏽 · 👨‍👩‍👧 · 🇰🇷 · 풀어 쓴 한글 한 음절이 모두 1 / 코드 포인트(codepoint) — 👍🏽 2 · 🇰🇷 2 · 가족 5 / 기본(UTF-16 — 브라우저 maxlength와 같음) — 🍊 2 · 👍🏽 4 · 가족 8. 서버가 세는 법에 맞춰 고른다"
+      >
         <Field
           data-testid="by"
-          label="그림 글자 하나로"
+          label="보이는 글자로(grapheme)"
           showCount
           maxLength={3}
-          countBy={(v) => [...v].length}
+          countBy="grapheme"
           value={c}
           onChange={setC}
         />
         <Field
+          data-testid="by-cp"
+          label="코드 포인트로(codepoint)"
+          showCount
+          maxLength={4}
+          countBy="codepoint"
+        />
+        <Field
           data-testid="default-by"
-          label="기본(그림 글자 둘)"
+          label="기본(UTF-16 — 그림 글자 둘)"
           showCount
           countMax={10}
           defaultValue="🍊"
