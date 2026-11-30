@@ -1,19 +1,30 @@
-// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3)
+// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
 // 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
 // 서버 컴포넌트에서도 그린다
 import { Children, type ReactNode } from "react"
 
+import {
+  ProductCardVariantScope,
+  type ProductCardVariant,
+} from "../card/card-variant.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type CardGridProps = DomProps & {
   /** sm 작게 · md 보통 · lg 크게 */
   size?: "sm" | "md" | "lg"
+  /** 안의 50 ProductCard 꼴 — 격자 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
+  cardVariant?: ProductCardVariant
   /** 카드마다 항목 하나(li로 감싼다) */
   children: ReactNode
 }
 
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
-export function CardGrid({ size = "md", children, ...rest }: CardGridProps) {
+export function CardGrid({
+  size = "md",
+  cardVariant = "flush",
+  children,
+  ...rest
+}: CardGridProps) {
   return (
     <div
       {...domProps(rest)}
@@ -21,12 +32,14 @@ export function CardGrid({ size = "md", children, ...rest }: CardGridProps) {
       data-size={size}
       className="kui-grid-box"
     >
-      <ul className="kui-card-grid" data-size={size}>
-        {Children.toArray(children).map((c, i) => (
-          <li key={i} data-size={size} className="kui-card-grid-item">
-            {c}
-          </li>
-        ))}
+      <ul className="kui-card-grid" data-size={size} data-card={cardVariant}>
+        <ProductCardVariantScope value={cardVariant}>
+          {Children.toArray(children).map((c, i) => (
+            <li key={i} data-size={size} className="kui-card-grid-item">
+              {c}
+            </li>
+          ))}
+        </ProductCardVariantScope>
       </ul>
     </div>
   )

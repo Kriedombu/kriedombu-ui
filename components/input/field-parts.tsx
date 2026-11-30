@@ -13,10 +13,10 @@ const MarkContext = createContext<RequiredMark>("asterisk")
 export const RequiredMarkProvider = MarkContext.Provider
 export const useRequiredMark = () => useContext(MarkContext)
 
-/** 칸 종류별 최대 폭(명세 20 0-8 — W2 판정 8). full은 부모의 100% */
-export type FieldWidth = "full" | "short" | "medium" | "long" | "multiline"
+/** 칸 폭 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 칸 사이 틈(--kui-k)을 넣고 셈해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
+export type FieldWidth = "full" | "half" | "quarter"
 export type FieldWidthProps = {
-  /** 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640. 부모가 더 좁으면 부모 폭 */
+  /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 폭 기준. 부모가 400 아래면 1/1. 폼 칸 묶음(FormFrame · FormSection · EditableSection 칸 자리) 안에서는 이어진 칸이 한 줄에 나란히 */
   width?: FieldWidth
 }
 

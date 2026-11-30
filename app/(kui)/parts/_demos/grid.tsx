@@ -1,4 +1,4 @@
-import { CardGrid, Columns, Container, Split } from "kriedombu-ui"
+import { CardGrid, Columns, Container, ProductCard, Split } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
@@ -55,6 +55,25 @@ export default function GridDemo() {
           </Wide>
         </Section>
       ))}
+      <Section
+        id="card-variant"
+        title="카드 꼴과 격자 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75(W2 판정 4-3)"
+      >
+        <div style={{ display: "grid", gap: 24 }}>
+          {(["flush", "inset"] as const).map((v) => (
+            <CardGrid key={v} size="sm" cardVariant={v} data-testid={`cv-${v}`}>
+              {Array.from({ length: 8 }, (_, i) => (
+                <ProductCard
+                  key={i}
+                  href={`#cv-${v}-${i + 1}`}
+                  name={`${v} 상품 ${i + 1}`}
+                  photo={{ src: null }}
+                />
+              ))}
+            </CardGrid>
+          ))}
+        </div>
+      </Section>
       <Section id="few" title="카드 두 장 — 늘어나지 않음">
         <CardGrid data-testid="few">
           <Card n={1} />

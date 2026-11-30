@@ -4,6 +4,7 @@ import {
   addressCheck,
   atParent,
   begin,
+  checkWidth,
   destinationCheck,
   fieldWidth,
   hydrated,
@@ -25,18 +26,43 @@ export default {
   path: "/screens/admin/products/new",
   tests: {
     ...stateTests(),
-    "W2 판정 8 판매가 칸 224(짧은 값 · 판이 좁으면 판 폭 · 20:20)": async (
-      t
-    ) => {
-      await begin(t)
-      for (const w of [1280, 360]) {
-        await t.page.setViewportSize({ width: w, height: 900 })
-        await t.open()
-        const f = await fieldWidth(t, '[data-testid="sale"]', "판매가")
-        t.eq(f.w, Math.min(224, f.slot), `${w} 판매가`)
-      }
-    },
-    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 옆칸(부모 800) · 칸은 부모 560부터 두 칸":
+    "W2 판정 5-1 칸 폭 — 상품 이름 1/2 · 상품 코드 1/4 · 분류 1/4(한 줄) · 설명 1/1 · 판매가 1/4(옆칸이 400 아래면 1/1) · 20 0-1":
+      async (t) => {
+        await begin(t)
+        for (const [w, layout] of [
+          [1280, undefined],
+          [1280, "one"],
+          [360, undefined],
+        ]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          await t.open(layout ? { layout } : {})
+          const at = `${w} ${layout ?? "two"}`
+          const got = {}
+          for (const [label, want] of [
+            ["상품 이름", "half"],
+            ["상품 코드", "quarter"],
+            ["분류", "quarter"],
+            ["설명", "full"],
+          ]) {
+            got[label] = await fieldWidth(t, '[data-testid="basic"]', label)
+            checkWidth(t, got[label], want, `${at} ${label}`)
+          }
+          const one = got["상품 이름"].slot >= 400
+          for (const label of ["상품 코드", "분류"])
+            t.eq(
+              Math.abs(got[label].top - got["상품 이름"].top) < 0.5,
+              one,
+              `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(묶음 400 아래)"}`
+            )
+          checkWidth(
+            t,
+            await fieldWidth(t, '[data-testid="sale"]', "판매가"),
+            "quarter",
+            `${at} 판매가`
+          )
+        }
+      },
+    "UC-등록r-01 두 열(기본) — 머리 오른쪽 [취소][저장] · 본문 + 옆칸(부모 800) · 칸은 묶음 400부터 한 줄(이름 1/2 · 코드 1/4 · 분류 1/4)":
       async (t) => {
         await begin(t)
         await t.open()
@@ -50,17 +76,19 @@ export default {
         )
         await atParent(t, `${FORM} [data-slot="split"]`, 800)
         t.near((await box(t, '[data-testid="sale"]')).width, 320, 1, "옆칸 320")
-        await atParent(t, '[data-testid="basic"] [data-slot="columns"]', 560)
+        // 칸 묶음(FormSection) 400부터 이름 · 코드 · 분류가 한 줄, 399는 한 칸씩(W2 판정 5-1)
+        const GROUP = '[data-testid="basic"] [data-slot="form-section"]'
+        await atParent(t, GROUP, 400)
         const [n, c] = [
           await box(t, 'input[name="name"]'),
           await box(t, 'input[name="code"]'),
         ]
-        t.near(n.y, c.y, 1, "560 두 칸")
-        await atParent(t, '[data-testid="basic"] [data-slot="columns"]', 559)
+        t.near(n.y, c.y, 1, "400 한 줄")
+        await atParent(t, GROUP, 399)
         t.ok(
           (await box(t, 'input[name="code"]')).y >
             (await box(t, 'input[name="name"]')).y,
-          "559 한 칸"
+          "399 한 칸씩"
         )
       },
     "UC-등록r-02 · 05 70-5 한 열 560 — 단추가 맨 아래 왼쪽, 보조 왼쪽 · 주 오른쪽":

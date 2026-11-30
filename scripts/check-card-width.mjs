@@ -8,7 +8,7 @@
 //       시험이 브라우저 안에서 정함(앱 코드는 그대로 — 견본이 고정 폭 상자에 격자를 둔 곳도 잰다)
 //   격자마다 —
 //   ① 열 수 = max(1, ⌊(P + 16) / (최소 + 16)⌋) ② 칸 폭 = (P − 16(n − 1)) / n(끝까지 채움 · ±0.5) — 칸이 최소보다 좁지 않음
-//   ③ 열 사이 16 ④ 칸 안의 카드가 칸 폭을 채움(±0.5)
+//   ③ 열 사이 16(카드 꼴 inset이면 12 — W2 판정 4-3 「안쪽 여백 둘레 둘꺼면 카드 gap을 줄여야」 · 격자 data-card) ④ 칸 안의 카드가 칸 폭을 채움(±0.5)
 // 환경: ONLY=slug,… · KUI_BASE
 import { chromium } from "playwright"
 
@@ -21,7 +21,8 @@ const MIN = (size, P) =>
       ? { sm: 150, md: 200, lg: 212 }[size]
       : { sm: 150, md: 200, lg: 240 }[size]
 const PARENTS = [1168, 928, 788, 640, 500, 328, 480, 481, 639, 1023, 1024]
-const GAP = 16
+// 열 사이 — 격자의 카드 꼴(data-card)마다(W2 판정 4-3 · 명세 40 94)
+const GAPS = { flush: 16, inset: 12 }
 const VIEWPORTS = [320, 360, 768, 1024, 1280]
 
 const only = process.env.ONLY?.split(",").filter(Boolean)
@@ -82,6 +83,7 @@ try {
                 ul.closest("section[id]")?.id ??
                 "",
               size: ul.dataset.size,
+              card: ul.dataset.card,
               P: ul.clientWidth,
               items: lis.length,
               cols: first.length,
@@ -104,6 +106,11 @@ try {
         measured++
         const at = `${slug} [${g.id || "격자"}] ${g.size} · ${how} · 부모 ${g.P.toFixed(1)}`
         const m = MIN(g.size, g.P)
+        const GAP = GAPS[g.card]
+        if (GAP === undefined) {
+          bad.push(`${at} — 카드 꼴 「${g.card}」을 모름`)
+          continue
+        }
         const n = Math.max(
           1,
           Math.floor((g.P + GAP) / (Math.min(m, g.P) + GAP))

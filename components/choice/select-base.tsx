@@ -39,7 +39,7 @@ type Props = {
   /** 칸에 보일 글 — 비면 자리글 */
   text: string
   placeholder?: string
-  width?: "fit" | Exclude<FieldWidth, "multiline">
+  width?: "fit" | FieldWidth
 }
 
 export function SelectBase({

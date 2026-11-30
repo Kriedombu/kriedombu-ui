@@ -518,7 +518,11 @@
     }
   }
 
-  /* 50 ProductCard — 테두리 · 바탕 · 안 여백 없음. 링크 구역이 남는 높이를 가져 같은 줄의 값 줄이 맞는다. 사진의 틀 · 자리표시는 89(photo.css)
+  /* 50 ProductCard — 옅은 테두리 꼴 둘(W2 판정 4-3 · 9차 시안 값): 선 1px separator(48 Panel과 같은 읽는 판 선) · 모서리 --card-r · 바탕 surface.
+     flush(기본) 사진은 선 안쪽 위 끝까지(위 두 모서리 = 모서리 − 1 · 아래 모서리 없음) · 안쪽 여백은 글 쪽만(정보 · 값 구역 좌우 --card-p · 아래 --card-p).
+     inset 안쪽 여백 둘레 --card-p · 사진도 안쪽(사진 모서리는 89 그대로 --card-r × 0.75).
+     올림은 선이 separator → border(한 단계 진한 선) + 이름 밑줄 — 링크 구역에 올렸을 때만. :has()를 쓰지 않으려고 링크의 ::after가 카드 선 위에 겹쳐 그린다.
+     링크 구역이 남는 높이를 가져 같은 줄의 값 줄이 맞는다. 사진의 틀 · 자리표시는 89(photo.css)
      배지는 사진 안 오른쪽 위(위 8 · 오른쪽 8)에 세로로 쌓고(사이 4) 누름을 받지 않는다 — 누르면 밑의 사진(링크)으로 감(W2 판정 2).
      링크 구역 ↔ 값 구역(규격 → 가격)은 정보 글줄 사이와 같은 4 — 카드 줄 사이(격자 16 — W2 판정 4-2)보다 뚜렷이 좁게(W2 판정 2-1) */
   .kui-product {
@@ -529,6 +533,37 @@
     box-sizing: border-box;
     height: 100%;
     min-width: 0;
+    border: 1px solid var(--separator);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+  }
+  .kui-product[data-variant="flush"] {
+    padding-block-end: var(--kui-card-p);
+  }
+  .kui-product[data-variant="flush"] .kui-product-info,
+  .kui-product[data-variant="flush"] .kui-product-buy {
+    padding-inline: var(--kui-card-p);
+  }
+  .kui-product[data-variant="flush"] .kui-product-link,
+  .kui-product[data-variant="flush"] [data-slot="photo"] {
+    border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px)
+      0 0;
+  }
+  .kui-product[data-variant="inset"] {
+    padding: var(--kui-card-p);
+  }
+  .kui-product-link::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid transparent;
+    border-radius: var(--kui-card-r);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .kui-product-link:hover::after {
+      border-color: var(--border);
+    }
   }
   .kui-card-grid-item > .kui-product {
     display: grid;
@@ -598,6 +633,12 @@
     gap: var(--kui-space-1);
     max-width: calc(100% - 2 * var(--kui-space-2));
     pointer-events: none;
+  }
+  /* inset은 사진이 안쪽 여백만큼 들어와 있어 배지도 그만큼 — 사진 오른쪽 위에서 8 그대로 */
+  .kui-product[data-variant="inset"] .kui-product-badges {
+    top: calc(var(--kui-card-p) + var(--kui-space-2));
+    inset-inline-end: calc(var(--kui-card-p) + var(--kui-space-2));
+    max-width: calc(100% - 2 * var(--kui-card-p) - 2 * var(--kui-space-2));
   }
   .kui-product-badges:empty {
     display: none;
@@ -1034,9 +1075,12 @@
     gap: var(--kui-card-p);
     min-width: 0;
   }
+  /* 칸 자리 — 폼 칸 묶음(네 칸 격자 · 칸 폭 half · quarter가 나란히 — input.css 폼 틀 · W2 판정 5-1) */
   .kui-edit-fields {
-    display: flex;
-    flex-direction: column;
+    container: kui-fields / inline-size;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
     gap: var(--kui-k);
     min-width: 0;
   }

@@ -1,4 +1,12 @@
 // 50 ProductCard — 명세 40의 시험 줄과 유즈케이스
+import { RADIUS } from "../../components/tokens/source.mjs"
+import { SZ } from "../lib.mjs"
+
+const DENS = [
+  ["compact", 0],
+  ["regular", 1],
+  ["roomy", 2],
+]
 
 const tab = (t) =>
   t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
@@ -8,17 +16,16 @@ export default [
   {
     slug: "product-card",
     tests: {
-      "UC-50-01 사진 · 이름을 누르면 상세로 · 진짜 a · 카드에 테두리 · 바탕 · 안 여백 0":
+      "UC-50-01 사진 · 이름을 누르면 상세로 · 진짜 a · 카드는 옅은 테두리(flush 기본 — W2 판정 4-3)":
         async (t) => {
           await t.open()
           const card = "@box"
-          t.eq(await t.css(card, "border-top-width"), "0px", "테두리")
+          t.eq(await t.css(card, "border-top-width"), "1px", "테두리")
           t.eq(
-            await t.css(card, "background-color"),
-            "rgba(0, 0, 0, 0)",
-            "바탕"
+            await t.$(card).getAttribute("data-variant"),
+            "flush",
+            "기본 꼴 flush"
           )
-          t.eq(await t.css(card, "padding-top"), "0px", "안 여백")
           const link = t.$(card).locator("a").first()
           t.eq(await link.getAttribute("href"), "#p-box", "진짜 a")
           await t.$(card).locator('[data-slot="photo"]').click()
@@ -306,6 +313,197 @@ export default [
             "none",
             "빈 배지 칸 없음"
           )
+        },
+      "W2 판정 4-3 꼴 둘 — 선 separator · 모서리 --card-r · 바탕 surface · flush 사진 위 끝까지(여백은 글 쪽만) · inset 여백 둘레(사진도 안쪽) · 세 밀도":
+        async (t) => {
+          for (const [d, i] of DENS) {
+            await t.open({ density: d })
+            const p = SZ[d]["card-p"]
+            for (const [s, v] of [
+              ["@box", "flush"],
+              ["@in-box", "inset"],
+              ["@solo-flush", "flush"],
+              ["@solo-inset", "inset"],
+            ]) {
+              const m = await t.$(s).evaluate((c) => {
+                const probe = (v) => {
+                  const e = document.createElement("i")
+                  e.style.color = `var(${v})`
+                  c.append(e)
+                  const out = getComputedStyle(e).color
+                  e.remove()
+                  return out
+                }
+                const cs = getComputedStyle(c)
+                const R = (x) => x.getBoundingClientRect()
+                const cr = R(c)
+                const ph = c.querySelector('[data-slot="photo"]')
+                const pr = R(ph)
+                const ps = getComputedStyle(ph)
+                const name = R(c.querySelector(".kui-product-name"))
+                const kids = [...c.querySelectorAll(".kui-product-buy > *")]
+                  .filter((k) => R(k).height > 0)
+                  .map((k) => R(k).bottom)
+                return {
+                  r: parseFloat(cs.getPropertyValue("--kui-card-r")),
+                  variant: c.getAttribute("data-variant"),
+                  border: [cs.borderTopWidth, cs.borderTopColor],
+                  sep: probe("--separator"),
+                  surface: probe("--surface"),
+                  bg: cs.backgroundColor,
+                  radius: cs.borderTopLeftRadius,
+                  photo: {
+                    top: pr.top - cr.top,
+                    left: pr.left - cr.left,
+                    right: cr.right - pr.right,
+                    radius: [
+                      ps.borderTopLeftRadius,
+                      ps.borderTopRightRadius,
+                      ps.borderBottomLeftRadius,
+                    ],
+                  },
+                  nameLeft: name.left - cr.left,
+                  bottom: cr.bottom - Math.max(...kids),
+                }
+              })
+              const at = `${d} ${s}`
+              // 모서리 토큰은 견본 쪽의 모서리 단계(base · up)를 따른다 — 그 쪽의 --kui-card-r 값이 단계 표의 하나인지도 본다
+              const r = m.r
+              t.ok(
+                [RADIUS.base, RADIUS.up].some((x) => x["card-r"][i] === r),
+                `${at} --card-r ${r}이 밀도 ${d}의 모서리 단계 값`
+              )
+              t.eq(m.variant, v, `${at} 꼴`)
+              t.eq(m.border, ["1px", m.sep], `${at} 선 separator 1`)
+              t.eq(m.bg, m.surface, `${at} 바탕 surface`)
+              t.eq(m.radius, `${r}px`, `${at} 모서리 --card-r`)
+              if (v === "flush") {
+                t.near(m.photo.top, 1, 0.5, `${at} 사진 위 끝까지(선 안쪽)`)
+                t.near(m.photo.left, 1, 0.5, `${at} 사진 왼쪽 끝까지`)
+                t.near(m.photo.right, 1, 0.5, `${at} 사진 오른쪽 끝까지`)
+                t.eq(
+                  m.photo.radius,
+                  [`${r - 1}px`, `${r - 1}px`, "0px"],
+                  `${at} 사진 위 모서리 = 모서리 − 1 · 아래 없음`
+                )
+              } else {
+                t.near(m.photo.top, 1 + p, 0.5, `${at} 사진 위 여백 --card-p`)
+                t.near(m.photo.left, 1 + p, 0.5, `${at} 사진 왼쪽 여백`)
+                t.near(m.photo.right, 1 + p, 0.5, `${at} 사진 오른쪽 여백`)
+                t.eq(
+                  m.photo.radius,
+                  Array(3).fill(`${r * 0.75}px`),
+                  `${at} 사진 모서리 89 그대로(--card-r × 0.75)`
+                )
+              }
+              t.near(m.nameLeft, 1 + p, 0.5, `${at} 글 왼쪽 여백 --card-p`)
+              t.near(m.bottom, 1 + p, 0.5, `${at} 아래 여백 --card-p`)
+            }
+          }
+        },
+      "W2 판정 4-3 올림 — 링크 구역에 올리면 선이 separator → border · 값 구역에 올리면 그대로 · 두 꼴":
+        async (t) => {
+          await t.open()
+          for (const s of ["@box", "@in-box"]) {
+            const line = () =>
+              t.$(s).evaluate((c) => {
+                const e = document.createElement("i")
+                e.style.color = "var(--border)"
+                c.append(e)
+                const border = getComputedStyle(e).color
+                e.remove()
+                const a = c.querySelector(".kui-product-link")
+                const after = getComputedStyle(a, "::after")
+                const ar = c.getBoundingClientRect()
+                return {
+                  color: after.borderTopColor,
+                  width: after.borderTopWidth,
+                  border,
+                  // 겹친 선이 카드 선 자리 그대로(-1 · 카드 테두리 상자) — 테두리 상자 폭으로 견줌(box-sizing에 따라 width가 다름)
+                  box: ["width", "height"].map(
+                    (k) =>
+                      parseFloat(after[k]) +
+                      (after.boxSizing === "border-box"
+                        ? 0
+                        : 2 * parseFloat(after.borderTopWidth)) -
+                      (k === "width" ? ar.width : ar.height)
+                  ),
+                }
+              })
+            await t.page.mouse.move(0, 0)
+            const calm = await line()
+            t.eq(calm.color, "rgba(0, 0, 0, 0)", `${s} 평소 겹친 선 없음`)
+            await t.$(s).locator('[data-slot="photo"]').hover()
+            await t.page.waitForFunction(
+              (q) =>
+                getComputedStyle(
+                  document.querySelector(`${q} .kui-product-link`),
+                  "::after"
+                ).borderTopColor !== "rgba(0, 0, 0, 0)",
+              `[data-testid="${s.slice(1)}"]`
+            )
+            const up = await line()
+            t.eq(
+              [up.color, up.width],
+              [up.border, "1px"],
+              `${s} 올림 선 border`
+            )
+            t.ok(
+              Math.abs(up.box[0]) < 0.5 && Math.abs(up.box[1]) < 0.5,
+              `${s} 겹친 선 = 카드 테두리 상자 ${up.box}`
+            )
+            await t.$(s).locator('[data-testid="price"]').hover()
+            await t.page.waitForFunction(
+              (q) =>
+                getComputedStyle(
+                  document.querySelector(`${q} .kui-product-link`),
+                  "::after"
+                ).borderTopColor === "rgba(0, 0, 0, 0)",
+              `[data-testid="${s.slice(1)}"]`
+            )
+          }
+        },
+      "W2 판정 4-3 배지 — 두 꼴 모두 사진 안 오른쪽 위 8 · flush는 사진 둥근 모서리 · 카드 선과 겹치지 않음 · 세 밀도 · 모서리 up":
+        async (t) => {
+          for (const [d] of DENS)
+            for (const radius of ["base", "up"]) {
+              await t.open({ density: d, radius })
+              for (const s of ["@box", "@in-box", "@solo-flush"]) {
+                const m = await t.$(s).evaluate((c) => {
+                  const R = (x) => x.getBoundingClientRect()
+                  const ph = c.querySelector('[data-slot="photo"]')
+                  const pr = R(ph)
+                  const rad = parseFloat(
+                    getComputedStyle(ph).borderTopRightRadius
+                  )
+                  const b = R(c.querySelector(".kui-product-badges > *"))
+                  const cr = R(c)
+                  // 배지 오른쪽 위 꼭짓점이 사진 둥근 모서리 원 안(모서리 자리면) — 둥글게 잘린 바깥에 걸리지 않음
+                  const dx = pr.right - rad - b.right
+                  const dy = pr.top + rad - b.top
+                  const inCorner =
+                    dx >= 0 || dy <= 0 || Math.hypot(dx, dy) <= rad + 0.01
+                  return {
+                    top: b.top - pr.top,
+                    right: pr.right - b.right,
+                    inside:
+                      b.left >= pr.left - 0.5 && b.bottom <= pr.bottom + 0.5,
+                    inCorner,
+                    // 카드 선(바깥 1)과의 거리
+                    fromLine: [b.top - cr.top - 1, cr.right - 1 - b.right],
+                  }
+                })
+                const at = `${d} ${radius} ${s}`
+                t.near(m.top, 8, 0.5, `${at} 사진 위에서 8`)
+                t.near(m.right, 8, 0.5, `${at} 사진 오른쪽에서 8`)
+                t.ok(m.inside, `${at} 사진 안`)
+                t.ok(m.inCorner, `${at} 사진 둥근 모서리 안`)
+                t.ok(
+                  m.fromLine[0] >= 8 - 0.5 && m.fromLine[1] >= 8 - 0.5,
+                  `${at} 카드 선에서 8 이상 ${m.fromLine}`
+                )
+              }
+            }
         },
       "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {

@@ -3,7 +3,9 @@ import {
   addressCheck,
   atParent,
   begin,
+  checkWidth,
   destinationCheck,
+  fieldWidth,
   hydrated,
   stateTests,
 } from "./_lib.mjs"
@@ -196,6 +198,28 @@ export default {
           ["OR", "waiting", "-amount"],
           "조건 셋"
         )
+      },
+    "W2 판정 5-1 메모 구역 칸 폭 — 연락처 1/2 · 메모 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
+      async (t) => {
+        await begin(t)
+        for (const w of [1280, 360]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          await t.open()
+          const sec = '[data-testid="sec-memo"]'
+          await hydrated(t, `${sec} [data-slot="section-edit"]`)
+          await t.page.locator(`${sec} [data-slot="section-edit"]`).click()
+          await t.page.locator(`${sec} form`).waitFor()
+          for (const [label, want] of [
+            ["연락처", "half"],
+            ["메모", "full"],
+          ])
+            checkWidth(
+              t,
+              await fieldWidth(t, `${sec} form`, label),
+              want,
+              `${w} ${label}`
+            )
+        }
       },
     "UC-상세r-12 고치는 중 앞뒤 이동 — 떠날 때 안내": async (t) => {
       await begin(t)
