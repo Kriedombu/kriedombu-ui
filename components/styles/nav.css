@@ -254,6 +254,40 @@
     padding: 0;
     list-style: none;
   }
+  /* 78 세로 — 옆 칸 목차(한 페이지 설명 D4-1 · Carbon 문서 셸 왼쪽 목차 꼴). 한 줄에 하나 · 줄 사이 4 · 줄 안 8/12 · 글은 본문 색 · 밑줄 없음.
+     지금 구역(aria-current="location")은 81 옆 메뉴의 지금 위치와 같은 역할 — 바탕 nav-active · 글 accent-soft-foreground(--link는
+     nav-active 위 4.39로 AA에 못 미침 — 81과 같은 까닭) · 왼쪽 띠 2 accent(81 띠와 같은 폭) */
+  .kui-anchor-nav[data-orientation="vertical"] .kui-anchor-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--kui-space-1);
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link {
+    display: block;
+    padding: var(--kui-space-2) var(--kui-space-3);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-weight: var(--kui-weight-control);
+    text-decoration-line: none;
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link:hover {
+    background: var(--hover);
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link:focus-visible {
+    outline-offset: -2px;
+  }
+  .kui-anchor-nav[data-orientation="vertical"]
+    .kui-text-link[aria-current="location"] {
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  @media (forced-colors: active) {
+    .kui-anchor-nav[data-orientation="vertical"]
+      .kui-text-link[aria-current="location"] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
 
   /* 79 단계 표시 — 막대 4 · 모서리 2, 이름까지 8, 이름 --x 최소 24. 지금 단계는 자르지 않고 제 글 폭까지 넓어진다 */
   .kui-stepper {

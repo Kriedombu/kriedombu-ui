@@ -687,6 +687,7 @@ x-kui:
         id: { type: "string", required: false }
         items: { type: "readonly AnchorNavItem[]", required: true }
         label: { type: "string", required: true }
+        orientation: { type: "\"horizontal\" | \"vertical\"", required: false, default: "\"horizontal\"" }
     AppLink:
       entry: "."
       source: "components/behavior/aria-router.tsx"
