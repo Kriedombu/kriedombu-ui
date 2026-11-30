@@ -21,7 +21,7 @@
 
 이 레포는 웹과 어드민이 같이 쓰는 **디자인 시스템 패키지**다(이월 장부 C-040). 공고를 받은 잎이 아니다. 원격은 없다(W9 승인 뒤). 견본 앱은 웹 보일러플레이트 `v0.6`에서 파생했다(2026-11-26).
 
-- 순서와 멈춤: `docs/액션플랜.md`(2026-11-25 05:47 승인) · 게이트: `docs/워크플로-게이트.md` · `docs/디자인-게이트.md` · 결정: `docs/decisions.md`
+- 순서와 멈춤: `docs/액션플랜-디자인시스템.md`(2026-11-30 승인 · 결정 103 — 앞 판 `docs/액션플랜.md`는 기록) · 게이트: `docs/디자인-게이트.md`(제품용 워크플로 게이트는 2026-11-30 사용자가 걷음) · 결정: `docs/decisions.md` · 권고: `docs/권고-기록.md`
 - 조사 원료: `../ddd/b2b-order/ddd-b2b-order-backend/docs/디자인시스템/`
 - 읽기만 하는 곳: `../ddd/b2b-order/ddd-b2b-order-web` · `ddd-b2b-order-admin` · `../fullstack-boilerplate-user-web` · `fullstack-boilerplate-admin-web` · 팩토리 · 데모 레포들
 
