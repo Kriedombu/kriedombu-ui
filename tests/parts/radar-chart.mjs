@@ -1,5 +1,6 @@
 // 99 RadarChart · AxisBars — 명세 40의 시험 줄 · 유즈케이스 UC-99 · 05 40-35 · 36
 import { axe } from "../axe.mjs"
+import { ease, motionS } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const points = (t, id) =>
@@ -15,6 +16,35 @@ const realFont = (t, id) =>
       getComputedStyle(el.querySelector(".kui-radar-label")).fontSize
     )
     return fs * scale
+  })
+
+/** 값 영역이 가운데에서 얼마나 펼쳐졌나 — 화면의 값 상자 폭 ÷ 다 펼친 폭(getBBox · 변환 전 — 파이어폭스는 화면 상자에 선 두께가 들어가 다 펼쳐도 1.02라 끝은 ±0.03) · 값 상자 가운데와 격자 가운데의 거리(px) */
+const spread = (t, id) =>
+  t.$(`@${id}`).evaluate((svg) => {
+    const v = svg.querySelector(".kui-radar-value")
+    const g = svg.querySelectorAll("polygon.kui-chart-grid")[2]
+    const r = v.getBoundingClientRect()
+    const c = g.getBoundingClientRect()
+    const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width
+    // 변환 전 상자의 가운데를 화면으로 — 원점(격자 가운데)에서 펼쳐지면 지금 가운데는 원점과 그 사이에 있다
+    const b = v.getBBox()
+    return {
+      share: Math.round((r.width / (b.width * k)) * 1000) / 1000,
+      fromCenter: Math.hypot(
+        r.x + r.width / 2 - (c.x + c.width / 2),
+        r.y + r.height / 2 - (c.y + c.height / 2)
+      ),
+      restCenter: Math.hypot((b.x + b.width / 2) * k, (b.y + b.height / 2) * k),
+    }
+  })
+/** 늦음 주입 — 펼침을 60초로. 문서가 그려지기 전에 넣어 처음 그림부터 받는다 */
+const slowOpen = (t) =>
+  t.page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const st = document.createElement("style")
+      st.textContent = ".kui-radar-value{animation-duration:60s !important}"
+      document.head.append(st)
+    })
   })
 
 export default {
@@ -71,7 +101,11 @@ export default {
     "UC-99-03 초점 자리 없음": async (t) => {
       await t.open()
       t.eq(
-        await t.page.locator(q("sake", "[tabindex], a, button")).count(),
+        await t.page
+          .locator(
+            '[data-demo="sake"] [data-slot="radar-chart"] :is([tabindex], a, button)'
+          )
+          .count(),
         0,
         "초점 받는 것 없음"
       )
@@ -240,7 +274,9 @@ export default {
           "0 · 1 · 넘침은 100"
         )
         t.eq(
-          await t.page.locator(q("axis", "[tabindex], button")).count(),
+          await t.page
+            .locator('[data-testid="axis"] :is([tabindex], button)')
+            .count(),
           0,
           "초점 없음"
         )
@@ -293,6 +329,79 @@ export default {
         await t.open()
         const d = await t.css(q("axis", ".kui-axis-fill"), "animation-name")
         t.eq(d, "none", "움직임 없음")
+      },
+      { context: { reducedMotion: "reduce" } }
+    ),
+    "W2 D2 99 값 영역 — 처음 그려질 때 · 값이 바뀔 때 가운데에서 펼쳐짐(다른 차트의 들어옴과 같은 0.42초 · --ease-enter)":
+      async (t) => {
+        await t.open()
+        const V = q("radar-change", ".kui-radar-value")
+        t.eq(
+          [
+            await t.css(V, "animation-name"),
+            await t.css(V, "animation-duration"),
+            await t.css(V, "animation-timing-function"),
+            await t.css(V, "transform-origin"),
+          ],
+          ["kui-radar-open", motionS("slow-02"), ease("enter"), "0px 0px"],
+          "펼침"
+        )
+        const before = await t
+          .$(V)
+          .evaluate(
+            (el) => ((window.__radarOld = el), el.getAttribute("points"))
+          )
+        await t.$("@radar-swap").click()
+        await t.page.waitForFunction(
+          (b) =>
+            document
+              .querySelector('[data-testid="radar-change"] .kui-radar-value')
+              .getAttribute("points") !== b,
+          before
+        )
+        t.eq(
+          await t
+            .$(V)
+            .evaluate((el) => [
+              el === window.__radarOld,
+              el.getAnimations().map((a) => a.animationName),
+            ]),
+          [false, ["kui-radar-open"]],
+          "값이 바뀌면 다시 붙어 다시 펼침"
+        )
+        await t.page.waitForFunction(
+          () =>
+            !document
+              .querySelector('[data-testid="radar-change"] .kui-radar-value')
+              .getAnimations().length
+        )
+        t.near((await spread(t, "radar-change")).share, 1, 0.03, "끝 — 다 펼침")
+      },
+    "늦음 주입 — 처음 그림 · 값이 바뀐 뒤 영역이 가운데에서 펼쳐지는 중(W2 D2 99)":
+      async (t) => {
+        await slowOpen(t)
+        await t.open()
+        await t.frames(5)
+        const a = await spread(t, "radar-change")
+        t.ok(a.share < 0.5, `처음 — 덜 펼침(${a.share})`)
+        t.ok(
+          a.fromCenter < a.restCenter * 0.5 + 1,
+          `처음 — 가운데 쪽(${a.fromCenter} · 다 펼치면 ${a.restCenter})`
+        )
+        await t.$("@radar-swap").click()
+        await t.frames(5)
+        const b = await spread(t, "radar-change")
+        t.ok(b.share < 0.5, `바뀐 뒤 — 덜 펼침(${b.share})`)
+      },
+    "W2 D2 99 움직임 줄이기 — 펼침 없음": Object.assign(
+      async (t) => {
+        await t.open()
+        t.eq(
+          await t.css(q("radar-change", ".kui-radar-value"), "animation-name"),
+          "none",
+          "처음 없음"
+        )
+        t.near((await spread(t, "radar-change")).share, 1, 0.03, "바로 다 펼침")
       },
       { context: { reducedMotion: "reduce" } }
     ),

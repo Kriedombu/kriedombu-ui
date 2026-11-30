@@ -1,6 +1,8 @@
 // 99 맛 그래프(육각형) — svg 하나, 선택 · 툴팁 · 초점 없음. 견본:75(대런에 없음). 서버 컴포넌트에서도 쓴다
 // 격자 1/3 · 2/3 · 1(border) · 값 선 2 accent + 칠 0.2 · 축 이름 --x foreground · 이름은 값을 모두 읽음
 // 3-8축(6이 아니면 개발 경고) · 값은 0-1로 자름 · 긴 이름은 줄바꿈 · 폭은 부모까지 줄어듦(05 40-35)
+// 값 영역은 처음 그려질 때 · 값이 바뀔 때 가운데에서 펼쳐짐 — 다른 차트의 들어옴과 같은 0.42초 · cubic-bezier(.2, .8, .2, 1)(CSS 키프레임 ·
+// 값이 바뀌면 key로 다시 붙여 다시 펼침 · 서버 그림에서도 같음 · 움직임 줄이기면 없음 · W2 D2 99)
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type RadarDatum = { label: string; value: number }
@@ -124,6 +126,7 @@ export function RadarChart({
         )
       })}
       <polygon
+        key={values.join(",")}
         className="kui-radar-value"
         data-slot="radar-value"
         points={poly((i) => R * values[i])}
