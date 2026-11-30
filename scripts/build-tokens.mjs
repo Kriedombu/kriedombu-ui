@@ -3,7 +3,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs"
 
 import {
   DENSITIES,
+  EASE,
   FIXED,
+  MOTION,
   RADIUS,
   SIZE,
   SPACE,
@@ -21,6 +23,12 @@ ${Object.entries(FIXED)
   .map(([k, [v, t]]) => `    --kui-${k}: ${t === "px" ? px(v) : v};`)
   .join("\n")}
 ${SPACE.map((v, i) => `    --kui-space-${i + 1}: ${px(v)};`).join("\n")}
+${Object.entries(MOTION)
+  .map(([k, v]) => `    --kui-motion-${k}: ${v}ms;`)
+  .join("\n")}
+${Object.entries(EASE)
+  .map(([k, v]) => `    --kui-ease-${k}: cubic-bezier(${v.join(", ")});`)
+  .join("\n")}
     --kui-header-h: 4rem;
     --kui-float-h: 0px;
     --kui-top-h: 0px;
@@ -49,11 +57,25 @@ css += "}\n"
 const dim = (v) => ({ $type: "dimension", $value: { value: v, unit: "px" } })
 const json = {
   $description:
-    "kriedombu-ui 크기 토큰 — DTCG 2025.10. 색은 테마(components/theme)가 만든다",
+    "kriedombu-ui 크기 · 움직임 토큰 — DTCG 2025.10. 색은 테마(components/theme)가 만든다",
   density: {},
   radius: {},
   fixed: {},
   space: Object.fromEntries(SPACE.map((v, i) => [`space-${i + 1}`, dim(v)])),
+  motion: {
+    ...Object.fromEntries(
+      Object.entries(MOTION).map(([k, v]) => [
+        `motion-${k}`,
+        { $type: "duration", $value: { value: v, unit: "ms" } },
+      ])
+    ),
+    ...Object.fromEntries(
+      Object.entries(EASE).map(([k, v]) => [
+        `ease-${k}`,
+        { $type: "cubicBezier", $value: v },
+      ])
+    ),
+  },
 }
 DENSITIES.forEach((d, i) => {
   json.density[d] = Object.fromEntries(

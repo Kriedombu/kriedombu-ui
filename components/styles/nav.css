@@ -365,8 +365,8 @@
     height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
     padding-inline: var(--kui-gut);
     transition:
-      height 0.2s ease-out,
-      padding-inline 0.2s ease-out;
+      height var(--kui-motion-moderate-02) var(--kui-ease-out-css),
+      padding-inline var(--kui-motion-moderate-02) var(--kui-ease-out-css);
   }
   .kui-site-header[data-scrolled] .kui-site-header-in {
     height: calc(var(--kui-c-h) + var(--kui-k));
@@ -545,7 +545,7 @@
     overflow: hidden;
     border-inline-end: 1px solid var(--chrome-line);
     background: var(--background);
-    transition: width 0.2s;
+    transition: width var(--kui-motion-moderate-02);
   }
   .kui-side-nav[data-rail] {
     width: 56px;
@@ -691,7 +691,7 @@
   .kui-side-chevron {
     flex: none;
     color: var(--nav-icon);
-    transition: rotate 0.15s;
+    transition: rotate var(--kui-motion-moderate-01);
   }
   .kui-side-item[aria-expanded="true"] .kui-side-chevron {
     rotate: 90deg;

@@ -368,7 +368,7 @@
     width: 22px;
     height: var(--kui-space-4);
     border-radius: var(--kui-space-9);
-    transition: margin 150ms;
+    transition: margin var(--kui-motion-moderate-01);
   }
   .kui-switch[data-selected="true"] .kui-switch-thumb {
     background: var(--accent-foreground);
@@ -1129,8 +1129,8 @@
      움직임 줄이기는 base.css가 0.01ms로 */
   a.kui-chip[data-on] {
     transition:
-      background-color 100ms cubic-bezier(0, 0, 0.2, 1),
-      box-shadow 100ms cubic-bezier(0, 0, 0.2, 1);
+      background-color var(--kui-motion-fast-01) var(--kui-ease-out),
+      box-shadow var(--kui-motion-fast-01) var(--kui-ease-out);
   }
   @media (hover: hover) {
     a.kui-chip[data-on]:hover {
@@ -1217,7 +1217,7 @@
     border-radius: 50%;
     background-color: transparent;
     pointer-events: none;
-    transition: background-color 100ms cubic-bezier(0, 0, 0.2, 1);
+    transition: background-color var(--kui-motion-fast-01) var(--kui-ease-out);
   }
   /* HeroUI .close-button svg의 크기 16 · 바깥 여백(-2 · 2)을 걷는다 — 그대로면 그림이 3 × 7로 눌림. 그림은 원(::before) 위에 */
   .kui-chip .kui-chip-x svg {

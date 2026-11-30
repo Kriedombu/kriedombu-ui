@@ -217,6 +217,66 @@ for (const file of files)
     }
   }
 
+// 움직임(W2 D2 51) — 전환 · 들어옴의 시간과 곡선은 움직임 토큰(--kui-motion-* · --kui-ease-* — components/tokens/source.mjs)만 쓴다.
+//   숫자 시간(150ms · 0.3s) · cubic-bezier() · steps() · 곡선 낱말(ease-out …)을 적으면 위반. 0 · 0.01ms(움직임 줄이기의 끄는 값)는 통과.
+//   반복 움직임(infinite — 도는 표시 · 뼈대 · 흐르는 막대)과 MOTION_ALLOW는 부품 값(docs/권고-기록.md D2 「반복 주기」).
+//   자바스크립트(components/**/*.ts(x))의 Web Animations도 본다 — 숫자 duration · 곡선 글은 core/motion.ts로 토큰을 읽는다(TS_DIR — 위반 주입용)
+const MOTION_PROP =
+  /^(transition|transition-duration|transition-timing-function|transition-delay|animation|animation-duration|animation-timing-function|animation-delay)$/
+const TIME = /(?<![\w.-])(?:\d+\.?\d*|\.\d+)m?s(?![\w-])/g
+const CURVE =
+  /\b(?:cubic-bezier|steps)\(|(?<![\w-])(?:ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)(?![\w-])/g
+const MOTION_ALLOW = [
+  [
+    /\.kui-retry-icon\b/,
+    "다시 시도 아이콘이 한 번 도는 주기 0.6초(명세 10 9 RetryButton · 견본) — 도는 표시와 같은 아이콘 주기",
+  ],
+]
+const motionBad = []
+let motionSeen = 0
+for (const file of files)
+  for (const d of declarations(read(file), file)) {
+    if (!MOTION_PROP.test(d.prop)) continue
+    const v = stripVarNames(d.value)
+    if (/\binfinite\b/.test(v)) continue
+    if (MOTION_ALLOW.some(([sel]) => sel.test(d.rule))) continue
+    for (const m of [...v.matchAll(TIME), ...v.matchAll(CURVE)]) {
+      motionSeen++
+      if (/^(?:0+\.?0*m?s|0?\.01ms)$/.test(m[0])) continue
+      motionBad.push({ ...d, tok: m[0] })
+    }
+  }
+const TS_DIR = process.env.TS_DIR ?? "components"
+for (const file of walk(TS_DIR, /\.tsx?$/)) {
+  const lines = read(file).split("\n")
+  lines.forEach((l, i) => {
+    const code = l.replace(/\/\/.*$/, "")
+    for (const m of code.matchAll(
+      /\bduration:\s*\d|\beasing:\s*["'`](?!linear["'`])|cubic-bezier\(/g
+    )) {
+      motionSeen++
+      motionBad.push({
+        file,
+        line: i + 1,
+        selector: "Web Animations",
+        prop: "timing",
+        value: code.trim(),
+        tok: m[0],
+      })
+    }
+  })
+}
+if (motionBad.length) {
+  console.error(
+    `움직임 값 검사 실패 ${motionBad.length}건 — 시간 · 곡선은 --kui-motion-* · --kui-ease-*(components/tokens/source.mjs)로`
+  )
+  for (const b of motionBad)
+    console.error(
+      `- ${b.file}:${b.line} ${b.selector} { ${b.prop}: ${b.value} } — ${b.tok}`
+    )
+  process.exit(1)
+}
+
 const unused = ALLOW.filter(([n]) => !used.has(n)).map(([n]) => n)
 // 위반 주입(STYLES_DIR)은 일부 파일만 볼 수 있다 — 본 파일에 있는 자리만 쓰였는지 본다
 const shown = new Set(files.map((f) => path.basename(f)))
@@ -246,5 +306,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
+  `토큰 밖 값 검사 통과 — 파일 ${files.length} · 값 ${seen} · 움직임 값 ${motionSeen}(모두 토큰) · 허용으로 통과 ${[...used].map(([n, c]) => `${n} ${c}`).join(" · ")}${unused.length ? ` · 쓰이지 않은 허용 ${unused.join(" · ")}` : ""} · ${siteLine}`
 )

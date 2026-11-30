@@ -310,7 +310,7 @@
     height: 6px;
     border-radius: var(--kui-space-9);
     background: var(--muted);
-    transition: width 0.2s;
+    transition: width var(--kui-motion-moderate-02);
   }
   .kui-rail-dot[aria-current="true"] .kui-rail-mark {
     width: var(--kui-space-4);

@@ -2,8 +2,9 @@
 
 // 51 Disclosure · DisclosureGroup · LatestFold — 펼치는 카드 · 공지 접기(명세 40의 51 · 05 40-7 · 40-8 · 40-9)
 // line = HeroUI Accordion · card · divided = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
-// divided의 펼침 움직임(W2 판정 2-2) — line(HeroUI Accordion · react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 재어 주고
-// CSS가 높이 · 투명도를 전환한다(세 엔진). ::details-content + interpolate-size는 Chromium만이라 쓰지 않는다. 자바스크립트가 없으면 움직임 없이 열림
+// 펼침 움직임은 모든 꼴이 같은 값(W2 판정 2-2 · W2 D2 51 — 150ms · card.css 「51 펼침 움직임」). card · divided는 line(HeroUI Accordion ·
+// react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 재어 주고 CSS가 높이 · 투명도를 전환한다(세 엔진).
+// ::details-content + interpolate-size는 Chromium만이라 쓰지 않는다. 자바스크립트가 없으면 움직임 없이 열림
 // 원본: 대런 웹 components/home/notice-fold.tsx:29-109 · app/(site)/faq/page.tsx:67-90 · components/kit/narrow-fold.tsx:19-75 · 되살림-D:250-252
 import { Accordion, Disclosure as HeroDisclosure } from "@heroui/react"
 import { ArrowRight, ChevronDown } from "lucide-react"
@@ -36,7 +37,7 @@ const GroupContext = createContext<GroupValue>({
 })
 
 export type DisclosureGroupProps = DomProps & {
-  /** line = 상세 아래 내용 · card = 질문마다 흰 판 · divided = 줄만(묶음 사이 선 · 머리 600 · 펼침 움직임) */
+  /** line = 상세 아래 내용 · card = 질문마다 흰 판 · divided = 줄만(묶음 사이 선 · 머리 600). 펼침 움직임은 모든 꼴 같음(150ms) */
   variant?: "line" | "card" | "divided"
   /** 펼친 것 — 조절할 때(card · divided는 details의 open) */
   expandedKeys?: Keys
@@ -179,7 +180,7 @@ const motionMs = (el: Element) => {
 }
 
 /**
- * card · divided의 한 칸 — details/summary(자바스크립트 없이 열림). 펼친 안(.kui-faq-panel)에 전환이 있으면(divided) 누를 때
+ * card · divided의 한 칸 — details/summary(자바스크립트 없이 열림). 펼친 안(.kui-faq-panel)에 전환이 있으면(움직임 줄이기가 아닐 때) 누를 때
  * 높이를 재어 0 ↔ 내용 높이로 옮긴다: 열 때는 바로 open을 켜고 높이 0에서, 접을 때는 움직임이 끝난 뒤 open을 끈다(그동안 data-closing —
  * 꺾쇠가 함께 돈다). 움직이는 동안만 펼친 안을 자른다(data-moving — 다 펼치면 안의 초점 고리가 잘리지 않게)
  */

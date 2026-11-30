@@ -3730,6 +3730,17 @@ x-kui-tokens:
     - "--kui-space-7"
     - "--kui-space-8"
     - "--kui-space-9"
+  motion:
+    - "--kui-motion-fast-01"
+    - "--kui-motion-fast-02"
+    - "--kui-motion-moderate-01"
+    - "--kui-motion-moderate-02"
+    - "--kui-motion-slow-01"
+    - "--kui-motion-slow-02"
+    - "--kui-ease-out"
+    - "--kui-ease-out-quad"
+    - "--kui-ease-out-css"
+    - "--kui-ease-enter"
   runtime:
     source: "components/styles/tokens.css"
     names:

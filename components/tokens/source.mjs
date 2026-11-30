@@ -70,3 +70,22 @@ export const FIXED = {
   "weight-strong": [600, "number"],
   "weight-control": [500, "number"],
 }
+// 움직임 — 값은 부품에 숫자로 박혀 있던 값 그대로(W2 D2 51 · 2026-11-30). 이름 짓는 법은 Carbon motion 토큰(duration fast-01 · fast-02 ·
+//   moderate-01 · moderate-02 · slow-01 · slow-02 / easing) — 값은 Carbon과 다르다(HeroUI · 견본 · 대런에서 온 값. 150 = Carbon moderate-01과 같음).
+//   반복 주기(도는 표시 · 뼈대 · 흐르는 막대)는 토큰이 아니라 부품 값(docs/권고-기록.md D2)
+// 시간(ms) — DTCG duration
+export const MOTION = {
+  "fast-01": 100, // 단추 바탕 · 그림자(HeroUI button 100ms) · 툴팁 따라감
+  "fast-02": 120, // 링크 카드 올림 선(40:98 0.12초)
+  "moderate-01": 150, // 펼침 높이 · 투명도 · 꺾쇠(HeroUI Accordion · Carbon moderate-01) · 막대 흐림 · 스위치
+  "moderate-02": 200, // 머리글 얇아짐 · 옆 메뉴 폭 · 붙은 막대 접기 · 레일 점
+  "slow-01": 300, // 게이지 차오름(HeroUI meter 300ms) · 단계 게이지 · 갤러리 넘김
+  "slow-02": 420, // 차트 들어옴(대런 svg.tsx 121-136)
+}
+// 곡선 — DTCG cubicBezier
+export const EASE = {
+  out: [0, 0, 0.2, 1], // HeroUI --ease-out
+  "out-quad": [0.25, 0.46, 0.45, 0.94], // HeroUI --ease-out-quad(펼침 높이)
+  "out-css": [0, 0, 0.58, 1], // CSS 낱말 ease-out과 같은 값(머리글 · 붙은 막대 · 갤러리)
+  enter: [0.2, 0.8, 0.2, 1], // 차트 들어옴(대런)
+}

@@ -317,8 +317,8 @@
     grid-template-rows: 0fr;
     margin-bottom: calc(var(--kui-k) * -1);
     transition:
-      grid-template-rows 200ms ease-out,
-      margin-bottom 200ms ease-out;
+      grid-template-rows var(--kui-motion-moderate-02) var(--kui-ease-out-css),
+      margin-bottom var(--kui-motion-moderate-02) var(--kui-ease-out-css);
   }
   .kui-sticky-fold[data-open] {
     grid-template-rows: 1fr;

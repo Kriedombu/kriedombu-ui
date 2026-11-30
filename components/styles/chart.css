@@ -61,7 +61,7 @@
   }
   .kui-chart-bar,
   .kui-chart-slice {
-    transition: opacity 0.15s;
+    transition: opacity var(--kui-motion-moderate-01);
   }
   .kui-chart-grow {
     transform-box: fill-box;
@@ -88,8 +88,8 @@
     color: var(--foreground);
     white-space: nowrap;
     transition:
-      left 0.1s,
-      top 0.1s;
+      left var(--kui-motion-fast-01),
+      top var(--kui-motion-fast-01);
   }
   .kui-chart-tip-title {
     color: var(--muted);
@@ -261,7 +261,7 @@
     width: calc(var(--_v) * 100%);
     background: var(--accent);
     transform-origin: left center;
-    animation: kui-axis-grow 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: kui-axis-grow var(--kui-motion-slow-02) var(--kui-ease-enter);
   }
   @keyframes kui-axis-grow {
     from {
