@@ -130,6 +130,29 @@ export default function ErrorStateDemo() {
           }
         />
       </Section>
+      <Section
+        id="on-retry"
+        title="onRetry — 다시 시도를 부품이 그림"
+        note="onRetry를 주면 단추 줄 끝에 다시 시도(9)를 그린다 — 화면 전체는 주 단추 · 카드 안은 테두리. 연달아 세 번째부터 2 · 4 · 8 · 16 · 30초 쉰다"
+      >
+        <ErrorState
+          variant="page"
+          inShell
+          level={2}
+          code={500}
+          data-testid="on-retry-page"
+          actions={
+            <Button variant="outline">{copy.errorState.previous}</Button>
+          }
+          onRetry={() => slow(200)}
+        />
+        <ErrorState
+          data-testid="on-retry-block"
+          level={3}
+          title="불러오지 못했습니다"
+          onRetry={() => slow(200)}
+        />
+      </Section>
       <Section id="text" title="글 — 덮음 · 기본 글이 없는 코드 · 코드 없음">
         <ErrorState
           data-testid="over"

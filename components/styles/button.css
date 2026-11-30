@@ -379,6 +379,8 @@
   .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
     > .kui-label,
   .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-stable,
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
     > .kui-button-icon {
     opacity: 1;
   }

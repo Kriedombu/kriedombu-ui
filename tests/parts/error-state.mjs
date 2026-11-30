@@ -271,6 +271,35 @@ export default [
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "끝난 뒤 크기")
         },
+      "onRetry — 단추 줄 끝에 다시 시도 · page는 주 단추 · block은 테두리(W2 D2 71)":
+        async (t) => {
+          await t.open({ theme: "web" })
+          for (const [id, v] of [
+            ["on-retry-page", "primary"],
+            ["on-retry-block", "outline"],
+          ]) {
+            const r = t.$(`[data-testid="${id}"] [data-error-retry]`)
+            t.eq(await r.getAttribute("data-variant"), v, `${id} 꼴`)
+            t.eq(
+              await t
+                .$(`[data-testid="${id}"] .kui-error-actions > :last-child`)
+                .evaluate((el) => el.hasAttribute("data-error-retry")),
+              true,
+              `${id} 줄 끝`
+            )
+            t.ok(
+              /button "다시 시도"/.test(await r.ariaSnapshot()),
+              `${id} 이름`
+            )
+          }
+          t.eq(
+            await t.page
+              .locator('[data-testid="block"] [data-error-retry]')
+              .count(),
+            0,
+            "onRetry 없으면 없음"
+          )
+        },
       "움직임 줄이기 — 아이콘이 돌지 않고 요청은 나감": Object.assign(
         async (t) => {
           await t.open()

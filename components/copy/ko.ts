@@ -28,7 +28,13 @@ export const ko = {
   },
   print: { label: "인쇄" },
   back: { label: "뒤로" },
-  retry: { label: "다시 시도" },
+  retry: {
+    label: "다시 시도",
+    /** 연달아 누른 뒤 쉬는 동안 보이는 글(W2 D2 71) — 「다시 시도」보다 짧아 폭이 그대로 */
+    wait: (s: number) => `${s}초 뒤`,
+    waitName: (name: string, s: number) =>
+      `${name} — ${s}초 뒤에 누를 수 있습니다`,
+  },
   backToTop: { label: "맨 위로" },
   theme: {
     toDark: "다크 모드로 변경",
