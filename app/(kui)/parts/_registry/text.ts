@@ -8,6 +8,7 @@ export const TEXT: Part[] = [
     name: "PageHead · SectionHead",
     title: "제목 · 구역 머리",
     group,
+    layer: "분자",
     load: () => import("../_demos/page-head"),
   },
   {
@@ -16,6 +17,7 @@ export const TEXT: Part[] = [
     name: "Price",
     title: "금액 · 묶음 글",
     group,
+    layer: "원자",
     load: () => import("../_demos/price"),
   },
   {
@@ -24,6 +26,7 @@ export const TEXT: Part[] = [
     name: "Truncate · Wrap",
     title: "긴 글 자르기 · 줄바꿈",
     group,
+    layer: "원자",
     load: () => import("../_demos/truncate"),
   },
   {
@@ -32,6 +35,7 @@ export const TEXT: Part[] = [
     name: "Num · EmptyValue",
     title: "숫자 글 · 빈 값",
     group,
+    layer: "원자",
     load: () => import("../_demos/num"),
   },
   {
@@ -40,6 +44,7 @@ export const TEXT: Part[] = [
     name: "BulletList · NumberList",
     title: "점 목록 · 번호 목록",
     group,
+    layer: "원자",
     load: () => import("../_demos/lists"),
   },
   {
@@ -48,6 +53,7 @@ export const TEXT: Part[] = [
     name: "Avatar · Person",
     title: "얼굴 사진 · 사람",
     group,
+    layer: "분자",
     load: () => import("../_demos/avatar"),
   },
   {
@@ -56,6 +62,7 @@ export const TEXT: Part[] = [
     name: "Code · Kbd",
     title: "코드 글 · 글쇠",
     group,
+    layer: "원자",
     load: () => import("../_demos/code-kbd"),
   },
   {
@@ -64,6 +71,7 @@ export const TEXT: Part[] = [
     name: "Prose",
     title: "긴 글 본문",
     group,
+    layer: "원자",
     load: () => import("../_demos/prose"),
   },
   {
@@ -72,6 +80,7 @@ export const TEXT: Part[] = [
     name: "Quote",
     title: "인용 글",
     group,
+    layer: "분자",
     load: () => import("../_demos/quote"),
   },
 ]

@@ -8,6 +8,7 @@ export const LAYOUT: Part[] = [
     name: "Container · Stack · Row",
     title: "페이지 폭 · 쌓기",
     group,
+    layer: "원자",
     load: () => import("../_demos/container"),
   },
   {
@@ -16,6 +17,7 @@ export const LAYOUT: Part[] = [
     name: "CardGrid · Columns · Split",
     title: "카드 격자 · 두 칸",
     group,
+    layer: "원자",
     load: () => import("../_demos/grid"),
   },
   {
@@ -24,6 +26,7 @@ export const LAYOUT: Part[] = [
     name: "SplitPane",
     title: "끄는 두 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/split-pane"),
   },
   {
@@ -32,6 +35,7 @@ export const LAYOUT: Part[] = [
     name: "Divider",
     title: "나눔선",
     group,
+    layer: "원자",
     load: () => import("../_demos/divider"),
   },
   {
@@ -40,6 +44,7 @@ export const LAYOUT: Part[] = [
     name: "ScrollShadow",
     title: "스크롤 그림자(바램)",
     group,
+    layer: "원자",
     load: () => import("../_demos/scroll-shadow"),
   },
   {
@@ -48,6 +53,7 @@ export const LAYOUT: Part[] = [
     name: "usePageVar · useFocusInHeader",
     title: "페이지 변수(막대 높이)",
     group,
+    layer: "원자",
     load: () => import("../_demos/page-vars"),
   },
 ]

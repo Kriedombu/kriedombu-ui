@@ -1,0 +1,97 @@
+// 층 검사(액션플랜-디자인시스템 D2 · Atomic Design — Brad Frost 2장) — 서버 없이 돈다
+//  ① 부품 목차(app/(kui)/parts/_registry/*.ts)와 견본 화면 대장(app/(sample)/_sample/registry.ts)의 줄마다 layer가 하나 있고, 그 값이 층 다섯
+//     (app/(kui)/parts/layers.ts) 가운데 하나다 — 새 줄에 층을 안 붙이면 빨강
+//  ② 대장 글의 줄(slug가 있는 객체) 수 = 층이 붙은 줄 수 — 글에서 읽는 꼴이 줄을 놓치지 않는다
+//  ③ 한 slug가 두 번 나오지 않는다(두 층 0) · 층 다섯이 모두 한 줄 이상
+//  ④ 견본 화면 = 페이지 · 화면 틀 = 템플릿(대장의 group과 layer가 어긋나지 않음) · 부품 쪽은 템플릿 · 페이지가 아님(그 둘은 화면 대장의 몫)
+//  ⑤ docs/W2-부품판정.json — 열쇠가 모두 대장의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
+import { readdirSync, readFileSync } from "node:fs"
+import path from "node:path"
+
+import { judgements, layers, parts, screens } from "./lib/paths.mjs"
+
+const failures = []
+const names = layers().map((l) => l.name)
+if (names.join(",") !== "원자,분자,유기체,템플릿,페이지")
+  failures.push(
+    `층 이름 · 순서가 Atomic Design 다섯과 다르다 — ${names.join(" · ")}`
+  )
+
+const P = parts()
+const S = screens()
+// ② 대장 글의 줄 수(layer와 상관없이 slug가 있는 객체)
+const PART_DIR = "app/(kui)/parts/_registry"
+const rawParts = readdirSync(PART_DIR)
+  .filter((f) => f.endsWith(".ts"))
+  .flatMap((f) => [
+    ...readFileSync(path.join(PART_DIR, f), "utf8").matchAll(
+      /\{[^{}]*\bslug:\s*"[^"]*"[^{}]*\}/g
+    ),
+  ]).length
+if (rawParts !== P.length)
+  failures.push(
+    `부품 목차 글의 줄 ${rawParts} ≠ 읽은 줄 ${P.length} — 목차(registry.ts)에 들지 않은 묶음 파일이 있는가`
+  )
+
+// ①
+const rows = [
+  ...P.map((p) => ({ ...p, kind: "부품", where: p.file })),
+  ...S.map((s) => ({
+    ...s,
+    kind: "화면",
+    where: "app/(sample)/_sample/registry.ts",
+  })),
+]
+for (const r of rows) {
+  if (!r.layer)
+    failures.push(`층이 없다 — ${r.where} ${r.slug}(layer: "원자" 등을 붙인다)`)
+  else if (!names.includes(r.layer))
+    failures.push(
+      `없는 층 「${r.layer}」 — ${r.where} ${r.slug}(${names.join(" · ")} 가운데 하나)`
+    )
+}
+// ③
+const count = new Map()
+for (const r of rows) count.set(r.slug, (count.get(r.slug) ?? 0) + 1)
+for (const [slug, n] of count)
+  if (n > 1) failures.push(`slug ${slug}가 ${n}번 — 한 쪽은 한 층에만`)
+for (const n of names)
+  if (!rows.some((r) => r.layer === n)) failures.push(`층 「${n}」에 줄이 없다`)
+// ④
+for (const s of S) {
+  const want = s.group === "견본 화면" ? "페이지" : "템플릿"
+  if (s.layer && s.layer !== want)
+    failures.push(
+      `견본 화면 대장 ${s.slug} — ${s.group}은 ${want}(지금 ${s.layer})`
+    )
+}
+for (const p of P)
+  if (p.layer === "템플릿" || p.layer === "페이지")
+    failures.push(
+      `부품 쪽 ${p.slug}이 ${p.layer} — 템플릿 · 페이지는 견본 화면 대장의 화면 틀 · 견본 화면`
+    )
+// ⑤
+const J = judgements()
+const STATUS = ["좋음", "다시", "판정 안 됨"]
+for (const [slug, j] of Object.entries(J)) {
+  if (!count.has(slug))
+    failures.push(`docs/W2-부품판정.json — 대장에 없는 slug ${slug}`)
+  if (!STATUS.includes(j?.status))
+    failures.push(
+      `docs/W2-부품판정.json ${slug} — status 「${j?.status}」(${STATUS.join(" · ")})`
+    )
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(j?.date ?? ""))
+    failures.push(`docs/W2-부품판정.json ${slug} — date 「${j?.date}」`)
+  if (j?.status !== "판정 안 됨" && (!j?.ref || !j?.words))
+    failures.push(`docs/W2-부품판정.json ${slug} — ref · words가 없다`)
+}
+
+if (failures.length) {
+  console.error(`층 검사 실패 ${failures.length}\n- ${failures.join("\n- ")}`)
+  process.exit(1)
+}
+const by = names.map((n) => `${n} ${rows.filter((r) => r.layer === n).length}`)
+const good = Object.values(J).filter((j) => j.status === "좋음").length
+console.log(
+  `층 검사 통과 — ${rows.length}줄(부품 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good})`
+)

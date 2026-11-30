@@ -8,6 +8,7 @@ export const CHOICE: Part[] = [
     name: "Checkbox · CheckboxGroup",
     title: "체크박스 · 묶음",
     group,
+    layer: "분자",
     load: () => import("../_demos/checkbox"),
   },
   {
@@ -16,6 +17,7 @@ export const CHOICE: Part[] = [
     name: "RadioGroup",
     title: "라디오 묶음",
     group,
+    layer: "분자",
     load: () => import("../_demos/radio-group"),
   },
   {
@@ -24,6 +26,7 @@ export const CHOICE: Part[] = [
     name: "ChoiceCard",
     title: "선택 칸(카드형)",
     group,
+    layer: "분자",
     load: () => import("../_demos/choice-card"),
   },
   {
@@ -32,6 +35,7 @@ export const CHOICE: Part[] = [
     name: "Select · SortMenu",
     title: "선택 칸 · 정렬",
     group,
+    layer: "분자",
     load: () => import("../_demos/select"),
   },
   {
@@ -40,6 +44,7 @@ export const CHOICE: Part[] = [
     name: "ComboBox",
     title: "검색 선택",
     group,
+    layer: "분자",
     load: () => import("../_demos/combo-box"),
   },
   {
@@ -48,6 +53,7 @@ export const CHOICE: Part[] = [
     name: "MultiSelect",
     title: "여러 개 선택",
     group,
+    layer: "분자",
     load: () => import("../_demos/multi-select"),
   },
   {
@@ -56,6 +62,7 @@ export const CHOICE: Part[] = [
     name: "Switch",
     title: "스위치",
     group,
+    layer: "원자",
     load: () => import("../_demos/switch"),
   },
   {
@@ -64,6 +71,7 @@ export const CHOICE: Part[] = [
     name: "SegmentedControl",
     title: "나눔 선택 · 점수 줄",
     group,
+    layer: "분자",
     load: () => import("../_demos/segmented-control"),
   },
   {
@@ -72,6 +80,7 @@ export const CHOICE: Part[] = [
     name: "FilterBar · FilterPick · FilterPanel · FilterDrawer",
     title: "필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 필터 서랍",
     group,
+    layer: "유기체",
     load: () => import("../_demos/filter"),
   },
   {
@@ -80,6 +89,7 @@ export const CHOICE: Part[] = [
     name: "FilterChips",
     title: "적용된 필터 칩",
     group,
+    layer: "분자",
     load: () => import("../_demos/filter-chips"),
   },
   {
@@ -88,6 +98,7 @@ export const CHOICE: Part[] = [
     name: "StatusTabs",
     title: "상태 필터 링크",
     group,
+    layer: "분자",
     load: () => import("../_demos/status-tabs"),
   },
 ]

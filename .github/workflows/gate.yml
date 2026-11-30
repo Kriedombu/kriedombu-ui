@@ -31,6 +31,7 @@ jobs:
       - run: pnpm gate:fast
       - run: pnpm check:residue
       - run: pnpm check:terms
+      - run: pnpm check:layers
       - run: pnpm check:audit
       - run: pnpm check:derive
       - run: pnpm check:contract

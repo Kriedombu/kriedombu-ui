@@ -8,6 +8,7 @@ export const CARD: Part[] = [
     name: "Panel",
     title: "읽는 판",
     group,
+    layer: "유기체",
     load: () => import("../_demos/panel"),
   },
   {
@@ -16,6 +17,7 @@ export const CARD: Part[] = [
     name: "LinkCard · LinkTiles",
     title: "누르는 카드 · 분류 타일",
     group,
+    layer: "유기체",
     load: () => import("../_demos/link-card"),
   },
   {
@@ -24,6 +26,7 @@ export const CARD: Part[] = [
     name: "ProductCard",
     title: "상품 카드",
     group,
+    layer: "분자",
     load: () => import("../_demos/product-card"),
   },
   {
@@ -32,6 +35,7 @@ export const CARD: Part[] = [
     name: "Disclosure · DisclosureGroup · LatestFold",
     title: "펼치는 카드 · 공지 접기",
     group,
+    layer: "유기체",
     load: () => import("../_demos/disclosure"),
   },
   {
@@ -40,6 +44,7 @@ export const CARD: Part[] = [
     name: "StatTiles",
     title: "숫자 타일",
     group,
+    layer: "유기체",
     load: () => import("../_demos/stat-tiles"),
   },
   {
@@ -48,6 +53,7 @@ export const CARD: Part[] = [
     name: "EditableSection · EditableSections",
     title: "제자리 고치는 구역",
     group,
+    layer: "유기체",
     load: () => import("../_demos/editable-section"),
   },
   {
@@ -56,6 +62,7 @@ export const CARD: Part[] = [
     name: "SummaryPanel · AsidePanel · ActivityPanel",
     title: "요약 판 · 옆칸 · 활동 카드",
     group,
+    layer: "유기체",
     load: () => import("../_demos/summary-panel"),
   },
   {
@@ -64,6 +71,7 @@ export const CARD: Part[] = [
     name: "Banner",
     title: "배너 띠 · 얇은 안내 띠",
     group,
+    layer: "분자",
     load: () => import("../_demos/banner"),
   },
 ]

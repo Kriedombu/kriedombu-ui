@@ -8,6 +8,7 @@ export const BEHAVIOR: Part[] = [
     name: "AriaRouter · AppLink · RouteAnnouncer",
     title: "링크 잇기 · 한국어",
     group,
+    layer: "원자",
     load: () => import("../_demos/aria-router"),
   },
   {
@@ -16,6 +17,7 @@ export const BEHAVIOR: Part[] = [
     name: "useListQuery · ListPending · useSearchText · useInstantSearch",
     title: "목록 조건과 주소",
     group,
+    layer: "원자",
     load: () => import("../_demos/list-query"),
   },
   {
@@ -24,6 +26,7 @@ export const BEHAVIOR: Part[] = [
     name: "refocusAfterOverlay · afterMenusClose",
     title: "초점 복귀",
     group,
+    layer: "원자",
     load: () => import("../_demos/refocus"),
   },
   {
@@ -32,6 +35,7 @@ export const BEHAVIOR: Part[] = [
     name: "BackForwardRefresh",
     title: "돌아온 페이지 새로 받기",
     group,
+    layer: "원자",
     load: () => import("../_demos/back-forward-refresh"),
   },
   {
@@ -40,6 +44,7 @@ export const BEHAVIOR: Part[] = [
     name: "useAttemptKey",
     title: "한 시도 한 키",
     group,
+    layer: "원자",
     load: () => import("../_demos/attempt-key"),
   },
   {
@@ -48,6 +53,7 @@ export const BEHAVIOR: Part[] = [
     name: "useReady · useSave · fieldsOf",
     title: "붙기 전 막기 · 폼 공통",
     group,
+    layer: "원자",
     load: () => import("../_demos/save-form"),
   },
   {
@@ -56,6 +62,7 @@ export const BEHAVIOR: Part[] = [
     name: "useTheme · ThemeScript",
     title: "화면 모드 저장",
     group,
+    layer: "원자",
     load: () => import("../_demos/theme-mode"),
   },
   {
@@ -64,6 +71,7 @@ export const BEHAVIOR: Part[] = [
     name: "useReducedMotion · ScrollTop",
     title: "움직임 줄이기 · 맨 위",
     group,
+    layer: "원자",
     load: () => import("../_demos/reduced-motion"),
   },
   {
@@ -72,6 +80,7 @@ export const BEHAVIOR: Part[] = [
     name: "초점 고리 · 앵커 자리",
     title: "초점 고리 · 앵커 자리",
     group,
+    layer: "원자",
     load: () => import("../_demos/focus-ring"),
   },
   {
@@ -80,6 +89,7 @@ export const BEHAVIOR: Part[] = [
     name: "FileValue",
     title: "파일 값",
     group: "상세 값",
+    layer: "분자",
     load: () => import("../_demos/file-value"),
   },
 ]

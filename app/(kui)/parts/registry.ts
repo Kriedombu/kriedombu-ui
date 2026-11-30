@@ -1,6 +1,8 @@
 // 부품 견본의 등록표 — 부품을 더하는 쪽은 자기 묶음의 파일 하나만 고친다(_registry/<묶음>.ts)
 import type { ComponentType } from "react"
 
+import type { LayerName } from "./layers"
+
 import { BUTTON } from "./_registry/button"
 import { CHOICE } from "./_registry/choice"
 import { INPUT } from "./_registry/input"
@@ -23,6 +25,8 @@ export type Part = {
   name: string
   title: string
   group: string
+  /** Atomic Design 층(./layers.ts) — 층 값은 이 줄에만 둔다. 빠지면 check:layers가 빨강 */
+  layer: LayerName
   load: () => Promise<{ default: ComponentType }>
 }
 

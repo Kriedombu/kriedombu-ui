@@ -8,6 +8,7 @@ export const INPUT: Part[] = [
     name: "Field",
     title: "입력 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/field"),
   },
   {
@@ -16,6 +17,7 @@ export const INPUT: Part[] = [
     name: "FormFrame",
     title: "폼 틀 · 묶음",
     group,
+    layer: "유기체",
     load: () => import("../_demos/form-frame"),
   },
   {
@@ -24,6 +26,7 @@ export const INPUT: Part[] = [
     name: "TextArea",
     title: "여러 줄 입력",
     group,
+    layer: "분자",
     load: () => import("../_demos/text-area"),
   },
   {
@@ -32,6 +35,7 @@ export const INPUT: Part[] = [
     name: "AmountInput",
     title: "금액 · 수 입력",
     group,
+    layer: "분자",
     load: () => import("../_demos/amount-input"),
   },
   {
@@ -40,6 +44,7 @@ export const INPUT: Part[] = [
     name: "QuantityField",
     title: "수량 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/quantity-field"),
   },
   {
@@ -48,6 +53,7 @@ export const INPUT: Part[] = [
     name: "DateField",
     title: "날짜 입력",
     group,
+    layer: "분자",
     load: () => import("../_demos/date-field"),
   },
   {
@@ -56,6 +62,7 @@ export const INPUT: Part[] = [
     name: "DateRange",
     title: "기간 선택",
     group,
+    layer: "분자",
     load: () => import("../_demos/date-range"),
   },
   {
@@ -64,6 +71,7 @@ export const INPUT: Part[] = [
     name: "SearchField",
     title: "검색 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/search-field"),
   },
   {
@@ -72,6 +80,7 @@ export const INPUT: Part[] = [
     name: "FileField",
     title: "파일 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/file-field"),
   },
   {
@@ -80,6 +89,7 @@ export const INPUT: Part[] = [
     name: "FileButton · FileList",
     title: "파일 단추 · 파일 목록",
     group,
+    layer: "분자",
     load: () => import("../_demos/file-button"),
   },
   {
@@ -88,6 +98,7 @@ export const INPUT: Part[] = [
     name: "AddressFields",
     title: "주소 칸",
     group,
+    layer: "유기체",
     load: () => import("../_demos/address-fields"),
   },
   {
@@ -96,6 +107,7 @@ export const INPUT: Part[] = [
     name: "BankField",
     title: "은행 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/bank-field"),
   },
   {
@@ -104,6 +116,7 @@ export const INPUT: Part[] = [
     name: "CharacterCount",
     title: "글자 수 표시",
     group,
+    layer: "원자",
     load: () => import("../_demos/character-count"),
   },
   {
@@ -112,6 +125,7 @@ export const INPUT: Part[] = [
     name: "PasswordField",
     title: "비밀번호 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/password-field"),
   },
   {
@@ -120,6 +134,7 @@ export const INPUT: Part[] = [
     name: "OTPField",
     title: "인증번호 칸",
     group,
+    layer: "분자",
     load: () => import("../_demos/otp-field"),
   },
   {
@@ -128,6 +143,7 @@ export const INPUT: Part[] = [
     name: "TimeField",
     title: "시간 선택",
     group,
+    layer: "분자",
     load: () => import("../_demos/time-field"),
   },
   {
@@ -136,6 +152,7 @@ export const INPUT: Part[] = [
     name: "Slider",
     title: "미끄럼 막대",
     group,
+    layer: "분자",
     load: () => import("../_demos/slider"),
   },
   {
@@ -144,6 +161,7 @@ export const INPUT: Part[] = [
     name: "InputGroup",
     title: "입력 앞뒤 붙임",
     group,
+    layer: "분자",
     load: () => import("../_demos/input-group"),
   },
 ]

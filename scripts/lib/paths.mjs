@@ -1,6 +1,8 @@
 // 게이트 · 캡처가 잴 경로 — 이 레포의 두 대장에서 만든다(보일러플레이트의 프리셋 대장 lib/presets/registry.json은 걷었다 · docs/보일러플레이트-짝.md)
 //   1. 견본 화면 대장 app/(sample)/_sample/registry.ts — 견본 화면 · 화면 틀(주소 · 제출 뒤 주소 steps · 무리)
 //   2. 부품 목차 app/(kui)/parts/registry.ts + _registry/<묶음>.ts — 부품 견본 쪽 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
+//   층(Atomic Design)은 두 대장 줄의 layer · 층의 이름 · 뜻 · 순서는 app/(kui)/parts/layers.ts(layers()) — 검사 check:layers · 부품 목차 시험 · 문서(D4)가 여기서 읽는다
+//   W2 부품 판정은 docs/W2-부품판정.json(judgements() — slug → { status, date, ref, words })
 //   상태(?state=)는 견본 화면의 상태 목록 app/(sample)/_sample/states.ts의 STATE_IDS(검토 모드에서만 읽는다)
 //   그 밖에 잴 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(대장에 없는 주소만)
 // 대장 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 부르지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(대장 꼴이 바뀌면 검사가 헛돌지 않게)
@@ -13,6 +15,8 @@ const SCREEN_REGISTRY = "app/(sample)/_sample/registry.ts"
 const STATES = "app/(sample)/_sample/states.ts"
 const PART_REGISTRY = "app/(kui)/parts/registry.ts"
 const PART_DIR = "app/(kui)/parts/_registry"
+const LAYERS = "app/(kui)/parts/layers.ts"
+const JUDGEMENTS = "docs/W2-부품판정.json"
 
 const uniq = (a) => [...new Set(a)]
 const str = (body, key) =>
@@ -30,7 +34,24 @@ function lists() {
     .map((f) => JSON.parse(readFileSync(path.join(DIR, f), "utf8")))
 }
 
-/** 견본 화면 대장의 줄 전부 — { no, slug, title, path, steps, group } (SCREENS로 좁힌다) */
+/** 층 — layers.ts의 LAYERS 순서대로 { name, en, meaning } */
+export function layers() {
+  const src = readFileSync(LAYERS, "utf8")
+  const body = src.slice(src.indexOf("export const LAYERS"))
+  const all = [...body.matchAll(/\{([^{}]*)\}/g)].map((m) => ({
+    name: str(m[1], "name"),
+    en: str(m[1], "en"),
+    meaning: str(m[1], "meaning"),
+  }))
+  if (!all.length || all.some((l) => !l.name || !l.meaning))
+    throw new Error(`${LAYERS}에서 층을 읽지 못했다 — 꼴이 바뀌었는가`)
+  return all
+}
+
+/** W2 부품 판정 — slug → { status, date, ref, words } (줄이 없으면 판정 안 됨) */
+export const judgements = () => JSON.parse(readFileSync(JUDGEMENTS, "utf8"))
+
+/** 견본 화면 대장의 줄 전부 — { no, slug, title, path, steps, group, layer } (SCREENS로 좁힌다) */
 export function screens() {
   const src = readFileSync(SCREEN_REGISTRY, "utf8")
   const body = src.slice(src.indexOf("export const SCREENS"))
@@ -43,6 +64,7 @@ export function screens() {
       title: str(b, "title"),
       path: str(b, "path"),
       group: str(b, "group"),
+      layer: str(b, "layer"),
       steps: [
         ...(b.match(/steps:\s*\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g),
       ].map((x) => x[1]),
@@ -61,7 +83,7 @@ export function screens() {
   return all
 }
 
-/** 부품 목차의 부품 전부(목차 순서) — { no, slug, name, title, group } (PARTS로 좁힌다) */
+/** 부품 목차의 부품 전부(목차 순서) — { no, slug, name, title, group, layer, file } (PARTS로 좁힌다) */
 export function parts() {
   const order = [
     ...readFileSync(PART_REGISTRY, "utf8").matchAll(
@@ -80,6 +102,8 @@ export function parts() {
         name: str(m[1], "name"),
         title: str(m[1], "title"),
         group,
+        layer: str(m[1], "layer"),
+        file: `${PART_DIR}/${n}.ts`,
       }))
     })
   if (!all.length)

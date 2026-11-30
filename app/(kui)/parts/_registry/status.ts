@@ -9,6 +9,7 @@ export const STATUS: Part[] = [
     name: "Toast",
     title: "토스트",
     group: notice,
+    layer: "분자",
     load: () => import("../_demos/toast"),
   },
   {
@@ -17,6 +18,7 @@ export const STATUS: Part[] = [
     name: "Alert",
     title: "본문 알림",
     group: notice,
+    layer: "분자",
     load: () => import("../_demos/alert"),
   },
   {
@@ -25,6 +27,7 @@ export const STATUS: Part[] = [
     name: "ErrorSummary",
     title: "오류 요약",
     group: notice,
+    layer: "유기체",
     load: () => import("../_demos/error-summary"),
   },
   {
@@ -33,6 +36,7 @@ export const STATUS: Part[] = [
     name: "CommandResult",
     title: "명령 결과 자리",
     group: notice,
+    layer: "유기체",
     load: () => import("../_demos/command-result"),
   },
   {
@@ -41,6 +45,7 @@ export const STATUS: Part[] = [
     name: "EmptyState",
     title: "빈 화면",
     group: notice,
+    layer: "분자",
     load: () => import("../_demos/empty-state"),
   },
   {
@@ -49,6 +54,7 @@ export const STATUS: Part[] = [
     name: "ErrorState",
     title: "오류 · 없음 · 권한 화면",
     group: notice,
+    layer: "분자",
     load: () => import("../_demos/error-state"),
   },
   {
@@ -57,6 +63,7 @@ export const STATUS: Part[] = [
     name: "StatusBadge · Tag",
     title: "상태 배지 · 꼬리표",
     group: status,
+    layer: "원자",
     load: () => import("../_demos/status-badge"),
   },
   {
@@ -65,6 +72,7 @@ export const STATUS: Part[] = [
     name: "CountBadge",
     title: "수 배지",
     group: status,
+    layer: "원자",
     load: () => import("../_demos/count-badge"),
   },
   {
@@ -73,6 +81,7 @@ export const STATUS: Part[] = [
     name: "Mark · DueText",
     title: "됨/안 됨 · 남은 날",
     group: status,
+    layer: "원자",
     load: () => import("../_demos/mark"),
   },
   {
@@ -81,6 +90,7 @@ export const STATUS: Part[] = [
     name: "Skeleton",
     title: "뼈대(불러오는 중)",
     group: status,
+    layer: "원자",
     load: () => import("../_demos/skeleton"),
   },
   {
@@ -89,6 +99,7 @@ export const STATUS: Part[] = [
     name: "Meter",
     title: "정도 막대",
     group: status,
+    layer: "원자",
     load: () => import("../_demos/meter"),
   },
   {
@@ -97,6 +108,7 @@ export const STATUS: Part[] = [
     name: "NavProgress · ProgressBar · BusyNote",
     title: "이동 · 진행 막대",
     group: status,
+    layer: "분자",
     load: () => import("../_demos/progress"),
   },
 ]
