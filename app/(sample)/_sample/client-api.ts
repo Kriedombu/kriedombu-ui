@@ -1,6 +1,7 @@
 // 견본 화면의 브라우저 명령 — 정적 견본 데이터(lib/mock)의 처리기를 브라우저 쪽 사본에서 바로 부른다. HTTP 목 API는 뺐다(결정 97)
-// 주소 문자열은 명령 이름일 뿐이다(HTTP로 보내지 않는다). 한 시도 한 키(Idempotency-Key · 104) · 처리 중 늦춤 · 강제 상태의 거절 ·
-// 성공 + 경고는 목 틀(lib/mock/run.ts runCommand)이 그대로 낸다. 바꾼 값은 이 탭의 사본에만 남는다(새로 고침하면 처음 값)
+// 주소 문자열은 명령 이름일 뿐이다(HTTP로 보내지 않는다). 처리 중 늦춤 · 강제 상태의 거절 · 성공 + 경고는 목 틀(lib/mock/run.ts runCommand)이
+// 그대로 낸다. 바꾼 값은 이 탭의 사본에만 남는다(새로 고침하면 처음 값). 시도 키(부품 104 useAttemptKey · useSave가 주는 key)는 앱이
+// 서버에 실어 보낼 자리로 받기만 한다 — 같은 키 재생 · 422 · 409는 앱의 서버 몫이라 견본 데이터에서 걷었다(D1 ①)
 // 검토 모드에서 고른 상태(?state=)와 사용자(쿠키 kui-user)는 검토 모드에서만 받는다
 import type { SaveResult } from "kriedombu-ui"
 
@@ -124,7 +125,8 @@ export async function post<
 >(
   path: string,
   body: unknown,
-  key: string,
+  // 앱이 서버에 실어 보낼 시도 키 — 견본 데이터는 쓰지 않는다
+  _key: string,
   state: ScreenState | null = null
 ): Promise<ApiResult<T>> {
   const { c, params } = match(path)
@@ -132,9 +134,7 @@ export async function post<
   return toApiResult<T>(
     await runCommand(
       c.fn as Handler<unknown>,
-      path,
       body,
-      key,
       { state, user, params },
       c.access
     )

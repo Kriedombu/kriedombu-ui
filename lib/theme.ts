@@ -5,7 +5,7 @@
 //   (Next 문서 01-app/02-guides/preventing-flash-before-hydration.md). CSP는 script-src를 막지 않는다(next.config.ts) — 인라인 스크립트가 돈다
 // - 저장: localStorage THEME_KEY. 막힌 브라우저(저장소 거부 · 사생활 창)에서는 읽기 · 쓰기가 던진다 — 모두 try로 감싸 저장 없이 기기 설정으로 돈다
 // - 주소창 색: <meta name="theme-color">(app/layout.tsx viewport — 기기 설정별 두 줄)를 지금 모드의 바탕색으로 고친다(ThemeSync)
-// - 동작 시험 scripts/flow/theme.mjs · 첫 그림 · 저장 · 단추를 잰다
+// - 부품 시험 tests/parts/theme-mode.mjs · theme-toggle.mjs가 첫 그림 · 저장 · 단추를 잰다(scripts/flow/theme.mjs는 D1 ②로 뺐다)
 
 export type Theme = "light" | "dark"
 

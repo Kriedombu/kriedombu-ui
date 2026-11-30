@@ -1,5 +1,6 @@
 // 견본 화면의 목 처리 — 조회는 강제 상태(빈 · 많음 · 긴 문자열 · 거절 · 성공 · 성공 + 경고)를 여기서 낸다.
-// 명령은 판(version)이 다르면 409 · 강제 거절이면 그 화면의 거절 · 강제 경고면 성공 + 경고. 모두 복사본으로 내보낸다(C-026 ①)
+// 명령은 강제 거절이면 그 화면의 거절 · 강제 경고면 성공 + 경고 · 칸 오류면 422. 모두 복사본으로 내보낸다(C-026 ①)
+// 판(version) 409 · 같은 키 재생은 걷었다(D1 ① — 앱의 서버 몫). 판 번호는 화면이 다시 그릴 때 쓰는 값으로만 남는다
 import { copy, won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type {
@@ -18,7 +19,7 @@ import type {
 } from "@/lib/screens/types"
 
 import { ok, type MockResponse } from "./http"
-import { changed, fail, notFound, unauthorized, type Ctx } from "./run"
+import { fail, notFound, unauthorized, type Ctx } from "./run"
 import {
   MANY,
   PRODUCT_COUNT,
@@ -367,14 +368,9 @@ export function getOrder({ params, state, user }: Ctx<undefined>) {
     outcome: outcome(state, sc.order.reject, sc.order.warn),
   })
 }
-export function approveOrder({
-  params,
-  body,
-  state,
-}: Ctx<{ version: number }>) {
+export function approveOrder({ params, state }: Ctx<unknown>) {
   const o = findOrder(params.id)
   if (!o) return notFound()
-  if (body.version !== o.version) return changed()
   if (state === "reject" || o.status !== "waiting")
     return fail(409, "ALREADY_PROCESSED", sc.order.reject)
   o.status = "ready" satisfies OrderStatus
@@ -397,10 +393,9 @@ export function saveOrderMemo({
   params,
   body,
   state,
-}: Ctx<{ memo: string; phone: string; version: number }>) {
+}: Ctx<{ memo: string; phone: string }>) {
   const o = findOrder(params.id)
   if (!o) return notFound()
-  if (body.version !== o.version) return changed()
   if (state === "reject") return fail(409, "MEMO_LOCKED", sc.order.memoReject)
   if (body.phone && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(body.phone))
     return fail(422, "INVALID", copy.problem.invalid, {
@@ -480,23 +475,21 @@ export function uploadPhoto({
   db.photosVersion++
   return ok({ photo: clone(p), ...photoSet(db) }, 201)
 }
-/** 삭제 — 판이 다르면 409. 대표를 지우면 남은 첫 장이 대표 */
-export function deletePhoto({ params, body }: Ctx<{ version: number }>) {
+/** 삭제 — 대표를 지우면 남은 첫 장이 대표 */
+export function deletePhoto({ params }: Ctx<unknown>) {
   const db = store().db
-  if (body.version !== db.photosVersion) return changed()
   if (!db.photos.some((p) => p.id === params.id)) return notFound()
   db.photos = db.photos.filter((p) => p.id !== params.id)
   if (db.photosCover === params.id) db.photosCover = db.photos[0]?.id ?? null
   db.photosVersion++
   return ok(photoSet(db))
 }
-/** 순서 바꾸기 · 대표 고르기 — 같은 사진들의 새 차례만 받는다. 판이 다르면 409 */
+/** 순서 바꾸기 · 대표 고르기 — 같은 사진들의 새 차례만 받는다 */
 export function arrangePhotos({
   body,
   state,
-}: Ctx<{ order: string[]; cover: string | null; version: number }>) {
+}: Ctx<{ order: string[]; cover: string | null }>) {
   const db = store().db
-  if (body.version !== db.photosVersion) return changed()
   if (state === "reject")
     return fail(409, "ARRANGE_LOCKED", sc.create.arrangeReject)
   const ids = db.photos.map((p) => p.id)
@@ -539,10 +532,9 @@ export function getSettings({ state, user }: Ctx<undefined>) {
     outcome: outcome(state, sc.settings.reject, sc.settings.warn),
   } satisfies Settings)
 }
-type SectionBody = { values: Record<string, string>; version: number }
+type SectionBody = { values: Record<string, string> }
 export function saveSettings({ params, body, state }: Ctx<SectionBody>) {
   const db = store().db
-  if (body.version !== db.settings.version) return changed()
   const v = body.values ?? {}
   const errors: Record<string, string> = {}
   if (params.section === "manager") {
@@ -714,12 +706,10 @@ type AppBody = {
   status: Application["status"]
   memo: string
   people: string
-  version: number
 }
 export function saveApplication({ params, body, state }: Ctx<AppBody>) {
   const a = store().db.applications.find((x) => x.id === params.id)
   if (!a) return notFound()
-  if (body.version !== a.version) return changed()
   if (!/^\d{1,4}$/.test(String(body.people ?? "")))
     return fail(422, "INVALID", copy.problem.invalid, {
       errors: { people: sc.applications.errors.people },
@@ -808,9 +798,8 @@ export function addComment({ body, state }: Ctx<{ text: string }>) {
 export function saveScore({
   body,
   state,
-}: Ctx<{ value: number; note: string; version: number }>) {
+}: Ctx<{ value: number; note: string }>) {
   const db = store().db
-  if (body.version !== db.review.version) return changed()
   const v = Number(body.value)
   if (!(Number.isInteger(v) && v >= 1 && v <= 5))
     return fail(422, "INVALID", copy.problem.invalid, {

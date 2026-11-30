@@ -3,7 +3,7 @@
 //   일반 빌드: pnpm build(NEXT_PUBLIC_REVIEW=0 next build) — 꺼진다
 // 일반 빌드도 값을 0으로 **명시**한다: 서버 번들은 빌드 때 정의되지 않은 NEXT_PUBLIC_ 값을 박지 않고 실행 때 읽는다
 // (Next 16.3.4 · Turbopack 실측 — 그냥 `next build`면 `next start` 때 NEXT_PUBLIC_REVIEW=1을 주면 서버 쪽이 켜졌다).
-// 정의해서 빌드하면 값이 박혀 실행 때 env로 바꿀 수 없다 — pnpm check:review-off가 실행 env를 1로 주고도 꺼졌는지 본다
+// 정의해서 빌드하면 값이 박혀 실행 때 env로 바꿀 수 없다(이것을 재던 check:review-off는 D1 ②로 뺐다)
 export const REVIEW_MODE =
   process.env.NODE_ENV !== "production" ||
   process.env.NEXT_PUBLIC_REVIEW === "1"

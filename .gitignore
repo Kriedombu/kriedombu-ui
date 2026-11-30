@@ -51,8 +51,6 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
-# 상태 캡처(pnpm capture — scripts/capture-states.mjs · CAPTURE_OUT 기본)
-/.captures/
 .claude/worktrees/
 # 패키지 빌드(pnpm pkg:build)와 묶음(pnpm pack) — 커밋하지 않는다
 /dist/

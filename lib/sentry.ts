@@ -24,7 +24,7 @@ const NO_DATA = {
 const bare = (url: unknown) =>
   typeof url === "string" ? url.split(/[?#]/)[0] : url
 
-/** 보내기 직전 — 이벤트의 주소(request.url)는 dataCollection.urlQueryParams가 거르지 않는다(브라우저 실측 2026-10-22 · scripts/check-sentry.mjs) */
+/** 보내기 직전 — 이벤트의 주소(request.url)는 dataCollection.urlQueryParams가 거르지 않는다(브라우저 실측 2026-10-22 — 재던 check:sentry는 D1 ②로 뺐다) */
 function scrubEvent(event: ErrorEvent): ErrorEvent {
   if (event.request) {
     event.request.url = bare(event.request.url) as string | undefined
