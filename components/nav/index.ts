@@ -21,10 +21,14 @@ export { Footer, type FooterLink, type FooterProps } from "./Footer.tsx"
 export { PrevNext, type PrevNextProps } from "./PrevNext.tsx"
 export {
   SideNav,
+  SideNavRailToggle,
+  SideNavRoot,
+  SideNavTrigger,
   type SideNavGroup,
   type SideNavItem,
   type SideNavLink,
   type SideNavProps,
+  type SideNavRootProps,
 } from "./SideNav.tsx"
 export {
   Stepper,
@@ -37,11 +41,13 @@ export { TextLink, type TextLinkProps } from "./TextLink.tsx"
 export {
   HeaderIconLink,
   NavDrawer,
+  NavDrawerRow,
   NavLinks,
   Shell,
   StickyHeader,
   type HeaderIconLinkProps,
   type NavDrawerProps,
+  type NavDrawerRowProps,
   type NavItem,
   type NavLinksProps,
   type StickyHeaderProps,

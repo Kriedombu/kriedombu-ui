@@ -441,5 +441,31 @@ export default {
       await t.wait(400)
       t.eq(await axe(t.page, '[role="dialog"]'), "", "서랍")
     },
+    "D6 서버 컴포넌트가 이름(NavDrawerRow)으로 만든 서랍 줄 — 서버 응답 200 · 점 붙은 NavDrawer.Row 줄과 같은 꼴 · 누르면 이동":
+      async (t) => {
+        const res = await t.page.request.get(`${t.base}/parts/top-nav`)
+        t.eq(res.status(), 200, "서버 응답")
+        await t.page.setViewportSize({ width: 375, height: 800 })
+        await t.open()
+        await t.page.getByRole("button", { name: "메뉴 열기" }).click()
+        const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
+        await dlg.waitFor()
+        const [named, dotted] = await Promise.all(
+          ["row-quote", "row-cart"].map((id) =>
+            dlg.locator(`[data-testid="${id}"]`).evaluate((e) => {
+              const c = getComputedStyle(e)
+              return {
+                cls: e.className,
+                h: e.getBoundingClientRect().height,
+                line: c.borderBottomWidth,
+              }
+            })
+          )
+        )
+        t.eq(named, dotted, "같은 꼴")
+        t.eq(named.cls, "kui-nav-row", "줄 클래스")
+        await dlg.getByRole("link", { name: "견적함", exact: true }).click()
+        await t.page.waitForURL("**/parts/top-nav?quote=1")
+      },
   },
 }

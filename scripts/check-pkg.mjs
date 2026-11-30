@@ -6,7 +6,7 @@
 //  ⑤ 부품 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
 //  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
 //  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
-//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, check:copies가 ×2로 실패
+//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 한 벌 검사 · D6)가 ×2로 실패
 import { execFileSync, spawnSync } from "node:child_process"
 import {
   cpSync,
@@ -443,6 +443,7 @@ try {
     ["theme", "--seed"],
     ["theme", "--seed", "#2d76c5", "--what", "x"],
     ["theme", "--seed", "#2d76c5", "--override", "muted"],
+    ["copies", path.join(tmp, "없는-앱")],
   ])
     if (cli(args).status !== 1)
       fail.push(
@@ -457,16 +458,28 @@ try {
     "node_modules",
     "kriedombu-ui"
   )
-  const copies = () =>
-    spawnSync(
-      process.execPath,
-      [path.join(REPO, "scripts/check-copies.mjs"), app],
-      { encoding: "utf8" }
-    )
+  // 묶음의 bin으로 — 앱이 `npx kriedombu-ui copies`로 돌리는 그것(D6). dist 없이 도는지도 본다(theme만 dist를 부른다)
+  const copies = () => cli(["copies", app])
   const one = copies()
   if (one.status !== 0)
     fail.push(
-      `한 벌인데 check:copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
+      `한 벌인데 bin copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
+    )
+  // 닿지 않는 옛 판(pnpm은 판을 바꾼 뒤 .pnpm에 한동안 남긴다 — D6 빈 앱)은 세지 않는다
+  const orphan = path.join(
+    app,
+    "node_modules",
+    ".pnpm",
+    "kriedombu-ui@0.0.0-old",
+    "node_modules",
+    "kriedombu-ui"
+  )
+  mkdirSync(orphan, { recursive: true })
+  cpSync(path.join(at, "package.json"), path.join(orphan, "package.json"))
+  const old = copies()
+  if (old.status !== 0)
+    fail.push(
+      `닿지 않는 옛 판을 두 벌로 센다(.pnpm 안) — ${old.stderr.split("\n").slice(0, 2).join(" ")}`
     )
   cpSync(at, two, { recursive: true })
   cpSync(
@@ -475,7 +488,7 @@ try {
   )
   const both = copies()
   if (both.status !== 1 || !/kriedombu-ui ×2/.test(both.stderr))
-    fail.push(`두 벌인데 check:copies가 잡지 못한다(종료 ${both.status})`)
+    fail.push(`두 벌인데 bin copies가 잡지 못한다(종료 ${both.status})`)
   const store = (env) =>
     node(
       `globalThis.window = globalThis

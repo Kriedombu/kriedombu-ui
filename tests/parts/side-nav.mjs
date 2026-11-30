@@ -826,5 +826,37 @@ export default {
       await t.wait(400)
       t.eq(await axe(t.page, '[role="dialog"]'), "", "서랍")
     },
+    "D6 서버 컴포넌트에서 이름으로 — SideNavRoot · SideNavTrigger · SideNavRailToggle: 서버 HTML에 그려짐 · 접기 단추가 같은 뿌리의 막대를 접음 · 좁으면 메뉴 단추가 서랍을 엶":
+      async (t) => {
+        const s = '[data-testid="side-s"]'
+        const res = await t.page.request.get(`${t.base}/parts/side-nav`)
+        t.eq(res.status(), 200, "서버 응답")
+        const html = await res.text()
+        for (const id of ["side-s", "trigger-s", "rail-s"])
+          t.ok(html.includes(`data-testid="${id}"`), `서버 HTML ${id}`)
+        await t.open()
+        t.eq(await t.$(s).evaluate((e) => e.tagName), "ASIDE", "aside")
+        t.eq(
+          await t.$(`${s} nav`).getAttribute("aria-label"),
+          "서버 메뉴",
+          "nav"
+        )
+        const rail = t.page.locator('[data-testid="rail-s"]')
+        t.eq(await rail.getAttribute("aria-expanded"), "true", "펼침")
+        await rail.click()
+        await t.page.locator(`${s}[data-rail]`).waitFor()
+        t.eq(await rail.getAttribute("aria-expanded"), "false", "접힘")
+        await t.page.setViewportSize({ width: 600, height: 800 })
+        await t.open()
+        await t.page.locator('[data-testid="trigger-s"] button').click()
+        const dlg = t.page.getByRole("dialog", { name: "메뉴" })
+        await dlg.waitFor()
+        t.ok(
+          await dlg
+            .getByRole("link", { name: "대시보드", exact: true })
+            .isVisible(),
+          "서랍 링크"
+        )
+      },
   },
 }
