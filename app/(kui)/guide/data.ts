@@ -1,4 +1,4 @@
-// 한 페이지 설명(/guide)의 글 — 액션플랜-디자인시스템 D4 「한 페이지 설명(사장님 · 개발자 · 디자이너)」
+// 한 페이지 설명(/guide)의 글 — 액션플랜-디자인시스템 D4 「한 페이지 설명(사장님 · 개발자 · 디자이너)」 · 맨 위 「누가 무엇을 보면 되나」는 걷음(D4-1 사용자 말)
 // 값(토큰 수 · 색)은 여기 적지 않는다 — 페이지가 tokens.json(kriedombu-ui/tokens.json)과 그려진 테마에서 읽는다. 여기는 이름 · 풀이 · 순서뿐
 // 이름(토큰 · 색 역할 · 부품 slug)과 코드 토막의 import는 pnpm check:usage가 계약 · 대장과 대조한다
 // Node가 바로 읽게(형 지우기) 형만 적고 다른 파일을 부르지 않는다
@@ -16,29 +16,6 @@ export const SECTIONS: readonly GuideSection[] = [
   { id: "criteria", title: "7. 정한 기준 · 넓히는 법" },
   { id: "new-part", title: "8. 새 부품을 만드는 자리" },
   { id: "version", title: "9. 판 올리기" },
-]
-
-/** 맨 위 「누가 무엇을 보면 되나」 — 사람마다 볼 절 */
-export const AUDIENCE: readonly {
-  who: string
-  what: string
-  sections: readonly string[]
-}[] = [
-  {
-    who: "사장님",
-    what: "무엇을 만들었고 얼마나 되었는지, 판을 어떻게 올리는지",
-    sections: ["what", "layers", "version"],
-  },
-  {
-    who: "개발자",
-    what: "설치와 부르는 법, 새 부품 · 새 색을 정하는 기준과 만드는 순서 — 부품마다의 「쓰는 법」은 부품 목차의 각 페이지 머리",
-    sections: ["use", "criteria", "new-part", "layers"],
-  },
-  {
-    who: "디자이너",
-    what: "색 · 글 · 간격 · 모서리 · 밀도 · 움직임 값과 테마, 배치 규칙, 팔레트를 정한 기준과 넓히는 법",
-    sections: ["tokens", "theme", "layout", "criteria"],
-  },
 ]
 
 /** ① 원칙 셋 — CLAUDE.md 원칙을 쉬운 말로 */
