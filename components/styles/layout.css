@@ -78,7 +78,8 @@
     min-width: 0;
   }
   /* CardGrid — 부모 480 이하 136(05 40-26) · 481-639 sm 150 · md 200 · lg 212(05 40-1) · 640 이상 sm 150 · md 200 · lg 240(05 40-26).
-     최대 폭 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 줄 사이 --card-p */
+     최대 폭 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 줄 사이 --card-p이되 16(--kui-space-4) 아래로 내려가지 않음
+     — 촘촘 12 → 16 · 보통 16 · 넉넉 24 그대로(W2 판정 4-2 「카드간 세로 간격이 너무 좁아. 16px정도로 늘려줘.」) */
   .kui-card-grid {
     --_min: 136px;
     display: grid;
@@ -86,7 +87,7 @@
       auto-fill,
       minmax(min(100%, var(--_min)), 1fr)
     );
-    gap: var(--kui-card-p) 16px;
+    gap: max(var(--kui-card-p), var(--kui-space-4)) 16px;
     margin: 0;
     padding: 0;
     list-style: none;

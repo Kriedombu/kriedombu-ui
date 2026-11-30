@@ -244,6 +244,26 @@ export default {
         t.eq(await t.css(CARDS, "border-top-width"), "0px", "테두리 없음")
         t.eq(await t.page.locator('[data-slot="pagination"]').count(), 1, "41")
       },
+    "W2 판정 4-2 — 카드 줄 사이 16(촘촘 12에서) · 열 사이 16 그대로 · 창 1280 · 720 · 390":
+      async (t) => {
+        await begin(t)
+        for (const w of [1280, 720, 390]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          await t.open({ cat: "box", theme: "web", density: "compact" })
+          const m = await t.page.evaluate((cs) => {
+            const cards = [...document.querySelectorAll(cs)].map((c) =>
+              c.getBoundingClientRect()
+            )
+            const row1 = cards.findIndex((r) => r.top > cards[0].bottom)
+            return {
+              rows: cards[row1].top - cards[0].bottom,
+              cols: cards[1].left - cards[0].right,
+            }
+          }, CARDS)
+          t.near(m.rows, 16, 0.5, `${w} 줄 사이`)
+          t.near(m.cols, 16, 0.5, `${w} 열 사이`)
+        }
+      },
     "UC-화면1-06 오류 — 68 + 「다시 시도」 · 조건은 남음": async (t) => {
       await begin(t)
       await t.open({ q: "박스", state: "error" })
