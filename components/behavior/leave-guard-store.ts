@@ -137,6 +137,8 @@ const active = () => {
 export function requestLeave(go: () => void) {
   // 안내 창이 없는 앱에서 이동이 막히지 않게
   if (!anyDirty() || !listeners.size) return go()
+  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 이동 막대가 먼저 뜨지 않게(W2 D2 100)
+  tell("ask")
   afterMenusClose(() =>
     // 메뉴가 닫히며 초점을 연 단추로 돌려준 다음
     requestAnimationFrame(() => ask(go, active() ?? lastField))

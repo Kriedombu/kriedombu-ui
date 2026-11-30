@@ -60,6 +60,16 @@ export default {
       },
     "UC-100-09 떠날 때 안내 — 묻는 동안 · 「계속 입력」 뒤 이동 막대(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
       async (t) => {
+        // 늦음 주입 — 메뉴 판이 닫히는 움직임을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21틀 뒤에 묻는다). 부하의 파이어폭스에서
+        // 메뉴가 늦게 닫혀 누른 뒤 150ms가 지나 막대가 먼저 떴다(21ms 깜박임 — 잼). 이 주입으로 그 늦음을 늘 만든다
+        await t.page.addInitScript(() =>
+          document.addEventListener("DOMContentLoaded", () => {
+            const st = document.createElement("style")
+            st.textContent =
+              ".kui-menu-popover[data-exiting]{animation-duration:3s !important}"
+            document.head.append(st)
+          })
+        )
         for (const [how, go] of [
           ["메뉴", (x) => menuItem(x, "dirty-menu", "표시 견본으로")],
           ["링크", (x) => x.$("@dirty-link").click()],
