@@ -117,6 +117,7 @@ export const LAYOUT: Record<string, Usage> = {
         note: "머리글 — 안에 초점이 있는 동안 위 여백 0",
       },
     ],
+    lang: "ts",
     code: `import { usePageVar } from "kriedombu-ui"
 
 usePageVar("--kui-float-h", barRef)`,

@@ -7,6 +7,7 @@ export {
   type PersonProps,
 } from "./Avatar.tsx"
 export { Code, Kbd, type CodeProps, type KbdProps } from "./Code.tsx"
+export { CodeBlock, type CodeBlockProps } from "./CodeBlock.tsx"
 export {
   BulletList,
   NumberList,

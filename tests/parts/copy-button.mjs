@@ -1,4 +1,6 @@
 // 7 CopyButton — 명세 10의 시험 줄 · UC-7
+import { SZ } from "../lib.mjs"
+
 /** 클립보드를 바꿔 끼운다 — ok: 됨 · area: API 막힘(execCommand만) · none: 둘 다 막힘 */
 const clip = (t, kind) =>
   t.page.addInitScript((k) => {
@@ -284,6 +286,22 @@ export default {
         t.eq(
           await t.css("@copy", "border-top-color"),
           await t.token("@copy", "control-line"),
+          `${d} 선`
+        )
+      }
+    },
+    "size sm — 1의 sm 높이(밀도 셋) · 누르는 자리 24 이상 · 같은 선": async (
+      t
+    ) => {
+      for (const d of ["compact", "regular", "roomy"]) {
+        await t.open({ density: d })
+        const r = await t.rect("@sm")
+        t.eq(r.h, SZ[d]["c-h-sm"], `${d} 높이`)
+        t.ok(r.w >= 24 && r.h >= 24, `${d} ${r.w}×${r.h}`)
+        t.eq(await t.$("@sm").getAttribute("data-size"), "sm", `${d} data-size`)
+        t.eq(
+          await t.css("@sm", "border-top-color"),
+          await t.token("@sm", "control-line"),
           `${d} 선`
         )
       }

@@ -1,6 +1,9 @@
 // 부품 페이지 머리의 「쓰는 법」 블록(액션플랜-디자인시스템 D4) — 데이터는 ../usage.ts(묶음마다 _usage/<묶음>.ts) · 층은 대장 줄의 layer
-// 부품 시험 · 검사가 부품을 찾는 자리(data-slot · 단추 · 링크)와 겹치지 않게 패키지 부품 없이 HTML만 쓰고, 눌리는 것 · 초점 가는 것을 두지 않는다
-import type { Usage } from "../usage"
+// 코드는 121 CodeBlock(왼쪽 위 언어 · 오른쪽 위 복사 — D4 사용자 말 2026-12-01). 블록 안에 눌리는 것 · 초점 가는 것은 그 복사 단추 하나뿐.
+// 부품 시험은 견본 판(x-kui-view: canvas — 블록 없음)에서 돌아 이 단추가 부품 시험의 Tab 차례 · 누름에 끼지 않는다
+import { CodeBlock } from "kriedombu-ui"
+
+import { usageLang, type Usage } from "../usage"
 
 export function UsageBlock({ layer, usage }: { layer: string; usage: Usage }) {
   return (
@@ -50,12 +53,9 @@ export function UsageBlock({ layer, usage }: { layer: string; usage: Usage }) {
           )}
         </dd>
       </dl>
-      <pre
-        data-usage="code"
-        className="m-0 rounded-[var(--kui-ch-r)] bg-[var(--surface-secondary)] p-2 font-mono text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] [overflow-wrap:anywhere] whitespace-pre-wrap"
-      >
+      <CodeBlock data-usage="code" lang={usageLang(usage)}>
         {usage.code}
-      </pre>
+      </CodeBlock>
     </section>
   )
 }

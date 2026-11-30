@@ -5,7 +5,7 @@
 
 export type GuideSection = { id: string; title: string }
 
-/** 절 차례 — 위에서부터 ①-⑧ */
+/** 절 차례 — 위에서부터 ①-⑨ */
 export const SECTIONS: readonly GuideSection[] = [
   { id: "what", title: "1. 무엇인가" },
   { id: "tokens", title: "2. 토큰" },
@@ -13,8 +13,9 @@ export const SECTIONS: readonly GuideSection[] = [
   { id: "layers", title: "4. 층별 부품" },
   { id: "layout", title: "5. 배치 규칙" },
   { id: "use", title: "6. 쓰는 법" },
-  { id: "new-part", title: "7. 새 부품이 필요할 때" },
-  { id: "version", title: "8. 판 올리기" },
+  { id: "criteria", title: "7. 정한 기준 · 넓히는 법" },
+  { id: "new-part", title: "8. 새 부품을 만드는 자리" },
+  { id: "version", title: "9. 판 올리기" },
 ]
 
 /** 맨 위 「누가 무엇을 보면 되나」 — 사람마다 볼 절 */
@@ -30,13 +31,13 @@ export const AUDIENCE: readonly {
   },
   {
     who: "개발자",
-    what: "설치와 부르는 법, 새 부품을 만드는 순서 — 부품마다의 「쓰는 법」은 부품 목차의 각 페이지 머리",
-    sections: ["use", "new-part", "layers"],
+    what: "설치와 부르는 법, 새 부품 · 새 색을 정하는 기준과 만드는 순서 — 부품마다의 「쓰는 법」은 부품 목차의 각 페이지 머리",
+    sections: ["use", "criteria", "new-part", "layers"],
   },
   {
     who: "디자이너",
-    what: "색 · 글 · 간격 · 모서리 · 밀도 · 움직임 값과 테마, 배치 규칙",
-    sections: ["tokens", "theme", "layout"],
+    what: "색 · 글 · 간격 · 모서리 · 밀도 · 움직임 값과 테마, 배치 규칙, 팔레트를 정한 기준과 넓히는 법",
+    sections: ["tokens", "theme", "layout", "criteria"],
   },
 ]
 
@@ -191,12 +192,14 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
   },
 ]
 
-/** ⑥ 설치 · 쓰는 법 — 코드 토막(kind: js는 import를 계약과 대조 · css는 @import 자리를 exports와 대조 · sh · text는 대조 없음).
+/** ⑥ 설치 · 쓰는 법 — 코드 토막(lang: 보이는 언어 · kind: js는 import를 계약과 대조 · css는 @import 자리를 exports와 대조 · sh · text는 대조 없음).
  *  D6 설치 시험(빈 Next 앱에 묶음을 설치해 빌드 0)에서 찾은 빈 곳 아홉을 담는다. 같은 토막이 패키지 README.md에도 있어야 한다(check:usage) */
 export const INSTALL: readonly {
   id: string
   title: string
   kind: "js" | "css" | "sh" | "text"
+  /** 코드 블록(121) 왼쪽 위 언어 — README의 같은 토막 울타리(세 역따옴표 + 언어)와 같다(check:usage) */
+  lang: "bash" | "js" | "yaml" | "css" | "tsx"
   note?: string
   code: string
 }[] = [
@@ -204,6 +207,7 @@ export const INSTALL: readonly {
     id: "add",
     title: "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · Tailwind PostCSS",
     kind: "sh",
+    lang: "bash",
     note: "피어는 패키지가 시험한 판 그대로 맞춥니다. 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
     code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5
 pnpm add -D @tailwindcss/postcss@4.3.3`,
@@ -212,12 +216,14 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     id: "postcss",
     title: "2. postcss.config.mjs",
     kind: "text",
+    lang: "js",
     code: `export default { plugins: { "@tailwindcss/postcss": {} } }`,
   },
   {
     id: "one-copy",
     title: "3. react-aria-components 한 벌만 — pnpm-workspace.yaml",
     kind: "text",
+    lang: "yaml",
     note: "새로 설치하면 @heroui/react 3.2.6 → @adobe/react-spectrum 3.47.7 경로로 react-aria-components 1.22.1이 한 벌 더 들어옵니다(두 벌이면 토스트 · 초점 문맥이 갈립니다). 아래를 적은 뒤 node_modules를 지우고 다시 설치합니다.",
     code: `overrides:
   "@adobe/react-spectrum": "3.47.5"`,
@@ -226,6 +232,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     id: "css",
     title: "4. 앱 CSS — 층 → Tailwind → HeroUI → 패키지 → 테마 순서",
     kind: "css",
+    lang: "css",
     code: `@import "kriedombu-ui/layers.css";
 @import "tailwindcss";
 @import "@heroui/styles";
@@ -237,6 +244,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     title:
       "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · NextRouter 한 번 · 글꼴",
     kind: "js",
+    lang: "tsx",
     note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다.",
     code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "./globals.css"
@@ -262,6 +270,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
     id: "parts",
     title: "6. 부품 — 라이브러리 kriedombu-ui",
     kind: "js",
+    lang: "tsx",
     code: `import { Button, Field, FormFrame } from "kriedombu-ui"
 
 <FormFrame aria-label="거래처" onSubmit={save} actions={<Button type="submit">저장</Button>}>
@@ -272,6 +281,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
     id: "client-only",
     title: "7. 붙은 부품은 이름으로 — 서버 컴포넌트에서도",
     kind: "js",
+    lang: "tsx",
     note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점으로 부르는 꼴은 서버 컴포넌트에서 undefined가 됩니다("use client" 파일의 붙은 값). 같은 부품을 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 부르면 됩니다. 옆 메뉴의 줄마다 icon은 필수입니다.',
     code: `import { Home } from "lucide-react"
 import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
@@ -286,6 +296,7 @@ const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon:
     id: "app",
     title: "8. 앱 공용 — kriedombu-ui/app · kriedombu-ui/app/next",
     kind: "js",
+    lang: "tsx",
     code: `import { useSave } from "kriedombu-ui/app"
 import { useListQuery } from "kriedombu-ui/app/next"`,
   },
@@ -293,11 +304,144 @@ import { useListQuery } from "kriedombu-ui/app/next"`,
     id: "theme",
     title: "9. 내 테마 — 씨앗 색 하나로 라이트 · 다크 한 벌",
     kind: "sh",
+    lang: "bash",
     code: `npx kriedombu-ui theme --seed "#2d76c5" > theme.css`,
   },
 ]
 
-/** ⑦ 새 부품이 필요할 때(결정 104 ③) */
+/**
+ * ⑦ 정한 기준 · 넓히는 법(D4 사용자 말 2026-12-01 「컴포넌트나 팔레트를 설정한 기준, 확장하는 기준이 없는거 같아.
+ *    필요한 컴포넌트를 만들거나 팔레트를 확장할 경우 어떤 방식으로 정할지 소개하는 섹션이 있으면 좋겠어.」)
+ * 글은 지어내지 않고 CRITERIA_REFS의 문서 · 코드 줄에서 옮겨 쉬운 말로 — pnpm check:usage ⑧이 그 줄에 근거 낱말이 있는지 본다
+ */
+export const PART_SOURCES: readonly {
+  what: string
+  from: string
+  note: string
+}[] = [
+  {
+    what: "값(글 단계 · 간격 · 높이 · 모서리)",
+    from: "Radix Themes 3.2.1",
+    note: "주 레퍼런스 — 글자 · 간격 · 높이가 배율 하나로 함께 움직입니다",
+  },
+  {
+    what: "쓰는 규칙",
+    from: "Carbon",
+    note: "모양 후보에서는 뺐고 쓰는 규칙만 남겼습니다(단추 위계 · 폼 · 긴 글 굵기 등)",
+  },
+  {
+    what: "동작 · 키보드",
+    from: "WAI-ARIA APG",
+    note: "HeroUI 3 부품을 감싸고, HeroUI에 없는 것만 react-aria나 HTML로 새로 만듭니다",
+  },
+  {
+    what: "접근성",
+    from: "WCAG 2.2 AA",
+    note: "글 대비 4.5 · 선과 초점 3 · 눌리는 자리 24 × 24 이상",
+  },
+  {
+    what: "토큰 형식",
+    from: "DTCG 2025.10",
+    note: "tokens.json 한 파일 — 앞으로의 앱 묶음도 같은 파일을 읽습니다",
+  },
+]
+
+/** ⑦ 부품을 고른 기준 */
+export const PART_PICK: readonly string[] = [
+  "대런 웹 256 · 어드민 254 · 사케 100개 화면의 부품을 같은 일끼리 묶어 정규 부품 114로 합쳤습니다. 여러 앱에 사본이 있던 것이 먼저입니다(부품 목록 「합침」).",
+  "업무 부품과 검토 도구(웹 75 · 어드민 72 · 사케 8)는 디자인 시스템에 넣지 않고 프로젝트에 남겼습니다.",
+  "공개 디자인 시스템 다섯(Radix Themes · Carbon · SEED · Ant Design · HeroUI) 가운데 세 곳 이상에 있는데 우리에게 없던 것은 더했습니다(아이콘 단추 · 스위치 · 글자 수 등). 쓰는 화면이 없으면 만들지 않고 자리만 둡니다(트리 · 오른쪽 누름 메뉴 · 진행 원).",
+  "부품마다 Atomic Design 다섯 층 가운데 하나에 둡니다(4절).",
+]
+
+/** ⑦ 새 부품이 필요할 때 묻는 순서 — 만드는 자리는 ⑧(결정 104 ③) */
+export const PART_QUESTIONS: readonly string[] = [
+  "있는 부품 · 속성의 조합으로 되나 — 되면 만들지 않고 그 부품의 쓰는 법에 적습니다.",
+  "한 앱의 업무에만 쓰나 — 그러면 프로젝트에 둡니다. 두 앱 이상이 쓰거나 쓸 것이면 디자인 시스템으로 갑니다.",
+  "다른 디자인 시스템 셋 이상에 있나 — 업계 대조 다섯 곳에서 이름 · 속성 · 동작을 찾아 그 꼴을 따릅니다. 근거가 없으면 「근거 없음」으로 적고 여쭙니다(원칙 2).",
+  "명세를 씁니다 — 하는 일 · 구조 · 속성 · 크기(토큰만) · 상태 · 키보드(APG) · 접근성(WCAG 2.2 AA) · 글 · 시험.",
+  "부품 목차에 줄(번호 · 묶음 · 층)을 더하고 견본 · 쓰는 법 · 세 엔진 시험을 만듭니다. 시험은 일부러 어긴 코드에서 빨강이 되는지 확인합니다.",
+  "사람이 부품 목차에서 「좋음 / 다시」로 판정합니다(원칙 3).",
+  "새 부품 · 새 속성은 부(가운데) 판을 올립니다(9절).",
+]
+
+/** ⑦ 팔레트 — 씨앗 색에서 역할 색을 뽑는 규칙(쉬운 말) */
+export const PALETTE_RULES: readonly string[] = [
+  "씨앗 색 하나로 라이트 · 다크 한 벌을 뽑습니다. 값은 색 이름이 아니라 역할(바탕 · 글 · 선 · 상태 회색 · 강조 · 뜻)마다 나옵니다.",
+  "척도: Radix Colors 3.0.0에서 씨앗에 가장 가까운 두 척도를 섞어, 색상을 씨앗에 맞춘 12단계를 만듭니다.",
+  "포인트(주 단추): 씨앗의 색상은 그대로 두고 채도는 52까지 · 톤은 26-50으로 맞춥니다. 흰 글자가 4.6 이상 되는 자리입니다 — 너무 쨍한 색은 대런 연두만큼 누그러집니다.",
+  "회색: 밝기는 Radix gray, 채도는 씨앗 색으로 살짝 물든 회색입니다. 바탕 · 선 · 상태 회색이 같은 기운을 띱니다.",
+  "뜻 색: 성공 · 주의 · 위험은 대비를 맞춘 값을 씁니다. 진행 · 안내는 강조색을 빌리되, 뜻 색과 가까우면 파랑으로 바꿉니다.",
+  "대비: 글은 놓이는 바탕에서 4.5 이상(본문 · 보조 · 링크 · 단추 글 · 배지 글), 입력 칸 선 · 오류 칸 선 · 초점 고리는 3 이상입니다. 뽑을 때마다 재고, 걸리면 만들기가 멈춥니다.",
+  "문턱(채도 52 · 갈림 2 같은 수)은 씨앗 15종을 보며 만들 때 정한 값입니다 — 외부 근거는 없고, 사람이 그림으로 판정했습니다.",
+]
+
+/** ⑦ 넓히는 법 — 새 브랜드 색(코드는 check:usage가 진입점 · 이름을 대조) */
+export const PALETTE_NEW_BRAND: {
+  steps: readonly string[]
+  code: string
+  lang: "ts"
+} = {
+  steps: [
+    "씨앗 색 하나로 뽑습니다 — 명령은 6절 9, 코드는 아래(빌드 때 한 번 · 화면에서 계산하지 않습니다).",
+    "검사: 대비 · 갈림에 걸리면 createTheme가 멈추고 까닭을 알려 줍니다. 덮은 값(overrides)도 같은 검사를 거치고, 까닭이 있으면 allow에 적어 넘깁니다(결과에 남습니다).",
+    "그림 확인: 3절처럼 라이트 · 다크를 나란히 놓고 사람이 봅니다 — 선명한 색의 면적처럼 검사가 재지 못하는 것이 있습니다.",
+    "여러 앱이 같이 쓸 대표 테마면 값을 굳혀 패키지에 넣습니다(테마-값.json 꼴) → pnpm themes:build → pnpm check:theme → 부 판.",
+  ],
+  lang: "ts",
+  code: `import { createTheme, themeToCss } from "kriedombu-ui/theme"
+
+const css = themeToCss(createTheme({ seed: "#2d76c5" }), { name: "brand" })`,
+}
+
+/** ⑦ 넓히는 법 — 새 역할 색 */
+export const PALETTE_NEW_ROLE: { when: string; steps: readonly string[] } = {
+  when: "있는 역할로 안 될 때만 더합니다. 같은 뜻이면 이름을 새로 만들지 않습니다. 부품 CSS는 역할 이름만 쓰고 색 값을 적지 않습니다(적으면 검사가 빨강).",
+  steps: [
+    "명세 01-테마 2절 표에 역할 이름과 뜻을 더합니다.",
+    "뽑는 규칙을 정합니다 — 어느 척도 단계에서, 어느 바탕과 대비 몇 이상인지(대비 줄을 함께 더함).",
+    "굳힌 테마 넷(웹 · 어드민 × 라이트 · 다크)의 값을 정합니다.",
+    "pnpm themes:build · pnpm contract:kui(역할 이름이 모든 테마에 같은지) · pnpm check:theme(고르지 않은 432색 × 두 모드에서 어색한 곳 0)를 돌립니다.",
+    "사람이 그림으로 판정한 뒤 부 판을 올립니다.",
+  ],
+}
+
+/** ⑦ 근거 줄 — [파일, 줄(첫 줄 또는 「첫-끝」), 그 줄에 있어야 하는 낱말] · 절 끝에 작은 글로. check:usage ⑧이 파일 · 줄 · 낱말을 대조 */
+export const CRITERIA_REFS: readonly {
+  file: string
+  line: string
+  word: string
+}[] = [
+  { file: "CLAUDE.md", line: "31", word: "Radix Themes" },
+  { file: "docs/S0-기준.md", line: "35", word: "Radix Themes 3.2.1" },
+  { file: "docs/S0-기준.md", line: "41", word: "DTCG 2025.10" },
+  { file: "docs/decisions.md", line: "87", word: "쓰는 규칙은 남김" },
+  { file: "docs/명세/00-공통.md", line: "9", word: "WAI-ARIA APG" },
+  { file: "docs/명세/00-공통.md", line: "23", word: "24 × 24" },
+  { file: "docs/부품-목록.md", line: "4", word: "정규 부품 114" },
+  { file: "docs/업계-대조.md", line: "3", word: "Ant Design" },
+  { file: "docs/업계-대조.md", line: "7", word: "세 곳 이상" },
+  { file: "docs/업계-대조.md", line: "11-18", word: "스위치" },
+  { file: "scripts/contract-kui.mjs", line: "391-394", word: "ContextMenu" },
+  { file: "app/(kui)/parts/layers.ts", line: "1", word: "Atomic Design" },
+  { file: "docs/decisions.md", line: "110", word: "역반영" },
+  { file: "docs/팔레트.md", line: "56-58", word: "Radix Colors 3.0.0" },
+  { file: "docs/팔레트.md", line: "81", word: "대런만큼" },
+  { file: "docs/명세/01-테마.md", line: "3", word: "판정 승인" },
+  { file: "docs/명세/01-테마.md", line: "7", word: "createTheme" },
+  { file: "docs/명세/01-테마.md", line: "8", word: "굳힌 테마" },
+  { file: "docs/명세/01-테마.md", line: "12-19", word: "상태 회색" },
+  { file: "docs/명세/01-테마.md", line: "27", word: "채도 52" },
+  { file: "docs/명세/01-테마.md", line: "31", word: "R6" },
+  { file: "docs/명세/01-테마.md", line: "40", word: "외부 근거 없음" },
+  { file: "docs/명세/01-테마.md", line: "44", word: "overrides" },
+  { file: "components/theme/generate.ts", line: "470-491", word: "4.5" },
+  { file: "components/theme/create-theme.ts", line: "64-68", word: "allow" },
+  { file: "scripts/contract-kui.mjs", line: "348-361", word: "색 역할 이름" },
+  { file: "scripts/check-theme.mjs", line: "1-2", word: "432색" },
+]
+
+/** ⑧ 새 부품을 만드는 자리(결정 104 ③) */
 export const NEW_PART: readonly string[] = [
   "프로젝트를 시작하기 전에 요구사항을 디자인 시스템에서 한 번 훑어 모자란 부품을 찾습니다.",
   "새 디자인 · 부품은 디자인 시스템에서 먼저 만들고 판을 올려 씁니다(명세 → 부품 → 견본 → 시험 → 판정).",

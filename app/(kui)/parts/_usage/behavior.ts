@@ -54,6 +54,7 @@ export const BEHAVIOR: Record<string, Usage> = {
         note: "적는 대로 검색할 때 기다리는 시간",
       },
     ],
+    lang: "ts",
     code: `import { useListQuery } from "kriedombu-ui/app/next"
 
 const { params, set } = useListQuery()
@@ -75,6 +76,7 @@ set({ status: "wait" })`,
         note: "메뉴가 다 닫힌 뒤 할 일(창 열기)",
       },
     ],
+    lang: "ts",
     code: `import { afterMenusClose, refocusAfterOverlay } from "kriedombu-ui"
 
 afterMenusClose(() => setOpen(true))
@@ -111,6 +113,7 @@ refocusAfterOverlay(openerRef.current)`,
         note: "키를 만드는 법(기본 무작위)",
       },
     ],
+    lang: "ts",
     code: `import { useAttemptKey } from "kriedombu-ui/app"
 
 const attempt = useAttemptKey()
@@ -133,6 +136,7 @@ const key = attempt.keyFor(JSON.stringify(body))`,
       },
       { name: "form", of: "fieldsOf", note: "폼 → 이름으로 값을 읽는 함수" },
     ],
+    lang: "ts",
     code: `import { fieldsOf, useSave } from "kriedombu-ui/app"
 
 const save = useSave({ send, doneMessage: "저장했습니다", failed })
@@ -192,6 +196,7 @@ const reduce = useReducedMotion()
         note: "고리와 칸 사이(기본 2 · 입력 칸 -1)",
       },
     ],
+    lang: "ts",
     code: `/* 패키지 CSS를 부르면 초점 고리 · 앵커 여백이 걸립니다 */
 import "kriedombu-ui/styles.css"`,
   },
