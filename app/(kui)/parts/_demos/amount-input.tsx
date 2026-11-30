@@ -37,7 +37,11 @@ export default function AmountInputDemo() {
   const [sent, setSent] = useState<string[]>([])
   return (
     <>
-      <Section id="basic" title="금액">
+      <Section
+        id="basic"
+        title="금액"
+        note="값이 1이면 앱이 거절하는 오류를 흉내 냄(「앱의 오류입니다.」 — 앱의 검사 글이 칸 아래에 뜨는 모습). 「0001」도 수로는 1이라 같은 오류가 뜨고, 칸을 떠나면 앞자리 0을 지워 「1」로 보임"
+      >
         <form
           noValidate
           className="demo-col"
