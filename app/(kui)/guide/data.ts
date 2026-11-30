@@ -270,18 +270,17 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
   },
   {
     id: "client-only",
-    title: "7. 점 붙은 이름은 클라이언트 파일에서",
+    title: "7. 붙은 부품은 이름으로 — 서버 컴포넌트에서도",
     kind: "js",
-    note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점으로 부르는 붙은 부품은 서버 컴포넌트에서 undefined가 됩니다 — "use client" 파일에서 부릅니다. 이름 내보내기(SideNavRoot 등 — 다른 작업에서 더하는 중)가 들어오면 서버에서도 그 이름으로 부르면 됩니다. 옆 메뉴의 줄마다 icon은 필수입니다.',
-    code: `"use client"
-import { Home } from "lucide-react"
-import { SideNav, type SideNavGroup } from "kriedombu-ui"
+    note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점으로 부르는 꼴은 서버 컴포넌트에서 undefined가 됩니다("use client" 파일의 붙은 값). 같은 부품을 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 부르면 됩니다. 옆 메뉴의 줄마다 icon은 필수입니다.',
+    code: `import { Home } from "lucide-react"
+import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
 
 const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNav.Root items={NAV} current={pathname}>
+<SideNavRoot items={NAV} current={pathname}>
   <SideNav />
   {children}
-</SideNav.Root>`,
+</SideNavRoot>`,
   },
   {
     id: "app",

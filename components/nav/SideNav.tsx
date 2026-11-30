@@ -90,7 +90,10 @@ const hrefsOf = (groups: readonly SideNavGroup[]) =>
     g.items.flatMap((i) => [i.href, ...(i.children ?? []).map((c) => c.href)])
   )
 
-function Root({ children, ...props }: SideNavProps & { children: ReactNode }) {
+export type SideNavRootProps = SideNavProps & { children: ReactNode }
+
+/** 뿌리 — 옆 막대 · 메뉴 단추 · 접기 단추가 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
+export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   const { isRail, defaultIsRail = false, onRailChange, current, items } = props
   const [own, setOwn] = useState(defaultIsRail)
   // 열린 하위 판과 연 때의 지금 위치 — 지금 위치가 바뀌면(이동) 닫힌 것으로 본다
@@ -123,7 +126,10 @@ function Root({ children, ...props }: SideNavProps & { children: ReactNode }) {
 
 function useSideNav(what: string) {
   const ctx = useContext(SideNavContext)
-  if (!ctx) throw new Error(`kriedombu-ui: ${what}는 SideNav.Root 안에 둡니다`)
+  if (!ctx)
+    throw new Error(
+      `kriedombu-ui: ${what}는 SideNav.Root(SideNavRoot) 안에 둡니다`
+    )
   return ctx
 }
 
@@ -545,21 +551,21 @@ function Aside(rest: DomProps) {
   )
 }
 
-function SideNavRoot(props: Partial<SideNavProps>) {
+function SideNavBase(props: Partial<SideNavProps>) {
   const ctx = useContext(SideNavContext)
   const own = domProps(props)
   if (ctx && !props.items) return <Aside {...own} />
   return (
-    <Root {...(props as SideNavProps)}>
+    <SideNavRoot {...(props as SideNavProps)}>
       <Aside {...own} />
-    </Root>
+    </SideNavRoot>
   )
 }
 
-/** 좁은 폭의 메뉴 단추 — 왼쪽 서랍 288에 늘 펼친 판. 링크를 누르면 닫힌다 */
-function Trigger(rest: DomProps) {
+/** 좁은 폭의 메뉴 단추 — 왼쪽 서랍 288에 늘 펼친 판. 링크를 누르면 닫힌다. SideNav.Trigger와 같다 */
+export function SideNavTrigger(rest: DomProps) {
   const copy = useCopy()
-  const { props } = useSideNav("SideNav.Trigger")
+  const { props } = useSideNav("SideNav.Trigger(SideNavTrigger)")
   return (
     <span
       {...domProps(rest)}
@@ -587,10 +593,12 @@ function Trigger(rest: DomProps) {
   )
 }
 
-/** 상단바 접기 · 펼치기 단추 — 넓은 폭에서만 */
-function RailToggle(rest: DomProps) {
+/** 상단바 접기 · 펼치기 단추 — 넓은 폭에서만. SideNav.RailToggle과 같다 */
+export function SideNavRailToggle(rest: DomProps) {
   const copy = useCopy()
-  const { props, isRail, setRail, panelId } = useSideNav("SideNav.RailToggle")
+  const { props, isRail, setRail, panelId } = useSideNav(
+    "SideNav.RailToggle(SideNavRailToggle)"
+  )
   return (
     <span
       data-slot="side-nav-rail-toggle"
@@ -612,8 +620,10 @@ function RailToggle(rest: DomProps) {
   )
 }
 
-export const SideNav = Object.assign(SideNavRoot, {
-  Root,
-  Trigger,
-  RailToggle,
+// 점 붙은 이름(SideNav.Root)은 클라이언트 컴포넌트 안에서만 — "use client" 파일의 내보낸 값은 서버에서 참조 하나라
+// 속성(.Root)이 없다. 서버 컴포넌트는 이름 내보내기(SideNavRoot · SideNavTrigger · SideNavRailToggle)로 부른다(D6 · check:exports)
+export const SideNav = Object.assign(SideNavBase, {
+  Root: SideNavRoot,
+  Trigger: SideNavTrigger,
+  RailToggle: SideNavRailToggle,
 })

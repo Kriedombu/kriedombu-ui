@@ -100,7 +100,7 @@ export const NAV: Record<string, Usage> = {
   "top-nav": {
     when: "붙어 있는 머리글과 그 안의 가로 메뉴 · 서랍 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
     avoid:
-      '어드민 왼쪽 막대는 SideNav · 서랍 안 줄(NavDrawer.Row)처럼 점 붙은 이름은 서버 컴포넌트에서 쓰지 않음 — "use client" 파일에서',
+      "어드민 왼쪽 막대는 SideNav · 서랍 안 줄은 점으로 부르는 꼴(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
     props: [
       {
         name: "shrinkAt",
@@ -120,7 +120,7 @@ export const NAV: Record<string, Usage> = {
   "side-nav": {
     when: "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 서랍(모양은 대런 어드민 그대로)",
     avoid:
-      '웹 머리글 메뉴는 NavLinks · NavDrawer · 점 붙은 이름(SideNav.Root · SideNav.Trigger · SideNav.RailToggle)은 서버 컴포넌트에서 쓰지 않음 — "use client" 파일에서(이름 내보내기가 들어오면 서버에서도 그 이름으로)',
+      "웹 머리글 메뉴는 NavLinks · NavDrawer · 점으로 부르는 꼴(SideNav.Root)은 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
     props: [
       {
         name: "items",
@@ -135,12 +135,14 @@ export const NAV: Record<string, Usage> = {
       { name: "current", of: "SideNav", note: "지금 위치 주소" },
       { name: "brand", of: "SideNav", note: "로고 줄 이름" },
     ],
-    code: `"use client"
-import { Home } from "lucide-react"
-import { SideNav, type SideNavGroup } from "kriedombu-ui"
+    code: `import { Home } from "lucide-react"
+import { SideNav, SideNavRoot, SideNavTrigger, type SideNavGroup } from "kriedombu-ui"
 
 const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNav label="관리 메뉴" brand="크리돔부 관리" items={groups} current={pathname} />`,
+<SideNavRoot label="관리 메뉴" brand="크리돔부 관리" items={groups} current={pathname}>
+  <SideNavTrigger />
+  <SideNav />
+</SideNavRoot>`,
   },
   footer: {
     when: "바닥글의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",

@@ -1,37 +1,117 @@
 #!/usr/bin/env node
 // npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름] > theme.css
-import { createTheme, themeToCss } from "../dist/theme/index.js"
+// npx kriedombu-ui copies [앱 폴더] — 한 벌 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 문맥을 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
+//   두 벌이면 1(이름 · 판 · 자리). 레포의 scripts/check-copies.mjs도 이 길로 돈다(본체는 여기 하나)
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs"
+import path from "node:path"
 
 const [cmd, ...rest] = process.argv.slice(2)
+const USAGE =
+  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]'
 const die = (m) => {
   console.error(m)
   process.exit(1)
 }
-if (cmd !== "theme")
-  die(
-    '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]'
-  )
-const o = { overrides: {}, allow: {} }
-for (let i = 0; i < rest.length; i += 2) {
-  const [k, v] = [rest[i], rest[i + 1]]
-  if (v === undefined) die(`값이 없습니다 — ${k}`)
-  if (k === "--seed" || k === "--info" || k === "--ink" || k === "--name")
-    o[k.slice(2)] = v
-  else if (k === "--override" || k === "--allow") {
-    const at = v.indexOf("=")
-    if (at < 1) die(`${k}는 역할=값 꼴입니다 — ${v}`)
-    const [role, mode] = v.slice(0, at).split(".")
-    const val = v.slice(at + 1)
-    if (k === "--allow") o.allow[role] = val
-    else
-      o.overrides[role] = mode
-        ? { ...(o.overrides[role] ?? {}), [mode]: val }
-        : val
-  } else die(`모르는 옵션 — ${k}`)
+
+if (cmd === "copies") copies(rest[0])
+else if (cmd === "theme") await theme(rest)
+else die(USAGE)
+
+async function theme(args) {
+  const o = { overrides: {}, allow: {} }
+  for (let i = 0; i < args.length; i += 2) {
+    const [k, v] = [args[i], args[i + 1]]
+    if (v === undefined) die(`값이 없습니다 — ${k}`)
+    if (k === "--seed" || k === "--info" || k === "--ink" || k === "--name")
+      o[k.slice(2)] = v
+    else if (k === "--override" || k === "--allow") {
+      const at = v.indexOf("=")
+      if (at < 1) die(`${k}는 역할=값 꼴입니다 — ${v}`)
+      const [role, mode] = v.slice(0, at).split(".")
+      const val = v.slice(at + 1)
+      if (k === "--allow") o.allow[role] = val
+      else
+        o.overrides[role] = mode
+          ? { ...(o.overrides[role] ?? {}), [mode]: val }
+          : val
+    } else die(`모르는 옵션 — ${k}`)
+  }
+  if (!o.seed) die("--seed가 필요합니다")
+  // 패키지 빌드(dist)가 있어야 하는 것은 theme뿐 — copies는 dist 없이 돈다(레포의 정적 검사가 빌드 전에 부른다)
+  const { createTheme, themeToCss } = await import("../dist/theme/index.js")
+  try {
+    process.stdout.write(themeToCss(createTheme(o), { name: o.name }))
+  } catch (e) {
+    die(e.message)
+  }
 }
-if (!o.seed) die("--seed가 필요합니다")
-try {
-  process.stdout.write(themeToCss(createTheme(o), { name: o.name }))
-} catch (e) {
-  die(e.message)
+
+// kriedombu-ui는 모듈 자리의 저장소를 품는다 — 두 벌이면 갈린다: 64 토스트 큐(전역 열쇠로 버티지만 개발 오류) ·
+// 76 SetCrumb의 마지막 칸 글(상단바와 화면이 다른 사본을 보면 글이 안 바뀜). HeroUI · react-aria-components · React는 문맥을 나눠 가진다.
+// 사본은 실제 경로(심링크를 푼 자리)로 센다. 세는 것은 앱에서 닿는 것만 — 앱 node_modules에서 시작해 패키지마다 제 node_modules(npm 중첩)와
+// 제가 놓인 node_modules(pnpm은 의존성을 같은 폴더의 형제 심링크로 둔다 — pnpm 문서 「symlinked node_modules structure」)를 따라간다.
+// .pnpm 가상 저장소를 통째로 훑지 않는다 — 판을 바꾼 뒤 옛 판이 한동안 남아(modules-cache-max-age 기본 7일) 닿지 않는 사본을 두 벌로 셌다(D6 빈 앱)
+function copies(dir) {
+  const NAMES = [
+    "kriedombu-ui",
+    "@heroui/react",
+    "react-aria-components",
+    "react",
+    "react-dom",
+  ]
+  const root = path.resolve(dir ?? ".")
+  if (!existsSync(path.join(root, "node_modules")))
+    die(`한 벌 검사 — ${root}에 node_modules가 없습니다(설치한 뒤 돌립니다)`)
+  /** 이름 → 실제 경로들 */
+  const found = new Map(NAMES.map((n) => [n, new Set()]))
+  const seen = new Set()
+  const visit = (at) => {
+    if (!existsSync(at)) return
+    const real = realpathSync(at)
+    if (seen.has(real)) return
+    seen.add(real)
+    for (const name of readdirSync(at)) {
+      if (name.startsWith(".")) continue
+      const p = path.join(at, name)
+      if (name.startsWith("@")) {
+        for (const sub of readdirSync(p))
+          pkg(`${name}/${sub}`, path.join(p, sub))
+        continue
+      }
+      pkg(name, p)
+    }
+  }
+  const pkg = (name, at) => {
+    if (!existsSync(path.join(at, "package.json"))) return
+    const real = realpathSync(at)
+    found.get(name)?.add(real)
+    visit(path.join(real, "node_modules"))
+    // 제가 놓인 node_modules — 이름에 @범위가 있으면 두 단 위
+    const home = path.dirname(name.includes("/") ? path.dirname(real) : real)
+    if (path.basename(home) === "node_modules") visit(home)
+  }
+  visit(path.join(root, "node_modules"))
+  const bad = [...found].filter(([, s]) => s.size > 1)
+  if (bad.length)
+    die(
+      `피어 설치 검사 실패 — 한 벌이어야 하는 패키지가 여럿(앱의 overrides — npm은 package.json · pnpm은 pnpm-workspace.yaml — 로 한 판에 맞춥니다)\n${bad
+        .map(
+          ([n, s]) =>
+            `- ${n} ×${s.size}\n${[...s]
+              .map((p) => {
+                const { version } = JSON.parse(
+                  readFileSync(path.join(p, "package.json"), "utf8")
+                )
+                return `    ${version} ${p}`
+              })
+              .join("\n")}`
+        )
+        .join("\n")}`
+    )
+  console.log(
+    `피어 설치 검사 통과 — ${[...found]
+      .filter(([, s]) => s.size)
+      .map(([n]) => n)
+      .join(" · ")} 한 벌씩`
+  )
 }

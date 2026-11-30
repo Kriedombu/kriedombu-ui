@@ -233,13 +233,19 @@ function NavDrawerRoot({
   )
 }
 
-/** 서랍 아래 묶음의 한 줄 — 메뉴 줄과 같은 꼴(높이 --row-h + 4 · 아래 구분선 · 사이 0) */
-function Row({
+export type NavDrawerRowProps = DomProps & {
+  href: string
+  icon?: ReactNode
+  children: string
+}
+
+/** 서랍 아래 묶음의 한 줄 — 메뉴 줄과 같은 꼴(높이 --row-h + 4 · 아래 구분선 · 사이 0). NavDrawer.Row와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
+export function NavDrawerRow({
   href,
   icon,
   children,
   ...rest
-}: DomProps & { href: string; icon?: ReactNode; children: string }) {
+}: NavDrawerRowProps) {
   return (
     <AppLink {...domProps(rest)} href={href} className="kui-nav-row">
       {icon && (
@@ -252,7 +258,8 @@ function Row({
   )
 }
 
-export const NavDrawer = Object.assign(NavDrawerRoot, { Row })
+// 점 붙은 이름(NavDrawer.Row)은 클라이언트 컴포넌트 안에서만 — 서버 컴포넌트는 NavDrawerRow(D6 · check:exports)
+export const NavDrawer = Object.assign(NavDrawerRoot, { Row: NavDrawerRow })
 
 export type HeaderIconLinkProps = DomProps & {
   href: string

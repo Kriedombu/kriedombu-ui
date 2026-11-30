@@ -124,6 +124,7 @@ x-kui:
         - "Meter"
         - "MultiSelect"
         - "NavDrawer"
+        - "NavDrawerRow"
         - "NavLinks"
         - "NavLocation"
         - "NavProgress"
@@ -161,6 +162,9 @@ x-kui:
         - "SetCrumb"
         - "Shell"
         - "SideNav"
+        - "SideNavRailToggle"
+        - "SideNavRoot"
+        - "SideNavTrigger"
         - "Skeleton"
         - "SkeletonGroup"
         - "Slider"
@@ -385,6 +389,7 @@ x-kui:
         - "ModeChoice"
         - "MultiSelectProps"
         - "NavDrawerProps"
+        - "NavDrawerRowProps"
         - "NavItem"
         - "NavLinksProps"
         - "NavLocationValue"
@@ -449,6 +454,7 @@ x-kui:
         - "SideNavItem"
         - "SideNavLink"
         - "SideNavProps"
+        - "SideNavRootProps"
         - "SkeletonProps"
         - "SliderProps"
         - "SortDirection"
@@ -2379,6 +2385,16 @@ x-kui:
         isOpen: { type: "boolean", required: false }
         defaultOpen: { type: "boolean", required: false }
         onOpenChange: { type: "(isOpen: boolean) => void", required: false }
+    NavDrawerRow:
+      entry: "."
+      source: "components/nav/TopNav.tsx"
+      props: "NavDrawerRowProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        href: { type: "string", required: true }
+        icon: { type: "ReactNode", required: false }
+        children: { type: "string", required: true }
     NavLinks:
       entry: "."
       source: "components/nav/TopNav.tsx"
@@ -2956,6 +2972,38 @@ x-kui:
         logo: { type: "ReactNode", required: false }
         footer: { type: "ReactNode", required: false }
         label: { type: "string", required: false }
+    SideNavRailToggle:
+      entry: "."
+      source: "components/nav/SideNav.tsx"
+      props: "DomProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+    SideNavRoot:
+      entry: "."
+      source: "components/nav/SideNav.tsx"
+      props: "SideNavRootProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        items: { type: "readonly SideNavGroup[]", required: true }
+        isRail: { type: "boolean", required: false }
+        defaultIsRail: { type: "boolean", required: false }
+        onRailChange: { type: "(isRail: boolean) => void", required: false }
+        current: { type: "string | null", required: false }
+        wideFrom: { type: "768 | 1024", required: false }
+        brand: { type: "ReactNode", required: false }
+        logo: { type: "ReactNode", required: false }
+        footer: { type: "ReactNode", required: false }
+        label: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+    SideNavTrigger:
+      entry: "."
+      source: "components/nav/SideNav.tsx"
+      props: "DomProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
     Skeleton:
       entry: "."
       source: "components/status/Skeleton.tsx"
