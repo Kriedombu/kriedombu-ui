@@ -134,8 +134,8 @@ export default {
         t.eq(await liveLog(t), [], "live 없음")
         t.eq(
           await described(control(t, "app-error")),
-          "앱의 오류입니다. / 0 / 30",
-          "넘치지 않으면 앱의 오류"
+          "이미 등록된 상호입니다. / 4 / 30",
+          "넘치지 않으면 앱의 오류(견본 앱의 규칙 — W2 D2 15)"
         )
       },
     "UC-23-06 countBy — 보이는 수와 막음이 따름 · 기본은 v.length": async (

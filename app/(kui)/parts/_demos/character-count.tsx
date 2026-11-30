@@ -34,7 +34,11 @@ export default function CharacterCountDemo() {
           <Field data-testid="only" label="한도 없이 세기" showCount />
         </div>
       </Section>
-      <Section id="over" title="넘겨 적고 오류(23+)">
+      <Section
+        id="over"
+        title="넘겨 적고 오류(23+)"
+        note="「상호」의 오류 글은 앱이 서버의 답(이미 등록된 상호)을 넘긴 것 — 글자 수가 넘치면 넘침(부품의 글)이 앱의 오류 · 주의보다 앞섬"
+      >
         <div style={COLS}>
           <TextArea
             data-testid="over"
@@ -52,15 +56,16 @@ export default function CharacterCountDemo() {
             showCount
             countMax={5}
             defaultValue="여섯글자넘음"
-            errorMessage="앱의 오류입니다."
-            warningMessage="주의 글입니다."
+            errorMessage="이미 등록된 상호입니다."
+            warningMessage="사업자 등록증의 상호와 다릅니다."
           />
           <Field
             data-testid="app-error"
-            label="앱의 오류"
+            label="상호"
             showCount
             countMax={30}
-            errorMessage="앱의 오류입니다."
+            defaultValue="나란상사"
+            errorMessage="이미 등록된 상호입니다."
           />
         </div>
       </Section>

@@ -74,7 +74,11 @@ export default function ButtonDemo() {
           ))}
         </div>
       </Section>
-      <Section id="pending" title="처리 중">
+      <Section
+        id="pending"
+        title="처리 중"
+        note="처리 중 글을 보이는 단추(showPendingLabel)는 도는 표시의 자리를 spinnerPlacement로 고름 — 「저장 중」 앞(start · 기본) · 뒤(end). 글을 보이지 않는 처리 중은 가운데"
+      >
         <div className="demo-row">
           <Button
             data-testid="pend"
@@ -94,6 +98,15 @@ export default function ButtonDemo() {
             isPending
             pendingLabel="저장 중"
             showPendingLabel
+          >
+            저장
+          </Button>
+          <Button
+            data-testid="pend-label-end"
+            isPending
+            pendingLabel="저장 중"
+            showPendingLabel
+            spinnerPlacement="end"
           >
             저장
           </Button>

@@ -229,7 +229,7 @@ const CURVE =
 const MOTION_ALLOW = [
   [
     /\.kui-retry-icon\b/,
-    "다시 시도 아이콘이 한 번 도는 주기 0.6초(명세 10 9 RetryButton · 견본) — 도는 표시와 같은 아이콘 주기",
+    "다시 시도 아이콘이 한 바퀴 도는 주기 0.6초(명세 10 9 RetryButton · 견본) — 처리 중 동안 되풀이(W2 D2 71)",
   ],
 ]
 const motionBad = []

@@ -167,6 +167,14 @@ export default [
           await gone(t, S)
           t.eq(await num(t, "basic-n"), "1", "Enter = 닫기")
         },
+      "처리 중 — spinnerPlacement end면 「삭제 중」 뒤에 도는 표시 · 겹침 0(W2 D2 1)":
+        async (t) => {
+          await t.open()
+          await open(t, "slow-end")
+          await t.$(ACT).click()
+          await busyBeside(t, ACT, "삭제 중 end", "end")
+          t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "보이는 글")
+        },
       "처리 중 — 한 번만 · 폭 그대로 · 흐리지 않음 · 닫는 길 모두 잠김 · 초점 그대로(UC-56-05 · UC-나-01 · 02 · 07)":
         async (t) => {
           await t.open()

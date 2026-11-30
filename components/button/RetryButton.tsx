@@ -15,9 +15,11 @@ export type RetryButtonProps = DomProps & {
   variant?: "outline" | "primary"
   /** md 단추 높이(--kui-c-h) · sm 얇은 단추(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 창(66)은 sm(W2 D2 66) */
   size?: "md" | "sm"
+  /** 도는 화살표의 자리 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 꼴 · W2 D2 71) */
+  iconPlacement?: "start" | "end"
 }
 
-/** 아이콘이 한 바퀴 도는 시간 */
+/** 아이콘이 한 바퀴 도는 시간 — 처리 중 동안 되풀이(button.css kui-turn과 같은 값) */
 const TURN_MS = 600
 /** 끝을 모를 때 처리 중을 푸는 시간 */
 const UNKNOWN_MS = 1200
@@ -39,18 +41,32 @@ const quiet = (e: unknown) => {
   if (process.env.NODE_ENV !== "production") console.error(e)
 }
 
+/** 도는 화살표가 지금 바퀴를 마칠 때 — 그림이 없거나 사건이 오지 않으면(숨은 탭 · 움직임이 멈춘 엔진) 한 바퀴 시간 뒤 */
+const turnDone = (icon: Element | null | undefined) =>
+  new Promise<void>((done) => {
+    const t = setTimeout(finish, TURN_MS + 100)
+    function finish() {
+      clearTimeout(t)
+      icon?.removeEventListener("animationiteration", finish)
+      done()
+    }
+    icon?.addEventListener("animationiteration", finish, { once: true })
+  })
+
 export function RetryButton({
   onRetry,
   label,
   variant = "outline",
   size = "md",
+  iconPlacement = "start",
   ...rest
 }: RetryButtonProps) {
   const copy = useCopy()
-  const [phase, setPhase] = useState<"idle" | "turn" | "busy" | "rest">("idle")
+  const [phase, setPhase] = useState<"idle" | "busy" | "rest">("idle")
   /** 쉬는 동안 남은 초 */
   const [left, setLeft] = useState(0)
   const running = useRef(false)
+  const button = useRef<HTMLButtonElement>(null)
   /** 이어 누른 수 · 마지막으로 다시 누를 수 있게 된 때 */
   const streak = useRef({ n: 0, at: 0 })
 
@@ -75,7 +91,8 @@ export function RetryButton({
     if (Date.now() - s.at > STREAK_MS) s.n = 0
     s.n++
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    setPhase(still ? "busy" : "turn")
+    // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 도는 표시로 바꾸지 않는다(W2 D2 71). 움직임 줄이기면 돌지 않는다
+    setPhase("busy")
     let work: Promise<unknown>
     try {
       const out = onRetry()
@@ -84,12 +101,9 @@ export function RetryButton({
       quiet(e)
       work = Promise.resolve()
     }
-    // 먼저 끝나도 한 바퀴는 다 돈다 · 그 뒤에도 도는 중이면 도는 표시(05 10-9)
-    if (!still) {
-      await wait(TURN_MS)
-      setPhase("busy")
-    }
     await work
+    // 먼저 끝나도 돌던 바퀴는 다 돈다 — 첫 바퀴도(05 10-9). 바퀴 끝에 멈춰 그림이 튀지 않는다
+    if (!still) await turnDone(button.current?.querySelector(".kui-retry-icon"))
     running.current = false
     const restMs = retryRest(s.n)
     s.at = Date.now()
@@ -104,20 +118,24 @@ export function RetryButton({
 
   const name = label ?? copy.retry.label
   const resting = phase === "rest"
+  const busy = phase === "busy"
+  const icon = <RotateCw size={16} className="kui-retry-icon" />
   return (
     <Button
       {...domProps(rest)}
+      ref={button}
       data-slot="retry-button"
-      data-turning={phase === "turn" ? "" : undefined}
+      data-turning={busy ? "" : undefined}
       data-resting={resting ? "" : undefined}
       aria-disabled={resting || undefined}
       aria-label={resting ? copy.retry.waitName(name, left) : undefined}
       variant={variant}
       size={size}
-      isPending={phase === "turn" || phase === "busy"}
+      isPending={busy}
       // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
       labels={[name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))]}
-      startIcon={<RotateCw size={16} className="kui-retry-icon" />}
+      startIcon={iconPlacement === "start" ? icon : undefined}
+      endIcon={iconPlacement === "end" ? icon : undefined}
       onPress={press}
     >
       {resting ? copy.retry.wait(left) : name}

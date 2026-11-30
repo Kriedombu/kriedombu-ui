@@ -453,6 +453,7 @@ x-kui:
         - "SliderProps"
         - "SortDirection"
         - "SortMenuProps"
+        - "SpinnerPlacement"
         - "SplitPaneProps"
         - "SplitPaneSection"
         - "SplitProps"
@@ -1165,6 +1166,7 @@ x-kui:
         note: { type: "string", required: false }
         elapsed: { type: "number", required: false }
         onAbort: { type: "() => void", required: false }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false }
     Button:
       entry: "."
       source: "components/button/Button.tsx"
@@ -1180,6 +1182,7 @@ x-kui:
         isPending: { type: "boolean", required: false }
         pendingLabel: { type: "string", required: false }
         showPendingLabel: { type: "boolean", required: false, default: "false" }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false, default: "\"start\"" }
         labels: { type: "readonly ReactNode[]", required: false }
         startIcon: { type: "ReactNode", required: false }
         endIcon: { type: "ReactNode", required: false }
@@ -1449,6 +1452,7 @@ x-kui:
         tone: { type: "\"danger\" | \"primary\"", required: false }
         action: { type: "string", required: true }
         pendingLabel: { type: "string", required: false }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false }
         cancel: { type: "string", required: false }
         onConfirm: { type: "(signal: AbortSignal) => void | Promise<unknown>", required: true }
         isPending: { type: "boolean", required: false }
@@ -1796,6 +1800,7 @@ x-kui:
         actions: { type: "ReactNode", required: false }
         onRetry: { type: "() => void | Promise<unknown>", required: false }
         retryLabel: { type: "string", required: false }
+        retryIconPlacement: { type: "\"start\" | \"end\"", required: false }
         level: { type: "1 | 2 | 3 | 4 | 5 | 6", required: false, default: "variant === \"page\" ? 1 : 2" }
         live: { type: "boolean", required: false, default: "false" }
         overline: { type: "ReactNode", required: false }
@@ -2754,6 +2759,7 @@ x-kui:
         label: { type: "string", required: false }
         variant: { type: "\"outline\" | \"primary\"", required: false, default: "\"outline\"" }
         size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
+        iconPlacement: { type: "\"start\" | \"end\"", required: false, default: "\"start\"" }
     RouteAnnouncer:
       entry: "./next"
       source: "components/next/route-announcer.tsx"

@@ -384,8 +384,9 @@
     > .kui-button-icon {
     opacity: 1;
   }
+  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 도는 표시 없음 · W2 D2 71) */
   .kui-button[data-turning] .kui-retry-icon {
-    animation: kui-turn 0.6s ease-in-out;
+    animation: kui-turn 0.6s ease-in-out infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .kui-button[data-turning] .kui-retry-icon {

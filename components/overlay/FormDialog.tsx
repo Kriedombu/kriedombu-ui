@@ -13,7 +13,7 @@ import {
 } from "react"
 
 import { holdAsk, useLeaveGuard } from "../behavior/leave-guard-store.ts"
-import { Button } from "../button/Button.tsx"
+import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -55,6 +55,8 @@ export type FormDialogProps = Common &
         /** 쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다 */
         isPending?: boolean
         pendingLabel?: string
+        /** 처리 중 글 옆 도는 표시의 자리(1 Button spinnerPlacement · W2 D2 1) */
+        spinnerPlacement?: SpinnerPlacement
         submitLabel?: string
         cancel?: string
         /** 되돌릴 수 없는 입력(정지 · 취소 요청)은 danger */
@@ -81,6 +83,7 @@ function FormContent({
   onSubmit,
   isPending,
   pendingLabel,
+  spinnerPlacement,
   submitLabel,
   cancel,
   tone = "primary",
@@ -175,6 +178,7 @@ function FormContent({
             isPending={isWorking}
             pendingLabel={pendingLabel ?? copy.form.pending}
             showPendingLabel
+            spinnerPlacement={spinnerPlacement}
           >
             {submitLabel ?? copy.form.save}
           </Button>

@@ -51,13 +51,22 @@ export default function BackButtonDemo() {
           />
         </div>
       </Section>
-      <Section id="retry" title="다시 시도">
+      <Section
+        id="retry"
+        title="다시 시도"
+        note="처리 중에는 글과 화살표가 그대로 있고 화살표만 돎(가운데 도는 표시로 바꾸지 않음). 화살표 자리는 iconPlacement — 글 앞(start · 기본) · 글 뒤(end)"
+      >
         <div className="demo-row">
           <RetryButton
             data-testid="retry"
             onRetry={() => setRuns((n) => n + 1)}
           />
           <output data-testid="runs">{runs}</output>
+          <RetryButton
+            data-testid="retry-end"
+            iconPlacement="end"
+            onRetry={() => after(1500)}
+          />
           <RetryButton
             data-testid="slow"
             variant="primary"

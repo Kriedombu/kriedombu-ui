@@ -13,7 +13,7 @@ import {
 } from "react"
 
 import { focusFirstError } from "../behavior/forms.ts"
-import { Button } from "../button/Button.tsx"
+import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -47,6 +47,8 @@ export type ConfirmDialogProps = DomProps &
     /** 주 단추 동사 */
     action: string
     pendingLabel?: string
+    /** 처리 중 글 옆 도는 표시의 자리(주 단추 · 중단 단추 — 1 Button spinnerPlacement · W2 D2 1) */
+    spinnerPlacement?: SpinnerPlacement
     /** 닫는 글 */
     cancel?: string
     /** 끝나면 닫히고, 던지면 열린 채 */
@@ -144,6 +146,7 @@ function Content({
   tone = "danger",
   action,
   pendingLabel,
+  spinnerPlacement,
   cancel,
   onConfirm,
   isPending,
@@ -294,6 +297,7 @@ function Content({
             isPending={isAborting && isWorking}
             pendingLabel={copy.confirm.aborting}
             showPendingLabel={Boolean(onAbort)}
+            spinnerPlacement={spinnerPlacement}
             onPress={isWorking ? abort : onCancel}
           >
             {isWorking && onAbort ? stop : close}
@@ -305,6 +309,7 @@ function Content({
             isDisabled={isConfirmDisabled && !isWorking}
             pendingLabel={pendingLabel ?? copy.confirm.pending}
             showPendingLabel
+            spinnerPlacement={spinnerPlacement}
             onPress={() => void run()}
           >
             {action}

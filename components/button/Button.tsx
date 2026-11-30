@@ -16,6 +16,9 @@ export type ButtonVariant =
 /** md 단추 높이 · sm 구역의 「수정」(글 그대로) · xs 표 안 처리(12/16) */
 export type ButtonSize = "md" | "sm" | "xs"
 
+/** 도는 표시 · 그림이 글의 어느 쪽에 서는지 — start 앞 · end 뒤 */
+export type SpinnerPlacement = "start" | "end"
+
 export type ButtonProps = DomProps & {
   children: ReactNode
   variant?: ButtonVariant
@@ -30,6 +33,8 @@ export type ButtonProps = DomProps & {
   pendingLabel?: string
   /** 처리 중 글을 보이게(확인 창) */
   showPendingLabel?: boolean
+  /** 처리 중 글을 보일 때 도는 표시의 자리 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름 · W2 D2 1). 글을 보이지 않는 처리 중은 늘 가운데 */
+  spinnerPlacement?: SpinnerPlacement
   /** 글이 바뀌는 단추가 미리 알려 주는 나올 글 */
   labels?: readonly ReactNode[]
   startIcon?: ReactNode
@@ -57,6 +62,7 @@ export function Button({
   isPending: ownPending,
   pendingLabel,
   showPendingLabel = false,
+  spinnerPlacement = "start",
   labels,
   startIcon,
   endIcon,
@@ -78,12 +84,14 @@ export function Button({
   })
   const copy = useCopy()
   const busy = pendingLabel ?? copy.button.pending
-  // 처리 중 글 — 도는 표시(16)를 글 앞에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 견본.jsx 63). 폭을 잡는 겹친 글에는 같은 크기의 빈 자리
+  // 처리 중 글 — 도는 표시(16)를 글 앞(start) 또는 뒤(end)에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 견본.jsx 63 · W2 D2 1). 폭을 잡는 겹친 글에는 같은 자리에 같은 크기의 빈 자리
+  const atEnd = spinnerPlacement === "end"
   const shown =
     showPendingLabel && isPending ? (
       <span className="kui-icon-label">
-        <BusyDot />
+        {!atEnd && <BusyDot />}
         <span className="kui-label">{busy}</span>
+        {atEnd && <BusyDot />}
       </span>
     ) : (
       children
@@ -94,8 +102,9 @@ export function Button({
       ? [
           children,
           <span key="busy" className="kui-icon-label">
-            <span className="kui-busy-slot" />
+            {!atEnd && <span className="kui-busy-slot" />}
             <span className="kui-label">{busy}</span>
+            {atEnd && <span className="kui-busy-slot" />}
           </span>,
         ]
       : []),

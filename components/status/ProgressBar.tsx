@@ -5,7 +5,7 @@ import { Label, ProgressBar as HeroProgressBar } from "@heroui/react"
 import { useState } from "react"
 
 import { BusyDot } from "../button/BusyMark.tsx"
-import { Button } from "../button/Button.tsx"
+import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
@@ -63,6 +63,8 @@ export type BusyNoteProps = DomProps & {
   /** 지난 시간(초) — 초마다 읽지 않게 보이기만 한다 */
   elapsed?: number
   onAbort?: () => void
+  /** 중단 단추의 「중단 중」 옆 도는 표시 자리(1 Button spinnerPlacement · W2 D2 1) */
+  spinnerPlacement?: SpinnerPlacement
 }
 
 export function BusyNote({
@@ -70,6 +72,7 @@ export function BusyNote({
   note,
   elapsed,
   onAbort,
+  spinnerPlacement,
   ...rest
 }: BusyNoteProps) {
   const copy = useCopy().busyNote
@@ -99,6 +102,7 @@ export function BusyNote({
           isPending={isAborting}
           pendingLabel={copy.aborting}
           showPendingLabel
+          spinnerPlacement={spinnerPlacement}
           onPress={() => {
             setAborting(true)
             onAbort()

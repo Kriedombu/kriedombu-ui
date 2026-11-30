@@ -111,6 +111,25 @@ export default [
             await busyBeside(t, "@pend-label", d)
           }
         },
+      "처리 중 글 — spinnerPlacement end면 도는 표시가 글 뒤 · 겹침 0 · 폭 = start(세 밀도 · W2 D2 1)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            await busyBeside(t, "@pend-label-end", `${d} end`, "end")
+            // 글자 폭의 소수 끝자리(파이어폭스 1/60000)만 다를 수 있다
+            t.near(
+              (await t.rect("@pend-label-end")).w,
+              (await t.rect("@pend-label")).w,
+              0.01,
+              `${d} 폭 = start`
+            )
+            t.eq(
+              await t.aria("@pend-label-end"),
+              await t.aria("@pend-label"),
+              `${d} 읽는 것 = start`
+            )
+          }
+        },
       "처리 중인 폼 — Enter로도 두 번째 제출 0": async (t) => {
         await t.open()
         const input = t.page.locator('[data-testid="pend-form"] input')

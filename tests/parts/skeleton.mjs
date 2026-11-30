@@ -5,11 +5,54 @@ const top = (t, s) =>
 
 /** 조회 실패의 다시 시도 */
 const RETRY = '[data-testid="fail"] [data-error-retry]'
-/** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 */
+/** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 — 끝난 뒤 돌던 화살표가 바퀴를 마칠 때(진짜 시간의 CSS 움직임)까지 기다린다(W2 D2 71) */
 const retryOnce = async (t) => {
   await t.$(RETRY).click()
   await t.page.clock.runFor(1000)
+  await t.page.locator(`${RETRY}:not([data-pending="true"])`).waitFor()
 }
+/** 누른 동안의 단추 — 글 · 화살표 · 가운데 도는 표시 · 화살표의 각을 그림 틀마다 적는다(처리 중이 풀리면 멈춤) */
+const spinLog = (t, sel) =>
+  t.$(sel).evaluate(
+    (b) =>
+      new Promise((done) => {
+        const out = []
+        const icon = b.querySelector(".kui-retry-icon")
+        const read = () => {
+          const dot = b.querySelector(".kui-busy-dot")
+          const label = b.querySelector(
+            ":scope > .kui-stable, :scope > .kui-label"
+          )
+          const shown = b.querySelector(":scope > .kui-stable > :first-child")
+          const r = document.createRange()
+          r.selectNodeContents(shown)
+          const l = r.getBoundingClientRect()
+          const g = icon.closest(".kui-button-icon").getBoundingClientRect()
+          return {
+            busy: b.getAttribute("data-pending"),
+            dot: Boolean(dot && getComputedStyle(dot).display !== "none"),
+            label: getComputedStyle(label).opacity,
+            icon: getComputedStyle(icon.closest(".kui-button-icon")).opacity,
+            text: shown.textContent,
+            angle: getComputedStyle(icon).transform,
+            order:
+              g.right <= l.x + 0.5
+                ? "start"
+                : l.right <= g.x + 0.5
+                  ? "end"
+                  : "겹침",
+          }
+        }
+        b.click()
+        const frame = () => {
+          const x = read()
+          out.push(x)
+          if (x.busy === "true" || out.length < 3) requestAnimationFrame(frame)
+          else done(out)
+        }
+        requestAnimationFrame(frame)
+      })
+  )
 
 export default [
   {
@@ -64,6 +107,36 @@ export default [
             null,
             "다시 처음부터"
           )
+        },
+      "조회 실패의 다시 시도 — 누른 동안 글 · 화살표 그대로 · 화살표만 돎 · 가운데 도는 표시 0 · 화살표 자리 start · end(W2 D2 71)":
+        async (t) => {
+          await t.open()
+          for (const [phase, side] of [
+            ["fail", "start"],
+            ["fail-end", "end"],
+          ]) {
+            await t.$(`@to-${phase}`).click()
+            const sel = `[data-testid="${phase}"] [data-error-retry]`
+            await t.$(sel).waitFor()
+            const all = await spinLog(t, sel)
+            const busy = all.filter((x) => x.busy === "true")
+            t.ok(busy.length > 10, `${phase} 처리 중 기록 ${busy.length}`)
+            for (const x of busy)
+              t.eq(
+                [x.dot, x.label, x.icon, x.text, x.order],
+                [false, "1", "1", "다시 시도", side],
+                `${phase} 글 · 화살표 그대로`
+              )
+            t.ok(
+              new Set(busy.map((x) => x.angle)).size > 3,
+              `${phase} 화살표가 돎`
+            )
+            t.eq(
+              await t.$("@tries").textContent(),
+              phase === "fail" ? "1" : "2",
+              `${phase} 조회`
+            )
+          }
         },
       "모양 — 줄 높이 --b-lh · 모서리 4 · 바탕 default · 네모 · 원": async (
         t

@@ -3,14 +3,20 @@ const path = (t) => {
   const u = new URL(t.page.url())
   return u.pathname + u.search
 }
-/** 다시 시도의 처리 중 · 한 바퀴 · 도는 표시를 바뀔 때마다 화면 안에서 적는다 */
+/**
+ * 다시 시도의 처리 중 · 화살표 · 도는 표시를 바뀔 때마다(__log) · 그림 틀마다(__frames — 처리 중 내내) 화면 안에서 적는다.
+ * 그림 틀 기록은 처리 중이 풀리면 멈춘다
+ */
 const watch = (t, id) =>
   t.page.evaluate((i) => {
     const el = document.querySelector(`[data-testid="${i}"]`)
     const read = () => {
       const b = el.getBoundingClientRect()
-      const icon = getComputedStyle(el.querySelector(".kui-retry-icon"))
+      const svg = el.querySelector(".kui-retry-icon")
+      const icon = getComputedStyle(svg)
       const dot = el.querySelector(".kui-busy-dot")
+      // 감싼 자리(돌지 않음) — 도는 그림의 상자는 각마다 커진다
+      const r = svg.closest(".kui-button-icon").getBoundingClientRect()
       return {
         at: performance.now(),
         busy: el.getAttribute("data-pending"),
@@ -20,26 +26,43 @@ const watch = (t, id) =>
           icon.animationTimingFunction,
           icon.animationIterationCount,
         ],
+        // 돌고 있는 각(행렬) — 멈춘 화살표는 none
+        angle: icon.transform,
         dot: Boolean(dot && getComputedStyle(dot).display !== "none"),
         // 글 자리 — 쉬는 동안의 글(W2 D2 71)로 폭을 잡아 겹친 글(.kui-stable)이 된다
         label: getComputedStyle(
           el.querySelector(":scope > .kui-label, :scope > .kui-stable")
         ).opacity,
+        // 화살표를 감싼 자리(단추가 처리 중에 감추는 자리)
+        iconShown: getComputedStyle(svg.closest(".kui-button-icon")).opacity,
+        iconAt: [r.x, r.y],
         box: [b.x, b.y, b.width, b.height],
       }
     }
     window.__log = [read()]
+    window.__frames = []
     // 시작은 누른 때 — 관찰이 늦게 적혀도 재는 값이 짧아지지 않는다
-    el.addEventListener("click", () => (window.__at = performance.now()), {
-      capture: true,
-      once: true,
-    })
+    el.addEventListener(
+      "click",
+      () => {
+        window.__at = performance.now()
+        const frame = () => {
+          const x = read()
+          window.__frames.push(x)
+          if (x.busy === "true" || window.__frames.length < 3)
+            requestAnimationFrame(frame)
+        }
+        requestAnimationFrame(frame)
+      },
+      { capture: true, once: true }
+    )
     new MutationObserver(() => window.__log.push(read())).observe(el, {
       attributes: true,
       childList: true,
       attributeFilter: ["data-pending", "data-turning"],
     })
   }, id)
+const frames = (t) => t.page.evaluate(() => window.__frames)
 const freed = (t) =>
   t.page.waitForFunction(
     () => window.__log.length > 1 && window.__log.at(-1).busy === null
@@ -173,26 +196,105 @@ export default {
       },
       { context: { javaScriptEnabled: false } }
     ),
-    "다시 시도 — 0.6초 한 바퀴(글 그대로) → 1.2초까지 도는 표시 → 풀림 · 폭 그대로":
+    "다시 시도 — 처리 중 내내 글 · 화살표 그대로 · 화살표만 되풀이해 돎 · 가운데 도는 표시 0 · 1.2초 뒤 바퀴 끝에 풀림 · 폭 그대로(W2 D2 71)":
       async (t) => {
         await t.open()
         await watch(t, "retry")
         await t.$("@retry").click()
         await freed(t)
         const [idle, ...rest] = await log(t)
-        const turn = rest[0]
-        const spin = rest.find((x) => x.dot)
         const end = rest.at(-1)
         const at = await pressed(t)
-        t.eq(turn.turn, "kui-turn", "한 바퀴")
-        t.eq(turn.how, ["0.6s", "ease-in-out", "1"], "0.6초 한 번")
-        t.eq(turn.busy, "true", "처음부터 막힘")
-        t.eq([turn.dot, turn.label], [false, "1"], "도는 동안 글 그대로")
-        t.ok(spin && spin.at - at >= 590, "바퀴 뒤 도는 표시")
+        const busy = [...rest, ...(await frames(t))].filter(
+          (x) => x.busy === "true"
+        )
+        t.ok(busy.length > 10, `처리 중 기록 ${busy.length}`)
+        t.eq(rest[0].busy, "true", "처음부터 막힘")
+        for (const x of busy) {
+          t.eq(x.turn, "kui-turn", "도는 중")
+          t.eq(x.how, ["0.6s", "ease-in-out", "infinite"], "0.6초 되풀이")
+          t.eq(
+            [x.dot, x.label, x.iconShown],
+            [false, "1", "1"],
+            "글 · 화살표 그대로 · 가운데 도는 표시 0"
+          )
+          t.eq(x.iconAt, idle.iconAt, "화살표 자리")
+        }
+        // 첫 바퀴(0.6초) 뒤에도 돈다 — 옛 꼴은 여기서 가운데 도는 표시로 바뀌었다
+        const later = busy.filter((x) => x.at - at > 700)
+        t.ok(later.length > 3, `0.7초 뒤 처리 중 ${later.length}`)
+        t.ok(
+          new Set(later.map((x) => x.angle)).size > 2,
+          "0.7초 뒤에도 화살표의 각이 바뀜(돎)"
+        )
         t.ok(end.at - at >= 1180, `풀림 ${end.at - at}`)
+        t.eq(end.turn, "none", "풀리면 멈춤")
         for (const x of rest) t.eq(x.box, idle.box, "상자")
         t.eq((await t.aria("@retry")).trim(), '- button "다시 시도"', "글")
         t.eq(await t.$("@runs").textContent(), "1", "실행")
+      },
+    "다시 시도 — 처리 중에 읽는 이름은 글 + 처리 중(지금처럼 · W2 D2 71)":
+      async (t) => {
+        await t.open()
+        await watch(t, "slow")
+        await t.$("@slow").click()
+        await t.page
+          .locator('[data-testid="slow"][data-pending="true"]')
+          .waitFor()
+        t.ok(
+          /다시 시도/.test(await t.aria("@slow")) &&
+            /처리 중/.test(await t.aria("@slow")),
+          "이름"
+        )
+        await freed(t)
+      },
+    "다시 시도 iconPlacement — end면 화살표가 글 뒤 · 처리 중에도 그 자리에서 돎 · 폭은 start와 같음(세 밀도 · W2 D2 71)":
+      async (t) => {
+        for (const d of ["compact", "regular", "roomy"]) {
+          await t.open({ density: d })
+          const place = (id) =>
+            t.$(id).evaluate((b) => {
+              const g = b
+                .querySelector(".kui-retry-icon")
+                .closest(".kui-button-icon")
+                .getBoundingClientRect()
+              const shown = b.querySelector(
+                ":scope > .kui-stable > :first-child"
+              )
+              const r = document.createRange()
+              r.selectNodeContents(shown)
+              const l = r.getBoundingClientRect()
+              return { icon: [g.x, g.right], label: [l.x, l.right] }
+            })
+          const s = await place("@retry")
+          t.ok(s.icon[1] <= s.label[0] + 0.5, `${d} start: 화살표 → 글`)
+          const e = await place("@retry-end")
+          t.ok(
+            e.label[1] <= e.icon[0] + 0.5,
+            `${d} end: 글 → 화살표(글 끝 ${e.label[1]} · 화살표 ${e.icon[0]})`
+          )
+          t.near(
+            (await t.rect("@retry-end")).w,
+            (await t.rect("@retry")).w,
+            0.01,
+            `${d} 폭 = start`
+          )
+          if (d !== "regular") continue
+          await watch(t, "retry-end")
+          await t.$("@retry-end").click()
+          await freed(t)
+          const [idle] = await log(t)
+          const busy = (await frames(t)).filter((x) => x.busy === "true")
+          t.ok(busy.length > 10, `end 처리 중 기록 ${busy.length}`)
+          for (const x of busy) {
+            t.eq(
+              [x.turn, x.dot, x.label, x.iconShown],
+              ["kui-turn", false, "1", "1"],
+              "end 도는 중 · 글 그대로"
+            )
+            t.eq(x.iconAt, idle.iconAt, "end 화살표 자리")
+          }
+        }
       },
     "연달아 다섯 번 — 한 번만": async (t) => {
       await t.open()
@@ -209,8 +311,8 @@ export default {
       const ms = all.at(-1).at - (await pressed(t))
       t.ok(ms >= 1980, `처리 중 ${ms}`)
       t.ok(
-        all.some((x) => x.dot),
-        "도는 표시"
+        all.every((x) => !x.dot),
+        "가운데 도는 표시 0(W2 D2 71)"
       )
       await t.$("@slow").click()
       t.eq(await t.$("@slow-runs").textContent(), "2", "다시")
@@ -259,22 +361,28 @@ export default {
         "채움"
       )
     },
-    "움직임 줄이기 — 돌지 않음 · 실행 같음": Object.assign(
-      async (t) => {
-        await t.open()
-        await watch(t, "slow")
-        await t.$("@slow").click()
-        await freed(t)
-        const all = await log(t)
-        t.ok(
-          all.every((x) => x.turn === "none"),
-          "회전 0"
-        )
-        t.eq([all[1].busy, all[1].dot], ["true", true], "멈춘 원")
-        t.eq(await t.$("@slow-runs").textContent(), "1", "실행")
-      },
-      { context: { reducedMotion: "reduce" } }
-    ),
+    "움직임 줄이기 — 돌지 않음 · 글 · 화살표 그대로 · 실행 같음(W2 D2 71)":
+      Object.assign(
+        async (t) => {
+          await t.open()
+          await watch(t, "slow")
+          await t.$("@slow").click()
+          await freed(t)
+          const all = await log(t)
+          t.ok(
+            all.every((x) => x.turn === "none"),
+            "회전 0"
+          )
+          // 움직임 줄이기에서도 가운데 도는 표시로 바꾸지 않는다 — 글과 화살표가 그대로(W2 D2 71)
+          t.eq(
+            [all[1].busy, all[1].dot, all[1].label, all[1].iconShown],
+            ["true", false, "1", "1"],
+            "글 · 화살표 그대로"
+          )
+          t.eq(await t.$("@slow-runs").textContent(), "1", "실행")
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
     "긴 글 — 360 · 320 넘침 0 · 밀도마다 높이": async (t) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 800 })

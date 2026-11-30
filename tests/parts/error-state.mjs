@@ -236,7 +236,7 @@ export default [
           "숫자 줄 없음"
         )
       },
-      "다시 시도 — 한 바퀴 0.6초 · 크기 변화 0 · 아이콘 16 · 여러 번 눌러도 한 번":
+      "다시 시도 — 처리 중 내내 0.6초 바퀴를 되풀이 · 글 · 화살표 그대로 · 가운데 도는 표시 0 · 크기 변화 0 · 아이콘 16 · 여러 번 눌러도 한 번(W2 D2 71)":
         async (t) => {
           await t.open()
           const box = await t.rect("@retry")
@@ -253,16 +253,29 @@ export default [
                 c.animationIterationCount,
               ]
             }),
-            [true, "0.6s", "1"],
-            "한 바퀴"
+            [true, "0.6s", "infinite"],
+            "바퀴 되풀이"
           )
           for (let n = 0; n < 3; n++) await t.$("@retry").click({ force: true })
           let r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "도는 동안 크기")
           await t.wait(800)
-          t.ok(
-            await t.$('[data-testid="retry"] .kui-busy-dot').isVisible(),
-            "뒤에는 도는 표시"
+          // 첫 바퀴 뒤(0.9초)에도 가운데 도는 표시로 바꾸지 않는다 — 글과 화살표가 그대로이고 화살표가 돈다
+          t.eq(
+            await t.$("@retry").evaluate((b) => {
+              const dot = b.querySelector(".kui-busy-dot")
+              const icon = b.querySelector(".kui-retry-icon")
+              return [
+                b.getAttribute("data-pending"),
+                Boolean(dot && getComputedStyle(dot).display !== "none"),
+                getComputedStyle(b.querySelector(":scope > .kui-stable"))
+                  .opacity,
+                getComputedStyle(icon.closest(".kui-button-icon")).opacity,
+                getComputedStyle(icon).animationName,
+              ]
+            }),
+            ["true", false, "1", "1", "kui-turn"],
+            "첫 바퀴 뒤 — 글 · 화살표 그대로 · 도는 중 · 가운데 도는 표시 0"
           )
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "처리 중 크기")

@@ -169,7 +169,7 @@ export const SITES = [
     '.kui-filter-bar > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:690",
+    "docs/명세/10-단추-선택.md:692",
     "224에서",
   ],
   [
@@ -177,7 +177,7 @@ export const SITES = [
     '.kui-filter-bar > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:690",
+    "docs/명세/10-단추-선택.md:692",
     "320까지",
   ],
   [
@@ -194,7 +194,7 @@ export const SITES = [
     ".kui-chip .kui-chip-x",
     "width",
     "7px",
-    "docs/명세/10-단추-선택.md:723",
+    "docs/명세/10-단추-선택.md:725",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -202,7 +202,7 @@ export const SITES = [
     ".kui-chip .kui-chip-x",
     "height",
     "7px",
-    "docs/명세/10-단추-선택.md:723",
+    "docs/명세/10-단추-선택.md:725",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -210,7 +210,7 @@ export const SITES = [
     ".kui-chip[data-on]",
     "column-gap",
     "2.5px",
-    "docs/명세/10-단추-선택.md:723",
+    "docs/명세/10-단추-선택.md:725",
     "글 ↔ × 6.5(4 + 2.5)",
   ],
   // W2 판정 4-1(docs/W2-판정.md:62 「x자에 맞게 원형으로 줄이거나」 · 2026-11-30) — 상태 칩 × 올림 원
@@ -219,7 +219,7 @@ export const SITES = [
     ".kui-chip button.kui-chip-x::before",
     "border-radius",
     "50%",
-    "docs/명세/10-단추-선택.md:724",
+    "docs/명세/10-단추-선택.md:726",
     "원(모서리 50%) 지름 15",
   ],
   [
@@ -652,7 +652,7 @@ export const SITES = [
     '.kui-listing-tools > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:690",
+    "docs/명세/10-단추-선택.md:692",
     "224에서",
   ],
   [
@@ -660,7 +660,7 @@ export const SITES = [
     '.kui-listing-tools > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:690",
+    "docs/명세/10-단추-선택.md:692",
     "320까지",
   ],
   [
@@ -1196,7 +1196,7 @@ export const SITES = [
     ".kui-toast-region",
     "width",
     "460px",
-    "docs/명세/50-창-알림-상태.md:353",
+    "docs/명세/50-창-알림-상태.md:355",
     "card 폭 460까지",
   ],
   [
@@ -1284,7 +1284,7 @@ export const SITES = [
     '.kui-error[data-variant="page"] > .kui-error-in',
     "max-width",
     "400px",
-    "docs/명세/50-창-알림-상태.md:495",
+    "docs/명세/50-창-알림-상태.md:498",
     "글 최대 400(어드민)",
   ],
   [
@@ -1316,7 +1316,7 @@ export const SITES = [
     ".kui-dialog-x",
     "width",
     "28px",
-    "docs/명세/50-창-알림-상태.md:127",
+    "docs/명세/50-창-알림-상태.md:129",
     "× 자리 28 정사각",
   ],
   [
@@ -1324,7 +1324,7 @@ export const SITES = [
     ".kui-dialog-x",
     "height",
     "28px",
-    "docs/명세/50-창-알림-상태.md:127",
+    "docs/명세/50-창-알림-상태.md:129",
     "× 자리 28 정사각",
   ],
   [
@@ -1468,7 +1468,7 @@ export const SITES = [
     ".kui-due > svg",
     "width",
     "14px",
-    "docs/명세/50-창-알림-상태.md:656",
+    "docs/명세/50-창-알림-상태.md:660",
     "| null | 14. 대런은",
   ],
   [
@@ -1476,7 +1476,7 @@ export const SITES = [
     ".kui-due > svg",
     "height",
     "14px",
-    "docs/명세/50-창-알림-상태.md:656",
+    "docs/명세/50-창-알림-상태.md:660",
     "| null | 14. 대런은",
   ],
   [
@@ -1884,7 +1884,7 @@ export const SITES = [
     ".kui-list-panel",
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:373",
+    "docs/명세/10-단추-선택.md:375",
     "최대 `min(320, 90vw)`",
   ],
   [

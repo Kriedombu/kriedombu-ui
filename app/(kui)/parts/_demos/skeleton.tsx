@@ -12,7 +12,7 @@ import {
 
 import { Section } from "./_section"
 
-type Phase = "wait" | "done" | "fail" | "none"
+type Phase = "wait" | "done" | "fail" | "fail-end" | "none"
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 /** 조회 하나 — 끝나면 뼈대가 글 · 실패 · 없음으로 바뀐다 */
@@ -23,14 +23,22 @@ function Load() {
   return (
     <>
       <div className="demo-row">
-        {(["wait", "done", "fail", "none"] as const).map((p) => (
+        {(["wait", "done", "fail", "fail-end", "none"] as const).map((p) => (
           <Button
             key={p}
             variant="outline"
             data-testid={`to-${p}`}
             onPress={() => setPhase(p)}
           >
-            {{ wait: "기다림", done: "글이 옴", fail: "실패", none: "0건" }[p]}
+            {
+              {
+                wait: "기다림",
+                done: "글이 옴",
+                fail: "실패",
+                "fail-end": "실패 — 화살표 뒤",
+                none: "0건",
+              }[p]
+            }
           </Button>
         ))}
       </div>
@@ -56,12 +64,14 @@ function Load() {
             <p>이중골 택배 박스 외 3건</p>
           </div>
         )}
-        {phase === "fail" && (
-          // 다시 조회 — 견본은 0.8초 뒤 또 실패한다(연달아 누르면 쉬는 시간)
+        {(phase === "fail" || phase === "fail-end") && (
+          // 다시 조회 — 견본은 0.8초 뒤 또 실패한다(연달아 누르면 쉬는 시간). 누른 동안 글과 화살표가 그대로 있고 화살표만 돈다(W2 D2 71)
           <ErrorState
+            key={phase}
             live
-            data-testid="fail"
+            data-testid={phase}
             title="불러오지 못했습니다"
+            retryIconPlacement={phase === "fail-end" ? "end" : "start"}
             onRetry={() => {
               setTries((n) => n + 1)
               return slow(800)
