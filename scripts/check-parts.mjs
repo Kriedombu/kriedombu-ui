@@ -72,6 +72,10 @@ try {
             viewport: { width: 1280, height: 900 },
             locale: "ko-KR",
             timezoneId: "Asia/Seoul",
+            // 견본 판(canvas)으로 부른다 — 부품 페이지 머리의 쓰는 법 블록(D4) 없이 견본만. 부품 시험은 견본의 자리 · 누름을 재므로
+            // 문서 블록이 견본을 아래로 밀면 첫 화면 밖으로 나가 잰 값이 바뀐다(Storybook도 시험은 story canvas에서 · docs는 따로).
+            // 블록을 재는 시험(tests/parts/usage.mjs)은 묶음 context로 이 머리를 비운다
+            extraHTTPHeaders: { "x-kui-view": "canvas" },
             ...(s.context ?? {}),
             ...(run.context ?? {}),
           })

@@ -126,4 +126,37 @@ for (const g of groups) {
     )
 }
 
-export default { slug: "parts-usage", path: "/", tests }
+// 견본 판(canvas — 부품 시험이 도는 판)에는 블록이 없고 견본이 h1(· 앱 공용 줄) 바로 뒤 — 문서 블록이 부품 시험의 자리를 밀지 않게 막는다
+tests[
+  "D4 견본 판(x-kui-view: canvas) — 블록 0 · 견본이 h1 바로 뒤(부품 시험의 자리 그대로)"
+] = Object.assign(
+  async (t) => {
+    for (const p of P) {
+      await go(t, p.slug)
+      t.eq(
+        await t.page.evaluate(() => {
+          let prev = document.querySelector(
+            '[data-slot="scope"]'
+          )?.previousElementSibling
+          if (prev?.dataset.testid === "part-entry")
+            prev = prev.previousElementSibling
+          return [
+            document.querySelectorAll('[data-testid="usage"]').length,
+            prev?.tagName,
+          ]
+        }),
+        [0, "H1"],
+        `${p.slug} 견본 판`
+      )
+    }
+  },
+  { context: { extraHTTPHeaders: { "x-kui-view": "canvas" } } }
+)
+
+// 블록은 문서 판(docs)에서 잰다 — 부품 시험 판의 머리(x-kui-view: canvas · scripts/check-parts.mjs)를 비움
+export default {
+  slug: "parts-usage",
+  path: "/",
+  context: { extraHTTPHeaders: {} },
+  tests,
+}
