@@ -40,7 +40,11 @@ export const NAV: Record<string, Usage> = {
         of: "Breadcrumb",
         note: "마지막 칸 최대 글자 — 넘치면 말줄임",
       },
-      { name: "label", of: "SetCrumb", note: "화면이 마지막 칸 글을 알릴 때" },
+      {
+        name: "label",
+        of: "SetCrumb",
+        note: "화면이 상단바(bar) 마지막 칸 글을 알릴 때",
+      },
     ],
     code: `import { Breadcrumb } from "kriedombu-ui"
 

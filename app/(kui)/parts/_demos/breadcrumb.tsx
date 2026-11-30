@@ -10,6 +10,7 @@ const NAME29 = `${NAME28}하`
 
 export default function BreadcrumbDemo() {
   const [crumb, setCrumb] = useState(false)
+  const [crumb2, setCrumb2] = useState(false)
   return (
     <>
       <Section id="page" title="본문 위(page)">
@@ -91,13 +92,22 @@ export default function BreadcrumbDemo() {
           />
         </div>
         {crumb && <SetCrumb label="A-012 한빛식품" />}
-        <div>
+        {crumb2 && <SetCrumb label="B-034 바른유통" />}
+        <div className="demo-row">
           <Button
             variant="outline"
             data-testid="toggle"
             onPress={() => setCrumb((v) => !v)}
           >
             {crumb ? "SetCrumb 떼기" : "SetCrumb 붙이기"}
+          </Button>
+          {/* 두 화면이 겹친 동안(옮겨 가는 중) — 나중에 붙은 것의 글, 하나를 떼면 남은 것의 글 */}
+          <Button
+            variant="outline"
+            data-testid="toggle2"
+            onPress={() => setCrumb2((v) => !v)}
+          >
+            {crumb2 ? "둘째 SetCrumb 떼기" : "둘째 SetCrumb 붙이기"}
           </Button>
         </div>
       </Section>

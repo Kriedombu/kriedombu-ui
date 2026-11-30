@@ -22,6 +22,19 @@ const crumbs = (t, id) =>
       }))
     )
 
+/** @set 상단바의 마지막 칸이 그 글이 될 때까지(5초) — 끝내 다르면 그때 글로 실패 */
+async function setLast(t, want) {
+  const sel = '[data-testid="set"] [aria-current="page"]'
+  await t.page
+    .waitForFunction(
+      ([s, w]) => document.querySelector(s)?.textContent === w,
+      [sel, want],
+      { timeout: 5000 }
+    )
+    .catch(() => {})
+  t.eq(await t.page.locator(sel).textContent(), want, `마지막 칸 ${want}`)
+}
+
 export default {
   slug: "breadcrumb",
   tests: {
@@ -187,6 +200,42 @@ export default {
             ?.textContent === "상세"
       )
     },
+    "SetCrumb — 상단바(bar)만 바꾸고 본문 위(page)는 그대로(원본 웹 page-crumbs는 읽지 않음 · 문서 높이 그대로)":
+      async (t) => {
+        await t.open()
+        const read = () =>
+          t.page.evaluate(() => ({
+            page: ["page", "sample-page", "long"].map(
+              (id) =>
+                document.querySelector(
+                  `[data-testid="${id}"] [aria-current="page"]`
+                )?.textContent
+            ),
+            h: document.documentElement.scrollHeight,
+          }))
+        const before = await read()
+        await t.$("@toggle").click()
+        await setLast(t, "A-012 한빛식품")
+        const after = await read()
+        t.eq(after.page, before.page, "본문 위 마지막 칸")
+        t.eq(after.h, before.h, "문서 높이")
+      },
+    "SetCrumb 둘 — 나중에 붙은 것의 글 · 하나를 떼면 남은 것의 글 · 모두 떼면 원래 글":
+      async (t) => {
+        await t.open()
+        await t.$("@toggle").click()
+        await setLast(t, "A-012 한빛식품")
+        await t.$("@toggle2").click()
+        await setLast(t, "B-034 바른유통")
+        await t.$("@toggle2").click()
+        await setLast(t, "A-012 한빛식품")
+        await t.$("@toggle2").click()
+        await setLast(t, "B-034 바른유통")
+        await t.$("@toggle").click()
+        await setLast(t, "B-034 바른유통")
+        await t.$("@toggle2").click()
+        await setLast(t, "상세")
+      },
     "서버 첫 그림과 붙은 뒤가 같음(하이드레이션 경고 0)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/breadcrumb`)
       const html = await res.text()

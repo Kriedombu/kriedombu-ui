@@ -2,11 +2,11 @@
 
 // 76 현재 위치(명세 60의 76 · 05 60·70-8) — nav + HeroUI Breadcrumbs(ol의 영어 이름 「Breadcrumbs」를 nav와 같은 글로 덮는다)
 // page는 본문 위(웹, 줄바꿈), bar는 어드민 상단바(줄바꿈 없음 · 마지막 칸만 줄어 말줄임 · 28자 + 「…」)
-// 링크는 react-aria 링크라 AriaRouter(100) 안에서 앱의 이동. SetCrumb은 그 화면이 보이는 동안 마지막 칸 글을 바꾼다
+// 링크는 react-aria 링크라 AriaRouter(100) 안에서 앱의 이동. SetCrumb은 그 화면이 보이는 동안 상단바(bar) 마지막 칸 글을 바꾼다
 // 원본: 웹 kit/page-crumbs.tsx:17-47 · 어드민 shell/topbar.tsx:18 · 56-84 · shell/crumb.tsx:9-35 · 견본 견본.jsx:175 · 되살림-B.jsx:124-132 · 252
 import { Breadcrumbs } from "@heroui/react"
 import { ChevronRight } from "lucide-react"
-import { useEffect, useSyncExternalStore } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { graphemes } from "../core/count-text.ts"
@@ -26,10 +26,13 @@ export type BreadcrumbProps = DomProps & {
 
 // 마지막 칸의 글 — 상단바(레이아웃)는 화면의 자료를 모르므로 작은 바깥 저장소로 잇는다. 패키지 사본이 둘이면 깨진다(피어 하나 —
 // 설치 검사 check:copies가 kriedombu-ui 두 벌을 잡는다)
+// 붙어 있는 SetCrumb을 모두 적고 마지막에 붙은 것의 글을 쓴다(react-side-effect의 「붙은 것 모두에서 다시 셈」 꼴). 떼면 제 것만 걷는다 —
+// 하나뿐인 칸에 쓰고 떼면서 빈값으로 되돌리면 두 화면이 겹친 동안 남은 화면의 글까지 지운다(2026-12-01 breadcrumb/동1)
+const marks = new Map<symbol, string>()
 let last: string | undefined
 const subs = new Set<() => void>()
-const put = (v: string | undefined) => {
-  last = v
+const emit = () => {
+  last = [...marks.values()].at(-1)
   subs.forEach((f) => f())
 }
 const subscribe = (f: () => void) => {
@@ -48,12 +51,21 @@ export function useCrumbLast() {
   )
 }
 
-/** 화면 안에 두면 그 화면이 보이는 동안 현재 위치의 마지막 칸이 이 글이 된다 — 전체 이름은 화면 제목(h1)에 */
+/** 화면 안에 두면 그 화면이 보이는 동안 상단바(`bar`) 현재 위치의 마지막 칸이 이 글이 된다 — 전체 이름은 화면 제목(h1)에.
+ *  둘이 붙어 있으면 나중에 붙은 것. 글이 바뀌어도 차례는 그대로 */
 export function SetCrumb({ label }: { label: string }) {
+  const [me] = useState(() => Symbol("SetCrumb"))
   useEffect(() => {
-    put(label)
-    return () => put(undefined)
-  }, [label])
+    marks.set(me, label)
+    emit()
+  }, [me, label])
+  useEffect(
+    () => () => {
+      marks.delete(me)
+      emit()
+    },
+    [me]
+  )
   return null
 }
 
@@ -72,7 +84,10 @@ export function Breadcrumb({
 }: BreadcrumbProps) {
   const copy = useCopy()
   const name = label ?? copy.breadcrumb
-  const override = useCrumbLast()
+  // SetCrumb은 상단바(bar)만 바꾼다 — 본문 위(page)는 화면이 items로 다 준다(원본: 어드민 shell/topbar.tsx만 useCrumbLast를 읽고 웹 kit/page-crumbs.tsx는 읽지 않음).
+  // page까지 바꾸면 한 쪽의 다른 현재 위치(긴 글 줄바꿈)가 줄어 문서가 짧아지고 그 아래 단추가 누르는 자리에서 비켜난다(2026-12-01 breadcrumb/동1)
+  const set = useCrumbLast()
+  const override = placement === "bar" ? set : undefined
   const max = lastMax ?? (placement === "bar" ? 28 : undefined)
   const list = items.map((c, i) => {
     if (i !== items.length - 1) return c
