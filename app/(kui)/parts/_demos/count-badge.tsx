@@ -66,13 +66,18 @@ export default function CountBadgeDemo() {
             data-testid="own-label"
             label={(c) => `상품 ${c}개`}
           >
-            <ButtonLink href="/parts/button" aria-label="찜한 상품">
+            <ButtonLink
+              href="/parts/button"
+              variant="ghost"
+              aria-label="찜한 상품"
+            >
               <Heart size={20} />
             </ButtonLink>
           </CountBadge.Anchor>
           <CountBadge.Anchor count={2} data-testid="own-id">
             <IconButton
               id="filter-button"
+              variant="ghost"
               label="필터"
               icon={<SlidersHorizontal size={20} />}
             />
