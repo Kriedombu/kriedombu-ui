@@ -1,0 +1,89 @@
+// 쓰는 법 — 사진(89-92 · 110) · 원문 docs/명세/40-카드-사진-배치-차트.md
+import type { Usage } from "../usage.ts"
+
+export const PHOTO: Record<string, Usage> = {
+  photo: {
+    when: "카드 · 줄 · 상세의 모든 사진 — 비율 틀 안에, 없거나 받지 못하면 자리표시",
+    avoid: "사람은 Avatar · 여러 장은 Gallery",
+    props: [
+      { name: "src", of: "Photo", note: "주소 — 없으면 자리표시" },
+      { name: "alt", of: "Photo", note: "대신 읽는 글(꾸밈이면 빈 글)" },
+      { name: "ratio", of: "Photo", note: "1:1 · 4:5" },
+      {
+        name: "fallbackText",
+        of: "Photo",
+        note: "자리표시 글(「이미지 준비 중」)",
+      },
+      { name: "isPriority", of: "Photo", note: "첫 화면 사진 — 먼저 받음" },
+    ],
+    code: `import { Photo } from "kriedombu-ui"
+
+<Photo src={item.image} alt={item.name} ratio="4:5" />`,
+  },
+  "aspect-ratio": {
+    when: "안의 것을 1:1 또는 4:5로 자를 때 — 사진 · 자리표시",
+    avoid: "동영상 · 지도 같은 다른 비율은 앱",
+    props: [
+      { name: "ratio", of: "AspectRatio", note: "1:1 · 4:5" },
+      { name: "radius", of: "AspectRatio", note: "모서리 — 카드와 같게" },
+      { name: "role", of: "AspectRatio", note: "그림이면 img 역할" },
+    ],
+    code: `import { AspectRatio } from "kriedombu-ui"
+
+<AspectRatio ratio="1:1">{media}</AspectRatio>`,
+  },
+  gallery: {
+    when: "상품 상세의 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄",
+    avoid: "한 장이면 Photo · 카드 줄은 Rail",
+    props: [
+      {
+        name: "images",
+        of: "Gallery",
+        note: "{ id, large, small } 목록",
+      },
+      { name: "label", of: "Gallery", note: "묶음 이름(상품 이름)" },
+      { name: "ratio", of: "Gallery", note: "1:1 · 4:5" },
+      { name: "onChange", of: "Gallery", note: "보는 사진이 바뀔 때" },
+    ],
+    code: `import { Gallery } from "kriedombu-ui"
+
+<Gallery label="준마이 긴조 사진" images={images} ratio="4:5" />`,
+  },
+  rail: {
+    when: "카드를 한 줄로 두고 가로로 넘길 때 — 추천 상품 줄",
+    avoid: "다 보여야 하면 CardGrid",
+    props: [
+      { name: "title", of: "Rail", note: "줄 제목" },
+      { name: "hasControls", of: "Rail", note: "좌우 단추" },
+      { name: "hasDots", of: "Rail", note: "아래 점(위치)" },
+      { name: "action", of: "Rail", note: "제목 줄 오른쪽(「전체 보기」)" },
+    ],
+    code: `import { Rail } from "kriedombu-ui"
+
+<Rail title="함께 보면 좋은 상품" hasControls>
+  {cards}
+</Rail>`,
+  },
+  "photo-manager": {
+    when: "어드민 상품 사진 — 업로드 · 순서 · 대표 · 변경 · 삭제(파일 저장은 앱)",
+    avoid: "문서 파일은 FileField",
+    props: [
+      { name: "images", of: "PhotoManager", note: "지금 사진 목록" },
+      { name: "cover", of: "PhotoManager", note: "대표 사진 id" },
+      { name: "limit", of: "PhotoManager", note: "최대 장 수" },
+      {
+        name: "onUpload",
+        of: "PhotoManager",
+        note: "파일 하나를 앱이 저장하고 결과를 돌려줌",
+      },
+      {
+        name: "onArrange",
+        of: "PhotoManager",
+        note: "순서 · 대표 · 삭제를 앱이 저장",
+      },
+    ],
+    code: `import { PhotoManager } from "kriedombu-ui"
+
+<PhotoManager label="상품 사진" images={images} cover={cover} onUpload={upload} onArrange={arrange} />`,
+  },
+}

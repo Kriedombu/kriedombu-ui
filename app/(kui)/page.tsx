@@ -70,6 +70,13 @@ export default function Page() {
         <li>마음에 들면 이 대화에 「부품이름 좋음」이라고 적습니다.</li>
         <li>고칠 것이 있으면 「부품이름 다시 — 까닭」이라고 적습니다.</li>
       </ol>
+      <p data-testid="guide-link" className="mt-3 text-sm">
+        처음이면{" "}
+        <Link href="/guide" className="underline">
+          디자인 시스템 한 페이지 설명
+        </Link>
+        부터 봅니다(토큰 · 테마 · 층 · 쓰는 법 · 판 올리기).
+      </p>
       <p data-testid="total" className="mt-3 text-sm">
         모두 {ROWS.length}개 · 판정 안 됨 {open}개
       </p>

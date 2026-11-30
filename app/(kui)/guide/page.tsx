@@ -1,0 +1,541 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+
+import {
+  BulletList,
+  Button,
+  Field,
+  FormSection,
+  NumberList,
+  Panel,
+  DetailList,
+  Scope,
+  SegmentedControl,
+  StatusBadge,
+  Tag,
+  type Density,
+} from "kriedombu-ui"
+import tokens from "kriedombu-ui/tokens.json"
+
+import { SCREENS } from "../../(sample)/_sample/registry"
+import { LAYERS } from "../parts/layers"
+import { PARTS } from "../parts/registry"
+import {
+  AUDIENCE,
+  DENSITY_NAMES,
+  DENSITY_ROWS,
+  DEPRECATE,
+  EASE_ROWS,
+  INSTALL,
+  LAYER_SAMPLES,
+  LAYOUT_RULES,
+  MOTION_ROWS,
+  NEW_PART,
+  PRINCIPLES,
+  RADIUS_ROWS,
+  ROLE_GROUPS,
+  SECTIONS,
+  TYPE_STEPS,
+  VERSION_RULES,
+} from "./data"
+import { ThemePreview } from "./theme-preview"
+
+/**
+ * 한 페이지 설명(액션플랜-디자인시스템 D4) — 사장님 · 개발자 · 디자이너가 디자인 시스템을 한 페이지로 본다.
+ * 값은 적지 않는다: 크기 · 간격 · 모서리 · 움직임은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),
+ * 부품 수 · 층은 두 대장(부품 목차 · 견본 화면 대장)에서 읽는다. 글 · 순서는 ./data.ts. 시험 tests/parts/guide.mjs · 정적 검사 check:usage
+ */
+export const metadata: Metadata = { title: "한 페이지 설명" }
+
+type Dim = { $value: { value: number; unit: string } }
+type Leaf = { $type: string; $value: unknown }
+const T = tokens as unknown as {
+  density: Record<string, Record<string, Dim>>
+  radius: Record<string, Record<string, Record<string, Dim>>>
+  space: Record<string, Dim>
+  motion: Record<string, Leaf>
+}
+const px = (d: Dim | undefined) =>
+  d ? `${d.$value.value}${d.$value.unit === "px" ? "" : d.$value.unit}` : "—"
+const durationMs = (name: string) =>
+  (T.motion[name]?.$value as { value: number } | undefined)?.value ?? 0
+const bezier = (name: string) =>
+  (T.motion[name]?.$value as readonly number[] | undefined) ?? [0, 0, 1, 1]
+const maxMs = Math.max(...MOTION_ROWS.map((r) => durationMs(r.token)))
+
+const H2 = "m-0 text-[length:var(--kui-t)] leading-[var(--kui-t-lh)] font-bold"
+const H3 =
+  "m-0 text-[length:var(--kui-s)] leading-[var(--kui-s-lh)] font-semibold"
+const TABLE =
+  "w-full border-collapse text-sm [&_td]:border-t [&_td]:border-[var(--separator)] [&_td]:py-1 [&_td]:pe-2 [&_th]:pe-2 [&_th]:pb-1 [&_th]:text-start [&_th]:font-semibold"
+const PRE =
+  "m-0 rounded-[var(--kui-card-r)] border border-[var(--border)] bg-[var(--surface-secondary)] p-3 font-mono text-sm leading-6 whitespace-pre-wrap [overflow-wrap:anywhere]"
+
+const titleOf = (id: string) => SECTIONS.find((s) => s.id === id)!.title
+
+function Section({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-h`}
+      data-guide={id}
+      className="grid min-w-0 gap-4 border-t border-[var(--separator)] pt-6 pb-8"
+    >
+      <h2 id={`${id}-h`} className={H2}>
+        {titleOf(id)}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+/** 곡선 그림 — 값은 토큰의 네 수(0-1 상자) */
+function Curve({ token }: { token: string }) {
+  const [x1, y1, x2, y2] = bezier(token)
+  const s = (x: number, y: number) => `${x * 48 + 4} ${52 - y * 48}`
+  return (
+    <svg
+      viewBox="0 0 56 56"
+      width="56"
+      height="56"
+      aria-hidden
+      className="shrink-0 rounded-[var(--kui-ch-r)] bg-[var(--surface-secondary)]"
+    >
+      <path
+        d={`M ${s(0, 0)} C ${s(x1, y1)} ${s(x2, y2)} ${s(1, 1)}`}
+        fill="none"
+        stroke="var(--foreground)"
+        strokeWidth="2"
+      />
+    </svg>
+  )
+}
+
+export default function GuidePage() {
+  const rows = [
+    ...PARTS.map((p) => ({
+      slug: p.slug,
+      layer: p.layer as string,
+      href: `/parts/${p.slug}`,
+      label: `${p.no} ${p.name}`,
+    })),
+    ...SCREENS.map((s) => ({
+      slug: s.slug,
+      layer: s.layer as string,
+      href: s.path,
+      label: `${s.no} ${s.title}`,
+    })),
+  ]
+  return (
+    <>
+      <h1 className="text-xl font-bold">디자인 시스템 한 페이지 설명</h1>
+      <p className="mt-1 text-sm text-[var(--muted)]">
+        kriedombu-ui — 웹과 어드민이 같이 쓰는 부품 · 토큰 · 테마 묶음입니다.{" "}
+        <Link href="/" className="underline" data-testid="index-link">
+          부품 목차
+        </Link>
+        에서 부품을 하나씩 봅니다.
+      </p>
+
+      <section
+        aria-labelledby="who-h"
+        data-testid="audience"
+        className="mt-4 grid gap-2 pb-6"
+      >
+        <h2 id="who-h" className={H3}>
+          누가 무엇을 보면 되나
+        </h2>
+        <ul className="m-0 grid list-none gap-2 p-0">
+          {AUDIENCE.map((a) => (
+            <li key={a.who} data-who={a.who} className="text-sm">
+              <strong className="font-semibold">{a.who}</strong> — {a.what}:{" "}
+              {a.sections.map((id, i) => (
+                <span key={id}>
+                  {i > 0 && " · "}
+                  <a href={`#${id}`} className="underline">
+                    {titleOf(id)}
+                  </a>
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Section id="what">
+        <p className="m-0">
+          화면을 만드는 데 쓰는 부품과, 부품이 따르는 값(토큰) · 색(테마) ·
+          규칙을 한 곳에 모은 패키지입니다. 웹 · 어드민 · 앞으로의 앱이 같은
+          값을 읽어 같은 모양이 됩니다.
+        </p>
+        <ol className="m-0 grid list-none gap-3 p-0" data-testid="principles">
+          {PRINCIPLES.map((p, i) => (
+            <li key={p.title} className="grid gap-1">
+              <h3 className={H3}>
+                원칙 {i + 1}. {p.title}
+              </h3>
+              <p className="m-0 text-sm">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="tokens">
+        <p className="m-0 text-sm">
+          토큰은 부품이 쓰는 이름 붙은 값입니다(DTCG 형식 ·{" "}
+          <code>kriedombu-ui/tokens.json</code>). 아래 수는 그 파일에서 읽은
+          값이고 단위는 px입니다.
+        </p>
+
+        <h3 className={H3}>색 역할</h3>
+        <p className="m-0 text-sm">
+          색은 값이 아니라 역할 이름(<code>var(--accent)</code> 꼴)으로만
+          씁니다. 값은 테마가 정하고, 3절에서 바꿔 봅니다.
+        </p>
+        <ul
+          className="m-0 grid list-none gap-1 p-0 text-sm"
+          data-testid="role-groups"
+        >
+          {ROLE_GROUPS.map((g) => (
+            <li key={g.title}>
+              <strong className="font-semibold">{g.title}</strong> — {g.note}:{" "}
+              <span className="[overflow-wrap:anywhere]">
+                {g.roles.join(" · ")}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className={H3}>글 단계</h3>
+        <table className={TABLE} data-testid="type-steps">
+          <thead>
+            <tr>
+              <th scope="col">단계</th>
+              <th scope="col">크기/줄 높이(촘촘 · 보통 · 넉넉)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TYPE_STEPS.map((t) => (
+              <tr key={t.size} data-token={t.size}>
+                <td>
+                  <span
+                    style={{
+                      fontSize: `var(--kui-${t.size})`,
+                      lineHeight: `var(--kui-${t.lh})`,
+                    }}
+                  >
+                    {t.label}
+                  </span>
+                </td>
+                <td className="tabular-nums">
+                  {DENSITY_NAMES.map(
+                    (d) =>
+                      `${px(T.density[d.id]?.[t.size])}/${px(T.density[d.id]?.[t.lh])}`
+                  ).join(" · ")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h3 className={H3}>간격</h3>
+        <ul
+          className="m-0 grid list-none gap-1 p-0 text-sm"
+          data-testid="space"
+        >
+          {Object.entries(T.space).map(([name, d]) => (
+            <li
+              key={name}
+              data-token={name}
+              className="flex items-center gap-3"
+            >
+              <span className="w-24 shrink-0 tabular-nums">
+                {name} · {px(d)}
+              </span>
+              <span
+                aria-hidden
+                className="h-3 rounded-sm bg-[var(--muted)]"
+                style={{ width: `var(--kui-${name})` }}
+              />
+            </li>
+          ))}
+        </ul>
+
+        <h3 className={H3}>모서리</h3>
+        <table className={TABLE} data-testid="radius">
+          <thead>
+            <tr>
+              <th scope="col">자리</th>
+              <th scope="col">base(어드민)</th>
+              <th scope="col">up(웹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {RADIUS_ROWS.map((r) => (
+              <tr key={r.token} data-token={r.token}>
+                <td>{r.label}</td>
+                {["base", "up"].map((k) => (
+                  <td key={k} className="tabular-nums">
+                    {DENSITY_NAMES.map((d) =>
+                      px(T.radius[k]?.[d.id]?.[r.token])
+                    ).join(" · ")}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h3 className={H3}>밀도 셋</h3>
+        <p className="m-0 text-sm">
+          앱이 기본 밀도 하나를 정하고(기본 촘촘), 화면이나 구역이 감싸서 바꿀
+          수 있습니다. 휴대폰에서 자동으로 커지지 않습니다.
+        </p>
+        <table className={TABLE} data-testid="density">
+          <thead>
+            <tr>
+              <th scope="col">자리</th>
+              {DENSITY_NAMES.map((d) => (
+                <th key={d.id} scope="col">
+                  {d.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {DENSITY_ROWS.map((r) => (
+              <tr key={r.token} data-token={r.token}>
+                <td>{r.label}</td>
+                {DENSITY_NAMES.map((d) => (
+                  <td key={d.id} className="tabular-nums">
+                    {px(T.density[d.id]?.[r.token])}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="grid gap-3" data-testid="density-live">
+          {DENSITY_NAMES.map((d) => (
+            <Scope key={d.id} density={d.id as Density}>
+              <div
+                className="flex flex-wrap items-center gap-3"
+                data-density-sample={d.id}
+              >
+                <Tag>{d.label}</Tag>
+                <Button variant="outline">
+                  단추 {px(T.density[d.id]?.["c-h"])}
+                </Button>
+              </div>
+            </Scope>
+          ))}
+        </div>
+
+        <h3 className={H3}>움직임</h3>
+        <p className="m-0 text-sm">
+          움직임은 시간 여섯 · 곡선 넷만 씁니다. 기기의 「동작 줄이기」를 켜면
+          모두 멈춥니다.
+        </p>
+        <ul
+          className="m-0 grid list-none gap-1 p-0 text-sm"
+          data-testid="motion"
+        >
+          {MOTION_ROWS.map((r) => (
+            <li
+              key={r.token}
+              data-token={r.token}
+              className="flex items-center gap-3"
+            >
+              <span className="w-44 shrink-0 [overflow-wrap:anywhere]">
+                {r.token} · {durationMs(r.token)}ms
+              </span>
+              <span
+                aria-hidden
+                className="h-3 rounded-sm bg-[var(--muted)]"
+                style={{ width: `${(durationMs(r.token) / maxMs) * 40}%` }}
+              />
+              <span className="text-[var(--muted)]">{r.label}</span>
+            </li>
+          ))}
+        </ul>
+        <ul
+          className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-3 p-0 text-sm"
+          data-testid="ease"
+        >
+          {EASE_ROWS.map((r) => (
+            <li
+              key={r.token}
+              data-token={r.token}
+              className="flex items-center gap-2"
+            >
+              <Curve token={r.token} />
+              <span className="grid">
+                <span>{r.token}</span>
+                <span className="text-[var(--muted)]">{r.label}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="theme">
+        <p className="m-0 text-sm">
+          굳힌 테마 둘(웹 · 어드민)과 라이트 · 다크를 바꿔 봅니다. 아래 값은
+          그려진 칸에서 읽은 색입니다. 다른 앱은 씨앗 색 하나로 라이트 · 다크 한
+          벌을 만듭니다(6절).
+        </p>
+        <ThemePreview groups={ROLE_GROUPS} />
+      </Section>
+
+      <Section id="layers">
+        <p className="m-0 text-sm">
+          부품은 Atomic Design 다섯 층으로 묶습니다. 수는 부품 목차의 줄
+          수입니다(한 페이지에 부품이 여럿이면 한 줄).
+        </p>
+        <div className="grid gap-4">
+          {LAYERS.map((l) => {
+            const mine = rows.filter((r) => r.layer === l.name)
+            return (
+              <Panel
+                key={l.name}
+                title={`${l.name} (${l.en})`}
+                headingLevel={3}
+                description={l.meaning}
+                data-layer={l.name}
+              >
+                <p className="m-0 text-sm" data-testid="layer-count">
+                  {mine.length}개
+                </p>
+                <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
+                  {(LAYER_SAMPLES[l.name] ?? []).map((slug) => {
+                    const r = rows.find((x) => x.slug === slug)
+                    return r ? (
+                      <li key={slug} data-sample={slug}>
+                        <Link href={r.href} className="underline">
+                          {r.label}
+                        </Link>
+                      </li>
+                    ) : null
+                  })}
+                </ul>
+                {l.name === "원자" && (
+                  <div
+                    className="flex flex-wrap items-center gap-3"
+                    data-testid="live-atoms"
+                  >
+                    <Button>저장</Button>
+                    <StatusBadge tone="info">배송 중</StatusBadge>
+                    <Tag>정기 주문</Tag>
+                  </div>
+                )}
+                {l.name === "분자" && (
+                  <div className="grid gap-3" data-testid="live-molecules">
+                    <Field
+                      label="상호"
+                      name="guide-sample-company"
+                      width="half"
+                    />
+                    <SegmentedControl
+                      label="기간"
+                      name="guide-sample-period"
+                      options={[
+                        { value: "w", label: "1주" },
+                        { value: "m", label: "1개월" },
+                      ]}
+                      defaultValue="w"
+                    />
+                  </div>
+                )}
+                {l.name === "유기체" && (
+                  <div data-testid="live-organisms">
+                    <DetailList
+                      items={[
+                        { label: "거래처", value: "나란상사" },
+                        { label: "담당자", value: "김하나" },
+                      ]}
+                    />
+                  </div>
+                )}
+              </Panel>
+            )
+          })}
+        </div>
+        <p className="m-0 text-sm">
+          <Link href="/" className="underline">
+            부품 목차에서 모두 보기
+          </Link>
+        </p>
+      </Section>
+
+      <Section id="layout">
+        <ul className="m-0 grid list-none gap-3 p-0" data-testid="layout-rules">
+          {LAYOUT_RULES.map((r) => (
+            <li key={r.title} className="grid gap-1">
+              <h3 className={H3}>{r.title}</h3>
+              <p className="m-0 text-sm">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div data-testid="widths">
+          <FormSection title="칸 폭 견본" headingLevel={3}>
+            <Field label="1/1 full" name="guide-w-full" />
+            <Field label="1/2 half" name="guide-w-half-1" width="half" />
+            <Field label="1/2 half" name="guide-w-half-2" width="half" />
+            <Field label="1/4 quarter" name="guide-w-q-1" width="quarter" />
+            <Field label="1/4 quarter" name="guide-w-q-2" width="quarter" />
+            <Field label="1/4 quarter" name="guide-w-q-3" width="quarter" />
+            <Field label="1/4 quarter" name="guide-w-q-4" width="quarter" />
+          </FormSection>
+        </div>
+      </Section>
+
+      <Section id="use">
+        <p className="m-0 text-sm">
+          부품은 <code>kriedombu-ui</code>, Next에 기대는 것은{" "}
+          <code>kriedombu-ui/next</code>, 앱 일(목록 조건 · 저장 폼 · 재전송 키
+          · 돌아온 페이지 새로 받기)은 앱 공용 <code>kriedombu-ui/app</code> ·{" "}
+          <code>kriedombu-ui/app/next</code>에서 부릅니다. 부품마다의 쓰는 법은
+          각 부품 페이지 머리에 있습니다.
+        </p>
+        {INSTALL.map((c) => (
+          <div key={c.id} className="grid gap-2" data-install={c.id}>
+            <h3 className={H3}>{c.title}</h3>
+            {c.note && <p className="m-0 text-sm">{c.note}</p>}
+            <pre className={PRE}>
+              <code>{c.code}</code>
+            </pre>
+          </div>
+        ))}
+      </Section>
+
+      <Section id="new-part">
+        <NumberList items={NEW_PART} />
+      </Section>
+
+      <Section id="version">
+        <p className="m-0 text-sm">
+          판 번호는 주.부.수 세 자리입니다(Semantic Versioning). 어느 자리를
+          올리는지는 바꾼 것으로 정합니다.
+        </p>
+        <table className={TABLE} data-testid="version-rules">
+          <thead>
+            <tr>
+              <th scope="col">자리</th>
+              <th scope="col">올리는 때</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VERSION_RULES.map((v) => (
+              <tr key={v.part}>
+                <td>{v.part}</td>
+                <td>{v.when}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3 className={H3}>없앨 때는 두 단계</h3>
+        <BulletList items={DEPRECATE} mark="none" />
+      </Section>
+    </>
+  )
+}

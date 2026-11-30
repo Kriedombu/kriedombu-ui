@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { Scope, type Density, type Radius, type ThemeMode } from "kriedombu-ui"
 
 import { PARTS } from "../registry"
+import { USAGE } from "../usage"
+import { UsageBlock } from "./usage-block"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -32,6 +34,9 @@ export default async function PartPage({ params, searchParams }: Props) {
           앱 공용 — <code>{part.entry}</code>에서 부릅니다(디자인 시스템 진입점
           kriedombu-ui에는 없음 · 결정 104 ②)
         </p>
+      )}
+      {USAGE[part.slug] && (
+        <UsageBlock layer={part.layer} usage={USAGE[part.slug]} />
       )}
       <Scope
         density={one(sp.density) as Density | undefined}

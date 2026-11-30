@@ -1,0 +1,159 @@
+// 쓰는 법 — 카드와 판(48-55) · 원문 docs/명세/40-카드-사진-배치-차트.md
+import type { Usage } from "../usage.ts"
+
+export const CARD: Record<string, Usage> = {
+  panel: {
+    when: "읽는 내용 한 묶음을 담을 때 — 상세 · 설정 · 폼의 구역, 표를 담는 판",
+    avoid:
+      "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection",
+    props: [
+      { name: "title", of: "Panel", note: "판 제목" },
+      { name: "headingLevel", of: "Panel", note: "제목 단계(2 · 3 …)" },
+      { name: "description", of: "Panel", note: "제목 아래 풀이" },
+      { name: "actions", of: "Panel", note: "제목 줄 오른쪽 단추" },
+    ],
+    code: `import { DetailList, Panel } from "kriedombu-ui"
+
+<Panel title="거래처 정보">
+  <DetailList items={info} />
+</Panel>`,
+  },
+  "link-card": {
+    when: "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 묶음",
+    avoid: "안에 단추가 있으면 Panel · 상품은 ProductCard · 선택은 ChoiceCard",
+    props: [
+      { name: "href", of: "LinkCard", note: "갈 주소" },
+      { name: "title", of: "LinkCard", note: "제목(링크 이름)" },
+      { name: "description", of: "LinkCard", note: "풀이 한두 줄" },
+      { name: "layout", of: "LinkCard", note: "card · tile(LinkTiles 안)" },
+    ],
+    code: `import { CardGrid, LinkCard } from "kriedombu-ui"
+
+<CardGrid>
+  <LinkCard href="/products?cat=box" title="박스" description="택배 · 선물 박스" />
+</CardGrid>`,
+  },
+  "product-card": {
+    when: "상품 목록 · 추천 줄 — 사진과 품목 정보(링크) + 값과 동작(링크 밖)",
+    avoid: "줄 목록은 List · 업무 값이 없는 이동은 LinkCard",
+    props: [
+      {
+        name: "href",
+        of: "ProductCard",
+        note: "상품 주소 — 사진 · 이름이 링크",
+      },
+      { name: "photo", of: "ProductCard", note: "사진(Photo)" },
+      { name: "price", of: "ProductCard", note: "가격 자리(Price)" },
+      { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
+      {
+        name: "variant",
+        of: "ProductCard",
+        note: "flush(B2B · 둘레 없음) · inset(쇼핑몰 · 안쪽 여백) — 보통 CardGrid가 정함",
+      },
+    ],
+    code: `import { CardGrid, Photo, Price, ProductCard } from "kriedombu-ui"
+
+<CardGrid cardVariant="flush">
+  <ProductCard href="/p/1" name="택배 박스 3호" photo={<Photo src={src} alt="" />} price={<Price value="1,200원" />} />
+</CardGrid>`,
+  },
+  disclosure: {
+    when: "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+    avoid: "나란히 견줄 내용은 Panel · 아래 담기 막대의 접기는 StickyBar",
+    props: [
+      {
+        name: "variant",
+        of: "DisclosureGroup",
+        note: "line · card · divided",
+      },
+      {
+        name: "allowsMultipleExpanded",
+        of: "DisclosureGroup",
+        note: "여럿을 함께 펼침",
+      },
+      { name: "title", of: "DisclosureItem", note: "펼치는 제목" },
+      { name: "latest", of: "LatestFold", note: "접혀도 보이는 최신 하나" },
+    ],
+    code: `import { DisclosureGroup, DisclosureItem } from "kriedombu-ui"
+
+<DisclosureGroup variant="card" aria-label="자주 묻는 질문">
+  <DisclosureItem id="ship" title="배송은 언제 됩니까?">오후 2시 전 주문은 당일 출고합니다.</DisclosureItem>
+</DisclosureGroup>`,
+  },
+  "stat-tiles": {
+    when: "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+    avoid: "추이는 Bars · 이름과 값 여럿은 DetailList",
+    props: [
+      {
+        name: "tiles",
+        of: "StatTiles",
+        note: "칸 목록 — { id, label, value, unit?, href? }",
+      },
+      { name: "label", of: "StatTiles", note: "묶음 이름" },
+      { name: "total", of: "StatTiles", note: "합계 칸" },
+      { name: "formatValue", of: "StatTiles", note: "값 글 꼴" },
+    ],
+    code: `import { StatTiles } from "kriedombu-ui"
+
+<StatTiles label="오늘 할 일" tiles={[{ id: "wait", label: "승인 대기", value: 5, href: "/orders?st=wait" }]} />`,
+  },
+  "editable-section": {
+    when: "판 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+    avoid: "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
+    props: [
+      { name: "view", of: "EditableSection", note: "볼 때 그림" },
+      { name: "form", of: "EditableSection", note: "고칠 때 칸들" },
+      {
+        name: "onSubmit",
+        of: "EditableSection",
+        note: "저장할 때 — 결과를 돌려줌",
+      },
+      { name: "doneMessage", of: "EditableSection", note: "저장 뒤 알림 글" },
+    ],
+    code: `import { DetailList, EditableSection, Field } from "kriedombu-ui"
+
+<EditableSection
+  title="배송지"
+  view={<DetailList items={address} />}
+  form={<Field label="주소" name="address" />}
+  onSubmit={save}
+  doneMessage="배송지를 저장했습니다"
+/>`,
+  },
+  "summary-panel": {
+    when: "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+    avoid: "본문 폭의 정보는 Panel",
+    props: [
+      { name: "isSticky", of: "SummaryPanel", note: "내릴 때 따라옴" },
+      { name: "footer", of: "SummaryPanel", note: "아래 주 동작" },
+      {
+        name: "items",
+        of: "ActivityPanel",
+        note: "활동 — { who, what, when }",
+      },
+      { name: "aria-label", of: "AsidePanel", note: "오른쪽 열의 이름" },
+    ],
+    code: `import { Button, SummaryPanel, TotalsList } from "kriedombu-ui"
+
+<SummaryPanel title="결제 금액" isSticky footer={<Button fullWidth>주문하기</Button>}>
+  <TotalsList items={lines} total={total} />
+</SummaryPanel>`,
+  },
+  banner: {
+    when: "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
+    avoid: "본문 안 알림은 Alert",
+    props: [
+      { name: "variant", of: "Banner", note: "block(기본) · strip" },
+      { name: "aria-label", of: "Banner", note: "strip의 이름(필수)" },
+      {
+        name: "title",
+        of: "Banner",
+        note: "block의 제목 — href가 있으면 전체가 링크",
+      },
+      { name: "text", of: "Banner", note: "strip의 한 줄 글" },
+    ],
+    code: `import { Banner } from "kriedombu-ui"
+
+<Banner variant="strip" aria-label="점검 안내" text="12월 3일 새벽 2시-4시 점검이 있습니다" />`,
+  },
+}

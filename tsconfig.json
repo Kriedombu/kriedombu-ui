@@ -35,6 +35,9 @@
       "kriedombu-ui/app/next": [
         "./components/app-common/next/index.ts"
       ],
+      "kriedombu-ui/tokens.json": [
+        "./components/tokens/tokens.json"
+      ],
       "kriedombu-ui/*": [
         "./components/*"
       ]

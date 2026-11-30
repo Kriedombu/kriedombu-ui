@@ -1,0 +1,177 @@
+// 쓰는 법 — 창과 시트(56-63) · 원문 docs/명세/50-창-알림-상태.md
+import type { Usage } from "../usage.ts"
+
+export const OVERLAY: Record<string, Usage> = {
+  "confirm-dialog": {
+    when: "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
+    avoid:
+      "되살릴 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
+    props: [
+      { name: "trigger", of: "ConfirmDialog", note: "창을 여는 단추" },
+      {
+        name: "title",
+        of: "ConfirmDialog",
+        note: "묻는 글 — 「…하시겠습니까?」",
+      },
+      { name: "action", of: "ConfirmDialog", note: "확인 단추 글(「삭제」)" },
+      {
+        name: "tone",
+        of: "ConfirmDialog",
+        note: "danger면 확인 단추가 위험색",
+      },
+      {
+        name: "onConfirm",
+        of: "ConfirmDialog",
+        note: "확인할 때 — 끝날 때까지 단추가 잠김(닫는 길은 단추뿐)",
+      },
+    ],
+    code: `import { Button, ConfirmDialog } from "kriedombu-ui"
+
+<ConfirmDialog
+  trigger={<Button variant="danger">주문 취소</Button>}
+  title="주문을 취소하시겠습니까?"
+  action="취소"
+  tone="danger"
+  onConfirm={cancelOrder}
+/>`,
+  },
+  "form-dialog": {
+    when: "창 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+    avoid: "칸이 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
+    props: [
+      { name: "trigger", of: "FormDialog", note: "창을 여는 단추" },
+      { name: "kind", of: "FormDialog", note: "form(기본) · info(읽기만)" },
+      {
+        name: "onSubmit",
+        of: "FormDialog",
+        note: "저장할 때 — 오류면 창이 남음",
+      },
+      { name: "footer", of: "FormDialog", note: "끝 단추 줄을 바꿀 때" },
+    ],
+    code: `import { Button, Field, FormDialog } from "kriedombu-ui"
+
+<FormDialog trigger={<Button variant="outline">담당자 수정</Button>} title="담당자 정보" onSubmit={save}>
+  <Field label="이름" name="name" />
+</FormDialog>`,
+  },
+  drawer: {
+    when: "좁은 폭에서 화면 옆으로 나오는 판 — 필터 · 메뉴",
+    avoid: "넓은 폭은 옆 칸 · 짧은 선택은 Menu · 아래에서 올리면 BottomSheet",
+    props: [
+      { name: "trigger", of: "Drawer", note: "여는 단추" },
+      { name: "placement", of: "Drawer", note: "left(기본) · right" },
+      { name: "footer", of: "Drawer", note: "아래 단추 줄(「결과 보기」)" },
+      {
+        name: "closeOnLink",
+        of: "Drawer",
+        note: "안의 링크를 누르면 닫힘(메뉴 서랍)",
+      },
+    ],
+    code: `import { Button, Drawer } from "kriedombu-ui"
+
+<Drawer trigger={<Button variant="outline">필터</Button>} title="필터" placement="right">
+  {filters}
+</Drawer>`,
+  },
+  "bottom-sheet": {
+    when: "휴대폰에서 아래에서 올라오는 판 — 필터 · 선택 여러 개",
+    avoid: "넓은 폭은 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
+    props: [
+      { name: "trigger", of: "BottomSheet", note: "여는 단추" },
+      { name: "title", of: "BottomSheet", note: "판 제목" },
+      { name: "footer", of: "BottomSheet", note: "아래 단추 줄" },
+      { name: "hasHandle", of: "BottomSheet", note: "위 손잡이 줄" },
+    ],
+    code: `import { BottomSheet, Button } from "kriedombu-ui"
+
+<BottomSheet trigger={<Button variant="outline">정렬</Button>} title="정렬">
+  {sorts}
+</BottomSheet>`,
+  },
+  "sticky-bar": {
+    when: "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+    avoid: "칸 몇 개인 폼의 저장은 ButtonGroup",
+    props: [
+      { name: "summaryLabel", of: "StickyBar", note: "합계 이름(「합계」)" },
+      { name: "summaryValue", of: "StickyBar", note: "합계 값" },
+      {
+        name: "detail",
+        of: "StickyBar",
+        note: "펼치면 보이는 품목 줄(StickyBarItem)",
+      },
+      { name: "onClear", of: "StickyBar", note: "모두 비울 때" },
+      { name: "position", of: "StickyBar", note: "붙는 자리 — 화면 · 구역" },
+    ],
+    code: `import { Button, StickyBar } from "kriedombu-ui"
+
+<StickyBar summaryLabel="합계" summaryValue="128,000원">
+  <Button>장바구니에 담기</Button>
+</StickyBar>`,
+  },
+  "leave-guard": {
+    when: "입력한 것이 있는 화면을 떠날 때 물을 때 — 폼이 있는 화면",
+    avoid: "초안을 저장하는 화면 · 바뀐 것이 없을 때는 묻지 않음",
+    props: [
+      {
+        name: "navigate",
+        of: "LeaveGuard",
+        note: "떠나기로 했을 때 옮기는 법 — 앱의 이동(레이아웃에 한 번)",
+      },
+      {
+        name: "done",
+        of: "useLeaveGuard",
+        note: "저장한 뒤 묻지 않고 옮김",
+      },
+      { name: "clear", of: "useLeaveGuard", note: "바뀐 것 없음으로" },
+    ],
+    code: `import { LeaveGuard, useLeaveGuard } from "kriedombu-ui"
+
+<LeaveGuard navigate={router.push} />
+const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
+  },
+  menu: {
+    when: "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+    avoid: "값 선택은 Select · 긴 안내는 FormDialog(info)",
+    props: [
+      { name: "trigger", of: "Menu", note: "여는 단추" },
+      {
+        name: "sections",
+        of: "Menu",
+        note: "묶음 목록 — { id, items: [{ id, label, href? }] }",
+      },
+      { name: "onAction", of: "Menu", note: "항목을 누를 때(id)" },
+      { name: "title", of: "Popover", note: "풀이 제목" },
+    ],
+    code: `import { Button, Menu } from "kriedombu-ui"
+
+<Menu
+  trigger={<Button variant="ghost">계정</Button>}
+  label="계정 메뉴"
+  sections={[{ id: "me", items: [{ id: "logout", label: "로그아웃" }] }]}
+  onAction={run}
+/>`,
+  },
+  tooltip: {
+    when: "짧은 설명이나 잘린 글의 전체 — 아이콘 단추 이름 · 접힌 메뉴",
+    avoid: "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 풀이는 Popover",
+    props: [
+      { name: "content", of: "Tooltip", note: "보일 글" },
+      {
+        name: "placement",
+        of: "Tooltip",
+        note: "자리 — top(기본) · bottom 등",
+      },
+      {
+        name: "describes",
+        of: "Tooltip",
+        note: "켜면 이름이 아니라 설명으로 읽힘",
+      },
+      { name: "delay", of: "Tooltip", note: "올린 뒤 나오기까지" },
+    ],
+    code: `import { Button, Tooltip } from "kriedombu-ui"
+
+<Tooltip content="이번 달에 남은 주문 한도입니다.">
+  <Button variant="outline">주문 한도</Button>
+</Tooltip>`,
+  },
+}
