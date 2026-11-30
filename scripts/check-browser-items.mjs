@@ -103,7 +103,9 @@ try {
                   (a.getAttribute("target") ?? "_self") !== "_self" ||
                   a.closest("[inert], [aria-hidden='true']") ||
                   !r.width ||
-                  !r.height
+                  !r.height ||
+                  // 닫힌 <details> 안은 상자가 있어도 그려지지 않는다(content-visibility: hidden) — 사람이 못 누르는 링크는 재지 않음
+                  !a.checkVisibility()
                 )
                   continue
                 const u = new URL(a.href, location.href)
@@ -255,6 +257,7 @@ try {
                       if (
                         !r.width ||
                         !r.height ||
+                        !el.checkVisibility() ||
                         el.closest('[aria-hidden="true"], [inert]')
                       )
                         continue

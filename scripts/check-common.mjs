@@ -204,7 +204,24 @@ try {
                 (getComputedStyle(el).position === "absolute" &&
                   el.parentElement?.getBoundingClientRect().height >= 24)
               )
-            ))
+            )) &&
+            // 보이는 상자는 작아도 누르는 자리(가상 요소 ::after 24 등 — 37 상태 칩 × 칸 7 · W2 판정 1)가 24면 통과.
+            // 가운데에서 네 쪽으로 11을 눌러 그 요소가 받는지 본다(tests/parts/choice-line.mjs 누르는 자리와 같은 법 — 끝 0.5는 엔진마다 픽셀 맞춤이 달라 재지 않음)
+            !(await b.evaluate((el) => {
+              el.scrollIntoView({ block: "center", behavior: "instant" })
+              const r = el.getBoundingClientRect()
+              const cx = r.left + r.width / 2
+              const cy = r.top + r.height / 2
+              return [
+                [-11, 0],
+                [11, 0],
+                [0, -11],
+                [0, 11],
+              ].every(([dx, dy]) => {
+                const e = document.elementFromPoint(cx + dx, cy + dy)
+                return !!e && el.contains(e)
+              })
+            }))
           )
             failures.push(
               `${slug} — 눌리는 자리 ${before.width.toFixed(0)}×${before.height.toFixed(0)} ${(await b.textContent())?.slice(0, 20)}`

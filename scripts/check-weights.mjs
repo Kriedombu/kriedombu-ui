@@ -265,7 +265,14 @@ if (process.env.WEIGHTS_STATIC !== "1") {
           const cs = getComputedStyle(el)
           if (Number(cs.fontWeight) < 600) continue
           const r = el.getBoundingClientRect()
-          if (!r.width || !r.height || cs.visibility === "hidden") continue
+          // 닫힌 <details> 안은 상자가 있어도 그려지지 않는다 — checkVisibility
+          if (
+            !r.width ||
+            !r.height ||
+            cs.visibility === "hidden" ||
+            !el.checkVisibility()
+          )
+            continue
           if (
             el.closest(
               ".kui-sr-only, [aria-hidden='true'] [style*='height: 0']"

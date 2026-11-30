@@ -362,7 +362,7 @@ const FAB_HELPER = `window.__fab = {
   visible(el = this.el()) {
     if (!el) return false
     const r = el.getBoundingClientRect()
-    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"
+    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden" && el.checkVisibility()
   },
   box() { const r = this.el().getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } },
   covered(scope) {
@@ -380,7 +380,8 @@ const FAB_HELPER = `window.__fab = {
     for (const el of document.querySelectorAll(sel)) {
       if (fab.contains(el)) continue
       const r = el.getBoundingClientRect()
-      if (!r.width || !r.height) continue
+      // 닫힌 <details> 안은 상자가 있어도 그려지지 않는다 — checkVisibility
+      if (!r.width || !r.height || !el.checkVisibility()) continue
       const x1 = Math.max(b.left, r.left), x2 = Math.min(b.right, r.right)
       const y1 = Math.max(b.top, r.top), y2 = Math.min(b.bottom, r.bottom)
       if (x2 <= x1 || y2 <= y1) continue
@@ -396,7 +397,7 @@ const FAB_HELPER = `window.__fab = {
     const b = this.el().getBoundingClientRect()
     return [...document.querySelectorAll(sel)].filter((el) => {
       const r = el.getBoundingClientRect()
-      return r.width && r.height && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top
+      return r.width && r.height && el.checkVisibility() && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top
     }).map((el) => (el.getAttribute("aria-label") || el.textContent || el.tagName).trim().slice(0, 24))
   },
 }`
