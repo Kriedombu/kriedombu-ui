@@ -1,4 +1,5 @@
 // 26 TimeField — 명세 26의 시험 줄(17의 앞 넷 + 오전/오후)과 유즈케이스 UC-26
+import { axe } from "../axe.mjs"
 import {
   beforeHydration,
   checkStates,
@@ -34,6 +35,27 @@ const put = async (t, id, isPm, digits) => {
 }
 const kind = (t) =>
   t.page.evaluate(() => document.activeElement?.getAttribute("data-type"))
+/** 칸 옆 「오전 | 오후」(W2 D2 26 · 결정 104 ①) */
+const period = (t, id) =>
+  t.page.locator(`[data-testid="${id}"] [data-slot="time-period"]`)
+const radio = (t, id, name) =>
+  period(t, id).getByRole("radio", { name, exact: true })
+const checked = (t, id) =>
+  period(t, id)
+    .getByRole("radio")
+    .evaluateAll((x) =>
+      x
+        .filter((y) => y.getAttribute("aria-checked") === "true")
+        .map((y) => y.textContent)
+    )
+const tab = (t, shift = "") =>
+  t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
+const focused = (t) =>
+  t.page.evaluate(() => [
+    document.activeElement?.getAttribute("role"),
+    document.activeElement?.textContent,
+    document.activeElement?.closest("[data-testid]")?.dataset.testid,
+  ])
 
 export default {
   slug: "time-field",
@@ -105,6 +127,195 @@ export default {
         await t.wait(60)
         await t.$("@reset").click()
         t.eq(await shown(t, "b"), "오전 9:05", "밖에서 되살림")
+      },
+    "W2 D2 26 칸 옆 「오전 | 오후」 — radiogroup 이름 · 고른 칸 = 구획 글 · 칸과 같은 높이 · 사이 8 · 칸 오른쪽 · 세 밀도":
+      async (t) => {
+        for (const [d, h] of [
+          ["compact", 32],
+          ["regular", 40],
+          ["roomy", 48],
+        ]) {
+          await t.open({ density: d })
+          t.eq(
+            await t.page
+              .locator('[data-testid="b"] [role="radiogroup"]')
+              .getAttribute("aria-label"),
+            "오전 · 오후",
+            `${d} 이름`
+          )
+          t.eq(
+            await period(t, "b").getByRole("radio").allTextContents(),
+            ["오전", "오후"],
+            `${d} 둘`
+          )
+          t.eq(await checked(t, "b"), ["오전"], `${d} 오전 9:05 — 오전 고름`)
+          t.eq(await checked(t, "v-23:59"), ["오후"], `${d} 23:59 — 오후 고름`)
+          t.eq(await checked(t, "a"), [], `${d} 빈 칸 — 고른 것 없음`)
+          const box = await t.rect('[data-testid="b"] .kui-date-box')
+          const p = await t.rect('[data-testid="b"] [data-slot="time-period"]')
+          t.near(p.h, h, 0.5, `${d} 높이 = 칸`)
+          t.near(p.y, box.y, 0.5, `${d} 위 맞춤`)
+          t.near(p.x - box.right, 8, 0.5, `${d} 칸 오른쪽 8`)
+        }
+      },
+    "W2 D2 26 「오전 | 오후」를 누르면 바뀜 — 09:05 → 21:05 → 09:05 · 구획 글도 · 빈 칸은 오전/오후 구획만 채움(값 빔) · 폼에 따로 나가지 않음":
+      async (t) => {
+        await t.open()
+        await radio(t, "b", "오후").click()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "21:05"
+        )
+        t.eq(await shown(t, "b"), "오후 9:05", "구획 글")
+        t.eq(await checked(t, "b"), ["오후"], "오후 고름")
+        await radio(t, "b", "오전").click()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "09:05"
+        )
+        t.eq(await checked(t, "b"), ["오전"], "오전 고름")
+        await radio(t, "a", "오후").click()
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="a"] .kui-date-segment')
+              ?.textContent === "오후"
+        )
+        t.eq(await checked(t, "a"), ["오후"], "빈 칸 — 오후 고름")
+        t.eq(
+          await t.$("@log").textContent(),
+          "",
+          "시 · 분이 비어 값은 빔(알리지 않음)"
+        )
+        await segs(t, "a").nth(1).focus()
+        await t.page.keyboard.type("230", { delay: 10 })
+        await t.page.waitForFunction(() =>
+          document
+            .querySelector('[data-testid="log"]')
+            .textContent.endsWith("14:30")
+        )
+        await t.$("@submit").click()
+        t.eq(await t.$("@sent").textContent(), "14:30", "폼에는 시각 하나")
+      },
+    "W2 D2 26 「오전 | 오후」 키보드 — APG radio: Tab은 고른 칸에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space · 구획 방향키도 그대로":
+      async (t) => {
+        await t.open()
+        await segs(t, "b").last().focus()
+        await tab(t)
+        t.eq(await focused(t), ["radio", "오전", "b"], "Tab — 고른 칸(오전)")
+        await t.page.keyboard.press("ArrowRight")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "21:05"
+        )
+        t.eq(
+          await focused(t),
+          ["radio", "오후", "b"],
+          "오른쪽 — 오후로 옮기며 고름"
+        )
+        await t.page.keyboard.press("ArrowRight")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "09:05"
+        )
+        t.eq(await focused(t), ["radio", "오전", "b"], "끝에서 돌아감")
+        await t.page.keyboard.press("ArrowUp")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "21:05"
+        )
+        await t.page.keyboard.press("ArrowDown")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "09:05"
+        )
+        await tab(t)
+        t.ok(
+          (await focused(t))[2] !== "b",
+          "Tab 한 번에 묶음을 나감(칸마다 멈추지 않음)"
+        )
+        await tab(t, "Shift+")
+        t.eq(
+          await focused(t),
+          ["radio", "오전", "b"],
+          "Shift+Tab — 고른 칸으로 돌아옴"
+        )
+        await tab(t, "Shift+")
+        t.eq(await kind(t), "minute", "Shift+Tab — 분 구획")
+        // 빈 칸: Tab이 첫 칸(오전)에 오고 Space로 고름
+        await segs(t, "a").last().focus()
+        await tab(t)
+        t.eq(await focused(t), ["radio", "오전", "a"], "빈 칸 — 첫 칸")
+        await t.page.keyboard.press("Space")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="a"] .kui-date-segment')
+              ?.textContent === "오전"
+        )
+        t.eq(await checked(t, "a"), ["오전"], "Space — 고름")
+        // 구획의 방향키도 그대로 — 나눔 단추가 따라옴
+        await segs(t, "b").first().focus()
+        await t.page.keyboard.press("ArrowUp")
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="b-out"]').textContent ===
+            "21:05"
+        )
+        t.eq(await checked(t, "b"), ["오후"], "구획 방향키 → 나눔 단추도 오후")
+      },
+    "W2 D2 26 axe — 「오전 | 오후」가 붙은 쪽 네 테마(radiogroup · radio 이름 · 대비)":
+      async (t) => {
+        if (t.engine !== "chromium") return
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.page.emulateMedia({ colorScheme: mode })
+            await t.open({ theme, mode })
+            t.eq(await axe(t.page), "", `${theme} ${mode}`)
+          }
+      },
+    "W2 D2 26 24시간제 칸에는 「오전 | 오후」가 없음 — 구획 시 · 분": async (
+      t
+    ) => {
+      await t.open()
+      t.eq(await period(t, "h24").count(), 0, "나눔 단추 없음")
+      t.eq(
+        await segs(t, "h24").evaluateAll((x) => x.map((y) => y.dataset.type)),
+        ["hour", "minute"],
+        "구획"
+      )
+      t.eq(await shown(t, "h24"), "21:05", "24시간 글")
+    },
+    "W2 D2 26 읽기 전용 · 저장 중 · 비활성 — 눌러도 그대로 · aria-readonly · aria-disabled":
+      async (t) => {
+        await t.open()
+        for (const n of ["readonly", "pending"]) {
+          const g = t.page.locator(`[data-testid="s-${n}"] [role="radiogroup"]`)
+          t.eq(
+            await g.getAttribute("aria-readonly"),
+            "true",
+            `${n} aria-readonly`
+          )
+          await radio(t, `s-${n}`, "오전").click()
+          t.eq(await shown(t, `s-${n}`), "오후 2:30", `${n} 그대로`)
+        }
+        const g = t.page.locator(
+          '[data-testid="s-disabled"] [role="radiogroup"]'
+        )
+        t.eq(
+          await g.getAttribute("aria-disabled"),
+          "true",
+          "비활성 aria-disabled"
+        )
+        t.eq(
+          await radio(t, "s-disabled", "오전").isDisabled(),
+          true,
+          "비활성 단추"
+        )
       },
     "UC-26-04 구획 셋이 spinbutton · 묶음 이름 · 중복 id 0 · group 하나 · 감춘 방향 글자 없음":
       async (t) => {

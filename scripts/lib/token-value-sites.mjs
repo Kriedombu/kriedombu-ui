@@ -1060,7 +1060,7 @@ export const SITES = [
     ".kui-slider .kui-slider-thumb::after",
     "height",
     "20px",
-    "docs/명세/20-입력.md:505",
+    "docs/명세/20-입력.md:506",
     "손잡이 28 × 20",
   ],
   [

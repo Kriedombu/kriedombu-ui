@@ -148,6 +148,10 @@ export const ko = {
     today: "오늘",
   },
   time: {
+    /** 칸 옆 나눔 단추(26 · 결정 104 ①) */
+    period: "오전 · 오후",
+    am: "오전",
+    pm: "오후",
     incomplete: "시각을 모두 입력해 주십시오",
     outOfRange: (min?: string, max?: string) =>
       min && max

@@ -457,6 +457,44 @@
     position: absolute;
   }
 
+  /* 26 칸 옆 「오전 | 오후」(결정 104 ①) — 35 나눔 선택의 꼴(choice.css .kui-seg) 그대로 · 칸과 같은 높이(--i-h = --c-h) · 사이 8 ·
+     칸이 남는 폭을 가짐. 올림 · 초점은 button이라 :hover · :focus-visible로 */
+  .kui-time-row {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-width: 0;
+  }
+  .kui-time-row > .kui-date-box {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .kui-time-period {
+    flex: none;
+  }
+  .kui-time-period .kui-seg-item {
+    margin: 0;
+    background: none;
+    font-family: inherit;
+  }
+  .kui-time-period .kui-seg-item[data-selected="true"] {
+    background: var(--segment);
+  }
+  @media (hover: hover) {
+    .kui-time-period:not([data-disabled]):not([data-readonly])
+      .kui-seg-item:hover {
+      color: var(--foreground);
+    }
+  }
+  .kui-time-period .kui-seg-item:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-time-period .kui-seg-item:disabled {
+    cursor: default;
+  }
+
   /* 17 · 18 — 구획은 24 × 24, 좌우 여백은 상자 하나 */
   .kui-date-box {
     display: flex;
