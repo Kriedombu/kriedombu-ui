@@ -2,8 +2,10 @@
 
 // 72 이동 막대 — 대런 웹 nav-progress.tsx + 어드민의 useNavBusy. 앱 뿌리에 하나
 // 같은 사이트 링크를 문서 잡기 단계에서 본다(앱 링크가 bubble에서 preventDefault하므로). 150ms 뒤 보이고, 주소가 바뀌면 바로, 15초면 거둔다
+// 떠날 때 안내(61)가 묻는 동안은 숨기고, 「계속 입력」이면 누른 이동을 지우고, 「떠나기」면 시간을 처음부터 센다(W2 D2 100 — 머문 뒤 15초 돌았다)
 import { useEffect, useState } from "react"
 
+import { watchLeaveSteps } from "../behavior/leave-guard-store.ts"
 import { useNavBusyCount } from "../behavior/nav-busy.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -98,9 +100,22 @@ export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
     return () => document.removeEventListener("click", onClick, true)
   }, [])
 
+  // 메뉴 항목의 이동은 react-aria가 누름 뒤에 부르고 안내는 그 뒤에 묻는다 — 이 잡기 단계는 이미 누른 것으로 셌다
+  const [asked, setAsked] = useState(false)
+  useEffect(
+    () =>
+      watchLeaveSteps((step) => {
+        setAsked(step === "ask")
+        if (step === "stay") setLink((v) => ({ ...v, go: null }))
+        else if (step === "go")
+          setLink((v) => (v.go ? { ...v, go: next(v.go, v.last) } : v))
+      }),
+    []
+  )
+
   const isLink = useShown(link.go)
   const isList = useShown(list.go)
-  const moving = isLink || isList
+  const moving = (isLink || isList) && !asked
   return (
     <>
       <div

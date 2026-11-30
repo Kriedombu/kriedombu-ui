@@ -13,11 +13,13 @@ import {
 import { Section } from "./_section"
 
 type Phase = "wait" | "done" | "fail" | "none"
+const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 /** 조회 하나 — 끝나면 뼈대가 글 · 실패 · 없음으로 바뀐다 */
 function Load() {
   const copy = useCopy()
   const [phase, setPhase] = useState<Phase>("wait")
+  const [tries, setTries] = useState(0)
   return (
     <>
       <div className="demo-row">
@@ -54,10 +56,22 @@ function Load() {
             <p>이중골 택배 박스 외 3건</p>
           </div>
         )}
-        {phase === "fail" && <ErrorState live title="불러오지 못했습니다" />}
+        {phase === "fail" && (
+          // 다시 조회 — 견본은 0.8초 뒤 또 실패한다(연달아 누르면 쉬는 시간)
+          <ErrorState
+            live
+            data-testid="fail"
+            title="불러오지 못했습니다"
+            onRetry={() => {
+              setTries((n) => n + 1)
+              return slow(800)
+            }}
+          />
+        )}
         {phase === "none" && <EmptyState title="주문이 없습니다" />}
       </div>
       <p data-testid="after">뼈대 아래의 줄</p>
+      <output data-testid="tries">{tries}</output>
     </>
   )
 }

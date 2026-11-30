@@ -271,6 +271,67 @@ export default [
         t.eq(await t.page.locator(clear("base")).count(), 0, "× 없음")
         t.eq(await t.$("@base-count").textContent(), "1", "onChange 한 번")
       },
+      "UC-32-08 × — 목록이 번쩍이지 않음 · 쪽 밀림 0 · 다시 열면 판이 칸 바로 아래(W2 D2 32)":
+        async (t) => {
+          for (const width of [1280, 390]) {
+            await t.page.setViewportSize({ width, height: 800 })
+            await t.open()
+            await settle(t, "base")
+            // 누른 뒤 그림 틀 30개 동안 목록(판 · listbox)과 문서 스크롤을 쪽 안에서 적는다
+            await t.page.evaluate(() => {
+              window.__log = []
+              window.__watch = () => {
+                const tick = () => {
+                  window.__log.push([
+                    document.querySelectorAll(
+                      '.kui-list-panel, [role="listbox"]'
+                    ).length,
+                    scrollY,
+                  ])
+                  if (window.__log.length < 30) requestAnimationFrame(tick)
+                }
+                requestAnimationFrame(tick)
+              }
+            })
+            const y0 = await t.page.evaluate(() => scrollY)
+            await t.page.evaluate(() => window.__watch())
+            await t.$(clear("base")).click()
+            await t.page.waitForFunction(() => window.__log.length >= 30)
+            const log = await t.page.evaluate(() => window.__log)
+            t.eq(
+              log.filter(([n]) => n > 0).length,
+              0,
+              `${width} 목록이 뜬 틀 0 ${JSON.stringify(log)}`
+            )
+            t.eq(
+              log.filter(([, y]) => y !== y0).length,
+              0,
+              `${width} 쪽 밀림 0 ${JSON.stringify(log)}`
+            )
+            t.eq(await out(t), "ALL", `${width} emptyValue`)
+            t.ok(await isFocus(t, box("base")), `${width} 초점`)
+            t.eq(
+              await val(t, "base"),
+              "전체",
+              `${width} 칸은 emptyValue의 이름`
+            )
+            // 다시 열면 판이 칸 바로 아래 · 왼쪽이 칸과 같음 · 쪽 그대로
+            await t.$(arrow("base")).click()
+            await opened(t)
+            const f = await t.rect(field("base"))
+            const p = await t.rect(panel)
+            t.near(p.x, f.x, 1, `${width} 판 왼쪽 = 칸`)
+            t.ok(
+              p.y >= f.bottom && p.y - f.bottom <= 16,
+              `${width} 판이 칸 아래(${p.y} · 칸 아래 ${f.bottom})`
+            )
+            t.eq(
+              await t.page.evaluate(() => scrollY),
+              y0,
+              `${width} 열어도 쪽 그대로`
+            )
+          }
+        },
       "UC-32-09 다 지우고 Tab · Esc는 emptyValue · 치다 닫으면 고른 이름":
         async (t) => {
           for (const k of ["Tab", "Escape"]) {

@@ -70,6 +70,14 @@ export function ComboBox({
     }
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
+  // × 뒤 칸에 초점 — 판을 열지 않는 차례(quiet)가 그려진 뒤에 준다. 누름 안에서 바로 주면 menuTrigger="focus"로 열리고
+  // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 틀 번쩍이고(그 사이 판이 칸 옆 엉뚱한 자리) 쪽이 밀렸다(W2 D2 32)
+  const refocus = useRef(false)
+  useLayoutEffect(() => {
+    if (!refocus.current) return
+    refocus.current = false
+    inputRef.current?.focus()
+  })
   // 붙기 전에 친 글(05 20-5) — 칸에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 초점을 다시 주어 판을 연다.
   // 이미 떠났으면 닫힌 것과 같다 — 비웠으면 emptyValue(④), 아니면 고른 이름(③). 값을 고르지 않았으므로 onChange는 ④에서만
   const took = useRef(false)
@@ -180,7 +188,8 @@ export function ComboBox({
               setCleared(true)
               setInput("")
               setPicked(emptyValue)
-              inputRef.current?.focus()
+              setQuiet(true)
+              refocus.current = true
             }}
           >
             <X aria-hidden="true" size={16} />

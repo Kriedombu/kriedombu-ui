@@ -4,6 +4,7 @@
 // 4A 안내 한 장(70)의 완료 꼴도 이 틀 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
 import type { ReactNode } from "react"
 
+import { RetryButton } from "../button/RetryButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
@@ -15,6 +16,10 @@ export type ErrorStateProps = DomProps & {
   description?: string
   /** 뒤로(테두리) → 다시 시도 · 홈으로(주) */
   actions?: ReactNode
+  /** 주면 다시 시도(9 RetryButton)를 단추 줄 끝에 그린다 — page는 주 단추 · block은 테두리. 연달아 누르면 쉬는 시간(W2 D2 71) */
+  onRetry?: () => void | Promise<unknown>
+  /** 다시 시도 글 — 기본 retry.label */
+  retryLabel?: string
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** 나중에 생긴 실패면 role="alert" */
   live?: boolean
@@ -32,6 +37,8 @@ export function ErrorState({
   title,
   description,
   actions,
+  onRetry,
+  retryLabel,
   level = variant === "page" ? 1 : 2,
   live = false,
   overline,
@@ -71,7 +78,19 @@ export function ErrorState({
         {children != null && children !== false && (
           <div className="kui-error-more">{children}</div>
         )}
-        {actions && <div className="kui-error-actions">{actions}</div>}
+        {(actions || onRetry) && (
+          <div className="kui-error-actions">
+            {actions}
+            {onRetry && (
+              <RetryButton
+                data-error-retry=""
+                variant={variant === "page" ? "primary" : "outline"}
+                label={retryLabel}
+                onRetry={onRetry}
+              />
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

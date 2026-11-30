@@ -21,7 +21,10 @@ const watch = (t, id) =>
           icon.animationIterationCount,
         ],
         dot: Boolean(dot && getComputedStyle(dot).display !== "none"),
-        label: getComputedStyle(el.querySelector(".kui-label")).opacity,
+        // 글 자리 — 쉬는 동안의 글(W2 D2 71)로 폭을 잡아 겹친 글(.kui-stable)이 된다
+        label: getComputedStyle(
+          el.querySelector(":scope > .kui-label, :scope > .kui-stable")
+        ).opacity,
         box: [b.x, b.y, b.width, b.height],
       }
     }

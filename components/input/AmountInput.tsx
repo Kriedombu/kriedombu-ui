@@ -112,11 +112,12 @@ export function AmountInput({
   const leave = () => {
     const v = read(text).value
     if (v === null) setText("")
-    else if (
-      !Number.isNaN(v) &&
-      (groupOnBlur || /^\.|\.$/.test(text.trim())) // 「12.」 「.5」는 12 · 0.5로(05 20-8)
-    )
-      setText(show(v))
+    else if (!Number.isNaN(v)) {
+      // 「12.」 「.5」는 12 · 0.5로(05 20-8)
+      if (groupOnBlur || /^\.|\.$/.test(text.trim())) setText(show(v))
+      // 쉼표 없는 칸도 앞자리 0은 지운다 — 「0001」은 1로 읽히는데 글은 0001로 남아 앱의 「1」 오류와 어긋나 보였다(W2 D2 15)
+      else setText(text.trim().replace(/^[\s,0]+(?=\d)/, ""))
+    }
     onBlur?.()
   }
   return (

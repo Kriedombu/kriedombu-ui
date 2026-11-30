@@ -27,6 +27,17 @@ let holds = 0
 let lastField: HTMLElement | null = null
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
+/** 묻기 · 고름을 듣는 쪽(72 이동 막대) — 안내 창의 있고 없음(listeners — requestLeave가 셈)에는 들지 않는다 */
+export type LeaveStep = "ask" | "stay" | "go"
+const steps = new Set<(step: LeaveStep) => void>()
+const tell = (step: LeaveStep) => steps.forEach((l) => l(step))
+/** 묻는 동안(ask) · 「계속 입력」(stay) · 「떠나기」(go) — 누른 이동이 묻는 동안 멈추고, 머물면 없던 일이 된다(W2 D2 100) */
+export const watchLeaveSteps = (l: (step: LeaveStep) => void) => {
+  steps.add(l)
+  return () => {
+    steps.delete(l)
+  }
+}
 
 export const subscribeLeave = (l: () => void) => {
   listeners.add(l)
@@ -115,6 +126,7 @@ function ask(go: () => void, opener: HTMLElement | null) {
   }
   askedFrom = opener
   emit()
+  tell("ask")
 }
 const active = () => {
   const a = document.activeElement
@@ -125,6 +137,8 @@ const active = () => {
 export function requestLeave(go: () => void) {
   // 안내 창이 없는 앱에서 이동이 막히지 않게
   if (!anyDirty() || !listeners.size) return go()
+  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 이동 막대가 먼저 뜨지 않게(W2 D2 100)
+  tell("ask")
   afterMenusClose(() =>
     // 메뉴가 닫히며 초점을 연 단추로 돌려준 다음
     requestAnimationFrame(() => ask(go, active() ?? lastField))
@@ -145,6 +159,7 @@ export function leaveTo(href: string) {
 export function stayHere() {
   asking = null
   emit()
+  tell("stay")
   if (anyDirty()) arm()
 }
 /** 「떠나기」 */
@@ -153,6 +168,7 @@ export function goAway() {
   asking = null
   askedFrom = null
   emit()
+  tell("go")
   go?.()
 }
 

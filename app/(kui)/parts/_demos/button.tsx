@@ -89,7 +89,12 @@ export default function ButtonDemo() {
             변경 사항 저장
           </Button>
           <output data-testid="pend-count">{count}</output>
-          <Button isPending pendingLabel="저장 중" showPendingLabel>
+          <Button
+            data-testid="pend-label"
+            isPending
+            pendingLabel="저장 중"
+            showPendingLabel
+          >
             저장
           </Button>
           <Button variant="outline" isPending startIcon={<Pencil />}>

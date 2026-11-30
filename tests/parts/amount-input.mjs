@@ -258,6 +258,29 @@ export default {
       await el.blur()
       t.eq(await el.inputValue(), "1284500", "groupOnBlur=false")
     },
+    "앞자리 0 — 떠나면 지워 「1」로 보임(쉼표 칸 · 쉼표 없는 칸) · 견본 설명(W2 D2 15)":
+      async (t) => {
+        await t.open()
+        t.ok(
+          /값이 1이면 앱이 거절하는 오류를 흉내 냄/.test(
+            await t.$('[data-demo="basic"]').innerText()
+          ),
+          "견본 설명"
+        )
+        for (const [id, typed, left] of [
+          ["price", "0001", "1"],
+          ["price", "0001234", "1,234"],
+          ["plain", "0001", "1"],
+          ["plain", "000", "0"],
+          ["plain", "0012a", "0012a"],
+        ]) {
+          const el = control(t, id)
+          await el.fill(typed)
+          t.eq(await el.inputValue(), typed, `${id} ${typed} 치는 동안 그대로`)
+          await el.blur()
+          t.eq(await el.inputValue(), left, `${id} ${typed} 떠나면`)
+        }
+      },
     "UC-15-11 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "amount-input", async () => {
         await control(t, "early").click()

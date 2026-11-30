@@ -3,10 +3,68 @@ import { K } from "../lib.mjs"
 const top = (t, s) =>
   t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
 
+/** 조회 실패의 다시 시도 */
+const RETRY = '[data-testid="fail"] [data-error-retry]'
+/** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 */
+const retryOnce = async (t) => {
+  await t.$(RETRY).click()
+  await t.page.clock.runFor(1000)
+}
+
 export default [
   {
     slug: "skeleton",
     tests: {
+      "조회 실패 — 다시 시도로 다시 조회 · 연달아 세 번째부터 쉼 2 · 4초 · 쉬는 동안 누름 0 · 폭 그대로(W2 D2 71)":
+        async (t) => {
+          // 견본의 0.8초 조회 · 쉬는 시간을 시험이 옮긴다
+          await t.page.clock.install()
+          await t.open()
+          await t.$("@to-fail").click()
+          await t.$(RETRY).waitFor()
+          t.eq(
+            await t.$(RETRY).getAttribute("data-variant"),
+            "outline",
+            "테두리"
+          )
+          const w = (await t.rect(RETRY)).w
+          await retryOnce(t)
+          await retryOnce(t)
+          t.eq(await t.$("@tries").textContent(), "2", "두 번은 쉬지 않음")
+          t.eq(
+            await t.$(RETRY).getAttribute("aria-disabled"),
+            null,
+            "두 번 뒤 누름"
+          )
+          await retryOnce(t)
+          t.eq(await t.$("@tries").textContent(), "3", "세 번째")
+          t.ok(/2초 뒤/.test(await t.$(RETRY).innerText()), "쉼 2초 글")
+          t.eq(await t.$(RETRY).getAttribute("aria-disabled"), "true", "쉼")
+          t.ok(
+            /다시 시도 — \d초 뒤에 누를 수 있습니다/.test(
+              await t.$(RETRY).getAttribute("aria-label")
+            ),
+            "읽는 이름"
+          )
+          t.eq((await t.rect(RETRY)).w, w, "쉬는 동안 폭")
+          await t.$(RETRY).click({ force: true })
+          await t.page.clock.runFor(500)
+          t.eq(await t.$("@tries").textContent(), "3", "쉬는 동안 누름 0")
+          await t.page.clock.runFor(2000)
+          t.eq(await t.$(RETRY).getAttribute("aria-disabled"), null, "쉼 끝")
+          t.ok(/다시 시도/.test(await t.$(RETRY).innerText()), "글 되돌아감")
+          await retryOnce(t)
+          t.eq(await t.$("@tries").textContent(), "4", "네 번째")
+          t.ok(/4초 뒤/.test(await t.$(RETRY).innerText()), "쉼 4초")
+          // 쉰 뒤 30초가 지나면 처음부터 센다
+          await t.page.clock.runFor(4500 + 31000)
+          await retryOnce(t)
+          t.eq(
+            await t.$(RETRY).getAttribute("aria-disabled"),
+            null,
+            "다시 처음부터"
+          )
+        },
       "모양 — 줄 높이 --b-lh · 모서리 4 · 바탕 default · 네모 · 원": async (
         t
       ) => {

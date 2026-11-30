@@ -1,5 +1,5 @@
 // 57 FormDialog — 명세 50의 시험 줄 · UC-57 · UC-가-09 · 10
-import { K } from "../lib.mjs"
+import { busyBeside, K } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -248,6 +248,7 @@ const suites = [
           t.eq(await t.rect(SAVE), a, "저장 폭")
           t.eq(await t.rect(CAN), c, "취소 폭")
           t.ok(/저장 중/.test(await t.$(SAVE).innerText()), "저장 중")
+          await busyBeside(t, SAVE, "저장 중")
           t.eq(await t.$(X).isDisabled(), true, "× 잠김")
           t.eq(await t.$(CAN).isDisabled(), true, "취소 잠김")
           t.eq(await focus(t), "slow-name", "초점 그대로")

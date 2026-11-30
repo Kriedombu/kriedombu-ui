@@ -7,6 +7,7 @@ import { Avatar as HeroAvatar } from "@heroui/react"
 import { User } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { graphemes } from "../core/count-text.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 /** sm 24(활동의 사람) · md 32(사용자 메뉴) · lg 40(견본 88) · text 이름 두 줄 높이(--b-lh + --x-lh, 활동 목록) */
@@ -26,8 +27,7 @@ export type AvatarProps = DomProps & {
 export function firstGrapheme(name: string) {
   const t = name.trim()
   if (!t) return ""
-  const seg = new Intl.Segmenter("ko", { granularity: "grapheme" })
-  return seg.segment(t)[Symbol.iterator]().next().value?.segment ?? ""
+  return graphemes(t)[0] ?? ""
 }
 
 export function Avatar({

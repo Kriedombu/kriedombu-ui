@@ -4,15 +4,8 @@ import { useState } from "react"
 import { Switch } from "kriedombu-ui"
 
 import { EchoForm } from "./_echo-form"
+import { held, useFailingSave } from "./_failing-save"
 import { EN60, KO60, Section } from "./_section"
-
-/** 견본 손잡이 — 시험이 앱의 응답 때를 정한다 */
-const held = () =>
-  window as Window & {
-    __kuiHold?: boolean
-    __kuiFail?: () => void
-    __kuiDone?: () => void
-  }
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
 /** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 기다림) · 비활성 */
@@ -48,8 +41,11 @@ export default function SwitchDemo() {
   const [early, setEarly] = useState({ on: false, n: 0 })
   const [on, setOn] = useState(false)
   const [n, setN] = useState(0)
-  const [fail, setFail] = useState(false)
   const [note, setNote] = useState("")
+  // 시험이 실패하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.3초가 시험의 「바로 켜짐」보다 먼저 끝날 수 있음
+  const [fail, changeFail] = useFailingSave(false, 300, () =>
+    setNote("저장하지 못했습니다. 다시 시도해 주십시오.")
+  )
   const [lock, setLock] = useState(false)
   const [busy, setBusy] = useState(false)
   const [calls, setCalls] = useState(0)
@@ -98,20 +94,7 @@ export default function SwitchDemo() {
       </Section>
       <Section id="fail" title="실패하면 앱이 되돌림 · 응답을 기다림">
         <div className="demo-col">
-          <Switch
-            data-testid="fail"
-            isSelected={fail}
-            onChange={(v) => {
-              setFail(v)
-              const fail = () => {
-                setFail(!v)
-                setNote("저장하지 못했습니다. 다시 시도해 주십시오.")
-              }
-              // 시험이 실패하는 때를 정할 수 있다(window.__kuiHold) — 부하에서 0.3초가 시험의 「바로 켜짐」보다 먼저 끝날 수 있음
-              if (held().__kuiHold) held().__kuiFail = fail
-              else setTimeout(fail, 300)
-            }}
-          >
+          <Switch data-testid="fail" isSelected={fail} onChange={changeFail}>
             마케팅 수신
           </Switch>
           <p role="status" data-testid="note">

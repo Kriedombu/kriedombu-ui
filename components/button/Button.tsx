@@ -78,8 +78,28 @@ export function Button({
   })
   const copy = useCopy()
   const busy = pendingLabel ?? copy.button.pending
-  const shown = showPendingLabel && isPending ? busy : children
-  const all = [...(labels ?? []), ...(showPendingLabel ? [children, busy] : [])]
+  // 처리 중 글 — 도는 표시(16)를 글 앞에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 견본.jsx 63). 폭을 잡는 겹친 글에는 같은 크기의 빈 자리
+  const shown =
+    showPendingLabel && isPending ? (
+      <span className="kui-icon-label">
+        <BusyDot />
+        <span className="kui-label">{busy}</span>
+      </span>
+    ) : (
+      children
+    )
+  const all = [
+    ...(labels ?? []),
+    ...(showPendingLabel
+      ? [
+          children,
+          <span key="busy" className="kui-icon-label">
+            <span className="kui-busy-slot" />
+            <span className="kui-label">{busy}</span>
+          </span>,
+        ]
+      : []),
+  ]
   const button = (
     <HeroButton
       {...domProps(rest)}
@@ -110,10 +130,10 @@ export function Button({
           {endIcon}
         </span>
       )}
-      {isPending && (
+      {isPending && !showPendingLabel && (
         <>
           <BusyDot />
-          {!showPendingLabel && <span className="kui-sr-only">{busy}</span>}
+          <span className="kui-sr-only">{busy}</span>
         </>
       )}
     </HeroButton>

@@ -111,6 +111,13 @@ const ALLOW = [
     "05 20-6 · 50-21 · 30-8 「강제 색: 1px CanvasText · 2px Highlight」 · 00-공통 10-5",
   ],
   [
+    "겹친 수 배지의 바탕색 고리 2",
+    /\.kui-count\[data-placement="overlap"\]/,
+    /^box-shadow$/,
+    /^2px$/,
+    "명세 50 70 상태 「겹친 꼴은 바탕색(--background) 2px 고리」(W2 D2 70)",
+  ],
+  [
     "바램 마스크(투명도)",
     null,
     /^(--scroll-linear-gradient|mask|mask-image|-webkit-mask-image)$/,

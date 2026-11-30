@@ -221,11 +221,12 @@
     > .kui-button-icon {
     opacity: 0;
   }
-  .kui-button[data-pending-label] > .kui-busy-dot {
-    position: absolute;
-    inset-inline-start: calc(var(--kui-c-px) / 2 - var(--kui-space-1));
-    inset-block: 0;
-    margin-block: auto;
+  /* 처리 중 글을 보이는 단추 — 도는 표시는 글 앞에 나란히(Button이 글 자리에 그림 · W2 D2 1). 폭을 잡는 겹친 글의 빈 자리 */
+  .kui-busy-slot {
+    display: inline-block;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    flex: none;
   }
   .kui-busy-mark {
     display: inline-flex;
@@ -377,6 +378,8 @@
   }
   .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
     > .kui-label,
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-stable,
   .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
     > .kui-button-icon {
     opacity: 1;

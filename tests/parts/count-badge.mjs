@@ -189,6 +189,29 @@ export default [
             t.eq(await t.$("@pressed").textContent(), "1", `${w} 제 단추`)
           }
         },
+      "겹친 배지 — 바탕색 2px 고리(크기 그대로) · 줄 안은 고리 없음 · 견본 찜 · 필터 단추는 ghost(W2 D2 70)":
+        async (t) => {
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme: "web", mode })
+            for (const id of ["over-1", "over-100", "own-label", "own-id"]) {
+              t.eq(
+                await t.css(b(id), "box-shadow"),
+                `${await t.token(b(id), "background")} 0px 0px 0px 2px`,
+                `${mode} ${id} 고리`
+              )
+              t.eq((await t.rect(b(id))).h, 16, `${mode} ${id} 높이 그대로`)
+            }
+            t.eq(await t.css(b("in-9"), "box-shadow"), "none", `${mode} 줄 안`)
+          }
+          for (const id of ["own-label", "own-id"])
+            t.eq(
+              await t
+                .$(`[data-testid="${id}"] :is(a, button)`)
+                .getAttribute("data-variant"),
+              "ghost",
+              `${id} ghost`
+            )
+        },
       "axe — 겹친 이름 · 네 테마 대비": async (t) => {
         if (t.engine !== "chromium") return
         for (const theme of ["web", "admin"])
