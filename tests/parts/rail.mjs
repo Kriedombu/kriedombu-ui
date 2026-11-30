@@ -1,4 +1,6 @@
 // 91 Rail — 명세 40의 시험 줄 · 유즈케이스 UC-91 · 05 40-8 · 40-21
+import { ease, motionMs } from "../lib.mjs"
+
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const list = (id) => q(id, '[data-slot="rail-list"]')
 const dots = (t, id) => t.page.locator(q(id, ".kui-rail-dot"))
@@ -195,6 +197,95 @@ export default [
           )
           t.eq(await current(t, "rfold"), 0, "지금 점")
         },
+      "W2 D2 91 견본 접고 펼치기 — 높이 · 투명도 150ms(51 펼침과 같은 토큰 · 75ms 지점이 처음과 끝 사이) · 접는 동안 보이고 끝나면 폭 0":
+        async (t) => {
+          await t.open()
+          const run = () =>
+            t.page.evaluate(() => {
+              const el = document.querySelector('[data-testid="fold"]')
+              document.querySelector('[data-testid="fold-open"]').click()
+              return new Promise((done) => {
+                let frames = 0
+                // 누른 뒤 움직임이 걸릴 때까지 그림 틀을 센다(60틀 넘게 없으면 움직임 없음으로 끝)
+                const look = () => {
+                  const anims = el.getAnimations()
+                  if (!anims.length && frames++ < 60)
+                    return requestAnimationFrame(look)
+                  for (const a of anims) {
+                    a.pause()
+                    a.currentTime = 75
+                  }
+                  const r = {
+                    timing: anims.map((a) => [
+                      Object.keys(a.effect.getKeyframes()[0]).find(
+                        (k) => k === "height" || k === "opacity"
+                      ),
+                      a.effect.getTiming().duration,
+                      a.effect.getTiming().easing,
+                    ]),
+                    h: el.getBoundingClientRect().height,
+                    op: Number(getComputedStyle(el).opacity),
+                    full: el.scrollHeight,
+                    display: getComputedStyle(el).display,
+                  }
+                  for (const a of anims) a.play()
+                  done(r)
+                }
+                look()
+              })
+            })
+          const o = await run()
+          t.eq(
+            o.timing,
+            [
+              ["height", motionMs("moderate-01"), ease("out-quad")],
+              ["opacity", motionMs("moderate-01"), ease("out")],
+            ],
+            "펼침 — 150ms · 곡선"
+          )
+          t.ok(
+            o.h > 0 && o.h < o.full,
+            `펼치는 75ms 높이 ${o.h} — 0과 ${o.full} 사이`
+          )
+          t.ok(o.op > 0 && o.op < 1, `펼치는 75ms 투명도 ${o.op}`)
+          await t.page.waitForFunction(
+            () =>
+              !document.querySelector('[data-testid="fold"]').getAnimations()
+                .length
+          )
+          const c = await run()
+          t.eq(c.display, "block", "접는 중에는 보임")
+          t.ok(c.h > 0 && c.h < c.full, `접는 75ms 높이 ${c.h}`)
+          await t.page.waitForFunction(
+            () =>
+              getComputedStyle(document.querySelector('[data-testid="fold"]'))
+                .display === "none"
+          )
+          t.eq((await t.rect("@fold")).w, 0, "끝 — 폭 0")
+        },
+      "W2 D2 91 견본 접고 펼치기 — 움직임 줄이기면 바로": Object.assign(
+        async (t) => {
+          await t.open()
+          await t.$("@fold-open").click()
+          t.eq(
+            await t
+              .$("@fold")
+              .evaluate((e) => [
+                getComputedStyle(e).display,
+                e.getAnimations().length,
+              ]),
+            ["block", 0],
+            "펼침 — 움직임 없음"
+          )
+          await t.$("@fold-open").click()
+          await t.page.waitForFunction(
+            () =>
+              getComputedStyle(document.querySelector('[data-testid="fold"]'))
+                .display === "none"
+          )
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
       "UC-91-09 1168 → 360 — 점 수 다시 · 지금 점이 범위 안 · 넘침 0": async (
         t
       ) => {
