@@ -79,7 +79,10 @@
   }
   /* CardGrid — 부모 480 이하 136(05 40-26) · 481-639 sm 150 · md 200 · lg 212(05 40-1) · 640 이상 sm 150 · md 200 · lg 240(05 40-26).
      최대 폭 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 줄 사이 --card-p이되 16(--kui-space-4) 아래로 내려가지 않음
-     — 촘촘 12 → 16 · 보통 16 · 넉넉 24 그대로(W2 판정 4-2 「카드간 세로 간격이 너무 좁아. 16px정도로 늘려줘.」) */
+     — 촘촘 12 → 16 · 보통 16 · 넉넉 24 그대로(W2 판정 4-2 「카드간 세로 간격이 너무 좁아. 16px정도로 늘려줘.」).
+     안의 카드 꼴이 inset(안쪽 여백 둘레)이면 가로 · 세로 틈 모두 flush의 0.75 — 촘촘 16 · 16 → 12 · 12, 보통 12 · 12, 넉넉 줄 24 → 18 · 열 12.
+     둘레 여백이 카드 사이를 이미 띄우므로 틈을 줄임(W2 판정 4-3 「안쪽 여백 둘레 둘꺼면 카드 gap을 줄여야할거같은데 … 가로 세로 갭 다 줄여야」).
+     꼴은 CardGrid cardVariant가 data-card로 — 카드와 같은 값(문맥) */
   .kui-card-grid {
     --_min: 136px;
     display: grid;
@@ -92,6 +95,10 @@
     padding: 0;
     list-style: none;
     min-width: 0;
+  }
+  .kui-card-grid[data-card="inset"] {
+    gap: calc(max(var(--kui-card-p), var(--kui-space-4)) * 0.75)
+      calc(var(--kui-space-4) * 0.75);
   }
   @container kui (min-width: 481px) {
     .kui-card-grid[data-size="sm"] {

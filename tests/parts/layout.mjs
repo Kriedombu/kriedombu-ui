@@ -1,5 +1,5 @@
 // 93 Container · Stack · Row · 95 Divider · 114 쪽 변수 — 명세 40의 시험 줄과 유즈케이스
-import { K } from "../lib.mjs"
+import { K, SZ } from "../lib.mjs"
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const DENS = [
@@ -411,6 +411,38 @@ const grid = {
           t.ok(m.fill < 0.5, `${d} 카드가 열을 채움`)
           t.near(m.between, 16, 0.5, `${d} 실제 열 사이`)
           t.ok(m.right < 0.5, `${d} 줄 끝까지`)
+        }
+      },
+    "W2 판정 4-3 카드 꼴과 격자 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 가로 · 세로 그 0.75 · 세 밀도 · 실제 사이 · 카드 꼴 = 격자 꼴":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const p = SZ[d]["card-p"]
+          const want = {
+            flush: [16, Math.max(p, 16)],
+            inset: [16 * 0.75, Math.max(p, 16) * 0.75],
+          }
+          for (const [v, [col, row]] of Object.entries(want)) {
+            const m = await t.page.evaluate((id) => {
+              const ul = document.querySelector(`[data-testid="${id}"] ul`)
+              const li = [...ul.children].map((x) => x.getBoundingClientRect())
+              const row1 = li.findIndex((r) => r.top > li[0].bottom)
+              const c = getComputedStyle(ul)
+              return {
+                gap: [c.columnGap, c.rowGap],
+                cols: li[1].left - li[0].right,
+                rows: row1 > 0 ? li[row1].top - li[0].bottom : null,
+                cards: [
+                  ...ul.querySelectorAll('[data-slot="product-card"]'),
+                ].map((x) => x.getAttribute("data-variant")),
+              }
+            }, `cv-${v}`)
+            t.eq(m.gap, [`${col}px`, `${row}px`], `${d} ${v} 틈`)
+            t.near(m.cols, col, 0.5, `${d} ${v} 실제 열 사이`)
+            t.ok(m.rows !== null, `${d} ${v} 두 줄 이상`)
+            t.near(m.rows, row, 0.5, `${d} ${v} 실제 줄 사이`)
+            t.eq(new Set(m.cards), new Set([v]), `${d} ${v} 카드 꼴 = 격자 꼴`)
+          }
         }
       },
     "UC-94-03 · 05 40-1 · 40-26 lg 최소 폭 — 480 136 · 481 212 · 640 240 · 1024 240":

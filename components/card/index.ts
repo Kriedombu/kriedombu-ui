@@ -26,6 +26,7 @@ export {
   type ProductCardProps,
   type ProductPhoto,
 } from "./ProductCard.tsx"
+export type { ProductCardVariant } from "./card-variant.tsx"
 export {
   Disclosure,
   DisclosureGroup,

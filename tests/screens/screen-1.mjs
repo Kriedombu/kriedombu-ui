@@ -236,12 +236,17 @@ export default {
         t.ok((await t.page.locator(CARDS).count()) > 0, "앞 카드가 남음")
         await t.page.waitForURL(/cat=box/)
       },
-    "UC-화면1-05 성공 — 카드 격자 · 상품 카드는 테두리 없음 · 페이지 번호":
+    "UC-화면1-05 성공 — 카드 격자 · 상품 카드는 옅은 테두리(꼴은 기본 flush — 화면이 고르지 않음 · W2 판정 4-3) · 페이지 번호":
       async (t) => {
         await begin(t)
         await t.open()
         t.eq(await t.page.locator(CARDS).count(), 12, "한 페이지 12장")
-        t.eq(await t.css(CARDS, "border-top-width"), "0px", "테두리 없음")
+        t.eq(await t.css(CARDS, "border-top-width"), "1px", "옅은 테두리")
+        t.eq(
+          await t.page.locator(CARDS).first().getAttribute("data-variant"),
+          "flush",
+          "기본 꼴"
+        )
         t.eq(await t.page.locator('[data-slot="pagination"]').count(), 1, "41")
       },
     "W2 판정 4-2 — 카드 줄 사이 16(촘촘 12에서) · 열 사이 16 그대로 · 창 1280 · 720 · 390":

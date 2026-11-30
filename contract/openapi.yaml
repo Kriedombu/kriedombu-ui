@@ -437,6 +437,7 @@ x-kui:
         - "PriceProps"
         - "PrintButtonProps"
         - "ProductCardProps"
+        - "ProductCardVariant"
         - "ProductPhoto"
         - "ProgressBarProps"
         - "ProseProps"
@@ -1229,6 +1230,7 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         size: { type: "\"sm\" | \"md\" | \"lg\"", required: false, default: "\"md\"" }
+        cardVariant: { type: "ProductCardVariant", required: false, default: "\"flush\"" }
         children: { type: "ReactNode", required: true }
     CellEnd:
       entry: "."
@@ -2619,6 +2621,7 @@ x-kui:
         badges: { type: "ReactNode", required: false }
         price: { type: "ReactNode", required: false }
         action: { type: "ReactNode", required: false }
+        variant: { type: "ProductCardVariant", required: false }
     ProgressBar:
       entry: "."
       source: "components/status/ProgressBar.tsx"

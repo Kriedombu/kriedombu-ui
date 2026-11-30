@@ -65,7 +65,7 @@ export default function ProductCardDemo() {
     <>
       <Section
         id="cards"
-        title="상품 카드 — 사진 · 정보만 링크, 값 · 수량은 밖"
+        title="상품 카드 — 사진 · 정보만 링크, 값 · 수량은 밖 · 꼴 flush(기본 — 사진 위 끝까지)"
       >
         <CardGrid size="lg">
           <ProductCard
@@ -149,6 +149,83 @@ export default function ProductCardDemo() {
             price={<Notice>가입 승인 뒤 거래처 가격이 보입니다</Notice>}
           />
         </CardGrid>
+      </Section>
+      <Section
+        id="inset"
+        title="꼴 inset — 안쪽 여백 둘레 · 사진도 안쪽 · 격자 틈 0.75(W2 판정 4-3)"
+      >
+        <CardGrid size="lg" cardVariant="inset" data-testid="g-inset">
+          <ProductCard
+            data-testid="in-box"
+            href="#p-in-box"
+            name="골판지 박스 2호(소)"
+            code="BX-0102"
+            spec="220×190×90mm · 1묶음 20개"
+            photo={{ src: "/icon.svg" }}
+            badges={
+              <>
+                <Stock />
+                <span style={{ fontSize: "var(--kui-x)", fontWeight: 500 }}>
+                  신상품
+                </span>
+              </>
+            }
+            price={<Won value={24000} />}
+            action={<Qty name="골판지 박스 2호(소) 둘레" />}
+          />
+          <ProductCard
+            data-testid="in-long"
+            href="#p-in-long"
+            name={KO60}
+            photo={{ src: null }}
+            price={<Won value={31000} />}
+          />
+          <ProductCard
+            href="#p-in-3"
+            name="OPP 투명 테이프 48mm"
+            photo={{ src: "/icon.svg" }}
+            price={<Won value={42000} />}
+          />
+          <ProductCard
+            href="#p-in-4"
+            name="에어캡 롤 1m"
+            photo={{ src: "/icon.svg" }}
+            price={<Won value={18000} />}
+          />
+          <ProductCard
+            href="#p-in-5"
+            name="완충재 종이"
+            photo={{ src: "/icon.svg" }}
+            price={<Won value={9000} />}
+          />
+        </CardGrid>
+      </Section>
+      <Section id="solo" title="격자 밖 — variant 속성(flush 기본 · inset)">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 240px))",
+            gap: 16,
+          }}
+        >
+          <ProductCard
+            data-testid="solo-flush"
+            href="#p-solo-flush"
+            name="스트레치 필름"
+            photo={{ src: "/icon.svg" }}
+            badges={<Stock />}
+            price={<Won value={15000} />}
+          />
+          <ProductCard
+            data-testid="solo-inset"
+            variant="inset"
+            href="#p-solo-inset"
+            name="스트레치 필름"
+            photo={{ src: "/icon.svg" }}
+            badges={<Stock />}
+            price={<Won value={15000} />}
+          />
+        </div>
       </Section>
       <Section id="narrow" title="부모 328 · 12자리 값">
         <div style={{ width: "min(328px, 100%)" }}>
