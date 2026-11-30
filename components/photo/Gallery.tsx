@@ -9,13 +9,13 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { buttonAttrs } from "../button/attrs.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { motion } from "../core/motion.ts"
 import type { PhotoRatio } from "./AspectRatio.tsx"
 import { Photo, PhotoFill, photoA11y } from "./Photo.tsx"
 import { usePhotoLoad } from "./use-photo.ts"
 
 /** 손가락 가로 거리(px) — 세로보다 커야 넘긴다 */
 const SWIPE = 40
-const SLIDE_MS = 300
 
 export type GalleryImage = {
   id: string
@@ -160,7 +160,8 @@ export function Gallery({
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return
-    const timing = { duration: SLIDE_MS, easing: "ease-out" }
+    // 300ms ease-out — 토큰 --kui-motion-slow-01 · --kui-ease-out-css(40:358)
+    const timing = motion(into, "slow-01", "out-css")
     moving.current = [
       out.animate(
         [

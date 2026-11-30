@@ -7,9 +7,9 @@ import {
   BankField,
   Button,
   Scope,
-  focusFirstError,
   type BankValue,
 } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"

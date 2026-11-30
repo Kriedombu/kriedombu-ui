@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button, focusFirstError, Scope, Select, SortMenu } from "kriedombu-ui"
+import { Button, Scope, Select, SortMenu } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"

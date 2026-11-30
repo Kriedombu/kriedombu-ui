@@ -13,6 +13,8 @@ export type RetryButtonProps = DomProps & {
   label?: string
   /** 오류 화면의 주 동작은 primary */
   variant?: "outline" | "primary"
+  /** md 단추 높이(--kui-c-h) · sm 얇은 단추(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 창(66)은 sm(W2 D2 66) */
+  size?: "md" | "sm"
 }
 
 /** 아이콘이 한 바퀴 도는 시간 */
@@ -41,6 +43,7 @@ export function RetryButton({
   onRetry,
   label,
   variant = "outline",
+  size = "md",
   ...rest
 }: RetryButtonProps) {
   const copy = useCopy()
@@ -110,6 +113,7 @@ export function RetryButton({
       aria-disabled={resting || undefined}
       aria-label={resting ? copy.retry.waitName(name, left) : undefined}
       variant={variant}
+      size={size}
       isPending={phase === "turn" || phase === "busy"}
       // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
       labels={[name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))]}

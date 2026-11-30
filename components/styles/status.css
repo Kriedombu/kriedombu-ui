@@ -233,8 +233,8 @@
   }
   /* 73 차오름 — 값이 바뀔 때 · 처음 그려질 때 0.3초(HeroUI meter의 width 300ms · ease-out과 같게 · W2 D2 73). 움직임 줄이기면 없음 */
   .kui-meter .kui-progress-fill {
-    transition: width 0.3s cubic-bezier(0, 0, 0.2, 1);
-    animation: kui-meter-fill 0.3s cubic-bezier(0, 0, 0.2, 1);
+    transition: width var(--kui-motion-slow-01) var(--kui-ease-out);
+    animation: kui-meter-fill var(--kui-motion-slow-01) var(--kui-ease-out);
   }
   @keyframes kui-meter-fill {
     from {

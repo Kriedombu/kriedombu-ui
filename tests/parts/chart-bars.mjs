@@ -1,5 +1,6 @@
 // 97 ChartFrame · Bars · Legend — 명세 40의 시험 줄 · 유즈케이스 UC-97 · 05 40-32 · 33
 import { axe } from "../axe.mjs"
+import { easeNums, easeOf, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
@@ -429,10 +430,13 @@ export default {
           window.__grow.some((g) => g[0] === "weeks")
         )
         t.eq(
-          await t.page.evaluate(() =>
-            window.__grow.filter((g) => g[0] === "weeks")
-          ),
-          [["weeks", 420, "cubic-bezier(.2,.8,.2,1)"]],
+          (
+            await t.page.evaluate(() =>
+              window.__grow.filter((g) => g[0] === "weeks")
+            )
+          ).map(([id, ms, e]) => [id, ms, easeOf(e)]),
+          // 420ms · cubic-bezier(.2, .8, .2, 1) — 토큰 --kui-motion-slow-02 · --kui-ease-enter(W2 D2 51)
+          [["weeks", motionMs("slow-02"), easeNums("enter")]],
           "한 번"
         )
         t.eq(

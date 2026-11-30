@@ -16,8 +16,8 @@ import {
   PasswordField,
   Switch,
   notify,
-  useAttemptKey,
 } from "kriedombu-ui"
+import { useAttemptKey } from "kriedombu-ui/app"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { ScreenState, Settings } from "@/lib/screens/types"

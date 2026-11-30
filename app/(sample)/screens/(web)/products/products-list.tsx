@@ -24,7 +24,7 @@ import {
   StatusBadge,
   type FilterPanelGroup,
 } from "kriedombu-ui"
-import { ListPending, useListQuery } from "kriedombu-ui/next"
+import { ListPending, useListQuery } from "kriedombu-ui/app/next"
 
 import { won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"

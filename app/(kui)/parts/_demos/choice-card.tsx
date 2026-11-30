@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import { Bell, CreditCard, Truck, Wallet } from "lucide-react"
-import { Button, ChoiceCard, focusFirstError } from "kriedombu-ui"
+import { Button, ChoiceCard } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"

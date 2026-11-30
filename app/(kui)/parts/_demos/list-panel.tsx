@@ -16,7 +16,7 @@ import {
   StatusBadge,
   type Column,
 } from "kriedombu-ui"
-import { useListQuery } from "kriedombu-ui/next"
+import { useListQuery } from "kriedombu-ui/app/next"
 
 import { Section } from "./_section"
 import { ORDERS, STATES, TONE, won, type Order } from "./_orders"

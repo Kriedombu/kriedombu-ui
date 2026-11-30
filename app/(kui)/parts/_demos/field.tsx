@@ -11,8 +11,8 @@ import {
   PasswordField,
   Select,
   TextArea,
-  focusFirstError,
 } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS, PANEL, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"

@@ -274,18 +274,41 @@
   .kui-step[data-current] {
     min-width: auto;
   }
+  /* 막대 = 바탕(--lite) 위의 채움(::after). 다음 · 이전으로 갈 때 채움이 시작 쪽에서 늘고 줆 0.3초(73 Meter와 같은 값 · --ease-out ·
+     W2 D2 79) · 처음 그림은 움직이지 않음 · 움직임 줄이기면 바로 */
   .kui-step-bar {
+    position: relative;
     display: block;
     height: var(--kui-space-1);
     border-radius: 2px;
     background: var(--lite);
+    overflow: hidden;
   }
-  .kui-step[data-state="done"] .kui-step-bar,
-  .kui-step[data-state="now"] .kui-step-bar {
+  .kui-step-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     background: var(--foreground);
+    transform-origin: left center;
+    scale: 0 1;
+    transition: scale var(--kui-motion-slow-01) var(--kui-ease-out);
   }
-  .kui-step[data-state="error"] .kui-step-bar {
+  .kui-step-bar:dir(rtl)::after {
+    transform-origin: right center;
+  }
+  .kui-step[data-state="done"] .kui-step-bar::after,
+  .kui-step[data-state="now"] .kui-step-bar::after,
+  .kui-step[data-state="error"] .kui-step-bar::after {
+    scale: 1;
+  }
+  .kui-step[data-state="error"] .kui-step-bar::after {
     background: var(--danger);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-step-bar::after {
+      transition: none;
+    }
   }
   .kui-step-name {
     display: flex;
@@ -336,6 +359,9 @@
       border-top: var(--kui-space-1) solid CanvasText;
       background: none;
     }
+    .kui-step-bar::after {
+      display: none;
+    }
     .kui-step[data-state="todo"] .kui-step-bar {
       border-top-color: GrayText;
     }
@@ -365,8 +391,8 @@
     height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
     padding-inline: var(--kui-gut);
     transition:
-      height 0.2s ease-out,
-      padding-inline 0.2s ease-out;
+      height var(--kui-motion-moderate-02) var(--kui-ease-out-css),
+      padding-inline var(--kui-motion-moderate-02) var(--kui-ease-out-css);
   }
   .kui-site-header[data-scrolled] .kui-site-header-in {
     height: calc(var(--kui-c-h) + var(--kui-k));
@@ -545,7 +571,7 @@
     overflow: hidden;
     border-inline-end: 1px solid var(--chrome-line);
     background: var(--background);
-    transition: width 0.2s;
+    transition: width var(--kui-motion-moderate-02);
   }
   .kui-side-nav[data-rail] {
     width: 56px;
@@ -691,7 +717,7 @@
   .kui-side-chevron {
     flex: none;
     color: var(--nav-icon);
-    transition: rotate 0.15s;
+    transition: rotate var(--kui-motion-moderate-01);
   }
   .kui-side-item[aria-expanded="true"] .kui-side-chevron {
     rotate: 90deg;

@@ -1,5 +1,6 @@
 // 81 SideNav 뼈대 — 명세 60의 시험 줄 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
 import { axe } from "../axe.mjs"
+import { headerH } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -33,6 +34,36 @@ const focusedText = (t) =>
 export default {
   slug: "side-nav",
   tests: {
+    "W2 D2 81 견본 상단바 = 로고 줄 — 높이(머리글 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
+      async (t) => {
+        for (const rail of ["0", "1"])
+          for (const density of ["compact", "regular", "roomy"])
+            for (const mode of ["light", "dark"]) {
+              await t.page.emulateMedia({ colorScheme: mode })
+              await t.open({ density, mode, rail })
+              // 옆 막대 폭 움직임이 끝난 뒤
+              await t.box(`${side} .kui-side-brand`)
+              const [bar, brand] = await t.page.evaluate((s) => {
+                const r = (el) => {
+                  const b = el.getBoundingClientRect()
+                  return {
+                    h: b.height,
+                    bottom: b.bottom,
+                    line: getComputedStyle(el).borderBottomWidth,
+                  }
+                }
+                return [
+                  r(document.querySelector('[data-testid="topbar"]')),
+                  r(document.querySelector(`${s} .kui-side-brand`)),
+                ]
+              }, side)
+              const what = `${rail === "1" ? "접힘" : "펼침"} ${density} ${mode}`
+              t.eq(brand.h, headerH(density), `${what} 로고 줄`)
+              t.eq(bar.h, brand.h, `${what} 높이`)
+              t.near(bar.bottom, brand.bottom, 0.01, `${what} 아래 선 y`)
+              t.eq([bar.line, brand.line], ["1px", "1px"], `${what} 선 두께`)
+            }
+      },
     "펼침 — 폭 256 · 항목 40 · 모서리 8 · 14/20 500 · 지금 = --nav-active + 왼쪽 2px --accent 띠 · 품은 묶음은 글과 아이콘만":
       async (t) => {
         await t.open({ theme: "admin" })

@@ -1,7 +1,7 @@
 "use client"
 
 import { AppLink, Button } from "kriedombu-ui"
-import { BackForwardRefresh, useListQuery } from "kriedombu-ui/next"
+import { BackForwardRefresh, useListQuery } from "kriedombu-ui/app/next"
 
 import { DemoField } from "./_field"
 

@@ -13,10 +13,10 @@ import {
   Panel,
   StatusIcon,
   StatusTabs,
-  focusFirstError,
   notify,
 } from "kriedombu-ui"
-import { useListQuery } from "kriedombu-ui/next"
+import { focusFirstError } from "kriedombu-ui/app"
+import { useListQuery } from "kriedombu-ui/app/next"
 
 import { Section } from "./_section"
 

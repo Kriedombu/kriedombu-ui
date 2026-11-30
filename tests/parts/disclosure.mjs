@@ -1,5 +1,5 @@
 // 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 시험 줄과 유즈케이스
-import { foldMotion, foldSettled } from "../lib.mjs"
+import { ease, foldMotion, foldSettled, motionMs, motionS } from "../lib.mjs"
 
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const reduced = (f) =>
@@ -17,6 +17,47 @@ const trig = (t, group, name) =>
     .getByRole("button", { name, exact: true })
 const DIV = '[data-testid="divided"]'
 const divItem = (n) => `${DIV} .kui-faq-item:nth-child(${n}) details`
+/**
+ * HeroUI 펼침(line · Disclosure · LatestFold) — 이름이 name인 단추를 누르고, 펼친 안(aria-controls)에 전환이 생기는 그때(transitionrun)
+ * 움직임을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께
+ */
+const panelAt = async (t, group, name, at = 75) => {
+  await t.page.evaluate(
+    ([g, n, ms]) => {
+      const btn = [
+        ...document.querySelectorAll(`[data-testid="${g}"] button`),
+      ].find(
+        (b) => b.getAttribute("aria-label") === n || b.textContent.includes(n)
+      )
+      const p = document.getElementById(btn.getAttribute("aria-controls"))
+      window.__fold = null
+      p.addEventListener("transitionrun", (e) => {
+        if (window.__fold || e.target !== p) return
+        const anims = p.getAnimations()
+        for (const a of anims) {
+          a.pause()
+          a.currentTime = ms
+        }
+        const chev = getComputedStyle(btn.querySelector(".kui-fold-chevron"))
+        window.__fold = {
+          props: anims.map((a) => a.transitionProperty).sort(),
+          dur: anims.map((a) => a.effect.getTiming().duration),
+          mid: {
+            h: p.getBoundingClientRect().height,
+            op: Number(getComputedStyle(p).opacity),
+          },
+          full: p.scrollHeight,
+          chevron: [chev.transitionDuration, chev.transitionTimingFunction],
+        }
+        for (const a of anims) a.play()
+      })
+      btn.click()
+    },
+    [group, name, at]
+  )
+  await t.page.waitForFunction(() => window.__fold)
+  return t.page.evaluate(() => window.__fold)
+}
 const shown = (t, sel) =>
   t.page
     .locator(sel)
@@ -359,6 +400,115 @@ export default [
           t.eq([c.open, c.closing], [false, false], "누른 그때 접힘")
         }
       ),
+      "W2 D2 51 card — 펼칠 때 · 접을 때 높이 · 투명도 · 꺾쇠가 150ms에 함께 움직임(75ms 지점이 처음과 끝 사이)":
+        async (t) => {
+          await t.open()
+          const sel = '[data-testid="faq-s"] .kui-faq-item:nth-child(2) details'
+          await t.page.waitForFunction(
+            (q) =>
+              Object.keys(document.querySelector(q)).some((k) =>
+                k.startsWith("__react")
+              ),
+            `${sel} > summary`
+          )
+          const o = await foldMotion(t.page, sel)
+          t.eq(o.open, true, "누르면 바로 open")
+          t.eq(
+            o.props,
+            ["height", "opacity", "transform"],
+            "높이 · 투명도 · 꺾쇠가 함께"
+          )
+          t.eq([o.now.h, o.now.op], [0, 0], "처음 높이 0 · 투명")
+          t.ok(
+            o.mid.h > 0 && o.mid.h < o.body,
+            `75ms 높이 ${o.mid.h} — 0과 ${o.body} 사이`
+          )
+          t.ok(o.mid.op > 0 && o.mid.op < 1, `75ms 투명도 ${o.mid.op}`)
+          t.ok(o.mid.deg > 0 && o.mid.deg < 180, `75ms 꺾쇠 ${o.mid.deg}도`)
+          const end = await foldSettled(t.page, sel)
+          t.eq([end.open, end.h], [true, end.body], "끝 — 내용 높이")
+          const c = await foldMotion(t.page, sel)
+          t.eq([c.open, c.closing], [true, true], "접는 중에는 open 그대로")
+          t.ok(
+            c.mid.h > 0 && c.mid.h < c.now.h,
+            `접는 75ms 높이 ${c.mid.h} — ${c.now.h}와 0 사이`
+          )
+          t.eq((await foldSettled(t.page, sel)).open, false, "끝 — 접힘")
+          t.eq(
+            await t.page
+              .locator(`${sel} > summary`)
+              .evaluate((e) => [
+                getComputedStyle(e.nextElementSibling).transitionDuration,
+                getComputedStyle(e.nextElementSibling).transitionTimingFunction,
+              ]),
+            [
+              `${motionS("moderate-01")}, ${motionS("moderate-01")}`,
+              `${ease("out-quad")}, ${ease("out")}`,
+            ],
+            "펼친 안 150ms · 높이 --ease-out-quad · 투명도 --ease-out"
+          )
+        },
+      "W2 D2 51 line · Disclosure · 공지 — 펼친 안의 높이 · 투명도가 150ms(75ms 지점이 처음과 끝 사이) · 꺾쇠 150ms --ease-out":
+        async (t) => {
+          await t.open()
+          for (const [group, name] of [
+            ["line", "배송 안내"],
+            ["one", "배송지"],
+            ["notice-560", "공지 펼치기"],
+          ]) {
+            const o = await panelAt(t, group, name)
+            t.eq(o.props, ["height", "opacity"], `${group} 높이 · 투명도`)
+            t.eq(
+              o.dur,
+              [motionMs("moderate-01"), motionMs("moderate-01")],
+              `${group} 150ms`
+            )
+            t.ok(
+              o.mid.h > 0 && o.mid.h < o.full,
+              `${group} 75ms 높이 ${o.mid.h} — 0과 ${o.full} 사이`
+            )
+            t.ok(
+              o.mid.op > 0 && o.mid.op < 1,
+              `${group} 75ms 투명도 ${o.mid.op}`
+            )
+            t.eq(
+              o.chevron,
+              [
+                `${motionS("moderate-01")}, ${motionS("moderate-01")}`,
+                `${ease("out")}, ${ease("out")}`,
+              ],
+              `${group} 꺾쇠`
+            )
+          }
+        },
+      "W2 D2 51 움직임 줄이기 — 모든 꼴의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
+        reduced(async (t) => {
+          await t.open()
+          const d = await t.page.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                ".kui-fold-panel, .kui-faq-panel, .kui-fold-chevron"
+              ),
+            ].map((e) =>
+              Math.max(
+                ...getComputedStyle(e)
+                  .transitionDuration.split(",")
+                  .map((v) => parseFloat(v) * (v.includes("ms") ? 0.001 : 1))
+              )
+            )
+          )
+          t.ok(d.length > 10 && d.every((s) => s < 0.02), `전환 0초(${d})`)
+          const sel = '[data-testid="faq-s"] .kui-faq-item:nth-child(2) details'
+          await t.page.waitForFunction(
+            (q) =>
+              Object.keys(document.querySelector(q)).some((k) =>
+                k.startsWith("__react")
+              ),
+            `${sel} > summary`
+          )
+          const o = await foldMotion(t.page, sel)
+          t.eq([o.open, o.now.h], [true, o.body], "card 누른 그때 다 펼침")
+        }),
       "W2 판정 2-2 divided — 자바스크립트 없이 눌러서 열림": noJs(async (t) => {
         await t.page.goto(`${t.base}/parts/disclosure`)
         await t.page.locator(`${DIV} summary`).nth(1).click()

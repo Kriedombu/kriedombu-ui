@@ -115,14 +115,17 @@ export default function SideNavDemo() {
           >
             <SideNav data-testid="side" />
             <div style={{ flex: 1, minWidth: 0 }}>
+              {/* 상단바 — 어드민 셸과 같은 식 --c-h + --gut + --k(촘촘 60 · 아래 선 포함) — 로고 줄과 높이 · 아래 선이 한 줄(W2 판정 3-2 · W2 D2 81 — 앞은 56 고정이라 4 · 12 · 24 어긋남) */}
               <div
                 data-testid="topbar"
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 8,
-                  minHeight: 56,
-                  paddingInline: 16,
+                  gap: "var(--kui-k)",
+                  boxSizing: "border-box",
+                  height:
+                    "calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k))",
+                  paddingInline: "var(--kui-gut)",
                   borderBottom: "1px solid var(--chrome-line)",
                 }}
               >

@@ -12169,7 +12169,7 @@
    "코드": [
     {
      "파일": "components/chart/use-chart.ts",
-     "글": "duration: 420,"
+     "글": "motion(el, \"slow-02\", \"enter\")"
     }
    ],
    "재는": [

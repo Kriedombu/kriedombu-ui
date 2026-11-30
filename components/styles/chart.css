@@ -61,7 +61,7 @@
   }
   .kui-chart-bar,
   .kui-chart-slice {
-    transition: opacity 0.15s;
+    transition: opacity var(--kui-motion-moderate-01);
   }
   .kui-chart-grow {
     transform-box: fill-box;
@@ -88,8 +88,8 @@
     color: var(--foreground);
     white-space: nowrap;
     transition:
-      left 0.1s,
-      top 0.1s;
+      left var(--kui-motion-fast-01),
+      top var(--kui-motion-fast-01);
   }
   .kui-chart-tip-title {
     color: var(--muted);
@@ -208,11 +208,20 @@
     overflow: visible;
     font-size: var(--kui-x);
   }
+  /* 99 값 영역 — 처음 그려질 때 · 값이 바뀔 때(key로 다시 붙음) 가운데(viewBox 원점)에서 펼쳐짐. 다른 차트의 들어옴과 같은 값(W2 D2 99) */
   .kui-radar-value {
     fill: color-mix(in srgb, var(--accent) 20%, transparent);
     stroke: var(--accent);
     stroke-width: 2;
     stroke-linejoin: round;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: kui-radar-open var(--kui-motion-slow-02) var(--kui-ease-enter);
+  }
+  @keyframes kui-radar-open {
+    from {
+      scale: 0;
+    }
   }
   .kui-radar-dot {
     fill: var(--accent);
@@ -261,7 +270,7 @@
     width: calc(var(--_v) * 100%);
     background: var(--accent);
     transform-origin: left center;
-    animation: kui-axis-grow 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: kui-axis-grow var(--kui-motion-slow-02) var(--kui-ease-enter);
   }
   @keyframes kui-axis-grow {
     from {
@@ -290,7 +299,8 @@
     .kui-chart-tip {
       transition: none;
     }
-    .kui-axis-fill {
+    .kui-axis-fill,
+    .kui-radar-value {
       animation: none;
     }
   }

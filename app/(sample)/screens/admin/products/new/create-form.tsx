@@ -22,10 +22,10 @@ import {
   TextArea,
   notify,
   useLeaveGuard,
-  useSave,
   type ManagedImage,
   type PhotoResult,
 } from "kriedombu-ui"
+import { useSave } from "kriedombu-ui/app"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import { isRetryable } from "@/lib/screens/result"

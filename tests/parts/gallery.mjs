@@ -1,4 +1,7 @@
 // 90 Gallery — 명세 40의 시험 줄 · 유즈케이스 UC-90 · 05 40-20
+import { easeNums, easeOf } from "../lib.mjs"
+
+const EASE_OUT = easeNums("out-css")
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const pos = (t, id) =>
   t.$(q(id, '[data-slot="gallery-position"]')).textContent()
@@ -55,7 +58,7 @@ const touch = (t, id, dx, dy, type = "touch") =>
 export default {
   slug: "gallery",
   tests: {
-    "UC-90-01 다음 — 오른쪽에서 300ms ease-out · 「2 / 5」 · 작은 사진 sel 두 겹 · 폭 그대로":
+    "UC-90-01 다음 — 오른쪽에서 300ms ease-out(토큰 --kui-motion-slow-01 · --kui-ease-out-css) · 「2 / 5」 · 작은 사진 sel 두 겹 · 폭 그대로":
       async (t) => {
         await record(t)
         await t.open()
@@ -65,10 +68,10 @@ export default {
         const r = await anims(t)
         t.eq(r.length, 2, "두 장만 움직임")
         t.eq(
-          r.map((x) => [x.slide, x.from, x.duration, x.easing]),
+          r.map((x) => [x.slide, x.from, x.duration, easeOf(x.easing)]),
           [
-            ["1 / 5", "translateX(0)", 300, "ease-out"],
-            ["2 / 5", "translateX(100%)", 300, "ease-out"],
+            ["1 / 5", "translateX(0)", 300, EASE_OUT],
+            ["2 / 5", "translateX(100%)", 300, EASE_OUT],
           ],
           "나가는 장 · 들어오는 장"
         )

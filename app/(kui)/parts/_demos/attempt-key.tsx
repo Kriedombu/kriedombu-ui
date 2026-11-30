@@ -1,7 +1,8 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Button, SegmentedControl, useAttemptKey } from "kriedombu-ui"
+import { Button, SegmentedControl } from "kriedombu-ui"
+import { useAttemptKey } from "kriedombu-ui/app"
 
 import { DemoField } from "./_field"
 import { Section } from "./_section"

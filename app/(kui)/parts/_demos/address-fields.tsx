@@ -4,10 +4,10 @@ import { useRef, useState } from "react"
 import {
   AddressFields,
   Button,
-  focusFirstError,
   type AddressValue,
   type Postcode,
 } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { EN60, KO60, Section } from "./_section"
 
@@ -128,7 +128,11 @@ export default function AddressFieldsDemo() {
   const [failSent, setFailSent] = useState<string[]>([])
   return (
     <>
-      <Section id="basic" title="배송지">
+      <Section
+        id="basic"
+        title="배송지"
+        note="실제 주소 찾기 창은 앱이 넣습니다(패키지는 우편번호 서비스를 부르지 않습니다) — 이 견본의 창은 흉내 낸 것입니다."
+      >
         <form
           noValidate
           aria-label="배송지"

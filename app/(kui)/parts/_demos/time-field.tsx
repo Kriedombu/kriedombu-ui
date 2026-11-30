@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button, TimeField, focusFirstError } from "kriedombu-ui"
+import { Button, TimeField } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
@@ -64,6 +65,12 @@ export default function TimeFieldDemo() {
             />
           ))}
           <TimeField data-testid="aria" aria-label="이름표 없는 시각" />
+          <TimeField
+            data-testid="h24"
+            label="24시간제(오전 · 오후 없음)"
+            hourCycle={24}
+            defaultValue="21:05"
+          />
           <div className="demo-row">
             <Button type="submit" data-testid="submit">
               제출

@@ -169,7 +169,7 @@ export const SITES = [
     '.kui-filter-bar > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:689",
+    "docs/명세/10-단추-선택.md:690",
     "224에서",
   ],
   [
@@ -177,7 +177,7 @@ export const SITES = [
     '.kui-filter-bar > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:689",
+    "docs/명세/10-단추-선택.md:690",
     "320까지",
   ],
   [
@@ -194,7 +194,7 @@ export const SITES = [
     ".kui-chip .kui-chip-x",
     "width",
     "7px",
-    "docs/명세/10-단추-선택.md:722",
+    "docs/명세/10-단추-선택.md:723",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -202,7 +202,7 @@ export const SITES = [
     ".kui-chip .kui-chip-x",
     "height",
     "7px",
-    "docs/명세/10-단추-선택.md:722",
+    "docs/명세/10-단추-선택.md:723",
     "× 칸 = × 그림 7(",
   ],
   [
@@ -210,7 +210,7 @@ export const SITES = [
     ".kui-chip[data-on]",
     "column-gap",
     "2.5px",
-    "docs/명세/10-단추-선택.md:722",
+    "docs/명세/10-단추-선택.md:723",
     "글 ↔ × 6.5(4 + 2.5)",
   ],
   // W2 판정 4-1(docs/W2-판정.md:62 「x자에 맞게 원형으로 줄이거나」 · 2026-11-30) — 상태 칩 × 올림 원
@@ -219,7 +219,7 @@ export const SITES = [
     ".kui-chip button.kui-chip-x::before",
     "border-radius",
     "50%",
-    "docs/명세/10-단추-선택.md:723",
+    "docs/명세/10-단추-선택.md:724",
     "원(모서리 50%) 지름 15",
   ],
   [
@@ -652,7 +652,7 @@ export const SITES = [
     '.kui-listing-tools > [data-slot="search-field"]',
     "flex",
     "224px",
-    "docs/명세/10-단추-선택.md:689",
+    "docs/명세/10-단추-선택.md:690",
     "224에서",
   ],
   [
@@ -660,7 +660,7 @@ export const SITES = [
     '.kui-listing-tools > [data-slot="search-field"]',
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:689",
+    "docs/명세/10-단추-선택.md:690",
     "320까지",
   ],
   [
@@ -1060,7 +1060,7 @@ export const SITES = [
     ".kui-slider .kui-slider-thumb::after",
     "height",
     "20px",
-    "docs/명세/20-입력.md:505",
+    "docs/명세/20-입력.md:506",
     "손잡이 28 × 20",
   ],
   [
@@ -1884,7 +1884,7 @@ export const SITES = [
     ".kui-list-panel",
     "max-width",
     "320px",
-    "docs/명세/10-단추-선택.md:372",
+    "docs/명세/10-단추-선택.md:373",
     "최대 `min(320, 90vw)`",
   ],
   [

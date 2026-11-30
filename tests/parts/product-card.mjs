@@ -234,6 +234,66 @@ export default [
             "링크와 값 구역 사이 4(배지 칸 없음 · W2 판정 2-1)"
           )
         },
+      "W2 D2 50 사진 위 배지는 모두 바탕 있는 티켓(신상품 · 반품 불가도) — 바탕 불투명 · 글 대비 4.5 이상(네 테마) · 여백 · 모서리 = 69 배지":
+        async (t) => {
+          for (const theme of ["web", "admin"])
+            for (const mode of ["light", "dark"]) {
+              await t.page.emulateMedia({ colorScheme: mode })
+              await t.open({ theme, mode })
+              const look = await t.$("@long").evaluate((card) => {
+                // 색 글 → [r, g, b, a](0-1) — rgb() · rgba() · color(srgb …)
+                const rgba = (c) => {
+                  const n = c.match(/[\d.]+/g).map(Number)
+                  return c.startsWith("color(")
+                    ? [n[0], n[1], n[2], n[3] ?? 1]
+                    : [n[0] / 255, n[1] / 255, n[2] / 255, n[3] ?? 1]
+                }
+                const lum = ([r, g, b]) => {
+                  const f = (v) =>
+                    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+                  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+                }
+                return [
+                  ...card.querySelectorAll(".kui-product-badges > *"),
+                ].map((b) => {
+                  const s = getComputedStyle(b)
+                  const bg = rgba(s.backgroundColor)
+                  const fg = rgba(s.color)
+                  const [l1, l2] = [lum(fg), lum(bg)].sort((x, y) => y - x)
+                  return {
+                    text: b.textContent.trim(),
+                    alpha: bg[3],
+                    ratio: Math.round(((l1 + 0.05) / (l2 + 0.05)) * 100) / 100,
+                    pad: [s.paddingTop, s.paddingLeft],
+                    radius: s.borderTopLeftRadius,
+                  }
+                })
+              })
+              const ref = await t.$("@long").evaluate((card) => {
+                const s = getComputedStyle(
+                  card.querySelector(".kui-product-badges > .kui-badge")
+                )
+                return [[s.paddingTop, s.paddingLeft], s.borderTopLeftRadius]
+              })
+              t.eq(
+                look.map((x) => x.text),
+                ["재고 있음", "신상품", "반품 불가"],
+                "배지 셋"
+              )
+              for (const x of look) {
+                t.eq(x.alpha, 1, `${theme} ${mode} ${x.text} 바탕 불투명`)
+                t.ok(
+                  x.ratio >= 4.5,
+                  `${theme} ${mode} ${x.text} 대비 ${x.ratio}`
+                )
+                t.eq(
+                  [x.pad, x.radius],
+                  ref,
+                  `${theme} ${mode} ${x.text} 여백 · 모서리`
+                )
+              }
+            }
+        },
       "W2 판정 2 — 배지는 사진 안 오른쪽 위(8)에 세로로 쌓임(사이 4) · 누름을 받지 않음(눌러도 상품으로) · 배지 칸 없음(규격 → 가격 4 · 2-1) · 빈 배지 칸 없음":
         async (t) => {
           await t.open()

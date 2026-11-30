@@ -138,6 +138,7 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
                 <RetryButton
                   onRetry={r.retry}
                   label={copy.command.retry}
+                  size="sm"
                   data-slot="command-retry"
                 />
               )}

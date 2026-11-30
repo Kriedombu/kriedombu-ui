@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button, FileField, focusFirstError } from "kriedombu-ui"
+import { Button, FileField } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { EN60, KO60, Section } from "./_section"
 

@@ -147,7 +147,7 @@ export default function DisclosureDemo() {
       </Section>
       <Section
         id="divided"
-        title="줄만(divided) — 묶음 사이 선 · 펼침 움직임 150ms(W2 판정 2-2)"
+        title="줄만(divided) — 묶음 사이 선(W2 판정 2-2) · 펼침 움직임은 모든 꼴 150ms(W2 D2 51)"
       >
         <DisclosureGroup
           variant="divided"

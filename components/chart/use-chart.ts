@@ -11,6 +11,7 @@ import {
 } from "react"
 
 import { useReducedMotion } from "../behavior/use-reduced-motion.ts"
+import { motion } from "../core/motion.ts"
 import { forgetTextWidths } from "./chart-math.ts"
 
 /** 폭 · 글 크기 · 글꼴 — 첫 그림(서버)에서는 폭 0이라 그리지 않는다 */
@@ -152,10 +153,8 @@ export function useEnter(
         if (!e.isIntersecting || done.current) return
         done.current = true
         io.disconnect()
-        el.animate(keyframes, {
-          duration: 420,
-          easing: "cubic-bezier(.2,.8,.2,1)",
-        })
+        // 420ms · cubic-bezier(.2, .8, .2, 1) — 토큰 --kui-motion-slow-02 · --kui-ease-enter
+        el.animate(keyframes, motion(el, "slow-02", "enter"))
       },
       { threshold: 0.3 }
     )

@@ -30,9 +30,9 @@ import {
   TextArea,
   formatBytes,
   notify,
-  useAttemptKey,
   type StatusTone,
 } from "kriedombu-ui"
+import { useAttemptKey } from "kriedombu-ui/app"
 
 import { won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"

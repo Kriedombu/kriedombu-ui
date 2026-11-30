@@ -49,6 +49,49 @@ export default {
   slug: "parts-index",
   path: "/",
   tests: {
+    "결정 104 ② 앱 공용 표시 — 대장 entry가 있는 줄(101 · 103 · 104 · 105)만 「앱 공용 · 진입점」 꼬리표 · 그 부품 쪽 머리에 진입점 한 줄":
+      async (t) => {
+        const want = Object.fromEntries(
+          parts()
+            .filter((p) => p.entry)
+            .map((p) => [p.slug, p.entry])
+        )
+        t.eq(
+          Object.keys(want).sort(),
+          ["attempt-key", "back-forward-refresh", "list-query", "save-form"],
+          "대장 — 넷"
+        )
+        await t.open()
+        t.eq(
+          await t.page.evaluate(() =>
+            Object.fromEntries(
+              [...document.querySelectorAll("li[data-slug] [data-entry]")].map(
+                (e) => [
+                  e.closest("li").dataset.slug,
+                  [e.dataset.entry, e.textContent.trim()],
+                ]
+              )
+            )
+          ),
+          Object.fromEntries(
+            Object.entries(want).map(([k, v]) => [k, [v, `앱 공용 · ${v}`]])
+          ),
+          "꼬리표"
+        )
+        for (const [slug, entry] of Object.entries(want)) {
+          await t.page.goto(`${t.base}/parts/${slug}`)
+          t.ok(
+            (await t.$("@part-entry").textContent()).includes(entry),
+            `${slug} 쪽 머리`
+          )
+        }
+        await t.page.goto(`${t.base}/parts/button`)
+        t.eq(
+          await t.page.locator('[data-testid="part-entry"]').count(),
+          0,
+          "다른 쪽에는 없음"
+        )
+      },
     "D2 층 다섯 — 순서 · 층 머리(이름 · 한 줄 뜻 · 수 · 판정 안 됨 수)": async (
       t
     ) => {

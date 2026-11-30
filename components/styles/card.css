@@ -291,7 +291,7 @@
     color: var(--foreground);
     text-decoration: none;
     overflow-wrap: anywhere;
-    transition: border-color 0.12s;
+    transition: border-color var(--kui-motion-fast-02);
     -webkit-tap-highlight-color: transparent;
   }
   @media (hover: hover) {
@@ -420,7 +420,7 @@
     }
   }
 
-  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 · 올림 hover · 초점 안쪽 2(-4) */
+  /* 52 StatTiles — 한 판을 칸으로(Radix Card surface 꼴 · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 칸 사이 separator 1 구분선(양 끝 --card-p 띄움 · W2 D2 52) · 올림 hover · 초점 안쪽 2(-4) */
   .kui-stat-tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -443,12 +443,54 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* 칸마다 바깥 1px 그림자 선(칸 사이 선) — 줄이 다 차지 않아도 선이 맞다(css:411). 판 가장자리의 그림자는 판의 overflow가 잘라 바깥 선만 남는다 */
+  /* 칸 사이는 구분선(W2 D2 52 「가장자리 border와 안쪽 border가 맞닿지 않았으면」) — 칸 사이 1px 틈(gap)에 separator 선을 긋고
+     양 끝을 판 안 여백(--card-p — 칸의 안쪽 여백)만큼 띄워 바깥 테두리와 닿지 않음(Material 3 Divider 「inset」 — 띄움은 내용의 시작과 맞춤).
+     세로선 = 줄의 첫 칸이 아닌 칸의 앞(::before · 위아래 띄움) · 가로선 = 첫 줄이 아닌 칸의 위(::after · 좌우 띄움).
+     열 수(1 · 2 · 4 — 아래 컨테이너 질의)마다 어느 칸이 줄의 처음 · 첫 줄인지 정한다 */
   .kui-stat-cell {
+    position: relative;
     display: grid;
     min-width: 0;
     background: var(--surface);
-    box-shadow: 0 0 0 1px var(--separator);
+  }
+  .kui-stat-cell::before,
+  .kui-stat-cell::after {
+    position: absolute;
+    background: var(--separator);
+    pointer-events: none;
+  }
+  .kui-stat-cell::before {
+    inset-block: var(--kui-card-p);
+    inset-inline-start: -1px;
+    width: 1px;
+  }
+  .kui-stat-cell::after {
+    inset-inline: var(--kui-card-p);
+    top: -1px;
+    height: 1px;
+  }
+  /* 1열 — 둘째 칸부터 가로선 */
+  .kui-stat-tiles > .kui-stat-cell:nth-child(n + 2)::after {
+    content: "";
+  }
+  @container kui (min-width: 560px) {
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::after {
+      content: none;
+    }
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n + 3)::after,
+    .kui-stat-tiles > .kui-stat-cell:nth-child(2n)::before {
+      content: "";
+    }
+  }
+  @container kui (min-width: 900px) {
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::after,
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n)::before {
+      content: none;
+    }
+    .kui-stat-tiles > .kui-stat-cell:nth-child(n + 5)::after,
+    .kui-stat-tiles > .kui-stat-cell:not(:nth-child(4n + 1))::before {
+      content: "";
+    }
   }
   .kui-stat-link {
     display: flex;
@@ -513,8 +555,10 @@
     height: 100%;
   }
   @media (forced-colors: active) {
-    .kui-stat-cell {
-      outline: 1px solid CanvasText;
+    .kui-stat-cell::before,
+    .kui-stat-cell::after {
+      background: CanvasText;
+      forced-color-adjust: none;
     }
   }
 
@@ -643,6 +687,27 @@
   .kui-product-badges:empty {
     display: none;
   }
+  /* 사진 위 배지는 모두 바탕 있는 티켓(W2 D2 50 — 사진 때문에 바탕 없는 글이 잘 안 보였다). 69 StatusBadge는 제 톤 그대로,
+     글만 넘긴 표시(「신상품」 · 「반품 불가」)는 69 neutral과 같은 무채 티켓(바탕 default-soft · 여백 · 모서리 · 글 크기 · 500) —
+     앱이 준 글색은 그대로 둔다. 바탕은 불투명이라 사진과 상관없이 글 대비가 정해진다(네 테마 4.5 이상 — 시험) */
+  .kui-product-badges > :not(.kui-badge) {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: var(--kui-ch-py) var(--kui-ch-px);
+    border-radius: var(--kui-ch-r);
+    background: var(--default-soft);
+    color: var(--default-soft-foreground);
+    font-size: var(--kui-ch-fs);
+    line-height: var(--kui-ch-lh);
+    font-weight: var(--kui-weight-control);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  @media (forced-colors: active) {
+    .kui-product-badges > :not(.kui-badge) {
+      border: 1px solid CanvasText;
+    }
+  }
   .kui-product-price {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -729,8 +794,27 @@
     margin: 0;
     color: currentColor;
     transition:
-      rotate 0.15s,
-      transform 0.15s;
+      rotate var(--kui-motion-moderate-01) var(--kui-ease-out),
+      transform var(--kui-motion-moderate-01) var(--kui-ease-out);
+  }
+  /* 51 펼침 움직임 — 모든 꼴(line · card · divided · Disclosure · LatestFold) 같은 값(W2 D2 51): 높이 150ms --ease-out-quad · 투명도 150ms --ease-out ·
+     꺾쇠 150ms --ease-out(HeroUI Accordion의 곡선 · accordion.css 104-120 — HeroUI 기본 200ms를 divided의 150ms에 맞춤 · Carbon $duration-moderate-01).
+     line · Disclosure · LatestFold는 HeroUI(react-aria)가 높이를 재어 주고, card · divided는 Disclosure.tsx가 잰다. 움직임 줄이기면 없음 */
+  .kui-fold-panel.kui-fold-panel,
+  .kui-faq .kui-faq-panel {
+    transition:
+      height var(--kui-motion-moderate-01) var(--kui-ease-out-quad),
+      opacity var(--kui-motion-moderate-01) var(--kui-ease-out);
+  }
+  .kui-faq .kui-faq-panel[data-moving] {
+    overflow: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-fold-panel.kui-fold-panel,
+    .kui-faq .kui-faq-panel,
+    .kui-fold-chevron.kui-fold-chevron {
+      transition: none;
+    }
   }
   .kui-fold-body.kui-fold-body,
   .kui-fold-body.kui-fold-body > * {
@@ -845,8 +929,7 @@
   }
 
   /* 51 divided — 줄만(W2 판정 2-2): 테두리 · 바탕 없음 · 묶음 사이에만 separator · 머리 좌우 0 · --b 600 · 초점 바깥 2 ·
-     펼친 안 아래 16. 펼침 움직임 150ms — 높이(--ease-out-quad) · 투명도와 꺾쇠(--ease-out)는 HeroUI Accordion과 같은 곡선
-     (accordion.css 104-120 · Carbon $duration-moderate-01 = 150ms). 높이는 Disclosure.tsx가 재어 준다. 움직임 줄이기면 없음 */
+     펼친 안 아래 16. 펼침 움직임은 위 「51 펼침 움직임」(모든 꼴 같음) */
   .kui-faq[data-variant="divided"] {
     gap: 0;
   }
@@ -865,25 +948,6 @@
   }
   .kui-faq[data-variant="divided"] .kui-faq-body {
     padding: 0 0 var(--kui-space-4);
-  }
-  .kui-faq[data-variant="divided"] .kui-faq-panel {
-    transition:
-      height 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-      opacity 150ms cubic-bezier(0, 0, 0.2, 1);
-  }
-  .kui-faq[data-variant="divided"] .kui-faq-panel[data-moving] {
-    overflow: clip;
-  }
-  .kui-faq[data-variant="divided"] .kui-fold-chevron.kui-fold-chevron {
-    transition:
-      rotate 150ms cubic-bezier(0, 0, 0.2, 1),
-      transform 150ms cubic-bezier(0, 0, 0.2, 1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .kui-faq[data-variant="divided"] .kui-faq-panel,
-    .kui-faq[data-variant="divided"] .kui-fold-chevron.kui-fold-chevron {
-      transition: none;
-    }
   }
 
   /* 51 LatestFold — 위아래 8 · 줄 최소 32 · 좁으면(부모 560 아래) 날짜가 아래로 */

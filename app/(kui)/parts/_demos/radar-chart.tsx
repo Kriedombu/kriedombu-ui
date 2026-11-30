@@ -1,5 +1,6 @@
 import { AxisBars, RadarChart } from "kriedombu-ui"
 
+import { RadarChange } from "./_radar-change"
 import { EN60, KO60, Section } from "./_section"
 
 const AXES = ["단맛", "신맛", "감칠맛", "바디", "향", "여운"]
@@ -33,6 +34,12 @@ export default function RadarDemo() {
             data={six([1, 1, 1, 1, 1, 1])}
           />
         </div>
+      </Section>
+      <Section
+        id="change"
+        title="처음 보일 때 · 값이 바뀔 때 영역이 가운데에서 펼쳐짐 0.42초(W2 D2 99)"
+      >
+        <RadarChange />
       </Section>
       <Section id="axes" title="다섯 · 일곱 축 · 범위 밖 값(1.4 · -0.2 · 없음)">
         <div className="demo-row" style={{ alignItems: "start" }}>

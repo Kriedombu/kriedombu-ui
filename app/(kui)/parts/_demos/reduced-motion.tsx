@@ -27,7 +27,9 @@ function Motion() {
             borderRadius: 12,
             background: "var(--foreground)",
             transform: right ? "translateX(216px)" : "none",
-            transition: reduced ? "none" : "transform 300ms ease",
+            transition: reduced
+              ? "none"
+              : "transform var(--kui-motion-slow-01) ease",
           }}
         />
       </div>

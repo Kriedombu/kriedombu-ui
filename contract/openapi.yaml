@@ -200,24 +200,18 @@ x-kui:
         - "ValueCompare"
         - "Wrap"
       hooks:
-        - "useAttemptKey"
         - "useCommandResult"
         - "useCopy"
         - "useCrumbLast"
         - "useFocusInHeader"
-        - "useInstantSearch"
         - "useLeaveGuard"
         - "useLineCard"
         - "useNavBusy"
         - "useNavLocation"
         - "useNotify"
         - "usePageVar"
-        - "useReady"
         - "useReducedMotion"
-        - "useSave"
         - "useScope"
-        - "useSearchField"
-        - "useSearchText"
         - "useTheme"
         - "useTimeZone"
         - "useWidth"
@@ -230,33 +224,17 @@ x-kui:
         - "currentHref"
         - "dateRangeText"
         - "dateText"
-        - "fieldsOf"
         - "firstGrapheme"
         - "fitQuantity"
-        - "focusFirstError"
         - "formatBytes"
-        - "hrefWith"
-        - "keepFor"
         - "leaveTo"
-        - "listBack"
         - "mergeCopy"
-        - "one"
-        - "pageCountOf"
-        - "pageOf"
         - "pageWindow"
         - "parseAmount"
         - "refocusAfterOverlay"
         - "requestLeave"
         - "timeText"
-        - "withFrom"
-      values:
-        - "BANK_OTHER"
-        - "FROM_PARAM"
-        - "LIST_ALL"
-        - "RESET_ON_CHANGE"
-        - "SEARCH_DEBOUNCE_MS"
-        - "ko"
-        - "notify"
+      values: ["BANK_OTHER", "ko", "notify"]
       types:
         - "Activity"
         - "ActivityPanelProps"
@@ -380,7 +358,6 @@ x-kui:
         - "GalleryProps"
         - "HeaderIconLinkProps"
         - "HeadingLevel"
-        - "HrefOptions"
         - "IconButtonProps"
         - "IconType"
         - "InputGroupProps"
@@ -442,8 +419,6 @@ x-kui:
         - "ProgressBarProps"
         - "ProseProps"
         - "QuantityFieldProps"
-        - "QueryChanges"
-        - "QueryRecord"
         - "QuoteProps"
         - "QuoteSource"
         - "RadarChartProps"
@@ -458,10 +433,6 @@ x-kui:
         - "RowMenuProps"
         - "RowProps"
         - "RowStatus"
-        - "SaveErrors"
-        - "SaveNotice"
-        - "SaveProblem"
-        - "SaveResult"
         - "SaveToggleProps"
         - "ScopeProps"
         - "ScopeValue"
@@ -532,13 +503,45 @@ x-kui:
     "./next":
       source: "components/next/index.ts"
       components:
-        - "BackForwardRefresh"
-        - "ListPending"
-        - "ListQueryProvider"
         - "NextNavLocation"
         - "NextRouter"
         - "RouteAnnouncer"
         - "ScrollTop"
+    "./app":
+      source: "components/app-common/index.ts"
+      hooks:
+        - "useAttemptKey"
+        - "useInstantSearch"
+        - "useReady"
+        - "useSave"
+        - "useSearchField"
+        - "useSearchText"
+      functions:
+        - "fieldsOf"
+        - "focusFirstError"
+        - "hrefWith"
+        - "keepFor"
+        - "listBack"
+        - "one"
+        - "pageCountOf"
+        - "pageOf"
+        - "withFrom"
+      values:
+        - "FROM_PARAM"
+        - "LIST_ALL"
+        - "RESET_ON_CHANGE"
+        - "SEARCH_DEBOUNCE_MS"
+      types:
+        - "HrefOptions"
+        - "QueryChanges"
+        - "QueryRecord"
+        - "SaveErrors"
+        - "SaveNotice"
+        - "SaveProblem"
+        - "SaveResult"
+    "./app/next":
+      source: "components/app-common/next/index.ts"
+      components: ["BackForwardRefresh", "ListPending", "ListQueryProvider"]
       hooks: ["useListQuery"]
       types: ["ListQueryOptions"]
     "./theme":
@@ -1047,7 +1050,7 @@ x-kui:
         label: { type: "string", required: false }
         variant: { type: "\"ghost\" | \"outline\" | \"link\"", required: false, default: "\"ghost\"" }
     BackForwardRefresh:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/back-forward-refresh.tsx"
       attributes: {}
     BackToTop:
@@ -1183,9 +1186,9 @@ x-kui:
         ref: { type: "Ref<HTMLButtonElement>", required: false }
         form: { type: "string", required: false, from: "react-aria" }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
-        value: { type: "string", required: false, from: "react-aria" }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         name: { type: "string", required: false, from: "react-aria" }
+        value: { type: "string", required: false, from: "react-aria" }
         formAction: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
@@ -1208,8 +1211,8 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        size: { type: "ButtonSize", required: false, default: "\"md\"" }
         children: { type: "ReactNode", required: true }
+        size: { type: "ButtonSize", required: false, default: "\"md\"" }
         tone: { type: "\"danger\"", required: false }
         fullWidth: { type: "boolean | \"narrow\"", required: false, default: "false" }
         startIcon: { type: "ReactNode", required: false }
@@ -2105,11 +2108,11 @@ x-kui:
         tooltip: { type: "boolean", required: false, default: "true" }
         tooltipPlacement: { type: "TooltipPlacement", required: false }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
-        size: { type: "ButtonSize", required: false }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
         autoFocus: { type: "boolean", required: false, from: "@react-types/shared" }
+        size: { type: "ButtonSize", required: false }
         tone: { type: "\"danger\"", required: false }
         isPending: { type: "boolean", required: false }
         pendingLabel: { type: "string", required: false }
@@ -2257,7 +2260,7 @@ x-kui:
         children: { type: "ReactNode", required: true }
         pagination: { type: "ReactNode", required: false }
     ListPending:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       props: "DomProps & { label?: string }"
       passthrough: ["aria-*", "data-*"]
@@ -2265,7 +2268,7 @@ x-kui:
         id: { type: "string", required: false }
         label: { type: "string", required: false }
     ListQueryProvider:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       props: "{ children: ReactNode }"
       attributes:
@@ -2750,6 +2753,7 @@ x-kui:
         onRetry: { type: "() => void | Promise<unknown>", required: true }
         label: { type: "string", required: false }
         variant: { type: "\"outline\" | \"primary\"", required: false, default: "\"outline\"" }
+        size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
     RouteAnnouncer:
       entry: "./next"
       source: "components/next/route-announcer.tsx"
@@ -3321,6 +3325,7 @@ x-kui:
         onBlur: { type: "() => void", required: false }
         minValue: { type: "string", required: false }
         maxValue: { type: "string", required: false }
+        hourCycle: { type: "12 | 24", required: false, default: "12" }
     Timeline:
       entry: "."
       source: "components/table/Timeline.tsx"
@@ -3431,7 +3436,7 @@ x-kui:
         children: { type: "ReactNode", required: true }
   hooks:
     useAttemptKey:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-attempt-key.ts"
       signature:
         - "({ createKey }?: { createKey?: (() => string) | undefined; }) => { keyFor(sig: string): string; settle(definitive: boolean): void; }"
@@ -3443,7 +3448,7 @@ x-kui:
       entry: "."
       source: "components/copy/copy-context.tsx"
       signature:
-        - "() => { emptyValue: string; action: { cancel: string; save: string; }; button: { pending: string; }; link: { newTab: string; }; save: { label: string; selected: string; }; copy: { label: string; done: string; failed: string; }; print: { label: string; }; back: { label: string; }; retry: { label: string; wait: (s: number) => string; waitName: (name: string, s: number) => string; }; backToTop: { label: string; }; theme: { toDark: string; toLight: string; system: string; light: string; dark: string; label: string; current: (v: string) => string; }; select: { placeholder: string; empty: string; required: string; readOnly: string; }; sort: { label: string; change: string; }; combo: { empty: string; open: (label: string) => string; clear: (label: string) => string; }; multi: { separator: string; }; filter: { pick: (label: string) => string; clearOne: (label: string) => string; }; filterDrawer: { label: string; result: string; reset: string; undo: string; applied: (count: number) => string; named: (label: string, count: number) => string; close: (label: string) => string; }; filterChips: { applied: string; removeOne: (label: string) => string; clear: string; undo: string; result: string; all: string; unit: string; }; iconButton: { pendingName: (label: string, pending: string) => string; }; saveToggle: { itemName: (item: string, label: string) => string; }; copyButton: { resultName: (name: string, result: string) => string; }; field: { optional: string; phoneHint: string; }; amount: { notInteger: string; notDecimal: (v: number) => string; tooLong: (v: number) => string; noNegative: string; }; quantity: { label: (name: string) => string; decrease: (name: string) => string; decreaseAtMin: (name: string, min: number) => string; increase: (name: string) => string; decreaseLabel: (label: string) => string; decreaseLabelAtMin: (label: string, min: number) => string; increaseLabel: (label: string) => string; placeholder: string; notNumber: string; snappedToStep: (step: number, v: number) => string; snappedToMin: (min: number, v: number) => string; snappedToMax: (max: number, v: number) => string; hint: (min: number, step: number) => string; }; date: { openCalendar: string; range: (min?: string, max?: string) => string; outOfRange: (min?: string, max?: string) => string; incomplete: string; today: string; }; time: { incomplete: string; outOfRange: (min?: string, max?: string) => string; }; dateRange: { from: string; to: string; reversed: string; }; count: { value: (v: number, max: number) => string; over: (v: number, max: number) => string; ok: (max: number) => string; }; address: { zip: string; address: string; detail: string; detailHelp: string; search: string; locked: string; filled: string; digits: string; failed: string; zipRequired: string; addressRequired: string; }; file: { choose: string; change: string; empty: string; current: (name: string) => string; chosen: (name: string) => string; remove: (label: string) => string; removeOne: (name: string) => string; wrongType: (kinds: string, name: string) => string; tooBig: (max: string, name: string, size: string) => string; blank: (name: string) => string; folder: (name: string) => string; onlyOne: string; required: string; again: string; drop: string; reading: (name: string) => string; uploading: (v: number) => string; uploadingAny: string; progress: (name: string) => string; done: (name: string) => string; failed: (name: string, why: string) => string; list: string; cancel: string; cancelOne: (name: string) => string; preview: string; previewOne: (name: string) => string; replace: string; replaceOne: (name: string) => string; none: string; locked: string; }; search: { submit: string; clear: string; fieldLabel: string; }; password: { reveal: string; revealOf: (label: string) => string; }; bank: { label: string; placeholder: string; other: string; otherLabel: string; otherHelp: string; required: string; otherRequired: string; }; table: { more: string; empty: string; loadingLabel: (label: string) => string; loadingStatus: (label: string) => string; loaded: (label: string, count: number) => string; selectAll: string; selectRow: (name: string) => string; sortBy: (label: string, ascending: boolean) => string; }; pagination: { label: string; prev: string; next: string; pageSuffix: string; page: (v: number) => string; summary: (a: number, b: number, total: number, unit: string) => string; missing: (total: number, unit: string) => string; of: (count: number) => string; unit: string; size: string; sizeOption: (v: number) => string; firstPage: string; }; list: { pending: string; unread: string; emptyNone: string; emptyMissing: string; firstPage: string; }; lineCard: { remove: string; removeLabel: (name: string) => string; removed: (name: string) => string; undo: string; retry: string; amount: string; removeFailed: string; undoFailed: string; restored: string; }; undo: { remove: string; removeLabel: (label: string) => string; undo: string; undoLabel: (label: string) => string; removed: (label: string) => string; restored: string; }; timeline: { empty: string; activity: string; }; editTable: { cellLabel: (row: string, col: string) => string; saved: string; saving: string; failed: string; retry: string; }; compare: { item: string; result: string; different: string; same: string; onlyOne: string; }; disclosure: { expand: string; collapse: string; expandLabel: (name: string) => string; collapseLabel: (name: string) => string; }; stat: { unit: string; share: (n: number) => string; }; edit: { label: string; editLabel: (title: string) => string; cancel: string; save: string; saving: string; hiddenValue: string; failed: string; failedText: string; }; activity: { title: string; empty: string; }; splitPane: { label: string; start: string; even: string; end: string; }; photo: { failed: (alt: string) => string; pending: string; }; gallery: { label: (name: string) => string; slide: string; prev: string; next: string; position: string; show: (i: number) => string; alt: (name: string, i: number, total: number) => string; }; rail: { fallback: string; prev: (name: string) => string; next: (name: string) => string; pages: (name: string) => string; page: (i: number) => string; }; photoManager: { title: string; description: string; upload: string; uploading: string; count: (v: number, limit: number) => string; full: (limit: number) => string; up: string; down: string; first: string; replace: string; remove: string; cover: string; image: (i: number) => string; action: (i: number, what: string) => string; list: (name: string) => string; alt: (name: string, i: number) => string; pickAdd: string; pickReplace: string; moved: (i: number, to: number) => string; coverSet: (i: number) => string; removed: (i: number, total: number) => string; coverNow: (i: number) => string; replaced: (i: number) => string; uploaded: (i: number, total: number) => string; replaceFailed: (i: number) => string; missed: (done: number, missed: number, total: number) => string; busy: string; notPhoto: string; notPhotoDetail: (kinds?: string) => string; unreadable: string; unreadableDetail: string; overLimit: string; overLimitDetail: (limit: number) => string; failed: string; saveFailed: string; retry: string; retryOne: (file: string) => string; dismiss: string; dismissOne: (file: string) => string; reload: string; reloaded: string; landed: (landed: number, total: number) => string; removeTitle: (i: number) => string; removeBody: string; removeCoverMoves: (i: number) => string; cancel: string; empty: string; }; chart: { total: string; }; confirm: { close: string; abort: string; aborting: string; pending: string; irreversible: string; race: string; typeLabel: (text: string) => string; typeMismatch: string; }; form: { save: string; cancel: string; pending: string; close: string; leaveTitle: string; leaveBody: string; leaveStay: string; leaveGo: string; }; drawer: { close: (title: string) => string; menuOpen: string; menuClose: string; reset: string; result: (count: number) => string; applied: (count: number) => string; }; stickyBar: { expand: string; collapse: string; list: string; clear: string; remove: string; removeNamed: (name: string) => string; less: (name: string) => string; more: (name: string) => string; locked: (name: string, reason: string) => string; changed: (count: number) => string; }; leave: { title: string; body: string; stay: string; go: string; }; menu: { label: string; empty: string; }; rowMenu: { label: (name: string) => string; }; toast: { region: string; close: string; pending: string; }; alert: { remove: string; removeNamed: (name: string) => string; removeAll: (count: number) => string; reload: string; }; errorSummary: { title: (count: number) => string; hint: string; item: (label: string, message: string) => string; }; command: { retry: string; failed: string; failedBody: string; refresh: string; }; empty: { reset: string; firstPage: string; value: string; }; errorState: { \"404\": { title: string; description: string; }; \"403\": { title: string; description: string; }; \"500\": { title: string; description: string; }; unknown: string; prefix: (code: string) => string; home: string; previous: string; }; countBadge: { label: (count: number) => string; max: (max: number) => string; }; skeleton: { label: string; of: (what: string) => string; }; nav: { loading: string; main: string; open: string; close: string; dialog: string; collapse: string; expand: string; }; progress: { uploading: (name: string) => string; }; busyNote: { steps: (a: number, b: number) => string; elapsed: (s: number) => string; abort: string; aborting: string; }; mark: { yes: string; no: string; }; breadcrumb: string; stepper: { label: string; done: string; now: string; error: string; todo: string; }; prevNext: { label: string; prev: string; next: string; of: (value: number, total: number) => string; }; footer: { label: string; }; userMenu: string; price: { won: (value: number) => string; }; quote: { gone: string; }; format: { number: (v: number) => string; }; }"
+        - "() => { emptyValue: string; action: { cancel: string; save: string; }; button: { pending: string; }; link: { newTab: string; }; save: { label: string; selected: string; }; copy: { label: string; done: string; failed: string; }; print: { label: string; }; back: { label: string; }; retry: { label: string; wait: (s: number) => string; waitName: (name: string, s: number) => string; }; backToTop: { label: string; }; theme: { toDark: string; toLight: string; system: string; light: string; dark: string; label: string; current: (v: string) => string; }; select: { placeholder: string; empty: string; required: string; readOnly: string; }; sort: { label: string; change: string; }; combo: { empty: string; open: (label: string) => string; clear: (label: string) => string; }; multi: { separator: string; }; filter: { pick: (label: string) => string; clearOne: (label: string) => string; }; filterDrawer: { label: string; result: string; reset: string; undo: string; applied: (count: number) => string; named: (label: string, count: number) => string; close: (label: string) => string; }; filterChips: { applied: string; removeOne: (label: string) => string; clear: string; undo: string; result: string; all: string; unit: string; }; iconButton: { pendingName: (label: string, pending: string) => string; }; saveToggle: { itemName: (item: string, label: string) => string; }; copyButton: { resultName: (name: string, result: string) => string; }; field: { optional: string; phoneHint: string; }; amount: { notInteger: string; notDecimal: (v: number) => string; tooLong: (v: number) => string; noNegative: string; }; quantity: { label: (name: string) => string; decrease: (name: string) => string; decreaseAtMin: (name: string, min: number) => string; increase: (name: string) => string; decreaseLabel: (label: string) => string; decreaseLabelAtMin: (label: string, min: number) => string; increaseLabel: (label: string) => string; placeholder: string; notNumber: string; snappedToStep: (step: number, v: number) => string; snappedToMin: (min: number, v: number) => string; snappedToMax: (max: number, v: number) => string; hint: (min: number, step: number) => string; }; date: { openCalendar: string; range: (min?: string, max?: string) => string; outOfRange: (min?: string, max?: string) => string; incomplete: string; today: string; }; time: { period: string; am: string; pm: string; incomplete: string; outOfRange: (min?: string, max?: string) => string; }; dateRange: { from: string; to: string; reversed: string; }; count: { value: (v: number, max: number) => string; over: (v: number, max: number) => string; ok: (max: number) => string; }; address: { zip: string; address: string; detail: string; detailHelp: string; search: string; locked: string; filled: string; digits: string; failed: string; zipRequired: string; addressRequired: string; }; file: { choose: string; change: string; empty: string; current: (name: string) => string; chosen: (name: string) => string; remove: (label: string) => string; removeOne: (name: string) => string; wrongType: (kinds: string, name: string) => string; tooBig: (max: string, name: string, size: string) => string; blank: (name: string) => string; folder: (name: string) => string; onlyOne: string; required: string; again: string; drop: string; reading: (name: string) => string; uploading: (v: number) => string; uploadingAny: string; progress: (name: string) => string; done: (name: string) => string; failed: (name: string, why: string) => string; list: string; cancel: string; cancelOne: (name: string) => string; preview: string; previewOne: (name: string) => string; replace: string; replaceOne: (name: string) => string; none: string; locked: string; }; search: { submit: string; clear: string; fieldLabel: string; }; password: { reveal: string; revealOf: (label: string) => string; }; bank: { label: string; placeholder: string; other: string; otherLabel: string; otherHelp: string; required: string; otherRequired: string; }; table: { more: string; empty: string; loadingLabel: (label: string) => string; loadingStatus: (label: string) => string; loaded: (label: string, count: number) => string; selectAll: string; selectRow: (name: string) => string; sortBy: (label: string, ascending: boolean) => string; }; pagination: { label: string; prev: string; next: string; pageSuffix: string; page: (v: number) => string; summary: (a: number, b: number, total: number, unit: string) => string; missing: (total: number, unit: string) => string; of: (count: number) => string; unit: string; size: string; sizeOption: (v: number) => string; firstPage: string; }; list: { pending: string; unread: string; emptyNone: string; emptyMissing: string; firstPage: string; }; lineCard: { remove: string; removeLabel: (name: string) => string; removed: (name: string) => string; undo: string; retry: string; amount: string; removeFailed: string; undoFailed: string; restored: string; }; undo: { remove: string; removeLabel: (label: string) => string; undo: string; undoLabel: (label: string) => string; removed: (label: string) => string; restored: string; }; timeline: { empty: string; activity: string; }; editTable: { cellLabel: (row: string, col: string) => string; saved: string; saving: string; failed: string; retry: string; }; compare: { item: string; result: string; different: string; same: string; onlyOne: string; }; disclosure: { expand: string; collapse: string; expandLabel: (name: string) => string; collapseLabel: (name: string) => string; }; stat: { unit: string; share: (n: number) => string; }; edit: { label: string; editLabel: (title: string) => string; cancel: string; save: string; saving: string; hiddenValue: string; failed: string; failedText: string; }; activity: { title: string; empty: string; }; splitPane: { label: string; start: string; even: string; end: string; }; photo: { failed: (alt: string) => string; pending: string; }; gallery: { label: (name: string) => string; slide: string; prev: string; next: string; position: string; show: (i: number) => string; alt: (name: string, i: number, total: number) => string; }; rail: { fallback: string; prev: (name: string) => string; next: (name: string) => string; pages: (name: string) => string; page: (i: number) => string; }; photoManager: { title: string; description: string; upload: string; uploading: string; count: (v: number, limit: number) => string; full: (limit: number) => string; up: string; down: string; first: string; replace: string; remove: string; cover: string; image: (i: number) => string; action: (i: number, what: string) => string; list: (name: string) => string; alt: (name: string, i: number) => string; pickAdd: string; pickReplace: string; moved: (i: number, to: number) => string; coverSet: (i: number) => string; removed: (i: number, total: number) => string; coverNow: (i: number) => string; replaced: (i: number) => string; uploaded: (i: number, total: number) => string; replaceFailed: (i: number) => string; missed: (done: number, missed: number, total: number) => string; busy: string; notPhoto: string; notPhotoDetail: (kinds?: string) => string; unreadable: string; unreadableDetail: string; overLimit: string; overLimitDetail: (limit: number) => string; failed: string; saveFailed: string; retry: string; retryOne: (file: string) => string; dismiss: string; dismissOne: (file: string) => string; reload: string; reloaded: string; landed: (landed: number, total: number) => string; removeTitle: (i: number) => string; removeBody: string; removeCoverMoves: (i: number) => string; cancel: string; empty: string; }; chart: { total: string; }; confirm: { close: string; abort: string; aborting: string; pending: string; irreversible: string; race: string; typeLabel: (text: string) => string; typeMismatch: string; }; form: { save: string; cancel: string; pending: string; close: string; leaveTitle: string; leaveBody: string; leaveStay: string; leaveGo: string; }; drawer: { close: (title: string) => string; menuOpen: string; menuClose: string; reset: string; result: (count: number) => string; applied: (count: number) => string; }; stickyBar: { expand: string; collapse: string; list: string; clear: string; remove: string; removeNamed: (name: string) => string; less: (name: string) => string; more: (name: string) => string; locked: (name: string, reason: string) => string; changed: (count: number) => string; }; leave: { title: string; body: string; stay: string; go: string; }; menu: { label: string; empty: string; }; rowMenu: { label: (name: string) => string; }; toast: { region: string; close: string; pending: string; }; alert: { remove: string; removeNamed: (name: string) => string; removeAll: (count: number) => string; reload: string; }; errorSummary: { title: (count: number) => string; hint: string; item: (label: string, message: string) => string; }; command: { retry: string; failed: string; failedBody: string; refresh: string; }; empty: { reset: string; firstPage: string; value: string; }; errorState: { \"404\": { title: string; description: string; }; \"403\": { title: string; description: string; }; \"500\": { title: string; description: string; }; unknown: string; prefix: (code: string) => string; home: string; previous: string; }; countBadge: { label: (count: number) => string; max: (max: number) => string; }; skeleton: { label: string; of: (what: string) => string; }; nav: { loading: string; main: string; open: string; close: string; dialog: string; collapse: string; expand: string; }; progress: { uploading: (name: string) => string; }; busyNote: { steps: (a: number, b: number) => string; elapsed: (s: number) => string; abort: string; aborting: string; }; mark: { yes: string; no: string; }; breadcrumb: string; stepper: { label: string; done: string; now: string; error: string; todo: string; }; prevNext: { label: string; prev: string; next: string; of: (value: number, total: number) => string; }; footer: { label: string; }; userMenu: string; price: { won: (value: number) => string; }; quote: { gone: string; }; format: { number: (v: number) => string; }; }"
     useCrumbLast:
       entry: "."
       source: "components/nav/Breadcrumb.tsx"
@@ -3453,7 +3458,7 @@ x-kui:
       source: "components/layout/page-vars.ts"
       signature: ["(ref: RefObject<HTMLElement | null>) => void"]
     useInstantSearch:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-instant-search.ts"
       signature:
         - "<T>({ rows, total, size, currentQ, localMatch, onServer, }: { rows: T[]; total: number; size: number; currentQ: string | undefined; localMatch: ((row: T, q: string) => boolean) | null; onServer: (q: string) => void; }) => { rows: T[]; total: number; localQ: string; onInput: (q: string) => void; cancel: () => void; }"
@@ -3467,7 +3472,7 @@ x-kui:
       source: "components/table/LineCard.tsx"
       signature: ["() => { isBusy: boolean; name: string; }"]
     useListQuery:
-      entry: "./next"
+      entry: "./app/next"
       source: "components/next/use-list-query.tsx"
       signature:
         - "({ history, searchKey, ...options }?: ListQueryOptions) => { pathname: string; params: ReadonlyURLSearchParams; isPending: boolean; hrefWith: (changes: QueryChanges, o?: { keepPage?: boolean; }) => string; set: (changes: QueryChanges, o?: { keepPage?: boolean; history?: \"replace\" | \"push\"; }) => void; refresh: () => void; }"
@@ -3489,7 +3494,7 @@ x-kui:
       signature:
         - "(name: PageVar, ref: RefObject<HTMLElement | null>, isActive?: boolean) => void"
     useReady:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-ready.ts"
       signature: ["() => boolean"]
     useReducedMotion:
@@ -3497,7 +3502,7 @@ x-kui:
       source: "components/behavior/use-reduced-motion.ts"
       signature: ["() => boolean"]
     useSave:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-save.ts"
       signature:
         - "<B>({ send, doneMessage, failed, refresh, focus, onReject, }: { send: (body: B, key: string) => Promise<SaveResult>; doneMessage?: string; failed: SaveProblem; refresh?: () => void; focus?: \"field\" | \"summary\"; onReject?: (problem: SaveProblem) => boolean | void; }) => { errors: SaveErrors; setErrors: Dispatch<SetStateAction<SaveErrors>>; isPending: boolean; result: SaveNotice | null; setResult: Dispatch<SetStateAction<SaveNotice | null>>; run: (form: HTMLFormElement | null, read: (errs: SaveErrors) => B, afterOk?: () => void) => Promise<void>; }"
@@ -3506,12 +3511,12 @@ x-kui:
       source: "components/core/scope.tsx"
       signature: ["() => ScopeValue"]
     useSearchField:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-instant-search.ts"
       signature:
         - "(urlField: string | undefined, all?: string) => { value: string; field: string | undefined; patch: (f?: string) => { field: string | null; }; change: (f: string, q: string, go: (p: { q: string; field: string | null; }) => void) => void; }"
     useSearchText:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/use-search-text.ts"
       signature:
         - "({ value, field, onInstant, debounceMs, }: { value: string | undefined; field?: string; onInstant?: (q: string, field: string) => void; debounceMs?: number; }) => { text: string; inputRef: RefObject<HTMLInputElement | null>; onChange: (v: string) => void; onCompositionEnd: (e: { currentTarget: { value: string; }; }) => void; flush: () => void; changeField: (next: string) => void; clear: () => void; cancel: (q?: string) => void; }"
@@ -3569,7 +3574,7 @@ x-kui:
       source: "components/input/date-text.ts"
       signature: ["(iso: string | null | undefined) => string"]
     fieldsOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/forms.ts"
       signature: ["(form: HTMLFormElement) => (name: string) => string"]
     firstGrapheme:
@@ -3582,7 +3587,7 @@ x-kui:
       signature:
         - "(v: number, { min, max, step }: { min: number; max?: number; step: number; }, to?: \"near\" | \"up\" | \"down\") => number"
     focusFirstError:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/forms.ts"
       signature: ["(form: HTMLElement | null) => boolean"]
     formatBytes:
@@ -3594,12 +3599,12 @@ x-kui:
       source: "components/theme/generate.ts"
       signature: ["(seed0: string, mode: Mode, off?: Set<Rule>) => Generated"]
     hrefWith:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature:
         - "(path: string, params: QueryRecord | URLSearchParams, changes: QueryChanges, opts?: HrefOptions) => string"
     keepFor:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature:
         - "(params: QueryRecord, name?: string, resetOnChange?: readonly string[]) => Record<string, string>"
@@ -3608,7 +3613,7 @@ x-kui:
       source: "components/behavior/leave-guard-store.ts"
       signature: ["(href: string) => void"]
     listBack:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-back.ts"
       signature:
         - "(raw: string | string[] | undefined, fallback: string, allow?: readonly string[]) => string"
@@ -3622,15 +3627,15 @@ x-kui:
       source: "components/copy/copy-context.tsx"
       signature: ["(over: CopyOverrides, base?: Copy) => Copy"]
     one:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(v: string | string[] | undefined) => string | undefined"]
     pageCountOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(page: { total: number; size: number; }) => number"]
     pageOf:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-query.ts"
       signature: ["(params: QueryRecord, key?: string) => number"]
     pageWindow:
@@ -3662,7 +3667,7 @@ x-kui:
       source: "components/input/date-text.ts"
       signature: ["(text: string | null | undefined) => string"]
     withFrom:
-      entry: "."
+      entry: "./app"
       source: "components/behavior/list-back.ts"
       signature: ["(href: string, path: string, query: string) => string"]
 x-kui-tokens:
@@ -3730,6 +3735,17 @@ x-kui-tokens:
     - "--kui-space-7"
     - "--kui-space-8"
     - "--kui-space-9"
+  motion:
+    - "--kui-motion-fast-01"
+    - "--kui-motion-fast-02"
+    - "--kui-motion-moderate-01"
+    - "--kui-motion-moderate-02"
+    - "--kui-motion-slow-01"
+    - "--kui-motion-slow-02"
+    - "--kui-ease-out"
+    - "--kui-ease-out-quad"
+    - "--kui-ease-out-css"
+    - "--kui-ease-enter"
   runtime:
     source: "components/styles/tokens.css"
     names:

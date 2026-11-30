@@ -2,7 +2,7 @@
 // t = { page, engine, base, open(질의), $, rect, css, eq, ok, near, … } · 기다림은 조건으로: box · still · frames · settledScroll · scrolledTo(시각을 세지 않는다 — scripts/check-test-waits.mjs가 꼴 넷을 막는다)
 import { isDeepStrictEqual } from "node:util"
 
-import { DENSITIES, SIZE } from "../components/tokens/source.mjs"
+import { DENSITIES, EASE, MOTION, SIZE } from "../components/tokens/source.mjs"
 
 export class Fail extends Error {}
 
@@ -18,6 +18,16 @@ export const SZ = Object.fromEntries(
     Object.fromEntries(Object.entries(SIZE).map(([n, v]) => [n, v[i]])),
   ])
 )
+/** 움직임 토큰(W2 D2 51) — 시간은 계산된 값의 꼴(「0.15s」), 곡선은 「cubic-bezier(0, 0, 0.2, 1)」. 시험에 수를 따로 적지 않는다 */
+export const motionS = (k) => `${MOTION[k] / 1000}s`
+export const motionMs = (k) => MOTION[k]
+export const ease = (k) => `cubic-bezier(${EASE[k].join(", ")})`
+/** 곡선 글 → 네 수(빌드의 CSS 줄임이 「0.2」를 「.2」로 쓰고 엔진마다 띄어 씀이 달라 글로 견주지 않는다) — easeOf(글)과 EASE 원본을 견준다 */
+export const easeOf = (s) =>
+  String(s)
+    .match(/-?(?:\d+\.?\d*|\.\d+)/g)
+    ?.map(Number) ?? []
+export const easeNums = (k) => EASE[k]
 /** 머리글(80) · 상단바 안쪽 높이 — 60:160 「--c-h + --gut + --k」 · 내리면 「--c-h + --k」 */
 export const headerH = (d = "compact") => SZ[d]["c-h"] + SZ[d].gut + K[d]
 export const headerThinH = (d = "compact") => SZ[d]["c-h"] + K[d]

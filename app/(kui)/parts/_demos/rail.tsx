@@ -1,7 +1,14 @@
 "use client"
 
-import { useState } from "react"
-import { Button, Photo, Price, Rail, StatusBadge } from "kriedombu-ui"
+import { useCallback, useLayoutEffect, useRef, useState } from "react"
+import {
+  Button,
+  Photo,
+  Price,
+  Rail,
+  StatusBadge,
+  useReducedMotion,
+} from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
 import { SHOTS } from "./_photos"
@@ -94,8 +101,73 @@ const boxes = (n: number) =>
     </a>
   ))
 
+/** 토큰 하나(--kui-motion-* · --kui-ease-*)를 그 요소에서 읽는다 — 시간은 ms 수로 */
+const token = (el: Element, name: string) =>
+  getComputedStyle(el).getPropertyValue(name).trim()
+const ms = (v: string) => parseFloat(v) * (v.endsWith("ms") ? 1 : 1000)
+
+/**
+ * 견본의 접고 펼치기(부품 아님) — 접힌 동안은 display: none(폭 0 — 레일이 폭 0에서 시작하는 시험 자리). 펼칠 때 · 접을 때 높이 · 투명도가
+ * 51 펼침과 같은 움직임(150ms · 높이 --ease-out-quad · 투명도 --ease-out — 토큰 --kui-motion-moderate-01 · W2 D2 91). 움직임 줄이기면 바로
+ */
+function FoldBox({
+  phase,
+  onClosed,
+  children,
+}: {
+  phase: "closed" | "open" | "closing"
+  onClosed: () => void
+  children: React.ReactNode
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const seen = useRef(phase)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const was = seen.current
+    seen.current = phase
+    if (!el || was === phase) return
+    // 하던 움직임은 지운다(끝 처리 없이) — 접는 중에 다시 펼치면 펼침만 남게
+    for (const x of el.getAnimations()) x.cancel()
+    el.style.overflow = ""
+    if (
+      phase === "closed" ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return
+    const h = `${el.scrollHeight}px`
+    const timing = {
+      duration: ms(token(el, "--kui-motion-moderate-01")),
+      easing: token(el, "--kui-ease-out-quad"),
+    }
+    const fade = {
+      duration: timing.duration,
+      easing: token(el, "--kui-ease-out"),
+    }
+    const opening = phase === "open"
+    el.style.overflow = "clip"
+    const a = el.animate({ height: opening ? ["0px", h] : [h, "0px"] }, timing)
+    el.animate({ opacity: opening ? [0, 1] : [1, 0] }, fade)
+    a.onfinish = () => {
+      el.style.overflow = ""
+      if (!opening) onClosed()
+    }
+  }, [phase, onClosed])
+  return (
+    <div
+      ref={ref}
+      data-testid="fold"
+      style={{ display: phase === "closed" ? "none" : "block" }}
+    >
+      {children}
+    </div>
+  )
+}
+
 export default function RailDemo() {
-  const [open, setOpen] = useState(false)
+  const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed")
+  const reduced = useReducedMotion()
+  const open = phase === "open"
+  const closed = useCallback(() => setPhase("closed"), [])
   return (
     <>
       <Section id="twelve" title="열두 장 — 머리 단추 · 점">
@@ -152,19 +224,24 @@ export default function RailDemo() {
           {cards(12)}
         </Rail>
       </Section>
-      <Section id="fold" title="접힌 안(폭 0)에서 시작">
+      <Section
+        id="fold"
+        title="접힌 안(폭 0)에서 시작 — 접고 펼침 150ms(51 펼침과 같은 움직임 · W2 D2 91)"
+      >
         <Button
           variant="outline"
           data-testid="fold-open"
-          onPress={() => setOpen((v) => !v)}
+          onPress={() =>
+            setPhase(open ? (reduced ? "closed" : "closing") : "open")
+          }
         >
           {open ? "접기" : "펼치기"}
         </Button>
-        <div data-testid="fold" style={{ display: open ? "block" : "none" }}>
+        <FoldBox phase={phase} onClosed={closed}>
           <Rail data-testid="rfold" title="접힌 줄">
             {cards(12)}
           </Rail>
-        </div>
+        </FoldBox>
       </Section>
       <Section id="many" title="많음 — 점이 20을 넘음">
         <Rail data-testid="rmany" title="많은 칸">

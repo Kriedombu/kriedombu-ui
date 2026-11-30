@@ -15,11 +15,8 @@ import {
   StickyHeader,
   ThemeToggle,
 } from "kriedombu-ui"
-import {
-  BackForwardRefresh,
-  NextNavLocation,
-  ScrollTop,
-} from "kriedombu-ui/next"
+import { NextNavLocation, ScrollTop } from "kriedombu-ui/next"
+import { BackForwardRefresh } from "kriedombu-ui/app/next"
 
 import { copy } from "@/lib/screens/copy"
 

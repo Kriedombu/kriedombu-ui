@@ -82,9 +82,19 @@ export default function StepperDemo() {
           />
         </div>
       </Section>
-      <Section id="move" title="지금 단계가 옮겨 감">
+      <Section
+        id="move"
+        title="지금 단계가 옮겨 감 — 막대가 늘고 줆 0.3초(W2 D2 79)"
+      >
         <Stepper data-testid="move" label="옮기는 진행 단계" steps={moving} />
         <div className="demo-row">
+          <Button
+            variant="outline"
+            data-testid="prev"
+            onPress={() => setAt((v) => Math.max(v - 1, 0))}
+          >
+            이전 단계
+          </Button>
           <Button
             variant="outline"
             data-testid="next"

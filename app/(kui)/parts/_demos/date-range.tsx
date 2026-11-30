@@ -5,9 +5,9 @@ import {
   Button,
   DateRange,
   dateRangeText,
-  focusFirstError,
   type DateRangeValue,
 } from "kriedombu-ui"
+import { focusFirstError } from "kriedombu-ui/app"
 
 import { KO60, Section } from "./_section"
 
