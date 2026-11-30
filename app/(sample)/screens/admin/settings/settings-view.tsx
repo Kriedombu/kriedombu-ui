@@ -46,14 +46,7 @@ export function SettingsView({
   const save =
     (section: string) =>
     async (values: Record<string, string>, { key }: { key: string }) =>
-      toSave(
-        await post(
-          `/admin/settings/${section}`,
-          { values, version: data.version },
-          key,
-          state
-        )
-      )
+      toSave(await post(`/admin/settings/${section}`, { values }, key, state))
   const toggle = (k: "order" | "ad") => async (v: boolean) => {
     setNotify((n) => ({ ...n, [k]: v }))
     const body = { key: k, value: v }

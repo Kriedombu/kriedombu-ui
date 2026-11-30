@@ -95,7 +95,7 @@ export function OrderDetailView({
     running.current = true
     setBusy(true)
     setNotice(null)
-    const body = { version: o.version }
+    const body = {}
     const r = await post<
       Order & { warning?: { title: string; detail?: string } }
     >(
@@ -191,7 +191,7 @@ export function OrderDetailView({
           toSave(
             await post(
               `/admin/orders/${o.id}/memo`,
-              { memo: v.memo ?? "", phone: v.phone ?? "", version: o.version },
+              { memo: v.memo ?? "", phone: v.phone ?? "" },
               key,
               state
             )

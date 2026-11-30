@@ -1,6 +1,5 @@
 // 부품 동작 판정 표(docs/판정-표.json)를 읽어 도는 시험 — 첫 일 3절 8 「요청(동작) → 기대 · 사본 · 묶음 두 곳에서 같은 결과」
 // 줄 하나 = 부품 × 갈래(가장자리 · 동시 요청 · 시간 · 기준 주소) × 요청 → 기대. 「해당 없음」 · 「결정 97로 뺌」 · 「W4a」 줄은 시험 없이 자리만
-// 「재는곳」 줄은 브라우저 밖(node)에서 재는 줄 — 값 「check:이름 N절」이 그 스크립트의 「── N.」 절을 가리키고, 그 절 머리에 줄 id(부품 쪽/갈래 번호)가 있어야 한다(꼴 검사)
 // 시험 칸(줄.시험)의 꼴 — 사람이 읽는 「요청」 · 「기대」를 기계가 하는 말로 옮긴 것:
 //   쪽: 부품 쪽 slug(없으면 줄.부품.쪽) · 열기: 주소 질의({ density, theme, … }) · 폭 · 높이: 화면 크기 · 움직임: "reduce" · 언어: 브라우저 로캘(기본 ko-KR)
 //   시각: ISO — 열기 전에 브라우저 시계를 그 시각으로 심고 연 뒤 멈춘다(page.clock — 멈춰열기면 열기 전에 멈춤) · 고정시각: ISO — Date만 그 시각(setFixedTime)
@@ -345,24 +344,6 @@ export async function runRow(t, row) {
   return seen
 }
 
-/** 「재는곳」(check:이름 N절)이 실물을 가리키는가 — 틀리면 까닭, 맞으면 null */
-function elsewhere(r) {
-  const m = /^(check:[\w-]+) (\d+)절$/.exec(r.재는곳 ?? "")
-  if (!m) return `꼴이 「check:이름 N절」이 아님(${r.재는곳})`
-  const root = path.resolve(import.meta.dirname, "..")
-  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
-  const file = /^node (scripts\/[\w./-]+\.mjs)$/.exec(pkg.scripts?.[m[1]] ?? "")
-  if (!file) return `${m[1]}이 package.json에 node 스크립트로 없음`
-  const head = readFileSync(path.join(root, file[1]), "utf8")
-    .split("\n")
-    .find((l) => l.startsWith(`// ── ${m[2]}. `))
-  if (!head) return `${file[1]}에 「── ${m[2]}.」 절이 없음`
-  const [slug, no] = r.id.split("/")
-  if (!head.includes(`${slug}/`) || !head.includes(no))
-    return `${file[1]} ${m[2]}절 머리에 ${r.id}가 없음`
-  return null
-}
-
 /** 표의 꼴 검사 — 시험 전에(빠진 칸 · 모르는 갈래 · 부품 × 갈래의 빈칸) */
 export function checkShape(table, parts, cover = parts) {
   const errors = []
@@ -378,17 +359,11 @@ export function checkShape(table, parts, cover = parts) {
       errors.push(`${where} — 부품(번호 · 이름 · 쪽) 빠짐`)
     for (const k of ["요청", "기대", "근거"])
       if (!r[k]) errors.push(`${where} — ${k} 빠짐`)
-    const marks = ["시험", "해당없음", "뺌", "자리", "재는곳"].filter(
-      (k) => k in r
-    )
+    const marks = ["시험", "해당없음", "뺌", "자리"].filter((k) => k in r)
     if (marks.length !== 1)
       errors.push(
-        `${where} — 시험 · 해당없음 · 뺌 · 자리 · 재는곳 가운데 하나만(지금 ${marks.join(" · ") || "없음"})`
+        `${where} — 시험 · 해당없음 · 뺌 · 자리 가운데 하나만(지금 ${marks.join(" · ") || "없음"})`
       )
-    if ("재는곳" in r) {
-      const bad = elsewhere(r)
-      if (bad) errors.push(`${where} — 재는곳 ${bad}`)
-    }
     if (r.시험 && !r.시험.보기?.length) errors.push(`${where} — 보기 없음`)
   }
   // 부품 쪽마다 갈래 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 줄로

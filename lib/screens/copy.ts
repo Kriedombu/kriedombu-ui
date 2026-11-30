@@ -50,21 +50,9 @@ export const copy = {
       title: "요청을 처리하지 못했습니다",
       detail: "새로고침한 뒤 다시 시도해 주십시오.",
     },
-    keyReused: {
-      title: "같은 요청 번호를 다른 내용에 썼습니다",
-      detail: "새로고침한 뒤 다시 시도해 주십시오.",
-    },
-    missingKey: {
-      title: "요청 번호가 없습니다",
-      detail: "새로고침한 뒤 다시 시도해 주십시오.",
-    },
     badBody: {
       title: "요청을 읽지 못했습니다",
       detail: "입력한 내용을 확인한 뒤 다시 시도해 주십시오.",
-    },
-    changed: {
-      title: "다른 사람이 먼저 변경했습니다",
-      detail: "새로고침해 바뀐 내용을 확인한 뒤 다시 시도해 주십시오.",
     },
     forbidden: {
       title: "권한이 없습니다",

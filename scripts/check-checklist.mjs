@@ -104,9 +104,8 @@ function resolve(ref, where) {
       fail(
         `${where} — 판정 줄 ${ref.판정}은 「${r.기대.slice(0, 12)}…」라 잰 것이 아님`
       )
-    // 「재는곳」 줄은 브라우저 밖(node)에서 잰다 — 그 스크립트 절의 이름으로 적는다
     return {
-      글: `${r.재는곳 ? `${r.재는곳} 판정 ${ref.판정}` : `check:judgement ${ref.판정}`} 「${r.요청.slice(0, 40)}」`,
+      글: `check:judgement ${ref.판정} 「${r.요청.slice(0, 40)}」`,
       자리: `${jFile}:${at + 1}`,
     }
   }

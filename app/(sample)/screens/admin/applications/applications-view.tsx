@@ -65,14 +65,7 @@ function Detail({
   const save = useSave<Record<string, string>>({
     failed: c.failed,
     send: async (body, key) =>
-      toSave(
-        await post(
-          `/admin/applications/${item.id}`,
-          { ...body, version: item.version },
-          key,
-          state
-        )
-      ),
+      toSave(await post(`/admin/applications/${item.id}`, body, key, state)),
     onReject: (p) => p.code === "INVALID",
   })
   return (

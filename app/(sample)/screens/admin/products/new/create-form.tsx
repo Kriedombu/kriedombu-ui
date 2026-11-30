@@ -68,8 +68,6 @@ function Photos({
       return { ok: true, images: toImages(r.data), cover: r.data.cover }
     }
     const p = { title: r.problem.title, detail: r.problem.detail }
-    if (r.status === 409 && r.problem.code === "CHANGED")
-      return { ok: false, conflict: p }
     if (isRetryable(r)) return { ok: false, unsure: p }
     return { ok: false, problem: p, canRetry: false }
   }
@@ -97,7 +95,7 @@ function Photos({
         for (const k of ch.base.filter((x) => !ch.keys.includes(x))) {
           const r = await post<PhotoSet>(
             `/admin/photos/${k}/delete`,
-            { version: cur.version },
+            {},
             keyOf(),
             state
           )
@@ -114,7 +112,7 @@ function Photos({
         return done(
           await post<PhotoSet>(
             "/admin/photos/arrange",
-            { order: ch.keys, cover: ch.cover, version: cur.version },
+            { order: ch.keys, cover: ch.cover },
             keyOf(),
             state
           )

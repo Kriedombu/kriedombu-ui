@@ -120,14 +120,7 @@ function Score({
   const save = useSave<{ value: number; note: string }>({
     failed: c.failed,
     send: async (body, key) =>
-      toSave(
-        await post(
-          `/admin/reviews/${review.id}/score`,
-          { ...body, version: review.version },
-          key,
-          state
-        )
-      ),
+      toSave(await post(`/admin/reviews/${review.id}/score`, body, key, state)),
     onReject: (p) => p.code === "INVALID",
   })
   return (
