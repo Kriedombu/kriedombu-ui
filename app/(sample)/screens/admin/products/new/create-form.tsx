@@ -10,9 +10,9 @@ import {
   Button,
   ButtonGroup,
   ButtonLink,
-  Columns,
   ErrorSummary,
   Field,
+  FormSection,
   PageHead,
   Panel,
   PhotoManager,
@@ -211,11 +211,12 @@ export function CreateForm({
   }))
   const basic = (
     <Panel title={c.basic} headingLevel={2} data-testid="basic">
-      <Columns kind="field">
+      <FormSection>
         <Field
           id="create-name"
           label={c.name}
           name="name"
+          width="half"
           isRequired
           isPending={save.isPending}
           errorMessage={save.errors.name}
@@ -224,6 +225,7 @@ export function CreateForm({
           id="create-code"
           label={c.code}
           name="code"
+          width="quarter"
           description={c.codeHelp}
           isRequired
           isPending={save.isPending}
@@ -235,15 +237,16 @@ export function CreateForm({
           name="category"
           options={c.categories}
           defaultValue="box"
+          width="quarter"
           isPending={save.isPending}
         />
-      </Columns>
-      <TextArea
-        id="create-description"
-        label={c.description2}
-        name="description"
-        isPending={save.isPending}
-      />
+        <TextArea
+          id="create-description"
+          label={c.description2}
+          name="description"
+          isPending={save.isPending}
+        />
+      </FormSection>
     </Panel>
   )
   const sale = (
@@ -253,7 +256,7 @@ export function CreateForm({
         label={c.price}
         name="price"
         unit="원"
-        width="short"
+        width="quarter"
         isRequired
         isPending={save.isPending}
         errorMessage={save.errors.price}

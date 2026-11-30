@@ -174,6 +174,7 @@ export function OrderDetailView({
               label={c.phone}
               name="phone"
               type="tel"
+              width="half"
               defaultValue={o.phone}
               isPending={isPending}
               errorMessage={errors.phone}

@@ -408,15 +408,41 @@
     width: fit-content;
     max-width: 100%;
   }
-  /* 칸 종류별 최대 폭(명세 20 0-8 · 10 31 — W2 판정 8). 글 칸(input.css)과 같은 값 */
-  .kui-select[data-width="short"] {
-    max-width: 224px;
+  /* 칸 폭 1/2 · 1/4(명세 20 0-1 · 10 31 — W2 판정 5-1). 글 칸(input.css)과 같은 식 — 틈 --k를 넣고 셈 · 부모 400 아래는 1/1 */
+  .kui-select[data-width="half"] {
+    width: max(
+      calc((100% - var(--kui-k)) / 2),
+      min(100%, calc((400px - 100%) * 999))
+    );
   }
-  .kui-select[data-width="medium"] {
-    max-width: 320px;
+  .kui-select[data-width="quarter"] {
+    width: max(
+      calc((100% - 3 * var(--kui-k)) / 4),
+      min(100%, calc((400px - 100%) * 999))
+    );
   }
-  .kui-select[data-width="long"] {
-    max-width: 480px;
+  /* 폼 칸 묶음 안에서는 두 칸 · 한 칸(글 칸과 같은 규칙 — input.css 폼 틀) */
+  .kui-form > .kui-select[data-width="half"],
+  .kui-form-section > .kui-select[data-width="half"],
+  .kui-edit-fields > .kui-select[data-width="half"] {
+    grid-column: span 2;
+    width: auto;
+  }
+  .kui-form > .kui-select[data-width="quarter"],
+  .kui-form-section > .kui-select[data-width="quarter"],
+  .kui-edit-fields > .kui-select[data-width="quarter"] {
+    grid-column: span 1;
+    width: auto;
+  }
+  @container kui-fields (max-width: 399.98px) {
+    .kui-form > .kui-select[data-width="half"],
+    .kui-form-section > .kui-select[data-width="half"],
+    .kui-edit-fields > .kui-select[data-width="half"],
+    .kui-form > .kui-select[data-width="quarter"],
+    .kui-form-section > .kui-select[data-width="quarter"],
+    .kui-edit-fields > .kui-select[data-width="quarter"] {
+      grid-column: 1 / -1;
+    }
   }
   .kui-select-trigger,
   .kui-combo-field {
@@ -810,7 +836,7 @@
   }
 
   /* ── 36 필터 줄 · 필터 단추 · 왼쪽 필터 칸 · 서랍 */
-  /* 필터 줄은 한 줄을 다 쓰는 도구 줄. 검색 칸은 칸 폭 규칙(명세 20 0-8)의 짧은 값 224에서 보통 글 320까지 — 남는 폭을 다 먹지 않고,
+  /* 필터 줄은 한 줄을 다 쓰는 도구 줄. 검색 칸은 도구 줄 값 224에서 320까지(명세 10 36 — 칸 폭 1/1 · 1/2 · 1/4와 따로) — 남는 폭을 다 먹지 않고,
      부모가 「검색 224 + 필터 단추 + 정렬」을 담는 동안 한 줄(W2 판정 2-6). 부모 400 아래(폰)는 어느 도구 줄도 한 줄이 못 되어 검색이 한 줄 꽉 */
   .kui-filter-bar {
     container: kui / inline-size;

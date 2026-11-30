@@ -2911,7 +2911,7 @@ x-kui:
         onChange: { type: "(value: string | null) => void", required: false }
         placeholder: { type: "string", required: false }
         emptyOption: { type: "string", required: false }
-        width: { type: "\"fit\" | Exclude<FieldWidth, \"multiline\">", required: false }
+        width: { type: "\"fit\" | FieldWidth", required: false }
     SetCrumb:
       entry: "."
       source: "components/nav/Breadcrumb.tsx"

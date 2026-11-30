@@ -133,7 +133,7 @@ export function SettingsView({
               <Field
                 label={c.name}
                 name="name"
-                width="medium"
+                width="half"
                 defaultValue={data.manager.name}
                 isRequired
                 isPending={isPending}
@@ -143,7 +143,7 @@ export function SettingsView({
                 label={c.phone}
                 name="phone"
                 type="tel"
-                width="medium"
+                width="half"
                 defaultValue={data.manager.phone}
                 isPending={isPending}
                 errorMessage={errors.phone}
@@ -165,7 +165,7 @@ export function SettingsView({
               <Field
                 label={c.companyName}
                 name="name"
-                width="long"
+                width="half"
                 defaultValue={data.company.name}
                 isPending={isPending}
                 errorMessage={errors.name}
@@ -173,7 +173,7 @@ export function SettingsView({
               <Field
                 label={c.bizNo}
                 name="bizNo"
-                width="short"
+                width="half"
                 defaultValue={data.company.bizNo}
                 isRequired
                 isPending={isPending}

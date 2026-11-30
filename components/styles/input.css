@@ -107,18 +107,20 @@
     width: 100%;
     min-width: 0;
   }
-  /* 칸 종류별 최대 폭(명세 20 0-8 — W2 판정 8). 폭은 100%라 부모가 더 좁으면 부모 폭. Select(31)는 choice.css에 같은 값 */
-  .kui-field[data-width="short"] {
-    max-width: 224px;
+  /* 칸 폭 — 부모 안쪽 폭의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1 「대런 어드민처럼 전체 길이 1/1 1/2 1/4」). Select(31)는 choice.css에 같은 식.
+     칸 사이 틈 --k를 넣고 셈한다 — 1/2 = (100% − k) / 2 · 1/4 = (100% − 3k) / 4라 틈 --k로 나란히 두면 1/2 둘 · 1/4 넷 · 1/2 + 1/4 둘이 꼭 한 줄(대런 격자 gap 포함과 같음).
+     부모가 400 아래(폰)면 1/1 — 두 번째 항이 그때만 100%가 된다(부모 폭 기준 전환 · 컨테이너 없이도 됨 · GOV.UK 폭 클래스는 좁은 화면에서 100%) */
+  .kui-field[data-width="half"] {
+    width: max(
+      calc((100% - var(--kui-k)) / 2),
+      min(100%, calc((400px - 100%) * 999))
+    );
   }
-  .kui-field[data-width="medium"] {
-    max-width: 320px;
-  }
-  .kui-field[data-width="long"] {
-    max-width: 480px;
-  }
-  .kui-field[data-width="multiline"] {
-    max-width: 640px;
+  .kui-field[data-width="quarter"] {
+    width: max(
+      calc((100% - 3 * var(--kui-k)) / 4),
+      min(100%, calc((400px - 100%) * 999))
+    );
   }
   .kui-box {
     box-sizing: border-box;
@@ -1252,18 +1254,47 @@
     cursor: default;
   }
 
-  /* 폼 틀(0-5) — 칸 사이와 단추 앞은 --k(05 폼 간격 1A) */
+  /* 폼 틀(0-5) — 칸 사이와 단추 앞은 --k(05 폼 간격 1A).
+     폼 칸 묶음(폼 틀 · 폼 묶음 · 53 칸 자리)은 네 칸 격자(사이 --k) — 아이는 모두 한 줄을 다 쓰고, 칸 폭 half · quarter만 두 칸 · 한 칸을 차지해
+     이어진 칸이 나란히 선다(대런 어드민 grid sm:grid-cols-2 + col-span-2와 같은 꼴 · W2 판정 5-1). 묶음이 400 아래면 모두 한 줄(1/1) */
   .kui-form,
   .kui-form-section {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
     gap: var(--kui-k);
     width: 100%;
     min-width: 0;
   }
   .kui-form {
-    container: kui / inline-size;
+    container: kui kui-fields / inline-size;
     margin: 0;
+  }
+  .kui-form-section {
+    container: kui-fields / inline-size;
+  }
+  :where(.kui-form, .kui-form-section, .kui-edit-fields) > * {
+    grid-column: 1 / -1;
+  }
+  /* 칸 폭 half · quarter는 두 칸 · 한 칸(폭은 그 칸을 채움 — 비율 식은 묶음 밖에서만). 선택 칸(31)은 choice.css에 같은 규칙 */
+  .kui-form > .kui-field[data-width="half"],
+  .kui-form-section > .kui-field[data-width="half"],
+  .kui-edit-fields > .kui-field[data-width="half"] {
+    grid-column: span 2;
+    width: auto;
+  }
+  .kui-form > .kui-field[data-width="quarter"],
+  .kui-form-section > .kui-field[data-width="quarter"],
+  .kui-edit-fields > .kui-field[data-width="quarter"] {
+    grid-column: span 1;
+    width: auto;
+  }
+  @container kui-fields (max-width: 399.98px) {
+    .kui-form > .kui-field[data-width],
+    .kui-form-section > .kui-field[data-width],
+    .kui-edit-fields > .kui-field[data-width] {
+      grid-column: 1 / -1;
+    }
   }
   .kui-form-notice:empty {
     position: absolute;

@@ -275,7 +275,7 @@ export const columnsOf = (t, sel) =>
     return tops.filter((v) => v === tops[0]).length
   })
 
-/** 이름표가 label인 칸의 폭과 그 칸이 놓인 자리(부모 안쪽 폭) — 칸 종류별 최대 폭(20 0-8 · W2 판정 8) 시험 */
+/** 이름표가 label인 칸의 폭과 그 칸이 놓인 자리(부모 안쪽 폭) · 칸 폭 속성 · 틈 --k — 칸 폭 1/1 · 1/2 · 1/4(20 0-1 · W2 판정 5-1) 시험 */
 export const fieldWidth = (t, scope, label) =>
   t.page
     .locator(scope)
@@ -289,12 +289,39 @@ export const fieldWidth = (t, scope, label) =>
       if (!f) return null
       const p = f.parentElement
       const ps = getComputedStyle(p)
+      const b = f.getBoundingClientRect()
       return {
-        w: f.getBoundingClientRect().width,
+        w: b.width,
+        top: b.top,
+        left: b.left,
+        right: b.right,
         slot:
           p.clientWidth -
           parseFloat(ps.paddingLeft) -
           parseFloat(ps.paddingRight),
+        width: f.getAttribute("data-width") ?? "full",
+        k: parseFloat(getComputedStyle(f).getPropertyValue("--kui-k")),
         tag: f.querySelector("textarea, input:not([type=hidden])")?.tagName,
+        // 한 줄 칸의 값이 칸 안에 다 보이는지(넘치면 글이 칸 안에서 밀림) — 칸 폭을 고른 까닭이 값 길이라서
+        over: (() => {
+          const i = f.querySelector("input:not([type=hidden])")
+          return i ? i.scrollWidth - i.clientWidth : 0
+        })(),
       }
     }, label)
+
+/** 칸 폭이 부모(자리) 안쪽 폭의 1/1 · 1/2 · 1/4인지 — 틈 --k를 넣고 셈 · 자리가 400 아래면 1/1(20 0-1 · W2 판정 5-1) */
+export function checkWidth(t, f, want, at) {
+  t.ok(f, `${at} 칸이 있음`)
+  t.eq(f.width, want, `${at} 칸 폭 속성`)
+  const w =
+    f.slot < 400
+      ? f.slot
+      : want === "half"
+        ? (f.slot - f.k) / 2
+        : want === "quarter"
+          ? (f.slot - 3 * f.k) / 4
+          : f.slot
+  t.near(f.w, w, 0.5, `${at} 폭(자리 ${f.slot} · ${want})`)
+  t.ok(f.over <= 0, `${at} 값이 칸 안(넘침 ${f.over})`)
+}

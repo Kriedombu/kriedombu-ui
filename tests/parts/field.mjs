@@ -521,23 +521,43 @@ export default [
           "aria-label만 있는 칸의 이름"
         )
       },
-      "W2 판정 8 칸 종류별 최대 폭 — short 224 · medium 320 · long 480 · multiline 640 · 기본 꽉 참 · 좁은 부모는 부모 폭(20:20)":
+      "W2 판정 5-1 칸 폭 — full 1/1 · half (부모 − --k) ÷ 2 · quarter (부모 − 3 --k) ÷ 4 · 칸 상자도 같은 폭 · 부모 400 아래 1/1 · 세 밀도":
         async (t) => {
-          for (const w of [1280, 360]) {
-            await t.page.setViewportSize({ width: w, height: 900 })
-            await t.open()
+          // 부모 안쪽 폭 대비 — 틈 --k를 넣고 셈한 비율(20 0-1). 부모가 400 아래면 1/1
+          const want = (box, k, w) =>
+            box < 400
+              ? box
+              : w === "half"
+                ? (box - k) / 2
+                : w === "quarter"
+                  ? (box - 3 * k) / 4
+                  : box
+          for (const [vw, d] of [
+            [1280, "compact"],
+            [1280, "regular"],
+            [1280, "roomy"],
+            [360, "compact"],
+          ]) {
+            await t.page.setViewportSize({ width: vw, height: 900 })
+            await t.open({ density: d })
+            const k = K[d]
             const box = (await t.rect("@width-box")).w
-            t.eq((await t.rect("@w-full")).w, box, `${w} 기본 꽉 참`)
-            for (const [id, max] of [
-              ["w-short", 224],
-              ["w-medium", 320],
-              ["w-long", 480],
-              ["w-multiline", 640],
-              ["w-amount", 224],
-              ["w-password", 320],
-              ["w-select", 480],
+            t.eq((await t.rect("@w-full")).w, box, `${vw} ${d} 기본 1/1`)
+            for (const [id, w] of [
+              ["w-half", "half"],
+              ["w-quarter", "quarter"],
+              ["w-textarea", "half"],
+              ["w-amount", "quarter"],
+              ["w-password", "half"],
+              ["w-select", "quarter"],
             ]) {
-              t.eq((await t.rect(`@${id}`)).w, Math.min(max, box), `${w} ${id}`)
+              t.eq(
+                await t.$(`@${id}`).getAttribute("data-width"),
+                w,
+                `${id} 속성`
+              )
+              const at = `${vw} ${d} ${id}`
+              t.near((await t.rect(`@${id}`)).w, want(box, k, w), 0.5, at)
               // 칸 상자도 뿌리를 따라 줄어든다(이름표 · 아래 글과 같은 폭)
               const inner = await t
                 .$(`@${id}`)
@@ -549,9 +569,98 @@ export default [
                       )
                       .getBoundingClientRect().width
                 )
-              t.eq(inner, Math.min(max, box), `${w} ${id} 칸 상자`)
+              t.near(inner, want(box, k, w), 0.5, `${at} 칸 상자`)
             }
-            t.eq((await t.rect("@w-narrow")).w, 200, `${w} 좁은 부모`)
+            t.eq((await t.rect("@w-narrow")).w, 200, `${vw} ${d} 좁은 부모 1/1`)
+            // 문턱 — 부모 399는 1/1 · 400은 비율
+            for (const p of [399, 400]) {
+              const half = (await t.rect(`@w-${p}-half`)).w
+              const quarter = (await t.rect(`@w-${p}-quarter`)).w
+              t.near(half, want(p, k, "half"), 0.5, `${d} 부모 ${p} 1/2`)
+              t.near(quarter, want(p, k, "quarter"), 0.5, `${d} 부모 ${p} 1/4`)
+            }
+          }
+        },
+      "W2 판정 5-1 폼 칸 묶음 — 이어진 1/2 둘 · 1/2 + 1/4 둘 · 1/4 넷이 한 줄(틈 --k 포함 끝이 맞음) · 1/1은 한 줄 · 묶음 400 아래 모두 1/1":
+        async (t) => {
+          for (const d of ["compact", "roomy"]) {
+            await t.open({ density: d })
+            const k = K[d]
+            const m = await t.page.evaluate(() => {
+              const r = (id) =>
+                document
+                  .querySelector(`[data-testid="${id}"]`)
+                  .getBoundingClientRect()
+              const g = r("width-grid")
+              const ids = [
+                "g-h1",
+                "g-h2",
+                "g-h3",
+                "g-q1",
+                "g-q2",
+                "g-q3",
+                "g-q4",
+                "g-q5",
+                "g-q6",
+                "g-full",
+                "n-h1",
+                "n-h2",
+                "n-q1",
+              ]
+              return {
+                g: { left: g.left, right: g.right, w: g.width },
+                n: r("width-grid-399").width,
+                f: Object.fromEntries(
+                  ids.map((id) => {
+                    const b = r(id)
+                    return [
+                      id,
+                      { top: b.top, left: b.left, right: b.right, w: b.width },
+                    ]
+                  })
+                ),
+              }
+            })
+            const { g, f } = m
+            const rows = [
+              ["g-h1", "g-h2"],
+              ["g-h3", "g-q1", "g-q2"],
+              ["g-q3", "g-q4", "g-q5", "g-q6"],
+              ["g-full"],
+            ]
+            for (const [i, row] of rows.entries()) {
+              const at = `${d} 줄 ${i + 1}`
+              for (const id of row)
+                t.near(f[id].top, f[row[0]].top, 0.5, `${at} ${id} 같은 줄`)
+              t.near(f[row[0]].left, g.left, 0.5, `${at} 왼쪽 끝`)
+              t.near(
+                f[row.at(-1)].right,
+                g.right,
+                0.5,
+                `${at} 오른쪽 끝(틈 포함)`
+              )
+              for (const [j, id] of row.entries())
+                if (j)
+                  t.near(
+                    f[id].left - f[row[j - 1]].right,
+                    k,
+                    0.5,
+                    `${at} ${id} 앞 틈 --k`
+                  )
+              if (i)
+                t.ok(f[row[0]].top > f[rows[i - 1][0]].top, `${at} 다음 줄`)
+            }
+            t.near(f["g-h1"].w, (g.w - k) / 2, 0.5, `${d} 1/2 폭`)
+            t.near(f["g-q3"].w, (g.w - 3 * k) / 4, 0.5, `${d} 1/4 폭`)
+            t.near(f["g-full"].w, g.w, 0.5, `${d} 1/1 폭`)
+            // 묶음 399 — 모두 한 줄씩 1/1
+            t.near(m.n, 399, 0.5, `${d} 좁은 묶음 399`)
+            for (const id of ["n-h1", "n-h2", "n-q1"])
+              t.near(f[id].w, 399, 0.5, `${d} 좁은 ${id} 1/1`)
+            t.ok(
+              f["n-h2"].top > f["n-h1"].top && f["n-q1"].top > f["n-h2"].top,
+              `${d} 좁은 묶음 세로로`
+            )
           }
         },
     },

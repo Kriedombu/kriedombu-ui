@@ -3,6 +3,7 @@ import {
   addressCheck,
   atParent,
   begin,
+  checkWidth,
   destinationCheck,
   fieldWidth,
   hydrated,
@@ -22,34 +23,51 @@ export default {
   path: "/screens/admin/settings",
   tests: {
     ...stateTests(),
-    "W2 판정 8 칸 폭 — 담당자 이름 · 연락처 320 · 회사 상호 480 · 사업자등록번호 224(판이 좁으면 판 폭 · 20:20)":
+    "W2 판정 5-1 칸 폭 — 담당자 이름 · 연락처 1/2(한 줄) · 회사 상호 · 사업자등록번호 1/2(한 줄 — 1/4는 구역 카드 안 107에 「123-45-67890」이 넘침) · 비밀번호 1/1 · 주소 1/1(칸 자리가 400 아래면 1/1 · 20 0-1)":
       async (t) => {
         await begin(t)
-        await t.open()
-        for (const [id, fields] of [
-          [
-            "manager",
+        for (const w of [1280, 360]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          for (const [id, fields] of [
             [
-              ["이름", 320],
-              ["연락처", 320],
+              "manager",
+              [
+                ["이름", "half"],
+                ["연락처", "half"],
+              ],
             ],
-          ],
-          [
-            "company",
             [
-              ["상호", 480],
-              ["사업자등록번호", 224],
+              "company",
+              [
+                ["상호", "half"],
+                ["사업자등록번호", "half"],
+              ],
             ],
-          ],
-        ]) {
-          await hydrated(t, `${sec(id)} [data-slot="section-edit"]`)
-          await edit(t, id).click()
-          await t.page.locator(`${sec(id)} form`).waitFor()
-          for (const [label, max] of fields) {
-            const f = await fieldWidth(t, `${sec(id)} form`, label)
-            t.eq(f.w, Math.min(max, f.slot), `${id} ${label}`)
+            [
+              "password",
+              [
+                ["지금 비밀번호", "full"],
+                ["새 비밀번호", "full"],
+              ],
+            ],
+          ]) {
+            await t.open()
+            await hydrated(t, `${sec(id)} [data-slot="section-edit"]`)
+            await edit(t, id).click()
+            await t.page.locator(`${sec(id)} form`).waitFor()
+            const got = []
+            for (const [label, want] of fields) {
+              const f = await fieldWidth(t, `${sec(id)} form`, label)
+              checkWidth(t, f, want, `${w} ${id} ${label}`)
+              got.push(f)
+            }
+            if (id !== "password")
+              t.eq(
+                Math.abs(got[1].top - got[0].top) < 0.5,
+                got[0].slot >= 400,
+                `${w} ${id} 두 칸 ${got[0].slot >= 400 ? "한 줄" : "세로(400 아래)"}`
+              )
           }
-          await t.open()
         }
       },
     "UC-화면5-01 부모 759 · 760 — 759 한 열, 760부터 카드 두 열 · 사이 --card-p · 위 맞춤":
@@ -69,7 +87,7 @@ export default {
           "한 열"
         )
       },
-    "UC-화면5-02 · 70 시험 담당자 「수정」 — 그 카드만 커지고 옆 카드의 높이와 자리 그대로 · 나머지 「수정」 잠김":
+    "UC-화면5-02 · 70 시험 담당자 「수정」 — 그 카드만 높이가 바뀌고(칸 둘이 한 줄이면 줄어듦 · W2 판정 5-1) 옆 카드의 높이와 자리 그대로 · 나머지 「수정」 잠김":
       async (t) => {
         await begin(t)
         await t.open()
@@ -78,7 +96,10 @@ export default {
         const m0 = await box(t, sec("manager"))
         await edit(t, "manager").click()
         await t.page.locator(`${sec("manager")} form`).waitFor()
-        t.ok((await box(t, sec("manager"))).height > m0.height, "커짐")
+        t.ok(
+          Math.abs((await box(t, sec("manager"))).height - m0.height) > 0.5,
+          "그 카드 높이가 바뀜(보기 → 폼)"
+        )
         t.eq(await box(t, sec("company")), before, "옆 카드 그대로")
         t.ok(await edit(t, "company").isDisabled(), "잠김")
       },

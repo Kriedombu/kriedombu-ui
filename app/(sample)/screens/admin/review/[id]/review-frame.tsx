@@ -176,19 +176,18 @@ function Score({
           label={c.scoreLabel}
           name="value"
           inputMode="numeric"
-          width="short"
+          width="quarter"
           defaultValue={
             review.score.value === null ? "" : String(review.score.value)
           }
           isPending={save.isPending}
           errorMessage={save.errors.value}
         />
-        {/* 한 줄 평은 여러 줄 칸 · 폭은 짧은 값(224) — W2 판정 8 */}
+        {/* 한 줄 평은 여러 줄 칸 · 폭은 부모 1/1(W2 판정 5-1 — 점수는 1/4) */}
         <TextArea
           label={c.scoreNote}
           name="note"
           rows={3}
-          width="short"
           defaultValue={review.score.note}
           isPending={save.isPending}
         />

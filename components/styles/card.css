@@ -1075,9 +1075,12 @@
     gap: var(--kui-card-p);
     min-width: 0;
   }
+  /* 칸 자리 — 폼 칸 묶음(네 칸 격자 · 칸 폭 half · quarter가 나란히 — input.css 폼 틀 · W2 판정 5-1) */
   .kui-edit-fields {
-    display: flex;
-    flex-direction: column;
+    container: kui-fields / inline-size;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
     gap: var(--kui-k);
     min-width: 0;
   }
