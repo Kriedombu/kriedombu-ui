@@ -191,12 +191,14 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
   },
 ]
 
-/** ⑥ 설치 · 쓰는 법 — 코드 토막(kind: js는 import를 계약과 대조 · css는 @import 자리를 exports와 대조 · sh · text는 대조 없음).
+/** ⑥ 설치 · 쓰는 법 — 코드 토막(lang: 보이는 언어 · kind: js는 import를 계약과 대조 · css는 @import 자리를 exports와 대조 · sh · text는 대조 없음).
  *  D6 설치 시험(빈 Next 앱에 묶음을 설치해 빌드 0)에서 찾은 빈 곳 아홉을 담는다. 같은 토막이 패키지 README.md에도 있어야 한다(check:usage) */
 export const INSTALL: readonly {
   id: string
   title: string
   kind: "js" | "css" | "sh" | "text"
+  /** 코드 블록(121) 왼쪽 위 언어 — README의 같은 토막 울타리(세 역따옴표 + 언어)와 같다(check:usage) */
+  lang: "bash" | "js" | "yaml" | "css" | "tsx"
   note?: string
   code: string
 }[] = [
@@ -204,6 +206,7 @@ export const INSTALL: readonly {
     id: "add",
     title: "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · Tailwind PostCSS",
     kind: "sh",
+    lang: "bash",
     note: "피어는 패키지가 시험한 판 그대로 맞춥니다. 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
     code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5
 pnpm add -D @tailwindcss/postcss@4.3.3`,
@@ -212,12 +215,14 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     id: "postcss",
     title: "2. postcss.config.mjs",
     kind: "text",
+    lang: "js",
     code: `export default { plugins: { "@tailwindcss/postcss": {} } }`,
   },
   {
     id: "one-copy",
     title: "3. react-aria-components 한 벌만 — pnpm-workspace.yaml",
     kind: "text",
+    lang: "yaml",
     note: "새로 설치하면 @heroui/react 3.2.6 → @adobe/react-spectrum 3.47.7 경로로 react-aria-components 1.22.1이 한 벌 더 들어옵니다(두 벌이면 토스트 · 초점 문맥이 갈립니다). 아래를 적은 뒤 node_modules를 지우고 다시 설치합니다.",
     code: `overrides:
   "@adobe/react-spectrum": "3.47.5"`,
@@ -226,6 +231,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     id: "css",
     title: "4. 앱 CSS — 층 → Tailwind → HeroUI → 패키지 → 테마 순서",
     kind: "css",
+    lang: "css",
     code: `@import "kriedombu-ui/layers.css";
 @import "tailwindcss";
 @import "@heroui/styles";
@@ -237,6 +243,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     title:
       "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · NextRouter 한 번 · 글꼴",
     kind: "js",
+    lang: "tsx",
     note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다.",
     code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "./globals.css"
@@ -262,6 +269,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
     id: "parts",
     title: "6. 부품 — 라이브러리 kriedombu-ui",
     kind: "js",
+    lang: "tsx",
     code: `import { Button, Field, FormFrame } from "kriedombu-ui"
 
 <FormFrame aria-label="거래처" onSubmit={save} actions={<Button type="submit">저장</Button>}>
@@ -272,6 +280,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
     id: "client-only",
     title: "7. 붙은 부품은 이름으로 — 서버 컴포넌트에서도",
     kind: "js",
+    lang: "tsx",
     note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점으로 부르는 꼴은 서버 컴포넌트에서 undefined가 됩니다("use client" 파일의 붙은 값). 같은 부품을 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 부르면 됩니다. 옆 메뉴의 줄마다 icon은 필수입니다.',
     code: `import { Home } from "lucide-react"
 import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
@@ -286,6 +295,7 @@ const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon:
     id: "app",
     title: "8. 앱 공용 — kriedombu-ui/app · kriedombu-ui/app/next",
     kind: "js",
+    lang: "tsx",
     code: `import { useSave } from "kriedombu-ui/app"
 import { useListQuery } from "kriedombu-ui/app/next"`,
   },
@@ -293,6 +303,7 @@ import { useListQuery } from "kriedombu-ui/app/next"`,
     id: "theme",
     title: "9. 내 테마 — 씨앗 색 하나로 라이트 · 다크 한 벌",
     kind: "sh",
+    lang: "bash",
     code: `npx kriedombu-ui theme --seed "#2d76c5" > theme.css`,
   },
 ]

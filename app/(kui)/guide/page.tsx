@@ -4,6 +4,7 @@ import Link from "next/link"
 import {
   BulletList,
   Button,
+  CodeBlock,
   Field,
   FormSection,
   NumberList,
@@ -68,8 +69,6 @@ const H3 =
   "m-0 text-[length:var(--kui-s)] leading-[var(--kui-s-lh)] font-semibold"
 const TABLE =
   "w-full border-collapse text-sm [&_td]:border-t [&_td]:border-[var(--separator)] [&_td]:py-1 [&_td]:pe-2 [&_th]:pe-2 [&_th]:pb-1 [&_th]:text-start [&_th]:font-semibold"
-const PRE =
-  "m-0 rounded-[var(--kui-card-r)] border border-[var(--border)] bg-[var(--surface-secondary)] p-3 font-mono text-sm leading-6 whitespace-pre-wrap [overflow-wrap:anywhere]"
 
 const titleOf = (id: string) => SECTIONS.find((s) => s.id === id)!.title
 
@@ -501,9 +500,7 @@ export default function GuidePage() {
           <div key={c.id} className="grid gap-2" data-install={c.id}>
             <h3 className={H3}>{c.title}</h3>
             {c.note && <p className="m-0 text-sm">{c.note}</p>}
-            <pre className={PRE}>
-              <code>{c.code}</code>
-            </pre>
+            <CodeBlock lang={c.lang}>{c.code}</CodeBlock>
           </div>
         ))}
       </Section>

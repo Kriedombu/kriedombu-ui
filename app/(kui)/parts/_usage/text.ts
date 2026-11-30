@@ -1,4 +1,4 @@
-// 쓰는 법 — 글과 값(83-88 · 112 · 118 · 119) · 원문 docs/명세/60-이동-글.md
+// 쓰는 법 — 글과 값(83-88 · 112 · 118 · 119 · 121) · 원문 docs/명세/60-이동-글.md
 import type { Usage } from "../usage.ts"
 
 export const TEXT: Record<string, Usage> = {
@@ -91,7 +91,7 @@ export const TEXT: Record<string, Usage> = {
   },
   "code-kbd": {
     when: "Code — 주문 번호 같은 코드 글 · Kbd — 글쇠 이름",
-    avoid: "긴 코드 덩어리는 앱",
+    avoid: "여러 줄 코드 덩어리는 CodeBlock",
     props: [
       { name: "children", of: "Code", note: "코드 글" },
       { name: "isKorean", of: "Code", note: "한글이 섞인 코드 — 글꼴을 맞춤" },
@@ -101,6 +101,31 @@ export const TEXT: Record<string, Usage> = {
 
 <Code>ORD-20261201-0042</Code>
 <Kbd>Enter</Kbd>`,
+  },
+  "code-block": {
+    when: "설치 명령 · 설정 · 짧은 코드 토막처럼 사람이 그대로 복사해 쓰는 여러 줄 코드 — 왼쪽 위 언어 · 오른쪽 위 복사",
+    avoid:
+      "글 안의 짧은 코드 글은 Code · 바꿔 쓸 값 하나만 복사하면 CopyButton",
+    props: [
+      {
+        name: "children",
+        of: "CodeBlock",
+        note: "코드 — 보이는 글 그대로 복사됨",
+      },
+      {
+        name: "lang",
+        of: "CodeBlock",
+        note: "왼쪽 위 언어 이름(tsx · css · bash …)",
+      },
+      {
+        name: "copyLabel",
+        of: "CodeBlock",
+        note: "복사 단추가 읽는 이름(기본 「<언어> 코드 복사」)",
+      },
+    ],
+    code: `import { CodeBlock } from "kriedombu-ui"
+
+<CodeBlock lang="bash">{"pnpm add kriedombu-ui"}</CodeBlock>`,
   },
   prose: {
     when: "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",

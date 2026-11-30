@@ -277,12 +277,17 @@ export default {
       const got = await t.page
         .locator("[data-install]")
         .evaluateAll((d) =>
-          d.map((x) => [x.dataset.install, x.querySelector("pre").textContent])
+          d.map((x) => [
+            x.dataset.install,
+            x.querySelector('[data-slot="code-block-code"]')?.textContent,
+            x.querySelector('[data-slot="code-block-lang"]')?.textContent,
+            x.querySelectorAll('[data-slot="copy-button"]').length,
+          ])
         )
       t.eq(
         got,
-        INSTALL.map((c) => [c.id, c.code]),
-        "설치 토막"
+        INSTALL.map((c) => [c.id, c.code, c.lang, 1]),
+        "설치 토막 · 언어 · 복사 단추(121 코드 블록)"
       )
       const readme = readFileSync("README.md", "utf8")
       t.eq(
