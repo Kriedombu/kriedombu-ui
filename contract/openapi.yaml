@@ -1800,6 +1800,7 @@ x-kui:
         actions: { type: "ReactNode", required: false }
         onRetry: { type: "() => void | Promise<unknown>", required: false }
         retryLabel: { type: "string", required: false }
+        retryIconPlacement: { type: "\"start\" | \"end\"", required: false }
         level: { type: "1 | 2 | 3 | 4 | 5 | 6", required: false, default: "variant === \"page\" ? 1 : 2" }
         live: { type: "boolean", required: false, default: "false" }
         overline: { type: "ReactNode", required: false }
@@ -2758,6 +2759,7 @@ x-kui:
         label: { type: "string", required: false }
         variant: { type: "\"outline\" | \"primary\"", required: false, default: "\"outline\"" }
         size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
+        iconPlacement: { type: "\"start\" | \"end\"", required: false, default: "\"start\"" }
     RouteAnnouncer:
       entry: "./next"
       source: "components/next/route-announcer.tsx"

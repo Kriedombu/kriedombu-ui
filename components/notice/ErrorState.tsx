@@ -20,6 +20,8 @@ export type ErrorStateProps = DomProps & {
   onRetry?: () => void | Promise<unknown>
   /** 다시 시도 글 — 기본 retry.label */
   retryLabel?: string
+  /** 다시 시도 화살표의 자리 — start 글 앞 · end 글 뒤(9 RetryButton iconPlacement · W2 D2 71) */
+  retryIconPlacement?: "start" | "end"
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** 나중에 생긴 실패면 role="alert" */
   live?: boolean
@@ -39,6 +41,7 @@ export function ErrorState({
   actions,
   onRetry,
   retryLabel,
+  retryIconPlacement,
   level = variant === "page" ? 1 : 2,
   live = false,
   overline,
@@ -86,6 +89,7 @@ export function ErrorState({
                 data-error-retry=""
                 variant={variant === "page" ? "primary" : "outline"}
                 label={retryLabel}
+                iconPlacement={retryIconPlacement}
                 onRetry={onRetry}
               />
             )}
