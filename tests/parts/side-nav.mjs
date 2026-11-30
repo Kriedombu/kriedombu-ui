@@ -34,7 +34,7 @@ const focusedText = (t) =>
 export default {
   slug: "side-nav",
   tests: {
-    "W2 D2 81 견본 상단바 = 로고 줄 — 높이(--c-h + --gut + --k) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
+    "W2 D2 81 견본 상단바 = 로고 줄 — 높이(머리글 식 headerH) · 아래 선 y · 선 두께 같음(세 밀도 × 두 테마 × 펼침 · 접힘)":
       async (t) => {
         for (const rail of ["0", "1"])
           for (const density of ["compact", "regular", "roomy"])
