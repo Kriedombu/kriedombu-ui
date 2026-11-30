@@ -1,4 +1,6 @@
 // 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 시험 줄
+import { busyBeside } from "../lib.mjs"
+
 const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "text"]
 const BG = {
   primary: "action",
@@ -101,6 +103,13 @@ export default [
           t.ok(/저장 중/.test(await t.aria("@pend")), "읽는 글 저장 중")
           await t.wait(1700)
           t.eq(await t.rect("@pend"), a, "끝난 뒤 상자")
+        },
+      "처리 중 글 — 도는 표시가 글 앞에 나란히 · 겹침 0 · 세로 가운데(세 밀도 · W2 D2 1)":
+        async (t) => {
+          for (const d of ["compact", "regular", "roomy"]) {
+            await t.open({ density: d })
+            await busyBeside(t, "@pend-label", d)
+          }
         },
       "처리 중인 폼 — Enter로도 두 번째 제출 0": async (t) => {
         await t.open()

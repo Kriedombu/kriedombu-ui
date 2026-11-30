@@ -1,5 +1,6 @@
 // 56 ConfirmDialog — 명세 50의 시험 줄 · UC-56 · UC-가 · UC-나
 import { axe } from "../axe.mjs"
+import { busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -181,6 +182,7 @@ export default [
           t.ok(/삭제 중/.test(await t.$(ACT).innerText()), "보이는 글")
           const dot = await t.rect(`${ACT} .kui-busy-dot`)
           t.eq([dot.w, dot.h], [16, 16], "도는 표시 16")
+          await busyBeside(t, ACT, "삭제 중")
           t.eq(
             await t.page
               .locator(`${ACT} [role="status"], ${ACT} [aria-label="Loading"]`)
@@ -272,6 +274,7 @@ export default [
           t.eq(await num(t, "signal"), "aborted", "signal")
           t.ok(/중단하는 중/.test(await t.$(CAN).innerText()), "중단하는 중")
           t.eq(await t.rect(CAN), c, "중단 중 폭")
+          await busyBeside(t, CAN, "중단하는 중")
           await t.$(CAN).click({ force: true })
           t.eq(await num(t, "aborted"), "1", "두 번 눌러도 한 번")
           t.eq(await count(t, S), 1, "onConfirm이 끝날 때까지 열림")

@@ -39,6 +39,53 @@ export const near = (a, b, tol, what) => {
 }
 
 /**
+ * 처리 중 글을 보이는 단추(showPendingLabel — 1 · 56 · 57 · 72 BusyNote) — 도는 표시(16)가 글 앞에 나란히: 겹침 0 · 사이 = 단추의 아이콘 ↔ 글 사이(column-gap) ·
+ * 세로 가운데(±0.5) · 단추 안쪽 여백 안(W2 D2 1 — 도는 표시가 왼쪽 여백 위에 떠 「저장 중」과 겹쳤다)
+ */
+export const busyBeside = async (t, sel, what) => {
+  const m = await t.$(sel).evaluate((b) => {
+    const r = (el) => el && el.getBoundingClientRect()
+    const dot = r(b.querySelector(".kui-busy-dot"))
+    // 보이는 글의 실제 글자 상자(겹친 폭 잡이 글 · 도는 표시 밖의 글자 마디)
+    const shown = b.querySelector(".kui-stable > :first-child")
+    const w = shown && document.createTreeWalker(shown, NodeFilter.SHOW_TEXT)
+    const texts = []
+    while (w?.nextNode())
+      if (
+        w.currentNode.data.trim() &&
+        !w.currentNode.parentElement.closest(".kui-busy-dot")
+      )
+        texts.push(w.currentNode)
+    const range = document.createRange()
+    if (texts.length) {
+      range.setStart(texts[0], 0)
+      range.setEnd(texts.at(-1), texts.at(-1).length)
+    }
+    const label = texts.length ? range.getBoundingClientRect() : null
+    const box = r(b)
+    const s = getComputedStyle(b)
+    return dot && label
+      ? {
+          dot: [dot.x, dot.y, dot.width, dot.height],
+          label: [label.x, label.y, label.width, label.height],
+          box: [box.x, box.right],
+          pad: parseFloat(s.paddingLeft),
+          gap: parseFloat(s.columnGap),
+        }
+      : null
+  })
+  ok(m, `${what}: 도는 표시와 글이 함께 있음`)
+  const [dx, dy, dw, dh] = m.dot
+  const [lx, ly, lw, lh] = m.label
+  eq([dw, dh], [16, 16], `${what}: 도는 표시 16`)
+  ok(dx + dw <= lx + 0.5, `${what}: 겹침 0(표시 끝 ${dx + dw} · 글 시작 ${lx})`)
+  near(lx - (dx + dw), m.gap, 0.5, `${what}: 사이 = 아이콘 ↔ 글`)
+  near(dy + dh / 2, ly + lh / 2, 0.5, `${what}: 세로 가운데`)
+  ok(dx >= m.box[0] + m.pad - 0.5, `${what}: 왼쪽 여백 안`)
+  ok(lx + lw <= m.box[1] - m.pad + 0.5, `${what}: 오른쪽 여백 안`)
+}
+
+/**
  * 쪽 안에서 그림 틀을 돌며 「조건이 될 때까지 다시 읽는다」(Playwright web-first assertion · expect.poll과 같은 생각 — 시각을 세지 않는다).
  * 읽은 열쇠가 그림 틀 o.frames 번 잇달아 같고 o.kind의 조건이 맞으면 값을 돌려주고, o.timeout(ms)을 넘으면 실패한다(조용히 통과하지 않는다).
  * 시계를 심은 쪽(page.clock)에서도 진짜 그림 틀 · 진짜 시각으로 돈다(__pwClock.builtins — 심은 시계는 requestAnimationFrame · Date를 바꾼다).

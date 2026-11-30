@@ -1,5 +1,6 @@
 // 72 NavProgress · ProgressBar · BusyNote — 명세 50의 시험 줄 · UC-72
 import { axe } from "../axe.mjs"
+import { busyBeside } from "../lib.mjs"
 
 const BAR = '[data-slot="nav-progress"]'
 const STATUS = '[data-slot="nav-progress-status"]'
@@ -442,6 +443,7 @@ export default [
           t.eq(await t.$("@aborts").textContent(), "1", "한 번")
           t.ok(/중단하는 중/.test(await b.ariaSnapshot()), "중단하는 중")
           t.eq((await t.rect('[data-testid="busy"] button')).w, w, "폭")
+          await busyBeside(t, '[data-testid="busy"] button', "중단하는 중")
           t.eq(
             await t.page.locator('[data-testid="busy-only"] button').count(),
             0,
