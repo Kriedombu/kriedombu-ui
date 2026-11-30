@@ -12,13 +12,27 @@ const meter = (t, id) =>
     name: document.getElementById(el.getAttribute("aria-labelledby"))
       ?.textContent,
   }))
-/** 채움 폭의 몫(%) */
-const share = (t, id) =>
+/** 지금 채움 폭의 몫(%) — 차오르는 중에도 그 자리에서 읽는다 */
+const shareNow = (t, id) =>
   t.$(`@${id}`).evaluate((el) => {
     const a = el.querySelector(".kui-progress-fill").getBoundingClientRect()
     const b = el.querySelector(".kui-progress-track").getBoundingClientRect()
     return (a.width / b.width) * 100
   })
+/** 채움 폭의 몫(%) — 차오름(0.3초 · W2 D2 73)이 끝나 멈춘 뒤 */
+const share = async (t, id) => {
+  await t.still(`[data-testid="${id}"] .kui-progress-fill`)
+  return shareNow(t, id)
+}
+/** 늦음 주입 — 차오름(처음 · 바뀜)을 60초로 늘리거나 끈다. 문서가 그려지기 전에 넣어 처음 그림부터 받는다 */
+const slowFill = (t, css) =>
+  t.page.addInitScript((rule) => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const st = document.createElement("style")
+      st.textContent = `.kui-meter .kui-progress-fill{${rule}}`
+      document.head.append(st)
+    })
+  }, css)
 
 export default [
   {
@@ -137,29 +151,74 @@ export default [
           t.ok(/—/.test((await meter(t, k)).text), `${k} 글`)
         }
       },
-      "값이 바뀌어도 움직임 없음 · 저절로 읽지 않음": async (t) => {
+      "값이 바뀌면 · 처음 그려질 때 0.3초 차오름(HeroUI 300ms · ease-out) · 저절로 읽지 않음(W2 D2 73)":
+        async (t) => {
+          await t.open()
+          const F = '[data-testid="seats"] .kui-progress-fill'
+          t.eq(
+            [
+              await t.css(F, "transition-property"),
+              await t.css(F, "transition-duration"),
+              await t.css(F, "transition-timing-function"),
+              await t.css(F, "animation-name"),
+              await t.css(F, "animation-duration"),
+            ],
+            [
+              "width",
+              "0.3s",
+              "cubic-bezier(0, 0, 0.2, 1)",
+              "kui-meter-fill",
+              "0.3s",
+            ],
+            "차오름"
+          )
+          await t.$("@add").click()
+          t.near(await share(t, "seats"), 26.67, 0.5, "바뀐 값까지")
+          t.eq((await meter(t, "seats")).now, "8", "값")
+          t.eq(
+            await t.page
+              .locator(
+                '[data-demo] :is([role="status"],[role="alert"],[aria-live])'
+              )
+              .count(),
+            0,
+            "읽는 자리 없음"
+          )
+        },
+      "늦음 주입 — 처음 그림은 0에서 차오르는 중(W2 D2 73)": async (t) => {
+        // 처음 그림: 차오름을 60초로 — 다 그린 뒤에도 아직 차오르는 중(옛 꼴은 바로 23%)
+        await slowFill(t, "animation-duration:60s !important")
         await t.open()
-        t.eq(
-          await t.css(
-            '[data-testid="seats"] .kui-progress-fill',
-            "transition-property"
-          ),
-          "none",
-          "움직임 없음"
-        )
-        await t.$("@add").click()
-        t.near(await share(t, "seats"), 26.67, 0.5, "바로 바뀜")
-        t.eq((await meter(t, "seats")).now, "8", "값")
-        t.eq(
-          await t.page
-            .locator(
-              '[data-demo] :is([role="status"],[role="alert"],[aria-live])'
-            )
-            .count(),
-          0,
-          "읽는 자리 없음"
-        )
+        await t.frames(5)
+        const first = await shareNow(t, "seats")
+        t.ok(first < 20, `처음 그림이 0에서 차오르는 중(${first})`)
       },
+      "늦음 주입 — 값이 바뀌면 옛 값에서 새 값으로 차오르는 중(W2 D2 73)":
+        async (t) => {
+          await slowFill(
+            t,
+            "animation:none !important;transition-duration:60s !important"
+          )
+          await t.open()
+          t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음은 바로")
+          await t.$("@add").click()
+          await t.frames(5)
+          const mid = await shareNow(t, "seats")
+          t.ok(mid >= 23.33 && mid < 26.67 - 0.3, `옛 값과 새 값 사이(${mid})`)
+        },
+      "움직임 줄이기 — 차오름 없이 바로(W2 D2 73)": Object.assign(
+        async (t) => {
+          await t.open()
+          const F = '[data-testid="seats"] .kui-progress-fill'
+          t.eq(await t.css(F, "animation-name"), "none", "처음 그림 없음")
+          t.eq(await t.css(F, "transition-property"), "none", "바뀜 없음")
+          t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음 바로")
+          await t.$("@add").click()
+          await t.frames(2)
+          t.near(await shareNow(t, "seats"), 26.67, 0.5, "바뀜 바로")
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
       "이름 감춤 — 안 보이되 읽힘": async (t) => {
         await t.open()
         t.eq((await meter(t, "hidden")).name, "이번 달 한도", "이름")
