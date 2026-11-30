@@ -1,7 +1,8 @@
 "use client"
 
 // 50 ProductCard — 상품 카드(명세 40의 50 · 05 40-4 · 40-5 · 40-6)
-// 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 배지는 사진 안 오른쪽 위(W2 판정 2)
+// 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 배지는 사진 안 오른쪽 위(W2 판정 2) · 모두 바탕 있는 티켓 —
+//   69 StatusBadge는 제 톤, 글만 넘긴 표시는 무채 티켓(card.css · W2 D2 50)
 // 꼴 둘(W2 판정 4-3) — 둘 다 옅은 테두리(separator · --kui-card-r · 바탕 surface · 올림은 선이 border).
 //   flush 사진은 위 끝까지 · 안쪽 여백은 글 쪽만(기본 — 판정 2A의 「테두리 · 안 여백 없음」에 가장 가까움: 사진이 카드 폭을 다 쓰고 글 줄의 자리가 그대로)
 //   inset 안쪽 여백 둘레 · 사진도 안쪽. 94 CardGrid 안에서는 격자의 cardVariant를 따른다(격자 틈이 꼴과 함께 정해짐)
@@ -38,7 +39,7 @@ export type ProductCardProps = DomProps & {
   photo: ProductPhoto
   code?: ReactNode
   spec?: ReactNode
-  /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5) */
+  /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 사진 위라 모두 티켓으로 그린다(글만 넘기면 무채 티켓) */
   badges?: ReactNode
   /** 값 묶음(84 Price) 또는 손님 · 승인 전 안내 */
   price?: ReactNode

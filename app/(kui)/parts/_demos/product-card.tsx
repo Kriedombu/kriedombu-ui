@@ -89,16 +89,8 @@ export default function ProductCardDemo() {
             badges={
               <>
                 <Stock />
-                <span style={{ fontSize: "var(--kui-x)", fontWeight: 500 }}>
-                  신상품
-                </span>
-                <span
-                  style={{
-                    fontSize: "var(--kui-x)",
-                    fontWeight: 500,
-                    color: "var(--danger-soft-foreground)",
-                  }}
-                >
+                <span>신상품</span>
+                <span style={{ color: "var(--danger-soft-foreground)" }}>
                   반품 불가
                 </span>
               </>
@@ -165,9 +157,7 @@ export default function ProductCardDemo() {
             badges={
               <>
                 <Stock />
-                <span style={{ fontSize: "var(--kui-x)", fontWeight: 500 }}>
-                  신상품
-                </span>
+                <span>신상품</span>
               </>
             }
             price={<Won value={24000} />}
