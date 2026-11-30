@@ -39,7 +39,7 @@ if (SMOKE) {
   process.exit(0)
 }
 
-console.log(`견본 앱: ${shown}/ (부품 목차)`)
+console.log(`견본 앱: ${shown}/ (부품 목차 — 층별 · W2 판정 표시)`)
 console.log("이 창을 닫거나 Ctrl+C를 누르면 서버가 멈춥니다.")
 spawn("open", [`${shown}/`], { stdio: "ignore" }).on("error", () =>
   console.log(`브라우저를 열지 못함 — 직접 여십시오: ${shown}/`)

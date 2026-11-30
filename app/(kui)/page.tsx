@@ -1,43 +1,128 @@
 import Link from "next/link"
 
+import { StatusBadge, type StatusTone } from "kriedombu-ui"
+
+import judgedData from "../../docs/W2-부품판정.json"
 import { SCREENS } from "../(sample)/_sample/registry"
+import { LAYERS } from "./parts/layers"
 import { PARTS } from "./parts/registry"
 
-/** 부품 견본과 견본 화면의 목차 — 등록표에서 저절로 는다. 공통 시험이 이 링크로 쪽을 모은다(부품 /parts/ · 화면 [data-screen]) */
+/**
+ * 부품 목차 — Atomic Design 층(./parts/layers.ts) 순서로 묶는다. 줄은 두 대장(부품 목차 · 견본 화면 대장)에서 저절로 늘고, 층은 대장 줄의 layer.
+ * W2 판정(D2)은 docs/W2-부품판정.json(slug → 상태 · 날짜 · 말씀)에서 읽는다 — 줄이 없으면 「판정 안 됨」.
+ * 공통 시험 · 굵은 글 · 카드 폭 · 강조색 검사가 이 쪽의 링크로 쪽을 모은다(부품 a[href^="/parts/"] · 화면 [data-screen]) — 쪽마다 링크 하나
+ */
+type Status = "좋음" | "다시" | "판정 안 됨"
+type Judgement = { status: Status; date: string; ref: string; words: string }
+const JUDGED: Record<string, Judgement | undefined> = judgedData as Record<
+  string,
+  Judgement
+>
+const TONE: Record<Status, StatusTone> = {
+  좋음: "success",
+  다시: "danger",
+  "판정 안 됨": "neutral",
+}
+
+type Row = {
+  slug: string
+  href: string
+  label: string
+  group: string
+  layer: string
+  screen: boolean
+}
+const ROWS: Row[] = [
+  ...PARTS.map((p) => ({
+    slug: p.slug,
+    href: `/parts/${p.slug}`,
+    label: `${p.no} ${p.name} — ${p.title}`,
+    group: p.group,
+    layer: p.layer,
+    screen: false,
+  })),
+  ...SCREENS.map((s) => ({
+    slug: s.slug,
+    href: s.path,
+    label: `${s.no} — ${s.title}`,
+    group: s.group,
+    layer: s.layer,
+    screen: true,
+  })),
+]
+const statusOf = (slug: string): Status => JUDGED[slug]?.status ?? "판정 안 됨"
+
 export default function Page() {
-  const groups = [...new Set(PARTS.map((p) => p.group))]
-  const screenGroups = [...new Set(SCREENS.map((s) => s.group))]
+  const open = ROWS.filter((r) => statusOf(r.slug) === "판정 안 됨").length
   return (
     <>
       <h1 className="text-xl font-bold">디자인 시스템 부품 견본</h1>
-      {screenGroups.map((g) => (
-        <section key={g} className="demo-section">
-          <h2>{g}</h2>
-          <ul className="demo-row">
-            {SCREENS.filter((s) => s.group === g).map((s) => (
-              <li key={s.slug}>
-                <Link href={s.path} data-screen={s.slug} className="underline">
-                  {s.no} — {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {groups.map((g) => (
-        <section key={g} className="demo-section">
-          <h2>{g}</h2>
-          <ul className="demo-row">
-            {PARTS.filter((p) => p.group === g).map((p) => (
-              <li key={p.slug}>
-                <Link href={`/parts/${p.slug}`} className="underline">
-                  {p.no} {p.name} — {p.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ol
+        data-testid="how-to"
+        className="mt-3 grid list-decimal gap-1 ps-6 text-sm"
+      >
+        <li>
+          층 순서(원자 → 분자 → 유기체 → 템플릿 → 페이지)로 부품을 열어 봅니다.
+        </li>
+        <li>마음에 들면 이 대화에 「부품이름 좋음」이라고 적습니다.</li>
+        <li>고칠 것이 있으면 「부품이름 다시 — 까닭」이라고 적습니다.</li>
+      </ol>
+      <p data-testid="total" className="mt-3 text-sm">
+        모두 {ROWS.length}개 · 판정 안 됨 {open}개
+      </p>
+      {LAYERS.map((l, i) => {
+        const rows = ROWS.filter((r) => r.layer === l.name)
+        const left = rows.filter((r) => statusOf(r.slug) === "판정 안 됨")
+        return (
+          <section
+            key={l.name}
+            data-layer={l.name}
+            aria-labelledby={`layer-${i}`}
+            className="demo-section"
+          >
+            <h2 id={`layer-${i}`}>
+              {i + 1}. {l.name} <span lang="en">({l.en})</span>
+            </h2>
+            <p data-testid="layer-meaning">{l.meaning}</p>
+            <p data-testid="layer-count">
+              {rows.length}개 · 판정 안 됨 {left.length}개
+            </p>
+            <ul className="grid gap-2">
+              {rows.map((r) => {
+                const status = statusOf(r.slug)
+                const j = JUDGED[r.slug]
+                return (
+                  <li
+                    key={r.slug}
+                    data-slug={r.slug}
+                    className="flex flex-wrap items-center gap-x-2 gap-y-1"
+                  >
+                    <Link
+                      href={r.href}
+                      data-screen={r.screen ? r.slug : undefined}
+                      className="[overflow-wrap:anywhere] underline"
+                    >
+                      {r.label}
+                    </Link>
+                    <StatusBadge
+                      tone={TONE[status]}
+                      data-judgement={status}
+                      icon={null}
+                    >
+                      {status}
+                    </StatusBadge>
+                    {j ? (
+                      <span className="text-sm text-[var(--muted)]">
+                        {j.ref} · {j.date}
+                      </span>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )
+      })}
     </>
   )
 }

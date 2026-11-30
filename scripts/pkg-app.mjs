@@ -6,7 +6,7 @@
 //   ⑤ package.json = 레포의 dependencies · devDependencies + kriedombu-ui(tgz). 잠금 파일도 레포 것을 옮겨 같은 판으로 푼다 —
 //      사본과 묶음의 차이가 패키지 경계 하나뿐이게(잠금 없이 새로 풀면 @adobe/react-spectrum 3.47.7이 react-aria-components 1.22.1을
 //      한 벌 더 들여 check:copies가 실패한다 — 2026-11-27 잼. 빈 앱(W4a)이 볼 일)  ⑥ pnpm install → next build
-// 환경: NEXT_PUBLIC_REVIEW(기본 1 — 검토 빌드. 0이면 일반 빌드) · KUI_PACK_DIR
+// 환경: NEXT_PUBLIC_REVIEW(기본 1 — 검토 빌드. 0이면 일반 빌드) · KUI_PACK_DIR(없으면 레포 경로마다 다른 임시 폴더 — scripts/lib/source.mjs)
 import { execFileSync } from "node:child_process"
 import {
   cpSync,
@@ -58,10 +58,14 @@ const COPY = [
   "postcss.config.mjs",
   "pnpm-workspace.yaml",
   "pnpm-lock.yaml",
+  // 부품 목차 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
+  "docs/W2-부품판정.json",
 ]
 for (const f of COPY)
-  if (existsSync(path.join(REPO, f)))
+  if (existsSync(path.join(REPO, f))) {
+    mkdirSync(path.dirname(path.join(PACK_DIR, f)), { recursive: true })
     cpSync(path.join(REPO, f), path.join(PACK_DIR, f), { recursive: true })
+  }
 
 // ③ components/를 부르는 자리
 const CSS = [
