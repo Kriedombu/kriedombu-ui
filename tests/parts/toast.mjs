@@ -6,6 +6,7 @@ import path from "node:path"
 
 import { startServer } from "../../scripts/lib/server.mjs"
 import { axe } from "../axe.mjs"
+import { hydratedPage } from "../lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
 const LIVE = `${TOAST}:not([data-exiting])`

@@ -63,6 +63,12 @@ const eslintConfig = defineConfig([
     files: ["tests/**/*.mjs"],
     rules: { "import/no-anonymous-default-export": "off" },
   },
+  // 시험 · 검사 스크립트는 타입 검사(tsc)가 보지 않는다 — 가져오지 않은 이름을 린트가 잡는다
+  // (2026-12-01 붙음 도구를 옮기며 toast.mjs가 hydratedPage를 가져오지 않아 그 시험만 빨강 — 전체 다시 재기에서야 드러남)
+  {
+    files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
+    rules: { "no-undef": "error" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
