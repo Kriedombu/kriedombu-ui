@@ -52,6 +52,12 @@ const KEEP_ALL = process.env.VISUAL_KEEP === "all"
 
 const list = combos()
 const slugs = slugsInScope()
+if (!list.length || !slugs.length) {
+  console.error(
+    `잴 것이 없다 — 조합 ${list.length} · 부품 쪽 ${slugs.length}(좁히기 값을 본다)`
+  )
+  process.exit(2)
+}
 const scope = {
   combos: new Set(list.map(comboKey)),
   folders: new Set(slugs.map((p) => folderOf(p.no, p.slug))),

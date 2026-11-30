@@ -7,7 +7,7 @@
 // - 막음(2): 회차에 찍기 실패가 있음 · 회차들의 판(커밋)이 다름 · 판에 커밋 안 된 변경이 있었음(그 그림을 다시 찍을 판이 없다 —
 //   visual:restore가 목록의 「판」을 풀어 다시 찍는다) · 같은 쪽 × 조합을 두 회차가 다르게 찍음
 // - 목록 머리 「판」은 이번 승인 회차의 커밋, 「승인」에 회차마다 한 줄(날짜 · 판 · 범위 · 바뀐 줄 수)을 더한다
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import { RUN_DIR, SHA_FILE } from "./lib/visual.mjs"
@@ -108,6 +108,7 @@ const text =
   JSON.stringify(head, null, 1).replace(/\n}$/, "") +
   `,\n "그림": {\n${body}\n }\n}\n`
 JSON.parse(text)
+mkdirSync(path.dirname(SHA_FILE), { recursive: true })
 writeFileSync(SHA_FILE, text)
 console.log(
   `승인: 기준 ${sorted.length}장(바뀜 · 새것 ${changed} · 빠짐 ${removed}) · 판 ${판.slice(0, 7)} · 회차 ${runs.length} → ${path.relative(process.cwd(), SHA_FILE)}`
