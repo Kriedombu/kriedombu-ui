@@ -19,7 +19,8 @@ const DIV = '[data-testid="divided"]'
 const divItem = (n) => `${DIV} .kui-faq-item:nth-child(${n}) details`
 /**
  * HeroUI 펼침(line · Disclosure · LatestFold) — 이름이 name인 단추를 누르고, 펼친 안(aria-controls)에 전환이 생기는 그때(transitionrun)
- * 움직임을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께
+ * 움직임을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께.
+ * 붙은 뒤(t.open)에 누른다 — react-aria useDisclosure는 useIsSSR가 false가 되기 전에 열면 움직임 없이 바로 펼친다(처음 그림과 같은 길)
  */
 const panelAt = async (t, group, name, at = 75) => {
   await t.page.evaluate(
@@ -55,7 +56,33 @@ const panelAt = async (t, group, name, at = 75) => {
     },
     [group, name, at]
   )
-  await t.page.waitForFunction(() => window.__fold)
+  // 붙은 뒤(t.open — hydratedPage)에 누르면 전환은 늘 시작된다. 오지 않으면 30초를 기다리지 않고 그 자리의 상태를 적어 빨강
+  const ok = await t.page
+    .waitForFunction(() => window.__fold, null, { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false)
+  if (!ok)
+    throw new Error(
+      `${group} 전환이 시작되지 않음 — ${await t.page.evaluate(
+        ([g, n]) => {
+          const btn = [
+            ...document.querySelectorAll(`[data-testid="${g}"] button`),
+          ].find(
+            (b) =>
+              b.getAttribute("aria-label") === n || b.textContent.includes(n)
+          )
+          const p = document.getElementById(btn.getAttribute("aria-controls"))
+          return JSON.stringify({
+            expanded: btn.getAttribute("aria-expanded"),
+            hidden: p.getAttribute("hidden"),
+            h: p.getBoundingClientRect().height,
+            hydrated:
+              document.documentElement.hasAttribute("data-kui-hydrated"),
+          })
+        },
+        [group, name]
+      )}`
+    )
   return t.page.evaluate(() => window.__fold)
 }
 const shown = (t, sel) =>
@@ -331,13 +358,6 @@ export default [
         async (t) => {
           await t.open()
           const sel = divItem(2)
-          await t.page.waitForFunction(
-            (q) =>
-              Object.keys(document.querySelector(q)).some((k) =>
-                k.startsWith("__react")
-              ),
-            `${sel} > summary`
-          )
           const o = await foldMotion(t.page, sel)
           t.eq([o.open, o.closing], [true, false], "누르면 바로 open")
           t.eq(
@@ -385,13 +405,6 @@ export default [
         async (t) => {
           await t.open()
           const sel = divItem(2)
-          await t.page.waitForFunction(
-            (q) =>
-              Object.keys(document.querySelector(q)).some((k) =>
-                k.startsWith("__react")
-              ),
-            `${sel} > summary`
-          )
           const o = await foldMotion(t.page, sel)
           t.eq(o.open, true, "펼침")
           t.eq(o.now.h, o.body, "누른 그때 다 펼침")
@@ -404,13 +417,6 @@ export default [
         async (t) => {
           await t.open()
           const sel = '[data-testid="faq-s"] .kui-faq-item:nth-child(2) details'
-          await t.page.waitForFunction(
-            (q) =>
-              Object.keys(document.querySelector(q)).some((k) =>
-                k.startsWith("__react")
-              ),
-            `${sel} > summary`
-          )
           const o = await foldMotion(t.page, sel)
           t.eq(o.open, true, "누르면 바로 open")
           t.eq(
@@ -481,6 +487,30 @@ export default [
             )
           }
         },
+      "W2 D2 51 붙은 뒤 표시(html data-kui-hydrated) — 찍힌 그때 펼친 안이 모두 움직임 준비를 마침(react-aria useIsSSR 뒤 hidden=until-found)":
+        async (t) => {
+          // 표시가 하이드레이션 그림(useIsSSR 아직 true)에 찍히면 t.open 뒤 누른 펼침이 움직임 없이 열린다 — 표시의 자리를 지킨다
+          await t.page.addInitScript(() => {
+            new MutationObserver((_, o) => {
+              if (!document.documentElement?.hasAttribute("data-kui-hydrated"))
+                return
+              o.disconnect()
+              const ps = [...document.querySelectorAll(".kui-fold-panel")]
+              window.__atMark = {
+                panels: ps.length,
+                ssr: ps.filter((p) => p.getAttribute("hidden") === "").length,
+              }
+            }).observe(document, {
+              attributes: true,
+              subtree: true,
+              attributeFilter: ["data-kui-hydrated"],
+            })
+          })
+          await t.open()
+          const m = await t.page.evaluate(() => window.__atMark)
+          t.ok(m && m.panels > 3, `펼친 안 ${m?.panels}`)
+          t.eq(m.ssr, 0, "서버 그림의 hidden이 남은 펼친 안 0")
+        },
       "W2 D2 51 움직임 줄이기 — 모든 꼴의 펼친 안 · 꺾쇠가 바로(card는 누른 그때 다 펼침)":
         reduced(async (t) => {
           await t.open()
@@ -499,13 +529,6 @@ export default [
           )
           t.ok(d.length > 10 && d.every((s) => s < 0.02), `전환 0초(${d})`)
           const sel = '[data-testid="faq-s"] .kui-faq-item:nth-child(2) details'
-          await t.page.waitForFunction(
-            (q) =>
-              Object.keys(document.querySelector(q)).some((k) =>
-                k.startsWith("__react")
-              ),
-            `${sel} > summary`
-          )
           const o = await foldMotion(t.page, sel)
           t.eq([o.open, o.now.h], [true, o.body], "card 누른 그때 다 펼침")
         }),

@@ -1,6 +1,6 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
-import { NEW_TAB_TIMEOUT } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, hydratedPage } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -650,11 +650,7 @@ const filterChips = {
       },
     "UC-37-08 링크 꼴 — 초기화 주소 · 「실행 취소」는 앞 주소": async (t) => {
       await t.page.goto(`${t.base}/parts/filter-chips?cond=stock.box`)
-      await t.page.waitForFunction(() =>
-        Object.keys(document.querySelector("main")).some((k) =>
-          k.startsWith("__react")
-        )
-      )
+      await hydratedPage(t.page)
       await t.$(clear("link")).click()
       await t.page.waitForURL(/cond=$/)
       await t.page.waitForFunction(

@@ -6,6 +6,7 @@ import path from "node:path"
 
 import { startServer } from "../../scripts/lib/server.mjs"
 import { axe } from "../axe.mjs"
+import { hydratedPage } from "../lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
 const LIVE = `${TOAST}:not([data-exiting])`
@@ -830,14 +831,7 @@ export default [
                 await t.page.goto(`${at}/parts/toast${q}`, {
                   timeout: 120000,
                 })
-                await t.page.waitForFunction(
-                  () =>
-                    Object.keys(document.querySelector("main") ?? {}).some(
-                      (k) => k.startsWith("__react")
-                    ),
-                  null,
-                  { timeout: 60000 }
-                )
+                await hydratedPage(t.page, 60000)
                 await t.wait(1500)
               }
               await open("")

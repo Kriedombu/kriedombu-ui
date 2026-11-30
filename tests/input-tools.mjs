@@ -1,4 +1,6 @@
 // 20 입력 묶음의 시험 도구 — 이름 · 설명 · 읽는 자리 · 붙기 전에 친 글
+import { hydratedPage, untouched } from "./lib.mjs"
+
 export const DENSITIES = ["compact", "regular", "roomy"]
 /** 네 테마 — 대런 웹 · 어드민 × 라이트 · 다크 */
 export const THEMES = ["web", "admin"].flatMap((theme) =>
@@ -65,24 +67,10 @@ export async function beforeHydration(t, slug, act) {
   })
   await t.page.goto(`${t.base}/parts/${slug}`, { waitUntil: "commit" })
   await t.page.waitForSelector('[data-testid="early"]')
-  t.ok(
-    !(await t.page.evaluate(() =>
-      Object.keys(document.querySelector("main") ?? {}).some((k) =>
-        k.startsWith("__react")
-      )
-    )),
-    "아직 붙지 않음"
-  )
+  t.ok(await untouched(t.page), "아직 붙지 않음")
   await act()
   release()
-  await t.page.waitForFunction(
-    () =>
-      Object.keys(document.querySelector("main") ?? {}).some((k) =>
-        k.startsWith("__react")
-      ),
-    null,
-    { timeout: 15000 }
-  )
+  await hydratedPage(t.page)
   await t.wait(300)
 }
 

@@ -8,6 +8,9 @@
 //   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 셈해 false로 풀려도 다시 재지 않고 끝난다
 //   ④ window.scrollTo 뒤 네 문장 안의 누름(click · dblclick · tap — 쪽 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(머리글이 줄어드는 0.2초 동안 자리가 옮겨 감)
 //   ⑤ (재는 때가 아니라 재는 값) 이름에 「--k」가 있는 시험의 몸에 K가 없거나, 설명 글에 「--k」가 있는 t.eq · t.near에 수를 적음 — tests/lib.mjs K(토큰 원본)로
+//   ⑥ tests/lib.mjs 밖에 「__react」 글(React 키로 붙음을 판정) — 키는 렌더 단계에 붙어 커밋 · 효과 전(react-aria useIsSSR가 아직 true)이라
+//      그 틈에 누르면 펼침이 움직임 없이 열렸다(W2 D2 51 · 2026-12-01 주입 12/12). 붙음은 tests/lib.mjs hydratedPage · hydratedEl · untouched로만
+//      (근거: React useSyncExternalStore getServerSnapshot — 하이드레이션 동안 서버 값 · react-aria useIsSSR 「hydration 뒤 false」)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -16,6 +19,8 @@ import path from "node:path"
 import ts from "typescript"
 
 const ROOTS = (process.env.WAITS_ROOTS ?? "tests").split(",").filter(Boolean)
+/** ⑥의 단 하나 예외 — 붙음 도구가 사는 곳 */
+const LIB = path.resolve(import.meta.dirname, "../tests/lib.mjs")
 const walk = (dir) =>
   readdirSync(dir).flatMap((f) => {
     const p = path.join(dir, f)
@@ -332,6 +337,23 @@ for (const file of files) {
       )
   })
 
+  // ⑥ 붙음 판정 글 — tests/lib.mjs만
+  if (path.resolve(file) !== LIB)
+    each(sf, (n) => {
+      if (
+        (ts.isStringLiteral(n) ||
+          ts.isNoSubstitutionTemplateLiteral(n) ||
+          ts.isTemplateHead(n) ||
+          ts.isTemplateMiddle(n) ||
+          ts.isTemplateTail(n) ||
+          ts.isRegularExpressionLiteral(n)) &&
+        n.text.includes("__react")
+      )
+        bad.push(
+          `${file}:${line(n)} ⑥ React 키(__react…)로 붙음을 판정 — 렌더 단계 키라 커밋 · 효과 전(tests/lib.mjs hydratedPage · hydratedEl · untouched로)`
+        )
+    })
+
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
     // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
@@ -377,5 +399,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 다섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수)`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음)`
 )

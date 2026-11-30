@@ -5,6 +5,7 @@
 //  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열린다(400 미만)
 //  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 단추를 모양별로 모은다(링크마다 이름이 있는지 — 표를 쓰던 scripts/same-destination.mjs는 D1 ②로 뺐다)
 import { axe } from "../axe.mjs"
+import { hydratedEl } from "../lib.mjs"
 
 export const WIDTHS = [320, 360, 768, 1280]
 export const STATES = [
@@ -211,18 +212,8 @@ export async function destinationCheck(
   t.ok(!nameless.length, `이름 없는 링크 ${nameless.join(" · ")}`)
 }
 
-/** 그 요소에 React가 붙었는지 */
-export const hydrated = (t, sel) =>
-  t.page.waitForFunction(
-    (s) => {
-      const el = document.querySelector(s)
-      return Boolean(
-        el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
-      )
-    },
-    sel,
-    { timeout: 15000 }
-  )
+/** 붙은 뒤 그 요소가 React 것일 때까지(tests/lib.mjs hydratedEl) */
+export const hydrated = (t, sel) => hydratedEl(t.page, sel)
 
 /** 조건이 될 때까지(시각에 매인 것은 지켜본다) */
 export const until = (t, fn, arg, timeout = 8000) =>

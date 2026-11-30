@@ -1,6 +1,8 @@
 // 창 묶음(56-63) 시험이 함께 쓰는 도구
 import { AsyncLocalStorage } from "node:async_hooks"
 
+import { hydratedEl, hydratedPage } from "./lib.mjs"
+
 export const SLOTS = ["confirm-dialog", "form-dialog", "drawer", "bottom-sheet"]
 
 // 끌기 시험은 혼자 돈다 — 파이어폭스는 한 브라우저의 쪽들이 마우스 하나를 나눠 써서, 옆 시험의 누름이 끌기에 섞이고
@@ -39,19 +41,8 @@ export async function openBy(t, id, slot) {
   await shared(() => t.$(`@${id}`).click())
   await shown(t, slot)
 }
-/** 그 요소에 React가 붙었는지 — 쪽의 일부가 늦게 붙으면 먼저 누른 것은 사라진다 */
-export async function hydrated(t, sel) {
-  await t.page.waitForFunction(
-    (s) => {
-      const el = document.querySelector(s)
-      return Boolean(
-        el && Object.keys(el).some((k) => k.startsWith("__reactProps"))
-      )
-    },
-    sel,
-    { timeout: 15000 }
-  )
-}
+/** 붙은 뒤 그 요소가 React 것일 때까지 — 쪽의 일부가 늦게 붙으면 먼저 누른 것은 사라진다(tests/lib.mjs hydratedEl) */
+export const hydrated = (t, sel) => hydratedEl(t.page, sel)
 export async function shown(t, slot) {
   try {
     await t.page
@@ -149,11 +140,7 @@ export const named = (t, sel) =>
 /** 앞 화면을 하나 만들고 견본으로 온다 — 뒤로 가기를 재려면 같은 문서의 앞 칸이 있어야 한다 */
 export async function comeFrom(t, slug, query = "") {
   await t.page.goto(`${t.base}/`, { waitUntil: "load" })
-  await t.page.waitForFunction(() =>
-    Object.keys(document.querySelector("main") ?? {}).some((k) =>
-      k.startsWith("__react")
-    )
-  )
+  await hydratedPage(t.page)
   await t.page.locator(`a[href="/parts/${slug}"]`).click()
   await t.page.waitForURL(`**/parts/${slug}`)
   await t.page.locator("h1").filter({ hasText: " — " }).waitFor()
