@@ -112,18 +112,21 @@ export default [
       },
       "초점 — 바로 열림 · Esc는 풍선만 · 초점 그대로 · 떠나면 닫힘(UC-63-05)":
         async (t) => {
-          await t.open()
+          // 초점으로 여는 것은 두 그림 틀 뒤(requestAnimationFrame) — 쥔 시계로 옮긴다(실제 0.08초 뒤 한 번 보면 부하에서 그림 틀이 밀려 0)
+          await t.openHeld()
           await hydrated(t, '[data-testid="described"]')
           await keyFocus(t, "described")
-          await t.wait(80)
+          // 앱 시간 0.08초 — 지연 200을 거치는 올림이 아니라 「바로」
+          await t.tick(80)
+          await tipShown(t)
           t.eq(await tips(t), 1, "바로")
           await t.page.keyboard.press("Escape")
           await tipGone(t)
           t.eq(await focus(t), "described", "초점 그대로")
           await t.page.keyboard.press("Tab")
           t.eq(await focus(t), "named", "다음 단추")
-          // 다음 단추의 풍선만 — 앞의 것은 닫힘
-          await t.wait(100)
+          // 다음 단추의 풍선만 — 앞의 것은 닫힘(다음 것이 열리는 두 그림 틀을 지나도록)
+          await t.tick(100)
           t.ok((await tips(t)) <= 1, "하나")
           t.ok(
             !/이번 달에 남은/.test(
