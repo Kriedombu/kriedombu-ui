@@ -16,10 +16,13 @@
 //     토막이 부르는 바깥 패키지(import · css @import)는 설치 줄(한 페이지 설명 add · README에 같은 글)의 pnpm add에 있다
 //  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
 //     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
+//  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)에 이름이 있다(D8 후속)
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+
+import ts from "typescript"
 
 import { compileSnippets, packageOf } from "./lib/compile-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
@@ -446,6 +449,55 @@ if (undocumented.length)
   fail(
     `내보냈는데 문서(README · 한 페이지 설명 · 쓰는 법 · 부품 목차)에 없는 이름 ${undocumented.length} — 쓰는 법이나 README 「보조 이름」 표에: ${undocumented.join(" · ")}`
   )
+
+// ⑪ 앱 뿌리에 한 번 두는 부품(JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)의 토막이나 풀이에 이름이 있다
+//    (D8 후속 — admin-web 보고 「README 5절에 LeaveGuard를 앱 뿌리에 한 번 두라는 자리가 없습니다. 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다」.
+//    원인 꼴: 훅이 기대는 뿌리 부품이 설치 안내에 없어 앱이 빠뜨리면 조용히 아무 일도 없음 — LeaveGuard · NavProgress가 같은 꼴)
+const ROOT_PARTS = []
+{
+  const walkTsx = (d) =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory()
+        ? walkTsx(path.join(d, e.name))
+        : e.name.endsWith(".tsx")
+          ? [path.join(d, e.name)]
+          : []
+    )
+  for (const file of walkTsx(path.join(root, "components"))) {
+    const sf = ts.createSourceFile(
+      file,
+      readFileSync(file, "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX
+    )
+    for (const st of sf.statements)
+      if (
+        ts.isFunctionDeclaration(st) &&
+        st.name &&
+        st.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) &&
+        ts.getJSDocTags(st).some((t) => t.tagName.text === "root")
+      )
+        ROOT_PARTS.push(st.name.text)
+  }
+}
+const rootSection = guide.INSTALL.find((c) => c.id === "root")
+const readmeRoot = README.match(/\n### 5\.[\s\S]*?(?=\n### 6\.)/)?.[0] ?? ""
+if (!ROOT_PARTS.length) fail("뿌리 부품(@root)을 하나도 찾지 못했다")
+if (!rootSection) fail("한 페이지 설명에 뿌리 레이아웃 절(id root)이 없다")
+if (!readmeRoot) fail("README.md에 「### 5.」 절이 없다")
+const named = (text, n) => new RegExp(`(^|[^\\w$])${n}(?![\\w$])`).test(text)
+for (const n of ROOT_PARTS) {
+  if (
+    rootSection &&
+    !named(`${rootSection.code}\n${rootSection.note ?? ""}`, n)
+  )
+    fail(
+      `뿌리 부품 ${n}(@root)이 한 페이지 설명 뿌리 레이아웃 절(root)의 토막 · 풀이에 없다 — 앱이 빠뜨리면 조용히 아무 일도 없다`
+    )
+  if (readmeRoot && !named(readmeRoot, n))
+    fail(`뿌리 부품 ${n}(@root)이 README.md 「### 5.」 절에 없다`)
+}
 
 if (failures.length) {
   console.error(

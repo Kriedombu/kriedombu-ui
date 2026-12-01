@@ -134,8 +134,18 @@ const active = () => {
 }
 
 /** 떠나기 — 바뀐 것이 있으면 묻고, 없으면 바로. 메뉴에서 부르면 메뉴가 다 닫힌 뒤 묻는다 */
+/** 창 없이 물으려 한 것을 한 번만 알린다 */
+let warnedNoGuard = false
+
 export function requestLeave(go: () => void) {
-  // 안내 창이 없는 앱에서 이동이 막히지 않게
+  // 안내 창이 없는 앱에서 이동이 막히지 않게 — 개발 때는 뿌리에 창이 없다고 알린다(D8 후속 · admin-web 보고)
+  if (anyDirty() && !listeners.size && !warnedNoGuard) {
+    warnedNoGuard = true
+    if (process.env.NODE_ENV !== "production")
+      console.error(
+        "kriedombu-ui: useLeaveGuard가 바뀐 것을 알렸지만 <LeaveGuard />가 없습니다. 앱 뿌리에 한 번 두십시오(README 5절)."
+      )
+  }
   if (!anyDirty() || !listeners.size) return go()
   // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 이동 막대가 먼저 뜨지 않게(W2 D2 100)
   tell("ask")

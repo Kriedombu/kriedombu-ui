@@ -97,7 +97,7 @@ const NO_TOASTS: Toasts = []
 const appDefaults = () =>
   typeof document === "undefined" ? undefined : document.documentElement.dataset
 
-/** 앱 뿌리에 하나 */
+/** @root 앱 뿌리에 하나 — 없으면 notify의 알림이 뜨지 않는다(README 5절 · check:usage ⑪) */
 export function Toaster(props: ToasterProps) {
   const id = useId()
   const first = useSyncExternalStore(

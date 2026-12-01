@@ -2208,7 +2208,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        navigate: { type: "Navigate", required: true }
+        navigate: { type: "Navigate", required: false }
     Legend:
       entry: "."
       source: "components/chart/ChartFrame.tsx"
