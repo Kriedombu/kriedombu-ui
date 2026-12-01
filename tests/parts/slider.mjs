@@ -147,6 +147,8 @@ export default {
           await t.page.keyboard.press(k)
           t.eq((await read(t, id))[0], want, `${id} ${k}`)
         }
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         t.eq(
           (await t.rect('[data-testid="zero"] .kui-slider-fill')).w,
           0,

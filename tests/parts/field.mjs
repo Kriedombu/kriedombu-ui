@@ -331,6 +331,8 @@ export default [
         // 웹킷은 기본으로 링크를 Tab으로 건너뛴다(맥 설정) — 초점은 줄 수 있다
         const link = t.$('[data-testid="taken"] a')
         if (t.engine === "webkit") await link.focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         t.eq(await t.focused(), "로그인", "링크")
         t.eq(
           await t.css('[data-testid="taken"] a', "outline-width"),

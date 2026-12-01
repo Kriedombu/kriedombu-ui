@@ -23,7 +23,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { parts, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
-import { NEW_TAB_TIMEOUT, WAIT_MS } from "../tests/lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS, launchOpts } from "../tests/lib.mjs"
 
 const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
 const PAGES = share(
@@ -92,7 +92,7 @@ const open = async (page, base, p) => {
 const server = await startServer("BROWSER_ITEMS_PORT")
 try {
   if (["4", "12", "14", "27"].some((i) => ITEMS.includes(i))) {
-    const browser = await chromium.launch()
+    const browser = await chromium.launch(launchOpts("chromium"))
     try {
       for (const p of PAGES) {
         // ④ 새 탭

@@ -288,6 +288,8 @@ export default [
           await t.page.locator('[data-slot="confirm-dialog"]').waitFor()
           await tipGone(t)
           await t.page.keyboard.press("Tab")
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           await t.page.keyboard.press("Enter")
           await gone(t, "confirm-dialog")
           await t.wait(300)

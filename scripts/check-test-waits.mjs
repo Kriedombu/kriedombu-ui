@@ -28,6 +28,11 @@
 //      `node scripts/check-test-waits.mjs --update`로 기준을 내린다(올리지는 않는다 — 올려야 하면 기준 파일을 손으로 고쳐 검토에 드러나게).
 //      근거: Playwright page.waitForTimeout 「Never wait for timeout in production. Tests that wait for time are inherently flaky.」
 //      (https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · Playwright Clock(https://playwright.dev/docs/clock)
+//   ⑪ (①의 이웃) 초점을 옮긴 뒤(.focus() · Tab 누름) 여섯 문장 안의 t.rect · boundingBox — 사이에 기다리는 도구가 없으면. 초점이 건 스크롤을
+//      웹킷 · 파이어폭스는 다음 그림 틀에 한다 — 바로 읽으면 굴리기 전 자리(filter 「초점 고리 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
+//   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 누름으로 새 탭을 여는 시험기(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
+//      tests/lib.mjs launchOpts(엔진)로 — Playwright 1.62-1.65 headless shell 크로미움에서 새 탭이 이따금 안 열린다(빈 기계에서 checkbox ④ 4/6 ·
+//      https://github.com/microsoft/playwright/issues/42142 · 우회 channel "chromium"). 1.66 이상으로 올리면 launchOpts의 그 줄을 걷는다
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -181,6 +186,19 @@ for (const file of files) {
     return Boolean(free && FREE_GUARDS.has(free) && !helpers.has(free))
   }
   const hasGuard = through(isGuardCall)
+  /** 쪽 안 함수(evaluate · waitForFunction …) 안의 부름인가 */
+  const inPage11 = (n) => {
+    for (let q = n.parent; q; q = q.parent)
+      if (
+        ts.isFunctionLike(q) &&
+        ts.isCallExpression(q.parent) &&
+        /^(evaluate|evaluateAll|evaluateHandle|waitForFunction|addInitScript)$/.test(
+          nameOf(q.parent).prop ?? ""
+        )
+      )
+        return true
+    return false
+  }
   // ①에서는 판이 사라지기를 기다린 것(waitFor 「detached」 · 「hidden」 · gone)도 끊음 — 읽는 것은 다음 판이거나 판 밖
   const isGoneWait = (n) => {
     if (!ts.isCallExpression(n)) return false
@@ -239,6 +257,21 @@ for (const file of files) {
     return (
       prop === "boundingBox" ||
       (prop === "rect" && on && ts.isIdentifier(on) && on.text === "t")
+    )
+  })
+  // ⑪ 시작 — 쪽 밖에서 부른 .focus() · keyboard.press("…Tab…")
+  const focuses11 = through((n) => {
+    if (!ts.isCallExpression(n) || inPage11(n)) return false
+    const { prop } = nameOf(n)
+    if (prop === "focus" && n.arguments.length === 0) return true
+    const a = n.arguments[0]
+    return (
+      prop === "press" &&
+      a &&
+      (ts.isStringLiteral(a) ||
+        ts.isNoSubstitutionTemplateLiteral(a) ||
+        ts.isTemplateExpression(a)) &&
+      /Tab/.test(a.getText(sf))
     )
   })
   // ② 시작 — scrollTop · scrollLeft 대입 · .select()
@@ -458,6 +491,14 @@ for (const file of files) {
             `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
           )
       }
+      // ⑪ 초점을 옮기고(.focus() · Tab) 바로 자리를 읽음 — 초점이 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 틀에 한다
+      if (focuses11(s) && !hasGuard(s)) {
+        const x = after(6, reads1, hasGuard)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ⑪ 초점을 옮기고(${line(s)}줄) 바로 자리를 읽음 — 초점 스크롤이 다음 틀에 옴(t.box(…, { frames: 3 })로 멈춘 뒤)`
+          )
+      }
       if (sets2(s) && !hasGuard(s)) {
         const x = after(3, (y) => reads2(y) && sameEl2(s, y), hasGuard)
         if (x)
@@ -496,6 +537,7 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
     bad.push(...shortCaps(sf, file))
     capFiles++
     let launch = null
+    const launches = []
     let imports = false
     let runs = false
     each(sf, (n) => {
@@ -516,10 +558,37 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
         imports = true
       const { free, prop } = nameOf(n)
       if (prop === "launch" && !launch) launch = n
+      if (prop === "launch") launches.push(n)
       if (free === "runUnit") runs = true
     })
     if (!launch) continue
     launchers++
+    // ⑩ 수정키 · 가운데 누름의 새 탭을 여는(그런 시험을 도는) 시험기는 launchOpts(엔진)로 띄운다
+    // 코드 안의 것만 — 수정키 속성(modifiers) · 가운데 누름(button: "middle") · tests/parts · tests/judgement.mjs를 부르는 글(주석은 보지 않음)
+    const opensTabs = some(
+      sf,
+      (n) =>
+        (ts.isPropertyAssignment(n) &&
+          (n.name.getText(sf) === "modifiers" ||
+            (n.name.getText(sf) === "button" &&
+              ts.isStringLiteral(n.initializer) &&
+              n.initializer.text === "middle"))) ||
+        (ts.isStringLiteral(n) &&
+          /(^|\/)tests\/parts$|tests\/judgement\.mjs$/.test(n.text))
+    )
+    if (opensTabs)
+      for (const l of launches) {
+        // 크로미움만(파이어폭스 · 웹킷 launch는 결함 밖)
+        if (/^(firefox|webkit)$/.test(l.expression.expression.getText(sf)))
+          continue
+        const a = l.arguments[0]
+        const ok =
+          a && ts.isCallExpression(a) && nameOf(a).free === "launchOpts"
+        if (!ok)
+          bad.push(
+            `${file}:${sf.getLineAndCharacterOfPosition(l.getStart(sf)).line + 1} ⑩ 수정키 · 가운데 누름으로 새 탭을 여는 시험기가 launchOpts(엔진) 없이 띄움 — headless shell 크로미움은 새 탭이 이따금 안 열린다(Playwright #42142 · tests/lib.mjs launchOpts)`
+          )
+      }
     if (!imports || !runs) {
       const at = sf.getLineAndCharacterOfPosition(launch.getStart(sf)).line + 1
       bad.push(

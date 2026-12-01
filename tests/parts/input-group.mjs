@@ -120,6 +120,8 @@ export default {
       async (t) => {
         await t.open()
         await control(t, "btn").focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
         const b = t.page.locator('[data-testid="apply"]')
         t.ok(await active(b), "단추")
@@ -238,6 +240,8 @@ export default {
     ) => {
       await t.open()
       await control(t, "both").focus()
+      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      await t.still(":focus", { frames: 3 })
       await t.page.evaluate(() => {
         document.querySelector(".kui-scope").dataset.density = "roomy"
         document.querySelector(".kui-scope").dataset.theme = "dark"

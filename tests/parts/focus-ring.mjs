@@ -206,6 +206,8 @@ export default {
         t.eq(await pad(t, "Bottom"), "68px", "아래 여백 = 56 + 12")
         await t.$("@item-29").focus()
         await tabTo(t, "last-field")
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         await t.wait(100)
         const field = await t.rect('[data-testid="last-field"] input')
         const bar = await t.rect("@bar")
@@ -236,6 +238,8 @@ export default {
         await place()
         await t.$("@item-19").focus({ preventScroll: true })
         await t.page.keyboard.press("Tab")
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         await t.page.waitForFunction(
           () =>
             document.activeElement?.getAttribute("data-testid") === "item-20"

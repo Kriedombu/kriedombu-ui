@@ -498,9 +498,12 @@ export default [
         )
         t.eq(await floatH(t), 0, "문서에는 안 적음")
         await t.$(F).focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         for (let i = 0; i < 11; i++) {
           await t.page.keyboard.press("Tab")
-          await t.wait(60)
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           const bottom = await t.page.evaluate(
             () => document.activeElement.getBoundingClientRect().bottom
           )

@@ -644,6 +644,8 @@ const filterChips = {
         await t.open()
         const w = (await t.rect(clear("state"))).w
         await t.$(clear("state")).focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press("Enter")
         await t.wait(150)
         t.eq(await chips(t, "state"), [], "모두 풀림")

@@ -177,7 +177,7 @@ try {
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
-        const browser = await ENGINES[e].launch(launchOpts())
+        const browser = await ENGINES[e].launch(launchOpts(e))
         while (next < tasks.length) {
           const { row, key } = tasks[next++]
           const spec = row.시험

@@ -219,6 +219,8 @@ export default [
           await t.wait(100)
           // 단추에 초점을 줄 때 브라우저가 머리글 밑의 단추를 보이게 당긴다 — 그 뒤부터 잰다
           await t.$(pick("bar-st")).focus()
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           await t.wait(100)
           const sy = await t.page.evaluate(() => scrollY)
           t.ok(sy > 0, "내려온 자리")
@@ -859,7 +861,8 @@ export default [
         await t.page.keyboard.press("Tab")
         t.eq(await t.css(pick("p-none"), "outline-width"), "2px", "단추 고리")
         t.eq(await t.css(pick("p-none"), "outline-offset"), "2px", "띄움 2")
-        const r = await t.rect(pick("p-none"))
+        // 초점 · 올림이 건 스크롤이 멈춘 뒤의 상자(그림 틀 셋 같음) — 바로 읽으면 웹킷이 다음 틀에 굴리기 전 자리를 읽는다(부하 2026-12-02 y 856 ≠ 466)
+        const r = await t.box(pick("p-none"), { frames: 3 })
         await t.$(pick("p-none")).hover()
         await t.wait(200)
         t.eq(
@@ -867,7 +870,7 @@ export default [
           await t.token(pick("p-none"), "hover"),
           "올림 hover"
         )
-        t.eq(await t.rect(pick("p-none")), r, "크기 그대로")
+        t.eq(await t.box(pick("p-none"), { frames: 3 }), r, "크기 그대로")
         const line = '[data-testid="panel"] a >> nth=1'
         await t.$(line).focus()
         // 사파리 엔진은 링크를 Option+Tab으로만 옮긴다(브라우저 설정)
@@ -880,7 +883,7 @@ export default [
         )
         t.eq(await t.css(line, "outline-width"), "2px", "줄 고리")
         t.eq(await t.css(line, "outline-offset"), "-2px", "줄 안쪽")
-        const lr = await t.rect(line)
+        const lr = await t.box(t.$(line), { frames: 3 })
         await t.$(line).hover()
         await t.wait(200)
         t.eq(
@@ -888,7 +891,7 @@ export default [
           await t.token(line, "hover"),
           "줄 올림"
         )
-        t.eq(await t.rect(line), lr, "줄 크기 그대로")
+        t.eq(await t.box(t.$(line), { frames: 3 }), lr, "줄 크기 그대로")
       },
       "UC-36-14 강제 색 — 점선 · 값 칸 테두리 · 지금 줄 왼쪽 2px": forced(
         async (t) => {

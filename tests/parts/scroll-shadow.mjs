@@ -160,6 +160,9 @@ export default [
       "끝 칸 링크에 초점 — 끝까지 넘겨져 오른쪽이 바래지 않음": async (t) => {
         await t.open()
         await t.$("@links-a-1-6").focus()
+        // 초점이 건 칸의 가로 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪). 칸에는 스크롤에 매인
+        // 바램 움직임이 늘 걸려 있어 t.still(":focus")은 끝나지 않는다 — 스크롤 값으로 본다
+        await t.settledScroll("@links", { frames: 3 })
         await waitFades(t, "@links", [24, 0])
         const a = await t.rect("@links-a-1-6")
         const c = await t.rect("@links")

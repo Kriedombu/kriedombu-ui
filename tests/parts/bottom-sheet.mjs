@@ -210,6 +210,8 @@ const suites = [
           await t.open()
           await open(t, "filter")
           await t.$("@filter-q").focus()
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           await t.page.setViewportSize({ width: 360, height: 360 })
           await t.wait(300)
           const f = await t.rect(`${DLG} .kui-dialog-footer`)

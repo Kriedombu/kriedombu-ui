@@ -76,7 +76,7 @@ try {
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
-        const browser = await ENGINES[e].launch(launchOpts())
+        const browser = await ENGINES[e].launch(launchOpts(e))
         while (next < tasks.length) {
           const { s, name, run } = tasks[next++]
           if (s.engines && !s.engines.includes(e)) continue

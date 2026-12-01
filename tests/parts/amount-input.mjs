@@ -350,6 +350,8 @@ export default {
           t.eq(await el.inputValue(), "ㅁ", "조합")
           await cdp.send("Input.insertText", { text: "ㅁ" })
         } else await el.fill("ㅁ")
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         t.eq(await el.inputValue(), "ㅁ", "남음")
         t.eq(await err(t, "price"), [INT], "오류")
         for (const w of [360, 320]) {

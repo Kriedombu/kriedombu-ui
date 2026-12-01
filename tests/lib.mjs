@@ -50,8 +50,13 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - SLOWMO=ms: Playwright 동작마다 ms를 끼운다(launch slowMo) — 시험 쪽 시간이 늘어남(부하에서 누름 · 읽기 사이가 벌어짐)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
  */
-export const launchOpts = () =>
-  process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}
+export const launchOpts = (engine) => ({
+  ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
+  // 수정키(⌘ · Ctrl) · 가운데 누름의 새 탭이 이따금 안 열린다 — Playwright 1.62-1.65의 headless shell 크로미움 결함(Chromium 쪽 고침 2026-10-27 ·
+  // Playwright 1.66에 실림 예정 · https://github.com/microsoft/playwright/issues/42142). 우회: 온전한 크로미움(channel "chromium")으로 띄움.
+  // 수정키 누름이 있는 시험을 도는 시험기는 이것으로 띄운다(check:test-waits ⑩) — 1.66 이상으로 올리면 이 줄을 걷는다
+  ...(engine === "chromium" ? { channel: "chromium" } : {}),
+})
 export const injectLate = async (ctx) => {
   const ms = Number(process.env.LATE_TIMERS ?? 0)
   if (!ms) return

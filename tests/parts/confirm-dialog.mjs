@@ -547,6 +547,8 @@ export default [
           )
           const y0 = (await t.rect(`${DLG} .kui-dialog-title`)).y
           await t.page.keyboard.press("Tab")
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           t.eq(await focus(t), "dialog-body", "본문에 초점")
           t.eq(await t.css(body, "outline-width"), "2px", "보이는 초점")
           await t.page.keyboard.press("End")
