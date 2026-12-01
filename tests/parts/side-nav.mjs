@@ -184,23 +184,27 @@ export default {
       },
     "접힌 항목 — 훑으면 풍선이 바로(0.1초 안) · 앞 풍선은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
-        await t.open({ rail: "1" })
+        // 「바로」를 실제 시간(누름 포함 0.6초)으로 재면 부하에서 올림 동작이 늘어 넘는다 — 쥔 시계로 앱 시간 0.1초 안(지연 200을 거치지 않음)
+        await t.openHeld({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
-        const t0 = Date.now()
         await items.nth(0).hover()
-        await t.page.waitForSelector('[role="tooltip"]')
-        t.ok(Date.now() - t0 < 600, "바로")
+        await t.tick(99)
+        await t.page.waitForSelector('[role="tooltip"]', { timeout: WAIT_MS })
+        t.eq(await t.page.locator('[role="tooltip"]').count(), 1, "바로")
         t.eq(
           await t.page.locator('[role="tooltip"]').textContent(),
           "대시보드",
           "글"
         )
         await items.nth(3).hover()
+        await t.tick(99)
         await t.page.waitForFunction(
           () =>
             [...document.querySelectorAll('[role="tooltip"]')]
               .map((x) => x.textContent)
-              .join() === "거래처"
+              .join() === "거래처",
+          null,
+          { timeout: WAIT_MS }
         )
         t.eq(await t.page.locator('[role="tooltip"]').count(), 1, "겹침 0")
         t.eq(
