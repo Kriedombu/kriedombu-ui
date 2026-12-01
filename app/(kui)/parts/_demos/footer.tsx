@@ -14,7 +14,7 @@ const LINKS = [
 export default function FooterDemo() {
   return (
     <>
-      <Section id="no-links" title="링크 없는 바닥글">
+      <Section id="no-links" title="링크 없는 푸터">
         <Footer data-testid="bare">
           <strong data-slot="demo-brand">나란상사</strong>
         </Footer>

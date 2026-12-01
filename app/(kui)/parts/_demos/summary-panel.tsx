@@ -57,7 +57,7 @@ export default function SummaryPanelDemo() {
     <>
       <Section
         id="two"
-        title="두 열(부모 800 이상) — 요약 판이 머리글 아래에 붙어 따라옴"
+        title="두 열(부모 800 이상) — 요약 패널이 헤더 아래에 붙어 따라옴"
       >
         <Split data-testid="split">
           <div data-testid="main-col" style={{ display: "grid", gap: 12 }}>
@@ -83,7 +83,7 @@ export default function SummaryPanelDemo() {
           </SummaryPanel>
         </Split>
       </Section>
-      <Section id="tall" title="판이 화면보다 김 — 따라오지 않음">
+      <Section id="tall" title="패널이 화면보다 김 — 따라오지 않음">
         <Split>
           <div style={{ height: 1600 }} />
           <SummaryPanel data-testid="tall" title="품목 40줄" isSticky>
@@ -97,7 +97,7 @@ export default function SummaryPanelDemo() {
       </Section>
       <Section
         id="one"
-        title="한 열(부모 600) — 본문 아래 · 따라오지 않음 · 단추는 글 길이"
+        title="한 열(부모 600) — 본문 아래 · 따라오지 않음 · 버튼은 글 길이"
       >
         <div style={{ width: "min(600px, 100%)" }}>
           <Split>
@@ -113,7 +113,7 @@ export default function SummaryPanelDemo() {
           </Split>
         </div>
       </Section>
-      <Section id="phone" title="폰(부모 360) — 단추 꽉 · 긴 값">
+      <Section id="phone" title="폰(부모 360) — 버튼 꽉 · 긴 값">
         <div style={{ width: "min(360px, 100%)" }}>
           <SummaryPanel
             data-testid="phone"
@@ -124,7 +124,7 @@ export default function SummaryPanelDemo() {
           </SummaryPanel>
         </div>
       </Section>
-      <Section id="aside" title="어드민 상세의 옆칸 — 요약 + 활동">
+      <Section id="aside" title="어드민 상세의 사이드 패널 — 요약 + 활동">
         <Split>
           <Panel title="주문 상세">
             <p style={{ margin: 0 }}>본문</p>
@@ -142,7 +142,7 @@ export default function SummaryPanelDemo() {
           </AsidePanel>
         </Split>
       </Section>
-      <Section id="aside-sample" title="견본 옆칸r과 같은 활동 기록 셋">
+      <Section id="aside-sample" title="시안 옆칸r과 같은 활동 기록 셋">
         <Split>
           <Panel title="주문 상세(견본과 같은 칸)">
             <p style={{ margin: 0 }}>본문</p>

@@ -24,7 +24,7 @@ export const PHOTO: Part[] = [
     no: "90",
     slug: "gallery",
     name: "Gallery",
-    title: "사진 넘김",
+    title: "사진 슬라이드",
     group,
     layer: "유기체",
     load: () => import("../_demos/gallery"),

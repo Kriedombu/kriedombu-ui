@@ -23,7 +23,7 @@ export default function ButtonDemo() {
   const [posted, setPosted] = useState("")
   return (
     <>
-      <Section id="variants" title="변형 여섯">
+      <Section id="variants" title="variant 여섯">
         <div className="demo-row">
           {VARIANTS.map((v) => (
             <Button key={v} variant={v} data-testid={`v-${v}`}>
@@ -77,7 +77,7 @@ export default function ButtonDemo() {
       <Section
         id="pending"
         title="처리 중"
-        note="처리 중 글을 보이는 단추(showPendingLabel)는 도는 표시의 자리를 spinnerPlacement로 고름 — 「저장 중」 앞(start · 기본) · 뒤(end). 글을 보이지 않는 처리 중은 가운데"
+        note="처리 중 글을 보이는 버튼(showPendingLabel)은 스피너의 자리를 spinnerPlacement로 고름 — 「저장 중」 앞(start · 기본) · 뒤(end). 글을 보이지 않는 처리 중은 가운데"
       >
         <div className="demo-row">
           <Button
@@ -131,7 +131,7 @@ export default function ButtonDemo() {
           <output data-testid="submits">{submits}</output>
         </form>
       </Section>
-      <Section id="labels" title="글이 바뀌는 단추">
+      <Section id="labels" title="글이 바뀌는 버튼">
         <div className="demo-row">
           <Button
             data-testid="stable"
@@ -173,7 +173,7 @@ export default function ButtonDemo() {
           </div>
         </div>
       </Section>
-      <Section id="submit" title="값이 다른 제출 단추 둘">
+      <Section id="submit" title="값이 다른 제출 버튼 둘">
         <form
           className="demo-row"
           data-testid="two"

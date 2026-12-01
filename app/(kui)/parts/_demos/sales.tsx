@@ -135,7 +135,7 @@ export default function SalesDemo() {
       </Section>
       <Section
         id="states"
-        title="불러오는 중 · 한 구역만 실패(구역마다 — 05 30-36)"
+        title="불러오는 중 · 한 섹션만 실패(섹션마다 — 05 30-36)"
       >
         <div className="demo-col">
           <Sales
@@ -151,12 +151,12 @@ export default function SalesDemo() {
         </div>
       </Section>
       {/* 판 안쪽 폭 640 = 판 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
-      <Section id="narrow" title="판 안쪽 640 · 639 · 360">
+      <Section id="narrow" title="패널 안쪽 640 · 639 · 360">
         <div
           className="demo-scroll"
           data-scroll-x=""
           role="region"
-          aria-label="판 안쪽 640 · 639 · 360"
+          aria-label="패널 안쪽 640 · 639 · 360"
           tabIndex={0}
         >
           {[666, 665, 360].map((w) => (

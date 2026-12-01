@@ -10,7 +10,7 @@ export default function ButtonLinkDemo() {
   const [starts, setStarts] = useState(0)
   return (
     <>
-      <Section id="variants" title="변형">
+      <Section id="variants" title="variant">
         <div className="demo-row">
           <ButtonLink href="/parts/button" data-testid="inner">
             주문 보기

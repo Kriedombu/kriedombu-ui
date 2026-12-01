@@ -6,7 +6,8 @@ import type { Usage } from "../usage.ts"
 export const BEHAVIOR: Record<string, Usage> = {
   "aria-router": {
     when: "링크를 누를 때 페이지 전체를 다시 읽지 않음",
-    avoid: "링크마다 따로 잇지 않음 — 앱 뿌리에 한 번(Next 앱은 NextRouter)",
+    avoid:
+      "링크마다 따로 잇지 않음 — 루트 레이아웃에 한 번(Next 앱은 NextRouter)",
     props: [
       {
         name: "navigate",
@@ -35,7 +36,7 @@ export const BEHAVIOR: Record<string, Usage> = {
   "list-query": {
     when: "검색 조건을 주소에 남김(앱 공용)",
     avoid:
-      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 부름",
+      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import",
     props: [
       {
         name: "history",
@@ -61,19 +62,23 @@ const { params, set } = useListQuery()
 set({ status: "wait" })`,
   },
   refocus: {
-    when: "창을 닫으면 원래 누르던 단추로 돌아감",
-    avoid: "창 · 메뉴 부품은 이미 함 — 앱이 직접 연 판에만 부름",
+    when: "다이얼로그를 닫으면 원래 누르던 버튼으로 돌아감",
+    avoid: "다이얼로그 · 메뉴 컴포넌트는 이미 함 — 앱이 직접 연 패널에만 호출",
     props: [
-      { name: "opener", of: "refocusAfterOverlay", note: "창을 연 단추" },
+      {
+        name: "opener",
+        of: "refocusAfterOverlay",
+        note: "다이얼로그를 연 버튼",
+      },
       {
         name: "overlay",
         of: "refocusAfterOverlay",
-        note: "닫힌 창(초점이 안에 있었나 봄)",
+        note: "닫힌 다이얼로그(포커스가 안에 있었나 봄)",
       },
       {
         name: "fn",
         of: "afterMenusClose",
-        note: "메뉴가 다 닫힌 뒤 할 일(창 열기)",
+        note: "메뉴가 다 닫힌 뒤 할 일(다이얼로그 열기)",
       },
     ],
     lang: "ts",
@@ -100,7 +105,7 @@ refocusAfterOverlay(openerRef.current)`,
       {
         name: "keyFor",
         of: "useAttemptKey",
-        note: "보낼 내용(글) → 재전송 키 — 같은 내용이면 같은 키",
+        note: "보낼 내용(글) → 멱등성 키 — 같은 내용이면 같은 키",
       },
       {
         name: "settle",
@@ -120,19 +125,19 @@ const attempt = useAttemptKey()
 const key = attempt.keyFor(JSON.stringify(body))`,
   },
   "save-form": {
-    when: "저장 폼 공통 처리(앱 공용) — 붙기 전 제출 막기 · 읽기 · 검사 · 보내기 · 결과",
-    avoid: "디자인 시스템 진입점에는 없음 — kriedombu-ui/app에서 부름",
+    when: "저장 폼 공통 처리(앱 공용) — 하이드레이션 전 제출 막기 · 읽기 · 검사 · 보내기 · 결과",
+    avoid: "디자인 시스템 진입점에는 없음 — kriedombu-ui/app에서 import",
     props: [
       {
         name: "send",
         of: "useSave",
-        note: "보내는 함수 — (본문, 재전송 키) → 결과",
+        note: "보내는 함수 — (본문, 멱등성 키) → 결과",
       },
       { name: "doneMessage", of: "useSave", note: "저장 뒤 알림 글" },
       {
         name: "focus",
         of: "useSave",
-        note: "오류 때 초점 — field(첫 칸) · summary(요약)",
+        note: "오류 때 포커스 — field(첫 칸) · summary(요약)",
       },
       { name: "form", of: "fieldsOf", note: "폼 → 이름으로 값을 읽는 함수" },
     ],
@@ -144,7 +149,7 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
   },
   "theme-mode": {
     when: "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
-    avoid: "화면의 모드 단추는 ThemeToggle · ThemeMenu(이 훅의 값을 씀)",
+    avoid: "화면의 모드 버튼은 ThemeToggle · ThemeMenu(이 훅의 값을 씀)",
     props: [
       {
         name: "config",
@@ -160,7 +165,7 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
       {
         name: "config",
         of: "ThemeConfigProvider",
-        note: "ThemeScript와 같은 설정 — 모드 단추가 같은 저장 이름을 쓰고 다른 탭 · 기기 모드를 맞춤",
+        note: "ThemeScript와 같은 설정 — 모드 버튼이 같은 저장 이름을 쓰고 다른 탭 · 기기 모드를 맞춤",
       },
     ],
     code: `import { ThemeConfigProvider, ThemeScript } from "kriedombu-ui"
@@ -174,7 +179,7 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
   },
   "reduced-motion": {
     when: "폰의 『동작 줄이기』를 지키고, 페이지를 옮기면 맨 위에서 시작",
-    avoid: "부품은 이미 지킴 — 앱이 직접 움직이는 곳에만 훅을 부름",
+    avoid: "컴포넌트는 이미 지킴 — 앱이 직접 움직이는 곳에만 훅을 호출",
     props: [],
     propsNote:
       "속성 없음 — useReducedMotion은 참 · 거짓 하나를 돌려주고, ScrollTop은 레이아웃에 한 번",
@@ -186,22 +191,23 @@ const reduce = useReducedMotion()
   },
   "focus-ring": {
     when: "키보드로 움직일 때 지금 어디인지 테두리로 보임",
-    avoid: "부품마다 초점 고리를 따로 그리지 않음 — 패키지 CSS가 한 방식으로",
+    avoid:
+      "컴포넌트마다 포커스 링을 따로 그리지 않음 — 패키지 CSS가 한 방식으로",
     props: [
       {
         name: "--kui-header-h",
         of: "토큰",
-        note: "붙은 머리글 높이 — 초점 · 앵커가 그 아래로",
+        note: "sticky 헤더 높이 — 포커스 · 앵커가 그 아래로",
       },
       {
         name: "--kui-float-h",
         of: "토큰",
-        note: "아래 막대 높이 — 초점이 그 위로",
+        note: "아래 막대 높이 — 포커스가 그 위로",
       },
       {
         name: "--kui-focus-offset",
         of: "토큰",
-        note: "고리와 칸 사이(기본 2 · 입력 칸 -1)",
+        note: "포커스 링과 칸 사이(기본 2 · 입력 칸 -1)",
       },
     ],
     lang: "ts",

@@ -27,7 +27,7 @@ export default function EmptyStateDemo() {
           }
         />
       </Section>
-      <Section id="search" title="검색 결과 없음 — 단추 하나(견본 67)">
+      <Section id="search" title="검색 결과 없음 — 버튼 하나(시안 67)">
         <EmptyState
           data-testid="search-one"
           title="검색 결과가 없습니다"

@@ -513,7 +513,7 @@ export function Sections() {
       <Section id="client" title="화면에서 정렬(링크 없음)">
         <ClientSort />
       </Section>
-      <Section id="loading" title="불러오는 중 — 뼈대 줄">
+      <Section id="loading" title="불러오는 중 — 스켈레톤 줄">
         <LoadingTable />
       </Section>
       <Section id="empty" title="빈 줄 세 갈래 · 기본 · 한 줄">
@@ -522,10 +522,10 @@ export function Sections() {
       <Section id="select" title="여러 줄 선택">
         <SelectTable />
       </Section>
-      <Section id="narrow" title="좁은 폭 — 줄 목록 · 가로 넘김 · 고정 열">
+      <Section id="narrow" title="좁은 너비 — 줄 목록 · 가로 스크롤 · 고정 열">
         <NarrowTables />
       </Section>
-      <Section id="flush" title="판 안(flush)">
+      <Section id="flush" title="패널 안(flush)">
         <FlushTable />
       </Section>
     </>

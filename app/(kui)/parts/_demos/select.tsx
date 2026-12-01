@@ -77,7 +77,7 @@ export default function SelectDemo() {
         />
         <output data-testid="inco-last">{last}</output>
       </Section>
-      <Section id="required" title="이름표 감춤 · 필수 · 거절">
+      <Section id="required" title="라벨 감춤 · 필수 · 거절">
         <form
           noValidate
           className="demo-col"
@@ -182,7 +182,7 @@ export default function SelectDemo() {
           />
         </div>
       </Section>
-      <Section id="long" title="긴 글 — 잘리면 풍선 · 판은 줄바꿈">
+      <Section id="long" title="긴 글 — 잘리면 툴팁 · 패널은 줄바꿈">
         <div className="demo-box" style={{ width: 240, maxWidth: "100%" }}>
           <Select
             data-testid="long"
@@ -193,7 +193,7 @@ export default function SelectDemo() {
           />
         </div>
       </Section>
-      <Section id="row" title="한 줄의 단추와 같은 높이 · 글 길이 폭">
+      <Section id="row" title="한 줄의 버튼과 같은 높이 · 글 길이 너비">
         <div className="demo-row" data-align-row="">
           <Select
             data-testid="fit"
@@ -234,7 +234,7 @@ export default function SelectDemo() {
         </div>
         <p data-testid="below">아래 글</p>
       </Section>
-      <Section id="scope" title="구역의 밀도를 물려받는 판">
+      <Section id="scope" title="스코프의 밀도를 물려받는 패널">
         <Scope density="roomy">
           <Select data-testid="roomy" label="넉넉" options={CITY} />
           <SortMenu

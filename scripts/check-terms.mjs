@@ -9,6 +9,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
+import { devTexts, lineOf } from "./lib/dev-text.mjs"
+
 const root = path.resolve(import.meta.dirname, "..")
 
 /** [옛 말(정규식), 쓸 말] */
@@ -115,11 +117,61 @@ for (const rel of COPY_FILES)
       )
   })
 
+// ④ 개발자 글(가이드 · README · 컴포넌트 목록 · 컴포넌트 쪽 사용법 · 데모 절 제목 · 설명)의 완역 용어(결정 112 · docs/용어-개발자글.md)
+//    자리는 scripts/lib/dev-text.mjs가 뽑는다 — README는 코드 울타리 · 인라인 코드 밖, .ts(x)는 주석 밖 글(데모는 <Section> title · note,
+//    _registry는 title). 화면 문구 파일(components/copy · lib/screens)과 데모 안의 흉내 낸 앱 글은 보지 않는다. 「」 안 인용은 뺀다.
+//    뜻이 하나인 옛 말만 — 칸 · 줄 · 자리 · 판 · 묶음처럼 뜻이 여럿인 말은 문장마다 사람이 본다
+const DEV_TERMS = [
+  [/촘촘|넉넉/, "compact · roomy(밀도 density)"],
+  [/씨앗/, "시드"],
+  [/뿌리 레이아웃|앱 뿌리/, "루트 레이아웃"],
+  [/(?<![가-힣])움직임/, "모션 · 동작 줄이기"],
+  [/굳힌 테마/, "프리셋 테마"],
+  [/단추/, "버튼"],
+  [/(?<![/])부품(?!-)/, "컴포넌트"],
+  [
+    /판 올리기|판 태그|(?<![가-힣])[부주] 판(?![가-힣])/,
+    "버전 올리기 · 버전 태그 · 부 버전",
+  ],
+  [/초점/, "포커스"],
+  [/서랍/, "드로어"],
+  [/머리글/, "헤더"],
+  [/바닥글/, "푸터"],
+  [/도는 표시/, "스피너"],
+  [/경로 표시/, "breadcrumb"],
+  [/이름표/, "라벨"],
+  [/말풍선|풍선/, "popover · 툴팁"],
+  [/한 페이지 설명|부품 목차/, "가이드 · 컴포넌트 목록"],
+  [/견본/, "데모 · 샘플 화면 · 시안"],
+  [/쓰는 법|언제 쓰나|쓰지 말 것/, "사용법 · 사용할 때 · 사용하지 않을 때"],
+  [/글쇠|꼬리표|나눔선|얼굴 사진/, "키 · 태그 · 구분선 · 아바타"],
+  [
+    /미끄럼 막대|정도 막대|이동 막대|옆 메뉴/,
+    "슬라이더 · 미터 · 내비게이션 진행 바 · 사이드 내비게이션",
+  ],
+  [/재전송 키|새로 받기/, "멱등성 키 · 새로고침"],
+  [/깨는 바꿈|없앨 예정/, "호환되지 않는 변경 · 제거 예정(deprecated)"],
+  [
+    /척도|글 단계|상태 회색|뜻 색|문턱|갈림/,
+    "스케일 · 타이포그래피 스케일 · 상태 색 · 시맨틱 색 · 임계값 · 면 구분",
+  ],
+]
+const devPieces = devTexts(root)
+const devFiles = new Set(devPieces.map((p) => p.file))
+for (const p of devPieces) {
+  const text = p.text.replace(/「[^」]*」/g, "「」").replace(/\s+/g, " ")
+  for (const [old, use] of DEV_TERMS)
+    if (old.test(text))
+      failures.push(
+        `${p.file}:${lineOf(p.src, p.start)} 「${text.trim().slice(0, 60)}」 — 개발자 글 ${use}(결정 112)`
+      )
+}
+
 if (failures.length) {
   console.error(`화면 용어 검사 실패 ${failures.length}건`)
   for (const f of failures) console.error(`- ${f}`)
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_TERMS.length}묶음 없음`
 )

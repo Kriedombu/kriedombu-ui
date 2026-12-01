@@ -102,7 +102,7 @@ export default function CountBadgeDemo() {
           </span>
         </div>
       </Section>
-      <Section id="header" title="머리글 320 — 나란한 아이콘 단추">
+      <Section id="header" title="헤더 320 — 나란한 아이콘 버튼">
         <div
           data-testid="header"
           style={{
@@ -128,7 +128,7 @@ export default function CountBadgeDemo() {
       </Section>
       <Section
         id="sample"
-        title="견본 70r과 같은 값 — 머리글 아이콘 링크(80) 견적함 1 · 장바구니 3"
+        title="시안 70r과 같은 값 — 헤더 아이콘 링크(80) 견적함 1 · 장바구니 3"
       >
         <div className="demo-row">
           <HeaderIconLink

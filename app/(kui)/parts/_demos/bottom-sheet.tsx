@@ -80,7 +80,7 @@ export default function BottomSheetDemo() {
           ))}
         </BottomSheet>
       </Section>
-      <Section id="never" title="시트로 바뀌지 않는 창">
+      <Section id="never" title="시트로 바뀌지 않는 다이얼로그">
         <div className="demo-row">
           <ConfirmDialog
             trigger={
@@ -105,7 +105,7 @@ export default function BottomSheetDemo() {
           </FormDialog>
         </div>
       </Section>
-      <Section id="scope" title="넉넉 구역에서 연 시트">
+      <Section id="scope" title="roomy 스코프에서 연 시트">
         <Scope density="roomy">
           <BottomSheet
             trigger={

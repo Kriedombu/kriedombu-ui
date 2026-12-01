@@ -132,7 +132,7 @@ export default function DisclosureDemo() {
         </DisclosureGroup>
         <output data-testid="card-keys">{cardKeys.join(",")}</output>
       </Section>
-      <Section id="card-sample" title="견본 51r과 같은 질문 넷">
+      <Section id="card-sample" title="시안 51r과 같은 질문 넷">
         <DisclosureGroup
           variant="card"
           data-testid="faq-s"
@@ -147,7 +147,7 @@ export default function DisclosureDemo() {
       </Section>
       <Section
         id="divided"
-        title="줄만(divided) — 묶음 사이 선(W2 판정 2-2) · 펼침 움직임은 모든 꼴 150ms(W2 D2 51)"
+        title="줄만(divided) — 그룹 사이 선(W2 판정 2-2) · 펼침 모션은 모든 variant 150ms(W2 D2 51)"
       >
         <DisclosureGroup
           variant="divided"
@@ -187,7 +187,7 @@ export default function DisclosureDemo() {
       </Section>
       <Section
         id="narrow-fold"
-        title="좁은 폭에서만 접는 칸(collapseBelow) — 부모 768 · 767 · 1024"
+        title="좁은 너비에서만 접는 칸(collapseBelow) — 부모 768 · 767 · 1024"
       >
         {[768, 767].map((w) => (
           <div key={w} style={{ width: `min(${w}px, 100%)` }}>
@@ -236,7 +236,7 @@ export default function DisclosureDemo() {
           items={[NOTICES[0]]}
         />
       </Section>
-      <Section id="in-table" title="표 칸 안 · 줄 목록 안(부모 360)">
+      <Section id="in-table" title="표 셀 안 · 줄 목록 안(부모 360)">
         <div style={{ width: "min(360px, 100%)" }}>
           <table style={{ width: "100%", tableLayout: "fixed" }}>
             <tbody>

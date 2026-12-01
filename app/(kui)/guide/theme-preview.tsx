@@ -76,8 +76,8 @@ export function ThemePreview({
           className="grid gap-4 rounded-[var(--kui-card-r)] border border-[var(--border)] bg-[var(--background)] p-4 text-[var(--foreground)]"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <Button>주 단추</Button>
-            <Button variant="outline">테두리 단추</Button>
+            <Button>primary 버튼</Button>
+            <Button variant="outline">outline 버튼</Button>
             <StatusBadge tone="success">배송 완료</StatusBadge>
             <StatusBadge tone="warning">재고 적음</StatusBadge>
             <Checkbox defaultSelected>선택함</Checkbox>

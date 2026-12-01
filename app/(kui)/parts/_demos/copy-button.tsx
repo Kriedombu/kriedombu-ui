@@ -11,7 +11,7 @@ export default function CopyButtonDemo() {
   const [calls, setCalls] = useState(0)
   return (
     <>
-      <Section id="basic" title="기본 · 이름표">
+      <Section id="basic" title="기본 · 라벨">
         <div className="demo-row">
           <CopyButton
             value="012-345-678901"

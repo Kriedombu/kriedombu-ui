@@ -3,14 +3,14 @@ import type { Usage } from "../usage.ts"
 
 export const TEXT: Record<string, Usage> = {
   "page-head": {
-    when: "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 판과 구역의 h2 · h3 줄",
-    avoid: "판 안 제목만이면 Panel title",
+    when: "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+    avoid: "패널 안 제목만이면 Panel title",
     props: [
       { name: "title", of: "PageHead", note: "화면 제목(h1)" },
       { name: "back", of: "PageHead", note: "{ href, label? } — 앞 목록으로" },
       { name: "badge", of: "PageHead", note: "제목 옆 상태" },
       { name: "actions", of: "PageHead", note: "오른쪽 동작" },
-      { name: "action", of: "SectionHead", note: "구역 제목 오른쪽 동작" },
+      { name: "action", of: "SectionHead", note: "섹션 제목 오른쪽 동작" },
     ],
     code: `import { Button, PageHead, StatusBadge } from "kriedombu-ui"
 
@@ -39,7 +39,7 @@ export const TEXT: Record<string, Usage> = {
     avoid: "긴 글 전체가 중요하면 자르지 않음(Prose)",
     props: [
       { name: "lines", of: "Truncate", note: "보일 줄 수" },
-      { name: "maxWidth", of: "Truncate", note: "최대 폭" },
+      { name: "maxWidth", of: "Truncate", note: "최대 너비" },
       {
         name: "isFocusable",
         of: "Truncate",
@@ -52,13 +52,13 @@ export const TEXT: Record<string, Usage> = {
 <Truncate lines={2}>{product.description}</Truncate>`,
   },
   num: {
-    when: "Num — 숫자 폭을 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
+    when: "Num — 숫자 너비를 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
     avoid: "금액 모양은 Price",
     props: [
       { name: "isStrong", of: "Num", note: "굵게(합계 · 열쇠 값)" },
-      { name: "label", of: "EmptyValue", note: "「—」 대신 읽는 글" },
+      { name: "label", of: "EmptyValue", note: "「—」 대신 접근 가능한 이름" },
     ],
-    propsNote: "속성이 둘뿐 — 꼴은 글자 폭만 정함",
+    propsNote: "속성이 둘뿐 — 꼴은 글자 너비만 정함",
     code: `import { EmptyValue, Num } from "kriedombu-ui"
 
 <Num>1,240</Num>
@@ -90,12 +90,12 @@ export const TEXT: Record<string, Usage> = {
 <Person name="김하나" description="관리자" />`,
   },
   "code-kbd": {
-    when: "Code — 주문 번호 같은 코드 글 · Kbd — 글쇠 이름",
+    when: "Code — 주문 번호 같은 코드 글 · Kbd — 키 이름",
     avoid: "여러 줄 코드 덩어리는 CodeBlock",
     props: [
       { name: "children", of: "Code", note: "코드 글" },
       { name: "isKorean", of: "Code", note: "한글이 섞인 코드 — 글꼴을 맞춤" },
-      { name: "children", of: "Kbd", note: "글쇠 이름" },
+      { name: "children", of: "Kbd", note: "키 이름" },
     ],
     code: `import { Code, Kbd } from "kriedombu-ui"
 
@@ -103,7 +103,7 @@ export const TEXT: Record<string, Usage> = {
 <Kbd>Enter</Kbd>`,
   },
   "code-block": {
-    when: "설치 명령 · 설정 · 짧은 코드 토막처럼 사람이 그대로 복사해 쓰는 여러 줄 코드 — 왼쪽 위 언어 · 오른쪽 위 복사",
+    when: "설치 명령 · 설정 · 짧은 코드 코드 예처럼 사람이 그대로 복사해 쓰는 여러 줄 코드 — 왼쪽 위 언어 · 오른쪽 위 복사",
     avoid:
       "글 안의 짧은 코드 글은 Code · 바꿔 쓸 값 하나만 복사하면 CopyButton",
     props: [
@@ -120,7 +120,7 @@ export const TEXT: Record<string, Usage> = {
       {
         name: "copyLabel",
         of: "CodeBlock",
-        note: "복사 단추가 읽는 이름(기본 「<언어> 코드 복사」)",
+        note: "복사 버튼의 접근 가능한 이름(기본 「<언어> 코드 복사」)",
       },
     ],
     code: `import { CodeBlock } from "kriedombu-ui"
@@ -131,7 +131,7 @@ export const TEXT: Record<string, Usage> = {
     when: "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",
     avoid: "화면의 짧은 글에는 쓰지 않음",
     props: [
-      { name: "children", of: "Prose", note: "HTML 글 — 꼴은 부품이 정함" },
+      { name: "children", of: "Prose", note: "HTML 글 — 꼴은 컴포넌트가 정함" },
     ],
     propsNote: "속성이 하나뿐 — 안의 글 모양을 한 번에 정함",
     code: `import { Prose } from "kriedombu-ui"

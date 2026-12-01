@@ -13,7 +13,7 @@ export default function PriceDemo() {
         <Price data-testid="zero" value={won(0)} />
         <Price data-testid="big" value={won(1234567)} />
       </Section>
-      <Section id="lg" title="상세(lg) · 이름표">
+      <Section id="lg" title="상세(lg) · 라벨">
         <Price
           data-testid="lg"
           size="lg"
@@ -52,7 +52,7 @@ export default function PriceDemo() {
           ))}
         </div>
       </Section>
-      <Section id="narrow" title="칸 폭 150">
+      <Section id="narrow" title="칸 너비 150">
         <div data-testid="w150" style={{ width: 150 }}>
           <Price
             data-testid="p150"

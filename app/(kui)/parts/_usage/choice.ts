@@ -38,7 +38,7 @@ export const CHOICE: Record<string, Usage> = {
     avoid:
       "5개 이상은 Select · 짧은 보기 한 줄은 SegmentedControl · 설명이 큰 보기는 ChoiceCard",
     props: [
-      { name: "label", of: "RadioGroup", note: "묶음 이름" },
+      { name: "label", of: "RadioGroup", note: "그룹 이름" },
       {
         name: "options",
         of: "RadioGroup",
@@ -97,7 +97,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "width",
         of: "Select",
-        note: "칸 폭 — full · half · quarter · fit",
+        note: "칸 너비 — full · half · quarter · fit",
       },
       { name: "options", of: "SortMenu", note: "정렬 보기 — 목록 위 오른쪽" },
     ],
@@ -159,7 +159,7 @@ export const CHOICE: Record<string, Usage> = {
     props: [
       { name: "options", of: "SegmentedControl", note: "보기 목록" },
       { name: "value", of: "SegmentedControl", note: "선택한 값(조절됨)" },
-      { name: "fullWidth", of: "SegmentedControl", note: "같은 폭으로 채움" },
+      { name: "fullWidth", of: "SegmentedControl", note: "같은 너비로 채움" },
       {
         name: "scale",
         of: "SegmentedControl",
@@ -176,7 +176,7 @@ export const CHOICE: Record<string, Usage> = {
 />`,
   },
   filter: {
-    when: "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 칸 또는 서랍(웹)",
+    when: "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
     avoid:
       "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
     props: [
@@ -184,17 +184,17 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "options",
         of: "FilterPick",
-        note: "한 조건의 보기 — 단추를 누르면 펼침",
+        note: "한 조건의 보기 — 버튼을 누르면 펼침",
       },
       {
         name: "groups",
         of: "FilterPanel",
-        note: "왼쪽 칸의 조건 묶음",
+        note: "왼쪽 패널의 조건 그룹",
       },
       {
         name: "count",
         of: "FilterDrawer",
-        note: "적용된 조건 수 — 서랍 여는 단추에 보임",
+        note: "적용된 조건 수 — 드로어 여는 버튼에 보임",
       },
     ],
     code: `import { FilterBar, FilterPick, SortMenu } from "kriedombu-ui"
@@ -228,7 +228,7 @@ export const CHOICE: Record<string, Usage> = {
     when: "상태 · 분류처럼 주소를 바꾸는 하나 선택 — 목록 위 「전체 · 승인 대기 · 배송 중」",
     avoid: "화면 안 내용을 나누면 Tabs · 여러 조건은 FilterBar",
     props: [
-      { name: "label", of: "StatusTabs", note: "묶음 이름" },
+      { name: "label", of: "StatusTabs", note: "그룹 이름" },
       {
         name: "items",
         of: "StatusTabs",

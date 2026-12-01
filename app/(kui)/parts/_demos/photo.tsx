@@ -109,7 +109,7 @@ export default function PhotoDemo() {
       </Section>
       <Section
         id="loading"
-        title="받는 중 · 첫 줄만 eager · 가장 큰 그림만 우선"
+        title="받는 중 · 첫 줄만 eager · 가장 큰 이미지만 우선"
       >
         <div className="demo-row">
           <div style={W(160)}>

@@ -32,7 +32,7 @@ export default function SegmentedControlDemo() {
   const [err, setErr] = useState(false)
   return (
     <>
-      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+      <Section id="early" title="하이드레이션 전에 누른 값(05 20-5)">
         <div className="demo-col">
           <SegmentedControl
             data-testid="early"
@@ -60,7 +60,7 @@ export default function SegmentedControlDemo() {
           />
         </div>
       </Section>
-      <Section id="base" title="기간 — 옆 단추와 같은 높이">
+      <Section id="base" title="기간 — 옆 버튼과 같은 높이">
         <div className="demo-row" data-align-row="">
           <div>
             <SegmentedControl
@@ -131,7 +131,7 @@ export default function SegmentedControlDemo() {
       </Section>
       <Section
         id="states"
-        title="읽기 전용 · 저장 중 · 비활성 · 같은 폭 · 빈 값"
+        title="읽기 전용 · 저장 중 · 비활성 · 같은 너비 · 빈 값"
       >
         <div className="demo-col">
           <SegmentedControl

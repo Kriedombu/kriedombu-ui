@@ -3,8 +3,8 @@ import type { Usage } from "../usage.ts"
 
 export const NAV: Record<string, Usage> = {
   "text-link": {
-    when: "글 안이나 판 · 표 · 알림 안에서 다른 곳으로 가는 글",
-    avoid: "일을 시키면 Button · 단추 모양 링크는 ButtonLink",
+    when: "글 안이나 패널 · 표 · 알림 안에서 다른 곳으로 가는 글",
+    avoid: "일을 시키면 Button · 버튼 모양 링크는 ButtonLink",
     props: [
       { name: "href", of: "TextLink", note: "갈 주소(안쪽은 앱의 이동)" },
       { name: "isExternal", of: "TextLink", note: "바깥 사이트 — 새 탭 표시" },
@@ -60,7 +60,7 @@ export const NAV: Record<string, Usage> = {
         of: "Tabs",
         note: "{ id, label, content } — 탭과 그 내용",
       },
-      { name: "label", of: "Tabs", note: "묶음 이름" },
+      { name: "label", of: "Tabs", note: "그룹 이름" },
       { name: "variant", of: "Tabs", note: "box · underline" },
       { name: "selectedKey", of: "Tabs", note: "보이는 탭(조절됨)" },
     ],
@@ -69,19 +69,19 @@ export const NAV: Record<string, Usage> = {
 <Tabs label="거래처 정보" items={[{ id: "info", label: "기본 정보", content: info }, { id: "memo", label: "메모", content: memo }]} />`,
   },
   "anchor-nav": {
-    when: "긴 화면에서 구역으로 내려갈 때",
+    when: "긴 화면에서 섹션으로 내려갈 때",
     avoid: "화면을 옮기면 링크 · 내용을 바꿔 보이면 Tabs",
     props: [
       {
         name: "items",
         of: "AnchorNav",
-        note: "{ id, label } — id는 구역 제목의 id",
+        note: "{ id, label } — id는 섹션 제목의 id",
       },
       { name: "label", of: "AnchorNav", note: "이름(「상품 정보 바로가기」)" },
       {
         name: "orientation",
         of: "AnchorNav",
-        note: "horizontal 가로 줄 · vertical 옆 칸 목차(지금 구역 표시)",
+        note: "horizontal 가로 줄 · vertical 옆 열 목차(지금 섹션 표시)",
       },
     ],
     code: `import { AnchorNav } from "kriedombu-ui"
@@ -98,7 +98,7 @@ export const NAV: Record<string, Usage> = {
         of: "Stepper",
         note: "{ id, label, state: done · now · error · todo, href? }",
       },
-      { name: "label", of: "Stepper", note: "묶음 이름" },
+      { name: "label", of: "Stepper", note: "그룹 이름" },
     ],
     propsNote: "속성이 둘뿐 — 단계마다의 상태가 steps 안에 있음",
     code: `import { Stepper } from "kriedombu-ui"
@@ -106,9 +106,9 @@ export const NAV: Record<string, Usage> = {
 <Stepper label="가입 단계" steps={[{ id: "a", label: "약관", state: "done" }, { id: "b", label: "정보 입력", state: "now" }]} />`,
   },
   "top-nav": {
-    when: "붙어 있는 머리글과 그 안의 가로 메뉴 · 서랍 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+    when: "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
     avoid:
-      "어드민 왼쪽 막대는 SideNav · 서랍 안 줄은 점으로 부르는 꼴(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
+      "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
     props: [
       {
         name: "shrinkAt",
@@ -126,14 +126,14 @@ export const NAV: Record<string, Usage> = {
 </StickyHeader>`,
   },
   "side-nav": {
-    when: "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 서랍(모양은 대런 어드민 그대로)",
+    when: "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
     avoid:
-      "웹 머리글 메뉴는 NavLinks · NavDrawer · 점으로 부르는 꼴(SideNav.Root)은 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
+      "웹 헤더 메뉴는 NavLinks · NavDrawer · 점 표기(SideNav.Root)는 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
     props: [
       {
         name: "items",
         of: "SideNav",
-        note: "묶음 목록 — { title?, items: [{ href, label, icon(필수), children? }] }",
+        note: "그룹 목록 — { title?, items: [{ href, label, icon(필수), children? }] }",
       },
       {
         name: "isRail",
@@ -153,10 +153,10 @@ const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", ic
 </SideNavRoot>`,
   },
   footer: {
-    when: "바닥글의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
+    when: "푸터의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
     avoid: "본문 안의 링크 줄은 TextLink 목록",
     props: [
-      { name: "children", of: "Footer", note: "왼쪽 칸(상호 · 사업자 정보)" },
+      { name: "children", of: "Footer", note: "왼쪽 영역(상호 · 사업자 정보)" },
       { name: "links", of: "Footer", note: "아래 메뉴 — { href, label }" },
       { name: "label", of: "Footer", note: "아래 메뉴의 이름" },
     ],
@@ -170,8 +170,8 @@ const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", ic
     props: [
       { name: "total", of: "PrevNext", note: "항목 수" },
       { name: "value", of: "PrevNext", note: "지금 번호(조절됨)" },
-      { name: "prevHref", of: "PrevNext", note: "링크 꼴 — 이전 주소" },
-      { name: "nextHref", of: "PrevNext", note: "링크 꼴 — 다음 주소" },
+      { name: "prevHref", of: "PrevNext", note: "링크 형식 — 이전 주소" },
+      { name: "nextHref", of: "PrevNext", note: "링크 형식 — 다음 주소" },
     ],
     code: `import { PrevNext } from "kriedombu-ui"
 

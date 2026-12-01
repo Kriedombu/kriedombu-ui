@@ -59,7 +59,7 @@ export default function PanelDemo() {
           </Panel>
         </div>
       </Section>
-      <Section id="focus" title="앱이 제목에 초점을 보냄">
+      <Section id="focus" title="앱이 제목에 포커스를 보냄">
         <Panel data-testid="focus-panel" title="배송지" titleRef={title}>
           <Button
             variant="outline"
@@ -70,7 +70,7 @@ export default function PanelDemo() {
           </Button>
         </Panel>
       </Section>
-      <Section id="inside" title="판 안의 정보(44) · 표(39)">
+      <Section id="inside" title="패널 안의 정보(44) · 표(39)">
         <div style={COLS}>
           <Panel title="배송지" data-testid="kv-panel">
             <Details name="받는 분의 회사 이름과 부서 이름과 직함" />
@@ -87,7 +87,7 @@ export default function PanelDemo() {
       </Section>
       <Section
         id="narrow"
-        title="판 안쪽 480 이하에서 단추는 꽉 · 481은 글 길이"
+        title="패널 안쪽 480 이하에서 버튼은 꽉 · 481은 글 길이"
       >
         {[480, 481].map((w) => (
           <div

@@ -87,7 +87,7 @@ export default function EditableSectionDemo() {
           {keys.join(",")}
         </output>
       </Section>
-      <Section id="sections" title="구역 셋 — 한 번에 하나만 고침">
+      <Section id="sections" title="섹션 셋 — 한 번에 하나만 고침">
         <div style={{ maxWidth: 640, display: "grid", gap: 16 }}>
           <EditableSections>
             <EditableSection

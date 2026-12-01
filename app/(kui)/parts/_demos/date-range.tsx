@@ -73,7 +73,7 @@ export default function DateRangeDemo() {
         <output data-testid="applied">{applied.join("|")}</output>
         <output data-testid="keys">{keys}</output>
       </Section>
-      <Section id="calendar" title="달력 · 기간 제한 · 보이는 묶음 이름">
+      <Section id="calendar" title="달력 · 기간 제한 · 보이는 그룹 이름">
         <div style={{ maxWidth: 448 }}>
           <DateRange
             data-testid="cal"
@@ -110,7 +110,7 @@ export default function DateRangeDemo() {
           />
         </div>
       </Section>
-      <Section id="width" title="폭 — 360부터 나란히">
+      <Section id="width" title="너비 — 360부터 나란히">
         <div className="demo-scroll" data-scroll-x="">
           {[328, 359, 360].map((w) => (
             <div key={w} style={{ width: w }}>

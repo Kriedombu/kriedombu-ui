@@ -131,7 +131,7 @@ export default function AddressFieldsDemo() {
       <Section
         id="basic"
         title="배송지"
-        note="실제 주소 찾기 창은 앱이 넣습니다(패키지는 우편번호 서비스를 부르지 않습니다) — 이 견본의 창은 흉내 낸 것입니다."
+        note="실제 주소 찾기 다이얼로그는 앱이 넣습니다(패키지는 우편번호 서비스를 호출하지 않습니다) — 이 데모의 다이얼로그는 흉내 낸 것입니다."
       >
         <form
           noValidate
@@ -225,7 +225,7 @@ export default function AddressFieldsDemo() {
           <Case id="s-pending" init={FILLED} isPending />
         </div>
       </Section>
-      <Section id="width" title="폭 · 긴 글">
+      <Section id="width" title="너비 · 긴 글">
         <div className="demo-scroll" data-scroll-x="">
           {[260, 261, 320, 421].map((w) => (
             <div key={w} style={{ width: w }}>
@@ -239,7 +239,7 @@ export default function AddressFieldsDemo() {
           errors={{ zip: `${KO60} ${KO60}` }}
         />
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <Case id="early" />
       </Section>
     </>

@@ -47,7 +47,7 @@ function Motion() {
 export default function ReducedMotionDemo() {
   return (
     <>
-      <Section id="motion" title="움직임 줄이기 — 서버와 붙기 전은 움직임 없음">
+      <Section id="motion" title="동작 줄이기 — 하이드레이션 전은 모션 없음">
         <Motion />
       </Section>
       <Section id="scroll" title="맨 위 — 경로가 바뀔 때만(셸의 ScrollTop)">

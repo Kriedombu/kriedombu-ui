@@ -49,7 +49,7 @@ export default function TooltipDemo() {
   const [n, setN] = useState(0)
   return (
     <>
-      <Section id="basic" title="아이콘 단추 · 풀이">
+      <Section id="basic" title="아이콘 버튼 · 풀이">
         <div className="demo-row">
           <Tooltip content="이번 달에 남은 주문 한도입니다.">
             <Button
@@ -109,7 +109,10 @@ export default function TooltipDemo() {
           </Tooltip>
         </div>
       </Section>
-      <Section id="dialogs" title="풍선이 달린 단추로 여는 창 · 창 안의 풍선">
+      <Section
+        id="dialogs"
+        title="툴팁이 달린 버튼으로 여는 다이얼로그 · 다이얼로그 안의 툴팁"
+      >
         <div className="demo-row">
           <ConfirmDialog
             trigger={
@@ -140,7 +143,7 @@ export default function TooltipDemo() {
           </FormDialog>
         </div>
       </Section>
-      <Section id="scope" title="넉넉 · 다크 구역">
+      <Section id="scope" title="roomy · 다크 스코프">
         <Scope density="roomy" radius="up" mode="dark">
           <Tooltip content="구역의 풍선">
             <Button variant="outline" data-testid="scoped">

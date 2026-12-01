@@ -59,11 +59,25 @@ export const launchOpts = (engine) => ({
 })
 export const injectLate = async (ctx) => {
   const ms = Number(process.env.LATE_TIMERS ?? 0)
-  if (!ms) return
-  await ctx.addInitScript((late) => {
-    const real = window.setTimeout.bind(window)
-    window.setTimeout = (fn, d, ...a) => real(fn, (Number(d) || 0) + late, ...a)
-  }, ms)
+  if (ms)
+    await ctx.addInitScript((late) => {
+      const real = window.setTimeout.bind(window)
+      window.setTimeout = (fn, d, ...a) =>
+        real(fn, (Number(d) || 0) + late, ...a)
+    }, ms)
+  // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
+  // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
+  const io = Number(process.env.LATE_IO ?? 0)
+  if (io)
+    await ctx.addInitScript((late) => {
+      const Real = window.IntersectionObserver
+      const real = window.setTimeout.bind(window)
+      window.IntersectionObserver = class extends Real {
+        constructor(cb, opts) {
+          super((entries, obs) => real(() => cb(entries, obs), late), opts)
+        }
+      }
+    }, io)
 }
 /** 「없음」을 보는 기다림 — 나타나지 않아야 하는 것을 이만큼 기다려 본다(끝까지 기다리는 것이 통과의 길이라 크게 잡으면 모든 통과가 느려진다) */
 export const ABSENT_MS = 4000
@@ -456,6 +470,40 @@ export function tools({ page, engine, base, slug, path }) {
      */
     still: async (target, opts = {}) => {
       await box(target, { ...opts, empty: true })
+    },
+    /**
+     * 화면에 들어온 뒤 거는 일(IntersectionObserver — 차트 들어옴 움직임 useEnter · threshold 0.3)이 끝난 뒤 — 스크롤해 넣고, 같은 요소를 같은 문턱으로
+     * 보는 관찰자의 알림을 받은 뒤(알림은 한 일감 안에서 만든 차례대로 — 부품의 관찰자가 먼저 돎) 움직임이 끝나고 자리가 멈출 때까지.
+     * scrollIntoViewIfNeeded 뒤 「도는 움직임 없음」만 보면 알림이 아직 안 와 움직임이 시작 전이다(근거: IntersectionObserver 알림은
+     * 그림 갱신 단계에서 재고 일감으로 늦게 옴 — https://bugzilla.mozilla.org/show_bug.cgi?id=1608931 · W3C IntersectionObserver
+     * 「queue an intersection observer task」). check:test-waits ⑫가 차트 시험의 자리 읽기 앞에 이것을 요구한다
+     */
+    entered: async (target, { threshold = 0.3 } = {}) => {
+      const loc = typeof target === "string" ? $(target) : target
+      await loc.scrollIntoViewIfNeeded()
+      await loc.evaluate(
+        (el, th) =>
+          new Promise((done) => {
+            // 알림 뒤 그 요소 안(감싼 그림 층 포함)의 움직임이 다 끝날 때까지 그림 틀마다 본다
+            const quiet = () =>
+              el
+                .getAnimations({ subtree: true })
+                .every((a) => a.playState !== "running")
+                ? done()
+                : requestAnimationFrame(quiet)
+            const io = new IntersectionObserver(
+              ([e]) => {
+                if (!e.isIntersecting) return
+                io.disconnect()
+                requestAnimationFrame(quiet)
+              },
+              { threshold: th }
+            )
+            io.observe(el)
+          }),
+        threshold
+      )
+      await box(loc, { empty: true })
     },
     /** 그림 틀 n개가 지날 때까지(기본 2) — 「다음 그림 틀에 하는 일」 뒤에 */
     frames: (n = 2) =>

@@ -601,6 +601,46 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   }
 }
 
+// ⑫ 들어옴 움직임(차트 useEnter — 보이면 IntersectionObserver가 늦게 거는 transform 움직임)을 재는 시험은 t.entered로 — 차트 그림(.kui-chart-)을
+//    잡는 시험 파일(.kui-chart-slice · bar · spin · grow · data-slot bars · area-chart)에서 scrollIntoViewIfNeeded를 바로 부르지 않고, 자리 읽기 · 포인터(boundingBox · t.rect · t.box · mouse.move)가 있으면 t.entered가 있다.
+//    스크롤 직후 「도는 움직임 없음」은 알림 전이라 참이 되고, 그다음 읽기가 들어오는 중의 조각을 읽었다(chart-area-donut UC-98-05 firefox
+//    부하 · LATE_IO 60에서 4번에 2번 빨강 2026-12-02). 근거: IntersectionObserver 알림은 그림 갱신 단계에서 재고 일감으로 늦게 온다
+//    (W3C IntersectionObserver 「queue an intersection observer task」 · https://bugzilla.mozilla.org/show_bug.cgi?id=1608931)
+let enterFiles = 0
+for (const file of files) {
+  const src = readFileSync(file, "utf8")
+  // useEnter가 걸린 그림(Bars · AreaChart · DonutChart — components/chart)의 자리 · 조각을 잡는 파일만(RadarChart는 들어옴 움직임 없음)
+  if (
+    !/kui-chart-(slice|bar|spin|grow)\b|data-slot=\\?"(bars|area-chart)/.test(
+      src
+    )
+  )
+    continue
+  enterFiles++
+  const rel = path.relative(process.cwd(), file)
+  const ls = src.split("\n")
+  const content =
+    /kui-chart-(slice|bar|spin|grow)\b|data-slot=\\?"(bars|area-chart)|svg\(/
+  let reads = 0
+  ls.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l)) return
+    if (/\.scrollIntoViewIfNeeded\(/.test(l))
+      bad.push(
+        `${rel}:${i + 1} ⑫ 차트 시험이 scrollIntoViewIfNeeded를 바로 부름 — 들어옴 움직임(IntersectionObserver)이 아직 시작 전이다(t.entered로)`
+      )
+    // 차트 그림(조각 · 막대 · 그림 층 · svg)의 자리 읽기 · 포인터 — 그 줄이나 앞 세 줄에 그림 고르개
+    if (
+      /boundingBox\(|t\.rect\(|t\.box\(|mouse\.move\(/.test(l) &&
+      ls.slice(Math.max(0, i - 3), i + 1).some((x) => content.test(x))
+    )
+      reads++
+  })
+  if (reads && !/t\.entered\(/.test(src))
+    bad.push(
+      `${rel} ⑫ 차트 그림의 자리 · 포인터를 ${reads}곳에서 읽는데 t.entered가 없음 — 들어옴 움직임이 끝난 뒤 재야 한다(tests/lib.mjs t.entered)`
+    )
+}
+
 // ⑨ 톱니 — 파일마다 쉼 수 · 판정 표의 시계 없는 쉼 · 연타 · 두번 줄 수가 기준보다 늘지 않음
 const BASELINE = path.resolve(
   import.meta.dirname,
@@ -656,5 +696,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

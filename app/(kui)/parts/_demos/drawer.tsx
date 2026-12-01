@@ -205,7 +205,7 @@ function Controlled() {
 export default function DrawerDemo() {
   return (
     <>
-      <Section id="filter" title="필터 서랍(오른쪽)">
+      <Section id="filter" title="필터 드로어(오른쪽)">
         <div className="demo-row">
           <Filters />
         </div>
@@ -230,14 +230,14 @@ export default function DrawerDemo() {
           </Drawer>
         </div>
       </Section>
-      <Section id="menu" title="메뉴 서랍(왼쪽)">
+      <Section id="menu" title="메뉴 드로어(왼쪽)">
         <MenuDrawer id="menu" />
         <MenuDrawer id="stay" closeOnLink={false} />
       </Section>
-      <Section id="twin" title="폭마다 다른 서랍">
+      <Section id="twin" title="너비마다 다른 드로어">
         <Twin />
       </Section>
-      <Section id="outside" title="바깥에서 연 서랍">
+      <Section id="outside" title="바깥에서 연 드로어">
         <Controlled />
       </Section>
       <Section id="long" title="긴 본문">
@@ -266,7 +266,7 @@ export default function DrawerDemo() {
           ))}
         </div>
       </Section>
-      <Section id="scope" title="넉넉 · 둥글게 구역에서 연 서랍">
+      <Section id="scope" title="roomy · 둥글게 스코프에서 연 드로어">
         <Scope density="roomy" radius="up">
           <div className="demo-row">
             <Drawer

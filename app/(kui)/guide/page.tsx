@@ -56,7 +56,7 @@ import { ThemePreview } from "./theme-preview"
  * 값은 적지 않는다: 크기 · 간격 · 모서리 · 움직임은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),
  * 부품 수 · 층은 두 대장(부품 목차 · 견본 화면 대장)에서 읽는다. 글 · 순서는 ./data.ts. 시험 tests/parts/guide.mjs · 정적 검사 check:usage
  */
-export const metadata: Metadata = { title: "한 페이지 설명" }
+export const metadata: Metadata = { title: "가이드" }
 
 type Dim = { $value: { value: number; unit: string } }
 type Leaf = { $type: string; $value: unknown }
@@ -84,7 +84,7 @@ const titleOf = (id: string) => SECTIONS.find((s) => s.id === id)!.title
 
 /** 목차 — 절 제목으로 간다(78이 제목에 초점을 옮김) */
 const TOC = SECTIONS.map((s) => ({ id: `${s.id}-h`, label: s.title }))
-const TOC_LABEL = "한 페이지 설명 목차"
+const TOC_LABEL = "가이드 목차"
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -165,23 +165,23 @@ export default function GuidePage() {
             data-density="roomy"
             className="m-0 text-[length:var(--kui-t)] leading-[var(--kui-t-lh)] font-bold"
           >
-            디자인 시스템 한 페이지 설명
+            디자인 시스템 가이드
           </h1>
           <p className="m-0 text-[length:var(--kui-s)] leading-[var(--kui-s-lh)] text-[var(--muted)]">
-            kriedombu-ui — 웹과 어드민이 같이 쓰는 부품 · 토큰 · 테마
-            묶음입니다.{" "}
+            kriedombu-ui — 웹과 어드민이 같이 쓰는 컴포넌트 · 토큰 · 테마
+            패키지입니다.{" "}
             <TextLink href="/" tone="inherit" data-testid="index-link">
-              부품 목차
+              컴포넌트 목록
             </TextLink>
-            에서 부품을 하나씩 봅니다.
+            에서 컴포넌트를 하나씩 봅니다.
           </p>
         </div>
 
         <Section id="what">
           <p className="m-0">
-            화면을 만드는 데 쓰는 부품과, 부품이 따르는 값(토큰) · 색(테마) ·
-            규칙을 한 곳에 모은 패키지입니다. 웹 · 어드민 · 앞으로의 앱이 같은
-            값을 읽어 같은 모양이 됩니다.
+            화면을 만드는 데 쓰는 컴포넌트와, 컴포넌트가 따르는 값(토큰) ·
+            색(테마) · 규칙을 한 곳에 모은 패키지입니다. 웹 · 어드민 · 앞으로의
+            앱이 같은 값을 읽어 같은 모양이 됩니다.
           </p>
           <ol className="m-0 grid list-none gap-3 p-0" data-testid="principles">
             {PRINCIPLES.map((p, i) => (
@@ -197,7 +197,7 @@ export default function GuidePage() {
 
         <Section id="tokens">
           <p className="m-0 text-sm">
-            토큰은 부품이 쓰는 이름 붙은 값입니다(DTCG 형식 ·{" "}
+            토큰은 컴포넌트가 쓰는 이름 붙은 값입니다(DTCG 형식 ·{" "}
             <code>kriedombu-ui/tokens.json</code>). 아래 수는 그 파일에서 읽은
             값이고 단위는 px입니다.
           </p>
@@ -221,12 +221,14 @@ export default function GuidePage() {
             ))}
           </ul>
 
-          <h3 className={H3}>글 단계</h3>
+          <h3 className={H3}>타이포그래피 스케일</h3>
           <table className={TABLE} data-testid="type-steps">
             <thead>
               <tr>
                 <th scope="col">단계</th>
-                <th scope="col">크기/줄 높이(촘촘 · 보통 · 넉넉)</th>
+                <th scope="col">
+                  크기/줄 높이(밀도 compact · regular · roomy)
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -276,7 +278,7 @@ export default function GuidePage() {
             ))}
           </ul>
 
-          <h3 className={H3}>모서리</h3>
+          <h3 className={H3}>radius</h3>
           <table className={TABLE} data-testid="radius">
             <thead>
               <tr>
@@ -303,9 +305,9 @@ export default function GuidePage() {
 
           <h3 className={H3}>밀도 셋</h3>
           <p className="m-0 text-sm">
-            앱이 기본 밀도 하나를 정하고(기본 촘촘), 화면이나 구역이 Scope로
-            감싸서 바꿀 수 있습니다(6절 10 — 거기서 연 창 · 목록 · 토스트도
-            물려받습니다). 휴대폰에서 자동으로 커지지 않습니다.
+            앱이 기본 밀도 하나를 정하고(기본 compact), 화면이나 영역이 Scope로
+            감싸서 바꿀 수 있습니다(6절 10 — 거기서 연 다이얼로그 · 목록 ·
+            토스트도 물려받습니다). 휴대폰에서 자동으로 커지지 않습니다.
           </p>
           <table className={TABLE} data-testid="density">
             <thead>
@@ -340,16 +342,16 @@ export default function GuidePage() {
                 >
                   <Tag>{d.label}</Tag>
                   <Button variant="outline">
-                    단추 {px(T.density[d.id]?.["c-h"])}
+                    버튼 {px(T.density[d.id]?.["c-h"])}
                   </Button>
                 </div>
               </Scope>
             ))}
           </div>
 
-          <h3 className={H3}>움직임</h3>
+          <h3 className={H3}>모션</h3>
           <p className="m-0 text-sm">
-            움직임은 시간 여섯 · 곡선 넷만 씁니다. 기기의 「동작 줄이기」를 켜면
+            모션은 시간 여섯 · easing 넷만 씁니다. 기기의 「동작 줄이기」를 켜면
             모두 멈춥니다.
           </p>
           <ul
@@ -396,17 +398,17 @@ export default function GuidePage() {
 
         <Section id="theme">
           <p className="m-0 text-sm">
-            굳힌 테마 둘(웹 · 어드민)과 라이트 · 다크를 바꿔 봅니다. 아래 값은
-            그려진 칸에서 읽은 색입니다. 다른 앱은 씨앗 색 하나로 라이트 · 다크
-            한 벌을 만듭니다(6절 · 정한 기준과 넓히는 법은 7절).
+            프리셋 테마 둘(웹 · 어드민)과 라이트 · 다크를 바꿔 봅니다. 아래 값은
+            그려진 칸에서 읽은 색입니다. 다른 앱은 시드 색 하나로 라이트 · 다크
+            한 세트를 만듭니다(6절 · 정한 기준과 넓히는 법은 7절).
           </p>
           <ThemePreview groups={ROLE_GROUPS} />
         </Section>
 
         <Section id="layers">
           <p className="m-0 text-sm">
-            부품은 Atomic Design 다섯 층으로 묶습니다. 수는 부품 목차의 줄
-            수입니다(한 페이지에 부품이 여럿이면 한 줄).
+            컴포넌트는 Atomic Design 다섯 층으로 묶습니다. 수는 컴포넌트 목록의
+            줄 수입니다(한 페이지에 컴포넌트가 여럿이면 한 줄).
           </p>
           <div className="grid gap-4">
             {LAYERS.map((l) => {
@@ -475,7 +477,7 @@ export default function GuidePage() {
             })}
           </div>
           <p className="m-0 text-sm">
-            <TextLink href="/">부품 목차에서 모두 보기</TextLink>
+            <TextLink href="/">컴포넌트 목록에서 모두 보기</TextLink>
           </p>
         </Section>
 
@@ -492,7 +494,7 @@ export default function GuidePage() {
             ))}
           </ul>
           <div data-testid="widths">
-            <FormSection title="칸 폭 견본" headingLevel={3}>
+            <FormSection title="칸 너비 데모" headingLevel={3}>
               <Field label="1/1 full" name="guide-w-full" />
               <Field label="1/2 half" name="guide-w-half-1" width="half" />
               <Field label="1/2 half" name="guide-w-half-2" width="half" />
@@ -506,11 +508,12 @@ export default function GuidePage() {
 
         <Section id="use">
           <p className="m-0 text-sm">
-            부품은 <code>kriedombu-ui</code>, Next에 기대는 것은{" "}
-            <code>kriedombu-ui/next</code>, 앱 일(목록 조건 · 저장 폼 · 재전송
-            키 · 돌아온 페이지 새로 받기)은 앱 공용{" "}
+            컴포넌트는 <code>kriedombu-ui</code>, Next에 기대는 것은{" "}
+            <code>kriedombu-ui/next</code>, 앱 일(목록 쿼리 · 저장 폼 · 멱등성
+            키 · 뒤로 · 앞으로 때 새로고침)은 앱 공용{" "}
             <code>kriedombu-ui/app</code> · <code>kriedombu-ui/app/next</code>
-            에서 부릅니다. 부품마다의 쓰는 법은 각 부품 페이지 머리에 있습니다.
+            에서 import합니다. 컴포넌트마다의 사용법은 각 컴포넌트 페이지 머리에
+            있습니다.
           </p>
           {INSTALL.map((c) => (
             <div key={c.id} className="grid gap-2" data-install={c.id}>
@@ -523,12 +526,12 @@ export default function GuidePage() {
 
         <Section id="criteria">
           <p className="m-0 text-sm">
-            부품과 팔레트를 무엇에 기대어 정했는지, 모자랄 때 어떤 순서로
+            컴포넌트와 팔레트를 무엇에 기대어 정했는지, 모자랄 때 어떤 순서로
             넓히는지입니다. 정할 때마다 같은 순서를 밟아 근거 없는 값이 들어오지
             않게 합니다.
           </p>
 
-          <h3 className={H3}>부품 — 어디서 가져왔나</h3>
+          <h3 className={H3}>컴포넌트 — 어디서 가져왔나</h3>
           <table className={TABLE} data-testid="part-sources">
             <thead>
               <tr>
@@ -548,12 +551,12 @@ export default function GuidePage() {
             </tbody>
           </table>
 
-          <h3 className={H3}>부품을 고른 기준</h3>
+          <h3 className={H3}>컴포넌트를 고른 기준</h3>
           <div data-testid="part-pick">
             <BulletList items={PART_PICK} />
           </div>
 
-          <h3 className={H3}>새 부품이 필요할 때 — 묻는 순서</h3>
+          <h3 className={H3}>새 컴포넌트가 필요할 때 — 묻는 순서</h3>
           <div data-testid="part-questions">
             <NumberList items={PART_QUESTIONS} />
           </div>
@@ -564,14 +567,14 @@ export default function GuidePage() {
             있습니다.
           </p>
 
-          <h3 className={H3}>팔레트 — 씨앗 색에서 역할 색을 뽑는 규칙</h3>
+          <h3 className={H3}>팔레트 — 시드 색에서 역할 색을 생성하는 규칙</h3>
           <div data-testid="palette-rules">
             <BulletList items={PALETTE_RULES} mark="none" />
           </div>
           <p className="m-0 text-sm">
-            테마는 넷입니다 — 굳힌 테마 대런 웹 · 대런 어드민 × 라이트 · 다크(
+            테마는 넷입니다 — 프리셋 테마 대런 웹 · 대런 어드민 × 라이트 · 다크(
             <TextLink href="#theme-h">{titleOf("theme")}</TextLink>
-            에서 바꿔 봄). 다른 앱은 씨앗 색 하나로 뽑은 테마를 씁니다.
+            에서 바꿔 봄). 다른 앱은 시드 색 하나로 생성한 테마를 씁니다.
           </p>
 
           <h3 className={H3}>팔레트 넓히기 — 새 브랜드 색</h3>
@@ -613,7 +616,7 @@ export default function GuidePage() {
 
         <Section id="version">
           <p className="m-0 text-sm">
-            판 번호는 주.부.수 세 자리입니다(Semantic Versioning). 어느 자리를
+            버전 번호는 주.부.수 세 자리입니다(Semantic Versioning). 어느 자리를
             올리는지는 바꾼 것으로 정합니다.
           </p>
           <table className={TABLE} data-testid="version-rules">
@@ -632,7 +635,7 @@ export default function GuidePage() {
               ))}
             </tbody>
           </table>
-          <h3 className={H3}>없앨 때는 두 단계</h3>
+          <h3 className={H3}>제거할 때는 두 단계</h3>
           <BulletList items={DEPRECATE} mark="none" />
         </Section>
       </div>

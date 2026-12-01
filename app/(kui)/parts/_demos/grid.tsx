@@ -40,7 +40,7 @@ export default function GridDemo() {
         <Section
           key={size}
           id={`cards-${size}`}
-          title={`CardGrid ${size} — 부모 폭마다`}
+          title={`CardGrid ${size} — 부모 너비마다`}
         >
           <Wide label={`카드 격자 ${size}`}>
             {WIDTHS.map((w) => (
@@ -57,7 +57,7 @@ export default function GridDemo() {
       ))}
       <Section
         id="card-variant"
-        title="카드 꼴과 격자 틈 — flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75(W2 판정 4-3)"
+        title="카드 variant와 그리드 gap — flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75(W2 판정 4-3)"
       >
         <div style={{ display: "grid", gap: 24 }}>
           {(["flush", "inset"] as const).map((v) => (
@@ -113,7 +113,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split"
-        title="Split — aside 800 · 256 · half 760 · 1024 · 빈 옆칸"
+        title="Split — aside 800 · 256 · half 760 · 1024 · 빈 사이드 열"
       >
         <Wide label="두 칸">
           {[799, 800].map((w) => (
@@ -148,7 +148,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split-filter"
-        title="Split filter — 왼쪽 필터 칸 208 + 32 · 칸 오른쪽 세로선 · 759는 왼쪽 칸 숨김(W2 판정 3-3)"
+        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3)"
       >
         <Wide label="왼쪽 필터 칸">
           {[759, 760].map((w) => (
@@ -165,7 +165,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="in-container"
-        title="Container 안의 Split — 화면이 아니라 칸 폭(700)으로 한 열"
+        title="Container 안의 Split — 화면이 아니라 칸 너비(700)으로 한 열"
       >
         <div style={{ width: "min(700px, 100%)" }}>
           <Container size="full">

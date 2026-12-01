@@ -213,7 +213,7 @@ export default {
               n.getAttribute("aria-label"),
               n.dataset.orientation,
             ]),
-          ["NAV", "한 페이지 설명 목차", "vertical"],
+          ["NAV", "가이드 목차", "vertical"],
           "목차 = 78 세로 · 이름"
         )
         // D4-1 「사장님이 먼저 볼곳, 개발자가 먼저 볼곳, 디자이너가 먼저 볼곳 삭제」
@@ -275,7 +275,7 @@ export default {
           )
           await waitCurrent(t, "version-h")
           // 쪽 끝에서 짧은 끝 절을 누름 — 스크롤이 일지 않아도 누른 절
-          await tocLink(t, "8. 새 부품을 만드는 자리").click()
+          await tocLink(t, "8. 새 컴포넌트를 만드는 자리").click()
           await t.settledScroll(null, { frames: 7 })
           await waitCurrent(t, "new-part-h")
           t.eq(await currentOf(t), [["#new-part-h", "location"]], "표시는 하나")
@@ -349,7 +349,7 @@ export default {
         await t.page.waitForURL((u) => u.pathname === "/guide")
         t.eq(
           (await t.page.locator("h1").textContent()).trim(),
-          "디자인 시스템 한 페이지 설명",
+          "디자인 시스템 가이드",
           "눌러서 열림"
         )
       },

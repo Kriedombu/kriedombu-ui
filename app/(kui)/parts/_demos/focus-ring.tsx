@@ -70,7 +70,7 @@ export default function FocusRingDemo() {
   return (
     <>
       <Header thick={thick} />
-      <Section id="kinds" title="고리 하나 — 부품마다 띄움만 다름">
+      <Section id="kinds" title="포커스 링 하나 — 컴포넌트마다 띄움만 다름">
         <div className="demo-row">
           <Button data-testid="button">단추</Button>
           <Checkbox data-testid="check">메일 받기</Checkbox>

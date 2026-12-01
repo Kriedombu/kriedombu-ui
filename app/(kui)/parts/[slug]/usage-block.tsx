@@ -13,22 +13,22 @@ export function UsageBlock({ layer, usage }: { layer: string; usage: Usage }) {
       className="mt-3 grid min-w-0 gap-2 rounded-[var(--kui-card-r)] border border-[var(--border)] p-3 text-sm"
     >
       <h2 id="usage-h" className="m-0 text-sm font-semibold">
-        쓰는 법
+        사용법
       </h2>
       <dl className="m-0 grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-x-3">
         <dt className="text-[var(--muted)]">층</dt>
         <dd className="m-0" data-usage="layer">
           {layer}
         </dd>
-        <dt className="text-[var(--muted)]">언제 쓰나</dt>
+        <dt className="text-[var(--muted)]">사용할 때</dt>
         <dd className="m-0 [overflow-wrap:anywhere]" data-usage="when">
           {usage.when}
         </dd>
-        <dt className="text-[var(--muted)]">쓰지 말 것</dt>
+        <dt className="text-[var(--muted)]">사용하지 않을 때</dt>
         <dd className="m-0 [overflow-wrap:anywhere]" data-usage="avoid">
           {usage.avoid}
         </dd>
-        <dt className="text-[var(--muted)]">주요 속성</dt>
+        <dt className="text-[var(--muted)]">주요 props</dt>
         <dd className="m-0" data-usage="props">
           {usage.props.length > 0 && (
             <ul className="m-0 grid list-none gap-0.5 p-0">

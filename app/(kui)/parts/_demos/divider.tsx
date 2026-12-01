@@ -15,7 +15,7 @@ const PANEL = {
 export default function DividerDemo() {
   return (
     <>
-      <Section id="horizontal" title="가로 — 합계 위(판 위)">
+      <Section id="horizontal" title="가로 — 합계 위(패널 위)">
         <div style={PANEL} data-testid="panel">
           <div>상품 금액 120,000원</div>
           <div>배송비 3,000원</div>
@@ -23,7 +23,7 @@ export default function DividerDemo() {
           <div>합계 123,000원</div>
         </div>
       </Section>
-      <Section id="vertical" title="세로 — 도구 줄의 묶음 사이">
+      <Section id="vertical" title="세로 — 도구 줄의 그룹 사이">
         <Row data-testid="toolbar">
           <Button variant="outline" size="sm">
             일

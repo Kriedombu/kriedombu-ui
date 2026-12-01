@@ -53,7 +53,7 @@ export default function TotalsListDemo() {
           />
         </div>
       </Section>
-      <Section id="busy" title="다시 세는 중 — 앱이 값 자리에 도는 표시">
+      <Section id="busy" title="다시 세는 중 — 앱이 값 자리에 스피너">
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <TotalsList
             data-testid="busy"

@@ -192,7 +192,7 @@ export default function SaveFormDemo() {
     <>
       <Section
         id="save"
-        title="저장 폼 — 붙기 전 막기 · 검사 · 한 시도 한 키 · 결과"
+        title="저장 폼 — 하이드레이션 전 막기 · 검사 · 한 시도 한 키 · 결과"
       >
         <SaveForm />
       </Section>

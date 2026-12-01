@@ -228,7 +228,7 @@ function Screen() {
 export default function ListPanelDemo() {
   return (
     <>
-      <Section id="screen" title="목록 판 — 도구 줄 · 조건 줄 · 표 · 페이지">
+      <Section id="screen" title="목록 패널 — 도구 줄 · 조건 줄 · 표 · 페이지">
         <Screen />
       </Section>
       <div style={{ height: 900 }} data-testid="spacer" />

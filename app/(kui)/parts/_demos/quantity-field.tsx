@@ -79,7 +79,10 @@ export default function QuantityFieldDemo() {
         </form>
         <output data-testid="sent">{sent}</output>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 16r과 같은 내용)">
+      <Section
+        id="sample"
+        title="시안 짝(스크린샷 비교 — 시안 16r과 같은 내용)"
+      >
         <div className="demo-row" style={{ alignItems: "start" }}>
           <Case
             id="q-min"
@@ -196,7 +199,7 @@ export default function QuantityFieldDemo() {
           <Case id="full" init={5} fullWidth itemName={KO60} hint />
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <QuantityField
           data-testid="early"
           itemName="붙기 전"

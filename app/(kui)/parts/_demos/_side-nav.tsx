@@ -166,7 +166,7 @@ export default function SideNavClient() {
         </Shell>
         <output data-testid="asked">{asked.join(",")}</output>
       </Section>
-      <Section id="many" title="메뉴 60개(판 안 스크롤)">
+      <Section id="many" title="메뉴 60개(패널 안 스크롤)">
         <Shell>
           <div style={{ display: "flex", height: 360 }}>
             <SideNav

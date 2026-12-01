@@ -420,7 +420,7 @@ export default function ConfirmDialogDemo() {
       <Section id="typed" title="이름을 쳐야 하는 삭제">
         <Typed />
       </Section>
-      <Section id="looks" title="주 단추 색 · 머리 그림 · 막힘">
+      <Section id="looks" title="primary 버튼 색 · 헤더 아이콘 · 막힘">
         <div className="demo-row">
           {(["danger", "warning", "success", "info", null] as const).map(
             (icon) => (
@@ -454,14 +454,17 @@ export default function ConfirmDialogDemo() {
           />
         </div>
       </Section>
-      <Section id="outside" title="바깥에서 연 창 · 메뉴에서 연 창">
+      <Section
+        id="outside"
+        title="바깥에서 연 다이얼로그 · 메뉴에서 연 다이얼로그"
+      >
         <Outside />
       </Section>
-      <Section id="rows" title="연 단추가 사라지는 때">
+      <Section id="rows" title="연 버튼이 사라지는 때">
         <Rows id="with" hasReturn />
         <Rows id="without" hasReturn={false} />
       </Section>
-      <Section id="result" title="결과 자리로 초점">
+      <Section id="result" title="결과 자리로 포커스">
         <CommandResultProvider>
           <Result />
         </CommandResultProvider>
@@ -497,7 +500,10 @@ export default function ConfirmDialogDemo() {
           />
         </div>
       </Section>
-      <Section id="scope" title="넉넉 · 둥글게 · 다크 구역에서 연 창">
+      <Section
+        id="scope"
+        title="roomy · 둥글게 · 다크 스코프에서 연 다이얼로그"
+      >
         <Scope density="roomy" radius="up" mode="dark">
           <ConfirmDialog
             trigger={

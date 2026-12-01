@@ -233,7 +233,7 @@ export default function EditableTableDemo() {
       </Section>
       <Section
         id="row"
-        title="줄 끝 단추 — 단추와 마지막 칸의 Enter가 onSubmitRow"
+        title="줄 끝 버튼 — 버튼과 마지막 칸의 Enter가 onSubmitRow"
       >
         <Live id="row" rowAction />
       </Section>
@@ -303,11 +303,11 @@ export default function EditableTableDemo() {
       </Section>
       <Section
         id="dialog"
-        title="입력 창 안 — 바뀐 칸의 Esc는 되돌리고 창을 닫지 않음"
+        title="입력 다이얼로그 안 — 바뀐 칸의 Esc는 되돌리고 다이얼로그를 닫지 않음"
       >
         <InDialog />
       </Section>
-      <Section id="narrow" title="부모 360 — 표 안에서 넘김">
+      <Section id="narrow" title="부모 360 — 표 안에서 스크롤">
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <Live id="narrow" />
         </div>

@@ -106,7 +106,7 @@ export default function SkeletonDemo() {
           <Skeleton lines={100} data-testid="l-100" />
         </div>
       </Section>
-      <Section id="sample" title="견본 71과 같은 줄 — 40% · 100% · 80%">
+      <Section id="sample" title="시안 71과 같은 줄 — 40% · 100% · 80%">
         <div style={{ maxWidth: 360 }}>
           <SkeletonGroup data-testid="sample-3">
             <Skeleton width="40%" />
@@ -115,10 +115,10 @@ export default function SkeletonDemo() {
           </SkeletonGroup>
         </div>
       </Section>
-      <Section id="load" title="조회 — 글이 와도 자리 움직임 0">
+      <Section id="load" title="조회 — 글이 와도 레이아웃 이동 0">
         <Load />
       </Section>
-      <Section id="table" title="표의 뼈대 줄">
+      <Section id="table" title="표의 스켈레톤 줄">
         <div
           className="demo-scroll"
           data-scroll-x=""
@@ -153,7 +153,7 @@ export default function SkeletonDemo() {
           </table>
         </div>
       </Section>
-      <Section id="card" title="카드 격자">
+      <Section id="card" title="카드 그리드">
         <SkeletonGroup data-testid="cards">
           <div
             style={{

@@ -91,7 +91,7 @@ export default function ProgressDemo() {
   const here = useSearchParams().toString()
   return (
     <>
-      <Section id="nav" title="이동 막대">
+      <Section id="nav" title="내비게이션 진행 바">
         <output data-testid="here">{here || "처음"}</output>
         <div className="demo-row">
           <Link

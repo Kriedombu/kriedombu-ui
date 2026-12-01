@@ -125,7 +125,7 @@ export default function ChoiceCardDemo() {
   const [err, setErr] = useState(false)
   return (
     <>
-      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+      <Section id="early" title="하이드레이션 전에 누른 값(05 20-5)">
         <div className="demo-col">
           <ChoiceCard
             data-testid="early"
@@ -273,7 +273,7 @@ export default function ChoiceCardDemo() {
           <ChoiceCard data-testid="none" label="보기 없음" options={[]} />
         </div>
       </Section>
-      <Section id="width" title="폭마다 열 — 최소 240 · 사이 16">
+      <Section id="width" title="너비마다 열 — 최소 240 · 사이 16">
         <div className="demo-scroll" data-scroll-x="">
           {[495, 496, 751, 752].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>
@@ -291,7 +291,7 @@ export default function ChoiceCardDemo() {
           options={[{ value: "a", title: "제목만" }]}
         />
       </Section>
-      <Section id="columns" title="칸 수 — 1 · 2(640부터 둘)">
+      <Section id="columns" title="열 수 — 1 · 2(640부터 둘)">
         <div className="demo-scroll" data-scroll-x="">
           {(
             [
@@ -353,7 +353,7 @@ export default function ChoiceCardDemo() {
       </Section>
       <Section
         id="early-lock"
-        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+        title="하이드레이션 전에 누른 값 — 마감 · 비활성(05 20-5)"
       >
         <div className="demo-col">
           {LOCKED.map(([id, label, lock]) => (

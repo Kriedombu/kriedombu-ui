@@ -7,7 +7,11 @@ export const PHOTO: Record<string, Usage> = {
     avoid: "사람은 Avatar · 여러 장은 Gallery",
     props: [
       { name: "src", of: "Photo", note: "주소 — 없으면 자리표시" },
-      { name: "alt", of: "Photo", note: "대신 읽는 글(꾸밈이면 빈 글)" },
+      {
+        name: "alt",
+        of: "Photo",
+        note: "대신 접근 가능한 이름(꾸밈이면 빈 글)",
+      },
       { name: "ratio", of: "Photo", note: "1:1 · 4:5" },
       {
         name: "fallbackText",
@@ -25,15 +29,15 @@ export const PHOTO: Record<string, Usage> = {
     avoid: "동영상 · 지도 같은 다른 비율은 앱",
     props: [
       { name: "ratio", of: "AspectRatio", note: "1:1 · 4:5" },
-      { name: "radius", of: "AspectRatio", note: "모서리 — 카드와 같게" },
-      { name: "role", of: "AspectRatio", note: "그림이면 img 역할" },
+      { name: "radius", of: "AspectRatio", note: "radius — 카드와 같게" },
+      { name: "role", of: "AspectRatio", note: "이미지면 img 역할" },
     ],
     code: `import { AspectRatio } from "kriedombu-ui"
 
 <AspectRatio ratio="1:1">{media}</AspectRatio>`,
   },
   gallery: {
-    when: "상품 상세의 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄",
+    when: "상품 상세의 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 줄",
     avoid: "한 장이면 Photo · 카드 줄은 Rail",
     props: [
       {
@@ -41,7 +45,7 @@ export const PHOTO: Record<string, Usage> = {
         of: "Gallery",
         note: "{ id, large, small } 목록",
       },
-      { name: "label", of: "Gallery", note: "묶음 이름(상품 이름)" },
+      { name: "label", of: "Gallery", note: "그룹 이름(상품 이름)" },
       { name: "ratio", of: "Gallery", note: "1:1 · 4:5" },
       { name: "onChange", of: "Gallery", note: "보는 사진이 바뀔 때" },
     ],
@@ -54,7 +58,7 @@ export const PHOTO: Record<string, Usage> = {
     avoid: "다 보여야 하면 CardGrid",
     props: [
       { name: "title", of: "Rail", note: "줄 제목" },
-      { name: "hasControls", of: "Rail", note: "좌우 단추" },
+      { name: "hasControls", of: "Rail", note: "좌우 버튼" },
       { name: "hasDots", of: "Rail", note: "아래 점(위치)" },
       { name: "action", of: "Rail", note: "제목 줄 오른쪽(「전체 보기」)" },
     ],

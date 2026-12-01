@@ -56,7 +56,7 @@ export default function NumDemo() {
           </table>
         </div>
       </Section>
-      <Section id="values" title="0 · 뜻 있는 빈 값 · 읽는 글">
+      <Section id="values" title="0 · 뜻 있는 빈 값 · 접근 가능한 이름">
         <div className="demo-row">
           <Num data-testid="zero">0</Num>
           <span data-testid="na">해당 없음</span>

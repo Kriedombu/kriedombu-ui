@@ -64,7 +64,7 @@ export default function InputGroupDemo() {
           />
         </div>
       </Section>
-      <Section id="button" title="단추 붙임">
+      <Section id="button" title="버튼 붙임">
         <div style={COLS}>
           <Field
             data-testid="btn"
@@ -111,7 +111,7 @@ export default function InputGroupDemo() {
           ))}
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <Field
           data-testid="early"
           label="주소"

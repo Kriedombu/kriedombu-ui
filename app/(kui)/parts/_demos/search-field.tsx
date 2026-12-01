@@ -110,7 +110,7 @@ export default function SearchFieldDemo() {
           <Log id="manual" label="단추로만 검색" isInstant={false} />
         </div>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 19와 같은 폭)">
+      <Section id="sample" title="시안 짝(스크린샷 비교 — 시안 19와 같은 너비)">
         <div style={ST}>
           <Log id="v-leading" label="검색" />
         </div>
@@ -150,7 +150,7 @@ export default function SearchFieldDemo() {
           </div>
         </div>
       </Section>
-      <Section id="esc" title="창 안의 Esc">
+      <Section id="esc" title="다이얼로그 안의 Esc">
         {open && (
           <div
             data-testid="panel"
@@ -208,7 +208,7 @@ export default function SearchFieldDemo() {
           />
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <Log id="early" label="붙기 전 검색" />
       </Section>
     </>

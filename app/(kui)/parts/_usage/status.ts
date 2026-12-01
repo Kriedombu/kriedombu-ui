@@ -23,7 +23,7 @@ notify.success("장바구니에 담았습니다")`,
   alert: {
     when: "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
     avoid:
-      "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 묶음은 ErrorSummary · 명령 결과는 CommandResult",
+      "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
     props: [
       {
         name: "tone",
@@ -44,7 +44,7 @@ notify.success("장바구니에 담았습니다")`,
   },
   "error-summary": {
     when: "제출했는데 틀린 칸이 여럿일 때 맨 위에 모아 보이고 그 칸으로 보낼 때",
-    avoid: "칸 한둘은 첫 오류 칸에 초점(focusFirstError) · 서버 거절은 Alert",
+    avoid: "칸 한둘은 첫 오류 칸에 포커스(focusFirstError) · 서버 거절은 Alert",
     props: [
       {
         name: "items",
@@ -79,7 +79,7 @@ notify.success("장바구니에 담았습니다")`,
       {
         name: "children",
         of: "CommandResultProvider",
-        note: "결과를 보일 목록 — 자리와 명령 단추를 함께 감쌈",
+        note: "결과를 보일 목록 — 자리와 명령 버튼을 함께 감쌈",
       },
     ],
     code: `import { CommandResultProvider, CommandResultSlot, useCommandResult } from "kriedombu-ui"
@@ -97,7 +97,7 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
     props: [
       { name: "title", of: "EmptyState", note: "무엇이 없나" },
       { name: "description", of: "EmptyState", note: "무엇을 하면 되나" },
-      { name: "actions", of: "EmptyState", note: "갈 길 단추" },
+      { name: "actions", of: "EmptyState", note: "갈 길 버튼" },
       { name: "variant", of: "EmptyState", note: "line이면 한 문장 꼴" },
     ],
     code: `import { ButtonLink, EmptyState } from "kriedombu-ui"
@@ -117,7 +117,7 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
         note: "page(화면 전체) · block(카드 안)",
       },
       { name: "code", of: "ErrorState", note: "404 · 403 · 500 — 글이 정해짐" },
-      { name: "onRetry", of: "ErrorState", note: "다시 시도 단추를 붙임" },
+      { name: "onRetry", of: "ErrorState", note: "다시 시도 버튼을 붙임" },
       {
         name: "retryIconPlacement",
         of: "ErrorState",
@@ -150,10 +150,10 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
 <Tag>정기 주문</Tag>`,
   },
   "count-badge": {
-    when: "개수를 숫자로 — 머리글 아이콘에 겹침 · 메뉴 줄 끝 · 필터 단추",
+    when: "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
     avoid: "상태는 StatusBadge · 0은 그리지 않음",
     props: [
-      { name: "count", of: "CountBadge", note: "수(0이면 안 그림)" },
+      { name: "count", of: "CountBadge", note: "수(0이면 렌더하지 않음)" },
       { name: "max", of: "CountBadge", note: "넘으면 「99+」" },
       {
         name: "placement",
@@ -183,16 +183,16 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
 <DueText text="입금 기한 오늘" tone="today" />`,
   },
   skeleton: {
-    when: "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 그림",
-    avoid: "단추 처리 중은 Button isPending · 화면 이동은 NavProgress",
+    when: "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+    avoid: "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
     props: [
       { name: "shape", of: "Skeleton", note: "line · box · circle" },
       { name: "lines", of: "Skeleton", note: "글 줄 수" },
-      { name: "width", of: "Skeleton", note: "폭" },
+      { name: "width", of: "Skeleton", note: "너비" },
       {
         name: "label",
         of: "SkeletonGroup",
-        note: "묶음의 읽는 글(「불러오는 중」)",
+        note: "그룹의 접근 가능한 이름(「불러오는 중」)",
       },
     ],
     code: `import { Skeleton, SkeletonGroup } from "kriedombu-ui"
@@ -224,7 +224,7 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
   },
   progress: {
     when: "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
-    avoid: "단추 처리 중은 Button isPending · 첫 그림은 Skeleton",
+    avoid: "버튼 처리 중은 Button isPending · 첫 렌더는 Skeleton",
     props: [
       {
         name: "value",
@@ -235,9 +235,9 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
       {
         name: "currentKey",
         of: "NavProgress",
-        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 앱 뿌리에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)",
+        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)",
       },
-      { name: "onAbort", of: "BusyNote", note: "중단 단추를 붙임" },
+      { name: "onAbort", of: "BusyNote", note: "중단 버튼을 붙임" },
     ],
     code: `import { ProgressBar } from "kriedombu-ui"
 

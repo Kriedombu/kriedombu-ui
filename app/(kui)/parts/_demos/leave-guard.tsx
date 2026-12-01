@@ -237,7 +237,7 @@ export default function LeaveGuardDemo() {
       <Section id="moves" title="떠나는 길">
         <Moves />
       </Section>
-      <Section id="dialog" title="입력 창">
+      <Section id="dialog" title="입력 다이얼로그">
         <InDialog />
       </Section>
     </>

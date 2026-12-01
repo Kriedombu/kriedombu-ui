@@ -27,7 +27,7 @@ export default function CodeBlockDemo() {
           {BASH}
         </CodeBlock>
       </Section>
-      <Section id="named" title="복사 단추 이름(앱의 글)">
+      <Section id="named" title="복사 버튼 이름(앱의 글)">
         <CodeBlock
           lang="yaml"
           copyLabel="pnpm-workspace.yaml 복사"

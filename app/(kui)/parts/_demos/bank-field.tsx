@@ -118,7 +118,7 @@ export default function BankFieldDemo() {
         <output data-testid="value">{JSON.stringify(v)}</output>
         <output data-testid="sent">{sent}</output>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 22와 같은 내용)">
+      <Section id="sample" title="시안 짝(스크린샷 비교 — 시안 22와 같은 내용)">
         <div style={{ maxWidth: 448 }}>
           <BankField
             data-testid="v-bank"
@@ -138,7 +138,7 @@ export default function BankFieldDemo() {
           <output data-testid="old-out">{valueOf(old)}</output>
         </div>
       </Section>
-      <Section id="roomy" title="넉넉 구역의 판">
+      <Section id="roomy" title="roomy 스코프의 패널">
         <Scope density="roomy">
           <BankField data-testid="roomy" banks={BANKS} />
         </Scope>

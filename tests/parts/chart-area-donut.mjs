@@ -3,13 +3,11 @@ import { axe } from "../axe.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
+// 들어오는 움직임(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝난 뒤 잰다. 스크롤 직후 「도는 움직임 없음」만 보면
+// 알림 전이라 그다음 자리 읽기가 들어오는 중의 조각을 읽었다(firefox 부하 · LATE_IO 60에서 UC-98-05 빨강 2026-12-02 — t.entered)
 const ready = async (t, id) => {
   await t.$(svg(id)).waitFor()
-  await t.$(`@${id}`).scrollIntoViewIfNeeded()
-  // 들어오는 움직임이 끝난 뒤 잰다
-  await t.page.waitForFunction(() =>
-    document.getAnimations().every((a) => a.playState !== "running")
-  )
+  await t.entered(svg(id))
 }
 const out = (t, id) => t.$(`@${id}-active`).textContent()
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()

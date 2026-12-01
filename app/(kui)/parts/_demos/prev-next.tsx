@@ -10,7 +10,7 @@ export default function PrevNextDemo() {
   const [ctl, setCtl] = useState(11)
   return (
     <>
-      <Section id="buttons" title="단추 꼴(onChange)">
+      <Section id="buttons" title="버튼 방식(onChange)">
         <PrevNext
           data-testid="pn"
           total={12}
@@ -19,14 +19,14 @@ export default function PrevNextDemo() {
         />
         <output data-testid="log">{log.join(",")}</output>
       </Section>
-      <Section id="sample" title="견본 120과 같은 값 — 단추 꼴 12 / 60">
+      <Section id="sample" title="시안 120과 같은 값 — 버튼 방식 12 / 60">
         <PrevNext data-testid="sample-mid" total={60} defaultValue={12} />
       </Section>
       <Section id="end" title="끝 가까이(조절됨)">
         <PrevNext data-testid="end" total={12} value={ctl} onChange={setCtl} />
         <PrevNext data-testid="first" total={12} defaultValue={2} />
       </Section>
-      <Section id="links" title="링크 꼴">
+      <Section id="links" title="링크 방식">
         <PrevNext
           data-testid="link-first"
           total={60}

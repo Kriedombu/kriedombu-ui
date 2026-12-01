@@ -39,7 +39,7 @@ export default function MarkDemo() {
           ))}
         </div>
       </Section>
-      <Section id="table" title="표 칸">
+      <Section id="table" title="표 셀">
         <div
           className="demo-scroll"
           data-scroll-x=""

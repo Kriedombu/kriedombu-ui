@@ -94,7 +94,7 @@ export default function AriaRouterDemo() {
           </AppLink>
         </div>
       </Section>
-      <Section id="plain" title="링크 부품을 주지 않은 앱">
+      <Section id="plain" title="링크 컴포넌트를 주지 않은 앱">
         <AriaRouter
           navigate={(href) => {
             location.assign(href)

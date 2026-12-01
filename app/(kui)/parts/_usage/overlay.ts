@@ -7,22 +7,22 @@ export const OVERLAY: Record<string, Usage> = {
     avoid:
       "되살릴 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
     props: [
-      { name: "trigger", of: "ConfirmDialog", note: "창을 여는 단추" },
+      { name: "trigger", of: "ConfirmDialog", note: "다이얼로그를 여는 버튼" },
       {
         name: "title",
         of: "ConfirmDialog",
         note: "묻는 글 — 「…하시겠습니까?」",
       },
-      { name: "action", of: "ConfirmDialog", note: "확인 단추 글(「삭제」)" },
+      { name: "action", of: "ConfirmDialog", note: "확인 버튼 글(「삭제」)" },
       {
         name: "tone",
         of: "ConfirmDialog",
-        note: "danger면 확인 단추가 위험색",
+        note: "danger면 확인 버튼이 위험색",
       },
       {
         name: "onConfirm",
         of: "ConfirmDialog",
-        note: "확인할 때 — 끝날 때까지 단추가 잠김(닫는 길은 단추뿐)",
+        note: "확인할 때 — 끝날 때까지 버튼이 잠김(닫는 길은 버튼뿐)",
       },
     ],
     code: `import { Button, ConfirmDialog } from "kriedombu-ui"
@@ -36,17 +36,17 @@ export const OVERLAY: Record<string, Usage> = {
 />`,
   },
   "form-dialog": {
-    when: "창 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+    when: "다이얼로그 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
     avoid: "칸이 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
     props: [
-      { name: "trigger", of: "FormDialog", note: "창을 여는 단추" },
+      { name: "trigger", of: "FormDialog", note: "다이얼로그를 여는 버튼" },
       { name: "kind", of: "FormDialog", note: "form(기본) · info(읽기만)" },
       {
         name: "onSubmit",
         of: "FormDialog",
-        note: "저장할 때 — 오류면 창이 남음",
+        note: "저장할 때 — 오류면 다이얼로그가 남음",
       },
-      { name: "footer", of: "FormDialog", note: "끝 단추 줄을 바꿀 때" },
+      { name: "footer", of: "FormDialog", note: "끝 버튼 그룹을 바꿀 때" },
     ],
     code: `import { Button, Field, FormDialog } from "kriedombu-ui"
 
@@ -55,16 +55,17 @@ export const OVERLAY: Record<string, Usage> = {
 </FormDialog>`,
   },
   drawer: {
-    when: "좁은 폭에서 화면 옆으로 나오는 판 — 필터 · 메뉴",
-    avoid: "넓은 폭은 옆 칸 · 짧은 선택은 Menu · 아래에서 올리면 BottomSheet",
+    when: "좁은 너비에서 화면 옆으로 나오는 패널 — 필터 · 메뉴",
+    avoid:
+      "넓은 너비는 사이드 패널 · 짧은 선택은 Menu · 아래에서 올리면 BottomSheet",
     props: [
-      { name: "trigger", of: "Drawer", note: "여는 단추" },
+      { name: "trigger", of: "Drawer", note: "여는 버튼" },
       { name: "placement", of: "Drawer", note: "left(기본) · right" },
-      { name: "footer", of: "Drawer", note: "아래 단추 줄(「결과 보기」)" },
+      { name: "footer", of: "Drawer", note: "아래 버튼 그룹(「결과 보기」)" },
       {
         name: "closeOnLink",
         of: "Drawer",
-        note: "안의 링크를 누르면 닫힘(메뉴 서랍)",
+        note: "안의 링크를 누르면 닫힘(메뉴 드로어)",
       },
     ],
     code: `import { Button, Drawer } from "kriedombu-ui"
@@ -74,12 +75,13 @@ export const OVERLAY: Record<string, Usage> = {
 </Drawer>`,
   },
   "bottom-sheet": {
-    when: "휴대폰에서 아래에서 올라오는 판 — 필터 · 선택 여러 개",
-    avoid: "넓은 폭은 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
+    when: "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
+    avoid:
+      "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
     props: [
-      { name: "trigger", of: "BottomSheet", note: "여는 단추" },
-      { name: "title", of: "BottomSheet", note: "판 제목" },
-      { name: "footer", of: "BottomSheet", note: "아래 단추 줄" },
+      { name: "trigger", of: "BottomSheet", note: "여는 버튼" },
+      { name: "title", of: "BottomSheet", note: "패널 제목" },
+      { name: "footer", of: "BottomSheet", note: "아래 버튼 그룹" },
       { name: "hasHandle", of: "BottomSheet", note: "위 손잡이 줄" },
     ],
     code: `import { BottomSheet, Button } from "kriedombu-ui"
@@ -100,7 +102,7 @@ export const OVERLAY: Record<string, Usage> = {
         note: "펼치면 보이는 품목 줄(StickyBarItem)",
       },
       { name: "onClear", of: "StickyBar", note: "모두 비울 때" },
-      { name: "position", of: "StickyBar", note: "붙는 자리 — 화면 · 구역" },
+      { name: "position", of: "StickyBar", note: "붙는 자리 — 화면 · 섹션" },
     ],
     code: `import { Button, StickyBar } from "kriedombu-ui"
 
@@ -115,7 +117,7 @@ export const OVERLAY: Record<string, Usage> = {
       {
         name: "navigate",
         of: "LeaveGuard",
-        note: "떠나기로 했을 때 옮기는 법 — NextRouter 안이면 주지 않음. 창은 앱 뿌리 레이아웃에 한 번(없으면 창이 뜨지 않음)",
+        note: "떠나기로 했을 때 옮기는 법 — NextRouter 안이면 주지 않음. 다이얼로그는 앱 루트 레이아웃에 한 번(없으면 다이얼로그가 뜨지 않음)",
       },
       {
         name: "done",
@@ -136,11 +138,11 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
     when: "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
     avoid: "값 선택은 Select · 긴 안내는 FormDialog(info)",
     props: [
-      { name: "trigger", of: "Menu", note: "여는 단추" },
+      { name: "trigger", of: "Menu", note: "여는 버튼" },
       {
         name: "sections",
         of: "Menu",
-        note: "묶음 목록 — { id, items: [{ id, label, href? }] }",
+        note: "그룹 목록 — { id, items: [{ id, label, href? }] }",
       },
       { name: "onAction", of: "Menu", note: "항목을 누를 때(id)" },
       { name: "title", of: "Popover", note: "풀이 제목" },
@@ -155,7 +157,7 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
 />`,
   },
   tooltip: {
-    when: "짧은 설명이나 잘린 글의 전체 — 아이콘 단추 이름 · 접힌 메뉴",
+    when: "짧은 설명이나 잘린 글의 전체 — 아이콘 버튼 이름 · 접힌 메뉴",
     avoid: "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 풀이는 Popover",
     props: [
       { name: "content", of: "Tooltip", note: "보일 글" },

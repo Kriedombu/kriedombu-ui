@@ -48,7 +48,7 @@ export default function StatusBadgeDemo() {
           </StatusBadge>
         </div>
       </Section>
-      <Section id="tags" title="꼬리표">
+      <Section id="tags" title="태그">
         <div className="demo-row">
           <Tag data-testid="tag">전시</Tag>
           <Tag>2027.01.11 - 2027.01.20</Tag>
@@ -59,7 +59,7 @@ export default function StatusBadgeDemo() {
           ))}
         </div>
       </Section>
-      <Section id="table" title="표 — 왼쪽 시작이 같고 열 폭 고정">
+      <Section id="table" title="표 — 왼쪽 시작이 같고 열 너비 고정">
         <div
           className="demo-scroll"
           data-scroll-x=""
@@ -123,7 +123,7 @@ export default function StatusBadgeDemo() {
           <span style={{ minWidth: 0 }}>{KO60}</span>
         </div>
       </Section>
-      <Section id="status-icons" title="상태 아이콘 한 벌(12 · 14 · 16 · 20)">
+      <Section id="status-icons" title="상태 아이콘 한 세트(12 · 14 · 16 · 20)">
         <div className="demo-row">
           {KINDS.flatMap((k) =>
             SIZES.map((s) => (

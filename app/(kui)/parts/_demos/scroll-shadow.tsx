@@ -83,7 +83,7 @@ export default function ScrollShadowDemo() {
     <>
       <Section
         id="basic"
-        title="표 860 / 칸 668 — 남은 방향만 바램 24 · 글쇠로 넘김"
+        title="표 860 / 칸 668 — 남은 방향만 바램 24 · 키로 스크롤"
       >
         <div style={{ width: "min(668px, 100%)" }}>
           <ScrollShadow label="주문 목록" data-testid="basic">
