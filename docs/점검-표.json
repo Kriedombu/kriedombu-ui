@@ -302,7 +302,7 @@
      {
       "단계": "check:common — 라이트 · 다크 두 모드로 연다",
       "파일": "scripts/check-common.mjs",
-      "글": "for (const mode of [\"light\", \"dark\"])"
+      "글": "...[\"light\", \"dark\"].map((mode) => ({"
      },
      {
       "단계": "check:common ① axe WCAG 2.2 AA — 네 테마(웹 · 어드민 × 라이트 · 다크) × 세 밀도",
@@ -319,7 +319,7 @@
      {
       "단계": "check:common — 라이트 · 다크 두 모드로 연다",
       "파일": "scripts/check-common.mjs",
-      "글": "for (const mode of [\"light\", \"dark\"])"
+      "글": "...[\"light\", \"dark\"].map((mode) => ({"
      },
      {
       "단계": "check:common ① axe WCAG 2.2 AA — 네 테마(웹 · 어드민 × 라이트 · 다크) × 세 밀도",
