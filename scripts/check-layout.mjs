@@ -26,7 +26,8 @@
 //      가리지 않고, 중간에서 떠 있는 누르는 요소를 가리지 않는다 ④ Tab으로 닿고 Enter면 맨 위 + 초점이 <main> ⑤ 알림(토스트)이 떠도 상자가
 //      겹치지 않는다(쪽의 「알림」 단추) ⑥ 서랍 · 확인 창이 열리면 겹치지 않는다(같은 쪽에 메뉴 서랍 단추가 있을 때 — 없으면 「대상 없음」을 찍는다)
 //      ⑦ 아래 고정 행동 막대([data-float-avoid])가 생겨도 겹치지 않는다(시험이 막대를 넣는다)
-// 환경: LAYOUT_PATHS(쉼표 — 그것만) · SCREENS · PARTS(대장을 좁힘) · LAYOUT_PART=k/n(경로를 n몫으로 나눈 k번째 — 모든 몫이 0이어야 통과)
+// 환경: LAYOUT_PATHS(쉼표 — 그것만 · 8-②③④는 그 가운데 틀이 있는 앞 둘) · SCREENS · PARTS(대장을 좁힘 · back-to-top이 빠지면 9는 「대상 없음」) ·
+//       LAYOUT_PART=k/n(경로를 n몫으로 나눈 k번째 — 모든 몫이 0이어야 통과)
 // 사용: pnpm build 뒤 `pnpm check:layout` (next start를 빈 포트에 스스로 띄우고 끈다 — scripts/lib/server.mjs)
 import { chromium } from "playwright"
 
@@ -915,9 +916,10 @@ try {
   }
   // 7. 필터 서랍
   for (const p of filterPaths) await checkFilterDrawer(browser, p)
-  // 8-② · ③ · ④ — 틀마다(웹 · 어드민) 대장 앞의 두 화면. LAYOUT_PATHS면 그 앞 둘
+  // 8-② · ③ · ④ — 틀마다(웹 · 어드민) 대장 앞의 두 화면. LAYOUT_PATHS면 그 가운데 틀(머리글)이 있는 앞 둘 —
+  //   부품 쪽(/parts/<slug>)은 셸이 없어 머리글 · 본문 초점을 잴 것이 없다(D5 권고 10 — 부품 하나만 좁히면 건너뜀)
   const focusPaths = process.env.LAYOUT_PATHS
-    ? PATHS.slice(0, 2)
+    ? PATHS.filter((p) => ["web", "admin"].includes(frameOf.get(p))).slice(0, 2)
     : ["web", "admin"].flatMap((f) =>
         PATHS.filter((p) => SCREEN_PATHS.has(p) && frameOf.get(p) === f).slice(
           0,
@@ -940,12 +942,20 @@ try {
   }
   // 몫으로 나눠 돌면 그 몫에 그 대상이 없을 수 있다 — 몫이 없을 때만 「하나는 재야」를 본다
   if (!process.env.LAYOUT_PART && !process.env.LAYOUT_PATHS) {
-    for (const [width, n] of Object.entries(fabSeen))
-      if (!n)
-        failures.push(
-          `${width}px: 맨 위로 단추를 하나도 재지 못했다(부품 쪽 /parts/back-to-top이 있는가)`
-        )
-    if (!fabRuns.keys) failures.push(`맨 위로 키보드: 잰 화면이 없다`)
+    // PARTS로 좁혀 맨 위로 단추 쪽이 빠졌으면 잴 대상이 없다 — 「대상 없음」을 찍고 넘긴다(D5 권고 10)
+    if (
+      process.env.PARTS &&
+      !PATHS.some((p) => p.startsWith("/parts/back-to-top"))
+    )
+      console.log("맨 위로 단추(9): 대상 없음 — PARTS에 back-to-top이 없다")
+    else {
+      for (const [width, n] of Object.entries(fabSeen))
+        if (!n)
+          failures.push(
+            `${width}px: 맨 위로 단추를 하나도 재지 못했다(부품 쪽 /parts/back-to-top이 있는가)`
+          )
+      if (!fabRuns.keys) failures.push(`맨 위로 키보드: 잰 화면이 없다`)
+    }
     for (const [width, n] of Object.entries(stickyMeasured))
       if (!n)
         failures.push(
