@@ -2,11 +2,13 @@
 // (「기준 그림 없음」 빨강). 이 명령이 기준 목록의 「판」(승인 회차의 커밋)을 레포 밖에 풀어 다시 찍고, 목록과 바이트까지 같은 그림을 캐시에 넣는다
 // 사용: `pnpm visual:restore` — check:visual과 같은 좁히기(PARTS · VISUAL_PART · THEME · WIDTH · RADIUS · COMBOS · VISUAL_JOBS)를 그대로 넘긴다
 // 차례: ① git archive <판> → 레포 밖 임시 폴더(VISUAL_RESTORE_DIR · 기본 OS 임시 폴더/kriedombu-ui-visual-restore-<판 7자>)
-//       ② 지금 레포의 기준 목록을 그 폴더에 넣음(판 커밋에는 그 판을 찍은 목록이 아직 없다) ③ pnpm install(오프라인 먼저) ④ pnpm build:review
-//       ⑤ node scripts/check-visual.mjs — 목록과 같은 그림이 캐시에 들어간다. 그 회차의 빨강은 「판이 목록대로 찍히지 않음」(흔들림 · 환경 달라짐)이라 그대로 알린다
-//       ⑥ 폴더를 지움(VISUAL_RESTORE_KEEP=1이면 남김)
+//       ② pnpm install(오프라인 먼저) ③ pnpm build:review
+//       ④ 지금 레포의 check:visual을 그 폴더에서 돈다(cwd = 그 폴더 — 서버 · 부품 목차는 판의 것, 찍는 법 · 기준 목록은 지금 레포의 것 ·
+//          판 커밋에는 그 판을 찍은 목록이 아직 없고 풀어 낸 폴더에는 git이 없다 — VISUAL_REV=<판>). 목록과 같은 그림이 캐시에 들어간다.
+//          그 회차의 빨강은 「판이 목록대로 찍히지 않음」(흔들림 · 찍는 법이나 환경이 판 뒤에 바뀜)이라 그대로 알린다
+//       ⑤ 폴더를 지움(VISUAL_RESTORE_KEEP=1이면 남김)
 import { execFileSync, spawnSync } from "node:child_process"
-import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
@@ -43,7 +45,6 @@ if (!existsSync(path.join(dir, "package.json"))) {
     process.exit(1)
   }
 }
-copyFileSync(SHA_FILE, path.join(dir, path.relative(REPO, SHA_FILE)))
 let code =
   run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"]) ||
   (existsSync(path.join(dir, ".next/BUILD_ID")) &&
@@ -51,8 +52,8 @@ let code =
     ? 0
     : run("pnpm", ["build:review"]))
 if (!code)
-  code = run("node", ["scripts/check-visual.mjs"], {
-    env: { ...process.env, VISUAL_TMP: `${dir}-회차` },
+  code = run("node", [path.join(REPO, "scripts/check-visual.mjs")], {
+    env: { ...process.env, VISUAL_TMP: `${dir}-회차`, VISUAL_REV: list.판 },
   })
 if (process.env.VISUAL_RESTORE_KEEP !== "1")
   rmSync(dir, { recursive: true, force: true })

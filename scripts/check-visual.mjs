@@ -70,17 +70,20 @@ const want = Object.fromEntries(
 rmSync(RUN_DIR, { recursive: true, force: true })
 mkdirSync(RUN_DIR, { recursive: true })
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim()
-const 판 = git("rev-parse", "HEAD")
-const 바뀐파일 = git(
-  "-c",
-  "core.quotePath=false",
-  "status",
-  "--porcelain",
-  "--untracked-files=no"
-)
-  .split("\n")
-  .filter(Boolean)
-  .filter((l) => !l.endsWith(path.relative(process.cwd(), SHA_FILE)))
+// 판 — 이번에 찍은 커밋. visual:restore는 git이 없는 풀어 낸 폴더에서 돌므로 VISUAL_REV로 판을 주고, 그 회차는 승인할 수 없게 「바뀐 파일」을 채운다
+const 판 = process.env.VISUAL_REV ?? git("rev-parse", "HEAD")
+const 바뀐파일 = process.env.VISUAL_REV
+  ? ["(visual:restore — 풀어 낸 판이라 승인하지 않는다)"]
+  : git(
+      "-c",
+      "core.quotePath=false",
+      "status",
+      "--porcelain",
+      "--untracked-files=no"
+    )
+      .split("\n")
+      .filter(Boolean)
+      .filter((l) => !l.endsWith(path.relative(process.cwd(), SHA_FILE)))
 const t0 = Date.now()
 console.log(
   `그림 비교: 조합 ${list.length} · 부품 쪽 ${slugs.length} · 페이지 ${JOBS} · 기준 줄 ${Object.keys(want).length}(${shaList ? `승인 판 ${shaList.판?.slice(0, 7)}` : "목록 없음"}) → ${RUN_DIR}`
