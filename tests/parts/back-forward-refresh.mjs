@@ -24,7 +24,18 @@ const toDetail = async (t) => {
     before
   )
 }
-const quiet = (t) => t.wait(1200)
+/**
+ * 돌아온 뒤 부품이 할 일을 끝낼 때까지 — <html data-kui-back-refresh>가 빠질 때(0.6초 창의 끝 · 부른 refresh가 그려짐).
+ * 실제 시간을 세지 않는다 — 예전 「1.2초 쉼」은 부하(앱 타이머가 밀림 · LATE_TIMERS 600)에서 창이 끝나기 전에 세어 빨강이었다(D8 후속).
+ * 쥔 시계는 쓰지 않는다 — Playwright 가짜 시계가 performance를 덮어 getEntriesByType이 빈 목록이 되면 부품의 판단(Next가 스스로 받았나)이 바뀐다.
+ * 표시가 빠진 뒤에는 부품이 더 부르지 않는다 — 그때까지 나간 요청이 전부다(두 번 받음도 그 안에 보인다)
+ */
+const settled = (t) =>
+  t.page.waitForFunction(
+    () => !document.documentElement.hasAttribute("data-kui-back-refresh"),
+    null,
+    { timeout: WAIT_MS }
+  )
 
 export default {
   slug: "back-forward-refresh",
@@ -47,7 +58,7 @@ export default {
           first,
           { timeout: WAIT_MS }
         )
-        await quiet(t)
+        await settled(t)
         t.eq(rsc.n, 1, `서버 요청 한 번 ${rsc.list.join(" ")}`)
         t.eq(await step(t), "지금 화면: 목록", "목록")
         t.ok((await served(t)) !== first, "새로 받은 값")
@@ -59,18 +70,18 @@ export default {
       await toDetail(t)
       await t.page.goBack()
       await t.page.waitForURL(/back-forward-refresh$/)
-      await quiet(t)
+      await settled(t)
       // 앞의 refresh가 캐시를 비웠다 — 앞으로는 서버에서 새로 받는다
       rsc.reset()
       await t.page.goForward()
       await t.page.waitForURL(/step=detail$/)
-      await quiet(t)
+      await settled(t)
       t.eq(rsc.n, 1, `앞으로 — 한 번 ${rsc.list.join(" ")}`)
       t.eq(await step(t), "지금 화면: 상세", "상세")
       rsc.reset()
       await t.page.goBack()
       await t.page.waitForURL(/back-forward-refresh$/)
-      await quiet(t)
+      await settled(t)
       t.eq(rsc.n, 1, `다시 뒤로 — 한 번 ${rsc.list.join(" ")}`)
     },
     "UC-103-03 해시만 바뀐 뒤로 · 링크 · push · 조건 바꾸기에는 부르지 않음":
@@ -81,17 +92,17 @@ export default {
         await t.page.waitForURL(/#bfr-bottom$/)
         await t.page.goBack()
         await t.page.waitForURL(/back-forward-refresh$/)
-        await quiet(t)
+        await settled(t)
         t.eq(rsc.n, 0, "해시 뒤로 — 0번")
         await t.page.evaluate(() => window.scrollTo(0, 0))
         rsc.reset()
         await toDetail(t)
-        await quiet(t)
+        await settled(t)
         t.eq(rsc.n, 1, "링크(push) — 이동 한 번뿐")
         rsc.reset()
         await t.$("@filter").click()
         await t.page.waitForURL(/status=ship/)
-        await quiet(t)
+        await settled(t)
         t.eq(rsc.n, 1, "조건 바꾸기(replace) — 이동 한 번뿐")
       },
     "UC-103-04 적던 글 · 스크롤 — 돌아와 새로 받아도 남음": async (t) => {
@@ -107,7 +118,7 @@ export default {
       await t.page.goForward()
       await t.page.waitForURL(/step=detail$/)
       const y = await t.page.evaluate(() => Math.round(scrollY))
-      await quiet(t)
+      await settled(t)
       t.ok(rsc.n >= 1, "새로 받음")
       t.ok((await served(t)) !== first, "서버 값이 새것")
       t.eq(
@@ -135,7 +146,7 @@ export default {
         await t.page.goBack()
         await t.page.waitForURL(/back-forward-refresh$/)
         await hydrated(t, '[data-testid="to-detail"]')
-        await quiet(t)
+        await settled(t)
         const persisted = await t.page.evaluate(
           () => window.__persisted === true
         )
