@@ -27,6 +27,30 @@ const fade = (t, sel) =>
   })
 /** 지금 초점의 값(입력) */
 const here = (t) => t.page.evaluate(() => document.activeElement?.value ?? "")
+/**
+ * 줄 끝을 누른다 — 누르는 자리(label · .kui-choice-row)가 줄 전체인지(D8 후속 · user-web backlog 47 · WAI-ARIA APG · WCAG 2.2 2.5.8).
+ * 누르는 줄의 폭 = 뿌리(.kui-choice · .kui-switch) 폭이고, 글 밖에 40 넘는 자리가 있어야 시험이 뜻을 가진다. 누르는 자리는 뿌리 오른쪽 끝 4 안
+ */
+const rowEnd = async (t, sel) => {
+  await t.$(sel).scrollIntoViewIfNeeded()
+  const m = await t.$(sel).evaluate((row) => {
+    const root = row.closest(".kui-choice, .kui-switch")
+    const r = row.getBoundingClientRect()
+    const o = root.getBoundingClientRect()
+    const x = row.querySelector(".kui-choice-text").getBoundingClientRect()
+    return {
+      row: r.width,
+      root: o.width,
+      gap: o.right - x.right,
+      x: o.right - 4,
+      y: r.y + r.height / 2,
+    }
+  })
+  t.near(m.row, m.root, 0.5, `누르는 줄 ${m.row} = 뿌리 폭 ${m.root}`)
+  t.ok(m.gap > 40, `글 밖 자리 ${m.gap}`)
+  await t.page.mouse.click(m.x, m.y)
+  await t.page.mouse.move(0, 0)
+}
 /** 이어진 설명 글 */
 const desc = (t, sel) =>
   t.$(sel).evaluate((el) =>
@@ -100,6 +124,15 @@ const earlyLocked = async (t, slug, cells) => {
 const checkbox = {
   slug: "checkbox",
   tests: {
+    "D8 후속 줄 전체가 누르는 곳 — 글 밖 줄 끝을 눌러도 켬(낱개 · 묶음 보기)":
+      async (t) => {
+        await t.open()
+        await rowEnd(t, row("one"))
+        t.ok(await on(t, input("one")), "낱개 켬")
+        t.eq(await t.$("@one-count").textContent(), "1", "낱개 onChange")
+        await rowEnd(t, row("group", 0))
+        t.ok(await on(t, input("group", 0)), "묶음 첫 보기 켬")
+      },
     "UC-28-01 네모와 글이 모두 눌림 · 켬 앞뒤 네모 16 · 켜짐 색": async (t) => {
       for (const mode of ["light", "dark"]) {
         await t.open({ theme: "web", mode })
@@ -467,6 +500,14 @@ const checkbox = {
 const radio = {
   slug: "radio-group",
   tests: {
+    "D8 후속 줄 전체가 누르는 곳 — 글 밖 줄 끝을 눌러도 그 보기를 고름": async (
+      t
+    ) => {
+      await t.open({ theme: "web" })
+      await rowEnd(t, row("base", 2))
+      t.ok(await on(t, input("base", 2)), "셋째 보기 고름(둘째는 막힘)")
+      t.eq(await t.$("@base-count").textContent(), "1", "onChange")
+    },
     "05 20-5 붙기 전에 누른 보기 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())
@@ -1072,6 +1113,12 @@ const choiceCard = {
 const sw = {
   slug: "switch",
   tests: {
+    "D8 후속 줄 전체가 누르는 곳 — 글 밖 줄 끝을 눌러도 켬": async (t) => {
+      await t.open()
+      await rowEnd(t, row("base"))
+      t.ok(await on(t, input("base")), "켬")
+      t.eq(await t.$("@base-count").textContent(), "1", "onChange")
+    },
     "05 20-5 붙기 전에 누른 스위치 — 붙은 직후 받음 · onChange 한 번 · 그 값에서 이어짐":
       async (t) => {
         const press = (sel) => t.page.locator(sel).evaluate((i) => i.click())

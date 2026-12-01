@@ -66,9 +66,13 @@
     max-width: 100%;
     cursor: default;
   }
+  /* 누르는 자리(label)는 줄 전체 — 뿌리(.kui-choice · .kui-switch)가 보기를 왼쪽에 모아도(align-items: flex-start) 이 줄만은 뿌리 폭을 채운다.
+     글 폭만 눌리던 결함(D8 후속 — user-web backlog 47 · 잎 실측 줄 528 · 이름표 92). 근거: WAI-ARIA APG Radio Group · Checkbox(이름표를 눌러도 고름) ·
+     WCAG 2.2 2.5.8(누르는 자리). 겉모양은 그대로 — 글이 꺾이는 폭은 전과 같은 뿌리 폭(max-width 100%) */
   .kui-choice-row {
     position: relative;
     display: inline-flex;
+    align-self: stretch;
     align-items: flex-start;
     gap: var(--kui-space-3);
     max-width: 100%;
