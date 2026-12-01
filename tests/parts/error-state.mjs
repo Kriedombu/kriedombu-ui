@@ -1,5 +1,6 @@
 // 68 ErrorState — 명세 50의 시험 줄 · UC-68 (다시 시도의 한 바퀴는 9 RetryButton과 함께)
 import { axe } from "../axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const title = (t, k) => t.$(`[data-testid="${k}"] .kui-error-title`)
 /** 화면 읽기의 제목 — 숨은 글까지 */
@@ -238,12 +239,13 @@ export default [
       },
       "다시 시도 — 처리 중 내내 0.6초 바퀴를 되풀이 · 글 · 화살표 그대로 · 가운데 도는 표시 0 · 크기 변화 0 · 아이콘 16 · 여러 번 눌러도 한 번(W2 D2 71)":
         async (t) => {
-          await t.open()
+          // 견본의 다시 불러오기 흉내 1.5초(setTimeout) — 쥔 시계로. 「첫 바퀴 뒤에도 처리 중」을 실제 0.9초 뒤에 읽으면 부하에서 처리가 먼저 끝난다
+          await t.openHeld()
           const box = await t.rect("@retry")
           const i = await t.rect(ICON)
           t.eq([i.w, i.h], [16, 16], "아이콘 16")
           await t.$("@retry").click()
-          await t.wait(120)
+          await t.tick(120)
           t.eq(
             await t.$(ICON).evaluate((el) => {
               const c = getComputedStyle(el)
@@ -259,7 +261,7 @@ export default [
           for (let n = 0; n < 3; n++) await t.$("@retry").click({ force: true })
           let r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "도는 동안 크기")
-          await t.wait(800)
+          await t.tick(800)
           // 첫 바퀴 뒤(0.9초)에도 가운데 도는 표시로 바꾸지 않는다 — 글과 화살표가 그대로이고 화살표가 돈다
           t.eq(
             await t.$("@retry").evaluate((b) => {
@@ -280,7 +282,18 @@ export default [
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "처리 중 크기")
           t.eq(await t.$("@tries").textContent(), "1", "요청 한 번")
-          await t.wait(1000)
+          await t.tick(1000)
+          // 처리가 끝나고 돌던 바퀴를 마칠 때까지(바퀴 끝은 CSS 움직임 — 실제 시간)
+          await t.page
+            .waitForFunction(
+              () =>
+                !document
+                  .querySelector('[data-testid="retry"]')
+                  ?.hasAttribute("data-pending"),
+              null,
+              { timeout: WAIT_MS }
+            )
+            .catch(() => {})
           r = await t.rect("@retry")
           t.eq([r.w, r.h], [box.w, box.h], "끝난 뒤 크기")
         },
