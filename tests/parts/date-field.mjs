@@ -9,6 +9,7 @@ import {
   checkStates,
   lefts,
   liveLog,
+  liveSaid,
   spyLive,
 } from "../input-tools.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -313,7 +314,8 @@ export default {
       },
     "UC-17-07 기간 — 밖은 못 누름 · 끝 날은 됨 · 도움말 · 친 밖 날짜는 떠날 때 오류":
       async (t) => {
-        await t.open({ theme: "web" })
+        // 떠날 때 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
+        await t.openHeld({ theme: "web" })
         t.eq(
           await t.$('[data-testid="ranged"] .kui-field-note').textContent(),
           "2027.01.04 - 2027.02.20 사이에서 선택합니다.",
@@ -334,10 +336,10 @@ export default {
         t.eq(await t.$("@ranged-out").textContent(), "2027-03-01", "값은 앱에")
         await t.page.keyboard.press("Tab")
         await t.page.keyboard.press("Tab")
-        await t.wait(400)
+        await t.tick(400)
         const m = "2027.01.04 - 2027.02.20 사이의 날짜를 입력해 주십시오"
         t.eq(await err(t, "ranged"), [m], "떠나면 오류")
-        t.eq(await liveLog(t), [m], "한 번 읽음")
+        t.eq(await liveSaid(t), [m], "한 번 읽음")
         t.eq(
           await t.css('[data-testid="ranged"] .kui-box', "border-top-color"),
           await t.token("@ranged", "danger"),

@@ -8,6 +8,7 @@ import {
   described,
   lefts,
   liveLog,
+  liveSaid,
   spyLive,
 } from "../input-tools.mjs"
 
@@ -279,13 +280,14 @@ export default [
         )
       },
       "칸을 떠날 때 생긴 오류는 한 번 읽음(05 20-2)": async (t) => {
-        await t.open()
+        // 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
+        await t.openHeld()
         await spyLive(t, "email")
         await control(t, "email").focus()
         await t.page.keyboard.type("abc")
         await t.page.keyboard.press("Tab")
-        await t.wait(500)
-        t.eq(await liveLog(t), ["이메일 형식이 아닙니다."], "읽은 글")
+        await t.tick(500)
+        t.eq(await liveSaid(t), ["이메일 형식이 아닙니다."], "읽은 글")
         t.eq(
           await described(control(t, "email")),
           "이메일 형식이 아닙니다.",

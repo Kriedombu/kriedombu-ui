@@ -5,7 +5,7 @@ import {
   control,
   described,
   lefts,
-  liveLog,
+  liveSaid,
   spyLive,
 } from "../input-tools.mjs"
 
@@ -234,7 +234,8 @@ export default {
       },
     "UC-15-09 초점 안에서 생긴 「수가 아님」은 한 번 읽음 · 이름에 별표 없음":
       async (t) => {
-        await t.open()
+        // 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
+        await t.openHeld()
         await spyLive(t, "price")
         t.ok(
           await t.page
@@ -245,8 +246,8 @@ export default {
         await control(t, "price").click()
         await t.page.keyboard.type("a")
         await t.page.keyboard.type("bc", { delay: 60 })
-        await t.wait(400)
-        t.eq(await liveLog(t), [INT], "한 번")
+        await t.tick(400)
+        t.eq(await liveSaid(t), [INT], "한 번")
       },
     "UC-15-10 상태와 겹침 — 네 테마 × 세 밀도 · 쉼표 없는 칸": async (t) => {
       await checkStates(t, [
