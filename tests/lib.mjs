@@ -185,10 +185,14 @@ const settleInPage = (a, b) => {
     let over = false
     let ticks = 0
     const done = (v) => {
-      if (!over) ((over = true), resolve(v))
+      if (over) return
+      over = true
+      resolve(v)
     }
     const fail = (e) => {
-      if (!over) ((over = true), reject(e))
+      if (over) return
+      over = true
+      reject(e)
     }
     later(
       () =>
