@@ -71,14 +71,14 @@ export default {
       const y = await scrollDown(t)
       await t.$("@to-other").click()
       await t.page.waitForURL("**/parts/focus-ring")
-      await t.page.locator("h1").filter({ hasText: "초점 고리" }).waitFor()
+      await t.page.locator("h1").filter({ hasText: "포커스 링" }).waitFor()
       await t.page.waitForFunction(() => window.scrollY === 0, null, {
         timeout: WAIT_MS,
       })
       t.eq(await scrollY(t), 0, "새 경로는 맨 위")
       await t.page.goBack()
       await t.page.waitForURL("**/parts/reduced-motion")
-      await t.page.locator("h1").filter({ hasText: "움직임 줄이기" }).waitFor()
+      await t.page.locator("h1").filter({ hasText: "동작 줄이기" }).waitFor()
       await t.page.waitForFunction(
         (want) => Math.abs(window.scrollY - want) <= 2,
         y,
