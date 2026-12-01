@@ -8,3 +8,4 @@ export {
   type ScopeValue,
   type ThemeMode,
 } from "./scope.tsx"
+export type { CountBy } from "./count-text.ts"

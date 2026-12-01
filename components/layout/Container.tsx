@@ -5,7 +5,8 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type ContainerSize = "page" | "wide" | "text" | "form" | "full"
-type ContainerTag = "div" | "main" | "section" | "article" | "header" | "footer"
+export type ContainerTag =
+  "div" | "main" | "section" | "article" | "header" | "footer"
 
 export type ContainerProps = DomProps & {
   /** 최대 폭 — page 1200 · wide 880 · text 688 · form 448 · full 없음. 좌우 --gut이 그 안에 든다(05 40-25) */

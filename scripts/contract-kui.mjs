@@ -543,7 +543,7 @@ for (const [no, name, ko, spec] of PLANNED) {
 
 const xkui = {
   description:
-    "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다",
+    "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 부품이 정하는 값은 빈칸이고 쓰는 법의 「기본」 풀이가 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)",
   package: pkg.name,
   entries,
   components: sortKeys(components),
@@ -627,6 +627,14 @@ const after = b < 0 ? "" : text.slice(e + END.length + 1)
 const now = b < 0 ? "" : text.slice(b, e + END.length + 1)
 if (b >= 0 && e < b)
   fail.push(`계약의 표시 줄이 어긋났다(BEGIN ${b} · END ${e})`)
+// 계약 판 = 패키지 판(package.json version) — 두 곳이 갈라지지 않게 쓸 때 맞추고 검사에서 본다(D5 권고 16)
+const VERSION_RE = /^(info:\n(?:  .*\n)*?  version: )(.*)$/m
+const verAt = before.match(VERSION_RE)
+if (!verAt) fail.push("계약 info에 version 줄이 없다")
+else if (!write && verAt[2] !== pkg.version)
+  fail.push(
+    `계약 info.version ${verAt[2]} ≠ package.json version ${pkg.version} — pnpm contract:kui`
+  )
 
 const size = Object.entries(entries)
   .map(([k, v]) => `${k} ${KINDS.reduce((n, x) => n + (v[x]?.length ?? 0), 0)}`)
@@ -712,6 +720,9 @@ if (process.argv.includes("--check")) {
     console.error(`x-kui를 만들지 못했다\n- ${fail.join("\n- ")}`)
     process.exit(1)
   }
-  writeFileSync(CONTRACT, before + section + after)
+  writeFileSync(
+    CONTRACT,
+    before.replace(VERSION_RE, `$1${pkg.version}`) + section + after
+  )
   console.log(`계약 x-kui · x-kui-tokens · x-planned를 다시 씀 — ${summary}`)
 }

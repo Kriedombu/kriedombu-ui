@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: kriedombu-ui — 부품 공개 API · 토큰 이름
-  version: 0.3.0
+  version: 0.0.0
   description: |
     웹 · 어드민이 같이 쓰는 디자인 시스템 패키지 `kriedombu-ui`의 약속 파일이다(액션플랜 W1 「공개 API와 토큰 이름」 · CLAUDE.md 파생 기록 7).
     HTTP API는 없다 — 견본 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
@@ -15,7 +15,7 @@ info:
 paths: {}
 # ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──
 x-kui:
-  description: "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다"
+  description: "부품의 공개 API — 진입점마다 내보내는 이름 · 부품 속성 · 훅 · 함수. 원본은 코드(components/)이고 이 절은 pnpm contract:kui가 만든다. 어긋나면 pnpm check:contract가 실패한다. 속성의 default는 함수 인자의 구조 분해 기본값만 적는다 — ?? 로 채우는 값 · 안쪽 부품이 정하는 값은 빈칸이고 쓰는 법의 「기본」 풀이가 맞춘다. 갈래형 속성은 갈래마다 모으고 일부 갈래에만 있으면 only(판별 속성=값)"
   package: "kriedombu-ui"
   entries:
     ".":
@@ -301,11 +301,13 @@ x-kui:
         - "ConfirmDialogProps"
         - "ContainerProps"
         - "ContainerSize"
+        - "ContainerTag"
         - "Copy"
         - "CopyButtonProps"
         - "CopyOverrides"
         - "CountBadgeAnchorProps"
         - "CountBadgeProps"
+        - "CountBy"
         - "CountProps"
         - "Crumb"
         - "CurrentFile"
@@ -339,6 +341,7 @@ x-kui:
         - "ErrorSummaryItem"
         - "ErrorSummaryProps"
         - "FieldCommonProps"
+        - "FieldInputMode"
         - "FieldProps"
         - "FieldWidth"
         - "FieldWidthProps"

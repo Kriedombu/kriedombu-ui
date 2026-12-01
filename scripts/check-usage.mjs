@@ -14,6 +14,8 @@
 //  ⑨ 코드 토막을 컴파일(D5 찾은 것 1 · 2): 쓰는 법 · 한 페이지 설명(js · ts · tsx) · README.md의 ts · tsx · js 울타리 토막을 레포 밖 임시 폴더에 파일로 뽑아
 //     kriedombu-ui 진입점을 레포 원본에 잇고 tsc — 정의 안 한 이름(TS2304 · TS2552 · TS18004 — 토막 밖 데이터 · 상태)만 거르고 나머지 오류는 빨강(속성 · 필수 속성 · 형).
 //     토막이 부르는 바깥 패키지(import · css @import)는 설치 줄(한 페이지 설명 add · README에 같은 글)의 pnpm add에 있다
+//  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
+//     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -32,7 +34,8 @@ const guide = await load(GUIDE_FILE)
 
 const failures = []
 const fail = (m) => failures.push(m)
-const E = entries()
+const KIND = new Map()
+const E = entries(KIND)
 const M = members()
 const TOKENS = tokenNames()
 const P = parts()
@@ -415,6 +418,35 @@ for (const [pk, where] of uses)
       `${pk} — 코드 토막이 부르는데 설치 줄(pnpm add)에 없다(${[...new Set(where)].slice(0, 3).join(" · ")})`
     )
 
+// ⑩ 내보낸 이름이 문서에 있다
+const DOC_TEXT = [
+  README,
+  readFileSync(path.resolve(root, GUIDE_FILE), "utf8"),
+  readFileSync(path.resolve(root, "app/(kui)/guide/page.tsx"), "utf8"),
+  ...Object.values(USAGE).map((u) => JSON.stringify(u)),
+  ...P.map((p) => `${p.name} ${p.reach ?? ""}`),
+].join("\n")
+const PREFIX = P.flatMap((p) =>
+  `${p.name} · ${p.reach ?? ""}`
+    .split(" · ")
+    .map((x) => x.match(/^([A-Za-z]\w*)\*$/)?.[1])
+    .filter(Boolean)
+)
+const undocumented = [...KIND]
+  .filter(
+    ([n, k]) =>
+      k !== "types" &&
+      !new RegExp(`(^|[^\\w$])${n.replace(/[$]/g, "\\$&")}(?![\\w$])`).test(
+        DOC_TEXT
+      ) &&
+      !PREFIX.some((x) => n.startsWith(x))
+  )
+  .map(([n]) => `${n}(${exported.get(n)})`)
+if (undocumented.length)
+  fail(
+    `내보냈는데 문서(README · 한 페이지 설명 · 쓰는 법 · 부품 목차)에 없는 이름 ${undocumented.length} — 쓰는 법이나 README 「보조 이름」 표에: ${undocumented.join(" · ")}`
+  )
+
 if (failures.length) {
   console.error(
     `쓰는 법 검사 실패 ${failures.length}\n- ${failures.join("\n- ")}`
@@ -422,5 +454,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `쓰는 법 검사 통과 — 부품 ${P.length}(쓰는 법 ${Object.keys(USAGE).length}) · 속성 ${P.reduce((n, p) => n + USAGE[p.slug].props.length, 0)} · 코드 토막 ${P.length + guide.INSTALL.filter((c) => c.kind === "js").length}(컴파일 ${SNIPPETS.length}) · 설치 ${installed.size} · 한 페이지 설명 이름 ${tokenRows.length + guide.ROLE_GROUPS.flatMap((g) => g.roles).length}`
+  `쓰는 법 검사 통과 — 부품 ${P.length}(쓰는 법 ${Object.keys(USAGE).length}) · 속성 ${P.reduce((n, p) => n + USAGE[p.slug].props.length, 0)} · 코드 토막 ${P.length + guide.INSTALL.filter((c) => c.kind === "js").length}(컴파일 ${SNIPPETS.length}) · 설치 ${installed.size} · 문서에 있는 이름 ${[...KIND].filter(([, k]) => k !== "types").length} · 한 페이지 설명 이름 ${tokenRows.length + guide.ROLE_GROUPS.flatMap((g) => g.roles).length}`
 )

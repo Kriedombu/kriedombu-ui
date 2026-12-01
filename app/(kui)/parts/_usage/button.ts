@@ -15,7 +15,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "size",
         of: "Button",
-        note: "md(기본) · sm(구역의 「수정」 · 표 안 처리)",
+        note: "md(기본) · sm(구역의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 단추 줄 — SplitPane 폭 단추)",
       },
       {
         name: "isPending",
