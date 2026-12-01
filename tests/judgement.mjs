@@ -7,6 +7,8 @@
 //   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
 //   하기: [{ 누름 | 고름 | 두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 막대쥠 | 막대(ms) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
 //   막대쥠: 알림(토스트) 남은 시간 막대를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 막대를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
+//   움직임쥠: 곳 — 그 요소(와 안)의 CSS 움직임을 걸리는 그 자리에서 멈춰 둔다(속성 · 자식이 바뀔 때마다 — 누르기 전에) · 움직임놓음: 곳 — 멈춰 둔 것을 다시 돌린다.
+//     CSS 움직임의 끝(animationiteration 같은 사건)을 기다리는 부품을 쥔 시계(시각)로 잴 때 — 움직임은 page.clock 밖이라 실제 시간에 끝난다(움직임 붙잡기)
 //   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
 // 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
 // 보기마다 실제 값을 남긴다 — 사본과 묶음의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
@@ -221,6 +223,8 @@ async function act(t, step) {
   if ("시각" in step) return page.clock.setFixedTime(new Date(step.시각))
   if ("막대쥠" in step) return t.holdToasts()
   if ("막대" in step) return t.toastTick(step.막대)
+  if ("움직임쥠" in step) return loc(step.움직임쥠).evaluate(holdMotion)
+  if ("움직임놓음" in step) return loc(step.움직임놓음).evaluate(freeMotion)
   if ("폭" in step) return page.setViewportSize({ width: step.폭, height: 900 })
   if ("기다림" in step)
     return loc(step.기다림).waitFor({ state: "visible", timeout: WAIT_MS })
@@ -228,6 +232,30 @@ async function act(t, step) {
     return loc(step.사라짐).waitFor({ state: "detached", timeout: WAIT_MS })
   if ("쉼" in step) return page.waitForTimeout(step.쉼)
   throw new Fail(`모르는 하기 — ${JSON.stringify(step)}`)
+}
+
+/** 움직임쥠 — 그 요소(와 안)에 걸리는 CSS 움직임을 바로 멈춘다. 속성 · 자식이 바뀔 때(data-turning처럼 움직임을 거는 표시)마다 다시 본다 */
+const holdMotion = (el) => {
+  const held = new Set()
+  const pause = () => {
+    for (const a of el.getAnimations({ subtree: true }))
+      if (a.playState === "running") {
+        a.pause()
+        held.add(a)
+      }
+  }
+  const mo = new MutationObserver(pause)
+  mo.observe(el, { attributes: true, childList: true, subtree: true })
+  pause()
+  el.__kuiMotion = { mo, held }
+}
+/** 움직임놓음 — 움직임쥠으로 멈춘 것을 다시 돌린다 */
+const freeMotion = (el) => {
+  const h = el.__kuiMotion
+  if (!h) throw new Error("움직임쥠 없이 움직임놓음")
+  h.mo.disconnect()
+  for (const a of h.held) if (a.playState === "paused") a.play()
+  delete el.__kuiMotion
 }
 
 /** 열기 전에 심는 것(준비) — 브라우저 밖의 것을 시험이 정한다. 이름만 표에 적는다 */
