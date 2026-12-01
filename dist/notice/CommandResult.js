@@ -42,7 +42,7 @@ export function CommandResultSlot({ id, ...rest }) {
     const isError = r?.kind === "error";
     const title = r?.title ?? (isError ? copy.command.failed : "");
     const text = r?.text ?? (isError && !r.title ? copy.command.failedBody : undefined);
-    return (_jsx("div", { ...domProps(rest), id: id, ref: ref, tabIndex: -1, "data-slot": "command-result", "data-empty": r ? undefined : "", "aria-live": isFocused ? "off" : "polite", "aria-atomic": "true", className: "kui-command-result", ...(r && {
+    return (_jsx("div", { ...domProps(rest, "command-result"), id: id, ref: ref, tabIndex: -1, "data-empty": r ? undefined : "", "aria-live": isFocused ? "off" : "polite", "aria-atomic": "true", className: "kui-command-result", ...(r && {
             role: "group",
             "aria-labelledby": titleId,
             "aria-describedby": text ? textId : undefined,
@@ -52,5 +52,5 @@ export function CommandResultSlot({ id, ...rest }) {
 }
 /** 한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다 */
 export function StatusLine({ children, tone, ...rest }) {
-    return (_jsx("p", { ...domProps(rest), "data-slot": "status-line", role: "status", className: "kui-status-line", children: children && tone ? (_jsx(StatusBadge, { tone: tone, children: children })) : (children) }));
+    return (_jsx("p", { ...domProps(rest, "status-line"), role: "status", className: "kui-status-line", children: children && tone ? (_jsx(StatusBadge, { tone: tone, children: children })) : (children) }));
 }

@@ -163,5 +163,5 @@ export function BackToTop({ mainId = "main", offset = 16, label, ...rest }) {
         main?.focus({ preventScroll: true });
     };
     // 문서 끝에 — 본문 뒤라 Tab 순서가 마지막이고, 감싼 칸(컨테이너)이 고정 자리를 가두지 않는다
-    return createPortal(_jsx("div", { ...domProps(rest), ...scope, ref: ref, "data-slot": "back-to-top", className: "kui-back-to-top", style: { bottom, insetInlineEnd: offset }, children: _jsx(IconButton, { label: label ?? copy.backToTop.label, icon: _jsx(ArrowUp, { size: 16 }), tooltipPlacement: "start", onPress: toTop }) }), document.body);
+    return createPortal(_jsx("div", { ...domProps(rest, "back-to-top"), ...scope, ref: ref, className: "kui-back-to-top", style: { bottom, insetInlineEnd: offset }, children: _jsx(IconButton, { label: label ?? copy.backToTop.label, icon: _jsx(ArrowUp, { size: 16 }), tooltipPlacement: "start", onPress: toTop }) }), document.body);
 }

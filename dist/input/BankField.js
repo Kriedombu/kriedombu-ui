@@ -17,7 +17,7 @@ export function BankField({ banks, value, defaultValue = EMPTY, onChange, otherM
     const [v, setV] = useControlled(value, defaultValue, onChange);
     const isOther = v.bank === BANK_OTHER;
     const state = { isDisabled, isReadOnly, isPending, isRequired, form };
-    return (_jsxs("div", { ...domProps(rest), "data-slot": "bank-field", className: "kui-bank", children: [_jsx(Select, { ...state, label: label ?? copy.label, placeholder: copy.placeholder, options: [
+    return (_jsxs("div", { ...domProps(rest, "bank-field"), className: "kui-bank", children: [_jsx(Select, { ...state, label: label ?? copy.label, placeholder: copy.placeholder, options: [
                     ...banks.map((b) => ({ value: b, label: b })),
                     { value: BANK_OTHER, label: copy.other },
                 ], value: v.bank, onChange: (bank) => setV({ ...v, bank }), errorMessage: isOther ? undefined : errors.bank, name: name }), isOther && (_jsx(Field, { ...state, label: copy.otherLabel, description: copy.otherHelp, value: v.other, onChange: (other) => setV({ ...v, other }), maxLength: otherMaxLength, errorMessage: errors.other, name: name ? `${name}Other` : undefined }))] }));

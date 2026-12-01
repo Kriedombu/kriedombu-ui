@@ -5,8 +5,7 @@ import { Separator } from "@heroui/react";
 import { domProps } from "../core/dom-props.js";
 export function Divider({ orientation = "horizontal", isDecorative = true, ...rest }) {
     const own = {
-        ...domProps(rest),
-        "data-slot": "divider",
+        ...domProps(rest, "divider"),
         "data-orientation": orientation,
         className: "kui-divider",
     };

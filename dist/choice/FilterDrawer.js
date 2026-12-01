@@ -12,6 +12,7 @@ import { buttonAttrs } from "../button/attrs.js";
 import { Button } from "../button/Button.js";
 import { StableLabel } from "../button/StableLabel.js";
 import { useCopy } from "../copy/copy-context.js";
+import { domProps } from "../core/dom-props.js";
 import { BottomSheet } from "../overlay/BottomSheet.js";
 import { Drawer } from "../overlay/Drawer.js";
 import { CountBadge } from "../status/CountBadge.js";
@@ -56,7 +57,7 @@ export function FilterDrawer({ label, count = 0, placement = "right", resultLabe
                     setCleared({});
                 onReset?.();
             }, children: resetText }, "reset")));
-    const trigger = (_jsx(Button, { ...rest, "data-slot": "filter-drawer", variant: "outline", startIcon: _jsx(SlidersHorizontal, {}), endIcon: n > 0 ? _jsx(CountBadge, { count: n }) : undefined, isDisabled: isDisabled || !ready, "aria-label": n > 0 ? copy.named(name, n) : undefined, children: name }));
+    const trigger = (_jsx(Button, { ...domProps(rest, "filter-drawer"), variant: "outline", startIcon: _jsx(SlidersHorizontal, {}), endIcon: n > 0 ? _jsx(CountBadge, { count: n }) : undefined, isDisabled: isDisabled || !ready, "aria-label": n > 0 ? copy.named(name, n) : undefined, children: name }));
     const footer = (_jsxs(_Fragment, { children: [reset, _jsx(Button, { slot: "close", "data-filter-result": "", isPending: isLoading, children: shownResult })] }));
     const sheet = {
         trigger,

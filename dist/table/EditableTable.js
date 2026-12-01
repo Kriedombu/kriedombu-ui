@@ -24,7 +24,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
     const sent = useRef(new Map());
     const key = (r, c) => `${r}\u0000${c}`;
     if (!rows.length)
-        return (_jsx("div", { ...domProps(rest), "data-slot": "editable-table", "data-empty": "", children: empty ?? _jsx(EmptyState, { variant: "line", title: copy.list.emptyNone }) }));
+        return (_jsx("div", { ...domProps(rest, "editable-table"), "data-empty": "", children: empty ?? _jsx(EmptyState, { variant: "line", title: copy.list.emptyNone }) }));
     const commit = (r, c, v) => {
         const k = key(r, c);
         if (sent.current.get(k) === v)
@@ -40,7 +40,7 @@ export function EditableTable({ label, columns, rows, onChange, onCommit, rowSta
         ...(rowAction ? [96] : []),
     ];
     const total = widths.reduce((a, b) => a + b, 0);
-    return (_jsx("div", { ...domProps(rest), "data-slot": "editable-table", className: "kui-etable", "data-disabled": isDisabled ? "" : undefined, children: _jsx(ScrollShadow, { orientation: "horizontal", size: 24, children: _jsxs("table", { className: "kui-etable-table", style: { minWidth: total }, children: [_jsx("caption", { className: "kui-sr-only", children: label }), _jsx("colgroup", { children: widths.map((w, i) => (_jsx("col", { style: { width: `${(w / total) * 100}%` } }, i))) }), _jsx("thead", { children: _jsxs("tr", { children: [columns.map((c) => (_jsx("th", { scope: "col", "data-numeric": (c.isNumeric ?? c.kind === "number") ? "" : undefined, children: c.label }, c.id))), rowAction && (_jsx("th", { scope: "col", children: _jsx("span", { className: "kui-sr-only", children: rowAction.label }) }))] }) }), _jsx("tbody", { children: rows.map((row, ri) => {
+    return (_jsx("div", { ...domProps(rest, "editable-table"), className: "kui-etable", "data-disabled": isDisabled ? "" : undefined, children: _jsx(ScrollShadow, { orientation: "horizontal", size: 24, children: _jsxs("table", { className: "kui-etable-table", style: { minWidth: total }, children: [_jsx("caption", { className: "kui-sr-only", children: label }), _jsx("colgroup", { children: widths.map((w, i) => (_jsx("col", { style: { width: `${(w / total) * 100}%` } }, i))) }), _jsx("thead", { children: _jsxs("tr", { children: [columns.map((c) => (_jsx("th", { scope: "col", "data-numeric": (c.isNumeric ?? c.kind === "number") ? "" : undefined, children: c.label }, c.id))), rowAction && (_jsx("th", { scope: "col", children: _jsx("span", { className: "kui-sr-only", children: rowAction.label }) }))] }) }), _jsx("tbody", { children: rows.map((row, ri) => {
                             const st = rowStatus?.[row.id];
                             return (_jsxs("tr", { "data-row-id": row.id, children: [columns.map((col, ci) => {
                                         const cell = row.cells[col.id] ?? { value: "" };

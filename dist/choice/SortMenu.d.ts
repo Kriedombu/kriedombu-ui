@@ -1,4 +1,4 @@
-import type { DomProps } from "../core/dom-props.ts";
+import { type DomProps } from "../core/dom-props.ts";
 import type { SelectOption } from "./select-base.tsx";
 export type SortMenuProps = DomProps & {
     options: readonly SelectOption[];

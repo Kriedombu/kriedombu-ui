@@ -50,7 +50,7 @@ export function DateRange({ label, showLabel = false, value, defaultValue = EMPT
         warningMessage: undefined,
         "aria-describedby": hasNote ? noteId : undefined,
     };
-    return (_jsxs("div", { ...rootDomProps(rest), id: id, role: "group", "aria-label": showLabel ? undefined : label, "aria-labelledby": showLabel ? labelId : undefined, "data-slot": "date-range", className: "kui-date-range", 
+    return (_jsxs("div", { ...rootDomProps(rest, "date-range"), id: id, role: "group", "aria-label": showLabel ? undefined : label, "aria-labelledby": showLabel ? labelId : undefined, className: "kui-date-range", 
         // react-aria는 구획의 글쇠 사건을 위로 넘기지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 판(포털)의 글쇠는 넘기지 않는다
         onKeyDownCapture: (e) => {
             if (e.currentTarget.contains(e.target))

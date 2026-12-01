@@ -30,7 +30,7 @@ export function OTPField({ label, description, errorMessage, isRequired = false,
         setOwn(next);
         onChange?.(next);
     };
-    return (_jsxs("div", { ...rootDomProps(rest), id: id, ref: rootRef, "data-slot": "otp-field", className: "kui-field kui-otp", ...fieldState({ isInvalid, isDisabled, isRequired, isPending }), children: [_jsx(FieldLabel, { htmlFor: inputId, label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), _jsx(InputOTP, { id: inputId, name: name, form: form, maxLength: maxLength, value: text, onChange: change, onComplete: onComplete, onBlur: onBlur, pasteTransformer: (v) => digits(v, maxLength), inputMode: "numeric", autoComplete: "one-time-code", isDisabled: isDisabled, isInvalid: isInvalid, readOnly: isPending, 
+    return (_jsxs("div", { ...rootDomProps(rest, "otp-field"), id: id, ref: rootRef, className: "kui-field kui-otp", ...fieldState({ isInvalid, isDisabled, isRequired, isPending }), children: [_jsx(FieldLabel, { htmlFor: inputId, label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), _jsx(InputOTP, { id: inputId, name: name, form: form, maxLength: maxLength, value: text, onChange: change, onComplete: onComplete, onBlur: onBlur, pasteTransformer: (v) => digits(v, maxLength), inputMode: "numeric", autoComplete: "one-time-code", isDisabled: isDisabled, isInvalid: isInvalid, readOnly: isPending, 
                 // 잠긴 입력에서 Backspace가 앞 화면으로 가는 엔진이 있다(웹킷 실측)
                 onKeyDown: (e) => {
                     if (isPending && e.key === "Backspace")

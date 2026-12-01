@@ -85,7 +85,7 @@ export function CopyButton({ value, label, copiedLabel, failedLabel, accessibleL
         if (ok)
             timer.current = setTimeout(() => setResult("idle"), resetMs);
     };
-    return (_jsxs(_Fragment, { children: [_jsx(Button, { ...domProps(rest), "data-slot": "copy-button", "data-result": result, variant: "outline", size: size, "aria-label": accessibleLabel &&
+    return (_jsxs(_Fragment, { children: [_jsx(Button, { ...domProps(rest, "copy-button"), "data-result": result, variant: "outline", size: size, "aria-label": accessibleLabel &&
                     (result === "idle"
                         ? accessibleLabel
                         : copy.copyButton.resultName(accessibleLabel, text[result])), labels: [shown("idle"), shown("done"), shown("failed")], onPress: go, children: shown(result) }), _jsx("span", { role: "status", className: "kui-sr-only", children: result !== "idle" && _jsx("span", { children: text[result] }, turn) })] }));

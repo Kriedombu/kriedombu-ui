@@ -8,8 +8,7 @@ const NARROW_BOX = `${7 - NARROW_W / 2} 0 ${NARROW_W} 14`;
 /** 상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H). 그림은 승인된 견본(견본.jsx:17-20). 늘 장식이다 */
 export function StatusIcon({ kind, size = 16, narrow = false, ...rest }) {
     const common = {
-        ...domProps(rest),
-        "data-slot": "status-icon",
+        ...domProps(rest, "status-icon"),
         "data-kind": kind,
         className: "kui-status-icon",
         "aria-hidden": true,

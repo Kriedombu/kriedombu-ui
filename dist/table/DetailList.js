@@ -13,7 +13,7 @@ export function DetailRow({ label, value, note, action, isPrintHidden, ...rest }
 }
 export function DetailList({ items, children, variant = "auto", nameWidth, narrow = "two", columns = 3, empty, ...rest }) {
     const count = (items?.length ?? 0) + Children.toArray(children).length;
-    return (_jsx("div", { className: "kui-detail-box", children: count === 0 ? (_jsx("div", { ...domProps(rest), "data-slot": "detail-list", "data-empty": "", children: empty ?? (_jsx(EmptyState, { variant: "line", title: _jsx(TableText, { pick: "list.emptyNone" }) })) })) : (_jsxs("dl", { ...domProps(rest), "data-slot": "detail-list", "data-variant": variant, "data-narrow": narrow, "data-columns": variant === "columns" ? columns : undefined, "data-fixed": nameWidth ? "" : undefined, className: "kui-detail", style: nameWidth
+    return (_jsx("div", { className: "kui-detail-box", children: count === 0 ? (_jsx("div", { ...domProps(rest, "detail-list"), "data-empty": "", children: empty ?? (_jsx(EmptyState, { variant: "line", title: _jsx(TableText, { pick: "list.emptyNone" }) })) })) : (_jsxs("dl", { ...domProps(rest, "detail-list"), "data-variant": variant, "data-narrow": narrow, "data-columns": variant === "columns" ? columns : undefined, "data-fixed": nameWidth ? "" : undefined, className: "kui-detail", style: nameWidth
                 ? { "--kui-detail-name": nameWidth }
                 : undefined, children: [items?.map(({ key, ...it }, i) => (_jsx(DetailRow, { ...it }, key ?? i))), children] })) }));
 }

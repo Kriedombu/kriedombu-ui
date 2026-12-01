@@ -27,5 +27,5 @@ export function photoA11y(state, alt, failed) {
 export function Photo({ src = null, alt, ratio = "1:1", fit = "contain", fallbackIcon, fallbackText, loading = "lazy", isPriority = false, ...rest }) {
     const copy = useCopy();
     const [load, imgRef] = usePhotoLoad(src);
-    return (_jsx(AspectRatio, { ...domProps(rest), "data-slot": "photo", "data-photo": load.state, ratio: ratio, radius: "photo", ...photoA11y(load.state, alt, copy.photo.failed), children: _jsx(PhotoFill, { alt: alt, fit: fit, fallbackIcon: fallbackIcon, fallbackText: fallbackText, loading: loading, isPriority: isPriority, load: load, imgRef: imgRef }) }));
+    return (_jsx(AspectRatio, { ...domProps(rest, "photo"), "data-photo": load.state, ratio: ratio, radius: "photo", ...photoA11y(load.state, alt, copy.photo.failed), children: _jsx(PhotoFill, { alt: alt, fit: fit, fallbackIcon: fallbackIcon, fallbackText: fallbackText, loading: loading, isPriority: isPriority, load: load, imgRef: imgRef }) }));
 }

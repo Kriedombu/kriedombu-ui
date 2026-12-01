@@ -9,5 +9,5 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 export function CodeBlock({ children, lang, copyLabel, ...rest }) {
     const copy = useCopy();
-    return (_jsxs("div", { ...domProps(rest), "data-slot": "code-block", "data-lang": lang, className: "kui-code-block", children: [_jsxs("div", { className: "kui-code-block-head", children: [_jsx("span", { "data-slot": "code-block-lang", className: "kui-code-block-lang", children: lang }), _jsx(CopyButton, { value: children, size: "sm", accessibleLabel: copyLabel ?? copy.codeBlock.copyName(lang) })] }), _jsx("pre", { className: "kui-code-block-pre", children: _jsx("code", { "data-slot": "code-block-code", children: children }) })] }));
+    return (_jsxs("div", { ...domProps(rest, "code-block"), "data-lang": lang, className: "kui-code-block", children: [_jsxs("div", { className: "kui-code-block-head", children: [_jsx("span", { "data-slot": "code-block-lang", className: "kui-code-block-lang", children: lang }), _jsx(CopyButton, { value: children, size: "sm", accessibleLabel: copyLabel ?? copy.codeBlock.copyName(lang) })] }), _jsx("pre", { className: "kui-code-block-pre", children: _jsx("code", { "data-slot": "code-block-code", children: children }) })] }));
 }

@@ -1,4 +1,4 @@
-import type { DomProps } from "../core/dom-props.ts";
+import { type DomProps } from "../core/dom-props.ts";
 import { type SelectOption } from "./select-base.tsx";
 export type FilterPickProps = DomProps & {
     /** 단추 글 · 판 이름(「{label} 필터」) */

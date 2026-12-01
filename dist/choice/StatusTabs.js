@@ -6,7 +6,7 @@ import { domProps } from "../core/dom-props.js";
 export function StatusTabs({ label, items, scroll = false, replace = true, ...rest }) {
     if (!items.length)
         return null;
-    return (_jsx("nav", { ...domProps(rest), "data-slot": "status-tabs", className: "kui-status-tabs", "aria-label": label, children: _jsx("ul", { className: "kui-chip-row", children: items.map((it) => {
+    return (_jsx("nav", { ...domProps(rest, "status-tabs"), className: "kui-status-tabs", "aria-label": label, children: _jsx("ul", { className: "kui-chip-row", children: items.map((it) => {
                 const text = it.count === undefined
                     ? it.label
                     : `${it.label} ${it.count.toLocaleString("ko-KR")}`;

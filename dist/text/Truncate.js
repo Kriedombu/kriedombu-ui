@@ -24,9 +24,9 @@ export function Truncate({ children, lines = 1, maxWidth, title, isFocusable = t
     }, [children, lines]);
     const tip = title === null ? null : (title ?? children);
     const hasTip = cut && tip !== null;
-    return (_jsx(Tooltip, { content: tip, describes: false, isDisabled: !hasTip, opensOnTouch: isFocusable, children: _jsx("span", { ...domProps(rest), ref: ref, "data-slot": "truncate", "data-cut": cut ? "" : undefined, className: "kui-truncate", style: { maxWidth, WebkitLineClamp: lines > 1 ? lines : undefined }, "data-lines": lines > 1 ? "many" : "one", tabIndex: hasTip && isFocusable ? 0 : undefined, children: children }) }));
+    return (_jsx(Tooltip, { content: tip, describes: false, isDisabled: !hasTip, opensOnTouch: isFocusable, children: _jsx("span", { ...domProps(rest, "truncate"), ref: ref, "data-cut": cut ? "" : undefined, className: "kui-truncate", style: { maxWidth, WebkitLineClamp: lines > 1 ? lines : undefined }, "data-lines": lines > 1 ? "many" : "one", tabIndex: hasTip && isFocusable ? 0 : undefined, children: children }) }));
 }
 /** 넘치는 낱말을 칸 안에서 끊는다(overflow-wrap: anywhere · word-break: keep-all) */
 export function Wrap({ children, ...rest }) {
-    return (_jsx("span", { ...domProps(rest), "data-slot": "wrap", className: "kui-wrap", children: children }));
+    return (_jsx("span", { ...domProps(rest, "wrap"), className: "kui-wrap", children: children }));
 }

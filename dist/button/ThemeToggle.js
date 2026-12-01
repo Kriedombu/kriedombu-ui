@@ -18,7 +18,7 @@ export function ThemeToggle({ variant = "text", mode, onModeChange, ...rest }) {
     const label = theme === "dark" ? copy.theme.toLight : copy.theme.toDark;
     const icon = _jsx(ToggleIcon, { only: isControlled ? theme : undefined });
     const toggle = () => setMode(theme === "dark" ? "light" : "dark");
-    const common = { ...domProps(rest), "data-slot": "theme-toggle" };
+    const common = { ...domProps(rest, "theme-toggle") };
     if (variant === "icon")
         return _jsx(IconButton, { ...common, label: label, icon: icon, onPress: toggle });
     if (variant === "row")

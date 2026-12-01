@@ -71,7 +71,7 @@ export function RadarChart({ data, label, formatValue = (v) => String(Math.round
     const w = Math.ceil(maxX - minX);
     const h = Math.ceil(maxY - minY);
     const zero = values.every((v) => v === 0);
-    return (_jsxs("svg", { ...domProps(rest), "data-slot": "radar-chart", role: "img", "aria-label": `${label}: ${data
+    return (_jsxs("svg", { ...domProps(rest, "radar-chart"), role: "img", "aria-label": `${label}: ${data
             .map((d, i) => `${d.label} ${formatValue(values[i])}`)
             .join(", ")}`, viewBox: `${minX} ${minY} ${w} ${h}`, width: w, height: h, className: "kui-radar", children: [[1 / 3, 2 / 3, 1].map((f) => (_jsx("polygon", { className: "kui-chart-grid", points: poly(() => R * f) }, f))), data.map((_, i) => {
                 const [x, y] = pt(R, i);

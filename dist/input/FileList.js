@@ -52,7 +52,7 @@ export function FileList({ items, fallbackRef, ...rest }) {
         gone.current = { id: x.id, index, action };
         run();
     };
-    return (_jsxs(_Fragment, { children: [_jsx("ul", { ...domProps(rest), ref: root, "data-slot": "file-list", className: "kui-file-list", "aria-label": domProps(rest)["aria-label"] ?? copy.list, children: items.map((x, i) => {
+    return (_jsxs(_Fragment, { children: [_jsx("ul", { ...domProps(rest, "file-list"), ref: root, className: "kui-file-list", "aria-label": domProps(rest)["aria-label"] ?? copy.list, children: items.map((x, i) => {
                     const a = x.actions ?? {};
                     const any = x.status === "uploading" && x.progress === undefined;
                     const pct = Math.min(100, Math.max(0, Math.round(x.progress ?? 0)));

@@ -29,7 +29,7 @@ function One({ options, value, defaultValue = null, onChange, columns = "auto", 
     useEarlyOne(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
-    return (_jsxs(HeroRadioGroup, { ...domProps(f.rest), ...f.state, "data-slot": "choice-card", className: "kui-choice-group", value: picked, onChange: (v) => {
+    return (_jsxs(HeroRadioGroup, { ...domProps(f.rest, "choice-card"), ...f.state, className: "kui-choice-group", value: picked, onChange: (v) => {
             if (!options.some((o) => o.value === v && o.isDisabled))
                 setPicked(v);
         }, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsx(Cards, { options: options, boxRef: box, columns: columns, children: (o) => (_jsx(OneCard, { option: o, isTarget: o.value === first }, o.value)) }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
@@ -44,7 +44,7 @@ function Many({ options, value, defaultValue = NONE, onChange, columns = "auto",
     useEarlyMany(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
-    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest), ...f.state, "data-slot": "choice-card", className: "kui-choice-group", value: [...picked], onChange: (next) => {
+    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest, "choice-card"), ...f.state, className: "kui-choice-group", value: [...picked], onChange: (next) => {
             // 막힌 칸은 켜짐도 꺼짐도 바뀌지 않는다
             if (locked.every((k) => next.includes(k) === picked.includes(k)))
                 setPicked(next);

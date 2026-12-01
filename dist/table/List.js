@@ -10,9 +10,9 @@ import { StatusIcon } from "../status/StatusIcon.js";
 import { TableText } from "./table-text.js";
 export function List({ label, variant = "plain", isOrdered = false, empty, children, ...rest }) {
     const Tag = isOrdered ? "ol" : "ul";
-    const { "aria-labelledby": labelledBy, ...dom } = domProps(rest);
+    const { "aria-labelledby": labelledBy, ...dom } = domProps(rest, "list");
     const none = Children.toArray(children).length === 0;
-    return (_jsx("div", { ...dom, "data-slot": "list", "data-variant": variant, className: "kui-rows-box", children: none ? ((empty ?? (_jsx(EmptyState, { variant: "line", title: _jsx(TableText, { pick: "list.emptyNone" }) })))) : (_jsx(Tag, { className: "kui-rows", "aria-label": labelledBy ? undefined : label, "aria-labelledby": labelledBy, children: children })) }));
+    return (_jsx("div", { ...dom, "data-variant": variant, className: "kui-rows-box", children: none ? ((empty ?? (_jsx(EmptyState, { variant: "line", title: _jsx(TableText, { pick: "list.emptyNone" }) })))) : (_jsx(Tag, { className: "kui-rows", "aria-label": labelledBy ? undefined : label, "aria-labelledby": labelledBy, children: children })) }));
 }
 export function ListRow({ href, titleHref, title, description, meta, isMetaStrong = false, note, noteTone, isUnread = false, badge, ...rest }) {
     const name = (_jsxs("span", { className: "kui-rows-title", "data-unread": isUnread ? "" : undefined, children: [isUnread && (_jsxs("span", { className: "kui-sr-only", children: [_jsx(TableText, { pick: "list.unread" }), " "] })), titleHref && !href ? (_jsx(AppLink, { href: titleHref, className: "kui-rows-title-link", children: title })) : (title)] }));

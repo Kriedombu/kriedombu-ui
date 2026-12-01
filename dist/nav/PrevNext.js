@@ -61,5 +61,5 @@ export function PrevNext({ total: rawTotal, value, defaultValue = 1, onChange, p
         const isEnd = dir === "prev" ? now <= 1 : now >= total;
         return (_jsx(Button, { ...props, isDisabled: isEnd, onPress: () => move(dir === "prev" ? -1 : 1), children: text }));
     };
-    return (_jsxs("nav", { ...domProps(rest), ref: root, "data-slot": "prev-next", "aria-label": copy.label, className: "kui-prev-next", children: [side("prev"), _jsx("span", { ref: center, tabIndex: -1, className: "kui-prev-next-of", children: copy.of(now, total) }), side("next")] }));
+    return (_jsxs("nav", { ...domProps(rest, "prev-next"), ref: root, "aria-label": copy.label, className: "kui-prev-next", children: [side("prev"), _jsx("span", { ref: center, tabIndex: -1, className: "kui-prev-next-of", children: copy.of(now, total) }), side("next")] }));
 }

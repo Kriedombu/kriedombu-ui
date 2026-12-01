@@ -93,7 +93,7 @@ export function AnchorNav({ items, label, orientation = "horizontal", ...rest })
     const [current, remeasure] = useCurrentId(items.map((it) => it.id).join("\n"), vertical);
     if (!items.length)
         return null;
-    return (_jsx("nav", { ...domProps(rest), "data-slot": "anchor-nav", "data-orientation": orientation, "aria-label": label, className: "kui-anchor-nav", children: _jsx("ul", { className: "kui-anchor-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: `#${encodeURIComponent(it.id)}`, isStandalone: !vertical, "aria-current": vertical && current === it.id ? "location" : undefined, onClick: (e) => {
+    return (_jsx("nav", { ...domProps(rest, "anchor-nav"), "data-orientation": orientation, "aria-label": label, className: "kui-anchor-nav", children: _jsx("ul", { className: "kui-anchor-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: `#${encodeURIComponent(it.id)}`, isStandalone: !vertical, "aria-current": vertical && current === it.id ? "location" : undefined, onClick: (e) => {
                         // 이미 그 자리라 스크롤이 일지 않아도(쪽 끝의 짧은 구역) 지금 구역을 다시 잰다
                         if (go(e, it.id))
                             remeasure();

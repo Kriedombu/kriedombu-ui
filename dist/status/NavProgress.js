@@ -36,6 +36,7 @@ const pageOf = (u) => {
     const q = new URLSearchParams(u.search).toString();
     return q ? `${u.pathname}?${q}` : u.pathname;
 };
+/** @root 앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(README 5절 · check:usage ⑪) */
 export function NavProgress({ currentKey, ...rest }) {
     const copy = useCopy();
     const busy = useNavBusyCount();
@@ -100,5 +101,5 @@ export function NavProgress({ currentKey, ...rest }) {
     const isLink = useShown(link.go);
     const isList = useShown(list.go);
     const moving = (isLink || isList) && !asked;
-    return (_jsxs(_Fragment, { children: [_jsx("div", { role: "status", "data-slot": "nav-progress-status", className: "kui-sr-only", children: moving ? copy.nav.loading : "" }), moving && (_jsx("div", { ...domProps(rest), "data-slot": "nav-progress", "data-print-hide": "", "aria-hidden": "true", className: "kui-nav-progress", children: _jsx("i", { className: "kui-nav-progress-bar" }) }))] }));
+    return (_jsxs(_Fragment, { children: [_jsx("div", { role: "status", "data-slot": "nav-progress-status", className: "kui-sr-only", children: moving ? copy.nav.loading : "" }), moving && (_jsx("div", { ...domProps(rest, "nav-progress"), "data-print-hide": "", "aria-hidden": "true", className: "kui-nav-progress", children: _jsx("i", { className: "kui-nav-progress-bar" }) }))] }));
 }

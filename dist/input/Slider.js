@@ -39,7 +39,7 @@ export function Slider({ label, description, value, defaultValue, onChange, onCh
     const noteId = `${useId()}-note`;
     const [own, setOwn] = useState(defaultValue ?? minValue);
     const first = (v) => (Array.isArray(v) ? v[0] : v) ?? 0;
-    const root = rootDomProps(rest);
+    const root = rootDomProps(rest, "slider");
     return (_jsxs(HeroSlider, { id: id, "aria-label": ariaLabel, "aria-labelledby": rest["aria-labelledby"], "aria-describedby": [description && noteId, rest["aria-describedby"]]
             .filter(Boolean)
             .join(" ") || undefined, className: "kui-slider", value: value ?? own, onChange: (v) => {
@@ -50,5 +50,5 @@ export function Slider({ label, description, value, defaultValue, onChange, onCh
         }, onChangeEnd: (v) => {
             if (!isPending)
                 onChangeEnd?.(first(v));
-        }, minValue: minValue, maxValue: maxValue, step: step, isDisabled: isDisabled, render: (p) => (_jsx("div", { ...p, ...root, "data-slot": "slider", "aria-disabled": isDisabled || undefined, "data-pending-field": isPending || undefined })), children: [_jsx(FieldLabel, { label: label }), _jsx(HeroSlider.Output, { className: "kui-slider-value", children: ({ state }) => formatValue(state.getThumbValue(0)) }), _jsx(Track, { format: formatValue, step: step, isPending: isPending, name: name, form: form }), description && (_jsx("div", { className: "kui-slider-note", children: _jsx(FieldNote, { id: noteId, description: description, isDisabled: isDisabled, inset: false }) }))] }));
+        }, minValue: minValue, maxValue: maxValue, step: step, isDisabled: isDisabled, render: (p) => (_jsx("div", { ...p, ...root, "aria-disabled": isDisabled || undefined, "data-pending-field": isPending || undefined })), children: [_jsx(FieldLabel, { label: label }), _jsx(HeroSlider.Output, { className: "kui-slider-value", children: ({ state }) => formatValue(state.getThumbValue(0)) }), _jsx(Track, { format: formatValue, step: step, isPending: isPending, name: name, form: form }), description && (_jsx("div", { className: "kui-slider-note", children: _jsx(FieldNote, { id: noteId, description: description, isDisabled: isDisabled, inset: false }) }))] }));
 }

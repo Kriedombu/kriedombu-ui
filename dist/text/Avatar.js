@@ -16,11 +16,11 @@ export function firstGrapheme(name) {
 }
 export function Avatar({ name, src, size = "lg", isAlone = false, ...rest }) {
     const first = firstGrapheme(name);
-    return (_jsxs(HeroAvatar, { ...domProps(rest), "data-slot": "avatar", "data-size": size, className: "kui-avatar", ...(isAlone
+    return (_jsxs(HeroAvatar, { ...domProps(rest, "avatar"), "data-size": size, className: "kui-avatar", ...(isAlone
             ? { role: "img", "aria-label": name.trim() || undefined }
             : { "aria-hidden": true }), children: [src && _jsx(HeroAvatar.Image, { src: src, alt: "", className: "kui-avatar-img" }), _jsx(HeroAvatar.Fallback, { className: "kui-avatar-fallback", children: first || _jsx(User, { "aria-hidden": "true" }) })] }));
 }
 /** 아바타 + 이름 + 보조 — 이름은 글로 한 번만 읽힌다 */
 export function Person({ name, src, description, size, ...rest }) {
-    return (_jsxs("span", { ...domProps(rest), "data-slot": "person", className: "kui-person", children: [_jsx(Avatar, { name: name, src: src, size: size ?? (description ? "text" : "sm") }), _jsxs("span", { className: "kui-person-text", children: [_jsx("span", { className: "kui-person-name", children: name }), description != null && (_jsx("span", { className: "kui-person-desc", children: description }))] })] }));
+    return (_jsxs("span", { ...domProps(rest, "person"), className: "kui-person", children: [_jsx(Avatar, { name: name, src: src, size: size ?? (description ? "text" : "sm") }), _jsxs("span", { className: "kui-person-text", children: [_jsx("span", { className: "kui-person-name", children: name }), description != null && (_jsx("span", { className: "kui-person-desc", children: description }))] })] }));
 }

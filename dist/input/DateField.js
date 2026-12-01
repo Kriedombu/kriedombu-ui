@@ -95,7 +95,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
     const { live } = useFieldLive(rootRef, noteId, Boolean(error));
     const hasNote = Boolean(error || (warningMessage && !isInvalid) || help);
     const locked = isReadOnly || isPending || !ready;
-    const root = rootDomProps(rest);
+    const root = rootDomProps(rest, "date-field");
     const common = {
         "aria-label": ariaLabel,
         "aria-labelledby": rest["aria-labelledby"],
@@ -131,7 +131,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
     const head = (_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }));
     const input = _jsx(SegmentInput, { onStatus: onStatus });
     const foot = (_jsxs(_Fragment, { children: [_jsx(FieldNote, { id: noteId, description: help, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isDisabled: isDisabled }), name && (_jsx("input", { type: "hidden", name: name, form: form, value: text, disabled: isDisabled })), _jsx(FieldLive, { children: live })] }));
-    const draw = (p) => (_jsx("div", { ...p, ...root, id: id, "data-slot": "date-field" }));
+    const draw = (p) => (_jsx("div", { ...p, ...root, id: id }));
     if (!withCalendar)
         return (_jsxs(HeroDateField, { ...common, render: draw, children: [head, _jsx(DateBox, { children: input }), foot] }));
     return (_jsxs(HeroDatePicker, { ...common, render: draw, 

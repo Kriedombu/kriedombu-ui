@@ -9,5 +9,5 @@ export function Meter({ label, value, maxValue = 100, valueLabel, tone = "defaul
         tone !== "default" &&
         !valueLabel)
         console.warn("Meter: tone을 주면 valueLabel로 뜻을 함께 적으십시오.");
-    return (_jsxs(HeroMeter, { ...domProps(rest), "data-slot": "meter", "data-tone": tone, className: "kui-progress kui-meter", value: value, maxValue: maxValue, valueLabel: valueLabel, render: (p) => (_jsx("div", { ...p, role: "meter", "aria-valuenow": p["aria-valuenow"] })), children: [_jsx(Label, { className: hideLabel ? "kui-sr-only" : "kui-progress-label", children: label }), _jsx(HeroMeter.Output, { className: "kui-progress-value" }), _jsx(HeroMeter.Track, { className: "kui-progress-track", children: _jsx(HeroMeter.Fill, { className: "kui-progress-fill" }) })] }));
+    return (_jsxs(HeroMeter, { ...domProps(rest, "meter"), "data-tone": tone, className: "kui-progress kui-meter", value: value, maxValue: maxValue, valueLabel: valueLabel, render: (p) => (_jsx("div", { ...p, role: "meter", "aria-valuenow": p["aria-valuenow"] })), children: [_jsx(Label, { className: hideLabel ? "kui-sr-only" : "kui-progress-label", children: label }), _jsx(HeroMeter.Output, { className: "kui-progress-value" }), _jsx(HeroMeter.Track, { className: "kui-progress-track", children: _jsx(HeroMeter.Fill, { className: "kui-progress-fill" }) })] }));
 }

@@ -127,7 +127,7 @@ export function QuantityField({ label, itemName, showLabel = false, value: contr
     const described = [errorMessage && noteId, hintText && hintId, rest["aria-describedby"]]
         .filter(Boolean)
         .join(" ") || undefined;
-    return (_jsxs("div", { ...rootDomProps(rest), id: id, "data-slot": "quantity-field", className: "kui-field kui-qty", "data-full": fullWidth ? "" : undefined, ...fieldState({
+    return (_jsxs("div", { ...rootDomProps(rest, "quantity-field"), id: id, className: "kui-field kui-qty", "data-full": fullWidth ? "" : undefined, ...fieldState({
             isInvalid,
             isReadOnly,
             isDisabled,

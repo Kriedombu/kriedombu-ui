@@ -125,7 +125,7 @@ export function FileField({ label, description, errorMessage, warningMessage, is
                 : `${current.name} (${formatBytes(current.size)})`)
             : copy.empty;
     const canDrop = acceptsDrop && !isLocked;
-    return (_jsxs("div", { ...rootDomProps(rest), id: id, ref: rootRef, "data-slot": "file-field", className: "kui-field kui-file", ...fieldState({
+    return (_jsxs("div", { ...rootDomProps(rest, "file-field"), id: id, ref: rootRef, className: "kui-field kui-file", ...fieldState({
             isInvalid,
             warningMessage: warning,
             isDisabled,

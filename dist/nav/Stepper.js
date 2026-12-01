@@ -15,7 +15,7 @@ export function Stepper({ steps, label, ...rest }) {
     const copy = useCopy().stepper;
     const marked = steps.some((s) => s.isCurrent !== undefined);
     const current = steps.findIndex((s) => marked ? s.isCurrent : s.state === "now");
-    return (_jsx("ol", { ...domProps(rest), "data-slot": "stepper", "aria-label": label ?? copy.label, className: "kui-stepper", children: steps.map((s, i) => {
+    return (_jsx("ol", { ...domProps(rest, "stepper"), "aria-label": label ?? copy.label, className: "kui-stepper", children: steps.map((s, i) => {
             const isNow = i === current;
             const isLink = Boolean(s.href) && (s.state === "done" || s.state === "error");
             const body = (_jsxs(_Fragment, { children: [_jsx("i", { "aria-hidden": "true", className: "kui-step-bar" }), _jsxs("span", { className: "kui-step-name", children: [s.state === "done" && _jsx(StatusIcon, { kind: "success", size: 14 }), s.state === "error" && _jsx(StatusIcon, { kind: "danger", size: 14 }), isNow ? (_jsx("span", { className: "kui-step-now", children: s.label })) : (_jsx(Truncate, { isFocusable: !isLink, children: s.label })), _jsxs("span", { className: "kui-sr-only", children: [" ", copy[s.state]] })] })] }));

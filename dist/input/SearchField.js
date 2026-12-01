@@ -58,7 +58,7 @@ export function SearchField({ layout = "leading", label, value, onSearch, fields
     // 상자의 고리는 글 칸에 초점이 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
     const [inner, setInner] = useState(false);
     const go = (_jsx("button", { type: "submit", className: "kui-search-go", "aria-label": copy.submit, disabled: isDisabled, children: _jsx(Search, { size: 16, "aria-hidden": "true" }) }));
-    return (_jsxs("form", { ...domProps(rest), "data-slot": "search-field", "data-layout": layout, "data-disabled": isDisabled || undefined, role: "search", "aria-label": label, action: action, className: "kui-field kui-search", onSubmit: (e) => {
+    return (_jsxs("form", { ...domProps(rest, "search-field"), "data-layout": layout, "data-disabled": isDisabled || undefined, role: "search", "aria-label": label, action: action, className: "kui-field kui-search", onSubmit: (e) => {
             if (onSearch) {
                 e.preventDefault();
                 flush();

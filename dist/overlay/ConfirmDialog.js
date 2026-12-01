@@ -168,7 +168,7 @@ export function ConfirmInner({ trigger, isOpen, defaultOpen, onOpenChange, retur
     return (_jsx(OverlayTrigger, { trigger: trigger, anchor: overlay.anchor, isOpen: overlay.open, onOpenChange: overlay.request, children: _jsx(AlertDialog.Backdrop, { ...scope, ...(!trigger && {
                 isOpen: overlay.open,
                 onOpenChange: overlay.request,
-            }), isDismissable: false, isKeyboardDismissDisabled: true, className: "kui-backdrop", children: _jsx(AlertDialog.Container, { placement: "center", className: "kui-dialog-container", children: _jsxs(AlertDialog.Dialog, { ...domProps(props), "data-slot": "confirm-dialog", "aria-describedby": bodyId, className: "kui-dialog", children: [_jsx(DialogLife, { onElement: overlay.setDialog }), _jsx(Content, { ...props, bodyId: bodyId, hasText: hasText, isWorking: isWorking, setBusy: setBusy, onDone: overlay.close, onCancel: () => overlay.request(false) })] }) }) }) }));
+            }), isDismissable: false, isKeyboardDismissDisabled: true, className: "kui-backdrop", children: _jsx(AlertDialog.Container, { placement: "center", className: "kui-dialog-container", children: _jsxs(AlertDialog.Dialog, { ...domProps(props, "confirm-dialog"), "aria-describedby": bodyId, className: "kui-dialog", children: [_jsx(DialogLife, { onElement: overlay.setDialog }), _jsx(Content, { ...props, bodyId: bodyId, hasText: hasText, isWorking: isWorking, setBusy: setBusy, onDone: overlay.close, onCancel: () => overlay.request(false) })] }) }) }) }));
 }
 /** 확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다 */
 export function ConfirmDialog(props) {

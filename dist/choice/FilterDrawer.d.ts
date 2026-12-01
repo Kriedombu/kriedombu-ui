@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import type { DomProps } from "../core/dom-props.ts";
+import { type DomProps } from "../core/dom-props.ts";
 export type FilterDrawerProps = DomProps & {
     /** 단추 글 · 서랍 이름 — 기본 「필터」 */
     label?: string;

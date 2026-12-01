@@ -12,7 +12,7 @@ export function SaveToggle({ isSelected, defaultSelected = false, onChange, item
     const [own, setOwn] = useState(defaultSelected);
     const [asked, setAsked] = useState(false);
     const saved = isSelected ?? own;
-    return (_jsxs("div", { ...domProps(rest), "data-slot": "save-toggle", className: "kui-save", children: [_jsxs(HeroToggle, { ...buttonAttrs({}), "data-slot": "save-toggle-button", "data-variant": "save", className: "kui-button kui-toggle", "aria-label": itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label), "aria-disabled": isPending || undefined, "data-pending": isPending ? "true" : undefined, isSelected: saved, onChange: (next) => {
+    return (_jsxs("div", { ...domProps(rest, "save-toggle"), className: "kui-save", children: [_jsxs(HeroToggle, { ...buttonAttrs({}), "data-slot": "save-toggle-button", "data-variant": "save", className: "kui-button kui-toggle", "aria-label": itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label), "aria-disabled": isPending || undefined, "data-pending": isPending ? "true" : undefined, isSelected: saved, onChange: (next) => {
                     if (isPending)
                         return;
                     if (isGuest) {

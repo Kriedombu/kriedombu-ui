@@ -20,7 +20,7 @@ export function Checkbox({ children, isSelected, defaultSelected = false, onChan
     const inputRef = useInputAttrs({ isTarget: true });
     // 붙기 전에 누른 값 — 붙은 직후 받는다(05 20-5 · 105 useReady와 같은 약속). 서버 그림과 다르면 onChange 한 번. 마감 · 비활성은 받지 않는다
     useEarlyChecked(inputRef, on, setOn, isIndeterminate || f.isLocked || Boolean(f.isDisabled));
-    return (_jsxs(HeroCheckbox, { ...domProps(f.rest), ...f.state, "data-slot": "checkbox", className: "kui-choice kui-choice-alone", inputRef: inputRef, 
+    return (_jsxs(HeroCheckbox, { ...domProps(f.rest, "checkbox"), ...f.state, className: "kui-choice kui-choice-alone", inputRef: inputRef, 
         // 일부 켜짐을 누르면 늘 켜짐(05 10-13)
         isSelected: isIndeterminate ? false : on, onChange: (v) => {
             if (isIndeterminate && on)
@@ -41,7 +41,7 @@ export function CheckboxGroup({ options, value, defaultValue = NONE, onChange, c
     useEarlyMany(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
-    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest), ...f.state, "data-slot": "checkbox-group", className: cx("kui-choice-group", columns === 2 && "kui-choice-wide"), value: [...picked], onChange: setPicked, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsxs("div", { ref: box, className: "kui-choice-options", "data-columns": columns, children: [options.map((o) => (_jsx(CheckOption, { option: o, isTarget: o.value === first }, o.value))), !options.length && (_jsx("p", { className: "kui-choice-none", children: copy.select.empty }))] }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
+    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest, "checkbox-group"), ...f.state, className: cx("kui-choice-group", columns === 2 && "kui-choice-wide"), value: [...picked], onChange: setPicked, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsxs("div", { ref: box, className: "kui-choice-options", "data-columns": columns, children: [options.map((o) => (_jsx(CheckOption, { option: o, isTarget: o.value === first }, o.value))), !options.length && (_jsx("p", { className: "kui-choice-none", children: copy.select.empty }))] }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
 }
 function CheckOption({ option, isTarget, }) {
     const inputRef = useInputAttrs({ isTarget });

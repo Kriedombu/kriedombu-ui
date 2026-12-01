@@ -31,6 +31,6 @@ export function Banner(props) {
     const Heading = `h${headingLevel}`;
     const body = (_jsxs(_Fragment, { children: [_jsx(Heading, { className: "kui-banner-title", children: title }), description && _jsx("div", { className: "kui-banner-text", children: description })] }));
     if (href)
-        return (_jsx(AppLink, { ...domProps(rest), href: href, "data-slot": "banner", "data-variant": "block", className: "kui-banner", children: body }));
-    return (_jsx("div", { ...domProps(rest), "data-slot": "banner", "data-variant": "block", className: "kui-banner", children: body }));
+        return (_jsx(AppLink, { ...domProps(rest, "banner"), href: href, "data-variant": "block", className: "kui-banner", children: body }));
+    return (_jsx("div", { ...domProps(rest, "banner"), "data-variant": "block", className: "kui-banner", children: body }));
 }

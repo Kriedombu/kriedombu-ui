@@ -52,5 +52,5 @@ export function ButtonGroup({ children, align = "end", stackNarrow = true, isPen
         void document.fonts?.ready.then(measure);
         return () => ro.disconnect();
     }, [measure]);
-    return (_jsx("div", { ...domProps(rest), ref: ref, "data-slot": "button-group", role: rest["aria-label"] ? "group" : undefined, className: "kui-button-group", "data-align": align, "data-narrow": stackNarrow ? "fill" : undefined, "data-count": items.length > 3 ? "many" : items.length, "data-stacked": stacked ? "" : undefined, children: items.map(([key, c], i) => (_jsx(GroupItemProvider, { isPending: isPending, isMain: i === main, children: c }, key))) }));
+    return (_jsx("div", { ...domProps(rest, "button-group"), ref: ref, role: rest["aria-label"] ? "group" : undefined, className: "kui-button-group", "data-align": align, "data-narrow": stackNarrow ? "fill" : undefined, "data-count": items.length > 3 ? "many" : items.length, "data-stacked": stacked ? "" : undefined, children: items.map(([key, c], i) => (_jsx(GroupItemProvider, { isPending: isPending, isMain: i === main, children: c }, key))) }));
 }

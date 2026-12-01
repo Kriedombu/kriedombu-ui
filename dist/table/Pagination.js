@@ -117,7 +117,7 @@ export function Pagination({ page: rawPage, size, total, path, query, pageParam 
     const sizeHref = (v) => hrefWith(path ?? "", query ?? {}, { [sizeParam]: String(v), [pageParam]: null }, { keepPage: true });
     const a = total === 0 ? 0 : (page - 1) * size + 1;
     const b = Math.min(page * size, total);
-    return (_jsx("div", { ...domProps(rest), ref: root, "data-slot": "pagination", className: "kui-pager-box", children: _jsxs(HeroPagination, { "aria-label": label ?? copy.label, "data-slot": "pagination-nav", className: "kui-pager", children: [_jsxs(HeroPagination.Summary, { className: "kui-pager-summary", children: [_jsx("span", { children: over ? copy.missing(total, u) : copy.summary(a, b, total, u) }), pageSizes && pageSizes.length > 0 && (_jsxs("span", { className: "kui-pager-size", children: [_jsx(Select, { label: copy.size, isLabelHidden: true, width: "fit", options: pageSizes.map((v) => ({
+    return (_jsx("div", { ...domProps(rest, "pagination"), ref: root, className: "kui-pager-box", children: _jsxs(HeroPagination, { "aria-label": label ?? copy.label, "data-slot": "pagination-nav", className: "kui-pager", children: [_jsxs(HeroPagination.Summary, { className: "kui-pager-summary", children: [_jsx("span", { children: over ? copy.missing(total, u) : copy.summary(a, b, total, u) }), pageSizes && pageSizes.length > 0 && (_jsxs("span", { className: "kui-pager-size", children: [_jsx(Select, { label: copy.size, isLabelHidden: true, width: "fit", options: pageSizes.map((v) => ({
                                         value: String(v),
                                         label: copy.sizeOption(v),
                                     })), value: String(size), onChange: (v) => {

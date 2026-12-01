@@ -4,8 +4,8 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { Kbd as HeroKbd } from "@heroui/react";
 import { domProps } from "../core/dom-props.js";
 export function Code({ children, isKorean = false, ...rest }) {
-    return (_jsx("code", { ...domProps(rest), "data-slot": "code", "data-korean": isKorean ? "" : undefined, className: "kui-code", children: children }));
+    return (_jsx("code", { ...domProps(rest, "code"), "data-korean": isKorean ? "" : undefined, className: "kui-code", children: children }));
 }
 export function Kbd({ children, ...rest }) {
-    return (_jsx(HeroKbd, { ...domProps(rest), "data-slot": "kbd", className: "kui-kbd", children: children }));
+    return (_jsx(HeroKbd, { ...domProps(rest, "kbd"), className: "kui-kbd", children: children }));
 }

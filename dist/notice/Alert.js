@@ -9,7 +9,7 @@ import { StatusIcon } from "../status/StatusIcon.js";
 const TitleContext = createContext(undefined);
 /** 안쪽 — 오류 요약 · 명령 결과가 제목과 설명의 id를 준다 */
 export function AlertFrame({ tone = "info", title, description, children, live, titleId, descriptionId, ...rest }) {
-    return (_jsx(TitleContext.Provider, { value: titleId, children: _jsxs(HeroAlert, { ...domProps(rest), "data-slot": "alert", "data-tone": tone, className: "kui-alert", role: live, children: [_jsx(HeroAlert.Indicator, { className: "kui-alert-icon", children: _jsx(StatusIcon, { kind: tone, size: 16 }) }), _jsxs(HeroAlert.Content, { className: "kui-alert-content", children: [_jsx(HeroAlert.Title, { id: titleId, className: "kui-alert-title", children: title }), description && (_jsx(HeroAlert.Description, { id: descriptionId, className: "kui-alert-description", children: description })), children] })] }) }));
+    return (_jsx(TitleContext.Provider, { value: titleId, children: _jsxs(HeroAlert, { ...domProps(rest, "alert"), "data-tone": tone, className: "kui-alert", role: live, children: [_jsx(HeroAlert.Indicator, { className: "kui-alert-icon", children: _jsx(StatusIcon, { kind: tone, size: 16 }) }), _jsxs(HeroAlert.Content, { className: "kui-alert-content", children: [_jsx(HeroAlert.Title, { id: titleId, className: "kui-alert-title", children: title }), description && (_jsx(HeroAlert.Description, { id: descriptionId, className: "kui-alert-description", children: description })), children] })] }) }));
 }
 /** 화면 안에 남는 알림 — 닫기 단추가 없다(규칙 18) */
 export function Alert(props) {
@@ -17,13 +17,13 @@ export function Alert(props) {
 }
 /** 알림 안 단추 줄 */
 export function AlertActions({ children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest), "data-slot": "alert-actions", className: "kui-alert-actions", children: children }));
+    return (_jsx("div", { ...domProps(rest, "alert-actions"), className: "kui-alert-actions", children: children }));
 }
 /** 알림 안 목록 — 앞 점 없음. 없으면 그리지 않는다 */
 export function AlertList({ items, ...rest }) {
     if (!items.length)
         return null;
-    return (_jsx("ul", { ...domProps(rest), "data-slot": "alert-list", className: "kui-alert-list", children: items.map((x, i) => (_jsx("li", { children: x }, i))) }));
+    return (_jsx("ul", { ...domProps(rest, "alert-list"), className: "kui-alert-list", children: items.map((x, i) => (_jsx("li", { children: x }, i))) }));
 }
 /** 두 번 누름이 밀려 올라온 다음 줄까지 지우지 않게 하는 때(ms) */
 const AGAIN_MS = 500;
@@ -76,5 +76,5 @@ export function AlertRejects({ items, onRemoveAll, removeAllLabel, ...rest }) {
                 ?.parentElement?.closest('[tabindex="-1"]') ?? null;
         run();
     };
-    return (_jsxs("div", { ...domProps(rest), ref: box, "data-slot": "alert-rejects", role: "group", "aria-labelledby": titleId, tabIndex: -1, className: "kui-alert-rejects", children: [items.length > 0 && (_jsx("ul", { className: "kui-alert-list", children: items.map((x, i) => (_jsxs("li", { "data-slot": "alert-reject", "data-id": x.id, className: "kui-alert-reject", children: [_jsx("span", { children: x.text }), _jsx(Button, { variant: "text", "aria-label": x.removeLabel ?? copy.alert.removeNamed(x.name), onPress: () => remove(x.id, i, x.onRemove), children: copy.alert.remove })] }, x.id))) })), onRemoveAll && items.length > 0 && (_jsx(Button, { variant: "text", onPress: () => remove(null, 0, onRemoveAll), "data-slot": "alert-remove-all", children: removeAllLabel ?? copy.alert.removeAll(items.length) }))] }));
+    return (_jsxs("div", { ...domProps(rest, "alert-rejects"), ref: box, role: "group", "aria-labelledby": titleId, tabIndex: -1, className: "kui-alert-rejects", children: [items.length > 0 && (_jsx("ul", { className: "kui-alert-list", children: items.map((x, i) => (_jsxs("li", { "data-slot": "alert-reject", "data-id": x.id, className: "kui-alert-reject", children: [_jsx("span", { children: x.text }), _jsx(Button, { variant: "text", "aria-label": x.removeLabel ?? copy.alert.removeNamed(x.name), onPress: () => remove(x.id, i, x.onRemove), children: copy.alert.remove })] }, x.id))) })), onRemoveAll && items.length > 0 && (_jsx(Button, { variant: "text", onPress: () => remove(null, 0, onRemoveAll), "data-slot": "alert-remove-all", children: removeAllLabel ?? copy.alert.removeAll(items.length) }))] }));
 }

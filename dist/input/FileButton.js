@@ -49,7 +49,7 @@ export function FileButton({ label, description, errorMessage, isRequired = fals
     const names = files
         .map((f) => `${f.name} (${formatBytes(f.size)})`)
         .join(", ");
-    return (_jsxs("div", { ...rootDomProps(rest), id: id, "data-slot": "file-button", "data-invalid": isInvalid || undefined, "data-disabled": isDisabled || undefined, className: "kui-field kui-file-pick", children: [label && (_jsxs("span", { id: ids.label, className: "kui-field-label", children: [label, star && (_jsx("span", { "aria-hidden": "true", className: "kui-file-star", children: "*" })), isOptional && mark === "optional" && (_jsx("span", { className: "kui-field-optional", children: all.field.optional }))] })), _jsxs("div", { className: "kui-file-row", children: [_jsx("input", { ref: input, type: "file", accept: accept, multiple: multiple, hidden: true, tabIndex: -1, onChange: (e) => {
+    return (_jsxs("div", { ...rootDomProps(rest, "file-button"), id: id, "data-invalid": isInvalid || undefined, "data-disabled": isDisabled || undefined, className: "kui-field kui-file-pick", children: [label && (_jsxs("span", { id: ids.label, className: "kui-field-label", children: [label, star && (_jsx("span", { "aria-hidden": "true", className: "kui-file-star", children: "*" })), isOptional && mark === "optional" && (_jsx("span", { className: "kui-field-optional", children: all.field.optional }))] })), _jsxs("div", { className: "kui-file-row", children: [_jsx("input", { ref: input, type: "file", accept: accept, multiple: multiple, hidden: true, tabIndex: -1, onChange: (e) => {
                             const picked = [...(e.currentTarget.files ?? [])];
                             e.currentTarget.value = "";
                             take(picked);

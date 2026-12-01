@@ -88,7 +88,7 @@ export function ComboBox({ options, value, defaultValue, onChange, emptyValue = 
         ? f.label
         : String(f.rest["aria-label"] ?? "");
     const canClear = picked !== emptyValue && !f.isLocked && !f.isDisabled;
-    return (_jsxs(HeroComboBox, { ...domProps(f.rest), ...f.state, "data-slot": "combo-box", "data-readonly": f.isReadOnly || undefined, className: "kui-combo-box", items: shown, selectedKey: picked || null, inputValue: input, onInputChange: (v) => {
+    return (_jsxs(HeroComboBox, { ...domProps(f.rest, "combo-box"), ...f.state, "data-readonly": f.isReadOnly || undefined, className: "kui-combo-box", items: shown, selectedKey: picked || null, inputValue: input, onInputChange: (v) => {
             if (!f.isLocked)
                 setInput(v);
         }, onSelectionChange: (k) => {

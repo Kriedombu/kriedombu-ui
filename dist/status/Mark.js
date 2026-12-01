@@ -6,5 +6,5 @@ import { domProps } from "../core/dom-props.js";
 import { StatusIcon } from "./StatusIcon.js";
 export function Mark({ isOn, children, ...rest }) {
     const copy = useCopy().mark;
-    return (_jsxs("span", { ...domProps(rest), "data-slot": "mark", "data-on": isOn ? "" : undefined, className: "kui-mark", children: [_jsx(StatusIcon, { kind: isOn ? "success" : "danger", size: 16 }), _jsx("span", { children: children ?? (isOn ? copy.yes : copy.no) })] }));
+    return (_jsxs("span", { ...domProps(rest, "mark"), "data-on": isOn ? "" : undefined, className: "kui-mark", children: [_jsx(StatusIcon, { kind: isOn ? "success" : "danger", size: 16 }), _jsx("span", { children: children ?? (isOn ? copy.yes : copy.no) })] }));
 }

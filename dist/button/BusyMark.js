@@ -7,5 +7,5 @@ export function BusyDot() {
     return (_jsx("span", { className: "kui-busy-dot", "data-busy-mark": "", "aria-hidden": "true", children: _jsx(Spinner, { size: "sm", color: "current", role: "presentation", "aria-label": "" }) }));
 }
 export function BusyMark({ label, isVisible = true, ...rest }) {
-    return (_jsx("span", { ...domProps(rest), "data-slot": "busy-mark", className: "kui-busy-mark", ...(label && { role: "status" }), children: isVisible && (_jsxs(_Fragment, { children: [_jsx(BusyDot, {}), label && _jsx("span", { children: label })] })) }));
+    return (_jsx("span", { ...domProps(rest, "busy-mark"), className: "kui-busy-mark", ...(label && { role: "status" }), children: isVisible && (_jsxs(_Fragment, { children: [_jsx(BusyDot, {}), label && _jsx("span", { children: label })] })) }));
 }

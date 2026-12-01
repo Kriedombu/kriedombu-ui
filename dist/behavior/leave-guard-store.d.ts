@@ -11,7 +11,6 @@ export declare const setNavigate: (fn: Navigate) => void;
 export declare const leaveOpener: () => HTMLElement | null;
 /** 바뀐 것이 있는 폼이 하나라도 있나 */
 export declare const anyDirty: () => boolean;
-/** 떠나기 — 바뀐 것이 있으면 묻고, 없으면 바로. 메뉴에서 부르면 메뉴가 다 닫힌 뒤 묻는다 */
 export declare function requestLeave(go: () => void): void;
 /** 앱 안 이동 — 더해 둔 기록 칸 위면 replace */
 export declare function leaveTo(href: string): void;

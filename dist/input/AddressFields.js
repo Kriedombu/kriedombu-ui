@@ -110,7 +110,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
         : undefined;
     const common = { form, isDisabled, isPending, isRequired };
     const hold = locked && !addressOpensSearch;
-    return (_jsxs("div", { ...domProps(rest), ref: root, "data-slot": "address-fields", className: "kui-address", children: [_jsxs("div", { className: "kui-address-zip", "data-failed": failed || undefined, children: [_jsx(AddressInput, { ...common, "data-part": "zip", label: copy.zip, name: names.zip, value: value.zip, onChange: (zip) => set({ zip }), inputMode: "numeric", autoComplete: "postal-code", maxLength: 5, isReadOnly: locked || isReadOnly, description: failed
+    return (_jsxs("div", { ...domProps(rest, "address-fields"), ref: root, className: "kui-address", children: [_jsxs("div", { className: "kui-address-zip", "data-failed": failed || undefined, children: [_jsx(AddressInput, { ...common, "data-part": "zip", label: copy.zip, name: names.zip, value: value.zip, onChange: (zip) => set({ zip }), inputMode: "numeric", autoComplete: "postal-code", maxLength: 5, isReadOnly: locked || isReadOnly, description: failed
                             ? copy.digits
                             : canOpen || isPending
                                 ? copy.locked

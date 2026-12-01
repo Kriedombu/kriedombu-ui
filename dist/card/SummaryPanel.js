@@ -41,7 +41,7 @@ export function SummaryPanel({ title, headingLevel = 2, meta, children, footer, 
 }
 /** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다 */
 export function AsidePanel({ children, ...rest }) {
-    return (_jsx("aside", { ...domProps(rest), "data-slot": "aside-panel", className: "kui-aside", children: _jsx(InAsideProvider, { value: true, children: children }) }));
+    return (_jsx("aside", { ...domProps(rest, "aside-panel"), className: "kui-aside", children: _jsx(InAsideProvider, { value: true, children: children }) }));
 }
 export function ActivityPanel({ title, headingLevel = 3, items, emptyText, ...rest }) {
     const copy = useCopy();

@@ -11,7 +11,7 @@ function Badge({ count, max = 99, placement = "inline", ...rest }) {
     const n = whole(count);
     if (!n)
         return null;
-    return (_jsx("span", { ...domProps(rest), "data-slot": "count-badge", "data-placement": placement, "aria-hidden": "true", className: "kui-count", children: n > max ? copy.countBadge.max(max) : n }));
+    return (_jsx("span", { ...domProps(rest, "count-badge"), "data-placement": placement, "aria-hidden": "true", className: "kui-count", children: n > max ? copy.countBadge.max(max) : n }));
 }
 /** 아이콘 단추 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글) */
 export function CountBadgeAnchor({ count, max, label, children, ...rest }) {
@@ -20,7 +20,7 @@ export function CountBadgeAnchor({ count, max, label, children, ...rest }) {
     const labelId = useId();
     const n = whole(count);
     const id = children.props.id ?? ownId;
-    return (_jsxs("span", { ...domProps(rest), "data-slot": "count-badge-anchor", className: "kui-count-anchor", children: [cloneElement(children, {
+    return (_jsxs("span", { ...domProps(rest, "count-badge-anchor"), className: "kui-count-anchor", children: [cloneElement(children, {
                 id,
                 "aria-labelledby": n ? `${id} ${labelId}` : undefined,
             }), n > 0 && (_jsx("span", { id: labelId, hidden: true, children: (label ?? copy.countBadge.label)(n) })), _jsx(Badge, { count: n, max: max, placement: "overlap" })] }));

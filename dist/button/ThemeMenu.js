@@ -19,7 +19,7 @@ export function ThemeMenu({ variant = "ghost", modes = MODES, mode: given, onMod
             const Icon = ICONS[m];
             return _jsx(Icon, { size: 16, "data-when": m }, m);
         }) }));
-    return (_jsx(Menu, { label: copy.theme.label, trigger: _jsx(IconButton, { ...domProps(rest), "data-slot": "theme-menu", variant: variant, tooltip: false, label: copy.theme.current(copy.theme[mode]), icon: icon }), sections: [
+    return (_jsx(Menu, { label: copy.theme.label, trigger: _jsx(IconButton, { ...domProps(rest, "theme-menu"), variant: variant, tooltip: false, label: copy.theme.current(copy.theme[mode]), icon: icon }), sections: [
             {
                 id: "mode",
                 selectionMode: "single",

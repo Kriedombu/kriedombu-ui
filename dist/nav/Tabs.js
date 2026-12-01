@@ -17,7 +17,7 @@ export function Tabs({ label, items, variant = "box", selectedKey, defaultSelect
     const usable = items.filter((t) => !t.isDisabled);
     const pick = (k) => k != null && usable.some((t) => t.id === k) ? k : (usable[0]?.id ?? null);
     const isControlled = selectedKey !== undefined;
-    return (_jsxs(HeroTabs, { ...domProps(rest), "data-slot": "tabs", "data-variant": variant, "data-ready": isReady ? "" : undefined, className: "kui-tabs", variant: variant === "box" ? "primary" : "secondary", ...(isControlled
+    return (_jsxs(HeroTabs, { ...domProps(rest, "tabs"), "data-variant": variant, "data-ready": isReady ? "" : undefined, className: "kui-tabs", variant: variant === "box" ? "primary" : "secondary", ...(isControlled
             ? { selectedKey: pick(selectedKey) }
             : { defaultSelectedKey: pick(defaultSelectedKey) ?? undefined }), disabledKeys: items.filter((t) => t.isDisabled).map((t) => t.id), onSelectionChange: (k) => onSelectionChange?.(k), children: [_jsx(ScrollShadow, { children: _jsx(HeroTabs.List, { "aria-label": label, className: "kui-tab-list", children: items.map((t) => (_jsxs(HeroTabs.Tab, { id: t.id, className: "kui-tab", children: [t.label, isReady && _jsx(HeroTabs.Indicator, { className: "kui-tab-indicator" })] }, t.id))) }) }), items.map((t) => (_jsx(HeroTabs.Panel, { id: t.id, className: "kui-tab-panel", children: usable.length > 0 ? t.content : null }, t.id)))] }));
 }

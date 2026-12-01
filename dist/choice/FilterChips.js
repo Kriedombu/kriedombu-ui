@@ -91,7 +91,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
     };
     const clearLabels = [clearText, copy.undo];
     const shownClear = canUndo ? copy.undo : clearText;
-    return (_jsxs("div", { ...domProps(rest), ref: box, "data-slot": "filter-chips", "data-height": "chip", className: "kui-chips", tabIndex: -1, children: [has &&
+    return (_jsxs("div", { ...domProps(rest, "filter-chips"), ref: box, "data-height": "chip", className: "kui-chips", tabIndex: -1, children: [has &&
                 (isLink ? (_jsxs("div", { className: "kui-chips-group", children: [_jsx("span", { className: "kui-chips-label", "aria-hidden": "true", children: copy.applied }), _jsx("ul", { className: "kui-chip-row", "aria-label": copy.applied, children: items.map((c, i) => (_jsx("li", { children: _jsx(LinkChip, { item: c, href: getRemoveHref(c.key), replace: replace, onPress: () => {
                                         pending.current = i;
                                     } }) }, c.key))) })] })) : (_jsxs(TagGroup, { className: "kui-chips-group", onRemove: (keys) => remove([...keys].map(String)), children: [_jsx(Label, { className: "kui-chips-label", children: copy.applied }), _jsx(TagGroup.List, { className: "kui-chip-row", items: items, children: (c) => _jsx(StateChip, { item: c }, c.key) })] }))), (has || canUndo) &&

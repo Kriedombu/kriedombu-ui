@@ -34,7 +34,7 @@ export type FieldShellProps = DomProps & FieldCommonProps & FieldWidthProps & Co
 };
 /** 앱이 준 ref를 채운다 */
 export declare function setRef<T>(ref: Ref<T> | undefined, el: T | null): void;
-export declare const rootDomProps: (rest: object) => {
+export declare const rootDomProps: (rest: object, slot?: string) => {
     [k: string]: unknown;
 };
 export declare function FieldShell({ slot, field, controlRef, ownError, type, inputMode, prefixText, prefixId, suffixId, hidesName, children, after, label, description, errorMessage, warningMessage, isRequired, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled, isReadOnly, isPending, name, form, autoComplete, showCount, countMax, maxLength, countBy, onBlur, onFocus, autoFocus, width, id, ...rest }: FieldShellProps): import("react").JSX.Element;

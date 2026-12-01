@@ -99,7 +99,7 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
     const resting = phase === "rest";
     const busy = phase === "busy";
     const icon = _jsx(RotateCw, { size: 16, className: "kui-retry-icon" });
-    return (_jsx(Button, { ...domProps(rest), ref: button, "data-slot": "retry-button", "data-turning": busy ? "" : undefined, "data-resting": resting ? "" : undefined, "aria-disabled": resting || undefined, "aria-label": resting ? copy.retry.waitName(name, left) : undefined, variant: variant, size: size, isPending: busy, 
+    return (_jsx(Button, { ...domProps(rest, "retry-button"), ref: button, "data-turning": busy ? "" : undefined, "data-resting": resting ? "" : undefined, "aria-disabled": resting || undefined, "aria-label": resting ? copy.retry.waitName(name, left) : undefined, variant: variant, size: size, isPending: busy, 
         // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
         labels: [name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))], startIcon: iconPlacement === "start" ? icon : undefined, endIcon: iconPlacement === "end" ? icon : undefined, onPress: press, children: resting ? copy.retry.wait(left) : name }));
 }

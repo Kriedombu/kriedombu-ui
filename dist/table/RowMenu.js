@@ -13,7 +13,7 @@ export function RowMenu({ label, items, onAction, isDisabled, isOpen, defaultOpe
     // 붙기 전에는 누를 수 없다(05 30-7)
     const ready = useReady();
     const name = copy.rowMenu.label(label);
-    return (_jsx("span", { ...domProps(rest), "data-slot": "row-menu", className: "kui-row-menu", children: _jsx(Menu, { label: name, placement: "bottom end", isOpen: isOpen, defaultOpen: defaultOpen, onOpenChange: onOpenChange, trigger: _jsx(IconButton, { "data-slot": "row-menu-trigger", label: name, icon: _jsx(Ellipsis, { size: 16 }), variant: "ghost", size: "xs", tooltip: false, isDisabled: isDisabled || !ready }), sections: [
+    return (_jsx("span", { ...domProps(rest, "row-menu"), className: "kui-row-menu", children: _jsx(Menu, { label: name, placement: "bottom end", isOpen: isOpen, defaultOpen: defaultOpen, onOpenChange: onOpenChange, trigger: _jsx(IconButton, { "data-slot": "row-menu-trigger", label: name, icon: _jsx(Ellipsis, { size: 16 }), variant: "ghost", size: "xs", tooltip: false, isDisabled: isDisabled || !ready }), sections: [
                 {
                     id: "row",
                     items: items.map((it) => ({

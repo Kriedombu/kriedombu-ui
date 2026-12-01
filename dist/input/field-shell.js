@@ -16,7 +16,7 @@ export function setRef(ref, el) {
 }
 // 이름과 설명은 뿌리가 아니라 입력에 걸린다
 const LABELLING = ["aria-label", "aria-labelledby", "aria-describedby"];
-export const rootDomProps = (rest) => Object.fromEntries(Object.entries(domProps(rest)).filter(([k]) => !LABELLING.includes(k)));
+export const rootDomProps = (rest, slot) => Object.fromEntries(Object.entries(domProps(rest, slot)).filter(([k]) => !LABELLING.includes(k)));
 export function FieldShell({ slot, field, controlRef, ownError, type, inputMode, prefixText, prefixId, suffixId, hidesName, children, after, label, description, errorMessage, warningMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isReadOnly = false, isPending = false, name, form, autoComplete, showCount, countMax, maxLength, countBy, onBlur, onFocus, autoFocus, width = "full", id, ...rest }) {
     const ariaLabel = rest["aria-label"];
     assertField({ label, "aria-label": ariaLabel, isRequired, isOptional }, slot);
@@ -53,7 +53,7 @@ export function FieldShell({ slot, field, controlRef, ownError, type, inputMode,
     const named = label
         ? { "aria-labelledby": prefixId }
         : { "aria-label": prefixText ? `${prefixText} ${ariaLabel}` : ariaLabel };
-    const root = rootDomProps(rest);
+    const root = rootDomProps(rest, slot);
     return (_jsxs(TextField, { ...named, "aria-describedby": describedBy, ...fieldState({
             isInvalid,
             warningMessage,
@@ -61,7 +61,7 @@ export function FieldShell({ slot, field, controlRef, ownError, type, inputMode,
             isDisabled,
             isRequired,
             isPending,
-        }), ref: rootRef, className: "kui-field", value: field.text, onChange: field.change, ...field.composition, type: type, inputMode: inputMode, maxLength: field.nativeMaxLength, name: hidesName ? undefined : name, form: form, autoComplete: autoComplete, isRequired: isRequired, isDisabled: isDisabled, isReadOnly: isReadOnly || isPending, isInvalid: isInvalid, validationBehavior: "aria", onBlur: onBlur, onFocus: onFocus, render: (p) => (_jsx("div", { ...p, ...root, id: id, "data-slot": slot, "data-width": width === "full" ? undefined : width })), children: [_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), children, _jsx(FieldNote, { id: noteId, description: description, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isHidden: over, isDisabled: isDisabled, count: showCount ? (_jsx(CharacterCount, { id: countId, text: field.text, countMax: countMax, maxLength: maxLength, countBy: countBy, say: say })) : undefined }), after, _jsx(FieldLive, { children: live })] }));
+        }), ref: rootRef, className: "kui-field", value: field.text, onChange: field.change, ...field.composition, type: type, inputMode: inputMode, maxLength: field.nativeMaxLength, name: hidesName ? undefined : name, form: form, autoComplete: autoComplete, isRequired: isRequired, isDisabled: isDisabled, isReadOnly: isReadOnly || isPending, isInvalid: isInvalid, validationBehavior: "aria", onBlur: onBlur, onFocus: onFocus, render: (p) => (_jsx("div", { ...p, ...root, id: id, "data-width": width === "full" ? undefined : width })), children: [_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), children, _jsx(FieldNote, { id: noteId, description: description, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isHidden: over, isDisabled: isDisabled, count: showCount ? (_jsx(CharacterCount, { id: countId, text: field.text, countMax: countMax, maxLength: maxLength, countBy: countBy, say: say })) : undefined }), after, _jsx(FieldLive, { children: live })] }));
 }
 /** 늘 있는 읽는 자리 */
 export function FieldLive({ children }) {

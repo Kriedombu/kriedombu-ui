@@ -7,14 +7,14 @@ import { ProductCardVariantScope, } from "../card/card-variant.js";
 import { domProps } from "../core/dom-props.js";
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
 export function CardGrid({ size = "md", cardVariant = "flush", children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest), "data-slot": "card-grid", "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, children: _jsx(ProductCardVariantScope, { value: cardVariant, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
+    return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, children: _jsx(ProductCardVariantScope, { value: cardVariant, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
 }
 /** 같은 폭 두세 칸 — 좁으면 한 열 */
 export function Columns({ count = 2, kind = "panel", children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest), "data-slot": "columns", "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, children: children }) }));
+    return (_jsx("div", { ...domProps(rest, "columns"), "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, children: children }) }));
 }
 /** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
 export function Split({ layout = "aside", asideWidth = 320, children, ...rest }) {
     const cells = Children.toArray(children);
-    return (_jsx("div", { ...domProps(rest), "data-slot": "split", "data-layout": layout, className: "kui-grid-box", children: _jsx("div", { className: "kui-split", "data-layout": layout, "data-aside": asideWidth, "data-single": cells.length < 2 ? "" : undefined, children: cells.map((c, i) => (_jsx("div", { className: "kui-split-cell", children: c }, i))) }) }));
+    return (_jsx("div", { ...domProps(rest, "split"), "data-layout": layout, className: "kui-grid-box", children: _jsx("div", { className: "kui-split", "data-layout": layout, "data-aside": asideWidth, "data-single": cells.length < 2 ? "" : undefined, children: cells.map((c, i) => (_jsx("div", { className: "kui-split-cell", children: c }, i))) }) }));
 }

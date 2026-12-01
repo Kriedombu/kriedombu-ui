@@ -16,7 +16,7 @@ export function ScrollShadow({ orientation = "horizontal", size = 24, fadeEdge =
             return;
         box.current?.toggleAttribute("data-focus-visible", on);
     };
-    return (_jsx("div", { ref: box, className: "kui-scroll-box", "data-orientation": orientation, children: _jsx(HeroScrollShadow, { ...domProps(rest), "data-slot": "scroll-shadow", "data-fade-edge": fadeEdge, className: "kui-scroll", orientation: orientation, size: size, onVisibilityChange: (v) => setOver(v !== "none"), ...(label && {
+    return (_jsx("div", { ref: box, className: "kui-scroll-box", "data-orientation": orientation, children: _jsx(HeroScrollShadow, { ...domProps(rest, "scroll-shadow"), "data-fade-edge": fadeEdge, className: "kui-scroll", orientation: orientation, size: size, onVisibilityChange: (v) => setOver(v !== "none"), ...(label && {
                 role: "region",
                 "aria-label": label,
                 tabIndex: over ? 0 : undefined,

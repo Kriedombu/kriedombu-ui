@@ -274,7 +274,7 @@ function Panel({ fill = false }) {
 }
 function Aside(rest) {
     const { props, isRail, panelId } = useSideNav("SideNav");
-    return (_jsx("aside", { ...domProps(rest), id: panelId, "data-slot": "side-nav", "data-rail": isRail ? "" : undefined, "data-wide-from": props.wideFrom ?? 768, className: "kui-side-nav", children: _jsx(Panel, {}) }));
+    return (_jsx("aside", { ...domProps(rest, "side-nav"), id: panelId, "data-rail": isRail ? "" : undefined, "data-wide-from": props.wideFrom ?? 768, className: "kui-side-nav", children: _jsx(Panel, {}) }));
 }
 function SideNavBase(props) {
     const ctx = useContext(SideNavContext);
@@ -287,7 +287,7 @@ function SideNavBase(props) {
 export function SideNavTrigger(rest) {
     const copy = useCopy();
     const { props } = useSideNav("SideNav.Trigger(SideNavTrigger)");
-    return (_jsx("span", { ...domProps(rest), "data-slot": "side-nav-trigger", "data-wide-from": props.wideFrom ?? 768, className: "kui-side-trigger", children: _jsx(Drawer, { placement: "left", size: "menu", title: copy.nav.dialog, closeLabel: copy.nav.close, trigger: _jsx(IconButton, { variant: "ghost", tooltip: false, label: copy.nav.open, icon: _jsx(MenuIcon, { size: 20 }) }), children: _jsx(Panel, { fill: true }) }) }));
+    return (_jsx("span", { ...domProps(rest, "side-nav-trigger"), "data-wide-from": props.wideFrom ?? 768, className: "kui-side-trigger", children: _jsx(Drawer, { placement: "left", size: "menu", title: copy.nav.dialog, closeLabel: copy.nav.close, trigger: _jsx(IconButton, { variant: "ghost", tooltip: false, label: copy.nav.open, icon: _jsx(MenuIcon, { size: 20 }) }), children: _jsx(Panel, { fill: true }) }) }));
 }
 /** 상단바 접기 · 펼치기 단추 — 넓은 폭에서만. SideNav.RailToggle과 같다 */
 export function SideNavRailToggle(rest) {

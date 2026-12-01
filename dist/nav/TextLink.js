@@ -27,7 +27,7 @@ export function TextLink({ href, children, variant = "text", tone = "link", isEx
         void document.fonts?.ready.then(measure);
         return () => ro.disconnect();
     }, [isCell, children]);
-    const link = (_jsxs(AppLink, { ...domProps(rest), ref: ref, "data-slot": "text-link", "data-variant": variant, "data-tone": tone, "data-standalone": isStandalone ? "" : undefined, "data-inline-target": !isStandalone && variant === "text" ? "" : undefined, className: "kui-text-link", href: href, scroll: scroll, replace: replace, onClick: onClick, ...(isExternal && { target: "_blank", rel: "noopener noreferrer" }), children: [children, isExternal && (_jsxs(_Fragment, { children: [_jsx(ExternalLink, { size: 16, "aria-hidden": "true", className: "kui-text-link-icon" }), _jsxs("span", { className: "kui-sr-only", children: [" ", copy.link.newTab] })] }))] }));
+    const link = (_jsxs(AppLink, { ...domProps(rest, "text-link"), ref: ref, "data-variant": variant, "data-tone": tone, "data-standalone": isStandalone ? "" : undefined, "data-inline-target": !isStandalone && variant === "text" ? "" : undefined, className: "kui-text-link", href: href, scroll: scroll, replace: replace, onClick: onClick, ...(isExternal && { target: "_blank", rel: "noopener noreferrer" }), children: [children, isExternal && (_jsxs(_Fragment, { children: [_jsx(ExternalLink, { size: 16, "aria-hidden": "true", className: "kui-text-link-icon" }), _jsxs("span", { className: "kui-sr-only", children: [" ", copy.link.newTab] })] }))] }));
     if (!isCell)
         return link;
     return (_jsx(Tooltip, { content: children, describes: false, isDisabled: !cut, opensOnTouch: false, children: link }));

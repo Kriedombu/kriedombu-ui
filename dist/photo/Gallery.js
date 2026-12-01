@@ -67,7 +67,7 @@ export function Gallery({ label, images, index, defaultIndex = 0, onChange, rati
         ];
     }, [move]);
     if (n <= 1)
-        return (_jsx("div", { ...domProps(rest), "data-slot": "gallery", className: "kui-gallery", children: _jsx(Photo, { src: images[0]?.large ?? null, alt: label, ratio: ratio, fallbackIcon: fallbackIcon, loading: "eager", isPriority: n === 1 }) }));
+        return (_jsx("div", { ...domProps(rest, "gallery"), className: "kui-gallery", children: _jsx(Photo, { src: images[0]?.large ?? null, alt: label, ratio: ratio, fallbackIcon: fallbackIcon, loading: "eager", isPriority: n === 1 }) }));
     const go = (to, dir) => {
         const next = (to + n) % n;
         if (next === at)
@@ -78,7 +78,7 @@ export function Gallery({ label, images, index, defaultIndex = 0, onChange, rati
         onChange?.(next);
     };
     const arrow = buttonAttrs({ variant: "outline", isIconOnly: true });
-    return (_jsxs("section", { ...domProps(rest), "data-slot": "gallery", "aria-roledescription": copy.gallery.carousel, "aria-label": copy.gallery.label(label), "data-at": at + 1, className: "kui-gallery", onKeyDown: (e) => {
+    return (_jsxs("section", { ...domProps(rest, "gallery"), "aria-roledescription": copy.gallery.carousel, "aria-label": copy.gallery.label(label), "data-at": at + 1, className: "kui-gallery", onKeyDown: (e) => {
             if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)
                 return;
             if (e.key !== "ArrowLeft" && e.key !== "ArrowRight")

@@ -36,5 +36,5 @@ export function ErrorSummary({ ref, items, title, hint, onGo, ...rest }) {
         else
             go(it.href);
     };
-    return (_jsx("div", { ...domProps(rest), ref: ref, "data-slot": "error-summary", role: "group", tabIndex: -1, "aria-labelledby": titleId, className: "kui-error-summary", children: _jsx(AlertFrame, { tone: "danger", titleId: titleId, title: title ?? copy.errorSummary.title(items.length), description: hint ?? copy.errorSummary.hint, children: _jsx("ul", { className: "kui-alert-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: it.href, tone: "inherit", isStandalone: true, onClick: (e) => onClick(e, it), children: copy.errorSummary.item(it.label, it.message) }) }, it.key))) }) }) }));
+    return (_jsx("div", { ...domProps(rest, "error-summary"), ref: ref, role: "group", tabIndex: -1, "aria-labelledby": titleId, className: "kui-error-summary", children: _jsx(AlertFrame, { tone: "danger", titleId: titleId, title: title ?? copy.errorSummary.title(items.length), description: hint ?? copy.errorSummary.hint, children: _jsx("ul", { className: "kui-alert-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: it.href, tone: "inherit", isStandalone: true, onClick: (e) => onClick(e, it), children: copy.errorSummary.item(it.label, it.message) }) }, it.key))) }) }) }));
 }

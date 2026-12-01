@@ -64,5 +64,5 @@ export function Breadcrumb({ items, placement = "page", lastMax, label, ...rest 
         const text = override ?? c.label;
         return { ...c, label: max ? clipText(text, max) : text };
     });
-    return (_jsx("nav", { ...domProps(rest), "data-slot": "breadcrumb", "data-placement": placement, "aria-label": name, className: "kui-breadcrumb", children: _jsx(Breadcrumbs, { "aria-label": name, className: "kui-crumbs", separator: _jsx(ChevronRight, { size: placement === "bar" ? 12 : 14, "aria-hidden": true }), children: list.map((c, i) => (_jsx(Breadcrumbs.Item, { href: i === list.length - 1 ? undefined : c.href, children: _jsx("span", { className: "kui-crumb-text", children: c.label }) }, `${i}-${c.label}`))) }) }));
+    return (_jsx("nav", { ...domProps(rest, "breadcrumb"), "data-placement": placement, "aria-label": name, className: "kui-breadcrumb", children: _jsx(Breadcrumbs, { "aria-label": name, className: "kui-crumbs", separator: _jsx(ChevronRight, { size: placement === "bar" ? 12 : 14, "aria-hidden": true }), children: list.map((c, i) => (_jsx(Breadcrumbs.Item, { href: i === list.length - 1 ? undefined : c.href, children: _jsx("span", { className: "kui-crumb-text", children: c.label }) }, `${i}-${c.label}`))) }) }));
 }

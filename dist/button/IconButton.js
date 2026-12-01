@@ -17,7 +17,7 @@ export function IconButton({ label, icon, variant = "outline", tooltip = true, t
     const name = isPending
         ? copy.iconButton.pendingName(label, pendingLabel ?? copy.button.pending)
         : label;
-    const button = (_jsxs(HeroButton, { ...domProps(rest), "data-slot": rest["data-slot"] ?? "icon-button", ...buttonAttrs({ variant, tone, size, isIconOnly: true }), ref: ref, className: "kui-button", "aria-label": name, type: type, slot: slot, autoFocus: autoFocus, isDisabled: isDisabled, isPending: isPending, onPress: onPress, children: [_jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: icon }), isPending && _jsx(BusyDot, {})] }));
+    const button = (_jsxs(HeroButton, { ...domProps(rest, "icon-button"), ...buttonAttrs({ variant, tone, size, isIconOnly: true }), ref: ref, className: "kui-button", "aria-label": name, type: type, slot: slot, autoFocus: autoFocus, isDisabled: isDisabled, isPending: isPending, onPress: onPress, children: [_jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: icon }), isPending && _jsx(BusyDot, {})] }));
     if (!tooltip)
         return button;
     return (_jsx(Tooltip, { content: label, describes: false, placement: tooltipPlacement, isDisabled: isDisabled, children: button }));

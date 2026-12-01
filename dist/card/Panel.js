@@ -25,7 +25,7 @@ export function PanelFrame({ title, headingLevel = 3, description, actions, as =
             : as;
     const Heading = `h${headingLevel}`;
     const hasHead = Boolean(title || description || actions);
-    return (_jsxs(Card, { ...domProps(rest), "data-slot": slot, className: className ?? "kui-panel", "aria-labelledby": title && tag !== "div" ? titleId : undefined, "aria-label": !title && tag !== "div" ? label : undefined, render: (p) => {
+    return (_jsxs(Card, { ...domProps(rest, slot), className: className ?? "kui-panel", "aria-labelledby": title && tag !== "div" ? titleId : undefined, "aria-label": !title && tag !== "div" ? label : undefined, render: (p) => {
             const Tag = tag;
             return _jsx(Tag, { ...p });
         }, children: [head

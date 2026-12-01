@@ -22,7 +22,7 @@ export function ListPending({ label, ...rest }) {
     const copy = useCopy();
     const text = label ?? copy.list.pending;
     const on = Boolean(shared?.isPending);
-    return (_jsx("span", { ...domProps(rest), "data-slot": "list-pending", className: "kui-busy-mark", role: "status", "data-pending": on ? "" : undefined, children: on && (_jsxs(_Fragment, { children: [_jsx(BusyDot, {}), _jsx("span", { className: "kui-sr-only", children: text })] })) }));
+    return (_jsx("span", { ...domProps(rest, "list-pending"), className: "kui-busy-mark", role: "status", "data-pending": on ? "" : undefined, children: on && (_jsxs(_Fragment, { children: [_jsx(BusyDot, {}), _jsx("span", { className: "kui-sr-only", children: text })] })) }));
 }
 /** 페이지만 바꾸면 push, 검색어가 들면 replace, 나머지는 앱이 고른 기록 */
 function historyFor(changes, history, searchKey) {

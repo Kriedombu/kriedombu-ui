@@ -82,7 +82,7 @@ export function TimeField({ label, description, errorMessage, warningMessage, is
     });
     const { live } = useFieldLive(rootRef, noteId, Boolean(error));
     const hasNote = Boolean(error || (warningMessage && !isInvalid) || description);
-    const root = rootDomProps(rest);
+    const root = rootDomProps(rest, "time-field");
     return (_jsxs(HeroTimeField, { "aria-label": ariaLabel, "aria-labelledby": rest["aria-labelledby"], "aria-describedby": [hasNote && noteId, rest["aria-describedby"]]
             .filter(Boolean)
             .join(" ") || undefined, ...fieldState({
@@ -96,5 +96,5 @@ export function TimeField({ label, description, errorMessage, warningMessage, is
         }), ref: rootRef, className: "kui-field kui-date", value: inner, onChange: setInner, granularity: "minute", hourCycle: hourCycle, isRequired: isRequired, isDisabled: isDisabled, isReadOnly: isReadOnly || isPending || !ready, isInvalid: isInvalid, validationBehavior: "aria", onFocus: onFocus, onBlur: () => {
             onLeave();
             onBlur?.();
-        }, render: (p) => _jsx("div", { ...p, ...root, id: id, "data-slot": "time-field" }), children: [_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), _jsxs("div", { className: "kui-time-row", children: [_jsx("div", { className: "kui-box kui-date-box", children: _jsx(SegmentInput, { onStatus: onStatus }) }), _jsx(PeriodToggle, { isDisabled: isDisabled, isLocked: isReadOnly || isPending || !ready })] }), _jsx(FieldNote, { id: noteId, description: description, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isDisabled: isDisabled }), name && (_jsx("input", { type: "hidden", name: name, form: form, value: text, disabled: isDisabled })), _jsx(FieldLive, { children: live })] }));
+        }, render: (p) => _jsx("div", { ...p, ...root, id: id }), children: [_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }), _jsxs("div", { className: "kui-time-row", children: [_jsx("div", { className: "kui-box kui-date-box", children: _jsx(SegmentInput, { onStatus: onStatus }) }), _jsx(PeriodToggle, { isDisabled: isDisabled, isLocked: isReadOnly || isPending || !ready })] }), _jsx(FieldNote, { id: noteId, description: description, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isDisabled: isDisabled }), name && (_jsx("input", { type: "hidden", name: name, form: form, value: text, disabled: isDisabled })), _jsx(FieldLive, { children: live })] }));
 }

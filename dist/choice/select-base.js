@@ -32,9 +32,9 @@ export function SelectBase({ slot, mode, field, options, emptyOption, keys, onKe
         .filter(Boolean)
         .join(" ");
     const label = f.label && said ? _jsx(SaidLabel, { said: said, children: f.label }) : f.label;
-    const dom = domProps(f.rest);
+    const dom = domProps(f.rest, slot);
     const aria = dom["aria-label"];
-    return (_jsxs(HeroSelect, { ...dom, ...f.state, ...(aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}), "data-slot": slot, "data-width": width, className: "kui-select", selectionMode: mode, value: keys, 
+    return (_jsxs(HeroSelect, { ...dom, ...f.state, ...(aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}), "data-width": width, className: "kui-select", selectionMode: mode, value: keys, 
         // 폼을 처음 값으로 되돌릴 때 쓰는 값 — 여럿이면 react-aria가 빈 목록으로 본다
         defaultValue: first, onChange: (k) => {
             if (!f.isLocked)

@@ -34,5 +34,5 @@ function Group({ group, level, replace, }) {
 /** 서버 컴포넌트에서도 그린다(체크박스 묶음의 onChange는 앱의 클라이언트 파일에서) */
 export function FilterPanel({ groups, headingLevel = 2, replace = true, ...rest }) {
     const shown = groups.filter((g) => g.items.length > 0 || g.toggle);
-    return (_jsx("div", { ...domProps(rest), "data-slot": "filter-panel", className: "kui-filter-panel", children: shown.map((g) => (_jsx(Group, { group: g, level: headingLevel, replace: replace }, g.title))) }));
+    return (_jsx("div", { ...domProps(rest, "filter-panel"), className: "kui-filter-panel", children: shown.map((g) => (_jsx(Group, { group: g, level: headingLevel, replace: replace }, g.title))) }));
 }
