@@ -29,6 +29,8 @@ export type Part = {
   layer: LayerName
   /** 앱 공용 진입점(결정 104 ②) — 디자인 시스템 공개 진입점(kriedombu-ui)이 아닌 곳에서 부를 때만. 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴 · 맞는지는 check:contract */
   entry?: string
+  /** 이름이 공개 이름(내보낸 이름)이 아닐 때 닿는 공개 이름 — 「TextArea」 · 「Toaster · notify」 꼴. 없거나 틀리면 check:contract가 빨강(D5 찾은 것 13) */
+  reach?: string
   load: () => Promise<{ default: ComponentType }>
 }
 

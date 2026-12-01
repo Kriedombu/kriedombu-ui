@@ -105,6 +105,8 @@ export function parts() {
         layer: str(m[1], "layer"),
         // 앱 공용 진입점(결정 104 ②) — 있으면 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴
         entry: str(m[1], "entry"),
+        // 이름이 공개 이름이 아닐 때 닿는 공개 이름(D5 찾은 것 13) — 「TextArea」 · 「Toaster · notify」 꼴 · 맞는지는 check:contract
+        reach: str(m[1], "reach"),
         file: `${PART_DIR}/${n}.ts`,
       }))
     })

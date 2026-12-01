@@ -131,6 +131,7 @@ x-kui:
         - "NavProgress"
         - "Num"
         - "NumberList"
+        - "OTPField"
         - "PageHead"
         - "Pagination"
         - "Panel"
@@ -221,7 +222,6 @@ x-kui:
         - "useTimeZone"
         - "useWidth"
       functions:
-        - "OTPField"
         - "afterMenusClose"
         - "anyDirty"
         - "clipText"
@@ -1097,11 +1097,19 @@ x-kui:
       entry: "."
       source: "components/card/Banner.tsx"
       props: "BannerProps"
+      variants: "variant=block · variant=strip"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        variant: { type: "\"block\"", required: false }
-        aria-label: { type: "string", required: true }
+        variant: { type: "\"block\" | \"strip\"", required: false }
+        title: { type: "ReactNode", required: true, only: "variant=block" }
+        description: { type: "ReactNode", required: false, only: "variant=block" }
+        href: { type: "string", required: false, only: "variant=block" }
+        headingLevel: { type: "HeadingLevel", required: false, only: "variant=block" }
+        text: { type: "string", required: true, only: "variant=strip" }
+        shortText: { type: "string", required: false, only: "variant=strip" }
+        action: { type: "BannerAction", required: false, only: "variant=strip" }
+        aria-label: { type: "string", required: true, only: "variant=strip" }
     Bars:
       entry: "."
       source: "components/chart/Bars.tsx"
@@ -1306,10 +1314,10 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         form: { type: "string", required: false }
+        isPending: { type: "boolean", required: false }
         name: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false }
         id: { type: "string", required: false }
-        isPending: { type: "boolean", required: false }
         description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         warningMessage: { type: "ReactNode", required: false }
@@ -1355,6 +1363,7 @@ x-kui:
       entry: "."
       source: "components/choice/ChoiceCard.tsx"
       props: "ChoiceCardProps"
+      variants: "type=single · type=multiple"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -1376,10 +1385,10 @@ x-kui:
         isLabelHidden: { type: "boolean", required: false }
         options: { type: "readonly ChoiceCardOption[]", required: true }
         columns: { type: "\"auto\"", required: false }
-        type: { type: "\"single\"", required: false }
-        value: { type: "string | null", required: false }
-        defaultValue: { type: "string | null", required: false }
-        onChange: { type: "(value: string | null) => void", required: false }
+        type: { type: "\"single\" | \"multiple\"", required: false }
+        value: { type: "string | null | readonly string[]", required: false }
+        defaultValue: { type: "string | null | readonly string[]", required: false }
+        onChange: { type: "((value: string | null) => void) | ((value: string[]) => void)", required: false }
     Code:
       entry: "."
       source: "components/text/Code.tsx"
@@ -1602,12 +1611,12 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         form: { type: "string", required: false }
+        isPending: { type: "boolean", required: false }
         name: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false, default: "false" }
-        isPending: { type: "boolean", required: false }
-        description: { type: "ReactNode", required: false }
         isOptional: { type: "boolean", required: false }
         hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         warningMessage: { type: "ReactNode", required: false }
         isRequired: { type: "boolean", required: false }
@@ -1891,12 +1900,12 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         label: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
         isDisabled: { type: "boolean", required: false, default: "false" }
         aria-label: { type: "string", required: false }
-        isPending: { type: "boolean", required: false, default: "false" }
-        description: { type: "ReactNode", required: false }
         isOptional: { type: "boolean", required: false }
         hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         isRequired: { type: "boolean", required: false, default: "false" }
         isInvalid: { type: "boolean", required: false }
@@ -1918,13 +1927,13 @@ x-kui:
         id: { type: "string", required: false }
         form: { type: "string", required: false }
         label: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
         name: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false, default: "false" }
         aria-label: { type: "string", required: false }
-        isPending: { type: "boolean", required: false, default: "false" }
-        description: { type: "ReactNode", required: false }
         isOptional: { type: "boolean", required: false }
         hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         warningMessage: { type: "ReactNode", required: false }
         isRequired: { type: "boolean", required: false, default: "false" }
@@ -2048,6 +2057,7 @@ x-kui:
       entry: "."
       source: "components/overlay/FormDialog.tsx"
       props: "FormDialogProps"
+      variants: "kind=form · kind=info"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -2059,8 +2069,16 @@ x-kui:
         children: { type: "ReactNode", required: true }
         footer: { type: "ReactNode", required: false }
         returnFocus: { type: "RefObject<HTMLElement | null>", required: false }
-        kind: { type: "\"form\"", required: false }
-        onSubmit: { type: "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>", required: false }
+        kind: { type: "\"form\" | \"info\"", required: false }
+        onSubmit: { type: "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>", required: true, only: "kind=form" }
+        isDirty: { type: "boolean", required: false, only: "kind=form" }
+        isPending: { type: "boolean", required: false, only: "kind=form" }
+        pendingLabel: { type: "string", required: false, only: "kind=form" }
+        spinnerPlacement: { type: "SpinnerPlacement", required: false, only: "kind=form" }
+        submitLabel: { type: "string", required: false, only: "kind=form" }
+        cancel: { type: "string", required: false, only: "kind=form" }
+        tone: { type: "\"primary\" | \"danger\"", required: false, only: "kind=form" }
+        error: { type: "DialogError | null", required: false, only: "kind=form" }
     FormFrame:
       entry: "."
       source: "components/input/FormFrame.tsx"
@@ -2069,8 +2087,8 @@ x-kui:
       attributes:
         id: { type: "string", required: false }
         ref: { type: "Ref<HTMLFormElement>", required: false, from: "@types/react" }
-        action: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "@types/react" }
         autoComplete: { type: "string", required: false, from: "@types/react" }
+        action: { type: "string | ((formData: FormData) => void | Promise<void>)", required: false, from: "@types/react" }
         onSubmit: { type: "SubmitEventHandler<HTMLFormElement>", required: false, from: "@types/react" }
         onReset: { type: "ReactEventHandler<HTMLFormElement>", required: false, from: "@types/react" }
         method: { type: "string", required: false, from: "@types/react" }
@@ -2133,13 +2151,13 @@ x-kui:
         tooltip: { type: "boolean", required: false, default: "true" }
         tooltipPlacement: { type: "TooltipPlacement", required: false }
         slot: { type: "string | null", required: false, from: "react-aria-components" }
+        isPending: { type: "boolean", required: false }
         type: { type: "\"button\" | \"submit\" | \"reset\"", required: false, from: "react-aria" }
         isDisabled: { type: "boolean", required: false, from: "react-aria" }
         onPress: { type: "((e: PressEvent) => void)", required: false, from: "@react-types/shared" }
         autoFocus: { type: "boolean", required: false, from: "@react-types/shared" }
         size: { type: "ButtonSize", required: false }
         tone: { type: "\"danger\"", required: false }
-        isPending: { type: "boolean", required: false }
         pendingLabel: { type: "string", required: false }
         ref: { type: "Ref<HTMLButtonElement>", required: false }
     InputGroup:
@@ -2466,6 +2484,31 @@ x-kui:
         id: { type: "string", required: false }
         items: { type: "readonly ReactNode[]", required: false }
         children: { type: "ReactNode", required: false }
+    OTPField:
+      entry: "."
+      source: "components/input/OTPField.tsx"
+      props: "OTPFieldProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        form: { type: "string", required: false }
+        label: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
+        name: { type: "string", required: false }
+        isDisabled: { type: "boolean", required: false, default: "false" }
+        aria-label: { type: "string", required: false }
+        isOptional: { type: "boolean", required: false }
+        hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
+        errorMessage: { type: "ReactNode", required: false }
+        isRequired: { type: "boolean", required: false, default: "false" }
+        isInvalid: { type: "boolean", required: false }
+        value: { type: "string", required: false }
+        defaultValue: { type: "string", required: false, default: "\"\"" }
+        onChange: { type: "(v: string) => void", required: false }
+        maxLength: { type: "number", required: false, default: "6" }
+        onComplete: { type: "(v: string) => void", required: false }
+        onBlur: { type: "() => void", required: false }
     PageHead:
       entry: "."
       source: "components/text/PageHead.tsx"
@@ -2528,13 +2571,13 @@ x-kui:
         id: { type: "string", required: false }
         form: { type: "string", required: false }
         label: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false }
         name: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false }
         aria-label: { type: "string", required: false }
-        isPending: { type: "boolean", required: false }
-        description: { type: "ReactNode", required: false }
         isOptional: { type: "boolean", required: false }
         hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         warningMessage: { type: "ReactNode", required: false }
         isRequired: { type: "boolean", required: false }
@@ -3375,13 +3418,13 @@ x-kui:
         id: { type: "string", required: false }
         form: { type: "string", required: false }
         label: { type: "ReactNode", required: false }
+        isPending: { type: "boolean", required: false, default: "false" }
         name: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false, default: "false" }
         aria-label: { type: "string", required: false }
-        isPending: { type: "boolean", required: false, default: "false" }
-        description: { type: "ReactNode", required: false }
         isOptional: { type: "boolean", required: false }
         hideRequiredMark: { type: "boolean", required: false }
+        description: { type: "ReactNode", required: false }
         errorMessage: { type: "ReactNode", required: false }
         warningMessage: { type: "ReactNode", required: false }
         isRequired: { type: "boolean", required: false, default: "false" }
@@ -3419,6 +3462,7 @@ x-kui:
       entry: "."
       source: "components/button/ToggleButton.tsx"
       props: "ToggleButtonProps"
+      variants: "isIconOnly=false · isIconOnly=true"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -3428,9 +3472,9 @@ x-kui:
         isDisabled: { type: "boolean", required: false }
         ref: { type: "Ref<HTMLButtonElement>", required: false }
         children: { type: "ReactNode", required: true }
-        startIcon: { type: "ReactNode", required: false }
-        isIconOnly: { type: "false", required: false, default: "false" }
-        label: { type: "undefined", required: false }
+        startIcon: { type: "ReactNode", required: false, only: "isIconOnly=false" }
+        isIconOnly: { type: "false | true", required: false, default: "false" }
+        label: { type: "string", required: true, only: "isIconOnly=true" }
     Tooltip:
       entry: "."
       source: "components/overlay/Tooltip.tsx"
@@ -3602,11 +3646,6 @@ x-kui:
       source: "components/behavior/use-reduced-motion.ts"
       signature: ["(ref: RefObject<HTMLElement | null>) => number"]
   functions:
-    OTPField:
-      entry: "."
-      source: "components/input/OTPField.tsx"
-      signature:
-        - "({ label, description, errorMessage, isRequired, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled, isPending, name, form, value, defaultValue, onChange, maxLength, onComplete, onBlur, id, ...rest }: OTPFieldProps) => JSX.Element"
     afterMenusClose:
       entry: "."
       source: "components/behavior/refocus.ts"

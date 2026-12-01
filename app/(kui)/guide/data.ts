@@ -399,7 +399,7 @@ export const CRITERIA_REFS: readonly {
   { file: "docs/업계-대조.md", line: "3", word: "Ant Design" },
   { file: "docs/업계-대조.md", line: "7", word: "세 곳 이상" },
   { file: "docs/업계-대조.md", line: "11-18", word: "스위치" },
-  { file: "scripts/contract-kui.mjs", line: "391-394", word: "ContextMenu" },
+  { file: "scripts/contract-kui.mjs", line: "497-500", word: "ContextMenu" },
   { file: "app/(kui)/parts/layers.ts", line: "1", word: "Atomic Design" },
   { file: "docs/decisions.md", line: "110", word: "역반영" },
   { file: "docs/팔레트.md", line: "56-58", word: "Radix Colors 3.0.0" },
@@ -414,7 +414,7 @@ export const CRITERIA_REFS: readonly {
   { file: "docs/명세/01-테마.md", line: "44", word: "overrides" },
   { file: "components/theme/generate.ts", line: "470-491", word: "4.5" },
   { file: "components/theme/create-theme.ts", line: "64-68", word: "allow" },
-  { file: "scripts/contract-kui.mjs", line: "348-361", word: "색 역할 이름" },
+  { file: "scripts/contract-kui.mjs", line: "454-467", word: "색 역할 이름" },
   { file: "scripts/check-theme.mjs", line: "1-2", word: "432색" },
 ]
 

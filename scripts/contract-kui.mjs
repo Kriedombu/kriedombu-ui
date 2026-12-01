@@ -129,26 +129,88 @@ function propsOf(sym, decl) {
   const out = {}
   if (fn?.parameters[0]?.type) out.props = flat(fn.parameters[0].type.getText())
   if (!param) return { ...out, attributes: {} }
-  const pType = checker.getTypeOfSymbolAtLocation(param, decl)
+  const pType = checker.getNonNullableType(
+    checker.getTypeOfSymbolAtLocation(param, decl)
+  )
   const defaults = defaultsOf(fn)
-  const attributes = {}
-  for (const prop of checker.getPropertiesOfType(pType)) {
+  // 갈래형(A | B — 공통 & (갈래 | 갈래)도 TS가 갈래의 합으로 편다) — getPropertiesOfType은 모든 갈래에 있는 속성만 준다(D5 찾은 것 3).
+  //   갈래마다 속성을 모은다: 타입 = 갈래마다 적힌 타입의 합 · 필수 = 있는 갈래에서 모두 필수 · 일부 갈래에만 있으면 only(그 갈래 이름).
+  //   갈래 이름 = 모든 갈래에 있고 갈래마다 리터럴 하나인 속성(판별 속성 — variant · kind · type · isIconOnly 꼴) = 값. 없으면 「갈래 n」
+  //   (react-docgen-typescript도 union 속성은 공통만 주는 것이 알려진 한계 — 그래서 갈래를 직접 편다)
+  const branches = pType.isUnion() ? pType.types : [pType]
+  const propsIn = branches.map((t) => checker.getPropertiesOfType(t))
+  const literal = (s) => {
+    const t = checker.getTypeOfSymbolAtLocation(s, decl)
+    const u = checker.getNonNullableType(t)
+    return u.isLiteral() || u.flags & ts.TypeFlags.BooleanLiteral
+      ? checker.typeToString(u, decl, FMT)
+      : null
+  }
+  const disc =
+    branches.length > 1
+      ? propsIn[0]
+          .map((p) => p.name)
+          .find((n) => {
+            const vals = propsIn.map((ps) => {
+              const s = ps.find((p) => p.name === n)
+              return s ? literal(s) : null
+            })
+            return vals.every(Boolean) && new Set(vals).size === vals.length
+          })
+      : undefined
+  const branchName = (i) => {
+    if (!disc) return `갈래 ${i + 1}`
+    const s = propsIn[i].find((p) => p.name === disc)
+    return `${disc}=${literal(s).replace(/^"(.*)"$/, "$1")}`
+  }
+  const typeText = (prop) => {
     const d = prop.declarations?.[0]
     const optional = (prop.flags & ts.SymbolFlags.Optional) !== 0
-    let t
-    if (d && !inNodeModules(d) && d.type) t = flat(d.type.getText())
-    else {
-      t = flat(
-        checker.typeToString(
-          checker.getTypeOfSymbolAtLocation(prop, decl),
-          decl,
-          FMT
-        )
+    if (d && !inNodeModules(d) && d.type) return flat(d.type.getText())
+    const t = flat(
+      checker.typeToString(
+        checker.getTypeOfSymbolAtLocation(prop, decl),
+        decl,
+        FMT
       )
-      if (optional) t = t.replace(/ \| undefined$/, "")
+    )
+    return optional ? t.replace(/ \| undefined$/, "") : t
+  }
+  const seen = new Map() // 이름 → { types: [], optional, in: [] }
+  propsIn.forEach((ps, i) => {
+    for (const prop of ps) {
+      // 「x?: undefined」는 그 갈래에서 못 쓴다는 뜻 — 없는 것으로 센다(ToggleButton 글 갈래의 label)
+      if (
+        branches.length > 1 &&
+        checker.getTypeOfSymbolAtLocation(prop, decl).flags &
+          ts.TypeFlags.Undefined
+      )
+        continue
+      const s =
+        seen.get(prop.name) ??
+        seen
+          .set(prop.name, { prop, types: [], optional: false, in: [] })
+          .get(prop.name)
+      const t = typeText(prop)
+      if (!s.types.includes(t)) s.types.push(t)
+      // 합칠 때 함수 타입은 괄호로 — 「(a) => void | (b) => void」가 갈래의 합으로 읽히게
+      if (prop.flags & ts.SymbolFlags.Optional) s.optional = true
+      s.in.push(i)
     }
-    const a = { type: t, required: !optional }
-    if (defaults.has(prop.name)) a.default = defaults.get(prop.name)
+  })
+  const attributes = {}
+  for (const [name, s] of seen) {
+    const d = s.prop.declarations?.[0]
+    const all = s.in.length === branches.length
+    const a = {
+      type:
+        s.types.length > 1
+          ? s.types.map((t) => (t.includes("=>") ? `(${t})` : t)).join(" | ")
+          : s.types[0],
+      required: !s.optional, // only가 있으면 「그 갈래에서」 필수
+    }
+    if (!all) a.only = s.in.map(branchName).join(" · ")
+    if (defaults.has(name)) a.default = defaults.get(name)
     if (d && inNodeModules(d)) {
       const m = d
         .getSourceFile()
@@ -157,13 +219,20 @@ function propsOf(sym, decl) {
         )
       if (m) a.from = m[1]
     }
-    attributes[prop.name] = a
+    attributes[name] = a
   }
-  // id · data-* · aria-* 같은 이름 틀(DomProps)
-  const pass = checker
-    .getIndexInfosOfType(pType)
-    .map((i) => flat(checker.typeToString(i.keyType, decl, FMT)))
-    .map((k) => k.replace(/^`(.*)\$\{string\}`$/, "$1*"))
+  if (disc) out.variants = branches.map((_, i) => branchName(i)).join(" · ")
+  // id · data-* · aria-* 같은 이름 틀(DomProps) — 갈래마다의 합
+  const pass = [
+    ...new Set(
+      branches.flatMap((t) =>
+        checker
+          .getIndexInfosOfType(t)
+          .map((i) => flat(checker.typeToString(i.keyType, decl, FMT)))
+          .map((k) => k.replace(/^`(.*)\$\{string\}`$/, "$1*"))
+      )
+    ),
+  ]
   if (pass.length) out.passthrough = pass.sort()
   // 붙은 부품(Object.assign) — Card.Header 같은 이름
   const parts = checker
@@ -183,6 +252,17 @@ const signatures = (sym, decl) =>
     .getTypeOfSymbolAtLocation(sym, decl)
     .getCallSignatures()
     .map((s) => flat(checker.signatureToString(s, decl, FMT)))
+
+// 부품 = 대문자로 시작하고 JSX(React 요소 · 노드 · 아무것도 안 그리면 null)를 돌려주는 것 — 이름 꼴만 보면 OTPField(대문자 둘)를 함수로 셌다(D5 찾은 것 4)
+const rendersJsx = (sym, decl) =>
+  checker
+    .getTypeOfSymbolAtLocation(sym, decl)
+    .getCallSignatures()
+    .some((s) =>
+      /^(?:JSX\.Element|Element|ReactElement|ReactNode|ReactPortal|null)\b/.test(
+        checker.typeToString(s.getReturnType(), decl, FMT)
+      )
+    )
 
 const KINDS = ["components", "hooks", "functions", "values", "types"]
 const entries = {}
@@ -221,7 +301,7 @@ for (const { key, src } of jsEntries) {
         source: file,
         signature: signatures(sym, decl),
       }
-    } else if (/^[A-Z][a-z]/.test(name) && callable) {
+    } else if (/^[A-Z]/.test(name) && callable && rendersJsx(sym, decl)) {
       e.components.push(name)
       components[name] = { entry: key, source: file, ...propsOf(sym, decl) }
     } else if (callable) {
@@ -249,10 +329,36 @@ for (const p of parts()) {
   const want = p.entry
     ? p.entry.split(" · ").map((e) => `.${e.slice("kriedombu-ui".length)}`)
     : null
-  for (const n of p.name
-    .split(" · ")
-    .map((x) => x.match(/^[A-Za-z_$][\w$]*/)?.[0])
-    .filter(Boolean)) {
+  // 이름 조각 — 「Cell*」은 앞이 같은 공개 이름 모두(CellText · CellLink …)
+  const idents = (s) =>
+    (s ?? "")
+      .split(" · ")
+      .map((x) => x.match(/^[A-Za-z_$][\w$]*\*?/)?.[0])
+      .filter(Boolean)
+      .flatMap((x) => {
+        if (!x.endsWith("*")) return [x]
+        const hit = [...owner.keys()].filter((k) =>
+          k.startsWith(x.slice(0, -1))
+        )
+        return hit.length ? hit : [x]
+      })
+  // 대장 이름이 공개 이름이 아니면(CharacterCount → TextArea showCount 꼴) 줄의 reach(닿는 이름)로 닿아야 한다 — 소리 없이 넘기지 않는다(D5 찾은 것 13)
+  const names = idents(p.name)
+  const hidden = names.filter((n) => !owner.has(n))
+  if (hidden.length && !p.reach)
+    fail.push(
+      `부품 목차 ${p.no} ${p.slug}의 ${hidden.join(" · ")}은 공개 이름이 아니다 — 내보내거나 대장 줄에 reach(닿는 공개 이름)를 적는다`
+    )
+  if (!hidden.length && p.reach)
+    fail.push(
+      `부품 목차 ${p.no} ${p.slug} — 이름이 모두 공개 이름인데 reach(${p.reach})가 있다(지운다)`
+    )
+  for (const n of idents(p.reach))
+    if (!owner.has(n))
+      fail.push(
+        `부품 목차 ${p.no} ${p.slug}의 reach ${n}이 공개 이름이 아니다(계약 entries)`
+      )
+  for (const n of [...names, ...idents(p.reach)]) {
     const at = owner.get(n)
     if (!at) continue
     if (want && !want.includes(at))
@@ -534,19 +640,64 @@ const summary = `진입점 ${Object.keys(entries).length}(${size}) · 부품 ${O
 if (process.argv.includes("--check")) {
   if (b < 0) fail.push("계약에 x-kui 절이 없다 — pnpm contract:kui")
   else if (now !== section) {
-    const have = new Set(now.split("\n"))
-    const want = new Set(section.split("\n"))
-    const list = (ls) =>
-      ls.length
-        ? ls
-            .slice(0, 20)
-            .map((l) => `    ${l}`)
-            .join("\n")
-        : "    (없음 — 줄의 차례나 겹친 줄이 다르다)"
+    // 줄 차례 diff — 앞뒤 같은 줄을 떼고 가운데를 LCS로 견준다. 줄마다 머리(절 · 부품 이름)를 붙여 어느 부품인지 보인다(D5 찾은 것 17)
+    const A = now.split("\n")
+    const B = section.split("\n")
+    let pre = 0
+    while (pre < A.length && pre < B.length && A[pre] === B[pre]) pre++
+    let suf = 0
+    while (
+      suf < A.length - pre &&
+      suf < B.length - pre &&
+      A[A.length - 1 - suf] === B[B.length - 1 - suf]
+    )
+      suf++
+    const a = A.slice(pre, A.length - suf)
+    const b = B.slice(pre, B.length - suf)
+    const head = (L, i) => {
+      const at = []
+      for (let k = i; k >= 0 && at.length < 2; k--) {
+        const l = L[k]
+        if (!at.length && /^ {4}[^\s-][^:]*:\s*$/.test(l))
+          at.push(l.trim().slice(0, -1))
+        if (/^ {2}[^\s-][^:]*:/.test(l) || /^\S[^:]*:/.test(l)) {
+          at.unshift(l.trim().replace(/:.*$/, ""))
+          break
+        }
+      }
+      return at.join(" > ")
+    }
+    const out = []
+    if (a.length * b.length <= 4_000_000) {
+      const n = a.length
+      const m = b.length
+      const L = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1))
+      for (let i = n - 1; i >= 0; i--)
+        for (let j = m - 1; j >= 0; j--)
+          L[i][j] =
+            a[i] === b[j]
+              ? L[i + 1][j + 1] + 1
+              : Math.max(L[i + 1][j], L[i][j + 1])
+      let i = 0
+      let j = 0
+      while (i < n || j < m) {
+        if (i < n && j < m && a[i] === b[j]) {
+          i++
+          j++
+        } else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) {
+          out.push(`  - [${head(A, pre + i)}] ${a[i].trim()}`)
+          i++
+        } else {
+          out.push(`  + [${head(B, pre + j)}] ${b[j].trim()}`)
+          j++
+        }
+      }
+    } else
+      out.push(
+        `  (바뀐 곳이 넓다 — 계약 ${pre + 1}줄부터: [${head(A, pre)}] ${A[pre]?.trim()} ↔ ${B[pre]?.trim()})`
+      )
     fail.push(
-      `계약의 x-kui · x-kui-tokens · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  계약에만:\n${list(
-        [...have].filter((l) => !want.has(l))
-      )}\n  코드에만:\n${list([...want].filter((l) => !have.has(l)))}`
+      `계약의 x-kui · x-kui-tokens · x-planned가 코드와 다르다 — 코드가 맞으면 pnpm contract:kui\n  (- 계약에만 · + 코드에만 · [절 > 부품])\n${out.slice(0, 30).join("\n")}${out.length > 30 ? `\n  … ${out.length - 30}줄 더` : ""}`
     )
   }
   if (fail.length) {
