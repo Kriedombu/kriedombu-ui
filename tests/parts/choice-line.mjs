@@ -18,6 +18,20 @@ const chips = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-chip-text`).allTextContents()
 const isFocus = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
+/** 칩 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 읽는 자리에서 빨강 */
+const chipsAre = (t, id, want) =>
+  t.page
+    .waitForFunction(
+      ([i, w]) =>
+        JSON.stringify(
+          [
+            ...document.querySelectorAll(`[data-testid="${i}"] .kui-chip-text`),
+          ].map((e) => e.textContent)
+        ) === JSON.stringify(w),
+      [id, want],
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
 const inside = (t, id) =>
   t.page.evaluate(
     (i) => Boolean(document.activeElement?.closest(`[data-testid="${i}"]`)),
@@ -512,15 +526,29 @@ const filterChips = {
         t.ok(await isFocus(t, "@search"), "다 풀면 검색 칸")
       },
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
-      await t.open()
+      // 견본 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 초점(두 그림 틀 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
+      await t.openHeld()
       await t.$(x("slow", 0)).dblclick()
       await t.$(x("slow", 0)).click()
       t.eq(await t.$("@slow-count").textContent(), "1", "한 번")
-      await t.wait(600)
+      await t.tick(600)
+      await chipsAre(t, "slow", ["분류: 박스"])
       t.eq(await chips(t, "slow"), ["분류: 박스"], "남은 칩")
       await t.$(x("slow", 0)).click()
-      await t.wait(700)
+      await t.tick(700)
+      await chipsAre(t, "slow", [])
       t.eq(await chips(t, "slow"), [], "다 풂")
+      // 그린 뒤의 초점 옮김(두 그림 틀)
+      await t.tick(50)
+      await t.page
+        .waitForFunction(
+          () =>
+            document.activeElement ===
+            document.querySelector('[data-testid="slow"] .kui-chips-result'),
+          null,
+          { timeout: WAIT_MS }
+        )
+        .catch(() => {})
       t.ok(
         await isFocus(t, '[data-testid="slow"] .kui-chips-result'),
         "결과 수 자리"

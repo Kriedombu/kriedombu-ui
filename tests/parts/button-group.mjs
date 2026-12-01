@@ -60,7 +60,8 @@ export default {
     },
     "처리 중 — 취소 잠김 · 주 단추 처리 중 · 링크 막힘 · 폭 그대로 · 끝나면 다시":
       async (t) => {
-        await t.open()
+        // 견본의 처리 흉내 1.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 링크가 열린다
+        await t.openHeld()
         const before = await kids(t, "pend")
         await t.$("@pend-save").click()
         await t.$("@pend-link").focus()
@@ -81,6 +82,7 @@ export default {
         t.eq(await t.$("@sent").textContent(), "1", "제출")
         t.eq(await t.$("@log").textContent(), "", "취소")
         t.ok(t.page.url().includes("/parts/button-group"), "링크")
+        await t.tick(1500)
         await t.page.waitForFunction(
           () =>
             !document
