@@ -10,7 +10,7 @@
 //      - 기준 그림이 캐시에 없음 → 「기준 그림 없음」(빨강 — 견줄 수 없다. `pnpm visual:restore`로 승인 판을 다시 찍어 캐시를 채운다)
 //      - 보임이 갈림(한쪽만 「안 보임」) → 넘음 · 목록에 없는 조각 → 「새 조각」 · 목록에 있는데 안 찍힘 → 「없어진 조각」(둘 다 빨강 — 승인하면 목록에 들어가고 빠진다)
 //   좁히기(한 명령이 길면 몫으로): PARTS=<slug,…> · VISUAL_PART=<k>/<n>(부품 쪽 목록의 토막) · THEME · WIDTH · RADIUS · COMBOS=<처음>-<끝>(16 조합 순서) ·
-//   VISUAL_JOBS=<n>(한 브라우저 안 동시 페이지 수 · 기본 1). 몫으로 돌리면 이번에 찍은 조합 × 쪽의 줄만 대조한다
+//   VISUAL_JOBS=<n>(한 브라우저 안 동시 페이지 수 · 기본 4). 몫으로 돌리면 이번에 찍은 조합 × 쪽의 줄만 대조한다
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual-<레포 경로 해시>)에 이번 그림(바뀐 것 · 새것 — VISUAL_KEEP=all이면 모두) · 차이 그림 · 결과.json을 남긴다 —
 //   돌 때마다 그 폴더를 비우므로 몫으로 나눠 돌리며 나중에 승인할 것은 몫마다 VISUAL_TMP를 달리 준다
 // - 실패(1): 넘음 · 기준 그림 없음 · 새 조각 · 없어진 조각 · 찍기 실패 · 페이지 오류 · 기준 목록 없음. 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
@@ -27,6 +27,7 @@ import { chromium } from "playwright"
 
 import { startServer } from "./lib/server.mjs"
 import {
+  JOBS,
   RUN_DIR,
   SHA_FILE,
   comboKey,
@@ -76,7 +77,7 @@ const 바뀐파일 = git("status", "--porcelain", "--untracked-files=no")
   .filter((l) => !l.endsWith(path.relative(process.cwd(), SHA_FILE)))
 const t0 = Date.now()
 console.log(
-  `그림 비교: 조합 ${list.length} · 부품 쪽 ${slugs.length} · 페이지 ${process.env.VISUAL_JOBS ?? 1} · 기준 줄 ${Object.keys(want).length}(${shaList ? `승인 판 ${shaList.판?.slice(0, 7)}` : "목록 없음"}) → ${RUN_DIR}`
+  `그림 비교: 조합 ${list.length} · 부품 쪽 ${slugs.length} · 페이지 ${JOBS} · 기준 줄 ${Object.keys(want).length}(${shaList ? `승인 판 ${shaList.판?.slice(0, 7)}` : "목록 없음"}) → ${RUN_DIR}`
 )
 
 const srv = await startServer("VISUAL_PORT")

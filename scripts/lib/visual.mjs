@@ -134,8 +134,9 @@ export function combos() {
 export const ALL_COMBOS =
   DENSITIES.length * THEMES.length * WIDTHS.length * RADII.length
 
-/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 1). 한 브라우저 안의 페이지들이 일감(조합 × 부품 쪽)을 나눠 맡는다 */
-export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 1) || 1)
+/** 한 프로세스에서 동시에 여는 페이지 수(VISUAL_JOBS · 기본 4). 한 브라우저 안의 페이지들이 일감(조합 × 부품 쪽)을 나눠 맡는다.
+ *  기본 4(D3 [권고]): 4페이지로 두 바퀴(10,976장 × 2)가 바이트까지 같았고 1페이지와 4페이지(78장)도 같았다 · 찍기 약 1,100초(1페이지는 약 2.4배 — 78장 26초 → 11초) */
+export const JOBS = Math.max(1, Number(process.env.VISUAL_JOBS ?? 4) || 1)
 
 /** 일감들을 n개 일꾼에게 차례로 나눠 돌린다(돌려받는 순서는 일감 순서) */
 export async function runPool(list, n, work) {
