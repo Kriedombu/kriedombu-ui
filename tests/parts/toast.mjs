@@ -6,25 +6,28 @@ import path from "node:path"
 
 import { startServer } from "../../scripts/lib/server.mjs"
 import { axe } from "../axe.mjs"
-import { hydratedPage } from "../lib.mjs"
+import { WAIT_MS, hydratedPage } from "../lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
 const LIVE = `${TOAST}:not([data-exiting])`
+const VISIBLE = `${LIVE}:not([data-hidden])`
+const TIMER = '[data-slot="toast-timer"]'
 
-/** 토스트마다 뜬 때와 닫히기 시작한 때를 쪽 안에서 적는다(움직임 줄이기는 바로 사라짐) */
+/** 토스트마다 뜬 때와 닫히기 시작한 때를 쪽 안에서 적는다(움직임 줄이기는 바로 사라짐) — 막대 시계를 쥐었으면(t.holdToasts) 쥔 시각으로 */
 const watch = (t) =>
   t.page.evaluate(() => {
     window.__log = {}
+    const now = () => window.__kuiToastNow ?? performance.now()
     const look = () => {
       const seen = new Set()
       for (const el of document.querySelectorAll('[data-slot="toast"]')) {
         const k = el.querySelector('[data-slot="toast-title"]').textContent
         seen.add(k)
-        const e = (window.__log[k] ??= { in: performance.now() })
-        if (el.hasAttribute("data-exiting")) e.out ??= performance.now()
+        const e = (window.__log[k] ??= { in: now() })
+        if (el.hasAttribute("data-exiting")) e.out ??= now()
       }
       for (const [k, e] of Object.entries(window.__log))
-        if (!seen.has(k)) e.out ??= performance.now()
+        if (!seen.has(k)) e.out ??= now()
     }
     new MutationObserver(look).observe(document.body, {
       subtree: true,
@@ -40,6 +43,67 @@ const life = (t, k) =>
     return e?.out ? e.out - e.in : null
   }, k)
 const count = (t, sel = LIVE) => t.page.locator(sel).count()
+/**
+ * 열고 알림 막대 시계를 쥔다(t.holdToasts) — 토스트 수명(막대 Web Animation 3초)의 「아직 · 이미」를 실제 시간(t.wait)으로 재지 않고
+ * t.toastTick(ms)로만 옮긴다. 부하에서 누름 · 읽기가 3초를 넘겨 토스트가 먼저 닫혔다(옛 꼴 SLOWMO=1000 · 막대 10배속 탐침에서 빨강)
+ */
+const openHeld = async (t, q) => {
+  await t.open(q)
+  await t.holdToasts()
+}
+/** 닫히는 중이 아니고 막대가 끝나지 않은 토스트 수 — 쥔 막대를 옮긴 바로 뒤의 「아직 남음」(닫힘은 onfinish 뒤 setTimeout 0이라 수만 세면 늦게 온다) */
+const stays = (t) =>
+  t.page.evaluate(
+    ([s, b]) =>
+      [...document.querySelectorAll(s)].filter(
+        (el) =>
+          !el
+            .querySelector(b)
+            ?.getAnimations()
+            .some((a) => a.playState === "finished")
+      ).length,
+    [LIVE, TIMER]
+  )
+/** 닫히는 중이 아닌 토스트가 n이 될 때까지(닫힘은 onfinish 뒤 setTimeout 0 · 나가는 움직임) — 조건으로 */
+const countIs = async (t, n, what) => {
+  await t.page
+    .waitForFunction(
+      ([s, x]) => document.querySelectorAll(s).length === x,
+      [LIVE, n],
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
+  t.eq(await count(t), n, what)
+}
+/** 그 이름의 토스트가 닫히기 시작할 때까지(watch의 out) — 조건으로 */
+const closed = (t, title) =>
+  t.page.waitForFunction((k) => window.__log[k]?.out != null, title, {
+    timeout: WAIT_MS,
+  })
+/** sel 토스트의 막대 시계가 모두 want(paused · running)가 될 때까지 — 부품 스스로의 멈춤 · 이어 감(Toaster sync의 pause · play) */
+const timersAre = async (t, want, sel, what) => {
+  const read = ([s, b]) =>
+    [...document.querySelectorAll(`${s} ${b}`)].map(
+      (el) => el.getAnimations()[0]?.playState ?? "없음"
+    )
+  await t.page
+    .waitForFunction(
+      ([s, b, w]) => {
+        const xs = [...document.querySelectorAll(`${s} ${b}`)].map(
+          (el) => el.getAnimations()[0]?.playState
+        )
+        return xs.length > 0 && xs.every((x) => x === w)
+      },
+      [sel, TIMER, want],
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
+  const xs = await t.page.evaluate(read, [sel, TIMER])
+  t.ok(
+    xs.length > 0 && xs.every((x) => x === want),
+    `${what}: ${xs.join(" · ")}`
+  )
+}
 const away = async (t) => {
   await t.page.mouse.move(5, 5)
 }
@@ -67,13 +131,20 @@ const settle = async (t) => {
 const closesIn = (key, title, extra) =>
   Object.assign(
     async (t) => {
-      await t.open()
+      await openHeld(t)
       await watch(t)
       await press(t, key)
-      await t.wait(2500)
-      t.eq(await life(t, title), null, "2.5초에는 남음")
-      await t.wait(1000)
+      await t.toastTick(2800)
+      t.eq([await life(t, title), await stays(t)], [null, 1], "2.8초에는 남음")
+      await t.toastTick(400)
+      await closed(t, title)
       t.near(await life(t, title), 3000, 200, `${title} 떠 있던 시간`)
+      await t.page.waitForFunction(
+        () =>
+          document.querySelector('[data-testid="closed"]').textContent !== "0",
+        null,
+        { timeout: WAIT_MS }
+      )
       t.eq(await t.$("@closed").textContent(), "1", "onClose 한 번")
     },
     { ...extra }
@@ -154,10 +225,10 @@ export default [
       },
       "남은 시간 막대 — 3px 강조색 · 왼쪽 축으로 줄어듦 · 위험에는 없음":
         async (t) => {
-          await t.open({ theme: "web" })
+          await openHeld(t, { theme: "web" })
           await press(t, "@success")
-          await t.wait(600)
-          const b = '[data-slot="toast-timer"]'
+          await t.toastTick(600)
+          const b = TIMER
           t.eq(await t.css(b, "height"), "3px", "높이")
           t.eq(
             await t.css(b, "background-color"),
@@ -171,7 +242,7 @@ export default [
           const x = async () =>
             parseFloat((await t.css(b, "transform")).split("(")[1])
           const a1 = await x()
-          await t.wait(500)
+          await t.toastTick(500)
           const a2 = await x()
           t.ok(a1 < 1 && a2 < a1 - 0.1, `줄어듦 ${a1} → ${a2}`)
           t.eq(
@@ -198,17 +269,20 @@ export default [
       "링크가 있어도 3초": closesIn("@link", "장바구니에 담았습니다"),
       "움직임 줄이기 — 막대는 멈춰 보이고 같은 때 닫힘": Object.assign(
         async (t) => {
-          await t.open()
+          await openHeld(t)
           await watch(t)
           await press(t, "@success")
-          await t.wait(1500)
+          await t.toastTick(1500)
+          t.eq(await t.css(TIMER, "transform"), "none", "막대 그대로")
+          t.eq(await stays(t), 1, "1.5초에는 남음")
+          await t.toastTick(1300)
           t.eq(
-            await t.css('[data-slot="toast-timer"]', "transform"),
-            "none",
-            "막대 그대로"
+            [await life(t, "저장했습니다"), await stays(t)],
+            [null, 1],
+            "2.8초에는 남음"
           )
-          t.eq(await count(t), 1, "1.5초에는 남음")
-          await t.wait(2000)
+          await t.toastTick(400)
+          await closed(t, "저장했습니다")
           t.near(await life(t, "저장했습니다"), 3000, 200, "떠 있던 시간")
         },
         { context: { reducedMotion: "reduce" } }
@@ -224,38 +298,43 @@ export default [
         t.eq(await t.$("@closed").textContent(), "1", "onClose 한 번")
       },
       "올리면 멈추고 떼면 남은 시간부터 · 보이는 것 모두 멈춤": async (t) => {
-        await t.open()
+        await openHeld(t)
         await watch(t)
         await press(t, "@success")
         await press(t, "@info")
-        await t.wait(900)
+        await t.toastTick(900)
         await t.$(`${TOAST}[data-frontmost]`).hover()
-        await t.wait(5000)
-        t.eq(await count(t), 2, "5초 머무는 동안 둘 다 남음")
+        await timersAre(t, "paused", VISIBLE, "올리면 보이는 것 모두 멈춤")
+        await t.toastTick(5000)
+        t.eq(await stays(t), 2, "5초 머무는 동안 둘 다 남음")
         await away(t)
-        await t.wait(1200)
-        t.eq(await count(t), 2, "떼고 1.2초 — 남은 시간이 남아 있음")
-        await t.wait(1800)
-        t.eq(await count(t), 0, "남은 약 2초 뒤 닫힘")
+        await timersAre(t, "running", LIVE, "떼면 이어 감")
+        await t.toastTick(1200)
+        t.eq(await stays(t), 2, "떼고 1.2초 — 남은 시간이 남아 있음")
+        await t.toastTick(1800)
+        await countIs(t, 0, "남은 약 2초 뒤 닫힘")
       },
       "초점이 안이면 멈추고 나가면 이어 감": async (t) => {
-        await t.open()
+        await openHeld(t)
         await watch(t)
         await t.$("@link").focus()
         await t.page.keyboard.press("Enter")
-        await t.wait(500)
+        await settle(t)
+        await t.toastTick(500)
         await t.page.keyboard.press("F6")
-        await t.wait(4500)
-        t.eq(await count(t), 1, "초점이 든 동안 남음")
+        await timersAre(t, "paused", LIVE, "초점이 들면 멈춤")
+        await t.toastTick(4500)
+        t.eq(await stays(t), 1, "초점이 든 동안 남음")
         await t.page.keyboard.press("Escape")
-        await t.wait(3200)
-        t.eq(await count(t), 0, "나간 뒤 닫힘")
+        await timersAre(t, "running", LIVE, "나가면 이어 감")
+        await t.toastTick(3200)
+        await countIs(t, 0, "나간 뒤 닫힘")
       },
       "창이 숨으면 멈추고 돌아오면 남은 시간부터": async (t) => {
-        await t.open()
+        await openHeld(t)
         await watch(t)
         await press(t, "@success")
-        await t.wait(1800)
+        await t.toastTick(1800)
         const hide = (v) =>
           t.page.evaluate((x) => {
             Object.defineProperty(document, "visibilityState", {
@@ -271,16 +350,17 @@ export default [
           ),
           "data-page-hidden"
         )
-        await t.wait(4000)
-        t.eq(await count(t), 1, "숨은 동안 남음")
+        await t.toastTick(4000)
+        t.eq(await stays(t), 1, "숨은 동안 남음")
         await hide("visible")
-        await t.wait(1900)
-        t.eq(await count(t), 0, "돌아온 뒤 남은 약 1초")
+        await t.toastTick(1900)
+        await countIs(t, 0, "돌아온 뒤 남은 약 1초")
       },
       "마우스로 누른 뒤 — 초점이 남지 않고 닫힘": async (t) => {
-        await t.open()
+        await openHeld(t)
         await press(t, "@success")
-        await t.wait(400)
+        await settle(t)
+        await t.toastTick(400)
         await t.$(".kui-toast-title").click()
         await away(t)
         await t.wait(100)
@@ -291,14 +371,16 @@ export default [
           false,
           "안에 초점 없음"
         )
-        await t.wait(3300)
-        t.eq(await count(t), 0, "닫힘")
+        await timersAre(t, "running", LIVE, "다시 감")
+        await t.toastTick(3300)
+        await countIs(t, 0, "닫힘")
       },
       "터치로 누른 뒤 — 초점이 남지 않고 닫힘": Object.assign(
         async (t) => {
-          await t.open()
+          await openHeld(t)
           await t.$("@success").tap()
-          await t.wait(400)
+          await settle(t)
+          await t.toastTick(400)
           await t.$(".kui-toast-title").tap()
           await t.wait(150)
           t.eq(
@@ -308,8 +390,9 @@ export default [
             false,
             "안에 초점 없음"
           )
-          await t.wait(3300)
-          t.eq(await count(t), 0, "닫힘")
+          await timersAre(t, "running", LIVE, "다시 감")
+          await t.toastTick(3300)
+          await countIs(t, 0, "닫힘")
         },
         { context: { hasTouch: true } }
       ),
@@ -444,8 +527,8 @@ export default [
       "보이는 수 — card 1 · 3 · 4 · 100, 성공 100은 3초 뒤 모두 닫힘": async (
         t
       ) => {
-        await t.open()
-        const seen = () => count(t, `${LIVE}:not([data-hidden])`)
+        await openHeld(t)
+        const seen = () => count(t, VISIBLE)
         await press(t, "@success")
         await t.wait(300)
         t.eq(await seen(), 1, "하나")
@@ -465,18 +548,25 @@ export default [
         await press(t, "@burst-100")
         await t.wait(300)
         t.eq(await seen(), 3, "백 — 셋만 보임")
-        await t.wait(4200)
-        t.eq(await count(t), 0, "백이 모두 닫힘")
+        await t.toastTick(4200)
+        await countIs(t, 0, "백이 모두 닫힘")
       },
       "넘쳐서 숨은 것은 올려도 시간이 감": async (t) => {
-        await t.open()
+        await openHeld(t)
         await watch(t)
         await t.$("@hidden-run").click()
-        await t.wait(300)
+        await settle(t)
+        await t.toastTick(300)
         await t.$(`${TOAST}[data-frontmost]`).hover()
-        await t.wait(2200)
+        await timersAre(t, "paused", VISIBLE, "보이는 것은 멈춤")
+        await t.toastTick(2200)
+        await closed(t, "가려진 알림")
         t.ok((await life(t, "가려진 알림")) !== null, "가려진 것은 닫힘")
-        t.eq(await life(t, "보이는 알림 3"), null, "보이는 것은 남음")
+        t.eq(
+          [await life(t, "보이는 알림 3"), await stays(t)],
+          [null, 3],
+          "보이는 것은 남음"
+        )
       },
       "실패가 자리를 채우면 자리를 하나 더": async (t) => {
         await t.open()
@@ -495,10 +585,10 @@ export default [
       "같은 틱에 여럿 — 자기 시간 · 링크 · 종류를 지님 · 한 자리": async (
         t
       ) => {
-        await t.open()
+        await openHeld(t)
         await watch(t)
         await press(t, "@mixed")
-        await t.wait(300)
+        await settle(t)
         t.eq(await count(t, '[data-slot="toast-region"]'), 1, "자리 하나")
         t.eq(
           await t.page
@@ -516,8 +606,24 @@ export default [
           ],
           "종류 · 링크"
         )
-        await t.wait(3200)
+        // 쥔 막대 시각으로 경계 앞 · 뒤(±250)를 차례로 — 앞에서는 남고 뒤까지는 닫힘
+        await t.toastTick(750)
+        t.eq(
+          [await life(t, "짧은 알림"), await stays(t)],
+          [null, 3],
+          "1초 − 0.25에는 남음"
+        )
+        await t.toastTick(500)
+        await closed(t, "짧은 알림")
         t.near(await life(t, "짧은 알림"), 1000, 250, "1초")
+        await t.toastTick(1000)
+        t.eq(
+          [await life(t, "긴 알림"), await stays(t)],
+          [null, 2],
+          "2.5초 − 0.25에는 남음"
+        )
+        await t.toastTick(500)
+        await closed(t, "긴 알림")
         t.near(await life(t, "긴 알림"), 2500, 250, "2.5초")
         t.eq(await life(t, "링크 알림"), null, "60초는 남음")
       },
@@ -677,7 +783,7 @@ export default [
       },
       "pill — 위 가운데 · 최소 40 · 둘까지 · 제목은 본문색 · 아이콘만 종류 색":
         async (t) => {
-          await t.open({ theme: "web", look: "pill" })
+          await openHeld(t, { theme: "web", look: "pill" })
           await press(t, "@success")
           await settle(t)
           const p = await t.rect(".kui-toast-pill")
@@ -732,7 +838,7 @@ export default [
           )
         },
       "pill — 옆 빈 자리는 누름을 막지 않음 · 올리면 멈춤": async (t) => {
-        await t.open({ look: "pill" })
+        await openHeld(t, { look: "pill" })
         await watch(t)
         await press(t, "@success")
         await settle(t)
@@ -749,11 +855,13 @@ export default [
           "옆 빈 자리"
         )
         await t.$(".kui-toast-title").hover()
-        await t.wait(4000)
-        t.eq(await count(t), 1, "올린 동안 남음")
+        await timersAre(t, "paused", LIVE, "올리면 멈춤")
+        await t.toastTick(4000)
+        t.eq(await stays(t), 1, "올린 동안 남음")
         await away(t)
-        await t.wait(3000)
-        t.eq(await count(t), 0, "뗀 뒤 닫힘")
+        await timersAre(t, "running", LIVE, "떼면 이어 감")
+        await t.toastTick(3000)
+        await countIs(t, 0, "뗀 뒤 닫힘")
       },
       "아래 막대만큼 올라감 · 맨 위로가 비킬 높이를 적음": async (t) => {
         await t.open()
@@ -782,7 +890,7 @@ export default [
       "강제 색 — 테두리 · 막대 · 글이 보임": Object.assign(
         async (t) => {
           if (t.engine !== "chromium") return
-          await t.open()
+          await openHeld(t)
           await press(t, "@success")
           await settle(t)
           t.eq(await t.css(TOAST, "border-top-width"), "1px", "테두리")

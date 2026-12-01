@@ -359,6 +359,44 @@ export const untouched = (page) =>
       )
   )
 
+/**
+ * 알림(64 Toast)의 남은 시간을 시험이 쥔다 — 토스트 수명은 setTimeout이 아니라 남은 시간 막대의 Web Animation이라
+ * (components/notice/Toaster.tsx Timer — onfinish가 닫는다) page.clock(t.openHeld) 밖이다. 실제 시간(t.wait)으로 「아직 · 이미」를 재면
+ * 부하에서 시험 쪽 시간이 늘어 3초를 넘긴다(옛 꼴 SLOWMO=1000 · 막대 10배속 탐침에서 빨강 2026-12-02).
+ * 쥐면 막대 움직임의 재생 속도를 0으로 둔다(playbackRate 0 — playState는 그대로라 부품 스스로의 멈춤 · 이어 감(pause · play)이 그대로 보인다).
+ * 쥔 뒤 새로 뜨는 토스트도 쥔다(쪽의 Element.animate를 감싼다 — 새로 열면 다시 쥔다). 근거: Web Animations playbackRate · currentTime ·
+ * finish(https://developer.mozilla.org/en-US/docs/Web/API/Animation)
+ */
+const TOAST_TIMER = '[data-slot="toast-timer"]'
+const holdToastsInPage = (sel) => {
+  const isTimer = (a) => a.effect?.target?.matches?.(sel)
+  if (!window.__kuiToastHeld) {
+    window.__kuiToastHeld = true
+    window.__kuiToastNow = 0
+    const real = Element.prototype.animate
+    Element.prototype.animate = function (...args) {
+      const a = real.apply(this, args)
+      if (this.matches?.(sel)) a.playbackRate = 0
+      return a
+    }
+  }
+  for (const a of document.getAnimations())
+    if (isTimer(a) && a.playState !== "finished") a.playbackRate = 0
+}
+/** 쥔 막대를 ms 옮긴다 — 부품이 멈추지 않은(running) 것만. 끝에 닿은 것은 속도를 되돌려 끝낸다(onfinish가 닫는다). 쥔 시각(__kuiToastNow)을 돌려준다 */
+const tickToastsInPage = ([sel, ms]) => {
+  window.__kuiToastNow += ms
+  for (const a of document.getAnimations()) {
+    if (!a.effect?.target?.matches?.(sel) || a.playState !== "running") continue
+    const at = Number(a.currentTime) + ms
+    if (at >= a.effect.getComputedTiming().endTime) {
+      a.playbackRate = 1
+      a.finish()
+    } else a.currentTime = at
+  }
+  return window.__kuiToastNow
+}
+
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   const at = path ?? `/parts/${slug}`
@@ -453,6 +491,10 @@ export function tools({ page, engine, base, slug, path }) {
     },
     /** 쥔 시계를 ms만큼 옮긴다(그 사이 타이머가 차례로 돈다 — page.clock.runFor) */
     tick: (ms) => page.clock.runFor(ms),
+    /** 알림 막대 시계를 쥔다(holdToastsInPage) — 연 뒤 · 띄우기 전에 */
+    holdToasts: () => page.evaluate(holdToastsInPage, TOAST_TIMER),
+    /** 쥔 알림 막대를 ms 옮긴다(tickToastsInPage) — 닫힘(onfinish 뒤 setTimeout 0 · 나가는 움직임)은 조건으로 기다린다 */
+    toastTick: (ms) => page.evaluate(tickToastsInPage, [TOAST_TIMER, ms]),
     hydrated: (timeout) => hydratedPage(page, timeout),
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {
