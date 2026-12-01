@@ -3,6 +3,7 @@
 //   ① 두 곳 모두 기대대로인가 ② 보기마다의 실제 값이 두 곳에서 같은가(다르면 결함)를 본다. 빈 앱은 원문 자리인 W4a
 // 먼저: `pnpm build:review`(사본) · `pnpm pkg:app`(묶음 — KUI_PACK_DIR)
 // 환경: SOURCES=copy,pack(기본 둘) · ENGINES=chromium,firefox,webkit · ONLY=button,toast(부품 쪽) · PART=1/3(부품 몫) · GREP=정규식(줄 id · 요청)
+//       REPEAT=n(고른 줄 n벌 — 부하 반복 · 둘째 벌부터 키에 「#k」)
 //       PARTS_CONCURRENCY(기본 2 — 결정 93 · 94) · KUI_BASE=주소(이미 떠 있는 서버를 잴 때 — 한 곳만)
 import { execFileSync } from "node:child_process"
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -165,15 +166,22 @@ const results = {}
 const failures = []
 try {
   for (const e of engines) {
+    // REPEAT=n — 고른 줄을 n벌 함께 돈다(고친 줄을 부하를 건 채 되풀이 — 동시 수는 PARTS_CONCURRENCY · 명령 하나 안에서).
+    // 첫 벌의 키는 그대로(사본 ↔ 묶음 맞대기) · 둘째 벌부터 「#k」
+    const tasks = rows.flatMap((row) =>
+      Array.from({ length: Number(process.env.REPEAT ?? 1) }, (_, k) => ({
+        row,
+        key: `${e} · ${row.id}${k ? `#${k + 1}` : ""}`,
+      }))
+    )
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
         const browser = await ENGINES[e].launch(launchOpts())
-        while (next < rows.length) {
-          const row = rows[next++]
+        while (next < tasks.length) {
+          const { row, key } = tasks[next++]
           const spec = row.시험
           if (spec.엔진 && !spec.엔진.includes(e)) continue
-          const key = `${e} · ${row.id}`
           try {
             // 판정 줄 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 안쪽 기다림이 풀리지 않아도 그 줄 이름으로 빨강
             // 이름에 기준 주소를 넣지 않는다 — 실패 글이 보기 값(seen)이 되어 사본 ↔ 묶음을 맞대므로
