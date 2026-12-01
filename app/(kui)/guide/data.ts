@@ -186,8 +186,8 @@ export const INSTALL: readonly {
       "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · 코드 예가 부르는 그림 · 글꼴 · Tailwind PostCSS",
     kind: "sh",
     lang: "bash",
-    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. Node도 시험한 판(24 — package.json engines)으로 적었습니다 — 다른 판은 시험하지 않았고, pnpm은 판이 다르면 경고만 냅니다. lucide-react(그림) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 부르지 못합니다). 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
-    code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
+    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. Node도 시험한 판(24 — package.json engines)으로 적었습니다 — 다른 판은 시험하지 않았고, pnpm은 판이 다르면 경고만 냅니다. lucide-react(그림) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 부르지 못합니다). 패키지는 비공개 GitHub 레포의 판 태그(빌드된 묶음만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 판마다 바뀐 것은 CHANGELOG.md에 있습니다. 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
+    code: `pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.1.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3`,
   },
   {

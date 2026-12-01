@@ -1,5 +1,5 @@
 // 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 묶음(tgz)을 새로 만들어 임시 폴더에 풀고 잰다(레포의 dist가 아니라 나가는 것을)
-//  ① 묶음에 든 파일 = package.json · README.md · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
+//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록 — Changesets) · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
 //  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 견본 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
 //  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
 //  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · app-common/index.ts · app-common/next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
@@ -73,7 +73,7 @@ try {
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|bin\/kriedombu-ui\.mjs|dist\/.+\.(js|d\.ts|css|json))$/
+    /^(package\.json|README\.md|CHANGELOG\.md|bin\/kriedombu-ui\.mjs|dist\/.+\.(js|d\.ts|css|json))$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
@@ -111,6 +111,7 @@ try {
     "dist/theme/index.js",
     "dist/styles.css",
     "bin/kriedombu-ui.mjs",
+    "CHANGELOG.md",
   ])
     if (!files.includes(need)) fail.push(`묶음에 없다 — ${need}`)
 

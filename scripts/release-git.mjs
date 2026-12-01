@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// 판 내기(D7) — 묶음(`pnpm pack` 결과)만 담은 커밋을 `release` 줄기에 쌓고 `v<판>` 태그를 붙인다.
+// 앱은 `pnpm add github:Kriedombu/kriedombu-ui#v<판>`으로 설치한다 — 태그 커밋에 빌드된 dist가 들어 있어
+// 설치할 때 이 레포의 개발 도구(Next · Playwright …)를 받거나 빌드하지 않는다(비공개 git 레포를 패키지로 나누는 흔한 꼴 —
+// cloudfour 「How to Distribute a Pattern Library as an npm Package from a Private Git Repo」 · npm 문서 「scripts」의 git 의존성).
+// 묶음 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
+//
+// 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`
+// 지키는 것: 작업 트리 깨끗 · master · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
+
+const root = path.resolve(import.meta.dirname, "..")
+const push = process.argv.includes("--push")
+const sh = (cmd, args, o = {}) =>
+  execFileSync(cmd, args, {
+    cwd: root,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    ...o,
+  }).trim()
+const git = (args, o) => sh("git", args, o)
+const die = (m) => {
+  console.error(`판 내기 실패 — ${m}`)
+  process.exit(1)
+}
+
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
+const tag = `v${pkg.version}`
+if (git(["status", "--porcelain"])) die("작업 트리가 깨끗하지 않다(커밋 뒤에)")
+if (git(["branch", "--show-current"]) !== "master") die("master에서만")
+if (git(["tag", "--list", tag])) die(`${tag}가 이미 있다(이 컴퓨터)`)
+if (git(["ls-remote", "--tags", "origin", `refs/tags/${tag}`]))
+  die(`${tag}가 이미 있다(원격)`)
+const head = git(["rev-parse", "--short", "HEAD"])
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kui-release-"))
+const wt = path.join(tmp, "wt")
+try {
+  // ① 묶음 — prepack이 dist를 다시 만들고 .pnpmfile.mjs가 package.json을 줄인다
+  sh("pnpm", ["pack", "--pack-destination", tmp], { stdio: "pipe" })
+  const tgz = fs.readdirSync(tmp).find((f) => f.endsWith(".tgz"))
+  if (!tgz) die("묶음 tgz가 없다")
+  sh("tar", ["-xzf", path.join(tmp, tgz), "-C", tmp])
+  const pack = path.join(tmp, "package")
+  const walk = (d) =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+      const p = path.join(d, e.name)
+      return e.isDirectory() ? walk(p) : [path.relative(pack, p)]
+    })
+  const files = walk(pack).sort()
+
+  // ② release 줄기 — 있으면 그 끝에 잇고(원격 것을 먼저 받음), 없으면 뿌리 없는 줄기로 시작
+  let base = ""
+  try {
+    git(["fetch", "origin", "release:release"])
+  } catch {
+    /* 원격에 아직 없음 */
+  }
+  try {
+    base = git(["rev-parse", "--verify", "release"])
+  } catch {
+    /* 첫 판 */
+  }
+  if (base) git(["worktree", "add", wt, "release"])
+  else {
+    git(["worktree", "add", "--detach", wt])
+    git(["checkout", "--orphan", "release"], { cwd: wt })
+  }
+  git(["rm", "-rfq", "--ignore-unmatch", "."], { cwd: wt })
+  for (const f of files) {
+    fs.mkdirSync(path.dirname(path.join(wt, f)), { recursive: true })
+    fs.copyFileSync(path.join(pack, f), path.join(wt, f))
+  }
+  git(["add", "-A"], { cwd: wt })
+  git(
+    [
+      "commit",
+      "-q",
+      "-m",
+      `release: ${pkg.name} ${tag}\n\n묶음(pnpm pack)만 — master ${head}에서 만듦 · scripts/release-git.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
+    ],
+    { cwd: wt }
+  )
+  git(["tag", "-a", tag, "-m", `${pkg.name} ${tag} (master ${head})`], {
+    cwd: wt,
+  })
+
+  // ③ 확인 — 태그 트리의 파일 목록 · 내용이 묶음과 같은가
+  const inTag = git(["ls-tree", "-r", "--name-only", tag]).split("\n").sort()
+  if (JSON.stringify(inTag) !== JSON.stringify(files))
+    die(`태그 트리 ≠ 묶음(${inTag.length} ↔ ${files.length})`)
+  for (const f of files) {
+    const a = execFileSync("git", ["show", `${tag}:${f}`], { cwd: root })
+    if (!a.equals(fs.readFileSync(path.join(pack, f))))
+      die(`태그의 ${f}가 묶음과 다르다`)
+  }
+  console.log(
+    `판 만듦 — ${tag} · release ${git(["rev-parse", "--short", "release"])} · 파일 ${files.length}(묶음과 바이트까지 같음) · master ${head}`
+  )
+  if (push) {
+    git(["push", "origin", "release"])
+    git(["push", "origin", tag])
+    console.log(
+      `올림 — origin release · ${tag}. 앱: pnpm add github:Kriedombu/${pkg.name}#${tag}`
+    )
+  } else
+    console.log(
+      `올리려면: git push origin release ${tag} (또는 처음부터 pnpm release --push)`
+    )
+} finally {
+  try {
+    git(["worktree", "remove", "--force", wt])
+  } catch {
+    /* 못 만들었으면 없음 */
+  }
+  fs.rmSync(tmp, { recursive: true, force: true })
+}
