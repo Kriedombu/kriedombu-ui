@@ -125,8 +125,7 @@ export function SearchField({
   )
   return (
     <form
-      {...domProps(rest)}
-      data-slot="search-field"
+      {...domProps(rest, "search-field")}
       data-layout={layout}
       data-disabled={isDisabled || undefined}
       role="search"

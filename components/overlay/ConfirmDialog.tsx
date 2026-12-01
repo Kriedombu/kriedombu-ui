@@ -372,8 +372,7 @@ export function ConfirmInner({
           className="kui-dialog-container"
         >
           <AlertDialog.Dialog
-            {...domProps(props)}
-            data-slot="confirm-dialog"
+            {...domProps(props, "confirm-dialog")}
             // alertdialog는 설명이 있어야 한다(APG) — 본문이 없으면 숨은 한 줄(Content)
             aria-describedby={bodyId}
             className="kui-dialog"

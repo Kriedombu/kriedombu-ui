@@ -613,9 +613,8 @@ export function DataTableView({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "data-table")}
       ref={root}
-      data-slot="data-table"
       data-variant={variant}
       data-narrow={narrow}
       data-has-pin={hasPin ? "" : undefined}

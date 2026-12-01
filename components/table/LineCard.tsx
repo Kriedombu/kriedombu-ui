@@ -133,9 +133,8 @@ export function LineCardList({
       : ""
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "line-card-list")}
       ref={root}
-      data-slot="line-card-list"
       className="kui-lines-box"
     >
       {/* 알림 글은 늘 있고 단추는 그 밖(살아 있는 영역에 누를 것을 넣지 않는다) */}
@@ -218,8 +217,7 @@ export function LineCard({
   const bad = notice?.tone === "danger" || Boolean(error) || c?.failed
   return (
     <li
-      {...domProps(rest)}
-      data-slot="line-card"
+      {...domProps(rest, "line-card")}
       data-line={c?.line.id}
       data-bad={bad ? "" : undefined}
       className="kui-line"

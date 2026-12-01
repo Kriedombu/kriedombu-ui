@@ -1,5 +1,5 @@
 // 부품마다의 시험 — tests/parts/*.mjs를 세 엔진에서 돈다. 검토 빌드 뒤에(`pnpm build:review`)
-// 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3(부품 몫) · TPART=1/3(시험 줄 몫) · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
+// 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3(부품 몫) · TPART=1/3(시험 줄 몫) · GREP=정규식(시험 줄 이름) · REPEAT=n(고른 줄 n벌 — 부하 반복) · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
 import { readdirSync } from "node:fs"
 import path from "node:path"
 import { chromium, firefox, webkit } from "playwright"
@@ -68,6 +68,10 @@ try {
       // GREP=정규식 — 이름이 맞는 시험 줄만(위반 주입 때 그 줄만 다시 잰다)
       .filter(
         (x) => !process.env.GREP || new RegExp(process.env.GREP).test(x.name)
+      )
+      // REPEAT=n — 고른 줄을 n벌 함께 돈다(새 시험 · 고친 시험을 부하를 건 채 되풀이 — 동시 수는 PARTS_CONCURRENCY · 명령 하나 안에서)
+      .flatMap((x) =>
+        Array.from({ length: Number(process.env.REPEAT ?? 1) }, () => x)
       )
     let next = 0
     await Promise.all(

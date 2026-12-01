@@ -17,8 +17,7 @@ export function Divider({
   ...rest
 }: DividerProps) {
   const own = {
-    ...domProps(rest),
-    "data-slot": "divider",
+    ...domProps(rest, "divider"),
     "data-orientation": orientation,
     className: "kui-divider",
   }

@@ -186,7 +186,7 @@ export function Gallery({
 
   if (n <= 1)
     return (
-      <div {...domProps(rest)} data-slot="gallery" className="kui-gallery">
+      <div {...domProps(rest, "gallery")} className="kui-gallery">
         <Photo
           src={images[0]?.large ?? null}
           alt={label}
@@ -209,8 +209,7 @@ export function Gallery({
 
   return (
     <section
-      {...domProps(rest)}
-      data-slot="gallery"
+      {...domProps(rest, "gallery")}
       aria-roledescription={copy.gallery.carousel}
       aria-label={copy.gallery.label(label)}
       data-at={at + 1}

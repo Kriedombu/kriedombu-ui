@@ -40,8 +40,7 @@ export function FormFrame({
   const inherited = useRequiredMark()
   return (
     <form
-      {...domProps(rest)}
-      data-slot="form-frame"
+      {...domProps(rest, "form-frame")}
       className="kui-form"
       noValidate
       ref={ref}
@@ -84,11 +83,7 @@ export function FormSection({
   const inherited = useRequiredMark()
   const Heading = `h${headingLevel}` as const
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="form-section"
-      className="kui-form-section"
-    >
+    <div {...domProps(rest, "form-section")} className="kui-form-section">
       {title && <Heading className="kui-form-title">{title}</Heading>}
       {description && <p className="kui-form-text">{description}</p>}
       <RequiredMarkProvider value={requiredMark ?? inherited}>

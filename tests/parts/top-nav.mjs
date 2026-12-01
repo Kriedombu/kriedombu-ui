@@ -5,7 +5,8 @@ import { headerH, headerThinH } from "../lib.mjs"
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
-/** 머리글이 얇아지며 브라우저의 스크롤 고정(overflow-anchor)이 자리를 16만큼 당길 수 있다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로 */
+/** 머리글이 얇아지는 동안(0.2초) 아래 내용이 16 올라간다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로.
+ *  흐름 안 높이는 아래 바깥 여백으로 그대로라 브라우저의 스크롤 고정(overflow-anchor)이 자리를 당기지 않는다(D8 후속 — 전에는 16만큼 당겼다) */
 /** 문턱 시험 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
 const exact = async (t, y) => {
   await t.page.evaluate((v) => {
@@ -66,6 +67,30 @@ export default {
           ),
           "200ms"
         )
+      },
+    "D8 후속 얇아지고 되돌아와도 scrollY 그대로 — 흐름 안 높이(머리글 + 아래 바깥 여백)가 늘 같아 스크롤 고정(CSS Scroll Anchoring)이 자리를 당기지 않음":
+      async (t) => {
+        await t.open()
+        /** 문서 흐름 안에서 머리글이 차지하는 높이 */
+        const flow = () =>
+          t
+            .$("@header")
+            .evaluate(
+              (el) =>
+                el.getBoundingClientRect().height +
+                parseFloat(getComputedStyle(el).marginBottom)
+            )
+        const tall = await flow()
+        await t.scrolledTo(240, { scrolled: true })
+        t.eq(await t.page.evaluate(() => window.scrollY), 240, "240 그대로")
+        t.near(await flow(), tall, 0.5, "얇아져도 흐름 안 높이 그대로")
+        await t.scrolledTo(5, { scrolled: false })
+        t.eq(
+          await t.page.evaluate(() => window.scrollY),
+          5,
+          "되돌아와도 5 그대로"
+        )
+        t.near(await flow(), tall, 0.5, "되돌아와도 흐름 안 높이 그대로")
       },
     "밀도 — 평소 · 얇음(c-h + gut + k / c-h + k)": async (t) => {
       for (const [d, a, b] of ["compact", "regular", "roomy"].map((n) => [

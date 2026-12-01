@@ -30,18 +30,13 @@ export function List({
   ...rest
 }: ListProps) {
   const Tag = isOrdered ? "ol" : "ul"
-  const { "aria-labelledby": labelledBy, ...dom } = domProps(rest) as Record<
-    string,
-    unknown
-  > & { "aria-labelledby"?: string }
+  const { "aria-labelledby": labelledBy, ...dom } = domProps(
+    rest,
+    "list"
+  ) as Record<string, unknown> & { "aria-labelledby"?: string }
   const none = Children.toArray(children).length === 0
   return (
-    <div
-      {...dom}
-      data-slot="list"
-      data-variant={variant}
-      className="kui-rows-box"
-    >
+    <div {...dom} data-variant={variant} className="kui-rows-box">
       {none ? (
         (empty ?? (
           <EmptyState

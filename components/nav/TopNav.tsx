@@ -4,7 +4,9 @@
 // 아이콘 링크까지만 주고 로고 · 메뉴 목록 · 계정 메뉴의 항목은 앱이 넣는다
 // - StickyHeader: 64 넘게 내리면 얇아지고 8 안으로 올라와야 되돌아온다(같은 값이면 떨림). 높이 · 옆 여백 200ms, 움직임 줄이기면 바로.
 //   아래 1px separator 선은 내리기 전에도 늘(W2 판정 3-3)
-//   잰 높이를 --kui-header-h(114)에 적고, 안에 초점이 있는 동안 <html data-focus-in-header>(108)
+//   잰 높이를 --kui-header-h(114)에 적고, 안에 초점이 있는 동안 <html data-focus-in-header>(108).
+//   얇아진 만큼(--kui-gut) 아래 바깥 여백을 같은 움직임으로 더해 문서 흐름 안의 높이는 그대로 — 아래 내용이 밀리지 않아 브라우저 스크롤 고정이
+//   scrollY를 고치지 않는다(D8 후속 · nav.css 80)
 // - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 단추 + 왼쪽 서랍(58). 폭은 셸을 감싼 칸(Shell)으로 잰다
 //   지금 위치는 굵은 글 + 아래 2px(가로) · 옅은 칸 + 안쪽 선 + 굵은 글(서랍). 굵어져도 폭은 그대로(굵은 글을 같은 칸에 숨겨 폭을 잡음)
 // - HeaderIconLink: 아이콘 + 겹친 수(70 CountBadge.Anchor) — 이름은 「장바구니 4개」. isWideOnly면 1024 아래에서 접힌다
@@ -34,7 +36,7 @@ export function Shell({
   ...rest
 }: DomProps & { children: ReactNode }) {
   return (
-    <div {...domProps(rest)} data-slot="shell" className="kui-shell">
+    <div {...domProps(rest, "shell")} className="kui-shell">
       {children}
     </div>
   )
@@ -73,9 +75,8 @@ export function StickyHeader({
   useFocusInHeader(ref)
   return (
     <header
-      {...domProps(rest)}
+      {...domProps(rest, "site-header")}
       ref={ref}
-      data-slot="site-header"
       data-scrolled={scrolled ? "" : undefined}
       className="kui-site-header"
     >
@@ -125,8 +126,7 @@ export function NavLinks({
   )
   return (
     <nav
-      {...domProps(rest)}
-      data-slot="nav-links"
+      {...domProps(rest, "nav-links")}
       data-wide-from={wideFrom}
       aria-label={label ?? copy.nav.main}
       className="kui-nav-links"
@@ -183,8 +183,7 @@ function NavDrawerRoot({
   )
   return (
     <span
-      {...domProps(rest)}
-      data-slot="nav-drawer"
+      {...domProps(rest, "nav-drawer")}
       data-wide-from={wideFrom}
       className="kui-nav-drawer"
     >
@@ -282,8 +281,7 @@ export function HeaderIconLink({
 }: HeaderIconLinkProps) {
   return (
     <span
-      {...domProps(rest)}
-      data-slot="header-icon-link"
+      {...domProps(rest, "header-icon-link")}
       data-wide-only={isWideOnly ? "" : undefined}
       className="kui-header-icon-wrap"
     >

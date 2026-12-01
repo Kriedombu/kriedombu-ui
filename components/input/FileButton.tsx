@@ -105,9 +105,8 @@ export function FileButton({
     .join(", ")
   return (
     <div
-      {...rootDomProps(rest)}
+      {...rootDomProps(rest, "file-button")}
       id={id}
-      data-slot="file-button"
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       className="kui-field kui-file-pick"

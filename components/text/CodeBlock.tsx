@@ -26,8 +26,7 @@ export function CodeBlock({
   const copy = useCopy()
   return (
     <div
-      {...domProps(rest)}
-      data-slot="code-block"
+      {...domProps(rest, "code-block")}
       data-lang={lang}
       className="kui-code-block"
     >

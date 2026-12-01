@@ -115,7 +115,7 @@ export const OVERLAY: Record<string, Usage> = {
       {
         name: "navigate",
         of: "LeaveGuard",
-        note: "떠나기로 했을 때 옮기는 법 — 앱의 이동(레이아웃에 한 번)",
+        note: "떠나기로 했을 때 옮기는 법 — NextRouter 안이면 주지 않음. 창은 앱 뿌리 레이아웃에 한 번(없으면 창이 뜨지 않음)",
       },
       {
         name: "done",
@@ -126,7 +126,10 @@ export const OVERLAY: Record<string, Usage> = {
     ],
     code: `import { LeaveGuard, useLeaveGuard } from "kriedombu-ui"
 
-<LeaveGuard navigate={router.push} />
+// 앱 뿌리 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(README 5절)
+<LeaveGuard />
+
+// 폼마다
 const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
   },
   menu: {

@@ -27,8 +27,7 @@ export function CardGrid({
 }: CardGridProps) {
   return (
     <div
-      {...domProps(rest)}
-      data-slot="card-grid"
+      {...domProps(rest, "card-grid")}
       data-size={size}
       className="kui-grid-box"
     >
@@ -61,8 +60,7 @@ export function Columns({
 }: ColumnsProps) {
   return (
     <div
-      {...domProps(rest)}
-      data-slot="columns"
+      {...domProps(rest, "columns")}
       data-kind={kind}
       data-count={count}
       className="kui-grid-box"
@@ -93,8 +91,7 @@ export function Split({
   const cells = Children.toArray(children)
   return (
     <div
-      {...domProps(rest)}
-      data-slot="split"
+      {...domProps(rest, "split")}
       data-layout={layout}
       className="kui-grid-box"
     >

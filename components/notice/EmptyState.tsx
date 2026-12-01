@@ -28,8 +28,7 @@ export function EmptyState({
   const Title = level ? (`h${level}` as const) : "p"
   return (
     <div
-      {...domProps(rest)}
-      data-slot="empty-state"
+      {...domProps(rest, "empty-state")}
       data-variant={variant}
       className="kui-empty"
     >

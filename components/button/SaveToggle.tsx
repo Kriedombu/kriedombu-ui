@@ -41,7 +41,7 @@ export function SaveToggle({
   const [asked, setAsked] = useState(false)
   const saved = isSelected ?? own
   return (
-    <div {...domProps(rest)} data-slot="save-toggle" className="kui-save">
+    <div {...domProps(rest, "save-toggle")} className="kui-save">
       <HeroToggle
         {...buttonAttrs({})}
         data-slot="save-toggle-button"

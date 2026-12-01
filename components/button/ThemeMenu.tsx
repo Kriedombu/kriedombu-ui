@@ -49,8 +49,7 @@ export function ThemeMenu({
       label={copy.theme.label}
       trigger={
         <IconButton
-          {...domProps(rest)}
-          data-slot="theme-menu"
+          {...domProps(rest, "theme-menu")}
           variant={variant}
           tooltip={false}
           label={copy.theme.current(copy.theme[mode])}

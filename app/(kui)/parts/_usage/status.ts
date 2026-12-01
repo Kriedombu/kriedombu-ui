@@ -235,7 +235,7 @@ show({ kind: "success", title: "반품을 요청했습니다" })`,
       {
         name: "currentKey",
         of: "NavProgress",
-        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄",
+        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 앱 뿌리에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)",
       },
       { name: "onAbort", of: "BusyNote", note: "중단 단추를 붙임" },
     ],

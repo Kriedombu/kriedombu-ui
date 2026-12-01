@@ -159,11 +159,7 @@ export function FilterPanel({
 }: FilterPanelProps) {
   const shown = groups.filter((g) => g.items.length > 0 || g.toggle)
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="filter-panel"
-      className="kui-filter-panel"
-    >
+    <div {...domProps(rest, "filter-panel")} className="kui-filter-panel">
       {shown.map((g) => (
         <Group key={g.title} group={g} level={headingLevel} replace={replace} />
       ))}

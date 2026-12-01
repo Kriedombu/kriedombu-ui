@@ -47,9 +47,8 @@ export function ToggleButton({
   const icon = isIconOnly ? children : startIcon
   const button = (
     <HeroToggle
-      {...domProps(rest)}
+      {...domProps(rest, "toggle-button")}
       {...(isIconOnly && { "aria-label": label })}
-      data-slot="toggle-button"
       {...buttonAttrs({ isIconOnly })}
       data-variant="toggle"
       ref={ref}

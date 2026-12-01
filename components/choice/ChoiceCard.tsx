@@ -87,9 +87,8 @@ function One({
   )
   return (
     <HeroRadioGroup
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "choice-card")}
       {...f.state}
-      data-slot="choice-card"
       className="kui-choice-group"
       value={picked}
       onChange={(v) => {
@@ -143,9 +142,8 @@ function Many({
   )
   return (
     <HeroCheckboxGroup
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "choice-card")}
       {...f.state}
-      data-slot="choice-card"
       className="kui-choice-group"
       value={[...picked]}
       onChange={(next) => {

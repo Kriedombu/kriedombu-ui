@@ -150,9 +150,8 @@ export function FilterChips({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "filter-chips")}
       ref={box}
-      data-slot="filter-chips"
       data-height="chip"
       className="kui-chips"
       tabIndex={-1}

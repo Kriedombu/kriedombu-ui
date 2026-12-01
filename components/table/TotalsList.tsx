@@ -26,7 +26,7 @@ export function TotalsList({
 }: TotalsListProps) {
   if (!items.length && !total)
     return (
-      <div {...domProps(rest)} data-slot="totals-list" data-empty="">
+      <div {...domProps(rest, "totals-list")} data-empty="">
         {empty ?? (
           <EmptyState
             variant="line"
@@ -36,7 +36,7 @@ export function TotalsList({
       </div>
     )
   return (
-    <dl {...domProps(rest)} data-slot="totals-list" className="kui-totals">
+    <dl {...domProps(rest, "totals-list")} className="kui-totals">
       {items.map((it, i) => (
         <div key={it.key ?? i} className="kui-totals-row">
           <dt className="kui-totals-name">{it.label}</dt>

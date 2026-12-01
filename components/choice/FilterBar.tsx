@@ -18,8 +18,7 @@ export type FilterBarProps = DomProps & {
 export function FilterBar({ label, children, sort, ...rest }: FilterBarProps) {
   return (
     <div
-      {...domProps(rest)}
-      data-slot="filter-bar"
+      {...domProps(rest, "filter-bar")}
       role="search"
       aria-label={label}
       className="kui-filter-bar"

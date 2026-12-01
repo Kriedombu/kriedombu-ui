@@ -23,8 +23,7 @@ export function AspectRatio({
 }: AspectRatioProps) {
   return (
     <div
-      {...domProps(rest)}
-      data-slot={(rest["data-slot"] as string | undefined) ?? "aspect-ratio"}
+      {...domProps(rest, "aspect-ratio")}
       data-ratio={ratio}
       data-round={radius}
       role={role}

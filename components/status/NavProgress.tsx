@@ -48,6 +48,7 @@ export type NavProgressProps = DomProps & {
   currentKey: string
 }
 
+/** @root 앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(README 5절 · check:usage ⑪) */
 export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
   const copy = useCopy()
   const busy = useNavBusyCount()
@@ -127,8 +128,7 @@ export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
       </div>
       {moving && (
         <div
-          {...domProps(rest)}
-          data-slot="nav-progress"
+          {...domProps(rest, "nav-progress")}
           data-print-hide=""
           aria-hidden="true"
           className="kui-nav-progress"

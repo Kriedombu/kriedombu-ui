@@ -71,14 +71,13 @@ export function SelectBase({
     .join(" ")
   const label =
     f.label && said ? <SaidLabel said={said}>{f.label}</SaidLabel> : f.label
-  const dom = domProps(f.rest)
+  const dom = domProps(f.rest, slot)
   const aria = dom["aria-label"]
   return (
     <HeroSelect
       {...dom}
       {...f.state}
       {...(aria && said ? { "aria-label": `${String(aria)} ${said}` } : {})}
-      data-slot={slot}
       data-width={width}
       className="kui-select"
       selectionMode={mode}

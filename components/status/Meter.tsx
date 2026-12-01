@@ -34,8 +34,7 @@ export function Meter({
     console.warn("Meter: tone을 주면 valueLabel로 뜻을 함께 적으십시오.")
   return (
     <HeroMeter
-      {...domProps(rest)}
-      data-slot="meter"
+      {...domProps(rest, "meter")}
       data-tone={tone}
       className="kui-progress kui-meter"
       value={value}

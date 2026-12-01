@@ -80,9 +80,8 @@ export function AreaChart({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "area-chart")}
       ref={wrap}
-      data-slot="area-chart"
       className="kui-chart-plot"
       style={{ height: CHART_H }}
     >

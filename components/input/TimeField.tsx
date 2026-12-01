@@ -191,7 +191,7 @@ export function TimeField({
   const hasNote = Boolean(
     error || (warningMessage && !isInvalid) || description
   )
-  const root = rootDomProps(rest)
+  const root = rootDomProps(rest, "time-field")
   return (
     <HeroTimeField
       aria-label={ariaLabel}
@@ -226,7 +226,7 @@ export function TimeField({
         onLeave()
         onBlur?.()
       }}
-      render={(p) => <div {...p} {...root} id={id} data-slot="time-field" />}
+      render={(p) => <div {...p} {...root} id={id} />}
     >
       <FieldLabel
         label={label}

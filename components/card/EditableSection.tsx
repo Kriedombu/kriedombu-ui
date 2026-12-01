@@ -178,8 +178,7 @@ export function EditableSection({
   )
   return (
     <section
-      {...domProps(rest)}
-      data-slot="editable-section"
+      {...domProps(rest, "editable-section")}
       data-editing={editing ? "" : undefined}
       className="kui-panel kui-edit"
       aria-labelledby={titleId}

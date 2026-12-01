@@ -77,8 +77,7 @@ export function ProductCard({
   const Heading = `h${headingLevel}` as const
   return (
     <article
-      {...domProps(rest)}
-      data-slot="product-card"
+      {...domProps(rest, "product-card")}
       data-variant={shape}
       className="kui-product"
     >

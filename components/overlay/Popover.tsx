@@ -42,8 +42,7 @@ export function Popover({
         className="kui-popover"
       >
         <HeroPopover.Dialog
-          {...domProps(rest)}
-          data-slot="popover"
+          {...domProps(rest, "popover")}
           className="kui-popover-dialog"
         >
           {title && (

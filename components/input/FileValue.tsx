@@ -33,8 +33,7 @@ export function FileValue({
   const showActions = !isLocked && Boolean(actions)
   return (
     <div
-      {...domProps(rest)}
-      data-slot="file-value"
+      {...domProps(rest, "file-value")}
       className="kui-file-value"
       data-empty={hasName ? undefined : ""}
       data-locked={isLocked ? "" : undefined}

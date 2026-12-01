@@ -97,7 +97,7 @@ export function EditableTable({
 
   if (!rows.length)
     return (
-      <div {...domProps(rest)} data-slot="editable-table" data-empty="">
+      <div {...domProps(rest, "editable-table")} data-empty="">
         {empty ?? <EmptyState variant="line" title={copy.list.emptyNone} />}
       </div>
     )
@@ -119,8 +119,7 @@ export function EditableTable({
 
   return (
     <div
-      {...domProps(rest)}
-      data-slot="editable-table"
+      {...domProps(rest, "editable-table")}
       className="kui-etable"
       data-disabled={isDisabled ? "" : undefined}
     >

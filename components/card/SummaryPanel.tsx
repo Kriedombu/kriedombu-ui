@@ -91,7 +91,7 @@ export type AsidePanelProps = DomProps & {
 /** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다 */
 export function AsidePanel({ children, ...rest }: AsidePanelProps) {
   return (
-    <aside {...domProps(rest)} data-slot="aside-panel" className="kui-aside">
+    <aside {...domProps(rest, "aside-panel")} className="kui-aside">
       <InAsideProvider value={true}>{children}</InAsideProvider>
     </aside>
   )

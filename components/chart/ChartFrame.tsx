@@ -59,7 +59,7 @@ export function ChartFrame({
   const summaryId = useId()
   const H = `h${headingLevel}` as "h2" | "h3" | "h4" | "h5"
   return (
-    <figure {...domProps(rest)} data-slot="chart-frame" className="kui-chart">
+    <figure {...domProps(rest, "chart-frame")} className="kui-chart">
       <figcaption className="kui-chart-caption">
         <H className="kui-chart-title">{title}</H>
         <p id={summaryId} className="kui-chart-summary">
@@ -101,9 +101,8 @@ export function Legend({
 }: LegendProps) {
   return (
     <ul
-      {...domProps(rest)}
+      {...domProps(rest, "chart-legend")}
       aria-label={label}
-      data-slot="chart-legend"
       className="kui-chart-legend"
     >
       {rows.map((r, i) => (

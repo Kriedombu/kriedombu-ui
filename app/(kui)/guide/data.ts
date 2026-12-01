@@ -220,13 +220,13 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
   {
     id: "root",
     title:
-      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter 한 번 · 글꼴",
+      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴",
     kind: "js",
     lang: "tsx",
-    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 단추(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다.",
+    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 단추(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 떠날 때 창이 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 이동 막대 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 둡니다 — 없으면 useNavBusy가 아무것도 보이지 않습니다.",
     code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "./globals.css"
-import { ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
+import { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
 import { NextRouter, RouteAnnouncer } from "kriedombu-ui/next"
 
 const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#12140f" } }
@@ -241,6 +241,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
         {children}
         <RouteAnnouncer />
         <Toaster />
+        <LeaveGuard />
       </ThemeConfigProvider>
     </NextRouter>
   </body>

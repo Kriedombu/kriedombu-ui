@@ -84,8 +84,7 @@ export function InputGroup({
 }: InputGroupProps) {
   return (
     <HeroInputGroup
-      {...domProps(rest)}
-      data-slot={(rest["data-slot"] as string | undefined) ?? "input-group"}
+      {...domProps(rest, "input-group")}
       className="kui-box kui-input-group"
     >
       {has(prefix) && (

@@ -55,9 +55,8 @@ export function RadioGroup({
   )
   return (
     <HeroRadioGroup
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "radio-group")}
       {...f.state}
-      data-slot="radio-group"
       className={cx("kui-choice-group", columns === 2 && "kui-choice-wide")}
       value={picked}
       onChange={setPicked}

@@ -34,8 +34,7 @@ function Badge({
   if (!n) return null
   return (
     <span
-      {...domProps(rest)}
-      data-slot="count-badge"
+      {...domProps(rest, "count-badge")}
       data-placement={placement}
       aria-hidden="true"
       className="kui-count"
@@ -60,8 +59,7 @@ export function CountBadgeAnchor({
   const id = children.props.id ?? ownId
   return (
     <span
-      {...domProps(rest)}
-      data-slot="count-badge-anchor"
+      {...domProps(rest, "count-badge-anchor")}
       className="kui-count-anchor"
     >
       {cloneElement(children, {

@@ -269,9 +269,8 @@ function Bar({
         />
       )}
       <div
-        {...domProps(rest)}
+        {...domProps(rest, "sticky-bar")}
         ref={bar}
-        data-slot="sticky-bar"
         data-float-avoid=""
         data-position={position}
         data-look={changed === undefined ? "bar" : "save"}

@@ -57,8 +57,7 @@ export function Quote({
   })()
   return (
     <blockquote
-      {...domProps(rest)}
-      data-slot="quote"
+      {...domProps(rest, "quote")}
       data-gone={isGone ? "" : undefined}
       className="kui-quote"
     >

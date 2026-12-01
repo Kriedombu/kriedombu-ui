@@ -64,9 +64,8 @@ export function TextLink({
   }, [isCell, children])
   const link = (
     <AppLink
-      {...domProps(rest)}
+      {...domProps(rest, "text-link")}
       ref={ref}
-      data-slot="text-link"
       data-variant={variant}
       data-tone={tone}
       data-standalone={isStandalone ? "" : undefined}

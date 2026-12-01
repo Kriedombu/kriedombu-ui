@@ -26,8 +26,7 @@ export function BulletList({
 }: BulletListProps) {
   return (
     <ul
-      {...domProps(rest)}
-      data-slot="bullet-list"
+      {...domProps(rest, "bullet-list")}
       data-mark={mark}
       className="kui-bullet-list"
     >
@@ -42,8 +41,7 @@ export function NumberList({ items, children, ...rest }: NumberListProps) {
   const list = rows(items, children)
   return (
     <ol
-      {...domProps(rest)}
-      data-slot="number-list"
+      {...domProps(rest, "number-list")}
       // 열이 넘는 번호가 왼쪽에서 잘리지 않게 자릿수만큼 자리를 넓힌다([만든 쪽])
       data-digits={Math.min(String(list.length).length, 3)}
       className="kui-number-list"

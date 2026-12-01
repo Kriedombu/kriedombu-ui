@@ -75,9 +75,9 @@ export function setRef<T>(ref: Ref<T> | undefined, el: T | null) {
 
 // 이름과 설명은 뿌리가 아니라 입력에 걸린다
 const LABELLING = ["aria-label", "aria-labelledby", "aria-describedby"]
-export const rootDomProps = (rest: object) =>
+export const rootDomProps = (rest: object, slot?: string) =>
   Object.fromEntries(
-    Object.entries(domProps(rest)).filter(([k]) => !LABELLING.includes(k))
+    Object.entries(domProps(rest, slot)).filter(([k]) => !LABELLING.includes(k))
   )
 
 export function FieldShell({
@@ -159,7 +159,7 @@ export function FieldShell({
   const named = label
     ? { "aria-labelledby": prefixId }
     : { "aria-label": prefixText ? `${prefixText} ${ariaLabel}` : ariaLabel }
-  const root = rootDomProps(rest)
+  const root = rootDomProps(rest, slot)
 
   return (
     <TextField
@@ -196,7 +196,6 @@ export function FieldShell({
           {...p}
           {...root}
           id={id}
-          data-slot={slot}
           data-width={width === "full" ? undefined : width}
         />
       )}

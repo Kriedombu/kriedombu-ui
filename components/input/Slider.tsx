@@ -112,7 +112,7 @@ export function Slider({
   const noteId = `${useId()}-note`
   const [own, setOwn] = useState(defaultValue ?? minValue)
   const first = (v: number | number[]) => (Array.isArray(v) ? v[0] : v) ?? 0
-  const root = rootDomProps(rest)
+  const root = rootDomProps(rest, "slider")
   return (
     <HeroSlider
       id={id}
@@ -141,7 +141,6 @@ export function Slider({
         <div
           {...p}
           {...root}
-          data-slot="slider"
           aria-disabled={isDisabled || undefined}
           data-pending-field={isPending || undefined}
         />

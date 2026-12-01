@@ -74,8 +74,7 @@ export function ButtonLink({
   )
   return (
     <LinkRoot
-      {...domProps(rest)}
-      data-slot={(rest["data-slot"] as string | undefined) ?? "button-link"}
+      {...domProps(rest, "button-link")}
       {...buttonAttrs({ variant, tone, size, fullWidth })}
       className="button kui-button"
       aria-describedby={describedBy}

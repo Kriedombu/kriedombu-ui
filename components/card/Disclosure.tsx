@@ -74,8 +74,7 @@ export function DisclosureGroup({
     return (
       <GroupContext.Provider value={{ variant, open, toggle, headingLevel }}>
         <ul
-          {...domProps(rest)}
-          data-slot="disclosure-group"
+          {...domProps(rest, "disclosure-group")}
           data-variant={variant}
           className="kui-faq"
         >
@@ -87,8 +86,7 @@ export function DisclosureGroup({
   return (
     <GroupContext.Provider value={{ variant, headingLevel }}>
       <Accordion
-        {...domProps(rest)}
-        data-slot="disclosure-group"
+        {...domProps(rest, "disclosure-group")}
         data-variant="line"
         className="kui-fold-group"
         hideSeparator
@@ -344,8 +342,7 @@ export function Disclosure({
       data-attached={!collapseBelow || wide !== null ? "" : undefined}
     >
       <HeroDisclosure
-        {...domProps(rest)}
-        data-slot="disclosure"
+        {...domProps(rest, "disclosure")}
         className="kui-fold-item kui-fold-one"
         isExpanded={expanded}
         onExpandedChange={change}
@@ -440,8 +437,7 @@ export function LatestFold({
   return (
     <div className="kui-latest-box">
       <section
-        {...domProps(rest)}
-        data-slot="latest-fold"
+        {...domProps(rest, "latest-fold")}
         className="kui-latest"
         aria-labelledby={titleId}
       >

@@ -62,9 +62,8 @@ export function ErrorSummary({
   }
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "error-summary")}
       ref={ref}
-      data-slot="error-summary"
       role="group"
       tabIndex={-1}
       aria-labelledby={titleId}

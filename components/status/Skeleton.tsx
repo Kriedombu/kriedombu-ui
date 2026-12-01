@@ -24,7 +24,7 @@ export function Skeleton({
   const bar = (w: string, key?: number) => (
     <HeroSkeleton
       key={key}
-      {...(key === undefined && { ...domProps(rest), "data-slot": "skeleton" })}
+      {...(key === undefined && { ...domProps(rest, "skeleton") })}
       animationType="none"
       aria-hidden="true"
       data-shape={shape}
@@ -35,8 +35,7 @@ export function Skeleton({
   if (shape !== "line" || lines <= 1) return bar(width)
   return (
     <div
-      {...domProps(rest)}
-      data-slot="skeleton"
+      {...domProps(rest, "skeleton")}
       aria-hidden="true"
       className="kui-skeleton-lines"
       style={{ width }}
@@ -57,8 +56,7 @@ export function SkeletonGroup({
   const copy = useCopy()
   return (
     <div
-      {...domProps(rest)}
-      data-slot="skeleton-group"
+      {...domProps(rest, "skeleton-group")}
       aria-busy="true"
       className="kui-skeleton-group"
     >

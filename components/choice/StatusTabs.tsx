@@ -31,8 +31,7 @@ export function StatusTabs({
   if (!items.length) return null
   return (
     <nav
-      {...domProps(rest)}
-      data-slot="status-tabs"
+      {...domProps(rest, "status-tabs")}
       className="kui-status-tabs"
       aria-label={label}
     >

@@ -171,9 +171,8 @@ export function SplitPane({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "split-pane")}
       ref={root}
-      data-slot="split-pane"
       data-dragging={dragging ? "" : undefined}
       className="kui-split-pane"
       style={{ ["--_r" as string]: String(ratio) }}

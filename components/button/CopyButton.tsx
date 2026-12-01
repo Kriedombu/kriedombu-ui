@@ -117,8 +117,7 @@ export function CopyButton({
   return (
     <>
       <Button
-        {...domProps(rest)}
-        data-slot="copy-button"
+        {...domProps(rest, "copy-button")}
         data-result={result}
         variant="outline"
         size={size}

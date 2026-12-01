@@ -31,8 +31,7 @@ export function AxisBars({
 }: AxisBarsProps) {
   return (
     <ul
-      {...domProps(rest)}
-      data-slot="axis-bars"
+      {...domProps(rest, "axis-bars")}
       aria-label={label}
       className="kui-axis-bars"
     >

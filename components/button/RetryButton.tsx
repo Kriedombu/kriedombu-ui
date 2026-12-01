@@ -122,9 +122,8 @@ export function RetryButton({
   const icon = <RotateCw size={16} className="kui-retry-icon" />
   return (
     <Button
-      {...domProps(rest)}
+      {...domProps(rest, "retry-button")}
       ref={button}
-      data-slot="retry-button"
       data-turning={busy ? "" : undefined}
       data-resting={resting ? "" : undefined}
       aria-disabled={resting || undefined}

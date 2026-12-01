@@ -66,9 +66,8 @@ export function Checkbox({
   )
   return (
     <HeroCheckbox
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "checkbox")}
       {...f.state}
-      data-slot="checkbox"
       className="kui-choice kui-choice-alone"
       inputRef={inputRef}
       // 일부 켜짐을 누르면 늘 켜짐(05 10-13)
@@ -138,9 +137,8 @@ export function CheckboxGroup({
   )
   return (
     <HeroCheckboxGroup
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "checkbox-group")}
       {...f.state}
-      data-slot="checkbox-group"
       className={cx("kui-choice-group", columns === 2 && "kui-choice-wide")}
       value={[...picked]}
       onChange={setPicked}

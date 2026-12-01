@@ -11,8 +11,7 @@ export function Mark({ isOn, children, ...rest }: MarkProps) {
   const copy = useCopy().mark
   return (
     <span
-      {...domProps(rest)}
-      data-slot="mark"
+      {...domProps(rest, "mark")}
       data-on={isOn ? "" : undefined}
       className="kui-mark"
     >

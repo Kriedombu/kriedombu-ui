@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 
+/** @root 앱 뿌리에 한 번 — README 5절(check:usage ⑪) */
 export function RouteAnnouncer() {
   const pathname = usePathname()
   const first = useRef(true)

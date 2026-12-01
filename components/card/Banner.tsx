@@ -117,9 +117,8 @@ export function Banner(props: BannerProps) {
   if (href)
     return (
       <AppLink
-        {...domProps(rest)}
+        {...domProps(rest, "banner")}
         href={href}
-        data-slot="banner"
         data-variant="block"
         className="kui-banner"
       >
@@ -128,8 +127,7 @@ export function Banner(props: BannerProps) {
     )
   return (
     <div
-      {...domProps(rest)}
-      data-slot="banner"
+      {...domProps(rest, "banner")}
       data-variant="block"
       className="kui-banner"
     >

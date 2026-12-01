@@ -75,10 +75,9 @@ export function OTPField({
   }
   return (
     <div
-      {...rootDomProps(rest)}
+      {...rootDomProps(rest, "otp-field")}
       id={id}
       ref={rootRef}
-      data-slot="otp-field"
       className="kui-field kui-otp"
       {...fieldState({ isInvalid, isDisabled, isRequired, isPending })}
     >

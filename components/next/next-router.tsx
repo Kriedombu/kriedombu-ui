@@ -11,7 +11,10 @@ import {
   type Navigate,
 } from "../behavior/leave-guard-store.ts"
 
-/** Next 앱의 루트에 한 번 — 링크 · 이동 · 떠날 때 안내를 Next 라우터로 잇는다 */
+/**
+ * Next 앱의 루트에 한 번 — 링크 · 이동 · 떠날 때 안내를 Next 라우터로 잇는다
+ * @root 앱 뿌리에 한 번 — README 5절(check:usage ⑪)
+ */
 export function NextRouter({
   children,
   locale,

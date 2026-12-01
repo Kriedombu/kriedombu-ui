@@ -13,7 +13,7 @@ import { buttonAttrs } from "../button/attrs.ts"
 import { Button } from "../button/Button.tsx"
 import { StableLabel } from "../button/StableLabel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
-import type { DomProps } from "../core/dom-props.ts"
+import { domProps, type DomProps } from "../core/dom-props.ts"
 import { BottomSheet } from "../overlay/BottomSheet.tsx"
 import { Drawer } from "../overlay/Drawer.tsx"
 import { CountBadge } from "../status/CountBadge.tsx"
@@ -139,8 +139,7 @@ export function FilterDrawer({
 
   const trigger = (
     <Button
-      {...rest}
-      data-slot="filter-drawer"
+      {...domProps(rest, "filter-drawer")}
       variant="outline"
       startIcon={<SlidersHorizontal />}
       endIcon={n > 0 ? <CountBadge count={n} /> : undefined}

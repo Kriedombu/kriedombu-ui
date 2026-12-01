@@ -51,8 +51,7 @@ export function Switch({
   )
   return (
     <HeroSwitch
-      {...domProps(rest)}
-      data-slot="switch"
+      {...domProps(rest, "switch")}
       data-pending-field={(isPending && !isReadOnly) || undefined}
       className="kui-switch"
       inputRef={inputRef}

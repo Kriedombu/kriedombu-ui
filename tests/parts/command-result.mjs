@@ -17,13 +17,21 @@ export default [
   {
     slug: "command-result",
     tests: {
-      "W2 D2 66 실패의 다시 시도는 얇은 단추(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도":
+      "W2 D2 66 실패의 다시 시도는 얇은 단추(sm) — 높이 --kui-c-h-sm(촘촘 28) · 옆 여백 --kui-c-px-sm · 1 Button의 sm과 같음 · 세 밀도 · 자리 이름은 넘긴 command-retry(D8 후속)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
             await t.$("@fail").click()
-            const r = t.$('[data-testid="slot"] [data-slot="retry-button"]')
+            const r = t.$('[data-testid="slot"] [data-slot="command-retry"]')
             await r.waitFor()
+            // RetryButton이 제 이름(retry-button)으로 덮지 않는다 — user-web 역반영 검수 D8 5절
+            t.eq(
+              await t
+                .$('[data-testid="slot"] [data-slot="retry-button"]')
+                .count(),
+              0,
+              `${d} 제 이름으로 덮지 않음`
+            )
             t.eq(await r.getAttribute("data-size"), "sm", `${d} sm`)
             const box = await t.box(r)
             t.near(box.h, SZ[d]["c-h-sm"], 0.5, `${d} 높이`)

@@ -96,8 +96,7 @@ export function Breadcrumb({
   })
   return (
     <nav
-      {...domProps(rest)}
-      data-slot="breadcrumb"
+      {...domProps(rest, "breadcrumb")}
       data-placement={placement}
       aria-label={name}
       className="kui-breadcrumb"
