@@ -7,6 +7,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const btn = (t, id) => t.page.locator(`[data-testid="${id}"] button`)
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
@@ -115,14 +116,22 @@ export default {
     "UC-24-06 로그인 처리 중 비활성(칸 · 단추) · 실패해도 값이 남음": async (
       t
     ) => {
-      await t.open()
+      // 견본의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
+      await t.openHeld()
       const el = control(t, "login")
       await el.fill("secret12")
       await t.$("@go").click()
-      await t.wait(100)
+      await t.tick(100)
       t.ok(await el.isDisabled(), "칸")
       t.ok(await btn(t, "login").isDisabled(), "단추")
-      await t.wait(900)
+      await t.tick(900)
+      await t.page
+        .waitForFunction(
+          () => document.querySelector('[data-testid="failed"]')?.textContent,
+          null,
+          { timeout: WAIT_MS }
+        )
+        .catch(() => {})
       t.eq(await el.inputValue(), "secret12", "값")
       t.ok((await t.$("@failed").textContent()).length > 0, "알림")
     },

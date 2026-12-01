@@ -10,6 +10,19 @@ import {
 } from "../input-tools.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
+/** 요소 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 빨강 */
+const textIs = async (t, id, want, what) => {
+  await t.page
+    .waitForFunction(
+      ([i, w]) =>
+        document.querySelector(`[data-testid="${i}"]`)?.textContent === w,
+      [id, want],
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
+  t.eq(await t.$(`@${id}`).textContent(), want, what)
+}
+
 const size = (loc) =>
   loc.evaluate((el) => ({
     h: el.getBoundingClientRect().height,
@@ -204,10 +217,13 @@ export default {
     },
     "UC-14-07 · 08 필수를 비우고 냄 — 초점 · 한 번 · 저장 중 읽기 전용 · 거절 뒤 글 그대로":
       async (t) => {
-        await t.open()
+        // 견본의 저장 흉내 0.5초(setTimeout) · 첫 오류 칸 초점(requestAnimationFrame) — 쥔 시계로
+        await t.openHeld()
         await spyLive(t, "reason")
         await t.$("@save").click()
-        await t.wait(400)
+        await t.tick(400)
+        // 읽는 자리에 들어갈 글이 있으면 그려지도록
+        await t.frames(2)
         const el = control(t, "reason")
         t.ok(await el.evaluate((x) => x === document.activeElement), "초점")
         t.eq(await described(el), "사유를 입력해 주십시오", "설명")
@@ -229,8 +245,8 @@ export default {
           [true, false],
           "저장 중 읽기 전용"
         )
-        await t.wait(800)
-        t.eq(await t.$("@reject").textContent(), "저장하지 못했습니다", "거절")
+        await t.tick(800)
+        await textIs(t, "reject", "저장하지 못했습니다", "거절")
         t.eq(await el.inputValue(), "첫 줄\n둘째 줄", "글 그대로")
         await el.press("End")
         await t.page.keyboard.type("!")

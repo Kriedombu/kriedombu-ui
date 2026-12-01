@@ -355,7 +355,8 @@ export default {
       ),
     "UC-16-10 저장 중 + 다섯 번 — 되돌아가지 않음 · 모양 그대로 · 거절 글":
       async (t) => {
-        await t.open({ theme: "web" })
+        // 견본의 저장 흉내 0.5초(setTimeout) — 쥔 시계로. 다섯 번 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 누름이 벌어져 저장 밖으로 나간다
+        await t.openHeld({ theme: "web" })
         const el = control(t, "save")
         const bg = await t.css(
           '[data-testid="save"] .kui-box',
@@ -367,9 +368,10 @@ export default {
             if (x.readOnly) window.__pending ??= [x.readOnly, x.disabled]
           }).observe(x, { attributes: true })
         })
+        // 앱 시간 0.04초 사이로 다섯 번(0.2초 — 저장 0.5초 안)
         for (let i = 0; i < 5; i++) {
           await inc(t, "save").click({ force: true })
-          await t.wait(40)
+          await t.tick(40)
         }
         await t.page.waitForFunction(() => window.__pending, null, {
           timeout: WAIT_MS,
@@ -384,14 +386,29 @@ export default {
           bg,
           "모양"
         )
-        await t.wait(800)
+        await t.tick(800)
+        await t.page
+          .waitForFunction(
+            () =>
+              document.querySelector('[data-testid="saved"]')?.textContent ===
+              "6",
+            null,
+            { timeout: WAIT_MS }
+          )
+          .catch(() => {})
         t.eq(await t.$("@saved").textContent(), "6", "저장된 값")
         t.eq(await el.inputValue(), "6", "칸")
         await el.focus()
         await el.evaluate((x) => x.select())
         await t.page.keyboard.type("9")
         await t.page.keyboard.press("Tab")
-        await t.wait(800)
+        await t.tick(800)
+        await t.page
+          .locator('[data-testid="save"] .kui-field-note', {
+            hasText: "재고보다 많습니다.",
+          })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(await el.inputValue(), "6", "거절되면 앞 값")
         t.eq(
           await t.$('[data-testid="save"] .kui-field-note').textContent(),
