@@ -4,6 +4,7 @@ import path from "node:path"
 
 import { countRsc } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const served = (t) => t.$("@served").textContent()
 const step = (t) => t.$("@step").textContent()
@@ -44,7 +45,7 @@ export default {
             return v && v !== f
           },
           first,
-          { timeout: 5000 }
+          { timeout: WAIT_MS }
         )
         await quiet(t)
         t.eq(rsc.n, 1, `서버 요청 한 번 ${rsc.list.join(" ")}`)

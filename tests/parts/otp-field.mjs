@@ -5,6 +5,7 @@ import {
   beforeHydration,
   described,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const input = (t, id) => t.page.locator(`[data-testid="${id}"] input`)
 const slots = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-otp-slot`)
@@ -181,7 +182,7 @@ export default {
               document.activeElement ===
               document.querySelector('[data-testid="check"] input'),
             null,
-            { timeout: 5000 }
+            { timeout: WAIT_MS }
           )
           .catch(() => {})
         t.ok(

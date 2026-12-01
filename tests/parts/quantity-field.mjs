@@ -1,5 +1,6 @@
 // 16 QuantityField — 명세 16의 시험 줄과 유즈케이스 UC-16. 단위의 기준은 최소값(대런), 가까운 쪽(같으면 위)
 import { DENSITIES, THEMES, beforeHydration, control } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const dec = (t, id) =>
   t.page.locator(`[data-testid="${id}"] button[slot="decrement"]`)
@@ -371,7 +372,7 @@ export default {
           await t.wait(40)
         }
         await t.page.waitForFunction(() => window.__pending, null, {
-          timeout: 3000,
+          timeout: WAIT_MS,
         })
         t.eq(
           await t.page.evaluate(() => window.__pending),

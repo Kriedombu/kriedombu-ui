@@ -1,5 +1,6 @@
 // 41 Pagination — 명세 30의 41 시험 줄 · UC-41
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const wide = (id) => `[data-testid="${id}"] .kui-pager-list[data-wide]`
 const narrow = (id) => `[data-testid="${id}"] .kui-pager-list[data-narrow]`
@@ -317,7 +318,7 @@ export default [
             () =>
               document.activeElement?.getAttribute("aria-current") === "page",
             null,
-            { timeout: 5000 }
+            { timeout: WAIT_MS }
           )
           t.eq(
             await t.page.evaluate(

@@ -5,7 +5,7 @@
 //  - 주소 대조(실행): 화면의 안쪽 링크가 모두 열린다(400 미만)
 //  - 같은 목적지 표(C-027): 같은 주소로 가는 링크 · 단추를 모양별로 모은다(링크마다 이름이 있는지 — 표를 쓰던 scripts/same-destination.mjs는 D1 ②로 뺐다)
 import { axe } from "../axe.mjs"
-import { hydratedEl } from "../lib.mjs"
+import { WAIT_MS, hydratedEl } from "../lib.mjs"
 
 export const WIDTHS = [320, 360, 768, 1280]
 export const STATES = [
@@ -131,7 +131,7 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
     .waitForFunction(
       () => !document.querySelector('[data-slot="toast"]'),
       null,
-      { timeout: 10000 }
+      { timeout: WAIT_MS }
     )
     .catch(() => {})
   await settle()
@@ -216,7 +216,7 @@ export async function destinationCheck(
 export const hydrated = (t, sel) => hydratedEl(t.page, sel)
 
 /** 조건이 될 때까지(시각에 매인 것은 지켜본다) */
-export const until = (t, fn, arg, timeout = 8000) =>
+export const until = (t, fn, arg, timeout = WAIT_MS) =>
   t.page.waitForFunction(fn, arg, { timeout })
 
 /**

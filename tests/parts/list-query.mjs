@@ -1,6 +1,7 @@
 // 101 useListQuery 묶음 — 명세 70의 시험 줄 · UC-101 · 05 70-7 · 05 60·70-17
 import { countRsc, holdScripts, pick, press } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const q = (t) => t.page.locator('[data-testid="q"]')
 const search = (t) => new URL(t.page.url()).searchParams
@@ -14,7 +15,7 @@ const len = (t) => t.page.evaluate(() => history.length)
 const rows = (t) => t.page.locator('[data-testid="rows"] li').allInnerTexts()
 const urlHas = (t, re) =>
   t.page.waitForURL((u) => re.test(decodeURIComponent(u.search)), {
-    timeout: 5000,
+    timeout: WAIT_MS,
   })
 /** 앞 화면(미리 받기 없는 파일)을 두고 견본으로 — 뒤로 갈 곳 */
 const fromBlank = async (t, query = "") => {
@@ -303,7 +304,7 @@ export default {
       await t.page.keyboard.press("Escape")
       t.eq(await q(t).inputValue(), "", "비움")
       await t.page.waitForURL((u) => !u.search.includes("q="), {
-        timeout: 1000,
+        timeout: WAIT_MS,
       })
       await q(t).fill("커피")
       await urlHas(t, /q=커피/)

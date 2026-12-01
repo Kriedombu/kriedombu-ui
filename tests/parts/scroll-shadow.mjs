@@ -1,5 +1,7 @@
 // 96 ScrollShadow — 명세 40의 시험 줄과 유즈케이스
 // 크롬은 스크롤 타임라인 길, 웹킷 · 파이어폭스는 스크립트 길(HeroUI) — 두 길의 mask 글을 [왼쪽 바램, 오른쪽 바램](px)로 읽는다
+import { WAIT_MS } from "../lib.mjs"
+
 const FADES = (el) => {
   const c = getComputedStyle(el)
   const m =
@@ -28,7 +30,7 @@ const waitFades = (t, s, want) =>
       return got[0] === w[0] && got[1] === w[1]
     },
     [`[data-testid="${s.slice(1)}"]`, want, String(FADES)],
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 const scrollTo = (t, s, where) =>
   t.$(s).evaluate((el, w) => {

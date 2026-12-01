@@ -1,5 +1,12 @@
 // 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 시험 줄과 유즈케이스
-import { ease, foldMotion, foldSettled, motionMs, motionS } from "../lib.mjs"
+import {
+  WAIT_MS,
+  ease,
+  foldMotion,
+  foldSettled,
+  motionMs,
+  motionS,
+} from "../lib.mjs"
 
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const reduced = (f) =>
@@ -58,7 +65,7 @@ const panelAt = async (t, group, name, at = 75) => {
   )
   // 붙은 뒤(t.open — hydratedPage)에 누르면 전환은 늘 시작된다. 오지 않으면 30초를 기다리지 않고 그 자리의 상태를 적어 빨강
   const ok = await t.page
-    .waitForFunction(() => window.__fold, null, { timeout: 5000 })
+    .waitForFunction(() => window.__fold, null, { timeout: WAIT_MS })
     .then(() => true)
     .catch(() => false)
   if (!ok)

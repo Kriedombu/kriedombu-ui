@@ -1,7 +1,7 @@
 // 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 시험 줄 · UC-105 · 05 60·70-21 · 05 「useSave」
 import { pick } from "../behavior-lib.mjs"
 import { described } from "../input-tools.mjs"
-import { untouched } from "../lib.mjs"
+import { WAIT_MS, untouched } from "../lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 
 const TOAST = '[data-slot="toast"]'
@@ -25,7 +25,7 @@ const idle = (t) =>
         .querySelector('[data-testid="save"]')
         ?.hasAttribute("data-pending"),
     null,
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 const values = async (t) => [
   await input(t, "name").inputValue(),
@@ -70,7 +70,7 @@ export default {
             document.querySelector('[data-testid="ready"]')?.textContent ===
             "true",
           null,
-          { timeout: 15000 }
+          { timeout: WAIT_MS }
         )
         await t.wait(300)
         t.eq(docs, 1, "문서 요청 한 번(새로고침 0)")
@@ -137,7 +137,7 @@ export default {
       await fill(t)
       const h = (await t.rect("@form")).h
       await t.$("@save").click()
-      await t.page.locator(TOAST).first().waitFor({ timeout: 5000 })
+      await t.page.locator(TOAST).first().waitFor({ timeout: WAIT_MS })
       await idle(t)
       t.ok(/저장했습니다/.test(await t.page.locator(TOAST).first().innerText()))
       t.eq((await t.rect("@form")).h, h, "폼 높이")
@@ -149,7 +149,7 @@ export default {
         await start(t)
         await fill(t)
         await t.$("@save").click()
-        await t.page.locator(TOAST).first().waitFor({ timeout: 5000 })
+        await t.page.locator(TOAST).first().waitFor({ timeout: WAIT_MS })
         await idle(t)
         const methods = []
         t.page.on("request", (r) => {
@@ -167,7 +167,7 @@ export default {
       await answer(t, "거절").click()
       await fill(t)
       await t.$("@save").click()
-      await t.$("@notice").waitFor({ timeout: 5000 })
+      await t.$("@notice").waitFor({ timeout: WAIT_MS })
       await idle(t)
       t.eq(await t.$("@notice").getAttribute("role"), "alert", "role")
       t.ok(/이미 쓰는 이메일입니다/.test(await t.$("@notice").innerText()))
@@ -185,7 +185,7 @@ export default {
           await answer(t, label).click()
           await fill(t)
           await t.$("@save").click()
-          await t.$("@notice").waitFor({ timeout: 5000 })
+          await t.$("@notice").waitFor({ timeout: WAIT_MS })
           await idle(t)
           t.eq(await values(t), ["나란상사", "buy@naran.kr", "문 앞"], "값")
           t.eq((await t.$("@save").innerText()).trim(), "저장", "단추 글")
@@ -225,7 +225,7 @@ export default {
         await answer(t, "성공 + 경고").click()
         await fill(t)
         await t.$("@save").click()
-        await t.$("@notice").waitFor({ timeout: 5000 })
+        await t.$("@notice").waitFor({ timeout: WAIT_MS })
         await idle(t)
         t.ok(
           /변경 알림 메일은 보내지 못했습니다/.test(

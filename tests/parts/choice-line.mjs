@@ -1,6 +1,6 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
-import { NEW_TAB_TIMEOUT, hydratedPage } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -66,7 +66,7 @@ const bgSettled = async (t, sel, want, pseudo = null) => {
     .waitForFunction(
       ([e, ps, w]) => getComputedStyle(e, ps).backgroundColor === w,
       [el, pseudo, want],
-      { timeout: 3000 }
+      { timeout: WAIT_MS }
     )
     .catch(() => {})
   return t.css(sel, "background-color", pseudo)
@@ -698,7 +698,7 @@ const filterChips = {
         .locator('[data-testid="loading"] [role="status"]', {
           hasText: "1,234",
         })
-        .waitFor({ timeout: 8000 })
+        .waitFor({ timeout: WAIT_MS })
       t.eq(await said(t, "loading"), "결과 1,234건", "새 수(쉼표)")
       t.eq(
         await t
@@ -721,7 +721,9 @@ const filterChips = {
         // 칩(줄)에 초점이 오면 풍선
         await t.$(chip("long")).focus()
         await t.page.keyboard.press("ArrowRight")
-        await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
         t.ok(
           /Pneumono/.test(await t.$('[data-slot="tooltip"]').textContent()),
           "초점 풍선"

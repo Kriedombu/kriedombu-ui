@@ -1,5 +1,5 @@
 // 57 FormDialog — 명세 50의 시험 줄 · UC-57 · UC-가-09 · 10
-import { busyBeside, K } from "../lib.mjs"
+import { K, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -35,7 +35,7 @@ const WAYS = {
 }
 const asked = async (t) => {
   try {
-    await t.page.locator(ASK).waitFor({ state: "visible", timeout: 3000 })
+    await t.page.locator(ASK).waitFor({ state: "visible", timeout: WAIT_MS })
   } catch {
     const why = await t.page.evaluate(() =>
       JSON.stringify({

@@ -4,7 +4,7 @@ import { readdirSync } from "node:fs"
 import path from "node:path"
 import { chromium, firefox, webkit } from "playwright"
 
-import { tools } from "../tests/lib.mjs"
+import { injectLate, launchOpts, tools } from "../tests/lib.mjs"
 import {
   closeWithin,
   failLine,
@@ -76,7 +76,7 @@ try {
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
-        const browser = await ENGINES[e].launch()
+        const browser = await ENGINES[e].launch(launchOpts())
         while (next < tasks.length) {
           const { s, name, run } = tasks[next++]
           if (s.engines && !s.engines.includes(e)) continue
@@ -97,6 +97,7 @@ try {
                   ...(run.context ?? {}),
                 })
               )
+              await injectLate(ctx)
               const page = await ctx.newPage()
               const errors = []
               const aborted = /_rsc=.* due to access control checks/

@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 
-import { Fail, hydratedPage } from "./lib.mjs"
+import { Fail, WAIT_MS, hydratedPage } from "./lib.mjs"
 
 export const TABLE_PATH = path.resolve(
   import.meta.dirname,
@@ -41,7 +41,7 @@ async function observe(t, check) {
   if ("보이는글" in check) return norm(await loc(check.보이는글).innerText())
   if ("값" in check) return loc(check.값).inputValue()
   if ("속성" in check)
-    return loc(check.속성).getAttribute(check.이름, { timeout: 5000 })
+    return loc(check.속성).getAttribute(check.이름, { timeout: WAIT_MS })
   if ("개수" in check) return page.locator(sel(check.개수)).count()
   if ("보임" in check) return loc(check.보임).isVisible()
   if ("켜짐" in check) return loc(check.켜짐).isChecked()
@@ -167,7 +167,7 @@ const matches = (got, check, mem = {}) => {
  *  붙은 뒤 문서에 있는 요소는 React가 그린 것이거나 끝내 붙지 않는 것이라 요소의 키를 따로 보지 않는다 */
 async function hydrated(el) {
   await hydratedPage(el.page())
-  await el.waitFor({ state: "attached", timeout: 15000 }).catch(() => {})
+  await el.waitFor({ state: "attached", timeout: WAIT_MS }).catch(() => {})
 }
 
 async function act(t, step) {
@@ -220,9 +220,9 @@ async function act(t, step) {
   if ("시각" in step) return page.clock.setFixedTime(new Date(step.시각))
   if ("폭" in step) return page.setViewportSize({ width: step.폭, height: 900 })
   if ("기다림" in step)
-    return loc(step.기다림).waitFor({ state: "visible", timeout: 10000 })
+    return loc(step.기다림).waitFor({ state: "visible", timeout: WAIT_MS })
   if ("사라짐" in step)
-    return loc(step.사라짐).waitFor({ state: "detached", timeout: 10000 })
+    return loc(step.사라짐).waitFor({ state: "detached", timeout: WAIT_MS })
   if ("쉼" in step) return page.waitForTimeout(step.쉼)
   throw new Fail(`모르는 하기 — ${JSON.stringify(step)}`)
 }
@@ -289,7 +289,7 @@ export async function runRow(t, row) {
   const look = async (check) => {
     // 바뀌는 데 시간이 걸리는 화면 — 맞을 때까지 다시 본다(시계를 멈춘 줄에서도 실제 시간으로 기다린다). 끝까지 다르면 마지막 값으로 실패
     const end =
-      Date.now() + (check.기다림 ?? Number(process.env.JUDGE_WAIT ?? 4000))
+      Date.now() + (check.기다림 ?? Number(process.env.JUDGE_WAIT ?? WAIT_MS))
     let got
     let prev
     let read = false

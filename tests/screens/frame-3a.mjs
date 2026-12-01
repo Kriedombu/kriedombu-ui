@@ -8,6 +8,7 @@ import {
   stateTests,
   until,
 } from "./_lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const PANEL = '[data-testid="panel"]'
 const ROW = (id) => `[data-row-link="${id}"]`
@@ -241,7 +242,7 @@ export default {
               document.querySelector("tr[data-current] > .kui-table-td")
             ).borderLeftWidth === "2px",
           null,
-          { timeout: 8000 }
+          { timeout: WAIT_MS }
         )
       } finally {
         await fc.close()

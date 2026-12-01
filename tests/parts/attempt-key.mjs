@@ -1,6 +1,7 @@
 // 104 useAttemptKey — 명세 70의 시험 줄 · UC-104 · 05 60·70-20
 import { pick } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const keys = async (t, id = "keys") =>
   ((await t.$(`@${id}`).textContent()) ?? "").split(" ").filter(Boolean)
@@ -13,7 +14,7 @@ const settled = (t, n) =>
         .split(" ")
         .filter(Boolean).length >= k,
     n,
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 const start = async (t) => {
   await t.open()

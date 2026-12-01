@@ -1,11 +1,13 @@
 // 89 Photo · 110 AspectRatio — 명세 40의 시험 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
+import { WAIT_MS } from "../lib.mjs"
+
 const state = (t, id) => t.$(`@${id}`).getAttribute("data-photo")
 const waitState = (t, id, v) =>
   t.page.waitForFunction(
     ([s, want]) =>
       document.querySelector(`[data-testid="${s}"]`)?.dataset.photo === want,
     [id, v],
-    { timeout: 10000 }
+    { timeout: WAIT_MS }
   )
 /** 보이는 깨진 그림(받기를 마쳤는데 크기 0인 img) */
 const brokenImgs = (t) =>

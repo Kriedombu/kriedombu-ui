@@ -1,6 +1,6 @@
 // 121 CodeBlock — 명세 60의 121 시험 줄 · D4 사용자 말 2026-12-01(복사 단추 오른쪽 위 · 언어 왼쪽 위 작은 글)
 import { axe } from "../axe.mjs"
-import { SZ } from "../lib.mjs"
+import { SZ, WAIT_MS } from "../lib.mjs"
 
 const TSX = `import { Button } from "kriedombu-ui"
 
@@ -35,7 +35,7 @@ const until = async (t, id, want) => {
         .querySelector(`${sel} .kui-stable > :first-child`)
         ?.textContent.trim() === w,
     [btn(id), want],
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
   t.eq(await shown(t, id), want, `${id} 단추 글`)
 }

@@ -8,6 +8,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const size = (loc) =>
   loc.evaluate((el) => ({
@@ -181,7 +182,7 @@ export default {
       await t.page.mouse.wheel(0, 120)
       await t.page
         .waitForFunction((x) => x.scrollTop > 0, await el.elementHandle(), {
-          timeout: 2000,
+          timeout: WAIT_MS,
         })
         .catch(() => {})
       const wheeled = await scrollTop(t, el)
@@ -221,7 +222,7 @@ export default {
         })
         await t.$("@save").click()
         await t.page.waitForFunction(() => window.__pending, null, {
-          timeout: 3000,
+          timeout: WAIT_MS,
         })
         t.eq(
           await t.page.evaluate(() => window.__pending),

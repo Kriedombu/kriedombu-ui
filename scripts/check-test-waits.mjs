@@ -15,6 +15,11 @@
 //      scripts/lib/line-timeout.mjs를 부르지 않거나 runUnit을 부르지 않음. 안쪽 기다림(page.evaluate · rAF · context.close — 시간 제한 없음)이
 //      풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춘다(부하 30바퀴 중 firefox 1번 · 2026-12-01 · Mozilla 1937118 · Playwright 30399).
 //      근거: Playwright Test의 시험마다 timeout — 단위(줄 · 경로 · 쪽)마다 runUnit으로 시간 제한을 두고 넘으면 그 단위 이름으로 빨강
+//   ⑧ (재는 때가 아니라 끊는 자리) 안쪽 기다림의 상한을 공용 WAIT_MS(tests/lib.mjs)보다 작은 수로 적음 — tests/**와 LAUNCH_ROOTS의 시험기에서
+//      `timeout: 수` · `timeout = 수`(매개변수 기본값) · `setDefaultTimeout(수)`. 보통 0.15초인 기다림이 부하(load 27 · CPU 8)에서 5초를 넘겨
+//      맞는 시험이 빨강이 됐다(date-field 「열린 달력 — axe 0」 settle 5000 · 2026-12-01). 상한은 끊는 자리일 뿐이라 WAIT_MS 하나로 쓰고
+//      줄 하나의 제한(runUnit)이 묶는다(근거: Playwright Test — 동작에는 상한이 없고 시험 하나의 timeout이 묶음 · https://playwright.dev/docs/test-timeouts).
+//      「없음」을 끝까지 기다리는 것은 이름 있는 상수(ABSENT_MS 등)로 — 수를 바로 적지 않는다. WAIT_MS 이상의 수는 막지 않는다
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -23,6 +28,46 @@ import path from "node:path"
 import ts from "typescript"
 
 const ROOTS = (process.env.WAITS_ROOTS ?? "tests").split(",").filter(Boolean)
+/** ⑧의 기준 — tests/lib.mjs의 WAIT_MS 기본값(환경 변수로 바꾼 값이 아니라 적힌 수) */
+const WAIT_DEFAULT = (() => {
+  const m =
+    /export const WAIT_MS = Number\(process\.env\.WAIT_TIMEOUT_MS \?\? ([\d_]+)\)/.exec(
+      readFileSync(
+        path.resolve(import.meta.dirname, "../tests/lib.mjs"),
+        "utf8"
+      )
+    )
+  if (!m) {
+    console.error("⑧ 기준을 못 읽음 — tests/lib.mjs에 WAIT_MS 정의가 없다")
+    process.exit(1)
+  }
+  return Number(m[1].replace(/_/g, ""))
+})()
+/** ⑧ — 한 파일에서 상한을 작은 수로 적은 곳 */
+const shortCaps = (sf, file) => {
+  const out = []
+  const num = (e) =>
+    e &&
+    ts.isNumericLiteral(e) &&
+    Number(e.text.replace(/_/g, "")) < WAIT_DEFAULT
+  const line = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
+  each(sf, (n) => {
+    const named = (x) => x && ts.isIdentifier(x) && x.text === "timeout"
+    if (
+      (ts.isPropertyAssignment(n) && named(n.name) && num(n.initializer)) ||
+      ((ts.isParameter(n) || ts.isBindingElement(n)) &&
+        named(n.name) &&
+        num(n.initializer)) ||
+      (ts.isCallExpression(n) &&
+        nameOf(n).prop === "setDefaultTimeout" &&
+        num(n.arguments[0]))
+    )
+      out.push(
+        `${file}:${line(n)} ⑧ 기다림 상한을 ${WAIT_DEFAULT}보다 작은 수로 적음(${n.getText(sf).replace(/\s+/g, " ").slice(0, 60)}) — 부하에서 맞는 기다림이 끊긴다(WAIT_MS · 「없음」은 이름 있는 상수로)`
+      )
+  })
+  return out
+}
 /** ⑥의 단 하나 예외 — 붙음 도구가 사는 곳 */
 const LIB = path.resolve(import.meta.dirname, "../tests/lib.mjs")
 const walk = (dir) =>
@@ -358,6 +403,9 @@ for (const file of files) {
         )
     })
 
+  // ⑧ 상한
+  bad.push(...shortCaps(sf, file))
+
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
     // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
@@ -403,6 +451,7 @@ const LAUNCH_ROOTS = (process.env.LAUNCH_ROOTS ?? "scripts,scripts/lib")
   .filter(Boolean)
 const HELPER = /(^|\/)line-timeout\.mjs$/
 let launchers = 0
+let capFiles = 0
 for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   for (const f of readdirSync(dir).sort()) {
     const file = path.join(dir, f)
@@ -414,6 +463,8 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
       true,
       ts.ScriptKind.JS
     )
+    bad.push(...shortCaps(sf, file))
+    capFiles++
     let launch = null
     let imports = false
     let runs = false
@@ -457,5 +508,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles})`
 )

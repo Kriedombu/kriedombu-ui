@@ -1,6 +1,6 @@
 // 81 SideNav 뼈대 — 명세 60의 시험 줄 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
 import { axe } from "../axe.mjs"
-import { headerH } from "../lib.mjs"
+import { WAIT_MS, headerH } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -371,7 +371,7 @@ export default {
             document.querySelector('[data-testid="asked"]')?.textContent ===
             "true",
           null,
-          { timeout: 5000 }
+          { timeout: WAIT_MS }
         )
         .catch(() => {})
       t.eq(await t.$("@asked").textContent(), "true", "알림")

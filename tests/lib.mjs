@@ -37,6 +37,33 @@ export const headerThinH = (d = "compact") => SZ[d]["c-h"] + K[d]
  * 부하(파이어폭스 여섯 벌 × 일꾼 셋)에서 탭이 생기는 데 0.7-28초가 걸렸다(잼 — 36 UC-36-06 · 38 UC-38-05 · 100 UC-100-06 · 61 UC-61-07)
  */
 export const NEW_TAB_TIMEOUT = 60000
+/**
+ * 조건 기다림의 상한(ms) — 조건이 될 때까지 기다리는 도구(waitFor · waitForFunction · t.box · settle …)가 끊는 자리. 수는 끊는 자리일 뿐 재는 값이 아니다.
+ * 예전에는 도구마다 3-5초였다 — 부하(load 27 · CPU 8)에서 보통 0.15초인 기다림이 5초를 넘겨 맞는 시험이 빨강이 됐다(date-field 「열린 달력 — axe 0」 settle 2026-12-01).
+ * Playwright Test의 생각을 따른다 — 동작에는 따로 상한을 두지 않고(actionTimeout 0) 시험 하나의 시간 제한이 묶는다(https://playwright.dev/docs/test-timeouts).
+ * 여기서는 줄 하나의 제한(scripts/lib/line-timeout.mjs runUnit — 부품 120초 · 판정 60초)이 묶고, 안쪽 기다림은 이 수 하나를 쓴다.
+ * 이보다 작은 수를 timeout에 적으면 scripts/check-test-waits.mjs ⑧이 막는다. 「없음」을 보는 기다림(끝까지 기다리는 것이 맞는 것)은 ABSENT_MS
+ */
+export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
+/**
+ * 늦음 주입(흔들리는 시험 확인 ① — 고친 시험이 부하에서도 맞는지 옛 꼴 빨강 · 새 꼴 초록으로 본다). 시험기가 브라우저 · 쪽을 만들 때 부른다
+ * - SLOWMO=ms: Playwright 동작마다 ms를 끼운다(launch slowMo) — 시험 쪽 시간이 늘어남(부하에서 누름 · 읽기 사이가 벌어짐)
+ * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
+ */
+export const launchOpts = () =>
+  process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}
+export const injectLate = async (ctx) => {
+  const ms = Number(process.env.LATE_TIMERS ?? 0)
+  if (!ms) return
+  await ctx.addInitScript((late) => {
+    const real = window.setTimeout.bind(window)
+    window.setTimeout = (fn, d, ...a) => real(fn, (Number(d) || 0) + late, ...a)
+  }, ms)
+}
+/** 「없음」을 보는 기다림 — 나타나지 않아야 하는 것을 이만큼 기다려 본다(끝까지 기다리는 것이 통과의 길이라 크게 잡으면 모든 통과가 느려진다) */
+export const ABSENT_MS = 4000
+/** 시험이 쥔 시계의 처음 시각(t.openHeld) — 날짜를 재는 시험은 제 시각을 준다 */
+export const CLOCK_T0 = "2026-11-26T00:00:00Z"
 export const ok = (v, what) => {
   if (!v) throw new Fail(what)
 }
@@ -283,7 +310,7 @@ export const foldSettled = async (page, sel) => {
       )
     },
     sel,
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
   return page.evaluate((s) => {
     const det = document.querySelector(s)
@@ -303,14 +330,14 @@ export const foldSettled = async (page, sel) => {
  * 커밋 · 효과 전이다. 그 틈에 누르면 react-aria 펼침이 움직임 없이 열려 전환을 기다리던 시험이 30초를 넘겼다(W2 D2 51 · 주입 12/12).
  * 이 파일 밖 시험에 「__react」 글이 있으면 scripts/check-test-waits.mjs ⑥이 막는다
  */
-export const hydratedPage = (page, timeout = 15000) =>
+export const hydratedPage = (page, timeout = WAIT_MS) =>
   page.waitForFunction(
     () => document.documentElement.hasAttribute("data-kui-hydrated"),
     null,
     { timeout }
   )
 /** 붙은 뒤 + 그 요소가 React 것일 때까지(붙은 뒤 늦게 그려지는 요소 — 창 안 · 옮겨 간 화면) */
-export const hydratedEl = async (page, sel, timeout = 15000) => {
+export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
   await hydratedPage(page, timeout)
   await page.waitForFunction(
     (s) => {
@@ -335,6 +362,17 @@ export const untouched = (page) =>
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   const at = path ?? `/parts/${slug}`
+  const open = async (query = {}) => {
+    // 화면 주소에 이미 있는 값은 query가 덮는다
+    const u = new URL(at, "http://x")
+    for (const [k, v] of Object.entries(query)) u.searchParams.set(k, v)
+    await page.goto(`${base}${u.pathname}${u.search}`, {
+      waitUntil: "load",
+    })
+    await page.evaluate(() => document.fonts.ready)
+    // 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 시험마다 같은 자리에서 시작한다
+    await hydratedPage(page)
+  }
   const css = (s) => (s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
   const $ = (s) => page.locator(css(s)).first()
   /** 고르개 글(「@아이디」 · CSS · 「:focus」 = 초점 있는 것)이나 Locator에서 settleInPage를 돈다 */
@@ -358,7 +396,7 @@ export function tools({ page, engine, base, slug, path }) {
    * 파이어폭스는 scaleY(0)인 막대의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29 · chart-bars) — 그래서 「비지 않음」이 기본.
    * 파이어폭스는 칸 초점의 스크롤을 다음 그림 틀에 한다 — 초점 뒤에는 frames 3
    */
-  const box = (target, { timeout = 5000, frames = 2, empty = false } = {}) =>
+  const box = (target, { timeout = WAIT_MS, frames = 2, empty = false } = {}) =>
     settle(target, { kind: "box", timeout, frames, empty, what: what(target) })
   return {
     page,
@@ -378,19 +416,19 @@ export function tools({ page, engine, base, slug, path }) {
     },
     /** 그림 틀 n개가 지날 때까지(기본 2) — 「다음 그림 틀에 하는 일」 뒤에 */
     frames: (n = 2) =>
-      settle(null, { kind: "frames", timeout: 5000, frames: n, what: "틀" }),
+      settle(null, { kind: "frames", timeout: WAIT_MS, frames: n, what: "틀" }),
     /**
      * 브라우저가 스스로 거는 스크롤(선택 · 초점 · 붙임 · 부드러운 굴림)이 끝난 뒤의 { top, left } — 그림 틀 frames(기본 2) 동안 같을 때.
      * target이 없으면 문서. 파이어폭스는 select() 뒤 다음 그림 틀에 선택 끝을 보이게 굴린다(잼 2026-11-29 · text-area UC-14-05)
      */
-    settledScroll: (target, { timeout = 5000, frames = 2 } = {}) =>
+    settledScroll: (target, { timeout = WAIT_MS, frames = 2 } = {}) =>
       settle(target, { kind: "scroll", timeout, frames, what: what(target) }),
     /**
      * 문서를 y로 내리고(y가 null이면 내리지 않고) 스크롤 · 머리글이 멈출 때까지 — 머리글(80)이 줄어드는 움직임(0.2초 — 그동안 아래 내용이 16 올라감)이
      * 끝나고 문서 스크롤이 그림 틀 frames 동안 같을 때. scrolled가 참 · 거짓이면 머리글의 얇아짐 표시가 그렇게 될 때까지도.
      * 움직이는 동안 누르면 Playwright가 「자리 안 정함」으로 다시 시도하며 문서를 맨 위로 굴린다(부하에서 잼)
      */
-    scrolledTo: async (y, { scrolled, timeout = 8000, frames = 2 } = {}) => {
+    scrolledTo: async (y, { scrolled, timeout = WAIT_MS, frames = 2 } = {}) => {
       if (y != null) await page.evaluate((v) => window.scrollTo(0, v), y)
       return settle(null, {
         kind: "page",
@@ -400,17 +438,21 @@ export function tools({ page, engine, base, slug, path }) {
         what: `스크롤 ${y ?? "그대로"}`,
       })
     },
-    open: async (query = {}) => {
-      // 화면 주소에 이미 있는 값은 query가 덮는다
-      const u = new URL(at, "http://x")
-      for (const [k, v] of Object.entries(query)) u.searchParams.set(k, v)
-      await page.goto(`${base}${u.pathname}${u.search}`, {
-        waitUntil: "load",
-      })
-      await page.evaluate(() => document.fonts.ready)
-      // 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 시험마다 같은 자리에서 시작한다
-      await hydratedPage(page)
+    open,
+    /**
+     * 앱 시계를 시험이 쥐고 연다 — 열기 전에 심고(page.clock.install) 붙은 뒤 멈춘다(pauseAt 한 시간 뒤). 그 뒤 앱의 타이머
+     * (setTimeout · setInterval · Date · requestAnimationFrame)는 t.tick(ms)로만 간다. 앱 타이머의 앞 · 뒤(풍선 지연 200 · 저장 흉내 500 ·
+     * 디바운스 300)를 실제 시간(t.wait)으로 재면 부하에서 시험 쪽 시간이 늘어 경계를 넘는다(tooltip 「200 앞」 · 판정 quantity-field/동1 2026-12-01).
+     * 근거: Playwright Clock(https://playwright.dev/docs/clock) — 「pauseAt 뒤에는 runFor · fastForward를 부르기 전에 타이머가 돌지 않는다」.
+     * CSS 움직임(전환 · 키프레임 · Web Animations)은 이 시계 밖이다 — 그 끝은 t.still · settle로 기다린다. 시험 도구의 기다림(t.box 등)은 진짜 그림 틀로 돈다
+     */
+    openHeld: async (query = {}, time = CLOCK_T0) => {
+      await page.clock.install({ time: new Date(time) })
+      await open(query)
+      await page.clock.pauseAt(new Date(Date.parse(time) + 3_600_000))
     },
+    /** 쥔 시계를 ms만큼 옮긴다(그 사이 타이머가 차례로 돈다 — page.clock.runFor) */
+    tick: (ms) => page.clock.runFor(ms),
     hydrated: (timeout) => hydratedPage(page, timeout),
     rect: async (s) => {
       const r = await $(s).evaluate((el) => {

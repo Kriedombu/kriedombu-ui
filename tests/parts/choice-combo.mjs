@@ -1,6 +1,7 @@
 // 32 ComboBox — 명세 10의 시험 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
 import { beforeHydration } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -19,12 +20,12 @@ const lines = (t) =>
 const val = (t, id) => t.$(box(id)).inputValue()
 const out = (t, id = "base") => t.$(`@${id}-value`).textContent()
 const opened = async (t) => {
-  await t.page.locator(panel).waitFor({ timeout: 3000 })
+  await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
   // 나타나는 움직임(0.15초)이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still(panel)
 }
 const closed = (t) =>
-  t.page.locator(panel).waitFor({ state: "detached", timeout: 3000 })
+  t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
 const isFocus = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
 /** 판은 화면이 스크롤되면 닫힌다(react-aria) — 먼저 가운데로 */

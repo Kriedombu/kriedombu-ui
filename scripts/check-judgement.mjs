@@ -9,6 +9,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
+import { WAIT_MS, injectLate, launchOpts, tools } from "../tests/lib.mjs"
 
 const REPO = path.resolve(import.meta.dirname, "..")
 const { loadTable, runnable, checkShape, runRow } =
@@ -142,11 +143,10 @@ if (!process.env.JUDGE_CHILD) {
 
 // ── 아이: 기준 주소 하나(KUI_SOURCE)에서 줄을 돈다
 const { chromium, firefox, webkit } = await import("playwright")
-const { tools } = await import("../tests/lib.mjs")
 const { startServer } = await import("./lib/server.mjs")
 const { closeWithin, runUnit, unitLimit } =
   await import("./lib/line-timeout.mjs")
-// 시간 제한 단위 = 판정 줄 하나(기준 주소 · 엔진 · 줄 id). 상한 = 60초 — 2026-12-01 잰 가장 긴 줄 2.6초(webkit · menu/가1 · 동시 2)의 약 23배. 줄 안의 동작 · 읽기 하나는 10초(setDefaultTimeout)라 그 여섯 번까지 덮음 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 판정 줄 하나(기준 주소 · 엔진 · 줄 id). 상한 = 60초 — 2026-12-01 잰 가장 긴 줄 2.6초(webkit · menu/가1 · 동시 2)의 약 23배. 줄 안의 동작 · 읽기 하나의 상한은 WAIT_MS(tests/lib.mjs — 30초 · 끊는 자리일 뿐) · LINE_TIMEOUT_MS로 덮음
 const LIMIT = unitLimit(60_000)
 const ENGINES = { chromium, firefox, webkit }
 const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
@@ -168,7 +168,7 @@ try {
     let next = 0
     await Promise.all(
       Array.from({ length: CONCURRENCY }, async () => {
-        const browser = await ENGINES[e].launch()
+        const browser = await ENGINES[e].launch(launchOpts())
         while (next < rows.length) {
           const row = rows[next++]
           const spec = row.시험
@@ -189,9 +189,10 @@ try {
                   ...(spec.움직임 ? { reducedMotion: spec.움직임 } : {}),
                 })
               )
+              await injectLate(ctx)
               const page = await ctx.newPage()
-              // 없는 요소를 30초 기다리지 않는다 — 판정 줄의 동작 · 읽기는 10초 안
-              page.setDefaultTimeout(10000)
+              // 안쪽 기다림의 상한은 공용 WAIT_MS 하나(tests/lib.mjs) — 부하에서 보통 0.2초인 기다림이 몇 초가 되어도 줄 하나의 제한(60초)이 묶는다
+              page.setDefaultTimeout(WAIT_MS)
               const errors = []
               const ignored =
                 /Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/

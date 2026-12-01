@@ -24,6 +24,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { WAIT_MS } from "../tests/lib.mjs"
 
 const failures = []
 // 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 덮는다)
@@ -361,7 +362,7 @@ try {
               state
           ),
         PHOTO_CELLS,
-        { timeout: 15000 }
+        { timeout: WAIT_MS }
       )
       .catch(() => {})
   })

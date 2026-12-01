@@ -23,6 +23,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { parts, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS } from "../tests/lib.mjs"
 
 const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
 const PAGES = share(
@@ -141,11 +142,11 @@ try {
               for (let i = 0; i < hrefs.length; i++) {
                 const link = page.locator(`[data-browser-item="${i}"]`)
                 const popup = ctx
-                  .waitForEvent("page", { timeout: 4000 })
+                  .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
                   .catch(() => null)
                 await link.scrollIntoViewIfNeeded().catch(() => {})
                 await link
-                  .click({ modifiers: ["ControlOrMeta"], timeout: 3000 })
+                  .click({ modifiers: ["ControlOrMeta"], timeout: WAIT_MS })
                   .catch(() => {})
                 const other = await popup
                 await page.waitForTimeout(300)

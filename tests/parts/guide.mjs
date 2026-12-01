@@ -25,6 +25,7 @@ import {
   SECTIONS,
   TYPE_STEPS,
 } from "../../app/(kui)/guide/data.ts"
+import { WAIT_MS } from "../lib.mjs"
 
 const TOKENS = JSON.parse(readFileSync("components/tokens/tokens.json", "utf8"))
 const THEMES = JSON.parse(readFileSync("docs/명세/테마-값.json", "utf8"))
@@ -58,7 +59,7 @@ const waitCurrent = (t, id) =>
       return a.length === 1 && a[0].getAttribute("href") === href
     },
     [TOC, `#${id}`],
-    { timeout: 10000 }
+    { timeout: WAIT_MS }
   )
 /** 두 목차(세로 · 좁은 줄)가 보이는가 */
 const shown = (t) =>
@@ -161,7 +162,7 @@ async function pick(t, theme, mode) {
             want[r]
         ),
       [roles, want],
-      { timeout: 10000 }
+      { timeout: WAIT_MS }
     )
     .catch(() => {})
   // 테마를 바꾸면 색이 옮겨 가는 전환이 돈다 — 끝난 뒤에 잰다(전환 중의 색으로 대비를 재지 않게)

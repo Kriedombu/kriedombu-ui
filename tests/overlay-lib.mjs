@@ -1,7 +1,7 @@
 // 창 묶음(56-63) 시험이 함께 쓰는 도구
 import { AsyncLocalStorage } from "node:async_hooks"
 
-import { hydratedEl, hydratedPage } from "./lib.mjs"
+import { WAIT_MS, hydratedEl, hydratedPage } from "./lib.mjs"
 
 export const SLOTS = ["confirm-dialog", "form-dialog", "drawer", "bottom-sheet"]
 
@@ -48,7 +48,7 @@ export async function shown(t, slot) {
     await t.page
       .locator(`[data-slot="${slot}"]`)
       .first()
-      .waitFor({ state: "visible", timeout: 8000 })
+      .waitFor({ state: "visible", timeout: WAIT_MS })
   } catch {
     const why = await t.page.evaluate((s) => {
       const el = document.querySelector(`[data-slot="${s}"]`)
@@ -75,7 +75,7 @@ export async function settle(t) {
         ),
       ].every((el) => !el.getAnimations().length),
     null,
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 }
 export async function gone(t, slot, n = 0) {
@@ -84,7 +84,7 @@ export async function gone(t, slot, n = 0) {
       document.querySelectorAll(`[data-slot="${s}"]`).length === k &&
       !document.querySelector("[data-exiting]"),
     [slot, n],
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 }
 export const count = (t, slot) =>
@@ -101,12 +101,13 @@ export const focus = (t) =>
       ""
     )
   })
-/** 초점이 그것이 될 때까지(창이 닫히고 프레임을 기다려 돌려준다) */
+/** 초점이 그것이 될 때까지(창이 닫히고 프레임을 기다려 돌려준다) — 상한은 시각(WAIT_MS)으로 센다(되풀이 수로 세면 부하에서 길이가 들쭉날쭉) */
 export async function focusIs(t, want, what = "초점") {
   let got = ""
-  for (let i = 0; i < 50; i++) {
+  const end = Date.now() + WAIT_MS
+  for (;;) {
     got = await focus(t)
-    if (got === want) return
+    if (got === want || Date.now() > end) break
     await t.wait(60)
   }
   t.eq(got, want, what)

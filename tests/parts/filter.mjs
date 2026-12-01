@@ -1,6 +1,6 @@
 // 36 Filter(FilterBar · FilterPick · FilterPanel · FilterDrawer) — 명세 10의 36 시험 줄 · 키보드 표 · UC-36 · 05 10-24-29 · 30-7 예외 · 70-7
 import { openAxe } from "../open-axe.mjs"
-import { NEW_TAB_TIMEOUT } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import { focusIs, hydrated, settle } from "../overlay-lib.mjs"
 
 const DENS = [
@@ -27,7 +27,7 @@ async function openPick(t, id) {
   await settle(t)
 }
 async function closed(t) {
-  await t.page.locator(PANEL).waitFor({ state: "detached", timeout: 5000 })
+  await t.page.locator(PANEL).waitFor({ state: "detached", timeout: WAIT_MS })
 }
 async function openDrawer(t, id) {
   await hydrated(t, pick(id))
@@ -36,7 +36,7 @@ async function openDrawer(t, id) {
   await settle(t)
 }
 async function drawerGone(t) {
-  await t.page.locator(DLG).waitFor({ state: "detached", timeout: 5000 })
+  await t.page.locator(DLG).waitFor({ state: "detached", timeout: WAIT_MS })
 }
 const option = (t, name) =>
   t.page.locator(PANEL).getByRole("option", { name, exact: true })
@@ -54,7 +54,7 @@ const waitText = (t, id, want) =>
     ([i, w]) =>
       document.querySelector(`[data-testid="${i}"]`)?.textContent === w,
     [id, want],
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 
 export default [

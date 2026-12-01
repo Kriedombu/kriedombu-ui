@@ -1,5 +1,6 @@
 // 43 UndoList — 명세 30의 43 시험 줄 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const item = (id, i) =>
   `[data-testid="${id}"] .kui-undo-item:nth-child(${i + 1})`
@@ -153,7 +154,7 @@ export default [
         await t.page.locator(del("refuse", "거절되는 상품")).click()
         await t.page
           .locator(del("refuse", "거절되는 상품"))
-          .waitFor({ timeout: 3000 })
+          .waitFor({ timeout: WAIT_MS })
         await t.page.waitForFunction(
           () =>
             document.activeElement?.getAttribute("aria-label") ===
