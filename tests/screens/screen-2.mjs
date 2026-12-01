@@ -393,8 +393,9 @@ export default {
         t.eq(await reach([x, y]), false, "열린 메뉴 밖 — 풍선 단추에 닿지 않음")
         await t.page.mouse.move(x, y)
         await t.page.keyboard.press("Escape")
+        // Esc 한 번에 닫힘(풍선이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「풍선 없음」은 재지 않는다 —
+        // 멈춘 마우스 아래 요소가 바뀌면 브라우저가 올림을 다시 보내 기다림(200) 뒤 풍선이 뜨는 것이 맞는 동작(부하 10번 중 1번 잼)
         await t.page.locator('[role="menu"]').waitFor({ state: "detached" })
-        t.eq(await t.page.locator('[role="tooltip"]').count(), 0, "풍선 없음")
         // 대조 — 메뉴가 닫히면 같은 단추에 풍선이 뜬다(이 단추가 풍선을 가짐)
         await t.page.mouse.move(x + 1, y)
         await t.page.locator('[role="tooltip"]').first().waitFor()
