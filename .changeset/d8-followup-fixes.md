@@ -8,3 +8,4 @@ D8 역반영이 찾은 결함 넷을 고칩니다.
 - 29 RadioGroup · 28 Checkbox · 34 Switch의 보기 줄 전체가 누르는 곳입니다(전에는 글 폭만). 겉모양은 그대로입니다.
 - 80 StickyHeader가 얇아지거나 되돌아와도 scrollY가 그대로입니다(전에는 브라우저 스크롤 고정이 16쯤 당겼습니다). 겉모양은 그대로입니다.
 - `LeaveGuard`의 `navigate`를 고르는 것으로 — NextRouter 안이면 주지 않고 뿌리 레이아웃에 `<LeaveGuard />` 하나를 둡니다. README 5절 · `/guide`에 뿌리에 한 번 두는 부품(Toaster · LeaveGuard · NavProgress)을 적었고, 창 없이 `useLeaveGuard`를 쓰면 개발 때 콘솔에 알립니다.
+- README의 설명 글을 업계 용어로 바꿨습니다(시드 색 · 프리셋 테마 · 루트 레이아웃 · 캐스케이드 레이어 · 피어 의존성 · 버전 올리기 등 — 결정 112). 코드 예 · 이름 · 동작은 그대로입니다.
