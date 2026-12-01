@@ -149,7 +149,8 @@ export default [
         },
       "저장 중 — 수량은 읽기 전용 · 삭제는 aria-disabled(흐리지 않음 · 초점 유지) · 보낸 값 = 보이는 값(UC-42-2-06 · 05 30-16)":
         async (t) => {
-          await t.open()
+          // 견본의 저장 흉내 0.4초(setTimeout) — 쥔 시계로. 읽기 · 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 삭제가 나간다
+          await t.openHeld()
           const plus = `${line("cart", "p1")} [aria-label="『${N.p1}』 수량 늘리기"]`
           await hydrated(t, plus)
           await t.page.locator(del("cart", N.p3)).focus()
@@ -184,6 +185,7 @@ export default [
             "1",
             "줄도 흐리지 않음"
           )
+          await t.tick(400)
           await t.page.waitForFunction(
             () =>
               !document.querySelector(
