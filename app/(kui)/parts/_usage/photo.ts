@@ -84,6 +84,6 @@ export const PHOTO: Record<string, Usage> = {
     ],
     code: `import { PhotoManager } from "kriedombu-ui"
 
-<PhotoManager label="상품 사진" images={images} cover={cover} onUpload={upload} onArrange={arrange} />`,
+<PhotoManager label="상품 사진" images={images} cover={cover} onUpload={upload} onArrange={arrange} onReload={reload} />`,
   },
 }

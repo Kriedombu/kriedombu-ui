@@ -182,11 +182,12 @@ export const INSTALL: readonly {
 }[] = [
   {
     id: "add",
-    title: "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · Tailwind PostCSS",
+    title:
+      "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · 코드 예가 부르는 그림 · 글꼴 · Tailwind PostCSS",
     kind: "sh",
     lang: "bash",
-    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
-    code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5
+    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. lucide-react(그림) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 부르지 못합니다). 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
+    code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3`,
   },
   {
@@ -219,13 +220,13 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
   {
     id: "root",
     title:
-      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · NextRouter 한 번 · 글꼴",
+      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter 한 번 · 글꼴",
     kind: "js",
     lang: "tsx",
-    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다.",
+    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 단추(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다.",
     code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "./globals.css"
-import { ThemeScript, Toaster } from "kriedombu-ui"
+import { ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
 import { NextRouter, RouteAnnouncer } from "kriedombu-ui/next"
 
 const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#12140f" } }
@@ -236,9 +237,11 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
   </head>
   <body>
     <NextRouter>
-      {children}
-      <RouteAnnouncer />
-      <Toaster />
+      <ThemeConfigProvider config={THEME}>
+        {children}
+        <RouteAnnouncer />
+        <Toaster />
+      </ThemeConfigProvider>
     </NextRouter>
   </body>
 </html>`,

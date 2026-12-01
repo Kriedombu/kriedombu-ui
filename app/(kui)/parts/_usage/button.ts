@@ -110,13 +110,19 @@ import { IconButton } from "kriedombu-ui"
     props: [
       { name: "isSelected", of: "ToggleButton", note: "켜짐(조절됨)" },
       { name: "onChange", of: "ToggleButton", note: "켜고 끌 때" },
-      { name: "isIconOnly", of: "ToggleButton", note: "그림만 — label 필수" },
+      {
+        name: "isIconOnly",
+        of: "ToggleButton",
+        note: "그림만 — 그림은 children · label 필수",
+      },
       { name: "label", of: "ToggleButton", note: "그림만일 때 읽는 이름" },
     ],
     code: `import { Bold } from "lucide-react"
 import { ToggleButton } from "kriedombu-ui"
 
-<ToggleButton isIconOnly label="굵게" startIcon={<Bold />} isSelected={bold} onChange={setBold} />`,
+<ToggleButton isIconOnly label="굵게" isSelected={bold} onChange={setBold}>
+  <Bold />
+</ToggleButton>`,
   },
   "save-toggle": {
     when: "상세와 카드에서 이 상품을 찜하거나 찜을 풀 때",

@@ -75,12 +75,12 @@ export const CHOICE: Record<string, Usage> = {
         of: "ChoiceCard",
         note: "보기 목록 — 제목 · 설명 · 아이콘",
       },
-      { name: "columns", of: "ChoiceCard", note: "한 줄에 놓을 칸 수" },
+      { name: "onChange", of: "ChoiceCard", note: "선택이 바뀔 때" },
       { name: "value", of: "ChoiceCard", note: "선택한 값(조절됨)" },
     ],
     code: `import { ChoiceCard } from "kriedombu-ui"
 
-<ChoiceCard label="결제 방법" name="pay" options={PAY_OPTIONS} columns={2} />`,
+<ChoiceCard label="결제 방법" name="pay" options={PAY_OPTIONS} />`,
   },
   select: {
     when: "보기 5개 이상에서 하나를 펼쳐 선택할 때 · 정렬(SortMenu)",

@@ -157,12 +157,20 @@ save.run(formRef.current, () => ({ name: fieldsOf(formRef.current!)("name") }))`
         note: "고른 모드 — system · light · dark",
       },
       { name: "setMode", of: "useTheme", note: "모드를 바꿔 저장" },
+      {
+        name: "config",
+        of: "ThemeConfigProvider",
+        note: "ThemeScript와 같은 설정 — 모드 단추가 같은 저장 이름을 쓰고 다른 탭 · 기기 모드를 맞춤",
+      },
     ],
-    code: `import { ThemeScript } from "kriedombu-ui"
+    code: `import { ThemeConfigProvider, ThemeScript } from "kriedombu-ui"
 
 <head>
   <ThemeScript config={THEME_CONFIG} />
-</head>`,
+</head>
+<body>
+  <ThemeConfigProvider config={THEME_CONFIG}>{children}</ThemeConfigProvider>
+</body>`,
   },
   "reduced-motion": {
     when: "폰의 『동작 줄이기』를 지키고, 페이지를 옮기면 맨 위에서 시작",
