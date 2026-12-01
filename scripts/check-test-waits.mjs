@@ -20,9 +20,23 @@
 //      맞는 시험이 빨강이 됐다(date-field 「열린 달력 — axe 0」 settle 5000 · 2026-12-01). 상한은 끊는 자리일 뿐이라 WAIT_MS 하나로 쓰고
 //      줄 하나의 제한(runUnit)이 묶는다(근거: Playwright Test — 동작에는 상한이 없고 시험 하나의 timeout이 묶음 · https://playwright.dev/docs/test-timeouts).
 //      「없음」을 끝까지 기다리는 것은 이름 있는 상수(ABSENT_MS 등)로 — 수를 바로 적지 않는다. WAIT_MS 이상의 수는 막지 않는다
+//   ⑨ (실제 시간 쉼 — 톱니) 앱 타이머(지연 · 디바운스 · 저장 흉내 · 토스트 수명)의 앞 · 뒤를 실제 시간으로 재던 꼴(tooltip 「200 앞」 ·
+//      판정 quantity-field/동1 · banner/기1 2026-12-01)은 모두 실제 시간 쉼(t.wait · waitForTimeout · 판정 표의 쉼)이나 시계를 쥐지 않은
+//      연타 · 두번에서 생긴다. 고친 길은 쥔 시계(t.openHeld · t.tick · 판정 표 시각 · 시계)와 쥔 막대(t.holdToasts · 막대쥠)다.
+//      남은 쉼은 대부분 「없음」 확인 · 움직임 기다림이라 한꺼번에 금지하지 않고 톱니(ratchet)로 묶는다 — 파일마다 쉼 수 · 판정 표의
+//      「시계 없이 쉼 · 연타 · 두번을 쓰는 줄」 수가 scripts/lib/real-time-baseline.json보다 늘면 빨강. 줄면 통과하고
+//      `node scripts/check-test-waits.mjs --update`로 기준을 내린다(올리지는 않는다 — 올려야 하면 기준 파일을 손으로 고쳐 검토에 드러나게).
+//      근거: Playwright page.waitForTimeout 「Never wait for timeout in production. Tests that wait for time are inherently flaky.」
+//      (https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · Playwright Clock(https://playwright.dev/docs/clock)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs"
 import path from "node:path"
 
 import ts from "typescript"
@@ -118,6 +132,8 @@ const some = (node, pred) => {
 
 const bad = []
 let blocks = 0
+/** ⑨ 파일마다 실제 시간 쉼 수 — t.wait(…) · ….waitForTimeout(…) */
+const sleeps = {}
 for (const file of files) {
   const src = readFileSync(file, "utf8")
   const sf = ts.createSourceFile(
@@ -406,6 +422,20 @@ for (const file of files) {
   // ⑧ 상한
   bad.push(...shortCaps(sf, file))
 
+  // ⑨ 실제 시간 쉼 세기
+  let n = 0
+  each(sf, (x) => {
+    if (!ts.isCallExpression(x)) return
+    const { prop, on } = nameOf(x)
+    if (prop === "waitForTimeout") n++
+    else if (prop === "wait" && on && ts.isIdentifier(on) && on.text === "t")
+      n++
+  })
+  if (n)
+    sleeps[
+      path.relative(path.resolve(import.meta.dirname, ".."), path.resolve(file))
+    ] = n
+
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
     // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
@@ -502,11 +532,60 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   }
 }
 
+// ⑨ 톱니 — 파일마다 쉼 수 · 판정 표의 시계 없는 쉼 · 연타 · 두번 줄 수가 기준보다 늘지 않음
+const BASELINE = path.resolve(
+  import.meta.dirname,
+  process.env.REAL_TIME_BASELINE ?? "lib/real-time-baseline.json"
+)
+const TABLE = path.resolve(import.meta.dirname, "../docs/판정-표.json")
+const tableRows = JSON.parse(readFileSync(TABLE, "utf8"))
+  .줄.filter((r) => {
+    const h = r.시험?.하기 ?? []
+    const real = h.some((x) => "쉼" in x || "연타" in x || "두번" in x)
+    const held = Boolean(r.시험?.시각) || h.some((x) => "막대쥠" in x)
+    return r.시험 && real && !held
+  })
+  .map((r) => r.id)
+const base = existsSync(BASELINE)
+  ? JSON.parse(readFileSync(BASELINE, "utf8"))
+  : { 파일: {}, 판정표: [] }
+let lowered = 0
+if (ROOTS.join() === "tests") {
+  for (const [f, n] of Object.entries(sleeps).sort()) {
+    const was = base.파일[f] ?? 0
+    if (n > was)
+      bad.push(
+        `${f} ⑨ 실제 시간 쉼이 늘었음(${was} → ${n}) — 앱 타이머는 쥔 시계(t.openHeld · t.tick) · 토스트 수명은 t.holdToasts · 그 밖은 조건 기다림(t.box · t.still · settle · waitFor)으로`
+      )
+    else if (n < was) lowered++
+  }
+  for (const f of Object.keys(base.파일)) if (!(f in sleeps)) lowered++
+  const known = new Set(base.판정표)
+  for (const id of tableRows)
+    if (!known.has(id))
+      bad.push(
+        `docs/판정-표.json ${id} ⑨ 시계를 쥐지 않고 쉼 · 연타 · 두번을 씀 — 앱 타이머가 걸리면 시각 · 시계(쥔 시계)나 막대쥠으로`
+      )
+  if (base.판정표.some((id) => !tableRows.includes(id))) lowered++
+  if (process.argv.includes("--update")) {
+    const next = {
+      파일: Object.fromEntries(
+        Object.entries(sleeps)
+          .sort()
+          .map(([f, n]) => [f, Math.min(n, base.파일[f] ?? n)])
+      ),
+      판정표: tableRows.filter((id) => known.has(id) || !existsSync(BASELINE)),
+    }
+    writeFileSync(BASELINE, `${JSON.stringify(next, null, 2)}\n`)
+    console.log(`⑨ 기준을 내림 — ${path.relative(process.cwd(), BASELINE)}`)
+  }
+}
+
 if (bad.length) {
   console.error(`시험이 재는 때 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles})`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )
