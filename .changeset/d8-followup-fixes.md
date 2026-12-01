@@ -1,0 +1,10 @@
+---
+"kriedombu-ui": patch
+---
+
+D8 역반영이 찾은 결함 넷을 고칩니다.
+
+- 부르는 쪽이 넘긴 `data-slot`이 부품의 제 이름보다 앞섭니다 — 66 CommandResult의 다시 시도 단추가 `command-retry`, 56 ConfirmDialog의 이름 칸이 `confirm-type`으로 남습니다(전에는 `retry-button` · `field`로 덮였습니다). 모든 부품이 같은 꼴입니다.
+- 29 RadioGroup · 28 Checkbox · 34 Switch의 보기 줄 전체가 누르는 곳입니다(전에는 글 폭만). 겉모양은 그대로입니다.
+- 80 StickyHeader가 얇아지거나 되돌아와도 scrollY가 그대로입니다(전에는 브라우저 스크롤 고정이 16쯤 당겼습니다). 겉모양은 그대로입니다.
+- `LeaveGuard`의 `navigate`를 고르는 것으로 — NextRouter 안이면 주지 않고 뿌리 레이아웃에 `<LeaveGuard />` 하나를 둡니다. README 5절 · `/guide`에 뿌리에 한 번 두는 부품(Toaster · LeaveGuard · NavProgress)을 적었고, 창 없이 `useLeaveGuard`를 쓰면 개발 때 콘솔에 알립니다.
