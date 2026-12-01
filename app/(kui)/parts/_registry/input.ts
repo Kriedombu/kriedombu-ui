@@ -114,6 +114,7 @@ export const INPUT: Part[] = [
     no: "23",
     slug: "character-count",
     name: "CharacterCount",
+    reach: "TextArea",
     title: "글자 수 표시",
     group,
     layer: "원자",

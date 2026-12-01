@@ -1,21 +1,27 @@
 // 쓰는 법 · 한 페이지 설명 검사(액션플랜-디자인시스템 D4 「문서 쪽 · 검사(링크 · 빠진 부품) 0」) — 서버 없이 돈다
 //  ① 부품 목차(app/(kui)/parts/_registry)의 모든 부품에 쓰는 법(app/(kui)/parts/usage.ts)이 있고, 대장에 없는 slug의 쓰는 법이 없다
 //  ② 칸: 언제 · 쓰지 말 것 · 코드가 빈 글이 아니고, 속성은 5개까지 — 셋보다 적으면 까닭(propsNote)
-//  ③ 속성 이름이 계약(contract/openapi.yaml x-kui)에 있다 — 부품은 공개 속성(합친 형이라 계약에 빠진 것은 그 부품 원본 파일의 형 줄),
+//  ③ 속성 이름이 계약(contract/openapi.yaml x-kui)에 있다 — 부품은 공개 속성(갈래형도 갈래마다 계약에 있음 — 원본 파일 정규식 대조는 D5에서 걷음),
 //     훅 · 함수는 부르는 꼴 안의 이름, 「토큰」은 x-kui-tokens. 속성의 주인(of)은 그 부품 줄의 이름이거나 코드 토막이 부른 이름
 //  ④ 코드 토막(쓰는 법 · 한 페이지 설명의 js): import한 이름이 그 진입점(package.json exports = 계약 entries)에서 나간다 ·
 //     부르는 모듈은 kriedombu-ui 진입점 · react · react-dom · next/* · lucide-react · pretendard/* · ./globals.css만 · kriedombu-ui를 하나 이상 부름 ·
-//     JSX 태그(대문자)는 모두 import됨 · 계약에 있는 이름을 쓰면 import됨 · 계약 부품의 JSX 속성은 그 부품의 속성(aria-* · data-* · key 제외) ·
+//     JSX 태그(대문자)는 모두 import됨 · 계약에 있는 이름을 쓰면 import됨 ·
 //     앱 공용 부품(대장 entry)은 그 진입점에서 부름. 한 페이지 설명의 css 토막은 @import "kriedombu-ui/…"가 exports에 있다
 //  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 견본 slug(층도 같음) · 절 id 겹침 없음
 //  ⑥ 패키지 README.md에 한 페이지 설명 ⑥(설치 · 쓰는 법)의 토막이 글자 그대로 있다
 //  ⑦ 코드 블록(121 CodeBlock): 쓰는 법 lang(tsx · ts)이 토막과 맞음 · 한 페이지 설명 lang = README 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
 //  ⑧ 한 페이지 설명 7절(정한 기준 · 넓히는 법): 근거 줄(파일:줄)에 근거 낱말이 있음 · 따른 곳 = 원칙 2의 다섯 · 넓히는 법 코드 토막 대조
+//  ⑨ 코드 토막을 컴파일(D5 찾은 것 1 · 2): 쓰는 법 · 한 페이지 설명(js · ts · tsx) · README.md의 ts · tsx · js 울타리 토막을 레포 밖 임시 폴더에 파일로 뽑아
+//     kriedombu-ui 진입점을 레포 원본에 잇고 tsc — 정의 안 한 이름(TS2304 · TS2552 · TS18004 — 토막 밖 데이터 · 상태)만 거르고 나머지 오류는 빨강(속성 · 필수 속성 · 형).
+//     토막이 부르는 바깥 패키지(import · css @import)는 설치 줄(한 페이지 설명 add · README에 같은 글)의 pnpm add에 있다
+//  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
+//     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
+import { compileSnippets, packageOf } from "./lib/compile-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
 
@@ -28,44 +34,20 @@ const guide = await load(GUIDE_FILE)
 
 const failures = []
 const fail = (m) => failures.push(m)
-const E = entries()
+const KIND = new Map()
+const E = entries(KIND)
 const M = members()
 const TOKENS = tokenNames()
 const P = parts()
 const S = screens()
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
 
-// 계약에서 이름 → 원본 파일(합친 형의 속성을 찾을 때) — 계약에 source가 없으면 components/에서 export한 파일
-const allFiles = (dir) =>
-  readdirSync(dir).flatMap((n) => {
-    const p = path.join(dir, n)
-    return statSync(p).isDirectory()
-      ? allFiles(p)
-      : /\.tsx?$/.test(n)
-        ? [p]
-        : []
-  })
-const COMPONENT_FILES = allFiles(path.join(root, "components"))
-const sourceText = (name) => {
-  const src = M[name]?.source
-  if (src && existsSync(path.join(root, src)))
-    return readFileSync(path.join(root, src), "utf8")
-  const f = COMPONENT_FILES.find((p) =>
-    new RegExp(`export (?:function|const) ${name}\\b`).test(
-      readFileSync(p, "utf8")
-    )
-  )
-  return f ? readFileSync(f, "utf8") : ""
-}
+// 속성이 계약에 있는가 — 부품은 계약의 공개 속성(갈래형은 갈래마다) · aria-* · data-*, 훅 · 함수는 부르는 꼴 안의 이름
 const hasProp = (name, prop) => {
   const m = M[name]
   if (!m) return false
-  if (m.kind === "components") {
-    if (m.attributes.has(prop)) return true
-    if (/^(aria|data)-/.test(prop)) return true
-    const q = prop.replace(/[$]/g, "\\$&")
-    return new RegExp(`(^|[\\s{;,])"?${q}"?\\??:`, "m").test(sourceText(name))
-  }
+  if (m.kind === "components")
+    return m.attributes.has(prop) || /^(aria|data)-/.test(prop)
   return new RegExp(`\\b${prop}\\b`).test(m.signature)
 }
 // 모든 진입점에서 나가는 이름(이름 → 진입점)
@@ -80,7 +62,7 @@ const EXTERNAL = (m) =>
   /^pretendard\//.test(m) ||
   m === "./globals.css"
 
-/** JSX 태그와 속성 — 「<Name …>」(앞이 이름 글자 · 점이 아니면 JSX · 형 인자 Column<Order>는 뺌). 속성은 { } 깊이 0의 이름 */
+/** JSX 태그 — 「<Name …>」(앞이 이름 글자 · 점이 아니면 JSX · 형 인자 Column<Order>는 뺌). 속성은 ⑨ 컴파일이 실제 형으로 본다 */
 function jsxTags(code) {
   const out = []
   const re = /(^|[^\w.])<([A-Z][\w]*)/g
@@ -173,15 +155,8 @@ function checkCode(where, code, { wantEntry } = {}) {
     .split("\n")
     .filter((l) => !/^import\s/.test(l))
     .join("\n")
-  for (const { name, attrs } of jsxTags(body)) {
+  for (const { name } of jsxTags(body))
     if (!imported.has(name)) fail(`${where} — <${name}>를 import하지 않았다`)
-    else if (M[name]?.kind === "components")
-      for (const a of attrs)
-        if (a !== "key" && !hasProp(name, a))
-          fail(
-            `${where} — <${name} ${a}> — ${name}에 없는 속성(계약 · 원본 형)`
-          )
-  }
   const bare = body.replace(/"[^"\n]*"/g, '""')
   for (const [n, mod] of exported)
     if (
@@ -389,6 +364,89 @@ for (const n of P2)
 if (guide.PALETTE_NEW_BRAND)
   checkCode("한 페이지 설명 팔레트 넓히기 코드", guide.PALETTE_NEW_BRAND.code)
 
+// ⑨ 코드 토막 컴파일 · 설치 줄
+const SNIPPETS = [
+  ...P.filter((p) => USAGE[p.slug]?.code).map((p) => ({
+    where: `쓰는 법 ${p.slug}`,
+    code: USAGE[p.slug].code,
+  })),
+  ...guide.INSTALL.filter((c) => ["tsx", "ts", "js"].includes(c.lang)).map(
+    (c) => ({ where: `한 페이지 설명 쓰는 법 ${c.id}`, code: c.code })
+  ),
+  ...(guide.PALETTE_NEW_BRAND
+    ? [
+        {
+          where: "한 페이지 설명 팔레트 넓히기 코드",
+          code: guide.PALETTE_NEW_BRAND.code,
+        },
+      ]
+    : []),
+]
+const known = new Set(SNIPPETS.map((x) => x.code))
+let fence = 0
+for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {
+  fence++
+  if (!known.has(m[2]))
+    SNIPPETS.push({ where: `README.md ${m[1]} 토막 ${fence}`, code: m[2] })
+}
+const compiled = compileSnippets(SNIPPETS)
+for (const e of compiled.errors)
+  fail(`${e.where}${e.line ? `:${e.line}` : ""} — 컴파일 TS${e.code} ${e.text}`)
+const addLine = guide.INSTALL.find((c) => c.id === "add")?.code ?? ""
+const installed = new Set(
+  addLine
+    .split("\n")
+    .filter((l) => /^pnpm add\b/.test(l))
+    .flatMap((l) => l.split(/\s+/).slice(2))
+    .filter((t) => !t.startsWith("-"))
+    .map((t) => t.replace(/(.)@[^@/]*$/, "$1"))
+)
+if (!installed.size)
+  fail("한 페이지 설명 쓰는 법 add — pnpm add 줄을 읽지 못했다")
+const uses = new Map(compiled.modules)
+for (const c of guide.INSTALL.filter((x) => x.kind === "css"))
+  for (const m of c.code.matchAll(/@import\s+"([^"]+)"/g)) {
+    const pk = packageOf(m[1])
+    if (pk)
+      (uses.get(pk) ?? uses.set(pk, []).get(pk)).push(
+        `한 페이지 설명 쓰는 법 ${c.id}`
+      )
+  }
+for (const [pk, where] of uses)
+  if (!installed.has(pk))
+    fail(
+      `${pk} — 코드 토막이 부르는데 설치 줄(pnpm add)에 없다(${[...new Set(where)].slice(0, 3).join(" · ")})`
+    )
+
+// ⑩ 내보낸 이름이 문서에 있다
+const DOC_TEXT = [
+  README,
+  readFileSync(path.resolve(root, GUIDE_FILE), "utf8"),
+  readFileSync(path.resolve(root, "app/(kui)/guide/page.tsx"), "utf8"),
+  ...Object.values(USAGE).map((u) => JSON.stringify(u)),
+  ...P.map((p) => `${p.name} ${p.reach ?? ""}`),
+].join("\n")
+const PREFIX = P.flatMap((p) =>
+  `${p.name} · ${p.reach ?? ""}`
+    .split(" · ")
+    .map((x) => x.match(/^([A-Za-z]\w*)\*$/)?.[1])
+    .filter(Boolean)
+)
+const undocumented = [...KIND]
+  .filter(
+    ([n, k]) =>
+      k !== "types" &&
+      !new RegExp(`(^|[^\\w$])${n.replace(/[$]/g, "\\$&")}(?![\\w$])`).test(
+        DOC_TEXT
+      ) &&
+      !PREFIX.some((x) => n.startsWith(x))
+  )
+  .map(([n]) => `${n}(${exported.get(n)})`)
+if (undocumented.length)
+  fail(
+    `내보냈는데 문서(README · 한 페이지 설명 · 쓰는 법 · 부품 목차)에 없는 이름 ${undocumented.length} — 쓰는 법이나 README 「보조 이름」 표에: ${undocumented.join(" · ")}`
+  )
+
 if (failures.length) {
   console.error(
     `쓰는 법 검사 실패 ${failures.length}\n- ${failures.join("\n- ")}`
@@ -396,5 +454,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `쓰는 법 검사 통과 — 부품 ${P.length}(쓰는 법 ${Object.keys(USAGE).length}) · 속성 ${P.reduce((n, p) => n + USAGE[p.slug].props.length, 0)} · 코드 토막 ${P.length + guide.INSTALL.filter((c) => c.kind === "js").length} · 한 페이지 설명 이름 ${tokenRows.length + guide.ROLE_GROUPS.flatMap((g) => g.roles).length}`
+  `쓰는 법 검사 통과 — 부품 ${P.length}(쓰는 법 ${Object.keys(USAGE).length}) · 속성 ${P.reduce((n, p) => n + USAGE[p.slug].props.length, 0)} · 코드 토막 ${P.length + guide.INSTALL.filter((c) => c.kind === "js").length}(컴파일 ${SNIPPETS.length}) · 설치 ${installed.size} · 문서에 있는 이름 ${[...KIND].filter(([, k]) => k !== "types").length} · 한 페이지 설명 이름 ${tokenRows.length + guide.ROLE_GROUPS.flatMap((g) => g.roles).length}`
 )

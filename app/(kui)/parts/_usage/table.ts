@@ -95,7 +95,8 @@ const columns: Column<Order>[] = [
   label="장바구니"
   lines={lines}
   onRemove={remove}
-  renderLine={(l) => <LineCard title={l.name} amount={l.amount} />}
+  onUndo={undo}
+  renderLine={(l) => <LineCard title={l.name} amount={amounts[l.id]} />}
 />`,
   },
   "undo-list": {
@@ -171,7 +172,7 @@ const columns: Column<Order>[] = [
     ],
     code: `import { Timeline } from "kriedombu-ui"
 
-<Timeline label="주문 이력" items={history} />`,
+<Timeline label="주문 이력" items={events} />`,
   },
   "editable-table": {
     when: "여러 줄 · 여러 칸을 표에서 함께 고칠 때 — 품목 · 가격",

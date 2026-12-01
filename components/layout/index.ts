@@ -4,6 +4,7 @@ export {
   Stack,
   type ContainerProps,
   type ContainerSize,
+  type ContainerTag,
   type RowProps,
   type StackGap,
   type StackProps,

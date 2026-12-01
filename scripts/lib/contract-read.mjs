@@ -1,6 +1,7 @@
 // 계약(contract/openapi.yaml)의 x-kui · x-kui-tokens를 글에서 읽는다 — pnpm contract:kui가 쓰는 꼴(들여쓰기 고정)만 안다.
 // YAML 해석기를 직접 의존으로 두지 않으려고 이 꼴만 읽는다. 읽은 수가 0이면 던진다(꼴이 바뀌면 검사가 헛돌지 않게)
-//   entries(): { "kriedombu-ui": Set(이름), "kriedombu-ui/next": …, "kriedombu-ui/styles.css": Set() … } — 진입점 → 내보내는 이름
+//   entries(kinds?): { "kriedombu-ui": Set(이름), "kriedombu-ui/next": …, "kriedombu-ui/styles.css": Set() … } — 진입점 → 내보내는 이름
+//                    (Map을 주면 이름 → components · hooks · functions · values · types를 채운다)
 //   members(): { 이름 → { kind: "components" | "hooks" | "functions", entry, source, attributes: Set, signature: string } }
 //   tokenNames(): Set(--kui-* · 색 역할 이름)
 import { readFileSync } from "node:fs"
@@ -13,10 +14,11 @@ const ind = (l) => l.match(/^ */)[0].length
 
 const lines = () => readFileSync(CONTRACT, "utf8").split("\n")
 
-/** 진입점 이름(package.json 꼴 "kriedombu-ui/next") → 내보내는 이름의 집합 */
-export function entries() {
+/** 진입점 이름(package.json 꼴 "kriedombu-ui/next") → 내보내는 이름의 집합 · kinds: 이름 → 갈래(components · hooks · functions · values · types) */
+export function entries(kinds) {
   const L = lines()
   const out = {}
+  let kindName = null
   const top = L.findIndex((l) => l === "x-kui:")
   const i = L.findIndex((l, k) => k > top && l === "  entries:")
   if (top < 0 || i < 0) throw new Error("계약에서 x-kui.entries를 찾지 못했다")
@@ -36,14 +38,21 @@ export function entries() {
     const kind = l.match(/^ {6}(components|hooks|functions|values|types):(.*)$/)
     if (kind) {
       listing = true
+      kindName = kind[1]
       const inline = kind[2].trim()
       if (inline.startsWith("["))
-        for (const n of inline.slice(1, -1).split(",")) out[cur].add(unq(n))
+        for (const n of inline.slice(1, -1).split(",")) {
+          out[cur].add(unq(n))
+          kinds?.set(unq(n), kindName)
+        }
       continue
     }
     if (/^ {6}\w/.test(l)) listing = false
     const item = l.match(/^ {8}- (.+)$/)
-    if (item && listing && cur) out[cur].add(unq(item[1]))
+    if (item && listing && cur) {
+      out[cur].add(unq(item[1]))
+      kinds?.set(unq(item[1]), kindName)
+    }
   }
   if (!out["kriedombu-ui"]?.size)
     throw new Error("계약에서 진입점 이름을 읽지 못했다 — 꼴이 바뀌었는가")

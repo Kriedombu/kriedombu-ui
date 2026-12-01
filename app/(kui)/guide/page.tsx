@@ -303,8 +303,9 @@ export default function GuidePage() {
 
           <h3 className={H3}>밀도 셋</h3>
           <p className="m-0 text-sm">
-            앱이 기본 밀도 하나를 정하고(기본 촘촘), 화면이나 구역이 감싸서 바꿀
-            수 있습니다. 휴대폰에서 자동으로 커지지 않습니다.
+            앱이 기본 밀도 하나를 정하고(기본 촘촘), 화면이나 구역이 Scope로
+            감싸서 바꿀 수 있습니다(6절 10 — 거기서 연 창 · 목록 · 토스트도
+            물려받습니다). 휴대폰에서 자동으로 커지지 않습니다.
           </p>
           <table className={TABLE} data-testid="density">
             <thead>

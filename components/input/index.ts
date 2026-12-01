@@ -25,6 +25,7 @@ export {
   type DateRangeValue,
 } from "./DateRange.tsx"
 export { Field, type FieldProps } from "./Field.tsx"
+export { type FieldInputMode } from "./field-shell.tsx"
 export {
   FieldLinks,
   type FieldCommonProps,

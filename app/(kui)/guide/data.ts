@@ -182,11 +182,12 @@ export const INSTALL: readonly {
 }[] = [
   {
     id: "add",
-    title: "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · Tailwind PostCSS",
+    title:
+      "1. 설치 — 패키지와 피어 8개(next는 Next 앱만) · 코드 예가 부르는 그림 · 글꼴 · Tailwind PostCSS",
     kind: "sh",
     lang: "bash",
-    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
-    code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5
+    note: "피어는 패키지가 시험한 판 그대로 맞춥니다. Node도 시험한 판(24 — package.json engines)으로 적었습니다 — 다른 판은 시험하지 않았고, pnpm은 판이 다르면 경고만 냅니다. lucide-react(그림) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 부르지 못합니다). 묶음 파일(tgz)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
+    code: `pnpm add kriedombu-ui @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3`,
   },
   {
@@ -207,11 +208,11 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
   },
   {
     id: "css",
-    title: "4. 앱 CSS — 층 → Tailwind → HeroUI → 패키지 → 테마 순서",
+    title: "4. 앱 CSS — 층 → HeroUI(Tailwind 포함) → 패키지 → 테마 순서",
     kind: "css",
     lang: "css",
+    note: "@heroui/styles가 tailwindcss를 부르므로 따로 부르지 않습니다 — 두 번 부르면 결과 CSS에 기본 스타일(preflight)이 한 벌 더 들어갑니다(약 4KB · 모양은 같음).",
     code: `@import "kriedombu-ui/layers.css";
-@import "tailwindcss";
 @import "@heroui/styles";
 @import "kriedombu-ui/styles.css";
 @import "kriedombu-ui/theme/darren-web.css";`,
@@ -219,13 +220,13 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
   {
     id: "root",
     title:
-      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · NextRouter 한 번 · 글꼴",
+      "5. 뿌리 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter 한 번 · 글꼴",
     kind: "js",
     lang: "tsx",
-    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다.",
+    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · 모서리입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 단추(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다.",
     code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "./globals.css"
-import { ThemeScript, Toaster } from "kriedombu-ui"
+import { ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
 import { NextRouter, RouteAnnouncer } from "kriedombu-ui/next"
 
 const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#12140f" } }
@@ -236,9 +237,11 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
   </head>
   <body>
     <NextRouter>
-      {children}
-      <RouteAnnouncer />
-      <Toaster />
+      <ThemeConfigProvider config={THEME}>
+        {children}
+        <RouteAnnouncer />
+        <Toaster />
+      </ThemeConfigProvider>
     </NextRouter>
   </body>
 </html>`,
@@ -283,6 +286,32 @@ import { useListQuery } from "kriedombu-ui/app/next"`,
     kind: "sh",
     lang: "bash",
     code: `npx kriedombu-ui theme --seed "#2d76c5" > theme.css`,
+  },
+  {
+    id: "scope",
+    title: "10. 구역 — Scope(밀도 · 모서리 · 다크 · 테마 이름)",
+    kind: "js",
+    lang: "tsx",
+    note: "화면 한 구역의 밀도 · 모서리 · 다크 · 테마 이름을 바꿉니다. 안의 부품과 거기서 연 창 · 목록 · 토스트가 같은 값을 물려받습니다 — div에 data-density만 적으면 포털로 뜨는 것이 물려받지 못합니다. useScope는 지금 구역의 값을 읽습니다(앱이 직접 포털을 만들 때).",
+    code: `import { Panel, Scope, useScope } from "kriedombu-ui"
+
+<Scope density="roomy">
+  <Panel title="안내">{children}</Panel>
+</Scope>
+const { density } = useScope()`,
+  },
+  {
+    id: "copy",
+    title: "11. 화면 글 변경 — CopyProvider · mergeCopy",
+    kind: "js",
+    lang: "tsx",
+    note: '부품 안의 글(닫기 · 복사 · 새 탭 안내 등)은 한국어 한 벌이 기본입니다. 바꿀 글만 CopyProvider에 줍니다 — 글에 함수 값이 있어 앱의 클라이언트 파일("use client")에서 감쌉니다. mergeCopy는 기본 글에 바꿀 글을 겹친 한 벌을 돌려줍니다.',
+    code: `import { CopyProvider, mergeCopy } from "kriedombu-ui"
+
+const COPY = { copy: { label: "복사하기" } }
+
+<CopyProvider copy={COPY}>{children}</CopyProvider>
+const full = mergeCopy(COPY)`,
   },
 ]
 
@@ -399,7 +428,7 @@ export const CRITERIA_REFS: readonly {
   { file: "docs/업계-대조.md", line: "3", word: "Ant Design" },
   { file: "docs/업계-대조.md", line: "7", word: "세 곳 이상" },
   { file: "docs/업계-대조.md", line: "11-18", word: "스위치" },
-  { file: "scripts/contract-kui.mjs", line: "391-394", word: "ContextMenu" },
+  { file: "scripts/contract-kui.mjs", line: "497-500", word: "ContextMenu" },
   { file: "app/(kui)/parts/layers.ts", line: "1", word: "Atomic Design" },
   { file: "docs/decisions.md", line: "110", word: "역반영" },
   { file: "docs/팔레트.md", line: "56-58", word: "Radix Colors 3.0.0" },
@@ -414,7 +443,7 @@ export const CRITERIA_REFS: readonly {
   { file: "docs/명세/01-테마.md", line: "44", word: "overrides" },
   { file: "components/theme/generate.ts", line: "470-491", word: "4.5" },
   { file: "components/theme/create-theme.ts", line: "64-68", word: "allow" },
-  { file: "scripts/contract-kui.mjs", line: "348-361", word: "색 역할 이름" },
+  { file: "scripts/contract-kui.mjs", line: "454-467", word: "색 역할 이름" },
   { file: "scripts/check-theme.mjs", line: "1-2", word: "432색" },
 ]
 

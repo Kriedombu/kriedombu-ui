@@ -7,6 +7,7 @@ export const STATUS: Part[] = [
     no: "64",
     slug: "toast",
     name: "Toast",
+    reach: "Toaster · notify",
     title: "토스트",
     group: notice,
     layer: "분자",

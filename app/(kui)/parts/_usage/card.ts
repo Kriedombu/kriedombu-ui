@@ -42,7 +42,11 @@ export const CARD: Record<string, Usage> = {
         of: "ProductCard",
         note: "상품 주소 — 사진 · 이름이 링크",
       },
-      { name: "photo", of: "ProductCard", note: "사진(Photo)" },
+      {
+        name: "photo",
+        of: "ProductCard",
+        note: "사진 — { src, ratio, fit } 값(부품이 Photo로 그림)",
+      },
       { name: "price", of: "ProductCard", note: "가격 자리(Price)" },
       { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
       {
@@ -51,10 +55,10 @@ export const CARD: Record<string, Usage> = {
         note: "flush(B2B · 둘레 없음) · inset(쇼핑몰 · 안쪽 여백) — 보통 CardGrid가 정함",
       },
     ],
-    code: `import { CardGrid, Photo, Price, ProductCard } from "kriedombu-ui"
+    code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"
 
 <CardGrid cardVariant="flush">
-  <ProductCard href="/p/1" name="택배 박스 3호" photo={<Photo src={src} alt="" />} price={<Price value="1,200원" />} />
+  <ProductCard href="/p/1" name="택배 박스 3호" photo={{ src, ratio: "1:1" }} price={<Price value="1,200원" />} />
 </CardGrid>`,
   },
   disclosure: {
@@ -113,6 +117,7 @@ export const CARD: Record<string, Usage> = {
     code: `import { DetailList, EditableSection, Field } from "kriedombu-ui"
 
 <EditableSection
+  id="address"
   title="배송지"
   view={<DetailList items={address} />}
   form={<Field label="주소" name="address" />}

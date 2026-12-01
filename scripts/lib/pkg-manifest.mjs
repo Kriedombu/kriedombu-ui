@@ -4,6 +4,8 @@
 //   - 피어(react · HeroUI · react-aria · Tailwind · next)는 peerDependencies로만 — 둘이 깔리면 저장소 · 문맥이 갈린다(00-공통 7)
 //   - devDependencies · scripts · packageManager는 견본 앱의 것이라 뺀다
 // 레포 package.json의 dependencies를 그대로 두는 까닭: `pnpm check:audit`(pnpm audit --prod)가 견본 앱의 next 등을 계속 재게
+//   - "private": true는 둔다(D5 권고 27) — 묶음은 비공개 GitHub 레포 · tgz로 나누고 레지스트리에 publish하지 않는다. 레지스트리로 나누게 되면 여기서 뺀다
+//   - engines(node 24)도 그대로 — 시험한 판만 적는다(README 1 · 피어와 같은 원칙 · D5 권고 28)
 import fs from "node:fs"
 import path from "node:path"
 

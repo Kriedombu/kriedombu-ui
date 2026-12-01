@@ -15,7 +15,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "size",
         of: "Button",
-        note: "md(기본) · sm(구역의 「수정」 · 표 안 처리)",
+        note: "md(기본) · sm(구역의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 단추 줄 — SplitPane 폭 단추)",
       },
       {
         name: "isPending",
@@ -110,13 +110,19 @@ import { IconButton } from "kriedombu-ui"
     props: [
       { name: "isSelected", of: "ToggleButton", note: "켜짐(조절됨)" },
       { name: "onChange", of: "ToggleButton", note: "켜고 끌 때" },
-      { name: "isIconOnly", of: "ToggleButton", note: "그림만 — label 필수" },
+      {
+        name: "isIconOnly",
+        of: "ToggleButton",
+        note: "그림만 — 그림은 children · label 필수",
+      },
       { name: "label", of: "ToggleButton", note: "그림만일 때 읽는 이름" },
     ],
     code: `import { Bold } from "lucide-react"
 import { ToggleButton } from "kriedombu-ui"
 
-<ToggleButton isIconOnly label="굵게" startIcon={<Bold />} isSelected={bold} onChange={setBold} />`,
+<ToggleButton isIconOnly label="굵게" isSelected={bold} onChange={setBold}>
+  <Bold />
+</ToggleButton>`,
   },
   "save-toggle": {
     when: "상세와 카드에서 이 상품을 찜하거나 찜을 풀 때",

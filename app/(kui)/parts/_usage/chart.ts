@@ -33,7 +33,7 @@ export const CHART: Record<string, Usage> = {
     code: `import { ChartFrame, DonutChart } from "kriedombu-ui"
 
 <ChartFrame title="결제 수단" summary="카드가 62%입니다">
-  <DonutChart data={methods} totalLabel="전체" />
+  <DonutChart data={methods} legendLabel="결제 수단 몫" totalLabel="전체" />
 </ChartFrame>`,
   },
   "radar-chart": {
