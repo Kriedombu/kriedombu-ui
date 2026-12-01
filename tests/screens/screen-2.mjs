@@ -367,6 +367,44 @@ export default {
       t.ok(!t.page.url().includes("amount"), "앞 응답이 덮지 않음")
       t.eq(await historyLength(t), before, "replace")
     },
+    // D5 찾은 것 25 — 풍선은 Esc를 문서에서 먼저 가로챈다. 메뉴(판도 같은 react-aria Popover)가 열린 채 마우스로 띄운 풍선이
+    // 있으면 Esc를 한 번 더 눌러야 하는지 잰다: 열린 판 밖은 누르기 · 올림이 닿지 않아(react-aria 판의 바깥 막기) 풍선이 뜰 수 없고
+    // Esc 한 번에 메뉴가 닫힌다. 판 안의 풍선은 창 안의 풍선과 같은 꼴(tests/parts/tooltip.mjs 「마우스로 연 풍선도 Esc로 닫힘」)
+    "D5-25 메뉴가 열린 채 — 바깥 풍선 단추에 마우스가 닿지 않음 · Esc 한 번에 메뉴 닫힘 · 닫힌 뒤에는 풍선이 뜸":
+      async (t) => {
+        await begin(t)
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const tipped = t.page.getByRole("button", { name: "메뉴 접기" })
+        // 메뉴를 열기 전에 잰다 — 머리글의 단추라 메뉴가 열려도 옮기지 않는다
+        const r = await tipped.boundingBox()
+        await hydrated(t, '[data-slot="theme-menu"]')
+        await t.$('[data-slot="theme-menu"]').focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.locator('[role="menu"]').waitFor()
+        const [x, y] = [r.x + r.width / 2, r.y + r.height / 2]
+        const reach = (p) =>
+          t.page.evaluate(
+            ([px, py]) =>
+              document.elementFromPoint(px, py)?.closest(".kui-tip-anchor") !==
+              null,
+            p
+          )
+        t.eq(await reach([x, y]), false, "열린 메뉴 밖 — 풍선 단추에 닿지 않음")
+        await t.page.mouse.move(x, y)
+        await t.page.keyboard.press("Escape")
+        // Esc 한 번에 닫힘(풍선이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「풍선 없음」은 재지 않는다 —
+        // 멈춘 마우스 아래 요소가 바뀌면 브라우저가 올림을 다시 보내 기다림(200) 뒤 풍선이 뜨는 것이 맞는 동작(부하 10번 중 1번 잼)
+        await t.page.locator('[role="menu"]').waitFor({ state: "detached" })
+        // 대조 — 메뉴가 닫히면 같은 단추에 풍선이 뜬다(이 단추가 풍선을 가짐)
+        await t.page.mouse.move(x + 1, y)
+        await t.page.locator('[role="tooltip"]').first().waitFor()
+        await t.page.keyboard.press("Escape")
+        await t.page
+          .locator('[role="tooltip"]')
+          .first()
+          .waitFor({ state: "detached" })
+      },
     "UC-화면2-12 자바스크립트 없이 검색 GET · 인쇄에 표가 남고 셸이 사라짐":
       async (t, { ctx }) => {
         const off = await ctx.browser().newContext({ javaScriptEnabled: false })

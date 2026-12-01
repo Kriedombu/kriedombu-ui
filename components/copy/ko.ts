@@ -335,6 +335,11 @@ export const ko = {
   activity: { title: "활동", empty: "아직 기록이 없습니다." },
   splitPane: {
     label: "칸 너비 조절",
+    /** 끌기를 대신하는 단추 묶음 — 막대와 다른 이름 */
+    tools: (name: string) => `${name} 단추`,
+    /** 막대 값 글(aria-valuetext) — 앞 칸 이름 + 몫 */
+    value: (pane: string, v: number) => `${pane} ${v}%`,
+    startPane: "왼쪽 칸",
     start: "왼쪽 넓게",
     even: "반반",
     end: "오른쪽 넓게",
@@ -346,16 +351,22 @@ export const ko = {
   },
   gallery: {
     label: (name: string) => `${name} 이미지`,
+    /** 뿌리의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
+    carousel: "슬라이드",
     slide: "이미지",
     prev: "이전 이미지",
     next: "다음 이미지",
     position: "이미지 ",
     show: (i: number) => `이미지 ${i} 보기`,
+    /** 작은 사진 묶음(APG Carousel Grouped — 「Choose slide to display」) */
+    picker: "표시할 이미지 선택",
     alt: (name: string, i: number, total: number) =>
       `${name} — 이미지 ${i}/${total}`,
   },
   rail: {
     fallback: "슬라이드",
+    /** 초점 받는 가로 스크롤 줄의 이름 */
+    list: (name: string) => `${name} 목록`,
     prev: (name: string) => `${name} 이전`,
     next: (name: string) => `${name} 다음`,
     pages: (name: string) => `${name} 페이지`,
@@ -441,6 +452,8 @@ export const ko = {
     typeLabel: (text: string) =>
       `확인을 위해 「${text}」을(를) 입력해 주십시오`,
     typeMismatch: "입력한 글이 다릅니다. 같은 글을 입력해 주십시오.",
+    /** 본문이 없는 확인 창의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
+    describe: (action: string) => `「${action}」을(를) 누르면 진행합니다.`,
   },
   form: {
     save: "저장",

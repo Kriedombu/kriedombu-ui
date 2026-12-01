@@ -96,39 +96,56 @@ export default [
             "Enter 앞 폭"
           )
         },
-      "UC-94-09 role separator · 이름 · 값 · aria-controls 두 칸": async (
-        t
-      ) => {
-        await t.open()
-        const m = await t.$(bar("wide")).evaluate((e) => ({
-          orient: e.getAttribute("aria-orientation"),
-          now: e.getAttribute("aria-valuenow"),
-          min: Number(e.getAttribute("aria-valuemin")),
-          max: Number(e.getAttribute("aria-valuemax")),
-          controls: e
-            .getAttribute("aria-controls")
-            .split(" ")
-            .map((id) => document.getElementById(id)?.dataset.pane),
-        }))
-        t.eq(
-          [m.orient, m.now, m.controls],
-          ["vertical", "50", ["start", "end"]],
-          "값 · 칸"
-        )
-        t.ok(m.min > 0 && m.min < 50 && m.max > 50 && m.max < 100, "범위")
-        t.ok(
-          /separator "칸 너비 조절"/.test(
-            await t.page.locator(bar("wide")).ariaSnapshot()
-          ),
-          "이름"
-        )
-        t.ok(
-          /separator "목록과 상세 너비 조절"/.test(
-            await t.page.locator(bar("controlled")).ariaSnapshot()
-          ),
-          "앱 이름"
-        )
-      },
+      "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 칸 · 값 글 · 단추 묶음 이름":
+        async (t) => {
+          await t.open()
+          const m = await t.$(bar("wide")).evaluate((e) => ({
+            orient: e.getAttribute("aria-orientation"),
+            now: e.getAttribute("aria-valuenow"),
+            min: Number(e.getAttribute("aria-valuemin")),
+            max: Number(e.getAttribute("aria-valuemax")),
+            controls: e
+              .getAttribute("aria-controls")
+              .split(" ")
+              .map((id) => document.getElementById(id)?.dataset.pane),
+          }))
+          // APG Window Splitter — aria-controls는 앞 칸(primary pane) 하나
+          t.eq(
+            [m.orient, m.now, m.controls],
+            ["vertical", "50", ["start"]],
+            "값 · 칸"
+          )
+          t.eq(
+            await t.$(bar("wide")).getAttribute("aria-valuetext"),
+            "왼쪽 칸 50%",
+            "값 글"
+          )
+          t.eq(
+            await t.$(bar("narrow")).getAttribute("aria-valuetext"),
+            "문서 50%",
+            "값 글 — 앞 칸 이름"
+          )
+          t.eq(
+            await t
+              .$('[data-testid="wide"] .kui-split-pane-tools')
+              .getAttribute("aria-label"),
+            "칸 너비 조절 단추",
+            "단추 묶음 이름은 막대와 다름"
+          )
+          t.ok(m.min > 0 && m.min < 50 && m.max > 50 && m.max < 100, "범위")
+          t.ok(
+            /separator "칸 너비 조절"/.test(
+              await t.page.locator(bar("wide")).ariaSnapshot()
+            ),
+            "이름"
+          )
+          t.ok(
+            /separator "목록과 상세 너비 조절"/.test(
+              await t.page.locator(bar("controlled")).ariaSnapshot()
+            ),
+            "앱 이름"
+          )
+        },
       "UC-94-10 끌기를 대신하는 단추 셋 — 막대 위쪽 가운데 · 왼쪽 넓게 = 오른쪽 320 · 반반 · 오른쪽 넓게":
         async (t) => {
           await t.open()

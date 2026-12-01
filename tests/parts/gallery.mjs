@@ -77,7 +77,13 @@ export default {
         )
         const th = thumb(t, "g5", 1)
         t.eq(await th.getAttribute("data-selected"), "true", "선택")
-        t.eq(await th.getAttribute("aria-pressed"), "true", "aria-pressed")
+        // APG Carousel(Grouped) — 지금 장의 고르기 단추는 aria-disabled(Tab에 남음) · 눌림 상태는 쓰지 않음
+        t.eq(
+          await th.getAttribute("aria-disabled"),
+          "true",
+          "지금 장 aria-disabled"
+        )
+        t.eq(await th.getAttribute("aria-pressed"), null, "aria-pressed 없음")
         const sel = await t.token(q("g5"), "sel")
         // HeroUI의 바탕 전환이 끝나기를 지켜본다
         await th.evaluate(
@@ -165,7 +171,8 @@ export default {
         ],
         "거리와 상관없이 한 칸"
       )
-      await thumb(t, "g5", 3).click()
+      // 지금 장의 단추는 aria-disabled — Playwright는 그것을 누를 수 없는 것으로 보고 기다리므로 force(사람은 누를 수 있고 아무 일도 없다)
+      await thumb(t, "g5", 3).click({ force: true })
       t.eq(
         await thumb(t, "g5", 3).getAttribute("data-selected"),
         "true",
@@ -232,8 +239,26 @@ export default {
         t.eq(await p.getAttribute("aria-atomic"), "true", "atomic")
         t.eq(
           await t.$("@g5").getAttribute("aria-roledescription"),
-          "carousel",
-          "carousel"
+          "슬라이드",
+          "역할 설명(한국어 — 문구 gallery.carousel)"
+        )
+        const picker = t.$(q("g5", '[data-slot="gallery-thumbs"]'))
+        t.eq(
+          [
+            await picker.getAttribute("role"),
+            await picker.getAttribute("aria-label"),
+          ],
+          ["group", "표시할 이미지 선택"],
+          "작은 사진 묶음 — 이름 붙은 group"
+        )
+        t.eq(
+          await t.page
+            .locator(q("g5", ".kui-gallery-thumb"))
+            .evaluateAll((els) =>
+              els.map((el) => el.getAttribute("aria-disabled"))
+            ),
+          [null, "true", null, null, null],
+          "지금 장 단추만 aria-disabled"
         )
         t.eq(
           await t.$("@g5").getAttribute("aria-label"),
@@ -331,9 +356,9 @@ export default {
       await thumb(t, "gsame", 1).click()
       t.eq(await pos(t, "gsame"), "이미지 2 / 2", "둘째 선택")
       t.eq(
-        await thumb(t, "gsame", 0).getAttribute("aria-pressed"),
-        "false",
-        "첫째 해제"
+        await thumb(t, "gsame", 0).getAttribute("aria-disabled"),
+        null,
+        "첫째 풀림"
       )
     },
     "UC-90-10 작은 사진 20장 — 부모 328 · 288에서 줄바꿈 · 넘침 0": async (

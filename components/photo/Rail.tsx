@@ -3,6 +3,8 @@
 // 91 슬라이드(가로 넘김 줄) — 가로 스크롤 스냅 + 이전 · 다음 단추 + 점. 대런 웹 components/kit/rail.tsx:35-270
 // 저절로 넘기지 않는다(WCAG 2.2.2) · 단추는 한 화면씩 · 끝에 닿은 단추는 aria-disabled(초점이 남는다) · 다 들어가면 단추 · 점을 그리지 않는다
 // 터치 = (hover: none)에서는 점만(점이 없으면 단추) · 점은 20까지, 넘으면 「n / m」(05 40-21)
+// 역할: 제목으로 이름 붙은 region(section) + 초점 받는 목록(이름 rail.list). 칸이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
+//   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 꼴을 걷음(D5 찾은 것 7 · 22)
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
   Children,
@@ -175,7 +177,6 @@ export function Rail({
     <section
       {...domProps(rest)}
       data-slot="rail"
-      aria-roledescription="carousel"
       aria-labelledby={`${id}-title`}
       data-controls={controls}
       data-touch-buttons={!hasDots || undefined}
@@ -206,6 +207,7 @@ export function Rail({
         id={`${id}-list`}
         ref={ref}
         tabIndex={0}
+        aria-label={copy.rail.list(name)}
         onScroll={measure}
         className="kui-rail-list"
         data-slot="rail-list"

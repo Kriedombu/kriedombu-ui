@@ -172,7 +172,7 @@
     scale: none !important;
   }
   @media (hover: hover) {
-    .kui-gallery-thumb[data-hovered="true"] {
+    .kui-gallery-thumb:hover {
       background: var(--hover);
     }
   }

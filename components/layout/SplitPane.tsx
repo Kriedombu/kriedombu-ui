@@ -167,6 +167,7 @@ export function SplitPane({
     set(fromPointer(e.clientX))
   }
   const pct = (v: number) => Math.round(v * 100)
+  const name = label ?? copy.splitPane.label
 
   return (
     <div
@@ -185,9 +186,14 @@ export function SplitPane({
           className="kui-split-pane-bar"
           role="separator"
           aria-orientation="vertical"
-          aria-label={label ?? copy.splitPane.label}
-          aria-controls={`${startId} ${endId}`}
+          aria-label={name}
+          // APG Window Splitter — 막대가 크기를 정하는 앞 칸(primary pane) 하나
+          aria-controls={startId}
           aria-valuenow={pct(ratio)}
+          aria-valuetext={copy.splitPane.value(
+            sections?.[0]?.label ?? copy.splitPane.startPane,
+            pct(ratio)
+          )}
           aria-valuemin={pct(min)}
           aria-valuemax={pct(max)}
           tabIndex={0}
@@ -202,7 +208,7 @@ export function SplitPane({
         <div
           className="kui-split-pane-tools"
           role="group"
-          aria-label={label ?? copy.splitPane.label}
+          aria-label={copy.splitPane.tools(name)}
         >
           <IconButton
             size="xs"

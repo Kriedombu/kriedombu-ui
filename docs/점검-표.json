@@ -8328,7 +8328,7 @@
     "재는": [
      {
       "시험": "split-pane",
-      "이름": "UC-94-09 role separator · 이름 · 값 · aria-controls 두 칸"
+      "이름": "UC-94-09 role separator · 이름 · 값 · aria-controls 앞 칸 · 값 글 · 단추 묶음 이름"
      }
     ]
    }

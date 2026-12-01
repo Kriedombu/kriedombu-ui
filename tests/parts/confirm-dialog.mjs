@@ -351,6 +351,37 @@ export default [
           await open(t, "reject")
           t.eq(await al.count(), 0, "다시 열면 없음")
         },
+      "설명 — 본문이 없어도 aria-describedby(APG Alert Dialog) · 숨은 한 줄 · 본문이 있으면 본문":
+        async (t) => {
+          await t.open()
+          const described = () =>
+            t.$(DLG).evaluate((el) => {
+              const ids = (el.getAttribute("aria-describedby") ?? "").split(" ")
+              return ids
+                .map((id) => document.getElementById(id)?.textContent ?? "")
+                .join(" ")
+                .trim()
+            })
+          await open(t, "silent")
+          t.eq(
+            await described(),
+            "「삭제」을(를) 누르면 진행합니다.",
+            "본문 없음"
+          )
+          t.eq(
+            await t.css(`${DLG} .kui-dialog-text .kui-sr-only`, "position"),
+            "absolute",
+            "화면에는 숨음"
+          )
+          await t.$(CAN).click()
+          await gone(t, S)
+          await open(t, "basic")
+          const text = await described()
+          t.ok(
+            text.length > 0 && !/누르면 진행합니다/.test(text),
+            "본문 있음 — 본문만"
+          )
+        },
       "이유 없이 던짐 — 열린 채 기본 글(UC-나-06 · 05 50-2)": async (t) => {
         await t.open()
         await open(t, "silent")

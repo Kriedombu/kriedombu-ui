@@ -155,10 +155,47 @@ export default [
             "슬라이드 이전",
             "글 아닌 제목"
           )
+          // 역할 — 제목으로 이름 붙은 region + 이름 붙은 목록(가로 스크롤 줄). 캐러셀이라 밝히지 않는다(D5 찾은 것 7)
           t.eq(
             await t.$("@r12").getAttribute("aria-roledescription"),
-            "carousel",
-            "carousel"
+            null,
+            "carousel이라 밝히지 않음"
+          )
+          t.eq(
+            await t.page
+              .locator("[aria-roledescription]")
+              .evaluateAll(
+                (els) =>
+                  els.filter((el) => el.closest('[data-slot="rail"]')).length
+              ),
+            0,
+            "안에도 역할 설명 없음"
+          )
+          t.eq(
+            await t.page
+              .getByRole("region", { name: "추천 상품", exact: true })
+              .evaluate((el) => el.dataset.testid),
+            "r12",
+            "뿌리 region 「추천 상품」"
+          )
+          const listRole = t.page.getByRole("list", {
+            name: "추천 상품 목록",
+            exact: true,
+          })
+          t.eq(
+            await listRole.evaluate((el) => el.dataset.slot),
+            "rail-list",
+            "줄 list 「추천 상품 목록」"
+          )
+          t.eq(
+            await listRole.evaluate((el) => el.tabIndex),
+            0,
+            "이름 붙은 줄이 초점을 받음"
+          )
+          t.eq(
+            await listRole.getByRole("listitem").count(),
+            12,
+            "칸 listitem 12"
           )
           const name = await t
             .$("@r12")
@@ -169,9 +206,9 @@ export default [
             )
           t.eq(name, "추천 상품", "뿌리 이름")
           t.eq(
-            await t.$(list("r12")).getAttribute("aria-label"),
-            null,
-            "이름은 뿌리에만"
+            await label(list("rnode")),
+            "슬라이드 목록",
+            "글 아닌 제목의 줄 이름"
           )
           t.eq(
             await t.$(q("r12", ".kui-rail-title")).evaluate((el) => el.tagName),

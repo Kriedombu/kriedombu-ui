@@ -56,6 +56,8 @@ function copies(dir) {
     "kriedombu-ui",
     "@heroui/react",
     "react-aria-components",
+    // RouterProvider · useRouter · 알림 영역의 문맥이 여기 있다(D5 찾은 것 26)
+    "react-aria",
     "react",
     "react-dom",
   ]
