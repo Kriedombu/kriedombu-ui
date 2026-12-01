@@ -21,12 +21,13 @@ export default {
   tests: {
     "UC-20-08 고름 — 옆 글 · 읽는 중 status · 잠김(흐리지 않음 · 창 안 열림) · 같은 파일 다시":
       async (t) => {
-        await t.open()
+        // 견본의 읽기 흉내 2초(setTimeout) — 쥔 시계로(실제 2.4초로 기다리면 부하에서 타이머가 늦어 결과가 아직 없었다)
+        await t.openHeld()
         t.eq(await side(t, "csv"), "선택한 파일 없음 · CSV · 1MB까지", "빈 글")
         const c = t.page.waitForEvent("filechooser")
         await button(t, "csv").click()
         await (await c).setFiles(csv())
-        await t.wait(100)
+        await t.tick(100)
         const w = (await button(t, "csv").boundingBox()).width
         t.eq(
           await side(t, "csv"),
@@ -52,9 +53,15 @@ export default {
         t.page.on("filechooser", () => opened++)
         await button(t, "csv").click({ force: true })
         await button(t, "csv").click({ force: true })
-        await t.wait(100)
+        await t.tick(100)
         t.eq(opened, 0, "창 0")
-        await t.wait(2200)
+        await t.tick(2200)
+        await t.page
+          .locator('[data-testid="csv"] [role="status"]', {
+            hasText: "3줄을 읽었습니다",
+          })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(
           await t.$('[data-testid="csv"] [role="status"]').textContent(),
           "3줄을 읽었습니다",
