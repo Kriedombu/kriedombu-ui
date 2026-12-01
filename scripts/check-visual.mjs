@@ -71,7 +71,13 @@ rmSync(RUN_DIR, { recursive: true, force: true })
 mkdirSync(RUN_DIR, { recursive: true })
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim()
 const 판 = git("rev-parse", "HEAD")
-const 바뀐파일 = git("status", "--porcelain", "--untracked-files=no")
+const 바뀐파일 = git(
+  "-c",
+  "core.quotePath=false",
+  "status",
+  "--porcelain",
+  "--untracked-files=no"
+)
   .split("\n")
   .filter(Boolean)
   .filter((l) => !l.endsWith(path.relative(process.cwd(), SHA_FILE)))
