@@ -7,6 +7,7 @@ import {
   described,
   lefts,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 
@@ -187,12 +188,18 @@ export default {
           }
         }
         await t.page.setViewportSize({ width: 1280, height: 900 })
-        await t.open()
+        // 풍선 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
+        await t.openHeld()
         const cut = t.page
           .locator('[data-testid="long-affix"] .kui-truncate')
           .first()
         await cut.hover()
-        await t.wait(500)
+        await t.tick(200)
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
+        // 풍선이 들어오는 움직임이 끝날 때까지(뒤 자리 읽기가 그 사이 값을 재지 않게)
+        await t.still('[data-slot="tooltip"]')
         t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "풍선")
         t.eq(
           (await t.rect('[data-testid="long"] .kui-affix[data-side="prefix"]'))

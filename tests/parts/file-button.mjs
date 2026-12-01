@@ -1,4 +1,6 @@
 // 20 FileButton · FileList — 명세 20의 시험 줄과 유즈케이스 UC-20(단추 · 목록) · 05 20-26
+import { WAIT_MS } from "../lib.mjs"
+
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
 const button = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-button`)
@@ -298,12 +300,16 @@ export default {
           }
         }
         await t.page.setViewportSize({ width: 1280, height: 900 })
-        await t.open()
+        // 풍선 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
+        await t.openHeld()
         await t.page
           .locator('[data-testid="long"] .kui-truncate')
           .first()
           .hover()
-        await t.wait(500)
+        await t.tick(200)
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
         t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "풍선")
         t.eq(
           await t.page.locator('[data-testid="none"] li').count(),
