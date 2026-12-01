@@ -7,6 +7,12 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const require = createRequire(import.meta.url)
@@ -18,6 +24,9 @@ const FAST = process.env.FAST === "1"
 const CONCURRENCY = Number(process.env.COMMON_CONCURRENCY ?? 4)
 const DENSITIES = FAST ? ["compact"] : ["compact", "regular", "roomy"]
 const seeds = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
+// 시간 제한 단위 = 한 쪽의 한 모드(라이트 · 다크 — axe · 폭 · 올림 · 초점) 또는 한 미디어(강제 색 · 움직임 줄이기).
+//   상한 = 180초 — 2026-12-01 잰 가장 긴 단위 11.3초(screen-1 light — axe 21번 · 폭 12 · 올림 60 · Tab 40 · 동시 4)의 약 16배 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(180_000)
 
 const server = process.env.KUI_BASE
   ? { base: process.env.KUI_BASE, stop() {} }
@@ -26,17 +35,20 @@ const failures = []
 let axeRuns = 0
 try {
   const browser = await chromium.launch()
-  const home = await browser.newPage()
-  await home.goto(server.base)
-  // 부품 쪽(/parts/<slug>)과 견본 화면 · 틀(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
-  const parts = await home
-    .locator('a[href^="/parts/"]')
-    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
-  const screens = await home
-    .locator("a[data-screen]")
-    .evaluateAll((a) =>
-      a.map((x) => [x.getAttribute("data-screen"), x.getAttribute("href")])
-    )
+  const { parts, screens } = await runUnit("목차", LIMIT, async (own) => {
+    const home = own(await browser.newPage())
+    await home.goto(server.base)
+    // 부품 쪽(/parts/<slug>)과 견본 화면 · 틀(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
+    const parts = await home
+      .locator('a[href^="/parts/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+    const screens = await home
+      .locator("a[data-screen]")
+      .evaluateAll((a) =>
+        a.map((x) => [x.getAttribute("data-screen"), x.getAttribute("href")])
+      )
+    return { parts, screens }
+  })
   const pathOf = new Map([
     ...parts.map((s) => [s, `/parts/${s}`]),
     ...screens.map(([s, href]) => [s, href]),
@@ -47,7 +59,6 @@ try {
   const slugs = all
     .filter((s) => !only || only.includes(s))
     .filter((_, i) => i % pn === pi - 1)
-  await home.close()
   if (!slugs.length) throw new Error("견본 쪽이 없다")
 
   const runAxe = async (page, at, rules) => {
@@ -74,14 +85,17 @@ try {
     for (const [id, n, t, why] of v)
       failures.push(`${at} — axe ${id} ×${n} ${t} ${why.slice(0, 160)}`)
   }
-  const one = async (slug) => {
-    for (const mode of ["light", "dark"]) {
-      const ctx = await browser.newContext({
-        viewport: { width: 1280, height: 900 },
-        locale: "ko-KR",
-        colorScheme: mode,
-        timezoneId: "Asia/Seoul",
-      })
+  // 한 쪽의 한 모드 — ① axe ② 폭 ③ 한 줄 · 가운데(라이트) ④ 올림 ⑥ 24 ⑤ 초점(라이트)
+  const oneMode = async (own, slug, mode) => {
+    {
+      const ctx = own(
+        await browser.newContext({
+          viewport: { width: 1280, height: 900 },
+          locale: "ko-KR",
+          colorScheme: mode,
+          timezoneId: "Asia/Seoul",
+        })
+      )
       const page = await ctx.newPage()
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
@@ -287,17 +301,18 @@ try {
       }
       for (const e of [...new Set(errors)])
         failures.push(`${slug} ${mode} — 브라우저 오류 ${e}`)
-      await ctx.close()
     }
-    for (const media of [
-      { forcedColors: "active" },
-      { reducedMotion: "reduce" },
-    ]) {
-      const ctx = await browser.newContext({
-        viewport: { width: 1280, height: 900 },
-        locale: "ko-KR",
-        ...media,
-      })
+  }
+  // 한 쪽의 한 미디어 — ⑦ 강제 색 · 움직임 줄이기에서 오류 0
+  const oneMedia = async (own, slug, media) => {
+    {
+      const ctx = own(
+        await browser.newContext({
+          viewport: { width: 1280, height: 900 },
+          locale: "ko-KR",
+          ...media,
+        })
+      )
       const page = await ctx.newPage()
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
@@ -305,27 +320,42 @@ try {
       await page.waitForTimeout(300)
       if (errors.length)
         failures.push(`${slug} ${JSON.stringify(media)} — ${errors[0]}`)
-      await ctx.close()
     }
   }
+  // 단위 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 단위 이름으로 빨강
+  const tasks = slugs.flatMap((s) => [
+    ...["light", "dark"].map((mode) => ({
+      name: `${s} ${mode}`,
+      run: (own) => oneMode(own, s, mode),
+    })),
+    ...[{ forcedColors: "active" }, { reducedMotion: "reduce" }].map(
+      (media) => ({
+        name: `${s} ${JSON.stringify(media)}`,
+        run: (own) => oneMedia(own, s, media),
+      })
+    ),
+  ])
   let next = 0
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
-      while (next < slugs.length) {
-        const s = slugs[next++]
+      while (next < tasks.length) {
+        const t = tasks[next++]
         try {
-          await one(s)
+          await runUnit(t.name, LIMIT, t.run)
         } catch (e) {
-          failures.push(`${s} — 실행 오류 ${e.message.split("\n")[0]}`)
+          failures.push(failLine(`${t.name} — 실행 오류`, e))
         }
       }
     })
   )
-  await browser.close()
+  await closeWithin(browser)
   if (!failures.length)
     console.log(
       `공통 시험 통과 — ${slugs.length}부품 · axe ${axeRuns}번 · 폭 320/360/768/1280 × 밀도 ${DENSITIES.length}`
     )
+} catch (e) {
+  // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
+  failures.push(failLine("실행 오류", e))
 } finally {
   server.stop()
 }

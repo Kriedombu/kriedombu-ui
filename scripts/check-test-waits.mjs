@@ -11,8 +11,12 @@
 //   ⑥ tests/lib.mjs 밖에 「__react」 글(React 키로 붙음을 판정) — 키는 렌더 단계에 붙어 커밋 · 효과 전(react-aria useIsSSR가 아직 true)이라
 //      그 틈에 누르면 펼침이 움직임 없이 열렸다(W2 D2 51 · 2026-12-01 주입 12/12). 붙음은 tests/lib.mjs hydratedPage · hydratedEl · untouched로만
 //      (근거: React useSyncExternalStore getServerSnapshot — 하이드레이션 동안 서버 값 · react-aria useIsSSR 「hydration 뒤 false」)
+//   ⑦ (재는 때가 아니라 멈춤) 브라우저를 띄우는 시험기 — scripts/*.mjs · scripts/lib/*.mjs 가운데 `.launch(`를 부르는 파일이
+//      scripts/lib/line-timeout.mjs를 부르지 않거나 runUnit을 부르지 않음. 안쪽 기다림(page.evaluate · rAF · context.close — 시간 제한 없음)이
+//      풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춘다(부하 30바퀴 중 firefox 1번 · 2026-12-01 · Mozilla 1937118 · Playwright 30399).
+//      근거: Playwright Test의 시험마다 timeout — 단위(줄 · 경로 · 쪽)마다 runUnit으로 시간 제한을 두고 넘으면 그 단위 이름으로 빨강
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
-// 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests)
+// 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 
@@ -393,11 +397,65 @@ for (const file of files) {
     })
   })
 }
+// ⑦ 브라우저를 띄우는 시험기는 시간 제한 단위(runUnit)를 쓴다
+const LAUNCH_ROOTS = (process.env.LAUNCH_ROOTS ?? "scripts,scripts/lib")
+  .split(",")
+  .filter(Boolean)
+const HELPER = /(^|\/)line-timeout\.mjs$/
+let launchers = 0
+for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
+  for (const f of readdirSync(dir).sort()) {
+    const file = path.join(dir, f)
+    if (!f.endsWith(".mjs") || !statSync(file).isFile()) continue
+    const sf = ts.createSourceFile(
+      file,
+      readFileSync(file, "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.JS
+    )
+    let launch = null
+    let imports = false
+    let runs = false
+    each(sf, (n) => {
+      // import … from "./lib/line-timeout.mjs" · await import("./lib/line-timeout.mjs")
+      if (
+        ts.isImportDeclaration(n) &&
+        ts.isStringLiteral(n.moduleSpecifier) &&
+        HELPER.test(n.moduleSpecifier.text)
+      )
+        imports = true
+      if (!ts.isCallExpression(n)) return
+      if (
+        n.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        n.arguments[0] &&
+        ts.isStringLiteral(n.arguments[0]) &&
+        HELPER.test(n.arguments[0].text)
+      )
+        imports = true
+      const { free, prop } = nameOf(n)
+      if (prop === "launch" && !launch) launch = n
+      if (free === "runUnit") runs = true
+    })
+    if (!launch) continue
+    launchers++
+    if (!imports || !runs) {
+      const at = sf.getLineAndCharacterOfPosition(launch.getStart(sf)).line + 1
+      bad.push(
+        `${file}:${at} ⑦ 브라우저를 띄우는데(.launch) 시간 제한 단위를 쓰지 않음(${imports ? "" : "scripts/lib/line-timeout.mjs를 부르지 않음 · "}${runs ? "" : "runUnit 부름 없음"}) — 안쪽 기다림이 멈추면 명령 전체가 소리 없이 멈춘다(단위마다 runUnit으로)`.replace(
+          " · )",
+          ")"
+        )
+      )
+    }
+  }
+}
+
 if (bad.length) {
   console.error(`시험이 재는 때 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음)`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit`
 )

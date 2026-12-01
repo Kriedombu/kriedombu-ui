@@ -15,6 +15,12 @@
 //   동시 수는 하나(페이지를 차례로 연다 — 결정 93 · 94). 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import { chromium, firefox } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { parts, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
@@ -41,6 +47,11 @@ if (unknown.length || !PAGES.length) {
 const failures = []
 const counts = { 4: 0, "4-none": 0, "12a": 0, "12b": 0, 14: 0, 27: 0 }
 const LINKS = 3
+// 시간 제한 단위 = 한 페이지의 한 항목(④ · ⑫ 확대 · ⑭ · C-027 ① · ⑫ 글자만). 상한 = 120초 — 2026-12-01 잰 가장 긴 단위 3.7초(button ⑫ 글자만)의 약 32배. ④는 링크 셋 × (새 페이지 4초 + 누름 3초)까지 기다리므로 그것(약 22초)의 다섯 배 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(120_000)
+/** 단위 하나(scripts/lib/line-timeout.mjs) — 멈추거나 던지면 그 단위 이름으로 실패 한 줄 */
+const unit = (name, fn) =>
+  runUnit(name, LIMIT, fn).catch((e) => failures.push(failLine(name, e)))
 
 /** 문서 가로 넘침과 넘친 것의 이름(check:common ②와 같은 식) */
 const overflow = (page) =>
@@ -84,239 +95,253 @@ try {
     try {
       for (const p of PAGES) {
         // ④ 새 탭
-        if (ITEMS.includes("4")) {
-          const ctx = await browser.newContext({
-            viewport: { width: 1280, height: 900 },
-            locale: "ko-KR",
-          })
-          const page = await ctx.newPage()
-          if (await open(page, server.base, p)) {
-            const hrefs = await page.evaluate((n) => {
-              const out = []
-              for (const a of document.querySelectorAll("main a[href]")) {
-                const h = a.getAttribute("href") ?? ""
-                const r = a.getBoundingClientRect()
-                if (
-                  h === "#" ||
-                  /^(mailto|tel|data|blob|javascript):/.test(h) ||
-                  a.hasAttribute("download") ||
-                  (a.getAttribute("target") ?? "_self") !== "_self" ||
-                  a.closest("[inert], [aria-hidden='true']") ||
-                  !r.width ||
-                  !r.height ||
-                  // 닫힌 <details> 안은 상자가 있어도 그려지지 않는다(content-visibility: hidden) — 사람이 못 누르는 링크는 재지 않음
-                  !a.checkVisibility()
-                )
-                  continue
-                const u = new URL(a.href, location.href)
-                if (u.origin !== location.origin) continue
-                if (
-                  u.pathname === location.pathname &&
-                  u.search === location.search &&
-                  !u.hash
-                )
-                  continue
-                a.dataset.browserItem = String(out.length)
-                out.push(h)
-                if (out.length >= n) break
-              }
-              return out
-            }, LINKS)
-            if (!hrefs.length) counts["4-none"]++
-            const here = page.url()
-            for (let i = 0; i < hrefs.length; i++) {
-              const link = page.locator(`[data-browser-item="${i}"]`)
-              const popup = ctx
-                .waitForEvent("page", { timeout: 4000 })
-                .catch(() => null)
-              await link.scrollIntoViewIfNeeded().catch(() => {})
-              await link
-                .click({ modifiers: ["ControlOrMeta"], timeout: 3000 })
-                .catch(() => {})
-              const other = await popup
-              await page.waitForTimeout(300)
-              counts["4"]++
-              if (!other)
-                failures.push(
-                  `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 글쇠로 눌러도 새 페이지가 열리지 않음`
-                )
-              if (page.url() !== here)
-                failures.push(
-                  `${p.slug} ④ 「${hrefs[i]}」 — 원래 페이지가 옮겨 감(${page.url().replace(server.base, "")})`
-                )
-              await other?.close().catch(() => {})
-              if (page.url() !== here) await open(page, server.base, p)
-            }
-          }
-          await ctx.close()
-        }
-        // ⑫ 확대 200% — 640 × 450
-        if (ITEMS.includes("12")) {
-          const ctx = await browser.newContext({
-            viewport: { width: 640, height: 450 },
-            locale: "ko-KR",
-          })
-          const page = await ctx.newPage()
-          if (await open(page, server.base, p)) {
-            const m = await overflow(page)
-            counts["12a"]++
-            if (m.over > 0)
-              failures.push(
-                `${p.slug} ⑫ 확대 200%(640) — 가로 넘침 ${m.over} ${m.who}`
-              )
-          }
-          await ctx.close()
-        }
-        // ⑭ 자바스크립트 끔
-        if (ITEMS.includes("14")) {
-          const ctx = await browser.newContext({
-            viewport: { width: 1280, height: 900 },
-            locale: "ko-KR",
-            javaScriptEnabled: false,
-          })
-          const page = await ctx.newPage()
-          const res = await page.goto(server.base + p.path, {
-            waitUntil: "load",
-          })
-          counts["14"]++
-          if (!res || res.status() >= 400)
-            failures.push(`${p.slug} ⑭ 자바스크립트 끔 — 응답 ${res?.status()}`)
-          else {
-            const empty = await page.evaluate((part) => {
-              const has = (el) =>
-                el.textContent.trim().length > 0 ||
-                el.querySelector(
-                  "img, svg, input, select, textarea, button, canvas, video, [role]"
-                )
-              if (!part) {
-                const main = document.querySelector("main")
-                return main && has(main) ? [] : ["main"]
-              }
-              const demos = [...document.querySelectorAll("[data-demo]")]
-              if (!demos.length) return ["견본 절 0"]
-              return demos.filter((d) => !has(d)).map((d) => d.dataset.demo)
-            }, p.part)
-            if (empty.length)
-              failures.push(
-                `${p.slug} ⑭ 자바스크립트 끔 — 내용 없는 절 ${empty.join(" · ")}`
-              )
-          }
-          await ctx.close()
-        }
-        // C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋
-        if (ITEMS.includes("27")) {
-          const ctx = await browser.newContext({
-            viewport: { width: 1280, height: 900 },
-            locale: "ko-KR",
-          })
-          const page = await ctx.newPage()
-          if (await open(page, server.base, p)) {
-            for (const d of ["compact", "regular", "roomy"])
-              for (const w of [320, 360, 768, 1280]) {
-                await page.setViewportSize({ width: w, height: 900 })
-                await page.evaluate((density) => {
-                  for (const el of [
-                    document.documentElement,
-                    ...document.querySelectorAll(".kui-scope"),
-                  ])
-                    el.dataset.density = density
-                }, d)
-                await page.waitForTimeout(120)
-                const measure = () =>
-                  page.evaluate(() => {
-                    const out = []
-                    // 칸(el)에서 이 요소(x)까지 — 숨김 · 절대 위치 · 잘라 숨김 · 말줄임이면 재지 않음
-                    const skip = (x, el) => {
-                      for (
-                        let y = x;
-                        y && y !== el.parentElement;
-                        y = y.parentElement
-                      ) {
-                        const s = getComputedStyle(y)
-                        if (
-                          s.display === "none" ||
-                          s.visibility === "hidden" ||
-                          (y !== el &&
-                            (s.position === "absolute" ||
-                              s.position === "fixed")) ||
-                          s.clip !== "auto" ||
-                          s.clipPath !== "none" ||
-                          s.textOverflow === "ellipsis" ||
-                          s.webkitLineClamp !== "none" ||
-                          y.classList.contains("kui-sr-only") ||
-                          y.classList.contains("sr-only")
-                        )
-                          return true
-                      }
-                      return false
-                    }
-                    const SEL =
-                      'main :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [data-slot$="badge"], [data-slot="tag"])'
-                    for (const el of document.querySelectorAll(SEL)) {
-                      const r = el.getBoundingClientRect()
-                      if (
-                        !r.width ||
-                        !r.height ||
-                        !el.checkVisibility() ||
-                        el.closest('[aria-hidden="true"], [inert]')
-                      )
-                        continue
-                      const boxes = []
-                      for (const c of el.querySelectorAll("*"))
-                        if (!skip(c, el)) boxes.push(c.getBoundingClientRect())
-                      const walker = document.createTreeWalker(
-                        el,
-                        NodeFilter.SHOW_TEXT
-                      )
-                      for (
-                        let t = walker.nextNode();
-                        t;
-                        t = walker.nextNode()
-                      ) {
-                        if (!t.textContent.trim() || skip(t.parentElement, el))
-                          continue
-                        const range = document.createRange()
-                        range.selectNodeContents(t)
-                        boxes.push(range.getBoundingClientRect())
-                      }
-                      for (const bx of boxes) {
-                        if (!bx.width || !bx.height) continue
-                        const o = Math.max(
-                          r.top - bx.top,
-                          bx.bottom - r.bottom,
-                          r.left - bx.left,
-                          bx.right - r.right
-                        )
-                        if (o > 1) {
-                          out.push(
-                            `${el.closest("[data-slot]")?.dataset.slot ?? el.tagName.toLowerCase()} 「${(el.textContent ?? "").trim().slice(0, 16)}」 ${o.toFixed(1)}px`
-                          )
-                          break
-                        }
-                      }
-                      if (out.length >= 3) break
-                    }
-                    return out
-                  })
-                let bad = await measure()
-                // 폭 · 밀도를 바꾼 직후의 움직임(컨테이너 질의로 바뀌는 배치)을 재지 않게 — 넘침이 보이면 0.4초 뒤 한 번 더 재서 그때도 넘친 것만
-                if (bad.length) {
-                  await page.waitForTimeout(400)
-                  bad = await measure()
-                }
-                counts["27"]++
-                for (const b of bad)
-                  failures.push(
-                    `${p.slug} C-027 ① ${w}px ${d} — 칸 밖으로 넘침 ${b}`
+        if (ITEMS.includes("4"))
+          await unit(`${p.slug} ④ 새 탭`, async (own) => {
+            const ctx = own(
+              await browser.newContext({
+                viewport: { width: 1280, height: 900 },
+                locale: "ko-KR",
+              })
+            )
+            const page = await ctx.newPage()
+            if (await open(page, server.base, p)) {
+              const hrefs = await page.evaluate((n) => {
+                const out = []
+                for (const a of document.querySelectorAll("main a[href]")) {
+                  const h = a.getAttribute("href") ?? ""
+                  const r = a.getBoundingClientRect()
+                  if (
+                    h === "#" ||
+                    /^(mailto|tel|data|blob|javascript):/.test(h) ||
+                    a.hasAttribute("download") ||
+                    (a.getAttribute("target") ?? "_self") !== "_self" ||
+                    a.closest("[inert], [aria-hidden='true']") ||
+                    !r.width ||
+                    !r.height ||
+                    // 닫힌 <details> 안은 상자가 있어도 그려지지 않는다(content-visibility: hidden) — 사람이 못 누르는 링크는 재지 않음
+                    !a.checkVisibility()
                   )
-                if (bad.length) break
+                    continue
+                  const u = new URL(a.href, location.href)
+                  if (u.origin !== location.origin) continue
+                  if (
+                    u.pathname === location.pathname &&
+                    u.search === location.search &&
+                    !u.hash
+                  )
+                    continue
+                  a.dataset.browserItem = String(out.length)
+                  out.push(h)
+                  if (out.length >= n) break
+                }
+                return out
+              }, LINKS)
+              if (!hrefs.length) counts["4-none"]++
+              const here = page.url()
+              for (let i = 0; i < hrefs.length; i++) {
+                const link = page.locator(`[data-browser-item="${i}"]`)
+                const popup = ctx
+                  .waitForEvent("page", { timeout: 4000 })
+                  .catch(() => null)
+                await link.scrollIntoViewIfNeeded().catch(() => {})
+                await link
+                  .click({ modifiers: ["ControlOrMeta"], timeout: 3000 })
+                  .catch(() => {})
+                const other = await popup
+                await page.waitForTimeout(300)
+                counts["4"]++
+                if (!other)
+                  failures.push(
+                    `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 글쇠로 눌러도 새 페이지가 열리지 않음`
+                  )
+                if (page.url() !== here)
+                  failures.push(
+                    `${p.slug} ④ 「${hrefs[i]}」 — 원래 페이지가 옮겨 감(${page.url().replace(server.base, "")})`
+                  )
+                await other?.close().catch(() => {})
+                if (page.url() !== here) await open(page, server.base, p)
               }
-          }
-          await ctx.close()
-        }
+            }
+          })
+        // ⑫ 확대 200% — 640 × 450
+        if (ITEMS.includes("12"))
+          await unit(`${p.slug} ⑫ 확대 200%`, async (own) => {
+            const ctx = own(
+              await browser.newContext({
+                viewport: { width: 640, height: 450 },
+                locale: "ko-KR",
+              })
+            )
+            const page = await ctx.newPage()
+            if (await open(page, server.base, p)) {
+              const m = await overflow(page)
+              counts["12a"]++
+              if (m.over > 0)
+                failures.push(
+                  `${p.slug} ⑫ 확대 200%(640) — 가로 넘침 ${m.over} ${m.who}`
+                )
+            }
+          })
+        // ⑭ 자바스크립트 끔
+        if (ITEMS.includes("14"))
+          await unit(`${p.slug} ⑭ 자바스크립트 끔`, async (own) => {
+            const ctx = own(
+              await browser.newContext({
+                viewport: { width: 1280, height: 900 },
+                locale: "ko-KR",
+                javaScriptEnabled: false,
+              })
+            )
+            const page = await ctx.newPage()
+            const res = await page.goto(server.base + p.path, {
+              waitUntil: "load",
+            })
+            counts["14"]++
+            if (!res || res.status() >= 400)
+              failures.push(
+                `${p.slug} ⑭ 자바스크립트 끔 — 응답 ${res?.status()}`
+              )
+            else {
+              const empty = await page.evaluate((part) => {
+                const has = (el) =>
+                  el.textContent.trim().length > 0 ||
+                  el.querySelector(
+                    "img, svg, input, select, textarea, button, canvas, video, [role]"
+                  )
+                if (!part) {
+                  const main = document.querySelector("main")
+                  return main && has(main) ? [] : ["main"]
+                }
+                const demos = [...document.querySelectorAll("[data-demo]")]
+                if (!demos.length) return ["견본 절 0"]
+                return demos.filter((d) => !has(d)).map((d) => d.dataset.demo)
+              }, p.part)
+              if (empty.length)
+                failures.push(
+                  `${p.slug} ⑭ 자바스크립트 끔 — 내용 없는 절 ${empty.join(" · ")}`
+                )
+            }
+          })
+        // C-027 ① 칸 밖으로 넘친 내용 — 폭 넷 × 밀도 셋
+        if (ITEMS.includes("27"))
+          await unit(`${p.slug} C-027 ①`, async (own) => {
+            const ctx = own(
+              await browser.newContext({
+                viewport: { width: 1280, height: 900 },
+                locale: "ko-KR",
+              })
+            )
+            const page = await ctx.newPage()
+            if (await open(page, server.base, p)) {
+              for (const d of ["compact", "regular", "roomy"])
+                for (const w of [320, 360, 768, 1280]) {
+                  await page.setViewportSize({ width: w, height: 900 })
+                  await page.evaluate((density) => {
+                    for (const el of [
+                      document.documentElement,
+                      ...document.querySelectorAll(".kui-scope"),
+                    ])
+                      el.dataset.density = density
+                  }, d)
+                  await page.waitForTimeout(120)
+                  const measure = () =>
+                    page.evaluate(() => {
+                      const out = []
+                      // 칸(el)에서 이 요소(x)까지 — 숨김 · 절대 위치 · 잘라 숨김 · 말줄임이면 재지 않음
+                      const skip = (x, el) => {
+                        for (
+                          let y = x;
+                          y && y !== el.parentElement;
+                          y = y.parentElement
+                        ) {
+                          const s = getComputedStyle(y)
+                          if (
+                            s.display === "none" ||
+                            s.visibility === "hidden" ||
+                            (y !== el &&
+                              (s.position === "absolute" ||
+                                s.position === "fixed")) ||
+                            s.clip !== "auto" ||
+                            s.clipPath !== "none" ||
+                            s.textOverflow === "ellipsis" ||
+                            s.webkitLineClamp !== "none" ||
+                            y.classList.contains("kui-sr-only") ||
+                            y.classList.contains("sr-only")
+                          )
+                            return true
+                        }
+                        return false
+                      }
+                      const SEL =
+                        'main :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [data-slot$="badge"], [data-slot="tag"])'
+                      for (const el of document.querySelectorAll(SEL)) {
+                        const r = el.getBoundingClientRect()
+                        if (
+                          !r.width ||
+                          !r.height ||
+                          !el.checkVisibility() ||
+                          el.closest('[aria-hidden="true"], [inert]')
+                        )
+                          continue
+                        const boxes = []
+                        for (const c of el.querySelectorAll("*"))
+                          if (!skip(c, el))
+                            boxes.push(c.getBoundingClientRect())
+                        const walker = document.createTreeWalker(
+                          el,
+                          NodeFilter.SHOW_TEXT
+                        )
+                        for (
+                          let t = walker.nextNode();
+                          t;
+                          t = walker.nextNode()
+                        ) {
+                          if (
+                            !t.textContent.trim() ||
+                            skip(t.parentElement, el)
+                          )
+                            continue
+                          const range = document.createRange()
+                          range.selectNodeContents(t)
+                          boxes.push(range.getBoundingClientRect())
+                        }
+                        for (const bx of boxes) {
+                          if (!bx.width || !bx.height) continue
+                          const o = Math.max(
+                            r.top - bx.top,
+                            bx.bottom - r.bottom,
+                            r.left - bx.left,
+                            bx.right - r.right
+                          )
+                          if (o > 1) {
+                            out.push(
+                              `${el.closest("[data-slot]")?.dataset.slot ?? el.tagName.toLowerCase()} 「${(el.textContent ?? "").trim().slice(0, 16)}」 ${o.toFixed(1)}px`
+                            )
+                            break
+                          }
+                        }
+                        if (out.length >= 3) break
+                      }
+                      return out
+                    })
+                  let bad = await measure()
+                  // 폭 · 밀도를 바꾼 직후의 움직임(컨테이너 질의로 바뀌는 배치)을 재지 않게 — 넘침이 보이면 0.4초 뒤 한 번 더 재서 그때도 넘친 것만
+                  if (bad.length) {
+                    await page.waitForTimeout(400)
+                    bad = await measure()
+                  }
+                  counts["27"]++
+                  for (const b of bad)
+                    failures.push(
+                      `${p.slug} C-027 ① ${w}px ${d} — 칸 밖으로 넘침 ${b}`
+                    )
+                  if (bad.length) break
+                }
+            }
+          })
       }
     } finally {
-      await browser.close()
+      await closeWithin(browser)
     }
   }
   // ⑫ 글자만 200% — 파이어폭스 글자 배율
@@ -330,38 +355,40 @@ try {
       },
     })
     try {
-      for (const p of PAGES) {
-        const ctx = await browser.newContext({
-          viewport: { width: 1280, height: 900 },
-          locale: "ko-KR",
+      for (const p of PAGES)
+        await unit(`${p.slug} ⑫ 글자만 200%`, async (own) => {
+          const ctx = own(
+            await browser.newContext({
+              viewport: { width: 1280, height: 900 },
+              locale: "ko-KR",
+            })
+          )
+          const page = await ctx.newPage()
+          if (await open(page, server.base, p)) {
+            const probe = await page.evaluate(() => {
+              const s = document.createElement("span")
+              s.textContent = "가"
+              s.style.cssText =
+                "font-size:10px;line-height:normal;position:absolute;top:0;left:0"
+              document.body.append(s)
+              const h = s.getBoundingClientRect().height
+              s.remove()
+              return h
+            })
+            if (probe < MIN)
+              failures.push(
+                `${p.slug} ⑫ 글자만 200% — 최소 글자 크기가 걸리지 않음(10px 글 높이 ${probe.toFixed(1)})`
+              )
+            const m = await overflow(page)
+            counts["12b"]++
+            if (m.over > 0)
+              failures.push(
+                `${p.slug} ⑫ 글자만 200%(1280) — 가로 넘침 ${m.over} ${m.who}`
+              )
+          }
         })
-        const page = await ctx.newPage()
-        if (await open(page, server.base, p)) {
-          const probe = await page.evaluate(() => {
-            const s = document.createElement("span")
-            s.textContent = "가"
-            s.style.cssText =
-              "font-size:10px;line-height:normal;position:absolute;top:0;left:0"
-            document.body.append(s)
-            const h = s.getBoundingClientRect().height
-            s.remove()
-            return h
-          })
-          if (probe < MIN)
-            failures.push(
-              `${p.slug} ⑫ 글자만 200% — 최소 글자 크기가 걸리지 않음(10px 글 높이 ${probe.toFixed(1)})`
-            )
-          const m = await overflow(page)
-          counts["12b"]++
-          if (m.over > 0)
-            failures.push(
-              `${p.slug} ⑫ 글자만 200%(1280) — 가로 넘침 ${m.over} ${m.who}`
-            )
-        }
-        await ctx.close()
-      }
     } finally {
-      await browser.close()
+      await closeWithin(browser)
     }
   }
 } catch (e) {

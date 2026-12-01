@@ -144,6 +144,10 @@ if (!process.env.JUDGE_CHILD) {
 const { chromium, firefox, webkit } = await import("playwright")
 const { tools } = await import("../tests/lib.mjs")
 const { startServer } = await import("./lib/server.mjs")
+const { closeWithin, runUnit, unitLimit } =
+  await import("./lib/line-timeout.mjs")
+// 시간 제한 단위 = 판정 줄 하나(기준 주소 · 엔진 · 줄 id). 상한 = 60초 — 2026-12-01 잰 가장 긴 줄 2.6초(webkit · menu/가1 · 동시 2)의 약 23배. 줄 안의 동작 · 읽기 하나는 10초(setDefaultTimeout)라 그 여섯 번까지 덮음 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(60_000)
 const ENGINES = { chromium, firefox, webkit }
 const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
   .split(",")
@@ -169,41 +173,52 @@ try {
           const row = rows[next++]
           const spec = row.시험
           if (spec.엔진 && !spec.엔진.includes(e)) continue
-          const ctx = await browser.newContext({
-            viewport: { width: spec.폭 ?? 1280, height: spec.높이 ?? 900 },
-            locale: spec.언어 ?? "ko-KR",
-            timezoneId: "Asia/Seoul",
-            ...(spec.움직임 ? { reducedMotion: spec.움직임 } : {}),
-          })
-          const page = await ctx.newPage()
-          // 없는 요소를 30초 기다리지 않는다 — 판정 줄의 동작 · 읽기는 10초 안
-          page.setDefaultTimeout(10000)
-          const errors = []
-          const ignored =
-            /Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/
-          page.on("pageerror", (x) => {
-            if (!ignored.test(x.message)) errors.push(x.message.split("\n")[0])
-          })
-          page.on("console", (m) => {
-            if (m.type() === "error" && !ignored.test(m.text()))
-              errors.push(m.text().split("\n")[0].slice(0, 200))
-          })
           const key = `${e} · ${row.id}`
           try {
-            const seen = await runRow(
-              tools({
-                page,
-                engine: e,
-                base: server.base,
-                slug: spec.쪽 ?? row.부품.쪽,
-              }),
-              row
-            )
-            // 오류거름 — 그 줄에서만 거르는 알려진 경고(정규식). 웹킷의 react-aria 판 자리 잡기 ResizeObserver 경고처럼(tests/parts/menu.mjs와 같음)
-            const left = spec.오류거름
-              ? errors.filter((x) => !new RegExp(spec.오류거름).test(x))
-              : errors
-            if (left.length) throw new Error(`브라우저 오류 — ${left[0]}`)
+            // 판정 줄 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 안쪽 기다림이 풀리지 않아도 그 줄 이름으로 빨강
+            // 이름에 기준 주소를 넣지 않는다 — 실패 글이 보기 값(seen)이 되어 사본 ↔ 묶음을 맞대므로
+            const seen = await runUnit(key, LIMIT, async (own) => {
+              const ctx = own(
+                await browser.newContext({
+                  viewport: {
+                    width: spec.폭 ?? 1280,
+                    height: spec.높이 ?? 900,
+                  },
+                  locale: spec.언어 ?? "ko-KR",
+                  timezoneId: "Asia/Seoul",
+                  ...(spec.움직임 ? { reducedMotion: spec.움직임 } : {}),
+                })
+              )
+              const page = await ctx.newPage()
+              // 없는 요소를 30초 기다리지 않는다 — 판정 줄의 동작 · 읽기는 10초 안
+              page.setDefaultTimeout(10000)
+              const errors = []
+              const ignored =
+                /Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/
+              page.on("pageerror", (x) => {
+                if (!ignored.test(x.message))
+                  errors.push(x.message.split("\n")[0])
+              })
+              page.on("console", (m) => {
+                if (m.type() === "error" && !ignored.test(m.text()))
+                  errors.push(m.text().split("\n")[0].slice(0, 200))
+              })
+              const seen = await runRow(
+                tools({
+                  page,
+                  engine: e,
+                  base: server.base,
+                  slug: spec.쪽 ?? row.부품.쪽,
+                }),
+                row
+              )
+              // 오류거름 — 그 줄에서만 거르는 알려진 경고(정규식). 웹킷의 react-aria 판 자리 잡기 ResizeObserver 경고처럼(tests/parts/menu.mjs와 같음)
+              const left = spec.오류거름
+                ? errors.filter((x) => !new RegExp(spec.오류거름).test(x))
+                : errors
+              if (left.length) throw new Error(`브라우저 오류 — ${left[0]}`)
+              return seen
+            })
             results[key] = { ok: true, seen }
           } catch (x) {
             const msg = String(x.message)
@@ -211,11 +226,9 @@ try {
               .slice(0, Number(process.env.JUDGE_MSG ?? 300))
             results[key] = { ok: false, seen: [msg] }
             failures.push(`${SOURCE} · ${key} (${row.요청}) — ${msg}`)
-          } finally {
-            await ctx.close()
           }
         }
-        await browser.close()
+        await closeWithin(browser)
       })
     )
   }

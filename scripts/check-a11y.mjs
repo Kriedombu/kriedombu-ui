@@ -11,6 +11,12 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 
@@ -26,18 +32,24 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 const WIDTHS = [360, 1280]
 const MODES = (process.env.MODES ?? "light,dark").split(",").filter(Boolean)
 const CONCURRENCY = Number(process.env.A11Y_CONCURRENCY ?? 4)
+// 시간 제한 단위 = 한 장(경로 · 폭 · 모드). 상한 = 60초 — 2026-12-01 잰 가장 긴 장 1.7초(/screens/products @ 360px · 동시 4)의 약 35배. 상태 경로의 기다림(0.9초 + 다시 옮김 최대 5초)을 넣어도 열 배 넘게 남음 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(60_000)
+const atOf = ([path, width, mode]) =>
+  `${path} @ ${width}px · ${mode === "dark" ? "다크" : "라이트"}`
 
 /** 한 장 — [경로, 폭, 모드]를 재서 { count, lines }(위반 수 · 적을 줄) */
-async function measure(browser, base, [path, width, mode]) {
-  const at = `${path} @ ${width}px · ${mode === "dark" ? "다크" : "라이트"}`
+async function measure(own, browser, base, [path, width, mode]) {
+  const at = atOf([path, width, mode])
   const lines = []
   let count = 0
   // 로그인하지 않고 잰다(시험 로그인은 결정 97로 뺐다) — 손님 · 권한 없음은 ?state=guest · forbidden 장이 맡는다
-  const ctx = await browser.newContext({
-    viewport: { width, height: 900 },
-    locale: "ko-KR",
-    colorScheme: mode,
-  })
+  const ctx = own(
+    await browser.newContext({
+      viewport: { width, height: 900 },
+      locale: "ko-KR",
+      colorScheme: mode,
+    })
+  )
   try {
     const page = await ctx.newPage()
     // 화면이 죽어도(Next 오류 화면) axe는 통과할 수 있다 — 불러오며 생긴 브라우저 오류도 위반으로 센다
@@ -108,8 +120,6 @@ async function measure(browser, base, [path, width, mode]) {
   } catch (e) {
     count++
     lines.push(`✗ ${at} — 실행 오류: ${e.message.split("\n")[0]}`)
-  } finally {
-    await ctx.close()
   }
   return { count, lines }
 }
@@ -127,7 +137,13 @@ try {
     Array.from({ length: Math.max(1, CONCURRENCY) }, async () => {
       while (next < tasks.length) {
         const i = next++
-        results[i] = await measure(browser, server.base, tasks[i])
+        // 한 장이 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 장 이름으로 위반 하나
+        results[i] = await runUnit(atOf(tasks[i]), LIMIT, (own) =>
+          measure(own, browser, server.base, tasks[i])
+        ).catch((e) => ({
+          count: 1,
+          lines: [`✗ ${failLine(atOf(tasks[i]), e)}`],
+        }))
       }
     })
   )
@@ -135,7 +151,7 @@ try {
     violations += r.count
     for (const line of r.lines) console.error(line)
   }
-  await browser.close()
+  await closeWithin(browser)
 } finally {
   server.stop()
 }

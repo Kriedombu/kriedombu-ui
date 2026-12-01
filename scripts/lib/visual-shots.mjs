@@ -14,6 +14,7 @@ import {
 import path from "node:path"
 import { chromium } from "playwright"
 
+import { closeWithin, failLine, runUnit, unitLimit } from "./line-timeout.mjs"
 import { parts } from "./paths.mjs"
 import {
   BASE_CACHE,
@@ -37,6 +38,9 @@ import {
   shot,
   widthCss,
 } from "./visual.mjs"
+
+// 시간 제한 단위 = 일감 하나(조합 × 부품 쪽 — 그 쪽의 조각을 모두 찍음). 상한 = 180초 — 2026-12-01 잰 가장 긴 일감 6.6초(94-grid 촘촘-web-light-1280-base · 페이지 4)의 약 27배. 동작 하나의 상한 SHOT_TIMEOUT(120초)보다 길게 — 찍기 하나가 늦은 것은 그 오류로, 일감 전체가 멈춘 것은 이 상한으로 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(180_000)
 
 /** VISUAL_PART=<k>/<n> — 없으면 null */
 export function partOf() {
@@ -121,8 +125,9 @@ export async function shootAll({
   mkdirSync(BASE_CACHE, { recursive: true })
   let done = 0
   try {
-    const per = await runPool(jobs, JOBS, async ({ c, p }) => {
-      const ctx = await browser.newContext(contextOptions(c.t.mode))
+    // 일감 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 일감 이름으로 찍기 실패
+    const job = async (own, { c, p }) => {
+      const ctx = own(await browser.newContext(contextOptions(c.t.mode)))
       const page = await ctx.newPage()
       page.setDefaultTimeout(SHOT_TIMEOUT)
       const errors = []
@@ -174,13 +179,19 @@ export async function shootAll({
       fail.push(
         ...errors.map((e) => `${folder} ${comboKey(c)} 페이지 오류: ${e}`)
       )
-      await ctx.close()
+      return { files, kept, fail }
+    }
+    const per = await runPool(jobs, JOBS, async ({ c, p }) => {
+      const name = `${folderOf(p.no, p.slug)} ${comboKey(c)}`
+      const r = await runUnit(name, LIMIT, (own) => job(own, { c, p })).catch(
+        (e) => ({ files: {}, kept: {}, fail: [failLine(name, e)] })
+      )
       done++
       if (done % 25 === 0 || done === jobs.length)
         log(
           `  찍음 ${done}/${jobs.length}쪽 · ${((Date.now() - t0) / 1000).toFixed(0)}초`
         )
-      return { files, kept, fail }
+      return r
     })
     const files = {}
     const kept = {}
@@ -192,7 +203,7 @@ export async function shootAll({
     }
     return { files, kept, fail, chromium: chromiumVersion, ms: Date.now() - t0 }
   } finally {
-    await browser.close()
+    await closeWithin(browser)
   }
 }
 

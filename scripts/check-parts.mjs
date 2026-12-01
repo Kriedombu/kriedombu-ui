@@ -5,6 +5,12 @@ import path from "node:path"
 import { chromium, firefox, webkit } from "playwright"
 
 import { tools } from "../tests/lib.mjs"
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const ENGINES = { chromium, firefox, webkit }
@@ -46,7 +52,8 @@ const server = process.env.KUI_BASE
   ? { base: process.env.KUI_BASE, stop() {} }
   : await startServer("PARTS_PORT")
 const failures = []
-const LINE_TIMEOUT_MS = Number(process.env.LINE_TIMEOUT_MS ?? 120000)
+// 시간 제한 단위 = 시험 줄 하나(엔진 · 부품 · 줄 이름). 상한 = 120초 — 2026-12-01 잰 가장 긴 줄 3.9초(firefox · screen-1 W2 판정 2-6 · 동시 4)의 약 30배. 부하(동시 6 · 같은 줄 열 벌)와 느린 엔진에서 몇 배 느려져도 맞는 줄을 자르지 않게 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(120_000)
 let count = 0
 try {
   for (const e of engines) {
@@ -69,39 +76,40 @@ try {
         while (next < tasks.length) {
           const { s, name, run } = tasks[next++]
           if (s.engines && !s.engines.includes(e)) continue
-          const ctx = await browser.newContext({
-            viewport: { width: 1280, height: 900 },
-            locale: "ko-KR",
-            timezoneId: "Asia/Seoul",
-            // 견본 판(canvas)으로 부른다 — 부품 페이지 머리의 쓰는 법 블록(D4) 없이 견본만. 부품 시험은 견본의 자리 · 누름을 재므로
-            // 문서 블록이 견본을 아래로 밀면 첫 화면 밖으로 나가 잰 값이 바뀐다(Storybook도 시험은 story canvas에서 · docs는 따로).
-            // 블록을 재는 시험(tests/parts/usage.mjs)은 묶음 context로 이 머리를 비운다
-            extraHTTPHeaders: { "x-kui-view": "canvas" },
-            ...(s.context ?? {}),
-            ...(run.context ?? {}),
-          })
-          const page = await ctx.newPage()
-          const errors = []
-          const aborted = /_rsc=.* due to access control checks/
-          page.on("pageerror", (x) => {
-            if (!aborted.test(x.message)) errors.push(x.message.split("\n")[0])
-          })
-          page.on("console", (m) => {
-            if (
-              m.type() === "error" &&
-              !/Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/.test(
-                m.text()
-              )
-            )
-              errors.push(m.text().split("\n")[0].slice(0, 200))
-          })
           count++
           try {
-            // 시험 줄 하나의 바깥 시간 제한 — 안쪽 기다림이 풀리지 않아도 명령 전체가 소리 없이 멈추지 않고 그 줄 이름으로 빨강
-            // (Playwright Test의 시험마다 timeout과 같은 생각 · 기본 30초 — 여기는 견본 화면의 긴 줄을 덮게 LINE_TIMEOUT_MS)
-            let timer
-            await Promise.race([
-              run(
+            // 시험 줄 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 안쪽 기다림이 풀리지 않아도 명령 전체가 소리 없이 멈추지 않고 그 줄 이름으로 빨강
+            await runUnit(`${e} · ${s.slug} · ${name}`, LIMIT, async (own) => {
+              const ctx = own(
+                await browser.newContext({
+                  viewport: { width: 1280, height: 900 },
+                  locale: "ko-KR",
+                  timezoneId: "Asia/Seoul",
+                  // 견본 판(canvas)으로 부른다 — 부품 페이지 머리의 쓰는 법 블록(D4) 없이 견본만. 부품 시험은 견본의 자리 · 누름을 재므로
+                  // 문서 블록이 견본을 아래로 밀면 첫 화면 밖으로 나가 잰 값이 바뀐다(Storybook도 시험은 story canvas에서 · docs는 따로).
+                  // 블록을 재는 시험(tests/parts/usage.mjs)은 묶음 context로 이 머리를 비운다
+                  extraHTTPHeaders: { "x-kui-view": "canvas" },
+                  ...(s.context ?? {}),
+                  ...(run.context ?? {}),
+                })
+              )
+              const page = await ctx.newPage()
+              const errors = []
+              const aborted = /_rsc=.* due to access control checks/
+              page.on("pageerror", (x) => {
+                if (!aborted.test(x.message))
+                  errors.push(x.message.split("\n")[0])
+              })
+              page.on("console", (m) => {
+                if (
+                  m.type() === "error" &&
+                  !/Failed to load resource|downloadable font: download failed.*status=2152398850|_rsc=.* due to access control checks/.test(
+                    m.text()
+                  )
+                )
+                  errors.push(m.text().split("\n")[0].slice(0, 200))
+              })
+              await run(
                 tools({
                   page,
                   engine: e,
@@ -110,34 +118,15 @@ try {
                   path: s.path,
                 }),
                 { ctx }
-              ),
-              new Promise((_, no) => {
-                timer = setTimeout(
-                  () =>
-                    no(
-                      new Error(
-                        `시험 줄이 ${LINE_TIMEOUT_MS / 1000}초 안에 끝나지 않음(멈춤)`
-                      )
-                    ),
-                  LINE_TIMEOUT_MS
-                )
-              }),
-            ]).finally(() => clearTimeout(timer))
-            if (errors.length && !run.allowErrors)
-              throw new Error(`브라우저 오류 — ${errors[0]}`)
+              )
+              if (errors.length && !run.allowErrors)
+                throw new Error(`브라우저 오류 — ${errors[0]}`)
+            })
           } catch (x) {
-            failures.push(
-              `${e} · ${s.slug} · ${name} — ${String(x.message).split("\n")[0].slice(0, 300)}`
-            )
-          } finally {
-            // 멈춘 줄의 쪽은 닫기도 멈출 수 있다 — 10초 뒤에는 기다리지 않고 다음 줄로
-            await Promise.race([
-              ctx.close(),
-              new Promise((ok) => setTimeout(ok, 10000)),
-            ])
+            failures.push(failLine(`${e} · ${s.slug} · ${name}`, x))
           }
         }
-        await browser.close()
+        await closeWithin(browser)
       })
     )
   }
