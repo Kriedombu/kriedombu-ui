@@ -346,16 +346,22 @@ export const ko = {
   },
   gallery: {
     label: (name: string) => `${name} 이미지`,
+    /** 뿌리의 역할 설명(aria-roledescription — 작성자가 현지화하는 글 · WAI-ARIA 1.2 6.4) */
+    carousel: "슬라이드",
     slide: "이미지",
     prev: "이전 이미지",
     next: "다음 이미지",
     position: "이미지 ",
     show: (i: number) => `이미지 ${i} 보기`,
+    /** 작은 사진 묶음(APG Carousel Grouped — 「Choose slide to display」) */
+    picker: "표시할 이미지 선택",
     alt: (name: string, i: number, total: number) =>
       `${name} — 이미지 ${i}/${total}`,
   },
   rail: {
     fallback: "슬라이드",
+    /** 초점 받는 가로 스크롤 줄의 이름 */
+    list: (name: string) => `${name} 목록`,
     prev: (name: string) => `${name} 이전`,
     next: (name: string) => `${name} 다음`,
     pages: (name: string) => `${name} 페이지`,

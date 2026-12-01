@@ -2,7 +2,8 @@
 
 // 90 사진 넘김 — 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 되살림-A 90r
 // 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 움직임 줄이기면 바로
-import { ToggleButton } from "@heroui/react"
+// 역할: APG Carousel(Grouped) — 뿌리 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
+//   작은 사진 단추는 이름 붙은 group(gallery.picker) 안, 지금 장의 단추는 aria-disabled(Tab에 남는다 — APG)
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 
@@ -104,24 +105,24 @@ function Thumb({
   const copy = useCopy()
   const [load, imgRef] = usePhotoLoad(image.small)
   return (
-    <li>
-      <ToggleButton
-        isSelected={selected}
-        onChange={onSelect}
-        aria-label={copy.gallery.show(i + 1)}
-        data-photo={load.state}
-        className="kui-gallery-thumb"
-      >
-        <span className="kui-gallery-thumb-photo" aria-hidden="true">
-          <PhotoFill
-            alt=""
-            fallbackIcon={fallbackIcon}
-            load={load}
-            imgRef={imgRef}
-          />
-        </span>
-      </ToggleButton>
-    </li>
+    <button
+      type="button"
+      aria-label={copy.gallery.show(i + 1)}
+      aria-disabled={selected || undefined}
+      data-selected={selected ? "true" : undefined}
+      data-photo={load.state}
+      className="kui-gallery-thumb"
+      onClick={() => !selected && onSelect()}
+    >
+      <span className="kui-gallery-thumb-photo" aria-hidden="true">
+        <PhotoFill
+          alt=""
+          fallbackIcon={fallbackIcon}
+          load={load}
+          imgRef={imgRef}
+        />
+      </span>
+    </button>
   )
 }
 
@@ -210,7 +211,7 @@ export function Gallery({
     <section
       {...domProps(rest)}
       data-slot="gallery"
-      aria-roledescription="carousel"
+      aria-roledescription={copy.gallery.carousel}
       aria-label={copy.gallery.label(label)}
       data-at={at + 1}
       className="kui-gallery"
@@ -302,7 +303,12 @@ export function Gallery({
           {at + 1} / {n}
         </p>
       </div>
-      <ul className="kui-gallery-thumbs" data-slot="gallery-thumbs">
+      <div
+        role="group"
+        aria-label={copy.gallery.picker}
+        className="kui-gallery-thumbs"
+        data-slot="gallery-thumbs"
+      >
         {images.map((img, i) => (
           <Thumb
             key={img.id}
@@ -313,7 +319,7 @@ export function Gallery({
             onSelect={() => go(i, i > at ? 1 : -1)}
           />
         ))}
-      </ul>
+      </div>
     </section>
   )
 }
