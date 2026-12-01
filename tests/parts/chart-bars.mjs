@@ -4,7 +4,11 @@ import { easeNums, easeOf, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
-const ready = (t, id) => t.$(svg(id)).waitFor()
+/** 그려지고 들어오는 움직임(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝날 때까지(t.entered · chart-area-donut과 같은 꼴) */
+const ready = async (t, id) => {
+  await t.$(svg(id)).waitFor()
+  await t.entered(svg(id))
+}
 /** 막대마다 [불투명도, 칠] */
 const bars = (t, id) =>
   t.page
