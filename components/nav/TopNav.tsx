@@ -4,7 +4,8 @@
 // 아이콘 링크까지만 주고 로고 · 메뉴 목록 · 계정 메뉴의 항목은 앱이 넣는다
 // - StickyHeader: 64 넘게 내리면 얇아지고 8 안으로 올라와야 되돌아온다(같은 값이면 떨림). 높이 · 옆 여백 200ms, 움직임 줄이기면 바로.
 //   아래 1px separator 선은 내리기 전에도 늘(W2 판정 3-3)
-//   잰 높이를 --kui-header-h(114)에 적고, 안에 초점이 있는 동안 <html data-focus-in-header>(108)
+//   잰 높이를 --kui-header-h(114)에 적고, 안에 초점이 있는 동안 <html data-focus-in-header>(108).
+//   바로 위 부모에 overflow-anchor: none — 얇아져도 브라우저 스크롤 고정이 scrollY를 고치지 않는다(D8 후속)
 // - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 단추 + 왼쪽 서랍(58). 폭은 셸을 감싼 칸(Shell)으로 잰다
 //   지금 위치는 굵은 글 + 아래 2px(가로) · 옅은 칸 + 안쪽 선 + 굵은 글(서랍). 굵어져도 폭은 그대로(굵은 글을 같은 칸에 숨겨 폭을 잡음)
 // - HeaderIconLink: 아이콘 + 겹친 수(70 CountBadge.Anchor) — 이름은 「장바구니 4개」. isWideOnly면 1024 아래에서 접힌다
@@ -69,6 +70,18 @@ export function StickyHeader({
     window.addEventListener("scroll", update, { passive: true })
     return () => window.removeEventListener("scroll", update)
   }, [shrinkAt, growAt])
+  // 얇아지면 문서 흐름 안에서 높이가 줄어 브라우저의 스크롤 고정(CSS Scroll Anchoring)이 아래 내용을 붙잡고 scrollY를 고친다(잎 실측 240 → 224 · D8 후속).
+  // 고정 후보에서 머리글의 부모 아래를 뺀다 — Chrome 안내 「state-aware sticky headers」: 붙은 요소의 바로 위 부모에 overflow-anchor: none
+  // (:root · body 전체가 아니라). W3C css-scroll-anchoring §2.2 — overflow-anchor: none인 요소와 그 자손은 고정 후보가 아니다
+  useEffect(() => {
+    const parent = ref.current?.parentElement
+    if (!parent) return
+    const before = parent.style.overflowAnchor
+    parent.style.overflowAnchor = "none"
+    return () => {
+      parent.style.overflowAnchor = before
+    }
+  }, [])
   usePageVar("--kui-header-h", ref)
   useFocusInHeader(ref)
   return (

@@ -5,7 +5,8 @@ import { headerH, headerThinH } from "../lib.mjs"
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
-/** 머리글이 얇아지며 브라우저의 스크롤 고정(overflow-anchor)이 자리를 16만큼 당길 수 있다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로 */
+/** 머리글이 얇아지는 동안(0.2초) 아래 내용이 16 올라간다 — 내리기는 t.scrolledTo(얇아짐 표시 · 머리글 움직임 끝 · 스크롤 멈춤)로.
+ *  브라우저의 스크롤 고정(overflow-anchor)은 머리글이 부모에서 끈다(D8 후속 — 전에는 자리를 16만큼 당겼다) */
 /** 문턱 시험 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
 const exact = async (t, y) => {
   await t.page.evaluate((v) => {
@@ -65,6 +66,23 @@ export default {
             )
           ),
           "200ms"
+        )
+      },
+    "D8 후속 얇아져도 scrollY 그대로 — 스크롤 고정(CSS Scroll Anchoring)이 자리를 당기지 않음 · 부모 overflow-anchor none":
+      async (t) => {
+        await t.open()
+        await t.scrolledTo(240, { scrolled: true })
+        t.eq(await t.page.evaluate(() => window.scrollY), 240, "240 그대로")
+        // 스크롤 고정이 없는 엔진(속성을 모름)은 자리만 본다
+        t.ok(
+          await t
+            .$("@header")
+            .evaluate(
+              (el) =>
+                !CSS.supports("overflow-anchor", "none") ||
+                getComputedStyle(el.parentElement).overflowAnchor === "none"
+            ),
+          "부모 overflow-anchor none"
         )
       },
     "밀도 — 평소 · 얇음(c-h + gut + k / c-h + k)": async (t) => {
