@@ -78,8 +78,12 @@ export const NAV: Record<string, Usage> = {
         note: "{ id, label } — id는 구역 제목의 id",
       },
       { name: "label", of: "AnchorNav", note: "이름(「상품 정보 바로가기」)" },
+      {
+        name: "orientation",
+        of: "AnchorNav",
+        note: "horizontal 가로 줄 · vertical 옆 칸 목차(지금 구역 표시)",
+      },
     ],
-    propsNote: "속성이 둘뿐 — 가려지지 않는 여백은 머리글 높이 변수가 정함",
     code: `import { AnchorNav } from "kriedombu-ui"
 
 <AnchorNav label="상품 정보 바로가기" items={[{ id: "spec", label: "규격" }, { id: "ship", label: "배송" }]} />`,

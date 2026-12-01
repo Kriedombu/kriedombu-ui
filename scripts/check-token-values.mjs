@@ -90,6 +90,13 @@ const ALLOW = [
     "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(판 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 띠 -16 · -8 · -48 · 접힘 하위 판 폭 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
   ],
   [
+    "바로가기 세로(78 목차) 지금 띠 2",
+    /\.kui-anchor-nav\[data-orientation="vertical"\]/,
+    /^(box-shadow|border-inline-start)$/,
+    /^2px$/,
+    "81 옆 메뉴 지금 위치의 왼쪽 띠 2(위 줄 · 강제 색은 2px Highlight — 05 20-6)와 같은 띠 — 78 세로(한 페이지 설명 D4-1 목차 · 권고-기록)",
+  ],
+  [
     "머리글 아래 띄움 12",
     null,
     /^scroll-(padding|margin)(-top|-bottom|-block)?(-start|-end)?$/,

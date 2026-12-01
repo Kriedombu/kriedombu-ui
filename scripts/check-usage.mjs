@@ -7,7 +7,7 @@
 //     부르는 모듈은 kriedombu-ui 진입점 · react · react-dom · next/* · lucide-react · pretendard/* · ./globals.css만 · kriedombu-ui를 하나 이상 부름 ·
 //     JSX 태그(대문자)는 모두 import됨 · 계약에 있는 이름을 쓰면 import됨 · 계약 부품의 JSX 속성은 그 부품의 속성(aria-* · data-* · key 제외) ·
 //     앱 공용 부품(대장 entry)은 그 진입점에서 부름. 한 페이지 설명의 css 토막은 @import "kriedombu-ui/…"가 exports에 있다
-//  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 견본 slug(층도 같음) · 절 id(누가 무엇을)
+//  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 견본 slug(층도 같음) · 절 id 겹침 없음
 //  ⑥ 패키지 README.md에 한 페이지 설명 ⑥(설치 · 쓰는 법)의 토막이 글자 그대로 있다
 //  ⑦ 코드 블록(121 CodeBlock): 쓰는 법 lang(tsx · ts)이 토막과 맞음 · 한 페이지 설명 lang = README 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
 //  ⑧ 한 페이지 설명 7절(정한 기준 · 넓히는 법): 근거 줄(파일:줄)에 근거 낱말이 있음 · 따른 곳 = 원칙 2의 다섯 · 넓히는 법 코드 토막 대조
@@ -245,12 +245,11 @@ for (const p of P) {
   }
 }
 
-// ⑤ 한 페이지 설명
-const sectionIds = new Set(guide.SECTIONS.map((s) => s.id))
-for (const a of guide.AUDIENCE)
-  for (const id of a.sections)
-    if (!sectionIds.has(id))
-      fail(`한 페이지 설명 누가 무엇을 ${a.who} — 없는 절 ${id}`)
+// ⑤ 한 페이지 설명 — 절 id는 겹치지 않는다(목차 · 앵커가 절 id로 간다. 「누가 무엇을」 세 줄은 D4-1에서 걷음)
+const sectionIds = guide.SECTIONS.map((s) => s.id)
+for (const id of new Set(sectionIds))
+  if (sectionIds.filter((x) => x === id).length > 1)
+    fail(`한 페이지 설명 절 id ${id}가 두 번`)
 const roles = new Set([...TOKENS].filter((n) => !n.startsWith("--kui-")))
 for (const g of guide.ROLE_GROUPS)
   for (const r of g.roles)
