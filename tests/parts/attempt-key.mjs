@@ -136,13 +136,15 @@ export default {
       },
     "UC-104-08 시계를 하루 옮겨도 내용이 같으면 같은 키(시각으로 갈리지 않음)":
       async (t) => {
-        await t.page.clock.install()
-        await start(t)
+        // 쥔 시계(심기만 한 시계는 실제 시간을 따라 흐른다 — check:test-waits ⑬) · 하루는 쪽의 시각에서 센다
+        await t.openHeld()
+        await hydrated(t, '[data-testid="send"]')
         await answer(t, "끊김").click()
         await t.$("@send").click()
         await t.page.clock.runFor(400)
         await settled(t, 1)
-        await t.page.clock.setSystemTime(Date.now() + 86_400_000)
+        const now = await t.page.evaluate(() => Date.now())
+        await t.page.clock.setSystemTime(now + 86_400_000)
         await t.$("@send").click()
         await t.page.clock.runFor(400)
         await settled(t, 2)

@@ -1224,9 +1224,9 @@ const sw = {
     },
     "UC-34-04 실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
       async (t) => {
-        // 견본의 0.3초를 시험이 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이)
-        await t.page.clock.install()
-        await t.open()
+        // 견본의 0.3초를 시험이 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이).
+        // 심기만 한 시계(page.clock.install)는 실제 시간을 따라 흘러 누름 사이에 0.3초가 지나면 되돌림이 돈다 — 열고 멈추는 t.openHeld로(check:test-waits ⑬)
+        await t.openHeld()
         await t.$(row("fail")).click()
         await t.$(row("fail")).click()
         t.ok(!(await on(t, input("fail"))), "두 번째 누름은 바로 꺼짐")

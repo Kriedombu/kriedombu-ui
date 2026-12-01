@@ -33,6 +33,7 @@
 //   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 누름으로 새 탭을 여는 시험기(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
 //      tests/lib.mjs launchOpts(엔진)로 — Playwright 1.62-1.65 headless shell 크로미움에서 새 탭이 이따금 안 열린다(빈 기계에서 checkbox ④ 4/6 ·
 //      https://github.com/microsoft/playwright/issues/42142 · 우회 channel "chromium"). 1.66 이상으로 올리면 launchOpts의 그 줄을 걷는다
+//   ⑬ (⑨의 이웃 — 흐르는 가짜 시계) tests/lib.mjs 밖의 page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심은 시계는 멈추기 전까지 실제 시간을 따라 흐른다(쥔 시계는 t.openHeld)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -641,6 +642,46 @@ for (const file of files) {
     )
 }
 
+// ⑬ 심기만 한 시계 — tests/lib.mjs 밖에서 page.clock.install(…)을 부른 함수에 그 뒤의 page.clock.pauseAt(…)이 없으면 빨강.
+//    심은 시계는 멈추기 전까지 실제 시간을 따라 흘러 타이머가 제때 돈다 — 「견본의 0.3초를 시험이 옮긴다」고 적은 시험도
+//    부하에서 누름 사이에 0.3초가 지나 앞 되돌림이 돌았다(switch UC-34-04 「빠르게 두 번」 firefox 부하 1번 · SLOWMO 400 주입 옛 꼴 15/15 빨강
+//    2026-12-02). 쥔 시계는 t.openHeld(열고 pauseAt) — 시각을 정해야 하면 install 뒤 같은 함수에서 pauseAt.
+//    근거: Playwright Clock 「pauseAt — Once this method is called, no timers are fired unless runFor, fastForward, pauseAt or resume is called」 ·
+//    「resume — time resumes flowing, timers are fired as usual」(https://playwright.dev/docs/api/class-clock · https://playwright.dev/docs/clock)
+let installs = 0
+for (const file of files) {
+  if (path.resolve(file) === LIB) continue
+  const src = readFileSync(file, "utf8")
+  if (!/clock\.install\(/.test(src)) continue
+  const sf = ts.createSourceFile(
+    file,
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.JS
+  )
+  const clockCall = (n, name) =>
+    ts.isCallExpression(n) &&
+    ts.isPropertyAccessExpression(n.expression) &&
+    n.expression.name.text === name &&
+    ts.isPropertyAccessExpression(n.expression.expression) &&
+    n.expression.expression.name.text === "clock"
+  each(sf, (n) => {
+    if (!clockCall(n, "install")) return
+    installs++
+    let fn = n.parent
+    while (fn && !ts.isFunctionLike(fn)) fn = fn.parent
+    const after = some(
+      fn ?? sf,
+      (x) => clockCall(x, "pauseAt") && x.getStart(sf) > n.getStart(sf)
+    )
+    if (!after)
+      bad.push(
+        `${path.relative(process.cwd(), file)}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1} ⑬ page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심기만 한 시계는 실제 시간을 따라 흘러 앱 타이머가 부하에서 시험 동작 사이에 돈다(t.openHeld로)`
+      )
+  })
+}
+
 // ⑨ 톱니 — 파일마다 쉼 수 · 판정 표의 시계 없는 쉼 · 연타 · 두번 줄 수가 기준보다 늘지 않음
 const BASELINE = path.resolve(
   import.meta.dirname,
@@ -696,5 +737,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )
