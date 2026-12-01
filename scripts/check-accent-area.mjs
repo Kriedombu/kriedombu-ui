@@ -10,6 +10,12 @@
 // 환경: ONLY=slug,… · AREA_MAX(%) · KUI_BASE · ACCENT_DUMP=1(자리 밖 요소를 모두 보임)
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const VIVID = [
@@ -142,6 +148,8 @@ const PLACES = [
 //   만든 쪽이 제안하는 값 [사람이 정할 것]
 const AREA_MAX = Number(process.env.AREA_MAX ?? 10)
 
+// 시간 제한 단위 = 한 쪽(/parts/<slug> — 자리 한 번 + 네 테마 쪽 전체 사진 · 화소 셈). 상한 = 60초 — 2026-12-01 잰 가장 긴 쪽 2.1초(/parts/button)의 약 29배. 긴 쪽은 전체 쪽 사진 넷이 커지므로 넉넉히 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(60_000)
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const server = process.env.KUI_BASE
   ? { base: process.env.KUI_BASE, stop() {} }
@@ -152,19 +160,22 @@ const offPlace = new Map()
 const usedPlaces = new Set()
 try {
   const browser = await chromium.launch()
-  const home = await browser.newPage()
-  await home.goto(server.base)
-  const all = await home
-    .locator('a[href^="/parts/"]')
-    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
-  await home.close()
+  const all = await runUnit("목차", LIMIT, async (own) => {
+    const home = own(await browser.newPage())
+    await home.goto(server.base)
+    return home
+      .locator('a[href^="/parts/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+  })
   const slugs = all.filter((s) => !only || only.includes(s))
-  const one = async (slug) => {
-    const ctx = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
-      locale: "ko-KR",
-      reducedMotion: "reduce",
-    })
+  const one = async (own, slug) => {
+    const ctx = own(
+      await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        locale: "ko-KR",
+        reducedMotion: "reduce",
+      })
+    )
     const page = await ctx.newPage()
     await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
     await page.evaluate(() => document.fonts.ready)
@@ -347,15 +358,23 @@ try {
         h: ratio.h,
       })
     }
-    await ctx.close()
   }
   const queue = [...slugs]
   await Promise.all(
     Array.from({ length: 4 }, async () => {
-      while (queue.length) await one(queue.shift())
+      while (queue.length) {
+        // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
+        const slug = queue.shift()
+        await runUnit(`/parts/${slug}`, LIMIT, (own) => one(own, slug)).catch(
+          (e) => bad.push(failLine(`/parts/${slug}`, e))
+        )
+      }
     })
   )
-  await browser.close()
+  await closeWithin(browser)
+} catch (e) {
+  // 목차 단위가 넘음 — 이름 있는 실패 한 줄로
+  bad.push(failLine("실행 오류", e))
 } finally {
   server.stop()
 }
@@ -370,6 +389,7 @@ for (const a of areas)
     )
 if (!areas.length) {
   console.error("선명한 색 검사 실패 — 잰 쪽이 없다")
+  for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 const sorted = [...areas].sort((a, b) => b.pct - a.pct)

@@ -11,6 +11,12 @@
 import { chromium } from "playwright"
 
 import { declarations, read, walk } from "./lib/css-walk.mjs"
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const PLACES = [
@@ -215,6 +221,8 @@ for (const f of walk(DIR, /\.css$/))
   }
 const unused = [...ALL.keys()].filter((k) => !used.has(k))
 
+// 시간 제한 단위 = 한 쪽(/parts/<slug> — 굵은 글 한 번 훑기). 상한 = 30초 — 2026-12-01 잰 가장 긴 쪽 0.7초(/parts/grid)의 약 43배 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(30_000)
 // ② 그려진 쪽
 let pages = 0
 let boldSeen = 0
@@ -225,12 +233,13 @@ if (process.env.WEIGHTS_STATIC !== "1") {
     : await startServer("WEIGHTS_PORT")
   try {
     const browser = await chromium.launch()
-    const home = await browser.newPage()
-    await home.goto(server.base)
-    const all = await home
-      .locator('a[href^="/parts/"]')
-      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
-    await home.close()
+    const all = await runUnit("목차", LIMIT, async (own) => {
+      const home = own(await browser.newPage())
+      await home.goto(server.base)
+      return home
+        .locator('a[href^="/parts/"]')
+        .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
+    })
     const slugs = all.filter((s) => !only || only.includes(s))
     if (!slugs.length) throw new Error("견본 쪽이 없다")
     const placeSel = PLACES.map((p) => ({
@@ -241,11 +250,13 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         .join(", "),
     }))
     const seen = new Map() // 같은 자리(부품 · 요소)는 한 번만
-    const one = async (slug) => {
-      const ctx = await browser.newContext({
-        viewport: { width: 1280, height: 900 },
-        locale: "ko-KR",
-      })
+    const one = async (own, slug) => {
+      const ctx = own(
+        await browser.newContext({
+          viewport: { width: 1280, height: 900 },
+          locale: "ko-KR",
+        })
+      )
       const page = await ctx.newPage()
       await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
       await page.evaluate(() => document.fonts.ready)
@@ -305,19 +316,27 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         if (!seen.get(key).slugs.includes(slug)) seen.get(key).slugs.push(slug)
       }
       pages++
-      await ctx.close()
     }
     const queue = [...slugs]
     await Promise.all(
       Array.from({ length: 4 }, async () => {
-        while (queue.length) await one(queue.shift())
+        while (queue.length) {
+          // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
+          const slug = queue.shift()
+          await runUnit(`/parts/${slug}`, LIMIT, (own) => one(own, slug)).catch(
+            (e) => bad.push(failLine(`/parts/${slug}`, e))
+          )
+        }
       })
     )
-    await browser.close()
+    await closeWithin(browser)
     for (const f of seen.values())
       bad.push(
         `② 그려진 쪽 [${f.slot || "슬롯 없음"}] ${f.tag}${f.cls ? "." + f.cls : ""} ${f.w} 「${f.text}」 — ${f.slugs.slice(0, 4).join(" · ")}${f.slugs.length > 4 ? ` 외 ${f.slugs.length - 4}` : ""}`
       )
+  } catch (e) {
+    // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
+    bad.push(failLine("② 실행 오류", e))
   } finally {
     server.stop()
   }
@@ -326,7 +345,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
 const tiers = PLACES.filter((p) => p.tier !== "공통")
   .map((p) => `${p.place}(${p.tier})`)
   .join(" · ")
-const tail = `CSS 굵은 규칙 ${rules}${pages ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세 · 견본만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
+const tail = `CSS 굵은 규칙 ${rules}${process.env.WEIGHTS_STATIC !== "1" ? ` · 그려진 쪽 ${pages}쪽 굵은 글 ${boldSeen}` : " · 그려진 쪽 건너뜀(WEIGHTS_STATIC=1)"} · 부품 명세 · 견본만이 근거인 자리(05에 예외 줄 필요): ${tiers}${unused.length ? ` · 쓰이지 않은 자리 ${unused.join(" · ")}` : ""}`
 if (bad.length) {
   console.error(`굵은 글 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)

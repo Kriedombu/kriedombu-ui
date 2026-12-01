@@ -17,6 +17,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const failures = []
@@ -246,253 +252,265 @@ const PHOTO_CELLS = [
   ["text160", "failed", true],
 ]
 let photoCells = 0
+// 시간 제한 단위 = 쪽 열기 하나(목차 · 89 견본) 또는 범위 하나의 한 모드(대비 · 89 자리표시). 상한 = 60초 — 2026-12-01 잰 가장 긴 단위 0.5초(/parts/photo 열기)의 120배. 89 견본 열기는 받지 못함을 15초까지 기다리므로(waitForFunction) 그것의 네 배 · LINE_TIMEOUT_MS로 덮음
+//   쪽은 범위마다 같이 쓴다(테마만 바꿔 잰다) — 넘으면 그 단위 이름으로 빨강, 쪽은 끝에 닫는다
+const LIMIT = unitLimit(60_000)
+const unit = (name, fn) =>
+  runUnit(name, LIMIT, fn).catch((e) => failures.push(failLine(name, e)))
 
 const server = await startServer("TOKENS_PORT")
 try {
   const browser = await chromium.launch()
   const page = await browser.newPage()
-  await page.goto(server.base + "/")
+  await unit("목차 열기", () => page.goto(server.base + "/"))
   for (const [scopeName, id, extra] of SCOPES)
-    for (const mode of MODES) {
-      const r = await page.evaluate(
-        ({ pairs, id, mode, extraCss }) => {
-          const html = document.documentElement
-          html.setAttribute("data-theme", mode)
-          html.classList.remove("light", "dark")
-          html.classList.add(mode)
-          if (id === null) html.removeAttribute("data-kui-theme")
-          else html.setAttribute("data-kui-theme", id)
-          // 덧댈 테마(darren-admin — :root)는 같은 층(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 덮는다
-          document.getElementById("__tokens-extra")?.remove()
-          if (extraCss) {
-            const st = document.createElement("style")
-            st.id = "__tokens-extra"
-            st.textContent = extraCss
-            document.head.appendChild(st)
+    for (const mode of MODES)
+      await unit(`${scopeName} · ${mode} · 대비`, async () => {
+        const r = await page.evaluate(
+          ({ pairs, id, mode, extraCss }) => {
+            const html = document.documentElement
+            html.setAttribute("data-theme", mode)
+            html.classList.remove("light", "dark")
+            html.classList.add(mode)
+            if (id === null) html.removeAttribute("data-kui-theme")
+            else html.setAttribute("data-kui-theme", id)
+            // 덧댈 테마(darren-admin — :root)는 같은 층(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 덮는다
+            document.getElementById("__tokens-extra")?.remove()
+            if (extraCss) {
+              const st = document.createElement("style")
+              st.id = "__tokens-extra"
+              st.textContent = extraCss
+              document.head.appendChild(st)
+            }
+            const probe = document.createElement("span")
+            document.body.appendChild(probe)
+            const canvas = document.createElement("canvas")
+            canvas.width = canvas.height = 1
+            const ctx = canvas.getContext("2d", { willReadFrequently: true })
+            const resolve = (token, under) => {
+              probe.style.color = token.startsWith("--")
+                ? `var(${token})`
+                : token
+              const color = getComputedStyle(probe).color
+              ctx.clearRect(0, 0, 1, 1)
+              ctx.fillStyle = under ?? "#fff"
+              ctx.fillRect(0, 0, 1, 1)
+              ctx.fillStyle = color
+              ctx.fillRect(0, 0, 1, 1)
+              const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+              return `rgb(${r},${g},${b})`
+            }
+            const lum = (rgb) => {
+              const [r, g, b] = rgb
+                .match(/\d+/g)
+                .map(Number)
+                .map((v) => {
+                  v /= 255
+                  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+                })
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b
+            }
+            const out = pairs.map(([name, fg, bg, min]) => {
+              const base = resolve("--background")
+              const back = resolve(bg, base)
+              const fore = resolve(fg, back)
+              const [a, b] = [lum(fore), lum(back)].sort((x, y) => y - x)
+              return { name, ratio: (a + 0.05) / (b + 0.05), min }
+            })
+            const background = resolve("--background")
+            probe.remove()
+            return { out, background }
+          },
+          {
+            pairs: MEASURED,
+            id,
+            mode,
+            extraCss: extra ? readFileSync(extra, "utf8") : null,
           }
-          const probe = document.createElement("span")
-          document.body.appendChild(probe)
-          const canvas = document.createElement("canvas")
-          canvas.width = canvas.height = 1
-          const ctx = canvas.getContext("2d", { willReadFrequently: true })
-          const resolve = (token, under) => {
-            probe.style.color = token.startsWith("--") ? `var(${token})` : token
-            const color = getComputedStyle(probe).color
-            ctx.clearRect(0, 0, 1, 1)
-            ctx.fillStyle = under ?? "#fff"
-            ctx.fillRect(0, 0, 1, 1)
-            ctx.fillStyle = color
-            ctx.fillRect(0, 0, 1, 1)
-            const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
-            return `rgb(${r},${g},${b})`
-          }
-          const lum = (rgb) => {
-            const [r, g, b] = rgb
-              .match(/\d+/g)
-              .map(Number)
-              .map((v) => {
-                v /= 255
-                return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
-              })
-            return 0.2126 * r + 0.7152 * g + 0.0722 * b
-          }
-          const out = pairs.map(([name, fg, bg, min]) => {
-            const base = resolve("--background")
-            const back = resolve(bg, base)
-            const fore = resolve(fg, back)
-            const [a, b] = [lum(fore), lum(back)].sort((x, y) => y - x)
-            return { name, ratio: (a + 0.05) / (b + 0.05), min }
-          })
-          const background = resolve("--background")
-          probe.remove()
-          return { out, background }
-        },
-        {
-          pairs: MEASURED,
-          id,
-          mode,
-          extraCss: extra ? readFileSync(extra, "utf8") : null,
-        }
-      )
-      // 모드가 걸렸는가 — 같은 범위의 라이트 · 다크 바탕이 달라야(같으면 다크 블록이 안 걸려 라이트를 두 번 잰 것)
-      if (
-        mode === "dark" &&
-        BACKGROUNDS.get(`${scopeName} light`) === r.background
-      )
-        failures.push(
-          `${scopeName}: 다크 바탕이 라이트와 같다(${r.background}) — 다크 블록이 걸리지 않았다`
         )
-      BACKGROUNDS.set(`${scopeName} ${mode}`, r.background)
-      for (const x of r.out)
-        if (x.ratio < x.min)
+        // 모드가 걸렸는가 — 같은 범위의 라이트 · 다크 바탕이 달라야(같으면 다크 블록이 안 걸려 라이트를 두 번 잰 것)
+        if (
+          mode === "dark" &&
+          BACKGROUNDS.get(`${scopeName} light`) === r.background
+        )
           failures.push(
-            `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · ${x.name}: ${x.ratio.toFixed(2)}:1 < ${x.min}:1`
+            `${scopeName}: 다크 바탕이 라이트와 같다(${r.background}) — 다크 블록이 걸리지 않았다`
           )
-      // 범위가 걸렸는가 — 씨앗 테마 라이트는 바탕이 씨앗 빛을 띤다(씨앗-6 연두는 대런과 같은 씨앗이라 같을 수 있어 「모두 같음」만 본다)
-      if (id?.startsWith("seed-") && mode === "light")
-        seedBacks.add(r.background)
-    }
+        BACKGROUNDS.set(`${scopeName} ${mode}`, r.background)
+        for (const x of r.out)
+          if (x.ratio < x.min)
+            failures.push(
+              `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · ${x.name}: ${x.ratio.toFixed(2)}:1 < ${x.min}:1`
+            )
+        // 범위가 걸렸는가 — 씨앗 테마 라이트는 바탕이 씨앗 빛을 띤다(씨앗-6 연두는 대런과 같은 씨앗이라 같을 수 있어 「모두 같음」만 본다)
+        if (id?.startsWith("seed-") && mode === "light")
+          seedBacks.add(r.background)
+      })
 
   // 0. 89 자리표시 — 견본 화면의 실제 부품을 범위 × 모드마다 잰다(머리 주석 ①-④)
   const photo = await browser.newPage()
-  await photo.goto(server.base + PHOTO_PATH, { waitUntil: "load" })
-  // 받지 못함은 붙은 뒤에 정해진다 — 기다려도 오지 않으면 그 칸이 없는 것으로 빨강(아래)
-  await photo
-    .waitForFunction(
-      (ids) =>
-        ids.every(
-          ([id, state]) =>
-            document.querySelector(`[data-testid="${id}"]`)?.dataset.photo ===
-            state
-        ),
-      PHOTO_CELLS,
-      { timeout: 15000 }
-    )
-    .catch(() => {})
+  await unit(`${PHOTO_PATH} 열기`, async () => {
+    await photo.goto(server.base + PHOTO_PATH, { waitUntil: "load" })
+    // 받지 못함은 붙은 뒤에 정해진다 — 기다려도 오지 않으면 그 칸이 없는 것으로 빨강(아래)
+    await photo
+      .waitForFunction(
+        (ids) =>
+          ids.every(
+            ([id, state]) =>
+              document.querySelector(`[data-testid="${id}"]`)?.dataset.photo ===
+              state
+          ),
+        PHOTO_CELLS,
+        { timeout: 15000 }
+      )
+      .catch(() => {})
+  })
   for (const [scopeName, id, extra] of SCOPES)
-    for (const mode of MODES) {
-      const r = await photo.evaluate(
-        ({ cells, id, mode, extraCss }) => {
-          const html = document.documentElement
-          html.setAttribute("data-theme", mode)
-          html.classList.remove("light", "dark")
-          html.classList.add(mode)
-          if (id === null) html.removeAttribute("data-kui-theme")
-          else html.setAttribute("data-kui-theme", id)
-          document.getElementById("__tokens-extra")?.remove()
-          if (extraCss) {
-            const st = document.createElement("style")
-            st.id = "__tokens-extra"
-            st.textContent = extraCss
-            document.head.appendChild(st)
-          }
-          const canvas = document.createElement("canvas")
-          canvas.width = canvas.height = 1
-          const ctx = canvas.getContext("2d", { willReadFrequently: true })
-          /** 아래에서 위로 겹쳐 칠한 색 — [색, 불투명도] */
-          const paint = (...layers) => {
-            ctx.globalAlpha = 1
-            ctx.fillStyle = "#fff"
-            ctx.fillRect(0, 0, 1, 1)
-            for (const [color, alpha = 1] of layers) {
-              ctx.globalAlpha = alpha
-              ctx.fillStyle = color
+    for (const mode of MODES)
+      await unit(`${scopeName} · ${mode} · 89 자리표시`, async () => {
+        const r = await photo.evaluate(
+          ({ cells, id, mode, extraCss }) => {
+            const html = document.documentElement
+            html.setAttribute("data-theme", mode)
+            html.classList.remove("light", "dark")
+            html.classList.add(mode)
+            if (id === null) html.removeAttribute("data-kui-theme")
+            else html.setAttribute("data-kui-theme", id)
+            document.getElementById("__tokens-extra")?.remove()
+            if (extraCss) {
+              const st = document.createElement("style")
+              st.id = "__tokens-extra"
+              st.textContent = extraCss
+              document.head.appendChild(st)
+            }
+            const canvas = document.createElement("canvas")
+            canvas.width = canvas.height = 1
+            const ctx = canvas.getContext("2d", { willReadFrequently: true })
+            /** 아래에서 위로 겹쳐 칠한 색 — [색, 불투명도] */
+            const paint = (...layers) => {
+              ctx.globalAlpha = 1
+              ctx.fillStyle = "#fff"
               ctx.fillRect(0, 0, 1, 1)
-            }
-            const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
-            return [r, g, b]
-          }
-          const lum = (rgb) => {
-            const [r, g, b] = rgb.map((v) => {
-              v /= 255
-              return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
-            })
-            return 0.2126 * r + 0.7152 * g + 0.0722 * b
-          }
-          const ratio = (x, y) => {
-            const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p)
-            return (a + 0.05) / (b + 0.05)
-          }
-          /** 그 요소에서 본 역할 변수의 값 — 범위 · 모드가 같은 자리에서 푼다 */
-          const role = (el, name) => {
-            const probe = document.createElement("span")
-            probe.style.color = `var(${name})`
-            el.appendChild(probe)
-            const v = getComputedStyle(probe).color
-            probe.remove()
-            return v
-          }
-          /** 요소와 감싼 것의 불투명도를 곱한 값 */
-          const opacityOf = (el) => {
-            let o = 1
-            for (let n = el; n; n = n.parentElement)
-              o *= Number(getComputedStyle(n).opacity)
-            return o
-          }
-          const pageBack = getComputedStyle(document.body).backgroundColor
-          const pageRgb = paint(
-            [getComputedStyle(html).backgroundColor],
-            [pageBack]
-          )
-          return cells.map(([cid, state, hasText]) => {
-            const box = document.querySelector(`[data-testid="${cid}"]`)
-            if (!box) return { cid, missing: "칸 없음" }
-            if (box.dataset.photo !== state)
-              return { cid, missing: `상태 ${box.dataset.photo} ≠ ${state}` }
-            const fb = box.querySelector(".kui-photo-fallback")
-            const icon = box.querySelector(".kui-photo-icon")
-            const svg = icon?.querySelector("svg")
-            const text = box.querySelector(".kui-photo-text")
-            if (!fb || !icon || !svg || Boolean(text) !== hasText)
-              return {
-                cid,
-                missing: `자리표시 조각(그림 ${Boolean(svg)} · 글 ${Boolean(text)} — 글은 ${hasText}여야)`,
+              for (const [color, alpha = 1] of layers) {
+                ctx.globalAlpha = alpha
+                ctx.fillStyle = color
+                ctx.fillRect(0, 0, 1, 1)
               }
-            const back = getComputedStyle(box).backgroundColor
-            const backRgb = paint([pageBack], [back])
-            const out = { cid, roles: [], ratios: [] }
-            const want = (what, got, name) => {
-              const v = role(box, name)
-              if (got !== v) out.roles.push(`${what} ${got} ≠ ${name} ${v}`)
+              const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+              return [r, g, b]
             }
-            want("자리 바탕", back, "--surface-secondary")
-            want("자리 색", getComputedStyle(fb).color, "--muted")
-            want("자리 그림 선", getComputedStyle(svg).stroke, "--muted")
-            const iconRgb = paint(
-              [pageBack],
-              [back],
-              [getComputedStyle(svg).stroke, opacityOf(svg)]
+            const lum = (rgb) => {
+              const [r, g, b] = rgb.map((v) => {
+                v /= 255
+                return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+              })
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b
+            }
+            const ratio = (x, y) => {
+              const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p)
+              return (a + 0.05) / (b + 0.05)
+            }
+            /** 그 요소에서 본 역할 변수의 값 — 범위 · 모드가 같은 자리에서 푼다 */
+            const role = (el, name) => {
+              const probe = document.createElement("span")
+              probe.style.color = `var(${name})`
+              el.appendChild(probe)
+              const v = getComputedStyle(probe).color
+              probe.remove()
+              return v
+            }
+            /** 요소와 감싼 것의 불투명도를 곱한 값 */
+            const opacityOf = (el) => {
+              let o = 1
+              for (let n = el; n; n = n.parentElement)
+                o *= Number(getComputedStyle(n).opacity)
+              return o
+            }
+            const pageBack = getComputedStyle(document.body).backgroundColor
+            const pageRgb = paint(
+              [getComputedStyle(html).backgroundColor],
+              [pageBack]
             )
-            out.ratios.push([
-              "자리 그림(흐림 겹침)",
-              ratio(iconRgb, backRgb),
-              3,
-            ])
-            if (text) {
-              want("자리 글", getComputedStyle(text).color, "--muted")
-              const textRgb = paint(
+            return cells.map(([cid, state, hasText]) => {
+              const box = document.querySelector(`[data-testid="${cid}"]`)
+              if (!box) return { cid, missing: "칸 없음" }
+              if (box.dataset.photo !== state)
+                return { cid, missing: `상태 ${box.dataset.photo} ≠ ${state}` }
+              const fb = box.querySelector(".kui-photo-fallback")
+              const icon = box.querySelector(".kui-photo-icon")
+              const svg = icon?.querySelector("svg")
+              const text = box.querySelector(".kui-photo-text")
+              if (!fb || !icon || !svg || Boolean(text) !== hasText)
+                return {
+                  cid,
+                  missing: `자리표시 조각(그림 ${Boolean(svg)} · 글 ${Boolean(text)} — 글은 ${hasText}여야)`,
+                }
+              const back = getComputedStyle(box).backgroundColor
+              const backRgb = paint([pageBack], [back])
+              const out = { cid, roles: [], ratios: [] }
+              const want = (what, got, name) => {
+                const v = role(box, name)
+                if (got !== v) out.roles.push(`${what} ${got} ≠ ${name} ${v}`)
+              }
+              want("자리 바탕", back, "--surface-secondary")
+              want("자리 색", getComputedStyle(fb).color, "--muted")
+              want("자리 그림 선", getComputedStyle(svg).stroke, "--muted")
+              const iconRgb = paint(
                 [pageBack],
                 [back],
-                [getComputedStyle(text).color, opacityOf(text)]
+                [getComputedStyle(svg).stroke, opacityOf(svg)]
               )
-              out.ratios.push(["자리 글", ratio(textRgb, backRgb), 4.5])
-            }
-            out.same = backRgb.join() === pageRgb.join()
-            out.back = `rgb(${backRgb.join(",")})`
-            return out
-          })
-        },
-        {
-          cells: PHOTO_CELLS,
-          id,
-          mode,
-          extraCss: extra ? readFileSync(extra, "utf8") : null,
-        }
-      )
-      const where = `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · 89 자리표시`
-      for (const c of r) {
-        photoCells++
-        if (c.missing) {
-          failures.push(
-            `${where} ${c.cid}: 잴 칸이 없다 — ${c.missing}(${PHOTO_PATH} 견본)`
-          )
-          continue
-        }
-        for (const x of c.roles)
-          failures.push(`${where} ${c.cid}: 역할 변수가 아니다 — ${x}`)
-        for (const [name, v, min] of c.ratios)
-          if (v < min)
+              out.ratios.push([
+                "자리 그림(흐림 겹침)",
+                ratio(iconRgb, backRgb),
+                3,
+              ])
+              if (text) {
+                want("자리 글", getComputedStyle(text).color, "--muted")
+                const textRgb = paint(
+                  [pageBack],
+                  [back],
+                  [getComputedStyle(text).color, opacityOf(text)]
+                )
+                out.ratios.push(["자리 글", ratio(textRgb, backRgb), 4.5])
+              }
+              out.same = backRgb.join() === pageRgb.join()
+              out.back = `rgb(${backRgb.join(",")})`
+              return out
+            })
+          },
+          {
+            cells: PHOTO_CELLS,
+            id,
+            mode,
+            extraCss: extra ? readFileSync(extra, "utf8") : null,
+          }
+        )
+        const where = `${scopeName} · ${mode === "dark" ? "다크" : "라이트"} · 89 자리표시`
+        for (const c of r) {
+          photoCells++
+          if (c.missing) {
             failures.push(
-              `${where} ${c.cid} ${name}: ${v.toFixed(2)}:1 < ${min}:1`
+              `${where} ${c.cid}: 잴 칸이 없다 — ${c.missing}(${PHOTO_PATH} 견본)`
             )
-        if (c.same)
-          failures.push(
-            `${where} ${c.cid}: 자리 바탕 ${c.back}이 페이지 바탕과 같다 — 자리표시가 페이지에 묻힌다`
-          )
-      }
-    }
-  await photo.close()
-  await browser.close()
+            continue
+          }
+          for (const x of c.roles)
+            failures.push(`${where} ${c.cid}: 역할 변수가 아니다 — ${x}`)
+          for (const [name, v, min] of c.ratios)
+            if (v < min)
+              failures.push(
+                `${where} ${c.cid} ${name}: ${v.toFixed(2)}:1 < ${min}:1`
+              )
+          if (c.same)
+            failures.push(
+              `${where} ${c.cid}: 자리 바탕 ${c.back}이 페이지 바탕과 같다 — 자리표시가 페이지에 묻힌다`
+            )
+        }
+      })
+  await closeWithin(photo)
+  await closeWithin(page)
+  await closeWithin(browser)
   const seedCount = SCOPES.filter(([, id]) => id?.startsWith("seed-")).length
   if (seedCount > 1 && seedBacks.size < 2)
     failures.push(

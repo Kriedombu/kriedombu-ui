@@ -25,6 +25,12 @@ import {
 import path from "node:path"
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 import {
   JOBS,
@@ -50,6 +56,9 @@ const PIXEL = Number(process.env.PIXEL ?? 0.1)
 const RATIO = Number(process.env.RATIO ?? 0.002)
 const SIZE = Number(process.env.SIZE ?? 0)
 const KEEP_ALL = process.env.VISUAL_KEEP === "all"
+// ② 대조의 시간 제한 단위 = 조각 그림 하나(기준 ↔ 지금 화소 비교). 상한 = 60초 — 조각 하나의 대조는 1초 안(추정 · 2026-12-01 몫에서는 다른 그림이 없어 대조가 돌지 않아 못 잼)의 60배 넘게 · LINE_TIMEOUT_MS로 덮음
+//   (① 찍기의 단위 · 상한은 scripts/lib/visual-shots.mjs)
+const LIMIT = unitLimit(60_000)
 
 const list = combos()
 const slugs = slugsInScope()
@@ -136,12 +145,22 @@ try {
       if (!existsSync(cp)) row.판정 = "기준 그림 없음"
       else {
         const ours = readFileSync(shots.kept[rel])
-        const r = await comparePng(
-          cmp,
-          readFileSync(cp).toString("base64"),
-          ours.toString("base64"),
-          PIXEL
-        )
+        // 조각 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 경로 이름으로 대조 실패
+        const r = await runUnit(rel, LIMIT, () =>
+          comparePng(
+            cmp,
+            readFileSync(cp).toString("base64"),
+            ours.toString("base64"),
+            PIXEL
+          )
+        ).catch((e) => {
+          fail.push(failLine(`대조 ${rel}`, e))
+          return null
+        })
+        if (!r) {
+          results.push({ ...row, 판정: "넘음" })
+          continue
+        }
         const over =
           r.ratio > RATIO ||
           Math.abs(r.b[0] - r.a[0]) > SIZE ||
@@ -161,7 +180,7 @@ try {
     results.push(row)
   }
 } finally {
-  await browser.close()
+  await closeWithin(browser)
 }
 
 const count = (k) => results.filter((r) => r.판정 === k).length

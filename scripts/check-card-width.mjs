@@ -12,6 +12,12 @@
 // 환경: ONLY=slug,… · KUI_BASE
 import { chromium } from "playwright"
 
+import {
+  closeWithin,
+  failLine,
+  runUnit,
+  unitLimit,
+} from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
 const MIN = (size, P) =>
@@ -24,6 +30,8 @@ const PARENTS = [1168, 928, 788, 640, 500, 328, 480, 481, 639, 1023, 1024]
 // 열 사이 — 격자의 카드 꼴(data-card)마다(W2 판정 4-3 · 명세 40 94)
 const GAPS = { flush: 16, inset: 12 }
 const VIEWPORTS = [320, 360, 768, 1024, 1280]
+// 시간 제한 단위 = 한 쪽(목차 · /parts/<slug> — 창 5 + 부모 11 번 잼). 상한 = 60초 — 2026-12-01 잰 가장 긴 쪽 1.7초(/parts/grid — 격자 39 × 16번)의 약 35배 · LINE_TIMEOUT_MS로 덮음
+const LIMIT = unitLimit(60_000)
 
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const server = process.env.KUI_BASE
@@ -34,22 +42,31 @@ let measured = 0
 const pagesWith = []
 try {
   const browser = await chromium.launch()
-  const ctx = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-    locale: "ko-KR",
+  const newPage = async (own) => {
+    const ctx = own(
+      await browser.newContext({
+        viewport: { width: 1280, height: 900 },
+        locale: "ko-KR",
+      })
+    )
+    return ctx.newPage()
+  }
+  const all = await runUnit("목차", LIMIT, async (own) => {
+    const page = await newPage(own)
+    await page.goto(server.base)
+    return page
+      .locator('a[href^="/parts/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
   })
-  const page = await ctx.newPage()
-  await page.goto(server.base)
-  const all = await page
-    .locator('a[href^="/parts/"]')
-    .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
   const slugs = all.filter((s) => !only || only.includes(s))
   if (!slugs.length) throw new Error("견본 쪽이 없다")
-  for (const slug of slugs) {
+  // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
+  const one = async (own, slug) => {
+    const page = await newPage(own)
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
     const grids = await page.locator('[data-slot="card-grid"]').count()
-    if (!grids) continue
+    if (!grids) return
     pagesWith.push(`${slug}(${grids})`)
     const runs = [
       ...VIEWPORTS.map((vw) => ({ vw, force: null, how: `창 ${vw}` })),
@@ -133,14 +150,18 @@ try {
       }
     }
   }
-  await browser.close()
+  for (const slug of slugs)
+    await runUnit(`/parts/${slug}`, LIMIT, (own) => one(own, slug)).catch((e) =>
+      bad.push(failLine(`/parts/${slug}`, e))
+    )
+  await closeWithin(browser)
+} catch (e) {
+  // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
+  bad.push(failLine("실행 오류", e))
 } finally {
   server.stop()
 }
-if (!measured) {
-  console.error("카드 폭 검사 실패 — 잰 격자가 없다(견본에 CardGrid가 있는가)")
-  process.exit(1)
-}
+if (!measured) bad.unshift("잰 격자가 없다(견본에 CardGrid가 있는가)")
 if (bad.length) {
   console.error(`카드 폭 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
