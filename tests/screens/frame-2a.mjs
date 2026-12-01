@@ -193,6 +193,8 @@ export default {
       await t.page
         .locator('[data-testid="score"] input[name="value"]')
         .fill("3")
+      // 토스트 수명(막대 3초 — Web Animation)을 쥔다. 「두 번 눌러도 하나」를 0.8초 뒤에 세는 동안 부하에서 토스트가 먼저 닫혀 0이 됐다
+      await t.holdToasts()
       await t.$('[data-testid="score-save"]').evaluate((b) => {
         b.click()
         b.click()
