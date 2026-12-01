@@ -335,6 +335,11 @@ export const ko = {
   activity: { title: "활동", empty: "아직 기록이 없습니다." },
   splitPane: {
     label: "칸 너비 조절",
+    /** 끌기를 대신하는 단추 묶음 — 막대와 다른 이름 */
+    tools: (name: string) => `${name} 단추`,
+    /** 막대 값 글(aria-valuetext) — 앞 칸 이름 + 몫 */
+    value: (pane: string, v: number) => `${pane} ${v}%`,
+    startPane: "왼쪽 칸",
     start: "왼쪽 넓게",
     even: "반반",
     end: "오른쪽 넓게",
