@@ -59,9 +59,8 @@ export function SegmentedControl({
   )
   return (
     <RadioGroup
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "segmented-control")}
       {...f.state}
-      data-slot="segmented-control"
       data-scale={scale}
       data-full={fullWidth || undefined}
       className="kui-seg"

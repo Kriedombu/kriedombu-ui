@@ -64,12 +64,12 @@ export function ValueCompare({
   const value = (v: ReactNode) => (blank(v) ? copy.emptyValue : v)
   if (!rows.length)
     return (
-      <div {...domProps(rest)} data-slot="value-compare" data-empty="">
+      <div {...domProps(rest, "value-compare")} data-empty="">
         {empty ?? <EmptyState variant="line" title={copy.list.emptyNone} />}
       </div>
     )
   return (
-    <div {...domProps(rest)} data-slot="value-compare" className="kui-compare">
+    <div {...domProps(rest, "value-compare")} className="kui-compare">
       <ScrollShadow orientation="horizontal" size={24} label={label}>
         <table className="kui-compare-table">
           <caption className="kui-sr-only">{label}</caption>

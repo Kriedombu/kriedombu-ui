@@ -37,8 +37,7 @@ export function Stepper({ steps, label, ...rest }: StepperProps) {
   )
   return (
     <ol
-      {...domProps(rest)}
-      data-slot="stepper"
+      {...domProps(rest, "stepper")}
       aria-label={label ?? copy.label}
       className="kui-stepper"
     >

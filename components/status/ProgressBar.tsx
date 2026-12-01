@@ -33,8 +33,7 @@ export function ProgressBar({
 }: ProgressBarProps) {
   return (
     <HeroProgressBar
-      {...domProps(rest)}
-      data-slot="progress-bar"
+      {...domProps(rest, "progress-bar")}
       data-size={size}
       data-label={hideLabel ? "hidden" : undefined}
       className="kui-progress"
@@ -78,7 +77,7 @@ export function BusyNote({
   const copy = useCopy().busyNote
   const [isAborting, setAborting] = useState(false)
   return (
-    <div {...domProps(rest)} data-slot="busy-note" className="kui-busy-note">
+    <div {...domProps(rest, "busy-note")} className="kui-busy-note">
       <div role="status" aria-atomic="false" className="kui-busy-note-text">
         <p className="kui-busy-note-title">
           <BusyDot />

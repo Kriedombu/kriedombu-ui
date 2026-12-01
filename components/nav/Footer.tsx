@@ -24,11 +24,7 @@ export type FooterProps = DomProps & {
 export function Footer({ children, links, label, ...rest }: FooterProps) {
   const copy = useCopy()
   return (
-    <footer
-      {...domProps(rest)}
-      data-slot="site-footer"
-      className="kui-site-footer"
-    >
+    <footer {...domProps(rest, "site-footer")} className="kui-site-footer">
       <div className="kui-site-footer-body">{children}</div>
       {links && links.length > 0 && (
         <nav

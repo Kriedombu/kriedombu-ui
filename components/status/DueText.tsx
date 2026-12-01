@@ -16,12 +16,7 @@ export function DueText({
   ...rest
 }: DueTextProps) {
   return (
-    <span
-      {...domProps(rest)}
-      data-slot="due-text"
-      data-tone={tone}
-      className="kui-due"
-    >
+    <span {...domProps(rest, "due-text")} data-tone={tone} className="kui-due">
       {Icon && <Icon size={14} aria-hidden />}
       <span>{text}</span>
     </span>

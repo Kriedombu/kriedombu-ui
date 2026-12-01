@@ -22,8 +22,7 @@ export function StatusIcon({
   narrow?: boolean
 }) {
   const common = {
-    ...domProps(rest),
-    "data-slot": "status-icon",
+    ...domProps(rest, "status-icon"),
     "data-kind": kind,
     className: "kui-status-icon",
     "aria-hidden": true,

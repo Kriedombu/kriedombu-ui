@@ -61,7 +61,7 @@ export function BankField({
   const isOther = v.bank === BANK_OTHER
   const state = { isDisabled, isReadOnly, isPending, isRequired, form }
   return (
-    <div {...domProps(rest)} data-slot="bank-field" className="kui-bank">
+    <div {...domProps(rest, "bank-field")} className="kui-bank">
       <Select
         {...state}
         label={label ?? copy.label}

@@ -107,8 +107,7 @@ export function Photo({
   const [load, imgRef] = usePhotoLoad(src)
   return (
     <AspectRatio
-      {...domProps(rest)}
-      data-slot="photo"
+      {...domProps(rest, "photo")}
       data-photo={load.state}
       ratio={ratio}
       radius="photo"

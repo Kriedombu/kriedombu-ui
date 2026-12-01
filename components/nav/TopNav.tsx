@@ -34,7 +34,7 @@ export function Shell({
   ...rest
 }: DomProps & { children: ReactNode }) {
   return (
-    <div {...domProps(rest)} data-slot="shell" className="kui-shell">
+    <div {...domProps(rest, "shell")} className="kui-shell">
       {children}
     </div>
   )
@@ -73,9 +73,8 @@ export function StickyHeader({
   useFocusInHeader(ref)
   return (
     <header
-      {...domProps(rest)}
+      {...domProps(rest, "site-header")}
       ref={ref}
-      data-slot="site-header"
       data-scrolled={scrolled ? "" : undefined}
       className="kui-site-header"
     >
@@ -125,8 +124,7 @@ export function NavLinks({
   )
   return (
     <nav
-      {...domProps(rest)}
-      data-slot="nav-links"
+      {...domProps(rest, "nav-links")}
       data-wide-from={wideFrom}
       aria-label={label ?? copy.nav.main}
       className="kui-nav-links"
@@ -183,8 +181,7 @@ function NavDrawerRoot({
   )
   return (
     <span
-      {...domProps(rest)}
-      data-slot="nav-drawer"
+      {...domProps(rest, "nav-drawer")}
       data-wide-from={wideFrom}
       className="kui-nav-drawer"
     >
@@ -282,8 +279,7 @@ export function HeaderIconLink({
 }: HeaderIconLinkProps) {
   return (
     <span
-      {...domProps(rest)}
-      data-slot="header-icon-link"
+      {...domProps(rest, "header-icon-link")}
       data-wide-only={isWideOnly ? "" : undefined}
       className="kui-header-icon-wrap"
     >

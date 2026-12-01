@@ -35,8 +35,7 @@ export function CellLink({
   return (
     <Tooltip content={title ?? children} describes={false} isDisabled={!isCut}>
       <AppLink
-        {...domProps(rest)}
-        data-slot="cell-link"
+        {...domProps(rest, "cell-link")}
         href={href}
         prefetch={false}
         replace={replace || undefined}
@@ -77,7 +76,7 @@ export function CellStack({
   isSubTruncated?: boolean
 }) {
   return (
-    <span {...domProps(rest)} data-slot="cell-stack" className="kui-cell-stack">
+    <span {...domProps(rest, "cell-stack")} className="kui-cell-stack">
       <span className="kui-cell-stack-main">{children}</span>
       {sub !== undefined && sub !== null && sub !== "" && (
         <span
@@ -98,7 +97,7 @@ export function CellEnd({
   ...rest
 }: DomProps & { children: ReactNode; action?: ReactNode }) {
   return (
-    <span {...domProps(rest)} data-slot="cell-end" className="kui-cell-end">
+    <span {...domProps(rest, "cell-end")} className="kui-cell-end">
       <span className="kui-cell-end-value">{children}</span>
       {action && (
         <span className="kui-cell-end-action" data-print-hide="">

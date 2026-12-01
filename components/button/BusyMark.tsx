@@ -23,8 +23,7 @@ export function BusyDot() {
 export function BusyMark({ label, isVisible = true, ...rest }: BusyMarkProps) {
   return (
     <span
-      {...domProps(rest)}
-      data-slot="busy-mark"
+      {...domProps(rest, "busy-mark")}
       className="kui-busy-mark"
       {...(label && { role: "status" })}
     >

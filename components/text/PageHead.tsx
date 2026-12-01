@@ -43,7 +43,7 @@ export function PageHead({
 }: PageHeadProps) {
   const H = `h${level}` as const
   return (
-    <div {...domProps(rest)} data-slot="page-head" className="kui-page-head">
+    <div {...domProps(rest, "page-head")} className="kui-page-head">
       {back && (
         <span className="kui-page-back">
           <BackButton href={back.href} label={back.label} />
@@ -94,11 +94,7 @@ export function SectionHead({
 }: SectionHeadProps) {
   const H = `h${level}` as const
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="section-head"
-      className="kui-section-head"
-    >
+    <div {...domProps(rest, "section-head")} className="kui-section-head">
       <div className="kui-section-text">
         <H className="kui-section-title">{title}</H>
         {description != null && (

@@ -254,8 +254,7 @@ export function FormDialog(props: FormDialogProps) {
       >
         <Modal.Container placement="center" className="kui-dialog-container">
           <Modal.Dialog
-            {...domProps(rest)}
-            data-slot="form-dialog"
+            {...domProps(rest, "form-dialog")}
             data-kind={form ? "form" : "info"}
             className="kui-dialog"
           >

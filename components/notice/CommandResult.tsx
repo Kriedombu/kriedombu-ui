@@ -100,11 +100,10 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
     r?.text ?? (isError && !r.title ? copy.command.failedBody : undefined)
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "command-result")}
       id={id}
       ref={ref}
       tabIndex={-1}
-      data-slot="command-result"
       data-empty={r ? undefined : ""}
       aria-live={isFocused ? "off" : "polite"}
       aria-atomic="true"
@@ -163,8 +162,7 @@ export function StatusLine({
 }) {
   return (
     <p
-      {...domProps(rest)}
-      data-slot="status-line"
+      {...domProps(rest, "status-line")}
       role="status"
       className="kui-status-line"
     >

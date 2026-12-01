@@ -55,9 +55,8 @@ export function Truncate({
       opensOnTouch={isFocusable}
     >
       <span
-        {...domProps(rest)}
+        {...domProps(rest, "truncate")}
         ref={ref}
-        data-slot="truncate"
         data-cut={cut ? "" : undefined}
         className="kui-truncate"
         style={{ maxWidth, WebkitLineClamp: lines > 1 ? lines : undefined }}
@@ -76,7 +75,7 @@ export function Wrap({
   ...rest
 }: DomProps & { children: ReactNode }) {
   return (
-    <span {...domProps(rest)} data-slot="wrap" className="kui-wrap">
+    <span {...domProps(rest, "wrap")} className="kui-wrap">
       {children}
     </span>
   )

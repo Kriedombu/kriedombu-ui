@@ -25,8 +25,7 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   return (
     <span
-      {...domProps(rest)}
-      data-slot="status-badge"
+      {...domProps(rest, "status-badge")}
       data-tone={tone}
       className="chip chip--soft kui-badge"
     >
@@ -43,7 +42,7 @@ export function StatusBadge({
 /** 꼬리표 — 상태가 아닌 짧은 말(분류 · 날짜 · 횟수) */
 export function Tag({ children, ...rest }: DomProps & { children: ReactNode }) {
   return (
-    <span {...domProps(rest)} data-slot="tag" className="kui-tag">
+    <span {...domProps(rest, "tag")} className="kui-tag">
       {children}
     </span>
   )

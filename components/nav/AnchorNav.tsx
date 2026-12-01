@@ -112,8 +112,7 @@ export function AnchorNav({
   if (!items.length) return null
   return (
     <nav
-      {...domProps(rest)}
-      data-slot="anchor-nav"
+      {...domProps(rest, "anchor-nav")}
       data-orientation={orientation}
       aria-label={label}
       className="kui-anchor-nav"

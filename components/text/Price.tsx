@@ -27,8 +27,7 @@ export function Price({
 }: PriceProps) {
   return (
     <p
-      {...domProps(rest)}
-      data-slot="price"
+      {...domProps(rest, "price")}
       data-size={size}
       data-stacked={isStacked ? "" : undefined}
       className="kui-price"

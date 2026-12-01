@@ -36,10 +36,10 @@ export function Timeline({
   empty,
   ...rest
 }: TimelineProps) {
-  const dom = domProps(rest) as Record<string, unknown>
+  const dom = domProps(rest, "timeline") as Record<string, unknown>
   if (!items.length)
     return (
-      <div {...dom} data-slot="timeline" data-empty="">
+      <div {...dom} data-empty="">
         {empty ?? (
           <EmptyState
             variant="line"
@@ -51,7 +51,6 @@ export function Timeline({
   return (
     <ol
       {...dom}
-      data-slot="timeline"
       data-variant={variant}
       className="kui-timeline"
       aria-label={dom["aria-labelledby"] ? undefined : label}

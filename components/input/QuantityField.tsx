@@ -222,9 +222,8 @@ export function QuantityField({
       .join(" ") || undefined
   return (
     <div
-      {...rootDomProps(rest)}
+      {...rootDomProps(rest, "quantity-field")}
       id={id}
-      data-slot="quantity-field"
       className="kui-field kui-qty"
       data-full={fullWidth ? "" : undefined}
       {...fieldState({

@@ -125,9 +125,8 @@ export function ComboBox({
 
   return (
     <HeroComboBox
-      {...domProps(f.rest)}
+      {...domProps(f.rest, "combo-box")}
       {...f.state}
-      data-slot="combo-box"
       data-readonly={f.isReadOnly || undefined}
       className="kui-combo-box"
       items={shown as ComboBoxOption[]}

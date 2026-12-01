@@ -40,8 +40,7 @@ export function Avatar({
   const first = firstGrapheme(name)
   return (
     <HeroAvatar
-      {...domProps(rest)}
-      data-slot="avatar"
+      {...domProps(rest, "avatar")}
       data-size={size}
       className="kui-avatar"
       {...(isAlone
@@ -68,7 +67,7 @@ export type PersonProps = DomProps & {
 /** 아바타 + 이름 + 보조 — 이름은 글로 한 번만 읽힌다 */
 export function Person({ name, src, description, size, ...rest }: PersonProps) {
   return (
-    <span {...domProps(rest)} data-slot="person" className="kui-person">
+    <span {...domProps(rest, "person")} className="kui-person">
       <Avatar
         name={name}
         src={src}

@@ -93,9 +93,8 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
   return (
     <>
       <ul
-        {...domProps(rest)}
+        {...domProps(rest, "file-list")}
         ref={root}
-        data-slot="file-list"
         className="kui-file-list"
         aria-label={
           (domProps(rest)["aria-label"] as string | undefined) ?? copy.list

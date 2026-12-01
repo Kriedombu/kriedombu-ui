@@ -94,8 +94,7 @@ export function RadarChart({
   const zero = values.every((v) => v === 0)
   return (
     <svg
-      {...domProps(rest)}
-      data-slot="radar-chart"
+      {...domProps(rest, "radar-chart")}
       role="img"
       aria-label={`${label}: ${data
         .map((d, i) => `${d.label} ${formatValue(values[i])}`)

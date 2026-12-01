@@ -113,9 +113,8 @@ export function StickyBarItem({
   const li = useRef<HTMLLIElement>(null)
   return (
     <li
-      {...domProps(rest)}
+      {...domProps(rest, "sticky-bar-item")}
       ref={li}
-      data-slot="sticky-bar-item"
       className="kui-sticky-item"
     >
       <ItemName name={name} href={href} />

@@ -57,8 +57,7 @@ export function ErrorState({
   const Title = `h${level}` as const
   return (
     <section
-      {...domProps(rest)}
-      data-slot="error-state"
+      {...domProps(rest, "error-state")}
       data-variant={variant}
       data-in-shell={variant === "page" && inShell ? "" : undefined}
       role={live ? "alert" : undefined}

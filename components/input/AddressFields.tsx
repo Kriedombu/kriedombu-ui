@@ -214,9 +214,8 @@ export function AddressFields({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "address-fields")}
       ref={root}
-      data-slot="address-fields"
       className="kui-address"
     >
       <div className="kui-address-zip" data-failed={failed || undefined}>

@@ -240,7 +240,7 @@ export function DateField({
   const hasNote = Boolean(error || (warningMessage && !isInvalid) || help)
 
   const locked = isReadOnly || isPending || !ready
-  const root = rootDomProps(rest)
+  const root = rootDomProps(rest, "date-field")
   const common = {
     "aria-label": ariaLabel,
     "aria-labelledby": rest["aria-labelledby"] as string | undefined,
@@ -306,7 +306,7 @@ export function DateField({
     </>
   )
   const draw = (p: React.ComponentProps<"div">): React.ReactElement => (
-    <div {...p} {...root} id={id} data-slot="date-field" />
+    <div {...p} {...root} id={id} />
   )
   if (!withCalendar)
     return (

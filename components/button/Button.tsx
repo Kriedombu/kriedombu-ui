@@ -111,8 +111,7 @@ export function Button({
   ]
   const button = (
     <HeroButton
-      {...domProps(rest)}
-      data-slot={(rest["data-slot"] as string | undefined) ?? "button"}
+      {...domProps(rest, "button")}
       {...buttonAttrs({ variant, tone, size, fullWidth })}
       data-pending-label={showPendingLabel ? "" : undefined}
       ref={ref}

@@ -63,8 +63,7 @@ export function IconButton({
     : label
   const button = (
     <HeroButton
-      {...domProps(rest)}
-      data-slot={(rest["data-slot"] as string | undefined) ?? "icon-button"}
+      {...domProps(rest, "icon-button")}
       {...buttonAttrs({ variant, tone, size, isIconOnly: true })}
       ref={ref}
       className="kui-button"

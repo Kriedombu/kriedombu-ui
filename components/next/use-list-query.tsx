@@ -37,8 +37,7 @@ export function ListPending({ label, ...rest }: DomProps & { label?: string }) {
   const on = Boolean(shared?.isPending)
   return (
     <span
-      {...domProps(rest)}
-      data-slot="list-pending"
+      {...domProps(rest, "list-pending")}
       className="kui-busy-mark"
       role="status"
       data-pending={on ? "" : undefined}

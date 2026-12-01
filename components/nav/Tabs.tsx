@@ -49,8 +49,7 @@ export function Tabs({
   const isControlled = selectedKey !== undefined
   return (
     <HeroTabs
-      {...domProps(rest)}
-      data-slot="tabs"
+      {...domProps(rest, "tabs")}
       data-variant={variant}
       data-ready={isReady ? "" : undefined}
       className="kui-tabs"

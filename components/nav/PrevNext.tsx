@@ -103,9 +103,8 @@ export function PrevNext({
   }
   return (
     <nav
-      {...domProps(rest)}
+      {...domProps(rest, "prev-next")}
       ref={root}
-      data-slot="prev-next"
       aria-label={copy.label}
       className="kui-prev-next"
     >

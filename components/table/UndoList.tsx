@@ -130,9 +130,8 @@ export function UndoList({
   const none = entries.length === 0
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "undo-list")}
       ref={root}
-      data-slot="undo-list"
       data-layout={layout}
       className="kui-undo"
     >

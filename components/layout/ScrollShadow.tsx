@@ -37,8 +37,7 @@ export function ScrollShadow({
   return (
     <div ref={box} className="kui-scroll-box" data-orientation={orientation}>
       <HeroScrollShadow
-        {...domProps(rest)}
-        data-slot="scroll-shadow"
+        {...domProps(rest, "scroll-shadow")}
         data-fade-edge={fadeEdge}
         className="kui-scroll"
         orientation={orientation}

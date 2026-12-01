@@ -539,9 +539,8 @@ function Aside(rest: DomProps) {
   const { props, isRail, panelId } = useSideNav("SideNav")
   return (
     <aside
-      {...domProps(rest)}
+      {...domProps(rest, "side-nav")}
       id={panelId}
-      data-slot="side-nav"
       data-rail={isRail ? "" : undefined}
       data-wide-from={props.wideFrom ?? 768}
       className="kui-side-nav"
@@ -568,8 +567,7 @@ export function SideNavTrigger(rest: DomProps) {
   const { props } = useSideNav("SideNav.Trigger(SideNavTrigger)")
   return (
     <span
-      {...domProps(rest)}
-      data-slot="side-nav-trigger"
+      {...domProps(rest, "side-nav-trigger")}
       data-wide-from={props.wideFrom ?? 768}
       className="kui-side-trigger"
     >

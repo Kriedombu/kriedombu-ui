@@ -89,11 +89,7 @@ export function DonutChart({
   const center = totalLabel ?? copy.chart.total
 
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="donut-chart"
-      className="kui-chart-donut"
-    >
+    <div {...domProps(rest, "donut-chart")} className="kui-chart-donut">
       <div ref={wrap} className="kui-chart-plot" style={{ height: H }}>
         {width > 0 && (
           <svg

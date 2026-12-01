@@ -83,9 +83,8 @@ export function LinkCard({
   )
   const link = (
     <AppLink
-      {...domProps(rest)}
+      {...domProps(rest, "link-card")}
       href={href}
-      data-slot="link-card"
       data-layout={layout}
       data-status={status}
       data-pending={isPending ? "" : undefined}

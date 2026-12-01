@@ -193,10 +193,9 @@ export function FileField({
 
   return (
     <div
-      {...rootDomProps(rest)}
+      {...rootDomProps(rest, "file-field")}
       id={id}
       ref={rootRef}
-      data-slot="file-field"
       className="kui-field kui-file"
       {...fieldState({
         isInvalid,

@@ -10,7 +10,7 @@ import { useState } from "react"
 import { useReady } from "../behavior/use-ready.ts"
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
-import type { DomProps } from "../core/dom-props.ts"
+import { domProps, type DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
 import { EmptyLine, OptionLine, type SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
@@ -53,8 +53,7 @@ export function FilterPick({
   return (
     <HeroPopover isOpen={isOpen} onOpenChange={setOpen}>
       <Button
-        {...rest}
-        data-slot="filter-pick"
+        {...domProps(rest, "filter-pick")}
         data-picked={current ? "" : undefined}
         variant="outline"
         startIcon={<CirclePlus />}

@@ -79,7 +79,7 @@ export function DetailList({
   return (
     <div className="kui-detail-box">
       {count === 0 ? (
-        <div {...domProps(rest)} data-slot="detail-list" data-empty="">
+        <div {...domProps(rest, "detail-list")} data-empty="">
           {empty ?? (
             <EmptyState
               variant="line"
@@ -89,8 +89,7 @@ export function DetailList({
         </div>
       ) : (
         <dl
-          {...domProps(rest)}
-          data-slot="detail-list"
+          {...domProps(rest, "detail-list")}
           data-variant={variant}
           data-narrow={narrow}
           data-columns={variant === "columns" ? columns : undefined}

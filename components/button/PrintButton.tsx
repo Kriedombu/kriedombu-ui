@@ -17,8 +17,7 @@ export function PrintButton({ label, onPress, ...rest }: PrintButtonProps) {
   const copy = useCopy()
   return (
     <Button
-      {...domProps(rest)}
-      data-slot="print-button"
+      {...domProps(rest, "print-button")}
       variant="outline"
       startIcon={<Printer size={16} />}
       onPress={() => (onPress ? onPress() : window.print())}

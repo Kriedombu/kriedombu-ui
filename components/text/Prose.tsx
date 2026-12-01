@@ -10,7 +10,7 @@ export type ProseProps = DomProps & { children: ReactNode }
 
 function ProseRoot({ children, ...rest }: ProseProps) {
   return (
-    <div {...domProps(rest)} data-slot="prose" className="kui-prose">
+    <div {...domProps(rest, "prose")} className="kui-prose">
       {children}
     </div>
   )
@@ -19,7 +19,7 @@ function ProseRoot({ children, ...rest }: ProseProps) {
 /** 줄바꿈을 그대로(메일 초안 · 공지 본문) */
 function Pre({ children, ...rest }: DomProps & { children: string }) {
   return (
-    <p {...domProps(rest)} data-slot="prose-pre" className="kui-prose-pre">
+    <p {...domProps(rest, "prose-pre")} className="kui-prose-pre">
       {children}
     </p>
   )

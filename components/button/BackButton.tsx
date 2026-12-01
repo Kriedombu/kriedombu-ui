@@ -40,7 +40,7 @@ export function BackButton({
   const copy = useCopy()
   const router = useRouter()
   const text = label ?? copy.back.label
-  const common = { ...domProps(rest), "data-slot": "back-button" }
+  const common = { ...domProps(rest, "back-button") }
   const icon = <ChevronLeft size={16} data-icon="chevron-x" />
   const go = () => {
     if (history.length > 1) return history.back()

@@ -411,6 +411,14 @@ export default [
           t.eq(await focus(t), S, "처음 초점 창")
           const input = t.page.locator(`${DLG} input`)
           t.eq(await input.count(), 1, "칸 하나")
+          // 창이 넘긴 자리 이름이 칸 뿌리에 남는다 — Field가 제 이름(field)으로 덮지 않는다(D8 후속)
+          t.eq(
+            await t.page
+              .locator(`${DLG} [data-slot="confirm-type"] input`)
+              .count(),
+            1,
+            "칸 자리 이름 confirm-type"
+          )
           t.ok(
             await t.page
               .getByRole("textbox", {

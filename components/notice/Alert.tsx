@@ -43,8 +43,7 @@ export function AlertFrame({
   return (
     <TitleContext.Provider value={titleId}>
       <HeroAlert
-        {...domProps(rest)}
-        data-slot="alert"
+        {...domProps(rest, "alert")}
         data-tone={tone}
         className="kui-alert"
         role={live}
@@ -82,11 +81,7 @@ export function AlertActions({
   ...rest
 }: DomProps & { children: ReactNode }) {
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="alert-actions"
-      className="kui-alert-actions"
-    >
+    <div {...domProps(rest, "alert-actions")} className="kui-alert-actions">
       {children}
     </div>
   )
@@ -99,7 +94,7 @@ export function AlertList({
 }: DomProps & { items: readonly ReactNode[] }) {
   if (!items.length) return null
   return (
-    <ul {...domProps(rest)} data-slot="alert-list" className="kui-alert-list">
+    <ul {...domProps(rest, "alert-list")} className="kui-alert-list">
       {items.map((x, i) => (
         <li key={i}>{x}</li>
       ))}
@@ -192,9 +187,8 @@ export function AlertRejects({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "alert-rejects")}
       ref={box}
-      data-slot="alert-rejects"
       role="group"
       aria-labelledby={titleId}
       tabIndex={-1}

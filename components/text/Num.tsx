@@ -17,8 +17,7 @@ export type NumProps = DomProps & {
 export function Num({ children, isStrong = false, ...rest }: NumProps) {
   return (
     <span
-      {...domProps(rest)}
-      data-slot="num"
+      {...domProps(rest, "num")}
       data-strong={isStrong ? "" : undefined}
       className="kui-num"
     >
@@ -35,11 +34,7 @@ export type EmptyValueProps = DomProps & {
 export function EmptyValue({ label, ...rest }: EmptyValueProps) {
   const copy = useCopy()
   return (
-    <span
-      {...domProps(rest)}
-      data-slot="empty-value"
-      className="kui-empty-value"
-    >
+    <span {...domProps(rest, "empty-value")} className="kui-empty-value">
       <span aria-hidden="true">{copy.emptyValue}</span>
       <span className="kui-sr-only">{label ?? copy.empty.value}</span>
     </span>

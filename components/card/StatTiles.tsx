@@ -82,7 +82,7 @@ export function StatTiles({
   // 링크 칸이 하나도 없으면 읽는 판 묶음
   if (!tiles.some((t) => t.href))
     return (
-      <div {...domProps(rest)} data-slot="stat-tiles" data-kind="read">
+      <div {...domProps(rest, "stat-tiles")} data-kind="read">
         <ul className="kui-stat-read" aria-label={label}>
           {tiles.map((t) => (
             <li key={t.id}>
@@ -101,8 +101,7 @@ export function StatTiles({
   // 섞이면 링크 없는 칸은 같은 판 안의 읽는 칸(05 40-11)
   return (
     <div
-      {...domProps(rest)}
-      data-slot="stat-tiles"
+      {...domProps(rest, "stat-tiles")}
       data-kind="link"
       className="kui-grid-box"
     >

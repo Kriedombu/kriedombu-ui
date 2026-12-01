@@ -175,8 +175,7 @@ export function Rail({
 
   return (
     <section
-      {...domProps(rest)}
-      data-slot="rail"
+      {...domProps(rest, "rail")}
       aria-labelledby={`${id}-title`}
       data-controls={controls}
       data-touch-buttons={!hasDots || undefined}

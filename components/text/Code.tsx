@@ -13,8 +13,7 @@ export type CodeProps = DomProps & {
 export function Code({ children, isKorean = false, ...rest }: CodeProps) {
   return (
     <code
-      {...domProps(rest)}
-      data-slot="code"
+      {...domProps(rest, "code")}
       data-korean={isKorean ? "" : undefined}
       className="kui-code"
     >
@@ -27,7 +26,7 @@ export type KbdProps = DomProps & { children: string }
 
 export function Kbd({ children, ...rest }: KbdProps) {
   return (
-    <HeroKbd {...domProps(rest)} data-slot="kbd" className="kui-kbd">
+    <HeroKbd {...domProps(rest, "kbd")} className="kui-kbd">
       {children}
     </HeroKbd>
   )

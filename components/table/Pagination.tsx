@@ -276,12 +276,7 @@ export function Pagination({
   const a = total === 0 ? 0 : (page - 1) * size + 1
   const b = Math.min(page * size, total)
   return (
-    <div
-      {...domProps(rest)}
-      ref={root}
-      data-slot="pagination"
-      className="kui-pager-box"
-    >
+    <div {...domProps(rest, "pagination")} ref={root} className="kui-pager-box">
       <HeroPagination
         aria-label={label ?? copy.label}
         data-slot="pagination-nav"

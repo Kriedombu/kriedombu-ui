@@ -74,8 +74,7 @@ export function PanelFrame({
   const hasHead = Boolean(title || description || actions)
   return (
     <Card
-      {...domProps(rest)}
-      data-slot={slot}
+      {...domProps(rest, slot)}
       className={className ?? "kui-panel"}
       aria-labelledby={title && tag !== "div" ? titleId : undefined}
       aria-label={!title && tag !== "div" ? label : undefined}

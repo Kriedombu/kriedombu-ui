@@ -127,8 +127,7 @@ export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
       </div>
       {moving && (
         <div
-          {...domProps(rest)}
-          data-slot="nav-progress"
+          {...domProps(rest, "nav-progress")}
           data-print-hide=""
           aria-hidden="true"
           className="kui-nav-progress"

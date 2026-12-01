@@ -47,7 +47,7 @@ export function RowMenu({
   const ready = useReady()
   const name = copy.rowMenu.label(label)
   return (
-    <span {...domProps(rest)} data-slot="row-menu" className="kui-row-menu">
+    <span {...domProps(rest, "row-menu")} className="kui-row-menu">
       <Menu
         label={name}
         placement="bottom end"

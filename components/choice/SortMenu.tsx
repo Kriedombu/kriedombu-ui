@@ -4,7 +4,7 @@ import { ArrowUpDown } from "lucide-react"
 
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
-import type { DomProps } from "../core/dom-props.ts"
+import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Menu } from "../overlay/Menu.tsx"
 import type { SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
@@ -39,8 +39,7 @@ export function SortMenu({
       placement="bottom end"
       trigger={
         <Button
-          {...rest}
-          data-slot="sort-menu"
+          {...domProps(rest, "sort-menu")}
           variant="outline"
           startIcon={<ArrowUpDown />}
           isDisabled={isDisabled}

@@ -93,9 +93,8 @@ export function ButtonGroup({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "button-group")}
       ref={ref}
-      data-slot="button-group"
       role={rest["aria-label"] ? "group" : undefined}
       className="kui-button-group"
       data-align={align}

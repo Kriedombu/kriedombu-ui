@@ -98,9 +98,8 @@ export function Bars({
 
   return (
     <div
-      {...domProps(rest)}
+      {...domProps(rest, "bars")}
       ref={wrap}
-      data-slot="bars"
       className="kui-chart-plot"
       style={{ height: CHART_H }}
     >

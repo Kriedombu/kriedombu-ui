@@ -24,8 +24,7 @@ export function Container({
 }: ContainerProps) {
   return (
     <Tag
-      {...domProps(rest)}
-      data-slot="container"
+      {...domProps(rest, "container")}
       data-size={size}
       className="kui-container"
     >
@@ -44,12 +43,7 @@ export type StackProps = DomProps & {
 /** 세로 쌓기 */
 export function Stack({ gap = "item", children, ...rest }: StackProps) {
   return (
-    <div
-      {...domProps(rest)}
-      data-slot="stack"
-      data-gap={gap}
-      className="kui-stack"
-    >
+    <div {...domProps(rest, "stack")} data-gap={gap} className="kui-stack">
       {children}
     </div>
   )
@@ -76,8 +70,7 @@ export function Row({
 }: RowProps) {
   return (
     <div
-      {...domProps(rest)}
-      data-slot="row"
+      {...domProps(rest, "row")}
       data-gap={gap}
       data-align={align}
       data-justify={justify}

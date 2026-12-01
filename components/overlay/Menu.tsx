@@ -136,8 +136,7 @@ export function Menu({
           )}
           <TabOut anchor={anchor}>
             <Dropdown.Menu
-              {...domProps(rest)}
-              data-slot="menu"
+              {...domProps(rest, "menu")}
               // 이름 줄은 초점이 가지 않아 메뉴 이름에 잇는다(05 50-9)
               aria-labelledby={
                 header
