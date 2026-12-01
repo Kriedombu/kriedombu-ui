@@ -12770,7 +12770,7 @@
             "누름": "@to-hash"
           },
           {
-            "쉼": 500
+            "기다림": "html:not([data-kui-back-refresh])"
           },
           {
             "요청0": true
@@ -12779,7 +12779,7 @@
             "뒤로": true
           },
           {
-            "쉼": 1200
+            "기다림": "html:not([data-kui-back-refresh])"
           }
         ],
         "보기": [
@@ -12811,13 +12811,13 @@
             "기다림": "@step:has-text(\"상세\")"
           },
           {
-            "쉼": 800
+            "기다림": "html:not([data-kui-back-refresh])"
           },
           {
             "뒤로": true
           },
           {
-            "쉼": 1200
+            "기다림": "html:not([data-kui-back-refresh])"
           },
           {
             "요청0": true
@@ -12826,7 +12826,7 @@
             "앞으로": true
           },
           {
-            "쉼": 1200
+            "기다림": "html:not([data-kui-back-refresh])"
           },
           {
             "봄": {
@@ -12841,7 +12841,7 @@
             "뒤로": true
           },
           {
-            "쉼": 1200
+            "기다림": "html:not([data-kui-back-refresh])"
           }
         ],
         "보기": [
