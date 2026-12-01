@@ -1,5 +1,5 @@
 // 13 Field · 폼 틀 — 명세 20의 0절 · 13의 시험 줄과 유즈케이스 UC-13
-import { K } from "../lib.mjs"
+import { K, WAIT_MS } from "../lib.mjs"
 import {
   axName,
   beforeHydration,
@@ -11,6 +11,28 @@ import {
   liveSaid,
   spyLive,
 } from "../input-tools.mjs"
+
+/** 견본의 저장 흉내 0.6초(setTimeout)를 쥔 시계로 옮긴 뒤 — 보낸 수 · 성공 수가 want가 될 때까지(React 그리기). 끝내 아니면 읽는 자리에서 빨강 */
+const outIs = (t, want) =>
+  t.page
+    .waitForFunction(
+      (w) => document.querySelector('[data-testid="out"]')?.textContent === w,
+      want,
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
+/** 쥔 시계를 옮긴 뒤 — 그 칸 안에 초점이 올 때까지 */
+const focusIn = (t, id) =>
+  t.page
+    .waitForFunction(
+      (i) =>
+        document
+          .querySelector(`[data-testid="${i}"]`)
+          ?.contains(document.activeElement),
+      id,
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
 
 export default [
   {
@@ -671,14 +693,16 @@ export default [
     slug: "form-frame",
     tests: {
       "UC-13-08 성공 — 폼 높이 변화 0 · 값 그대로": async (t) => {
-        await t.open()
+        // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 성공이 아직 없었다)
+        await t.openHeld()
         await control(t, "who").fill("김담당")
         await control(t, "phone").fill("01000000000")
         const a = await t.rect("@frame")
         await t.$("@save").click()
-        await t.wait(150)
+        await t.tick(150)
         t.eq((await t.rect("@frame")).h, a.h, "저장 중 높이")
-        await t.wait(900)
+        await t.tick(900)
+        await outIs(t, "1|1")
         t.eq((await t.rect("@frame")).h, a.h, "성공 뒤 높이")
         t.eq(await t.$("@out").textContent(), "1|1", "보냄 · 성공")
         t.eq(await control(t, "who").inputValue(), "김담당", "값")
@@ -699,19 +723,21 @@ export default [
         },
       "일부만 채운 날짜 — 보내지 않고 그 칸에 초점 · 다 지우면 보냄 · 앞 시도의 칸 오류는 막지 않음":
         async (t) => {
-          await t.open()
+          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로
+          await t.openHeld()
           await control(t, "who").fill("김담당")
           await control(t, "phone").fill("01000000000")
           await t.$("@kind-칸 오류").click()
           await t.$("@save").click()
-          await t.wait(900)
+          await t.tick(900)
           t.eq(await t.$("@out").textContent(), "1|0", "칸 오류")
           await t.$("@kind-성공").click()
           const year = t.$('[data-testid="wish"] [role="spinbutton"] >> nth=0')
           await year.click()
           await t.page.keyboard.type("2026", { delay: 10 })
           await t.$("@save").click()
-          await t.wait(900)
+          await t.tick(900)
+          await focusIn(t, "wish")
           t.eq(await t.$("@out").textContent(), "1|0", "보내지 않음")
           t.ok(
             await t
@@ -723,12 +749,14 @@ export default [
           await year.click()
           for (let k = 0; k < 4; k++) await t.page.keyboard.press("Backspace")
           await t.$("@save").click()
-          await t.wait(900)
+          await t.tick(900)
+          await outIs(t, "2|1")
           t.eq(await t.$("@out").textContent(), "2|1", "보냄")
         },
       "거절 · 오류 · 성공 + 경고 — 늘 있는 live 자리에 알림 · 값 그대로":
         async (t) => {
-          await t.open()
+          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 알림이 아직 없었다)
+          await t.openHeld()
           const live = t.$('[data-testid="frame"] .kui-form-notice')
           t.eq(await live.getAttribute("aria-live"), "polite", "live")
           t.eq((await live.boundingBox())?.height ?? 0, 0, "비면 높이 0")
@@ -741,13 +769,20 @@ export default [
           ]) {
             await t.$(`@kind-${k}`).click()
             await t.$("@save").click()
-            await t.wait(900)
+            await t.tick(900)
+            await t.page
+              .locator('[data-testid="frame"] .kui-form-notice', {
+                hasText: text,
+              })
+              .waitFor({ timeout: WAIT_MS })
+              .catch(() => {})
             t.ok((await live.textContent()).includes(text), `${k} 알림`)
             t.eq(await control(t, "who").inputValue(), "김담당", `${k} 값`)
           }
           await t.$("@kind-칸 오류").click()
           await t.$("@save").click()
-          await t.wait(900)
+          await t.tick(900)
+          await focusIn(t, "who")
           t.ok(
             await control(t, "who").evaluate(
               (el) => el === document.activeElement
@@ -757,11 +792,12 @@ export default [
         },
       "UC-13-07 저장 중 — 칸은 읽기 전용 · 모양 그대로 · 다시 내도 요청 1회":
         async (t) => {
-          await t.open({ theme: "web" })
+          // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 다시 낸 Enter 둘이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장 밖으로 나가 요청이 둘이 된다
+          await t.openHeld({ theme: "web" })
           await control(t, "who").fill("김담당")
           await control(t, "phone").fill("01000000000")
           await control(t, "phone").press("Enter")
-          await t.wait(100)
+          await t.tick(100)
           t.eq(
             await control(t, "who").evaluate((x) => [x.readOnly, x.disabled]),
             [true, false],
@@ -774,7 +810,8 @@ export default [
           )
           await control(t, "phone").press("Enter")
           await control(t, "phone").press("Enter")
-          await t.wait(1200)
+          await t.tick(1200)
+          await outIs(t, "1|1")
           t.eq(await t.$("@out").textContent(), "1|1", "요청 1회")
         },
       "단추 — 480은 꽉, 481은 글 길이 · 칸 사이 --k": async (t) => {
