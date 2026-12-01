@@ -112,6 +112,21 @@ export async function focusIs(t, want, what = "초점") {
   }
   t.eq(got, want, what)
 }
+/**
+ * focusIs의 쥔 시계 판(t.openHeld) — 창이 닫힌 뒤 초점을 돌려주는 일(react-aria FocusScope · 그림 틀 rAF)이 쥔 시계 안이라
+ * 기다리는 동안 앱 시계를 한 틀(16ms)씩 옮긴다. 상한은 실제 시각(WAIT_MS)
+ */
+export async function focusIsHeld(t, want, what = "초점") {
+  let got = ""
+  const end = Date.now() + WAIT_MS
+  for (;;) {
+    got = await focus(t)
+    if (got === want || Date.now() > end) break
+    await t.tick(16)
+    await t.wait(60)
+  }
+  t.eq(got, want, what)
+}
 export const isCovered = (t) =>
   t.page.evaluate(() =>
     document.documentElement.hasAttribute("data-kui-overlay")

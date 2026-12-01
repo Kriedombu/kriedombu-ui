@@ -1,12 +1,13 @@
 // 56 ConfirmDialog — 명세 50의 시험 줄 · UC-56 · UC-가 · UC-나
 import { axe } from "../axe.mjs"
-import { busyBeside } from "../lib.mjs"
+import { WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
   count,
   focus,
   focusIs,
+  focusIsHeld,
   gone,
   isCovered,
   named,
@@ -177,12 +178,13 @@ export default [
         },
       "처리 중 — 한 번만 · 폭 그대로 · 흐리지 않음 · 닫는 길 모두 잠김 · 초점 그대로(UC-56-05 · UC-나-01 · 02 · 07)":
         async (t) => {
-          await t.open()
+          // 견본의 삭제 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 창이 닫힌다
+          await t.openHeld()
           await open(t, "slow")
           const a = await t.rect(ACT)
           const c = await t.rect(CAN)
           await t.$(ACT).dblclick()
-          await t.wait(80)
+          await t.tick(80)
           t.eq(await num(t, "slow-n"), "1", "두 번 눌러도 한 번")
           t.eq(await t.rect(ACT), a, "주 단추 상자")
           t.eq(await t.rect(CAN), c, "닫기 상자")
@@ -204,11 +206,12 @@ export default [
           for (const k of ["Escape", "Enter", "Space"])
             await t.page.keyboard.press(k)
           await outside(t)
-          await t.wait(100)
+          await t.tick(100)
           t.eq(await count(t, S), 1, "열린 채")
           t.eq(await num(t, "slow-n"), "1", "글쇠로도 한 번")
+          await t.tick(1200)
           await gone(t, S)
-          await focusIs(t, "slow")
+          await focusIsHeld(t, "slow")
           t.eq(await isCovered(t), false, "표지")
         },
       "끝나 닫힌 뒤 — 알림 영역이 비고 이름 없는 role=img 0(UC-나-04)": async (
@@ -263,12 +266,13 @@ export default [
         },
       "중단 — 글이 바뀌고 이것만 눌림 · 폭 그대로 · 한 번 · 닫히고 초점(UC-56-06 · 07 · 05 50-3)":
         async (t) => {
-          await t.open()
+          // 견본의 처리 흉내 4초 · 중단을 알아차리는 0.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 0.5초 안에 드는지를 실제 시간에 맡기면 부하에서 창이 먼저 닫힌다
+          await t.openHeld()
           await open(t, "abort")
           const c = await t.rect(CAN)
           const a = await t.rect(ACT)
           await t.$(ACT).click()
-          await t.wait(100)
+          await t.tick(100)
           t.ok(/중단/.test(await t.$(CAN).innerText()), "중단")
           t.eq(await t.$(CAN).isDisabled(), false, "눌림")
           t.eq(await t.rect(CAN), c, "닫는 단추 폭")
@@ -277,7 +281,7 @@ export default [
           await outside(t)
           t.eq(await count(t, S), 1, "Esc · 바깥 막힘")
           await t.$(CAN).click()
-          await t.wait(80)
+          await t.tick(80)
           t.eq(await num(t, "aborted"), "1", "onAbort")
           t.eq(await num(t, "signal"), "aborted", "signal")
           t.ok(/중단하는 중/.test(await t.$(CAN).innerText()), "중단하는 중")
@@ -286,8 +290,9 @@ export default [
           await t.$(CAN).click({ force: true })
           t.eq(await num(t, "aborted"), "1", "두 번 눌러도 한 번")
           t.eq(await count(t, S), 1, "onConfirm이 끝날 때까지 열림")
+          await t.tick(500)
           await gone(t, S)
-          await focusIs(t, "abort")
+          await focusIsHeld(t, "abort")
         },
       "서버가 먼저 성공했으면 성공 — 닫힘": async (t) => {
         await t.open()
@@ -301,27 +306,33 @@ export default [
       "진행 글 — role=status로 바뀌고 아래가 밀리지 않음(UC-56-08)": async (
         t
       ) => {
-        await t.open()
+        // 견본의 진행 글 바꿈 0.3초(setTimeout) — 쥔 시계로(실제 0.12 · 0.47초로 재면 부하에서 앞 · 뒤가 어긋난다)
+        await t.openHeld()
         await open(t, "abort")
         const st = `${DLG} [role="status"]`
         const lh = parseFloat(await t.css(DLG, "line-height"))
         t.near((await t.rect(st)).h, lh, 0.5, "빈 자리 한 줄")
         const a = await t.rect(ACT)
         await t.$(ACT).click()
-        await t.wait(120)
+        await t.tick(120)
         t.eq(
           await t.$(st).textContent(),
           "주문 CSV를 만드는 중입니다.",
           "진행 글"
         )
         t.eq((await t.rect(ACT)).y, a.y, "밀리지 않음")
-        await t.wait(350)
+        await t.tick(350)
+        await t.page
+          .locator(st, { hasText: "2단계 가운데 2단계" })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(await t.$(st).textContent(), "2단계 가운데 2단계", "바뀐 글")
         t.eq((await t.rect(ACT)).y, a.y, "바뀌어도")
       },
       "거절 — 열린 채 · 65 danger 한 번 · 안의 단추 · 다시 누르면 다시 한 번 · 다시 열면 없음(UC-56-09 · UC-나-05)":
         async (t) => {
-          await t.open()
+          // 견본의 거절 흉내 0.4초(setTimeout) — 쥔 시계로. 「처리 중에는 앞 이유를 걷음」을 실제 0.1초 뒤에 읽으면 부하에서 거절이 먼저 다시 온다
+          await t.openHeld()
           await open(t, "reject")
           t.eq(
             await t.page.locator(`${DLG} .kui-dialog-icon`).count(),
@@ -329,6 +340,7 @@ export default [
             "icon null"
           )
           await t.$(ACT).click()
+          await t.tick(400)
           const al = t.page.locator(`${DLG} [data-slot="alert"]`)
           await al.waitFor()
           t.eq(await al.getAttribute("role"), "alert", "role")
@@ -341,13 +353,14 @@ export default [
           const box = await t.rect(`${DLG} [data-slot="alert"]`)
           t.ok(box.bottom <= body.bottom + 0.5, "본문 안")
           await t.$(ACT).click()
-          await t.wait(100)
+          await t.tick(100)
           t.eq(await al.count(), 0, "처리 중에는 앞 이유를 걷음")
+          await t.tick(300)
           await al.waitFor()
           t.eq(await num(t, "reject-n"), "2", "다시 한 번")
           await t.$(CAN).click()
           await gone(t, S)
-          await focusIs(t, "reject")
+          await focusIsHeld(t, "reject")
           await open(t, "reject")
           t.eq(await al.count(), 0, "다시 열면 없음")
         },
