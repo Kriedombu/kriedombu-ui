@@ -27,9 +27,12 @@ export default {
     "UC-104-01 · 05 같은 내용으로 두 번 — 같은 키 · 서버 효과 하나": async (
       t
     ) => {
-      await start(t)
+      // 가짜 서버의 답 0.3초(setTimeout) — 쥔 시계로. 두 번 누름이 답 앞에 드는지를 실제 시간에 맡기면 부하에서 둘째 누름이 답 뒤로 나가 새 키가 된다
+      await t.openHeld()
+      await hydrated(t, '[data-testid="send"]')
       await t.$("@send").click()
       await t.$("@send").click()
+      await t.tick(300)
       await settled(t, 2)
       const k = await keys(t)
       t.eq(k.length, 2, "보낸 수")

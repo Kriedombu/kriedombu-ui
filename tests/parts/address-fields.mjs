@@ -1,5 +1,6 @@
 // 21 AddressFields — 명세 21의 시험 줄과 유즈케이스 UC-21 · 05 20-27 · 28
 import { DENSITIES, beforeHydration, described } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const input = (t, id, part) =>
   t.page.locator(`[data-testid="${id}"] [data-part="${part}"] input`)
@@ -16,6 +17,21 @@ const errs = (t, id, part) =>
       `[data-testid="${id}"] [data-part="${part}"] .kui-field-note[data-kind="error"]`
     )
     .allTextContents()
+/** 견본의 불러오기 흉내 0.3초(setTimeout) 뒤 거절이 그려질 때까지 — 쥔 시계를 옮긴 뒤(t.tick) React가 그리기를 기다림. 끝내 아니면 읽는 자리에서 빨강 */
+const failedShown = (t, id) =>
+  t.page
+    .waitForFunction(
+      (i) => {
+        const w = document.querySelector(`[data-testid="${i}"]`)
+        return (
+          w?.querySelector(".kui-address-failed")?.textContent &&
+          !w.querySelector(".kui-address-side .kui-button")
+        )
+      },
+      id,
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
 
 export default {
   slug: "address-fields",
@@ -318,12 +334,14 @@ export default {
     },
     "UC-21-06 · 07 거절 — 두 칸이 풀림 · 안내(role status) · 다시 잠기지 않음 · 손으로 적어 냄":
       async (t) => {
-        await t.open({ theme: "web" })
+        // 견본의 불러오기 흉내 0.3초(setTimeout) — 쥔 시계로(실제 시간 0.6초로 재면 부하에서 타이머가 늦어 안내가 비었다)
+        await t.openHeld({ theme: "web" })
         const st = t.page.locator('[data-testid="fails"] [role="status"]')
         t.eq(await st.count(), 1, "늘 있는 자리")
         t.eq(await st.textContent(), "", "처음은 빔")
         await btn(t, "fails").click()
-        await t.wait(600)
+        await t.tick(300)
+        await failedShown(t, "fails")
         t.eq(
           await st.textContent(),
           "우편번호 검색을 불러오지 못했습니다. 우편번호와 주소를 직접 입력해 주십시오.",
@@ -345,7 +363,7 @@ export default {
           )
         }
         await input(t, "fails", "zip").click()
-        await t.wait(400)
+        await t.tick(400)
         t.eq(await opens(t, "fails"), "1", "다시 열지 않음")
         await input(t, "fails", "zip").fill("045241")
         t.eq(await input(t, "fails", "zip").inputValue(), "04524", "다섯 자리")
@@ -413,14 +431,16 @@ export default {
             `${density} 261 단추는 한 줄`
           )
         }
-        await t.open()
+        // 불러오기 흉내 0.3초(setTimeout) — 쥔 시계로
+        await t.openHeld()
         t.eq((await t.rect(box("a", "zip"))).w, 160, "넓으면 160")
         for (const [id, below] of [
           ["w-320", true],
           ["w-421", false],
         ]) {
           await btn(t, id).click()
-          await t.wait(600)
+          await t.tick(300)
+          await failedShown(t, id)
           const z = await t.rect(box(id, "zip"))
           const s = await t.rect(`[data-testid="${id}"] .kui-address-failed`)
           t.eq(s.y >= z.bottom, below, `${id} 안내 자리`)
