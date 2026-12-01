@@ -63,7 +63,7 @@ export const LAYOUT: Record<string, Usage> = {
   },
   divider: {
     when: "그룹 사이의 선 — 합계 위 · 메뉴 그룹 사이",
-    avoid: "패널과 패널 사이는 간격으로 · 줄 목록은 List가 스스로 그음",
+    avoid: "패널과 패널 사이는 간격으로 · 리스트는 List가 스스로 그음",
     props: [
       {
         name: "orientation",
@@ -79,7 +79,7 @@ export const LAYOUT: Record<string, Usage> = {
   },
   "scroll-shadow": {
     when: "가로로 넘치는 칸의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
-    avoid: "좁은 너비의 표는 줄 목록이 기본(DataTable narrow)",
+    avoid: "좁은 너비의 표는 리스트가 기본(DataTable narrow)",
     props: [
       {
         name: "orientation",

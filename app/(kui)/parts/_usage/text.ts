@@ -68,9 +68,9 @@ export const TEXT: Record<string, Usage> = {
     when: "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
     avoid: "오류 목록은 ErrorSummary · 이름과 값은 DetailList",
     props: [
-      { name: "items", of: "BulletList", note: "줄 목록" },
+      { name: "items", of: "BulletList", note: "항목 배열" },
       { name: "mark", of: "BulletList", note: "앞 표시 — check(기본) · none" },
-      { name: "items", of: "NumberList", note: "순서 있는 줄 목록" },
+      { name: "items", of: "NumberList", note: "순서 있는 항목 배열" },
     ],
     code: `import { BulletList } from "kriedombu-ui"
 

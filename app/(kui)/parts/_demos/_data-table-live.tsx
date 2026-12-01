@@ -522,7 +522,7 @@ export function Sections() {
       <Section id="select" title="여러 줄 선택">
         <SelectTable />
       </Section>
-      <Section id="narrow" title="좁은 너비 — 줄 목록 · 가로 스크롤 · 고정 열">
+      <Section id="narrow" title="좁은 너비 — 리스트 · 가로 스크롤 · 고정 열">
         <NarrowTables />
       </Section>
       <Section id="flush" title="패널 안(flush)">

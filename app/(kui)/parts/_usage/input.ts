@@ -49,7 +49,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "requiredMark",
         of: "FormFrame",
-        note: "필수 표시 방식 — 칸마다 별표 · 선택 칸에 「선택」",
+        note: "필수 표시 방식 — 칸마다 별표 · 필수가 아닌 칸에 「선택」",
       },
     ],
     code: `import { Button, Field, FormFrame, FormSection } from "kriedombu-ui"

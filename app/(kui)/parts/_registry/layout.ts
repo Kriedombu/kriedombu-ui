@@ -24,7 +24,7 @@ export const LAYOUT: Part[] = [
     no: "94",
     slug: "split-pane",
     name: "SplitPane",
-    title: "끄는 두 패널",
+    title: "크기 조절 분할 패널",
     group,
     layer: "분자",
     load: () => import("../_demos/split-pane"),

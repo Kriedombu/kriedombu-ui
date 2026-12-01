@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const TABLE: Record<string, Usage> = {
   "data-table": {
-    when: "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 줄 목록이나 가로 스크롤로 변함",
+    when: "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
     avoid:
       "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
     props: [
@@ -22,7 +22,7 @@ export const TABLE: Record<string, Usage> = {
       {
         name: "narrow",
         of: "DataTable",
-        note: "좁을 때 꼴 — 줄 목록(기본) · 가로 스크롤",
+        note: "좁을 때 꼴 — 리스트(기본) · 가로 스크롤",
       },
     ],
     code: `import { CellLink, DataTable, type Column } from "kriedombu-ui"
@@ -75,7 +75,7 @@ const columns: Column<Order>[] = [
     when: "사진 · 이름 · 규격 + 수량 + 금액 + 삭제를 한 카드로 줄줄이 — 장바구니 · 견적함",
     avoid: "읽기만 하는 품목은 List · DataTable",
     props: [
-      { name: "lines", of: "LineCardList", note: "줄 목록 — { id, name }" },
+      { name: "lines", of: "LineCardList", note: "항목 배열 — { id, name }" },
       {
         name: "renderLine",
         of: "LineCardList",
@@ -106,7 +106,7 @@ const columns: Column<Order>[] = [
       {
         name: "items",
         of: "UndoList",
-        note: "줄 목록 — { id, label, content }",
+        note: "항목 배열 — { id, label, content }",
       },
       { name: "onRemove", of: "UndoList", note: "삭제할 때" },
       { name: "onUndo", of: "UndoList", note: "실행 취소할 때" },

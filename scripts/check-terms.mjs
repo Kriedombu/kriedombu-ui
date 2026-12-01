@@ -155,6 +155,10 @@ const DEV_TERMS = [
     /척도|글 단계|상태 회색|뜻 색|문턱|갈림/,
     "스케일 · 타이포그래피 스케일 · 상태 색 · 시맨틱 색 · 임계값 · 면 구분",
   ],
+  [
+    /나눔 선택|아래 시트|끄는 두 패널|줄 목록|선택 칸/,
+    "segmented control · bottom sheet · 크기 조절 분할 패널 · 리스트 · 항목 배열 · 셀렉트 · 선택 항목",
+  ],
 ]
 const devPieces = devTexts(root)
 const devFiles = new Set(devPieces.map((p) => p.file))

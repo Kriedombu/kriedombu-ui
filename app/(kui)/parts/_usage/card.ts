@@ -35,7 +35,7 @@ export const CARD: Record<string, Usage> = {
   },
   "product-card": {
     when: "상품 목록 · 추천 줄 — 사진과 품목 정보(링크) + 값과 동작(링크 밖)",
-    avoid: "줄 목록은 List · 업무 값이 없는 이동은 LinkCard",
+    avoid: "리스트는 List · 업무 값이 없는 이동은 LinkCard",
     props: [
       {
         name: "href",

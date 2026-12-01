@@ -228,7 +228,7 @@ export default function LeaveGuardDemo() {
       <Section id="second" title="폼 둘">
         <Form id="b" />
       </Section>
-      <Section id="inner" title="안에서 조절되는 칸 · 선택 칸(formRef)">
+      <Section id="inner" title="안에서 조절되는 칸 · 셀렉트(formRef)">
         <Inner />
       </Section>
       <Section id="controlled" title="조절된 폼">

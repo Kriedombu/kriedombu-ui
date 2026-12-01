@@ -33,7 +33,7 @@ export const OVERLAY: Part[] = [
     no: "59",
     slug: "bottom-sheet",
     name: "BottomSheet",
-    title: "아래 시트",
+    title: "bottom sheet",
     group,
     layer: "유기체",
     load: () => import("../_demos/bottom-sheet"),

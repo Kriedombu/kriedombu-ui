@@ -236,7 +236,7 @@ export default function DisclosureDemo() {
           items={[NOTICES[0]]}
         />
       </Section>
-      <Section id="in-table" title="표 셀 안 · 줄 목록 안(부모 360)">
+      <Section id="in-table" title="표 셀 안 · 리스트 안(부모 360)">
         <div style={{ width: "min(360px, 100%)" }}>
           <table style={{ width: "100%", tableLayout: "fixed" }}>
             <tbody>
