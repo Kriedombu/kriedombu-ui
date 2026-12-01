@@ -68,7 +68,7 @@ export default function FileValueDemo() {
   const [starts, setStarts] = useState(0)
   return (
     <>
-      <Section id="base" title="파일 하나 — 첫 줄 이름 · 다음 줄 단추">
+      <Section id="base" title="파일 하나 — 첫 줄 이름 · 다음 줄 버튼">
         <dl className="demo-col" style={{ margin: 0 }}>
           <Row label="사업자등록증">
             <FileValue

@@ -32,8 +32,8 @@ export default function SideNavDemo() {
       <SideNavClient />
       <Section
         id="server"
-        title="서버 컴포넌트에서 — 이름으로 부름"
-        note="SideNavRoot · SideNavTrigger · SideNavRailToggle(점 붙은 SideNav.Root는 클라이언트 파일 안에서만)"
+        title="서버 컴포넌트에서 — 이름으로 import"
+        note="SideNavRoot · SideNavTrigger · SideNavRailToggle(점 표기 SideNav.Root는 클라이언트 파일 안에서만)"
       >
         <Shell data-testid="shell-s">
           <SideNavRoot items={ITEMS} current={null} label="서버 메뉴">

@@ -113,13 +113,13 @@ export default function FilterChipsDemo() {
   const [total, setTotal] = useState<number | undefined>(24)
   return (
     <>
-      <Section id="state" title="상태 꼴 — 검색 칸이 있는 목록">
+      <Section id="state" title="상태 방식 — 검색 칸이 있는 목록">
         <StateList />
       </Section>
       <Section id="slow" title="검색 칸 없음 · 늦은 응답">
         <SlowList />
       </Section>
-      <Section id="link" title="링크 꼴">
+      <Section id="link" title="링크 방식">
         <LinkList />
       </Section>
       <Section id="loading" title="불러오는 중 · 결과 0건 · 단위">

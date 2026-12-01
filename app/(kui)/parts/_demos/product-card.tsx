@@ -65,7 +65,7 @@ export default function ProductCardDemo() {
     <>
       <Section
         id="cards"
-        title="상품 카드 — 사진 · 정보만 링크, 값 · 수량은 밖 · 꼴 flush(기본 — 사진 위 끝까지)"
+        title="상품 카드 — 사진 · 정보만 링크, 값 · 수량은 밖 · variant flush(기본 — 사진 위 끝까지)"
       >
         <CardGrid size="lg">
           <ProductCard
@@ -144,7 +144,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="inset"
-        title="꼴 inset — 안쪽 여백 둘레 · 사진도 안쪽 · 격자 틈 0.75(W2 판정 4-3)"
+        title="variant inset — 안쪽 여백 둘레 · 사진도 안쪽 · 그리드 gap 0.75(W2 판정 4-3)"
       >
         <CardGrid size="lg" cardVariant="inset" data-testid="g-inset">
           <ProductCard
@@ -190,7 +190,7 @@ export default function ProductCardDemo() {
           />
         </CardGrid>
       </Section>
-      <Section id="solo" title="격자 밖 — variant 속성(flush 기본 · inset)">
+      <Section id="solo" title="그리드 밖 — variant 속성(flush 기본 · inset)">
         <div
           style={{
             display: "grid",

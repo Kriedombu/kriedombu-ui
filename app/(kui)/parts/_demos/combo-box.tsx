@@ -47,7 +47,7 @@ export default function ComboBoxDemo() {
   const [submits, setSubmits] = useState(0)
   return (
     <>
-      <Section id="early" title="붙기 전에 친 글(05 20-5)">
+      <Section id="early" title="하이드레이션 전에 친 글(05 20-5)">
         <div className="demo-row">
           <Early id="early" label="거래처(친 채 머묾)" />
           <Early id="early-left" label="거래처(치고 떠남)" />
@@ -197,7 +197,7 @@ export default function ComboBoxDemo() {
           />
         </div>
       </Section>
-      <Section id="scope" title="구역의 밀도를 물려받는 판">
+      <Section id="scope" title="스코프의 밀도를 물려받는 패널">
         <Scope density="roomy">
           <ComboBox data-testid="roomy" label="넉넉" options={ACC} />
         </Scope>

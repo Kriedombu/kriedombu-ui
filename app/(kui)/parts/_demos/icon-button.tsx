@@ -12,7 +12,7 @@ export default function IconButtonDemo() {
   const [runs, setRuns] = useState(0)
   return (
     <>
-      <Section id="variants" title="변형 — 테두리 · 바탕 없음">
+      <Section id="variants" title="variant — 테두리 · 배경 없음">
         <div className="demo-row">
           <IconButton
             label="수정"
@@ -93,7 +93,7 @@ export default function IconButtonDemo() {
           <span>확정한 주문은 삭제할 수 없습니다.</span>
         </div>
       </Section>
-      <Section id="no-tip" title="풍선 없음">
+      <Section id="no-tip" title="툴팁 없음">
         <div className="demo-row">
           <IconButton
             label="더보기"

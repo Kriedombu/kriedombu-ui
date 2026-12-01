@@ -97,7 +97,7 @@ export default function AreaDonutDemo() {
       </Section>
       <Section
         id="donut-edge"
-        title="도넛 — 뜻 색 · 하나가 100% · 0인 조각 · 모두 0 · 자료 없음"
+        title="도넛 — 시맨틱 색 · 하나가 100% · 0인 조각 · 모두 0 · 자료 없음"
       >
         <div
           style={{
@@ -161,7 +161,7 @@ export default function AreaDonutDemo() {
           </div>
         </div>
       </Section>
-      <Section id="long" title="긴 범례 · 큰 값 · 좁은 폭">
+      <Section id="long" title="긴 범례 · 큰 값 · 좁은 너비">
         <div data-testid="donut-long" style={{ maxWidth: 288 }}>
           <ChartFrame title={KO60} summary={KO60}>
             <DonutChart

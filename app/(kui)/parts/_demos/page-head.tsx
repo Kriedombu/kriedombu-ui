@@ -70,7 +70,7 @@ export default function PageHeadDemo() {
         />
         <PageHead data-testid="long-en" level={2} title={EN60} />
       </Section>
-      <Section id="section" title="구역 머리">
+      <Section id="section" title="섹션 헤더">
         <SectionHead
           data-testid="sec"
           title="최근 주문"

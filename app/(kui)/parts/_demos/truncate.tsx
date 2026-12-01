@@ -12,7 +12,7 @@ export default function TruncateDemo() {
   const [wide, setWide] = useState(false)
   return (
     <>
-      <Section id="one" title="한 줄 — 표 칸 12rem">
+      <Section id="one" title="한 줄 — 표 셀 12rem">
         <div className="demo-col">
           <span>
             <Truncate data-testid="cut" maxWidth="12rem">
@@ -43,7 +43,7 @@ export default function TruncateDemo() {
           </Truncate>
         </div>
       </Section>
-      <Section id="title" title="풍선 글">
+      <Section id="title" title="툴팁 글">
         <div className="demo-col">
           <span>
             <Truncate data-testid="no-tip" maxWidth="10rem" title={null}>
@@ -57,7 +57,7 @@ export default function TruncateDemo() {
           </span>
         </div>
       </Section>
-      <Section id="in-link" title="링크 안(감싼 것이 초점)">
+      <Section id="in-link" title="링크 안(감싼 것이 포커스)">
         <a
           href="#in-link"
           data-testid="in-link"
@@ -66,7 +66,7 @@ export default function TruncateDemo() {
           <Truncate isFocusable={false}>{NAME}</Truncate>
         </a>
       </Section>
-      <Section id="resize" title="칸 폭을 바꿈">
+      <Section id="resize" title="칸 너비를 바꿈">
         <div
           data-testid="box"
           style={{ width: wide ? "min(900px, 100%)" : 160 }}

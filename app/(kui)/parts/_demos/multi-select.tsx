@@ -42,7 +42,7 @@ export default function MultiSelectDemo() {
           </Button>
         </div>
       </Section>
-      <Section id="narrow" title="좁은 칸 — 말줄임과 풍선">
+      <Section id="narrow" title="좁은 칸 — 말줄임과 툴팁">
         <div className="demo-box" style={{ width: 160, maxWidth: "100%" }}>
           <MultiSelect
             data-testid="cut"
@@ -144,7 +144,7 @@ export default function MultiSelectDemo() {
           errorMessage={KO60}
         />
       </Section>
-      <Section id="scope" title="구역의 밀도를 물려받는 판">
+      <Section id="scope" title="스코프의 밀도를 물려받는 패널">
         <Scope density="roomy">
           <MultiSelect data-testid="roomy" label="넉넉" options={STATE} />
         </Scope>

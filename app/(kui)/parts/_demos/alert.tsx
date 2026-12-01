@@ -122,7 +122,7 @@ export default function AlertDemo() {
           />
         )}
       </Section>
-      <Section id="actions" title="단추 · 링크 · 목록">
+      <Section id="actions" title="버튼 · 링크 · 목록">
         <Alert
           tone="warning"
           title="다른 곳에서 먼저 저장했습니다"

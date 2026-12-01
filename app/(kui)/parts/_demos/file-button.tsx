@@ -71,7 +71,7 @@ export default function FileButtonDemo() {
   ]
   return (
     <>
-      <Section id="button" title="단추 + 옆 글">
+      <Section id="button" title="버튼 + 옆 글">
         <FileButton
           data-testid="csv"
           label="상품 일괄 등록"
@@ -132,7 +132,7 @@ export default function FileButtonDemo() {
         </div>
         <output data-testid="retries">{retries}</output>
       </Section>
-      <Section id="remove" title="삭제한 뒤 초점">
+      <Section id="remove" title="삭제한 뒤 포커스">
         <div style={{ maxWidth: 448 }} className="demo-col">
           <Button
             ref={upload}

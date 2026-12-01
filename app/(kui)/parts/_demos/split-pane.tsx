@@ -45,7 +45,7 @@ export default function SplitPaneDemo() {
     <>
       <Section
         id="wide"
-        title="문서 + 패널(부모 1200) — 처음 반반 · 끌어 폭 조절 · 앱이 폭을 기억"
+        title="문서 + 패널(부모 1200) — 처음 반반 · 끌어 너비 조절 · 앱이 너비를 기억"
       >
         <div
           style={{ height: 480, width: "min(1200px, 100%)" }}
@@ -78,7 +78,7 @@ export default function SplitPaneDemo() {
       </Section>
       <Section
         id="narrow"
-        title="부모 768 → 767 — 위아래로 이어지기만(아래 고정 이동 단추 줄 없음 — W2 판정 3-1)"
+        title="부모 768 → 767 — 위아래로 이어지기만(아래 고정 이동 버튼 그룹 없음 — W2 판정 3-1)"
       >
         <Button
           variant="outline"

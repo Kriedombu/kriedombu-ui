@@ -42,7 +42,10 @@ const ACTIVITY: TimelineItem[] = [
 export default function TimelineDemo() {
   return (
     <>
-      <Section id="dots" title="점 꼴 — 오래된 것부터 · 되돌아간 일은 글로">
+      <Section
+        id="dots"
+        title="점 variant — 오래된 것부터 · 되돌아간 일은 글로"
+      >
         <Timeline data-testid="dots" label="주문 진행 이력" items={ORDER} />
       </Section>
       <Section id="reverse" title="최근 것부터(넘긴 차례 그대로)">
@@ -54,7 +57,7 @@ export default function TimelineDemo() {
       </Section>
       <Section
         id="activity"
-        title="활동 꼴 — 얼굴 · 누가 무엇을 · 「누가」 없으면 점"
+        title="활동 variant — 아바타 · 누가 무엇을 · 「누가」 없으면 점"
       >
         <h3 id="act-title" className="text-sm font-semibold">
           활동

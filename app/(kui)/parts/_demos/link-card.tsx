@@ -138,7 +138,7 @@ export default function LinkCardDemo() {
           </div>
         ))}
       </Section>
-      <Section id="tiles-sample" title="견본 49r과 같은 여덟 칸">
+      <Section id="tiles-sample" title="시안 49r과 같은 여덟 칸">
         <Tiles id="tiles-s" tiles={SAMPLE_TILES} label="분류(견본과 같은 칸)" />
       </Section>
     </>

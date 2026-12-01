@@ -30,7 +30,7 @@ export default function TextLinkDemo() {
           </p>
         </Panel>
       </Section>
-      <Section id="cells" title="표 칸(cell · sub)">
+      <Section id="cells" title="표 셀(cell · sub)">
         <div
           className="demo-scroll"
           data-scroll-x=""

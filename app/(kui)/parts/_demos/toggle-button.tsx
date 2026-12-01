@@ -48,7 +48,7 @@ export default function ToggleButtonDemo() {
           <output data-testid="tries">{tries}</output>
         </div>
       </Section>
-      <Section id="icon-only" title="그림만">
+      <Section id="icon-only" title="아이콘만">
         <div className="demo-row">
           <ToggleButton isIconOnly label="굵게" data-testid="icon">
             <Bold />

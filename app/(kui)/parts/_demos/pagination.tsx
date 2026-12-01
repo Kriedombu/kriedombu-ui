@@ -79,7 +79,7 @@ const fixed = (n: number) => `${PATH}?fixed=${n}`
 export default function PaginationDemo() {
   return (
     <>
-      <Section id="live" title="주소로 넘김 — 315건 · 줄 수 선택">
+      <Section id="live" title="주소로 이동 — 315건 · 줄 수 선택">
         <Live />
       </Section>
       <div style={{ height: 1200 }} data-testid="spacer" />
@@ -182,7 +182,7 @@ export default function PaginationDemo() {
       </Section>
       <Section
         id="sample"
-        title="견본 41r과 같은 값 — 60개 · 6줄씩 · 3페이지(넓은 폭 · 360 · 없는 페이지 99)"
+        title="시안 41r과 같은 값 — 60개 · 6줄씩 · 3페이지(넓은 너비 · 360 · 없는 페이지 99)"
       >
         <div className="demo-col">
           <Pagination
@@ -216,7 +216,7 @@ export default function PaginationDemo() {
           />
         </div>
       </Section>
-      <Section id="narrow" title="좁은 폭 — 639 · 360 · 긴 수">
+      <Section id="narrow" title="좁은 너비 — 639 · 360 · 긴 수">
         <div className="demo-scroll" data-scroll-x="">
           {[640, 639, 360].map((w) => (
             <div key={w} className="demo-box" style={{ width: w }}>

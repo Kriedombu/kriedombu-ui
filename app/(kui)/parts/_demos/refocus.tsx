@@ -360,16 +360,16 @@ function Direct() {
 export default function RefocusDemo() {
   return (
     <>
-      <Section id="five" title="창 다섯 종류 — 닫히면 연 단추로">
+      <Section id="five" title="다이얼로그 다섯 종류 — 닫히면 연 버튼으로">
         <FiveKinds />
       </Section>
-      <Section id="vanish" title="연 단추가 사라짐">
+      <Section id="vanish" title="연 버튼이 사라짐">
         <Vanish />
       </Section>
-      <Section id="menu" title="메뉴에서 창">
+      <Section id="menu" title="메뉴에서 다이얼로그">
         <FromMenu />
       </Section>
-      <Section id="direct" title="함수를 바로 부름">
+      <Section id="direct" title="함수를 바로 호출">
         <Direct />
       </Section>
     </>

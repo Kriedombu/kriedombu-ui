@@ -67,7 +67,7 @@ export default function ErrorStateDemo() {
           }
         />
       </Section>
-      <Section id="in-shell" title="셸 안 · 위 작은 글 · 덧붙임(4A 완료 꼴)">
+      <Section id="in-shell" title="셸 안 · 위 작은 글 · 덧붙임(4A 완료 형식)">
         <ErrorState
           variant="page"
           inShell
@@ -132,8 +132,8 @@ export default function ErrorStateDemo() {
       </Section>
       <Section
         id="on-retry"
-        title="onRetry — 다시 시도를 부품이 그림"
-        note="onRetry를 주면 단추 줄 끝에 다시 시도(9)를 그린다 — 화면 전체는 주 단추 · 카드 안은 테두리. 연달아 세 번째부터 2 · 4 · 8 · 16 · 30초 쉰다"
+        title="onRetry — 다시 시도를 컴포넌트가 렌더"
+        note="onRetry를 주면 버튼 그룹 끝에 다시 시도(9)를 렌더한다 — 화면 전체는 primary 버튼 · 카드 안은 테두리. 연달아 세 번째부터 2 · 4 · 8 · 16 · 30초 쉰다"
       >
         <ErrorState
           variant="page"
@@ -153,7 +153,10 @@ export default function ErrorStateDemo() {
           onRetry={() => slow(200)}
         />
       </Section>
-      <Section id="text" title="글 — 덮음 · 기본 글이 없는 코드 · 코드 없음">
+      <Section
+        id="text"
+        title="글 — 오버라이드 · 기본 글이 없는 코드 · 코드 없음"
+      >
         <ErrorState
           data-testid="over"
           code={404}

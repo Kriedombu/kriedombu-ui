@@ -129,7 +129,7 @@ export default function FieldDemo() {
       </Section>
       <Section
         id="sample"
-        title="견본 짝(그림 비교 — 견본 13 · 13+와 같은 내용)"
+        title="시안 짝(스크린샷 비교 — 시안 13 · 13+와 같은 내용)"
       >
         <div style={ST}>
           <Field
@@ -216,7 +216,7 @@ export default function FieldDemo() {
           <output data-testid="sent">{sent}</output>
         </form>
       </Section>
-      <Section id="submit" title="첫 오류 칸으로 초점">
+      <Section id="submit" title="첫 오류 칸으로 포커스">
         <form
           data-testid="form"
           noValidate
@@ -333,7 +333,7 @@ export default function FieldDemo() {
           </div>
         </form>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <Field
           data-testid="early"
           label="도시"
@@ -357,7 +357,7 @@ export default function FieldDemo() {
       </Section>
       <Section
         id="width"
-        title="칸 폭 — 부모의 1/1 · 1/2 · 1/4 · 부모 400 아래 1/1(W2 판정 5-1)"
+        title="칸 너비 — 부모의 1/1 · 1/2 · 1/4 · 부모 400 아래 1/1(W2 판정 5-1)"
       >
         <div data-testid="width-box">
           <Field data-testid="w-full" label="꽉 참(기본 1/1)" />
@@ -412,7 +412,7 @@ export default function FieldDemo() {
       </Section>
       <Section
         id="width-grid"
-        title="폼 칸 묶음(FormSection) — 이어진 1/2 · 1/4는 한 줄에 나란히 · 묶음 400 아래는 모두 1/1"
+        title="폼 섹션(FormSection) — 이어진 1/2 · 1/4는 한 줄에 나란히 · 섹션 400 아래는 모두 1/1"
       >
         <FormSection data-testid="width-grid">
           <Field data-testid="g-h1" label="1/2 가" width="half" />

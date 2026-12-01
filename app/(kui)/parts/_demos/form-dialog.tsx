@@ -145,7 +145,7 @@ function Outside() {
 export default function FormDialogDemo() {
   return (
     <>
-      <Section id="form" title="입력 창 — 성공 · 처리 중">
+      <Section id="form" title="입력 다이얼로그 — 성공 · 처리 중">
         <Person id="form" />
         <Person id="slow" mode="slow" ms={1200} />
         <Person id="slow-end" mode="slow" ms={1200} spinner="end" />
@@ -157,10 +157,10 @@ export default function FormDialogDemo() {
       <Section id="danger" title="되돌릴 수 없는 입력">
         <Person id="danger" mode="danger" />
       </Section>
-      <Section id="outside" title="바깥에서 연 창">
+      <Section id="outside" title="바깥에서 연 다이얼로그">
         <Outside />
       </Section>
-      <Section id="info" title="안내 창">
+      <Section id="info" title="안내 다이얼로그">
         <div className="demo-row">
           <FormDialog
             kind="info"
@@ -211,7 +211,7 @@ export default function FormDialogDemo() {
           </FormDialog>
         </div>
       </Section>
-      <Section id="scope" title="넉넉 구역에서 연 창">
+      <Section id="scope" title="roomy 스코프에서 연 다이얼로그">
         <Scope density="roomy" radius="up">
           <FormDialog
             trigger={

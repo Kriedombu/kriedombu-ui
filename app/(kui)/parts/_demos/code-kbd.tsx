@@ -19,7 +19,7 @@ export default function CodeKbdDemo() {
           </Code>
         </div>
       </Section>
-      <Section id="kbd" title="글쇠">
+      <Section id="kbd" title="키">
         <div className="demo-row">
           <Kbd data-testid="esc">Esc</Kbd>
           <Kbd data-testid="cmd">⌘ K</Kbd>

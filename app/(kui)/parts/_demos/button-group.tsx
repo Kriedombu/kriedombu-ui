@@ -15,7 +15,7 @@ export default function ButtonGroupDemo() {
   const add = (s: string) => setLog((l) => [...l, s])
   return (
     <>
-      <Section id="basic" title="창 바닥 · 머리(끝) — 폼 끝(시작)">
+      <Section id="basic" title="다이얼로그 바닥 · 머리(끝) — 폼 끝(시작)">
         <ButtonGroup aria-label="주문 동작" data-testid="end">
           <Button variant="outline" data-testid="end-cancel">
             취소
@@ -29,7 +29,7 @@ export default function ButtonGroupDemo() {
       </Section>
       <Section
         id="pending"
-        title="처리 중 — 취소와 링크는 잠기고 주 단추가 처리 중"
+        title="처리 중 — 취소와 링크는 잠기고 primary 버튼이 처리 중"
       >
         <form
           data-testid="form"

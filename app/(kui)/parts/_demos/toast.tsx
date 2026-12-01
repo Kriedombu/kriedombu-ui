@@ -265,7 +265,7 @@ export default function ToastDemo() {
           </Button>
         </div>
       </Section>
-      <Section id="over" title="창 위 · 아래 막대 위">
+      <Section id="over" title="다이얼로그 위 · 아래 막대 위">
         <div className="demo-row">
           <Popover
             title="남은 한도"

@@ -135,7 +135,7 @@ export default function PasswordFieldDemo() {
           ))}
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <PasswordField
           data-testid="early"
           label="비밀번호"

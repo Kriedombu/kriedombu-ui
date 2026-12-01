@@ -50,7 +50,7 @@ export default function AmountInputDemo() {
       <Section
         id="basic"
         title="금액"
-        note="견본 앱의 규칙: 공급 단가는 100원 이상 — 100 미만이면 칸을 떠날 때(또는 저장할 때) 앱의 검사 글 「공급 단가는 100원 이상이어야 합니다.」가 칸 아래에 뜨고, 100 이상으로 고치면 바로 사라짐. 치는 동안에는 친 글을 바꾸지 않음(「0001」도 그대로 — 치는 중에 칸의 글을 바꾸면 커서가 글 끝으로 튐). 칸을 떠날 때 앞자리 0을 지우고 쉼표를 넣음(「0001」 → 「1」)"
+        note="데모 앱의 규칙: 공급 단가는 100원 이상 — 100 미만이면 칸을 떠날 때(또는 저장할 때) 앱의 검사 글 「공급 단가는 100원 이상이어야 합니다.」가 칸 아래에 뜨고, 100 이상으로 고치면 바로 사라짐. 치는 동안에는 친 글을 바꾸지 않음(「0001」도 그대로 — 치는 중에 칸의 글을 바꾸면 커서가 글 끝으로 튐). 칸을 떠날 때 앞자리 0을 지우고 쉼표를 넣음(「0001」 → 「1」)"
       >
         <form
           noValidate
@@ -161,7 +161,7 @@ export default function AmountInputDemo() {
       </Section>
       <Section
         id="sample"
-        title="견본 짝(그림 비교 — 견본 15+ · 15r과 같은 내용)"
+        title="시안 짝(스크린샷 비교 — 시안 15+ · 15r과 같은 내용)"
       >
         <div style={ST}>
           <FormSection requiredMark="optional">
@@ -212,7 +212,7 @@ export default function AmountInputDemo() {
           />
         </div>
       </Section>
-      <Section id="open" title="열리며 초점">
+      <Section id="open" title="열리며 포커스">
         <Button
           variant="outline"
           data-testid="open"
@@ -230,7 +230,7 @@ export default function AmountInputDemo() {
           />
         )}
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <AmountInput
           data-testid="early"
           label="수량"

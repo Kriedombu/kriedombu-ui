@@ -128,7 +128,7 @@ export default function StatTilesDemo() {
           <StatTiles label="0개" tiles={[]} />
         </div>
       </Section>
-      <Section id="read" title="읽는 꼴 — 링크 없음">
+      <Section id="read" title="읽기 전용 — 링크 없음">
         <StatTiles
           data-testid="read"
           label="오늘 요약"

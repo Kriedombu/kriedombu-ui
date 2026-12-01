@@ -211,7 +211,7 @@ export default function LineCardDemo() {
       >
         <Submits />
       </Section>
-      <Section id="sample" title="견본 42r의 알림 없는 줄과 같은 줄">
+      <Section id="sample" title="시안 42r의 알림 없는 줄과 같은 줄">
         <Cart
           id="cart-s"
           items={[

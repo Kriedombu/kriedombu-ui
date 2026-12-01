@@ -10,7 +10,7 @@ export default function ThemeToggleDemo() {
   const [asked, setAsked] = useState<string[]>([])
   return (
     <>
-      <Section id="toggle" title="글 · 그림만 · 한 줄">
+      <Section id="toggle" title="글 · 아이콘만 · 한 줄">
         <div className="demo-row">
           <ThemeToggle data-testid="text" />
           <ThemeToggle variant="icon" data-testid="icon" />
@@ -47,7 +47,7 @@ export default function ThemeToggleDemo() {
           <output data-testid="mode">{mode}</output>
         </div>
       </Section>
-      <Section id="scope" title="넉넉 구역">
+      <Section id="scope" title="roomy 스코프">
         <Scope density="roomy">
           <ThemeMenu data-testid="menu-roomy" />
         </Scope>

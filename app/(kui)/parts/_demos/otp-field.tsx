@@ -122,7 +122,7 @@ export default function OTPFieldDemo() {
           />
         </div>
       </Section>
-      <Section id="width" title="좁은 폭 · 긴 글">
+      <Section id="width" title="좁은 너비 · 긴 글">
         <div className="demo-col">
           {[256, 280, 288].map((w) => (
             <div key={w} style={{ width: w, maxWidth: "100%" }}>
@@ -136,7 +136,7 @@ export default function OTPFieldDemo() {
           <OTPField data-testid="long" label={KO60} errorMessage={KO60} />
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <OTPField
           data-testid="early"
           label="인증번호"

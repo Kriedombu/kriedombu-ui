@@ -170,7 +170,7 @@ export default function RailDemo() {
   const closed = useCallback(() => setPhase("closed"), [])
   return (
     <>
-      <Section id="twelve" title="열두 장 — 머리 단추 · 점">
+      <Section id="twelve" title="열두 장 — 머리 버튼 · 점">
         <Rail
           data-testid="r12"
           title="추천 상품"
@@ -191,19 +191,19 @@ export default function RailDemo() {
           {cards(12)}
         </Rail>
       </Section>
-      <Section id="sample" title="견본 91과 같은 칸(상품 카드 넷 × 2)">
+      <Section id="sample" title="시안 91과 같은 칸(상품 카드 넷 × 2)">
         <Rail data-testid="rs" title="추천 상품(견본과 같은 칸)">
           {Array.from({ length: 8 }, (_, i) => (
             <SampleCard key={i} i={i} />
           ))}
         </Rail>
       </Section>
-      <Section id="footer" title="단추 아래(footer)">
+      <Section id="footer" title="버튼 아래(footer)">
         <Rail data-testid="rfoot" title="새 상품" controls="footer">
           {cards(12)}
         </Rail>
       </Section>
-      <Section id="nodots" title="점 없음 · 단추 없음">
+      <Section id="nodots" title="점 없음 · 버튼 없음">
         <Rail data-testid="rnodots" title="점 없음" hasDots={false}>
           {cards(12)}
         </Rail>
@@ -226,7 +226,7 @@ export default function RailDemo() {
       </Section>
       <Section
         id="fold"
-        title="접힌 안(폭 0)에서 시작 — 접고 펼침 150ms(51 펼침과 같은 움직임 · W2 D2 91)"
+        title="접힌 안(너비 0)에서 시작 — 접고 펼침 150ms(51 펼침과 같은 모션 · W2 D2 91)"
       >
         <Button
           variant="outline"

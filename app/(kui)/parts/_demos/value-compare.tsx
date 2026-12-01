@@ -93,7 +93,7 @@ export default function ValueCompareDemo() {
           items={CONFLICT.slice(4)}
         />
       </Section>
-      <Section id="same-only" title="같음만 · 다름만 — 비교 열 폭이 같음">
+      <Section id="same-only" title="같음만 · 다름만 — 비교 열 너비가 같음">
         <ValueCompare
           data-testid="same-only"
           label="같음만"
@@ -140,7 +140,7 @@ export default function ValueCompareDemo() {
           ]}
         />
       </Section>
-      <Section id="narrow" title="부모 360 — 표 안에서 넘김">
+      <Section id="narrow" title="부모 360 — 표 안에서 스크롤">
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <ValueCompare
             data-testid="narrow"

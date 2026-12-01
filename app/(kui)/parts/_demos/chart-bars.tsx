@@ -166,7 +166,7 @@ export default function BarsDemo() {
       </Section>
       <Section
         id="empty"
-        title="자료 없음 — 제목 · 요약은 남고 그림 자리에 빈 화면"
+        title="자료 없음 — 제목 · 요약은 남고 차트 자리에 빈 화면"
       >
         <div data-testid="empty" style={{ maxWidth: 560 }}>
           <ChartFrame
@@ -183,7 +183,7 @@ export default function BarsDemo() {
           </ChartFrame>
         </div>
       </Section>
-      <Section id="long" title="긴 글 · 좁은 폭">
+      <Section id="long" title="긴 글 · 좁은 너비">
         <div data-testid="narrow" style={{ maxWidth: 288 }}>
           <ChartFrame title={KO60} summary={KO60}>
             <Bars

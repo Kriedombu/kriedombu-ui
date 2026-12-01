@@ -126,7 +126,7 @@ export default function DateFieldDemo() {
         </div>
         <output data-testid="ranged-out">{ranged}</output>
       </Section>
-      <Section id="roomy" title="넉넉 구역의 달력">
+      <Section id="roomy" title="roomy 스코프의 달력">
         <Scope density="roomy">
           <DateField
             data-testid="roomy"
@@ -187,7 +187,7 @@ export default function DateFieldDemo() {
           />
         </div>
       </Section>
-      <Section id="early" title="붙기 전">
+      <Section id="early" title="하이드레이션 전">
         <DateField data-testid="early" label="날짜" name="early" />
       </Section>
     </>

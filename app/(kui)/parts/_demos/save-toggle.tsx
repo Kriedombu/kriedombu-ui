@@ -48,7 +48,7 @@ export default function SaveToggleDemo() {
       <Section
         id="states"
         title="조절됨 · 잠금 · 비활성"
-        note="조절됨: 저장 실패를 흉내 냄 — 켜졌다가 0.4초 뒤 되돌아감(앱이 값을 쥐고, 실패하면 앱이 되살림). 잠금: 응답을 기다리는 동안 눌러도 나가지 않음. 비활성: 누를 수 없음"
+        note="조절됨: 저장 실패를 흉내 냄 — 켜졌다가 0.4초 뒤 되돌아감(앱이 제어(controlled)하고, 실패하면 앱이 되살림). 잠금: 응답을 기다리는 동안 눌러도 나가지 않음. 비활성: 누를 수 없음"
       >
         <div className="demo-row">
           <SaveToggle isSelected={on} onChange={change} data-testid="fails" />
@@ -69,7 +69,7 @@ export default function SaveToggleDemo() {
       <Section
         id="long"
         title="긴 대상 — 카드 안"
-        note="대상 이름이 60자(한글 · 영문 한 낱말)여도 폭 160 카드 안에서 단추가 넘치지 않음 — 보이는 글은 「찜하기」 그대로이고 대상 이름은 화면 읽기 이름에만 붙음"
+        note="대상 이름이 60자(한글 · 영문 한 낱말)여도 너비 160 카드 안에서 버튼이 넘치지 않음 — 보이는 글은 「찜하기」 그대로이고 대상 이름은 화면 읽기 이름에만 붙음"
       >
         <div style={{ maxWidth: 160 }} data-testid="card">
           <SaveToggle itemLabel={KO60} />

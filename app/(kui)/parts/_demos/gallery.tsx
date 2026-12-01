@@ -48,7 +48,7 @@ export default function GalleryDemo() {
           <output data-testid="g5-at">{at}</output>
         </p>
       </Section>
-      <Section id="five-ok" title="견본 90r과 같은 다섯 장(모두 받음)">
+      <Section id="five-ok" title="시안 90r과 같은 다섯 장(모두 받음)">
         <div style={{ maxWidth: 480 }}>
           <Gallery
             data-testid="g5-ok"

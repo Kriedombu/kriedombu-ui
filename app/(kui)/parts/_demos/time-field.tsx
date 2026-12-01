@@ -114,7 +114,7 @@ export default function TimeFieldDemo() {
           ))}
         </div>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 26과 같은 내용)">
+      <Section id="sample" title="시안 짝(스크린샷 비교 — 시안 26과 같은 내용)">
         <div style={{ maxWidth: 448 }}>
           <TimeField data-testid="v-time" label="방문 시각" />
         </div>
@@ -152,7 +152,7 @@ export default function TimeFieldDemo() {
           <TimeField data-testid="long" label={KO60} errorMessage={KO60} />
         </div>
       </Section>
-      <Section id="early" title="붙기 전">
+      <Section id="early" title="하이드레이션 전">
         <TimeField data-testid="early" label="시각" name="early" />
       </Section>
     </>

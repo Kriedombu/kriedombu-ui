@@ -11,7 +11,7 @@ const IMG = { display: "block", objectFit: "contain" } as const
 export default function AspectRatioDemo() {
   return (
     <>
-      <Section id="ratio" title="1:1 · 4:5 — 폭 200">
+      <Section id="ratio" title="1:1 · 4:5 — 너비 200">
         <div className="demo-row">
           <div style={W(200)}>
             <AspectRatio data-testid="r11">
@@ -27,7 +27,7 @@ export default function AspectRatioDemo() {
           </div>
         </div>
       </Section>
-      <Section id="radius" title="모서리 — card · photo · none">
+      <Section id="radius" title="radius — card · photo · none">
         <div className="demo-row">
           {(["card", "photo", "none"] as const).map((r) => (
             <div key={r} style={W(120)}>
@@ -49,7 +49,7 @@ export default function AspectRatioDemo() {
           </div>
         </div>
       </Section>
-      <Section id="full" title="부모 폭을 꽉(부모 360 · 320 시험)">
+      <Section id="full" title="부모 너비를 꽉(부모 360 · 320 테스트)">
         <div style={{ maxWidth: 480 }}>
           <AspectRatio data-testid="full" ratio="4:5">
             <span />

@@ -76,7 +76,7 @@ export default function ThemeModeDemo() {
         <Modes id="b" />
         <p data-testid="probe">모드를 바꿔도 이 글의 자리는 그대로입니다.</p>
       </Section>
-      <Section id="script" title="첫 그림 스크립트의 해시(CSP)">
+      <Section id="script" title="첫 렌더 스크립트의 해시(CSP)">
         <Hashes />
       </Section>
     </>

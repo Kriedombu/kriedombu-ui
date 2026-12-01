@@ -18,7 +18,7 @@ const FILL = {
 export default function ContainerDemo() {
   return (
     <>
-      <Section id="sizes" title="폭 다섯 — 부모 1920에서(좌우 여백 포함)">
+      <Section id="sizes" title="너비 다섯 — 부모 1920에서(좌우 여백 포함)">
         <div
           className="demo-scroll"
           data-scroll-x=""
@@ -35,12 +35,12 @@ export default function ContainerDemo() {
           </div>
         </div>
       </Section>
-      <Section id="here" title="이 화면 폭에서(좌우 여백 16)">
+      <Section id="here" title="이 화면 너비에서(좌우 여백 16)">
         <Container data-testid="here">
           <Box>본문</Box>
         </Container>
       </Section>
-      <Section id="table" title="안에 폭 860 표 — 표만 자기 칸에서 넘김">
+      <Section id="table" title="안에 너비 860 표 — 표만 자기 영역에서 스크롤">
         <Container data-testid="with-table">
           <div
             className="demo-scroll"
@@ -71,7 +71,7 @@ export default function ContainerDemo() {
           </Stack>
         ))}
       </Section>
-      <Section id="row" title="Row — 단추 여섯 · 줄바꿈">
+      <Section id="row" title="Row — 버튼 여섯 · 줄바꿈">
         <div style={{ width: "min(320px, 100%)" }}>
           <Row data-testid="r-tight">
             {["저장", "임시 저장", "미리 보기", "복사", "인쇄", "삭제"].map(

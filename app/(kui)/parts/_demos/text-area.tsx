@@ -159,7 +159,7 @@ export default function TextAreaDemo() {
           <output data-testid="reject">{reject}</output>
         </form>
       </Section>
-      <Section id="early" title="붙기 전에 친 글">
+      <Section id="early" title="하이드레이션 전에 친 글">
         <TextArea
           data-testid="early"
           label="메모"

@@ -72,7 +72,7 @@ export default function StatusTabsDemo() {
       </Section>
       <Section
         id="groups"
-        title="단위 묶음과 기간 묶음 — 사이에 세로 나눔선(95)"
+        title="단위 그룹과 기간 그룹 — 사이에 세로 구분선(95)"
       >
         <Row data-testid="groups">
           <StatusTabs

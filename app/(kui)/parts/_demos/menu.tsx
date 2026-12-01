@@ -200,7 +200,7 @@ function Controlled() {
 export default function MenuDemo() {
   return (
     <>
-      <Section id="popover" title="말풍선 판">
+      <Section id="popover" title="popover 패널">
         <div className="demo-row">
           <Popover
             trigger={
@@ -236,7 +236,7 @@ export default function MenuDemo() {
           <Controlled />
         </div>
       </Section>
-      <Section id="row" title="줄 메뉴 — 위험 항목 · 비활성 · 확인 창">
+      <Section id="row" title="줄 메뉴 — 위험 항목 · 비활성 · 확인 다이얼로그">
         <Row />
       </Section>
       <Section id="account" title="계정 메뉴 — 로그인 · 승인 대기 · 손님">
@@ -282,7 +282,7 @@ export default function MenuDemo() {
           />
         </div>
       </Section>
-      <Section id="scope" title="넉넉 · 둥글게 · 다크 구역에서 연 메뉴">
+      <Section id="scope" title="roomy · 둥글게 · 다크 스코프에서 연 메뉴">
         <Scope density="roomy" radius="up" mode="dark">
           <div className="demo-row">
             <Menu

@@ -121,7 +121,7 @@ export default function CheckboxDemo() {
           </Checkbox>
         </div>
       </Section>
-      <Section id="early" title="붙기 전에 누른 값(05 20-5)">
+      <Section id="early" title="하이드레이션 전에 누른 값(05 20-5)">
         <div className="demo-col">
           <Checkbox
             data-testid="early"
@@ -244,7 +244,7 @@ export default function CheckboxDemo() {
           </div>
         </form>
       </Section>
-      <Section id="group" title="묶음 — 필수 · 거절 · 두 열">
+      <Section id="group" title="그룹 — 필수 · 거절 · 두 열">
         <form
           noValidate
           className="demo-col"
@@ -304,7 +304,10 @@ export default function CheckboxDemo() {
           </div>
         </div>
       </Section>
-      <Section id="sample" title="견본 짝(그림 비교 — 견본 28r과 같은 내용)">
+      <Section
+        id="sample"
+        title="시안 짝(스크린샷 비교 — 시안 28r과 같은 내용)"
+      >
         <CheckboxGroup
           data-testid="group-sample"
           label="받을 알림"
@@ -315,7 +318,7 @@ export default function CheckboxDemo() {
           description="하나 이상 선택해 주십시오."
         />
       </Section>
-      <Section id="group-states" title="묶음의 상태">
+      <Section id="group-states" title="그룹의 상태">
         <div className="demo-col">
           <CheckboxGroup
             data-testid="g-ro"
@@ -387,7 +390,7 @@ export default function CheckboxDemo() {
       </Section>
       <Section
         id="early-lock"
-        title="붙기 전에 누른 값 — 마감 · 비활성(05 20-5)"
+        title="하이드레이션 전에 누른 값 — 마감 · 비활성(05 20-5)"
       >
         <div className="demo-col">
           {LOCKED_ONE.map(([id, label, lock]) => (

@@ -15,7 +15,7 @@ const ITEMS = [
 export default function DetailListDemo() {
   return (
     <>
-      <Section id="auto" title="auto — 판 밖은 boxed, 판 안은 lined">
+      <Section id="auto" title="auto — 패널 밖은 boxed, 패널 안은 lined">
         <div className="demo-col">
           <DetailList data-testid="auto-out" items={ITEMS} />
           <Panel title="주문 정보" data-testid="panel">
@@ -49,7 +49,7 @@ export default function DetailListDemo() {
       </Section>
       <Section
         id="values"
-        title="빈 값 · 0 · 「없음」 · 풀이 · 줄 끝 동작 · 단추가 있는 값 · 자식으로"
+        title="빈 값 · 0 · 「없음」 · 풀이 · 줄 끝 동작 · 버튼이 있는 값 · 자식으로"
       >
         <DetailList data-testid="values" variant="boxed">
           <DetailRow data-testid="v-null" label="담당자" value={null} />
@@ -104,7 +104,7 @@ export default function DetailListDemo() {
         </DetailList>
       </Section>
       {/* 그림 비교 짝(견본 44+의 두 줄 — 줄 끝 동작 · 값 아래 풀이)과 같은 글 · 같은 줄 수 */}
-      <Section id="sample" title="견본 44+와 같은 두 줄">
+      <Section id="sample" title="시안 44+와 같은 두 줄">
         <DetailList data-testid="kv" variant="boxed">
           <DetailRow
             data-testid="kv-action"

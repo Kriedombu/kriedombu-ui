@@ -296,12 +296,12 @@ function LinkDrawer() {
 export default function FilterDemo() {
   return (
     <>
-      <Section id="bar" title="필터 줄 — 검색 · 필터 단추 · 정렬(주소)">
+      <Section id="bar" title="필터 줄 — 검색 · 필터 버튼 · 정렬(주소)">
         <Listing />
       </Section>
       <Section
         id="pick"
-        title="필터 단추 — 값 없음 · 값 있음 · 해제 없음 · 비활성 · 보기"
+        title="필터 버튼 — 값 없음 · 값 있음 · 해제 없음 · 비활성 · 보기"
       >
         <div className="demo-col">
           <Logged id="p-none" label="상태" options={opts(STATES)} />
@@ -384,12 +384,18 @@ export default function FilterDemo() {
           />
         </div>
       </Section>
-      <Section id="panel" title="왼쪽 필터 칸 — 링크 줄 · 체크 줄 · 켜고 끄기">
+      <Section
+        id="panel"
+        title="왼쪽 필터 패널 — 링크 줄 · 체크 줄 · 켜고 끄기"
+      >
         <div style={{ maxWidth: 240 }}>
           <Panel testId="panel" />
         </div>
       </Section>
-      <Section id="drawer" title="필터 서랍 — 오른쪽 · 왼쪽 · 아래 · 링크 꼴">
+      <Section
+        id="drawer"
+        title="필터 드로어 — 오른쪽 · 왼쪽 · 아래 · 링크 방식"
+      >
         <div className="demo-col">
           <StateDrawer id="dr" />
           <StateDrawer id="dr-left" placement="left" hasReset={false} />
