@@ -291,6 +291,26 @@ export default function ChoiceCardDemo() {
           options={[{ value: "a", title: "제목만" }]}
         />
       </Section>
+      <Section id="columns" title="칸 수 — 1 · 2(640부터 둘)">
+        <div className="demo-scroll" data-scroll-x="">
+          {(
+            [
+              [1, 752],
+              [2, 639],
+              [2, 640],
+            ] as const
+          ).map(([c, w]) => (
+            <div key={`${c}-${w}`} className="demo-box" style={{ width: w }}>
+              <ChoiceCard
+                data-testid={`c${c}-${w}`}
+                label={`columns={${c}} · ${w}`}
+                columns={c}
+                options={BLOCKED.slice(0, 3)}
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section id="long" title="긴 글">
         <ChoiceCard
           data-testid="long"

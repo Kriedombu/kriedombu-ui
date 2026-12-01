@@ -984,6 +984,19 @@ const choiceCard = {
         t.eq(xs.size, n, `${w}`)
       }
     },
+    "UC-30-10b columns — 1은 752에서도 한 열 · 2는 639 한 열 · 640 두 열(세 장이라 둘째 줄)":
+      async (t) => {
+        await t.open()
+        for (const [id, n] of [
+          ["c1-752", 1],
+          ["c2-639", 1],
+          ["c2-640", 2],
+        ]) {
+          const xs = new Set()
+          for (const i of [0, 1, 2]) xs.add((await t.rect(card(id, i))).x)
+          t.eq(xs.size, n, id)
+        }
+      },
     "UC-30-11 설명 · 아이콘 없는 보기 — 빈자리 없음 · 24 이상": async (t) => {
       await t.open()
       t.eq(

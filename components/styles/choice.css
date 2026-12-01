@@ -193,6 +193,15 @@
     align-items: stretch;
     min-width: 0;
   }
+  /* 칸 수를 정함 — 1은 늘 하나 · 2는 놓인 자리(kui) 640 이상에서 둘(29 RadioGroup · 28 Checkbox의 columns와 같은 문턱) */
+  .kui-choice-cards:is([data-columns="1"], [data-columns="2"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container kui (min-width: 640px) {
+    .kui-choice-cards[data-columns="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .kui-choice-group .kui-choice-card,
   .kui-choice-card {
     position: relative;

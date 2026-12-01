@@ -1387,7 +1387,7 @@ x-kui:
         autoComplete: { type: "string", required: false }
         isLabelHidden: { type: "boolean", required: false }
         options: { type: "readonly ChoiceCardOption[]", required: true }
-        columns: { type: "\"auto\"", required: false }
+        columns: { type: "1 | 2 | \"auto\"", required: false }
         type: { type: "\"single\" | \"multiple\"", required: false }
         value: { type: "string | null | readonly string[]", required: false }
         defaultValue: { type: "string | null | readonly string[]", required: false }

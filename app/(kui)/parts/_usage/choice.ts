@@ -75,6 +75,11 @@ export const CHOICE: Record<string, Usage> = {
         of: "ChoiceCard",
         note: "보기 목록 — 제목 · 설명 · 아이콘",
       },
+      {
+        name: "columns",
+        of: "ChoiceCard",
+        note: "한 줄 칸 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)",
+      },
       { name: "onChange", of: "ChoiceCard", note: "선택이 바뀔 때" },
       { name: "value", of: "ChoiceCard", note: "선택한 값(조절됨)" },
     ],

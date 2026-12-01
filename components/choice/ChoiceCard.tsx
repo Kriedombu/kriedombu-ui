@@ -32,7 +32,8 @@ export type ChoiceCardOption = {
 
 type Common = ChoiceFieldProps & {
   options: readonly ChoiceCardOption[]
-  columns?: "auto"
+  /** 한 줄에 놓을 칸 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 자리 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
+  columns?: 1 | 2 | "auto"
 }
 export type ChoiceCardProps = Common &
   (
@@ -67,6 +68,7 @@ function One({
   value,
   defaultValue = null,
   onChange,
+  columns = "auto",
   ...props
 }: Extract<ChoiceCardProps, { type?: "single" }>) {
   const f = splitField(props)
@@ -102,7 +104,7 @@ function One({
       validationBehavior="aria"
     >
       <FieldLabel {...f.labelProps} />
-      <Cards options={options} boxRef={box}>
+      <Cards options={options} boxRef={box} columns={columns}>
         {(o) => (
           <OneCard key={o.value} option={o} isTarget={o.value === first} />
         )}
@@ -117,6 +119,7 @@ function Many({
   value,
   defaultValue = NONE,
   onChange,
+  columns = "auto",
   ...props
 }: Extract<ChoiceCardProps, { type: "multiple" }>) {
   const f = splitField(props)
@@ -159,7 +162,7 @@ function Many({
       validationBehavior="aria"
     >
       <FieldLabel {...f.labelProps} />
-      <Cards options={options} boxRef={box}>
+      <Cards options={options} boxRef={box} columns={columns}>
         {(o) => (
           <ManyCard key={o.value} option={o} isTarget={o.value === first} />
         )}
@@ -172,15 +175,17 @@ function Many({
 function Cards({
   options,
   boxRef,
+  columns,
   children,
 }: {
   options: readonly ChoiceCardOption[]
   boxRef: RefObject<HTMLDivElement | null>
+  columns: 1 | 2 | "auto"
   children: (o: ChoiceCardOption) => ReactNode
 }) {
   const copy = useCopy()
   return (
-    <div ref={boxRef} className="kui-choice-cards">
+    <div ref={boxRef} className="kui-choice-cards" data-columns={columns}>
       {options.map(children)}
       {!options.length && (
         <p className="kui-choice-none">{copy.select.empty}</p>
