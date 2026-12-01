@@ -1,11 +1,12 @@
 // 72 NavProgress · ProgressBar · BusyNote — 명세 50의 시험 줄 · UC-72
 import { axe } from "../axe.mjs"
-import { busyBeside } from "../lib.mjs"
+import { WAIT_MS, busyBeside } from "../lib.mjs"
+import { focusIsHeld } from "../overlay-lib.mjs"
 
 const BAR = '[data-slot="nav-progress"]'
 const STATUS = '[data-slot="nav-progress-status"]'
 
-/** 막대가 나오고 사라진 때와 읽은 글을 쪽 안에서 적는다(누른 때부터 ms) */
+/** 막대가 나오고 사라진 때와 읽은 글을 쪽 안에서 적는다(누른 때부터 ms — 쥔 시계(t.openHeld)면 performance.now도 쥔 시각) */
 const watch = (t) =>
   t.page.evaluate(
     ([bar, status]) => {
@@ -35,6 +36,12 @@ const watch = (t) =>
     [BAR, STATUS]
   )
 const log = (t) => t.page.evaluate(() => window.__log)
+/**
+ * 막대가 붙을 · 떨어질 때까지(조건). 쥔 시계에서는 타이머가 t.tick 안에서 돌고 그림은 그 뒤에 붙으므로 읽기 전에 기다린다
+ * — 쥔 시각은 다음 t.tick까지 서 있어 적힌 때는 그 tick의 끝이다
+ */
+const barIs = (t, state) =>
+  t.page.locator(BAR).waitFor({ state, timeout: WAIT_MS })
 const said = (t) => t.page.evaluate(() => window.__said)
 const bar = (t, id) =>
   t.$(`@${id}`).evaluate((el) => ({
@@ -50,19 +57,27 @@ export default [
     slug: "progress",
     tests: {
       "0.1초 이동 — 막대 0번 · 읽기 0번": async (t) => {
-        await t.open()
+        // 견본의 0.06초 이동 · 막대의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 막대가 잠깐 뜬다
+        await t.openHeld()
         await watch(t)
         await t.$("@fast").click()
-        await t.wait(800)
+        await t.tick(60)
+        await t.page
+          .locator('[data-testid="here"]', { hasText: "go=fast" })
+          .waitFor({ timeout: WAIT_MS })
+        await t.tick(740)
         t.eq(await t.$("@here").textContent(), "go=fast", "옮겨짐")
         t.eq([await log(t), await said(t)], [[], []], "보이지 않음")
       },
       "3초 이동 — 150ms 뒤 보이고 주소가 바뀌면 바로 사라짐 · 한 번 읽힘":
         async (t) => {
-          await t.open({ theme: "web" })
+          // 막대의 150ms 지연 · 견본의 3초 이동(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 읽기가 3초를 넘겨 막대가 먼저 사라진다
+          await t.openHeld({ theme: "web" })
           await watch(t)
           await t.$("@slow").click()
-          await t.wait(1000)
+          await t.tick(150)
+          await barIs(t, "attached")
+          await t.tick(850)
           const s = await t.$(BAR).evaluate((el) => {
             const c = getComputedStyle(el)
             const b = el.getBoundingClientRect()
@@ -102,7 +117,8 @@ export default [
             await t.token(BAR, "foreground"),
             "막대 색"
           )
-          await t.wait(2600)
+          await t.tick(2000)
+          await barIs(t, "detached")
           const l = await log(t)
           t.eq(
             l.map((x) => x[0]),
@@ -119,29 +135,37 @@ export default [
           )
         },
       "응답 없는 이동 — 15초 뒤 거둠": async (t) => {
-        await t.open()
+        // 막대의 15초 거둠(setTimeout) — 쥔 시계로(실제 14 · 15.8초 쉼은 부하에서 늦은 타이머에 15.6초가 됐다)
+        await t.openHeld()
         await watch(t)
         await t.$("@never").click()
-        await t.wait(14000)
+        await t.tick(150)
+        await barIs(t, "attached")
+        await t.tick(13850)
         t.eq((await log(t)).length, 1, "14초에는 보임")
-        await t.wait(1800)
+        await t.tick(1000)
+        await barIs(t, "detached")
         const l = await log(t)
         t.eq(l.at(-1)[0], "off", "사라짐")
         t.near(l.at(-1)[1], 15000, 300, "누른 때부터 15초")
       },
       "도는 중 다른 링크 — 시간을 다시 세고 깜박이지 않음": async (t) => {
-        await t.open()
+        // 막대의 15초 거둠(setTimeout) — 쥔 시계로
+        await t.openHeld()
         await watch(t)
         await t.$("@never").click()
-        await t.wait(6000)
+        await t.tick(150)
+        await barIs(t, "attached")
+        await t.tick(5850)
         await t.$("@other").click()
-        await t.wait(10500)
+        await t.tick(10500)
         t.eq(
           (await log(t)).map((x) => x[0]),
           ["on"],
           "처음 누른 뒤 16초에도 보임"
         )
-        await t.wait(5000)
+        await t.tick(4500)
+        await barIs(t, "detached")
         const l = await log(t)
         t.eq(
           l.map((x) => x[0]),
@@ -183,16 +207,21 @@ export default [
       "진짜 이동(앱 링크) — 기다리는 동안 보이고 도착하면 사라짐": async (
         t
       ) => {
-        // 미리 불러오기까지 늦춰 서버를 기다리게 한다
+        // 미리 불러오기까지 붙잡아 서버를 기다리게 한다 — 막대를 읽은 뒤 놓는다(실제 1.5초 늦춤은 부하에서 읽기보다 먼저 풀려 도착했다)
+        let answer
+        const held = new Promise((r) => (answer = r))
         await t.page.route("**/*_rsc=*", async (r) => {
-          await new Promise((d) => setTimeout(d, 1500))
+          await held
           await r.continue().catch(() => {})
         })
-        await t.open()
+        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.7초 쉼은 늦은 타이머에 막대가 아직 없었다)
+        await t.openHeld()
         await watch(t)
         await t.$("@real").click()
-        await t.wait(700)
+        await t.tick(700)
+        await barIs(t, "attached")
         t.eq((await log(t)).length, 1, "보임")
+        answer()
         await t.page.waitForURL("**/parts/mark")
         await t.wait(400)
         t.eq(await t.page.locator(BAR).count(), 0, "사라짐")
@@ -208,10 +237,14 @@ export default [
         t.eq([await log(t), await said(t)], [[], []], "0번")
       },
       "useNavBusy — 같은 막대가 보였다 사라짐": async (t) => {
-        await t.open()
+        // 막대의 150ms 지연 · 견본의 0.9초 바쁨(setTimeout) — 쥔 시계로
+        await t.openHeld()
         await watch(t)
         await t.$("@list").click()
-        await t.wait(1600)
+        await t.tick(150)
+        await barIs(t, "attached")
+        await t.tick(750)
+        await barIs(t, "detached")
         const l = await log(t)
         t.eq(
           l.map((x) => x[0]),
@@ -223,10 +256,14 @@ export default [
         t.eq(await said(t), ["페이지를 불러오는 중입니다"], "한 번 읽힘")
       },
       "useNavBusy — 응답이 없으면 15초 뒤 거둠": async (t) => {
-        await t.open()
+        // 막대의 15초 거둠(setTimeout) — 쥔 시계로
+        await t.openHeld()
         await watch(t)
         await t.$("@stuck").click()
-        await t.wait(15800)
+        await t.tick(150)
+        await barIs(t, "attached")
+        await t.tick(14850)
+        await barIs(t, "detached")
         const l = await log(t)
         t.eq(
           l.map((x) => x[0]),
@@ -236,11 +273,14 @@ export default [
         t.near(l[1][1], 15000, 300, "15초")
       },
       "막대가 도는 동안 창을 열고 닫음 — 초점을 빼앗지 않음": async (t) => {
-        await t.open()
+        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 막대가 아직 없었다). 창의 초점 옮김(rAF)도 쥔 시계 안
+        await t.openHeld()
         await t.$("@never").click()
-        await t.wait(400)
+        await t.tick(400)
+        await barIs(t, "attached")
         await t.$("@pop").click()
         await t.page.locator('[data-slot="popover"]').waitFor()
+        await t.tick(100)
         t.eq(await t.page.locator(BAR).count(), 1, "막대")
         t.ok(
           await t.page.evaluate(() =>
@@ -249,8 +289,8 @@ export default [
           "초점은 창"
         )
         await t.page.keyboard.press("Escape")
-        await t.wait(300)
-        t.eq(await t.focused(), "pop", "연 단추로")
+        await t.tick(300)
+        await focusIsHeld(t, "pop", "연 단추로")
       },
       "움직임 줄이기 — 온 폭 · 흐림 0.6 · 멈춤": Object.assign(
         async (t) => {
