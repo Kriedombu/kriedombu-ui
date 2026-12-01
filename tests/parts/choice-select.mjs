@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 
 import { openAxe } from "../open-axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const axe = readFileSync(
   createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
@@ -24,7 +25,7 @@ const open = async (t, id) => {
   await t.still(panel)
 }
 const closed = async (t) => {
-  await t.page.locator(panel).waitFor({ state: "detached", timeout: 3000 })
+  await t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
   // 초점이 칸으로 돌아오는 그림 틀
   await t.wait(80)
 }
@@ -142,7 +143,7 @@ const select = {
         for (const k of ["Enter", "Space", "ArrowDown", "ArrowUp"]) {
           await t.$(trig("base")).focus()
           await t.page.keyboard.press(k)
-          await t.page.locator(panel).waitFor({ timeout: 3000 })
+          await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
           await t.wait(150)
           t.ok(await line(t), `${k}로 열리고 줄에 초점`)
           await t.page.keyboard.press("Escape")
@@ -422,7 +423,7 @@ const select = {
         await t.page.getByRole("menuitemradio", { name: "낮은 가격순" }).click()
         await t.page
           .getByRole("menu")
-          .waitFor({ state: "detached", timeout: 3000 })
+          .waitFor({ state: "detached", timeout: WAIT_MS })
         await t.wait(150)
         t.eq(await t.$("@sort-count").textContent(), "1", "onChange")
         t.ok(
@@ -527,7 +528,9 @@ const select = {
     "잘린 값은 올림과 초점에 풍선": async (t) => {
       await t.open()
       await t.$(trig("long")).hover()
-      await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+      await t.page
+        .locator('[data-slot="tooltip"]')
+        .waitFor({ timeout: WAIT_MS })
       t.ok(
         /온누리농산물/.test(await t.$('[data-slot="tooltip"]').textContent()),
         "올림"
@@ -535,7 +538,7 @@ const select = {
       await t.page.mouse.move(0, 0)
       await t.page
         .locator('[data-slot="tooltip"]')
-        .waitFor({ state: "detached", timeout: 3000 })
+        .waitFor({ state: "detached", timeout: WAIT_MS })
       await t.$(trig("fit")).hover()
       await t.wait(500)
       t.eq(
@@ -546,7 +549,9 @@ const select = {
       await t.$(trig("ghost")).focus()
       await t.page.keyboard.press("Tab")
       t.ok(await focusIs(t, trig("long")), "초점")
-      await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+      await t.page
+        .locator('[data-slot="tooltip"]')
+        .waitFor({ timeout: WAIT_MS })
     },
     "초점 고리 2 · 띄움 -1 · 마우스로 눌러도 · 올림 선 muted": async (t) => {
       await t.open()
@@ -636,7 +641,9 @@ const multi = {
       )
       t.eq((await t.rect(trig("cut"))).h, 32, "한 줄")
       await t.$(trig("cut")).hover()
-      await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+      await t.page
+        .locator('[data-slot="tooltip"]')
+        .waitFor({ timeout: WAIT_MS })
       t.eq(
         await t.$('[data-slot="tooltip"]').textContent(),
         "승인 대기, 출고 준비, 배송 중, 배송 완료, 취소",
@@ -645,15 +652,17 @@ const multi = {
       await t.page.mouse.move(0, 0)
       await t.page
         .locator('[data-slot="tooltip"]')
-        .waitFor({ state: "detached", timeout: 3000 })
+        .waitFor({ state: "detached", timeout: WAIT_MS })
       await t.$("@after").focus()
       await t.page.keyboard.press("Tab")
       t.ok(await focusIs(t, trig("cut")), "초점")
-      await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+      await t.page
+        .locator('[data-slot="tooltip"]')
+        .waitFor({ timeout: WAIT_MS })
       await t.page.keyboard.press("Tab")
       await t.page
         .locator('[data-slot="tooltip"]')
-        .waitFor({ state: "detached", timeout: 3000 })
+        .waitFor({ state: "detached", timeout: WAIT_MS })
       t.eq(
         await t.$(trig("cut")).evaluate((el) => el.hasAttribute("title")),
         false,
@@ -666,7 +675,7 @@ const multi = {
         for (const k of ["Enter", "Space", "ArrowDown"]) {
           await t.$(trig("base")).focus()
           await t.page.keyboard.press(k)
-          await t.page.locator(panel).waitFor({ timeout: 3000 })
+          await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
           await t.wait(200)
           await t.page.keyboard.press("Escape")
           await closed(t)

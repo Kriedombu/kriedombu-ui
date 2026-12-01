@@ -1,6 +1,6 @@
 // 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 시험 줄 · UC-100 · 05 60·70-34
 import { holdScripts } from "../behavior-lib.mjs"
-import { NEW_TAB_TIMEOUT } from "../lib.mjs"
+import { ABSENT_MS, NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import { gone, hydrated, settle } from "../overlay-lib.mjs"
 
 const ASK = '[data-leave="screen"]'
@@ -45,7 +45,9 @@ export default {
           await t.$("@router-memo").fill("문 앞에 놓아 주십시오")
           await t.wait(100)
           await go(t)
-          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await t.page
+            .locator(ASK)
+            .waitFor({ state: "visible", timeout: WAIT_MS })
           await settle(t)
           t.eq(new URL(t.page.url()).pathname, "/parts/aria-router", "그대로")
           t.eq(
@@ -94,7 +96,9 @@ export default {
             }).observe(document.body, { childList: true, subtree: true })
           })
           await go(t)
-          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await t.page
+            .locator(ASK)
+            .waitFor({ state: "visible", timeout: WAIT_MS })
           await settle(t)
           // 막대가 보이는 때(누른 뒤 150ms)를 넉넉히 지난 뒤 — 옛 꼴은 이때 막대가 떠 15초 돌았다
           await t.page.waitForFunction(
@@ -116,7 +120,9 @@ export default {
           )
           // 다시 누르고 떠나기 — 앱 이동
           await go(t)
-          await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+          await t.page
+            .locator(ASK)
+            .waitFor({ state: "visible", timeout: WAIT_MS })
           await settle(t)
           await t.$(`${ASK} [data-slot="confirm-action"]`).click()
           await atMark(t)
@@ -188,7 +194,7 @@ export default {
             .waitForEvent(
               "page",
               t.engine === "webkit"
-                ? { timeout: 4000 }
+                ? { timeout: ABSENT_MS }
                 : { timeout: NEW_TAB_TIMEOUT }
             )
             .catch((e) => {

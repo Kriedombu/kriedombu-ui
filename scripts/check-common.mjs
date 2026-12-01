@@ -15,6 +15,9 @@ import {
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
 
+/** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
+const TRY_MS = 1500
+
 const require = createRequire(import.meta.url)
 const axe = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
@@ -241,7 +244,7 @@ try {
               `${slug} — 눌리는 자리 ${before.width.toFixed(0)}×${before.height.toFixed(0)} ${(await b.textContent())?.slice(0, 20)}`
             )
           if (!(await b.isEnabled().catch(() => false))) continue
-          await b.hover({ timeout: 1500 }).catch(() => {})
+          await b.hover({ timeout: TRY_MS }).catch(() => {})
           const after = await b.boundingBox().catch(() => null)
           if (
             after &&

@@ -1,5 +1,6 @@
 // 43 UndoList — 명세 30의 43 시험 줄 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const item = (id, i) =>
   `[data-testid="${id}"] .kui-undo-item:nth-child(${i + 1})`
@@ -60,11 +61,12 @@ export default [
         },
       "실행 취소 — 같은 자리 · onUndo 한 번 · 「되살렸습니다」 · 초점은 살린 줄의 삭제(UC-43-02 · 05 30-15)":
         async (t) => {
-          await t.open()
+          // 0.5초 막음은 performance.now로 잰다 — 쥔 시계로(두 번 누름 사이가 부하에서 0.5초를 넘으면 두 번째 누름이 다시 지운다)
+          await t.openHeld()
           await hydrated(t, del("list", "친환경 완충재"))
           await t.page.locator(del("list", "친환경 완충재")).click()
           // 0.5초 안의 누름은 삭제의 두 번째 누름으로 버린다
-          await t.wait(600)
+          await t.tick(600)
           await t.page.locator(undoBtn("list", "친환경 완충재")).dblclick()
           await t.page.locator(del("list", "친환경 완충재")).waitFor()
           t.eq(await t.$("@list-undone").textContent(), "u1", "onUndo 한 번")
@@ -153,7 +155,7 @@ export default [
         await t.page.locator(del("refuse", "거절되는 상품")).click()
         await t.page
           .locator(del("refuse", "거절되는 상품"))
-          .waitFor({ timeout: 3000 })
+          .waitFor({ timeout: WAIT_MS })
         await t.page.waitForFunction(
           () =>
             document.activeElement?.getAttribute("aria-label") ===

@@ -73,6 +73,8 @@ export default [
           await t.page.evaluate(() => window.scrollTo(0, 60))
           // 단추에 초점을 줄 때 브라우저가 머리글 밑의 단추를 보이게 당긴다 — 그 뒤부터 잰다
           await t.page.locator(trig).focus()
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           await t.wait(100)
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)

@@ -1,5 +1,6 @@
 // 75 TextLink — 명세 60의 시험 줄 · UC-75
 import { axe } from "../axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 /** 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — Option+Tab(Alt+Tab) */
 const tab = (t, shift = "") =>
@@ -68,7 +69,7 @@ export default {
         )
         t.eq(c.title, false, "title 없음")
         await t.$("@cell-1").hover()
-        await t.page.waitForSelector('[role="tooltip"]', { timeout: 3000 })
+        await t.page.waitForSelector('[role="tooltip"]', { timeout: WAIT_MS })
         t.ok(
           (await t.page.locator('[role="tooltip"]').textContent()).includes(
             "경기남부지점"
@@ -81,7 +82,7 @@ export default {
         await t.page.mouse.move(0, 0)
         await t.page.waitForSelector('[role="tooltip"]', {
           state: "detached",
-          timeout: 3000,
+          timeout: WAIT_MS,
         })
         await t.$("@cell-0").hover()
         await t.wait(500)

@@ -1,5 +1,6 @@
 // 19 SearchField — 명세 19의 시험 줄과 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
 import { DENSITIES, beforeHydration } from "../input-tools.mjs"
+import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
 
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="search"]`)
@@ -15,9 +16,9 @@ const pick = async (t, id, label) => {
   // 시계를 멈추면 닫힌 판이 사라지는 움직임이 끝나지 않는다 — 막 연 판(마지막)에서 고른다
   await t.page.getByRole("option", { name: label, exact: true }).last().click()
 }
-/** 조건이 맞을 때까지 본다(바쁜 기계에서 시각에 매이지 않게) */
+/** 조건이 맞을 때까지 본다(바쁜 기계에서 시각에 매이지 않게 — 쥔 시계에서는 알림 뒤 React가 그리기를 기다림) */
 const until = async (t, get, want, what) => {
-  const end = Date.now() + 3000
+  const end = Date.now() + WAIT_MS
   let v = await get()
   while (v !== want && Date.now() < end) {
     await t.wait(30)
@@ -25,6 +26,8 @@ const until = async (t, get, want, what) => {
   }
   t.eq(v, want, what)
 }
+/** 알림 글이 want가 될 때까지 */
+const logged = (t, id, want, what) => until(t, () => log(t, id), want, what)
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
 /** 조합 사건을 흉내 낸다(세 엔진 같은 길) */
 const compose = (loc, text, end = false) =>
@@ -63,25 +66,31 @@ export default {
   tests: {
     "UC-19-01 멈춘 뒤 0.3초에 한 번 · 앞에서는 0회 · 결과 글은 polite 자리":
       async (t) => {
-        await t.open()
+        // 디바운스 300은 앱의 setTimeout — 쥔 시계로 옮긴다(실제 시간으로 재면 부하에서 「0.3초 앞」을 지나 읽거나 0.45초 안에 알림이 오지 않는다)
+        await t.openHeld()
         await input(t, "leading").focus()
         await t.page.keyboard.type("감귤")
-        await t.wait(200)
+        await t.tick(200)
         t.eq(await log(t, "leading"), "", "0.3초 앞")
-        await t.wait(300)
-        t.eq(await log(t, "leading"), "「감귤」", "한 번")
-        await t.wait(400)
+        await t.tick(300)
+        await logged(t, "leading", "「감귤」", "한 번")
+        await t.tick(400)
         t.eq(await log(t, "leading"), "「감귤」", "더 부르지 않음")
         const live = t.$('[data-testid="list"] .kui-search-result')
         t.eq(await live.getAttribute("aria-live"), "polite", "live")
         t.eq(await live.textContent(), "5개", "처음")
         await input(t, "list").fill("박스")
-        await t.wait(450)
-        t.eq(await live.textContent(), "2개", "결과 글")
+        await t.tick(450)
+        await until(t, () => live.textContent(), "2개", "결과 글")
         t.eq(await t.page.locator('[data-testid="rows"] li').count(), 2, "목록")
         await input(t, "list").fill("없는 것")
-        await t.wait(450)
-        t.eq(await live.textContent(), "일치하는 상품이 없습니다", "빈 결과")
+        await t.tick(450)
+        await until(
+          t,
+          () => live.textContent(),
+          "일치하는 상품이 없습니다",
+          "빈 결과"
+        )
         await clear(t, "list").click()
         t.eq(await live.textContent(), "5개", "삭제하면 바로")
       },
@@ -98,11 +107,12 @@ export default {
     },
     "UC-19-02 조합 중 「박ㅅ」에 알림 · 끝나면 「박스」 · 조합을 끝내는 Enter는 부르지 않음":
       async (t) => {
-        await t.open()
+        // 디바운스 300 — 쥔 시계로(실제 0.45초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
+        await t.openHeld()
         const el = input(t, "leading")
         await compose(el, "박ㅅ")
-        await t.wait(450)
-        t.eq(await log(t, "leading"), "「박ㅅ」", "조합 중")
+        await t.tick(450)
+        await logged(t, "leading", "「박ㅅ」", "조합 중")
         await compose(el, "박스")
         const prevented = await el.evaluate((x) => {
           const e = new KeyboardEvent("keydown", {
@@ -117,12 +127,12 @@ export default {
         t.ok(prevented, "조합 중 Enter는 폼을 내지 않음")
         t.eq(await log(t, "leading"), "「박ㅅ」", "Enter로 부르지 않음")
         await compose(el, "박스", true)
-        await t.wait(450)
-        t.eq(await log(t, "leading"), "「박ㅅ」「박스」", "끝")
+        await t.tick(450)
+        await logged(t, "leading", "「박ㅅ」「박스」", "끝")
         t.eq(await el.inputValue(), "박스", "글이 겹치지 않음")
         if (t.engine !== "chromium") return
         // 실제 IME
-        await t.open()
+        await t.openHeld()
         await input(t, "leading").focus()
         const cdp = await t.page.context().newCDPSession(t.page)
         for (const s of ["ㅂ", "바", "박", "박ㅅ"])
@@ -131,11 +141,11 @@ export default {
             selectionStart: s.length,
             selectionEnd: s.length,
           })
-        await t.wait(450)
-        t.eq(await log(t, "leading"), "「박ㅅ」", "실제 조합")
+        await t.tick(450)
+        await logged(t, "leading", "「박ㅅ」", "실제 조합")
         await cdp.send("Input.insertText", { text: "박스" })
-        await t.wait(450)
-        t.eq(await log(t, "leading"), "「박ㅅ」「박스」", "실제 확정")
+        await t.tick(450)
+        await logged(t, "leading", "「박ㅅ」「박스」", "실제 확정")
       },
     "조합 중 Esc는 입력기의 것 — 비우지 않음(05 20-23)": async (t) => {
       await t.open()
@@ -180,7 +190,8 @@ export default {
     "UC-19-04 삭제 — 24 × 24 · 바로 알림 · 자리 그대로 · 초점은 칸 · 글이 없으면 안 보임":
       async (t) => {
         for (const id of ["leading", "inside"]) {
-          await t.open()
+          // 디바운스 300 — 쥔 시계로(알림이 온 뒤에 지우고, 지운 뒤에는 시계를 옮기지 않아 「바로」가 디바운스가 아님을 본다)
+          await t.openHeld()
           const w = (await input(t, id).boundingBox()).width
           t.eq(
             await clear(t, id).evaluate((x) => getComputedStyle(x).visibility),
@@ -188,7 +199,8 @@ export default {
             `${id} 빈 칸`
           )
           await input(t, id).fill("감귤")
-          await t.wait(450)
+          await t.tick(450)
+          await logged(t, id, "「감귤」", `${id} 알림`)
           const b = await clear(t, id).boundingBox()
           t.eq([b.width, b.height], [24, 24], `${id} 24`)
           t.eq((await input(t, id).boundingBox()).width, w, `${id} 폭`)
@@ -198,24 +210,24 @@ export default {
             "이름"
           )
           await clear(t, id).click()
-          await t.wait(30)
-          t.eq(await log(t, id), "「감귤」「」", `${id} 바로`)
+          await logged(t, id, "「감귤」「」", `${id} 바로`)
           t.eq(await input(t, id).inputValue(), "", `${id} 비움`)
           t.ok(await active(input(t, id)), `${id} 초점`)
           t.eq((await input(t, id).boundingBox()).width, w, `${id} 자리`)
-          await t.wait(400)
+          await t.tick(400)
           t.eq(await log(t, id), "「감귤」「」", `${id} 더 부르지 않음`)
         }
       },
     "UC-19-05 Esc — 글이 있으면 비우고 바로, 비었으면 창의 Esc로": async (
       t
     ) => {
-      await t.open()
+      // 디바운스 300 — 쥔 시계로(Esc 뒤에는 시계를 옮기지 않는다 — 「바로」)
+      await t.openHeld()
       await input(t, "esc").fill("감귤")
-      await t.wait(450)
+      await t.tick(450)
+      await logged(t, "esc", "「감귤」", "알림")
       await input(t, "esc").press("Escape")
-      await t.wait(40)
-      t.eq(await log(t, "esc"), "「감귤」「」", "비우고 알림")
+      await logged(t, "esc", "「감귤」「」", "비우고 알림")
       t.eq(await t.$("@esc-count").textContent(), "0", "창은 그대로")
       await input(t, "esc").press("Escape")
       await t.wait(40)
@@ -223,13 +235,14 @@ export default {
     },
     "UC-19-06 앞뒤 빈칸을 뗌 · 빈칸만은 알리지 않음 · 긴 글이 단추를 덮지 않음":
       async (t) => {
-        await t.open()
+        // 디바운스 300 — 쥔 시계로
+        await t.openHeld()
         await input(t, "leading").fill("   ")
-        await t.wait(450)
+        await t.tick(450)
         t.eq(await log(t, "leading"), "", "빈칸만")
         await input(t, "leading").fill("  감귤  ")
-        await t.wait(450)
-        t.eq(await log(t, "leading"), "「감귤」", "뗌")
+        await t.tick(450)
+        await logged(t, "leading", "「감귤」", "뗌")
         for (const id of ["long", "long-in"]) {
           const i = await input(t, id).boundingBox()
           const c = await clear(t, id).boundingBox()
@@ -478,13 +491,16 @@ export default {
         t.eq(await log(t, "manual"), "「감귤」「박스」「」", "삭제")
       },
     "UC-19-12 붙기 전에 친 글이 남고 0.3초 뒤 알림(05 20-22)": async (t) => {
+      // 붙은 직후 건 디바운스 300 — 쥔 시계로(쪽을 열기 전에 멈춘다 · 실제 0.7초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
+      await t.page.clock.install({ time: new Date(CLOCK_T0) })
+      await t.page.clock.pauseAt(new Date(Date.parse(CLOCK_T0) + 3_600_000))
       await beforeHydration(t, "search-field", async () => {
         await input(t, "early").focus()
         await t.page.keyboard.type("감")
       })
       t.eq(await input(t, "early").inputValue(), "감", "글")
-      await t.wait(400)
-      t.eq(await log(t, "early"), "「감」", "알림")
+      await t.tick(300)
+      await logged(t, "early", "「감」", "알림")
     },
     "UC-19-12 onSearch가 없으면 GET — 앞뒤 빈칸을 뗀 글과 숨은 칸이 실림":
       async (t) => {

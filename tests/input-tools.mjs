@@ -1,5 +1,5 @@
 // 20 입력 묶음의 시험 도구 — 이름 · 설명 · 읽는 자리 · 붙기 전에 친 글
-import { hydratedPage, untouched } from "./lib.mjs"
+import { WAIT_MS, hydratedPage, untouched } from "./lib.mjs"
 
 export const DENSITIES = ["compact", "regular", "roomy"]
 /** 네 테마 — 대런 웹 · 어드민 × 라이트 · 다크 */
@@ -56,6 +56,19 @@ export async function spyLive(t, id) {
   }, id)
 }
 export const liveLog = (t) => t.page.evaluate(() => window.__live)
+/**
+ * 읽는 자리에 글이 들어올 때까지 본 뒤 그림 틀 둘을 더 지나(같은 글이 또 들어오는지) 모은 글.
+ * 쥔 시계(t.openHeld)에서 t.tick으로 SETTLE 150(use-field-live)을 지난 뒤에 쓴다 — 실제 0.4-0.5초 뒤 한 번 읽으면 부하에서 SETTLE 앞을 읽는다
+ */
+export const liveSaid = async (t) => {
+  await t.page
+    .waitForFunction(() => window.__live?.length > 0, null, {
+      timeout: WAIT_MS,
+    })
+    .catch(() => {})
+  await t.frames(2)
+  return liveLog(t)
+}
 
 /** 자바스크립트를 붙잡아 두고 친 다음 놓는다(0-7) */
 export async function beforeHydration(t, slug, act) {

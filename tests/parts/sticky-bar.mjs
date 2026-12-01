@@ -1,6 +1,7 @@
 // 60 StickyBar — 명세 50의 시험 줄 · UC-60
 import { openAxe } from "../open-axe.mjs"
 import { focusIs, gone, num, openBy, shown } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const BAR = '[data-testid="bar"]'
 const FOLD = `${BAR} [data-slot="sticky-bar-fold"]`
@@ -263,11 +264,12 @@ export default [
         },
       "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 단추 비활성 · 폭 그대로(UC-60-07)":
         async (t) => {
-          await t.open()
+          // 견본의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.08초 앞 · 0.78초 뒤가 어긋난다)
+          await t.openHeld()
           const a = await t.rect("@cart")
           const q = await t.rect("@quote")
           await t.$("@quote").dblclick()
-          await t.wait(80)
+          await t.tick(80)
           t.eq(await num(t, "sent"), "1", "한 번")
           t.eq(
             await t.$("@quote").getAttribute("aria-disabled"),
@@ -281,7 +283,11 @@ export default [
             [a.w, q.w],
             "폭"
           )
-          await t.wait(700)
+          await t.tick(700)
+          await t.page
+            .locator('[data-testid="cart"]:enabled')
+            .waitFor({ timeout: WAIT_MS })
+            .catch(() => {})
           t.eq(await t.$("@cart").isDisabled(), false, "풀림")
         },
       "거절 — 늘 있는 polite 자리에서 · 안쪽 role=alert 0(UC-60-08)": async (
@@ -492,9 +498,12 @@ export default [
         )
         t.eq(await floatH(t), 0, "문서에는 안 적음")
         await t.$(F).focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         for (let i = 0; i < 11; i++) {
           await t.page.keyboard.press("Tab")
-          await t.wait(60)
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           const bottom = await t.page.evaluate(
             () => document.activeElement.getBoundingClientRect().bottom
           )

@@ -5,6 +5,7 @@ import os from "node:os"
 import path from "node:path"
 
 import { axe } from "../axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -29,7 +30,7 @@ async function setLast(t, want) {
     .waitForFunction(
       ([s, w]) => document.querySelector(s)?.textContent === w,
       [sel, want],
-      { timeout: 5000 }
+      { timeout: WAIT_MS }
     )
     .catch(() => {})
   t.eq(await t.page.locator(sel).textContent(), want, `마지막 칸 ${want}`)
@@ -118,7 +119,7 @@ export default {
                 .querySelector('[data-testid="bar28"] .breadcrumbs__link')
                 ?.getBoundingClientRect().width > 0,
             null,
-            { timeout: 5000 }
+            { timeout: WAIT_MS }
           )
           const c = await crumbs(t, "@bar28")
           t.ok(

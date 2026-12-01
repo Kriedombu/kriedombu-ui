@@ -1,4 +1,5 @@
 // 3 IconButton — 명세 10의 시험 줄 · UC-3
+import { WAIT_MS } from "../lib.mjs"
 const tip = (t) => t.page.locator('[data-slot="tooltip"]')
 
 export default {
@@ -142,10 +143,11 @@ export default {
       },
     "처리 중 — 다시 눌러도 한 번 · 이름에 처리 중 · 크기와 흐림 그대로 · 도는 표시 16":
       async (t) => {
-        await t.open()
+        // 견본의 처리 흉내 1.5초(setTimeout) — 쥔 시계로(실제 1.9초 뒤에 「끝난 이름」을 읽으면 부하에서 타이머가 늦어 아직 처리 중이었다)
+        await t.openHeld()
         const a = await t.rect("@pend")
         await t.$("@pend").click()
-        await t.wait(80)
+        await t.tick(80)
         await t.$("@pend").click({ force: true })
         await t.page.keyboard.press("Enter")
         t.eq(await t.$("@runs").textContent(), "1", "실행")
@@ -163,7 +165,11 @@ export default {
           "0",
           "그림 자리"
         )
-        await t.wait(1900)
+        await t.tick(1900)
+        await t.page
+          .locator('[data-testid="pend"]:not([data-pending])')
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq((await t.aria("@pend")).trim(), '- button "삭제"', "끝난 이름")
       },
     "비활성 — 풍선 없음 · 실행 0 · 0.5": async (t) => {

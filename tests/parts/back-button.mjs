@@ -318,13 +318,36 @@ export default {
       t.eq(await t.$("@slow-runs").textContent(), "2", "다시")
     },
     "먼저 끝나도 한 바퀴는 다 돎": async (t) => {
-      await t.open()
+      // 일(견본 0.05초 setTimeout)과 바퀴(CSS kui-turn 0.6초)를 둘 다 쥔다 — 일은 쥔 시계(t.tick), 바퀴는 도는 그 자리(data-turning이 붙는 관찰)에서
+      // 멈춰 두었다가 일이 끝난 뒤 놓는다(움직임 붙잡기). 실제 시간으로 재면 부하에서 일이 첫 바퀴 끝(0.6초)을 넘겨 두 바퀴가 됐다(LATE_TIMERS=600 · 1205-1247ms).
+      // 한 바퀴는 화살표 움직임의 바퀴 끝 사건(animationiteration · elapsedTime)으로 센다 — 풀릴 때 [600]ms 하나(0이면 바퀴 전에 풀림 · 둘이면 두 바퀴)
+      await t.openHeld()
       await watch(t, "fast")
+      await t.page.evaluate(() => {
+        const el = document.querySelector('[data-testid="fast"]')
+        const svg = el.querySelector(".kui-retry-icon")
+        window.__turns = []
+        window.__turnsAtFree = null
+        svg.addEventListener("animationiteration", (e) =>
+          window.__turns.push(Math.round(e.elapsedTime * 1000))
+        )
+        new MutationObserver(() => {
+          if (el.hasAttribute("data-turning"))
+            for (const a of svg.getAnimations()) a.pause()
+          else window.__turnsAtFree ??= [...window.__turns]
+        }).observe(el, { attributes: true, attributeFilter: ["data-turning"] })
+      })
       await t.$("@fast").click()
+      await t.tick(50)
+      await t.page.evaluate(() => {
+        for (const a of document
+          .querySelector('[data-testid="fast"] .kui-retry-icon')
+          .getAnimations())
+          a.play()
+      })
       await freed(t)
       const all = await log(t)
-      const ms = all.at(-1).at - (await pressed(t))
-      t.ok(ms >= 590 && ms < 1150, `한 바퀴 ${ms}`)
+      t.eq(await t.page.evaluate(() => window.__turnsAtFree), [600], "한 바퀴")
       t.eq(all[1].turn, "kui-turn", "도는 중")
       t.eq(await t.$("@fast-runs").textContent(), "1", "실행")
     },

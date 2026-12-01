@@ -247,9 +247,14 @@ export default {
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       t.eq(await t.overflow(), 0, "넘침")
+      // 탭 줄은 넘김 칸(.kui-scroll — 스크롤에 매인 바램 움직임이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 칸의 스크롤 값으로 본다
+      const scroller = '[data-testid="many"] .kui-scroll'
       await tabs(t, "many").nth(0).focus()
+      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      await t.settledScroll(scroller, { frames: 3 })
       await t.page.keyboard.press("End")
-      await t.wait(400)
+      // 끝 탭으로 옮긴 초점이 건 가로 스크롤이 멈출 때까지(예전에는 0.4초 쉼)
+      await t.settledScroll(scroller, { frames: 3 })
       const last = await tabs(t, "many").nth(11).boundingBox()
       const box = await t.rect("@many-box")
       t.ok(

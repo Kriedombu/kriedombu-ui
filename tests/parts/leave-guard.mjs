@@ -1,7 +1,7 @@
 // 61 LeaveGuard — 명세 50의 시험 줄 · UC-61
 import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
-import { NEW_TAB_TIMEOUT } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import {
   comeFrom,
   count,
@@ -18,7 +18,7 @@ const ASK = '[data-leave="screen"]'
 const STAY = `${ASK} [data-slot="confirm-cancel"]`
 const GO = `${ASK} [data-slot="confirm-action"]`
 const asked = async (t) => {
-  await t.page.locator(ASK).waitFor({ state: "visible", timeout: 4000 })
+  await t.page.locator(ASK).waitFor({ state: "visible", timeout: WAIT_MS })
   await settle(t)
 }
 const noAsk = async (t, what) => {

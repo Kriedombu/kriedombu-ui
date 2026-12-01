@@ -1,5 +1,6 @@
 // 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 시험 줄 · UC-0 · UC-39 · UC-40
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const W = (id) => `[data-testid="${id}"] .kui-table-wide`
 const row = (id, key) => `${W(id)} [data-row-id="${key}"]`
@@ -378,7 +379,7 @@ export default [
             await t.page.waitForFunction(
               (n) => document.activeElement?.getAttribute("aria-label") === n,
               next,
-              { timeout: 5000 }
+              { timeout: WAIT_MS }
             )
             t.eq(
               await t.page.locator(`${W("live")} [data-pay="${id}"]`).count(),
@@ -465,7 +466,7 @@ export default [
               document.activeElement?.closest("[data-testid]")?.dataset
                 .testid === "menu-OR-1124-02",
             null,
-            { timeout: 5000 }
+            { timeout: WAIT_MS }
           )
           // 복제 — onAction 한 번
           await t.page.locator(trig).click()
@@ -506,7 +507,7 @@ export default [
           await t.page.waitForFunction(
             () => document.activeElement?.id === "main",
             null,
-            { timeout: 5000 }
+            { timeout: WAIT_MS }
           )
           t.eq(
             await t.page.locator(row("live", "OR-1124-02")).count(),

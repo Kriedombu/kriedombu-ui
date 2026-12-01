@@ -9,8 +9,10 @@ import {
   checkStates,
   lefts,
   liveLog,
+  liveSaid,
   spyLive,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 import { settle } from "../overlay-lib.mjs"
 
 const axe = readFileSync(
@@ -40,6 +42,9 @@ const err = (t, id) =>
 const trigger = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-trigger`)
 const panel = (t) => t.page.locator(".kui-date-popover")
+/** 판이 닫히는 움직임까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 움직임에서 닫히는 판이 남아 다음 판과 겹친다 */
+const closed = (t) =>
+  panel(t).first().waitFor({ state: "detached", timeout: WAIT_MS })
 const open = async (t, id) => {
   await trigger(t, id).click()
   await panel(t).waitFor()
@@ -309,7 +314,8 @@ export default {
       },
     "UC-17-07 기간 — 밖은 못 누름 · 끝 날은 됨 · 도움말 · 친 밖 날짜는 떠날 때 오류":
       async (t) => {
-        await t.open({ theme: "web" })
+        // 떠날 때 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
+        await t.openHeld({ theme: "web" })
         t.eq(
           await t.$('[data-testid="ranged"] .kui-field-note').textContent(),
           "2027.01.04 - 2027.02.20 사이에서 선택합니다.",
@@ -330,10 +336,10 @@ export default {
         t.eq(await t.$("@ranged-out").textContent(), "2027-03-01", "값은 앱에")
         await t.page.keyboard.press("Tab")
         await t.page.keyboard.press("Tab")
-        await t.wait(400)
+        await t.tick(400)
         const m = "2027.01.04 - 2027.02.20 사이의 날짜를 입력해 주십시오"
         t.eq(await err(t, "ranged"), [m], "떠나면 오류")
-        t.eq(await liveLog(t), [m], "한 번 읽음")
+        t.eq(await liveSaid(t), [m], "한 번 읽음")
         t.eq(
           await t.css('[data-testid="ranged"] .kui-box', "border-top-color"),
           await t.token("@ranged", "danger"),
@@ -543,7 +549,7 @@ export default {
             )
             t.eq(v, [], `${th.theme}-${th.mode} ${density} ${id}`)
             await t.page.keyboard.press("Escape")
-            await t.wait(300)
+            await closed(t)
           }
         }
     },
@@ -592,14 +598,14 @@ export default {
         t.eq(await panel(t).count(), 1, "하나")
         const b = await trigger(t, "cal").boundingBox()
         await t.page.mouse.click(b.x + 12, b.y + 12)
-        await t.wait(400)
+        await closed(t)
         t.eq(await panel(t).count(), 0, "두 번째 누름에 닫힘")
         await trigger(t, "cal").dblclick({ force: true })
         await t.wait(400)
         t.ok((await panel(t).count()) <= 1, "많아야 하나")
         if (!(await panel(t).count())) await open(t, "cal")
         await t.page.mouse.click(1270, 10)
-        await t.wait(400)
+        await closed(t)
         t.eq(await panel(t).count(), 0, "바깥")
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
@@ -617,7 +623,7 @@ export default {
           const openTicking = async (id) => {
             await trigger(t, id).click()
             await panel(t).waitFor()
-            await t.wait(250)
+            await settle(t)
           }
           await openTicking("empty")
           t.eq(await today(), [1, "25"], "오늘")
@@ -634,7 +640,7 @@ export default {
             "오늘은 테두리"
           )
           await t.page.keyboard.press("Escape")
-          await t.wait(400)
+          await closed(t)
           await t.page.clock.setFixedTime(new Date("2026-11-25T15:01:00Z"))
           await openTicking("empty")
           t.eq(await today(), [1, "26"], "자정 뒤 다시 열면")
@@ -652,7 +658,7 @@ export default {
             "읽는 글도 26"
           )
           await t.page.keyboard.press("Escape")
-          await t.wait(400)
+          await closed(t)
           await openTicking("future")
           t.ok(
             (
@@ -678,7 +684,7 @@ export default {
           "고른 날"
         )
         await t.page.keyboard.press("Escape")
-        await t.wait(300)
+        await closed(t)
         await segs(t, "b").first().focus()
         t.eq(
           await segs(t, "b")

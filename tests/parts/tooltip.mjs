@@ -1,16 +1,17 @@
 // 63 Tooltip — 명세 50의 시험 줄 · UC-63
 import { openAxe } from "../open-axe.mjs"
 import { focus, gone, hydrated, num, openBy } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const TIP = '[role="tooltip"]'
 const tips = (t) => t.page.locator(TIP).count()
 /** 풍선이 뜨고 들어오는 움직임(scale 0.9 + 4px · 0.15초)이 끝나 제자리에 멈출 때까지 */
 const tipShown = async (t) => {
-  await t.page.locator(TIP).first().waitFor({ timeout: 3000 })
+  await t.page.locator(TIP).first().waitFor({ timeout: WAIT_MS })
   await t.still(TIP)
 }
 const tipGone = (t) =>
-  t.page.locator(TIP).first().waitFor({ state: "detached", timeout: 3000 })
+  t.page.locator(TIP).first().waitFor({ state: "detached", timeout: WAIT_MS })
 const at = async (t, id) => {
   const r = await t.rect(`@${id}`)
   return [r.x + r.w / 2, r.y + r.h / 2]
@@ -28,14 +29,14 @@ export default [
       "올림 — 200 앞에는 없고 뒤에 뜸 · 떼면 사라짐 · 모양(UC-63-01)": async (
         t
       ) => {
-        await t.open({ theme: "web" })
+        // 지연 200은 앱의 setTimeout — 시험이 쥔 시계로 옮긴다(실제 시간으로 재면 부하에서 「200 앞」을 지나 읽는다 · 2026-12-01 webkit)
+        await t.openHeld({ theme: "web" })
         await hydrated(t, '[data-testid="described"]')
         await t.page.mouse.move(...(await at(t, "described")))
-        await t.wait(120)
+        await t.tick(199)
         t.eq(await tips(t), 0, "200 앞")
+        await t.tick(1)
         await tipShown(t)
-        const s = Date.now()
-        t.ok(Date.now() - s < 400, "뜸")
         t.eq(await t.css(TIP, "max-width"), "320px", "폭 320까지")
         t.eq(await t.css(TIP, "padding-top"), "8px", "여백 8")
         t.eq(await t.css(TIP, "font-size"), "12px", "글 --x")
@@ -47,22 +48,26 @@ export default [
         t.eq(await t.css(TIP, "color"), await t.token(TIP, "foreground"), "글")
         t.eq(await t.css(TIP, "word-break"), "keep-all", "낱말에서")
         await t.page.mouse.move(2, 2)
+        // 떠난 뒤 닫힘은 0.1초 기다림(GRACE) 뒤 — 쥔 시계로
+        await t.tick(100)
         await tipGone(t)
       },
       "접은 메뉴 — 0.1초 안 · 오른쪽 8 · 펼친 메뉴는 안 뜸(UC-63-02)": async (
         t
       ) => {
-        await t.open()
+        // 접은 메뉴는 지연 0 — 앱 시간을 옮기지 않고(쥔 시계) 뜨면 「0.1초 안」. 실제 시간 0.1초 뒤 한 번 읽으면 부하에서 그리기가 늦어 빨강
+        await t.openHeld()
         await hydrated(t, '[data-testid="r0"]')
         await t.page.mouse.move(...(await at(t, "r0")))
-        await t.wait(100)
+        await tipShown(t)
         t.eq(await tips(t), 1, "0.1초 안")
-        await t.wait(300)
         const a = await t.rect("@r0")
         const p = await t.rect(TIP)
         t.near(p.x - a.right, 8, 1, "오른쪽 8")
         await t.page.mouse.move(...(await at(t, "o0")))
-        await t.wait(400)
+        // 접은 메뉴의 풍선이 닫히는 기다림(GRACE 100) · 펼친 메뉴의 지연(200)을 다 지나도록
+        await t.tick(400)
+        await tipGone(t)
         t.eq(await tips(t), 0, "펼친 메뉴")
       },
       "빠르게 훑음 — 한 번에 하나 이하(UC-63-03)": async (t) => {
@@ -79,56 +84,49 @@ export default [
         t.eq(most, 1, "하나")
       },
       "풍선 위로 옮겨도 닫히지 않음(UC-63-04 · WCAG 1.4.13)": async (t) => {
-        await t.open()
+        // 틈에 머무는 시간 · 닫힘 기다림(GRACE 100)은 앱의 setTimeout — 쥔 시계로 옮긴다(예전에는 실제 시간을 재어 바쁜 기계에서 세 번까지 다시 쟀다)
+        await t.openHeld()
         await hydrated(t, '[data-testid="described"]')
         await t.page.mouse.move(...(await at(t, "described")))
+        await t.tick(200)
         await tipShown(t)
-        await t.wait(300)
         const p = await t.rect(TIP)
         const b = await t.rect("@described")
         // 단추와 풍선 사이 틈(offset 3)을 지나간다 — 사람의 손은 틈에 잠깐 머문다
         const x = Math.max(p.x + 10, Math.min(b.x + b.w / 2, p.right - 10))
-        // 틈에 머문 시간이 0.1초를 넘으면 닫히는 것이 맞다 — 바쁜 기계에서 넘긴 회차는 다시 잰다(세 번까지)
-        let inGap = null
-        for (let k = 0; k < 3 && inGap === null; k++) {
-          await t.page.mouse.move(x, b.y + 2)
-          if ((await tips(t)) !== 1) {
-            await t.page.mouse.move(...(await at(t, "described")))
-            await tipShown(t)
-          }
-          const t0 = await t.page.evaluate(() => performance.now())
-          await t.page.mouse.move(x, (p.bottom + b.y) / 2)
-          await t.wait(40)
-          const n = await tips(t)
-          const spent = (await t.page.evaluate(() => performance.now())) - t0
-          if (spent < 90) inGap = n
-        }
-        t.ok(inGap !== null, "틈에 0.1초 안으로 머물게 하지 못함(기계가 바쁨)")
-        t.eq(inGap, 1, "틈에서")
+        await t.page.mouse.move(x, b.y + 2)
+        await t.page.mouse.move(x, (p.bottom + b.y) / 2)
+        // 틈에서 0.1초 안(앱 시간 90)
+        await t.tick(90)
+        t.eq(await tips(t), 1, "틈에서")
         await t.page.mouse.move(p.x + p.w / 2, p.y + p.h / 2, { steps: 4 })
-        await t.wait(400)
+        await t.tick(400)
         t.eq(await tips(t), 1, "그대로")
         // 둥근 모서리 밖이 아니라 위 여백 가운데
         await t.page.mouse.move(p.x + p.w / 2, p.y + 3)
-        await t.wait(300)
+        await t.tick(300)
         t.eq(await tips(t), 1, "여백 위도")
         await t.page.mouse.move(2, 400)
+        await t.tick(100)
         await tipGone(t)
       },
       "초점 — 바로 열림 · Esc는 풍선만 · 초점 그대로 · 떠나면 닫힘(UC-63-05)":
         async (t) => {
-          await t.open()
+          // 초점으로 여는 것은 두 그림 틀 뒤(requestAnimationFrame) — 쥔 시계로 옮긴다(실제 0.08초 뒤 한 번 보면 부하에서 그림 틀이 밀려 0)
+          await t.openHeld()
           await hydrated(t, '[data-testid="described"]')
           await keyFocus(t, "described")
-          await t.wait(80)
+          // 앱 시간 0.08초 — 지연 200을 거치는 올림이 아니라 「바로」
+          await t.tick(80)
+          await tipShown(t)
           t.eq(await tips(t), 1, "바로")
           await t.page.keyboard.press("Escape")
           await tipGone(t)
           t.eq(await focus(t), "described", "초점 그대로")
           await t.page.keyboard.press("Tab")
           t.eq(await focus(t), "named", "다음 단추")
-          // 다음 단추의 풍선만 — 앞의 것은 닫힘
-          await t.wait(100)
+          // 다음 단추의 풍선만 — 앞의 것은 닫힘(다음 것이 열리는 두 그림 틀을 지나도록)
+          await t.tick(100)
           t.ok((await tips(t)) <= 1, "하나")
           t.ok(
             !/이번 달에 남은/.test(
@@ -290,6 +288,8 @@ export default [
           await t.page.locator('[data-slot="confirm-dialog"]').waitFor()
           await tipGone(t)
           await t.page.keyboard.press("Tab")
+          // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
           await t.page.keyboard.press("Enter")
           await gone(t, "confirm-dialog")
           await t.wait(300)

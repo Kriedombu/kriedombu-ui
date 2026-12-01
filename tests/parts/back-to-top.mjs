@@ -1,4 +1,6 @@
 // 10 BackToTop — 명세 10의 시험 줄 · UC-10
+import { WAIT_MS } from "../lib.mjs"
+
 const BTT = '[data-slot="back-to-top"]'
 const BTN = `${BTT} button`
 const y = (t) => t.page.evaluate(() => window.scrollY)
@@ -246,7 +248,11 @@ export default {
         }
       },
     "들어오며 움직인 것은 450 뒤 다시 잼": async (t) => {
-      await down(t)
+      // 다시 재는 AGAIN_MS 450(setTimeout) · 재기(requestAnimationFrame) · 토스트가 올라오는 0.2초 — 쥔 시계로(실제 시간 1초로 재면 부하에서 다시 재기가 늦어 단추가 토스트 밑에 남았다)
+      await t.openHeld()
+      await to(t, 2200)
+      await t.page.locator(BTN).waitFor()
+      await t.scrolledTo(null)
       await t.page.evaluate(() => {
         const d = document.createElement("div")
         d.dataset.slot = "toast"
@@ -257,7 +263,23 @@ export default {
         document.body.append(d)
         setTimeout(() => (d.style.bottom = "16px"), 200)
       })
-      await t.wait(1000)
+      await t.tick(1000)
+      // 다시 잰 자리가 그려질 때까지
+      await t.page
+        .waitForFunction(
+          (b) => {
+            const late = document.querySelector('[data-testid="late"]')
+            const btn = document.querySelector(b)
+            if (!late || !btn) return false
+            const g =
+              late.getBoundingClientRect().y -
+              btn.getBoundingClientRect().bottom
+            return Math.abs(g - 8) <= 1
+          },
+          BTN,
+          { timeout: WAIT_MS }
+        )
+        .catch(() => {})
       const gap = (await t.rect("@late")).y - (await t.rect(BTN)).bottom
       t.near(gap, 8, 1, "늦게 온 토스트")
     },

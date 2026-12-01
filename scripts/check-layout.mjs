@@ -39,6 +39,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { layoutPaths, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
+import { WAIT_MS } from "../tests/lib.mjs"
 
 const PATHS = share(layoutPaths(), "LAYOUT_PART")
 const SCREEN_PATHS = new Set(
@@ -112,7 +113,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
     }
     const open = async () => {
       await menuTrigger(page).click()
-      await menu.waitFor({ state: "visible", timeout: 5000 })
+      await menu.waitFor({ state: "visible", timeout: WAIT_MS })
       await page.waitForTimeout(300)
       await expand()
     }
@@ -172,7 +173,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
       await link.first().click()
       await page.waitForURL(
         (u) => u.pathname === target.pathname && u.search === target.search,
-        { timeout: 10000, waitUntil: "commit" }
+        { timeout: WAIT_MS, waitUntil: "commit" }
       )
       await page.waitForLoadState("load")
       const sameDocument = await page
@@ -187,7 +188,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
       const closed = await page
         .getByRole("dialog")
         .first()
-        .waitFor({ state: "hidden", timeout: 3000 })
+        .waitFor({ state: "hidden", timeout: WAIT_MS })
         .then(() => true)
         .catch(() => false)
       if (!closed) {
@@ -531,7 +532,7 @@ async function checkBackToTopKeys(own, browser, path, width) {
     }
     await page.keyboard.press("Enter")
     await page
-      .waitForFunction(() => window.scrollY <= 1, null, { timeout: 3000 })
+      .waitForFunction(() => window.scrollY <= 1, null, { timeout: WAIT_MS })
       .catch(() => {})
     const after = await page.evaluate(() => {
       const main = document.querySelector("main")
@@ -587,7 +588,7 @@ async function checkBackToTopToast(own, browser, path, width) {
       notes.push(`9-⑤ 알림 ${path}: 쪽에 「알림」 단추가 없다 — 대상 없음`)
       return
     }
-    await page.locator(TOAST).first().waitFor({ timeout: 5000 })
+    await page.locator(TOAST).first().waitFor({ timeout: WAIT_MS })
     await settle(page, 900) // 알림이 들어오는 움직임 + 단추가 비키는 재기(450ms)
     const r = await page.evaluate(
       (t) => ({
@@ -679,7 +680,7 @@ async function checkBackToTopDialog(own, browser, path) {
     await page
       .getByRole("dialog")
       .first()
-      .waitFor({ state: "visible", timeout: 5000 })
+      .waitFor({ state: "visible", timeout: WAIT_MS })
     await settle(page, 500)
     const hits = await page.evaluate(() =>
       window.__fab.overlaps("[role=dialog],[role=alertdialog]")
@@ -721,7 +722,7 @@ async function checkFilterDrawer(own, browser, path, width, height) {
         const dialog = page.getByRole("dialog", { name: /필터/ })
         await dialog
           .first()
-          .waitFor({ state: "visible", timeout: 5000 })
+          .waitFor({ state: "visible", timeout: WAIT_MS })
           .catch(() => {})
         await page.waitForTimeout(400)
         const n = await dialog.filter({ visible: true }).count()

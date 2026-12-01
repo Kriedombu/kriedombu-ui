@@ -8,6 +8,7 @@ import {
   stateTests,
   until,
 } from "./_lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const PANEL = '[data-testid="panel"]'
 const ROW = (id) => `[data-row-link="${id}"]`
@@ -161,6 +162,8 @@ export default {
       await t.open({ id: "ap-001" })
       await hydrated(t, '[data-testid="app-save"]')
       await t.page.locator(`${PANEL} input[name="people"]`).fill("45")
+      // 토스트 수명(막대 3초 — Web Animation)을 쥔다. 「두 번 눌러도 하나」를 0.8초 뒤에 세는 동안 부하에서 토스트가 먼저 닫혀 0이 됐다
+      await t.holdToasts()
       await t.$('[data-testid="app-save"]').evaluate((b) => {
         b.click()
         b.click()
@@ -241,7 +244,7 @@ export default {
               document.querySelector("tr[data-current] > .kui-table-td")
             ).borderLeftWidth === "2px",
           null,
-          { timeout: 8000 }
+          { timeout: WAIT_MS }
         )
       } finally {
         await fc.close()

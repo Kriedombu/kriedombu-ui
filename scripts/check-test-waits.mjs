@@ -15,14 +15,78 @@
 //      scripts/lib/line-timeout.mjs를 부르지 않거나 runUnit을 부르지 않음. 안쪽 기다림(page.evaluate · rAF · context.close — 시간 제한 없음)이
 //      풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춘다(부하 30바퀴 중 firefox 1번 · 2026-12-01 · Mozilla 1937118 · Playwright 30399).
 //      근거: Playwright Test의 시험마다 timeout — 단위(줄 · 경로 · 쪽)마다 runUnit으로 시간 제한을 두고 넘으면 그 단위 이름으로 빨강
+//   ⑧ (재는 때가 아니라 끊는 자리) 안쪽 기다림의 상한을 공용 WAIT_MS(tests/lib.mjs)보다 작은 수로 적음 — tests/**와 LAUNCH_ROOTS의 시험기에서
+//      `timeout: 수` · `timeout = 수`(매개변수 기본값) · `setDefaultTimeout(수)`. 보통 0.15초인 기다림이 부하(load 27 · CPU 8)에서 5초를 넘겨
+//      맞는 시험이 빨강이 됐다(date-field 「열린 달력 — axe 0」 settle 5000 · 2026-12-01). 상한은 끊는 자리일 뿐이라 WAIT_MS 하나로 쓰고
+//      줄 하나의 제한(runUnit)이 묶는다(근거: Playwright Test — 동작에는 상한이 없고 시험 하나의 timeout이 묶음 · https://playwright.dev/docs/test-timeouts).
+//      「없음」을 끝까지 기다리는 것은 이름 있는 상수(ABSENT_MS 등)로 — 수를 바로 적지 않는다. WAIT_MS 이상의 수는 막지 않는다
+//   ⑨ (실제 시간 쉼 — 톱니) 앱 타이머(지연 · 디바운스 · 저장 흉내 · 토스트 수명)의 앞 · 뒤를 실제 시간으로 재던 꼴(tooltip 「200 앞」 ·
+//      판정 quantity-field/동1 · banner/기1 2026-12-01)은 모두 실제 시간 쉼(t.wait · waitForTimeout · 판정 표의 쉼)이나 시계를 쥐지 않은
+//      연타 · 두번에서 생긴다. 고친 길은 쥔 시계(t.openHeld · t.tick · 판정 표 시각 · 시계)와 쥔 막대(t.holdToasts · 막대쥠)다.
+//      남은 쉼은 대부분 「없음」 확인 · 움직임 기다림이라 한꺼번에 금지하지 않고 톱니(ratchet)로 묶는다 — 파일마다 쉼 수 · 판정 표의
+//      「시계 없이 쉼 · 연타 · 두번을 쓰는 줄」 수가 scripts/lib/real-time-baseline.json보다 늘면 빨강. 줄면 통과하고
+//      `node scripts/check-test-waits.mjs --update`로 기준을 내린다(올리지는 않는다 — 올려야 하면 기준 파일을 손으로 고쳐 검토에 드러나게).
+//      근거: Playwright page.waitForTimeout 「Never wait for timeout in production. Tests that wait for time are inherently flaky.」
+//      (https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · Playwright Clock(https://playwright.dev/docs/clock)
+//   ⑪ (①의 이웃) 초점을 옮긴 뒤(.focus() · Tab 누름) 여섯 문장 안의 t.rect · boundingBox — 사이에 기다리는 도구가 없으면. 초점이 건 스크롤을
+//      웹킷 · 파이어폭스는 다음 그림 틀에 한다 — 바로 읽으면 굴리기 전 자리(filter 「초점 고리 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
+//   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 누름으로 새 탭을 여는 시험기(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
+//      tests/lib.mjs launchOpts(엔진)로 — Playwright 1.62-1.65 headless shell 크로미움에서 새 탭이 이따금 안 열린다(빈 기계에서 checkbox ④ 4/6 ·
+//      https://github.com/microsoft/playwright/issues/42142 · 우회 channel "chromium"). 1.66 이상으로 올리면 launchOpts의 그 줄을 걷는다
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from "node:fs"
 import path from "node:path"
 
 import ts from "typescript"
 
 const ROOTS = (process.env.WAITS_ROOTS ?? "tests").split(",").filter(Boolean)
+/** ⑧의 기준 — tests/lib.mjs의 WAIT_MS 기본값(환경 변수로 바꾼 값이 아니라 적힌 수) */
+const WAIT_DEFAULT = (() => {
+  const m =
+    /export const WAIT_MS = Number\(process\.env\.WAIT_TIMEOUT_MS \?\? ([\d_]+)\)/.exec(
+      readFileSync(
+        path.resolve(import.meta.dirname, "../tests/lib.mjs"),
+        "utf8"
+      )
+    )
+  if (!m) {
+    console.error("⑧ 기준을 못 읽음 — tests/lib.mjs에 WAIT_MS 정의가 없다")
+    process.exit(1)
+  }
+  return Number(m[1].replace(/_/g, ""))
+})()
+/** ⑧ — 한 파일에서 상한을 작은 수로 적은 곳 */
+const shortCaps = (sf, file) => {
+  const out = []
+  const num = (e) =>
+    e &&
+    ts.isNumericLiteral(e) &&
+    Number(e.text.replace(/_/g, "")) < WAIT_DEFAULT
+  const line = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1
+  each(sf, (n) => {
+    const named = (x) => x && ts.isIdentifier(x) && x.text === "timeout"
+    if (
+      (ts.isPropertyAssignment(n) && named(n.name) && num(n.initializer)) ||
+      ((ts.isParameter(n) || ts.isBindingElement(n)) &&
+        named(n.name) &&
+        num(n.initializer)) ||
+      (ts.isCallExpression(n) &&
+        nameOf(n).prop === "setDefaultTimeout" &&
+        num(n.arguments[0]))
+    )
+      out.push(
+        `${file}:${line(n)} ⑧ 기다림 상한을 ${WAIT_DEFAULT}보다 작은 수로 적음(${n.getText(sf).replace(/\s+/g, " ").slice(0, 60)}) — 부하에서 맞는 기다림이 끊긴다(WAIT_MS · 「없음」은 이름 있는 상수로)`
+      )
+  })
+  return out
+}
 /** ⑥의 단 하나 예외 — 붙음 도구가 사는 곳 */
 const LIB = path.resolve(import.meta.dirname, "../tests/lib.mjs")
 const walk = (dir) =>
@@ -73,6 +137,8 @@ const some = (node, pred) => {
 
 const bad = []
 let blocks = 0
+/** ⑨ 파일마다 실제 시간 쉼 수 — t.wait(…) · ….waitForTimeout(…) */
+const sleeps = {}
 for (const file of files) {
   const src = readFileSync(file, "utf8")
   const sf = ts.createSourceFile(
@@ -120,6 +186,19 @@ for (const file of files) {
     return Boolean(free && FREE_GUARDS.has(free) && !helpers.has(free))
   }
   const hasGuard = through(isGuardCall)
+  /** 쪽 안 함수(evaluate · waitForFunction …) 안의 부름인가 */
+  const inPage11 = (n) => {
+    for (let q = n.parent; q; q = q.parent)
+      if (
+        ts.isFunctionLike(q) &&
+        ts.isCallExpression(q.parent) &&
+        /^(evaluate|evaluateAll|evaluateHandle|waitForFunction|addInitScript)$/.test(
+          nameOf(q.parent).prop ?? ""
+        )
+      )
+        return true
+    return false
+  }
   // ①에서는 판이 사라지기를 기다린 것(waitFor 「detached」 · 「hidden」 · gone)도 끊음 — 읽는 것은 다음 판이거나 판 밖
   const isGoneWait = (n) => {
     if (!ts.isCallExpression(n)) return false
@@ -178,6 +257,21 @@ for (const file of files) {
     return (
       prop === "boundingBox" ||
       (prop === "rect" && on && ts.isIdentifier(on) && on.text === "t")
+    )
+  })
+  // ⑪ 시작 — 쪽 밖에서 부른 .focus() · keyboard.press("…Tab…")
+  const focuses11 = through((n) => {
+    if (!ts.isCallExpression(n) || inPage11(n)) return false
+    const { prop } = nameOf(n)
+    if (prop === "focus" && n.arguments.length === 0) return true
+    const a = n.arguments[0]
+    return (
+      prop === "press" &&
+      a &&
+      (ts.isStringLiteral(a) ||
+        ts.isNoSubstitutionTemplateLiteral(a) ||
+        ts.isTemplateExpression(a)) &&
+      /Tab/.test(a.getText(sf))
     )
   })
   // ② 시작 — scrollTop · scrollLeft 대입 · .select()
@@ -358,6 +452,23 @@ for (const file of files) {
         )
     })
 
+  // ⑧ 상한
+  bad.push(...shortCaps(sf, file))
+
+  // ⑨ 실제 시간 쉼 세기
+  let n = 0
+  each(sf, (x) => {
+    if (!ts.isCallExpression(x)) return
+    const { prop, on } = nameOf(x)
+    if (prop === "waitForTimeout") n++
+    else if (prop === "wait" && on && ts.isIdentifier(on) && on.text === "t")
+      n++
+  })
+  if (n)
+    sleeps[
+      path.relative(path.resolve(import.meta.dirname, ".."), path.resolve(file))
+    ] = n
+
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
     // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
@@ -378,6 +489,14 @@ for (const file of files) {
         if (x)
           bad.push(
             `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
+          )
+      }
+      // ⑪ 초점을 옮기고(.focus() · Tab) 바로 자리를 읽음 — 초점이 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 틀에 한다
+      if (focuses11(s) && !hasGuard(s)) {
+        const x = after(6, reads1, hasGuard)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ⑪ 초점을 옮기고(${line(s)}줄) 바로 자리를 읽음 — 초점 스크롤이 다음 틀에 옴(t.box(…, { frames: 3 })로 멈춘 뒤)`
           )
       }
       if (sets2(s) && !hasGuard(s)) {
@@ -403,6 +522,7 @@ const LAUNCH_ROOTS = (process.env.LAUNCH_ROOTS ?? "scripts,scripts/lib")
   .filter(Boolean)
 const HELPER = /(^|\/)line-timeout\.mjs$/
 let launchers = 0
+let capFiles = 0
 for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   for (const f of readdirSync(dir).sort()) {
     const file = path.join(dir, f)
@@ -414,7 +534,10 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
       true,
       ts.ScriptKind.JS
     )
+    bad.push(...shortCaps(sf, file))
+    capFiles++
     let launch = null
+    const launches = []
     let imports = false
     let runs = false
     each(sf, (n) => {
@@ -435,10 +558,37 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
         imports = true
       const { free, prop } = nameOf(n)
       if (prop === "launch" && !launch) launch = n
+      if (prop === "launch") launches.push(n)
       if (free === "runUnit") runs = true
     })
     if (!launch) continue
     launchers++
+    // ⑩ 수정키 · 가운데 누름의 새 탭을 여는(그런 시험을 도는) 시험기는 launchOpts(엔진)로 띄운다
+    // 코드 안의 것만 — 수정키 속성(modifiers) · 가운데 누름(button: "middle") · tests/parts · tests/judgement.mjs를 부르는 글(주석은 보지 않음)
+    const opensTabs = some(
+      sf,
+      (n) =>
+        (ts.isPropertyAssignment(n) &&
+          (n.name.getText(sf) === "modifiers" ||
+            (n.name.getText(sf) === "button" &&
+              ts.isStringLiteral(n.initializer) &&
+              n.initializer.text === "middle"))) ||
+        (ts.isStringLiteral(n) &&
+          /(^|\/)tests\/parts$|tests\/judgement\.mjs$/.test(n.text))
+    )
+    if (opensTabs)
+      for (const l of launches) {
+        // 크로미움만(파이어폭스 · 웹킷 launch는 결함 밖)
+        if (/^(firefox|webkit)$/.test(l.expression.expression.getText(sf)))
+          continue
+        const a = l.arguments[0]
+        const ok =
+          a && ts.isCallExpression(a) && nameOf(a).free === "launchOpts"
+        if (!ok)
+          bad.push(
+            `${file}:${sf.getLineAndCharacterOfPosition(l.getStart(sf)).line + 1} ⑩ 수정키 · 가운데 누름으로 새 탭을 여는 시험기가 launchOpts(엔진) 없이 띄움 — headless shell 크로미움은 새 탭이 이따금 안 열린다(Playwright #42142 · tests/lib.mjs launchOpts)`
+          )
+      }
     if (!imports || !runs) {
       const at = sf.getLineAndCharacterOfPosition(launch.getStart(sf)).line + 1
       bad.push(
@@ -451,11 +601,60 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   }
 }
 
+// ⑨ 톱니 — 파일마다 쉼 수 · 판정 표의 시계 없는 쉼 · 연타 · 두번 줄 수가 기준보다 늘지 않음
+const BASELINE = path.resolve(
+  import.meta.dirname,
+  process.env.REAL_TIME_BASELINE ?? "lib/real-time-baseline.json"
+)
+const TABLE = path.resolve(import.meta.dirname, "../docs/판정-표.json")
+const tableRows = JSON.parse(readFileSync(TABLE, "utf8"))
+  .줄.filter((r) => {
+    const h = r.시험?.하기 ?? []
+    const real = h.some((x) => "쉼" in x || "연타" in x || "두번" in x)
+    const held = Boolean(r.시험?.시각) || h.some((x) => "막대쥠" in x)
+    return r.시험 && real && !held
+  })
+  .map((r) => r.id)
+const base = existsSync(BASELINE)
+  ? JSON.parse(readFileSync(BASELINE, "utf8"))
+  : { 파일: {}, 판정표: [] }
+let lowered = 0
+if (ROOTS.join() === "tests") {
+  for (const [f, n] of Object.entries(sleeps).sort()) {
+    const was = base.파일[f] ?? 0
+    if (n > was)
+      bad.push(
+        `${f} ⑨ 실제 시간 쉼이 늘었음(${was} → ${n}) — 앱 타이머는 쥔 시계(t.openHeld · t.tick) · 토스트 수명은 t.holdToasts · 그 밖은 조건 기다림(t.box · t.still · settle · waitFor)으로`
+      )
+    else if (n < was) lowered++
+  }
+  for (const f of Object.keys(base.파일)) if (!(f in sleeps)) lowered++
+  const known = new Set(base.판정표)
+  for (const id of tableRows)
+    if (!known.has(id))
+      bad.push(
+        `docs/판정-표.json ${id} ⑨ 시계를 쥐지 않고 쉼 · 연타 · 두번을 씀 — 앱 타이머가 걸리면 시각 · 시계(쥔 시계)나 막대쥠으로`
+      )
+  if (base.판정표.some((id) => !tableRows.includes(id))) lowered++
+  if (process.argv.includes("--update")) {
+    const next = {
+      파일: Object.fromEntries(
+        Object.entries(sleeps)
+          .sort()
+          .map(([f, n]) => [f, Math.min(n, base.파일[f] ?? n)])
+      ),
+      판정표: tableRows.filter((id) => known.has(id) || !existsSync(BASELINE)),
+    }
+    writeFileSync(BASELINE, `${JSON.stringify(next, null, 2)}\n`)
+    console.log(`⑨ 기준을 내림 — ${path.relative(process.cwd(), BASELINE)}`)
+  }
+}
+
 if (bad.length) {
   console.error(`시험이 재는 때 검사 실패 ${bad.length}건`)
   for (const b of bad) console.error(`- ${b}`)
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

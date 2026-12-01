@@ -5,7 +5,7 @@ import {
   control,
   described,
   lefts,
-  liveLog,
+  liveSaid,
   spyLive,
 } from "../input-tools.mjs"
 
@@ -234,7 +234,8 @@ export default {
       },
     "UC-15-09 초점 안에서 생긴 「수가 아님」은 한 번 읽음 · 이름에 별표 없음":
       async (t) => {
-        await t.open()
+        // 읽기는 SETTLE 150(setTimeout) 뒤 — 쥔 시계로
+        await t.openHeld()
         await spyLive(t, "price")
         t.ok(
           await t.page
@@ -245,8 +246,8 @@ export default {
         await control(t, "price").click()
         await t.page.keyboard.type("a")
         await t.page.keyboard.type("bc", { delay: 60 })
-        await t.wait(400)
-        t.eq(await liveLog(t), [INT], "한 번")
+        await t.tick(400)
+        t.eq(await liveSaid(t), [INT], "한 번")
       },
     "UC-15-10 상태와 겹침 — 네 테마 × 세 밀도 · 쉼표 없는 칸": async (t) => {
       await checkStates(t, [
@@ -349,6 +350,8 @@ export default {
           t.eq(await el.inputValue(), "ㅁ", "조합")
           await cdp.send("Input.insertText", { text: "ㅁ" })
         } else await el.fill("ㅁ")
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         t.eq(await el.inputValue(), "ㅁ", "남음")
         t.eq(await err(t, "price"), [INT], "오류")
         for (const w of [360, 320]) {

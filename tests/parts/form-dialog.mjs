@@ -1,11 +1,12 @@
 // 57 FormDialog — 명세 50의 시험 줄 · UC-57 · UC-가-09 · 10
-import { busyBeside, K } from "../lib.mjs"
+import { K, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
   count,
   focus,
   focusIs,
+  focusIsHeld,
   gone,
   isCovered,
   named,
@@ -35,7 +36,7 @@ const WAYS = {
 }
 const asked = async (t) => {
   try {
-    await t.page.locator(ASK).waitFor({ state: "visible", timeout: 3000 })
+    await t.page.locator(ASK).waitFor({ state: "visible", timeout: WAIT_MS })
   } catch {
     const why = await t.page.evaluate(() =>
       JSON.stringify({
@@ -238,7 +239,8 @@ const suites = [
         },
       "처리 중 — 넷 다 잠김 · 한 번 · 폭 그대로 · 칸은 읽기 전용(모양 그대로) · 초점 그대로(UC-57-06 · 05 50-5)":
         async (t) => {
-          await t.open()
+          // 견본의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 창이 닫힌다
+          await t.openHeld()
           await open(t, "slow")
           await t.$("@slow-name").fill("박서준")
           const a = await t.rect(SAVE)
@@ -252,7 +254,7 @@ const suites = [
           await t.page.keyboard.press("Enter")
           await t.page.keyboard.press("Enter")
           await t.page.keyboard.press("Enter")
-          await t.wait(100)
+          await t.tick(100)
           t.eq(await num(t, "slow-n"), "1", "Enter 여러 번 = 한 번")
           t.eq(await t.rect(SAVE), a, "저장 폭")
           t.eq(await t.rect(CAN), c, "취소 폭")
@@ -276,12 +278,13 @@ const suites = [
           t.eq(await box.isChecked(), false, "체크도 잠김")
           await t.page.keyboard.press("Escape")
           await outside(t)
-          await t.wait(100)
+          await t.tick(100)
           t.eq(await count(t, S), 1, "열린 채")
           t.eq(await count(t, "confirm-dialog"), 0, "안내도 안 뜸")
+          await t.tick(1200)
           await gone(t, S)
           t.eq(await num(t, "slow-saved"), "박서준", "저장")
-          await focusIs(t, "slow")
+          await focusIsHeld(t, "slow")
         },
       "칸 오류 — 첫 오류 칸(DOM 순서)으로 · 값 보존 · 이어짐 · 알림 없음(UC-57-07)":
         async (t) => {

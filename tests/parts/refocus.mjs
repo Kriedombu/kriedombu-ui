@@ -1,5 +1,6 @@
 // 102 refocusAfterOverlay · afterMenusClose — 명세 70의 시험 줄 · UC-102 · 05 60·70-18 · 05 「창이 닫힌 뒤 초점 함수」
 import { focusIs, gone, hydrated, shown } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const start = async (t) => {
   await t.open()
@@ -14,7 +15,7 @@ const logHas = (t, re) =>
         document.querySelector('[data-testid="direct-log"]')?.textContent ?? ""
       ),
     re.source,
-    { timeout: 5000 }
+    { timeout: WAIT_MS }
   )
 const num = async (t, prefix) =>
   Number((await log(t)).find((x) => x.startsWith(prefix))?.split(":")[1])

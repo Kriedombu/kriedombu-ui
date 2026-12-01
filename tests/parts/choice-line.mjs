@@ -1,6 +1,6 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
-import { NEW_TAB_TIMEOUT, hydratedPage } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -18,6 +18,20 @@ const chips = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-chip-text`).allTextContents()
 const isFocus = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
+/** 칩 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 읽는 자리에서 빨강 */
+const chipsAre = (t, id, want) =>
+  t.page
+    .waitForFunction(
+      ([i, w]) =>
+        JSON.stringify(
+          [
+            ...document.querySelectorAll(`[data-testid="${i}"] .kui-chip-text`),
+          ].map((e) => e.textContent)
+        ) === JSON.stringify(w),
+      [id, want],
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
 const inside = (t, id) =>
   t.page.evaluate(
     (i) => Boolean(document.activeElement?.closest(`[data-testid="${i}"]`)),
@@ -66,7 +80,7 @@ const bgSettled = async (t, sel, want, pseudo = null) => {
     .waitForFunction(
       ([e, ps, w]) => getComputedStyle(e, ps).backgroundColor === w,
       [el, pseudo, want],
-      { timeout: 3000 }
+      { timeout: WAIT_MS }
     )
     .catch(() => {})
   return t.css(sel, "background-color", pseudo)
@@ -512,15 +526,29 @@ const filterChips = {
         t.ok(await isFocus(t, "@search"), "다 풀면 검색 칸")
       },
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
-      await t.open()
+      // 견본 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 초점(두 그림 틀 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
+      await t.openHeld()
       await t.$(x("slow", 0)).dblclick()
       await t.$(x("slow", 0)).click()
       t.eq(await t.$("@slow-count").textContent(), "1", "한 번")
-      await t.wait(600)
+      await t.tick(600)
+      await chipsAre(t, "slow", ["분류: 박스"])
       t.eq(await chips(t, "slow"), ["분류: 박스"], "남은 칩")
       await t.$(x("slow", 0)).click()
-      await t.wait(700)
+      await t.tick(700)
+      await chipsAre(t, "slow", [])
       t.eq(await chips(t, "slow"), [], "다 풂")
+      // 그린 뒤의 초점 옮김(두 그림 틀)
+      await t.tick(50)
+      await t.page
+        .waitForFunction(
+          () =>
+            document.activeElement ===
+            document.querySelector('[data-testid="slow"] .kui-chips-result'),
+          null,
+          { timeout: WAIT_MS }
+        )
+        .catch(() => {})
       t.ok(
         await isFocus(t, '[data-testid="slow"] .kui-chips-result'),
         "결과 수 자리"
@@ -616,6 +644,8 @@ const filterChips = {
         await t.open()
         const w = (await t.rect(clear("state"))).w
         await t.$(clear("state")).focus()
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         await t.page.keyboard.press("Enter")
         await t.wait(150)
         t.eq(await chips(t, "state"), [], "모두 풀림")
@@ -698,7 +728,7 @@ const filterChips = {
         .locator('[data-testid="loading"] [role="status"]', {
           hasText: "1,234",
         })
-        .waitFor({ timeout: 8000 })
+        .waitFor({ timeout: WAIT_MS })
       t.eq(await said(t, "loading"), "결과 1,234건", "새 수(쉼표)")
       t.eq(
         await t
@@ -721,7 +751,9 @@ const filterChips = {
         // 칩(줄)에 초점이 오면 풍선
         await t.$(chip("long")).focus()
         await t.page.keyboard.press("ArrowRight")
-        await t.page.locator('[data-slot="tooltip"]').waitFor({ timeout: 3000 })
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
         t.ok(
           /Pneumono/.test(await t.$('[data-slot="tooltip"]').textContent()),
           "초점 풍선"

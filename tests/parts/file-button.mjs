@@ -1,4 +1,6 @@
 // 20 FileButton · FileList — 명세 20의 시험 줄과 유즈케이스 UC-20(단추 · 목록) · 05 20-26
+import { WAIT_MS } from "../lib.mjs"
+
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
 const button = (t, id) => t.page.locator(`[data-testid="${id}"] .kui-button`)
@@ -19,12 +21,13 @@ export default {
   tests: {
     "UC-20-08 고름 — 옆 글 · 읽는 중 status · 잠김(흐리지 않음 · 창 안 열림) · 같은 파일 다시":
       async (t) => {
-        await t.open()
+        // 견본의 읽기 흉내 2초(setTimeout) — 쥔 시계로(실제 2.4초로 기다리면 부하에서 타이머가 늦어 결과가 아직 없었다)
+        await t.openHeld()
         t.eq(await side(t, "csv"), "선택한 파일 없음 · CSV · 1MB까지", "빈 글")
         const c = t.page.waitForEvent("filechooser")
         await button(t, "csv").click()
         await (await c).setFiles(csv())
-        await t.wait(100)
+        await t.tick(100)
         const w = (await button(t, "csv").boundingBox()).width
         t.eq(
           await side(t, "csv"),
@@ -50,9 +53,15 @@ export default {
         t.page.on("filechooser", () => opened++)
         await button(t, "csv").click({ force: true })
         await button(t, "csv").click({ force: true })
-        await t.wait(100)
+        await t.tick(100)
         t.eq(opened, 0, "창 0")
-        await t.wait(2200)
+        await t.tick(2200)
+        await t.page
+          .locator('[data-testid="csv"] [role="status"]', {
+            hasText: "3줄을 읽었습니다",
+          })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(
           await t.$('[data-testid="csv"] [role="status"]').textContent(),
           "3줄을 읽었습니다",
@@ -298,12 +307,16 @@ export default {
           }
         }
         await t.page.setViewportSize({ width: 1280, height: 900 })
-        await t.open()
+        // 풍선 지연 200은 앱의 setTimeout — 쥔 시계로(실제 0.5초 뒤 한 번 보면 부하에서 지연 앞을 본다)
+        await t.openHeld()
         await t.page
           .locator('[data-testid="long"] .kui-truncate')
           .first()
           .hover()
-        await t.wait(500)
+        await t.tick(200)
+        await t.page
+          .locator('[data-slot="tooltip"]')
+          .waitFor({ timeout: WAIT_MS })
         t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "풍선")
         t.eq(
           await t.page.locator('[data-testid="none"] li').count(),

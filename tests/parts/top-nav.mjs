@@ -1,6 +1,6 @@
 // 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 시험 줄 · UC-80 · 05 60·70-2 · 3 · 10
 import { axe } from "../axe.mjs"
-import { headerH, headerThinH } from "../lib.mjs"
+import { WAIT_MS, headerH, headerThinH } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -357,7 +357,7 @@ export default {
                   .getBoundingClientRect().height
             ) < 0.5,
           null,
-          { timeout: 5000 }
+          { timeout: WAIT_MS }
         )
         .catch(() => {})
       const h = await t.page.evaluate(() =>

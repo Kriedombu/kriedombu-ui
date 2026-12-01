@@ -92,6 +92,8 @@ export default {
         const links = t.page.locator('[data-testid="footer"] a')
         await links.nth(0).focus()
         await tab(t)
+        // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+        await t.still(":focus", { frames: 3 })
         t.eq(
           await t.page.evaluate(() => document.activeElement?.textContent),
           "개인정보 처리 방침",

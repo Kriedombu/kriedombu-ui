@@ -9,6 +9,7 @@ import {
   stateTests,
   until,
 } from "./_lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const WRAP = '[data-testid="filter-wrap"]'
 const CARDS = '[data-slot="product-card"]'
@@ -415,7 +416,7 @@ export default {
             document.activeElement ===
             document.querySelector('[data-testid="filter-drawer-box"] button'),
           null,
-          { timeout: 5000 }
+          { timeout: WAIT_MS }
         )
         .catch(() => {})
       t.ok(

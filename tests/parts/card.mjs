@@ -608,6 +608,8 @@ const banner = {
       await t.open()
       const link = t.$("@strip-641").locator("a")
       await link.focus()
+      // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+      await t.still(":focus", { frames: 3 })
       t.eq(
         await link.evaluate((e) => [
           getComputedStyle(e).outlineWidth,

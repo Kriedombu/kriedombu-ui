@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto"
 
 import { holdScripts } from "../behavior-lib.mjs"
-import { hydratedEl } from "../lib.mjs"
+import { WAIT_MS, hydratedEl } from "../lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 
 const KEY = "kui-sample-theme"
@@ -39,7 +39,7 @@ const isDarkBg = async (t) => {
         getComputedStyle(document.body).backgroundColor
       ),
     null,
-    { timeout: 10000 }
+    { timeout: WAIT_MS }
   )
   return t.page.evaluate(() => {
     const [r, g, b] = getComputedStyle(document.body)

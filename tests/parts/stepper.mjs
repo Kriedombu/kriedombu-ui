@@ -1,6 +1,6 @@
 // 79 Stepper — 명세 60의 시험 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
-import { ease, motionS } from "../lib.mjs"
+import { WAIT_MS, ease, motionS } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -233,7 +233,7 @@ export default {
           "말줄임"
         )
         await cut.hover()
-        await t.page.waitForSelector('[role="tooltip"]', { timeout: 3000 })
+        await t.page.waitForSelector('[role="tooltip"]', { timeout: WAIT_MS })
         t.eq(await t.page.locator("[title]").count(), 0, "title 없음")
       },
     "링크가 아닌 잘린 단계는 Tab으로 닿고 풍선": async (t) => {

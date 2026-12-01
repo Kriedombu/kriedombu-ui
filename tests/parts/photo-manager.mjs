@@ -1,5 +1,6 @@
 // 92 PhotoManager — 명세 40의 시험 줄 · 유즈케이스 UC-92 · 05 40-22 · 23 · 24
 import { axe } from "../axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const PNG = Buffer.from(
@@ -35,7 +36,7 @@ const waitStatus = (t, id, re) =>
         )?.textContent ?? ""
       ),
     [id, re.source],
-    { timeout: 15000 }
+    { timeout: WAIT_MS }
   )
 const keys = (t, id) =>
   t.page
@@ -472,7 +473,7 @@ export default {
         "온라인 전에는 다시 없음"
       )
       await offline(false)
-      await row.locator('[data-action="retry"]').waitFor({ timeout: 10000 })
+      await row.locator('[data-action="retry"]').waitFor({ timeout: WAIT_MS })
     },
     "UC-92-12 이름 — 단추에 순번 · 사진 글 · 상태 글은 한 곳": async (t) => {
       await t.open()

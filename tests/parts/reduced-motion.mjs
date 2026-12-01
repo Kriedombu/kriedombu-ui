@@ -1,5 +1,6 @@
 // 107 useReducedMotion · ScrollTop — 명세 70의 시험 줄 · UC-107 · 05 60·70-34(ScrollTop은 앱이 고름 — 견본 셸에 둠)
 import { hydrated } from "../overlay-lib.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const scrollY = (t) => t.page.evaluate(() => Math.round(window.scrollY))
 const start = async (t, q = "") => {
@@ -72,7 +73,7 @@ export default {
       await t.page.waitForURL("**/parts/focus-ring")
       await t.page.locator("h1").filter({ hasText: "초점 고리" }).waitFor()
       await t.page.waitForFunction(() => window.scrollY === 0, null, {
-        timeout: 4000,
+        timeout: WAIT_MS,
       })
       t.eq(await scrollY(t), 0, "새 경로는 맨 위")
       await t.page.goBack()
@@ -81,7 +82,7 @@ export default {
       await t.page.waitForFunction(
         (want) => Math.abs(window.scrollY - want) <= 2,
         y,
-        { timeout: 4000 }
+        { timeout: WAIT_MS }
       )
       t.near(await scrollY(t), y, 2, "뒤로는 전 자리")
     },

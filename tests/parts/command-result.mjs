@@ -1,6 +1,6 @@
 // 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 시험 줄 · UC-66 · UC-라-04 · 08
 import { axe } from "../axe.mjs"
-import { SZ } from "../lib.mjs"
+import { SZ, WAIT_MS } from "../lib.mjs"
 
 const text = (t, s = "slot") =>
   t.$(`[data-testid="${s}"] .kui-alert-title`).textContent()
@@ -158,7 +158,8 @@ export default [
       "실패 + 다시 시도 — 기본 글 · 두 번 눌러도 한 번 · 폭 그대로": async (
         t
       ) => {
-        await t.open()
+        // 견본의 다시 처리 흉내 0.9초(setTimeout) — 쥔 시계로(실제 1.3초로 기다리면 부하에서 타이머가 늦어 새 결과가 아직 없었다)
+        await t.openHeld()
         await t.$("@fail").click()
         t.eq(await text(t), "처리하지 못했습니다", "제목")
         t.eq(
@@ -179,11 +180,17 @@ export default [
         t.eq((await t.$(b).innerText()).trim(), "다시 시도", "단추 글")
         const r = await t.rect(b)
         await t.$(b).dblclick()
-        await t.wait(100)
+        await t.tick(100)
         t.eq((await t.rect(b)).w, r.w, "폭")
         await t.$(b).click({ force: true })
         t.eq(await t.$("@tries").textContent(), "1", "한 번")
-        await t.wait(1300)
+        await t.tick(1300)
+        await t.page
+          .locator('[data-testid="slot"] .kui-alert-title', {
+            hasText: "다시 처리했습니다",
+          })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(await text(t), "다시 처리했습니다", "새 결과")
       },
       "retry가 없으면 다시 시도 없음 · 새로고침은 action으로": async (t) => {
