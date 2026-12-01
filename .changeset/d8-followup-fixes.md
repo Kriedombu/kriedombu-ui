@@ -2,7 +2,7 @@
 "kriedombu-ui": patch
 ---
 
-D8 역반영이 찾은 결함 넷을 고칩니다.
+D8 역반영 뒤에 찾은 결함을 고칩니다.
 
 - 부르는 쪽이 넘긴 `data-slot`이 부품의 제 이름보다 앞섭니다 — 66 CommandResult의 다시 시도 단추가 `command-retry`, 56 ConfirmDialog의 이름 칸이 `confirm-type`으로 남습니다(전에는 `retry-button` · `field`로 덮였습니다). 모든 부품이 같은 꼴입니다.
 - 29 RadioGroup · 28 Checkbox · 34 Switch의 보기 줄 전체가 누르는 곳입니다(전에는 글 폭만). 겉모양은 그대로입니다.
