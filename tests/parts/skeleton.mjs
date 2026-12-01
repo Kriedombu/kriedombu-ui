@@ -60,9 +60,8 @@ export default [
     tests: {
       "조회 실패 — 다시 시도로 다시 조회 · 연달아 세 번째부터 쉼 2 · 4초 · 쉬는 동안 누름 0 · 폭 그대로(W2 D2 71)":
         async (t) => {
-          // 견본의 0.8초 조회 · 쉬는 시간을 시험이 옮긴다
-          await t.page.clock.install()
-          await t.open()
+          // 견본의 0.8초 조회 · 쉬는 시간을 시험이 옮긴다 — 심기만 한 시계는 실제 시간을 따라 흘러 「쉬는 동안」이 부하에서 끝난다(t.openHeld · check:test-waits ⑬)
+          await t.openHeld()
           await t.$("@to-fail").click()
           await t.$(RETRY).waitFor()
           t.eq(

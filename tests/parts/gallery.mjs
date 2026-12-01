@@ -407,8 +407,8 @@ export default {
         t.eq(await pos(t, "g5"), "이미지 4 / 5", "넘어감")
       },
     "UC-90-12 가만히 1분 — 저절로 넘어가지 않음": async (t) => {
-      await t.page.clock.install()
-      await t.open()
+      // 쥔 시계로 1분(심기만 한 시계는 실제 시간을 따라 흐른다 — check:test-waits ⑬)
+      await t.openHeld()
       await t.page.clock.runFor(60000)
       t.eq(await pos(t, "g5"), "이미지 1 / 5", "그대로")
     },

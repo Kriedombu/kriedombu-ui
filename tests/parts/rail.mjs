@@ -400,8 +400,8 @@ export default [
         }
       },
       "UC-91-02 저절로 넘어가지 않음(1분)": async (t) => {
-        await t.page.clock.install()
-        await t.open()
+        // 쥔 시계로 1분(심기만 한 시계는 실제 시간을 따라 흐른다 — check:test-waits ⑬)
+        await t.openHeld()
         await t.page.clock.runFor(60000)
         t.eq(await scroll(t, "r12"), 0, "그대로")
       },
