@@ -452,6 +452,8 @@ export const ko = {
     typeLabel: (text: string) =>
       `확인을 위해 「${text}」을(를) 입력해 주십시오`,
     typeMismatch: "입력한 글이 다릅니다. 같은 글을 입력해 주십시오.",
+    /** 본문이 없는 확인 창의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
+    describe: (action: string) => `「${action}」을(를) 누르면 진행합니다.`,
   },
   form: {
     save: "저장",

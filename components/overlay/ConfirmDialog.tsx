@@ -157,12 +157,14 @@ function Content({
   isConfirmDisabled = false,
   confirmText,
   bodyId,
+  hasText,
   isWorking,
   setBusy,
   onDone,
   onCancel,
 }: ConfirmDialogProps & {
   bodyId: string
+  hasText: boolean
   isWorking: boolean
   setBusy: (v: boolean) => void
   onDone: () => void
@@ -243,6 +245,9 @@ function Content({
       </AlertDialog.Header>
       <DialogBody className="kui-dialog-body" bodyRef={content}>
         <div id={bodyId} className="kui-dialog-text">
+          {!hasText && (
+            <span className="kui-sr-only">{copy.confirm.describe(action)}</span>
+          )}
           {children}
           {notes && notes.length > 0 && (
             <ul className="kui-dialog-notes">
@@ -369,13 +374,15 @@ export function ConfirmInner({
           <AlertDialog.Dialog
             {...domProps(props)}
             data-slot="confirm-dialog"
-            aria-describedby={hasText ? bodyId : undefined}
+            // alertdialog는 설명이 있어야 한다(APG) — 본문이 없으면 숨은 한 줄(Content)
+            aria-describedby={bodyId}
             className="kui-dialog"
           >
             <DialogLife onElement={overlay.setDialog} />
             <Content
               {...props}
               bodyId={bodyId}
+              hasText={hasText}
               isWorking={isWorking}
               setBusy={setBusy}
               onDone={overlay.close}
