@@ -1,7 +1,7 @@
 // 101 useListQuery 묶음 — 명세 70의 시험 줄 · UC-101 · 05 70-7 · 05 60·70-17
 import { countRsc, holdScripts, pick, press } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
 
 const q = (t) => t.page.locator('[data-testid="q"]')
 const search = (t) => new URL(t.page.url()).searchParams
@@ -9,8 +9,27 @@ const start = async (t, query = "") => {
   await t.page.goto(`${t.base}/parts/list-query${query}`, { waitUntil: "load" })
   await hydrated(t, '[data-testid="q"]')
 }
+/** 시계를 시험이 쥐고 연다(t.openHeld와 같은 차례 — 이 묶음은 start로 연다). 디바운스 300은 그 뒤 t.tick으로만 간다 */
+const startHeld = async (t, query = "") => {
+  await t.page.clock.install({ time: new Date(CLOCK_T0) })
+  await start(t, query)
+  await t.page.clock.pauseAt(new Date(Date.parse(CLOCK_T0) + 3_600_000))
+}
 const instant = async (t) =>
   ((await t.$("@instant-log").textContent()) ?? "").split("|").filter(Boolean)
+/** 알린 차례가 want가 될 때까지(쥔 시계에서 알림 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 빨강 */
+const instantIs = async (t, want, what) => {
+  await t.page
+    .waitForFunction(
+      (w) =>
+        document.querySelector('[data-testid="instant-log"]')?.textContent ===
+        w,
+      want.join("|"),
+      { timeout: WAIT_MS }
+    )
+    .catch(() => {})
+  t.eq(await instant(t), want, what)
+}
 const len = (t) => t.page.evaluate(() => history.length)
 const rows = (t) => t.page.locator('[data-testid="rows"] li').allInnerTexts()
 const urlHas = (t, re) =>
@@ -132,7 +151,8 @@ export default {
     },
     "UC-101-06 한글 조합 — 조합 중에도 칸의 글로 0.3초 뒤 한 번 · 조합 끝의 같은 값은 다시 안 보냄":
       async (t) => {
-        await start(t)
+        // 디바운스 300은 앱의 setTimeout — 쥔 시계로(실제 0.45초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
+        await startHeld(t)
         await q(t).focus()
         if (t.engine === "chromium") {
           const cdp = await t.page.context().newCDPSession(t.page)
@@ -143,8 +163,8 @@ export default {
               selectionEnd: s.length,
             })
           t.eq(await q(t).inputValue(), "가나다", "조합 중 글")
-          await t.wait(450)
-          t.eq(await instant(t), ["가나다"], "조합 중에도 한 번")
+          await t.tick(450)
+          await instantIs(t, ["가나다"], "조합 중에도 한 번")
           await cdp.send("Input.insertText", { text: "가나다" })
         } else {
           await q(t).evaluate((x) =>
@@ -153,8 +173,8 @@ export default {
             )
           )
           await q(t).fill("가나다")
-          await t.wait(450)
-          t.eq(await instant(t), ["가나다"], "조합 중에도 한 번")
+          await t.tick(450)
+          await instantIs(t, ["가나다"], "조합 중에도 한 번")
           await q(t).evaluate((x) =>
             x.dispatchEvent(
               new CompositionEvent("compositionend", {
@@ -164,7 +184,7 @@ export default {
             )
           )
         }
-        await t.wait(450)
+        await t.tick(450)
         t.eq(await instant(t), ["가나다"], "조합 끝의 같은 값은 한 번")
       },
     "UC-101-07 「커피 」를 치고 바로 Enter — 기다리지 않고 한 번 · 빈칸 뗌 · 0.3초 뒤 또 안 나감":
@@ -297,8 +317,11 @@ export default {
     "Esc · 지움 — Esc는 비우고 바로 · 다 지우면 0.3초 뒤 검색어가 빠짐": async (
       t
     ) => {
-      await start(t)
+      // 디바운스 300을 쥔 시계로 — Esc 뒤에는 시계를 옮기지 않는다: 주소가 빠지면 디바운스가 아니라 「바로」다
+      // (예전 상한 1초는 0.3초 뒤에 빠져도 통과해 바로와 디바운스를 가르지 못했다)
+      await startHeld(t)
       await q(t).fill("원두")
+      await t.tick(300)
       await urlHas(t, /q=원두/)
       await q(t).focus()
       await t.page.keyboard.press("Escape")
@@ -307,9 +330,13 @@ export default {
         timeout: WAIT_MS,
       })
       await q(t).fill("커피")
+      await t.tick(300)
       await urlHas(t, /q=커피/)
       await q(t).fill("")
-      await t.page.waitForURL((u) => !u.search.includes("q="))
+      await t.tick(300)
+      await t.page.waitForURL((u) => !u.search.includes("q="), {
+        timeout: WAIT_MS,
+      })
       t.eq(
         await t.$("@instant-log").textContent(),
         "원두||커피|",
