@@ -1,0 +1,507 @@
+@layer kriedombu.components {
+  /* 단추 묶음(1-12) — 모양은 이 규칙 하나. HeroUI의 화면 폭 크기 · 누를 때 줄어듦을 모두 덮는다 */
+  .kui-button {
+    --_bg: transparent;
+    --_bg-hover: var(--_bg);
+    --_bg-press: var(--_bg-hover);
+    --_fg: var(--foreground);
+    --_line: transparent;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: var(--kui-c-h);
+    padding-block: 0;
+    padding-inline: var(--kui-c-px);
+    gap: var(--kui-c-g);
+    border: 1px solid var(--_line);
+    border-radius: var(--kui-c-r);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--kui-c-fs);
+    line-height: var(--kui-c-lh);
+    font-weight: var(--kui-weight-control);
+    text-decoration: none;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    transform: none !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .kui-button[data-size="sm"] {
+    min-height: var(--kui-c-h-sm);
+    padding-inline: var(--kui-c-px-sm);
+  }
+  .kui-button[data-size="xs"] {
+    min-height: var(--kui-c-h-sm);
+    padding-inline: 10px;
+    gap: var(--kui-space-1);
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
+  }
+  .kui-button[data-full=""] {
+    width: 100%;
+  }
+  @container kui (max-width: 480px) {
+    .kui-button[data-full="narrow"] {
+      width: 100%;
+    }
+  }
+  .kui-button[data-icon-only] {
+    width: var(--kui-c-h);
+    padding: 0;
+    flex: none;
+  }
+  .kui-button[data-icon-only][data-size="sm"],
+  .kui-button[data-icon-only][data-size="xs"] {
+    width: var(--kui-c-h-sm);
+  }
+  .kui-button[data-variant="primary"] {
+    --_bg: var(--action);
+    --_bg-hover: var(--action-hover);
+    --_fg: var(--action-foreground);
+  }
+  .kui-button[data-variant="secondary"] {
+    --_bg: var(--default);
+    --_bg-hover: var(--default-hover);
+    --_line: var(--control-line);
+  }
+  .kui-button[data-variant="outline"] {
+    --_bg: var(--surface);
+    --_bg-hover: var(--hover);
+    --_bg-press: var(--sel);
+    --_line: var(--control-line);
+  }
+  .kui-button[data-variant="ghost"] {
+    --_bg-hover: var(--hover);
+    --_bg-press: var(--sel);
+  }
+  .kui-button[data-variant="danger"] {
+    --_bg: var(--danger-fill);
+    --_bg-hover: var(--danger-fill-hover);
+    --_fg: var(--danger-fill-foreground);
+  }
+  .kui-button[data-tone="danger"] {
+    --_fg: var(--danger-soft-foreground);
+  }
+  .kui-button[data-variant="ghost"][data-tone="danger"] {
+    --_bg-hover: var(--danger-soft);
+    --_bg-press: var(--danger-soft);
+  }
+  .kui-button[data-variant="text"] {
+    min-width: 24px;
+    min-height: 24px;
+    padding-inline: var(--kui-space-1);
+    margin-inline: calc(-1 * var(--kui-space-1));
+    gap: var(--kui-space-1);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: var(--kui-weight-strong);
+    text-decoration: underline;
+    text-underline-offset: var(--kui-space-1);
+    text-decoration-thickness: 1px;
+  }
+  .kui-button[data-variant="text"][data-tone="danger"] {
+    --_fg: var(--muted);
+    text-decoration-color: transparent;
+  }
+  /* 선 없는 꼴은 테두리 자리도 없다 — 견본(HeroUI 채움 · 바탕 없음 · 위험 · 65r 글 단추 border 0)과 폭이 같다.
+     선 있는 꼴(테두리 · 보조 · 토글 · 찜)은 1px 그대로. 강제 색에서는 아래 규칙이 1px을 되살린다 */
+  .kui-button:is(
+      [data-variant="primary"],
+      [data-variant="ghost"],
+      [data-variant="danger"],
+      [data-variant="text"]
+    ) {
+    border-width: 0;
+  }
+  @media (hover: hover) {
+    .kui-button:hover,
+    .kui-button[data-hovered="true"] {
+      background: var(--_bg-hover);
+    }
+    .kui-button[data-variant="text"]:hover {
+      text-decoration-thickness: 2px;
+    }
+    .kui-button[data-variant="text"][data-tone="danger"]:hover {
+      color: var(--danger-soft-foreground);
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 1px;
+    }
+  }
+  .kui-button:active,
+  .kui-button[data-pressed="true"] {
+    background: var(--_bg-press);
+  }
+  .kui-button:focus-visible,
+  .kui-button[data-focus-visible="true"] {
+    box-shadow: none;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-button[data-disabled="true"],
+  .kui-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  /* 처리 중은 흐리지 않는다 */
+  .kui-button[data-pending="true"] {
+    opacity: 1;
+    cursor: default;
+    pointer-events: auto;
+    background: var(--_bg);
+  }
+  .kui-button svg {
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    margin: 0;
+    flex: none;
+    pointer-events: none;
+  }
+  .kui-button-icon {
+    display: inline-flex;
+    flex: none;
+    margin-inline: -2px;
+  }
+  /* 화살표는 그림 속 빈자리만큼 더 당긴다(판정 B) */
+  .kui-button-icon > [data-icon="chevron-x"] {
+    margin-inline: calc(-1 * var(--kui-space-1));
+  }
+  .kui-button-icon > [data-icon="chevron-y"] {
+    margin-inline: calc(-1 * var(--kui-space-1));
+  }
+  .kui-button[data-icon-only] .kui-button-icon,
+  .kui-button[data-icon-only] .kui-button-icon > * {
+    margin: 0;
+  }
+  .kui-label {
+    min-width: 0;
+  }
+  /* 나올 글을 한 칸에 겹쳐 가장 긴 글로 폭을 잡는다 */
+  .kui-stable {
+    display: inline-grid;
+    justify-items: center;
+    min-width: 0;
+  }
+  .kui-stable > * {
+    grid-area: 1 / 1;
+  }
+  .kui-stable-ghost {
+    visibility: hidden;
+  }
+  /* 처리 중 — 글 자리에 도는 표시. 글은 자리를 지킨다 */
+  .kui-busy-dot {
+    display: inline-flex;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .kui-busy-dot .spinner,
+  .kui-busy-dot svg {
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+  }
+  .kui-button[data-pending="true"]:not([data-pending-label]) > .kui-busy-dot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+  .kui-button[data-pending="true"]:not([data-pending-label]) > .kui-label,
+  .kui-button[data-pending="true"]:not([data-pending-label]) > .kui-stable,
+  .kui-button[data-pending="true"]:not([data-pending-label])
+    > .kui-button-icon {
+    opacity: 0;
+  }
+  /* 처리 중 글을 보이는 단추 — 도는 표시는 글 앞에 나란히(Button이 글 자리에 그림 · W2 D2 1). 폭을 잡는 겹친 글의 빈 자리 */
+  .kui-busy-slot {
+    display: inline-block;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    flex: none;
+  }
+  .kui-busy-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-c-g);
+  }
+  @media (forced-colors: active) {
+    .kui-button {
+      border-color: ButtonText;
+    }
+    .kui-button:is(
+        [data-variant="primary"],
+        [data-variant="ghost"],
+        [data-variant="danger"],
+        [data-variant="text"]
+      ) {
+      border-width: 1px;
+    }
+  }
+
+  /* 그림 + 글 한 덩이(글이 바뀌는 단추) */
+  .kui-icon-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kui-c-g);
+    min-width: 0;
+  }
+
+  /* 4 단추 줄 — 사이 8은 세 밀도 같음 */
+  .kui-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-width: 0;
+  }
+  .kui-button-group[data-align="end"] {
+    justify-content: flex-end;
+  }
+  @container kui (max-width: 480px) {
+    .kui-button-group[data-narrow="fill"] {
+      width: 100%;
+    }
+    .kui-button-group[data-narrow="fill"]:not([data-count="many"]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-button-group[data-narrow="fill"][data-count="2"]:not([data-stacked]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-button-group[data-narrow="fill"][data-count="3"]:not([data-stacked]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kui-button-group[data-narrow="fill"]:not([data-count="many"])
+      .kui-button:not([data-icon-only]) {
+      width: 100%;
+    }
+  }
+  /* 글 길이를 재는 동안 — 한 줄로 편 폭 */
+  .kui-button-group[data-measure] .kui-button {
+    width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+
+  /* 5 토글 단추 — 선택은 중립. 선은 늘 있는 1px 테두리의 색이라 켜져도 크기가 같다 */
+  .kui-toggle {
+    --_bg: var(--default);
+    --_bg-hover: var(--hover);
+    --_bg-press: var(--sel);
+    scale: none;
+  }
+  .kui-toggle[data-selected="true"] {
+    --_bg: var(--sel);
+    --_bg-hover: var(--sel);
+    --_bg-press: var(--sel);
+    --_line: var(--sel-border);
+  }
+  /* 6 찜 — 바탕은 늘 판 색, 선만 바뀐다 */
+  .kui-toggle[data-variant="save"] {
+    --_bg: var(--surface);
+    --_bg-hover: var(--press);
+    --_bg-press: var(--press);
+    --_line: var(--lite);
+  }
+  .kui-toggle[data-variant="save"][data-selected="true"] {
+    --_line: var(--sel-border);
+  }
+  .kui-save {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kui-save-heart {
+    color: var(--link);
+  }
+  .kui-save-notice {
+    width: 100%;
+  }
+  .kui-save-notice:not(:empty) {
+    padding-top: var(--kui-space-2);
+  }
+  @media (forced-colors: active) {
+    .kui-toggle[data-selected="true"] {
+      border-width: 2px;
+      border-color: Highlight;
+      padding-inline: calc(var(--kui-c-px) - 1px);
+    }
+    .kui-toggle[data-selected="true"][data-icon-only] {
+      padding-inline: 0;
+    }
+  }
+
+  /* 9 뒤로(글 링크 꼴) · 다시 시도(한 바퀴) */
+  .kui-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-1);
+    min-width: 24px;
+    min-height: 24px;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kui-space-1);
+    background: none;
+    color: var(--link);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: var(--kui-space-1);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .kui-back-link svg {
+    flex: none;
+  }
+  .kui-back-link:focus-visible,
+  .kui-back-link[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-button[data-turning] > .kui-busy-dot {
+    display: none;
+  }
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-label,
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-stable,
+  .kui-button[data-pending="true"][data-turning]:not([data-pending-label])
+    > .kui-button-icon {
+    opacity: 1;
+  }
+  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 도는 표시 없음 · W2 D2 71) */
+  .kui-button[data-turning] .kui-retry-icon {
+    animation: kui-turn 0.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-button[data-turning] .kui-retry-icon {
+      animation: none;
+    }
+  }
+
+  /* 10 맨 위로 — 그림자는 견본 값 */
+  .kui-back-to-top {
+    position: fixed;
+    z-index: var(--kui-z-sticky);
+  }
+  .kui-back-to-top .kui-button {
+    --_line: var(--border);
+    box-shadow: 0 2px var(--kui-space-2) rgb(0 0 0 / 0.12);
+  }
+
+  /* 11 화면 모드 — 그림을 다 그리고 <html>의 표시로 하나만 보인다(첫 그림부터) */
+  .kui-mode-icon {
+    display: inline-flex;
+  }
+  :root[data-theme="dark"]
+    .kui-mode-icon:not([data-kind], [data-fixed])
+    > [data-when="light"],
+  :root:not([data-theme="dark"])
+    .kui-mode-icon:not([data-kind], [data-fixed])
+    > [data-when="dark"],
+  :root[data-theme-mode="light"]
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="light"]),
+  :root[data-theme-mode="dark"]
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="dark"]),
+  :root:not([data-theme-mode="light"], [data-theme-mode="dark"])
+    .kui-mode-icon[data-kind="choice"]:not([data-fixed])
+    > :not([data-when="system"]) {
+    display: none;
+  }
+  /* 서랍 · 메뉴의 한 줄 — 높이는 부르는 판의 줄(--kui-list-row-h), 기본은 서랍 줄(되살림-B 80r-2) */
+  .kui-button[data-row] {
+    justify-content: flex-start;
+    min-height: var(--kui-list-row-h, calc(var(--kui-row-h) + var(--kui-space-1)));
+    padding-inline: var(--kui-i-px);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    text-align: start;
+  }
+  .kui-button[data-row] > .kui-button-icon {
+    margin: 0;
+  }
+  .kui-button[data-row]:focus-visible,
+  .kui-button[data-row][data-focus-visible="true"] {
+    outline-offset: -2px;
+  }
+
+  /* 8 인쇄 — 틀과 누르는 것을 감추고, 링크는 글로, 넘침과 바램을 풀고, 나란한 칸은 한 열로(05 60-35).
+     그 밖에 감출 것은 부품 · 앱이 data-print-hide, 펼칠 스크롤 칸은 data-print-open을 단다 */
+  @media print {
+    [data-print-hide],
+    body > header,
+    body > footer,
+    [data-slot="site-header"],
+    [data-slot="site-footer"],
+    [data-slot="side-nav"],
+    [data-slot="top-bar"],
+    [data-slot="breadcrumb"],
+    [data-slot="anchor-nav"],
+    [data-slot="prev-next"],
+    [data-slot="back-to-top"],
+    [data-slot="back-button"],
+    [data-slot="print-button"],
+    [data-slot="toast-region"],
+    [data-slot="nav-progress"],
+    [data-slot="sticky-bar"],
+    [data-slot="row-menu"],
+    [data-slot="pagination"],
+    [data-slot="filter-bar"],
+    [data-slot="filter-drawer"],
+    [data-slot="filter-chips"],
+    [data-slot="status-tabs"] {
+      display: none !important;
+    }
+    [data-slot="text-link"] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-weight: inherit !important;
+    }
+    [data-slot="data-table"],
+    [data-slot="editable-table"],
+    [data-slot="value-compare"],
+    [data-slot="scroll-shadow"],
+    .scroll-shadow,
+    [data-scroll-x],
+    [data-print-open] {
+      overflow: visible !important;
+      max-height: none !important;
+      mask: none !important;
+    }
+    [data-slot="data-table"] [data-pinned] {
+      position: static !important;
+      box-shadow: none !important;
+    }
+    [data-slot="columns"],
+    [data-slot="split"] {
+      grid-template-columns: minmax(0, 1fr) !important;
+      flex-direction: column !important;
+    }
+    [data-slot="split-pane"] {
+      display: block !important;
+      height: auto !important;
+    }
+  }
+}
+@keyframes kui-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

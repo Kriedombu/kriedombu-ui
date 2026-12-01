@@ -1,0 +1,88 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+// 검색 칸(명세 19) — 대런 웹 search-form.tsx · 어드민 toolbar.tsx. 글 · 기다림 · 조합 · 하이드레이션은 useSearchText(101)
+//  - leading(2A 기본): 왼쪽 돋보기 → 글 → 삭제 / inside: (종류 — 31 Select) → 글 → 삭제 → 오른쪽 돋보기
+//  - 종류를 바꾸면 기다리던 알림을 버리고 지금 글로 바로(글이 비고 걸린 검색어도 없으면 종류만 — 어드민 useSearchField)
+//  - 거르는 비교와 주소는 앱(useInstantSearch · useListQuery). 자바스크립트가 없으면 GET 폼
+import { SearchField as HeroSearchField } from "@heroui/react";
+import { Search, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useSearchText } from "../behavior/use-search-text.js";
+import { Select } from "../choice/Select.js";
+import { useCopy } from "../copy/copy-context.js";
+import { domProps } from "../core/dom-props.js";
+/** 자바스크립트 없이 GET으로 갈 때 종류가 실리는 이름(첫 보기면 싣지 않음 — 대런 웹 fieldName) */
+const FIELD_NAME = "field";
+/** 기다림 없이 Enter · 단추로만 알릴 때 — setTimeout이 셀 수 있는 가장 긴 시간 */
+const NEVER = 2 ** 31 - 1;
+export function SearchField({ layout = "leading", label, value, onSearch, fields, field, onFieldChange, isInstant = true, placeholder, resultText, showResult = true, isDisabled = false, autoFocus, name = "q", action, keep, ...rest }) {
+    const copy = useCopy().search;
+    const resultId = `${useId()}-result`;
+    const composing = useRef(false);
+    const kinds = layout === "inside" && fields?.length ? fields : undefined;
+    if (process.env.NODE_ENV !== "production" && fields && !kinds)
+        console.warn("SearchField: 종류(fields)는 inside 배치에만 놓입니다");
+    const first = kinds?.[0]?.id ?? "";
+    const [own, setOwn] = useState(first);
+    const kind = kinds ? (field ?? own) : "";
+    // 앱에 마지막으로 알린 검색어 — 칸이 비었어도 걸린 것이 있으면 종류를 바꿀 때 알린다
+    const told = useRef((value ?? "").trim());
+    const { text, inputRef, onChange, onCompositionEnd, flush, changeField, clear, cancel, } = useSearchText({
+        value,
+        field: kind,
+        onInstant: onSearch
+            ? (q, f) => {
+                told.current = q;
+                onSearch(q, f);
+            }
+            : undefined,
+        debounceMs: isInstant ? undefined : NEVER,
+    });
+    // 밖에서 걸린 검색어가 바뀌면(칩 풀기 · 뒤로) 그것이 알린 것
+    useEffect(() => {
+        told.current = (value ?? "").trim();
+    }, [value]);
+    const pickKind = (next) => {
+        if (next === kind)
+            return;
+        setOwn(next);
+        onFieldChange?.(next);
+        // 단추로만(isInstant=false)이면 종류만 — 다음 Enter · 단추가 새 종류로 알린다
+        if (!onSearch || !isInstant)
+            return;
+        if (text.trim() === "" && told.current === "")
+            cancel("");
+        else
+            changeField(next);
+    };
+    // 상자의 고리는 글 칸에 초점이 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
+    const [inner, setInner] = useState(false);
+    const go = (_jsx("button", { type: "submit", className: "kui-search-go", "aria-label": copy.submit, disabled: isDisabled, children: _jsx(Search, { size: 16, "aria-hidden": "true" }) }));
+    return (_jsxs("form", { ...domProps(rest), "data-slot": "search-field", "data-layout": layout, "data-disabled": isDisabled || undefined, role: "search", "aria-label": label, action: action, className: "kui-field kui-search", onSubmit: (e) => {
+            if (onSearch) {
+                e.preventDefault();
+                flush();
+                return;
+            }
+            const input = inputRef.current;
+            if (input)
+                input.value = input.value.trim();
+        }, children: [Object.entries(keep ?? {}).map(([k, v]) => v && !(kinds && k === FIELD_NAME) ? (_jsx("input", { type: "hidden", name: k, value: v }, k)) : null), kinds && kind !== first && (_jsx("input", { type: "hidden", name: FIELD_NAME, value: kind })), _jsx(HeroSearchField, { "aria-label": label, name: name, value: text, onChange: onChange, onClear: clear, isDisabled: isDisabled, autoFocus: autoFocus, className: "kui-search-field", children: _jsx("div", { className: "kui-search-keys", onFocus: (e) => setInner(e.target !== inputRef.current), onBlur: () => setInner(false), 
+                    // 조합 중의 Enter · Esc는 입력기의 것 — 검색을 부르거나 비우지 않는다
+                    onKeyDownCapture: (e) => {
+                        if (e.key !== "Enter" && e.key !== "Escape")
+                            return;
+                        if (!composing.current &&
+                            !e.nativeEvent.isComposing &&
+                            e.nativeEvent.keyCode !== 229)
+                            return;
+                        e.stopPropagation();
+                        if (e.key === "Enter")
+                            e.preventDefault();
+                    }, children: _jsxs(HeroSearchField.Group, { className: "kui-box kui-search-box", "data-inner-focus": inner || undefined, children: [layout === "leading" && go, kinds && (_jsx(Select, { label: copy.fieldLabel, isLabelHidden: true, width: "fit", options: kinds.map((k) => ({ value: k.id, label: k.label })), value: kind, onChange: (k) => pickKind(k ?? first), isDisabled: isDisabled })), _jsx(HeroSearchField.Input, { ref: inputRef, className: "kui-input-inner", placeholder: placeholder, "data-focus-target": "", onCompositionStart: () => {
+                                    composing.current = true;
+                                }, onCompositionEnd: (e) => {
+                                    composing.current = false;
+                                    onCompositionEnd(e);
+                                } }), _jsx(HeroSearchField.ClearButton, { "aria-label": copy.clear, className: "kui-search-clear", "data-empty": text === "" || undefined, children: _jsx(X, { size: 16, "aria-hidden": "true" }) }), layout === "inside" && go] }) }) }), _jsx("p", { id: resultId, "aria-live": "polite", className: showResult ? "kui-search-result" : "kui-sr-only", children: resultText })] }));
+}

@@ -1,0 +1,29 @@
+import { type ReactNode } from "react";
+import { type DomProps } from "../core/dom-props.ts";
+export type DetailItem = {
+    label: ReactNode;
+    /** null · undefined · 빈 글이면 「—」 */
+    value?: ReactNode;
+    key?: string;
+    /** 값 아래 풀이 */
+    note?: ReactNode;
+    /** 값 오른쪽 끝의 글 링크(75)나 작은 단추 */
+    action?: ReactNode;
+    /** 화면에서만(배송 메모) */
+    isPrintHidden?: boolean;
+};
+export type DetailListProps = DomProps & {
+    items?: readonly DetailItem[];
+    children?: ReactNode;
+    variant?: "auto" | "boxed" | "lined" | "bare" | "columns";
+    /** 이름 칸 고정(나란히 선 두 목록) */
+    nameWidth?: string;
+    /** stack = 부모 640 아래 한 열 */
+    narrow?: "two" | "stack";
+    /** columns 꼴의 칸 수(2-4 — 넷이면 부모 900부터 네 칸, 640-899는 두 칸) */
+    columns?: 2 | 3 | 4;
+    /** 줄이 없을 때(05 30-14) — 기본 67 line */
+    empty?: ReactNode;
+};
+export declare function DetailRow({ label, value, note, action, isPrintHidden, ...rest }: Omit<DetailItem, "key"> & DomProps): import("react").JSX.Element;
+export declare function DetailList({ items, children, variant, nameWidth, narrow, columns, empty, ...rest }: DetailListProps): import("react").JSX.Element;

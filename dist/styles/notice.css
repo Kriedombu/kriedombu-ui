@@ -1,0 +1,499 @@
+@layer kriedombu.components {
+  /* 64 토스트 — card(웹 · 아래 가운데) · pill(어드민 · 위 가운데 알약). 쌓임과 움직임은 HeroUI */
+  .kui-toast-region {
+    width: min(460px, 100vw - var(--kui-space-6));
+    min-width: 0;
+  }
+  .kui-toast-region[data-look="pill"] {
+    width: min(360px, 100vw - var(--kui-space-6));
+  }
+  .kui-toast-region:is(
+    .toast-region--bottom,
+    .toast-region--bottom-start,
+    .toast-region--bottom-end
+  ) {
+    bottom: calc(var(--kui-space-4) + var(--kui-float-h));
+  }
+  .kui-toast {
+    box-sizing: border-box;
+    gap: 6px;
+    padding: var(--kui-space-3) 44px var(--kui-space-3) var(--kui-space-4);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+    color: var(--foreground);
+  }
+  .kui-toast[data-look="pill"] {
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+  .kui-toast-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: var(--kui-space-2);
+    max-width: 100%;
+    min-height: var(--kui-space-7);
+    padding-inline: var(--kui-space-3) 6px;
+    border-radius: var(--kui-c-r);
+    background: var(--overlay);
+    box-shadow: var(--overlay-shadow);
+    pointer-events: auto;
+  }
+  /* 펼친 사이를 덮는 자리 — HeroUI는 위에 뜨는 것을 아래로 넘치게 덮어 scrollHeight(토스트 높이)에 9가 더해진다. 위로 덮는다 */
+  .kui-toast:is(
+      .toast--top,
+      .toast--top-start,
+      .toast--top-end
+    )[data-expanded="true"]::after {
+    top: calc(-1 * var(--gap) - 1px);
+    bottom: 0;
+  }
+  .kui-toast[data-kind="success"] {
+    --_kind: var(--success-soft-foreground);
+  }
+  .kui-toast[data-kind="warning"] {
+    --_kind: var(--warning-soft-foreground);
+  }
+  .kui-toast[data-kind="danger"] {
+    --_kind: var(--danger-soft-foreground);
+  }
+  .kui-toast[data-kind="info"] {
+    --_kind: var(--info-foreground);
+  }
+  /* 막대를 토스트 모양으로 자르는 틀 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
+  .kui-toast-track {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .kui-toast-timer {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+  .kui-toast-icon {
+    padding: var(--kui-space-1) var(--kui-space-1);
+    color: var(--_kind);
+  }
+  .kui-toast[data-look="pill"] .kui-toast-icon {
+    padding: 0;
+  }
+  .kui-toast-content {
+    min-width: 0;
+    flex: 1;
+  }
+  .kui-toast[data-look="pill"] .kui-toast-content {
+    padding-block: 10px;
+  }
+  .kui-toast-title,
+  .kui-toast-description,
+  .kui-toast-link {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 20px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-toast-title {
+    font-weight: var(--kui-weight-control);
+    color: var(--_kind);
+  }
+  .kui-toast[data-look="pill"] .kui-toast-title {
+    color: var(--foreground);
+  }
+  .kui-toast-description {
+    color: var(--muted);
+  }
+  /* 누르는 높이 44 — 보이는 간격만 줄인다(위 8 · 아래 12) */
+  .kui-toast-link {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: var(--kui-space-1);
+    min-height: 44px;
+    padding-block: var(--kui-space-3);
+    margin-block: calc(-1 * var(--kui-space-2)) calc(-1 * var(--kui-space-3));
+    font-weight: var(--kui-weight-strong);
+    color: var(--link);
+    text-decoration: none;
+    text-underline-offset: var(--kui-space-1);
+  }
+  .kui-toast-link:focus-visible {
+    text-decoration: underline;
+  }
+  @media (hover: hover) {
+    .kui-toast-link:hover {
+      text-decoration: underline;
+    }
+  }
+  /* 닫기 — 늘 보인다. 접힌 뒤의 것과 닫히는 것은 HeroUI대로 숨는다 */
+  .kui-toast .kui-toast-close {
+    top: var(--kui-space-2);
+    inset-inline-end: var(--kui-space-2);
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--kui-c-r);
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    transform: none !important;
+  }
+  .kui-toast[data-look="pill"] .kui-toast-close {
+    position: static;
+    flex: none;
+  }
+  .kui-toast[data-frontmost="true"]:not([data-exiting="true"]) .kui-toast-close,
+  .kui-toast[data-expanded="true"]:not([data-exiting="true"]):not(
+      [data-hidden="true"]
+    )
+    .kui-toast-close {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (hover: hover) {
+    .kui-toast .kui-toast-close:hover {
+      background: color-mix(in oklab, currentColor 12%, transparent);
+    }
+  }
+  .kui-toast .kui-toast-close:focus-visible,
+  .kui-toast .kui-toast-close[data-focus-visible="true"] {
+    background: color-mix(in oklab, currentColor 12%, transparent);
+    box-shadow: none;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-toast-close svg {
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    margin: 0;
+  }
+
+  /* 65 본문 알림 */
+  /* 아이콘 칸 · 사이는 견본(HeroUI 기본 그대로 — 사이 16 · 아이콘 칸 안 여백 4 → 24 × 24) */
+  .kui-alert {
+    box-sizing: border-box;
+    min-width: 0;
+    align-items: flex-start;
+    gap: var(--kui-space-4);
+    padding: var(--kui-card-p);
+    border: 1px solid var(--border);
+    border-radius: var(--kui-card-r);
+    background: var(--surface);
+    box-shadow: none;
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-alert[data-tone="info"] {
+    --_kind: var(--info-foreground);
+  }
+  .kui-alert[data-tone="success"] {
+    --_kind: var(--success-soft-foreground);
+  }
+  .kui-alert[data-tone="warning"] {
+    --_kind: var(--warning-soft-foreground);
+  }
+  .kui-alert[data-tone="danger"] {
+    --_kind: var(--danger-soft-foreground);
+  }
+  .kui-alert-icon {
+    flex: none;
+    padding: var(--kui-space-1);
+    color: var(--_kind);
+  }
+  .kui-alert-content {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+  }
+  .kui-alert-title,
+  .kui-alert-description {
+    max-width: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-alert-title {
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+    color: var(--_kind);
+  }
+  .kui-alert-description {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kui-space-2) var(--kui-space-3);
+    max-width: 100%;
+    margin-top: var(--kui-space-2);
+  }
+  .kui-alert-list {
+    display: grid;
+    gap: var(--kui-space-1);
+    min-width: 0;
+    max-width: 100%;
+    margin: var(--kui-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--foreground);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-alert-rejects {
+    max-width: 100%;
+    border-radius: var(--kui-c-r);
+  }
+  .kui-alert-rejects:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-alert-rejects > .kui-button {
+    margin-top: var(--kui-space-2);
+  }
+  .kui-alert-reject {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--kui-space-3);
+  }
+  .kui-alert-reject > span {
+    min-width: 0;
+  }
+
+  /* 116 오류 요약 — 마우스로 제출해도 고리가 보인다(초점이 그리로 간 것을 알린다) */
+  .kui-error-summary {
+    border-radius: var(--kui-card-r);
+  }
+  .kui-error-summary:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-error-summary .kui-alert-list {
+    color: var(--muted);
+  }
+  /* 항목은 75 TextLink(tone inherit · isStandalone) — 크기 · 굵기는 목록 글(--x 400), 밑줄 띄움 2, 위아래 2 + 최소 24(견본 .es a) */
+  .kui-error-summary .kui-alert-list .kui-text-link {
+    padding-block: 2px;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+    text-underline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .kui-error-summary .kui-alert-list .kui-text-link:hover {
+      color: var(--foreground);
+    }
+  }
+
+  /* 66 명령 결과 자리 */
+  .kui-command-result {
+    border-radius: var(--kui-card-r);
+  }
+  .kui-command-result[data-empty] {
+    position: absolute;
+  }
+  .kui-command-result:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-command-result[data-empty]:focus {
+    outline: none;
+  }
+  .kui-command-warning {
+    display: flex;
+    gap: var(--kui-space-1);
+    margin: var(--kui-space-1) 0 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--warning-soft-foreground);
+  }
+  .kui-command-warning > svg {
+    margin-top: calc((var(--kui-x-lh) - var(--kui-space-3)) / 2);
+  }
+  .kui-command-warning > span {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* 배지 꼴이 한 줄 높이보다 큰 밀도(넉넉)에서도 밀지 않게 */
+  .kui-status-line {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: max(var(--kui-b-lh), var(--kui-ch-lh) + 2 * var(--kui-ch-py));
+    min-width: 0;
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* 67 빈 화면 · 68 block — 왼쪽 + 점선(6B) */
+  .kui-empty,
+  .kui-error[data-variant="block"] > .kui-error-in {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--kui-space-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--kui-space-5);
+    border: 1px dashed var(--empty-border);
+    border-radius: var(--kui-card-r);
+    text-align: start;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-empty > *,
+  .kui-error-in > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kui-empty-title,
+  .kui-error-title {
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+    color: var(--foreground);
+  }
+  .kui-empty-text,
+  .kui-error-text,
+  .kui-error-code,
+  .kui-error-overline {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .kui-empty-more {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-empty-actions,
+  .kui-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kui-space-2) var(--kui-space-3);
+  }
+  /* 표 안 — 표의 테두리와 겹쳐 두 줄로 보이지 않게 */
+  :is(td, th, [role="gridcell"], [role="rowheader"]) > .kui-empty {
+    border-color: transparent;
+    border-radius: 0;
+  }
+  .kui-empty[data-variant="line"] {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .kui-empty[data-variant="line"] > .kui-empty-title {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* 68 오류 — page는 가운데 한 장(4A) */
+  .kui-error {
+    container: kui / inline-size;
+    min-width: 0;
+  }
+  .kui-error-code,
+  .kui-error-overline {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 덧붙임은 제 상자 없이 한 장의 칸으로 — 비면 자리도 사이도 없음 */
+  .kui-error-more {
+    display: contents;
+  }
+  .kui-error[data-variant="page"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+    padding: calc(var(--kui-sec) * 2) var(--kui-gut);
+    background: var(--page, var(--background));
+  }
+  /* 셸 안(70 4A — 대런 어드민 result.tsx InlineResult 최소 420) */
+  .kui-error[data-variant="page"][data-in-shell] {
+    min-height: 420px;
+  }
+  .kui-error[data-variant="page"] > .kui-error-in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--kui-space-2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-error[data-variant="page"] .kui-error-code {
+    font-size: calc(var(--kui-t) * 4);
+    line-height: 1;
+    font-weight: var(--kui-weight-title);
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .kui-error[data-variant="page"] .kui-error-code + .kui-error-title {
+    margin-top: var(--kui-space-2);
+  }
+  .kui-error[data-variant="page"] .kui-error-text {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-error[data-variant="page"] .kui-error-actions {
+    justify-content: center;
+    gap: var(--kui-space-2);
+    margin-top: var(--kui-space-4);
+  }
+  @container kui (max-width: 480px) {
+    .kui-error[data-variant="page"] .kui-error-actions {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+    .kui-error[data-variant="page"] .kui-error-actions > * {
+      width: 100%;
+    }
+  }
+
+  /* 강제 색 — 그림자와 바탕이 사라져도 경계와 막대가 보인다(05 20-6) */
+  @media (forced-colors: active) {
+    .kui-toast[data-look="card"],
+    .kui-toast-pill {
+      border: 1px solid CanvasText;
+    }
+    .kui-toast-timer {
+      background: Highlight;
+    }
+  }
+}

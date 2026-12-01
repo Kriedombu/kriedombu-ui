@@ -1,0 +1,46 @@
+import { type ReactNode } from "react";
+import { type DomProps } from "../core/dom-props.ts";
+export type AddressValue = {
+    zip: string;
+    address: string;
+    detail: string;
+};
+export type Postcode = {
+    /** 잠긴 칸에 초점이 오면 — 창을 미리 불러 둔다 */
+    preload?: () => void;
+    /** 창이 뜨면 이행, 불러오지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
+    open: (done: (zip: string, address: string) => void, closed: () => void) => Promise<void>;
+};
+export type AddressFieldsProps = DomProps & {
+    value?: AddressValue;
+    defaultValue?: AddressValue;
+    onChange?: (v: AddressValue) => void;
+    postcode: Postcode;
+    /** false(회사 주소) — 주소 칸은 눌러도 열리지 않고 Tab에서 빠진다 */
+    addressOpensSearch?: boolean;
+    errors?: {
+        zip?: ReactNode;
+        address?: ReactNode;
+        detail?: ReactNode;
+    };
+    /** 폼 이름 */
+    names?: {
+        zip: string;
+        address: string;
+        detail: string;
+    };
+    form?: string;
+    /** 주소 칸의 이름표(회사 꼴은 앱의 글) */
+    addressLabel?: string;
+    /** 길이 상한 — 앱 */
+    maxLengths?: {
+        address?: number;
+        detail?: number;
+    };
+    isRequired?: boolean;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** 저장 중 — 모양 그대로, 창이 열리지 않는다 */
+    isPending?: boolean;
+};
+export declare function AddressFields({ value: controlled, defaultValue, onChange, postcode, addressOpensSearch, errors, names, form, addressLabel, maxLengths, isRequired, isDisabled, isReadOnly, isPending, ...rest }: AddressFieldsProps): import("react").JSX.Element;

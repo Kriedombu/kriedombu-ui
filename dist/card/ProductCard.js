@@ -1,0 +1,28 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+// 50 ProductCard — 상품 카드(명세 40의 50 · 05 40-4 · 40-5 · 40-6)
+// 사진과 품목 정보는 링크 하나, 값 · 배지 · 동작은 링크 밖. 배지는 사진 안 오른쪽 위(W2 판정 2) · 모두 바탕 있는 티켓 —
+//   69 StatusBadge는 제 톤, 글만 넘긴 표시는 무채 티켓(card.css · W2 D2 50)
+// 꼴 둘(W2 판정 4-3) — 둘 다 옅은 테두리(separator · --kui-card-r · 바탕 surface · 올림은 선이 border).
+//   flush 사진은 위 끝까지 · 안쪽 여백은 글 쪽만(기본 — 판정 2A의 「테두리 · 안 여백 없음」에 가장 가까움: 사진이 카드 폭을 다 쓰고 글 줄의 자리가 그대로)
+//   inset 안쪽 여백 둘레 · 사진도 안쪽. 94 CardGrid 안에서는 격자의 cardVariant를 따른다(격자 틈이 꼴과 함께 정해짐)
+// 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
+// 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
+import { useId } from "react";
+import { AppLink } from "../behavior/aria-router.js";
+import { domProps } from "../core/dom-props.js";
+import { Photo } from "../photo/Photo.js";
+import { Truncate } from "../text/Truncate.js";
+import { useGridCardVariant } from "./card-variant.js";
+export function ProductCard({ href, name, headingLevel = 3, photo, code, spec, badges, price, action, variant, ...rest }) {
+    const badgeId = useId();
+    const fromGrid = useGridCardVariant();
+    if (process.env.NODE_ENV !== "production" &&
+        variant &&
+        fromGrid &&
+        variant !== fromGrid)
+        console.warn(`ProductCard: 꼴 「${variant}」이 격자 꼴 「${fromGrid}」과 다릅니다 — 격자 안에서는 CardGrid cardVariant로 고릅니다(격자 틈이 꼴을 따름)`);
+    const shape = variant ?? fromGrid ?? "flush";
+    const Heading = `h${headingLevel}`;
+    return (_jsxs("article", { ...domProps(rest), "data-slot": "product-card", "data-variant": shape, className: "kui-product", children: [_jsxs(AppLink, { href: href, "aria-label": name, "aria-describedby": badges ? badgeId : undefined, className: "kui-product-link", "data-slot": "product-link", children: [_jsx(Photo, { src: photo.src, alt: "", ratio: photo.ratio, fit: photo.fit, loading: photo.loading, isPriority: photo.isPriority, fallbackIcon: photo.fallbackIcon }), _jsxs("div", { className: "kui-product-info", children: [code && _jsx("span", { className: "kui-product-sub", children: code }), _jsx(Heading, { className: "kui-product-name", children: _jsx(Truncate, { lines: 2, isFocusable: false, children: name }) }), spec && _jsx("span", { className: "kui-product-sub", children: spec })] })] }), _jsxs("div", { className: "kui-product-buy", "data-slot": "product-buy", children: [_jsx("div", { id: badgeId, className: "kui-product-badges", children: badges }), price && _jsx("div", { className: "kui-product-price", children: price }), action] })] }));
+}

@@ -1,0 +1,39 @@
+"use client";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { ChevronLeft } from "lucide-react";
+import { Button as AriaButton } from "react-aria-components";
+// 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 문맥. @react-aria/utils는 react-aria를 따로 의존해
+//   범위 안 새 판이 한 벌 더 들어오면 문맥이 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
+import { useRouter } from "react-aria/private/utils/openLink";
+import { AppLink } from "../behavior/aria-router.js";
+import { useCopy } from "../copy/copy-context.js";
+import { domProps } from "../core/dom-props.js";
+import { Button } from "./Button.js";
+import { ButtonLink } from "./ButtonLink.js";
+const NO_KEYS = {
+    metaKey: false,
+    ctrlKey: false,
+    altKey: false,
+    shiftKey: false,
+};
+export function BackButton({ href, fallbackHref = "/", label, variant = "ghost", ...rest }) {
+    const copy = useCopy();
+    const router = useRouter();
+    const text = label ?? copy.back.label;
+    const common = { ...domProps(rest), "data-slot": "back-button" };
+    const icon = _jsx(ChevronLeft, { size: 16, "data-icon": "chevron-x" });
+    const go = () => {
+        if (history.length > 1)
+            return history.back();
+        if (router.isNative)
+            return location.assign(fallbackHref);
+        const a = document.createElement("a");
+        a.href = fallbackHref;
+        router.open(a, NO_KEYS, fallbackHref, undefined);
+    };
+    if (variant === "link") {
+        const inner = (_jsxs(_Fragment, { children: [_jsx(ChevronLeft, { size: 16, "aria-hidden": "true" }), _jsx("span", { className: "kui-label", children: text })] }));
+        return href ? (_jsx(AppLink, { ...common, className: "kui-back-link", href: href, children: inner })) : (_jsx(AriaButton, { ...common, className: "kui-back-link", onPress: go, children: inner }));
+    }
+    return href ? (_jsx(ButtonLink, { ...common, variant: variant, href: href, startIcon: icon, children: text })) : (_jsx(Button, { ...common, variant: variant, startIcon: icon, onPress: go, children: text }));
+}

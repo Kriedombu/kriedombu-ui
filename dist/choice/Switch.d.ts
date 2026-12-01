@@ -1,0 +1,19 @@
+import type { ReactNode } from "react";
+import { type DomProps } from "../core/dom-props.ts";
+export type SwitchProps = DomProps & {
+    /** 켜짐과 꺼짐이 같은 글(「알림 받기」) */
+    children: ReactNode;
+    isSelected?: boolean;
+    defaultSelected?: boolean;
+    /** 즉시 적용 — 여기서 서버를 부르고, 실패하면 앱이 값을 되돌린다 */
+    onChange?: (isSelected: boolean) => void;
+    description?: ReactNode;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    /** 응답을 기다리는 동안 잠근다 — 흐리지 않고 다시 눌러도 나가지 않는다 */
+    isPending?: boolean;
+    name?: string;
+    form?: string;
+    value?: string;
+};
+export declare function Switch({ children, isSelected, defaultSelected, onChange, description, isDisabled, isReadOnly, isPending, name, form, value, ...rest }: SwitchProps): import("react").JSX.Element;

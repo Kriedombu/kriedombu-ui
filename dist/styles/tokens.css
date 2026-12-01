@@ -1,0 +1,221 @@
+/* 만들어진 파일 — 원본은 components/tokens/source.mjs, 만드는 법은 pnpm tokens:build */
+@layer kriedombu.tokens {
+  :root {
+    --kui-z-sticky: 30;
+    --kui-z-header: 40;
+    --kui-z-progress: 50;
+    --kui-page-max: 1200px;
+    --kui-wide-max: 880px;
+    --kui-text-max: 688px;
+    --kui-form-max: 448px;
+    --kui-prose-max: 640px;
+    --kui-weight-title: 700;
+    --kui-weight-strong: 600;
+    --kui-weight-control: 500;
+    --kui-space-1: 4px;
+    --kui-space-2: 8px;
+    --kui-space-3: 12px;
+    --kui-space-4: 16px;
+    --kui-space-5: 24px;
+    --kui-space-6: 32px;
+    --kui-space-7: 40px;
+    --kui-space-8: 48px;
+    --kui-space-9: 64px;
+    --kui-motion-fast-01: 100ms;
+    --kui-motion-fast-02: 120ms;
+    --kui-motion-moderate-01: 150ms;
+    --kui-motion-moderate-02: 200ms;
+    --kui-motion-slow-01: 300ms;
+    --kui-motion-slow-02: 420ms;
+    --kui-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --kui-ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --kui-ease-out-css: cubic-bezier(0, 0, 0.58, 1);
+    --kui-ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --kui-header-h: 4rem;
+    --kui-float-h: 0px;
+    --kui-top-h: 0px;
+    --kui-toast-h: 0px;
+    --kui-screen-h: 100vh;
+  }
+  @supports (height: 100dvh) {
+    :root {
+      --kui-screen-h: 100dvh;
+    }
+  }
+  :root,
+  [data-density="compact"] {
+    --kui-c-h: 32px;
+    --kui-c-h-sm: 28px;
+    --kui-c-fs: 14px;
+    --kui-c-lh: 20px;
+    --kui-c-px: 12px;
+    --kui-c-px-sm: 10px;
+    --kui-c-g: 8px;
+    --kui-i-h: 32px;
+    --kui-i-fs: 14px;
+    --kui-i-lh: 20px;
+    --kui-i-px: 8px;
+    --kui-t: 20px;
+    --kui-t-lh: 28px;
+    --kui-s: 16px;
+    --kui-s-lh: 24px;
+    --kui-b: 14px;
+    --kui-b-lh: 20px;
+    --kui-x: 12px;
+    --kui-x-lh: 16px;
+    --kui-card-p: 12px;
+    --kui-row-h: 36px;
+    --kui-row-py: 8px;
+    --kui-row-px: 8px;
+    --kui-row-fs: 14px;
+    --kui-row-lh: 20px;
+    --kui-ch-fs: 12px;
+    --kui-ch-lh: 16px;
+    --kui-ch-py: 2px;
+    --kui-ch-px: 6px;
+    --kui-k: 12px;
+    --kui-sec: 24px;
+    --kui-gut: 16px;
+    --kui-dlg: 16px;
+    --kui-c-r: 4px;
+    --kui-i-r: 4px;
+    --kui-card-r: 8px;
+    --kui-ch-r: 3px;
+    --kui-dlg-r: 8px;
+  }
+  [data-density="regular"] {
+    --kui-c-h: 40px;
+    --kui-c-h-sm: 32px;
+    --kui-c-fs: 16px;
+    --kui-c-lh: 24px;
+    --kui-c-px: 16px;
+    --kui-c-px-sm: 12px;
+    --kui-c-g: 12px;
+    --kui-i-h: 40px;
+    --kui-i-fs: 16px;
+    --kui-i-lh: 24px;
+    --kui-i-px: 12px;
+    --kui-t: 24px;
+    --kui-t-lh: 30px;
+    --kui-s: 18px;
+    --kui-s-lh: 26px;
+    --kui-b: 16px;
+    --kui-b-lh: 24px;
+    --kui-x: 14px;
+    --kui-x-lh: 20px;
+    --kui-card-p: 16px;
+    --kui-row-h: 44px;
+    --kui-row-py: 12px;
+    --kui-row-px: 12px;
+    --kui-row-fs: 14px;
+    --kui-row-lh: 20px;
+    --kui-ch-fs: 12px;
+    --kui-ch-lh: 16px;
+    --kui-ch-py: 4px;
+    --kui-ch-px: 8px;
+    --kui-k: 12px;
+    --kui-sec: 32px;
+    --kui-gut: 16px;
+    --kui-dlg: 24px;
+    --kui-c-r: 6px;
+    --kui-i-r: 6px;
+    --kui-card-r: 8px;
+    --kui-ch-r: 4px;
+    --kui-dlg-r: 12px;
+  }
+  [data-density="roomy"] {
+    --kui-c-h: 48px;
+    --kui-c-h-sm: 40px;
+    --kui-c-fs: 18px;
+    --kui-c-lh: 26px;
+    --kui-c-px: 24px;
+    --kui-c-px-sm: 16px;
+    --kui-c-g: 12px;
+    --kui-i-h: 48px;
+    --kui-i-fs: 16px;
+    --kui-i-lh: 24px;
+    --kui-i-px: 12px;
+    --kui-t: 28px;
+    --kui-t-lh: 36px;
+    --kui-s: 20px;
+    --kui-s-lh: 28px;
+    --kui-b: 16px;
+    --kui-b-lh: 24px;
+    --kui-x: 14px;
+    --kui-x-lh: 20px;
+    --kui-card-p: 24px;
+    --kui-row-h: 48px;
+    --kui-row-py: 12px;
+    --kui-row-px: 16px;
+    --kui-row-fs: 16px;
+    --kui-row-lh: 24px;
+    --kui-ch-fs: 14px;
+    --kui-ch-lh: 20px;
+    --kui-ch-py: 4px;
+    --kui-ch-px: 10px;
+    --kui-k: 16px;
+    --kui-sec: 40px;
+    --kui-gut: 16px;
+    --kui-dlg: 32px;
+    --kui-c-r: 8px;
+    --kui-i-r: 6px;
+    --kui-card-r: 12px;
+    --kui-ch-r: 4px;
+    --kui-dlg-r: 12px;
+  }
+  [data-radius="up"],
+  [data-density="compact"][data-radius="up"],
+  [data-density="compact"] [data-radius="up"],
+  [data-radius="up"] [data-density="compact"] {
+    --kui-c-r: 6px;
+    --kui-i-r: 6px;
+    --kui-card-r: 12px;
+    --kui-ch-r: 4px;
+    --kui-dlg-r: 12px;
+  }
+  [data-density="regular"][data-radius="up"],
+  [data-density="regular"] [data-radius="up"],
+  [data-radius="up"] [data-density="regular"] {
+    --kui-c-r: 8px;
+    --kui-i-r: 8px;
+    --kui-card-r: 12px;
+    --kui-ch-r: 6px;
+    --kui-dlg-r: 16px;
+  }
+  [data-density="roomy"][data-radius="up"],
+  [data-density="roomy"] [data-radius="up"],
+  [data-radius="up"] [data-density="roomy"] {
+    --kui-c-r: 12px;
+    --kui-i-r: 8px;
+    --kui-card-r: 16px;
+    --kui-ch-r: 6px;
+    --kui-dlg-r: 16px;
+  }
+  [data-density="compact"][data-radius="base"],
+  [data-density="compact"] [data-radius="base"],
+  [data-radius="up"] [data-density="compact"][data-radius="base"] {
+    --kui-c-r: 4px;
+    --kui-i-r: 4px;
+    --kui-card-r: 8px;
+    --kui-ch-r: 3px;
+    --kui-dlg-r: 8px;
+  }
+  [data-density="regular"][data-radius="base"],
+  [data-density="regular"] [data-radius="base"],
+  [data-radius="up"] [data-density="regular"][data-radius="base"] {
+    --kui-c-r: 6px;
+    --kui-i-r: 6px;
+    --kui-card-r: 8px;
+    --kui-ch-r: 4px;
+    --kui-dlg-r: 12px;
+  }
+  [data-density="roomy"][data-radius="base"],
+  [data-density="roomy"] [data-radius="base"],
+  [data-radius="up"] [data-density="roomy"][data-radius="base"] {
+    --kui-c-r: 8px;
+    --kui-i-r: 6px;
+    --kui-card-r: 12px;
+    --kui-ch-r: 4px;
+    --kui-dlg-r: 12px;
+  }
+}

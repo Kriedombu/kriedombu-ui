@@ -1,0 +1,20 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+// 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
+// 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
+// 서버 컴포넌트에서도 그린다
+import { Children } from "react";
+import { ProductCardVariantScope, } from "../card/card-variant.js";
+import { domProps } from "../core/dom-props.js";
+/** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
+export function CardGrid({ size = "md", cardVariant = "flush", children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest), "data-slot": "card-grid", "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, children: _jsx(ProductCardVariantScope, { value: cardVariant, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
+}
+/** 같은 폭 두세 칸 — 좁으면 한 열 */
+export function Columns({ count = 2, kind = "panel", children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest), "data-slot": "columns", "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, children: children }) }));
+}
+/** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
+export function Split({ layout = "aside", asideWidth = 320, children, ...rest }) {
+    const cells = Children.toArray(children);
+    return (_jsx("div", { ...domProps(rest), "data-slot": "split", "data-layout": layout, className: "kui-grid-box", children: _jsx("div", { className: "kui-split", "data-layout": layout, "data-aside": asideWidth, "data-single": cells.length < 2 ? "" : undefined, children: cells.map((c, i) => (_jsx("div", { className: "kui-split-cell", children: c }, i))) }) }));
+}

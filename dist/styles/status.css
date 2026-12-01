@@ -1,0 +1,371 @@
+@layer kriedombu.components {
+  /* 69 상태 배지 · 꼬리표 — 표 밖에서는 부모보다 길 때만 줄을 바꾼다(05 50-20) */
+  .kui-badge {
+    --chip-bg: var(--default-soft);
+    --chip-fg: var(--default-soft-foreground);
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+    gap: var(--kui-space-1);
+    padding: var(--kui-ch-py) var(--kui-ch-px);
+    border-radius: var(--kui-ch-r);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-size: var(--kui-ch-fs);
+    line-height: var(--kui-ch-lh);
+    font-weight: var(--kui-weight-control);
+    text-align: start;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-badge[data-tone="info"] {
+    --chip-bg: var(--info-soft);
+    --chip-fg: var(--info-foreground);
+  }
+  .kui-badge[data-tone="success"] {
+    --chip-bg: var(--success-soft);
+    --chip-fg: var(--success-soft-foreground);
+  }
+  .kui-badge[data-tone="warning"] {
+    --chip-bg: var(--warning-soft);
+    --chip-fg: var(--warning-soft-foreground);
+  }
+  .kui-badge[data-tone="danger"] {
+    --chip-bg: var(--danger-soft);
+    --chip-fg: var(--danger-soft-foreground);
+  }
+  .kui-badge > svg {
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
+    flex: none;
+  }
+  /* 느낌표 · i는 좁은 상자 — 폭은 viewBox 비율(높이 12 → 7 · 양옆 약 2.5). W2 판정 3 · 50 69 */
+  .kui-badge > svg.kui-status-icon[data-narrow] {
+    width: auto;
+  }
+  .kui-badge-label {
+    min-width: 0;
+    padding: 0;
+  }
+  .kui-tag {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+    min-height: 20px;
+    padding-inline: var(--kui-ch-px);
+    border-radius: var(--kui-ch-r);
+    background: var(--surface-secondary);
+    color: var(--foreground);
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :is(td, th, [role="gridcell"], [role="rowheader"])
+    :is(.kui-badge, .kui-tag, .kui-due) {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  /* 70 수 배지 — 어디서나 둥글고 폭이 늘면 알약 */
+  .kui-count {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: none;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: var(--kui-space-1);
+    border-radius: 10px;
+    background: var(--action);
+    color: var(--action-foreground);
+    font-size: var(--kui-space-3);
+    line-height: var(--kui-space-4);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .kui-count-anchor {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+  }
+  /* 아이콘(20) 오른쪽 위로 6 나간다 — 수가 길어지면 왼쪽으로 늘어 옆 단추를 덮지 않는다(견본 부품.css 451) */
+  .kui-count[data-placement="overlap"] {
+    position: absolute;
+    inset-block-start: calc(50% - var(--kui-space-4));
+    inset-inline-end: calc(50% - var(--kui-space-4));
+    min-width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    font-size: 11px;
+    font-weight: var(--kui-weight-strong);
+    pointer-events: none;
+    /* 바탕색 2px 고리 — 아이콘 · 감싼 단추의 바탕과 배지를 가른다(W2 D2 70 · Ant Design badge 0 0 0 lineWidth colorBorderBg). 그림자라 크기 변화 0 */
+    box-shadow: 0 0 0 2px var(--background);
+  }
+
+  /* 71 뼈대 */
+  .kui-skeleton {
+    box-sizing: border-box;
+    max-width: 100%;
+    height: var(--kui-b-lh);
+    border-radius: var(--kui-space-1);
+    background: var(--default);
+    animation: kui-skeleton 1s ease-in-out infinite alternate;
+  }
+  .kui-skeleton[data-shape="box"] {
+    height: 100%;
+  }
+  .kui-skeleton[data-shape="circle"] {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .kui-skeleton-lines,
+  .kui-skeleton-body {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kui-skeleton-group {
+    position: relative;
+    min-width: 0;
+  }
+  @keyframes kui-skeleton {
+    to {
+      opacity: 0.5;
+    }
+  }
+
+  /* 72 이동 막대 */
+  .kui-nav-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--kui-z-progress);
+    height: var(--kui-space-1);
+    overflow: hidden;
+    background: var(--lite);
+    pointer-events: none;
+  }
+  .kui-nav-progress-bar {
+    display: block;
+    width: 33.34%;
+    height: 100%;
+    background: var(--foreground);
+    animation: kui-flow 1.1s ease-in-out infinite;
+  }
+  @keyframes kui-flow {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
+  /* 72 진행 막대 · 73 정도 막대 */
+  .kui-progress {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
+    grid-template-areas: "label output" "track track";
+    align-items: end;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-progress-label {
+    grid-area: label;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: 400;
+    color: var(--foreground);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-progress-value {
+    grid-area: output;
+    min-width: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-progress-track {
+    grid-area: track;
+    position: relative;
+    box-sizing: border-box;
+    height: var(--kui-space-2);
+    border-radius: var(--kui-space-1);
+    background: var(--default);
+    overflow: hidden;
+  }
+  .kui-progress-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    height: 100%;
+    border-radius: var(--kui-space-1);
+    background: var(--action);
+  }
+  .kui-progress[data-size="sm"] .kui-progress-track {
+    height: var(--kui-space-1);
+    border-radius: 2px;
+  }
+  .kui-progress[data-size="sm"] .kui-progress-fill {
+    border-radius: 2px;
+  }
+  .kui-progress[data-label="hidden"] {
+    gap: 0;
+  }
+  .kui-progress:not([aria-valuenow]) .kui-progress-fill {
+    width: 33.34%;
+    animation: kui-flow 1.1s ease-in-out infinite;
+  }
+  /* 73 차오름 — 값이 바뀔 때 · 처음 그려질 때 0.3초(HeroUI meter의 width 300ms · ease-out과 같게 · W2 D2 73). 움직임 줄이기면 없음 */
+  .kui-meter .kui-progress-fill {
+    transition: width var(--kui-motion-slow-01) var(--kui-ease-out);
+    animation: kui-meter-fill var(--kui-motion-slow-01) var(--kui-ease-out);
+  }
+  @keyframes kui-meter-fill {
+    from {
+      width: 0;
+    }
+  }
+  .kui-meter[data-tone="warning"] .kui-progress-fill {
+    background: var(--warning);
+  }
+  .kui-meter[data-tone="danger"] .kui-progress-fill {
+    background: var(--danger);
+  }
+  .kui-busy-note {
+    display: grid;
+    justify-items: start;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-busy-note-text {
+    display: grid;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-busy-note-title {
+    display: flex;
+    gap: var(--kui-space-2);
+    margin: 0;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+  }
+  .kui-busy-note-title > .kui-busy-dot {
+    margin-top: calc((var(--kui-b-lh) - var(--kui-space-4)) / 2);
+  }
+  .kui-busy-note-note {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .kui-busy-note-title > span:last-child,
+  .kui-busy-note-note {
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-busy-note-time {
+    white-space: pre-wrap;
+  }
+
+  /* 74 됨 · 안 됨 · 남은 날 */
+  .kui-mark {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--kui-space-1);
+    max-width: 100%;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-mark[data-on] {
+    color: var(--foreground);
+  }
+  .kui-mark > span {
+    min-width: 0;
+  }
+  .kui-mark > svg {
+    margin-top: calc((var(--kui-b-lh) - var(--kui-space-4)) / 2);
+  }
+  .kui-due {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-1);
+    max-width: 100%;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-due > svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .kui-due > span {
+    min-width: 0;
+  }
+  .kui-due[data-tone="today"] {
+    color: var(--warning-soft-foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-due[data-tone="over"] {
+    color: var(--danger);
+    font-weight: var(--kui-weight-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kui-skeleton {
+      animation: none;
+    }
+    .kui-meter .kui-progress-fill {
+      animation: none;
+      transition: none;
+    }
+    .kui-nav-progress-bar,
+    .kui-progress:not([aria-valuenow]) .kui-progress-fill {
+      width: 100%;
+      opacity: 0.6;
+      animation: none;
+    }
+  }
+  /* 강제 색(05 20-6) — 테두리는 남고 채움은 Highlight */
+  @media (forced-colors: active) {
+    .kui-badge,
+    .kui-tag,
+    .kui-count,
+    .kui-skeleton,
+    .kui-progress-track {
+      border: 1px solid CanvasText;
+    }
+    .kui-nav-progress {
+      border-bottom: 1px solid CanvasText;
+    }
+    .kui-nav-progress-bar,
+    .kui-progress-fill,
+    .kui-meter[data-tone] .kui-progress-fill {
+      background: Highlight;
+    }
+  }
+}

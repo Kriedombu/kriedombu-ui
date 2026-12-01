@@ -1,0 +1,22 @@
+// 폼 공통(명세 105 · 20의 0-5) — 값 읽기와 첫 오류 칸 초점
+/** 폼의 글 값 — 앞뒤 빈칸을 뗀다 */
+export function fieldsOf(form) {
+    const data = new FormData(form);
+    return (name) => {
+        const v = data.get(name);
+        return typeof v === "string" ? v.trim() : "";
+    };
+}
+const FOCUSABLE = 'input:not([type="hidden"]):not(:disabled),textarea:not(:disabled),select:not(:disabled),button:not(:disabled),[tabindex]:not([tabindex="-1"])';
+/** DOM 순서로 첫 오류 칸에 초점 — 있으면 true. 칸의 [data-focus-target]이 먼저다 */
+export function focusFirstError(form) {
+    const field = form?.querySelector('[data-invalid="true"][data-slot], [data-invalid=""][data-slot]');
+    if (!field)
+        return false;
+    const el = field.querySelector("[data-focus-target]") ??
+        (field.matches("[data-focus-target]")
+            ? field
+            : field.querySelector(FOCUSABLE));
+    el?.focus();
+    return Boolean(el);
+}

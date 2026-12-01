@@ -1,0 +1,972 @@
+@layer kriedombu.components {
+  /* 이동(명세 60의 75-82 · 120). 셸 막대의 폭은 셸을 감싼 칸(Shell — 컨테이너 kui-shell)으로 잰다(05 60·70-2 · 3) */
+  .kui-shell {
+    container: kui-shell / inline-size;
+    min-width: 0;
+  }
+
+  /* 75 글 링크 — text --b 600 띄움 4 · cell 둘레 글 500 띄움 3 한 줄 말줄임 · sub --x 줄 24 띄움 2 */
+  .kui-text-link {
+    color: var(--link);
+    text-decoration-line: underline;
+    border-radius: 2px;
+  }
+  .kui-text-link[data-tone="inherit"] {
+    color: inherit;
+  }
+  .kui-text-link[data-variant="text"] {
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+    text-underline-offset: var(--kui-space-1);
+  }
+  .kui-text-link[data-variant="cell"] {
+    display: inline-block;
+    max-width: min(18rem, 100%);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-weight: var(--kui-weight-control);
+    font-variant-numeric: tabular-nums;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  }
+  /* 표 칸에 혼자 선 링크 — 눌리는 자리는 24, 줄 높이는 그대로(위아래 여백을 음수 바깥 여백으로 되돌림) */
+  .kui-text-link[data-variant="cell"] {
+    padding-block: max(0px, calc((var(--kui-space-5) - 1lh) / 2));
+    margin-block: calc(max(0px, calc((var(--kui-space-5) - 1lh) / 2)) * -1);
+  }
+  .kui-text-link[data-variant="cell"]:hover {
+    text-decoration-color: currentColor;
+  }
+  .kui-text-link[data-variant="sub"] {
+    font-size: var(--kui-x);
+    line-height: var(--kui-space-5);
+    white-space: nowrap;
+    text-underline-offset: 2px;
+  }
+  /* 혼자 선 링크 — 눌리는 높이 24(글 줄이 24보다 낮으면 위아래로 채운다) */
+  .kui-text-link[data-standalone] {
+    display: inline-block;
+    min-width: 24px;
+    min-height: 24px;
+    text-align: center;
+    padding-block: max(0px, calc((var(--kui-space-5) - 1lh) / 2));
+    box-sizing: border-box;
+  }
+  .kui-text-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .kui-text-link[data-variant="cell"]:focus-visible {
+    outline-offset: -1px;
+  }
+  .kui-text-link-icon {
+    display: inline;
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+    margin-inline-start: var(--kui-space-1);
+    vertical-align: calc(-1 * var(--kui-space-1));
+  }
+
+  /* 76 현재 위치 — page --x 흐린 글 · 사이 8 · 줄바꿈, bar --b · 사이 6 · 줄바꿈 없음 · 마지막 칸만 줄어 말줄임 */
+  .kui-breadcrumb {
+    min-width: 0;
+  }
+  .kui-breadcrumb .kui-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-breadcrumb .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .kui-breadcrumb .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: var(--kui-ch-r);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-weight: 400;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  /* 굵기: page는 견본 76 .crumb의 400, bar는 HeroUI Breadcrumbs 기본 500(견본 76r) */
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__link {
+    font-weight: var(--kui-weight-control);
+  }
+  .kui-breadcrumb .breadcrumbs__link[data-current="true"] {
+    color: var(--foreground);
+  }
+  .kui-breadcrumb .breadcrumbs__link[data-focus-visible="true"],
+  .kui-breadcrumb .breadcrumbs__link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-breadcrumb .breadcrumbs__separator {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+  }
+  .kui-breadcrumb[data-placement="bar"] {
+    flex: 1 1 auto;
+  }
+  .kui-breadcrumb[data-placement="bar"] .kui-crumbs {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item {
+    flex: none;
+    gap: var(--kui-space-1);
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__link {
+    justify-content: center;
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    overflow-wrap: normal;
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__item:last-child > * {
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .kui-breadcrumb[data-placement="bar"] .kui-crumb-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-breadcrumb[data-placement="bar"]
+    .breadcrumbs__link[data-current="true"] {
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-breadcrumb[data-placement="bar"] .breadcrumbs__separator {
+    width: var(--kui-space-3);
+    height: var(--kui-space-3);
+  }
+
+  /* 77 탭 — 높이 --c-h · 글 --b · 좌우 --i-px. 상자 = 바탕 --default 위 흰 칸(segment), 밑줄 = 1px --separator · 고른 줄 2px 본문색 */
+  .kui-tab-list {
+    border-radius: var(--kui-c-r);
+    padding: 2px;
+    background: var(--default);
+  }
+  /* 폭은 HeroUI 기본(w-full — 줄 폭을 고르게 나눔, 넘치면 글 폭에서 멈추고 줄이 96 안에서 넘어감) — 견본 77 그대로 */
+  .kui-tab {
+    height: var(--kui-c-h);
+    padding-inline: var(--kui-i-px);
+    border-radius: calc(var(--kui-c-r) - 2px);
+    color: var(--muted);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-control);
+    white-space: nowrap;
+    opacity: 1;
+    transform: none !important;
+  }
+  .kui-tab:hover,
+  .kui-tab[data-hovered="true"],
+  .kui-tab[data-selected="true"] {
+    color: var(--foreground);
+    opacity: 1;
+  }
+  .kui-tab[data-disabled="true"] {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+  .kui-tab[data-focus-visible="true"],
+  .kui-tab:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-tab-indicator {
+    border-radius: calc(var(--kui-c-r) - 2px);
+    background: var(--segment);
+  }
+  /* 붙기 전에는 표시가 없다 — 고른 탭이 같은 칸을 스스로 칠한다 */
+  .kui-tabs:not([data-ready]) .kui-tab[data-selected="true"] {
+    background: var(--segment);
+  }
+  .kui-tab-panel {
+    padding-inline: 0;
+  }
+  .kui-tab-panel[data-focus-visible="true"],
+  .kui-tab-panel:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab-list {
+    padding: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--separator);
+    background: none;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab {
+    border-radius: 0;
+  }
+  .kui-tabs[data-variant="underline"] .kui-tab-indicator {
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+  }
+  .kui-tabs[data-variant="underline"]:not([data-ready])
+    .kui-tab[data-selected="true"] {
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+  }
+
+  @media (forced-colors: active) {
+    .kui-tab {
+      border: 2px solid transparent;
+    }
+    .kui-tab[data-selected="true"] {
+      border-color: Highlight;
+    }
+  }
+
+  /* 78 페이지 안 바로가기 — 사이 8 · 줄바꿈 */
+  .kui-anchor-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kui-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* 78 세로 — 옆 칸 목차(한 페이지 설명 D4-1 · Carbon 문서 셸 왼쪽 목차 꼴). 한 줄에 하나 · 줄 사이 4 · 줄 안 8/12 · 글은 본문 색 · 밑줄 없음.
+     지금 구역(aria-current="location")은 81 옆 메뉴의 지금 위치와 같은 역할 — 바탕 nav-active · 글 accent-soft-foreground(--link는
+     nav-active 위 4.39로 AA에 못 미침 — 81과 같은 까닭) · 왼쪽 띠 2 accent(81 띠와 같은 폭) */
+  .kui-anchor-nav[data-orientation="vertical"] .kui-anchor-list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--kui-space-1);
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link {
+    display: block;
+    padding: var(--kui-space-2) var(--kui-space-3);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-weight: var(--kui-weight-control);
+    text-decoration-line: none;
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link:hover {
+    background: var(--hover);
+  }
+  .kui-anchor-nav[data-orientation="vertical"] .kui-text-link:focus-visible {
+    outline-offset: -2px;
+  }
+  .kui-anchor-nav[data-orientation="vertical"]
+    .kui-text-link[aria-current="location"] {
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  @media (forced-colors: active) {
+    .kui-anchor-nav[data-orientation="vertical"]
+      .kui-text-link[aria-current="location"] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
+
+  /* 79 단계 표시 — 막대 4 · 모서리 2, 이름까지 8, 이름 --x 최소 24. 지금 단계는 자르지 않고 제 글 폭까지 넓어진다 */
+  .kui-stepper {
+    container: kui-stepper / inline-size;
+    display: flex;
+    gap: var(--kui-space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* 지금 단계는 제 글 폭보다 좁아지지 않는다 — 다만 그 글이 단계 줄보다 길면 줄 폭에서 줄을 바꾼다(가로 넘침 0) */
+  .kui-step[data-current] {
+    min-width: auto;
+  }
+  /* 막대 = 바탕(--lite) 위의 채움(::after). 다음 · 이전으로 갈 때 채움이 시작 쪽에서 늘고 줆 0.3초(73 Meter와 같은 값 · --ease-out ·
+     W2 D2 79) · 처음 그림은 움직이지 않음 · 움직임 줄이기면 바로 */
+  .kui-step-bar {
+    position: relative;
+    display: block;
+    height: var(--kui-space-1);
+    border-radius: 2px;
+    background: var(--lite);
+    overflow: hidden;
+  }
+  .kui-step-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--foreground);
+    transform-origin: left center;
+    scale: 0 1;
+    transition: scale var(--kui-motion-slow-01) var(--kui-ease-out);
+  }
+  .kui-step-bar:dir(rtl)::after {
+    transform-origin: right center;
+  }
+  .kui-step[data-state="done"] .kui-step-bar::after,
+  .kui-step[data-state="now"] .kui-step-bar::after,
+  .kui-step[data-state="error"] .kui-step-bar::after {
+    scale: 1;
+  }
+  .kui-step[data-state="error"] .kui-step-bar::after {
+    background: var(--danger);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-step-bar::after {
+      transition: none;
+    }
+  }
+  .kui-step-name {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-space-1);
+    min-width: 0;
+    min-height: 24px;
+    margin-top: var(--kui-space-2);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+  }
+  .kui-step[data-state="done"] .kui-step-name,
+  .kui-step[data-state="error"] .kui-step-name {
+    color: var(--foreground);
+  }
+  .kui-step[data-state="now"] .kui-step-name,
+  .kui-step[data-current] .kui-step-name {
+    color: var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-step-name .kui-truncate {
+    flex: 0 1 auto;
+  }
+  .kui-step-now {
+    display: inline-block;
+    width: max-content;
+    max-width: calc(100cqw - var(--kui-space-5));
+    overflow-wrap: anywhere;
+  }
+  .kui-step-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--kui-space-1);
+  }
+  .kui-step-link:hover .kui-truncate {
+    text-decoration-line: underline;
+  }
+  .kui-step-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .kui-step-bar {
+      height: 0;
+      border-top: var(--kui-space-1) solid CanvasText;
+      background: none;
+    }
+    .kui-step-bar::after {
+      display: none;
+    }
+    .kui-step[data-state="todo"] .kui-step-bar {
+      border-top-color: GrayText;
+    }
+  }
+
+  /* 80 위 이동 막대 — 안쪽 높이 --c-h + --gut + --k(촘촘 60), 내리면 --c-h + --k(44). 200ms.
+     아래 1px separator 선은 내리기 전에도 늘(W2 판정 3-3 — 앞은 평소 투명 · 내리면 선) */
+  .kui-site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--kui-z-header);
+    border-bottom: 1px solid var(--separator);
+    background: var(--background);
+  }
+  /* 머리글 안에 초점이 들어올 때 — 붙은 머리글은 늘 보이는데 위 여백(scroll-padding-top)이 「가려졌다」고 보고 화면을 끌어올린다(크롬 실측 500 → 50).
+     들어오는 첫 초점은 focusin(<html data-focus-in-header>)보다 먼저 스크롤되므로 칸의 스크롤 자리를 위 여백만큼 아래로 민다.
+     위만 줄이면(음수) 자리가 뒤집혀 웹킷이 머리글의 원래 자리로 끌어올린다(실측 500 → 103) — 아래를 같은 만큼 늘린다 */
+  .kui-site-header * {
+    scroll-margin-top: calc((var(--kui-header-h) + 12px) * -1);
+    scroll-margin-bottom: calc(var(--kui-header-h) + 12px);
+  }
+  .kui-site-header-in {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
+    padding-inline: var(--kui-gut);
+    transition:
+      height var(--kui-motion-moderate-02) var(--kui-ease-out-css),
+      padding-inline var(--kui-motion-moderate-02) var(--kui-ease-out-css);
+  }
+  .kui-site-header[data-scrolled] .kui-site-header-in {
+    height: calc(var(--kui-c-h) + var(--kui-k));
+    padding-inline: clamp(
+      calc(var(--kui-gut) / 2),
+      calc(var(--kui-gut) / 2 + (100cqw - 1200px) / 2),
+      var(--kui-gut)
+    );
+  }
+  .kui-nav-links {
+    min-width: 0;
+  }
+  .kui-nav-links-list {
+    display: flex;
+    gap: var(--kui-space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    height: var(--kui-c-h);
+    padding-inline: var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .kui-nav-link:hover {
+    background: var(--hover);
+  }
+  .kui-nav-link[aria-current="page"] {
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px var(--foreground);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-nav-link:focus-visible,
+  .kui-nav-row:focus-visible,
+  .kui-header-icon:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  /* 굵어져도 폭 그대로 — 굵은 글을 같은 칸에 숨겨 폭을 잡는다(견본 부품.css:281) */
+  .kui-nav-label {
+    display: inline-grid;
+  }
+  .kui-nav-label::after {
+    content: attr(data-t);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--kui-weight-strong);
+    user-select: none;
+  }
+  .kui-nav-icon {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-nav-icon svg {
+    width: var(--kui-space-4);
+    height: var(--kui-space-4);
+  }
+  .kui-nav-drawer {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-nav-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-nav-row {
+    display: flex;
+    align-items: center;
+    gap: var(--kui-c-g);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(var(--kui-row-h) + var(--kui-space-1));
+    padding-inline: var(--kui-i-px);
+    border-bottom: 1px solid var(--separator);
+    color: var(--foreground);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-control);
+    text-decoration: none;
+  }
+  .kui-nav-row:hover,
+  .kui-nav-row:active {
+    background: var(--hover);
+  }
+  .kui-nav-row[aria-current="page"] {
+    border-bottom-color: transparent;
+    border-radius: var(--kui-c-r);
+    background: var(--sel);
+    box-shadow: inset 0 0 0 1px var(--sel-border);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-header-icon-wrap {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-header-icon {
+    display: inline-grid;
+    place-items: center;
+    width: var(--kui-c-h);
+    height: var(--kui-c-h);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+  }
+  .kui-header-icon:hover {
+    background: var(--hover);
+  }
+  .kui-header-icon .kui-nav-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  @container kui-shell (width < 1024px) {
+    .kui-nav-links[data-wide-from="1024"],
+    .kui-header-icon-wrap[data-wide-only],
+    .kui-side-nav[data-wide-from="1024"],
+    .kui-side-rail-toggle[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 768px) {
+    .kui-nav-links[data-wide-from="768"],
+    .kui-side-nav[data-wide-from="768"],
+    .kui-side-rail-toggle[data-wide-from="768"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 1024px) {
+    .kui-nav-drawer[data-wide-from="1024"],
+    .kui-side-trigger[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 768px) {
+    .kui-nav-drawer[data-wide-from="768"],
+    .kui-side-trigger[data-wide-from="768"] {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kui-nav-link[aria-current="page"] {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: var(--kui-space-1);
+    }
+    .kui-nav-row[aria-current="page"] {
+      border-inline-start: 2px solid Highlight;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-site-header-in {
+      transition: none;
+    }
+  }
+
+  /* 81 옆 이동 막대 — 대런 어드민의 고정 값: 256 · 항목 40 · 모서리 8 · 좌우 12 · 사이 12 · 14/20 500 · 아이콘 20.
+     접힘은 56 — 판 안 좌우 8, 메뉴 칸을 높이와 같은 40×40 정사각형으로(8 + 40 + 8 · 대런 72의 48×40을 바꿈 — W2 판정 2-4 · 3-2) */
+  .kui-side-nav {
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    width: 256px;
+    overflow: hidden;
+    border-inline-end: 1px solid var(--chrome-line);
+    background: var(--background);
+    transition: width var(--kui-motion-moderate-02);
+  }
+  .kui-side-nav[data-rail] {
+    width: 56px;
+  }
+  .kui-side-trigger,
+  .kui-side-rail-toggle {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-side-panel {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 256px;
+    min-height: 100%;
+    background: var(--background);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .kui-side-panel[data-rail] {
+    width: 56px;
+  }
+  .kui-side-panel[data-fill] {
+    width: 100%;
+  }
+  /* 로고 줄 = 80 머리글 · 어드민 상단바와 같은 식 --c-h + --gut + --k(촘촘 60 — 아래 선이 상단바 아래 선과 한 줄 · W2 판정 3-2. 앞은 대런 h-16 64 — 판정 7)
+     · 그림 + 이름 사이 12. 접히면 그림만 가운데(이름은 숨은 글) */
+  .kui-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
+    padding-inline: 24px;
+    border-bottom: 1px solid var(--chrome-line);
+    white-space: nowrap;
+  }
+  .kui-side-panel[data-rail] .kui-side-brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .kui-side-logo {
+    display: inline-flex;
+    flex: none;
+  }
+  .kui-side-brand-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kui-side-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .kui-side-panel[data-rail] .kui-side-scroll {
+    padding-inline: 8px;
+  }
+  .kui-side-group + .kui-side-group {
+    margin-top: 24px;
+  }
+  .kui-side-panel[data-rail] .kui-side-group + .kui-side-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--chrome-line);
+  }
+  .kui-side-group-title {
+    margin: 0 0 var(--kui-space-1);
+    padding-inline: 8px;
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: var(--kui-weight-control);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .kui-side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-side-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--nav-foreground);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: var(--kui-weight-control);
+    text-align: start;
+    text-decoration: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+    cursor: pointer;
+  }
+  .kui-side-item:hover {
+    background: var(--hover);
+  }
+  .kui-side-item[aria-disabled="true"] {
+    cursor: default;
+  }
+  .kui-side-item:focus-visible,
+  .kui-side-item[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  .kui-side-panel[data-rail] .kui-side-item {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+  .kui-side-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--nav-icon);
+  }
+  .kui-side-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .kui-side-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kui-side-chevron {
+    flex: none;
+    color: var(--nav-icon);
+    transition: rotate var(--kui-motion-moderate-01);
+  }
+  .kui-side-item[aria-expanded="true"] .kui-side-chevron {
+    rotate: 90deg;
+  }
+  .kui-side-item[aria-current="page"] {
+    background: var(--nav-active);
+  }
+  /* 접힘 — 하위 판이 열린 묶음은 올림 바탕, 지금 위치를 품은 묶음은 바탕 nav-active(W2 판정 11 · 대런 어드민 접힘 꼴) */
+  .kui-side-panel[data-rail] .kui-side-item[aria-expanded="true"] {
+    background: var(--hover);
+  }
+  .kui-side-panel[data-rail] .kui-side-item[aria-current="true"] {
+    background: var(--nav-active);
+  }
+  /* 글 · 아이콘은 견본의 마지막 값(부품.css:317 — 316의 --link를 덮는다). --link는 --nav-active 위 4.38로 AA에 못 미친다(잼) */
+  .kui-side-item[aria-current],
+  .kui-side-item[aria-current] .kui-side-icon,
+  .kui-side-item[aria-current] .kui-side-chevron {
+    color: var(--accent-soft-foreground);
+  }
+  /* 지금 위치의 왼쪽 띠 — 판 왼쪽 끝(펼침 -16 · 접힘 -8 · 하위 -48) */
+  .kui-side-item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: -16px;
+    width: 2px;
+    background: var(--accent);
+  }
+  .kui-side-panel[data-rail] .kui-side-item[aria-current="page"]::before {
+    inset-inline-start: -8px;
+  }
+  .kui-side-sub .kui-side-item[aria-current="page"]::before {
+    inset-inline-start: -48px;
+  }
+  .kui-side-branch {
+    border: 0;
+  }
+  /* 펼친 칸은 넘침을 자른다 — 왼쪽 띠가 보이게 칸을 판 왼쪽 끝까지 넓힌다 */
+  .kui-side-sub {
+    margin-inline-start: -16px;
+    padding-inline-start: 16px;
+  }
+  .kui-side-list[data-sub] {
+    padding-inline-start: 32px;
+    padding-top: 2px;
+  }
+  .kui-side-foot {
+    flex: none;
+    padding: 8px 12px;
+    border-top: 1px solid var(--chrome-line);
+  }
+  /* 접힘 — 아래 자리의 사람(88)은 얼굴 32만 가운데, 이름 · 역할은 숨은 글(W2 판정 11 · 대런 어드민 user-menu 접힘) */
+  .kui-side-panel[data-rail] .kui-side-foot {
+    display: flex;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .kui-side-panel[data-rail] .kui-side-foot .kui-person-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kui-side-panel[data-rail] .kui-side-foot .kui-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* 접힘 하위 판(W2 판정 11) — 단추 바로 뒤 DOM · popover="manual"로 맨 위 층. 판 모양은 우리 Menu 판(바탕 overlay · 그림자 · 모서리 카드 · 안 4),
+     폭 200 · 막대 오른쪽 8(자리는 부품이 잰다). 머리는 묶음 이름(Menu 이름 줄 꼴), 줄은 Menu 항목 꼴 · 지금 위치는 nav-active */
+  .kui-side-fly-box {
+    display: block;
+  }
+  .kui-side-fly {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: 200px;
+    margin: 0;
+    padding: var(--kui-space-1);
+    overflow: visible;
+    border: 0;
+    border-radius: var(--kui-card-r);
+    background: var(--overlay);
+    color: var(--foreground);
+    box-shadow: var(--overlay-shadow);
+  }
+  .kui-side-fly-head {
+    display: flex;
+    align-items: center;
+    min-height: var(--kui-c-h);
+    margin: 0;
+    padding: var(--kui-space-1) var(--kui-i-px);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    font-weight: var(--kui-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .kui-side-fly-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-side-fly-item {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--kui-c-h);
+    padding: var(--kui-space-1) var(--kui-i-px);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .kui-side-fly-item:hover {
+    background: var(--hover);
+  }
+  .kui-side-fly-item:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-side-fly-item[aria-current="page"] {
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
+  }
+
+  @media (forced-colors: active) {
+    .kui-side-fly {
+      border: 1px solid CanvasText;
+    }
+    .kui-side-fly-item[aria-current="page"],
+    .kui-side-panel[data-rail] .kui-side-item[aria-current="true"] {
+      border-inline-start: 2px solid Highlight;
+    }
+    .kui-side-item[aria-current="page"] {
+      border-inline-start: 2px solid Highlight;
+    }
+    .kui-side-item[aria-current="page"]::before {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kui-side-nav,
+    .kui-side-chevron {
+      transition: none;
+    }
+  }
+
+  /* 82 바닥글 — 위 1px, 위 여백 --sec, 아래 --sec × 2, 링크 --x 흐린 글 · 최소 24 · 사이 24 × 4 */
+  .kui-site-footer {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
+    padding-block: var(--kui-sec) calc(var(--kui-sec) * 2);
+    border-top: 1px solid var(--separator);
+  }
+  .kui-site-footer-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .kui-site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kui-space-1) var(--kui-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kui-site-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    border-radius: var(--kui-space-1);
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    text-decoration: none;
+  }
+  .kui-site-footer-link:hover {
+    color: var(--foreground);
+  }
+  .kui-site-footer-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* 120 앞뒤 항목 이동 — 단추는 Button, 사이 8, 가운데 글 --x 흐린 글 · 숫자 폭 고정 · 최소 64 */
+  .kui-prev-next {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    max-width: 100%;
+  }
+  .kui-prev-next-of {
+    min-width: var(--kui-space-9);
+    border-radius: var(--kui-space-1);
+    color: var(--muted);
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .kui-prev-next-off {
+    display: inline-flex;
+    visibility: hidden;
+  }
+}
