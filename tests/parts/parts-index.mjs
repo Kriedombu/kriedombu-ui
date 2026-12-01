@@ -210,8 +210,11 @@ export default {
           lines[0].includes(LAYERS.map((l) => l.name).join(" → ")),
           `층 순서: ${lines[0]}`
         )
-        t.ok(lines[1].includes("「부품이름 좋음」"), `좋음: ${lines[1]}`)
-        t.ok(lines[2].includes("「부품이름 다시 — 까닭」"), `다시: ${lines[2]}`)
+        t.ok(lines[1].includes("「컴포넌트 이름 좋음」"), `좋음: ${lines[1]}`)
+        t.ok(
+          lines[2].includes("「컴포넌트 이름 다시 — 까닭」"),
+          `다시: ${lines[2]}`
+        )
         // 첫 화면 맨 위 — h1 바로 다음
         t.eq(
           await t.page.evaluate(
