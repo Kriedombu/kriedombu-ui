@@ -178,10 +178,32 @@ const settleInPage = (a, b) => {
       value: v,
     }
   }
-  return new Promise((done, fail) => {
+  // 그림 틀이 아예 돌지 않으면(파이어폭스 rAF가 풀리지 않는 사례 — Mozilla 1937118 · Playwright 30399) 시간 초과를 tick 안에서만 세면
+  // 영원히 기다린다(page.evaluate에는 시간 제한이 없다). 그래서 setTimeout 대비로 끝을 한 번 더 잰다 — 멈춤을 이름 있는 빨강으로
+  const later = B?.setTimeout ?? setTimeout
+  return new Promise((resolve, reject) => {
+    let over = false
+    let ticks = 0
+    const done = (v) => {
+      if (!over) ((over = true), resolve(v))
+    }
+    const fail = (e) => {
+      if (!over) ((over = true), reject(e))
+    }
+    later(
+      () =>
+        fail(
+          new Error(
+            `${o.what} — ${o.timeout}ms 안에 멈추지 않음(그림 틀이 돌지 않음 · rAF ${ticks}번 · ${o.kind})`
+          )
+        ),
+      o.timeout + 1000
+    )
     let last = read()
     let same = 0
     raf(function tick() {
+      if (over) return
+      ticks++
       let r
       try {
         r = read()

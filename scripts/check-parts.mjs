@@ -46,6 +46,7 @@ const server = process.env.KUI_BASE
   ? { base: process.env.KUI_BASE, stop() {} }
   : await startServer("PARTS_PORT")
 const failures = []
+const LINE_TIMEOUT_MS = Number(process.env.LINE_TIMEOUT_MS ?? 120000)
 let count = 0
 try {
   for (const e of engines) {
@@ -96,16 +97,32 @@ try {
           })
           count++
           try {
-            await run(
-              tools({
-                page,
-                engine: e,
-                base: server.base,
-                slug: s.slug,
-                path: s.path,
+            // 시험 줄 하나의 바깥 시간 제한 — 안쪽 기다림이 풀리지 않아도 명령 전체가 소리 없이 멈추지 않고 그 줄 이름으로 빨강
+            // (Playwright Test의 시험마다 timeout과 같은 생각 · 기본 30초 — 여기는 견본 화면의 긴 줄을 덮게 LINE_TIMEOUT_MS)
+            let timer
+            await Promise.race([
+              run(
+                tools({
+                  page,
+                  engine: e,
+                  base: server.base,
+                  slug: s.slug,
+                  path: s.path,
+                }),
+                { ctx }
+              ),
+              new Promise((_, no) => {
+                timer = setTimeout(
+                  () =>
+                    no(
+                      new Error(
+                        `시험 줄이 ${LINE_TIMEOUT_MS / 1000}초 안에 끝나지 않음(멈춤)`
+                      )
+                    ),
+                  LINE_TIMEOUT_MS
+                )
               }),
-              { ctx }
-            )
+            ]).finally(() => clearTimeout(timer))
             if (errors.length && !run.allowErrors)
               throw new Error(`브라우저 오류 — ${errors[0]}`)
           } catch (x) {
@@ -113,7 +130,11 @@ try {
               `${e} · ${s.slug} · ${name} — ${String(x.message).split("\n")[0].slice(0, 300)}`
             )
           } finally {
-            await ctx.close()
+            // 멈춘 줄의 쪽은 닫기도 멈출 수 있다 — 10초 뒤에는 기다리지 않고 다음 줄로
+            await Promise.race([
+              ctx.close(),
+              new Promise((ok) => setTimeout(ok, 10000)),
+            ])
           }
         }
         await browser.close()
