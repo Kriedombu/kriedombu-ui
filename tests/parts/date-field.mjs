@@ -11,6 +11,7 @@ import {
   liveLog,
   spyLive,
 } from "../input-tools.mjs"
+import { WAIT_MS } from "../lib.mjs"
 import { settle } from "../overlay-lib.mjs"
 
 const axe = readFileSync(
@@ -40,6 +41,9 @@ const err = (t, id) =>
 const trigger = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-trigger`)
 const panel = (t) => t.page.locator(".kui-date-popover")
+/** 판이 닫히는 움직임까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 움직임에서 닫히는 판이 남아 다음 판과 겹친다 */
+const closed = (t) =>
+  panel(t).first().waitFor({ state: "detached", timeout: WAIT_MS })
 const open = async (t, id) => {
   await trigger(t, id).click()
   await panel(t).waitFor()
@@ -543,7 +547,7 @@ export default {
             )
             t.eq(v, [], `${th.theme}-${th.mode} ${density} ${id}`)
             await t.page.keyboard.press("Escape")
-            await t.wait(300)
+            await closed(t)
           }
         }
     },
@@ -592,14 +596,14 @@ export default {
         t.eq(await panel(t).count(), 1, "하나")
         const b = await trigger(t, "cal").boundingBox()
         await t.page.mouse.click(b.x + 12, b.y + 12)
-        await t.wait(400)
+        await closed(t)
         t.eq(await panel(t).count(), 0, "두 번째 누름에 닫힘")
         await trigger(t, "cal").dblclick({ force: true })
         await t.wait(400)
         t.ok((await panel(t).count()) <= 1, "많아야 하나")
         if (!(await panel(t).count())) await open(t, "cal")
         await t.page.mouse.click(1270, 10)
-        await t.wait(400)
+        await closed(t)
         t.eq(await panel(t).count(), 0, "바깥")
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
@@ -617,7 +621,7 @@ export default {
           const openTicking = async (id) => {
             await trigger(t, id).click()
             await panel(t).waitFor()
-            await t.wait(250)
+            await settle(t)
           }
           await openTicking("empty")
           t.eq(await today(), [1, "25"], "오늘")
@@ -634,7 +638,7 @@ export default {
             "오늘은 테두리"
           )
           await t.page.keyboard.press("Escape")
-          await t.wait(400)
+          await closed(t)
           await t.page.clock.setFixedTime(new Date("2026-11-25T15:01:00Z"))
           await openTicking("empty")
           t.eq(await today(), [1, "26"], "자정 뒤 다시 열면")
@@ -652,7 +656,7 @@ export default {
             "읽는 글도 26"
           )
           await t.page.keyboard.press("Escape")
-          await t.wait(400)
+          await closed(t)
           await openTicking("future")
           t.ok(
             (
@@ -678,7 +682,7 @@ export default {
           "고른 날"
         )
         await t.page.keyboard.press("Escape")
-        await t.wait(300)
+        await closed(t)
         await segs(t, "b").first().focus()
         t.eq(
           await segs(t, "b")
