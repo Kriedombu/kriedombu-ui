@@ -47,6 +47,8 @@ export type MenuProps = DomProps & {
   onOpenChange?: (isOpen: boolean) => void
 }
 
+const isDev = process.env.NODE_ENV !== "production"
+
 export function Menu({
   trigger,
   label,
@@ -66,6 +68,13 @@ export function Menu({
   const badgeId = useId()
   // 빈 묶음은 선만 남는다
   const groups = sections.filter((s) => s.items.length > 0)
+  // 선택(체크)은 single 묶음에서만 읽힌다(menuitemradio · aria-checked) — 아니면 그림만 보이고 상태가 안 읽힘(WCAG 1.3.1)
+  if (isDev)
+    for (const s of groups)
+      if (s.selectionMode !== "single" && s.items.some((i) => i.isSelected))
+        console.warn(
+          `kriedombu-ui Menu: 묶음 「${s.id}」에 isSelected가 있는데 selectionMode가 single이 아닙니다 — 체크 그림만 보이고 선택 상태가 읽히지 않습니다. selectionMode: "single"을 주십시오.`
+        )
   const anchor = useRef<HTMLSpanElement>(null)
   const act = (key: Key) => {
     const opener =
