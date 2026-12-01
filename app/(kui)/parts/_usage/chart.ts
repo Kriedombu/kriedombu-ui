@@ -3,16 +3,16 @@ import type { Usage } from "../usage.ts"
 
 export const CHART: Record<string, Usage> = {
   "chart-bars": {
-    when: "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 그림(+ 범례)",
+    when: "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
     avoid: "값 몇 개는 StatTiles · 비율은 DonutChart",
     props: [
       {
         name: "summary",
         of: "ChartFrame",
-        note: "글 요약 — 그림을 못 보는 사람도 읽음",
+        note: "글 요약 — 차트를 못 보는 사람도 읽음",
       },
       { name: "data", of: "Bars", note: "막대 — { label, value, range? }" },
-      { name: "format", of: "Bars", note: "값 글 꼴(「1.2만원」)" },
+      { name: "format", of: "Bars", note: "값 표시 형식(「1.2만원」)" },
       { name: "rows", of: "Legend", note: "범례 줄" },
     ],
     code: `import { Bars, ChartFrame } from "kriedombu-ui"
@@ -28,7 +28,7 @@ export const CHART: Record<string, Usage> = {
       { name: "data", of: "AreaChart", note: "점 — { label, value }" },
       { name: "data", of: "DonutChart", note: "조각 — { id, label, value }" },
       { name: "totalLabel", of: "DonutChart", note: "가운데 합계 이름" },
-      { name: "format", of: "DonutChart", note: "값 글 꼴" },
+      { name: "format", of: "DonutChart", note: "값 표시 형식" },
     ],
     code: `import { ChartFrame, DonutChart } from "kriedombu-ui"
 
@@ -46,11 +46,11 @@ export const CHART: Record<string, Usage> = {
         note: "여섯 축 — { label, value(0-1) }",
       },
       { name: "label", of: "RadarChart", note: "그래프 이름" },
-      { name: "formatValue", of: "RadarChart", note: "값 글 꼴" },
+      { name: "formatValue", of: "RadarChart", note: "값 표시 형식" },
       {
         name: "data",
         of: "AxisBars",
-        note: "같은 값을 막대 줄로(좁은 폭 · 읽기)",
+        note: "같은 값을 막대 줄로(좁은 너비 · 읽기)",
       },
     ],
     code: `import { RadarChart } from "kriedombu-ui"

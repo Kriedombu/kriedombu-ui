@@ -3,11 +3,15 @@ import type { Usage } from "../usage.ts"
 
 export const INPUT: Record<string, Usage> = {
   field: {
-    when: "한 줄 글을 받을 때 — 이름표 · 도움말 · 오류 · 주의를 함께",
+    when: "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
     avoid:
       "여러 줄은 TextArea · 수는 AmountInput · QuantityField · 값이 정해져 있으면 Select",
     props: [
-      { name: "label", of: "Field", note: "이름표(필수 — 칸의 읽는 이름)" },
+      {
+        name: "label",
+        of: "Field",
+        note: "라벨(필수 — 칸의 접근 가능한 이름)",
+      },
       { name: "description", of: "Field", note: "아래 도움말" },
       {
         name: "errorMessage",
@@ -17,7 +21,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "width",
         of: "Field",
-        note: "칸 폭 — full(1/1 · 기본) · half(1/2) · quarter(1/4)",
+        note: "칸 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)",
       },
       {
         name: "isRequired",
@@ -31,9 +35,9 @@ export const INPUT: Record<string, Usage> = {
 <Field label="담당자" name="manager" width="half" />`,
   },
   "form-frame": {
-    when: "저장하는 폼 한 벌의 틀 — 칸 묶음 · 결과 안내 · 끝 단추 줄",
+    when: "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
     avoid:
-      "창 안의 칸 몇 개는 FormDialog · 판 안에서 보다가 고치면 EditableSection",
+      "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
     props: [
       { name: "onSubmit", of: "FormFrame", note: "제출할 때" },
       {
@@ -41,7 +45,7 @@ export const INPUT: Record<string, Usage> = {
         of: "FormFrame",
         note: "맨 위 결과 · 거절 안내 자리",
       },
-      { name: "actions", of: "FormFrame", note: "끝 단추 줄" },
+      { name: "actions", of: "FormFrame", note: "끝 버튼 그룹" },
       {
         name: "requiredMark",
         of: "FormFrame",
@@ -71,7 +75,7 @@ export const INPUT: Record<string, Usage> = {
   },
   "amount-input": {
     when: "자유롭게 치는 수 — 금액 · 재고 · 도수 · 중량",
-    avoid: "−/+ 단추가 있는 주문 수량은 QuantityField",
+    avoid: "−/+ 버튼이 있는 주문 수량은 QuantityField",
     props: [
       { name: "unit", of: "AmountInput", note: "칸 뒤 단위(「원」 · 「kg」)" },
       {
@@ -119,13 +123,13 @@ export const INPUT: Record<string, Usage> = {
 <QuantityField itemName="준마이 720ml" minValue={6} step={6} value={qty} onChange={setQty} />`,
   },
   "date-field": {
-    when: "날짜 하나를 년 · 월 · 일 칸으로 받을 때(달력 판은 선택)",
+    when: "날짜 하나를 년 · 월 · 일 칸으로 받을 때(달력 패널은 선택)",
     avoid: "기간은 DateRange · 시각은 TimeField",
     props: [
       {
         name: "withCalendar",
         of: "DateField",
-        note: "달력 판 단추를 붙임",
+        note: "달력 패널 버튼을 붙임",
       },
       { name: "minValue", of: "DateField", note: "선택할 수 있는 첫날" },
       { name: "value", of: "DateField", note: "값(「2026-12-01」 꼴)" },
@@ -140,17 +144,17 @@ export const INPUT: Record<string, Usage> = {
     avoid:
       "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 도구 줄",
     props: [
-      { name: "label", of: "DateRange", note: "묶음 이름" },
+      { name: "label", of: "DateRange", note: "그룹 이름" },
       { name: "value", of: "DateRange", note: "{ from, to }(조절됨)" },
       { name: "onChange", of: "DateRange", note: "바뀔 때" },
-      { name: "withCalendar", of: "DateRange", note: "달력 판 단추를 붙임" },
+      { name: "withCalendar", of: "DateRange", note: "달력 패널 버튼을 붙임" },
     ],
     code: `import { DateRange } from "kriedombu-ui"
 
 <DateRange label="주문일" name="period" value={range} onChange={setRange} />`,
   },
   "search-field": {
-    when: "검색어를 받아 적는 대로(0.3초 뒤) 또는 Enter · 단추로 알릴 때",
+    when: "검색어를 받아 적는 대로(0.3초 뒤) 또는 Enter · 버튼으로 알릴 때",
     avoid:
       "값 하나를 찾아 선택하면 ComboBox · 목록 주소 다루기는 앱 공용 useListQuery",
     props: [
@@ -158,7 +162,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "isInstant",
         of: "SearchField",
-        note: "적는 대로 — false면 Enter · 단추로만",
+        note: "적는 대로 — false면 Enter · 버튼으로만",
       },
       {
         name: "fields",
@@ -173,7 +177,7 @@ export const INPUT: Record<string, Usage> = {
   },
   "file-field": {
     when: "폼에 싣는 파일 칸(점선) — 고르고 검사해 앱에 넘김(저장 · 업로드는 앱)",
-    avoid: "단추 하나로 고르면 FileButton · 사진 순서 관리는 PhotoManager",
+    avoid: "버튼 하나로 고르면 FileButton · 사진 순서 관리는 PhotoManager",
     props: [
       { name: "accept", of: "FileField", note: "받을 형식(「.pdf,.png」)" },
       { name: "maxSize", of: "FileField", note: "최대 크기(바이트)" },
@@ -189,10 +193,10 @@ export const INPUT: Record<string, Usage> = {
 <FileField label="사업자등록증" name="license" accept=".pdf,.png" onFilesChange={setFiles} />`,
   },
   "file-button": {
-    when: "단추 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 창 안) · 파일마다 상태 목록",
+    when: "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
     avoid: "폼에 싣는 칸은 FileField",
     props: [
-      { name: "buttonLabel", of: "FileButton", note: "단추 글" },
+      { name: "buttonLabel", of: "FileButton", note: "버튼 글" },
       { name: "accept", of: "FileButton", note: "받을 형식" },
       {
         name: "resultText",
@@ -217,7 +221,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "postcode",
         of: "AddressFields",
-        note: "우편번호 창을 여는 법 — 앱이 넣음(패키지는 서비스를 부르지 않음)",
+        note: "우편번호 다이얼로그를 여는 법 — 앱이 넣음(패키지는 서비스를 호출하지 않음)",
       },
       { name: "value", of: "AddressFields", note: "{ zip, address, detail }" },
       { name: "errors", of: "AddressFields", note: "칸마다 오류 글" },
@@ -284,7 +288,7 @@ export const INPUT: Record<string, Usage> = {
     when: "문자로 받은 인증번호 여섯 자리를 받을 때(붙여 넣기 · 자동 채움 됨)",
     avoid: "다른 숫자는 Field · AmountInput",
     props: [
-      { name: "label", of: "OTPField", note: "이름표" },
+      { name: "label", of: "OTPField", note: "라벨" },
       { name: "maxLength", of: "OTPField", note: "자리 수(기본 6)" },
       { name: "onComplete", of: "OTPField", note: "다 채웠을 때" },
       { name: "errorMessage", of: "OTPField", note: "오류 글" },
@@ -325,11 +329,11 @@ export const INPUT: Record<string, Usage> = {
 <Slider label="도수" minValue={0} maxValue={20} step={0.5} value={abv} onChange={setAbv} />`,
   },
   "input-group": {
-    when: "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 단추 하나를 붙일 때",
-    avoid: "검색 칸은 SearchField · 우편번호 단추는 AddressFields",
+    when: "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
+    avoid: "검색 칸은 SearchField · 우편번호 버튼은 AddressFields",
     props: [
       { name: "prefix", of: "InputGroup", note: "칸 앞 글" },
-      { name: "suffix", of: "InputGroup", note: "칸 뒤 글 · 단추" },
+      { name: "suffix", of: "InputGroup", note: "칸 뒤 글 · 버튼" },
       { name: "isNumeric", of: "InputGroup", note: "수 칸 — 오른쪽 정렬" },
       { name: "prefix", of: "Field", note: "Field에서 바로 쓰는 앞 글" },
     ],

@@ -3,14 +3,14 @@ import type { Usage } from "../usage.ts"
 
 export const CARD: Record<string, Usage> = {
   panel: {
-    when: "읽는 내용 한 묶음을 담을 때 — 상세 · 설정 · 폼의 구역, 표를 담는 판",
+    when: "읽는 내용 한 그룹을 담을 때 — 상세 · 설정 · 폼의 섹션, 표를 담는 패널",
     avoid:
       "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection",
     props: [
-      { name: "title", of: "Panel", note: "판 제목" },
+      { name: "title", of: "Panel", note: "패널 제목" },
       { name: "headingLevel", of: "Panel", note: "제목 단계(2 · 3 …)" },
       { name: "description", of: "Panel", note: "제목 아래 풀이" },
-      { name: "actions", of: "Panel", note: "제목 줄 오른쪽 단추" },
+      { name: "actions", of: "Panel", note: "제목 줄 오른쪽 버튼" },
     ],
     code: `import { DetailList, Panel } from "kriedombu-ui"
 
@@ -19,8 +19,8 @@ export const CARD: Record<string, Usage> = {
 </Panel>`,
   },
   "link-card": {
-    when: "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 묶음",
-    avoid: "안에 단추가 있으면 Panel · 상품은 ProductCard · 선택은 ChoiceCard",
+    when: "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 그룹",
+    avoid: "안에 버튼이 있으면 Panel · 상품은 ProductCard · 선택은 ChoiceCard",
     props: [
       { name: "href", of: "LinkCard", note: "갈 주소" },
       { name: "title", of: "LinkCard", note: "제목(링크 이름)" },
@@ -45,14 +45,14 @@ export const CARD: Record<string, Usage> = {
       {
         name: "photo",
         of: "ProductCard",
-        note: "사진 — { src, ratio, fit } 값(부품이 Photo로 그림)",
+        note: "사진 — { src, ratio, fit } 값(컴포넌트가 Photo로 렌더)",
       },
       { name: "price", of: "ProductCard", note: "가격 자리(Price)" },
       { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
       {
         name: "variant",
         of: "ProductCard",
-        note: "flush(B2B · 둘레 없음) · inset(쇼핑몰 · 안쪽 여백) — 보통 CardGrid가 정함",
+        note: "flush(B2B · 둘레 없음) · inset(쇼핑몰 · 안쪽 여백) — 대개 CardGrid가 정함",
       },
     ],
     code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"
@@ -93,19 +93,19 @@ export const CARD: Record<string, Usage> = {
         of: "StatTiles",
         note: "칸 목록 — { id, label, value, unit?, href? }",
       },
-      { name: "label", of: "StatTiles", note: "묶음 이름" },
+      { name: "label", of: "StatTiles", note: "그룹 이름" },
       { name: "total", of: "StatTiles", note: "합계 칸" },
-      { name: "formatValue", of: "StatTiles", note: "값 글 꼴" },
+      { name: "formatValue", of: "StatTiles", note: "값 표시 형식" },
     ],
     code: `import { StatTiles } from "kriedombu-ui"
 
 <StatTiles label="오늘 할 일" tiles={[{ id: "wait", label: "승인 대기", value: 5, href: "/orders?st=wait" }]} />`,
   },
   "editable-section": {
-    when: "판 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+    when: "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
     avoid: "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
     props: [
-      { name: "view", of: "EditableSection", note: "볼 때 그림" },
+      { name: "view", of: "EditableSection", note: "볼 때 렌더" },
       { name: "form", of: "EditableSection", note: "고칠 때 칸들" },
       {
         name: "onSubmit",
@@ -127,7 +127,7 @@ export const CARD: Record<string, Usage> = {
   },
   "summary-panel": {
     when: "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-    avoid: "본문 폭의 정보는 Panel",
+    avoid: "본문 너비의 정보는 Panel",
     props: [
       { name: "isSticky", of: "SummaryPanel", note: "내릴 때 따라옴" },
       { name: "footer", of: "SummaryPanel", note: "아래 주 동작" },

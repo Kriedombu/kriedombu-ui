@@ -5,17 +5,17 @@ export const BUTTON: Record<string, Usage> = {
   button: {
     when: "누르면 그 자리에서 일을 할 때 — 저장 · 담기 · 열기",
     avoid:
-      "다른 화면으로 가면 ButtonLink · 그림만 있으면 IconButton · 켜고 끄면 ToggleButton",
+      "다른 화면으로 가면 ButtonLink · 아이콘만 있으면 IconButton · 켜고 끄면 ToggleButton",
     props: [
       {
         name: "variant",
         of: "Button",
-        note: "모양 — primary(주 단추 · 기본) · secondary · outline · ghost · danger · text",
+        note: "모양 — primary(기본) · secondary · outline · ghost · danger · text",
       },
       {
         name: "size",
         of: "Button",
-        note: "md(기본) · sm(구역의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 단추 줄 — SplitPane 폭 단추)",
+        note: "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 버튼 그룹 — SplitPane 너비 버튼)",
       },
       {
         name: "isPending",
@@ -25,7 +25,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "spinnerPlacement",
         of: "Button",
-        note: "처리 중 글을 보일 때 도는 표시의 자리 — start(글 앞) · end(글 뒤)",
+        note: "처리 중 글을 보일 때 스피너의 자리 — start(글 앞) · end(글 뒤)",
       },
       { name: "onPress", of: "Button", note: "누를 때 할 일" },
     ],
@@ -36,7 +36,7 @@ export const BUTTON: Record<string, Usage> = {
 </Button>`,
   },
   "button-link": {
-    when: "단추 모양으로 다른 화면 · 새 탭 · 파일 받기로 갈 때",
+    when: "버튼 모양으로 다른 화면 · 새 탭 · 파일 받기로 갈 때",
     avoid: "그 자리에서 일을 하면 Button · 글 속 링크는 TextLink",
     props: [
       { name: "href", of: "ButtonLink", note: "갈 주소" },
@@ -48,7 +48,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "target",
         of: "ButtonLink",
-        note: "_blank면 새 탭(읽는 글에 「새 탭」이 붙음)",
+        note: "_blank면 새 탭(접근 가능한 이름에 「새 탭」이 붙음)",
       },
       { name: "download", of: "ButtonLink", note: "파일 받기 — 파일 이름" },
     ],
@@ -59,7 +59,7 @@ export const BUTTON: Record<string, Usage> = {
 </ButtonLink>`,
   },
   "icon-button": {
-    when: "자리가 좁고 그림이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
+    when: "자리가 좁고 아이콘이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
     avoid: "글이 들어갈 자리가 있으면 Button",
     props: [
       {
@@ -67,8 +67,8 @@ export const BUTTON: Record<string, Usage> = {
         of: "IconButton",
         note: "읽는 이름(필수) — 화면에는 툴팁으로 보임",
       },
-      { name: "icon", of: "IconButton", note: "그림 하나(16)" },
-      { name: "tone", of: "IconButton", note: "danger면 위험색 그림" },
+      { name: "icon", of: "IconButton", note: "아이콘 하나(16)" },
+      { name: "tone", of: "IconButton", note: "danger면 위험색 아이콘" },
       { name: "onPress", of: "IconButton", note: "누를 때 할 일" },
     ],
     code: `import { Trash2 } from "lucide-react"
@@ -77,7 +77,7 @@ import { IconButton } from "kriedombu-ui"
 <IconButton label="품목 삭제" icon={<Trash2 />} tone="danger" onPress={remove} />`,
   },
   "button-group": {
-    when: "저장 · 취소처럼 함께 서는 단추의 순서와 사이 — 폼 끝 · 구역 머리",
+    when: "저장 · 취소처럼 함께 서는 버튼의 순서와 사이 — 폼 끝 · 섹션 헤더",
     avoid: "하나만 선택하면 SegmentedControl · 표 줄의 여러 동작은 RowMenu",
     props: [
       {
@@ -88,12 +88,12 @@ import { IconButton } from "kriedombu-ui"
       {
         name: "stackNarrow",
         of: "ButtonGroup",
-        note: "좁은 폭에서 세로로 쌓음(기본 켬)",
+        note: "좁은 너비에서 세로로 쌓음(기본 켬)",
       },
       {
         name: "isPending",
         of: "ButtonGroup",
-        note: "처리 중 — 안의 단추를 모두 잠금",
+        note: "처리 중 — 안의 버튼을 모두 잠금",
       },
     ],
     code: `import { Button, ButtonGroup } from "kriedombu-ui"
@@ -113,9 +113,13 @@ import { IconButton } from "kriedombu-ui"
       {
         name: "isIconOnly",
         of: "ToggleButton",
-        note: "그림만 — 그림은 children · label 필수",
+        note: "아이콘만 — 아이콘은 children · label 필수",
       },
-      { name: "label", of: "ToggleButton", note: "그림만일 때 읽는 이름" },
+      {
+        name: "label",
+        of: "ToggleButton",
+        note: "아이콘만일 때 접근 가능한 이름",
+      },
     ],
     code: `import { Bold } from "lucide-react"
 import { ToggleButton } from "kriedombu-ui"
@@ -151,11 +155,11 @@ import { ToggleButton } from "kriedombu-ui"
     avoid: "파일 받기는 ButtonLink(download)",
     props: [
       { name: "value", of: "CopyButton", note: "넣을 글" },
-      { name: "label", of: "CopyButton", note: "단추 글(기본 「복사」)" },
+      { name: "label", of: "CopyButton", note: "버튼 글(기본 「복사」)" },
       {
         name: "copiedLabel",
         of: "CopyButton",
-        note: "넣은 뒤 잠깐 보이는 글(폭은 그대로)",
+        note: "넣은 뒤 잠깐 보이는 글(너비는 그대로)",
       },
       { name: "onCopied", of: "CopyButton", note: "넣은 뒤 할 일" },
     ],
@@ -164,14 +168,14 @@ import { ToggleButton } from "kriedombu-ui"
 <CopyButton value="110-123-456789" accessibleLabel="계좌 번호 복사" />`,
   },
   "print-button": {
-    when: "견적서 · 주문서의 인쇄용 보기에서 브라우저 인쇄 창을 열 때",
+    when: "견적서 · 주문서의 인쇄용 보기에서 브라우저 인쇄 다이얼로그를 열 때",
     avoid: "파일로 받기는 ButtonLink(download)",
     props: [
-      { name: "label", of: "PrintButton", note: "단추 글(기본 「인쇄」)" },
+      { name: "label", of: "PrintButton", note: "버튼 글(기본 「인쇄」)" },
       {
         name: "onPress",
         of: "PrintButton",
-        note: "인쇄 창 대신 할 일(기본은 window.print)",
+        note: "인쇄 다이얼로그 대신 할 일(기본은 window.print)",
       },
     ],
     propsNote: "속성이 둘뿐 — 인쇄 모양은 앱의 인쇄 CSS가 정함",
@@ -183,7 +187,7 @@ import { ToggleButton } from "kriedombu-ui"
     when: "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
     avoid: "목록으로 가는 글 줄은 Breadcrumb · 실행 취소는 UndoList",
     props: [
-      { name: "href", of: "BackButton", note: "돌아갈 주소(목록 조건 그대로)" },
+      { name: "href", of: "BackButton", note: "돌아갈 주소(목록 쿼리 그대로)" },
       {
         name: "fallbackHref",
         of: "BackButton",
@@ -208,21 +212,21 @@ import { ToggleButton } from "kriedombu-ui"
       {
         name: "mainId",
         of: "BackToTop",
-        note: "본문 id — 누르면 초점이 여기로",
+        note: "본문 id — 누르면 포커스가 여기로",
       },
       {
         name: "offset",
         of: "BackToTop",
         note: "얼마나 내려와야 보이나",
       },
-      { name: "label", of: "BackToTop", note: "단추 글(기본 「맨 위로」)" },
+      { name: "label", of: "BackToTop", note: "버튼 글(기본 「맨 위로」)" },
     ],
     code: `import { BackToTop } from "kriedombu-ui"
 
 <BackToTop mainId="main" />`,
   },
   "theme-toggle": {
-    when: "라이트 · 다크(와 시스템)를 바꿀 때 — 머리글 오른쪽 · 계정 메뉴",
+    when: "라이트 · 다크(와 시스템)를 바꿀 때 — 헤더 오른쪽 · 계정 메뉴",
     avoid: "언어 변경은 SegmentedControl",
     props: [
       {
@@ -243,18 +247,22 @@ const { mode, setMode } = useTheme()
 <ThemeToggle mode={mode} onModeChange={setMode} />`,
   },
   "busy-mark": {
-    when: "일이 도는 것을 바로 옆 짧은 안내에 보일 때(단추 안은 자동)",
+    when: "일이 도는 것을 바로 옆 짧은 안내에 보일 때(버튼 안은 자동)",
     avoid:
       "화면 · 목록 전체는 Skeleton · 오래 걸리는 일은 BusyNote · 값이 있는 진행은 ProgressBar",
     props: [
-      { name: "label", of: "BusyMark", note: "읽는 글(「불러오는 중」)" },
+      {
+        name: "label",
+        of: "BusyMark",
+        note: "접근 가능한 이름(「불러오는 중」)",
+      },
       {
         name: "isVisible",
         of: "BusyMark",
-        note: "보일 때만 그림 — 자리는 지킴",
+        note: "보일 때만 렌더 — 자리는 지킴",
       },
     ],
-    propsNote: "속성이 둘뿐 — 단추 안은 Button isPending이 그림",
+    propsNote: "속성이 둘뿐 — 버튼 안은 Button isPending이 표시",
     code: `import { BusyMark } from "kriedombu-ui"
 
 <BusyMark label="불러오는 중" isVisible={loading} />`,

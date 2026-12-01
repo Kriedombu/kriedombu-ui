@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const TABLE: Record<string, Usage> = {
   "data-table": {
-    when: "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 줄 목록이나 가로 넘김으로 변함",
+    when: "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 줄 목록이나 가로 스크롤로 변함",
     avoid:
       "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
     props: [
@@ -22,7 +22,7 @@ export const TABLE: Record<string, Usage> = {
       {
         name: "narrow",
         of: "DataTable",
-        note: "좁을 때 꼴 — 줄 목록(기본) · 가로 넘김",
+        note: "좁을 때 꼴 — 줄 목록(기본) · 가로 스크롤",
       },
     ],
     code: `import { CellLink, DataTable, type Column } from "kriedombu-ui"
@@ -35,7 +35,7 @@ const columns: Column<Order>[] = [
   },
   pagination: {
     when: "주소에 페이지가 남아야 하는 목록의 페이지를 링크로 넘길 때",
-    avoid: "항목 앞뒤로 넘김은 PrevNext",
+    avoid: "항목 앞뒤 이동은 PrevNext",
     props: [
       { name: "page", of: "Pagination", note: "지금 페이지" },
       { name: "size", of: "Pagination", note: "한 페이지의 줄 수" },
@@ -79,7 +79,7 @@ const columns: Column<Order>[] = [
       {
         name: "renderLine",
         of: "LineCardList",
-        note: "줄마다 LineCard를 그림",
+        note: "줄마다 LineCard를 렌더",
       },
       {
         name: "onRemove",
@@ -117,7 +117,7 @@ const columns: Column<Order>[] = [
 <UndoList label="받는 분 목록" items={items} onRemove={remove} onUndo={restore} />`,
   },
   "detail-list": {
-    when: "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 판 안의 정보",
+    when: "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 패널 안의 정보",
     avoid:
       "금액 합계는 TotalsList · 고치는 값은 EditableSection · 열 견줌은 DataTable",
     props: [
@@ -131,8 +131,8 @@ const columns: Column<Order>[] = [
         of: "DetailList",
         note: "auto · boxed · lined · bare · columns",
       },
-      { name: "columns", of: "DetailList", note: "넓을 때 칸 수" },
-      { name: "action", of: "DetailRow", note: "값 옆 단추(복사 · 수정)" },
+      { name: "columns", of: "DetailList", note: "넓을 때 열 수" },
+      { name: "action", of: "DetailRow", note: "값 옆 버튼(복사 · 수정)" },
     ],
     code: `import { DetailList } from "kriedombu-ui"
 
@@ -213,10 +213,10 @@ const columns: Column<Order>[] = [
 </ListPanel>`,
   },
   sales: {
-    when: "큰 값 하나 아래 이름 - 값 두 줄 — 대시보드 오늘 · 이번 달 매출(새 부품이 아니라 조립)",
+    when: "큰 값 하나 아래 이름 - 값 두 줄 — 대시보드 오늘 · 이번 달 매출(새 컴포넌트가 아니라 조립)",
     avoid: "여러 상태 건수는 StatTiles · 금액 합계는 TotalsList",
     props: [
-      { name: "title", of: "Panel", note: "판 제목(「매출」)" },
+      { name: "title", of: "Panel", note: "패널 제목(「매출」)" },
       { name: "items", of: "DetailList", note: "큰 값 아래 이름 - 값" },
       { name: "variant", of: "DetailList", note: "lined — 줄 사이 선" },
     ],
@@ -228,7 +228,7 @@ const columns: Column<Order>[] = [
 </Panel>`,
   },
   "stats-toolbar": {
-    when: "통계 화면의 도구 줄 — 단위 링크 · 기간 선택 · 범위 글 · CSV(새 부품이 아니라 조립)",
+    when: "통계 화면의 도구 줄 — 단위 링크 · 기간 선택 · 범위 글 · CSV(새 컴포넌트가 아니라 조립)",
     avoid: "목록의 필터 줄은 FilterBar",
     props: [
       { name: "items", of: "StatusTabs", note: "집계 단위 링크(일 · 주 · 월)" },
