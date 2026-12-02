@@ -1,5 +1,27 @@
 # kriedombu-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 66d9da1: 89 Photo에 비율 넷과 자리표시 둘을, 49 LinkCard · 50 ProductCard에 그림 자리 · 위 글 · 설명 · 가로 variant를 더합니다(D9 · 결정 115).
+
+  - `Photo` · `AspectRatio` · `Gallery`의 `ratio`에 `2:3` · `3:4` · `4:3` · `16:9`를 더합니다(상품 사진은 지금처럼 `1:1` · `4:5`).
+  - `Photo placeholder="tone"` — 사진이 없거나 받지 못하면 시드 색 칸을 그립니다. `seed`(같은 시드는 늘 같은 색 — 없으면 `cover.title` → `alt`)로 색 여섯 가운데 하나를 고르고, `cover={{ title, sub }}`로 표지 글을 얹습니다. 색은 테마 역할 `--placeholder-1` … `--placeholder-6` · `--placeholder-n-foreground`(프리셋 테마 · `createTheme`으로 생성한 테마 모두 같은 값 · 라이트 · 다크)입니다.
+  - `Photo placeholder="stripes"` — 줄무늬 이미지 자리입니다(`fallbackText`는 가운데). 기본 `placeholder="icon"`은 지금 모양 그대로입니다.
+  - `LinkCard`(card) — `media`(그림 자리 · 세로는 카드 위 끝까지) · `eyebrow`(제목 위 짧은 글) · `orientation="horizontal"`(그림 96 왼쪽 · 글 오른쪽).
+  - `ProductCard` — `photo` 대신 `media`(아무 그림 — 둘 가운데 하나 · 세로는 1:1 틀을 채움) · `eyebrow` · `description`(두 줄) · `orientation="horizontal"`(그림 열 96 · 글 열 — 위는 링크 글, 아래는 값 · 버튼 · 두 variant 모두 안쪽 여백 둘레).
+
+  기존 값과 기본 모양은 그대로입니다.
+
+- 4a70e52: 91 Rail에 항목 너비 고르기와 앞뒤 화살표를, 58 Drawer에 위에서 여는 자리를 더합니다(D9 · 결정 115).
+
+  - `Rail itemSize="sm | md | lg | full"` — 항목 너비 160(기본 · 지금과 같음) · 200 · 240, `full`은 한 항목이 리스트 너비 전체인 배너(항목 사이 0 · 한 번에 한 항목씩 멈춤 · 점 수 = 항목 수)입니다.
+  - `Rail controls="sides"` — 이전 · 다음 버튼을 리스트 양 끝 위에 겹쳐 둡니다(90 Gallery 화살표와 같은 모양). 끝에 닿은 쪽은 감추고, 키보드 포커스가 닿으면 보입니다. Tab 순서는 이전 → 다음 → 리스트입니다.
+  - `Drawer placement="top"` — 헤더에서 내려오는 검색 드로어입니다. 너비 100% · 높이는 내용만큼(85dvh까지) · 아래 radius만 둥글게 합니다. 안에 `autoFocus` 입력 칸이 있으면 그 칸이 처음 포커스를 받습니다. `size`는 쓰지 않습니다.
+
+  기존 값과 기본 모양은 그대로입니다.
+
 ## 0.1.1
 
 ### Patch Changes
