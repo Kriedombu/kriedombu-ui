@@ -5,7 +5,7 @@
 // cloudfour 「How to Distribute a Pattern Library as an npm Package from a Private Git Repo」 · npm 문서 「scripts」의 git 의존성).
 // 묶음 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
 //
-// 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`
+// 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version` → `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`
 // 지키는 것: 작업 트리 깨끗 · master · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -29,6 +29,15 @@ const die = (m) => {
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const tag = `v${pkg.version}`
+// 계약(contract/openapi.yaml)의 판이 package.json 판을 따라왔는가 — `changeset version`은 계약을 다시 만들지 않는다
+// (v0.1.1 · v0.2.0 두 번 계약이 앞 판에 남은 채 태그가 나감). 태그 전에 막는다
+try {
+  sh("node", ["scripts/contract-kui.mjs", "--check"])
+} catch (e) {
+  die(
+    `계약 검사 실패 — pnpm contract:kui 뒤 커밋\n${String(e.stderr ?? "").trim()}`
+  )
+}
 if (git(["status", "--porcelain"])) die("작업 트리가 깨끗하지 않다(커밋 뒤에)")
 if (git(["branch", "--show-current"]) !== "master") die("master에서만")
 if (git(["tag", "--list", tag])) die(`${tag}가 이미 있다(이 컴퓨터)`)
