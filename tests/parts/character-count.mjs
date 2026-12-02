@@ -12,7 +12,7 @@ export default {
         await t.open({ theme: "web" })
         t.eq(await count(t, "block"), "0 / 100", "빈 값")
         await control(t, "block").click()
-        await t.page.keyboard.type("포장을 튼튼하게 부탁드립니다.")
+        await t.type("포장을 튼튼하게 부탁드립니다.")
         t.eq(await count(t, "block"), "16 / 100", "16자")
         t.eq(
           await described(control(t, "block")),
@@ -44,7 +44,7 @@ export default {
       const el = control(t, "block")
       await el.fill("가".repeat(100))
       await el.press("End")
-      await t.page.keyboard.type("나")
+      await t.type("나")
       t.eq(await count(t, "block"), "100 / 100", "친 글")
       t.eq(await el.getAttribute("aria-invalid"), null, "오류 아님")
       await el.fill("")
@@ -73,7 +73,7 @@ export default {
         const el = control(t, "over")
         const h = (await t.rect("@over")).h
         await el.click()
-        await t.page.keyboard.type("가".repeat(31))
+        await t.type("가".repeat(31))
         t.eq((await el.inputValue()).length, 31, "글 남음")
         t.eq(await count(t, "over"), "31 / 30", "수")
         t.eq(await el.getAttribute("aria-invalid"), "true", "invalid")
@@ -104,7 +104,7 @@ export default {
       await t.open()
       await spyLive(t, "over")
       await control(t, "over").click()
-      await t.page.keyboard.type("가".repeat(33))
+      await t.type("가".repeat(33))
       for (let i = 0; i < 4; i++) await t.page.keyboard.press("Backspace")
       await t.wait(100)
       t.eq(

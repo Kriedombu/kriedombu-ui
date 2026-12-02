@@ -231,7 +231,7 @@ export default {
     "UC-109-08 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "input-group", async () => {
         await control(t, "early").click()
-        await t.page.keyboard.type("kriedombu")
+        await t.type("kriedombu")
       })
       t.eq(await t.$("@early-out").textContent(), "kriedombu|1", "알림")
     },

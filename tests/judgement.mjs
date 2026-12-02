@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 
-import { Fail, WAIT_MS, hydratedPage } from "./lib.mjs"
+import { Fail, WAIT_MS, focusSettled, hydratedPage, typeInto } from "./lib.mjs"
 
 export const TABLE_PATH = path.resolve(
   import.meta.dirname,
@@ -209,11 +209,14 @@ async function act(t, step) {
     return
   }
   if ("채움" in step) return (await ready(step.채움)).fill(step.값)
-  if ("침" in step) return (await ready(step.침)).pressSequentially(step.글)
-  if ("글쇠" in step)
+  // 치기 · 글쇠는 앱이 미룬 초점 이동이 끝난 뒤(tests/lib.mjs focusSettled — stats-toolbar/시1 2026-12-03)
+  if ("침" in step) return typeInto(page, await ready(step.침), step.글)
+  if ("글쇠" in step) {
+    await focusSettled(page)
     return step.곳
       ? (await ready(step.곳)).press(step.글쇠)
       : page.keyboard.press(step.글쇠)
+  }
   if ("초점" in step) return (await ready(step.초점)).focus()
   if ("올림" in step) return (await ready(step.올림)).hover()
   if ("창값" in step)

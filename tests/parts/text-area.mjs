@@ -76,9 +76,9 @@ export default {
     ) => {
       await t.open()
       await control(t, "memo").click()
-      await t.page.keyboard.type("가")
+      await t.type("가")
       await t.page.keyboard.press("Enter")
-      await t.page.keyboard.type("나")
+      await t.type("나")
       await t.page.keyboard.press("Tab")
       t.eq(await control(t, "memo").inputValue(), "가\n나", "값")
       t.eq(await t.$("@sent").textContent(), "0", "제출 0")
@@ -177,7 +177,7 @@ export default {
         await el.evaluate((x) => x === document.activeElement),
         "초점을 받음"
       )
-      await t.page.keyboard.type("z")
+      await t.type("z")
       t.eq(await el.inputValue(), before, "값 그대로")
       await el.evaluate((x) => x.select())
       t.ok(
@@ -249,7 +249,7 @@ export default {
         await textIs(t, "reject", "저장하지 못했습니다", "거절")
         t.eq(await el.inputValue(), "첫 줄\n둘째 줄", "글 그대로")
         await el.press("End")
-        await t.page.keyboard.type("!")
+        await t.type("!")
         t.ok((await el.inputValue()).includes("!"), "다시 고칠 수 있음")
       },
     "UC-14-09 붙기 전에 친 두 줄이 남고 onChange 한 번 · 자란 높이": async (
@@ -257,9 +257,9 @@ export default {
     ) => {
       await beforeHydration(t, "text-area", async () => {
         await control(t, "early").click()
-        await t.page.keyboard.type("가나")
+        await t.type("가나")
         await t.page.keyboard.press("Enter")
-        await t.page.keyboard.type("다라")
+        await t.type("다라")
       })
       t.eq(
         await t.$("@early-out").textContent(),

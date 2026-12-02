@@ -247,7 +247,7 @@ export default [
             )
             .first()
             .focus()
-          await t.page.keyboard.type("20261125")
+          await t.type("20261125")
           await t.page.locator('[data-testid="apply"]').click()
           await t.page.waitForURL(/period=custom/)
           await t.page
@@ -278,7 +278,7 @@ export default [
               .locator('[role="spinbutton"]')
               .first()
               .focus()
-            await t.page.keyboard.type(v)
+            await t.type(v)
           }
           await typeAt(0, "20261126")
           await t.page.locator('[data-testid="apply"]').click()

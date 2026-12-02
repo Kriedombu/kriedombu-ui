@@ -308,7 +308,7 @@ const pageVars = {
       )
       t.eq(await pad(t, "top"), "0px", "위 여백 0")
       const y = await t.page.evaluate(() => scrollY)
-      await t.page.keyboard.type("상자 묶음")
+      await t.type("상자 묶음")
       t.eq(await t.page.evaluate(() => scrollY), y, "밀리지 않음")
       await t.$("@item-30").focus()
       t.eq(

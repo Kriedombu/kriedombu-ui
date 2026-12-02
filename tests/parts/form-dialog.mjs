@@ -269,7 +269,7 @@ const suites = [
             true,
             "읽기 전용"
           )
-          await t.page.keyboard.type("zzz")
+          await t.type("zzz")
           t.eq(await t.$("@slow-name").inputValue(), "박서준", "값 그대로")
           const box = t.page.locator(`${DLG} [data-slot="checkbox"] input`)
           await t.page
@@ -374,9 +374,9 @@ const suites = [
         await t.open()
         await open(t, "form")
         await t.$("@form-memo").focus()
-        await t.page.keyboard.type("a")
+        await t.type("a")
         await t.page.keyboard.press("Enter")
-        await t.page.keyboard.type("b")
+        await t.type("b")
         t.eq(await t.$("@form-memo").inputValue(), "a\nb", "줄바꿈")
         t.eq(await num(t, "form-n"), "0", "제출 안 됨")
         await t.$("@form-name").focus()
