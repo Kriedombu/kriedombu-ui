@@ -504,6 +504,22 @@ export const SITES = [
   ],
   [
     "photo.css",
+    ".kui-button.kui-rail-arrow[data-side]",
+    "--_bg",
+    "90%",
+    "research/견본/부품.css:217",
+    "color-mix(in srgb,var(--surface) 90%,transparent)",
+  ],
+  [
+    "photo.css",
+    ".kui-button.kui-rail-arrow[data-side]",
+    "top",
+    "50%",
+    "research/견본/부품.css:217",
+    "top:calc(50% - var(--c-h)/2)",
+  ],
+  [
+    "photo.css",
     ".kui-gallery-position",
     "padding",
     "2px",

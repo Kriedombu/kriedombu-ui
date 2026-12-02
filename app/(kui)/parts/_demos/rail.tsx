@@ -89,6 +89,41 @@ function SampleCard({ i }: { i: number }) {
     </a>
   )
 }
+/** 한 칸 = 줄 폭 전체(배너) — 안내 넷 */
+const NOTICES = [
+  ["첫째 안내 — 짧은 제목", "안내 설명 자리. 한두 문장이 들어갑니다."],
+  [
+    "둘째 안내 — 제목이 조금 긴 경우",
+    "이전 · 다음 · 점 · 손가락으로 넘깁니다.",
+  ],
+  ["셋째 안내", "동작 줄이기를 켜면 미끄러지지 않고 바로 옮깁니다."],
+  ["넷째 안내", "마지막 칸에서는 「다음」이 막힙니다(초점은 남습니다)."],
+] as const
+function Slide({ i }: { i: number }) {
+  const [title, text] = NOTICES[i % NOTICES.length]
+  return (
+    <div
+      style={{
+        display: "grid",
+        alignContent: "end",
+        gap: "var(--kui-space-2)",
+        minHeight: 160,
+        padding: "var(--kui-sec)",
+        boxSizing: "border-box",
+        borderRadius: "var(--kui-card-r)",
+        background: "var(--surface-secondary)",
+      }}
+    >
+      <strong>{title}</strong>
+      <span>{text}</span>
+      <a href={`#notice-${i}`} style={{ minHeight: 24, width: "fit-content" }}>
+        자세히<span className="sr-only"> — {title}</span>
+      </a>
+    </div>
+  )
+}
+const slides = (n: number) =>
+  Array.from({ length: n }, (_, i) => <Slide key={i} i={i} />)
 /** 가벼운 칸 — 많음 시험 */
 const boxes = (n: number) =>
   Array.from({ length: n }, (_, i) => (
@@ -201,6 +236,61 @@ export default function RailDemo() {
       <Section id="footer" title="버튼 아래(footer)">
         <Rail data-testid="rfoot" title="새 상품" controls="footer">
           {cards(12)}
+        </Rail>
+      </Section>
+      <Section
+        id="sizes"
+        title="항목 너비 — itemSize sm 160(기본) · md 200 · lg 240"
+        note="고정 너비라 끝 항목이 잘려 보여 더 있음을 알립니다. md · lg는 CardGrid md · lg의 640 이상 최소 너비"
+      >
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <Rail
+            key={size}
+            data-testid={`rsize-${size}`}
+            title={`itemSize ${size}`}
+            itemSize={size}
+          >
+            {cards(12)}
+          </Rail>
+        ))}
+      </Section>
+      <Section
+        id="full"
+        title="한 항목 = 리스트 너비 전체(배너) — itemSize full"
+        note="항목 사이 gap 0 · 한 번에 한 항목씩 멈춥니다. 점 수 = 항목 수"
+      >
+        <Rail data-testid="rfull" title="안내" itemSize="full">
+          {slides(4)}
+        </Rail>
+        <Rail
+          data-testid="rfull-foot"
+          title="안내(버튼 아래)"
+          itemSize="full"
+          controls="footer"
+        >
+          {slides(4)}
+        </Rail>
+      </Section>
+      <Section
+        id="sides"
+        title="앞뒤 화살표 — controls sides"
+        note="리스트 양 끝 위에 겹친 이전 · 다음 버튼(Gallery 화살표와 같은 모양). 끝에 닿은 화살표는 감추고 키보드 포커스가 닿으면 보입니다"
+      >
+        <Rail
+          data-testid="rsides"
+          title="함께 보면 좋은 상품"
+          controls="sides"
+          itemSize="md"
+        >
+          {cards(12)}
+        </Rail>
+        <Rail
+          data-testid="rsides-full"
+          title="안내(앞뒤 화살표)"
+          controls="sides"
+          itemSize="full"
+        >
+          {slides(4)}
         </Rail>
       </Section>
       <Section id="nodots" title="점 없음 · 버튼 없음">

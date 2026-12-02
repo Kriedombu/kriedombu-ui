@@ -3,6 +3,10 @@
 // 91 슬라이드(가로 넘김 줄) — 가로 스크롤 스냅 + 이전 · 다음 단추 + 점. 대런 웹 components/kit/rail.tsx:35-270
 // 저절로 넘기지 않는다(WCAG 2.2.2) · 단추는 한 화면씩 · 끝에 닿은 단추는 aria-disabled(초점이 남는다) · 다 들어가면 단추 · 점을 그리지 않는다
 // 터치 = (hover: none)에서는 점만(점이 없으면 단추) · 점은 20까지, 넘으면 「n / m」(05 40-21)
+// 칸 너비(itemSize · D9 · 결정 115): sm 160(견본 91) · md 200 · lg 240(94 CardGrid md · lg의 640 이상 최소 폭) — 고정 폭이라 끝 칸이 잘려 보여 넘길 것이 있음을 알림
+//   (Material 3 Carousel 「uncontained」) · full = 한 칸이 줄 폭 전체(배너 — 사이 0 · 한 번에 한 칸씩 멈춤 scroll-snap-stop)
+// 앞뒤 화살표(controls="sides" · D9): 줄 양 끝 위에 겹친 이전 · 다음(90 Gallery의 화살표 꼴 그대로). 차례는 이전 → 다음 → 줄(머리 단추와 같음).
+//   끝에 닿은 쪽은 aria-disabled로 초점은 남기고, 초점이 없으면 감춘다(칸을 가리지 않게)
 // 역할: 제목으로 이름 붙은 region(section) + 초점 받는 목록(이름 rail.list). 칸이 모두 DOM에 있고 목록으로 읽히는 가로 스크롤 줄이라
 //   APG Carousel(슬라이드 group · roledescription)을 쓰지 않는다 — 캐러셀이라 밝히고 슬라이드 역할을 빠뜨리던 꼴을 걷음(D5 찾은 것 7 · 22)
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -31,8 +35,10 @@ export type RailProps = DomProps & {
   action?: ReactNode
   /** 단추 이름 앞말 — 없으면 글 제목, 그것도 없으면 「슬라이드」 */
   label?: string
-  /** 이전 · 다음 자리 */
-  controls?: "header" | "footer"
+  /** 이전 · 다음 자리 — header 제목 줄 오른쪽 · footer 줄 아래(이전 · 점 · 다음) · sides 줄 양 끝 위에 겹침 */
+  controls?: "header" | "footer" | "sides"
+  /** 칸 너비 — sm 160 · md 200 · lg 240 · full 줄 폭 전체(한 칸씩 — 배너) */
+  itemSize?: "sm" | "md" | "lg" | "full"
   /** 이전 · 다음 단추(기본 켬 — 터치에서는 점만) */
   hasControls?: boolean
   hasDots?: boolean
@@ -49,6 +55,7 @@ export function Rail({
   action,
   label,
   controls = "header",
+  itemSize = "sm",
   hasControls = true,
   hasDots = true,
   children,
@@ -119,6 +126,7 @@ export function Rail({
       aria-controls={`${id}-list`}
       aria-disabled={view.start || undefined}
       data-slot="rail-prev"
+      data-side={controls === "sides" ? "start" : undefined}
       className="kui-button kui-rail-arrow"
       onClick={() => !view.start && go(view.page - 1)}
     >
@@ -135,6 +143,7 @@ export function Rail({
       aria-controls={`${id}-list`}
       aria-disabled={view.end || undefined}
       data-slot="rail-next"
+      data-side={controls === "sides" ? "end" : undefined}
       className="kui-button kui-rail-arrow"
       onClick={() => !view.end && go(view.page + 1)}
     >
@@ -173,11 +182,29 @@ export function Rail({
       )
     ) : null
 
+  const list = (
+    <ul
+      id={`${id}-list`}
+      ref={ref}
+      tabIndex={0}
+      aria-label={copy.rail.list(name)}
+      onScroll={measure}
+      className="kui-rail-list"
+      data-slot="rail-list"
+    >
+      {items.map((child, i) => (
+        <li key={i} className="kui-rail-item">
+          {child}
+        </li>
+      ))}
+    </ul>
+  )
   return (
     <section
       {...domProps(rest, "rail")}
       aria-labelledby={`${id}-title`}
       data-controls={controls}
+      data-item-size={itemSize}
       data-touch-buttons={!hasDots || undefined}
       className="kui-rail"
     >
@@ -202,21 +229,20 @@ export function Rail({
           </div>
         )}
       </div>
-      <ul
-        id={`${id}-list`}
-        ref={ref}
-        tabIndex={0}
-        aria-label={copy.rail.list(name)}
-        onScroll={measure}
-        className="kui-rail-list"
-        data-slot="rail-list"
-      >
-        {items.map((child, i) => (
-          <li key={i} className="kui-rail-item">
-            {child}
-          </li>
-        ))}
-      </ul>
+      {controls === "sides" ? (
+        // 화살표가 줄 앞 — Tab이 이전 → 다음 → 줄(카드를 다 지나야 다음에 닿지 않게)
+        <div className="kui-rail-track" data-slot="rail-track">
+          {showButtons && (
+            <span className="kui-rail-buttons">
+              {prev}
+              {next}
+            </span>
+          )}
+          {list}
+        </div>
+      ) : (
+        list
+      )}
       {controls === "footer" && many && (showButtons || dots) ? (
         <div className="kui-rail-foot" data-slot="rail-foot">
           {showButtons && <span className="kui-rail-buttons">{prev}</span>}
