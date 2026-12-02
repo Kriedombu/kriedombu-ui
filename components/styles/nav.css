@@ -534,12 +534,25 @@
   .kui-nav-row:active {
     background: var(--hover);
   }
+  /* 서랍 지금 줄(D10 ① — 웹 보일러플레이트에서 옅은 칸 + 안쪽 1px 선이 바로 아래 검색 칸 · 입력 칸과 같은 꼴로 읽혀 「지금 쪽」이 드러나지 않음).
+     81 옆 막대의 지금 위치와 같은 역할 · 같은 꼴: 바탕 nav-active · 글 · 아이콘 accent-soft-foreground(nav-active 위 AA — 81에서 잼) ·
+     시작 쪽 2px accent 띠(위아래 8 안쪽) · 굵은 글. 근거: Carbon UI Shell 왼쪽 판 선택 줄 = 선택 바탕 + 시작 쪽 띠(border-interactive) ·
+     APG aria-current="page". 구분선은 감춤 · 모서리 --c-r 그대로 */
   .kui-nav-row[aria-current="page"] {
+    position: relative;
     border-bottom-color: transparent;
     border-radius: var(--kui-c-r);
-    background: var(--sel);
-    box-shadow: inset 0 0 0 1px var(--sel-border);
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
     font-weight: var(--kui-weight-strong);
+  }
+  .kui-nav-row[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--kui-space-2);
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--accent);
   }
   .kui-header-icon-wrap {
     display: inline-flex;
@@ -596,6 +609,9 @@
     }
     .kui-nav-row[aria-current="page"] {
       border-inline-start: 2px solid Highlight;
+    }
+    .kui-nav-row[aria-current="page"]::before {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

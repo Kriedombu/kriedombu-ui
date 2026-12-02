@@ -263,7 +263,7 @@ export default {
           "99+"
         )
       },
-    "서랍 — 375에서 메뉴 단추 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 링크를 누르면 이동하고 닫힘":
+    "서랍 — 375에서 메뉴 단추 · 왼쪽 288(85%) · 줄 --row-h + 4 · 사이 0 · 지금 줄은 81과 같은 꼴(D10 ①) · 링크를 누르면 이동하고 닫힘":
       async (t) => {
         await t.page.setViewportSize({ width: 375, height: 800 })
         await t.open()
@@ -288,13 +288,50 @@ export default {
           "지금 줄은 구분선 감춤"
         )
         t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 줄")
+        // 지금 줄 = 81 옆 막대의 지금 위치와 같은 꼴(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 띠(위아래 8 안쪽) · 굵은 글
+        const cur = await rows.nth(0).evaluate((e) => {
+          const cs = getComputedStyle(e)
+          const bar = getComputedStyle(e, "::before")
+          const r = e.getBoundingClientRect()
+          const icon = e.querySelector(".kui-nav-icon")
+          return {
+            bg: cs.backgroundColor,
+            fg: cs.color,
+            weight: cs.fontWeight,
+            bar: [
+              bar.content,
+              bar.width,
+              bar.backgroundColor,
+              parseFloat(bar.top),
+              parseFloat(bar.bottom),
+              parseFloat(bar.left),
+            ],
+            h: r.height,
+            iconFg: icon && getComputedStyle(icon).color,
+          }
+        })
+        t.eq(cur.bg, await t.token("@header", "nav-active"), "지금 바탕")
         t.eq(
-          await rows
-            .nth(0)
-            .evaluate((e) => getComputedStyle(e).backgroundColor),
-          await t.token("@header", "sel"),
-          "지금 바탕"
+          cur.fg,
+          await t.token("@header", "accent-soft-foreground"),
+          "지금 글"
         )
+        t.ok(Number(cur.weight) >= 600, `지금 굵은 글 ${cur.weight}`)
+        t.eq(
+          cur.bar.slice(0, 3),
+          ['""', "2px", await t.token("@header", "accent")],
+          "시작 쪽 띠"
+        )
+        t.eq(cur.bar.slice(3), [8, 8, 0], "띠 위아래 8 · 시작 끝")
+        if (cur.iconFg) t.eq(cur.iconFg, cur.fg, "아이콘도 같은 글색")
+        // 다른 줄은 바탕 · 띠 없음
+        const other = await rows
+          .nth(1)
+          .evaluate((e) => [
+            getComputedStyle(e).backgroundColor,
+            getComputedStyle(e, "::before").content,
+          ])
+        t.eq(other, ["rgba(0, 0, 0, 0)", "none"], "다른 줄은 바탕 · 띠 없음")
         await rows.nth(1).click()
         await t.page.waitForURL("**/parts/top-nav?tab=quote")
         await dlg.waitFor({ state: "detached" })
