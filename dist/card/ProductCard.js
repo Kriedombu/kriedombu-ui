@@ -8,13 +8,16 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 //   inset 안쪽 여백 둘레 · 사진도 안쪽. 94 CardGrid 안에서는 격자의 cardVariant를 따른다(격자 틈이 꼴과 함께 정해짐)
 // 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
 // 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
+// D9(결정 115 — 웹 보일러플레이트 ItemCard): photo 대신 그림 자리 media(아무 그림 — 89 시드 색 표지 등) · 위 글 eyebrow · 설명 description(두 줄) ·
+//   가로 꼴 orientation="horizontal"(그림 칸 96 왼쪽 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
+//   세로 그림 자리는 1:1 틀 · 가로는 두 열(그림 열 · 글 열 — 글 열 위 링크 글 · 아래 값 구역)(D9 사용자 판정 2026-12-02)
 import { useId } from "react";
 import { AppLink } from "../behavior/aria-router.js";
 import { domProps } from "../core/dom-props.js";
 import { Photo } from "../photo/Photo.js";
 import { Truncate } from "../text/Truncate.js";
 import { useGridCardVariant } from "./card-variant.js";
-export function ProductCard({ href, name, headingLevel = 3, photo, code, spec, badges, price, action, variant, ...rest }) {
+export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebrow, description, code, spec, badges, price, action, variant, orientation = "vertical", ...rest }) {
     const badgeId = useId();
     const fromGrid = useGridCardVariant();
     if (process.env.NODE_ENV !== "production" &&
@@ -24,5 +27,5 @@ export function ProductCard({ href, name, headingLevel = 3, photo, code, spec, b
         console.warn(`ProductCard: 꼴 「${variant}」이 격자 꼴 「${fromGrid}」과 다릅니다 — 격자 안에서는 CardGrid cardVariant로 고릅니다(격자 틈이 꼴을 따름)`);
     const shape = variant ?? fromGrid ?? "flush";
     const Heading = `h${headingLevel}`;
-    return (_jsxs("article", { ...domProps(rest, "product-card"), "data-variant": shape, className: "kui-product", children: [_jsxs(AppLink, { href: href, "aria-label": name, "aria-describedby": badges ? badgeId : undefined, className: "kui-product-link", "data-slot": "product-link", children: [_jsx(Photo, { src: photo.src, alt: "", ratio: photo.ratio, fit: photo.fit, loading: photo.loading, isPriority: photo.isPriority, fallbackIcon: photo.fallbackIcon }), _jsxs("div", { className: "kui-product-info", children: [code && _jsx("span", { className: "kui-product-sub", children: code }), _jsx(Heading, { className: "kui-product-name", children: _jsx(Truncate, { lines: 2, isFocusable: false, children: name }) }), spec && _jsx("span", { className: "kui-product-sub", children: spec })] })] }), _jsxs("div", { className: "kui-product-buy", "data-slot": "product-buy", children: [_jsx("div", { id: badgeId, className: "kui-product-badges", children: badges }), price && _jsx("div", { className: "kui-product-price", children: price }), action] })] }));
+    return (_jsxs("article", { ...domProps(rest, "product-card"), "data-variant": shape, "data-orientation": orientation, className: "kui-product", children: [_jsxs(AppLink, { href: href, "aria-label": name, "aria-describedby": badges ? badgeId : undefined, className: "kui-product-link", "data-slot": "product-link", children: [photo ? (_jsx(Photo, { src: photo.src, alt: "", ratio: photo.ratio, fit: photo.fit, loading: photo.loading, isPriority: photo.isPriority, fallbackIcon: photo.fallbackIcon })) : (_jsx("div", { className: "kui-product-media", "data-slot": "product-media", children: media })), _jsxs("div", { className: "kui-product-info", children: [eyebrow && _jsx("span", { className: "kui-product-eyebrow", children: eyebrow }), code && _jsx("span", { className: "kui-product-sub", children: code }), _jsx(Heading, { className: "kui-product-name", children: _jsx(Truncate, { lines: 2, isFocusable: false, children: name }) }), spec && _jsx("span", { className: "kui-product-sub", children: spec }), description && (_jsx("span", { className: "kui-product-desc", children: description }))] })] }), _jsxs("div", { className: "kui-product-buy", "data-slot": "product-buy", children: [_jsx("div", { id: badgeId, className: "kui-product-badges", children: badges }), price && _jsx("div", { className: "kui-product-price", children: price }), action] })] }));
 }
