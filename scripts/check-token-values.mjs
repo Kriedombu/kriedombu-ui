@@ -97,6 +97,13 @@ const ALLOW = [
     "81 옆 메뉴 지금 위치의 왼쪽 띠 2(위 줄 · 강제 색은 2px Highlight — 05 20-6)와 같은 띠 — 78 세로(한 페이지 설명 D4-1 목차 · 권고-기록)",
   ],
   [
+    "서랍 메뉴 줄(80) 지금 띠 2",
+    /\.kui-nav-row\[aria-current="page"\]::before/,
+    /^width$/,
+    /^2px$/,
+    "81 옆 메뉴 지금 위치의 왼쪽 띠 2(위 줄)와 같은 띠 — 80 서랍 지금 줄을 81과 같은 꼴로(D10 ① · 결정 122 · 명세 60 공통 약속 3)",
+  ],
+  [
     "머리글 아래 띄움 12",
     null,
     /^scroll-(padding|margin)(-top|-bottom|-block)?(-start|-end)?$/,
