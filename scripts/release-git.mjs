@@ -6,7 +6,9 @@
 // 묶음 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
 //
 // 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version` → `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`
-// 지키는 것: 작업 트리 깨끗 · master · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
+// 지키는 것: 작업 트리 깨끗 · master 또는 유지 줄기 · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
+// 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 앞 판 줄에 고침만 내는 흔한 꼴(semantic-release 「Workflow configuration」의
+// maintenance branch `N.N.x` — 그 줄기는 범위 안 판만 낸다 · Node.js `v20.x` 줄). package.json 판의 major.minor가 줄기 이름과 같을 때만
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
@@ -39,7 +41,19 @@ try {
   )
 }
 if (git(["status", "--porcelain"])) die("작업 트리가 깨끗하지 않다(커밋 뒤에)")
-if (git(["branch", "--show-current"]) !== "master") die("master에서만")
+const branch = git(["branch", "--show-current"])
+const line = /^v(\d+)\.(\d+)\.x$/.exec(branch)
+if (branch !== "master") {
+  if (!line)
+    die(
+      `master 또는 유지 줄기(v<major>.<minor>.x)에서만 — 지금 ${branch || "(줄기 없음)"}`
+    )
+  const [major, minor] = pkg.version.split(".")
+  if (`${major}.${minor}` !== `${line[1]}.${line[2]}`)
+    die(
+      `유지 줄기 ${branch}에서는 ${line[1]}.${line[2]}.* 판만 — package.json은 ${pkg.version}`
+    )
+}
 if (git(["tag", "--list", tag])) die(`${tag}가 이미 있다(이 컴퓨터)`)
 if (git(["ls-remote", "--tags", "origin", `refs/tags/${tag}`]))
   die(`${tag}가 이미 있다(원격)`)
@@ -89,11 +103,11 @@ try {
       "commit",
       "-q",
       "-m",
-      `release: ${pkg.name} ${tag}\n\n묶음(pnpm pack)만 — master ${head}에서 만듦 · scripts/release-git.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
+      `release: ${pkg.name} ${tag}\n\n묶음(pnpm pack)만 — ${branch} ${head}에서 만듦 · scripts/release-git.mjs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
     ],
     { cwd: wt }
   )
-  git(["tag", "-a", tag, "-m", `${pkg.name} ${tag} (master ${head})`], {
+  git(["tag", "-a", tag, "-m", `${pkg.name} ${tag} (${branch} ${head})`], {
     cwd: wt,
   })
 
@@ -107,7 +121,7 @@ try {
       die(`태그의 ${f}가 묶음과 다르다`)
   }
   console.log(
-    `판 만듦 — ${tag} · release ${git(["rev-parse", "--short", "release"])} · 파일 ${files.length}(묶음과 바이트까지 같음) · master ${head}`
+    `판 만듦 — ${tag} · release ${git(["rev-parse", "--short", "release"])} · 파일 ${files.length}(묶음과 바이트까지 같음) · ${branch} ${head}`
   )
   if (push) {
     git(["push", "origin", "release"])
