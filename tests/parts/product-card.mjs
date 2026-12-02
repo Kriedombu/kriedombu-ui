@@ -591,6 +591,7 @@ export default [
                     getComputedStyle(m).borderBottomLeftRadius,
                   ],
                   inLink: Boolean(m.closest("a")),
+                  square: [mr.width, mr.height],
                   eyebrow: R(q(".kui-product-eyebrow")).bottom,
                   name: R(q(".kui-product-name")).top,
                   desc: [
@@ -604,6 +605,12 @@ export default [
               })
               t.eq(g.media, [1, 1, 1], `${d} ${id} 그림이 선 안쪽 위 끝까지`)
               t.eq(g.radius, [`${g.r - 1}px`, "0px"], `${d} ${id} 모서리`)
+              t.near(
+                g.square[1],
+                g.square[0],
+                0.5,
+                `${d} ${id} 그림 자리 1:1 틀(넣은 그림이 2:3이어도 — D9 판정)`
+              )
               t.ok(
                 g.inLink && g.descInLink,
                 `${d} ${id} 그림 · 설명은 링크 구역`
@@ -654,6 +661,15 @@ export default [
                   info: [info.left - cr.left, info.top - cr.top],
                   infoRight: cr.right - info.right,
                   buy: buy.left - cr.left,
+                  buyEnd: [
+                    buy.bottom,
+                    Math.max(
+                      mr.bottom,
+                      info.bottom +
+                        parseFloat(getComputedStyle(c).rowGap) +
+                        buy.height
+                    ),
+                  ],
                   badge: badge && [badge.right - cr.left, badge.top - cr.top],
                   bottom:
                     cr.bottom - Math.max(mr.bottom, buy.bottom, info.bottom),
@@ -671,6 +687,12 @@ export default [
               t.near(g.info[1], p + 1, 0.5, `${d} ${id} 글 위 맞춤`)
               t.near(g.infoRight, p + 1, 0.5, `${d} ${id} 글 오른쪽 여백`)
               t.near(g.buy, g.info[0], 0.5, `${d} ${id} 값 구역 = 글 칸 시작`)
+              t.near(
+                g.buyEnd[0],
+                g.buyEnd[1],
+                0.5,
+                `${d} ${id} 값 구역은 글 열 아래 끝 — 그림이 길면 그림 아래 끝에 맞춤(D9 판정)`
+              )
               t.ok(g.bottom >= p + 1 - 0.5, `${d} ${id} 아래 여백 ${g.bottom}`)
               if (g.badge) {
                 t.near(

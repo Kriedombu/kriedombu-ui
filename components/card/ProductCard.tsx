@@ -10,6 +10,7 @@
 // 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
 // D9(결정 115 — 웹 보일러플레이트 ItemCard): photo 대신 그림 자리 media(아무 그림 — 89 시드 색 표지 등) · 위 글 eyebrow · 설명 description(두 줄) ·
 //   가로 꼴 orientation="horizontal"(그림 칸 96 왼쪽 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
+//   세로 그림 자리는 1:1 틀 · 가로는 두 열(그림 열 · 글 열 — 글 열 위 링크 글 · 아래 값 구역)(D9 사용자 판정 2026-12-02)
 import { useId, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"

@@ -241,7 +241,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="media"
-        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림"
+        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 틀"
         note="media에 89 Photo의 시드 색 표지(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
       >
         <CardGrid size="md">
@@ -296,7 +296,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="horizontal"
-        title="가로 꼴(D9) — 그림 왼쪽 96 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레"
+        title="가로 꼴(D9) — 그림 열 96 · 글 열(위 링크 글 · 아래 값 · 버튼) · 두 꼴 모두 안쪽 여백 둘레"
       >
         <div
           style={{ display: "grid", gap: 12, maxWidth: 560 }}
