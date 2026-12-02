@@ -169,3 +169,18 @@ export async function checkStates(t, names, extra = {}) {
       }
     }
 }
+
+/**
+ * 브라우저의 ICU 구분자를 바꿔 심는다 — Intl.DateTimeFormat의 formatToParts가 내는 구획 사이 글(literal)을 모두 「/」로.
+ * CLDR 49는 한국어 숫자 날짜를 「2026/11/25」로 바꿨다(CLDR 48까지 「2026. 11. 25.」). 서버(Node)와 브라우저의 ICU 판이 다르면
+ * 서버 HTML과 첫 그림이 갈린다(React #418). 칸은 런타임 구분자를 그리지 않으므로 심어도 보이는 꼴이 같아야 한다. t.open 앞에 부른다
+ */
+export const otherIcuLiterals = (t) =>
+  t.page.addInitScript(() => {
+    const parts = Intl.DateTimeFormat.prototype.formatToParts
+    Intl.DateTimeFormat.prototype.formatToParts = function (d) {
+      return parts
+        .call(this, d)
+        .map((p) => (p.type === "literal" ? { ...p, value: "/" } : p))
+    }
+  })
