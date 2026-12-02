@@ -167,7 +167,7 @@ export default {
           await t.$("@dismiss").click()
           await t.wait(200)
           await input(t, "a", part).focus()
-          await t.page.keyboard.type("1")
+          await t.type("1")
           t.eq(await input(t, "a", part).inputValue(), "", `${part} 못 적음`)
         }
         t.eq(await opens(t, "a"), "2", "창 두 번")
@@ -527,9 +527,9 @@ export default {
       async (t) => {
         await beforeHydration(t, "address-fields", async () => {
           await input(t, "early", "zip").click()
-          await t.page.keyboard.type("1")
+          await t.type("1")
           await input(t, "early", "detail").click()
-          await t.page.keyboard.type("5층")
+          await t.type("5층")
         })
         t.eq(
           await value(t, "early"),

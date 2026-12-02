@@ -53,7 +53,7 @@ export default {
             i,
             `${i} 지금 자리`
           )
-          await t.page.keyboard.type(c)
+          await t.type(c)
           await t.wait(80)
         }
         t.eq(await shown(t, "a"), "123456", "보임")
@@ -87,7 +87,7 @@ export default {
     "UC-25-03 Backspace — 앞 자리부터 하나씩": async (t) => {
       await t.open()
       await input(t, "a").focus()
-      await t.page.keyboard.type("123", { delay: 40 })
+      await t.type("123", { delay: 40 })
       for (const want of ["12____", "1_____", "______", "______"]) {
         await t.page.keyboard.press("Backspace")
         await t.wait(80)
@@ -155,14 +155,14 @@ export default {
         // 거절하는 때를 시험이 정한다(견본의 0.6초 대신) — 확인 중을 재는 동안 끝나지 않게
         await t.page.evaluate(() => (window.__kuiHold = true))
         await input(t, "check").focus()
-        await t.page.keyboard.type("111111", { delay: 30 })
+        await t.type("111111", { delay: 30 })
         await t.$("@go").click()
         await t.page.waitForFunction(
           () => typeof window.__kuiReject === "function"
         )
         await input(t, "check").focus()
         await t.page.keyboard.press("Backspace")
-        await t.page.keyboard.type("9")
+        await t.type("9")
         // 친 글이 그려질 틈(한 프레임) 뒤에 본다
         await t.page.evaluate(
           () =>
@@ -211,15 +211,15 @@ export default {
     ) => {
       await t.open()
       await input(t, "a").focus()
-      await t.page.keyboard.type("a", { delay: 30 })
+      await t.type("a", { delay: 30 })
       await t.page.keyboard.insertText("가")
       await t.wait(80)
       t.eq(await shown(t, "a"), "______", "버림")
       t.eq(await slots(t, "four").count(), 4, "네 자리")
-      await t.page.keyboard.type("123456", { delay: 40 })
+      await t.type("123456", { delay: 40 })
       await t.page.keyboard.press("Backspace")
       await t.wait(80)
-      await t.page.keyboard.type("7")
+      await t.type("7")
       await t.wait(80)
       t.eq(await t.$("@done").textContent(), "123456|123457", "두 번")
     },
@@ -322,7 +322,7 @@ export default {
       async (t) => {
         await t.open()
         await input(t, "a").focus()
-        await t.page.keyboard.type("12")
+        await t.type("12")
         const look = await t.page
           .locator('[data-testid="a"] [data-slot="input-otp-slot-value"]')
           .evaluateAll((x) =>
@@ -403,7 +403,7 @@ export default {
     "05 20-5 붙기 전에 친 번호가 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "otp-field", async () => {
         await input(t, "early").focus()
-        await t.page.keyboard.type("1234")
+        await t.type("1234")
       })
       await t.wait(200)
       t.eq(await t.$("@early-out").textContent(), "1234|1", "알림")

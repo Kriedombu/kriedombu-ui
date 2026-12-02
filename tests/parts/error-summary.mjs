@@ -172,7 +172,7 @@ export default [
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
-        await t.page.keyboard.type("박스")
+        await t.type("박스")
         t.eq((await links(t)).length, 3, "한 줄 줄어듦")
         t.eq(
           await t.$(`${SUM} .kui-alert-title`).textContent(),
@@ -183,7 +183,7 @@ export default [
         await t.page.locator(`${SUM} a`).first().click()
         await t.page.keyboard.press("Enter")
         await t.page.locator(`${SUM} a`).first().click()
-        await t.page.keyboard.type("2026")
+        await t.type("2026")
         t.eq(
           await links(t),
           ["사진 — 한 장 이상 등록해 주십시오."],

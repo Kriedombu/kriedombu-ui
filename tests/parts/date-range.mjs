@@ -14,7 +14,7 @@ const shown = (t, id) =>
   )
 const type = async (t, id, i, digits) => {
   await segs(t, id, i).first().focus()
-  await t.page.keyboard.type(digits, { delay: 10 })
+  await t.type(digits, { delay: 10 })
   await t.wait(60)
 }
 
