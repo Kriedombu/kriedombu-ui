@@ -114,7 +114,9 @@ function Slide({ i }: { i: number }) {
         background: "var(--surface-secondary)",
       }}
     >
-      <strong>{title}</strong>
+      <span style={{ fontSize: "var(--kui-s)", lineHeight: "var(--kui-s-lh)" }}>
+        {title}
+      </span>
       <span>{text}</span>
       <a href={`#notice-${i}`} style={{ minHeight: 24, width: "fit-content" }}>
         자세히<span className="sr-only"> — {title}</span>

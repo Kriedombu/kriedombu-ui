@@ -197,7 +197,7 @@ function HeaderSearch() {
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <strong>가게 이름</strong>
+      <span data-slot="demo-brand">가게 이름</span>
       <Drawer
         trigger={
           <IconButton
