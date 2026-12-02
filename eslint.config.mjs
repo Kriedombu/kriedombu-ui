@@ -59,6 +59,40 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // 날짜 · 시각 글은 런타임 ICU에 맡기지 않는다 — 서버(Node)와 브라우저의 ICU · CLDR 판이 다르면 글이 갈려 붙이기가 깨진다(React #418).
+  // CLDR 49가 한국어 숫자 날짜를 「2026/11/25」로 바꿔 Node 26(ICU 79)의 서버 HTML과 브라우저(CLDR 48)의 첫 그림이 갈렸다(2026-12-03).
+  // 보이는 꼴은 시스템이 정한다: 날짜 dateText · 시각 timeText(components/input/date-text.ts) · 구획 사이 글 literalText(segment-field.tsx)
+  {
+    files: [
+      "app/**/*.{ts,tsx}",
+      "components/**/*.{ts,tsx}",
+      "hooks/**/*.{ts,tsx}",
+      "lib/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "MemberExpression[object.name='Intl'][property.name='DateTimeFormat']",
+          message:
+            "날짜 · 시각 글을 Intl.DateTimeFormat에 맡기지 않는다(ICU 판마다 달라 서버 · 브라우저가 갈림) — dateText · timeText를 쓴다",
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name=/^toLocale(Date|Time)String$/]",
+          message:
+            "toLocaleDateString · toLocaleTimeString은 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
+        },
+        {
+          selector:
+            "ImportSpecifier[imported.name=/^(DateFormatter|useDateFormatter)$/]",
+          message:
+            "DateFormatter는 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
+        },
+      ],
+    },
+  },
   {
     files: ["tests/**/*.mjs"],
     rules: { "import/no-anonymous-default-export": "off" },

@@ -5,6 +5,7 @@ import {
   checkStates,
   lefts,
   liveLog,
+  otherIcuLiterals,
   spyLive,
 } from "../input-tools.mjs"
 
@@ -503,5 +504,13 @@ export default {
       await put(t, "early", false, "905")
       t.eq(await shown(t, "early"), "오전 9:05", "붙은 뒤")
     },
+    "05 15 런타임 ICU 구분자와 상관없이 오전 9:05(브라우저에 「/」를 심음 — 서버 HTML과 첫 그림이 같음)":
+      async (t) => {
+        await otherIcuLiterals(t)
+        await t.open()
+        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 칸")
+        await put(t, "a", true, "230")
+        t.eq(await shown(t, "a"), "오후 2:30", "친 뒤")
+      },
   },
 }

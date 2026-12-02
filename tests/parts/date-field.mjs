@@ -10,6 +10,7 @@ import {
   lefts,
   liveLog,
   liveSaid,
+  otherIcuLiterals,
   spyLive,
 } from "../input-tools.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -738,5 +739,14 @@ export default {
       await t.wait(40)
       t.eq(await shown(t, "b"), "2026.11.25", "그대로")
     },
+    "05 여쭘-2 런타임 ICU 구분자와 상관없이 2026.11.25(브라우저에 CLDR 49 「/」를 심음 — 서버 HTML과 첫 그림이 같음)":
+      async (t) => {
+        await otherIcuLiterals(t)
+        await t.open()
+        t.eq(await shown(t, "zero"), "2027.01.04", "값 있는 칸")
+        t.eq(await shown(t, "a"), "연도.월.일", "빈 구획의 자리글")
+        await type(t, "a", "20261125")
+        t.eq(await shown(t, "a"), "2026.11.25", "친 뒤")
+      },
   },
 }
