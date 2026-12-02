@@ -55,12 +55,16 @@ export const OVERLAY: Record<string, Usage> = {
 </FormDialog>`,
   },
   drawer: {
-    when: "좁은 너비에서 화면 옆으로 나오는 패널 — 필터 · 메뉴",
+    when: "좁은 너비에서 화면 옆이나 위에서 나오는 패널 — 필터 · 메뉴 · 헤더 검색(위)",
     avoid:
       "넓은 너비는 사이드 패널 · 짧은 선택은 Menu · 아래에서 올리면 BottomSheet",
     props: [
       { name: "trigger", of: "Drawer", note: "여는 버튼" },
-      { name: "placement", of: "Drawer", note: "left(기본) · right" },
+      {
+        name: "placement",
+        of: "Drawer",
+        note: "left(기본) · right · top(헤더에서 내려오는 검색 — 너비 100%)",
+      },
       { name: "footer", of: "Drawer", note: "아래 버튼 그룹(「결과 보기」)" },
       {
         name: "closeOnLink",
@@ -68,10 +72,15 @@ export const OVERLAY: Record<string, Usage> = {
         note: "안의 링크를 누르면 닫힘(메뉴 드로어)",
       },
     ],
-    code: `import { Button, Drawer } from "kriedombu-ui"
+    code: `import { Search } from "lucide-react"
+import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
 
 <Drawer trigger={<Button variant="outline">필터</Button>} title="필터" placement="right">
   {filters}
+</Drawer>
+
+<Drawer trigger={<IconButton label="검색 열기" icon={<Search />} />} title="사이트 검색" placement="top">
+  <SearchField label="사이트 검색" action="/search" autoFocus />
 </Drawer>`,
   },
   "bottom-sheet": {

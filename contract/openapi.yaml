@@ -1741,7 +1741,7 @@ x-kui:
         closeOnLink: { type: "boolean", required: false }
         closeLabel: { type: "string", required: false }
         count: { type: "number", required: false }
-        placement: { type: "\"left\" | \"right\"", required: false, default: "\"left\"" }
+        placement: { type: "\"left\" | \"right\" | \"top\"", required: false, default: "\"left\"" }
         size: { type: "\"menu\" | \"panel\"", required: false, default: "\"panel\"" }
     DueText:
       entry: "."

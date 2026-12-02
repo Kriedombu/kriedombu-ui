@@ -1,6 +1,6 @@
 "use client"
 
-// 58 서랍 · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
+// 58 서랍(왼 · 오른 · 위) · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
 import { Drawer as HeroDrawer } from "@heroui/react"
 import {
   cloneElement,
@@ -93,7 +93,7 @@ export function Sheet({
   ...rest
 }: SheetProps & {
   slot: "drawer" | "bottom-sheet"
-  placement: "left" | "right" | "bottom"
+  placement: "left" | "right" | "top" | "bottom"
   size?: "menu" | "panel"
   hasHandle?: boolean
 }) {
