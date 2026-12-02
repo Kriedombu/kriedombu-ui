@@ -638,7 +638,7 @@ export default [
             "링크 이름은 name만"
           )
         },
-      "UC-50-21 가로 꼴 — 그림 96 왼쪽 · 두 꼴 모두 안쪽 여백 둘레 · 글은 그림 오른쪽 --k · 값 구역이 글 칸과 시작 맞춤 · 배지는 그림 오른쪽 위 8(D9)":
+      "UC-50-21 가로 꼴 — 그림 96 왼쪽 · 두 꼴 모두 안쪽 여백 둘레 · 글은 그림 오른쪽 --k · 값 구역이 글 칸과 시작 맞춤 · 배지는 그림 밖(D9 · D10 ①)":
         async (t) => {
           for (const [d] of DENS) {
             await t.open({ density: d })
@@ -695,13 +695,11 @@ export default [
               )
               t.ok(g.bottom >= p + 1 - 0.5, `${d} ${id} 아래 여백 ${g.bottom}`)
               if (g.badge) {
-                t.near(
-                  g.badge[0],
-                  g.mediaRight - 8,
-                  0.5,
-                  `${d} ${id} 배지 오른쪽 8`
+                // 배지는 그림 밖 값 구역(D10 ① — 앞 D9는 그림 오른쪽 위 8이라 표지 글을 가림)
+                t.ok(
+                  g.badge[0] > g.mediaRight + 0.5,
+                  `${d} ${id} 배지는 그림 밖(오른쪽 끝 ${g.badge[0]} · 그림 ${g.mediaRight})`
                 )
-                t.near(g.badge[1], g.mediaTop + 8, 0.5, `${d} ${id} 배지 위 8`)
               }
             }
             t.eq(await t.overflow(), 0, `${d} 넘침`)
@@ -713,6 +711,83 @@ export default [
           t.eq(await hash(t), "", "가로 꼴 단추를 눌러도 이동 0")
           await t.$("@h-flush").locator("h3").click()
           await t.page.waitForFunction(() => location.hash === "#p-h-flush")
+        },
+      "D10 ① 배지 자리 — 세로 photo만 사진 위 · media · 가로 꼴은 그림 밖 값 다음 줄(사이 8 · 시작 맞춤 · 가로로) · 그림 · 표지 글과 겹침 0 · 누름은 받지 않음":
+        async (t) => {
+          for (const [d] of DENS) {
+            await t.open({ density: d })
+            for (const id of ["m-book", "h-flush", "h-inset"]) {
+              const g = await t.$(`@${id}`).evaluate((c) => {
+                const R = (e) => e?.getBoundingClientRect()
+                const media = c.querySelector(
+                  '.kui-product-link > [data-slot="photo"], .kui-product-media'
+                )
+                const wrap = c.querySelector(".kui-product-badges")
+                const kids = [...wrap.children].map(R)
+                const price = R(c.querySelector(".kui-product-price"))
+                const buy = R(c.querySelector(".kui-product-buy"))
+                const title = R(media.querySelector(".kui-cover-title"))
+                const box = (r) => r && [r.left, r.top, r.right, r.bottom]
+                return {
+                  at: c.dataset.badgesAt,
+                  pos: getComputedStyle(wrap).position,
+                  events: getComputedStyle(wrap).pointerEvents,
+                  media: box(R(media)),
+                  title: box(title),
+                  kids: kids.map(box),
+                  wrap: box(R(wrap)),
+                  price: box(price),
+                  // 값 구역의 안쪽 시작(flush 세로는 좌우 --card-p)
+                  buyLeft:
+                    buy.left +
+                    parseFloat(
+                      getComputedStyle(c.querySelector(".kui-product-buy"))
+                        .paddingInlineStart
+                    ),
+                  gap: parseFloat(
+                    getComputedStyle(c.querySelector(".kui-product-buy")).rowGap
+                  ),
+                }
+              })
+              const hit = (a, b) =>
+                a &&
+                b &&
+                a[0] < b[2] - 0.5 &&
+                b[0] < a[2] - 0.5 &&
+                a[1] < b[3] - 0.5 &&
+                b[1] < a[3] - 0.5
+              t.eq(g.at, "buy", `${d} ${id} 자리`)
+              t.eq(g.pos, "static", `${d} ${id} 흐름 안`)
+              t.eq(g.events, "none", `${d} ${id} 누름 받지 않음`)
+              t.ok(g.kids.length > 0, `${d} ${id} 배지 있음`)
+              for (const k of g.kids) {
+                t.ok(!hit(k, g.media), `${d} ${id} 그림과 겹침 0`)
+                t.ok(!hit(k, g.title), `${d} ${id} 표지 제목과 겹침 0`)
+              }
+              t.near(g.wrap[0], g.buyLeft, 0.5, `${d} ${id} 시작 맞춤`)
+              if (g.price)
+                t.near(
+                  g.wrap[1] - g.price[3],
+                  g.gap,
+                  0.5,
+                  `${d} ${id} 값 다음 줄(사이 ${g.gap})`
+                )
+            }
+            // 세로 photo는 그대로 사진 위(W2 판정 2)
+            t.eq(
+              await t.$("@long").getAttribute("data-badges-at"),
+              "photo",
+              `${d} 세로 photo`
+            )
+          }
+          // 배지를 눌러도 상품으로 — 누름을 받지 않아 밑의 것이 받는다. 값 구역은 링크 밖이라 이동 0
+          // force — 누름을 받지 않는 요소라 행동 검사(「누름을 받는가」)를 건너뛰고 그 자리를 누른다
+          await t
+            .$("@m-book")
+            .locator(".kui-product-badges > *")
+            .first()
+            .click({ force: true })
+          t.eq(await hash(t), "", "값 구역 배지를 눌러도 이동 0")
         },
       "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {

@@ -65,7 +65,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "media",
         of: "ProductCard",
-        note: "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description",
+        note: "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       },
       { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
       {

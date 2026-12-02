@@ -11,6 +11,9 @@
 // D9(결정 115 — 웹 보일러플레이트 ItemCard): photo 대신 그림 자리 media(아무 그림 — 89 시드 색 표지 등) · 위 글 eyebrow · 설명 description(두 줄) ·
 //   가로 꼴 orientation="horizontal"(그림 칸 96 왼쪽 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
 //   세로 그림 자리는 1:1 틀 · 가로는 두 열(그림 열 · 글 열 — 글 열 위 링크 글 · 아래 값 구역)(D9 사용자 판정 2026-12-02)
+// 배지 자리(D10 ① — 웹 보일러플레이트에서 가로 꼴 배지가 표지 글을 가림): 사진 위에 겹치는 것은 세로 꼴의 photo(글 없는 상품 사진)일 때만(W2 판정 2).
+//   media(무엇이 그려질지 카드가 모름 — 시드 색 표지의 제목 등)와 가로 꼴(그림 열 96 — 배지가 그림 폭을 거의 다 씀)은 그림 밖 값 구역의 값 다음 줄 —
+//   값 줄의 y는 배지 유무와 상관없이 같다(UC-50-08). 근거: Carbon · Polaris는 상태 표시를 카드 글 쪽에 둠 · Material 「글이 있는 그림 위 글은 대비를 보장해야 함」
 import { useId, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -58,7 +61,8 @@ export type ProductCardProps = DomProps &
     description?: ReactNode
     code?: ReactNode
     spec?: ReactNode
-    /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 사진 위라 모두 티켓으로 그린다(글만 넘기면 무채 티켓) */
+    /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 모두 티켓으로 그린다(글만 넘기면 무채 티켓).
+     *  세로 꼴 photo는 사진 안 오른쪽 위, media · 가로 꼴은 값 다음 줄(그림 위 글을 가리지 않게 — D10 ①) */
     badges?: ReactNode
     /** 값 묶음(84 Price) 또는 손님 · 승인 전 안내 */
     price?: ReactNode
@@ -100,11 +104,14 @@ export function ProductCard({
     )
   const shape = variant ?? fromGrid ?? "flush"
   const Heading = `h${headingLevel}` as const
+  // 사진 위 겹침은 세로 photo만 — 나머지는 값 구역(값 다음 줄)
+  const badgesAt = orientation === "vertical" && photo ? "photo" : "buy"
   return (
     <article
       {...domProps(rest, "product-card")}
       data-variant={shape}
       data-orientation={orientation}
+      data-badges-at={badgesAt}
       className="kui-product"
     >
       <AppLink
@@ -144,11 +151,12 @@ export function ProductCard({
         </div>
       </AppLink>
       <div className="kui-product-buy" data-slot="product-buy">
-        {/* 배지는 링크 밖(값 구역 · 링크의 설명)이고 사진 안 오른쪽 위에 세로로 쌓인다. 누름을 받지 않아 눌러도 상품으로 간다(W2 판정 2) */}
+        {price && <div className="kui-product-price">{price}</div>}
+        {/* 배지는 링크 밖(값 구역 · 링크의 설명). 세로 photo는 사진 안 오른쪽 위에 세로로 쌓이고 누름을 받지 않아 눌러도 상품으로 간다(W2 판정 2) ·
+            그 밖은 값 다음 줄에 가로로(D10 ①) */}
         <div id={badgeId} className="kui-product-badges">
           {badges}
         </div>
-        {price && <div className="kui-product-price">{price}</div>}
         {action}
       </div>
     </article>
