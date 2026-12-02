@@ -163,6 +163,8 @@ const PAIRS = [
   ["옅은 칸 링크", "--link", "--panel", 4.5],
   ["옅은 띠 글자", "--foreground", "--band", 4.5],
   ["옅은 띠 보조 글자", "--muted", "--band", 4.5],
+  // 지금 위치(81 옆 막대 · 80 서랍 지금 줄 — D10 ① 결정 122): 바탕 nav-active 위 accent-soft-foreground 글(아이콘도 같은 색)
+  ["지금 위치 글(81 · 80 서랍)", "--accent-soft-foreground", "--nav-active", 4.5],
   // 보일러플레이트 「그림 위 배지」 → 113 Gallery 자리 칩(.kui-gallery-position — 표면 90% 위 본문 글)
   [
     "그림 위 자리 칩(113)",
