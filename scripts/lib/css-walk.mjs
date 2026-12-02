@@ -94,8 +94,12 @@ export function selectors(source, file = "") {
   return out
 }
 
-/** 폴더 아래 파일(확장자 정규식) — node_modules · .next 제외 */
-export function walk(dir, ext, skip = /(^|\/)(node_modules|\.next)(\/|$)/) {
+/** 폴더 아래 파일(확장자 정규식) — node_modules · .next · .next-review(검토 서버 빌드) 제외 */
+export function walk(
+  dir,
+  ext,
+  skip = /(^|\/)(node_modules|\.next|\.next-review)(\/|$)/
+) {
   const files = []
   const go = (d) => {
     for (const name of readdirSync(d)) {

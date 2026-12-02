@@ -1,6 +1,9 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  // 빌드 폴더 — 기본 .next. 검토 서버(scripts/review-server.mjs)만 KUI_DIST_DIR=.next-review로 따로 빌드 · 서빙한다:
+  // 게이트 · 검사의 빌드(pnpm build · build:review)가 .next를 덮어써도 사람이 보는 서버는 옛 묶음을 섞어 내보내지 않는다
+  distDir: process.env.KUI_DIST_DIR || ".next",
   // 서버 이름을 흘리지 않는다 — 기본은 문서 응답에 X-Powered-By: Next.js (backlog 64)
   poweredByHeader: false,
   // 개발 서버의 /_next/mcp를 끈다 — 기본은 켜짐(Origin 없는 POST에 200 · 도구 9 — Next 16.3.8 실측). `pnpm dev`를 띄운 채
