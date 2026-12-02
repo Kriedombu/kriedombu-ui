@@ -1,14 +1,42 @@
 // 89 Photo · 110 AspectRatio — 명세 40의 시험 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
+import { placeholderRoles } from "../../components/theme/placeholder.ts"
 import { WAIT_MS } from "../lib.mjs"
 
+// 89 시드 색 자리표시 — 테마 역할 --placeholder-n(components/theme/placeholder.ts)의 라이트 · 다크 값 → 브라우저가 주는 rgb 글
+const ROLES = {
+  light: placeholderRoles("light"),
+  dark: placeholderRoles("dark"),
+}
+const rgb = (hex) =>
+  `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`
+const toneOf = (mode, n, fg = false) =>
+  rgb(ROLES[mode][`placeholder-${n}${fg ? "-foreground" : ""}`])
+/** 두 rgb 글의 WCAG 대비 */
+const contrastIn = (a, b) => {
+  const lum = (c) =>
+    c
+      .match(/\d+/g)
+      .slice(0, 3)
+      .map((v) => v / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+const fb = (id) => `[data-testid="${id}"] .kui-photo-fallback`
+
 const state = (t, id) => t.$(`@${id}`).getAttribute("data-photo")
-const waitState = (t, id, v) =>
-  t.page.waitForFunction(
+/** 사진 상태를 기다린다 — 먼저 칸을 화면 안으로: loading="lazy" 그림은 화면 가까이 와야 받기 시작해(HTML 「lazy loading」)
+ *  화면 밖 칸은 받는 중 · 받음 · 실패로 넘어가지 않는다(D9에서 견본 절이 늘어 아래 칸이 화면 밖으로 밀리며 UC-89-10이 세 엔진에서 30초 넘김) */
+const waitState = async (t, id, v) => {
+  await t.$(`@${id}`).scrollIntoViewIfNeeded()
+  return t.page.waitForFunction(
     ([s, want]) =>
       document.querySelector(`[data-testid="${s}"]`)?.dataset.photo === want,
     [id, v],
     { timeout: WAIT_MS }
   )
+}
 /** 보이는 깨진 그림(받기를 마쳤는데 크기 0인 img) */
 const brokenImgs = (t) =>
   t.page.evaluate(
@@ -211,6 +239,214 @@ export default [
           t.eq(await brokenImgs(t), 0, `${mode} 깨진 그림`)
         }
       },
+      "UC-89-13 비율 넷 — 2:3 · 3:4 · 4:3 · 16:9(D9)": async (t) => {
+        await t.open()
+        for (const [id, h] of [
+          ["r-2-3", 1.5],
+          ["r-3-4", 4 / 3],
+          ["r-4-3", 0.75],
+          ["r-16-9", 9 / 16],
+        ]) {
+          const r = await t.rect(`@${id}`)
+          t.eq(r.w, 160, `${id} 폭`)
+          t.near(r.h, r.w * h, 0.5, `${id} 높이`)
+        }
+      },
+      "UC-89-14 색 자리표시 — 시드 여섯이 색 여섯 · 같은 시드 같은 색 · 값 = 테마 역할(라이트 · 다크 · 다크 구역) · 글 대비 4.5 이상(D9)":
+        async (t) => {
+          for (const mode of ["light", "dark"]) {
+            await t.open({ mode })
+            const seen = new Set()
+            for (let n = 1; n <= 6; n++) {
+              const id = `tone-${n}`
+              t.eq(
+                await t.$(fb(id)).getAttribute("data-tone"),
+                String(n),
+                `${mode} ${id} 색 번호`
+              )
+              const bg = await t.css(fb(id), "background-color")
+              const fg = await t.css(
+                `[data-testid="${id}"] .kui-cover-title`,
+                "color"
+              )
+              t.eq(bg, toneOf(mode, n), `${mode} ${id} 바탕 = 역할`)
+              t.eq(fg, toneOf(mode, n, true), `${mode} ${id} 글 = 역할`)
+              t.eq(
+                await t.css(`[data-testid="${id}"] .kui-cover-sub`, "color"),
+                fg,
+                `${mode} ${id} 보조 글 색`
+              )
+              t.ok(
+                contrastIn(fg, bg) >= 4.5,
+                `${mode} ${id} 대비 ${contrastIn(fg, bg).toFixed(2)}`
+              )
+              seen.add(bg)
+            }
+            t.eq(seen.size, 6, `${mode} 색 여섯이 다름`)
+            t.eq(
+              await t.css(fb("tone-same"), "background-color"),
+              await t.css(fb("tone-1"), "background-color"),
+              `${mode} 같은 시드 같은 색`
+            )
+          }
+          // 다크 구역(Scope와 같은 data-theme) 안 — 쪽은 라이트여도 구역의 color-scheme을 따른다
+          await t.open({ mode: "light" })
+          await t
+            .$("@tone-3")
+            .evaluate((el) =>
+              el.parentElement.setAttribute("data-theme", "dark")
+            )
+          t.eq(
+            await t.css(fb("tone-3"), "background-color"),
+            toneOf("dark", 3),
+            "다크 구역 바탕"
+          )
+          t.eq(
+            await t.css(fb("tone-4"), "background-color"),
+            toneOf("light", 4),
+            "구역 밖은 라이트"
+          )
+        },
+      "UC-89-15 표지 글 — 칸 안 · 크기는 칸 폭 비례 · 제목 네 줄 · 보조 글 한 줄 · 보조 글이 없어도 제목 자리 같음(D9)":
+        async (t) => {
+          for (const density of ["compact", "roomy"]) {
+            await t.open({ density })
+            for (const id of ["tone-1", "tone-long", "tone-64"]) {
+              const box = await t.rect(`@${id}`)
+              for (const part of ["rule", "title", "sub"]) {
+                const r = await t.rect(
+                  `[data-testid="${id}"] .kui-cover-${part}`
+                )
+                t.ok(
+                  r.x >= box.x - 0.5 &&
+                    r.right <= box.right + 0.5 &&
+                    r.y >= box.y - 0.5 &&
+                    r.bottom <= box.bottom + 0.5,
+                  `${density} ${id} ${part} 칸 안 ${JSON.stringify([box, r])}`
+                )
+              }
+              t.near(
+                parseFloat(
+                  await t.css(
+                    `[data-testid="${id}"] .kui-cover-title`,
+                    "font-size"
+                  )
+                ),
+                box.w * 0.1,
+                0.05,
+                `${density} ${id} 제목 크기 = 폭 10%`
+              )
+            }
+            const title = '[data-testid="tone-long"] .kui-cover-title'
+            const lh = parseFloat(await t.css(title, "line-height"))
+            t.ok(
+              (await t.rect(title)).h <= lh * 4 + 0.5,
+              `${density} 긴 제목 네 줄까지`
+            )
+            const sub = '[data-testid="tone-long"] .kui-cover-sub'
+            t.ok(
+              (await t.rect(sub)).h <=
+                parseFloat(await t.css(sub, "line-height")) + 0.5,
+              `${density} 보조 글 한 줄`
+            )
+            const y = async (id) =>
+              (await t.rect(`[data-testid="${id}"] .kui-cover-title`)).y -
+              (await t.rect(`@${id}`)).y
+            t.near(
+              await y("tone-same"),
+              await y("tone-1"),
+              0.5,
+              `${density} 보조 글 없이도 제목 자리`
+            )
+          }
+        },
+      "UC-89-16 색 자리표시의 접근성 · 상태 — 장식은 숨김 · 이름은 그림 하나 · 받지 못하면 「— 불러오지 못했습니다」 · 사진이 오면 사진(D9)":
+        async (t) => {
+          await t.open()
+          t.eq(await t.$("@tone-1").getAttribute("aria-hidden"), "true", "장식")
+          t.eq(await t.$("@tone-same").getAttribute("role"), "img", "역할")
+          t.eq(
+            await t.$("@tone-same").getAttribute("aria-label"),
+            "달빛 아래 도서관 표지",
+            "이름"
+          )
+          await waitState(t, "tone-failed", "failed")
+          t.eq(
+            await t.$("@tone-failed").getAttribute("aria-label"),
+            "숲의 시간 표지 — 불러오지 못했습니다",
+            "받지 못함 이름"
+          )
+          t.eq(
+            await t.$(fb("tone-failed")).getAttribute("data-tone"),
+            "2",
+            "받지 못해도 시드 색"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="tone-plain"] .kui-cover')
+              .count(),
+            0,
+            "표지 글 없으면 색 칸만"
+          )
+          await waitState(t, "tone-image", "image")
+          t.eq(
+            await t.page.locator(fb("tone-image")).count(),
+            0,
+            "사진이 오면 자리표시 없음"
+          )
+        },
+      "UC-89-17 줄무늬 사진 자리 — 줄 surface-tertiary · 바탕 surface-secondary · 글은 가운데 · 받지 못해도 줄무늬(D9)":
+        async (t) => {
+          for (const mode of ["light", "dark"]) {
+            await t.open({ mode })
+            const img = await t.css(fb("stripes"), "background-image")
+            t.ok(
+              img.startsWith("repeating-linear-gradient(") &&
+                img.includes(await t.token("@stripes", "surface-tertiary")),
+              `${mode} 줄 ${img}`
+            )
+            t.eq(
+              await t.css("@stripes", "background-color"),
+              await t.token("@stripes", "surface-secondary"),
+              `${mode} 바탕`
+            )
+            t.eq(
+              await t.page
+                .locator('[data-testid="stripes"] .kui-photo-icon')
+                .count(),
+              0,
+              `${mode} 상자 그림 없음`
+            )
+            const box = await t.rect("@stripes-text")
+            const tx = await t.rect(
+              '[data-testid="stripes-text"] .kui-photo-text'
+            )
+            t.near(
+              tx.x + tx.w / 2,
+              box.x + box.w / 2,
+              1,
+              `${mode} 글 가로 가운데`
+            )
+            t.near(
+              tx.y + tx.h / 2,
+              box.y + box.h / 2,
+              1,
+              `${mode} 글 세로 가운데`
+            )
+            await waitState(t, "stripes-failed", "failed")
+            t.ok(
+              (
+                await t.css(fb("stripes-failed"), "background-image")
+              ).startsWith("repeating-linear-gradient("),
+              `${mode} 받지 못함도 줄무늬`
+            )
+            t.eq(
+              await t.$("@stripes-failed").getAttribute("aria-label"),
+              "받지 못한 안내 그림 — 불러오지 못했습니다",
+              `${mode} 이름`
+            )
+          }
+        },
       "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
         async (t) => {
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })
@@ -288,6 +524,21 @@ export default [
           t.eq(f.w, p, `${w} 폭`)
           t.near(f.h, f.w * 1.25, 0.5, `${w} 4:5`)
           t.eq(await t.overflow(), 0, `${w} 넘침`)
+        }
+      },
+      "UC-110-08 비율 넷 — 폭 200에 높이 300 · 266.7 · 150 · 112.5(D9)": async (
+        t
+      ) => {
+        await t.open()
+        for (const [id, h] of [
+          ["a-2-3", 300],
+          ["a-3-4", 800 / 3],
+          ["a-4-3", 150],
+          ["a-16-9", 112.5],
+        ]) {
+          const r = await t.rect(`@${id}`)
+          t.eq(r.w, 200, `${id} 폭`)
+          t.near(r.h, h, 0.5, `${id} 높이`)
         }
       },
       "UC-110-05 · 06 역할 · 이름 · 초점 없음": async (t) => {

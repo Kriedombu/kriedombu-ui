@@ -8,6 +8,8 @@
 //   inset 안쪽 여백 둘레 · 사진도 안쪽. 94 CardGrid 안에서는 격자의 cardVariant를 따른다(격자 틈이 꼴과 함께 정해짐)
 // 원본: 대런 웹 components/product/product-card.tsx:129-217 · 견본 되살림-A:133-162
 // 사진은 89 Photo(장식 — alt="", 없거나 받지 못하면 자리표시) · 값은 앱이 넣는 84 Price(풀이는 카드가 늘 다음 줄에)
+// D9(결정 115 — 웹 보일러플레이트 ItemCard): photo 대신 그림 자리 media(아무 그림 — 89 시드 색 표지 등) · 위 글 eyebrow · 설명 description(두 줄) ·
+//   가로 꼴 orientation="horizontal"(그림 칸 96 왼쪽 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레 — flush의 「사진 위 끝까지」는 세로에서만)
 import { useId, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -30,36 +32,58 @@ export type ProductPhoto = {
   fallbackIcon?: ReactNode
 }
 
-export type ProductCardProps = DomProps & {
-  href: string
-  /** 상품 이름 = 링크의 읽는 이름 */
-  name: string
-  headingLevel?: HeadingLevel
-  /** 장식 사진(alt="") */
-  photo: ProductPhoto
-  code?: ReactNode
-  spec?: ReactNode
-  /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 사진 위라 모두 티켓으로 그린다(글만 넘기면 무채 티켓) */
-  badges?: ReactNode
-  /** 값 묶음(84 Price) 또는 손님 · 승인 전 안내 */
-  price?: ReactNode
-  /** 값 아래(수량 칸 등) — 링크 밖 */
-  action?: ReactNode
-  /** 꼴 — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(격자 cardVariant를 따름) */
-  variant?: ProductCardVariant
-}
+/** 그림 — 상품 사진(photo)이나 아무 그림 자리(media) 가운데 하나 */
+export type ProductCardMedia =
+  | {
+      /** 장식 사진(alt="") */
+      photo: ProductPhoto
+      media?: never
+    }
+  | {
+      /** 그림 자리(89 시드 색 표지 · 아무 그림) — 장식이면 그 안에서 alt="" */
+      media: ReactNode
+      photo?: never
+    }
+
+export type ProductCardProps = DomProps &
+  ProductCardMedia & {
+    href: string
+    /** 상품 이름 = 링크의 읽는 이름 */
+    name: string
+    headingLevel?: HeadingLevel
+    /** 이름 위 짧은 글(분류 · 상태 칩) — 링크 구역 */
+    eyebrow?: ReactNode
+    /** 규격 아래 설명 — 두 줄까지 · 링크 구역 */
+    description?: ReactNode
+    code?: ReactNode
+    spec?: ReactNode
+    /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 사진 위라 모두 티켓으로 그린다(글만 넘기면 무채 티켓) */
+    badges?: ReactNode
+    /** 값 묶음(84 Price) 또는 손님 · 승인 전 안내 */
+    price?: ReactNode
+    /** 값 아래(수량 칸 등) — 링크 밖 */
+    action?: ReactNode
+    /** 꼴 — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(격자 cardVariant를 따름) */
+    variant?: ProductCardVariant
+    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+    orientation?: "vertical" | "horizontal"
+  }
 
 export function ProductCard({
   href,
   name,
   headingLevel = 3,
   photo,
+  media,
+  eyebrow,
+  description,
   code,
   spec,
   badges,
   price,
   action,
   variant,
+  orientation = "vertical",
   ...rest
 }: ProductCardProps) {
   const badgeId = useId()
@@ -79,6 +103,7 @@ export function ProductCard({
     <article
       {...domProps(rest, "product-card")}
       data-variant={shape}
+      data-orientation={orientation}
       className="kui-product"
     >
       <AppLink
@@ -88,16 +113,23 @@ export function ProductCard({
         className="kui-product-link"
         data-slot="product-link"
       >
-        <Photo
-          src={photo.src}
-          alt=""
-          ratio={photo.ratio}
-          fit={photo.fit}
-          loading={photo.loading}
-          isPriority={photo.isPriority}
-          fallbackIcon={photo.fallbackIcon}
-        />
+        {photo ? (
+          <Photo
+            src={photo.src}
+            alt=""
+            ratio={photo.ratio}
+            fit={photo.fit}
+            loading={photo.loading}
+            isPriority={photo.isPriority}
+            fallbackIcon={photo.fallbackIcon}
+          />
+        ) : (
+          <div className="kui-product-media" data-slot="product-media">
+            {media}
+          </div>
+        )}
         <div className="kui-product-info">
+          {eyebrow && <span className="kui-product-eyebrow">{eyebrow}</span>}
           {code && <span className="kui-product-sub">{code}</span>}
           <Heading className="kui-product-name">
             <Truncate lines={2} isFocusable={false}>
@@ -105,6 +137,9 @@ export function ProductCard({
             </Truncate>
           </Heading>
           {spec && <span className="kui-product-sub">{spec}</span>}
+          {description && (
+            <span className="kui-product-desc">{description}</span>
+          )}
         </div>
       </AppLink>
       <div className="kui-product-buy" data-slot="product-buy">

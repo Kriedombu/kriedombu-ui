@@ -10,6 +10,7 @@ import {
   lch,
   until,
 } from "./color.ts"
+import { placeholderRoles } from "./placeholder.ts"
 import scales from "./radix-scales.json" with { type: "json" }
 
 export type Mode = "light" | "dark"
@@ -370,6 +371,8 @@ export function generate(
       ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
       : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)"
   )
+  // 89 시드 색 자리표시 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
+  for (const [k, v] of Object.entries(placeholderRoles(mode))) set(k, v)
 
   return { roles: R, notes, problems: measure(R, mode, { gray, sH, seed }) }
 }

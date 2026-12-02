@@ -2,7 +2,9 @@
 
 import { useState } from "react"
 import {
+  Button,
   CardGrid,
+  Photo,
   Price,
   ProductCard,
   QuantityField,
@@ -235,6 +237,116 @@ export default function ProductCardDemo() {
               price={<Won value={9000} />}
             />
           </CardGrid>
+        </div>
+      </Section>
+      <Section
+        id="media"
+        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림"
+        note="media에 89 Photo의 시드 색 표지(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
+      >
+        <CardGrid size="md">
+          <ProductCard
+            data-testid="m-book"
+            href="#p-m-book"
+            name="달빛 아래 도서관"
+            eyebrow="소설 · 대출 가능"
+            description="오래된 도서관에서 밤마다 열리는 작은 모임의 이야기입니다. 사서가 남긴 메모를 따라 서가를 지나면 다른 계절이 열립니다."
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed="item-05"
+                cover={{ title: "달빛 아래 도서관", sub: "한서윤 지음" }}
+              />
+            }
+            badges={<StatusBadge tone="success">대출 가능</StatusBadge>}
+            action={<Button variant="outline">예약</Button>}
+          />
+          <ProductCard
+            data-testid="m-long"
+            href="#p-m-long"
+            name={KO60}
+            eyebrow={EN60}
+            description={`${KO60} ${KO60}`}
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed="item-08"
+                cover={{ title: "숲의 시간" }}
+              />
+            }
+            price={<Won value={18000} unit="권" />}
+          />
+          <ProductCard
+            data-testid="m-stripes"
+            href="#p-m-stripes"
+            name="겨울 강좌 안내"
+            eyebrow="행사"
+            description="12월 둘째 주부터 매주 토요일 오전에 열립니다."
+            media={
+              <Photo src={null} alt="" ratio="2:3" placeholder="stripes" />
+            }
+          />
+        </CardGrid>
+      </Section>
+      <Section
+        id="horizontal"
+        title="가로 꼴(D9) — 그림 왼쪽 96 · 글 오른쪽 · 두 꼴 모두 안쪽 여백 둘레"
+      >
+        <div
+          style={{ display: "grid", gap: 12, maxWidth: 560 }}
+          data-testid="h-list"
+        >
+          <ProductCard
+            data-testid="h-flush"
+            orientation="horizontal"
+            href="#p-h-flush"
+            name="골판지 박스 2호(소)"
+            eyebrow="포장재"
+            code="BX-0102"
+            spec="220×190×90mm · 1묶음 20개"
+            description="택배 소형 규격 · 이중골"
+            photo={{ src: "/icon.svg" }}
+            badges={<Stock />}
+            price={<Won value={24000} />}
+            action={<Qty name="골판지 박스 2호(소) 가로" />}
+          />
+          <ProductCard
+            data-testid="h-inset"
+            orientation="horizontal"
+            variant="inset"
+            href="#p-h-inset"
+            name="숲의 시간"
+            eyebrow="에세이 · 대출 중"
+            description="숲에서 보낸 한 해를 계절마다 적은 글입니다."
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed="item-08"
+                cover={{ title: "숲의 시간", sub: "이도현 지음" }}
+              />
+            }
+            badges={<StatusBadge tone="neutral">대출 중</StatusBadge>}
+            action={<Button variant="outline">알림 받기</Button>}
+          />
+          <ProductCard
+            data-testid="h-long"
+            orientation="horizontal"
+            href="#p-h-long"
+            name={KO60}
+            eyebrow={EN60}
+            description={`${KO60} ${KO60}`}
+            photo={{ src: null }}
+            price={<Won value={123456789012} />}
+          />
         </div>
       </Section>
     </>

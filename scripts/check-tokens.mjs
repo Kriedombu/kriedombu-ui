@@ -194,6 +194,13 @@ const PAIRS = [
   ["주의 칸 글자", "--warning-foreground", "--warning", 4.5],
   ["옅은 회색 칸 글자", "--default-soft-foreground", "--default-soft", 4.5],
   ["입력 칸 글자", "--field-foreground", "--field-background", 4.5],
+  // 89 시드 색 자리표시(D9 결정 115) — 표지 글은 제 칸 위(placeholder-n-foreground는 placeholder-n 위)
+  ...[1, 2, 3, 4, 5, 6].map((n) => [
+    `시드 색 자리표시 ${n} 글(89)`,
+    `--placeholder-${n}-foreground`,
+    `--placeholder-${n}`,
+    4.5,
+  ]),
 ]
 // 강조색을 글자 색으로 쓰는 곳 — 부품 CSS · 견본 앱 CSS · tsx의 color: var(--accent) · text-accent · text-(--accent)(app/design은 승인 견본 HTML이라 보지 않는다)
 const walkFiles = (dir) =>
