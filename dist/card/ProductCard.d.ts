@@ -14,25 +14,13 @@ export type ProductPhoto = {
     /** 앱의 분류 그림 */
     fallbackIcon?: ReactNode;
 };
-/** 그림 — 상품 사진(photo)이나 아무 그림 자리(media) 가운데 하나 */
-export type ProductCardMedia = {
-    /** 장식 사진(alt="") */
-    photo: ProductPhoto;
-    media?: never;
-} | {
-    /** 그림 자리(89 시드 색 표지 · 아무 그림) — 장식이면 그 안에서 alt="" */
-    media: ReactNode;
-    photo?: never;
-};
-export type ProductCardProps = DomProps & ProductCardMedia & {
+export type ProductCardProps = DomProps & {
     href: string;
     /** 상품 이름 = 링크의 읽는 이름 */
     name: string;
     headingLevel?: HeadingLevel;
-    /** 이름 위 짧은 글(분류 · 상태 칩) — 링크 구역 */
-    eyebrow?: ReactNode;
-    /** 규격 아래 설명 — 두 줄까지 · 링크 구역 */
-    description?: ReactNode;
+    /** 장식 사진(alt="") */
+    photo: ProductPhoto;
     code?: ReactNode;
     spec?: ReactNode;
     /** 재고 배지 · 신상품 · 반품 불가 — 값 구역(링크 밖), 링크의 설명으로 이어진다(05 40-5). 사진 위라 모두 티켓으로 그린다(글만 넘기면 무채 티켓) */
@@ -43,7 +31,5 @@ export type ProductCardProps = DomProps & ProductCardMedia & {
     action?: ReactNode;
     /** 꼴 — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(격자 cardVariant를 따름) */
     variant?: ProductCardVariant;
-    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
-    orientation?: "vertical" | "horizontal";
 };
-export declare function ProductCard({ href, name, headingLevel, photo, media, eyebrow, description, code, spec, badges, price, action, variant, orientation, ...rest }: ProductCardProps): import("react").JSX.Element;
+export declare function ProductCard({ href, name, headingLevel, photo, code, spec, badges, price, action, variant, ...rest }: ProductCardProps): import("react").JSX.Element;

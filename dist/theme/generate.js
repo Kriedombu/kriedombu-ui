@@ -1,7 +1,6 @@
 // 씨앗 색 하나 → 라이트 · 다크 한 벌(팔레트 판정 승인 2026-11-25 22:31 — 「대런만큼 · 고친 규칙 · 상태 회색 물듦 · 먹색 보통」)
 // 승인된 코드 research/견본/생성.mjs의 make(seed, mode, 2, true, "darren", 1)과 값이 같다(scripts/check-theme.mts가 대조한다)
 import { contrast, distance, fromHct, hct, hex, lab, lch, until, } from "./color.js";
-import { placeholderRoles } from "./placeholder.js";
 import scales from "./radix-scales.json" with { type: "json" };
 const RX = scales;
 const WHITE = "#ffffff";
@@ -303,9 +302,6 @@ export function generate(seed0, mode, off = new Set()) {
     set("overlay-shadow", dark
         ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
         : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)");
-    // 89 시드 색 자리표시 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
-    for (const [k, v] of Object.entries(placeholderRoles(mode)))
-        set(k, v);
     return { roles: R, notes, problems: measure(R, mode, { gray, sH, seed }) };
 }
 /** 역할 한 벌을 재어 어색한 곳을 모은다 — 뽑은 테마 · 덮은 테마 · 굳힌 테마가 같은 검사를 거친다 */

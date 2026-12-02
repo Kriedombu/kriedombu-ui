@@ -18,7 +18,7 @@ export type SheetProps = DomProps & Omit<OverlayProps, "trigger"> & {
 };
 export declare function Sheet({ slot, placement, size, hasHandle, trigger, isOpen, defaultOpen, onOpenChange, title, children, footer, closeOnLink, closeLabel, count, ...rest }: SheetProps & {
     slot: "drawer" | "bottom-sheet";
-    placement: "left" | "right" | "top" | "bottom";
+    placement: "left" | "right" | "bottom";
     size?: "menu" | "panel";
     hasHandle?: boolean;
 }): import("react").JSX.Element;

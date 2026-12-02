@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 110 비율 틀 — 1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9(D9). 폭은 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
+  /* 110 비율 틀 — 1:1 · 4:5. 폭은 감싸는 쪽, 높이는 비율, 넘친 것은 자른다 */
   .kui-aspect {
     position: relative;
     display: block;
@@ -14,18 +14,6 @@
   }
   .kui-aspect[data-ratio="4:5"] {
     aspect-ratio: 4 / 5;
-  }
-  .kui-aspect[data-ratio="2:3"] {
-    aspect-ratio: 2 / 3;
-  }
-  .kui-aspect[data-ratio="3:4"] {
-    aspect-ratio: 3 / 4;
-  }
-  .kui-aspect[data-ratio="4:3"] {
-    aspect-ratio: 4 / 3;
-  }
-  .kui-aspect[data-ratio="16:9"] {
-    aspect-ratio: 16 / 9;
   }
   .kui-aspect[data-round="card"] {
     border-radius: var(--kui-card-r);
@@ -92,88 +80,6 @@
     font-size: var(--kui-x);
     line-height: var(--kui-x-lh);
     overflow-wrap: anywhere;
-  }
-  /* 89 시드 색 자리표시(D9) — Radix Avatar soft 꼴: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
-  .kui-photo-fallback[data-placeholder="tone"] {
-    display: block;
-    background: var(--_tone);
-    color: var(--_tone-fg);
-    container-type: inline-size;
-  }
-  .kui-photo-fallback[data-tone="1"] {
-    --_tone: var(--placeholder-1);
-    --_tone-fg: var(--placeholder-1-foreground);
-  }
-  .kui-photo-fallback[data-tone="2"] {
-    --_tone: var(--placeholder-2);
-    --_tone-fg: var(--placeholder-2-foreground);
-  }
-  .kui-photo-fallback[data-tone="3"] {
-    --_tone: var(--placeholder-3);
-    --_tone-fg: var(--placeholder-3-foreground);
-  }
-  .kui-photo-fallback[data-tone="4"] {
-    --_tone: var(--placeholder-4);
-    --_tone-fg: var(--placeholder-4-foreground);
-  }
-  .kui-photo-fallback[data-tone="5"] {
-    --_tone: var(--placeholder-5);
-    --_tone-fg: var(--placeholder-5-foreground);
-  }
-  .kui-photo-fallback[data-tone="6"] {
-    --_tone: var(--placeholder-6);
-    --_tone-fg: var(--placeholder-6-foreground);
-  }
-  /* 표지 글 — 칸 폭에 비례(cqw · 웹 보일러플레이트 CoverPlaceholder 값): 여백 9 · 사이 4 · 선 30 × 1.5 · 제목 10(줄 1.3 · 네 줄) · 보조 7(한 줄).
-     위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리) */
-  .kui-cover {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 4cqw;
-    padding: 9cqw;
-    text-align: start;
-  }
-  .kui-cover-rule {
-    display: block;
-    flex: none;
-    width: 30cqw;
-    height: 1.5cqw;
-    background: currentColor;
-  }
-  .kui-cover-title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    font-size: 10cqw;
-    line-height: 1.3;
-    font-weight: var(--kui-weight-title);
-    overflow-wrap: anywhere;
-  }
-  .kui-cover-sub {
-    display: block;
-    min-height: 1lh;
-    overflow: hidden;
-    font-size: 7cqw;
-    line-height: 1.3;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  /* 89 줄무늬 사진 자리(D9) — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 틀의 surface-secondary */
-  .kui-photo-fallback[data-placeholder="stripes"] {
-    background: repeating-linear-gradient(
-      135deg,
-      var(--surface-tertiary) 0 14px,
-      transparent 14px 28px
-    );
-  }
-  @media (forced-colors: active) {
-    .kui-photo-fallback[data-placeholder="tone"] {
-      border: 1px solid CanvasText;
-    }
   }
 
   /* 90 사진 넘김 */
@@ -371,52 +277,10 @@
     min-width: 0;
     scroll-snap-align: start;
   }
-  /* 칸 너비(D9 · 결정 115) — md 200 · lg 240은 94 CardGrid의 640 이상 최소 폭. full은 한 칸이 줄 폭 전체(배너) — 사이 0 · 한 칸씩 멈춤 */
-  .kui-rail[data-item-size="md"] .kui-rail-item {
-    width: 200px;
-  }
-  .kui-rail[data-item-size="lg"] .kui-rail-item {
-    width: 240px;
-  }
-  .kui-rail[data-item-size="full"] .kui-rail-list {
-    gap: 0;
-  }
-  .kui-rail[data-item-size="full"] .kui-rail-item {
-    width: 100%;
-    scroll-snap-stop: always;
-  }
   .kui-button.kui-rail-arrow[aria-disabled="true"] {
     opacity: 0.5;
     cursor: default;
     background: var(--_bg);
-  }
-  /* 앞뒤 화살표(controls="sides" · D9) — 줄 양 끝 위에 겹침. 꼴은 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
-  .kui-rail-track {
-    position: relative;
-    min-width: 0;
-  }
-  .kui-rail[data-controls="sides"] .kui-rail-buttons {
-    display: contents;
-  }
-  .kui-button.kui-rail-arrow[data-side] {
-    --_bg: color-mix(in srgb, var(--surface) 90%, transparent);
-    --_bg-hover: var(--surface);
-    --_bg-press: var(--surface);
-    --_line: var(--border);
-    position: absolute;
-    top: calc(50% - var(--kui-c-h) / 2);
-    z-index: 1;
-  }
-  .kui-rail-arrow[data-side="start"] {
-    left: var(--kui-space-2);
-  }
-  .kui-rail-arrow[data-side="end"] {
-    right: var(--kui-space-2);
-  }
-  /* 끝에 닿은 쪽은 칸을 가리지 않게 감춘다 — 초점은 남고(aria-disabled) 초점이 보이면 드러난다 */
-  .kui-button.kui-rail-arrow[data-side][aria-disabled="true"]:not(:focus-visible) {
-    opacity: 0;
-    pointer-events: none;
   }
   .kui-rail-dots {
     display: flex;

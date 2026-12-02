@@ -1,10 +1,7 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
-// 58 서랍 — 화면 옆이나 위에서 나오는 판. 좁은 폭의 필터 · 메뉴 · 머리글 검색(위)
-// 위(placement="top" · D9 · 결정 115): 머리글에서 내려오는 검색. 새 부품이 아니라 같은 서랍의 자리 하나 —
-//   HeroUI Drawer placement · MUI Drawer anchor · Chakra Drawer placement가 모두 한 부품의 네 자리(top · right · bottom · left).
-//   아래 자리는 손잡이가 붙는 59 BottomSheet가 맡는다. 동작은 같은 모달 창(APG Dialog (Modal) — Esc · 바깥 · ×로 닫힘 · 안에서만 Tab)
+// 58 서랍 — 화면 옆에서 나오는 판. 좁은 폭의 필터 · 메뉴
 import { Sheet } from "./sheet.js";
 export function Drawer({ placement = "left", size = "panel", ...props }) {
-    return (_jsx(Sheet, { ...props, slot: "drawer", placement: placement, size: placement === "top" ? undefined : size }));
+    return _jsx(Sheet, { ...props, slot: "drawer", placement: placement, size: size });
 }

@@ -329,51 +329,6 @@
     line-height: var(--kui-x-lh);
     color: var(--muted);
   }
-  /* card의 위 글 · 그림 자리 · 가로 꼴(D9 결정 115). 위 글은 보조 글과 같은 --x · muted, 칩 여럿이면 줄바꿈(사이 4).
-     세로 그림은 Radix Inset side="top" — 카드 여백만큼 위 · 양옆으로 나가 선 안쪽 끝까지(위 두 모서리 = 모서리 − 1 · 아래 모서리 없음 — 50 flush와 같은 자리).
-     가로 그림은 칸 96(기초 5 크기 단계) · 안쪽 여백 안 · 위 맞춤 · 그림 모서리는 그림 제 것(89 --card-r × 0.75) */
-  .kui-link-card-eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--kui-space-1);
-    min-width: 0;
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
-    color: var(--muted);
-  }
-  .kui-link-card-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--kui-k);
-    min-width: 0;
-  }
-  .kui-link-card-media {
-    display: block;
-    min-width: 0;
-  }
-  .kui-link-card[data-orientation="vertical"] > .kui-link-card-media {
-    margin: calc(-1 * var(--kui-card-p)) calc(-1 * var(--kui-card-p)) 0;
-    overflow: hidden;
-    border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px) 0
-      0;
-  }
-  .kui-link-card[data-orientation="vertical"]
-    > .kui-link-card-media
-    > [data-slot="photo"] {
-    border-radius: 0;
-  }
-  .kui-link-card[data-orientation="horizontal"] {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .kui-link-card[data-orientation="horizontal"] > .kui-link-card-media {
-    flex: none;
-    width: 96px;
-  }
-  .kui-link-card[data-orientation="horizontal"] > .kui-link-card-body {
-    flex: 1;
-  }
   .kui-link-card-status {
     display: inline-flex;
     align-items: center;
@@ -635,8 +590,8 @@
   }
   .kui-product[data-variant="flush"] .kui-product-link,
   .kui-product[data-variant="flush"] [data-slot="photo"] {
-    border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px) 0
-      0;
+    border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px)
+      0 0;
   }
   .kui-product[data-variant="inset"] {
     padding: var(--kui-card-p);
@@ -760,107 +715,6 @@
   /* 값 자리의 84 Price — 풀이는 늘 다음 줄(84 isStacked를 카드가 지킨다 · 카드끼리 값 줄이 맞는다) */
   .kui-product-price .kui-price-note {
     flex-basis: 100%;
-  }
-  /* 50 그림 자리 · 위 글 · 설명 · 가로 꼴(D9 결정 115). 그림 자리는 사진 칸과 같은 자리 · 모서리(flush 위 두 모서리 = 모서리 − 1 · inset --card-r × 0.75).
-     위 글은 품번과 같은 --x · muted(칩 여럿이면 줄바꿈 · 사이 4) · 설명은 --x · muted 두 줄까지.
-     가로는 그림 칸 96(기초 5 크기 단계) 왼쪽 · 위 맞춤 · 글 오른쪽, 두 꼴 모두 안쪽 여백 둘레 --card-p(flush의 「사진 위 끝까지」는 세로에서만) ·
-     값 구역은 글 칸과 시작을 맞춤 · 배지는 그림 오른쪽 위 8 */
-  .kui-product-media {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    border-radius: calc(var(--kui-card-r) * 0.75);
-  }
-  .kui-product[data-variant="flush"][data-orientation="vertical"]
-    .kui-product-media {
-    border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px) 0
-      0;
-  }
-  /* 세로 꼴 그림 자리는 사진 칸의 기본과 같은 1:1 틀 — 넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」).
-     안의 비율 틀(110 · 89)은 틀을 채운다 — 자리표시 · 표지 글은 가운데, 사진은 89 fit(cover면 잘림) */
-  .kui-product[data-orientation="vertical"] .kui-product-media {
-    aspect-ratio: 1;
-  }
-  .kui-product[data-orientation="vertical"] .kui-product-media > .kui-aspect {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .kui-product-eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--kui-space-1);
-    min-width: 0;
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
-    color: var(--muted);
-  }
-  .kui-product-desc {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
-    color: var(--muted);
-    overflow-wrap: anywhere;
-  }
-  /* 가로 꼴은 두 열 — 그림 열 · 글 열(D9 판정 「커버 섹션, 텍스트 섹션으로 나누고, 텍스트 섹션을 링크와 버튼으로 양분」).
-     글 열 위는 링크 글(위 글 · 이름 · 설명), 아래는 값 구역(값 · 단추) — 그림이 길면 값 구역이 글 열 아래 끝에 붙는다.
-     그림과 글은 링크 하나라 링크가 두 열 · 두 행을 subgrid로 덮고, 값 구역(링크 밖)은 글 열 둘째 행에 겹쳐 놓인다(DOM 뒤라 위에 그려지고 누름을 받음) */
-  .kui-product[data-orientation="horizontal"][data-variant] {
-    --_media-w: 96px;
-    display: grid;
-    grid-template-columns: var(--_media-w) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--kui-k);
-    row-gap: var(--kui-space-1);
-    padding: var(--kui-card-p);
-  }
-  .kui-product[data-orientation="horizontal"] .kui-product-link {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-row: 1 / -1;
-    grid-template-columns: subgrid;
-    grid-template-rows: subgrid;
-    /* subgrid의 제 간격이 부모와 다르면 그 차이가 안 항목 여백으로 더해진다(CSS Grid 2 §9 subgrid gap) — 카드와 같은 간격 */
-    column-gap: var(--kui-k);
-    row-gap: var(--kui-space-1);
-  }
-  .kui-product[data-orientation="horizontal"]
-    .kui-product-link
-    > :is([data-slot="photo"], .kui-product-media) {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    align-self: start;
-    width: var(--_media-w);
-  }
-  .kui-product[data-orientation="horizontal"] .kui-product-info {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .kui-product[data-orientation="horizontal"][data-variant] .kui-product-info,
-  .kui-product[data-orientation="horizontal"][data-variant] .kui-product-buy {
-    padding-inline: 0;
-  }
-  .kui-product[data-orientation="horizontal"] .kui-product-buy {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-  }
-  .kui-product[data-orientation="horizontal"][data-variant="flush"]
-    .kui-product-link,
-  .kui-product[data-orientation="horizontal"][data-variant="flush"]
-    [data-slot="photo"] {
-    border-radius: calc(var(--kui-card-r) * 0.75);
-  }
-  .kui-product[data-orientation="horizontal"][data-variant]
-    .kui-product-badges {
-    top: calc(var(--kui-card-p) + var(--kui-space-2));
-    inset-inline-end: calc(
-      100% - var(--kui-card-p) - var(--_media-w) + var(--kui-space-2)
-    );
-    max-width: calc(var(--_media-w) - 2 * var(--kui-space-2));
   }
 
   /* 51 line — 머리 최소 --c-h · 위아래 8 · --b 500 · 아래 선 separator. 꺾쇠 반 바퀴 0.15초 */
