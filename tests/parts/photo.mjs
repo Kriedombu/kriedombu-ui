@@ -447,6 +447,62 @@ export default [
             )
           }
         },
+      "D10 ① ratio fill — 부모 칸을 폭 · 높이 모두 채움 · radius none 모서리 0 · 기본 radius는 그대로 · 바깥 배치만(색 · 자리표시 그대로)":
+        async (t) => {
+          for (const density of ["compact", "roomy"]) {
+            await t.open({ density })
+            // 격자 칸(높이 160 · 오른쪽 42%)을 그대로 채움
+            const cell = await t.$("@fill-none").evaluate((el) => {
+              const p = el.parentElement.getBoundingClientRect()
+              const b = el.getBoundingClientRect()
+              const cs = getComputedStyle(el)
+              return {
+                h: b.height,
+                ph: p.height - 2,
+                right: b.right,
+                pr: p.right - 1,
+                radius: cs.borderTopLeftRadius,
+                ratio: el.dataset.ratio,
+              }
+            })
+            t.near(cell.h, cell.ph, 0.5, `${density} 격자 칸 높이`)
+            t.near(cell.right, cell.pr, 0.5, `${density} 칸 오른쪽 끝까지`)
+            t.eq(cell.radius, "0px", `${density} radius none`)
+            t.eq(cell.ratio, "fill", `${density} data-ratio`)
+            // 높이를 준 부모(240 × 120 · 160 × 96)
+            for (const [id, w, h] of [
+              ["fill-photo", 240, 120],
+              ["fill-tone", 160, 96],
+            ]) {
+              const r = await t.rect(`@${id}`)
+              t.near(r.w, w, 0.5, `${density} ${id} 폭`)
+              t.near(r.h, h, 0.5, `${density} ${id} 높이`)
+            }
+            await waitState(t, "fill-photo", "image")
+            const img = await t.rect('[data-testid="fill-photo"] img')
+            t.near(img.h, 120, 0.5, `${density} 사진도 칸 높이`)
+            // 기본 radius = photo(카드 모서리 × 0.75) — fill이어도 모양은 그대로
+            const r = await t
+              .$("@fill-photo")
+              .evaluate((el) => [
+                parseFloat(getComputedStyle(el).borderTopLeftRadius),
+                parseFloat(
+                  getComputedStyle(el).getPropertyValue("--kui-card-r")
+                ),
+              ])
+            t.near(r[0], r[1] * 0.75, 0.01, `${density} 기본 모서리`)
+            t.eq(
+              await t.css("@fill-tone", "border-top-left-radius"),
+              "0px",
+              `${density} tone도 none`
+            )
+            t.eq(
+              await t.$(fb("fill-tone")).getAttribute("data-placeholder"),
+              "tone",
+              `${density} 자리표시 그대로`
+            )
+          }
+        },
       "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
         async (t) => {
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })

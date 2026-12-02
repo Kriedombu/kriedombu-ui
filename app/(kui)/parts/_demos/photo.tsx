@@ -278,6 +278,57 @@ export default function PhotoDemo() {
         </div>
       </Section>
       <Section
+        id="fill"
+        title="부모 채움 · 모서리 없음(D10 ①) — ratio fill · radius none"
+        note='ratio="fill"은 비율 대신 부모 칸(폭 · 높이)을 채운다 — 부모에 높이가 있어야 한다. radius="none"은 칸 끝까지 닿는 그림(첫 화면 오른쪽 그림 · 배너). 색 · 자리표시 모양은 그대로.'
+      >
+        <div
+          data-testid="fill-hero"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 42%)",
+            height: 160,
+            maxWidth: 560,
+            background: "var(--surface)",
+            border: "1px solid var(--border)",
+            overflow: "hidden",
+          }}
+        >
+          <p style={{ margin: 0, padding: 16 }}>첫 화면 글 칸</p>
+          <Photo
+            data-testid="fill-none"
+            src={null}
+            alt=""
+            ratio="fill"
+            radius="none"
+            placeholder="stripes"
+          />
+        </div>
+        <div className="demo-row">
+          <div style={{ ...W(240), height: 120 }}>
+            <Photo
+              data-testid="fill-photo"
+              src={SHOTS[2]}
+              alt="부모 높이를 채운 사진"
+              ratio="fill"
+              fit="cover"
+            />
+          </div>
+          <div style={{ ...W(160), height: 96 }}>
+            <Photo
+              data-testid="fill-tone"
+              src={null}
+              alt=""
+              ratio="fill"
+              radius="none"
+              placeholder="tone"
+              seed="item-19"
+              cover={{ title: "푸른 문장", sub: "박지아 지음" }}
+            />
+          </div>
+        </div>
+      </Section>
+      <Section
         id="stripes"
         title="줄무늬 자리"
         note='placeholder="stripes" — 안내 · 배너 그림이 아직 없을 때. 줄은 surface-tertiary · 바탕은 틀의 surface-secondary.'

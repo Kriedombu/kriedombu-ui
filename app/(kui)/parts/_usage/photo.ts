@@ -15,24 +15,26 @@ export const PHOTO: Record<string, Usage> = {
       {
         name: "ratio",
         of: "Photo",
-        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · fill(비율 없이 부모 칸을 채움 — 부모에 높이가 있어야 함)",
       },
       {
         name: "placeholder",
         of: "Photo",
-        note: "사진이 없을 때 — icon(기본) · tone(시드 색 — seed) · stripes",
+        note: "사진이 없을 때 — icon(기본) · tone(시드 색 — seed · 표지 글 cover { title, sub }) · stripes",
       },
       {
-        name: "cover",
+        name: "radius",
         of: "Photo",
-        note: "tone 위 표지 글 { title, sub }",
+        note: "photo(기본) · none(칸 끝까지 닿는 그림 — 감싸서 덮지 않음)",
       },
     ],
     code: `import { Photo } from "kriedombu-ui"
 
 <Photo src={item.image} alt={item.name} ratio="4:5" />
 
-<Photo src={book.cover} alt="" ratio="2:3" placeholder="tone" seed={book.id} cover={{ title: book.title, sub: book.author }} />`,
+<Photo src={book.cover} alt="" ratio="2:3" placeholder="tone" seed={book.id} cover={{ title: book.title, sub: book.author }} />
+
+<Photo src={hero.image} alt="" ratio="fill" radius="none" placeholder="stripes" />`,
   },
   "aspect-ratio": {
     when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",

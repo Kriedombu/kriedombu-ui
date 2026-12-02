@@ -27,6 +27,12 @@
   .kui-aspect[data-ratio="16:9"] {
     aspect-ratio: 16 / 9;
   }
+  /* 89 ratio="fill"(D10 ①) — 비율 대신 부모 칸을 채움: 폭 100%(위 그대로) · 높이 100%(부모 높이가 정해져 있을 때 — 격자 · 늘인 flex 칸 · inset-block 0).
+     Next.js Image fill과 같은 뜻이나 위치를 빼앗지 않는다(부모에 position을 요구하지 않음) */
+  .kui-aspect[data-ratio="fill"] {
+    height: 100%;
+    aspect-ratio: auto;
+  }
   .kui-aspect[data-round="card"] {
     border-radius: var(--kui-card-r);
   }
@@ -414,7 +420,9 @@
     right: var(--kui-space-2);
   }
   /* 끝에 닿은 쪽은 칸을 가리지 않게 감춘다 — 초점은 남고(aria-disabled) 초점이 보이면 드러난다 */
-  .kui-button.kui-rail-arrow[data-side][aria-disabled="true"]:not(:focus-visible) {
+  .kui-button.kui-rail-arrow[data-side][aria-disabled="true"]:not(
+      :focus-visible
+    ) {
     opacity: 0;
     pointer-events: none;
   }

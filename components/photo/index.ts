@@ -10,6 +10,7 @@ export {
   type PhotoFit,
   type PhotoPlaceholder,
   type PhotoProps,
+  type PhotoRadius,
 } from "./Photo.tsx"
 export {
   PhotoManager,

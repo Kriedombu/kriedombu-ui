@@ -418,6 +418,7 @@ x-kui:
         - "PhotoPlaceholder"
         - "PhotoProblem"
         - "PhotoProps"
+        - "PhotoRadius"
         - "PhotoRatio"
         - "PhotoResult"
         - "PopoverProps"
@@ -1029,8 +1030,8 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
-        radius: { type: "\"card\" | \"photo\" | \"none\"", required: false, default: "\"photo\"" }
+        ratio: { type: "PhotoRatio", required: false }
+        radius: { type: "\"card\" | \"photo\" | \"none\"", required: false }
         role: { type: "\"img\"", required: false }
         children: { type: "ReactNode", required: true }
     Avatar:
@@ -2623,7 +2624,8 @@ x-kui:
         id: { type: "string", required: false }
         src: { type: "string | null", required: false, default: "null" }
         alt: { type: "string", required: true }
-        ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
+        ratio: { type: "PhotoRatio | \"fill\"", required: false, default: "\"1:1\"" }
+        radius: { type: "PhotoRadius", required: false, default: "\"photo\"" }
         fit: { type: "PhotoFit", required: false, default: "\"contain\"" }
         placeholder: { type: "PhotoPlaceholder", required: false, default: "\"icon\"" }
         seed: { type: "string", required: false }
