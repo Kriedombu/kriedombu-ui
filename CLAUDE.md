@@ -48,7 +48,7 @@
 
 ## 스택과 관례
 
-- Next 16.4.5 App Router · React 19.2.8 · HeroUI 3.2.6(Provider 없음) · react-aria 3.52.1 · react-aria-components 1.21.1 · Tailwind 4.3.3 · pnpm 11.24.0 · Node 24. 피어는 이 판으로 시험한다(첫 일 여쭐 것 3)
+- Next 16.4.5 App Router · React 19.2.8 · HeroUI 3.2.6(Provider 없음) · react-aria 3.52.1 · react-aria-components 1.21.1 · Tailwind 4.3.3 · pnpm 11.24.0 · Node 26.13.1(2026-12-03 — 24 → 26 LTS · 26 줄 마지막 보안 판). 피어는 이 판으로 시험한다(첫 일 여쭐 것 3)
 - 견본 앱은 패키지를 `kriedombu-ui`로 부른다(`@/components/…`로 안쪽 파일을 부르지 않는다 — 린트). `components/`는 패키지만. 보일러플레이트에서 온 부품(`app/_base/` 54 · `app/presets.css` · `lib/presets`)은 짝을 확인하며 모두 걷었다(2026-11-28 — `docs/보일러플레이트-짝.md`). 다시 생기거나 불리면 잔재 검사 5가 빨강
 - 견본 데이터는 정적 값(`lib/mock`)으로만 — HTTP 목 API · 목 리셋 · 시험 로그인은 뺐다(결정 97). Server Actions · Next 데이터 캐시를 쓰지 않는다. 상태 강제(`?state=`)는 개발 서버와 `pnpm build:review`에서만
 - 보일러플레이트는 역반영으로만 바뀐다. 이 레포에서 만들거나 고친 플랫폼성 코드는 그 자리에서 `docs/platform-notes.md`에 한 줄
