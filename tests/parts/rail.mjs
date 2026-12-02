@@ -475,6 +475,168 @@ export default [
           t.eq([b.width, b.height], [24, 24], "점 24")
         }
       },
+      "D9-91-01 칸 너비 — sm 160 · md 200 · lg 240(사이 16) · full은 줄 너비 전체 · 사이 0 · 한 칸씩 멈춤":
+        async (t) => {
+          await t.open()
+          for (const [size, w] of [
+            ["sm", 160],
+            ["md", 200],
+            ["lg", 240],
+          ]) {
+            const items = t.page.locator(q(`rsize-${size}`, ".kui-rail-item"))
+            const [a, b] = [
+              await items.nth(0).boundingBox(),
+              await items.nth(1).boundingBox(),
+            ]
+            t.eq(a.width, w, `${size} 칸`)
+            t.eq(b.x - (a.x + a.width), 16, `${size} 사이`)
+            t.eq(
+              await t.$(`@rsize-${size}`).getAttribute("data-item-size"),
+              size,
+              `${size} 표시`
+            )
+          }
+          t.eq(
+            await t.css(q("r12", ".kui-rail-item"), "scroll-snap-stop"),
+            "normal",
+            "기본(sm)은 멈춤 없음"
+          )
+          for (const id of ["rfull", "rfull-foot", "rsides-full"]) {
+            const l = await t.rect(list(id))
+            const items = t.page.locator(q(id, ".kui-rail-item"))
+            const [a, b] = [
+              await items.nth(0).boundingBox(),
+              await items.nth(1).boundingBox(),
+            ]
+            t.near(a.width, l.w, 0.5, `${id} 칸 = 줄 너비`)
+            t.near(b.x - (a.x + a.width), 0, 0.5, `${id} 사이 0`)
+            t.eq(
+              await t.css(q(id, ".kui-rail-item"), "scroll-snap-stop"),
+              "always",
+              `${id} 한 칸씩 멈춤`
+            )
+          }
+        },
+      "D9-91-02 full — 점 수 = 칸 수(1280 · 360) · 다음은 한 칸 · 지금 점 · 넘침 0":
+        async (t) => {
+          for (const w of [1280, 360]) {
+            await t.page.setViewportSize({ width: w, height: 900 })
+            await t.open()
+            t.eq(await dots(t, "rfull").count(), 4, `${w} 점 4`)
+            const cw = await t.$(list("rfull")).evaluate((el) => el.clientWidth)
+            await t.$(q("rfull", '[data-slot="rail-next"]')).click()
+            t.near((await settle(t, "rfull")).left, cw, 1, `${w} 한 칸`)
+            await t.page.waitForFunction(
+              () =>
+                document
+                  .querySelectorAll('[data-testid="rfull"] .kui-rail-dot')[1]
+                  ?.getAttribute("aria-current") === "true"
+            )
+            t.eq(await current(t, "rfull"), 1, `${w} 지금 점`)
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+          }
+        },
+      "D9-91-03 앞뒤 화살표(sides) — 줄 양 끝에서 8 · 세로 가운데 · Gallery 화살표 꼴 · 머리에 없음 · 끝에 닿은 쪽은 감추고 누름은 칸으로":
+        async (t) => {
+          await t.open()
+          const id = "rsides"
+          const prev = q(id, '[data-slot="rail-prev"]')
+          const next = q(id, '[data-slot="rail-next"]')
+          const l = await t.rect(list(id))
+          const [p, n] = [await t.rect(prev), await t.rect(next)]
+          t.near(p.x - l.x, 8, 0.5, "이전 왼쪽 8")
+          t.near(l.right - n.right, 8, 0.5, "다음 오른쪽 8")
+          t.near(p.y + p.h / 2, l.y + l.h / 2, 0.5, "이전 세로 가운데")
+          t.near(n.y + n.h / 2, l.y + l.h / 2, 0.5, "다음 세로 가운데")
+          t.eq(
+            await t.page
+              .locator(q(id, ".kui-rail-head .kui-rail-arrow"))
+              .count(),
+            0,
+            "머리에 단추 없음"
+          )
+          const look = (s) =>
+            t.$(s).evaluate((el) => {
+              const probe = document.createElement("i")
+              probe.style.color =
+                "color-mix(in srgb, var(--surface) 90%, transparent)"
+              probe.style.borderColor = "var(--border)"
+              el.parentElement.append(probe)
+              const want = [
+                getComputedStyle(probe).color,
+                getComputedStyle(probe).borderColor,
+              ]
+              probe.remove()
+              const s = getComputedStyle(el)
+              return [
+                s.backgroundColor === want[0],
+                s.borderTopColor === want[1],
+                s.position,
+              ]
+            })
+          t.eq(await look(next), [true, true, "absolute"], "바탕 · 선 · 겹침")
+          t.eq(
+            await t.$(prev).getAttribute("aria-disabled"),
+            "true",
+            "처음 이전 막힘"
+          )
+          t.eq(await t.css(prev, "opacity"), "0", "막힌 이전 감춤")
+          t.eq(
+            await t.css(prev, "pointer-events"),
+            "none",
+            "감춘 단추는 누름이 칸으로"
+          )
+          t.eq(await t.css(next, "opacity"), "1", "다음 보임")
+          const d = await t.rect(q(id, '[data-slot="rail-dots"]'))
+          t.ok(d.y >= l.bottom, "점은 줄 아래")
+          t.eq(
+            await t.$(prev).getAttribute("aria-label"),
+            "함께 보면 좋은 상품 이전",
+            "이름"
+          )
+          await t.$(next).click()
+          await settle(t, id)
+          await t.page.waitForFunction(
+            () =>
+              !document
+                .querySelector('[data-testid="rsides"] [data-slot="rail-prev"]')
+                .hasAttribute("aria-disabled")
+          )
+          t.eq(await t.css(prev, "opacity"), "1", "넘긴 뒤 이전 보임")
+        },
+      "D9-91-04 앞뒤 화살표 — Tab 이전 → 다음 → 줄 · 막힌 단추도 키보드 초점이면 보임 · 끝에서 초점 남음":
+        async (t) => {
+          await t.open()
+          const id = "rsides"
+          const prev = q(id, '[data-slot="rail-prev"]')
+          const next = q(id, '[data-slot="rail-next"]')
+          const at = () =>
+            t.page.evaluate(() => document.activeElement.dataset.slot)
+          await t.$(list(id)).focus()
+          await t.page.keyboard.press("Shift+Tab")
+          t.eq(await at(), "rail-next", "줄 앞은 다음")
+          await t.page.keyboard.press("Shift+Tab")
+          t.eq(await at(), "rail-prev", "그 앞은 이전")
+          t.eq(await t.css(prev, "opacity"), "0.5", "막힌 이전도 초점이면 보임")
+          await t.page.keyboard.press("Tab")
+          t.eq(await at(), "rail-next", "이전 → 다음")
+          for (let i = 0; i < 12; i++) {
+            if ((await t.$(next).getAttribute("aria-disabled")) === "true")
+              break
+            await t.page.keyboard.press("Enter")
+            await settle(t, id)
+          }
+          t.eq(await t.$(next).getAttribute("aria-disabled"), "true", "끝")
+          t.eq(await at(), "rail-next", "초점 남음")
+          t.eq(
+            await t.css(next, "opacity"),
+            "0.5",
+            "끝의 다음 — 초점이 있어 보임"
+          )
+          await t.page.keyboard.press("Tab")
+          t.eq(await at(), "rail-list", "다음 → 줄")
+          t.eq(await t.css(next, "opacity"), "0", "초점이 떠나면 감춤")
+        },
     },
   },
   {
@@ -520,6 +682,19 @@ export default [
             "칸 맞춤"
           )
         },
+      "D9-91-05 터치 — 앞뒤 화살표(sides)도 점이 있으면 감추고 점만": async (
+        t
+      ) => {
+        await t.open()
+        for (const id of ["rsides", "rsides-full"]) {
+          t.eq(
+            await t.page.locator(q(id, '[data-slot="rail-next"]')).isVisible(),
+            false,
+            `${id} 단추 감춤`
+          )
+          t.ok((await dots(t, id).count()) > 1, `${id} 점`)
+        }
+      },
     },
   },
 ]

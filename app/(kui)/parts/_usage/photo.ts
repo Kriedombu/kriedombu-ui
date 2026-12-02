@@ -58,14 +58,27 @@ export const PHOTO: Record<string, Usage> = {
     avoid: "다 보여야 하면 CardGrid",
     props: [
       { name: "title", of: "Rail", note: "줄 제목" },
-      { name: "hasControls", of: "Rail", note: "좌우 버튼" },
+      {
+        name: "itemSize",
+        of: "Rail",
+        note: "항목 너비 — sm 160(기본) · md 200 · lg 240 · full 리스트 너비 전체(한 항목씩 — 배너)",
+      },
+      {
+        name: "controls",
+        of: "Rail",
+        note: "이전 · 다음 버튼 자리 — header(기본) · footer(리스트 아래) · sides(리스트 양 끝 위에 겹침)",
+      },
       { name: "hasDots", of: "Rail", note: "아래 점(위치)" },
       { name: "action", of: "Rail", note: "제목 줄 오른쪽(「전체 보기」)" },
     ],
     code: `import { Rail } from "kriedombu-ui"
 
-<Rail title="함께 보면 좋은 상품" hasControls>
+<Rail title="함께 보면 좋은 상품" itemSize="md" controls="sides">
   {cards}
+</Rail>
+
+<Rail title="안내" itemSize="full" controls="footer">
+  {banners}
 </Rail>`,
   },
   "photo-manager": {

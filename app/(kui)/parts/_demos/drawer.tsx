@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { Filter, Menu as MenuIcon } from "lucide-react"
+import { Filter, Menu as MenuIcon, Search } from "lucide-react"
 import {
   AppLink,
   Button,
@@ -10,6 +10,7 @@ import {
   Drawer,
   IconButton,
   Scope,
+  SearchField,
   ThemeToggle,
 } from "kriedombu-ui"
 
@@ -184,6 +185,68 @@ function Twin() {
   )
 }
 
+/** 머리글 검색 — 돋보기 단추 → 위에서 내려오는 서랍(D9 · 결정 115). 앱이 검색을 받으면(onSearch) 보낼 때 닫히고 연 단추로 */
+function HeaderSearch() {
+  const [q, setQ] = useState("")
+  return (
+    <div
+      className="demo-row"
+      style={{
+        justifyContent: "space-between",
+        padding: "var(--kui-space-2) var(--kui-gut)",
+        borderBottom: "1px solid var(--border)",
+      }}
+    >
+      <span data-slot="demo-brand">가게 이름</span>
+      <Drawer
+        trigger={
+          <IconButton
+            label="검색 열기"
+            icon={<Search />}
+            data-testid="top"
+            tooltip={false}
+          />
+        }
+        placement="top"
+        title="사이트 검색"
+      >
+        <SearchField
+          label="사이트 검색"
+          placeholder="상품 이름"
+          autoFocus
+          onSearch={(text) => setQ(text)}
+          data-testid="top-field"
+        />
+      </Drawer>
+      <output data-testid="top-sent">{q}</output>
+    </div>
+  )
+}
+
+/** 자바스크립트가 없어도 — 주소로 보내는 검색(GET) */
+function HeaderSearchGet() {
+  return (
+    <div className="demo-row">
+      <Drawer
+        trigger={
+          <Button variant="outline" data-testid="top-get">
+            주소로 검색
+          </Button>
+        }
+        placement="top"
+        title="주소로 검색"
+        footer={<Button slot="close">닫기</Button>}
+      >
+        <SearchField
+          label="주소로 검색"
+          action="/parts/drawer"
+          data-testid="top-get-field"
+        />
+      </Drawer>
+    </div>
+  )
+}
+
 function Controlled() {
   const [isOpen, setOpen] = useState(false)
   return (
@@ -236,6 +299,14 @@ export default function DrawerDemo() {
       </Section>
       <Section id="twin" title="너비마다 다른 드로어">
         <Twin />
+      </Section>
+      <Section
+        id="top"
+        title="위에서 여는 드로어 — 헤더 검색(placement top)"
+        note="너비 100% · 높이는 내용만큼(85dvh까지) · 아래 radius만. 연 뒤 포커스는 검색 입력 칸(autoFocus)"
+      >
+        <HeaderSearch />
+        <HeaderSearchGet />
       </Section>
       <Section id="outside" title="바깥에서 연 드로어">
         <Controlled />

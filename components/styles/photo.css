@@ -277,10 +277,52 @@
     min-width: 0;
     scroll-snap-align: start;
   }
+  /* 칸 너비(D9 · 결정 115) — md 200 · lg 240은 94 CardGrid의 640 이상 최소 폭. full은 한 칸이 줄 폭 전체(배너) — 사이 0 · 한 칸씩 멈춤 */
+  .kui-rail[data-item-size="md"] .kui-rail-item {
+    width: 200px;
+  }
+  .kui-rail[data-item-size="lg"] .kui-rail-item {
+    width: 240px;
+  }
+  .kui-rail[data-item-size="full"] .kui-rail-list {
+    gap: 0;
+  }
+  .kui-rail[data-item-size="full"] .kui-rail-item {
+    width: 100%;
+    scroll-snap-stop: always;
+  }
   .kui-button.kui-rail-arrow[aria-disabled="true"] {
     opacity: 0.5;
     cursor: default;
     background: var(--_bg);
+  }
+  /* 앞뒤 화살표(controls="sides" · D9) — 줄 양 끝 위에 겹침. 꼴은 90 Gallery 화살표(바탕 surface 90% · 선 border · 끝에서 8 · 세로 가운데) */
+  .kui-rail-track {
+    position: relative;
+    min-width: 0;
+  }
+  .kui-rail[data-controls="sides"] .kui-rail-buttons {
+    display: contents;
+  }
+  .kui-button.kui-rail-arrow[data-side] {
+    --_bg: color-mix(in srgb, var(--surface) 90%, transparent);
+    --_bg-hover: var(--surface);
+    --_bg-press: var(--surface);
+    --_line: var(--border);
+    position: absolute;
+    top: calc(50% - var(--kui-c-h) / 2);
+    z-index: 1;
+  }
+  .kui-rail-arrow[data-side="start"] {
+    left: var(--kui-space-2);
+  }
+  .kui-rail-arrow[data-side="end"] {
+    right: var(--kui-space-2);
+  }
+  /* 끝에 닿은 쪽은 칸을 가리지 않게 감춘다 — 초점은 남고(aria-disabled) 초점이 보이면 드러난다 */
+  .kui-button.kui-rail-arrow[data-side][aria-disabled="true"]:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
   }
   .kui-rail-dots {
     display: flex;

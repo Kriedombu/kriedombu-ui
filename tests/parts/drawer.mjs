@@ -349,6 +349,165 @@ const suites = [
           await gone(t, S)
         }
       },
+      "D9-58-01 위 서랍(placement top) — 역할 · 이름 · 위에 붙음 · 너비 100% · 높이 내용만큼 · 아래 모서리 --dlg-r · 여백 --gut · 처음 초점 검색 칸":
+        async (t) => {
+          for (const w of [1280, 360]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open({ theme: "web" })
+            await open(t, "top")
+            const n = await named(t, DLG)
+            t.eq([n.role, n.name], ["dialog", "사이트 검색"], "역할 · 이름")
+            t.eq(
+              await t.page.evaluate(() =>
+                Boolean(
+                  document.activeElement?.closest('[data-testid="top-field"]')
+                )
+              ),
+              true,
+              `${w} 처음 초점 = 검색 칸`
+            )
+            const d = await t.rect(DLG)
+            t.near(d.y, 0, 0.5, `${w} 위에 붙음`)
+            t.near(d.w, w, 0.5, `${w} 너비 100%`)
+            t.ok(d.h < 800 * 0.85, `${w} 높이 내용만큼 ${d.h}`)
+            const r = await t
+              .$(DLG)
+              .evaluate((el) => [
+                getComputedStyle(el).borderTopLeftRadius,
+                getComputedStyle(el).borderBottomLeftRadius,
+                getComputedStyle(el).borderBottomRightRadius,
+                getComputedStyle(el).getPropertyValue("--kui-dlg-r").trim(),
+              ])
+            t.eq(r.slice(0, 3), ["0px", r[3], r[3]], `${w} 아래 모서리만`)
+            t.eq(
+              await t.css(`[data-slot="${S}"]`, "padding-left"),
+              await t
+                .$(DLG)
+                .evaluate((el) =>
+                  getComputedStyle(el).getPropertyValue("--kui-gut").trim()
+                ),
+              `${w} 여백 --gut`
+            )
+            t.eq(
+              await t.css(DLG, "background-color"),
+              await t.token(DLG, "overlay"),
+              "바탕"
+            )
+            t.eq(
+              await t.page.locator(`${DLG} .kui-sheet-handle`).count(),
+              0,
+              "손잡이 없음"
+            )
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+            t.eq(await isCovered(t), true, "표지")
+          }
+        },
+      "D9-58-02 위 서랍 — × · 아래 바깥 · 빈 칸의 Esc로 닫히고 연 단추로 · 글이 있으면 Esc는 글을 먼저 지움":
+        async (t) => {
+          await t.open()
+          for (const [k, go] of [
+            ["×", () => t.$(X).click()],
+            [
+              "바깥",
+              async () => {
+                const d = await t.rect(DLG)
+                await t.page.mouse.click(d.w / 2, d.bottom + 40)
+              },
+            ],
+            ["Esc", () => t.page.keyboard.press("Escape")],
+          ]) {
+            await open(t, "top")
+            t.eq(
+              await t.$(X).getAttribute("aria-label"),
+              "사이트 검색 닫기",
+              "× 이름"
+            )
+            await go()
+            await gone(t, S)
+            await focusIs(t, "top", k)
+            t.eq(await isCovered(t), false, "표지")
+          }
+          await open(t, "top")
+          await t.page.keyboard.type("상자")
+          await t.page.keyboard.press("Escape")
+          t.eq(
+            await t.$('[data-testid="top-field"] input').inputValue(),
+            "",
+            "Esc — 글을 지움"
+          )
+          t.eq(await count(t, S), 1, "열린 채")
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+          await focusIs(t, "top", "두 번째 Esc")
+        },
+      "D9-58-03 위 서랍 — 검색을 보내면 닫히고 연 단추로(앱이 받음) · 주소로 보내면 닫히고 이동":
+        async (t) => {
+          await t.open()
+          await open(t, "top")
+          await t.page.keyboard.type("상자")
+          await t.page.keyboard.press("Enter")
+          await gone(t, S)
+          t.eq(await num(t, "top-sent"), "상자", "앱이 받은 글")
+          await focusIs(t, "top")
+          await open(t, "top-get")
+          await t.$('[data-testid="top-get-field"] input').fill("box")
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForURL("**/parts/drawer?q=box")
+          await gone(t, S)
+        },
+      "D9-58-04 위 서랍 — Tab은 서랍 안에서만 · 움직임은 위에서(열림 250) · 줄이기면 움직임 없음":
+        async (t) => {
+          await t.open()
+          await open(t, "top-get")
+          for (let i = 0; i < 6; i++) {
+            await t.page.keyboard.press("Tab")
+            t.eq(
+              await t.page.evaluate(() =>
+                Boolean(document.activeElement?.closest('[data-slot="drawer"]'))
+              ),
+              true,
+              `Tab ${i}`
+            )
+          }
+          t.ok(
+            /0\.25s/.test(await t.css(DLG, "transition-duration")),
+            "열림 250"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+          await t.page.emulateMedia({ reducedMotion: "reduce" })
+          await t.$("@top").click()
+          await t.page.locator(DLG).waitFor()
+          t.eq(
+            await t.page.evaluate(
+              () =>
+                [
+                  ...document.querySelectorAll(".kui-backdrop, .kui-sheet"),
+                ].flatMap((e) => e.getAnimations()).length
+            ),
+            0,
+            "열기 — 움직임 없음"
+          )
+          await t.page.keyboard.press("Escape")
+          await gone(t, S)
+        },
+      "D9-58-05 위 서랍 — 위로 끌어 닫기(아래 단추 줄의 빈 자리에서 · 화면 안에서만 움직임)":
+        async (t) => {
+          // 화면 밖(y < 0)으로 끌면 파이어폭스는 움직임을 보내지 않는다(잼 2026-12-02 — 머리에서 서랍 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
+          // 그래서 서랍 아래쪽 단추 줄의 빈 자리에서 시작해 화면 안에서 높이의 60%를 올린다
+          await t.open()
+          await open(t, "top-get")
+          const f = await t.rect(`${DLG} .kui-dialog-footer`)
+          const d = await t.rect(DLG)
+          const [x, y] = [f.x + 4, f.y + f.h / 2]
+          await t.page.mouse.move(x, y)
+          await t.page.mouse.down()
+          await t.page.mouse.move(x, y - d.h * 0.6, { steps: 8 })
+          await t.page.mouse.up()
+          await gone(t, S)
+          await focusIs(t, "top-get")
+        },
+      "열린 채 axe — 위 서랍": openAxe((t) => open(t, "top")),
       "열린 채 axe — 필터": openAxe((t) => open(t, "filter")),
       "열린 채 axe — 메뉴": openAxe((t) => open(t, "menu")),
       "열린 채 axe — 긴 본문": openAxe((t) => open(t, "long-panel")),
@@ -369,6 +528,10 @@ const suites = [
 
 // 끌기 시험은 혼자 돈다(overlay-lib alone)
 for (const [k, f] of Object.entries(suites[0].tests))
-  if (["끌어 닫기", "본문에서 시작한 끌기"].some((x) => k.startsWith(x)))
+  if (
+    ["끌어 닫기", "본문에서 시작한 끌기", "D9-58-05"].some((x) =>
+      k.startsWith(x)
+    )
+  )
     suites[0].tests[k] = Object.assign((t, x) => alone(() => f(t, x)), f)
 export default suites

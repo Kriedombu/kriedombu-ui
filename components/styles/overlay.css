@@ -219,6 +219,12 @@
     max-height: min(85dvh, 100%);
     border-radius: var(--kui-dlg-r) var(--kui-dlg-r) 0 0;
   }
+  /* 58 위 서랍(D9 · 결정 115) — 59 아래 시트를 위아래 뒤집은 꼴: 폭 100% · 높이 내용만큼 85dvh까지 · 아래 모서리 --dlg-r · 손잡이 없음 */
+  .kui-sheet[data-place="top"] {
+    width: 100%;
+    max-height: min(85dvh, 100%);
+    border-radius: 0 0 var(--kui-dlg-r) var(--kui-dlg-r);
+  }
   .kui-sheet-in {
     box-sizing: border-box;
     display: flex;
@@ -233,7 +239,16 @@
     padding: var(--kui-gut);
     padding-bottom: calc(var(--kui-gut) + env(safe-area-inset-bottom, 0px));
   }
+  /* 위 서랍은 노치 쪽이 위 — 위 여백과 × 자리에 safe-area-inset-top을 더한다 */
+  .kui-sheet[data-place="top"] > .kui-sheet-in {
+    padding: var(--kui-gut);
+    padding-top: calc(var(--kui-gut) + env(safe-area-inset-top, 0px));
+  }
+  .kui-sheet[data-place="top"] .kui-dialog-x {
+    top: calc(var(--kui-space-2) + env(safe-area-inset-top, 0px));
+  }
   .kui-sheet[data-size="menu"] .kui-dialog-header[data-close],
+  .kui-sheet[data-place="top"] .kui-dialog-header[data-close],
   .kui-sheet[data-place="bottom"] .kui-dialog-header[data-close] {
     padding-inline-end: max(0px, calc(var(--kui-space-7) - var(--kui-gut)));
   }
