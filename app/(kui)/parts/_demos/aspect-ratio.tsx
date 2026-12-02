@@ -27,6 +27,18 @@ export default function AspectRatioDemo() {
           </div>
         </div>
       </Section>
+      <Section id="ratio-more" title="2:3 · 3:4 · 4:3 · 16:9 — 너비 200">
+        <div className="demo-row">
+          {(["2:3", "3:4", "4:3", "16:9"] as const).map((r, i) => (
+            <div key={r} style={W(200)}>
+              <AspectRatio data-testid={`a-${r.replace(":", "-")}`} ratio={r}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={SHOTS[i]} alt={`비율 ${r}`} style={IMG} />
+              </AspectRatio>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section id="radius" title="radius — card · photo · none">
         <div className="demo-row">
           {(["card", "photo", "none"] as const).map((r) => (

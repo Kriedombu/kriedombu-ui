@@ -8,6 +8,15 @@ import { EN60, KO60, Section } from "./_section"
 import { BOTTLE, BROKEN, MISSING, SHOTS, SLOW } from "./_photos"
 
 const W = (w: number) => ({ width: w, maxWidth: "100%" })
+/** 시드 여섯 — 색 1-6이 하나씩 나오는 시드(components/photo/tone.ts) · 표지 글 */
+const COVERS = [
+  ["item-05", "달빛 아래 도서관", "한서윤 지음"],
+  ["item-08", "숲의 시간", "이도현 지음"],
+  ["item-19", "푸른 문장", "박지아 지음"],
+  ["item-02", "오래된 지도", "최민재 지음"],
+  ["item-06", "겨울 정원", "정하린 지음"],
+  ["item-01", "바다의 기억", "윤서준 지음"],
+] as const
 
 export default function PhotoDemo() {
   const [fixed, setFixed] = useState(false)
@@ -162,6 +171,146 @@ export default function PhotoDemo() {
               alt=""
             />
           ))}
+        </div>
+      </Section>
+      <Section id="ratio-more" title="비율 넷 — 2:3 · 3:4 · 4:3 · 16:9">
+        <div className="demo-row">
+          {(["2:3", "3:4", "4:3", "16:9"] as const).map((r, i) => (
+            <div key={r} style={W(160)}>
+              <Photo
+                data-testid={`r-${r.replace(":", "-")}`}
+                src={SHOTS[i]}
+                alt={`비율 ${r}`}
+                ratio={r}
+                fit="cover"
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section
+        id="tone"
+        title="색 자리표시 — 시드 색 여섯 · 표지 글"
+        note='placeholder="tone" — 같은 시드는 늘 같은 색(목록 · 상세가 같은 표지). 색은 Radix Avatar soft 꼴(바탕 3단 · 글 12단).'
+      >
+        <div className="demo-row">
+          {COVERS.map(([seed, title, sub], i) => (
+            <div key={seed} style={W(120)}>
+              <Photo
+                data-testid={`tone-${i + 1}`}
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed={seed}
+                cover={{ title, sub }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="demo-row">
+          <div style={W(120)}>
+            <Photo
+              data-testid="tone-same"
+              src={null}
+              alt="달빛 아래 도서관 표지"
+              ratio="2:3"
+              placeholder="tone"
+              seed="item-05"
+              cover={{ title: "달빛 아래 도서관" }}
+            />
+          </div>
+          <div style={W(120)}>
+            <Photo
+              data-testid="tone-failed"
+              src={MISSING}
+              alt="숲의 시간 표지"
+              ratio="2:3"
+              placeholder="tone"
+              seed="item-08"
+              cover={{ title: "숲의 시간", sub: "이도현 지음" }}
+            />
+          </div>
+          <div style={W(120)}>
+            <Photo
+              data-testid="tone-plain"
+              src={null}
+              alt=""
+              ratio="2:3"
+              placeholder="tone"
+              seed="item-19"
+            />
+          </div>
+          <div style={W(120)}>
+            <Photo
+              data-testid="tone-long"
+              src={null}
+              alt=""
+              ratio="2:3"
+              placeholder="tone"
+              seed="item-02"
+              cover={{ title: KO60, sub: EN60 }}
+            />
+          </div>
+          <div style={W(64)}>
+            <Photo
+              data-testid="tone-64"
+              src={null}
+              alt=""
+              ratio="2:3"
+              placeholder="tone"
+              seed="item-06"
+              cover={{ title: "겨울 정원", sub: "정하린 지음" }}
+            />
+          </div>
+          <div style={W(160)}>
+            <Photo
+              data-testid="tone-image"
+              src={SHOTS[1]}
+              alt="사진이 있으면 사진"
+              ratio="2:3"
+              fit="cover"
+              placeholder="tone"
+              seed="item-01"
+              cover={{ title: "바다의 기억" }}
+            />
+          </div>
+        </div>
+      </Section>
+      <Section
+        id="stripes"
+        title="줄무늬 자리"
+        note='placeholder="stripes" — 안내 · 배너 그림이 아직 없을 때. 줄은 surface-tertiary · 바탕은 틀의 surface-secondary.'
+      >
+        <div className="demo-row">
+          <div style={W(240)}>
+            <Photo
+              data-testid="stripes"
+              src={null}
+              alt=""
+              ratio="16:9"
+              placeholder="stripes"
+            />
+          </div>
+          <div style={W(240)}>
+            <Photo
+              data-testid="stripes-text"
+              src={null}
+              alt="안내 그림"
+              ratio="16:9"
+              placeholder="stripes"
+              fallbackText="이미지 준비 중"
+            />
+          </div>
+          <div style={W(160)}>
+            <Photo
+              data-testid="stripes-failed"
+              src={MISSING}
+              alt="받지 못한 안내 그림"
+              ratio="4:3"
+              placeholder="stripes"
+            />
+          </div>
         </div>
       </Section>
     </>

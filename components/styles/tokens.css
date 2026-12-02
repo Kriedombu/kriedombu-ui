@@ -42,6 +42,23 @@
       --kui-screen-h: 100dvh;
     }
   }
+  /* 색 자리표시(89) — light-dark()는 이 변수를 정한 요소의 color-scheme으로 풀린다. 그래서 테마 · 구역(Scope)이 모드를 바꾸는
+     자리([data-theme] — 테마 CSS가 color-scheme을 줌)마다 다시 정한다(:root에만 두면 다크 구역 안도 쪽의 라이트 값) */
+  :root,
+  [data-theme] {
+    --kui-tone-1: light-dark(#e6f4fe, #0d2847);
+    --kui-tone-1-fg: light-dark(#113264, #c2e6ff);
+    --kui-tone-2: light-dark(#f0f0f0, #222222);
+    --kui-tone-2-fg: light-dark(#202020, #eeeeee);
+    --kui-tone-3: light-dark(#e9f6e9, #1b2a1e);
+    --kui-tone-3-fg: light-dark(#203c25, #c2f0c2);
+    --kui-tone-4: light-dark(#ffe9f0, #381525);
+    --kui-tone-4-fg: light-dark(#621639, #fdd3e8);
+    --kui-tone-5: light-dark(#f7edfe, #301c3b);
+    --kui-tone-5-fg: light-dark(#402060, #ecd9fa);
+    --kui-tone-6: light-dark(#e0f8f3, #0d2d2a);
+    --kui-tone-6-fg: light-dark(#0d3d38, #adf0dd);
+  }
   :root,
   [data-density="compact"] {
     --kui-c-h: 32px;

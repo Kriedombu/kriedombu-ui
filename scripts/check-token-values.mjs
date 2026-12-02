@@ -131,6 +131,20 @@ const ALLOW = [
     /^#000$/,
     "05 「30」 2 · 3 「붙지 않은 폭에서는 양쪽을 바랜다」 — 마스크의 #000은 그려지는 색이 아니라 불투명도",
   ],
+  [
+    "89 표지 글 — 칸 폭에 비례(cqw)",
+    /\.kui-cover\b/,
+    /^(gap|padding|width|height|font-size|min-height)$/,
+    /^(4|9|30|1\.5|10|7)cqw$|^1lh$/,
+    "40 89 크기 「표지 글은 칸 폭에 비례 — 여백 9cqw · 사이 4cqw · 위 선 30 × 1.5cqw · 제목 10cqw · 보조 7cqw(한 줄 자리 1lh)」(D9 결정 115)",
+  ],
+  [
+    "89 줄무늬 14 · 28",
+    /\.kui-photo-fallback\[data-placeholder="stripes"\]/,
+    /^background$/,
+    /^(14|28)px$/,
+    "40 89 크기 「줄무늬는 135° 줄 14 · 틈 14(주기 28)」(D9 결정 115)",
+  ],
 ]
 
 const NAMED =

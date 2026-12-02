@@ -4,7 +4,13 @@ export {
   type PhotoRatio,
 } from "./AspectRatio.tsx"
 export { Gallery, type GalleryImage, type GalleryProps } from "./Gallery.tsx"
-export { Photo, type PhotoFit, type PhotoProps } from "./Photo.tsx"
+export {
+  Photo,
+  type PhotoCover,
+  type PhotoFit,
+  type PhotoPlaceholder,
+  type PhotoProps,
+} from "./Photo.tsx"
 export {
   PhotoManager,
   type ManagedImage,

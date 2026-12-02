@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: kriedombu-ui — 부품 공개 API · 토큰 이름
-  version: 0.1.0
+  version: 0.1.1
   description: |
     웹 · 어드민이 같이 쓰는 디자인 시스템 패키지 `kriedombu-ui`의 약속 파일이다(액션플랜 W1 「공개 API와 토큰 이름」 · CLAUDE.md 파생 기록 7).
     HTTP API는 없다 — 견본 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
@@ -412,8 +412,10 @@ x-kui:
         - "PasswordFieldProps"
         - "PersonProps"
         - "PhotoArrange"
+        - "PhotoCover"
         - "PhotoFit"
         - "PhotoManagerProps"
+        - "PhotoPlaceholder"
         - "PhotoProblem"
         - "PhotoProps"
         - "PhotoRatio"
@@ -2619,6 +2621,9 @@ x-kui:
         alt: { type: "string", required: true }
         ratio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
         fit: { type: "PhotoFit", required: false, default: "\"contain\"" }
+        placeholder: { type: "PhotoPlaceholder", required: false, default: "\"icon\"" }
+        seed: { type: "string", required: false }
+        cover: { type: "PhotoCover", required: false }
         fallbackIcon: { type: "ReactNode", required: false }
         fallbackText: { type: "string", required: false }
         loading: { type: "\"lazy\" | \"eager\"", required: false, default: "\"lazy\"" }
@@ -3856,6 +3861,19 @@ x-kui-tokens:
     - "--kui-ease-out-quad"
     - "--kui-ease-out-css"
     - "--kui-ease-enter"
+  tone:
+    - "--kui-tone-1"
+    - "--kui-tone-1-fg"
+    - "--kui-tone-2"
+    - "--kui-tone-2-fg"
+    - "--kui-tone-3"
+    - "--kui-tone-3-fg"
+    - "--kui-tone-4"
+    - "--kui-tone-4-fg"
+    - "--kui-tone-5"
+    - "--kui-tone-5-fg"
+    - "--kui-tone-6"
+    - "--kui-tone-6-fg"
   runtime:
     source: "components/styles/tokens.css"
     names:

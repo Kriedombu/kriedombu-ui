@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const PHOTO: Record<string, Usage> = {
   photo: {
-    when: "카드 · 줄 · 상세의 모든 사진 — 비율 틀 안에, 없거나 받지 못하면 자리표시",
+    when: "카드 · 줄 · 상세의 모든 사진 — 비율 틀 안에, 없거나 받지 못하면 자리표시(상자 그림 · 시드 색 표지 · 줄무늬)",
     avoid: "사람은 Avatar · 여러 장은 Gallery",
     props: [
       { name: "src", of: "Photo", note: "주소 — 없으면 자리표시" },
@@ -12,23 +12,37 @@ export const PHOTO: Record<string, Usage> = {
         of: "Photo",
         note: "대신 접근 가능한 이름(꾸밈이면 빈 글)",
       },
-      { name: "ratio", of: "Photo", note: "1:1 · 4:5" },
       {
-        name: "fallbackText",
+        name: "ratio",
         of: "Photo",
-        note: "자리표시 글(「이미지 준비 중」)",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9",
       },
-      { name: "isPriority", of: "Photo", note: "첫 화면 사진 — 먼저 받음" },
+      {
+        name: "placeholder",
+        of: "Photo",
+        note: "사진이 없을 때 — icon(기본) · tone(시드 색 — seed) · stripes",
+      },
+      {
+        name: "cover",
+        of: "Photo",
+        note: "tone 위 표지 글 { title, sub }",
+      },
     ],
     code: `import { Photo } from "kriedombu-ui"
 
-<Photo src={item.image} alt={item.name} ratio="4:5" />`,
+<Photo src={item.image} alt={item.name} ratio="4:5" />
+
+<Photo src={book.cover} alt="" ratio="2:3" placeholder="tone" seed={book.id} cover={{ title: book.title, sub: book.author }} />`,
   },
   "aspect-ratio": {
-    when: "안의 것을 1:1 또는 4:5로 자를 때 — 사진 · 자리표시",
-    avoid: "동영상 · 지도 같은 다른 비율은 앱",
+    when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",
+    avoid: "그 밖의 비율(지도 · 21:9 동영상)은 앱",
     props: [
-      { name: "ratio", of: "AspectRatio", note: "1:1 · 4:5" },
+      {
+        name: "ratio",
+        of: "AspectRatio",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9",
+      },
       { name: "radius", of: "AspectRatio", note: "radius — 카드와 같게" },
       { name: "role", of: "AspectRatio", note: "이미지면 img 역할" },
     ],
@@ -46,7 +60,7 @@ export const PHOTO: Record<string, Usage> = {
         note: "{ id, large, small } 목록",
       },
       { name: "label", of: "Gallery", note: "그룹 이름(상품 이름)" },
-      { name: "ratio", of: "Gallery", note: "1:1 · 4:5" },
+      { name: "ratio", of: "Gallery", note: "상품은 1:1 · 4:5" },
       { name: "onChange", of: "Gallery", note: "보는 사진이 바뀔 때" },
     ],
     code: `import { Gallery } from "kriedombu-ui"
