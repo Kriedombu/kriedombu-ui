@@ -377,6 +377,7 @@ export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
  * 브라우저 안에서 setTimeout 0 → rAF → rAF를 기다리면 그 앞에 걸린 콜백이 차례상 먼저 돈다 — 실제 시간을 세지 않는다(부하로 그림 틀이 늦어도
  * 차례는 같다). 심은 시계(page.clock)가 흐르는 동안(install · setFixedTime — 쪽의 타이머 · rAF가 가짜여도 흐름)도 같은 가짜 타이머 차례라 같다.
  * 시험이 시계를 멈췄으면(pauseAt 뒤 resume 전) 앱의 미룬 일도 시계를 옮길 때만 돈다 — 그때는 기다리지 않는다(기다리면 멈춘 시계에 걸려 끝나지 않음).
+ * 붙기 전(React 키가 없음)에도 그림 틀을 기다리지 않는다 — 앱 코드가 돌지 않고, 웹킷은 그동안 rAF를 돌리지 않을 수 있다.
  * 근거: 키는 그때 초점 있는 요소로 간다 — 치기 전에 초점이 자리 잡아야 한다(Playwright 입력 안내 「pressSequentially」 · toBeFocused)
  */
 export const focusSettled = (page) => {
@@ -384,11 +385,19 @@ export const focusSettled = (page) => {
   return page
     .evaluate(
       () =>
-        new Promise((done) =>
-          setTimeout(() =>
-            requestAnimationFrame(() => requestAnimationFrame(() => done()))
+        new Promise((done) => {
+          // 붙기 전(React가 아직 손대지 않음)에는 앱 코드가 돌지 않아 미룬 초점도 없다 — 그림 틀을 기다리지 않는다.
+          // 웹킷은 스크립트를 붙잡아 둔 동안 그림 틀을 돌리지 않아 rAF가 오지 않는다(견본 판 머리에서 잼 — otp-field 「붙기 전에 친 번호」 멈춤 2026-12-03)
+          const el = document.querySelector("main") ?? document.body
+          const live = Object.keys(el ?? {}).some((k) =>
+            k.startsWith("__react")
           )
-        )
+          setTimeout(() =>
+            live
+              ? requestAnimationFrame(() => requestAnimationFrame(() => done()))
+              : done()
+          )
+        })
     )
     .catch((e) => {
       // 치기 직전에 쪽이 바뀌는 중(앞 동작의 이동) — 기다릴 쪽이 없다
