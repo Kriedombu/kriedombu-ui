@@ -1,16 +1,16 @@
 // 89 Photo · 110 AspectRatio — 명세 40의 시험 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
-import { readFileSync } from "node:fs"
-
+import { placeholderRoles } from "../../components/theme/placeholder.ts"
 import { WAIT_MS } from "../lib.mjs"
 
-// 89 색 자리표시 토큰(DTCG — components/tokens/tokens.json)의 라이트 · 다크 값 → 브라우저가 주는 rgb 글
-const TONE = JSON.parse(
-  readFileSync(new URL("../../components/tokens/tokens.json", import.meta.url))
-).tone
+// 89 시드 색 자리표시 — 테마 역할 --placeholder-n(components/theme/placeholder.ts)의 라이트 · 다크 값 → 브라우저가 주는 rgb 글
+const ROLES = {
+  light: placeholderRoles("light"),
+  dark: placeholderRoles("dark"),
+}
 const rgb = (hex) =>
   `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`
 const toneOf = (mode, n, fg = false) =>
-  rgb(TONE[mode][`tone-${n}${fg ? "-fg" : ""}`].$value.hex)
+  rgb(ROLES[mode][`placeholder-${n}${fg ? "-foreground" : ""}`])
 /** 두 rgb 글의 WCAG 대비 */
 const contrastIn = (a, b) => {
   const lum = (c) =>
@@ -252,7 +252,7 @@ export default [
           t.near(r.h, r.w * h, 0.5, `${id} 높이`)
         }
       },
-      "UC-89-14 색 자리표시 — 씨앗 여섯이 색 여섯 · 같은 씨앗 같은 색 · 값 = 토큰(라이트 · 다크 · 다크 구역) · 글 대비 4.5 이상(D9)":
+      "UC-89-14 색 자리표시 — 시드 여섯이 색 여섯 · 같은 시드 같은 색 · 값 = 테마 역할(라이트 · 다크 · 다크 구역) · 글 대비 4.5 이상(D9)":
         async (t) => {
           for (const mode of ["light", "dark"]) {
             await t.open({ mode })
@@ -269,8 +269,8 @@ export default [
                 `[data-testid="${id}"] .kui-cover-title`,
                 "color"
               )
-              t.eq(bg, toneOf(mode, n), `${mode} ${id} 바탕 = 토큰`)
-              t.eq(fg, toneOf(mode, n, true), `${mode} ${id} 글 = 토큰`)
+              t.eq(bg, toneOf(mode, n), `${mode} ${id} 바탕 = 역할`)
+              t.eq(fg, toneOf(mode, n, true), `${mode} ${id} 글 = 역할`)
               t.eq(
                 await t.css(`[data-testid="${id}"] .kui-cover-sub`, "color"),
                 fg,
@@ -286,7 +286,7 @@ export default [
             t.eq(
               await t.css(fb("tone-same"), "background-color"),
               await t.css(fb("tone-1"), "background-color"),
-              `${mode} 같은 씨앗 같은 색`
+              `${mode} 같은 시드 같은 색`
             )
           }
           // 다크 구역(Scope와 같은 data-theme) 안 — 쪽은 라이트여도 구역의 color-scheme을 따른다
@@ -379,7 +379,7 @@ export default [
           t.eq(
             await t.$(fb("tone-failed")).getAttribute("data-tone"),
             "2",
-            "받지 못해도 씨앗 색"
+            "받지 못해도 시드 색"
           )
           t.eq(
             await t.page

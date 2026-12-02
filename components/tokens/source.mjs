@@ -89,10 +89,3 @@ export const EASE = {
   "out-css": [0, 0, 0.58, 1], // CSS 낱말 ease-out과 같은 값(머리글 · 붙은 막대 · 갤러리)
   enter: [0.2, 0.8, 0.2, 1], // 차트 들어옴(대런)
 }
-// 색 자리표시(89 Photo placeholder="tone" · D9 결정 115) — 색 여섯은 Carbon for IBM Products UserAvatar의 순서(cyan · gray · green ·
-//   magenta · purple · teal), 값은 그 색(Carbon 60)과 색상각이 가장 가까운 Radix Themes 척도(blue 1.2° · gray · grass 6.9° ·
-//   crimson 2.0° · purple 8.2° · teal 5.0° — Carbon cyan-60 #0072c3은 Radix cyan이 아니라 blue에 가깝다).
-//   칸은 Radix Avatar soft 꼴(바탕 3단 · 글 — 높은 대비 12단). 라이트 · 다크 값은 components/theme/radix-scales.json에서 뽑고
-//   CSS는 light-dark()로 쓴다(테마 · Scope · 인쇄가 정한 color-scheme을 따른다). 단 수 · 해시는 components/photo/tone.ts
-export const TONES = ["blue", "gray", "grass", "crimson", "purple", "teal"]
-export const TONE_STEP = { bg: 3, fg: 12 }

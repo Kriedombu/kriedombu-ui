@@ -425,6 +425,7 @@ x-kui:
         - "PrevNextProps"
         - "PriceProps"
         - "PrintButtonProps"
+        - "ProductCardMedia"
         - "ProductCardProps"
         - "ProductCardVariant"
         - "ProductPhoto"
@@ -2265,6 +2266,9 @@ x-kui:
         layout: { type: "\"card\" | \"tile\"", required: false, default: "\"card\"" }
         title: { type: "string", required: true }
         description: { type: "ReactNode", required: false }
+        media: { type: "ReactNode", required: false }
+        eyebrow: { type: "ReactNode", required: false }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
         icon: { type: "ReactNode", required: false }
         status: { type: "\"todo\" | \"done\"", required: false }
         statusText: { type: "string", required: false }
@@ -2703,16 +2707,20 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
+        photo: { type: "ProductPhoto", required: true, only: "갈래 1" }
         href: { type: "string", required: true }
         name: { type: "string", required: true }
         headingLevel: { type: "HeadingLevel", required: false, default: "3" }
-        photo: { type: "ProductPhoto", required: true }
+        eyebrow: { type: "ReactNode", required: false }
+        description: { type: "ReactNode", required: false }
         code: { type: "ReactNode", required: false }
         spec: { type: "ReactNode", required: false }
         badges: { type: "ReactNode", required: false }
         price: { type: "ReactNode", required: false }
         action: { type: "ReactNode", required: false }
         variant: { type: "ProductCardVariant", required: false }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
+        media: { type: "ReactNode", required: true, only: "갈래 2" }
     ProgressBar:
       entry: "."
       source: "components/status/ProgressBar.tsx"
@@ -3861,19 +3869,6 @@ x-kui-tokens:
     - "--kui-ease-out-quad"
     - "--kui-ease-out-css"
     - "--kui-ease-enter"
-  tone:
-    - "--kui-tone-1"
-    - "--kui-tone-1-fg"
-    - "--kui-tone-2"
-    - "--kui-tone-2-fg"
-    - "--kui-tone-3"
-    - "--kui-tone-3-fg"
-    - "--kui-tone-4"
-    - "--kui-tone-4-fg"
-    - "--kui-tone-5"
-    - "--kui-tone-5-fg"
-    - "--kui-tone-6"
-    - "--kui-tone-6-fg"
   runtime:
     source: "components/styles/tokens.css"
     names:
@@ -3962,6 +3957,18 @@ x-kui-tokens:
       - "overlay-shadow"
       - "page"
       - "panel"
+      - "placeholder-1"
+      - "placeholder-1-foreground"
+      - "placeholder-2"
+      - "placeholder-2-foreground"
+      - "placeholder-3"
+      - "placeholder-3-foreground"
+      - "placeholder-4"
+      - "placeholder-4-foreground"
+      - "placeholder-5"
+      - "placeholder-5-foreground"
+      - "placeholder-6"
+      - "placeholder-6-foreground"
       - "press"
       - "press-border"
       - "row-hover"

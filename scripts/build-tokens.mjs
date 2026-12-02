@@ -9,25 +9,7 @@ import {
   RADIUS,
   SIZE,
   SPACE,
-  TONE_STEP,
-  TONES,
 } from "../components/tokens/source.mjs"
-import { photoTone, TONE_COUNT } from "../components/photo/tone.ts"
-
-const scales = JSON.parse(
-  readFileSync(
-    new URL("../components/theme/radix-scales.json", import.meta.url),
-    "utf8"
-  )
-)
-/** 색 자리표시 n(1부터)의 [역할, 라이트, 다크] — Radix 척도의 단(1부터) */
-const tones = TONES.flatMap((name, i) =>
-  Object.entries(TONE_STEP).map(([role, step]) => [
-    `tone-${i + 1}${role === "bg" ? "" : "-fg"}`,
-    scales[name].light[step - 1],
-    scales[name].dark[step - 1],
-  ])
-)
 
 const px = (v) => `${v}px`
 const decl = (o, i) =>
@@ -58,12 +40,6 @@ ${Object.entries(EASE)
       --kui-screen-h: 100dvh;
     }
   }
-  /* 색 자리표시(89) — light-dark()는 이 변수를 정한 요소의 color-scheme으로 풀린다. 그래서 테마 · 구역(Scope)이 모드를 바꾸는
-     자리([data-theme] — 테마 CSS가 color-scheme을 줌)마다 다시 정한다(:root에만 두면 다크 구역 안도 쪽의 라이트 값) */
-  :root,
-  [data-theme] {
-${tones.map(([k, l, d]) => `    --kui-${k}: light-dark(${l}, ${d});`).join("\n")}
-  }
 `
 DENSITIES.forEach((d, i) => {
   css += `  ${i === 0 ? ":root,\n  " : ""}[data-density="${d}"] {\n${decl(SIZE, i)}\n${decl(RADIUS.base, i)}\n  }\n`
@@ -79,20 +55,9 @@ DENSITIES.forEach((d, i) => {
 css += "}\n"
 
 const dim = (v) => ({ $type: "dimension", $value: { value: v, unit: "px" } })
-/** DTCG 2025.10 색 — sRGB 0-1 성분 + hex */
-const color = (hex) => ({
-  $type: "color",
-  $value: {
-    colorSpace: "srgb",
-    components: [1, 3, 5].map(
-      (i) => Math.round((parseInt(hex.slice(i, i + 2), 16) / 255) * 1e4) / 1e4
-    ),
-    hex,
-  },
-})
 const json = {
   $description:
-    "kriedombu-ui 크기 · 움직임 · 색 자리표시 토큰 — DTCG 2025.10. 역할 색은 테마(components/theme)가 만든다 · tone은 89 색 자리표시(Radix 척도 — 라이트 · 다크, CSS는 light-dark())",
+    "kriedombu-ui 크기 · 움직임 토큰 — DTCG 2025.10. 색은 테마(components/theme)가 만든다",
   density: {},
   radius: {},
   fixed: {},
@@ -110,10 +75,6 @@ const json = {
         { $type: "cubicBezier", $value: v },
       ])
     ),
-  },
-  tone: {
-    light: Object.fromEntries(tones.map(([k, l]) => [k, color(l)])),
-    dark: Object.fromEntries(tones.map(([k, , d]) => [k, color(d)])),
   },
 }
 DENSITIES.forEach((d, i) => {
@@ -187,55 +148,6 @@ if (process.argv.includes("--check")) {
       bad.push([
         `묵은 S0 예외 — ${a[0]} --${a[1]}: S0 ${a[2]} → ${a[3]}이 지금 값 · 승인값과 맞지 않는다(${a[4]})`,
       ])
-  // 색 자리표시(89 · D9 결정 115) — 색 수가 해시와 같고, 글(12단)이 바탕(3단) 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3),
-  //   씨앗 묶음마다 여섯 색이 고르게 나뉜다(웹 보일러플레이트 check-tokens 0절과 같은 기준 — 묶음마다 씨앗 48 · 모든 색이 나오고 한 색이 16 이하)
-  if (TONES.length !== TONE_COUNT)
-    bad.push([
-      `색 자리표시 색 수 ${TONES.length}(source.mjs TONES) ≠ 해시의 ${TONE_COUNT}(components/photo/tone.ts)`,
-    ])
-  const lum = (hex) =>
-    [1, 3, 5]
-      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-      .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0)
-  const ratio = (a, b) => {
-    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x)
-    return (hi + 0.05) / (lo + 0.05)
-  }
-  for (const mode of ["light", "dark"])
-    for (let n = 1; n <= TONES.length; n++) {
-      const pick = (k) =>
-        tones.find(([name]) => name === k)[mode === "light" ? 1 : 2]
-      const r = ratio(pick(`tone-${n}-fg`), pick(`tone-${n}`))
-      if (r < 4.5)
-        bad.push([
-          `색 자리표시 ${n}(${TONES[n - 1]}) ${mode} 글 대비 ${r.toFixed(2)} < 4.5`,
-        ])
-    }
-  const SEEDS = 48
-  const checkDigit = (body) => {
-    const sum = [...body].reduce(
-      (a, d, i) => a + Number(d) * (i % 2 ? 3 : 1),
-      0
-    )
-    return body + ((10 - (sum % 10)) % 10)
-  }
-  for (const [name, seed] of [
-    [
-      "13자리 체크 숫자 꼴",
-      (i) => checkDigit(`9791199999${String(i).padStart(2, "0")}`),
-    ],
-    ["「항목 n」", (i) => `항목 ${i}`],
-    ["it-NN", (i) => `it-${String(i).padStart(2, "0")}`],
-  ]) {
-    const counts = Array(TONE_COUNT).fill(0)
-    for (let i = 1; i <= SEEDS; i++) counts[photoTone(seed(i)) - 1]++
-    const cap = (SEEDS / TONE_COUNT) * 2
-    if (counts.some((c) => c === 0) || Math.max(...counts) > cap)
-      bad.push([
-        `색 자리표시 — ${name} 씨앗 ${SEEDS}개(예: ${seed(1)})가 고르지 않다: 색 1-${TONE_COUNT} = ${counts.join(" · ")}(모든 색 · 한 색 ${cap}개 이하여야)`,
-      ])
-  }
   if (bad.length) {
     console.error(`토큰 검사 실패\n- ${bad.map((b) => b[0]).join("\n- ")}`)
     process.exit(1)

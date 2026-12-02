@@ -25,12 +25,27 @@ export const CARD: Record<string, Usage> = {
       { name: "href", of: "LinkCard", note: "갈 주소" },
       { name: "title", of: "LinkCard", note: "제목(링크 이름)" },
       { name: "description", of: "LinkCard", note: "풀이 한두 줄" },
-      { name: "layout", of: "LinkCard", note: "card · tile(LinkTiles 안)" },
+      {
+        name: "media",
+        of: "LinkCard",
+        note: "그림 자리(Photo 자리표시 · 표지) — card만",
+      },
+      {
+        name: "orientation",
+        of: "LinkCard",
+        note: "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) · 제목 위 짧은 글은 eyebrow",
+      },
     ],
-    code: `import { CardGrid, LinkCard } from "kriedombu-ui"
+    code: `import { CardGrid, LinkCard, Photo } from "kriedombu-ui"
 
 <CardGrid>
   <LinkCard href="/products?cat=box" title="박스" description="택배 · 선물 박스" />
+  <LinkCard
+    href={\`/notice/\${notice.id}\`}
+    eyebrow="공지"
+    title={notice.title}
+    media={<Photo src={notice.image} alt="" ratio="16:9" placeholder="stripes" />}
+  />
 </CardGrid>`,
   },
   "product-card": {
@@ -47,12 +62,16 @@ export const CARD: Record<string, Usage> = {
         of: "ProductCard",
         note: "사진 — { src, ratio, fit } 값(컴포넌트가 Photo로 렌더)",
       },
-      { name: "price", of: "ProductCard", note: "가격 자리(Price)" },
+      {
+        name: "media",
+        of: "ProductCard",
+        note: "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description",
+      },
       { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
       {
-        name: "variant",
+        name: "orientation",
         of: "ProductCard",
-        note: "flush(B2B · 둘레 없음) · inset(쇼핑몰 · 안쪽 여백) — 대개 CardGrid가 정함",
+        note: "vertical · horizontal(그림 왼쪽 96 — 리스트) · 꼴 variant flush · inset은 대개 CardGrid가 정함",
       },
     ],
     code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"

@@ -23,6 +23,7 @@ export {
 export { StatTiles, type StatTile, type StatTilesProps } from "./StatTiles.tsx"
 export {
   ProductCard,
+  type ProductCardMedia,
   type ProductCardProps,
   type ProductPhoto,
 } from "./ProductCard.tsx"

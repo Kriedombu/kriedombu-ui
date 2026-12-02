@@ -820,7 +820,7 @@ export const SITES = [
     ".kui-chart-center",
     "font-size",
     "20px",
-    "docs/명세/40-카드-사진-배치-차트.md:626",
+    "docs/명세/40-카드-사진-배치-차트.md:620",
     "가운데 값 20/28",
   ],
   [
@@ -1404,7 +1404,7 @@ export const SITES = [
     ".kui-rail-mark",
     "width",
     "6px",
-    "docs/명세/40-카드-사진-배치-차트.md:396",
+    "docs/명세/40-카드-사진-배치-차트.md:390",
     "점 6,",
   ],
   [
@@ -1412,7 +1412,7 @@ export const SITES = [
     ".kui-rail-mark",
     "height",
     "6px",
-    "docs/명세/40-카드-사진-배치-차트.md:396",
+    "docs/명세/40-카드-사진-배치-차트.md:390",
     "점 6,",
   ],
   [
@@ -1932,7 +1932,7 @@ export const SITES = [
     ".kui-photo-cover",
     "border-radius",
     "9999px",
-    "docs/명세/40-카드-사진-배치-차트.md:431",
+    "docs/명세/40-카드-사진-배치-차트.md:425",
     "`border-radius: 9999px`",
   ],
 ]

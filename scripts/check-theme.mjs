@@ -1,12 +1,21 @@
 // 테마 검사(명세 01-테마 5) — ① 옮긴 생성 코드가 승인된 코드(research/견본/생성.mjs)와 값이 같은가 ② 고르지 않은 432색 × 두 모드에서 어색한 곳 0
 // ③ 규칙을 하나씩 끄면 걸리는가(위반 주입을 늘 함께 돈다) ④ 굳힌 테마 넷 = 테마-값.json · 대비와 갈림 걸림 0 ⑤ 다크가 라이트의 역할을 모두 정하는가
 // ⑥ createTheme의 덮기 · 이유 · 잘못된 씨앗
+// ⑦ 89 시드 색 자리표시(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 굳힌 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
+//    글이 바탕 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3) · 시드 묶음마다 색이 고르게(웹 보일러플레이트 check-tokens 0절과 같은 기준 —
+//    묶음마다 시드 48 · 모든 색이 나오고 한 색이 고른 몫의 두 배 이하. 묶음: 13자리 체크 숫자 꼴 · 「항목 n」 · it-NN)
 import { readFileSync } from "node:fs"
 
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
 import { darrenAdmin, darrenWeb } from "../components/theme/darren.ts"
 import { hex } from "../components/theme/color.ts"
 import { SEEDS, generate, measure } from "../components/theme/generate.ts"
+import {
+  PLACEHOLDER_SCALES,
+  placeholderRoles,
+} from "../components/theme/placeholder.ts"
+import { contrast } from "../components/theme/color.ts"
+import { photoTone, TONE_COUNT } from "../components/photo/tone.ts"
 import { SEEDS as SEEDS0, make } from "../research/견본/생성.mjs"
 
 const fail = []
@@ -126,6 +135,59 @@ throws(
   "다크에 없는 역할"
 )
 
+// ⑦ 89 시드 색 자리표시
+if (PLACEHOLDER_SCALES.length !== TONE_COUNT)
+  fail.push(
+    `자리표시 색 ${PLACEHOLDER_SCALES.length}쌍(placeholder.ts) ≠ 해시의 색 수 ${TONE_COUNT}(tone.ts)`
+  )
+let placeholderPairs = 0
+for (const m of ["light", "dark"]) {
+  const want = placeholderRoles(m)
+  const themes = [
+    ["굳힌 web", darrenWeb[m]],
+    ["굳힌 admin", darrenAdmin[m]],
+    ...SEEDS.map(([name, seed]) => [`뽑은 ${name}`, generate(seed, m).roles]),
+  ]
+  for (const [name, roles] of themes)
+    for (const [k, v] of Object.entries(want))
+      if (roles[k] !== v)
+        fail.push(`자리표시 역할 — ${name} ${m} ${k}: ${roles[k]} ≠ ${v}`)
+  for (let n = 1; n <= TONE_COUNT; n++) {
+    const r = contrast(
+      want[`placeholder-${n}-foreground`],
+      want[`placeholder-${n}`]
+    )
+    placeholderPairs++
+    if (r < 4.5)
+      fail.push(
+        `자리표시 ${n}(${PLACEHOLDER_SCALES[n - 1]}) ${m} 글 대비 ${r.toFixed(2)} < 4.5`
+      )
+  }
+}
+const TONE_SEEDS = 48
+const checkDigit = (body) => {
+  const sum = [...body].reduce((a, d, i) => a + Number(d) * (i % 2 ? 3 : 1), 0)
+  return body + ((10 - (sum % 10)) % 10)
+}
+const spread = []
+for (const [name, seed] of [
+  [
+    "13자리 체크 숫자 꼴",
+    (i) => checkDigit(`9791199999${String(i).padStart(2, "0")}`),
+  ],
+  ["「항목 n」", (i) => `항목 ${i}`],
+  ["it-NN", (i) => `it-${String(i).padStart(2, "0")}`],
+]) {
+  const counts = Array(TONE_COUNT).fill(0)
+  for (let i = 1; i <= TONE_SEEDS; i++) counts[photoTone(seed(i)) - 1]++
+  const cap = (TONE_SEEDS / TONE_COUNT) * 2
+  spread.push(counts.join("·"))
+  if (counts.some((c) => c === 0) || Math.max(...counts) > cap)
+    fail.push(
+      `자리표시 색 — ${name} 시드 ${TONE_SEEDS}개(예: ${seed(1)})가 고르지 않다: 색 1-${TONE_COUNT} = ${counts.join(" · ")}(모든 색 · 한 색 ${cap}개 이하여야)`
+    )
+}
+
 if (fail.length) {
   console.error(
     `테마 검사 실패 ${fail.length}건\n- ${fail.slice(0, 40).join("\n- ")}`
@@ -133,5 +195,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `테마 검사 통과 — 씨앗 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 굳힌 테마 4`
+  `테마 검사 통과 — 씨앗 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 굳힌 테마 4 · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
 )

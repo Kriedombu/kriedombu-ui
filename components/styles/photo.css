@@ -93,7 +93,7 @@
     line-height: var(--kui-x-lh);
     overflow-wrap: anywhere;
   }
-  /* 89 색 자리표시(D9) — Radix Avatar soft 꼴: 바탕 3단 · 글 12단(높은 대비). 값은 토큰 --kui-tone-n(light-dark — 테마 · Scope의 color-scheme) */
+  /* 89 시드 색 자리표시(D9) — Radix Avatar soft 꼴: 바탕 3단 · 글 12단(높은 대비). 값은 테마의 역할 --placeholder-n · --placeholder-n-foreground(components/theme/placeholder.ts) */
   .kui-photo-fallback[data-placeholder="tone"] {
     display: block;
     background: var(--_tone);
@@ -101,28 +101,28 @@
     container-type: inline-size;
   }
   .kui-photo-fallback[data-tone="1"] {
-    --_tone: var(--kui-tone-1);
-    --_tone-fg: var(--kui-tone-1-fg);
+    --_tone: var(--placeholder-1);
+    --_tone-fg: var(--placeholder-1-foreground);
   }
   .kui-photo-fallback[data-tone="2"] {
-    --_tone: var(--kui-tone-2);
-    --_tone-fg: var(--kui-tone-2-fg);
+    --_tone: var(--placeholder-2);
+    --_tone-fg: var(--placeholder-2-foreground);
   }
   .kui-photo-fallback[data-tone="3"] {
-    --_tone: var(--kui-tone-3);
-    --_tone-fg: var(--kui-tone-3-fg);
+    --_tone: var(--placeholder-3);
+    --_tone-fg: var(--placeholder-3-foreground);
   }
   .kui-photo-fallback[data-tone="4"] {
-    --_tone: var(--kui-tone-4);
-    --_tone-fg: var(--kui-tone-4-fg);
+    --_tone: var(--placeholder-4);
+    --_tone-fg: var(--placeholder-4-foreground);
   }
   .kui-photo-fallback[data-tone="5"] {
-    --_tone: var(--kui-tone-5);
-    --_tone-fg: var(--kui-tone-5-fg);
+    --_tone: var(--placeholder-5);
+    --_tone-fg: var(--placeholder-5-foreground);
   }
   .kui-photo-fallback[data-tone="6"] {
-    --_tone: var(--kui-tone-6);
-    --_tone-fg: var(--kui-tone-6-fg);
+    --_tone: var(--placeholder-6);
+    --_tone-fg: var(--placeholder-6-foreground);
   }
   /* 표지 글 — 칸 폭에 비례(cqw · 웹 보일러플레이트 CoverPlaceholder 값): 여백 9 · 사이 4 · 선 30 × 1.5 · 제목 10(줄 1.3 · 네 줄) · 보조 7(한 줄).
      위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리) */

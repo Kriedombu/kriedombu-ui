@@ -1,5 +1,5 @@
 // 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 시험 줄과 유즈케이스
-import { SZ } from "../lib.mjs"
+import { K, SZ } from "../lib.mjs"
 
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
@@ -22,6 +22,46 @@ const colsOf = (t, s) =>
 const visits = (t) => t.page.evaluate(() => window.history.length)
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
+
+/** 카드 안 조각의 자리(카드 바깥 상자 기준) · 카드 모서리 변수 */
+const geo = (t, s) =>
+  t.$(s).evaluate((c) => {
+    const R = (e) => e?.getBoundingClientRect()
+    const cr = R(c)
+    const rel = (e) => {
+      const r = R(e)
+      return (
+        r && {
+          top: r.top - cr.top,
+          left: r.left - cr.left,
+          right: cr.right - r.right,
+          bottom: r.bottom - cr.top,
+          w: r.width,
+          h: r.height,
+        }
+      )
+    }
+    const media = c.querySelector(".kui-link-card-media")
+    const cs = getComputedStyle(c)
+    return {
+      r: parseFloat(cs.getPropertyValue("--kui-card-r")),
+      w: cr.width,
+      media: rel(media),
+      mediaRadius: media && getComputedStyle(media).borderTopLeftRadius,
+      mediaBottomRadius:
+        media && getComputedStyle(media).borderBottomLeftRadius,
+      photoRadius: getComputedStyle(media.firstElementChild)
+        .borderTopLeftRadius,
+      body: rel(c.querySelector(".kui-link-card-body")),
+      eyebrow: rel(c.querySelector(".kui-link-card-eyebrow")),
+      title: rel(c.querySelector(".kui-link-card-title")),
+      eyebrowFont: [
+        getComputedStyle(c.querySelector(".kui-link-card-eyebrow")).fontSize,
+        getComputedStyle(c.querySelector(".kui-link-card-eyebrow")).color,
+      ],
+      x: cs.getPropertyValue("--kui-x").trim(),
+    }
+  })
 
 const linkCard = {
   slug: "link-card",
@@ -272,6 +312,100 @@ const linkCard = {
       await t.page.locator('[data-testid="tax"]').click()
       await t.page.waitForURL(/#to-tax$/)
     }),
+    "UC-49-20 그림 자리 세로 — 그림이 선 안쪽 위 · 양옆 끝까지(위 두 모서리 = 모서리 − 1 · 그림 모서리 0) · 그림 ↔ 글 --k · 위 글은 제목 위 --x · muted(D9)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          for (const id of ["m-notice", "m-book", "m-shot", "m-todo"]) {
+            const g = await geo(t, `@${id}`)
+            t.eq(
+              [g.media.top, g.media.left, g.media.right],
+              [1, 1, 1],
+              `${d} ${id} 그림이 선 안쪽 끝까지`
+            )
+            t.eq(g.mediaRadius, `${g.r - 1}px`, `${d} ${id} 위 모서리`)
+            t.eq(g.mediaBottomRadius, "0px", `${d} ${id} 아래 모서리`)
+            t.eq(g.photoRadius, "0px", `${d} ${id} 그림 모서리`)
+            t.near(
+              g.body.top - (g.media.top + g.media.h),
+              K[d],
+              0.5,
+              `${d} ${id} 그림 ↔ 글 --k`
+            )
+            t.ok(
+              g.eyebrow.bottom <= g.title.top + 0.5,
+              `${d} ${id} 위 글이 제목 위`
+            )
+            t.eq(g.eyebrowFont[0], g.x, `${d} ${id} 위 글 --x`)
+            t.eq(
+              g.eyebrowFont[1],
+              await t.token(`@${id}`, "muted"),
+              `${d} ${id} 위 글 muted`
+            )
+            t.near(
+              g.body.left,
+              SZ[d]["card-p"] + 1,
+              0.5,
+              `${d} ${id} 글 왼쪽 여백`
+            )
+          }
+        }
+      },
+    "UC-49-21 가로 — 그림 칸 96 · 안쪽 여백 안 왼쪽 위 · 글은 그림 오른쪽 --k · 긴 글도 카드 폭 안(D9)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const p = SZ[d]["card-p"]
+          for (const id of ["h-book", "h-shot", "h-long"]) {
+            const g = await geo(t, `@${id}`)
+            t.eq(g.media.w, 96, `${d} ${id} 그림 칸 96`)
+            t.near(g.media.left, p + 1, 0.5, `${d} ${id} 그림 왼쪽 여백`)
+            t.near(g.media.top, p + 1, 0.5, `${d} ${id} 그림 위 여백`)
+            t.near(
+              g.body.left,
+              g.media.left + 96 + K[d],
+              0.5,
+              `${d} ${id} 글은 그림 오른쪽 --k`
+            )
+            t.near(g.body.top, p + 1, 0.5, `${d} ${id} 글 위 맞춤`)
+            t.ok(g.body.right >= p + 1 - 0.5, `${d} ${id} 글이 카드 안`)
+          }
+          t.eq(await t.overflow(), 0, `${d} 넘침`)
+        }
+      },
+    "UC-49-22 그림 자리 카드도 링크 하나 — 안 초점 자리 0 · 그림은 숨김 · 이름 = 위 글 + 제목 + 보조 글 · 그림을 눌러도 한 번 이동(D9)":
+      async (t) => {
+        await t.open()
+        for (const id of ["m-book", "h-book"]) {
+          t.eq(
+            await t
+              .$(`@${id}`)
+              .evaluate(
+                (e) => e.querySelectorAll("a, button, input, [tabindex]").length
+              ),
+            0,
+            `${id} 안쪽 초점 자리`
+          )
+          t.eq(
+            await t
+              .$(`@${id}`)
+              .locator('[data-slot="photo"]')
+              .getAttribute("aria-hidden"),
+            "true",
+            `${id} 그림 숨김`
+          )
+        }
+        t.ok(
+          /자료실 · 새로 들어옴.*달빛 아래 도서관.*한서윤 지음/.test(
+            await t.aria("@m-book")
+          ),
+          `이름 ${await t.aria("@m-book")}`
+        )
+        const len = await visits(t)
+        await t.$("@h-book").locator('[data-slot="photo"]').click()
+        await t.page.waitForURL(/#to-h-book$/)
+        t.eq(await visits(t), len + 1, "한 번")
+      },
   },
 }
 

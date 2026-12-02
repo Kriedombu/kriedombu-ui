@@ -1,6 +1,6 @@
 // 50 ProductCard — 명세 40의 시험 줄과 유즈케이스
 import { RADIUS } from "../../components/tokens/source.mjs"
-import { SZ } from "../lib.mjs"
+import { K, SZ } from "../lib.mjs"
 
 const DENS = [
   ["compact", 0],
@@ -564,6 +564,133 @@ export default [
                 )
               }
             }
+        },
+      "UC-50-20 그림 자리(media) — 사진 칸과 같은 자리(flush 선 안쪽 위 끝까지 · 위 두 모서리 = 모서리 − 1) · 위 글은 이름 위 · 설명은 두 줄까지 · 값 · 단추는 링크 밖(D9)":
+        async (t) => {
+          for (const [d] of DENS) {
+            await t.open({ density: d })
+            for (const id of ["m-book", "m-long", "m-stripes"]) {
+              const g = await t.$(`@${id}`).evaluate((c) => {
+                const R = (e) => e.getBoundingClientRect()
+                const cr = R(c)
+                const m = c.querySelector(".kui-product-media")
+                const mr = R(m)
+                const q = (s) => c.querySelector(s)
+                const desc = q(".kui-product-desc")
+                return {
+                  r: parseFloat(
+                    getComputedStyle(c).getPropertyValue("--kui-card-r")
+                  ),
+                  media: [
+                    mr.top - cr.top,
+                    mr.left - cr.left,
+                    cr.right - mr.right,
+                  ],
+                  radius: [
+                    getComputedStyle(m).borderTopLeftRadius,
+                    getComputedStyle(m).borderBottomLeftRadius,
+                  ],
+                  inLink: Boolean(m.closest("a")),
+                  eyebrow: R(q(".kui-product-eyebrow")).bottom,
+                  name: R(q(".kui-product-name")).top,
+                  desc: [
+                    R(desc).top,
+                    R(desc).height,
+                    parseFloat(getComputedStyle(desc).lineHeight),
+                  ],
+                  nameBottom: R(q(".kui-product-name")).bottom,
+                  descInLink: Boolean(desc.closest("a")),
+                }
+              })
+              t.eq(g.media, [1, 1, 1], `${d} ${id} 그림이 선 안쪽 위 끝까지`)
+              t.eq(g.radius, [`${g.r - 1}px`, "0px"], `${d} ${id} 모서리`)
+              t.ok(
+                g.inLink && g.descInLink,
+                `${d} ${id} 그림 · 설명은 링크 구역`
+              )
+              t.ok(g.eyebrow <= g.name + 0.5, `${d} ${id} 위 글이 이름 위`)
+              t.ok(
+                g.desc[0] >= g.nameBottom - 0.5,
+                `${d} ${id} 설명이 이름 아래`
+              )
+              t.ok(
+                g.desc[1] <= g.desc[2] * 2 + 0.5,
+                `${d} ${id} 설명 두 줄까지`
+              )
+            }
+          }
+          await t.$("@m-book").getByRole("button", { name: "예약" }).click()
+          t.eq(await hash(t), "", "단추를 눌러도 이동 0")
+          t.eq(
+            await t
+              .$("@m-book")
+              .locator("a")
+              .first()
+              .getAttribute("aria-label"),
+            "달빛 아래 도서관",
+            "링크 이름은 name만"
+          )
+        },
+      "UC-50-21 가로 꼴 — 그림 96 왼쪽 · 두 꼴 모두 안쪽 여백 둘레 · 글은 그림 오른쪽 --k · 값 구역이 글 칸과 시작 맞춤 · 배지는 그림 오른쪽 위 8(D9)":
+        async (t) => {
+          for (const [d] of DENS) {
+            await t.open({ density: d })
+            const p = SZ[d]["card-p"]
+            for (const id of ["h-flush", "h-inset", "h-long"]) {
+              const g = await t.$(`@${id}`).evaluate((c) => {
+                const R = (e) => e?.getBoundingClientRect()
+                const cr = R(c)
+                const media = c.querySelector(
+                  '.kui-product-link > [data-slot="photo"], .kui-product-media'
+                )
+                const mr = R(media)
+                const info = R(c.querySelector(".kui-product-info"))
+                const buy = R(c.querySelector(".kui-product-buy"))
+                const badge = R(c.querySelector(".kui-product-badges > *"))
+                return {
+                  media: [mr.left - cr.left, mr.top - cr.top, mr.width],
+                  mediaRight: mr.right - cr.left,
+                  mediaTop: mr.top - cr.top,
+                  info: [info.left - cr.left, info.top - cr.top],
+                  infoRight: cr.right - info.right,
+                  buy: buy.left - cr.left,
+                  badge: badge && [badge.right - cr.left, badge.top - cr.top],
+                  bottom:
+                    cr.bottom - Math.max(mr.bottom, buy.bottom, info.bottom),
+                }
+              })
+              t.eq(g.media[2], 96, `${d} ${id} 그림 96`)
+              t.near(g.media[0], p + 1, 0.5, `${d} ${id} 그림 왼쪽 여백`)
+              t.near(g.media[1], p + 1, 0.5, `${d} ${id} 그림 위 여백`)
+              t.near(
+                g.info[0],
+                p + 1 + 96 + K[d],
+                0.5,
+                `${d} ${id} 글은 그림 오른쪽 --k`
+              )
+              t.near(g.info[1], p + 1, 0.5, `${d} ${id} 글 위 맞춤`)
+              t.near(g.infoRight, p + 1, 0.5, `${d} ${id} 글 오른쪽 여백`)
+              t.near(g.buy, g.info[0], 0.5, `${d} ${id} 값 구역 = 글 칸 시작`)
+              t.ok(g.bottom >= p + 1 - 0.5, `${d} ${id} 아래 여백 ${g.bottom}`)
+              if (g.badge) {
+                t.near(
+                  g.badge[0],
+                  g.mediaRight - 8,
+                  0.5,
+                  `${d} ${id} 배지 오른쪽 8`
+                )
+                t.near(g.badge[1], g.mediaTop + 8, 0.5, `${d} ${id} 배지 위 8`)
+              }
+            }
+            t.eq(await t.overflow(), 0, `${d} 넘침`)
+          }
+          await t
+            .$("@h-inset")
+            .getByRole("button", { name: "알림 받기" })
+            .click()
+          t.eq(await hash(t), "", "가로 꼴 단추를 눌러도 이동 0")
+          await t.$("@h-flush").locator("h3").click()
+          await t.page.waitForFunction(() => location.hash === "#p-h-flush")
         },
       "값 자리 = 84 Price — 풀이는 늘 다음 줄 · 금액 줄 y가 같음(50 · 84 isStacked)":
         async (t) => {

@@ -14,9 +14,10 @@ import {
   Tag,
   Scroll,
 } from "lucide-react"
-import { CardGrid, LinkCard, LinkTiles } from "kriedombu-ui"
+import { CardGrid, LinkCard, LinkTiles, Photo } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { SHOTS } from "./_photos"
 
 const TILES = [
   [Box, "골판지 박스", 128],
@@ -140,6 +141,115 @@ export default function LinkCardDemo() {
       </Section>
       <Section id="tiles-sample" title="시안 49r과 같은 여덟 칸">
         <Tiles id="tiles-s" tiles={SAMPLE_TILES} label="분류(견본과 같은 칸)" />
+      </Section>
+      <Section
+        id="media"
+        title="그림 자리 · 위 글(D9) — 세로: 그림이 위 · 양옆 끝까지"
+        note="media에 89 Photo(장식 — alt 빈 글) · 위 글은 제목 위. 링크 이름은 카드 안 글 전체(위 글 · 제목 · 보조 글)"
+      >
+        <CardGrid size="md">
+          <LinkCard
+            data-testid="m-notice"
+            href="#to-m-notice"
+            eyebrow="공지"
+            title="12월 배송 일정 안내"
+            description="연말에는 택배 물량이 늘어 하루 늦게 도착할 수 있습니다"
+            media={
+              <Photo src={null} alt="" ratio="16:9" placeholder="stripes" />
+            }
+          />
+          <LinkCard
+            data-testid="m-book"
+            href="#to-m-book"
+            eyebrow="자료실 · 새로 들어옴"
+            title="달빛 아래 도서관"
+            description="한서윤 지음"
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="4:3"
+                placeholder="tone"
+                seed="item-05"
+                cover={{ title: "달빛 아래 도서관", sub: "한서윤 지음" }}
+              />
+            }
+          />
+          <LinkCard
+            data-testid="m-shot"
+            href="#to-m-shot"
+            eyebrow="사용 후기"
+            title="이중골 박스로 바꾼 뒤"
+            description="파손 문의가 절반으로 줄었습니다"
+            media={<Photo src={SHOTS[0]} alt="" ratio="16:9" fit="cover" />}
+          />
+          <LinkCard
+            data-testid="m-todo"
+            href="#to-m-todo"
+            eyebrow="가입 절차"
+            title="배송지 등록"
+            description="첫 주문 전에 등록합니다"
+            status="todo"
+            statusText="할 일"
+            media={
+              <Photo src={null} alt="" ratio="16:9" placeholder="stripes" />
+            }
+          />
+        </CardGrid>
+      </Section>
+      <Section
+        id="horizontal"
+        title="가로(D9) — 그림 왼쪽 96 · 글 오른쪽 · 위 맞춤"
+      >
+        <div
+          style={{ display: "grid", gap: 12, maxWidth: 560 }}
+          data-testid="h-list"
+        >
+          <LinkCard
+            data-testid="h-book"
+            orientation="horizontal"
+            href="#to-h-book"
+            eyebrow="소설 · 대출 가능"
+            title="달빛 아래 도서관"
+            description="한서윤 지음 · 2026"
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed="item-05"
+                cover={{ title: "달빛 아래 도서관", sub: "한서윤 지음" }}
+              />
+            }
+          />
+          <LinkCard
+            data-testid="h-shot"
+            orientation="horizontal"
+            href="#to-h-shot"
+            eyebrow="사용 후기"
+            title="이중골 박스로 바꾼 뒤"
+            description="파손 문의가 절반으로 줄었습니다"
+            media={<Photo src={SHOTS[1]} alt="" fit="cover" />}
+          />
+          <LinkCard
+            data-testid="h-long"
+            orientation="horizontal"
+            href="#to-h-long"
+            eyebrow={EN60}
+            title={KO60}
+            description={EN60}
+            media={
+              <Photo
+                src={null}
+                alt=""
+                ratio="2:3"
+                placeholder="tone"
+                seed="item-02"
+              />
+            }
+          />
+        </div>
       </Section>
     </>
   )
