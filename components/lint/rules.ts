@@ -487,6 +487,16 @@ const noRuntimeDateFormat: Rule.RuleModule = {
         if (/^(DateFormatter|useDateFormatter)$/.test(n))
           report(context, "no-runtime-date-format", node, why(n))
       },
+      // 글 없는 DateSegment — react-aria가 브라우저 Intl로 만든 구획 글(오전/오후 「AM · PM」)을 그린다(2026-12-03 리눅스 웹킷 #418)
+      JSXOpeningElement(node: N) {
+        if (node.selfClosing && node.name?.name === "DateSegment")
+          report(
+            context,
+            "no-runtime-date-format",
+            node,
+            why("글 없는 DateSegment(react-aria의 구획 글)")
+          )
+      },
     }
   },
 }

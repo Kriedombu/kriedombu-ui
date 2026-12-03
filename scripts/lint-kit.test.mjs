@@ -61,6 +61,7 @@ const CASES = [
     "no-runtime-date-format",
     `<p>{new Intl.DateTimeFormat("ko").format(0)}</p>`,
   ],
+  ["no-runtime-date-format", `<DateSegment segment={s} />`],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {

@@ -92,6 +92,13 @@ const eslintConfig = defineConfig([
           message:
             "DateFormatter는 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
         },
+        {
+          // 글 없는 구획은 react-aria가 브라우저 Intl로 만든 글(segment.text — 오전/오후 「AM · PM」)을 그린다(2026-12-03 스팀덱 리눅스 웹킷 #418)
+          selector:
+            "JSXOpeningElement[name.name='DateSegment'][selfClosing=true]",
+          message:
+            "DateSegment에 글을 준다 — 글이 없으면 react-aria가 브라우저 Intl로 만든 오전/오후 글을 그린다(segment-field.tsx timeText)",
+        },
       ],
     },
   },
