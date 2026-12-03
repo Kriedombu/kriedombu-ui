@@ -27,7 +27,7 @@ export default {
         await t.open({ theme: "web" })
         const el = control(t, "price")
         await el.click()
-        await t.page.keyboard.type("1284500")
+        await t.type("1284500")
         t.eq(await el.inputValue(), "1284500", "치는 동안")
         t.eq(
           await t.$("@log").textContent(),
@@ -85,7 +85,7 @@ export default {
         ]) {
           await el.fill("")
           await el.click()
-          await t.page.keyboard.type(v)
+          await t.type(v)
           await t.page.keyboard.press("Tab")
           t.eq(await el.inputValue(), v, `${v} 남음`)
           t.eq(await t.$("@price-out").textContent(), "NaN", `${v} 알림`)
@@ -140,7 +140,7 @@ export default {
         ]) {
           await el.fill("")
           await el.click()
-          await t.page.keyboard.type(v)
+          await t.type(v)
           t.eq(await err(t, "abv"), e, `${v} 치는 동안`)
           await el.blur()
           t.eq(await t.$("@abv-out").textContent(), out, `${v} 값`)
@@ -201,7 +201,7 @@ export default {
         await t.open()
         const el = control(t, "price")
         await el.click()
-        await t.page.keyboard.type("12a3")
+        await t.type("12a3")
         await t.$("@save").click()
         await t.wait(80)
         t.eq(await t.$("@sent").textContent(), "막음", "제출 사건 1회")
@@ -244,8 +244,8 @@ export default {
           "이름"
         )
         await control(t, "price").click()
-        await t.page.keyboard.type("a")
-        await t.page.keyboard.type("bc", { delay: 60 })
+        await t.type("a")
+        await t.type("bc", { delay: 60 })
         await t.tick(400)
         t.eq(await liveSaid(t), [INT], "한 번")
       },
@@ -298,9 +298,9 @@ export default {
         await t.open()
         const el = control(t, "price")
         await el.click()
-        await t.page.keyboard.type("5")
+        await t.type("5")
         t.eq(await err(t, "price"), [], "치는 동안(5) 없음")
-        await t.page.keyboard.type("0")
+        await t.type("0")
         t.eq(await err(t, "price"), [], "치는 동안(50) 없음")
         await t.page.keyboard.press("Tab")
         t.eq(await err(t, "price"), [APP], "떠나면 알림")
@@ -310,7 +310,7 @@ export default {
         await el.evaluate((x) =>
           x.setSelectionRange(x.value.length, x.value.length)
         )
-        await t.page.keyboard.type("0")
+        await t.type("0")
         t.eq(await err(t, "price"), [], "500이 되면 바로 거둠")
         await t.page.keyboard.press("Tab")
         t.eq(await err(t, "price"), [], "500 떠나도 없음")
@@ -330,7 +330,7 @@ export default {
     "UC-15-11 붙기 전에 친 글이 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "amount-input", async () => {
         await control(t, "early").click()
-        await t.page.keyboard.type("3000")
+        await t.type("3000")
       })
       t.eq(await control(t, "early").inputValue(), "3000", "글")
       t.eq(await t.$("@early-out").textContent(), "3000|1", "알림")

@@ -5,7 +5,7 @@
 //  - Next 16.4.2(대런 실측): popstate 처리가 캐시의 화면을 같은 일(task) 안에서 먼저 그린다 → popstate에서 「방금 이 화면을 그렸나」를 본다
 //  - Next 16.4.5(이 레포 실측 2026-11-27): popstate가 먼저 오고 그림은 그 뒤(transition). refresh 뒤의 낡은 캐시 화면은 Next가 그린 직후
 //    스스로 다시 받는다 → 그린 뒤 잠깐 「popstate 뒤에 이 주소의 RSC를 받았나」를 자원 기록(performance resource)으로 보고, 받지 않았으면 부른다.
-//    두 순서를 다 받는다 — 판을 올리면 다시 잰다
+//    두 순서를 다 받는다 — 판을 올리면 다시 잰다. Next 16.5.0(2026-12-03): 세 엔진 5번씩 모두 popstate 먼저(16.4.5와 같음)
 // 「방금 그렸나」는 그린 때(performance.now)와 popstate 사건이 생긴 때(e.timeStamp)를 견준다. 예전에는 그린 뒤 setTimeout 0까지를 「같은 일」로
 //  보았는데, 주 스레드가 밀려 그 타이머가 늦게 돌면 뒤에 온 해시 이동의 popstate까지 「방금 그린 화면」으로 보고 refresh를 불렀다(해시도 지워짐 — D8 후속)
 // 살피는 동안(popstate부터 0.6초 창이 끝날 때까지 · 부른 refresh가 그려질 때까지) <html data-kui-back-refresh> — 끝나면 속성째 지운다(있는지만 봄).

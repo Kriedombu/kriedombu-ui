@@ -428,7 +428,7 @@ const suites = [
             t.eq(await isCovered(t), false, "표지")
           }
           await open(t, "top")
-          await t.page.keyboard.type("상자")
+          await t.type("상자")
           await t.page.keyboard.press("Escape")
           t.eq(
             await t.$('[data-testid="top-field"] input').inputValue(),
@@ -444,7 +444,7 @@ const suites = [
         async (t) => {
           await t.open()
           await open(t, "top")
-          await t.page.keyboard.type("상자")
+          await t.type("상자")
           await t.page.keyboard.press("Enter")
           await gone(t, S)
           t.eq(await num(t, "top-sent"), "상자", "앱이 받은 글")

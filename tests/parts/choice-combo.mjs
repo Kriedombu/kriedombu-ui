@@ -68,7 +68,7 @@ export default [
           const typeIn = async (id, text) => {
             await t.$(box(id)).focus()
             await t.$(box(id)).evaluate((el) => el.select())
-            if (text) await t.page.keyboard.type(text)
+            if (text) await t.type(text)
             else await t.page.keyboard.press("Backspace")
           }
           await beforeHydration(t, "combo-box", async () => {
@@ -149,7 +149,7 @@ export default [
       ) => {
         await t.open()
         await t.$(box("base")).click()
-        await t.page.keyboard.type("상사")
+        await t.type("상사")
         await t.wait(100)
         t.eq(await lines(t), ["나란상사", "한빛상사"], "걸러진 보기")
         await t.page.keyboard.press("ArrowDown")
@@ -186,7 +186,7 @@ export default [
       ) => {
         await t.open()
         await t.$(box("base")).click()
-        await t.page.keyboard.type("123")
+        await t.type("123")
         await t.wait(80)
         t.eq(await lines(t), ["나란상사"], "123")
         await t.$(box("base")).fill("12")
@@ -225,7 +225,7 @@ export default [
       "UC-32-07 맞는 보기 없음 — 앱의 글 · 기본 글 · 읽힘": async (t) => {
         await t.open()
         await t.$(box("base")).click()
-        await t.page.keyboard.type("없는곳")
+        await t.type("없는곳")
         await t.wait(100)
         t.eq(
           await t.page.locator(`${panel} [role="status"]`).textContent(),
@@ -234,7 +234,7 @@ export default [
         )
         await t.page.keyboard.press("Escape")
         await t.$(box("plain")).click()
-        await t.page.keyboard.type("없는곳")
+        await t.type("없는곳")
         await t.wait(100)
         t.eq(
           await t.page.locator(`${panel} [role="status"]`).textContent(),
@@ -348,7 +348,7 @@ export default [
           for (const k of ["Tab", "Escape"]) {
             await t.open()
             await t.$(box("base")).click()
-            await t.page.keyboard.type("가온")
+            await t.type("가온")
             await t.wait(50)
             await t.page.keyboard.press(k)
             await closed(t)
@@ -443,7 +443,7 @@ export default [
           t.ok(await t.$(box("dis")).isDisabled(), "비활성")
           for (const id of ["ro", "pend"]) {
             await t.$(box(id)).click()
-            await t.page.keyboard.type("나")
+            await t.type("나")
             await t.page.keyboard.press("ArrowDown")
             await t.$(arrow(id)).click({ force: true })
             await t.wait(150)
@@ -531,7 +531,7 @@ export default [
         await f.locator('button[type="submit"]').click()
         t.eq(await t.$("@echo-out").textContent(), "acc=naran", "값")
         await t.$(box("f")).click()
-        await t.page.keyboard.type("도담")
+        await t.type("도담")
         await t.page.keyboard.press("ArrowDown")
         await t.page.keyboard.press("Enter")
         await closed(t)
@@ -576,7 +576,7 @@ export default [
       "맞는 보기 없는 판 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()
-          await t.page.keyboard.type("없는곳")
+          await t.type("없는곳")
           await opened(t)
         },
         ["aria-hidden-focus"]

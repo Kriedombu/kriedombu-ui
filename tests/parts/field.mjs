@@ -118,7 +118,7 @@ export default [
             ],
             "마우스로 눌러도 고리"
           )
-          await t.page.keyboard.type("김담당")
+          await t.type("김담당")
           t.eq(await t.$("@calls").textContent(), "김|김담|김담당", "글자마다")
           t.eq(
             await t.css(box, "color"),
@@ -185,7 +185,7 @@ export default [
             "2px",
             "읽기 전용의 고리"
           )
-          await t.page.keyboard.type("zzz")
+          await t.type("zzz")
           t.eq(await control(t, "kb-2").inputValue(), "A", "글쇠 안 듦")
           await t.page.keyboard.press("Tab")
           t.eq(await t.focused(), "kb-end", "비활성을 건너뜀")
@@ -306,7 +306,7 @@ export default [
         await t.openHeld()
         await spyLive(t, "email")
         await control(t, "email").focus()
-        await t.page.keyboard.type("abc")
+        await t.type("abc")
         await t.page.keyboard.press("Tab")
         await t.tick(500)
         t.eq(await liveSaid(t), ["이메일 형식이 아닙니다."], "읽은 글")
@@ -365,7 +365,7 @@ export default [
             "자판"
           )
           await el.click()
-          await t.page.keyboard.type("0123456789012345678901")
+          await t.type("0123456789012345678901")
           t.eq((await el.inputValue()).length, 20, "20자")
           const before = await t.rect("@phone")
           await t.$("@phone-go").click()
@@ -429,7 +429,7 @@ export default [
         async (t) => {
           await beforeHydration(t, "field", async () => {
             await control(t, "early").click()
-            await t.page.keyboard.type("서울")
+            await t.type("서울")
           })
           t.eq(await control(t, "early").inputValue(), "서울", "글")
           t.eq(await t.$("@early-out").textContent(), "서울|1", "알림")
@@ -481,7 +481,7 @@ export default [
           x.focus()
           x.setSelectionRange(2, 2)
         })
-        await t.page.keyboard.type("z")
+        await t.type("z")
         await t.wait(30)
         t.eq(
           await el.evaluate((x) => [x.value, x.selectionStart]),
@@ -494,7 +494,7 @@ export default [
       ) => {
         await t.open()
         await control(t, "who").click()
-        await t.page.keyboard.type("김담당")
+        await t.type("김담당")
         for (const [d, h] of [
           ["roomy", 48],
           ["regular", 40],
@@ -736,7 +736,7 @@ export default [
           await t.$("@kind-성공").click()
           const year = t.$('[data-testid="wish"] [role="spinbutton"] >> nth=0')
           await year.click()
-          await t.page.keyboard.type("2026", { delay: 10 })
+          await t.type("2026", { delay: 10 })
           await t.$("@save").click()
           await t.tick(900)
           await focusIn(t, "wish")

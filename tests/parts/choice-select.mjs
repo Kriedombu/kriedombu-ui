@@ -324,7 +324,7 @@ const select = {
           t.eq(await t.page.locator(panel).count(), 0, `${id} 누름`)
           for (const k of ["Enter", "ArrowDown", "ArrowRight", "ArrowLeft"])
             await t.page.keyboard.press(k)
-          await t.page.keyboard.type("부")
+          await t.type("부")
           await t.wait(200)
           t.eq(await t.page.locator(panel).count(), 0, `${id} 글쇠`)
           t.eq(await t.$(text(id)).textContent(), "서울", `${id} 값`)

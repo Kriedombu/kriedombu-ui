@@ -89,7 +89,7 @@ export default [
             const e = document.activeElement
             e.setSelectionRange(e.value.length, e.value.length)
           })
-          await t.page.keyboard.type("5")
+          await t.type("5")
           t.ok((await log(t, "live")).includes("change r5 qty 405"), "글자마다")
           await t.page.keyboard.press("Enter")
           t.eq(count(await log(t, "live"), "commit r5 qty"), 1, "Enter 확정")
@@ -124,11 +124,11 @@ export default [
             const e = document.activeElement
             e.setSelectionRange(e.value.length, e.value.length)
           })
-          await t.page.keyboard.type("3")
+          await t.type("3")
           t.eq(await t.page.locator(qty).inputValue(), "123", "친 값")
           await t.page.keyboard.press("Escape")
           t.eq(await t.page.locator(qty).inputValue(), "12", "들어올 때 값")
-          await t.page.keyboard.type("a")
+          await t.type("a")
           await t.page.keyboard.press("Tab")
           t.eq(
             await t.page.locator(qty).inputValue(),
@@ -391,7 +391,7 @@ export default [
             const e = document.activeElement
             e.setSelectionRange(e.value.length, e.value.length)
           })
-          await t.page.keyboard.type("es")
+          await t.type("es")
           await t.page.keyboard.press("Escape")
           await t.wait(300)
           t.eq(await t.page.locator(input).inputValue(), "Box", "되돌림")

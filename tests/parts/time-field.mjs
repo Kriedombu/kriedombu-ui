@@ -31,7 +31,7 @@ const put = async (t, id, isPm, digits) => {
   if ((await segs(t, id).first().textContent()) !== (isPm ? "오후" : "오전"))
     await t.page.keyboard.press("ArrowUp")
   await t.page.keyboard.press("ArrowRight")
-  await t.page.keyboard.type(digits, { delay: 10 })
+  await t.type(digits, { delay: 10 })
   await t.wait(60)
 }
 const kind = (t) =>
@@ -119,7 +119,7 @@ export default {
         await t.wait(80)
         t.eq(await err(t, "b"), ["시각을 모두 입력해 주십시오"], "낼 때 오류")
         await segs(t, "b").nth(1).focus()
-        await t.page.keyboard.type("9")
+        await t.type("9")
         await t.wait(60)
         t.eq(await t.$("@b-out").textContent(), "09:06", "채우면 풀림")
         t.eq(await err(t, "b"), [], "오류 없음")
@@ -190,7 +190,7 @@ export default {
           "시 · 분이 비어 값은 빔(알리지 않음)"
         )
         await segs(t, "a").nth(1).focus()
-        await t.page.keyboard.type("230", { delay: 10 })
+        await t.type("230", { delay: 10 })
         await t.page.waitForFunction(() =>
           document
             .querySelector('[data-testid="log"]')

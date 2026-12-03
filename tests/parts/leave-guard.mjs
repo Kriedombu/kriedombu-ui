@@ -435,7 +435,7 @@ export default [
         await beforeHydration(t, "leave-guard", async () => {
           // 웹킷은 붙기 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 초점으로
           await control(t, "early").focus()
-          await t.page.keyboard.type("님")
+          await t.type("님")
         })
         const v = await control(t, "early").inputValue()
         t.ok(v.includes("님") && v !== "김민지", `이어받은 글 ${v}`)

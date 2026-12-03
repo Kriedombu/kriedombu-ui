@@ -33,7 +33,7 @@ const shown = (t, id) =>
     )
 const type = async (t, id, digits) => {
   await segs(t, id).first().focus()
-  await t.page.keyboard.type(digits, { delay: 10 })
+  await t.type(digits, { delay: 10 })
   await t.wait(60)
 }
 const err = (t, id) =>
@@ -149,7 +149,7 @@ export default {
           "첫 구획에 초점"
         )
         await segs(t, "a").nth(2).focus()
-        await t.page.keyboard.type("25")
+        await t.type("25")
         await t.wait(60)
         t.eq(await err(t, "a"), [], "풀림")
         t.eq(
@@ -383,7 +383,7 @@ export default {
         for (const n of ["readonly", "pending"]) {
           await segs(t, `s-${n}`).first().focus()
           await t.page.keyboard.press("ArrowUp")
-          await t.page.keyboard.type("1999")
+          await t.type("1999")
           t.eq(await shown(t, `s-${n}`), "2026.11.25", `${n} 값`)
         }
         await t.$('[data-testid="s-plain"] .kui-box').hover()
@@ -721,7 +721,7 @@ export default {
           "편집 안 됨"
         )
         await segs(t, "early").first().focus()
-        await t.page.keyboard.type("1999")
+        await t.type("1999")
         t.eq(await shown(t, "early"), "연도.월.일", "글쇠가 안 듦")
         t.eq(
           await t.css('[data-testid="early"] .kui-box', "background-color"),

@@ -159,7 +159,7 @@ export default {
           "표지"
         )
         t.eq(await pad(t, "Top"), "0px", "위 여백 0")
-        await t.page.keyboard.type("상자")
+        await t.type("상자")
         t.eq(await t.page.evaluate(() => scrollY), y, "끌려가지 않음")
         await t.$("@item-20").focus()
         t.eq(

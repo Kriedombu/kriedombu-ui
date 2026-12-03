@@ -205,7 +205,7 @@ export default {
     "UC-24-10 붙기 전에 친 비밀번호가 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "password-field", async () => {
         await control(t, "early").click()
-        await t.page.keyboard.type("pw1234")
+        await t.type("pw1234")
       })
       t.eq(await t.$("@early-out").textContent(), "pw1234|1", "알림")
       t.eq(await control(t, "early").inputValue(), "pw1234", "값")

@@ -78,7 +78,7 @@ export default [
             () => document.activeElement.closest('[data-testid="who"]') !== null
           )
           await t.page.keyboard.press("End")
-          await t.page.keyboard.type("님")
+          await t.type("님")
           await t.page.keyboard.press("Enter")
           await viewing(t, "ship")
           t.eq(await t.$("@sent").textContent(), "1", "저장 한 번")

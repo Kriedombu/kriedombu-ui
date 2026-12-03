@@ -191,7 +191,7 @@ export default {
       async (t) => {
         await start(t)
         await q(t).focus()
-        await t.page.keyboard.type("커피 ")
+        await t.type("커피 ")
         await t.page.keyboard.press("Enter")
         t.eq(await instant(t), ["커피"], "바로 한 번")
         await urlHas(t, /q=커피$/)
@@ -229,7 +229,7 @@ export default {
           '[data-testid="q"]'
         )
         await q(t).focus()
-        await t.page.keyboard.type("원두")
+        await t.type("원두")
         await release()
         t.eq(await q(t).inputValue(), "원두", "글이 남음")
         await urlHas(t, /q=원두/)

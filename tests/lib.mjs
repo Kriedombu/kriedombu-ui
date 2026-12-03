@@ -369,6 +369,73 @@ export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
     { timeout }
   )
 }
+/**
+ * 앱이 미룬 초점 이동이 끝날 때까지 — 키보드로 치기 전에(t.type · typeInto · 판정 표 침 · 글쇠). check:test-waits ⑭가 날 치기를 막는다.
+ * 앱 · 부품은 초점을 setTimeout(0) · requestAnimationFrame(두 겹까지)으로 미룬다(focusFirstError · refocus · Alert · segment-field).
+ * 그 전에 치기 시작하면 치는 도중 초점이 첫 구획으로 돌아가 글이 갈린다(stats-toolbar/시1 끝 칸 「1125.11.26」 — 부하에서 1번 ·
+ * 견본 기록: 낸 때 1055ms → 치기 시작 1081 → 견본의 초점 1105. 초점을 한 틀 늦춘 주입 20번에 2번 빨강 2026-12-03).
+ * 브라우저 안에서 setTimeout 0 → rAF → rAF를 기다리면 그 앞에 걸린 콜백이 차례상 먼저 돈다 — 실제 시간을 세지 않는다(부하로 그림 틀이 늦어도
+ * 차례는 같다). 심은 시계(page.clock)가 흐르는 동안(install · setFixedTime — 쪽의 타이머 · rAF가 가짜여도 흐름)도 같은 가짜 타이머 차례라 같다.
+ * 시험이 시계를 멈췄으면(pauseAt 뒤 resume 전) 앱의 미룬 일도 시계를 옮길 때만 돈다 — 그때는 기다리지 않는다(기다리면 멈춘 시계에 걸려 끝나지 않음).
+ * 붙기 전(React 키가 없음)에도 그림 틀을 기다리지 않는다 — 앱 코드가 돌지 않고, 웹킷은 그동안 rAF를 돌리지 않을 수 있다.
+ * 근거: 키는 그때 초점 있는 요소로 간다 — 치기 전에 초점이 자리 잡아야 한다(Playwright 입력 안내 「pressSequentially」 · toBeFocused)
+ */
+export const focusSettled = (page) => {
+  if (clockHeld(page)) return
+  return page
+    .evaluate(
+      () =>
+        new Promise((done) => {
+          // 붙기 전(React가 아직 손대지 않음)에는 앱 코드가 돌지 않아 미룬 초점도 없다 — 그림 틀을 기다리지 않는다.
+          // 웹킷은 스크립트를 붙잡아 둔 동안 그림 틀을 돌리지 않아 rAF가 오지 않는다(견본 판 머리에서 잼 — otp-field 「붙기 전에 친 번호」 멈춤 2026-12-03)
+          const el = document.querySelector("main") ?? document.body
+          const live = Object.keys(el ?? {}).some((k) =>
+            k.startsWith("__react")
+          )
+          setTimeout(() =>
+            live
+              ? requestAnimationFrame(() => requestAnimationFrame(() => done()))
+              : done()
+          )
+        })
+    )
+    .catch((e) => {
+      // 치기 직전에 쪽이 바뀌는 중(앞 동작의 이동) — 기다릴 쪽이 없다
+      if (!/context was destroyed|navigation/i.test(String(e?.message))) throw e
+    })
+}
+
+/**
+ * 시험이 시계를 멈췄나 — 시계는 문맥(BrowserContext)마다 하나라 문맥에 적는다. tools()가 page.clock의 pauseAt · resume · install을 감싸
+ * 멈춤(pauseAt) · 흐름(resume · install)을 적는다(runFor · fastForward · setSystemTime · setFixedTime은 멈춤 여부를 바꾸지 않는다 — Playwright Clock)
+ */
+const HELD = Symbol("kui-clock-held")
+const clockHeld = (page) => Boolean(page.context()[HELD])
+const watchClock = (page) => {
+  const ctx = page.context()
+  const clock = page.clock
+  if (clock[HELD] !== undefined) return
+  clock[HELD] = true
+  for (const [name, held] of [
+    ["pauseAt", true],
+    ["resume", false],
+    ["install", false],
+  ]) {
+    const real = clock[name].bind(clock)
+    clock[name] = async (...args) => {
+      const r = await real(...args)
+      ctx[HELD] = held
+      return r
+    }
+  }
+}
+
+/** 그 요소에 글을 한 자씩 친다 — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled). 판정 표 「침」 */
+export async function typeInto(page, locator, text) {
+  await focusSettled(page)
+  return locator.pressSequentially(text)
+}
+
 /** React가 아직 손대지 않음(스크립트를 붙잡아 둔 동안 — 「붙기 전」 단언) */
 export const untouched = (page) =>
   page.evaluate(
@@ -418,6 +485,7 @@ const tickToastsInPage = ([sel, ms]) => {
 
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
+  watchClock(page)
   const at = path ?? `/parts/${slug}`
   const open = async (query = {}) => {
     // 화면 주소에 이미 있는 값은 query가 덮는다
@@ -464,6 +532,11 @@ export function tools({ page, engine, base, slug, path }) {
     eq,
     near,
     box,
+    /** 초점 있는 요소에 글을 친다(keyboard.type) — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled · check:test-waits ⑭) */
+    type: async (text, opts) => {
+      await focusSettled(page)
+      return page.keyboard.type(text, opts)
+    },
     /**
      * 그 요소(와 감싼 것)의 움직임이 끝나고 자리가 그림 틀 frames(기본 2) 동안 같을 때까지 — 시각을 세지 않는다(부하에서 움직이는 중에 재던 흔들림).
      * t.box와 같은 판정에 상자가 비어도 된다. 「:focus」는 초점 있는 것(Tab 뒤 브라우저 · 웹킷 보정의 밀기가 끝날 때까지)
