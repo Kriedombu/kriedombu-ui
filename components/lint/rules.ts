@@ -445,12 +445,167 @@ const noSuppression: Rule.RuleModule = {
   },
 }
 
+/** 런타임 ICU(CLDR)로 날짜 · 시각 글을 만드는 길 — 닫은 목록(D10 ⑥ 고침 3 · 결정 121). 레포 eslint.config.mjs와 앱 kuiLint가 이 규칙 하나를 쓴다.
+ *  근거: ECMA-402(Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · Date.prototype.toLocale*String ·
+ *  Temporal의 toLocaleString — 모두 지역 글을 ICU · CLDR에서 가져옴) · @internationalized/date DateFormatter · react-aria useDateFormatter ·
+ *  react-aria-components DateSegment(글을 주지 않으면 segment.text — 브라우저 Intl). 숫자 toLocaleString(Number.prototype)은 결정 121 밖이라
+ *  toLocaleString은 날짜임이 보일 때만 — new Date(…) · new Date로 만든 · Date 형을 적은 이름 · Temporal에서 나온 값 · 날짜 · 시각 선택지(month · hour …).
+ *  example은 시험(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 */
+export const RUNTIME_DATE_PATHS = [
+  {
+    what: "Intl.DateTimeFormat",
+    ref: "ECMA-402 DateTimeFormat",
+    example: `<p>{new Intl.DateTimeFormat("ko").format(0)}</p>`,
+  },
+  {
+    what: "Intl.RelativeTimeFormat",
+    ref: "ECMA-402 RelativeTimeFormat",
+    example: `<p>{new Intl.RelativeTimeFormat("ko").format(-1, "day")}</p>`,
+  },
+  {
+    what: "Intl.DurationFormat",
+    ref: "ECMA-402 DurationFormat(ES2025)",
+    example: `<p>{new Intl.DurationFormat("ko").format({ hours: 1 })}</p>`,
+  },
+  {
+    what: "Intl.DisplayNames(dateTimeField)",
+    ref: "ECMA-402 DisplayNames type dateTimeField",
+    example: `<p>{new Intl.DisplayNames("ko", { type: "dateTimeField" }).of("year")}</p>`,
+  },
+  {
+    what: "toLocaleDateString",
+    ref: "ECMA-402 Date.prototype.toLocaleDateString",
+    example: `<p>{new Date().toLocaleDateString()}</p>`,
+  },
+  {
+    what: "toLocaleTimeString",
+    ref: "ECMA-402 Date.prototype.toLocaleTimeString",
+    example: `<p>{new Date(0).toLocaleTimeString("ko-KR")}</p>`,
+  },
+  {
+    what: "Date의 toLocaleString",
+    ref: "ECMA-402 Date.prototype.toLocaleString",
+    example: `<p>{new Date(0).toLocaleString("ko-KR")}</p>`,
+  },
+  {
+    what: "Temporal의 toLocaleString",
+    ref: "ECMA-402 Temporal.*.prototype.toLocaleString",
+    example: `<p>{Temporal.Now.plainDateISO().toLocaleString("ko-KR")}</p>`,
+  },
+  {
+    what: "DateFormatter",
+    ref: "@internationalized/date DateFormatter",
+    example: `<p>{new DateFormatter("ko").format(new Date(0))}</p>`,
+    head: `import { DateFormatter } from "@internationalized/date"\n`,
+  },
+  {
+    what: "useDateFormatter",
+    ref: "react-aria i18n useDateFormatter",
+    example: `<p>{String(useDateFormatter)}</p>`,
+    head: `import { useDateFormatter } from "react-aria"\n`,
+  },
+  {
+    what: "글 없는 DateSegment",
+    ref: "react-aria-components DateSegment(segment.text)",
+    example: `<DateSegment segment={s} />`,
+  },
+] as const
+
+/** Intl 아래 날짜 · 시각 생성자(DisplayNames는 dateTimeField일 때만 — 따로 봄) */
+const INTL_DATE = new Set([
+  "DateTimeFormat",
+  "RelativeTimeFormat",
+  "DurationFormat",
+])
+/** 날짜 · 시각에만 있는 toLocaleString 선택지(ECMA-402 DateTimeFormat options — 숫자 선택지와 겹치지 않는 것) */
+const DATE_OPTION_KEYS = new Set([
+  "dateStyle",
+  "timeStyle",
+  "calendar",
+  "dayPeriod",
+  "weekday",
+  "era",
+  "year",
+  "month",
+  "day",
+  "hour",
+  "minute",
+  "second",
+  "fractionalSecondDigits",
+  "timeZone",
+  "timeZoneName",
+  "hour12",
+  "hourCycle",
+])
+const keyName = (k: N): string | undefined =>
+  k?.type === "Identifier"
+    ? k.name
+    : typeof k?.value === "string"
+      ? k.value
+      : undefined
+/** Intl · globalThis.Intl · window.Intl */
+const isIntl = (o: N) =>
+  (o?.type === "Identifier" && o.name === "Intl") ||
+  (o?.type === "MemberExpression" && keyName(o.property) === "Intl")
+const isNewDate = (n: N) =>
+  n?.type === "NewExpression" &&
+  n.callee.type === "Identifier" &&
+  n.callee.name === "Date"
+/** 식의 뿌리 이름(Temporal.Now.plainDateISO() → Temporal — JSX 이름의 rootName과 다름) */
+function exprRoot(n: N): string | undefined {
+  for (let i = 0; n && i < 20; i++) {
+    if (n.type === "Identifier") return n.name
+    n =
+      n.type === "MemberExpression"
+        ? n.object
+        : n.type === "CallExpression" || n.type === "NewExpression"
+          ? n.callee
+          : n.type === "ChainExpression" || n.type === "TSNonNullExpression"
+            ? n.expression
+            : undefined
+  }
+  return undefined
+}
+const hasDateOptions = (args: N[]) =>
+  args.some(
+    (a) =>
+      a?.type === "ObjectExpression" &&
+      a.properties.some(
+        (p: N) =>
+          p.type === "Property" && DATE_OPTION_KEYS.has(keyName(p.key) ?? "")
+      )
+  )
+/** toLocaleString의 받는 값이 날짜임이 보이나 — new Date(…) · Temporal에서 나옴 · new Date로 만든 이름 · Date 형을 적은 이름(매개변수 포함) */
+function dateEvident(context: Rule.RuleContext, recv: N): boolean {
+  if (isNewDate(recv) || exprRoot(recv) === "Temporal") return true
+  if (recv?.type !== "Identifier") return false
+  let scope: N = context.sourceCode.getScope(recv)
+  while (scope) {
+    const v = scope.set?.get(recv.name)
+    if (v)
+      return v.defs.some((d: N) => {
+        const t = d.name?.typeAnnotation?.typeAnnotation
+        if (
+          t?.type === "TSTypeReference" &&
+          /^(Date|Temporal\.)/.test(context.sourceCode.getText(t.typeName))
+        )
+          return true
+        return (
+          d.node?.type === "VariableDeclarator" &&
+          (isNewDate(d.node.init) || exprRoot(d.node.init) === "Temporal")
+        )
+      })
+    scope = scope.upper
+  }
+  return false
+}
+
 const noRuntimeDateFormat: Rule.RuleModule = {
   meta: {
     type: "problem",
     docs: {
       description:
-        "날짜 · 시각 글을 런타임 ICU(Intl.DateTimeFormat · toLocaleDateString · DateFormatter)에 맡기지 않는다 — 결정 121",
+        "날짜 · 시각 글을 런타임 ICU(Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · Date · Temporal의 toLocale*String · DateFormatter · useDateFormatter · 글 없는 DateSegment)에 맡기지 않는다 — 결정 121",
     },
     schema: [],
   },
@@ -458,36 +613,82 @@ const noRuntimeDateFormat: Rule.RuleModule = {
     const why = (what: string) =>
       `${what}는 ICU · CLDR 판마다 글이 달라 서버와 브라우저가 갈립니다(React #418) — ${DATE_REPLACES}를 씁니다`
     return {
+      // Intl.DateTimeFormat · Intl["RelativeTimeFormat"] · globalThis.Intl.DurationFormat
       MemberExpression(node: N) {
+        const n = keyName(node.property)
+        if (isIntl(node.object) && n && INTL_DATE.has(n))
+          report(context, "no-runtime-date-format", node, why(`Intl.${n}`))
+      },
+      // const { DateTimeFormat } = Intl
+      VariableDeclarator(node: N) {
+        if (node.id.type !== "ObjectPattern" || !isIntl(node.init)) return
+        for (const p of node.id.properties) {
+          const n = p.type === "Property" ? keyName(p.key) : undefined
+          if (n && INTL_DATE.has(n))
+            report(context, "no-runtime-date-format", p, why(`Intl.${n}`))
+        }
+      },
+      // new Intl.DisplayNames(…, { type: "dateTimeField" })
+      NewExpression(node: N) {
+        const c = node.callee
         if (
-          node.object.type === "Identifier" &&
-          node.object.name === "Intl" &&
-          ((node.property.type === "Identifier" &&
-            node.property.name === "DateTimeFormat") ||
-            node.property.value === "DateTimeFormat")
+          c.type === "MemberExpression" &&
+          isIntl(c.object) &&
+          keyName(c.property) === "DisplayNames" &&
+          node.arguments.some(
+            (a: N) =>
+              a.type === "ObjectExpression" &&
+              a.properties.some(
+                (p: N) =>
+                  p.type === "Property" &&
+                  keyName(p.key) === "type" &&
+                  p.value.value === "dateTimeField"
+              )
+          )
         )
           report(
             context,
             "no-runtime-date-format",
             node,
-            why("Intl.DateTimeFormat")
+            why("Intl.DisplayNames(dateTimeField)")
           )
       },
       CallExpression(node: N) {
         const p =
           node.callee.type === "MemberExpression" && node.callee.property
-        if (p && /^toLocale(Date|Time)String$/.test(p.name ?? p.value))
+        const n = p ? keyName(p) : undefined
+        if (n && /^toLocale(Date|Time)String$/.test(n))
+          report(context, "no-runtime-date-format", node, why(n))
+        else if (
+          n === "toLocaleString" &&
+          (dateEvident(context, node.callee.object) ||
+            hasDateOptions(node.arguments))
+        )
           report(
             context,
             "no-runtime-date-format",
             node,
-            why(p.name ?? p.value)
+            why(
+              exprRoot(node.callee.object) === "Temporal"
+                ? "Temporal의 toLocaleString"
+                : "Date의 toLocaleString"
+            )
           )
       },
       ImportSpecifier(node: N) {
         const n = node.imported.name ?? node.imported.value
         if (/^(DateFormatter|useDateFormatter)$/.test(n))
           report(context, "no-runtime-date-format", node, why(n))
+      },
+      // 글 없는 DateSegment — react-aria가 브라우저 Intl로 만든 구획 글(오전/오후 「AM · PM」)을 그린다(2026-12-03 리눅스 웹킷 #418)
+      JSXOpeningElement(node: N) {
+        if (node.selfClosing && node.name?.name === "DateSegment")
+          report(
+            context,
+            "no-runtime-date-format",
+            node,
+            why("글 없는 DateSegment(react-aria의 구획 글)")
+          )
       },
     }
   },

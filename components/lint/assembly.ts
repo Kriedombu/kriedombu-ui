@@ -1,12 +1,13 @@
 // 조립 판정 자료(액션플랜 D10 ② · ⑥) — 린트 규칙(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin `check` · 조립 측정기
 // (scripts/measure-assembly.mjs)가 「표면 · 대체 부품 · 테마 역할」을 이 한 곳에서 읽는다. 보고서 「에이전트 화면 조립 안정화」 5단계:
 // 「이 필드는 2단계 검사가 읽는 같은 자료여야 한다. 그래야 말과 검사가 어긋나지 않는다」. D10 ⑤ — 부품마다의 조립 필드(replaces · allowedIn ·
-// mustNotContain · notSurface · plain)는 손으로 적는 곳 하나(assembly-fields.ts)에 두고, 아래 REPLACES · NOT_SURFACE · NESTING_ALLOWED ·
+// mustNotContain · notSurface · plain · 겹침 허용 짝)는 손으로 적는 곳 하나(assembly-fields.ts)에 두고, 아래 REPLACES · NOT_SURFACE · NESTING_ALLOWED ·
 // PLAIN_PARTS · PART_CATEGORIES(대응 부품) · SURFACE_REPLACES · PAGE_SKELETON은 그 자료에서 만든다. 부품 매니페스트(components/manifest/)도 같은 자료를 읽는다.
 // 이름 · 역할 · 자리(kui-names.json)는 계약 · 부품 원본에서 만든다(pnpm lint-data · 검사 --check). 이 파일은 그 JSON을 부르지 않는다(만드는 쪽이 이 파일을 부른다)
 //
 import {
   ASSEMBLY_FIELDS,
+  NESTING_ALLOWED_PAIRS,
   type AssemblyField,
   type HandKind,
 } from "./assembly-fields.ts"
@@ -33,15 +34,18 @@ export const NOT_SURFACE: Readonly<
 )
 
 /** kui가 일부러 겹쳐 그리는 표면 짝(바깥 › 안쪽 data-slot) — 렌더 검사가 세지 않는다. 비어 있으면 모든 겹침이 위반(보고서 「표면 부품 안의 표면 부품 0개」).
- *  조립 필드에서: 안쪽 표면 부품의 allowedIn이 바깥 표면 부품 이름을 적은 짝 */
-export const NESTING_ALLOWED: readonly string[] = FIELD_ROWS.flatMap(
-  ([inner, f]) =>
-    SURFACE_SUFFIX.test(inner)
-      ? (f.allowedIn ?? [])
-          .filter((outer) => SURFACE_SUFFIX.test(outer))
-          .map((outer) => `${slotOf(outer)} › ${slotOf(inner)}`)
-      : []
+ *  짝은 assembly-fields.ts NESTING_ALLOWED_PAIRS 하나(조립 측정기도 같은 짝 — D10 ⑥ 고침 4). 뿌리 자리 이름은 slot 필드 · 없으면 이름 꼴 */
+export const NESTING_ALLOWED: readonly string[] = NESTING_ALLOWED_PAIRS.map(
+  ([outer, inner]) =>
+    `${ASSEMBLY_FIELDS[outer]?.slot ?? slotOf(outer)} › ${ASSEMBLY_FIELDS[inner]?.slot ?? slotOf(inner)}`
 )
+// 겹침 허용은 짝 목록 하나 — 표면 부품의 allowedIn에 표면 부품을 적으면 두 곳이 된다
+for (const [inner, f] of FIELD_ROWS)
+  for (const outer of f.allowedIn ?? [])
+    if (SURFACE_SUFFIX.test(inner) && SURFACE_SUFFIX.test(outer))
+      throw new Error(
+        `조립 필드 ${inner}.allowedIn에 표면 ${outer} — 겹침 허용은 NESTING_ALLOWED_PAIRS에 적는다(assembly-fields.ts)`
+      )
 
 /** 모양이 없는 부품 — 앱의 요소를 그대로 그리므로 className · style은 앱 요소의 것(70:22 100 「견본 화면 없는 동작」) */
 export const PLAIN_PARTS: readonly string[] = FIELD_ROWS.filter(

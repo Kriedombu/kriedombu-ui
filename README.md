@@ -30,7 +30,9 @@ pnpm add -D @tailwindcss/postcss@4.3.3
 ### 2. postcss.config.mjs
 
 ```js
-export default { plugins: { "@tailwindcss/postcss": {} } }
+const config = { plugins: { "@tailwindcss/postcss": {} } }
+
+export default config
 ```
 
 ### 3. react-aria-components 하나만(중복 설치 없음) — pnpm-workspace.yaml
@@ -55,7 +57,7 @@ overrides:
 
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
-글꼴 Pretendard(pretendard 1.3.9 — 패키지의 피어)는 앱이 next/font/local로 싣습니다. variable을 --kui-font-body로 주면 패키지 CSS의 body 글꼴이 그 글꼴을 씁니다 · preload는 기본 참(페이지 head에 글꼴 preload 링크) · adjustFontFallback은 기본 Arial(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함). 가변 글꼴 파일 하나가 약 2MB입니다 — 첫 화면 무게가 걸리면 preload: false로 두거나, next/font/local 대신 pretendard의 dynamic-subset CSS(쓰는 글자 범위만 받음 · 미리 받기 · 크기 맞춤 없음)를 import합니다. 렌더 검사(14)는 불러온 글꼴 이름에서 pretendard를 찾습니다 — next/font/local은 상수 이름을 글꼴 이름으로 쓰므로 상수 이름을 pretendard로 둡니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 둡니다 — 없으면 useNavBusy가 아무것도 보이지 않습니다.
+글꼴 Pretendard(pretendard 1.3.9 — 패키지의 피어)는 앱이 next/font/local로 싣습니다. variable을 --kui-font-body로 주면 패키지 CSS의 body 글꼴이 그 글꼴을 씁니다 · preload는 기본 참(페이지 head에 글꼴 preload 링크) · adjustFontFallback은 기본 Arial(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함). 가변 글꼴 파일 하나가 약 2MB입니다 — 첫 화면 무게가 걸리면 preload: false로 두거나, next/font/local 대신 pretendard의 dynamic-subset CSS(쓰는 글자 범위만 받음 · 미리 받기 · 크기 맞춤 없음)를 import합니다. 렌더 검사(14)는 불러온 글꼴 이름에서 pretendard를 찾습니다 — next/font/local은 상수 이름을 글꼴 이름으로 쓰므로 상수 이름을 pretendard로 둡니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 두고, useSearchParams를 읽는 그 컴포넌트만 Suspense 경계로 감쌉니다(정적으로 미리 그리는 경로에서 경계가 없으면 next build가 실패합니다) — 없으면 useNavBusy가 아무것도 보이지 않습니다.
 
 ```tsx
 import localFont from "next/font/local"
@@ -118,17 +120,14 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ### 7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도
 
-SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션의 줄마다 icon은 필수입니다.
+SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.
 
 ```tsx
-import { Home } from "lucide-react"
-import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
+import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
 
-const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNavRoot items={NAV} current={pathname}>
-  <SideNav />
-  {children}
-</SideNavRoot>
+<NavDrawer items={menu} current={pathname} title="자재몰">
+  <NavDrawerRow href="/cart">장바구니</NavDrawerRow>
+</NavDrawer>
 ```
 
 ### 8. 앱 공용 — kriedombu-ui/app · kriedombu-ui/app/next
@@ -177,7 +176,9 @@ const full = mergeCopy(COPY)
 ```js
 import { kuiLint } from "kriedombu-ui/eslint"
 
-export default [...appConfig, ...kuiLint]
+const config = [...appConfig, ...kuiLint]
+
+export default config
 ```
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render

@@ -9,7 +9,7 @@
 //   slot           뿌리 자리 이름(data-slot)이 이름에서 만든 꼴(slotOf)과 다를 때 — 렌더 검사가 DOM에서 부품을 찾는 이름
 // 이 자료를 읽는 곳(같은 자료 — 보고서 「그 필드를 린트 · DOM 검사 · 에이전트 매니페스트가 함께 읽게」):
 //   린트 규칙(rules.ts — assembly.ts가 이 자료에서 만든 REPLACES · SURFACE_REPLACES · PAGE_SKELETON · PLAIN_PARTS) ·
-//   렌더 검사(components/testing — kui-names.json의 placement · surfaces · notSurface) · 조립 측정기(scripts/measure-assembly.mjs) ·
+//   렌더 검사(components/testing — kui-names.json의 placement · surfaces · notSurface · NESTING_ALLOWED_PAIRS) · 조립 측정기(scripts/measure-assembly.mjs — 같은 짝) ·
 //   부품 매니페스트(scripts/manifest.mjs → components/manifest/). 이름이 계약에 있는지 · 매니페스트가 같은지는 pnpm check:manifest
 // 순서: 같은 HeroUI 이름을 대신하는 부품이 여럿이면 이 표에 적힌 순서가 안내 순서다(앞이 먼저 권하는 것)
 
@@ -29,6 +29,18 @@ export type AssemblyField = {
   template?: "frame" | "page"
   slot?: string
 }
+
+/** 겹침 허용 짝 — kui가 일부러 겹쳐 그리는 표면 짝 [바깥, 안쪽](계약 부품 이름). 이 목록 하나를 렌더 검사(checkRender — data-slot 꼴
+ *  「바깥 › 안쪽」로 바꿔 읽음 · assembly.ts NESTING_ALLOWED) · 조립 측정기(중첩 표면 — 이 짝은 count에서 빼고 allowed로 셈) ·
+ *  부품 매니페스트(안쪽 부품의 allowedIn에 바깥)가 읽는다(D10 ⑥ 고침 4 — 측정기 정의 글이 「Panel 안 EmptyState는 허용 짝」이라 하고
+ *  렌더 검사는 위반으로 셌음). 표면 부품의 allowedIn에 표면 부품을 적지 않는다(겹침 허용은 여기만 — assembly.ts가 막음).
+ *  지금 0 — 근거: D10 ③ 권고 「렌더 검사 — 평평하게 그린 겹침도 표면 안 표면 경고」(지시 「중첩 경고는 그대로」) · 보고서 3단계 「표면 부품 안의 표면 부품 0개」 ·
+ *  README 13절 「표면 안 표면 0」 · 견본 앱(황금 페이지 · 샘플 화면 14)이 쓰는 짝 0. 판 안 빈 화면은 짝이 아니라 EmptyState variant="line"(notSurface).
+ *  D10 ③이 평평하게 그리는 넷(판 · 알림 · 빈 화면 · 오류 덩어리가 상자 표면 안)을 짝으로 올릴지는 사람 판정(권고 기록 D10 ⑥) */
+export const NESTING_ALLOWED_PAIRS: readonly (readonly [
+  outer: string,
+  inner: string,
+])[] = []
 
 /** 무리 — 매니페스트 · 렌더 검사가 원소로 편다 */
 export const GROUPS: Readonly<Record<string, string>> = {

@@ -380,12 +380,24 @@ import { NavDrawerRow } from "kriedombu-ui"
   ],
   NavProgress: [
     `"use client"
+import { Suspense } from "react"
 import { usePathname, useSearchParams } from "next/navigation"
 import { NavProgress } from "kriedombu-ui"
 
-const pathname = usePathname()
-const query = useSearchParams().toString()
-<NavProgress currentKey={\`\${pathname}?\${query}\`} />`,
+// 질의를 읽는 잎만 Suspense 안에 — 정적으로 미리 그리는 경로의 next build가 통과
+function RouteProgress() {
+  const pathname = usePathname()
+  const query = useSearchParams().toString()
+  return <NavProgress currentKey={\`\${pathname}?\${query}\`} />
+}
+
+export function AppProgress() {
+  return (
+    <Suspense fallback={null}>
+      <RouteProgress />
+    </Suspense>
+  )
+}`,
     `import { NavProgress } from "kriedombu-ui"
 
 // 라우터가 주는 지금 위치 키 — 바뀌면 이동을 다 마친 것으로 본다

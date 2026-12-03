@@ -33,6 +33,7 @@ import {
   tokensOf,
   utilityOf,
 } from "../components/lint/assembly.ts"
+import { NESTING_ALLOWED_PAIRS } from "../components/lint/assembly-fields.ts"
 import { entries, roles as contractRoles } from "./lib/contract-read.mjs"
 
 export {
@@ -44,7 +45,11 @@ export {
   PART_CATEGORIES,
 }
 export const CONTROL_TAGS = new Set(CONTROL_LIST)
-export const HEROUI_SURFACE = new Set(HEROUI_SURFACE_LIST)
+export /** 겹침 허용 짝(kui 바깥 > kui 안쪽 — 측정기 짝 이름 꼴) — 렌더 검사와 같은 목록(assembly-fields.ts) */
+const ALLOWED_PAIRS = new Set(
+  NESTING_ALLOWED_PAIRS.map(([outer, inner]) => `${outer} > ${inner}`)
+)
+const HEROUI_SURFACE = new Set(HEROUI_SURFACE_LIST)
 export const HEROUI_COUNTERPART = new Set(COUNTERPART_LIST)
 const SVG_COLOR_ATTRS = new Set(SVG_COLOR_LIST)
 
@@ -414,7 +419,7 @@ export const METRICS = {
   offTheme:
     "테마 밖 색 — ① Tailwind 날 팔레트 class(bg/text/border/ring/fill/stroke/from/via/to…-{팔레트}-{50~950} · -white · -black, /투명도 포함) ② 임의 값 색 class(`text-[#…]` · `bg-[rgb(…)]` 등 괄호 안에 hex · rgb · hsl · oklch · lab) ③ 인라인 style 객체의 색 속성에 날 색 값(hex · rgb() · oklch() · 이름 색) ④ SVG 색 속성(fill · stroke · stopColor…)의 날 색 ⑤ CSS 파일 선언 값의 날 hex · rgb · hsl · oklch · lab — 단 색 역할 이름(계약 x-kui-tokens.roles) · --kui-* · --color-{역할} 사용자 정의 속성에 값을 넣는 줄은 「테마 정의」로 따로 센다. 역할 이름 class(bg-surface · text-muted · bg-accent/10)와 var(--…)는 세지 않는다. class는 className만이 아니라 파일의 모든 글 조각에서 찾는다(변형 표 · 상수 포함)",
   nestedSurface:
-    "중첩 표면(정적 근사) — 표면 요소가 같은 파일 JSX 안에서 다른 표면 요소의 자손(자식 · 속성으로 넘긴 JSX 포함)인 수. 표면 = kui 표면 부품(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 표면이 아님을 확인한 AsidePanel(세로 쌓기 칸) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 표면 조합(카드 꼴 — 알약 · 단추 · 입력 뺌)이 붙은 모든 요소 · 앱 부품 가운데 3의 카드 · 표면 · 안내 · 통계 칸 갈래이거나 바깥 요소가 표면인 것(import를 따라 정의 파일을 찾음). 「앱 부품 경계」= 그 가운데 안쪽이나 바깥이 앱 부품인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다(kui가 일부러 허용하는 짝 — 예: Panel 안 EmptyState — 을 나중에 가를 수 있게). 부품 안에서 그리는 표면을 다시 감싸는 경우(kui Panel을 그리는 앱 부품 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
+    "중첩 표면(정적 근사) — 표면 요소가 같은 파일 JSX 안에서 다른 표면 요소의 자손(자식 · 속성으로 넘긴 JSX 포함)인 수. 표면 = kui 표면 부품(계약 이름이 Panel·Card·Alert·Banner·EmptyState·ErrorState·ErrorSummary·StatTiles·LinkTiles·EditableSection으로 끝남) — 단 CSS로 표면이 아님을 확인한 AsidePanel(세로 쌓기 칸) · ErrorState variant=page · EmptyState variant=line은 뺌 — · HeroUI Card · Alert · Surface · className 표면 조합(카드 꼴 — 알약 · 단추 · 입력 뺌)이 붙은 모든 요소 · 앱 부품 가운데 3의 카드 · 표면 · 안내 · 통계 칸 갈래이거나 바깥 요소가 표면인 것(import를 따라 정의 파일을 찾음). 「앱 부품 경계」= 그 가운데 안쪽이나 바깥이 앱 부품인 것. 짝(바깥 > 안쪽)별 수를 함께 낸다. 겹침 허용 짝(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS — 렌더 검사 checkRender와 같은 목록 하나 · 지금 0)에 든 kui 짝은 count에서 빼고 allowed로 따로 센다(판 안 빈 화면은 짝이 아니라 EmptyState variant=line — 표면 아님). 부품 안에서 그리는 표면을 다시 감싸는 경우(kui Panel을 그리는 앱 부품 ← 다른 파일 Card)는 정의 파일 한 단만 본다 — 렌더한 DOM의 [data-slot] 중첩은 D10 ② DOM 도우미 몫",
   mixedRadius:
     "섞인 모서리 — 파일의 모든 글 조각에서 rounded* 토막을 모아 값(방향 · 변형 접두 뗌 · none 뺌)의 종류를 센다. 파일마다, 화면마다. 화면 = app 아래 page 파일 하나(라우트) + 그 page에서 import를 따라간 앱 파일 전부. 위쪽 layout · template(껍데기)은 넣지 않고 「껍데기 더하면」 줄로 따로 낸다(껍데기가 모든 변형을 import하면 화면 사이 차이가 사라지므로). 「섞인 화면」= 종류 둘 이상. 참고 줄: rounded-full(알약 · 원)을 뺀 종류",
   kuiOverride:
@@ -477,7 +482,14 @@ export function measureFiles(files, contract) {
       css: 0,
       cssThemeDefs: 0,
     },
-    nestedSurface: { count: 0, sameFile: 0, acrossAppComponent: 0, pairs: {} },
+    nestedSurface: {
+      count: 0,
+      sameFile: 0,
+      acrossAppComponent: 0,
+      pairs: {},
+      allowed: 0,
+      allowedPairs: {},
+    },
     mixedRadius: {
       files: 0,
       filesMixed: 0,
@@ -779,7 +791,12 @@ export function measureFiles(files, contract) {
           isIntrinsic(tag) || src === "other"
             ? `손(${tag.getText()})`
             : `${src === "app" ? "앱 " : src === "heroui" ? "HeroUI " : ""}${imported}`
-        if (isSurface && outer) {
+        if (isSurface && outer && ALLOWED_PAIRS.has(`${outer} > ${label}`)) {
+          const pair = `${outer} > ${label}`
+          m.nestedSurface.allowedPairs[pair] =
+            (m.nestedSurface.allowedPairs[pair] ?? 0) + 1
+          m.nestedSurface.allowed++
+        } else if (isSurface && outer) {
           const pair = `${outer} > ${label}`
           m.nestedSurface.pairs[pair] = (m.nestedSurface.pairs[pair] ?? 0) + 1
           m.nestedSurface.count++
@@ -1152,7 +1169,7 @@ export function summaryRows(m) {
     ["4′ CSS 테마 정의 값(참고)", String(m.offTheme.cssThemeDefs)],
     [
       "5 중첩 표면(정적)",
-      `${m.nestedSurface.count} (같은 파일 ${m.nestedSurface.sameFile} · 앱 부품 경계 ${m.nestedSurface.acrossAppComponent})`,
+      `${m.nestedSurface.count} (같은 파일 ${m.nestedSurface.sameFile} · 앱 부품 경계 ${m.nestedSurface.acrossAppComponent} · 허용 짝 ${m.nestedSurface.allowed})`,
     ],
     [
       "6 섞인 모서리 — 화면",

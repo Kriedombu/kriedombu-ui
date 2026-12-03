@@ -100,6 +100,7 @@ function Part({
     )
   }
   return (
+    // kui-allow no-runtime-date-format: 오전/오후 · 숫자 구획 글은 줄기 deck-fix 1460ae6이 시스템 문구로 바꿈(합치면 이 탈출을 걷음 — D10 ⑥ 고침 3)
     <DateSegment
       segment={segment}
       className="kui-date-segment"

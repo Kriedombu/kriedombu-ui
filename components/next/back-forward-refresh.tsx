@@ -10,8 +10,19 @@
 //  보았는데, 주 스레드가 밀려 그 타이머가 늦게 돌면 뒤에 온 해시 이동의 popstate까지 「방금 그린 화면」으로 보고 refresh를 불렀다(해시도 지워짐 — D8 후속)
 // 살피는 동안(popstate부터 0.6초 창이 끝날 때까지 · 부른 refresh가 그려질 때까지) <html data-kui-back-refresh> — 끝나면 속성째 지운다(있는지만 봄).
 //  화면에는 보이지 않는다. 시험이 「돌아온 뒤 할 일이 끝났다」를 실제 시간 대신 이 표시로 기다린다(창의 끝이 바깥에 보이게 — D8 후속)
-import { useEffect, useEffectEvent, useRef, useTransition } from "react"
+//  듣는 순서와 상관없이(D10 ⑥ 다시 재기): Next의 popstate 듣기가 먼저 돌면 React가 그 사건 안에서 새 주소를 그려 효과가 이 부품의 듣기보다 먼저 온다
+//  (크로뮴 · 이 부품이 경계 안에서 늦게 붙을 때 — popstate.ts). 그때는 효과가 popstateNow()로 그 사건을 받아 같은 길(0.6초 지켜보기)로 가고, 뒤에 오는 듣기는 넘긴다
+//  질의(useSearchParams)를 읽으므로 제 Suspense 경계 안에서 돈다(D10 ⑥ 고침 2 — 앱이 경계를 두지 않아도 정적 경로의 next build가 통과. 그리는 것이 없어 경계의 빈 그림과 같음)
+import {
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useTransition,
+} from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
+
+import { popstateNow } from "./popstate.ts"
 
 /** 화면 열쇠 — 경로 + 정리한 질의(location · useSearchParams의 인코딩 차이를 없앤다) */
 function pageKey(pathname: string, search: string) {
@@ -43,7 +54,16 @@ function fetchedSince(key: string, at: number) {
   })
 }
 
+/** 뒤로 · 앞으로로 돌아온 화면을 서버에서 다시 받는다 — 앱에 한 번. 제 Suspense 경계 안에서 질의를 읽는다(앱이 경계를 두지 않음) */
 export function BackForwardRefresh() {
+  return (
+    <Suspense fallback={null}>
+      <BackForwardWatch />
+    </Suspense>
+  )
+}
+
+function BackForwardWatch() {
   const router = useRouter()
   const pathname = usePathname()
   const search = useSearchParams().toString()
@@ -56,6 +76,8 @@ export function BackForwardRefresh() {
   const unwatch = useRef<(() => void) | null>(null)
   /** 부른 refresh가 그려지기를 기다리는 중 */
   const asked = useRef(false)
+  /** 효과가 먼저 받은 popstate(그 사건 안에서 그려짐) — 뒤에 오는 같은 사건의 듣기는 넘긴다 */
+  const taken = useRef<Event | null>(null)
 
   const begin = useEffectEvent(() => {
     unwatch.current ??= watch()
@@ -75,6 +97,7 @@ export function BackForwardRefresh() {
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
+      if (e === taken.current) return
       const target = pageKey(location.pathname, location.search)
       const s = shown.current
       if (s?.key === target) {
@@ -108,6 +131,18 @@ export function BackForwardRefresh() {
 
   useEffect(() => {
     const now = pageKey(pathname, search)
+    // popstate 배달 중에 그려졌다(Next가 먼저 들음) — 이 사건을 여기서 받는다. 때는 사건이 생긴 때(Next의 받기는 그 뒤에 시작)
+    const ev = popstateNow()
+    if (ev) {
+      taken.current = ev
+      if (!popped.current) {
+        begin()
+        popped.current = {
+          key: pageKey(location.pathname, location.search),
+          at: ev.timeStamp,
+        }
+      }
+    }
     const pop = popped.current
     popped.current = null
     if (!pop) {

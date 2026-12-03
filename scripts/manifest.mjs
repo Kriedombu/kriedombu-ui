@@ -14,8 +14,8 @@
 //   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → README 울타리 → 황금 페이지 · 데모 앱 부품 쪽(_demos) · 샘플 화면 · 데모 앱 루트에서
 //     그 부품이 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 걷고 · 데모 앱 안쪽 부품이 든 조각은 버림 ·
 //     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 쓰는 법 덧토막(app/(kui)/parts/_usage/examples.ts) 순서로 모아
-//     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해
-//     kui 규칙 위반이 없는 앞 셋을 쓴다(같은 글은 하나). 틀 안에서만 그리는 뼈대(allowedIn @templates) · 후보가 틀 밖 뼈대에 걸린 부품 · 주인이 뼈대인 하위 부품은
+//     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
+//     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 틀 안에서만 그리는 뼈대(allowedIn @templates) · 후보가 틀 밖 뼈대에 걸린 부품 · 주인이 뼈대인 하위 부품은
 //     그 뼈대를 대신하는 틀의 토막(「대신 쓰는 틀 …」)으로 채운다 — 앱 코드는 그 틀을 쓴다
 // 사용: pnpm manifest(쓰기) · pnpm check:manifest(= node scripts/manifest.mjs --check — 다시 만든 것 = 커밋한 것 · 아래 대조)
 //   대조: 계약 부품마다 매니페스트 · 매니페스트마다 계약 부품 · 토막 셋 · 조립 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 부품 · 무리 · 뼈대 요소 ·
@@ -36,10 +36,14 @@ import { pathToFileURL } from "node:url"
 import * as prettier from "prettier"
 import ts from "typescript"
 
-import { ASSEMBLY_FIELDS, GROUPS } from "../components/lint/assembly-fields.ts"
-import { ESLint } from "eslint"
+import {
+  ASSEMBLY_FIELDS,
+  GROUPS,
+  NESTING_ALLOWED_PAIRS,
+} from "../components/lint/assembly-fields.ts"
 
-import { asModule, compileSnippets } from "./lib/compile-snippets.mjs"
+import { compileSnippets } from "./lib/compile-snippets.mjs"
+import { lintSnippet } from "./lib/lint-snippets.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -53,7 +57,6 @@ const NAMES = path.join(root, "components/lint/kui-names.json")
 const GOLDEN = path.join(root, "golden/golden.json")
 const AGENTS = path.join(OUT, "AGENTS.md")
 const SNIPPET_LINES = 30
-const KIT_APP = path.join(root, "scripts/fixtures/kit-app")
 const STORIES = 3
 const failures = []
 const fail = (m) => failures.push(m)
@@ -379,6 +382,13 @@ const GROUP_MEMBERS = {
 }
 const SKELETON_HTML = new Set(["main"])
 
+// 겹침 허용 짝 — 두 이름 모두 계약의 표면 부품
+for (const [outer, inner] of NESTING_ALLOWED_PAIRS)
+  for (const n of [outer, inner])
+    if (!SURFACES.has(n))
+      fail(
+        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 표면 부품이 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
+      )
 // 조립 필드 대조 — 이름이 계약 부품 · 무리 · 뼈대 요소에 있는가
 for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
   if (!C[name])
@@ -652,7 +662,13 @@ for (const name of comps) {
       : null,
     props,
     passthrough: c.passthrough,
-    allowedIn: [...(f.allowedIn ?? [])],
+    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 부품의 놓일 자리에
+    allowedIn: [
+      ...(f.allowedIn ?? []),
+      ...NESTING_ALLOWED_PAIRS.filter(([, inner]) => inner === name).map(
+        ([outer]) => outer
+      ),
+    ],
     mustNotContain,
     replaces: {
       heroui: [...(f.replaces?.heroui ?? [])],
@@ -682,21 +698,15 @@ if (process.env.MANIFEST_DEBUG)
     const c = pending.find((p) => p.name === n).cands[k]
     console.error(`${e.where} ${c.name}:${e.line} TS${e.code} ${e.text}`)
   }
-// 조립 린트 — 컴파일한 후보를 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해 kui 규칙 위반이 있으면 버린다
-// (토막이 린트가 막는 조립을 가르치지 않게 — 에이전트가 옮겨 쓰는 글)
-const eslint = new ESLint({ cwd: KIT_APP })
+// 앱 린트 — 컴파일한 후보를 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고가 있으면 버린다
+// (토막이 린트가 막는 조립 · next 린트가 경고하는 꼴을 가르치지 않게 — 에이전트가 옮겨 쓰는 글). 토막이라 생기는 것만 뺌 — check:usage ⑭와 같은 lintSnippet
 const linted = new Set()
 const skeletonHit = new Map() // 부품 → 후보가 틀 밖에서 그린 뼈대 이름(no-page-skeleton)
 for (const p of pending)
   for (const [k, c] of p.cands.entries()) {
     const where = `${p.name}#${k}`
     if (bad.has(where)) continue
-    const [r] = await eslint.lintText(asModule(c.code), {
-      filePath: path.join(KIT_APP, "app/manifest-snippet.tsx"),
-    })
-    const hits = r.messages.filter(
-      (m) => m.fatal || m.ruleId?.startsWith("kui/")
-    )
+    const hits = await lintSnippet({ code: c.code })
     if (hits.length) {
       linted.add(where)
       for (const m of hits) {
@@ -711,9 +721,7 @@ for (const p of pending)
       }
       if (process.env.MANIFEST_DEBUG)
         for (const m of hits)
-          console.error(
-            `${where} ${c.name}:${m.line} ${m.ruleId ?? "구문"} ${m.message.split("\n")[0]}`
-          )
+          console.error(`${where} ${c.name}:${m.line} ${m.ruleId} ${m.message}`)
     }
   }
 const goodOf = new Map(
