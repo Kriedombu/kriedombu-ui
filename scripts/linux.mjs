@@ -8,6 +8,7 @@
 //   맥 node_modules를 걸지 않는다(네이티브 바이너리가 다름) · 비밀(.env · 토큰)을 넣지 않는다 — 실리는 것은 git 추적 파일뿐 ·
 //   이미지는 Playwright 공식(mcr.microsoft.com/playwright — 레포의 playwright 판과 같은 태그)
 // 볼륨은 레포(worktree) 경로마다 따로(kui-linux-<경로 sha256 앞 12자>) — 다른 worktree의 틀과 섞이지 않게.
+// LINUX_ARCH=amd64면 x86_64 이미지(맥 arm64에서는 에뮬레이션 — 느림 · 스팀덱과 같은 아키텍처)로 · 볼륨도 따로(-amd64).
 // 묶음 앱(KUI_PACK_DIR)은 볼륨 안 /work/pack · 시간대는 맥의 TZ(기본 Asia/Seoul — 맥 gate와 같은 조건, LINUX_TZ로 바꿈)
 import { execFileSync, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -20,7 +21,14 @@ const NODE = pkg.engines.node.match(/(\d+\.\d+\.\d+)/)[1]
 const PNPM = pkg.packageManager.replace(/^pnpm@/, "")
 const PW = pkg.devDependencies?.playwright ?? pkg.dependencies?.playwright
 const IMAGE = `mcr.microsoft.com/playwright:v${PW}-noble`
-const VOLUME = `kui-linux-${createHash("sha256").update(REPO).digest("hex").slice(0, 12)}`
+const ARCH = process.env.LINUX_ARCH ?? ""
+if (ARCH && !["amd64", "arm64"].includes(ARCH)) {
+  console.error(
+    `LINUX_ARCH ${ARCH} — amd64 · arm64 가운데 하나(비우면 맥과 같은 아키텍처)`
+  )
+  process.exit(2)
+}
+const VOLUME = `kui-linux-${createHash("sha256").update(REPO).digest("hex").slice(0, 12)}${ARCH ? `-${ARCH}` : ""}`
 const CPUS = process.env.LINUX_CPUS ?? "4"
 const MEM = process.env.LINUX_MEM ?? "5g"
 const TZ = process.env.LINUX_TZ ?? process.env.TZ ?? "Asia/Seoul"
@@ -61,6 +69,7 @@ function inContainer(
       "--rm",
       "--init",
       "--ipc=host",
+      ...(ARCH ? ["--platform", `linux/${ARCH}`] : []),
       `--cpus=${CPUS}`,
       `--memory=${MEM}`,
       "-v",
