@@ -1,0 +1,116 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "path": "dist/overlay/Tooltip.d.ts",
+  "import": "import { Tooltip } from \"kriedombu-ui\"",
+  "summary": "짧은 설명이나 잘린 글의 전체 — 아이콘 버튼 이름 · 접힌 메뉴",
+  "avoid": "꼭 읽어야 하는 글은 도움말 글로 · 눌리는 것이 든 풀이는 Popover",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "tooltip",
+    "title": "툴팁"
+  },
+  "props": {
+    "content": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "보일 글"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactElement<{ \"aria-describedby\"?: string }>"
+      }
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "TooltipPlacement"
+      },
+      "defaultValue": {
+        "value": "\"top\""
+      },
+      "description": "자리 — top(기본) · bottom 등"
+    },
+    "offset": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "delay": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "200"
+      },
+      "description": "올린 뒤 나오기까지"
+    },
+    "describes": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "켜면 이름이 아니라 설명으로 읽힘"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "opensOnTouch": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Tooltip"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "tooltip--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, Tooltip } from \"kriedombu-ui\"\n\n<Tooltip content=\"이번 달에 남은 주문 한도입니다.\">\n  <Button variant=\"outline\">주문 한도</Button>\n</Tooltip>"
+    },
+    {
+      "id": "tooltip--2",
+      "name": "데모 앱 /parts/tooltip",
+      "snippet": "import { Tooltip } from \"kriedombu-ui\"\n\n<Tooltip\n  key={i}\n  content={`메뉴 ${i + 1}`}\n  delay={0}\n  placement=\"end\"\n  offset={8}\n  describes={false}\n  isDisabled={isOpen}\n>\n  <a href=\"#rail\" style={{ display: \"block\", minHeight: 40 }}>\n    메뉴 {i + 1}\n  </a>\n</Tooltip>"
+    },
+    {
+      "id": "tooltip--3",
+      "name": "데모 앱 /parts/tooltip",
+      "snippet": "import { Button, Tooltip } from \"kriedombu-ui\"\n\n<Tooltip content=\"이번 달에 남은 주문 한도입니다.\">\n  <Button variant=\"outline\" onPress={() => setN((x) => x + 1)}>\n    주문 한도\n  </Button>\n</Tooltip>"
+    }
+  ]
+}

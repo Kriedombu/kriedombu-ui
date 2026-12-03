@@ -1,0 +1,145 @@
+{
+  "id": "photo-manager",
+  "name": "PhotoManager",
+  "path": "dist/photo/PhotoManager.d.ts",
+  "import": "import { PhotoManager } from \"kriedombu-ui\"",
+  "summary": "어드민 상품 사진 — 업로드 · 순서 · 대표 · 변경 · 삭제(파일 저장은 앱)",
+  "avoid": "문서 파일은 FileField",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "photo-manager",
+    "title": "사진 관리"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "images": {
+      "required": true,
+      "tsType": {
+        "name": "readonly ManagedImage[]"
+      },
+      "description": "지금 사진 목록"
+    },
+    "cover": {
+      "required": true,
+      "tsType": {
+        "name": "string | null"
+      },
+      "description": "대표 사진 id"
+    },
+    "limit": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "5"
+      },
+      "description": "최대 장 수"
+    },
+    "accept": {
+      "required": false,
+      "tsType": {
+        "name": "readonly string[]"
+      },
+      "defaultValue": {
+        "value": "ACCEPT"
+      }
+    },
+    "acceptLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "emptyText": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "onUpload": {
+      "required": true,
+      "tsType": {
+        "name": "(file: File, options: { replace?: string }) => Promise<PhotoResult>"
+      },
+      "description": "파일 하나를 앱이 저장하고 결과를 돌려줌"
+    },
+    "onArrange": {
+      "required": true,
+      "tsType": {
+        "name": "(change: PhotoArrange) => Promise<PhotoResult>"
+      },
+      "description": "순서 · 대표 · 삭제를 앱이 저장"
+    },
+    "onReload": {
+      "required": true,
+      "tsType": {
+        "name": "() => Promise<unknown>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "photo-manager--1",
+      "name": "쓰는 법",
+      "snippet": "import { PhotoManager } from \"kriedombu-ui\"\n\n<PhotoManager label=\"상품 사진\" images={images} cover={cover} onUpload={upload} onArrange={arrange} onReload={reload} />"
+    },
+    {
+      "id": "photo-manager--2",
+      "name": "데모 앱 /parts/photo-manager",
+      "snippet": "import { PhotoManager } from \"kriedombu-ui\"\n\n<PhotoManager\n  label={props.label ?? \"이중골 택배 박스 A-12\"}\n  images={view.images}\n  cover={view.cover}\n  limit={limit}\n  accept={props.accept}\n  acceptLabel={props.acceptLabel}\n  emptyText={props.emptyText}\n  onUpload={onUpload}\n  onArrange={onArrange}\n  onReload={onReload}\n/>"
+    },
+    {
+      "id": "photo-manager--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { PhotoManager } from \"kriedombu-ui\"\n\n<PhotoManager\n  label=\"상품 사진\"\n  title=\"사진\"\n  headingLevel={2}\n  images={images}\n  cover={cover}\n  limit={10}\n  accept={[\"image/jpeg\", \"image/png\"]}\n  acceptLabel=\"JPG · PNG\"\n  onUpload={(file, { replace }) => upload(file, replace)}\n  onArrange={arrange}\n  onReload={reload}\n/>"
+    }
+  ]
+}

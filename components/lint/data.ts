@@ -13,3 +13,10 @@ export const KUI_SURFACES: Readonly<Record<string, string>> = NAMES.surfaces
 export const KUI_SURFACE_NAMES: ReadonlySet<string> = new Set(
   Object.keys(NAMES.surfaces)
 )
+/** 자리 규칙(조립 필드 allowedIn · mustNotContain을 자리 이름으로 편 것) — 렌더 검사 ⑤ */
+export const KUI_PLACEMENT: Readonly<
+  Record<
+    string,
+    { names: string[]; allowedIn: string[]; mustNotContain: string[] }
+  >
+> = NAMES.placement

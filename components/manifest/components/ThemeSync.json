@@ -1,0 +1,44 @@
+{
+  "id": "theme-sync",
+  "name": "ThemeSync",
+  "path": "dist/behavior/use-theme.d.ts",
+  "import": "import { ThemeSync } from \"kriedombu-ui\"",
+  "summary": "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
+  "avoid": "화면의 모드 버튼은 ThemeToggle · ThemeMenu(이 훅의 값을 씀)",
+  "description": "그린 뒤 다시 붙이고 바뀔 때마다 붙인다",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "theme-mode",
+    "title": "화면 모드 저장",
+    "of": "ThemeConfigProvider"
+  },
+  "props": {},
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "theme-sync--1",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { ThemeScript, ThemeSync } from \"kriedombu-ui\"\n\n// 테마 설정 공급자를 쓰지 않는 앱 — 다른 탭 · 기기 설정의 모드를 따라간다(공급자 안에는 이미 있다)\n<html lang=\"ko\" suppressHydrationWarning>\n  <head>\n    <ThemeScript />\n  </head>\n  <body>\n    <ThemeSync />\n    {children}\n  </body>\n</html>"
+    },
+    {
+      "id": "theme-sync--2",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { AriaRouter, ThemeSync } from \"kriedombu-ui\"\n\n// Next가 아닌 앱의 뿌리 — 기본 저장 이름(theme)을 쓰면 테마 설정 공급자 없이 이것 하나\n<AriaRouter navigate={navigate}>\n  <ThemeSync />\n  {children}\n</AriaRouter>"
+    },
+    {
+      "id": "theme-sync--3",
+      "name": "쓰는 법 덧토막 3",
+      "snippet": "import { ThemeSync } from \"kriedombu-ui\"\n\n// 기본 설정(저장 이름 theme)으로 모드를 맞춘다 — 설정을 바꾸면 테마 설정 공급자\n<body>\n  {children}\n  <ThemeSync />\n</body>"
+    }
+  ]
+}

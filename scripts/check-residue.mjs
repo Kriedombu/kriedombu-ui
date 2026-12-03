@@ -97,17 +97,22 @@ for (const f of ["app", "components"]
 //    대장 = app/(sample)/_sample/registry.ts의 SCREENS(첫 화면 목차 · 검토 막대 · 공통 시험이 읽는 표). 셸은 프로젝트에 남는 것이라
 //    견본 앱은 80 · 81 · 82의 뼈대로 그린다
 //    가. 대장 줄의 주소(path · steps)마다 견본 화면 파일(page.tsx)이 있다
-//    나. 견본 화면 파일(app/(sample)/screens/**/page.tsx)마다 대장 줄이 있다 — 대장 밖 화면은 목차 · 시험에 잡히지 않는다
+//    나. 견본 화면 파일(app/(sample)/screens/**/page.tsx · 황금 페이지 app/golden/**/page.tsx — D10 ⑤)마다 대장 줄이 있다 — 대장 밖 화면은 목차 · 시험에 잡히지 않는다
 //    다. 대장 줄마다 시험 파일(tests/screens/<slug>.mjs)이 있다
 //    라. 셸 — 웹 견본 레이아웃은 WebShell(틀 SiteFrame — 80 StickyHeader · 82 Footer), 어드민은 AdminShell(틀 AdminFrame — 81 SideNav),
 //       셸 없는 화면은 틀 PlainFrame으로 그린다(D10 ④ — 셸 뼈대는 패키지 templates 층의 틀이 쥔다)
 const SCREEN_REG = "app/(sample)/_sample/registry.ts"
 const SCREEN_DIR = "app/(sample)/screens"
+// 화면 파일을 찾는 자리와 그 주소의 뿌리 — 황금 페이지(D10 ⑤)는 견본 셸 밖 /golden/<slug>(패키지 golden/*.tsx를 그 셸 틀 안에 그림)
+const SCREEN_ROOTS = [
+  [SCREEN_DIR, "app/(sample)"],
+  ["app/golden", "app"],
+]
 // 파일 → 주소 꼴(경로 묶음 「(…)」은 주소에 없고, [이름]은 한 칸)
-const routeOf = (f) =>
+const routeOf = (f, base) =>
   "/" +
   path
-    .relative("app/(sample)", path.dirname(f))
+    .relative(base, path.dirname(f))
     .split(path.sep)
     .filter((s) => !/^\(.+\)$/.test(s))
     .join("/")
@@ -142,9 +147,11 @@ else {
       .map((u) => u.split(/[?#]/)[0]),
   }))
   if (!rows.length) failures.push(`견본 화면 대장에 줄이 없다 — ${SCREEN_REG}`)
-  const pages = walk(SCREEN_DIR)
-    .filter((f) => path.basename(f) === "page.tsx")
-    .map((f) => ({ f, re: routeRe(routeOf(f)) }))
+  const pages = SCREEN_ROOTS.flatMap(([dir, base]) =>
+    walk(dir)
+      .filter((f) => path.basename(f) === "page.tsx")
+      .map((f) => ({ f, re: routeRe(routeOf(f, base)) }))
+  )
   for (const r of rows) {
     if (!r.slug || !r.urls.length) {
       failures.push(
@@ -155,7 +162,7 @@ else {
     for (const u of r.urls)
       if (!pages.some((p) => p.re.test(u)))
         failures.push(
-          `견본 화면 대장 ${r.slug}의 주소 ${u}에 화면 파일이 없다 — ${SCREEN_DIR}/…/page.tsx`
+          `견본 화면 대장 ${r.slug}의 주소 ${u}에 화면 파일이 없다 — ${SCREEN_ROOTS.map(([d]) => d).join(" · ")}/…/page.tsx`
         )
     if (!existsSync(`tests/screens/${r.slug}.mjs`))
       failures.push(

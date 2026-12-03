@@ -12,7 +12,8 @@ export type ScreenEntry = {
   path: string
   /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 견본 화면 파일마다 대장 줄을 찾을 때 함께 본다 */
   steps?: string[]
-  group: "견본 화면" | "화면 틀"
+  /** 황금 페이지(D10 ⑤) — 틀마다 실제 내용을 넣은 한 장 · 파일은 golden/<slug>.tsx(패키지에 실림) · 대장 golden/golden.json */
+  group: "견본 화면" | "화면 틀" | "황금 페이지"
   layer: LayerName
 }
 
@@ -129,5 +130,61 @@ export const SCREENS: ScreenEntry[] = [
     path: "/screens/admin/reports",
     group: "화면 틀",
     layer: "템플릿",
+  },
+  {
+    no: "황금1",
+    slug: "golden-list-page",
+    title: "황금 페이지 ListPage(상품 목록)",
+    path: "/golden/list-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금2",
+    slug: "golden-form-page",
+    title: "황금 페이지 FormPage(주문서)",
+    path: "/golden/form-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금3",
+    slug: "golden-detail-page",
+    title: "황금 페이지 DetailPage(주문 상세)",
+    path: "/golden/detail-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금4",
+    slug: "golden-overview-page",
+    title: "황금 페이지 OverviewPage(대시보드)",
+    path: "/golden/overview-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금5",
+    slug: "golden-list-detail-page",
+    title: "황금 페이지 ListDetailPage(신청서 검토)",
+    path: "/golden/list-detail-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금6",
+    slug: "golden-document-page",
+    title: "황금 페이지 DocumentPage(계약서 검토)",
+    path: "/golden/document-page",
+    group: "황금 페이지",
+    layer: "페이지",
+  },
+  {
+    no: "황금7",
+    slug: "golden-focus-page",
+    title: "황금 페이지 FocusPage(로그인)",
+    path: "/golden/focus-page",
+    group: "황금 페이지",
+    layer: "페이지",
   },
 ]

@@ -1,0 +1,125 @@
+{
+  "id": "input-group",
+  "name": "InputGroup",
+  "path": "dist/input/InputGroup.d.ts",
+  "import": "import { InputGroup } from \"kriedombu-ui\"",
+  "summary": "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
+  "avoid": "검색 칸은 SearchField · 우편번호 버튼은 AddressFields",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "input-group",
+    "title": "입력 앞뒤 붙임"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "prefix": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "칸 앞 글"
+    },
+    "suffix": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "칸 뒤 글 · 버튼"
+    },
+    "prefixId": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "suffixId": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "inputRef": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLInputElement>"
+      }
+    },
+    "inputLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isNumeric": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "수 칸 — 오른쪽 정렬"
+    },
+    "hasLine": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "input-group--1",
+      "name": "데모 앱 /parts/input-group",
+      "snippet": "import { InputGroup } from \"kriedombu-ui\"\n\n<InputGroup prefix=\"앞\" suffix=\"뒤\" inputLabel=\"상자 안 입력\" />"
+    },
+    {
+      "id": "input-group--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { InputGroup } from \"kriedombu-ui\"\n\n<InputGroup suffix=\"원\" inputLabel=\"최소 주문 금액\" isNumeric placeholder=\"0\" />"
+    },
+    {
+      "id": "input-group--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { Button, InputGroup } from \"kriedombu-ui\"\n\n<InputGroup prefix=\"@\" inputLabel=\"아이디\" suffix={<Button variant=\"outline\">중복 확인</Button>} />"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "save-toggle",
+  "name": "SaveToggle",
+  "path": "dist/button/SaveToggle.d.ts",
+  "import": "import { SaveToggle } from \"kriedombu-ui\"",
+  "summary": "상세와 카드에서 이 상품을 찜하거나 찜을 풀 때",
+  "avoid": "일반 켜고 끄기는 ToggleButton",
+  "description": "찜 — 보이는 글과 이름은 「찜하기」 그대로, 하트와 aria-pressed로 알린다(05 10-8)",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "save-toggle",
+    "title": "찜 토글"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "찜함(조절됨)"
+    },
+    "defaultSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isSelected: boolean) => void"
+      },
+      "description": "누를 때 — 앱이 저장"
+    },
+    "itemLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "상품 이름 — 읽는 이름에 붙음"
+    },
+    "isGuest": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "로그인 전 — 누르면 안내(guestNotice)"
+    },
+    "guestNotice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "저장 중"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "save-toggle--1",
+      "name": "쓰는 법",
+      "snippet": "import { SaveToggle } from \"kriedombu-ui\"\n\n<SaveToggle itemLabel=\"준마이 긴조 720ml\" isSelected={saved} onChange={toggleSave} />"
+    },
+    {
+      "id": "save-toggle--2",
+      "name": "데모 앱 /parts/save-toggle",
+      "snippet": "import { SaveToggle } from \"kriedombu-ui\"\n\n<SaveToggle onChange={(v) => setLog((l) => [...l, String(v)])} />"
+    },
+    {
+      "id": "save-toggle--3",
+      "name": "데모 앱 /parts/save-toggle",
+      "snippet": "import { SaveToggle } from \"kriedombu-ui\"\n\n<SaveToggle defaultSelected />"
+    }
+  ]
+}

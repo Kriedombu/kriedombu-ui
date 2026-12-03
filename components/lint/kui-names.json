@@ -568,5 +568,153 @@
     "ProductCard": "product-card",
     "StatTiles": "stat-tiles",
     "SummaryPanel": "summary-panel"
+  },
+  "placement": {
+    "shell": {
+      "names": [
+        "AdminFrame",
+        "SiteFrame"
+      ],
+      "allowedIn": [],
+      "mustNotContain": [
+        "plain-frame",
+        "shell"
+      ]
+    },
+    "detail-page": {
+      "names": [
+        "DetailPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "document-page": {
+      "names": [
+        "DocumentPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "focus-page": {
+      "names": [
+        "FocusPage"
+      ],
+      "allowedIn": [
+        "plain-frame"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "form-page": {
+      "names": [
+        "FormPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "list-detail-page": {
+      "names": [
+        "ListDetailPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "list-page": {
+      "names": [
+        "ListPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "overview-page": {
+      "names": [
+        "OverviewPage"
+      ],
+      "allowedIn": [
+        "plain-frame",
+        "shell"
+      ],
+      "mustNotContain": [
+        "detail-page",
+        "document-page",
+        "focus-page",
+        "form-page",
+        "list-detail-page",
+        "list-page",
+        "overview-page"
+      ]
+    },
+    "plain-frame": {
+      "names": [
+        "PlainFrame"
+      ],
+      "allowedIn": [],
+      "mustNotContain": [
+        "plain-frame",
+        "shell"
+      ]
+    }
   }
 }

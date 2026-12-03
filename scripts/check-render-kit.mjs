@@ -1,7 +1,8 @@
 // 렌더 검사 도우미 시험(D10 ② — kriedombu-ui/testing checkRender · bin `render`)
 //  가. 고정 쪽(서버 없이 — 쪽 가로채기로 HTML · 글꼴을 줌): 깨끗한 쪽 0 · 위반 하나를 넣으면 그 갈래만(표면 안 표면 kui · 손 카드 /
 //      모서리 둘 / 주 동작 셋 · 대화 창 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 표면이 아닌 것(aside-panel · error-state page ·
-//      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음
+//      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음 · 자리 규칙(D10 ⑤ 조립 필드 allowedIn · mustNotContain — 셸 밖 페이지 틀 ·
+//      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과)
 //  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
 //  다. 견본 화면(견본 대장 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
 //      kui가 그린 쪽에서 헛경보가 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
@@ -121,6 +122,25 @@ const CASES = [
         `<div role="alertdialog" aria-label="지우기">${BTN(3)}</div>`
     ),
     [/주 동작 3개\(대화 창 2\(지우기\)\)/],
+  ],
+  [
+    "자리 — 셸 안 페이지 틀 · 셸 없는 틀 안 가운데 한 장은 통과(조립 필드 allowedIn)",
+    doc(
+      `<div data-slot="shell"><main><div data-slot="list-page">${PANEL()}</div></main></div>` +
+        `<main data-slot="plain-frame"><div data-slot="focus-page">${PANEL()}</div></main>`
+    ),
+    [],
+  ],
+  [
+    "자리 — 셸 밖 페이지 틀 · PlainFrame 밖 FocusPage · 틀 안 틀(조립 필드 allowedIn · mustNotContain)",
+    doc(
+      `<div data-slot="list-page">${PANEL()}</div>` +
+        `<div data-slot="shell"><div data-slot="focus-page"></div></div>` +
+        `<div data-slot="shell"><div data-slot="detail-page"><div data-slot="form-page"></div></div></div>`
+    ),
+    [
+      /자리 규칙 3 — DetailPage — 안에 form-page을 두지 않습니다\(1\) \/ FocusPage — plain-frame 안에 둡니다\(지금 밖\) \/ ListPage — plain-frame · shell 안에 둡니다\(지금 밖\)\./,
+    ],
   ],
   [
     "글꼴을 불러오지 못함",

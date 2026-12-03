@@ -1,0 +1,80 @@
+{
+  "id": "aspect-ratio",
+  "name": "AspectRatio",
+  "path": "dist/photo/AspectRatio.d.ts",
+  "import": "import { AspectRatio } from \"kriedombu-ui\"",
+  "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",
+  "avoid": "그 밖의 비율(지도 · 21:9 동영상)은 앱",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "aspect-ratio",
+    "title": "비율 틀"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "ratio": {
+      "required": false,
+      "tsType": {
+        "name": "PhotoRatio"
+      },
+      "description": "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9"
+    },
+    "radius": {
+      "required": false,
+      "tsType": {
+        "name": "\"card\" | \"photo\" | \"none\""
+      },
+      "description": "radius — 카드와 같게"
+    },
+    "role": {
+      "required": false,
+      "tsType": {
+        "name": "\"img\""
+      },
+      "description": "이미지면 img 역할"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "aspect-ratio--1",
+      "name": "쓰는 법",
+      "snippet": "import { AspectRatio } from \"kriedombu-ui\"\n\n<AspectRatio ratio=\"1:1\">{media}</AspectRatio>"
+    },
+    {
+      "id": "aspect-ratio--2",
+      "name": "데모 앱 /parts/aspect-ratio",
+      "snippet": "import { AspectRatio } from \"kriedombu-ui\"\n\n<AspectRatio radius={r}>\n  <span />\n</AspectRatio>"
+    },
+    {
+      "id": "aspect-ratio--3",
+      "name": "데모 앱 /parts/aspect-ratio",
+      "snippet": "import { AspectRatio } from \"kriedombu-ui\"\n\n<AspectRatio>\n  <p style={{ margin: 0, padding: 8 }}>\n    {KO60} {KO60} {KO60} {KO60} {KO60}\n  </p>\n</AspectRatio>"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "copy-provider",
+  "name": "CopyProvider",
+  "path": "dist/copy/copy-context.d.ts",
+  "import": "import { CopyProvider } from \"kriedombu-ui\"",
+  "summary": "글을 통째로 바꾼다",
+  "description": "글을 통째로 바꾼다 — 함수 값이 있어 앱의 클라이언트 파일에서 쓴다",
+  "jsDocTags": {},
+  "layer": null,
+  "layerEn": null,
+  "part": null,
+  "props": {
+    "copy": {
+      "required": true,
+      "tsType": {
+        "name": "CopyOverrides"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "copy-provider--1",
+      "name": "README 토막 6",
+      "snippet": "import { CopyProvider, mergeCopy } from \"kriedombu-ui\"\n\nconst COPY = { copy: { label: \"복사하기\" } }\n\n<CopyProvider copy={COPY}>{children}</CopyProvider>\nconst full = mergeCopy(COPY)"
+    },
+    {
+      "id": "copy-provider--2",
+      "name": "데모 앱 /parts/num",
+      "snippet": "import { CopyProvider, EmptyValue, Num } from \"kriedombu-ui\"\n\n<div>\n  <Num>0</Num>\n  <span>해당 없음</span>\n  <EmptyValue label=\"입금일 없음\" />\n  <CopyProvider copy={{ empty: { value: \"No value\" } }}>\n    <EmptyValue />\n  </CopyProvider>\n</div>"
+    },
+    {
+      "id": "copy-provider--3",
+      "name": "데모 앱 루트 providers",
+      "snippet": "import { CopyProvider, LeaveGuard } from \"kriedombu-ui\"\n\n<CopyProvider copy={isAdmin ? { leave: ADMIN_LEAVE } : {}}>\n  <LeaveGuard navigate={navigate} />\n</CopyProvider>"
+    }
+  ]
+}

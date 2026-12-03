@@ -1,6 +1,6 @@
 // 73 Meter — 명세 50의 시험 줄 · UC-73
 import { axe } from "../axe.mjs"
-import { K } from "../lib.mjs"
+import { K, holdTransition } from "../lib.mjs"
 
 const meter = (t, id) =>
   t.$(`@${id}`).evaluate((el) => ({
@@ -201,8 +201,14 @@ export default [
           )
           await t.open()
           t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음은 바로")
-          await t.$("@add").click()
-          await t.frames(5)
+          // 움직임 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 틀 뒤 읽으면 누름부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
+          // 시각에 매인다(79 stepper와 같은 꼴 · 2026-12-04 훑기 — tests/lib.mjs holdTransition)
+          const [add] = await holdTransition(t.page, {
+            target: '[data-testid="seats"] .kui-progress-fill',
+            prop: "width",
+            steps: [{ press: '[data-testid="add"]', at: 0.02 }],
+          })
+          t.eq(add.n, 1, "전환 하나")
           const mid = await shareNow(t, "seats")
           t.ok(mid >= 23.33 && mid < 26.67 - 0.3, `옛 값과 새 값 사이(${mid})`)
         },

@@ -1,0 +1,69 @@
+{
+  "id": "link-tiles",
+  "name": "LinkTiles",
+  "path": "dist/card/LinkCard.d.ts",
+  "import": "import { LinkTiles } from \"kriedombu-ui\"",
+  "summary": "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 그룹",
+  "avoid": "안에 버튼이 있으면 Panel · 상품은 ProductCard · 선택은 ChoiceCard",
+  "description": "분류 타일 격자 — 4열, 부모 760 이상 8열, 사이 8",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "link-card",
+    "title": "누르는 카드 · 분류 타일"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [
+      "카드"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "link-tiles--1",
+      "name": "데모 앱 /parts/link-card",
+      "snippet": "import { LinkTiles } from \"kriedombu-ui\"\n\n<LinkTiles aria-label={label}>\n  <>{/* … */}</>\n</LinkTiles>"
+    },
+    {
+      "id": "link-tiles--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { LinkCard, LinkTiles } from \"kriedombu-ui\"\n\n<LinkTiles aria-label=\"분류\">\n  <LinkCard layout=\"tile\" href=\"/products?cat=box\" title=\"박스\" />\n  <LinkCard layout=\"tile\" href=\"/products?cat=tape\" title=\"테이프\" />\n  <LinkCard layout=\"tile\" href=\"/products?cat=bag\" title=\"봉투\" />\n</LinkTiles>"
+    },
+    {
+      "id": "link-tiles--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { LinkCard, LinkTiles } from \"kriedombu-ui\"\n\n<LinkTiles aria-label=\"자주 찾는 분류\">\n  {categories.map((c: Category) => (\n    <LinkCard key={c.id} layout=\"tile\" href={`/products?cat=${c.id}`} title={c.name} />\n  ))}\n</LinkTiles>"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mark",
+  "name": "Mark",
+  "path": "dist/status/Mark.d.ts",
+  "import": "import { Mark } from \"kriedombu-ui\"",
+  "summary": "Mark — 되고 안 됨을 아이콘 + 글로(권한 표) · DueText — 기한까지 남은 때",
+  "avoid": "여러 상태는 StatusBadge",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "mark",
+    "title": "됨/안 됨 · 남은 날"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isOn": {
+      "required": true,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "됨 · 안 됨"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "mark--1",
+      "name": "쓰는 법",
+      "snippet": "import { DueText, Mark } from \"kriedombu-ui\"\n\n<Mark isOn>주문 승인</Mark>\n<DueText text=\"입금 기한 오늘\" tone=\"today\" />"
+    },
+    {
+      "id": "mark--2",
+      "name": "데모 앱 /parts/mark",
+      "snippet": "import { Mark } from \"kriedombu-ui\"\n\n<Mark isOn />"
+    },
+    {
+      "id": "mark--3",
+      "name": "데모 앱 /parts/mark",
+      "snippet": "import { Mark } from \"kriedombu-ui\"\n\n<Mark isOn={false} />"
+    }
+  ]
+}

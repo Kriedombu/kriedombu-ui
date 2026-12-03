@@ -1,0 +1,72 @@
+{
+  "id": "filter-bar",
+  "name": "FilterBar",
+  "path": "dist/choice/FilterBar.d.ts",
+  "import": "import { FilterBar } from \"kriedombu-ui\"",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
+  "description": "서버 컴포넌트에서도 그린다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "filter",
+    "title": "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "sort": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "도구 줄 오른쪽 정렬 자리"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "filter-bar--1",
+      "name": "쓰는 법",
+      "snippet": "import { FilterBar, FilterPick, SortMenu } from \"kriedombu-ui\"\n\n<FilterBar label=\"주문 필터\" sort={<SortMenu options={SORTS} />}>\n  <FilterPick label=\"상태\" options={STATES} value={state} onChange={setState} />\n</FilterBar>"
+    },
+    {
+      "id": "filter-bar--2",
+      "name": "데모 앱 /parts/filter",
+      "snippet": "import { FilterBar, SortMenu } from \"kriedombu-ui\"\n\n<FilterBar\n  label=\"주문 필터\"\n  sort={\n    <SortMenu\n      options={SORTS}\n      value={sort}\n      onChange={(v) => nav.set({ sort: v })}\n    />\n  }\n>\n  <>{/* … */}</>\n</FilterBar>"
+    },
+    {
+      "id": "filter-bar--3",
+      "name": "샘플 화면 (web)/products",
+      "snippet": "import { FilterBar, FilterPick } from \"kriedombu-ui\"\nimport { ListPending } from \"kriedombu-ui/app/next\"\n\n<FilterBar label={c.filterLabel} sort={sortMenu}>\n  {search}\n  <FilterPick\n    label={c.catTitle}\n    options={CATS.map((k) => ({ value: k, label: c.cats[k] }))}\n    value={cat || null}\n    onChange={(v) => nav.set({ cat: v })}\n  />\n  <FilterPick\n    label={c.showTitle}\n    options={[{ value: \"1\", label: c.inStock }]}\n    value={stock ? \"1\" : null}\n    onChange={(v) => nav.set({ stock: v })}\n  />\n  <ListPending />\n</FilterBar>"
+    }
+  ]
+}

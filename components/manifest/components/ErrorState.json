@@ -1,0 +1,154 @@
+{
+  "id": "error-state",
+  "name": "ErrorState",
+  "path": "dist/notice/ErrorState.d.ts",
+  "import": "import { ErrorState } from \"kriedombu-ui\"",
+  "summary": "조회 실패 · 없는 화면 · 권한 없음을 알리고 길을 줄 때 — 화면 전체 · 카드 안",
+  "avoid": "폼 거절은 Alert · 빈 목록은 EmptyState",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "error-state",
+    "title": "오류 · 없음 · 권한 화면"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"page\" | \"block\""
+      },
+      "defaultValue": {
+        "value": "\"block\""
+      },
+      "description": "page(화면 전체) · block(카드 안)"
+    },
+    "code": {
+      "required": false,
+      "tsType": {
+        "name": "string | number"
+      },
+      "description": "404 · 403 · 500 — 글이 정해짐"
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "actions": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "onRetry": {
+      "required": false,
+      "tsType": {
+        "name": "() => void | Promise<unknown>"
+      },
+      "description": "다시 시도 버튼을 붙임"
+    },
+    "retryLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "retryIconPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"end\""
+      },
+      "description": "다시 시도 화살표의 자리 — start · end"
+    },
+    "level": {
+      "required": false,
+      "tsType": {
+        "name": "1 | 2 | 3 | 4 | 5 | 6"
+      },
+      "defaultValue": {
+        "value": "variant === \"page\" ? 1 : 2"
+      }
+    },
+    "live": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "overline": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "inShell": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [
+      "안내"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "notSurface": {
+    "variant": "page"
+  },
+  "stories": [
+    {
+      "id": "error-state--1",
+      "name": "쓰는 법",
+      "snippet": "import { ErrorState } from \"kriedombu-ui\"\n\n<ErrorState variant=\"block\" onRetry={reload} />"
+    },
+    {
+      "id": "error-state--2",
+      "name": "데모 앱 /parts/error-state",
+      "snippet": "import { BackButton, ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={404}\n  actions={\n    <>\n      <BackButton variant=\"outline\" fallbackHref=\"/\" />\n      <ButtonLink href=\"/\">{copy.errorState.home}</ButtonLink>\n    </>\n  }\n/>"
+    },
+    {
+      "id": "error-state--3",
+      "name": "데모 앱 /parts/error-state",
+      "snippet": "import { ButtonLink, ErrorState } from \"kriedombu-ui\"\n\n<ErrorState\n  variant=\"page\"\n  code={403}\n  actions={<ButtonLink href=\"/\">{copy.errorState.home}</ButtonLink>}\n/>"
+    }
+  ]
+}

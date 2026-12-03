@@ -1,0 +1,84 @@
+{
+  "id": "detail-row",
+  "name": "DetailRow",
+  "path": "dist/table/DetailList.d.ts",
+  "import": "import { DetailRow } from \"kriedombu-ui\"",
+  "summary": "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 패널 안의 정보",
+  "avoid": "금액 합계는 TotalsList · 고치는 값은 EditableSection · 열 견줌은 DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "detail-list",
+    "title": "이름 - 값 목록"
+  },
+  "props": {
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "값 옆 버튼(복사 · 수정)"
+    },
+    "isPrintHidden": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "detail-row--1",
+      "name": "데모 앱 /parts/detail-list",
+      "snippet": "import { DetailRow } from \"kriedombu-ui\"\n\n<DetailRow label=\"담당자\" value={null} />"
+    },
+    {
+      "id": "detail-row--2",
+      "name": "데모 앱 /parts/detail-list",
+      "snippet": "import { DetailRow } from \"kriedombu-ui\"\n\n<DetailRow label=\"부서\" value={undefined} />"
+    },
+    {
+      "id": "detail-row--3",
+      "name": "데모 앱 /parts/detail-list",
+      "snippet": "import { DetailRow } from \"kriedombu-ui\"\n\n<DetailRow label=\"메모\" value=\"\" />"
+    }
+  ]
+}

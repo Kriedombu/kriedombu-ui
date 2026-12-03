@@ -7,6 +7,10 @@ import { usePathname, useSearchParams } from "next/navigation"
 
 import { NavLocation } from "../nav/current.ts"
 
+/**
+ * 셸(레이아웃)을 감싸 지금 위치를 Next 이동에 잇는다(usePathname · useSearchParams) — 셸 틀의 지금 메뉴 표시가 화면 이동을 따라간다.
+ * useSearchParams를 쓰므로 정적으로 미리 그리는 경로에서는 Suspense 경계 안에 둔다(없으면 next build가 실패한다 — missing-suspense-with-csr-bailout)
+ */
 export function NextNavLocation({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const search = useSearchParams().toString()

@@ -5,11 +5,14 @@
 //   roles       계약 x-kui-tokens.roles.names(색 역할)
 //   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 덮기 검사 라 · 마
 //   surfaces    표면 부품 → 뿌리 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
+//   placement   조립 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 자리 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
+//               무리 @frame · @page는 원소의 자리로, @templates(앱 코드가 그리지 않음 — 린트 몫) · @surface(표면 겹침 — ①이 따로 셈)는 뺀다
 // 검사: REPLACES · NOT_SURFACE · PLAIN_PARTS의 이름이 계약에 있다(없는 이름을 안내하지 않게)
 // 사용: pnpm lint-data(다시 씀) · pnpm check:kit의 첫 줄 `node scripts/lint-data.mjs --check`(어긋나면 1)
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
+import { ASSEMBLY_FIELDS } from "../components/lint/assembly-fields.ts"
 import {
   NOT_SURFACE,
   PLAIN_PARTS,
@@ -55,6 +58,51 @@ for (const [h, targets] of Object.entries(REPLACES))
 for (const n of [...Object.keys(NOT_SURFACE), ...PLAIN_PARTS])
   if (!all.has(n)) fail.push(`${n}이 계약에 없다(NOT_SURFACE · PLAIN_PARTS)`)
 
+// placement — 부품 이름 · 무리 → 자리 이름
+const slotOfPart = (n) => ASSEMBLY_FIELDS[n]?.slot ?? slotOf(n)
+const groupMembers = (g) =>
+  Object.entries(ASSEMBLY_FIELDS)
+    .filter(([, f]) => `@${f.template}` === g)
+    .map(([n]) => n)
+const toSlots = (list, who) =>
+  [
+    ...new Set(
+      (list ?? [])
+        .filter((x) => x !== "@templates" && x !== "@surface")
+        .flatMap((x) => {
+          const names = x.startsWith("@") ? groupMembers(x) : [x]
+          if (!names.length) fail.push(`${who} — 무리 ${x}에 원소가 없다`)
+          for (const n of names)
+            if (!all.has(n)) fail.push(`${who} — ${n}이 계약에 없다`)
+          return names.map(slotOfPart)
+        })
+    ),
+  ].sort()
+const placement = {}
+for (const [n, f] of Object.entries(ASSEMBLY_FIELDS).sort(([a], [b]) =>
+  a < b ? -1 : 1
+)) {
+  const allowedIn = toSlots(f.allowedIn, `${n} allowedIn`)
+  const mustNotContain = toSlots(f.mustNotContain, `${n} mustNotContain`)
+  if (!allowedIn.length && !mustNotContain.length) continue
+  const s = slotOfPart(n)
+  if (!slots.has(s))
+    fail.push(`조립 필드 ${n}의 자리 이름 ${s}가 components/에 없다`)
+  for (const x of [...allowedIn, ...mustNotContain])
+    if (!slots.has(x))
+      fail.push(`조립 필드 ${n} — 자리 이름 ${x}가 components/에 없다`)
+  const row = (placement[s] ??= {
+    names: [],
+    allowedIn: [],
+    mustNotContain: [],
+  })
+  row.names.push(n)
+  row.allowedIn = [...new Set([...row.allowedIn, ...allowedIn])].sort()
+  row.mustNotContain = [
+    ...new Set([...row.mustNotContain, ...mustNotContain]),
+  ].sort()
+}
+
 const json = {
   $comment:
     "만들어진 파일 — pnpm lint-data(계약 contract/openapi.yaml · components/의 data-slot). 손으로 고치지 않는다",
@@ -62,6 +110,7 @@ const json = {
   roles: [...roles()].sort(),
   slots: [...slots].sort(),
   surfaces,
+  placement,
 }
 const text = JSON.stringify(json, null, 2) + "\n"
 if (process.argv.includes("--check")) {
@@ -80,5 +129,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 표면 ${Object.keys(surfaces).length}`
+  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 표면 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
 )

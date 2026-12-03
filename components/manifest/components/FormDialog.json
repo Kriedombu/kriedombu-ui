@@ -1,0 +1,177 @@
+{
+  "id": "form-dialog",
+  "name": "FormDialog",
+  "path": "dist/overlay/FormDialog.d.ts",
+  "import": "import { FormDialog } from \"kriedombu-ui\"",
+  "summary": "다이얼로그 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+  "avoid": "칸이 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
+  "description": "입력 창 · 안내 창(kind=\"info\")",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "form-dialog",
+    "title": "입력 다이얼로그 · 안내 다이얼로그"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "trigger": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "다이얼로그를 여는 버튼"
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "footer": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "끝 버튼 그룹을 바꿀 때"
+    },
+    "returnFocus": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      }
+    },
+    "kind": {
+      "required": false,
+      "tsType": {
+        "name": "\"form\" | \"info\""
+      },
+      "description": "form(기본) · info(읽기만)"
+    },
+    "onSubmit": {
+      "required": true,
+      "tsType": {
+        "name": "(e: FormEvent<HTMLFormElement>) => void | Promise<unknown>"
+      },
+      "description": "저장할 때 — 오류면 다이얼로그가 남음",
+      "only": "kind=form"
+    },
+    "isDirty": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "only": "kind=form"
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "only": "kind=form"
+    },
+    "pendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "only": "kind=form"
+    },
+    "spinnerPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "SpinnerPlacement"
+      },
+      "only": "kind=form"
+    },
+    "submitLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "only": "kind=form"
+    },
+    "cancel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "only": "kind=form"
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"primary\" | \"danger\""
+      },
+      "only": "kind=form"
+    },
+    "error": {
+      "required": false,
+      "tsType": {
+        "name": "DialogError | null"
+      },
+      "only": "kind=form"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Modal",
+      "useOverlayState"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "form-dialog--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, Field, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog trigger={<Button variant=\"outline\">담당자 수정</Button>} title=\"담당자 정보\" onSubmit={save}>\n  <Field label=\"이름\" name=\"name\" />\n</FormDialog>"
+    },
+    {
+      "id": "form-dialog--2",
+      "name": "데모 앱 /parts/form-dialog",
+      "snippet": "import { FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  isOpen={isOpen}\n  onOpenChange={setOpen}\n  title=\"바깥에서 연 입력 창\"\n  onSubmit={() => {}}\n>\n  <>{/* … */}</>\n</FormDialog>"
+    },
+    {
+      "id": "form-dialog--3",
+      "name": "데모 앱 /parts/form-dialog",
+      "snippet": "import { Button, FormDialog } from \"kriedombu-ui\"\n\n<FormDialog\n  kind=\"info\"\n  trigger={<Button variant=\"outline\">배송비 기준 보기</Button>}\n  title=\"배송비 기준\"\n>\n  30만 원이 넘으면 배송비가 없습니다. 도서 산간은 따로 안내합니다.\n</FormDialog>"
+    }
+  ]
+}

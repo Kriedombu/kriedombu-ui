@@ -1,0 +1,81 @@
+{
+  "id": "section-head",
+  "name": "SectionHead",
+  "path": "dist/text/PageHead.d.ts",
+  "import": "import { SectionHead } from \"kriedombu-ui\"",
+  "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+  "avoid": "패널 안 제목만이면 Panel title",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "page-head",
+    "title": "제목 · 섹션 헤더"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "level": {
+      "required": false,
+      "tsType": {
+        "name": "TitleLevel"
+      },
+      "defaultValue": {
+        "value": "2"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "섹션 제목 오른쪽 동작"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "section-head--1",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { SectionHead } from \"kriedombu-ui\"\n\n<SectionHead\n  title=\"로그인\"\n  level={1}\n  description=\"관리자 계정으로 들어갑니다.\"\n/>"
+    },
+    {
+      "id": "section-head--2",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { SectionHead } from \"kriedombu-ui\"\n\n<SectionHead title={current.no} description={current.kind} />"
+    },
+    {
+      "id": "section-head--3",
+      "name": "데모 앱 /parts/page-head",
+      "snippet": "import { SectionHead, TextLink } from \"kriedombu-ui\"\n\n<SectionHead\n  title=\"최근 주문\"\n  description=\"지난 7일\"\n  action={\n    <TextLink href=\"/parts/page-head?more=1\" isStandalone>\n      더 보기\n    </TextLink>\n  }\n/>"
+    }
+  ]
+}

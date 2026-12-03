@@ -1,0 +1,60 @@
+{
+  "$comment": "황금 페이지 대장(D10 ⑤) — 틀 10마다 실제 내용을 넣은 한 장. 페이지 틀 일곱은 /golden/<slug>에서 그 셸 틀(frame) 안에 그려지고, 셸 틀 셋은 그 셸을 쓰는 첫 페이지가 황금 페이지다. 파일은 패키지에 dist/golden/<slug>.tsx로 실린다. 검사: pnpm check:manifest(대장 ↔ 파일 ↔ 견본 화면 대장 ↔ 경로 지도) · 시험 tests/screens/golden-*.mjs(틀 · main · h1 · 렌더 검사 checkRender 위반 0 · 폭 넷 · 자바스크립트 끔).",
+  "pages": [
+    {
+      "slug": "list-page",
+      "template": "ListPage",
+      "frame": "SiteFrame",
+      "title": "상품 목록"
+    },
+    {
+      "slug": "form-page",
+      "template": "FormPage",
+      "frame": "SiteFrame",
+      "title": "주문서"
+    },
+    {
+      "slug": "detail-page",
+      "template": "DetailPage",
+      "frame": "AdminFrame",
+      "title": "주문 상세"
+    },
+    {
+      "slug": "overview-page",
+      "template": "OverviewPage",
+      "frame": "AdminFrame",
+      "title": "대시보드"
+    },
+    {
+      "slug": "list-detail-page",
+      "template": "ListDetailPage",
+      "frame": "AdminFrame",
+      "title": "신청서 검토"
+    },
+    {
+      "slug": "document-page",
+      "template": "DocumentPage",
+      "frame": "AdminFrame",
+      "title": "계약서 검토"
+    },
+    {
+      "slug": "focus-page",
+      "template": "FocusPage",
+      "frame": "PlainFrame",
+      "title": "로그인"
+    }
+  ],
+  "frames": [
+    { "slug": "site-frame", "template": "SiteFrame", "title": "웹 레이아웃" },
+    {
+      "slug": "admin-frame",
+      "template": "AdminFrame",
+      "title": "어드민 레이아웃"
+    },
+    {
+      "slug": "plain-frame",
+      "template": "PlainFrame",
+      "title": "셸 없는 레이아웃"
+    }
+  ]
+}

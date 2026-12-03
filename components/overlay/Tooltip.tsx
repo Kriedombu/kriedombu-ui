@@ -7,6 +7,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactElement,
@@ -55,6 +56,8 @@ export function Tooltip({
   const anchor = useRef<HTMLSpanElement>(null)
   const trigger = useRef<Element | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  /** 초점으로 미뤄 둔 열기(그림 틀 둘) — 닫힘(초점 떠남 · Esc · 누름)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 초점의 열기가 다시 연다(D10 ⑤ 79 stepper · 부하 40벌에 1) */
+  const frame = useRef(0)
   const [isOpen, setOpen] = useState(false)
   const [skip, setSkip] = useState(false)
   const self = useRef<() => void>(() => {})
@@ -62,6 +65,8 @@ export function Tooltip({
   const stop = useCallback(() => {
     if (timer.current) clearTimeout(timer.current)
     timer.current = null
+    if (frame.current) cancelAnimationFrame(frame.current)
+    frame.current = 0
   }, [])
   const open = useCallback(() => {
     stop()
@@ -95,8 +100,9 @@ export function Tooltip({
   }, [stop])
 
   const shown = isOpen && !isDisabled
-  // Esc는 풍선만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 초점이 다른 곳에 있어도 닫힌다(WCAG 1.4.13)
-  useEffect(() => {
+  // Esc는 풍선만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 초점이 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
+  // 그리기 전에 건다(useLayoutEffect) — 풍선이 보인 그때 누른 Esc도 닫는다(useEffect는 그린 뒤라 그 사이의 Esc를 놓친다)
+  useLayoutEffect(() => {
     if (!shown) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return
@@ -144,12 +150,18 @@ export function Tooltip({
           if (isDisabled || !(e.target as Element).matches(":focus-visible"))
             return
           const el = e.target
-          // 초점이 가며 스크롤되면 열린 풍선이 닫힌다 — 두 번째 그림 틀에서 연다
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => {
+          stop()
+          // 초점이 가며 스크롤되면 열린 풍선이 닫힌다 — 두 번째 그림 틀에서 연다. 그 사이의 닫힘은 이 열기를 지운다(stop)
+          frame.current = requestAnimationFrame(() => {
+            frame.current = requestAnimationFrame(() => {
+              frame.current = 0
               if (document.activeElement === el) open()
             })
-          )
+          })
+        }}
+        onKeyDown={(e) => {
+          // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(넘기지는 않는다 — 풍선이 없으니 아래 창의 Esc다)
+          if (e.key === "Escape") stop()
         }}
         onBlur={close}
       >

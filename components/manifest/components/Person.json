@@ -1,0 +1,78 @@
+{
+  "id": "person",
+  "name": "Person",
+  "path": "dist/text/Avatar.d.ts",
+  "import": "import { Person } from \"kriedombu-ui\"",
+  "summary": "사람 이름의 첫 글자나 사진 — 활동의 「누가」 · 사용자 메뉴",
+  "avoid": "항목마다 아바타를 달지 않음",
+  "description": "아바타 + 이름 + 보조 — 이름은 글로 한 번만 읽힌다",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "avatar",
+    "title": "아바타 · 사람"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "src": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "이름 아래 글(역할)"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "AvatarSize"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "person--1",
+      "name": "쓰는 법",
+      "snippet": "import { Person } from \"kriedombu-ui\"\n\n<Person name=\"김하나\" description=\"관리자\" />"
+    },
+    {
+      "id": "person--2",
+      "name": "데모 앱 /parts/avatar",
+      "snippet": "import { Person } from \"kriedombu-ui\"\n\n<Person name=\"김민지\" description=\"구매 담당\" />"
+    },
+    {
+      "id": "person--3",
+      "name": "데모 앱 /parts/avatar",
+      "snippet": "import { Person } from \"kriedombu-ui\"\n\n<Person name=\"이서연\" />"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "path": "dist/nav/Tabs.d.ts",
+  "import": "import { Tabs } from \"kriedombu-ui\"",
+  "summary": "같은 자리의 내용을 바꿔 보일 때",
+  "avoid": "주소가 다른 화면으로 가면 StatusTabs · 상품 상세 아래 내용은 Disclosure · 값 선택은 SegmentedControl",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "tabs",
+    "title": "탭"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹 이름"
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly TabItem[]"
+      },
+      "description": "{ id, label, content } — 탭과 그 내용"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"box\" | \"underline\""
+      },
+      "defaultValue": {
+        "value": "\"box\""
+      },
+      "description": "box · underline"
+    },
+    "selectedKey": {
+      "required": false,
+      "tsType": {
+        "name": "Key | null"
+      },
+      "description": "보이는 탭(조절됨)"
+    },
+    "defaultSelectedKey": {
+      "required": false,
+      "tsType": {
+        "name": "Key"
+      }
+    },
+    "onSelectionChange": {
+      "required": false,
+      "tsType": {
+        "name": "(key: Key) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Tabs"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "tabs--1",
+      "name": "쓰는 법",
+      "snippet": "import { Tabs } from \"kriedombu-ui\"\n\n<Tabs label=\"거래처 정보\" items={[{ id: \"info\", label: \"기본 정보\", content: info }, { id: \"memo\", label: \"메모\", content: memo }]} />"
+    },
+    {
+      "id": "tabs--2",
+      "name": "데모 앱 /parts/tabs",
+      "snippet": "import { Tabs } from \"kriedombu-ui\"\n\n<Tabs label=\"상품 정보\" items={ITEMS} />"
+    },
+    {
+      "id": "tabs--3",
+      "name": "데모 앱 /parts/tabs",
+      "snippet": "import { Tabs } from \"kriedombu-ui\"\n\n<Tabs variant=\"underline\" label=\"상품 정보 밑줄\" items={ITEMS} />"
+    }
+  ]
+}

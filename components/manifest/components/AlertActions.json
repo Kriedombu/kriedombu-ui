@@ -1,0 +1,60 @@
+{
+  "id": "alert-actions",
+  "name": "AlertActions",
+  "path": "dist/notice/Alert.d.ts",
+  "import": "import { AlertActions } from \"kriedombu-ui\"",
+  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+  "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
+  "description": "알림 안 단추 줄",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "alert",
+    "title": "본문 알림",
+    "of": "Alert"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "alert-actions--1",
+      "name": "데모 앱 /parts/alert",
+      "snippet": "import { Alert, AlertActions, Button } from \"kriedombu-ui\"\n\n<Alert\n  tone=\"warning\"\n  title=\"다른 곳에서 먼저 저장했습니다\"\n  description=\"내 입력은 그대로 있습니다.\"\n>\n  <AlertActions>\n    <Button>내 입력으로 저장</Button>\n    <Button variant=\"outline\" onPress={() => setReloads((n) => n + 1)}>\n      {copy.alert.reload}\n    </Button>\n  </AlertActions>\n</Alert>"
+    },
+    {
+      "id": "alert-actions--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { Alert, AlertActions, Button } from \"kriedombu-ui\"\n\n<Alert tone=\"danger\" title=\"결제를 마치지 못했습니다\" description=\"카드 한도를 확인해 주십시오.\">\n  <AlertActions>\n    <Button onPress={retry}>다시 결제</Button>\n  </AlertActions>\n</Alert>"
+    },
+    {
+      "id": "alert-actions--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { Alert, AlertActions, ButtonLink } from \"kriedombu-ui\"\n\n<Alert tone=\"info\" title=\"배송지가 없습니다\">\n  <AlertActions>\n    <ButtonLink href=\"/account/address\">배송지 추가</ButtonLink>\n  </AlertActions>\n</Alert>"
+    }
+  ]
+}

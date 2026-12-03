@@ -1,0 +1,62 @@
+{
+  "id": "theme-config-provider",
+  "name": "ThemeConfigProvider",
+  "path": "dist/behavior/use-theme.d.ts",
+  "import": "import { ThemeConfigProvider } from \"kriedombu-ui\"",
+  "summary": "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
+  "avoid": "화면의 모드 버튼은 ThemeToggle · ThemeMenu(이 훅의 값을 씀)",
+  "description": "앱의 저장 열쇠 · 주소창 색을 안에 알린다 + 모드를 늘 맞춘다(다른 탭 · 기기 설정 · 개발 모드의 다시 붙기)",
+  "jsDocTags": {
+    "root": [
+      "앱 뿌리에 한 번 — README 5절(check:usage ⑪)"
+    ]
+  },
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "theme-mode",
+    "title": "화면 모드 저장",
+    "of": "ThemeScript"
+  },
+  "props": {
+    "config": {
+      "required": true,
+      "tsType": {
+        "name": "ThemeConfig"
+      },
+      "description": "ThemeScript와 같은 설정 — 모드 버튼이 같은 저장 이름을 쓰고 다른 탭 · 기기 모드를 맞춤"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "theme-config-provider--1",
+      "name": "쓰는 법",
+      "snippet": "import { ThemeConfigProvider, ThemeScript } from \"kriedombu-ui\"\n\n<head>\n  <ThemeScript config={THEME_CONFIG} />\n</head>\n<body>\n  <ThemeConfigProvider config={THEME_CONFIG}>{children}</ThemeConfigProvider>\n</body>"
+    },
+    {
+      "id": "theme-config-provider--2",
+      "name": "README 토막 1",
+      "snippet": "import localFont from \"next/font/local\"\nimport \"./globals.css\"\nimport { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from \"kriedombu-ui\"\nimport { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\nconst pretendard = localFont({\n  src: \"../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2\",\n  weight: \"45 920\",\n  variable: \"--kui-font-body\",\n})\nconst THEME = { storageKey: \"my-theme\", colors: { light: \"#ffffff\", dark: \"#12140f\" } }\n\n<html lang=\"ko\" data-theme=\"light\" data-density=\"compact\" data-radius=\"up\" className={`light ${pretendard.variable}`} suppressHydrationWarning>\n  <head>\n    <ThemeScript config={THEME} />\n  </head>\n  <body>\n    <NextRouter>\n      <ThemeConfigProvider config={THEME}>\n        {children}\n        <RouteAnnouncer />\n        <Toaster />\n        <LeaveGuard />\n      </ThemeConfigProvider>\n    </NextRouter>\n  </body>\n</html>"
+    },
+    {
+      "id": "theme-config-provider--3",
+      "name": "데모 앱 루트 providers",
+      "snippet": "import { ThemeConfigProvider } from \"kriedombu-ui\"\nimport { NextRouter } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  <ThemeConfigProvider config={THEME_CONFIG}>\n    <>{/* … */}</>\n  </ThemeConfigProvider>\n</NextRouter>"
+    }
+  ]
+}

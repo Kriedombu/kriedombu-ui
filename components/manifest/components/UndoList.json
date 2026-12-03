@@ -1,0 +1,96 @@
+{
+  "id": "undo-list",
+  "name": "UndoList",
+  "path": "dist/table/UndoList.d.ts",
+  "import": "import { UndoList } from \"kriedombu-ui\"",
+  "summary": "되살릴 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
+  "avoid": "되살릴 수 없는 삭제는 ConfirmDialog",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "undo-list",
+    "title": "지우고 실행 취소하는 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly UndoItem[]"
+      },
+      "description": "항목 배열 — { id, label, content }"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"list\" | \"grid\""
+      },
+      "defaultValue": {
+        "value": "\"list\""
+      },
+      "description": "list · grid"
+    },
+    "onRemove": {
+      "required": false,
+      "tsType": {
+        "name": "(id: string) => void | boolean | Promise<void | boolean>"
+      },
+      "description": "삭제할 때"
+    },
+    "onUndo": {
+      "required": false,
+      "tsType": {
+        "name": "(id: string) => void"
+      },
+      "description": "실행 취소할 때"
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "undo-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { UndoList } from \"kriedombu-ui\"\n\n<UndoList label=\"받는 분 목록\" items={items} onRemove={remove} onUndo={restore} />"
+    },
+    {
+      "id": "undo-list--2",
+      "name": "데모 앱 /parts/undo-list",
+      "snippet": "import { EmptyState, UndoList } from \"kriedombu-ui\"\n\n<UndoList\n  label=\"저장한 상품\"\n  layout={layout}\n  items={THREE}\n  onRemove={(x) => setRemoved((r) => [...r, x])}\n  onUndo={(x) => setUndone((r) => [...r, x])}\n  empty={<EmptyState variant=\"line\" title=\"저장한 상품이 없습니다\" />}\n/>"
+    },
+    {
+      "id": "undo-list--3",
+      "name": "데모 앱 /parts/undo-list",
+      "snippet": "import { UndoList } from \"kriedombu-ui\"\n\n<UndoList\n  label=\"거절되는 목록\"\n  items={make([\"거절되는 상품\", \"그대로인 상품\"])}\n  onRemove={() => new Promise<boolean>((r) => setTimeout(() => r(false), 300))}\n/>"
+    }
+  ]
+}

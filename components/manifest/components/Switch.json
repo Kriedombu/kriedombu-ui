@@ -1,0 +1,128 @@
+{
+  "id": "switch",
+  "name": "Switch",
+  "path": "dist/choice/Switch.d.ts",
+  "import": "import { Switch } from \"kriedombu-ui\"",
+  "summary": "누르는 즉시 적용되는 설정을 켜고 끌 때",
+  "avoid": "폼을 저장해야 적용되면 Checkbox · 여럿 중 하나는 SegmentedControl",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "switch",
+    "title": "스위치"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "켜짐(조절됨)"
+    },
+    "defaultSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isSelected: boolean) => void"
+      },
+      "description": "켜고 끌 때 — 앱이 바로 저장"
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아래 도움말"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "저장 중 — 다시 눌러도 그대로"
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Switch"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "switch--1",
+      "name": "쓰는 법",
+      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch isSelected={on} onChange={save} isPending={saving}>\n  입고 알림 받기\n</Switch>"
+    },
+    {
+      "id": "switch--2",
+      "name": "데모 앱 /parts/switch",
+      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch\n  name={id}\n  isSelected={s.on}\n  onChange={(v) => setS((x) => ({ on: v, n: x.n + 1 }))}\n  {...lock}\n>\n  {label}\n</Switch>"
+    },
+    {
+      "id": "switch--3",
+      "name": "데모 앱 /parts/switch",
+      "snippet": "import { Switch } from \"kriedombu-ui\"\n\n<Switch\n  name=\"early\"\n  isSelected={early.on}\n  onChange={(v) => setEarly((x) => ({ on: v, n: x.n + 1 }))}\n>\n  알림 받기(조절됨)\n</Switch>"
+    }
+  ]
+}

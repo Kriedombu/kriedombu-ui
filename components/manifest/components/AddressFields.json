@@ -1,0 +1,165 @@
+{
+  "id": "address-fields",
+  "name": "AddressFields",
+  "path": "dist/input/AddressFields.d.ts",
+  "import": "import { AddressFields } from \"kriedombu-ui\"",
+  "summary": "우편번호 + 주소(검색으로 채움) + 상세 주소 세 칸을 받을 때",
+  "avoid": "주소 한 줄만 보이면 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "address-fields",
+    "title": "주소 칸"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "AddressValue"
+      },
+      "description": "{ zip, address, detail }"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "AddressValue"
+      },
+      "defaultValue": {
+        "value": "EMPTY"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: AddressValue) => void"
+      }
+    },
+    "postcode": {
+      "required": true,
+      "tsType": {
+        "name": "Postcode"
+      },
+      "description": "우편번호 다이얼로그를 여는 법 — 앱이 넣음(패키지는 서비스를 호출하지 않음)"
+    },
+    "addressOpensSearch": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "errors": {
+      "required": false,
+      "tsType": {
+        "name": "{ zip?: ReactNode; address?: ReactNode; detail?: ReactNode }"
+      },
+      "defaultValue": {
+        "value": "{}"
+      },
+      "description": "칸마다 오류 글"
+    },
+    "names": {
+      "required": false,
+      "tsType": {
+        "name": "{ zip: string; address: string; detail: string }"
+      },
+      "defaultValue": {
+        "value": "NAMES"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "addressLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "maxLengths": {
+      "required": false,
+      "tsType": {
+        "name": "{ address?: number; detail?: number }"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "필수(기본 켬)"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "address-fields--1",
+      "name": "쓰는 법",
+      "snippet": "import { AddressFields } from \"kriedombu-ui\"\n\n<AddressFields postcode={postcode} value={address} onChange={setAddress} />"
+    },
+    {
+      "id": "address-fields--2",
+      "name": "데모 앱 /parts/address-fields",
+      "snippet": "import { AddressFields } from \"kriedombu-ui\"\n\n<AddressFields {...p} value={v} onChange={setV} postcode={pc.postcode} />"
+    },
+    {
+      "id": "address-fields--3",
+      "name": "샘플 화면 (web)/checkout",
+      "snippet": "import { AddressFields } from \"kriedombu-ui\"\n\n<AddressFields\n  value={addr}\n  onChange={setAddr}\n  postcode={POSTCODE}\n  names={{ zip: \"zip\", address: \"address\", detail: \"detail\" }}\n  errors={{ detail: save.errors.detail }}\n  isRequired\n  isPending={save.isPending}\n/>"
+    }
+  ]
+}

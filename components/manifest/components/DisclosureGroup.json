@@ -1,0 +1,115 @@
+{
+  "id": "disclosure-group",
+  "name": "DisclosureGroup",
+  "path": "dist/card/Disclosure.d.ts",
+  "import": "import { DisclosureGroup } from \"kriedombu-ui\"",
+  "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+  "avoid": "나란히 견줄 내용은 Panel · 아래 담기 막대의 접기는 StickyBar",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "disclosure",
+    "title": "펼치는 카드 · 공지 접기"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"line\" | \"card\" | \"divided\""
+      },
+      "defaultValue": {
+        "value": "\"line\""
+      },
+      "description": "line · card · divided"
+    },
+    "expandedKeys": {
+      "required": false,
+      "tsType": {
+        "name": "Keys"
+      }
+    },
+    "defaultExpandedKeys": {
+      "required": false,
+      "tsType": {
+        "name": "Keys"
+      }
+    },
+    "onExpandedChange": {
+      "required": false,
+      "tsType": {
+        "name": "(keys: Set<string>) => void"
+      }
+    },
+    "allowsMultipleExpanded": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "여럿을 함께 펼침"
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Disclosure",
+      "Accordion"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "disclosure-group--1",
+      "name": "쓰는 법",
+      "snippet": "import { DisclosureGroup, DisclosureItem } from \"kriedombu-ui\"\n\n<DisclosureGroup variant=\"card\" aria-label=\"자주 묻는 질문\">\n  <DisclosureItem id=\"ship\" title=\"배송은 언제 됩니까?\">오후 2시 전 주문은 당일 출고합니다.</DisclosureItem>\n</DisclosureGroup>"
+    },
+    {
+      "id": "disclosure-group--2",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { DisclosureGroup, DisclosureItem } from \"kriedombu-ui\"\n\n<DisclosureGroup aria-label=\"상품 상세\">\n  <DisclosureItem id=\"spec\" title=\"상품 정보\">\n    <p style={{ margin: 0 }}>220×190×90mm · 1묶음 20개</p>\n    <a href=\"#in-panel\">규격표 보기</a>\n  </DisclosureItem>\n  <DisclosureItem id=\"ship\" title=\"배송 안내\" meta=\"배송\">\n    <p style={{ margin: 0 }}>평일 오후 2시 전 주문은 당일 출고합니다.</p>\n  </DisclosureItem>\n  <DisclosureItem id=\"off\" title=\"반품 안내(준비 중)\" isDisabled>\n    <p style={{ margin: 0 }}>준비 중입니다.</p>\n  </DisclosureItem>\n  <DisclosureItem id=\"long\" title={KO60}>\n    <p style={{ margin: 0 }}>{EN60}</p>\n  </DisclosureItem>\n</DisclosureGroup>"
+    },
+    {
+      "id": "disclosure-group--3",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { DisclosureGroup, DisclosureItem } from \"kriedombu-ui\"\n\n<DisclosureGroup allowsMultipleExpanded>\n  <DisclosureItem id=\"a\" title=\"첫째\">\n    첫째 내용\n  </DisclosureItem>\n  <DisclosureItem id=\"b\" title=\"둘째\">\n    둘째 내용\n  </DisclosureItem>\n</DisclosureGroup>"
+    }
+  ]
+}

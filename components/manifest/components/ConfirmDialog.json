@@ -1,0 +1,194 @@
+{
+  "id": "confirm-dialog",
+  "name": "ConfirmDialog",
+  "path": "dist/overlay/ConfirmDialog.d.ts",
+  "import": "import { ConfirmDialog } from \"kriedombu-ui\"",
+  "summary": "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
+  "avoid": "되살릴 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
+  "description": "확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "confirm-dialog",
+    "title": "확인 다이얼로그"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "trigger": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "다이얼로그를 여는 버튼"
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "묻는 글 — 「…하시겠습니까?」"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "notes": {
+      "required": false,
+      "tsType": {
+        "name": "readonly ReactNode[]"
+      }
+    },
+    "icon": {
+      "required": false,
+      "tsType": {
+        "name": "StatusKind | null"
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"danger\" | \"primary\""
+      },
+      "description": "danger면 확인 버튼이 위험색"
+    },
+    "action": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "확인 버튼 글(「삭제」)"
+    },
+    "pendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "spinnerPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "SpinnerPlacement"
+      }
+    },
+    "cancel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onConfirm": {
+      "required": true,
+      "tsType": {
+        "name": "(signal: AbortSignal) => void | Promise<unknown>"
+      },
+      "description": "확인할 때 — 끝날 때까지 버튼이 잠김(닫는 길은 버튼뿐)"
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "busyNote": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "onAbort": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "abortLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "error": {
+      "required": false,
+      "tsType": {
+        "name": "DialogError | null"
+      }
+    },
+    "isConfirmDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "confirmText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "returnFocus": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Modal",
+      "AlertDialog",
+      "useOverlayState"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "confirm-dialog--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"danger\">주문 취소</Button>}\n  title=\"주문을 취소하시겠습니까?\"\n  action=\"취소\"\n  tone=\"danger\"\n  onConfirm={cancelOrder}\n/>"
+    },
+    {
+      "id": "confirm-dialog--2",
+      "name": "데모 앱 /parts/confirm-dialog",
+      "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"danger\">주문 취소</Button>}\n  title=\"주문을 취소하시겠습니까?\"\n  notes={[\n    \"한 번 하면 되돌릴 수 없습니다.\",\n    \"그사이 다른 사람이 먼저 할 수 있습니다.\",\n  ]}\n  action=\"주문 취소\"\n  onConfirm={() => setN((x) => x + 1)}\n  onOpenChange={(v) => {\n    if (!v) setCloses((x) => x + 1)\n  }}\n>\n  출고 준비를 시작한 주문입니다.\n</ConfirmDialog>"
+    },
+    {
+      "id": "confirm-dialog--3",
+      "name": "데모 앱 /parts/confirm-dialog",
+      "snippet": "import { Button, ConfirmDialog } from \"kriedombu-ui\"\n\n<ConfirmDialog\n  trigger={<Button variant=\"outline\">오래 걸리는 삭제</Button>}\n  title=\"분류를 삭제하시겠습니까?\"\n  action=\"삭제\"\n  pendingLabel=\"삭제 중\"\n  onConfirm={async () => {\n    setSlow((x) => x + 1)\n    await wait(1200)\n  }}\n/>"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "back-to-top",
+  "name": "BackToTop",
+  "path": "dist/button/BackToTop.d.ts",
+  "import": "import { BackToTop } from \"kriedombu-ui\"",
+  "summary": "긴 목록이 있는 화면에서 맨 위로 — 화면 틀에 한 번",
+  "avoid": "페이지 안의 특정 자리로 가면 AnchorNav",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "back-to-top",
+    "title": "맨 위로"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "mainId": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"main\""
+      },
+      "description": "본문 id — 누르면 포커스가 여기로"
+    },
+    "offset": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "16"
+      },
+      "description": "얼마나 내려와야 보이나"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "버튼 글(기본 「맨 위로」)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "back-to-top--1",
+      "name": "쓰는 법",
+      "snippet": "import { BackToTop } from \"kriedombu-ui\"\n\n<BackToTop mainId=\"main\" />"
+    },
+    {
+      "id": "back-to-top--2",
+      "name": "데모 앱 /parts/back-to-top",
+      "snippet": "import { BackToTop } from \"kriedombu-ui\"\n\n<BackToTop />"
+    },
+    {
+      "id": "back-to-top--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { BackToTop } from \"kriedombu-ui\"\n\n<BackToTop mainId=\"main\" offset={800} label=\"맨 위로\" />"
+    }
+  ]
+}

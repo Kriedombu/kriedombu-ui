@@ -2,9 +2,12 @@
 //   - tsconfig.pkg.json: 상대 경로의 .ts · .tsx를 .js로 바꿔 적고(rewriteRelativeImportExtensions) 파일 머리의 "use client"는 그대로 남는다
 //   - CSS: styles.css · styles/*.css → dist 같은 자리 · 굳힌 테마 components/themes/*.css → dist/themes(내보내기 ./theme/*.css)
 //   - 토큰: tokens/tokens.json(DTCG) 등 JSON은 원본 글자 그대로. 원본 tokens/source.mjs는 빌드 도구의 것이라 넣지 않는다
+//   - 에이전트 지식(D10 ⑤): 부품 매니페스트 components/manifest/**/*.json(위 JSON과 같은 길) · 앱 AGENTS.md 샘플 components/manifest/AGENTS.md →
+//     dist/manifest/ · 황금 페이지 golden/*.tsx → dist/golden/(앱이 옮겨 쓰는 원본 글 — 컴파일하지 않는다)
 // 검사는 `pnpm check:pkg`(scripts/check-pkg.mjs)
 import { execFileSync } from "node:child_process"
 import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs"
+import path from "node:path"
 
 rmSync("dist", { recursive: true, force: true })
 execFileSync("pnpm", ["exec", "tsc", "-p", "tsconfig.pkg.json"], {
@@ -13,7 +16,13 @@ execFileSync("pnpm", ["exec", "tsc", "-p", "tsconfig.pkg.json"], {
 cpSync("components/styles.css", "dist/styles.css")
 // tsc는 JSON을 다시 써서(들여쓰기 4) 원본과 글자가 달라진다 — 원본 그대로 덮는다(tokens.json은 내보내기 ./tokens.json)
 for (const f of readdirSync("components", { recursive: true }))
-  if (f.endsWith(".json")) cpSync(`components/${f}`, `dist/${f}`)
+  if (f.endsWith(".json") || f === path.join("manifest", "AGENTS.md")) {
+    mkdirSync(path.dirname(`dist/${f}`), { recursive: true })
+    cpSync(`components/${f}`, `dist/${f}`)
+  }
+mkdirSync("dist/golden", { recursive: true })
+for (const f of readdirSync("golden").filter((x) => x.endsWith(".tsx")))
+  cpSync(`golden/${f}`, `dist/golden/${f}`)
 for (const dir of ["styles", "themes"]) {
   mkdirSync(`dist/${dir}`, { recursive: true })
   for (const f of readdirSync(`components/${dir}`).filter((x) =>

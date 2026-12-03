@@ -1,0 +1,92 @@
+{
+  "id": "truncate",
+  "name": "Truncate",
+  "path": "dist/text/Truncate.d.ts",
+  "import": "import { Truncate } from \"kriedombu-ui\"",
+  "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+  "avoid": "긴 글 전체가 중요하면 자르지 않음(Prose)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "truncate",
+    "title": "긴 글 자르기 · 줄바꿈"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "lines": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "보일 줄 수"
+    },
+    "maxWidth": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "최대 너비"
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      }
+    },
+    "isFocusable": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "키보드로 전체 글을 볼 수 있게"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "truncate--1",
+      "name": "쓰는 법",
+      "snippet": "import { Truncate } from \"kriedombu-ui\"\n\n<Truncate lines={2}>{product.description}</Truncate>"
+    },
+    {
+      "id": "truncate--2",
+      "name": "데모 앱 /parts/truncate",
+      "snippet": "import { Truncate } from \"kriedombu-ui\"\n\n<Truncate maxWidth=\"12rem\">{NAME}</Truncate>"
+    },
+    {
+      "id": "truncate--3",
+      "name": "데모 앱 /parts/truncate",
+      "snippet": "import { Truncate } from \"kriedombu-ui\"\n\n<Truncate maxWidth=\"12rem\">한빛식품</Truncate>"
+    }
+  ]
+}

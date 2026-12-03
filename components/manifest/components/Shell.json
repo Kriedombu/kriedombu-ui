@@ -1,0 +1,62 @@
+{
+  "id": "shell",
+  "name": "Shell",
+  "path": "dist/nav/TopNav.d.ts",
+  "import": "import { Shell } from \"kriedombu-ui\"",
+  "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+  "avoid": "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
+  "description": "셸을 감싸는 칸 — 셸 막대(80 · 81)가 이 폭으로 가로 메뉴 · 서랍을 고른다(05 60·70-2 · 3)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "top-nav",
+    "title": "상단 내비게이션 바(셸)",
+    "of": "HeaderIconLink"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [
+    "@templates"
+  ],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "shell--1",
+      "name": "대신 쓰는 틀 SiteFrame — 쓰는 법",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={[{ href: \"/products\", label: \"상품\" }]}\n  navTitle=\"자재몰\"\n  footer={{ lines: [\"상호 · 사업자 정보\"] }}\n>\n  {children}\n</SiteFrame>"
+    },
+    {
+      "id": "shell--2",
+      "name": "대신 쓰는 틀 SiteFrame — 황금 페이지 site-frame",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/golden/list-page\" }}\n  nav={[\n    { href: \"/golden/list-page\", label: \"상품\" },\n    { href: \"/golden/form-page\", label: \"주문서\" },\n  ]}\n  navTitle=\"자재몰\"\n  tools={[\n    {\n      href: \"/golden/form-page\",\n      label: \"장바구니\",\n      icon: <ShoppingCart />,\n      count: 2,\n    },\n  ]}\n  footer={{\n    lines: [\"자재몰 · 대표 김하나\", \"사업자 등록 번호 000-00-00000\"],\n    links: [{ href: \"/golden/list-page\", label: \"이용약관\" }],\n  }}\n>\n  {children}\n</SiteFrame>"
+    },
+    {
+      "id": "shell--3",
+      "name": "대신 쓰는 틀 SiteFrame — 데모 앱 /frame-demo/[slug]",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<SiteFrame\n  brand={{ name: \"견본 상점\", href: HERE(\"site-frame\") }}\n  nav={[\n    { href: HERE(\"site-frame\"), label: \"상품\" },\n    { href: HERE(\"site-frame\", \"?at=order\"), label: \"주문서\" },\n    { href: HERE(\"site-frame\", \"?at=help\"), label: \"도움말\" },\n  ]}\n  navTitle=\"견본 상점\"\n  tools={[\n    {\n      href: HERE(\"site-frame\", \"?at=cart\"),\n      label: \"장바구니\",\n      icon: <ShoppingCart />,\n      count: 3,\n    },\n  ]}\n  footer={{\n    lines: [\"견본 상점\", \"사업자 정보 견본 줄\"],\n    links: [{ href: HERE(\"site-frame\", \"?at=terms\"), label: \"이용약관\" }],\n  }}\n>\n  <>{/* … */}</>\n</SiteFrame>"
+    }
+  ]
+}

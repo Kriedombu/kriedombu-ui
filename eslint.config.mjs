@@ -112,8 +112,16 @@ const eslintConfig = defineConfig([
     files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
     rules: { "no-undef": "error" },
   },
-  // 조립 린트(kriedombu-ui/eslint — D10 ②)를 견본 화면(app/(sample) — 앱이 쓰는 꼴)에 건다. 부품 쪽 · 한 페이지 설명(app/(kui))은 부품을 보여 주는 문서라 걸지 않는다
-  ...kuiLint.map((c) => ({ ...c, files: ["app/(sample)/**/*.{ts,tsx}"] })),
+  // 조립 린트(kriedombu-ui/eslint — D10 ②)를 견본 화면(app/(sample) — 앱이 쓰는 꼴)과 황금 페이지(golden · app/golden — D10 ⑤, 탈출 없이 0)에 건다.
+  // 부품 쪽 · 한 페이지 설명(app/(kui))은 부품을 보여 주는 문서라 걸지 않는다
+  ...kuiLint.map((c) => ({
+    ...c,
+    files: [
+      "app/(sample)/**/*.{ts,tsx}",
+      "golden/**/*.{ts,tsx}",
+      "app/golden/**/*.{ts,tsx}",
+    ],
+  })),
   // ESLint 형에는 JSX 노드가 없어 규칙 몸은 노드를 any로 읽는다(억제 주석 대신 이 파일만)
   {
     files: ["components/lint/rules.ts"],

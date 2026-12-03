@@ -517,8 +517,12 @@ export default function GuidePage() {
                   </p>
                   <p className="m-0 text-sm">쓰지 않을 때: {r.not}</p>
                   <p className="m-0 text-sm">
-                    황금 페이지:{" "}
-                    {r.golden.map((p, i) => (
+                    황금 페이지: <TextLink href={r.golden}>{r.golden}</TextLink>{" "}
+                    · 파일 <code>{`kriedombu-ui/${r.file}`}</code>
+                  </p>
+                  <p className="m-0 text-sm">
+                    샘플 화면:{" "}
+                    {r.samples.map((p, i) => (
                       <span key={p}>
                         {i ? " · " : null}
                         <TextLink href={p}>{p}</TextLink>

@@ -1,0 +1,107 @@
+{
+  "id": "detail-list",
+  "name": "DetailList",
+  "path": "dist/table/DetailList.d.ts",
+  "import": "import { DetailList } from \"kriedombu-ui\"",
+  "summary": "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 패널 안의 정보",
+  "avoid": "금액 합계는 TotalsList · 고치는 값은 EditableSection · 열 견줌은 DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "detail-list",
+    "title": "이름 - 값 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": false,
+      "tsType": {
+        "name": "readonly DetailItem[]"
+      },
+      "description": "{ label, value, note? } — 빈 값은 「—」"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"auto\" | \"boxed\" | \"lined\" | \"bare\" | \"columns\""
+      },
+      "defaultValue": {
+        "value": "\"auto\""
+      },
+      "description": "auto · boxed · lined · bare · columns"
+    },
+    "nameWidth": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "narrow": {
+      "required": false,
+      "tsType": {
+        "name": "\"two\" | \"stack\""
+      },
+      "defaultValue": {
+        "value": "\"two\""
+      }
+    },
+    "columns": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4"
+      },
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "넓을 때 열 수"
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "detail-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { DetailList } from \"kriedombu-ui\"\n\n<DetailList\n  items={[\n    { label: \"거래처\", value: \"나란상사\" },\n    { label: \"담당자\", value: \"김하나\" },\n  ]}\n/>"
+    },
+    {
+      "id": "detail-list--2",
+      "name": "황금 페이지 detail-page",
+      "snippet": "import { DetailList } from \"kriedombu-ui\"\n\n<DetailList\n  items={[\n    { label: \"거래처\", value: \"나란상사\" },\n    { label: \"담당자\", value: \"이두리\" },\n    { label: \"배송지\", value: \"서울시 성동구 성수이로 00\" },\n  ]}\n/>"
+    },
+    {
+      "id": "detail-list--3",
+      "name": "황금 페이지 document-page",
+      "snippet": "import { DetailList, StatusBadge } from \"kriedombu-ui\"\n\n<DetailList\n  items={[\n    { label: \"거래처\", value: \"나란상사\" },\n    { label: \"계약 기간\", value: \"2026-12-01부터 1년\" },\n    {\n      label: \"상태\",\n      value: <StatusBadge tone=\"warning\">검토 중</StatusBadge>,\n    },\n  ]}\n/>"
+    }
+  ]
+}
