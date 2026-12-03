@@ -103,6 +103,7 @@ function MenuDrawer({
               </AppLink>
             </li>
             <li>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 시험 대상: 링크 부품을 거치지 않고 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
               <a
                 href={PLAIN}
                 className={LINK}
@@ -145,6 +146,7 @@ function Twin() {
     <>
       <style>{`.demo-narrow{display:none}@media (max-width:767px){.demo-narrow{display:block}.demo-wide{display:none}}`}</style>
       <nav aria-label="넓은 폭 메뉴" className="demo-wide">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 시험 대상: 넓은 폭에서 문서를 새로 여는 링크(Next 16.5 린트는 상수 href도 봄) */}
         <a
           href={OTHER}
           style={{ display: "inline-block", minHeight: 24 }}
