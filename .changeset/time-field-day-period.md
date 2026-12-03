@@ -8,3 +8,5 @@ TimeField의 오전/오후 구획 글을 시스템 문구로 그립니다 — �
 - 오전/오후 구획에 친 글자(「오」 — 한글 입력기 조합 포함)를 시스템 글과 먼저 맞춥니다 — 브라우저 글과 상관없이 같은 동작입니다
 
 보이는 꼴과 API는 그대로입니다. 문구를 덮어 쓰는 앱(`CopyProvider`)은 `time.hourUnit`을 함께 줄 수 있습니다.
+
+린트 규칙 `kui/no-runtime-date-format`이 글 없이 닫힌 `<DateSegment />`도 잡습니다 — react-aria의 런타임 `Intl` 글을 그대로 그리는 꼴입니다.

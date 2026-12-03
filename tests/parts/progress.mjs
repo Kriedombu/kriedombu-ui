@@ -226,6 +226,31 @@ export default [
         await t.wait(400)
         t.eq(await t.page.locator(BAR).count(), 0, "사라짐")
       },
+      "뒤로 가기 — 주소가 바뀐 바로 뒤(그림 전)에 뒤로 · 막대가 남지 않음":
+        async (t) => {
+          // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
+          // 스팀덱 리눅스 웹킷에서 막대가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
+          await t.open()
+          await watch(t)
+          await t.$("@slow").click()
+          await t.page.evaluate(
+            () =>
+              new Promise((r) => {
+                const id = setInterval(() => {
+                  if (!location.search.includes("go=slow")) return
+                  clearInterval(id)
+                  history.back()
+                  r()
+                }, 0)
+              })
+          )
+          // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
+          await barIs(t, "detached")
+          t.eq(await t.$("@here").textContent(), "처음", "돌아옴")
+          const l = await log(t)
+          t.eq(l.map((x) => x[0]).at(-1), "off", "마지막은 꺼짐")
+          t.ok(l.at(-1)[1] < 10_000, `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)`)
+        },
       "뒤로 가기 — 막대가 돌지도 남지도 않음": async (t) => {
         await t.open()
         await t.$("@slow").click()

@@ -86,6 +86,23 @@ export default {
       )
       t.near(await scrollY(t), y, 2, "뒤로는 전 자리")
     },
+    "해시 뒤로(경로 그대로) 다음의 다른 경로 → 맨 위": async (t) => {
+      // 뒤로 · 앞으로 표시(popstate)를 경로가 바뀐 그림에서만 지우면, 경로가 바뀌지 않는 popstate(해시 뒤로 · 그림 전에 되돌아온 뒤로)의
+      // 표시가 남아 다음 링크 이동이 맨 위로 가지 않았다 — 표시는 그 popstate의 경로와 맞을 때만 쓴다(스팀덱 맞추기 같은 꼴 훑기 2026-12-03)
+      await start(t)
+      await t.$("@to-hash").click()
+      await t.page.waitForURL(/#scroll-end$/)
+      await t.page.goBack()
+      await t.page.waitForURL((u) => !u.hash)
+      await scrollDown(t)
+      await t.$("@to-other").click()
+      await t.page.waitForURL("**/parts/focus-ring")
+      await t.page.locator("h1").filter({ hasText: "포커스 링" }).waitFor()
+      await t.page.waitForFunction(() => window.scrollY === 0, null, {
+        timeout: WAIT_MS,
+      })
+      t.eq(await scrollY(t), 0, "새 경로는 맨 위")
+    },
     "UC-107-05 조건 바꾸기 · 해시 · 첫 그림은 스크롤을 건드리지 않음": async (
       t
     ) => {
