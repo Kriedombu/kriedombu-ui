@@ -106,6 +106,7 @@
     "visual:approve": "node scripts/visual-approve.mjs",
     "visual:restore": "node scripts/visual-restore.mjs",
     "check:visual": "node scripts/check-visual.mjs",
+    "linux": "node scripts/linux.mjs",
     "check:browser-items": "node scripts/check-browser-items.mjs",
     "check:layers": "node scripts/check-layers.mjs",
     "check:usage": "node scripts/check-usage.mjs",
