@@ -4,6 +4,8 @@
 //                    (Map을 주면 이름 → components · hooks · functions · values · types를 채운다)
 //   members(): { 이름 → { kind: "components" | "hooks" | "functions", entry, source, attributes: Set, signature: string } }
 //   tokenNames(): Set(--kui-* · 색 역할 이름)
+//   roles(): Set(색 역할 이름만 — x-kui-tokens.roles.names)
+// 함수마다 마지막 인자로 계약 파일 경로를 줄 수 있다(없으면 이 레포의 contract/openapi.yaml) — 조립 측정기가 앞 판 계약 · 시험 계약을 읽는다(D10 ⑥)
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -12,11 +14,11 @@ const CONTRACT = path.join(root, "contract/openapi.yaml")
 const unq = (s) => s.trim().replace(/^"(.*)"$/, "$1")
 const ind = (l) => l.match(/^ */)[0].length
 
-const lines = () => readFileSync(CONTRACT, "utf8").split("\n")
+const lines = (file = CONTRACT) => readFileSync(file, "utf8").split("\n")
 
 /** 진입점 이름(package.json 꼴 "kriedombu-ui/next") → 내보내는 이름의 집합 · kinds: 이름 → 갈래(components · hooks · functions · values · types) */
-export function entries(kinds) {
-  const L = lines()
+export function entries(kinds, file) {
+  const L = lines(file)
   const out = {}
   let kindName = null
   const top = L.findIndex((l) => l === "x-kui:")
@@ -60,8 +62,8 @@ export function entries(kinds) {
 }
 
 /** 부품 · 훅 · 함수 이름 → { kind, entry, attributes, signature } */
-export function members() {
-  const L = lines()
+export function members(file) {
+  const L = lines(file)
   const out = {}
   const start = L.findIndex((l) => l === "x-kui:")
   const stop = L.findIndex((l) => l === "x-kui-tokens:")
@@ -107,8 +109,8 @@ export function members() {
 }
 
 /** 토큰 이름 — x-kui-tokens의 --kui-* 전부 · 색 역할 이름 */
-export function tokenNames() {
-  const L = lines()
+export function tokenNames(file) {
+  const L = lines(file)
   const start = L.findIndex((l) => l === "x-kui-tokens:")
   const stop = L.findIndex((l, k) => k > start && /^\S/.test(l))
   const names = new Set()
@@ -118,4 +120,22 @@ export function tokenNames() {
   }
   if (!names.size) throw new Error("계약에서 토큰 이름을 읽지 못했다")
   return names
+}
+
+/** 색 역할 이름 — x-kui-tokens.roles.names(테마가 이름 그대로 CSS 변수로 쓴다 · 01-테마 2) */
+export function roles(file) {
+  const L = lines(file)
+  const top = L.indexOf("x-kui-tokens:")
+  const at = L.findIndex((l, k) => k > top && l === "  roles:")
+  const names = L.findIndex((l, k) => k > at && l === "    names:")
+  const out = new Set()
+  if (top >= 0 && at >= 0 && names >= 0)
+    for (let k = names + 1; k < L.length; k++) {
+      const m = L[k].match(/^ {6}- "([a-z][\w-]*)"$/)
+      if (!m) break
+      out.add(m[1])
+    }
+  if (!out.size)
+    throw new Error("계약에서 색 역할 이름을 읽지 못했다 — 꼴이 바뀌었는가")
+  return out
 }

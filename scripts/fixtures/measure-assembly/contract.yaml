@@ -1,0 +1,38 @@
+openapi: 3.1.0
+paths: {}
+x-kui:
+  description: "시험용 작은 계약 — contract-kui가 쓰는 꼴과 같은 들여쓰기"
+  package: "kriedombu-ui"
+  entries:
+    ".":
+      source: "components/index.ts"
+      components:
+        - "Alert"
+        - "AsidePanel"
+        - "Button"
+        - "EmptyState"
+        - "ErrorState"
+        - "LinkCard"
+        - "Panel"
+        - "StatusBadge"
+      hooks:
+        - "useThing"
+    "./next":
+      source: "components/next/index.ts"
+      components: ["NextRouter"]
+  components:
+    Alert:
+      entry: "."
+x-kui-tokens:
+  description: "시험용"
+  roles:
+    source: "시험"
+    names:
+      - "accent"
+      - "border"
+      - "foreground"
+      - "muted"
+      - "separator"
+      - "surface"
+x-planned:
+  components: []

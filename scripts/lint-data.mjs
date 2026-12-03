@@ -1,0 +1,84 @@
+// 조립 검사 자료 만들기(D10 ②) — 계약(contract/openapi.yaml)과 부품 원본(components/)에서 components/lint/kui-names.json을 쓴다.
+// 린트 규칙(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin `check`가 이 JSON 하나를 읽는다(묶음에는 dist/lint/kui-names.json으로 — pkg-build가 JSON을 그대로 옮김).
+// 조립 측정기(scripts/measure-assembly.mjs)는 같은 판정 함수(components/lint/assembly.ts)에 계약을 직접 준다 — 이름이 같은 곳에서 나온다
+//   components  계약 x-kui.entries의 부품 이름(모든 진입점)
+//   roles       계약 x-kui-tokens.roles.names(색 역할)
+//   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 덮기 검사 라 · 마
+//   surfaces    표면 부품 → 뿌리 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
+// 검사: REPLACES · NOT_SURFACE · PLAIN_PARTS의 이름이 계약에 있다(없는 이름을 안내하지 않게)
+// 사용: pnpm lint-data(다시 씀) · pnpm check:kit의 첫 줄 `node scripts/lint-data.mjs --check`(어긋나면 1)
+import { readFileSync, writeFileSync } from "node:fs"
+import path from "node:path"
+
+import {
+  NOT_SURFACE,
+  PLAIN_PARTS,
+  REPLACES,
+  slotOf,
+  surfacesOf,
+} from "../components/lint/assembly.ts"
+import { read, walk } from "./lib/css-walk.mjs"
+import { entries, roles } from "./lib/contract-read.mjs"
+
+const root = path.resolve(import.meta.dirname, "..")
+const OUT = path.join(root, "components/lint/kui-names.json")
+const fail = []
+
+const kinds = new Map()
+const E = entries(kinds)
+const all = new Set(Object.values(E).flatMap((s) => [...s]))
+const components = [...kinds]
+  .filter(([, k]) => k === "components")
+  .map(([n]) => n)
+  .sort()
+const slots = new Set()
+for (const f of walk(path.join(root, "components"), /\.(tsx|ts)$/)) {
+  if (/components\/(lint|testing)\//.test(f)) continue
+  const t = read(f)
+  for (const m of t.matchAll(
+    /(?:data-slot[=:]\s*\{?\s*|domProps\([^,()]*,\s*|\bslot\s*=\s*\{?\s*)["'`]([\w-]+)["'`]/g
+  ))
+    slots.add(m[1])
+}
+const surfaces = {}
+for (const n of surfacesOf(components)) {
+  const s = slotOf(n)
+  if (!slots.has(s))
+    fail.push(
+      `표면 부품 ${n}의 자리 이름 ${s}가 components/에 없다(domProps(…, "${s}"))`
+    )
+  surfaces[n] = s
+}
+for (const [h, targets] of Object.entries(REPLACES))
+  for (const t of targets)
+    if (!all.has(t)) fail.push(`REPLACES ${h} → ${t}가 계약에 없다`)
+for (const n of [...Object.keys(NOT_SURFACE), ...PLAIN_PARTS])
+  if (!all.has(n)) fail.push(`${n}이 계약에 없다(NOT_SURFACE · PLAIN_PARTS)`)
+
+const json = {
+  $comment:
+    "만들어진 파일 — pnpm lint-data(계약 contract/openapi.yaml · components/의 data-slot). 손으로 고치지 않는다",
+  components,
+  roles: [...roles()].sort(),
+  slots: [...slots].sort(),
+  surfaces,
+}
+const text = JSON.stringify(json, null, 2) + "\n"
+if (process.argv.includes("--check")) {
+  let now = ""
+  try {
+    now = readFileSync(OUT, "utf8")
+  } catch {}
+  if (now !== text)
+    fail.push(
+      "components/lint/kui-names.json이 계약 · 원본과 다르다 — pnpm lint-data"
+    )
+} else writeFileSync(OUT, text)
+
+if (fail.length) {
+  console.error(`조립 검사 자료 실패 ${fail.length}건\n- ${fail.join("\n- ")}`)
+  process.exit(1)
+}
+console.log(
+  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 표면 ${Object.keys(surfaces).length}`
+)

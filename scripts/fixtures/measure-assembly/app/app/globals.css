@@ -1,0 +1,7 @@
+:root {
+  --accent: #276dcc;
+  --kui-card-r: 12px;
+}
+.x {
+  color: var(--accent);
+}
