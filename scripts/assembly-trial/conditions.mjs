@@ -78,10 +78,11 @@ export const CONDITIONS = [
   },
   {
     id: "S5",
-    // D10 ⑥ 고침 넷 뒤 줄기 d10-6 머리(2026-12-04 — 처음 묶음은 62b00f8 · 결정 후보 1-4를 고쳐 다시 묶음)
-    commit: "5ac6694",
+    // D10 ⑥ 고침 넷 + 다시 재기 고침 뒤 줄기 d10-6 머리(2026-12-04 — 처음 묶음은 62b00f8 · 결정 후보 1-4를 고쳐 5ac6694로 다시 묶음 ·
+    // 다시 재기에서 고침 2의 경계가 부른 popstate 순서 결함을 고쳐 0ba5a71로 또 묶음)
+    commit: "0ba5a71",
     label:
-      "D10 ⑤ 합침 + ⑥ 고침 넷 — 매니페스트 · 황금 페이지 · AGENTS.md 견본 · 토막 앱 린트 · 셸 Suspense · 날짜 길 · 겹침 짝",
+      "D10 ⑤ 합침 + ⑥ 고침 넷 — 매니페스트 · 황금 페이지 · AGENTS.md 견본 · 토막 앱 린트 · 셸 Suspense · 날짜 길 · 겹침 짝 · popstate 순서",
     next: "16.5.0",
     enable: { font: "local", lint: true, hooks: true, agents: true },
   },
