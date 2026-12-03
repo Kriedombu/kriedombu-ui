@@ -152,6 +152,8 @@ export const ko = {
     period: "오전 · 오후",
     am: "오전",
     pm: "오후",
+    /** 시 구획을 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
+    hourUnit: "시",
     incomplete: "시각을 모두 입력해 주십시오",
     outOfRange: (min?: string, max?: string) =>
       min && max

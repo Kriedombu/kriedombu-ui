@@ -57,7 +57,39 @@ export const launchOpts = (engine) => ({
   // 수정키 누름이 있는 시험을 도는 시험기는 이것으로 띄운다(check:test-waits ⑩) — 1.66 이상으로 올리면 이 줄을 걷는다
   ...(engine === "chromium" ? { channel: "chromium" } : {}),
 })
+/**
+ * 브라우저의 오전/오후 글을 영어로 심는다 — Intl.DateTimeFormat의 formatToParts · format이 내는 dayPeriod 「오전 · 오후」를 「AM · PM」으로.
+ * 같은 Node · 같은 CLDR이어도 리눅스 웹킷 한 기계(스팀덱 WSL2 · 2026-12-03)는 ko-KR 시각을 「PM 2:30」으로 냈다(서버 HTML 「오후」 — React #418).
+ * 맥 · 맥 Docker 리눅스(arm64 · x86_64 · noble · jammy)에서는 다시 나지 않아 환경을 심어 잰다. 칸은 오전/오후를 시스템 글로 그리므로 심어도 같아야 한다
+ */
+export function englishDayPeriod() {
+  const P = Intl.DateTimeFormat.prototype
+  const parts = P.formatToParts
+  const swap = (v) => (v === "오전" ? "AM" : v === "오후" ? "PM" : v)
+  P.formatToParts = function (d) {
+    return parts
+      .call(this, d)
+      .map((p) => (p.type === "dayPeriod" ? { ...p, value: swap(p.value) } : p))
+  }
+  const fmt = Object.getOwnPropertyDescriptor(P, "format")
+  Object.defineProperty(P, "format", {
+    configurable: true,
+    get() {
+      const real = fmt.get.call(this)
+      return (d) =>
+        this.resolvedOptions().hour === undefined
+          ? real(d)
+          : P.formatToParts
+              .call(this, d)
+              .map((p) => p.value)
+              .join("")
+    },
+  })
+}
 export const injectLate = async (ctx) => {
+  // FAKE_ICU=dayperiod: 모든 쪽에 englishDayPeriod를 심는다(환경 주입 — 스팀덱 리눅스 웹킷의 「PM」)
+  if ((process.env.FAKE_ICU ?? "").split(",").includes("dayperiod"))
+    await ctx.addInitScript(englishDayPeriod)
   const ms = Number(process.env.LATE_TIMERS ?? 0)
   if (ms)
     await ctx.addInitScript((late) => {

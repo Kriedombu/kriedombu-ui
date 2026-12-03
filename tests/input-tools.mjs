@@ -1,5 +1,5 @@
 // 20 입력 묶음의 시험 도구 — 이름 · 설명 · 읽는 자리 · 붙기 전에 친 글
-import { WAIT_MS, hydratedPage, untouched } from "./lib.mjs"
+import { WAIT_MS, englishDayPeriod, hydratedPage, untouched } from "./lib.mjs"
 
 export const DENSITIES = ["compact", "regular", "roomy"]
 /** 네 테마 — 대런 웹 · 어드민 × 라이트 · 다크 */
@@ -175,6 +175,9 @@ export async function checkStates(t, names, extra = {}) {
  * CLDR 49는 한국어 숫자 날짜를 「2026/11/25」로 바꿨다(CLDR 48까지 「2026. 11. 25.」). 서버(Node)와 브라우저의 ICU 판이 다르면
  * 서버 HTML과 첫 그림이 갈린다(React #418). 칸은 런타임 구분자를 그리지 않으므로 심어도 보이는 꼴이 같아야 한다. t.open 앞에 부른다
  */
+/** 브라우저의 오전/오후 글을 「AM · PM」으로 심는다(tests/lib.mjs englishDayPeriod) — t.open 앞에 부른다 */
+export const otherIcuDayPeriod = (t) => t.page.addInitScript(englishDayPeriod)
+
 export const otherIcuLiterals = (t) =>
   t.page.addInitScript(() => {
     const parts = Intl.DateTimeFormat.prototype.formatToParts
