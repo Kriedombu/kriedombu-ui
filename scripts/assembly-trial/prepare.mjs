@@ -243,6 +243,22 @@ const nextConfig: NextConfig = {
 
 export default nextConfig
 `
+/** README 12절(조립 린트)의 내보내는 꼴 — 지금 판(HEAD) README에서 읽는다(D10 ⑥ 고침 1: 이름 붙여 내보내는 꼴. 손으로 쓴 우회 없음).
+ *  옛 조건(S1-S4)의 README 12는 익명 꼴(`export default [...]` — eslint-config-next 경고 1)이지만 빈 앱은 조건마다 같은 꼴로 둔다
+ *  (조건 사이 차이 = 그 판 패키지와 장치 켜기만 — 권고 기록 D10 ⑥) */
+function lintExport() {
+  const readme = readFileSync(path.join(REPO, "README.md"), "utf8")
+  const sec = readme.split(/^### 12\. /m)[1]?.split(/^### /m)[0] ?? ""
+  const code = sec.match(/```js\n([\s\S]*?)\n```/)?.[1]
+  const tail = code
+    ?.split("\n")
+    .filter((l) => !/^import\s/.test(l))
+    .join("\n")
+    .trim()
+  if (!tail?.includes("...kuiLint") || !tail.includes("appConfig"))
+    throw new Error("README 12절 린트 토막을 읽지 못했다")
+  return tail.replaceAll("appConfig", "eslintConfig")
+}
 function eslintConfig(lint) {
   return `import { defineConfig, globalIgnores } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
@@ -260,13 +276,7 @@ const eslintConfig = defineConfig([
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ])
 
-${
-  // README 12의 `export default [...앱 설정, ...kuiLint]` 그대로면 eslint-config-next의 import/no-anonymous-default-export 경고 1
-  // (--max-warnings 0이면 lint 1) — 이름을 붙여 내보낸다(권고 기록 D10 ⑥)
-  lint
-    ? "const config = [...eslintConfig, ...kuiLint]\n\nexport default config"
-    : "export default eslintConfig"
-}
+${lint ? lintExport() : "export default eslintConfig"}
 `
 }
 const GLOBALS_CSS = `@import "kriedombu-ui/layers.css";

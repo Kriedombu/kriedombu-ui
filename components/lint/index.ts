@@ -1,6 +1,7 @@
 // kriedombu-ui/eslint — 앱이 켜는 조립 린트(액션플랜 D10 ② · 결정 121). ESLint 9 flat config
 //   import { kuiLint } from "kriedombu-ui/eslint"
-//   export default [...앱 설정, ...kuiLint]
+//   const config = [...앱 설정, ...kuiLint]
+//   export default config  (이름 붙여 내보냄 — 익명이면 eslint-config-next import/no-anonymous-default-export 경고)
 // 억제 주석으로 검사를 끄지 못하게 noInlineConfig를 켠다(Builder.io · ESLint linterOptions.noInlineConfig) — 정상 예외는 탈출 표기
 // `kui-allow 규칙이름: 이유`(장부: `kriedombu-ui check`)
 import type { ESLint, Linter } from "eslint"

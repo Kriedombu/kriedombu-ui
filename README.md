@@ -30,7 +30,9 @@ pnpm add -D @tailwindcss/postcss@4.3.3
 ### 2. postcss.config.mjs
 
 ```js
-export default { plugins: { "@tailwindcss/postcss": {} } }
+const config = { plugins: { "@tailwindcss/postcss": {} } }
+
+export default config
 ```
 
 ### 3. react-aria-components 하나만(중복 설치 없음) — pnpm-workspace.yaml
@@ -118,17 +120,14 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ### 7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도
 
-SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션의 줄마다 icon은 필수입니다.
+SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.
 
 ```tsx
-import { Home } from "lucide-react"
-import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
+import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
 
-const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNavRoot items={NAV} current={pathname}>
-  <SideNav />
-  {children}
-</SideNavRoot>
+<NavDrawer items={menu} current={pathname} title="자재몰">
+  <NavDrawerRow href="/cart">장바구니</NavDrawerRow>
+</NavDrawer>
 ```
 
 ### 8. 앱 공용 — kriedombu-ui/app · kriedombu-ui/app/next
@@ -177,7 +176,9 @@ const full = mergeCopy(COPY)
 ```js
 import { kuiLint } from "kriedombu-ui/eslint"
 
-export default [...appConfig, ...kuiLint]
+const config = [...appConfig, ...kuiLint]
+
+export default config
 ```
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render

@@ -313,7 +313,9 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
     title: "2. postcss.config.mjs",
     kind: "text",
     lang: "js",
-    code: `export default { plugins: { "@tailwindcss/postcss": {} } }`,
+    code: `const config = { plugins: { "@tailwindcss/postcss": {} } }
+
+export default config`,
   },
   {
     id: "one-copy",
@@ -388,15 +390,12 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
     title: "7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도",
     kind: "js",
     lang: "tsx",
-    note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션의 줄마다 icon은 필수입니다.',
-    code: `import { Home } from "lucide-react"
-import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
+    note: 'SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.',
+    code: `import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
 
-const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNavRoot items={NAV} current={pathname}>
-  <SideNav />
-  {children}
-</SideNavRoot>`,
+<NavDrawer items={menu} current={pathname} title="자재몰">
+  <NavDrawerRow href="/cart">장바구니</NavDrawerRow>
+</NavDrawer>`,
   },
   {
     id: "app",
@@ -447,7 +446,9 @@ const full = mergeCopy(COPY)`,
     note: "앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 아홉: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).",
     code: `import { kuiLint } from "kriedombu-ui/eslint"
 
-export default [...appConfig, ...kuiLint]`,
+const config = [...appConfig, ...kuiLint]
+
+export default config`,
   },
   {
     id: "check",

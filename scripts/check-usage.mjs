@@ -19,6 +19,9 @@
 //  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)에 이름이 있다(D8 후속)
 //  ⑫ 템플릿 선택(D10 ④ · ⑤): 한 페이지 설명 TEMPLATE_PICK = 내보낸 틀(…Page · …Frame) · 황금 페이지(golden · file) = 황금 페이지 대장 golden/golden.json
 //     (페이지 틀은 /golden/<slug> · 셸 틀은 그 셸을 쓰는 첫 페이지) · 견본 화면(samples) = 견본 화면 대장 경로 · README 「템플릿 선택」 표 줄이 글자 그대로 · 린트 안내가 페이지 틀을 모두 부름
+//  ⑭ 코드 토막을 쓰는 앱의 린트 꼴로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 토막 모두(쓰는 법 · 한 페이지 설명 · README · 덧토막)를
+//     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 토막이라 생기는 것(쓰는 곳이 토막 밖인 값 ·
+//     컴포넌트 몸통 없이 적은 훅)과 부품 자기 쪽 쓰는 법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -27,6 +30,7 @@ import { pathToFileURL } from "node:url"
 import ts from "typescript"
 
 import { compileSnippets, packageOf } from "./lib/compile-snippets.mjs"
+import { lintSnippets } from "./lib/lint-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
 
@@ -374,9 +378,15 @@ const SNIPPETS = [
   ...P.filter((p) => USAGE[p.slug]?.code).map((p) => ({
     where: `쓰는 법 ${p.slug}`,
     code: USAGE[p.slug].code,
+    // ⑭ 부품 자기 쪽은 자기 뼈대를 보여도 된다(틀을 짜는 쪽의 참조 — 앱이 옮겨 쓰는 매니페스트는 대신 쓰는 틀의 토막)
+    allowSkeleton: p.name.split(" · ").map((n) => n.replace(/\*$/, "")),
   })),
   ...guide.INSTALL.filter((c) => ["tsx", "ts", "js"].includes(c.lang)).map(
-    (c) => ({ where: `한 페이지 설명 쓰는 법 ${c.id}`, code: c.code })
+    (c) => ({
+      where: `한 페이지 설명 쓰는 법 ${c.id}`,
+      code: c.code,
+      lang: c.lang,
+    })
   ),
   ...(guide.PALETTE_NEW_BRAND
     ? [
@@ -410,11 +420,20 @@ let fence = 0
 for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {
   fence++
   if (!known.has(m[2]))
-    SNIPPETS.push({ where: `README.md ${m[1]} 토막 ${fence}`, code: m[2] })
+    SNIPPETS.push({
+      where: `README.md ${m[1]} 토막 ${fence}`,
+      code: m[2],
+      lang: m[1],
+    })
 }
 const compiled = compileSnippets(SNIPPETS)
 for (const e of compiled.errors)
   fail(`${e.where}${e.line ? `:${e.line}` : ""} — 컴파일 TS${e.code} ${e.text}`)
+// ⑭ 코드 토막을 쓰는 앱의 린트 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 — 오류 · 경고 0(앱의 --max-warnings 0)
+for (const h of await lintSnippets(SNIPPETS))
+  fail(
+    `${h.where}:${h.line} — 앱 린트 ${h.severity === 2 ? "오류" : "경고"} ${h.ruleId} ${h.message}`
+  )
 const addLine = guide.INSTALL.find((c) => c.id === "add")?.code ?? ""
 const installed = new Set(
   addLine

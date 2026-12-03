@@ -93,18 +93,18 @@
   "stories": [
     {
       "id": "nav-drawer--1",
-      "name": "데모 앱 /parts/top-nav",
-      "snippet": "import { Button, NavDrawer, ThemeToggle } from \"kriedombu-ui\"\n\n<NavDrawer items={ITEMS} title=\"크리돔부\">\n  {serverRow}\n  <NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>\n  <ThemeToggle variant=\"row\" />\n  <form\n    role=\"search\"\n    onSubmit={(e) => e.preventDefault()}\n    style={{ display: \"flex\", gap: 8, paddingTop: 12 }}\n  >\n    <input aria-label=\"상품 검색\" />\n    <Button type=\"submit\" variant=\"outline\">\n      검색\n    </Button>\n  </form>\n</NavDrawer>"
+      "name": "README 토막 3",
+      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
     },
     {
       "id": "nav-drawer--2",
       "name": "데모 앱 /parts/top-nav",
-      "snippet": "import { NavDrawer } from \"kriedombu-ui\"\n\n<NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>"
+      "snippet": "import { Button, NavDrawer, ThemeToggle } from \"kriedombu-ui\"\n\n<NavDrawer items={ITEMS} title=\"크리돔부\">\n  {serverRow}\n  <NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>\n  <ThemeToggle variant=\"row\" />\n  <form\n    role=\"search\"\n    onSubmit={(e) => e.preventDefault()}\n    style={{ display: \"flex\", gap: 8, paddingTop: 12 }}\n  >\n    <input aria-label=\"상품 검색\" />\n    <Button type=\"submit\" variant=\"outline\">\n      검색\n    </Button>\n  </form>\n</NavDrawer>"
     },
     {
       "id": "nav-drawer--3",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\" wideFrom={1024}>\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
+      "name": "데모 앱 /parts/top-nav",
+      "snippet": "import { NavDrawer } from \"kriedombu-ui\"\n\n<NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>"
     }
   ]
 }

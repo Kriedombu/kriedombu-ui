@@ -55,18 +55,18 @@
   "stories": [
     {
       "id": "nav-drawer-row--1",
+      "name": "README 토막 3",
+      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
+    },
+    {
+      "id": "nav-drawer-row--2",
       "name": "데모 앱 /parts/top-nav",
       "snippet": "import { NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawerRow href=\"/parts/top-nav?quote=1\">견적함</NavDrawerRow>"
     },
     {
-      "id": "nav-drawer-row--2",
+      "id": "nav-drawer-row--3",
       "name": "쓰는 법 덧토막 1",
       "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} title=\"자재몰\">\n  <NavDrawerRow href=\"/account\">내 정보</NavDrawerRow>\n  <NavDrawerRow href=\"/orders\">주문 내역</NavDrawerRow>\n</NavDrawer>"
-    },
-    {
-      "id": "nav-drawer-row--3",
-      "name": "쓰는 법 덧토막 2",
-      "snippet": "import { Heart } from \"lucide-react\"\nimport { NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawerRow href=\"/wishlist\" icon={<Heart />}>\n  찜한 상품\n</NavDrawerRow>"
     }
   ]
 }
