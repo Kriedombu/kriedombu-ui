@@ -89,8 +89,11 @@ const LAUNCH_ARGS = [
 ]
 export const VIEWPORT = { width: 1280, height: 800 }
 export const NOW = new Date("2026-11-27T10:00:00+09:00")
+// [data-visual-mask] — 찍는 차례 · 서버 상태에 매인 값(103 견본 「서버가 그린 번호」 — 서버 프로세스의 세기라 조합 16을 동시에 찍는 차례에 따라
+//   9 · 12처럼 바뀜 · 360폭 8장이 찍을 때마다 바이트가 달라 visual:restore가 승인 그림을 되살리지 못함 2026-12-03)은 글을 투명하게 찍는다(자리는 그대로).
+//   근거: Playwright 스크린샷 mask — 바뀌는 값을 가리고 찍음(https://playwright.dev/docs/test-snapshots · locator.screenshot mask). check:visual이 견본의 모듈 세기에 이 표시가 있는지 본다
 const FREEZE_CSS =
-  "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"
+  "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}[data-visual-mask]{color:transparent!important}"
 
 /** 조합 하나의 이름 — 파일 이름 끝(<조각>-<이름>.png)과 결과에 쓴다 */
 export const comboKey = ({ d, t, w, r }) => `${d.name}-${t.id}-${w.id}-${r.id}`

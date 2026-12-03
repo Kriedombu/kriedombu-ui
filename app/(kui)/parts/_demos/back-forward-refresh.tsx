@@ -11,7 +11,11 @@ export default function BackForwardRefreshDemo() {
   return (
     <Section id="bfr" title="뒤로 · 앞으로로 돌아오면 서버에서 다시 받음">
       <p>
-        서버가 그린 번호 <output data-testid="served">{n}</output>
+        서버가 그린 번호{" "}
+        {/* 서버 프로세스의 세기 — 그림 비교는 이 글을 가리고 찍는다(data-visual-mask · scripts/lib/visual.mjs) */}
+        <output data-testid="served" data-visual-mask="">
+          {n}
+        </output>
       </p>
       <BackForwardClient />
     </Section>
