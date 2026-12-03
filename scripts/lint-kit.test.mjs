@@ -61,6 +61,28 @@ const CASES = [
     "no-runtime-date-format",
     `<p>{new Intl.DateTimeFormat("ko").format(0)}</p>`,
   ],
+  // 템플릿 밖 페이지 뼈대(D10 ④)
+  ["no-page-skeleton", `<main>x</main>`],
+  [
+    "no-page-skeleton",
+    `<Container size="page">x</Container>`,
+    `import { Container } from "kriedombu-ui"\n`,
+  ],
+  [
+    "no-page-skeleton",
+    `<PageHead title="x" />`,
+    `import { PageHead } from "kriedombu-ui"\n`,
+  ],
+  [
+    "no-page-skeleton",
+    `<SideNav.Root items={[]}>x</SideNav.Root>`,
+    `import { SideNav } from "kriedombu-ui"\n`,
+  ],
+  [
+    "no-page-skeleton",
+    `<StickyHeader>x</StickyHeader>`,
+    `import { StickyHeader } from "kriedombu-ui"\n`,
+  ],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
@@ -84,9 +106,17 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
     r.messages.find((m) => m.ruleId === "kui/no-heroui-import").message,
     /Chip 대신 Tag · StatusBadge · FilterChips/
   )
+  // 페이지 뼈대 — 메시지에 쓸 틀 이름과 틀 선택
+  const [m] = await eslint.lintText(page("<main>x</main>"), {
+    filePath: path.join(APP, "app/x.tsx"),
+  })
+  assert.match(
+    m.messages.find((x) => x.ruleId === "kui/no-page-skeleton").message,
+    /SiteFrame · AdminFrame · PlainFrame.*여러 객체면 ListPage, 한 객체면 DetailPage/
+  )
 })
 
-test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크기 단계 · 단추에 표면 조합 · 형만 부르는 HeroUI", async () => {
+test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크기 단계 · 단추에 표면 조합 · 형만 부르는 HeroUI · 틀 · 배치 부품", async () => {
   for (const [jsx, head = ""] of [
     [`<AppLink href="/" className="underline">링크</AppLink>`],
     [`<div className="max-w-[var(--kui-form-max)] w-full" />`],
@@ -95,6 +125,14 @@ test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크
     ],
     [`<p className="text-(length:--kui-t)">x</p>`],
     [`<button className="rounded border px-2">단추</button>`],
+    [
+      `<OverviewPage header={{ title: "x" }}>x</OverviewPage>`,
+      `import { OverviewPage } from "kriedombu-ui"\n`,
+    ],
+    [
+      `<Columns kind="section">x</Columns>`,
+      `import { Columns } from "kriedombu-ui"\n`,
+    ],
     [
       `<p>x</p>`,
       `import type { CardProps } from "@heroui/react"\nexport type T = CardProps\n`,

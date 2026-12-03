@@ -7,7 +7,7 @@ import {
   DataTable,
   EmptyState,
   EmptyValue,
-  PageHead,
+  OverviewPage,
   Panel,
   Skeleton,
   type Column,
@@ -16,13 +16,7 @@ import {
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Report, ReportTable } from "@/lib/screens/types"
 
-import {
-  ErrorFill,
-  ForbiddenFill,
-  GuestFill,
-  LoadingFill,
-} from "../../../_sample/fills"
-import { PageBody } from "../../../_sample/page-body"
+import { ErrorFill, ForbiddenFill, GuestFill } from "../../../_sample/fills"
 import { readState, type SearchParams } from "../../../_sample/states"
 import { getJson } from "../../../_sample/server-api"
 
@@ -64,52 +58,57 @@ export default async function ReportPage({
   searchParams: SearchParams
 }) {
   const state = readState(await searchParams)
-  const head = <PageHead title={c.title} description={c.description} />
+  const head = {
+    width: "full",
+    header: { title: c.title, description: c.description },
+  } as const
   if (state === "loading")
     return (
-      <PageBody size="full">
-        {head}
-        <LoadingFill label={c.loading}>
-          <div className="flex flex-col gap-(--kui-sec)">
-            <Skeleton shape="box" />
-            <Skeleton shape="box" />
-          </div>
-        </LoadingFill>
-      </PageBody>
+      <OverviewPage
+        {...head}
+        loading={{ label: c.loading, "data-testid": "loading" }}
+      >
+        <Skeleton shape="box" />
+        <Skeleton shape="box" />
+      </OverviewPage>
     )
   const r = await getJson<Report>("/admin/reports", state)
   if (!r.ok) {
     if (r.status === 401) return <GuestFill next="/screens/admin/reports" />
     if (r.status === 403) return <ForbiddenFill home="/screens/admin" />
     return (
-      <PageBody size="full">
-        {head}
+      <OverviewPage {...head}>
         <ErrorFill title={c.errorTitle} />
-      </PageBody>
+      </OverviewPage>
     )
   }
   const o = r.data.outcome
   return (
-    <PageBody size="full">
-      {head}
-      {o?.kind === "reject" && (
-        <Alert
-          tone="danger"
-          live="alert"
-          title={o.problem.title}
-          description={o.problem.detail}
-        />
-      )}
-      {o?.kind === "warn" && (
-        <Alert
-          tone="warning"
-          title={o.warning.title}
-          description={o.warning.detail}
-        />
-      )}
+    <OverviewPage
+      {...head}
+      notice={
+        <>
+          {o?.kind === "reject" && (
+            <Alert
+              tone="danger"
+              live="alert"
+              title={o.problem.title}
+              description={o.problem.detail}
+            />
+          )}
+          {o?.kind === "warn" && (
+            <Alert
+              tone="warning"
+              title={o.warning.title}
+              description={o.warning.detail}
+            />
+          )}
+        </>
+      }
+    >
       {r.data.tables.map((t) => (
         <TablePanel key={t.id} t={t} />
       ))}
-    </PageBody>
+    </OverviewPage>
   )
 }

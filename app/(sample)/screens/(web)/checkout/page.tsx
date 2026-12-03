@@ -1,18 +1,12 @@
 // 화면4 폼(주문서 · 웹)(명세 70 화면4 · 판정 「5번도 둘다 가능하긴한데 A도 좌우 마진을 주는게 좋지 않겠니?」 · 1B 2B 3B)
-// Container wide(880 · 좌우 여백 포함)로 가운데 — 부모 800부터 본문 1fr + 320, 아래는 요약 판이 맨 아래. 배치 선택 ?layout=one(한 열 560 · 요약이 아래)
+// 폼 틀 FormPage wide(880 · 좌우 여백 포함 · D10 ④)로 가운데 — 부모 800부터 본문 1fr + 320, 아래는 요약 판이 맨 아래. 배치 선택 ?layout=one(한 열 560 · 요약이 아래)
 import type { Metadata } from "next"
-import { ButtonLink, EmptyState, Skeleton, Split } from "kriedombu-ui"
+import { ButtonLink, EmptyState, FormPage, Skeleton } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Checkout } from "@/lib/screens/types"
 
-import {
-  ErrorFill,
-  ForbiddenFill,
-  GuestFill,
-  LoadingFill,
-} from "../../../_sample/fills"
-import { PageBody } from "../../../_sample/page-body"
+import { ErrorFill, ForbiddenFill, GuestFill } from "../../../_sample/fills"
 import { one, readState, type SearchParams } from "../../../_sample/states"
 import { getJson } from "../../../_sample/server-api"
 import { CheckoutForm } from "./checkout-form"
@@ -30,31 +24,28 @@ export default async function CheckoutPage({
   const layout = one(sp.layout) === "one" ? "one" : "side"
   if (state === "loading")
     return (
-      <PageBody size="wide">
-        <h1 className="sr-only">{c.loading}</h1>
-        <LoadingFill label={c.loading}>
-          <Split layout="aside" asideWidth={320}>
-            <Skeleton shape="box" />
-            <Skeleton shape="box" />
-          </Split>
-        </LoadingFill>
-      </PageBody>
+      <FormPage
+        width="wide"
+        header={{ title: c.loading, isHidden: true }}
+        loading={{ label: c.loading, "data-testid": "loading" }}
+        aside={<Skeleton shape="box" />}
+      >
+        <Skeleton shape="box" />
+      </FormPage>
     )
   const r = await getJson<Checkout>("/checkout", state)
   if (!r.ok) {
     if (r.status === 401) return <GuestFill next="/screens/checkout" />
     if (r.status === 403) return <ForbiddenFill home="/screens/products" />
     return (
-      <PageBody size="wide">
-        <h1 className="sr-only">{c.errorTitle}</h1>
+      <FormPage width="wide" header={{ title: c.errorTitle, isHidden: true }}>
         <ErrorFill title={c.errorTitle} />
-      </PageBody>
+      </FormPage>
     )
   }
   if (r.data.lines.length === 0)
     return (
-      <PageBody size="wide">
-        <h1 className="sr-only">{c.title}</h1>
+      <FormPage width="wide" header={{ title: c.title, isHidden: true }}>
         <EmptyState
           level={2}
           title={c.emptyTitle}
@@ -63,11 +54,7 @@ export default async function CheckoutPage({
             <ButtonLink href="/screens/products">{c.toProducts}</ButtonLink>
           }
         />
-      </PageBody>
+      </FormPage>
     )
-  return (
-    <PageBody size="wide">
-      <CheckoutForm data={r.data} state={state} layout={layout} />
-    </PageBody>
-  )
+  return <CheckoutForm data={r.data} state={state} layout={layout} />
 }

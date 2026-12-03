@@ -1,0 +1,294 @@
+@layer kriedombu.components {
+  /* 틀(D10 ④) — 페이지 뼈대. 영역 사이는 틀이 쥔다(--sec · 70 틀 공통 「본문 자리」), 폭은 열거형 토큰(--kui-*-max)만.
+     영역은 DOM 순서 = 읽는 순서 = Tab 순서(Atlassian navigation-system) */
+  .kui-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-sec);
+    min-width: 0;
+    padding-block: var(--kui-sec);
+  }
+  .kui-page-notice,
+  .kui-page-main,
+  .kui-page-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-sec);
+    min-width: 0;
+  }
+  .kui-page-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  /* 두 칸(94 Split) 안의 본문 · 옆칸은 줄 높이까지 늘어난다 — 안의 사진 넘김 · 요약 판이 따라올(sticky) 자리 */
+  .kui-split-cell > .kui-page-main,
+  .kui-split-cell > .kui-page-aside {
+    flex: 1 0 auto;
+  }
+  /* 상세 반반 — 옆칸(구매 칸)은 최대 448(70 화면3 「오른쪽(최대 448)」) */
+  .kui-page-aside[data-width="half"] {
+    width: 100%;
+    max-width: var(--kui-form-max);
+  }
+
+  /* 목록 — 왼쪽 필터 칸이 있으면 칸마다 위아래 --sec를 94 Split filter가 가진다(페이지 본문 자리를 대신함 — W2 판정 3-3) */
+  .kui-page[data-filter] {
+    container: kui-list / inline-size;
+    padding-block: 0;
+  }
+  .kui-list-filter {
+    min-width: 0;
+  }
+  /* 필터 칸이 숨는 폭(목록 틀 760 아래)에서만 — 서랍 단추 자리 */
+  @container kui-list (min-width: 760px) {
+    .kui-list-filter-toggle {
+      display: none;
+    }
+  }
+
+  /* 폼 한 열 — 최대 560(70 화면4 · 등록r 한 열) · align center면 가운데 */
+  .kui-form-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-sec);
+    width: 100%;
+    min-width: 0;
+    max-width: var(--kui-column-max);
+  }
+  .kui-form-column[data-align="center"] {
+    margin-inline: auto;
+  }
+
+  /* 가운데 한 장 — 화면 높이 틀 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 줄과 판 사이 16(W2 판정 4) */
+  /* 틀의 칸 질의 이름은 kui-page — 부품이 쓰는 이름 kui를 틀이 가지면 안쪽 부품의 @container kui 질의(9 ButtonGroup 꽉 참 등)가 틀 폭을 재게 된다 */
+  .kui-focus-page {
+    container: kui-page / inline-size;
+    min-width: 0;
+  }
+  .kui-focus-grid {
+    display: grid;
+    min-width: 0;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+    padding: var(--kui-sec) var(--kui-gut);
+  }
+  .kui-focus-grid[data-layout="center"] {
+    place-items: center;
+  }
+  .kui-focus-grid[data-layout="split"] {
+    gap: var(--kui-sec);
+  }
+  @container kui-page (min-width: 760px) {
+    .kui-focus-grid[data-layout="split"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .kui-focus-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    padding: var(--kui-sec);
+    border-radius: var(--kui-card-r);
+    background: var(--surface-secondary);
+  }
+  .kui-focus-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .kui-focus-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-space-4);
+    width: 100%;
+    min-width: 0;
+    max-width: var(--kui-focus-max);
+  }
+
+  /* 목록 옆 상세 — 부모 800부터 화면 높이 틀 · 표 1fr + 상세 400(70 3A) · 칸마다 따로 스크롤. 아래는 한 번에 하나 */
+  .kui-list-detail {
+    container: kui-page / inline-size;
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-list-detail-grid {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+  }
+  .kui-list-detail-head {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: var(--kui-sec) var(--kui-gut);
+  }
+  .kui-list-detail-list {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 var(--kui-gut) var(--kui-gut);
+  }
+  .kui-list-detail-list:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .kui-list-detail-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border: 0 solid var(--border);
+    background: var(--surface);
+  }
+  @container kui-page (min-width: 800px) {
+    .kui-list-detail-grid {
+      height: calc(
+        var(--kui-screen-h) - var(--kui-top-h) - var(--kui-header-h)
+      );
+    }
+    .kui-list-detail-grid[data-panel] {
+      grid-template-columns: minmax(0, 1fr) var(--kui-panel-w);
+    }
+    .kui-list-detail-panel {
+      border-inline-start-width: 1px;
+    }
+  }
+  @container kui-page (width < 800px) {
+    .kui-list-detail[data-show-detail] .kui-list-detail-head,
+    .kui-list-detail[data-show-detail] .kui-list-detail-list,
+    .kui-list-detail:not([data-show-detail]) .kui-list-detail-panel {
+      display: none;
+    }
+  }
+
+  /* 문서 + 패널 — 부모 768부터 화면 높이 틀(위 줄 + 남은 높이) · phone은 폰 폭 한 열(최대 480 · 가운데 — 70 2A) */
+  .kui-doc-page {
+    container: kui-page / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-doc-frame {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-doc-frame[data-width="phone"] {
+    width: 100%;
+    max-width: var(--kui-phone-max);
+    margin-inline: auto;
+  }
+  @container kui-page (min-width: 768px) {
+    .kui-doc-frame[data-width="full"] {
+      height: calc(
+        var(--kui-screen-h) - var(--kui-top-h) - var(--kui-header-h)
+      );
+    }
+  }
+  /* 좁으면 앞뒤 이동이 다음 줄로 — 한 줄에 다 넣으면 320 · 360에서 제목이 0으로 줄고 뒤로 글이 잘린다(check:common 320 roomy 넘침 11) */
+  .kui-doc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    padding: var(--kui-k) var(--kui-gut);
+    border-bottom: 1px solid var(--border);
+  }
+  .kui-doc-title {
+    flex: 1 1 var(--kui-space-9);
+    min-width: 0;
+    margin: 0;
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-doc-body {
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+
+  /* 웹 셸 — 로고 14/20 · 600 · 고리↔글 12(W2 판정 7 — 81 로고 줄과 같은 값) · 로고 뒤 --gut(머리글 안 자리 사이는 머리글이 쥠) */
+  .kui-site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-3);
+    min-height: var(--kui-c-h);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: var(--kui-weight-strong);
+    color: inherit;
+    text-decoration: none;
+  }
+  .kui-site-header-in > .kui-site-brand {
+    margin-inline-end: var(--kui-gut);
+  }
+  .kui-site-frame-gap {
+    flex: 1 1 0%;
+  }
+  .kui-frame-main {
+    min-width: 0;
+  }
+  .kui-site-frame-line {
+    margin: 0;
+  }
+
+  /* 어드민 셸 — 옆 막대는 화면 높이로 위에 붙고, 상단바 높이는 머리글과 같은 식(05 60·70-4) · 층 40(05 70-8) */
+  .kui-admin-frame {
+    display: flex;
+    min-width: 0;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+    background: var(--page, var(--background));
+  }
+  .kui-admin-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-self: flex-start;
+    height: var(--kui-screen-h);
+  }
+  .kui-admin-body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-admin-bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--kui-z-header);
+    display: flex;
+    align-items: center;
+    gap: var(--kui-k);
+    min-width: 0;
+    height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
+    padding-inline: var(--kui-gut);
+    border-bottom: 1px solid var(--chrome-line);
+    background: var(--background);
+  }
+  .kui-admin-crumbs {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kui-admin-main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .kui-admin-brand {
+    font-weight: var(--kui-weight-strong);
+  }
+
+  /* 셸 없는 틀 — 페이지 바탕 */
+  .kui-plain-frame {
+    min-width: 0;
+    background: var(--page, var(--background));
+  }
+}

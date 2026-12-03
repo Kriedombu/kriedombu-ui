@@ -9,7 +9,7 @@ import {
   DetailList,
   List,
   ListRow,
-  PageHead,
+  OverviewPage,
   Panel,
   SectionHead,
   Skeleton,
@@ -21,13 +21,7 @@ import { count } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Dashboard } from "@/lib/screens/types"
 
-import {
-  ErrorFill,
-  ForbiddenFill,
-  GuestFill,
-  LoadingFill,
-} from "../../_sample/fills"
-import { PageBody } from "../../_sample/page-body"
+import { ErrorFill, ForbiddenFill, GuestFill } from "../../_sample/fills"
 import { readState, type SearchParams } from "../../_sample/states"
 import { getJson } from "../../_sample/server-api"
 
@@ -78,16 +72,17 @@ function SaleBlock({
 
 function Loading() {
   return (
-    <PageBody size="full">
-      <PageHead title={c.title} />
-      <LoadingFill label={c.loading}>
-        <div className="grid gap-(--kui-sec)">
-          <Skeleton width="30%" />
-          <Skeleton shape="box" width="100%" />
-          <Skeleton shape="box" width="100%" />
-        </div>
-      </LoadingFill>
-    </PageBody>
+    <OverviewPage
+      width="full"
+      header={{ title: c.title }}
+      loading={{ label: c.loading, "data-testid": "loading" }}
+    >
+      <div className="grid gap-(--kui-sec)">
+        <Skeleton width="30%" />
+        <Skeleton shape="box" width="100%" />
+        <Skeleton shape="box" width="100%" />
+      </div>
+    </OverviewPage>
   )
 }
 
@@ -103,32 +98,37 @@ export default async function DashboardPage({
     if (r.status === 401) return <GuestFill next="/screens/admin" />
     if (r.status === 403) return <ForbiddenFill home="/screens/admin" />
     return (
-      <PageBody size="full">
-        <PageHead title={c.title} />
+      <OverviewPage width="full" header={{ title: c.title }}>
         <ErrorFill title={c.errorTitle} />
-      </PageBody>
+      </OverviewPage>
     )
   }
   const d = r.data
   const left = d.todo.reduce((a, x) => a + x.count, 0)
   return (
-    <PageBody size="full">
-      <PageHead title={c.title} />
-      {d.outcome?.kind === "reject" && (
-        <Alert
-          tone="danger"
-          live="alert"
-          title={d.outcome.problem.title}
-          description={d.outcome.problem.detail}
-        />
-      )}
-      {d.outcome?.kind === "warn" && (
-        <Alert
-          tone="warning"
-          title={d.outcome.warning.title}
-          description={d.outcome.warning.detail}
-        />
-      )}
+    <OverviewPage
+      width="full"
+      header={{ title: c.title }}
+      notice={
+        <>
+          {d.outcome?.kind === "reject" && (
+            <Alert
+              tone="danger"
+              live="alert"
+              title={d.outcome.problem.title}
+              description={d.outcome.problem.detail}
+            />
+          )}
+          {d.outcome?.kind === "warn" && (
+            <Alert
+              tone="warning"
+              title={d.outcome.warning.title}
+              description={d.outcome.warning.detail}
+            />
+          )}
+        </>
+      }
+    >
       <section
         aria-labelledby="todo-head"
         className="flex min-w-0 flex-col gap-(--kui-k)"
@@ -183,6 +183,6 @@ export default async function DashboardPage({
           </List>
         </Panel>
       </Split>
-    </PageBody>
+    </OverviewPage>
   )
 }

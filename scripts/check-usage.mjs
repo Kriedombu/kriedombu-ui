@@ -17,7 +17,8 @@
 //  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
 //     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
 //  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)에 이름이 있다(D8 후속)
-// 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
+//  ⑫ 템플릿 선택(D10 ④): 한 페이지 설명 TEMPLATE_PICK = 내보낸 틀(…Page · …Frame) · 황금 페이지 = 견본 화면 대장 경로 · README 「템플릿 선택」 표 줄이 글자 그대로 · 린트 안내가 페이지 틀을 모두 부름
+// 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -498,6 +499,64 @@ for (const n of ROOT_PARTS) {
   if (readmeRoot && !named(readmeRoot, n))
     fail(`뿌리 부품 ${n}(@root)이 README.md 「### 5.」 절에 없다`)
 }
+
+// ⑫ 템플릿 선택(D10 ④): 한 페이지 설명 TEMPLATE_PICK의 이름 = components/templates의 내보낸 틀(…Page · …Frame — 하위 부품 빼고) ·
+//    황금 페이지는 견본 화면 대장 경로 · README.md 「템플릿 선택」 표에 줄이 글자 그대로 · 조립 린트 안내(TEMPLATE_GUIDE)가 페이지 틀을 모두 부름
+const TEMPLATES_INDEX = path.resolve(
+  root,
+  process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
+)
+const ASSEMBLY_FILE = path.resolve(
+  root,
+  process.env.ASSEMBLY_FILE ?? "components/lint/assembly.ts"
+)
+const tplExports = [
+  ...readFileSync(TEMPLATES_INDEX, "utf8").matchAll(
+    /export\s*\{([^}]*)\}\s*from/g
+  ),
+]
+  .flatMap((m) => m[1].split(","))
+  .map((x) => x.trim())
+  .filter((x) => x && !x.startsWith("type "))
+  .map((x) => x.split(/\s+as\s+/).pop())
+  .filter((x) => /(Page|Frame)$/.test(x))
+const pick = guide.TEMPLATE_PICK ?? []
+const pickNames = pick.map((r) => r.name)
+if (!tplExports.length)
+  fail("components/templates에서 틀 이름을 하나도 찾지 못했다")
+for (const n of tplExports)
+  if (!pickNames.includes(n))
+    fail(`틀 ${n}이 한 페이지 설명 템플릿 선택(TEMPLATE_PICK)에 없다`)
+for (const n of pickNames)
+  if (!tplExports.includes(n))
+    fail(`템플릿 선택의 ${n}은 components/templates가 내보낸 틀이 아니다`)
+const screenPaths = new Set(screens().map((s) => s.path))
+const guideFix = (r) =>
+  `| \`${r.name}\` | ${r.kind} | ${r.when} | ${r.not} | ${r.golden.map((p) => "`" + p + "`").join(" · ")} |`
+for (const r of pick) {
+  if (!r.golden?.length) fail(`템플릿 선택 ${r.name}에 황금 페이지가 없다`)
+  for (const p of r.golden ?? [])
+    if (!screenPaths.has(p))
+      fail(
+        `템플릿 선택 ${r.name}의 황금 페이지 ${p}가 견본 화면 대장(app/(sample)/_sample/registry.ts) 경로가 아니다`
+      )
+  if (!README.includes(guideFix(r)))
+    fail(
+      `README.md 「템플릿 선택」 표에 ${r.name} 줄이 한 페이지 설명과 글자 그대로 같지 않다`
+    )
+}
+if (!README.includes(guide.TEMPLATE_PICK_NOTE ?? "\u0000"))
+  fail(
+    "README.md 「템플릿 선택」에 한 페이지 설명의 풀이(TEMPLATE_PICK_NOTE)가 없다"
+  )
+const tplGuide =
+  readFileSync(ASSEMBLY_FILE, "utf8").match(
+    /export const TEMPLATE_GUIDE =\s*"([^"]*)"/
+  )?.[1] ?? ""
+if (!tplGuide) fail("조립 린트 안내 TEMPLATE_GUIDE를 찾지 못했다")
+for (const r of pick.filter((x) => x.kind === "페이지"))
+  if (tplGuide && !named(tplGuide, r.name))
+    fail(`조립 린트 안내(TEMPLATE_GUIDE)가 페이지 틀 ${r.name}을 부르지 않는다`)
 
 if (failures.length) {
   console.error(

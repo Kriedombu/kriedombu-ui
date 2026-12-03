@@ -100,11 +100,11 @@ export default {
       await begin(t)
       await t.open({ layout: "split" })
       const grid = '[data-testid="intro"]'
-      await atParent(t, "main .\\@container", 760)
+      await atParent(t, '[data-slot="focus-page"]', 760)
       t.near((await box(t, grid)).y, (await box(t, PANEL)).y, 400, "나란히")
       const i = await box(t, grid)
       t.ok(i.x + i.width <= (await box(t, PANEL)).x + 1, "왼쪽 소개")
-      await atParent(t, "main .\\@container", 759)
+      await atParent(t, '[data-slot="focus-page"]', 759)
       t.ok(
         (await box(t, PANEL)).y >
           (await box(t, grid)).y + (await box(t, grid)).height - 1,

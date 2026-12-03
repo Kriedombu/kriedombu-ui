@@ -386,6 +386,18 @@ export function checkShape(table, parts, cover = parts) {
         `${where} — 시험 · 해당없음 · 뺌 · 자리 가운데 하나만(지금 ${marks.join(" · ") || "없음"})`
       )
     if (r.시험 && !r.시험.보기?.length) errors.push(`${where} — 보기 없음`)
+    // 같은 곳을 따로 여러 번 누르는 동시 요청 줄 — 누름 사이의 실제 시간은 부하에 따라 늘어난다(2026-12-03 attempt-key/동1:
+    // 가짜 서버 300ms 안에 둘째 누름이 들어가야 했는데 firefox 묶음 부하에서 늦어 새 키 [2,2]). 첫 누름이 연 창(응답 · 타이머) 안에
+    // 둘째가 들어가야 하면 시계를 심고(시각) 「시계」로 옮기거나 창값 · 막대쥠으로 잡는다. 결과가 누름 사이 시간과 무관하면 「시계무관: 까닭」
+    if (r.시험 && r.갈래 === "동시 요청" && !r.시험.시각 && !r.시험.시계무관) {
+      const steps = r.시험.하기 ?? []
+      const presses = steps.filter((s) => "누름" in s).map((s) => s.누름)
+      const held = steps.some((s) => "창값" in s || "막대쥠" in s)
+      if (!held && presses.some((p, i) => presses.indexOf(p) !== i))
+        errors.push(
+          `${where} — 같은 곳을 따로 여러 번 누르는 동시 요청 줄: 시계를 심거나(시각 + 하기 「시계」) 창값 · 막대쥠으로 잡거나, 시간과 무관하면 「시계무관: 까닭」`
+        )
+    }
   }
   // 부품 쪽마다 갈래 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 줄로
   for (const slug of cover)

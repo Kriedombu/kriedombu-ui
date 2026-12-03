@@ -1,0 +1,12 @@
+{
+  "layout": [
+    "/frame-demo/site-frame",
+    "/frame-demo/admin-frame",
+    "/frame-demo/plain-frame"
+  ],
+  "a11y": [
+    "/frame-demo/site-frame",
+    "/frame-demo/admin-frame",
+    "/frame-demo/plain-frame"
+  ]
+}

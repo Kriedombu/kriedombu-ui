@@ -44,6 +44,8 @@ import {
   RADIUS_ROWS,
   ROLE_GROUPS,
   SECTIONS,
+  TEMPLATE_PICK,
+  TEMPLATE_PICK_NOTE,
   TYPE_STEPS,
   VERSION_RULES,
 } from "./data"
@@ -503,6 +505,29 @@ export default function GuidePage() {
               <Field label="1/4 quarter" name="guide-w-q-3" width="quarter" />
               <Field label="1/4 quarter" name="guide-w-q-4" width="quarter" />
             </FormSection>
+          </div>
+          <div className="grid gap-3" data-testid="template-pick">
+            <h3 className={H3}>템플릿 선택</h3>
+            <p className="m-0 text-sm">{TEMPLATE_PICK_NOTE}</p>
+            <ul className="m-0 grid list-none gap-3 p-0">
+              {TEMPLATE_PICK.map((r) => (
+                <li key={r.name} className="grid gap-1" data-template={r.name}>
+                  <p className="m-0 text-sm">
+                    <code>{r.name}</code> · {r.kind} 틀 — {r.when}
+                  </p>
+                  <p className="m-0 text-sm">쓰지 않을 때: {r.not}</p>
+                  <p className="m-0 text-sm">
+                    황금 페이지:{" "}
+                    {r.golden.map((p, i) => (
+                      <span key={p}>
+                        {i ? " · " : null}
+                        <TextLink href={p}>{p}</TextLink>
+                      </span>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 

@@ -15,6 +15,7 @@ import { OVERLAY } from "./_usage/overlay.ts"
 import { PHOTO } from "./_usage/photo.ts"
 import { STATUS } from "./_usage/status.ts"
 import { TABLE } from "./_usage/table.ts"
+import { TEMPLATES } from "./_usage/templates.ts"
 import { TEXT } from "./_usage/text.ts"
 
 export type UsageProp = {
@@ -58,4 +59,5 @@ export const USAGE: Record<string, Usage> = {
   ...NAV,
   ...TEXT,
   ...BEHAVIOR,
+  ...TEMPLATES,
 }

@@ -1,0 +1,61 @@
+// 틀 · 문서 + 패널(검토 · 작성처럼 화면 높이를 다 쓰는 작업 자리) — 영역 bar → main(D10 ④)
+// bar: 뒤로 링크 · 제목 한 줄(말줄임 · 120) · 앞뒤 이동(PrevNext). main: 남은 높이를 채움(94 SplitPane — 칸마다 따로 스크롤)
+// width full: 부모 768부터 화면 높이 틀 · phone: 폰 폭 한 열(최대 480 --kui-phone-max · 가운데 — 큰 화면에서 2A를 봄)
+// 근거: 70 1B · 2A · 판정 1B 2A · Atlassian navigation-system(영역 순서가 랜드마크 · Tab 순서)
+import type { ReactNode } from "react"
+
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { PrevNext } from "../nav/PrevNext.tsx"
+import { TextLink } from "../nav/TextLink.tsx"
+import { Truncate } from "../text/Truncate.tsx"
+import type { PageBack } from "./types.ts"
+
+export type DocumentPageProps = DomProps & {
+  /** full 화면 높이 틀(기본) · phone 폰 폭 한 열 */
+  width?: "full" | "phone"
+  /** 위 줄 — 뒤로 · 제목(h1) · 앞뒤 이동 */
+  bar: {
+    back: Required<PageBack>
+    title: string
+    /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */
+    pager?: {
+      total: number
+      value: number
+      prevHref: string | null
+      nextHref: string | null
+    }
+  }
+  /** 남은 높이를 채우는 본문(SplitPane) */
+  children: ReactNode
+}
+
+/** 문서 + 패널 틀 */
+export function DocumentPage({
+  width = "full",
+  bar,
+  children,
+  ...rest
+}: DocumentPageProps) {
+  return (
+    <div className="kui-doc-page">
+      <div
+        {...domProps(rest, "document-page")}
+        className="kui-doc-frame"
+        data-width={width}
+      >
+        <div className="kui-doc-bar" data-slot="document-bar">
+          <TextLink href={bar.back.href} variant="sub" isStandalone>
+            {bar.back.label}
+          </TextLink>
+          <h1 className="kui-doc-title">
+            <Truncate>{bar.title}</Truncate>
+          </h1>
+          {bar.pager && <PrevNext {...bar.pager} />}
+        </div>
+        <div className="kui-doc-body" data-slot="document-body">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}

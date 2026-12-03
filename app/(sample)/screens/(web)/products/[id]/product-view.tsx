@@ -12,12 +12,12 @@ import {
   ButtonGroup,
   ButtonLink,
   DetailList,
+  DetailPage,
   DisclosureGroup,
   DisclosureItem,
   Gallery,
   Price,
   QuantityField,
-  Split,
   StatusBadge,
   TextLink,
   notify,
@@ -104,8 +104,130 @@ export function ProductView({
     large: null,
     small: null,
   }))
+  // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆). 구매 칸 폭(최대 448)은 틀이 정한다
   return (
-    <Split layout="half" data-testid="detail">
+    <DetailPage
+      data-testid="detail"
+      asideWidth="half"
+      aside={
+        <>
+          <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">
+            {p.name}
+          </h1>
+          <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) [overflow-wrap:anywhere] text-(--muted)">
+            {p.spec}
+          </p>
+          <Price
+            size="lg"
+            label={c.priceLabel}
+            value={
+              p.isGuest
+                ? screenCopy.products.guestPrice
+                : soldOut
+                  ? screenCopy.products.soldOut
+                  : won(p.price)
+            }
+            note={p.isGuest || soldOut ? undefined : c.note}
+          />
+          {/* 재고 적음 · 신상품은 값 아래 배지 한 줄(품절은 값 자리 글) — 목록 카드의 배지와 같은 뜻을 상세에서도 보인다(W2 판정 2) */}
+          {(p.stock === "low" || p.isNew) && (
+            <div
+              className="flex flex-wrap gap-(--kui-space-1)"
+              data-testid="detail-badges"
+            >
+              {p.stock === "low" && (
+                <StatusBadge tone="warning">
+                  {screenCopy.products.low}
+                </StatusBadge>
+              )}
+              {p.isNew && (
+                <StatusBadge tone="info">
+                  {screenCopy.products.isNew}
+                </StatusBadge>
+              )}
+            </div>
+          )}
+          <QuantityField
+            label={c.qtyLabel}
+            itemName={p.name}
+            value={qty}
+            onChange={setQty}
+            minValue={1}
+            maxValue={999}
+            isDisabled={soldOut}
+            isPending={busy !== null}
+          />
+          <ButtonGroup>
+            <Button
+              onPress={() => send("cart")}
+              isPending={busy === "cart"}
+              isDisabled={soldOut}
+              data-testid="cart"
+            >
+              {c.cart}
+            </Button>
+            <Button
+              variant="outline"
+              onPress={() => send("quote")}
+              isPending={busy === "quote"}
+              data-testid="quote"
+            >
+              {c.quote}
+            </Button>
+          </ButtonGroup>
+          {notice && (
+            <Alert
+              tone={notice.tone}
+              live={notice.tone === "danger" ? "alert" : "status"}
+              title={notice.title}
+              description={notice.text}
+            >
+              {notice.login && (
+                <ButtonLink
+                  size="sm"
+                  variant="outline"
+                  href={`/screens/login?next=/screens/products/${p.id}`}
+                >
+                  {c.login}
+                </ButtonLink>
+              )}
+            </Alert>
+          )}
+          <DisclosureGroup
+            variant="divided"
+            defaultExpandedKeys={["info"]}
+            aria-label={c.info}
+          >
+            <DisclosureItem id="info" title={c.info}>
+              <DetailList
+                items={[
+                  { label: c.code, value: p.code },
+                  { label: c.spec, value: p.spec },
+                  { label: c.stock, value: c.stockText[p.stock] },
+                  {
+                    label: screenCopy.create.description2,
+                    value: p.description || undefined,
+                  },
+                ]}
+              />
+            </DisclosureItem>
+            <DisclosureItem id="shipping" title={c.shipping}>
+              <p className="m-0">{c.shippingText}</p>
+            </DisclosureItem>
+            <DisclosureItem id="ask" title={c.ask}>
+              <div className="flex flex-col items-start gap-(--kui-k)">
+                <p id="ask" className="m-0">
+                  {c.askText}
+                </p>
+                <TextLink href="#ask" isStandalone data-testid="ask-link">
+                  {c.askButton}
+                </TextLink>
+              </div>
+            </DisclosureItem>
+          </DisclosureGroup>
+        </>
+      }
+    >
       <div
         className="@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)"
         data-testid="gallery-box"
@@ -116,124 +238,6 @@ export function ProductView({
           fallbackIcon={<Package />}
         />
       </div>
-      <div
-        // kui-allow no-arbitrary-width: 상품 구매 칸 448 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
-        className="flex w-full max-w-[448px] min-w-0 flex-col gap-(--kui-k)"
-        data-testid="buy"
-      >
-        <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">
-          {p.name}
-        </h1>
-        <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) [overflow-wrap:anywhere] text-(--muted)">
-          {p.spec}
-        </p>
-        <Price
-          size="lg"
-          label={c.priceLabel}
-          value={
-            p.isGuest
-              ? screenCopy.products.guestPrice
-              : soldOut
-                ? screenCopy.products.soldOut
-                : won(p.price)
-          }
-          note={p.isGuest || soldOut ? undefined : c.note}
-        />
-        {/* 재고 적음 · 신상품은 값 아래 배지 한 줄(품절은 값 자리 글) — 목록 카드의 배지와 같은 뜻을 상세에서도 보인다(W2 판정 2) */}
-        {(p.stock === "low" || p.isNew) && (
-          <div
-            className="flex flex-wrap gap-(--kui-space-1)"
-            data-testid="detail-badges"
-          >
-            {p.stock === "low" && (
-              <StatusBadge tone="warning">
-                {screenCopy.products.low}
-              </StatusBadge>
-            )}
-            {p.isNew && (
-              <StatusBadge tone="info">{screenCopy.products.isNew}</StatusBadge>
-            )}
-          </div>
-        )}
-        <QuantityField
-          label={c.qtyLabel}
-          itemName={p.name}
-          value={qty}
-          onChange={setQty}
-          minValue={1}
-          maxValue={999}
-          isDisabled={soldOut}
-          isPending={busy !== null}
-        />
-        <ButtonGroup>
-          <Button
-            onPress={() => send("cart")}
-            isPending={busy === "cart"}
-            isDisabled={soldOut}
-            data-testid="cart"
-          >
-            {c.cart}
-          </Button>
-          <Button
-            variant="outline"
-            onPress={() => send("quote")}
-            isPending={busy === "quote"}
-            data-testid="quote"
-          >
-            {c.quote}
-          </Button>
-        </ButtonGroup>
-        {notice && (
-          <Alert
-            tone={notice.tone}
-            live={notice.tone === "danger" ? "alert" : "status"}
-            title={notice.title}
-            description={notice.text}
-          >
-            {notice.login && (
-              <ButtonLink
-                size="sm"
-                variant="outline"
-                href={`/screens/login?next=/screens/products/${p.id}`}
-              >
-                {c.login}
-              </ButtonLink>
-            )}
-          </Alert>
-        )}
-        <DisclosureGroup
-          variant="divided"
-          defaultExpandedKeys={["info"]}
-          aria-label={c.info}
-        >
-          <DisclosureItem id="info" title={c.info}>
-            <DetailList
-              items={[
-                { label: c.code, value: p.code },
-                { label: c.spec, value: p.spec },
-                { label: c.stock, value: c.stockText[p.stock] },
-                {
-                  label: screenCopy.create.description2,
-                  value: p.description || undefined,
-                },
-              ]}
-            />
-          </DisclosureItem>
-          <DisclosureItem id="shipping" title={c.shipping}>
-            <p className="m-0">{c.shippingText}</p>
-          </DisclosureItem>
-          <DisclosureItem id="ask" title={c.ask}>
-            <div className="flex flex-col items-start gap-(--kui-k)">
-              <p id="ask" className="m-0">
-                {c.askText}
-              </p>
-              <TextLink href="#ask" isStandalone data-testid="ask-link">
-                {c.askButton}
-              </TextLink>
-            </div>
-          </DisclosureItem>
-        </DisclosureGroup>
-      </div>
-    </Split>
+    </DetailPage>
   )
 }

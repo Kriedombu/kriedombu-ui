@@ -1,0 +1,95 @@
+// 틀 · 폼(주문서 · 등록 · 고침) — 영역 header → actions → notice → main → aside(D10 ④). 폼 요소(<form>)는 앱이 틀 밖에서 감싼다(제출 · 검사는 앱)
+// layout two: 머리 오른쪽에 [보조][주] · 본문 + 옆칸 320(부모 800부터) — 70 등록r · 화면4
+// layout one: 한 열(최대 560 --kui-column-max) — 머리 · 알림 · 본문 · 옆칸(요약) 다음 맨 아래에 [보조][주](보조 왼쪽 · 주 오른쪽 — 05 70-5 · 규칙 12)
+//   align start(어드민 — 왼쪽 맞춤) · center(웹 주문서 — 가운데)
+// 근거: Polaris s-page(primary-action · secondary-actions) · Primer PageLayout · 70 화면4 · 등록r · 4.9 「폼(어드민 등록) 두 열 · 머리 오른쪽 [취소][저장] / 한 열」
+import type { ReactNode } from "react"
+
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { Container } from "../layout/Container.tsx"
+import { Split } from "../layout/Grid.tsx"
+import { actionsOf, BodySlot, HeadSlot, NoticeSlot } from "./page-head.tsx"
+import type { PageHeadSlots, PageWidth } from "./types.ts"
+
+export type FormPageProps = DomProps &
+  PageHeadSlots & {
+    /** 페이지 폭 — page 1200(기본) · wide 880 · full */
+    width?: PageWidth
+    /** 옆칸(요약 판 · 판매 정보) — two는 오른쪽 320, one은 본문 다음 */
+    aside?: ReactNode
+    /** 본문(입력 판들) */
+    children: ReactNode
+  } & (
+    | {
+        /** two 본문 + 옆칸(기본) · one 한 열 560 */
+        layout?: "two"
+        align?: never
+      }
+    | {
+        layout: "one"
+        /** 한 열의 자리 — start(기본) · center */
+        align?: "start" | "center"
+      }
+  )
+
+/** 폼 틀 — 행동 자리는 두 열이면 머리 오른쪽, 한 열이면 맨 아래 */
+export function FormPage({
+  width = "page",
+  layout = "two",
+  align = "start",
+  header,
+  primaryAction,
+  secondaryActions,
+  notice,
+  loading,
+  aside,
+  children,
+  ...rest
+}: FormPageProps) {
+  const actions = actionsOf({ primaryAction, secondaryActions })
+  const main = (
+    <div className="kui-page-main" data-slot="page-main">
+      {children}
+    </div>
+  )
+  const side =
+    aside == null ? null : (
+      <div className="kui-page-aside" data-slot="page-aside">
+        {aside}
+      </div>
+    )
+  if (layout === "one")
+    return (
+      <Container size={width}>
+        <div {...domProps(rest, "form-page")} className="kui-page">
+          <div className="kui-form-column" data-align={align}>
+            <HeadSlot header={header} />
+            <NoticeSlot notice={notice} />
+            <BodySlot header={header} loading={loading}>
+              {main}
+              {side}
+            </BodySlot>
+            {actions}
+          </div>
+        </div>
+      </Container>
+    )
+  return (
+    <Container size={width}>
+      <div {...domProps(rest, "form-page")} className="kui-page">
+        <HeadSlot header={header} actions={actions} />
+        <NoticeSlot notice={notice} />
+        <BodySlot header={header} loading={loading}>
+          {side ? (
+            <Split layout="aside" asideWidth={320}>
+              {main}
+              {side}
+            </Split>
+          ) : (
+            main
+          )}
+        </BodySlot>
+      </div>
+    </Container>
+  )
+}

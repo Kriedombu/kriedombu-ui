@@ -264,12 +264,19 @@ try {
         for (let i = 0; i < 40; i++) {
           await page.keyboard.press("Tab")
           const f = await page.evaluate(() => {
-            const el = document.activeElement
+            let el = document.activeElement
             if (!el || el === document.body || !el.closest("[data-demo]"))
               return null
+            // 같은 출처 iframe(셸 틀 데모 — D10 ④)은 그 안 문서의 초점 요소를 본다 — 고리는 iframe 안에 그려진다
+            while (el?.tagName === "IFRAME" && el.contentDocument)
+              el = el.contentDocument.activeElement
+            if (!el) return "iframe 안 초점 없음"
+            const doc = el.ownerDocument
+            const win = doc.defaultView
+            if (el === doc.body) return "iframe 안 초점이 문서 몸통(고리 없음)"
             let seen = false
-            for (let x = el; x && x !== document.body; x = x.parentElement) {
-              const s = getComputedStyle(x)
+            for (let x = el; x && x !== doc.body; x = x.parentElement) {
+              const s = win.getComputedStyle(x)
               if (
                 s.outlineStyle !== "none" &&
                 parseFloat(s.outlineWidth) >= 2
@@ -283,7 +290,7 @@ try {
               for (const x of el
                 .closest("label, [data-slot]")
                 ?.querySelectorAll("*") ?? []) {
-                const s = getComputedStyle(x)
+                const s = win.getComputedStyle(x)
                 if (
                   s.outlineStyle !== "none" &&
                   parseFloat(s.outlineWidth) >= 2

@@ -23,6 +23,7 @@ x-kui:
       components:
         - "ActivityPanel"
         - "AddressFields"
+        - "AdminFrame"
         - "Alert"
         - "AlertActions"
         - "AlertList"
@@ -74,11 +75,13 @@ x-kui:
         - "DateField"
         - "DateRange"
         - "DetailList"
+        - "DetailPage"
         - "DetailRow"
         - "Disclosure"
         - "DisclosureGroup"
         - "DisclosureItem"
         - "Divider"
+        - "DocumentPage"
         - "DonutChart"
         - "Drawer"
         - "DueText"
@@ -100,9 +103,11 @@ x-kui:
         - "FilterDrawer"
         - "FilterPanel"
         - "FilterPick"
+        - "FocusPage"
         - "Footer"
         - "FormDialog"
         - "FormFrame"
+        - "FormPage"
         - "FormSection"
         - "Gallery"
         - "HeaderIconLink"
@@ -118,6 +123,9 @@ x-kui:
         - "LinkCard"
         - "LinkTiles"
         - "List"
+        - "ListDetailPage"
+        - "ListPage"
+        - "ListPageFilterToggle"
         - "ListPanel"
         - "ListRow"
         - "Mark"
@@ -132,6 +140,7 @@ x-kui:
         - "Num"
         - "NumberList"
         - "OTPField"
+        - "OverviewPage"
         - "PageHead"
         - "Pagination"
         - "Panel"
@@ -139,6 +148,7 @@ x-kui:
         - "Person"
         - "Photo"
         - "PhotoManager"
+        - "PlainFrame"
         - "Popover"
         - "PrevNext"
         - "Price"
@@ -167,6 +177,7 @@ x-kui:
         - "SideNavRailToggle"
         - "SideNavRoot"
         - "SideNavTrigger"
+        - "SiteFrame"
         - "Skeleton"
         - "SkeletonGroup"
         - "Slider"
@@ -245,6 +256,7 @@ x-kui:
         - "ActivityPanelProps"
         - "AddressFieldsProps"
         - "AddressValue"
+        - "AdminFrameProps"
         - "AlertProps"
         - "AlertReject"
         - "AlertRejectsProps"
@@ -319,11 +331,13 @@ x-kui:
         - "Density"
         - "DetailItem"
         - "DetailListProps"
+        - "DetailPageProps"
         - "DialogError"
         - "DisclosureGroupProps"
         - "DisclosureItemProps"
         - "DisclosureProps"
         - "DividerProps"
+        - "DocumentPageProps"
         - "DomProps"
         - "DonutChartProps"
         - "DonutDatum"
@@ -359,10 +373,12 @@ x-kui:
         - "FilterPanelItem"
         - "FilterPanelProps"
         - "FilterPickProps"
+        - "FocusPageProps"
         - "FooterLink"
         - "FooterProps"
         - "FormDialogProps"
         - "FormFrameProps"
+        - "FormPageProps"
         - "FormSectionProps"
         - "GalleryImage"
         - "GalleryProps"
@@ -381,9 +397,13 @@ x-kui:
         - "LineCardLine"
         - "LineCardListProps"
         - "LineCardProps"
+        - "LinkAction"
         - "LinkCardProps"
         - "LinkProps"
         - "LinkTilesProps"
+        - "ListDetailPageProps"
+        - "ListPageFilterToggleProps"
+        - "ListPageProps"
         - "ListPanelProps"
         - "ListProps"
         - "ListRowProps"
@@ -406,8 +426,14 @@ x-kui:
         - "NumProps"
         - "NumberListProps"
         - "OTPFieldProps"
+        - "OverviewPageProps"
+        - "PageAction"
+        - "PageBack"
         - "PageHeadProps"
+        - "PageHeadSlots"
+        - "PageHeader"
         - "PageVar"
+        - "PageWidth"
         - "PaginationProps"
         - "PanelProps"
         - "PanelTag"
@@ -423,10 +449,13 @@ x-kui:
         - "PhotoRadius"
         - "PhotoRatio"
         - "PhotoResult"
+        - "PlainFrameProps"
         - "PopoverProps"
         - "Postcode"
+        - "PressAction"
         - "PrevNextProps"
         - "PriceProps"
+        - "PrintAction"
         - "PrintButtonProps"
         - "ProductCardMedia"
         - "ProductCardProps"
@@ -455,6 +484,7 @@ x-kui:
         - "ScrollShadowProps"
         - "SearchFieldProps"
         - "SearchKind"
+        - "SecondaryAction"
         - "SectionHeadProps"
         - "SegmentOption"
         - "SegmentedControlProps"
@@ -466,6 +496,8 @@ x-kui:
         - "SideNavLink"
         - "SideNavProps"
         - "SideNavRootProps"
+        - "SiteFrameProps"
+        - "SiteFrameTool"
         - "SkeletonProps"
         - "SliderProps"
         - "SortDirection"
@@ -489,6 +521,7 @@ x-kui:
         - "StickyBarItemProps"
         - "StickyBarProps"
         - "StickyHeaderProps"
+        - "SubmitAction"
         - "SummaryPanelProps"
         - "SwitchProps"
         - "TabItem"
@@ -622,6 +655,18 @@ x-kui:
         isDisabled: { type: "boolean", required: false, default: "false" }
         isReadOnly: { type: "boolean", required: false, default: "false" }
         isPending: { type: "boolean", required: false, default: "false" }
+    AdminFrame:
+      entry: "."
+      source: "components/templates/AdminFrame.tsx"
+      props: "AdminFrameProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        brand: { type: "DomProps & { name: string; logo?: ReactNode }", required: true }
+        nav: { type: "readonly SideNavGroup[]", required: true }
+        user: { type: "{ name: string; description?: string }", required: false }
+        crumbs: { type: "readonly Crumb[]", required: true }
+        children: { type: "ReactNode", required: true }
     Alert:
       entry: "."
       source: "components/notice/Alert.tsx"
@@ -1664,6 +1709,22 @@ x-kui:
         narrow: { type: "\"two\" | \"stack\"", required: false, default: "\"two\"" }
         columns: { type: "2 | 3 | 4", required: false, default: "3" }
         empty: { type: "ReactNode", required: false }
+    DetailPage:
+      entry: "."
+      source: "components/templates/DetailPage.tsx"
+      props: "DetailPageProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        header: { type: "PageHeader", required: false }
+        primaryAction: { type: "PageAction", required: false }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        width: { type: "PageWidth", required: false, default: "\"page\"" }
+        aside: { type: "ReactNode", required: false }
+        asideWidth: { type: "256 | 320 | \"half\"", required: false, default: "320" }
+        children: { type: "ReactNode", required: true }
     DetailRow:
       entry: "."
       source: "components/table/DetailList.tsx"
@@ -1727,6 +1788,16 @@ x-kui:
         id: { type: "string", required: false }
         orientation: { type: "\"horizontal\" | \"vertical\"", required: false, default: "\"horizontal\"" }
         isDecorative: { type: "boolean", required: false, default: "true" }
+    DocumentPage:
+      entry: "."
+      source: "components/templates/DocumentPage.tsx"
+      props: "DocumentPageProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        width: { type: "\"full\" | \"phone\"", required: false, default: "\"full\"" }
+        bar: { type: "{ back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }", required: true }
+        children: { type: "ReactNode", required: true }
     DonutChart:
       entry: "."
       source: "components/chart/DonutChart.tsx"
@@ -2062,6 +2133,17 @@ x-kui:
         clearable: { type: "boolean", required: false, default: "true" }
         clearLabel: { type: "string", required: false }
         isDisabled: { type: "boolean", required: false, default: "false" }
+    FocusPage:
+      entry: "."
+      source: "components/templates/FocusPage.tsx"
+      props: "FocusPageProps"
+      variants: "layout=center · layout=split"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
+        layout: { type: "\"center\" | \"split\"", required: false, default: "\"center\"" }
+        aside: { type: "DomProps & { label: string; children: ReactNode }", required: true, only: "layout=split" }
     Footer:
       entry: "."
       source: "components/nav/Footer.tsx"
@@ -2115,6 +2197,24 @@ x-kui:
         actions: { type: "ReactNode", required: false }
         requiredMark: { type: "RequiredMark", required: false }
         children: { type: "ReactNode", required: true }
+    FormPage:
+      entry: "."
+      source: "components/templates/FormPage.tsx"
+      props: "FormPageProps"
+      variants: "layout=two · layout=one"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        header: { type: "PageHeader", required: false }
+        primaryAction: { type: "PageAction", required: false }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        width: { type: "PageWidth", required: false, default: "\"page\"" }
+        aside: { type: "ReactNode", required: false }
+        children: { type: "ReactNode", required: true }
+        layout: { type: "\"two\" | \"one\"", required: false, default: "\"two\"" }
+        align: { type: "\"start\" | \"center\"", required: false, only: "layout=one", default: "\"start\"" }
     FormSection:
       entry: "."
       source: "components/input/FormFrame.tsx"
@@ -2307,6 +2407,42 @@ x-kui:
         isOrdered: { type: "boolean", required: false, default: "false" }
         empty: { type: "ReactNode", required: false }
         children: { type: "ReactNode", required: false }
+    ListDetailPage:
+      entry: "."
+      source: "components/templates/ListDetailPage.tsx"
+      props: "ListDetailPageProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        header: { type: "PageHeader", required: false }
+        list: { type: "{ label: string; children: ReactNode; isEmpty?: boolean }", required: true }
+        detail: { type: "DomProps & { label: string; children: ReactNode }", required: false }
+        showDetail: { type: "boolean", required: false, default: "false" }
+        announce: { type: "string", required: false }
+        ref: { type: "Ref<HTMLDivElement>", required: false }
+    ListPage:
+      entry: "."
+      source: "components/templates/ListPage.tsx"
+      props: "ListPageProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        header: { type: "PageHeader", required: false }
+        primaryAction: { type: "PageAction", required: false }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        width: { type: "\"page\" | \"full\"", required: false, default: "\"page\"" }
+        filter: { type: "DomProps & { label: string; children: ReactNode }", required: false }
+        children: { type: "ReactNode", required: true }
+    ListPageFilterToggle:
+      entry: "."
+      source: "components/templates/ListPage.tsx"
+      props: "ListPageFilterToggleProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
     ListPanel:
       entry: "."
       source: "components/table/ListPanel.tsx"
@@ -2531,6 +2667,20 @@ x-kui:
         maxLength: { type: "number", required: false, default: "6" }
         onComplete: { type: "(v: string) => void", required: false }
         onBlur: { type: "() => void", required: false }
+    OverviewPage:
+      entry: "."
+      source: "components/templates/OverviewPage.tsx"
+      props: "OverviewPageProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        header: { type: "PageHeader", required: false }
+        primaryAction: { type: "PageAction", required: false }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        width: { type: "PageWidth", required: false, default: "\"page\"" }
+        children: { type: "ReactNode", required: true }
     PageHead:
       entry: "."
       source: "components/text/PageHead.tsx"
@@ -2666,6 +2816,14 @@ x-kui:
         onUpload: { type: "(file: File, options: { replace?: string }) => Promise<PhotoResult>", required: true }
         onArrange: { type: "(change: PhotoArrange) => Promise<PhotoResult>", required: true }
         onReload: { type: "() => Promise<unknown>", required: true }
+    PlainFrame:
+      entry: "."
+      source: "components/templates/PlainFrame.tsx"
+      props: "PlainFrameProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        children: { type: "ReactNode", required: true }
     Popover:
       entry: "."
       source: "components/overlay/Popover.tsx"
@@ -3093,6 +3251,20 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
+    SiteFrame:
+      entry: "."
+      source: "components/templates/SiteFrame.tsx"
+      props: "SiteFrameProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        brand: { type: "DomProps & { name: string; href: string; logo?: ReactNode }", required: true }
+        nav: { type: "readonly NavItem[]", required: true }
+        navTitle: { type: "string", required: true }
+        tools: { type: "readonly SiteFrameTool[]", required: false, default: "[]" }
+        themeToggle: { type: "boolean", required: false, default: "true" }
+        footer: { type: "{ lines: readonly string[]; links?: readonly FooterLink[] }", required: true }
+        children: { type: "ReactNode", required: true }
     Skeleton:
       entry: "."
       source: "components/status/Skeleton.tsx"
@@ -3866,6 +4038,10 @@ x-kui-tokens:
     - "--kui-text-max"
     - "--kui-form-max"
     - "--kui-prose-max"
+    - "--kui-focus-max"
+    - "--kui-phone-max"
+    - "--kui-column-max"
+    - "--kui-panel-w"
     - "--kui-weight-title"
     - "--kui-weight-strong"
     - "--kui-weight-control"

@@ -8,9 +8,8 @@ import {
   ActivityPanel,
   Alert,
   AsidePanel,
-  Button,
-  ButtonGroup,
   ButtonLink,
+  DetailPage,
   DetailList,
   EditableSection,
   EditableSections,
@@ -19,12 +18,8 @@ import {
   FileValue,
   List,
   ListRow,
-  PageHead,
   Panel,
-  PrintButton,
   SetCrumb,
-  Split,
-  StatusBadge,
   SummaryPanel,
   Tabs,
   TextArea,
@@ -244,55 +239,69 @@ export function OrderDetailView({
       />
     </AsidePanel>
   )
-  const main = (
-    <div className="flex min-w-0 flex-col gap-(--kui-sec)">
+  const sections = (
+    <>
       {info}
       {lines}
       {memo}
       {file}
-    </div>
+    </>
   )
+  // 상세 틀 DetailPage full(D10 ④) — 머리(뒤로 · 제목 · 배지 · 보조 줄) · 행동(인쇄 보조 + 승인 주) · 알림 · 본문 + 옆칸 320
   return (
     <>
       <SetCrumb label={o.id} />
-      <PageHead
-        back={{ href: back, label: c.back }}
-        title={o.id}
-        badge={<StatusBadge tone={TONE[o.status]}>{s[o.status]}</StatusBadge>}
-        meta={`${o.dateText} · ${o.account}`}
-        actions={
-          <ButtonGroup>
-            <PrintButton label={c.print} />
-            {o.canEdit && o.status === "waiting" && (
-              <Button isPending={busy} onPress={approve} data-testid="approve">
-                {c.approve}
-              </Button>
-            )}
-          </ButtonGroup>
+      <DetailPage
+        width="full"
+        header={{
+          title: o.id,
+          back: { href: back, label: c.back },
+          badge: { tone: TONE[o.status], label: s[o.status] },
+          meta: `${o.dateText} · ${o.account}`,
+        }}
+        secondaryActions={[{ print: true, label: c.print }]}
+        primaryAction={
+          o.canEdit && o.status === "waiting"
+            ? {
+                label: c.approve,
+                onPress: approve,
+                isPending: busy,
+                "data-testid": "approve",
+              }
+            : undefined
         }
-      />
-      {notice && (
-        <Alert
-          tone={notice.tone}
-          live={notice.tone === "danger" ? "alert" : "status"}
-          title={notice.title}
-          description={notice.text}
-        />
-      )}
-      {layout === "tabs" ? (
-        <Tabs
-          label={c.layoutTabs}
-          items={[
-            { id: "info", label: c.tabs.info, content: main },
-            { id: "activity", label: c.tabs.activity, content: aside },
-          ]}
-        />
-      ) : (
-        <Split layout="aside" asideWidth={320}>
-          {main}
-          {aside}
-        </Split>
-      )}
+        notice={
+          notice && (
+            <Alert
+              tone={notice.tone}
+              live={notice.tone === "danger" ? "alert" : "status"}
+              title={notice.title}
+              description={notice.text}
+            />
+          )
+        }
+        aside={layout === "tabs" ? undefined : aside}
+      >
+        {layout === "tabs" ? (
+          <Tabs
+            label={c.layoutTabs}
+            items={[
+              {
+                id: "info",
+                label: c.tabs.info,
+                content: (
+                  <div className="flex min-w-0 flex-col gap-(--kui-sec)">
+                    {sections}
+                  </div>
+                ),
+              },
+              { id: "activity", label: c.tabs.activity, content: aside },
+            ]}
+          />
+        ) : (
+          sections
+        )}
+      </DetailPage>
     </>
   )
 }

@@ -145,7 +145,25 @@ export const FONT_SIZE_REPLACES =
 
 /** 폭 대신 쓸 것 */
 export const WIDTH_REPLACES =
-  "배치 컴포넌트의 열거형 — Container(페이지 폭) · Columns · Split · SplitPane · CardGrid · Stack · Row"
+  "틀의 열거형(ListPage · DetailPage · FormPage · OverviewPage width · FocusPage · DocumentPage — D10 ④) · 배치 컴포넌트의 열거형 — Columns · Split · SplitPane · CardGrid · Stack · Row"
+
+/** 템플릿 밖 페이지 뼈대(D10 ④ — Primer PageLayout · Polaris s-page) — 뼈대 요소 · 부품 → 대신 쓸 틀. 틀 안에서만 그린다 */
+export const PAGE_SKELETON: Readonly<Record<string, string>> = {
+  main: "셸 틀 SiteFrame · AdminFrame · PlainFrame(main 하나 · id=main은 틀이 그립니다)",
+  Shell: "셸 틀 SiteFrame(웹) · AdminFrame(어드민)",
+  StickyHeader: "셸 틀 SiteFrame(brand · nav · tools · footer)",
+  SideNavRoot: "셸 틀 AdminFrame(brand · nav · user · crumbs)",
+  "SideNav.Root": "셸 틀 AdminFrame(brand · nav · user · crumbs)",
+  SideNav:
+    "셸 틀 AdminFrame(Root 없이 쓴 SideNav는 스스로 뿌리가 되는 옆 막대 셸)",
+  Container:
+    "페이지 틀 ListPage · DetailPage · FormPage · OverviewPage의 width(page · wide · full)",
+  PageHead:
+    "페이지 틀의 header(title · description · meta · badge · back)와 primaryAction · secondaryActions",
+}
+/** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
+export const TEMPLATE_GUIDE =
+  "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage"
 
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
 export const DATE_REPLACES = "dateText · dateRangeText · timeText(kriedombu-ui)"

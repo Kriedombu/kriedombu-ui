@@ -14,7 +14,7 @@ import {
   DetailList,
   EmptyState,
   Field,
-  PageHead,
+  ListDetailPage,
   Select,
   StatusBadge,
   TextArea,
@@ -254,80 +254,74 @@ export function ApplicationsView({
     },
   ]
   const empty = data.items.length === 0
+  // 목록 옆 상세 틀 ListDetailPage(D10 ④) — 머리 → 목록 칸(표) → 상세 칸 400. 부모 800 아래는 고른 줄이 있으면 상세만
   return (
-    <div ref={box} className="@container flex min-w-0 flex-1 flex-col">
-      <div
-        className={`grid min-w-0 grid-rows-[auto_minmax(0,1fr)] @min-[800px]:h-[calc(var(--kui-screen-h)-var(--kui-top-h)-var(--kui-header-h))] ${empty ? "" : "@min-[800px]:grid-cols-[minmax(0,1fr)_400px]"}`}
-      >
-        <div
-          className={`col-span-full min-w-0 px-(--kui-gut) py-(--kui-sec) ${current ? "@max-[800px]:hidden" : ""}`}
-        >
-          <PageHead title={c.title} meta={c.count(data.items.length)} />
-        </div>
-        <p role="status" className="sr-only">
-          {said}
-        </p>
-        <div
-          tabIndex={empty ? undefined : 0}
-          role="region"
-          aria-label={c.tableLabel}
-          className={`min-h-0 min-w-0 overflow-auto px-(--kui-gut) pb-(--kui-gut) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus) ${current ? "@max-[800px]:hidden" : ""}`}
-        >
-          {data.outcome?.kind === "warn" && !current && (
-            <Alert
-              tone="warning"
-              title={data.outcome.warning.title}
-              description={data.outcome.warning.detail}
-            />
-          )}
-          <DataTable
-            variant="flush"
-            label={c.tableLabel}
-            columns={columns}
-            rows={data.items}
-            currentId={currentId ?? undefined}
-            narrow="scroll"
-            empty={<EmptyState title={c.noItems} />}
-          />
-        </div>
-        {!empty && (
-          <section
-            aria-label={c.title}
-            data-testid="panel"
-            className={`flex min-h-0 min-w-0 flex-col border-(--border) bg-(--surface) @min-[800px]:border-s ${current ? "" : "@max-[800px]:hidden"}`}
-          >
-            {current ? (
-              <>
-                {narrow && (
-                  <div className="px-(--kui-card-p) pt-(--kui-card-p)">
-                    <TextLink href={PATH} variant="sub" isStandalone>
-                      {c.back}
-                    </TextLink>
-                  </div>
-                )}
-                <Detail
-                  key={`${current.id}-${current.version}`}
-                  item={current}
-                  canEdit={data.canEdit}
-                  state={state}
-                  forced={
-                    Boolean(data.outcome) && current.id === data.items[0]?.id
-                  }
-                  onDone={() => router.refresh()}
-                />
-              </>
-            ) : (
-              <div className="p-(--kui-card-p)">
-                <EmptyState
-                  variant="line"
-                  title={c.panelEmpty}
-                  description={c.panelEmptyText}
-                />
-              </div>
+    <ListDetailPage
+      ref={box}
+      header={{ title: c.title, meta: c.count(data.items.length) }}
+      showDetail={Boolean(current)}
+      announce={said}
+      list={{
+        label: c.tableLabel,
+        isEmpty: empty,
+        children: (
+          <>
+            {data.outcome?.kind === "warn" && !current && (
+              <Alert
+                tone="warning"
+                title={data.outcome.warning.title}
+                description={data.outcome.warning.detail}
+              />
             )}
-          </section>
-        )}
-      </div>
-    </div>
+            <DataTable
+              variant="flush"
+              label={c.tableLabel}
+              columns={columns}
+              rows={data.items}
+              currentId={currentId ?? undefined}
+              narrow="scroll"
+              empty={<EmptyState title={c.noItems} />}
+            />
+          </>
+        ),
+      }}
+      detail={
+        empty
+          ? undefined
+          : {
+              label: c.title,
+              "data-testid": "panel",
+              children: current ? (
+                <>
+                  {narrow && (
+                    <div className="px-(--kui-card-p) pt-(--kui-card-p)">
+                      <TextLink href={PATH} variant="sub" isStandalone>
+                        {c.back}
+                      </TextLink>
+                    </div>
+                  )}
+                  <Detail
+                    key={`${current.id}-${current.version}`}
+                    item={current}
+                    canEdit={data.canEdit}
+                    state={state}
+                    forced={
+                      Boolean(data.outcome) && current.id === data.items[0]?.id
+                    }
+                    onDone={() => router.refresh()}
+                  />
+                </>
+              ) : (
+                <div className="p-(--kui-card-p)">
+                  <EmptyState
+                    variant="line"
+                    title={c.panelEmpty}
+                    description={c.panelEmptyText}
+                  />
+                </div>
+              ),
+            }
+      }
+    />
   )
 }
