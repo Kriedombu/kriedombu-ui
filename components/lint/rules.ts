@@ -12,12 +12,14 @@ import {
   ESCAPE,
   FONT_SIZE_REPLACES,
   NAMED_COLORS,
+  PAGE_SKELETON,
   PLAIN_PARTS,
   RAW_COLOR_IN,
   STYLE_COLOR_PROPS,
   SUPPRESSION,
   SURFACE_REPLACES,
   SVG_COLOR_ATTRS,
+  TEMPLATE_GUIDE,
   WIDTH_REPLACES,
   arbitraryWidthOf,
   offThemeClass,
@@ -501,6 +503,48 @@ const noRuntimeDateFormat: Rule.RuleModule = {
   },
 }
 
+const noPageSkeleton: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "페이지 뼈대(main · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 틀 밖에서 그리지 않는다 — 셸 틀 · 페이지 틀을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
+    },
+    schema: [],
+  },
+  create(context) {
+    let imports = new Map<string, { spec: string; imported: string }>()
+    return {
+      Program(node: N) {
+        imports = importsOf(node)
+      },
+      JSXOpeningElement(node: N) {
+        const s = sourceOf(node, imports)
+        if (s.src !== "html" && s.src !== "kui") return
+        if (s.src === "html" && s.name !== "main") return
+        // SideNav.Root처럼 점 붙은 이름은 「원래 이름.속성」으로 본다
+        const name =
+          node.name.type === "JSXMemberExpression" &&
+          node.name.object.type === "JSXIdentifier"
+            ? `${s.imported}.${node.name.property.name}`
+            : node.name.type === "JSXIdentifier"
+              ? s.imported
+              : ""
+        const use = Object.hasOwn(PAGE_SKELETON, name)
+          ? PAGE_SKELETON[name]
+          : null
+        if (!use) return
+        report(
+          context,
+          "no-page-skeleton",
+          node,
+          `페이지 뼈대 ${s.src === "html" ? "<main>" : name}를 틀 밖에서 그리지 않습니다 — ${use}를 씁니다. 틀 선택: ${TEMPLATE_GUIDE}`
+        )
+      },
+    }
+  },
+}
+
 /** 규칙 이름 → 규칙 */
 export const RULES: Readonly<Record<string, Rule.RuleModule>> = {
   "no-heroui-import": noHerouiImport,
@@ -511,4 +555,5 @@ export const RULES: Readonly<Record<string, Rule.RuleModule>> = {
   "no-hand-surface": noHandSurface,
   "no-suppression": noSuppression,
   "no-runtime-date-format": noRuntimeDateFormat,
+  "no-page-skeleton": noPageSkeleton,
 }

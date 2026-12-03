@@ -3,18 +3,12 @@
 // ?frame=2a는 같은 틀을 폰 폭 칸(480)에 담아 큰 화면에서도 2A를 본다(검토용)
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
-import { ErrorState, Skeleton } from "kriedombu-ui"
+import { DetailPage, ErrorState, Skeleton } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { Review } from "@/lib/screens/types"
 
-import {
-  ErrorFill,
-  ForbiddenFill,
-  GuestFill,
-  LoadingFill,
-} from "../../../../_sample/fills"
-import { PageBody } from "../../../../_sample/page-body"
+import { ErrorFill, ForbiddenFill, GuestFill } from "../../../../_sample/fills"
 import { one, readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
 import { ReviewFrame } from "./review-frame"
@@ -31,13 +25,17 @@ export default async function ReviewPage({ params, searchParams }: Props) {
   const phone = one(sp.frame) === "2a"
   if (state === "loading")
     return (
-      <PageBody size="full">
-        <h1 className="sr-only">{c.loading}</h1>
-        <LoadingFill label={c.loading}>
+      // 불러오는 중 · 오류 — 상세 틀 한 열(D10 ④). 다 받으면 문서 틀(DocumentPage)
+      <DetailPage
+        width="full"
+        header={{ title: c.loading, isHidden: true }}
+        loading={{ label: c.loading, "data-testid": "loading" }}
+      >
+        <div className="grid gap-(--kui-k)">
           <Skeleton width="50%" />
           <Skeleton lines={10} />
-        </LoadingFill>
-      </PageBody>
+        </div>
+      </DetailPage>
     )
   const r = await getJson<Review>(
     `/admin/reviews/${encodeURIComponent(id)}`,
@@ -57,10 +55,9 @@ export default async function ReviewPage({ params, searchParams }: Props) {
         />
       )
     return (
-      <PageBody size="full">
-        <h1 className="sr-only">{c.errorTitle}</h1>
+      <DetailPage width="full" header={{ title: c.errorTitle, isHidden: true }}>
         <ErrorFill title={c.errorTitle} />
-      </PageBody>
+      </DetailPage>
     )
   }
   const saved = Number((await cookies()).get("kui-ratio")?.value)

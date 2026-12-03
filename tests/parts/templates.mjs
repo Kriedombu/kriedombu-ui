@@ -1,0 +1,478 @@
+// 틀 T1-T10(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 층에) — 영역 순서(= 랜드마크 · Tab 순서) · 폭 열거형 · 행동 자리 · 좁은 폭의 꼴
+// 근거: docs/액션플랜-디자인시스템.md:35 · reports/에이전트 화면 조립 안정화.md:23(템플릿은 영역 이름을 닫고 크기는 열거형만) ·
+//       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 틀 공통
+// 셸 틀 셋은 main을 그리므로 부품 쪽(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 잰다
+
+/** 셸 틀 iframe 안쪽 — 다 붙을 때까지 */
+async function inFrame(t, id = "frame-wide") {
+  const f = t.page.frameLocator(`[data-testid="${id}"]`)
+  await f.locator('[data-testid="frame"]').waitFor()
+  return f
+}
+/** 그 안 랜드마크 순서(문서 순서) — 태그 · data-slot */
+const landmarks = (f) =>
+  f.locator("body").evaluate((b) =>
+    [...b.querySelectorAll("header, nav, main, footer, aside")]
+      // 맨 바깥 랜드마크만(머리글 안의 빵 조각 nav 등은 그 영역의 안쪽)
+      .filter(
+        (e) =>
+          !e.closest("[hidden]") &&
+          !e.parentElement?.closest("header, nav, main, footer, aside")
+      )
+      .map((e) => e.tagName.toLowerCase())
+  )
+const inner = (f) =>
+  f.locator("html").evaluate((d) => d.scrollWidth - d.clientWidth)
+const box = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((e) => {
+      const r = e.getBoundingClientRect()
+      return { x: r.x, y: r.y, w: r.width, h: r.height }
+    })
+const shown = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((e) => getComputedStyle(e).display !== "none")
+
+// 시험 이름은 글자 그대로 적는다 — 점검 표(check:checklist)가 이름으로 줄을 찾는다
+const regionOrder = (order) => async (t) => {
+  await t.open()
+  t.eq(await t.page.locator("main").count(), 1, "부품 쪽 main 하나")
+  const f = await inFrame(t)
+  const marks = await landmarks(f)
+  t.eq(
+    marks.filter((m) => order.includes(m)),
+    order,
+    "영역 순서"
+  )
+  t.eq(await f.locator("main").count(), 1, "틀 안 main 하나")
+  t.eq(await f.locator("main").getAttribute("id"), "main", "id=main")
+  t.eq(await f.locator("main").getAttribute("tabindex"), "-1", "tabindex")
+  t.eq(await f.locator("h1").count(), 1, "h1 하나")
+}
+const narrowNoOverflow = async (t) => {
+  await t.open()
+  const f = await inFrame(t, "frame-narrow")
+  t.eq(await inner(f), 0, "넘침")
+}
+
+const siteFrame = {
+  slug: "site-frame",
+  tests: {
+    "site-frame 영역 순서 header → main → footer — main 하나 · id=main · 부품 쪽 main도 하나":
+      regionOrder(["header", "main", "footer"]),
+    "site-frame 폭 360 — 틀 안 가로 넘침 0": narrowNoOverflow,
+    "site-frame 로고 글 14/20 · 600(W2 판정 7 — 81 로고 줄과 같은 값) · 좁으면 가로 메뉴 대신 서랍 단추":
+      async (t) => {
+        await t.open()
+        const f = await inFrame(t)
+        const brand = f.locator('[data-slot="site-brand"]')
+        t.eq(
+          await brand.evaluate((e) => {
+            const s = getComputedStyle(e)
+            return [s.fontSize, s.lineHeight, s.fontWeight]
+          }),
+          ["14px", "20px", "600"],
+          "로고 글"
+        )
+        const n = await inFrame(t, "frame-narrow")
+        t.eq(
+          await n
+            .locator('[data-slot="site-brand"]')
+            .evaluate((e) => getComputedStyle(e).display !== "none"),
+          true,
+          "좁아도 로고"
+        )
+      },
+  },
+}
+
+const adminFrame = {
+  slug: "admin-frame",
+  tests: {
+    "admin-frame 영역 순서 aside → header → main — main 하나 · id=main · 부품 쪽 main도 하나":
+      regionOrder(["aside", "header", "main"]),
+    "admin-frame 폭 360 — 틀 안 가로 넘침 0": narrowNoOverflow,
+    "admin-frame 상단바 높이 = 머리글과 같은 식(토큰 c-h · gut · k의 합 — 잰 값끼리 비교) · 인쇄에서 빠지는 자리(data-slot top-bar)":
+      async (t) => {
+        await t.open()
+        const f = await inFrame(t)
+        const bar = f.locator('[data-slot="top-bar"]')
+        const [h, want] = await bar.evaluate((e) => {
+          const s = getComputedStyle(e)
+          const d = document.createElement("i")
+          d.style.height =
+            "calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k))"
+          d.style.position = "absolute"
+          e.append(d)
+          const w = d.getBoundingClientRect().height
+          d.remove()
+          return [parseFloat(s.height), w]
+        })
+        t.near(h, want, 0.5, "상단바 높이")
+      },
+  },
+}
+
+const plainFrame = {
+  slug: "plain-frame",
+  tests: {
+    "plain-frame 영역 순서 main — main 하나 · id=main · 부품 쪽 main도 하나":
+      regionOrder(["main"]),
+    "plain-frame 폭 360 — 틀 안 가로 넘침 0": narrowNoOverflow,
+  },
+}
+
+const listPage = {
+  slug: "list-page",
+  tests: {
+    "list-page 머리(h1 · 건수) → 본문 · 주 행동은 링크 단추 하나 · 폭 page 1200":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1440, height: 900 })
+        await t.open()
+        t.eq(
+          await t.page.locator('[data-testid="lp-basic"] h1').count(),
+          1,
+          "h1"
+        )
+        const a = t.page.locator(
+          '[data-testid="lp-basic"] a[href="/parts/list-page?at=new"]'
+        )
+        t.eq(await a.count(), 1, "주 행동 링크")
+        t.eq(await a.getAttribute("data-variant"), "primary", "primary")
+        const r = await box(t, '[data-testid="lp-basic"]')
+        t.ok(r.w <= 1200 - 32 + 0.5, `폭 ${r.w}`)
+      },
+    "list-page 필터 칸 — 넓으면 칸이 보이고 서랍 단추 자리는 숨음, 360은 거꾸로":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        t.eq(await shown(t, '[data-testid="lp-filter-aside"]'), true, "넓음 칸")
+        t.eq(await shown(t, '[data-testid="lp-toggle"]'), false, "넓음 단추")
+        const aside = await t.page
+          .locator('[data-testid="lp-filter-aside"]')
+          .evaluate((e) => [e.tagName, e.getAttribute("aria-label")])
+        t.eq(aside, ["ASIDE", "필터"], "칸은 이름 있는 aside")
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        t.eq(await shown(t, '[data-testid="lp-toggle"]'), true, "좁음 단추")
+        t.eq(await t.overflow(), 0, "넘침")
+      },
+    "list-page 불러오는 중 — 틀이 뼈대 묶음(aria-busy · 읽는 글 하나)": async (
+      t
+    ) => {
+      await t.open()
+      const g = t.page.locator('[data-testid="lp-sk"]')
+      t.eq(await g.getAttribute("aria-busy"), "true", "busy")
+      t.eq(
+        (await g.locator('[role="status"]').textContent()).trim(),
+        "주문을 불러오는 중",
+        "읽는 글"
+      )
+    },
+  },
+}
+
+const detailPage = {
+  slug: "detail-page",
+  tests: {
+    "detail-page 옆칸 폭 열거형 — 320 · 256 · half 최대 448(부모 1280)": async (
+      t
+    ) => {
+      await t.page.setViewportSize({ width: 1280, height: 900 })
+      await t.open()
+      const w = async (id) =>
+        (await box(t, `[data-testid="${id}"] [data-slot="page-aside"]`)).w
+      t.near(await w("dp-320"), 320, 0.5, "320")
+      t.near(await w("dp-256"), 256, 0.5, "256")
+      t.ok((await w("dp-half")) <= 448.5, "half 최대 448")
+      t.eq(
+        await t.page
+          .locator('[data-testid="dp-one"] [data-slot="page-aside"]')
+          .count(),
+        0,
+        "옆칸 없음"
+      )
+    },
+    "detail-page 영역 순서 머리 → 알림 → 본문 · 행동은 [인쇄 보조][승인 주]":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const head = await box(t, '[data-testid="dp-320"] h1')
+        const note = await box(
+          t,
+          '[data-testid="dp-320"] [data-slot="page-notice"]'
+        )
+        const main = await box(
+          t,
+          '[data-testid="dp-320"] [data-slot="page-main"]'
+        )
+        t.ok(head.y < note.y && note.y < main.y, "머리 → 알림 → 본문")
+        const btns = await t.page
+          .locator(
+            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button'
+          )
+          .evaluateAll((bs) =>
+            bs.map((b) => [
+              b.textContent.trim(),
+              b.getAttribute("data-variant"),
+            ])
+          )
+        t.eq(
+          btns,
+          [
+            ["인쇄", "outline"],
+            ["승인", "primary"],
+          ],
+          "보조 왼쪽 · 주 오른쪽"
+        )
+      },
+    "detail-page 주 행동이 처리 중이면 보조(인쇄)도 잠김 — 행동 줄 ButtonGroup isPending":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        await t.hydrated()
+        await t.page.locator('[data-testid="dp-approve"]').click()
+        const print = t.page
+          .locator(
+            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button'
+          )
+          .first()
+        await t.page.waitForFunction(
+          (e) =>
+            e.disabled ||
+            e.getAttribute("aria-disabled") === "true" ||
+            e.hasAttribute("data-disabled"),
+          await print.elementHandle()
+        )
+        t.ok(true, "보조 잠김")
+      },
+  },
+}
+
+const formPage = {
+  slug: "form-page",
+  tests: {
+    "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 옆칸 320":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const head = await box(t, '[data-testid="fp-two"] h1')
+        const g = await box(
+          t,
+          '[data-testid="fp-two"] [data-slot="button-group"]'
+        )
+        t.ok(Math.abs(g.y - head.y) < 40, "머리 줄에")
+        t.eq(
+          await t.page
+            .locator('[data-testid="fp-two"] button[type="submit"]')
+            .textContent(),
+          "저장",
+          "제출"
+        )
+        t.near(
+          (await box(t, '[data-testid="fp-two"] [data-slot="page-aside"]')).w,
+          320,
+          0.5,
+          "옆칸 320"
+        )
+      },
+    "form-page one — 한 열 560 · 단추는 맨 아래(옆칸 다음) · center는 가운데":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const col = await box(t, '[data-testid="fp-one"] .kui-form-column')
+        t.near(col.w, 560, 0.5, "560")
+        const g = await box(
+          t,
+          '[data-testid="fp-one"] [data-slot="button-group"]'
+        )
+        const sale = await box(
+          t,
+          '[data-testid="fp-one"] [data-testid="fp-sale"]'
+        )
+        t.ok(g.y > sale.y + sale.h - 1, "맨 아래")
+        const c = await box(t, '[data-testid="fp-center"] .kui-form-column')
+        const page = await box(t, '[data-testid="fp-center"]')
+        t.near(c.x - page.x, page.x + page.w - (c.x + c.w), 1, "가운데")
+      },
+  },
+}
+
+const overviewPage = {
+  slug: "overview-page",
+  tests: {
+    "overview-page 머리 → 알림 → 판 · 판 사이 --sec": async (t) => {
+      await t.page.setViewportSize({ width: 1280, height: 900 })
+      await t.open()
+      const head = await box(t, '[data-testid="op-basic"] h1')
+      const note = await box(
+        t,
+        '[data-testid="op-basic"] [data-slot="page-notice"]'
+      )
+      t.ok(head.y < note.y, "머리 → 알림")
+      t.eq(
+        await t.css(
+          '[data-testid="op-basic"] [data-slot="page-main"]',
+          "row-gap"
+        ),
+        await t.page
+          .locator('[data-testid="op-basic"]')
+          .evaluate((e) => getComputedStyle(e).rowGap),
+        "판 사이 = 틀 영역 사이(--sec)"
+      )
+    },
+    "overview-page 머리 없이 불러오는 중 — 제목 자리 뼈대(40%)가 본문 위 · h1 없음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const g = t.page.locator('[data-testid="op-sk"]')
+        const bars = await g
+          .locator(".kui-skeleton")
+          .evaluateAll((bs) => bs.map((b) => b.style.width))
+        t.eq(bars[0], "40%", "제목 자리")
+        t.eq(
+          await t.page.locator('[data-testid="op-loading"] h1').count(),
+          0,
+          "h1 없음"
+        )
+      },
+  },
+}
+
+const listDetailPage = {
+  slug: "list-detail-page",
+  tests: {
+    "list-detail-page 1280 — 목록 1fr + 상세 400 · 목록 칸은 Tab에 섬 · 빈 목록은 상세 칸 없음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        t.near((await box(t, '[data-testid="ld-panel"]')).w, 400, 0.5, "400")
+        const list = t.page.locator(
+          '[data-testid="ld-basic"] [data-slot="list-detail-list"]'
+        )
+        t.eq(await list.getAttribute("tabindex"), "0", "Tab")
+        t.eq(await list.getAttribute("role"), "region", "region")
+        const empty = t.page.locator(
+          '[data-testid="ld-empty"] [data-slot="list-detail-list"]'
+        )
+        t.eq(await empty.getAttribute("tabindex"), null, "빈 목록 Tab 없음")
+        t.eq(
+          await t.page
+            .locator('[data-testid="ld-empty"] [data-slot="list-detail-panel"]')
+            .count(),
+          0,
+          "빈 목록 상세 칸 없음"
+        )
+      },
+    "list-detail-page 360 — 한 번에 하나(고른 줄 없음: 머리 · 목록 / showDetail: 상세만)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        t.eq(await shown(t, '[data-testid="ld-panel"]'), false, "상세 숨음")
+        t.eq(
+          await shown(
+            t,
+            '[data-testid="ld-basic"] [data-slot="list-detail-list"]'
+          ),
+          true,
+          "목록"
+        )
+        await t.open({ detail: "1" })
+        t.eq(await shown(t, '[data-testid="ld-panel"]'), true, "상세")
+        t.eq(
+          await shown(
+            t,
+            '[data-testid="ld-basic"] [data-slot="list-detail-list"]'
+          ),
+          false,
+          "목록 숨음"
+        )
+        t.eq(await t.overflow(), 0, "넘침")
+      },
+  },
+}
+
+const documentPage = {
+  slug: "document-page",
+  tests: {
+    "document-page 위 줄 — 뒤로 → 제목 h1 한 줄 말줄임 → 앞뒤 이동 · phone 최대 480 가운데":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const bar = '[data-testid="doc-full"] [data-slot="document-bar"]'
+        const order = await t.page
+          .locator(bar)
+          .evaluate((b) => [...b.children].map((c) => c.tagName.toLowerCase()))
+        t.eq(order[1], "h1", "가운데 h1")
+        const phone = await box(t, '[data-testid="doc-phone"]')
+        t.ok(phone.w <= 480.5, `phone ${phone.w}`)
+        const title = await t.page
+          .locator('[data-testid="doc-phone"] h1')
+          .evaluate((e) => {
+            const r = e.getBoundingClientRect()
+            return r.height <= parseFloat(getComputedStyle(e).lineHeight) + 1
+          })
+        t.ok(title, "긴 제목 한 줄")
+      },
+  },
+}
+
+const focusPage = {
+  slug: "focus-page",
+  tests: {
+    "focus-page center — 한 열 최대 400 · 가운데 · 로고 줄과 판 사이 16":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const m = await box(
+          t,
+          '[data-testid="fo-center"] [data-slot="focus-main"]'
+        )
+        t.near(m.w, 400, 0.5, "400")
+        const page = await box(t, '[data-testid="fo-center"]')
+        t.near(m.x - page.x, page.x + page.w - (m.x + m.w), 1, "가운데")
+        const n = await box(t, '[data-testid="fo-name"]')
+        const p = await box(
+          t,
+          '[data-testid="fo-center"] [data-testid="fo-panel"]'
+        )
+        t.near(p.y - (n.y + n.h), 16, 0.5, "사이 16")
+      },
+    "focus-page split — 넓으면 소개 왼쪽 · 360은 위아래": async (t) => {
+      await t.page.setViewportSize({ width: 1280, height: 900 })
+      await t.open()
+      const i = await box(t, '[data-testid="fo-intro"]')
+      const p = await box(
+        t,
+        '[data-testid="fo-split"] [data-testid="fo-panel"]'
+      )
+      t.ok(i.x + i.w <= p.x + 1, "왼쪽 소개")
+      await t.page.setViewportSize({ width: 360, height: 800 })
+      await t.open()
+      const i2 = await box(t, '[data-testid="fo-intro"]')
+      const p2 = await box(
+        t,
+        '[data-testid="fo-split"] [data-testid="fo-panel"]'
+      )
+      t.ok(p2.y >= i2.y + i2.h - 1, "위아래")
+      t.eq(await t.overflow(), 0, "넘침")
+    },
+  },
+}
+
+export default [
+  siteFrame,
+  adminFrame,
+  plainFrame,
+  listPage,
+  detailPage,
+  formPage,
+  overviewPage,
+  listDetailPage,
+  documentPage,
+  focusPage,
+]

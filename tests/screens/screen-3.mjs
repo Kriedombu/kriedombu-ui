@@ -65,7 +65,7 @@ export default {
         t.near(a.top, b.top, 1, "나란히")
         t.near(a.width, b.width, 1, "반반")
         t.ok(
-          (await box(t, '[data-testid="buy"]')).width <= 448.5,
+          (await box(t, `${SPLIT} [data-slot="page-aside"]`)).width <= 448.5,
           "오른쪽 최대 448"
         )
         await atParent(t, SPLIT, 759)

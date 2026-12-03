@@ -23,6 +23,7 @@ import {
   RADIUS_ROWS,
   ROLE_GROUPS,
   SECTIONS,
+  TEMPLATE_PICK,
   TYPE_STEPS,
 } from "../../app/(kui)/guide/data.ts"
 import { WAIT_MS, openReady } from "../lib.mjs"
@@ -513,6 +514,29 @@ export default {
         "README에 없는 토막"
       )
     },
+    "D10 ④ 템플릿 선택 — 줄 = 데이터(틀 이름 · 황금 페이지 링크 · 링크는 견본 화면 대장 경로) · 배치 규칙 절 안":
+      async (t) => {
+        await t.open()
+        const got = await t.page
+          .locator('[data-guide="layout"] [data-testid="template-pick"] li')
+          .evaluateAll((li) =>
+            li.map((x) => [
+              x.dataset.template,
+              [...x.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+            ])
+          )
+        t.eq(
+          got,
+          TEMPLATE_PICK.map((r) => [r.name, [...r.golden]]),
+          "틀 줄 · 황금 페이지"
+        )
+        const known = new Set(screens().map((s) => s.path))
+        t.eq(
+          got.flatMap(([, h]) => h).filter((h) => !known.has(h)),
+          [],
+          "대장에 없는 황금 페이지"
+        )
+      },
     "D4 7절 정한 기준 · 넓히는 법 — 따른 곳 · 고른 기준 · 묻는 순서 · 팔레트 규칙 · 넓히는 법 = 데이터 · 근거 줄 · 코드 블록 · axe":
       async (t) => {
         await t.open()

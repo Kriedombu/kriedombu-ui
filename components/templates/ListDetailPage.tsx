@@ -1,0 +1,72 @@
+// 틀 · 목록 옆 상세(표 1fr + 상세 칸 400 --kui-panel-w) — 영역 header → list → detail(D10 ④)
+// 화면 높이 틀(부모 800부터): 표와 상세 칸이 따로 스크롤. 부모 800 아래는 한 번에 하나 — showDetail이면 상세가 화면 전체, 아니면 머리 · 목록
+// 근거: Material 3 list-detail(창 크기에 따라 칸 수가 바뀜) · SAP Fiori Flexible Column Layout · 70 3A · 05 60·70-29
+import type { ReactNode, Ref } from "react"
+
+import { domProps, type DomProps } from "../core/dom-props.ts"
+import { HeadSlot } from "./page-head.tsx"
+import type { PageHeader } from "./types.ts"
+
+export type ListDetailPageProps = DomProps & {
+  header?: PageHeader
+  /** 목록 칸 — 이름(region의 aria-label) · 내용(표). isEmpty면 Tab에 서지 않음 */
+  list: { label: string; children: ReactNode; isEmpty?: boolean }
+  /** 상세 칸 — 이름(section의 aria-label) · 내용. 없으면 한 열(목록이 비었을 때) */
+  detail?: DomProps & { label: string; children: ReactNode }
+  /** 좁은 폭(부모 800 아래)에서 상세를 보임 — 머리 · 목록은 숨음 */
+  showDetail?: boolean
+  /** 한 번 읽을 글(role=status — 넓은 폭에서 줄을 바꿨을 때) */
+  announce?: string
+  /** 뿌리 요소(폭을 재는 앱 — ResizeObserver) */
+  ref?: Ref<HTMLDivElement>
+}
+
+/** 목록 옆 상세 틀 */
+export function ListDetailPage({
+  header,
+  list,
+  detail,
+  showDetail = false,
+  announce,
+  ref,
+  ...rest
+}: ListDetailPageProps) {
+  return (
+    <div
+      {...domProps(rest, "list-detail-page")}
+      ref={ref}
+      className="kui-list-detail"
+      data-show-detail={showDetail ? "" : undefined}
+    >
+      <div
+        className="kui-list-detail-grid"
+        data-panel={detail ? "" : undefined}
+      >
+        <div className="kui-list-detail-head" data-slot="page-head-cell">
+          <HeadSlot header={header} />
+        </div>
+        <p role="status" className="kui-sr-only">
+          {announce}
+        </p>
+        <div
+          tabIndex={list.isEmpty ? undefined : 0}
+          role="region"
+          aria-label={list.label}
+          data-slot="list-detail-list"
+          className="kui-list-detail-list"
+        >
+          {list.children}
+        </div>
+        {detail && (
+          <section
+            {...domProps(detail, "list-detail-panel")}
+            aria-label={detail.label}
+            className="kui-list-detail-panel"
+          >
+            {detail.children}
+          </section>
+        )}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,77 @@
+import {
+  Button,
+  ListPage,
+  ListPageFilterToggle,
+  Panel,
+  Skeleton,
+} from "kriedombu-ui"
+
+import { KO60, Section } from "./_section"
+import { Rows } from "./_page-fill"
+
+export default function ListPageDemo() {
+  return (
+    <>
+      <Section
+        id="basic"
+        title="머리 · 주 행동 · 본문(폭 page 1200)"
+        note="여러 객체면 목록 틀(Fiori List Report) — 주 행동은 링크 버튼 하나(자료)"
+      >
+        <ListPage
+          data-testid="lp-basic"
+          header={{
+            title: "주문 관리",
+            description: "거래처의 주문을 확인하고 처리합니다.",
+            meta: "전체 3건",
+          }}
+          primaryAction={{
+            label: "상품 등록",
+            href: "/parts/list-page?at=new",
+          }}
+        >
+          <Rows />
+        </ListPage>
+      </Section>
+      <Section
+        id="filter"
+        title="왼쪽 필터 칸(filter) — 목록 틀 760부터 두 칸 · 아래는 드로어 버튼"
+      >
+        <ListPage
+          data-testid="lp-filter"
+          filter={{
+            label: "필터",
+            "data-testid": "lp-filter-aside",
+            children: (
+              <Panel title="필터" headingLevel={2}>
+                <p>분류 · 가격 · 재고</p>
+              </Panel>
+            ),
+          }}
+          header={{ title: "상품", meta: "전체 3건" }}
+        >
+          <ListPageFilterToggle data-testid="lp-toggle">
+            <Button variant="outline">필터 열기</Button>
+          </ListPageFilterToggle>
+          <Rows label="상품" />
+        </ListPage>
+      </Section>
+      <Section
+        id="loading"
+        title="불러오는 중(loading) — 틀이 뼈대 묶음을 그림"
+      >
+        <ListPage
+          data-testid="lp-loading"
+          header={{ title: "주문 관리" }}
+          loading={{ label: "주문을 불러오는 중", "data-testid": "lp-sk" }}
+        >
+          <Skeleton lines={4} />
+        </ListPage>
+      </Section>
+      <Section id="long" title="긴 제목 — 한글 60자">
+        <ListPage data-testid="lp-long" header={{ title: KO60 }}>
+          <Rows />
+        </ListPage>
+      </Section>
+    </>
+  )
+}

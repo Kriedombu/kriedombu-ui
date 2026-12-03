@@ -134,7 +134,7 @@ export default {
       async (t) => {
         await begin(t)
         await t.open()
-        await atParent(t, "main .\\@container", 799)
+        await atParent(t, '[data-slot="list-detail-page"]', 799)
         await hydrated(t, ROW("ap-005"))
         await t.$(ROW("ap-005")).click()
         await t.page.waitForURL(/id=ap-005/)
