@@ -2,12 +2,15 @@
 // npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름] > theme.css
 // npx kriedombu-ui copies [앱 폴더] — 한 벌 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 문맥을 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
 //   두 벌이면 1(이름 · 판 · 자리). 레포의 scripts/check-copies.mjs도 이 길로 돈다(본체는 여기 하나)
+// npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 덮기 검사 · 탈출 장부 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
+// npx kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] — 그린 쪽 검사(kriedombu-ui/testing)
+// kriedombu-ui hook lint · hook stop — Claude Code 훅(PostToolUse · Stop) 몸. 몸은 bin/check.mjs
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs"
 import path from "node:path"
 
 const [cmd, ...rest] = process.argv.slice(2)
 const USAGE =
-  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]'
+  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font]\n       kriedombu-ui hook lint | hook stop'
 const die = (m) => {
   console.error(m)
   process.exit(1)
@@ -15,7 +18,26 @@ const die = (m) => {
 
 if (cmd === "copies") copies(rest[0])
 else if (cmd === "theme") await theme(rest)
+else if (cmd === "check" || cmd === "render" || cmd === "hook")
+  await kit(cmd, rest)
 else die(USAGE)
+
+// check · render · hook — dist(묶음) · components(레포 원본)의 판정 자료를 쓴다. copies처럼 빌드 없이 레포에서도 돈다
+async function kit(name, args) {
+  const { runCheck, runRender, hook } = await import("./check.mjs")
+  try {
+    if (name === "hook") process.exit(await hook(args[0]))
+    const r = name === "check" ? await runCheck(args) : await runRender(args)
+    for (const l of r.lines) (r.ok ? console.log : console.error)(l)
+    if (r.unreachable?.length) {
+      console.error(`응답 없는 주소 — ${r.unreachable.join(" · ")}`)
+      process.exit(1)
+    }
+    process.exit(r.ok ? 0 : 1)
+  } catch (e) {
+    die(e.message)
+  }
+}
 
 async function theme(args) {
   const o = { overrides: {}, allow: {} }

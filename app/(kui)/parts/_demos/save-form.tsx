@@ -49,6 +49,7 @@ const RESULTS: Record<Exclude<Answer, "offline">, SaveResult> = {
 type Body = { name: string; email: string; memo: string }
 const READY_LOOK = {
   display: "contents",
+  // kui-allow overrides: 05 「105」 모양 그대로(aria-disabled)와 HeroUI .button[aria-disabled=true]의 0.5가 어긋남 — 견본은 그 자리만 --disabled-opacity: 1로 덮음
   "--disabled-opacity": 1,
 } as React.CSSProperties
 

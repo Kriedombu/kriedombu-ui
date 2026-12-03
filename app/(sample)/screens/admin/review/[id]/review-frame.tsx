@@ -218,6 +218,7 @@ export function ReviewFrame({
     <div className="@container flex min-w-0 flex-col">
       <div
         data-testid="frame"
+        // kui-allow no-arbitrary-width: 검토 좁은 꼴 480 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
         className={`flex min-w-0 flex-col ${phone ? "mx-auto w-full max-w-[480px]" : "@min-[768px]:h-[calc(var(--kui-screen-h)-var(--kui-top-h)-var(--kui-header-h))]"}`}
       >
         <div className="flex min-w-0 items-center gap-(--kui-k) border-b border-(--border) px-(--kui-gut) py-(--kui-k)">

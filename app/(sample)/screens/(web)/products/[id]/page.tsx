@@ -33,6 +33,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         <LoadingFill label={c.loading}>
           <Split layout="half">
             <Skeleton shape="box" />
+            {/* kui-allow no-arbitrary-width: 상품 구매 칸 448(불러오는 중 뼈대) — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리 */}
             <div className="flex max-w-[448px] flex-col gap-(--kui-k)">
               <Skeleton width="80%" />
               <Skeleton width="40%" />

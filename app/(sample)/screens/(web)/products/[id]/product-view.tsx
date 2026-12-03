@@ -117,6 +117,7 @@ export function ProductView({
         />
       </div>
       <div
+        // kui-allow no-arbitrary-width: 상품 구매 칸 448 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
         className="flex w-full max-w-[448px] min-w-0 flex-col gap-(--kui-k)"
         data-testid="buy"
       >

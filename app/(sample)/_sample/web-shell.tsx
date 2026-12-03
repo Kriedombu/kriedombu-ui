@@ -40,6 +40,7 @@ export function WebShell({
           <AppLink
             href="/screens/products"
             data-slot="demo-brand"
+            // kui-allow no-raw-font-size: 견본 셸 상표 글(14px) — D10 ④ 템플릿 · D14 Text로 옮길 자리
             className="me-(--kui-gut) inline-flex min-h-(--kui-c-h) items-center gap-(--kui-space-3) text-sm font-semibold text-inherit no-underline"
           >
             <LogoRing />

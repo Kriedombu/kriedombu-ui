@@ -1,0 +1,253 @@
+// 조립 린트(kriedombu-ui/eslint) · bin check · 훅의 시험(D10 ② — pnpm check:kit)
+//  ① 규칙마다 위반 하나를 넣으면 그 규칙만 1, 빼면 0(위반 주입) · 이유 있는 탈출이면 0 · 이유 없는 탈출이면 규칙 그대로 + no-suppression 1
+//  ② 억제 주석은 noInlineConfig로 효과가 없다(eslint-disable로 규칙을 끄지 못함)
+//  ③ 린트와 조립 측정기(scripts/measure-assembly.mjs)가 같은 자료로 같은 수를 낸다 — 손 표면 · 날 색 · 임의 폭 · 덧칠 · 억제 · HeroUI import
+//  ④ bin check(덮기 · 장부 · 이유 없는 탈출) · hook lint(PostToolUse — 종료 2와 표준 오류) · hook stop(Stop)
+// 쓰는 앱의 꼴: scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)
+import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { test } from "node:test"
+
+import { ESLint } from "eslint"
+
+import { measureFiles, readContract } from "./measure-assembly.mjs"
+
+const ROOT = path.resolve(import.meta.dirname, "..")
+const APP = path.join(ROOT, "scripts/fixtures/kit-app")
+const BIN = path.join(ROOT, "bin/kriedombu-ui.mjs")
+const eslint = new ESLint({ cwd: APP })
+const contract = readContract(path.join(ROOT, "contract/openapi.yaml"))
+
+const HEAD = `import { Button, Panel, AppLink } from "kriedombu-ui"\nimport Link from "next/link"\n`
+const page = (jsx, head = "") =>
+  `${HEAD}${head}export default function P() {\n  return (\n    <Panel title="x">\n      ${jsx}\n    </Panel>\n  )\n}\n`
+/** 글 → kui 규칙별 수 */
+async function lint(code, file = "app/x.tsx") {
+  const [r] = await eslint.lintText(code, { filePath: path.join(APP, file) })
+  const by = {}
+  for (const m of r.messages) {
+    const k = m.ruleId ?? `(${m.severity === 1 ? "경고" : "오류"})`
+    by[k] = (by[k] ?? 0) + 1
+  }
+  return by
+}
+const kui = (by) =>
+  Object.fromEntries(Object.entries(by).filter(([k]) => k.startsWith("kui/")))
+
+const CASES = [
+  [
+    "no-heroui-import",
+    "",
+    `import { Chip } from "@heroui/react"\n`,
+    "<Chip>c</Chip>",
+  ],
+  ["no-restyle", `<Button className="mt-2">b</Button>`],
+  ["no-raw-colors", `<p className="bg-red-500">x</p>`],
+  ["no-raw-colors", `<p style={{ color: "#fff" }}>x</p>`],
+  ["no-raw-colors", `<svg><path fill="#000" /></svg>`],
+  ["no-arbitrary-width", `<div className="max-w-[480px]" />`],
+  ["no-raw-font-size", `<p className="text-sm">x</p>`],
+  ["no-raw-font-size", `<p className="text-[13px]">x</p>`],
+  ["no-hand-surface", `<div className="rounded-lg border p-4">x</div>`],
+  [
+    "no-hand-surface",
+    `<Link href="/" className="rounded-full border px-2">칩</Link>`,
+  ],
+  ["no-suppression", `{/* @ts-ignore */}`],
+  ["no-runtime-date-format", `<p>{new Date().toLocaleDateString()}</p>`],
+  [
+    "no-runtime-date-format",
+    `<p>{new Intl.DateTimeFormat("ko").format(0)}</p>`,
+  ],
+]
+
+test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
+  const base = await lint(page("<Button>저장</Button>"))
+  assert.deepEqual(kui(base), {})
+  for (const [rule, jsx, head = "", jsx2] of CASES) {
+    const code = page(jsx2 ?? jsx, head)
+    assert.deepEqual(
+      kui(await lint(code)),
+      { [`kui/${rule}`]: 1 },
+      `${rule} — ${jsx2 ?? jsx}`
+    )
+  }
+  assert.deepEqual(kui(await lint(page("<Button>저장</Button>"))), {})
+  // 대신 쓸 것을 메시지에 — 바로 쓰는 HeroUI 이름 · 손 카드
+  const [r] = await eslint.lintText(
+    page("<Chip>c</Chip>", `import { Chip } from "@heroui/react"\n`),
+    { filePath: path.join(APP, "app/x.tsx") }
+  )
+  assert.match(
+    r.messages.find((m) => m.ruleId === "kui/no-heroui-import").message,
+    /Chip 대신 Tag · StatusBadge · FilterChips/
+  )
+})
+
+test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크기 단계 · 단추에 표면 조합 · 형만 부르는 HeroUI", async () => {
+  for (const [jsx, head = ""] of [
+    [`<AppLink href="/" className="underline">링크</AppLink>`],
+    [`<div className="max-w-[var(--kui-form-max)] w-full" />`],
+    [
+      `<p className="bg-surface text-muted border-separator bg-accent/10">x</p>`,
+    ],
+    [`<p className="text-(length:--kui-t)">x</p>`],
+    [`<button className="rounded border px-2">단추</button>`],
+    [
+      `<p>x</p>`,
+      `import type { CardProps } from "@heroui/react"\nexport type T = CardProps\n`,
+    ],
+  ])
+    assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
+})
+
+test("① 탈출 — 이유 있으면 0 · 이유 없으면 규칙 그대로 + no-suppression", async () => {
+  const withWhy = page(
+    `{/* kui-allow no-arbitrary-width: 로그인 판 400 */}\n      <div className="max-w-[400px]" />`
+  )
+  assert.deepEqual(kui(await lint(withWhy)), {})
+  const noWhy = page(
+    `{/* kui-allow no-arbitrary-width */}\n      <div className="max-w-[400px]" />`
+  )
+  assert.deepEqual(kui(await lint(noWhy)), {
+    "kui/no-arbitrary-width": 1,
+    "kui/no-suppression": 1,
+  })
+  // 다른 규칙 이름의 탈출은 넘기지 않는다
+  const other = page(
+    `{/* kui-allow no-raw-colors: 다른 규칙 */}\n      <div className="max-w-[400px]" />`
+  )
+  assert.deepEqual(kui(await lint(other)), { "kui/no-arbitrary-width": 1 })
+})
+
+test("② eslint-disable로 끄지 못한다(noInlineConfig) — 규칙 1 + 억제 1 + 효과 없음 경고", async () => {
+  const code = `${HEAD}export default function P() {\n  // eslint-disable-next-line\n  return <div className="max-w-[480px]" />\n}\n`
+  const by = await lint(code)
+  assert.equal(by["kui/no-arbitrary-width"], 1)
+  assert.equal(by["kui/no-suppression"], 1)
+  assert.equal(by["(경고)"], 1)
+  const all = `/* eslint-disable */\n${HEAD}export default function P() {\n  return <div className="max-w-[480px]" />\n}\n`
+  assert.equal((await lint(all))["kui/no-arbitrary-width"], 1)
+})
+
+test("③ 린트 수 = 조립 측정기 수(같은 자료) — 섞은 쪽 하나", async () => {
+  const code = `import { Chip } from "@heroui/react"
+import { Button, Panel } from "kriedombu-ui"
+import Link from "next/link"
+const card = "rounded-xl shadow-sm p-6"
+// @ts-expect-error 시험
+const x: number = "1"
+export default function P() {
+  return (
+    <section className={card}>
+      <div className="rounded-lg border p-4 bg-blue-50 text-[#333] max-w-[17rem]">a</div>
+      <Link href="/" className="rounded-full border px-2 text-white">b</Link>
+      <Button className="mt-2" style={{ margin: 0 }}>c</Button>
+      <Panel title="t"><Chip>d</Chip></Panel>
+      <p style={{ color: "red" }} className="w-[300px]">{x}</p>
+      <button className="rounded border px-2 bg-rose-600">e</button>
+    </section>
+  )
+}
+`
+  const by = await lint(code)
+  const m = measureFiles({ "app/page.tsx": code }, contract).metrics
+  assert.equal(by["kui/no-hand-surface"] ?? 0, m.handSurface.count, "손 표면")
+  assert.equal(by["kui/no-raw-colors"] ?? 0, m.offTheme.count, "날 색")
+  assert.equal(
+    by["kui/no-arbitrary-width"] ?? 0,
+    m.arbitraryWidth.count,
+    "임의 폭"
+  )
+  assert.equal(by["kui/no-restyle"] ?? 0, m.kuiOverride.count, "덧칠")
+  assert.equal(by["kui/no-suppression"] ?? 0, m.suppressions.count, "억제")
+  assert.equal(
+    by["kui/no-heroui-import"] ?? 0,
+    m.heroImports.statements,
+    "HeroUI import"
+  )
+  assert.ok(
+    m.handSurface.count >= 3 && m.offTheme.count >= 5,
+    JSON.stringify(m.offTheme)
+  )
+})
+
+const run = (args, { input = "", env = {} } = {}) =>
+  spawnSync(process.execPath, [BIN, ...args], {
+    cwd: APP,
+    input,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+  })
+
+test("④ bin check — 깨끗한 폴더 0 · 덮기 1 · 이유 없는 탈출 1", () => {
+  const ok = run(["check", "app"])
+  assert.equal(ok.status, 0, ok.stderr)
+  assert.match(ok.stdout, /조립 검사 통과 — app 파일 1/)
+  assert.match(ok.stdout, /Pretendard 1\.3\.9\(요구 1\.3\.9\)/)
+  const bad = run(["check", "bad"])
+  assert.equal(bad.status, 1)
+  assert.match(
+    bad.stderr,
+    /나\. 부품에 넘김 bad\/page\.tsx:7 <Panel> className/
+  )
+})
+
+test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표준 오류에 대신 쓸 것) · 잴 것이 아니면 0", () => {
+  const hook = (file) =>
+    run(["hook", "lint"], {
+      input: JSON.stringify({
+        hook_event_name: "PostToolUse",
+        tool_name: "Edit",
+        tool_input: { file_path: file },
+      }),
+      env: { CLAUDE_PROJECT_DIR: APP },
+    })
+  const ok = hook(path.join(APP, "app/page.tsx"))
+  assert.equal(ok.status, 0, ok.stderr)
+  const bad = hook(path.join(APP, "bad/page.tsx"))
+  assert.equal(bad.status, 2)
+  for (const want of [
+    /kui\/no-heroui-import/,
+    /kui\/no-hand-surface/,
+    /kui\/no-restyle/,
+    /나\. 부품에 넘김/,
+    /Chip 대신 Tag/,
+  ])
+    assert.match(bad.stderr, want)
+  assert.equal(hook(path.join(APP, "package.json")).status, 0)
+  assert.equal(hook(path.join(ROOT, "README.md")).status, 0)
+})
+
+test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 잴 주소의 서버가 없으면 막지 않음", () => {
+  const stop = (env) =>
+    run(["hook", "stop"], {
+      input: JSON.stringify({
+        hook_event_name: "Stop",
+        stop_hook_active: false,
+      }),
+      env: { CLAUDE_PROJECT_DIR: APP, ...env },
+    })
+  assert.equal(stop({}).status, 0)
+  const bad = stop({ KUI_CHECK_DIRS: "bad" })
+  assert.equal(bad.status, 2)
+  assert.match(bad.stderr, /끝내지 못합니다[\s\S]*나\. 부품에 넘김/)
+  const down = stop({ KUI_RENDER_URLS: "http://127.0.0.1:9/" })
+  assert.equal(down.status, 0, down.stderr)
+  assert.match(down.stdout, /render 건너뜀/)
+})
+
+test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 설명 hooks 토막(= README 15 · check:usage ⑥) · 명령이 bin hook", async () => {
+  const file = readFileSync(
+    path.join(ROOT, "components/lint/claude-settings.json"),
+    "utf8"
+  ).trimEnd()
+  const { INSTALL } = await import(path.join(ROOT, "app/(kui)/guide/data.ts"))
+  assert.equal(INSTALL.find((c) => c.id === "hooks")?.code, file)
+  const hooks = JSON.parse(file).hooks
+  assert.deepEqual(Object.keys(hooks), ["PostToolUse", "Stop"])
+  assert.match(hooks.PostToolUse[0].hooks[0].command, /kriedombu-ui hook lint$/)
+  assert.match(hooks.Stop[0].hooks[0].command, /kriedombu-ui hook stop$/)
+})

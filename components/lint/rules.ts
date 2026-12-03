@@ -1,0 +1,504 @@
+// 조립 린트 규칙(액션플랜 D10 ② · 결정 121) — 앱이 kriedombu-ui/eslint로 켠다. 메시지에 대신 쓸 kui 이름을 넣는다(보고서 「검사 메시지에 대체 부품 이름」).
+// 판정 자료(표면 · 대체 부품 · 테마 역할)는 assembly.ts · kui-names.json — 조립 측정기(scripts/measure-assembly.mjs)와 같은 곳.
+// 규칙 이름 · 꼴의 출처: 공개 린트 규칙 no-restyle · no-raw-colors · no-arbitrary-values(출처 이름은 docs/권고-기록.md D10 ② — 잔재 검사가 코드에 옛 UI 이름을 막음), eslint-plugin-react forbid-component-props,
+// React Doctor no-nested-card-surface(손 카드 = rounded + border + p), Atlassian no-html-* · ensure-design-token-usage,
+// Builder.io 「억제 주석 금지」, 결정 121 「런타임 ICU 날짜 · 시각 글」
+// 탈출: 주석 `kui-allow 규칙이름: 이유`(같은 줄 또는 바로 윗줄) — 이유가 없으면 넘기지 않고 no-suppression이 잡는다
+import type { Rule } from "eslint"
+
+import {
+  CONTROL_TAGS,
+  DATE_REPLACES,
+  ESCAPE,
+  FONT_SIZE_REPLACES,
+  NAMED_COLORS,
+  PLAIN_PARTS,
+  RAW_COLOR_IN,
+  STYLE_COLOR_PROPS,
+  SUPPRESSION,
+  SURFACE_REPLACES,
+  SVG_COLOR_ATTRS,
+  WIDTH_REPLACES,
+  arbitraryWidthOf,
+  offThemeClass,
+  rawFontSizeOf,
+  replacementOf,
+  surfaceOf,
+  tokensOf,
+} from "./assembly.ts"
+import { KUI_COMPONENTS, KUI_ROLES } from "./data.ts"
+
+// ESLint 형에는 JSX 노드가 없다 — 노드는 이름으로만 읽는다
+// eslint-config-next의 no-explicit-any는 이 파일만 끈다(eslint.config.mjs — 억제 주석을 쓰지 않으려고)
+type N = any
+
+type Source = "kui" | "heroui" | "app" | "html" | "other" | "unknown"
+const kindOf = (spec: string): Exclude<Source, "html" | "unknown"> =>
+  spec === "kriedombu-ui" || spec.startsWith("kriedombu-ui/")
+    ? "kui"
+    : spec.startsWith("@heroui/")
+      ? "heroui"
+      : spec.startsWith(".") || spec.startsWith("@/") || spec.startsWith("~/")
+        ? "app"
+        : "other"
+
+/** 지역 이름 → 부른 곳 · 원래 이름 */
+function importsOf(
+  program: N
+): Map<string, { spec: string; imported: string }> {
+  const out = new Map<string, { spec: string; imported: string }>()
+  for (const st of program.body)
+    if (st.type === "ImportDeclaration")
+      for (const sp of st.specifiers)
+        out.set(sp.local.name, {
+          spec: String(st.source.value),
+          imported:
+            sp.type === "ImportSpecifier"
+              ? (sp.imported.name ?? sp.imported.value)
+              : sp.type === "ImportDefaultSpecifier"
+                ? "default"
+                : "*",
+        })
+  return out
+}
+const rootName = (name: N): string | null => {
+  let n = name
+  while (n.type === "JSXMemberExpression") n = n.object
+  return n.type === "JSXIdentifier" ? n.name : null
+}
+/** JSX 태그의 출처 */
+function sourceOf(
+  opening: N,
+  imports: Map<string, { spec: string; imported: string }>
+): { src: Source; name: string; imported: string } {
+  const root = rootName(opening.name)
+  if (!root) return { src: "unknown", name: "", imported: "" }
+  if (opening.name.type === "JSXIdentifier" && /^[a-z]/.test(root))
+    return { src: "html", name: root, imported: root }
+  const imp = imports.get(root)
+  if (imp) return { src: kindOf(imp.spec), name: root, imported: imp.imported }
+  return { src: "app", name: root, imported: root }
+}
+
+/** 그 줄 또는 윗줄에 이유 있는 탈출이 있는가 */
+function escaped(context: Rule.RuleContext, line: number, rule: string) {
+  const lines = context.sourceCode.lines
+  for (const l of [lines[line - 1], lines[line - 2]]) {
+    const m = l?.match(ESCAPE)
+    if (m && m[1] === rule && m[2]) return true
+  }
+  return false
+}
+const report = (
+  context: Rule.RuleContext,
+  rule: string,
+  node: N,
+  message: string
+) => {
+  if (!escaped(context, node.loc.start.line, rule))
+    context.report({ node, message })
+}
+
+/** 식 안의 글 조각(cn() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
+function stringsIn(
+  context: Rule.RuleContext,
+  node: N,
+  depth = 0,
+  out: string[] = []
+): string[] {
+  if (!node || depth > 4) return out
+  switch (node.type) {
+    case "Literal":
+      if (typeof node.value === "string") out.push(node.value)
+      break
+    case "TemplateLiteral":
+      for (const q of node.quasis) out.push(q.value.cooked ?? q.value.raw)
+      for (const e of node.expressions) stringsIn(context, e, depth, out)
+      break
+    case "Identifier": {
+      let scope: N = context.sourceCode.getScope(node)
+      while (scope) {
+        const v = scope.set?.get(node.name)
+        if (v) {
+          for (const d of v.defs)
+            if (d.type === "Variable" && d.node.init)
+              stringsIn(context, d.node.init, depth + 1, out)
+          break
+        }
+        scope = scope.upper
+      }
+      break
+    }
+    case "MemberExpression":
+      stringsIn(context, node.object, depth, out)
+      break
+    case "ObjectExpression":
+      for (const p of node.properties)
+        if (p.type === "Property") {
+          if (p.key.type === "Literal" && typeof p.key.value === "string")
+            out.push(p.key.value)
+          stringsIn(context, p.value, depth, out)
+        }
+      break
+    case "ConditionalExpression":
+      stringsIn(context, node.consequent, depth, out)
+      stringsIn(context, node.alternate, depth, out)
+      break
+    case "LogicalExpression":
+    case "BinaryExpression":
+      stringsIn(context, node.left, depth, out)
+      stringsIn(context, node.right, depth, out)
+      break
+    case "CallExpression":
+      for (const a of node.arguments) stringsIn(context, a, depth, out)
+      break
+    case "ArrayExpression":
+      for (const e of node.elements) stringsIn(context, e, depth, out)
+      break
+    case "TSAsExpression":
+    case "TSNonNullExpression":
+    case "TSSatisfiesExpression":
+    case "JSXExpressionContainer":
+      stringsIn(context, node.expression, depth, out)
+      break
+  }
+  return out
+}
+
+const attrName = (a: N): string | null =>
+  a.type === "JSXAttribute" && a.name.type === "JSXIdentifier"
+    ? a.name.name
+    : null
+
+/** 글 조각 하나하나를 토막으로 보는 규칙의 틀(파일의 모든 글 조각 — 변형 표 · 상수 포함 · import 경로 뺌) */
+function tokenRule(
+  name: string,
+  description: string,
+  judge: (token: string) => string | null,
+  more?: Rule.RuleModule["create"]
+): Rule.RuleModule {
+  return {
+    meta: { type: "problem", docs: { description }, schema: [] },
+    create(context) {
+      const check = (node: N, text: string) => {
+        for (const tok of tokensOf(text)) {
+          const why = judge(tok)
+          if (why) report(context, name, node, why)
+        }
+      }
+      return {
+        ...more?.(context),
+        Literal(node: N) {
+          if (typeof node.value !== "string") return
+          const p = node.parent?.type
+          if (
+            p === "ImportDeclaration" ||
+            p === "ExportNamedDeclaration" ||
+            p === "ExportAllDeclaration" ||
+            p === "ImportExpression"
+          )
+            return
+          check(node, node.value)
+        },
+        TemplateElement(node: N) {
+          check(node, node.value.cooked ?? node.value.raw)
+        },
+      }
+    },
+  }
+}
+
+const noHerouiImport: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "@heroui/*를 바로 부르지 않는다 — kriedombu-ui가 감싼 부품을 쓴다(대신 쓸 이름을 알린다)",
+    },
+    schema: [],
+  },
+  create(context) {
+    const check = (node: N, names: string[]) => {
+      const spec = String(node.source.value)
+      if (!spec.startsWith("@heroui/")) return
+      const shown = names.length ? names : ["*"]
+      report(
+        context,
+        "no-heroui-import",
+        node,
+        `${spec}를 바로 부르지 않습니다 — ${shown
+          .map((n) => `${n} 대신 ${replacementOf(n, KUI_COMPONENTS)}`)
+          .join(
+            " / "
+          )}(kriedombu-ui가 HeroUI를 감싸 테마 · 밀도 · 접근성을 맞춥니다)`
+      )
+    }
+    const named = (node: N) =>
+      (node.specifiers ?? [])
+        .filter((s: N) => s.importKind !== "type" && s.exportKind !== "type")
+        .map((s: N) =>
+          s.type === "ImportDefaultSpecifier"
+            ? "default"
+            : s.type === "ImportNamespaceSpecifier"
+              ? "*"
+              : ((s.imported ?? s.local).name ?? (s.imported ?? s.local).value)
+        )
+    return {
+      ImportDeclaration(node: N) {
+        if (node.importKind === "type") return
+        const names = named(node)
+        if (node.specifiers.length && !names.length) return // 형만 부름
+        check(node, names)
+      },
+      ExportNamedDeclaration(node: N) {
+        if (!node.source || node.exportKind === "type") return
+        const names = named(node)
+        if (node.specifiers.length && !names.length) return
+        check(node, names)
+      },
+      ExportAllDeclaration(node: N) {
+        if (node.exportKind !== "type") check(node, [])
+      },
+      ImportExpression(node: N) {
+        if (node.source.type === "Literal") check(node, [])
+      },
+    }
+  },
+}
+
+const RESTYLE = /^(className|classNames|style|UNSAFE_className|UNSAFE_style)$/
+const noRestyle: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "kriedombu-ui 부품에 className · style을 넘기지 않는다 — 모양은 부품이 정한다(forbid-component-props · no-restyle)",
+    },
+    schema: [],
+  },
+  create(context) {
+    let imports = new Map<string, { spec: string; imported: string }>()
+    return {
+      Program(node: N) {
+        imports = importsOf(node)
+      },
+      JSXOpeningElement(node: N) {
+        const s = sourceOf(node, imports)
+        if (s.src !== "kui" || PLAIN_PARTS.includes(s.imported)) return
+        for (const a of node.attributes) {
+          const n = attrName(a)
+          if (n && RESTYLE.test(n))
+            report(
+              context,
+              "no-restyle",
+              a,
+              `kriedombu-ui 부품 ${s.imported}에 ${n}를 넘기지 않습니다 — 모양은 부품이 정합니다(속성 · variant로 고르고, 둘레 간격은 감싼 배치 부품 Stack · Row · Columns · CardGrid의 gap으로)`
+            )
+        }
+      },
+    }
+  },
+}
+
+// 인라인 style · SVG 색 속성의 날 색 — no-raw-colors가 함께 본다
+const inlineColors: Rule.RuleModule["create"] = (context) => ({
+  JSXAttribute(node: N) {
+    const n = attrName(node)
+    if (!n || !node.value) return
+    const shout = (at: N, what: string) =>
+      report(
+        context,
+        "no-raw-colors",
+        at,
+        `${what}에 날 색 — 색은 테마 역할 var(--역할)로 씁니다(역할 목록 kriedombu-ui/tokens.json · /guide 「테마」)`
+      )
+    const raw = (v: string) =>
+      RAW_COLOR_IN.test(v) ||
+      v.split(/\s+/).some((w) => NAMED_COLORS.test(w) && !KUI_ROLES.has(w))
+    if (n === "style" && node.value.type === "JSXExpressionContainer") {
+      let e = node.value.expression
+      while (e.type === "TSAsExpression" || e.type === "TSSatisfiesExpression")
+        e = e.expression
+      if (e.type !== "ObjectExpression") return
+      for (const p of e.properties) {
+        if (p.type !== "Property") continue
+        const key =
+          p.key.type === "Identifier" ? p.key.name : String(p.key.value)
+        if (!STYLE_COLOR_PROPS.test(key)) continue
+        if (stringsIn(context, p.value).some(raw)) shout(p, `style.${key}`)
+      }
+    } else if (
+      SVG_COLOR_ATTRS.includes(n) &&
+      node.parent.name.type === "JSXIdentifier" &&
+      /^[a-z]/.test(node.parent.name.name)
+    ) {
+      const vals = stringsIn(context, node.value)
+      if (vals.some((v) => RAW_COLOR_IN.test(v) || NAMED_COLORS.test(v.trim())))
+        shout(node, `SVG ${n}`)
+    }
+  },
+})
+const noRawColors = tokenRule(
+  "no-raw-colors",
+  "날 색(Tailwind 팔레트 · 임의 색 값)을 쓰지 않는다 — 테마 역할로(no-raw-colors)",
+  (tok) => {
+    const k = offThemeClass(tok)
+    return k
+      ? `날 색 ${tok}(${k}) — 색은 테마 역할로 씁니다: 역할 이름 class(bg-surface · text-muted · border-separator · bg-accent …) 또는 var(--역할). 역할 목록은 kriedombu-ui/tokens.json · /guide 「테마」`
+      : null
+  },
+  inlineColors
+)
+
+const noArbitraryWidth = tokenRule(
+  "no-arbitrary-width",
+  "임의 폭 값(w-[…] · max-w-[…])을 쓰지 않는다 — 배치 부품의 열거형으로(no-arbitrary-values)",
+  (tok) =>
+    arbitraryWidthOf(tok) === "날 값"
+      ? `임의 폭 ${tok} — 폭은 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
+      : null
+)
+
+const noRawFontSize = tokenRule(
+  "no-raw-font-size",
+  "날 글자 크기 class(text-sm · text-[13px] …)를 쓰지 않는다 — 시스템의 글 크기로",
+  (tok) => {
+    const u = rawFontSizeOf(tok)
+    return u
+      ? `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
+      : null
+  }
+)
+
+const noHandSurface: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "날 요소에 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴)",
+    },
+    schema: [],
+  },
+  create(context) {
+    let imports = new Map<string, { spec: string; imported: string }>()
+    return {
+      Program(node: N) {
+        imports = importsOf(node)
+      },
+      JSXOpeningElement(node: N) {
+        const s = sourceOf(node, imports)
+        if (s.src !== "html" && s.src !== "other") return
+        if (s.src === "html" && CONTROL_TAGS.includes(s.name)) return
+        const classes: string[] = []
+        for (const a of node.attributes) {
+          const n = attrName(a)
+          if ((n === "className" || n === "classNames") && a.value)
+            for (const str of stringsIn(context, a.value))
+              classes.push(...tokensOf(str))
+        }
+        const surf = surfaceOf(classes, KUI_ROLES)
+        if (!surf || surf.kind === "채움") return
+        report(
+          context,
+          "no-hand-surface",
+          node,
+          `손으로 만든 ${surf.kind === "알약" ? "칩(알약)" : "카드"} <${s.name}>(${classes
+            .filter((c) => /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c))
+            .join(
+              " "
+            )}) — kriedombu-ui의 ${SURFACE_REPLACES[surf.kind]}를 씁니다`
+        )
+      },
+    }
+  },
+}
+
+const noSuppression: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "억제 주석(eslint-disable · @ts-ignore · @ts-expect-error · @ts-nocheck · stylelint-disable)과 이유 없는 탈출을 쓰지 않는다",
+    },
+    schema: [],
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const c of context.sourceCode.getAllComments()) {
+          for (const kind of c.value.match(SUPPRESSION) ?? [])
+            context.report({
+              loc: c.loc!,
+              message: `억제 주석 ${kind} — 검사를 끄지 않고 고칩니다. 정말 예외면 그 줄 위에 「kui-allow 규칙이름: 이유」를 적습니다(장부: kriedombu-ui check)`,
+            })
+          const m = c.value.match(ESCAPE)
+          if (m && !m[2])
+            context.report({
+              loc: c.loc!,
+              message: `이유 없는 탈출 kui-allow ${m[1]} — 「kui-allow ${m[1]}: 이유」로 적습니다`,
+            })
+        }
+      },
+    }
+  },
+}
+
+const noRuntimeDateFormat: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "날짜 · 시각 글을 런타임 ICU(Intl.DateTimeFormat · toLocaleDateString · DateFormatter)에 맡기지 않는다 — 결정 121",
+    },
+    schema: [],
+  },
+  create(context) {
+    const why = (what: string) =>
+      `${what}는 ICU · CLDR 판마다 글이 달라 서버와 브라우저가 갈립니다(React #418) — ${DATE_REPLACES}를 씁니다`
+    return {
+      MemberExpression(node: N) {
+        if (
+          node.object.type === "Identifier" &&
+          node.object.name === "Intl" &&
+          ((node.property.type === "Identifier" &&
+            node.property.name === "DateTimeFormat") ||
+            node.property.value === "DateTimeFormat")
+        )
+          report(
+            context,
+            "no-runtime-date-format",
+            node,
+            why("Intl.DateTimeFormat")
+          )
+      },
+      CallExpression(node: N) {
+        const p =
+          node.callee.type === "MemberExpression" && node.callee.property
+        if (p && /^toLocale(Date|Time)String$/.test(p.name ?? p.value))
+          report(
+            context,
+            "no-runtime-date-format",
+            node,
+            why(p.name ?? p.value)
+          )
+      },
+      ImportSpecifier(node: N) {
+        const n = node.imported.name ?? node.imported.value
+        if (/^(DateFormatter|useDateFormatter)$/.test(n))
+          report(context, "no-runtime-date-format", node, why(n))
+      },
+    }
+  },
+}
+
+/** 규칙 이름 → 규칙 */
+export const RULES: Readonly<Record<string, Rule.RuleModule>> = {
+  "no-heroui-import": noHerouiImport,
+  "no-restyle": noRestyle,
+  "no-raw-colors": noRawColors,
+  "no-arbitrary-width": noArbitraryWidth,
+  "no-raw-font-size": noRawFontSize,
+  "no-hand-surface": noHandSurface,
+  "no-suppression": noSuppression,
+  "no-runtime-date-format": noRuntimeDateFormat,
+}

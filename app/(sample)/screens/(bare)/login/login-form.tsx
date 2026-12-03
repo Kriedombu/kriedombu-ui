@@ -139,6 +139,7 @@ export function LoginForm({
   }
   // 판 위 이름 — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4)
   const panel = (
+    // kui-allow no-arbitrary-width: 로그인 판 400 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
     <div className="flex w-full max-w-[400px] min-w-0 flex-col gap-(--kui-space-4)">
       <p
         className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"

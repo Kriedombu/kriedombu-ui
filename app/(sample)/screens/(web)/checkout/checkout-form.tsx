@@ -188,6 +188,7 @@ export function CheckoutForm({
       noValidate
       aria-labelledby="checkout-title"
       onSubmit={submit}
+      // kui-allow no-arbitrary-width: 주문서 한 단 560 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
       className={`flex min-w-0 flex-col gap-(--kui-sec) ${layout === "one" ? "mx-auto w-full max-w-[560px]" : ""}`}
     >
       <h1

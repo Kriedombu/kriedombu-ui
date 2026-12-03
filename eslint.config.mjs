@@ -2,6 +2,8 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 
+import { kuiLint } from "./components/lint/index.ts"
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -103,6 +105,13 @@ const eslintConfig = defineConfig([
     files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
     rules: { "no-undef": "error" },
   },
+  // 조립 린트(kriedombu-ui/eslint — D10 ②)를 견본 화면(app/(sample) — 앱이 쓰는 꼴)에 건다. 부품 쪽 · 한 페이지 설명(app/(kui))은 부품을 보여 주는 문서라 걸지 않는다
+  ...kuiLint.map((c) => ({ ...c, files: ["app/(sample)/**/*.{ts,tsx}"] })),
+  // ESLint 형에는 JSX 노드가 없어 규칙 몸은 노드를 any로 읽는다(억제 주석 대신 이 파일만)
+  {
+    files: ["components/lint/rules.ts"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -113,6 +122,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // 리서치 원자료 · 도구(화면 코드 아님)
     "research/**",
+    // 조립 측정기의 고정 입력(앱 꼴 견본 — 일부러 위반을 담는다)
+    "scripts/fixtures/**",
     "외부검토/**",
     "dist/**",
     ".claude/**",
