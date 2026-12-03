@@ -191,8 +191,10 @@
       );
     }
   }
+  /* 좁으면 앞뒤 이동이 다음 줄로 — 한 줄에 다 넣으면 320 · 360에서 제목이 0으로 줄고 뒤로 글이 잘린다(check:common 320 roomy 넘침 11) */
   .kui-doc-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--kui-k);
     min-width: 0;
@@ -200,7 +202,7 @@
     border-bottom: 1px solid var(--border);
   }
   .kui-doc-title {
-    flex: 1 1 0%;
+    flex: 1 1 var(--kui-space-9);
     min-width: 0;
     margin: 0;
     font-size: var(--kui-s);
