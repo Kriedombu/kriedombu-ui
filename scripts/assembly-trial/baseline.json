@@ -1,0 +1,2671 @@
+{
+ "note": "D10 ⑥ 기준선(정적 지표) — 2026-12-03 scratchpad 기준선.json에서 지표만 옮김(근거 목록 뺌). 측정기 scripts/measure-assembly.mjs · 계약 kriedombu-ui contract/openapi.yaml @ f59241e. HEAD 측정기로 같은 사본을 다시 재면 넷 모두 같은 값(2026-12-04 확인)",
+ "measuredAt": "2026-12-03",
+ "contract": "kriedombu-ui contract/openapi.yaml @ master f59241e (scratchpad 사본)",
+ "targets": [
+  {
+   "key": "user-web master",
+   "repo": "fullstack-boilerplate-user-web",
+   "ref": "master",
+   "commit": "0123d4a",
+   "note": "v0.7.2 · kui 0.1.2",
+   "only": [],
+   "files": {
+    "tsx": 74,
+    "ts": 37,
+    "css": 2
+   },
+   "metrics": {
+    "handSurface": {
+     "count": 12,
+     "card": 9,
+     "pill": 3,
+     "onComponents": 9,
+     "fill": 30,
+     "controls": 3
+    },
+    "heroImports": {
+     "statements": 27,
+     "typeOnlyStatements": 0,
+     "names": {
+      "@heroui/react:Button": 4,
+      "@heroui/react:Pagination": 1,
+      "@heroui/react:Chip": 8,
+      "@heroui/react:EmptyState": 7,
+      "@heroui/react:Spinner": 1,
+      "@heroui/react:buttonVariants": 17,
+      "@heroui/react:Alert": 6,
+      "@heroui/react:Skeleton": 6,
+      "@heroui/react:Card": 1,
+      "@heroui/react:Disclosure": 1,
+      "@heroui/react:Drawer": 1,
+      "@heroui/react:useOverlayState": 1
+     },
+     "jsx": 132
+    },
+    "jsxBySource": {
+     "kui": 105,
+     "heroui": 132,
+     "app": 276,
+     "html": 626,
+     "other": 73,
+     "unknown": 4,
+     "byName": {
+      "kui": {
+       "CommandResultProvider": 3,
+       "Container": 33,
+       "FileField": 4,
+       "Breadcrumb": 1,
+       "Meter": 3,
+       "FilterDrawer": 4,
+       "NavLinks": 5,
+       "NavDrawer": 4,
+       "ButtonLink": 5,
+       "DataTable": 1,
+       "UndoList": 1,
+       "CommandResultSlot": 4,
+       "ThemeScript": 1,
+       "NextRouter": 1,
+       "ThemeConfigProvider": 1,
+       "RouteAnnouncer": 1,
+       "Toaster": 1,
+       "ChoiceCard": 2,
+       "SegmentedControl": 1,
+       "ConfirmDialog": 2,
+       "Button": 2,
+       "FilterChips": 1,
+       "Select": 1,
+       "SortMenu": 1,
+       "RadioGroup": 1,
+       "Checkbox": 1,
+       "Pagination": 1,
+       "StatusTabs": 1,
+       "SaveToggle": 1,
+       "CopyButton": 1,
+       "SearchField": 1,
+       "StickyHeader": 3,
+       "ThemeToggle": 6,
+       "Footer": 3,
+       "Shell": 1,
+       "NextNavLocation": 1,
+       "BackToTop": 1
+      },
+      "heroui": {
+       "Button": 6,
+       "Pagination": 1,
+       "Pagination.Summary": 1,
+       "Pagination.Content": 1,
+       "Pagination.Item": 3,
+       "Pagination.Previous": 1,
+       "Pagination.PreviousIcon": 1,
+       "Pagination.Link": 1,
+       "Pagination.Next": 1,
+       "Pagination.NextIcon": 1,
+       "Chip": 14,
+       "EmptyState": 7,
+       "Spinner": 1,
+       "Alert": 9,
+       "Alert.Indicator": 9,
+       "Alert.Content": 9,
+       "Alert.Title": 9,
+       "Alert.Description": 9,
+       "Skeleton": 33,
+       "Card": 1,
+       "Disclosure": 1,
+       "Disclosure.Heading": 1,
+       "Disclosure.Trigger": 1,
+       "Disclosure.Indicator": 1,
+       "Disclosure.Content": 1,
+       "Disclosure.Body": 1,
+       "Drawer": 1,
+       "Drawer.Backdrop": 1,
+       "Drawer.Content": 1,
+       "Drawer.Dialog": 1,
+       "Drawer.CloseTrigger": 1,
+       "Drawer.Header": 1,
+       "Drawer.Heading": 1,
+       "Drawer.Body": 1
+      },
+      "app": {
+       "GuestBlock": 3,
+       "RequestPanel": 2,
+       "PresetShell": 4,
+       "PresetReviewBar": 1,
+       "ReviewBar": 2,
+       "CancelRequest": 2,
+       "StatusChip": 3,
+       "KitPage": 13,
+       "CoverPlaceholder": 15,
+       "Applied": 2,
+       "KitSection": 29,
+       "ItemCard": 11,
+       "PhotoPlaceholder": 8,
+       "Eyebrow": 6,
+       "Meta": 6,
+       "NotifyButton": 3,
+       "ToastDemo": 1,
+       "InPlacePagination": 1,
+       "FileFormDemo": 1,
+       "FilterSelect": 4,
+       "FilterRadio": 3,
+       "FilterCheck": 5,
+       "ListQueryProvider": 4,
+       "SearchForm": 11,
+       "QueryChips": 5,
+       "Filters": 3,
+       "ListPending": 4,
+       "SortSelect": 6,
+       "ActiveFilters": 4,
+       "PageLinks": 3,
+       "Rail": 6,
+       "SaveToggle": 3,
+       "ShareButton": 2,
+       "GuestNotice": 2,
+       "SearchDrawer": 2,
+       "Specimen": 2,
+       "DetailLoading": 1,
+       "UnitList": 1,
+       "SampleReviewBar": 1,
+       "MeLoading": 1,
+       "Summary": 1,
+       "RequestLines": 2,
+       "Empty": 2,
+       "ListLoading": 1,
+       "Pager": 1,
+       "Panel": 1,
+       "LoadingDetail": 3,
+       "ErrorBlock": 11,
+       "StatusTag": 2,
+       "FactDots": 5,
+       "CardTile": 3,
+       "Banner": 1,
+       "BannerArt": 1,
+       "Directory": 1,
+       "LoadingTiles": 6,
+       "ArrowRail": 1,
+       "FilterDrawers": 3,
+       "EmptyBlock": 7,
+       "LoadingRows": 2,
+       "StatCards": 2,
+       "RowCards": 4,
+       "BarLogo": 2,
+       "CoverTile": 4,
+       "RailCard": 1,
+       "ShelfRail": 1,
+       "ProfilePanel": 2,
+       "Gauge": 1,
+       "AppLogo": 2,
+       "Account": 2,
+       "FilterFields": 2,
+       "LineCard": 3,
+       "CardRail": 2,
+       "Group": 2,
+       "ReviewBarClient": 1,
+       "NavIcon": 1,
+       "HeaderSearch": 1,
+       "IrreversibleCommand": 1,
+       "CommandPanel": 1,
+       "NoChoiceNotice": 1
+      },
+      "other": {
+       "Fragment": 4,
+       "default": 53,
+       "BellIcon": 1,
+       "ChevronLeftIcon": 1,
+       "ChevronRightIcon": 1,
+       "CheckIcon": 2,
+       "BadgeCheckIcon": 2,
+       "UserRoundIcon": 2,
+       "Suspense": 2,
+       "ArrowDownIcon": 1,
+       "ListIcon": 1,
+       "ArrowLeftIcon": 1,
+       "ArrowRightIcon": 1,
+       "SearchIcon": 1
+      }
+     }
+    },
+    "handParts": {
+     "appComponents": 121,
+     "count": 22,
+     "byCategory": {
+      "칩": 2,
+      "안내": 4,
+      "카드": 9,
+      "표면": 3,
+      "마크업(손 표면)": 1,
+      "마크업(HeroUI Alert)": 2,
+      "마크업(HeroUI EmptyState)": 1
+     },
+     "kuiWrappers": 21,
+     "kuiUses": 105,
+     "ratio": 0.21,
+     "usages": 72,
+     "usageRatio": 0.686,
+     "list": [
+      {
+       "name": "StatusChip",
+       "file": "app/(site)/(sample)/kit/_parts/sample-bits.tsx",
+       "line": 19,
+       "category": "칩",
+       "markup": "HeroUI Chip",
+       "uses": 3
+      },
+      {
+       "name": "Empty",
+       "file": "app/(site)/(sample)/sample/me/page.tsx",
+       "line": 281,
+       "category": "안내",
+       "markup": "HeroUI EmptyState",
+       "uses": 2
+      },
+      {
+       "name": "ItemCard",
+       "file": "app/(site)/(sample)/sample/page.tsx",
+       "line": 123,
+       "category": "카드",
+       "markup": "손 표면",
+       "uses": 1
+      },
+      {
+       "name": "Panel",
+       "file": "components/command/command-panel.tsx",
+       "line": 140,
+       "category": "표면",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "ItemCard",
+       "file": "components/kit/item-card.tsx",
+       "line": 15,
+       "category": "카드",
+       "markup": "HeroUI Card",
+       "uses": 10
+      },
+      {
+       "name": "GuestNotice",
+       "file": "components/kit/save-share.tsx",
+       "line": 18,
+       "category": "안내",
+       "markup": "HeroUI Alert",
+       "uses": 2
+      },
+      {
+       "name": "Banner",
+       "file": "components/presets/d-l1/home.tsx",
+       "line": 65,
+       "category": "안내",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "ArrowRail",
+       "file": "components/presets/d-l1/home.tsx",
+       "line": 246,
+       "category": "마크업(손 표면)",
+       "markup": "손 표면",
+       "uses": 1
+      },
+      {
+       "name": "CardTile",
+       "file": "components/presets/d-l1/tile.tsx",
+       "line": 11,
+       "category": "카드",
+       "markup": null,
+       "uses": 3
+      },
+      {
+       "name": "ProfilePanel",
+       "file": "components/presets/d-l3/profile.tsx",
+       "line": 61,
+       "category": "표면",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "CoverTile",
+       "file": "components/presets/d-l3/tile.tsx",
+       "line": 12,
+       "category": "카드",
+       "markup": null,
+       "uses": 4
+      },
+      {
+       "name": "RailCard",
+       "file": "components/presets/d-l3/tile.tsx",
+       "line": 61,
+       "category": "카드",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "StatusTag",
+       "file": "components/presets/parts.tsx",
+       "line": 33,
+       "category": "칩",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "ErrorBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 81,
+       "category": "마크업(HeroUI Alert)",
+       "markup": "HeroUI Alert",
+       "uses": 11
+      },
+      {
+       "name": "EmptyBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 105,
+       "category": "마크업(HeroUI EmptyState)",
+       "markup": "HeroUI EmptyState",
+       "uses": 7
+      },
+      {
+       "name": "GuestBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 133,
+       "category": "마크업(HeroUI Alert)",
+       "markup": "HeroUI Alert",
+       "uses": 3
+      },
+      {
+       "name": "LoadingTiles",
+       "file": "components/presets/parts.tsx",
+       "line": 158,
+       "category": "카드",
+       "markup": null,
+       "uses": 6
+      },
+      {
+       "name": "RowCards",
+       "file": "components/presets/parts.tsx",
+       "line": 247,
+       "category": "카드",
+       "markup": null,
+       "uses": 4
+      },
+      {
+       "name": "StatCards",
+       "file": "components/presets/parts.tsx",
+       "line": 318,
+       "category": "카드",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "LineCard",
+       "file": "components/presets/w-l3/card.tsx",
+       "line": 13,
+       "category": "카드",
+       "markup": null,
+       "uses": 3
+      },
+      {
+       "name": "RequestPanel",
+       "file": "lib/sample/screens/request-panel.tsx",
+       "line": 62,
+       "category": "표면",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "NoChoiceNotice",
+       "file": "lib/sample/screens/request-panel.tsx",
+       "line": 220,
+       "category": "안내",
+       "markup": "HeroUI Alert",
+       "uses": 1
+      }
+     ]
+    },
+    "offTheme": {
+     "count": 112,
+     "palette": 15,
+     "arbitrary": 0,
+     "inlineStyle": 1,
+     "svgAttr": 0,
+     "css": 96,
+     "cssThemeDefs": 892
+    },
+    "nestedSurface": {
+     "count": 3,
+     "sameFile": 1,
+     "acrossAppComponent": 2,
+     "pairs": {
+      "손(div) > HeroUI Alert": 1,
+      "손(div) > 앱 RequestPanel": 1,
+      "앱 CommandPanel > 앱 NoChoiceNotice": 1
+     }
+    },
+    "mixedRadius": {
+     "files": 27,
+     "filesMixed": 12,
+     "routes": 23,
+     "routesMixed": 15,
+     "routesMixedNoFull": 15,
+     "routesMixedWithShell": 23,
+     "kinds": {
+      "(--card-radius)": 19,
+      "full": 12,
+      "DEFAULT": 7,
+      "lg": 1,
+      "xl": 1,
+      "(--placeholder-radius)": 2,
+      "[calc(var(--radius)*2)]": 2,
+      "[calc(var(--radius)*2.5)]": 2,
+      "(--panel-radius)": 3,
+      "md": 1
+     },
+     "perRoute": [
+      {
+       "route": "/presets",
+       "page": "app/(presets)/presets/page.tsx",
+       "files": 41,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "app/(presets)/presets/page.tsx:49",
+        "full": "app/(presets)/presets/page.tsx:147",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:94",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:220",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:100"
+       },
+       "shellKinds": []
+      },
+      {
+       "route": "/presets/[id]",
+       "page": "app/(presets)/presets/[id]/page.tsx",
+       "files": 54,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "full": "components/kit/rail.tsx:180",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:94",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:220",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:100"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/items",
+       "page": "app/(presets)/presets/[id]/items/page.tsx",
+       "files": 54,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "full": "components/kit/rail.tsx:180",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:94",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:220",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:100"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/items/[itemId]",
+       "page": "app/(presets)/presets/[id]/items/[itemId]/page.tsx",
+       "files": 58,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "full": "components/kit/rail.tsx:180",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:94",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:220",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:100"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/me",
+       "page": "app/(presets)/presets/[id]/me/page.tsx",
+       "files": 57,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "full": "components/kit/rail.tsx:180",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:94",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:220",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:100"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/kit/rail",
+       "page": "app/(site)/(sample)/kit/rail/page.tsx",
+       "files": 10,
+       "kinds": [
+        "(--card-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118",
+        "full": "components/kit/rail.tsx:180"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/sample/items/[id]",
+       "page": "app/(site)/(sample)/sample/items/[id]/page.tsx",
+       "files": 17,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT",
+        "full",
+        "lg"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/items/[id]/page.tsx:99",
+        "DEFAULT": "app/(site)/(sample)/sample/items/[id]/page.tsx:168",
+        "lg": "app/(site)/(sample)/sample/items/[id]/page.tsx:171",
+        "full": "app/(site)/(sample)/sample/items/[id]/page.tsx:181"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/kit/card",
+       "page": "app/(site)/(sample)/kit/card/page.tsx",
+       "files": 10,
+       "kinds": [
+        "(--card-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/list",
+       "page": "app/(site)/(sample)/kit/list/page.tsx",
+       "files": 16,
+       "kinds": [
+        "(--card-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/list/page.tsx:216",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/save-share",
+       "page": "app/(site)/(sample)/kit/save-share/page.tsx",
+       "files": 10,
+       "kinds": [
+        "(--card-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "components/kit/item-card.tsx:104",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/undo-list",
+       "page": "app/(site)/(sample)/kit/undo-list/page.tsx",
+       "files": 9,
+       "kinds": [
+        "(--card-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/undo-list/page.tsx:48",
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/card/[id]",
+       "page": "app/(site)/(sample)/kit/card/[id]/page.tsx",
+       "files": 8,
+       "kinds": [
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/placeholder",
+       "page": "app/(site)/(sample)/kit/placeholder/page.tsx",
+       "files": 7,
+       "kinds": [
+        "(--placeholder-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--placeholder-radius)": "components/kit/placeholder.tsx:49",
+        "DEFAULT": "components/kit/placeholder.tsx:118"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/sample",
+       "page": "app/(site)/(sample)/sample/page.tsx",
+       "files": 12,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/page.tsx:90",
+        "DEFAULT": "app/(site)/(sample)/sample/page.tsx:165"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/sample/me",
+       "page": "app/(site)/(sample)/sample/me/page.tsx",
+       "files": 16,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/me/page.tsx:201",
+        "DEFAULT": "app/(site)/(sample)/sample/me/page.tsx:318"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/",
+       "page": "app/(site)/page.tsx",
+       "files": 2,
+       "kinds": [
+        "xl"
+       ],
+       "where": {
+        "xl": "app/(site)/page.tsx:44"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit",
+       "page": "app/(site)/(sample)/kit/page.tsx",
+       "files": 2,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/page.tsx:28"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/feedback",
+       "page": "app/(site)/(sample)/kit/feedback/page.tsx",
+       "files": 5,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/feedback/page.tsx:78"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/nav",
+       "page": "app/(site)/(sample)/kit/nav/page.tsx",
+       "files": 3,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/nav/page.tsx:43"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/search",
+       "page": "app/(site)/(sample)/kit/search/page.tsx",
+       "files": 8,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/search/page.tsx:70"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/file-field",
+       "page": "app/(site)/(sample)/kit/file-field/page.tsx",
+       "files": 3,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/table",
+       "page": "app/(site)/(sample)/kit/table/page.tsx",
+       "files": 5,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/type",
+       "page": "app/(site)/(sample)/kit/type/page.tsx",
+       "files": 2,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      }
+     ]
+    },
+    "kuiOverride": {
+     "count": 0,
+     "className": 0,
+     "classNames": 0,
+     "style": 0
+    },
+    "suppressions": {
+     "count": 1,
+     "byKind": {
+      "eslint-disable-next-line": 1
+     }
+    },
+    "arbitraryWidth": {
+     "count": 17,
+     "tokenBacked": 0
+    }
+   }
+  },
+  {
+   "key": "user-web d9-kui-0.2.0",
+   "repo": "fullstack-boilerplate-user-web",
+   "ref": "d9-kui-0.2.0",
+   "commit": "ebf83d3",
+   "note": "kui 0.2.0 채택 중",
+   "only": [],
+   "files": {
+    "tsx": 71,
+    "ts": 35,
+    "css": 2
+   },
+   "metrics": {
+    "handSurface": {
+     "count": 11,
+     "card": 9,
+     "pill": 2,
+     "onComponents": 7,
+     "fill": 30,
+     "controls": 3
+    },
+    "heroImports": {
+     "statements": 23,
+     "typeOnlyStatements": 0,
+     "names": {
+      "@heroui/react:Button": 3,
+      "@heroui/react:Pagination": 1,
+      "@heroui/react:Chip": 7,
+      "@heroui/react:EmptyState": 7,
+      "@heroui/react:Spinner": 1,
+      "@heroui/react:buttonVariants": 16,
+      "@heroui/react:Alert": 6,
+      "@heroui/react:Skeleton": 6,
+      "@heroui/react:Disclosure": 1
+     },
+     "jsx": 120
+    },
+    "jsxBySource": {
+     "kui": 145,
+     "heroui": 120,
+     "app": 249,
+     "html": 603,
+     "other": 69,
+     "unknown": 2,
+     "byName": {
+      "kui": {
+       "CommandResultProvider": 3,
+       "Container": 33,
+       "FileField": 4,
+       "Breadcrumb": 1,
+       "Meter": 3,
+       "Photo": 17,
+       "ProductCard": 6,
+       "LinkCard": 5,
+       "FilterDrawer": 4,
+       "NavLinks": 5,
+       "NavDrawer": 4,
+       "ButtonLink": 5,
+       "Rail": 6,
+       "DataTable": 1,
+       "UndoList": 1,
+       "CommandResultSlot": 4,
+       "ThemeScript": 1,
+       "NextRouter": 1,
+       "ThemeConfigProvider": 1,
+       "RouteAnnouncer": 1,
+       "Toaster": 1,
+       "ChoiceCard": 2,
+       "SegmentedControl": 1,
+       "ConfirmDialog": 2,
+       "Button": 2,
+       "FilterChips": 1,
+       "Select": 1,
+       "SortMenu": 1,
+       "RadioGroup": 1,
+       "Checkbox": 1,
+       "Pagination": 1,
+       "StatusTabs": 1,
+       "SaveToggle": 1,
+       "CopyButton": 1,
+       "SearchField": 1,
+       "StickyHeader": 3,
+       "ThemeToggle": 6,
+       "Footer": 3,
+       "StatusBadge": 3,
+       "Shell": 1,
+       "NextNavLocation": 1,
+       "BackToTop": 1,
+       "Tag": 1,
+       "Drawer": 1,
+       "IconButton": 1
+      },
+      "heroui": {
+       "Button": 5,
+       "Pagination": 1,
+       "Pagination.Summary": 1,
+       "Pagination.Content": 1,
+       "Pagination.Item": 3,
+       "Pagination.Previous": 1,
+       "Pagination.PreviousIcon": 1,
+       "Pagination.Link": 1,
+       "Pagination.Next": 1,
+       "Pagination.NextIcon": 1,
+       "Chip": 12,
+       "EmptyState": 7,
+       "Spinner": 1,
+       "Alert": 9,
+       "Alert.Indicator": 9,
+       "Alert.Content": 9,
+       "Alert.Title": 9,
+       "Alert.Description": 9,
+       "Skeleton": 33,
+       "Disclosure": 1,
+       "Disclosure.Heading": 1,
+       "Disclosure.Trigger": 1,
+       "Disclosure.Indicator": 1,
+       "Disclosure.Content": 1,
+       "Disclosure.Body": 1
+      },
+      "app": {
+       "GuestBlock": 3,
+       "RequestPanel": 2,
+       "PresetShell": 4,
+       "PresetReviewBar": 1,
+       "ReviewBar": 2,
+       "CancelRequest": 2,
+       "StatusChip": 3,
+       "KitPage": 13,
+       "Applied": 2,
+       "KitSection": 31,
+       "Eyebrow": 7,
+       "Meta": 7,
+       "NotifyButton": 3,
+       "ToastDemo": 1,
+       "InPlacePagination": 1,
+       "FileFormDemo": 1,
+       "FilterSelect": 4,
+       "FilterRadio": 3,
+       "FilterCheck": 5,
+       "ListQueryProvider": 4,
+       "SearchForm": 11,
+       "QueryChips": 5,
+       "Filters": 3,
+       "ListPending": 4,
+       "SortSelect": 6,
+       "ActiveFilters": 4,
+       "PageLinks": 3,
+       "SaveToggle": 3,
+       "ShareButton": 2,
+       "GuestNotice": 2,
+       "SearchDrawer": 2,
+       "Specimen": 2,
+       "DetailLoading": 1,
+       "UnitList": 1,
+       "SampleReviewBar": 1,
+       "MeLoading": 1,
+       "Summary": 1,
+       "RequestLines": 2,
+       "Empty": 2,
+       "ListLoading": 1,
+       "ItemCard": 1,
+       "Pager": 1,
+       "Panel": 1,
+       "LoadingDetail": 3,
+       "ErrorBlock": 11,
+       "CoverPhoto": 9,
+       "StatusTag": 1,
+       "FactDots": 5,
+       "CardTile": 3,
+       "Banner": 1,
+       "BannerArt": 1,
+       "Directory": 1,
+       "LoadingTiles": 6,
+       "ArrowRail": 1,
+       "FilterDrawers": 3,
+       "EmptyBlock": 7,
+       "LoadingRows": 2,
+       "StatCards": 2,
+       "RowCards": 4,
+       "BarLogo": 2,
+       "CoverTile": 4,
+       "RailCard": 1,
+       "ShelfRail": 1,
+       "ProfilePanel": 2,
+       "Gauge": 1,
+       "AppLogo": 2,
+       "Account": 2,
+       "FilterFields": 2,
+       "LineCard": 3,
+       "CardRail": 2,
+       "Group": 2,
+       "ReviewBarClient": 1,
+       "NavIcon": 1,
+       "HeaderSearch": 1,
+       "IrreversibleCommand": 1,
+       "CommandPanel": 1,
+       "NoChoiceNotice": 1
+      },
+      "other": {
+       "Fragment": 4,
+       "default": 52,
+       "BellIcon": 1,
+       "CheckIcon": 1,
+       "BadgeCheckIcon": 2,
+       "UserRoundIcon": 2,
+       "Suspense": 2,
+       "ArrowDownIcon": 1,
+       "ListIcon": 1,
+       "ArrowLeftIcon": 1,
+       "ArrowRightIcon": 1,
+       "SearchIcon": 1
+      }
+     }
+    },
+    "handParts": {
+     "appComponents": 118,
+     "count": 16,
+     "byCategory": {
+      "칩": 2,
+      "안내": 4,
+      "카드": 4,
+      "표면": 3,
+      "마크업(HeroUI Alert)": 2,
+      "마크업(HeroUI EmptyState)": 1
+     },
+     "kuiWrappers": 29,
+     "kuiUses": 145,
+     "ratio": 0.11,
+     "usages": 49,
+     "usageRatio": 0.338,
+     "list": [
+      {
+       "name": "StatusChip",
+       "file": "app/(site)/(sample)/kit/_parts/sample-bits.tsx",
+       "line": 19,
+       "category": "칩",
+       "markup": "HeroUI Chip",
+       "uses": 3
+      },
+      {
+       "name": "Empty",
+       "file": "app/(site)/(sample)/sample/me/page.tsx",
+       "line": 281,
+       "category": "안내",
+       "markup": "HeroUI EmptyState",
+       "uses": 2
+      },
+      {
+       "name": "ItemCard",
+       "file": "app/(site)/(sample)/sample/page.tsx",
+       "line": 123,
+       "category": "카드",
+       "markup": "손 표면",
+       "uses": 1
+      },
+      {
+       "name": "Panel",
+       "file": "components/command/command-panel.tsx",
+       "line": 140,
+       "category": "표면",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "GuestNotice",
+       "file": "components/kit/save-share.tsx",
+       "line": 18,
+       "category": "안내",
+       "markup": "HeroUI Alert",
+       "uses": 2
+      },
+      {
+       "name": "Banner",
+       "file": "components/presets/d-l1/home.tsx",
+       "line": 64,
+       "category": "안내",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "ProfilePanel",
+       "file": "components/presets/d-l3/profile.tsx",
+       "line": 61,
+       "category": "표면",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "StatusTag",
+       "file": "components/presets/parts.tsx",
+       "line": 54,
+       "category": "칩",
+       "markup": null,
+       "uses": 1
+      },
+      {
+       "name": "ErrorBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 102,
+       "category": "마크업(HeroUI Alert)",
+       "markup": "HeroUI Alert",
+       "uses": 11
+      },
+      {
+       "name": "EmptyBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 126,
+       "category": "마크업(HeroUI EmptyState)",
+       "markup": "HeroUI EmptyState",
+       "uses": 7
+      },
+      {
+       "name": "GuestBlock",
+       "file": "components/presets/parts.tsx",
+       "line": 154,
+       "category": "마크업(HeroUI Alert)",
+       "markup": "HeroUI Alert",
+       "uses": 3
+      },
+      {
+       "name": "LoadingTiles",
+       "file": "components/presets/parts.tsx",
+       "line": 179,
+       "category": "카드",
+       "markup": null,
+       "uses": 6
+      },
+      {
+       "name": "RowCards",
+       "file": "components/presets/parts.tsx",
+       "line": 268,
+       "category": "카드",
+       "markup": null,
+       "uses": 4
+      },
+      {
+       "name": "StatCards",
+       "file": "components/presets/parts.tsx",
+       "line": 336,
+       "category": "카드",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "RequestPanel",
+       "file": "lib/sample/screens/request-panel.tsx",
+       "line": 62,
+       "category": "표면",
+       "markup": null,
+       "uses": 2
+      },
+      {
+       "name": "NoChoiceNotice",
+       "file": "lib/sample/screens/request-panel.tsx",
+       "line": 220,
+       "category": "안내",
+       "markup": "HeroUI Alert",
+       "uses": 1
+      }
+     ]
+    },
+    "offTheme": {
+     "count": 80,
+     "palette": 11,
+     "arbitrary": 0,
+     "inlineStyle": 0,
+     "svgAttr": 0,
+     "css": 69,
+     "cssThemeDefs": 964
+    },
+    "nestedSurface": {
+     "count": 3,
+     "sameFile": 1,
+     "acrossAppComponent": 2,
+     "pairs": {
+      "손(div) > HeroUI Alert": 1,
+      "손(div) > 앱 RequestPanel": 1,
+      "앱 CommandPanel > 앱 NoChoiceNotice": 1
+     }
+    },
+    "mixedRadius": {
+     "files": 22,
+     "filesMixed": 10,
+     "routes": 23,
+     "routesMixed": 8,
+     "routesMixedNoFull": 8,
+     "routesMixedWithShell": 23,
+     "kinds": {
+      "(--card-radius)": 18,
+      "full": 8,
+      "DEFAULT": 6,
+      "lg": 1,
+      "xl": 1,
+      "[calc(var(--radius)*2)]": 2,
+      "[calc(var(--radius)*2.5)]": 2,
+      "(--panel-radius)": 3,
+      "(--placeholder-radius)": 1,
+      "md": 1
+     },
+     "perRoute": [
+      {
+       "route": "/presets",
+       "page": "app/(presets)/presets/page.tsx",
+       "files": 36,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "app/(presets)/presets/page.tsx:49",
+        "full": "app/(presets)/presets/page.tsx:147",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:79",
+        "DEFAULT": "components/presets/d-l1/home.tsx:173",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:201",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:93",
+        "(--placeholder-radius)": "components/presets/parts.tsx:196"
+       },
+       "shellKinds": []
+      },
+      {
+       "route": "/presets/[id]",
+       "page": "app/(presets)/presets/[id]/page.tsx",
+       "files": 49,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/presets/d-l1/detail.tsx:36",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:79",
+        "full": "components/presets/d-l1/home.tsx:134",
+        "DEFAULT": "components/presets/d-l1/home.tsx:173",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:201",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:93",
+        "(--placeholder-radius)": "components/presets/parts.tsx:196"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/items",
+       "page": "app/(presets)/presets/[id]/items/page.tsx",
+       "files": 49,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/presets/d-l1/detail.tsx:36",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:79",
+        "full": "components/presets/d-l1/home.tsx:134",
+        "DEFAULT": "components/presets/d-l1/home.tsx:173",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:201",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:93",
+        "(--placeholder-radius)": "components/presets/parts.tsx:196"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/items/[itemId]",
+       "page": "app/(presets)/presets/[id]/items/[itemId]/page.tsx",
+       "files": 53,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/presets/d-l1/detail.tsx:36",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:79",
+        "full": "components/presets/d-l1/home.tsx:134",
+        "DEFAULT": "components/presets/d-l1/home.tsx:173",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:201",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:93",
+        "(--placeholder-radius)": "components/presets/parts.tsx:196"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/presets/[id]/me",
+       "page": "app/(presets)/presets/[id]/me/page.tsx",
+       "files": 52,
+       "kinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ],
+       "where": {
+        "(--card-radius)": "components/presets/d-l1/detail.tsx:36",
+        "[calc(var(--radius)*2)]": "components/presets/d-l1/home.tsx:79",
+        "full": "components/presets/d-l1/home.tsx:134",
+        "DEFAULT": "components/presets/d-l1/home.tsx:173",
+        "[calc(var(--radius)*2.5)]": "components/presets/d-l1/home.tsx:201",
+        "(--panel-radius)": "components/presets/d-l3/detail.tsx:93",
+        "(--placeholder-radius)": "components/presets/parts.tsx:196"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/sample/items/[id]",
+       "page": "app/(site)/(sample)/sample/items/[id]/page.tsx",
+       "files": 17,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT",
+        "full",
+        "lg"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/items/[id]/page.tsx:99",
+        "DEFAULT": "app/(site)/(sample)/sample/items/[id]/page.tsx:168",
+        "lg": "app/(site)/(sample)/sample/items/[id]/page.tsx:171",
+        "full": "app/(site)/(sample)/sample/items/[id]/page.tsx:181"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/sample",
+       "page": "app/(site)/(sample)/sample/page.tsx",
+       "files": 12,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/page.tsx:90",
+        "DEFAULT": "app/(site)/(sample)/sample/page.tsx:165"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/sample/me",
+       "page": "app/(site)/(sample)/sample/me/page.tsx",
+       "files": 16,
+       "kinds": [
+        "(--card-radius)",
+        "DEFAULT"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/sample/me/page.tsx:201",
+        "DEFAULT": "app/(site)/(sample)/sample/me/page.tsx:318"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full",
+        "md"
+       ]
+      },
+      {
+       "route": "/",
+       "page": "app/(site)/page.tsx",
+       "files": 2,
+       "kinds": [
+        "xl"
+       ],
+       "where": {
+        "xl": "app/(site)/page.tsx:44"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit",
+       "page": "app/(site)/(sample)/kit/page.tsx",
+       "files": 2,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/page.tsx:28"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/feedback",
+       "page": "app/(site)/(sample)/kit/feedback/page.tsx",
+       "files": 5,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/feedback/page.tsx:73"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/list",
+       "page": "app/(site)/(sample)/kit/list/page.tsx",
+       "files": 12,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/list/page.tsx:219"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/nav",
+       "page": "app/(site)/(sample)/kit/nav/page.tsx",
+       "files": 3,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/nav/page.tsx:43"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/search",
+       "page": "app/(site)/(sample)/kit/search/page.tsx",
+       "files": 7,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/search/page.tsx:70"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/undo-list",
+       "page": "app/(site)/(sample)/kit/undo-list/page.tsx",
+       "files": 5,
+       "kinds": [
+        "(--card-radius)"
+       ],
+       "where": {
+        "(--card-radius)": "app/(site)/(sample)/kit/undo-list/page.tsx:52"
+       },
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/card",
+       "page": "app/(site)/(sample)/kit/card/page.tsx",
+       "files": 5,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/card/[id]",
+       "page": "app/(site)/(sample)/kit/card/[id]/page.tsx",
+       "files": 4,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/file-field",
+       "page": "app/(site)/(sample)/kit/file-field/page.tsx",
+       "files": 3,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/placeholder",
+       "page": "app/(site)/(sample)/kit/placeholder/page.tsx",
+       "files": 3,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/rail",
+       "page": "app/(site)/(sample)/kit/rail/page.tsx",
+       "files": 5,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/save-share",
+       "page": "app/(site)/(sample)/kit/save-share/page.tsx",
+       "files": 6,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/table",
+       "page": "app/(site)/(sample)/kit/table/page.tsx",
+       "files": 5,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      },
+      {
+       "route": "/kit/type",
+       "page": "app/(site)/(sample)/kit/type/page.tsx",
+       "files": 2,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "(--card-radius)",
+        "(--panel-radius)",
+        "(--placeholder-radius)",
+        "DEFAULT",
+        "[calc(var(--radius)*2)]",
+        "[calc(var(--radius)*2.5)]",
+        "full"
+       ]
+      }
+     ]
+    },
+    "kuiOverride": {
+     "count": 0,
+     "className": 0,
+     "classNames": 0,
+     "style": 0
+    },
+    "suppressions": {
+     "count": 1,
+     "byKind": {
+      "eslint-disable-next-line": 1
+     }
+    },
+    "arbitraryWidth": {
+     "count": 8,
+     "tokenBacked": 0
+    }
+   }
+  },
+  {
+   "key": "admin-web master",
+   "repo": "fullstack-boilerplate-admin-web",
+   "ref": "master",
+   "commit": "0470cde",
+   "note": "v0.4.2 · kui 0.1.2",
+   "only": [],
+   "files": {
+    "tsx": 42,
+    "ts": 33,
+    "css": 2
+   },
+   "metrics": {
+    "handSurface": {
+     "count": 1,
+     "card": 1,
+     "pill": 0,
+     "onComponents": 0,
+     "fill": 0,
+     "controls": 1
+    },
+    "heroImports": {
+     "statements": 0,
+     "typeOnlyStatements": 0,
+     "names": {},
+     "jsx": 0
+    },
+    "jsxBySource": {
+     "kui": 244,
+     "heroui": 0,
+     "app": 63,
+     "html": 57,
+     "other": 13,
+     "unknown": 0,
+     "byName": {
+      "kui": {
+       "SkeletonGroup": 3,
+       "Skeleton": 14,
+       "CellLink": 4,
+       "Truncate": 2,
+       "Panel": 16,
+       "ButtonLink": 22,
+       "DataTable": 4,
+       "EmptyState": 9,
+       "List": 1,
+       "ListRow": 1,
+       "SegmentedControl": 1,
+       "ChartFrame": 1,
+       "Bars": 1,
+       "DetailList": 6,
+       "StatusBadge": 2,
+       "SetCrumb": 4,
+       "Split": 7,
+       "PageHead": 12,
+       "Alert": 8,
+       "AlertActions": 3,
+       "Field": 6,
+       "Select": 4,
+       "DateField": 2,
+       "AmountInput": 2,
+       "TextArea": 2,
+       "ButtonGroup": 4,
+       "Menu": 3,
+       "Button": 9,
+       "ConfirmDialog": 3,
+       "EditableSections": 2,
+       "EditableSection": 2,
+       "AsidePanel": 2,
+       "SummaryPanel": 1,
+       "Person": 2,
+       "ActivityPanel": 2,
+       "ErrorSummary": 2,
+       "FormSection": 4,
+       "ListPanel": 3,
+       "SearchField": 2,
+       "FilterPick": 7,
+       "SortMenu": 2,
+       "Pagination": 3,
+       "RowMenu": 1,
+       "ErrorState": 9,
+       "Wrap": 3,
+       "TextLink": 3,
+       "CellText": 4,
+       "BulletList": 2,
+       "CellStack": 1,
+       "EmptyValue": 2,
+       "BackToTop": 1,
+       "FormFrame": 1,
+       "PasswordField": 4,
+       "BackButton": 2,
+       "StatTiles": 1,
+       "ThemeScript": 2,
+       "ThemeConfigProvider": 2,
+       "NextRouter": 1,
+       "RouteAnnouncer": 1,
+       "Toaster": 1,
+       "LeaveGuard": 1,
+       "Checkbox": 1,
+       "Container": 1,
+       "RetryButton": 1,
+       "SideNav.Trigger": 1,
+       "SideNav.RailToggle": 1,
+       "Breadcrumb": 1,
+       "ThemeMenu": 1,
+       "NextNavLocation": 1,
+       "Shell": 1,
+       "SideNavRoot": 1,
+       "SideNav": 1,
+       "ScrollTop": 1
+      },
+      "heroui": {},
+      "app": {
+       "ItemStatusBadge": 6,
+       "PageBody": 16,
+       "DetailSkeleton": 2,
+       "ForbiddenBody": 6,
+       "ErrorBody": 2,
+       "ItemDetailView": 1,
+       "RefreshButton": 5,
+       "ItemForm": 1,
+       "ListProblem": 1,
+       "ItemsList": 1,
+       "AdminDetailView": 1,
+       "AdminStatusBadge": 4,
+       "InviteForm": 1,
+       "CardProblem": 2,
+       "AdminsList": 1,
+       "AuditList": 1,
+       "AdminShell": 1,
+       "ReviewBar": 2,
+       "MeView": 1,
+       "DashboardSkeleton": 1,
+       "TrendCard": 1,
+       "TodoList": 1,
+       "RecentTable": 1,
+       "LoginCard": 1,
+       "ReviewBarClient": 1,
+       "UserMenu": 1,
+       "TopBar": 1
+      },
+      "other": {
+       "ChevronDown": 2,
+       "Plus": 1,
+       "UserPlus": 1,
+       "LogIn": 1,
+       "default": 1,
+       "Suspense": 1,
+       "LayoutDashboard": 1,
+       "List": 1,
+       "Users": 1,
+       "Settings": 1,
+       "ShieldCheck": 1,
+       "FileClock": 1
+      }
+     }
+    },
+    "handParts": {
+     "appComponents": 47,
+     "count": 1,
+     "byCategory": {
+      "카드": 1
+     },
+     "kuiWrappers": 24,
+     "kuiUses": 244,
+     "ratio": 0.004,
+     "usages": 1,
+     "usageRatio": 0.004,
+     "list": [
+      {
+       "name": "LoginCard",
+       "file": "components/platform/login-card.tsx",
+       "line": 35,
+       "category": "카드",
+       "markup": null,
+       "uses": 1
+      }
+     ]
+    },
+    "offTheme": {
+     "count": 8,
+     "palette": 2,
+     "arbitrary": 6,
+     "inlineStyle": 0,
+     "svgAttr": 0,
+     "css": 0,
+     "cssThemeDefs": 205
+    },
+    "nestedSurface": {
+     "count": 3,
+     "sameFile": 3,
+     "acrossAppComponent": 0,
+     "pairs": {
+      "Panel > EmptyState": 1,
+      "Panel > Alert": 2
+     }
+    },
+    "mixedRadius": {
+     "files": 3,
+     "filesMixed": 0,
+     "routes": 11,
+     "routesMixed": 1,
+     "routesMixedNoFull": 0,
+     "routesMixedWithShell": 11,
+     "kinds": {
+      "full": 2,
+      "DEFAULT": 1
+     },
+     "perRoute": [
+      {
+       "route": "/login",
+       "page": "app/login/page.tsx",
+       "files": 17,
+       "kinds": [
+        "DEFAULT",
+        "full"
+       ],
+       "where": {
+        "full": "app/login/page.tsx:32",
+        "DEFAULT": "components/review/review-bar-client.tsx:25"
+       },
+       "shellKinds": []
+      },
+      {
+       "route": "/",
+       "page": "app/(admin)/page.tsx",
+       "files": 24,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/admins",
+       "page": "app/(admin)/admins/page.tsx",
+       "files": 18,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/admins/[id]",
+       "page": "app/(admin)/admins/[id]/page.tsx",
+       "files": 20,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/admins/new",
+       "page": "app/(admin)/admins/new/page.tsx",
+       "files": 18,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/audit",
+       "page": "app/(admin)/audit/page.tsx",
+       "files": 18,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/forbidden",
+       "page": "app/(admin)/forbidden/page.tsx",
+       "files": 1,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/items",
+       "page": "app/(admin)/(sample)/items/page.tsx",
+       "files": 23,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/items/[id]",
+       "page": "app/(admin)/(sample)/items/[id]/page.tsx",
+       "files": 23,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/items/new",
+       "page": "app/(admin)/(sample)/items/new/page.tsx",
+       "files": 21,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      },
+      {
+       "route": "/me",
+       "page": "app/(admin)/me/page.tsx",
+       "files": 17,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "DEFAULT",
+        "full"
+       ]
+      }
+     ]
+    },
+    "kuiOverride": {
+     "count": 0,
+     "className": 0,
+     "classNames": 0,
+     "style": 0
+    },
+    "suppressions": {
+     "count": 0,
+     "byKind": {}
+    },
+    "arbitraryWidth": {
+     "count": 1,
+     "tokenBacked": 0
+    }
+   }
+  },
+  {
+   "key": "kui 견본 앱(대조군)",
+   "repo": "kriedombu-ui",
+   "ref": "master",
+   "commit": "f59241e",
+   "note": "app/(sample)만",
+   "only": [
+    "app/(sample)"
+   ],
+   "files": {
+    "tsx": 36,
+    "ts": 5,
+    "css": 0
+   },
+   "metrics": {
+    "handSurface": {
+     "count": 0,
+     "card": 0,
+     "pill": 0,
+     "onComponents": 0,
+     "fill": 1,
+     "controls": 0
+    },
+    "heroImports": {
+     "statements": 0,
+     "typeOnlyStatements": 0,
+     "names": {},
+     "jsx": 0
+    },
+    "jsxBySource": {
+     "kui": 312,
+     "heroui": 0,
+     "app": 118,
+     "html": 104,
+     "other": 9,
+     "unknown": 0,
+     "byName": {
+      "kui": {
+       "SideNav.Trigger": 1,
+       "SideNav.RailToggle": 1,
+       "Breadcrumb": 1,
+       "ThemeMenu": 1,
+       "NextNavLocation": 2,
+       "Scope": 1,
+       "Shell": 2,
+       "SideNav.Root": 1,
+       "Person": 1,
+       "SideNav": 1,
+       "ScrollTop": 3,
+       "BackForwardRefresh": 2,
+       "ErrorState": 13,
+       "RetryButton": 1,
+       "ButtonLink": 19,
+       "SkeletonGroup": 1,
+       "Container": 3,
+       "StickyHeader": 1,
+       "AppLink": 1,
+       "NavLinks": 1,
+       "HeaderIconLink": 1,
+       "ThemeToggle": 1,
+       "NavDrawer": 1,
+       "Footer": 1,
+       "Panel": 16,
+       "Alert": 22,
+       "Field": 14,
+       "PasswordField": 3,
+       "Checkbox": 1,
+       "Button": 10,
+       "Skeleton": 30,
+       "EmptyState": 9,
+       "BackButton": 4,
+       "SummaryPanel": 2,
+       "TotalsList": 1,
+       "AddressFields": 1,
+       "ChoiceCard": 1,
+       "Split": 10,
+       "Gallery": 1,
+       "Price": 3,
+       "StatusBadge": 10,
+       "QuantityField": 1,
+       "ButtonGroup": 4,
+       "DisclosureGroup": 1,
+       "DisclosureItem": 3,
+       "DetailList": 11,
+       "TextLink": 3,
+       "PageHead": 16,
+       "CardGrid": 2,
+       "SearchField": 2,
+       "SortMenu": 2,
+       "FilterChips": 1,
+       "ProductCard": 1,
+       "Pagination": 2,
+       "FilterBar": 2,
+       "FilterPick": 3,
+       "ListPending": 2,
+       "FilterPanel": 2,
+       "FilterDrawer": 1,
+       "Select": 2,
+       "TextArea": 4,
+       "CellLink": 2,
+       "DataTable": 3,
+       "List": 3,
+       "ListRow": 3,
+       "EditableSections": 2,
+       "EditableSection": 5,
+       "EmptyValue": 4,
+       "FileValue": 1,
+       "AsidePanel": 1,
+       "ActivityPanel": 1,
+       "SetCrumb": 1,
+       "PrintButton": 1,
+       "Tabs": 1,
+       "ListPanel": 1,
+       "SectionHead": 1,
+       "StatTiles": 1,
+       "ChartFrame": 1,
+       "Bars": 1,
+       "PhotoManager": 1,
+       "FormSection": 1,
+       "AmountInput": 1,
+       "RadioGroup": 1,
+       "ErrorSummary": 1,
+       "Truncate": 1,
+       "PrevNext": 1,
+       "SplitPane": 1,
+       "Columns": 3,
+       "Switch": 2,
+       "HiddenValue": 2
+      },
+      "heroui": {},
+      "app": {
+       "LogoRing": 3,
+       "TopBar": 1,
+       "ReviewTop": 1,
+       "ReviewBar": 1,
+       "ScreensReview": 3,
+       "AutoSubmit": 4,
+       "LoginForm": 1,
+       "LoadingFill": 12,
+       "FocusTitle": 6,
+       "ErrorFill": 13,
+       "PageBody": 32,
+       "GuestFill": 9,
+       "ForbiddenFill": 11,
+       "CheckoutForm": 1,
+       "WebShell": 1,
+       "ProductView": 1,
+       "ProductsList": 1,
+       "Badges": 1,
+       "Detail": 1,
+       "ApplicationsView": 1,
+       "AdminShell": 1,
+       "OrderDetailView": 1,
+       "OrdersList": 1,
+       "Loading": 1,
+       "SaleBlock": 2,
+       "Photos": 2,
+       "CreateForm": 1,
+       "TablePanel": 1,
+       "ReviewFrame": 1,
+       "Write": 1,
+       "Score": 1,
+       "SettingsView": 1
+      },
+      "other": {
+       "Home": 1,
+       "ShoppingCart": 2,
+       "Package": 3,
+       "ClipboardList": 1,
+       "BarChart3": 1,
+       "Settings": 1
+      }
+     }
+    },
+    "handParts": {
+     "appComponents": 46,
+     "count": 0,
+     "byCategory": {},
+     "kuiWrappers": 14,
+     "kuiUses": 312,
+     "ratio": 0,
+     "usages": 0,
+     "usageRatio": 0,
+     "list": []
+    },
+    "offTheme": {
+     "count": 0,
+     "palette": 0,
+     "arbitrary": 0,
+     "inlineStyle": 0,
+     "svgAttr": 0,
+     "css": 0,
+     "cssThemeDefs": 0
+    },
+    "nestedSurface": {
+     "count": 7,
+     "sameFile": 5,
+     "acrossAppComponent": 2,
+     "pairs": {
+      "Panel > Alert": 1,
+      "Panel > ChoiceCard": 1,
+      "ListPanel > EmptyState": 3,
+      "Panel > 앱 ErrorFill": 2
+     }
+    },
+    "mixedRadius": {
+     "files": 2,
+     "filesMixed": 0,
+     "routes": 14,
+     "routesMixed": 1,
+     "routesMixedNoFull": 0,
+     "routesMixedWithShell": 1,
+     "kinds": {
+      "full": 1,
+      "(--kui-card-r)": 1
+     },
+     "perRoute": [
+      {
+       "route": "/screens/login",
+       "page": "app/(sample)/screens/(bare)/login/page.tsx",
+       "files": 7,
+       "kinds": [
+        "(--kui-card-r)",
+        "full"
+       ],
+       "where": {
+        "full": "app/(sample)/_sample/logo-ring.tsx:8",
+        "(--kui-card-r)": "app/(sample)/screens/(bare)/login/login-form.tsx:244"
+       },
+       "shellKinds": []
+      },
+      {
+       "route": "/screens/admin",
+       "page": "app/(sample)/screens/admin/page.tsx",
+       "files": 6,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/applications",
+       "page": "app/(sample)/screens/admin/applications/page.tsx",
+       "files": 9,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/orders",
+       "page": "app/(sample)/screens/admin/orders/page.tsx",
+       "files": 7,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/orders/[id]",
+       "page": "app/(sample)/screens/admin/orders/[id]/page.tsx",
+       "files": 8,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/products/new",
+       "page": "app/(sample)/screens/admin/products/new/page.tsx",
+       "files": 8,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/reports",
+       "page": "app/(sample)/screens/admin/reports/page.tsx",
+       "files": 6,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/review/[id]",
+       "page": "app/(sample)/screens/admin/review/[id]/page.tsx",
+       "files": 9,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/admin/settings",
+       "page": "app/(sample)/screens/admin/settings/page.tsx",
+       "files": 9,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/checkout",
+       "page": "app/(sample)/screens/(web)/checkout/page.tsx",
+       "files": 8,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/checkout/done",
+       "page": "app/(sample)/screens/(web)/checkout/done/page.tsx",
+       "files": 5,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/notice",
+       "page": "app/(sample)/screens/(bare)/notice/page.tsx",
+       "files": 4,
+       "kinds": [],
+       "where": {},
+       "shellKinds": []
+      },
+      {
+       "route": "/screens/products",
+       "page": "app/(sample)/screens/(web)/products/page.tsx",
+       "files": 7,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      },
+      {
+       "route": "/screens/products/[id]",
+       "page": "app/(sample)/screens/(web)/products/[id]/page.tsx",
+       "files": 8,
+       "kinds": [],
+       "where": {},
+       "shellKinds": [
+        "full"
+       ]
+      }
+     ]
+    },
+    "kuiOverride": {
+     "count": 1,
+     "className": 1,
+     "classNames": 0,
+     "style": 0
+    },
+    "suppressions": {
+     "count": 0,
+     "byKind": {}
+    },
+    "arbitraryWidth": {
+     "count": 6,
+     "tokenBacked": 0
+    }
+   }
+  }
+ ]
+}
