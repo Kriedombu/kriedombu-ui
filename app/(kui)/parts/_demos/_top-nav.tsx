@@ -93,7 +93,10 @@ export default function TopNavClient({ serverRow }: { serverRow: ReactNode }) {
               onSubmit={(e) => e.preventDefault()}
               style={{ display: "flex", gap: 8, paddingTop: 12 }}
             >
-              <input aria-label="상품 검색" className="border px-2" />
+              <input
+                aria-label="상품 검색"
+                className="max-w-full min-w-0 border px-2"
+              />
               <Button type="submit" variant="outline">
                 검색
               </Button>

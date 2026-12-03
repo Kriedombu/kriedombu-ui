@@ -343,7 +343,12 @@ function Direct() {
           role="dialog"
           aria-label="가짜 창"
         >
-          <input ref={decoy} aria-label="가짜 창의 칸" data-testid="decoy" />
+          <input
+            ref={decoy}
+            aria-label="가짜 창의 칸"
+            data-testid="decoy"
+            className="max-w-full min-w-0"
+          />
         </div>
       )}
       {menu && (

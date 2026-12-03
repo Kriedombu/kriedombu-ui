@@ -118,7 +118,11 @@ export default function TextLinkDemo() {
             },
           ]}
         />
-        <input id="tl-name" aria-label="상품명" className="border px-2" />
+        <input
+          id="tl-name"
+          aria-label="상품명"
+          className="max-w-full min-w-0 border px-2"
+        />
         <p data-testid="inherit-line" style={{ color: "var(--muted)" }}>
           출처:{" "}
           <TextLink data-testid="inherit" tone="inherit" href="#notice">
