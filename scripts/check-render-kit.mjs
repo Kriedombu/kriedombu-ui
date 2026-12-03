@@ -1,0 +1,281 @@
+// 렌더 검사 도우미 시험(D10 ② — kriedombu-ui/testing checkRender · bin `render`)
+//  가. 고정 쪽(서버 없이 — 쪽 가로채기로 HTML · 글꼴을 줌): 깨끗한 쪽 0 · 위반 하나를 넣으면 그 갈래만(표면 안 표면 kui · 손 카드 /
+//      모서리 둘 / 주 동작 셋 · 대화 창 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 표면이 아닌 것(aside-panel · error-state page ·
+//      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음
+//  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
+//  다. 견본 화면(견본 대장 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
+//      kui가 그린 쪽에서 헛경보가 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
+// 환경: REPEAT=n(가.를 n벌 동시에 — 부하) · RENDER_REAL=0 · KUI_BASE · LINE_TIMEOUT_MS
+import { readFileSync } from "node:fs"
+import http from "node:http"
+import path from "node:path"
+import { spawn } from "node:child_process"
+
+import { chromium } from "playwright"
+
+import { checkRender } from "../components/testing/index.ts"
+import { failLine, runUnit, unitLimit } from "./lib/line-timeout.mjs"
+import { screens } from "./lib/paths.mjs"
+import { startServer } from "./lib/server.mjs"
+
+const ROOT = path.resolve(import.meta.dirname, "..")
+const LIMIT = unitLimit(60_000)
+const REPEAT = Number(process.env.REPEAT ?? 1)
+const FONT = readFileSync(
+  path.join(
+    ROOT,
+    "node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2"
+  )
+)
+const fails = []
+
+// ── 가. 고정 쪽 ──
+const css = (font = "/font.woff2") => `
+@font-face { font-family: "Pretendard Variable"; src: url(${font}) format("woff2"); font-weight: 45 920; }
+body { font-family: "Pretendard Variable", sans-serif; margin: 0; }
+.s { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 8px; }
+.s12 { border-radius: 12px; }
+.hand { border: 1px solid #ddd; border-radius: 8px; padding: 8px; }
+.pill { border: 1px solid #ddd; border-radius: 999px; padding: 2px 8px; }
+.field { border: 1px solid #ddd; border-radius: 4px; padding: 6px; }
+`
+const doc = (body, style = css()) =>
+  `<!doctype html><html lang="ko"><head><style>${style}</style></head><body>${body}</body></html>`
+const PANEL = (inner = "", extra = "") =>
+  `<section data-slot="panel" class="s ${extra}"><h2>판</h2>${inner}</section>`
+const BTN = (n, v = "primary") =>
+  Array.from(
+    { length: n },
+    (_, i) => `<button data-variant="${v}">단추${i}</button>`
+  ).join("")
+
+// [이름, HTML, 기대(갈래 → 위반 글 꼴 · 없으면 0)]
+const CASES = [
+  ["깨끗한 쪽", doc(PANEL(BTN(1)) + PANEL(BTN(1, "secondary"))), []],
+  [
+    "kui 표면 안 kui 표면",
+    doc(PANEL(PANEL())),
+    [/표면 안 표면 1 — panel › panel/],
+  ],
+  [
+    "kui 표면 안 손 카드",
+    doc(PANEL(`<div class="hand">손</div>`)),
+    [/표면 안 표면 1 — panel › 손\(div\)/],
+  ],
+  [
+    "손 카드 안 kui 표면",
+    doc(`<div class="hand">${PANEL()}</div>`),
+    [/표면 안 표면 1 — 손\(div\) › panel/],
+  ],
+  [
+    "표면이 아닌 것 — aside-panel · error-state page · empty-state line · 알약 · 입력 · 표면 아닌 부품 안쪽 · 숨은 표면",
+    doc(
+      `<aside data-slot="aside-panel" class="s">${PANEL()}</aside>` +
+        `<section data-slot="error-state" data-variant="page" class="s">${PANEL()}</section>` +
+        PANEL(
+          `<div data-slot="empty-state" data-variant="line" class="s">없음</div><span class="pill">칩</span><input class="field"><div data-slot="field"><div class="field">칸</div></div><div style="display:none">${PANEL()}</div>`
+        )
+    ),
+    [],
+  ],
+  [
+    "상자를 그리지 않는 표면 이름의 감싸개(filter-panel · list-panel) · 꼴이 outline인 kui 단추(HeroUI 클래스 button--primary)",
+    doc(
+      `<div data-slot="filter-panel">${PANEL()}</div>` +
+        PANEL(
+          `<div data-slot="list-panel"><ul><li>줄</li></ul></div>${BTN(3, "outline").replaceAll("<button", '<button class="button--primary"')}`
+        )
+    ),
+    [],
+  ],
+  [
+    "data-variant가 없는 HeroUI 단추는 클래스로 셈",
+    doc(
+      PANEL(
+        `<button class="button--primary">가</button><button class="button--primary">나</button><button class="button--primary">다</button>`
+      )
+    ),
+    [/주 동작 3개\(페이지\)/],
+  ],
+  [
+    "empty-state block은 표면",
+    doc(
+      PANEL(
+        `<div data-slot="empty-state" data-variant="block" class="s">없음</div>`
+      )
+    ),
+    [/panel › empty-state/],
+  ],
+  [
+    "모서리 둘",
+    doc(PANEL() + PANEL("", "s12")),
+    [/표면 모서리 값 2가지 — 8px\(panel\) · 12px\(panel\)/],
+  ],
+  ["주 동작 셋", doc(PANEL(BTN(3))), [/주 동작 3개\(페이지\)/]],
+  [
+    "대화 창은 따로 — 쪽 2 · 창 2는 통과, 창 3은 위반",
+    doc(
+      PANEL(BTN(2)) +
+        `<div role="dialog" aria-label="확인">${BTN(2)}</div>` +
+        `<div role="alertdialog" aria-label="지우기">${BTN(3)}</div>`
+    ),
+    [/주 동작 3개\(대화 창 2\(지우기\)\)/],
+  ],
+  [
+    "글꼴을 불러오지 못함",
+    doc(PANEL(), css("/없는-글꼴.woff2")),
+    [/글꼴 pretendard을 불러오지 않았습니다/],
+  ],
+  [
+    "body 첫 글꼴이 다름",
+    doc(
+      `<p style="font-family:'Pretendard Variable'">가</p>${PANEL()}`,
+      css() + "body { font-family: Arial, sans-serif; }"
+    ),
+    [/body 글꼴의 첫 이름이 Arial/],
+  ],
+]
+
+async function fixtureRound(browser, round) {
+  const ctx = await browser.newContext()
+  try {
+    for (const [name, html, want] of CASES)
+      await runUnit(
+        `가. ${name}${REPEAT > 1 ? ` #${round}` : ""}`,
+        LIMIT,
+        async (own) => {
+          const page = own(await ctx.newPage())
+          await page.route("http://kit.test/**", (route) => {
+            const u = new URL(route.request().url())
+            if (u.pathname === "/font.woff2")
+              return route.fulfill({ body: FONT, contentType: "font/woff2" })
+            if (u.pathname === "/")
+              return route.fulfill({
+                body: html,
+                contentType: "text/html; charset=utf-8",
+              })
+            return route.fulfill({ status: 404, body: "" })
+          })
+          await page.goto("http://kit.test/")
+          const r = await checkRender(page)
+          const ok =
+            r.violations.length === want.length &&
+            want.every((re, i) => re.test(r.violations[i]))
+          if (!ok)
+            fails.push(
+              `가. ${name} — 기대 ${want.length}건 · 잰 것 ${JSON.stringify(r.violations)}`
+            )
+        }
+      ).catch((e) => fails.push(failLine(`가. ${name}`, e)))
+  } finally {
+    await ctx.close()
+  }
+}
+
+// ── 나. bin render ──
+async function cliRound() {
+  const pages = {
+    "/ok": doc(PANEL(BTN(1)), css("/font.woff2")),
+    "/bad": doc(PANEL(PANEL()) + PANEL(BTN(3)), css("/font.woff2")),
+  }
+  const server = http.createServer((req, res) => {
+    if (req.url === "/font.woff2") return res.end(FONT)
+    res.setHeader("content-type", "text/html; charset=utf-8")
+    res.end(pages[req.url] ?? "")
+  })
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok))
+  const base = `http://127.0.0.1:${server.address().port}`
+  try {
+    const bin = (args) =>
+      new Promise((ok) => {
+        // spawnSync는 이 프로세스(HTTP 서버)를 멈춘다 — 비동기로 띄운다
+        const c = spawn(
+          process.execPath,
+          [path.join(ROOT, "bin/kriedombu-ui.mjs"), "render", ...args],
+          { cwd: ROOT }
+        )
+        let out = ""
+        c.stdout.on("data", (d) => (out += d))
+        c.stderr.on("data", (d) => (out += d))
+        c.on("close", (status) => ok({ status, out }))
+      })
+    await runUnit("나. bin render", LIMIT, async () => {
+      const ok = await bin([`${base}/ok`])
+      if (ok.status !== 0 || !/통과/.test(ok.out))
+        fails.push(`나. 깨끗한 쪽이 0이 아니다 — ${ok.status} ${ok.out}`)
+      const bad = await bin([`${base}/ok`, `${base}/bad`])
+      if (
+        bad.status !== 1 ||
+        !/표면 안 표면 1/.test(bad.out) ||
+        !/주 동작 3개/.test(bad.out)
+      )
+        fails.push(
+          `나. 걸린 쪽이 1 · 두 갈래가 아니다 — ${bad.status} ${bad.out}`
+        )
+      const off = await bin([`${base}/ok`, "--max-primary", "0"])
+      if (off.status !== 1)
+        fails.push(`나. --max-primary 0이 걸리지 않는다 — ${off.status}`)
+      const down = await bin(["http://127.0.0.1:9/"])
+      if (down.status !== 1 || !/응답 없는 주소/.test(down.out))
+        fails.push(
+          `나. 닿지 않는 주소가 1이 아니다 — ${down.status} ${down.out}`
+        )
+    }).catch((e) => fails.push(failLine("나. bin render", e)))
+  } finally {
+    server.close()
+  }
+}
+
+// ── 다. 견본 화면 ──
+async function realRound(browser) {
+  const server = process.env.KUI_BASE
+    ? { base: process.env.KUI_BASE, stop() {} }
+    : await startServer("RENDER_PORT")
+  const seen = []
+  try {
+    const ctx = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+    })
+    try {
+      for (const s of screens())
+        await runUnit(`다. ${s.slug}`, LIMIT, async (own) => {
+          const page = own(await ctx.newPage())
+          await page.goto(server.base + s.path, { waitUntil: "load" })
+          const r = await checkRender(page)
+          seen.push(
+            `${s.slug} 표면 ${r.surfaces} · 주 ${r.primary.map((p) => p.count).join("/")} · 모서리 ${Object.keys(r.radii).join(" ") || "-"} · 글꼴 ${r.font?.body}`
+          )
+          if (r.violations.length)
+            fails.push(`다. ${s.slug}(${s.path}) — ${r.violations.join(" / ")}`)
+        }).catch((e) => fails.push(failLine(`다. ${s.slug}`, e)))
+    } finally {
+      await ctx.close()
+    }
+  } finally {
+    server.stop()
+  }
+  if (process.env.RENDER_DUMP === "1") console.log(seen.join("\n"))
+  return seen.length
+}
+
+const t0 = Date.now()
+const browser = await chromium.launch()
+let real = 0
+try {
+  await Promise.all(
+    Array.from({ length: REPEAT }, (_, i) => fixtureRound(browser, i + 1))
+  )
+  await cliRound()
+  if (process.env.RENDER_REAL !== "0") real = await realRound(browser)
+} finally {
+  await browser.close()
+}
+if (fails.length) {
+  console.error(
+    `렌더 검사 도우미 실패 ${fails.length}건\n- ${fails.join("\n- ")}`
+  )
+  process.exit(1)
+}
+console.log(
+  `렌더 검사 도우미 통과 — 고정 쪽 ${CASES.length}${REPEAT > 1 ? ` × ${REPEAT}벌 동시` : ""} · bin render 4 · 견본 화면 ${real}${process.env.RENDER_REAL === "0" ? "(건너뜀)" : ""} · ${Math.round((Date.now() - t0) / 1000)}초`
+)
