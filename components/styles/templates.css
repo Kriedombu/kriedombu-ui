@@ -62,8 +62,9 @@
   }
 
   /* 가운데 한 장 — 화면 높이 틀 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 줄과 판 사이 16(W2 판정 4) */
+  /* 틀의 칸 질의 이름은 kui-page — 부품이 쓰는 이름 kui를 틀이 가지면 안쪽 부품의 @container kui 질의(9 ButtonGroup 꽉 참 등)가 틀 폭을 재게 된다 */
   .kui-focus-page {
-    container: kui / inline-size;
+    container: kui-page / inline-size;
     min-width: 0;
   }
   .kui-focus-grid {
@@ -78,7 +79,7 @@
   .kui-focus-grid[data-layout="split"] {
     gap: var(--kui-sec);
   }
-  @container kui (min-width: 760px) {
+  @container kui-page (min-width: 760px) {
     .kui-focus-grid[data-layout="split"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -111,7 +112,7 @@
 
   /* 목록 옆 상세 — 부모 800부터 화면 높이 틀 · 표 1fr + 상세 400(70 3A) · 칸마다 따로 스크롤. 아래는 한 번에 하나 */
   .kui-list-detail {
-    container: kui / inline-size;
+    container: kui-page / inline-size;
     display: flex;
     flex: 1 1 0%;
     flex-direction: column;
@@ -145,7 +146,7 @@
     border: 0 solid var(--border);
     background: var(--surface);
   }
-  @container kui (min-width: 800px) {
+  @container kui-page (min-width: 800px) {
     .kui-list-detail-grid {
       height: calc(
         var(--kui-screen-h) - var(--kui-top-h) - var(--kui-header-h)
@@ -158,7 +159,7 @@
       border-inline-start-width: 1px;
     }
   }
-  @container kui (width < 800px) {
+  @container kui-page (width < 800px) {
     .kui-list-detail[data-show-detail] .kui-list-detail-head,
     .kui-list-detail[data-show-detail] .kui-list-detail-list,
     .kui-list-detail:not([data-show-detail]) .kui-list-detail-panel {
@@ -168,7 +169,7 @@
 
   /* 문서 + 패널 — 부모 768부터 화면 높이 틀(위 줄 + 남은 높이) · phone은 폰 폭 한 열(최대 480 · 가운데 — 70 2A) */
   .kui-doc-page {
-    container: kui / inline-size;
+    container: kui-page / inline-size;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -183,7 +184,7 @@
     max-width: var(--kui-phone-max);
     margin-inline: auto;
   }
-  @container kui (min-width: 768px) {
+  @container kui-page (min-width: 768px) {
     .kui-doc-frame[data-width="full"] {
       height: calc(
         var(--kui-screen-h) - var(--kui-top-h) - var(--kui-header-h)

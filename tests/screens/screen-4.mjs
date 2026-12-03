@@ -53,7 +53,8 @@ export default {
     "UC-화면4-02 한 열 배치 — 폭 560 · 요약이 아래": async (t) => {
       await begin(t)
       await t.open({ layout: "one" })
-      t.near((await box(t, "form")).width, 560, 1, "560")
+      // 한 열은 폼 틀 FormPage one의 열(D10 ④ — 폼 요소는 틀 밖을 감쌈)
+      t.near((await box(t, "form .kui-form-column")).width, 560, 1, "560")
       t.ok(
         (await box(t, SUM)).y > (await box(t, '[data-testid="pay"]')).y,
         "요약이 아래"

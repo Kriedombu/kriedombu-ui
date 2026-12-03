@@ -13,6 +13,7 @@ import {
   ButtonLink,
   Checkbox,
   Field,
+  FocusPage,
   Panel,
   PasswordField,
   notify,
@@ -137,10 +138,9 @@ export function LoginForm({
       focusFirstError(form.current)
     }
   }
-  // 판 위 이름 — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4)
+  // 판 위 이름 — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4 — 틀 FocusPage의 한 열이 쥠)
   const panel = (
-    // kui-allow no-arbitrary-width: 로그인 판 400 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
-    <div className="flex w-full max-w-[400px] min-w-0 flex-col gap-(--kui-space-4)">
+    <>
       <p
         className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
         data-slot="demo-brand"
@@ -232,29 +232,28 @@ export function LoginForm({
           </p>
         </form>
       </Panel>
-    </div>
+    </>
   )
-  return (
-    <div className="@container min-w-0">
-      <div
-        className={`grid min-h-[calc(var(--kui-screen-h)-var(--kui-top-h))] min-w-0 px-(--kui-gut) ${layout === "split" ? "gap-(--kui-sec) py-(--kui-sec) @min-[760px]:grid-cols-2" : "place-items-center py-(--kui-sec)"}`}
+  // 가운데 한 장 틀 FocusPage(D10 ④) — 한 열 최대 400 · split이면 부모 760부터 소개와 반반
+  if (layout === "split")
+    return (
+      <FocusPage
+        layout="split"
+        aside={{
+          label: c.intro,
+          "data-testid": "intro",
+          children: (
+            <>
+              <h2 className="m-0 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold">
+                {c.intro}
+              </h2>
+              <p className="m-0">{c.introText}</p>
+            </>
+          ),
+        }}
       >
-        {layout === "split" && (
-          <section
-            aria-label={c.intro}
-            className="flex min-w-0 flex-col justify-center gap-(--kui-k) rounded-(--kui-card-r) bg-(--surface-secondary) p-(--kui-sec)"
-            data-testid="intro"
-          >
-            <h2 className="m-0 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold">
-              {c.intro}
-            </h2>
-            <p className="m-0">{c.introText}</p>
-          </section>
-        )}
-        <div className="flex w-full min-w-0 items-center justify-center">
-          {panel}
-        </div>
-      </div>
-    </div>
-  )
+        {panel}
+      </FocusPage>
+    )
+  return <FocusPage>{panel}</FocusPage>
 }

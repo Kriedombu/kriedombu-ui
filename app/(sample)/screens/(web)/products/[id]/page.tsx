@@ -1,17 +1,12 @@
-// 화면3 상세(상품 · 웹)(명세 70 화면3 · 판정 1B 2B 3B) — 왼쪽 90 사진 넘김(머리글 아래에 붙음), 오른쪽(최대 448) 이름 · 규격 · 84 · 16 · 단추 둘 · 51 카드 묶음
+// 화면3 상세(상품 · 웹)(명세 70 화면3 · 판정 1B 2B 3B) — 상세 틀 DetailPage half(D10 ④) · 왼쪽 90 사진 넘김(머리글 아래에 붙음), 오른쪽(최대 448) 이름 · 규격 · 84 · 16 · 단추 둘 · 51 카드 묶음
 // 부모 760부터 반반(사이 05 40-27), 아래는 한 칸. 상태: 로딩(71) · 오류(68) · 품절(84 자리 글 + 단추 막힘) · 긴 이름(줄바꿈) · 없는 상품은 4A
 import type { Metadata } from "next"
-import { ButtonLink, ErrorState, Skeleton, Split } from "kriedombu-ui"
+import { ButtonLink, DetailPage, ErrorState, Skeleton } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { ProductDetail } from "@/lib/screens/types"
 
-import {
-  ErrorFill,
-  ForbiddenFill,
-  LoadingFill,
-} from "../../../../_sample/fills"
-import { PageBody } from "../../../../_sample/page-body"
+import { ErrorFill, ForbiddenFill } from "../../../../_sample/fills"
 import { readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
 import { ProductView } from "./product-view"
@@ -28,20 +23,21 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const state = readState(await searchParams)
   if (state === "loading")
     return (
-      <PageBody>
-        <h1 className="sr-only">{c.loading}</h1>
-        <LoadingFill label={c.loading}>
-          <Split layout="half">
-            <Skeleton shape="box" />
-            {/* kui-allow no-arbitrary-width: 상품 구매 칸 448(불러오는 중 뼈대) — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리 */}
-            <div className="flex max-w-[448px] flex-col gap-(--kui-k)">
-              <Skeleton width="80%" />
-              <Skeleton width="40%" />
-              <Skeleton lines={3} />
-            </div>
-          </Split>
-        </LoadingFill>
-      </PageBody>
+      // 불러오는 중 — 상세 틀이 반반(구매 칸 최대 448)과 뼈대 묶음을 그린다
+      <DetailPage
+        header={{ title: c.loading, isHidden: true }}
+        loading={{ label: c.loading, "data-testid": "loading" }}
+        asideWidth="half"
+        aside={
+          <>
+            <Skeleton width="80%" />
+            <Skeleton width="40%" />
+            <Skeleton lines={3} />
+          </>
+        }
+      >
+        <Skeleton shape="box" />
+      </DetailPage>
     )
   const r = await getJson<ProductDetail>(
     `/products/${encodeURIComponent(id)}`,
@@ -60,15 +56,10 @@ export default async function ProductPage({ params, searchParams }: Props) {
         />
       )
     return (
-      <PageBody>
-        <h1 className="sr-only">{c.errorTitle}</h1>
+      <DetailPage header={{ title: c.errorTitle, isHidden: true }}>
         <ErrorFill title={c.errorTitle} />
-      </PageBody>
+      </DetailPage>
     )
   }
-  return (
-    <PageBody>
-      <ProductView product={r.data} state={state} />
-    </PageBody>
-  )
+  return <ProductView product={r.data} state={state} />
 }

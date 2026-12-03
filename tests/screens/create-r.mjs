@@ -95,12 +95,14 @@ export default {
       async (t) => {
         await begin(t)
         await t.open({ layout: "one" })
-        t.near((await box(t, FORM)).width, 560, 1, "560")
-        const g = await box(t, `${FORM} > [data-slot="button-group"]`)
+        // 한 열은 폼 틀 FormPage one의 열(D10 ④ — 폼 요소는 틀 밖을 감쌈)
+        const COL = `${FORM} .kui-form-column`
+        t.near((await box(t, COL)).width, 560, 1, "560")
+        const g = await box(t, `${COL} > [data-slot="button-group"]`)
         t.ok(g.y > (await box(t, '[data-testid="sale"]')).y, "맨 아래")
-        t.near(g.x, (await box(t, FORM)).x, 1, "왼쪽")
+        t.near(g.x, (await box(t, COL)).x, 1, "왼쪽")
         const btns = await t.page
-          .locator(`${FORM} > [data-slot="button-group"] > *`)
+          .locator(`${COL} > [data-slot="button-group"] > *`)
           .allTextContents()
         t.eq(
           btns.map((x) => x.trim()),

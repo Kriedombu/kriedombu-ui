@@ -7,18 +7,14 @@ import { useEffect, useRef, useState } from "react"
 import {
   Alert,
   AmountInput,
-  Button,
-  ButtonGroup,
-  ButtonLink,
   ErrorSummary,
   Field,
+  FormPage,
   FormSection,
-  PageHead,
   Panel,
   PhotoManager,
   RadioGroup,
   Select,
-  Split,
   TextArea,
   notify,
   useLeaveGuard,
@@ -191,16 +187,6 @@ export function CreateForm({
             text: first.warning.detail,
           }
         : save.result
-  const buttons = (
-    <ButtonGroup isPending={save.isPending}>
-      <ButtonLink variant="outline" href="/screens/admin">
-        {c.cancel}
-      </ButtonLink>
-      <Button type="submit" isPending={save.isPending} data-testid="save">
-        {c.save}
-      </Button>
-    </ButtonGroup>
-  )
   const items = FIELDS.filter((k) => save.errors[k]).map((k) => ({
     key: k,
     label: LABEL[k],
@@ -269,6 +255,46 @@ export function CreateForm({
       />
     </Panel>
   )
+  // 폼 틀 FormPage full(D10 ④) — 두 열은 머리 오른쪽 [취소][저장] · 본문(기본 · 사진) + 옆칸 320(판매), 한 열은 560 · 단추 맨 아래(05 70-5)
+  const page = {
+    width: "full",
+    header: {
+      title: c.title,
+      description: c.description,
+      back: { href: "/screens/admin", label: c.back },
+    },
+    secondaryActions: [{ label: c.cancel, href: "/screens/admin" }],
+    primaryAction: {
+      label: c.save,
+      type: "submit",
+      isPending: save.isPending,
+      "data-testid": "save",
+    },
+    notice: (
+      <>
+        {items.length > 0 && (
+          <ErrorSummary
+            ref={summary}
+            title={c.summaryTitle(items.length)}
+            items={items}
+            onGo={(k) => {
+              const el = form.current?.elements.namedItem(k)
+              if (el instanceof HTMLElement) el.focus()
+            }}
+          />
+        )}
+        {notice && (
+          <Alert
+            tone={notice.tone}
+            live={notice.tone === "danger" ? "alert" : "status"}
+            title={notice.title}
+            description={notice.text}
+          />
+        )}
+      </>
+    ),
+    aside: sale,
+  } as const
   return (
     <form
       ref={form}
@@ -276,49 +302,17 @@ export function CreateForm({
       noValidate
       aria-label={c.title}
       onSubmit={submit}
-      // kui-allow no-arbitrary-width: 등록 폼 한 단 560 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
-      className={`flex min-w-0 flex-col gap-(--kui-sec) ${layout === "one" ? "max-w-[560px]" : ""}`}
     >
-      <PageHead
-        back={{ href: "/screens/admin", label: c.back }}
-        title={c.title}
-        description={c.description}
-        actions={layout === "two" ? buttons : undefined}
-      />
-      {items.length > 0 && (
-        <ErrorSummary
-          ref={summary}
-          title={c.summaryTitle(items.length)}
-          items={items}
-          onGo={(k) => {
-            const el = form.current?.elements.namedItem(k)
-            if (el instanceof HTMLElement) el.focus()
-          }}
-        />
-      )}
-      {notice && (
-        <Alert
-          tone={notice.tone}
-          live={notice.tone === "danger" ? "alert" : "status"}
-          title={notice.title}
-          description={notice.text}
-        />
-      )}
       {layout === "two" ? (
-        <Split layout="aside" asideWidth={320}>
-          <div className="flex min-w-0 flex-col gap-(--kui-sec)">
-            {basic}
-            <Photos draft={draft} state={state} />
-          </div>
-          {sale}
-        </Split>
-      ) : (
-        <>
+        <FormPage {...page}>
           {basic}
           <Photos draft={draft} state={state} />
-          {sale}
-          {buttons}
-        </>
+        </FormPage>
+      ) : (
+        <FormPage {...page} layout="one">
+          {basic}
+          <Photos draft={draft} state={state} />
+        </FormPage>
       )}
     </form>
   )

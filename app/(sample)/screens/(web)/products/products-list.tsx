@@ -1,7 +1,7 @@
 "use client"
 
 // 화면1 본문 — 제목 줄(83 · 건수) → 필터 · 정렬 → 37 조건 줄 → 카드 격자(50 · 테두리 없는 상품 카드) → 41
-// 필터 자리(70 화면1): 왼쪽 — 94 Split filter(부모 760부터 왼쪽 칸 208 + 사이 32 · 칸 오른쪽 세로선 — W2 판정 3-3)의 36 FilterPanel, 아래는 필터 단추가 36 서랍(오른쪽)을 연다 ·
+// 뼈대는 목록 틀 ListPage(D10 ④). 필터 자리(70 화면1): 왼쪽 — ListPage filter — 94 Split filter(부모 760부터 왼쪽 칸 208 + 사이 32 · 칸 오른쪽 세로선 — W2 판정 3-3)의 36 FilterPanel, 아래는 필터 단추가 36 서랍(오른쪽)을 연다 ·
 // 위쪽 — 제목 아래 가로 줄(36 FilterBar: 검색 · 필터 단추 · 정렬, 좁으면 줄바꿈). 조건은 주소(101 — 필터 · 검색 · 정렬 replace, 페이지 push)
 import { Package } from "lucide-react"
 import {
@@ -14,13 +14,13 @@ import {
   FilterDrawer,
   FilterPanel,
   FilterPick,
-  PageHead,
+  ListPage,
+  ListPageFilterToggle,
   Pagination,
   Price,
   ProductCard,
   SearchField,
   SortMenu,
-  Split,
   StatusBadge,
   type FilterPanelGroup,
 } from "kriedombu-ui"
@@ -188,9 +188,9 @@ export function ProductsList({
       />
     </div>
   )
-  const head = (
+  const header = { title: c.title, description: c.description, meta: total }
+  const notice = (
     <>
-      <PageHead title={c.title} description={c.description} meta={total} />
       {o?.kind === "reject" && (
         <Alert
           tone="danger"
@@ -210,8 +210,7 @@ export function ProductsList({
   )
   if (filterAt === "top")
     return (
-      <>
-        {head}
+      <ListPage header={header} notice={notice}>
         <FilterBar
           label={c.filterLabel}
           sort={sortMenu}
@@ -233,48 +232,42 @@ export function ProductsList({
           <ListPending />
         </FilterBar>
         {list}
-      </>
+      </ListPage>
     )
-  // 왼쪽 칸 · 세로선 · 위아래 여백은 94 Split filter가 정한다(화면은 덮지 않음). 서랍 단추의 폭 기준은 바깥 틀(filter)
+  // 왼쪽 칸 · 세로선 · 위아래 여백은 목록 틀(ListPage filter — 94 Split filter)이 정한다(화면은 덮지 않음). 서랍 단추는 필터 칸이 숨는 폭에서만(ListPageFilterToggle)
   return (
-    <div className="@container/filter min-w-0" data-testid="filter-wrap">
-      <Split layout="filter">
-        <aside
-          aria-label={c.filterLabel}
-          className="min-w-0"
-          data-testid="filter-left"
+    <ListPage
+      data-testid="filter-wrap"
+      header={header}
+      notice={notice}
+      filter={{
+        label: c.filterLabel,
+        children: <FilterPanel groups={groups} />,
+        "data-testid": "filter-left",
+      }}
+    >
+      <div className="flex min-w-0 flex-col gap-(--kui-k)">
+        {/* 검색 줄도 36 FilterBar — 검색 칸 224-320 · 남는 폭은 정렬 앞 빈자리(W2 판정 2-6) */}
+        <FilterBar
+          label={c.searchLabel}
+          sort={sortMenu}
+          data-testid="search-bar"
         >
-          <FilterPanel groups={groups} />
-        </aside>
-        <div className="flex min-w-0 flex-col gap-(--kui-sec)">
-          {head}
-          <div className="flex min-w-0 flex-col gap-(--kui-k)">
-            {/* 검색 줄도 36 FilterBar — 검색 칸 224-320 · 남는 폭은 정렬 앞 빈자리(W2 판정 2-6) */}
-            <FilterBar
-              label={c.searchLabel}
-              sort={sortMenu}
-              data-testid="search-bar"
+          {search}
+          <ListPageFilterToggle data-testid="filter-drawer-box">
+            <FilterDrawer
+              count={filterCount}
+              isLoading={nav.isPending}
+              resultLabel={data.total ? c.result(data.total) : undefined}
+              resetHref={nav.hrefWith({ cat: null, stock: null })}
             >
-              {search}
-              <div
-                className="@min-[760px]/filter:hidden"
-                data-testid="filter-drawer-box"
-              >
-                <FilterDrawer
-                  count={filterCount}
-                  isLoading={nav.isPending}
-                  resultLabel={data.total ? c.result(data.total) : undefined}
-                  resetHref={nav.hrefWith({ cat: null, stock: null })}
-                >
-                  <FilterPanel groups={groups} headingLevel={3} />
-                </FilterDrawer>
-              </div>
-              <ListPending />
-            </FilterBar>
-            {list}
-          </div>
-        </div>
-      </Split>
-    </div>
+              <FilterPanel groups={groups} headingLevel={3} />
+            </FilterDrawer>
+          </ListPageFilterToggle>
+          <ListPending />
+        </FilterBar>
+        {list}
+      </div>
+    </ListPage>
   )
 }

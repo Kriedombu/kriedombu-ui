@@ -99,7 +99,8 @@ for (const f of ["app", "components"]
 //    가. 대장 줄의 주소(path · steps)마다 견본 화면 파일(page.tsx)이 있다
 //    나. 견본 화면 파일(app/(sample)/screens/**/page.tsx)마다 대장 줄이 있다 — 대장 밖 화면은 목차 · 시험에 잡히지 않는다
 //    다. 대장 줄마다 시험 파일(tests/screens/<slug>.mjs)이 있다
-//    라. 셸 — 웹 견본 레이아웃은 WebShell(80 StickyHeader · 82 Footer), 어드민은 AdminShell(81 SideNav)로 그린다
+//    라. 셸 — 웹 견본 레이아웃은 WebShell(틀 SiteFrame — 80 StickyHeader · 82 Footer), 어드민은 AdminShell(틀 AdminFrame — 81 SideNav),
+//       셸 없는 화면은 틀 PlainFrame으로 그린다(D10 ④ — 셸 뼈대는 패키지 templates 층의 틀이 쥔다)
 const SCREEN_REG = "app/(sample)/_sample/registry.ts"
 const SCREEN_DIR = "app/(sample)/screens"
 // 파일 → 주소 꼴(경로 묶음 「(…)」은 주소에 없고, [이름]은 한 칸)
@@ -171,13 +172,19 @@ else {
       `${SCREEN_DIR}/(web)/layout.tsx`,
       "WebShell",
       "app/(sample)/_sample/web-shell.tsx",
-      ["StickyHeader", "Footer"],
+      ["SiteFrame"],
     ],
     [
       `${SCREEN_DIR}/admin/layout.tsx`,
       "AdminShell",
       "app/(sample)/_sample/admin-shell.tsx",
-      ["SideNav"],
+      ["AdminFrame"],
+    ],
+    [
+      `${SCREEN_DIR}/(bare)/layout.tsx`,
+      "PlainFrame",
+      `${SCREEN_DIR}/(bare)/layout.tsx`,
+      ["PlainFrame"],
     ],
   ]
   for (const [layout, shell, file, parts] of SHELLS) {
@@ -195,7 +202,7 @@ else {
     for (const part of parts)
       if (!imports.includes(part))
         failures.push(
-          `견본 셸 — ${file}이 kriedombu-ui의 ${part}를 부르지 않는다(셸은 80 · 81 · 82의 뼈대로)`
+          `견본 셸 — ${file}이 kriedombu-ui의 ${part}를 부르지 않는다(셸은 틀 SiteFrame · AdminFrame · PlainFrame으로 — D10 ④)`
         )
   }
 }

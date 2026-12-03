@@ -2,18 +2,19 @@
 // 본문 48 판들(44 · 42 card) + 옆칸 54 AsidePanel(요약 + 활동). 두 열은 부모 800부터 1fr + 320. 배치 선택 ?layout=tabs(한 열 + 77 탭)
 // 뒤로는 온 목록의 조건을 되살린다(101 listBack). 상태: 로딩(머리 · 구역 둘 · 옆칸 하나) · 오류(65 + 뒤로) · 권한 없음 · 성공 · 거절
 import type { Metadata } from "next"
-import { Alert, BackButton, ErrorState, Skeleton, Split } from "kriedombu-ui"
+import {
+  Alert,
+  BackButton,
+  DetailPage,
+  ErrorState,
+  Skeleton,
+} from "kriedombu-ui"
 import { listBack } from "kriedombu-ui/app"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type { OrderDetail } from "@/lib/screens/types"
 
-import {
-  ForbiddenFill,
-  GuestFill,
-  LoadingFill,
-} from "../../../../_sample/fills"
-import { PageBody } from "../../../../_sample/page-body"
+import { ForbiddenFill, GuestFill } from "../../../../_sample/fills"
 import { one, readState, type SearchParams } from "../../../../_sample/states"
 import { getJson } from "../../../../_sample/server-api"
 import { OrderDetailView } from "./order-detail"
@@ -34,20 +35,15 @@ export default async function OrderPage({ params, searchParams }: Props) {
   const back = listBack(sp.from, LIST)
   if (state === "loading")
     return (
-      <PageBody size="full">
-        <LoadingFill label={c.loading}>
-          <div className="flex flex-col gap-(--kui-sec)">
-            <Skeleton width="40%" />
-            <Split layout="aside" asideWidth={320}>
-              <div className="flex flex-col gap-(--kui-sec)">
-                <Skeleton shape="box" />
-                <Skeleton shape="box" />
-              </div>
-              <Skeleton shape="box" />
-            </Split>
-          </div>
-        </LoadingFill>
-      </PageBody>
+      // 불러오는 중 — 머리가 없으니 틀이 제목 자리 뼈대(40%)를 본문 위에 그린다
+      <DetailPage
+        width="full"
+        loading={{ label: c.loading, "data-testid": "loading" }}
+        aside={<Skeleton shape="box" />}
+      >
+        <Skeleton shape="box" />
+        <Skeleton shape="box" />
+      </DetailPage>
     )
   const r = await getJson<OrderDetail>(
     `/admin/orders/${encodeURIComponent(id)}`,
@@ -68,28 +64,25 @@ export default async function OrderPage({ params, searchParams }: Props) {
       )
     // 오류 — 65 알림 + 뒤로(명세 상세r 상태)
     return (
-      <PageBody size="full">
+      <DetailPage width="full" header={{ title: c.errorTitle, isHidden: true }}>
         <div>
           <BackButton href={back} label={c.back} />
         </div>
-        <h1 className="sr-only">{c.errorTitle}</h1>
         <Alert
           tone="danger"
           live="alert"
           title={c.errorTitle}
           description={r.problem.detail}
         />
-      </PageBody>
+      </DetailPage>
     )
   }
   return (
-    <PageBody size="full">
-      <OrderDetailView
-        order={r.data}
-        back={back}
-        state={state}
-        layout={one(sp.layout) === "tabs" ? "tabs" : "two"}
-      />
-    </PageBody>
+    <OrderDetailView
+      order={r.data}
+      back={back}
+      state={state}
+      layout={one(sp.layout) === "tabs" ? "tabs" : "two"}
+    />
   )
 }

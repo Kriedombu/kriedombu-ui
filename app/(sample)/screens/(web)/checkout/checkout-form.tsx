@@ -11,8 +11,8 @@ import {
   Button,
   ChoiceCard,
   Field,
+  FormPage,
   Panel,
-  Split,
   SummaryPanel,
   TotalsList,
   useLeaveGuard,
@@ -181,40 +181,43 @@ export function CheckoutForm({
       </Panel>
     </div>
   )
+  const noticeAlert = notice && (
+    <Alert
+      tone={notice.tone}
+      live={notice.tone === "danger" ? "alert" : "status"}
+      title={notice.title}
+      description={notice.text}
+    />
+  )
+  // 뼈대는 폼 틀 FormPage(wide 880 — 두 열: 본문 + 요약 320 · 한 열: 가운데 560 · 요약이 아래). 폼 요소는 틀 밖에서 감싼다
   return (
     <form
       ref={form}
       method="dialog"
       noValidate
-      aria-labelledby="checkout-title"
+      aria-label={c.title}
       onSubmit={submit}
-      // kui-allow no-arbitrary-width: 주문서 한 단 560 — 견본 화면의 한 단 폭 — D10 ④ 슬롯 템플릿(폭 열거형)으로 옮길 자리
-      className={`flex min-w-0 flex-col gap-(--kui-sec) ${layout === "one" ? "mx-auto w-full max-w-[560px]" : ""}`}
     >
-      <h1
-        id="checkout-title"
-        className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
-      >
-        {c.title}
-      </h1>
-      {notice && (
-        <Alert
-          tone={notice.tone}
-          live={notice.tone === "danger" ? "alert" : "status"}
-          title={notice.title}
-          description={notice.text}
-        />
-      )}
       {layout === "one" ? (
-        <>
+        <FormPage
+          width="wide"
+          layout="one"
+          align="center"
+          header={{ title: c.title }}
+          notice={noticeAlert}
+          aside={summary}
+        >
           {body}
-          {summary}
-        </>
+        </FormPage>
       ) : (
-        <Split layout="aside" asideWidth={320}>
+        <FormPage
+          width="wide"
+          header={{ title: c.title }}
+          notice={noticeAlert}
+          aside={summary}
+        >
           {body}
-          {summary}
-        </Split>
+        </FormPage>
       )}
     </form>
   )
