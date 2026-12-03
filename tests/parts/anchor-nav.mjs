@@ -109,6 +109,7 @@ export default {
     ),
     "새로고침 — 해시 구역이 머리글에 가리지 않음 · 뒤로는 누르기 전 자리(서버 부름 없음)":
       async (t) => {
+        // 붙기 전 읽기: 새로고침 직후 브라우저가 해시로 내린 자리 — 붙기와 상관없이 가리지 않아야 한다
         await t.page.goto(`${t.base}/parts/anchor-nav#password`, {
           waitUntil: "load",
         })

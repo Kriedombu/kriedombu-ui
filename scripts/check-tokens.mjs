@@ -24,7 +24,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
-import { WAIT_MS } from "../tests/lib.mjs"
+import { WAIT_MS, openReady } from "../tests/lib.mjs"
 
 const failures = []
 // 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 덮는다)
@@ -277,7 +277,8 @@ const server = await startServer("TOKENS_PORT")
 try {
   const browser = await chromium.launch()
   const page = await browser.newPage()
-  await unit("목차 열기", () => page.goto(server.base + "/"))
+  // 붙은 뒤에 테마 속성을 바꾼다 — 붙기 전에 바꾸면 테마 공급자가 붙으며 덮는다(check:test-waits ⑰)
+  await unit("목차 열기", () => openReady(page, server.base + "/"))
   for (const [scopeName, id, extra] of SCOPES)
     for (const mode of MODES)
       await unit(`${scopeName} · ${mode} · 대비`, async () => {
@@ -365,7 +366,7 @@ try {
   // 0. 89 자리표시 — 견본 화면의 실제 부품을 범위 × 모드마다 잰다(머리 주석 ①-④)
   const photo = await browser.newPage()
   await unit(`${PHOTO_PATH} 열기`, async () => {
-    await photo.goto(server.base + PHOTO_PATH, { waitUntil: "load" })
+    await openReady(photo, server.base + PHOTO_PATH)
     // 받지 못함은 붙은 뒤에 정해진다 — 기다려도 오지 않으면 그 칸이 없는 것으로 빨강(아래)
     await photo
       .waitForFunction(

@@ -262,6 +262,7 @@ export default {
           .newContext({ forcedColors: "active", reducedMotion: "reduce" })
         const page = await fc.newPage()
         try {
+          // 붙기 전 읽기: 강제 색에서 CSS 값만 읽는다
           await page.goto(`${t.base}/screens/admin/review/1`)
           const bc = await page
             .locator(BAR)

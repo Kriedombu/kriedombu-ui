@@ -38,6 +38,7 @@ const urlHas = (t, re) =>
   })
 /** 앞 화면(미리 받기 없는 파일)을 두고 견본으로 — 뒤로 갈 곳 */
 const fromBlank = async (t, query = "") => {
+  // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
   await t.page.goto(`${t.base}/icon.svg`)
   await start(t, query)
 }
@@ -263,6 +264,7 @@ export default {
     "UC-101-13 자바스크립트 없이 검색 폼 — GET · keepFor가 다른 조건을 싣고 검색어 · 페이지는 뺌":
       Object.assign(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(
             `${t.base}/parts/list-query?status=ship&sort=name&page=2&q=old`
           )
@@ -350,6 +352,7 @@ export default {
       await hydrated(t, '[data-testid="q"]')
       t.eq([await t.$("@count").textContent(), await rows(t)], a, "새로고침")
       const other = await t.page.context().newPage()
+      // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
       await other.goto(
         `${t.base}/parts/list-query?status=ship&sort=name&page=2`
       )

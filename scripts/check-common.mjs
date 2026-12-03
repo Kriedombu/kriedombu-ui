@@ -14,6 +14,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 /** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
 const TRY_MS = 1500
@@ -40,6 +41,7 @@ try {
   const browser = await chromium.launch()
   const { parts, screens } = await runUnit("목차", LIMIT, async (own) => {
     const home = own(await browser.newPage())
+    // 붙기 전 읽기: 목차 링크 주소만
     await home.goto(server.base)
     // 부품 쪽(/parts/<slug>)과 견본 화면 · 틀(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
     const parts = await home
@@ -109,9 +111,7 @@ try {
           !/Failed to load resource/.test(m.text()) &&
           errors.push(m.text().split("\n")[0].slice(0, 160))
       )
-      const res = await page.goto(server.base + pathOf.get(slug), {
-        waitUntil: "load",
-      })
+      const res = await openReady(page, server.base + pathOf.get(slug))
       if (!res || res.status() >= 400)
         failures.push(`${slug} — 응답 ${res?.status()}`)
       await page.evaluate(() => document.fonts.ready)
@@ -319,7 +319,7 @@ try {
       const page = await ctx.newPage()
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
-      await page.goto(server.base + pathOf.get(slug), { waitUntil: "load" })
+      await openReady(page, server.base + pathOf.get(slug))
       await page.waitForTimeout(300)
       if (errors.length)
         failures.push(`${slug} ${JSON.stringify(media)} — ${errors[0]}`)

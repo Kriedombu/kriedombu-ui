@@ -19,6 +19,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const MIN = (size, P) =>
   P <= 480
@@ -53,6 +54,7 @@ try {
   }
   const all = await runUnit("목차", LIMIT, async (own) => {
     const page = await newPage(own)
+    // 붙기 전 읽기: 목차 링크 주소만
     await page.goto(server.base)
     return page
       .locator('a[href^="/parts/"]')
@@ -64,7 +66,7 @@ try {
   const one = async (own, slug) => {
     const page = await newPage(own)
     await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+    await openReady(page, `${server.base}/parts/${slug}`)
     const grids = await page.locator('[data-slot="card-grid"]').count()
     if (!grids) return
     pagesWith.push(`${slug}(${grids})`)

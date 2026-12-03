@@ -354,6 +354,7 @@ export default [
         )
       },
       "뒤로 — 기록이 있으면 앞 화면": async (t) => {
+        // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
         await t.page.goto(`${t.base}/parts/busy-mark`)
         await t.open()
         await t.$("@back").click()

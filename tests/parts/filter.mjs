@@ -336,6 +336,7 @@ export default [
         },
       "UC-36-06 자바스크립트 꺼짐 — 왼쪽 칸 링크 이동 · 필터 단추와 서랍 단추는 붙기 전 비활성(05 30-7 예외)":
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/filter`, { waitUntil: "load" })
           for (const id of ["bar-st", "p-none", "dr", "chip-pick"])
             t.eq(
@@ -769,7 +770,9 @@ export default [
       },
       "링크 꼴 서랍 — 안의 링크는 서랍을 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
         async (t) => {
+          // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
           await t.page.goto(`${t.base}/icon.svg`)
+          // 붙기 전 읽기: history.length만 — 붙기가 바꾸지 않는다(다음 서랍 열기는 hydrated 뒤)
           await t.page.goto(`${t.base}/parts/filter?cat=box&stock=1`, {
             waitUntil: "load",
           })

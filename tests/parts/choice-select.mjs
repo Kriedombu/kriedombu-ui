@@ -520,6 +520,7 @@ const select = {
       )
     },
     "UC-31-13 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/city=/)
@@ -781,6 +782,7 @@ const multi = {
       )
     },
     "UC-33-08 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/multi-select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/state=/)

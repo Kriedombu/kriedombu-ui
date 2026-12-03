@@ -25,7 +25,7 @@ import {
   SECTIONS,
   TYPE_STEPS,
 } from "../../app/(kui)/guide/data.ts"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, openReady } from "../lib.mjs"
 
 const TOKENS = JSON.parse(readFileSync("components/tokens/tokens.json", "utf8"))
 const THEMES = JSON.parse(readFileSync("docs/명세/테마-값.json", "utf8"))
@@ -340,7 +340,8 @@ export default {
               1,
               `${layer} 대표 ${s}`
             )
-        await t.page.goto(`${t.base}/`)
+        // 붙은 뒤에 눌러 앱 이동 길을 잰다(붙기 전이면 브라우저 이동 — check:test-waits ⑰)
+        await openReady(t.page, `${t.base}/`)
         const link = t.page.locator(
           '[data-testid="guide-link"] a[href="/guide"]'
         )

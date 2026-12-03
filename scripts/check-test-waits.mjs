@@ -42,6 +42,11 @@
 //   ⑯ (빠르게 두 번 — 자리) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 누름의 자리에 두 번 누른다. 두 누름 사이 실제 시간이 기계 빠르기를
 //      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 누름이 건 움직임(81 접기 단추의 폭 전환)에 둘째 누름이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
 //      두 번 누름은 t.dbl · pressTwice(tests/lib.mjs — 둘째 누름은 요소의 지금 자리로)로만
+//   ⑰ (붙기 전 — 쪽 열기) 날 .goto( — 시험(tests)과 시험기(LAUNCH_ROOTS)에서 쪽을 연 뒤 붙기(data-kui-hydrated)를 기다리지 않고
+//      누르거나 표시를 달면, 부하 걸린 기계에서 붙기 전에 닿는다: 누름이 헛돌고, 붙으며 다시 만들어진 요소(react-aria-components 표의 칸 —
+//      263 링크 중 116)에서 표시가 사라진다(스팀덱 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
+//      goto 뒤 12줄 안에 붙기 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「붙기 전」 주석(까닭 —
+//      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 쪽 열기는 openReady(tests/lib.mjs)로
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -733,6 +738,43 @@ for (const file of files) {
       )
     })
 }
+// ⑰ 날 쪽 열기 — goto 뒤 붙기 기다림 · 「붙기 전」 주석 없으면 빨강(머리글 ⑰)
+const HYD_WAIT = /\b(openReady|hydratedPage|hydratedEl|hydrated)\(/
+const gotoFiles = [
+  ...files,
+  ...LAUNCH_ROOTS.filter(existsSync).flatMap((dir) =>
+    readdirSync(dir)
+      .sort()
+      .map((f) => path.join(dir, f))
+      .filter(
+        (f) =>
+          f.endsWith(".mjs") &&
+          statSync(f).isFile() &&
+          path.resolve(f) !== path.resolve(import.meta.filename)
+      )
+  ),
+]
+let gotoReady = 0
+let gotoBefore = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !/\.goto\(/.test(l)) return
+    if (
+      lines
+        .slice(Math.max(0, i - 3), i + 1)
+        .some((x) => /\/\/\s*붙기 전( 읽기)?:/.test(x))
+    )
+      return void gotoBefore++
+    if (lines.slice(i + 1, i + 13).some((x) => HYD_WAIT.test(x)))
+      return void gotoReady++
+    bad.push(
+      `${rel}:${i + 1} ⑰ 날 goto — 붙기를 기다리지 않고 이어 간다(openReady로 열거나 · 붙기 전이 뜻이면 바로 위에 「// 붙기 전: 까닭」)`
+    )
+  })
+}
 const dblCalls = files.reduce(
   (n, f) =>
     n +
@@ -801,5 +843,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

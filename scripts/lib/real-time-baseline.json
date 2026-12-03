@@ -78,7 +78,7 @@
     "tests/parts/tabs.mjs": 2,
     "tests/parts/text-link.mjs": 1,
     "tests/parts/theme-mode.mjs": 1,
-    "tests/parts/theme-toggle.mjs": 9,
+    "tests/parts/theme-toggle.mjs": 8,
     "tests/parts/time-field.mjs": 11,
     "tests/parts/toast.mjs": 30,
     "tests/parts/toggle-button.mjs": 3,

@@ -19,6 +19,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const require = createRequire(import.meta.url)
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
@@ -59,7 +60,7 @@ async function measure(own, browser, base, [path, width, mode]) {
     page.on("framenavigated", (f) => {
       if (f === page.mainFrame()) lastNav = Date.now()
     })
-    const res = await page.goto(`${base}${path}`, { waitUntil: "load" })
+    const res = await openReady(page, `${base}${path}`)
     // 없는 경로(404)는 셸만 그려져 axe를 통과한다 — 대장 · 경로 파일의 틀린 경로를 위반으로 센다(경로마다 한 번)
     if (
       width === WIDTHS[0] &&

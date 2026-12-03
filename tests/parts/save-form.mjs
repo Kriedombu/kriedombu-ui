@@ -48,6 +48,7 @@ export default {
         t.page.on("request", (r) => {
           if (r.resourceType() === "document") docs++
         })
+        // 붙기 전: 스크립트를 붙잡아 붙기 전 상태를 잰 뒤 놓고 ready를 기다린다
         await t.page.goto(`${t.base}/parts/save-form`, {
           waitUntil: "commit",
         })

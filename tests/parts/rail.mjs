@@ -430,6 +430,7 @@ export default [
       ),
       "UC-91-14 자바스크립트 꺼짐 — 가로 스크롤로 모든 카드": Object.assign(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/rail`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(q("r12", ".kui-rail-item")).count(),

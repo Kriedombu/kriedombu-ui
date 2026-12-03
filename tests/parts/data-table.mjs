@@ -246,6 +246,7 @@ export default [
           })
           const page = await off.newPage()
           try {
+            // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
             await page.goto(`${t.base}/parts/data-table?current=OR-1124-03`)
             const cur = (sel) =>
               page
@@ -920,6 +921,7 @@ export default [
       },
       "자바스크립트 끔 — 줄 · 링크 · 정렬 링크가 있고 정렬이 링크로 됨(05 30-7)":
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/data-table`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(`${W("server")} [data-row-id]`).count(),

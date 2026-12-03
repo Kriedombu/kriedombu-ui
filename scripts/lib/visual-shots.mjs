@@ -38,6 +38,7 @@ import {
   shot,
   widthCss,
 } from "./visual.mjs"
+import { openReady } from "../../tests/lib.mjs"
 
 // 시간 제한 단위 = 일감 하나(조합 × 부품 쪽 — 그 쪽의 조각을 모두 찍음). 상한 = 180초 — 2026-12-01 잰 가장 긴 일감 6.6초(94-grid 촘촘-web-light-1280-base · 페이지 4)의 약 27배. 동작 하나의 상한 SHOT_TIMEOUT(120초)보다 길게 — 찍기 하나가 늦은 것은 그 오류로, 일감 전체가 멈춘 것은 이 상한으로 · LINE_TIMEOUT_MS로 덮음
 const LIMIT = unitLimit(180_000)
@@ -138,7 +139,7 @@ export async function shootAll({
       const folder = folderOf(p.no, p.slug)
       try {
         await prepare(page, widthCss(c.w))
-        await page.goto(oursUrl(base, p.slug, c))
+        await openReady(page, oursUrl(base, p.slug, c))
         await page.waitForLoadState("networkidle")
         await settle(page)
         const units = await page.evaluate(markUnits)

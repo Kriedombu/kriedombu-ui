@@ -71,6 +71,7 @@ const log = (t) => t.page.evaluate(() => window.__log)
 const pressed = (t) => t.page.evaluate(() => window.__at)
 /** 앞 화면이 있는 채로 연다 */
 const openFrom = async (t) => {
+  // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
   await t.page.goto(`${t.base}/parts/busy-mark`)
   await t.open()
 }
@@ -190,6 +191,7 @@ export default {
     },
     "자바스크립트가 없어도 href 뒤로는 이동": Object.assign(
       async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/back-button`)
         await t.$("@href").click()
         await t.page.waitForURL("**/parts/button?from=list")

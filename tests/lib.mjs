@@ -49,6 +49,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * 늦음 주입(흔들리는 시험 확인 ① — 고친 시험이 부하에서도 맞는지 옛 꼴 빨강 · 새 꼴 초록으로 본다). 시험기가 브라우저 · 쪽을 만들 때 부른다
  * - SLOWMO=ms: Playwright 동작마다 ms를 끼운다(launch slowMo) — 시험 쪽 시간이 늘어남(부하에서 누름 · 읽기 사이가 벌어짐)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
+ * - LATE_JS=ms: 앱 스크립트 응답을 ms 늦게 — 붙기가 늦음(injectLate). 쪽을 연 뒤 붙기를 기다리지 않은 시험이 빨강
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -97,6 +98,14 @@ export const injectLate = async (ctx) => {
       window.setTimeout = (fn, d, ...a) =>
         real(fn, (Number(d) || 0) + late, ...a)
     }, ms)
+  // LATE_JS=ms: 앱 스크립트(_next/static …js) 응답을 ms 늦게 — 붙기가 늦음(부하 걸린 기계). 「load 뒤 몇 백 ms」를 붙은 때로 쓴 꼴이
+  // 빨강이 된다(check:test-waits ⑰ · 2026-12-03 스팀덱 browser-items ④)
+  const js = Number(process.env.LATE_JS ?? 0)
+  if (js)
+    await ctx.route("**/_next/static/**/*.js*", async (r) => {
+      await new Promise((ok) => setTimeout(ok, js))
+      await r.continue().catch(() => {})
+    })
   // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
   // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
   const io = Number(process.env.LATE_IO ?? 0)
@@ -387,6 +396,24 @@ export const hydratedPage = (page, timeout = WAIT_MS) =>
     null,
     { timeout }
   )
+/**
+ * 쪽을 열고 붙을 때까지 — goto(load) → 글꼴 → data-kui-hydrated. 시험기(scripts)와 시험의 날 goto는 이것으로(check:test-waits ⑰).
+ * 「load 뒤 몇 백 ms」는 붙은 때가 아니다 — 부하 걸린 기계에서 붙기 전에 누르거나 표시를 달면, 붙으면서 다시 그려진 요소
+ * (react-aria-components 표의 칸은 붙을 때 새로 만들어짐 — 263 링크 중 116)에서 표시가 사라지고 누름이 헛돈다(2026-12-03 스팀덱 browser-items ④).
+ * 응답이 400 이상인 쪽은 붙기를 기다리되 오지 않아도 던지지 않는다(그 쪽의 실패는 부른 쪽이 응답으로 센다)
+ */
+export async function openReady(
+  page,
+  url,
+  { waitUntil = "load", timeout = WAIT_MS } = {}
+) {
+  const res = await page.goto(url, { waitUntil })
+  await page.evaluate(() => document.fonts.ready)
+  const wait = hydratedPage(page, timeout)
+  if (res && res.status() >= 400) await wait.catch(() => {})
+  else await wait
+  return res
+}
 /** 붙은 뒤 + 그 요소가 React 것일 때까지(붙은 뒤 늦게 그려지는 요소 — 창 안 · 옮겨 간 화면) */
 export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
   await hydratedPage(page, timeout)

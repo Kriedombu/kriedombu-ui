@@ -144,6 +144,7 @@ export default [
           )
         },
       "자바스크립트 끔 — 값이 있음(UC-매출r-06)": noJs(async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/sales`, { waitUntil: "load" })
         t.ok(
           (
@@ -399,6 +400,7 @@ export default [
         },
       "자바스크립트 끔 — 단위 링크 · 내려받기 링크는 이동(UC-통계r-09)": noJs(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/stats-toolbar`, {
             waitUntil: "load",
           })

@@ -1,6 +1,6 @@
 // 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 시험 줄 · UC-80 · 05 60·70-2 · 3 · 10
 import { axe } from "../axe.mjs"
-import { WAIT_MS, headerH, headerThinH } from "../lib.mjs"
+import { WAIT_MS, headerH, headerThinH, openReady } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -380,23 +380,25 @@ export default {
     ) => {
       await t.open()
       // 변수는 크기를 본 뒤에 적힌다 — 바쁜 기계에서 늦으니 맞춰질 때까지 기다린다(5초 안에 안 맞으면 아래에서 빨강)
-      await t.page
-        .waitForFunction(
-          () =>
-            Math.abs(
-              parseFloat(
-                getComputedStyle(document.documentElement).getPropertyValue(
-                  "--kui-header-h"
-                )
-              ) -
-                document
-                  .querySelector('[data-testid="header"]')
-                  .getBoundingClientRect().height
-            ) < 0.5,
-          null,
-          { timeout: WAIT_MS }
-        )
-        .catch(() => {})
+      const varSettled = () =>
+        t.page
+          .waitForFunction(
+            () =>
+              Math.abs(
+                parseFloat(
+                  getComputedStyle(document.documentElement).getPropertyValue(
+                    "--kui-header-h"
+                  )
+                ) -
+                  document
+                    .querySelector('[data-testid="header"]')
+                    .getBoundingClientRect().height
+              ) < 0.5,
+            null,
+            { timeout: WAIT_MS }
+          )
+          .catch(() => {})
+      await varSettled()
       const h = await t.page.evaluate(() =>
         parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue(
@@ -405,8 +407,10 @@ export default {
         )
       )
       t.eq(h, (await t.rect("@header")).h, "변수")
-      await t.page.goto(`${t.base}/parts/top-nav#end`, { waitUntil: "load" })
+      // 변수는 붙은 뒤 효과가 적는다 — 붙기 전에 읽으면 CSS 기본값(4rem)이다(check:test-waits ⑰)
+      await openReady(t.page, `${t.base}/parts/top-nav#end`)
       await t.scrolledTo(null, { scrolled: true })
+      await varSettled()
       const h2 = await t.page.evaluate(() =>
         parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue(

@@ -505,6 +505,7 @@ export default [
         },
       "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })
           const img = t.page.locator('[data-testid="fail"] img')
           t.eq(await img.count(), 1, "img 남음")

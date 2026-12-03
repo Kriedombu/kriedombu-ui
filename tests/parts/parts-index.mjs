@@ -79,12 +79,14 @@ export default {
           "꼬리표"
         )
         for (const [slug, entry] of Object.entries(want)) {
+          // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
           await t.page.goto(`${t.base}/parts/${slug}`)
           t.ok(
             (await t.$("@part-entry").textContent()).includes(entry),
             `${slug} 쪽 머리`
           )
         }
+        // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
         await t.page.goto(`${t.base}/parts/button`)
         t.eq(
           await t.page.locator('[data-testid="part-entry"]').count(),
