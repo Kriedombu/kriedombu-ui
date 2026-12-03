@@ -7,6 +7,8 @@
 //  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
 //  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
 //  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 한 벌 검사 · D6)가 ×2로 실패
+//  ⑨ 조립 검사(D10 ②)가 묶음에서도 — bin `check`가 dist의 판정 자료로 돌고(덮기 하나를 심으면 1 · 탈출 표기면 0 · Pretendard 판이 다르면 1),
+//     kriedombu-ui/eslint의 kuiLint가 규칙 여덟을 오류로 · kriedombu-ui/testing의 checkRender가 함수
 import { execFileSync, spawnSync } from "node:child_process"
 import {
   cpSync,
@@ -18,6 +20,7 @@ import {
   realpathSync,
   rmSync,
   symlinkSync,
+  writeFileSync,
 } from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -73,7 +76,7 @@ try {
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|CHANGELOG\.md|bin\/kriedombu-ui\.mjs|dist\/.+\.(js|d\.ts|css|json))$/
+    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check)\.mjs|dist\/.+\.(js|d\.ts|css|json))$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
@@ -111,6 +114,8 @@ try {
     "dist/theme/index.js",
     "dist/styles.css",
     "bin/kriedombu-ui.mjs",
+    "bin/check.mjs",
+    "dist/lint/kui-names.json",
     "CHANGELOG.md",
   ])
     if (!files.includes(need)) fail.push(`묶음에 없다 — ${need}`)
@@ -168,11 +173,14 @@ try {
     ["./app", "components/app-common/index.ts"],
     ["./app/next", "components/app-common/next/index.ts"],
     ["./theme", "components/theme/index.ts"],
+    ["./eslint", "components/lint/index.ts"],
+    ["./testing", "components/testing/index.ts"],
   ]
   const ASSET = {
     "./styles.css": "components/styles.css",
     "./layers.css": "components/styles/layers.css",
     "./tokens.json": "components/tokens/tokens.json",
+    "./claude-settings.json": "components/lint/claude-settings.json",
     "./package.json": null,
   }
   const themeCss = readdirSync("components/themes").filter((f) =>
@@ -520,6 +528,70 @@ try {
   if (single.stdout.trim() !== "1" || /두 벌/.test(single.stderr))
     fail.push("한 벌인데 사본 오류가 난다")
 
+  // ⑨ 조립 검사 — 묶음의 bin check · eslint · testing
+  const appSrc = path.join(app, "app")
+  mkdirSync(appSrc, { recursive: true })
+  // 피어로 이은 pretendard는 레포의 것(심링크) — 판을 바꿔 보려고 사본으로 갈아 끼운다(레포의 것은 건드리지 않는다)
+  const fontAt = path.join(app, "node_modules/pretendard")
+  rmSync(fontAt, { force: true })
+  mkdirSync(fontAt, { recursive: true })
+  const fontPkg = JSON.parse(
+    readFileSync(
+      path.join(REPO, "node_modules/pretendard/package.json"),
+      "utf8"
+    )
+  )
+  const setFont = (version) =>
+    writeFileSync(
+      path.join(fontAt, "package.json"),
+      JSON.stringify({ ...fontPkg, version })
+    )
+  setFont(fontPkg.version)
+  const page = path.join(appSrc, "page.tsx")
+  const writePage = (jsx) =>
+    writeFileSync(
+      page,
+      `import { Panel } from "kriedombu-ui"\nexport default function P() {\n  return (\n    ${jsx}\n  )\n}\n`
+    )
+  const kit = () => cli(["check", appSrc])
+  writePage('<Panel title="x" />')
+  const clean = kit()
+  if (clean.status !== 0)
+    fail.push(
+      `묶음의 bin check가 깨끗한 앱에서 실패 — ${clean.stderr.split("\n").slice(0, 3).join(" ")}`
+    )
+  writePage('<Panel title="x" className="mt-2" />')
+  const dirty = kit()
+  if (dirty.status !== 1 || !/나\. 부품에 넘김/.test(dirty.stderr))
+    fail.push(
+      `묶음의 bin check가 부품 덮기를 잡지 못한다(종료 ${dirty.status})`
+    )
+  writePage(
+    '<Panel\n      title="x"\n      // kui-allow overrides: 시험\n      className="mt-2"\n    />'
+  )
+  const allow = kit()
+  if (allow.status !== 0 || !/탈출 장부 1건/.test(allow.stdout))
+    fail.push(
+      `묶음의 bin check가 탈출 표기를 장부에 세지 않는다(종료 ${allow.status})`
+    )
+  setFont("0.0.1")
+  const oldFont = kit()
+  if (oldFont.status !== 1 || !/Pretendard 0\.0\.1/.test(oldFont.stderr))
+    fail.push(
+      `묶음의 bin check가 Pretendard 판 차이를 잡지 못한다(종료 ${oldFont.status})`
+    )
+  setFont(fontPkg.version)
+  const lintEntry = node(
+    `const { kuiLint, kuiPlugin } = await import("kriedombu-ui/eslint")
+     const t = await import("kriedombu-ui/testing")
+     console.log(JSON.stringify([Object.keys(kuiPlugin.rules).length, Object.values(kuiLint[0].rules).filter((x) => x === "error").length, kuiLint[0].linterOptions.noInlineConfig, typeof t.checkRender]))`,
+    { cwd: app }
+  )
+  if (lintEntry.stdout.trim() !== '[8,8,true,"function"]')
+    fail.push(
+      `묶음의 kriedombu-ui/eslint · testing이 기대와 다르다 — ${lintEntry.stdout.trim() || lintEntry.stderr.split("\n").find((l) => /Error/.test(l))}`
+    )
+
   if (fail.length) {
     console.error(
       `패키지 검사 실패 ${fail.length}건\n- ${fail.slice(0, 40).join("\n- ")}`
@@ -527,7 +599,7 @@ try {
     process.exitCode = 1
   } else
     console.log(
-      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 견본 15 + 경우 ${CASES.length} · 두 벌 판정`
+      `패키지 검사 통과 — 묶음 파일 ${files.length} · 진입점 ${Object.keys(pkg.exports).length}(이름 ${src.map((s, i) => `${JS[i][0]} ${s.all.length}/${s.value.length}`).join(" · ")}) · "use client" ${clients} · 의존성 ${deps.length} · 피어 ${peers.length} · CLI 견본 15 + 경우 ${CASES.length} · 두 벌 판정 · 조립 검사(bin check · eslint · testing)`
     )
 } finally {
   rmSync(tmp, { recursive: true, force: true })

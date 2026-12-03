@@ -573,12 +573,20 @@ x-kui:
         - "Roles"
         - "Rule"
         - "Theme"
+    "./eslint":
+      source: "components/lint/index.ts"
+      values: ["kuiLint", "kuiPlugin"]
+    "./testing":
+      source: "components/testing/index.ts"
+      functions: ["checkRender"]
+      types: ["EvaluatePage", "RenderCheckOptions", "RenderReport"]
     "./styles.css": { source: "components/styles.css" }
     "./layers.css": { source: "components/styles/layers.css" }
     "./theme/*.css":
       source: "components/themes/*.css"
       files: ["darren-admin.css", "darren-web.css"]
     "./tokens.json": { source: "components/tokens/tokens.json" }
+    "./claude-settings.json": { source: "components/lint/claude-settings.json" }
   components:
     ActivityPanel:
       entry: "."
@@ -3673,6 +3681,11 @@ x-kui:
       entry: "."
       source: "components/behavior/leave-guard-store.ts"
       signature: ["() => boolean"]
+    checkRender:
+      entry: "./testing"
+      source: "components/testing/index.ts"
+      signature:
+        - "(page: EvaluatePage, options?: RenderCheckOptions) => Promise<RenderReport>"
     clipText:
       entry: "."
       source: "components/nav/Breadcrumb.tsx"
