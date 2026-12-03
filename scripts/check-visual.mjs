@@ -19,6 +19,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs"
@@ -59,6 +60,30 @@ const KEEP_ALL = process.env.VISUAL_KEEP === "all"
 // ② 대조의 시간 제한 단위 = 조각 그림 하나(기준 ↔ 지금 화소 비교). 상한 = 60초 — 조각 하나의 대조는 1초 안(추정 · 2026-12-01 몫에서는 다른 그림이 없어 대조가 돌지 않아 못 잼)의 60배 넘게 · LINE_TIMEOUT_MS로 덮음
 //   (① 찍기의 단위 · 상한은 scripts/lib/visual-shots.mjs)
 const LIMIT = unitLimit(60_000)
+
+// ⓪ 찍는 차례에 매인 값 — 서버 견본(_demos의 "use client" 없는 파일)이 모듈 세기(맨 앞 `let`)를 그리면 그 출력에 data-visual-mask가 있어야 한다.
+//    서버 프로세스의 세기는 조합을 동시에 찍는 차례에 따라 바뀌어 그림이 찍을 때마다 갈린다(103 「서버가 그린 번호」 360폭 8장 · 2026-12-03 —
+//    visual:restore가 승인 그림을 되살리지 못해 「기준 그림 없음」). 가리는 법은 scripts/lib/visual.mjs FREEZE_CSS
+const DEMOS = path.resolve(
+  import.meta.dirname,
+  process.env.VISUAL_DEMOS ?? "../app/(kui)/parts/_demos"
+)
+const unmasked = readdirSync(DEMOS)
+  .filter((f) => f.endsWith(".tsx"))
+  .filter((f) => {
+    const src = readFileSync(path.join(DEMOS, f), "utf8")
+    return (
+      !/^["']use client["']/m.test(src) &&
+      /^let \w+/m.test(src) &&
+      !/data-visual-mask/.test(src)
+    )
+  })
+if (unmasked.length) {
+  console.error(
+    `그림 비교 실패 — 서버 견본이 모듈 세기(let)를 그리는데 data-visual-mask가 없다(찍는 차례에 따라 그림이 갈림): ${unmasked.join(" · ")}`
+  )
+  process.exit(1)
+}
 
 const list = combos()
 const slugs = slugsInScope()
