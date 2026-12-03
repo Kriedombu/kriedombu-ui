@@ -90,6 +90,13 @@ const ALLOW = [
     "60 81 「크기가 토큰이 아닌 고정 값」 — 256 · 접힘 56(판 안 8 — W2 판정 2-4 · 3-2) · 40 · 8 · 12 · 14/20 · 20 · 2 · 24(16) · 12/24 · 32 · 288 · 띠 -16 · -8 · -48 · 접힘 하위 판 폭 200 · 접힘 사람 글 숨김 clip-path inset(50%)(W2 판정 11)",
   ],
   [
+    "웹 셸 틀(SiteFrame) 로고 글 14/20",
+    /^\.kui-site-brand$/,
+    /^(font-size|line-height)$/,
+    /^(14|20)px$/,
+    "W2 판정 7 「81 로고 줄과 같은 값」 — 81 옆 메뉴 고정 크기 14/20(위 줄)과 같은 값. 결정 127 탈출(견본 셸 상표 글 14px)을 D10 ④ 틀 SiteFrame으로 옮김",
+  ],
+  [
     "바로가기 세로(78 목차) 지금 띠 2",
     /\.kui-anchor-nav\[data-orientation="vertical"\]/,
     /^(box-shadow|border-inline-start)$/,

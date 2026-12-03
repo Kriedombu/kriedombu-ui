@@ -66,6 +66,11 @@ export const FIXED = {
   "text-max": [688, "px"],
   "form-max": [448, "px"],
   "prose-max": [640, "px"],
+  // 틀(D10 ④)의 한 열 폭 — 70의 판정 값: 가운데 한 장 400(화면6 「최대 400」) · 폰 폭 칸 480(2A) · 폼 한 열 560(화면4 · 등록r) · 목록 옆 상세 칸 400(3A)
+  "focus-max": [400, "px"],
+  "phone-max": [480, "px"],
+  "column-max": [560, "px"],
+  "panel-w": [400, "px"],
   "weight-title": [700, "number"],
   "weight-strong": [600, "number"],
   "weight-control": [500, "number"],

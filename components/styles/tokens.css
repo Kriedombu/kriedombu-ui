@@ -9,6 +9,10 @@
     --kui-text-max: 688px;
     --kui-form-max: 448px;
     --kui-prose-max: 640px;
+    --kui-focus-max: 400px;
+    --kui-phone-max: 480px;
+    --kui-column-max: 560px;
+    --kui-panel-w: 400px;
     --kui-weight-title: 700;
     --kui-weight-strong: 600;
     --kui-weight-control: 500;
