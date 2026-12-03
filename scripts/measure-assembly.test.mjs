@@ -6,6 +6,8 @@ import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { test } from "node:test"
 
+import { NESTING_ALLOWED_PAIRS } from "../components/lint/assembly-fields.ts"
+import { NESTING_ALLOWED, slotOf } from "../components/lint/assembly.ts"
 import {
   collectFiles,
   measureFiles,
@@ -268,6 +270,32 @@ test("4 테마 밖 색 — 주입", () => {
   injected((m) => m.offTheme.palette, {
     head: `const TONE = { danger: "text-rose-600" }\n`,
   })
+})
+
+// 5′ 겹침 허용 짝(D10 ⑥ 고침 4): 측정기 · 렌더 검사(NESTING_ALLOWED) · 매니페스트가 assembly-fields.ts의 목록 하나를 읽는다 —
+// 렌더 검사의 data-slot 짝 = 목록 · 목록의 짝은 측정기에서 count가 아니라 allowed · 목록 밖 kui 짝(Panel 안 상자 EmptyState)은 count
+test("5′ 겹침 허용 짝 — 측정기와 렌더 검사가 같은 목록", () => {
+  assert.deepEqual(
+    NESTING_ALLOWED,
+    NESTING_ALLOWED_PAIRS.map(([o, i]) => `${slotOf(o)} › ${slotOf(i)}`)
+  )
+  for (const [o, i] of NESTING_ALLOWED_PAIRS) {
+    const pair = {
+      head: `import { ${[...new Set([o, i])].join(", ")} } from "kriedombu-ui"\n`,
+      jsx: `<${o} title="밖"><${i} title="안" /></${o}>`,
+    }
+    injected((m) => m.nestedSurface.allowed, pair)
+    injected((m) => m.nestedSurface.count, pair, 0)
+  }
+  const outside = {
+    head: `import { EmptyState } from "kriedombu-ui"\n`,
+    jsx: `<Panel title="밖"><EmptyState title="없음" /></Panel>`,
+  }
+  const listed = NESTING_ALLOWED_PAIRS.some(
+    ([o, i]) => o === "Panel" && i === "EmptyState"
+  )
+  injected((m) => m.nestedSurface.count, outside, listed ? 0 : 1)
+  injected((m) => m.nestedSurface.allowed, outside, listed ? 1 : 0)
 })
 
 test("5 중첩 표면 — 주입", () => {

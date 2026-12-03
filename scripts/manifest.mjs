@@ -36,7 +36,11 @@ import { pathToFileURL } from "node:url"
 import * as prettier from "prettier"
 import ts from "typescript"
 
-import { ASSEMBLY_FIELDS, GROUPS } from "../components/lint/assembly-fields.ts"
+import {
+  ASSEMBLY_FIELDS,
+  GROUPS,
+  NESTING_ALLOWED_PAIRS,
+} from "../components/lint/assembly-fields.ts"
 
 import { compileSnippets } from "./lib/compile-snippets.mjs"
 import { lintSnippet } from "./lib/lint-snippets.mjs"
@@ -378,6 +382,13 @@ const GROUP_MEMBERS = {
 }
 const SKELETON_HTML = new Set(["main"])
 
+// 겹침 허용 짝 — 두 이름 모두 계약의 표면 부품
+for (const [outer, inner] of NESTING_ALLOWED_PAIRS)
+  for (const n of [outer, inner])
+    if (!SURFACES.has(n))
+      fail(
+        `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 표면 부품이 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
+      )
 // 조립 필드 대조 — 이름이 계약 부품 · 무리 · 뼈대 요소에 있는가
 for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
   if (!C[name])
@@ -651,7 +662,13 @@ for (const name of comps) {
       : null,
     props,
     passthrough: c.passthrough,
-    allowedIn: [...(f.allowedIn ?? [])],
+    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 부품의 놓일 자리에
+    allowedIn: [
+      ...(f.allowedIn ?? []),
+      ...NESTING_ALLOWED_PAIRS.filter(([, inner]) => inner === name).map(
+        ([outer]) => outer
+      ),
+    ],
     mustNotContain,
     replaces: {
       heroui: [...(f.replaces?.heroui ?? [])],
