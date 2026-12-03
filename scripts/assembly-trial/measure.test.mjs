@@ -142,7 +142,7 @@ const haveS5 = existsSync(
 const why = `준비 없음 — ${path.join(PATHS.apps, "S5")} (node scripts/assembly-trial/prepare.mjs all)`
 
 test(
-  "S5 kuiLint — 손 카드 것은 kui 규칙 12 · kui만 쓴 것은 0 · 손 카드 하나 넣으면 no-hand-surface +1",
+  "S5 kuiLint — 손 카드 것은 kui 규칙 13 · kui만 쓴 것은 0 · 손 카드 하나 넣으면 no-hand-surface +1",
   { skip: !haveS5 && why },
   () => {
     const hand = copyFixture("hand-cards")
@@ -155,8 +155,10 @@ test(
         "kui/no-hand-surface": 4,
         "kui/no-raw-colors": 6,
         "kui/no-arbitrary-width": 1,
+        // D10 ⑥ 고침 3 — 날짜임이 보이는 toLocaleString(new Date(o.at).toLocaleString)을 이제 잡는다(전에는 놓침)
+        "kui/no-runtime-date-format": 1,
       })
-      assert.equal(h.kui, 12)
+      assert.equal(h.kui, 13)
       const k0 = lintS5(kui)
       assert.equal(k0.exit, 0)
       assert.equal(k0.kui, 0)
@@ -352,7 +354,7 @@ test(
       assert.equal(s.done, 2)
       assert.equal(s.table.handSurface.S0.median, 4)
       assert.equal(s.table.handSurface.S5.median, 0)
-      assert.equal(s.table.lintS5Kui.S0.median, 12)
+      assert.equal(s.table.lintS5Kui.S0.median, 13) // 날짜 1 더함(D10 ⑥ 고침 3)
       assert.equal(s.table.renderViol.S5.median, 0)
       assert.ok(s.table.renderViol.S0.median > 0)
       assert.equal(s.table.handSurface.S1.n, 0)

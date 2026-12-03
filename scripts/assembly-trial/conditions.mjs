@@ -78,8 +78,10 @@ export const CONDITIONS = [
   },
   {
     id: "S5",
-    commit: "62b00f8",
-    label: "D10 ⑤ 합침 — 매니페스트 · 황금 페이지 · AGENTS.md 견본",
+    // D10 ⑥ 고침 넷 뒤 줄기 d10-6 머리(2026-12-04 — 처음 묶음은 62b00f8 · 결정 후보 1-4를 고쳐 다시 묶음)
+    commit: "5ac6694",
+    label:
+      "D10 ⑤ 합침 + ⑥ 고침 넷 — 매니페스트 · 황금 페이지 · AGENTS.md 견본 · 토막 앱 린트 · 셸 Suspense · 날짜 길 · 겹침 짝",
     next: "16.5.0",
     enable: { font: "local", lint: true, hooks: true, agents: true },
   },
