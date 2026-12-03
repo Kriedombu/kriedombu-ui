@@ -50,6 +50,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - SLOWMO=ms: Playwright 동작마다 ms를 끼운다(launch slowMo) — 시험 쪽 시간이 늘어남(부하에서 누름 · 읽기 사이가 벌어짐)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
  * - LATE_JS=ms: 앱 스크립트 응답을 ms 늦게 — 붙기가 늦음(injectLate). 쪽을 연 뒤 붙기를 기다리지 않은 시험이 빨강
+ * - LATE_REVEAL=ms: 스트리밍 Suspense 경계의 드러냄을 ms 늦게(injectLate). 붙은 표시만 보고 드러냄을 기다리지 않은 배치 단언이 빨강
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -106,6 +107,20 @@ export const injectLate = async (ctx) => {
       await new Promise((ok) => setTimeout(ok, js))
       await r.continue().catch(() => {})
     })
+  // LATE_REVEAL=ms: 스트리밍으로 온 Suspense 경계의 드러냄(React의 $RV — 앞 드러냄에서 300ms 뒤 · setTimeout/rAF)을 ms 늦게 —
+  // 느린 기계에서 드러냄이 붙은 뒤로 밀림. 쪽을 연 뒤 붙은 표시만 보고 배치를 잰 꼴이 빨강(2026-12-04 스팀덱 create-r 5-1 — 검토 막대 88px)
+  const reveal = Number(process.env.LATE_REVEAL ?? 0)
+  if (reveal)
+    await ctx.addInitScript((late) => {
+      const real = window.setTimeout.bind(window)
+      const raf = window.requestAnimationFrame.bind(window)
+      const isReveal = (fn) =>
+        typeof fn === "function" && fn.name === "bound $RV"
+      window.setTimeout = (fn, d, ...a) =>
+        real(fn, (Number(d) || 0) + (isReveal(fn) ? late : 0), ...a)
+      window.requestAnimationFrame = (fn) =>
+        isReveal(fn) ? real(() => raf(fn), late) : raf(fn)
+    }, reveal)
   // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
   // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
   const io = Number(process.env.LATE_IO ?? 0)
@@ -391,11 +406,20 @@ export const foldSettled = async (page, sel) => {
  * 이 파일 밖 시험에 「__react」 글이 있으면 scripts/check-test-waits.mjs ⑥이 막는다
  */
 export const hydratedPage = (page, timeout = WAIT_MS) =>
-  page.waitForFunction(
-    () => document.documentElement.hasAttribute("data-kui-hydrated"),
-    null,
-    { timeout }
-  )
+  page.waitForFunction(revealedAndHydrated, null, { timeout })
+/**
+ * 붙은 표시 + 스트리밍으로 온 Suspense 경계가 모두 드러남. React 19 서버 스트림은 다 온 경계를 바로 넣지 않고 「$~」(줄 선 것)로 두었다가
+ * 앞 드러냄에서 300ms 뒤(setTimeout · 처음은 rAF — react-dom-server $RC · $RV)에 한꺼번에 넣는다. 그 사이 붙기는 경계 밖을 먼저 붙여
+ * 붙은 표시가 찍힌다 — 느린 기계에서는 드러냄이 붙은 뒤로 밀려, 쪽을 연 직후 잰 배치가 재는 도중 아래로 밀린다
+ * (2026-12-04 스팀덱 create-r 5-1 — 견본 화면 검토 막대 88px · 주입 LATE_REVEAL). 경계 주석이 「$?」(아직 옴) · 「$~」(줄 섬)인 것이 없어야 한다
+ */
+export function revealedAndHydrated() {
+  if (!document.documentElement.hasAttribute("data-kui-hydrated")) return false
+  const w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT)
+  for (let n = w.nextNode(); n; n = w.nextNode())
+    if (n.data === "$?" || n.data === "$~") return false
+  return true
+}
 /**
  * 쪽을 열고 붙을 때까지 — goto(load) → 글꼴 → data-kui-hydrated. 시험기(scripts)와 시험의 날 goto는 이것으로(check:test-waits ⑰).
  * 「load 뒤 몇 백 ms」는 붙은 때가 아니다 — 부하 걸린 기계에서 붙기 전에 누르거나 표시를 달면, 붙으면서 다시 그려진 요소

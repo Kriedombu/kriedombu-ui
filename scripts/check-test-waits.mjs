@@ -47,6 +47,10 @@
 //      263 링크 중 116)에서 표시가 사라진다(스팀덱 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
 //      goto 뒤 12줄 안에 붙기 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「붙기 전」 주석(까닭 —
 //      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 쪽 열기는 openReady(tests/lib.mjs)로
+//   ⑱ (붙은 표시만 — 드러냄 전) 붙기 기다림은 붙은 표시(data-kui-hydrated)에 더해 스트리밍 Suspense 경계가 모두 드러난 때까지다.
+//      React 19 서버 스트림은 다 온 경계를 「$~」로 줄 세웠다가 300ms 뒤(setTimeout · rAF)에 넣어, 느린 기계에서는 붙은 표시 뒤에 검토 막대(88px)가
+//      들어와 쪽을 연 직후 잰 배치가 재는 도중 아래로 밀렸다(스팀덱 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 꼴 12번 중 9번 빨강).
+//      tests/lib.mjs hydratedPage가 revealedAndHydrated(「$?」 · 「$~」 경계 없음)를 기다려야 하고, 그 밖에서 붙은 표시를 날로 기다리는 waitForFunction · until은 빨강
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -775,6 +779,43 @@ for (const file of gotoFiles) {
     )
   })
 }
+// ⑱ 붙기 기다림이 드러냄까지 — 도우미의 몸 · 날 붙은 표시 기다림(머리글 ⑱)
+{
+  const lib = readFileSync(LIB, "utf8")
+  const hp =
+    lib.match(/export const hydratedPage = [^\n]*\n[^\n]*\n/)?.[0] ?? ""
+  const rh =
+    lib.match(/export function revealedAndHydrated\(\) \{[\s\S]*?\n\}/)?.[0] ??
+    ""
+  if (!/waitForFunction\(revealedAndHydrated\b/.test(hp))
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ⑱ hydratedPage가 revealedAndHydrated를 기다리지 않는다 — 붙은 표시만 보면 스트리밍 경계의 드러냄 전에 잰다`
+    )
+  if (
+    !rh.includes('"$?"') ||
+    !rh.includes('"$~"') ||
+    !rh.includes("data-kui-hydrated")
+  )
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
+    )
+}
+let rawMarkWaits = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !/\b(waitForFunction|until)\(/.test(l))
+      return
+    if (!lines.slice(i, i + 4).some((x) => x.includes("data-kui-hydrated")))
+      return
+    rawMarkWaits++
+    bad.push(
+      `${rel}:${i + 1} ⑱ 붙은 표시를 날로 기다림 — 스트리밍 경계 드러냄 전에 이어 간다(hydratedPage · openReady로)`
+    )
+  })
+}
 const dblCalls = files.reduce(
   (n, f) =>
     n +
@@ -843,5 +884,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )
