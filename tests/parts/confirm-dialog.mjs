@@ -183,7 +183,7 @@ export default [
           await open(t, "slow")
           const a = await t.rect(ACT)
           const c = await t.rect(CAN)
-          await t.$(ACT).dblclick()
+          await t.dbl(t.$(ACT))
           await t.tick(80)
           t.eq(await num(t, "slow-n"), "1", "두 번 눌러도 한 번")
           t.eq(await t.rect(ACT), a, "주 단추 상자")
@@ -750,7 +750,7 @@ export default [
       ) => {
         await t.open()
         await open(t, "pending-app")
-        await t.$(ACT).dblclick()
+        await t.dbl(t.$(ACT))
         t.eq(await num(t, "pending-n"), "1", "한 번")
         await t.page.keyboard.press("Escape")
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()

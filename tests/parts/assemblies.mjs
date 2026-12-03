@@ -362,7 +362,7 @@ export default [
             "조건이 실림"
           )
           const dl = t.page.waitForEvent("download")
-          await t.page.locator(a).dblclick()
+          await t.dbl(t.page.locator(a))
           await dl
           await t.page.locator('[data-slot="toast"]').first().waitFor()
           t.eq(

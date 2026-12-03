@@ -482,7 +482,7 @@ export default {
         await input(t, "manual").fill("감귤")
         await t.wait(1000)
         t.eq(await log(t, "manual"), "", "0회")
-        await go(t, "manual").dblclick()
+        await t.dbl(go(t, "manual"))
         t.eq(await log(t, "manual"), "「감귤」", "1회")
         await input(t, "manual").fill("박스")
         await input(t, "manual").press("Enter")

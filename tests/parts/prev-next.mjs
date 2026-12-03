@@ -55,7 +55,7 @@ export default {
       },
     "빠르게 두 번 — 끝에서 멈춤(13으로 부르지 않음)": async (t) => {
       await t.open()
-      await btn(t, "end", "다음").dblclick()
+      await t.dbl(btn(t, "end", "다음"))
       t.eq(await of(t, "end"), "12 / 12", "끝")
     },
     "읽기 — nav 「항목 이동」 · 단추 「이전」 「다음」 · 가운데 글은 status가 아님":

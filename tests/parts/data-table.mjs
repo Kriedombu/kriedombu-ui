@@ -374,7 +374,7 @@ export default [
             await t.page.locator(`${W("live")} [data-pay="${id}"]`).click()
             const dlg = t.page.locator('[data-slot="confirm-dialog"]')
             await dlg.waitFor()
-            await dlg.getByRole("button", { name: "입금 확인" }).dblclick()
+            await t.dbl(dlg.getByRole("button", { name: "입금 확인" }))
             await dlg.waitFor({ state: "detached" })
             await t.page.waitForFunction(
               (n) => document.activeElement?.getAttribute("aria-label") === n,
@@ -480,7 +480,7 @@ export default [
           // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
           await t.page.locator(trig).click()
           await at("메뉴 6", menu.waitFor())
-          await t.page.getByRole("menuitem", { name: "복제" }).dblclick()
+          await t.dbl(t.page.getByRole("menuitem", { name: "복제" }))
           await t.wait(400)
           t.eq(await t.$("@acts").textContent(), "2", "onAction 수")
           // 삭제 — 메뉴가 닫힌 뒤 창(겹치지 않음) · 취소하면 ⋯로

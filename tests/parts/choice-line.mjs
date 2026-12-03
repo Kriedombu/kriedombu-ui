@@ -528,7 +528,7 @@ const filterChips = {
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
       // 견본 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 초점(두 그림 틀 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
       await t.openHeld()
-      await t.$(x("slow", 0)).dblclick()
+      await t.dbl(t.$(x("slow", 0)))
       await t.$(x("slow", 0)).click()
       t.eq(await t.$("@slow-count").textContent(), "1", "한 번")
       await t.tick(600)

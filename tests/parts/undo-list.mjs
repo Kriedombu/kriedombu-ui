@@ -22,7 +22,7 @@ export default [
           await t.open()
           await hydrated(t, del("list", "친환경 완충재"))
           const y = (await t.rect(item("list", 1))).y
-          await t.page.locator(del("list", "친환경 완충재")).dblclick()
+          await t.dbl(t.page.locator(del("list", "친환경 완충재")))
           await t.page.locator(undoBtn("list", "친환경 완충재")).waitFor()
           t.eq((await t.rect(item("list", 1))).y, y, "그 자리")
           t.eq(
@@ -67,7 +67,7 @@ export default [
           await t.page.locator(del("list", "친환경 완충재")).click()
           // 0.5초 안의 누름은 삭제의 두 번째 누름으로 버린다
           await t.tick(600)
-          await t.page.locator(undoBtn("list", "친환경 완충재")).dblclick()
+          await t.dbl(t.page.locator(undoBtn("list", "친환경 완충재")))
           await t.page.locator(del("list", "친환경 완충재")).waitFor()
           t.eq(await t.$("@list-undone").textContent(), "u1", "onUndo 한 번")
           t.eq(

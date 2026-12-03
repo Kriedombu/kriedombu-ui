@@ -257,7 +257,7 @@ export default [
             await b.focus()
             await t.page.keyboard.press("Enter")
             await t.page.keyboard.press("Enter")
-          } else await b.dblclick()
+          } else await t.dbl(b)
           await t.wait(150)
           t.eq(await t.$(`@${id}-all`).textContent(), "1", `${n} 한 번`)
           t.eq(await names(t, id), [], `${n} 비움`)
@@ -273,7 +273,7 @@ export default [
       },
       "빠르게 두 번 눌러도 누른 줄만 — 밀려 올라온 줄은 그대로": async (t) => {
         await t.open()
-        await btn(t, "rej", 0).dblclick()
+        await t.dbl(btn(t, "rej", 0))
         await t.wait(200)
         t.eq(await t.$("@rej-log").textContent(), "cb0", "한 줄만")
         await t.wait(600)

@@ -211,7 +211,7 @@ export default [
       ) => {
         await t.open()
         const dl = t.page.waitForEvent("download")
-        await t.$("@download").dblclick()
+        await t.dbl(t.$("@download"))
         const name = (await dl).suggestedFilename().normalize("NFC")
         t.ok(/^상품-\d+\.svg$/.test(name), `이름 ${name}`)
         t.eq(await t.$("@starts").textContent(), "1", "시작 알림 한 번")

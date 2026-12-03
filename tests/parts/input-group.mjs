@@ -143,7 +143,7 @@ export default {
         await b.click({ force: true })
         t.eq(await t.$("@runs").textContent(), "1", "한 번만")
         await t.wait(1000)
-        await b.dblclick()
+        await t.dbl(b)
         t.eq(await t.$("@runs").textContent(), "2", "두 번 눌러도 한 번")
         t.ok(!(await active(control(t, "btn"))), "입력으로 튀지 않음")
       },

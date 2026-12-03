@@ -462,6 +462,50 @@ const watchClock = (page) => {
   }
 }
 
+/**
+ * 빠르게 두 번 누름(더블클릭 — 둘째 누름은 clickCount 2) · 둘째 누름은 그 요소가 움직임을 마친 자리로.
+ * Playwright dblclick은 첫 누름의 자리에 두 번 누른다 — 두 누름 사이 실제 시간이 기계 빠르기를 따라(맥 몇 ms · 부하 걸린 리눅스 300-1,000ms)
+ * 그 사이 첫 누름이 건 움직임(81 접기 단추가 폭 전환 200ms를 따라 옮겨 감)이 진행되면 둘째 누름이 옆 것(이동 경로 ol)에 닿았다
+ * (2026-12-03 스팀덱 side-nav/동1 · 맥 Docker 리눅스 CPU 1 · 동시 4에서 12번 중 3번). 움직이는 중의 자리를 읽어 누르는 것도 읽고 누르는 사이에
+ * 더 움직여 빗나간다(같은 조건 12번 중 9번). 그래서 첫 누름 뒤 문서의 CSS 전환을 끝 값으로 보내고(Web Animations finish — 무한 반복인
+ * keyframes는 건드리지 않음) 그 자리를 누른다 — 기계 빠르기와 상관없이 두 누름이 같은 요소에 간다.
+ * 누를 수 있을 때까지는 dblclick과 같이 기다린다(trial). 요소가 사라졌거나 상자가 비면 첫 자리에. 늦음 주입: DOUBLE_GAP=ms(두 누름 사이)
+ */
+export async function pressTwice(page, locator, { force = false } = {}) {
+  await locator.click({ trial: true, force, timeout: WAIT_MS })
+  const h = await locator.elementHandle({ timeout: WAIT_MS })
+  const at = () =>
+    h
+      .evaluate((e) => {
+        if (!e.isConnected) return null
+        const r = e.getBoundingClientRect()
+        return r.width && r.height
+          ? [r.x + r.width / 2, r.y + r.height / 2]
+          : null
+      })
+      .catch(() => null)
+  const first = await at()
+  if (!first) throw new Error("두 번 누름 — 누를 요소의 상자가 없음")
+  const press = async ([x, y], clickCount) => {
+    await page.mouse.move(x, y)
+    await page.mouse.down({ clickCount })
+    await page.mouse.up({ clickCount })
+  }
+  await press(first, 1)
+  const gap = Number(process.env.DOUBLE_GAP ?? 0)
+  if (gap) await new Promise((r) => setTimeout(r, gap))
+  await page
+    .evaluate(() => {
+      // 첫 누름이 바꾼 꼴의 전환을 지금 만든다(스타일 계산) — 그리고 끝 값으로
+      document.documentElement.getBoundingClientRect()
+      for (const a of document.getAnimations())
+        if (a instanceof CSSTransition && a.playState === "running") a.finish()
+    })
+    .catch(() => {})
+  await press((await at()) ?? first, 2)
+  await h.dispose().catch(() => {})
+}
+
 /** 그 요소에 글을 한 자씩 친다 — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled). 판정 표 「침」 */
 export async function typeInto(page, locator, text) {
   await focusSettled(page)
@@ -564,6 +608,8 @@ export function tools({ page, engine, base, slug, path }) {
     eq,
     near,
     box,
+    /** 빠르게 두 번 누름 — 둘째 누름은 요소의 지금 자리로(pressTwice · check:test-waits ⑯) */
+    dbl: (locator, o) => pressTwice(page, locator, o),
     /** 초점 있는 요소에 글을 친다(keyboard.type) — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled · check:test-waits ⑭) */
     type: async (text, opts) => {
       await focusSettled(page)

@@ -211,9 +211,9 @@ export default [
         },
       "두 번 누름이 다음 줄까지 제거하지 않음": async (t) => {
         await t.open()
-        await t.page
-          .locator(`${item("box")} [data-slot="sticky-bar-remove"]`)
-          .dblclick()
+        await t.dbl(
+          t.page.locator(`${item("box")} [data-slot="sticky-bar-remove"]`)
+        )
         await t.wait(200)
         t.eq(
           await t.page.locator(`${BAR} [data-slot="sticky-bar-item"]`).count(),
@@ -268,7 +268,7 @@ export default [
           await t.openHeld()
           const a = await t.rect("@cart")
           const q = await t.rect("@quote")
-          await t.$("@quote").dblclick()
+          await t.dbl(t.$("@quote"))
           await t.tick(80)
           t.eq(await num(t, "sent"), "1", "한 번")
           t.eq(

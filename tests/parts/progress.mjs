@@ -485,7 +485,7 @@ export default [
           const b = t.$('[data-testid="busy"] button')
           t.eq((await b.innerText()).trim().split("\n")[0], "중단", "글")
           const w = (await t.rect('[data-testid="busy"] button')).w
-          await b.dblclick()
+          await t.dbl(b)
           await b.click({ force: true })
           t.eq(await t.$("@aborts").textContent(), "1", "한 번")
           t.ok(/중단하는 중/.test(await b.ariaSnapshot()), "중단하는 중")

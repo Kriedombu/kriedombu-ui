@@ -201,7 +201,7 @@ export default [
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
-        await t.$("@submit").dblclick()
+        await t.dbl(t.$("@submit"))
         await t.wait(150)
         t.eq(await active(t), "summary", "다시 초점")
         t.eq(await t.page.locator(SUM).count(), 1, "하나")

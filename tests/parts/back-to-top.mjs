@@ -200,7 +200,7 @@ export default {
     ),
     "두 번 빠르게 — 맨 위 · 초점은 본문": async (t) => {
       await down(t)
-      await t.$(BTN).dblclick()
+      await t.dbl(t.$(BTN))
       t.eq(await top(t), 0, "맨 위")
       t.ok(await mainFocused(t), "초점")
     },

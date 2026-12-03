@@ -39,6 +39,9 @@
 //   ⑮ (떠남 경고 — 닫기 경로) runBeforeUnload(page.close({ runBeforeUnload: true }))를 씀 — 리눅스 웹킷은 이 닫기 경로에서 beforeunload 경고 없이
 //      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 줄을 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
 //      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 잰다(61 · 59 시험과 같은 길)
+//   ⑯ (빠르게 두 번 — 자리) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 누름의 자리에 두 번 누른다. 두 누름 사이 실제 시간이 기계 빠르기를
+//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 누름이 건 움직임(81 접기 단추의 폭 전환)에 둘째 누름이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
+//      두 번 누름은 t.dbl · pressTwice(tests/lib.mjs — 둘째 누름은 요소의 지금 자리로)로만
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -717,6 +720,25 @@ for (const file of files) {
       )
     })
 }
+// ⑯ 날 두 번 누름 — tests/lib.mjs 밖의 .dblclick(를 쓰면 빨강(머리글 ⑯)
+for (const file of files) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((l, i) => {
+      if (/^\s*(\/\/|\*)/.test(l) || !/\.dblclick\(/.test(l)) return
+      bad.push(
+        `${rel}:${i + 1} ⑯ 날 dblclick — 첫 누름의 자리에 두 번 눌러, 그 사이 움직임이 끝나면 옆 것을 누른다(t.dbl · pressTwice — 둘째 누름은 요소의 지금 자리로)`
+      )
+    })
+}
+const dblCalls = files.reduce(
+  (n, f) =>
+    n +
+    (readFileSync(f, "utf8").match(/\bt\.dbl\(|\bpressTwice\(/g)?.length ?? 0),
+  0
+)
 const typeCalls = files.reduce(
   (n, f) =>
     n +
@@ -779,5 +801,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

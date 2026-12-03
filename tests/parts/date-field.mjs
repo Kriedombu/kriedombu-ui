@@ -601,7 +601,7 @@ export default {
         await t.page.mouse.click(b.x + 12, b.y + 12)
         await closed(t)
         t.eq(await panel(t).count(), 0, "두 번째 누름에 닫힘")
-        await trigger(t, "cal").dblclick({ force: true })
+        await t.dbl(trigger(t, "cal"), { force: true })
         await t.wait(400)
         t.ok((await panel(t).count()) <= 1, "많아야 하나")
         if (!(await panel(t).count())) await open(t, "cal")
