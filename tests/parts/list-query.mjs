@@ -270,7 +270,8 @@ export default {
           )
           await q(t).fill("커피")
           await t.$("@submit").click()
-          await t.page.waitForURL(/q=/)
+          // 처음 주소에 이미 q=old — 보낸 뒤의 주소(검색어가 바뀐 것)를 기다린다(guardPage · ⑳)
+          await t.page.waitForURL((u) => u.searchParams.get("q") === "커피")
           const s = search(t)
           t.eq(
             [s.get("status"), s.get("sort"), s.get("q"), s.has("page")],

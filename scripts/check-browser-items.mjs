@@ -28,6 +28,7 @@ import {
   WAIT_MS,
   launchOpts,
   openReady,
+  setViewport,
 } from "../tests/lib.mjs"
 
 const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
@@ -245,7 +246,7 @@ try {
             if (await open(page, server.base, p)) {
               for (const d of ["compact", "regular", "roomy"])
                 for (const w of [320, 360, 768, 1280]) {
-                  await page.setViewportSize({ width: w, height: 900 })
+                  await setViewport(page, { width: w, height: 900 })
                   await page.evaluate((density) => {
                     for (const el of [
                       document.documentElement,

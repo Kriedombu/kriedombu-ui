@@ -22,6 +22,7 @@ import {
   focusSettled,
   hydratedPage,
   pressTwice,
+  setViewport,
   typeInto,
 } from "./lib.mjs"
 
@@ -236,7 +237,7 @@ async function act(t, step) {
   if ("막대" in step) return t.toastTick(step.막대)
   if ("움직임쥠" in step) return loc(step.움직임쥠).evaluate(holdMotion)
   if ("움직임놓음" in step) return loc(step.움직임놓음).evaluate(freeMotion)
-  if ("폭" in step) return page.setViewportSize({ width: step.폭, height: 900 })
+  if ("폭" in step) return setViewport(page, { width: step.폭, height: 900 })
   if ("기다림" in step)
     return loc(step.기다림).waitFor({ state: "visible", timeout: WAIT_MS })
   if ("사라짐" in step)

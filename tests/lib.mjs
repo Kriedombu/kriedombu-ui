@@ -51,6 +51,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
  * - LATE_JS=ms: 앱 스크립트 응답을 ms 늦게 — 붙기가 늦음(injectLate). 쪽을 연 뒤 붙기를 기다리지 않은 시험이 빨강
  * - LATE_REVEAL=ms: 스트리밍 Suspense 경계의 드러냄을 ms 늦게(injectLate). 붙은 표시만 보고 드러냄을 기다리지 않은 배치 단언이 빨강
+ * - LATE_RENDER=ms: MessageChannel 일감(React의 다시 그림)을 ms 늦게(injectLate). 폭을 바꾸고 몇 ms 뒤 읽는 꼴이 빨강
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -121,6 +122,32 @@ export const injectLate = async (ctx) => {
       window.requestAnimationFrame = (fn) =>
         isReveal(fn) ? real(() => raf(fn), late) : raf(fn)
     }, reveal)
+  // LATE_RENDER=ms: MessageChannel 일감(React 스케줄러가 상태 바뀜을 그리는 일감)을 ms 늦게 — 느린 기계에서 ResizeObserver가 건 다시 그림이 늦음.
+  // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「폭을 바꾸고 몇 ms 뒤 읽기」가 빨강(2026-12-04 스팀덱 screen-7 상태 warn)
+  const render = Number(process.env.LATE_RENDER ?? 0)
+  if (render)
+    await ctx.addInitScript((late) => {
+      const Real = window.MessageChannel
+      const real = window.setTimeout.bind(window)
+      window.MessageChannel = class extends Real {
+        constructor() {
+          super()
+          const port = this.port1
+          let fn = null
+          Object.defineProperty(port, "onmessage", {
+            configurable: true,
+            get: () => fn,
+            set: (f) => {
+              fn = f
+              MessagePort.prototype.__lookupSetter__("onmessage").call(
+                port,
+                f ? (e) => real(() => f.call(port, e), late) : null
+              )
+            },
+          })
+        }
+      }
+    }, render)
   // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
   // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
   const io = Number(process.env.LATE_IO ?? 0)
@@ -481,6 +508,109 @@ export async function openReady(
   else await wait
   return res
 }
+/**
+ * 폭을 바꾼 뒤 크기가 멈출 때까지 — 부품이 ResizeObserver로 잰 폭을 상태에 넣고(차트 useBox · ButtonGroup · SplitPane …) React가 다시 그린다.
+ * 그 그림은 ResizeObserver 알림(그림 갱신 단계) 뒤 React 스케줄러의 일감(MessageChannel)에서 나와, 느린 기계에서는 「바꾼 뒤 120ms」 안에 오지 않는다
+ * (2026-12-04 스팀덱 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 폭 331). 바퀴마다 ① 내 MessageChannel 일감 하나(부품 알림이 건
+ * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 그림 틀 둘(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 바퀴 동안 크기 알림이 없으면 끝.
+ * 관찰자는 문서 · [data-slot] · svg(만든 차례로 알림 — 부품의 관찰자가 먼저 돎). 시각을 세지 않는다(상한 o.timeout에서 이름 있는 빨강)
+ */
+export function sizeSettledInPage(o) {
+  const B = globalThis.__pwClock?.builtins
+  const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
+  const now = () => (B?.Date ?? Date).now()
+  const end = now() + o.timeout
+  let changed = 0
+  const ro = new ResizeObserver((es) => {
+    changed += es.length
+  })
+  for (const el of [
+    document.documentElement,
+    ...document.querySelectorAll("[data-slot], svg"),
+  ])
+    ro.observe(el)
+  const task = () =>
+    new Promise((r) => {
+      const c = new MessageChannel()
+      c.port1.onmessage = () => {
+        c.port1.close()
+        r()
+      }
+      c.port2.postMessage(null)
+    })
+  const frame = () => new Promise((r) => raf(() => r()))
+  return (async () => {
+    try {
+      for (let first = true; ; first = false) {
+        const before = changed
+        await task()
+        await frame()
+        await frame()
+        if (!first && changed === before) return
+        if (now() > end)
+          throw new Error(`폭을 바꾼 뒤 크기가 ${o.timeout}ms 동안 멈추지 않는다`)
+      }
+    } finally {
+      ro.disconnect()
+    }
+  })()
+}
+/** 폭을 바꾼 뒤 크기가 멈출 때까지(sizeSettledInPage) */
+export const resizeSettled = (page, timeout = WAIT_MS) =>
+  page.evaluate(sizeSettledInPage, { timeout })
+/** 폭을 바꾸고 크기가 멈출 때까지 — 시험기(scripts)의 쪽은 이것으로(check:test-waits ⑲). 시험의 t.page는 guardPage가 감쌌다 */
+export async function setViewport(page, size) {
+  await page.setViewportSize(size)
+  await resizeSettled(page)
+}
+/**
+ * 시험 쪽의 두 기다림을 감싼다(tools가 부름 · check:test-waits ⑲ · ⑳)
+ * - setViewportSize: 바꾼 뒤 크기가 멈출 때까지(resizeSettled) — 「폭을 바꾸고 몇 ms 뒤 한 번 읽기」 대신
+ * - waitForURL: 쪽을 연(goto · reload) 뒤 주 틀이 한 번도 옮기지 않았는데 지금 주소가 이미 맞으면 빨강 — Playwright waitForURL은 지금 주소가 맞으면 곧바로 돌아온다(playwright-core frame.waitForURL:
+ *   urlMatches(this.url()) → waitForLoadState). 보내기 · 누름 뒤 그 기다림은 아무것도 재지 않아 옛 주소를 읽는다
+ *   (2026-12-04 스팀덱 webkit list-query UC-101-13 — 처음 주소에 q=old가 있어 /q=/가 곧바로 맞음). 바뀐 값을 고르는 식으로 기다린다
+ */
+/** 「지금 맞는가」만 묻는 상한 — 기다림이 아니다(맞지 않으면 곧바로 끝남) */
+const NOW_MS = 1
+export function guardPage(page) {
+  if (page.__kuiGuard) return page
+  page.__kuiGuard = true
+  const rawSize = page.setViewportSize.bind(page)
+  page.setViewportSize = async (size) => {
+    await rawSize(size)
+    await resizeSettled(page)
+  }
+  // 쪽을 연(goto · reload) 뒤 주 틀의 이동 수 — 아직 한 번도 옮기지 않았는데 기다릴 주소가 이미 맞으면 그 기다림은 빈 것
+  page.__kuiNav = 0
+  page.__kuiBase = 0
+  page.on("framenavigated", (f) => {
+    if (f === page.mainFrame()) page.__kuiNav++
+  })
+  for (const name of ["goto", "reload"]) {
+    const raw = page[name].bind(page)
+    page[name] = async (...a) => {
+      const r = await raw(...a)
+      page.__kuiBase = page.__kuiNav
+      return r
+    }
+  }
+  const rawUrl = page.waitForURL.bind(page)
+  page.waitForURL = async (url, opts = {}) => {
+    if (page.__kuiNav === page.__kuiBase) {
+      // 지금 주소가 맞는지 — Playwright의 맞춤(glob · 정규식 · 함수)을 그대로 쓴다: 맞으면 곧바로 돌아오고, 아니면 1ms에 끝남
+      const already = await rawUrl(url, { timeout: NOW_MS, waitUntil: "commit" }).then(
+        () => true,
+        () => false
+      )
+      if (already)
+        throw new Fail(
+          `waitForURL(${String(url)}) — 쪽을 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 재지 않는다(바뀐 값을 고르는 식으로)`
+        )
+    }
+    return rawUrl(url, opts)
+  }
+  return page
+}
 /** 붙은 뒤 + 그 요소가 React 것일 때까지(붙은 뒤 늦게 그려지는 요소 — 창 안 · 옮겨 간 화면) */
 export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
   await hydratedPage(page, timeout)
@@ -676,6 +806,7 @@ const tickToastsInPage = ([sel, ms]) => {
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   watchClock(page)
+  guardPage(page)
   const at = path ?? `/parts/${slug}`
   const open = async (query = {}) => {
     // 화면 주소에 이미 있는 값은 query가 덮는다

@@ -14,7 +14,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
-import { openReady } from "../tests/lib.mjs"
+import { openReady, setViewport } from "../tests/lib.mjs"
 
 /** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
 const TRY_MS = 1500
@@ -146,7 +146,7 @@ try {
       if (mode === "light") {
         for (const d of DENSITIES)
           for (const w of [320, 360, 768, 1280]) {
-            await page.setViewportSize({ width: w, height: 900 })
+            await setViewport(page, { width: w, height: 900 })
             await set("web", d)
             await page.waitForTimeout(120)
             const m = await page.evaluate(() => {
@@ -201,7 +201,7 @@ try {
                 `${slug} ${w}px ${d} — 세로 가운데 1px 넘음 ${m.row}`
               )
           }
-        await page.setViewportSize({ width: 1280, height: 900 })
+        await setViewport(page, { width: 1280, height: 900 })
         await set("web", "compact")
         // ④ 올림 크기 변화 · ⑥ 24
         const btns = page.locator(

@@ -87,7 +87,7 @@
     "tests/parts/truncate.mjs": 2,
     "tests/parts/undo-list.mjs": 4,
     "tests/parts/value-compare.mjs": 1,
-    "tests/screens/_lib.mjs": 4,
+    "tests/screens/_lib.mjs": 3,
     "tests/screens/create-r.mjs": 1,
     "tests/screens/detail-r.mjs": 1,
     "tests/screens/frame-1b.mjs": 2,
