@@ -316,6 +316,49 @@ export const foldMotion = (page, sel, at = 75) =>
     [sel, at]
   )
 
+/**
+ * 전환 붙잡기 — 쪽 안에서 steps를 차례로 누르고(element.click) 누를 때마다 새로 생긴 target(과 그 가상 요소)의 prop 전환을 길이의 at 몫(0-1) 지점에 둔다.
+ * 「누른 뒤 몇 틀 지나 읽은 값」을 고정 여유와 견주면 누름 · 틀 · 읽기 사이의 실제 시간만큼 더 가 있어 부하에서 한도를 넘는다
+ * (79 stepper 늦음 주입 「이전 — 줄어드는 중」 · 여유 0.01 = 60초 전환의 0.6초 · 크로미움 동시 4에서 빨강 2026-12-04).
+ * 모두 한 일감 안에서 돈다 — 그동안 문서 시계가 가지 않아 앞 전환은 둔 지점 그대로이고, 다음 누름의 새 전환은 그 값에서 시작한다
+ * (CSS Transitions — 바뀌기 전 값 = 지금 움직임의 값). 앞 전환을 멈춰(pause) 두면 파이어폭스는 되돌아가는 전환을 0에서 시작했다(10번에 4 · 2026-12-04) —
+ * 그래서 마지막 전환만 멈춰 둔다(그 뒤 시험이 읽는 값이 실제 시간에 흔들리지 않게).
+ * 돌려줌: 단계마다 { n: 새 전환 수, value: 둔 지점의 계산값(getComputedStyle(target, pseudo)[prop]) }
+ */
+export const holdTransition = (page, { target, prop, pseudo = null, steps }) =>
+  page.evaluate(
+    async ([tg, pr, ps, list]) => {
+      const el = document.querySelector(tg)
+      const style = () => getComputedStyle(el, ps)
+      const out = []
+      for (const [i, { press, at }] of list.entries()) {
+        const before = new Set(document.getAnimations())
+        document.querySelector(press).click()
+        // 누름의 화면 갱신(React의 동기 갱신은 마이크로태스크)을 기다리고 스타일을 계산시킨다 — 전환은 스타일 계산에서 생긴다
+        let xs = []
+        for (let k = 0; k < 5 && !xs.length; k++) {
+          await Promise.resolve()
+          void style()[pr]
+          xs = document
+            .getAnimations()
+            .filter(
+              (a) =>
+                !before.has(a) &&
+                a.transitionProperty === pr &&
+                a.effect?.target === el
+            )
+        }
+        for (const a of xs) {
+          if (i === list.length - 1) a.pause()
+          a.currentTime = a.effect.getComputedTiming().duration * at
+        }
+        out.push({ n: xs.length, value: style()[pr] })
+      }
+      return out
+    },
+    [target, prop, pseudo, steps]
+  )
+
 /** 펼침 묶음 한 칸의 움직임이 끝날 때까지(data-moving이 빠지고 칸 안에 도는 움직임이 없을 때) — 그 뒤의 높이 · open */
 export const foldSettled = async (page, sel) => {
   await page.waitForFunction(

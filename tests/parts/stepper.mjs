@@ -1,6 +1,6 @@
 // 79 Stepper — 명세 60의 시험 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
-import { WAIT_MS, ease, motionS } from "../lib.mjs"
+import { WAIT_MS, ease, holdTransition, motionS } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -253,6 +253,8 @@ export default {
         "Tab"
       )
       // 뜨고 닫히는 것을 조건으로 기다린다 — 3초 한도는 부하의 파이어폭스에서 시각에 매였다(재현 못 함 · 추정)
+      // Esc 뒤 「닫힘」을 30초 기다려도 안 닫히던 흔들림(크로미움 부하 40벌에 1)은 시험이 아니라 풍선 탓 — focus()와 Tab의 두 초점이 미뤄 둔 열기 둘 중
+      // 늦은 것이 Esc 뒤 다시 열었다. 닫힘이 미뤄 둔 열기를 지우게 고침(D10 ⑤ · tooltip 「뜨기 전에 닫음」이 늦음 주입으로 잰다)
       await t.page.waitForSelector('[role="tooltip"]')
       await t.page.keyboard.press("Escape")
       await t.page.waitForSelector('[role="tooltip"]', { state: "detached" })
@@ -309,14 +311,23 @@ export default {
       await slowBar(t)
       await t.open()
       t.eq(await fillNow(t, 4), 0, "처음 — 빔")
-      await t.$("@next").click()
-      await t.frames(5)
-      const up = await fillNow(t, 4)
+      // 움직임 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 몫 지점에 둬 읽는다. 예전에는 몇 틀 뒤 읽은 「늘어남」과 「줄어듦」을
+      // 여유 0.01로 견줬는데 두 누름 사이의 실제 시간만큼 더 차 있어 부하(크로미움 동시 4)에서 빨강이었다(0.029 · 2026-12-04 — tests/lib.mjs holdTransition)
+      const [next, prev] = await holdTransition(t.page, {
+        target: '[data-testid="move"] > li:nth-child(4) .kui-step-bar',
+        pseudo: "::after",
+        prop: "scale",
+        // 늘어남은 5% 지점 · 줄어듦은 그 값에서 시작해 제 길이의 가운데
+        steps: [
+          { press: '[data-testid="next"]', at: 0.05 },
+          { press: '[data-testid="prev"]', at: 0.5 },
+        ],
+      })
+      t.eq([next.n, prev.n], [1, 1], "누를 때마다 전환 하나")
+      const up = parseFloat(next.value)
       t.ok(up > 0 && up < 1, `다음 — 늘어나는 중(${up})`)
-      await t.$("@prev").click()
-      await t.frames(5)
       const down = await fillNow(t, 4)
-      t.ok(down > 0 && down < up + 0.01, `이전 — 줄어드는 중(${down})`)
+      t.ok(down > 0 && down < up, `이전 — 줄어드는 중(${down} < ${up})`)
     },
     "움직임 줄이기 — 채움이 바로(W2 D2 79)": Object.assign(
       async (t) => {
