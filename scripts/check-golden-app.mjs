@@ -9,7 +9,10 @@
 //     → next build 0이어야 한다. 견본 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 황금 페이지를 옮겨 쓴 첫날 모습)
 // 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
 // 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(황금 페이지 파일을 읽을 폴더 — 위반 주입 시험용 · 기본 묶음의 dist/golden)
-//       SRC_ROOT(① 원본 자리 — 위반 주입 시험용 · 기본 components)
+//       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 시험용 · 기본 components)
+//  ③ (D10 ⑥ 다시 재기 — 103-02 두 번 받음) 경계 안 부품은 늦게 붙어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
+//     새 주소를 곧바로 그려 경로 효과가 부품의 듣기보다 먼저 온다. next/navigation을 부르며 popstate를 듣는 원본은 효과에서 popstateNow()로
+//     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
 import { spawnSync } from "node:child_process"
 import {
   existsSync,
@@ -53,6 +56,22 @@ for (const f of walk(SRC_ROOT)) {
   if (!hookDoc)
     fail(
       `${path.relative(REPO, f)} — useSearchParams를 부르는데 제 Suspense 경계가 없다(훅이면 내보낸 훅 JSDoc에 Suspense를 적는다)`
+    )
+}
+
+// ③ Next 라우터 곁의 popstate 듣기 — popstateNow()로 두 순서를 받음
+let poppers = 0
+for (const f of walk(SRC_ROOT)) {
+  const code = readFileSync(f, "utf8").replace(
+    /\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
+    ""
+  )
+  if (!/from\s+["']next\/navigation["']/.test(code)) continue
+  if (!/addEventListener\s*\(\s*["'`]popstate["'`]/.test(code)) continue
+  poppers++
+  if (!/\bpopstateNow\s*\(/.test(code))
+    fail(
+      `${path.relative(REPO, f)} — Next 라우터 곁에서 popstate를 듣는데 popstateNow()를 보지 않는다(크로뮴은 붙은 순서 — 늦게 붙으면 경로 효과가 듣기보다 먼저 온다 · components/next/popstate.ts)`
     )
 }
 
@@ -201,5 +220,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · next build 0(페이지 ${built.pages} · 셸 틀 ${built.frames})`
+  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · next build 0(페이지 ${built.pages} · 셸 틀 ${built.frames})`
 )
