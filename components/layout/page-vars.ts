@@ -7,6 +7,7 @@
 // 지우면(막대가 사라지면) 기본값(CSS의 4rem · 0px)으로 돌아간다
 // 머리글 · 아래 막대가 있는 동안 키보드 초점이 그 뒤에 가리면 문서를 민다(108 — 웹킷 보정)
 import { useEffect, type RefObject } from "react"
+import { observeSize } from "../core/observe-size.ts"
 
 export type PageVar = "--kui-header-h" | "--kui-float-h" | "--kui-top-h"
 
@@ -107,11 +108,10 @@ export function usePageVar(
       console.warn(
         "kriedombu-ui: --kui-float-h를 적는 막대가 둘 이상입니다 — 큰 값만 씁니다(05 40-37)"
       )
-    const ro = new ResizeObserver(measure)
-    ro.observe(el, { box: "border-box" })
+    const stop = observeSize(el, measure, { box: "border-box" })
     const unwatch = name === "--kui-top-h" ? null : watchFocus()
     return () => {
-      ro.disconnect()
+      stop()
       map.delete(me)
       write(name)
       unwatch?.()

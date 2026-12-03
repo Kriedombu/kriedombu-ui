@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Tooltip } from "../overlay/Tooltip.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type TruncateProps = DomProps & {
   children: string
@@ -39,11 +40,10 @@ export function Truncate({
           el.scrollHeight > el.clientHeight + 1
       )
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     // 글꼴이 늦게 와도 다시 잰다
     void document.fonts?.ready.then(measure)
-    return () => ro.disconnect()
+    return stop
   }, [children, lines])
   const tip = title === null ? null : (title ?? children)
   const hasTip = cut && tip !== null

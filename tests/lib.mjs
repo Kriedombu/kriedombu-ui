@@ -51,6 +51,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
  * - LATE_JS=ms: 앱 스크립트 응답을 ms 늦게 — 붙기가 늦음(injectLate). 쪽을 연 뒤 붙기를 기다리지 않은 시험이 빨강
  * - LATE_REVEAL=ms: 스트리밍 Suspense 경계의 드러냄을 ms 늦게(injectLate). 붙은 표시만 보고 드러냄을 기다리지 않은 배치 단언이 빨강
+ * - RO_SYNC=1: 크기 감시 콜백이 관찰 중인 크기를 그 자리에서 바꾸면 console.error(injectLate). 콜백 안에서 배치를 바꾸는 부품이 빨강
  * - LATE_RENDER=ms: MessageChannel 일감(React의 다시 그림)을 ms 늦게(injectLate). 폭을 바꾸고 몇 ms 뒤 읽는 꼴이 빨강
  */
 export const launchOpts = (engine) => ({
@@ -139,15 +140,56 @@ export const injectLate = async (ctx) => {
             get: () => fn,
             set: (f) => {
               fn = f
-              MessagePort.prototype.__lookupSetter__("onmessage").call(
-                port,
-                f ? (e) => real(() => f.call(port, e), late) : null
-              )
+              MessagePort.prototype
+                .__lookupSetter__("onmessage")
+                .call(port, f ? (e) => real(() => f.call(port, e), late) : null)
             },
           })
         }
       }
     }, render)
+  // RO_SYNC=1: 크기 감시(ResizeObserver) 콜백이 끝났을 때 관찰 중인 요소의 크기가 콜백 앞과 다르면 console.error — 콜백이 그 자리에서
+  // (같은 그림 안) 배치를 바꿔 알림이 남는 꼴을 기계 빠르기와 상관없이 잡는다. 느린 리눅스 웹킷에서는 이것이 「ResizeObserver loop completed
+  // with undelivered notifications」로 나왔다(2026-12-04 스팀덱 form-dialog UC-57-14 · 15번 중 13번)
+  if (process.env.RO_SYNC)
+    await ctx.addInitScript(() => {
+      const Real = window.ResizeObserver
+      const watched = new Set()
+      const size = (el) => {
+        if (el instanceof HTMLElement)
+          return `${el.offsetWidth}x${el.offsetHeight}`
+        const r = el.getBoundingClientRect()
+        return `${Math.round(r.width)}x${Math.round(r.height)}`
+      }
+      const name = (el) =>
+        el === document.documentElement
+          ? "html"
+          : (el.getAttribute?.("data-slot") ??
+            (el.getAttribute?.("class") ?? el.tagName.toLowerCase()).split(
+              " "
+            )[0])
+      window.ResizeObserver = class extends Real {
+        constructor(cb) {
+          super((entries, obs) => {
+            const before = [...watched]
+              .filter((el) => el.isConnected)
+              .map((el) => [el, size(el)])
+            cb(entries, obs)
+            for (const [el, was] of before) {
+              const now = el.isConnected ? size(el) : was
+              if (now !== was)
+                console.error(
+                  `ResizeObserver 콜백이 관찰 중인 크기를 그 자리에서 바꿈 — ${entries.map((e) => name(e.target)).join(",")}의 콜백 → ${name(el)} ${was} → ${now}`
+                )
+            }
+          })
+        }
+        observe(el, opts) {
+          watched.add(el)
+          super.observe(el, opts)
+        }
+      }
+    })
   // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
   // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
   const io = Number(process.env.LATE_IO ?? 0)
@@ -548,7 +590,9 @@ export function sizeSettledInPage(o) {
         await frame()
         if (!first && changed === before) return
         if (now() > end)
-          throw new Error(`폭을 바꾼 뒤 크기가 ${o.timeout}ms 동안 멈추지 않는다`)
+          throw new Error(
+            `폭을 바꾼 뒤 크기가 ${o.timeout}ms 동안 멈추지 않는다`
+          )
       }
     } finally {
       ro.disconnect()
@@ -598,7 +642,10 @@ export function guardPage(page) {
   page.waitForURL = async (url, opts = {}) => {
     if (page.__kuiNav === page.__kuiBase) {
       // 지금 주소가 맞는지 — Playwright의 맞춤(glob · 정규식 · 함수)을 그대로 쓴다: 맞으면 곧바로 돌아오고, 아니면 1ms에 끝남
-      const already = await rawUrl(url, { timeout: NOW_MS, waitUntil: "commit" }).then(
+      const already = await rawUrl(url, {
+        timeout: NOW_MS,
+        waitUntil: "commit",
+      }).then(
         () => true,
         () => false
       )

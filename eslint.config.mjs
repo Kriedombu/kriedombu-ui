@@ -102,6 +102,37 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // 크기 감시는 observeSize(components/core/observe-size.ts — 콜백 일을 다음 그림으로)로만. 콜백 안에서 배치를 바꾸면 같은 그림의 알림이 남아
+  // 「ResizeObserver loop completed with undelivered notifications」(2026-12-04 스팀덱 리눅스 웹킷 form-dialog UC-57-14 · 15번 중 13번)
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    ignores: ["components/core/observe-size.ts"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        {
+          name: "ResizeObserver",
+          message:
+            "크기 감시는 observeSize(components/core/observe-size.ts)로 — 콜백 안의 배치 바꿈이 같은 그림의 알림을 남긴다(ResizeObserver loop)",
+        },
+      ],
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "window",
+          property: "ResizeObserver",
+          message:
+            "크기 감시는 observeSize(components/core/observe-size.ts)로 — 콜백 안의 배치 바꿈이 같은 그림의 알림을 남긴다(ResizeObserver loop)",
+        },
+        {
+          object: "globalThis",
+          property: "ResizeObserver",
+          message:
+            "크기 감시는 observeSize(components/core/observe-size.ts)로 — 콜백 안의 배치 바꿈이 같은 그림의 알림을 남긴다(ResizeObserver loop)",
+        },
+      ],
+    },
+  },
   {
     files: ["tests/**/*.mjs"],
     rules: { "import/no-anonymous-default-export": "off" },

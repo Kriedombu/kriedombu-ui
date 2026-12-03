@@ -23,6 +23,7 @@ import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { WillRemove } from "./StickyBarItem.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type StickyBarProps = DomProps & {
   /** 틀 안이면 sticky */
@@ -133,8 +134,7 @@ function Bar({
       setHeight(Math.ceil(el.offsetHeight))
     }
     write()
-    const ro = new ResizeObserver(write)
-    ro.observe(el)
+    const stop = observeSize(el, write)
     // 화면 글쇠판이 올라오면 그 위로(핀치 확대는 세지 않는다)
     const vv = window.visualViewport
     const lift = () => {
@@ -150,7 +150,7 @@ function Bar({
       vv?.addEventListener("scroll", lift)
     }
     return () => {
-      ro.disconnect()
+      stop()
       vv?.removeEventListener("resize", lift)
       vv?.removeEventListener("scroll", lift)
       host.style.removeProperty("--kui-float-h")

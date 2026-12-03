@@ -16,6 +16,7 @@ import {
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { GroupItemProvider } from "./group.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type ButtonGroupProps = DomProps & {
   /** 적은 순서 = 읽는 순서 = 왼쪽부터. 취소 먼저, 주 단추 끝 */
@@ -85,10 +86,9 @@ export function ButtonGroup({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     void document.fonts?.ready.then(measure)
-    return () => ro.disconnect()
+    return stop
   }, [measure])
 
   return (

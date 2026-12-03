@@ -19,6 +19,7 @@ import {
 import { IconButton } from "../button/IconButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { observeSize } from "../core/observe-size.ts"
 
 export type SplitPaneSection = { id: string; label: string }
 
@@ -66,10 +67,7 @@ function Cell({
             el.scrollWidth > el.clientWidth + 1)
       )
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    for (const c of el.children) ro.observe(c)
-    return () => ro.disconnect()
+    return observeSize([el, ...el.children], measure)
   }, [])
   return (
     <div
@@ -109,9 +107,7 @@ export function SplitPane({
   useEffect(() => {
     const el = root.current
     if (!el) return
-    const ro = new ResizeObserver(() => setWidth(el.clientWidth))
-    ro.observe(el)
-    return () => ro.disconnect()
+    return observeSize(el, () => setWidth(el.clientWidth))
   }, [])
 
   const avail = Math.max(width - BAR, 1)

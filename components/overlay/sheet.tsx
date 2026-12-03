@@ -24,6 +24,7 @@ import {
   OverlayTrigger,
 } from "./dialog-parts.tsx"
 import { useOverlay, type OverlayProps } from "./use-overlay.ts"
+import { observeSize } from "../core/observe-size.ts"
 
 export type SheetProps = DomProps &
   Omit<OverlayProps, "trigger"> & {
@@ -127,11 +128,10 @@ export function Sheet({
   })
   useEffect(() => {
     if (!open) return
-    const ro = new ResizeObserver(() => onResize())
-    ro.observe(document.documentElement)
+    const stop = observeSize(document.documentElement, () => onResize())
     window.addEventListener("resize", onResize)
     return () => {
-      ro.disconnect()
+      stop()
       window.removeEventListener("resize", onResize)
     }
   }, [open])

@@ -23,6 +23,7 @@ import {
 import { buttonAttrs } from "../button/attrs.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { observeSize } from "../core/observe-size.ts"
 
 const MAX_DOTS = 20
 
@@ -95,9 +96,7 @@ export function Rail({
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
+    return observeSize(el, measure)
   }, [measure])
   // 칸 수가 바뀌면 다시 잰다(줄 폭은 그대로라 관찰이 부르지 않는다)
   useEffect(measure, [measure, items.length])

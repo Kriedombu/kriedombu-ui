@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react"
+import { observeSize } from "../core/observe-size.ts"
 
 const RM = "(prefers-reduced-motion: reduce)"
 
@@ -28,11 +29,10 @@ export function useWidth(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) =>
-      setW(Math.round(e.contentRect.width))
-    )
-    ro.observe(el)
-    return () => ro.disconnect()
+    return observeSize(el, (es) => {
+      const e = es.at(-1)
+      if (e) setW(Math.round(e.contentRect.width))
+    })
   }, [ref])
   return w
 }

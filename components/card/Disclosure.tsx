@@ -23,6 +23,7 @@ import { StableLabel } from "../button/StableLabel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import type { HeadingLevel } from "./Panel.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 type Keys = Iterable<string>
 type GroupValue = {
@@ -319,9 +320,7 @@ export function Disclosure({
     if (!collapseBelow || !el) return
     const measure = () => setWide(el.clientWidth >= collapseBelow)
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
+    return observeSize(el, measure)
   }, [collapseBelow])
   const expanded = collapseBelow
     ? wide === null || wide

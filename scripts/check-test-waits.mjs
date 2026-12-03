@@ -830,19 +830,27 @@ for (const file of gotoFiles) {
   const gp =
     lib.match(/export function guardPage\(page\) \{[\s\S]*?\n\}/)?.[0] ?? ""
   const sv =
-    lib.match(/export async function setViewport\(page, size\) \{[\s\S]*?\n\}/)?.[0] ?? ""
+    lib.match(
+      /export async function setViewport\(page, size\) \{[\s\S]*?\n\}/
+    )?.[0] ?? ""
   const callsGuard = lib
     .replace(gp, "")
     .split("\n")
     .some((l) => !/^\s*(\/\/|\*)/.test(l) && /\bguardPage\(page\)/.test(l))
   if (
-    !/page\.setViewportSize = async[\s\S]*?await resizeSettled\(page\)/.test(gp) ||
+    !/page\.setViewportSize = async[\s\S]*?await resizeSettled\(page\)/.test(
+      gp
+    ) ||
     !/await resizeSettled\(page\)/.test(sv)
   )
     bad.push(
       `${rel} ⑲ guardPage · setViewport가 폭을 바꾼 뒤 크기가 멈출 때까지(resizeSettled) 기다리지 않는다`
     )
-  if (!/page\.waitForURL = async[\s\S]*?page\.__kuiNav === page\.__kuiBase[\s\S]*?throw new Fail/.test(gp))
+  if (
+    !/page\.waitForURL = async[\s\S]*?page\.__kuiNav === page\.__kuiBase[\s\S]*?throw new Fail/.test(
+      gp
+    )
+  )
     bad.push(
       `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 쪽을 연 뒤 옮기지 않았는데 이미 맞는 기다림이 빈 채로 지나간다`
     )

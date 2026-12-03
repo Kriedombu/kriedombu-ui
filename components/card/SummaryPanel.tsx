@@ -9,6 +9,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Avatar } from "../text/Avatar.tsx"
 import { InAsideProvider, PanelFrame, type HeadingLevel } from "./Panel.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type SummaryPanelProps = DomProps & {
   title: ReactNode
@@ -47,11 +48,10 @@ export function SummaryPanel({
       setTall(el.offsetHeight > window.innerHeight - head)
     }
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     window.addEventListener("resize", measure)
     return () => {
-      ro.disconnect()
+      stop()
       window.removeEventListener("resize", measure)
     }
   }, [isSticky])

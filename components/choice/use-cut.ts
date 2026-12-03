@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { observeSize } from "../core/observe-size.ts"
 
 /** 한 줄 글이 잘렸는지 잰다 — 잘렸을 때만 풍선(05 30-1). 초점을 받는 것이 글을 감싼 단추라 Truncate를 쓰지 못한다 */
 export function useCut(text: string) {
@@ -9,11 +10,10 @@ export function useCut(text: string) {
     if (!el) return
     const measure = () => setCut(el.scrollWidth > el.clientWidth + 1)
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     // 글꼴이 늦게 와도 다시 잰다
     void document.fonts?.ready.then(measure)
-    return () => ro.disconnect()
+    return stop
   }, [el, text])
   return [setEl, isCut] as const
 }
