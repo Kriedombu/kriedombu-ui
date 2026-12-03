@@ -8,6 +8,7 @@ import {
   type ProductCardVariant,
 } from "../card/card-variant.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import type { CollapseBelow, LayoutGap } from "./Container.tsx"
 
 export type CardGridProps = DomProps & {
   /** sm 작게 · md 보통 · lg 크게 */
@@ -46,15 +47,30 @@ export function CardGrid({
 
 export type ColumnsProps = DomProps & {
   count?: 2 | 3
-  /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) */
+  /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) — 접힘 문턱과 사이의 기본 */
   kind?: "panel" | "field" | "section"
+  /** 사이 — 없으면 kind의 값 */
+  gap?: LayoutGap
+  /** 부모 폭이 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
+  collapseBelow?: CollapseBelow
   children: ReactNode
 }
 
-/** 같은 폭 두세 칸 — 좁으면 한 열 */
+const KIND_COLLAPSE: Record<
+  NonNullable<ColumnsProps["kind"]>,
+  CollapseBelow
+> = {
+  panel: 640,
+  field: 560,
+  section: 760,
+}
+
+/** 같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열 */
 export function Columns({
   count = 2,
   kind = "panel",
+  gap,
+  collapseBelow = KIND_COLLAPSE[kind],
   children,
   ...rest
 }: ColumnsProps) {
@@ -65,7 +81,13 @@ export function Columns({
       data-count={count}
       className="kui-grid-box"
     >
-      <div className="kui-columns" data-kind={kind} data-count={count}>
+      <div
+        className="kui-columns"
+        data-kind={kind}
+        data-count={count}
+        data-gap={gap}
+        data-collapse={collapseBelow}
+      >
         {children}
       </div>
     </div>

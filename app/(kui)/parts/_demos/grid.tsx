@@ -112,6 +112,25 @@ export default function GridDemo() {
         </Wide>
       </Section>
       <Section
+        id="columns-props"
+        title="Columns collapseBelow · gap — 임계값 480 · 사이 section(479 한 열 · 480 두 열)"
+      >
+        <Wide label="문턱과 사이를 고른 칸">
+          {[479, 480].map((w) => (
+            <div key={w} style={{ width: w }}>
+              <Columns
+                collapseBelow={480}
+                gap="section"
+                data-testid={`colp-${w}`}
+              >
+                <Card n={1} />
+                <Card n={2} />
+              </Columns>
+            </div>
+          ))}
+        </Wide>
+      </Section>
+      <Section
         id="split"
         title="Split — aside 800 · 256 · half 760 · 1024 · 빈 사이드 열"
       >

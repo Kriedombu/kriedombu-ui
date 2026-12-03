@@ -96,6 +96,47 @@ const container = {
         }
         t.eq(await t.overflow(), 0, "줄바꿈 없는 줄의 긴 글 넘침 0")
       },
+    "D10 ③ 간격 열거형 다섯 — none 0 · tight 8 · item --k · card --card-p · section --sec × 세 밀도":
+      async (t) => {
+        const V = {
+          none: [0, 0, 0],
+          tight: [8, 8, 8],
+          item: Object.values(K),
+          card: [12, 16, 24],
+          section: [24, 32, 40],
+        }
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          for (const [g, v] of Object.entries(V)) {
+            const kids = await t
+              .$(`@g-${g}`)
+              .evaluate((el) =>
+                [...el.children].map((c) => c.getBoundingClientRect())
+              )
+            t.near(kids[1].top - kids[0].bottom, v[i], 0.5, `${d} ${g}`)
+          }
+        }
+      },
+    "D10 ③ Row collapseBelow 560 — 부모 400 세로로 쌓고 꽉 채움 · 720 가로 한 줄(화면 너비와 상관없음)":
+      async (t) => {
+        for (const w of [1280, 360]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          const at = (id) =>
+            t.$(id).evaluate((el) => ({
+              dir: getComputedStyle(el).flexDirection,
+              w: el.getBoundingClientRect().width,
+              kids: [...el.children].map((c) => c.getBoundingClientRect()),
+            }))
+          const a = await at("@rc-400")
+          t.eq(a.dir, "column", `${w} 400 세로`)
+          for (const k of a.kids) t.near(k.width, a.w, 0.5, `${w} 400 꽉`)
+          t.ok(a.kids[1].top >= a.kids[0].bottom, `${w} 400 아래로`)
+          const b = await at("@rc-720")
+          t.eq(b.dir, "row", `${w} 720 가로`)
+          t.near(b.kids[0].top, b.kids[1].top, 0.5, `${w} 720 한 줄`)
+        }
+      },
     "UC-93-08 · 09 역할 없음 · 초점 없음": async (t) => {
       await t.open()
       for (const s of ["@here", "@s-item", "@r-tight"]) {
@@ -520,6 +561,25 @@ const grid = {
             )
           }
           t.eq(await cols(t, "col-3"), 3, `${d} 세 칸`)
+        }
+      },
+    "D10 ③ Columns collapseBelow · gap — 문턱 480(479 한 열 · 480 두 열) · 사이 section(--sec)이 kind 값보다 앞섬":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          t.eq(await cols(t, "colp-479"), 1, `${d} 479 한 열`)
+          t.eq(await cols(t, "colp-480"), 2, `${d} 480 두 열`)
+          t.eq(
+            await t.page.evaluate(
+              () =>
+                getComputedStyle(
+                  document.querySelector('[data-testid="colp-480"]')
+                    .firstElementChild
+                ).columnGap
+            ),
+            `${[24, 32, 40][i]}px`,
+            `${d} 사이 --sec`
+          )
         }
       },
     "UC-94-06 · 05 40-27 Split — aside 799 → 800(320 · 256) · half 759 → 760 · 1024 사이 40 · 빈 옆칸 한 열":

@@ -3,6 +3,7 @@ import { Button, Container, Row, Stack } from "kriedombu-ui"
 import { EN60, KO60, Section } from "./_section"
 
 const SIZES = ["page", "wide", "text", "form", "full"] as const
+const GAPS = ["none", "tight", "item", "card", "section"] as const
 
 /** 칸 하나 — 폭이 보이게 옅은 바탕 */
 const Box = ({ children }: { children: React.ReactNode }) => (
@@ -95,6 +96,42 @@ export default function ContainerDemo() {
           <Box>{KO60}</Box>
           <Box>{EN60}</Box>
         </Row>
+      </Section>
+      <Section
+        id="gaps"
+        title="간격 열거형 다섯 — 형제 사이는 배치 컴포넌트 gap으로만(컴포넌트는 바깥 여백 없음)"
+      >
+        {GAPS.map((g) => (
+          <Stack key={g} gap={g} data-testid={`g-${g}`}>
+            <Box>{g} 하나</Box>
+            <Box>{g} 둘</Box>
+          </Stack>
+        ))}
+      </Section>
+      <Section
+        id="collapse"
+        title="Row collapseBelow 560 — 부모 400에서 세로 · 720에서 가로(화면이 아니라 부모 너비)"
+      >
+        <div
+          className="demo-scroll"
+          data-scroll-x=""
+          role="region"
+          aria-label="부모 400 · 720"
+          tabIndex={0}
+        >
+          <div className="demo-col">
+            {[400, 720].map((w) => (
+              <div key={w} style={{ width: w }}>
+                <Container size="full">
+                  <Row collapseBelow={560} data-testid={`rc-${w}`}>
+                    <Button variant="outline">임시 저장</Button>
+                    <Button variant="outline">저장</Button>
+                  </Row>
+                </Container>
+              </div>
+            ))}
+          </div>
+        </div>
       </Section>
     </>
   )

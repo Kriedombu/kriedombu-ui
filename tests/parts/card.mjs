@@ -189,6 +189,35 @@ const panel = {
       )
       t.ok((await t.rect("@btn-481")).w < 200, "481 글 길이")
     },
+    "D10 ③ 표면 안 표면은 스스로 평평 — 안쪽 판 · 알림의 테두리 투명 · 그림자 0 · 바탕과 여백은 그대로 · 바깥 판은 그대로":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          t.eq(
+            await t.css("@outer", "border-top-color"),
+            await t.token("@outer", "separator"),
+            `${d} 바깥 판 선`
+          )
+          for (const s of ["@inner", "@inner-alert"]) {
+            t.eq(
+              await t.css(s, "border-top-color"),
+              "rgba(0, 0, 0, 0)",
+              `${d} ${s} 선 투명`
+            )
+            t.eq(await t.css(s, "box-shadow"), "none", `${d} ${s} 그림자`)
+            t.eq(
+              await t.css(s, "padding-top"),
+              `${[12, 16, 24][i]}px`,
+              `${d} ${s} 여백 그대로`
+            )
+          }
+          t.eq(
+            await t.css("@inner", "background-color"),
+            await t.token("@inner", "surface"),
+            `${d} 안쪽 판 바탕 그대로`
+          )
+        }
+      },
     "UC-48-12 강제 색 — 둘레 선이 보임": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@basic", "border-top-style"), "solid", "선")

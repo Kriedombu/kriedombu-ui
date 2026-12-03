@@ -11,14 +11,23 @@ export const LAYOUT: Record<string, Usage> = {
         of: "Container",
         note: "page · wide · text · form · full — 최대 너비",
       },
-      { name: "gap", of: "Stack", note: "사이 — 컴포넌트 사이 · 그룹 사이" },
+      {
+        name: "gap",
+        of: "Stack",
+        note: "사이 — none · tight · item · card · section. 간격은 부모가 쥔다: 형제 사이는 이것으로만 주고 컴포넌트에 바깥 여백을 붙이지 않음",
+      },
       { name: "justify", of: "Row", note: "가로 정렬" },
       { name: "isWrap", of: "Row", note: "넘치면 다음 줄로" },
+      {
+        name: "collapseBelow",
+        of: "Row",
+        note: "부모 너비가 이보다 좁으면 세로로 쌓음(480 · 560 · 640 · 760 · 800) — 미디어 쿼리 대신",
+      },
     ],
     code: `import { Container, Stack } from "kriedombu-ui"
 
 <Container size="form">
-  <Stack>{sections}</Stack>
+  <Stack gap="section">{sections}</Stack>
 </Container>`,
   },
   grid: {
@@ -32,6 +41,11 @@ export const LAYOUT: Record<string, Usage> = {
         note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함",
       },
       { name: "count", of: "Columns", note: "열 수" },
+      {
+        name: "collapseBelow",
+        of: "Columns",
+        note: "부모 너비가 이보다 좁으면 한 열 — 기본은 kind(640 · 560 · 760)",
+      },
       { name: "layout", of: "Split", note: "aside · half · filter" },
     ],
     code: `import { CardGrid, Split } from "kriedombu-ui"

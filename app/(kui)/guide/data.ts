@@ -155,6 +155,10 @@ export const LAYER_SAMPLES: Readonly<Record<string, readonly string[]>> = {
 /** ⑤ 배치 규칙 */
 export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
   {
+    title: "간격은 부모가 쥡니다",
+    text: "컴포넌트는 바깥 여백(margin)을 내지 않습니다. 형제 사이 간격은 배치 컴포넌트(Stack · Row · Columns)의 gap 열거형(none · tight · item · card · section)으로만 주고, 좁아질 때 한 열로 접는 것은 collapseBelow 임계값(화면이 아니라 부모 너비)으로 정합니다 — 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 표면 안에 놓인 판 · 알림은 스스로 평평해집니다(테두리 · 그림자 없음 — 겹친 조립은 렌더 검사가 그래도 경고).",
+  },
+  {
     title: "칸 너비는 셋",
     text: "입력 칸은 부모 너비의 1/1(full · 기본) · 1/2(half) · 1/4(quarter) 가운데 하나를 고릅니다. 폼 그룹은 4열 그리드라 1/2 둘 · 1/4 넷이 한 줄에 서고, 부모가 400보다 좁으면 모두 1/1입니다.",
   },

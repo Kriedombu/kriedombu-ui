@@ -291,6 +291,7 @@ x-kui:
         - "ChoiceOption"
         - "CodeBlockProps"
         - "CodeProps"
+        - "CollapseBelow"
         - "Column"
         - "ColumnsProps"
         - "ComboBoxOption"
@@ -373,6 +374,7 @@ x-kui:
         - "KbdProps"
         - "LatestFoldItem"
         - "LatestFoldProps"
+        - "LayoutGap"
         - "LeaveGuardProps"
         - "LegendProps"
         - "LegendRow"
@@ -1432,6 +1434,8 @@ x-kui:
         id: { type: "string", required: false }
         count: { type: "2 | 3", required: false, default: "2" }
         kind: { type: "\"panel\" | \"field\" | \"section\"", required: false, default: "\"panel\"" }
+        gap: { type: "LayoutGap", required: false }
+        collapseBelow: { type: "CollapseBelow", required: false, default: "KIND_COLLAPSE[kind]" }
         children: { type: "ReactNode", required: true }
     ComboBox:
       entry: "."
@@ -2871,10 +2875,11 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        gap: { type: "\"item\" | \"tight\"", required: false, default: "\"tight\"" }
+        gap: { type: "LayoutGap", required: false, default: "\"tight\"" }
         align: { type: "\"start\" | \"center\" | \"end\" | \"baseline\" | \"stretch\"", required: false, default: "\"center\"" }
         justify: { type: "\"start\" | \"center\" | \"end\" | \"between\"", required: false, default: "\"start\"" }
         isWrap: { type: "boolean", required: false, default: "true" }
+        collapseBelow: { type: "CollapseBelow", required: false }
         children: { type: "ReactNode", required: true }
     RowMenu:
       entry: "."
@@ -3180,7 +3185,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        gap: { type: "StackGap", required: false, default: "\"item\"" }
+        gap: { type: "LayoutGap", required: false, default: "\"item\"" }
         children: { type: "ReactNode", required: true }
     StatTiles:
       entry: "."
