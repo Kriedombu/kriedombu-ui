@@ -27,6 +27,8 @@ const PLACES = [
       "00-공통 3 · 40:71 · 40:97 · 50:387 · 50:472 · 60:266 · 60:418 · 30:200 42-2 저장 실패 「제목 + 글」(견본 되살림-A.jsx:297 `<b>`) · 40:160 51 divided 펼침 묶음의 머리 글 --b 600(W2 판정 2-2 · 2026-11-30 「p0001봤는데 괜찮네.」 — 화면3 상품정보 · 반송반품 · 문의 묶음 제목) · 40 89 표지 글의 제목 700(D9 결정 115 — 색 자리표시 위 책 · 자료 표지 이름)",
     sel: [
       ".kui-page-title",
+      // DocumentPage 위 줄 제목(h1 — D10 ④ · 1B · 2A 검토 화면의 문서 제목)
+      ".kui-doc-title",
       '.kui-faq[data-variant="divided"] .kui-faq-title',
       ".kui-section-title",
       ".kui-panel-title",
@@ -151,6 +153,13 @@ const PLACES = [
     basis:
       "40 92 상태 「대표 배지 … 600」 — W2 판정 6 「어드민 그대로 — 초록 알약 배지」(2026-11-30) · 00-공통 3에 없음",
     sel: [".kui-photo-cover"],
+  },
+  {
+    place: "로고 글(셸 틀 — SiteFrame · AdminFrame가 그림)",
+    tier: "견본",
+    basis:
+      "D10 ④ 셸 틀이 앱의 로고 줄을 맡음 — 견본 견본.jsx:78 · 179 머리글 `<b>` · 되살림-B.css:15 `.rvb-logo`(80r) · :49 `.rvb-lg a` 600(81r) · W2 판정 7(웹 셸 로고 14/20 · 600 — 81 로고 줄과 같은 값)",
+    sel: [".kui-site-brand", ".kui-admin-brand"],
   },
   {
     place: "로고 글(앱의 것 — 견본 앱은 data-slot=demo-brand로 표시)",
