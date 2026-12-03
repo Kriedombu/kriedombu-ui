@@ -1,0 +1,64 @@
+{
+  "id": "nav-progress",
+  "name": "NavProgress",
+  "path": "dist/status/NavProgress.d.ts",
+  "import": "import { NavProgress } from \"kriedombu-ui\"",
+  "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+  "avoid": "버튼 처리 중은 Button isPending · 첫 렌더는 Skeleton",
+  "description": "",
+  "jsDocTags": {
+    "root": [
+      "앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(README 5절 · check:usage ⑪)"
+    ]
+  },
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "progress",
+    "title": "내비게이션 진행 바 · 진행 바"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "currentKey": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "nav-progress--1",
+      "name": "데모 앱 루트 providers",
+      "snippet": "import { NavProgress } from \"kriedombu-ui\"\n\n<NavProgress currentKey={`${pathname}?${query}`} />"
+    },
+    {
+      "id": "nav-progress--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "\"use client\"\nimport { usePathname, useSearchParams } from \"next/navigation\"\nimport { NavProgress } from \"kriedombu-ui\"\n\nconst pathname = usePathname()\nconst query = useSearchParams().toString()\n<NavProgress currentKey={`${pathname}?${query}`} />"
+    },
+    {
+      "id": "nav-progress--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { NavProgress } from \"kriedombu-ui\"\n\n// 라우터가 주는 지금 위치 키 — 바뀌면 이동을 다 마친 것으로 본다\n<NavProgress currentKey={routeKey} />"
+    }
+  ]
+}

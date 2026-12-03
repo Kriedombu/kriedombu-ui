@@ -513,7 +513,7 @@ export default {
         "README에 없는 토막"
       )
     },
-    "D10 ④ 템플릿 선택 — 줄 = 데이터(틀 이름 · 황금 페이지 링크 · 링크는 견본 화면 대장 경로) · 배치 규칙 절 안":
+    "D10 ④ 템플릿 선택 — 줄 = 데이터(틀 이름 · 황금 페이지 링크 · 견본 화면 링크 · 링크는 견본 화면 대장 경로) · 배치 규칙 절 안":
       async (t) => {
         await t.open()
         const got = await t.page
@@ -526,8 +526,8 @@ export default {
           )
         t.eq(
           got,
-          TEMPLATE_PICK.map((r) => [r.name, [...r.golden]]),
-          "틀 줄 · 황금 페이지"
+          TEMPLATE_PICK.map((r) => [r.name, [r.golden, ...r.samples]]),
+          "틀 줄 · 황금 페이지 · 견본 화면"
         )
         const known = new Set(screens().map((s) => s.path))
         t.eq(

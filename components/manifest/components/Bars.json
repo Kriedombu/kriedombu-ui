@@ -1,0 +1,106 @@
+{
+  "id": "bars",
+  "name": "Bars",
+  "path": "dist/chart/Bars.d.ts",
+  "import": "import { Bars } from \"kriedombu-ui\"",
+  "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+  "avoid": "값 몇 개는 StatTiles · 비율은 DonutChart",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "chart-bars",
+    "title": "차트 틀 · 막대"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "data": {
+      "required": true,
+      "tsType": {
+        "name": "readonly BarDatum[]"
+      },
+      "description": "막대 — { label, value, range? }"
+    },
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "format": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "comma"
+      },
+      "description": "값 표시 형식(「1.2만원」)"
+    },
+    "axis": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "format"
+      }
+    },
+    "isInteger": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "activeIndex": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      }
+    },
+    "onActiveChange": {
+      "required": false,
+      "tsType": {
+        "name": "(i: number | null) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "bars--1",
+      "name": "쓰는 법",
+      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame title=\"최근 7일 주문\" summary=\"화요일이 가장 많습니다(42건)\">\n  <Bars name=\"주문 수\" data={days} />\n</ChartFrame>"
+    },
+    {
+      "id": "bars--2",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Bars } from \"kriedombu-ui\"\n\n<Bars\n  data={WEEKS}\n  name=\"결제 합계\"\n  format={won}\n  axis={wonAxis}\n  onActiveChange={setOwn}\n/>"
+    },
+    {
+      "id": "bars--3",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Bars } from \"kriedombu-ui\"\n\n<Bars\n  data={KIND}\n  name=\"주문\"\n  format={(v) => `${num(v)}건`}\n  axis={num}\n  isInteger\n  activeIndex={act}\n  onActiveChange={setAct}\n/>"
+    }
+  ]
+}

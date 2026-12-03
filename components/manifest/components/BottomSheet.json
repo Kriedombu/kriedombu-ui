@@ -1,0 +1,128 @@
+{
+  "id": "bottom-sheet",
+  "name": "BottomSheet",
+  "path": "dist/overlay/BottomSheet.d.ts",
+  "import": "import { BottomSheet } from \"kriedombu-ui\"",
+  "summary": "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
+  "avoid": "넓은 너비는 Menu · Drawer · 확인은 ConfirmDialog(시트로 바뀌지 않음)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "bottom-sheet",
+    "title": "bottom sheet"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    },
+    "trigger": {
+      "required": false,
+      "tsType": {
+        "name": "ReactElement"
+      },
+      "description": "여는 버튼"
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "패널 제목"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "footer": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아래 버튼 그룹"
+    },
+    "closeOnLink": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "closeLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "count": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "hasHandle": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "위 손잡이 줄"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Drawer"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "bottom-sheet--1",
+      "name": "쓰는 법",
+      "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet trigger={<Button variant=\"outline\">정렬</Button>} title=\"정렬\">\n  {sorts}\n</BottomSheet>"
+    },
+    {
+      "id": "bottom-sheet--2",
+      "name": "데모 앱 /parts/bottom-sheet",
+      "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet\n  trigger={<Button variant=\"outline\">필터 {id}</Button>}\n  title=\"필터\"\n  hasHandle={hasHandle}\n  footer={\n    <>\n      <Button variant=\"outline\" onPress={() => setOn(false)}>\n        초기화\n      </Button>\n      <Button slot=\"close\">{on ? 20 : 24}개 보기</Button>\n    </>\n  }\n>\n  <div>\n    <>{/* … */}</>\n  </div>\n</BottomSheet>"
+    },
+    {
+      "id": "bottom-sheet--3",
+      "name": "데모 앱 /parts/bottom-sheet",
+      "snippet": "import { BottomSheet, Button } from \"kriedombu-ui\"\n\n<BottomSheet\n  trigger={<Button variant=\"outline\">100줄</Button>}\n  title={KO60}\n  footer={\n    <>\n      <Button variant=\"outline\">초기화</Button>\n      <Button slot=\"close\">100개 보기</Button>\n    </>\n  }\n>\n  {Array.from({ length: 100 }, (_, i) => (\n    <p key={i}>{i % 10 ? `줄 ${i + 1}` : `${KO60} ${EN60}`}</p>\n  ))}\n</BottomSheet>"
+    }
+  ]
+}

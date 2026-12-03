@@ -1,0 +1,101 @@
+{
+  "id": "line-card-list",
+  "name": "LineCardList",
+  "path": "dist/table/LineCard.d.ts",
+  "import": "import { LineCardList } from \"kriedombu-ui\"",
+  "summary": "사진 · 이름 · 규격 + 수량 + 금액 + 삭제를 한 카드로 줄줄이 — 장바구니 · 견적함",
+  "avoid": "읽기만 하는 품목은 List · DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "line-card",
+    "title": "담은 줄 카드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "lines": {
+      "required": true,
+      "tsType": {
+        "name": "readonly LineCardLine[]"
+      },
+      "description": "항목 배열 — { id, name }"
+    },
+    "renderLine": {
+      "required": true,
+      "tsType": {
+        "name": "(line: LineCardLine) => ReactNode"
+      },
+      "description": "줄마다 LineCard를 렌더"
+    },
+    "onRemove": {
+      "required": true,
+      "tsType": {
+        "name": "(id: string) => Promise<Result> | Result"
+      },
+      "description": "삭제 — 실행 취소가 함께"
+    },
+    "onUndo": {
+      "required": true,
+      "tsType": {
+        "name": "(id: string) => Promise<Result> | Result"
+      }
+    },
+    "busyId": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "line-card-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"장바구니\"\n  lines={lines}\n  onRemove={remove}\n  onUndo={undo}\n  renderLine={(l) => <LineCard title={l.name} amount={amounts[l.id]} />}\n/>"
+    },
+    {
+      "id": "line-card-list--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { EmptyState, LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"담은 품목\"\n  lines={lines}\n  busyId={busyId}\n  onRemove={remove}\n  onUndo={undo}\n  empty={<EmptyState title=\"담은 품목이 없습니다\" variant=\"line\" />}\n  renderLine={(l) => <LineCard title={l.name} />}\n/>"
+    },
+    {
+      "id": "line-card-list--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { LineCard, LineCardList, QuantityField } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"주문할 품목\"\n  lines={items}\n  onRemove={(id) => removeItem(id)}\n  onUndo={(id) => restoreItem(id)}\n  renderLine={(l) => (\n    <LineCard title={l.name} quantity={<QuantityField itemName={l.name} value={qty[l.id]} onChange={setQty} />} />\n  )}\n/>"
+    }
+  ]
+}

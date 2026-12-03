@@ -75,8 +75,10 @@ export const packageOf = (mod) => {
 /**
  * snippets: { where, code }[] → { errors: { where, code, line, text }[], modules: Map(패키지 → where[]) }
  * 토막은 모두 .tsx 파일 하나(JSX가 없는 토막도 같다). 형 · 속성 · import 이름 · 필수 속성 · 꼴이 틀리면 errors
+ * ignore: SNIPPET_ONLY에 더해 거를 오류 번호 — 부품 매니페스트(scripts/manifest.mjs)는 견본에서 잘라 낸 조각이라 TS7006(정의 안 한 이름의 되부름 인자가 암묵 any)을 더 거른다
  */
-export function compileSnippets(snippets) {
+export function compileSnippets(snippets, { ignore = [] } = {}) {
+  const skip = new Set([...SNIPPET_ONLY, ...ignore])
   const dir = mkdtempSync(path.join(os.tmpdir(), "kui-snippets-"))
   try {
     const files = snippets.map((s, i) => {
@@ -120,8 +122,7 @@ export function compileSnippets(snippets) {
       ...program.getSemanticDiagnostics(),
     ]
     for (const d of diags) {
-      if (SNIPPET_ONLY.has(d.code) && d.file && byFile.has(d.file.fileName))
-        continue
+      if (skip.has(d.code) && d.file && byFile.has(d.file.fileName)) continue
       const s = d.file && byFile.get(d.file.fileName)
       const line =
         d.file && d.start !== undefined

@@ -1,0 +1,102 @@
+{
+  "id": "progress-bar",
+  "name": "ProgressBar",
+  "path": "dist/status/ProgressBar.d.ts",
+  "import": "import { ProgressBar } from \"kriedombu-ui\"",
+  "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+  "avoid": "버튼 처리 중은 Button isPending · 첫 렌더는 Skeleton",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "progress",
+    "title": "내비게이션 진행 바 · 진행 바"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "진행 값(없으면 정해지지 않은 진행)"
+    },
+    "maxValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "100"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "읽는 이름"
+    },
+    "valueText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "hideLabel": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"md\" | \"sm\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "ProgressBar"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "progress-bar--1",
+      "name": "쓰는 법",
+      "snippet": "import { ProgressBar } from \"kriedombu-ui\"\n\n<ProgressBar label=\"파일 업로드\" value={40} />"
+    },
+    {
+      "id": "progress-bar--2",
+      "name": "데모 앱 /parts/progress",
+      "snippet": "import { ProgressBar } from \"kriedombu-ui\"\n\n<ProgressBar key={v} label={copy.progress.uploading(\"송장.pdf\")} value={v} />"
+    },
+    {
+      "id": "progress-bar--3",
+      "name": "데모 앱 /parts/progress",
+      "snippet": "import { ProgressBar } from \"kriedombu-ui\"\n\n<ProgressBar\n  label={copy.progress.uploading(\"명세서.xlsx\")}\n  value={3}\n  maxValue={8}\n  valueText=\"3 / 8개\"\n/>"
+    }
+  ]
+}

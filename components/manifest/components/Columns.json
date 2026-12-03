@@ -1,0 +1,94 @@
+{
+  "id": "columns",
+  "name": "Columns",
+  "path": "dist/layout/Grid.d.ts",
+  "import": "import { Columns } from \"kriedombu-ui\"",
+  "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "description": "같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "grid",
+    "title": "카드 그리드 · 두 열"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "count": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3"
+      },
+      "defaultValue": {
+        "value": "2"
+      },
+      "description": "열 수"
+    },
+    "kind": {
+      "required": false,
+      "tsType": {
+        "name": "\"panel\" | \"field\" | \"section\""
+      },
+      "defaultValue": {
+        "value": "\"panel\""
+      }
+    },
+    "gap": {
+      "required": false,
+      "tsType": {
+        "name": "LayoutGap"
+      }
+    },
+    "collapseBelow": {
+      "required": false,
+      "tsType": {
+        "name": "CollapseBelow"
+      },
+      "defaultValue": {
+        "value": "KIND_COLLAPSE[kind]"
+      },
+      "description": "부모 너비가 이보다 좁으면 한 열 — 기본은 kind(640 · 560 · 760)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "columns--1",
+      "name": "황금 페이지 overview-page",
+      "snippet": "import { Columns, DataTable, Panel, Stack, TextLink } from \"kriedombu-ui\"\n\n<Columns>\n  <Panel title=\"최근 주문\" headingLevel={2}>\n    <DataTable label=\"최근 주문\" columns={COLUMNS} rows={ORDERS} />\n  </Panel>\n  <Panel title=\"바로 가기\" headingLevel={2}>\n    <Stack gap=\"tight\">\n      <TextLink href=\"/golden/list-detail-page\">신청서 검토</TextLink>\n      <TextLink href=\"/golden/document-page\">계약서 검토</TextLink>\n    </Stack>\n  </Panel>\n</Columns>"
+    },
+    {
+      "id": "columns--2",
+      "name": "데모 앱 /parts/grid",
+      "snippet": "import { Columns } from \"kriedombu-ui\"\n\n<Columns kind={kind}>\n  <>{/* … */}</>\n</Columns>"
+    },
+    {
+      "id": "columns--3",
+      "name": "데모 앱 /parts/grid",
+      "snippet": "import { Columns } from \"kriedombu-ui\"\n\n<Columns count={3}>\n  <>{/* … */}</>\n</Columns>"
+    }
+  ]
+}

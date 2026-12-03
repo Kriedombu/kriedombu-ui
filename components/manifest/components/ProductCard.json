@@ -1,0 +1,156 @@
+{
+  "id": "product-card",
+  "name": "ProductCard",
+  "path": "dist/card/ProductCard.d.ts",
+  "import": "import { ProductCard } from \"kriedombu-ui\"",
+  "summary": "상품 목록 · 추천 줄 — 사진과 품목 정보(링크) + 값과 동작(링크 밖)",
+  "avoid": "리스트는 List · 업무 값이 없는 이동은 LinkCard",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "product-card",
+    "title": "상품 카드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "photo": {
+      "required": true,
+      "tsType": {
+        "name": "ProductPhoto"
+      },
+      "description": "사진 — { src, ratio, fit } 값(컴포넌트가 Photo로 렌더)",
+      "only": "갈래 1"
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "상품 주소 — 사진 · 이름이 링크"
+    },
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "eyebrow": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "code": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "spec": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "badges": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "price": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "링크 밖 동작(수량 · 담기)"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "ProductCardVariant"
+      }
+    },
+    "orientation": {
+      "required": false,
+      "tsType": {
+        "name": "\"vertical\" | \"horizontal\""
+      },
+      "defaultValue": {
+        "value": "\"vertical\""
+      },
+      "description": "vertical · horizontal(그림 왼쪽 96 — 리스트) · 꼴 variant flush · inset은 대개 CardGrid가 정함"
+    },
+    "media": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+      "only": "갈래 2"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [
+      "Card"
+    ],
+    "hand": [
+      "카드"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "product-card--1",
+      "name": "쓰는 법",
+      "snippet": "import { CardGrid, Price, ProductCard } from \"kriedombu-ui\"\n\n<CardGrid cardVariant=\"flush\">\n  <ProductCard href=\"/p/1\" name=\"택배 박스 3호\" photo={{ src, ratio: \"1:1\" }} price={<Price value=\"1,200원\" />} />\n</CardGrid>"
+    },
+    {
+      "id": "product-card--2",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  key={p.id}\n  href={`${PATH}?id=${p.id}`}\n  name={p.name}\n  photo={{ ratio: \"1:1\" }}\n  description={p.note}\n  badges={\n    p.id === \"p02\" ? (\n      <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n    ) : undefined\n  }\n  price={<Price value={p.price} />}\n/>"
+    },
+    {
+      "id": "product-card--3",
+      "name": "데모 앱 /parts/product-card",
+      "snippet": "import { Button, Photo, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  href=\"#p-m-book\"\n  name=\"달빛 아래 도서관\"\n  eyebrow=\"소설 · 대출 가능\"\n  description=\"오래된 도서관에서 밤마다 열리는 작은 모임의 이야기입니다. 사서가 남긴 메모를 따라 서가를 지나면 다른 계절이 열립니다.\"\n  media={\n    <Photo\n      src={null}\n      alt=\"\"\n      ratio=\"2:3\"\n      placeholder=\"tone\"\n      seed=\"item-05\"\n      cover={{ title: \"달빛 아래 도서관\", sub: \"한서윤 지음\" }}\n    />\n  }\n  badges={<StatusBadge tone=\"success\">대출 가능</StatusBadge>}\n  action={<Button variant=\"outline\">예약</Button>}\n/>"
+    }
+  ]
+}

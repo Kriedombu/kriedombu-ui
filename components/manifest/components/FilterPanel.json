@@ -1,0 +1,80 @@
+{
+  "id": "filter-panel",
+  "name": "FilterPanel",
+  "path": "dist/choice/FilterPanel.d.ts",
+  "import": "import { FilterPanel } from \"kriedombu-ui\"",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
+  "description": "서버 컴포넌트에서도 그린다(체크박스 묶음의 onChange는 앱의 클라이언트 파일에서)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "filter",
+    "title": "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "groups": {
+      "required": true,
+      "tsType": {
+        "name": "readonly FilterPanelGroup[]"
+      },
+      "description": "왼쪽 패널의 조건 그룹"
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4 | 5 | 6"
+      },
+      "defaultValue": {
+        "value": "2"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "filter-panel--1",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { FilterPanel } from \"kriedombu-ui\"\n\n<FilterPanel groups={GROUPS} />"
+    },
+    {
+      "id": "filter-panel--2",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { FilterPanel } from \"kriedombu-ui\"\n\n<FilterPanel groups={GROUPS} headingLevel={3} />"
+    },
+    {
+      "id": "filter-panel--3",
+      "name": "샘플 화면 (web)/products",
+      "snippet": "import { FilterPanel } from \"kriedombu-ui\"\n\n<FilterPanel groups={groups} />"
+    }
+  ]
+}

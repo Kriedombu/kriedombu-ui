@@ -1,0 +1,70 @@
+{
+  "id": "plain-frame",
+  "name": "PlainFrame",
+  "path": "dist/templates/PlainFrame.d.ts",
+  "import": "import { PlainFrame } from \"kriedombu-ui\"",
+  "summary": "셸 없는 화면(로그인 · 안내 한 장) — main 하나와 페이지 바탕만",
+  "avoid": "헤더 · 옆 막대가 있는 화면은 SiteFrame · AdminFrame",
+  "description": "셸 없는 틀",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "plain-frame",
+    "title": "셸 없는 틀(본문 하나)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@frame"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": [
+      "main"
+    ]
+  },
+  "surface": false,
+  "template": "frame",
+  "golden": {
+    "frame": "dist/golden/plain-frame.tsx",
+    "pages": [
+      "dist/golden/focus-page.tsx"
+    ]
+  },
+  "stories": [
+    {
+      "id": "plain-frame--1",
+      "name": "쓰는 법",
+      "snippet": "import { FocusPage, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <FocusPage>{form}</FocusPage>\n</PlainFrame>"
+    },
+    {
+      "id": "plain-frame--2",
+      "name": "황금 페이지 plain-frame",
+      "snippet": "import { PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>{children}</PlainFrame>"
+    },
+    {
+      "id": "plain-frame--3",
+      "name": "샘플 화면 (bare)",
+      "snippet": "import { PlainFrame } from \"kriedombu-ui\"\nimport { ScrollTop } from \"kriedombu-ui/next\"\n\n<PlainFrame data-demo=\"bare\">\n  <ScrollTop />\n  {children}\n</PlainFrame>"
+    }
+  ]
+}

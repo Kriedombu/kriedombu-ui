@@ -1,0 +1,80 @@
+{
+  "id": "totals-list",
+  "name": "TotalsList",
+  "path": "dist/table/TotalsList.d.ts",
+  "import": "import { TotalsList } from \"kriedombu-ui\"",
+  "summary": "금액 줄과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
+  "avoid": "이름과 값은 DetailList · 아래 고정 막대의 한 줄 합계는 StickyBar",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "totals-list",
+    "title": "합계 표"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly TotalsItem[]"
+      },
+      "description": "금액 줄 — { label, value }"
+    },
+    "total": {
+      "required": true,
+      "tsType": {
+        "name": "TotalsItem | null"
+      },
+      "description": "합계 줄(굵게)"
+    },
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "합계 아래 보조 줄"
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "totals-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { TotalsList } from \"kriedombu-ui\"\n\n<TotalsList\n  items={[{ label: \"상품 금액\", value: \"120,000원\" }, { label: \"배송비\", value: \"3,000원\" }]}\n  total={{ label: \"결제 금액\", value: \"123,000원\" }}\n/>"
+    },
+    {
+      "id": "totals-list--2",
+      "name": "황금 페이지 detail-page",
+      "snippet": "import { TotalsList } from \"kriedombu-ui\"\n\n<TotalsList\n  items={[\n    { label: \"상품\", value: \"107,400원\" },\n    { label: \"배송비\", value: \"3,000원\" },\n  ]}\n  total={{ label: \"합계\", value: \"110,400원\" }}\n/>"
+    },
+    {
+      "id": "totals-list--3",
+      "name": "황금 페이지 form-page",
+      "snippet": "import { TotalsList } from \"kriedombu-ui\"\n\n<TotalsList\n  items={[\n    { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n    { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n    { label: \"배송비\", value: \"3,000원\" },\n  ]}\n  total={{ label: \"합계\", value: \"87,000원\" }}\n/>"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "count-badge",
+  "name": "CountBadge",
+  "path": "dist/status/CountBadge.d.ts",
+  "import": "import { CountBadge } from \"kriedombu-ui\"",
+  "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
+  "avoid": "상태는 StatusBadge · 0은 그리지 않음",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "count-badge",
+    "title": "수 배지"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "count": {
+      "required": true,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "수(0이면 렌더하지 않음)"
+    },
+    "max": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "99"
+      },
+      "description": "넘으면 「99+」"
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"inline\" | \"overlap\""
+      },
+      "defaultValue": {
+        "value": "\"inline\""
+      },
+      "description": "inline(글 옆) · overlap(아이콘에 겹침)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Badge"
+    ],
+    "hand": [
+      "칩"
+    ],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "count-badge--1",
+      "name": "쓰는 법",
+      "snippet": "import { CountBadge } from \"kriedombu-ui\"\n\n<CountBadge count={3} />"
+    },
+    {
+      "id": "count-badge--2",
+      "name": "데모 앱 /parts/count-badge",
+      "snippet": "import { CountBadge, IconButton } from \"kriedombu-ui\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<CountBadge.Anchor count={n}>\n  <IconButton\n    variant=\"ghost\"\n    label=\"장바구니\"\n    icon={<ShoppingCart size={20} />}\n  />\n</CountBadge.Anchor>"
+    },
+    {
+      "id": "count-badge--3",
+      "name": "데모 앱 /parts/count-badge",
+      "snippet": "import { CountBadge } from \"kriedombu-ui\"\n\n<CountBadge count={c} />"
+    }
+  ]
+}

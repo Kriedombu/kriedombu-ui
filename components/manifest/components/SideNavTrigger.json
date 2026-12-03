@@ -1,0 +1,54 @@
+{
+  "id": "side-nav-trigger",
+  "name": "SideNavTrigger",
+  "path": "dist/nav/SideNav.d.ts",
+  "import": "import { SideNavTrigger } from \"kriedombu-ui\"",
+  "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+  "avoid": "웹 헤더 메뉴는 NavLinks · NavDrawer · 점 표기(SideNav.Root)는 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
+  "description": "좁은 폭의 메뉴 단추 — 왼쪽 서랍 288에 늘 펼친 판. 링크를 누르면 닫힌다. SideNav.Trigger와 같다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "side-nav",
+    "title": "사이드 내비게이션(셸)",
+    "of": "SideNav"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "side-nav-trigger--1",
+      "name": "데모 앱 /parts/side-nav",
+      "snippet": "import { SideNavRailToggle, SideNavTrigger } from \"kriedombu-ui\"\n\n<div style={{ display: \"flex\", alignItems: \"flex-start\" }}>\n  <SideNavTrigger />\n  <SideNavRailToggle />\n</div>"
+    },
+    {
+      "id": "side-nav-trigger--2",
+      "name": "대신 쓰는 틀 AdminFrame — 쓰는 법",
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame brand={{ name: \"관리\" }} nav={groups} crumbs={[{ label: \"대시보드\" }]}>\n  {children}\n</AdminFrame>"
+    },
+    {
+      "id": "side-nav-trigger--3",
+      "name": "대신 쓰는 틀 AdminFrame — 황금 페이지 admin-frame",
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n<AdminFrame\n  brand={{ name: \"자재몰 관리\" }}\n  nav={NAV}\n  user={{ name: \"김담당\", description: \"관리자\" }}\n  crumbs={crumbsOf(pathname)}\n>\n  {children}\n</AdminFrame>"
+    }
+  ]
+}

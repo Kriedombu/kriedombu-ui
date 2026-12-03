@@ -1,0 +1,170 @@
+{
+  "id": "search-field",
+  "name": "SearchField",
+  "path": "dist/input/SearchField.d.ts",
+  "import": "import { SearchField } from \"kriedombu-ui\"",
+  "summary": "검색어를 받아 적는 대로(0.3초 뒤) 또는 Enter · 버튼으로 알릴 때",
+  "avoid": "값 하나를 찾아 선택하면 ComboBox · 목록 주소 다루기는 앱 공용 useListQuery",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "search-field",
+    "title": "검색 칸"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"leading\" | \"inside\""
+      },
+      "defaultValue": {
+        "value": "\"leading\""
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onSearch": {
+      "required": false,
+      "tsType": {
+        "name": "(q: string, field: string) => void"
+      },
+      "description": "검색어가 정해질 때"
+    },
+    "fields": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SearchKind[]"
+      },
+      "description": "검색 종류(「전체 · 주문 번호」) — 칸 앞에"
+    },
+    "field": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onFieldChange": {
+      "required": false,
+      "tsType": {
+        "name": "(field: string) => void"
+      }
+    },
+    "isInstant": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "적는 대로 — false면 Enter · 버튼으로만"
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "빈 칸의 안내 글"
+    },
+    "resultText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "showResult": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"q\""
+      }
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "keep": {
+      "required": false,
+      "tsType": {
+        "name": "Record<string, string | undefined>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "SearchField"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "search-field--1",
+      "name": "쓰는 법",
+      "snippet": "import { SearchField } from \"kriedombu-ui\"\n\n<SearchField label=\"주문 검색\" placeholder=\"주문 번호 · 거래처\" onSearch={search} />"
+    },
+    {
+      "id": "search-field--2",
+      "name": "데모 앱 /parts/search-field",
+      "snippet": "import { SearchField } from \"kriedombu-ui\"\n\n<SearchField\n  label={label}\n  placeholder=\"주문 번호 · 거래처 · 상품\"\n  {...p}\n  onSearch={(q) => setLog((l) => [...l, `「${q}」`])}\n/>"
+    },
+    {
+      "id": "search-field--3",
+      "name": "데모 앱 /parts/search-field",
+      "snippet": "import { SearchField } from \"kriedombu-ui\"\n\n<SearchField\n  label={label}\n  layout=\"inside\"\n  fields={KINDS}\n  placeholder=\"상품명 · 상품 코드\"\n  {...p}\n  onFieldChange={(f) => setKinds((l) => [...l, `[${f}]`])}\n  onSearch={(q, f) => setLog((l) => [...l, `「${q}/${f}」`])}\n/>"
+    }
+  ]
+}

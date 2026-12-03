@@ -1,0 +1,79 @@
+{
+  "id": "due-text",
+  "name": "DueText",
+  "path": "dist/status/DueText.d.ts",
+  "import": "import { DueText } from \"kriedombu-ui\"",
+  "summary": "Mark — 되고 안 됨을 아이콘 + 글로(권한 표) · DueText — 기한까지 남은 때",
+  "avoid": "여러 상태는 StatusBadge",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "mark",
+    "title": "됨/안 됨 · 남은 날"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "text": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "남은 때 글(「3일 남음」)"
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"later\" | \"today\" | \"over\""
+      },
+      "defaultValue": {
+        "value": "\"later\""
+      },
+      "description": "later · today · over — 오늘 · 지남은 강조"
+    },
+    "icon": {
+      "required": false,
+      "tsType": {
+        "name": "IconType | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "due-text--1",
+      "name": "쓰는 법",
+      "snippet": "import { DueText, Mark } from \"kriedombu-ui\"\n\n<Mark isOn>주문 승인</Mark>\n<DueText text=\"입금 기한 오늘\" tone=\"today\" />"
+    },
+    {
+      "id": "due-text--2",
+      "name": "데모 앱 /parts/mark",
+      "snippet": "import { DueText } from \"kriedombu-ui\"\n\n<DueText text=\"3일 남음\" />"
+    },
+    {
+      "id": "due-text--3",
+      "name": "데모 앱 /parts/mark",
+      "snippet": "import { DueText } from \"kriedombu-ui\"\n\n<DueText text=\"오늘 마감\" tone=\"today\" />"
+    }
+  ]
+}

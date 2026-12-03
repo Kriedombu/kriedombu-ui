@@ -1,0 +1,83 @@
+{
+  "id": "activity-panel",
+  "name": "ActivityPanel",
+  "path": "dist/card/SummaryPanel.d.ts",
+  "import": "import { ActivityPanel } from \"kriedombu-ui\"",
+  "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+  "avoid": "본문 너비의 정보는 Panel",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "summary-panel",
+    "title": "요약 패널 · 사이드 패널 · 활동 카드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly Activity[]"
+      },
+      "description": "활동 — { who, what, when }"
+    },
+    "emptyText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "activity-panel--1",
+      "name": "황금 페이지 detail-page",
+      "snippet": "import { ActivityPanel } from \"kriedombu-ui\"\n\n<ActivityPanel\n  title=\"활동\"\n  items={[\n    { who: \"김담당\", what: \"주문을 받았습니다\", when: \"11월 28일\" },\n    {\n      who: \"나란상사\",\n      what: \"배송지를 바꿨습니다\",\n      when: \"11월 29일\",\n    },\n  ]}\n/>"
+    },
+    {
+      "id": "activity-panel--2",
+      "name": "데모 앱 /parts/summary-panel",
+      "snippet": "import { ActivityPanel } from \"kriedombu-ui\"\n\n<ActivityPanel items={ACTS} />"
+    },
+    {
+      "id": "activity-panel--3",
+      "name": "데모 앱 /parts/summary-panel",
+      "snippet": "import { ActivityPanel } from \"kriedombu-ui\"\n\n<ActivityPanel items={[]} />"
+    }
+  ]
+}

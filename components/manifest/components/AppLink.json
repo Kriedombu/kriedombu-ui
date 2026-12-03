@@ -1,0 +1,2074 @@
+{
+  "id": "app-link",
+  "name": "AppLink",
+  "path": "dist/behavior/aria-router.d.ts",
+  "import": "import { AppLink } from \"kriedombu-ui\"",
+  "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
+  "avoid": "링크마다 따로 잇지 않음 — 루트 레이아웃에 한 번(Next 앱은 NextRouter)",
+  "description": "안쪽 주소는 앱의 링크 부품, 바깥 · 새 탭 · 내려받기는 <a>",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "aria-router",
+    "title": "링크 잇기 · 한국어"
+  },
+  "props": {
+    "download": {
+      "required": false,
+      "tsType": {
+        "name": "any"
+      },
+      "from": "@types/react"
+    },
+    "href": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "안쪽 글 링크 — 앱의 이동으로",
+      "from": "@types/react"
+    },
+    "hrefLang": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "media": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "ping": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "target": {
+      "required": false,
+      "tsType": {
+        "name": "HTMLAttributeAnchorTarget"
+      },
+      "from": "@types/react"
+    },
+    "type": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "referrerPolicy": {
+      "required": false,
+      "tsType": {
+        "name": "HTMLAttributeReferrerPolicy"
+      },
+      "from": "@types/react"
+    },
+    "defaultChecked": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "string | number | readonly string[]"
+      },
+      "from": "@types/react"
+    },
+    "suppressContentEditableWarning": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "suppressHydrationWarning": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "accessKey": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "autoCapitalize": {
+      "required": false,
+      "tsType": {
+        "name": "(string & {}) | \"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\""
+      },
+      "from": "@types/react"
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "className": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "contentEditable": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish | \"inherit\" | \"plaintext-only\""
+      },
+      "from": "@types/react"
+    },
+    "contextMenu": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "dir": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "draggable": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "enterKeyHint": {
+      "required": false,
+      "tsType": {
+        "name": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+      },
+      "from": "@types/react"
+    },
+    "hidden": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "lang": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "nonce": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "slot": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "spellCheck": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "style": {
+      "required": false,
+      "tsType": {
+        "name": "CSSProperties"
+      },
+      "from": "@types/react"
+    },
+    "tabIndex": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "translate": {
+      "required": false,
+      "tsType": {
+        "name": "\"yes\" | \"no\""
+      },
+      "from": "@types/react"
+    },
+    "radioGroup": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "role": {
+      "required": false,
+      "tsType": {
+        "name": "AriaRole"
+      },
+      "from": "@types/react"
+    },
+    "about": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "content": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "datatype": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "inlist": {
+      "required": false,
+      "tsType": {
+        "name": "any"
+      },
+      "from": "@types/react"
+    },
+    "prefix": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "property": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "rel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "resource": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "rev": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "typeof": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "vocab": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "autoCorrect": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "autoSave": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "color": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "itemProp": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "itemScope": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "itemType": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "itemID": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "itemRef": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "results": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "security": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "unselectable": {
+      "required": false,
+      "tsType": {
+        "name": "\"off\" | \"on\""
+      },
+      "from": "@types/react"
+    },
+    "popover": {
+      "required": false,
+      "tsType": {
+        "name": "\"\" | \"auto\" | \"manual\" | \"hint\""
+      },
+      "from": "@types/react"
+    },
+    "popoverTargetAction": {
+      "required": false,
+      "tsType": {
+        "name": "\"toggle\" | \"show\" | \"hide\""
+      },
+      "from": "@types/react"
+    },
+    "popoverTarget": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "inert": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@types/react"
+    },
+    "inputMode": {
+      "required": false,
+      "tsType": {
+        "name": "\"none\" | \"search\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\""
+      },
+      "from": "@types/react"
+    },
+    "is": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "exportparts": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "part": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-activedescendant": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-atomic": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-autocomplete": {
+      "required": false,
+      "tsType": {
+        "name": "\"none\" | \"list\" | \"inline\" | \"both\""
+      },
+      "from": "@types/react"
+    },
+    "aria-braillelabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-brailleroledescription": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-busy": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-checked": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"true\" | \"false\" | \"mixed\""
+      },
+      "from": "@types/react"
+    },
+    "aria-colcount": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-colindex": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-colindextext": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-colspan": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-controls": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-current": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\""
+      },
+      "from": "@types/react"
+    },
+    "aria-describedby": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-description": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-details": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-disabled": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-dropeffect": {
+      "required": false,
+      "tsType": {
+        "name": "\"none\" | \"link\" | \"copy\" | \"execute\" | \"move\" | \"popup\""
+      },
+      "from": "@types/react"
+    },
+    "aria-errormessage": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-expanded": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-flowto": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-grabbed": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-haspopup": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"true\" | \"false\" | \"dialog\" | \"grid\" | \"listbox\" | \"menu\" | \"tree\""
+      },
+      "from": "@types/react"
+    },
+    "aria-hidden": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-invalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\""
+      },
+      "from": "@types/react"
+    },
+    "aria-keyshortcuts": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-labelledby": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-level": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-live": {
+      "required": false,
+      "tsType": {
+        "name": "\"off\" | \"assertive\" | \"polite\""
+      },
+      "from": "@types/react"
+    },
+    "aria-modal": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-multiline": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-multiselectable": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-orientation": {
+      "required": false,
+      "tsType": {
+        "name": "\"horizontal\" | \"vertical\""
+      },
+      "from": "@types/react"
+    },
+    "aria-owns": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-posinset": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-pressed": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"true\" | \"false\" | \"mixed\""
+      },
+      "from": "@types/react"
+    },
+    "aria-readonly": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-relevant": {
+      "required": false,
+      "tsType": {
+        "name": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\""
+      },
+      "from": "@types/react"
+    },
+    "aria-required": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-roledescription": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-rowcount": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-rowindex": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-rowindextext": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "aria-rowspan": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-selected": {
+      "required": false,
+      "tsType": {
+        "name": "Booleanish"
+      },
+      "from": "@types/react"
+    },
+    "aria-setsize": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-sort": {
+      "required": false,
+      "tsType": {
+        "name": "\"none\" | \"ascending\" | \"descending\" | \"other\""
+      },
+      "from": "@types/react"
+    },
+    "aria-valuemax": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-valuemin": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-valuenow": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "from": "@types/react"
+    },
+    "aria-valuetext": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "from": "@types/react"
+    },
+    "dangerouslySetInnerHTML": {
+      "required": false,
+      "tsType": {
+        "name": "{ __html: string | TrustedHTML; }"
+      },
+      "from": "@types/react"
+    },
+    "onCopy": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCopyCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCut": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCutCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPaste": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPasteCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ClipboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionEnd": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionStart": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionUpdate": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCompositionUpdateCapture": {
+      "required": false,
+      "tsType": {
+        "name": "CompositionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onFocus": {
+      "required": false,
+      "tsType": {
+        "name": "FocusEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onFocusCapture": {
+      "required": false,
+      "tsType": {
+        "name": "FocusEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onBlur": {
+      "required": false,
+      "tsType": {
+        "name": "FocusEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onBlurCapture": {
+      "required": false,
+      "tsType": {
+        "name": "FocusEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "ChangeEventHandler<HTMLAnchorElement, Element>"
+      },
+      "from": "@types/react"
+    },
+    "onChangeCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ChangeEventHandler<HTMLAnchorElement, Element>"
+      },
+      "from": "@types/react"
+    },
+    "onBeforeInput": {
+      "required": false,
+      "tsType": {
+        "name": "InputEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onBeforeInputCapture": {
+      "required": false,
+      "tsType": {
+        "name": "InputEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onInput": {
+      "required": false,
+      "tsType": {
+        "name": "InputEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onInputCapture": {
+      "required": false,
+      "tsType": {
+        "name": "InputEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onReset": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onResetCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSubmit": {
+      "required": false,
+      "tsType": {
+        "name": "SubmitEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSubmitCapture": {
+      "required": false,
+      "tsType": {
+        "name": "SubmitEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onInvalidCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoad": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onError": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onErrorCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyDown": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyDownCapture": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyPress": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyPressCapture": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyUp": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onKeyUpCapture": {
+      "required": false,
+      "tsType": {
+        "name": "KeyboardEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAbort": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAbortCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCanPlay": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCanPlayCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCanPlayThrough": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onCanPlayThroughCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDurationChange": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDurationChangeCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEmptied": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEmptiedCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEncrypted": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEncryptedCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEnded": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onEndedCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadedData": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadedDataCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadedMetadata": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadedMetadataCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadStart": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLoadStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPause": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPauseCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPlay": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPlayCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPlaying": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPlayingCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onProgress": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onProgressCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onRateChange": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onRateChangeCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSeeked": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSeekedCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSeeking": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSeekingCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onStalled": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onStalledCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSuspend": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSuspendCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTimeUpdate": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTimeUpdateCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onVolumeChange": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onVolumeChangeCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onWaiting": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onWaitingCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAuxClick": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAuxClickCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onClick": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onClickCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onContextMenu": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onContextMenuCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDoubleClick": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDoubleClickCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDrag": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragEnd": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragEnter": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragEnterCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragExit": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragExitCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragLeave": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragLeaveCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragOver": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragOverCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragStart": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDragStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDrop": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onDropCapture": {
+      "required": false,
+      "tsType": {
+        "name": "DragEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseDown": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseDownCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseEnter": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseLeave": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseMove": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseMoveCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseOut": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseOutCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseOver": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseOverCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseUp": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onMouseUpCapture": {
+      "required": false,
+      "tsType": {
+        "name": "MouseEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSelect": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onSelectCapture": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchCancel": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchCancelCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchEnd": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchMove": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchMoveCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchStart": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTouchStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TouchEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerDown": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerDownCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerMove": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerMoveCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerUp": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerUpCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerCancel": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerCancelCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerEnter": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerLeave": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerOver": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerOverCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerOut": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onPointerOutCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onGotPointerCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onGotPointerCaptureCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLostPointerCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onLostPointerCaptureCapture": {
+      "required": false,
+      "tsType": {
+        "name": "PointerEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onScroll": {
+      "required": false,
+      "tsType": {
+        "name": "UIEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onScrollCapture": {
+      "required": false,
+      "tsType": {
+        "name": "UIEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onScrollEnd": {
+      "required": false,
+      "tsType": {
+        "name": "UIEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onScrollEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "UIEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onWheel": {
+      "required": false,
+      "tsType": {
+        "name": "WheelEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onWheelCapture": {
+      "required": false,
+      "tsType": {
+        "name": "WheelEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationStart": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationEnd": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationIteration": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onAnimationIterationCapture": {
+      "required": false,
+      "tsType": {
+        "name": "AnimationEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onToggle": {
+      "required": false,
+      "tsType": {
+        "name": "ToggleEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onBeforeToggle": {
+      "required": false,
+      "tsType": {
+        "name": "ToggleEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionCancel": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionCancelCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionEnd": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionEndCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionRun": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionRunCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionStart": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "onTransitionStartCapture": {
+      "required": false,
+      "tsType": {
+        "name": "TransitionEventHandler<HTMLAnchorElement>"
+      },
+      "from": "@types/react"
+    },
+    "ref": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLAnchorElement>"
+      }
+    },
+    "scroll": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "prefetch": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Link"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "plain": true,
+  "stories": [
+    {
+      "id": "app-link--1",
+      "name": "데모 앱 /parts/aria-router",
+      "snippet": "import { AppLink } from \"kriedombu-ui\"\n\n<AppLink href=\"/parts/mark\" style={LINK}>\n  표시 견본\n</AppLink>"
+    },
+    {
+      "id": "app-link--2",
+      "name": "데모 앱 /parts/aria-router",
+      "snippet": "import { AppLink } from \"kriedombu-ui\"\n\n<AppLink href=\"/parts/mark\" style={LINK}>\n  안쪽 글 링크\n</AppLink>"
+    },
+    {
+      "id": "app-link--3",
+      "name": "데모 앱 /parts/aria-router",
+      "snippet": "import { AppLink } from \"kriedombu-ui\"\n\n<AppLink href=\"/parts/mark\" target=\"_blank\" style={LINK}>\n  새 탭 링크\n</AppLink>"
+    }
+  ]
+}

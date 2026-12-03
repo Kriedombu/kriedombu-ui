@@ -1,0 +1,95 @@
+{
+  "id": "donut-chart",
+  "name": "DonutChart",
+  "path": "dist/chart/DonutChart.d.ts",
+  "import": "import { DonutChart } from \"kriedombu-ui\"",
+  "summary": "영역 — 이어지는 추이 · 도넛 — 전체 가운데 몫",
+  "avoid": "칸이 적으면 Bars · 조각이 많으면 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "chart-area-donut",
+    "title": "영역 · 도넛 차트"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "data": {
+      "required": true,
+      "tsType": {
+        "name": "readonly DonutDatum[]"
+      },
+      "description": "조각 — { id, label, value }"
+    },
+    "legendLabel": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "totalLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "가운데 합계 이름"
+    },
+    "format": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "comma"
+      },
+      "description": "값 표시 형식"
+    },
+    "activeIndex": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      }
+    },
+    "onActiveChange": {
+      "required": false,
+      "tsType": {
+        "name": "(i: number | null) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "donut-chart--1",
+      "name": "쓰는 법",
+      "snippet": "import { ChartFrame, DonutChart } from \"kriedombu-ui\"\n\n<ChartFrame title=\"결제 수단\" summary=\"카드가 62%입니다\">\n  <DonutChart data={methods} legendLabel=\"결제 수단 몫\" totalLabel=\"전체\" />\n</ChartFrame>"
+    },
+    {
+      "id": "donut-chart--2",
+      "name": "데모 앱 /parts/chart-area-donut",
+      "snippet": "import { DonutChart } from \"kriedombu-ui\"\n\n<DonutChart\n  data={STATUS}\n  legendLabel=\"상태별 주문 수\"\n  format={num}\n  onActiveChange={setDonut}\n/>"
+    },
+    {
+      "id": "donut-chart--3",
+      "name": "데모 앱 /parts/chart-area-donut",
+      "snippet": "import { DonutChart } from \"kriedombu-ui\"\n\n<DonutChart\n  data={[\n    { id: \"bill\", label: \"월말 청구\", value: 70 },\n    { id: \"card\", label: \"카드\", value: 25, tone: \"success\" },\n    { id: \"fail\", label: \"실패\", value: 5, tone: \"danger\" },\n  ]}\n  legendLabel=\"결제 방법\"\n/>"
+    }
+  ]
+}

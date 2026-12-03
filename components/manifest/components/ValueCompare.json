@@ -1,0 +1,105 @@
+{
+  "id": "value-compare",
+  "name": "ValueCompare",
+  "path": "dist/table/ValueCompare.d.ts",
+  "import": "import { ValueCompare } from \"kriedombu-ui\"",
+  "summary": "같은 항목의 두 값을 나란히 놓고 다른 곳을 드러낼 때 — 동시 수정 충돌 · 서류 대조",
+  "avoid": "값이 하나면 DetailList · 여러 줄 자료는 DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "value-compare",
+    "title": "값 비교"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly CompareItem[]"
+      },
+      "description": "{ id, label, left, right, state }"
+    },
+    "leftLabel": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "왼쪽 열 이름(「내 입력」)"
+    },
+    "rightLabel": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "오른쪽 열 이름(「저장된 값」)"
+    },
+    "showSame": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "같은 줄도 보임"
+    },
+    "emphasize": {
+      "required": false,
+      "tsType": {
+        "name": "\"right\" | \"left\" | \"both\""
+      },
+      "defaultValue": {
+        "value": "\"right\""
+      }
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "value-compare--1",
+      "name": "쓰는 법",
+      "snippet": "import { ValueCompare } from \"kriedombu-ui\"\n\n<ValueCompare label=\"변경 충돌 비교\" leftLabel=\"내 입력\" rightLabel=\"저장된 값\" items={conflicts} />"
+    },
+    {
+      "id": "value-compare--2",
+      "name": "데모 앱 /parts/value-compare",
+      "snippet": "import { ValueCompare } from \"kriedombu-ui\"\n\n<ValueCompare\n  label=\"변경 충돌 비교\"\n  leftLabel=\"내 입력\"\n  rightLabel=\"저장된 값\"\n  items={CONFLICT}\n/>"
+    },
+    {
+      "id": "value-compare--3",
+      "name": "데모 앱 /parts/value-compare",
+      "snippet": "import { ValueCompare } from \"kriedombu-ui\"\n\n<ValueCompare\n  label=\"서류 대조\"\n  leftLabel=\"견적서\"\n  rightLabel=\"거래명세서\"\n  emphasize=\"both\"\n  items={[\n    {\n      id: \"qty\",\n      label: \"수량\",\n      left: \"1,100\",\n      right: \"1,000\",\n      state: \"different\",\n    },\n    {\n      id: \"same-text\",\n      label: \"단가\",\n      left: \"0.85\",\n      right: \"0.85\",\n      state: \"different\",\n    },\n  ]}\n/>"
+    }
+  ]
+}

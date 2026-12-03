@@ -1,0 +1,212 @@
+{
+  "id": "quantity-field",
+  "name": "QuantityField",
+  "path": "dist/input/QuantityField.d.ts",
+  "import": "import { QuantityField } from \"kriedombu-ui\"",
+  "summary": "−/+와 직접 입력으로 주문 수량을 받을 때 — 최소와 단위가 있음",
+  "avoid": "자유로운 수는 AmountInput",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "quantity-field",
+    "title": "수량 칸"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "itemName": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "품목 이름 — 읽는 이름에 붙음"
+    },
+    "showLabel": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "NaN"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => void"
+      },
+      "description": "수가 바뀔 때"
+    },
+    "onEmpty": {
+      "required": false,
+      "tsType": {
+        "name": "(had: boolean) => string | null"
+      }
+    },
+    "minValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "최소 주문 수"
+    },
+    "maxValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "step": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "묶음 단위(6병씩)"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "fullWidth": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "hint": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "NumberField"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "quantity-field--1",
+      "name": "쓰는 법",
+      "snippet": "import { QuantityField } from \"kriedombu-ui\"\n\n<QuantityField itemName=\"준마이 720ml\" minValue={6} step={6} value={qty} onChange={setQty} />"
+    },
+    {
+      "id": "quantity-field--2",
+      "name": "데모 앱 /parts/quantity-field",
+      "snippet": "import { QuantityField } from \"kriedombu-ui\"\n\n<QuantityField\n  itemName={`상품 ${id}`}\n  {...p}\n  value={v}\n  onChange={(n) => {\n    setV(n)\n    setLog((l) => [...l, n])\n  }}\n/>"
+    },
+    {
+      "id": "quantity-field--3",
+      "name": "데모 앱 /parts/quantity-field",
+      "snippet": "import { QuantityField } from \"kriedombu-ui\"\n\n<QuantityField itemName=\"조절 안 됨\" defaultValue={3} />"
+    }
+  ]
+}

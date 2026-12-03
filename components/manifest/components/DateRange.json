@@ -1,0 +1,192 @@
+{
+  "id": "date-range",
+  "name": "DateRange",
+  "path": "dist/input/DateRange.d.ts",
+  "import": "import { DateRange } from \"kriedombu-ui\"",
+  "summary": "시작과 끝 날짜 둘을 받을 때",
+  "avoid": "날짜 하나는 DateField · 「오늘 · 최근 7일」 같은 기간 선택은 앱의 도구 줄",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "date-range",
+    "title": "기간 선택"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹 이름"
+    },
+    "showLabel": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "DateRangeValue"
+      },
+      "description": "{ from, to }(조절됨)"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "DateRangeValue"
+      },
+      "defaultValue": {
+        "value": "EMPTY"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: DateRangeValue) => void"
+      },
+      "description": "바뀔 때"
+    },
+    "withCalendar": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "달력 패널 버튼을 붙임"
+    },
+    "minValue": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "maxValue": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onKeyDown": {
+      "required": false,
+      "tsType": {
+        "name": "React.KeyboardEventHandler<HTMLDivElement>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "date-range--1",
+      "name": "쓰는 법",
+      "snippet": "import { DateRange } from \"kriedombu-ui\"\n\n<DateRange label=\"주문일\" name=\"period\" value={range} onChange={setRange} />"
+    },
+    {
+      "id": "date-range--2",
+      "name": "데모 앱 /parts/date-range",
+      "snippet": "import { DateRange } from \"kriedombu-ui\"\n\n<DateRange\n  label=\"주문 기간\"\n  name=\"p\"\n  value={v}\n  onChange={setV}\n  errorMessage={error || undefined}\n  onKeyDown={(e) => {\n    if (e.key === \"Enter\") setKeys((n) => n + 1)\n  }}\n/>"
+    },
+    {
+      "id": "date-range--3",
+      "name": "데모 앱 /parts/date-range",
+      "snippet": "import { DateRange } from \"kriedombu-ui\"\n\n<DateRange\n  label=\"대관 기간\"\n  showLabel\n  withCalendar\n  minValue=\"2026-11-04\"\n  maxValue=\"2026-11-20\"\n  defaultValue={{ from: \"2026-11-10\", to: \"2026-11-12\" }}\n/>"
+    }
+  ]
+}

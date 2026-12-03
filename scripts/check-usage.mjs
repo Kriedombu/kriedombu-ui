@@ -17,7 +17,8 @@
 //  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
 //     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
 //  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)에 이름이 있다(D8 후속)
-//  ⑫ 템플릿 선택(D10 ④): 한 페이지 설명 TEMPLATE_PICK = 내보낸 틀(…Page · …Frame) · 황금 페이지 = 견본 화면 대장 경로 · README 「템플릿 선택」 표 줄이 글자 그대로 · 린트 안내가 페이지 틀을 모두 부름
+//  ⑫ 템플릿 선택(D10 ④ · ⑤): 한 페이지 설명 TEMPLATE_PICK = 내보낸 틀(…Page · …Frame) · 황금 페이지(golden · file) = 황금 페이지 대장 golden/golden.json
+//     (페이지 틀은 /golden/<slug> · 셸 틀은 그 셸을 쓰는 첫 페이지) · 견본 화면(samples) = 견본 화면 대장 경로 · README 「템플릿 선택」 표 줄이 글자 그대로 · 린트 안내가 페이지 틀을 모두 부름
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -33,7 +34,7 @@ const root = path.resolve(import.meta.dirname, "..")
 const USAGE_FILE = process.env.USAGE_FILE ?? "app/(kui)/parts/usage.ts"
 const GUIDE_FILE = process.env.GUIDE_FILE ?? "app/(kui)/guide/data.ts"
 const load = async (f) => import(pathToFileURL(path.resolve(root, f)).href)
-const { USAGE } = await load(USAGE_FILE)
+const { USAGE, EXAMPLES = {} } = await load(USAGE_FILE)
 const guide = await load(GUIDE_FILE)
 
 const failures = []
@@ -386,6 +387,24 @@ const SNIPPETS = [
       ]
     : []),
 ]
+// ⑬ 쓰는 법 덧토막(D10 ⑤ — 부품 매니페스트의 코드 토막 셋을 채움): 이름이 계약 부품 · 토막이 그 이름을 씀(import 줄 밖) · ④ import 대조 · ⑨ 컴파일
+for (const [name, codes] of Object.entries(EXAMPLES)) {
+  if (M[name]?.kind !== "components")
+    fail(
+      `쓰는 법 덧토막 ${name} — 계약 부품 이름이 아니다(app/(kui)/parts/_usage/examples.ts)`
+    )
+  for (const [k, code] of codes.entries()) {
+    const where = `쓰는 법 덧토막 ${name} ${k + 1}`
+    const body = code
+      .split("\n")
+      .filter((l) => !/^import\s/.test(l))
+      .join("\n")
+    if (!new RegExp(`(^|[^\\w.$])${name}\\b`).test(body))
+      fail(`${where} — 토막이 ${name}을 쓰지 않는다`)
+    checkCode(where, code)
+    SNIPPETS.push({ where, code })
+  }
+}
 const known = new Set(SNIPPETS.map((x) => x.code))
 let fence = 0
 for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {
@@ -531,14 +550,45 @@ for (const n of pickNames)
   if (!tplExports.includes(n))
     fail(`템플릿 선택의 ${n}은 components/templates가 내보낸 틀이 아니다`)
 const screenPaths = new Set(screens().map((s) => s.path))
+const GOLDEN = JSON.parse(
+  readFileSync(path.join(root, "golden/golden.json"), "utf8")
+)
+/** 틀 이름 → 황금 페이지 주소 · 패키지 파일(golden.json에서) */
+const goldenOf = (name) => {
+  const page = GOLDEN.pages.find((p) => p.template === name)
+  if (page)
+    return {
+      path: `/golden/${page.slug}`,
+      file: `dist/golden/${page.slug}.tsx`,
+    }
+  const frame = GOLDEN.frames.find((f) => f.template === name)
+  const first = GOLDEN.pages.find((p) => p.frame === name)
+  if (frame && first)
+    return {
+      path: `/golden/${first.slug}`,
+      file: `dist/golden/${frame.slug}.tsx`,
+    }
+  return null
+}
 const guideFix = (r) =>
-  `| \`${r.name}\` | ${r.kind} | ${r.when} | ${r.not} | ${r.golden.map((p) => "`" + p + "`").join(" · ")} |`
+  `| \`${r.name}\` | ${r.kind} | ${r.when} | ${r.not} | \`${r.golden}\` · \`kriedombu-ui/${r.file}\` | ${(r.samples ?? []).map((p) => "`" + p + "`").join(" · ")} |`
 for (const r of pick) {
-  if (!r.golden?.length) fail(`템플릿 선택 ${r.name}에 황금 페이지가 없다`)
-  for (const p of r.golden ?? [])
+  const want = goldenOf(r.name)
+  if (!want)
+    fail(`템플릿 선택 ${r.name}의 황금 페이지가 golden/golden.json에 없다`)
+  else if (r.golden !== want.path || r.file !== want.file)
+    fail(
+      `템플릿 선택 ${r.name}의 황금 페이지 ${r.golden} · ${r.file}가 golden/golden.json(${want.path} · ${want.file})과 다르다`
+    )
+  if (!screenPaths.has(r.golden))
+    fail(
+      `템플릿 선택 ${r.name}의 황금 페이지 ${r.golden}가 견본 화면 대장(app/(sample)/_sample/registry.ts — 황금 페이지 줄)에 없다`
+    )
+  if (!r.samples?.length) fail(`템플릿 선택 ${r.name}에 견본 화면이 없다`)
+  for (const p of r.samples ?? [])
     if (!screenPaths.has(p))
       fail(
-        `템플릿 선택 ${r.name}의 황금 페이지 ${p}가 견본 화면 대장(app/(sample)/_sample/registry.ts) 경로가 아니다`
+        `템플릿 선택 ${r.name}의 견본 화면 ${p}가 견본 화면 대장(app/(sample)/_sample/registry.ts) 경로가 아니다`
       )
   if (!README.includes(guideFix(r)))
     fail(

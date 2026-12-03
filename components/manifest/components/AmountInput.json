@@ -1,0 +1,239 @@
+{
+  "id": "amount-input",
+  "name": "AmountInput",
+  "path": "dist/input/AmountInput.d.ts",
+  "import": "import { AmountInput } from \"kriedombu-ui\"",
+  "summary": "자유롭게 치는 수 — 금액 · 재고 · 도수 · 중량",
+  "avoid": "−/+ 버튼이 있는 주문 수량은 QuantityField",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "amount-input",
+    "title": "금액 · 수 입력"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "앱의 검사 글(「100원 이상」) — 떠날 때 · 저장할 때 알리고 고치면 바로 거둠"
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "FieldWidth"
+      }
+    },
+    "onBlur": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "onFocus": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      }
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number | null) => void"
+      }
+    },
+    "unit": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "칸 뒤 단위(「원」 · 「kg」)"
+    },
+    "maxFractionDigits": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "소수 자리 수(0이면 정수만)"
+    },
+    "groupOnBlur": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "칸을 떠날 때 세 자리 쉼표 · 앞자리 0 정리(치는 동안은 그대로)"
+    },
+    "maxDigits": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "TOTAL_DIGITS"
+      }
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "inputRef": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLInputElement>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "NumberField"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "amount-input--1",
+      "name": "쓰는 법",
+      "snippet": "import { AmountInput } from \"kriedombu-ui\"\n\n<AmountInput\n  label=\"공급 단가\"\n  name=\"price\"\n  unit=\"원\"\n  maxFractionDigits={0}\n  onBlur={() => setChecked(true)}\n  errorMessage={checked && price < 100 ? \"공급 단가는 100원 이상이어야 합니다.\" : undefined}\n/>"
+    },
+    {
+      "id": "amount-input--2",
+      "name": "데모 앱 /parts/amount-input",
+      "snippet": "import { AmountInput } from \"kriedombu-ui\"\n\n<AmountInput\n  label=\"공급 단가\"\n  unit=\"원\"\n  name=\"price\"\n  isRequired\n  value={price}\n  inputRef={priceRef}\n  onChange={(v) => {\n    setPrice(v)\n    setLog((l) => [...l, text(v)])\n    if (!belowMin(v)) setChecked(false)\n  }}\n  onBlur={() => setChecked(true)}\n  errorMessage={checked && belowMin(price) ? PRICE_ERROR : undefined}\n  description=\"100 이상 정수\"\n/>"
+    },
+    {
+      "id": "amount-input--3",
+      "name": "데모 앱 /parts/amount-input",
+      "snippet": "import { AmountInput } from \"kriedombu-ui\"\n\n<AmountInput label=\"재고\" value={stock} onChange={setStock} />"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "prose",
+  "name": "Prose",
+  "path": "dist/text/Prose.d.ts",
+  "import": "import { Prose } from \"kriedombu-ui\"",
+  "summary": "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",
+  "avoid": "화면의 짧은 글에는 쓰지 않음",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "prose",
+    "title": "긴 글 본문"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "HTML 글 — 꼴은 컴포넌트가 정함"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "prose--1",
+      "name": "쓰는 법",
+      "snippet": "import { Prose } from \"kriedombu-ui\"\n\n<Prose>{terms}</Prose>"
+    },
+    {
+      "id": "prose--2",
+      "name": "황금 페이지 document-page",
+      "snippet": "import { Prose } from \"kriedombu-ui\"\n\n<Prose>\n  <h2>제1조 목적</h2>\n  <p>\n    이 계약은 자재몰(이하 공급자)과 나란상사(이하 구매자) 사이의 포장 자재\n    거래에 관한 기본 사항을 정합니다.\n  </p>\n  <h2>제2조 주문과 승인</h2>\n  <p>\n    구매자는 주문서로 주문하고, 공급자는 영업일 하루 안에 승인 여부를 알립니다.\n    재고가 부족하면 나눠 보낼 수 있습니다.\n  </p>\n  <h2>제3조 대금</h2>\n  <p>대금은 매월 말일에 정산하고 다음 달 10일까지 냅니다.</p>\n</Prose>"
+    },
+    {
+      "id": "prose--3",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { Prose } from \"kriedombu-ui\"\n\n<Prose>\n  <p>자재몰 관리에서 주문 승인 · 출고 · 정산을 한곳에서 처리합니다.</p>\n</Prose>"
+    }
+  ]
+}

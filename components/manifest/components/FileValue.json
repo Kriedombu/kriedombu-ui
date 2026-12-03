@@ -1,0 +1,84 @@
+{
+  "id": "file-value",
+  "name": "FileValue",
+  "path": "dist/input/FileValue.d.ts",
+  "import": "import { FileValue } from \"kriedombu-ui\"",
+  "summary": "정보 목록(DetailList)의 값 자리에 파일 하나(여러 파일은 반복)",
+  "avoid": "파일을 고르는 칸은 FileField",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "file-value",
+    "title": "파일 값"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "파일 이름"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "크기 글"
+    },
+    "isLocked": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "잠김(받을 수 없음) 표시"
+    },
+    "actions": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "받기 · 보기 링크"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "file-value--1",
+      "name": "쓰는 법",
+      "snippet": "import { ButtonLink, FileValue } from \"kriedombu-ui\"\n\n<FileValue name=\"사업자등록증.pdf\" size=\"1.2MB\" actions={<ButtonLink href={url} download>받기</ButtonLink>} />"
+    },
+    {
+      "id": "file-value--2",
+      "name": "데모 앱 /parts/file-value",
+      "snippet": "import { Button, FileValue } from \"kriedombu-ui\"\n\n<FileValue\n  actions={\n    <Button size=\"sm\" variant=\"outline\">\n      등록증 등록\n    </Button>\n  }\n/>"
+    },
+    {
+      "id": "file-value--3",
+      "name": "데모 앱 /parts/file-value",
+      "snippet": "import { Button, FileValue } from \"kriedombu-ui\"\n\n<FileValue\n  name=\"사업자등록증.pdf\"\n  size=\"240KB\"\n  isLocked\n  actions={<Button size=\"sm\">새 탭에서 열기</Button>}\n/>"
+    }
+  ]
+}

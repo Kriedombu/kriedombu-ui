@@ -1,0 +1,81 @@
+{
+  "id": "toaster",
+  "name": "Toaster",
+  "path": "dist/notice/Toaster.d.ts",
+  "import": "import { Toaster } from \"kriedombu-ui\"",
+  "summary": "방금 한 일의 결과를 잠깐 알릴 때 — 저장 · 담기 · 내려받기 시작 · 연결 끊김",
+  "avoid": "결정이 필요하거나 계속 보여야 하면 Alert · CommandResult · 실행 취소는 UndoList",
+  "description": "",
+  "jsDocTags": {
+    "root": [
+      "앱 뿌리에 하나 — 없으면 notify의 알림이 뜨지 않는다(README 5절 · check:usage ⑪)"
+    ]
+  },
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "toast",
+    "title": "토스트",
+    "of": "Toast"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "look": {
+      "required": false,
+      "tsType": {
+        "name": "\"card\" | \"pill\""
+      },
+      "description": "card(기본) · pill"
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "ToasterPlacement"
+      },
+      "description": "뜨는 자리 — 앱에 한 번 둔 Toaster에서"
+    },
+    "maxVisible": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "한 번에 보일 수"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Toast"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "toaster--1",
+      "name": "쓰는 법",
+      "snippet": "import { Toaster, notify } from \"kriedombu-ui\"\n\n<Toaster />\nnotify.success(\"장바구니에 담았습니다\")"
+    },
+    {
+      "id": "toaster--2",
+      "name": "README 토막 1",
+      "snippet": "import localFont from \"next/font/local\"\nimport \"./globals.css\"\nimport { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from \"kriedombu-ui\"\nimport { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\nconst pretendard = localFont({\n  src: \"../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2\",\n  weight: \"45 920\",\n  variable: \"--kui-font-body\",\n})\nconst THEME = { storageKey: \"my-theme\", colors: { light: \"#ffffff\", dark: \"#12140f\" } }\n\n<html lang=\"ko\" data-theme=\"light\" data-density=\"compact\" data-radius=\"up\" className={`light ${pretendard.variable}`} suppressHydrationWarning>\n  <head>\n    <ThemeScript config={THEME} />\n  </head>\n  <body>\n    <NextRouter>\n      <ThemeConfigProvider config={THEME}>\n        {children}\n        <RouteAnnouncer />\n        <Toaster />\n        <LeaveGuard />\n      </ThemeConfigProvider>\n    </NextRouter>\n  </body>\n</html>"
+    },
+    {
+      "id": "toaster--3",
+      "name": "데모 앱 /parts/toast",
+      "snippet": "import { Toaster } from \"kriedombu-ui\"\n\n<Toaster />"
+    }
+  ]
+}

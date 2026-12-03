@@ -1,0 +1,127 @@
+{
+  "id": "line-card",
+  "name": "LineCard",
+  "path": "dist/table/LineCard.d.ts",
+  "import": "import { LineCard } from \"kriedombu-ui\"",
+  "summary": "사진 · 이름 · 규격 + 수량 + 금액 + 삭제를 한 카드로 줄줄이 — 장바구니 · 견적함",
+  "avoid": "읽기만 하는 품목은 List · DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "line-card",
+    "title": "담은 줄 카드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "media": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "code": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "href": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "mark": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "{ tone: \"warning\" | \"danger\"; text: ReactNode }"
+      }
+    },
+    "error": {
+      "required": false,
+      "tsType": {
+        "name": "{ title: ReactNode; text?: ReactNode; onRetry?: () => void }"
+      }
+    },
+    "quantity": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "수량 칸 자리"
+    },
+    "adjusted": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "amount": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "금액 자리"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [
+      "Card"
+    ],
+    "hand": [
+      "카드"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "line-card--1",
+      "name": "쓰는 법",
+      "snippet": "import { LineCard, LineCardList } from \"kriedombu-ui\"\n\n<LineCardList\n  label=\"장바구니\"\n  lines={lines}\n  onRemove={remove}\n  onUndo={undo}\n  renderLine={(l) => <LineCard title={l.name} amount={amounts[l.id]} />}\n/>"
+    },
+    {
+      "id": "line-card--2",
+      "name": "데모 앱 /parts/line-card",
+      "snippet": "import { LineCard, Photo, QuantityField } from \"kriedombu-ui\"\n\n<LineCard\n  media={<Photo alt={item.name} ratio=\"1:1\" fallbackIcon={item.icon} />}\n  code={item.code}\n  title={item.name}\n  href={`/parts/line-card?p=${item.id}`}\n  description={item.desc ?? `${item.spec} · 묶음 ${won(item.price)}`}\n  mark={item.returnable === false ? \"반품 불가 품목\" : undefined}\n  notice={item.notice}\n  error={\n    failQty != null\n      ? {\n          title: \"수량을 저장하지 못했습니다\",\n          text: \"연결을 확인한 뒤 다시 시도해 주십시오.\",\n          onRetry: retry,\n        }\n      : undefined\n  }\n  quantity={\n    <QuantityField\n      itemName={item.name}\n      value={item.qty}\n      minValue={1}\n      isPending={isBusy}\n      isDisabled={item.notice?.tone === \"danger\"}\n      onChange={onQty}\n    />\n  }\n  amount={won(item.qty * item.price)}\n/>"
+    },
+    {
+      "id": "line-card--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { LineCard, Photo } from \"kriedombu-ui\"\n\n<LineCard\n  media={<Photo alt=\"택배 박스 2호\" ratio=\"1:1\" />}\n  code=\"BX-002\"\n  title=\"택배 박스 2호\"\n  href=\"/products/bx-002\"\n  description=\"300 × 200 × 150 · 묶음 20장\"\n  notice={{ tone: \"warning\", text: \"재고가 10묶음 남았습니다\" }}\n  amount=\"12,000원\"\n/>"
+    }
+  ]
+}

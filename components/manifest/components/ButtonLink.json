@@ -1,0 +1,153 @@
+{
+  "id": "button-link",
+  "name": "ButtonLink",
+  "path": "dist/button/ButtonLink.d.ts",
+  "import": "import { ButtonLink } from \"kriedombu-ui\"",
+  "summary": "버튼 모양으로 다른 화면 · 새 탭 · 파일 받기로 갈 때",
+  "avoid": "그 자리에서 일을 하면 Button · 글 속 링크는 TextLink",
+  "description": "단추 모양의 링크 — 서버 컴포넌트에서도 그린다",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "button-link",
+    "title": "링크 버튼"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "ButtonSize"
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"danger\""
+      }
+    },
+    "fullWidth": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"narrow\""
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "startIcon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "endIcon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "갈 주소"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "Exclude<ButtonProps[\"variant\"], \"text\">"
+      },
+      "defaultValue": {
+        "value": "\"primary\""
+      },
+      "description": "모양 — Button과 같음(text는 없음)"
+    },
+    "scroll": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "target": {
+      "required": false,
+      "tsType": {
+        "name": "\"_blank\""
+      },
+      "description": "_blank면 새 탭(접근 가능한 이름에 「새 탭」이 붙음)"
+    },
+    "srText": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "download": {
+      "required": false,
+      "tsType": {
+        "name": "true | string | (() => string)"
+      },
+      "description": "파일 받기 — 파일 이름"
+    },
+    "onStart": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "describedBy": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "buttonVariants",
+      "Link"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "button-link--1",
+      "name": "쓰는 법",
+      "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href=\"/orders/new\" variant=\"secondary\">\n  주문서 작성\n</ButtonLink>"
+    },
+    {
+      "id": "button-link--2",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href={PATH} variant=\"outline\">\n  목록으로\n</ButtonLink>"
+    },
+    {
+      "id": "button-link--3",
+      "name": "데모 앱 /parts/button-link",
+      "snippet": "import { ButtonLink } from \"kriedombu-ui\"\n\n<ButtonLink href=\"/parts/button\">주문 보기</ButtonLink>"
+    }
+  ]
+}

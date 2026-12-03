@@ -1,0 +1,130 @@
+{
+  "id": "detail-page",
+  "name": "DetailPage",
+  "path": "dist/templates/DetailPage.d.ts",
+  "import": "import { DetailPage } from \"kriedombu-ui\"",
+  "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+  "avoid": "입력 · 제출이 주인 화면은 FormPage",
+  "description": "상세 틀 — 머리 · 알림 아래 본문과 옆칸. 칸은 줄 높이까지 늘어나 안의 판이 따라올(sticky) 자리를 가진다",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "detail-page",
+    "title": "상세 틀(한 객체)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "header": {
+      "required": false,
+      "tsType": {
+        "name": "PageHeader"
+      },
+      "description": "제목 · 뒤로(back) · 상태(badge tone · label) · 보조 줄(meta)"
+    },
+    "primaryAction": {
+      "required": false,
+      "tsType": {
+        "name": "PageAction"
+      }
+    },
+    "secondaryActions": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SecondaryAction[]"
+      },
+      "description": "보조 행동 자료 — 테두리 버튼 · 인쇄({ print: true })"
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "머리 아래 알림 자리(Alert)"
+    },
+    "loading": {
+      "required": false,
+      "tsType": {
+        "name": "DomProps & { label: string }"
+      }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "PageWidth"
+      },
+      "defaultValue": {
+        "value": "\"page\""
+      }
+    },
+    "aside": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "옆칸(요약 · 활동 · 구매 칸)"
+    },
+    "asideWidth": {
+      "required": false,
+      "tsType": {
+        "name": "256 | 320 | \"half\""
+      },
+      "defaultValue": {
+        "value": "320"
+      },
+      "description": "320(기본) · 256 · half"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [
+    "@frame"
+  ],
+  "mustNotContain": [
+    "@page"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": [
+      "Container",
+      "PageHead"
+    ]
+  },
+  "surface": false,
+  "template": "page",
+  "golden": {
+    "page": "dist/golden/detail-page.tsx",
+    "frame": "dist/golden/admin-frame.tsx"
+  },
+  "stories": [
+    {
+      "id": "detail-page--1",
+      "name": "쓰는 법",
+      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"OR-1124-01\", badge: { tone: \"warning\", label: \"승인 대기\" } }}\n  secondaryActions={[{ print: true }]}\n  primaryAction={{ label: \"승인\", onPress: approve }}\n  aside={summary}\n>\n  {sections}\n</DetailPage>"
+    },
+    {
+      "id": "detail-page--2",
+      "name": "데모 앱 /parts/detail-page",
+      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage header={{ title: \"공지 상세\" }}>\n  <>{/* … */}</>\n</DetailPage>"
+    },
+    {
+      "id": "detail-page--3",
+      "name": "샘플 화면 (web)/products/[id]",
+      "snippet": "import { DetailPage, Skeleton } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: c.loading, isHidden: true }}\n  loading={{ label: c.loading, \"data-testid\": \"loading\" }}\n  asideWidth=\"half\"\n  aside={\n    <>\n      <Skeleton width=\"80%\" />\n      <Skeleton width=\"40%\" />\n      <Skeleton lines={3} />\n    </>\n  }\n>\n  <Skeleton shape=\"box\" />\n</DetailPage>"
+    }
+  ]
+}

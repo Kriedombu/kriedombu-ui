@@ -1,0 +1,77 @@
+{
+  "id": "anchor-nav",
+  "name": "AnchorNav",
+  "path": "dist/nav/AnchorNav.d.ts",
+  "import": "import { AnchorNav } from \"kriedombu-ui\"",
+  "summary": "긴 화면에서 섹션으로 내려갈 때",
+  "avoid": "화면을 옮기면 링크 · 내용을 바꿔 보이면 Tabs",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "anchor-nav",
+    "title": "페이지 안 바로가기"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly AnchorNavItem[]"
+      },
+      "description": "{ id, label } — id는 섹션 제목의 id"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "이름(「상품 정보 바로가기」)"
+    },
+    "orientation": {
+      "required": false,
+      "tsType": {
+        "name": "\"horizontal\" | \"vertical\""
+      },
+      "defaultValue": {
+        "value": "\"horizontal\""
+      },
+      "description": "horizontal 가로 줄 · vertical 옆 열 목차(지금 섹션 표시)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "anchor-nav--1",
+      "name": "쓰는 법",
+      "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav label=\"상품 정보 바로가기\" items={[{ id: \"spec\", label: \"규격\" }, { id: \"ship\", label: \"배송\" }]} />"
+    },
+    {
+      "id": "anchor-nav--2",
+      "name": "데모 앱 /parts/anchor-nav",
+      "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav label=\"설정 바로가기\" items={PARTS} />"
+    },
+    {
+      "id": "anchor-nav--3",
+      "name": "데모 앱 /parts/anchor-nav",
+      "snippet": "import { AnchorNav } from \"kriedombu-ui\"\n\n<AnchorNav\n  label=\"설정 앞 셋 바로가기(견본 78과 같은 셋)\"\n  items={PARTS.slice(0, 3)}\n/>"
+    }
+  ]
+}

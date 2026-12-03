@@ -1,0 +1,115 @@
+{
+  "id": "disclosure",
+  "name": "Disclosure",
+  "path": "dist/card/Disclosure.d.ts",
+  "import": "import { Disclosure } from \"kriedombu-ui\"",
+  "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+  "avoid": "나란히 견줄 내용은 Panel · 아래 담기 막대의 접기는 StickyBar",
+  "description": "두 줄 머리 하나",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "disclosure",
+    "title": "펼치는 카드 · 공지 접기"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "subtitle": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "isExpanded": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultExpanded": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onExpandedChange": {
+      "required": false,
+      "tsType": {
+        "name": "(expanded: boolean) => void"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "collapseBelow": {
+      "required": false,
+      "tsType": {
+        "name": "768 | 1024"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Disclosure"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "disclosure--1",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { Disclosure } from \"kriedombu-ui\"\n\n<Disclosure title=\"배송지\" subtitle=\"경기도 성남시 분당구 · 김민지\">\n  <p style={{ margin: 0 }}>문 앞에 놓아 주십시오.</p>\n</Disclosure>"
+    },
+    {
+      "id": "disclosure--2",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { Disclosure } from \"kriedombu-ui\"\n\n<Disclosure title=\"기간\" subtitle=\"최근 30일\" collapseBelow={768}>\n  <p style={{ margin: 0 }}>2026.10.27 - 2026.11.25</p>\n</Disclosure>"
+    },
+    {
+      "id": "disclosure--3",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { Disclosure } from \"kriedombu-ui\"\n\n<Disclosure title=\"상태\" subtitle=\"전체\" collapseBelow={1024}>\n  <p style={{ margin: 0 }}>승인 대기 · 출고 준비</p>\n</Disclosure>"
+    }
+  ]
+}

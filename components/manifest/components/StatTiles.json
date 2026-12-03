@@ -1,0 +1,88 @@
+{
+  "id": "stat-tiles",
+  "name": "StatTiles",
+  "path": "dist/card/StatTiles.d.ts",
+  "import": "import { StatTiles } from \"kriedombu-ui\"",
+  "summary": "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+  "avoid": "추이는 Bars · 이름과 값 여럿은 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "stat-tiles",
+    "title": "숫자 타일"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹 이름"
+    },
+    "tiles": {
+      "required": true,
+      "tsType": {
+        "name": "readonly StatTile[]"
+      },
+      "description": "칸 목록 — { id, label, value, unit?, href? }"
+    },
+    "total": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "합계 칸"
+    },
+    "formatValue": {
+      "required": false,
+      "tsType": {
+        "name": "(n: number) => string"
+      },
+      "defaultValue": {
+        "value": "comma"
+      },
+      "description": "값 표시 형식"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [
+      "통계 칸"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "stat-tiles--1",
+      "name": "쓰는 법",
+      "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles label=\"오늘 할 일\" tiles={[{ id: \"wait\", label: \"승인 대기\", value: 5, href: \"/orders?st=wait\" }]} />"
+    },
+    {
+      "id": "stat-tiles--2",
+      "name": "황금 페이지 overview-page",
+      "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles\n  label=\"오늘 할 일\"\n  tiles={[\n    {\n      id: \"wait\",\n      label: \"승인 대기\",\n      value: 5,\n      tone: \"warning\",\n      href: \"/golden/detail-page\",\n    },\n    { id: \"ship\", label: \"출고 준비\", value: 12, tone: \"info\" },\n    { id: \"done\", label: \"출고 완료\", value: 31, tone: \"success\" },\n  ]}\n/>"
+    },
+    {
+      "id": "stat-tiles--3",
+      "name": "데모 앱 /parts/stat-tiles",
+      "snippet": "import { StatTiles } from \"kriedombu-ui\"\n\n<StatTiles label=\"상태별 건수\" total={40} tiles={SEVEN.slice(0, 4)} />"
+    }
+  ]
+}

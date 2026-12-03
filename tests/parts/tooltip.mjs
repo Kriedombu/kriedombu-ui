@@ -1,7 +1,7 @@
 // 63 Tooltip — 명세 50의 시험 줄 · UC-63
 import { openAxe } from "../open-axe.mjs"
 import { focus, gone, hydrated, num, openBy } from "../overlay-lib.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { ABSENT_MS, WAIT_MS } from "../lib.mjs"
 
 const TIP = '[role="tooltip"]'
 const tips = (t) => t.page.locator(TIP).count()
@@ -137,6 +137,39 @@ export default [
             ),
             "떠난 단추의 풍선은 닫힘"
           )
+        },
+      "뜨기 전에 닫음(Esc · 누름) — 미뤄 둔 초점 열기가 뒤에 다시 열지 않음(D10 ⑤)":
+        async (t) => {
+          // 초점으로 여는 것은 두 그림 틀 뒤 — 그 사이의 닫힘이 미뤄 둔 열기를 지우지 않으면 닫은 뒤에 떴다
+          // (79 stepper 「잘린 단계는 Tab」 — Esc로 닫은 뒤 앞 초점의 열기가 다시 엶 · 크로미움 부하 40벌에 1 · 2026-12-03).
+          // 늦음 주입: 쥔 시계라 그림 틀(requestAnimationFrame)이 t.tick 전에는 돌지 않는다 — 초점 뒤 틀을 넘기기 전에 닫는다
+          for (const how of ["Escape", "누름"]) {
+            await t.openHeld()
+            await hydrated(t, '[data-testid="described"]')
+            // 자리는 초점 전에 읽는다 — 초점 뒤에는 틀을 넘기지 않으므로
+            const xy = await at(t, "described")
+            await keyFocus(t, "described")
+            if (how === "Escape") await t.page.keyboard.press("Escape")
+            else {
+              await t.page.mouse.move(...xy)
+              await t.page.mouse.down()
+              await t.page.mouse.up()
+            }
+            // 틀 여럿 · 올림 지연(200) 앞까지
+            await t.tick(150)
+            const late = await t.page
+              .locator(TIP)
+              .first()
+              .waitFor({ timeout: ABSENT_MS })
+              .then(
+                () => true,
+                () => false
+              )
+            t.eq(late, false, `${how} 뒤 다시 뜨지 않음`)
+            // 웹킷은 누른 단추에 초점을 두지 않는다(엔진 동작) — 초점은 Esc 쪽만 잰다
+            if (how === "Escape")
+              t.eq(await focus(t), "described", "Esc 뒤 초점 그대로")
+          }
         },
       "초점으로 연 풍선이 있는데 다른 단추에 올림 — 앞의 것이 닫혀 하나(05 50 63 동작)":
         async (t) => {

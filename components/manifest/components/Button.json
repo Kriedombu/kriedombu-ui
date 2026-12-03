@@ -1,0 +1,217 @@
+{
+  "id": "button",
+  "name": "Button",
+  "path": "dist/button/Button.d.ts",
+  "import": "import { Button } from \"kriedombu-ui\"",
+  "summary": "누르면 그 자리에서 일을 할 때 — 저장 · 담기 · 열기",
+  "avoid": "다른 화면으로 가면 ButtonLink · 아이콘만 있으면 IconButton · 켜고 끄면 ToggleButton",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "button",
+    "title": "버튼"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "ButtonVariant"
+      },
+      "defaultValue": {
+        "value": "\"primary\""
+      },
+      "description": "모양 — primary(기본) · secondary · outline · ghost · danger · text"
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"danger\""
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "ButtonSize"
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 버튼 그룹 — SplitPane 너비 버튼)"
+    },
+    "fullWidth": {
+      "required": false,
+      "tsType": {
+        "name": "boolean | \"narrow\""
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "처리 중 — 흐리지 않고, 다시 눌러도 한 번만 나감"
+    },
+    "pendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "showPendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "spinnerPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "SpinnerPlacement"
+      },
+      "defaultValue": {
+        "value": "\"start\""
+      },
+      "description": "처리 중 글을 보일 때 스피너의 자리 — start(글 앞) · end(글 뒤)"
+    },
+    "labels": {
+      "required": false,
+      "tsType": {
+        "name": "readonly ReactNode[]"
+      }
+    },
+    "startIcon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "endIcon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "ref": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLButtonElement>"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "react-aria"
+    },
+    "slot": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "from": "react-aria-components"
+    },
+    "type": {
+      "required": false,
+      "tsType": {
+        "name": "\"button\" | \"submit\" | \"reset\""
+      },
+      "from": "react-aria"
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "react-aria"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "react-aria"
+    },
+    "formAction": {
+      "required": false,
+      "tsType": {
+        "name": "string | ((formData: FormData) => void | Promise<void>)"
+      },
+      "from": "react-aria"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "react-aria"
+    },
+    "onPress": {
+      "required": false,
+      "tsType": {
+        "name": "((e: PressEvent) => void)"
+      },
+      "description": "누를 때 할 일",
+      "from": "@react-types/shared"
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@react-types/shared"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Button",
+      "buttonVariants"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "button--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button } from \"kriedombu-ui\"\n\n<Button isPending={saving} pendingLabel=\"저장 중\" showPendingLabel spinnerPlacement=\"start\" onPress={save}>\n  저장\n</Button>"
+    },
+    {
+      "id": "button--2",
+      "name": "README 토막 2",
+      "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
+    },
+    {
+      "id": "button--3",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { Button } from \"kriedombu-ui\"\n\n<Button type=\"submit\" fullWidth>\n  로그인\n</Button>"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "field-links",
+  "name": "FieldLinks",
+  "path": "dist/input/field-parts.d.ts",
+  "import": "import { FieldLinks } from \"kriedombu-ui\"",
+  "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
+  "avoid": "여러 줄은 TextArea · 수는 AmountInput · QuantityField · 값이 정해져 있으면 Select",
+  "description": "오류 글 안의 링크 묶음 — 링크끼리 줄을 나누지 않는다(13r-2)",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "field",
+    "title": "입력 칸",
+    "of": "Field"
+  },
+  "props": {
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "field-links--1",
+      "name": "데모 앱 /parts/field",
+      "snippet": "import { AppLink, Field, FieldLinks } from \"kriedombu-ui\"\n\n<Field\n  label=\"이메일\"\n  type=\"email\"\n  defaultValue=\"manager@example.com\"\n  errorMessage={\n    <>\n      <b>이미 가입된 이메일입니다.</b> 로그인하거나 다른 이메일로 가입해\n      주십시오.{\" \"}\n      <FieldLinks>\n        <AppLink href=\"/parts/button\">로그인</AppLink> ·{\" \"}\n        <AppLink href=\"/parts/button-link\">비밀번호 재설정</AppLink>\n      </FieldLinks>\n    </>\n  }\n/>"
+    },
+    {
+      "id": "field-links--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { AppLink, Field, FieldLinks } from \"kriedombu-ui\"\n\n<Field\n  label=\"사업자 등록 번호\"\n  name=\"biz\"\n  errorMessage={\n    <>\n      이미 등록된 번호입니다.{\" \"}\n      <FieldLinks>\n        <AppLink href=\"/login\">로그인</AppLink> · <AppLink href=\"/help/biz\">번호 문의</AppLink>\n      </FieldLinks>\n    </>\n  }\n/>"
+    },
+    {
+      "id": "field-links--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { AppLink, FieldLinks, TextArea } from \"kriedombu-ui\"\n\n<TextArea\n  label=\"요청 사항\"\n  name=\"memo\"\n  errorMessage={\n    <>\n      500자까지 적을 수 있습니다.{\" \"}\n      <FieldLinks>\n        <AppLink href=\"/help/order\">주문 도움말</AppLink>\n      </FieldLinks>\n    </>\n  }\n/>"
+    }
+  ]
+}

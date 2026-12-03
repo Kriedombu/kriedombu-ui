@@ -1,0 +1,123 @@
+{
+  "id": "form-frame",
+  "name": "FormFrame",
+  "path": "dist/input/FormFrame.d.ts",
+  "import": "import { FormFrame } from \"kriedombu-ui\"",
+  "summary": "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
+  "avoid": "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "form-frame",
+    "title": "폼 틀 · 그룹"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "ref": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLFormElement>"
+      },
+      "from": "@types/react"
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "string | ((formData: FormData) => void | Promise<void>)"
+      },
+      "from": "@types/react"
+    },
+    "onSubmit": {
+      "required": false,
+      "tsType": {
+        "name": "SubmitEventHandler<HTMLFormElement>"
+      },
+      "description": "제출할 때",
+      "from": "@types/react"
+    },
+    "onReset": {
+      "required": false,
+      "tsType": {
+        "name": "ReactEventHandler<HTMLFormElement>"
+      },
+      "from": "@types/react"
+    },
+    "method": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "from": "@types/react"
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "맨 위 결과 · 거절 안내 자리"
+    },
+    "actions": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "끝 버튼 그룹"
+    },
+    "requiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "RequiredMark"
+      },
+      "description": "필수 표시 방식 — 칸마다 별표 · 필수가 아닌 칸에 「선택」"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "form-frame--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, Field, FormFrame, FormSection } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"배송 정보\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <FormSection title=\"받는 분\">\n    <Field label=\"이름\" name=\"name\" isRequired />\n  </FormSection>\n</FormFrame>"
+    },
+    {
+      "id": "form-frame--2",
+      "name": "README 토막 2",
+      "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
+    },
+    {
+      "id": "form-frame--3",
+      "name": "데모 앱 /parts/form-frame",
+      "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame\n  aria-label={`폭 ${w}`}\n  actions={<Button fullWidth=\"narrow\">저장</Button>}\n>\n  <Field label=\"이름\" />\n</FormFrame>"
+    }
+  ]
+}

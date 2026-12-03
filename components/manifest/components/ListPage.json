@@ -1,0 +1,121 @@
+{
+  "id": "list-page",
+  "name": "ListPage",
+  "path": "dist/templates/ListPage.d.ts",
+  "import": "import { ListPage } from \"kriedombu-ui\"",
+  "summary": "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 머리 · 주 행동 · 알림 · 목록, 왼쪽 필터 칸은 filter",
+  "avoid": "한 객체는 DetailPage · 목록 옆에 상세를 붙이면 ListDetailPage",
+  "description": "목록 틀 — 왼쪽 필터 칸이 있으면 칸마다 위아래 --sec(필터 칸의 세로선이 머리글 아래부터 닿게 — W2 판정 3-3)",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "list-page",
+    "title": "목록 틀(여러 객체)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "header": {
+      "required": false,
+      "tsType": {
+        "name": "PageHeader"
+      },
+      "description": "제목 · 설명 · 건수(meta) — 글 자료"
+    },
+    "primaryAction": {
+      "required": false,
+      "tsType": {
+        "name": "PageAction"
+      },
+      "description": "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료"
+    },
+    "secondaryActions": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SecondaryAction[]"
+      }
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "loading": {
+      "required": false,
+      "tsType": {
+        "name": "DomProps & { label: string }"
+      },
+      "description": "불러오는 중 — 틀이 본문을 뼈대 묶음으로(읽는 글 label)"
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "\"page\" | \"full\""
+      },
+      "defaultValue": {
+        "value": "\"page\""
+      },
+      "description": "page(1200) · full"
+    },
+    "filter": {
+      "required": false,
+      "tsType": {
+        "name": "DomProps & { label: string; children: ReactNode }"
+      },
+      "description": "왼쪽 필터 칸 — 이름(label)과 내용"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [
+    "@frame"
+  ],
+  "mustNotContain": [
+    "@page"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": [
+      "Container",
+      "PageHead"
+    ]
+  },
+  "surface": false,
+  "template": "page",
+  "golden": {
+    "page": "dist/golden/list-page.tsx",
+    "frame": "dist/golden/site-frame.tsx"
+  },
+  "stories": [
+    {
+      "id": "list-page--1",
+      "name": "쓰는 법",
+      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"주문 관리\", meta: \"전체 12건\" }}\n  primaryAction={{ label: \"상품 등록\", href: \"/products/new\" }}\n>\n  {table}\n</ListPage>"
+    },
+    {
+      "id": "list-page--2",
+      "name": "황금 페이지 list-page",
+      "snippet": "import {\n  CardGrid,\n  FilterDrawer,\n  FilterPanel,\n  ListPage,\n  ListPageFilterToggle,\n  Pagination,\n  Price,\n  ProductCard,\n  Stack,\n  StatusBadge,\n} from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"상품\", meta: \"전체 6개\" }}\n  filter={{ label: \"필터\", children: <FilterPanel groups={GROUPS} /> }}\n>\n  <Stack gap=\"section\">\n    <ListPageFilterToggle>\n      <FilterDrawer label=\"필터\" resetHref={PATH}>\n        <FilterPanel groups={GROUPS} headingLevel={3} />\n      </FilterDrawer>\n    </ListPageFilterToggle>\n    <CardGrid aria-label=\"상품 목록\">\n      {PRODUCTS.map((p) => (\n        <ProductCard\n          key={p.id}\n          href={`${PATH}?id=${p.id}`}\n          name={p.name}\n          photo={{ ratio: \"1:1\" }}\n          description={p.note}\n          badges={\n            p.id === \"p02\" ? (\n              <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n            ) : undefined\n          }\n          price={<Price value={p.price} />}\n        />\n      ))}\n    </CardGrid>\n    <Pagination page={1} size={6} total={6} path={PATH} unit=\"개\" />\n  </Stack>\n</ListPage>"
+    },
+    {
+      "id": "list-page--3",
+      "name": "데모 앱 /parts/list-page",
+      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{\n    title: \"주문 관리\",\n    description: \"거래처의 주문을 확인하고 처리합니다.\",\n    meta: \"전체 3건\",\n  }}\n  primaryAction={{\n    label: \"상품 등록\",\n    href: \"/parts/list-page?at=new\",\n  }}\n>\n  <>{/* … */}</>\n</ListPage>"
+    }
+  ]
+}

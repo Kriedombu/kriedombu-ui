@@ -4,9 +4,10 @@
 //   ② 주 동작 수 상한 — NVIDIA Elements no-excessive-primary-actions(쪽마다 2) · 열린 대화 창은 따로 센다
 //   ③ 모서리 값 하나 — 표면(kui 표면 · 손 카드)의 계산된 모서리 값이 한 가지
 //   ④ 글꼴 — Pretendard가 실제로 불러와졌는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
-// 표면 · 자리 이름은 린트 · 조립 측정기와 같은 자료(components/lint/assembly.ts · kui-names.json)
+//   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
+// 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
-import { KUI_SURFACES } from "../lint/data.ts"
+import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
 
 /** page.evaluate가 있는 것(Playwright Page · Frame — playwright를 부르지 않고 꼴만). 메서드 꼴이라 매개변수를 양쪽으로 맞춰 본다 —
  *  화살표 꼴(evaluate: (fn …) => …)로 쓰면 Playwright Page를 넘길 때 형 오류(2026-12-03 tsc로 잼) */
@@ -36,6 +37,8 @@ export type RenderReport = {
   radii: Record<string, string>
   /** 불러온 글꼴 이름 · body 글꼴 첫 이름 */
   font: { loaded: string[]; body: string } | null
+  /** 자리 규칙을 어긴 곳 「부품 — 까닭」 */
+  placement: string[]
 }
 
 type Arg = {
@@ -45,6 +48,10 @@ type Arg = {
   allow: readonly string[]
   maxPrimary: number
   font: string | false
+  placement: Record<
+    string,
+    { names: string[]; allowedIn: string[]; mustNotContain: string[] }
+  >
 }
 
 // 브라우저에서 도는 몸 — 바깥 이름을 부르지 않는다(Playwright가 글로 옮겨 보냄)
@@ -201,7 +208,44 @@ async function inPage(arg: Arg): Promise<RenderReport> {
         `body 글꼴의 첫 이름이 ${body} — 불러온 ${loaded.join(" · ")}가 아닙니다(next/font/local의 variable을 --kui-font-body로 · html에 className)`
       )
   }
-  return { violations, surfaces: surfaces.length, nested, primary, radii, font }
+
+  // ⑤ 자리 — 자리 이름 → 놓일 곳(조상 자리) · 안에 두지 않을 것(자손 자리)
+  const placement: string[] = []
+  for (const [slot, rule] of Object.entries(arg.placement)) {
+    const who = rule.names.join(" · ")
+    for (const el of document.querySelectorAll(`[data-slot="${slot}"]`)) {
+      if (!shown(el)) continue
+      if (
+        rule.allowedIn.length &&
+        !rule.allowedIn.some((a) =>
+          el.parentElement?.closest(`[data-slot="${a}"]`)
+        )
+      )
+        placement.push(
+          `${who} — ${rule.allowedIn.join(" · ")} 안에 둡니다(지금 밖)`
+        )
+      for (const n of rule.mustNotContain) {
+        const inner = [...el.querySelectorAll(`[data-slot="${n}"]`)].filter(
+          shown
+        )
+        if (inner.length)
+          placement.push(`${who} — 안에 ${n}을 두지 않습니다(${inner.length})`)
+      }
+    }
+  }
+  if (placement.length)
+    violations.push(
+      `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`
+    )
+  return {
+    violations,
+    surfaces: surfaces.length,
+    nested,
+    primary,
+    radii,
+    font,
+    placement,
+  }
 }
 
 /** 그린 쪽을 잰다 — violations가 비면 통과 */
@@ -220,6 +264,7 @@ export async function checkRender(
     allow: [...NESTING_ALLOWED, ...(options.allowNested ?? [])],
     maxPrimary: options.maxPrimary ?? 2,
     font: options.font ?? "pretendard",
+    placement: KUI_PLACEMENT,
   }
   return page.evaluate(inPage, arg)
 }

@@ -1,0 +1,70 @@
+{
+  "id": "scope",
+  "name": "Scope",
+  "path": "dist/core/scope.d.ts",
+  "import": "import { Scope } from \"kriedombu-ui\"",
+  "summary": "구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다.",
+  "description": "구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다. 자리를 차지하지 않는다",
+  "jsDocTags": {},
+  "layer": null,
+  "layerEn": null,
+  "part": null,
+  "props": {
+    "density": {
+      "required": false,
+      "tsType": {
+        "name": "Density"
+      }
+    },
+    "radius": {
+      "required": false,
+      "tsType": {
+        "name": "Radius"
+      }
+    },
+    "mode": {
+      "required": false,
+      "tsType": {
+        "name": "ThemeMode"
+      }
+    },
+    "theme": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "scope--1",
+      "name": "README 토막 5",
+      "snippet": "import { Panel, Scope, useScope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <Panel title=\"안내\">{children}</Panel>\n</Scope>\nconst { density } = useScope()"
+    },
+    {
+      "id": "scope--2",
+      "name": "데모 앱 /parts/bank-field",
+      "snippet": "import { BankField, Scope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <BankField banks={BANKS} />\n</Scope>"
+    },
+    {
+      "id": "scope--3",
+      "name": "데모 앱 /parts/bottom-sheet",
+      "snippet": "import { BottomSheet, Button, Scope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <BottomSheet\n    trigger={<Button variant=\"outline\">넉넉</Button>}\n    title=\"넉넉 시트\"\n  >\n    본문\n  </BottomSheet>\n</Scope>"
+    }
+  ]
+}

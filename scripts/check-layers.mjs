@@ -63,7 +63,9 @@ for (const n of names)
   if (!rows.some((r) => r.layer === n)) failures.push(`층 「${n}」에 줄이 없다`)
 // ④
 for (const s of S) {
-  const want = s.group === "견본 화면" ? "페이지" : "템플릿"
+  // 견본 화면 · 황금 페이지(D10 ⑤ — 틀에 실제 내용을 넣은 한 장)는 페이지, 화면 틀은 템플릿
+  const want =
+    s.group === "견본 화면" || s.group === "황금 페이지" ? "페이지" : "템플릿"
   if (s.layer && s.layer !== want)
     failures.push(
       `견본 화면 대장 ${s.slug} — ${s.group}은 ${want}(지금 ${s.layer})`

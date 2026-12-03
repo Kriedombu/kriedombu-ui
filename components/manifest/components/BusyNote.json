@@ -1,0 +1,89 @@
+{
+  "id": "busy-note",
+  "name": "BusyNote",
+  "path": "dist/status/ProgressBar.d.ts",
+  "import": "import { BusyNote } from \"kriedombu-ui\"",
+  "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+  "avoid": "버튼 처리 중은 Button isPending · 첫 렌더는 Skeleton",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "progress",
+    "title": "내비게이션 진행 바 · 진행 바"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "elapsed": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "onAbort": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      },
+      "description": "중단 버튼을 붙임"
+    },
+    "spinnerPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "SpinnerPlacement"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Alert",
+      "Spinner"
+    ],
+    "hand": [
+      "안내"
+    ],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "busy-note--1",
+      "name": "데모 앱 /parts/progress",
+      "snippet": "import { BusyNote } from \"kriedombu-ui\"\n\n<BusyNote\n  title=\"서류를 읽고 있습니다. 1분쯤 걸릴 수 있습니다.\"\n  note={copy.busyNote.steps(step, 2)}\n  elapsed={seconds}\n  onAbort={() => setAborts((n) => n + 1)}\n/>"
+    },
+    {
+      "id": "busy-note--2",
+      "name": "데모 앱 /parts/progress",
+      "snippet": "import { BusyNote } from \"kriedombu-ui\"\n\n<BusyNote title=\"내보내는 중입니다.\" />"
+    },
+    {
+      "id": "busy-note--3",
+      "name": "데모 앱 /parts/progress",
+      "snippet": "import { BusyNote } from \"kriedombu-ui\"\n\n<BusyNote\n  title=\"내보내는 중입니다.\"\n  spinnerPlacement=\"end\"\n  onAbort={() => {}}\n/>"
+    }
+  ]
+}

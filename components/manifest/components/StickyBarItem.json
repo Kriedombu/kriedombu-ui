@@ -1,0 +1,114 @@
+{
+  "id": "sticky-bar-item",
+  "name": "StickyBarItem",
+  "path": "dist/overlay/StickyBarItem.d.ts",
+  "import": "import { StickyBarItem } from \"kriedombu-ui\"",
+  "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+  "avoid": "칸 몇 개인 폼의 저장은 ButtonGroup",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "sticky-bar",
+    "title": "하단 sticky 바",
+    "of": "StickyBar"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "amount": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "quantity": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "onLess": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "onMore": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "lessLock": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "moreLock": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onRemove": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "sticky-bar-item--1",
+      "name": "데모 앱 /parts/sticky-bar",
+      "snippet": "import { StickyBarItem } from \"kriedombu-ui\"\n\n<StickyBarItem\n  key={p.id}\n  name={p.name}\n  href={`/parts/sticky-bar?item=${p.id}`}\n  note={p.id === \"bag\" ? \"재고 적음\" : undefined}\n  amount={won(p.price * p.qty)}\n  quantity={`${p.qty}묶음`}\n  lessLock={\n    p.qty <= p.min\n      ? `최소 주문 수량 ${p.min}묶음이라 더 줄일 수 없습니다`\n      : undefined\n  }\n  onLess={() => set(p.id, p.qty - 1)}\n  onMore={() => set(p.id, p.qty + 1)}\n  onRemove={() => setPicks((x) => x.filter((y) => y !== p))}\n/>"
+    },
+    {
+      "id": "sticky-bar-item--2",
+      "name": "데모 앱 /parts/sticky-bar",
+      "snippet": "import { Button, StickyBar, StickyBarItem } from \"kriedombu-ui\"\n\n<StickyBar\n  position=\"sticky\"\n  detailLabel=\"3개 품목\"\n  detail={\n    <>\n      <StickyBarItem name=\"택배박스 2호\" />\n      <StickyBarItem name={KO60} />\n      <StickyBarItem name=\"완충 봉투\" />\n    </>\n  }\n  isExpanded={isOpen}\n  onExpandedChange={setOpen}\n  summaryLabel=\"합계\"\n  summaryValue=\"54,500원\"\n>\n  <Button>담기</Button>\n</StickyBar>"
+    },
+    {
+      "id": "sticky-bar-item--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { Button, StickyBar, StickyBarItem } from \"kriedombu-ui\"\n\n<StickyBar\n  summaryLabel=\"합계\"\n  summaryValue=\"36,000원\"\n  detailLabel=\"2개 품목\"\n  detail={\n    <>\n      <StickyBarItem name=\"택배 박스 2호\" quantity=\"2묶음\" amount=\"24,000원\" onRemove={() => remove(\"bx-2\")} />\n      <StickyBarItem name=\"완충 봉투\" quantity=\"1묶음\" amount=\"12,000원\" onRemove={() => remove(\"bag\")} />\n    </>\n  }\n>\n  <Button>담기</Button>\n</StickyBar>"
+    }
+  ]
+}

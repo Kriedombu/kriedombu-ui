@@ -1,0 +1,98 @@
+{
+  "id": "prev-next",
+  "name": "PrevNext",
+  "path": "dist/nav/PrevNext.d.ts",
+  "import": "import { PrevNext } from \"kriedombu-ui\"",
+  "summary": "같은 목록의 이전 · 다음 항목으로 옮길 때",
+  "avoid": "목록의 페이지는 Pagination",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "prev-next",
+    "title": "앞뒤 항목 이동"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "total": {
+      "required": true,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "항목 수"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "지금 번호(조절됨)"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(value: number) => void"
+      }
+    },
+    "prevHref": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "description": "링크 형식 — 이전 주소"
+    },
+    "nextHref": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "description": "링크 형식 — 다음 주소"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Pagination"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "prev-next--1",
+      "name": "쓰는 법",
+      "snippet": "import { PrevNext } from \"kriedombu-ui\"\n\n<PrevNext total={12} value={3} prevHref=\"/orders/2\" nextHref=\"/orders/4\" />"
+    },
+    {
+      "id": "prev-next--2",
+      "name": "데모 앱 /parts/prev-next",
+      "snippet": "import { PrevNext } from \"kriedombu-ui\"\n\n<PrevNext\n  total={12}\n  defaultValue={3}\n  onChange={(v) => setLog((l) => [...l, v])}\n/>"
+    },
+    {
+      "id": "prev-next--3",
+      "name": "데모 앱 /parts/prev-next",
+      "snippet": "import { PrevNext } from \"kriedombu-ui\"\n\n<PrevNext total={60} defaultValue={12} />"
+    }
+  ]
+}

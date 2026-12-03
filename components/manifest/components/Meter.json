@@ -1,0 +1,104 @@
+{
+  "id": "meter",
+  "name": "Meter",
+  "path": "dist/status/Meter.d.ts",
+  "import": "import { Meter } from \"kriedombu-ui\"",
+  "summary": "정해진 한도 가운데 지금 양 — 주문 한도 · 정원",
+  "avoid": "일의 진행은 ProgressBar · 점수 선택은 SegmentedControl",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "meter",
+    "title": "미터"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": true,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "지금 양"
+    },
+    "maxValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "100"
+      },
+      "description": "한도"
+    },
+    "valueLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "보일 값 글(「70만 / 100만원」)"
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"default\" | \"warning\" | \"danger\""
+      },
+      "defaultValue": {
+        "value": "\"default\""
+      },
+      "description": "default · warning · danger — 한도에 가까우면 주의 색"
+    },
+    "hideLabel": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Meter"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "meter--1",
+      "name": "쓰는 법",
+      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter label=\"이번 달 주문 한도\" value={70} maxValue={100} valueLabel=\"70만 / 100만원\" />"
+    },
+    {
+      "id": "meter--2",
+      "name": "데모 앱 /parts/meter",
+      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter label=\"정원\" value={n} maxValue={30} valueLabel={`${n} / 30명`} />"
+    },
+    {
+      "id": "meter--3",
+      "name": "데모 앱 /parts/meter",
+      "snippet": "import { Meter } from \"kriedombu-ui\"\n\n<Meter key={v} label=\"이번 달 한도\" value={v} />"
+    }
+  ]
+}

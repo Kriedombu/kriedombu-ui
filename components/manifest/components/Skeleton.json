@@ -1,0 +1,85 @@
+{
+  "id": "skeleton",
+  "name": "Skeleton",
+  "path": "dist/status/Skeleton.d.ts",
+  "import": "import { Skeleton } from \"kriedombu-ui\"",
+  "summary": "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+  "avoid": "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "skeleton",
+    "title": "스켈레톤(불러오는 중)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "shape": {
+      "required": false,
+      "tsType": {
+        "name": "\"line\" | \"box\" | \"circle\""
+      },
+      "defaultValue": {
+        "value": "\"line\""
+      },
+      "description": "line · box · circle"
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"100%\""
+      },
+      "description": "너비"
+    },
+    "lines": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "글 줄 수"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Skeleton"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "skeleton--1",
+      "name": "쓰는 법",
+      "snippet": "import { Skeleton, SkeletonGroup } from \"kriedombu-ui\"\n\n<SkeletonGroup label=\"주문 목록을 불러오는 중\">\n  <Skeleton shape=\"line\" lines={3} />\n</SkeletonGroup>"
+    },
+    {
+      "id": "skeleton--2",
+      "name": "데모 앱 /parts/skeleton",
+      "snippet": "import { Skeleton } from \"kriedombu-ui\"\n\n<Skeleton width=\"40%\" />"
+    },
+    {
+      "id": "skeleton--3",
+      "name": "데모 앱 /parts/skeleton",
+      "snippet": "import { Skeleton } from \"kriedombu-ui\"\n\n<Skeleton lines={2} />"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "status-line",
+  "name": "StatusLine",
+  "path": "dist/notice/CommandResult.d.ts",
+  "import": "import { StatusLine } from \"kriedombu-ui\"",
+  "summary": "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+  "avoid": "잠깐 알림은 Toast",
+  "description": "한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "command-result",
+    "title": "명령 결과 영역",
+    "of": "CommandResultProvider"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "StatusTone"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "status-line--1",
+      "name": "데모 앱 /parts/command-result",
+      "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine>{line}</StatusLine>"
+    },
+    {
+      "id": "status-line--2",
+      "name": "데모 앱 /parts/command-result",
+      "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine tone=\"success\">{line}</StatusLine>"
+    },
+    {
+      "id": "status-line--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { StatusLine } from \"kriedombu-ui\"\n\n<StatusLine tone=\"danger\">{error ? \"저장하지 못했습니다\" : null}</StatusLine>"
+    }
+  ]
+}
