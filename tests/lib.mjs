@@ -495,7 +495,7 @@ const watchClock = (page) => {
  * 그 사이 첫 누름이 건 움직임(81 접기 단추가 폭 전환 200ms를 따라 옮겨 감)이 진행되면 둘째 누름이 옆 것(이동 경로 ol)에 닿았다
  * (2026-12-03 스팀덱 side-nav/동1 · 맥 Docker 리눅스 CPU 1 · 동시 4에서 12번 중 3번). 움직이는 중의 자리를 읽어 누르는 것도 읽고 누르는 사이에
  * 더 움직여 빗나간다(같은 조건 12번 중 9번). 그래서 첫 누름 뒤 문서의 CSS 전환을 끝 값으로 보내고(Web Animations finish — 무한 반복인
- * keyframes는 건드리지 않음) 그 자리를 누른다 — 기계 빠르기와 상관없이 두 누름이 같은 요소에 간다.
+ * keyframes는 건드리지 않음) 요소가 멈춘 자리를 누른다 — 기계 빠르기와 상관없이 두 누름이 같은 요소에 간다.
  * 누를 수 있을 때까지는 dblclick과 같이 기다린다(trial). 요소가 사라졌거나 상자가 비면 첫 자리에. 늦음 주입: DOUBLE_GAP=ms(두 누름 사이)
  */
 export async function pressTwice(page, locator, { force = false } = {}) {
@@ -529,7 +529,27 @@ export async function pressTwice(page, locator, { force = false } = {}) {
         if (a instanceof CSSTransition && a.playState === "running") a.finish()
     })
     .catch(() => {})
-  await press((await at()) ?? first, 2)
+  // 멈춘 자리 — 전환 밖의 움직임(첫 누름이 건 부드러운 스크롤 — 78 바로가기)은 끝 값으로 보낼 수 없어, 두 번 잰 자리가 같을 때까지
+  // (40ms 사이 · 2초까지) 기다린다. 움직이는 중의 자리를 쫓으면 읽고 누르는 사이에 더 움직여 옆 링크에 닿았다(anchor-nav/동1 기록 +2 · 맥 동시 2)
+  let at2 = await at()
+  for (const end = Date.now() + 2000; at2 && Date.now() < end;) {
+    await new Promise((r) => setTimeout(r, 40))
+    const next = await at()
+    if (
+      next &&
+      Math.abs(next[0] - at2[0]) < 0.5 &&
+      Math.abs(next[1] - at2[1]) < 0.5
+    )
+      break
+    at2 = next
+  }
+  // 멈춘 자리가 화면 밖(첫 누름이 그 요소를 스크롤로 밀어냄)이면 첫 자리에 — 사람의 빠른 두 번째 누름도, Playwright dblclick도 그 자리를 누른다
+  const vp = page.viewportSize()
+  const inView =
+    at2 &&
+    (!vp ||
+      (at2[0] >= 0 && at2[1] >= 0 && at2[0] < vp.width && at2[1] < vp.height))
+  await press(inView ? at2 : first, 2)
   await h.dispose().catch(() => {})
 }
 
