@@ -36,6 +36,9 @@
 //   ⑬ (⑨의 이웃 — 흐르는 가짜 시계) tests/lib.mjs 밖의 page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심은 시계는 멈추기 전까지 실제 시간을 따라 흐른다(쥔 시계는 t.openHeld)
 //   ⑭ (치기 — 미룬 초점) tests/lib.mjs 밖의 날 치기(.keyboard.type( · .pressSequentially() — 앱이 setTimeout 0 · rAF로 미룬 초점 이동보다 먼저 치기
 //      시작하면 치는 도중 초점이 옮겨 글이 갈린다(stats-toolbar/시1 끝 칸 「1125.11.26」 2026-12-03). 치기는 t.type · typeInto(tests/lib.mjs focusSettled)로만
+//   ⑮ (떠남 경고 — 닫기 경로) runBeforeUnload(page.close({ runBeforeUnload: true }))를 씀 — 리눅스 웹킷은 이 닫기 경로에서 beforeunload 경고 없이
+//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 줄을 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
+//      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 잰다(61 · 59 시험과 같은 길)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -701,6 +704,19 @@ for (const file of files) {
     )
   })
 }
+// ⑮ 닫기 경로의 떠남 경고 — runBeforeUnload를 쓰면 빨강(머리글 ⑮)
+for (const file of files) {
+  const rel = path.relative(process.cwd(), file)
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((l, i) => {
+      if (/^\s*(\/\/|\*)/.test(l)) return
+      if (!/runBeforeUnload/.test(l)) return
+      bad.push(
+        `${rel}:${i + 1} ⑮ runBeforeUnload — 리눅스 웹킷은 이 닫기 경로에서 경고 없이 닫는 때가 있다(떠남 경고는 page.reload · goto와 page.on("dialog")로)`
+      )
+    })
+}
 const typeCalls = files.reduce(
   (n, f) =>
     n +
@@ -763,5 +779,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )
