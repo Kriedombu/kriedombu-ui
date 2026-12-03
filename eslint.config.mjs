@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 
-import { kuiLint } from "./components/lint/index.ts"
+import { kuiLint, kuiPlugin } from "./components/lint/index.ts"
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -71,29 +71,9 @@ const eslintConfig = defineConfig([
       "hooks/**/*.{ts,tsx}",
       "lib/**/*.{ts,tsx}",
     ],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector:
-            "MemberExpression[object.name='Intl'][property.name='DateTimeFormat']",
-          message:
-            "날짜 · 시각 글을 Intl.DateTimeFormat에 맡기지 않는다(ICU 판마다 달라 서버 · 브라우저가 갈림) — dateText · timeText를 쓴다",
-        },
-        {
-          selector:
-            "CallExpression[callee.property.name=/^toLocale(Date|Time)String$/]",
-          message:
-            "toLocaleDateString · toLocaleTimeString은 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
-        },
-        {
-          selector:
-            "ImportSpecifier[imported.name=/^(DateFormatter|useDateFormatter)$/]",
-          message:
-            "DateFormatter는 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
-        },
-      ],
-    },
+    // 길 목록은 앱 조립 린트와 한 곳(components/lint/rules.ts RUNTIME_DATE_PATHS — D10 ⑥ 고침 3: 손으로 둔 두 벌이 toLocaleString을 놓쳤음)
+    plugins: { kui: kuiPlugin },
+    rules: { "kui/no-runtime-date-format": "error" },
   },
   {
     files: ["tests/**/*.mjs"],
