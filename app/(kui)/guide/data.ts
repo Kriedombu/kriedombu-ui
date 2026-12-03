@@ -179,17 +179,17 @@ export const INSTALL: readonly {
   title: string
   kind: "js" | "css" | "sh" | "text"
   /** 코드 블록(121) 왼쪽 위 언어 — README의 같은 토막 울타리(세 역따옴표 + 언어)와 같다(check:usage) */
-  lang: "bash" | "js" | "yaml" | "css" | "tsx"
+  lang: "bash" | "js" | "yaml" | "css" | "tsx" | "json"
   note?: string
   code: string
 }[] = [
   {
     id: "add",
     title:
-      "1. 설치 — 패키지와 피어 의존성 8개(next는 Next 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS",
+      "1. 설치 — 패키지와 피어 의존성 9개(next는 Next 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS",
     kind: "sh",
     lang: "bash",
-    note: "피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 import하므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
+    note: "피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일 — 패키지의 피어)는 아래 코드 예가 앱에서 직접 부르므로(import · 글꼴 파일 경로) 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.",
     code: `pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.1.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3`,
   },
@@ -228,15 +228,20 @@ pnpm add -D @tailwindcss/postcss@4.3.3`,
       "5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴",
     kind: "js",
     lang: "tsx",
-    note: "패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 둡니다 — 없으면 useNavBusy가 아무것도 보이지 않습니다.",
-    code: `import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
+    note: "글꼴 Pretendard(pretendard 1.3.9 — 패키지의 피어)는 앱이 next/font/local로 싣습니다. variable을 --kui-font-body로 주면 패키지 CSS의 body 글꼴이 그 글꼴을 씁니다 · preload는 기본 참(페이지 head에 글꼴 preload 링크) · adjustFontFallback은 기본 Arial(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함). 가변 글꼴 파일 하나가 약 2MB입니다 — 첫 화면 무게가 걸리면 preload: false로 두거나, next/font/local 대신 pretendard의 dynamic-subset CSS(쓰는 글자 범위만 받음 · 미리 받기 · 크기 맞춤 없음)를 import합니다. 렌더 검사(14)는 불러온 글꼴 이름에서 pretendard를 찾습니다 — next/font/local은 상수 이름을 글꼴 이름으로 쓰므로 상수 이름을 pretendard로 둡니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 둡니다 — 없으면 useNavBusy가 아무것도 보이지 않습니다.",
+    code: `import localFont from "next/font/local"
 import "./globals.css"
 import { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
 import { NextRouter, RouteAnnouncer } from "kriedombu-ui/next"
 
+const pretendard = localFont({
+  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  weight: "45 920",
+  variable: "--kui-font-body",
+})
 const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#12140f" } }
 
-<html lang="ko" data-theme="light" data-density="compact" data-radius="up" className="light" suppressHydrationWarning>
+<html lang="ko" data-theme="light" data-density="compact" data-radius="up" className={\`light \${pretendard.variable}\`} suppressHydrationWarning>
   <head>
     <ThemeScript config={THEME} />
   </head>
@@ -318,6 +323,73 @@ const COPY = { copy: { label: "복사하기" } }
 
 <CopyProvider copy={COPY}>{children}</CopyProvider>
 const full = mergeCopy(COPY)`,
+  },
+  {
+    id: "lint",
+    title: "12. 조립 린트 — kriedombu-ui/eslint(eslint.config.mjs 끝에)",
+    kind: "js",
+    lang: "js",
+    note: "앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 여덟: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).",
+    code: `import { kuiLint } from "kriedombu-ui/eslint"
+
+export default [...appConfig, ...kuiLint]`,
+  },
+  {
+    id: "check",
+    title: "13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render",
+    kind: "sh",
+    lang: "bash",
+    note: "check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다.",
+    code: `npx kriedombu-ui check
+npx kriedombu-ui render http://localhost:3000/ http://localhost:3000/orders`,
+  },
+  {
+    id: "testing",
+    title: "14. 렌더 검사 도우미 — kriedombu-ui/testing(Playwright 시험에서)",
+    kind: "js",
+    lang: "tsx",
+    note: "render와 같은 검사를 앱의 Playwright 시험 안에서 부릅니다 — Page · Frame을 그대로 넘깁니다. violations가 비면 통과이고, 줄마다 고칠 것과 대신 쓸 것이 있습니다. maxPrimary는 한 자리의 주 동작 상한(기본 2) · allowNested는 판정받은 겹침(「바깥 › 안쪽」)만 넘김 · font: false는 글꼴 검사를 끕니다.",
+    code: `import { checkRender } from "kriedombu-ui/testing"
+
+async function expectClean(page: Parameters<typeof checkRender>[0]) {
+  const { violations } = await checkRender(page, { maxPrimary: 2 })
+  if (violations.length) throw new Error(violations.join("\\n"))
+}`,
+  },
+  {
+    id: "hooks",
+    title:
+      "15. Claude Code 훅 — 편집 뒤 린트 · 끝낼 때 검사(.claude/settings.json)",
+    kind: "text",
+    lang: "json",
+    note: '패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: baseURL과 paths)에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 서버가 꺼져 있으면 render는 건너뜁니다(막지 않음).',
+    code: `{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\\"$CLAUDE_PROJECT_DIR\\"/node_modules/.bin/kriedombu-ui hook lint",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\\"$CLAUDE_PROJECT_DIR\\"/node_modules/.bin/kriedombu-ui hook stop",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}`,
   },
 ]
 

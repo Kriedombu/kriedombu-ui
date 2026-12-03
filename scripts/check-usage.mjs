@@ -317,7 +317,7 @@ const KIND_LANGS = {
   js: ["tsx", "js"],
   css: ["css"],
   sh: ["bash"],
-  text: ["js", "yaml"],
+  text: ["js", "yaml", "json"],
 }
 for (const c of guide.INSTALL) {
   if (!KIND_LANGS[c.kind]?.includes(c.lang))
