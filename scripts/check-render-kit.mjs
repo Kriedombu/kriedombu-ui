@@ -14,6 +14,7 @@ import { spawn } from "node:child_process"
 
 import { chromium } from "playwright"
 
+import { NESTING_ALLOWED } from "../components/lint/assembly.ts"
 import { checkRender } from "../components/testing/index.ts"
 import { failLine, runUnit, unitLimit } from "./lib/line-timeout.mjs"
 import { screens } from "./lib/paths.mjs"
@@ -106,7 +107,10 @@ const CASES = [
         `<div data-slot="empty-state" data-variant="block" class="s">없음</div>`
       )
     ),
-    [/panel › empty-state/],
+    // 겹침 허용 짝(assembly-fields.ts NESTING_ALLOWED_PAIRS — 측정기와 같은 목록)에 없으면 위반
+    NESTING_ALLOWED.includes("panel › empty-state")
+      ? []
+      : [/panel › empty-state/],
   ],
   [
     "모서리 둘",

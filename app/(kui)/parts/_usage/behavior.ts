@@ -36,7 +36,7 @@ export const BEHAVIOR: Record<string, Usage> = {
   "list-query": {
     when: "검색 조건을 주소에 남김(앱 공용)",
     avoid:
-      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import",
+      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 부르는 컴포넌트를 Suspense 안에)",
     props: [
       {
         name: "history",

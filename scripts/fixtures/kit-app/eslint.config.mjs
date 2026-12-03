@@ -4,4 +4,6 @@ import nextTs from "eslint-config-next/typescript"
 
 import { kuiLint } from "../../../components/lint/index.ts"
 
-export default [...nextVitals, ...nextTs, ...kuiLint]
+const config = [...nextVitals, ...nextTs, ...kuiLint]
+
+export default config

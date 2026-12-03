@@ -12,6 +12,7 @@ import { test } from "node:test"
 
 import { ESLint } from "eslint"
 
+import { RUNTIME_DATE_PATHS } from "../components/lint/rules.ts"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -117,6 +118,48 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
   )
 })
 
+// ①-날짜(D10 ⑥ 고침 3): 런타임 ICU 날짜 · 시각 길의 닫은 목록(RUNTIME_DATE_PATHS)마다 위반 하나 → 1 · 날짜임이 보이는 toLocaleString 꼴 → 1 ·
+// 숫자 toLocaleString(결정 121 밖) → 0
+test("①-날짜 런타임 ICU 날짜 · 시각 길 목록마다 1 · 숫자 toLocaleString 0", async () => {
+  for (const p of RUNTIME_DATE_PATHS)
+    assert.deepEqual(
+      kui(await lint(page(p.example, p.head ?? ""))),
+      { "kui/no-runtime-date-format": 1 },
+      `${p.what} — ${p.example}`
+    )
+  const hits = [
+    // new Date로 만든 이름 · Date 형을 적은 매개변수 · 날짜 선택지 · Intl을 다르게 부름
+    [`<p>{d.toLocaleString()}</p>`, `const d = new Date(0)\n`],
+    [
+      `<p>{f(new Date(0))}</p>`,
+      `const f = (at: Date) => at.toLocaleString("ko-KR")\n`,
+    ],
+    [
+      `<p>{x.toLocaleString("ko-KR", { month: "long" })}</p>`,
+      `declare const x: number\n`,
+    ],
+    [`<p>{globalThis.Intl.DateTimeFormat.name}</p>`],
+    [`<p>{Intl["RelativeTimeFormat"].name}</p>`],
+    [`<p>{String(DateTimeFormat)}</p>`, `const { DateTimeFormat } = Intl\n`],
+  ]
+  for (const [jsx, head = ""] of hits)
+    assert.deepEqual(
+      kui(await lint(page(jsx, head))),
+      { "kui/no-runtime-date-format": 1 },
+      jsx
+    )
+  const clean = [
+    [`<p>{(1234).toLocaleString("ko-KR")}</p>`],
+    [
+      `<p>{n.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</p>`,
+      `const n = 1.5\n`,
+    ],
+    [`<p>{new Intl.NumberFormat("ko").format(1)}</p>`],
+    [`<p>{new Intl.DisplayNames("ko", { type: "region" }).of("KR")}</p>`],
+  ]
+  for (const [jsx, head = ""] of clean)
+    assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
+})
 test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크기 단계 · 단추에 표면 조합 · 형만 부르는 HeroUI · 틀 · 배치 부품", async () => {
   for (const [jsx, head = ""] of [
     [`<AppLink href="/" className="underline">링크</AppLink>`],

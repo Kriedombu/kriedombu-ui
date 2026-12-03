@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 
-import { kuiLint } from "./components/lint/index.ts"
+import { kuiLint, kuiPlugin } from "./components/lint/index.ts"
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -71,36 +71,9 @@ const eslintConfig = defineConfig([
       "hooks/**/*.{ts,tsx}",
       "lib/**/*.{ts,tsx}",
     ],
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector:
-            "MemberExpression[object.name='Intl'][property.name='DateTimeFormat']",
-          message:
-            "날짜 · 시각 글을 Intl.DateTimeFormat에 맡기지 않는다(ICU 판마다 달라 서버 · 브라우저가 갈림) — dateText · timeText를 쓴다",
-        },
-        {
-          selector:
-            "CallExpression[callee.property.name=/^toLocale(Date|Time)String$/]",
-          message:
-            "toLocaleDateString · toLocaleTimeString은 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
-        },
-        {
-          selector:
-            "ImportSpecifier[imported.name=/^(DateFormatter|useDateFormatter)$/]",
-          message:
-            "DateFormatter는 ICU 판마다 글이 다르다 — dateText · timeText를 쓴다",
-        },
-        {
-          // 글 없는 구획은 react-aria가 브라우저 Intl로 만든 글(segment.text — 오전/오후 「AM · PM」)을 그린다(2026-12-03 스팀덱 리눅스 웹킷 #418)
-          selector:
-            "JSXOpeningElement[name.name='DateSegment'][selfClosing=true]",
-          message:
-            "DateSegment에 글을 준다 — 글이 없으면 react-aria가 브라우저 Intl로 만든 오전/오후 글을 그린다(segment-field.tsx timeText)",
-        },
-      ],
-    },
+    // 길 목록은 앱 조립 린트와 한 곳(components/lint/rules.ts RUNTIME_DATE_PATHS — D10 ⑥ 고침 3: 손으로 둔 두 벌이 toLocaleString을 놓쳤음)
+    plugins: { kui: kuiPlugin },
+    rules: { "kui/no-runtime-date-format": "error" },
   },
   // 크기 감시는 observeSize(components/core/observe-size.ts — 콜백 일을 다음 그림으로)로만. 콜백 안에서 배치를 바꾸면 같은 그림의 알림이 남아
   // 「ResizeObserver loop completed with undelivered notifications」(2026-12-04 스팀덱 리눅스 웹킷 form-dialog UC-57-14 · 15번 중 13번)
