@@ -12026,6 +12026,213 @@
     "칸": "검사",
     "재는": []
    }
+  },
+  "golden-list-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-page",
+      "이름": "황금 페이지 list-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-page",
+      "이름": "황금 페이지 list-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-page",
+      "이름": "황금 페이지 list-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-form-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-form-page",
+      "이름": "황금 페이지 form-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-form-page",
+      "이름": "황금 페이지 form-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-form-page",
+      "이름": "황금 페이지 form-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-detail-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-detail-page",
+      "이름": "황금 페이지 detail-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-detail-page",
+      "이름": "황금 페이지 detail-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-detail-page",
+      "이름": "황금 페이지 detail-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-overview-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-overview-page",
+      "이름": "황금 페이지 overview-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-overview-page",
+      "이름": "황금 페이지 overview-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-overview-page",
+      "이름": "황금 페이지 overview-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-list-detail-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-detail-page",
+      "이름": "황금 페이지 list-detail-page — 폭 넷 넘침 0"
+     },
+     {
+      "시험": "golden-list-detail-page",
+      "이름": "황금 페이지 list-detail-page — 주소의 줄(?id=)이 상세 칸 · 좁은 폭은 상세만"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-detail-page",
+      "이름": "황금 페이지 list-detail-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-list-detail-page",
+      "이름": "황금 페이지 list-detail-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-document-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-document-page",
+      "이름": "황금 페이지 document-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-document-page",
+      "이름": "황금 페이지 document-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-document-page",
+      "이름": "황금 페이지 document-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
+  },
+  "golden-focus-page": {
+   "12": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-focus-page",
+      "이름": "황금 페이지 focus-page — 폭 넷 넘침 0"
+     }
+    ]
+   },
+   "14": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-focus-page",
+      "이름": "황금 페이지 focus-page — 자바스크립트 끔 · 서버 그림에 틀 · h1 · 링크"
+     }
+    ]
+   },
+   "17": {
+    "칸": "검사",
+    "재는": [
+     {
+      "시험": "golden-focus-page",
+      "이름": "황금 페이지 focus-page — 틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사 위반 0"
+     }
+    ]
+   }
   }
  },
  "더하는것": [
