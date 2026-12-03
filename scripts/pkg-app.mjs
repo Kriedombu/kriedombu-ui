@@ -60,6 +60,8 @@ const COPY = [
   "pnpm-lock.yaml",
   // 부품 목차 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
   "docs/W2-부품판정.json",
+  // 황금 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 꼴 파일이라 묶음 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
+  "golden",
 ]
 for (const f of COPY)
   if (existsSync(path.join(REPO, f))) {
