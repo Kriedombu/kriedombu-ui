@@ -22,6 +22,7 @@
 //  ⑭ 코드 토막을 쓰는 앱의 린트 꼴로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 토막 모두(쓰는 법 · 한 페이지 설명 · README · 덧토막)를
 //     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 토막이라 생기는 것(쓰는 곳이 토막 밖인 값 ·
 //     컴포넌트 몸통 없이 적은 훅)과 부품 자기 쪽 쓰는 법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
+//  ⑮ useSearchParams를 부르는 토막은 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -164,8 +165,15 @@ function checkCode(where, code, { wantEntry } = {}) {
     .split("\n")
     .filter((l) => !/^import\s/.test(l))
     .join("\n")
+  // 토막 안에서 정의한 컴포넌트(function 이름 — 읽는 잎을 Suspense로 감싸는 꼴 · ⑮)는 import가 아님
+  const local = new Set(
+    [...body.matchAll(/(?:^|\n)(?:export\s+)?function\s+([A-Z]\w*)/g)].map(
+      (m) => m[1]
+    )
+  )
   for (const { name } of jsxTags(body))
-    if (!imported.has(name)) fail(`${where} — <${name}>를 import하지 않았다`)
+    if (!imported.has(name) && !local.has(name))
+      fail(`${where} — <${name}>를 import하지 않았다`)
   const bare = body.replace(/"[^"\n]*"/g, '""')
   for (const [n, mod] of exported)
     if (
@@ -434,6 +442,13 @@ for (const h of await lintSnippets(SNIPPETS))
   fail(
     `${h.where}:${h.line} — 앱 린트 ${h.severity === 2 ? "오류" : "경고"} ${h.ruleId} ${h.message}`
   )
+// ⑮ useSearchParams를 부르는 토막은 읽는 잎을 Suspense 경계로 감싼 꼴을 보인다(D10 ⑥ 고침 2 — Next: 정적으로 미리 그리는 경로에서 경계가 없으면
+//     next build 실패 missing-suspense-with-csr-bailout. 토막은 앱 레이아웃 · 페이지에 그대로 옮겨진다)
+for (const x of SNIPPETS)
+  if (/\buseSearchParams\s*\(/.test(x.code) && !/<Suspense\b/.test(x.code))
+    fail(
+      `${x.where} — useSearchParams를 읽는데 Suspense 경계가 없다(정적 경로의 next build 실패 — 읽는 잎만 <Suspense>로)`
+    )
 const addLine = guide.INSTALL.find((c) => c.id === "add")?.code ?? ""
 const installed = new Set(
   addLine

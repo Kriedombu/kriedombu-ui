@@ -5,7 +5,7 @@
   "import": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"",
   "summary": "뒤로 가기 때 데이터를 새로 받음(앱 공용)",
   "avoid": "관리자 셸에는 두지 않음(필요한 앱만) · 디자인 시스템 진입점에는 없음",
-  "description": "",
+  "description": "뒤로 · 앞으로로 돌아온 화면을 서버에서 다시 받는다 — 앱에 한 번. 제 Suspense 경계 안에서 질의를 읽는다(앱이 경계를 두지 않음)",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",

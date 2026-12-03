@@ -4,7 +4,7 @@
   "path": "dist/next/use-list-query.d.ts",
   "import": "import { ListPending } from \"kriedombu-ui/app/next\"",
   "summary": "검색 조건을 주소에 남김(앱 공용)",
-  "avoid": "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import",
+  "avoid": "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 부르는 컴포넌트를 Suspense 안에)",
   "description": "안의 조건 바꾸기가 도는 동안만 도는 표시와 읽는 글(list.pending) — 자리는 늘 있다(role=\"status\")",
   "jsDocTags": {},
   "layer": "원자",

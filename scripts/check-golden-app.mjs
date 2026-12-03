@@ -1,0 +1,205 @@
+// 황금 페이지를 홀로 선 앱에 넣어 next build(D10 ⑥ 고침 2 — 결정 후보 2).
+// 원인 꼴: 황금 페이지가 레포 견본 앱(app/golden/[slug] — 요청마다 그림 · 견본 레이아웃)에서만 시험돼, 그 경계가 문제를 가린다
+//   (AdminFrame 황금 페이지를 새 앱 레이아웃에 옮기면 NextNavLocation의 useSearchParams가 Suspense 밖 → next build 실패 missing-suspense-with-csr-bailout)
+//  ① 패키지 원본(components/**)에서 useSearchParams를 부르는 파일은 제 Suspense 경계를 둔다(<Suspense) — 훅이라 둘 수 없으면
+//     내보낸 훅의 JSDoc에 Suspense를 적는다(앱이 경계를 둘 자리를 앎). 앱은 경계를 몰라도 된다(원칙 1)
+//  ② 묶음 앱(pkg:app — pnpm pack을 설치한 node_modules)을 빌려 그 옆에 홀로 선 앱(<묶음 앱 자리>-golden)을 만든다:
+//     postcss = README 2절 · 앱 CSS = README 4절 · 뿌리 레이아웃 = README 5절 토막(그대로 감쌈) ·
+//     셸 틀 레이아웃 = 묶음의 dist/golden/<셸>.tsx · 페이지 = dist/golden/<페이지>.tsx(대장 golden/golden.json의 frame 아래 경로 그룹)
+//     → next build 0이어야 한다. 견본 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 황금 페이지를 옮겨 쓴 첫날 모습)
+// 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
+// 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(황금 페이지 파일을 읽을 폴더 — 위반 주입 시험용 · 기본 묶음의 dist/golden)
+//       SRC_ROOT(① 원본 자리 — 위반 주입 시험용 · 기본 components)
+import { spawnSync } from "node:child_process"
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs"
+import path from "node:path"
+
+import { PACK_DIR, REPO } from "./lib/source.mjs"
+
+const fails = []
+const fail = (m) => fails.push(m)
+
+// ① 패키지 원본의 useSearchParams
+const SRC_ROOT = path.resolve(REPO, process.env.SRC_ROOT ?? "components")
+const walk = (d) =>
+  readdirSync(d).flatMap((n) => {
+    const p = path.join(d, n)
+    return statSync(p).isDirectory()
+      ? walk(p)
+      : /\.(tsx?|mts)$/.test(n)
+        ? [p]
+        : []
+  })
+let readers = 0
+for (const f of walk(SRC_ROOT)) {
+  const src = readFileSync(f, "utf8")
+  const code = src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "")
+  if (!/\buseSearchParams\s*\(/.test(code)) continue
+  readers++
+  if (/<Suspense\b/.test(code)) continue
+  const hookDoc = [
+    ...src.matchAll(/\/\*\*([\s\S]*?)\*\/\s*export\s+function\s+(use\w+)/g),
+  ].some((m) => /Suspense/.test(m[1]))
+  if (!hookDoc)
+    fail(
+      `${path.relative(REPO, f)} — useSearchParams를 부르는데 제 Suspense 경계가 없다(훅이면 내보낸 훅 JSDoc에 Suspense를 적는다)`
+    )
+}
+
+// ② 홀로 선 앱
+const README = readFileSync(path.join(REPO, "README.md"), "utf8")
+/** README 「### n.」 절의 첫 lang 울타리 */
+function fence(n, lang) {
+  const sec = README.split(new RegExp(`^### ${n}\\. `, "m"))[1]?.split(
+    /^### /m
+  )[0]
+  const code = sec?.match(
+    new RegExp("```" + lang + "\\n([\\s\\S]*?)\\n```")
+  )?.[1]
+  if (!code) throw new Error(`README ${n}절 ${lang} 토막을 읽지 못했다`)
+  return code
+}
+/** README 5절 토막(import · 상수 · <html> JSX) → 뿌리 레이아웃 파일 — 토막 글은 바꾸지 않고 감싸기만 */
+function rootLayout(code) {
+  const lines = code.split("\n")
+  const at = lines.findIndex((l) => /^<html\b/.test(l))
+  if (at < 0) throw new Error("README 5절 토막에 <html>이 없다")
+  return [
+    'import type { ReactNode } from "react"',
+    ...lines.slice(0, at),
+    "",
+    "export default function RootLayout({ children }: { children: ReactNode }) {",
+    "  return (",
+    ...lines.slice(at).map((l) => `    ${l}`),
+    "  )",
+    "}",
+    "",
+  ].join("\n")
+}
+
+const KUI = path.join(PACK_DIR, "node_modules/kriedombu-ui")
+const GOLDEN_FROM = process.env.GOLDEN_FROM
+  ? path.resolve(REPO, process.env.GOLDEN_FROM)
+  : path.join(KUI, "dist/golden")
+// 묶음 앱 옆(안에 두면 Next가 묶음 앱의 instrumentation.ts를 집어 견본 앱이 섞인다) — node_modules는 묶음 앱 것을 링크로
+const APP = `${PACK_DIR}-golden`
+const ROOT = realpathSync(path.dirname(PACK_DIR))
+let built = null
+if (!existsSync(path.join(KUI, "package.json")))
+  fail(`묶음 앱이 없다 — ${PACK_DIR}에 pnpm pkg:app 먼저`)
+else {
+  // 대장은 레포 golden/golden.json(묶음에는 페이지 파일만 실림)
+  const G = JSON.parse(
+    readFileSync(path.join(REPO, "golden/golden.json"), "utf8")
+  )
+  const frameOf = Object.fromEntries(G.frames.map((f) => [f.template, f.slug]))
+  const files = {
+    "package.json":
+      JSON.stringify({ name: "kui-golden-app", private: true }, null, 2) + "\n",
+    "tsconfig.json":
+      JSON.stringify(
+        {
+          compilerOptions: {
+            target: "ES2022",
+            lib: ["dom", "dom.iterable", "esnext"],
+            allowJs: false,
+            skipLibCheck: true,
+            strict: true,
+            noEmit: true,
+            esModuleInterop: true,
+            module: "esnext",
+            moduleResolution: "bundler",
+            resolveJsonModule: true,
+            isolatedModules: true,
+            jsx: "react-jsx",
+            plugins: [{ name: "next" }],
+          },
+          include: ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+          exclude: ["node_modules"],
+        },
+        null,
+        2
+      ) + "\n",
+    // 묶음 앱의 node_modules를 빌리므로 뿌리를 둘을 품는 폴더로. 실제 경로로 — macOS 임시 폴더 /var → /private/var
+    // (다르면 Turbopack 「distDirRoot must stay inside the project root」)
+    "next.config.ts": `import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  turbopack: { root: ${JSON.stringify(ROOT)} },
+  outputFileTracingRoot: ${JSON.stringify(ROOT)},
+}
+
+export default nextConfig
+`,
+    "postcss.config.mjs": `${fence(2, "js")}\n`,
+    "app/globals.css": `${fence(4, "css")}\n`,
+    "app/layout.tsx": rootLayout(fence(5, "tsx")),
+  }
+  const read = (slug) =>
+    readFileSync(path.join(GOLDEN_FROM, `${slug}.tsx`), "utf8")
+  for (const f of G.frames) files[`app/(${f.slug})/layout.tsx`] = read(f.slug)
+  for (const p of G.pages) {
+    const frame = frameOf[p.frame]
+    if (!frame)
+      fail(`황금 페이지 ${p.slug} — 셸 틀 ${p.frame}가 대장 frames에 없다`)
+    else files[`app/(${frame})/${p.slug}/page.tsx`] = read(p.slug)
+  }
+  // 지우기 전에 우리가 만든 폴더인지 본다 — 남의 폴더를 지우지 않는다
+  const MARK = ".kui-golden-app"
+  if (
+    existsSync(APP) &&
+    readdirSync(APP).length &&
+    !existsSync(path.join(APP, MARK))
+  ) {
+    console.error(
+      `${APP}에 이 검사가 만들지 않은 파일이 있다 — 지우지 않고 멈춘다`
+    )
+    process.exit(2)
+  }
+  rmSync(APP, { recursive: true, force: true })
+  files[MARK] = "pnpm check:golden-app이 만든 폴더\n"
+  for (const [rel, body] of Object.entries(files)) {
+    mkdirSync(path.dirname(path.join(APP, rel)), { recursive: true })
+    writeFileSync(path.join(APP, rel), body)
+  }
+  symlinkSync(
+    path.join(PACK_DIR, "node_modules"),
+    path.join(APP, "node_modules")
+  )
+  const r = spawnSync(
+    process.execPath,
+    [path.join(PACK_DIR, "node_modules/next/dist/bin/next"), "build"],
+    {
+      cwd: APP,
+      stdio: "inherit",
+      env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+    }
+  )
+  built = r.status
+  if (r.status !== 0)
+    fail(
+      `홀로 선 앱의 next build ${r.status ?? r.signal} — 황금 페이지 ${G.pages.length} · 셸 틀 ${G.frames.length}(${APP})`
+    )
+  else built = { pages: G.pages.length, frames: G.frames.length }
+  if (process.env.KEEP !== "1") rmSync(APP, { recursive: true, force: true })
+  else rmSync(path.join(APP, ".next"), { recursive: true, force: true })
+}
+
+if (fails.length) {
+  console.error(`황금 페이지 홀로 선 앱 검사 실패 ${fails.length}`)
+  for (const f of fails) console.error(`- ${f}`)
+  process.exit(1)
+}
+console.log(
+  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · next build 0(페이지 ${built.pages} · 셸 틀 ${built.frames})`
+)

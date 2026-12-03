@@ -10,7 +10,14 @@
 //  보았는데, 주 스레드가 밀려 그 타이머가 늦게 돌면 뒤에 온 해시 이동의 popstate까지 「방금 그린 화면」으로 보고 refresh를 불렀다(해시도 지워짐 — D8 후속)
 // 살피는 동안(popstate부터 0.6초 창이 끝날 때까지 · 부른 refresh가 그려질 때까지) <html data-kui-back-refresh> — 끝나면 속성째 지운다(있는지만 봄).
 //  화면에는 보이지 않는다. 시험이 「돌아온 뒤 할 일이 끝났다」를 실제 시간 대신 이 표시로 기다린다(창의 끝이 바깥에 보이게 — D8 후속)
-import { useEffect, useEffectEvent, useRef, useTransition } from "react"
+//  질의(useSearchParams)를 읽으므로 제 Suspense 경계 안에서 돈다(D10 ⑥ 고침 2 — 앱이 경계를 두지 않아도 정적 경로의 next build가 통과. 그리는 것이 없어 경계의 빈 그림과 같음)
+import {
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useTransition,
+} from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
 /** 화면 열쇠 — 경로 + 정리한 질의(location · useSearchParams의 인코딩 차이를 없앤다) */
@@ -43,7 +50,16 @@ function fetchedSince(key: string, at: number) {
   })
 }
 
+/** 뒤로 · 앞으로로 돌아온 화면을 서버에서 다시 받는다 — 앱에 한 번. 제 Suspense 경계 안에서 질의를 읽는다(앱이 경계를 두지 않음) */
 export function BackForwardRefresh() {
+  return (
+    <Suspense fallback={null}>
+      <BackForwardWatch />
+    </Suspense>
+  )
+}
+
+function BackForwardWatch() {
   const router = useRouter()
   const pathname = usePathname()
   const search = useSearchParams().toString()

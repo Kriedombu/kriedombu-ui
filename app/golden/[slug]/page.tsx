@@ -1,6 +1,7 @@
 // 황금 페이지(D10 ⑤) — golden/<slug>.tsx를 그 셸 틀 레이아웃(golden/<셸>.tsx) 안에 그린다. 뿌리 레이아웃(app/layout.tsx) 바로 아래라
 // 견본 앱의 셸 · 검토 막대가 끼지 않는다 — 앱이 같은 파일을 옮겨 쓴 모습 그대로. 대장은 golden/golden.json(이 표와 같은지는 pnpm check:manifest)
-// 요청마다 그린다(질의를 읽음) — 셸의 NextNavLocation이 useSearchParams를 써서, 미리 그리는 정적 페이지면 Suspense 경계가 있어야 한다(Next missing-suspense-with-csr-bailout)
+// 요청마다 그린다(질의를 읽음 — list-detail-page의 searchParams). 이 경로는 요청마다 그려서 정적 경로의 문제(Suspense 밖 useSearchParams)를 가린다 —
+// 앱이 옮겨 쓴 첫날 모습(정적 경로 · 견본 레이아웃 없음)은 pnpm check:golden-app이 홀로 선 앱에서 next build로 잰다(D10 ⑥ 고침 2)
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
