@@ -1,0 +1,75 @@
+{
+  "id": "cell-stack",
+  "name": "CellStack",
+  "path": "dist/table/cells.d.ts",
+  "import": "import { CellStack } from \"kriedombu-ui\"",
+  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "두 줄 칸 — 첫 줄 본문, 둘째 줄 보조(줄바꿈이 기본, isSubTruncated면 말줄임)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "data-table",
+    "title": "표(좁으면 리스트) · 행 메뉴",
+    "of": "DataTable"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "sub": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isSubTruncated": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "cell-stack--1",
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { CellStack } from \"kriedombu-ui\"\n\n<CellStack sub={o.day}>{o.goods}</CellStack>"
+    },
+    {
+      "id": "cell-stack--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { CellStack, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"goods\", label: \"품목\", cell: (o) => <CellStack sub={o.ordered}>{o.goods}</CellStack> },\n]"
+    },
+    {
+      "id": "cell-stack--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { CellStack } from \"kriedombu-ui\"\n\n<CellStack sub=\"경기도 성남시 분당구 판교역로 166\" isSubTruncated>\n  김하나\n</CellStack>"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "sticky-bar",
+  "name": "StickyBar",
+  "path": "dist/overlay/StickyBar.d.ts",
+  "import": "import { StickyBar } from \"kriedombu-ui\"",
+  "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+  "avoid": "칸 몇 개인 폼의 저장은 ButtonGroup",
+  "description": "아래 고정 막대 — 합계와 주 동작을 늘 보인다. changed를 주면 저장 막대(60+)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "sticky-bar",
+    "title": "하단 sticky 바"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "position": {
+      "required": false,
+      "tsType": {
+        "name": "\"fixed\" | \"sticky\""
+      },
+      "description": "붙는 자리 — 화면 · 섹션"
+    },
+    "summaryLabel": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "합계 이름(「합계」)"
+    },
+    "summaryValue": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "합계 값"
+    },
+    "summaryNote": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "detail": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "펼치면 보이는 품목 줄(StickyBarItem)"
+    },
+    "detailLabel": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isExpanded": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultExpanded": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onExpandedChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isExpanded: boolean) => void"
+      }
+    },
+    "onClear": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      },
+      "description": "모두 비울 때"
+    },
+    "clearLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "changed": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "onHidden": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "returnFocus": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "sticky-bar--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, StickyBar } from \"kriedombu-ui\"\n\n<StickyBar summaryLabel=\"합계\" summaryValue=\"128,000원\">\n  <Button>장바구니에 담기</Button>\n</StickyBar>"
+    },
+    {
+      "id": "sticky-bar--2",
+      "name": "데모 앱 /parts/sticky-bar",
+      "snippet": "import { Button, StickyBar } from \"kriedombu-ui\"\n\n<StickyBar position={position} changed={n} summaryNote=\"가격 · 재고 · 설명\">\n  <Button variant=\"outline\">취소</Button>\n  <Button>저장</Button>\n</StickyBar>"
+    },
+    {
+      "id": "sticky-bar--3",
+      "name": "데모 앱 /parts/sticky-bar",
+      "snippet": "import { Button, StickyBar, StickyBarItem } from \"kriedombu-ui\"\n\n<StickyBar\n  position=\"sticky\"\n  detailLabel=\"3개 품목\"\n  detail={\n    <>\n      <StickyBarItem name=\"택배박스 2호\" />\n      <StickyBarItem name={KO60} />\n      <StickyBarItem name=\"완충 봉투\" />\n    </>\n  }\n  isExpanded={isOpen}\n  onExpandedChange={setOpen}\n  summaryLabel=\"합계\"\n  summaryValue=\"54,500원\"\n>\n  <Button>담기</Button>\n</StickyBar>"
+    }
+  ]
+}

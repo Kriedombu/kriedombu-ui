@@ -1,0 +1,125 @@
+{
+  "id": "text-link",
+  "name": "TextLink",
+  "path": "dist/nav/TextLink.d.ts",
+  "import": "import { TextLink } from \"kriedombu-ui\"",
+  "summary": "글 안이나 패널 · 표 · 알림 안에서 다른 곳으로 가는 글",
+  "avoid": "일을 시키면 Button · 버튼 모양 링크는 ButtonLink",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "text-link",
+    "title": "글 링크"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "갈 주소(안쪽은 앱의 이동)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"text\" | \"cell\" | \"sub\""
+      },
+      "defaultValue": {
+        "value": "\"text\""
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"link\" | \"inherit\""
+      },
+      "defaultValue": {
+        "value": "\"link\""
+      },
+      "description": "link(기본 · 링크 색) · inherit(둘레 글 색)"
+    },
+    "isExternal": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "바깥 사이트 — 새 탭 표시"
+    },
+    "isStandalone": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "글 밖에 혼자 선 링크 — 눌리는 높이 24"
+    },
+    "scroll": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onClick": {
+      "required": false,
+      "tsType": {
+        "name": "(e: MouseEvent<HTMLAnchorElement>) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Link"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "text-link--1",
+      "name": "쓰는 법",
+      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<p>\n  자세한 내용은 <TextLink href=\"/terms\">이용 약관</TextLink>을 확인해 주세요.\n</p>"
+    },
+    {
+      "id": "text-link--2",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>"
+    },
+    {
+      "id": "text-link--3",
+      "name": "황금 페이지 overview-page",
+      "snippet": "import { TextLink } from \"kriedombu-ui\"\n\n<TextLink href=\"/golden/list-detail-page\">신청서 검토</TextLink>"
+    }
+  ]
+}

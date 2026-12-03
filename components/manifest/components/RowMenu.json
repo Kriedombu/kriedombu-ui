@@ -1,0 +1,97 @@
+{
+  "id": "row-menu",
+  "name": "RowMenu",
+  "path": "dist/table/RowMenu.d.ts",
+  "import": "import { RowMenu } from \"kriedombu-ui\"",
+  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "data-table",
+    "title": "표(좁으면 리스트) · 행 메뉴"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly RowMenuItem[]"
+      }
+    },
+    "onAction": {
+      "required": false,
+      "tsType": {
+        "name": "(id: string, opener: HTMLElement | null) => void"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Dropdown"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "row-menu--1",
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { RowMenu } from \"kriedombu-ui\"\n\n<RowMenu\n  label={o.id}\n  items={[\n    {\n      id: \"view\",\n      label: \"상세 보기\",\n      href: `${PATH}?current=${o.id}`,\n    },\n    { id: \"copy\", label: \"복제\" },\n    {\n      id: \"stop\",\n      label: \"보관(보관함이 가득 차 쓸 수 없음)\",\n      isDisabled: true,\n    },\n    { id: \"del\", label: \"삭제\", isDanger: true },\n  ]}\n  onAction={(id) => {\n    if (id === \"del\") setDel(o)\n    else setLog(`${o.id} ${id}`)\n    setActs((n) => n + 1)\n  }}\n/>"
+    },
+    {
+      "id": "row-menu--2",
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { RowMenu } from \"kriedombu-ui\"\n\n<RowMenu\n  label={o.id}\n  items={[\n    { id: \"copy\", label: \"복제\" },\n    { id: \"long\", label: KO60 },\n    { id: \"del\", label: \"삭제\", isDanger: true },\n  ]}\n/>"
+    },
+    {
+      "id": "row-menu--3",
+      "name": "데모 앱 /parts/print-button",
+      "snippet": "import { RowMenu } from \"kriedombu-ui\"\n\n<RowMenu label={r.id} items={[{ id: \"copy\", label: \"복제\" }]} />"
+    }
+  ]
+}

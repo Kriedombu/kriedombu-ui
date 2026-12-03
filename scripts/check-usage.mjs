@@ -34,7 +34,7 @@ const root = path.resolve(import.meta.dirname, "..")
 const USAGE_FILE = process.env.USAGE_FILE ?? "app/(kui)/parts/usage.ts"
 const GUIDE_FILE = process.env.GUIDE_FILE ?? "app/(kui)/guide/data.ts"
 const load = async (f) => import(pathToFileURL(path.resolve(root, f)).href)
-const { USAGE } = await load(USAGE_FILE)
+const { USAGE, EXAMPLES = {} } = await load(USAGE_FILE)
 const guide = await load(GUIDE_FILE)
 
 const failures = []
@@ -387,6 +387,24 @@ const SNIPPETS = [
       ]
     : []),
 ]
+// ⑬ 쓰는 법 덧토막(D10 ⑤ — 부품 매니페스트의 코드 토막 셋을 채움): 이름이 계약 부품 · 토막이 그 이름을 씀(import 줄 밖) · ④ import 대조 · ⑨ 컴파일
+for (const [name, codes] of Object.entries(EXAMPLES)) {
+  if (M[name]?.kind !== "components")
+    fail(
+      `쓰는 법 덧토막 ${name} — 계약 부품 이름이 아니다(app/(kui)/parts/_usage/examples.ts)`
+    )
+  for (const [k, code] of codes.entries()) {
+    const where = `쓰는 법 덧토막 ${name} ${k + 1}`
+    const body = code
+      .split("\n")
+      .filter((l) => !/^import\s/.test(l))
+      .join("\n")
+    if (!new RegExp(`(^|[^\\w.$])${name}\\b`).test(body))
+      fail(`${where} — 토막이 ${name}을 쓰지 않는다`)
+    checkCode(where, code)
+    SNIPPETS.push({ where, code })
+  }
+}
 const known = new Set(SNIPPETS.map((x) => x.code))
 let fence = 0
 for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {

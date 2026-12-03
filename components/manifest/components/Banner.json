@@ -1,0 +1,125 @@
+{
+  "id": "banner",
+  "name": "Banner",
+  "path": "dist/card/Banner.d.ts",
+  "import": "import { Banner } from \"kriedombu-ui\"",
+  "summary": "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
+  "avoid": "본문 안 알림은 Alert",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "banner",
+    "title": "배너 띠 · 얇은 안내 띠"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"block\" | \"strip\""
+      },
+      "description": "block(기본) · strip"
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "block의 제목 — href가 있으면 전체가 링크",
+      "only": "variant=block"
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "only": "variant=block"
+    },
+    "href": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "only": "variant=block"
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "only": "variant=block"
+    },
+    "text": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "strip의 한 줄 글",
+      "only": "variant=strip"
+    },
+    "shortText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "only": "variant=strip"
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "BannerAction"
+      },
+      "only": "variant=strip"
+    },
+    "aria-label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "strip의 이름(필수)",
+      "only": "variant=strip"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [
+      "Alert"
+    ],
+    "hand": [
+      "안내"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "banner--1",
+      "name": "쓰는 법",
+      "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner variant=\"strip\" aria-label=\"점검 안내\" text=\"12월 3일 새벽 2시-4시 점검이 있습니다\" />"
+    },
+    {
+      "id": "banner--2",
+      "name": "데모 앱 /parts/banner",
+      "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner\n  variant=\"strip\"\n  aria-label=\"데모 사이트\"\n  text={`데모 사이트입니다 · 매시 정각에 처음 모습으로 돌아갑니다 · ${mm}분 남음 · 메일은 보내지 않습니다`}\n  shortText={`데모 · ${mm}분 남음`}\n  action={{\n    label: \"관리자 화면 보기\",\n    href: \"https://example.com/admin\",\n    hint: \"새 탭에서 열립니다 · 체험 계정으로 로그인됩니다\",\n    isNewTab: true,\n  }}\n/>"
+    },
+    {
+      "id": "banner--3",
+      "name": "데모 앱 /parts/banner",
+      "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner\n  variant=\"strip\"\n  aria-label={`안내 ${w}`}\n  text=\"데모 사이트입니다 · 매시 정각에 처음 모습으로 돌아갑니다 · 04분 남음\"\n  shortText=\"데모 · 04분 남음\"\n  action={{ label: \"관리자 화면 보기\", href: \"/parts/banner\" }}\n/>"
+    }
+  ]
+}

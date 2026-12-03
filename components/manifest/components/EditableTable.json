@@ -1,0 +1,129 @@
+{
+  "id": "editable-table",
+  "name": "EditableTable",
+  "path": "dist/table/EditableTable.d.ts",
+  "import": "import { EditableTable } from \"kriedombu-ui\"",
+  "summary": "여러 줄 · 여러 칸을 표에서 함께 고칠 때 — 품목 · 가격",
+  "avoid": "한 줄씩 깊게 고치면 FormDialog · EditableSection · 읽는 표는 DataTable",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "editable-table",
+    "title": "표 안에서 고치는 셀"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "columns": {
+      "required": true,
+      "tsType": {
+        "name": "readonly EditableColumn[]"
+      },
+      "description": "열 — { id, label, kind: text · number · select · read }"
+    },
+    "rows": {
+      "required": true,
+      "tsType": {
+        "name": "readonly EditableRow[]"
+      },
+      "description": "줄 데이터"
+    },
+    "onChange": {
+      "required": true,
+      "tsType": {
+        "name": "(rowId: string, colId: string, value: string) => void"
+      }
+    },
+    "onCommit": {
+      "required": false,
+      "tsType": {
+        "name": "(rowId: string, colId: string, value: string) => void"
+      },
+      "description": "칸을 떠날 때 저장"
+    },
+    "rowStatus": {
+      "required": false,
+      "tsType": {
+        "name": "Record<string, RowStatus | undefined>"
+      },
+      "description": "줄마다 저장 중 · 오류"
+    },
+    "rowAction": {
+      "required": false,
+      "tsType": {
+        "name": "{ label: string }"
+      }
+    },
+    "onSubmitRow": {
+      "required": false,
+      "tsType": {
+        "name": "(rowId: string) => void"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "editable-table--1",
+      "name": "쓰는 법",
+      "snippet": "import { EditableTable } from \"kriedombu-ui\"\n\n<EditableTable label=\"품목 표\" columns={columns} rows={rows} onChange={setRows} onCommit={save} />"
+    },
+    {
+      "id": "editable-table--2",
+      "name": "데모 앱 /parts/editable-table",
+      "snippet": "import { EditableTable } from \"kriedombu-ui\"\n\n<EditableTable\n  label=\"창 안 품목\"\n  columns={[{ id: \"item\", label: \"품목\", kind: \"text\", minWidth: 160 }]}\n  rows={rows.map((r) => ({\n    id: r.id,\n    name: r.name,\n    cells: { item: { value: r.item } },\n  }))}\n  onChange={(r, _c, v) =>\n    setRows((all) => all.map((x) => (x.id === r ? { ...x, item: v } : x)))\n  }\n/>"
+    },
+    {
+      "id": "editable-table--3",
+      "name": "데모 앱 /parts/editable-table",
+      "snippet": "import { EditableTable } from \"kriedombu-ui\"\n\n<EditableTable\n  label=\"꺼진 표\"\n  isDisabled\n  columns={COLUMNS.slice(0, 2)}\n  rows={[\n    {\n      id: \"a\",\n      name: \"하나\",\n      cells: { item: { value: \"한 줄\" }, qty: { value: \"1\" } },\n    },\n  ]}\n  onChange={() => {}}\n/>"
+    }
+  ]
+}

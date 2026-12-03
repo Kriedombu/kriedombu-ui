@@ -1,0 +1,93 @@
+{
+  "id": "price",
+  "name": "Price",
+  "path": "dist/text/Price.d.ts",
+  "import": "import { Price } from \"kriedombu-ui\"",
+  "summary": "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
+  "avoid": "합계 줄은 TotalsList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "price",
+    "title": "금액 · 묶음 글"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "value": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "금액 글"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아래 글(「부가세 별도」)"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"md\" | \"lg\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "md · lg"
+    },
+    "isStacked": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "글을 아래로 쌓음"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "price--1",
+      "name": "쓰는 법",
+      "snippet": "import { Price } from \"kriedombu-ui\"\n\n<Price value=\"12,000원\" note=\"6병 묶음 · 부가세 별도\" />"
+    },
+    {
+      "id": "price--2",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { Price } from \"kriedombu-ui\"\n\n<Price value={p.price} />"
+    },
+    {
+      "id": "price--3",
+      "name": "데모 앱 /parts/price",
+      "snippet": "import { Price } from \"kriedombu-ui\"\n\n<Price value={won(14500)} note=\"1박스 · 부가세 별도\" />"
+    }
+  ]
+}

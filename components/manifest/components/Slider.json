@@ -1,0 +1,167 @@
+{
+  "id": "slider",
+  "name": "Slider",
+  "path": "dist/input/Slider.d.ts",
+  "import": "import { Slider } from \"kriedombu-ui\"",
+  "summary": "범위 안의 값을 끌어서 정할 때(정확한 값은 AmountInput을 함께)",
+  "avoid": "정확한 수만 필요하면 AmountInput · 점수 선택은 SegmentedControl(score)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "slider",
+    "title": "슬라이더"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => void"
+      }
+    },
+    "onChangeEnd": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => void"
+      }
+    },
+    "minValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "최소"
+    },
+    "maxValue": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "100"
+      },
+      "description": "최대"
+    },
+    "step": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "1"
+      },
+      "description": "한 칸"
+    },
+    "formatValue": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "plain"
+      },
+      "description": "오른쪽에 보일 값 글"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Slider"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "slider--1",
+      "name": "쓰는 법",
+      "snippet": "import { Slider } from \"kriedombu-ui\"\n\n<Slider label=\"도수\" minValue={0} maxValue={20} step={0.5} value={abv} onChange={setAbv} />"
+    },
+    {
+      "id": "slider--2",
+      "name": "데모 앱 /parts/slider",
+      "snippet": "import { Slider } from \"kriedombu-ui\"\n\n<Slider\n  label=\"만족도\"\n  name=\"score\"\n  description=\"0점에서 100점 사이입니다.\"\n  formatValue={(n) => `${n}점`}\n  value={v}\n  onChange={setV}\n  onChangeEnd={(n) => setEnds((e) => [...e, n])}\n/>"
+    },
+    {
+      "id": "slider--3",
+      "name": "데모 앱 /parts/slider",
+      "snippet": "import { Slider } from \"kriedombu-ui\"\n\n<Slider label=\"다섯씩\" step={5} defaultValue={40} />"
+    }
+  ]
+}

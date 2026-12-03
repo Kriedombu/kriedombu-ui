@@ -1,0 +1,133 @@
+{
+  "id": "rail",
+  "name": "Rail",
+  "path": "dist/photo/Rail.d.ts",
+  "import": "import { Rail } from \"kriedombu-ui\"",
+  "summary": "카드를 한 줄로 두고 가로로 넘길 때 — 추천 상품 줄",
+  "avoid": "다 보여야 하면 CardGrid",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "rail",
+    "title": "슬라이드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "줄 제목"
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4"
+      },
+      "defaultValue": {
+        "value": "2"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "action": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "제목 줄 오른쪽(「전체 보기」)"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "controls": {
+      "required": false,
+      "tsType": {
+        "name": "\"header\" | \"footer\" | \"sides\""
+      },
+      "defaultValue": {
+        "value": "\"header\""
+      },
+      "description": "이전 · 다음 버튼 자리 — header(기본) · footer(리스트 아래) · sides(리스트 양 끝 위에 겹침)"
+    },
+    "itemSize": {
+      "required": false,
+      "tsType": {
+        "name": "\"sm\" | \"md\" | \"lg\" | \"full\""
+      },
+      "defaultValue": {
+        "value": "\"sm\""
+      },
+      "description": "항목 너비 — sm 160(기본) · md 200 · lg 240 · full 리스트 너비 전체(한 항목씩 — 배너)"
+    },
+    "hasControls": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "hasDots": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "아래 점(위치)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "rail--1",
+      "name": "쓰는 법",
+      "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail title=\"함께 보면 좋은 상품\" itemSize=\"md\" controls=\"sides\">\n  {cards}\n</Rail>\n\n<Rail title=\"안내\" itemSize=\"full\" controls=\"footer\">\n  {banners}\n</Rail>"
+    },
+    {
+      "id": "rail--2",
+      "name": "데모 앱 /parts/rail",
+      "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail\n  title=\"추천 상품\"\n  description=\"최근 30일 많이 담은 상품\"\n  action={\n    <a\n      href=\"#all\"\n      style={{\n        display: \"inline-flex\",\n        alignItems: \"center\",\n        minHeight: 24,\n      }}\n    >\n      모두 보기\n    </a>\n  }\n>\n  {cards(12)}\n</Rail>"
+    },
+    {
+      "id": "rail--3",
+      "name": "데모 앱 /parts/rail",
+      "snippet": "import { Rail } from \"kriedombu-ui\"\n\n<Rail title=\"추천 상품(견본과 같은 칸)\">\n  <>{/* … */}</>\n</Rail>"
+    }
+  ]
+}

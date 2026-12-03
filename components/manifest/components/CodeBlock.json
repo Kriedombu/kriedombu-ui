@@ -1,0 +1,74 @@
+{
+  "id": "code-block",
+  "name": "CodeBlock",
+  "path": "dist/text/CodeBlock.d.ts",
+  "import": "import { CodeBlock } from \"kriedombu-ui\"",
+  "summary": "설치 명령 · 설정 · 짧은 코드 코드 예처럼 사람이 그대로 복사해 쓰는 여러 줄 코드 — 왼쪽 위 언어 · 오른쪽 위 복사",
+  "avoid": "글 안의 짧은 코드 글은 Code · 바꿔 쓸 값 하나만 복사하면 CopyButton",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "code-block",
+    "title": "코드 블록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "코드 — 보이는 글 그대로 복사됨"
+    },
+    "lang": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "왼쪽 위 언어 이름(tsx · css · bash …)"
+    },
+    "copyLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "복사 버튼의 접근 가능한 이름(기본 「<언어> 코드 복사」)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "code-block--1",
+      "name": "쓰는 법",
+      "snippet": "import { CodeBlock } from \"kriedombu-ui\"\n\n<CodeBlock lang=\"bash\">{\"pnpm add kriedombu-ui\"}</CodeBlock>"
+    },
+    {
+      "id": "code-block--2",
+      "name": "데모 앱 /parts/code-block",
+      "snippet": "import { CodeBlock } from \"kriedombu-ui\"\n\n<CodeBlock lang=\"tsx\">{TSX}</CodeBlock>"
+    },
+    {
+      "id": "code-block--3",
+      "name": "데모 앱 /parts/code-block",
+      "snippet": "import { CodeBlock } from \"kriedombu-ui\"\n\n<CodeBlock lang=\"bash\">{BASH}</CodeBlock>"
+    }
+  ]
+}

@@ -18,6 +18,9 @@ import { TABLE } from "./_usage/table.ts"
 import { TEMPLATES } from "./_usage/templates.ts"
 import { TEXT } from "./_usage/text.ts"
 
+/** 쓰는 법 덧토막(D10 ⑤) — 부품 매니페스트의 코드 토막 셋을 채우는 손 토막(계약 부품 이름 → 토막) */
+export { EXAMPLES } from "./_usage/examples.ts"
+
 export type UsageProp = {
   /** 속성 · 인자 · 돌려주는 값 · 토큰 이름 */
   name: string

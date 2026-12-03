@@ -1,0 +1,139 @@
+{
+  "id": "link-card",
+  "name": "LinkCard",
+  "path": "dist/card/LinkCard.d.ts",
+  "import": "import { LinkCard } from \"kriedombu-ui\"",
+  "summary": "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 그룹",
+  "avoid": "안에 버튼이 있으면 Panel · 상품은 ProductCard · 선택은 ChoiceCard",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "link-card",
+    "title": "누르는 카드 · 분류 타일"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "갈 주소"
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"card\" | \"tile\""
+      },
+      "defaultValue": {
+        "value": "\"card\""
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "제목(링크 이름)"
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "풀이 한두 줄"
+    },
+    "media": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "그림 자리(Photo 자리표시 · 표지) — card만"
+    },
+    "eyebrow": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "orientation": {
+      "required": false,
+      "tsType": {
+        "name": "\"vertical\" | \"horizontal\""
+      },
+      "defaultValue": {
+        "value": "\"vertical\""
+      },
+      "description": "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) · 제목 위 짧은 글은 eyebrow"
+    },
+    "icon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "status": {
+      "required": false,
+      "tsType": {
+        "name": "\"todo\" | \"done\""
+      }
+    },
+    "statusText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [
+      "Card"
+    ],
+    "hand": [
+      "카드"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "link-card--1",
+      "name": "쓰는 법",
+      "snippet": "import { CardGrid, LinkCard, Photo } from \"kriedombu-ui\"\n\n<CardGrid>\n  <LinkCard href=\"/products?cat=box\" title=\"박스\" description=\"택배 · 선물 박스\" />\n  <LinkCard\n    href={`/notice/${notice.id}`}\n    eyebrow=\"공지\"\n    title={notice.title}\n    media={<Photo src={notice.image} alt=\"\" ratio=\"16:9\" placeholder=\"stripes\" />}\n  />\n</CardGrid>"
+    },
+    {
+      "id": "link-card--2",
+      "name": "데모 앱 /parts/link-card",
+      "snippet": "import { LinkCard } from \"kriedombu-ui\"\n\n<LinkCard\n  href=\"#to-orders\"\n  title=\"주문 내역 보기\"\n  description=\"최근 주문 12건\"\n/>"
+    },
+    {
+      "id": "link-card--3",
+      "name": "데모 앱 /parts/link-card",
+      "snippet": "import { LinkCard } from \"kriedombu-ui\"\n\n<LinkCard href=\"#to-tax\" title=\"세금계산서\" description=\"최근 3건\" />"
+    }
+  ]
+}

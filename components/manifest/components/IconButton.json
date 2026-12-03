@@ -1,0 +1,160 @@
+{
+  "id": "icon-button",
+  "name": "IconButton",
+  "path": "dist/button/IconButton.d.ts",
+  "import": "import { IconButton } from \"kriedombu-ui\"",
+  "summary": "자리가 좁고 아이콘이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
+  "avoid": "글이 들어갈 자리가 있으면 Button",
+  "description": "그림만 있는 네모 단추 — 풍선이 늘 이름을 보인다(규칙 3)",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "icon-button",
+    "title": "아이콘 버튼"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "읽는 이름(필수) — 화면에는 툴팁으로 보임"
+    },
+    "icon": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아이콘 하나(16)"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"outline\" | \"ghost\""
+      },
+      "defaultValue": {
+        "value": "\"outline\""
+      }
+    },
+    "tooltip": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "tooltipPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "TooltipPlacement"
+      }
+    },
+    "slot": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "from": "react-aria-components"
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "type": {
+      "required": false,
+      "tsType": {
+        "name": "\"button\" | \"submit\" | \"reset\""
+      },
+      "from": "react-aria"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "react-aria"
+    },
+    "onPress": {
+      "required": false,
+      "tsType": {
+        "name": "((e: PressEvent) => void)"
+      },
+      "description": "누를 때 할 일",
+      "from": "@react-types/shared"
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "from": "@react-types/shared"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "ButtonSize"
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "\"danger\""
+      },
+      "description": "danger면 위험색 아이콘"
+    },
+    "pendingLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "ref": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLButtonElement>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Button"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "icon-button--1",
+      "name": "쓰는 법",
+      "snippet": "import { Trash2 } from \"lucide-react\"\nimport { IconButton } from \"kriedombu-ui\"\n\n<IconButton label=\"품목 삭제\" icon={<Trash2 />} tone=\"danger\" onPress={remove} />"
+    },
+    {
+      "id": "icon-button--2",
+      "name": "데모 앱 /parts/icon-button",
+      "snippet": "import { IconButton } from \"kriedombu-ui\"\nimport { Pencil } from \"lucide-react\"\n\n<IconButton\n  label=\"수정\"\n  icon={<Pencil />}\n  onPress={() => setCount((n) => n + 1)}\n/>"
+    },
+    {
+      "id": "icon-button--3",
+      "name": "데모 앱 /parts/icon-button",
+      "snippet": "import { IconButton } from \"kriedombu-ui\"\nimport { Trash2 } from \"lucide-react\"\n\n<IconButton label=\"삭제\" icon={<Trash2 />} />"
+    }
+  ]
+}

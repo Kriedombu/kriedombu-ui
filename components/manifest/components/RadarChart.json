@@ -1,0 +1,77 @@
+{
+  "id": "radar-chart",
+  "name": "RadarChart",
+  "path": "dist/chart/RadarChart.d.ts",
+  "import": "import { RadarChart } from \"kriedombu-ui\"",
+  "summary": "여섯 축의 값을 육각형으로 — 맛 지표(다른 업종도 여섯 축이면)",
+  "avoid": "축이 여섯이 아니면 Bars",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "radar-chart",
+    "title": "맛 그래프 · 축 막대"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "data": {
+      "required": true,
+      "tsType": {
+        "name": "readonly RadarDatum[]"
+      },
+      "description": "여섯 축 — { label, value(0-1) }"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그래프 이름"
+    },
+    "formatValue": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "(v) => String(Math.round(v * 100))"
+      },
+      "description": "값 표시 형식"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "radar-chart--1",
+      "name": "쓰는 법",
+      "snippet": "import { RadarChart } from \"kriedombu-ui\"\n\n<RadarChart label=\"맛 지표\" data={taste} />"
+    },
+    {
+      "id": "radar-chart--2",
+      "name": "데모 앱 /parts/radar-chart",
+      "snippet": "import { RadarChart } from \"kriedombu-ui\"\n\n<RadarChart label=\"맛\" data={six(SAKE)} />"
+    },
+    {
+      "id": "radar-chart--3",
+      "name": "데모 앱 /parts/radar-chart",
+      "snippet": "import { RadarChart } from \"kriedombu-ui\"\n\n<RadarChart label=\"맛 0\" data={six([0, 0, 0, 0, 0, 0])} />"
+    }
+  ]
+}

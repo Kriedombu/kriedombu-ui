@@ -236,6 +236,10 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 }
 ```
 
+### 16. 에이전트 지식 — 컴포넌트 매니페스트 · 황금 페이지 · 앱 AGENTS.md 샘플
+
+패키지에 에이전트가 읽을 자료가 함께 실립니다 — 설치한 판과 늘 같습니다. dist/manifest/index.json은 목차(무리 · 층 · 황금 페이지)이고, dist/manifest/components/<이름>.json은 컴포넌트마다 언제 쓰는지 · 속성(형 · 필수 · 기본) · 컴파일한 코드 토막 셋 · 층(layer) · 놓일 자리(allowedIn) · 안에 두지 않는 것(mustNotContain) · 대신하는 것(replaces)입니다(꼴은 Storybook 컴포넌트 매니페스트 + 조립 필드). 조립 필드는 조립 린트(12) · 렌더 검사(13 · 14)가 읽는 같은 자료입니다. dist/golden/<slug>.tsx는 템플릿 열 개의 황금 페이지입니다(6절 템플릿 선택 표). 앱 AGENTS.md 샘플은 dist/manifest/AGENTS.md입니다 — 읽을 경로와 끝내기 전 검사 명령만 적었으니 앱 루트의 AGENTS.md에 옮깁니다.
+
 ## 명령(bin)
 
 | 명령 | 무엇 |

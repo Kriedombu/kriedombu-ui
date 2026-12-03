@@ -1,0 +1,67 @@
+{
+  "id": "stepper",
+  "name": "Stepper",
+  "path": "dist/nav/Stepper.d.ts",
+  "import": "import { Stepper } from \"kriedombu-ui\"",
+  "summary": "여러 화면에 나뉜 일의 순서와 지금 자리",
+  "avoid": "이미 일어난 일의 기록은 Timeline · 오래 걸리는 일의 진행은 ProgressBar",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "stepper",
+    "title": "단계 표시"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "steps": {
+      "required": true,
+      "tsType": {
+        "name": "readonly Step[]"
+      },
+      "description": "{ id, label, state: done · now · error · todo, href? }"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹 이름"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "stepper--1",
+      "name": "쓰는 법",
+      "snippet": "import { Stepper } from \"kriedombu-ui\"\n\n<Stepper label=\"가입 단계\" steps={[{ id: \"a\", label: \"약관\", state: \"done\" }, { id: \"b\", label: \"정보 입력\", state: \"now\" }]} />"
+    },
+    {
+      "id": "stepper--2",
+      "name": "데모 앱 /parts/stepper",
+      "snippet": "import { Stepper } from \"kriedombu-ui\"\n\n<Stepper steps={FIVE} />"
+    },
+    {
+      "id": "stepper--3",
+      "name": "데모 앱 /parts/stepper",
+      "snippet": "import { Stepper } from \"kriedombu-ui\"\n\n<Stepper label=\"서류 진행\" steps={ERR} />"
+    }
+  ]
+}

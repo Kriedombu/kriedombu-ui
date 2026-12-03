@@ -1,0 +1,94 @@
+{
+  "id": "retry-button",
+  "name": "RetryButton",
+  "path": "dist/button/RetryButton.d.ts",
+  "import": "import { RetryButton } from \"kriedombu-ui\"",
+  "summary": "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
+  "avoid": "목록으로 가는 글 줄은 Breadcrumb · 실행 취소는 UndoList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "back-button",
+    "title": "뒤로 · 다시 시도"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onRetry": {
+      "required": true,
+      "tsType": {
+        "name": "() => void | Promise<unknown>"
+      },
+      "description": "다시 할 일"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"outline\" | \"primary\""
+      },
+      "defaultValue": {
+        "value": "\"outline\""
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"md\" | \"sm\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      }
+    },
+    "iconPlacement": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"end\""
+      },
+      "defaultValue": {
+        "value": "\"start\""
+      },
+      "description": "도는 화살표의 자리 — start(글 앞 · 기본) · end(글 뒤)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "retry-button--1",
+      "name": "쓰는 법",
+      "snippet": "import { BackButton, RetryButton } from \"kriedombu-ui\"\n\n<BackButton fallbackHref=\"/orders\" />\n<RetryButton onRetry={reload} size=\"sm\" iconPlacement=\"start\" />"
+    },
+    {
+      "id": "retry-button--2",
+      "name": "데모 앱 /parts/back-button",
+      "snippet": "import { RetryButton } from \"kriedombu-ui\"\n\n<RetryButton onRetry={() => setRuns((n) => n + 1)} />"
+    },
+    {
+      "id": "retry-button--3",
+      "name": "데모 앱 /parts/back-button",
+      "snippet": "import { RetryButton } from \"kriedombu-ui\"\n\n<RetryButton iconPlacement=\"end\" onRetry={() => after(1500)} />"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "scroll-top",
+  "name": "ScrollTop",
+  "path": "dist/next/scroll-top.d.ts",
+  "import": "import { ScrollTop } from \"kriedombu-ui/next\"",
+  "summary": "폰의 『동작 줄이기』를 지키고, 페이지를 옮기면 맨 위에서 시작",
+  "avoid": "컴포넌트는 이미 지킴 — 앱이 직접 움직이는 곳에만 훅을 호출",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "reduced-motion",
+    "title": "동작 줄이기 · 맨 위"
+  },
+  "props": {},
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "scroll-top--1",
+      "name": "쓰는 법",
+      "snippet": "import { useReducedMotion } from \"kriedombu-ui\"\nimport { ScrollTop } from \"kriedombu-ui/next\"\n\nconst reduce = useReducedMotion()\n<ScrollTop />"
+    },
+    {
+      "id": "scroll-top--2",
+      "name": "샘플 화면 (bare)",
+      "snippet": "import { ScrollTop } from \"kriedombu-ui/next\"\n\n<ScrollTop />"
+    },
+    {
+      "id": "scroll-top--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { NextRouter, ScrollTop } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  <ScrollTop />\n  {children}\n</NextRouter>"
+    }
+  ]
+}

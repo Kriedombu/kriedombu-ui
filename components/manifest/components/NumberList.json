@@ -1,0 +1,66 @@
+{
+  "id": "number-list",
+  "name": "NumberList",
+  "path": "dist/text/List.d.ts",
+  "import": "import { NumberList } from \"kriedombu-ui\"",
+  "summary": "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
+  "avoid": "오류 목록은 ErrorSummary · 이름과 값은 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "lists",
+    "title": "점 목록 · 번호 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": false,
+      "tsType": {
+        "name": "readonly ReactNode[]"
+      },
+      "description": "순서 있는 항목 배열"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "number-list--1",
+      "name": "데모 앱 /parts/lists",
+      "snippet": "import { NumberList } from \"kriedombu-ui\"\n\n<NumberList items={TWELVE} />"
+    },
+    {
+      "id": "number-list--2",
+      "name": "데모 앱 /parts/lists",
+      "snippet": "import { NumberList } from \"kriedombu-ui\"\n\n<NumberList items={[\"주문\", \"확인\", \"출고\"]} />"
+    },
+    {
+      "id": "number-list--3",
+      "name": "데모 앱 /parts/lists",
+      "snippet": "import { NumberList } from \"kriedombu-ui\"\n\n<NumberList items={[KO60, EN60]} />"
+    }
+  ]
+}

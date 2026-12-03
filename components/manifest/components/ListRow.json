@@ -1,0 +1,122 @@
+{
+  "id": "list-row",
+  "name": "ListRow",
+  "path": "dist/table/List.d.ts",
+  "import": "import { ListRow } from \"kriedombu-ui\"",
+  "summary": "한 줄에 이름과 값 하나둘을 늘어놓을 때 — 공지 · 최근 주문 · 주문 품목",
+  "avoid": "열을 견주면 DataTable · 사진 · 수량 · 삭제가 있으면 LineCard · 점 목록은 BulletList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "list",
+    "title": "리스트"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "줄 전체가 링크"
+    },
+    "titleHref": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "줄 제목"
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "meta": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "오른쪽 값(날짜 · 금액)"
+    },
+    "isMetaStrong": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "note": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "noteTone": {
+      "required": false,
+      "tsType": {
+        "name": "\"warning\" | \"danger\""
+      }
+    },
+    "isUnread": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "badge": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "list-row--1",
+      "name": "쓰는 법",
+      "snippet": "import { List, ListRow } from \"kriedombu-ui\"\n\n<List label=\"공지\">\n  <ListRow title=\"12월 휴무 안내\" href=\"/notice/12\" meta=\"2026.12.01\" />\n</List>"
+    },
+    {
+      "id": "list-row--2",
+      "name": "데모 앱 /parts/list",
+      "snippet": "import { ListRow } from \"kriedombu-ui\"\n\n<ListRow\n  key=\"a\"\n  href={link ? `${P}?o=1` : undefined}\n  title=\"OR-1124-03 · 이중골 택배 박스 A-12 외 3건\"\n  description=\"2026.11.24 · 나란상사\"\n  meta=\"1,284,500원\"\n  isMetaStrong\n/>"
+    },
+    {
+      "id": "list-row--3",
+      "name": "데모 앱 /parts/list",
+      "snippet": "import { ListRow, StatusBadge } from \"kriedombu-ui\"\n\n<ListRow\n  key=\"b\"\n  href={link ? `${P}?o=2` : undefined}\n  title=\"OR-1124-02 · 냉장 배송용 은박 보냉 박스\"\n  description=\"2026.11.24\"\n  meta={<StatusBadge tone=\"info\">출고 준비</StatusBadge>}\n/>"
+    }
+  ]
+}

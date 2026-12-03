@@ -1,0 +1,134 @@
+{
+  "id": "editable-section",
+  "name": "EditableSection",
+  "path": "dist/card/EditableSection.d.ts",
+  "import": "import { EditableSection } from \"kriedombu-ui\"",
+  "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+  "avoid": "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "editable-section",
+    "title": "제자리 편집 섹션"
+  },
+  "props": {
+    "id": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "view": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "볼 때 렌더"
+    },
+    "form": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode | ((state: EditFormState) => ReactNode)"
+      },
+      "description": "고칠 때 칸들"
+    },
+    "onSubmit": {
+      "required": true,
+      "tsType": {
+        "name": "( values: Record<string, string>, ctx: { form: HTMLFormElement; key: string } ) => Promise<EditResult>"
+      },
+      "description": "저장할 때 — 결과를 돌려줌"
+    },
+    "isEditing": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onEditingChange": {
+      "required": false,
+      "tsType": {
+        "name": "(editing: boolean) => void"
+      }
+    },
+    "saveLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "doneMessage": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "저장 뒤 알림 글"
+    },
+    "onSaved": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "defaultErrors": {
+      "required": false,
+      "tsType": {
+        "name": "SaveErrors"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": true,
+  "stories": [
+    {
+      "id": "editable-section--1",
+      "name": "쓰는 법",
+      "snippet": "import { DetailList, EditableSection, Field } from \"kriedombu-ui\"\n\n<EditableSection\n  id=\"address\"\n  title=\"배송지\"\n  view={<DetailList items={address} />}\n  form={<Field label=\"주소\" name=\"address\" />}\n  onSubmit={save}\n  doneMessage=\"배송지를 저장했습니다\"\n/>"
+    },
+    {
+      "id": "editable-section--2",
+      "name": "데모 앱 /parts/editable-section",
+      "snippet": "import { EditableSection, HiddenValue, PasswordField } from \"kriedombu-ui\"\n\n<EditableSection\n  id=\"password\"\n  title=\"비밀번호\"\n  view={<HiddenValue />}\n  form={({ errors, isPending }) => (\n    <>\n      <PasswordField\n        autoComplete=\"new-password\"\n        label=\"새 비밀번호\"\n        name=\"next\"\n        isPending={isPending}\n        errorMessage={errors.next}\n      />\n      <PasswordField\n        autoComplete=\"new-password\"\n        label=\"새 비밀번호 확인\"\n        name=\"again\"\n        isPending={isPending}\n        errorMessage={errors.again}\n      />\n    </>\n  )}\n  onSubmit={submit}\n/>"
+    },
+    {
+      "id": "editable-section--3",
+      "name": "데모 앱 /parts/editable-section",
+      "snippet": "import { EditableSection, HiddenValue, PasswordField } from \"kriedombu-ui\"\n\n<EditableSection\n  id=\"pw2\"\n  title=\"비밀번호 변경\"\n  view={<HiddenValue />}\n  defaultErrors={{ again: \"두 비밀번호가 다릅니다.\" }}\n  form={({ errors, isPending }) => (\n    <>\n      <PasswordField\n        autoComplete=\"new-password\"\n        label=\"새 비밀번호\"\n        name=\"next\"\n        isPending={isPending}\n        errorMessage={errors.next}\n      />\n      <PasswordField\n        autoComplete=\"new-password\"\n        label=\"새 비밀번호 확인\"\n        name=\"again\"\n        isPending={isPending}\n        errorMessage={errors.again}\n      />\n    </>\n  )}\n  onSubmit={submit}\n/>"
+    }
+  ]
+}

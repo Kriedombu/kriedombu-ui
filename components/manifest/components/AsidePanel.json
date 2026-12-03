@@ -1,0 +1,69 @@
+{
+  "id": "aside-panel",
+  "name": "AsidePanel",
+  "path": "dist/card/SummaryPanel.d.ts",
+  "import": "import { AsidePanel } from \"kriedombu-ui\"",
+  "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+  "avoid": "본문 너비의 정보는 Panel",
+  "description": "상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "summary-panel",
+    "title": "요약 패널 · 사이드 패널 · 활동 카드"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "aria-label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "오른쪽 열의 이름"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [
+      "표면"
+    ],
+    "skeleton": []
+  },
+  "surface": false,
+  "notSurface": true,
+  "stories": [
+    {
+      "id": "aside-panel--1",
+      "name": "데모 앱 /parts/summary-panel",
+      "snippet": "import { ActivityPanel, AsidePanel, SummaryPanel } from \"kriedombu-ui\"\n\n<AsidePanel aria-label=\"주문 요약과 활동\">\n  <SummaryPanel title=\"주문 요약\" meta=\"2026-1125-0012\">\n    <>{/* … */}</>\n  </SummaryPanel>\n  <ActivityPanel items={ACTS} />\n  <ActivityPanel items={[]} />\n</AsidePanel>"
+    },
+    {
+      "id": "aside-panel--2",
+      "name": "데모 앱 /parts/summary-panel",
+      "snippet": "import { ActivityPanel, AsidePanel } from \"kriedombu-ui\"\n\n<AsidePanel aria-label=\"견본과 같은 활동\">\n  <ActivityPanel items={SAMPLE_ACTS} />\n</AsidePanel>"
+    },
+    {
+      "id": "aside-panel--3",
+      "name": "샘플 화면 admin/orders/[id]",
+      "snippet": "import {\n  ActivityPanel,\n  AsidePanel,\n  DetailList,\n  SummaryPanel,\n} from \"kriedombu-ui\"\n\n<AsidePanel aria-label={`${c.summary} · ${c.activity}`}>\n  <SummaryPanel title={c.summary}>\n    <DetailList\n      items={[\n        { label: c.status, value: s[o.status] },\n        { label: c.amount, value: won(o.amount) },\n      ]}\n    />\n  </SummaryPanel>\n  <ActivityPanel\n    title={c.activity}\n    emptyText={c.noActivity}\n    items={o.activity.map((a) => ({\n      who: a.who,\n      what: a.what,\n      when: a.atText,\n    }))}\n  />\n</AsidePanel>"
+    }
+  ]
+}

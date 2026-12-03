@@ -1,0 +1,85 @@
+{
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "path": "dist/nav/Breadcrumb.d.ts",
+  "import": "import { Breadcrumb } from \"kriedombu-ui\"",
+  "summary": "지금 화면이 어디 아래인지 보일 때 — bar(어드민 상단바 안) · page(웹 본문 위)",
+  "avoid": "같은 목록의 이전 · 다음은 PrevNext · 앞 화면으로는 BackButton",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "breadcrumb",
+    "title": "breadcrumb"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly Crumb[]"
+      },
+      "description": "{ label, href? } — 첫 칸 「홈」 · 마지막은 href 없이"
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"page\" | \"bar\""
+      },
+      "defaultValue": {
+        "value": "\"page\""
+      },
+      "description": "page · bar"
+    },
+    "lastMax": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "마지막 칸 최대 글자 — 넘치면 말줄임"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Breadcrumbs"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "breadcrumb--1",
+      "name": "쓰는 법",
+      "snippet": "import { Breadcrumb } from \"kriedombu-ui\"\n\n<Breadcrumb items={[{ label: \"홈\", href: \"/\" }, { label: \"주문\", href: \"/orders\" }, { label: \"주문 상세\" }]} />"
+    },
+    {
+      "id": "breadcrumb--2",
+      "name": "데모 앱 /parts/breadcrumb",
+      "snippet": "import { Breadcrumb } from \"kriedombu-ui\"\n\n<Breadcrumb\n  items={[\n    { label: \"홈\", href: \"/parts/breadcrumb?at=home\" },\n    { label: \"상품\", href: \"/parts/button\" },\n    { label: \"다크 로스트 원두 1kg\" },\n  ]}\n/>"
+    },
+    {
+      "id": "breadcrumb--3",
+      "name": "데모 앱 /parts/breadcrumb",
+      "snippet": "import { Breadcrumb } from \"kriedombu-ui\"\n\n<Breadcrumb\n  items={[\n    { label: \"주문\", href: \"/parts/breadcrumb?at=list\" },\n    { label: \"OR-1124-03\" },\n  ]}\n/>"
+    }
+  ]
+}

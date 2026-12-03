@@ -1,0 +1,105 @@
+{
+  "id": "split-pane",
+  "name": "SplitPane",
+  "path": "dist/layout/SplitPane.d.ts",
+  "import": "import { SplitPane } from \"kriedombu-ui\"",
+  "summary": "문서와 패널처럼 두 영역 사이를 끌어 너비를 바꿀 때",
+  "avoid": "고정 너비 두 열은 Split · Columns",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "split-pane",
+    "title": "크기 조절 분할 패널"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "ratio": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "defaultRatio": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "0.5"
+      },
+      "description": "처음 비율(%)"
+    },
+    "onRatioChange": {
+      "required": false,
+      "tsType": {
+        "name": "(ratio: number) => void"
+      },
+      "description": "비율이 바뀔 때(앱이 저장)"
+    },
+    "minSize": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "320"
+      },
+      "description": "한 영역의 최소 너비"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "끄는 막대의 이름"
+    },
+    "sections": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SplitPaneSection[]"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "split-pane--1",
+      "name": "쓰는 법",
+      "snippet": "import { SplitPane } from \"kriedombu-ui\"\n\n<SplitPane label=\"문서와 입력 칸 폭\" defaultRatio={50}>\n  {doc}\n  {form}\n</SplitPane>"
+    },
+    {
+      "id": "split-pane--2",
+      "name": "황금 페이지 document-page",
+      "snippet": "import {\n  DetailList,\n  Prose,\n  SplitPane,\n  Stack,\n  StatusBadge,\n  TextArea,\n} from \"kriedombu-ui\"\n\n<SplitPane label=\"문서와 검토 칸 사이\">\n  <Prose>\n    <h2>제1조 목적</h2>\n    <p>\n      이 계약은 자재몰(이하 공급자)과 나란상사(이하 구매자) 사이의 포장 자재\n      거래에 관한 기본 사항을 정합니다.\n    </p>\n    <h2>제2조 주문과 승인</h2>\n    <p>\n      구매자는 주문서로 주문하고, 공급자는 영업일 하루 안에 승인 여부를\n      알립니다. 재고가 부족하면 나눠 보낼 수 있습니다.\n    </p>\n    <h2>제3조 대금</h2>\n    <p>대금은 매월 말일에 정산하고 다음 달 10일까지 냅니다.</p>\n  </Prose>\n  <Stack gap=\"card\">\n    <DetailList\n      items={[\n        { label: \"거래처\", value: \"나란상사\" },\n        { label: \"계약 기간\", value: \"2026-12-01부터 1년\" },\n        {\n          label: \"상태\",\n          value: <StatusBadge tone=\"warning\">검토 중</StatusBadge>,\n        },\n      ]}\n    />\n    <TextArea label=\"검토 의견\" name=\"note\" rows={4} maxLength={500} />\n  </Stack>\n</SplitPane>"
+    },
+    {
+      "id": "split-pane--3",
+      "name": "데모 앱 /parts/split-pane",
+      "snippet": "import { SplitPane } from \"kriedombu-ui\"\n\n<SplitPane defaultRatio={remembered} onRatioChange={setSaved}>\n  <>{/* … */}</>\n</SplitPane>"
+    }
+  ]
+}

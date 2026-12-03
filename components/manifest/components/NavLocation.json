@@ -1,0 +1,54 @@
+{
+  "id": "nav-location",
+  "name": "NavLocation",
+  "path": "dist/nav/current.d.ts",
+  "import": "import { NavLocation } from \"kriedombu-ui\"",
+  "summary": "앱이 지금 주소를 준다(Next면 usePathname · useSearchParams) — 화면을 옮겨도 다시 그려지지 않는 셸이 지금 위치를 따라간다",
+  "description": "앱이 지금 주소를 준다(Next면 usePathname · useSearchParams) — 화면을 옮겨도 다시 그려지지 않는 셸이 지금 위치를 따라간다",
+  "jsDocTags": {},
+  "layer": null,
+  "layerEn": null,
+  "part": null,
+  "props": {
+    "value": {
+      "required": true,
+      "tsType": {
+        "name": "NavLocationValue | null"
+      },
+      "from": "@types/react"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "from": "@types/react"
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "nav-location--1",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { NavLocation } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 넘긴다(Next 앱은 kriedombu-ui/next의 위치 부품이 대신 넘긴다)\n<NavLocation value={{ pathname: location.pathname, search: location.search }}>\n  {shell}\n</NavLocation>"
+    },
+    {
+      "id": "nav-location--2",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { NavLocation, SiteFrame } from \"kriedombu-ui\"\n\n<NavLocation value={{ pathname: location.pathname, search: location.search }}>\n  <SiteFrame brand={{ name: \"자재몰\", href: \"/\" }} nav={menu} navTitle=\"자재몰\" footer={{ lines: [\"자재몰 · 대표 김하나\"] }}>\n    {children}\n  </SiteFrame>\n</NavLocation>"
+    },
+    {
+      "id": "nav-location--3",
+      "name": "쓰는 법 덧토막 3",
+      "snippet": "import { NavLocation } from \"kriedombu-ui\"\n\n<NavLocation value={null}>{children}</NavLocation>"
+    }
+  ]
+}

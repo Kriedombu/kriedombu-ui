@@ -1,0 +1,88 @@
+{
+  "id": "avatar",
+  "name": "Avatar",
+  "path": "dist/text/Avatar.d.ts",
+  "import": "import { Avatar } from \"kriedombu-ui\"",
+  "summary": "사람 이름의 첫 글자나 사진 — 활동의 「누가」 · 사용자 메뉴",
+  "avoid": "항목마다 아바타를 달지 않음",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "avatar",
+    "title": "아바타 · 사람"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "이름 — 첫 글자 · 읽는 이름"
+    },
+    "src": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "사진 주소(없으면 첫 글자)"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "AvatarSize"
+      },
+      "defaultValue": {
+        "value": "\"lg\""
+      },
+      "description": "sm · md · lg · text"
+    },
+    "isAlone": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Avatar"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "avatar--1",
+      "name": "데모 앱 /parts/avatar",
+      "snippet": "import { Avatar } from \"kriedombu-ui\"\n\n<Avatar name=\"김민지\" />"
+    },
+    {
+      "id": "avatar--2",
+      "name": "데모 앱 /parts/avatar",
+      "snippet": "import { Avatar } from \"kriedombu-ui\"\n\n<Avatar name=\"김민지\" size=\"md\" />"
+    },
+    {
+      "id": "avatar--3",
+      "name": "데모 앱 /parts/avatar",
+      "snippet": "import { Avatar } from \"kriedombu-ui\"\n\n<Avatar name=\"김민지\" size=\"sm\" />"
+    }
+  ]
+}

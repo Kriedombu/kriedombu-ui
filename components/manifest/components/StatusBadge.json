@@ -1,0 +1,81 @@
+{
+  "id": "status-badge",
+  "name": "StatusBadge",
+  "path": "dist/status/StatusBadge.d.ts",
+  "import": "import { StatusBadge } from \"kriedombu-ui\"",
+  "summary": "StatusBadge — 상태를 아이콘 + 글로 · Tag — 상태가 아닌 짧은 말(분류 · 날짜)",
+  "avoid": "누르는 것은 StatusTabs · FilterChips · 수는 CountBadge",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "status-badge",
+    "title": "상태 배지 · 태그"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "tone": {
+      "required": false,
+      "tsType": {
+        "name": "StatusTone"
+      },
+      "defaultValue": {
+        "value": "\"neutral\""
+      },
+      "description": "neutral · info · success · warning · danger"
+    },
+    "icon": {
+      "required": false,
+      "tsType": {
+        "name": "IconType | null"
+      },
+      "description": "아이콘을 바꿈 · null이면 없음"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Chip",
+      "Badge"
+    ],
+    "hand": [
+      "칩"
+    ],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "status-badge--1",
+      "name": "쓰는 법",
+      "snippet": "import { StatusBadge, Tag } from \"kriedombu-ui\"\n\n<StatusBadge tone=\"success\">배송 완료</StatusBadge>\n<Tag>정기 주문</Tag>"
+    },
+    {
+      "id": "status-badge--2",
+      "name": "황금 페이지 document-page",
+      "snippet": "import { StatusBadge } from \"kriedombu-ui\"\n\n<StatusBadge tone=\"warning\">검토 중</StatusBadge>"
+    },
+    {
+      "id": "status-badge--3",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { StatusBadge } from \"kriedombu-ui\"\n\n<StatusBadge tone={STATE[a.state].tone}>{STATE[a.state].label}</StatusBadge>"
+    }
+  ]
+}

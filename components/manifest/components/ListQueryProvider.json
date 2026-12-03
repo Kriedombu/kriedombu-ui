@@ -1,0 +1,51 @@
+{
+  "id": "list-query-provider",
+  "name": "ListQueryProvider",
+  "path": "dist/next/use-list-query.d.ts",
+  "import": "import { ListQueryProvider } from \"kriedombu-ui/app/next\"",
+  "summary": "한 줄에 이름과 값 하나둘을 늘어놓을 때 — 공지 · 최근 주문 · 주문 품목",
+  "avoid": "열을 견주면 DataTable · 사진 · 수량 · 삭제가 있으면 LineCard · 점 목록은 BulletList",
+  "description": "안의 조건 바꾸기가 같은 isPending을 본다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "list",
+    "title": "리스트",
+    "of": "List"
+  },
+  "props": {
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "list-query-provider--1",
+      "name": "데모 앱 /parts/list-query",
+      "snippet": "import { ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n<ListQueryProvider>\n  <>{/* … */}</>\n</ListQueryProvider>"
+    },
+    {
+      "id": "list-query-provider--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { ListPending, ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n// 목록 화면을 감싼다 — 안의 조건 바꾸기(목록 조건 훅 · 검색 글 훅)가 같은 isPending을 본다\n<ListQueryProvider>\n  <ListPending />\n  {children}\n</ListQueryProvider>"
+    },
+    {
+      "id": "list-query-provider--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { DataTable, ListPanel } from \"kriedombu-ui\"\nimport { ListQueryProvider } from \"kriedombu-ui/app/next\"\n\n<ListQueryProvider>\n  <ListPanel searchLabel=\"주문 필터\" toolbar={search} total={total}>\n    <DataTable label=\"주문 목록\" columns={columns} rows={rows} />\n  </ListPanel>\n</ListQueryProvider>"
+    }
+  ]
+}

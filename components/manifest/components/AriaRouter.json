@@ -1,0 +1,84 @@
+{
+  "id": "aria-router",
+  "name": "AriaRouter",
+  "path": "dist/behavior/aria-router.d.ts",
+  "import": "import { AriaRouter } from \"kriedombu-ui\"",
+  "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
+  "avoid": "링크마다 따로 잇지 않음 — 루트 레이아웃에 한 번(Next 앱은 NextRouter)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "aria-router",
+    "title": "링크 잇기 · 한국어"
+  },
+  "props": {
+    "navigate": {
+      "required": true,
+      "tsType": {
+        "name": "(href: string) => void"
+      },
+      "description": "앱의 이동 함수(Next가 아닌 앱)"
+    },
+    "link": {
+      "required": false,
+      "tsType": {
+        "name": "ElementType | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    },
+    "locale": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"ko-KR\""
+      }
+    },
+    "timeZone": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"Asia/Seoul\""
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "aria-router--1",
+      "name": "데모 앱 /parts/aria-router",
+      "snippet": "import { AppLink, AriaRouter } from \"kriedombu-ui\"\n\n<AriaRouter\n  navigate={(href) => {\n    location.assign(href)\n  }}\n>\n  <div>\n    <AppLink href=\"/parts/mark\" style={LINK}>\n      문서를 새로 부르는 링크\n    </AppLink>\n  </div>\n</AriaRouter>"
+    },
+    {
+      "id": "aria-router--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { AriaRouter } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 부품)\n<AriaRouter navigate={(href) => navigate(href)} locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n</AriaRouter>"
+    },
+    {
+      "id": "aria-router--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { AppLink, AriaRouter } from \"kriedombu-ui\"\n\n<AriaRouter navigate={(href) => history.pushState(null, \"\", href)}>\n  <AppLink href=\"/orders\">주문 목록</AppLink>\n</AriaRouter>"
+    }
+  ]
+}

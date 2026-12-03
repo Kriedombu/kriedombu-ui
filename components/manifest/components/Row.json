@@ -1,0 +1,104 @@
+{
+  "id": "row",
+  "name": "Row",
+  "path": "dist/layout/Container.d.ts",
+  "import": "import { Row } from \"kriedombu-ui\"",
+  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+  "avoid": "열 나누기는 Columns · Split",
+  "description": "가로 줄",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "container",
+    "title": "페이지 너비 · 쌓기"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "gap": {
+      "required": false,
+      "tsType": {
+        "name": "LayoutGap"
+      },
+      "defaultValue": {
+        "value": "\"tight\""
+      }
+    },
+    "align": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"center\" | \"end\" | \"baseline\" | \"stretch\""
+      },
+      "defaultValue": {
+        "value": "\"center\""
+      }
+    },
+    "justify": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"center\" | \"end\" | \"between\""
+      },
+      "defaultValue": {
+        "value": "\"start\""
+      },
+      "description": "가로 정렬"
+    },
+    "isWrap": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "넘치면 다음 줄로"
+    },
+    "collapseBelow": {
+      "required": false,
+      "tsType": {
+        "name": "CollapseBelow"
+      },
+      "description": "부모 너비가 이보다 좁으면 세로로 쌓음(480 · 560 · 640 · 760 · 800) — 미디어 쿼리 대신"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "row--1",
+      "name": "데모 앱 /parts/container",
+      "snippet": "import { Button, Row } from \"kriedombu-ui\"\n\n<Row>\n  {[\"저장\", \"임시 저장\", \"미리 보기\", \"복사\", \"인쇄\", \"삭제\"].map((b) => (\n    <Button key={b} variant=\"outline\">\n      {b}\n    </Button>\n  ))}\n</Row>"
+    },
+    {
+      "id": "row--2",
+      "name": "데모 앱 /parts/container",
+      "snippet": "import { Row } from \"kriedombu-ui\"\n\n<Row gap=\"item\">\n  <>{/* … */}</>\n</Row>"
+    },
+    {
+      "id": "row--3",
+      "name": "데모 앱 /parts/container",
+      "snippet": "import { Row } from \"kriedombu-ui\"\n\n<Row justify=\"between\">\n  <>{/* … */}</>\n</Row>"
+    }
+  ]
+}

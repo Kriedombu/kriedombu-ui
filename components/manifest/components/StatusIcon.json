@@ -1,0 +1,73 @@
+{
+  "id": "status-icon",
+  "name": "StatusIcon",
+  "path": "dist/status/StatusIcon.d.ts",
+  "import": "import { StatusIcon } from \"kriedombu-ui\"",
+  "summary": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H).",
+  "description": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H). 그림은 승인된 견본(견본.jsx:17-20). 늘 장식이다",
+  "jsDocTags": {},
+  "layer": null,
+  "layerEn": null,
+  "part": null,
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "kind": {
+      "required": true,
+      "tsType": {
+        "name": "StatusKind"
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "12 | 14 | 16 | 20"
+      },
+      "defaultValue": {
+        "value": "16"
+      }
+    },
+    "narrow": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "status-icon--1",
+      "name": "데모 앱 /parts/stats-toolbar",
+      "snippet": "import { StatusIcon } from \"kriedombu-ui\"\n\n<p id=\"stats-error\" role=\"alert\">\n  {error && (\n    <>\n      <StatusIcon kind=\"danger\" size={14} />\n      {error}\n    </>\n  )}\n</p>"
+    },
+    {
+      "id": "status-icon--2",
+      "name": "데모 앱 /parts/status-badge",
+      "snippet": "import { StatusIcon } from \"kriedombu-ui\"\n\n<div>\n  {KINDS.flatMap((k) =>\n    SIZES.map((s) => <StatusIcon key={k + s} kind={k} size={s} />)\n  )}\n</div>"
+    },
+    {
+      "id": "status-icon--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { StatusIcon } from \"kriedombu-ui\"\n\n<p role=\"status\">\n  <StatusIcon kind=\"success\" size={16} />\n  저장했습니다\n</p>"
+    }
+  ]
+}

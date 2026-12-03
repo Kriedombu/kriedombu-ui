@@ -1,0 +1,87 @@
+{
+  "id": "cell-link",
+  "name": "CellLink",
+  "path": "dist/table/cells.d.ts",
+  "import": "import { CellLink } from \"kriedombu-ui\"",
+  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "이름 칸 링크 — 미리 불러오기를 끈다(목록만 열어도 「조회」 기록이 남던 것 — 대런 :291)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "data-table",
+    "title": "표(좁으면 리스트) · 행 메뉴",
+    "of": "DataTable"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "cell-link--1",
+      "name": "쓰는 법",
+      "snippet": "import { CellLink, DataTable, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"no\", label: \"주문 번호\", cell: (o) => <CellLink href={`/orders/${o.id}`}>{o.no}</CellLink> },\n  { id: \"amount\", label: \"금액\", cell: (o) => o.amount },\n]\n<DataTable label=\"주문 목록\" columns={columns} rows={orders} />"
+    },
+    {
+      "id": "cell-link--2",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { CellLink } from \"kriedombu-ui\"\n\n<CellLink href={`${PATH}?id=${a.id}`} replace>\n  {a.no}\n</CellLink>"
+    },
+    {
+      "id": "cell-link--3",
+      "name": "데모 앱 /parts/data-table",
+      "snippet": "import { CellLink } from \"kriedombu-ui\"\n\n<CellLink href={`/parts/data-table?current=${o.id}`}>{o.id}</CellLink>"
+    }
+  ]
+}

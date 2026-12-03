@@ -1,0 +1,89 @@
+{
+  "id": "button-group",
+  "name": "ButtonGroup",
+  "path": "dist/button/ButtonGroup.d.ts",
+  "import": "import { ButtonGroup } from \"kriedombu-ui\"",
+  "summary": "저장 · 취소처럼 함께 서는 버튼의 순서와 사이 — 폼 끝 · 섹션 헤더",
+  "avoid": "하나만 선택하면 SegmentedControl · 표 줄의 여러 동작은 RowMenu",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "button-group",
+    "title": "버튼 그룹"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "align": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"end\""
+      },
+      "defaultValue": {
+        "value": "\"end\""
+      },
+      "description": "end(기본 · 오른쪽) · start"
+    },
+    "stackNarrow": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "좁은 너비에서 세로로 쌓음(기본 켬)"
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "처리 중 — 안의 버튼을 모두 잠금"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "button-group--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, ButtonGroup } from \"kriedombu-ui\"\n\n<ButtonGroup>\n  <Button variant=\"outline\" onPress={cancel}>취소</Button>\n  <Button type=\"submit\">저장</Button>\n</ButtonGroup>"
+    },
+    {
+      "id": "button-group--2",
+      "name": "데모 앱 /parts/button-group",
+      "snippet": "import { Button, ButtonGroup } from \"kriedombu-ui\"\n\n<ButtonGroup aria-label=\"주문 동작\">\n  <Button variant=\"outline\">취소</Button>\n  <Button>저장</Button>\n</ButtonGroup>"
+    },
+    {
+      "id": "button-group--3",
+      "name": "데모 앱 /parts/button-group",
+      "snippet": "import { Button, ButtonGroup } from \"kriedombu-ui\"\n\n<ButtonGroup align=\"start\">\n  <Button variant=\"outline\">취소</Button>\n  <Button>저장</Button>\n</ButtonGroup>"
+    }
+  ]
+}

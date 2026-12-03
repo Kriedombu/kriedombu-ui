@@ -1,0 +1,84 @@
+{
+  "id": "theme-menu",
+  "name": "ThemeMenu",
+  "path": "dist/button/ThemeMenu.d.ts",
+  "import": "import { ThemeMenu } from \"kriedombu-ui\"",
+  "summary": "라이트 · 다크(와 시스템)를 바꿀 때 — 헤더 오른쪽 · 계정 메뉴",
+  "avoid": "언어 변경은 SegmentedControl",
+  "description": "시스템 설정 · 라이트 · 다크 — 하나를 선택하는 메뉴. 단추 그림은 <html data-theme-mode>로 정해 첫 그림부터 맞다",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "theme-toggle",
+    "title": "화면 모드 변경"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "mode": {
+      "required": false,
+      "tsType": {
+        "name": "ModeChoice"
+      }
+    },
+    "onModeChange": {
+      "required": false,
+      "tsType": {
+        "name": "(mode: ModeChoice) => void"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"ghost\" | \"outline\""
+      },
+      "defaultValue": {
+        "value": "\"ghost\""
+      }
+    },
+    "modes": {
+      "required": false,
+      "tsType": {
+        "name": "readonly ModeChoice[]"
+      },
+      "defaultValue": {
+        "value": "MODES"
+      },
+      "description": "메뉴에 둘 모드 — 시스템 · 라이트 · 다크"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "theme-menu--1",
+      "name": "데모 앱 /parts/theme-toggle",
+      "snippet": "import { ThemeMenu } from \"kriedombu-ui\"\n\n<ThemeMenu />"
+    },
+    {
+      "id": "theme-menu--2",
+      "name": "데모 앱 /parts/theme-toggle",
+      "snippet": "import { ThemeMenu } from \"kriedombu-ui\"\n\n<ThemeMenu variant=\"outline\" />"
+    },
+    {
+      "id": "theme-menu--3",
+      "name": "데모 앱 /parts/theme-toggle",
+      "snippet": "import { ThemeMenu } from \"kriedombu-ui\"\n\n<ThemeMenu modes={[\"light\", \"dark\"]} />"
+    }
+  ]
+}

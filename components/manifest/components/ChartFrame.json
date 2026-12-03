@@ -1,0 +1,87 @@
+{
+  "id": "chart-frame",
+  "name": "ChartFrame",
+  "path": "dist/chart/ChartFrame.d.ts",
+  "import": "import { ChartFrame } from \"kriedombu-ui\"",
+  "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+  "avoid": "값 몇 개는 StatTiles · 비율은 DonutChart",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "chart-bars",
+    "title": "차트 틀 · 막대"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4 | 5"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "summary": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "글 요약 — 차트를 못 보는 사람도 읽음"
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "chart-frame--1",
+      "name": "쓰는 법",
+      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame title=\"최근 7일 주문\" summary=\"화요일이 가장 많습니다(42건)\">\n  <Bars name=\"주문 수\" data={days} />\n</ChartFrame>"
+    },
+    {
+      "id": "chart-frame--2",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame\n  title=\"주간 매출(12주)\"\n  summary=\"10월 2주가 1,500,000원으로 가장 많습니다. 12주 합계는 13,300,000원입니다.\"\n>\n  <Bars\n    data={WEEKS}\n    name=\"결제 합계\"\n    format={won}\n    axis={wonAxis}\n    onActiveChange={setOwn}\n  />\n</ChartFrame>"
+    },
+    {
+      "id": "chart-frame--3",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Bars, ChartFrame, Legend } from \"kriedombu-ui\"\n\n<ChartFrame\n  title=\"상태별 주문 수\"\n  summary=\"배송 완료가 41건으로 가장 많습니다. 모두 89건입니다.\"\n>\n  <Bars\n    data={KIND}\n    name=\"주문\"\n    format={(v) => `${num(v)}건`}\n    axis={num}\n    isInteger\n    activeIndex={act}\n    onActiveChange={setAct}\n  />\n  <Legend\n    label=\"상태별 주문 수\"\n    rows={KIND.map((k) => ({\n      label: k.label,\n      value: k.value,\n      share: k.share,\n      tone: k.tone,\n    }))}\n    activeIndex={act}\n    onActiveChange={setAct}\n  />\n</ChartFrame>"
+    }
+  ]
+}

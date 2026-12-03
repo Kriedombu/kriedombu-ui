@@ -1,0 +1,87 @@
+{
+  "id": "latest-fold",
+  "name": "LatestFold",
+  "path": "dist/card/Disclosure.d.ts",
+  "import": "import { LatestFold } from \"kriedombu-ui\"",
+  "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+  "avoid": "나란히 견줄 내용은 Panel · 아래 담기 막대의 접기는 StickyBar",
+  "description": "접되 최신 공지 하나를 보이는 접기",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "disclosure",
+    "title": "펼치는 카드 · 공지 접기"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "HeadingLevel"
+      },
+      "defaultValue": {
+        "value": "3"
+      }
+    },
+    "latest": {
+      "required": true,
+      "tsType": {
+        "name": "{ title: string; href: string }"
+      },
+      "description": "접혀도 보이는 최신 하나"
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly LatestFoldItem[]"
+      }
+    },
+    "more": {
+      "required": false,
+      "tsType": {
+        "name": "{ label: string; href: string }"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "latest-fold--1",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { LatestFold } from \"kriedombu-ui\"\n\n<LatestFold\n  title=\"공지\"\n  latest={NOTICES[0]}\n  items={NOTICES}\n  more={{ label: \"공지 모두 보기\", href: \"#notices\" }}\n/>"
+    },
+    {
+      "id": "latest-fold--2",
+      "name": "데모 앱 /parts/disclosure",
+      "snippet": "import { LatestFold } from \"kriedombu-ui\"\n\n<LatestFold title=\"공지\" latest={NOTICES[0]} items={[NOTICES[0]]} />"
+    },
+    {
+      "id": "latest-fold--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { LatestFold } from \"kriedombu-ui\"\n\n<LatestFold\n  title=\"공지\"\n  latest={{ title: \"설 연휴 배송 안내\", href: \"/notice/12\" }}\n  items={notices.map((n: Notice) => ({ title: n.title, href: `/notice/${n.id}`, date: n.date }))}\n  more={{ label: \"공지 모두 보기\", href: \"/notice\" }}\n/>"
+    }
+  ]
+}

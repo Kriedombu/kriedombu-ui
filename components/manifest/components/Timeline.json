@@ -1,0 +1,83 @@
+{
+  "id": "timeline",
+  "name": "Timeline",
+  "path": "dist/table/Timeline.d.ts",
+  "import": "import { Timeline } from \"kriedombu-ui\"",
+  "summary": "일어난 일을 시간 차례로 — 주문 · 신청의 이력 · 활동 기록",
+  "avoid": "앞으로 남은 단계는 Stepper · 펼쳐 보는 목록은 Disclosure",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "timeline",
+    "title": "진행 이력"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly TimelineItem[]"
+      },
+      "description": "{ id, text, at: { dateTime, text }, who? }"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"dots\" | \"activity\""
+      },
+      "defaultValue": {
+        "value": "\"dots\""
+      },
+      "description": "dots(기본) · activity(누가)"
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "목록 이름"
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "timeline--1",
+      "name": "쓰는 법",
+      "snippet": "import { Timeline } from \"kriedombu-ui\"\n\n<Timeline label=\"주문 이력\" items={events} />"
+    },
+    {
+      "id": "timeline--2",
+      "name": "데모 앱 /parts/timeline",
+      "snippet": "import { Timeline } from \"kriedombu-ui\"\n\n<Timeline label=\"주문 진행 이력\" items={ORDER} />"
+    },
+    {
+      "id": "timeline--3",
+      "name": "데모 앱 /parts/timeline",
+      "snippet": "import { Timeline } from \"kriedombu-ui\"\n\n<Timeline label=\"최근 이력\" items={[...ORDER].reverse()} />"
+    }
+  ]
+}

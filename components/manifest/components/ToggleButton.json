@@ -1,0 +1,118 @@
+{
+  "id": "toggle-button",
+  "name": "ToggleButton",
+  "path": "dist/button/ToggleButton.d.ts",
+  "import": "import { ToggleButton } from \"kriedombu-ui\"",
+  "summary": "굵게 · 기울임처럼 그 자리에서 켜고 끄는 도구",
+  "avoid": "설정 켜고 끄기는 Switch · 하나 선택은 SegmentedControl · 찜은 SaveToggle",
+  "description": "켜짐과 꺼짐을 가진 단추 — 이름은 켜져도 그대로, 상태는 aria-pressed(APG)",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "toggle-button",
+    "title": "토글 버튼"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "켜짐(조절됨)"
+    },
+    "defaultSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isSelected: boolean) => void"
+      },
+      "description": "켜고 끌 때"
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "ref": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLButtonElement>"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "startIcon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "only": "isIconOnly=false"
+    },
+    "isIconOnly": {
+      "required": false,
+      "tsType": {
+        "name": "false | true"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "아이콘만 — 아이콘은 children · label 필수"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "아이콘만일 때 접근 가능한 이름",
+      "only": "isIconOnly=true"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "ToggleButton"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "toggle-button--1",
+      "name": "쓰는 법",
+      "snippet": "import { Bold } from \"lucide-react\"\nimport { ToggleButton } from \"kriedombu-ui\"\n\n<ToggleButton isIconOnly label=\"굵게\" isSelected={bold} onChange={setBold}>\n  <Bold />\n</ToggleButton>"
+    },
+    {
+      "id": "toggle-button--2",
+      "name": "데모 앱 /parts/toggle-button",
+      "snippet": "import { ToggleButton } from \"kriedombu-ui\"\n\n<ToggleButton defaultSelected>굵게</ToggleButton>"
+    },
+    {
+      "id": "toggle-button--3",
+      "name": "데모 앱 /parts/toggle-button",
+      "snippet": "import { ToggleButton } from \"kriedombu-ui\"\n\n<ToggleButton onChange={(v) => setLog((l) => [...l, String(v)])}>\n  기울임\n</ToggleButton>"
+    }
+  ]
+}

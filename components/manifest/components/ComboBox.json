@@ -1,0 +1,201 @@
+{
+  "id": "combo-box",
+  "name": "ComboBox",
+  "path": "dist/choice/ComboBox.d.ts",
+  "import": "import { ComboBox } from \"kriedombu-ui\"",
+  "summary": "보기가 많아 이름이나 보조 글(사업자번호)로 걸러 하나를 선택할 때",
+  "avoid": "눈으로 찾을 만큼이면 Select · 여럿이면 MultiSelect",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "combo-box",
+    "title": "검색 선택"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isLabelHidden": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "options": {
+      "required": true,
+      "tsType": {
+        "name": "readonly ComboBoxOption[]"
+      },
+      "description": "보기 목록"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "선택한 값(조절됨)"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(value: string) => void"
+      },
+      "description": "선택이 바뀔 때"
+    },
+    "emptyValue": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"\""
+      }
+    },
+    "emptyText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "맞는 보기가 없을 때의 글"
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "ComboBox",
+      "Autocomplete"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "combo-box--1",
+      "name": "쓰는 법",
+      "snippet": "import { ComboBox } from \"kriedombu-ui\"\n\n<ComboBox label=\"거래처\" name=\"client\" options={CLIENTS} onChange={setClient} />"
+    },
+    {
+      "id": "combo-box--2",
+      "name": "데모 앱 /parts/combo-box",
+      "snippet": "import { ComboBox } from \"kriedombu-ui\"\n\n<ComboBox\n  label={label}\n  options={ACC}\n  value={x.v}\n  emptyValue=\"ALL\"\n  onChange={(v) => setX((e) => ({ v, n: e.n + 1 }))}\n/>"
+    },
+    {
+      "id": "combo-box--3",
+      "name": "데모 앱 /parts/combo-box",
+      "snippet": "import { ComboBox } from \"kriedombu-ui\"\n\n<ComboBox\n  label=\"거래처\"\n  options={ACC}\n  value={v}\n  emptyValue=\"ALL\"\n  emptyText=\"맞는 거래처가 없습니다\"\n  placeholder=\"상호 · 사업자등록번호\"\n  onChange={(x) => {\n    setV(x)\n    setN((c) => c + 1)\n  }}\n  description=\"이름이나 사업자등록번호로 검색합니다.\"\n/>"
+    }
+  ]
+}
