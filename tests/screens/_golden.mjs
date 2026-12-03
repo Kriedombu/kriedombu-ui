@@ -35,6 +35,7 @@ export const jsOffCheck =
     })
     try {
       const page = await off.newPage()
+      // 붙기 전: 자바스크립트 끔 — 붙지 않는 쪽의 서버 그림만 읽는다
       await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
       t.eq(await page.locator(`[data-slot="${slug}"]`).count(), 1, `틀 ${slug}`)
       t.eq(await page.locator("h1").count(), 1, "h1 하나")
