@@ -1,0 +1,279 @@
+// 쓰는 법 — 틀(T1-T10 · D10 ④ 원칙 1 「배치 셋」) · 근거 Primer PageLayout · Polaris s-page · SAP Fiori 화면 꼴 · Atlassian navigation-system
+// 틀 선택: 여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage,
+// 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage — 셸은 웹 SiteFrame · 어드민 AdminFrame · 셸 없음 PlainFrame
+import type { Usage } from "../usage.ts"
+
+export const TEMPLATES: Record<string, Usage> = {
+  "site-frame": {
+    when: "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+    avoid:
+      "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 손으로 짜지 않음(kui/no-page-skeleton)",
+    props: [
+      {
+        name: "brand",
+        of: "SiteFrame",
+        note: "로고 — 이름 · 첫 화면 주소 · 그림",
+      },
+      {
+        name: "nav",
+        of: "SiteFrame",
+        note: "메뉴 — 넓으면 가로 링크, 좁으면 드로어",
+      },
+      {
+        name: "tools",
+        of: "SiteFrame",
+        note: "헤더 오른쪽 아이콘 링크 자료(href · label · icon · count) — 요소는 받지 않음",
+      },
+      { name: "footer", of: "SiteFrame", note: "푸터 줄 · 아래 메뉴" },
+    ],
+    code: `import { SiteFrame } from "kriedombu-ui"
+
+<SiteFrame
+  brand={{ name: "자재몰", href: "/" }}
+  nav={[{ href: "/products", label: "상품" }]}
+  navTitle="자재몰"
+  footer={{ lines: ["상호 · 사업자 정보"] }}
+>
+  {children}
+</SiteFrame>`,
+  },
+  "admin-frame": {
+    when: "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나",
+    avoid:
+      "웹은 SiteFrame. SideNav.Root · Shell을 앱이 손으로 짜지 않음(kui/no-page-skeleton)",
+    props: [
+      { name: "brand", of: "AdminFrame", note: "로고 줄 — 이름 · 그림" },
+      {
+        name: "nav",
+        of: "AdminFrame",
+        note: "사이드 내비게이션 묶음(SideNavGroup)",
+      },
+      {
+        name: "user",
+        of: "AdminFrame",
+        note: "아래 자리의 사람 — 이름 · 역할",
+      },
+      {
+        name: "crumbs",
+        of: "AdminFrame",
+        note: "상단바의 지금 위치 — 마지막 조각은 화면이 SetCrumb으로 바꿈",
+      },
+    ],
+    code: `import { AdminFrame } from "kriedombu-ui"
+
+<AdminFrame brand={{ name: "관리" }} nav={groups} crumbs={[{ label: "대시보드" }]}>
+  {children}
+</AdminFrame>`,
+  },
+  "plain-frame": {
+    when: "셸 없는 화면(로그인 · 안내 한 장) — main 하나와 페이지 바탕만",
+    avoid: "헤더 · 옆 막대가 있는 화면은 SiteFrame · AdminFrame",
+    props: [],
+    propsNote:
+      "영역이 main 하나뿐이라 속성은 id · data-* · aria-*(DomProps)뿐 — 안에 FocusPage나 ErrorState page를 둔다",
+    code: `import { FocusPage, PlainFrame } from "kriedombu-ui"
+
+<PlainFrame>
+  <FocusPage>{form}</FocusPage>
+</PlainFrame>`,
+  },
+  "list-page": {
+    when: "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 머리 · 주 행동 · 알림 · 목록, 왼쪽 필터 칸은 filter",
+    avoid: "한 객체는 DetailPage · 목록 옆에 상세를 붙이면 ListDetailPage",
+    props: [
+      {
+        name: "header",
+        of: "ListPage",
+        note: "제목 · 설명 · 건수(meta) — 글 자료",
+      },
+      {
+        name: "primaryAction",
+        of: "ListPage",
+        note: "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료",
+      },
+      {
+        name: "filter",
+        of: "ListPage",
+        note: "왼쪽 필터 칸 — 이름(label)과 내용",
+      },
+      { name: "width", of: "ListPage", note: "page(1200) · full" },
+      {
+        name: "loading",
+        of: "ListPage",
+        note: "불러오는 중 — 틀이 본문을 뼈대 묶음으로(읽는 글 label)",
+      },
+    ],
+    code: `import { ListPage } from "kriedombu-ui"
+
+<ListPage
+  header={{ title: "주문 관리", meta: "전체 12건" }}
+  primaryAction={{ label: "상품 등록", href: "/products/new" }}
+>
+  {table}
+</ListPage>`,
+  },
+  "detail-page": {
+    when: "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+    avoid: "입력 · 제출이 주인 화면은 FormPage",
+    props: [
+      {
+        name: "header",
+        of: "DetailPage",
+        note: "제목 · 뒤로(back) · 상태(badge tone · label) · 보조 줄(meta)",
+      },
+      {
+        name: "secondaryActions",
+        of: "DetailPage",
+        note: "보조 행동 자료 — 테두리 버튼 · 인쇄({ print: true })",
+      },
+      { name: "aside", of: "DetailPage", note: "옆칸(요약 · 활동 · 구매 칸)" },
+      { name: "asideWidth", of: "DetailPage", note: "320(기본) · 256 · half" },
+      { name: "notice", of: "DetailPage", note: "머리 아래 알림 자리(Alert)" },
+    ],
+    code: `import { DetailPage } from "kriedombu-ui"
+
+<DetailPage
+  header={{ title: "OR-1124-01", badge: { tone: "warning", label: "승인 대기" } }}
+  secondaryActions={[{ print: true }]}
+  primaryAction={{ label: "승인", onPress: approve }}
+  aside={summary}
+>
+  {sections}
+</DetailPage>`,
+  },
+  "form-page": {
+    when: "입력하고 제출하는 화면(등록 · 주문서) — two는 머리 오른쪽 [취소][저장] · one은 한 열 560 · 버튼 맨 아래",
+    avoid:
+      "한 칸씩 고치는 설정은 OverviewPage + EditableSection · 셸 밖 로그인은 FocusPage",
+    props: [
+      {
+        name: "layout",
+        of: "FormPage",
+        note: "two(기본 · 본문 + 옆칸 320) · one(한 열)",
+      },
+      {
+        name: "align",
+        of: "FormPage",
+        note: "one의 자리 — start · center(two에는 없음)",
+      },
+      {
+        name: "primaryAction",
+        of: "FormPage",
+        note: '제출은 { type: "submit" } — 폼 요소는 앱이 틀 밖을 감쌈',
+      },
+      { name: "aside", of: "FormPage", note: "옆칸(요약 · 판매 설정)" },
+    ],
+    code: `import { FormPage } from "kriedombu-ui"
+
+<form aria-label="상품 등록" onSubmit={submit}>
+  <FormPage
+    header={{ title: "상품 등록" }}
+    secondaryActions={[{ label: "취소", href: "/admin" }]}
+    primaryAction={{ label: "저장", type: "submit" }}
+  >
+    {fields}
+  </FormPage>
+</form>`,
+  },
+  "overview-page": {
+    when: "판 여럿을 위에서 아래로(대시보드 · 설정 · 보고서) — 머리 · 알림 · 판",
+    avoid: "한 객체의 상세는 DetailPage · 목록은 ListPage",
+    props: [
+      { name: "header", of: "OverviewPage", note: "제목 · 설명" },
+      { name: "notice", of: "OverviewPage", note: "머리 아래 알림 자리" },
+      {
+        name: "width",
+        of: "OverviewPage",
+        note: "page(1200) · wide(880) · full",
+      },
+      {
+        name: "loading",
+        of: "OverviewPage",
+        note: "불러오는 중 — 머리(header)가 없으면 제목 자리 뼈대도 틀이 그림",
+      },
+    ],
+    code: `import { OverviewPage } from "kriedombu-ui"
+
+<OverviewPage width="full" header={{ title: "대시보드" }}>
+  {panels}
+</OverviewPage>`,
+  },
+  "list-detail-page": {
+    when: "목록 옆에 고른 줄의 상세를 붙이는 화면(신청서 검토) — 부모 800부터 표 1fr + 상세 400, 아래는 한 번에 하나",
+    avoid: "상세를 다른 주소로 여는 목록은 ListPage + DetailPage",
+    props: [
+      {
+        name: "list",
+        of: "ListDetailPage",
+        note: "목록 칸 — 이름 · 내용 · 비었는지",
+      },
+      {
+        name: "detail",
+        of: "ListDetailPage",
+        note: "상세 칸 — 이름 · 내용(없으면 한 열)",
+      },
+      {
+        name: "showDetail",
+        of: "ListDetailPage",
+        note: "좁은 폭에서 상세만 보임(머리 · 목록 숨음)",
+      },
+      {
+        name: "announce",
+        of: "ListDetailPage",
+        note: "줄을 바꿨을 때 한 번 읽는 글",
+      },
+    ],
+    code: `import { ListDetailPage } from "kriedombu-ui"
+
+<ListDetailPage
+  header={{ title: "신청서" }}
+  list={{ label: "신청서 목록", children: table }}
+  detail={{ label: "신청서 상세", children: panel }}
+  showDetail={Boolean(current)}
+/>`,
+  },
+  "document-page": {
+    when: "화면 높이를 다 쓰는 작업 자리(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+    avoid: "글을 읽기만 하는 화면은 DetailPage",
+    props: [
+      {
+        name: "bar",
+        of: "DocumentPage",
+        note: "위 줄 — 뒤로(back) · 제목(h1 · 한 줄 말줄임) · 앞뒤 이동(pager)",
+      },
+      {
+        name: "width",
+        of: "DocumentPage",
+        note: "full(화면 높이 틀) · phone(폰 폭 480)",
+      },
+    ],
+    propsNote:
+      "영역이 위 줄 · 본문 둘뿐이라 속성 둘 — 본문은 children(SplitPane)",
+    code: `import { DocumentPage, SplitPane } from "kriedombu-ui"
+
+<DocumentPage bar={{ back: { href: "/list", label: "목록" }, title: "AP-001" }}>
+  <SplitPane label="문서와 패널 사이">
+    {doc}
+    {panel}
+  </SplitPane>
+</DocumentPage>`,
+  },
+  "focus-page": {
+    when: "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반",
+    avoid: "안내 한 장(오류 · 권한 없음)은 ErrorState variant page",
+    props: [
+      { name: "layout", of: "FocusPage", note: "center(기본) · split" },
+      {
+        name: "aside",
+        of: "FocusPage",
+        note: "split의 소개 칸 — 이름(label)과 내용(center에는 없음)",
+      },
+    ],
+    propsNote: "영역이 소개 · 한 열 둘뿐이라 속성 둘",
+    code: `import { FocusPage, PlainFrame } from "kriedombu-ui"
+
+<PlainFrame>
+  <FocusPage>{loginPanel}</FocusPage>
+</PlainFrame>`,
+  },
+}

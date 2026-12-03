@@ -27,6 +27,19 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // 셸 틀 견본(D10 ④)만 같은 출처의 부품 쪽(/parts/<slug>)이 iframe으로 띄운다 — 셸 틀은 main을 그려 부품 쪽(main 안)에 바로 둘 수 없음.
+      // 같은 열쇠는 뒤 항목이 앞을 덮는다(Next headers 「Header Overriding Behavior」) — 같은 출처만 · 다른 경로는 그대로 'none' · DENY
+      {
+        source: "/frame-demo/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
     ]
   },
   // 검토 모드(상태 스위치 · 검토 막대 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어

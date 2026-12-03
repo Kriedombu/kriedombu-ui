@@ -3,7 +3,11 @@
 //     (app/(kui)/parts/layers.ts) 가운데 하나다 — 새 줄에 층을 안 붙이면 빨강
 //  ② 대장 글의 줄(slug가 있는 객체) 수 = 층이 붙은 줄 수 — 글에서 읽는 꼴이 줄을 놓치지 않는다
 //  ③ 한 slug가 두 번 나오지 않는다(두 층 0) · 층 다섯이 모두 한 줄 이상
-//  ④ 견본 화면 = 페이지 · 화면 틀 = 템플릿(대장의 group과 layer가 어긋나지 않음) · 부품 쪽은 템플릿 · 페이지가 아님(그 둘은 화면 대장의 몫)
+//  ④ 견본 화면 = 페이지 · 화면 틀 = 템플릿(대장의 group과 layer가 어긋나지 않음) · 부품 쪽은 페이지가 아님(화면 대장의 몫)
+//     부품 쪽의 템플릿은 패키지 templates 층의 틀만(group 「틀」 — D10 ④) — 틀 묶음 줄은 모두 템플릿, 다른 묶음은 템플릿이 아님
+//  ⑥ 패키지 templates 층(components/templates/index.ts)이 내보낸 부품(값)마다 틀 묶음 줄이 있다(이름 칸에) — 새 틀을 대장 없이 내보내면 빨강
+//  ⑦ 틀의 칸 질의 이름(components/styles/templates.css의 container)은 kui가 아니다 — 부품이 쓰는 이름 kui를 틀이 가지면
+//     안쪽 부품의 @container kui 질의가 틀 폭을 잰다(D10 ④ 견본 3A 폭 360에서 패널 단추가 꽉 참으로 바뀐 것)
 //  ⑤ docs/W2-부품판정.json — 열쇠가 모두 대장의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -65,10 +69,44 @@ for (const s of S) {
       `견본 화면 대장 ${s.slug} — ${s.group}은 ${want}(지금 ${s.layer})`
     )
 }
-for (const p of P)
-  if (p.layer === "템플릿" || p.layer === "페이지")
+const FRAME_GROUP = "틀"
+for (const p of P) {
+  if (p.layer === "페이지")
     failures.push(
-      `부품 쪽 ${p.slug}이 ${p.layer} — 템플릿 · 페이지는 견본 화면 대장의 화면 틀 · 견본 화면`
+      `부품 쪽 ${p.slug}이 페이지 — 페이지는 견본 화면 대장의 견본 화면`
+    )
+  else if (p.layer === "템플릿" && p.group !== FRAME_GROUP)
+    failures.push(
+      `부품 쪽 ${p.slug}이 템플릿인데 묶음이 「${p.group}」 — 부품 쪽 템플릿은 패키지 틀(묶음 「${FRAME_GROUP}」 · components/templates)만`
+    )
+  else if (p.group === FRAME_GROUP && p.layer !== "템플릿")
+    failures.push(`틀 묶음 ${p.slug}이 ${p.layer} — 틀은 템플릿`)
+}
+// ⑥ 내보낸 틀마다 대장 줄
+const TPL_INDEX = process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
+const exported = [
+  ...readFileSync(TPL_INDEX, "utf8").matchAll(/export\s*\{([^}]*)\}\s*from/g),
+]
+  .flatMap((m) => m[1].split(","))
+  .map((x) => x.trim())
+  .filter((x) => x && !x.startsWith("type ") && /^[A-Z]/.test(x))
+if (!exported.length) failures.push(`${TPL_INDEX}에서 내보낸 틀을 읽지 못했다`)
+const frameNames = P.filter((p) => p.group === FRAME_GROUP).flatMap((p) =>
+  (p.name ?? "").split("·").map((x) => x.trim())
+)
+for (const n of exported)
+  if (!frameNames.includes(n))
+    failures.push(
+      `틀 ${n}이 내보내졌는데 부품 목차 틀 묶음(app/(kui)/parts/_registry/frame.ts)의 이름 칸에 없다`
+    )
+// ⑦ 틀의 칸 질의 이름
+const TPL_CSS = process.env.TEMPLATES_CSS ?? "components/styles/templates.css"
+for (const m of readFileSync(TPL_CSS, "utf8").matchAll(
+  /container(?:-name)?\s*:\s*([^;/]+)/g
+))
+  if (m[1].trim().split(/\s+/).includes("kui"))
+    failures.push(
+      `${TPL_CSS} — 틀의 칸 질의 이름에 kui(「${m[0].trim()}」) — 틀은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 부품의 @container kui를 가로챔)`
     )
 // ⑤
 const J = judgements()
