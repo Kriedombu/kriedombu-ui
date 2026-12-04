@@ -11,7 +11,7 @@ import {
 } from "node:fs"
 import path from "node:path"
 
-import { CONDITIONS, HERE, PATHS } from "./conditions.mjs"
+import { CONDITIONS, HERE, PATHS, TASK_ROUTES } from "./conditions.mjs"
 import { staticMetrics } from "./measure.mjs"
 
 /** 분위수(선형 보간 · type 7) */
@@ -41,12 +41,20 @@ export function dist(values) {
   }
 }
 
+/** 렌더를 끝까지 잰 회만 — 재기 오류 · 빠진 주소 · 주소마다의 오류가 있으면 null(「확인 못 함」). 빈 목록을 0으로 세지 않는다(2026-12-04 — 18회 모두 재기 실패가 「위반 0」으로 보임) */
+export const renderMeasured = (m) =>
+  Boolean(
+    m.render?.routes &&
+    !m.render.error &&
+    m.render.routes.length === TASK_ROUTES.length &&
+    m.render.routes.every((r) => !r.error && Array.isArray(r.violations))
+  )
 const sumViol = (m) =>
-  m.render?.routes
+  renderMeasured(m)
     ? m.render.routes.reduce((s, r) => s + r.violations.length, 0)
     : null
 const routesOk = (m) =>
-  m.render?.routes
+  renderMeasured(m)
     ? m.render.routes.filter((r) => r.status === 200).length
     : null
 
@@ -187,15 +195,16 @@ export function summarize() {
     blank,
   }
 
-  let md = `# D10 ⑥ 조립 비교 — 첫 바퀴 요약\n\n`
+  let md = `# D10 ⑥ 조립 비교 — 요약(${plan?.reps ?? "?"}바퀴)\n\n`
   md += `- 만든 때 ${out.madeAt} · 끝난 회차 ${out.done} / ${out.planned ?? "?"} · 과제 글 sha256 ${plan?.taskSha256?.slice(0, 12) ?? "—"}\n`
-  md += `- 칸 = 중앙값 [사분위 1 – 3] (최소 – 최대) · 회차별 값은 「회차별」 절. 재는 도구는 모든 조건에 S5(계약 · kuiLint · checkRender)\n\n`
+  md += `- 칸 = 중앙값 [사분위 1 – 3] (최소 – 최대) · 회차별 값은 「회차별」 절. 재는 도구는 모든 조건에 S5(계약 · kuiLint · checkRender)\n- 「—」 = 확인 못 함(재기 실패 · 값 없음 — 0으로 세지 않음)\n\n`
   md += `## 조건별 분포\n\n| 지표 | ${CONDITIONS.map((c) => c.id).join(" | ")} |\n|---|${CONDITIONS.map(() => "---").join("|")}|\n`
   for (const [key, label] of ROWS)
     md += `| ${label} | ${CONDITIONS.map((c) => {
       const d = table[key][c.id]
+      const missing = d.values.length - d.n
       return d.n
-        ? `${fmt(d.median)} [${fmt(d.q1)} – ${fmt(d.q3)}] (${fmt(d.min)} – ${fmt(d.max)})`
+        ? `${fmt(d.median)} [${fmt(d.q1)} – ${fmt(d.q3)}] (${fmt(d.min)} – ${fmt(d.max)})${missing ? ` · 확인 못 함 ${missing}회` : ""}`
         : "—"
     }).join(" | ")} |\n`
   md += `\n## 기준선 대비(정적 지표 · 조건 칸은 중앙값 · 괄호는 빈 앱 원본 값)\n\n`

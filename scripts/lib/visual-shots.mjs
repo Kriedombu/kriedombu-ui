@@ -140,6 +140,7 @@ export async function shootAll({
       try {
         await prepare(page, widthCss(c.w))
         await openReady(page, oursUrl(base, p.slug, c))
+        // networkidle: 닫힌 견본 쪽(/parts/<slug>)만 찍는다 — 링크는 모두 있는 주소라 미리 받기 · 사진 받기가 끝난 뒤 찍는다(없는 주소 링크가 생기면 runUnit 멈춤으로 드러남)
         await page.waitForLoadState("networkidle")
         await settle(page)
         const units = await page.evaluate(markUnits)

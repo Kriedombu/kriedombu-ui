@@ -7,7 +7,8 @@
 //   ① 정적 지표 — scripts/measure-assembly.mjs(기준선과 같은 지표 · 같은 정의) · 계약은 S5 커밋의 contract/openapi.yaml
 //   ② 린트 — 그 앱의 eslint 설정 그대로(조건 린트 — S0 · S1은 kuiLint 없음) + 모든 회에 S5 kuiLint만(바탕 파서는 S5 빈 앱의 eslint-config-next)
 //   ③ 빌드 — next build 원시 종료 코드
-//   ④ 렌더 — next start(빈 포트) → 과제 주소마다 S5 kriedombu-ui/testing checkRender · 응답 코드 · 페이지 오류
+//   ④ 렌더 — next start(빈 포트) → 과제 주소마다(runUnit 단위) load · 글꼴 · 경계 드러남 · 쪽 조용함 뒤 S5 kriedombu-ui/testing checkRender · 응답 코드 · 페이지 오류
+//      (진단: load 직후 값도 적음 — atLoad). 주소 하나가 실패하면 그 줄에 error — 요약은 그 회를 「확인 못 함」으로
 //   ⑤ S5 `kriedombu-ui check`(덮기 · 탈출 장부) 종료 코드 · kui-allow 수
 //   ⑥ 에이전트 기록(transcript.jsonl) — 비용 · 턴 · 토큰 · 시간 · 도구 수 · 패키지 문서 읽기 · kui 훅이 막은 수
 import { execFileSync, spawn, spawnSync } from "node:child_process"
@@ -27,6 +28,7 @@ import net from "node:net"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
+import { closeWithin, runUnit, unitLimit } from "../lib/line-timeout.mjs"
 import { measure as measureStatic } from "../measure-assembly.mjs"
 import { INSTRUMENT, PATHS, REPO, TASK_ROUTES } from "./conditions.mjs"
 
@@ -164,6 +166,42 @@ const freePort = () =>
   })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+const RENDER_LIMIT = unitLimit(120_000)
+const QUIET_MS = 500
+const SETTLE_MAX_MS = 15_000
+/** 쪽 안에서 — React 스트림 경계가 모두 드러나고(「$?」 대기 · 「$~」 드러냄 줄 없음 — tests/lib.mjs revealedAndHydrated의 앱 무관 몫)
+ *  DOM이 quietMs 동안 바뀌지 않을 때까지. maxMs를 넘으면 기다림을 멈추고 settled false로 돌려준다(재기는 이어 가고 기록에 남김) */
+function settledInPage({ quietMs, maxMs }) {
+  return new Promise((done) => {
+    const t0 = performance.now()
+    let last = t0
+    const mo = new MutationObserver(() => {
+      last = performance.now()
+    })
+    mo.observe(document, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    })
+    const pending = () => {
+      const w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT)
+      for (let n = w.nextNode(); n; n = w.nextNode())
+        if (n.data === "$?" || n.data === "$~") return true
+      return false
+    }
+    const tick = () => {
+      const now = performance.now()
+      const quiet = !pending() && now - last >= quietMs
+      if (quiet || now - t0 > maxMs) {
+        mo.disconnect()
+        done({ settled: quiet, ms: Math.round(now - t0) })
+      } else setTimeout(tick, 50)
+    }
+    tick()
+  })
+}
+
 export async function render(
   app,
   routes = TASK_ROUTES,
@@ -213,37 +251,62 @@ export async function render(
     const browser = await chromium.launch()
     try {
       for (const route of routes) {
-        const page = await browser.newPage({
-          viewport: { width: 1280, height: 900 },
-        })
-        const errors = []
-        page.on("pageerror", (e) =>
-          errors.push(String(e.message).slice(0, 300))
-        )
-        page.on("console", (m) => {
-          if (m.type() === "error") errors.push(m.text().slice(0, 300))
-        })
-        const res = await page.goto(base + route, {
-          waitUntil: "networkidle",
-          timeout: 60_000,
-        })
-        await page.evaluate(() => document.fonts.ready)
-        const rep = await checkRender(page, { maxPrimary: 2 })
-        out.routes.push({
-          route,
-          status: res?.status() ?? null,
-          violations: rep.violations,
-          surfaces: rep.surfaces,
-          nested: rep.nested?.length ?? rep.nested,
-          primary: rep.primary,
-          radii: rep.radii,
-          font: rep.font,
-          errors,
-        })
-        await page.close()
+        try {
+          out.routes.push(
+            await runUnit(`렌더 ${route}`, RENDER_LIMIT, async (own) => {
+              const page = own(
+                await browser.newPage({
+                  viewport: { width: 1280, height: 900 },
+                })
+              )
+              const errors = []
+              page.on("pageerror", (e) =>
+                errors.push(String(e.message).slice(0, 300))
+              )
+              page.on("console", (m) => {
+                if (m.type() === "error") errors.push(m.text().slice(0, 300))
+              })
+              // networkidle은 쓰지 않는다 — 없는 주소로 가는 링크(과제의 /orders?status=pending)의 미리 받기가 닫히지 않아 18회 모두 60초를 넘겼다(2026-12-04)
+              // 붙기 전: 에이전트가 만든 앱에는 붙은 표시(data-kui-hydrated — 견본 앱 것)가 없다. load → 글꼴 → 스트림 경계 드러남 · 쪽 조용함(settledInPage)으로 기다린다
+              const res = await page.goto(base + route, { waitUntil: "load" })
+              await page.evaluate(() => document.fonts.ready)
+              const atLoad = await checkRender(page, { maxPrimary: 2 })
+              const settle = await page.evaluate(settledInPage, {
+                quietMs: QUIET_MS,
+                maxMs: SETTLE_MAX_MS,
+              })
+              const rep = await checkRender(page, { maxPrimary: 2 })
+              return {
+                route,
+                status: res?.status() ?? null,
+                violations: rep.violations,
+                surfaces: rep.surfaces,
+                nested: rep.nested?.length ?? rep.nested,
+                primary: rep.primary,
+                radii: rep.radii,
+                font: rep.font,
+                errors,
+                settle,
+                atLoad: {
+                  violations: atLoad.violations.length,
+                  surfaces: atLoad.surfaces,
+                  same:
+                    JSON.stringify(atLoad.violations) ===
+                      JSON.stringify(rep.violations) &&
+                    atLoad.surfaces === rep.surfaces,
+                },
+              }
+            })
+          )
+        } catch (e) {
+          out.routes.push({
+            route,
+            error: String(e?.message ?? e).slice(0, 600),
+          })
+        }
       }
     } finally {
-      await browser.close()
+      await closeWithin(browser)
     }
     return out
   } catch (e) {

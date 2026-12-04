@@ -27,7 +27,7 @@ import {
   transcriptStats,
 } from "./measure.mjs"
 import { makeOrder } from "./run.mjs"
-import { dist, quantile } from "./summarize.mjs"
+import { dist, quantile, renderMeasured, ROWS } from "./summarize.mjs"
 
 const CONTRACT = path.join(REPO, "contract/openapi.yaml")
 const PAGE = "app/orders/overview/page.tsx"
@@ -70,6 +70,10 @@ test("회차 순서 — 씨앗이 같으면 같고, 바퀴마다 조건 여섯�
     )
   assert.equal(a[0].id, `01-${a[0].cond}`)
   assert.notDeepEqual(a, makeOrder(ids, 3, 1))
+  // 바퀴 늘림(결정 135) — 5바퀴의 앞 18회는 3바퀴 계획과 같다(이미 돈 회차의 조건이 바뀌지 않음)
+  const b = makeOrder(ids, 5, 20261204)
+  assert.equal(b.length, 30)
+  assert.deepEqual(b.slice(0, 18), a)
 })
 
 test("가짜 결과 ① 손 카드 많은 것 — 정적 지표가 손 표면 · 날 색 · 날 HeroUI · 겹침을 센다", () => {
@@ -367,3 +371,39 @@ test(
     }
   }
 )
+
+test("요약 — 렌더 재기가 실패한 회는 0이 아니라 확인 못 함(null)", () => {
+  // 2026-12-04 첫 바퀴: 18회 모두 networkidle 60초 넘김 → render.routes가 빈 배열인 채 「위반 0 · 200 수 0」으로 셈
+  const get = (key) => ROWS.find(([k]) => k === key)[2]
+  const viol = get("renderViol")
+  const ok200 = get("routes200")
+  const route = (r, n = 0) => ({
+    route: r,
+    status: 200,
+    violations: Array(n).fill("v"),
+  })
+  const full = { render: { routes: [route("/a", 1), route("/b", 2)] } }
+  assert.equal(renderMeasured(full), true)
+  assert.equal(viol(full), 3)
+  assert.equal(ok200(full), 2)
+  const cases = {
+    "재기 오류 · 빈 목록": {
+      render: { routes: [], error: "page.goto: Timeout" },
+    },
+    "주소 하나 빠짐": { render: { routes: [route("/a")] } },
+    "주소 하나 오류": {
+      render: {
+        routes: [
+          route("/a"),
+          { route: "/b", error: "렌더 /b — 120초 안에 끝나지 않음" },
+        ],
+      },
+    },
+    "렌더 안 함": {},
+  }
+  for (const [name, m] of Object.entries(cases)) {
+    assert.equal(renderMeasured(m), false, name)
+    assert.equal(viol(m), null, name)
+    assert.equal(ok200(m), null, name)
+  }
+})

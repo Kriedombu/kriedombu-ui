@@ -56,6 +56,7 @@ const desc = (t, sel) =>
       .join("|")
   )
 /** 링크 미리 부르기가 끝난 뒤 — 도중에 옮기면 웹킷이 끊긴 요청을 오류로 적는다 */
+// networkidle: 미리 받기가 끝나기를 기다리는 것이 뜻 — 견본 쪽 링크는 모두 있는 주소라 끝난다(줄마다 runUnit이 묶음)
 const idle = (t) => t.page.waitForLoadState("networkidle")
 const noOverflow = async (t) => {
   for (const [d] of DENS)

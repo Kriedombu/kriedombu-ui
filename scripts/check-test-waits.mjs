@@ -58,6 +58,11 @@
 //   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 누름 · 보내기 뒤 처음 주소에 이미 맞는 식은
 //      아무것도 재지 않고 옛 쪽을 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 누름이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 잼 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 빨강).
 //      tests/lib.mjs guardPage가 waitForURL을 감싸 쪽을 연 뒤 옮기지 않았는데 이미 맞으면 빨강을 내야 한다(감쌈이 빠지면 빨강)
+//   ㉑ (네트워크 조용함으로 준비 판정) waitUntil "networkidle" · waitForLoadState("networkidle") — 시험(tests)과 시험기(LAUNCH_ROOTS · scripts/assembly-trial 포함)에서
+//      바로 위 3줄 안에 「// networkidle: 까닭」 주석이 없으면 빨강. 쪽 안의 링크 미리 받기 · 열린 연결이 닫히지 않으면 영영 오지 않는다 —
+//      조립 비교 첫 바퀴(2026-12-04)에서 없는 주소로 가는 링크의 미리 받기가 닫히지 않아 렌더 재기 18회가 모두 60초를 넘겼고, 요약은 그것을 「위반 0」으로 셌다.
+//      근거: Playwright page.goto 「'networkidle' - DISCOURAGED … rely on web assertions to assess readiness instead」(https://playwright.dev/docs/api/class-page#page-goto).
+//      준비는 openReady(견본 앱) · 앱 무관 몫은 load → 글꼴 → 스트림 경계 드러남 → 쪽 조용함(assembly-trial/measure.mjs settledInPage)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -542,7 +547,9 @@ for (const file of files) {
   })
 }
 // ⑦ 브라우저를 띄우는 시험기는 시간 제한 단위(runUnit)를 쓴다
-const LAUNCH_ROOTS = (process.env.LAUNCH_ROOTS ?? "scripts,scripts/lib")
+const LAUNCH_ROOTS = (
+  process.env.LAUNCH_ROOTS ?? "scripts,scripts/lib,scripts/assembly-trial"
+)
   .split(",")
   .filter(Boolean)
 const HELPER = /(^|\/)line-timeout\.mjs$/
@@ -823,6 +830,24 @@ for (const file of gotoFiles) {
     )
   })
 }
+// ㉑ 네트워크 조용함으로 준비 판정 — 「// networkidle: 까닭」 없으면 빨강(머리글 ㉑)
+let idleWaits = 0
+for (const file of gotoFiles) {
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !/["'`]networkidle["'`]/.test(l)) return
+    if (
+      lines
+        .slice(Math.max(0, i - 3), i)
+        .some((x) => /\/\/\s*networkidle:/.test(x))
+    )
+      return void idleWaits++
+    bad.push(
+      `${rel}:${i + 1} ㉑ networkidle로 준비 판정 — 닫히지 않는 미리 받기 · 연결이 있으면 영영 오지 않는다(openReady · 경계 드러남 · 쪽 조용함으로 기다리거나, 뜻이면 바로 위에 「// networkidle: 까닭」)`
+    )
+  })
+}
 // ⑲ · ⑳ 시험 쪽 감쌈 — 폭 바꾼 뒤 크기 멈춤 · 헛 waitForURL(머리글 ⑲ · ⑳)
 {
   const lib = readFileSync(LIB, "utf8")
@@ -941,5 +966,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

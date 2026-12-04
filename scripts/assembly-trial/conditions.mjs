@@ -99,8 +99,9 @@ export const byId = (id) => {
 // 재는 도구는 조건마다 바꾸지 않는다 — 계약 · S5 린트 · 렌더 검사는 모두 마지막 조건(S5)의 것
 export const INSTRUMENT = "S5"
 
-// 첫 바퀴 — 3회 × 6조건(몇 회를 더할지는 첫 바퀴 분산을 보고 정한다 — 보고서 6단계)
-export const ROUND = { reps: 3, seed: 20261204 }
+// 바퀴 수 — 첫 바퀴 3회 × 6조건(2026-12-04) 분산을 보고 5회로 늘림(결정 135 — 조건 둘이 한 회 뒤바뀌어도 순위 검정 양쪽 p < 0.05인 가장 작은 수).
+// 씨앗이 같아 앞 바퀴의 순서는 그대로이고 뒤에 바퀴가 붙는다(run.mjs loadPlan이 앞 회차가 같은지 본다)
+export const ROUND = { reps: 5, seed: 20261204 }
 
 // 한 회의 상한 — 시간 · 돈(claude -p --max-budget-usd). 최대 턴은 아래 CLAUDE_ARGS
 export const LIMITS = { minutes: 45, budgetUsd: 30, maxTurns: 200 }

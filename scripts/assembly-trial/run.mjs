@@ -34,7 +34,7 @@ import {
 } from "./conditions.mjs"
 import { copyBlankApp, measureRun } from "./measure.mjs"
 import { all as prepareAll } from "./prepare.mjs"
-import { summarize } from "./summarize.mjs"
+import { renderMeasured, summarize } from "./summarize.mjs"
 
 const TASK_FILE = path.join(HERE, "task.txt")
 const LOG = path.join(TRIAL_DIR, "run-log.txt")
@@ -92,6 +92,27 @@ function loadPlan() {
       throw new Error(
         `과제 글(task.txt)이 계획을 만든 뒤 바뀌었다 — 조건 사이 과제가 달라진다. 계획 ${PATHS.plan}을 옮기고 새로 시작하거나 과제 글을 되돌린다`
       )
+    if (p.reps < ROUND.reps) {
+      // 바퀴 늘림 — 같은 씨앗이면 앞 바퀴 순서가 그대로여야 한다(다르면 이미 돈 회차의 조건이 바뀜)
+      const runs = makeOrder(
+        p.conditions.map((c) => c.id),
+        ROUND.reps,
+        p.seed
+      )
+      p.runs.forEach((r, i) => {
+        if (runs[i]?.id !== r.id || runs[i]?.cond !== r.cond)
+          throw new Error(
+            `바퀴 늘림 — ${i + 1}번째 회차가 ${r.id} ≠ ${runs[i]?.id}. 씨앗 · 조건 목록이 계획과 다르다`
+          )
+      })
+      p.extended = [
+        ...(p.extended ?? []),
+        { at: new Date().toISOString(), from: p.reps, to: ROUND.reps },
+      ]
+      p.runs = runs
+      p.reps = ROUND.reps
+      writeFileSync(PATHS.plan, JSON.stringify(p, null, 2) + "\n")
+    }
     return p
   }
   const p = {
@@ -255,7 +276,17 @@ async function runOne(run, plan) {
   say(`${run.id}: 재는 중(정적 · 린트 · 빌드 · 렌더)`)
   const m = await measureRun(runDir)
   say(
-    `${run.id}: 잼 — 손 표면 ${m.static.handSurface.count} · 테마 밖 색 ${m.static.offTheme.count} · 날 HeroUI ${m.static.heroImports.statements} · S5 린트 kui ${m.lintS5.kui ?? "?"} · 빌드 ${m.build?.exit} · 렌더 위반 ${(m.render?.routes ?? []).reduce((s, r) => s + r.violations.length, 0)}`
+    `${run.id}: 잼 — 손 표면 ${m.static.handSurface.count} · 테마 밖 색 ${m.static.offTheme.count} · 날 HeroUI ${m.static.heroImports.statements} · S5 린트 kui ${m.lintS5.kui ?? "?"} · 빌드 ${m.build?.exit} · 렌더 ${
+      renderMeasured(m)
+        ? `위반 ${m.render.routes.reduce((s, r) => s + r.violations.length, 0)}`
+        : `재기 실패(${String(
+            m.render?.error ??
+              m.render?.routes?.find((r) => r.error)?.error ??
+              "주소 빠짐"
+          )
+            .split("\n")[0]
+            .slice(0, 120)})`
+    }`
   )
   rmSync(path.join(app, ".next"), { recursive: true, force: true })
   rmSync(path.join(app, "node_modules"), { recursive: true, force: true })
