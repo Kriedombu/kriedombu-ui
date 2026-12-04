@@ -10,8 +10,23 @@ no() { echo "  [안 됨] $1"; }
 echo "1. 알림 스크립트 $hook"
 if [ -x "$hook" ]; then ok "있음 · 실행 가능"; else no "없음 또는 실행 권한 없음 — 맥의 ~/.claude/hooks/discord-notify.sh를 다시 복사해야 함"; exit 1; fi
 
+# 없으면 LocalSend로 받은 자리(받은 파일 · dev 폴더)에서 옮겨 옴 — 내용은 읽지 않고 mv(Windows 쪽에 비밀이 남지 않게 원본은 사라짐)
+win_root="${WIN_ROOT:-/mnt/c/Users}"
+fetch() {
+  local name="$1" dest="$HOME/.claude/$1" d
+  [ -f "$dest" ] && return 0
+  for d in "$win_root"/*/Downloads "$win_root"/*/OneDrive/문서/dev "$win_root"/*/OneDrive/Documents/dev "$win_root"/*/Documents/dev; do
+    if [ -f "$d/$name" ]; then
+      mkdir -p "$HOME/.claude" && mv "$d/$name" "$dest" && chmod 600 "$dest" && echo "  [옮김] $name — ${d}에서 가져옴(Windows 쪽 원본은 지움)"
+      return 0
+    fi
+  done
+}
+fetch discord_webhook_url
+fetch discord_user_id
+
 echo "2. 알림 주소 파일 $url_file"
-if [ -f "$url_file" ]; then ok "있음(내용은 열지 않음)"; else no "없음 — 맥의 /Users/clarko/.claude/discord_webhook_url을 \\\\wsl\$\\Ubuntu\\home\\$USER\\.claude\\로 옮겨야 함"; exit 1; fi
+if [ -f "$url_file" ]; then ok "있음(내용은 열지 않음)"; else no "없음 — 맥의 /Users/clarko/.claude/discord_webhook_url을 LocalSend로 보낸 뒤(받은 파일 폴더 그대로) 이 파일을 다시 더블클릭"; exit 1; fi
 
 echo "3. Discord 서버까지 길(주소 없이 공개 주소로)"
 code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 https://discord.com/api/v10/gateway 2>/dev/null || echo 000)
