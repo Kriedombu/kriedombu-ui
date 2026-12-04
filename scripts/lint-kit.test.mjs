@@ -5,14 +5,24 @@
 //  ④ bin check(덮기 · 장부 · 이유 없는 탈출) · hook lint(PostToolUse — 종료 2와 표준 오류) · hook stop(Stop)
 // 쓰는 앱의 꼴: scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)
 import assert from "node:assert/strict"
-import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { spawn, spawnSync } from "node:child_process"
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs"
+import http from "node:http"
+import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 
 import { ESLint } from "eslint"
 
 import { RUNTIME_DATE_PATHS } from "../components/lint/rules.ts"
+import { appServer } from "../bin/check.mjs"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -303,12 +313,12 @@ test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표�
   assert.equal(hook(path.join(ROOT, "README.md")).status, 0)
 })
 
-test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 잴 주소의 서버가 없으면 막지 않음", () => {
-  const stop = (env) =>
+test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 못 잰 render는 한 번 막고 stop_hook_active면 막지 않음", () => {
+  const stop = (env, active = false) =>
     run(["hook", "stop"], {
       input: JSON.stringify({
         hook_event_name: "Stop",
-        stop_hook_active: false,
+        stop_hook_active: active,
       }),
       env: { CLAUDE_PROJECT_DIR: APP, ...env },
     })
@@ -316,9 +326,108 @@ test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 잴 주소�
   const bad = stop({ KUI_CHECK_DIRS: "bad" })
   assert.equal(bad.status, 2)
   assert.match(bad.stderr, /끝내지 못합니다[\s\S]*나\. 부품에 넘김/)
+  // 못 잰 것을 통과로 두지 않는다(D10 ⑥ 둘째 묶음 #7 — 꺼진 서버면 「건너뜀」으로 통과해 바퀴 4-5에서 render가 한 번도 돌지 않음)
   const down = stop({ KUI_RENDER_URLS: "http://127.0.0.1:9/" })
-  assert.equal(down.status, 0, down.stderr)
-  assert.match(down.stdout, /render 건너뜀/)
+  assert.equal(down.status, 2, down.stdout)
+  assert.match(down.stderr, /render를 재지 못했습니다/)
+  const again = stop({ KUI_RENDER_URLS: "http://127.0.0.1:9/" }, true)
+  assert.equal(again.status, 0, again.stderr)
+  assert.match(again.stdout, /render를 재지 못했습니다[\s\S]*막지 않음/)
+})
+
+/** render 설정이 있는 임시 앱 — node_modules를 이으면(withNext) 레포의 next를 쓴다(페이지가 없어 next build는 곧바로 실패) */
+function tmpApp(render, { withNext = false, lock } = {}) {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "kui-hook-"))
+  writeFileSync(
+    path.join(dir, "package.json"),
+    JSON.stringify({
+      name: "hook-app",
+      private: true,
+      "kriedombu-ui": { render },
+    })
+  )
+  mkdirSync(path.join(dir, "app"))
+  if (withNext)
+    symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"))
+  if (lock) {
+    mkdirSync(path.join(dir, ".next/dev"), { recursive: true })
+    writeFileSync(path.join(dir, ".next/dev/lock"), JSON.stringify(lock))
+  }
+  return dir
+}
+/** 요청 수를 세는 작은 서버(남의 개발 서버 흉내) */
+async function countingServer() {
+  let hits = 0
+  const srv = http.createServer((_, res) => {
+    hits++
+    res.end("<!doctype html><title>남의 앱</title><p>x</p>")
+  })
+  await new Promise((ok) => srv.listen(0, "127.0.0.1", ok))
+  return {
+    url: `http://127.0.0.1:${srv.address().port}`,
+    hits: () => hits,
+    close: () => new Promise((ok) => srv.close(ok)),
+  }
+}
+/** 훅을 따로 돌림(이벤트 고리를 막지 않게 — 같은 프로세스의 작은 서버가 응답해야 함) */
+const runAsync = (args, { input = "", env = {}, cwd = APP } = {}) =>
+  new Promise((ok) => {
+    const c = spawn(process.execPath, [BIN, ...args], {
+      cwd,
+      env: { ...process.env, ...env },
+    })
+    let stdout = ""
+    let stderr = ""
+    c.stdout.on("data", (d) => (stdout += d))
+    c.stderr.on("data", (d) => (stderr += d))
+    c.on("close", (status) => ok({ status, stdout, stderr }))
+    c.stdin.end(input)
+  })
+const stopIn = (dir) =>
+  runAsync(["hook", "stop"], {
+    input: JSON.stringify({ hook_event_name: "Stop", stop_hook_active: false }),
+    env: { CLAUDE_PROJECT_DIR: dir, KUI_CHECK_DIRS: "app" },
+    cwd: dir,
+  })
+
+test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 있는 남의 서버는 부르지 않음 · 이 앱의 next dev lock은 씀 · 빌드 실패는 막음", async () => {
+  const other = await countingServer()
+  const dirs = []
+  try {
+    // ① 옛 baseURL(남의 서버) — 부르지 않는다. next가 없으니 「재지 못했습니다」로 막음
+    const a = tmpApp({ baseURL: other.url, paths: ["/"] })
+    dirs.push(a)
+    const ra = await stopIn(a)
+    assert.equal(other.hits(), 0, "남의 서버를 불렀다")
+    assert.equal(ra.status, 2, ra.stdout)
+    assert.match(ra.stderr, /render를 재지 못했습니다: next를 찾지 못했습니다/)
+    // ② 이 앱의 next dev lock(살아 있는 pid · 응답하는 appUrl) — 그 주소를 쓴다
+    const b = tmpApp(
+      { paths: ["/"] },
+      { lock: { appUrl: other.url, pid: process.pid } }
+    )
+    dirs.push(b)
+    const sb = await appServer(b)
+    assert.equal(sb.base, other.url)
+    assert.match(sb.how, /이 앱의 next dev/)
+    // ③ lock의 pid가 죽었으면 쓰지 않고 스스로 빌드 — 페이지 없는 앱이라 빌드 실패 → 막음(빌드가 되어야 끝냄)
+    const c = tmpApp(
+      { paths: ["/"] },
+      { withNext: true, lock: { appUrl: other.url, pid: 2 ** 22 + 7 } }
+    )
+    dirs.push(c)
+    const before = other.hits()
+    const rc = await stopIn(c)
+    assert.equal(other.hits(), before, "죽은 lock의 주소를 불렀다")
+    assert.equal(rc.status, 2, rc.stdout)
+    assert.match(
+      rc.stderr,
+      /next build 실패\(종료 1\) — 빌드가 되어야 끝낼 수 있습니다/
+    )
+  } finally {
+    await other.close()
+    for (const d of dirs) rmSync(d, { recursive: true, force: true })
+  }
 })
 
 test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 설명 hooks 토막(= README 15 · check:usage ⑥) · 명령이 bin hook", async () => {

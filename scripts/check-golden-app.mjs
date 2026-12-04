@@ -7,6 +7,8 @@
 //     postcss = README 2절 · 앱 CSS = README 4절 · 뿌리 레이아웃 = README 5절 토막(그대로 감쌈) ·
 //     셸 틀 레이아웃 = 묶음의 dist/golden/<셸>.tsx · 페이지 = dist/golden/<페이지>.tsx(대장 golden/golden.json의 frame 아래 경로 그룹)
 //     → next build 0이어야 한다. 견본 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 황금 페이지를 옮겨 쓴 첫날 모습)
+//  ④ (D10 ⑥ 둘째 묶음 #7 · 결정 137) 빌드는 묶음 bin의 `hook stop`이 한다 — 앱 check · next build · 빈 포트 next start · 황금 페이지마다 render 위반 0.
+//     Stop 훅이 떠 있는 남의 서버(localhost:3000)를 재던 꼴을 막고, 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다
 // 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
 // 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(황금 페이지 파일을 읽을 폴더 — 위반 주입 시험용 · 기본 묶음의 dist/golden)
 //       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 시험용 · 기본 components)
@@ -123,8 +125,20 @@ else {
   )
   const frameOf = Object.fromEntries(G.frames.map((f) => [f.template, f.slug]))
   const files = {
+    // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(README 15절 꼴 — render.paths만 · 서버는 훅이 스스로 띄움)
     "package.json":
-      JSON.stringify({ name: "kui-golden-app", private: true }, null, 2) + "\n",
+      JSON.stringify(
+        {
+          name: "kui-golden-app",
+          private: true,
+          "kriedombu-ui": {
+            check: ["app"],
+            render: { paths: G.pages.map((p) => `/${p.slug}`) },
+          },
+        },
+        null,
+        2
+      ) + "\n",
     "tsconfig.json":
       JSON.stringify(
         {
@@ -195,19 +209,35 @@ export default nextConfig
     path.join(PACK_DIR, "node_modules"),
     path.join(APP, "node_modules")
   )
+  // ④ 묶음에 실린 bin의 hook stop — 앱 check · next build · 빈 포트 next start · 황금 페이지마다 render(D10 ⑥ 둘째 묶음 #7 · 결정 137).
+  //    떠 있는 남의 서버가 아니라 이 앱을 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다 — 빌드는 이 한 번
   const r = spawnSync(
     process.execPath,
-    [path.join(PACK_DIR, "node_modules/next/dist/bin/next"), "build"],
+    [path.join(KUI, "bin/kriedombu-ui.mjs"), "hook", "stop"],
     {
       cwd: APP,
-      stdio: "inherit",
-      env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+      input: JSON.stringify({
+        hook_event_name: "Stop",
+        stop_hook_active: false,
+      }),
+      encoding: "utf8",
+      maxBuffer: 1 << 26,
+      env: {
+        ...process.env,
+        CLAUDE_PROJECT_DIR: APP,
+        NEXT_TELEMETRY_DISABLED: "1",
+      },
     }
   )
-  built = r.status
+  process.stdout.write(r.stdout ?? "")
+  process.stderr.write(r.stderr ?? "")
   if (r.status !== 0)
     fail(
-      `홀로 선 앱의 next build ${r.status ?? r.signal} — 황금 페이지 ${G.pages.length} · 셸 틀 ${G.frames.length}(${APP})`
+      `홀로 선 앱의 hook stop ${r.status ?? r.signal}(빌드 · check · render) — 황금 페이지 ${G.pages.length} · 셸 틀 ${G.frames.length}(${APP})`
+    )
+  else if (!/render — next build · next start/.test(r.stdout ?? ""))
+    fail(
+      "hook stop이 이 앱을 스스로 빌드 · 띄워 재지 않았다(render — next build · next start 줄 없음)"
     )
   else built = { pages: G.pages.length, frames: G.frames.length }
   if (process.env.KEEP !== "1") rmSync(APP, { recursive: true, force: true })
@@ -220,5 +250,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · next build 0(페이지 ${built.pages} · 셸 틀 ${built.frames})`
+  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 틀 ${built.frames})`
 )
