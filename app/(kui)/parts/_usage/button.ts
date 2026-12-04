@@ -193,6 +193,11 @@ import { ToggleButton } from "kriedombu-ui"
         of: "BackButton",
         note: "앞 화면이 없을 때(바로 들어온 때) 갈 곳",
       },
+      {
+        name: "iconOnly",
+        of: "BackButton",
+        note: "글을 숨기고 화살표만 — 앱 바 꼴 위 줄이 좁을 때(이름은 풍선 · 화면 읽기)",
+      },
       { name: "onRetry", of: "RetryButton", note: "다시 할 일" },
       {
         name: "iconPlacement",

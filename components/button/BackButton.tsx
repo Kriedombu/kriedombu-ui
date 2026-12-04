@@ -9,8 +9,12 @@ import { useRouter } from "react-aria/private/utils/openLink"
 import { AppLink } from "../behavior/aria-router.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { Tooltip } from "../overlay/Tooltip.tsx"
+import { buttonAttrs } from "./attrs.ts"
 import { Button } from "./Button.tsx"
 import { ButtonLink } from "./ButtonLink.tsx"
+import { IconButton } from "./IconButton.tsx"
+import { LinkRoot } from "./LinkRoot.tsx"
 
 export type BackButtonProps = DomProps & {
   /** 있으면 링크 — 목록 조건을 붙인 주소는 앱(listBack) */
@@ -21,6 +25,9 @@ export type BackButtonProps = DomProps & {
   label?: string
   /** outline은 오류 화면의 단추 줄(68) */
   variant?: "ghost" | "outline" | "link"
+  /** 글을 숨기고 화살표만 — 이름(label)은 화면 읽기 이름 + 풍선(규칙 3). 앱 바 꼴 위 줄이 좁을 때(규칙 4.7 「뒤로 자리」 · Apple HIG Toolbars · Material top app bar).
+   *  ghost · outline만(link 꼴은 ghost로 그림) */
+  iconOnly?: boolean
 }
 
 const NO_KEYS = {
@@ -35,6 +42,7 @@ export function BackButton({
   fallbackHref = "/",
   label,
   variant = "ghost",
+  iconOnly = false,
   ...rest
 }: BackButtonProps) {
   const copy = useCopy()
@@ -48,6 +56,34 @@ export function BackButton({
     const a = document.createElement("a")
     a.href = fallbackHref
     router.open(a, NO_KEYS, fallbackHref, undefined)
+  }
+  if (iconOnly) {
+    const v = variant === "link" ? "ghost" : variant
+    if (!href)
+      return (
+        <IconButton
+          {...common}
+          variant={v}
+          label={text}
+          icon={icon}
+          onPress={go}
+        />
+      )
+    return (
+      <Tooltip content={text} describes={false}>
+        <LinkRoot
+          {...common}
+          {...buttonAttrs({ variant: v, isIconOnly: true })}
+          className="button kui-button"
+          aria-label={text}
+          href={href}
+        >
+          <span className="kui-button-icon" aria-hidden="true">
+            {icon}
+          </span>
+        </LinkRoot>
+      </Tooltip>
+    )
   }
   if (variant === "link") {
     const inner = (

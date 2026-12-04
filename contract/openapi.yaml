@@ -1121,6 +1121,7 @@ x-kui:
         fallbackHref: { type: "string", required: false, default: "\"/\"" }
         label: { type: "string", required: false }
         variant: { type: "\"ghost\" | \"outline\" | \"link\"", required: false, default: "\"ghost\"" }
+        iconOnly: { type: "boolean", required: false, default: "false" }
     BackForwardRefresh:
       entry: "./app/next"
       source: "components/next/back-forward-refresh.tsx"

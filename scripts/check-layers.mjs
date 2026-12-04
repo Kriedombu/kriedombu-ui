@@ -8,6 +8,7 @@
 //  ⑥ 패키지 templates 층(components/templates/index.ts)이 내보낸 부품(값)마다 틀 묶음 줄이 있다(이름 칸에) — 새 틀을 대장 없이 내보내면 빨강
 //  ⑦ 틀의 칸 질의 이름(components/styles/templates.css의 container)은 kui가 아니다 — 부품이 쓰는 이름 kui를 틀이 가지면
 //     안쪽 부품의 @container kui 질의가 틀 폭을 잰다(D10 ④ 견본 3A 폭 360에서 패널 단추가 꽉 참으로 바뀐 것)
+//  ⑧ 패키지 부품 · 틀의 뒤로 주소(`back`이 든 href 식)는 BackButton으로만 그린다(규칙 4.7 「뒤로 자리」 · 결정 139) — COMPONENTS_DIR로 바꿈(위반 주입)
 //  ⑤ docs/W2-부품판정.json — 열쇠가 모두 대장의 slug · status는 좋음 · 다시 · 판정 안 됨 · date는 YYYY-MM-DD · 좋음 · 다시는 ref · words가 있음
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -110,6 +111,36 @@ for (const m of readFileSync(TPL_CSS, "utf8").matchAll(
     failures.push(
       `${TPL_CSS} — 틀의 칸 질의 이름에 kui(「${m[0].trim()}」) — 틀은 kui-page · kui-list처럼 제 이름을 쓴다(안쪽 부품의 @container kui를 가로챔)`
     )
+// ⑧ 뒤로는 BackButton으로만(규칙 4.7 「뒤로 자리」 · 결정 139) — 패키지 부품 · 틀에서 뒤로 주소(`back`이 든 href 식)를 받은 요소는 BackButton이다.
+//    글 링크(TextLink) · AppLink · 날 a로 그리면 빨강 — 앞의 문서 틀이 작은 글 링크로 제목 앞에 둔 것(판정 C3-23 · 24)이 다시 생기지 않게
+const COMP_DIR = process.env.COMPONENTS_DIR ?? "components"
+const tsxFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? tsxFiles(path.join(dir, e.name))
+      : e.name.endsWith(".tsx")
+        ? [path.join(dir, e.name)]
+        : []
+  )
+let backHrefs = 0
+for (const f of tsxFiles(COMP_DIR)) {
+  const src = readFileSync(f, "utf8")
+  for (const m of src.matchAll(
+    /<([A-Za-z][\w.]*)\s((?:[^<>{}]|\{[^{}]*\})*?)\bhref=\{([^{}]*\bback\b[^{}]*)\}/g
+  )) {
+    backHrefs++
+    if (m[1] !== "BackButton") {
+      const line = src.slice(0, m.index).split("\n").length
+      failures.push(
+        `${f}:${line} — 뒤로 주소(href={${m[3].trim()}})를 <${m[1]}>로 그림 — 뒤로는 BackButton(규칙 4.7 「뒤로 자리」 · 좁은 앱 바는 iconOnly)`
+      )
+    }
+  }
+}
+if (backHrefs === 0)
+  failures.push(
+    `${COMP_DIR} — 뒤로 주소를 받는 요소를 하나도 못 찾음(PageHead · DocumentPage가 있어야 함 — 찾는 꼴이 낡았음)`
+  )
 // ⑤
 const J = judgements()
 const STATUS = ["좋음", "다시", "판정 안 됨"]
@@ -133,5 +164,5 @@ if (failures.length) {
 const by = names.map((n) => `${n} ${rows.filter((r) => r.layer === n).length}`)
 const good = Object.values(J).filter((j) => j.status === "좋음").length
 console.log(
-  `층 검사 통과 — ${rows.length}줄(부품 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good})`
+  `층 검사 통과 — ${rows.length}줄(부품 ${P.length} · 화면 ${S.length}) · ${by.join(" · ")} · W2 판정 ${Object.keys(J).length}줄(좋음 ${good}) · 뒤로 주소 ${backHrefs}곳 BackButton`
 )
