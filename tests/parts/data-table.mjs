@@ -246,6 +246,7 @@ export default [
           })
           const page = await off.newPage()
           try {
+            // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
             await page.goto(`${t.base}/parts/data-table?current=OR-1124-03`)
             const cur = (sel) =>
               page
@@ -374,7 +375,7 @@ export default [
             await t.page.locator(`${W("live")} [data-pay="${id}"]`).click()
             const dlg = t.page.locator('[data-slot="confirm-dialog"]')
             await dlg.waitFor()
-            await dlg.getByRole("button", { name: "입금 확인" }).dblclick()
+            await t.dbl(dlg.getByRole("button", { name: "입금 확인" }))
             await dlg.waitFor({ state: "detached" })
             await t.page.waitForFunction(
               (n) => document.activeElement?.getAttribute("aria-label") === n,
@@ -480,7 +481,7 @@ export default [
           // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
           await t.page.locator(trig).click()
           await at("메뉴 6", menu.waitFor())
-          await t.page.getByRole("menuitem", { name: "복제" }).dblclick()
+          await t.dbl(t.page.getByRole("menuitem", { name: "복제" }))
           await t.wait(400)
           t.eq(await t.$("@acts").textContent(), "2", "onAction 수")
           // 삭제 — 메뉴가 닫힌 뒤 창(겹치지 않음) · 취소하면 ⋯로
@@ -920,6 +921,7 @@ export default [
       },
       "자바스크립트 끔 — 줄 · 링크 · 정렬 링크가 있고 정렬이 링크로 됨(05 30-7)":
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/data-table`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(`${W("server")} [data-row-id]`).count(),

@@ -400,6 +400,7 @@ export default [
       },
       "자바스크립트 끔 — 검색은 GET 폼 · 표 머리 정렬은 링크 · 필터 단추는 붙기 전 비활성(05 30-7 · 예외)":
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/list-panel?st=${ST}`, {
             waitUntil: "load",
           })

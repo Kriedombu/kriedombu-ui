@@ -53,6 +53,7 @@ export default {
         await off.addCookies(await t.page.context().cookies())
         const page = await off.newPage()
         try {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
           t.eq(
             await page
@@ -237,6 +238,7 @@ export default {
       const fc = await ctx.browser().newContext({ forcedColors: "active" })
       const page = await fc.newPage()
       try {
+        // 붙기 전 읽기: 서버가 그린 data-current의 CSS를 조건으로 기다린다(고를 때마다 다시 찾음)
         await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
         await page.waitForFunction(
           () =>

@@ -308,6 +308,7 @@ const linkCard = {
       t.eq(await t.css("@orders", "outline-style"), "solid", "고리")
     }),
     "UC-49-14 자바스크립트 없이 — 진짜 링크로 이동": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/link-card`)
       await t.page.locator('[data-testid="tax"]').click()
       await t.page.waitForURL(/#to-tax$/)

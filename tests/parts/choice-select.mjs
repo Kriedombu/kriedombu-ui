@@ -465,7 +465,7 @@ const select = {
       },
     "UC-31-11 빠르게 두 번 누르면 값 그대로": async (t) => {
       await t.open()
-      await t.$(trig("base")).dblclick()
+      await t.dbl(t.$(trig("base")))
       await t.wait(400)
       t.eq(await t.$("@base-count").textContent(), "0", "onChange")
       t.eq(await t.$("@base-value").textContent(), "null", "값")
@@ -520,6 +520,7 @@ const select = {
       )
     },
     "UC-31-13 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/city=/)
@@ -781,6 +782,7 @@ const multi = {
       )
     },
     "UC-33-08 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/multi-select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/state=/)
@@ -789,7 +791,7 @@ const multi = {
     "UC-33-09 같은 줄을 빠르게 두 번 — 켰다 꺼짐 · 열린 채": async (t) => {
       await t.open()
       await open(t, "base")
-      await t.$(opt(2)).dblclick()
+      await t.dbl(t.$(opt(2)))
       t.eq(await t.$("@base-value").textContent(), "", "값")
       t.eq(await t.page.locator(panel).count(), 1, "열린 채")
     },

@@ -16,7 +16,15 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
 
-import { Fail, WAIT_MS, focusSettled, hydratedPage, typeInto } from "./lib.mjs"
+import {
+  Fail,
+  WAIT_MS,
+  focusSettled,
+  hydratedPage,
+  pressTwice,
+  setViewport,
+  typeInto,
+} from "./lib.mjs"
 
 export const TABLE_PATH = path.resolve(
   import.meta.dirname,
@@ -187,7 +195,8 @@ async function act(t, step) {
   if ("뒤로" in step) return page.goBack({ waitUntil: "commit" })
   if ("앞으로" in step) return page.goForward({ waitUntil: "commit" })
   if ("요청0" in step) return (t.rsc.length = 0)
-  if ("두번" in step) return (await ready(step.두번)).dblclick()
+  // 빠르게 두 번 — 둘째 누름은 요소의 지금 자리로(tests/lib.mjs pressTwice — 첫 누름이 건 움직임에 옆 것을 누르지 않게)
+  if ("두번" in step) return pressTwice(page, await ready(step.두번))
   if ("내림" in step)
     return page.evaluate(
       (v) =>
@@ -228,7 +237,7 @@ async function act(t, step) {
   if ("막대" in step) return t.toastTick(step.막대)
   if ("움직임쥠" in step) return loc(step.움직임쥠).evaluate(holdMotion)
   if ("움직임놓음" in step) return loc(step.움직임놓음).evaluate(freeMotion)
-  if ("폭" in step) return page.setViewportSize({ width: step.폭, height: 900 })
+  if ("폭" in step) return setViewport(page, { width: step.폭, height: 900 })
   if ("기다림" in step)
     return loc(step.기다림).waitFor({ state: "visible", timeout: WAIT_MS })
   if ("사라짐" in step)

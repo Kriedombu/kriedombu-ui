@@ -17,6 +17,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const VIVID = [
   "action",
@@ -162,6 +163,7 @@ try {
   const browser = await chromium.launch()
   const all = await runUnit("목차", LIMIT, async (own) => {
     const home = own(await browser.newPage())
+    // 붙기 전 읽기: 목차 링크 주소만
     await home.goto(server.base)
     return home
       .locator('a[href^="/parts/"]')
@@ -177,8 +179,7 @@ try {
       })
     )
     const page = await ctx.newPage()
-    await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
-    await page.evaluate(() => document.fonts.ready)
+    await openReady(page, `${server.base}/parts/${slug}`)
     await page.waitForTimeout(300)
     const set = (theme, mode) =>
       page.evaluate(

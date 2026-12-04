@@ -257,6 +257,7 @@ const pageVars = {
   tests: {
     "UC-114-01 · 09 자바스크립트 없이 — 기본값 4rem · 0px · 위 여백 76": noJs(
       async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/page-vars`)
         t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "머리글")
         t.eq(await htmlVar(t, "--kui-float-h"), "0px", "아래 막대")

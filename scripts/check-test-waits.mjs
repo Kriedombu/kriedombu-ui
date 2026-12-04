@@ -36,6 +36,28 @@
 //   ⑬ (⑨의 이웃 — 흐르는 가짜 시계) tests/lib.mjs 밖의 page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심은 시계는 멈추기 전까지 실제 시간을 따라 흐른다(쥔 시계는 t.openHeld)
 //   ⑭ (치기 — 미룬 초점) tests/lib.mjs 밖의 날 치기(.keyboard.type( · .pressSequentially() — 앱이 setTimeout 0 · rAF로 미룬 초점 이동보다 먼저 치기
 //      시작하면 치는 도중 초점이 옮겨 글이 갈린다(stats-toolbar/시1 끝 칸 「1125.11.26」 2026-12-03). 치기는 t.type · typeInto(tests/lib.mjs focusSettled)로만
+//   ⑮ (떠남 경고 — 닫기 경로) runBeforeUnload(page.close({ runBeforeUnload: true }))를 씀 — 리눅스 웹킷은 이 닫기 경로에서 beforeunload 경고 없이
+//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 줄을 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
+//      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 잰다(61 · 59 시험과 같은 길)
+//   ⑯ (빠르게 두 번 — 자리) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 누름의 자리에 두 번 누른다. 두 누름 사이 실제 시간이 기계 빠르기를
+//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 누름이 건 움직임(81 접기 단추의 폭 전환)에 둘째 누름이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
+//      두 번 누름은 t.dbl · pressTwice(tests/lib.mjs — 둘째 누름은 요소의 지금 자리로)로만
+//   ⑰ (붙기 전 — 쪽 열기) 날 .goto( — 시험(tests)과 시험기(LAUNCH_ROOTS)에서 쪽을 연 뒤 붙기(data-kui-hydrated)를 기다리지 않고
+//      누르거나 표시를 달면, 부하 걸린 기계에서 붙기 전에 닿는다: 누름이 헛돌고, 붙으며 다시 만들어진 요소(react-aria-components 표의 칸 —
+//      263 링크 중 116)에서 표시가 사라진다(스팀덱 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
+//      goto 뒤 12줄 안에 붙기 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「붙기 전」 주석(까닭 —
+//      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 쪽 열기는 openReady(tests/lib.mjs)로
+//   ⑱ (붙은 표시만 — 드러냄 전) 붙기 기다림은 붙은 표시(data-kui-hydrated)에 더해 스트리밍 Suspense 경계가 모두 드러난 때까지다.
+//      React 19 서버 스트림은 다 온 경계를 「$~」로 줄 세웠다가 300ms 뒤(setTimeout · rAF)에 넣어, 느린 기계에서는 붙은 표시 뒤에 검토 막대(88px)가
+//      들어와 쪽을 연 직후 잰 배치가 재는 도중 아래로 밀렸다(스팀덱 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 꼴 12번 중 9번 빨강).
+//      tests/lib.mjs hydratedPage가 revealedAndHydrated(「$?」 · 「$~」 경계 없음)를 기다려야 하고, 그 밖에서 붙은 표시를 날로 기다리는 waitForFunction · until은 빨강
+//   ⑲ (폭 바꾸고 몇 ms 뒤 한 번 읽기) setViewportSize 뒤 고정 쉼(120ms) 다음 배치를 한 번 읽으면, 느린 기계에서 크기 감시(ResizeObserver)가 건
+//      React 다시 그림이 그 뒤에 와 옛 크기를 읽는다(스팀덱 webkit screen-7 상태 warn 320 — 15번 중 6번 · 주입 LATE_RENDER로 옛 꼴 빨강 2026-12-04).
+//      tests/lib.mjs guardPage가 setViewportSize를 감싸 크기가 멈출 때까지(resizeSettled) 기다려야 하고, tools가 guardPage를 부르고,
+//      그 밖(시험 · 시험기)에서 t.page가 아닌 쪽의 날 .setViewportSize(는 빨강 — setViewport(page, 크기)로
+//   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 누름 · 보내기 뒤 처음 주소에 이미 맞는 식은
+//      아무것도 재지 않고 옛 쪽을 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 누름이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 잼 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 빨강).
+//      tests/lib.mjs guardPage가 waitForURL을 감싸 쪽을 연 뒤 옮기지 않았는데 이미 맞으면 빨강을 내야 한다(감쌈이 빠지면 빨강)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -701,6 +723,162 @@ for (const file of files) {
     )
   })
 }
+// ⑮ 닫기 경로의 떠남 경고 — runBeforeUnload를 쓰면 빨강(머리글 ⑮)
+for (const file of files) {
+  const rel = path.relative(process.cwd(), file)
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((l, i) => {
+      if (/^\s*(\/\/|\*)/.test(l)) return
+      if (!/runBeforeUnload/.test(l)) return
+      bad.push(
+        `${rel}:${i + 1} ⑮ runBeforeUnload — 리눅스 웹킷은 이 닫기 경로에서 경고 없이 닫는 때가 있다(떠남 경고는 page.reload · goto와 page.on("dialog")로)`
+      )
+    })
+}
+// ⑯ 날 두 번 누름 — tests/lib.mjs 밖의 .dblclick(를 쓰면 빨강(머리글 ⑯)
+for (const file of files) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((l, i) => {
+      if (/^\s*(\/\/|\*)/.test(l) || !/\.dblclick\(/.test(l)) return
+      bad.push(
+        `${rel}:${i + 1} ⑯ 날 dblclick — 첫 누름의 자리에 두 번 눌러, 그 사이 움직임이 끝나면 옆 것을 누른다(t.dbl · pressTwice — 둘째 누름은 요소의 지금 자리로)`
+      )
+    })
+}
+// ⑰ 날 쪽 열기 — goto 뒤 붙기 기다림 · 「붙기 전」 주석 없으면 빨강(머리글 ⑰)
+const HYD_WAIT = /\b(openReady|hydratedPage|hydratedEl|hydrated)\(/
+const gotoFiles = [
+  ...files,
+  ...LAUNCH_ROOTS.filter(existsSync).flatMap((dir) =>
+    readdirSync(dir)
+      .sort()
+      .map((f) => path.join(dir, f))
+      .filter(
+        (f) =>
+          f.endsWith(".mjs") &&
+          statSync(f).isFile() &&
+          path.resolve(f) !== path.resolve(import.meta.filename)
+      )
+  ),
+]
+let gotoReady = 0
+let gotoBefore = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !/\.goto\(/.test(l)) return
+    if (
+      lines
+        .slice(Math.max(0, i - 3), i + 1)
+        .some((x) => /\/\/\s*붙기 전( 읽기)?:/.test(x))
+    )
+      return void gotoBefore++
+    if (lines.slice(i + 1, i + 13).some((x) => HYD_WAIT.test(x)))
+      return void gotoReady++
+    bad.push(
+      `${rel}:${i + 1} ⑰ 날 goto — 붙기를 기다리지 않고 이어 간다(openReady로 열거나 · 붙기 전이 뜻이면 바로 위에 「// 붙기 전: 까닭」)`
+    )
+  })
+}
+// ⑱ 붙기 기다림이 드러냄까지 — 도우미의 몸 · 날 붙은 표시 기다림(머리글 ⑱)
+{
+  const lib = readFileSync(LIB, "utf8")
+  const hp =
+    lib.match(/export const hydratedPage = [^\n]*\n[^\n]*\n/)?.[0] ?? ""
+  const rh =
+    lib.match(/export function revealedAndHydrated\(\) \{[\s\S]*?\n\}/)?.[0] ??
+    ""
+  if (!/waitForFunction\(revealedAndHydrated\b/.test(hp))
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ⑱ hydratedPage가 revealedAndHydrated를 기다리지 않는다 — 붙은 표시만 보면 스트리밍 경계의 드러냄 전에 잰다`
+    )
+  if (
+    !rh.includes('"$?"') ||
+    !rh.includes('"$~"') ||
+    !rh.includes("data-kui-hydrated")
+  )
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
+    )
+}
+let rawMarkWaits = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l) || !/\b(waitForFunction|until)\(/.test(l))
+      return
+    if (!lines.slice(i, i + 4).some((x) => x.includes("data-kui-hydrated")))
+      return
+    rawMarkWaits++
+    bad.push(
+      `${rel}:${i + 1} ⑱ 붙은 표시를 날로 기다림 — 스트리밍 경계 드러냄 전에 이어 간다(hydratedPage · openReady로)`
+    )
+  })
+}
+// ⑲ · ⑳ 시험 쪽 감쌈 — 폭 바꾼 뒤 크기 멈춤 · 헛 waitForURL(머리글 ⑲ · ⑳)
+{
+  const lib = readFileSync(LIB, "utf8")
+  const rel = path.relative(process.cwd(), LIB)
+  const gp =
+    lib.match(/export function guardPage\(page\) \{[\s\S]*?\n\}/)?.[0] ?? ""
+  const sv =
+    lib.match(
+      /export async function setViewport\(page, size\) \{[\s\S]*?\n\}/
+    )?.[0] ?? ""
+  const callsGuard = lib
+    .replace(gp, "")
+    .split("\n")
+    .some((l) => !/^\s*(\/\/|\*)/.test(l) && /\bguardPage\(page\)/.test(l))
+  if (
+    !/page\.setViewportSize = async[\s\S]*?await resizeSettled\(page\)/.test(
+      gp
+    ) ||
+    !/await resizeSettled\(page\)/.test(sv)
+  )
+    bad.push(
+      `${rel} ⑲ guardPage · setViewport가 폭을 바꾼 뒤 크기가 멈출 때까지(resizeSettled) 기다리지 않는다`
+    )
+  if (
+    !/page\.waitForURL = async[\s\S]*?page\.__kuiNav === page\.__kuiBase[\s\S]*?throw new Fail/.test(
+      gp
+    )
+  )
+    bad.push(
+      `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 쪽을 연 뒤 옮기지 않았는데 이미 맞는 기다림이 빈 채로 지나간다`
+    )
+  if (!callsGuard)
+    bad.push(`${rel} ⑲ · ⑳ tools가 시험 쪽을 guardPage로 감싸지 않는다`)
+}
+let rawResizes = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === LIB) continue
+  const rel = path.relative(process.cwd(), file)
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (/^\s*(\/\/|\*)/.test(l)) return
+    for (const m of l.matchAll(/([\w.]*)\.setViewportSize\(/g)) {
+      if (m[1] === "t.page") continue
+      rawResizes++
+      bad.push(
+        `${rel}:${i + 1} ⑲ 날 setViewportSize — 폭을 바꾼 뒤 크기가 멈추기 전에 읽는다(setViewport(page, 크기) · 시험은 t.page)`
+      )
+    }
+  })
+}
+const dblCalls = files.reduce(
+  (n, f) =>
+    n +
+    (readFileSync(f, "utf8").match(/\bt\.dbl\(|\bpressTwice\(/g)?.length ?? 0),
+  0
+)
 const typeCalls = files.reduce(
   (n, f) =>
     n +
@@ -763,5 +941,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

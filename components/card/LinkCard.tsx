@@ -17,6 +17,7 @@ import {
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Tooltip } from "../overlay/Tooltip.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type LinkCardProps = DomProps & {
   href: string
@@ -49,10 +50,9 @@ function useCut(ref: React.RefObject<HTMLElement | null>, text: string) {
     if (!el) return
     const measure = () => setCut(el.scrollWidth > el.clientWidth + 1)
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     void document.fonts?.ready.then(measure)
-    return () => ro.disconnect()
+    return stop
   }, [ref, text])
   return cut
 }

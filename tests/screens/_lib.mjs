@@ -66,7 +66,7 @@ export const layoutFaults = (page) =>
           el.getBoundingClientRect().right > doc.clientWidth + 0.5 &&
           !el.closest("[data-scroll-x]")
         ) {
-          who = `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} ${el.closest("[data-slot]")?.dataset.slot ?? ""}`
+          who = `${el.tagName.toLowerCase()}.${String(el.getAttribute("class") ?? "").slice(0, 40)} ${el.closest("[data-slot]")?.dataset.slot ?? ""}`
           break
         }
     const two = [...document.querySelectorAll("[data-one-line]")].filter(
@@ -98,8 +98,8 @@ export async function stateCheck(t, state, { query = {}, ready } = {}) {
   if (ready) await ready(t, state)
   const bad = []
   for (const w of WIDTHS) {
+    // 크기가 멈출 때까지는 t.page.setViewportSize가 기다린다(guardPage · resizeSettled)
     await t.page.setViewportSize({ width: w, height: 900 })
-    await t.wait(120)
     const m = await layoutFaults(t.page)
     if (m.over > 0) bad.push(`${w}px 가로 넘침 ${m.over} ${m.who}`)
     if (m.two) bad.push(`${w}px 두 줄로 꺾인 한 줄 ${m.two}`)

@@ -19,6 +19,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady, setViewport } from "../tests/lib.mjs"
 
 const MIN = (size, P) =>
   P <= 480
@@ -53,6 +54,7 @@ try {
   }
   const all = await runUnit("목차", LIMIT, async (own) => {
     const page = await newPage(own)
+    // 붙기 전 읽기: 목차 링크 주소만
     await page.goto(server.base)
     return page
       .locator('a[href^="/parts/"]')
@@ -63,8 +65,8 @@ try {
   // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
   const one = async (own, slug) => {
     const page = await newPage(own)
-    await page.setViewportSize({ width: 1280, height: 900 })
-    await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
+    await setViewport(page, { width: 1280, height: 900 })
+    await openReady(page, `${server.base}/parts/${slug}`)
     const grids = await page.locator('[data-slot="card-grid"]').count()
     if (!grids) return
     pagesWith.push(`${slug}(${grids})`)
@@ -73,7 +75,7 @@ try {
       ...PARENTS.map((p) => ({ vw: 1280, force: p, how: `부모 ${p}` })),
     ]
     for (const { vw, force, how } of runs) {
-      await page.setViewportSize({ width: vw, height: 900 })
+      await setViewport(page, { width: vw, height: 900 })
       await page.evaluate((force) => {
         for (const box of document.querySelectorAll(
           '[data-slot="card-grid"]'

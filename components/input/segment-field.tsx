@@ -3,7 +3,14 @@
 // 구획 칸의 바탕 — 17 DateField · 26 TimeField가 함께 쓴다. 밖으로 내보내지 않는다
 //  - 일부만 채우면 값은 ""이고 글은 남는다(05 20-17) — react-aria는 구획 하나를 지워도 옛 값을 알리지 않고 지키므로
 //    안쪽 값(inner)과 앱에 알린 글(text)을 따로 둔다
-import { useContext, useEffect, useRef, useState, type RefObject } from "react"
+import {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react"
 import { flushSync } from "react-dom"
 import {
   DateFieldStateContext,
@@ -13,6 +20,7 @@ import {
 } from "react-aria-components"
 
 import { focusFirstError } from "../behavior/forms.ts"
+import { useCopy } from "../copy/copy-context.tsx"
 import { useReady } from "../behavior/use-ready.ts"
 import { readDate } from "./date-text.ts"
 
@@ -66,6 +74,37 @@ function literalText(
   return " "
 }
 
+type TimeCopy = ReturnType<typeof useCopy>["time"]
+
+/**
+ * 오전/오후 구획 · 시 구획의 글 — 런타임 ICU가 준 글(segment.text · react-aria의 aria-valuetext)을 쓰지 않고 시스템 문구(copy.time.am · pm)로 만든다.
+ * 같은 Node · 같은 CLDR이어도 브라우저 빌드에 따라 오전/오후 글이 다르다(리눅스 웹킷 한 기계에서 「PM 2:30」 — 서버 HTML 「오후」와 갈려 React #418 ·
+ * 2026-12-03 스팀덱). 구획 사이 글(literalText)과 같은 결정 — 보이는 꼴은 시스템이 만든다.
+ * text = 그리는 글(오전/오후 구획만 — 시 · 분은 react-aria가 숫자로 만든 글 그대로) · valueText = aria-valuetext(오전/오후 · 시 — 값이 있을 때)
+ * 값: 오전 0 · 오후 1(react-stately IncompleteDate) · 비면 react-aria의 자리표시 값(00:00 — 오전)
+ */
+function timeText(
+  segments: readonly Segment[],
+  segment: Segment,
+  copy: TimeCopy
+): { text?: string; valueText?: string } | null {
+  const half = (s: Segment | undefined) => (s?.value === 1 ? copy.pm : copy.am)
+  if (segment.type === "dayPeriod") {
+    const text = half(segment)
+    return { text, valueText: segment.isPlaceholder ? undefined : text }
+  }
+  if (segment.type === "hour" && !segment.isPlaceholder) {
+    const day = segments.find((s) => s.type === "dayPeriod")
+    // react-aria는 시 구획을 「오후 2시」(12시간) · 「14시」(24시간)로 읽힌다 — 같은 꼴을 시스템 글로
+    return {
+      valueText: day
+        ? `${half(day)} ${segment.value}${copy.hourUnit}`
+        : `${segment.value}${copy.hourUnit}`,
+    }
+  }
+  return null
+}
+
 function Part({
   segment,
   onStatus,
@@ -80,6 +119,16 @@ function Part({
   const isFirst =
     state?.segments.find((s) => s.isEditable)?.type === segment.type
   const told = useRef(onStatus)
+  const copy = useCopy().time
+  const own = state ? timeText(state.segments, segment, copy) : null
+  const ref = useRef<HTMLSpanElement>(null)
+  // aria-valuetext는 react-aria가 구획 속성으로 덮어 써 넘길 수 없다 — 그린 뒤 같은 커밋에서 시스템 글로 바꾼다(Slider와 같은 길)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const v = own?.valueText
+    if (el && v !== undefined && el.getAttribute("aria-valuetext") !== v)
+      el.setAttribute("aria-valuetext", v)
+  })
   useEffect(() => {
     told.current = onStatus
   })
@@ -100,13 +149,79 @@ function Part({
     )
   }
   return (
-    // kui-allow no-runtime-date-format: 오전/오후 · 숫자 구획 글은 줄기 deck-fix 1460ae6이 시스템 문구로 바꿈(합치면 이 탈출을 걷음 — D10 ⑥ 고침 3)
     <DateSegment
+      ref={ref}
       segment={segment}
       className="kui-date-segment"
       data-focus-target={isFirst ? "" : undefined}
-    />
+    >
+      {own?.text ?? segment.text}
+    </DateSegment>
   )
+}
+
+/**
+ * 오전/오후 구획에 친 글자 — react-aria는 런타임 ICU의 오전/오후 글(「오전」 · 어떤 엔진은 「AM」)과 맞춘다. 시스템 글(copy.time)과 먼저 맞춰
+ * 엔진과 상관없이 「오」 → 오전(react-aria의 한국어 동작과 같음 — 둘 다 「오」로 시작하면 앞의 오전)으로 고른다. 맞지 않는 글자는 react-aria에 그대로
+ */
+function useSystemPeriodKeys(ref: RefObject<HTMLDivElement | null>) {
+  const time = useContext(TimeFieldStateContext)
+  const copy = useCopy().time
+  useEffect(() => {
+    const root = ref.current
+    if (!root || !time) return
+    /** 오전/오후 구획이고 친 글이 시스템 글의 앞이면 그 값(오전 0 · 오후 1) */
+    const pick = (e: InputEvent) => {
+      const el = e.target
+      if (!(el instanceof HTMLElement) || el.dataset.type !== "dayPeriod")
+        return null
+      if (!e.data || time.isDisabled || time.isReadOnly) return null
+      const v = copy.am.startsWith(e.data)
+        ? 0
+        : copy.pm.startsWith(e.data)
+          ? 1
+          : null
+      return v === null ? null : { el, v }
+    }
+    const choose = (el: HTMLElement, v: 0 | 1) => {
+      time.setSegment("dayPeriod", v)
+      // react-aria처럼 다음 구획으로
+      const all = [...root.querySelectorAll<HTMLElement>("[data-type]")].filter(
+        (x) => x.dataset.type !== "literal"
+      )
+      all[all.indexOf(el) + 1]?.focus()
+    }
+    // 조합(한글 입력기 · 파이어폭스는 「오」를 조합 글로 넣음) — 조합 글은 막을 수 없어 넣기 전 글을 두었다가 되돌린다(react-aria와 같은 길)
+    const before = new WeakMap<HTMLElement, string | null>()
+    const onBeforeInput = (e: InputEvent) => {
+      if (e.inputType === "insertCompositionText") {
+        if (e.target instanceof HTMLElement)
+          before.set(e.target, e.target.textContent)
+        return
+      }
+      if (e.inputType !== "insertText") return
+      const hit = pick(e)
+      if (!hit) return
+      e.preventDefault()
+      e.stopPropagation()
+      choose(hit.el, hit.v as 0 | 1)
+    }
+    const onInput = (e: Event) => {
+      if (!(e instanceof InputEvent) || e.inputType !== "insertCompositionText")
+        return
+      const hit = pick(e)
+      if (!hit) return
+      e.stopPropagation()
+      if (before.has(hit.el)) hit.el.textContent = before.get(hit.el) ?? ""
+      choose(hit.el, hit.v as 0 | 1)
+    }
+    root.addEventListener("beforeinput", onBeforeInput, true)
+    root.addEventListener("input", onInput, true)
+    return () => {
+      root.removeEventListener("beforeinput", onBeforeInput, true)
+      root.removeEventListener("input", onInput, true)
+    }
+  }, [ref, time, copy])
 }
 
 export function SegmentInput({
@@ -114,8 +229,10 @@ export function SegmentInput({
 }: {
   onStatus: (status: string | null) => void
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useSystemPeriodKeys(ref)
   return (
-    <DateInput className="kui-date-input">
+    <DateInput ref={ref} className="kui-date-input">
       {(segment) => <Part segment={segment} onStatus={onStatus} />}
     </DateInput>
   )

@@ -13,7 +13,7 @@ export default {
       t.eq(await pressed(t, "@off"), "true", "켬")
       await t.$("@off").click()
       t.eq(await t.$("@log").textContent(), "true,false", "onChange")
-      await t.$("@off").dblclick()
+      await t.dbl(t.$("@off"))
       t.eq(await pressed(t, "@off"), "false", "두 번")
       t.eq(await t.$("@log").textContent(), "true,false,true,false", "네 번")
     },

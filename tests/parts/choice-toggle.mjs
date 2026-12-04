@@ -437,6 +437,7 @@ const checkbox = {
       )
     },
     "UC-28-11 자바스크립트 없이도 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/checkbox`)
       await t.page
         .locator('[data-testid="f-group"] label', { hasText: "단가 변경" })
@@ -451,7 +452,7 @@ const checkbox = {
     }),
     "UC-28-12 빠르게 두 번 누르면 처음 상태 · onChange 2": async (t) => {
       await t.open()
-      await t.$(row("one")).dblclick()
+      await t.dbl(t.$(row("one")))
       t.ok(!(await on(t, input("one"))), "처음")
       t.eq(await t.$("@one-count").textContent(), "2", "onChange")
     },
@@ -735,6 +736,7 @@ const radio = {
       t.eq(await t.$("@echo-action-out").textContent(), "proof=tax", "폼 동작")
     },
     "UC-29-10 자바스크립트 없이도 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/radio-group`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "세금계산서" })
@@ -1057,6 +1059,7 @@ const choiceCard = {
       )
     },
     "UC-30-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/choice-card`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "월말 청구" })
@@ -1319,6 +1322,7 @@ const sw = {
     },
     "UC-34-08 새로고침 뒤 앱 값대로 · 자바스크립트 없이 폼 값": noJs(
       async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/switch`)
         t.ok(
           await t.page

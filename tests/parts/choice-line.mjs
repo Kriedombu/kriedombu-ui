@@ -360,6 +360,7 @@ const segmented = {
       t.eq(await t.$("@echo-action-out").textContent(), "period=q", "폼 동작")
     },
     "UC-35-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/segmented-control`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "1주" })
@@ -486,6 +487,7 @@ const filterChips = {
         )
       },
     "UC-37-02 자바스크립트 없이 · 새 탭": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/filter-chips?cond=stock.box`)
       await t.page.locator('[data-testid="link"] li a').first().click()
       await t.page.waitForURL(/cond=box/)
@@ -528,7 +530,7 @@ const filterChips = {
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
       // 견본 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 초점(두 그림 틀 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
       await t.openHeld()
-      await t.$(x("slow", 0)).dblclick()
+      await t.dbl(t.$(x("slow", 0)))
       await t.$(x("slow", 0)).click()
       t.eq(await t.$("@slow-count").textContent(), "1", "한 번")
       await t.tick(600)
@@ -944,6 +946,7 @@ const filterChips = {
     "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
       async (t) => {
         // 미리 받기가 없는 앞 화면
+        // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
         await t.page.goto(`${t.base}/icon.svg`)
         await t.open()
         const before = await t.page.evaluate(() => history.length)
@@ -1058,6 +1061,7 @@ const tabs = {
       t.eq(await t.page.evaluate(() => window.scrollY), y, "스크롤")
     },
     "UC-38-05 자바스크립트 없이 이동": noJs(async (t) => {
+      // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
       await t.page.goto(`${t.base}/parts/status-tabs`)
       await t.page
         .locator('[data-testid="live"] a', { hasText: "배송 중" })
@@ -1088,6 +1092,7 @@ const tabs = {
       t
     ) => {
       // 미리 받기가 없는 앞 화면
+      // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
       await t.page.goto(`${t.base}/icon.svg`)
       await t.open()
       const before = await t.page.evaluate(() => history.length)

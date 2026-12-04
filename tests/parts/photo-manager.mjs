@@ -542,11 +542,15 @@ export default {
       await t.$("@pm0-slow").click()
       await add(t, "pm0", [png()])
       await t.$(q("pm0", '[data-photo-pending="uploading"]')).waitFor()
-      const dialog = new Promise((ok) => t.page.once("dialog", (d) => ok(d)))
-      await t.page.close({ runBeforeUnload: true })
-      const d = await dialog
-      t.eq(d.type(), "beforeunload", "경고")
-      await d.dismiss()
+      // 떠나기는 새로고침으로 잰다(61 「새로고침 — 바뀐 때만 브라우저 경고」와 같은 길). page.close({ runBeforeUnload })는
+      // 리눅스 웹킷에서 경고 없이 닫히는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 새로고침 16번 중 0번 — 2026-12-03 스팀덱 6)
+      const seen = []
+      t.page.on("dialog", (d) => {
+        seen.push(d.type())
+        void d.accept()
+      })
+      await t.page.reload()
+      t.eq(seen, ["beforeunload"], "경고")
     },
     "UC-92-14 움직임 줄이기 — 도는 그림이 멈춰 보임": Object.assign(
       async (t) => {

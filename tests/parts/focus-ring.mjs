@@ -326,6 +326,7 @@ export default {
     "UC-108-09 붙기 전(자바스크립트 없음) #id로 들어옴 — 기본 머리글 높이 4rem + 12":
       Object.assign(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/focus-ring#sec-far`, {
             waitUntil: "load",
           })

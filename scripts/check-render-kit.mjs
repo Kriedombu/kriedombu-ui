@@ -19,6 +19,7 @@ import { checkRender } from "../components/testing/index.ts"
 import { failLine, runUnit, unitLimit } from "./lib/line-timeout.mjs"
 import { screens } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
 const LIMIT = unitLimit(60_000)
@@ -180,6 +181,7 @@ async function fixtureRound(browser, round) {
               })
             return route.fulfill({ status: 404, body: "" })
           })
+          // 붙기 전: 바깥 시험 쪽(route로 만든 글 — 앱이 아니어서 붙기 표시 없음)
           await page.goto("http://kit.test/")
           const r = await checkRender(page)
           const ok =
@@ -264,7 +266,7 @@ async function realRound(browser) {
       for (const s of screens())
         await runUnit(`다. ${s.slug}`, LIMIT, async (own) => {
           const page = own(await ctx.newPage())
-          await page.goto(server.base + s.path, { waitUntil: "load" })
+          await openReady(page, server.base + s.path)
           const r = await checkRender(page)
           seen.push(
             `${s.slug} 표면 ${r.surfaces} · 주 ${r.primary.map((p) => p.count).join("/")} · 모서리 ${Object.keys(r.radii).join(" ") || "-"} · 글꼴 ${r.font?.body}`

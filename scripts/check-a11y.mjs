@@ -19,6 +19,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const require = createRequire(import.meta.url)
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
@@ -59,7 +60,25 @@ async function measure(own, browser, base, [path, width, mode]) {
     page.on("framenavigated", (f) => {
       if (f === page.mainFrame()) lastNav = Date.now()
     })
-    const res = await page.goto(`${base}${path}`, { waitUntil: "load" })
+    // 앱이 부른 요청(자동 제출의 POST · 새로 받기 router.refresh의 RSC — 주소가 그대로라 framenavigated가 늦거나 없음)도 옮김으로 센다.
+    // 부하에서 새로 받기가 늦게 시작해 조용함 600ms가 그 전에 끝나, 머리를 다시 그리는 동안 <title>이 빈 문서를 쟀다
+    // (2026-12-03 /screens/admin/review/1?state=warn 360 다크 — 두 몫 동시. Next의 시험 도구 router act도 라우터 요청이 다 끝나기를 기다림)
+    let inflight = 0
+    const app = (r) =>
+      ["fetch", "xhr", "document"].includes(r.resourceType()) &&
+      r.frame() === page.mainFrame()
+    page.on("request", (r) => {
+      if (!app(r)) return
+      inflight++
+      lastNav = Date.now()
+    })
+    for (const ev of ["requestfinished", "requestfailed"])
+      page.on(ev, (r) => {
+        if (!app(r)) return
+        inflight = Math.max(0, inflight - 1)
+        lastNav = Date.now()
+      })
+    const res = await openReady(page, `${base}${path}`)
     // 없는 경로(404)는 셸만 그려져 axe를 통과한다 — 대장 · 경로 파일의 틀린 경로를 위반으로 센다(경로마다 한 번)
     if (
       width === WIDTHS[0] &&
@@ -74,8 +93,9 @@ async function measure(own, browser, base, [path, width, mode]) {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(path.includes("state=") ? 900 : 400)
     // 화면이 저절로 다시 옮겨 가는 동안(강제 결과의 자동 제출 뒤 같은 주소로 다시 읽기 — 견본 화면 1B 등)은 재지 않는다 —
-    // 옮겨 가는 도중의 문서(머리 <title>이 잠깐 빈 때)를 재면 axe document-title이 흔들린다. 마지막 옮김 뒤 600ms 조용할 때까지(최대 5초)
-    for (let i = 0; i < 25 && Date.now() - lastNav < 600; i++)
+    // 옮겨 가는 도중의 문서(머리 <title>이 잠깐 빈 때)를 재면 axe document-title이 흔들린다. 마지막 옮김 · 앱 요청 뒤 600ms 조용하고
+    // 걸린 앱 요청이 없을 때까지(최대 5초)
+    for (let i = 0; i < 25 && (Date.now() - lastNav < 600 || inflight > 0); i++)
       await page.waitForTimeout(200)
     // 「#bottom」 경로 — 맨 아래까지 내린 화면(맨 위로 떠 있는 단추 · 얇아진 고정 머리글이 보이는 상태 · backlog 36 · 37)
     //   맨 위로 단추가 나올 만큼 긴 화면만(한 화면의 1.25배 넘게 더 내릴 곳) — 짧은 화면은 조금만 내려가 고정 머리글이 위 칸을 반쯤 덮은

@@ -482,7 +482,7 @@ export default {
         await input(t, "manual").fill("감귤")
         await t.wait(1000)
         t.eq(await log(t, "manual"), "", "0회")
-        await go(t, "manual").dblclick()
+        await t.dbl(go(t, "manual"))
         t.eq(await log(t, "manual"), "「감귤」", "1회")
         await input(t, "manual").fill("박스")
         await input(t, "manual").press("Enter")
@@ -535,6 +535,7 @@ export default {
       },
     "UC-19-12 자바스크립트가 꺼져도 GET으로 감": Object.assign(
       async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/search-field`, { waitUntil: "load" })
         await input(t, "get").fill("감귤")
         await input(t, "get").press("Enter")

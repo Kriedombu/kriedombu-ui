@@ -15,6 +15,7 @@ const groupOf = (p) => p.file.split("/").pop().replace(/\.ts$/, "")
 const groups = [...new Set(P.map(groupOf))]
 
 const go = async (t, slug) => {
+  // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
   await t.page.goto(`${t.base}/parts/${slug}`, { waitUntil: "load" })
   await t.page.evaluate(() => document.fonts.ready)
 }

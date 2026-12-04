@@ -297,6 +297,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 서버가 그린 링크로 이동(UC-42-10)": noJs(async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/list`, { waitUntil: "load" })
         await t.page
           .locator('[data-testid="card"] a.kui-rows-row')
@@ -464,6 +465,7 @@ export default [
         },
       "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 초점 고리(UC-44-06)":
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/detail-list`, {
             waitUntil: "load",
           })
@@ -921,6 +923,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 글 · 때가 있음(UC-46-10)": noJs(async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/timeline`, { waitUntil: "load" })
         t.eq(await t.page.locator('[data-testid="dots"] li').count(), 4, "줄")
         t.eq(

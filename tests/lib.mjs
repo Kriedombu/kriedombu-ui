@@ -49,6 +49,10 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * 늦음 주입(흔들리는 시험 확인 ① — 고친 시험이 부하에서도 맞는지 옛 꼴 빨강 · 새 꼴 초록으로 본다). 시험기가 브라우저 · 쪽을 만들 때 부른다
  * - SLOWMO=ms: Playwright 동작마다 ms를 끼운다(launch slowMo) — 시험 쪽 시간이 늘어남(부하에서 누름 · 읽기 사이가 벌어짐)
  * - LATE_TIMERS=ms: 앱의 setTimeout을 ms 늦게 돌린다 — 앱 쪽 타이머가 늦게 돎(부하에서 주 스레드가 밀림). 쥔 시계(t.openHeld)는 이 둘에 흔들리지 않아야 한다
+ * - LATE_JS=ms: 앱 스크립트 응답을 ms 늦게 — 붙기가 늦음(injectLate). 쪽을 연 뒤 붙기를 기다리지 않은 시험이 빨강
+ * - LATE_REVEAL=ms: 스트리밍 Suspense 경계의 드러냄을 ms 늦게(injectLate). 붙은 표시만 보고 드러냄을 기다리지 않은 배치 단언이 빨강
+ * - RO_SYNC=1: 크기 감시 콜백이 관찰 중인 크기를 그 자리에서 바꾸면 console.error(injectLate). 콜백 안에서 배치를 바꾸는 부품이 빨강
+ * - LATE_RENDER=ms: MessageChannel 일감(React의 다시 그림)을 ms 늦게(injectLate). 폭을 바꾸고 몇 ms 뒤 읽는 꼴이 빨강
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -57,7 +61,39 @@ export const launchOpts = (engine) => ({
   // 수정키 누름이 있는 시험을 도는 시험기는 이것으로 띄운다(check:test-waits ⑩) — 1.66 이상으로 올리면 이 줄을 걷는다
   ...(engine === "chromium" ? { channel: "chromium" } : {}),
 })
+/**
+ * 브라우저의 오전/오후 글을 영어로 심는다 — Intl.DateTimeFormat의 formatToParts · format이 내는 dayPeriod 「오전 · 오후」를 「AM · PM」으로.
+ * 같은 Node · 같은 CLDR이어도 리눅스 웹킷 한 기계(스팀덱 WSL2 · 2026-12-03)는 ko-KR 시각을 「PM 2:30」으로 냈다(서버 HTML 「오후」 — React #418).
+ * 맥 · 맥 Docker 리눅스(arm64 · x86_64 · noble · jammy)에서는 다시 나지 않아 환경을 심어 잰다. 칸은 오전/오후를 시스템 글로 그리므로 심어도 같아야 한다
+ */
+export function englishDayPeriod() {
+  const P = Intl.DateTimeFormat.prototype
+  const parts = P.formatToParts
+  const swap = (v) => (v === "오전" ? "AM" : v === "오후" ? "PM" : v)
+  P.formatToParts = function (d) {
+    return parts
+      .call(this, d)
+      .map((p) => (p.type === "dayPeriod" ? { ...p, value: swap(p.value) } : p))
+  }
+  const fmt = Object.getOwnPropertyDescriptor(P, "format")
+  Object.defineProperty(P, "format", {
+    configurable: true,
+    get() {
+      const real = fmt.get.call(this)
+      return (d) =>
+        this.resolvedOptions().hour === undefined
+          ? real(d)
+          : P.formatToParts
+              .call(this, d)
+              .map((p) => p.value)
+              .join("")
+    },
+  })
+}
 export const injectLate = async (ctx) => {
+  // FAKE_ICU=dayperiod: 모든 쪽에 englishDayPeriod를 심는다(환경 주입 — 스팀덱 리눅스 웹킷의 「PM」)
+  if ((process.env.FAKE_ICU ?? "").split(",").includes("dayperiod"))
+    await ctx.addInitScript(englishDayPeriod)
   const ms = Number(process.env.LATE_TIMERS ?? 0)
   if (ms)
     await ctx.addInitScript((late) => {
@@ -65,6 +101,95 @@ export const injectLate = async (ctx) => {
       window.setTimeout = (fn, d, ...a) =>
         real(fn, (Number(d) || 0) + late, ...a)
     }, ms)
+  // LATE_JS=ms: 앱 스크립트(_next/static …js) 응답을 ms 늦게 — 붙기가 늦음(부하 걸린 기계). 「load 뒤 몇 백 ms」를 붙은 때로 쓴 꼴이
+  // 빨강이 된다(check:test-waits ⑰ · 2026-12-03 스팀덱 browser-items ④)
+  const js = Number(process.env.LATE_JS ?? 0)
+  if (js)
+    await ctx.route("**/_next/static/**/*.js*", async (r) => {
+      await new Promise((ok) => setTimeout(ok, js))
+      await r.continue().catch(() => {})
+    })
+  // LATE_REVEAL=ms: 스트리밍으로 온 Suspense 경계의 드러냄(React의 $RV — 앞 드러냄에서 300ms 뒤 · setTimeout/rAF)을 ms 늦게 —
+  // 느린 기계에서 드러냄이 붙은 뒤로 밀림. 쪽을 연 뒤 붙은 표시만 보고 배치를 잰 꼴이 빨강(2026-12-04 스팀덱 create-r 5-1 — 검토 막대 88px)
+  const reveal = Number(process.env.LATE_REVEAL ?? 0)
+  if (reveal)
+    await ctx.addInitScript((late) => {
+      const real = window.setTimeout.bind(window)
+      const raf = window.requestAnimationFrame.bind(window)
+      const isReveal = (fn) =>
+        typeof fn === "function" && fn.name === "bound $RV"
+      window.setTimeout = (fn, d, ...a) =>
+        real(fn, (Number(d) || 0) + (isReveal(fn) ? late : 0), ...a)
+      window.requestAnimationFrame = (fn) =>
+        isReveal(fn) ? real(() => raf(fn), late) : raf(fn)
+    }, reveal)
+  // LATE_RENDER=ms: MessageChannel 일감(React 스케줄러가 상태 바뀜을 그리는 일감)을 ms 늦게 — 느린 기계에서 ResizeObserver가 건 다시 그림이 늦음.
+  // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「폭을 바꾸고 몇 ms 뒤 읽기」가 빨강(2026-12-04 스팀덱 screen-7 상태 warn)
+  const render = Number(process.env.LATE_RENDER ?? 0)
+  if (render)
+    await ctx.addInitScript((late) => {
+      const Real = window.MessageChannel
+      const real = window.setTimeout.bind(window)
+      window.MessageChannel = class extends Real {
+        constructor() {
+          super()
+          const port = this.port1
+          let fn = null
+          Object.defineProperty(port, "onmessage", {
+            configurable: true,
+            get: () => fn,
+            set: (f) => {
+              fn = f
+              MessagePort.prototype
+                .__lookupSetter__("onmessage")
+                .call(port, f ? (e) => real(() => f.call(port, e), late) : null)
+            },
+          })
+        }
+      }
+    }, render)
+  // RO_SYNC=1: 크기 감시(ResizeObserver) 콜백이 끝났을 때 관찰 중인 요소의 크기가 콜백 앞과 다르면 console.error — 콜백이 그 자리에서
+  // (같은 그림 안) 배치를 바꿔 알림이 남는 꼴을 기계 빠르기와 상관없이 잡는다. 느린 리눅스 웹킷에서는 이것이 「ResizeObserver loop completed
+  // with undelivered notifications」로 나왔다(2026-12-04 스팀덱 form-dialog UC-57-14 · 15번 중 13번)
+  if (process.env.RO_SYNC)
+    await ctx.addInitScript(() => {
+      const Real = window.ResizeObserver
+      const watched = new Set()
+      const size = (el) => {
+        if (el instanceof HTMLElement)
+          return `${el.offsetWidth}x${el.offsetHeight}`
+        const r = el.getBoundingClientRect()
+        return `${Math.round(r.width)}x${Math.round(r.height)}`
+      }
+      const name = (el) =>
+        el === document.documentElement
+          ? "html"
+          : (el.getAttribute?.("data-slot") ??
+            (el.getAttribute?.("class") ?? el.tagName.toLowerCase()).split(
+              " "
+            )[0])
+      window.ResizeObserver = class extends Real {
+        constructor(cb) {
+          super((entries, obs) => {
+            const before = [...watched]
+              .filter((el) => el.isConnected)
+              .map((el) => [el, size(el)])
+            cb(entries, obs)
+            for (const [el, was] of before) {
+              const now = el.isConnected ? size(el) : was
+              if (now !== was)
+                console.error(
+                  `ResizeObserver 콜백이 관찰 중인 크기를 그 자리에서 바꿈 — ${entries.map((e) => name(e.target)).join(",")}의 콜백 → ${name(el)} ${was} → ${now}`
+                )
+            }
+          })
+        }
+        observe(el, opts) {
+          watched.add(el)
+          super.observe(el, opts)
+        }
+      }
+    })
   // LATE_IO=ms: IntersectionObserver 알림을 ms 늦게 — 보이면 거는 일(차트 들어옴 움직임 useEnter)이 부하에서 늦게 시작함.
   // 알림 차례는 그대로(먼저 만든 관찰자가 먼저) — t.entered가 이 손잡이에도 흔들리지 않아야 한다(2026-12-02 donut UC-98-05)
   const io = Number(process.env.LATE_IO ?? 0)
@@ -393,11 +518,146 @@ export const foldSettled = async (page, sel) => {
  * 이 파일 밖 시험에 「__react」 글이 있으면 scripts/check-test-waits.mjs ⑥이 막는다
  */
 export const hydratedPage = (page, timeout = WAIT_MS) =>
-  page.waitForFunction(
-    () => document.documentElement.hasAttribute("data-kui-hydrated"),
-    null,
-    { timeout }
-  )
+  page.waitForFunction(revealedAndHydrated, null, { timeout })
+/**
+ * 붙은 표시 + 스트리밍으로 온 Suspense 경계가 모두 드러남. React 19 서버 스트림은 다 온 경계를 바로 넣지 않고 「$~」(줄 선 것)로 두었다가
+ * 앞 드러냄에서 300ms 뒤(setTimeout · 처음은 rAF — react-dom-server $RC · $RV)에 한꺼번에 넣는다. 그 사이 붙기는 경계 밖을 먼저 붙여
+ * 붙은 표시가 찍힌다 — 느린 기계에서는 드러냄이 붙은 뒤로 밀려, 쪽을 연 직후 잰 배치가 재는 도중 아래로 밀린다
+ * (2026-12-04 스팀덱 create-r 5-1 — 견본 화면 검토 막대 88px · 주입 LATE_REVEAL). 경계 주석이 「$?」(아직 옴) · 「$~」(줄 섬)인 것이 없어야 한다
+ */
+export function revealedAndHydrated() {
+  if (!document.documentElement.hasAttribute("data-kui-hydrated")) return false
+  const w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT)
+  for (let n = w.nextNode(); n; n = w.nextNode())
+    if (n.data === "$?" || n.data === "$~") return false
+  return true
+}
+/**
+ * 쪽을 열고 붙을 때까지 — goto(load) → 글꼴 → data-kui-hydrated. 시험기(scripts)와 시험의 날 goto는 이것으로(check:test-waits ⑰).
+ * 「load 뒤 몇 백 ms」는 붙은 때가 아니다 — 부하 걸린 기계에서 붙기 전에 누르거나 표시를 달면, 붙으면서 다시 그려진 요소
+ * (react-aria-components 표의 칸은 붙을 때 새로 만들어짐 — 263 링크 중 116)에서 표시가 사라지고 누름이 헛돈다(2026-12-03 스팀덱 browser-items ④).
+ * 응답이 400 이상인 쪽은 붙기를 기다리되 오지 않아도 던지지 않는다(그 쪽의 실패는 부른 쪽이 응답으로 센다)
+ */
+export async function openReady(
+  page,
+  url,
+  { waitUntil = "load", timeout = WAIT_MS } = {}
+) {
+  const res = await page.goto(url, { waitUntil })
+  await page.evaluate(() => document.fonts.ready)
+  const wait = hydratedPage(page, timeout)
+  if (res && res.status() >= 400) await wait.catch(() => {})
+  else await wait
+  return res
+}
+/**
+ * 폭을 바꾼 뒤 크기가 멈출 때까지 — 부품이 ResizeObserver로 잰 폭을 상태에 넣고(차트 useBox · ButtonGroup · SplitPane …) React가 다시 그린다.
+ * 그 그림은 ResizeObserver 알림(그림 갱신 단계) 뒤 React 스케줄러의 일감(MessageChannel)에서 나와, 느린 기계에서는 「바꾼 뒤 120ms」 안에 오지 않는다
+ * (2026-12-04 스팀덱 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 폭 331). 바퀴마다 ① 내 MessageChannel 일감 하나(부품 알림이 건
+ * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 그림 틀 둘(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 바퀴 동안 크기 알림이 없으면 끝.
+ * 관찰자는 문서 · [data-slot] · svg(만든 차례로 알림 — 부품의 관찰자가 먼저 돎). 시각을 세지 않는다(상한 o.timeout에서 이름 있는 빨강)
+ */
+export function sizeSettledInPage(o) {
+  const B = globalThis.__pwClock?.builtins
+  const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
+  const now = () => (B?.Date ?? Date).now()
+  const end = now() + o.timeout
+  let changed = 0
+  const ro = new ResizeObserver((es) => {
+    changed += es.length
+  })
+  for (const el of [
+    document.documentElement,
+    ...document.querySelectorAll("[data-slot], svg"),
+  ])
+    ro.observe(el)
+  const task = () =>
+    new Promise((r) => {
+      const c = new MessageChannel()
+      c.port1.onmessage = () => {
+        c.port1.close()
+        r()
+      }
+      c.port2.postMessage(null)
+    })
+  const frame = () => new Promise((r) => raf(() => r()))
+  return (async () => {
+    try {
+      for (let first = true; ; first = false) {
+        const before = changed
+        await task()
+        await frame()
+        await frame()
+        if (!first && changed === before) return
+        if (now() > end)
+          throw new Error(
+            `폭을 바꾼 뒤 크기가 ${o.timeout}ms 동안 멈추지 않는다`
+          )
+      }
+    } finally {
+      ro.disconnect()
+    }
+  })()
+}
+/** 폭을 바꾼 뒤 크기가 멈출 때까지(sizeSettledInPage) */
+export const resizeSettled = (page, timeout = WAIT_MS) =>
+  page.evaluate(sizeSettledInPage, { timeout })
+/** 폭을 바꾸고 크기가 멈출 때까지 — 시험기(scripts)의 쪽은 이것으로(check:test-waits ⑲). 시험의 t.page는 guardPage가 감쌌다 */
+export async function setViewport(page, size) {
+  await page.setViewportSize(size)
+  await resizeSettled(page)
+}
+/**
+ * 시험 쪽의 두 기다림을 감싼다(tools가 부름 · check:test-waits ⑲ · ⑳)
+ * - setViewportSize: 바꾼 뒤 크기가 멈출 때까지(resizeSettled) — 「폭을 바꾸고 몇 ms 뒤 한 번 읽기」 대신
+ * - waitForURL: 쪽을 연(goto · reload) 뒤 주 틀이 한 번도 옮기지 않았는데 지금 주소가 이미 맞으면 빨강 — Playwright waitForURL은 지금 주소가 맞으면 곧바로 돌아온다(playwright-core frame.waitForURL:
+ *   urlMatches(this.url()) → waitForLoadState). 보내기 · 누름 뒤 그 기다림은 아무것도 재지 않아 옛 주소를 읽는다
+ *   (2026-12-04 스팀덱 webkit list-query UC-101-13 — 처음 주소에 q=old가 있어 /q=/가 곧바로 맞음). 바뀐 값을 고르는 식으로 기다린다
+ */
+/** 「지금 맞는가」만 묻는 상한 — 기다림이 아니다(맞지 않으면 곧바로 끝남) */
+const NOW_MS = 1
+export function guardPage(page) {
+  if (page.__kuiGuard) return page
+  page.__kuiGuard = true
+  const rawSize = page.setViewportSize.bind(page)
+  page.setViewportSize = async (size) => {
+    await rawSize(size)
+    await resizeSettled(page)
+  }
+  // 쪽을 연(goto · reload) 뒤 주 틀의 이동 수 — 아직 한 번도 옮기지 않았는데 기다릴 주소가 이미 맞으면 그 기다림은 빈 것
+  page.__kuiNav = 0
+  page.__kuiBase = 0
+  page.on("framenavigated", (f) => {
+    if (f === page.mainFrame()) page.__kuiNav++
+  })
+  for (const name of ["goto", "reload"]) {
+    const raw = page[name].bind(page)
+    page[name] = async (...a) => {
+      const r = await raw(...a)
+      page.__kuiBase = page.__kuiNav
+      return r
+    }
+  }
+  const rawUrl = page.waitForURL.bind(page)
+  page.waitForURL = async (url, opts = {}) => {
+    if (page.__kuiNav === page.__kuiBase) {
+      // 지금 주소가 맞는지 — Playwright의 맞춤(glob · 정규식 · 함수)을 그대로 쓴다: 맞으면 곧바로 돌아오고, 아니면 1ms에 끝남
+      const already = await rawUrl(url, {
+        timeout: NOW_MS,
+        waitUntil: "commit",
+      }).then(
+        () => true,
+        () => false
+      )
+      if (already)
+        throw new Fail(
+          `waitForURL(${String(url)}) — 쪽을 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 재지 않는다(바뀐 값을 고르는 식으로)`
+        )
+    }
+    return rawUrl(url, opts)
+  }
+  return page
+}
 /** 붙은 뒤 + 그 요소가 React 것일 때까지(붙은 뒤 늦게 그려지는 요소 — 창 안 · 옮겨 간 화면) */
 export const hydratedEl = async (page, sel, timeout = WAIT_MS) => {
   await hydratedPage(page, timeout)
@@ -473,6 +733,70 @@ const watchClock = (page) => {
   }
 }
 
+/**
+ * 빠르게 두 번 누름(더블클릭 — 둘째 누름은 clickCount 2) · 둘째 누름은 그 요소가 움직임을 마친 자리로.
+ * Playwright dblclick은 첫 누름의 자리에 두 번 누른다 — 두 누름 사이 실제 시간이 기계 빠르기를 따라(맥 몇 ms · 부하 걸린 리눅스 300-1,000ms)
+ * 그 사이 첫 누름이 건 움직임(81 접기 단추가 폭 전환 200ms를 따라 옮겨 감)이 진행되면 둘째 누름이 옆 것(이동 경로 ol)에 닿았다
+ * (2026-12-03 스팀덱 side-nav/동1 · 맥 Docker 리눅스 CPU 1 · 동시 4에서 12번 중 3번). 움직이는 중의 자리를 읽어 누르는 것도 읽고 누르는 사이에
+ * 더 움직여 빗나간다(같은 조건 12번 중 9번). 그래서 첫 누름 뒤 문서의 CSS 전환을 끝 값으로 보내고(Web Animations finish — 무한 반복인
+ * keyframes는 건드리지 않음) 요소가 멈춘 자리를 누른다 — 기계 빠르기와 상관없이 두 누름이 같은 요소에 간다.
+ * 누를 수 있을 때까지는 dblclick과 같이 기다린다(trial). 요소가 사라졌거나 상자가 비면 첫 자리에. 늦음 주입: DOUBLE_GAP=ms(두 누름 사이)
+ */
+export async function pressTwice(page, locator, { force = false } = {}) {
+  await locator.click({ trial: true, force, timeout: WAIT_MS })
+  const h = await locator.elementHandle({ timeout: WAIT_MS })
+  const at = () =>
+    h
+      .evaluate((e) => {
+        if (!e.isConnected) return null
+        const r = e.getBoundingClientRect()
+        return r.width && r.height
+          ? [r.x + r.width / 2, r.y + r.height / 2]
+          : null
+      })
+      .catch(() => null)
+  const first = await at()
+  if (!first) throw new Error("두 번 누름 — 누를 요소의 상자가 없음")
+  const press = async ([x, y], clickCount) => {
+    await page.mouse.move(x, y)
+    await page.mouse.down({ clickCount })
+    await page.mouse.up({ clickCount })
+  }
+  await press(first, 1)
+  const gap = Number(process.env.DOUBLE_GAP ?? 0)
+  if (gap) await new Promise((r) => setTimeout(r, gap))
+  await page
+    .evaluate(() => {
+      // 첫 누름이 바꾼 꼴의 전환을 지금 만든다(스타일 계산) — 그리고 끝 값으로
+      document.documentElement.getBoundingClientRect()
+      for (const a of document.getAnimations())
+        if (a instanceof CSSTransition && a.playState === "running") a.finish()
+    })
+    .catch(() => {})
+  // 멈춘 자리 — 전환 밖의 움직임(첫 누름이 건 부드러운 스크롤 — 78 바로가기)은 끝 값으로 보낼 수 없어, 두 번 잰 자리가 같을 때까지
+  // (40ms 사이 · 2초까지) 기다린다. 움직이는 중의 자리를 쫓으면 읽고 누르는 사이에 더 움직여 옆 링크에 닿았다(anchor-nav/동1 기록 +2 · 맥 동시 2)
+  let at2 = await at()
+  for (const end = Date.now() + 2000; at2 && Date.now() < end;) {
+    await new Promise((r) => setTimeout(r, 40))
+    const next = await at()
+    if (
+      next &&
+      Math.abs(next[0] - at2[0]) < 0.5 &&
+      Math.abs(next[1] - at2[1]) < 0.5
+    )
+      break
+    at2 = next
+  }
+  // 멈춘 자리가 화면 밖(첫 누름이 그 요소를 스크롤로 밀어냄)이면 첫 자리에 — 사람의 빠른 두 번째 누름도, Playwright dblclick도 그 자리를 누른다
+  const vp = page.viewportSize()
+  const inView =
+    at2 &&
+    (!vp ||
+      (at2[0] >= 0 && at2[1] >= 0 && at2[0] < vp.width && at2[1] < vp.height))
+  await press(inView ? at2 : first, 2)
+  await h.dispose().catch(() => {})
+}
+
 /** 그 요소에 글을 한 자씩 친다 — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled). 판정 표 「침」 */
 export async function typeInto(page, locator, text) {
   await focusSettled(page)
@@ -529,6 +853,7 @@ const tickToastsInPage = ([sel, ms]) => {
 /** 화면 하나 — 부품 쪽(/parts/<slug>)을 연다. 견본 화면 시험(tests/screens)은 path(그 화면의 주소)를 준다 */
 export function tools({ page, engine, base, slug, path }) {
   watchClock(page)
+  guardPage(page)
   const at = path ?? `/parts/${slug}`
   const open = async (query = {}) => {
     // 화면 주소에 이미 있는 값은 query가 덮는다
@@ -575,6 +900,8 @@ export function tools({ page, engine, base, slug, path }) {
     eq,
     near,
     box,
+    /** 빠르게 두 번 누름 — 둘째 누름은 요소의 지금 자리로(pressTwice · check:test-waits ⑯) */
+    dbl: (locator, o) => pressTwice(page, locator, o),
     /** 초점 있는 요소에 글을 친다(keyboard.type) — 앱이 미룬 초점 이동이 끝난 뒤(focusSettled · check:test-waits ⑭) */
     type: async (text, opts) => {
       await focusSettled(page)

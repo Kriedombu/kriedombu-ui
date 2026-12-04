@@ -129,6 +129,7 @@ export default {
       },
     "처음부터 켜짐 — 서버 글부터 찬 하트": Object.assign(
       async (t) => {
+        // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
         await t.page.goto(`${t.base}/parts/save-toggle`)
         t.eq(await pressed(t, "on"), "true", "aria-pressed")
         t.eq(

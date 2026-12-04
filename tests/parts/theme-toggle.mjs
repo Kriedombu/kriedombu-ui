@@ -1,4 +1,5 @@
 // 11 ThemeToggle · ThemeMenu — 명세 10의 시험 줄 · UC-11
+import { openReady } from "../lib.mjs"
 const html = (t, n) =>
   t.page.evaluate((k) => document.documentElement.getAttribute(k), n)
 const label = async (t, id) =>
@@ -187,6 +188,7 @@ export default {
       // 스크립트 파일을 막아 붙지 않은 그림을 본다
       const raw = await ctx.newPage()
       await raw.route("**/_next/static/**/*.js*", (r) => r.abort())
+      // 붙기 전: 스크립트 파일을 막아 붙지 않은 그림을 본다
       await raw.goto(`${t.base}/parts/theme-toggle`, {
         waitUntil: "domcontentloaded",
       })
@@ -224,8 +226,8 @@ export default {
     "다른 탭에서 고른 것이 반영": async (t, { ctx }) => {
       await t.open()
       const other = await ctx.newPage()
-      await other.goto(`${t.base}/parts/theme-toggle`, { waitUntil: "load" })
-      await other.waitForTimeout(800)
+      // 붙을 때까지(800ms 쉼은 부하에서 붙기 전에 눌러 누름이 헛돌았다 — check:test-waits ⑰)
+      await openReady(other, `${t.base}/parts/theme-toggle`)
       await other.locator('[data-testid="text"]').click()
       await dark(t)
       t.eq(await label(t, "text"), "라이트 모드로 변경", "글")

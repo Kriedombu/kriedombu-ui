@@ -5,6 +5,7 @@ import {
   checkStates,
   lefts,
   liveLog,
+  otherIcuDayPeriod,
   otherIcuLiterals,
   spyLive,
 } from "../input-tools.mjs"
@@ -511,6 +512,46 @@ export default {
         t.eq(await shown(t, "b"), "오전 9:05", "값 있는 칸")
         await put(t, "a", true, "230")
         t.eq(await shown(t, "a"), "오후 2:30", "친 뒤")
+      },
+    "05 15 런타임 ICU 오전/오후 글과 상관없이(브라우저에 「AM · PM」을 심음 — 스팀덱 리눅스 웹킷) — 보이는 꼴 · 읽는 글 · 「오」 치기 · 붙이기 오류 0":
+      async (t) => {
+        await otherIcuDayPeriod(t)
+        await t.open()
+        // 심은 것이 걸렸는가 — 브라우저 Intl이 「PM」을 낸다
+        t.ok(
+          /PM/.test(
+            await t.page.evaluate(() =>
+              new Intl.DateTimeFormat("ko-KR", {
+                hour: "numeric",
+                minute: "2-digit",
+                timeZone: "UTC",
+              }).format(Date.UTC(2026, 0, 1, 14, 30))
+            )
+          ),
+          "심음"
+        )
+        t.eq(await shown(t, "b"), "오전 9:05", "값 있는 칸")
+        t.eq(
+          await segs(t, "b").evaluateAll((x) =>
+            x.slice(0, 2).map((y) => y.getAttribute("aria-valuetext"))
+          ),
+          ["오전", "오전 9시"],
+          "읽는 글(오전/오후 · 시)"
+        )
+        await put(t, "a", true, "230")
+        t.eq(await shown(t, "a"), "오후 2:30", "친 뒤")
+        t.eq((await t.$("@log").textContent()).split("|").at(-1), "14:30", "값")
+        t.eq(
+          await segs(t, "a")
+            .first()
+            .evaluate((x) => x.getAttribute("aria-valuetext")),
+          "오후",
+          "친 뒤 읽는 글"
+        )
+        // 오전/오후 구획에 「오」 — 엔진의 글(AM · PM)과 상관없이 오전(react-aria의 한국어 동작과 같음)
+        await segs(t, "a").first().focus()
+        await t.type("오")
+        t.eq(await shown(t, "a"), "오전 2:30", "「오」 치기")
       },
   },
 }

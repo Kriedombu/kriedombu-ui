@@ -18,6 +18,7 @@ import { AppLink } from "../behavior/aria-router.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Tooltip } from "../overlay/Tooltip.tsx"
+import { observeSize } from "../core/observe-size.ts"
 
 export type TextLinkProps = DomProps & {
   href: string
@@ -57,10 +58,9 @@ export function TextLink({
     if (!el || !isCell) return
     const measure = () => setCut(el.scrollWidth > el.clientWidth + 1)
     measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
+    const stop = observeSize(el, measure)
     void document.fonts?.ready.then(measure)
-    return () => ro.disconnect()
+    return stop
   }, [isCell, children])
   const link = (
     <AppLink

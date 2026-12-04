@@ -465,6 +465,7 @@ export default [
         await t.page.mouse.up()
       },
       "자바스크립트 끔 — 링크로 넘김(UC-41-11)": noJs(async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/pagination?page=5`, {
           waitUntil: "load",
         })

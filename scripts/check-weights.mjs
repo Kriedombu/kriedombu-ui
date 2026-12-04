@@ -18,6 +18,7 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
+import { openReady } from "../tests/lib.mjs"
 
 const PLACES = [
   {
@@ -245,6 +246,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
     const browser = await chromium.launch()
     const all = await runUnit("목차", LIMIT, async (own) => {
       const home = own(await browser.newPage())
+      // 붙기 전 읽기: 목차 링크 주소만
       await home.goto(server.base)
       return home
         .locator('a[href^="/parts/"]')
@@ -268,8 +270,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         })
       )
       const page = await ctx.newPage()
-      await page.goto(`${server.base}/parts/${slug}`, { waitUntil: "load" })
-      await page.evaluate(() => document.fonts.ready)
+      await openReady(page, `${server.base}/parts/${slug}`)
       await page.waitForTimeout(300)
       const found = await page.evaluate((placeSel) => {
         const out = []

@@ -431,6 +431,7 @@ export default {
       const off = await ctx.browser().newContext({ javaScriptEnabled: false })
       const page = await off.newPage()
       try {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await page.goto(`${t.base}/screens/products`)
         await page.locator('input[name="q"]').fill("테이프")
         await page.keyboard.press("Enter")

@@ -23,7 +23,13 @@ import {
 } from "./lib/line-timeout.mjs"
 import { parts, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
-import { NEW_TAB_TIMEOUT, WAIT_MS, launchOpts } from "../tests/lib.mjs"
+import {
+  NEW_TAB_TIMEOUT,
+  WAIT_MS,
+  launchOpts,
+  openReady,
+  setViewport,
+} from "../tests/lib.mjs"
 
 const ITEMS = (process.env.ITEMS ?? "4,12,14,27").split(",").filter(Boolean)
 const PAGES = share(
@@ -79,7 +85,7 @@ const overflow = (page) =>
   })
 
 const open = async (page, base, p) => {
-  const res = await page.goto(base + p.path, { waitUntil: "load" })
+  const res = await openReady(page, base + p.path)
   if (!res || res.status() >= 400) {
     failures.push(`${p.slug} — 응답 ${res?.status()}`)
     return false
@@ -144,16 +150,19 @@ try {
                 const popup = ctx
                   .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
                   .catch(() => null)
+                let why = ""
                 await link.scrollIntoViewIfNeeded().catch(() => {})
                 await link
                   .click({ modifiers: ["ControlOrMeta"], timeout: WAIT_MS })
-                  .catch(() => {})
+                  .catch((e) => {
+                    why = ` · 누름 실패: ${String(e).split("\n")[0].slice(0, 120)}`
+                  })
                 const other = await popup
                 await page.waitForTimeout(300)
                 counts["4"]++
                 if (!other)
                   failures.push(
-                    `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 글쇠로 눌러도 새 페이지가 열리지 않음`
+                    `${p.slug} ④ 「${hrefs[i]}」 — 플랫폼 글쇠로 눌러도 새 페이지가 열리지 않음${why}`
                   )
                 if (page.url() !== here)
                   failures.push(
@@ -194,6 +203,7 @@ try {
               })
             )
             const page = await ctx.newPage()
+            // 붙기 전: 자바스크립트 끔(⑭ — 붙지 않는 쪽)
             const res = await page.goto(server.base + p.path, {
               waitUntil: "load",
             })
@@ -236,7 +246,7 @@ try {
             if (await open(page, server.base, p)) {
               for (const d of ["compact", "regular", "roomy"])
                 for (const w of [320, 360, 768, 1280]) {
-                  await page.setViewportSize({ width: w, height: 900 })
+                  await setViewport(page, { width: w, height: 900 })
                   await page.evaluate((density) => {
                     for (const el of [
                       document.documentElement,

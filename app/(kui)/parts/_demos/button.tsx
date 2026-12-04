@@ -124,7 +124,11 @@ export default function ButtonDemo() {
             setTimeout(() => setBusy(false), 1500)
           }}
         >
-          <input aria-label="이름" name="name" className="border px-2" />
+          <input
+            aria-label="이름"
+            name="name"
+            className="max-w-full min-w-0 border px-2"
+          />
           <Button type="submit" isPending={busy}>
             제출
           </Button>

@@ -179,7 +179,7 @@ export default [
         const b = '[data-testid="slot"] button'
         t.eq((await t.$(b).innerText()).trim(), "다시 시도", "단추 글")
         const r = await t.rect(b)
-        await t.$(b).dblclick()
+        await t.dbl(t.$(b))
         await t.tick(100)
         t.eq((await t.rect(b)).w, r.w, "폭")
         await t.$(b).click({ force: true })

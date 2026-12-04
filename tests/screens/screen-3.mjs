@@ -31,6 +31,7 @@ export default {
           ["p0004", ["재고 적음"]],
           ["p0001", []],
         ]) {
+          // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
           await t.page.goto(`${t.base}/screens/products/${id}`, {
             waitUntil: "load",
           })
@@ -338,6 +339,7 @@ export default {
           "로그인 링크"
         )
         await begin(t, { user: "member" })
+        // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
         await t.page.goto(`${t.base}/screens/products/p0005`)
         t.ok(
           (await t.$('[data-slot="price"]').textContent()).includes("품절"),
@@ -347,6 +349,7 @@ export default {
       },
     "UC-화면3-09 없는 상품 — 4A(셸 안)": async (t) => {
       await begin(t)
+      // 붙기 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
       await t.page.goto(`${t.base}/screens/products/p9999`)
       t.eq(await t.page.locator("h1").textContent(), "없는 상품입니다", "4A")
       // 68 page inShell — 셸 안 최소 420(70 4A)

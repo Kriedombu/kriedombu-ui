@@ -240,7 +240,7 @@ export default {
       await t.open()
       const b = row(t, "계획서").getByRole("button")
       const w = (await b.boundingBox()).width
-      await b.dblclick()
+      await t.dbl(b)
       await b.click({ force: true })
       t.eq(await t.$("@retries").textContent(), "1", "1회")
       t.eq((await b.boundingBox()).width, w, "폭")

@@ -226,6 +226,7 @@ export default [
       },
       "UC-51-08 card — 자바스크립트 없이 눌러서 열림 · 여럿 함께": noJs(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/disclosure`)
           const s = t.page.locator('[data-testid="faq"] summary')
           await s.nth(0).click()
@@ -540,6 +541,7 @@ export default [
           t.eq([o.open, o.now.h], [true, o.body], "card 누른 그때 다 펼침")
         }),
       "W2 판정 2-2 divided — 자바스크립트 없이 눌러서 열림": noJs(async (t) => {
+        // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
         await t.page.goto(`${t.base}/parts/disclosure`)
         await t.page.locator(`${DIV} summary`).nth(1).click()
         t.eq(
@@ -654,6 +656,7 @@ export default [
       },
       "UC-51-12 자바스크립트가 꺼진 폰 — 펼친 채 모두 보임": Object.assign(
         noJs(async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/disclosure`)
           t.eq(await shown(t, '[data-testid="cb-767-body"]'), true, "767")
           t.eq(await shown(t, '[data-testid="cb-768-body"]'), true, "768")

@@ -39,7 +39,7 @@ import {
 } from "./lib/line-timeout.mjs"
 import { layoutPaths, screens, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
-import { WAIT_MS } from "../tests/lib.mjs"
+import { WAIT_MS, openReady } from "../tests/lib.mjs"
 
 const PATHS = share(layoutPaths(), "LAYOUT_PART")
 const SCREEN_PATHS = new Set(
@@ -96,7 +96,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
   const at = `${path} @ 360px 서랍 메뉴`
   const page = await newPage(own, browser, { width: 360, height: 900 })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     const trigger = menuTrigger(page)
     if (!(await trigger.count())) return // 셸이 없거나 단추가 없으면 3번 검사가 이미 적는다
     const menu = page.getByRole("dialog").first()
@@ -200,7 +200,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
       await page.waitForTimeout(200)
       // 셸 밖 화면(로그인 · 안내 한 장)으로 옮겼으면 메뉴가 없다 — 처음 화면으로 돌아가 다음 링크를 잰다
       if (!(await menuTrigger(page).count())) {
-        await page.goto(BASE + path, { waitUntil: "load" })
+        await openReady(page, BASE + path)
         await open()
         continue
       }
@@ -267,7 +267,7 @@ async function checkFocusObscured(own, browser, path, width) {
     height: width < 768 ? 800 : 900,
   })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.waitForTimeout(300)
     const hidden = []
     let seen = 0
@@ -330,7 +330,7 @@ async function checkZoomAndMotion(own, browser, path) {
     { reducedMotion: "reduce" }
   )
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.waitForTimeout(300)
     const motion = await page.evaluate((sel) => {
       const header = document.querySelector(sel)
@@ -499,7 +499,7 @@ async function checkBackToTopKeys(own, browser, path, width) {
     height: width < 768 ? 800 : 900,
   })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.addScriptTag({ content: FAB_HELPER })
     const { room, inner } = await scrollTo(page, "max")
     if (room < inner * 1.25) return
@@ -567,7 +567,7 @@ async function checkBackToTopToast(own, browser, path, width) {
     height: width < 768 ? 800 : 900,
   })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.addScriptTag({ content: FAB_HELPER })
     const { room, inner } = await scrollTo(page, "max")
     if (room < inner * 1.25) {
@@ -618,7 +618,7 @@ async function checkBackToTopBar(own, browser, path, width) {
     height: width < 768 ? 800 : 900,
   })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.addScriptTag({ content: FAB_HELPER })
     const { room, inner } = await scrollTo(page, "max")
     if (room < inner * 1.25) {
@@ -663,7 +663,7 @@ async function checkBackToTopDialog(own, browser, path) {
   const at = `${path} @ 360px 맨 위로 · 서랍`
   const page = await newPage(own, browser, { width: 360, height: 800 })
   try {
-    await page.goto(BASE + path, { waitUntil: "load" })
+    await openReady(page, BASE + path)
     await page.addScriptTag({ content: FAB_HELPER })
     const { room, inner } = await scrollTo(page, "max")
     if (room < inner * 1.25) return
@@ -704,7 +704,7 @@ async function checkFilterDrawer(own, browser, path, width, height) {
     const at = `${path} @ ${width}px 필터 서랍`
     const page = await newPage(own, browser, { width, height })
     try {
-      await page.goto(BASE + path, { waitUntil: "load" })
+      await openReady(page, BASE + path)
       await page.waitForTimeout(400)
       const trigger = page
         .locator(
@@ -761,7 +761,7 @@ try {
         const page = await newPage(own, browser, { width, height: 900 })
         const errors = []
         page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
-        const res = await page.goto(BASE + path, { waitUntil: "load" })
+        const res = await openReady(page, BASE + path)
         // 6. 응답 — 폭마다 같으니 첫 폭에서만 적는다
         if (width === WIDTHS[0] && (!res || res.status() >= 400))
           failures.push(

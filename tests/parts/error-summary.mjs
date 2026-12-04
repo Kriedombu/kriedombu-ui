@@ -201,7 +201,7 @@ export default [
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
-        await t.$("@submit").dblclick()
+        await t.dbl(t.$("@submit"))
         await t.wait(150)
         t.eq(await active(t), "summary", "다시 초점")
         t.eq(await t.page.locator(SUM).count(), 1, "하나")
@@ -246,6 +246,7 @@ export default [
       },
       "자바스크립트를 꺼도 href로 칸에 감": Object.assign(
         async (t) => {
+          // 붙기 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
           await t.page.goto(`${t.base}/parts/error-summary`)
           await t.$('[data-testid="static"] a').click()
           await t.page.waitForURL("**#static-name")

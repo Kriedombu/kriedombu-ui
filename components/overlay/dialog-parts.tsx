@@ -16,6 +16,7 @@ import { clearAnnouncer } from "react-aria/private/live-announcer/LiveAnnouncer"
 
 import { Alert, AlertActions } from "../notice/Alert.tsx"
 import { useOverlayMark } from "./use-overlay.ts"
+import { observeSize } from "../core/observe-size.ts"
 
 /** 거절 이유 — 본문 아래 65 danger. action은 「새로고침」 같은 단추 */
 export type DialogError = {
@@ -132,10 +133,7 @@ export function DialogBody({
       setScrollable(
         el.scrollHeight > el.clientHeight + 1 && !el.querySelector(FOCUSABLE)
       )
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    for (const c of el.children) ro.observe(c)
-    return () => ro.disconnect()
+    return observeSize([el, ...el.children], measure)
   }, [ref, children])
   return (
     <div
