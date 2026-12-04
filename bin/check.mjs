@@ -2,11 +2,15 @@
 //   check [폴더 · 파일…] [--max-allow n]  덮기 검사(components/lint/overrides.ts) · 탈출 표기 장부 · Pretendard 판
 //   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font]  그린 쪽 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로
 //   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함) · 덮기 검사. 걸리면 종료 2(표준 오류가 에이전트에게)
-//   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render 또는 KUI_RENDER_URLS). 걸리면 종료 2(끝내지 못함)
+//   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS). 걸리면 종료 2(끝내지 못함)
+//               잴 서버는 이 앱의 것만(appServer — 떠 있는 이 앱의 next dev(.next/dev/lock) · 없으면 next build → 빈 포트 next start).
+//               옛 render.baseURL은 쓰지 않는다 — 그 주소에 떠 있는 서버가 이 앱인지 알 수 없다(D10 ⑥ 둘째 묶음 #7 · 결정 137)
 // 판정 자료는 패키지의 것(dist/lint · 레포에서는 components/lint 원본) — 린트 · 조립 측정기와 같은 곳
 // 훅 형식: Claude Code hooks 문서(code.claude.com/docs/en/hooks) — 표준 입력 JSON의 tool_input.file_path · stop_hook_active, 종료 2 = 표준 오류를 되돌림
+import { spawn, spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { createRequire } from "node:module"
+import net from "node:net"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
@@ -278,11 +282,115 @@ async function hookLint() {
   return 2
 }
 
-/** Stop — 앱 전체 check · 그린 쪽 render */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (e) {
+    return e.code === "EPERM"
+  }
+}
+const answers = async (url) => {
+  try {
+    await fetch(url, { signal: AbortSignal.timeout(3000) })
+    return true
+  } catch {
+    return false
+  }
+}
+const freePort = () =>
+  new Promise((ok, no) => {
+    const srv = net.createServer()
+    srv.on("error", no)
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address()
+      srv.close(() => ok(port))
+    })
+  })
+/** 앱 폴더의 next 실행 파일 */
+const nextBin = (root) =>
+  createRequire(path.join(root, "package.json")).resolve("next/dist/bin/next")
+
+/** 그린 쪽을 잴 서버 — 이 앱의 것만(D10 ⑥ 둘째 묶음 #7 — localhost:3000에 떠 있던 남의 서버를 재 거짓 위반으로 막음 · 꺼져 있으면 재지 않고 통과).
+ *  ① 이 앱의 next dev가 떠 있으면 그것 — next dev가 .next/dev/lock에 적는 appUrl · pid(Next 16 문서 guides/ai-agents 「Runtime visibility」)
+ *  ② 없으면 next build → 빈 포트(127.0.0.1) next start — next dev와 next build는 출력 폴더가 달라 함께 돌아도 된다(Next 16 cli/next)
+ *  돌려줌: { base, how, stop() } 또는 { error, tail } */
+export async function appServer(root, { log = () => {} } = {}) {
+  try {
+    const info = JSON.parse(
+      readFileSync(path.join(root, ".next/dev/lock"), "utf8")
+    )
+    if (info?.appUrl && alive(info.pid) && (await answers(info.appUrl)))
+      return {
+        base: info.appUrl,
+        how: `이 앱의 next dev(pid ${info.pid})`,
+        stop: async () => {},
+      }
+  } catch {
+    // lock 없음 · 읽지 못함 — 스스로 띄운다
+  }
+  let bin
+  try {
+    bin = nextBin(root)
+  } catch {
+    return {
+      error:
+        "next를 찾지 못했습니다 — 앱에 next가 깔려 있어야 그린 쪽을 잽니다",
+    }
+  }
+  log("render — 이 앱을 next build로 빌드합니다")
+  const b = spawnSync(process.execPath, [bin, "build"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+    maxBuffer: 1 << 26,
+  })
+  if (b.status !== 0)
+    return {
+      error: `next build 실패(종료 ${b.status}) — 빌드가 되어야 끝낼 수 있습니다`,
+      tail: `${b.stdout ?? ""}${b.stderr ?? ""}`
+        .split("\n")
+        .filter((l) => l.trim() && !/^\s+at /.test(l))
+        .slice(-15),
+    }
+  const port = await freePort()
+  const child = spawn(
+    process.execPath,
+    [bin, "start", "-p", String(port), "-H", "127.0.0.1"],
+    {
+      cwd: root,
+      detached: true,
+      stdio: "ignore",
+      env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+    }
+  )
+  const stop = async () => {
+    try {
+      process.kill(-child.pid, "SIGTERM")
+    } catch {
+      // 이미 끝남
+    }
+    await sleep(300)
+  }
+  const base = `http://127.0.0.1:${port}`
+  for (let i = 0; i < 120; i++) {
+    if (await answers(base))
+      return { base, how: `next build · next start(${port})`, stop }
+    if (child.exitCode !== null) break
+    await sleep(500)
+  }
+  await stop()
+  return { error: "next start가 60초 안에 응답하지 않았습니다" }
+}
+
+/** Stop — 앱 전체 check · 그린 쪽 render. 못 잰 render는 통과로 두지 않는다 — 한 번 막고, 이미 Stop 훅으로 이어 가는 중(stop_hook_active)이면
+ *  막지 않고 표준 출력에 남긴다(Claude Code hooks 문서 — 풀리지 않을 조건으로 끝없이 막지 않게) */
 async function hookStop() {
   const input = await stdin()
   const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
   const out = []
+  const unmeasured = []
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
   // 잴 폴더 — KUI_CHECK_DIRS(쉼표) · package.json "kriedombu-ui".check · 없으면 check의 기본(app · src · components · lib · hooks)
   const dirs = process.env.KUI_CHECK_DIRS
@@ -291,15 +399,38 @@ async function hookStop() {
   const c = await runCheck(dirs, root)
   if (!c.ok) out.push(...c.lines)
   const conf = pkg["kriedombu-ui"]?.render
-  const urls = process.env.KUI_RENDER_URLS
-    ? process.env.KUI_RENDER_URLS.split(/[\s,]+/).filter(Boolean)
-    : (conf?.paths ?? []).map((p) => new URL(p, conf.baseURL).href)
-  if (urls.length) {
-    const r = await runRender([...urls, ...(conf?.args ?? [])], root)
-    if (!r.ok) out.push(...r.lines.filter((l) => !/ — 통과/.test(l)))
-    // 서버가 꺼져 있으면 막지 않는다(끝없이 막지 않게 — 문서 「stop_hook_active … 풀리지 않을 조건에 막지 않는다」) — 표준 출력에 남김
-    if (r.unreachable.length)
-      console.log(`render 건너뜀(서버 응답 없음): ${r.unreachable.join(" · ")}`)
+  let urls = []
+  let server = null
+  if (process.env.KUI_RENDER_URLS)
+    // 부른 이가 주소를 준 것 — 그 서버가 이 앱인지는 부른 이가 책임진다
+    urls = process.env.KUI_RENDER_URLS.split(/[\s,]+/).filter(Boolean)
+  else if (conf?.paths?.length) {
+    server = await appServer(root, { log: (m) => console.log(m) })
+    if (server.error) {
+      if (/^next build 실패/.test(server.error))
+        out.push(server.error, ...(server.tail ?? []).map((l) => `  ${l}`))
+      else unmeasured.push(server.error)
+    } else {
+      console.log(`render — ${server.how}`)
+      urls = conf.paths.map((p) => new URL(p, server.base).href)
+    }
+  }
+  try {
+    if (urls.length) {
+      const r = await runRender([...urls, ...(conf?.args ?? [])], root)
+      if (!r.ok) out.push(...r.lines.filter((l) => !/ — 통과/.test(l)))
+      unmeasured.push(...r.unreachable)
+    }
+  } catch (e) {
+    unmeasured.push(String(e?.message ?? e).split("\n")[0])
+  } finally {
+    await server?.stop?.()
+  }
+  if (unmeasured.length) {
+    const line = `render를 재지 못했습니다: ${unmeasured.join(" · ")}`
+    if (input.stop_hook_active)
+      console.log(`${line} — 이미 Stop 훅으로 이어 가는 중이라 막지 않음`)
+    else out.push(`${line} — 서버 · playwright를 확인한 뒤 다시 끝냅니다`)
   }
   if (!out.length) return 0
   console.error(
