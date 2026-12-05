@@ -616,9 +616,56 @@ export async function setViewport(page, size) {
  */
 /** 「지금 맞는가」만 묻는 상한 — 기다림이 아니다(맞지 않으면 곧바로 끝남) */
 const NOW_MS = 1
+/** 앱 요청 · 옮김 뒤 이만큼 조용해야 「다 옮김」(check:a11y 2026-11-28에 정한 값) */
+const QUIET_MS = 600
+/** 끝없이 부르는 앱(주기 받기 · 미리 받기 연속)에서 조용함을 기다리는 상한 — 넘으면 그 문서를 잰다 */
+const QUIET_MAX_MS = 5_000
+/**
+ * 앱 요청 · 옮김 기록을 단다(한 쪽에 한 번 — 쪽을 만든 직후에. guardPage가 시험 쪽에 건다 · 시험기 쪽은 newPage 뒤 부른다).
+ * 앱이 부른 요청 = 주 틀의 document · fetch · xhr(자동 제출의 POST · 새로 받기 router.refresh의 RSC — 주소가 그대로라 framenavigated가 늦거나 없음)
+ */
+export function trackApp(page) {
+  if (page.__kuiApp) return page
+  const s = (page.__kuiApp = { last: Date.now(), inflight: 0 })
+  page.on("framenavigated", (f) => {
+    if (f === page.mainFrame()) s.last = Date.now()
+  })
+  const app = (r) =>
+    ["fetch", "xhr", "document"].includes(r.resourceType()) &&
+    r.frame() === page.mainFrame()
+  page.on("request", (r) => {
+    if (!app(r)) return
+    s.inflight++
+    s.last = Date.now()
+  })
+  for (const ev of ["requestfinished", "requestfailed"])
+    page.on(ev, (r) => {
+      if (!app(r)) return
+      s.inflight = Math.max(0, s.inflight - 1)
+      s.last = Date.now()
+    })
+  return page
+}
+/**
+ * 앱 요청 · 옮김이 조용해질 때까지 — 문서 전체를 재기(axe) 전에(tests/axe.mjs axeViolations · check:test-waits ㉒).
+ * 자동 제출 뒤 새로 받기(router.refresh)가 머리를 다시 그리는 동안 Next 스트리밍 메타데이터의 <title>이 잠깐 빠진다
+ * (https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata — 화면 결함이 아니라 재는 때).
+ * 그 틈에 잰 axe가 document-title로 빨강이었다(check:a11y 2026-11-28 · 12-03 → 03d6054 · 부품 시험 frame-3a 상태 success 게이트 a296a2a).
+ * 마지막 옮김 · 앱 요청 뒤 QUIET_MS 조용하고 걸린 앱 요청이 없을 때까지 · 최대 QUIET_MAX_MS. 이미 조용하면 곧바로 돌아온다(쉼이 아니다)
+ */
+export async function appQuiet(page) {
+  const s = trackApp(page).__kuiApp
+  const until = Date.now() + QUIET_MAX_MS
+  while (
+    Date.now() < until &&
+    (s.inflight > 0 || Date.now() - s.last < QUIET_MS)
+  )
+    await new Promise((r) => setTimeout(r, 50))
+}
 export function guardPage(page) {
   if (page.__kuiGuard) return page
   page.__kuiGuard = true
+  trackApp(page)
   const rawSize = page.setViewportSize.bind(page)
   page.setViewportSize = async (size) => {
     await rawSize(size)

@@ -1,29 +1,54 @@
-// 부품 시험 안에서 쓰는 axe — 공통 시험은 처음 그림만 보므로, 눌러야 나타나는 것(토스트 · 결과 자리 …)은 여기서 잰다
+// axe(WCAG 2.2 AA)의 하나뿐인 입구 — 부품 시험 · 열린 판(open-axe) · 시험기(check:a11y · check:common)가 모두 이것으로 잰다(check:test-waits ㉒)
+//   재기 전에 앱 요청 · 옮김이 조용해질 때까지 기다린다(tests/lib.mjs appQuiet) — 새로 받기 도중 <title>이 빈 문서를 재지 않게
+//   공통 시험은 처음 그림만 보므로, 눌러야 나타나는 것(토스트 · 결과 자리 …)은 부품 시험이 axe()로 잰다
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 
-const source = readFileSync(
+import { appQuiet } from "./lib.mjs"
+
+export const AXE_SOURCE = readFileSync(
   createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
   "utf8"
 )
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
+export const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
+
+/**
+ * 걸린 것 — [{ id, impact, help, n, target, why, nodes }](target · why는 첫 노드 · nodes는 앞 셋). rules를 주면 그 규칙만, 아니면 AXE_TAGS. root는 잴 곳(선택자 — 없으면 문서)
+ */
+export async function axeViolations(page, { rules, root } = {}) {
+  await appQuiet(page)
+  if (!(await page.evaluate(() => Boolean(window.axe))))
+    await page.addScriptTag({ content: AXE_SOURCE })
+  return page.evaluate(
+    ([tags, r, sel]) =>
+      window.axe
+        .run(
+          sel ?? document,
+          r
+            ? { runOnly: { type: "rule", values: r } }
+            : { runOnly: { type: "tag", values: tags } }
+        )
+        .then((x) =>
+          x.violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            help: v.help,
+            n: v.nodes.length,
+            nodes: v.nodes.slice(0, 3).map((n) => ({
+              target: n.target.join(" "),
+              why: n.failureSummary?.split("\n")[1]?.trim() ?? "",
+            })),
+            target: v.nodes[0].target.join(" "),
+            why: v.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? "",
+          }))
+        ),
+    [AXE_TAGS, rules ?? null, root ?? null]
+  )
+}
 
 /** 걸린 것의 글 — 없으면 빈 줄 */
 export async function axe(page, root) {
-  if (!(await page.evaluate(() => Boolean(window.axe))))
-    await page.addScriptTag({ content: source })
-  return page.evaluate(
-    ([tags, sel]) =>
-      window.axe
-        .run(sel ?? document, { runOnly: { type: "tag", values: tags } })
-        .then((r) =>
-          r.violations
-            .map(
-              (v) =>
-                `${v.id} ${v.nodes[0].target.join(" ")} ${v.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? ""}`
-            )
-            .join(" / ")
-        ),
-    [TAGS, root]
-  )
+  return (await axeViolations(page, { root }))
+    .map((v) => `${v.id} ${v.target} ${v.why}`)
+    .join(" / ")
 }

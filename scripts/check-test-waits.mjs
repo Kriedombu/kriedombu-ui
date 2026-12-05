@@ -63,6 +63,11 @@
 //      조립 비교 첫 바퀴(2026-12-04)에서 없는 주소로 가는 링크의 미리 받기가 닫히지 않아 렌더 재기 18회가 모두 60초를 넘겼고, 요약은 그것을 「위반 0」으로 셌다.
 //      근거: Playwright page.goto 「'networkidle' - DISCOURAGED … rely on web assertions to assess readiness instead」(https://playwright.dev/docs/api/class-page#page-goto).
 //      준비는 openReady(견본 앱) · 앱 무관 몫은 load → 글꼴 → 스트림 경계 드러남 → 쪽 조용함(assembly-trial/measure.mjs settledInPage)
+//   ㉒ (옮기는 도중의 문서를 axe로 잼) axe는 tests/axe.mjs axeViolations 하나로만 — 그 밖(시험 · 시험기)에서 axe.run( · axe-core/axe.min.js를 부르면 빨강.
+//      axeViolations는 재기 전에 appQuiet(앱 요청 · 옮김이 600ms 조용할 때까지)를 기다려야 하고, guardPage가 trackApp을 걸어야 한다(빠지면 빨강).
+//      자동 제출 뒤 새로 받기(router.refresh)가 머리를 다시 그리는 동안 Next 스트리밍 메타데이터의 <title>이 잠깐 빠진다 — 그 틈에 잰 axe가
+//      document-title로 빨강이었다(check:a11y 2026-11-28 · 12-03 → 03d6054에서 그 시험기만 고침 · 부품 시험 frame-3a 상태 success 게이트 a296a2a — 입구가 넷이라 셋이 남았던 꼴).
+//      근거: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -848,6 +853,50 @@ for (const file of gotoFiles) {
     )
   })
 }
+// ㉒ axe의 하나뿐인 입구 — tests/axe.mjs axeViolations(재기 전 appQuiet) · guardPage가 trackApp(머리글 ㉒)
+const AXE_ENTRY = path.resolve(
+  import.meta.dirname,
+  process.env.AXE_ENTRY ?? "../tests/axe.mjs"
+)
+let axeCallers = 0
+for (const file of gotoFiles) {
+  if (path.resolve(file) === AXE_ENTRY) continue
+  const rel = path.relative(process.cwd(), file)
+  const src = readFileSync(file, "utf8")
+  if (/\baxeViolations\(|\baxe\(|\bopenAxe\(/.test(src)) axeCallers++
+  // 줄을 나눈 꼴(window.axe↵.run()도 — 주석 줄을 지운 글 전체에서
+  const code = src
+    .split("\n")
+    .map((l) => (/^\s*(\/\/|\*)/.test(l) ? "" : l))
+    .join("\n")
+  for (const m of code.matchAll(
+    /\baxe\s*\.\s*run\s*\(|axe-core\/axe(\.min)?\.js/g
+  ))
+    bad.push(
+      `${rel}:${code.slice(0, m.index).split("\n").length} ㉒ axe를 날로 부름 — 옮기는 도중(새로 받기로 <title>이 빈 때)의 문서를 잰다(tests/axe.mjs axeViolations · axe로)`
+    )
+}
+{
+  const entry = existsSync(AXE_ENTRY) ? readFileSync(AXE_ENTRY, "utf8") : ""
+  const fn =
+    entry.match(
+      /export async function axeViolations\([^)]*\) \{[\s\S]*?\n\}/
+    )?.[0] ?? ""
+  const quietAt = fn.indexOf("await appQuiet(page)")
+  const runAt = fn.search(/\baxe\s*\.\s*run\s*\(/)
+  if (quietAt < 0 || runAt < 0 || quietAt > runAt)
+    bad.push(
+      `${path.relative(process.cwd(), AXE_ENTRY)} ㉒ axeViolations가 재기 전에 appQuiet(page)를 기다리지 않는다`
+    )
+  const gp =
+    readFileSync(LIB, "utf8").match(
+      /export function guardPage\(page\) \{[\s\S]*?\n\}/
+    )?.[0] ?? ""
+  if (!/\btrackApp\(page\)/.test(gp))
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 쪽을 연 뒤의 새로 받기를 appQuiet가 모른다`
+    )
+}
 // ⑲ · ⑳ 시험 쪽 감쌈 — 폭 바꾼 뒤 크기 멈춤 · 헛 waitForURL(머리글 ⑲ · ⑳)
 {
   const lib = readFileSync(LIB, "utf8")
@@ -966,5 +1015,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

@@ -1,6 +1,4 @@
 // 17 DateField — 명세 17의 시험 줄과 유즈케이스 UC-17 · 05 20-15 ~ 18
-import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
 
 import {
   DENSITIES,
@@ -13,13 +11,10 @@ import {
   otherIcuLiterals,
   spyLive,
 } from "../input-tools.mjs"
+import { axeViolations } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 import { settle } from "../overlay-lib.mjs"
 
-const axe = readFileSync(
-  createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
-  "utf8"
-)
 const segs = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-segment`)
 /** 칸에 보이는 글 */
@@ -526,28 +521,9 @@ export default {
           await t.open({ ...th, density })
           for (const id of ["ranged", "empty"]) {
             await open(t, id)
-            await t.page.evaluate(axe)
-            const v = await t.page.evaluate(() =>
-              window.axe
-                .run(document.querySelector(".kui-date-popover"), {
-                  runOnly: {
-                    type: "tag",
-                    values: [
-                      "wcag2a",
-                      "wcag2aa",
-                      "wcag21a",
-                      "wcag21aa",
-                      "wcag22aa",
-                    ],
-                  },
-                })
-                .then((x) =>
-                  x.violations.map(
-                    (y) =>
-                      `${y.id} ${y.nodes[0].target} ${y.nodes[0].failureSummary}`
-                  )
-                )
-            )
+            const v = (
+              await axeViolations(t.page, { root: ".kui-date-popover" })
+            ).map((y) => `${y.id} ${y.target} ${y.why}`)
             t.eq(v, [], `${th.theme}-${th.mode} ${density} ${id}`)
             await t.page.keyboard.press("Escape")
             await closed(t)

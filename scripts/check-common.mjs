@@ -4,7 +4,6 @@
 //  ⑥ 눌리는 자리 24 ⑦ 강제 색 · 움직임 줄이기에서 오류 0
 // 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
 import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
 import { chromium } from "playwright"
 
 import {
@@ -14,14 +13,12 @@ import {
   unitLimit,
 } from "./lib/line-timeout.mjs"
 import { startServer } from "./lib/server.mjs"
-import { openReady, setViewport } from "../tests/lib.mjs"
+import { axeViolations } from "../tests/axe.mjs"
+import { openReady, setViewport, trackApp } from "../tests/lib.mjs"
 
 /** 올림을 해 볼 한도 — 가려진 단추는 올릴 수 없어 넘기는 것이 정상이다(끝까지 기다리는 것이 통과의 길 · WAIT_MS가 아님) */
 const TRY_MS = 1500
 
-const require = createRequire(import.meta.url)
-const axe = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8")
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const [pi, pn] = (process.env.PART ?? "1/1").split("/").map(Number)
 const FAST = process.env.FAST === "1"
@@ -68,25 +65,12 @@ try {
 
   const runAxe = async (page, at, rules) => {
     axeRuns++
-    const v = await page.evaluate(
-      ([tags, r]) =>
-        window.axe
-          .run(
-            document,
-            r
-              ? { runOnly: { type: "rule", values: r } }
-              : { runOnly: { type: "tag", values: tags } }
-          )
-          .then((x) =>
-            x.violations.map((y) => [
-              y.id,
-              y.nodes.length,
-              y.nodes[0].target.join(" "),
-              y.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? "",
-            ])
-          ),
-      [TAGS, rules]
-    )
+    const v = (await axeViolations(page, { rules })).map((y) => [
+      y.id,
+      y.n,
+      y.target,
+      y.why,
+    ])
     for (const [id, n, t, why] of v)
       failures.push(`${at} — axe ${id} ×${n} ${t} ${why.slice(0, 160)}`)
   }
@@ -101,7 +85,8 @@ try {
           timezoneId: "Asia/Seoul",
         })
       )
-      const page = await ctx.newPage()
+      // 앱 요청 · 옮김 기록 — axe 전 조용함(appQuiet)이 읽는다
+      const page = trackApp(await ctx.newPage())
       const errors = []
       page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]))
       page.on(
@@ -116,7 +101,6 @@ try {
         failures.push(`${slug} — 응답 ${res?.status()}`)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(500)
-      await page.addScriptTag({ content: axe })
       const set = (theme, density) =>
         page.evaluate(
           ([t, d]) => {

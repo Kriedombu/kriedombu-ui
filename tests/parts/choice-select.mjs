@@ -1,14 +1,9 @@
 // 31 Select · SortMenu · 33 MultiSelect — 명세 10의 시험 줄과 유즈케이스
-import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
 
+import { axeViolations } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
-const axe = readFileSync(
-  createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
-  "utf8"
-)
 const DENS = [
   ["compact", 32, "14px"],
   ["regular", 40, "16px"],
@@ -228,15 +223,13 @@ const select = {
           /바이어를 선택해 주십시오/.test(await desc(t, trig("req"))),
           "이어짐"
         )
-        await t.page.addScriptTag({ content: axe })
-        const run = () =>
-          t.page.evaluate(() =>
-            window.axe
-              .run(document.querySelector('[data-testid="req"]'), {
-                runOnly: { type: "rule", values: ["aria-allowed-attr"] },
-              })
-              .then((x) => x.violations.length)
-          )
+        const run = async () =>
+          (
+            await axeViolations(t.page, {
+              root: '[data-testid="req"]',
+              rules: ["aria-allowed-attr"],
+            })
+          ).length
         t.eq(await run(), 0, "axe")
         // 잰 것: 단추에 aria-required를 붙이면 걸린다 — 그래서 이름에 넣는다(05 정-18)
         await t
