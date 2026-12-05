@@ -31,8 +31,8 @@ const box = (t, sel) =>
       const r = e.getBoundingClientRect()
       return { x: r.x, y: r.y, w: r.width, h: r.height }
     })
-// 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 꼴과 화살표 잉크 자리 — 잉크 왼쪽 = 그림 칸 왼쪽 + (꺾쇠 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24).
-//   edge = 잉크 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) · 규칙 4.7 「뒤로 자리」(결정 138 · 139)
+// 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 꼴과 자리 — box = 단추 상자 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) ·
+//   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (꺾쇠 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음)
 const backAt = (t, sel) =>
   t.page
     .locator(sel)
@@ -47,6 +47,7 @@ const backAt = (t, sel) =>
       const svg = e?.querySelector("svg")
       const path = svg?.querySelector("path")
       let edge = null
+      const box = e ? e.getBoundingClientRect().left - (line.left + pad) : null
       if (path) {
         // getBBox — 선 굵기를 뺀 기하(엔진마다 같음). getBoundingClientRect는 firefox가 선 일부를 넣어 1.3 갈렸다(2026-12-05)
         const s = svg.getBoundingClientRect().width / 24
@@ -60,6 +61,7 @@ const backAt = (t, sel) =>
         iconOnly: e?.hasAttribute("data-icon-only") ?? null,
         name: e?.getAttribute("aria-label") ?? e?.textContent.trim(),
         first: b.firstElementChild?.contains(e) ?? false,
+        box,
         edge,
       }
     })
@@ -211,7 +213,7 @@ const listPage = {
 const detailPage = {
   slug: "detail-page",
   tests: {
-    "detail-page 뒤로 — 83 PageHead: 화살표 + 글 · 제목 앞 · 화살표 잉크는 본문 시작 끝선(1280 같은 줄 · 360 제목 위 · 결정 138)":
+    "detail-page 뒤로 — 83 PageHead: 화살표 + 글 · 제목 앞 · 단추 상자는 본문 시작 끝선 · 당기지 않음(1280 같은 줄 · 360 제목 위 · 결정 146)":
       async (t) => {
         const head = '[data-testid="dp-320"] [data-slot="page-head"]'
         for (const width of [1280, 360]) {
@@ -221,11 +223,10 @@ const detailPage = {
           t.eq(b.shown, 1, `${width} 보이는 뒤로 하나`)
           t.eq(b.iconOnly, false, `${width} 화살표 + 글`)
           t.ok(b.first, `${width} 제목 앞`)
-          t.near(
-            b.edge,
-            0,
-            1,
-            `${width} 화살표 잉크가 본문 시작 끝선(${b.edge})`
+          t.near(b.box, 0, 0.5, `${width} 단추 상자가 본문 시작 끝선(${b.box})`)
+          t.ok(
+            b.edge > 4,
+            `${width} 화살표 잉크는 끝선 안쪽 — 당기지 않음(${b.edge})`
           )
         }
       },
@@ -468,7 +469,7 @@ const documentPage = {
           })
         t.ok(title, "긴 제목 한 줄")
       },
-    "document-page 뒤로 — 앱 바 꼴: 같은 줄 맨 앞 · 틀 480 이상은 화살표 + 글, 좁으면 화살표만(이름 · 풍선 그대로) · 화살표는 시작 끝선(결정 139)":
+    "document-page 뒤로 — 앱 바 꼴: 같은 줄 맨 앞 · 틀 480 이상은 화살표 + 글, 좁으면 화살표만(이름 · 풍선 그대로) · 단추 상자는 시작 끝선 · 당기지 않음(결정 139 · 146)":
       async (t) => {
         const back = (sel) => backAt(t, sel)
         const bar = '[data-testid="doc-full"] [data-slot="document-bar"]'
@@ -478,7 +479,8 @@ const documentPage = {
         t.eq(wide.shown, 1, "넓음 — 보이는 뒤로 하나")
         t.eq(wide.iconOnly, false, "넓음 — 화살표 + 글")
         t.ok(wide.first, "넓음 — 줄 맨 앞")
-        t.near(wide.edge, 0, 1, `넓음 — 화살표 잉크가 시작 끝선(${wide.edge})`)
+        t.near(wide.box, 0, 0.5, `넓음 — 단추 상자가 시작 끝선(${wide.box})`)
+        t.ok(wide.edge > 4, `넓음 — 화살표 잉크는 끝선 안쪽(${wide.edge})`)
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open()
         const narrow = await back(bar)
@@ -487,11 +489,12 @@ const documentPage = {
         t.eq(narrow.name, wide.name, "좁음 — 이름은 글 그대로")
         t.ok(narrow.first, "좁음 — 줄 맨 앞")
         t.near(
-          narrow.edge,
+          narrow.box,
           0,
-          1,
-          `좁음 — 화살표 잉크가 시작 끝선(${narrow.edge})`
+          0.5,
+          `좁음 — 단추 상자가 시작 끝선(${narrow.box})`
         )
+        t.ok(narrow.edge > 4, `좁음 — 화살표 잉크는 끝선 안쪽(${narrow.edge})`)
         // 화살표만 꼴은 풍선이 이름을 보인다(규칙 3)
         await t.page
           .locator(`${bar} [data-slot="back-button"][data-icon-only]`)
