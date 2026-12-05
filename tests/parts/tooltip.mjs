@@ -228,22 +228,24 @@ export default [
           await hydrated(t, '[data-testid="long"]')
           await keyFocus(t, "long")
           await tipShown(t)
-          await t.page
-            .locator(TIP)
-            .evaluate((el) => el.setAttribute("data-before-scroll", ""))
-          const moved = await t.page.evaluate(() => {
-            const y = scrollY
-            const room =
-              document.documentElement.scrollHeight - innerHeight - scrollY
-            window.scrollBy(0, room > 10 ? 10 : -10)
-            return scrollY !== y
-          })
+          // 스크롤 사건이 처리될 때까지 — 닫기 · 다시 열기(두 틀)는 그 뒤. 부하에서는 닫기가 그려지기 전에 다시 열기가 와
+          // React가 한 번에 처리해 요소가 그대로 남을 수 있다(스팀덱 firefox 1/60) — 「새 요소」가 아니라 「떠 있음」을 잰다
+          const moved = await t.page.evaluate(
+            () =>
+              new Promise((done) => {
+                const y = scrollY
+                addEventListener("scroll", () => done(scrollY !== y), {
+                  once: true,
+                })
+                const room =
+                  document.documentElement.scrollHeight - innerHeight - scrollY
+                window.scrollBy(0, room > 10 ? 10 : -10)
+              })
+          )
           t.ok(moved, "문서가 굴렀음")
-          // 스크롤 앞의 풍선이 아닌 새 풍선 — 닫힌 채 남으면 오지 않는다
-          await t.page
-            .locator(`${TIP}:not([data-before-scroll])`)
-            .waitFor({ timeout: WAIT_MS })
-          await t.still(TIP)
+          // 다시 여는 일은 스크롤 뒤 두 틀 — 넉넉히 돌린 뒤 떠 있어야 한다(옛 꼴은 닫힌 채)
+          await t.frames(6)
+          await tipShown(t)
           t.eq(await focus(t), "long", "초점은 그대로")
           const a = await t.box("@long")
           const p = await t.box(TIP)
