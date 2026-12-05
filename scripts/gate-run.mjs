@@ -26,14 +26,14 @@ import path from "node:path"
 
 const REPO = path.resolve(import.meta.dirname, "..")
 
-/** 게이트 단계 — package.json "gate"의 `pnpm <이름>` 줄 */
-export function gateStages(pkg = readPkg()) {
-  return pkg.scripts.gate
+/** 게이트 단계 — package.json "gate"(또는 key — "gate:fast")의 `pnpm <이름>` 줄 */
+export function gateStages(pkg = readPkg(), key = "gate") {
+  return pkg.scripts[key]
     .split("&&")
     .map((x) => x.trim())
     .map((x) => {
       const m = x.match(/^pnpm (\S+)$/)
-      if (!m) throw new Error(`gate의 「${x}」 — pnpm <이름> 꼴이 아니다`)
+      if (!m) throw new Error(`${key}의 「${x}」 — pnpm <이름> 꼴이 아니다`)
       return m[1]
     })
 }

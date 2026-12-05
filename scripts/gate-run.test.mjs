@@ -20,6 +20,23 @@ test("단계 = package.json gate 그대로(all)", () => {
   assert.ok(stages.length >= 40)
 })
 
+// 커밋 전 검사(gate:fast) = 게이트의 정적 단계(build:review 앞) 전부 — 사람 승인을 기다리는 것만 뺌.
+// 정적 검사가 게이트에만 있으면 커밋 전에 돌지 않아 두 시간 한 바퀴 뒤에야 걸린다(8eda2b7 check:checklist · ae6ca8c check:terms — 결정 140)
+const NOT_FAST = {
+  "check:part-tables":
+    "그림 기준 조각 — 사람이 visual:approve하기 전까지 빨강(새 조각이 있는 동안 커밋을 막지 않게)",
+}
+test("gate:fast = 게이트 정적 단계 − 사람 승인 대기(NOT_FAST)", () => {
+  const first = stages.indexOf("build:review")
+  const want = stages.slice(0, first).filter((s) => !(s in NOT_FAST))
+  assert.deepEqual(gateStages(undefined, "gate:fast"), want)
+  for (const s of Object.keys(NOT_FAST))
+    assert.ok(
+      stages.slice(0, first).includes(s),
+      `NOT_FAST ${s} — 게이트 정적 단계에 없음`
+    )
+})
+
 test("mac ∪ deck = all — 단계마다 엔진을 합치면 세 엔진 · 겹침 없음", () => {
   const mac = plan("mac")
   const deck = plan("deck")
