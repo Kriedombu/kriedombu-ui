@@ -3,7 +3,7 @@
   "name": "DetailPage",
   "path": "dist/templates/DetailPage.d.ts",
   "import": "import { DetailPage } from \"kriedombu-ui\"",
-  "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+  "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(상태 · 웹은 상위 링크) · 행동 · 알림 · 본문 + 옆칸",
   "avoid": "입력 · 제출이 주인 화면은 FormPage",
   "description": "상세 틀 — 머리 · 알림 아래 본문과 옆칸. 칸은 줄 높이까지 늘어나 안의 판이 따라올(sticky) 자리를 가진다",
   "jsDocTags": {},
@@ -25,7 +25,7 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 뒤로(back) · 상태(badge tone · label) · 보조 줄(meta)"
+      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label) · 보조 줄(meta)"
     },
     "primaryAction": {
       "required": false,

@@ -46,6 +46,22 @@ export default function OverviewPageDemo() {
           <Skeleton shape="box" />
         </OverviewPage>
       </Section>
+      <Section
+        id="parent"
+        title="상위 링크(parentLink) — 제목 위 자기 줄 · 제목은 본문 시작선 그대로"
+        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단바 현재 위치가 맡아 넘기지 않음"
+      >
+        <OverviewPage
+          data-testid="op-parent"
+          header={{
+            title: "내 계정",
+            parentLink: { href: "/parts/overview-page?at=home", label: "홈" },
+            description: "주문 · 배송지 · 알림 설정",
+          }}
+        >
+          <InfoPanel title="최근 주문" />
+        </OverviewPage>
+      </Section>
       <Section id="full" title="폭 full(어드민 본문)">
         <OverviewPage
           data-testid="op-full"

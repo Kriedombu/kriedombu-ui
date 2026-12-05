@@ -67,6 +67,25 @@ export default function ListPageDemo() {
           <Skeleton lines={4} />
         </ListPage>
       </Section>
+      <Section
+        id="parent"
+        title="상위 링크(parentLink) — 제목 위 자기 줄 · 제목은 본문 시작선 그대로"
+        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단바 현재 위치가 맡아 넘기지 않음"
+      >
+        <ListPage
+          data-testid="lp-parent"
+          header={{
+            title: "주문 내역",
+            parentLink: {
+              href: "/parts/list-page?at=account",
+              label: "내 계정",
+            },
+            meta: "전체 3건",
+          }}
+        >
+          <Rows />
+        </ListPage>
+      </Section>
       <Section id="long" title="긴 제목 — 한글 60자">
         <ListPage data-testid="lp-long" header={{ title: KO60 }}>
           <Rows />

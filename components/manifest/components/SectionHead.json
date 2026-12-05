@@ -3,7 +3,7 @@
   "name": "SectionHead",
   "path": "dist/text/PageHead.d.ts",
   "import": "import { SectionHead } from \"kriedombu-ui\"",
-  "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+  "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
   "avoid": "패널 안 제목만이면 Panel title",
   "description": "",
   "jsDocTags": {},

@@ -2696,6 +2696,7 @@ x-kui:
         originalName: { type: "{ text: string; lang: string }", required: false }
         description: { type: "ReactNode", required: false }
         meta: { type: "ReactNode", required: false }
+        parentLink: { type: "{ href: string; label: string }", required: false }
         back: { type: "{ href: string; label?: string }", required: false }
         actions: { type: "ReactNode", required: false }
     Pagination:
@@ -3191,9 +3192,10 @@ x-kui:
     SetCrumb:
       entry: "."
       source: "components/nav/Breadcrumb.tsx"
-      props: "{ label: string }"
+      props: "{ label: string parentHref?: string }"
       attributes:
         label: { type: "string", required: true }
+        parentHref: { type: "string", required: false }
     Shell:
       entry: "."
       source: "components/nav/TopNav.tsx"

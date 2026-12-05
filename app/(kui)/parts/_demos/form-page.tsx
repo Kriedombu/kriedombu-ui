@@ -23,7 +23,7 @@ const page = {
   header: {
     title: "상품 등록",
     description: "새 상품을 등록합니다.",
-    back: { href: "/parts/form-page?from=list", label: "대시보드" },
+    parentLink: { href: "/parts/form-page?from=list", label: "상품 목록" },
   },
   secondaryActions: [{ label: "취소", href: "/parts/form-page?at=cancel" }],
   primaryAction: { label: "저장", type: "submit" },

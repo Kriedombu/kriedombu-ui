@@ -261,7 +261,6 @@ export function CreateForm({
     header: {
       title: c.title,
       description: c.description,
-      back: { href: "/screens/admin", label: c.back },
     },
     secondaryActions: [{ label: c.cancel, href: "/screens/admin" }],
     primaryAction: {

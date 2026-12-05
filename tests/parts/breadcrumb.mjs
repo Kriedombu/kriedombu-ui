@@ -237,6 +237,37 @@ export default {
         await t.$("@toggle2").click()
         await setLast(t, "상세")
       },
+    "SetCrumb parentHref — 바로 위 칸 주소만 바뀜(첫 칸 · 마지막 칸 링크 없음 그대로) · 떼면 원래 주소":
+      async (t) => {
+        await t.open()
+        const hrefs = () =>
+          t.page.$$eval('[data-testid="set"] li', (lis) =>
+            lis.map((li) => li.querySelector("a")?.getAttribute("href") ?? null)
+          )
+        t.eq(
+          await hrefs(),
+          ["/parts/breadcrumb?at=home", "/parts/breadcrumb?at=list", null],
+          "처음"
+        )
+        await t.$("@toggle2").click()
+        await setLast(t, "B-034 바른유통")
+        t.eq(
+          await hrefs(),
+          [
+            "/parts/breadcrumb?at=home",
+            "/parts/breadcrumb?at=list&page=3",
+            null,
+          ],
+          "붙인 뒤"
+        )
+        await t.$("@toggle2").click()
+        await setLast(t, "상세")
+        t.eq(
+          await hrefs(),
+          ["/parts/breadcrumb?at=home", "/parts/breadcrumb?at=list", null],
+          "뗀 뒤"
+        )
+      },
     "서버 첫 그림과 붙은 뒤가 같음(하이드레이션 경고 0)": async (t) => {
       const res = await t.page.request.get(`${t.base}/parts/breadcrumb`)
       const html = await res.text()

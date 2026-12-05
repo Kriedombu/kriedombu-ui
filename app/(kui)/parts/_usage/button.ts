@@ -184,8 +184,9 @@ import { ToggleButton } from "kriedombu-ui"
 <PrintButton />`,
   },
   "back-button": {
-    when: "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
-    avoid: "목록으로 가는 글 줄은 Breadcrumb · 실행 취소는 UndoList",
+    when: "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
+    avoid:
+      "현재 위치가 있는 셸(AdminFrame)의 머리 뒤로는 두지 않음(상단바 Breadcrumb · SetCrumb parentHref) · 실행 취소는 UndoList",
     props: [
       { name: "href", of: "BackButton", note: "돌아갈 주소(목록 쿼리 그대로)" },
       {

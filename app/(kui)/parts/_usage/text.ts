@@ -3,11 +3,15 @@ import type { Usage } from "../usage.ts"
 
 export const TEXT: Record<string, Usage> = {
   "page-head": {
-    when: "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+    when: "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
     avoid: "패널 안 제목만이면 Panel title",
     props: [
       { name: "title", of: "PageHead", note: "화면 제목(h1)" },
-      { name: "back", of: "PageHead", note: "{ href, label? } — 앞 목록으로" },
+      {
+        name: "parentLink",
+        of: "PageHead",
+        note: "{ href, label } — 제목 위 자기 줄 상위 화면 링크(현재 위치가 없는 웹 셸만 · 옛 back)",
+      },
       { name: "badge", of: "PageHead", note: "제목 옆 상태" },
       { name: "actions", of: "PageHead", note: "오른쪽 동작" },
       { name: "action", of: "SectionHead", note: "섹션 제목 오른쪽 동작" },
@@ -16,7 +20,7 @@ export const TEXT: Record<string, Usage> = {
 
 <PageHead
   title="주문 상세"
-  back={{ href: "/orders" }}
+  parentLink={{ href: "/orders", label: "주문 목록" }}
   badge={<StatusBadge tone="info">배송 중</StatusBadge>}
   actions={<Button variant="outline">인쇄</Button>}
 />`,

@@ -73,7 +73,7 @@ export function actionsOf({
   )
 }
 
-/** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(뒤로 · 제목 · 상태 · 설명 · 번호 · 행동) */
+/** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동) */
 export function HeadSlot({
   header,
   actions,
@@ -93,7 +93,8 @@ export function HeadSlot({
       title={header.title}
       description={header.description}
       meta={header.meta}
-      back={header.back}
+      parentLink={header.parentLink}
+      back={header.parentLink ? undefined : header.back}
       badge={
         header.badge ? (
           <StatusBadge tone={header.badge.tone}>

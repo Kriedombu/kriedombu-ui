@@ -168,6 +168,30 @@ const CASES = [
     ],
   ],
   [
+    "상위 이동 — 머리 상위 링크만이면 통과(웹 셸 · 규칙 4.7 · 결정 147)",
+    doc(
+      `<div data-slot="page-head"><div data-slot="page-parent"><a href="/l">목록</a></div><h1>상세</h1></div>${PANEL()}`
+    ),
+    [],
+  ],
+  [
+    "상위 이동 — 현재 위치 + 문서 틀 앱 바 뒤로는 통과(작업 화면의 따로 된 이동)",
+    doc(
+      `<nav data-slot="breadcrumb"><a href="/">홈</a></nav><div data-slot="document-bar"><a data-slot="document-back" href="/l">뒤로</a></div>${PANEL()}`
+    ),
+    [],
+  ],
+  [
+    "상위 이동 둘 — 현재 위치 + 머리 상위 링크(숨은 현재 위치는 셈하지 않음)",
+    doc(
+      `<nav data-slot="breadcrumb"><a href="/">홈</a></nav><nav data-slot="breadcrumb" hidden><a href="/">홈</a></nav>` +
+        `<div data-slot="page-head"><div data-slot="page-parent"><a href="/l">목록</a></div><h1>상세</h1></div>${PANEL()}`
+    ),
+    [
+      /상위 이동 둘 — 현재 위치\(Breadcrumb 1\)와 머리 상위 링크\(parentLink 1\)/,
+    ],
+  ],
+  [
     "글꼴을 불러오지 못함",
     doc(PANEL(), css("/없는-글꼴.woff2")),
     [/글꼴 pretendard을 불러오지 않았습니다/],

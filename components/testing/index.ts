@@ -5,6 +5,8 @@
 //   ③ 모서리 값 하나 — 표면(kui 표면 · 손 카드)의 계산된 모서리 값이 한 가지
 //   ④ 글꼴 — Pretendard가 실제로 불러와졌는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
 //   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
+//   ⑥ 상위 이동 하나 — 보이는 현재 위치(breadcrumb)와 머리 상위 링크(page-parent)가 한 쪽에 함께 있으면 위반(규칙 4.7 · 결정 147 ·
+//      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 틀 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
@@ -39,6 +41,8 @@ export type RenderReport = {
   font: { loaded: string[]; body: string } | null
   /** 자리 규칙을 어긴 곳 「부품 — 까닭」 */
   placement: string[]
+  /** 보이는 상위 이동 — 현재 위치(breadcrumb) 수 · 머리 상위 링크(page-parent) 수 */
+  upward: { breadcrumb: number; parent: number }
 }
 
 type Arg = {
@@ -264,6 +268,20 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     violations.push(
       `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`
     )
+
+  // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘
+  const upward = {
+    breadcrumb: [
+      ...document.querySelectorAll('[data-slot="breadcrumb"]'),
+    ].filter(shown).length,
+    parent: [...document.querySelectorAll('[data-slot="page-parent"]')].filter(
+      shown
+    ).length,
+  }
+  if (upward.breadcrumb && upward.parent)
+    violations.push(
+      `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`
+    )
   return {
     violations,
     surfaces: surfaces.length,
@@ -272,6 +290,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     radii,
     font,
     placement,
+    upward,
   }
 }
 

@@ -5,7 +5,7 @@ import { axe } from "../axe.mjs"
 export default {
   slug: "page-head",
   tests: {
-    "다 있는 머리 — 한 줄에 뒤로 · 제목 + 배지 · 행동 · 제목 --t 700 · 배지 사이 12 · 보조 --x":
+    "다 있는 머리 — 상위 링크는 제목 위 자기 줄 · 제목 + 배지 · 행동 한 줄 · 제목 --t 700 · 배지 사이 12 · 보조 --x · 링크 아래 = 8 + (12 − 제목 반 여백)":
       async (t) => {
         for (const [d, fs] of [
           ["compact", "20px"],
@@ -29,12 +29,23 @@ export default {
             "12px",
             "배지 사이"
           )
-          const back = await t.rect(
-            '[data-testid="full"] [data-slot="back-button"]'
+          const head = await t.rect("@full")
+          const row = await t.rect(
+            '[data-testid="full"] [data-slot="page-parent"]'
           )
+          const link = await t.rect(
+            '[data-testid="full"] [data-slot="page-parent"] a'
+          )
+          const text = await t.rect('[data-testid="full"] .kui-page-text')
           const title = await t.rect(h)
           const act = await t.rect('[data-testid="full"] .kui-page-actions')
-          t.ok(back.right <= title.x && title.right <= act.x, "한 줄 차례")
+          t.near(link.x, head.x, 0.5, `${d} 링크 상자 = 시작선`)
+          t.near(text.x, head.x, 0.5, `${d} 제목 자리 = 시작선`)
+          t.ok(row.bottom <= text.y, `${d} 링크 줄이 제목 위`)
+          t.ok(title.right <= act.x, `${d} 제목 · 행동 한 줄 차례`)
+          // 제목 줄 높이의 반 여백(compact 4 · regular 3 · roomy 4)을 빼 밀도가 바뀌어도 잉크 사이가 같다(결정 147 — 잉크 22–24)
+          const half = { compact: 4, regular: 3, roomy: 4 }[d]
+          t.near(text.y - link.bottom, 8 + 12 - half, 0.5, `${d} 링크 아래`)
         }
       },
     "읽기 — h1이 머리에 하나 · 배지는 제목 다음 · 다른 언어 이름은 그 lang":
@@ -99,13 +110,13 @@ export default {
         } else t.ok(box.w < 300, `${w} 글 길이 ${box.w}`)
       }
     },
-    "빈 것 없음 — badge · meta · actions가 없으면 빈 칸 · 여분 사이 없음 · back 없으면 제목이 왼쪽 끝":
+    "빈 것 없음 — badge · meta · actions가 없으면 빈 칸 · 여분 사이 없음 · 상위 링크 없으면 그 줄도 없고 제목이 왼쪽 끝":
       async (t) => {
         await t.open()
         t.eq(
           await t.page
             .locator(
-              '[data-testid="min"] .kui-page-actions, [data-testid="min"] .kui-page-badge, [data-testid="min"] .kui-page-back'
+              '[data-testid="min"] .kui-page-actions, [data-testid="min"] .kui-page-badge, [data-testid="min"] [data-slot="page-parent"]'
             )
             .count(),
           0,
@@ -132,9 +143,9 @@ export default {
           "어절"
         )
       },
-    "키보드 — 뒤로 → 행동 순서(보이는 순서)": async (t) => {
+    "키보드 — 상위 링크 → 행동 순서(보이는 순서)": async (t) => {
       await t.open()
-      await t.$('[data-testid="full"] [data-slot="back-button"]').focus()
+      await t.$('[data-testid="full"] [data-slot="page-parent"] a').focus()
       await t.page.keyboard.press(t.engine === "webkit" ? "Alt+Tab" : "Tab")
       t.eq(
         await t.page.evaluate(() => document.activeElement?.textContent),
@@ -170,16 +181,18 @@ export default {
           )
         }
       },
-    "인쇄 — 뒤로와 행동이 사라지고 제목 · 배지 · 보조 줄은 남음": async (t) => {
+    "인쇄 — 상위 링크와 행동이 사라지고 제목 · 배지 · 보조 줄은 남음": async (
+      t
+    ) => {
       await t.open()
       await t.page.emulateMedia({ media: "print" })
       t.eq(
         await t.css(
-          '[data-testid="full"] [data-slot="back-button"]',
+          '[data-testid="full"] [data-slot="page-parent"]',
           "display"
         ),
         "none",
-        "뒤로"
+        "상위 링크"
       )
       t.eq(
         await t.css('[data-testid="full"] .kui-page-actions', "display"),
@@ -189,6 +202,36 @@ export default {
       t.ok(await t.$('[data-testid="full"] h1').isVisible(), "제목")
       t.ok(await t.$("@badge").isVisible(), "배지")
     },
+    "상위 링크 — 링크 하나 · 이름 = 상위 화면 이름(화살표는 숨은 그림) · 누르는 상자 24×24 이상 · 옛 back도 같은 자리":
+      async (t) => {
+        await t.open()
+        const a = t.page.locator(
+          '[data-testid="full"] [data-slot="page-parent"] a'
+        )
+        t.eq(await a.count(), 1, "링크 하나")
+        await t.page
+          .getByRole("link", { name: "주문 목록", exact: true })
+          .first()
+          .waitFor()
+        const r = await t.rect(
+          '[data-testid="full"] [data-slot="page-parent"] a'
+        )
+        t.ok(r.w >= 24 && r.h >= 24, `누르는 상자 ${r.w}×${r.h}`)
+        t.eq(
+          await t.page
+            .locator('[data-testid="full"] [data-slot="page-parent"] svg')
+            .getAttribute("aria-hidden"),
+          "true",
+          "화살표 숨음"
+        )
+        t.eq(
+          await t.page
+            .locator('[data-testid="old-back"] [data-slot="page-parent"] a')
+            .count(),
+          1,
+          "옛 back"
+        )
+      },
     "axe — 네 테마": async (t) => {
       if (t.engine !== "chromium") return
       for (const theme of ["web", "admin"])

@@ -294,7 +294,7 @@
       "id": "back-button",
       "name": "BackButton",
       "import": "import { BackButton } from \"kriedombu-ui\"",
-      "summary": "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
       "layer": "원자",
       "manifest": "dist/manifest/components/BackButton.json"
     },
@@ -606,7 +606,7 @@
       "id": "detail-page",
       "name": "DetailPage",
       "import": "import { DetailPage } from \"kriedombu-ui\"",
-      "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+      "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(상태 · 웹은 상위 링크) · 행동 · 알림 · 본문 + 옆칸",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/DetailPage.json"
     },
@@ -1166,7 +1166,7 @@
       "id": "page-head",
       "name": "PageHead",
       "import": "import { PageHead } from \"kriedombu-ui\"",
-      "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+      "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
       "layer": "분자",
       "manifest": "dist/manifest/components/PageHead.json"
     },
@@ -1326,7 +1326,7 @@
       "id": "retry-button",
       "name": "RetryButton",
       "import": "import { RetryButton } from \"kriedombu-ui\"",
-      "summary": "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
       "layer": "원자",
       "manifest": "dist/manifest/components/RetryButton.json"
     },
@@ -1398,7 +1398,7 @@
       "id": "section-head",
       "name": "SectionHead",
       "import": "import { SectionHead } from \"kriedombu-ui\"",
-      "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+      "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
       "layer": "분자",
       "manifest": "dist/manifest/components/SectionHead.json"
     },

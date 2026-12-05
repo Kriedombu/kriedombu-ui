@@ -1,5 +1,7 @@
 // 83 제목 · 구역 머리(명세 60의 83 · 05 60·70-1) — 화면의 h1 줄과 판 · 구역의 h2 · h3 줄. 글은 모두 앱이 넣는다
-// 부모 480 이하에서 행동 자리가 한 줄 같은 폭 칸이 되어 꽉 찬다. 인쇄에서 뒤로 · 행동 자리는 빠진다
+// 부모 480 이하에서 행동 자리가 한 줄 같은 폭 칸이 되어 꽉 찬다. 인쇄에서 상위 링크 · 행동 자리는 빠진다
+// 상위 링크(parentLink)는 제목의 앞 행동이 아니라 따로 선 이동 — 제목 위 자기 줄 · 글 링크 꼴(화살표 잉크가 제목 시작선).
+//   제목은 상위 링크가 있든 없든 내용 시작선에서 시작한다(결정 147 · Primer PageHeader ParentLink · GOV.UK back link · Polaris s-page breadcrumb-actions)
 // 원본: 어드민 kit/page-head.tsx:15-63 · products/_components/product-form.tsx:229-254 · orders/_components/order-detail.tsx:160-218,
 //       웹 components/home/home-sections.tsx:27-52 · 견본 되살림-D.jsx:227 · 견본.jsx:182 · 부품.css:424-425
 import type { ReactNode } from "react"
@@ -23,7 +25,9 @@ export type PageHeadProps = DomProps & {
   description?: ReactNode
   /** 번호와 날짜(숫자 폭 고정) */
   meta?: ReactNode
-  /** 앞의 「뒤로」(9 BackButton) */
+  /** 상위 화면 링크 — 제목 위 자기 줄(9 BackButton 글 링크 꼴). label은 상위 화면 이름 */
+  parentLink?: { href: string; label: string }
+  /** @deprecated parentLink로 — 같은 자리에 그린다. v0.5에서 걷는다 */
   back?: { href: string; label?: string }
   /** 오른쪽 단추 */
   actions?: ReactNode
@@ -37,17 +41,23 @@ export function PageHead({
   originalName,
   description,
   meta,
+  parentLink,
   back,
   actions,
   ...rest
 }: PageHeadProps) {
   const H = `h${level}` as const
+  const parent = parentLink ?? back
   return (
     <div {...domProps(rest, "page-head")} className="kui-page-head">
-      {back && (
-        <span className="kui-page-back">
-          <BackButton href={back.href} label={back.label} />
-        </span>
+      {parent && (
+        <div
+          className="kui-page-parent"
+          data-slot="page-parent"
+          data-print-hide=""
+        >
+          <BackButton variant="link" href={parent.href} label={parent.label} />
+        </div>
       )}
       <div className="kui-page-text">
         {overline != null && <p className="kui-page-overline">{overline}</p>}

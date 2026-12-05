@@ -9,8 +9,11 @@ import type { StatusTone } from "../status/StatusBadge.tsx"
 /** 페이지 폭 — page 1200 · wide 880 · full 없음(Container 크기 · 좌우 --gut 안) */
 export type PageWidth = "page" | "wide" | "full"
 
-/** 머리 앞 「뒤로」 */
+/** 문서 틀(DocumentPage) 앱 바 맨 앞 「뒤로」 */
 export type PageBack = { href: string; label?: string }
+
+/** 내용 페이지 머리의 상위 화면 링크 — 제목 위 자기 줄(규칙 4.7 「뒤로 자리」 · 결정 147). label은 상위 화면 이름(「주문 목록」) */
+export type PageParentLink = { href: string; label: string }
 
 /** 화면 머리(h1 줄) — 글은 자료로만. 보이는 머리가 없는 상태(불러오는 중 · 오류)는 isHidden(읽는 프로그램만 읽는 h1) */
 export type PageHeader = {
@@ -23,6 +26,9 @@ export type PageHeader = {
   meta?: string
   /** 제목 옆 상태 표시 */
   badge?: { tone: StatusTone; label: string }
+  /** 상위 화면 링크 — 제목 위 자기 줄. 위 막대 브레드크럼이 있는 셸(AdminFrame)에서는 넘기지 않는다(상위 이동은 하나 — 렌더 검사) */
+  parentLink?: PageParentLink
+  /** @deprecated parentLink로 — 같은 자리(제목 위 자기 줄)에 그린다. v0.5에서 걷는다 */
   back?: PageBack
 }
 

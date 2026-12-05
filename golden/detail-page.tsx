@@ -1,5 +1,6 @@
 // 황금 페이지 · 상세 틀 DetailPage(D10 ⑤) — 한 객체를 보고 그 객체에 행동하는 화면(주문 상세). 셸은 AdminFrame(admin-frame.tsx)
-// 영역: 머리(뒤로 · 제목 · 상태) → 행동 줄(보조 → 주) → 알림 → 본문 + 옆칸. 행동은 자료로만 받고 버튼은 틀이 그린다
+// 영역: 머리(제목 · 상태) → 행동 줄(보조 → 주) → 알림 → 본문 + 옆칸. 행동은 자료로만 받고 버튼은 틀이 그린다
+// 상위 이동은 AdminFrame 상단바 현재 위치 하나 — 머리에 parentLink를 넘기지 않는다(규칙 4.7 · 결정 147 · 렌더 검사 「상위 이동 둘」)
 // 본문의 판(Panel) 안에는 평평한 배치(DetailList · DataTable)만 — 표면 안 표면은 렌더 검사가 잡는다
 import {
   ActivityPanel,
@@ -35,7 +36,6 @@ export default function OrderDetailPage() {
         title: "OR-3006",
         meta: "주문 2026-11-28 · 나란상사",
         badge: { tone: "warning", label: "승인 대기" },
-        back: { href: "/golden/overview-page", label: "대시보드" },
       }}
       secondaryActions={[{ print: true }]}
       primaryAction={{ label: "출고 등록", href: "/golden/document-page" }}

@@ -45,6 +45,11 @@ export const NAV: Record<string, Usage> = {
         of: "SetCrumb",
         note: "화면이 상단바(bar) 마지막 칸 글을 알릴 때",
       },
+      {
+        name: "parentHref",
+        of: "SetCrumb",
+        note: "바로 위 칸(상위 화면) 주소 — 온 목록의 조건을 되살릴 때",
+      },
     ],
     code: `import { Breadcrumb } from "kriedombu-ui"
 

@@ -92,7 +92,13 @@ export default function BreadcrumbDemo() {
           />
         </div>
         {crumb && <SetCrumb label="A-012 한빛식품" />}
-        {crumb2 && <SetCrumb label="B-034 바른유통" />}
+        {/* 둘째는 바로 위 칸 주소도 — 온 목록의 조건(쪽 · 거름)을 되살림 */}
+        {crumb2 && (
+          <SetCrumb
+            label="B-034 바른유통"
+            parentHref="/parts/breadcrumb?at=list&page=3"
+          />
+        )}
         <div className="demo-row">
           <Button
             variant="outline"

@@ -26,7 +26,10 @@ export default function PageHeadDemo() {
         <PageHead
           data-testid="full"
           title="OR-1124-03 주문"
-          back={{ href: "/parts/page-head?from=list", label: "주문 목록" }}
+          parentLink={{
+            href: "/parts/page-head?from=list",
+            label: "주문 목록",
+          }}
           overline="주문 관리"
           badge={
             <>
@@ -45,6 +48,13 @@ export default function PageHeadDemo() {
       <Section id="level" title="제목 단계만 바꿈(크기 그대로)">
         <PageHead data-testid="lvl2" level={2} title="거래처 관리" />
         <PageHead data-testid="min" level={2} title="빈 칸 없는 머리" />
+        {/* 옛 이름 back(v0.5에서 걷음)도 같은 자리 — 상위 링크 줄 */}
+        <PageHead
+          data-testid="old-back"
+          level={2}
+          title="옛 back 이름"
+          back={{ href: "/parts/page-head?from=old", label: "목록" }}
+        />
       </Section>
       <Section id="narrow" title="부모 479 · 480 · 481">
         <div className="demo-scroll" data-scroll-x="">

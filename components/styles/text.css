@@ -30,12 +30,17 @@
     gap: var(--kui-space-2) var(--kui-space-4);
     min-width: 0;
   }
-  /* 뒤로 단추는 당기지 않는다 — 단추 상자가 머리 줄 시작 끝선에서 시작(다른 컨트롤과 같음 · 상자는 상자 끝선에).
-     옛 당김(결정 138 · 안쪽 여백만큼 시작 방향 음수 마진 — 화살표 잉크를 끝선에)은 실제 화면(판 아래 머리 — 어드민 상세 · 등록)에서
-     꺾쇠만 판 안 글줄보다 튀어나와 보여 걷음(사용자 2026-12-06 「걷자 그럼」 · 결정 146). 아래가 판인지 보고 가르는 길은 :has()라 쓰지 않는다 */
-  .kui-page-back {
-    display: inline-flex;
-    flex: none;
+  /* 상위 링크 — 제목 위 자기 줄(줄 전체 · flex-basis 100%). 제목은 상위 링크가 있든 없든 내용 시작선에서 시작(결정 147).
+     글 링크 꼴이라 화살표 잉크가 시작선에 닿는다(BackButton variant="link" — 안쪽 여백 0 · 누르는 상자 최소 24).
+     링크 잉크 끝 → 제목 잉크 시작이 22–24(Primer ParentLink 24 · Polaris s-page 22 — 잉크로 잰 값)가 되게 아래 여백을 더한다(머리 줄 사이 8에 더해).
+     제목 줄 높이의 반 여백(밀도마다 3–4)을 빼 밀도가 바뀌어도 잉크 사이가 같다 — 잰 값은 결정 147 */
+  .kui-page-parent {
+    display: flex;
+    flex: 1 1 100%;
+    min-width: 0;
+    padding-block-end: calc(
+      var(--kui-space-3) - (var(--kui-t-lh) - var(--kui-t)) / 2
+    );
   }
   .kui-page-text {
     display: grid;

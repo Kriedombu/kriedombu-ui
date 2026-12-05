@@ -113,13 +113,13 @@ export const TEMPLATES: Record<string, Usage> = {
 </ListPage>`,
   },
   "detail-page": {
-    when: "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+    when: "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(상태 · 웹은 상위 링크) · 행동 · 알림 · 본문 + 옆칸",
     avoid: "입력 · 제출이 주인 화면은 FormPage",
     props: [
       {
         name: "header",
         of: "DetailPage",
-        note: "제목 · 뒤로(back) · 상태(badge tone · label) · 보조 줄(meta)",
+        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label) · 보조 줄(meta)",
       },
       {
         name: "secondaryActions",

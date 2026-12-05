@@ -247,15 +247,15 @@ export function OrderDetailView({
       {file}
     </>
   )
-  // 상세 틀 DetailPage full(D10 ④) — 머리(뒤로 · 제목 · 배지 · 보조 줄) · 행동(인쇄 보조 + 승인 주) · 알림 · 본문 + 옆칸 320
+  // 상세 틀 DetailPage full(D10 ④) — 머리(제목 · 배지 · 보조 줄) · 행동(인쇄 보조 + 승인 주) · 알림 · 본문 + 옆칸 320
   return (
     <>
-      <SetCrumb label={o.id} />
+      {/* 상위 이동은 상단바 현재 위치 하나(결정 147) — 「주문 목록」 칸이 온 목록의 조건을 되살린다(listBack이 거른 주소) */}
+      <SetCrumb label={o.id} parentHref={back} />
       <DetailPage
         width="full"
         header={{
           title: o.id,
-          back: { href: back, label: c.back },
           badge: { tone: TONE[o.status], label: s[o.status] },
           meta: `${o.dateText} · ${o.account}`,
         }}

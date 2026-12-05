@@ -32,7 +32,7 @@ const box = (t, sel) =>
       return { x: r.x, y: r.y, w: r.width, h: r.height }
     })
 // 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 꼴과 자리 — box = 단추 상자 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) ·
-//   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (꺾쇠 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음)
+//   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (꺾쇠 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음 · 147부터 문서 틀 앱 바만)
 const backAt = (t, sel) =>
   t.page
     .locator(sel)
@@ -65,6 +65,71 @@ const backAt = (t, sel) =>
         edge,
       }
     })
+// 머리의 상위 링크(parentLink)와 제목의 자리 — 제목 · 링크 상자 왼쪽이 본문(page-main) 시작선인지 · 링크가 제목 위 자기 줄인지(규칙 4.7 · 결정 147)
+const parentLine = (t, id) =>
+  t.page.locator(`[data-testid="${id}"]`).evaluate((root) => {
+    const R = (e) => e && e.getBoundingClientRect()
+    const head = root.querySelector('[data-slot="page-head"]')
+    const title = R(head.querySelector("h1, h2"))
+    const main = R(root.querySelector('[data-slot="page-main"]'))
+    const rows = [...head.querySelectorAll('[data-slot="page-parent"]')]
+    const a = rows[0]?.querySelector("a")
+    const link = R(a)
+    return {
+      parents: rows.length,
+      titleX: title.x,
+      mainX: main.x,
+      link: link && {
+        x: link.x,
+        w: link.width,
+        h: link.height,
+        bottom: link.bottom,
+      },
+      titleTop: title.top,
+      name: a && (a.getAttribute("aria-label") ?? a.textContent.trim()),
+      href: a?.getAttribute("href") ?? null,
+    }
+  })
+/** 제목 시작선 불변 — with는 상위 링크를 넘긴 틀, without은 안 넘긴 틀. 두 폭 모두 제목 왼쪽 = 본문 시작선.
+ *  same이면 두 틀의 배치가 같아 제목 X 절대값도 같음(폼은 링크 없는 견본이 가운데 정렬이라 본문 시작선에서의 거리로 견줌) */
+const titleStart =
+  (withId, withoutId, name, same = true) =>
+  async (t) => {
+    for (const width of [360, 1280]) {
+      await t.page.setViewportSize({ width, height: 900 })
+      await t.open()
+      const a = await parentLine(t, withId)
+      t.eq(a.parents, 1, `${width} 상위 링크 줄 하나`)
+      t.near(
+        a.titleX,
+        a.mainX,
+        0.5,
+        `${width} 제목 = 본문 시작선(${a.titleX} · ${a.mainX})`
+      )
+      t.near(a.link.x, a.mainX, 0.5, `${width} 링크 상자 = 본문 시작선`)
+      t.ok(a.link.bottom <= a.titleTop, `${width} 링크는 제목 위 자기 줄`)
+      t.ok(
+        a.link.w >= 24 && a.link.h >= 24,
+        `${width} 누르는 상자 24 이상(${a.link.w}×${a.link.h} · WCAG 2.5.8)`
+      )
+      t.eq(a.name, name, `${width} 이름 = 상위 화면 이름`)
+      t.ok(a.href?.startsWith("/"), `${width} 주소`)
+      if (withoutId) {
+        const b = await parentLine(t, withoutId)
+        t.eq(b.parents, 0, `${width} 안 넘긴 틀은 상위 링크 없음`)
+        t.near(b.titleX, b.mainX, 0.5, `${width} 안 넘긴 틀 제목 = 본문 시작선`)
+        if (same)
+          t.near(a.titleX, b.titleX, 0.5, `${width} 있든 없든 제목 X 같음`)
+        else
+          t.near(
+            a.titleX - a.mainX,
+            b.titleX - b.mainX,
+            0.5,
+            `${width} 있든 없든 본문 시작선에서 제목까지 같음`
+          )
+      }
+    }
+  }
 const shown = (t, sel) =>
   t.page
     .locator(sel)
@@ -148,6 +213,24 @@ const adminFrame = {
         })
         t.near(h, want, 0.5, "상단바 높이")
       },
+    "admin-frame 폭 360 상단바 현재 위치 — 링크마다 누르는 상자 24×24 이상(WCAG 2.5.8 · 상위 이동을 혼자 맡음 · 결정 147)":
+      async (t) => {
+        await t.open()
+        const f = await inFrame(t, "frame-narrow")
+        const links = await f
+          .locator('[data-slot="top-bar"] [data-slot="breadcrumb"] a')
+          .evaluateAll((as) =>
+            as
+              .filter((a) => a.getClientRects().length > 0)
+              .map((a) => {
+                const r = a.getBoundingClientRect()
+                return [a.textContent.trim(), r.width, r.height]
+              })
+          )
+        t.ok(links.length > 0, "보이는 링크 있음")
+        for (const [name, w, h] of links)
+          t.ok(w >= 24 && h >= 24, `${name} ${w}×${h}`)
+      },
   },
 }
 
@@ -163,6 +246,8 @@ const plainFrame = {
 const listPage = {
   slug: "list-page",
   tests: {
+    "list-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
+      titleStart("lp-parent", "lp-basic", "내 계정"),
     "list-page 머리(h1 · 건수) → 본문 · 주 행동은 링크 단추 하나 · 폭 page 1200":
       async (t) => {
         await t.page.setViewportSize({ width: 1440, height: 900 })
@@ -213,23 +298,8 @@ const listPage = {
 const detailPage = {
   slug: "detail-page",
   tests: {
-    "detail-page 뒤로 — 83 PageHead: 화살표 + 글 · 제목 앞 · 단추 상자는 본문 시작 끝선 · 당기지 않음(1280 같은 줄 · 360 제목 위 · 결정 146)":
-      async (t) => {
-        const head = '[data-testid="dp-320"] [data-slot="page-head"]'
-        for (const width of [1280, 360]) {
-          await t.page.setViewportSize({ width, height: 900 })
-          await t.open()
-          const b = await backAt(t, head)
-          t.eq(b.shown, 1, `${width} 보이는 뒤로 하나`)
-          t.eq(b.iconOnly, false, `${width} 화살표 + 글`)
-          t.ok(b.first, `${width} 제목 앞`)
-          t.near(b.box, 0, 0.5, `${width} 단추 상자가 본문 시작 끝선(${b.box})`)
-          t.ok(
-            b.edge > 4,
-            `${width} 화살표 잉크는 끝선 안쪽 — 당기지 않음(${b.edge})`
-          )
-        }
-      },
+    "detail-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
+      titleStart("dp-320", "dp-256", "주문 목록"),
     "detail-page 옆칸 폭 열거형 — 320 · 256 · half 최대 448(부모 1280)": async (
       t
     ) => {
@@ -307,6 +377,8 @@ const detailPage = {
 const formPage = {
   slug: "form-page",
   tests: {
+    "form-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
+      titleStart("fp-two", "fp-center", "상품 목록", false),
     "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 옆칸 320":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -356,6 +428,8 @@ const formPage = {
 const overviewPage = {
   slug: "overview-page",
   tests: {
+    "overview-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
+      titleStart("op-parent", "op-basic", "홈"),
     "overview-page 머리 → 알림 → 판 · 판 사이 --sec": async (t) => {
       await t.page.setViewportSize({ width: 1280, height: 900 })
       await t.open()

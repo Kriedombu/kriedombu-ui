@@ -118,7 +118,7 @@ export default {
       )
       t.ok(await t.$('[data-testid="info"]').isVisible(), "화면 남음")
     },
-    "UC-상세r-08 오류 — 65 알림 + 뒤로": async (t) => {
+    "UC-상세r-08 오류 — 65 알림 + 알림 안 되돌아가기 행동": async (t) => {
       await begin(t)
       await t.open({ state: "error" })
       t.eq(
@@ -128,7 +128,18 @@ export default {
         1,
         "65 알림"
       )
-      t.eq(await t.page.locator('[data-slot="back-button"]').count(), 1, "뒤로")
+      t.eq(
+        await t.page
+          .locator('[role="alert"] [data-slot="back-button"]')
+          .count(),
+        1,
+        "알림 안 되돌아가기"
+      )
+      t.eq(
+        await t.page.locator('[data-slot="page-parent"]').count(),
+        0,
+        "머리 위 상위 링크 없음(상단바 하나)"
+      )
     },
     "UC-상세r-09 권한 없음 — 파일은 글만(단추 없음) · 화면 전체면 4A": async (
       t
@@ -175,7 +186,7 @@ export default {
         await t.open({ state: "long" })
         t.eq(await t.overflow(), 0, "넘침")
       },
-    "UC-상세r-11 목록(조건 셋) → 상세 → 새로고침 → 뒤로 단추 — 조건 셋이 되살아남":
+    "UC-상세r-11 목록(조건 셋) → 상세 → 새로고침 → 상단바 「주문 목록」 — 조건 셋이 되살아남(머리 위 뒤로 없음)":
       async (t) => {
         await begin(t)
         await t.page.goto(
@@ -185,10 +196,19 @@ export default {
         await t.page.locator('[data-slot="cell-link"]').first().click()
         await t.page.waitForURL(/\/orders\/OR-\d+\?from=/)
         await t.page.reload()
-        await hydrated(t, '[data-slot="page-head"] a')
-        await t.page
-          .locator('[data-slot="page-head"] a', { hasText: "주문 목록" })
-          .click()
+        await hydrated(t, '[data-slot="breadcrumb"] a')
+        // SetCrumb parentHref는 붙은 뒤 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
+        const crumb = t.page.locator(
+          '[data-slot="breadcrumb"] a[href^="/screens/admin/orders?"]',
+          { hasText: "주문 목록" }
+        )
+        await crumb.waitFor()
+        t.eq(
+          await t.page.locator('[data-slot="page-parent"]').count(),
+          0,
+          "머리 위 상위 링크 없음"
+        )
+        await crumb.click()
         await t.page.waitForURL(/\/orders\?/)
         const u = new URL(t.page.url())
         t.eq(
@@ -236,21 +256,19 @@ export default {
         .click()
       await t.page.locator('[data-leave="screen"]').first().waitFor()
     },
-    "UC-상세r-13 Tab — 뒤로 → 머리 단추 → 본문 판 → 옆칸": async (t) => {
+    "UC-상세r-13 Tab — 머리 단추 → 본문 판 → 옆칸": async (t) => {
       await begin(t)
       await t.open()
       await hydrated(t, APPROVE)
       const order = await t.page.evaluate(() => {
         const z = (e) =>
-          e.closest('[data-slot="back-button"]')
-            ? 0
-            : e.closest('[data-slot="page-head"]')
-              ? 1
-              : e.closest('[data-slot="aside-panel"], aside')
-                ? 3
-                : e.closest("main")
-                  ? 2
-                  : -1
+          e.closest('[data-slot="page-head"]')
+            ? 1
+            : e.closest('[data-slot="aside-panel"], aside')
+              ? 3
+              : e.closest("main")
+                ? 2
+                : -1
         return [
           ...document.querySelectorAll(
             "main :is(a[href], button:not([disabled]), input, textarea)"
@@ -266,17 +284,15 @@ export default {
         `차례 ${order.join("")}`
       )
     },
-    "UC-상세r-14 인쇄 — 뒤로와 단추가 사라지고 정보 · 활동이 남음": async (
-      t
-    ) => {
-      await begin(t)
-      await t.open()
-      await t.page.emulateMedia({ media: "print" })
-      t.ok(!(await t.$(APPROVE).isVisible()), "단추")
-      t.ok(!(await t.$('[data-slot="back-button"]').isVisible()), "뒤로")
-      t.ok(await t.$('[data-testid="info"]').isVisible(), "정보")
-      t.ok(await t.$('[data-slot="activity-panel"]').isVisible(), "활동")
-    },
+    "UC-상세r-14 인쇄 — 단추가 사라지고 정보 · 활동이 남음(상위 링크 인쇄 빠짐은 page-head 부품 시험)":
+      async (t) => {
+        await begin(t)
+        await t.open()
+        await t.page.emulateMedia({ media: "print" })
+        t.ok(!(await t.$(APPROVE).isVisible()), "단추")
+        t.ok(await t.$('[data-testid="info"]').isVisible(), "정보")
+        t.ok(await t.$('[data-slot="activity-panel"]').isVisible(), "활동")
+      },
     "주소 대조(실행) — 링크가 모두 열림": (t) => addressCheck(t),
     "같은 목적지 표(C-027) — 링크마다 이름": (t) => destinationCheck(t),
   },

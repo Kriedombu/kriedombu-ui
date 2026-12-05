@@ -311,7 +311,7 @@ export default {
         await t.open({ state: "many", size: "25" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 25, "25줄")
       },
-    "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 뒤로 단추 — 조건이 모두 되살아남":
+    "UC-화면2-09 조건 · 정렬 → 새로고침 → 상세 → 상단바 「주문 목록」 — 조건이 모두 되살아남":
       async (t) => {
         await begin(t)
         await t.open({ st: "waiting", sort: "-amount" })
@@ -319,13 +319,14 @@ export default {
         await hydrated(t, `${PANEL} [data-slot="cell-link"]`)
         await t.page.locator(`${PANEL} [data-slot="cell-link"]`).first().click()
         await t.page.waitForURL(/\/orders\/OR-/)
-        await hydrated(
-          t,
-          '[data-slot="back-button"] a, [data-slot="back-button"]'
+        await hydrated(t, '[data-slot="breadcrumb"] a')
+        // SetCrumb parentHref는 붙은 뒤 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
+        const crumb = t.page.locator(
+          '[data-slot="breadcrumb"] a[href^="/screens/admin/orders?"]',
+          { hasText: "주문 목록" }
         )
-        await t.page
-          .locator('[data-slot="page-head"] a', { hasText: "주문 목록" })
-          .click()
+        await crumb.waitFor()
+        await crumb.click()
         await t.page.waitForURL(/st=waiting/)
         t.ok(/sort=-amount/.test(t.page.url()), "정렬도")
       },
