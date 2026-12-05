@@ -239,6 +239,11 @@ export const CHOICE: Record<string, Usage> = {
         of: "StatusTabs",
         note: "주소 기록을 바꿔 씀(뒤로 가기가 쌓이지 않음)",
       },
+      {
+        name: "wrap",
+        of: "StatusTabs",
+        note: "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 머리 줄)",
+      },
     ],
     code: `import { StatusTabs } from "kriedombu-ui"
 

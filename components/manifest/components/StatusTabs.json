@@ -52,6 +52,16 @@
         "value": "true"
       },
       "description": "주소 기록을 바꿔 씀(뒤로 가기가 쌓이지 않음)"
+    },
+    "wrap": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 머리 줄)"
     }
   },
   "passthrough": [

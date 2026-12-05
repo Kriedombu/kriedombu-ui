@@ -95,6 +95,37 @@ export default function StatusTabsDemo() {
           />
         </Row>
       </Section>
+      <Section
+        id="one-line"
+        title="한 줄 — wrap={false} · 높이 40 막대에서 제 안 가로 스크롤"
+        note="줄을 바꾸지 않습니다. 넘친 칩은 칩 줄 안에서 가로로 밀어 봅니다(Tab으로 옮기면 보이는 자리로 밀림)"
+      >
+        <div
+          data-testid="bar"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            maxWidth: 280,
+            height: 40,
+            paddingInline: 12,
+            border: "1px solid var(--border)",
+          }}
+        >
+          <b style={{ flex: "none" }}>상태</b>
+          <StatusTabs
+            data-testid="oneline"
+            label="한 줄 상태"
+            wrap={false}
+            items={ITEMS.map((i) => ({
+              label: i.label,
+              count: i.count,
+              href: `#one-${i.key || "all"}`,
+              isCurrent: i.key === "",
+            }))}
+          />
+        </div>
+      </Section>
       <Section id="long" title="긴 글">
         <StatusTabs
           data-testid="long"

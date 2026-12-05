@@ -3411,6 +3411,7 @@ x-kui:
         items: { type: "readonly StatusTab[]", required: true }
         scroll: { type: "boolean", required: false, default: "false" }
         replace: { type: "boolean", required: false, default: "true" }
+        wrap: { type: "boolean", required: false, default: "true" }
     Stepper:
       entry: "."
       source: "components/nav/Stepper.tsx"

@@ -1227,6 +1227,64 @@ const tabs = {
         )
       }
     },
+    "UC-38-13 한 줄(wrap={false}) — 줄을 안 바꿈 · 막대 높이 안 · 제 안 가로 스크롤 · Tab으로 끝 칩까지 — 가려지지 않음(WCAG 2.4.11 AA) · 위아래 초점 테두리가 안 잘림(D10 F3)":
+      async (t) => {
+        for (const w of [360, 1280]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          const bar = await t.rect('[data-testid="bar"]')
+          const nav = await t.rect('[data-testid="oneline"]')
+          const ys = []
+          for (let i = 0; i < 7; i++)
+            ys.push((await t.rect(chip("oneline", i))).y)
+          t.ok(
+            ys.every((y) => Math.abs(y - ys[0]) < 0.5),
+            `${w} 한 줄 ${ys}`
+          )
+          t.ok(
+            nav.y >= bar.y - 0.5 && nav.y + nav.h <= bar.y + bar.h + 0.5,
+            `${w} 막대 안 nav ${nav.y}–${nav.y + nav.h} · 막대 ${bar.y}–${bar.y + bar.h}`
+          )
+          const row = '[data-testid="oneline"] .kui-chip-row'
+          const [sw, cw] = await t
+            .$(row)
+            .evaluate((e) => [e.scrollWidth, e.clientWidth])
+          t.ok(sw > cw, `${w} 제 안 스크롤 ${sw} > ${cw}`)
+          t.eq(await t.overflow(), 0, `${w} 쪽 넘침`)
+          // Tab으로 끝 칩까지 — 가로는 일부라도 보임(WCAG 2.4.11 AA 「모두 가려지지 않음」 — Chromium · Firefox는 일부 보이면 스크롤하지 않음 · 모두 보임은 2.4.12 AAA) ·
+          // 위아래는 둘레 4(테두리 2 + 떨어짐 2)가 칩 줄 안(스크롤 칸이 세로도 자름)
+          const box0 = await t
+            .$(row)
+            .evaluate((e) => e.getBoundingClientRect().left + e.clientWidth)
+          t.ok(
+            (await t.rect(chip("oneline", 6))).x >= box0,
+            `${w} 처음엔 끝 칩이 가려짐(Tab이 옮기는지 재는 전제)`
+          )
+          await t.$(chip("oneline", 0)).focus()
+          for (let i = 1; i < 7; i++) await tab(t)
+          t.ok(await isFocus(t, chip("oneline", 6)), `${w} 끝 칩 초점`)
+          // 초점이 건 칩 줄 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
+          await t.still(":focus", { frames: 3 })
+          const box = await t.$(row).evaluate((e) => {
+            const r = e.getBoundingClientRect()
+            return {
+              l: r.left,
+              r: r.left + e.clientWidth,
+              t: r.top,
+              b: r.top + e.clientHeight,
+            }
+          })
+          const c = await t.rect(chip("oneline", 6))
+          t.ok(
+            Math.min(c.x + c.w, box.r) - Math.max(c.x, box.l) > 1,
+            `${w} 끝 칩이 보임 칩 ${c.x}–${c.x + c.w} · 칩 줄 ${box.l}–${box.r}`
+          )
+          t.ok(
+            c.y - 4 >= box.t - 0.5 && c.y + c.h + 4 <= box.b + 0.5,
+            `${w} 위아래 초점 테두리 칩 ${c.y}–${c.y + c.h} · 칩 줄 ${box.t}–${box.b}`
+          )
+        }
+      },
     "UC-38-12 강제 색 — 지금 것 2px · 높이 그대로": forced(async (t) => {
       await t.open()
       t.eq(await t.css(chip("live", 0), "border-top-width"), "2px", "지금")
