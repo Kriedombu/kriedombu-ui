@@ -66,6 +66,15 @@ const CASES = [
     "no-hand-surface",
     `<Link href="/" className="rounded-full border px-2">칩</Link>`,
   ],
+  // D10 F1 — 테마 그림자 이름(색 역할과 겹침) · ring 폭으로 만든 손 카드
+  [
+    "no-hand-surface",
+    `<div className="rounded-(--card-radius) bg-surface p-5 shadow-surface">x</div>`,
+  ],
+  [
+    "no-hand-surface",
+    `<div className="rounded-lg p-4 ring-1 ring-separator">x</div>`,
+  ],
   ["no-suppression", `{/* @ts-ignore */}`],
   ["no-runtime-date-format", `<p>{new Date().toLocaleDateString()}</p>`],
   [

@@ -28,7 +28,7 @@ import {
   surfaceOf,
   tokensOf,
 } from "./assembly.ts"
-import { KUI_COMPONENTS, KUI_ROLES } from "./data.ts"
+import { KUI_COMPONENTS, KUI_ROLES, KUI_SHADOWS } from "./data.ts"
 
 // ESLint 형에는 JSX 노드가 없다 — 노드는 이름으로만 읽는다
 // eslint-config-next의 no-explicit-any는 이 파일만 끈다(eslint.config.mjs — 억제 주석을 쓰지 않으려고)
@@ -398,7 +398,7 @@ const noHandSurface: Rule.RuleModule = {
             for (const str of stringsIn(context, a.value))
               classes.push(...tokensOf(str))
         }
-        const surf = surfaceOf(classes, KUI_ROLES)
+        const surf = surfaceOf(classes, KUI_ROLES, KUI_SHADOWS)
         if (!surf || surf.kind === "채움") return
         report(
           context,

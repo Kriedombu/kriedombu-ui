@@ -34,6 +34,7 @@ import {
   utilityOf,
 } from "../components/lint/assembly.ts"
 import { NESTING_ALLOWED_PAIRS } from "../components/lint/assembly-fields.ts"
+import { KUI_SHADOWS } from "../components/lint/data.ts"
 import { entries, roles as contractRoles } from "./lib/contract-read.mjs"
 
 export {
@@ -53,7 +54,7 @@ const HEROUI_SURFACE = new Set(HEROUI_SURFACE_LIST)
 export const HEROUI_COUNTERPART = new Set(COUNTERPART_LIST)
 const SVG_COLOR_ATTRS = new Set(SVG_COLOR_LIST)
 
-/** 계약 파일 → { components: Set(진입점이 내보내는 부품 이름), roles: Set(색 역할 이름), surfaces: Set(표면 부품) } */
+/** 계약 파일 → { components: Set(진입점이 내보내는 부품 이름), roles: Set(색 역할 이름), surfaces: Set(표면 부품), shadows: Set(테마 그림자 이름 — 계약 밖 · kui-names.json) } */
 export function readContract(file) {
   const kinds = new Map()
   entries(kinds, file)
@@ -61,7 +62,12 @@ export function readContract(file) {
     [...kinds].filter(([, k]) => k === "components").map(([n]) => n)
   )
   const roles = contractRoles(file)
-  return { components, roles, surfaces: new Set(surfacesOf(components)) }
+  return {
+    components,
+    roles,
+    surfaces: new Set(surfacesOf(components)),
+    shadows: KUI_SHADOWS,
+  }
 }
 
 // ── 파일 모으기 ──
@@ -432,7 +438,7 @@ export const METRICS = {
 
 /** 파일 묶음 → 지표. files: { 상대경로: 글 } · contract: readContract 결과 */
 export function measureFiles(files, contract) {
-  const { roles, surfaces: KUI_SURF } = contract
+  const { roles, surfaces: KUI_SURF, shadows = KUI_SHADOWS } = contract
   const ev = Object.fromEntries(
     [
       ...Object.keys(METRICS),
@@ -542,7 +548,7 @@ export function measureFiles(files, contract) {
         markup = `HeroUI ${tag.text}`
       else if (
         ["카드", "알약"].includes(
-          surfaceOf(classesOfElement(el, p.vars), roles)?.kind
+          surfaceOf(classesOfElement(el, p.vars), roles, shadows)?.kind
         )
       )
         markup = markup ?? "손 표면"
@@ -562,7 +568,7 @@ export function measureFiles(files, contract) {
         HEROUI_SURFACE.has(p.imports.get(tag.text)?.imported ?? tag.text)
       )
         return true
-      const s = surfaceOf(classesOfElement(el, p.vars), roles)
+      const s = surfaceOf(classesOfElement(el, p.vars), roles, shadows)
       return (
         s?.kind === "카드" &&
         !(src === "html" && CONTROL_TAGS.has(tag.getText()))
@@ -641,7 +647,7 @@ export function measureFiles(files, contract) {
             (m.jsxBySource.byName[src][shown] ?? 0) + 1
         if (src === "heroui") m.heroImports.jsx++
         const classes = classesOfElement(n, p.vars)
-        const surf = surfaceOf(classes, roles)
+        const surf = surfaceOf(classes, roles, shadows)
         const control = src === "html" && CONTROL_TAGS.has(tag.getText())
         if (surf && surf.kind !== "채움" && control) {
           m.handSurface.controls++

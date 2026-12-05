@@ -5,6 +5,7 @@
 //   roles       계약 x-kui-tokens.roles.names(색 역할)
 //   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 덮기 검사 라 · 마
 //   surfaces    표면 부품 → 뿌리 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
+//   shadows     테마 그림자 이름(--shadow-이름 — HeroUI 테마 · components/styles). Tailwind 4는 `shadow-이름`을 이 이름이면 그림자로 읽는다 — 색 역할과 겹쳐도(surface) 그림자(D10 F1)
 //   placement   조립 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 자리 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
 //               무리 @frame · @page는 원소의 자리로, @templates(앱 코드가 그리지 않음 — 린트 몫) · @surface(표면 겹침 — ①이 따로 셈)는 뺀다
 // 검사: REPLACES · NOT_SURFACE · PLAIN_PARTS의 이름이 계약에 있다(없는 이름을 안내하지 않게)
@@ -58,6 +59,25 @@ for (const [h, targets] of Object.entries(REPLACES))
 for (const n of [...Object.keys(NOT_SURFACE), ...PLAIN_PARTS])
   if (!all.has(n)) fail.push(`${n}이 계약에 없다(NOT_SURFACE · PLAIN_PARTS)`)
 
+// shadows — 테마 그림자 이름. HeroUI 테마 파일이 없거나 읽은 수가 0이면 실패(꼴이 바뀌면 판정이 헛돌지 않게)
+const shadows = new Set()
+const shadowFiles = [
+  path.join(root, "node_modules/@heroui/styles/dist/themes/shared/theme.css"),
+  ...walk(path.join(root, "components/styles"), /\.css$/),
+]
+for (const f of shadowFiles) {
+  let t = ""
+  try {
+    t = read(f)
+  } catch {
+    fail.push(`그림자 이름을 읽을 파일이 없다: ${path.relative(root, f)}`)
+  }
+  for (const m of t.matchAll(/--shadow-([a-z0-9][\w-]*)\s*:/g))
+    shadows.add(m[1])
+}
+if (!shadows.size)
+  fail.push("테마 그림자 이름(--shadow-*)을 하나도 읽지 못했다")
+
 // placement — 부품 이름 · 무리 → 자리 이름
 const slotOfPart = (n) => ASSEMBLY_FIELDS[n]?.slot ?? slotOf(n)
 const groupMembers = (g) =>
@@ -109,6 +129,7 @@ const json = {
   components,
   roles: [...roles()].sort(),
   slots: [...slots].sort(),
+  shadows: [...shadows].sort(),
   surfaces,
   placement,
 }
@@ -129,5 +150,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 표면 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
+  `조립 검사 자료 ${process.argv.includes("--check") ? "같음" : "씀"} — 부품 ${components.length} · 역할 ${json.roles.length} · 자리 ${json.slots.length} · 그림자 ${json.shadows.length} · 표면 ${Object.keys(surfaces).length} · 자리 규칙 ${Object.keys(placement).length}`
 )

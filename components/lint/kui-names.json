@@ -551,6 +551,11 @@
     "value-compare",
     "wrap"
   ],
+  "shadows": [
+    "field",
+    "overlay",
+    "surface"
+  ],
   "surfaces": {
     "ActivityPanel": "activity-panel",
     "Alert": "alert",

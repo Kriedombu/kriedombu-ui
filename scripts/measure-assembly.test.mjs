@@ -102,6 +102,28 @@ test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", ()
   assert.equal(surfaceOf(["rounded-lg", "border", "p-4"]).kind, "카드")
   assert.equal(surfaceOf(["rounded-lg", "border-separator", "p-4"]), null) // 색만 있고 폭이 없는 테두리
   assert.equal(surfaceOf(["rounded-none", "border", "p-4"]), null)
+  // D10 F1 — 테마 그림자 이름 · ring 폭(웹 손 카드 6곳을 놓친 꼴)
+  const R = new Set(["surface", "separator"])
+  const S = new Set(["surface", "field", "overlay"])
+  const card = (c) => surfaceOf(c, R, S)?.kind ?? null
+  assert.equal(
+    card(["rounded-(--card-radius)", "bg-surface", "p-5", "shadow-surface"]),
+    "카드"
+  ) // 색 역할과 겹친 그림자 이름
+  assert.equal(card(["rounded-lg", "p-4", "shadow-card"]), "카드") // 앱이 @theme에 더한 그림자 이름
+  assert.equal(card(["rounded-lg", "p-4", "inset-shadow-sm"]), "카드")
+  assert.equal(card(["rounded-lg", "p-4", "ring-1", "ring-separator"]), "카드")
+  assert.equal(card(["rounded-lg", "p-4", "ring"]), "카드")
+  assert.equal(card(["rounded-lg", "p-4", "inset-ring"]), "카드")
+  assert.equal(card(["rounded-full", "px-2", "ring-1"]), "알약")
+  assert.equal(card(["rounded-lg", "p-4", "ring-0"]), null) // 폭 0
+  assert.equal(card(["rounded-lg", "p-4", "border-0"]), null)
+  assert.equal(card(["rounded-lg", "p-4", "shadow-none"]), null)
+  assert.equal(card(["rounded-lg", "p-4", "ring-separator"]), null) // 색만
+  assert.equal(card(["rounded-lg", "p-4", "shadow-separator"]), null) // 그림자 색(역할)
+  assert.equal(card(["rounded-lg", "p-4", "shadow-red-500/20"]), null) // 그림자 색(팔레트)
+  assert.equal(card(["rounded-lg", "p-4", "shadow-[#000]"]), null)
+  assert.equal(card(["rounded-lg", "p-4", "shadow-(color:--x)"]), null)
 })
 
 test("고정 입력의 기준 수", () => {
