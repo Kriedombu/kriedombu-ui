@@ -1,8 +1,10 @@
 // 앱이 돌리는 조립 검사(액션플랜 D10 ②) — bin/kriedombu-ui.mjs의 check · render · hook 하위 명령의 몸
 //   check [폴더 · 파일…] [--max-allow n]  덮기 검사(components/lint/overrides.ts) · 탈출 표기 장부 · Pretendard 판
-//   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font]  그린 쪽 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로
+//   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]  그린 쪽 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로.
+//               --setup: 재기 전에 한 번 부르는 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …) — 로그인 뒤 화면을 잰다.
+//               같은 브라우저 문맥이라 준비가 남긴 쿠키 · 저장소가 이어진다(Playwright 인증 문서의 setup 꼴 · D10 F4). 준비가 실패하면 재지 못함
 //   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함) · 덮기 검사. 걸리면 종료 2(표준 오류가 에이전트에게)
-//   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS). 걸리면 종료 2(끝내지 못함)
+//   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS · 준비 모듈 render.setup). 걸리면 종료 2(끝내지 못함)
 //               잴 서버는 이 앱의 것만(appServer — 떠 있는 이 앱의 next dev(.next/dev/lock) · 없으면 next build → 빈 포트 next start).
 //               옛 render.baseURL은 쓰지 않는다 — 그 주소에 떠 있는 서버가 이 앱인지 알 수 없다(D10 ⑥ 둘째 묶음 #7 · 결정 137)
 // 판정 자료는 패키지의 것(dist/lint · 레포에서는 components/lint 원본) — 린트 · 조립 측정기와 같은 곳
@@ -197,15 +199,29 @@ async function playwrightOf(root) {
 export async function runRender(args, root = process.cwd()) {
   const urls = []
   const options = {}
+  let setup = null
   for (let i = 0; i < args.length; i++) {
     const a = args[i]
     if (a === "--max-primary") options.maxPrimary = Number(args[++i])
     else if (a === "--allow") (options.allowNested ??= []).push(args[++i])
     else if (a === "--no-font") options.font = false
     else if (a === "--font") options.font = args[++i]
+    else if (a === "--setup") setup = args[++i]
     else urls.push(a)
   }
   if (!urls.length) throw new Error("render — 잴 주소가 없습니다")
+  let prepare = null
+  if (setup) {
+    const file = path.resolve(root, setup)
+    if (!existsSync(file))
+      throw new Error(`render — 준비 모듈이 없습니다: ${setup}`)
+    const m = await import(pathToFileURL(file).href)
+    prepare = m.default ?? m.setup
+    if (typeof prepare !== "function")
+      throw new Error(
+        `render — 준비 모듈 ${setup}이 함수를 내보내지 않습니다(export default async (page, { baseURL }) => …)`
+      )
+  }
   const { checkRender } = await import(at("testing/index"))
   const pw = await playwrightOf(root)
   const browser = await pw.chromium.launch()
@@ -214,6 +230,16 @@ export async function runRender(args, root = process.cwd()) {
   const unreachable = []
   try {
     const page = await browser.newPage()
+    if (prepare) {
+      const baseURL = new URL(urls[0]).origin
+      try {
+        await prepare(page, { baseURL })
+      } catch (e) {
+        throw new Error(
+          `render — 준비 모듈 ${setup}이 실패했습니다: ${String(e?.message ?? e).split("\n")[0]}`
+        )
+      }
+    }
     for (const url of urls) {
       try {
         await page.goto(url, { waitUntil: "load" })
@@ -417,7 +443,14 @@ async function hookStop() {
   }
   try {
     if (urls.length) {
-      const r = await runRender([...urls, ...(conf?.args ?? [])], root)
+      const r = await runRender(
+        [
+          ...urls,
+          ...(conf?.args ?? []),
+          ...(conf?.setup ? ["--setup", conf.setup] : []),
+        ],
+        root
+      )
       if (!r.ok) out.push(...r.lines.filter((l) => !/ — 통과/.test(l)))
       unmeasured.push(...r.unreachable)
     }

@@ -439,6 +439,80 @@ test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 �
   }
 })
 
+/** 로그인 쿠키가 있어야 주 단추 셋이 나오는 작은 서버(로그인 뒤 화면 흉내) */
+async function loginServer() {
+  const srv = http.createServer((req, res) => {
+    res.setHeader("content-type", "text/html; charset=utf-8")
+    if (req.url === "/login") {
+      res.setHeader("set-cookie", "kui=1; Path=/")
+      return res.end("<!doctype html><title>로그인</title><p>들어옴</p>")
+    }
+    const inside = /(?:^|; )kui=1/.test(req.headers.cookie ?? "")
+    const n = inside ? 3 : 1
+    res.end(
+      `<!doctype html><title>주문</title>${'<button data-variant="primary">단추</button>'.repeat(n)}`
+    )
+  })
+  await new Promise((ok) => srv.listen(0, "127.0.0.1", ok))
+  return {
+    url: `http://127.0.0.1:${srv.address().port}`,
+    close: () => new Promise((ok) => srv.close(ok)),
+  }
+}
+
+test("④ hook stop · render — 준비 모듈(render.setup · --setup)로 로그인 뒤 화면을 잼 · 준비가 없거나 실패하면 재지 못함(D10 F4)", async () => {
+  const srv = await loginServer()
+  const dirs = []
+  try {
+    const app = (render) => {
+      const d = tmpApp(render, {
+        withNext: true,
+        lock: { appUrl: srv.url, pid: process.pid },
+      })
+      dirs.push(d)
+      writeFileSync(
+        path.join(d, "login.mjs"),
+        // 붙기 전: 준비 모듈은 로그인 응답의 쿠키만 받으면 됨(쪽 스크립트가 붙을 것이 없는 글 쪽)
+        "export default async (page, { baseURL }) => { await page.goto(`${baseURL}/login`) }\n"
+      )
+      writeFileSync(
+        path.join(d, "broken.mjs"),
+        'export default async () => { throw new Error("비밀번호 칸이 없음") }\n'
+      )
+      return d
+    }
+    // 준비 없이 — 로그인 앞 화면(주 단추 하나)만 잰다
+    const plain = await stopIn(app({ paths: ["/orders"] }))
+    assert.doesNotMatch(plain.stderr, /주 동작 3개/, plain.stderr)
+    // 준비 모듈 — 로그인 쿠키가 이어져 로그인 뒤 화면(주 단추 셋)을 잰다
+    const login = await stopIn(app({ paths: ["/orders"], setup: "login.mjs" }))
+    assert.equal(login.status, 2, login.stdout)
+    assert.match(login.stderr, /주 동작 3개/)
+    // 준비가 실패 · 모듈이 없음 — 통과로 두지 않고 재지 못함
+    const broken = await stopIn(
+      app({ paths: ["/orders"], setup: "broken.mjs" })
+    )
+    assert.equal(broken.status, 2, broken.stdout)
+    assert.match(
+      broken.stderr,
+      /render를 재지 못했습니다: render — 준비 모듈 broken\.mjs이 실패했습니다: 비밀번호 칸이 없음/
+    )
+    const missing = await stopIn(app({ paths: ["/orders"], setup: "없음.mjs" }))
+    assert.equal(missing.status, 2, missing.stdout)
+    assert.match(missing.stderr, /준비 모듈이 없습니다: 없음\.mjs/)
+    // bin render --setup(같은 길)
+    const cli = await runAsync(
+      ["render", `${srv.url}/orders`, "--no-font", "--setup", "login.mjs"],
+      { cwd: dirs[1] }
+    )
+    assert.equal(cli.status, 1, cli.stdout)
+    assert.match(cli.stderr, /주 동작 3개/)
+  } finally {
+    await srv.close()
+    for (const d of dirs) rmSync(d, { recursive: true, force: true })
+  }
+})
+
 test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 설명 hooks 토막(= README 15 · check:usage ⑥) · 명령이 bin hook", async () => {
   const file = readFileSync(
     path.join(ROOT, "components/lint/claude-settings.json"),
