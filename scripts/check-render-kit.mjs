@@ -118,6 +118,27 @@ const CASES = [
     [/표면 모서리 값 2가지 — 8px\(panel\) · 12px\(panel\)/],
   ],
   ["주 동작 셋", doc(PANEL(BTN(3))), [/주 동작 3개\(페이지\)/]],
+  // D10 F5 — 스크롤 칸이 잘라 낸 단추는 세지 않음(한 장씩 보이는 Rail 배너 — 칸을 모두 DOM에 둠) · 엿보이는 장은 셈 · 문서 아래쪽은 셈
+  [
+    "스크롤 칸 밖 — 한 장씩 보이는 배너 4장(장마다 주 동작 1)은 1 · 문서 아래쪽 주 동작은 셈",
+    doc(
+      `<div style="display:flex;overflow-x:auto;width:400px">${Array.from(
+        { length: 4 },
+        (_, i) => `<div style="flex:0 0 100%">배너 ${i}${BTN(1)}</div>`
+      ).join("")}</div><div style="height:3000px"></div>${BTN(1)}`
+    ),
+    [],
+  ],
+  [
+    "스크롤 칸 안 엿보이는 장도 셈 — 40% 폭 3장이 보이면 3",
+    doc(
+      `<div style="display:flex;overflow:hidden;width:400px">${Array.from(
+        { length: 5 },
+        (_, i) => `<div style="flex:0 0 40%">장 ${i}${BTN(1)}</div>`
+      ).join("")}</div>`
+    ),
+    [/주 동작 3개\(페이지\)/],
+  ],
   [
     "대화 창은 따로 — 쪽 2 · 창 2는 통과, 창 3은 위반",
     doc(
