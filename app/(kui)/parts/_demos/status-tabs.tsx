@@ -112,7 +112,7 @@ export default function StatusTabsDemo() {
             border: "1px solid var(--border)",
           }}
         >
-          <b style={{ flex: "none" }}>상태</b>
+          <span style={{ flex: "none" }}>상태</span>
           <StatusTabs
             data-testid="oneline"
             label="한 줄 상태"
