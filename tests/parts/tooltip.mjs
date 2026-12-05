@@ -219,6 +219,67 @@ export default [
         const p = await t.box(TIP)
         t.ok(Math.abs(p.y + p.h / 2 - (a.y + a.h / 2)) < 2, "옆에 붙음")
       },
+      "늦게 온 스크롤 — 초점으로 연 풍선이 닫힌 채 남지 않고 스크롤 뒤 단추 옆에 다시 뜸(UC-63-06)":
+        async (t) => {
+          await t.page.setViewportSize({ width: 1280, height: 800 })
+          // 늦음 주입: 초점이 건 문서 스크롤이 두 틀보다 늦게 오는 꼴(부하 걸린 리눅스 webkit — 스팀덱 9fd15b84e36d UC-63-10 · 결정 143)을
+          // 풍선이 뜬 뒤의 스크롤 10px로 일으킨다. react-aria는 열린 동안 트리거 둘레의 스크롤이면 닫는다(useCloseOnScroll)
+          await t.open()
+          await hydrated(t, '[data-testid="long"]')
+          await keyFocus(t, "long")
+          await tipShown(t)
+          await t.page
+            .locator(TIP)
+            .evaluate((el) => el.setAttribute("data-before-scroll", ""))
+          const moved = await t.page.evaluate(() => {
+            const y = scrollY
+            const room =
+              document.documentElement.scrollHeight - innerHeight - scrollY
+            window.scrollBy(0, room > 10 ? 10 : -10)
+            return scrollY !== y
+          })
+          t.ok(moved, "문서가 굴렀음")
+          // 스크롤 앞의 풍선이 아닌 새 풍선 — 닫힌 채 남으면 오지 않는다
+          await t.page
+            .locator(`${TIP}:not([data-before-scroll])`)
+            .waitFor({ timeout: WAIT_MS })
+          await t.still(TIP)
+          t.eq(await focus(t), "long", "초점은 그대로")
+          const a = await t.box("@long")
+          const p = await t.box(TIP)
+          const gap = Math.min(
+            Math.abs(a.y - p.bottom),
+            Math.abs(p.y - a.bottom)
+          )
+          t.ok(Math.abs(gap - 3) < 2, `단추 옆에 붙음(틈 ${gap})`)
+        },
+      "휠로 단추를 화면 밖까지 굴림 — 다시 뜨지 않음(UC-63-06)": async (t) => {
+        // 낮은 화면 — 문서를 굴려 단추를 화면 밖으로 보낼 자리가 있게
+        await t.page.setViewportSize({ width: 1280, height: 400 })
+        await t.open()
+        await hydrated(t, '[data-testid="long"]')
+        await keyFocus(t, "long")
+        await tipShown(t)
+        const out = await t.page.evaluate(() => {
+          const el = document.querySelector('[data-testid="long"]')
+          const r = el.getBoundingClientRect()
+          const room =
+            document.documentElement.scrollHeight - innerHeight - scrollY
+          // 단추 아래가 화면 위로 지나가게 내리거나, 모자라면 단추 위가 화면 아래로 가게 올린다
+          window.scrollBy(
+            0,
+            room >= r.bottom + 1 ? r.bottom + 1 : -(innerHeight - r.top + 1)
+          )
+          const n = el.getBoundingClientRect()
+          return n.bottom <= 0 || n.top >= innerHeight
+        })
+        t.ok(out, "단추가 화면 밖")
+        await tipGone(t)
+        // 다시 여는 일은 스크롤 뒤 두 틀 — 그보다 넉넉히 그림 틀을 돌린 뒤에도 없음
+        await t.frames(6)
+        t.eq(await tips(t), 0, "화면 밖 단추의 풍선")
+        t.eq(await focus(t), "long", "초점은 그대로")
+      },
       "터치 — 뜨지 않고 단추의 일만(UC-63-07)": Object.assign(
         async (t) => {
           await t.open()

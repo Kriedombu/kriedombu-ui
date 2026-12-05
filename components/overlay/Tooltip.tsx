@@ -85,6 +85,47 @@ export function Tooltip({
     stop()
     timer.current = setTimeout(close, GRACE_MS)
   }, [stop, close])
+  /**
+   * 키보드 초점으로 열기 — 초점이 건 스크롤이 지난 뒤(두 번째 그림 틀)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
+   * 「두 틀이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 부른다(UC-63-06 「닫혀 버리지 않음」)
+   */
+  const openByFocus = useCallback(
+    (el: Element, { inView = false } = {}) => {
+      stop()
+      frame.current = requestAnimationFrame(() => {
+        frame.current = requestAnimationFrame(() => {
+          frame.current = 0
+          if (!el.contains(document.activeElement)) return
+          // 스크롤 뒤 다시 열기는 트리거가 화면 안일 때만 — 휠로 화면 밖까지 굴린 것은 닫힌 채로
+          if (inView) {
+            const r = el.getBoundingClientRect()
+            if (
+              r.bottom <= 0 ||
+              r.right <= 0 ||
+              r.top >= window.innerHeight ||
+              r.left >= window.innerWidth
+            )
+              return
+          }
+          open()
+        })
+      })
+    },
+    [stop, open]
+  )
+  /**
+   * 열린 동안 트리거 둘레의 스크롤 — react-aria useCloseOnScroll이 부른다(트리거의 조상이면 어떤 스크롤이든 · 연 뒤부터 들음).
+   * 키보드 초점이 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 자리에 다시 연다 — 부하 걸린 리눅스 webkit에서 초점이 건
+   * 문서 스크롤이 두 틀 뒤에 와 열린 풍선이 닫힌 채 남았다(스팀덱 게이트 9fd15b84e36d tooltip UC-63-10 · 결정 143).
+   * 마우스로 연 것 · 초점이 떠난 것 · 트리거가 화면 밖으로 간 것은 그대로 닫는다
+   */
+  const scrolled = useCallback(() => {
+    const el = trigger.current
+    const at = document.activeElement
+    close()
+    if (el && at && el.contains(at) && at.matches(":focus-visible"))
+      openByFocus(el, { inView: true })
+  }, [close, openByFocus])
 
   useEffect(() => {
     const me = () => {
@@ -149,15 +190,7 @@ export function Tooltip({
         onFocus={(e) => {
           if (isDisabled || !(e.target as Element).matches(":focus-visible"))
             return
-          const el = e.target
-          stop()
-          // 초점이 가며 스크롤되면 열린 풍선이 닫힌다 — 두 번째 그림 틀에서 연다. 그 사이의 닫힘은 이 열기를 지운다(stop)
-          frame.current = requestAnimationFrame(() => {
-            frame.current = requestAnimationFrame(() => {
-              frame.current = 0
-              if (document.activeElement === el) open()
-            })
-          })
+          openByFocus(e.target as Element)
         }}
         onKeyDown={(e) => {
           // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(넘기지는 않는다 — 풍선이 없으니 아래 창의 Esc다)
@@ -172,8 +205,8 @@ export function Tooltip({
           value={{
             isOpen: shown,
             open,
-            // 스크롤(true)은 바로, 풍선에서 나간 것은 잠깐 기다린다
-            close: (now) => (now ? close() : leave()),
+            // 스크롤(true)은 바로(초점으로 연 것은 스크롤이 지난 뒤 다시 엶 — scrolled), 풍선에서 나간 것은 잠깐 기다린다
+            close: (now) => (now ? scrolled() : leave()),
             shouldSkipAnimation: skip,
           }}
         >
