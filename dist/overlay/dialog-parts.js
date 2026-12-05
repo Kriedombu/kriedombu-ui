@@ -8,6 +8,7 @@ import { DialogTrigger } from "react-aria-components";
 import { clearAnnouncer } from "react-aria/private/live-announcer/LiveAnnouncer";
 import { Alert, AlertActions } from "../notice/Alert.js";
 import { useOverlayMark } from "./use-overlay.js";
+import { observeSize } from "../core/observe-size.js";
 export function DialogAlert({ error }) {
     if (!error)
         return null;
@@ -47,11 +48,7 @@ export function DialogBody({ className, children, bodyRef, slot = "dialog-body",
         if (!el)
             return;
         const measure = () => setScrollable(el.scrollHeight > el.clientHeight + 1 && !el.querySelector(FOCUSABLE));
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
-        for (const c of el.children)
-            ro.observe(c);
-        return () => ro.disconnect();
+        return observeSize([el, ...el.children], measure);
     }, [ref, children]);
     return (_jsx("div", { ref: ref, className: className, "data-slot": slot, "data-dialog-scroll": isScrollable ? "" : undefined, tabIndex: isScrollable ? 0 : undefined, children: children }));
 }

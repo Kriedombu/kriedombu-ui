@@ -1,0 +1,43 @@
+{
+  "id": "back-forward-refresh",
+  "name": "BackForwardRefresh",
+  "path": "dist/next/back-forward-refresh.d.ts",
+  "import": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"",
+  "summary": "뒤로 가기 때 데이터를 새로 받음(앱 공용)",
+  "avoid": "관리자 셸에는 두지 않음(필요한 앱만) · 디자인 시스템 진입점에는 없음",
+  "description": "뒤로 · 앞으로로 돌아온 화면을 서버에서 다시 받는다 — 앱에 한 번. 제 Suspense 경계 안에서 질의를 읽는다(앱이 경계를 두지 않음)",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "back-forward-refresh",
+    "title": "뒤로 · 앞으로 때 새로고침"
+  },
+  "props": {},
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "back-forward-refresh--1",
+      "name": "쓰는 법",
+      "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\n\n<BackForwardRefresh />"
+    },
+    {
+      "id": "back-forward-refresh--2",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\n\n// 앱 레이아웃에 한 번 — 뒤로 · 앞으로 온 화면의 서버 데이터를 새로 받는다\n<body>\n  {children}\n  <BackForwardRefresh />\n</body>"
+    },
+    {
+      "id": "back-forward-refresh--3",
+      "name": "쓰는 법 덧토막 2",
+      "snippet": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"\nimport { NextRouter } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  {children}\n  <BackForwardRefresh />\n</NextRouter>"
+    }
+  ]
+}

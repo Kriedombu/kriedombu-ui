@@ -7,6 +7,12 @@ export type LinkCardProps = DomProps & {
     title: string;
     /** card의 보조 글 · tile의 수 글 */
     description?: ReactNode;
+    /** card의 그림 자리(Photo 자리표시 · 표지 · 아무 그림) — 장식이면 그 안에서 alt="" */
+    media?: ReactNode;
+    /** card의 제목 위 짧은 글(분류 · 상태) */
+    eyebrow?: ReactNode;
+    /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+    orientation?: "vertical" | "horizontal";
     /** tile의 그림(24 · 선 1.6) */
     icon?: ReactNode;
     /** 할 일 · 끝남(05 여쭘-5) — 할 일은 흰 바탕 + 선, 끝남은 회색 + 체크와 글 */
@@ -16,7 +22,7 @@ export type LinkCardProps = DomProps & {
     /** 이동 중 — 흐리지 않고, 다시 눌러도 나가지 않는다 */
     isPending?: boolean;
 };
-export declare function LinkCard({ href, layout, title, description, icon, status, statusText, isPending, ...rest }: LinkCardProps): import("react").JSX.Element;
+export declare function LinkCard({ href, layout, title, description, media, eyebrow, orientation, icon, status, statusText, isPending, ...rest }: LinkCardProps): import("react").JSX.Element;
 export type LinkTilesProps = DomProps & {
     /** 목록 이름 */
     "aria-label"?: string;

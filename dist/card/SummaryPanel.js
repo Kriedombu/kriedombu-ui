@@ -8,6 +8,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { Avatar } from "../text/Avatar.js";
 import { InAsideProvider, PanelFrame } from "./Panel.js";
+import { observeSize } from "../core/observe-size.js";
 export function SummaryPanel({ title, headingLevel = 2, meta, children, footer, isSticky = false, ...rest }) {
     const ref = useRef(null);
     const [tall, setTall] = useState(false);
@@ -26,11 +27,10 @@ export function SummaryPanel({ title, headingLevel = 2, meta, children, footer, 
             setTall(el.offsetHeight > window.innerHeight - head);
         };
         measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
+        const stop = observeSize(el, measure);
         window.addEventListener("resize", measure);
         return () => {
-            ro.disconnect();
+            stop();
             window.removeEventListener("resize", measure);
         };
     }, [isSticky]);

@@ -1,0 +1,25 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+// 틀 · 어드민 셸(옆 이동 막대 + 상단바) — 영역 nav(brand · 메뉴 · user) → bar(메뉴 단추 · 접기 단추 · crumbs · 모드 메뉴) → main(D10 ④)
+// 81 SideNav · 76 Breadcrumb(bar) · 11 ThemeMenu를 한 뼈대로. 상단바 높이는 머리글과 같은 식(--c-h + --gut + --k — 05 60·70-4) · 층 40(05 70-8)
+// 옆 막대는 Shell 칸이 768 아래면 메뉴 단추 + 서랍(05 60·70-2 · 3). 상단바는 인쇄에서 빠진다(data-slot="top-bar" — 05 단추 8)
+// 앱은 테마 · 모서리(Scope)와 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싸고, 마지막 빵 조각은 화면이 SetCrumb으로 바꾼다
+// 근거: Atlassian navigation-system(SideNav → TopNav → Main — 순서가 Tab · 화면 읽기 순서) · Primer PageLayout Pane · 70 틀 공통 · W2 판정 3-2 · 7
+import { useRef } from "react";
+import { ThemeMenu } from "../button/ThemeMenu.js";
+import { domProps } from "../core/dom-props.js";
+import { usePageVar } from "../layout/page-vars.js";
+import { Breadcrumb } from "../nav/Breadcrumb.js";
+import { SideNav, SideNavRailToggle, SideNavRoot, SideNavTrigger, } from "../nav/SideNav.js";
+import { Shell } from "../nav/TopNav.js";
+import { Person } from "../text/Avatar.js";
+function TopBar({ crumbs }) {
+    const ref = useRef(null);
+    usePageVar("--kui-header-h", ref);
+    return (_jsxs("header", { ref: ref, "data-slot": "top-bar", className: "kui-admin-bar", children: [_jsx(SideNavTrigger, {}), _jsx(SideNavRailToggle, {}), _jsx("div", { className: "kui-admin-crumbs", children: _jsx(Breadcrumb, { placement: "bar", items: crumbs }) }), _jsx(ThemeMenu, {})] }));
+}
+/** 어드민 셸 틀 */
+export function AdminFrame({ brand, nav, user, crumbs, children, ...rest }) {
+    const { name, logo, ...brandRest } = brand;
+    return (_jsx(Shell, { ...domProps(rest), children: _jsx(SideNavRoot, { items: nav, logo: logo, brand: _jsx("span", { ...domProps(brandRest, "admin-brand"), className: "kui-admin-brand", children: name }), footer: user ? (_jsx(Person, { name: user.name, description: user.description })) : undefined, children: _jsxs("div", { className: "kui-admin-frame", children: [_jsx("div", { className: "kui-admin-side", children: _jsx(SideNav, {}) }), _jsxs("div", { className: "kui-admin-body", children: [_jsx(TopBar, { crumbs: crumbs }), _jsx("main", { id: "main", tabIndex: -1, className: "kui-admin-main", children: children })] })] }) }) }));
+}

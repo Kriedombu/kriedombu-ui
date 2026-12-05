@@ -8,15 +8,19 @@ import { useRouter } from "react-aria/private/utils/openLink";
 import { AppLink } from "../behavior/aria-router.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { Tooltip } from "../overlay/Tooltip.js";
+import { buttonAttrs } from "./attrs.js";
 import { Button } from "./Button.js";
 import { ButtonLink } from "./ButtonLink.js";
+import { IconButton } from "./IconButton.js";
+import { LinkRoot } from "./LinkRoot.js";
 const NO_KEYS = {
     metaKey: false,
     ctrlKey: false,
     altKey: false,
     shiftKey: false,
 };
-export function BackButton({ href, fallbackHref = "/", label, variant = "ghost", ...rest }) {
+export function BackButton({ href, fallbackHref = "/", label, variant = "ghost", iconOnly = false, ...rest }) {
     const copy = useCopy();
     const router = useRouter();
     const text = label ?? copy.back.label;
@@ -31,6 +35,12 @@ export function BackButton({ href, fallbackHref = "/", label, variant = "ghost",
         a.href = fallbackHref;
         router.open(a, NO_KEYS, fallbackHref, undefined);
     };
+    if (iconOnly) {
+        const v = variant === "link" ? "ghost" : variant;
+        if (!href)
+            return (_jsx(IconButton, { ...common, variant: v, label: text, icon: icon, onPress: go }));
+        return (_jsx(Tooltip, { content: text, describes: false, children: _jsx(LinkRoot, { ...common, ...buttonAttrs({ variant: v, isIconOnly: true }), className: "button kui-button", "aria-label": text, href: href, children: _jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: icon }) }) }));
+    }
     if (variant === "link") {
         const inner = (_jsxs(_Fragment, { children: [_jsx(ChevronLeft, { size: 16, "aria-hidden": "true" }), _jsx("span", { className: "kui-label", children: text })] }));
         return href ? (_jsx(AppLink, { ...common, className: "kui-back-link", href: href, children: inner })) : (_jsx(AriaButton, { ...common, className: "kui-back-link", onPress: go, children: inner }));

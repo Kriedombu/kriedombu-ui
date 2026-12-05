@@ -6,6 +6,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from "react";
 import { domProps } from "../core/dom-props.js";
 import { Tooltip } from "../overlay/Tooltip.js";
+import { observeSize } from "../core/observe-size.js";
 export function Truncate({ children, lines = 1, maxWidth, title, isFocusable = true, ...rest }) {
     const ref = useRef(null);
     const [cut, setCut] = useState(false);
@@ -16,11 +17,10 @@ export function Truncate({ children, lines = 1, maxWidth, title, isFocusable = t
         const measure = () => setCut(el.scrollWidth > el.clientWidth + 1 ||
             el.scrollHeight > el.clientHeight + 1);
         measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
+        const stop = observeSize(el, measure);
         // 글꼴이 늦게 와도 다시 잰다
         void document.fonts?.ready.then(measure);
-        return () => ro.disconnect();
+        return stop;
     }, [children, lines]);
     const tip = title === null ? null : (title ?? children);
     const hasTip = cut && tip !== null;

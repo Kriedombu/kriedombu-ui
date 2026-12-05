@@ -1,0 +1,189 @@
+{
+  "id": "data-table",
+  "name": "DataTable",
+  "path": "dist/table/DataTable.d.ts",
+  "import": "import { DataTable } from \"kriedombu-ui\"",
+  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "data-table",
+    "title": "표(좁으면 리스트) · 행 메뉴"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "columns": {
+      "required": true,
+      "tsType": {
+        "name": "Column<T>[]"
+      },
+      "description": "열 정의 — { id, label, cell(row) }"
+    },
+    "rows": {
+      "required": true,
+      "tsType": {
+        "name": "readonly T[]"
+      },
+      "description": "줄 데이터"
+    },
+    "sort": {
+      "required": false,
+      "tsType": {
+        "name": "TableSort"
+      }
+    },
+    "defaultSort": {
+      "required": false,
+      "tsType": {
+        "name": "TableSort"
+      }
+    },
+    "onSortChange": {
+      "required": false,
+      "tsType": {
+        "name": "(sort: TableSort) => void"
+      }
+    },
+    "sortHref": {
+      "required": false,
+      "tsType": {
+        "name": "(sort: TableSort) => string"
+      },
+      "description": "열 머리 정렬을 주소로(링크)"
+    },
+    "rowMenu": {
+      "required": false,
+      "tsType": {
+        "name": "(row: T) => ReactNode"
+      },
+      "description": "줄 끝 동작 메뉴(RowMenu)"
+    },
+    "rowName": {
+      "required": false,
+      "tsType": {
+        "name": "(row: T) => string"
+      }
+    },
+    "empty": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isLoading": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "skeletonRows": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "narrow": {
+      "required": false,
+      "tsType": {
+        "name": "\"list\" | \"scroll\""
+      },
+      "description": "좁을 때 꼴 — 리스트(기본) · 가로 스크롤"
+    },
+    "listItem": {
+      "required": false,
+      "tsType": {
+        "name": "(row: T) => ReactNode"
+      }
+    },
+    "minWidth": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "currentId": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "selectionMode": {
+      "required": false,
+      "tsType": {
+        "name": "\"none\" | \"multiple\""
+      },
+      "defaultValue": {
+        "value": "\"none\""
+      }
+    },
+    "selectedKeys": {
+      "required": false,
+      "tsType": {
+        "name": "readonly string[]"
+      }
+    },
+    "defaultSelectedKeys": {
+      "required": false,
+      "tsType": {
+        "name": "readonly string[]"
+      }
+    },
+    "onSelectionChange": {
+      "required": false,
+      "tsType": {
+        "name": "(keys: string[]) => void"
+      }
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"card\" | \"flush\""
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Table"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "data-table--1",
+      "name": "쓰는 법",
+      "snippet": "import { CellLink, DataTable, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"no\", label: \"주문 번호\", cell: (o) => <CellLink href={`/orders/${o.id}`}>{o.no}</CellLink> },\n  { id: \"amount\", label: \"금액\", cell: (o) => o.amount },\n]\n<DataTable label=\"주문 목록\" columns={columns} rows={orders} />"
+    },
+    {
+      "id": "data-table--2",
+      "name": "황금 페이지 detail-page",
+      "snippet": "import { DataTable } from \"kriedombu-ui\"\n\n<DataTable label=\"주문 품목\" columns={COLUMNS} rows={LINES} />"
+    },
+    {
+      "id": "data-table--3",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { DataTable } from \"kriedombu-ui\"\n\n<DataTable label=\"신청서 목록\" columns={COLUMNS} rows={APPS} />"
+    }
+  ]
+}

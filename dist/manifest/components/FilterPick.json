@@ -1,0 +1,111 @@
+{
+  "id": "filter-pick",
+  "name": "FilterPick",
+  "path": "dist/choice/FilterPick.d.ts",
+  "import": "import { FilterPick } from \"kriedombu-ui\"",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "filter",
+    "title": "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "options": {
+      "required": true,
+      "tsType": {
+        "name": "readonly SelectOption[]"
+      },
+      "description": "한 조건의 보기 — 버튼을 누르면 펼침"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      }
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(value: string | null) => void"
+      }
+    },
+    "clearable": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "clearLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "filter-pick--1",
+      "name": "쓰는 법",
+      "snippet": "import { FilterBar, FilterPick, SortMenu } from \"kriedombu-ui\"\n\n<FilterBar label=\"주문 필터\" sort={<SortMenu options={SORTS} />}>\n  <FilterPick label=\"상태\" options={STATES} value={state} onChange={setState} />\n</FilterBar>"
+    },
+    {
+      "id": "filter-pick--2",
+      "name": "데모 앱 /parts/filter",
+      "snippet": "import { FilterPick } from \"kriedombu-ui\"\n\n<FilterPick\n  label=\"상태\"\n  options={opts(STATES)}\n  value={st}\n  onChange={(v) => nav.set({ st: v })}\n/>"
+    },
+    {
+      "id": "filter-pick--3",
+      "name": "데모 앱 /parts/filter",
+      "snippet": "import { FilterPick } from \"kriedombu-ui\"\n\n<FilterPick\n  label=\"수단\"\n  options={opts(PM)}\n  value={pm}\n  onChange={(v) => nav.set({ pm: v })}\n/>"
+    }
+  ]
+}

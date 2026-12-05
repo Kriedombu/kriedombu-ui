@@ -14,4 +14,5 @@ export * from "./overlay/index.js";
 export * from "./photo/index.js";
 export * from "./status/index.js";
 export * from "./table/index.js";
+export * from "./templates/index.js";
 export * from "./text/index.js";

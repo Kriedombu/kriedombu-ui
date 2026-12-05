@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore, } from "react";
+import { observeSize } from "../core/observe-size.js";
 const RM = "(prefers-reduced-motion: reduce)";
 /** 움직임 줄이기 — 서버와 붙기 전은 true(첫 그림이 튀지 않게 · 명세 107) */
 export function useReducedMotion() {
@@ -16,9 +17,11 @@ export function useWidth(ref) {
         const el = ref.current;
         if (!el)
             return;
-        const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
-        ro.observe(el);
-        return () => ro.disconnect();
+        return observeSize(el, (es) => {
+            const e = es.at(-1);
+            if (e)
+                setW(Math.round(e.contentRect.width));
+        });
     }, [ref]);
     return w;
 }

@@ -4,6 +4,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { Children, Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { domProps } from "../core/dom-props.js";
 import { GroupItemProvider } from "./group.js";
+import { observeSize } from "../core/observe-size.js";
 /** 조각(Fragment) 안의 단추도 하나씩 */
 function flatten(children, prefix = "") {
     return Children.toArray(children).flatMap((c, i) => {
@@ -47,10 +48,9 @@ export function ButtonGroup({ children, align = "end", stackNarrow = true, isPen
         const el = ref.current;
         if (!el)
             return;
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
+        const stop = observeSize(el, measure);
         void document.fonts?.ready.then(measure);
-        return () => ro.disconnect();
+        return stop;
     }, [measure]);
     return (_jsx("div", { ...domProps(rest, "button-group"), ref: ref, role: rest["aria-label"] ? "group" : undefined, className: "kui-button-group", "data-align": align, "data-narrow": stackNarrow ? "fill" : undefined, "data-count": items.length > 3 ? "many" : items.length, "data-stacked": stacked ? "" : undefined, children: items.map(([key, c], i) => (_jsx(GroupItemProvider, { isPending: isPending, isMain: i === main, children: c }, key))) }));
 }

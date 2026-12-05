@@ -1,0 +1,105 @@
+{
+  "id": "area-chart",
+  "name": "AreaChart",
+  "path": "dist/chart/AreaChart.d.ts",
+  "import": "import { AreaChart } from \"kriedombu-ui\"",
+  "summary": "영역 — 이어지는 추이 · 도넛 — 전체 가운데 몫",
+  "avoid": "칸이 적으면 Bars · 조각이 많으면 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "chart-area-donut",
+    "title": "영역 · 도넛 차트"
+  },
+  "props": {
+    "name": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "format": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "comma"
+      }
+    },
+    "axis": {
+      "required": false,
+      "tsType": {
+        "name": "(v: number) => string"
+      },
+      "defaultValue": {
+        "value": "format"
+      }
+    },
+    "isInteger": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "activeIndex": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      }
+    },
+    "onActiveChange": {
+      "required": false,
+      "tsType": {
+        "name": "(i: number | null) => void"
+      }
+    },
+    "data": {
+      "required": true,
+      "tsType": {
+        "name": "readonly AreaDatum[]"
+      },
+      "description": "점 — { label, value }"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "area-chart--1",
+      "name": "데모 앱 /parts/chart-area-donut",
+      "snippet": "import { AreaChart } from \"kriedombu-ui\"\n\n<AreaChart\n  data={DAYS}\n  name=\"주문\"\n  format={(v) => `${num(v)}건`}\n  isInteger\n  onActiveChange={setArea}\n/>"
+    },
+    {
+      "id": "area-chart--2",
+      "name": "데모 앱 /parts/chart-area-donut",
+      "snippet": "import { AreaChart } from \"kriedombu-ui\"\n\n<AreaChart data={[{ label: \"오늘\", value: 32 }]} name=\"주문\" />"
+    },
+    {
+      "id": "area-chart--3",
+      "name": "데모 앱 /parts/chart-area-donut",
+      "snippet": "import { AreaChart } from \"kriedombu-ui\"\n\n<AreaChart\n  data={[\"월\", \"화\", \"수\", \"목\"].map((label) => ({\n    label,\n    value: 0,\n  }))}\n  name=\"반품\"\n/>"
+    }
+  ]
+}

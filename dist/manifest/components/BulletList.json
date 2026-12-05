@@ -1,0 +1,76 @@
+{
+  "id": "bullet-list",
+  "name": "BulletList",
+  "path": "dist/text/List.d.ts",
+  "import": "import { BulletList } from \"kriedombu-ui\"",
+  "summary": "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
+  "avoid": "오류 목록은 ErrorSummary · 이름과 값은 DetailList",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "lists",
+    "title": "점 목록 · 번호 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": false,
+      "tsType": {
+        "name": "readonly ReactNode[]"
+      },
+      "description": "항목 배열"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "mark": {
+      "required": false,
+      "tsType": {
+        "name": "\"check\" | \"none\""
+      },
+      "defaultValue": {
+        "value": "\"check\""
+      },
+      "description": "앞 표시 — check(기본) · none"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "bullet-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { BulletList } from \"kriedombu-ui\"\n\n<BulletList items={[\"당일 출고\", \"묶음 할인\", \"세금계산서 발행\"]} />"
+    },
+    {
+      "id": "bullet-list--2",
+      "name": "데모 앱 /parts/lists",
+      "snippet": "import { BulletList } from \"kriedombu-ui\"\n\n<BulletList\n  items={[\n    \"평일 오후 2시 전 주문은 당일 출고\",\n    \"30만 원 넘으면 배송비 무료\",\n    \"포장은 이중골 상자\",\n  ]}\n/>"
+    },
+    {
+      "id": "bullet-list--3",
+      "name": "데모 앱 /parts/lists",
+      "snippet": "import { BulletList } from \"kriedombu-ui\"\n\n<BulletList>\n  <span>평일 오후 2시 전에 주문하시면 그날 출고합니다</span>\n  <span>짧은 줄</span>\n</BulletList>"
+    }
+  ]
+}

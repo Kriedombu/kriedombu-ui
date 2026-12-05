@@ -1,0 +1,198 @@
+{
+  "id": "segmented-control",
+  "name": "SegmentedControl",
+  "path": "dist/choice/SegmentedControl.d.ts",
+  "import": "import { SegmentedControl } from \"kriedombu-ui\"",
+  "summary": "두셋에서 다섯 가지 짧은 값을 한 줄에서 선택 — 기간 · 언어 · 점수",
+  "avoid": "글이 길거나 5개 초과면 Select · 화면을 나누면 Tabs",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "segmented-control",
+    "title": "segmented control · 점수 줄"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isLabelHidden": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "options": {
+      "required": true,
+      "tsType": {
+        "name": "readonly SegmentOption[]"
+      },
+      "description": "보기 목록"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "description": "선택한 값(조절됨)"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      },
+      "defaultValue": {
+        "value": "null"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(value: string | null) => void"
+      }
+    },
+    "fullWidth": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "같은 너비로 채움"
+    },
+    "scale": {
+      "required": false,
+      "tsType": {
+        "name": "\"auto\" | \"score\""
+      },
+      "defaultValue": {
+        "value": "\"auto\""
+      },
+      "description": "score면 1-10 점수 칸(좁으면 두 줄)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "segmented-control--1",
+      "name": "쓰는 법",
+      "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간\"\n  options={[{ value: \"w\", label: \"1주\" }, { value: \"m\", label: \"1개월\" }]}\n  value={period}\n  onChange={setPeriod}\n/>"
+    },
+    {
+      "id": "segmented-control--2",
+      "name": "데모 앱 /parts/segmented-control",
+      "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간(조절됨)\"\n  name=\"early\"\n  options={PERIOD}\n  value={early.v}\n  onChange={(x) => setEarly((e) => ({ v: x, n: e.n + 1 }))}\n/>"
+    },
+    {
+      "id": "segmented-control--3",
+      "name": "데모 앱 /parts/segmented-control",
+      "snippet": "import { SegmentedControl } from \"kriedombu-ui\"\n\n<SegmentedControl\n  label=\"기간(조절 안 됨)\"\n  name=\"early-u\"\n  defaultValue=\"w\"\n  options={PERIOD}\n/>"
+    }
+  ]
+}

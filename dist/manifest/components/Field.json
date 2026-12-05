@@ -1,0 +1,256 @@
+{
+  "id": "field",
+  "name": "Field",
+  "path": "dist/input/Field.d.ts",
+  "import": "import { Field } from \"kriedombu-ui\"",
+  "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
+  "avoid": "여러 줄은 TextArea · 수는 AmountInput · QuantityField · 값이 정해져 있으면 Select",
+  "description": "입력 칸(명세 13) — 한 줄 글",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "field",
+    "title": "입력 칸"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "라벨(필수 — 칸의 접근 가능한 이름)"
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아래 도움말"
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "오류 글 — 도움말 자리에 나와 아래가 밀리지 않음"
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "필수 — 별표는 보이고 읽기는 aria-required"
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "FieldWidth"
+      },
+      "description": "칸 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)"
+    },
+    "showCount": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "countMax": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "maxLength": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "countBy": {
+      "required": false,
+      "tsType": {
+        "name": "CountBy"
+      }
+    },
+    "onBlur": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "onFocus": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(v: string) => void"
+      }
+    },
+    "type": {
+      "required": false,
+      "tsType": {
+        "name": "\"text\" | \"email\" | \"tel\" | \"url\""
+      },
+      "defaultValue": {
+        "value": "\"text\""
+      }
+    },
+    "inputMode": {
+      "required": false,
+      "tsType": {
+        "name": "FieldInputMode"
+      }
+    },
+    "placeholder": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "prefix": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "suffix": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "inputRef": {
+      "required": false,
+      "tsType": {
+        "name": "Ref<HTMLInputElement>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Input",
+      "TextField"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "field--1",
+      "name": "쓰는 법",
+      "snippet": "import { Field } from \"kriedombu-ui\"\n\n<Field label=\"상호\" name=\"company\" isRequired errorMessage={errors.company} />\n<Field label=\"담당자\" name=\"manager\" width=\"half\" />"
+    },
+    {
+      "id": "field--2",
+      "name": "README 토막 2",
+      "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
+    },
+    {
+      "id": "field--3",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { Field } from \"kriedombu-ui\"\n\n<Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />"
+    }
+  ]
+}

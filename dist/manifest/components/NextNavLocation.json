@@ -1,0 +1,46 @@
+{
+  "id": "next-nav-location",
+  "name": "NextNavLocation",
+  "path": "dist/next/nav-location.d.ts",
+  "import": "import { NextNavLocation } from \"kriedombu-ui/next\"",
+  "summary": "셸(레이아웃)을 감싸 지금 위치를 Next 이동에 잇는다(usePathname · useSearchParams) — 셸 틀의 지금 메뉴 표시가 화면 이동을 따라간다.",
+  "description": "셸(레이아웃)을 감싸 지금 위치를 Next 이동에 잇는다(usePathname · useSearchParams) — 셸 틀의 지금 메뉴 표시가 화면 이동을 따라간다.\n질의는 제 Suspense 경계 안에서 읽으므로 정적으로 미리 그리는 경로에서도 앱이 경계를 두지 않는다(next build가 그대로 통과)",
+  "jsDocTags": {},
+  "layer": null,
+  "layerEn": null,
+  "part": null,
+  "props": {
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "next-nav-location--1",
+      "name": "황금 페이지 admin-frame",
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  <AdminFrame\n    brand={{ name: \"자재몰 관리\" }}\n    nav={NAV}\n    user={{ name: \"김담당\", description: \"관리자\" }}\n    crumbs={crumbsOf(pathname)}\n  >\n    {children}\n  </AdminFrame>\n</NextNavLocation>"
+    },
+    {
+      "id": "next-nav-location--2",
+      "name": "황금 페이지 site-frame",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<NextNavLocation>\n  <SiteFrame\n    brand={{ name: \"자재몰\", href: \"/golden/list-page\" }}\n    nav={[\n      { href: \"/golden/list-page\", label: \"상품\" },\n      { href: \"/golden/form-page\", label: \"주문서\" },\n    ]}\n    navTitle=\"자재몰\"\n    tools={[\n      {\n        href: \"/golden/form-page\",\n        label: \"장바구니\",\n        icon: <ShoppingCart />,\n        count: 2,\n      },\n    ]}\n    footer={{\n      lines: [\"자재몰 · 대표 김하나\", \"사업자 등록 번호 000-00-00000\"],\n      links: [{ href: \"/golden/list-page\", label: \"이용약관\" }],\n    }}\n  >\n    {children}\n  </SiteFrame>\n</NextNavLocation>"
+    },
+    {
+      "id": "next-nav-location--3",
+      "name": "샘플 셸 admin-shell",
+      "snippet": "import { Scope } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  {review}\n  <Scope theme=\"admin\" radius=\"base\">\n    <>{/* … */}</>\n  </Scope>\n</NextNavLocation>"
+    }
+  ]
+}

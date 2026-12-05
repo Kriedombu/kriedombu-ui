@@ -1,0 +1,138 @@
+{
+  "id": "drawer",
+  "name": "Drawer",
+  "path": "dist/overlay/Drawer.d.ts",
+  "import": "import { Drawer } from \"kriedombu-ui\"",
+  "summary": "좁은 너비에서 화면 옆이나 위에서 나오는 패널 — 필터 · 메뉴 · 헤더 검색(위)",
+  "avoid": "넓은 너비는 사이드 패널 · 짧은 선택은 Menu · 아래에서 올리면 BottomSheet",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "drawer",
+    "title": "드로어"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    },
+    "trigger": {
+      "required": false,
+      "tsType": {
+        "name": "ReactElement"
+      },
+      "description": "여는 버튼"
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "footer": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "아래 버튼 그룹(「결과 보기」)"
+    },
+    "closeOnLink": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "description": "안의 링크를 누르면 닫힘(메뉴 드로어)"
+    },
+    "closeLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "count": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"left\" | \"right\" | \"top\""
+      },
+      "defaultValue": {
+        "value": "\"left\""
+      },
+      "description": "left(기본) · right · top(헤더에서 내려오는 검색 — 너비 100%)"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"menu\" | \"panel\""
+      },
+      "defaultValue": {
+        "value": "\"panel\""
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Drawer",
+      "useOverlayState"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "drawer--1",
+      "name": "쓰는 법",
+      "snippet": "import { Search } from \"lucide-react\"\nimport { Button, Drawer, IconButton, SearchField } from \"kriedombu-ui\"\n\n<Drawer trigger={<Button variant=\"outline\">필터</Button>} title=\"필터\" placement=\"right\">\n  {filters}\n</Drawer>\n\n<Drawer trigger={<IconButton label=\"검색 열기\" icon={<Search />} />} title=\"사이트 검색\" placement=\"top\">\n  <SearchField label=\"사이트 검색\" action=\"/search\" autoFocus />\n</Drawer>"
+    },
+    {
+      "id": "drawer--2",
+      "name": "데모 앱 /parts/drawer",
+      "snippet": "import { Button, Drawer } from \"kriedombu-ui\"\n\n<Drawer\n  trigger={<Button variant=\"outline\">필터</Button>}\n  placement=\"right\"\n  title=\"필터\"\n  count={count}\n  footer={\n    <>\n      <Button\n        variant=\"outline\"\n        onPress={() => setOn({ stock: false, bundle: false })}\n      >\n        초기화\n      </Button>\n      <Button slot=\"close\">{n}개 보기</Button>\n    </>\n  }\n>\n  <div>\n    <>{/* … */}</>\n  </div>\n</Drawer>"
+    },
+    {
+      "id": "drawer--3",
+      "name": "데모 앱 /parts/drawer",
+      "snippet": "import { Button, Drawer, IconButton, ThemeToggle } from \"kriedombu-ui\"\nimport { Menu as MenuIcon } from \"lucide-react\"\n\n<Drawer\n  trigger={<IconButton label=\"메뉴 열기\" icon={<MenuIcon />} tooltip={false} />}\n  size=\"menu\"\n  title=\"메뉴\"\n  closeOnLink={closeOnLink}\n>\n  <nav aria-label=\"서랍 메뉴\">\n    <ul>\n      <>{/* … */}</>\n    </ul>\n  </nav>\n  <ThemeToggle variant=\"row\" />\n  <form\n    onSubmit={(e) => {\n      e.preventDefault()\n      setSent((x) => x + 1)\n    }}\n  >\n    <Button type=\"submit\" variant=\"outline\">\n      <>{/* … */}</>\n    </Button>\n  </form>\n  <form method=\"get\" action=\"/parts/drawer\">\n    <input type=\"hidden\" name=\"q\" value=\"box\" />\n    <Button type=\"submit\" variant=\"outline\">\n      <>{/* … */}</>\n    </Button>\n  </form>\n</Drawer>"
+    }
+  ]
+}

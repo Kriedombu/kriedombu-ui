@@ -1,0 +1,66 @@
+{
+  "id": "file-list",
+  "name": "FileList",
+  "path": "dist/input/FileList.d.ts",
+  "import": "import { FileList } from \"kriedombu-ui\"",
+  "summary": "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
+  "avoid": "폼에 싣는 칸은 FileField",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "file-button",
+    "title": "파일 버튼 · 파일 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly FileItem[]"
+      },
+      "description": "파일마다 상태 — 업로드 중 · 완료 · 거절 · 실패"
+    },
+    "fallbackRef": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "file-list--1",
+      "name": "쓰는 법",
+      "snippet": "import { FileButton, FileList } from \"kriedombu-ui\"\n\n<FileButton label=\"거래처 CSV\" buttonLabel=\"파일 선택\" accept=\".csv\" onFilesChange={upload} />\n<FileList items={files} />"
+    },
+    {
+      "id": "file-list--2",
+      "name": "데모 앱 /parts/file-button",
+      "snippet": "import { FileList } from \"kriedombu-ui\"\n\n<FileList items={items} />"
+    },
+    {
+      "id": "file-list--3",
+      "name": "데모 앱 /parts/file-button",
+      "snippet": "import { FileList } from \"kriedombu-ui\"\n\n<FileList\n  aria-label=\"삭제하는 목록\"\n  fallbackRef={upload}\n  items={names.map((name) => ({\n    id: name,\n    name,\n    status: \"idle\",\n    meta: \"1KB\",\n    actions: {\n      onRemove: () => setNames((x) => x.filter((y) => y !== name)),\n    },\n  }))}\n/>"
+    }
+  ]
+}

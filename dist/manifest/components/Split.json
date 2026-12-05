@@ -1,0 +1,78 @@
+{
+  "id": "split",
+  "name": "Split",
+  "path": "dist/layout/Grid.d.ts",
+  "import": "import { Split } from \"kriedombu-ui\"",
+  "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "description": "본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "grid",
+    "title": "카드 그리드 · 두 열"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"aside\" | \"half\" | \"filter\""
+      },
+      "defaultValue": {
+        "value": "\"aside\""
+      },
+      "description": "aside · half · filter"
+    },
+    "asideWidth": {
+      "required": false,
+      "tsType": {
+        "name": "256 | 320"
+      },
+      "defaultValue": {
+        "value": "320"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "split--1",
+      "name": "쓰는 법",
+      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\">{cards}</CardGrid>\n</Split>"
+    },
+    {
+      "id": "split--2",
+      "name": "데모 앱 /parts/grid",
+      "snippet": "import { Split } from \"kriedombu-ui\"\n\n<Split>\n  <>{/* … */}</>\n</Split>"
+    },
+    {
+      "id": "split--3",
+      "name": "데모 앱 /parts/grid",
+      "snippet": "import { Split } from \"kriedombu-ui\"\n\n<Split asideWidth={256}>\n  <>{/* … */}</>\n</Split>"
+    }
+  ]
+}

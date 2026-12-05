@@ -1,0 +1,88 @@
+{
+  "id": "status-tabs",
+  "name": "StatusTabs",
+  "path": "dist/choice/StatusTabs.d.ts",
+  "import": "import { StatusTabs } from \"kriedombu-ui\"",
+  "summary": "상태 · 분류처럼 주소를 바꾸는 하나 선택 — 목록 위 「전체 · 승인 대기 · 배송 중」",
+  "avoid": "화면 안 내용을 나누면 Tabs · 여러 조건은 FilterBar",
+  "description": "서버 컴포넌트에서도 그린다",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "status-tabs",
+    "title": "상태 필터 링크"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹 이름"
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly StatusTab[]"
+      },
+      "description": "줄마다 { label, href, isCurrent?, count? }"
+    },
+    "scroll": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "주소 기록을 바꿔 씀(뒤로 가기가 쌓이지 않음)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Tabs"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "status-tabs--1",
+      "name": "쓰는 법",
+      "snippet": "import { StatusTabs } from \"kriedombu-ui\"\n\n<StatusTabs\n  label=\"주문 상태\"\n  items={[\n    { label: \"전체\", href: \"?st=all\", isCurrent: true },\n    { label: \"승인 대기\", href: \"?st=wait\", count: 5 },\n  ]}\n/>"
+    },
+    {
+      "id": "status-tabs--2",
+      "name": "데모 앱 /parts/status-tabs",
+      "snippet": "import { StatusTabs } from \"kriedombu-ui\"\n\n<StatusTabs\n  label=\"주문 상태\"\n  replace={push ? false : undefined}\n  items={ITEMS.map((i) => ({\n    label: i.label,\n    count: i.count,\n    href: i.key\n      ? `/parts/status-tabs?${push ? \"history=push&\" : \"\"}state=${i.key}`\n      : `/parts/status-tabs${push ? \"?history=push\" : \"\"}`,\n    isCurrent: i.key === now,\n  }))}\n/>"
+    },
+    {
+      "id": "status-tabs--3",
+      "name": "데모 앱 /parts/status-tabs",
+      "snippet": "import { StatusTabs } from \"kriedombu-ui\"\n\n<StatusTabs\n  label=\"집계 단위\"\n  items={[\n    { label: \"일\", href: \"#d\", isCurrent: true },\n    { label: \"주\", href: \"#w\" },\n    { label: \"월\", href: \"#m\" },\n  ]}\n/>"
+    }
+  ]
+}

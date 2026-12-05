@@ -10,24 +10,29 @@
 | `kriedombu-ui/theme` | 시드 색 하나로 테마를 만드는 함수 · 프리셋 테마 값 |
 | `kriedombu-ui/styles.css` · `kriedombu-ui/layers.css` · `kriedombu-ui/theme/*.css` | 패키지 CSS · 캐스케이드 레이어 순서 · 프리셋 테마(darren-web · darren-admin) |
 | `kriedombu-ui/tokens.json` | 크기 · 간격 · radius · 모션 토큰(DTCG 2025.10) |
+| `kriedombu-ui/eslint` | 조립 린트 — flat config `kuiLint` · 플러그인 `kuiPlugin`(아래 12) |
+| `kriedombu-ui/testing` | 렌더 검사 도우미 `checkRender` — Playwright의 Page · Frame을 받음(아래 14) |
+| `kriedombu-ui/claude-settings.json` | Claude Code 훅 샘플 — 편집 뒤 린트 · 끝낼 때 검사(아래 15) |
 
 컴포넌트마다의 사용법(언제 · 사용하지 않을 때 · 주요 props · 코드)과 토큰 · 테마 · 층 설명은 데모 앱의 `/guide`(가이드)와 `/parts/<컴포넌트>`(컴포넌트 페이지)에 있습니다.
 
 ## 설치 · 사용법
 
-### 1. 설치 — 패키지와 피어 의존성 8개(next는 Next 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS
+### 1. 설치 — 패키지와 피어 의존성 9개(next는 Next 앱만) · 코드 예가 import하는 아이콘 · 글꼴 · Tailwind PostCSS
 
-피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일)는 아래 코드 예가 앱에서 직접 import하므로 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.
+피어 의존성은 패키지가 테스트한 버전 그대로 맞춥니다. Node도 테스트한 버전(26 — package.json engines)으로 적었습니다 — 다른 버전은 테스트하지 않았고, pnpm은 버전이 다르면 경고만 냅니다. lucide-react(아이콘) · pretendard(글꼴 파일 — 패키지의 피어)는 아래 코드 예가 앱에서 직접 부르므로(import · 글꼴 파일 경로) 앱에도 적습니다(pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다). 패키지는 비공개 GitHub 레포의 버전 태그(빌드된 패키지 파일만 든 커밋)에서 받으므로 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 버전마다 바뀐 것은 CHANGELOG.md에 있습니다. 패키지 파일(tarball)로 받을 때는 kriedombu-ui 자리에 파일 경로를 적습니다.
 
 ```bash
-pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.1.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.4.5 lucide-react@1.48.0 pretendard@1.3.9
+pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.1.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3
 ```
 
 ### 2. postcss.config.mjs
 
 ```js
-export default { plugins: { "@tailwindcss/postcss": {} } }
+const config = { plugins: { "@tailwindcss/postcss": {} } }
+
+export default config
 ```
 
 ### 3. react-aria-components 하나만(중복 설치 없음) — pnpm-workspace.yaml
@@ -52,17 +57,22 @@ overrides:
 
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
-패키지는 글꼴 이름(Pretendard)만 적습니다 — 글꼴 파일은 앱이 pretendard 패키지의 dynamic-subset CSS 등으로 싣습니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 둡니다 — 없으면 useNavBusy가 아무것도 보이지 않습니다.
+글꼴 Pretendard(pretendard 1.3.9 — 패키지의 피어)는 앱이 next/font/local로 싣습니다. variable을 --kui-font-body로 주면 패키지 CSS의 body 글꼴이 그 글꼴을 씁니다 · preload는 기본 참(페이지 head에 글꼴 preload 링크) · adjustFontFallback은 기본 Arial(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함). 가변 글꼴 파일 하나가 약 2MB입니다 — 첫 화면 무게가 걸리면 preload: false로 두거나, next/font/local 대신 pretendard의 dynamic-subset CSS(쓰는 글자 범위만 받음 · 미리 받기 · 크기 맞춤 없음)를 import합니다. 렌더 검사(14)는 불러온 글꼴 이름에서 pretendard를 찾습니다 — next/font/local은 상수 이름을 글꼴 이름으로 쓰므로 상수 이름을 pretendard로 둡니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 두고, useSearchParams를 읽는 그 컴포넌트만 Suspense 경계로 감쌉니다(정적으로 미리 그리는 경로에서 경계가 없으면 next build가 실패합니다) — 없으면 useNavBusy가 아무것도 보이지 않습니다.
 
 ```tsx
-import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
+import localFont from "next/font/local"
 import "./globals.css"
 import { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from "kriedombu-ui"
 import { NextRouter, RouteAnnouncer } from "kriedombu-ui/next"
 
+const pretendard = localFont({
+  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  weight: "45 920",
+  variable: "--kui-font-body",
+})
 const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#12140f" } }
 
-<html lang="ko" data-theme="light" data-density="compact" data-radius="up" className="light" suppressHydrationWarning>
+<html lang="ko" data-theme="light" data-density="compact" data-radius="up" className={`light ${pretendard.variable}`} suppressHydrationWarning>
   <head>
     <ThemeScript config={THEME} />
   </head>
@@ -89,19 +99,35 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 </FormFrame>
 ```
 
+간격은 부모가 쥡니다 — 컴포넌트는 바깥 여백(margin)을 내지 않으므로 형제 사이는 배치 컴포넌트(Stack · Row · Columns)의 `gap`(none · tight · item · card · section)으로만 주고, 좁아질 때 접는 것은 `collapseBelow`(부모 너비 임계값)로 정합니다. 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 표면 안에 놓인 판 · 알림은 스스로 평평해집니다(테두리 · 그림자 없음).
+
+#### 템플릿 선택
+
+페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출)만 받습니다 — 틀이 버튼을 그립니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다.
+
+| 틀 | 갈래 | 언제 | 쓰지 않을 때 | 황금 페이지(데모 앱 주소 · 패키지 파일) | 샘플 화면(데모 앱) |
+| --- | --- | --- | --- | --- | --- |
+| `SiteFrame` | 셸 | 손님이 보는 웹 화면의 셸입니다. 헤더(로고 · 메뉴 · 도구) → 본문 → 푸터 순서입니다. | 어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame) | `/golden/list-page` · `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products` · `/screens/checkout` |
+| `AdminFrame` | 셸 | 어드민 화면의 셸입니다. 사이드 내비게이션 → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. | 손님이 보는 웹 화면(SiteFrame) | `/golden/detail-page` · `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin` · `/screens/admin/orders` |
+| `PlainFrame` | 셸 | 메뉴 없이 본문만 놓는 셸입니다(로그인 · 알림 · 오류 페이지). | 메뉴로 다른 화면에 가야 하는 화면(SiteFrame · AdminFrame) | `/golden/focus-page` · `kriedombu-ui/dist/golden/plain-frame.tsx` | `/screens/login` · `/screens/notice?kind=404` |
+| `ListPage` | 페이지 | 같은 종류의 객체 여럿을 찾고 고릅니다(표 · 카드 그리드 + 필터 칸). | 한 객체를 볼 때(DetailPage) · 목록 옆에서 상세를 함께 볼 때(ListDetailPage) | `/golden/list-page` · `kriedombu-ui/dist/golden/list-page.tsx` | `/screens/products` · `/screens/admin/orders` |
+| `DetailPage` | 페이지 | 한 객체를 보고 그 객체에 행동합니다(머리 · 본문 + 옆칸 · 행동 줄). | 값을 입력해 저장할 때(FormPage) | `/golden/detail-page` · `kriedombu-ui/dist/golden/detail-page.tsx` | `/screens/products/p0001` · `/screens/admin/orders/OR-3006` |
+| `FormPage` | 페이지 | 값을 입력해 저장 · 주문합니다(두 열 · 한 열 · 가운데). | 읽기 위주인 객체(DetailPage) · 셸 밖 한 가지 일(FocusPage) | `/golden/form-page` · `kriedombu-ui/dist/golden/form-page.tsx` | `/screens/checkout` · `/screens/admin/products/new` |
+| `OverviewPage` | 페이지 | 판 여럿을 한 페이지에 놓습니다(대시보드 · 설정 · 보고서). | 한 종류의 목록(ListPage) | `/golden/overview-page` · `kriedombu-ui/dist/golden/overview-page.tsx` | `/screens/admin` · `/screens/admin/settings` · `/screens/admin/reports` |
+| `ListDetailPage` | 페이지 | 목록에서 고른 줄의 상세를 옆 칸에서 봅니다(부모 800 아래는 목록만). | 상세가 길어 페이지를 옮겨야 할 때(DetailPage) | `/golden/list-detail-page` · `kriedombu-ui/dist/golden/list-detail-page.tsx` | `/screens/admin/applications` |
+| `DocumentPage` | 페이지 | 문서 한 장을 앞뒤로 넘기며 봅니다(검토 · 미리 보기 — 위 줄에 뒤로 · 제목 · 앞뒤 이동). | 행동이 많은 객체(DetailPage) | `/golden/document-page` · `kriedombu-ui/dist/golden/document-page.tsx` | `/screens/admin/review/1` |
+| `FocusPage` | 페이지 | 셸 밖에서 한 가지 일만 합니다(로그인 — 가운데 · 둘로 나눔). | 셸 안의 입력(FormPage) | `/golden/focus-page` · `kriedombu-ui/dist/golden/focus-page.tsx` | `/screens/login` |
+
 ### 7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도
 
-SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션의 줄마다 icon은 필수입니다.
+SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.
 
 ```tsx
-import { Home } from "lucide-react"
-import { SideNav, SideNavRoot, type SideNavGroup } from "kriedombu-ui"
+import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
 
-const NAV: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", icon: <Home /> }] }]
-<SideNavRoot items={NAV} current={pathname}>
-  <SideNav />
-  {children}
-</SideNavRoot>
+<NavDrawer items={menu} current={pathname} title="자재몰">
+  <NavDrawerRow href="/cart">장바구니</NavDrawerRow>
+</NavDrawer>
 ```
 
 ### 8. 앱 공용 — kriedombu-ui/app · kriedombu-ui/app/next
@@ -143,6 +169,78 @@ const COPY = { copy: { label: "복사하기" } }
 const full = mergeCopy(COPY)
 ```
 
+### 12. 조립 린트 — kriedombu-ui/eslint(eslint.config.mjs 끝에)
+
+앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 아홉: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
+
+```js
+import { kuiLint } from "kriedombu-ui/eslint"
+
+const config = [...appConfig, ...kuiLint]
+
+export default config
+```
+
+### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
+
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다.
+
+```bash
+npx kriedombu-ui check
+npx kriedombu-ui render http://localhost:3000/ http://localhost:3000/orders
+```
+
+### 14. 렌더 검사 도우미 — kriedombu-ui/testing(Playwright 시험에서)
+
+render와 같은 검사를 앱의 Playwright 시험 안에서 부릅니다 — Page · Frame을 그대로 넘깁니다. violations가 비면 통과이고, 줄마다 고칠 것과 대신 쓸 것이 있습니다. maxPrimary는 한 자리의 주 동작 상한(기본 2) · allowNested는 판정받은 겹침(「바깥 › 안쪽」)만 넘김 · font: false는 글꼴 검사를 끕니다.
+
+```tsx
+import { checkRender } from "kriedombu-ui/testing"
+
+async function expectClean(page: Parameters<typeof checkRender>[0]) {
+  const { violations } = await checkRender(page, { maxPrimary: 2 })
+  if (violations.length) throw new Error(violations.join("\n"))
+}
+```
+
+### 15. Claude Code 훅 — 편집 뒤 린트 · 끝낼 때 검사(.claude/settings.json)
+
+패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths)에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다.
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/node_modules/.bin/kriedombu-ui hook lint",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/node_modules/.bin/kriedombu-ui hook stop",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 16. 에이전트 지식 — 컴포넌트 매니페스트 · 황금 페이지 · 앱 AGENTS.md 샘플
+
+패키지에 에이전트가 읽을 자료가 함께 실립니다 — 설치한 판과 늘 같습니다. dist/manifest/index.json은 목차(무리 · 층 · 황금 페이지)이고, dist/manifest/components/<이름>.json은 컴포넌트마다 언제 쓰는지 · 속성(형 · 필수 · 기본) · 컴파일한 코드 토막 셋 · 층(layer) · 놓일 자리(allowedIn) · 안에 두지 않는 것(mustNotContain) · 대신하는 것(replaces)입니다(꼴은 Storybook 컴포넌트 매니페스트 + 조립 필드). 조립 필드는 조립 린트(12) · 렌더 검사(13 · 14)가 읽는 같은 자료입니다. dist/golden/<slug>.tsx는 템플릿 열 개의 황금 페이지입니다(6절 템플릿 선택 표). 앱 AGENTS.md 샘플은 dist/manifest/AGENTS.md입니다 — 읽을 경로와 끝내기 전 검사 명령만 적었으니 앱 루트의 AGENTS.md에 옮깁니다.
+
 ## 명령(bin)
 
 | 명령 | 무엇 |
@@ -153,6 +251,9 @@ const full = mergeCopy(COPY)
 | `--allow 역할=까닭` | 검사에 걸린 역할을 까닭과 함께 넘깁니다(결과 CSS에 남습니다) |
 | `--name 이름` | 이름 테마로 씁니다(`[data-kui-theme="이름"]` 안에서만 — Scope의 theme) |
 | `kriedombu-ui copies [앱 폴더]` | Context · 저장소를 나눠 갖는 패키지(kriedombu-ui · HeroUI · React 등 — 목록은 bin/kriedombu-ui.mjs)가 앱에 하나씩인지(중복 설치 없음) 셉니다. 둘 이상이면 1과 이름 · 버전 · 자리 |
+| `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
+| `kriedombu-ui render <주소…>` | 그려진 페이지 검사(위 13 · 14) — `--max-primary n` · `--allow "바깥 › 안쪽"` · `--no-font` · `--font 이름` |
+| `kriedombu-ui hook lint` · `hook stop` | Claude Code 훅의 몸(위 15) — 표준 입력의 JSON을 읽고, 걸리면 종료 2와 표준 오류 |
 
 ## 보조 이름 — 내부용이 아닌 도우미
 

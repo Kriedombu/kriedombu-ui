@@ -11,6 +11,7 @@ import { AppLink } from "../behavior/aria-router.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { Tooltip } from "../overlay/Tooltip.js";
+import { observeSize } from "../core/observe-size.js";
 export function TextLink({ href, children, variant = "text", tone = "link", isExternal = false, isStandalone = false, scroll, replace, onClick, ...rest }) {
     const copy = useCopy();
     const ref = useRef(null);
@@ -22,10 +23,9 @@ export function TextLink({ href, children, variant = "text", tone = "link", isEx
             return;
         const measure = () => setCut(el.scrollWidth > el.clientWidth + 1);
         measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
+        const stop = observeSize(el, measure);
         void document.fonts?.ready.then(measure);
-        return () => ro.disconnect();
+        return stop;
     }, [isCell, children]);
     const link = (_jsxs(AppLink, { ...domProps(rest, "text-link"), ref: ref, "data-variant": variant, "data-tone": tone, "data-standalone": isStandalone ? "" : undefined, "data-inline-target": !isStandalone && variant === "text" ? "" : undefined, className: "kui-text-link", href: href, scroll: scroll, replace: replace, onClick: onClick, ...(isExternal && { target: "_blank", rel: "noopener noreferrer" }), children: [children, isExternal && (_jsxs(_Fragment, { children: [_jsx(ExternalLink, { size: 16, "aria-hidden": "true", className: "kui-text-link-icon" }), _jsxs("span", { className: "kui-sr-only", children: [" ", copy.link.newTab] })] }))] }));
     if (!isCell)

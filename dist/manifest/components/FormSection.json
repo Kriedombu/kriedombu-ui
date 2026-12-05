@@ -1,0 +1,87 @@
+{
+  "id": "form-section",
+  "name": "FormSection",
+  "path": "dist/input/FormFrame.d.ts",
+  "import": "import { FormSection } from \"kriedombu-ui\"",
+  "summary": "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
+  "avoid": "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
+  "description": "폼의 묶음 — 칸 사이 간격과 필수 표시 방식",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "form-frame",
+    "title": "폼 틀 · 그룹",
+    "of": "FormFrame"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "requiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "RequiredMark"
+      }
+    },
+    "headingLevel": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4"
+      },
+      "defaultValue": {
+        "value": "2"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "form-section--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, Field, FormFrame, FormSection } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"배송 정보\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <FormSection title=\"받는 분\">\n    <Field label=\"이름\" name=\"name\" isRequired />\n  </FormSection>\n</FormFrame>"
+    },
+    {
+      "id": "form-section--2",
+      "name": "데모 앱 /parts/form-frame",
+      "snippet": "import { Field, FormFrame, FormSection } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"묶음이 둘인 폼\" requiredMark=\"optional\">\n  <FormSection title=\"담당자\" description=\"연락을 받는 분입니다.\">\n    <Field label=\"이름\" isRequired />\n    <Field label=\"부서\" isOptional />\n  </FormSection>\n  <FormSection title=\"별표로 바꾼 묶음\" requiredMark=\"asterisk\">\n    <Field label=\"이름\" isRequired />\n  </FormSection>\n</FormFrame>"
+    },
+    {
+      "id": "form-section--3",
+      "name": "데모 앱 /parts/amount-input",
+      "snippet": "import { AmountInput, FormSection } from \"kriedombu-ui\"\n\n<div style={ST}>\n  <FormSection requiredMark=\"optional\">\n    <AmountInput\n      label=\"도수\"\n      isOptional\n      maxFractionDigits={2}\n      defaultValue={13.5}\n      description=\"소수 둘째 자리까지 적습니다.\"\n    />\n  </FormSection>\n  <AmountInput\n    label=\"재고\"\n    placeholder=\"비어 있음\"\n    errorMessage=\"0 이상의 숫자를 입력해 주십시오.\"\n  />\n</div>"
+    }
+  ]
+}

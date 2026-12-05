@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { useReducedMotion } from "../behavior/use-reduced-motion.js";
 import { motion } from "../core/motion.js";
 import { forgetTextWidths } from "./chart-math.js";
+import { observeSize } from "../core/observe-size.js";
 /** 폭 · 글 크기 · 글꼴 — 첫 그림(서버)에서는 폭 0이라 그리지 않는다 */
 export function useBox(ref) {
     const [box, setBox] = useState({
@@ -25,8 +26,7 @@ export function useBox(ref) {
                 ? o
                 : { w, fs, family, fonts: o.fonts });
         };
-        const ro = new ResizeObserver(read);
-        ro.observe(el);
+        const stop = observeSize(el, read);
         // 밀도가 바뀌면 글 크기만 바뀐다 — 구역의 data-density를 본다
         const mo = new MutationObserver(read);
         mo.observe(document.documentElement, {
@@ -42,7 +42,7 @@ export function useBox(ref) {
         };
         document.fonts?.addEventListener("loadingdone", loaded);
         return () => {
-            ro.disconnect();
+            stop();
             mo.disconnect();
             document.fonts?.removeEventListener("loadingdone", loaded);
         };

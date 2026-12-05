@@ -9,9 +9,14 @@ import { domProps } from "../core/dom-props.js";
 export function CardGrid({ size = "md", cardVariant = "flush", children, ...rest }) {
     return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, children: _jsx(ProductCardVariantScope, { value: cardVariant, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
 }
-/** 같은 폭 두세 칸 — 좁으면 한 열 */
-export function Columns({ count = 2, kind = "panel", children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest, "columns"), "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, children: children }) }));
+const KIND_COLLAPSE = {
+    panel: 640,
+    field: 560,
+    section: 760,
+};
+/** 같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열 */
+export function Columns({ count = 2, kind = "panel", gap, collapseBelow = KIND_COLLAPSE[kind], children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest, "columns"), "data-kind": kind, "data-count": count, className: "kui-grid-box", children: _jsx("div", { className: "kui-columns", "data-kind": kind, "data-count": count, "data-gap": gap, "data-collapse": collapseBelow, children: children }) }));
 }
 /** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
 export function Split({ layout = "aside", asideWidth = 320, children, ...rest }) {

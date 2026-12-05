@@ -9,6 +9,6 @@ export function Stack({ gap = "item", children, ...rest }) {
     return (_jsx("div", { ...domProps(rest, "stack"), "data-gap": gap, className: "kui-stack", children: children }));
 }
 /** 가로 줄 */
-export function Row({ gap = "tight", align = "center", justify = "start", isWrap = true, children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest, "row"), "data-gap": gap, "data-align": align, "data-justify": justify, "data-wrap": isWrap ? "" : undefined, className: "kui-row", children: children }));
+export function Row({ gap = "tight", align = "center", justify = "start", isWrap = true, collapseBelow, children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest, "row"), "data-gap": gap, "data-align": align, "data-justify": justify, "data-wrap": isWrap ? "" : undefined, "data-collapse": collapseBelow, className: "kui-row", children: children }));
 }

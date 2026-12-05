@@ -1,0 +1,79 @@
+{
+  "id": "card-grid",
+  "name": "CardGrid",
+  "path": "dist/layout/Grid.d.ts",
+  "import": "import { CardGrid } from \"kriedombu-ui\"",
+  "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "description": "카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "grid",
+    "title": "카드 그리드 · 두 열"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"sm\" | \"md\" | \"lg\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "카드 최소 너비 — sm · md · lg"
+    },
+    "cardVariant": {
+      "required": false,
+      "tsType": {
+        "name": "ProductCardVariant"
+      },
+      "defaultValue": {
+        "value": "\"flush\""
+      },
+      "description": "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "card-grid--1",
+      "name": "쓰는 법",
+      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\">{cards}</CardGrid>\n</Split>"
+    },
+    {
+      "id": "card-grid--2",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { CardGrid, Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<CardGrid aria-label=\"상품 목록\">\n  {PRODUCTS.map((p) => (\n    <ProductCard\n      key={p.id}\n      href={`${PATH}?id=${p.id}`}\n      name={p.name}\n      photo={{ ratio: \"1:1\" }}\n      description={p.note}\n      badges={\n        p.id === \"p02\" ? (\n          <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n        ) : undefined\n      }\n      price={<Price value={p.price} />}\n    />\n  ))}\n</CardGrid>"
+    },
+    {
+      "id": "card-grid--3",
+      "name": "데모 앱 /parts/grid",
+      "snippet": "import { CardGrid } from \"kriedombu-ui\"\n\n<CardGrid size={size}>\n  <>{/* … */}</>\n</CardGrid>"
+    }
+  ]
+}

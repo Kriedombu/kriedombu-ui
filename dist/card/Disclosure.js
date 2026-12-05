@@ -13,6 +13,7 @@ import { AppLink } from "../behavior/aria-router.js";
 import { StableLabel } from "../button/StableLabel.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { observeSize } from "../core/observe-size.js";
 const GroupContext = createContext({
     variant: "line",
     headingLevel: 3,
@@ -145,9 +146,7 @@ export function Disclosure({ title, subtitle, headingLevel = 3, isExpanded, defa
             return;
         const measure = () => setWide(el.clientWidth >= collapseBelow);
         measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
-        return () => ro.disconnect();
+        return observeSize(el, measure);
     }, [collapseBelow]);
     const expanded = collapseBelow
         ? wide === null || wide

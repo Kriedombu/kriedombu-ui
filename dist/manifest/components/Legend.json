@@ -1,0 +1,78 @@
+{
+  "id": "legend",
+  "name": "Legend",
+  "path": "dist/chart/ChartFrame.d.ts",
+  "import": "import { Legend } from \"kriedombu-ui\"",
+  "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+  "avoid": "값 몇 개는 StatTiles · 비율은 DonutChart",
+  "description": "범례 — 색 점(장식) + 이름 + 값 + 몫. 올리면 같은 칸이 고른다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "chart-bars",
+    "title": "차트 틀 · 막대"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "rows": {
+      "required": true,
+      "tsType": {
+        "name": "readonly LegendRow[]"
+      },
+      "description": "범례 줄"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "activeIndex": {
+      "required": false,
+      "tsType": {
+        "name": "number | null"
+      }
+    },
+    "onActiveChange": {
+      "required": false,
+      "tsType": {
+        "name": "(i: number | null) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "legend--1",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Legend } from \"kriedombu-ui\"\n\n<Legend\n  label=\"상태별 주문 수\"\n  rows={KIND.map((k) => ({\n    label: k.label,\n    value: k.value,\n    share: k.share,\n    tone: k.tone,\n  }))}\n  activeIndex={act}\n  onActiveChange={setAct}\n/>"
+    },
+    {
+      "id": "legend--2",
+      "name": "데모 앱 /parts/chart-bars",
+      "snippet": "import { Legend } from \"kriedombu-ui\"\n\n<Legend\n  label=\"긴 범례\"\n  rows={[{ label: KO60, value: 123456789012, share: 100 }]}\n/>"
+    },
+    {
+      "id": "legend--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { Bars, ChartFrame, Legend } from \"kriedombu-ui\"\n\n<ChartFrame title=\"결제 수단\" summary=\"카드가 가장 많습니다(62%)\">\n  <Bars name=\"결제 건수\" data={methods} />\n  <Legend\n    label=\"결제 수단\"\n    rows={[\n      { label: \"카드\", value: 62, share: 62 },\n      { label: \"계좌 이체\", value: 38, share: 38 },\n    ]}\n  />\n</ChartFrame>"
+    }
+  ]
+}

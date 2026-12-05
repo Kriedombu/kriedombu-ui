@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { type ProductCardVariant } from "../card/card-variant.tsx";
 import { type DomProps } from "../core/dom-props.ts";
+import type { CollapseBelow, LayoutGap } from "./Container.tsx";
 export type CardGridProps = DomProps & {
     /** sm 작게 · md 보통 · lg 크게 */
     size?: "sm" | "md" | "lg";
@@ -13,12 +14,16 @@ export type CardGridProps = DomProps & {
 export declare function CardGrid({ size, cardVariant, children, ...rest }: CardGridProps): import("react").JSX.Element;
 export type ColumnsProps = DomProps & {
     count?: 2 | 3;
-    /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) */
+    /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) — 접힘 문턱과 사이의 기본 */
     kind?: "panel" | "field" | "section";
+    /** 사이 — 없으면 kind의 값 */
+    gap?: LayoutGap;
+    /** 부모 폭이 이보다 좁으면 한 열 — 없으면 kind의 값(640 · 560 · 760) */
+    collapseBelow?: CollapseBelow;
     children: ReactNode;
 };
-/** 같은 폭 두세 칸 — 좁으면 한 열 */
-export declare function Columns({ count, kind, children, ...rest }: ColumnsProps): import("react").JSX.Element;
+/** 같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열 */
+export declare function Columns({ count, kind, gap, collapseBelow, children, ...rest }: ColumnsProps): import("react").JSX.Element;
 export type SplitProps = DomProps & {
     /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 서랍) */
     layout?: "aside" | "half" | "filter";

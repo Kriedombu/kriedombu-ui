@@ -1,0 +1,60 @@
+{
+  "id": "alert-list",
+  "name": "AlertList",
+  "path": "dist/notice/Alert.d.ts",
+  "import": "import { AlertList } from \"kriedombu-ui\"",
+  "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+  "avoid": "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
+  "description": "알림 안 목록 — 앞 점 없음. 없으면 그리지 않는다",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "alert",
+    "title": "본문 알림",
+    "of": "Alert"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly ReactNode[]"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "alert-list--1",
+      "name": "데모 앱 /parts/alert",
+      "snippet": "import { Alert, AlertList } from \"kriedombu-ui\"\n\n<Alert tone=\"warning\" title=\"확인해 주십시오\">\n  <AlertList\n    items={[\"질문 2의 보기가 하나뿐입니다.\", \"태그 점수가 비어 있습니다.\"]}\n  />\n</Alert>"
+    },
+    {
+      "id": "alert-list--2",
+      "name": "데모 앱 /parts/alert",
+      "snippet": "import { Alert, AlertList } from \"kriedombu-ui\"\n\n<Alert tone=\"info\" title=\"목록이 비면 그리지 않음\">\n  <AlertList items={[]} />\n</Alert>"
+    },
+    {
+      "id": "alert-list--3",
+      "name": "데모 앱 /parts/alert",
+      "snippet": "import { Alert, AlertList } from \"kriedombu-ui\"\n\n<Alert tone=\"info\" title=\"많은 목록\">\n  <AlertList items={Array.from({ length: 100 }, (_, i) => `줄 ${i + 1}`)} />\n</Alert>"
+    }
+  ]
+}

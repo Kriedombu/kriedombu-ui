@@ -9,6 +9,7 @@ import { ButtonGroup } from "../button/ButtonGroup.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { WillRemove } from "./StickyBarItem.js";
+import { observeSize } from "../core/observe-size.js";
 /** 두 번 누름이 밀려 올라온 다음 줄까지 제거하지 않게 하는 때(ms) */
 const AGAIN_MS = 500;
 const flat = (node) => Children.toArray(node).flatMap((c) => isValidElement(c) && c.type === Fragment
@@ -62,8 +63,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
             setHeight(Math.ceil(el.offsetHeight));
         };
         write();
-        const ro = new ResizeObserver(write);
-        ro.observe(el);
+        const stop = observeSize(el, write);
         // 화면 글쇠판이 올라오면 그 위로(핀치 확대는 세지 않는다)
         const vv = window.visualViewport;
         const lift = () => {
@@ -78,7 +78,7 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
             vv?.addEventListener("scroll", lift);
         }
         return () => {
-            ro.disconnect();
+            stop();
             vv?.removeEventListener("resize", lift);
             vv?.removeEventListener("scroll", lift);
             host.style.removeProperty("--kui-float-h");

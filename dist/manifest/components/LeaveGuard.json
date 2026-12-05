@@ -1,0 +1,64 @@
+{
+  "id": "leave-guard",
+  "name": "LeaveGuard",
+  "path": "dist/overlay/LeaveGuard.d.ts",
+  "import": "import { LeaveGuard } from \"kriedombu-ui\"",
+  "summary": "입력한 것이 있는 화면을 떠날 때 물을 때 — 폼이 있는 화면",
+  "avoid": "초안을 저장하는 화면 · 바뀐 것이 없을 때는 묻지 않음",
+  "description": "",
+  "jsDocTags": {
+    "root": [
+      "앱 뿌리에 하나 — 없으면 useLeaveGuard의 떠날 때 창이 뜨지 않는다(README 5절 · check:usage ⑪)"
+    ]
+  },
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "leave-guard",
+    "title": "이탈 확인"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "navigate": {
+      "required": false,
+      "tsType": {
+        "name": "Navigate"
+      },
+      "description": "떠나기로 했을 때 옮기는 법 — NextRouter 안이면 주지 않음. 다이얼로그는 앱 루트 레이아웃에 한 번(없으면 다이얼로그가 뜨지 않음)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "leave-guard--1",
+      "name": "쓰는 법",
+      "snippet": "import { LeaveGuard, useLeaveGuard } from \"kriedombu-ui\"\n\n// 앱 뿌리 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(README 5절)\n<LeaveGuard />\n\n// 폼마다\nconst guard = useLeaveGuard({ formRef, fields: [\"name\", \"phone\"] })"
+    },
+    {
+      "id": "leave-guard--2",
+      "name": "README 토막 1",
+      "snippet": "import localFont from \"next/font/local\"\nimport \"./globals.css\"\nimport { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from \"kriedombu-ui\"\nimport { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\nconst pretendard = localFont({\n  src: \"../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2\",\n  weight: \"45 920\",\n  variable: \"--kui-font-body\",\n})\nconst THEME = { storageKey: \"my-theme\", colors: { light: \"#ffffff\", dark: \"#12140f\" } }\n\n<html lang=\"ko\" data-theme=\"light\" data-density=\"compact\" data-radius=\"up\" className={`light ${pretendard.variable}`} suppressHydrationWarning>\n  <head>\n    <ThemeScript config={THEME} />\n  </head>\n  <body>\n    <NextRouter>\n      <ThemeConfigProvider config={THEME}>\n        {children}\n        <RouteAnnouncer />\n        <Toaster />\n        <LeaveGuard />\n      </ThemeConfigProvider>\n    </NextRouter>\n  </body>\n</html>"
+    },
+    {
+      "id": "leave-guard--3",
+      "name": "데모 앱 루트 providers",
+      "snippet": "import { LeaveGuard } from \"kriedombu-ui\"\n\n<LeaveGuard navigate={navigate} />"
+    }
+  ]
+}

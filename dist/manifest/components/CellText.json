@@ -1,0 +1,69 @@
+{
+  "id": "cell-text",
+  "name": "CellText",
+  "path": "dist/table/cells.d.ts",
+  "import": "import { CellText } from \"kriedombu-ui\"",
+  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "description": "한 줄 말줄임(최대 16rem) — 잘렸을 때만 풍선, 초점을 받아 키보드로도 연다",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "data-table",
+    "title": "표(좁으면 리스트) · 행 메뉴",
+    "of": "DataTable"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "maxWidth": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "defaultValue": {
+        "value": "\"16rem\""
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "cell-text--1",
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { CellEnd, CellText } from \"kriedombu-ui\"\n\n<CellEnd\n  action={\n    <a href={only(o.co)} aria-label={`${o.co}만 보기`}>\n      이 거래처만 보기\n    </a>\n  }\n>\n  <CellText>{o.co}</CellText>\n</CellEnd>"
+    },
+    {
+      "id": "cell-text--2",
+      "name": "데모 앱 /parts/data-table-live",
+      "snippet": "import { CellText } from \"kriedombu-ui\"\n\n<CellText>{o.co}</CellText>"
+    },
+    {
+      "id": "cell-text--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { CellText, type Column } from \"kriedombu-ui\"\n\nconst columns: Column<Order>[] = [\n  { id: \"memo\", label: \"요청 사항\", cell: (o) => <CellText maxWidth=\"12rem\">{o.memo}</CellText> },\n]"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "nav-drawer",
+  "name": "NavDrawer",
+  "path": "dist/nav/TopNav.d.ts",
+  "import": "import { NavDrawer } from \"kriedombu-ui\"",
+  "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+  "avoid": "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "top-nav",
+    "title": "상단 내비게이션 바(셸)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly NavItem[]"
+      }
+    },
+    "current": {
+      "required": false,
+      "tsType": {
+        "name": "string | null"
+      }
+    },
+    "wideFrom": {
+      "required": false,
+      "tsType": {
+        "name": "768 | 1024"
+      },
+      "defaultValue": {
+        "value": "1024"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "nav-drawer--1",
+      "name": "README 토막 3",
+      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
+    },
+    {
+      "id": "nav-drawer--2",
+      "name": "데모 앱 /parts/top-nav",
+      "snippet": "import { Button, NavDrawer, ThemeToggle } from \"kriedombu-ui\"\n\n<NavDrawer items={ITEMS} title=\"크리돔부\">\n  {serverRow}\n  <NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>\n  <ThemeToggle variant=\"row\" />\n  <form\n    role=\"search\"\n    onSubmit={(e) => e.preventDefault()}\n    style={{ display: \"flex\", gap: 8, paddingTop: 12 }}\n  >\n    <input aria-label=\"상품 검색\" />\n    <Button type=\"submit\" variant=\"outline\">\n      검색\n    </Button>\n  </form>\n</NavDrawer>"
+    },
+    {
+      "id": "nav-drawer--3",
+      "name": "데모 앱 /parts/top-nav",
+      "snippet": "import { NavDrawer } from \"kriedombu-ui\"\n\n<NavDrawer.Row href=\"/parts/top-nav?cart=1\">장바구니</NavDrawer.Row>"
+    }
+  ]
+}

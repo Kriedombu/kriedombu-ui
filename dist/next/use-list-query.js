@@ -33,6 +33,11 @@ function historyFor(changes, history, searchKey) {
         return "replace";
     return history;
 }
+/**
+ * 목록 질의(검색어 · 거르개 · 페이지)를 주소에 두고 읽고 바꾼다(useSearchParams · router).
+ * 훅이라 제 Suspense 경계를 둘 수 없다 — 정적으로 미리 그리는 경로면 이 훅을 부르는 컴포넌트를 Suspense 경계 안에 둔다
+ * (없으면 next build 실패 — missing-suspense-with-csr-bailout). 페이지가 searchParams를 받는 경로(요청마다 그림)는 경계 없이 된다
+ */
 export function useListQuery({ history = "replace", searchKey = "q", ...options } = {}) {
     const router = useRouter();
     const pathname = usePathname();

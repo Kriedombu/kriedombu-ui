@@ -1,0 +1,119 @@
+{
+  "id": "site-frame",
+  "name": "SiteFrame",
+  "path": "dist/templates/SiteFrame.d.ts",
+  "import": "import { SiteFrame } from \"kriedombu-ui\"",
+  "summary": "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+  "avoid": "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 손으로 짜지 않음(kui/no-page-skeleton)",
+  "description": "웹 셸 틀",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "site-frame",
+    "title": "웹 셸 틀(헤더 · 본문 · 푸터)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "brand": {
+      "required": true,
+      "tsType": {
+        "name": "DomProps & { name: string; href: string; logo?: ReactNode }"
+      },
+      "description": "로고 — 이름 · 첫 화면 주소 · 그림"
+    },
+    "nav": {
+      "required": true,
+      "tsType": {
+        "name": "readonly NavItem[]"
+      },
+      "description": "메뉴 — 넓으면 가로 링크, 좁으면 드로어"
+    },
+    "navTitle": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "tools": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SiteFrameTool[]"
+      },
+      "defaultValue": {
+        "value": "[]"
+      },
+      "description": "헤더 오른쪽 아이콘 링크 자료(href · label · icon · count) — 요소는 받지 않음"
+    },
+    "themeToggle": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "footer": {
+      "required": true,
+      "tsType": {
+        "name": "{ lines: readonly string[]; links?: readonly FooterLink[] }"
+      },
+      "description": "푸터 줄 · 아래 메뉴"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@frame"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": [
+      "main",
+      "Shell",
+      "StickyHeader"
+    ]
+  },
+  "surface": false,
+  "template": "frame",
+  "golden": {
+    "frame": "dist/golden/site-frame.tsx",
+    "pages": [
+      "dist/golden/list-page.tsx",
+      "dist/golden/form-page.tsx"
+    ]
+  },
+  "stories": [
+    {
+      "id": "site-frame--1",
+      "name": "쓰는 법",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={[{ href: \"/products\", label: \"상품\" }]}\n  navTitle=\"자재몰\"\n  footer={{ lines: [\"상호 · 사업자 정보\"] }}\n>\n  {children}\n</SiteFrame>"
+    },
+    {
+      "id": "site-frame--2",
+      "name": "황금 페이지 site-frame",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/golden/list-page\" }}\n  nav={[\n    { href: \"/golden/list-page\", label: \"상품\" },\n    { href: \"/golden/form-page\", label: \"주문서\" },\n  ]}\n  navTitle=\"자재몰\"\n  tools={[\n    {\n      href: \"/golden/form-page\",\n      label: \"장바구니\",\n      icon: <ShoppingCart />,\n      count: 2,\n    },\n  ]}\n  footer={{\n    lines: [\"자재몰 · 대표 김하나\", \"사업자 등록 번호 000-00-00000\"],\n    links: [{ href: \"/golden/list-page\", label: \"이용약관\" }],\n  }}\n>\n  {children}\n</SiteFrame>"
+    },
+    {
+      "id": "site-frame--3",
+      "name": "데모 앱 /frame-demo/[slug]",
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\nimport { ShoppingCart } from \"lucide-react\"\n\n<SiteFrame\n  brand={{ name: \"견본 상점\", href: HERE(\"site-frame\") }}\n  nav={[\n    { href: HERE(\"site-frame\"), label: \"상품\" },\n    { href: HERE(\"site-frame\", \"?at=order\"), label: \"주문서\" },\n    { href: HERE(\"site-frame\", \"?at=help\"), label: \"도움말\" },\n  ]}\n  navTitle=\"견본 상점\"\n  tools={[\n    {\n      href: HERE(\"site-frame\", \"?at=cart\"),\n      label: \"장바구니\",\n      icon: <ShoppingCart />,\n      count: 3,\n    },\n  ]}\n  footer={{\n    lines: [\"견본 상점\", \"사업자 정보 견본 줄\"],\n    links: [{ href: HERE(\"site-frame\", \"?at=terms\"), label: \"이용약관\" }],\n  }}\n>\n  <>{/* … */}</>\n</SiteFrame>"
+    }
+  ]
+}

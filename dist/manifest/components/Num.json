@@ -1,0 +1,69 @@
+{
+  "id": "num",
+  "name": "Num",
+  "path": "dist/text/Num.d.ts",
+  "import": "import { Num } from \"kriedombu-ui\"",
+  "summary": "Num — 숫자 너비를 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
+  "avoid": "금액 모양은 Price",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "num",
+    "title": "숫자 글 · 빈 값"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isStrong": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "굵게(합계 · 열쇠 값)"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "num--1",
+      "name": "쓰는 법",
+      "snippet": "import { EmptyValue, Num } from \"kriedombu-ui\"\n\n<Num>1,240</Num>\n<EmptyValue />"
+    },
+    {
+      "id": "num--2",
+      "name": "데모 앱 /parts/num",
+      "snippet": "import { Num } from \"kriedombu-ui\"\n\n<Num>{v}</Num>"
+    },
+    {
+      "id": "num--3",
+      "name": "데모 앱 /parts/num",
+      "snippet": "import { Num } from \"kriedombu-ui\"\n\n<Num isStrong>25,344</Num>"
+    }
+  ]
+}

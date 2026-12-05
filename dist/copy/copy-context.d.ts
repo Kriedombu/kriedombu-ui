@@ -138,6 +138,7 @@ export declare const useCopy: () => {
         period: string;
         am: string;
         pm: string;
+        hourUnit: string;
         incomplete: string;
         outOfRange: (min?: string, max?: string) => string;
     };

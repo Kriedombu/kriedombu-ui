@@ -1,0 +1,151 @@
+{
+  "id": "filter-chips",
+  "name": "FilterChips",
+  "path": "dist/choice/FilterChips.d.ts",
+  "import": "import { FilterChips } from \"kriedombu-ui\"",
+  "summary": "목록 위에서 지금 적용된 필터를 하나씩 보이고 ×로 해제할 때",
+  "avoid": "조건을 선택하는 칩은 StatusTabs · FilterPick",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "filter-chips",
+    "title": "적용된 필터 칩"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "items": {
+      "required": true,
+      "tsType": {
+        "name": "readonly FilterChip[]"
+      },
+      "description": "적용된 필터 — { key, label }"
+    },
+    "getRemoveHref": {
+      "required": false,
+      "tsType": {
+        "name": "(key: string) => string"
+      },
+      "description": "링크 꼴 — 그 조건만 뺀 주소"
+    },
+    "clearHref": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "undoHref": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "onRemove": {
+      "required": false,
+      "tsType": {
+        "name": "(keys: string[]) => void"
+      },
+      "description": "칩 하나를 해제할 때"
+    },
+    "onClear": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "onUndo": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "total": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "description": "결과 수(「24개」)"
+    },
+    "allTotal": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "unit": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isLoading": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "clearLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "searchRef": {
+      "required": false,
+      "tsType": {
+        "name": "RefObject<HTMLElement | null>"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Chip"
+    ],
+    "hand": [
+      "칩"
+    ],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "filter-chips--1",
+      "name": "쓰는 법",
+      "snippet": "import { FilterChips } from \"kriedombu-ui\"\n\n<FilterChips items={chips} total={24} onRemove={removeKeys} onClear={clearAll} />"
+    },
+    {
+      "id": "filter-chips--2",
+      "name": "데모 앱 /parts/filter-chips",
+      "snippet": "import { FilterChips } from \"kriedombu-ui\"\n\n<FilterChips\n  items={items}\n  total={countOf(items.length)}\n  allTotal={ALL}\n  onRemove={(keys) => {\n    setLog((l) => [...l, keys.join(\"+\")])\n    setItems((x) => x.filter((i) => !keys.includes(i.key)))\n  }}\n  onClear={() => setItems([])}\n  onUndo={() => setItems(START)}\n/>"
+    },
+    {
+      "id": "filter-chips--3",
+      "name": "데모 앱 /parts/filter-chips",
+      "snippet": "import { FilterChips } from \"kriedombu-ui\"\n\n<FilterChips\n  items={items}\n  total={items.length ? 24 : ALL}\n  onRemove={(keys) => {\n    setN((c) => c + 1)\n    setTimeout(\n      () => setItems((x) => x.filter((i) => !keys.includes(i.key))),\n      300\n    )\n  }}\n/>"
+    }
+  ]
+}

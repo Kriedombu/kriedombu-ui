@@ -1,0 +1,139 @@
+{
+  "id": "form-page",
+  "name": "FormPage",
+  "path": "dist/templates/FormPage.d.ts",
+  "import": "import { FormPage } from \"kriedombu-ui\"",
+  "summary": "입력하고 제출하는 화면(등록 · 주문서) — two는 머리 오른쪽 [취소][저장] · one은 한 열 560 · 버튼 맨 아래",
+  "avoid": "한 칸씩 고치는 설정은 OverviewPage + EditableSection · 셸 밖 로그인은 FocusPage",
+  "description": "폼 틀 — 행동 자리는 두 열이면 머리 오른쪽, 한 열이면 맨 아래",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "form-page",
+    "title": "폼 틀(입력 · 제출)"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "header": {
+      "required": false,
+      "tsType": {
+        "name": "PageHeader"
+      }
+    },
+    "primaryAction": {
+      "required": false,
+      "tsType": {
+        "name": "PageAction"
+      },
+      "description": "제출은 { type: \"submit\" } — 폼 요소는 앱이 틀 밖을 감쌈"
+    },
+    "secondaryActions": {
+      "required": false,
+      "tsType": {
+        "name": "readonly SecondaryAction[]"
+      }
+    },
+    "notice": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "loading": {
+      "required": false,
+      "tsType": {
+        "name": "DomProps & { label: string }"
+      }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "PageWidth"
+      },
+      "defaultValue": {
+        "value": "\"page\""
+      }
+    },
+    "aside": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "옆칸(요약 · 판매 설정)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"two\" | \"one\""
+      },
+      "defaultValue": {
+        "value": "\"two\""
+      },
+      "description": "two(기본 · 본문 + 옆칸 320) · one(한 열)"
+    },
+    "align": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"center\""
+      },
+      "defaultValue": {
+        "value": "\"start\""
+      },
+      "description": "one의 자리 — start · center(two에는 없음)",
+      "only": "layout=one"
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [
+    "@frame"
+  ],
+  "mustNotContain": [
+    "@page"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": [
+      "Container",
+      "PageHead"
+    ]
+  },
+  "surface": false,
+  "template": "page",
+  "golden": {
+    "page": "dist/golden/form-page.tsx",
+    "frame": "dist/golden/site-frame.tsx"
+  },
+  "stories": [
+    {
+      "id": "form-page--1",
+      "name": "쓰는 법",
+      "snippet": "import { FormPage } from \"kriedombu-ui\"\n\n<form aria-label=\"상품 등록\" onSubmit={submit}>\n  <FormPage\n    header={{ title: \"상품 등록\" }}\n    secondaryActions={[{ label: \"취소\", href: \"/admin\" }]}\n    primaryAction={{ label: \"저장\", type: \"submit\" }}\n  >\n    {fields}\n  </FormPage>\n</form>"
+    },
+    {
+      "id": "form-page--2",
+      "name": "황금 페이지 form-page",
+      "snippet": "import { FormPage, Panel, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<FormPage\n  header={{\n    title: \"주문서\",\n    description: \"배송지와 결제 수단을 고릅니다.\",\n  }}\n  secondaryActions={[{ label: \"장바구니로\", href: \"/golden/list-page\" }]}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n  aside={\n    <SummaryPanel title=\"결제 금액\" isSticky>\n      <TotalsList\n        items={[\n          { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n          { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n          { label: \"배송비\", value: \"3,000원\" },\n        ]}\n        total={{ label: \"합계\", value: \"87,000원\" }}\n      />\n    </SummaryPanel>\n  }\n>\n  <Panel title=\"받는 곳\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"결제\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</FormPage>"
+    },
+    {
+      "id": "form-page--3",
+      "name": "데모 앱 /parts/form-page",
+      "snippet": "import { FormPage } from \"kriedombu-ui\"\n\n<FormPage\n  width=\"wide\"\n  layout=\"one\"\n  align=\"center\"\n  header={{ title: \"주문서\" }}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n>\n  <>{/* … */}</>\n</FormPage>"
+    }
+  ]
+}

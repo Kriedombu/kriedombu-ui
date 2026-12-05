@@ -9,6 +9,7 @@ import { Children, useEffect, useId, useRef, useState, } from "react";
 import { IconButton } from "../button/IconButton.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { observeSize } from "../core/observe-size.js";
 const BAR = 8;
 const STEP = 0.05;
 /** 칸 하나 — 따로 스크롤하는 동안만 글쇠로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
@@ -23,11 +24,7 @@ function Cell({ id, pane, label, children, }) {
             (el.scrollHeight > el.clientHeight + 1 ||
                 el.scrollWidth > el.clientWidth + 1));
         measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(el);
-        for (const c of el.children)
-            ro.observe(c);
-        return () => ro.disconnect();
+        return observeSize([el, ...el.children], measure);
     }, []);
     return (_jsx("div", { ref: ref, id: id, className: "kui-split-pane-cell", "data-pane": pane, tabIndex: over ? 0 : undefined, role: over && label ? "region" : undefined, "aria-label": over && label ? label : undefined, children: children }));
 }
@@ -45,9 +42,7 @@ export function SplitPane({ ratio: own, defaultRatio = 0.5, onRatioChange, minSi
         const el = root.current;
         if (!el)
             return;
-        const ro = new ResizeObserver(() => setWidth(el.clientWidth));
-        ro.observe(el);
-        return () => ro.disconnect();
+        return observeSize(el, () => setWidth(el.clientWidth));
     }, []);
     const avail = Math.max(width - BAR, 1);
     const min = width ? Math.min(0.5, minSize / avail) : 0;

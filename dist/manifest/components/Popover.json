@@ -1,0 +1,101 @@
+{
+  "id": "popover",
+  "name": "Popover",
+  "path": "dist/overlay/Popover.d.ts",
+  "import": "import { Popover } from \"kriedombu-ui\"",
+  "summary": "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+  "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info)",
+  "description": "말풍선 판 — 짧은 풀이(명세 62). 제목이 없으면 aria-label을 준다",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "menu",
+    "title": "popover · 메뉴"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "trigger": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "title": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "풀이 제목"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"top\" | \"bottom\" | \"start\" | \"end\" | \"bottom start\" | \"bottom end\""
+      },
+      "defaultValue": {
+        "value": "\"bottom\""
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Popover"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "popover--1",
+      "name": "데모 앱 /parts/menu",
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">조절된 판</Button>}\n  title=\"조절된 판\"\n  isOpen={isOpen}\n  onOpenChange={(v) => {\n    setOpen(v)\n    setN((x) => x + 1)\n  }}\n>\n  <Button variant=\"outline\" size=\"sm\" onPress={() => setOpen(false)}>\n    안에서 닫기\n  </Button>\n</Popover>"
+    },
+    {
+      "id": "popover--2",
+      "name": "데모 앱 /parts/menu",
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">배송비 기준</Button>}\n  title=\"배송비\"\n>\n  30만 원 넘으면 무료입니다.\n</Popover>"
+    },
+    {
+      "id": "popover--3",
+      "name": "데모 앱 /parts/menu",
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">제목 없는 판</Button>}\n  aria-label=\"설명\"\n  placement=\"end\"\n>\n  제목이 없으면 이름을 줍니다.\n</Popover>"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "skeleton-group",
+  "name": "SkeletonGroup",
+  "path": "dist/status/Skeleton.d.ts",
+  "import": "import { SkeletonGroup } from \"kriedombu-ui\"",
+  "summary": "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+  "avoid": "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
+  "description": "묶음 — 읽는 글 하나, 조각은 모두 장식",
+  "jsDocTags": {},
+  "layer": "원자",
+  "layerEn": "Atoms",
+  "part": {
+    "slug": "skeleton",
+    "title": "스켈레톤(불러오는 중)",
+    "of": "Skeleton"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "그룹의 접근 가능한 이름(「불러오는 중」)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Skeleton"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "skeleton-group--1",
+      "name": "쓰는 법",
+      "snippet": "import { Skeleton, SkeletonGroup } from \"kriedombu-ui\"\n\n<SkeletonGroup label=\"주문 목록을 불러오는 중\">\n  <Skeleton shape=\"line\" lines={3} />\n</SkeletonGroup>"
+    },
+    {
+      "id": "skeleton-group--2",
+      "name": "데모 앱 /parts/skeleton",
+      "snippet": "import { Skeleton, SkeletonGroup } from \"kriedombu-ui\"\n\n<SkeletonGroup label={copy.skeleton.of(\"주문을\")}>\n  <Skeleton width=\"40%\" />\n  <Skeleton lines={2} />\n</SkeletonGroup>"
+    },
+    {
+      "id": "skeleton-group--3",
+      "name": "데모 앱 /parts/skeleton",
+      "snippet": "import { Skeleton, SkeletonGroup } from \"kriedombu-ui\"\n\n<div style={{ maxWidth: 360 }}>\n  <SkeletonGroup>\n    <Skeleton width=\"40%\" />\n    <Skeleton />\n    <Skeleton width=\"80%\" />\n  </SkeletonGroup>\n</div>"
+    }
+  ]
+}

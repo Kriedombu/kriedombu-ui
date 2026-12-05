@@ -1,0 +1,185 @@
+{
+  "id": "file-button",
+  "name": "FileButton",
+  "path": "dist/input/FileButton.d.ts",
+  "import": "import { FileButton } from \"kriedombu-ui\"",
+  "summary": "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
+  "avoid": "폼에 싣는 칸은 FileField",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "file-button",
+    "title": "파일 버튼 · 파일 목록"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "accept": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "받을 형식"
+    },
+    "acceptLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "maxSize": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      }
+    },
+    "buttonLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      },
+      "description": "버튼 글"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "ButtonVariant"
+      },
+      "defaultValue": {
+        "value": "\"outline\""
+      }
+    },
+    "multiple": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onFilesChange": {
+      "required": false,
+      "tsType": {
+        "name": "(files: File[]) => void"
+      }
+    },
+    "resultText": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "옆에 남는 결과 글"
+    },
+    "pendingText": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "file-button--1",
+      "name": "쓰는 법",
+      "snippet": "import { FileButton, FileList } from \"kriedombu-ui\"\n\n<FileButton label=\"거래처 CSV\" buttonLabel=\"파일 선택\" accept=\".csv\" onFilesChange={upload} />\n<FileList items={files} />"
+    },
+    {
+      "id": "file-button--2",
+      "name": "데모 앱 /parts/file-button",
+      "snippet": "import { FileButton } from \"kriedombu-ui\"\n\n<FileButton\n  label=\"상품 일괄 등록\"\n  buttonLabel=\"CSV 파일 업로드\"\n  variant=\"primary\"\n  accept=\".csv,text/csv\"\n  acceptLabel=\"CSV\"\n  maxSize={1024 * 1024}\n  description=\"CSV · 1MB까지\"\n  isPending={busy}\n  resultText={result}\n  onFilesChange={(f) => {\n    setLog((l) => [...l, f.map((x) => x.name).join(\",\")])\n    setResult(\"\")\n    setBusy(true)\n    setTimeout(() => {\n      setBusy(false)\n      setResult(\"3줄을 읽었습니다\")\n    }, 2000)\n  }}\n/>"
+    },
+    {
+      "id": "file-button--3",
+      "name": "데모 앱 /parts/file-button",
+      "snippet": "import { FileButton } from \"kriedombu-ui\"\n\n<FileButton label=\"증빙\" isRequired />"
+    }
+  ]
+}

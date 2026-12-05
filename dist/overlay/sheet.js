@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-// 58 서랍 · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
+// 58 서랍(왼 · 오른 · 위) · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
 import { Drawer as HeroDrawer } from "@heroui/react";
 import { cloneElement, isValidElement, useEffect, useEffectEvent, useRef, } from "react";
 import { ButtonGroup } from "../button/ButtonGroup.js";
@@ -10,6 +10,7 @@ import { useScopeAttrs } from "../core/scope.js";
 import { CountBadge, CountBadgeAnchor } from "../status/CountBadge.js";
 import { DialogBody, DialogLife, DialogX, OverlayTrigger, } from "./dialog-parts.js";
 import { useOverlay } from "./use-overlay.js";
+import { observeSize } from "../core/observe-size.js";
 /** 여는 단추에 걸린 수 — 글 단추는 글 뒤에, 아이콘 단추는 겹쳐서 */
 function Counted({ trigger, count }) {
     const copy = useCopy();
@@ -55,11 +56,10 @@ export function Sheet({ slot, placement, size, hasHandle = false, trigger, isOpe
     useEffect(() => {
         if (!open)
             return;
-        const ro = new ResizeObserver(() => onResize());
-        ro.observe(document.documentElement);
+        const stop = observeSize(document.documentElement, () => onResize());
         window.addEventListener("resize", onResize);
         return () => {
-            ro.disconnect();
+            stop();
             window.removeEventListener("resize", onResize);
         };
     }, [open]);

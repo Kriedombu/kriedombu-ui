@@ -10,22 +10,34 @@ export type ContainerProps = DomProps & {
 };
 /** 쪽 폭과 좌우 여백 — 이름 kui의 컨테이너를 연다(안의 부품이 이 폭으로 바뀐다). 위아래 여백은 화면이 준다 */
 export declare function Container({ size, as: Tag, children, ...rest }: ContainerProps): import("react").JSX.Element;
-export type StackGap = "section" | "card" | "item";
+/**
+ * 배치 부품 사이 간격 — 형제 사이 간격은 이 열거형으로만 준다(부품은 바깥 여백을 내지 않는다 · Braid Layout 「간격은 부모가 쥔다」).
+ * none 0 · tight 8(--kui-space-2) · item --k · card --card-p · section --sec — 값은 이미 있는 토큰 단계(Radix Themes space · 밀도 토큰)
+ */
+export type LayoutGap = "none" | "tight" | "item" | "card" | "section";
+export type StackGap = LayoutGap;
+/**
+ * 접힘 문턱 — 부모(이름 kui의 컨테이너) 폭이 이보다 좁으면 한 열로(Braid `collapseBelow` · Every Layout Switcher — 화면이 아니라 그릇 폭).
+ * 값은 이미 쓰는 컨테이너 문턱만(480 판 머리 · 560 폼 두 칸 · 640 판 묶음 · 760 반반 · 설정 구역 · 800 본문 + 옆칸 — 05 40-2 · 70 틀 공통)
+ */
+export type CollapseBelow = 480 | 560 | 640 | 760 | 800;
 export type StackProps = DomProps & {
-    /** section --sec · card --card-p · item --k */
-    gap?: StackGap;
+    /** 사이 — none · tight · item(기본) · card · section */
+    gap?: LayoutGap;
     children: ReactNode;
 };
 /** 세로 쌓기 */
 export declare function Stack({ gap, children, ...rest }: StackProps): import("react").JSX.Element;
 export type RowProps = DomProps & {
-    /** item --k · tight 8 */
-    gap?: "item" | "tight";
+    /** 사이 — tight 8(기본) · item --k · none · card · section */
+    gap?: LayoutGap;
     align?: "start" | "center" | "end" | "baseline" | "stretch";
     justify?: "start" | "center" | "end" | "between";
     /** 넘치면 다음 줄로(기본) */
     isWrap?: boolean;
+    /** 부모 폭이 이보다 좁으면 세로로 쌓는다(칸은 꽉 채움) — 없으면 접지 않음 */
+    collapseBelow?: CollapseBelow;
     children: ReactNode;
 };
 /** 가로 줄 */
-export declare function Row({ gap, align, justify, isWrap, children, ...rest }: RowProps): import("react").JSX.Element;
+export declare function Row({ gap, align, justify, isWrap, collapseBelow, children, ...rest }: RowProps): import("react").JSX.Element;

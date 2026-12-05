@@ -21,18 +21,13 @@
   .kui-container[data-size="full"] {
     max-width: none;
   }
-  /* 93 Stack · Row */
+  /* 93 Stack · Row — 형제 사이 간격은 배치 부품의 gap 열거형 하나(none 0 · tight 8 · item --k · card --card-p · section --sec).
+     부품은 바깥 여백을 내지 않는다(Braid Layout · Every Layout Stack — 검사 check:outer-margin) */
   .kui-stack {
     display: flex;
     flex-direction: column;
     gap: var(--kui-k);
     min-width: 0;
-  }
-  .kui-stack[data-gap="section"] {
-    gap: var(--kui-sec);
-  }
-  .kui-stack[data-gap="card"] {
-    gap: var(--kui-card-p);
   }
   .kui-row {
     display: flex;
@@ -43,8 +38,25 @@
   .kui-row[data-wrap] {
     flex-wrap: wrap;
   }
+  .kui-stack[data-gap="none"],
+  .kui-row[data-gap="none"] {
+    gap: 0;
+  }
+  .kui-stack[data-gap="tight"],
+  .kui-row[data-gap="tight"] {
+    gap: var(--kui-space-2);
+  }
+  .kui-stack[data-gap="item"],
   .kui-row[data-gap="item"] {
     gap: var(--kui-k);
+  }
+  .kui-stack[data-gap="card"],
+  .kui-row[data-gap="card"] {
+    gap: var(--kui-card-p);
+  }
+  .kui-stack[data-gap="section"],
+  .kui-row[data-gap="section"] {
+    gap: var(--kui-sec);
   }
   .kui-row[data-align="start"] {
     align-items: flex-start;
@@ -69,6 +81,38 @@
   }
   .kui-row > * {
     min-width: 0;
+  }
+  /* Row collapseBelow — 부모(이름 kui의 컨테이너) 폭이 문턱보다 좁으면 세로로 쌓고 칸을 꽉 채운다(Braid Inline collapseBelow · Every Layout Switcher).
+     화면 폭(@media)이 아니라 그릇 폭 */
+  @container kui (max-width: 479.98px) {
+    .kui-row[data-collapse="480"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @container kui (max-width: 559.98px) {
+    .kui-row[data-collapse="560"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @container kui (max-width: 639.98px) {
+    .kui-row[data-collapse="640"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @container kui (max-width: 759.98px) {
+    .kui-row[data-collapse="760"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @container kui (max-width: 799.98px) {
+    .kui-row[data-collapse="800"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 
   /* 94 — 격자의 뿌리가 이름 kui의 컨테이너(안의 격자가 뿌리 폭을 본다) */
@@ -129,7 +173,7 @@
     grid-row: 1 / -1;
     min-width: 0;
   }
-  /* Columns — 1열에서 count열로 */
+  /* Columns — 1열에서 count열로. 문턱은 collapseBelow(기본은 kind — panel 640 · field 560 · section 760), 사이는 gap(기본은 kind — panel 16 · field --k · section --card-p) */
   .kui-columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -143,27 +187,58 @@
   .kui-columns[data-kind="section"] {
     gap: var(--kui-card-p);
   }
-  @container kui (min-width: 640px) {
-    .kui-columns[data-kind="panel"][data-count="2"] {
+  .kui-columns[data-gap="none"] {
+    gap: 0;
+  }
+  .kui-columns[data-gap="tight"] {
+    gap: var(--kui-space-2);
+  }
+  .kui-columns[data-gap="item"] {
+    gap: var(--kui-k);
+  }
+  .kui-columns[data-gap="card"] {
+    gap: var(--kui-card-p);
+  }
+  .kui-columns[data-gap="section"] {
+    gap: var(--kui-sec);
+  }
+  @container kui (min-width: 480px) {
+    .kui-columns[data-collapse="480"][data-count="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .kui-columns[data-kind="panel"][data-count="3"] {
+    .kui-columns[data-collapse="480"][data-count="3"] {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @container kui (min-width: 560px) {
-    .kui-columns[data-kind="field"][data-count="2"] {
+    .kui-columns[data-collapse="560"][data-count="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .kui-columns[data-kind="field"][data-count="3"] {
+    .kui-columns[data-collapse="560"][data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 640px) {
+    .kui-columns[data-collapse="640"][data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-columns[data-collapse="640"][data-count="3"] {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @container kui (min-width: 760px) {
-    .kui-columns[data-kind="section"][data-count="2"] {
+    .kui-columns[data-collapse="760"][data-count="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .kui-columns[data-kind="section"][data-count="3"] {
+    .kui-columns[data-collapse="760"][data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container kui (min-width: 800px) {
+    .kui-columns[data-collapse="800"][data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kui-columns[data-collapse="800"][data-count="3"] {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
@@ -412,5 +487,52 @@
     .kui-divider.kui-divider {
       border-color: CanvasText;
     }
+  }
+}
+
+/* 표면 단계 문맥 — 표면 안에 놓인 읽는 판 · 알림 표면은 스스로 평평해진다(테두리 · 그림자를 뗌 · 바탕 · 안쪽 여백 · 모서리는 그대로).
+   Polaris s-section이 겹치면 스스로 모양을 바꾸는 꼴(보고서 「에이전트 화면 조립 안정화」 3단계 · D10 ③). 조상 표면은 상자를 그리는 kui 표면 모두,
+   평평해지는 것은 담는 표면(판 · 알림 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 줄 카드의 테두리는 누름 자리 · 고른 상태라 남긴다.
+   층 kriedombu.context는 kriedombu.components 뒤(layers.css)라 부품의 상태 규칙(특정도)과 상관없이 이긴다.
+   렌더 검사(kriedombu-ui/testing checkRender)의 「표면 안 표면」 경고는 그대로 남는다 — 평평하게 그려도 겹친 조립은 고칠 대상 */
+@layer kriedombu.context {
+  .kui-panel .kui-panel,
+  .kui-panel .kui-alert,
+  .kui-panel .kui-empty,
+  .kui-panel .kui-error-in,
+  .kui-alert .kui-panel,
+  .kui-alert .kui-alert,
+  .kui-alert .kui-empty,
+  .kui-alert .kui-error-in,
+  .kui-empty .kui-panel,
+  .kui-empty .kui-alert,
+  .kui-empty .kui-empty,
+  .kui-empty .kui-error-in,
+  .kui-error-in .kui-panel,
+  .kui-error-in .kui-alert,
+  .kui-error-in .kui-empty,
+  .kui-error-in .kui-error-in,
+  .kui-banner .kui-panel,
+  .kui-banner .kui-alert,
+  .kui-banner .kui-empty,
+  .kui-banner .kui-error-in,
+  .kui-line .kui-panel,
+  .kui-line .kui-alert,
+  .kui-line .kui-empty,
+  .kui-line .kui-error-in,
+  .kui-link-card .kui-panel,
+  .kui-link-card .kui-alert,
+  .kui-link-card .kui-empty,
+  .kui-link-card .kui-error-in,
+  .kui-product .kui-panel,
+  .kui-product .kui-alert,
+  .kui-product .kui-empty,
+  .kui-product .kui-error-in,
+  .kui-choice-card .kui-panel,
+  .kui-choice-card .kui-alert,
+  .kui-choice-card .kui-empty,
+  .kui-choice-card .kui-error-in {
+    border-color: transparent;
+    box-shadow: none;
   }
 }

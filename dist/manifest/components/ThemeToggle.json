@@ -1,0 +1,76 @@
+{
+  "id": "theme-toggle",
+  "name": "ThemeToggle",
+  "path": "dist/button/ThemeToggle.d.ts",
+  "import": "import { ThemeToggle } from \"kriedombu-ui\"",
+  "summary": "라이트 · 다크(와 시스템)를 바꿀 때 — 헤더 오른쪽 · 계정 메뉴",
+  "avoid": "언어 변경은 SegmentedControl",
+  "description": "라이트 ↔ 다크. 시스템으로 돌아가는 길은 ThemeMenu에",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "theme-toggle",
+    "title": "화면 모드 변경"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "mode": {
+      "required": false,
+      "tsType": {
+        "name": "ModeChoice"
+      },
+      "description": "지금 모드 — useTheme의 값"
+    },
+    "onModeChange": {
+      "required": false,
+      "tsType": {
+        "name": "(mode: ModeChoice) => void"
+      },
+      "description": "바뀔 때(저장은 훅)"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"text\" | \"icon\" | \"row\""
+      },
+      "defaultValue": {
+        "value": "\"text\""
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "theme-toggle--1",
+      "name": "쓰는 법",
+      "snippet": "import { ThemeToggle, useTheme } from \"kriedombu-ui\"\n\nconst { mode, setMode } = useTheme()\n<ThemeToggle mode={mode} onModeChange={setMode} />"
+    },
+    {
+      "id": "theme-toggle--2",
+      "name": "데모 앱 /parts/theme-toggle",
+      "snippet": "import { ThemeToggle } from \"kriedombu-ui\"\n\n<ThemeToggle />"
+    },
+    {
+      "id": "theme-toggle--3",
+      "name": "데모 앱 /parts/theme-toggle",
+      "snippet": "import { ThemeToggle } from \"kriedombu-ui\"\n\n<ThemeToggle variant=\"icon\" />"
+    }
+  ]
+}

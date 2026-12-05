@@ -1,0 +1,1782 @@
+{
+  "$comment": "만들어진 파일 — pnpm manifest(scripts/manifest.mjs). 손으로 고치지 않는다. 꼴: Storybook 컴포넌트 매니페스트 + 조립 필드(layer · allowedIn · mustNotContain · replaces). 부품마다 components/<이름>.json",
+  "v": 0,
+  "package": "kriedombu-ui",
+  "groups": {
+    "@surface": {
+      "description": "표면 부품 — 이름이 Panel · Card · Alert · Banner · EmptyState · ErrorState · ErrorSummary · StatTiles · LinkTiles · EditableSection로 끝나는 것(notSurface가 늘인 것 뺌)",
+      "members": [
+        "ActivityPanel",
+        "Alert",
+        "Banner",
+        "ChoiceCard",
+        "EditableSection",
+        "EmptyState",
+        "ErrorState",
+        "ErrorSummary",
+        "FilterPanel",
+        "LineCard",
+        "LinkCard",
+        "LinkTiles",
+        "ListPanel",
+        "Panel",
+        "ProductCard",
+        "StatTiles",
+        "SummaryPanel"
+      ]
+    },
+    "@frame": {
+      "description": "셸 틀(앱 레이아웃에 하나)",
+      "members": [
+        "SiteFrame",
+        "AdminFrame",
+        "PlainFrame"
+      ]
+    },
+    "@page": {
+      "description": "페이지 틀(화면마다 하나)",
+      "members": [
+        "ListPage",
+        "DetailPage",
+        "FormPage",
+        "OverviewPage",
+        "ListDetailPage",
+        "DocumentPage",
+        "FocusPage"
+      ]
+    },
+    "@templates": {
+      "description": "패키지 틀 안에서만 — 앱 코드가 그리지 않는다(린트 no-page-skeleton)",
+      "members": [
+        "SiteFrame",
+        "AdminFrame",
+        "PlainFrame",
+        "ListPage",
+        "DetailPage",
+        "FormPage",
+        "OverviewPage",
+        "ListDetailPage",
+        "DocumentPage",
+        "FocusPage"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "name": "원자",
+      "en": "Atoms",
+      "meaning": "더 쪼개면 쓸모가 없어지는 가장 작은 조각 — 버튼 · 글 · 표시 하나"
+    },
+    {
+      "name": "분자",
+      "en": "Molecules",
+      "meaning": "원자 몇이 한 단위로 함께 일하는 작은 그룹 — 이름 · 입력 · 도움말"
+    },
+    {
+      "name": "유기체",
+      "en": "Organisms",
+      "meaning": "분자와 원자를 모아 화면의 한 섹션을 이루는 컴포넌트 — 헤더 · 표 · 다이얼로그"
+    },
+    {
+      "name": "템플릿",
+      "en": "Templates",
+      "meaning": "컴포넌트를 배치에 놓아 화면의 구조를 보이는 틀"
+    },
+    {
+      "name": "페이지",
+      "en": "Pages",
+      "meaning": "틀에 실제와 같은 내용을 넣은 샘플 화면 한 장"
+    }
+  ],
+  "golden": {
+    "pages": [
+      {
+        "slug": "list-page",
+        "template": "ListPage",
+        "frame": "SiteFrame",
+        "title": "상품 목록",
+        "file": "dist/golden/list-page.tsx"
+      },
+      {
+        "slug": "form-page",
+        "template": "FormPage",
+        "frame": "SiteFrame",
+        "title": "주문서",
+        "file": "dist/golden/form-page.tsx"
+      },
+      {
+        "slug": "detail-page",
+        "template": "DetailPage",
+        "frame": "AdminFrame",
+        "title": "주문 상세",
+        "file": "dist/golden/detail-page.tsx"
+      },
+      {
+        "slug": "overview-page",
+        "template": "OverviewPage",
+        "frame": "AdminFrame",
+        "title": "대시보드",
+        "file": "dist/golden/overview-page.tsx"
+      },
+      {
+        "slug": "list-detail-page",
+        "template": "ListDetailPage",
+        "frame": "AdminFrame",
+        "title": "신청서 검토",
+        "file": "dist/golden/list-detail-page.tsx"
+      },
+      {
+        "slug": "document-page",
+        "template": "DocumentPage",
+        "frame": "AdminFrame",
+        "title": "계약서 검토",
+        "file": "dist/golden/document-page.tsx"
+      },
+      {
+        "slug": "focus-page",
+        "template": "FocusPage",
+        "frame": "PlainFrame",
+        "title": "로그인",
+        "file": "dist/golden/focus-page.tsx"
+      }
+    ],
+    "frames": [
+      {
+        "slug": "site-frame",
+        "template": "SiteFrame",
+        "title": "웹 레이아웃",
+        "file": "dist/golden/site-frame.tsx"
+      },
+      {
+        "slug": "admin-frame",
+        "template": "AdminFrame",
+        "title": "어드민 레이아웃",
+        "file": "dist/golden/admin-frame.tsx"
+      },
+      {
+        "slug": "plain-frame",
+        "template": "PlainFrame",
+        "title": "셸 없는 레이아웃",
+        "file": "dist/golden/plain-frame.tsx"
+      }
+    ]
+  },
+  "components": {
+    "activity-panel": {
+      "id": "activity-panel",
+      "name": "ActivityPanel",
+      "import": "import { ActivityPanel } from \"kriedombu-ui\"",
+      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ActivityPanel.json"
+    },
+    "address-fields": {
+      "id": "address-fields",
+      "name": "AddressFields",
+      "import": "import { AddressFields } from \"kriedombu-ui\"",
+      "summary": "우편번호 + 주소(검색으로 채움) + 상세 주소 세 칸을 받을 때",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/AddressFields.json"
+    },
+    "admin-frame": {
+      "id": "admin-frame",
+      "name": "AdminFrame",
+      "import": "import { AdminFrame } from \"kriedombu-ui\"",
+      "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/AdminFrame.json"
+    },
+    "alert": {
+      "id": "alert",
+      "name": "Alert",
+      "import": "import { Alert } from \"kriedombu-ui\"",
+      "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Alert.json"
+    },
+    "alert-actions": {
+      "id": "alert-actions",
+      "name": "AlertActions",
+      "import": "import { AlertActions } from \"kriedombu-ui\"",
+      "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AlertActions.json"
+    },
+    "alert-list": {
+      "id": "alert-list",
+      "name": "AlertList",
+      "import": "import { AlertList } from \"kriedombu-ui\"",
+      "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AlertList.json"
+    },
+    "alert-rejects": {
+      "id": "alert-rejects",
+      "name": "AlertRejects",
+      "import": "import { AlertRejects } from \"kriedombu-ui\"",
+      "summary": "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 까닭이 있는 거절",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AlertRejects.json"
+    },
+    "amount-input": {
+      "id": "amount-input",
+      "name": "AmountInput",
+      "import": "import { AmountInput } from \"kriedombu-ui\"",
+      "summary": "자유롭게 치는 수 — 금액 · 재고 · 도수 · 중량",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AmountInput.json"
+    },
+    "anchor-nav": {
+      "id": "anchor-nav",
+      "name": "AnchorNav",
+      "import": "import { AnchorNav } from \"kriedombu-ui\"",
+      "summary": "긴 화면에서 섹션으로 내려갈 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AnchorNav.json"
+    },
+    "app-link": {
+      "id": "app-link",
+      "name": "AppLink",
+      "import": "import { AppLink } from \"kriedombu-ui\"",
+      "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/AppLink.json"
+    },
+    "area-chart": {
+      "id": "area-chart",
+      "name": "AreaChart",
+      "import": "import { AreaChart } from \"kriedombu-ui\"",
+      "summary": "영역 — 이어지는 추이 · 도넛 — 전체 가운데 몫",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/AreaChart.json"
+    },
+    "aria-router": {
+      "id": "aria-router",
+      "name": "AriaRouter",
+      "import": "import { AriaRouter } from \"kriedombu-ui\"",
+      "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/AriaRouter.json"
+    },
+    "aside-panel": {
+      "id": "aside-panel",
+      "name": "AsidePanel",
+      "import": "import { AsidePanel } from \"kriedombu-ui\"",
+      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/AsidePanel.json"
+    },
+    "aspect-ratio": {
+      "id": "aspect-ratio",
+      "name": "AspectRatio",
+      "import": "import { AspectRatio } from \"kriedombu-ui\"",
+      "summary": "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/AspectRatio.json"
+    },
+    "avatar": {
+      "id": "avatar",
+      "name": "Avatar",
+      "import": "import { Avatar } from \"kriedombu-ui\"",
+      "summary": "사람 이름의 첫 글자나 사진 — 활동의 「누가」 · 사용자 메뉴",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Avatar.json"
+    },
+    "axis-bars": {
+      "id": "axis-bars",
+      "name": "AxisBars",
+      "import": "import { AxisBars } from \"kriedombu-ui\"",
+      "summary": "여섯 축의 값을 육각형으로 — 맛 지표(다른 업종도 여섯 축이면)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/AxisBars.json"
+    },
+    "back-button": {
+      "id": "back-button",
+      "name": "BackButton",
+      "import": "import { BackButton } from \"kriedombu-ui\"",
+      "summary": "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/BackButton.json"
+    },
+    "back-forward-refresh": {
+      "id": "back-forward-refresh",
+      "name": "BackForwardRefresh",
+      "import": "import { BackForwardRefresh } from \"kriedombu-ui/app/next\"",
+      "summary": "뒤로 가기 때 데이터를 새로 받음(앱 공용)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/BackForwardRefresh.json"
+    },
+    "back-to-top": {
+      "id": "back-to-top",
+      "name": "BackToTop",
+      "import": "import { BackToTop } from \"kriedombu-ui\"",
+      "summary": "긴 목록이 있는 화면에서 맨 위로 — 화면 틀에 한 번",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/BackToTop.json"
+    },
+    "bank-field": {
+      "id": "bank-field",
+      "name": "BankField",
+      "import": "import { BankField } from \"kriedombu-ui\"",
+      "summary": "목록에서 은행을 선택하고, 없으면 「기타(직접 입력)」로 이름을 받을 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/BankField.json"
+    },
+    "banner": {
+      "id": "banner",
+      "name": "Banner",
+      "import": "import { Banner } from \"kriedombu-ui\"",
+      "summary": "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Banner.json"
+    },
+    "bars": {
+      "id": "bars",
+      "name": "Bars",
+      "import": "import { Bars } from \"kriedombu-ui\"",
+      "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Bars.json"
+    },
+    "bottom-sheet": {
+      "id": "bottom-sheet",
+      "name": "BottomSheet",
+      "import": "import { BottomSheet } from \"kriedombu-ui\"",
+      "summary": "휴대폰에서 아래에서 올라오는 패널 — 필터 · 선택 여러 개",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/BottomSheet.json"
+    },
+    "breadcrumb": {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "import": "import { Breadcrumb } from \"kriedombu-ui\"",
+      "summary": "지금 화면이 어디 아래인지 보일 때 — bar(어드민 상단바 안) · page(웹 본문 위)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Breadcrumb.json"
+    },
+    "bullet-list": {
+      "id": "bullet-list",
+      "name": "BulletList",
+      "import": "import { BulletList } from \"kriedombu-ui\"",
+      "summary": "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/BulletList.json"
+    },
+    "busy-mark": {
+      "id": "busy-mark",
+      "name": "BusyMark",
+      "import": "import { BusyMark } from \"kriedombu-ui\"",
+      "summary": "일이 도는 것을 바로 옆 짧은 안내에 보일 때(버튼 안은 자동)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/BusyMark.json"
+    },
+    "busy-note": {
+      "id": "busy-note",
+      "name": "BusyNote",
+      "import": "import { BusyNote } from \"kriedombu-ui\"",
+      "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/BusyNote.json"
+    },
+    "button": {
+      "id": "button",
+      "name": "Button",
+      "import": "import { Button } from \"kriedombu-ui\"",
+      "summary": "누르면 그 자리에서 일을 할 때 — 저장 · 담기 · 열기",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Button.json"
+    },
+    "button-group": {
+      "id": "button-group",
+      "name": "ButtonGroup",
+      "import": "import { ButtonGroup } from \"kriedombu-ui\"",
+      "summary": "저장 · 취소처럼 함께 서는 버튼의 순서와 사이 — 폼 끝 · 섹션 헤더",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ButtonGroup.json"
+    },
+    "button-link": {
+      "id": "button-link",
+      "name": "ButtonLink",
+      "import": "import { ButtonLink } from \"kriedombu-ui\"",
+      "summary": "버튼 모양으로 다른 화면 · 새 탭 · 파일 받기로 갈 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ButtonLink.json"
+    },
+    "card-grid": {
+      "id": "card-grid",
+      "name": "CardGrid",
+      "import": "import { CardGrid } from \"kriedombu-ui\"",
+      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/CardGrid.json"
+    },
+    "cell-end": {
+      "id": "cell-end",
+      "name": "CellEnd",
+      "import": "import { CellEnd } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CellEnd.json"
+    },
+    "cell-link": {
+      "id": "cell-link",
+      "name": "CellLink",
+      "import": "import { CellLink } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CellLink.json"
+    },
+    "cell-stack": {
+      "id": "cell-stack",
+      "name": "CellStack",
+      "import": "import { CellStack } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CellStack.json"
+    },
+    "cell-text": {
+      "id": "cell-text",
+      "name": "CellText",
+      "import": "import { CellText } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CellText.json"
+    },
+    "chart-frame": {
+      "id": "chart-frame",
+      "name": "ChartFrame",
+      "import": "import { ChartFrame } from \"kriedombu-ui\"",
+      "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ChartFrame.json"
+    },
+    "checkbox": {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "import": "import { Checkbox } from \"kriedombu-ui\"",
+      "summary": "여러 개 가운데 여럿을 선택하거나, 동의 하나를 받을 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Checkbox.json"
+    },
+    "checkbox-group": {
+      "id": "checkbox-group",
+      "name": "CheckboxGroup",
+      "import": "import { CheckboxGroup } from \"kriedombu-ui\"",
+      "summary": "여러 개 가운데 여럿을 선택하거나, 동의 하나를 받을 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/CheckboxGroup.json"
+    },
+    "choice-card": {
+      "id": "choice-card",
+      "name": "ChoiceCard",
+      "import": "import { ChoiceCard } from \"kriedombu-ui\"",
+      "summary": "아이콘 · 제목 · 설명이 있는 큰 보기를 선택할 때 — 결제 방법 · 받을 알림",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ChoiceCard.json"
+    },
+    "code": {
+      "id": "code",
+      "name": "Code",
+      "import": "import { Code } from \"kriedombu-ui\"",
+      "summary": "Code — 주문 번호 같은 코드 글 · Kbd — 키 이름",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Code.json"
+    },
+    "code-block": {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "import": "import { CodeBlock } from \"kriedombu-ui\"",
+      "summary": "설치 명령 · 설정 · 짧은 코드 코드 예처럼 사람이 그대로 복사해 쓰는 여러 줄 코드 — 왼쪽 위 언어 · 오른쪽 위 복사",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/CodeBlock.json"
+    },
+    "columns": {
+      "id": "columns",
+      "name": "Columns",
+      "import": "import { Columns } from \"kriedombu-ui\"",
+      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Columns.json"
+    },
+    "combo-box": {
+      "id": "combo-box",
+      "name": "ComboBox",
+      "import": "import { ComboBox } from \"kriedombu-ui\"",
+      "summary": "보기가 많아 이름이나 보조 글(사업자번호)로 걸러 하나를 선택할 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ComboBox.json"
+    },
+    "command-result-provider": {
+      "id": "command-result-provider",
+      "name": "CommandResultProvider",
+      "import": "import { CommandResultProvider } from \"kriedombu-ui\"",
+      "summary": "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CommandResultProvider.json"
+    },
+    "command-result-slot": {
+      "id": "command-result-slot",
+      "name": "CommandResultSlot",
+      "import": "import { CommandResultSlot } from \"kriedombu-ui\"",
+      "summary": "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/CommandResultSlot.json"
+    },
+    "confirm-dialog": {
+      "id": "confirm-dialog",
+      "name": "ConfirmDialog",
+      "import": "import { ConfirmDialog } from \"kriedombu-ui\"",
+      "summary": "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ConfirmDialog.json"
+    },
+    "container": {
+      "id": "container",
+      "name": "Container",
+      "import": "import { Container } from \"kriedombu-ui\"",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Container.json"
+    },
+    "copy-button": {
+      "id": "copy-button",
+      "name": "CopyButton",
+      "import": "import { CopyButton } from \"kriedombu-ui\"",
+      "summary": "글 하나를 클립보드에 넣을 때 — 계좌 번호 · 송장 번호 · 주소",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/CopyButton.json"
+    },
+    "copy-provider": {
+      "id": "copy-provider",
+      "name": "CopyProvider",
+      "import": "import { CopyProvider } from \"kriedombu-ui\"",
+      "summary": "글을 통째로 바꾼다",
+      "layer": null,
+      "manifest": "dist/manifest/components/CopyProvider.json"
+    },
+    "count-badge": {
+      "id": "count-badge",
+      "name": "CountBadge",
+      "import": "import { CountBadge } from \"kriedombu-ui\"",
+      "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/CountBadge.json"
+    },
+    "count-badge-anchor": {
+      "id": "count-badge-anchor",
+      "name": "CountBadgeAnchor",
+      "import": "import { CountBadgeAnchor } from \"kriedombu-ui\"",
+      "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/CountBadgeAnchor.json"
+    },
+    "data-table": {
+      "id": "data-table",
+      "name": "DataTable",
+      "import": "import { DataTable } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DataTable.json"
+    },
+    "date-field": {
+      "id": "date-field",
+      "name": "DateField",
+      "import": "import { DateField } from \"kriedombu-ui\"",
+      "summary": "날짜 하나를 년 · 월 · 일 칸으로 받을 때(달력 패널은 선택)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/DateField.json"
+    },
+    "date-range": {
+      "id": "date-range",
+      "name": "DateRange",
+      "import": "import { DateRange } from \"kriedombu-ui\"",
+      "summary": "시작과 끝 날짜 둘을 받을 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/DateRange.json"
+    },
+    "detail-list": {
+      "id": "detail-list",
+      "name": "DetailList",
+      "import": "import { DetailList } from \"kriedombu-ui\"",
+      "summary": "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 패널 안의 정보",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DetailList.json"
+    },
+    "detail-page": {
+      "id": "detail-page",
+      "name": "DetailPage",
+      "import": "import { DetailPage } from \"kriedombu-ui\"",
+      "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(뒤로 · 상태) · 행동 · 알림 · 본문 + 옆칸",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/DetailPage.json"
+    },
+    "detail-row": {
+      "id": "detail-row",
+      "name": "DetailRow",
+      "import": "import { DetailRow } from \"kriedombu-ui\"",
+      "summary": "이름과 값 짝을 읽기로 보일 때 — 상세 · 요약 · 패널 안의 정보",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DetailRow.json"
+    },
+    "disclosure": {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "import": "import { Disclosure } from \"kriedombu-ui\"",
+      "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Disclosure.json"
+    },
+    "disclosure-group": {
+      "id": "disclosure-group",
+      "name": "DisclosureGroup",
+      "import": "import { DisclosureGroup } from \"kriedombu-ui\"",
+      "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DisclosureGroup.json"
+    },
+    "disclosure-item": {
+      "id": "disclosure-item",
+      "name": "DisclosureItem",
+      "import": "import { DisclosureItem } from \"kriedombu-ui\"",
+      "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DisclosureItem.json"
+    },
+    "divider": {
+      "id": "divider",
+      "name": "Divider",
+      "import": "import { Divider } from \"kriedombu-ui\"",
+      "summary": "그룹 사이의 선 — 합계 위 · 메뉴 그룹 사이",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Divider.json"
+    },
+    "document-page": {
+      "id": "document-page",
+      "name": "DocumentPage",
+      "import": "import { DocumentPage } from \"kriedombu-ui\"",
+      "summary": "화면 높이를 다 쓰는 작업 자리(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/DocumentPage.json"
+    },
+    "donut-chart": {
+      "id": "donut-chart",
+      "name": "DonutChart",
+      "import": "import { DonutChart } from \"kriedombu-ui\"",
+      "summary": "영역 — 이어지는 추이 · 도넛 — 전체 가운데 몫",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/DonutChart.json"
+    },
+    "drawer": {
+      "id": "drawer",
+      "name": "Drawer",
+      "import": "import { Drawer } from \"kriedombu-ui\"",
+      "summary": "좁은 너비에서 화면 옆이나 위에서 나오는 패널 — 필터 · 메뉴 · 헤더 검색(위)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Drawer.json"
+    },
+    "due-text": {
+      "id": "due-text",
+      "name": "DueText",
+      "import": "import { DueText } from \"kriedombu-ui\"",
+      "summary": "Mark — 되고 안 됨을 아이콘 + 글로(권한 표) · DueText — 기한까지 남은 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/DueText.json"
+    },
+    "editable-section": {
+      "id": "editable-section",
+      "name": "EditableSection",
+      "import": "import { EditableSection } from \"kriedombu-ui\"",
+      "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/EditableSection.json"
+    },
+    "editable-sections": {
+      "id": "editable-sections",
+      "name": "EditableSections",
+      "import": "import { EditableSections } from \"kriedombu-ui\"",
+      "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/EditableSections.json"
+    },
+    "editable-table": {
+      "id": "editable-table",
+      "name": "EditableTable",
+      "import": "import { EditableTable } from \"kriedombu-ui\"",
+      "summary": "여러 줄 · 여러 칸을 표에서 함께 고칠 때 — 품목 · 가격",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/EditableTable.json"
+    },
+    "empty-state": {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "import": "import { EmptyState } from \"kriedombu-ui\"",
+      "summary": "없을 때 무엇이 없고 무엇을 하면 되는지 — 처음 · 조건에 맞는 것 없음 · 로그인 필요",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/EmptyState.json"
+    },
+    "empty-value": {
+      "id": "empty-value",
+      "name": "EmptyValue",
+      "import": "import { EmptyValue } from \"kriedombu-ui\"",
+      "summary": "Num — 숫자 너비를 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/EmptyValue.json"
+    },
+    "error-state": {
+      "id": "error-state",
+      "name": "ErrorState",
+      "import": "import { ErrorState } from \"kriedombu-ui\"",
+      "summary": "조회 실패 · 없는 화면 · 권한 없음을 알리고 길을 줄 때 — 화면 전체 · 카드 안",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ErrorState.json"
+    },
+    "error-summary": {
+      "id": "error-summary",
+      "name": "ErrorSummary",
+      "import": "import { ErrorSummary } from \"kriedombu-ui\"",
+      "summary": "제출했는데 틀린 칸이 여럿일 때 맨 위에 모아 보이고 그 칸으로 보낼 때",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ErrorSummary.json"
+    },
+    "field": {
+      "id": "field",
+      "name": "Field",
+      "import": "import { Field } from \"kriedombu-ui\"",
+      "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Field.json"
+    },
+    "field-links": {
+      "id": "field-links",
+      "name": "FieldLinks",
+      "import": "import { FieldLinks } from \"kriedombu-ui\"",
+      "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FieldLinks.json"
+    },
+    "file-button": {
+      "id": "file-button",
+      "name": "FileButton",
+      "import": "import { FileButton } from \"kriedombu-ui\"",
+      "summary": "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FileButton.json"
+    },
+    "file-field": {
+      "id": "file-field",
+      "name": "FileField",
+      "import": "import { FileField } from \"kriedombu-ui\"",
+      "summary": "폼에 싣는 파일 칸(점선) — 고르고 검사해 앱에 넘김(저장 · 업로드는 앱)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FileField.json"
+    },
+    "file-list": {
+      "id": "file-list",
+      "name": "FileList",
+      "import": "import { FileList } from \"kriedombu-ui\"",
+      "summary": "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FileList.json"
+    },
+    "file-value": {
+      "id": "file-value",
+      "name": "FileValue",
+      "import": "import { FileValue } from \"kriedombu-ui\"",
+      "summary": "정보 목록(DetailList)의 값 자리에 파일 하나(여러 파일은 반복)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FileValue.json"
+    },
+    "filter-bar": {
+      "id": "filter-bar",
+      "name": "FilterBar",
+      "import": "import { FilterBar } from \"kriedombu-ui\"",
+      "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FilterBar.json"
+    },
+    "filter-chips": {
+      "id": "filter-chips",
+      "name": "FilterChips",
+      "import": "import { FilterChips } from \"kriedombu-ui\"",
+      "summary": "목록 위에서 지금 적용된 필터를 하나씩 보이고 ×로 해제할 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/FilterChips.json"
+    },
+    "filter-drawer": {
+      "id": "filter-drawer",
+      "name": "FilterDrawer",
+      "import": "import { FilterDrawer } from \"kriedombu-ui\"",
+      "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FilterDrawer.json"
+    },
+    "filter-panel": {
+      "id": "filter-panel",
+      "name": "FilterPanel",
+      "import": "import { FilterPanel } from \"kriedombu-ui\"",
+      "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FilterPanel.json"
+    },
+    "filter-pick": {
+      "id": "filter-pick",
+      "name": "FilterPick",
+      "import": "import { FilterPick } from \"kriedombu-ui\"",
+      "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FilterPick.json"
+    },
+    "focus-page": {
+      "id": "focus-page",
+      "name": "FocusPage",
+      "import": "import { FocusPage } from \"kriedombu-ui\"",
+      "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/FocusPage.json"
+    },
+    "footer": {
+      "id": "footer",
+      "name": "Footer",
+      "import": "import { Footer } from \"kriedombu-ui\"",
+      "summary": "푸터의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Footer.json"
+    },
+    "form-dialog": {
+      "id": "form-dialog",
+      "name": "FormDialog",
+      "import": "import { FormDialog } from \"kriedombu-ui\"",
+      "summary": "다이얼로그 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FormDialog.json"
+    },
+    "form-frame": {
+      "id": "form-frame",
+      "name": "FormFrame",
+      "import": "import { FormFrame } from \"kriedombu-ui\"",
+      "summary": "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FormFrame.json"
+    },
+    "form-page": {
+      "id": "form-page",
+      "name": "FormPage",
+      "import": "import { FormPage } from \"kriedombu-ui\"",
+      "summary": "입력하고 제출하는 화면(등록 · 주문서) — two는 머리 오른쪽 [취소][저장] · one은 한 열 560 · 버튼 맨 아래",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/FormPage.json"
+    },
+    "form-section": {
+      "id": "form-section",
+      "name": "FormSection",
+      "import": "import { FormSection } from \"kriedombu-ui\"",
+      "summary": "저장하는 폼 하나의 틀 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/FormSection.json"
+    },
+    "gallery": {
+      "id": "gallery",
+      "name": "Gallery",
+      "import": "import { Gallery } from \"kriedombu-ui\"",
+      "summary": "상품 상세의 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 줄",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Gallery.json"
+    },
+    "header-icon-link": {
+      "id": "header-icon-link",
+      "name": "HeaderIconLink",
+      "import": "import { HeaderIconLink } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/HeaderIconLink.json"
+    },
+    "hidden-value": {
+      "id": "hidden-value",
+      "name": "HiddenValue",
+      "import": "import { HiddenValue } from \"kriedombu-ui\"",
+      "summary": "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/HiddenValue.json"
+    },
+    "icon-button": {
+      "id": "icon-button",
+      "name": "IconButton",
+      "import": "import { IconButton } from \"kriedombu-ui\"",
+      "summary": "자리가 좁고 아이콘이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/IconButton.json"
+    },
+    "input-group": {
+      "id": "input-group",
+      "name": "InputGroup",
+      "import": "import { InputGroup } from \"kriedombu-ui\"",
+      "summary": "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/InputGroup.json"
+    },
+    "kbd": {
+      "id": "kbd",
+      "name": "Kbd",
+      "import": "import { Kbd } from \"kriedombu-ui\"",
+      "summary": "Code — 주문 번호 같은 코드 글 · Kbd — 키 이름",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Kbd.json"
+    },
+    "latest-fold": {
+      "id": "latest-fold",
+      "name": "LatestFold",
+      "import": "import { LatestFold } from \"kriedombu-ui\"",
+      "summary": "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LatestFold.json"
+    },
+    "leave-guard": {
+      "id": "leave-guard",
+      "name": "LeaveGuard",
+      "import": "import { LeaveGuard } from \"kriedombu-ui\"",
+      "summary": "입력한 것이 있는 화면을 떠날 때 물을 때 — 폼이 있는 화면",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LeaveGuard.json"
+    },
+    "legend": {
+      "id": "legend",
+      "name": "Legend",
+      "import": "import { Legend } from \"kriedombu-ui\"",
+      "summary": "기간 추이 · 상태별 건수 — 제목 + 글 요약 + 막대 차트(+ 범례)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Legend.json"
+    },
+    "line-card": {
+      "id": "line-card",
+      "name": "LineCard",
+      "import": "import { LineCard } from \"kriedombu-ui\"",
+      "summary": "사진 · 이름 · 규격 + 수량 + 금액 + 삭제를 한 카드로 줄줄이 — 장바구니 · 견적함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LineCard.json"
+    },
+    "line-card-list": {
+      "id": "line-card-list",
+      "name": "LineCardList",
+      "import": "import { LineCardList } from \"kriedombu-ui\"",
+      "summary": "사진 · 이름 · 규격 + 수량 + 금액 + 삭제를 한 카드로 줄줄이 — 장바구니 · 견적함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LineCardList.json"
+    },
+    "link-card": {
+      "id": "link-card",
+      "name": "LinkCard",
+      "import": "import { LinkCard } from \"kriedombu-ui\"",
+      "summary": "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 그룹",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LinkCard.json"
+    },
+    "link-tiles": {
+      "id": "link-tiles",
+      "name": "LinkTiles",
+      "import": "import { LinkTiles } from \"kriedombu-ui\"",
+      "summary": "상자 전체가 링크 하나 — 분류 · 안내 · 내 거래 수로 가는 그룹",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/LinkTiles.json"
+    },
+    "list": {
+      "id": "list",
+      "name": "List",
+      "import": "import { List } from \"kriedombu-ui\"",
+      "summary": "한 줄에 이름과 값 하나둘을 늘어놓을 때 — 공지 · 최근 주문 · 주문 품목",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/List.json"
+    },
+    "list-detail-page": {
+      "id": "list-detail-page",
+      "name": "ListDetailPage",
+      "import": "import { ListDetailPage } from \"kriedombu-ui\"",
+      "summary": "목록 옆에 고른 줄의 상세를 붙이는 화면(신청서 검토) — 부모 800부터 표 1fr + 상세 400, 아래는 한 번에 하나",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/ListDetailPage.json"
+    },
+    "list-page": {
+      "id": "list-page",
+      "name": "ListPage",
+      "import": "import { ListPage } from \"kriedombu-ui\"",
+      "summary": "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 머리 · 주 행동 · 알림 · 목록, 왼쪽 필터 칸은 filter",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/ListPage.json"
+    },
+    "list-page-filter-toggle": {
+      "id": "list-page-filter-toggle",
+      "name": "ListPageFilterToggle",
+      "import": "import { ListPageFilterToggle } from \"kriedombu-ui\"",
+      "summary": "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 머리 · 주 행동 · 알림 · 목록, 왼쪽 필터 칸은 filter",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/ListPageFilterToggle.json"
+    },
+    "list-panel": {
+      "id": "list-panel",
+      "name": "ListPanel",
+      "import": "import { ListPanel } from \"kriedombu-ui\"",
+      "summary": "어드민 목록 한 화면의 틀 — 도구 줄 → 적용된 필터와 결과 수 → 표 → 페이지",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ListPanel.json"
+    },
+    "list-pending": {
+      "id": "list-pending",
+      "name": "ListPending",
+      "import": "import { ListPending } from \"kriedombu-ui/app/next\"",
+      "summary": "검색 조건을 주소에 남김(앱 공용)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ListPending.json"
+    },
+    "list-query-provider": {
+      "id": "list-query-provider",
+      "name": "ListQueryProvider",
+      "import": "import { ListQueryProvider } from \"kriedombu-ui/app/next\"",
+      "summary": "한 줄에 이름과 값 하나둘을 늘어놓을 때 — 공지 · 최근 주문 · 주문 품목",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ListQueryProvider.json"
+    },
+    "list-row": {
+      "id": "list-row",
+      "name": "ListRow",
+      "import": "import { ListRow } from \"kriedombu-ui\"",
+      "summary": "한 줄에 이름과 값 하나둘을 늘어놓을 때 — 공지 · 최근 주문 · 주문 품목",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ListRow.json"
+    },
+    "mark": {
+      "id": "mark",
+      "name": "Mark",
+      "import": "import { Mark } from \"kriedombu-ui\"",
+      "summary": "Mark — 되고 안 됨을 아이콘 + 글로(권한 표) · DueText — 기한까지 남은 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Mark.json"
+    },
+    "menu": {
+      "id": "menu",
+      "name": "Menu",
+      "import": "import { Menu } from \"kriedombu-ui\"",
+      "summary": "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Menu.json"
+    },
+    "meter": {
+      "id": "meter",
+      "name": "Meter",
+      "import": "import { Meter } from \"kriedombu-ui\"",
+      "summary": "정해진 한도 가운데 지금 양 — 주문 한도 · 정원",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Meter.json"
+    },
+    "multi-select": {
+      "id": "multi-select",
+      "name": "MultiSelect",
+      "import": "import { MultiSelect } from \"kriedombu-ui\"",
+      "summary": "보기 5개 이상이고 자리가 좁을 때 펼친 목록에서 여럿을 선택",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/MultiSelect.json"
+    },
+    "nav-drawer": {
+      "id": "nav-drawer",
+      "name": "NavDrawer",
+      "import": "import { NavDrawer } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/NavDrawer.json"
+    },
+    "nav-drawer-row": {
+      "id": "nav-drawer-row",
+      "name": "NavDrawerRow",
+      "import": "import { NavDrawerRow } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/NavDrawerRow.json"
+    },
+    "nav-links": {
+      "id": "nav-links",
+      "name": "NavLinks",
+      "import": "import { NavLinks } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/NavLinks.json"
+    },
+    "nav-location": {
+      "id": "nav-location",
+      "name": "NavLocation",
+      "import": "import { NavLocation } from \"kriedombu-ui\"",
+      "summary": "앱이 지금 주소를 준다(Next면 usePathname · useSearchParams) — 화면을 옮겨도 다시 그려지지 않는 셸이 지금 위치를 따라간다",
+      "layer": null,
+      "manifest": "dist/manifest/components/NavLocation.json"
+    },
+    "nav-progress": {
+      "id": "nav-progress",
+      "name": "NavProgress",
+      "import": "import { NavProgress } from \"kriedombu-ui\"",
+      "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/NavProgress.json"
+    },
+    "next-nav-location": {
+      "id": "next-nav-location",
+      "name": "NextNavLocation",
+      "import": "import { NextNavLocation } from \"kriedombu-ui/next\"",
+      "summary": "셸(레이아웃)을 감싸 지금 위치를 Next 이동에 잇는다(usePathname · useSearchParams) — 셸 틀의 지금 메뉴 표시가 화면 이동을 따라간다.",
+      "layer": null,
+      "manifest": "dist/manifest/components/NextNavLocation.json"
+    },
+    "next-router": {
+      "id": "next-router",
+      "name": "NextRouter",
+      "import": "import { NextRouter } from \"kriedombu-ui/next\"",
+      "summary": "Next 앱의 루트에 한 번 — 링크 · 이동 · 떠날 때 안내를 Next 라우터로 잇는다",
+      "layer": null,
+      "manifest": "dist/manifest/components/NextRouter.json"
+    },
+    "num": {
+      "id": "num",
+      "name": "Num",
+      "import": "import { Num } from \"kriedombu-ui\"",
+      "summary": "Num — 숫자 너비를 고르게(표 · 금액) · EmptyValue — 빈 값 「—」",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Num.json"
+    },
+    "number-list": {
+      "id": "number-list",
+      "name": "NumberList",
+      "import": "import { NumberList } from \"kriedombu-ui\"",
+      "summary": "짧은 글 여러 줄 — BulletList(앞에 체크 · 뜻이 있는 목록) · NumberList(순서가 있는 일)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/NumberList.json"
+    },
+    "otp-field": {
+      "id": "otp-field",
+      "name": "OTPField",
+      "import": "import { OTPField } from \"kriedombu-ui\"",
+      "summary": "문자로 받은 인증번호 여섯 자리를 받을 때(붙여 넣기 · 자동 채움 됨)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/OTPField.json"
+    },
+    "overview-page": {
+      "id": "overview-page",
+      "name": "OverviewPage",
+      "import": "import { OverviewPage } from \"kriedombu-ui\"",
+      "summary": "판 여럿을 위에서 아래로(대시보드 · 설정 · 보고서) — 머리 · 알림 · 판",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/OverviewPage.json"
+    },
+    "page-head": {
+      "id": "page-head",
+      "name": "PageHead",
+      "import": "import { PageHead } from \"kriedombu-ui\"",
+      "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/PageHead.json"
+    },
+    "pagination": {
+      "id": "pagination",
+      "name": "Pagination",
+      "import": "import { Pagination } from \"kriedombu-ui\"",
+      "summary": "주소에 페이지가 남아야 하는 목록의 페이지를 링크로 넘길 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Pagination.json"
+    },
+    "panel": {
+      "id": "panel",
+      "name": "Panel",
+      "import": "import { Panel } from \"kriedombu-ui\"",
+      "summary": "읽는 내용 한 그룹을 담을 때 — 상세 · 설정 · 폼의 섹션, 표를 담는 패널",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Panel.json"
+    },
+    "password-field": {
+      "id": "password-field",
+      "name": "PasswordField",
+      "import": "import { PasswordField } from \"kriedombu-ui\"",
+      "summary": "비밀번호를 가려 받고, 눌러서 볼 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/PasswordField.json"
+    },
+    "person": {
+      "id": "person",
+      "name": "Person",
+      "import": "import { Person } from \"kriedombu-ui\"",
+      "summary": "사람 이름의 첫 글자나 사진 — 활동의 「누가」 · 사용자 메뉴",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Person.json"
+    },
+    "photo": {
+      "id": "photo",
+      "name": "Photo",
+      "import": "import { Photo } from \"kriedombu-ui\"",
+      "summary": "카드 · 줄 · 상세의 모든 사진 — 비율 틀 안에, 없거나 받지 못하면 자리표시(상자 그림 · 시드 색 표지 · 줄무늬)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Photo.json"
+    },
+    "photo-manager": {
+      "id": "photo-manager",
+      "name": "PhotoManager",
+      "import": "import { PhotoManager } from \"kriedombu-ui\"",
+      "summary": "어드민 상품 사진 — 업로드 · 순서 · 대표 · 변경 · 삭제(파일 저장은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/PhotoManager.json"
+    },
+    "plain-frame": {
+      "id": "plain-frame",
+      "name": "PlainFrame",
+      "import": "import { PlainFrame } from \"kriedombu-ui\"",
+      "summary": "셸 없는 화면(로그인 · 안내 한 장) — main 하나와 페이지 바탕만",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/PlainFrame.json"
+    },
+    "popover": {
+      "id": "popover",
+      "name": "Popover",
+      "import": "import { Popover } from \"kriedombu-ui\"",
+      "summary": "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Popover.json"
+    },
+    "prev-next": {
+      "id": "prev-next",
+      "name": "PrevNext",
+      "import": "import { PrevNext } from \"kriedombu-ui\"",
+      "summary": "같은 목록의 이전 · 다음 항목으로 옮길 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/PrevNext.json"
+    },
+    "price": {
+      "id": "price",
+      "name": "Price",
+      "import": "import { Price } from \"kriedombu-ui\"",
+      "summary": "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Price.json"
+    },
+    "print-button": {
+      "id": "print-button",
+      "name": "PrintButton",
+      "import": "import { PrintButton } from \"kriedombu-ui\"",
+      "summary": "견적서 · 주문서의 인쇄용 보기에서 브라우저 인쇄 다이얼로그를 열 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/PrintButton.json"
+    },
+    "product-card": {
+      "id": "product-card",
+      "name": "ProductCard",
+      "import": "import { ProductCard } from \"kriedombu-ui\"",
+      "summary": "상품 목록 · 추천 줄 — 사진과 품목 정보(링크) + 값과 동작(링크 밖)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ProductCard.json"
+    },
+    "progress-bar": {
+      "id": "progress-bar",
+      "name": "ProgressBar",
+      "import": "import { ProgressBar } from \"kriedombu-ui\"",
+      "summary": "NavProgress — 화면을 옮기는 동안 · ProgressBar — 진행률 · BusyNote — 오래 걸리는 일의 진행 글",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ProgressBar.json"
+    },
+    "prose": {
+      "id": "prose",
+      "name": "Prose",
+      "import": "import { Prose } from \"kriedombu-ui\"",
+      "summary": "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Prose.json"
+    },
+    "quantity-field": {
+      "id": "quantity-field",
+      "name": "QuantityField",
+      "import": "import { QuantityField } from \"kriedombu-ui\"",
+      "summary": "−/+와 직접 입력으로 주문 수량을 받을 때 — 최소와 단위가 있음",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/QuantityField.json"
+    },
+    "quote": {
+      "id": "quote",
+      "name": "Quote",
+      "import": "import { Quote } from \"kriedombu-ui\"",
+      "summary": "원문에서 옮긴 글과 그 자리로 가는 링크(원문이 없어진 때의 꼴까지)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Quote.json"
+    },
+    "radar-chart": {
+      "id": "radar-chart",
+      "name": "RadarChart",
+      "import": "import { RadarChart } from \"kriedombu-ui\"",
+      "summary": "여섯 축의 값을 육각형으로 — 맛 지표(다른 업종도 여섯 축이면)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/RadarChart.json"
+    },
+    "radio-group": {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "import": "import { RadioGroup } from \"kriedombu-ui\"",
+      "summary": "둘에서 넷 가운데 하나를 선택하고 다른 보기도 함께 보일 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/RadioGroup.json"
+    },
+    "rail": {
+      "id": "rail",
+      "name": "Rail",
+      "import": "import { Rail } from \"kriedombu-ui\"",
+      "summary": "카드를 한 줄로 두고 가로로 넘길 때 — 추천 상품 줄",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Rail.json"
+    },
+    "retry-button": {
+      "id": "retry-button",
+      "name": "RetryButton",
+      "import": "import { RetryButton } from \"kriedombu-ui\"",
+      "summary": "뒤로 — 상세 머리에서 앞 화면으로 · 다시 시도 — 실패한 일을 한 번 더",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/RetryButton.json"
+    },
+    "route-announcer": {
+      "id": "route-announcer",
+      "name": "RouteAnnouncer",
+      "import": "import { RouteAnnouncer } from \"kriedombu-ui/next\"",
+      "summary": "링크를 누를 때 페이지 전체를 다시 읽지 않음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/RouteAnnouncer.json"
+    },
+    "row": {
+      "id": "row",
+      "name": "Row",
+      "import": "import { Row } from \"kriedombu-ui\"",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Row.json"
+    },
+    "row-menu": {
+      "id": "row-menu",
+      "name": "RowMenu",
+      "import": "import { RowMenu } from \"kriedombu-ui\"",
+      "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/RowMenu.json"
+    },
+    "save-toggle": {
+      "id": "save-toggle",
+      "name": "SaveToggle",
+      "import": "import { SaveToggle } from \"kriedombu-ui\"",
+      "summary": "상세와 카드에서 이 상품을 찜하거나 찜을 풀 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/SaveToggle.json"
+    },
+    "scope": {
+      "id": "scope",
+      "name": "Scope",
+      "import": "import { Scope } from \"kriedombu-ui\"",
+      "summary": "구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다.",
+      "layer": null,
+      "manifest": "dist/manifest/components/Scope.json"
+    },
+    "scroll-shadow": {
+      "id": "scroll-shadow",
+      "name": "ScrollShadow",
+      "import": "import { ScrollShadow } from \"kriedombu-ui\"",
+      "summary": "가로로 넘치는 칸의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ScrollShadow.json"
+    },
+    "scroll-top": {
+      "id": "scroll-top",
+      "name": "ScrollTop",
+      "import": "import { ScrollTop } from \"kriedombu-ui/next\"",
+      "summary": "폰의 『동작 줄이기』를 지키고, 페이지를 옮기면 맨 위에서 시작",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ScrollTop.json"
+    },
+    "search-field": {
+      "id": "search-field",
+      "name": "SearchField",
+      "import": "import { SearchField } from \"kriedombu-ui\"",
+      "summary": "검색어를 받아 적는 대로(0.3초 뒤) 또는 Enter · 버튼으로 알릴 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SearchField.json"
+    },
+    "section-head": {
+      "id": "section-head",
+      "name": "SectionHead",
+      "import": "import { SectionHead } from \"kriedombu-ui\"",
+      "summary": "화면의 h1과 그 줄(뒤로 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SectionHead.json"
+    },
+    "segmented-control": {
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "import": "import { SegmentedControl } from \"kriedombu-ui\"",
+      "summary": "두셋에서 다섯 가지 짧은 값을 한 줄에서 선택 — 기간 · 언어 · 점수",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SegmentedControl.json"
+    },
+    "select": {
+      "id": "select",
+      "name": "Select",
+      "import": "import { Select } from \"kriedombu-ui\"",
+      "summary": "보기 5개 이상에서 하나를 펼쳐 선택할 때 · 정렬(SortMenu)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Select.json"
+    },
+    "set-crumb": {
+      "id": "set-crumb",
+      "name": "SetCrumb",
+      "import": "import { SetCrumb } from \"kriedombu-ui\"",
+      "summary": "지금 화면이 어디 아래인지 보일 때 — bar(어드민 상단바 안) · page(웹 본문 위)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SetCrumb.json"
+    },
+    "shell": {
+      "id": "shell",
+      "name": "Shell",
+      "import": "import { Shell } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Shell.json"
+    },
+    "side-nav": {
+      "id": "side-nav",
+      "name": "SideNav",
+      "import": "import { SideNav } from \"kriedombu-ui\"",
+      "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/SideNav.json"
+    },
+    "side-nav-rail-toggle": {
+      "id": "side-nav-rail-toggle",
+      "name": "SideNavRailToggle",
+      "import": "import { SideNavRailToggle } from \"kriedombu-ui\"",
+      "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/SideNavRailToggle.json"
+    },
+    "side-nav-root": {
+      "id": "side-nav-root",
+      "name": "SideNavRoot",
+      "import": "import { SideNavRoot } from \"kriedombu-ui\"",
+      "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/SideNavRoot.json"
+    },
+    "side-nav-trigger": {
+      "id": "side-nav-trigger",
+      "name": "SideNavTrigger",
+      "import": "import { SideNavTrigger } from \"kriedombu-ui\"",
+      "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/SideNavTrigger.json"
+    },
+    "site-frame": {
+      "id": "site-frame",
+      "name": "SiteFrame",
+      "import": "import { SiteFrame } from \"kriedombu-ui\"",
+      "summary": "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+      "layer": "템플릿",
+      "manifest": "dist/manifest/components/SiteFrame.json"
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "import": "import { Skeleton } from \"kriedombu-ui\"",
+      "summary": "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Skeleton.json"
+    },
+    "skeleton-group": {
+      "id": "skeleton-group",
+      "name": "SkeletonGroup",
+      "import": "import { SkeletonGroup } from \"kriedombu-ui\"",
+      "summary": "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/SkeletonGroup.json"
+    },
+    "slider": {
+      "id": "slider",
+      "name": "Slider",
+      "import": "import { Slider } from \"kriedombu-ui\"",
+      "summary": "범위 안의 값을 끌어서 정할 때(정확한 값은 AmountInput을 함께)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Slider.json"
+    },
+    "sort-menu": {
+      "id": "sort-menu",
+      "name": "SortMenu",
+      "import": "import { SortMenu } from \"kriedombu-ui\"",
+      "summary": "보기 5개 이상에서 하나를 펼쳐 선택할 때 · 정렬(SortMenu)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SortMenu.json"
+    },
+    "split": {
+      "id": "split",
+      "name": "Split",
+      "import": "import { Split } from \"kriedombu-ui\"",
+      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Split.json"
+    },
+    "split-pane": {
+      "id": "split-pane",
+      "name": "SplitPane",
+      "import": "import { SplitPane } from \"kriedombu-ui\"",
+      "summary": "문서와 패널처럼 두 영역 사이를 끌어 너비를 바꿀 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/SplitPane.json"
+    },
+    "stable-label": {
+      "id": "stable-label",
+      "name": "StableLabel",
+      "import": "import { StableLabel } from \"kriedombu-ui\"",
+      "summary": "나올 수 있는 글을 한 칸에 겹쳐 폭을 가장 긴 글로 잡는다",
+      "layer": null,
+      "manifest": "dist/manifest/components/StableLabel.json"
+    },
+    "stack": {
+      "id": "stack",
+      "name": "Stack",
+      "import": "import { Stack } from \"kriedombu-ui\"",
+      "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Stack.json"
+    },
+    "stat-tiles": {
+      "id": "stat-tiles",
+      "name": "StatTiles",
+      "import": "import { StatTiles } from \"kriedombu-ui\"",
+      "summary": "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/StatTiles.json"
+    },
+    "status-badge": {
+      "id": "status-badge",
+      "name": "StatusBadge",
+      "import": "import { StatusBadge } from \"kriedombu-ui\"",
+      "summary": "StatusBadge — 상태를 아이콘 + 글로 · Tag — 상태가 아닌 짧은 말(분류 · 날짜)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/StatusBadge.json"
+    },
+    "status-icon": {
+      "id": "status-icon",
+      "name": "StatusIcon",
+      "import": "import { StatusIcon } from \"kriedombu-ui\"",
+      "summary": "상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H).",
+      "layer": null,
+      "manifest": "dist/manifest/components/StatusIcon.json"
+    },
+    "status-line": {
+      "id": "status-line",
+      "name": "StatusLine",
+      "import": "import { StatusLine } from \"kriedombu-ui\"",
+      "summary": "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/StatusLine.json"
+    },
+    "status-tabs": {
+      "id": "status-tabs",
+      "name": "StatusTabs",
+      "import": "import { StatusTabs } from \"kriedombu-ui\"",
+      "summary": "상태 · 분류처럼 주소를 바꾸는 하나 선택 — 목록 위 「전체 · 승인 대기 · 배송 중」",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/StatusTabs.json"
+    },
+    "stepper": {
+      "id": "stepper",
+      "name": "Stepper",
+      "import": "import { Stepper } from \"kriedombu-ui\"",
+      "summary": "여러 화면에 나뉜 일의 순서와 지금 자리",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Stepper.json"
+    },
+    "sticky-bar": {
+      "id": "sticky-bar",
+      "name": "StickyBar",
+      "import": "import { StickyBar } from \"kriedombu-ui\"",
+      "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/StickyBar.json"
+    },
+    "sticky-bar-item": {
+      "id": "sticky-bar-item",
+      "name": "StickyBarItem",
+      "import": "import { StickyBarItem } from \"kriedombu-ui\"",
+      "summary": "화면 아래에 붙어 합계와 주 동작을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/StickyBarItem.json"
+    },
+    "sticky-header": {
+      "id": "sticky-header",
+      "name": "StickyHeader",
+      "import": "import { StickyHeader } from \"kriedombu-ui\"",
+      "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/StickyHeader.json"
+    },
+    "summary-panel": {
+      "id": "summary-panel",
+      "name": "SummaryPanel",
+      "import": "import { SummaryPanel } from \"kriedombu-ui\"",
+      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/SummaryPanel.json"
+    },
+    "switch": {
+      "id": "switch",
+      "name": "Switch",
+      "import": "import { Switch } from \"kriedombu-ui\"",
+      "summary": "누르는 즉시 적용되는 설정을 켜고 끌 때",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Switch.json"
+    },
+    "tabs": {
+      "id": "tabs",
+      "name": "Tabs",
+      "import": "import { Tabs } from \"kriedombu-ui\"",
+      "summary": "같은 자리의 내용을 바꿔 보일 때",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Tabs.json"
+    },
+    "tag": {
+      "id": "tag",
+      "name": "Tag",
+      "import": "import { Tag } from \"kriedombu-ui\"",
+      "summary": "StatusBadge — 상태를 아이콘 + 글로 · Tag — 상태가 아닌 짧은 말(분류 · 날짜)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Tag.json"
+    },
+    "text-area": {
+      "id": "text-area",
+      "name": "TextArea",
+      "import": "import { TextArea } from \"kriedombu-ui\"",
+      "summary": "여러 줄 글 — 요청 사항 · 사유 · 메모",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/TextArea.json"
+    },
+    "text-link": {
+      "id": "text-link",
+      "name": "TextLink",
+      "import": "import { TextLink } from \"kriedombu-ui\"",
+      "summary": "글 안이나 패널 · 표 · 알림 안에서 다른 곳으로 가는 글",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/TextLink.json"
+    },
+    "theme-config-provider": {
+      "id": "theme-config-provider",
+      "name": "ThemeConfigProvider",
+      "import": "import { ThemeConfigProvider } from \"kriedombu-ui\"",
+      "summary": "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ThemeConfigProvider.json"
+    },
+    "theme-menu": {
+      "id": "theme-menu",
+      "name": "ThemeMenu",
+      "import": "import { ThemeMenu } from \"kriedombu-ui\"",
+      "summary": "라이트 · 다크(와 시스템)를 바꿀 때 — 헤더 오른쪽 · 계정 메뉴",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ThemeMenu.json"
+    },
+    "theme-script": {
+      "id": "theme-script",
+      "name": "ThemeScript",
+      "import": "import { ThemeScript } from \"kriedombu-ui\"",
+      "summary": "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ThemeScript.json"
+    },
+    "theme-sync": {
+      "id": "theme-sync",
+      "name": "ThemeSync",
+      "import": "import { ThemeSync } from \"kriedombu-ui\"",
+      "summary": "다크 모드에서 열 때 흰 화면 번쩍임을 막음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ThemeSync.json"
+    },
+    "theme-toggle": {
+      "id": "theme-toggle",
+      "name": "ThemeToggle",
+      "import": "import { ThemeToggle } from \"kriedombu-ui\"",
+      "summary": "라이트 · 다크(와 시스템)를 바꿀 때 — 헤더 오른쪽 · 계정 메뉴",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/ThemeToggle.json"
+    },
+    "time-field": {
+      "id": "time-field",
+      "name": "TimeField",
+      "import": "import { TimeField } from \"kriedombu-ui\"",
+      "summary": "시각 하나를 시 · 분 칸으로 받을 때(옆에 「오전 | 오후」)",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/TimeField.json"
+    },
+    "timeline": {
+      "id": "timeline",
+      "name": "Timeline",
+      "import": "import { Timeline } from \"kriedombu-ui\"",
+      "summary": "일어난 일을 시간 차례로 — 주문 · 신청의 이력 · 활동 기록",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/Timeline.json"
+    },
+    "toaster": {
+      "id": "toaster",
+      "name": "Toaster",
+      "import": "import { Toaster } from \"kriedombu-ui\"",
+      "summary": "방금 한 일의 결과를 잠깐 알릴 때 — 저장 · 담기 · 내려받기 시작 · 연결 끊김",
+      "layer": "분자",
+      "manifest": "dist/manifest/components/Toaster.json"
+    },
+    "toggle-button": {
+      "id": "toggle-button",
+      "name": "ToggleButton",
+      "import": "import { ToggleButton } from \"kriedombu-ui\"",
+      "summary": "굵게 · 기울임처럼 그 자리에서 켜고 끄는 도구",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ToggleButton.json"
+    },
+    "tooltip": {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "import": "import { Tooltip } from \"kriedombu-ui\"",
+      "summary": "짧은 설명이나 잘린 글의 전체 — 아이콘 버튼 이름 · 접힌 메뉴",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Tooltip.json"
+    },
+    "totals-list": {
+      "id": "totals-list",
+      "name": "TotalsList",
+      "import": "import { TotalsList } from \"kriedombu-ui\"",
+      "summary": "금액 줄과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/TotalsList.json"
+    },
+    "truncate": {
+      "id": "truncate",
+      "name": "Truncate",
+      "import": "import { Truncate } from \"kriedombu-ui\"",
+      "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Truncate.json"
+    },
+    "undo-list": {
+      "id": "undo-list",
+      "name": "UndoList",
+      "import": "import { UndoList } from \"kriedombu-ui\"",
+      "summary": "되살릴 수 있는 삭제 — 묻지 않고 삭제한 뒤 바로 실행 취소",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/UndoList.json"
+    },
+    "value-compare": {
+      "id": "value-compare",
+      "name": "ValueCompare",
+      "import": "import { ValueCompare } from \"kriedombu-ui\"",
+      "summary": "같은 항목의 두 값을 나란히 놓고 다른 곳을 드러낼 때 — 동시 수정 충돌 · 서류 대조",
+      "layer": "유기체",
+      "manifest": "dist/manifest/components/ValueCompare.json"
+    },
+    "wrap": {
+      "id": "wrap",
+      "name": "Wrap",
+      "import": "import { Wrap } from \"kriedombu-ui\"",
+      "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/Wrap.json"
+    }
+  }
+}

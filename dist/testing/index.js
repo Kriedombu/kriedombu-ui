@@ -1,0 +1,178 @@
+// kriedombu-ui/testing — 렌더 검사 도우미(액션플랜 D10 ②). 앱의 Playwright 시험 · `kriedombu-ui render`가 그린 쪽(DOM)에서 잰다.
+// 정적 린트가 못 보는 것(부품 경계를 넘는 겹침 · 쪽 전체의 수)을 본다 — 보고서 「에이전트 화면 조립 안정화」 「지키게 하는 장치」:
+//   ① 표면 안 표면 0 — 부품이 내는 data-slot으로(`[data-slot=panel] [data-slot=panel]` 꼴 · 공개 사례가 없어 직접 만듦 — 보고서 추론) + 계산 스타일로 본 손 카드
+//   ② 주 동작 수 상한 — NVIDIA Elements no-excessive-primary-actions(쪽마다 2) · 열린 대화 창은 따로 센다
+//   ③ 모서리 값 하나 — 표면(kui 표면 · 손 카드)의 계산된 모서리 값이 한 가지
+//   ④ 글꼴 — Pretendard가 실제로 불러와졌는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
+//   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
+// 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
+import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.js";
+import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.js";
+// 브라우저에서 도는 몸 — 바깥 이름을 부르지 않는다(Playwright가 글로 옮겨 보냄)
+async function inPage(arg) {
+    const slotSurface = new Set(Object.values(arg.surfaces));
+    const px = (v) => parseFloat(v) || 0;
+    const shown = (el) => el.getClientRects().length > 0 &&
+        getComputedStyle(el).visibility !== "hidden";
+    /** 상자를 그리는가 — 보이는 테두리 · 그림자 · 배경 중 하나. 표면 이름의 부품이라도 상자를 그리지 않는 감싸개(filter-panel · list-panel ·
+     *  choice-card 묶음 · stat-tiles 격자)는 표면이 아니다 — 상자는 안쪽 칸이 그린다(샘플 화면 대조 2026-12-03) */
+    const drawsBox = (cs) => ["top", "right", "bottom", "left"].some((s) => px(cs.getPropertyValue(`border-${s}-width`)) > 0 &&
+        cs.getPropertyValue(`border-${s}-style`) !== "none") ||
+        cs.boxShadow !== "none" ||
+        !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor);
+    const kuiSurface = (el) => {
+        const slot = el.getAttribute("data-slot");
+        if (!slot || !slotSurface.has(slot))
+            return false;
+        const not = arg.notSurface[slot];
+        if (not &&
+            Object.entries(not).every(([k, v]) => el.getAttribute(`data-${k}`) === v))
+            return false;
+        return drawsBox(getComputedStyle(el));
+    };
+    const CONTROL_ROLES = "[role=button],[role=switch],[role=checkbox],[role=radio],[role=tab],[role=option],[role=combobox],[role=slider],[role=textbox],[role=spinbutton]";
+    /** 손 카드 · 알약 — 자리 이름이 없는 요소가 둥근 모서리 + (테두리 또는 그림자) + 안쪽 여백. 표면이 아닌 kui 부품 안쪽은 부품의 것이라 뺀다 */
+    const handSurface = (el) => {
+        if (el.hasAttribute("data-slot"))
+            return null;
+        if (arg.controls.includes(el.localName) || el.matches(CONTROL_ROLES))
+            return null;
+        const cs = getComputedStyle(el);
+        const r = px(cs.borderTopLeftRadius);
+        if (!r)
+            return null;
+        const pad = px(cs.paddingTop) +
+            px(cs.paddingRight) +
+            px(cs.paddingBottom) +
+            px(cs.paddingLeft) >
+            0;
+        const border = ["top", "right", "bottom", "left"].some((s) => px(cs.getPropertyValue(`border-${s}-width`)) > 0 &&
+            cs.getPropertyValue(`border-${s}-style`) !== "none") || cs.boxShadow !== "none";
+        if (!pad || !border)
+            return null;
+        const owner = el.parentElement?.closest("[data-slot]");
+        if (owner && !kuiSurface(owner))
+            return null;
+        return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "알약" : "카드";
+    };
+    const label = (el) => kuiSurface(el) ? el.getAttribute("data-slot") : `손(${el.localName})`;
+    const surfaces = [];
+    for (const el of document.body.querySelectorAll("*"))
+        if (shown(el) && (kuiSurface(el) || handSurface(el) === "카드"))
+            surfaces.push(el);
+    const set = new Set(surfaces);
+    const violations = [];
+    const nested = [];
+    for (const el of surfaces) {
+        let up = el.parentElement;
+        while (up && !set.has(up))
+            up = up.parentElement;
+        if (!up)
+            continue;
+        const pair = `${label(up)} › ${label(el)}`;
+        if (!arg.allow.includes(pair))
+            nested.push(pair);
+    }
+    if (nested.length)
+        violations.push(`표면 안 표면 ${nested.length} — ${[...new Set(nested)].join(" · ")}. 안쪽을 평평한 배치(Stack · Row · DetailList)로 바꾸거나 바깥 표면을 걷습니다`);
+    const radii = {};
+    for (const el of surfaces) {
+        const r = `${Math.round(px(getComputedStyle(el).borderTopLeftRadius) * 10) / 10}px`;
+        radii[r] ??= label(el);
+    }
+    if (Object.keys(radii).length > 1)
+        violations.push(`표면 모서리 값 ${Object.keys(radii).length}가지 — ${Object.entries(radii)
+            .map(([r, w]) => `${r}(${w})`)
+            .join(" · ")}. 손 카드를 kui 표면 부품으로 바꾸면 모서리는 시스템(data-radius) 하나가 됩니다`);
+    // kui Button은 꼴과 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
+    // 클래스는 data-variant가 없는 단추(HeroUI를 바로 쓴 것)에만
+    const isPrimary = (el) => shown(el) &&
+        (el.hasAttribute("data-variant")
+            ? el.getAttribute("data-variant") === "primary"
+            : el.classList.contains("button--primary")) &&
+        (el.localName === "button" ||
+            el.localName === "a" ||
+            el.getAttribute("role") === "button");
+    const dialogs = [
+        ...document.querySelectorAll("[role=dialog],[role=alertdialog]"),
+    ].filter(shown);
+    const primary = [];
+    const all = [...document.querySelectorAll("button,a,[role=button]")].filter(isPrimary);
+    primary.push({
+        where: "페이지",
+        count: all.filter((el) => !dialogs.some((d) => d.contains(el))).length,
+    });
+    dialogs.forEach((d, i) => primary.push({
+        where: `대화 창 ${i + 1}(${d.getAttribute("aria-label") ?? d.querySelector("h1,h2,h3")?.textContent?.trim() ?? ""})`,
+        count: all.filter((el) => d.contains(el)).length,
+    }));
+    for (const p of primary)
+        if (p.count > arg.maxPrimary)
+            violations.push(`주 동작 ${p.count}개(${p.where}) — 한 자리에 ${arg.maxPrimary}개까지. 나머지는 variant="secondary" · "outline" · "ghost"로 낮춥니다`);
+    let font = null;
+    if (arg.font !== false) {
+        await document.fonts.ready;
+        const want = new RegExp(arg.font, "i");
+        const loaded = [
+            ...new Set([...document.fonts]
+                .filter((f) => f.status === "loaded" &&
+                want.test(f.family) &&
+                !/fallback/i.test(f.family))
+                .map((f) => f.family.replace(/^["']|["']$/g, ""))),
+        ];
+        const body = getComputedStyle(document.body)
+            .fontFamily.split(",")[0]
+            .trim()
+            .replace(/^["']|["']$/g, "");
+        font = { loaded, body };
+        if (!loaded.length)
+            violations.push(`글꼴 ${arg.font}을 불러오지 않았습니다 — 앱 루트 레이아웃에서 next/font/local로 싣습니다(README 5)`);
+        else if (!loaded.includes(body))
+            violations.push(`body 글꼴의 첫 이름이 ${body} — 불러온 ${loaded.join(" · ")}가 아닙니다(next/font/local의 variable을 --kui-font-body로 · html에 className)`);
+    }
+    // ⑤ 자리 — 자리 이름 → 놓일 곳(조상 자리) · 안에 두지 않을 것(자손 자리)
+    const placement = [];
+    for (const [slot, rule] of Object.entries(arg.placement)) {
+        const who = rule.names.join(" · ");
+        for (const el of document.querySelectorAll(`[data-slot="${slot}"]`)) {
+            if (!shown(el))
+                continue;
+            if (rule.allowedIn.length &&
+                !rule.allowedIn.some((a) => el.parentElement?.closest(`[data-slot="${a}"]`)))
+                placement.push(`${who} — ${rule.allowedIn.join(" · ")} 안에 둡니다(지금 밖)`);
+            for (const n of rule.mustNotContain) {
+                const inner = [...el.querySelectorAll(`[data-slot="${n}"]`)].filter(shown);
+                if (inner.length)
+                    placement.push(`${who} — 안에 ${n}을 두지 않습니다(${inner.length})`);
+            }
+        }
+    }
+    if (placement.length)
+        violations.push(`자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`);
+    return {
+        violations,
+        surfaces: surfaces.length,
+        nested,
+        primary,
+        radii,
+        font,
+        placement,
+    };
+}
+/** 그린 쪽을 잰다 — violations가 비면 통과 */
+export async function checkRender(page, options = {}) {
+    const notSurface = {};
+    for (const [name, not] of Object.entries(NOT_SURFACE))
+        if (not !== true && KUI_SURFACES[name])
+            notSurface[KUI_SURFACES[name]] = { ...not };
+    const arg = {
+        surfaces: { ...KUI_SURFACES },
+        notSurface,
+        controls: CONTROL_TAGS,
+        allow: [...NESTING_ALLOWED, ...(options.allowNested ?? [])],
+        maxPrimary: options.maxPrimary ?? 2,
+        font: options.font ?? "pretendard",
+        placement: KUI_PLACEMENT,
+    };
+    return page.evaluate(inPage, arg);
+}

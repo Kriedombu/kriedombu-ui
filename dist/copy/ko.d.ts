@@ -133,6 +133,8 @@ export declare const ko: {
         period: string;
         am: string;
         pm: string;
+        /** 시 구획을 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
+        hourUnit: string;
         incomplete: string;
         outOfRange: (min?: string, max?: string) => string;
     };

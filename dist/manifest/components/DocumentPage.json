@@ -1,0 +1,85 @@
+{
+  "id": "document-page",
+  "name": "DocumentPage",
+  "path": "dist/templates/DocumentPage.d.ts",
+  "import": "import { DocumentPage } from \"kriedombu-ui\"",
+  "summary": "화면 높이를 다 쓰는 작업 자리(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+  "avoid": "글을 읽기만 하는 화면은 DetailPage",
+  "description": "문서 + 패널 틀",
+  "jsDocTags": {},
+  "layer": "템플릿",
+  "layerEn": "Templates",
+  "part": {
+    "slug": "document-page",
+    "title": "문서 + 패널 틀"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "width": {
+      "required": false,
+      "tsType": {
+        "name": "\"full\" | \"phone\""
+      },
+      "defaultValue": {
+        "value": "\"full\""
+      },
+      "description": "full(화면 높이 틀) · phone(폰 폭 480)"
+    },
+    "bar": {
+      "required": true,
+      "tsType": {
+        "name": "{ back: Required<PageBack> title: string /** 몇 번째 · 전체 · 앞뒤 주소(null이면 그 끝) */ pager?: { total: number value: number prevHref: string | null nextHref: string | null } }"
+      },
+      "description": "위 줄 — 뒤로(back) · 제목(h1 · 한 줄 말줄임) · 앞뒤 이동(pager)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [
+    "@frame"
+  ],
+  "mustNotContain": [
+    "@page"
+  ],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "template": "page",
+  "golden": {
+    "page": "dist/golden/document-page.tsx",
+    "frame": "dist/golden/admin-frame.tsx"
+  },
+  "stories": [
+    {
+      "id": "document-page--1",
+      "name": "쓰는 법",
+      "snippet": "import { DocumentPage, SplitPane } from \"kriedombu-ui\"\n\n<DocumentPage bar={{ back: { href: \"/list\", label: \"목록\" }, title: \"AP-001\" }}>\n  <SplitPane label=\"문서와 패널 사이\">\n    {doc}\n    {panel}\n  </SplitPane>\n</DocumentPage>"
+    },
+    {
+      "id": "document-page--2",
+      "name": "황금 페이지 document-page",
+      "snippet": "import { DocumentPage, Prose, SplitPane, Stack } from \"kriedombu-ui\"\n\n<DocumentPage\n  bar={{\n    back: { href: \"/golden/overview-page\", label: \"대시보드\" },\n    title: \"거래 기본 계약서 — 나란상사\",\n    pager: { total: 3, value: 1, prevHref: null, nextHref: `${PATH}?n=2` },\n  }}\n>\n  <SplitPane label=\"문서와 검토 칸 사이\">\n    <Prose>\n      <>{/* … */}</>\n    </Prose>\n    <Stack gap=\"card\">\n      <>{/* … */}</>\n    </Stack>\n  </SplitPane>\n</DocumentPage>"
+    },
+    {
+      "id": "document-page--3",
+      "name": "데모 앱 /parts/document-page",
+      "snippet": "import { DocumentPage } from \"kriedombu-ui\"\n\n<DocumentPage\n  bar={{\n    back: {\n      href: \"/parts/document-page?from=list\",\n      label: \"신청서 목록\",\n    },\n    title: \"AP-001 이중골 박스 납품 신청서\",\n    pager: {\n      total: 3,\n      value: 1,\n      prevHref: null,\n      nextHref: \"/parts/document-page?n=2\",\n    },\n  }}\n>\n  <>{/* … */}</>\n</DocumentPage>"
+    }
+  ]
+}

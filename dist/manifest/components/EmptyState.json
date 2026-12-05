@@ -1,0 +1,105 @@
+{
+  "id": "empty-state",
+  "name": "EmptyState",
+  "path": "dist/notice/EmptyState.d.ts",
+  "import": "import { EmptyState } from \"kriedombu-ui\"",
+  "summary": "없을 때 무엇이 없고 무엇을 하면 되는지 — 처음 · 조건에 맞는 것 없음 · 로그인 필요",
+  "avoid": "조회 실패는 ErrorState",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "empty-state",
+    "title": "빈 화면"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "title": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "무엇이 없나"
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "무엇을 하면 되나"
+    },
+    "children": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "actions": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "갈 길 버튼"
+    },
+    "variant": {
+      "required": false,
+      "tsType": {
+        "name": "\"box\" | \"line\""
+      },
+      "defaultValue": {
+        "value": "\"box\""
+      },
+      "description": "line이면 한 문장 꼴"
+    },
+    "level": {
+      "required": false,
+      "tsType": {
+        "name": "2 | 3 | 4 | 5 | 6"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [
+    "@surface"
+  ],
+  "replaces": {
+    "heroui": [
+      "EmptyState"
+    ],
+    "hand": [
+      "안내"
+    ],
+    "skeleton": []
+  },
+  "surface": true,
+  "notSurface": {
+    "variant": "line"
+  },
+  "stories": [
+    {
+      "id": "empty-state--1",
+      "name": "쓰는 법",
+      "snippet": "import { ButtonLink, EmptyState } from \"kriedombu-ui\"\n\n<EmptyState\n  title=\"주문 내역이 없습니다\"\n  actions={<ButtonLink href=\"/products\">상품 보기</ButtonLink>}\n/>"
+    },
+    {
+      "id": "empty-state--2",
+      "name": "황금 페이지 list-detail-page",
+      "snippet": "import { EmptyState } from \"kriedombu-ui\"\n\n<EmptyState variant=\"line\" title=\"목록에서 신청서를 선택해 주십시오\" />"
+    },
+    {
+      "id": "empty-state--3",
+      "name": "데모 앱 /parts/empty-state",
+      "snippet": "import { ButtonLink, EmptyState } from \"kriedombu-ui\"\n\n<EmptyState\n  id=\"none-box\"\n  title=\"아직 주문이 없습니다\"\n  description=\"상품을 담아 첫 주문을 해 보십시오.\"\n  actions={\n    <ButtonLink href=\"/parts/button\" variant=\"outline\">\n      상품 보기\n    </ButtonLink>\n  }\n/>"
+    }
+  ]
+}

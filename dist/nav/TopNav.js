@@ -8,7 +8,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 //   얇아진 만큼(--kui-gut) 아래 바깥 여백을 같은 움직임으로 더해 문서 흐름 안의 높이는 그대로 — 아래 내용이 밀리지 않아 브라우저 스크롤 고정이
 //   scrollY를 고치지 않는다(D8 후속 · nav.css 80)
 // - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 단추 + 왼쪽 서랍(58). 폭은 셸을 감싼 칸(Shell)으로 잰다
-//   지금 위치는 굵은 글 + 아래 2px(가로) · 옅은 칸 + 안쪽 선 + 굵은 글(서랍). 굵어져도 폭은 그대로(굵은 글을 같은 칸에 숨겨 폭을 잡음)
+//   지금 위치는 굵은 글 + 아래 2px(가로) · 바탕 nav-active + 글 accent-soft-foreground + 시작 쪽 2px accent 띠 + 굵은 글(서랍 — 81 옆 막대와 같은 꼴 · D10 ①). 굵어져도 폭은 그대로(굵은 글을 같은 칸에 숨겨 폭을 잡음)
 // - HeaderIconLink: 아이콘 + 겹친 수(70 CountBadge.Anchor) — 이름은 「장바구니 4개」. isWideOnly면 1024 아래에서 접힌다
 // 원본: 웹 components/site/sticky-header.tsx:17-72 · site/site-nav.tsx:29-54 · 88-142 · 146-246 · presets/d-b3/shell.tsx:84-110 · 112-210 ·
 //       app/globals.css:275-296 · 견본 견본.jsx:78 · 179 · 옵션.jsx:35 · 되살림-B.jsx:36-72 · 245-248 · 부품.css:52 · 173 · 276-296 · 450-451

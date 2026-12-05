@@ -417,6 +417,7 @@
      고정을 끄지 않고 까닭(붙은 머리글의 흐름 안 높이 변화)을 없앤다 — 셸 전체의 고정을 끄면 뒤로 가기에서 파이어폭스가 자리를 되살리지 못했다(화면1 UC-10 300 → 22).
      보이는 모양은 그대로 — 여백은 붙은 머리글 뒤(위로 지나간 자리)에 있어 64 넘게 내린 동안 보이지 않는다 */
   .kui-site-header[data-scrolled] {
+    /* kui-allow outer-margin: 형제 사이 간격이 아니라 얇아진 높이를 문서 흐름에 되돌리는 값 — 붙은 머리글 뒤에 있어 보이지 않고, 없으면 스크롤 고정이 scrollY를 고친다(D8 후속) */
     margin-bottom: var(--kui-gut);
   }
   /* 머리글 안에 초점이 들어올 때 — 붙은 머리글은 늘 보이는데 위 여백(scroll-padding-top)이 「가려졌다」고 보고 화면을 끌어올린다(크롬 실측 500 → 50).
@@ -534,12 +535,25 @@
   .kui-nav-row:active {
     background: var(--hover);
   }
+  /* 서랍 지금 줄(D10 ① — 웹 보일러플레이트에서 옅은 칸 + 안쪽 1px 선이 바로 아래 검색 칸 · 입력 칸과 같은 꼴로 읽혀 「지금 쪽」이 드러나지 않음).
+     81 옆 막대의 지금 위치와 같은 역할 · 같은 꼴: 바탕 nav-active · 글 · 아이콘 accent-soft-foreground(nav-active 위 AA — 81에서 잼) ·
+     시작 쪽 2px accent 띠(위아래 8 안쪽) · 굵은 글. 근거: Carbon UI Shell 왼쪽 판 선택 줄 = 선택 바탕 + 시작 쪽 띠(border-interactive) ·
+     APG aria-current="page". 구분선은 감춤 · 모서리 --c-r 그대로 */
   .kui-nav-row[aria-current="page"] {
+    position: relative;
     border-bottom-color: transparent;
     border-radius: var(--kui-c-r);
-    background: var(--sel);
-    box-shadow: inset 0 0 0 1px var(--sel-border);
+    background: var(--nav-active);
+    color: var(--accent-soft-foreground);
     font-weight: var(--kui-weight-strong);
+  }
+  .kui-nav-row[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--kui-space-2);
+    inset-inline-start: 0;
+    width: 2px;
+    background: var(--accent);
   }
   .kui-header-icon-wrap {
     display: inline-flex;
@@ -596,6 +610,9 @@
     }
     .kui-nav-row[aria-current="page"] {
       border-inline-start: 2px solid Highlight;
+    }
+    .kui-nav-row[aria-current="page"]::before {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

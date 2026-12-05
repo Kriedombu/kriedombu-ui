@@ -1,0 +1,190 @@
+{
+  "id": "checkbox-group",
+  "name": "CheckboxGroup",
+  "path": "dist/choice/Checkbox.d.ts",
+  "import": "import { CheckboxGroup } from \"kriedombu-ui\"",
+  "summary": "여러 개 가운데 여럿을 선택하거나, 동의 하나를 받을 때",
+  "avoid": "하나만 선택하면 RadioGroup · SegmentedControl · 누르는 즉시 적용되면 Switch",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "checkbox",
+    "title": "체크박스 · 그룹"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "aria-label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "오류 글 — 도움말 자리에 나옴"
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isOptional": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "hideRequiredMark": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoComplete": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isLabelHidden": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "options": {
+      "required": true,
+      "tsType": {
+        "name": "readonly ChoiceOption[]"
+      },
+      "description": "보기 목록 — { value, label, help? }"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "readonly string[]"
+      },
+      "description": "선택한 값 목록(조절됨)"
+    },
+    "defaultValue": {
+      "required": false,
+      "tsType": {
+        "name": "readonly string[]"
+      },
+      "defaultValue": {
+        "value": "NONE"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(value: string[]) => void"
+      }
+    },
+    "columns": {
+      "required": false,
+      "tsType": {
+        "name": "1 | 2"
+      },
+      "defaultValue": {
+        "value": "1"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "CheckboxGroup"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "checkbox-group--1",
+      "name": "쓰는 법",
+      "snippet": "import { Checkbox, CheckboxGroup } from \"kriedombu-ui\"\n\n<Checkbox name=\"agree\" isRequired>약관에 동의합니다</Checkbox>\n<CheckboxGroup\n  label=\"받을 알림\"\n  name=\"notice\"\n  options={[{ value: \"mail\", label: \"메일\" }, { value: \"sms\", label: \"문자\" }]}\n/>"
+    },
+    {
+      "id": "checkbox-group--2",
+      "name": "데모 앱 /parts/checkbox",
+      "snippet": "import { CheckboxGroup } from \"kriedombu-ui\"\n\n<CheckboxGroup\n  label={label}\n  name={id}\n  options={options}\n  value={s.v}\n  onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}\n  {...lock}\n/>"
+    },
+    {
+      "id": "checkbox-group--3",
+      "name": "데모 앱 /parts/checkbox",
+      "snippet": "import { CheckboxGroup } from \"kriedombu-ui\"\n\n<CheckboxGroup\n  label=\"받을 알림(조절됨)\"\n  name=\"early-g\"\n  options={EVENTS.slice(0, 3)}\n  value={earlyG.v}\n  onChange={(v) => setEarlyG((x) => ({ v, n: x.n + 1 }))}\n/>"
+    }
+  ]
+}

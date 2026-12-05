@@ -1,0 +1,115 @@
+{
+  "id": "menu",
+  "name": "Menu",
+  "path": "dist/overlay/Menu.d.ts",
+  "import": "import { Menu } from \"kriedombu-ui\"",
+  "summary": "Menu — 동작과 링크 목록(계정 · 줄 메뉴) · Popover — 짧은 풀이(배송비 기준)",
+  "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info)",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "menu",
+    "title": "popover · 메뉴"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "trigger": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      },
+      "description": "여는 버튼"
+    },
+    "label": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "sections": {
+      "required": true,
+      "tsType": {
+        "name": "readonly MenuSection[]"
+      },
+      "description": "그룹 목록 — { id, items: [{ id, label, href? }] }"
+    },
+    "header": {
+      "required": false,
+      "tsType": {
+        "name": "{ label: string; badge?: ReactNode }"
+      }
+    },
+    "onAction": {
+      "required": false,
+      "tsType": {
+        "name": "(id: string, opener: HTMLElement | null) => void"
+      },
+      "description": "항목을 누를 때(id)"
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"bottom start\" | \"bottom end\" | \"top start\" | \"top end\""
+      },
+      "defaultValue": {
+        "value": "\"bottom end\""
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Dropdown"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "menu--1",
+      "name": "쓰는 법",
+      "snippet": "import { Button, Menu } from \"kriedombu-ui\"\n\n<Menu\n  trigger={<Button variant=\"ghost\">계정</Button>}\n  label=\"계정 메뉴\"\n  sections={[{ id: \"me\", items: [{ id: \"logout\", label: \"로그아웃\" }] }]}\n  onAction={run}\n/>"
+    },
+    {
+      "id": "menu--2",
+      "name": "데모 앱 /parts/menu",
+      "snippet": "import { IconButton, Menu, StatusBadge, notify } from \"kriedombu-ui\"\nimport { UserRound } from \"lucide-react\"\n\n<Menu\n  trigger={\n    <IconButton\n      label={kind === \"guest\" ? \"계정 메뉴\" : \"나란상사 계정 메뉴\"}\n      icon={<UserRound />}\n      tooltip={false}\n    />\n  }\n  label=\"계정 메뉴\"\n  header={\n    kind === \"guest\"\n      ? undefined\n      : {\n          label: \"나란상사 김민지 님\",\n          badge:\n            kind === \"wait\" ? (\n              <StatusBadge tone=\"warning\">승인 대기</StatusBadge>\n            ) : undefined,\n        }\n  }\n  sections={sections}\n  onAction={(id) => {\n    if (id === \"logout\")\n      notify.danger(\"로그아웃하지 못했습니다\", { timeout: 0 })\n  }}\n/>"
+    },
+    {
+      "id": "menu--3",
+      "name": "데모 앱 /parts/menu",
+      "snippet": "import { Button, Menu } from \"kriedombu-ui\"\n\n<Menu\n  trigger={<Button variant=\"outline\">화면 모드</Button>}\n  label=\"화면 모드\"\n  sections={[\n    {\n      id: \"mode\",\n      label: \"화면 모드\",\n      selectionMode: \"single\",\n      items: [\n        [\"system\", \"시스템 설정\"],\n        [\"light\", \"라이트\"],\n        [\"dark\", \"다크\"],\n      ].map(([id, label]) => ({ id, label, isSelected: mode === id })),\n    },\n  ]}\n  onAction={setMode}\n/>"
+    }
+  ]
+}

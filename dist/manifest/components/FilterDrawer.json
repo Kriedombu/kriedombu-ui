@@ -1,0 +1,161 @@
+{
+  "id": "filter-drawer",
+  "name": "FilterDrawer",
+  "path": "dist/choice/FilterDrawer.d.ts",
+  "import": "import { FilterDrawer } from \"kriedombu-ui\"",
+  "summary": "목록을 조건으로 좁힐 때 — 목록 위 도구 줄(어드민) · 왼쪽 패널 또는 드로어(웹)",
+  "avoid": "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "filter",
+    "title": "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "label": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "count": {
+      "required": false,
+      "tsType": {
+        "name": "number"
+      },
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "적용된 조건 수 — 드로어 여는 버튼에 보임"
+    },
+    "placement": {
+      "required": false,
+      "tsType": {
+        "name": "\"right\" | \"left\" | \"bottom\""
+      },
+      "defaultValue": {
+        "value": "\"right\""
+      }
+    },
+    "resultLabel": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isLoading": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onReset": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "resetHref": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "onUndo": {
+      "required": false,
+      "tsType": {
+        "name": "() => void"
+      }
+    },
+    "undoHref": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "replace": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "true"
+      }
+    },
+    "isOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultOpen": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "onOpenChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isOpen: boolean) => void"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Drawer"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "filter-drawer--1",
+      "name": "황금 페이지 list-page",
+      "snippet": "import { FilterDrawer, FilterPanel } from \"kriedombu-ui\"\n\n<FilterDrawer label=\"필터\" resetHref={PATH}>\n  <FilterPanel groups={GROUPS} headingLevel={3} />\n</FilterDrawer>"
+    },
+    {
+      "id": "filter-drawer--2",
+      "name": "데모 앱 /parts/filter",
+      "snippet": "import { Checkbox, FilterDrawer } from \"kriedombu-ui\"\n\n<FilterDrawer\n  placement={placement}\n  count={on.length}\n  isLoading={loading}\n  // 0건이면 「0개 보기」가 아니라 앱의 글(기본 「결과 보기」 — 05 10-27)\n  resultLabel={total ? `${total}개 보기` : undefined}\n  onReset={hasReset ? () => apply([]) : undefined}\n  onUndo={hasReset ? () => apply(CONDS.map((c) => c.key)) : undefined}\n>\n  <div>\n    {CONDS.map((c) => (\n      <Checkbox\n        key={c.key}\n        isSelected={on.includes(c.key)}\n        onChange={(v) =>\n          apply(v ? [...on, c.key] : on.filter((k) => k !== c.key))\n        }\n      >\n        {c.label}\n      </Checkbox>\n    ))}\n  </div>\n</FilterDrawer>"
+    },
+    {
+      "id": "filter-drawer--3",
+      "name": "데모 앱 /parts/filter",
+      "snippet": "import { FilterDrawer } from \"kriedombu-ui\"\n\n<FilterDrawer\n  count={n}\n  resetHref={nav.hrefWith({ cat: null, tags: null, stock: null })}\n>\n  <>{/* … */}</>\n</FilterDrawer>"
+    }
+  ]
+}

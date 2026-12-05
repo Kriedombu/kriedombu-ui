@@ -1,0 +1,72 @@
+{
+  "id": "nav-drawer-row",
+  "name": "NavDrawerRow",
+  "path": "dist/nav/TopNav.d.ts",
+  "import": "import { NavDrawerRow } from \"kriedombu-ui\"",
+  "summary": "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
+  "avoid": "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
+  "description": "서랍 아래 묶음의 한 줄 — 메뉴 줄과 같은 꼴(높이 --row-h + 4 · 아래 구분선 · 사이 0). NavDrawer.Row와 같다(서버 컴포넌트에서는 이 이름으로 — D6)",
+  "jsDocTags": {},
+  "layer": "유기체",
+  "layerEn": "Organisms",
+  "part": {
+    "slug": "top-nav",
+    "title": "상단 내비게이션 바(셸)",
+    "of": "NavDrawer"
+  },
+  "props": {
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "href": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "icon": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "string"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "nav-drawer-row--1",
+      "name": "README 토막 3",
+      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
+    },
+    {
+      "id": "nav-drawer-row--2",
+      "name": "데모 앱 /parts/top-nav",
+      "snippet": "import { NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawerRow href=\"/parts/top-nav?quote=1\">견적함</NavDrawerRow>"
+    },
+    {
+      "id": "nav-drawer-row--3",
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} title=\"자재몰\">\n  <NavDrawerRow href=\"/account\">내 정보</NavDrawerRow>\n  <NavDrawerRow href=\"/orders\">주문 내역</NavDrawerRow>\n</NavDrawer>"
+    }
+  ]
+}

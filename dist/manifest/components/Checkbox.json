@@ -1,0 +1,164 @@
+{
+  "id": "checkbox",
+  "name": "Checkbox",
+  "path": "dist/choice/Checkbox.d.ts",
+  "import": "import { Checkbox } from \"kriedombu-ui\"",
+  "summary": "여러 개 가운데 여럿을 선택하거나, 동의 하나를 받을 때",
+  "avoid": "하나만 선택하면 RadioGroup · SegmentedControl · 누르는 즉시 적용되면 Switch",
+  "description": "",
+  "jsDocTags": {},
+  "layer": "분자",
+  "layerEn": "Molecules",
+  "part": {
+    "slug": "checkbox",
+    "title": "체크박스 · 그룹"
+  },
+  "props": {
+    "form": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isPending": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "name": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "isDisabled": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "id": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "description": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "errorMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "warningMessage": {
+      "required": false,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isRequired": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isInvalid": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "isReadOnly": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "isSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    },
+    "defaultSelected": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
+    },
+    "onChange": {
+      "required": false,
+      "tsType": {
+        "name": "(isSelected: boolean) => void"
+      }
+    },
+    "isIndeterminate": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "일부만 선택(「모두 선택」 칸)"
+    },
+    "value": {
+      "required": false,
+      "tsType": {
+        "name": "string"
+      }
+    },
+    "autoFocus": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      }
+    }
+  },
+  "passthrough": [
+    "aria-*",
+    "data-*"
+  ],
+  "allowedIn": [],
+  "mustNotContain": [],
+  "replaces": {
+    "heroui": [
+      "Checkbox"
+    ],
+    "hand": [],
+    "skeleton": []
+  },
+  "surface": false,
+  "stories": [
+    {
+      "id": "checkbox--1",
+      "name": "쓰는 법",
+      "snippet": "import { Checkbox, CheckboxGroup } from \"kriedombu-ui\"\n\n<Checkbox name=\"agree\" isRequired>약관에 동의합니다</Checkbox>\n<CheckboxGroup\n  label=\"받을 알림\"\n  name=\"notice\"\n  options={[{ value: \"mail\", label: \"메일\" }, { value: \"sms\", label: \"문자\" }]}\n/>"
+    },
+    {
+      "id": "checkbox--2",
+      "name": "황금 페이지 focus-page",
+      "snippet": "import { Checkbox } from \"kriedombu-ui\"\n\n<Checkbox name=\"keep\">로그인 상태 유지</Checkbox>"
+    },
+    {
+      "id": "checkbox--3",
+      "name": "황금 페이지 form-page",
+      "snippet": "import { Checkbox } from \"kriedombu-ui\"\n\n<Checkbox name=\"agree\" isRequired>\n  주문 내용을 확인했고 결제에 동의합니다\n</Checkbox>"
+    }
+  ]
+}
