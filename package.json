@@ -100,7 +100,7 @@
     "check:short-classes": "node scripts/check-short-classes.mjs",
     "check:overrides": "node scripts/check-overrides.mjs",
     "lint-data": "node scripts/lint-data.mjs",
-    "check:kit": "node scripts/lint-data.mjs --check && node --test scripts/lint-kit.test.mjs scripts/measure-assembly.test.mjs scripts/gate-run.test.mjs",
+    "check:kit": "node scripts/lint-data.mjs --check && node --test scripts/lint-kit.test.mjs scripts/measure-assembly.test.mjs scripts/gate-run.test.mjs scripts/line-timeout.test.mjs",
     "check:render-kit": "node scripts/check-render-kit.mjs",
     "check:golden-app": "node scripts/check-golden-app.mjs",
     "measure:assembly": "node scripts/measure-assembly.mjs",

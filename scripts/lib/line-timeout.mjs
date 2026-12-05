@@ -59,19 +59,65 @@ if (process.env.LINE_TIMES === "1")
   })
 
 /**
+ * 엔진 쪽 사라짐 기록 — own()에 맡긴 맥락(BrowserContext)의 쪽 · 맡긴 쪽(Page)마다 충돌(crash) · 시험기가 닫기 전의 닫힘,
+ * 맥락이 속한 브라우저의 끊김(disconnected)을 gone에 적는다. 원인 꼴: 스팀덱 webkit tooltip UC-63-04(게이트 ae6ca8c · 4,328건 중 1)가
+ * 「page.evaluate: Target page, context or browser has been closed」만 남겨 엔진 충돌인지 시험의 닫음인지 가를 수 없었다(결정 141).
+ * 근거: Playwright Page 「crash」 이벤트(쪽 프로세스가 죽음) · Browser 「disconnected」(브라우저 프로세스가 죽거나 닫힘)
+ */
+function watchGone(x, gone, state) {
+  if (typeof x?.on !== "function") return
+  const onPage = (p) => {
+    p.once("crash", () =>
+      gone.add("페이지 충돌(page crash — 엔진의 페이지 프로세스가 죽음)")
+    )
+    p.once("close", () => {
+      if (!state.closing) gone.add("페이지가 시험 중에 닫힘")
+    })
+  }
+  if (typeof x.pages === "function") {
+    x.pages().forEach(onPage)
+    x.on("page", onPage)
+    x.once("close", () => {
+      if (!state.closing) gone.add("맥락이 시험 중에 닫힘")
+    })
+    const b = x.browser?.()
+    if (b && typeof b.on === "function") {
+      const onDis = () => {
+        if (!state.closing)
+          gone.add("브라우저 끊김(disconnected — 엔진 프로세스가 죽음)")
+      }
+      b.once("disconnected", onDis)
+      state.offs.push(() => b.off("disconnected", onDis))
+    }
+  } else if (typeof x.isClosed === "function") onPage(x)
+}
+
+/**
  * 이름 붙은 단위 하나를 시간 제한과 함께 돈다. fn(own) — own(x)는 x를 맡기고 x를 돌려준다
  * 돌려줌: fn의 값 · 넘으면 Error(「<이름> — N초 안에 끝나지 않음(멈춤)」 · .unitTimeout = true)
  */
 export async function runUnit(name, ms, fn) {
   const owned = []
+  const gone = new Set()
+  const state = { closing: false, offs: [] }
   const own = (x) => {
-    if (x) owned.push(x)
+    if (x) {
+      owned.push(x)
+      watchGone(x, gone, state)
+    }
     return x
   }
   const t0 = Date.now()
   let timer
   let over = false
-  const work = Promise.resolve().then(() => fn(own))
+  const work = Promise.resolve()
+    .then(() => fn(own))
+    .catch((err) => {
+      // 엔진 쪽에서 사라진 것이 있으면 실패 줄에 붙인다(「Target … has been closed」만으로는 충돌 · 끊김 · 시험의 닫음을 가를 수 없다)
+      if (gone.size && err instanceof Error)
+        err.message = `${err.message.split("\n")[0]} — 엔진: ${[...gone].join(" · ")}`
+      throw err
+    })
   // 넘은 뒤의 거절(맡긴 것을 닫아 풀린 안쪽 기다림)은 받는 이가 없다 — 처리되지 않은 거절로 프로세스가 죽지 않게
   work.catch(() => {})
   try {
@@ -93,7 +139,9 @@ export async function runUnit(name, ms, fn) {
     ])
   } finally {
     clearTimeout(timer)
-    // 맡긴 것을 모두 닫는다(끝났든 넘었든 — 하나하나 CLOSE_MS 상한)
+    // 맡긴 것을 모두 닫는다(끝났든 넘었든 — 하나하나 CLOSE_MS 상한) — 이 닫음은 엔진 쪽 사라짐이 아니다
+    state.closing = true
+    for (const off of state.offs) off()
     await Promise.all(owned.map((x) => closeWithin(x)))
     if (!over && process.env.LINE_TIMES === "1")
       slowest.push({ name, ms: Date.now() - t0 })
