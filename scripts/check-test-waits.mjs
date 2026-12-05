@@ -68,6 +68,13 @@
 //      자동 제출 뒤 새로 받기(router.refresh)가 머리를 다시 그리는 동안 Next 스트리밍 메타데이터의 <title>이 잠깐 빠진다 — 그 틈에 잰 axe가
 //      document-title로 빨강이었다(check:a11y 2026-11-28 · 12-03 → 03d6054에서 그 시험기만 고침 · 부품 시험 frame-3a 상태 success 게이트 a296a2a — 입구가 넷이라 셋이 남았던 꼴).
 //      근거: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata
+//   ㉓ (iframe 안 — 바깥만 붙음) tests/lib.mjs revealedAndHydrated가 같은 출처 앱 iframe(src="/…" — 셸 틀 견본 /frame-demo) 안 문서도
+//      다 읽힘(readyState complete) · 붙음 · 드러냄까지 보아야 한다. 바깥 load는 iframe의 load만 기다리고 그 안 하이드레이션은 기다리지 않아,
+//      바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린 리눅스 웹킷에서 상단바 링크가 0개로 읽혔다(스팀덱 admin-frame 10벌 중 2 · 2026-12-06).
+//      근거: Playwright — iframe은 그 안 내용을 다시 재며 기다린다(locator 자동 기다림 · web-first assertion)
+//   ㉔ (쪽 열기 직후 — 크기 감시 전) tests/lib.mjs tools의 open과 openReady는 붙은 뒤 resizeSettled까지 기다린다. 부품이 observeSize로 잰 폭을
+//      상태에 넣어 다시 그리는 값(SplitPane aria-valuemin · max 등)은 첫 잼 뒤 React 일감에서 나와, 붙은 직후 한 번 읽으면 재기 전 기본값(0 · 100)을 읽는다
+//      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 2026-12-06)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -818,6 +825,33 @@ for (const file of gotoFiles) {
     bad.push(
       `${path.relative(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
     )
+  // ㉔ 쪽 열기(tools open · openReady)는 붙은 뒤 크기 멈춤까지(머리글 ㉔)
+  const openBody =
+    lib.match(/const open = async \(query = \{\}\) => \{[\s\S]*?\n  \}/)?.[0] ??
+    ""
+  const readyBody =
+    lib.match(/export async function openReady\([\s\S]*?\n\}/)?.[0] ?? ""
+  for (const [name, body] of [
+    ["tools open", openBody],
+    ["openReady", readyBody],
+  ])
+    if (
+      !/hydratedPage\(page[\s\S]*resizeSettled\(page|await wait[\s\S]*resizeSettled\(page/.test(
+        body.replace(/\/\/.*$/gm, "")
+      )
+    )
+      bad.push(
+        `${path.relative(process.cwd(), LIB)} ㉔ ${name}가 붙은 뒤 resizeSettled를 기다리지 않는다 — 크기 감시가 잰 값(첫 잼의 다시 그림)을 재기 전 기본값으로 읽는다`
+      )
+  // ㉓ 같은 출처 iframe 안쪽도 — 바깥만 보면 iframe 안 하이드레이션 전에 읽는다(머리글 ㉓)
+  if (
+    !rh.includes('iframe[src^="/"]') ||
+    !rh.includes("contentDocument") ||
+    !rh.includes('readyState !== "complete"')
+  )
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ㉓ revealedAndHydrated가 같은 출처 iframe(src="/…") 안 문서의 읽힘 · 붙음 · 드러냄을 보지 않는다 — 바깥 load 뒤에도 iframe 안은 아직 붙는 중이다`
+    )
 }
 let rawMarkWaits = 0
 for (const file of gotoFiles) {
@@ -1015,5 +1049,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

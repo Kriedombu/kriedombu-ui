@@ -526,11 +526,24 @@ export const hydratedPage = (page, timeout = WAIT_MS) =>
  * (2026-12-04 스팀덱 create-r 5-1 — 견본 화면 검토 막대 88px · 주입 LATE_REVEAL). 경계 주석이 「$?」(아직 옴) · 「$~」(줄 섬)인 것이 없어야 한다
  */
 export function revealedAndHydrated() {
-  if (!document.documentElement.hasAttribute("data-kui-hydrated")) return false
-  const w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT)
-  for (let n = w.nextNode(); n; n = w.nextNode())
-    if (n.data === "$?" || n.data === "$~") return false
-  return true
+  // 같은 출처 앱 쪽을 띄운 iframe(src="/…" — 셸 틀 견본 /frame-demo)도 그 안 문서가 다 읽히고 붙고 드러날 때까지. 바깥 load는 iframe의 load를
+  // 기다리지만 그 안 하이드레이션(동시 모드 — 일감을 나눠 load 뒤에 끝남)은 기다리지 않는다. 바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린
+  // 리눅스 웹킷에서 상단바 빵 조각 링크가 0개로 읽혔다(스팀덱 admin-frame 「상단바 현재 위치」 10벌 중 2 · 2026-12-06). srcDoc iframe(src 없음)은 앱 쪽이 아니라 뺀다.
+  // 바깥 문서는 읽힘을 보지 않는다(load 전에 일부러 재는 시험 — waitUntil commit). iframe 안만 다 읽힘(readyState complete)까지
+  const ready = (doc, isFrame) => {
+    if (isFrame && doc.readyState !== "complete") return false
+    if (!doc.documentElement.hasAttribute("data-kui-hydrated")) return false
+    const w = doc.createTreeWalker(doc, NodeFilter.SHOW_COMMENT)
+    for (let n = w.nextNode(); n; n = w.nextNode())
+      if (n.data === "$?" || n.data === "$~") return false
+    for (const f of doc.querySelectorAll('iframe[src^="/"]')) {
+      const inner = f.contentDocument
+      if (!inner || inner.URL === "about:blank" || !ready(inner, true))
+        return false
+    }
+    return true
+  }
+  return ready(document, false)
 }
 /**
  * 쪽을 열고 붙을 때까지 — goto(load) → 글꼴 → data-kui-hydrated. 시험기(scripts)와 시험의 날 goto는 이것으로(check:test-waits ⑰).
@@ -547,7 +560,11 @@ export async function openReady(
   await page.evaluate(() => document.fonts.ready)
   const wait = hydratedPage(page, timeout)
   if (res && res.status() >= 400) await wait.catch(() => {})
-  else await wait
+  else {
+    await wait
+    // 크기 감시가 첫 잼으로 건 다시 그림까지(tools open과 같음 · check:test-waits ㉔)
+    await resizeSettled(page, timeout)
+  }
   return res
 }
 /**
@@ -912,6 +929,9 @@ export function tools({ page, engine, base, slug, path }) {
     await page.evaluate(() => document.fonts.ready)
     // 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 시험마다 같은 자리에서 시작한다
     await hydratedPage(page)
+    // 크기 감시(observeSize)가 첫 잼으로 건 다시 그림까지 — 잰 폭에서 나온 값(SplitPane aria-valuemin · max 등)을 붙은 직후 한 번 읽으면
+    // 느린 기계에서 재기 전 기본값을 읽는다(split-pane UC-94-09 「범위」 webkit · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 · 2026-12-06 · check:test-waits ㉔)
+    await resizeSettled(page)
   }
   const css = (s) => (s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
   const $ = (s) => page.locator(css(s)).first()

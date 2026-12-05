@@ -3,12 +3,42 @@
 //       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 틀 공통
 // 셸 틀 셋은 main을 그리므로 부품 쪽(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 잰다
 
-/** 셸 틀 iframe 안쪽 — 다 붙을 때까지 */
+/** 셸 틀 iframe 안쪽 — 다 붙을 때까지(t.open의 hydratedPage가 같은 출처 iframe 안 붙기 · 드러냄까지 기다린다 — tests/lib.mjs revealedAndHydrated) */
 async function inFrame(t, id = "frame-wide") {
   const f = t.page.frameLocator(`[data-testid="${id}"]`)
   await f.locator('[data-testid="frame"]').waitFor()
   return f
 }
+/** iframe 안 문서의 지금 상태 한 줄 — 원인 재기용(읽힘 · 붙음 · 주소 · 빵 조각 링크마다 상자 수 · 감춘 조상 · iframe 크기) */
+const frameState = (f) =>
+  f.locator("html").evaluate((d) => {
+    const doc = d.ownerDocument
+    const as = [
+      ...doc.querySelectorAll(
+        '[data-slot="top-bar"] [data-slot="breadcrumb"] a'
+      ),
+    ]
+    const hid = (a) => {
+      for (let x = a; x; x = x.parentElement)
+        if (doc.defaultView.getComputedStyle(x).display === "none")
+          return x.className || x.tagName
+      return ""
+    }
+    return JSON.stringify({
+      t: Math.round(doc.defaultView.performance.now()),
+      rs: doc.readyState,
+      hyd: d.hasAttribute("data-kui-hydrated"),
+      url: doc.URL.replace(/^https?:\/\/[^/]+/, ""),
+      bar: !!doc.querySelector('[data-slot="top-bar"]'),
+      a: as.map((a) => [
+        a.textContent.trim(),
+        a.getClientRects().length,
+        hid(a),
+      ]),
+      vw: doc.documentElement.clientWidth,
+      css: doc.styleSheets.length,
+    })
+  })
 /** 그 안 랜드마크 순서(문서 순서) — 태그 · data-slot */
 const landmarks = (f) =>
   f.locator("body").evaluate((b) =>
@@ -217,9 +247,13 @@ const adminFrame = {
       async (t) => {
         await t.open()
         const f = await inFrame(t, "frame-narrow")
-        const links = await f
-          .locator('[data-slot="top-bar"] [data-slot="breadcrumb"] a')
-          .evaluateAll((as) =>
+        const crumbLinks = f.locator(
+          '[data-slot="top-bar"] [data-slot="breadcrumb"] a'
+        )
+        // 보일 때까지 다시 재며 기다린 뒤 읽는다(한 번 읽기 아님 — 스팀덱 webkit 10벌 중 2 「0개」 · 2026-12-06 · 원인 확인 못 함).
+        // 처음 읽기가 0개면 그때의 iframe 문서 상태를 기록에 남긴다(원인 재기 — frameState)
+        const read = () =>
+          crumbLinks.evaluateAll((as) =>
             as
               .filter((a) => a.getClientRects().length > 0)
               .map((a) => {
@@ -227,6 +261,20 @@ const adminFrame = {
                 return [a.textContent.trim(), r.width, r.height]
               })
           )
+        let links = await read()
+        if (!links.length) {
+          const at = await frameState(f)
+          console.log(`관찰 admin-frame 상단바 — 처음 읽기 0개 · ${at}`)
+          await crumbLinks
+            .first()
+            .waitFor({ state: "visible" })
+            .catch(async () => {
+              throw new Error(
+                `상단바 링크가 끝내 보이지 않음 — ${await frameState(f)}`
+              )
+            })
+          links = await read()
+        }
         t.ok(links.length > 0, "보이는 링크 있음")
         for (const [name, w, h] of links)
           t.ok(w >= 24 && h >= 24, `${name} ${w}×${h}`)
