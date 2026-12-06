@@ -60,7 +60,7 @@ export const failLine = (name, err, max = 300) => {
 }
 
 /**
- * 커널 기록 줄(journalctl -k -o short-iso)을 짧게 — segfault는 「시각 프로세스[pid] segfault at 주소 in 라이브러리」, 메모리 부족(OOM)은 그 줄 앞 140자.
+ * 커널 기록 줄(journalctl -k -o short-iso)을 짧게 — segfault는 「시각 프로세스[pid] segfault at 주소 in 라이브러리」, 처리되지 않은 신호는 「시각 프로세스 fatal signal n」, 메모리 부족(OOM)은 그 줄 앞 140자.
  * 원인 꼴: 스팀덱 webkit theme-toggle 「엔진: 페이지 충돌」(게이트 e8b5736 · 4,346건 중 1)이 남긴 것은 그 말뿐이라, 메모리 부족인지 엔진 결함인지를
  * 사람이 기계에서 journalctl을 따로 캐서야 갈랐다(2026-12-07 결정 157 — WPE ThreadedCompositor 주소 0 segfault · OOM 0)
  */
@@ -71,8 +71,14 @@ export function kernelNotes(text, max = 3) {
     if (!m) continue
     const time = m[1].match(/T(\d\d:\d\d:\d\d)/)?.[1] ?? m[1]
     const body = m[2]
+    let sig
     const seg = body.match(/(\S+\[\d+\]): segfault at (\S+).*? in ([^\s[]+)/)
     if (seg) out.push(`${time} ${seg[1]} segfault at ${seg[2]} in ${seg[3]}`)
+    // 처리되지 않은 신호로 죽음(커널 print_fatal_signals — SIGABRT 등 segfault 줄이 없는 충돌 · 스팀덱 chromium 「potentially unexpected fatal signal 11.」 2026-12-07)
+    else if (
+      (sig = body.match(/^(.*?):?\s*potentially unexpected fatal signal (\d+)/))
+    )
+      out.push(`${time} ${sig[1]} fatal signal ${sig[2]}`)
     else if (
       /segfault|general protection|traps:|Out of memory|oom-kill|Killed process/.test(
         body

@@ -22,7 +22,7 @@ const fail = async (fn) => {
   assert.fail("거절되지 않음")
 }
 
-test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async () => {
+test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async (t) => {
   const browser = await chromium.launch()
   try {
     const line = await fail(async (own) => {
@@ -33,6 +33,7 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async () => {
       await page.goto("chrome://crash").catch(() => {})
       await page.evaluate(() => 1)
     })
+    t.diagnostic(`실패 줄: ${line}`) // 기계마다 붙는 증거를 로그에서 본다
     assert.match(line, /엔진: .*페이지 충돌/, line)
     // 결정 157 — 충돌이면 엔진 판과 운영체제 쪽 증거가 같은 줄에
     assert.match(line, /판 chromium \d+\./, line)
@@ -54,14 +55,21 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async () => {
 const KERNEL = [
   "2026-12-06T22:06:20+0900 deck kernel: usb 1-1: new device",
   "2026-12-06T22:06:30+0900 deck kernel: eadedCompositor[10677]: segfault at 0 ip 00007f3a1c2b4e10 sp 00007f39f8bfe6a0 error 4 in libWPEWebKit-2.0.so.1.12.0[7f3a1b000000+2a00000] likely on CPU 3 (core 3, socket 0)",
+  "2026-12-07T03:11:02+0900 deck kernel: chrome-headless: potentially unexpected fatal signal 11.",
+  "2026-12-07T03:11:03+0900 deck kernel: WebKitWebProces/4243: potentially unexpected fatal signal 6.",
   "2026-12-06T22:07:01+0900 deck kernel: Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB",
 ].join("\n")
 
-test("커널 기록 줄이기 — segfault는 프로세스 · 주소 · 라이브러리, OOM은 앞부분, 다른 줄은 뺌(결정 157)", () => {
+test("커널 기록 줄이기 — segfault는 프로세스 · 주소 · 라이브러리, 처리되지 않은 신호는 프로세스 · 번호, OOM은 앞부분, 다른 줄은 뺌(결정 157)", () => {
   assert.deepEqual(kernelNotes(KERNEL), [
-    "22:06:30 eadedCompositor[10677] segfault at 0 in libWPEWebKit-2.0.so.1.12.0",
+    "03:11:02 chrome-headless fatal signal 11",
+    "03:11:03 WebKitWebProces/4243 fatal signal 6",
     "22:07:01 Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB",
   ])
+  assert.deepEqual(
+    kernelNotes(KERNEL, 9)[0],
+    "22:06:30 eadedCompositor[10677] segfault at 0 in libWPEWebKit-2.0.so.1.12.0"
+  )
   assert.deepEqual(kernelNotes("2026-12-06T22:06:20+0900 deck kernel: usb"), [])
 })
 
@@ -74,7 +82,7 @@ test("운영체제 증거 — 리눅스는 단위 시작 5초 전부터의 journ
   const note = await osEvidence(1_765_026_390_000, { platform: "linux", read })
   assert.equal(
     note,
-    "커널: 22:06:30 eadedCompositor[10677] segfault at 0 in libWPEWebKit-2.0.so.1.12.0 · 22:07:01 Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB"
+    "커널: 03:11:02 chrome-headless fatal signal 11 · 03:11:03 WebKitWebProces/4243 fatal signal 6 · 22:07:01 Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB"
   )
   assert.deepEqual(calls[0].slice(0, 4), [
     "journalctl",
