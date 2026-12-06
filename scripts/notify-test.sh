@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Discord 알림 시험(결정 136) — 스팀덱 scripts/notify-test.bat이 부른다. 시험 알림 하나를 보내고 어디까지 됐는지 찍는다
 # 주소 파일은 있는지만 본다(-f) — 내용은 열지 않는다. 보낸 결과는 알림 스크립트의 기록(주소 · 본문 없음)에서 읽는다
+# 몸 전체를 { … }로 감싼다(scripts/gate-run.test.mjs — 도는 중 파일이 바뀌어도 끝까지 읽은 판으로 돎)
+{
 hook="$HOME/.claude/hooks/discord-notify.sh"
 url_file="$HOME/.claude/discord_webhook_url"
 log="$HOME/.claude/discord-notify.log"
@@ -46,3 +48,5 @@ if [ -f "$log" ] && [ "$(wc -l < "$log")" -gt "$before" ]; then
 else
   echo "  (알림 기록이 없는 옛 스크립트 — Discord에 「스팀덱 알림 시험」이 왔는지 직접 보기)"
 fi
+exit
+}

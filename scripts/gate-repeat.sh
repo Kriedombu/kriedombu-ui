@@ -6,6 +6,8 @@
 # ① 게이트 몫(scripts/gate-run.mjs --part) ② 되풀이 줄(아래 REPEATS — 고친 줄을 부하(PARTS_CONCURRENCY=3)를 걸고 n벌)
 # 결과: 맥 ~/Library/Caches/kriedombu-ui/repeat/<커밋>-mac/결과.md · 스팀덱 ~/.cache/kriedombu-ui/repeat/<커밋>-deck/결과.md
 # 끝나면(성공 · 실패 모두) ~/.claude/hooks/notify-done.sh로 Discord 알림(이월 장부 C-045)
+# 몸 전체를 { … }로 감싼다 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 자리를 읽는다(2026-12-06 gate-repeat 「e: command not found」 · scripts/gate-run.test.mjs)
+{
 part="$1"
 case "$part" in mac) engines=chromium ;; deck) engines=firefox,webkit ;; *) echo "인자: mac | deck"; exit 1 ;; esac
 cd "$(dirname "$0")/.." || exit 1
@@ -63,3 +65,5 @@ echo "끝 · $(date '+%H:%M') · 실패 단계 $fails" >> "$RES"
 note "$RES"
 echo "끝났습니다 — 결과: $RES"
 [ $fails -eq 0 ]
+exit
+}

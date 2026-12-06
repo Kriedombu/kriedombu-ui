@@ -100,3 +100,18 @@ test("이어 돌기 지문 — 커밋 전 파일 · 새 파일이 바뀌면 달�
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+// 셸 실행기는 몸 전체를 { … }로 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 자리를 읽는다
+// (2026-12-06 gate-repeat 실행 중 커밋 → 「e: command not found」 · 「syntax error near unexpected token }」 · 결정 152)
+test("scripts/*.sh — 머리 주석 뒤 몸 전체가 { … exit } 안", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs")
+  const dir = new URL(".", import.meta.url)
+  const bad = []
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".sh"))) {
+    const lines = readFileSync(new URL(f, dir), "utf8").trimEnd().split("\n")
+    const body = lines.filter((l) => l.trim() && !l.startsWith("#"))
+    if (body[0] !== "{" || body.at(-1) !== "}" || body.at(-2) !== "exit")
+      bad.push(f)
+  }
+  assert.deepEqual(bad, [], "몸을 { … exit }로 감싸지 않은 셸 실행기")
+})
