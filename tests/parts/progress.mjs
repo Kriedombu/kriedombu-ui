@@ -259,6 +259,7 @@ export default [
               onCommitFiberUnmount() {},
               onPostCommitFiberRoot() {},
               onCommitFiberRoot(_, root) {
+                window.__kuiRoot = root
                 if (!window.__clickAt) return
                 const np = find(root.current)
                 const goes = []
@@ -343,6 +344,34 @@ export default [
                   r()
                 }, 0)
               })
+          )
+          // 관찰 넷째(스팀덱 셋째: 지움은 상태에 들었는데 15초 거둠의 다른 갱신까지 커밋이 없음): 뒤로 300ms 뒤 React 뿌리 — 차선(대기 · 멈춤 · 핑 · 얽힘)
+          // · 예약된 일 · 대기 커밋. 멈춘 그림(데이터 기다림)인지 대기 커밋(자원 기다림)인지 가른다
+          await t.page.evaluate(
+            () =>
+              new Promise((r) =>
+                setTimeout(() => {
+                  const x = window.__kuiRoot
+                  const b = (n) => (n >>> 0).toString(2)
+                  window.__trace.push([
+                    "root",
+                    Math.round(performance.now() - window.__clickAt),
+                    x
+                      ? {
+                          pending: b(x.pendingLanes),
+                          suspended: b(x.suspendedLanes),
+                          pinged: b(x.pingedLanes),
+                          entangled: b(x.entangledLanes),
+                          callback: Boolean(x.callbackNode),
+                          priority: x.callbackPriority,
+                          cancelCommit: Boolean(x.cancelPendingCommit),
+                          timeout: x.timeoutHandle,
+                        }
+                      : "없음",
+                  ])
+                  r()
+                }, 300)
+              )
           )
           // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
           await barIs(t, "detached")
