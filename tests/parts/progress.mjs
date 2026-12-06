@@ -235,6 +235,43 @@ export default [
           await t.page.addInitScript(() => {
             window.__trace = []
             window.__clickAt = 0
+            // 관찰 셋째(고침 실험 8c00a48 뒤에도 firefox 30벌 중 2): React가 그릴(커밋) 때마다 NavProgress 훅의 막대 상태(link · list의 go)가
+            // 바뀌면 적는다 — 개발 도구 훅(React가 커밋마다 부름)으로. 상태 칸 div(data-slot nav-progress-status)의 부모 섬유가 NavProgress
+            const find = (f) => {
+              for (let n = f; n; n = n.child ?? null) {
+                for (let c = n; c; c = c.sibling) {
+                  if (c.memoizedProps?.["data-slot"] === "nav-progress-status")
+                    return c.return
+                  const got = c.child && find(c.child)
+                  if (got) return got
+                }
+                return null
+              }
+              return null
+            }
+            let last = ""
+            window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+              supportsFiber: true,
+              renderers: new Map(),
+              inject: () => 1,
+              checkDCE() {},
+              onScheduleFiberRoot() {},
+              onCommitFiberUnmount() {},
+              onPostCommitFiberRoot() {},
+              onCommitFiberRoot(_, root) {
+                if (!window.__clickAt) return
+                const np = find(root.current)
+                const goes = []
+                for (let h = np?.memoizedState; h; h = h.next) {
+                  const v = h.memoizedState
+                  if (v && typeof v === "object" && "go" in v)
+                    goes.push(v.go ? `${v.go.run}:${v.go.again}` : "-")
+                }
+                const now = goes.join("/") || "없음"
+                if (now !== last) window.__trace.push(["commit", at(), now])
+                last = now
+              },
+            }
             const at = () => Math.round(performance.now() - window.__clickAt)
             const add = EventTarget.prototype.addEventListener
             const remove = EventTarget.prototype.removeEventListener
