@@ -48,13 +48,13 @@
     },
     {
       "id": "alert-actions--2",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { Alert, AlertActions, Button } from \"kriedombu-ui\"\n\n<Alert tone=\"danger\" title=\"결제를 마치지 못했습니다\" description=\"카드 한도를 확인해 주십시오.\">\n  <AlertActions>\n    <Button onPress={retry}>다시 결제</Button>\n  </AlertActions>\n</Alert>"
+      "name": "샘플 화면 admin/orders/[id]",
+      "snippet": "import { Alert, AlertActions, BackButton } from \"kriedombu-ui\"\n\n<Alert\n  tone=\"danger\"\n  live=\"alert\"\n  title={c.errorTitle}\n  description={r.problem.detail}\n>\n  <AlertActions>\n    <BackButton variant=\"outline\" href={back} label={c.back} />\n  </AlertActions>\n</Alert>"
     },
     {
       "id": "alert-actions--3",
-      "name": "쓰는 법 덧토막 2",
-      "snippet": "import { Alert, AlertActions, ButtonLink } from \"kriedombu-ui\"\n\n<Alert tone=\"info\" title=\"배송지가 없습니다\">\n  <AlertActions>\n    <ButtonLink href=\"/account/address\">배송지 추가</ButtonLink>\n  </AlertActions>\n</Alert>"
+      "name": "쓰는 법 덧토막 1",
+      "snippet": "import { Alert, AlertActions, Button } from \"kriedombu-ui\"\n\n<Alert tone=\"danger\" title=\"결제를 마치지 못했습니다\" description=\"카드 한도를 확인해 주십시오.\">\n  <AlertActions>\n    <Button onPress={retry}>다시 결제</Button>\n  </AlertActions>\n</Alert>"
     }
   ]
 }

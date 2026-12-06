@@ -7,6 +7,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { FieldShell, setRef } from "./field-shell.js";
 import { InputGroup } from "./InputGroup.js";
 import { useFieldText } from "./use-field-text.js";
+import { useRenderState } from "../core/render-state.js";
 /** 수의 정밀도가 지켜지는 자리(05 20-10) */
 const TOTAL_DIGITS = 15;
 /** 금액 글 → 수. 쉼표 · 빈칸은 뺀다. 비면 null · 0 이상의 수가 아니면 NaN과 까닭 */
@@ -42,7 +43,7 @@ export function AmountInput({ value, defaultValue = null, onChange, unit, maxFra
             ? v.toLocaleString("ko-KR", { maximumFractionDigits: maxFractionDigits })
             : String(v);
     };
-    const [text, setText] = useState(() => show(value === undefined ? defaultValue : value));
+    const [text, setText] = useRenderState(() => show(value === undefined ? defaultValue : value));
     // 밖에서 값이 바뀌면 글을 맞춘다 — 친 글과 같은 수면 건드리지 않고(치는 중 쉼표가 끼지 않게), NaN은 이 칸이 알린 것이라 무시(05 20-9)
     const [seen, setSeen] = useState(value);
     if (value !== undefined && !Object.is(seen, value)) {

@@ -5,6 +5,8 @@
 //   ③ 모서리 값 하나 — 표면(kui 표면 · 손 카드)의 계산된 모서리 값이 한 가지
 //   ④ 글꼴 — Pretendard가 실제로 불러와졌는가(document.fonts) · body 글꼴의 첫 이름이 그것인가(사용자 2026-12-03)
 //   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
+//   ⑥ 상위 이동 하나 — 보이는 현재 위치(breadcrumb)와 머리 상위 링크(page-parent)가 한 쪽에 함께 있으면 위반(규칙 4.7 · 결정 147 ·
+//      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 틀 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.js";
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.js";
@@ -86,7 +88,35 @@ async function inPage(arg) {
             .join(" · ")}. 손 카드를 kui 표면 부품으로 바꾸면 모서리는 시스템(data-radius) 하나가 됩니다`);
     // kui Button은 꼴과 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
     // 클래스는 data-variant가 없는 단추(HeroUI를 바로 쓴 것)에만
+    // 잘려 안 보이는 단추는 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 칸 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
+    // 한 장씩 보이는 Rail itemSize="full" 배너는 칸을 모두 DOM에 둔다(D5) — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨(D10 F5 · 웹 /presets/d-l1 · /kit/rail).
+    // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
+    const clippedOut = (el) => {
+        const r = el.getBoundingClientRect();
+        let [L, T, R, B] = [r.left, r.top, r.right, r.bottom];
+        for (let cur = el; cur &&
+            cur.parentElement &&
+            cur.parentElement !== document.body &&
+            cur.parentElement !== document.documentElement; cur = cur.parentElement) {
+            if (getComputedStyle(cur).position === "fixed")
+                break;
+            const cs = getComputedStyle(cur.parentElement);
+            const cx = cs.overflowX !== "visible";
+            const cy = cs.overflowY !== "visible";
+            if (!cx && !cy)
+                continue;
+            const a = cur.parentElement.getBoundingClientRect();
+            if (cx)
+                [L, R] = [Math.max(L, a.left), Math.min(R, a.right)];
+            if (cy)
+                [T, B] = [Math.max(T, a.top), Math.min(B, a.bottom)];
+            if (R - L < 1 || B - T < 1)
+                return true;
+        }
+        return false;
+    };
     const isPrimary = (el) => shown(el) &&
+        !clippedOut(el) &&
         (el.hasAttribute("data-variant")
             ? el.getAttribute("data-variant") === "primary"
             : el.classList.contains("button--primary")) &&
@@ -149,6 +179,15 @@ async function inPage(arg) {
     }
     if (placement.length)
         violations.push(`자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`);
+    // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘
+    const upward = {
+        breadcrumb: [
+            ...document.querySelectorAll('[data-slot="breadcrumb"]'),
+        ].filter(shown).length,
+        parent: [...document.querySelectorAll('[data-slot="page-parent"]')].filter(shown).length,
+    };
+    if (upward.breadcrumb && upward.parent)
+        violations.push(`상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`);
     return {
         violations,
         surfaces: surfaces.length,
@@ -157,6 +196,7 @@ async function inPage(arg) {
         radii,
         font,
         placement,
+        upward,
     };
 }
 /** 그린 쪽을 잰다 — violations가 비면 통과 */

@@ -14,6 +14,8 @@ export type StatusTabsProps = DomProps & {
     scroll?: boolean;
     /** 기록을 더하지 않고 바꾼다(05 70-7). 뒤로 가기로 앞 조건에 가게 하려면 `false` */
     replace?: boolean;
+    /** 줄을 바꾼다(기본). `false`면 한 줄 — 넘치면 칩 줄이 제 안에서 가로로 스크롤한다(높이가 정해진 막대 · 좁은 머리 줄) */
+    wrap?: boolean;
 };
 /** 서버 컴포넌트에서도 그린다 */
-export declare function StatusTabs({ label, items, scroll, replace, ...rest }: StatusTabsProps): import("react").JSX.Element | null;
+export declare function StatusTabs({ label, items, scroll, replace, wrap, ...rest }: StatusTabsProps): import("react").JSX.Element | null;

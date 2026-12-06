@@ -2,6 +2,8 @@
 export declare const KUI_COMPONENTS: ReadonlySet<string>;
 /** 색 역할 이름 */
 export declare const KUI_ROLES: ReadonlySet<string>;
+/** 테마 그림자 이름(--shadow-이름 — `shadow-이름`이 색 역할과 겹쳐도 그림자) */
+export declare const KUI_SHADOWS: ReadonlySet<string>;
 /** 부품 자리 이름(data-slot) */
 export declare const KUI_SLOTS: ReadonlySet<string>;
 /** 표면 부품 이름 → 뿌리 자리 이름 */

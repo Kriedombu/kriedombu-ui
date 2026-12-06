@@ -10,6 +10,7 @@ import { focusFirstError } from "../behavior/forms.js";
 import { useCopy } from "../copy/copy-context.js";
 import { useReady } from "../behavior/use-ready.js";
 import { readDate } from "./date-text.js";
+import { useRenderState } from "../core/render-state.js";
 /** 구획의 지금 — "" 빔 · partial 일부 · 글 다 참 · null 없는 날짜를 치는 중 */
 function statusOf(state, isTime) {
     const parts = state.segments.filter((s) => s.isEditable);
@@ -187,9 +188,9 @@ export function SegmentInput({ onStatus, }) {
 export function useSegmentValue({ value, defaultValue, read, write, isOutside, onChange, form, rootRef, }) {
     const ready = useReady();
     const show = (v) => (v === null ? "" : write(v));
-    const [inner, setInner] = useState(() => read(value ?? defaultValue));
+    const [inner, setInner] = useRenderState(() => read(value ?? defaultValue));
     /** 앱에 알린 글 */
-    const [text, setText] = useState(() => show(inner));
+    const [text, setText] = useRenderState(() => show(inner));
     const [seen, setSeen] = useState(value);
     if (value !== undefined && value !== seen) {
         setSeen(value);

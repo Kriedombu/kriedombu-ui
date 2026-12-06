@@ -13,6 +13,7 @@ import { domProps } from "../core/dom-props.js";
 import { StatusIcon } from "../status/StatusIcon.js";
 import { FieldShell, setRef } from "./field-shell.js";
 import { useFieldText } from "./use-field-text.js";
+import { useRenderState } from "../core/render-state.js";
 const EMPTY = { zip: "", address: "", detail: "" };
 const NAMES = { zip: "zip", address: "address", detail: "detail" };
 /**
@@ -48,7 +49,7 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
     const detail = useRef(null);
     const button = useRef(null);
     // 고르면 우편번호 · 주소의 오류를 감춘다 — 앱이 오류를 거두면 다시 보일 수 있다
-    const [hidden, setHidden] = useState({});
+    const [hidden, setHidden] = useRenderState({});
     if ((hidden.zip !== undefined && errors.zip !== hidden.zip) ||
         (hidden.address !== undefined && errors.address !== hidden.address))
         setHidden({});

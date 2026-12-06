@@ -4,6 +4,8 @@ import NAMES from "./kui-names.json" with { type: "json" };
 export const KUI_COMPONENTS = new Set(NAMES.components);
 /** 색 역할 이름 */
 export const KUI_ROLES = new Set(NAMES.roles);
+/** 테마 그림자 이름(--shadow-이름 — `shadow-이름`이 색 역할과 겹쳐도 그림자) */
+export const KUI_SHADOWS = new Set(NAMES.shadows);
 /** 부품 자리 이름(data-slot) */
 export const KUI_SLOTS = new Set(NAMES.slots);
 /** 표면 부품 이름 → 뿌리 자리 이름 */

@@ -18,7 +18,12 @@ export type PageHeadProps = DomProps & {
     description?: ReactNode;
     /** 번호와 날짜(숫자 폭 고정) */
     meta?: ReactNode;
-    /** 앞의 「뒤로」(9 BackButton) */
+    /** 상위 화면 링크 — 제목 위 자기 줄(9 BackButton 글 링크 꼴). label은 상위 화면 이름 */
+    parentLink?: {
+        href: string;
+        label: string;
+    };
+    /** @deprecated parentLink로 — 같은 자리에 그린다. v0.5에서 걷는다 */
     back?: {
         href: string;
         label?: string;
@@ -26,7 +31,7 @@ export type PageHeadProps = DomProps & {
     /** 오른쪽 단추 */
     actions?: ReactNode;
 };
-export declare function PageHead({ title, level, overline, badge, originalName, description, meta, back, actions, ...rest }: PageHeadProps): import("react").JSX.Element;
+export declare function PageHead({ title, level, overline, badge, originalName, description, meta, parentLink, back, actions, ...rest }: PageHeadProps): import("react").JSX.Element;
 export type SectionHeadProps = DomProps & {
     title: string;
     /** 기본 h2 */

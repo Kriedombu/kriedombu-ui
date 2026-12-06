@@ -9,6 +9,7 @@ import { useReady } from "../behavior/use-ready.js";
 import { Button } from "../button/Button.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { useRenderState } from "../core/render-state.js";
 /** 누른 때(ms) — 사건 처리에서만 부른다 */
 const clock = () => performance.now();
 /** 새 items에 지운 줄의 자리를 지킨다 — 앱이 지운 줄을 빼고 넘겨도 그 자리에 글이 남는다 */
@@ -28,7 +29,7 @@ function merge(prev, items) {
 export function UndoList({ items, label, layout = "list", onRemove, onUndo, empty, ...rest }) {
     const copy = useCopy().undo;
     const ready = useReady();
-    const [entries, setEntries] = useState(() => items.map((item) => ({ item, gone: false })));
+    const [entries, setEntries] = useRenderState(() => items.map((item) => ({ item, gone: false })));
     const [synced, setSynced] = useState(items);
     if (synced !== items) {
         setSynced(items);

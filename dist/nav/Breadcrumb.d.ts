@@ -15,9 +15,10 @@ export type BreadcrumbProps = DomProps & {
 /** SetCrumb이 정한 마지막 칸의 글(없으면 undefined) — 서버 첫 그림은 늘 undefined */
 export declare function useCrumbLast(): string | undefined;
 /** 화면 안에 두면 그 화면이 보이는 동안 상단바(`bar`) 현재 위치의 마지막 칸이 이 글이 된다 — 전체 이름은 화면 제목(h1)에.
- *  둘이 붙어 있으면 나중에 붙은 것. 글이 바뀌어도 차례는 그대로 */
-export declare function SetCrumb({ label }: {
+ *  parentHref는 바로 위 칸(상위 화면)의 주소 — 온 목록의 조건을 되살릴 때(listBack이 거른 주소). 둘이 붙어 있으면 나중에 붙은 것. 글이 바뀌어도 차례는 그대로 */
+export declare function SetCrumb({ label, parentHref, }: {
     label: string;
+    parentHref?: string;
 }): null;
 /** 그림 글자 n개까지 + 「…」 */
 export declare function clipText(text: string, max: number): string;

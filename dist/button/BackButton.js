@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft } from "lucide-react";
 import { Button as AriaButton } from "react-aria-components";
 // 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 문맥. @react-aria/utils는 react-aria를 따로 의존해
 //   범위 안 새 판이 한 벌 더 들어오면 문맥이 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
@@ -25,7 +25,8 @@ export function BackButton({ href, fallbackHref = "/", label, variant = "ghost",
     const router = useRouter();
     const text = label ?? copy.back.label;
     const common = { ...domProps(rest, "back-button") };
-    const icon = _jsx(ChevronLeft, { size: 16, "data-icon": "chevron-x" });
+    // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 머리글 메뉴 단추와 같은 20 · 결정 156)
+    const icon = iconOnly ? (_jsx(ArrowLeft, { size: 20 })) : (_jsx(ChevronLeft, { size: 16, "data-icon": "chevron-x" }));
     const go = () => {
         if (history.length > 1)
             return history.back();

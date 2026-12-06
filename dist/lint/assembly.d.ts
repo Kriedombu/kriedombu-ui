@@ -65,8 +65,8 @@ export declare const tokensOf: (s: string) => string[];
 /** rounded 토막 → 값(`DEFAULT` · `lg` · `full` · `(--card-radius)` · `[6px]`) — 모서리 방향은 뗀다 · rounded가 아니면 null */
 export declare function radiusOf(util: string): string | null;
 export type SurfaceKind = "카드" | "알약" | "채움";
-/** 클래스 묶음 → 표면 판정. 카드: rounded(none 아님) + (border 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
-export declare function surfaceOf(classes: readonly string[], roles?: ReadonlySet<string>): {
+/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
+export declare function surfaceOf(classes: readonly string[], roles?: ReadonlySet<string>, shadows?: ReadonlySet<string>): {
     kind: SurfaceKind;
     radii: string[];
 } | null;

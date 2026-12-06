@@ -10,6 +10,7 @@ import { useScopeAttrs } from "../core/scope.js";
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.js";
 import { splitField } from "./choice-field.js";
 import { useControlled } from "./use-controlled.js";
+import { useRenderState } from "../core/render-state.js";
 export function ComboBox({ options, value, defaultValue, onChange, emptyValue = "", emptyText, placeholder, ...field }) {
     assertField(field, "ComboBox");
     const copy = useCopy();
@@ -19,7 +20,7 @@ export function ComboBox({ options, value, defaultValue, onChange, emptyValue = 
     const [picked, setPicked] = useControlled(value, defaultValue ?? emptyValue, onChange);
     const option = options.find((o) => o.value === picked);
     const labelOf = (v) => options.find((o) => o.value === v)?.label ?? "";
-    const [input, setInput] = useState(option?.label ?? "");
+    const [input, setInput] = useRenderState(option?.label ?? "");
     const [isOpen, setOpen] = useState(false);
     /** 사람이 칸을 비웠다(× · 쳐서 다 지움) — 닫힐 때 emptyValue로 */
     const [cleared, setCleared] = useState(false);

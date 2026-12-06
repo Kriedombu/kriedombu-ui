@@ -3,14 +3,14 @@
 // npx kriedombu-ui copies [앱 폴더] — 한 벌 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 문맥을 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
 //   두 벌이면 1(이름 · 판 · 자리). 레포의 scripts/check-copies.mjs도 이 길로 돈다(본체는 여기 하나)
 // npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 덮기 검사 · 탈출 장부 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
-// npx kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] — 그린 쪽 검사(kriedombu-ui/testing)
+// npx kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈] — 그린 쪽 검사(kriedombu-ui/testing)
 // kriedombu-ui hook lint · hook stop — Claude Code 훅(PostToolUse · Stop) 몸. 몸은 bin/check.mjs
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs"
 import path from "node:path"
 
 const [cmd, ...rest] = process.argv.slice(2)
 const USAGE =
-  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font]\n       kriedombu-ui hook lint | hook stop'
+  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]\n       kriedombu-ui hook lint | hook stop'
 const die = (m) => {
   console.error(m)
   process.exit(1)

@@ -433,6 +433,7 @@
     "page-head-cell",
     "page-main",
     "page-notice",
+    "page-parent",
     "page-title",
     "pagination",
     "pagination-nav",
@@ -550,6 +551,11 @@
     "undo-list",
     "value-compare",
     "wrap"
+  ],
+  "shadows": [
+    "field",
+    "overlay",
+    "surface"
   ],
   "surfaces": {
     "ActivityPanel": "activity-panel",

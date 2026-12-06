@@ -1,5 +1,5 @@
 import { CONTROL_TAGS, DATE_REPLACES, ESCAPE, FONT_SIZE_REPLACES, NAMED_COLORS, PAGE_SKELETON, PLAIN_PARTS, RAW_COLOR_IN, STYLE_COLOR_PROPS, SUPPRESSION, SURFACE_REPLACES, SVG_COLOR_ATTRS, TEMPLATE_GUIDE, WIDTH_REPLACES, arbitraryWidthOf, offThemeClass, rawFontSizeOf, replacementOf, surfaceOf, tokensOf, } from "./assembly.js";
-import { KUI_COMPONENTS, KUI_ROLES } from "./data.js";
+import { KUI_COMPONENTS, KUI_ROLES, KUI_SHADOWS } from "./data.js";
 const kindOf = (spec) => spec === "kriedombu-ui" || spec.startsWith("kriedombu-ui/")
     ? "kui"
     : spec.startsWith("@heroui/")
@@ -313,7 +313,7 @@ const noHandSurface = {
                         for (const str of stringsIn(context, a.value))
                             classes.push(...tokensOf(str));
                 }
-                const surf = surfaceOf(classes, KUI_ROLES);
+                const surf = surfaceOf(classes, KUI_ROLES, KUI_SHADOWS);
                 if (!surf || surf.kind === "채움")
                     return;
                 report(context, "no-hand-surface", node, `손으로 만든 ${surf.kind === "알약" ? "칩(알약)" : "카드"} <${s.name}>(${classes

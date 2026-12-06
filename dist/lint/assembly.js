@@ -158,23 +158,50 @@ export function radiusOf(util) {
     return m[1] ?? "DEFAULT";
 }
 const isPadding = (u) => /^p[xytrblse]?-./.test(u);
-const isBorderWidth = (u) => /^border(?:-[xytrblse])?(?:-(?:\d+(?:\.\d+)?|\[[^\]]*px\]|\(length:[^)]*\)))?$/.test(u);
-const isShadow = (u) => /^shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner|\(--[^)]+\)|\[[^\]]+\]))?$/.test(u);
+/** 테두리 폭 — border(-방향)(-폭) · ring(-폭) · inset-ring(-폭). 폭 0(border-0 · ring-0)은 테두리가 없다.
+ *  ring은 box-shadow로 그리는 테두리라 카드 테두리와 같다(D10 F1 — 웹 손 카드 `shadow-surface ring-1`을 놓침) */
+const isBorderWidth = (u) => {
+    const m = u.match(/^(?:border(?:-[xytrblse])?|ring|inset-ring)(?:-(\d+(?:\.\d+)?|\[[^\]]*px\]|\(length:[^)]*\)))?$/);
+    return !!m && !/^0(?:\.0+)?$|^\[0px\]$/.test(m[1] ?? "");
+};
+/** 그림자 — shadow · inset-shadow 뒤 이름이 테마 그림자 이름(shadows — kui-names.json · HeroUI 테마 surface · field · overlay)이면 그림자, 아니면
+ *  색(역할 · 팔레트 · 낱말 색 · 색 임의 값)이 아니고 none이 아닐 때 그림자. Tailwind 4는 `shadow-이름`을 테마 --shadow-이름이 있으면 그림자로 먼저 읽는다 —
+ *  색 역할과 이름이 겹쳐도(surface) 그림자다. 크기 이름(sm · lg …) 닫은 목록은 웹 손 카드 `bg-surface p-5 shadow-surface`를 놓쳤다(D10 F1) */
+const isShadow = (u, roles, shadows) => {
+    const m = u.match(/^(?:inset-)?shadow(?:-(.+))?$/);
+    if (!m)
+        return false;
+    const v = (m[1] ?? "").replace(/\/\S+$/, "");
+    if (!v || shadows.has(v))
+        return true;
+    if (v === "none" || v === "0")
+        return false;
+    if (/^(?:transparent|current|inherit|white|black)$/.test(v))
+        return false;
+    if (roles.has(v) || TW_PALETTE_RE.test(`shadow-${v}`))
+        return false;
+    if (/^\(color:/.test(v))
+        return false;
+    const a = v.match(/^\[(.+)\]$/);
+    if (a && (RAW_COLOR_IN.test(a[1]) || /^color:/.test(a[1])))
+        return false;
+    return true;
+};
 const isFill = (u, roles) => {
     const m = u.match(/^bg-([a-z][\w-]*)(?:\/\S+)?$/);
     if (!m)
         return u.startsWith("bg-[") || u.startsWith("bg-(");
     return roles.has(m[1]) || TW_PALETTE_RE.test(u);
 };
-/** 클래스 묶음 → 표면 판정. 카드: rounded(none 아님) + (border 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
-export function surfaceOf(classes, roles = new Set()) {
+/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
+export function surfaceOf(classes, roles = new Set(), shadows = new Set()) {
     const u = classes.map(utilityOf);
     const radii = u
         .map(radiusOf)
         .filter((r) => r !== null && r !== "none");
     if (!radii.length || !u.some(isPadding))
         return null;
-    if (u.some(isBorderWidth) || u.some(isShadow))
+    if (u.some(isBorderWidth) || u.some((x) => isShadow(x, roles, shadows)))
         return {
             kind: radii.includes("full") && radii.length === 1 ? "알약" : "카드",
             radii,

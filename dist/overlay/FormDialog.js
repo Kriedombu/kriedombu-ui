@@ -13,6 +13,7 @@ import { useScopeAttrs } from "../core/scope.js";
 import { ConfirmInner, isThenable, useFailure, usePendingEnd, } from "./ConfirmDialog.js";
 import { DialogAlert, DialogBody, DialogLife, DialogX, OverlayTrigger, useFieldLock, } from "./dialog-parts.js";
 import { useOverlay } from "./use-overlay.js";
+import { useRenderState } from "../core/render-state.js";
 const FIELD = [
     "[data-focus-target]",
     'input:not([type="hidden"], :disabled, [tabindex="-1"])',
@@ -82,7 +83,7 @@ export function FormDialog(props) {
     const copy = useCopy();
     const scope = useScopeAttrs();
     const [busy, setBusy] = useState(false);
-    const [isAsking, setAsking] = useState(false);
+    const [isAsking, setAsking] = useRenderState(false);
     const lastField = useRef(null);
     const isLeaving = useRef(false);
     const isWorking = form ? (form.isPending ?? busy) : false;

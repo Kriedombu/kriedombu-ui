@@ -20,6 +20,7 @@ import { EmptyState } from "../notice/EmptyState.js";
 import { ConfirmDialog } from "../overlay/ConfirmDialog.js";
 import { StatusIcon } from "../status/StatusIcon.js";
 import { usePhotoLoad } from "./use-photo.js";
+import { useRenderState } from "../core/render-state.js";
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 const ICON = { up: ArrowUp, down: ArrowDown, first: Star };
 /** 그림으로 읽히는가 — 이름만 .jpg인 다른 파일을 거른다 */
@@ -38,8 +39,8 @@ const isUnsure = (r) => !r.ok && "unsure" in r;
 export function PhotoManager({ label, images, cover: coverProp, limit = 5, accept = ACCEPT, acceptLabel, title, headingLevel = 3, description, emptyText, onUpload, onArrange, onReload, ...rest }) {
     const copy = useCopy();
     const c = copy.photoManager;
-    const [list, setList] = useState(images);
-    const [cover, setCover] = useState(coverProp);
+    const [list, setList] = useRenderState(images);
+    const [cover, setCover] = useRenderState(coverProp);
     const [seen, setSeen] = useState(images);
     // 앱이 새 목록을 주면 그것으로(렌더 중 맞추기) — 키가 같은 줄은 그대로 남아 초점 · 올리는 줄 · 상태 글이 흔들리지 않는다
     if (images !== seen) {

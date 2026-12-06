@@ -183,11 +183,12 @@ export default config
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
 
-check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다.
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
 
 ```bash
 npx kriedombu-ui check
 npx kriedombu-ui render http://localhost:3000/ http://localhost:3000/orders
+npx kriedombu-ui render http://localhost:3000/orders --setup scripts/render-login.mjs
 ```
 
 ### 14. 렌더 검사 도우미 — kriedombu-ui/testing(Playwright 시험에서)
@@ -205,7 +206,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 
 ### 15. Claude Code 훅 — 편집 뒤 린트 · 끝낼 때 검사(.claude/settings.json)
 
-패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths)에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다.
+패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths · 로그인 뒤 화면이면 render.setup: 준비 모듈)에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다.
 
 ```json
 {
@@ -252,7 +253,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 | `--name 이름` | 이름 테마로 씁니다(`[data-kui-theme="이름"]` 안에서만 — Scope의 theme) |
 | `kriedombu-ui copies [앱 폴더]` | Context · 저장소를 나눠 갖는 패키지(kriedombu-ui · HeroUI · React 등 — 목록은 bin/kriedombu-ui.mjs)가 앱에 하나씩인지(중복 설치 없음) 셉니다. 둘 이상이면 1과 이름 · 버전 · 자리 |
 | `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
-| `kriedombu-ui render <주소…>` | 그려진 페이지 검사(위 13 · 14) — `--max-primary n` · `--allow "바깥 › 안쪽"` · `--no-font` · `--font 이름` |
+| `kriedombu-ui render <주소…>` | 그려진 페이지 검사(위 13 · 14) — `--max-primary n` · `--allow "바깥 › 안쪽"` · `--no-font` · `--font 이름` · `--setup 모듈`(로그인 등 준비) |
 | `kriedombu-ui hook lint` · `hook stop` | Claude Code 훅의 몸(위 15) — 표준 입력의 JSON을 읽고, 걸리면 종료 2와 표준 오류 |
 
 ## 보조 이름 — 내부용이 아닌 도우미

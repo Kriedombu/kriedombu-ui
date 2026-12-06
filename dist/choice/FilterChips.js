@@ -12,6 +12,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { useCut } from "./use-cut.js";
+import { useRenderState } from "../core/render-state.js";
 // × 그림 둘레(lucide X 24 상자의 선 6-18 + 선 반폭 1)로 자른 상자 — 7로 그리면 선 굵기 1 그대로, 칸 = 그림(W2 판정 1)
 const X_BOX = "5 5 14 14";
 /** 줄에서 위로 올라가며 검색 구역의 입력을 본다 — 그 구역(section) 안에서만. 다른 목록 · 머리글의 검색으로 가지 않는다 */
@@ -33,7 +34,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
     const isLink = Boolean(getRemoveHref);
     const clearText = clearLabel ?? copy.clear;
     // 초기화 — 「실행 취소」는 다음 조건을 걸거나 화면을 떠날 때까지(05 10-28)
-    const [cleared, setCleared] = useState(null);
+    const [cleared, setCleared] = useRenderState(null);
     const [hadItems, setHadItems] = useState(has);
     if (hadItems !== has) {
         setHadItems(has);

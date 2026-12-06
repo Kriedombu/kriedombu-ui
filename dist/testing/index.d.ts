@@ -32,6 +32,11 @@ export type RenderReport = {
     } | null;
     /** 자리 규칙을 어긴 곳 「부품 — 까닭」 */
     placement: string[];
+    /** 보이는 상위 이동 — 현재 위치(breadcrumb) 수 · 머리 상위 링크(page-parent) 수 */
+    upward: {
+        breadcrumb: number;
+        parent: number;
+    };
 };
 /** 그린 쪽을 잰다 — violations가 비면 통과 */
 export declare function checkRender(page: EvaluatePage, options?: RenderCheckOptions): Promise<RenderReport>;

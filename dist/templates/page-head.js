@@ -32,13 +32,13 @@ export function actionsOf({ primaryAction, secondaryActions, }) {
         : false;
     return (_jsxs(ButtonGroup, { isPending: pending, children: [secondaryActions.map((a) => actionOf(a, "outline")), primary] }));
 }
-/** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(뒤로 · 제목 · 상태 · 설명 · 번호 · 행동) */
+/** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동) */
 export function HeadSlot({ header, actions, }) {
     if (!header)
         return null;
     if (header.isHidden)
         return (_jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title }));
-    return (_jsx(PageHead, { title: header.title, description: header.description, meta: header.meta, back: header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
+    return (_jsx(PageHead, { title: header.title, description: header.description, meta: header.meta, parentLink: header.parentLink, back: header.parentLink ? undefined : header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
 }
 /** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 알림이 모두 false인 조각은 빈 자리 */
 function hasContent(node) {

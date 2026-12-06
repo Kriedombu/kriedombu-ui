@@ -16,6 +16,7 @@ import { domProps } from "../core/dom-props.js";
 import { BottomSheet } from "../overlay/BottomSheet.js";
 import { Drawer } from "../overlay/Drawer.js";
 import { CountBadge } from "../status/CountBadge.js";
+import { useRenderState } from "../core/render-state.js";
 export function FilterDrawer({ label, count = 0, placement = "right", resultLabel, isLoading = false, onReset, resetHref, onUndo, undoHref, replace = true, isOpen, defaultOpen, onOpenChange, isDisabled = false, children, ...rest }) {
     const copy = useCopy().filterDrawer;
     const ready = useReady();
@@ -23,7 +24,7 @@ export function FilterDrawer({ label, count = 0, placement = "right", resultLabe
     const n = Math.max(0, Math.floor(count) || 0);
     const isLink = Boolean(resetHref);
     // 초기화 — 다음 조건을 걸면(수가 다시 생기면) 「실행 취소」를 걷는다
-    const [cleared, setCleared] = useState(null);
+    const [cleared, setCleared] = useRenderState(null);
     const [had, setHad] = useState(n > 0);
     if (had !== n > 0) {
         setHad(n > 0);
