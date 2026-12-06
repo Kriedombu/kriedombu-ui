@@ -1,5 +1,5 @@
 // 7 CopyButton — 명세 10의 시험 줄 · UC-7
-import { SZ } from "../lib.mjs"
+import { SZ, WAIT_MS } from "../lib.mjs"
 
 /** 클립보드를 바꿔 끼운다 — ok: 됨 · area: API 막힘(execCommand만) · none: 둘 다 막힘 */
 const clip = (t, kind) =>
@@ -47,17 +47,6 @@ const until = async (t, id, want) => {
   for (let i = 0; i < 80 && (await text(t, id)) !== want; i++) await t.wait(25)
   t.eq(await text(t, id), want, "글")
 }
-/** 결과가 바뀐 때를 화면 안에서 적는다 */
-const clock = (t, id) =>
-  t.page.evaluate((i) => {
-    window.__at = []
-    const el = document.querySelector(`[data-testid="${i}"]`)
-    new MutationObserver(() =>
-      window.__at.push([el.dataset.result, performance.now()])
-    ).observe(el, { attributes: true, attributeFilter: ["data-result"] })
-  }, id)
-const both = (t) => t.page.waitForFunction(() => window.__at.length >= 2)
-
 export default {
   slug: "copy-button",
   tests: {
@@ -100,33 +89,29 @@ export default {
         t.eq(await t.$("@done").textContent(), "1", "onCopied")
         t.eq(await said(t), ["복사했습니다"], "읽기")
       },
+    // 되돌림 타이머(resetMs)는 쥔 시계로 — 부품은 같은 처리기에서 「복사했습니다」와 타이머를 함께 걸어 타이머가 첫 그림보다 먼저 돈다.
+    // 그림 본 때끼리의 사이를 실제 시간으로 재면 부하로 첫 그림이 늦을 때 1500보다 짧게 잡혔다(스팀덱 firefox 「사이 1479」 2026-12-06 · check:test-waits ㉕)
     "1500 뒤 평소로 · 그때는 읽지 않음": async (t) => {
       await clip(t, "ok")
-      await t.open()
+      await t.openHeld()
       await listen(t)
-      await clock(t, "copy")
       await t.$("@copy").click()
-      await both(t)
-      const at = await t.page.evaluate(() => window.__at)
-      t.eq(
-        at.map((x) => x[0]),
-        ["done", "idle"],
-        "차례"
-      )
-      t.ok(at[1][1] - at[0][1] >= 1480, `사이 ${at[1][1] - at[0][1]}`)
-      t.eq(await text(t, "copy"), "계좌 번호 복사", "평소")
+      await until(t, "copy", "복사했습니다")
+      await t.tick(1499)
+      t.eq(await text(t, "copy"), "복사했습니다", "1499 — 아직")
+      await t.tick(1)
+      await until(t, "copy", "계좌 번호 복사")
       t.eq((await said(t)).length, 1, "읽기")
     },
     "resetMs를 바꿈 · 앱의 글": async (t) => {
       await clip(t, "ok")
-      await t.open()
-      await clock(t, "short")
+      await t.openHeld()
       await t.$("@short").click()
-      await both(t)
-      const at = await t.page.evaluate(() => window.__at)
-      const gap = at[1][1] - at[0][1]
-      t.ok(gap >= 290 && gap < 1400, `사이 ${gap}`)
-      t.eq(await text(t, "short"), "짧게 보이기", "300 뒤")
+      await until(t, "short", "클립보드에 넣었습니다")
+      await t.tick(299)
+      t.eq(await text(t, "short"), "클립보드에 넣었습니다", "299 — 아직")
+      await t.tick(1)
+      await until(t, "short", "짧게 보이기")
       const ghosts = await t
         .$("@short")
         .locator(".kui-stable-ghost")
@@ -199,45 +184,34 @@ export default {
             get: () => ({ writeText: async () => {} }),
           })
         )
-        await clock(t, "copy")
         await t.$("@copy").click()
-        await both(t)
-        t.eq(
-          (await t.page.evaluate(() => window.__at)).map((x) => x[0]),
-          ["done", "idle"],
-          "됨 · 평소"
+        await until(t, "copy", "복사했습니다")
+        // 되돌림(1500)까지 — 조건으로(사이는 「1500 뒤 평소로」가 쥔 시계로 잰다)
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="copy"]').dataset.result ===
+            "idle",
+          null,
+          { timeout: WAIT_MS }
         )
         t.eq(await text(t, "copy"), "계좌 번호 복사", "평소 글")
       },
     "됨에서 다시 누르면 1500을 다시 세고 다시 읽음": async (t) => {
       await clip(t, "ok")
-      await t.open()
+      await t.openHeld()
       await listen(t)
-      await clock(t, "copy")
-      await t.page.evaluate(() => {
-        const el = document.querySelector('[data-testid="copy"]')
-        // 0.8초 뒤 다시 누른다(시험 도구의 늦음을 빼고)
-        new MutationObserver((_, o) => {
-          if (el.dataset.result !== "done") return
-          o.disconnect()
-          setTimeout(() => {
-            window.__again = performance.now()
-            el.click()
-          }, 800)
-        }).observe(el, { attributes: true, attributeFilter: ["data-result"] })
-      })
       await t.$("@copy").click()
-      await both(t)
-      const { at, again } = await t.page.evaluate(() => ({
-        at: window.__at,
-        again: window.__again,
-      }))
-      t.eq(
-        at.map((x) => x[0]),
-        ["done", "idle"],
-        "차례"
-      )
-      t.ok(at[1][1] - again >= 1480, `다시 셈 ${at[1][1] - again}`)
+      await until(t, "copy", "복사했습니다")
+      await t.tick(800)
+      await t.$("@copy").click()
+      await t.page.waitForFunction(() => window.__got.length === 2, null, {
+        timeout: WAIT_MS,
+      })
+      // 처음 누름에서 1500이 지나도(800 + 700) 그대로 — 다시 센다
+      await t.tick(1499)
+      t.eq(await text(t, "copy"), "복사했습니다", "다시 누른 뒤 1499 — 아직")
+      await t.tick(1)
+      await until(t, "copy", "계좌 번호 복사")
       t.eq(await said(t), ["복사했습니다", "복사했습니다"], "다시 읽음")
       t.eq(await got(t), ["012-345-678901", "012-345-678901"], "값")
     },

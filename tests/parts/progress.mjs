@@ -232,6 +232,32 @@ export default [
           // 스팀덱 리눅스 웹킷에서 막대가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
           await t.open()
           await watch(t)
+          // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15벌 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
+          await t.page.evaluate(() => {
+            window.__trace = []
+            let t0 = performance.now()
+            const at = () => Math.round(performance.now() - t0)
+            document.addEventListener(
+              "click",
+              () => (t0 = performance.now()),
+              true
+            )
+            addEventListener("popstate", () =>
+              window.__trace.push(["pop", at(), location.search])
+            )
+            let url = location.href
+            const here = document.querySelector('[data-testid="here"]')
+            new MutationObserver(() => {
+              if (location.href !== url)
+                window.__trace.push(["url", at(), location.search])
+              url = location.href
+              window.__trace.push(["here", at(), here.textContent])
+            }).observe(here, {
+              childList: true,
+              subtree: true,
+              characterData: true,
+            })
+          })
           await t.$("@slow").click()
           await t.page.evaluate(
             () =>
@@ -246,10 +272,25 @@ export default [
           )
           // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
           await barIs(t, "detached")
-          t.eq(await t.$("@here").textContent(), "처음", "돌아옴")
+          // 막대는 주소가 바뀐 그림에서 떨어지고 뒤로 가기는 그 뒤에 닿는다(파이어폭스는 history.back이 비동기 — 관찰 3012 → 3022ms) — 돌아옴은 조건으로
+          await t.page.waitForFunction(
+            () =>
+              document.querySelector('[data-testid="here"]').textContent ===
+              "처음",
+            null,
+            { timeout: WAIT_MS }
+          )
           const l = await log(t)
           t.eq(l.map((x) => x[0]).at(-1), "off", "마지막은 꺼짐")
-          t.ok(l.at(-1)[1] < 10_000, `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)`)
+          const late = l.at(-1)[1] >= 10_000
+          if (late)
+            console.log(
+              `관찰 progress 뒤로 — 막대 ${JSON.stringify(l)} · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}`
+            )
+          t.ok(
+            !late,
+            `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)${late ? ` · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}` : ""}`
+          )
         },
       "뒤로 가기 — 막대가 돌지도 남지도 않음": async (t) => {
         await t.open()

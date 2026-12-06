@@ -74,7 +74,14 @@
 //      근거: Playwright — iframe은 그 안 내용을 다시 재며 기다린다(locator 자동 기다림 · web-first assertion)
 //   ㉔ (쪽 열기 직후 — 크기 감시 전) tests/lib.mjs tools의 open과 openReady는 붙은 뒤 resizeSettled까지 기다린다. 부품이 observeSize로 잰 폭을
 //      상태에 넣어 다시 그리는 값(SplitPane aria-valuemin · max 등)은 첫 잼 뒤 React 일감에서 나와, 붙은 직후 한 번 읽으면 재기 전 기본값(0 · 100)을 읽는다
-//      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 2026-12-06)
+//      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 2026-12-06).
+//      그 기다림은 { moving: "skip" }(sizeSettledInPage가 제 몸에 도는 움직임 — getAnimations · playState "running" — 이 있는 요소의 알림을 뺌)로 —
+//      움직임까지 세면 처음 그림을 늦춰 재는 시험(meter 차오름 60초)이 열기에서 30초 상한에 걸렸다(스팀덱 firefox · webkit · 맥 chromium 2026-12-06)
+//   ㉕ (그림 본 때끼리의 사이) tests/lib.mjs 밖 MutationObserver 콜백이 시각(performance.now · Date.now)을 그대로 줄에 쌓음(.push) —
+//      사이의 두 끝이 모두 「바뀐 그림이 붙은 때」라, 앱이 같은 처리기에서 상태와 타이머를 함께 걸면(CopyButton setResult("done") · setTimeout 1500)
+//      타이머는 첫 그림보다 먼저 돈다. 부하로 첫 그림이 늦으면 사이가 타이머보다 짧게 잡혔다(스팀덱 firefox copy-button 「사이 1479」 2026-12-06).
+//      앱 타이머의 앞 · 뒤는 쥔 시계(t.openHeld · t.tick — ⑨)로. 시작을 사건(누름 · 포인터)에서 찍고 콜백은 그 시작에서 뺀 값(performance.now() - t0)이나
+//      끝 하나(??=)만 적는 꼴은 괜찮다. 근거: Playwright Clock(https://playwright.dev/docs/clock)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -843,6 +850,24 @@ for (const file of gotoFiles) {
       bad.push(
         `${path.relative(process.cwd(), LIB)} ㉔ ${name}가 붙은 뒤 resizeSettled를 기다리지 않는다 — 크기 감시가 잰 값(첫 잼의 다시 그림)을 재기 전 기본값으로 읽는다`
       )
+    else if (
+      !/resizeSettled\(page[^)]*\{ moving: "skip" \}\)/.test(
+        body.replace(/\/\/.*$/gm, "")
+      )
+    )
+      bad.push(
+        `${path.relative(process.cwd(), LIB)} ㉔ ${name}의 resizeSettled가 { moving: "skip" } 없이 움직임까지 센다 — 처음 그림을 늦춰 재는 시험(meter 차오름)이 열기에서 막힌다`
+      )
+  const settledBody =
+    lib.match(/export function sizeSettledInPage\([\s\S]*?\n\}/)?.[0] ?? ""
+  if (
+    !/o\.moving !== "skip"/.test(settledBody) ||
+    !/getAnimations\(\)/.test(settledBody) ||
+    !/playState === "running"/.test(settledBody)
+  )
+    bad.push(
+      `${path.relative(process.cwd(), LIB)} ㉔ sizeSettledInPage가 moving "skip"에서 움직이는 요소(getAnimations · playState running)를 빼지 않는다`
+    )
   // ㉓ 같은 출처 iframe 안쪽도 — 바깥만 보면 iframe 안 하이드레이션 전에 읽는다(머리글 ㉓)
   if (
     !rh.includes('iframe[src^="/"]') ||
@@ -994,6 +1019,27 @@ const typeCalls = files.reduce(
   0
 )
 
+// ㉕ 그림 본 때끼리의 사이 — MutationObserver 콜백이 시각을 그대로 줄에 쌓음(머리글 ㉕)
+const observedTimes = []
+for (const f of files) {
+  if (path.resolve(f) === LIB) continue
+  const src = readFileSync(f, "utf8")
+  for (const m of src.matchAll(/new MutationObserver\(/g)) {
+    let i = m.index + m[0].length
+    for (let depth = 1; i < src.length && depth > 0; i++)
+      depth += src[i] === "(" ? 1 : src[i] === ")" ? -1 : 0
+    const cb = src.slice(m.index, i).replace(/\/\/.*$/gm, "")
+    if (/\.push\(/.test(cb) && /(performance|Date)\.now\(\)(?!\s*-)/.test(cb))
+      observedTimes.push(
+        `${path.relative(process.cwd(), f)}:${src.slice(0, m.index).split("\n").length}`
+      )
+  }
+}
+for (const at of observedTimes)
+  bad.push(
+    `${at} ㉕ MutationObserver 콜백이 그림을 본 시각을 그대로 줄에 쌓는다 — 그 사이는 앱 타이머보다 짧게 잡힐 수 있다(타이머는 첫 그림보다 먼저 돎). 앱 타이머는 쥔 시계(t.openHeld · t.tick)로`
+  )
+
 // ⑨ 톱니 — 파일마다 쉼 수 · 판정 표의 시계 없는 쉼 · 연타 · 두번 줄 수가 기준보다 늘지 않음
 const BASELINE = path.resolve(
   import.meta.dirname,
@@ -1049,5 +1095,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

@@ -562,8 +562,8 @@ export async function openReady(
   if (res && res.status() >= 400) await wait.catch(() => {})
   else {
     await wait
-    // 크기 감시가 첫 잼으로 건 다시 그림까지(tools open과 같음 · check:test-waits ㉔)
-    await resizeSettled(page, timeout)
+    // 크기 감시가 첫 잼으로 건 다시 그림까지 · 움직임은 세지 않음(tools open과 같음 · check:test-waits ㉔)
+    await resizeSettled(page, timeout, { moving: "skip" })
   }
   return res
 }
@@ -573,6 +573,10 @@ export async function openReady(
  * (2026-12-04 스팀덱 webkit screen-7 상태 warn — 320에서 차트 svg가 아직 앞 폭 331). 바퀴마다 ① 내 MessageChannel 일감 하나(부품 알림이 건
  * React 일감 뒤 — 같은 일감 줄은 먼저 건 것이 먼저) ② 그림 틀 둘(그 그림의 크기 바뀜이 내 관찰자에 닿음)을 돌고, 한 바퀴 동안 크기 알림이 없으면 끝.
  * 관찰자는 문서 · [data-slot] · svg(만든 차례로 알림 — 부품의 관찰자가 먼저 돎). 시각을 세지 않는다(상한 o.timeout에서 이름 있는 빨강)
+ * o.moving === "skip"(쪽 열기): 제 몸에 도는 움직임(CSS 전환 · 키프레임 · Web Animations — getAnimations()의 playState "running")이 있는 요소의
+ * 크기 알림은 세지 않는다. 그 바뀜은 크기 감시가 건 다시 그림이 아니라 움직임이다 — 열기가 움직임 끝까지 기다리면 처음 그림을 늦춰 재는 시험
+ * (meter 「처음 그림은 0에서 차오르는 중」 — 차오름 60초)이 30초 상한에 걸렸다(스팀덱 firefox · webkit 2026-12-06 · check:test-waits ㉔).
+ * 폭 바꾸기(setViewport · guardPage)는 모두 센다. 근거: MDN Element.getAnimations · Animation.playState
  */
 export function sizeSettledInPage(o) {
   const B = globalThis.__pwClock?.builtins
@@ -580,8 +584,11 @@ export function sizeSettledInPage(o) {
   const now = () => (B?.Date ?? Date).now()
   const end = now() + o.timeout
   let changed = 0
+  const counts = (e) =>
+    o.moving !== "skip" ||
+    !e.target.getAnimations().some((a) => a.playState === "running")
   const ro = new ResizeObserver((es) => {
-    changed += es.length
+    changed += es.filter(counts).length
   })
   for (const el of [
     document.documentElement,
@@ -616,9 +623,9 @@ export function sizeSettledInPage(o) {
     }
   })()
 }
-/** 폭을 바꾼 뒤 크기가 멈출 때까지(sizeSettledInPage) */
-export const resizeSettled = (page, timeout = WAIT_MS) =>
-  page.evaluate(sizeSettledInPage, { timeout })
+/** 폭을 바꾼 뒤 크기가 멈출 때까지(sizeSettledInPage) — 쪽 열기는 { moving: "skip" } */
+export const resizeSettled = (page, timeout = WAIT_MS, { moving } = {}) =>
+  page.evaluate(sizeSettledInPage, { timeout, moving })
 /** 폭을 바꾸고 크기가 멈출 때까지 — 시험기(scripts)의 쪽은 이것으로(check:test-waits ⑲). 시험의 t.page는 guardPage가 감쌌다 */
 export async function setViewport(page, size) {
   await page.setViewportSize(size)
@@ -930,8 +937,9 @@ export function tools({ page, engine, base, slug, path }) {
     // 붙은 뒤(하이드레이션의 커밋 · 효과까지) — 시험마다 같은 자리에서 시작한다
     await hydratedPage(page)
     // 크기 감시(observeSize)가 첫 잼으로 건 다시 그림까지 — 잰 폭에서 나온 값(SplitPane aria-valuemin · max 등)을 붙은 직후 한 번 읽으면
-    // 느린 기계에서 재기 전 기본값을 읽는다(split-pane UC-94-09 「범위」 webkit · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 · 2026-12-06 · check:test-waits ㉔)
-    await resizeSettled(page)
+    // 느린 기계에서 재기 전 기본값을 읽는다(split-pane UC-94-09 「범위」 webkit · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 · 2026-12-06 · check:test-waits ㉔).
+    // 움직임(처음 그림의 차오름 등)은 세지 않는다 — 열기가 움직임 끝을 기다리면 처음 그림을 늦춰 재는 시험이 막힌다(meter · ㉔)
+    await resizeSettled(page, WAIT_MS, { moving: "skip" })
   }
   const css = (s) => (s.startsWith("@") ? `[data-testid="${s.slice(1)}"]` : s)
   const $ = (s) => page.locator(css(s)).first()
