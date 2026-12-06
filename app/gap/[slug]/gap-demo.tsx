@@ -24,6 +24,11 @@ const DEMOS = {
   g5: G5,
   g6: G6,
   g7: G7,
+  g8: G8,
+  g9: G9,
+  g10: G10,
+  g11: G11,
+  g12: G12,
 } satisfies Record<GapSlug, (p: { q: GapQuery }) => React.ReactNode>
 
 export function GapDemo({ slug, q }: { slug: GapSlug; q: GapQuery }) {
