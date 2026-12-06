@@ -1,0 +1,354 @@
+/* 빈틈 G6 판정 쪽(결정 160 ③)의 이음 — Banner block 후보 · D-L3 옆칸 판을 지금 부품으로 늘어놓는 자리. 판정 뒤 Banner · card.css로 옮기며 걷는다 */
+
+/* 판 — 값은 .kui-banner와 같다(안쪽 --kui-card-p · 모서리 --kui-card-r · 사이 --kui-space-1). 바탕만 tone에 따라(항목 4) */
+.demo-gap-g6-box {
+  container: demo-gap-g6 / inline-size;
+  min-width: 0;
+}
+.demo-gap-g6-banner {
+  --demo-g6-bg: var(--sel);
+  --demo-g6-fg: var(--foreground);
+  --demo-g6-eyebrow: var(--muted);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--kui-gut);
+  row-gap: var(--kui-k);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--kui-card-p);
+  border-radius: var(--kui-card-r);
+  background: var(--demo-g6-bg);
+  color: var(--demo-g6-fg);
+  overflow-wrap: anywhere;
+}
+.demo-gap-g6-banner[data-tone="action"] {
+  --demo-g6-bg: var(--action);
+  --demo-g6-fg: var(--action-foreground);
+  --demo-g6-eyebrow: var(--action-foreground);
+}
+.demo-gap-g6-banner[data-tone="dark"] {
+  --demo-g6-bg: var(--surface);
+}
+@media (forced-colors: active) {
+  .demo-gap-g6-banner {
+    border: 1px solid CanvasText;
+  }
+}
+.demo-gap-g6-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-space-1);
+  min-width: 0;
+}
+
+/* 표지 글(항목 3) — 글 꼴은 LinkCard eyebrow 값(--kui-x · 흐린 색) · 꼬리표는 Tag 그대로 */
+.demo-gap-g6-eyebrow {
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--demo-g6-eyebrow);
+}
+.demo-gap-g6-tag {
+  display: flex;
+}
+
+/* 제목(항목 11 — G5와 함께) · 글 */
+.demo-gap-g6-title {
+  margin: 0;
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+  font-weight: var(--kui-weight-strong);
+}
+.demo-gap-g6-banner[data-title="t"] .demo-gap-g6-title {
+  font-size: var(--kui-t);
+  line-height: var(--kui-t-lh);
+}
+/* 큰 표시 단계 — G5 후보 가의 값(Radix 8 · 35/40). 토큰이 없어 판정 그림에만 날 값 */
+.demo-gap-g6-banner[data-title="d"] .demo-gap-g6-title {
+  font-size: 35px;
+  line-height: 40px;
+}
+.demo-gap-g6-text {
+  margin: 0;
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
+}
+/* 행동(항목 2) — 글과 단추 사이(근거 없음 — 그림용 값) */
+.demo-gap-g6-actions {
+  margin-top: var(--kui-space-3);
+}
+
+/* 판 최소 높이(항목 12 — G4와 함께) — 잎 D-L1 22rem */
+.demo-gap-g6-banner[data-minh] {
+  min-height: 22rem;
+}
+
+/* 늘린 제목 링크 + 안쪽 단추(항목 2 (3) — Inclusive Components Cards) */
+.demo-gap-g6-banner[data-stretch] .demo-gap-g6-stretch {
+  color: inherit;
+  text-decoration: none;
+}
+.demo-gap-g6-banner[data-stretch] .demo-gap-g6-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--kui-card-r);
+}
+.demo-gap-g6-banner[data-stretch] .demo-gap-g6-stretch:focus-visible {
+  outline: none;
+}
+.demo-gap-g6-banner[data-stretch] .demo-gap-g6-stretch:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .demo-gap-g6-banner[data-stretch]:hover .demo-gap-g6-stretch {
+    text-decoration: underline;
+    text-underline-offset: var(--kui-space-1);
+  }
+}
+.demo-gap-g6-banner[data-stretch] .demo-gap-g6-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* 그림 자리(항목 5) — end 끝 칸(글 3 : 그림 2) · overhang 바탕을 88%로 좁히고 그림 칸이 그 끝을 넘음 · bleed 그 쪽 안쪽 여백 0(Radix Inset) */
+.demo-gap-g6-banner:is(
+  [data-media="end"],
+  [data-media="overhang"],
+  [data-media="bleed"]
+) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.demo-gap-g6-media {
+  min-width: 0;
+}
+.demo-gap-g6-banner[data-media="overhang"] {
+  padding-inline-end: 0;
+  background: none;
+}
+.demo-gap-g6-bg {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 88%;
+  border-radius: var(--kui-card-r);
+  background: var(--demo-g6-bg);
+}
+.demo-gap-g6-banner[data-media="overhang"] > :not(.demo-gap-g6-bg) {
+  position: relative;
+}
+.demo-gap-g6-banner[data-media="bleed"] {
+  align-items: stretch;
+}
+.demo-gap-g6-banner[data-media="bleed"] .demo-gap-g6-body {
+  justify-content: center;
+}
+.demo-gap-g6-media[data-media="bleed"] {
+  min-height: 12rem;
+  margin-block: calc(-1 * var(--kui-card-p));
+  margin-inline-end: calc(-1 * var(--kui-card-p));
+  overflow: hidden;
+  border-start-end-radius: var(--kui-card-r);
+  border-end-end-radius: var(--kui-card-r);
+}
+
+/* 좁은 폭 그림(항목 6) — 판 칸 640 아래: stack 그림을 글 위 한 열로 · hide 그림 칸을 숨김 */
+@container demo-gap-g6 (max-width: 640px) {
+  .demo-gap-g6-banner:is(
+    [data-media="end"],
+    [data-media="overhang"],
+    [data-media="bleed"]
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-gap-g6-banner[data-narrow="hide"] .demo-gap-g6-media {
+    display: none;
+  }
+  .demo-gap-g6-banner[data-narrow="stack"] .demo-gap-g6-media {
+    order: -1;
+  }
+  .demo-gap-g6-banner[data-media="overhang"] {
+    padding-inline-end: var(--kui-card-p);
+  }
+  .demo-gap-g6-bg {
+    width: 100%;
+  }
+  .demo-gap-g6-media[data-media="bleed"] {
+    min-height: 10rem;
+    margin: calc(-1 * var(--kui-card-p)) calc(-1 * var(--kui-card-p)) 0;
+    border-radius: var(--kui-card-r) var(--kui-card-r) 0 0;
+  }
+}
+
+/* 잎 D-L1 흉내(항목 7 (2)) — 판 88% · 글 오른쪽 여백 44% · 비스듬히 자름 + 슬라이드 밖 감싸개에 띄운 그림 하나(768 아래 숨김) */
+.demo-gap-g6-shared {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 768px) {
+  .demo-gap-g6-banner[data-shared] {
+    width: 88%;
+    padding-inline-end: 44%;
+    clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+  }
+}
+.demo-gap-g6-art {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 42%;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .demo-gap-g6-art {
+    display: grid;
+  }
+}
+.demo-gap-g6-art-circle {
+  position: absolute;
+  width: 15rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.demo-gap-g6-covers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 7rem);
+  align-items: center;
+}
+.demo-gap-g6-cover:nth-child(1) {
+  transform: rotate(-12deg) translateX(4rem);
+}
+.demo-gap-g6-cover:nth-child(2) {
+  z-index: 1;
+}
+.demo-gap-g6-cover:nth-child(3) {
+  transform: rotate(12deg) translateX(-4rem);
+}
+
+/* 항목 1 그림의 설명 줄 */
+.demo-gap-g6-cap {
+  margin: 0;
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+}
+
+/* D-L3 옆칸 판(항목 8-10) — 본문 + 옆칸 320(DetailPage 옆칸 값 · 폭은 G7) · 1024 아래 한 열 */
+.demo-gap-g6-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kui-gut);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .demo-gap-g6-split {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+.demo-gap-g6-side {
+  min-width: 0;
+}
+.demo-gap-g6-sub {
+  margin: 0;
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
+  font-weight: var(--kui-weight-strong);
+}
+
+/* 프로필 머리(항목 8) — person 왼쪽 Person · round 가운데 큰 동그란 얼굴 80 + 판 바탕 고리(Tabler avatar-cover · 잎 D-L3) */
+.demo-gap-g6-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  min-width: 0;
+}
+.demo-gap-g6-head[data-head="round"] {
+  align-items: center;
+  gap: var(--kui-space-1);
+  text-align: center;
+}
+.demo-gap-g6-head[data-head="round"] > :last-child {
+  margin-top: var(--kui-space-3);
+}
+.demo-gap-g6-face {
+  display: inline-flex;
+  width: calc(var(--kui-space-7) * 2);
+  height: calc(var(--kui-space-7) * 2);
+  margin-bottom: var(--kui-space-2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--surface);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(항목 8 (2)) — Avatar는 40 · 모서리 8뿐이라 큰 동그란 얼굴을 그림으로 보이려고 키운다 · 판정 뒤 걷는다 */
+.demo-gap-g6-face [data-slot="avatar"] {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: var(--kui-t);
+}
+.demo-gap-g6-name {
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+  font-weight: var(--kui-weight-strong);
+}
+.demo-gap-g6-grade {
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+}
+
+/* 내 현황 두 줄 */
+.demo-gap-g6-stats {
+  display: grid;
+  gap: var(--kui-space-2);
+  margin: 0;
+}
+.demo-gap-g6-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--kui-k);
+}
+.demo-gap-g6-stats dt {
+  color: var(--muted);
+}
+.demo-gap-g6-stats dd {
+  margin: 0;
+  font-weight: var(--kui-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 종료 임박(항목 9) — 걸침이면 칸 위에 24 자리를 두고 그림 칸을 카드 위 끝 너머로 올림(잎 D-L3 -top-6) */
+.demo-gap-g6-due {
+  display: grid;
+  gap: var(--kui-k);
+}
+.demo-gap-g6-due[data-overlap] {
+  margin-top: var(--kui-space-5);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(항목 9 (2)) — LinkCard 가로 그림 칸은 안쪽 여백 안뿐이라 위로 걸친 표지를 그림으로 보이려고 올린다 · 판정 뒤 걷는다 */
+.demo-gap-g6-due[data-overlap] .kui-link-card-media {
+  margin-top: calc(-1 * (var(--kui-card-p) + var(--kui-space-5)));
+}
+
+/* 판 안 판(항목 10 (3) — 잎 D-L3 지금 꼴): 옅은 판 안 흰 칸 */
+.demo-gap-g6-outer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--kui-card-p);
+  border-radius: var(--kui-card-r);
+  background: var(--panel);
+}
+.demo-gap-g6-inner {
+  padding: var(--kui-card-p);
+  border-radius: var(--kui-card-r);
+  background: var(--surface);
+}
