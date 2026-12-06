@@ -206,7 +206,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 
 ### 15. Claude Code 훅 — 편집 뒤 린트 · 끝낼 때 검사(.claude/settings.json)
 
-패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths · 로그인 뒤 화면이면 render.setup: 준비 모듈)에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다. 프로젝트 폴더와 고친 파일의 경로는 훅이 디스크 표기로 바꿔 씁니다 — 맥 한글 폴더(디스크 NFD · Claude Code가 넘기는 NFC)에서도 앱이 따로 맞추지 않고 아래 설정 그대로 씁니다. next build가 실패하면 전체 출력 파일의 경로를 함께 알립니다.
+패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths · 로그인 뒤 화면이면 render.setup: 준비 모듈 · 검토 · 시험 빌드에서만 로그인을 열면 render.env: 훅이 띄우는 next build · next start에 넘길 환경 — 예 { "NEXT_PUBLIC_REVIEW": "1" })에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다. 프로젝트 폴더와 고친 파일의 경로는 훅이 디스크 표기로 바꿔 씁니다 — 맥 한글 폴더(디스크 NFD · Claude Code가 넘기는 NFC)에서도 앱이 따로 맞추지 않고 아래 설정 그대로 씁니다. next build가 실패하면 전체 출력 파일의 경로를 함께 알립니다.
 
 ```json
 {

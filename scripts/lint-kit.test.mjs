@@ -489,6 +489,82 @@ test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 �
   }
 })
 
+// 가짜 next — build는 받은 KUI_T_MODE를 built.txt에 적고, start는 -p 포트에 그 값을 그린 쪽을 띄운다(결정 159 · 훅이 넘긴 환경을 본다)
+const FAKE_NEXT = `const fs = require("fs"), http = require("http"), path = require("path")
+const [cmd, ...a] = process.argv.slice(2)
+const mode = String(process.env.KUI_T_MODE)
+if (cmd === "build") fs.writeFileSync(path.join(process.cwd(), "built.txt"), mode)
+else if (cmd === "start")
+  http
+    .createServer((q, r) => r.end("<!doctype html><title>t</title><main><p>" + mode + "</p></main>"))
+    .listen(Number(a[a.indexOf("-p") + 1]), "127.0.0.1")
+`
+/** 가짜 next를 쓰는 임시 앱 — playwright는 레포 것을 잇는다(render가 앱의 playwright를 씀) */
+function fakeNextApp(render) {
+  const dir = tmpApp(render)
+  const nm = path.join(dir, "node_modules")
+  mkdirSync(path.join(nm, "next/dist/bin"), { recursive: true })
+  writeFileSync(
+    path.join(nm, "next/package.json"),
+    '{"name":"next","version":"0.0.0-kui"}'
+  )
+  writeFileSync(path.join(nm, "next/dist/bin/next"), FAKE_NEXT)
+  for (const p of ["playwright", "playwright-core"])
+    symlinkSync(path.join(ROOT, "node_modules", p), path.join(nm, p))
+  // 검토 모드에서만 로그인하는 앱의 준비 모듈 흉내(어드민 scripts/render-login.mjs)
+  writeFileSync(
+    path.join(dir, "login.mjs"),
+    'export default async (page, { baseURL }) => { const t = await (await page.request.get(baseURL)).text(); if (!t.includes("review")) throw new Error("검토 모드가 아닌 서버") }\n'
+  )
+  return dir
+}
+
+test("④ hook stop · appServer — render.env를 훅이 띄우는 next build · next start에 함께 넘김 · 꼴이 틀리면 막음(결정 159 · 어드민 D11)", async () => {
+  const dirs = []
+  try {
+    // 직접 — 빌드와 시작이 같은 환경을 받는다
+    const a = fakeNextApp({ paths: ["/"] })
+    dirs.push(a)
+    const s = await appServer(a, { env: { KUI_T_MODE: "review" } })
+    try {
+      assert.ok(s.base, s.error)
+      assert.match(s.how, /환경 KUI_T_MODE=review/)
+      assert.equal(readFileSync(path.join(a, "built.txt"), "utf8"), "review")
+      assert.match(await (await fetch(s.base)).text(), /<p>review<\/p>/)
+    } finally {
+      await s.stop?.()
+    }
+    // 훅 — env 없이는 준비 모듈이 로그인하지 못해 재지 못함(어드민이 겪은 것) · env를 적으면 0
+    const plain = fakeNextApp({ paths: ["/"], setup: "login.mjs" })
+    const review = fakeNextApp({
+      paths: ["/"],
+      setup: "login.mjs",
+      env: { KUI_T_MODE: "review" },
+    })
+    const wrong = fakeNextApp({ paths: ["/"], env: { KUI_T_MODE: 1 } })
+    dirs.push(plain, review, wrong)
+    const rp = await stopIn(plain)
+    assert.equal(rp.status, 2, rp.stdout)
+    assert.match(rp.stderr, /render를 재지 못했습니다: .*검토 모드가 아닌 서버/)
+    const rr = await stopIn(review)
+    // 준비가 로그인하고 쪽을 잼(가짜 앱이라 글꼴 등 조립 검사는 걸림 — 여기서 보는 것은 「재지 못함」이 없는지)
+    assert.doesNotMatch(rr.stderr, /재지 못했습니다/, rr.stderr)
+    assert.match(rr.stderr, /http:\/\/127\.0\.0\.1:\d+\/ — /, rr.stderr)
+    assert.match(
+      rr.stdout,
+      /render — next build · next start\(\d+\) · 환경 KUI_T_MODE=review/
+    )
+    const rw = await stopIn(wrong)
+    assert.equal(rw.status, 2, rw.stdout)
+    assert.match(
+      rw.stderr,
+      /render\.env는 \{ 이름: "글" \} 꼴이어야 합니다 — KUI_T_MODE/
+    )
+  } finally {
+    for (const d of dirs) rmSync(d, { recursive: true, force: true })
+  }
+})
+
 /** 로그인 쿠키가 있어야 주 단추 셋이 나오는 작은 서버(로그인 뒤 화면 흉내) */
 async function loginServer() {
   const srv = http.createServer((req, res) => {
