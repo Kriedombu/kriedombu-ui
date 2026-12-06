@@ -3,10 +3,25 @@
 import { G1 } from "./g1"
 import { G14 } from "./g14"
 import { G2 } from "./g2"
+import { G3 } from "./g3"
+import { G4 } from "./g4"
+import { G5 } from "./g5"
+import { G6 } from "./g6"
+import { G7 } from "./g7"
 import type { GapQuery, GapSlug } from "./slugs"
 
+const DEMOS = {
+  g1: G1,
+  g2: G2,
+  g14: G14,
+  g3: G3,
+  g4: G4,
+  g5: G5,
+  g6: G6,
+  g7: G7,
+} satisfies Record<GapSlug, (p: { q: GapQuery }) => React.ReactNode>
+
 export function GapDemo({ slug, q }: { slug: GapSlug; q: GapQuery }) {
-  if (slug === "g1") return <G1 q={q} />
-  if (slug === "g2") return <G2 q={q} />
-  return <G14 q={q} />
+  const Demo = DEMOS[slug]
+  return <Demo q={q} />
 }
