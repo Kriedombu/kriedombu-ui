@@ -1,0 +1,155 @@
+/* 빈틈 G 판정 쪽(결정 160 ③)의 이음 — 후보 모양을 지금 부품으로 늘어놓는 자리. 부품 모양이 아니다(판정 뒤 틀에 넣으며 걷는다) */
+
+/* G1 — 로고 줄은 SiteFrame 로고와 같은 값(14/20 · 600 · 고리↔글 12 — W2 판정 7) */
+.demo-gap-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kui-space-3);
+  min-height: var(--kui-c-h);
+  margin-inline-end: var(--kui-gut);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--kui-weight-strong);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.demo-gap-grow {
+  flex: 1 1 0%;
+}
+.demo-gap-search {
+  width: 16rem;
+}
+.demo-gap-drawer-search {
+  padding: var(--kui-k) var(--kui-gut);
+}
+.demo-gap-account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kui-space-2);
+}
+.demo-gap-foot {
+  display: grid;
+  gap: var(--kui-k);
+}
+.demo-gap-foot p {
+  margin: 0;
+}
+.demo-gap-foot-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kui-space-3);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--kui-weight-strong);
+}
+.demo-gap-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--kui-k) var(--kui-gut);
+  margin-block-end: var(--kui-k);
+}
+.demo-gap-groups h2 {
+  margin: 0 0 var(--kui-space-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--kui-weight-strong);
+}
+.demo-gap-groups ul {
+  display: grid;
+  gap: var(--kui-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-gap-sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--kui-z-header);
+}
+.demo-gap-filler {
+  display: grid;
+  gap: var(--kui-k);
+}
+
+/* G2 — 어드민 셸 자리(AdminFrame과 같은 값 — templates.css .kui-admin-*) */
+.demo-gap-admin {
+  display: flex;
+  min-width: 0;
+  min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+  background: var(--page, var(--background));
+}
+.demo-gap-admin-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-self: flex-start;
+  height: var(--kui-screen-h);
+}
+.demo-gap-admin-body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-width: 0;
+}
+.demo-gap-admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--kui-z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--kui-k);
+  min-width: 0;
+  height: calc(var(--kui-c-h) + var(--kui-gut) + var(--kui-k));
+  padding-inline: var(--kui-gut);
+  border-bottom: 1px solid var(--chrome-line);
+  background: var(--background);
+}
+.demo-gap-admin-crumbs {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+.demo-gap-admin-main {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* G14 — 후보 가(시스템이 스스로 뺌)를 흉내: 아래 막대의 쉬는 높이(--demo-gap-bottom — 쪽이 잰다)를 화면 높이에서 빼고 문서 끝 여백을 html 한 곳에(WCAG C43) */
+/* kui-allow overrides: 판정 쪽 후보 흉내 — 판정 뒤 tokens.css · base.css로 옮기며 걷는다 */
+html.demo-gap-sub {
+  --kui-screen-h: calc(100dvh - var(--demo-gap-bottom, 0px));
+  padding-bottom: var(--demo-gap-bottom, 0px);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내 — 가에서는 막대 자리 div를 걷는다 */
+html.demo-gap-sub [data-slot="sticky-bar-space"] {
+  display: none;
+}
+/* 후보 나(틀 안 아래 칸) 흉내 — 본문 칸 맨 아래에 붙는다 */
+.demo-gap-slot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+}
+/* 앱의 검토 막대(어드민 review-bar-client — 아래 고정 40) 흉내 */
+.demo-gap-review {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--kui-k);
+  height: 40px;
+  padding-inline: var(--kui-gut);
+  border-top: 1px solid var(--chrome-line);
+  background: var(--background);
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내 — 막대 둘을 합으로 쌓으면 저장 막대가 검토 막대 위로 */
+html.demo-gap-stack [data-slot="sticky-bar"] {
+  translate: 0 -40px;
+}
