@@ -201,25 +201,11 @@
     padding: var(--kui-k) var(--kui-gut);
     border-bottom: 1px solid var(--border);
   }
-  /* 뒤로 — 같은 줄 맨 앞(앱 바 꼴 · 규칙 4.7 「뒤로 자리」). 틀 폭 480 이상은 화살표 + 글, 좁으면 화살표만(풍선 · 이름은 글 그대로).
+  /* 뒤로 — 같은 줄 맨 앞(앱 바 꼴 · 규칙 4.7 「뒤로 자리」) · 아이콘 단추 하나(결정 156). 제목과 사이는 줄 간격 --kui-k(12 · 여유 16).
      단추 상자가 위 줄 시작 끝선(--kui-gut)에서 시작 — 당기지 않음(83 PageHead와 같음 · 결정 146) */
   .kui-doc-back {
     display: inline-flex;
     flex: none;
-  }
-  .kui-doc-back-wide {
-    display: inline-flex;
-  }
-  .kui-doc-back-narrow {
-    display: none;
-  }
-  @container kui-page (width < 480px) {
-    .kui-doc-back-wide {
-      display: none;
-    }
-    .kui-doc-back-narrow {
-      display: inline-flex;
-    }
   }
   .kui-doc-title {
     flex: 1 1 var(--kui-space-9);

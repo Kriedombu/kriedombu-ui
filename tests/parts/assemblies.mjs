@@ -160,7 +160,7 @@ export default [
   {
     slug: "stats-toolbar",
     tests: {
-      "단위 링크 — 지금 단위 sel + sel-border + 600 · aria-current · 바꾸면 기간이 첫 값(주소에서 뺌) · 폭 변화 0(UC-통계r-01 · 02)":
+      "단위 링크 — 지금 단위 accent-soft + accent + 600 · aria-current · 바꾸면 기간이 첫 값(주소에서 뺌) · 폭 변화 0(UC-통계r-01 · 02)":
         async (t) => {
           await t.open({ period: "30" })
           const units = '[data-testid="units"]'
@@ -372,7 +372,7 @@ export default [
             "시작 토스트 한 번"
           )
         },
-      "높이 32(세 밀도) · 360에서 감기고 넘침 0(UC-통계r-08 · 05 30-39)":
+      "높이 — 단추 32 · 단위 칩 24(세 밀도 · 37 칩이 정렬 32 옆에 서는 것과 같음 · 결정 155) · 360에서 감기고 넘침 0(UC-통계r-08 · 05 30-39)":
         async (t) => {
           for (const d of ["compact", "regular", "roomy"]) {
             await t.open({ density: d })
@@ -388,7 +388,7 @@ export default [
             )
             t.eq(
               Math.round((await t.rect('[data-testid="units"] a')).h),
-              32,
+              24,
               `${d} 단위`
             )
           }

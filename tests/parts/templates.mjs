@@ -62,7 +62,7 @@ const box = (t, sel) =>
       return { x: r.x, y: r.y, w: r.width, h: r.height }
     })
 // 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 꼴과 자리 — box = 단추 상자 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) ·
-//   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (꺾쇠 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음 · 147부터 문서 틀 앱 바만)
+//   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (첫 path 기하 왼쪽 − 선 굵기 절반) × (그림 폭 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음 · 147부터 문서 틀 앱 바만)
 const backAt = (t, sel) =>
   t.page
     .locator(sel)
@@ -591,39 +591,34 @@ const documentPage = {
           })
         t.ok(title, "긴 제목 한 줄")
       },
-    "document-page 뒤로 — 앱 바 꼴: 같은 줄 맨 앞 · 틀 480 이상은 화살표 + 글, 좁으면 화살표만(이름 · 풍선 그대로) · 단추 상자는 시작 끝선 · 당기지 않음(결정 139 · 146)":
+    "document-page 뒤로 — 앱 바 꼴: 같은 줄 맨 앞 · 폭과 상관없이 왼쪽 화살표만(이름 · 풍선은 상위 화면 이름) · 단추 상자는 시작 끝선 · 당기지 않음(결정 146 · 156)":
       async (t) => {
-        const back = (sel) => backAt(t, sel)
         const bar = '[data-testid="doc-full"] [data-slot="document-bar"]'
-        await t.page.setViewportSize({ width: 1280, height: 900 })
-        await t.open()
-        const wide = await back(bar)
-        t.eq(wide.shown, 1, "넓음 — 보이는 뒤로 하나")
-        t.eq(wide.iconOnly, false, "넓음 — 화살표 + 글")
-        t.ok(wide.first, "넓음 — 줄 맨 앞")
-        t.near(wide.box, 0, 0.5, `넓음 — 단추 상자가 시작 끝선(${wide.box})`)
-        t.ok(wide.edge > 4, `넓음 — 화살표 잉크는 끝선 안쪽(${wide.edge})`)
-        await t.page.setViewportSize({ width: 360, height: 800 })
-        await t.open()
-        const narrow = await back(bar)
-        t.eq(narrow.shown, 1, "좁음 — 보이는 뒤로 하나")
-        t.eq(narrow.iconOnly, true, "좁음 — 화살표만")
-        t.eq(narrow.name, wide.name, "좁음 — 이름은 글 그대로")
-        t.ok(narrow.first, "좁음 — 줄 맨 앞")
-        t.near(
-          narrow.box,
-          0,
-          0.5,
-          `좁음 — 단추 상자가 시작 끝선(${narrow.box})`
-        )
-        t.ok(narrow.edge > 4, `좁음 — 화살표 잉크는 끝선 안쪽(${narrow.edge})`)
-        // 화살표만 꼴은 풍선이 이름을 보인다(규칙 3)
-        await t.page
-          .locator(`${bar} [data-slot="back-button"][data-icon-only]`)
-          .hover()
-        await t.page
-          .getByRole("tooltip", { name: narrow.name })
-          .waitFor({ state: "visible" })
+        const names = []
+        for (const [w, h] of [
+          [1280, 900],
+          [360, 800],
+        ]) {
+          await t.page.setViewportSize({ width: w, height: h })
+          await t.open()
+          const b = await backAt(t, bar)
+          t.eq(b.shown, 1, `${w} — 보이는 뒤로 하나`)
+          t.eq(b.iconOnly, true, `${w} — 화살표만`)
+          t.ok(b.first, `${w} — 줄 맨 앞`)
+          t.near(b.box, 0, 0.5, `${w} — 단추 상자가 시작 끝선(${b.box})`)
+          t.ok(b.edge > 4, `${w} — 화살표 잉크는 끝선 안쪽(${b.edge})`)
+          names.push(b.name)
+          // 화살표만 꼴은 풍선이 이름(상위 화면 이름)을 보인다(규칙 3)
+          await t.page
+            .locator(`${bar} [data-slot="back-button"][data-icon-only]`)
+            .hover()
+          await t.page
+            .getByRole("tooltip", { name: b.name })
+            .waitFor({ state: "visible" })
+          await t.page.mouse.move(0, 0)
+        }
+        t.ok(Boolean(names[0]), `이름 있음(${names[0]})`)
+        t.eq(names[1], names[0], "좁아도 이름 그대로")
       },
   },
 }

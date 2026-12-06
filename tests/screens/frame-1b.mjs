@@ -50,9 +50,12 @@ export default {
         )
         const top = '[data-testid="frame"] > div:first-child'
         t.eq(
-          await t.page.locator(`${top} a`, { hasText: "신청서 목록" }).count(),
+          await t.page
+            .locator(top)
+            .getByRole("link", { name: "신청서 목록", exact: true })
+            .count(),
           1,
-          "뒤로"
+          "뒤로 — 화살표 단추 · 이름은 상위 화면(결정 156)"
         )
         t.eq(
           await t.page.locator(`${top} [data-slot="prev-next"]`).count(),

@@ -1013,13 +1013,13 @@ const tabs = {
         }
         t.eq(
           await t.css(chip("live", 1), "background-color"),
-          await t.token("@live", "sel"),
-          "바탕"
+          await t.token("@live", "accent-soft"),
+          "바탕 — 옅은 강조(결정 155)"
         )
         t.eq(
           await t.css(chip("live", 1), "border-top-color"),
-          await t.token("@live", "sel-border"),
-          "선"
+          await t.token("@live", "accent"),
+          "선 — 강조(결정 155)"
         )
         t.eq(await t.css(chip("live", 1), "font-weight"), "600", "굵기")
         t.eq(await t.css(chip("live", 0), "font-weight"), "400", "앞 것")
@@ -1145,13 +1145,13 @@ const tabs = {
         "선택"
       )
     },
-    "UC-38-08 360 · 320 — 다음 줄로 · 넘침 0 · 최소 32": async (t) => {
+    "UC-38-08 360 · 320 — 다음 줄로 · 넘침 0 · 높이 24": async (t) => {
       await noOverflow(t)
       t.ok(
         (await t.rect(chip("live", 6))).y > (await t.rect(chip("live", 0))).y,
         "다음 줄"
       )
-      t.ok((await t.rect(chip("live", 6))).h >= 32, "32")
+      t.ok((await t.rect(chip("live", 6))).h >= 24, "24")
     },
     "UC-38-09 평소 선 lite · 바탕 surface · 올림 hover · 초점 2": async (t) => {
       await t.open({ theme: "web" })
@@ -1215,11 +1215,11 @@ const tabs = {
       )
       t.eq(await t.page.locator('[data-testid="empty"] nav').count(), 0, "0개")
     },
-    "UC-38-12 밀도 — 최소 32 · 글 x": async (t) => {
+    "UC-38-12 밀도 — 높이 24(37과 같음 · 결정 155) · 글 x": async (t) => {
       for (const [d] of DENS) {
         await t.open({ density: d })
         await idle(t)
-        t.eq((await t.rect(chip("live"))).h, 32, d)
+        t.eq((await t.rect(chip("live"))).h, 24, d)
         t.eq(
           await t.css(chip("live"), "font-size"),
           d === "compact" ? "12px" : "14px",
@@ -1289,7 +1289,7 @@ const tabs = {
       await t.open()
       t.eq(await t.css(chip("live", 0), "border-top-width"), "2px", "지금")
       t.eq(await t.css(chip("live", 1), "border-top-width"), "1px", "평소")
-      t.eq((await t.rect(chip("live", 0))).h, 32, "높이")
+      t.eq((await t.rect(chip("live", 0))).h, 24, "높이")
     }),
   },
 }

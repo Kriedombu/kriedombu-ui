@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeft } from "lucide-react"
+import { ArrowLeft, ChevronLeft } from "lucide-react"
 import { Button as AriaButton } from "react-aria-components"
 // 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 문맥. @react-aria/utils는 react-aria를 따로 의존해
 //   범위 안 새 판이 한 벌 더 들어오면 문맥이 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
@@ -25,8 +25,8 @@ export type BackButtonProps = DomProps & {
   label?: string
   /** outline은 오류 화면의 단추 줄(68) */
   variant?: "ghost" | "outline" | "link"
-  /** 글을 숨기고 화살표만 — 이름(label)은 화면 읽기 이름 + 풍선(규칙 3). 앱 바 꼴 위 줄이 좁을 때(규칙 4.7 「뒤로 자리」 · Apple HIG Toolbars · Material top app bar).
-   *  ghost · outline만(link 꼴은 ghost로 그림) */
+  /** 글을 숨기고 왼쪽 화살표(arrow-left)만 — 이름(label)은 화면 읽기 이름 + 풍선(규칙 3). 앱 바 맨 앞(DocumentPage · 규칙 4.7 「뒤로 자리」 ·
+   *  Material top app bar의 이끄는 아이콘). ghost · outline만(link 꼴은 ghost로 그림) */
   iconOnly?: boolean
 }
 
@@ -49,7 +49,12 @@ export function BackButton({
   const router = useRouter()
   const text = label ?? copy.back.label
   const common = { ...domProps(rest, "back-button") }
-  const icon = <ChevronLeft size={16} data-icon="chevron-x" />
+  // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 머리글 메뉴 단추와 같은 20 · 결정 156)
+  const icon = iconOnly ? (
+    <ArrowLeft size={20} />
+  ) : (
+    <ChevronLeft size={16} data-icon="chevron-x" />
+  )
   const go = () => {
     if (history.length > 1) return history.back()
     if (router.isNative) return location.assign(fallbackHref)
