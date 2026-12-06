@@ -9,6 +9,7 @@ import { spawn, spawnSync } from "node:child_process"
 import {
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   symlinkSync,
@@ -322,6 +323,51 @@ test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표�
   assert.equal(hook(path.join(ROOT, "README.md")).status, 0)
 })
 
+test("⑤ hook lint — 루트와 고친 파일의 한글 표기(NFC · NFD)가 섞여도 잼(결정 158 — 맥 「외주」 폴더 · Claude Code는 NFC를 넘김)", (t) => {
+  const nfc = (p) => p.normalize("NFC")
+  // 레포 경로에 표기가 갈리는 글자가 없으면(스팀덱 ~/kriedombu-ui) 섞을 것이 없다 — 그 파일 시스템에서는 이 결함이 나지 않는다
+  if (nfc(APP) === APP) return t.skip("레포 경로에 NFC와 다른 표기가 없음")
+  const hook = (root, file) =>
+    run(["hook", "lint"], {
+      input: JSON.stringify({
+        hook_event_name: "PostToolUse",
+        tool_name: "Edit",
+        tool_input: { file_path: file },
+      }),
+      env: { CLAUDE_PROJECT_DIR: root },
+    })
+  const bad = path.join(APP, "bad/page.tsx")
+  for (const [root, file, what] of [
+    [APP, nfc(bad), "루트 디스크 · 파일 NFC"],
+    [nfc(APP), bad, "루트 NFC · 파일 디스크"],
+    [nfc(APP), nfc(bad), "둘 다 NFC"],
+  ]) {
+    const r = hook(root, file)
+    assert.equal(r.status, 2, `${what}: 조용히 건너뜀(종료 ${r.status})`)
+    assert.match(r.stderr, /kui\/no-hand-surface/, what)
+  }
+})
+
+test("⑤ bin은 바깥 경로를 디스크 표기로만 쓴다 — 프로젝트 폴더는 diskPath 안 · JS 판 realpathSync 없음(결정 158)", () => {
+  const BIN_DIR = path.join(ROOT, "bin")
+  for (const f of readdirSync(BIN_DIR).filter((x) => x.endsWith(".mjs"))) {
+    const lines = readFileSync(path.join(BIN_DIR, f), "utf8").split("\n")
+    lines.forEach((l, i) => {
+      if (/^\s*\/\//.test(l)) return
+      if (/process\.env\.CLAUDE_PROJECT_DIR/.test(l))
+        assert.match(
+          l,
+          /diskPath\(/,
+          `${f}:${i + 1} 프로젝트 폴더를 diskPath 없이 씀`
+        )
+      if (f !== "disk-path.mjs" && /realpathSync/.test(l))
+        assert.fail(
+          `${f}:${i + 1} realpathSync — JS 판은 받은 표기를 그대로 둔다 · bin/disk-path.mjs diskPath로`
+        )
+    })
+  }
+})
+
 test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 못 잰 render는 한 번 막고 stop_hook_active면 막지 않음", () => {
   const stop = (env, active = false) =>
     run(["hook", "stop"], {
@@ -433,6 +479,10 @@ test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 �
       rc.stderr,
       /next build 실패\(종료 1\) — 빌드가 되어야 끝낼 수 있습니다/
     )
+    // 결정 158 — 빌드 전체 출력은 파일로(훅 출력은 끝 몇 줄뿐) · 그 경로를 실패 줄에
+    const log = rc.stderr.match(/전체 출력 (\S+\.log)/)?.[1]
+    assert.ok(log, `빌드 출력 파일 경로 없음: ${rc.stderr.slice(0, 300)}`)
+    assert.match(readFileSync(log, "utf8"), /Build error|error/i)
   } finally {
     await other.close()
     for (const d of dirs) rmSync(d, { recursive: true, force: true })

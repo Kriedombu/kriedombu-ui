@@ -78,7 +78,7 @@ try {
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
+    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check|disk-path)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
@@ -117,6 +117,7 @@ try {
     "dist/styles.css",
     "bin/kriedombu-ui.mjs",
     "bin/check.mjs",
+    "bin/disk-path.mjs",
     "dist/lint/kui-names.json",
     "CHANGELOG.md",
   ])

@@ -9,6 +9,9 @@
 //     → next build 0이어야 한다. 견본 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 황금 페이지를 옮겨 쓴 첫날 모습)
 //  ④ (D10 ⑥ 둘째 묶음 #7 · 결정 137) 빌드는 묶음 bin의 `hook stop`이 한다 — 앱 check · next build · 빈 포트 next start · 황금 페이지마다 render 위반 0.
 //     Stop 훅이 떠 있는 남의 서버(localhost:3000)를 재던 꼴을 막고, 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다
+//  ⑤ (결정 158) 홀로 선 앱 자리는 한글 이름(디스크에 NFD로 만듦)이고, 훅에는 Claude Code처럼 NFC 경로(CLAUDE_PROJECT_DIR)를 넘긴다 —
+//     맥 「외주」 폴더 아래 앱에서 hook stop의 next build가 React 두 벌(「reading 'useContext'」)로 깨졌다(사용자 웹 D11 · 2026-12-07).
+//     NFC가 같은 폴더로 열리지 않는 파일 시스템(리눅스 ext4 — 표기가 다르면 다른 이름)에서는 디스크 표기 그대로 넘긴다
 // 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
 // 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(황금 페이지 파일을 읽을 폴더 — 위반 주입 시험용 · 기본 묶음의 dist/golden)
 //       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 시험용 · 기본 components)
@@ -17,6 +20,7 @@
 //     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
 import { spawnSync } from "node:child_process"
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -24,7 +28,6 @@ import {
   realpathSync,
   rmSync,
   statSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs"
 import path from "node:path"
@@ -113,8 +116,17 @@ const GOLDEN_FROM = process.env.GOLDEN_FROM
   ? path.resolve(REPO, process.env.GOLDEN_FROM)
   : path.join(KUI, "dist/golden")
 // 묶음 앱 옆(안에 두면 Next가 묶음 앱의 instrumentation.ts를 집어 견본 앱이 섞인다) — node_modules는 묶음 앱 것을 링크로
-const APP = `${PACK_DIR}-golden`
-const ROOT = realpathSync(path.dirname(PACK_DIR))
+// 이름 끝 「한글」은 NFD(자모 분해)로 만든다 — 맥 파인더 · 옛 도구가 만든 한글 폴더와 같은 꼴(⑤ · 결정 158)
+const APP = `${PACK_DIR}-golden-${"한글".normalize("NFD")}`
+/** 훅에 넘길 프로젝트 경로 — NFC가 같은 폴더로 열리면 NFC(Claude Code가 넘기는 꼴), 아니면 디스크 표기 */
+const hookDir = () => {
+  const nfc = APP.normalize("NFC")
+  try {
+    return realpathSync.native(nfc) === realpathSync.native(APP) ? nfc : APP
+  } catch {
+    return APP
+  }
+}
 let built = null
 if (!existsSync(path.join(KUI, "package.json")))
   fail(`묶음 앱이 없다 — ${PACK_DIR}에 pnpm pkg:app 먼저`)
@@ -124,6 +136,11 @@ else {
     readFileSync(path.join(REPO, "golden/golden.json"), "utf8")
   )
   const frameOf = Object.fromEntries(G.frames.map((f) => [f.template, f.slug]))
+  // ⑤ 실제 앱처럼 제 node_modules를 둔다 — 묶음 앱의 의존성 · 잠금 파일 · tgz를 그대로 옮겨 저장소에서 설치(--offline · 같은 판).
+  //    앞 판은 묶음 앱 node_modules를 링크로 빌리고 Turbopack 뿌리를 둘을 품는 폴더로 박아, 실제 앱의 경로 꼴(NFC/NFD)을 재지 못했다(결정 158)
+  const packPkg = JSON.parse(
+    readFileSync(path.join(PACK_DIR, "package.json"), "utf8")
+  )
   const files = {
     // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(README 15절 꼴 — render.paths만 · 서버는 훅이 스스로 띄움)
     "package.json":
@@ -131,6 +148,9 @@ else {
         {
           name: "kui-golden-app",
           private: true,
+          packageManager: packPkg.packageManager,
+          dependencies: packPkg.dependencies,
+          devDependencies: packPkg.devDependencies,
           "kriedombu-ui": {
             check: ["app"],
             render: { paths: G.pages.map((p) => `/${p.slug}`) },
@@ -163,14 +183,10 @@ else {
         null,
         2
       ) + "\n",
-    // 묶음 앱의 node_modules를 빌리므로 뿌리를 둘을 품는 폴더로. 실제 경로로 — macOS 임시 폴더 /var → /private/var
-    // (다르면 Turbopack 「distDirRoot must stay inside the project root」)
+    // 뿌리는 Next가 스스로 찾는다(이 폴더의 잠금 파일) — 실제 앱 첫날과 같게 아무것도 박지 않는다
     "next.config.ts": `import type { NextConfig } from "next"
 
-const nextConfig: NextConfig = {
-  turbopack: { root: ${JSON.stringify(ROOT)} },
-  outputFileTracingRoot: ${JSON.stringify(ROOT)},
-}
+const nextConfig: NextConfig = {}
 
 export default nextConfig
 `,
@@ -205,33 +221,58 @@ export default nextConfig
     mkdirSync(path.dirname(path.join(APP, rel)), { recursive: true })
     writeFileSync(path.join(APP, rel), body)
   }
-  symlinkSync(
-    path.join(PACK_DIR, "node_modules"),
-    path.join(APP, "node_modules")
+  for (const f of readdirSync(PACK_DIR).filter(
+    (x) =>
+      x === "pnpm-lock.yaml" ||
+      x === "pnpm-workspace.yaml" ||
+      x.endsWith(".tgz")
+  ))
+    copyFileSync(path.join(PACK_DIR, f), path.join(APP, f))
+  const inst = spawnSync(
+    "pnpm",
+    ["install", "--frozen-lockfile", "--offline", "--reporter=append-only"],
+    { cwd: APP, encoding: "utf8", maxBuffer: 1 << 26 }
   )
+  if (inst.status !== 0) {
+    process.stdout.write(inst.stdout ?? "")
+    process.stderr.write(inst.stderr ?? "")
+    fail(
+      `홀로 선 앱 설치 ${inst.status ?? inst.signal}(pnpm install --frozen-lockfile --offline — 묶음 앱의 잠금 파일 · 저장소)`
+    )
+  }
   // ④ 묶음에 실린 bin의 hook stop — 앱 check · next build · 빈 포트 next start · 황금 페이지마다 render(D10 ⑥ 둘째 묶음 #7 · 결정 137).
   //    떠 있는 남의 서버가 아니라 이 앱을 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다 — 빌드는 이 한 번
-  const r = spawnSync(
-    process.execPath,
-    [path.join(KUI, "bin/kriedombu-ui.mjs"), "hook", "stop"],
-    {
-      cwd: APP,
-      input: JSON.stringify({
-        hook_event_name: "Stop",
-        stop_hook_active: false,
-      }),
-      encoding: "utf8",
-      maxBuffer: 1 << 26,
-      env: {
-        ...process.env,
-        CLAUDE_PROJECT_DIR: APP,
-        NEXT_TELEMETRY_DISABLED: "1",
-      },
-    }
-  )
-  process.stdout.write(r.stdout ?? "")
-  process.stderr.write(r.stderr ?? "")
-  if (r.status !== 0)
+  // 이 앱에 설치된 bin(node_modules/kriedombu-ui — 앱이 훅으로 부르는 것)
+  const r =
+    inst.status !== 0
+      ? null
+      : spawnSync(
+          process.execPath,
+          [
+            path.join(APP, "node_modules/kriedombu-ui/bin/kriedombu-ui.mjs"),
+            "hook",
+            "stop",
+          ],
+          {
+            cwd: APP,
+            input: JSON.stringify({
+              hook_event_name: "Stop",
+              stop_hook_active: false,
+            }),
+            encoding: "utf8",
+            maxBuffer: 1 << 26,
+            env: {
+              ...process.env,
+              CLAUDE_PROJECT_DIR: hookDir(),
+              NEXT_TELEMETRY_DISABLED: "1",
+            },
+          }
+        )
+  process.stdout.write(r?.stdout ?? "")
+  process.stderr.write(r?.stderr ?? "")
+  if (!r) {
+    // 설치가 실패함 — 위에서 적음
+  } else if (r.status !== 0)
     fail(
       `홀로 선 앱의 hook stop ${r.status ?? r.signal}(빌드 · check · render) — 황금 페이지 ${G.pages.length} · 셸 틀 ${G.frames.length}(${APP})`
     )

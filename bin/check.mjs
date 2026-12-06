@@ -10,11 +10,22 @@
 // 판정 자료는 패키지의 것(dist/lint · 레포에서는 components/lint 원본) — 린트 · 조립 측정기와 같은 곳
 // 훅 형식: Claude Code hooks 문서(code.claude.com/docs/en/hooks) — 표준 입력 JSON의 tool_input.file_path · stop_hook_active, 종료 2 = 표준 오류를 되돌림
 import { spawn, spawnSync } from "node:child_process"
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { createHash } from "node:crypto"
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs"
 import { createRequire } from "node:module"
 import net from "node:net"
+import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+
+import { diskPath } from "./disk-path.mjs"
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..")
 // 레포(원본이 있음)에서는 원본 .ts를, 묶음에서는 dist를 — Node는 node_modules 밖의 .ts만 형을 지우고 돈다
@@ -44,7 +55,8 @@ function filesUnder(root, targets) {
     else if (SOURCE.test(p)) out.push(p)
   }
   for (const t of targets) {
-    const p = path.resolve(root, t)
+    // 인자가 다른 표기(NFC)의 절대 경로여도 루트와 같은 표기로(결정 158)
+    const p = diskPath(path.resolve(root, t))
     if (existsSync(p)) go(p)
   }
   return out
@@ -81,6 +93,7 @@ async function heroClasses(root) {
 
 /** 덮기 · 장부 · 글꼴 판 — { ok, lines } */
 export async function runCheck(args, root = process.cwd()) {
+  root = diskPath(root)
   let maxAllow = Infinity
   const targets = []
   for (let i = 0; i < args.length; i++)
@@ -197,6 +210,7 @@ async function playwrightOf(root) {
 
 /** 주소마다 그린 쪽 검사 — { ok, lines, unreachable } */
 export async function runRender(args, root = process.cwd()) {
+  root = diskPath(root)
   const urls = []
   const options = {}
   let setup = null
@@ -275,13 +289,18 @@ const stdin = async () => {
   }
 }
 
+/** 훅의 프로젝트 폴더 — Claude Code가 넘긴 표기(NFC)가 아니라 디스크 표기로(결정 158 · bin/disk-path.mjs) */
+const projectRoot = (input) =>
+  diskPath(process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd())
+
 /** PostToolUse — 고친 파일 하나 */
 async function hookLint() {
   const input = await stdin()
-  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+  const root = projectRoot(input)
   const file = input.tool_input?.file_path
   if (!file || !SOURCE.test(file)) return 0
-  const abs = path.resolve(root, file)
+  // 고친 파일도 루트와 같은 디스크 표기로 — 표기가 섞이면 path.relative가 「..」로 빠져 조용히 건너뛴다(결정 158)
+  const abs = diskPath(path.resolve(root, file))
   const relPath = path.relative(root, abs)
   if (relPath.startsWith("..") || SKIP.test(relPath) || !existsSync(abs))
     return 0
@@ -343,6 +362,7 @@ const nextBin = (root) =>
  *  ② 없으면 next build → 빈 포트(127.0.0.1) next start — next dev와 next build는 출력 폴더가 달라 함께 돌아도 된다(Next 16 cli/next)
  *  돌려줌: { base, how, stop() } 또는 { error, tail } */
 export async function appServer(root, { log = () => {} } = {}) {
+  root = diskPath(root)
   try {
     const info = JSON.parse(
       readFileSync(path.join(root, ".next/dev/lock"), "utf8")
@@ -372,14 +392,27 @@ export async function appServer(root, { log = () => {} } = {}) {
     env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
     maxBuffer: 1 << 26,
   })
-  if (b.status !== 0)
+  if (b.status !== 0) {
+    // 전체 출력은 파일로 — 훅 출력은 끝 몇 줄만 보여 원인을 가르기 어렵다(사용자 웹 D11 · 결정 158)
+    const logFile = path.join(
+      os.tmpdir(),
+      "kriedombu-ui",
+      `next-build-${createHash("sha256").update(root).digest("hex").slice(0, 12)}.log`
+    )
+    try {
+      mkdirSync(path.dirname(logFile), { recursive: true })
+      writeFileSync(logFile, `${root}\n${b.stdout ?? ""}${b.stderr ?? ""}`)
+    } catch {
+      // 남기지 못해도 실패 줄은 그대로
+    }
     return {
-      error: `next build 실패(종료 ${b.status}) — 빌드가 되어야 끝낼 수 있습니다`,
+      error: `next build 실패(종료 ${b.status}) — 빌드가 되어야 끝낼 수 있습니다 · 전체 출력 ${logFile}`,
       tail: `${b.stdout ?? ""}${b.stderr ?? ""}`
         .split("\n")
         .filter((l) => l.trim() && !/^\s+at /.test(l))
         .slice(-15),
     }
+  }
   const port = await freePort()
   const child = spawn(
     process.execPath,
@@ -414,7 +447,7 @@ export async function appServer(root, { log = () => {} } = {}) {
  *  막지 않고 표준 출력에 남긴다(Claude Code hooks 문서 — 풀리지 않을 조건으로 끝없이 막지 않게) */
 async function hookStop() {
   const input = await stdin()
-  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+  const root = projectRoot(input)
   const out = []
   const unmeasured = []
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))

@@ -5,8 +5,10 @@
 // npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 덮기 검사 · 탈출 장부 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
 // npx kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈] — 그린 쪽 검사(kriedombu-ui/testing)
 // kriedombu-ui hook lint · hook stop — Claude Code 훅(PostToolUse · Stop) 몸. 몸은 bin/check.mjs
-import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
+
+import { diskPath } from "./disk-path.mjs"
 
 const [cmd, ...rest] = process.argv.slice(2)
 const USAGE =
@@ -83,7 +85,7 @@ function copies(dir) {
     "react",
     "react-dom",
   ]
-  const root = path.resolve(dir ?? ".")
+  const root = diskPath(path.resolve(dir ?? "."))
   if (!existsSync(path.join(root, "node_modules")))
     die(`한 벌 검사 — ${root}에 node_modules가 없습니다(설치한 뒤 돌립니다)`)
   /** 이름 → 실제 경로들 */
@@ -91,7 +93,7 @@ function copies(dir) {
   const seen = new Set()
   const visit = (at) => {
     if (!existsSync(at)) return
-    const real = realpathSync(at)
+    const real = diskPath(at)
     if (seen.has(real)) return
     seen.add(real)
     for (const name of readdirSync(at)) {
@@ -107,7 +109,7 @@ function copies(dir) {
   }
   const pkg = (name, at) => {
     if (!existsSync(path.join(at, "package.json"))) return
-    const real = realpathSync(at)
+    const real = diskPath(at)
     found.get(name)?.add(real)
     visit(path.join(real, "node_modules"))
     // 제가 놓인 node_modules — 이름에 @범위가 있으면 두 단 위
