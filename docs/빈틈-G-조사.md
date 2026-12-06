@@ -3,8 +3,9 @@
 결정 160(2026-12-07 · 사용자 「모두 승인」)의 ③ 판정 자료다. 빈틈마다 잎이 손수 만든 것 → 레퍼런스 → 후보 2–3 → 권고 → 근거 없음 · 확인 못 함 순서로 적는다. 빈틈 목록의 원문은 `docs/D10-옮기기-빈틈.md`다.
 
 - 묶음 1(셸): G1 `SiteFrame` · G2 `AdminFrame` · G14 아래 고정 막대 — 이 문서
-- 묶음 2(페이지 틀 · 배치 G3–G7) — 이 문서 「묶음 2」 절(2026-12-07 · 사용자 「다음」) · 묶음 3(부품 세부 G8–G12)은 그 뒤에 잇는다. G13은 결정 155로 풀렸다
+- 묶음 2(페이지 틀 · 배치 G3–G7) — 이 문서 「묶음 2」 절(2026-12-07 · 사용자 「다음」) · 묶음 3(부품 세부 G8–G12) — 이 문서 「묶음 3」 절(2026-12-07). G13은 결정 155로 풀렸다
 - 조사는 에이전트 셋이 읽기만 하며 했다(kriedombu-ui master 7be2713 · 웹 보일러플레이트 `d11-kui-0.4.0` 4b161d9 · 어드민 보일러플레이트 `d11-kui-0.4.0` 3cfaf8b). 브라우저로 재지 않은 것은 「추정」으로 적었다
+- 묶음 3 조사는 에이전트 셋이 읽기만 하며 했다(G8 · G10 / G9 · G11 / G12 · kriedombu-ui master 40b1717 · 잎은 묶음 2와 같은 커밋)
 - 묶음 2 판정 HTML: 비공개 아티팩트 「빈틈 G 묶음 2 판정」 https://claude.ai/artifact/AWPQ9t3J1yGLtUSwL7GRvx (2026-12-07 · 판정 항목 47 · 그림 224장). 그림은 견본 앱 판정 페이지 `/gap/g3` – `/gap/g7`(검토 모드만 · bfaad15 · 4856057 · 3d93319 · 0280e59 · db7d2f6)을 개발 서버에서 찍었다
 - 묶음 2 조사는 에이전트 다섯이 빈틈 하나씩 읽기만 하며 했다(kriedombu-ui master ea2d2fb · 웹 보일러플레이트 master 3161ad3 · 어드민 보일러플레이트 master 811c1ef — 맥 사본이 낡아 그 커밋을 레포 밖에 풀어 읽음)
 - 후보 그림과 판정은 판정 HTML(묶음마다 하나)에 있다. 판정 결과는 `docs/decisions.md`에 적는다
@@ -1380,3 +1381,882 @@ B(열린 슬롯)는 그림으로는 A와 같다(잎이 같은 부품을 손으�
 - 1440은 1280과 같은 그림이라 뺀다(쪽 최대 1200 — `--kui-page-max`)
 - 판 둘 겹침(후보 나)은 `follow=panel&content=two&long=1` · 1280×800 · 스크롤 600 한 장이면 보인다
 - 그림 수(추정): 후보 조합을 판정 항목마다 따로 고르게 나누면 G7-1 7값 × 3폭(800 · 1024 · 1280) · G7-2 3 × 1280 스크롤 3 · G7-3 3 · G7-4 2 × 2높이 · G7-5 2 · G7-6 2 × 360 · G7-7 2 — 라이트 · 다크 곱해 약 100장(묶음 1의 98장과 비슷)
+
+---
+
+## 묶음 3 권고 한눈에
+
+| 빈틈 | 권고 | 걷히는 잎 탈출 · 잎에 미치는 것 | 사람이 판정할 모양 |
+| --- | --- | --- | --- |
+| G8 `StatTiles` 글 값 | 가 닫힌 꼴 — `StatTile.value`를 `number \| string \| null`로 넓히고 글 값에는 단위 · 「전체의 n%」를 형으로 막음 · 크기는 숫자와 같은 `--kui-t` · 긴 글은 줄바꿈(Ant Design Statistic) | 탈출 0(잃은 모양) — 웹이 등급 칸을 숫자 줄 밖 `Panel`로 뺀 3곳이 숫자 줄 안으로 돌아옴 | 글 값 꼴 · 글 값 크기 · 긴 글 값 · 단위와 몫 · 웹 등급 자리 |
+| G9 `dateText` | 가 꼴 열거형 — `dateText(value, { style: "numeric" \| "monthDay" \| "long", weekday?, today? })` + `dateTimeText` · ICU 없이 셈 · 요일 낱말은 문구 파일 · 기본은 지금 「2026.10.12」 | 탈출 0 — 웹 손 셈 두 함수(13곳) · 어드민 `lib/format.ts` 날짜 둘이 패키지로 | 꼴 수 · 요일 · 괄호 앞 띄움 · 연도 · 자리마다 꼴 · `<time>` 감쌈 · 어드민 숫자 꼴 · 날짜+시각 |
+| G10 `ProductCard` 그림 비율 | 가 격자가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · 여섯) · 격자 밖 카드는 카드 `ratio` · 세로 틀은 사진 · media 모두 그 비율(Shopify Dawn · 결정 116 기본 1:1 유지) | 탈출 0(잃은 모양) — 웹 프리셋 2:3 표지 · 견본 16:9가 1:1 틀에 들어간 것을 되찾음 | 비율 정하는 자리 · 열 비율 · 기본 비율 · 세로로 긴 칸 · 안 그림과 틀이 다를 때 · 가로 꼴 |
+| G11 문서째 다시 열기 | 나 동작 단추 — `CommandResult`에 `reload: true` · `ReloadButton` 공개(`window.location.reload()`) · 근거 Carbon 「Do not use links for actions」 · APG | 탈출 0 — 웹 날 `<a>` 둘 · 손 링크 클래스가 걷힘(모양은 글 링크 → 테두리 작은 단추) | 요소 · 누르면 하는 일(동작) · 자리 · 글 · 단추 꼴 · 「다시 시도」와 함께 |
+| G12 `Scope mode="dark"` | 가 — `themeToCss`가 앱이 고른 뿌리 선택자를 받아 라이트 · 다크 값을 `<html>`과 구역 두 꼴로 `kriedombu.theme` 층에 냄 + `<html>`에만 묶은 테마 블록을 잡는 잎 검사(Radix · Primer · Atlassian · Polaris 꼴) | 탈출 0 — 웹 `build-themes.mjs` 손 선택자 · `check-tokens.mjs` 맞댐이 바뀜 · 어드민은 문제 없음(셈) | 구역 모드가 따를 값 · 앱 테마 거는 길 · 겹친 구역 가까움 · 구역 바탕 칠 · 짙은 판 바탕(G6-4와 함께) · 막는 검사 |
+
+원문과 실물이 다른 것(조사로 드러남 — 원문 줄은 그대로 두고 여기 적는다):
+
+- G9 원문 「웹 「2026.10.12」 꼴로」 — 웹은 바꾸지 않고 「10월 12일 (월)」을 손 셈으로 지켰다. 그 셈이 두 벌(`kit.ts` 169-177은 괄호 앞 띄움 · `format.ts` 15-19는 붙임)이고 어드민도 「2026-10-21 09:00」을 손 셈한다(D11 사용자 결정) — 지금 화면의 날짜 · 시각 꼴이 다섯
+- G12 원문 「패키지 기본 다크가 나옴」 — 이 레포 견본에서만 맞고, 웹에서는 HeroUI 기본 다크 35개와 쪽 모드 값 53개가 섞인다(쪽이 라이트이면 고른 칸 글 대비 1.11 · 올린 칸 1.20 — 셈 · 재지 않음)
+
+조사에서 드러난 결함 · 구멍(구현 판에서 원인 꼴로 묶어 고친다 — 재지 않은 것은 확인 필요):
+
+1. `dateText`가 시각이 든 ISO를 넣으면 빈 글을 냄(node로 확인)
+2. 이름 테마에서 다크 쪽 안의 `Scope mode="light"`가 다크로 나옴(셈 — G12와 원인 꼴이 같음)
+3. 잎의 `<a href={usePathname()}>` 「새로고침」이 질의 · 조각을 버려 다른 주소로 감(코드 읽기 — G11)
+4. 린트 구멍: 손 셈 날짜 · 날 `<a>`에 손 링크 꼴 · 손 카드 격자(`grid-cols-N` — 웹 프리셋 6곳) · `Panel` 제목에 값을 넣은 숫자 칸 · 「상품 사진은 한 화면에서 비율 하나」(기초 5) 검사 없음
+
+
+---
+
+## G8 · G10 조사 요약
+
+| 빈틈 | 권고 | 걷히는 잎 탈출 | 사람이 판정할 모양 |
+| --- | --- | --- | --- |
+| G8 `StatTiles` 글 값 | 가 닫힌 꼴 — `StatTile.value`를 `number \| string \| null`로 넓힘. 글 값에는 단위 · 「전체의 n%」를 붙이지 않음(형으로 막음) · 숫자와 같은 값 자리(`--kui-t` 700) · 본문색 · 줄바꿈(자르지 않음) | 탈출 아님 — 웹이 등급 칸을 숫자 줄 밖 `Panel`로 뺀 것(3곳)을 숫자 줄 안 한 칸으로 되돌림 | 글 값을 받는 꼴 · 글 값 크기 · 긴 글 값 · 단위와 몫 · 웹 등급 자리 |
+| G10 `ProductCard` 그림 비율 | 가 격자가 하나를 정함 — `CardGrid photoRatio`(기본 1:1 · `PhotoRatio` 여섯) + 격자 밖 카드는 카드 `ratio`(`variant` · `cardVariant`와 같은 짝) · 세로 그림 틀(`photo` · `media` 모두)이 그 비율 · 가로 꼴은 지금 그대로 | 탈출 아님 — 웹 프리셋 2:3 표지가 1:1 틀에 들어간 것 · 견본 16:9가 말없이 1:1이 된 것을 되찾음 | 비율을 정하는 자리 · 열 비율 · 기본 비율 · 세로로 긴 그림 칸 · 안 그림과 틀이 다를 때 · 가로 꼴 |
+
+G8 · G10 모두 잎 탈출(`kui-allow`)은 0이다. 둘 다 옮기면서 **모양을 잃은 것**이다(G3 「등록」 「초대」 아이콘과 같은 갈래).
+
+조사에서 드러난 구멍(아직 린트를 돌려 재지 않음 — 확인 필요):
+
+1. 기초 5 「상품 사진 비율은 한 화면에서 하나」(`docs/기초-나머지.md:11`)를 지키는 검사가 없다. `components/testing` · `components/lint`에서 비율을 보는 줄을 찾지 못했다(grep). 세로 `media`가 늘 1:1이라 지금은 저절로 지켜질 뿐이다
+2. 웹 프리셋 카드 격자 6곳이 `CardGrid`가 아니라 손 격자 `ul.grid grid-cols-N`이다(`d-l1/list.tsx:63` · `d-l1/detail.tsx:80` · `d-l3/list.tsx:67` · `d-l3/detail.tsx:104` · 견본 `kit/card` · `save-share`). 임의 값이 아니라서 `no-arbitrary-width`에 걸리지 않는다. G7 구멍 3(`grid-cols-[…]`)과 같은 원인 꼴 「배치 부품 대신 손 격자」다
+3. `Panel`의 `title`에 값을 넣어 숫자 칸처럼 쓴 것(웹 등급)은 린트 · 렌더 검사 어디에도 걸리지 않는다(추정 — 재지 않음)
+
+---
+
+## G8 — `StatTiles`에 글 값(등급) 자리가 없음 (조사 · 2026-12-07)
+
+- 원문(`docs/D10-옮기기-빈틈.md` 32줄): 「G8 | `StatTiles` | 글 값(등급) | 웹 Panel로 나눔」
+- 읽은 곳: kriedombu-ui `master` 40b1717(`components/card/StatTiles.tsx` · `components/styles/card.css` 468-610 · `components/copy/ko.ts` 19 · 323-326 · `contract/openapi.yaml` 3365-3374 · `app/(kui)/parts/_usage/card.ts` 106-121 · `components/manifest/components/StatTiles.json` · `components/lint/assembly-fields.ts` 48 · 69 · `components/table/DetailList.tsx` · `docs/명세/40-카드-사진-배치-차트.md` 177-206 · `docs/decisions.md` 61 · `app/(kui)/parts/_demos/stat-tiles.tsx`). 웹 보일러플레이트 `master` 3161ad3(읽기만 — 옮기기 전 꼴은 `git show b8d1c59^` · `98f27d2^`). 어드민 811c1ef 사본(읽기만)
+- 이 글은 **코드 · 커밋을 읽고 한 판단**이다. 브라우저로 재지 않았다
+- 쓰는 말: **글 값** = 숫자가 아닌 값(등급 「플러스」 · 상태 「정상」). **닫힌 꼴** · **열린 슬롯**은 G1 절과 같은 뜻
+
+### 1. 잎이 손수 만든 것 · 잃은 것
+
+탈출은 0이다(`kui-allow` 없음 — grep으로 셈). 웹이 숫자 칸 줄에서 등급 칸을 빼 줄 밖 `Panel`로 옮겼다. 모양을 잃은 것이다.
+
+| # | 어디(웹 3161ad3) | 옮기기 전(커밋) | 지금 | 잃은 것 |
+| - | --- | --- | --- | --- |
+| 1 | `app/(site)/(sample)/sample/me/page.tsx:193-232` `Summary` | `b8d1c59^` 같은 파일 198-243: 손 칸 셋 `dl.grid sm:grid-cols-3`. 진행 중 · 종료 임박은 값이 `text-2xl font-bold tabular-nums`이고 **등급 칸은 값 「{이름} · {등급}」을 `text-lg font-bold`**(한 단계 작게 · 고정폭 숫자 없음)로 그림. 보조 글은 「기한 없음 · 제한 단위까지 신청할 수 있어요」 | `StatTiles` 둘(197-219) + 그 아래 `Panel title="등급 — 이름 · 플러스" headingLevel={2} description=…`(222-230). 주석 221 「등급은 글 값이라 StatTiles(숫자 값만) 자리가 없다 — 판(Panel)으로(빈틈 목록)」 | 한 줄 셋 → 줄 둘 + 판 하나. 등급이 **제목**(h2 · `--kui-s`)이 되어 숫자 칸과 위계가 달라짐 · 이름 「등급」과 값이 제목 한 줄로 붙음 |
+| 2 | `components/presets/parts.tsx:307-333` `StatCards`(쓰는 곳 `d-l1/me.tsx:35` · `d-l3/me.tsx:64`) | `98f27d2^` `parts.tsx:336` `StatCards`: 손 칸 넷 `dl.grid grid-cols-2 lg:grid-cols-4`. **넷 모두 값이 `text-2xl font-bold tabular-nums`** — 등급도 같은 크기(형 `stats.value: string` — `types.ts` 옛 248) · 자료는 `load.ts`에서 등급을 넷째 칸으로(옛 727-735) | `StatTiles` 셋 + `tier &&` `Panel title="등급 — 플러스" description=…`(`types.ts:251-254`에 `tier`를 따로 · `load.ts:730-740`) | 넷째 칸이 판으로 빠짐 · D-L3 주석(`d-l3/me.tsx:3` 「흰 요약 숫자 칸 넷」)과 어긋남. D-L3는 머리(`person.badge` = 등급 — `load.ts:699`)에도 등급이 있어 **같은 글이 두 번** 나옴 |
+
+- 옮기기 전 꼴이 둘이었다. 견본은 **글 값을 한 단계 작게**, 프리셋은 **숫자와 같은 크기**로 그렸다. 어느 쪽도 판정을 받은 기록은 없다(웹 `docs/decisions.md` · 시안 대장에서 찾지 못함)
+- 웹이 바꾼 커밋: `98f27d2`(2026-12-05 「프리셋 화면 — … 판을 패키지로」) · `b8d1c59`(같은 날 「견본 화면 — … StatTiles · Panel …」)
+- 어드민(811c1ef): `app/(admin)/page.tsx:74` `StatTiles label="상태별 건수"` — 넷 모두 숫자 · `href` · `tone`. 글 값 칸은 없다. 금액은 `TrendCard` 안 `DetailList`(`_dashboard/trend-card.tsx:81-88`)로, 명세 52 「매출 칸은 48 + 값 글 + 44」(40:205)대로다 — 같은 꼴 없음
+
+### 2. 패키지 지금 꼴
+
+- 형(`components/card/StatTiles.tsx:13-33`): `StatTile = { id; label: string; value: number | null(null이면 「—」); unit?: string(기본 「건」 — ko.ts 324); hint?: ReactNode; href?: string; tone?: StatusTone }` · `StatTilesProps = { label: string; tiles: readonly StatTile[]; total?: number; formatValue?: (n: number) => string(기본 쉼표) }`. 계약은 `openapi.yaml:3365-3374`와 같다
+- 그리기(`:46-81`): 이름(링크 꼴은 `StatusBadge tone icon={null}` · 읽는 꼴은 `span.kui-stat-label`) → 사이 빈칸 → `span.kui-stat-value`(`formatValue(값)` + `span.kui-stat-unit`) → `hint` → `total`이 있으면 「전체의 n%」(`:47-50`)
+- 두 꼴(`:83-123`): 링크 칸이 없으면 읽는 꼴 `ul.kui-stat-read > li > PanelFrame(.kui-panel.kui-stat-panel)` · 하나라도 있으면 한 판 `ul.kui-stat-tiles > li.kui-stat-cell > a|div.kui-stat-link`
+- 모양(`card.css`): 값 `--kui-t` · `--kui-weight-title` · `tabular-nums` · `overflow-wrap: anywhere`(565-573). 단위 · 보조 글 `--kui-x` · `muted`(574-589). 읽는 꼴 격자 `auto-fill minmax(min(100%, 240px), 1fr)` · 사이 16(590-597). 링크 꼴 열은 1 → 부모 560부터 2 → 900부터 4(468-492)
+- 쓰는 법(`_usage/card.ts:106-121` · 매니페스트 같음): when 「건수 · 금액을 크게 보일 때」 · avoid 「추이는 Bars · 이름과 값 여럿은 DetailList」. 명세 52(40:177-206) 「하는 일: 건수 · 금액을 크게 보입니다」
+- 조립 린트: `StatTiles`는 손 「통계 칸」을 바꾸는 부품이다(`assembly-fields.ts:69`). 손 통계 칸은 `no-hand-surface`가 잡는다. 그래서 글 값이 있는 잎에 남는 길은 「Panel로 뺌」(웹이 한 것) · 「숫자로 바꿔 넣음」 · 「`formatValue`로 숫자를 글로 바꿈(형은 지나감)」이다. 셋째는 단위가 붙는다(아래 그리는 법에서 흉내로 씀)
+- 이미 있는 재료: `DetailList`(`components/table/DetailList.tsx:11-35` — `value?: ReactNode` · `note` · `variant` auto · boxed · lined · bare · columns · `columns` 2-4) · `StatusBadge` · `Panel`
+
+### 3. 레퍼런스
+
+#### 숫자 타일에 글 값을 받는가
+
+| 출처 | 값 자리의 형 | 글 값 |
+| --- | --- | --- |
+| Ant Design Statistic — https://ant.design/components/statistic | `value: string \| number` · `prefix` · `suffix: ReactNode` · `formatter: (value) => ReactNode` · `precision` · `groupSeparator` | 형은 글을 받는다. 글에 `precision` · 구분 기호를 어떻게 거는지는 문서에 없다 · 글 값 예시 없음 · 단위는 「Add unit through `prefix` and `suffix`」 |
+| Chakra UI Stat — https://chakra-ui.com/docs/components/stat | `Stat.ValueText`는 아무 자식(열린 슬롯) · 숫자는 그 안에 `FormatNumber` | 단위 예시 「3 hr 20 min」(`ValueUnit`). 「Use the `FormatNumber` component within `Stat.ValueText` to format the value」 — 숫자 서식은 숫자일 때만 |
+| Cloudscape — KeyValuePairs `interfaces.ts`(https://github.com/cloudscape-design/components/blob/main/src/key-value-pairs/interfaces.ts) · Box `interfaces.ts` | KeyValuePairs `value: React.ReactNode` · `columns` · Box `variant="awsui-value-large"` = 「"Display large light" typography」 | 큰 값은 글 꼴 하나(Box)로 값 종류를 가리지 않음. 대시보드 지침 본문은 스크립트 페이지라 못 읽음 |
+| Radix Themes Data List — https://www.radix-ui.com/themes/docs/components/data-list | Root · Item · Label · Value | 「Displays metadata as a list of key-value pairs.」 · 예시 첫 줄 Status 값이 **배지**(jade soft 「Authorized」) — 글 · 상태 값은 이름-값 목록 쪽 |
+| Red Hat Statistic — https://ux.redhat.com/elements/statistic/guidelines/ | title · data · body · icon · CTA | 「Data text is the number or percent that represents data.」 · data 7자 1줄 · 「a large icon can replace data text」는 「an edge case」 · 「By default, a statistic is always center aligned」 |
+| SAP Fiori iOS KPI — https://www.sap.com/design-system/fiori-design-ios/v25-8/components/kpis/usage | — | 본문 403 · 검색 요약만: 「A numeric value is mandatory for a KPI」(확인 못 함) |
+| Carbon — https://carbondesignsystem.com/data-visualization/dashboards/ | 숫자 타일 부품 없음 | 「The most important data should have the highest contrast and occupy the largest area.」 — 값 종류 규칙 없음 |
+| Shopify Polaris Text — https://github.com/Shopify/polaris/blob/main/polaris-react/src/components/Text/Text.tsx | `numeric?: boolean` 「Use a numeric font variant with monospace appearance」 | 고정폭 숫자는 **숫자일 때 켜는 것**(기본 꺼짐) |
+
+#### 정렬 · 고정폭 숫자 · 화면 읽기
+
+- 고정폭 숫자(`tabular-nums`)는 숫자 글자의 폭만 바꾼다. 한글 글 값에는 효과가 없을 것이다(CSS `font-variant-numeric` 정의 — 이번에 원문을 읽지 않음 · 추정). Polaris가 `numeric`을 따로 켜는 것과 같은 뜻이다. 패키지 `.kui-stat-value`는 늘 켜져 있고, 글 값이 와도 해가 없다(추정)
+- 정렬: 패키지 칸은 모두 시작 맞춤이다(`card.css` 540-551 `align-items: flex-start`). 숫자와 글이 섞여도 시작선은 같다. Red Hat의 가운데 맞춤은 홍보 통계(마케팅 쪽)라 대시보드 칸에 옮기지 않는다
+- 화면 읽기: 지금 칸의 읽는 이름은 「이름 + 값 + 단위 + 보조 글」(명세 52 접근성)이다. 글 값이면 단위가 없어야 「등급 플러스」로 읽힌다. 지금 `unit`을 빼면 기본 「건」이 붙는다(`StatTiles.tsx:64`) — 글 값을 숫자 형으로 흉내 내면 「플러스건」으로 읽힌다(추정 — 화면 읽기로 재지 않음)
+- 색: 글 값이 상태(「정상」 · 「위험」)여도 색만으로 알리지 않는다(규칙 31 · WCAG 1.4.1). 이름 배지(링크 꼴)에 이미 tone이 있다
+
+#### 정리 — 레퍼런스끼리 같은 것
+
+1. 값 자리가 글을 받는 쪽이 넷이다 — Ant(`string | number`) · Chakra · Cloudscape(노드) · Radix Data List(노드). 숫자만이라고 적은 쪽은 둘이다 — Red Hat(「number or percent」) · SAP(검색 요약)
+2. 글을 받는 쪽 가운데 **닫힌 형**(글자만)은 Ant 하나다. 나머지는 노드(열린 슬롯)다
+3. 숫자 서식(구분 기호 · 고정폭)은 숫자일 때만 건다 — Chakra `FormatNumber` · Polaris `numeric`
+4. 상태 같은 글 값을 **배지**로 그린 예는 Radix Data List(이름-값 목록) 하나다. 숫자 타일 안에서 배지 값을 쓴 예는 찾지 못했다
+5. 글 값의 크기를 숫자와 달리 하라는 규칙은 찾지 못했다. Ant · Chakra · Cloudscape 모두 같은 값 자리 · 같은 글 꼴이다
+
+### 4. 후보
+
+공통(셋 모두): 쓰는 법 when에 「건수 · 금액 · 짧은 상태 글」. 글 값 칸은 `total` 몫 · `formatValue`를 걸지 않는다.
+
+| | 가. 닫힌 꼴 — `value`가 글도 받음 | 나. 받지 않음 — 글 값은 `DetailList` | 다. 열린 슬롯 — `value: ReactNode` |
+| --- | --- | --- | --- |
+| API | `StatTile`을 갈래 둘로: `{ value: number \| null; unit?: string }` \| `{ value: string; unit?: never }`(글 값에 단위를 주면 tsc 오류). 글 값은 `formatValue` · `total` 몫을 건너뜀 · 빈 글은 「—」(DetailList와 같은 규칙) · 글 값은 `tabular-nums`를 끔(설계 — 그림은 같음 · 추정) | 지금 그대로. 쓰는 법 avoid에 「글 값(등급 · 상태)은 DetailList — 숫자 줄 아래 boxed 한 줄」 | `value: ReactNode`(Chakra `ValueText` · Cloudscape 꼴) · `formatValue`는 숫자일 때만 |
+| 웹 등급 | 숫자 줄 안 한 칸으로 — `{ id: "tier", label: "등급", value: "플러스", hint: "기한 없음 · 제한 단위까지" }`(옮기기 전 프리셋 꼴) | `Panel` → `DetailList variant="boxed" items={[{ label: "등급", value: "플러스", note }]}` — 줄 밖 그대로 | 가와 같거나 잎이 `<StatusBadge>`를 넣음 |
+| 원칙 1 | 맞음 — 잎은 글만 넘김 · 크기 · 색 · 위치는 부품 | 맞음 — 다만 「숫자 넷 중 하나가 글」인 줄을 그릴 길이 없음 | **어긋남** — 값 자리에 배지 · 링크 · 판이 들어올 수 있음 |
+| 원칙 2 | Ant Statistic(`string \| number` 닫힌 형) | Red Hat · SAP(숫자만) · Radix Data List(글 · 상태는 이름-값 목록) | Chakra · Cloudscape |
+| 에이전트 조립 흔들림 | 막음 — 형이 글 · 숫자만. 「Panel로 빼기」 · 「`formatValue`로 숫자를 글로」를 할 까닭이 없어짐 | 반쯤 — 글 값을 어디 둘지 쓰는 법이 정하지만, 지금 웹처럼 Panel `title`에 값을 넣는 길은 남음(린트에 안 걸림 — 위 구멍 3) | 못 막음 — 값 자리 안 손 배지 · 손 글 크기가 다시 들어옴(G1 B · G6 다와 같은 까닭) |
+| 바뀌는 모양 | 글 값 크기 · 긴 글(판정 2 · 3) | 웹 견본 · 프리셋 모두 「숫자 줄 + 목록 한 줄」 꼴 | 잎마다 |
+| 걷히는 것 | 탈출 0 · 웹 `Panel` 3곳(`sample/me` 1 · `StatCards` 1이 프리셋 둘에서 씀)과 `MeModel.tier` 따로 두기가 걷힘 | 탈출 0 · `Panel` → `DetailList` 바꿈만 | 가와 같음 |
+
+### 5. 권고
+
+**가(닫힌 꼴 — `value: number | string | null`, 글 값엔 단위 · 몫 없음)** 를 권고한다.
+
+까닭:
+1. 원칙 1 — 웹이 원한 것은 「숫자 칸 줄 안의 짧은 글 한 칸」이다. 옮기기 전 프리셋이 그 꼴이었다(넷 같은 크기). 글을 받는 닫힌 형이면 잎이 고르는 것은 글뿐이다
+2. 원칙 2 — Ant Statistic이 같은 형(`string | number`)을 닫힌 채로 받는다. 숫자 서식을 숫자에만 거는 것은 Chakra · Polaris와 같다
+3. 나(DetailList)는 레퍼런스에 맞다(Radix Data List). 그러나 숫자 셋과 등급 하나가 한 줄인 화면을 그리지 못한다. 웹이 Panel로 뺀 것과 같은 「줄 밖 판」이 남는다
+4. 다(노드)는 값 자리를 연다. G1 · G3 · G6 권고와 같은 까닭으로 고르지 않는다
+5. 글 값 크기는 숫자와 같게 권한다(판정 2). 같은 값 자리 · 같은 글 꼴은 Ant · Chakra · Cloudscape와 같다. 한 줄에서 값의 윗선 · 아랫선도 맞는다. 옮기기 전 견본의 「한 단계 작게」는 판정을 받지 않은 손 값이었다
+
+### 6. 근거 없음 · 확인 못 함
+
+- **근거 없음**: 글 값의 길이 문턱. Red Hat 「data 7자」는 숫자 · 백분율의 수다. 패키지는 「짧은 글(낱말 하나 둘)」을 쓰는 법에 적는 데서 그친다(판정 3)
+- **근거 없음**: 숫자 타일 안에서 배지 값(판정 2 다). 찾은 배지 값은 Radix Data List(이름-값 목록)뿐이다
+- **확인 못 함**: SAP Fiori KPI 본문(403 — 검색 요약만) · Cloudscape 대시보드 · KeyValuePairs 쓰는 법 본문(스크립트 페이지 — 형만 GitHub로 읽음) · Material 3 · Atlassian · Primer · Tremor에 숫자 타일 부품이 있는지는 찾아보지 않았다
+- **확인 못 함**: 글 값을 `formatValue`로 흉내 냈을 때 화면 읽기가 「플러스건」 또는 「플러스」로 읽는지 — 재지 않음(추정)
+- **추정**: `tabular-nums`가 한글 글 값의 폭을 바꾸지 않는다는 것 — 원문을 이번에 읽지 않음
+- G8 밖이지만 걸린 것: D-L3 내 것 화면은 옅은 판(`d-l3/me.tsx:42` `bg-(--panel)`) 안에 `StatTiles` 읽는 꼴(판 여럿)을 둔다 — 판 안 판(G6 판정 10과 같은 물음). 등급이 머리 배지와 판에 두 번 나온다(1절 2) — 가로 고치면 머리 배지를 둘지 잎이 정한다
+
+### 판정 항목과 그리는 법
+
+#### 판정 항목(원칙 3 — 하나씩)
+
+| # | 항목 | 후보 | 권고 |
+| - | --- | --- | --- |
+| 1 | 글 값을 받는 꼴 | (1) 칸 안 글 값(가 — `value: string`) (2) 받지 않음 · 글 값은 숫자 줄 아래 `DetailList` boxed(나) (3) 지금 — 숫자 줄 아래 `Panel` 제목(웹 지금) (4) 값 자리 노드(다) | (1) |
+| 2 | 글 값 크기 | (1) 숫자와 같은 `--kui-t` 700(옮기기 전 프리셋 · Ant · Chakra) (2) 한 단계 작게 `--kui-s` 700(옮기기 전 견본) (3) 배지(`StatusBadge` — Radix Data List 예) | (1) |
+| 3 | 긴 글 값 | (1) 줄바꿈(지금 `overflow-wrap: anywhere` · 자르지 않음 — 규칙 26 쪽) (2) 두 줄까지 · 넘치면 말줄임 + 풍선(`Truncate`) | (1) + 쓰는 법 「짧은 글」 |
+| 4 | 글 값의 단위 · 몫 | (1) 붙이지 않음 · 형으로 막음 (2) `unit`을 받음(「플러스 등급」 꼬리 글) | (1) — 꼬리 글은 `hint` |
+| 5 | 웹 등급 자리 | (1) 숫자 줄 안 넷째 칸(옮기기 전 프리셋) (2) 숫자 줄 아래 한 줄 목록 (3) 지금 판 | (1) — 1에서 (1)을 고르면 따라옴 |
+
+글 값 색은 판정에 올리지 않는다 — 본문색으로 둔다(규칙 31 · 이름 배지에 이미 tone).
+
+#### 판정 페이지에서 지금 부품으로 그리는 법
+
+자리: `app/gap/[slug]/slugs.ts`의 `GAP_SLUGS`에 `"g8"` · `gap-demo.tsx`의 `DEMOS`에 `g8: G8` · 새 `app/gap/[slug]/g8.tsx`("use client" · g6의 `pick()` · `LOOKS` 꼴 그대로) · 새 `app/gap/g8.css`(머리 주석 「빈틈 G8 판정 쪽 이음 — 판정 뒤 StatTiles · card.css로 옮기며 걷는다」 · g8.tsx에서 `import "../g8.css"`). 셸은 `PlainFrame` > `OverviewPage width="full" header={{ title: "G8 StatTiles 글 값", description }}`(g6과 같음). 검토 모드만(`page.tsx`가 막음).
+
+**글 값 칸 흉내** — 진짜 `StatTiles`를 쓰고 `formatValue`로 숫자 자리를 글로 바꾼다(지금 형 안에서 됨):
+
+```
+const TEXT = -1
+const tiles = [
+  { id: "active", label: "진행 중", value: 2, unit: "/ 3개", hint: "1개 더 신청할 수 있어요" },
+  { id: "soon", label: "종료 임박", value: 1, unit: "개", hint: "내일 종료되는 신청" },
+  { id: "past", label: "지난 신청", value: 7, unit: "개", hint: "종료 · 취소 · 만료" },
+  { id: "tier", label: "등급", value: TEXT, unit: "", hint: "기한 없음 · 제한 단위까지" },
+]
+<StatTiles label="내 현황 요약" tiles={tiles} formatValue={(n) => (n === TEXT ? tierText : n.toLocaleString("ko-KR"))} />
+```
+
+- `unit: ""`이면 `span.kui-stat-unit`이 빈 채 남고 앞 여백 4가 생긴다(눈에 안 보임 — 추정). `total`은 넘기지 않는다(글 칸에 「전체의 -3%」가 붙음)
+- 감싸개 `div.demo-gap-g8-tiles[data-size][data-cut]`이 판정 2 · 3을 건다. 글 칸이 마지막 칸이라 `li:last-child`로 고른다(`:has()`는 쓰지 않음)
+
+질의(모르는 값은 첫 값 = 권고):
+
+| 질의 | 값 | 그리는 것 |
+| --- | --- | --- |
+| `look` | `rec` · `now` · `preset` · `sample` | 한 번에 서는 꼴. `now` = `take=panel&n=3`(웹 지금 — `Stack gap="card"` > `StatTiles`(셋) + `Panel title="등급 — 김담당 · 플러스" headingLevel={2} description="기한 없음 · 제한 단위까지 신청할 수 있어요"` — 웹 `parts.tsx:317-331` 그대로) · `preset` = `take=tile&size=t&n=4`(옮기기 전 프리셋) · `sample` = `take=tile&size=s&n=3`(옮기기 전 견본) |
+| `take` (판정 1) | `tile` · `list` · `panel` · `badge` | `tile`: 위 흉내. `list`: 숫자 칸 셋 `StatTiles` + `DetailList variant="boxed" items={[{ label: "등급", value: "플러스", note: "기한 없음 · 제한 단위까지" }]}`. `panel`: `look=now`와 같음. `badge`: 아래 「배지 줄」 |
+| `size` (판정 2) | `t` · `s` | `s`: `.demo-gap-g8-tiles[data-size="s"] li:last-child .kui-stat-value { font-size: var(--kui-s); line-height: var(--kui-s-lh) }` — 윗줄에 `/* kui-allow overrides: 판정 쪽 후보 흉내(G8 판정 2 (2)) — 글 값 칸이 없어 한 칸만 작게 · 판정 뒤 걷는다 */` |
+| `long` (판정 3) | `0` · `1` | `1`: 글 값을 「플러스 등급 · 기한 없음 · 제한 단위까지 신청 가능」으로 |
+| `cut` (판정 3) | `0` · `1` | `1`: `.demo-gap-g8-tiles[data-cut] li:last-child .kui-stat-value { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }`(같은 `kui-allow` 주석). 풍선은 그리지 않음(판정은 잘린 모양만) |
+| `unit` (판정 4) | `none` · `tail` | `tail`: 글 칸 `unit: "등급"`(지금 꼴 그대로 붙음 — 「플러스 등급」) |
+| `form` | `read` · `link` | `link`: 칸마다 `href: "/gap/g8?at=<id>"` · `tone`(진행 중 `info` · 종료 임박 `warning` · 지난 `neutral` · 등급 `success`) — 한 판 꼴. 이름이 배지라 글 값과 함께 보는 그림 |
+| `n` | `4` · `3` | 숫자 칸 수(3이면 진행 중 · 종료 임박 + 등급) |
+
+**배지 줄(`take=badge`)** — 값 자리에 노드를 넣을 수 없어 읽는 꼴을 이음 CSS로 흉내 낸다. `ul.demo-gap-g8-read`(값은 `.kui-stat-read`와 같음 — `grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))` · 사이 `--kui-space-4` · 목록 꾸밈 없음) > `li` > `Panel aria-label={label}` > `div.demo-gap-g8-cell`(`flex` 세로 · 사이 `--kui-space-1`) 안에 `span.demo-gap-g8-label`(`--kui-x` · `--kui-x-lh`) · 값 `span.demo-gap-g8-value`(`--kui-t` · `--kui-t-lh` · `--kui-weight-title` · `tabular-nums`) 또는 `<StatusBadge tone="success" icon={null}>플러스</StatusBadge>` · 보조 `span.demo-gap-g8-note`(`--kui-x` · `muted`). 숫자 칸도 같은 흉내로 그려 한 줄이 같은 꼴이 되게 한다(진짜 `StatTiles`와 픽셀이 같지 않을 수 있음 — 추정).
+
+그림 조합(묶음 1 · 2처럼 라이트 · 다크 × 360 · 800 · 1280): 권고 `?look=rec` · 웹 지금 `?look=now` · 옮기기 전 둘 `?look=preset` · `?look=sample` · 목록 `?take=list` · 배지 `?take=badge` · 긴 글 `?long=1` · `?long=1&cut=1` · 꼬리 단위 `?unit=tail` · 링크 꼴 `?form=link` · `?form=link&look=now`.
+
+---
+
+## G10 — `ProductCard` 그림 비율이 1:1 · 4:5 밖을 받지 않음 (조사 · 2026-12-07)
+
+- 원문(`docs/D10-옮기기-빈틈.md` 34줄): 「G10 | `ProductCard` | photo 비율 1:1 · 4:5 밖 | 웹 1:1」
+- 관련 결정: `docs/decisions.md:121` 결정 115(D9 — 카드 그림 자리 · Photo 비율 넷) · `:122` 결정 116(D9 모양 판정 — 「50 ProductCard는 고친 뒤 좋음 — 세로 그림 자리 1:1 틀(넣은 그림이 2:3이어도 · 비율 넷 비교를 본 뒤 그대로 · 필요하면 나중에 바꿈)」 · 사용자 「그냥 그대로하자. 필요하면 나중에 비율 바꾸지 뭐.」) · `docs/권고-기록.md:378`(D9 ② 「50 ProductPhoto는 1:1 · 4:5 그대로 — 기초 5 「상품 사진 비율 둘 · 한 화면에서 하나」는 상품에 남기고 표지 · 안내 · 배너 자리에 넷」) · `docs/기초-나머지.md:11`(기초 5 「비율 둘(1:1 · 4:5) … 사케 문제 5의 「비율이 섞인다」를 막고」 — 판정 「제안대로」) · 원자료 `research/w0/foundation.json` 358-427
+- 읽은 곳: kriedombu-ui `master` 40b1717(`components/card/ProductCard.tsx` · `card-variant.tsx` · `components/photo/AspectRatio.tsx` · `Photo.tsx` · `components/styles/card.css` 617-660 · 770-860 · `photo.css` 1-40 · `layout.css` 165-174 · `components/layout/Grid.tsx` 1-41 · `contract/openapi.yaml` 2877-2896 · `app/(kui)/parts/_usage/card.ts` 51-82 · `app/(kui)/parts/_demos/product-card.tsx` · `docs/명세/40-카드-사진-배치-차트.md` 41-45 · 114-146 · 324-344). 웹 3161ad3(읽기만 · 옮기기 전은 `git show 3d2f0e1^` · `b8d1c59^`) · 웹 `docs/역반영-검수-D9.md`. 어드민 811c1ef 사본
+- 쓰는 말: **세로 그림 틀** = 세로 꼴 카드의 그림 칸(`.kui-product-media` · 사진 갈래는 `Photo`의 비율 틀). **안 그림** = `media`로 넘긴 그림(제 `ratio`가 있음)
+
+### 1. 잎이 손수 만든 것 · 잃은 것
+
+탈출 0이다(grep). 웹은 1:1을 받아들였고, 그 탓에 모양을 잃은 곳이 둘이다.
+
+| # | 어디(웹 3161ad3) | 옮기기 전 | 지금 | 잃은 것 |
+| - | --- | --- | --- | --- |
+| 1 | 프리셋 표지 카드 — `components/presets/d-l1/tile.tsx:21-41` `CardTile` · `d-l3/tile.tsx:20-38` `CoverTile`(둘 다 `media={<CoverPhoto cover={…} />}` — `parts.tsx:41-58`, 기본 `ratio = "2:3"`). 쓰는 곳 D-L1 `home.tsx:247` · `list.tsx:66` · `detail.tsx:83` · D-L3 `home.tsx:64` · `:92` · `list.tsx:70` · `detail.tsx:107` | `3d2f0e1^`(D9 앞): D-L1은 2:3 표지를 카드 폭의 64% 가운데(`classNames.media: "mb-4 w-[64%]"` · 글 가운데 맞춤) · D-L3은 2:3 표지를 칸 폭 전체 + 오른쪽 위 배지. 근거는 도서관 잎 「표지 줄」 · 「4열 격자」(파일 머리 주석) | 2:3 표지가 세로 그림 틀 1:1(`card.css:794-800`)을 채움 — 시드 색 표지 칸이 정사각이 됨 | 책 표지 꼴(세로로 긴 표지)이 정사각으로. 웹 D9 검수 「프리셋 카드 — ProductCard(1:1 그림 틀 …)」(`docs/역반영-검수-D9.md:77`) |
+| 2 | 견본 — `app/(site)/(sample)/kit/card/page.tsx:28-42` · `kit/save-share/page.tsx:59-64` | D9에서 처음 생김 | `media={<Photo … ratio="16:9" placeholder="stripes" />}` — 안 그림은 16:9인데 틀이 1:1로 바꿈. 절 설명이 「그림(1:1 틀)」(`kit/card/page.tsx:23`) | 16:9가 **말없이** 1:1이 됨(형 · 경고 없음) |
+| 3 | 견본 목록 — `app/(site)/(sample)/sample/page.tsx:127` `photo={{ ratio: "1:1" }}` | `b8d1c59^` 123-152: 그림 없는 손 카드 | 사진 갈래 1:1 자리표시(아이콘) | 잃은 것 없음 — 옮기며 그림 자리가 생김 |
+
+- 원문 「웹 1:1」이 위 셋 가운데 어느 곳을 가리키는지는 적혀 있지 않다(웹 `docs/decisions.md` · 커밋 글에 G10 줄 없음 — 확인 못 함). 셋 모두 적었다
+- 가로 꼴(`w-l3/card.tsx:21` `orientation="horizontal"` · 그림 열 96)은 안 그림 비율을 그대로 둔다(`card.css` 가로 규칙에 `aspect-ratio` 없음) — 잃은 것 없음
+- 웹 D9 검수 53줄: 「1:1 그림 틀로 카드가 길어져 첫 카드 아래 끝이 1280 × 900 화면 밖」 — 1:1도 이미 카드를 길게 만든다(시험 고침 기록)
+- 어드민(811c1ef): `ProductCard` · `Photo` · `AspectRatio`를 쓰지 않는다 — 같은 꼴 없음
+
+### 2. 패키지 지금 꼴
+
+- `ProductPhoto.ratio?: "1:1" | "4:5"`(`ProductCard.tsx:28-29` 「1:1 · 4:5 — 한 화면에서 하나만」) — 사진 갈래는 이 값을 `Photo ratio`에 그대로 넘긴다(`:124-133`). 계약 `openapi.yaml:2884` `photo: ProductPhoto`(갈래 1) · `:2896` `media: ReactNode`(갈래 2)
+- `media` 갈래(`:134-138`): `div.kui-product-media`에 넣고, 세로 꼴이면 그 틀이 **1:1 고정**이다 — `.kui-product[data-orientation="vertical"] .kui-product-media { aspect-ratio: 1 }` · 안 비율 틀은 `height: 100%; aspect-ratio: auto`로 틀을 채움(`card.css:794-800` · 주석 「넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」)」)
+- 공개 비율 형: `PhotoRatio = "1:1" | "4:5" | "2:3" | "3:4" | "4:3" | "16:9"`(`AspectRatio.tsx:7` · 주석 「상품 사진은 1:1 · 4:5 가운데 하나 … 나머지 넷은 표지 · 안내 · 배너 그림 자리」). `Photo`는 여기에 `"fill"`(`Photo.tsx:34`)
+- 격자: `CardGrid { size: sm | md | lg; cardVariant: flush | inset }`(`Grid.tsx:13-41`) — `cardVariant`는 문맥(`ProductCardVariantScope`)으로 카드에 내려가고, 카드가 다른 `variant`를 적으면 개발 경고(`ProductCard.tsx:96-104`). **「격자가 정하고 카드는 따른다」의 선례**다. 격자 칸은 subgrid 두 줄(링크 구역 · 값 구역 — `layout.css:165-174` · `card.css:657-661`)이라 같은 줄 카드의 값 줄이 맞는다
+- 쓰는 법(`_usage/card.ts:51-82`): `photo` 「사진 — { src, ratio, fit } 값」 · 예시 `photo={{ src, ratio: "1:1" }}`. 비율을 고르는 안내는 없다
+- 명세 40 「라. 사진」(41-45): 「상품 사진의 비율은 1:1 · 4:5 가운데 하나이고 한 화면에서 하나만 씁니다」 · 50 열린 것(146) 「세로 그림 자리 1:1 · 가로 두 열로 고친 뒤(비율은 필요하면 나중에)」
+- 비교 — `LinkCard`의 `media`는 틀이 없다(`card.css:351-375` — 안 그림 비율 그대로). 같은 「그림 자리」인데 두 카드가 다르게 군다
+
+### 3. 레퍼런스
+
+#### 비율 열거형
+
+| 출처 | 비율 | 기본 |
+| --- | --- | --- |
+| Carbon AspectRatio — https://github.com/carbon-design-system/carbon/blob/main/packages/react/src/components/AspectRatio/AspectRatio.tsx | `'1x1' \| '2x3' \| '3x2' \| '3x4' \| '4x3' \| '1x2' \| '2x1' \| '9x16' \| '16x9'` 「This will determine what aspect ratio your content will be displayed in.」 | `'1x1'` |
+| Carbon 2x Grid — https://carbondesignsystem.com/elements/2x-grid/overview/ | 「1:1, 2:1, 2:3, 3:2, 4:3, 16:9」 · 「When sizing boxes, constrain dimensions to one of the aspect ratios shown below whenever possible.」 · 「Doing so will heighten the perception of unity between products.」 | — |
+| Radix AspectRatio — https://www.radix-ui.com/primitives/docs/components/aspect-ratio (Themes는 이것을 물려받음 — https://www.radix-ui.com/themes/docs/components/aspect-ratio) | `ratio: number`(아무 값) · 비율 토큰 없음 | `1` |
+| Shopify Dawn 카드 — https://github.com/Shopify/dawn/blob/main/snippets/card-product.liquid | `media_aspect_ratio` 「Allowed values are `adapt`, `portrait`, and `square`. Defaults to `square`.」 — square 1 · portrait 0.8(4:5) · adapt = `card_product.featured_media.aspect_ratio`(그림 제 비율) · 그림 없으면 1 | square |
+| 앞 조사(`research/w0/foundation.json` 382-384 · 372-375) | Dawn 「square 100% · portrait 125%(4:5) · landscape 66.6%(3:2)」 · Spectrum 2 카드 3/2 · 모음 카드 1:1 | — |
+| Polaris Thumbnail — https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/components/images-and-icons/thumbnail.mdx | 정사각 크기만(24 · 40 · 60 · 80) · 큰 크기는 「Avoid this size in lists of like items.」 · 정사각 아닌 그림을 어떻게 하는지는 없음 | — |
+
+#### 한 줄(격자)에서 비율이 섞일 때
+
+- Dawn은 비율을 **카드가 아니라 구역(격자) 설정 하나**로 받는다 — `main-collection-product-grid.liquid` schema `image_ratio`(「Image ratio」: 「Adapt to image」 · 「Portrait」 · 「Square」 · 기본 `adapt`) → 카드마다 `media_aspect_ratio: section.settings.image_ratio`로 같은 값. 단 기본 `adapt`는 카드마다 그림 제 비율이라 **섞인다**(https://github.com/Shopify/dawn/blob/main/sections/main-collection-product-grid.liquid · `locales/en.default.schema.json`)
+- Shopify 도움말 — https://help.shopify.com/en/manual/products/product-media/product-media-types : 「For square product images, a size of 2048 x 2048 px usually displays best.」 · 「To make your images display to be the same size, you need to use a consistent aspect ratio」. https://help.shopify.com/en/manual/online-store/images/theme-images : 고정 그림 칸이면 다른 비율은 잘림(요약)
+- Carbon 2x Grid 「perception of unity」(위) — 상자를 비율 목록 안으로 묶으라는 말이다. 섞임 금지를 직접 적지는 않는다
+- 패키지 기초 5 「한 화면에서 하나」 — 위 셋과 같은 쪽
+
+#### 커머스 업계 비율
+
+- 1:1 — Dawn 카드 기본 square · Shopify 도움말 정사각 권장 · Spectrum 모음 카드 · Polaris Thumbnail
+- 4:5 — Dawn portrait(0.8)
+- 3:4 · 2:3 — Carbon 열거형에 있음. 「패션은 3:4 · 2:3」 같은 업계 관행은 디자인 시스템 문서에서 찾지 못했다(근거 없음). 웹의 2:3은 책 표지(도서관 시안) 까닭이다
+- 4:3 · 16:9 — Carbon · 2x Grid · 패키지 표지 · 안내 · 배너 자리(결정 115)
+
+#### 정리 — 레퍼런스끼리 같은 것
+
+1. 비율은 **열거형**이다(Carbon 9 · Dawn 3 · 패키지 6). Radix만 아무 수다
+2. 상품 카드의 기본은 **1:1**이다(Dawn · Shopify · Carbon 기본 · Spectrum 모음)
+3. 비율은 **격자(구역) 하나가 정한다** — Dawn 구역 설정 · 패키지 `cardVariant` 선례. 카드마다 다른 비율은 Dawn `adapt`(그림 제 비율)뿐이다
+4. 같은 크기로 보이려면 비율이 같아야 한다(Shopify · Carbon 「unity」 · 기초 5)
+
+### 4. 후보
+
+공통(셋 모두): 가로 꼴은 지금 그대로(그림 열 96 · 안 그림 비율). 사진 채우기(`fit` 기본 `contain`)는 바꾸지 않는다.
+
+| | 가. 격자가 하나를 정함(닫힌 꼴) | 나. 카드마다 고름(열거형만 넓힘) | 다. 그림 제 비율(Dawn adapt) |
+| --- | --- | --- | --- |
+| API | `CardGrid photoRatio?: PhotoRatio`(기본 `"1:1"` — `cardVariant`처럼 문맥으로 내려감) + 격자 밖 카드는 `ProductCard ratio?: PhotoRatio`(격자 안에서 다르게 적으면 개발 경고 — `variant`와 같은 규칙). `photo.ratio`는 걷음(또는 `ratio`의 옛 이름으로 경고). 세로 그림 틀은 사진 · `media` 모두 그 비율. 안 그림의 제 비율이 다르면 틀이 이기고 개발 경고(안 비율 틀의 `data-ratio`를 개발 중에만 읽음 — 추정 · 설계로 정함) | `photo.ratio: PhotoRatio` · 새 `mediaRatio?: PhotoRatio`(기본 1:1). 섞임은 쓰는 법 글로만 막음 | 세로 `media` 틀의 1:1을 걷음 — 안 그림 비율 그대로(`LinkCard`와 같게) · 사진 갈래는 `photo.ratio: PhotoRatio` |
+| 한 줄 섞임 | **형으로 막힘**(격자 하나 = 비율 하나) — 기초 5를 구조로 지킴 | 막히지 않음(쓰는 법 · 사람 검토) | 늘 섞일 수 있음 — 같은 줄 카드의 글이 다른 높이에서 시작(subgrid는 링크 구역째만 맞춤 · 추정) |
+| 원칙 1 | 맞음 — 잎은 격자에 비율 하나만 고름 | 반 — 카드마다 고르는 길이 열림 | 어긋남 — 그림이 모양을 정함 |
+| 원칙 2 | Dawn 구역 설정 · Shopify 「consistent aspect ratio」 · Carbon 열거형 · 패키지 `cardVariant` | Carbon 열거형 | Dawn `adapt` |
+| 에이전트 조립 흔들림 | 막음 — 지금 「안 그림 16:9가 말없이 1:1」(1절 2)이 경고로 보임 · 비율은 격자 속성 하나 | 줄어듦 — 비율은 열리나 카드마다 다르게 적는 실수는 그대로 | 늚 — 안 그림마다 비율이 다르면 줄이 들쭉날쭉 |
+| 웹 영향 | 프리셋 표지 카드 → 격자(또는 카드) `ratio="2:3"`. 프리셋 격자 6곳이 손 `ul.grid`라 카드 `ratio`를 쓰거나 `CardGrid`로 옮김(위 구멍 2) · 견본 16:9는 `CardGrid photoRatio="16:9"` 또는 1:1 그대로 · 견본 목록 1:1 그대로 | 카드마다 `mediaRatio="2:3"` | 고칠 것 없음(안 그림 비율이 그대로 나옴) |
+| D9 판정(결정 116)과 | 기본 1:1을 지킴 — 2:3은 잎이 고를 때만 | 같음 | 1:1 판정을 **뒤집음** |
+
+### 5. 권고
+
+**가(격자가 하나를 정함 — `CardGrid photoRatio` + 격자 밖 카드 `ratio` · 기본 1:1)** 를 권고한다.
+
+까닭:
+1. 기초 5 「한 화면에서 하나」(판정 「제안대로」)를 글이 아니라 형으로 지킨다. 지금은 `media` 틀이 늘 1:1이라 저절로 지켜질 뿐이고, 검사는 없다(위 구멍 1)
+2. 원칙 2 — Dawn이 비율을 구역 설정 하나로 받고, Shopify가 「consistent aspect ratio」를 권한다. 패키지 안에는 `cardVariant`가 같은 「격자가 정하고 카드는 따른다」 꼴이다
+3. D9 판정(결정 116 — 세로 그림 자리 1:1 · 「필요하면 나중에 비율 바꾸지 뭐」)을 뒤집지 않는다. 기본은 1:1 그대로이고, 웹 프리셋처럼 표지가 필요한 화면만 2:3을 고른다
+4. 열거형은 이미 공개된 `PhotoRatio` 여섯을 다시 쓴다. 새 형을 만들지 않는다(권고-기록 378에서 「형을 둘로 나눔」을 고르지 않은 것과 같은 결)
+5. 지금 「안 그림 비율이 말없이 무시됨」(1절 2)이 개발 경고로 드러난다. 에이전트가 `ratio="16:9"`를 적고 1:1을 받는 일이 사라진다
+
+### 6. 근거 없음 · 확인 못 함
+
+- **근거 없음**: 「패션 3:4 · 2:3」 같은 커머스 업계 비율 관행 — 디자인 시스템 문서에서 찾지 못함. 웹 2:3의 까닭은 책 표지 시안(도서관 잎)이다
+- **근거 없음**: 세로로 긴 비율에서 그림을 카드 폭보다 좁게 가운데 두는 꼴(옮기기 전 D-L1 64%) — 레퍼런스에 없음(판정 4 (2))
+- **근거 없음**: 상품 카드에 가로 비율(4:3 · 16:9)을 쓰는 것 — Carbon 열거형에는 있으나 상품 카드 레퍼런스(Dawn · Shopify)는 1:1 · 4:5 · 그림 제 비율뿐이다. 웹 견본 16:9는 견본 줄무늬 자리다
+- **확인 못 함**: Carbon AspectRatio 쓰는 법 본문(`/components/aspect-ratio/usage/` 404 — 형은 GitHub 소스로 · 지침은 2x Grid 쪽으로 읽음) · Material 3 이미지 비율 지침(찾아보지 않음 — 앞 묶음에서 m3 본문은 스크립트 페이지) · Polaris에 상품 카드 비율 규칙이 있는지(Thumbnail만 읽음)
+- **확인 못 함**: 원문 「웹 1:1」이 1절 셋 가운데 어디인지
+- **추정**: 다(adapt)에서 같은 줄 카드의 글 시작 높이가 달라진다는 것 — subgrid가 링크 구역째로만 줄을 맞춰서(`layout.css:165-174` · `card.css:657-661`)라고 읽었을 뿐 재지 않음. 판정 그림 `?at=adapt`로 본다
+- **추정**: 안 그림 비율과 틀 비율이 다를 때 개발 경고를 낼 수 있다는 것(안 `.kui-aspect[data-ratio]`를 개발 중에 읽음) — 설계로 정할 것
+- G10 밖이지만 걸린 것: 세로 비율 + `fit="contain"`(기본)이면 실제 사진에 빈 띠가 생길 수 있다(기초 5 「채우기 방식 = 근거 없음」) — 후보에 넣지 않음
+
+### 판정 항목과 그리는 법
+
+#### 판정 항목(원칙 3 — 하나씩)
+
+| # | 항목 | 후보 | 권고 |
+| - | --- | --- | --- |
+| 1 | 비율을 정하는 자리 | (1) 격자 하나(`CardGrid photoRatio` + 격자 밖 카드 `ratio` — 가 · Dawn 구역 설정) (2) 카드마다(나) (3) 그림 제 비율(다 · Dawn adapt) | (1) |
+| 2 | 열 비율 | (1) `PhotoRatio` 여섯(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) (2) 세로 넷(1:1 · 4:5 · 3:4 · 2:3 — 상품 · 표지) (3) 지금 둘 + 2:3 | (1) — 이미 공개된 형 하나 |
+| 3 | 기본 비율 | (1) 1:1(지금 · Dawn · Shopify) (2) 4:5 | (1) |
+| 4 | 세로로 긴 비율(2:3 · 3:4)의 그림 칸 | (1) 카드 폭을 다 씀(카드가 길어짐 — D9 「길어 보임」과 같은 물음) (2) 가운데 좁게 64%(옮기기 전 D-L1) (3) 1:1 틀에 담음(지금) | (1) — 길면 격자 `size`로 카드 폭을 줄임. D9 판정과 겹쳐 그림으로 봄 |
+| 5 | 안 그림 비율이 틀과 다를 때 | (1) 틀이 이김 · 개발 경고 (2) 안 그림이 이김(틀 걷음) | (1) |
+| 6 | 가로 꼴 그림 열 | (1) 안 그림 비율 그대로(지금) (2) 격자 비율을 따름 | (1) |
+
+#### 판정 페이지에서 지금 부품으로 그리는 법
+
+자리: `GAP_SLUGS`에 `"g10"` · `DEMOS`에 `g10: G10` · 새 `app/gap/[slug]/g10.tsx`("use client" · `pick()` · `LOOKS`) · 새 `app/gap/g10.css`(머리 주석 「빈틈 G10 판정 쪽 이음 — 판정 뒤 ProductCard · CardGrid · card.css로 옮기며 걷는다」). 셸은 `PlainFrame` > `OverviewPage width="full" header={{ title: "G10 ProductCard 그림 비율", description }}`.
+
+그림 자산이 없다(`public/`은 `.gitkeep`만 — G6 절). 그림은 모두 `Photo src={null} alt="" placeholder="tone" seed={`g10-${i}`} cover={{ title, sub }}`(웹 `CoverPhoto`와 같은 꼴) · 견본 16:9 흉내는 `placeholder="stripes"`.
+
+카드: `CardGrid size={size} cardVariant={card}` 안에 `ProductCard` 여덟 — `href={HERE(`?at=item-${i}`)}` · `name` · `headingLevel={2}` · `media={<Photo … ratio={안 그림 비율} />}` · `eyebrow`(분류 글) · `description`(한 줄) · `badges={<StatusBadge tone="success">신청 가능</StatusBadge>}`(짝수 카드만) · `price={<Price value="12,000원" note="묶음" />}`. 사진 갈래 비교는 `photo={{ ratio: "1:1" | "4:5" }}`(지금 형 안 — 덮기 없이 그대로 됨).
+
+**틀 비율 흉내** — 카드는 `data-*`를 넘긴다(계약 passthrough). 카드마다 `data-demo-ratio={틀 비율}`를 달고 이음 CSS가 세로 그림 틀만 바꾼다:
+
+```
+/* kui-allow overrides: 판정 쪽 후보 흉내(G10 판정 1-5) — 세로 media 틀이 1:1뿐이라 비율 후보를 그림으로 보이려고 틀을 바꾼다 · 판정 뒤 걷는다 */
+.kui-product[data-demo-ratio="4:5"][data-orientation="vertical"] .kui-product-media { aspect-ratio: 4 / 5; }
+/* … 2:3 · 3:4 · 4:3 · 16:9 같은 꼴 — 1:1은 지금 값이라 줄 없음 */
+```
+
+- 다(adapt) 흉내: `.demo-gap-g10[data-at="adapt"] .kui-product-media { aspect-ratio: auto }` + `.demo-gap-g10[data-at="adapt"] .kui-product-media > .kui-aspect { height: auto }` + 안 그림 `data-ratio`마다 `… > .kui-aspect[data-ratio="2:3"] { aspect-ratio: 2 / 3 }`(card.css 797-800이 안 틀을 `aspect-ratio: auto`로 두어 되살려야 함 · 같은 `kui-allow` 주석)
+- 판정 4 (2) 흉내: `.demo-gap-g10[data-fit="center"] .kui-product-media { width: 64%; margin-inline: auto; margin-block-start: var(--kui-card-p) }`(flush 위 모서리는 그대로라 모양이 조금 다를 수 있음 — 추정)
+
+질의(모르는 값은 첫 값 = 권고):
+
+| 질의 | 값 | 그리는 것 |
+| --- | --- | --- |
+| `look` | `rec` · `now` · `dl1` · `dl3` · `kit` | 한 번에 서는 꼴. `now` = 안 그림 2:3 · 틀 1:1(덮기 없음 — 웹 프리셋 지금) · `dl1` = `r=2:3&fit=center`(옮기기 전 D-L1) · `dl3` = `r=2:3`(옮기기 전 D-L3 — 칸 폭 전체) · `kit` = 안 그림 16:9 줄무늬 · 틀 1:1(웹 견본 지금) |
+| `at` (판정 1) | `grid` · `card` · `adapt` | `grid`: 여덟 모두 같은 `data-demo-ratio`. `card`: 카드마다 `["1:1", "2:3", "4:3", "3:4"]`를 돌려 섞임(나를 골랐을 때 같은 줄 모양). `adapt`: 틀을 걷고 안 그림 비율을 카드마다 섞음 |
+| `r` (판정 2 · 3) | `1:1` · `4:5` · `2:3` · `3:4` · `4:3` · `16:9` | 틀 비율(`at=grid`) · 안 그림도 같은 비율 |
+| `inner` (판정 5) | `same` · `16:9` | `16:9`: 안 그림은 16:9 줄무늬 · 틀은 `r` — 틀이 이긴 모양. `at=adapt`와 함께면 안 그림이 이긴 모양 |
+| `fit` (판정 4) | `full` · `center` · `square` | `full`: 카드 폭 전체. `center`: 위 64% 흉내. `square`: 틀 1:1 그대로(덮기 줄을 빼고 안 그림만 `r`) |
+| `size` | `md` · `sm` · `lg` | `CardGrid size` — 판정 4 (1)에서 카드 길이를 격자 크기로 줄이는 모양 |
+| `card` | `flush` · `inset` | `CardGrid cardVariant` |
+| `photo` | `0` · `1` | `1`: 사진 갈래 `photo={{ ratio: r === "4:5" ? "4:5" : "1:1" }}`(지금 형이 받는 둘 — 아이콘 자리표시) |
+| `row` (판정 6) | `0` · `1` | `1`: 격자 아래 가로 꼴 둘 `ProductCard orientation="horizontal" media={<Photo … ratio="2:3" />}`(+ `data-demo-ratio`를 주어도 가로 규칙엔 줄이 없어 그대로임을 보임) |
+
+그림 조합(라이트 · 다크 × 360 · 800 · 1280): 권고 `?look=rec`(1:1) · 표지 격자 `?r=2:3` · `?r=2:3&size=sm` · `?r=3:4` · `?r=4:5` · 웹 지금 `?look=now` · 옮기기 전 `?look=dl1` · `?look=dl3` · 견본 `?look=kit` · `?r=16:9&inner=16:9` · 섞임 `?at=card` · adapt `?at=adapt` · 틀이 이김 `?r=2:3&inner=16:9` · 사진 갈래 `?photo=1&r=4:5` · 가로 꼴 `?row=1`.
+
+---
+
+## G9 — 날짜 글 `dateText`에 없는 「10월 12일 (월)」 꼴 (조사 · 2026-12-07)
+
+- 원문(`docs/D10-옮기기-빈틈.md` 33줄): 「G9 | `dateText` | 「10월 12일 (월)」 꼴 | 웹 「2026.10.12」 꼴로」
+- 읽은 곳: kriedombu-ui `master` 40b1717(`components/input/date-text.ts` · `DateField.tsx` · `DateRange.tsx` · `segment-field.tsx` · `components/lint/rules.ts` 448-513 · `assembly.ts:147` · `components/copy/ko.ts` 133-164 · `components/status/DueText.tsx` · `components/table/Timeline.tsx` · `table-types.ts` · `contract/openapi.yaml` 3885-3895 · 3986-3989 · `README.md:283` · `docs/규칙.md` 102 · 633 · 1112 · `docs/decisions.md` 126 · 127(결정 121) · 커밋 680409e · `lib/mock/seed.ts`) · 웹 보일러플레이트 master 3161ad3(읽기만 · 커밋 879329e · 375f9a6 · 953443c) · 어드민 811c1ef 사본(읽기만)
+- 말: **숫자 꼴** = 「2026.10.12」(지금 `dateText`) · **월일 꼴** = 「10월 12일」 · **요일 붙은 월일 꼴** = 「10월 12일 (월)」 · **손 셈** = 잎이 `Intl` 없이 `getUTCMonth()` 같은 셈으로 날짜 글을 만드는 것(조립 린트 `no-runtime-date-format`이 짚지 않는 길)
+
+### 1. 잎이 손수 만든 것 · 잃은 것
+
+**원문 「잎에서」 칸과 실물이 어긋난다.** 웹은 「2026.10.12」로 바꾸지 않았다. 옛 `Intl.DateTimeFormat` 결과와 같은 「10월 12일 (월)」을 손 셈으로 지켰다(웹 `docs/decisions.md:19` 「날짜 글 「10월 12일 (월)」은 런타임 ICU 대신 셈으로(`lib/sample/kit.ts`) — 패키지 `dateText`는 「2026.10.12」 꼴만(빈틈 목록). 옛 Intl 결과와 같은 글인지 두 날짜로 대조.」). 탈출(`kui-allow`)은 0이다 — 손 셈은 린트에 걸리지 않아 탈출 장부에 잡히지 않는다.
+
+| # | 어디 | 잎이 만든 것 | 쓰는 자리 | 왜 패키지로 안 되는가 |
+| - | --- | --- | --- | --- |
+| 1 | 웹 `lib/sample/kit.ts:169-177` `formatSampleDate`(879329e — 옛 꼴은 `new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short", timeZone: "Asia/Seoul" })`) | 「10월 12일 (월)」 — 요일 괄호 앞 **띄움** · 글자 「일월화수목금토」를 잎 배열로 | 부품 견본 상세 정의 목록 `kit/card/[id]/page.tsx:63`(`<dd>`) · 표 열 `kit/table/page.tsx:40` · 자리표시 카드 `sub` `kit/placeholder/page.tsx:71` · 목록 줄 meta 「날짜 · 장소」 `kit/_parts/sample-bits.tsx:40` | `dateText`가 숫자 꼴 하나(`date-text.ts:21-23`) · 런타임 ICU는 결정 121로 막힘 |
+| 2 | 웹 `lib/sample/screens/format.ts:15-19` `formatDate`(953443c · 2026-10-08 — 패키지 이전부터) | 「10월 15일(목)」 — 괄호 앞 **붙임** · UTC 셈 | 내 신청 목록 meta `sample/me/page.tsx:252` · `:256` 「…에 끝나요」 · 신청 칸 안내 문장 `request-panel.tsx:105` · `:168` · `:199` · 취소 결과 `cancel-request.tsx:48` · 프리셋 견본 `lib/presets/samples/load.ts:142` · `:632` · `:636` | 1과 같음 |
+| 3 | 웹 `format.ts:21-27` `dueLabel` | 「오늘까지」 · 「내일까지」 · 「3일 남음」 · 「2일 지남」(상대 꼴) | 프리셋 견본 `load.ts` | 패키지 `DueText`(74)는 글을 받기만 한다(`DueText.tsx:1` 「글은 앱이 서버 시각 하나로 만든다 … 부품은 시계를 보지 않는다」) — G9 밖 · 적기만 함 |
+
+같은 꼴 훑기 — 어드민(811c1ef):
+
+| # | 어디 | 잎이 만든 것 | 쓰는 자리 |
+| - | --- | --- | --- |
+| 4 | `lib/format.ts:1-35` `formatDate` · `formatDateTime` | 「2026-10-21」(**하이픈**) · 「2026-10-21 09:00」(24시간 · 서울 +9시간 고정 셈) | 표 열 `items-list.tsx:79` · `recent-table.tsx:44` · `audit-list.tsx:44`(시각) · `admins-list.tsx:69`(마지막 로그인 시각) · 상세 머리 meta `item-detail.tsx:233` 「#id · 날짜 등록」 · 정의 목록 `admin-detail.tsx:229` · `:232` · `item-detail.tsx:326` · 활동 `item-detail.tsx:337` · `admin-detail.tsx:259` · 할 일 설명 `todo-list.tsx:32` |
+
+- 어드민은 **사용자 결정으로 숫자 꼴을 하이픈으로 정했다**(어드민 `docs/decisions.md:19` D11 「날짜 표기 하나(`2026-10-21` · `2026-10-21 09:00` — `lib/format.ts`)」 · 2026-10-21 — 패키지 이전) · 옮길 때 그대로 둠(D43 ② 「**날짜 꼴은 그대로**(2026-10-21 09:00 — 사용자 결정 2026-10-21) · `Intl.DateTimeFormat` 대신 서울 +9시간 고정 셈 … `dateText`(2026.10.21)로 바꾸지 않음」). 원문 G9에는 없지만 같은 원인(패키지 날짜 글 꼴이 모자람)의 같은 결과다
+- 패키지 견본 앱도 손 셈을 한다: `lib/mock/seed.ts:17` `dateText`(패키지 것과 같은 셈을 따로) · `:78` · `:84` 「2026.11.25 09:10」(24시간 — 패키지 `timeText`는 「오전 9:10」 12시간 꼴 · `date-text.ts:48-58`) → 견본 주문 상세 활동 `order-detail.tsx:237` · 검토 머리 meta `review-frame.tsx:281`
+- 그래서 **지금 화면에 나오는 날짜 꼴이 다섯**이다: 패키지 「2026.10.12」 · 웹 「10월 12일 (월)」 · 웹 「10월 15일(목)」 · 어드민 「2026-10-21」 · 시각은 패키지 12시간 「오전 9:05」 ↔ 어드민 · 견본 24시간 「09:00」
+
+### 2. 패키지 지금 꼴(40b1717)
+
+- `components/input/date-text.ts`
+  - `readDate(iso)`(12-19) — `@internationalized/date` `parseDate`. **날짜만 있는 ISO만 읽는다** — 시각이 든 값은 null → `dateText`가 빈 글(node로 확인: `parseDate("2026-10-12T09:00:00Z")` → 「Invalid ISO 8601 date string … Use parseAbsolute() instead.」). 어드민의 `lastLoginAt` · 활동 시각 같은 값은 넣을 수 없다
+  - `dateText(iso)`(21-23) — 「2026-11-25」 → 「2026.11.25」(하이픈을 점으로 바꿀 뿐 · 꼴 인자 없음)
+  - `dateRangeText(from, to)`(25-33) — 「2026.11.25 - 2026.11.30」
+  - `timeText(text)`(48-58) — 「HH:MM」 → 「오전 9:05」. 주석: 「런타임 ICU(Intl.DateTimeFormat)에 맡기지 않는다 — ICU · CLDR 판마다 글이 달라질 수 있고(CLDR 49의 한국어 날짜 「/」처럼) 서버와 브라우저의 판이 다르면 서버 HTML과 첫 그림이 갈린다. 낱말은 문구(copy/ko.ts time.am · pm)」
+  - 날짜 + 시각을 한 글로 내는 것은 없다 · 시간대를 받는 것도 없다(`AriaRouter timeZone` · `useTimeZone`은 있음 — `aria-router.tsx:26-56`)
+- 규칙 27(`docs/규칙.md:102`): 「날짜 표기 | **2026.11.25**, 기간 **2026.11.25 - 2026.11.30** | 제안은 YYYY-MM-DD → 여쭘-2(3A)가 바꿈 | `dateText` · `dateRangeText` · `DateField` · `DateRange`. 값(저장 · 주소)은 ISO 그대로」 · 4.13(633): 「범위는 하이픈 「10 - 20」, 물결을 쓰지 않습니다. 날짜는 2026.11.25, 기간은 2026.11.25 - 2026.11.30(여쭘-2)」. **요일 · 월일 꼴 · 상대 꼴 · 연도 생략 규칙은 없다**(규칙 · 05 정한 것 · 권고 기록 grep 0)
+- 결정 121(`docs/decisions.md:127`): 「런타임 ICU에 날짜 · 시각 글을 맡기는 호출을 막는 린트(…)를 D10 ②의 공유 ESLint 설정에 넣어 앱(보일러플레이트)에도 검」. 그 앞 줄(`docs/decisions.md:126` · 2026-12-03): 「유지 줄기 `v0.1.x`(00a6750 = v0.1.1에서) — 날짜 · 시각 구획 글 ICU 독립(680409e)을 0.1 줄에 옮긴 v0.1.2(release 3f821c4 · v0.1.x abb95a6)」. 680409e 커밋 글: 「원인: CLDR 49가 한국어 숫자 날짜 꼴을 y. M. d. → y/M/d로 바꿈. Homebrew node는 시스템 ICU 79에 링크돼 서버는 2026/11/25, 브라우저(CLDR 48)는 2026. 11. 25. → judgement copy · pack 각 45/1,266 빨강.」
+- 린트: `no-runtime-date-format` — 닫은 목록 `RUNTIME_DATE_PATHS` 11가지(`rules.ts:448-513` — Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · toLocaleDateString · toLocaleTimeString · Date · Temporal의 toLocaleString · DateFormatter · useDateFormatter · 글 없는 DateSegment). 메시지가 대신 쓸 것으로 `DATE_REPLACES = "dateText · dateRangeText · timeText(kriedombu-ui)"`(`assembly.ts:147`)를 가리키는데 **그 셋으로 「10월 12일 (월)」을 만들 수 없다** — 잎이 손 셈으로 가는 까닭
+- 문구(`copy/ko.ts`): `date`(133-149 — 달력 · 범위 안내 · 「오늘」) · `time`(150-164 — 「오전」 · 「오후」 · 「시」). 요일 · 월 · 일 낱말은 없다
+- 계약(`contract/openapi.yaml:3889-3895` · `3986-3989`): `dateText: (iso: string | null | undefined) => string` · `dateRangeText` · `timeText` — 꼴 인자 없음. README 283줄: 「`dateText` · `dateRangeText` · `timeText` | 「2026.11.25」 · 「2026.11.25 - 2026.11.30」 · 「오전 9:05」 글」
+- 날짜를 담는 부품: `Timeline`만 `<time dateTime>`을 그린다(`Timeline.tsx:15` `at: { dateTime: string; text: string }` · `:84`). 표 열(`Column.cell` — `table-types.ts:13`) · 정의 목록 · 머리 `meta` · 카드는 날짜를 그냥 글로 받는다. `Column.isNowrap` 설명이 「짧은 값(번호 · 날짜 · 수단)」(`table-types.ts:19-20`)
+- 입력 칸: `DateField` · `DateRange`는 구획 글을 「2026.11.25」 꼴로 그린다(`segment-field.tsx` literalText — 680409e) — 정적 날짜 글과 입력 칸의 꼴이 지금은 같다
+
+### 3. 레퍼런스
+
+#### 국립국어원 — 한글 맞춤법 부록 「문장 부호」(2017 고시 · https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001&regltn_no=287 — 부록을 직접 읽음)
+- 마침표 (2): 「아라비아 숫자만으로 연월일을 표시할 때 쓴다.」 예 「1919. 3. 1.」 · 「10. 1.~10. 12.」. 해설: 「‘일’을 나타내는 마침표는 생략해서는 안 된다.」 — **표준 숫자 꼴은 「2026. 10. 12.」**(띄어 쓰고 끝 마침표). 패키지 「2026.10.12」는 이와 다르다 — 규칙 27이 사람 판정(여쭘-2 3A)으로 고른 것이라 이 빈틈에서 다시 열지 않고 적기만 한다
+- 소괄호 (1): 「주석이나 보충적인 내용을 덧붙일 때 쓴다.」 예 「**2014. 12. 19.(금)**」 — 요일은 괄호로 · 괄호 앞 **붙임**
+- 물결표: 「기간이나 거리 또는 범위를 나타낼 때 쓴다.」 예 「9월 15일~9월 25일」 · 붙임 「물결표 대신 붙임표를 쓸 수 있다.」 예 「9월 15일-9월 25일」 — 패키지 「 - 」(앞뒤 띄움 · 물결 없음 — 4.13)은 이 붙임의 꼴을 띄어 쓴 것
+
+#### Unicode CLDR · ECMA-402 `Intl.DateTimeFormat`(이 기계에서 node로 찍음 — 결정 121 때문에 런타임에서 쓰지 않고 꼴의 출처로만)
+| 선택 | ICU 73.2 · CLDR 43.1(node 20.11) | ICU 79.1 · CLDR 49.0(node 24.22 · 26.13) |
+| --- | --- | --- |
+| `{ month: "long", day: "numeric", weekday: "short" }` | 10월 12일 (월) | 10월 12일 (월) |
+| `{ year, month: "long", day, weekday: "short" }` | 2026년 10월 12일 (월) | 2026년 10월 12일 (월) |
+| `dateStyle: "full"` | 2026년 10월 12일 월요일 | 같음 |
+| `dateStyle: "long"` | 2026년 10월 12일 | 같음 |
+| `{ month: "short", day: "numeric" }` | 10월 12일 | 같음 |
+| `{ year, month: "numeric", day: "numeric" }` | 2026. 10. 12. | **2026/10/12** |
+| `dateStyle: "medium"` | 2026. 10. 12. | 2026. 10. 12. |
+| `{ month: "numeric", day, weekday: "short" }` | 10. 12. (월) | 같음 |
+- `formatToParts`(요일 붙은 월일): `10월` · ` ` · `12` · `일 (` · `월` · `)` — **CLDR 한국어 꼴은 괄호 앞 띄움**(국립국어원 예와 다름)
+- 글로 된 꼴(월 · 일 · 요일)은 CLDR 43 → 49 사이 바뀌지 않았고 숫자 꼴만 바뀌었다 — 패키지가 꼴 글을 굳혀 셈으로 내면(지금 `timeText`처럼) ICU 판과 무관하다
+- `Intl.RelativeTimeFormat("ko", { numeric: "auto" })`: 「어제」 · 「오늘」 · 「내일」 · 「3일 전」 · 「2시간 전」(같은 기계)
+
+#### Carbon — Date picker usage(https://carbondesignsystem.com/components/date-picker/usage/)
+- 「The date format can be displayed differently depending on your location.」 · **「Localizing static dates in the same UI is also recommended if you choose to localize your date entries.」** — 입력 칸과 정적 날짜 글은 같은 꼴로
+- 요일: 「Use a calendar picker when the user needs to know a date's relation to other days such as the day of the week it falls on or its proximity to today.」 — 요일이 필요한 때를 「다른 날과의 관계」로 짚음
+- Carbon 글쓰기(https://carbondesignsystem.com/guidelines/content/writing-style/)에는 날짜 꼴 규칙이 없고 IBM Style로 넘긴다 — 확인 못 함
+
+#### Shopify Polaris — Grammar and mechanics(https://shopify.dev/docs/apps/design/content/grammar-and-mechanics · 옛 polaris.shopify.com 주소는 옮겨짐)
+- 「Use the month's full name. If there isn't enough space, then use three-letter abbreviations.」 · **「Don't write dates with numerals only.」**(Don't 「12/11/24」)
+- 「Use consistent timestamp formats by following these examples.」 — Less than 1 min 「Just now」 · 1–60 min 「13 minutes ago」 · Today 「10:30 am」 · Yesterday 「Yesterday at 10:30 am」 · In the last 7 days 「Friday at 10:30 am」 · 7 days to 1 year 「Aug 14 at 10:30 am」 · More than 1 year 「Aug 14, 2016」 — **1년 안은 연도 생략 · 7일 안은 요일**
+- 「For all translations, the `Intl.DateTimeFormat` JavaScript object localizes the time format automatically.」(런타임 ICU — 이 패키지는 결정 121로 고르지 않음)
+
+#### Atlassian — Date and time(https://atlassian.design/foundations/content/date-time)
+- 「The full date format is weekday, month, day, year.」 · 「A long date format is month, day, year」 · 「The medium date format is abbreviated month, day, year. Only use this format when space is limited.」
+- 상대: 「the easiest way to describe something that happened very recently is using the 'ago' format.」 · 7일을 넘으면 날짜 도장 · 「You should always provide a way for people to see the actual timestamp, usually via a tooltip.」
+- 한 화면 꼴 섞임 · 목록 vs 상세 규칙은 문서에 없음
+
+#### Primer — RelativeTime guidelines(https://primer.style/product/components/relative-time/guidelines)
+- 「Use precise dates for future relevant dates.」 · 「Don't use relative dates for future specific dates.」 · 「Use precise dates when the user needs to know the exact time of past dates.」
+- 문턱: 지난 한 달 안은 「X days ago」 · 지난 달들은 「on D MMM」(연도 없음) · 지난 해들은 긴 꼴(연도 있음) — **같은 해면 연도 생략**(규칙 문장은 없고 예로만 — 확인한 범위)
+
+#### GitLab Pajamas — Date and time(https://design.gitlab.com/content/date-and-time)
+- 기본은 절대 꼴(「display date and time information in the absolute format」) · 줄인 날짜는 「use a tooltip to show the full date, time, and timezone.」
+
+#### GOV.UK — A to Z style guide 「Dates」(https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)
+- 「do not use ordinal numbers for the day」 · 「4 June 2017」 · 「use ‘to’ in date ranges and not hyphens, en rules or em dashes」 · 요일은 여는 시각 예(「Monday to Friday, 9am to 5pm」)에만
+
+#### 정리 — 레퍼런스끼리 같은 것
+1. 숫자만 쓴 날짜를 피하라는 쪽(Polaris 「Don't write dates with numerals only」 · GOV.UK 글 달 이름 · Atlassian 달 이름)이 다수. 한국어 표준(국립국어원)은 숫자 꼴을 인정한다 — 한국어 달 이름은 숫자라 「10월」이 곧 글 꼴
+2. 꼴은 **길이 단계로 닫는다**(Atlassian full · long · medium · CLDR dateStyle · Polaris 시간 표) — 화면이 아무 꼴이나 짓지 않는다
+3. 요일은 **가까운 날(7일 안) · 일정 · 다른 날과의 관계**에서 붙는다(Polaris 「Friday at …」 · Carbon 달력 · GOV.UK 여는 시각)
+4. 연도는 **같은 해면 뺀다**(Polaris 1년 안 · Primer 지난 달들) — 기준 「오늘」이 필요
+5. 입력 칸과 정적 날짜는 **같은 꼴**(Carbon)
+6. 줄인 꼴 · 상대 꼴에는 **온 날짜를 볼 길**(Atlassian · GitLab 풍선 · Primer). 기계가 읽는 값은 HTML `<time datetime>`(패키지 `Timeline`이 이미 함)
+7. 목록 vs 상세 규칙을 따로 둔 레퍼런스는 찾지 못함
+
+### 4. 후보
+
+공통(셋 모두): 꼴 글은 **런타임 ICU 없이 셈**으로(결정 121 그대로 · `timeText`와 같은 길) · 요일 낱말은 문구(`copy/ko.ts` `date.weekdays`) · 받는 값은 ISO 날짜 · 시각이 든 ISO(시각이 들면 `useTimeZone`의 시간대 — 기본 Asia/Seoul — 로 날짜를 셈. 서울은 1988년 뒤 서머타임이 없어 +9 고정 셈 = IANA Asia/Seoul — 어드민 `lib/format.ts:5`의 근거를 옮김).
+
+| | 가. 꼴 열거형(함수 하나 · 길이 단계) | 나. 한 꼴 유지(지금) | 다. 가 + 날짜 부품 `DateText`(`<time>`) + 자리 규칙을 틀에 |
+| --- | --- | --- | --- |
+| API | `dateText(value, { style?: "numeric" \| "monthDay" \| "long"; weekday?: boolean; today?: string })` — numeric 「2026.10.12」(기본 · 지금과 같음) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · `weekday`면 「 (월)」 · `today`를 주면 monthDay가 다른 해일 때 연도를 붙임 + `dateTimeText(value, { hour12? })` 「2026.10.12 09:05」 · `dateRangeText`도 같은 style | `dateText` 그대로(숫자 꼴만) · 시각 든 값만 읽게 고침 | 가의 함수 + `<DateText value style weekday />`(`<time dateTime={ISO}>` + 줄인 꼴이면 온 날짜 풍선 — `Truncate` 풍선과 같은 길) · `Column`에 `type: "date"`(표 날짜 열은 numeric 고정 · isNowrap) |
+| 잎이 고르는 것 | 꼴 이름 셋 중 하나 + 요일 켬 | 없음 | 문장 안은 함수 · 혼자 선 날짜는 부품 · 표는 고르지 않음 |
+| 웹 영향 | 손 셈 둘(`formatSampleDate` · `formatDate`) → `dateText(iso, { style: "monthDay", weekday: true })` · 괄호 띄움이 판정 3의 꼴로 하나가 됨(지금 둘이 다름) | 웹 손 셈 두 함수를 부르는 13곳이 「2026.10.12」로 — 요일을 잃음 · 문장 「2026.10.15까지 이용해요」 | 가 + 견본 표 열은 numeric으로 바뀜(판정 5 가면) |
+| 어드민 영향 | `lib/format.ts` 날짜 둘 → `dateText` · `dateTimeText` — 하이픈 → 점(판정 7) | 날짜 → 점 · 시각 든 값은 여전히 손 셈 | 가 + 표 열 `type: "date"` |
+| 원칙 1 | 맞음 — 꼴이 닫힘(셋) · 글자 · 띄움 · 괄호 · 연도 규칙은 시스템 | 맞음(가장 닫힘) — 그러나 요일이 필요한 자리를 잎이 다시 손 셈으로 만듦(지금 그대로) | 가장 맞음 — 자리마다 꼴까지 시스템 |
+| 원칙 2 | Atlassian full · long · medium · CLDR dateStyle · Polaris 시간 표 | 국립국어원 숫자 꼴(점 · 띄움은 다름) | 가 + HTML `<time>`(Timeline 선례) · Primer · GitLab 풍선 |
+| 에이전트 조립 흔들림 | 꼴 이름을 형으로 막음 · 린트 메시지(`DATE_REPLACES`)가 가리키는 것으로 「10월 12일 (월)」을 만들 수 있게 됨 → 손 셈 동기가 사라짐 | 손 셈 동기가 남음 — 린트가 손 셈을 못 막음(아래 구멍) | 표 · 혼자 선 날짜에서 꼴을 고를 자리가 없어짐 · 대신 API가 커짐(부품 하나 · 열 형 하나) |
+| 판 | minor(인자 더함 · 기본 꼴 그대로) | patch | minor |
+
+조사에서 드러난 린트 구멍 — 원인 꼴 「조립 린트가 보는 꼴 밖의 같은 일」(G3 · G5 · G7 묶음과 같은 갈래): 손 셈 날짜(`getUTCMonth() + 1` · `` `${m}월 ${d}일` `` · `.replaceAll("-", ".")`)는 `no-runtime-date-format`이 짚지 않는다(닫은 목록이 ICU 길만 — `rules.ts:448-513`). 웹 둘 · 어드민 하나 · 이 레포 견본 `lib/mock/seed.ts:17`이 그 길이다. 막을지는 구현 판에서 함께 본다(정규식 짐작이라 헛 빨강이 날 수 있음 — 위반 주입으로 재지 않음 · 추정).
+
+### 5. 권고
+
+**가(꼴 열거형)** 를 권고한다. 다의 `<time>` 부품은 판정 6으로 따로 묻는다.
+
+까닭:
+1. 원칙 1 — 꼴을 셋으로 닫고 글자 · 띄움 · 괄호 · 연도 규칙을 시스템이 쥔다. 지금은 「꼴 하나」라 시스템이 오히려 **다섯 꼴의 손 셈**을 낳았다(1절) — 나는 그 원인을 그대로 둔다
+2. 원칙 2 — 길이 단계로 닫는 것은 Atlassian(full · long · medium) · CLDR dateStyle · Polaris 시간 표가 같다. 요일 붙은 월일 꼴은 CLDR 한국어 꼴 그대로이고 CLDR 43 → 49에서 바뀌지 않았다(3절 표) — 셈으로 굳혀도 ICU 판과 갈리지 않는다
+3. 결정 121을 뒤집지 않는다 — `timeText`(문구 + 셈)와 같은 길이고, 린트 메시지가 가리키는 `dateText`가 잎이 원한 꼴을 낸다 → 에이전트가 손 셈으로 갈 까닭이 없어진다
+4. 기본 꼴이 그대로(numeric)라 이미 `dateText`를 쓰는 곳(`DateField` · `DateRange` 제한 글 · 견본 앱)과 규칙 27이 바뀌지 않는다. Carbon 「입력과 정적 날짜는 같은 꼴」도 기본 꼴에서 지켜진다
+5. 다(`Column type: "date"`로 자리마다 꼴을 강제)는 목록 vs 상세 규칙의 레퍼런스가 없다(3절 정리 7) — 자리 규칙은 쓰는 법 문서로 먼저 두고(판정 5), 부품 강제는 근거가 생길 때
+
+### 6. 근거 없음 · 확인 못 함
+
+- **근거 없음**: 목록 · 표 · meta와 상세 본문에서 꼴을 달리하는 규칙 — 레퍼런스 다섯 모두 없음(판정 5는 사람이 고름)
+- **근거 없음**: 요일 괄호 앞 띄움 — 국립국어원 예(붙임 「2014. 12. 19.(금)」)와 CLDR(띄움 「10월 12일 (월)」)이 다르고, 잎도 둘 다 씀(판정 3)
+- **근거 없음**: 어드민 하이픈 꼴(D11 사용자 결정 · 2026-10-21)과 패키지 점 꼴(규칙 27 · 여쭘-2) 가운데 어느 쪽 — 둘 다 사람 판정이다. 원칙 1로는 시스템 쪽(점)이지만 어드민 판정을 다시 여는 일이라 판정 7로 올림
+- **근거 없음**: 시각의 12 · 24시간 — 패키지 `timeText`는 12시간(05 15 판정) · 어드민 · 견본 앱 활동은 24시간 · Polaris는 12시간(영어). 한국어 레퍼런스 찾지 못함(판정 8)
+- 범위 밖(적기만 함): 상대 꼴(「3일 남음」 · 「2시간 전」) — 웹 `dueLabel` 손 셈 · `DueText`는 글만 받음 · `Intl.RelativeTimeFormat`은 결정 121로 막힘. G9 원문에 없다
+- 범위 밖(적기만 함): 국립국어원 숫자 꼴(「2026. 10. 12.」)과 규칙 27(「2026.10.12」)의 차이 — 사람 판정(여쭘-2 3A)으로 정한 것
+- **확인 못 함**: Carbon의 날짜 표시 규칙 본문(IBM Style 쪽 — 읽지 않음) · Polaris 「dates」가 옛 문서 사이트에서 따로 있었는지(옮겨진 쪽만 읽음) · Primer 연도 생략의 규칙 문장(예로만 봄)
+- **확인 못 함**: 「10월 12일 (월)」과 「2026.10.12」의 실제 폭 차이 · 표 열(`isNowrap`)에서 360 폭 줄 목록이 넘치는지 — 브라우저로 재지 않음(추정: 한글 넷이 들어 비슷하거나 조금 넓음)
+- **확인 못 함**: 잎에서 `kriedombu-ui check` 탈출 장부를 돌려 보지 않음 — 손 셈은 탈출이 아니라 0으로 셈(grep)
+
+### 판정 항목과 그리는 법
+
+#### 판정 항목(원칙 3 — 하나씩)
+
+| # | 판정 항목 | 후보 | 권고 |
+| - | --- | --- | --- |
+| 1 | 날짜 꼴 수 | 가 숫자 하나(지금 — 후보 나) / 나 숫자 + 월일 둘 / 다 숫자 + 월일 + 연월일 긴 꼴 셋(Atlassian full · long · medium) | **다** — 「2026년 10월 12일 (월)」은 안내 문장 · 완료 화면에서 다른 해일 때 필요(판정 4와 함께) |
+| 2 | 월일 꼴의 요일 | 가 쓰는 쪽이 켬(`weekday`) / 나 월일 꼴은 늘 요일 / 다 요일 없음 | **가** — 요일은 일정 · 가까운 날에서만(Polaris 7일 · Carbon 달력) |
+| 3 | 요일 괄호 앞 띄움 | 가 띄움 「10월 12일 (월)」(CLDR · 웹 kit) / 나 붙임 「10월 12일(월)」(국립국어원 소괄호 예 · 웹 신청 화면) | **근거 없음 — 사람이 판정**(권고를 두지 않음 · 그림으로 견줌) |
+| 4 | 연도 | 가 `today`를 주면 다른 해일 때만 연도(Polaris · Primer) / 나 월일 꼴은 늘 연도 없음 · 쓰는 쪽이 긴 꼴을 고름 / 다 늘 연도 | **가** — 부품은 시계를 보지 않고(`DueText` 관례) 기준 날은 앱이 줌 |
+| 5 | 자리마다 꼴 | 가 표 · 목록 줄 · 카드 · 머리 meta · 입력 칸 옆 = 숫자 · 안내 문장 · 상세 일정(종료일 · 마감) = 월일(쓰는 법 문서 규칙) / 나 자리 규칙 없음(앱이 고름) / 다 가를 부품이 강제(`Column type: "date"` 등) | **가** — 근거 없음 항목이라 사람이 판정 |
+| 6 | 혼자 선 날짜를 `<time dateTime>`으로 | 가 `DateText` 부품(줄인 꼴은 온 날짜 풍선) / 나 함수 글만(지금 · `Timeline`만 `<time>`) | **나** — 레퍼런스 풍선은 상대 꼴 · 줄인 꼴에 대한 것이고 이번 꼴은 줄이지 않음. 근거가 약해 사람이 판정 |
+| 7 | 어드민 숫자 꼴 | 가 점으로 맞춤(규칙 27 — 어드민 D11을 다시 엶) / 나 하이픈 꼴을 열거형에 더함 | **가** — 원칙 1(시스템이 정함). 어드민 D11은 패키지 이전 결정이라 사람이 다시 판정 |
+| 8 | 날짜 + 시각 꼴 | 가 「2026.10.12 09:05」 24시간(어드민 · 견본 앱 지금) / 나 「2026.10.12 오전 9:05」(`timeText` 꼴) | **근거 없음 — 사람이 판정**. 권고를 둔다면 나(05 15 판정 · 시스템 시각 꼴 하나) |
+
+#### 판정 페이지에서 지금 부품으로 그릴 방법
+
+자리: `app/gap/[slug]/g9.tsx`(새) · `slugs.ts` `GAP_SLUGS`에 `"g9"` · `gap-demo.tsx` `DEMOS`에 `g9: G9` · 이음 CSS는 필요 없을 것으로 봄(꼴은 글만 바뀜 — 필요하면 `app/gap/g9.css`). 검토 모드만(`page.tsx` 그대로).
+
+- **꼴 흉내**: `g9.tsx` 안에 판정 쪽 도우미 `fmt(iso, o)` — 셈으로만(앱 린트 `no-runtime-date-format` 때문에 `Intl` 금지 · 웹 `kit.ts:173-177`과 같은 셈) · 요일 글자 「일월화수목금토」. 기준 날 `TODAY = "2026-12-07"`(고정 — 그림이 날마다 바뀌지 않게)
+- **견본 날짜**: 2026-10-12(월) · 2026-10-15(목) · 2026-12-29(화) · **2027-01-04(월 — 다른 해)** · 2025-11-20(목 — 지난해) · 시각 든 값 `2026-12-07T00:05:00Z`(서울 09:05)
+- **셸**: `screen`에 따라 — 표는 `NextNavLocation` > `Scope theme="admin" radius="base"` > `AdminFrame`(g3과 같은 꼴) · 카드 · 상세는 `SiteFrame`(g1의 셸 꼴 — 웹 자리)
+
+질의(`?k=v` — 모르는 값은 첫 값 = 권고):
+
+| 질의 | 값 | 그리는 것(부품 · props) |
+| --- | --- | --- |
+| `screen` | `table` · `cards` · `detail` | table: `ListPage width="full" header={{ title: "신청", meta: "전체 5건" }}` > `DataTable narrow="list"` 열 [이름(`isRowHeader`) · 상태 `StatusBadge` · 신청일(`isNowrap` · 날짜) · 마지막 로그인(`isNowrap` · 날짜 + 시각)] 다섯 줄. cards: `ListPage` > `CardGrid` > `ProductCard` 넷(`media`에 `Photo src={null}` · `name` · `description={`${날짜} · 강남점`}` — 웹 `sample-bits.tsx:40` 꼴). detail: `DetailPage header={{ title: "요가 기초반", meta: `#A-1001 · ${날짜} 신청` }} aside={<Panel title="신청 정보"><DetailList items={[신청일 · 기간(시작 - 끝) · 마감]} /></Panel>}` + 본문 `Panel` > `Prose` 「${날짜}까지 이용합니다. 마감 전까지 취소할 수 있습니다.」 + `Timeline items` 둘(`at: { dateTime, text: 날짜 + 시각 }`) |
+| `form` (판정 1 · 2 · 3) | `num` · `md` · `mdw` · `mdwt` · `long` · `std` | 월일 자리에 넣는 꼴: num 「2026.10.12」(지금) · md 「10월 12일」 · mdw 「10월 12일 (월)」(띄움) · mdwt 「10월 12일(월)」(붙임) · long 「2026년 10월 12일 (월)」 · std 「2026. 10. 12.(월)」(국립국어원 — 비교용) |
+| `where` (판정 5) | `split` · `same` | split: 표 열 · 카드 줄 · 머리 meta는 num, 정의 목록 · 안내 문장 · 기간은 `form`. same: 모든 자리 `form` |
+| `year` (판정 4) | `other` · `always` · `never` | md · mdw · mdwt에 연도: other는 `TODAY`와 다른 해(2027-01-04 · 2025-11-20 줄)에만 「2027년 1월 4일 (월)」 · always 늘 · never 없음 — 해 넘는 줄이 어떻게 읽히는지 견줌 |
+| `admin` (판정 7) | `dot` · `dash` | table의 num 꼴: 「2026.10.12」 / 「2026-10-12」(어드민 지금) |
+| `time` (판정 8) | `h12` · `h24` | 마지막 로그인 열 · Timeline: 「2026.12.07 오전 9:05」 / 「2026.12.07 09:05」 |
+| `tag` (판정 6) | `text` · `time` | time이면 혼자 선 날짜(정의 목록 값 · 카드 줄)를 `<time dateTime="2026-10-12">`로 감쌈 — 그림은 같고 접근성 트리만 다름(그림 판정 아님 · 글 항목) |
+
+- 그림: 지금 판정 HTML과 같이 라이트 · 다크 × 360 · 800 · 1280. 360에서 `DataTable narrow="list"`가 줄 목록으로 바뀐 뒤 날짜 열이 「이름: 값」 줄로 어떻게 읽히는지 · 카드 줄이 두 줄로 넘는지를 본다
+- 한 화면 섞임 그림: `screen=detail&where=split&form=mdw`(meta는 숫자 · 옆칸은 월일 요일)와 `where=same`을 나란히
+- 확인할 것: `ProductCard`의 `media` · `description` 자리 이름과 `CardGrid` 쓰는 법은 `/parts/product-card` 견본을 먼저 볼 것(확인 못 함) · `DetailList` 항목 형(`label` · `value` — `DetailList.tsx:12-14`)
+
+---
+
+## G11 — `TextLink`에 없는 「문서째 다시 열기」 (조사 · 2026-12-07)
+
+- 원문(`docs/D10-옮기기-빈틈.md` 35줄): 「G11 | `TextLink` | 문서째 다시 열기 | 웹 「새로고침」을 `<a>`로」
+- 읽은 곳: kriedombu-ui `master` 40b1717(`components/nav/TextLink.tsx` · `components/behavior/aria-router.tsx` · `components/button/ButtonLink.tsx` · `LinkRoot.tsx` · `Button.tsx:14-15` · `RetryButton.tsx` · `components/notice/CommandResult.tsx` · `ErrorState.tsx` · `components/next/next-router.tsx` · `back-forward-refresh.tsx` · `use-list-query.tsx:115` · `components/copy/ko.ts` 31-37 · 503 · 510-515 · `app/(kui)/parts/_demos/command-result.tsx` 66-84 · `alert.tsx` 128-140 · `components/lint/rules.ts` · `assembly-fields.ts:86`) · Next 16.5.0 문서 `node_modules/next/dist/docs/`(`file-conventions/error.md` · `functions/use-router.md` · `functions/refresh.md` · `components/link.md` · `config/next-config-js/deploymentId.md` · `getting-started/linking-and-navigating.md`) · 웹 보일러플레이트 master 3161ad3(읽기만 · 커밋 b82930a · b8d1c59 · `docs/backlog.md` 311-333) · 어드민 811c1ef 사본(읽기만)
+- 말: **문서째 다시 열기(hard reload)** = 브라우저가 문서를 새로 받아 JS 묶음 · 클라이언트 상태를 모두 새로 시작하는 것 · **앱 안 이동(soft navigation)** = Next `Link` · `router.*`가 서버 화면 조각(RSC)만 받아 바꾸는 것 · **다시 읽기** = `router.refresh()`(같은 주소의 서버 화면만 새로 받음 — 클라이언트 상태 유지)
+
+### 1. 잎이 손수 만든 것 · 잃은 것
+
+탈출은 0이다 — 날 `<a>`에 손 클래스를 붙인 것은 조립 린트가 짚지 않아 탈출 장부에 잡히지 않는다(아래 「린트 구멍」).
+
+| # | 어디(웹 3161ad3) | 잎이 그린 것 | 원한 것 | 왜 패키지로 안 되는가 |
+| - | --- | --- | --- | --- |
+| 1 | `lib/sample/screens/request-panel.tsx:42-43` · `:130-145` (견본 신청 칸 — 명령 결과의 「다음 할 일」) | `<a href={here} className="font-semibold text-link underline underline-offset-4">새로고침</a>` · `here = usePathname()`(`:74`) · 주석 「「새로고침」은 문서째 다시 연다(<a>) — kriedombu-ui TextLink는 앱 안 이동(Next Link)만이라 글 링크 꼴을 여기서 쓴다(빈틈 목록)」 | 모르는 거절 code · 예상 밖 응답일 때 화면을 문서째 다시 엶 | `TextLink`는 안쪽 주소면 늘 앱의 링크 부품(Next `Link`)으로 그린다(`aria-router.tsx:58-78` `AppLink` — 날 `<a>`는 바깥 · 새 탭 · 내려받기 · 라우터 없을 때만). 문서째 갈 길(prop)이 없다 |
+| 2 | `lib/sample/screens/cancel-request.tsx:34` · `:73` · `:85-91` (견본 신청 취소 결과) | 같은 꼴(클래스를 줄에 바로) | 같음 | 같음 |
+
+- 처음 만든 커밋 b82930a(backlog 41 · 「거절 응답의 detail이 비면 code별 계약 문구로, 모르는 code는 「예상 밖 응답」 + 문서째 새로 고침」): 「모르는 코드면 예상 밖 응답의 문구 + 「화면 새로 고침」(그 화면 주소를 <a>로 — 문서째 다시)」. 글은 그 뒤 「새로고침」으로 바뀜(312e870 용어 정리)
+- 패키지로 옮긴 커밋 b8d1c59: 「신청 칸 안내 → Alert + AlertActions · 「새로고침」은 문서째 다시 여는 <a>로 남김(TextLink는 앱 안 이동만 — 빈틈 목록)」 — 같은 파일의 다른 링크(「내 신청 보기」 등)는 `TextLink isStandalone`으로 옮김
+- **왜 문서째인가**: 잎 문서에 까닭 문장은 없다. 같은 묶음 backlog 40(`docs/backlog.md:319-325`)은 반대로 「연결 오류 · 401 때는 `router.refresh()`를 하지 않는다」 — 까닭 「끊긴 채 다시 읽으면 Next가 문서째 이동으로 넘겨 브라우저 오류 화면이 된다」(`request-panel.tsx:6-7`). 모르는 code는 「앱의 계약이 서버보다 낡았다」는 신호라 JS 묶음까지 새로 받게 한 것으로 읽힌다(**추정**). Next 16에서는 `deploymentId`를 두면 판이 갈린 것을 스스로 알고 문서째 이동으로 바꾼다(`deploymentId.md:34` — 3절)
+- **결함 하나(코드 읽기)**: `here = usePathname()`은 **질의 · 조각을 버린다**. 견본 상세(`/sample/items/it-01?…`)에서 「새로고침」을 누르면 질의가 떨어진 주소로 간다 — 「다시 열기」가 아니라 「다른 주소로 이동」이 된다. 같은 주소로 가는 링크면 HTML 표준이 기록을 바꿔 끼우지만(3절 HTML), 질의가 다르면 기록이 하나 쌓인다(추정 — 브라우저로 재지 않음)
+- 같은 꼴 훑기 — 웹 `app/(site)/(sample)/sample/page.tsx:75-90`: 목록 불러오기 실패 「다시 시도」 · 빈 목록 「새로고침」을 `ButtonLink href="/sample"`로 둠 → 앱 안 이동(문서째 아님) · 질의 버림. 패키지 `ErrorState onRetry`가 있으나 서버 화면이라 쓰지 않은 것으로 보임(추정)
+- 같은 꼴 훑기 — 어드민 811c1ef: 날 `<a>` · `location.reload` 0(grep). `app/error.tsx:1-32`는 Next 16 `retry`를 `ErrorState onRetry`에 넘김(주석 「「다시 시도」는 Next 16의 retry()(경계 안을 다시 불러 그린다 — 문서 error.md: reset보다 retry를 권한다)」). `app/global-error.tsx:4` 「링크 라우터가 없어 「홈으로」는 쪽을 새로 불러온다」 — 라우터 맥락이 없으면 `ButtonLink`가 날 `<a>`가 되는 길(`aria-router.tsx:65`)을 이미 쓴다. G11 빈틈 없음
+
+### 2. 패키지 지금 꼴(40b1717)
+
+- `TextLink`(`components/nav/TextLink.tsx`): props `href` · `children` · `variant`(text · cell · sub) · `tone`(link · inherit) · `isExternal`(새 탭 + 아이콘 + 숨은 글) · `isStandalone`(높이 24) · `scroll` · `replace` · `onClick`(23-38). 그리기는 `AppLink`(65-92). 머리 주석: 「안쪽 주소는 앱의 링크 부품(101 AppLink), 바깥 · 새 탭 · tel · mailto는 <a>」(4)
+- `AppLink`(`components/behavior/aria-router.tsx:58-78`): `plain = !Link || !isInner(href) || download !== undefined || (target && target !== "_self")`면 `<a>`, 아니면 앱의 `Link`. 문서째 다시 열 길은 없다. `ButtonLink` → `LinkRoot` → `AppLink`(같음)
+- Next 어댑터(`components/next/next-router.tsx:4` · `:37`): `AriaRouter link={Link}`(next/link) — 이것을 둔 앱에서 안쪽 주소는 모두 앱 안 이동
+- 「새로고침」을 이미 단추로 그리는 선례(견본 앱):
+  - `CommandResult` 형(`CommandResult.tsx`): 「`action?: ReactNode` — 다음에 할 일(예: 「화면 새로고침」)」 · 「`retry?: () => void | Promise<unknown>` — 있으면 다시 시도」 → `retry`는 시스템이 `RetryButton`으로 그리고(`:136-142`) `action`은 앱 노드를 그대로 끼움(`:143`)
+  - 견본 `app/(kui)/parts/_demos/command-result.tsx:66-84` 「옛 화면」 — `action: <Button variant="outline" data-testid="refresh" onPress=…>{copy.command.refresh}</Button>` 「화면 새로고침」
+  - 견본 `alert.tsx:128-140` — `AlertActions` 안 `<Button variant="outline" data-testid="reload">{copy.alert.reload}</Button>` 「새로고침」
+  - 곧 **패키지 견본은 「새로고침」을 테두리 단추(동작)로, 잎은 글 링크(이동)로** 그렸다. 누르면 실제로 무엇을 하는지(견본은 숫자만 올림)는 패키지가 정하지 않았다
+- 문구(`copy/ko.ts`): `alert.reload` 「새로고침」(503) · `command.refresh` 「화면 새로고침」(514) · `retry.label` 「다시 시도」(31-37) · `command.retry` 「다시 시도」(510)
+- 다시 읽기 · 다시 시도 쪽 재료: `RetryButton`(쉬는 시간 · 처리 중) · `ErrorState onRetry`(`ErrorState.tsx:19-20` · `:86-94` — page는 주 단추) · `BackForwardRefresh`(뒤로 돌아온 화면을 `router.refresh()` 한 번 · `back-forward-refresh.tsx:92-96`) · `useListQuery().refresh`(`use-list-query.tsx:115` `router.refresh()`) · `useSave({ refresh })`(`use-save.ts:43-44`)
+- `Button variant`에 `"text"`가 있다(`Button.tsx:14-15`) — 글 링크처럼 보이는 단추 꼴(`ButtonLink`는 `text`를 뺌 · `ButtonLink.tsx:17`)
+- 린트: `TextLink`는 HeroUI `Link`를 대신한다는 것만(`assembly-fields.ts:86`). 날 `<a>`에 `text-link` 색 · 밑줄을 손으로 붙인 것을 짚는 규칙이 없다(`rules.ts` · `assembly.ts` grep — 위반 주입으로 재지 않음)
+
+### 3. 레퍼런스
+
+#### Next 16.5.0 문서(이 레포 `node_modules/next/dist/docs/`)
+- `router.refresh()`(`app/api-reference/functions/use-router.md:66-72`): 「Refresh the current route. Making a new request to the server, re-fetching data requests, and re-rendering Server Components. The client will merge the updated React Server Component payload without losing unaffected client-side React (e.g. `useState`) or browser state (e.g. scroll position).」 — 문서째가 아님 · JS 묶음은 그대로
+- `refresh`(`functions/refresh.md`): 「`refresh` can **only** be called from Server Actions. Use `router.refresh()` in Client Components.」(이 패키지는 Server Actions를 쓰지 않음 — CLAUDE.md 「스택과 관례」)
+- error 경계(`file-conventions/error.md:117-157`): `retry` — 「the function will try to re-fetch and re-render the error boundary's children. If successful, the fallback error component is replaced with the result of the re-render.」 · `reset` — 「In most cases, you should use `retry()` instead.」(v16.3.0에서 `retry` 안정 · 331줄). 두 길 모두 **문서째가 아님**
+- 앱 안 이동(`getting-started/linking-and-navigating.md:155`): 「Traditionally, navigation to a server-rendered page triggers a full page load. This clears state, resets scroll position, and blocks interactivity.」
+- `Link`(`components/link.md`): `reloadDocument` 같은 문서째 prop은 **없다**. 미리 받기를 아예 끄려면 「consider using an `<a>` tag」(344줄) — 문서째 이동은 날 `<a>`가 Next의 길
+- 판 갈림(`config/next-config-js/deploymentId.md:34`): 「When the client detects a mismatch between its deployment ID and the server's (via the response header), it triggers a hard navigation (full page reload) instead of a client-side navigation.」 — 「클라이언트가 낡음」은 앱 설정으로 Next가 스스로 문서째 바꾼다(`guides/self-hosting.md:193` 같은 글)
+
+#### React Router — `Link reloadDocument`(https://reactrouter.com/api/components/Link)
+- 「Will use document navigation instead of client side routing when the link is clicked: the browser will handle the transition normally (as if it were an `<a href>`).」 예 `<Link to="/logout" reloadDocument />` — **다른 주소로 문서째 가는 링크**(로그아웃)의 업계 이름. 지금 주소를 다시 여는 데 쓰라는 예는 없다
+
+#### MDN — `Location.reload()`(https://developer.mozilla.org/en-US/docs/Web/API/Location/reload)
+- 「The `reload()` method of the `Location` interface reloads the current URL, like the Refresh button.」 — 지금 주소(질의 · 조각 포함)를 그대로 · 브라우저 「새로고침」 단추와 같은 일
+
+#### HTML 표준 — 같은 주소로 가는 링크(WHATWG navigate · 검색 요약과 브라우저 버그 글로만 봄)
+- 「If url equals navigable's active document's URL, and initiatorOriginSnapshot is same origin with navigable's active document's origin, then set historyHandling to "replace".」(https://bugs.webkit.org/show_bug.cgi?id=306802 가 인용 · Firefox https://bugzilla.mozilla.org/show_bug.cgi?id=1998121 고침) — 지금 주소와 **똑같은** `<a href>`는 기록을 쌓지 않고 바꿔 끼운다. 질의가 빠진 주소는 같은 주소가 아니다
+
+#### WAI-ARIA APG
+- Button(https://www.w3.org/WAI/ARIA/apg/patterns/button/): 「The types of actions performed by buttons are distinctly different from the function of a link」 · 「Nevertheless, elements occasionally have the visual style of a link but perform the action of a button.」 → button 역할을 주되 **「However, a better solution is to adjust the visual design so it matches the function and ARIA role.」**
+- Link(https://www.w3.org/WAI/ARIA/apg/patterns/link/): 「A link widget provides an interactive reference to a resource.」 · 「Authors are strongly encouraged to use a native host language link element」
+
+#### Carbon — Link usage(https://carbondesignsystem.com/components/link/usage/)
+- 링크는 「navigate users to another location, such as a different site, resource, or section within the same page.」 · **「Do not use links for actions that will change data or manipulate how it is displayed, change a state, or trigger an action. Instead, use buttons to guide users to specific actions.」** · 「Buttons are used to initialize an action.」
+
+#### GOV.UK — Problem with the service pages(https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/)
+- 본문은 「Try again later.」 한 줄 · 이미 넣은 답이 어떻게 되었는지 · 연락처 · 다른 서비스 링크. **다시 시도 · 새로고침 단추나 링크를 두라는 말이 없다**(피할 것: 「jargon like 500 or bad request」 · 「red text to warn people」)
+
+#### Atlassian — Error messages(https://atlassian.design/foundations/content/designing-messages/error-messages)
+- 「just say that something's gone wrong and offer a solution for what people can do.」 · 「Limit your CTA to 1 or 2 words.」 — 새로고침을 단추로 할지 링크로 할지는 문서에 없음
+
+#### 정리 — 레퍼런스끼리 같은 것
+1. 「새로고침」은 지금 화면을 다시 받는 **동작**이다 — Carbon(상태를 바꾸거나 동작을 일으키면 단추) · APG(모양을 역할에 맞춤) · MDN(브라우저 새로고침 단추와 같은 일)
+2. 문서째 **다른 주소로 가는 것**은 링크다 — React Router `reloadDocument`(로그아웃) · Next 「`<a>` tag」
+3. 오류 경계의 「다시 시도」는 문서째가 아니라 경계 안만 다시 받는다(Next 16 `retry`) — 어드민이 이미 이 길
+4. 「클라이언트가 낡았다」는 Next가 판 번호로 스스로 문서째 바꾼다(`deploymentId`) — 화면의 단추가 할 일이 아니다
+5. 오류 화면에 새로고침 행동을 두라는 규칙은 레퍼런스에 없다(GOV.UK · Atlassian) — 두는지는 앱 흐름(backlog 41)이 정함
+
+### 4. 후보
+
+| | 가. 링크에 문서째 prop(`TextLink` · `ButtonLink` `reloadDocument`) | 나. 동작 — 시스템이 그리는 「화면 새로고침」 단추(`location.reload()`) | 다. 다시 읽기로 바꿈(`router.refresh()`) |
+| --- | --- | --- | --- |
+| API | `reloadDocument?: boolean` — `AppLink`가 날 `<a>`로(React Router와 같은 이름). 잎은 `<TextLink href={지금 주소} reloadDocument isStandalone>새로고침</TextLink>` | `CommandResult`에 `reload?: true`(`retry`와 나란히 — 시스템이 `Button variant="outline" size="sm"` 「화면 새로고침」을 그리고 누르면 `window.location.reload()`) + 같은 단추를 `Alert` · `EmptyState` 자리에 쓰도록 `ReloadButton` 공개(`RetryButton` 옆) | `CommandResult.reload` 같은 자리 · 누르면 `router.refresh()`(Next 어댑터가 넘김) |
+| 지금 주소 | 잎이 적음 — `usePathname()`처럼 질의를 버리는 실수가 그대로 가능 | 브라우저가 지금 주소 그대로(질의 · 조각 · 기록 그대로) | 지금 주소 그대로 |
+| 클라이언트 상태 · JS 묶음 | 새로 | 새로 | **그대로** — 잎이 문서째를 고른 까닭(낡은 클라이언트 — 추정)을 풀지 못함 · 끊긴 채면 Next가 문서째로 넘겨 브라우저 오류 화면(backlog 40) |
+| JS 없이 | 됨 | 안 됨 — 단 이 자리는 명령 결과(JS가 그린 글)라 JS가 늘 있음 | 안 됨 |
+| 원칙 1 | 잎이 주소 · 글 · 꼴(글 링크 · 단추 링크)을 고름 | 맞음 — 잎은 켬/끔만 · 글 · 꼴 · 하는 일은 시스템 | 맞음(자리는 나와 같음) |
+| 원칙 2 | React Router `reloadDocument` — 그러나 그 예는 **다른 주소**(로그아웃) | Carbon 「actions → buttons」 · APG 「모양을 역할에 맞춤」 · MDN reload · 패키지 견본(`command-result` · `alert` 데모가 이미 테두리 단추) | Next `router.refresh()` |
+| 에이전트 조립 흔들림 | 「새로고침」을 링크 · 단추 · 글 링크 어느 것으로도 그릴 수 있음 — 흔들림이 남음 | 자료 하나(`reload: true`)라 꼴이 하나 · 날 `<a>` 손 클래스를 쓸 까닭이 없어짐 | 나와 같음 |
+| 웹 영향 | 날 `<a>` 2 → `TextLink reloadDocument`(모양 거의 그대로 · 굵은 글 꼴은 바뀜) | 날 `<a>` 2 → `reload: true` · **글 링크 → 테두리 작은 단추**로 모양이 바뀜 · 손 클래스 문자열 걷힘 | 나와 같은 모양 · 하는 일이 문서째 → 다시 읽기로 바뀜 |
+| 어드민 영향 | 없음 | 없음 | 없음 |
+| 판 | minor | minor | minor |
+
+같이 드러난 린트 구멍(원인 꼴 「조립 린트가 보는 꼴 밖의 같은 일」): 날 `<a>`에 `text-link` · `underline`을 손으로 붙여 `TextLink`를 흉내 낸 것은 어느 규칙에도 걸리지 않는다(`no-restyle`은 kui 부품에만 · `no-raw-colors`는 테마 역할 색 `text-link`를 허용 — 코드 읽기 · 위반 주입으로 재지 않음). 막을지는 구현 판에서 G3 · G5 · G7 · G9 구멍과 함께 본다.
+
+### 5. 권고
+
+**나(동작 단추 — `CommandResult.reload` + `ReloadButton`, 누르면 `window.location.reload()`)** 를 권고한다.
+
+까닭:
+1. 원칙 2 — 「새로고침」은 지금 화면을 다시 받는 동작이다. Carbon(「Do not use links for actions … trigger an action」)과 APG(「adjust the visual design so it matches the function and ARIA role」)가 같은 쪽이고, 패키지 견본이 이미 「화면 새로고침」 · 「새로고침」을 테두리 단추로 그린다(2절) — 잎만 글 링크였다
+2. 원칙 1 — `CommandResult`는 이미 `retry`를 자료로 받아 시스템이 단추를 그린다. `reload`를 그 옆에 두면 잎은 켬/끔만 고르고 글 · 꼴 · 하는 일은 시스템이 정한다. 형 주석(「다음에 할 일(예: 「화면 새로고침」)」)이 바라던 자리를 채운다
+3. `location.reload()`는 지금 주소를 그대로 다시 연다 — 잎의 `usePathname()` 결함(질의가 떨어짐)이 생길 길이 없다. 가는 잎이 주소를 적어 같은 실수를 되풀이할 수 있다
+4. 잎이 문서째를 고른 까닭(JS 묶음까지 새로 — 추정)을 지킨다. 다(`router.refresh()`)는 그 까닭을 버리고, 끊긴 채면 브라우저 오류 화면이 된다는 잎의 실측(backlog 40)과도 부딪힌다
+5. 가(`reloadDocument`)의 레퍼런스 예는 **다른 주소**(로그아웃)로 문서째 가는 링크다 — 그런 쓰임은 잎에 없다(근거 없음 — 아래). 필요가 생기면 그때 따로 판정한다
+6. 오류 경계는 그대로 Next 16 `retry` + `ErrorState onRetry`(어드민 선례) — 이 빈틈에서 바꾸지 않는다
+
+### 6. 근거 없음 · 확인 못 함
+
+- **근거 없음**: 잎에서 「다른 주소로 문서째 가는 링크」(로그아웃 · 다른 뿌리 레이아웃 · 라우트 핸들러가 낸 HTML)가 필요한 자리 — 웹 · 어드민에서 찾지 못함. 그래서 `reloadDocument`는 권고하지 않았다
+- **근거 없음**: 잎이 「모르는 code」에서 문서째를 고른 까닭 — 잎 문서 · 커밋 글에 까닭 문장이 없다(낡은 클라이언트 · 판 갈림은 추정). 사람이 「다시 읽기면 충분」으로 보면 다가 된다(판정 2)
+- **근거 없음**: 「화면 새로고침」과 「새로고침」 가운데 글 — 문구 둘이 다 있다(`command.refresh` · `alert.reload`). Atlassian 「CTA 1-2 words」는 둘 다 맞음(판정 4)
+- **확인 못 함**: 같은 주소 `<a>`가 기록을 바꿔 끼운다는 HTML 표준 문장은 브라우저 버그 글의 인용으로만 봄(표준 본문은 읽지 않음) · 질의가 떨어진 「새로고침」이 실제로 기록을 쌓는지는 브라우저로 재지 않음(추정)
+- **확인 못 함**: Next `Link`로 지금 주소와 같은 곳을 누르면 서버 화면을 다시 받는지(앱 안 이동의 같은 주소 처리) — 문서에서 찾지 못함 · 재지 않음. 웹 `sample/page.tsx`의 `ButtonLink href="/sample"` 「다시 시도」 · 「새로고침」이 무엇을 하는지가 여기에 걸린다
+- **확인 못 함**: 잎 앱에 `deploymentId`가 켜져 있는지(웹 `next.config` 읽지 않음)
+- **확인 못 함**: Polaris · Primer의 「새로고침」 꼴 — 문서를 찾지 못함
+- 범위 밖(적기만 함): 웹 `sample/page.tsx:75-90`의 「다시 시도」 · 「새로고침」 `ButtonLink`(앱 안 이동 · 질의 버림) — 서버 화면의 다시 시도 꼴은 G11 원문 밖
+
+### 판정 항목과 그리는 법
+
+#### 판정 항목(원칙 3 — 하나씩)
+
+| # | 판정 항목 | 후보 | 권고 |
+| - | --- | --- | --- |
+| 1 | 「새로고침」 요소 | 가 단추(`button` — 동작) / 나 링크(`<a href=지금 주소>` — 문서 이동) / 다 글 링크처럼 보이는 단추(`Button variant="text"`) | **가** — Carbon · APG · 패키지 견본 |
+| 2 | 누르면 하는 일 | 가 문서째 다시(`location.reload()` — JS 묶음 · 클라이언트 상태 새로) / 나 다시 읽기(`router.refresh()` — 서버 화면만) | **가** — 잎이 고른 일을 지킴 · 끊긴 채 다시 읽기의 브라우저 오류 화면(backlog 40)을 피함 |
+| 3 | 자리 | 가 `CommandResult` 자료 `reload: true`(`retry` 옆) + 공개 `ReloadButton` / 나 `ReloadButton`만(잎이 `action`에 넣음) / 다 `TextLink` · `ButtonLink` `reloadDocument` | **가** — 그 잎 두 곳이 모두 명령 결과의 다음 할 일 |
+| 4 | 글 | 가 「화면 새로고침」(`command.refresh`) / 나 「새로고침」(`alert.reload` · 잎 지금) | **근거 없음 — 사람이 판정**. 권고를 둔다면 가(명령 결과 자리의 기존 문구 · 브라우저 새로고침과 구별됨) |
+| 5 | 단추 꼴 | 가 테두리 `sm`(`RetryButton`과 같은 자리 · 같은 크기) / 나 글 단추(`text`) | **가** — `AlertActions` · `CommandResult` 안 단추 줄과 한 꼴 |
+| 6 | 「다시 시도」와 함께일 때 | 가 다시 시도 → 새로고침 차례(둘 다 테두리) / 나 하나만(모르는 code는 새로고침만 · 다시 할 수 있는 실패는 다시 시도만 — 잎 지금 흐름) | **나** — 잎 흐름(backlog 39 · 41)이 이미 둘을 가름. 형으로 함께 못 쓰게 할지는 설계 몫 |
+
+#### 판정 페이지에서 지금 부품으로 그릴 방법
+
+모양 판정은 1 · 4 · 5뿐이고 그림이 작다. 하는 일(판정 2)은 **그림 없음** — 모양이 같고 누른 뒤 문서가 다시 열렸는지 · 주소가 그대로인지가 갈림이라 그림으로 견줄 수 없다. 대신 같은 쪽에서 눌러 보며 판정하도록 동작 표시를 둔다.
+
+자리: `app/gap/[slug]/g11.tsx`(새) · `slugs.ts`에 `"g11"` · `gap-demo.tsx` `DEMOS`에 `g11: G11` · CSS 없음. 검토 모드만.
+
+- **셸**: `SiteFrame`(웹 자리 — g1 꼴) > `DetailPage width="full" header={{ title: "요가 기초반" }}` > 옆칸 `Panel title="신청하기"` 안 `CommandResultProvider initial={…}` + `CommandResultSlot` — 결과는 미리 채움(`initial` — `CommandResult.tsx` 「미리 채움 — 저절로 읽히지 않는다」)
+- **결과 글**: `{ kind: "error", title: "신청할 수 없어요", text: "예상하지 못한 응답을 받았습니다. 화면을 새로 연 뒤 다시 시도해 주십시오.", action: … }`(웹 `request-panel.tsx:130-145`과 같은 갈래)
+- **주소**: 쪽을 `?as=button&k=1#apply`처럼 질의 · 조각을 붙여 연다 — 질의가 떨어지는지 보이게
+
+질의(`?k=v` — 모르는 값은 첫 값 = 권고):
+
+| 질의 | 값 | 그리는 것(부품 · props) |
+| --- | --- | --- |
+| `as` (판정 1 · 5) | `button` · `text` · `link` | button: `action: <Button variant="outline" size="sm" onPress={act}>{글}</Button>`. text: `<Button variant="text" size="sm" onPress={act}>`. link: `<TextLink href={here} isStandalone>`(잎 지금 꼴의 흉내 — 패키지 부품이라 손 클래스 없이) |
+| `label` (판정 4) | `screen` · `plain` | `copy.command.refresh` 「화면 새로고침」 / `copy.alert.reload` 「새로고침」 |
+| `do` (판정 2 — 그림 없음) | `reload` · `refresh` · `anchor` | reload: `act = () => window.location.reload()`. refresh: `useRouter().refresh()`. anchor: `as=link`일 때 `here = usePathname()`(잎 결함 재현 — 질의가 떨어짐) |
+| `with` (판정 6) | `alone` · `retry` | retry면 결과 자료에 `retry: () => slow(200)`도 넣어 `RetryButton`과 나란히 |
+
+- 동작 표시(`do` 판정용 · 그림에서 뺌): 결과 판 아래 `<output data-testid="opened">` — 붙은 뒤(`useEffect`) `performance.timeOrigin`(문서를 연 시각 — 숫자 그대로 · 날짜 글로 바꾸지 않음 · `no-runtime-date-format`) · `location.pathname + location.search + location.hash` · `history.length`를 적음. 누른 뒤 timeOrigin이 바뀌면 문서째 · 질의가 남았는지 · 기록 수가 늘었는지를 사람이 본다(Playwright로도 잴 수 있음 — 판정 뒤 시험 재료)
+- 그림: `as` × `label` 여섯 · 라이트 · 다크 × 360 · 800 · 1280. 360에서 「화면 새로고침」이 결과 판 안에서 줄을 넘는지 본다
+- 확인할 것: `CommandResultProvider initial`에 `action` 노드를 넣은 꼴이 서버에서 그려지는지(쪽이 `"use client"` 안이라 됨 — 추정) · `Button variant="text"`의 `sm` 크기가 `AlertActions` 안에서 지원되는지(`/parts/button` 견본 먼저 — 확인 못 함)
+
+---
+
+## G12 — `Scope mode="dark"`가 앱 프리셋 다크를 따르지 않음 (조사 · 2026-12-07)
+
+- 원문(`docs/D10-옮기기-빈틈.md` 36줄): 「G12 | `Scope mode="dark"` | 앱 프리셋 다크(`:root[data-theme=dark]`)를 따르지 않음 | 웹 그대로」
+- 관련 기록: 묶음 2 G6 조사 — 「패키지에 이미 있는 재료 … `Scope mode="dark"`(G12 — 앱 프리셋 다크를 안 따름)」(`docs/빈틈-G-조사.md` 1038) · 「**근거 없음**: 홍보 판의 짙은 바탕 토큰 — 패키지에 `--hero` 같은 반전 판 토큰이 없고, `Scope mode="dark"`는 앱 프리셋 다크를 따르지 않는다(G12)」(1115) · 판정 항목 G6-4 「바탕」 (3) 짙은 판(`Scope mode="dark"` — G12 풀린 뒤)(1131) · G6 판정 쪽 `tone=dark` 「이 레포 견본은 패키지 다크 그대로라 그림은 나옴」(1153 · `app/gap/[slug]/g6.tsx` 245 · `app/gap/g6.css` 31-33)
+- 읽은 곳: kriedombu-ui `master` 40b1717(`components/core/scope.tsx` · `components/styles/base.css` · `layers.css` · `tokens.css` · `button.css` 407-427 · `components/styles.css` · `components/theme/create-theme.ts` · `darren.ts` · `components/themes/darren-web.css` · `app/_themes/named.css` · `seeds.css` · `app/globals.css` · `app/layout.tsx` · `README.md` 4 · 9 · 10절 · `docs/명세/01-테마.md` · `05-정한-것.md` · `docs/규칙.md` · `components/manifest/components/Scope.json` · `app/(kui)/parts/_demos/*`의 `Scope mode="dark"` 넷 · `node_modules/@heroui/styles` 3.2.6 `dist/themes/default/variables.css` · `app/gap/**`) · 웹 보일러플레이트 `master` 3161ad3(읽기만 — `app/globals.css` · `app/layout.tsx` · `app/presets.css` · `scripts/build-themes.mjs` · `scripts/check-tokens.mjs` · `lib/presets/themes.json` · `components/presets/d-l1/*` · `docs/*`) · 어드민 보일러플레이트 811c1ef 사본(`app/globals.css` · `app/theme.css` · `scripts/check-tokens.mjs`)
+- 이 글의 값은 CSS를 읽고 셈한 것이다. 브라우저로 재지 않았다 — 셈한 값은 「셈」, 재지 않은 판단은 「추정」으로 적는다
+- 쓰는 말: **뿌리에 묶인 선택자** = `:root[data-theme="dark"]`처럼 `<html>`에만 맞는 선택자 · **구역 꼴 선택자** = `[data-theme="dark"]`처럼 어느 요소에나 맞는 선택자 · **반전 판**(inverse surface) = 쪽 모드와 반대 밝기로 칠하는 판(모드 전환이 아니라 토큰 한 짝)
+
+### 1. 잎이 손수 만든 것 · 어긋나는 것 · 패키지 지금 꼴
+
+#### 1-1. 패키지 지금 꼴
+
+| 무엇 | 어디 | 하는 일 |
+| --- | --- | --- |
+| `Scope` 속성 | `components/core/scope.tsx` 10-17 · 50-65 | `density` · `radius` · `mode`(`"light" \| "dark"` — 주석 「구역만 다크로 감쌀 때」) · `theme`(이름). 부모 문맥과 합친 값(`{ ...parent, ...own }`)을 `div.kui-scope`에 `data-density` · `data-radius` · `data-theme`(= mode) · `data-kui-theme`(= theme)로 적음(31-36). 포털 뿌리는 `useScopeAttrs()`로 같은 속성을 받음(43-45) |
+| 구역 상자 | `components/styles/base.css` 37-41(`@layer kriedombu.base`) | `.kui-scope { display: contents; color: var(--foreground) }` — 자리 · 바탕 없음, 글색만 제 테마 것(명세 05 499 「구역(Scope)이 제 테마의 글색을 줌」) |
+| 모드 값을 거는 선택자 | `components/theme/create-theme.ts` 108-112 `themeToCss` | 이름 없는 테마: 라이트 `:root, [data-theme="light"]` · 다크 `[data-theme="dark"]` — **구역 꼴**. 이름 테마: 라이트 `[data-kui-theme="x"]`, `…[data-theme="light"]`, `[data-kui-theme="x"] [data-theme="light"]` · 다크 `[data-theme="dark"][data-kui-theme="x"]`, `[data-theme="dark"] [data-kui-theme="x"]`, `[data-kui-theme="x"] [data-theme="dark"]`. 모두 `@layer kriedombu.theme` 안 · 인쇄는 라이트 |
+| 계단식 층 순서 | `components/styles/layers.css` 2-3 | `theme, base, components, kriedombu, utilities` · 안쪽 `kriedombu.base, .tokens, .theme, .components, .context` — 패키지 테마(`kriedombu.theme`)가 HeroUI 테마(`theme` 층)보다 뒤라 이김. 층 밖 규칙은 모두를 이김 |
+| 굳힌 테마 · 생성 테마 | `components/themes/darren-web.css` 2-5 · 87 · `README.md` 4절(47-56 — 앱 CSS 넷째 줄 `@import "kriedombu-ui/theme/darren-web.css"`) · 9절(140-144 — `npx kriedombu-ui theme --seed … > theme.css`) | 둘 다 `themeToCss` 꼴 — 다크가 구역 꼴이라 **패키지가 만든 테마를 쓰는 앱에서는 `Scope mode="dark"`가 그 앱 테마의 다크를 그대로 받는다**(셈) |
+| 패키지 스타일 진입점 | `components/styles.css` 1-19 | 부품 CSS만 · 테마 파일은 부르지 않음 — 테마는 앱이 넷째 줄로 고름 |
+| 규칙 · 명세 | `docs/명세/01-테마.md` 46 「다크는 `data-theme="dark"`」 · `docs/규칙.md` 30 · 55 · 567(「한 구역만 밀도 · 모서리 · 다크 — `<Scope density radius mode>`」) · `README.md` 10절 146-157 · 명세 05 366(32 「구역 다크를 받음(50-1)」) · 496(97 「구역 다크는 바탕을 칠하지 않아」) | **테마 블록을 어떤 선택자로 써야 하는지는 어디에도 없다** — 「`:root[data-theme="dark"]`처럼 뿌리에 묶으면 구역이 못 받는다」는 규칙 · 검사 없음 |
+| 쓰는 곳(견본) | `app/(kui)/parts/_demos/confirm-dialog.tsx` 507 · `menu.tsx` 286 · `tooltip.tsx` 147 · `toast.tsx` 253(`theme="admin" mode="dark"`) · `app/gap/[slug]/g6.tsx` 245 | 포털(창 · 메뉴 · 풍선 · 토스트)이 구역 다크를 물려받는지 시험하는 자리. 견본 앱 `app/globals.css` 7-9가 `darren-web.css` · `named.css` · `seeds.css`(모두 `themeToCss` 꼴)를 부르므로 이 레포에서는 G12가 안 보인다 |
+| 매니페스트 | `components/manifest/components/Scope.json` | 「구역 — 안의 부품과 거기서 연 창이 이 값을 쓴다」 · 금지 · 주의 없음 — 에이전트가 손 테마 앱에서 `mode="dark"`를 써도 알 길이 없다 |
+
+곁: 모드 그림 표시(`button.css` 411-427 `.kui-mode-icon`)는 `:root[data-theme…]`에 묶여 있다 — 쪽 모드를 보이는 단추라 뿌리에 묶인 것이 맞다(G12와 무관).
+
+#### 1-2. 잎(웹)이 손수 만든 것
+
+웹은 패키지 테마 파일을 부르지 않고, `createTheme`(값)만 빌려 **선택자 · 층을 손으로 정한 테마 파일**을 만든다.
+
+| 어디(웹 3161ad3) | 무엇 |
+| --- | --- |
+| `app/globals.css` 4-6 · 8-9 | ① 층 ② HeroUI ③ 패키지 CSS — 넷째 줄(패키지 테마)이 없다. 「색 — 테마 블록 … 은 app/presets.css」 |
+| `app/layout.tsx` 7 · 72-79 | `import "./presets.css"` · `<html data-theme="light" class="light">`(첫 그림 스크립트가 모드를 고침) |
+| `scripts/build-themes.mjs` 6-8 · 30-39 · 46-49 | 선택자를 손으로: 기본 라이트 `:root, .light, [data-theme="light"]` · 기본 다크 **`:root[data-theme="dark"]`** · 프리셋 라이트 `:root:has([data-preset="<id>"])` · 프리셋 다크 **`:root[data-theme="dark"]:has([data-preset="<id>"])`**. 주석 7-8: 「PresetShell의 감싸개(data-preset)가 문서에 있으면 <html>에 걸려 포털(서랍 · 창 · 알림)까지 같은 값 … **층 밖(층 없는 규칙)이라 패키지 테마 층 · HeroUI 기본보다 앞선다**」. 블록은 제 `block()`(46-49)으로 씀 — `themeToCss`를 부르지 않음 |
+| `app/presets.css` 5-8 · 103 · 292-297 · 392 | 만든 결과(층 없음). 기본 씨앗 #1f5ed9 · d-l1 씨앗 #dc284c · d-l3 #3f51b5 · w-l3 #1266fc |
+| `lib/presets/themes.json` 74-97 · 185-208 | 역할 밖 값(extra) — `--hero` · `--hero-deep` · `--hero-foreground` · `--hero-muted` · `--hero-tag*`. d-l1은 **두 모드 모두 `--hero: #222f3f`**(고정 짙은 판), 기본은 라이트 `oklch(0.3 0.03 262)` · 다크 `#1b2433` |
+| `components/presets/d-l1/home.tsx` 74-87 · 191 · `shell.tsx` 47-48 | 짙은 판(D-L1 배너)은 `Scope mode="dark"`가 아니라 `bg-[linear-gradient(…var(--hero)…var(--hero-deep))]` · `text-(--hero-foreground)` · `--hero-muted` · `--hero-tag`로 손으로 칠함. 원문 「웹 그대로」가 이것 — **웹에는 `<Scope`가 한 곳도 없다**(`git grep "<Scope"` 0) |
+| `scripts/check-tokens.mjs` 43-55 · 134-147 | 잎 토큰 검사가 위 선택자 글을 그대로 찾고, 모드는 `<html data-theme>`만 바꿔 잰다 — 구역 다크는 재지 않음 |
+
+어드민(811c1ef)은 다르다: `app/globals.css` 4-7이 `./theme.css`를 부르고, `app/theme.css` 1-7 · 89는 `npx kriedombu-ui theme --seed "#276dcc"` 출력 그대로(`@layer kriedombu.theme` · 다크 `[data-theme="dark"]`). 그래서 **어드민에서는 `Scope mode="dark"`가 어드민 테마 다크를 따른다**(셈 — 어드민도 `<Scope`를 쓰지는 않음). 빈틈은 **잎이 테마 파일을 손 선택자로 만들었을 때만** 난다.
+
+#### 1-3. 어긋나는 기제(셈 — 브라우저로 재지 않음)
+
+웹에서 쪽이 어떤 모드든 `<Scope mode="dark">`는 `div.kui-scope[data-theme="dark"]`를 그린다. 이 div 자신에 걸리는 규칙:
+
+| 규칙 | 층 | div에 맞나 | 까닭 |
+| --- | --- | --- | --- |
+| 잎 `:root[data-theme="dark"]` · `:root[data-theme="dark"]:has(…)` | 층 밖 | **안 맞음** | `:root`는 `<html>`뿐 |
+| 잎 `:root, .light, [data-theme="light"]` | 층 밖 | 안 맞음 | div는 dark |
+| 패키지 `[data-theme="dark"]` | `kriedombu.theme` | — | 웹은 패키지 테마 파일을 부르지 않음 |
+| HeroUI `.dark, [data-theme="dark"]` (`variables.css` 193-196) | `theme`(`@layer base` 안) | **맞음** | 구역 꼴 |
+
+그래서 div의 사용자 정의 속성은 **둘로 갈린다**(잎 기본 다크 블록 `presets.css` 103-193의 속성 88개를 HeroUI 다크 블록 속성 68개와 맞대어 셈):
+
+- **35개는 HeroUI 기본 다크 값**: `--background` · `--foreground`(snow) · `--surface` · `--surface-secondary` · `--surface-tertiary` · `--overlay` · `--default` · `--default-soft` · `--border` · `--separator` · `--muted` · `--link`(= `var(--foreground)`) · `--focus`(= `var(--accent)`) · `--field-background` · `--accent-soft`(= accent 12%) · `--danger*` · `--warning*` · `--success-soft*` · `--segment` · `--backdrop` · `--overlay-shadow` …
+- **53개는 `<html>`에서 물려받은 값** — 쪽이 라이트면 **잎 라이트 값**: `--page` · `--panel` · `--band` · `--sel` · `--press` · `--hover` · `--lite` · `--action` · `--accent` · `--nav-*` · `--control-line` · `--control-bg` · `--field-border` · `--success` · `--info-*` · `--placeholder-*` · `--hero*` …
+
+곧 원문의 「패키지 기본 다크가 나온다」는 **이 레포 견본에서만** 맞다(견본은 `darren-web.css`가 `kriedombu.theme` 층에서 div에 맞으므로 대런 다크 — 앱 프리셋이 아니라 패키지 굳힌 테마). **웹에서는 HeroUI 기본 다크 35 + 쪽 모드 값 53이 섞인다.**
+
+쪽 라이트 · 구역 다크에서 생길 것(셈):
+
+| 짝 | 값 | 대비(셈) | 부품 |
+| --- | --- | --- | --- |
+| 글 `--foreground` ↔ 고른 칸 `--sel` | snow(oklch 0.991) ↔ 잎 라이트 `#eef0f4` | **1.11** | 고른 칩 · 페이지 번호 · 세그먼트 · 표 고른 줄(`choice.css` 669 · 820 · `button.css` 304) |
+| 글 ↔ 올린 칸 `--hover` | snow ↔ `#e6e8ec` | **1.20** | 단추 · 줄 올림(`button.css` · `table.css` · `nav.css` …) |
+| 링크 `--link` ↔ 글 | 둘 다 snow | 색으로 안 갈림 | `TextLink` — 잎 링크 색(다크 `#93b6ff`)이 사라짐 |
+| 초점 `--focus`(= 잎 라이트 accent `#1f5ed9`) ↔ 판 `--surface`(HeroUI oklch 0.21) | — | 3.09 | 초점 고리 — 겨우 3 |
+| 주 단추 `--action` ↔ `--action-foreground` | 잎 라이트 `#3e62ba` ↔ `#fff` | 5.74 | 주 단추는 라이트 그대로(다크 구역 안에서 라이트 단추) |
+
+쪽 다크 · 구역 다크에서는 53개가 잎 다크 값이라 덜 깨지지만, 35개가 HeroUI 아연색(색상 286)으로 바뀐다 — 잎 기본 다크 판 `#1c2025`(남빛) · d-l1 다크 판 `#241b1c`(붉은 기운) 대신 `oklch(0.21 0.006 286)`, 링크 `#93b6ff` 대신 snow, `--accent-soft` `#1c273d` 대신 accent 12% 섞음. 구역이 쪽과 다른 판 색으로 떠 보인다(추정).
+
+같은 원인으로 **`Scope mode="light"`도 따르지 않는다**: div는 잎 기본 라이트 `[data-theme="light"]`(층 밖)에 맞으므로, d-l1 쪽 안의 라이트 구역은 d-l1 라이트(`:root:has(…)` — html만)가 아니라 **기본 프리셋 라이트**(씨앗 #1f5ed9)가 된다(셈). 포털도 같다 — 구역 다크에서 연 창 · 메뉴의 뿌리는 `useScopeAttrs`로 `data-theme="dark"`를 받아 위 섞임을 그대로 받는다(셈).
+
+**원인 꼴**: 「테마 블록이 모드 표시를 `<html>`에서만 읽는다(뿌리에 묶인 선택자)」 — 구역 · 포털이 제 `data-theme`를 적어도 그 값을 받을 규칙이 없다. 패키지 생성기(`themeToCss`)는 구역 꼴이라 이 꼴이 아니고, 잎이 생성기를 우회해 제 선택자를 쓴 자리에서만 난다. 다시 생기지 않게 막는 검사가 패키지 · 잎 어디에도 없다.
+
+#### 1-4. 같은 꼴 훑기에서 나온 곁 결함(셈 · 패키지)
+
+이름 테마(`themeToCss({ name })` — 견본 `named.css` · 토스트 견본 `Scope theme="admin"`)에서 **다크 쪽 안의 `Scope mode="light"`가 다크로 나온다**(셈):
+
+- 구역 div는 합친 값으로 `data-kui-theme="web" data-theme="light"`를 적는다
+- 라이트 `[data-kui-theme="web"][data-theme="light"]`(특이성 0,2,0)과 다크 `[data-theme="dark"] [data-kui-theme="web"]`(0,2,0 — `<html data-theme="dark">`가 조상)이 **둘 다 맞고** 같은 층 · 같은 특이성이라 뒤에 적힌 다크가 이긴다(`create-theme.ts` 112 — 라이트 블록 다음 다크 블록)
+- 원인 꼴: 「모드 선택자가 가장 가까운 모드 표시가 아니라 조상 아무 모드 표시를 본다」 — MDN `@scope` 「scoping proximity」 예시와 같은 꼴(2절). 이름 없는 테마는 다크가 compound(`[data-theme="dark"]` 요소 자신)라 이 결함이 없다
+- 시험 없음: `tests/parts/*`의 구역 시험은 `{ theme, mode: "dark" }`(라이트 쪽 안 다크 구역)뿐 — 다크 쪽 안 라이트 구역은 재지 않음(확인 못 함 — 브라우저로 재지 않음)
+
+### 2. 레퍼런스
+
+| 출처 | 겹친 모드 구역이 앱 테마를 따르는가 · 반전 판을 어떻게 주는가 |
+| --- | --- |
+| [Radix Themes — Theme](https://www.radix-ui.com/themes/docs/components/theme) · [소스 theme.tsx](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/theme.tsx) · [tokens/color.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/styles/tokens/color.css) · [colors/blue.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/styles/tokens/colors/blue.css) | 문서: 「Configuration is inherited from the parent.」 소스: 겹친 Theme은 `accentColor = context?.accentColor ?? …` · `grayColor = context?.resolvedGrayColor ?? …` · `radius` · `scaling`을 부모 문맥에서 받고, **제 요소에 `data-accent-color` · `data-gray-color`와 `dark` 클래스를 다시 적는다**. 색 단계 선택자는 `:root, .light, .light-theme` / `.dark, .dark-theme`(뿌리에 묶이지 않음), 강조 매핑은 `[data-accent-color='blue'] { --accent-1: var(--blue-1) … }` — 그래서 겹친 다크 구역은 **바깥과 같은 강조 · 회색 이름의 다크 단계 값**이 된다. 명시한 모드의 겹친 Theme은 바탕을 칠함(`hasBackground = … isRoot \|\| isExplicitAppearance`) |
+| [Primer React ThemeProvider 소스](https://github.com/primer/react/blob/main/packages/react/src/internal/hooks/useThemeProvider.ts) · [ThemeProviderBase](https://github.com/primer/react/blob/main/packages/react/src/internal/components/ThemeProviderBase.tsx) · [Primer Primitives 시작하기](https://primer.style/foundations/primitives/getting-started) · [dark-dimmed.css(unpkg @primer/primitives 10.5.0)](https://unpkg.com/@primer/primitives@10.5.0/dist/css/functional/themes/dark-dimmed.css) | 겹친 ThemeProvider: `nightScheme = props.nightScheme ?? parentValue.nightScheme ?? 기본` — **사용자가 고른 다크 테마(예: dark_dimmed)를 부모에서 받고** 제 div에 `data-color-mode` · `data-light-theme` · `data-dark-theme`를 다시 적는다. 테마 CSS 선택자는 `[data-color-mode="dark"][data-dark-theme="dark_dimmed"]`(한 요소 위 compound — 뿌리에 묶이지 않음) |
+| [Atlassian — Use tokens in code](https://atlassian.design/foundations/tokens/use-tokens-in-code) · [@atlaskit/tokens 20.15.0 atlassian-dark 산출물](https://unpkg.com/@atlaskit/tokens@20.15.0/dist/esm/artifacts/themes/atlassian-dark.js) · [CHANGELOG](https://unpkg.com/@atlaskit/tokens@20.15.0/CHANGELOG.md) | `setGlobalTheme`이 `<html data-theme="light:light dark:dark …" data-color-mode>`를 적음. 테마 CSS는 `html[data-color-mode="dark"][data-theme~="dark:dark"]`(뿌리) **와 함께** `[data-subtree-theme][data-color-mode=…][data-theme~=…]`(구역) 두 꼴로 나온다 — 뿌리에 묶인 선택자에 구역 꼴을 덧붙여 구역 테마를 연 사례. 변경 기록: 「subtree providers scope it to their own element, so nested or sibling providers … keep their own values」 |
+| [Carbon — Color overview](https://carbondesignsystem.com/elements/color/overview/) · [@carbon/themes README](https://unpkg.com/@carbon/themes@11.77.0/README.md) · [Color tokens](https://carbondesignsystem.com/elements/color/tokens/) | 두 길을 함께 둠: ① 인라인 테마 — 「Inline theming can be done by using the mixin」(`.my-dark-theme { @include theme.theme(themes.$g90) }`) · 「Other times high contrast moments can be achieved through applying inline theming」 — 구역에 **다른 이름 테마 한 벌(g90 · g100)**을 통째로 건다(앱이 테마를 넓혔으면 그 구역 테마도 넓혀야 — 「Themes can also be extended with your own custom tokens」). ② 반전 토큰 — 「Some high contrast moments are baked into the themes by using the inverse tokens, like the tooltip component」: `$background-inverse`(white 테마 Gray 80) · `$text-inverse` · `$link-inverse` · `$icon-inverse` · `$focus-inverse` · `$border-inverse` · `$support-*-inverse` · `$layer-selected-inverse`. 층(layer) 토큰은 「In the dark themes, layers become one step lighter with each added layer」 — 판 겹침용이지 반전 판이 아님 |
+| [Material 3 — ColorScheme(Compose)](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme) | 반전은 토큰: `inverseSurface` 「A color that contrasts sharply with surface. Useful for surfaces that sit on top of other surfaces with surface color」 · `inverseOnSurface` · `inversePrimary` 「Color to be used as a "primary" color in places where the inverse color scheme is needed, such as the button on a SnackBar」. 두 모드에서 같은 톤을 지키는 역할은 따로 `primaryFixed` 등 「maintains the same tone in light and dark themes」(잎 `--hero` 고정 짙은 판과 같은 뜻 — 단 M3 fixed는 강조색 칸이지 판 바탕이 아님) |
+| [Shopify Polaris tokens(unpkg @shopify/polaris-tokens 9.4.2 styles.css)](https://unpkg.com/@shopify/polaris-tokens@9.4.2/dist/css/styles.css) | 테마 선택자는 `:root, .p-theme-light` · `.p-theme-dark-experimental`(클래스 — 구역에 걸 수 있음). 반전 토큰 `--p-color-bg-inverse` · `--p-color-bg-surface-inverse` · `--p-color-bg-fill-inverse(-hover · -active)` · `--p-color-text-inverse(-secondary)` · `--p-color-text-link-inverse` · `--p-color-icon-inverse` · `--p-color-border-inverse*` |
+| [MDN — light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) | 「returns the first value if the used color scheme is light … and the second value if the used color scheme is dark」 · 「the color-scheme property enables overriding a user's color scheme for document sections」 · Baseline 「available across browsers since May 2024」. 역할을 `--x: light-dark(라이트, 다크)` 한 블록으로 적으면 구역의 `color-scheme: dark`만으로 다크 값이 쓰인다(사용자 정의 속성은 글 그대로 물려받아 쓰는 자리에서 풀림 — 추정 · 재지 않음) |
+| [MDN — @scope](https://developer.mozilla.org/en-US/docs/Web/CSS/@scope) | 「scoping proximity … the style that has the smallest number of hops up the DOM tree hierarchy to the scope root is applied」 — 예시가 바로 라이트 · 다크 카드 겹침(겹친 라이트 안 글이 뒤에 적힌 `.dark-theme p`에 져서 흰 글이 되는 문제). 「Baseline 2026 · Newly available · Since March 2026」 · 「Scoping proximity … is itself overridden by … layers, and specificity」 — 1-4 결함의 표준 해법(단 새것) |
+
+요약: 겹친 모드 구역을 두는 시스템(Radix · Primer · Atlassian · Polaris)은 모두 **① 모드 선택자가 뿌리에 묶이지 않고 ② 구역이 바깥 테마의 이름(강조 이름 · 다크 테마 이름 · 테마 목록)을 제 요소에 다시 적는다** — 그래서 구역 다크 = 그 앱이 고른 다크다. Carbon 인라인 테마는 구역에 이름 테마 한 벌을 거는 꼴이라 앱 맞춤 값은 앱이 그 테마에도 넣어야 한다. 반전 판은 모드 전환과 별개로 **토큰**(Carbon inverse · M3 inverseSurface · Polaris bg-inverse)으로 준다. 「구역 다크는 앱 테마와 상관없이 기본 다크」인 레퍼런스는 찾지 못했다.
+
+### 3. 후보
+
+| | 가. 구역이 앱 테마를 따르게 — 테마 CSS 출처를 생성기 하나로 | 나. 반전 판 토큰을 따로(구역은 지금대로) | 다. 지금 유지 + 쓰는 법에 금지 |
+| --- | --- | --- | --- |
+| 무엇 | `themeToCss`에 앱이 고른 **뿌리 선택자**를 받는 인자(예: `{ root: ':root:has([data-preset="d-l1"])' }` — 선택자 글은 앱이 줌, 패키지 코드에 `:has`는 없음)를 더해, 라이트는 `뿌리 · 뿌리[data-theme="light"] · 뿌리 [data-theme="light"]`, 다크는 `뿌리[data-theme="dark"] · 뿌리 [data-theme="dark"]`로 — **뿌리와 그 아래 구역 둘 다**에 내고 `kriedombu.theme` 층에 둔다(Atlassian html + subtree 두 꼴 · Radix · Primer 구역 꼴). 잎 `build-themes.mjs`는 제 `block()` · 선택자 표를 걷고 이것을 부른다. 역할 밖 값(`--hero` · `--badge` …)도 같은 블록에 넣는 인자(`extra`) — 잎이 지금 붙이는 그대로. 다시 생기지 않게: 잎 검사(`kriedombu-ui check`)가 테마 역할 이름(lint-data 역할 67)을 뿌리에 묶인 선택자(`:root[data-theme…]` · `html[data-theme…]`)에만 적은 블록을 잡음 · 패키지 시험 「구역 다크 안 역할 값 = 그 앱 테마 다크 블록 값」(라이트 쪽 · 다크 쪽 · 프리셋 쪽) | 생성기가 역할 한 짝을 더 냄: `--inverse`(판) · `--inverse-foreground` · `--inverse-muted` · `--inverse-link` · `--inverse-focus` · `--inverse-action`(+ 글)(Carbon `$background-inverse` · `$text-inverse` · `$link-inverse` · `$focus-inverse` · M3 `inverseSurface` · `inverseOnSurface` · `inversePrimary`) — 모드마다 뒤집힘(라이트 쪽에선 짙고 다크 쪽에선 밝음). 짙은 판은 `Banner tone="inverse"`처럼 **부품 꼴**로만 쓰고 안 부품은 반전 꼴을 따로 그림. `Scope mode`는 그대로 | README 10절 · 매니페스트 `Scope`에 「`mode`는 패키지 생성 테마(`themeToCss` · 굳힌 테마)에서만 — 테마 블록을 `:root[data-theme…]`에 묶은 앱에서는 쓰지 않는다」 + 같은 잎 검사로 막음 |
+| 웹에서 `Scope mode="dark"` | 잎 다크(기본 · 프리셋마다) 그대로 — 섞임 사라짐(셈) | 그대로 섞임(구역을 안 쓰면 됨) | 쓰면 검사 빨강 |
+| `Scope mode="light"`(1-3) | 따름 — 프리셋 라이트 | 그대로 기본 프리셋 | 금지 |
+| 1-4 이름 테마 가까움 결함 | 같은 판에서 고침(4절 판정 항목 3) | 남음(따로 고쳐야) | 남음 |
+| 짙은 판(G6-4 (3) · 잎 `--hero`) | 구역 다크 + 판 `--surface` — 쪽이 라이트면 짙은 판, **쪽이 다크면 판이 쪽 다크 판과 같아 짙은 판 노릇을 못 함**(추정) | 반전 판 — 다크 쪽에선 밝은 판(Carbon · M3 꼴) | 잎 `--hero` 그대로(앱 토큰) |
+| 잎 바꿀 곳(추정) | 웹 `scripts/build-themes.mjs` 30-49(→ `themeToCss(…, { root, extra })`) · `app/presets.css` 다시 만듦(층 안으로) · `scripts/check-tokens.mjs` 43-55(선택자 글 대조) · 어드민 `app/theme.css`는 이름 없는 기본 출력이 바뀌면 다시 뽑기(`check-tokens.mjs` 2b가 빨강 → 다시 뽑기)(확인 필요) | 웹 d-l1 `--hero*` → `--inverse*` 옮길지는 G6 판정 몫 | 문서만 |
+| 패키지 바꿀 곳(추정) | `create-theme.ts` `themeToCss`(인자 · 선택자) · bin `theme` CLI 인자 · README 9절 · `01-테마.md` 4 · 검사(잎 check · 패키지 시험) | `generate.ts` 역할 · `measure` 대비 짝(inverse 글 ↔ inverse 판 4.5 · 초점 3) · `darren-values.json` · 굳힌 테마 넷 · 부품 꼴 | README · 매니페스트 |
+| 에이전트 조립 흔들림 | 줄어듦 — 「쓰면 맞는다」(기억할 규칙 없음) | 그대로(구역 쓰는 자리는 여전히 함정) — 짙은 판 자리만 닫힘 | 규칙 하나를 기억해야 함 · 잎마다 다름(어드민은 되고 웹은 안 됨) |
+| 원칙 | 1 · 2(Radix · Primer · Atlassian · Polaris 구역 꼴) | 2(Carbon · M3 · Polaris inverse) — 단 G12 자체는 안 풂 | 1에 어긋남(화면이 시스템 기능을 피해 감) |
+
+### 4. 권고
+
+**가(구역이 앱 테마를 따르게 — `themeToCss`에 뿌리 선택자 인자 · 뿌리와 구역 두 꼴 · `kriedombu.theme` 층 · 뿌리에 묶인 손 블록을 잡는 잎 검사)**를 권고한다. 짙은 판을 반전 토큰(나)으로 줄지는 G6-4 「바탕」과 한 판정으로 넘긴다.
+
+까닭:
+1. **원인이 패키지 부품이 아니라 테마 파일의 선택자다.** 생성기(`themeToCss`)는 이미 구역 꼴이고 어드민 · 견본은 그래서 따른다. 웹만 `:root:has([data-preset])`로 프리셋을 고르려고 생성기를 우회했다 — 생성기가 그 뿌리 선택자를 받으면 우회할 까닭이 없어진다. 원인 꼴 하나(뿌리에 묶인 테마 블록)를 생성기 한 곳 + 검사 하나로 막는다
+2. **레퍼런스 넷이 이 꼴이다** — Radix(구역이 강조 · 회색 이름을 다시 적고 `.dark`는 뿌리에 안 묶임) · Primer(겹친 구역이 부모의 `nightScheme`을 받아 `data-dark-theme`를 다시 적음) · Atlassian(`html[…]`에 `[data-subtree-theme][…]` 꼴을 덧붙임) · Polaris(테마가 클래스). 「구역 다크 = 앱이 고른 다크」가 업계 기본값이다
+3. **나는 G12를 풀지 않는다.** 반전 토큰은 짙은 판 자리 하나를 닫을 뿐, 창 · 메뉴 · 토스트를 구역 다크로 여는 지금 쓰임(견본 넷)과 `Scope mode="light"`는 그대로 섞인다. 다는 어드민은 되고 웹은 안 되는 「잎마다 다른 규칙」을 에이전트가 기억하게 만든다
+4. **섞인 결과가 접근성 결함이다**(셈): 라이트 쪽 다크 구역에서 고른 칸 글 1.11 · 올린 칸 글 1.20(WCAG 1.4.3 4.5 미달) · 링크가 본문 색. 잎 토큰 검사는 `<html>` 모드만 재므로 지금은 잡히지 않는다
+5. 1-4의 이름 테마 가까움 결함(다크 쪽 안 라이트 구역)도 같은 원인 꼴(「가장 가까운 모드 표시를 보지 않음」)이라 같은 판에서 고친다
+
+구현 때 사람이 정할 것(설계 판정): 아래 판정 항목 2 · 3 · 6.
+
+### 5. 근거 없음 · 확인 못 함
+
+- **근거 없음**: 반전 판 토큰의 값(나) — Carbon은 white 테마 Gray 80 · M3는 중립 톤에서 뽑으나, 패키지 씨앗 생성 규칙(R1-R13)에 반전 단계 규칙이 없다. 판정 쪽 흉내는 「다른 모드의 판 · 글 값을 빌림」이고 이것도 근거 없음
+- **근거 없음**: 「고정 짙은 판」(두 모드 같은 짙음 — 잎 d-l1 `--hero: #222f3f`). M3 fixed 역할은 강조색 칸 뜻이라 판 바탕 근거로 쓰지 못함
+- **확인 못 함(재지 않음 — 셈)**: 1-3 표의 대비 · 35/53 갈림 · 프리셋 쪽 라이트 구역이 기본 프리셋이 되는 것 · 포털 섞임 · 1-4 이름 테마 결함 전부. 웹에는 `<Scope`가 없어 웹 화면으로 잴 곳이 없다 — 판정 쪽(아래)이 잎 꼴을 흉내 내 처음 잰다. oklch → 휘도는 무채색 근사(L³)로 셈
+- **확인 못 함**: 사용자 정의 속성 안 `light-dark()`가 쓰는 자리(구역)의 `color-scheme`으로 풀리는지(명세 읽기로 추정 — 판정 항목 2 (3)에 걸림) · `@scope` 가까움이 `@layer` 안에서 생성 CSS로 쓸 만한지(Baseline 2026-03 — 구형 브라우저 받침 범위 확인 필요)
+- **확인 못 함**: Radix 문서 본문의 겹친 `appearance` 설명(문서 쪽엔 「Configuration is inherited from the parent」뿐 — 소스로 읽음) · Primer 문서의 겹친 구역 설명(소스로 읽음) · Carbon 현재 판 React `Theme`/`Layer` 부품 문서(테마 코드 쪽에 예시가 안 읽힘 — README · 색 개요로 대신) · Atlassian 구역 테마(`data-subtree-theme`)를 쓰는 공개 API 이름(산출물 · 변경 기록만 읽음)
+- **확인 필요**: 가에서 이름 없는 기본 출력이 바뀌는지(지금 다크 `[data-theme="dark"]`는 이미 구역 꼴 — 뿌리 인자를 줄 때만 출력이 바뀌게 하면 어드민 · 굳힌 테마는 그대로일 것, 추정) · 웹 `check:overrides` · `kriedombu-ui check`가 층 안으로 옮긴 프리셋 블록을 덮기로 세는지
+- **이 빈틈 밖이지만 걸리는 것**: 구역이 바탕을 칠하지 않는 것(명세 05 97 — 투명한 부품의 대비는 쪽 모드로 잼)은 Radix(명시한 모드면 칠함)와 다르다 — 판정 항목 4. 웹 D-L1 `--hero*`(앱 토큰 · 렌더 검사 · 린트 밖)는 G6 판정이 정하면 따라 옮긴다
+
+### 판정 항목과 그리는 법
+
+#### 판정 항목(하나씩 — 원칙 3)
+
+| # | 항목 | 후보 | 권고 |
+| - | --- | --- | --- |
+| 1 | 구역 모드가 따를 값 | (1) 그 앱 테마의 다크 · 라이트(가 — Radix · Primer · Atlassian) (2) 패키지 기본(지금 — 손 테마 앱에선 HeroUI 다크 35 + 쪽 값 53 섞임) (3) 손 테마 앱에선 쓰지 않음(다) | (1) |
+| 2 | 앱 테마를 거는 길(설계) | (1) `themeToCss`에 뿌리 선택자 인자 — 뿌리 · 구역 두 꼴(Atlassian 꼴 · 잎은 `:has` 선택을 그대로 넘김) (2) 프리셋을 이름 테마(`data-kui-theme="d-l1"`)로 — 패키지가 `<html>`에 이름을 거는 길이 새로 필요(지금 `Scope theme`은 감싼 div · 포털에만 · 뿌리 `Toaster`는 못 받음) (3) 역할을 `light-dark()` 한 블록으로(구역은 `color-scheme`만 — MDN · 추정) | (1) |
+| 3 | 겹친 구역의 가까움(1-4 — 다크 쪽 안 이름 테마 라이트 구역) | (1) 조상 꼴 다크 선택자에 `:not([data-theme="light"])` 거름(라이트도 짝으로) (2) `@scope` 가까움(MDN 예시 그대로 · Baseline 2026-03) (3) 그대로 + 문서 | (1) — 구형 브라우저까지 · 생성기 한 곳 |
+| 4 | 구역이 바탕을 칠하나 | (1) 칠하지 않음(지금 — `display: contents` · 판이 칠함) (2) 모드를 명시한 구역은 쪽 바탕(`--page`)을 칠함(Radix `hasBackground`) — 감싸개가 상자가 되어 자리를 차지 | (1) |
+| 5 | 짙은 판(홍보 · 배너) 바탕 — **G6-4와 함께** | (1) 구역 다크 + 판 `--surface`(가 뒤) (2) 반전 판 토큰 `--inverse*`(모드마다 뒤집힘 — Carbon · M3 · Polaris) (3) 고정 짙은 판(두 모드 같은 짙음 — 잎 `--hero` · 근거 없음) | G6-4가 옅은 판을 고르면 이 항목은 닫힘. 짙은 판을 고르면 (2) — 다크 쪽에서 (1)은 판이 쪽과 붙음(그림으로 봄) |
+| 6 | 다시 생기지 않게 막는 검사(설계) | (1) 잎 `kriedombu-ui check`가 뿌리에 묶인 테마 블록(역할 이름을 `:root[data-theme…]` · `html[data-theme…]`에만 적음)을 빨강 + 패키지 시험 「구역 안 역할 값 = 앱 테마 블록 값」 (2) 경고만 (3) 문서만 | (1) — 위반 주입: 웹 꼴 선택자로 만든 테마 → 빨강 → 원복 → 초록 |
+
+#### 판정 페이지에서 지금 부품으로 그리는 법
+
+자리: 묶음 1 · 2와 같은 견본 앱 판정 쪽 — `app/gap/[slug]/slugs.ts` `GAP_SLUGS`에 `"g12"` · `gap-demo.tsx` `DEMOS`에 `g12: G12` · 새 `app/gap/[slug]/g12.tsx`("use client" · `pick()` 꼴 · 머리 주석에 질의 목록) · 이음 CSS `app/gap/g12.css`(머리 주석 「판정 뒤 `themeToCss` · 테마 파일로 옮기며 걷는다」). 셸은 `PlainFrame` > `OverviewPage width="full" header={{ title: "G12 구역 다크", description: 후보 이름 }}`(g6.tsx 476-480 꼴). `:has()`는 쓰지 않는다(`check:has`가 `app/`도 봄) — html 표시는 g14.tsx 35-64처럼 `useEffect`로 `document.documentElement`에 클래스 · 속성을 붙이고 떠날 때 지운다.
+
+**가짜 앱 프리셋** — 패키지 기본(대런 녹색)과 색이 달라야 차이가 보인다. 값은 지어내지 않고 **웹 보일러플레이트 3161ad3 `app/presets.css` d-l1 블록(씨앗 #dc284c — 붉은 강조 · 붉은 기운 다크 판)을 선택자만 바꿔** `g12.css`에 옮긴다(머리 주석에 출처 줄 번호 297-391 · 392-482). 잎과 같은 **층 밖** 규칙으로 둔다 — 그래야 잎 기제(층 밖 · 뿌리에 묶임)가 그대로 재현된다:
+
+```
+/* 가짜 앱 프리셋(잎 d-l1 값 그대로) — html에 demo-gap-g12-app이 붙은 동안만 */
+html.demo-gap-g12-app { color-scheme: light; …d-l1 라이트 역할 + extra… }
+html.demo-gap-g12-app[data-theme="dark"] { color-scheme: dark; …d-l1 다크… }   ← 잎 꼴(뿌리에 묶임)
+/* 가 흉내 — 같은 값을 구역 꼴로도 */
+html.demo-gap-g12-app[data-g12="ga"] [data-theme="dark"] { …d-l1 다크… }
+html.demo-gap-g12-app[data-g12="ga"] [data-theme="light"] { …d-l1 라이트… }
+/* leaf 흉내 — 웹 실제 섞임: HeroUI 3.2.6 다크 35(variables.css 199-260 값 그대로) + 나머지 53 inherit */
+html.demo-gap-g12-app[data-g12="leaf"] [data-theme="dark"] { --surface: oklch(0.2103 0.0059 285.89); … --sel: inherit; --hover: inherit; --action: inherit; … }
+/* 정답 칸 — 늘 앱 다크(비교 기준) */
+html.demo-gap-g12-app .demo-gap-g12-truth { color-scheme: dark; …d-l1 다크… }
+```
+
+(`now`는 견본에서 구역 div에 `darren-web.css` 다크가 맞으므로 「패키지 기본 다크」가 나온다 — 원문 그대로의 꼴. `leaf`는 웹에서 실제로 날 섞임. 견본의 대런 층을 끌 수 없어 HeroUI 값을 층 밖 리터럴로 옮겨 흉내 낸다.)
+
+질의(모르는 값은 첫 값 = 권고):
+
+| 질의 | 값 | 그리는 것 |
+| --- | --- | --- |
+| `cand` | `ga` · `now` · `leaf` · `na` · `fixed` | html `data-g12` 값. `ga`: 구역이 앱 다크(가). `now`: 구역에 패키지 기본 다크(지금 견본). `leaf`: 웹 섞임 흉내. `na`: `Scope` 없이 반전 판 `div.demo-gap-g12-inverse`(바탕 = 앱의 **다른 모드** `--surface` · 글 = 다른 모드 `--foreground` · 링크 = 다른 모드 `--link` — `g12.css`가 `--demo-inv*` 변수로 라이트 쪽엔 d-l1 다크 값, 다크 쪽엔 d-l1 라이트 값을 둠 · 근거 없음 흉내). `fixed`: 잎 `--hero` 꼴(두 모드 `#222f3f` · 글 `#fff` — themes.json d-l1 extra 그대로) |
+| `app` | `d-l1` · `none` | `none`이면 html 클래스를 붙이지 않음 — 패키지 테마(대런)만, 지금도 구역이 맞는 기준 그림 |
+| `nest` | `0` · `1` | `1`: 다크 구역 안에 `Scope mode="light"` 작은 판 하나(1-3 · 항목 1의 라이트 구역) |
+| `named` | `0` · `1` | `1`: 전체를 `Scope theme="web"`(견본 `named.css`)으로 감쌈 — 다크 쪽에서 `nest=1`과 함께 1-4 결함을 그림 |
+| `fix` | `none` · `not` · `scope` | 항목 3 흉내 — `not`: `g12.css`가 `html[data-g12-fix="not"] [data-kui-theme="web"][data-theme="light"]`(층 밖)에 `named.css` 3-86 웹 라이트 값을 옮겨 이김. `scope`: 같은 값을 `@scope ([data-kui-theme="web"][data-theme="light"])` 안 `:scope`로(이 쪽 CSS만 — 판정용) |
+| `bg` | `none` · `paint` | 항목 4 — `paint`: 구역 안을 `div.demo-gap-g12-zone`(바탕 `--page` · 안쪽 `--kui-card-p` · 모서리 `--kui-card-r`)으로 감쌈(Radix `hasBackground` 흉내 · `/* kui-allow overrides */` 주석 — G14 선례) |
+| `portal` | `0` · `1` | `1`: 구역 안 `Menu` 단추 · `Tooltip` — 찍을 때 눌러 펼친 그림(포털 뿌리가 `useScopeAttrs`로 받은 값) |
+
+쪽 짜임(넓으면 세 열 · 640 아래 한 열 — `Columns` 또는 이음 격자 `.demo-gap-g12-cols`):
+
+1. **정답 칸** `div.demo-gap-g12-truth`(`data-theme="dark"`) — 「앱 프리셋 다크(d-l1)」 — 늘 앱 다크 값
+2. **구역** `<Scope mode="dark">`(`cand=na` · `fixed`면 해당 판) — 후보마다 바뀌는 칸
+3. **쪽 그대로**(구역 없음) — 지금 쪽 모드의 앱 값
+
+세 칸에 같은 견본(`Specimen`)을 넣는다: `Panel title="구역 안 판"` > 본문 글 한 줄 · `TextLink`(「배송 안내 보기」) · `ButtonGroup`(`ButtonLink` primary 「주문하기」 + secondary 「장바구니」) · `SegmentedControl`(셋 중 하나 고름 — `--sel`) · `Field`(입력 칸 · 자리표시 글 — `--field-border`) · `StatusBadge` 성공 · `ProgressBar`. 각 칸 아래 **잰 값 줄**(`--kui-x` · muted — G5 꼴): 칸 안 탐침 `span`에 `color: var(--x)`를 걸어 `getComputedStyle().color`로 읽은 `--surface` · `--foreground` · `--sel` · `--hover` · `--action` · `--link` · `--focus` · `--accent` 값과 대비 셋(글 ↔ `--sel` · 글 ↔ `--hover` · 링크 ↔ 판 — WCAG 휘도 식을 쪽 안 함수로) — 그림만으로 1-3 표의 셈(1.11 · 1.20)이 맞는지 본다.
+
+찍을 그림(G1 · G14와 같은 꼴 — 개발 서버 · Playwright · 쪽 모드는 `<html data-theme>`):
+
+- 후보 5(`ga` · `now` · `leaf` · `na` · `fixed`) × 쪽 라이트 · 다크 × 폭 360 · 1280 = **20장**
+- 기준 `app=none&cand=now` × 라이트 · 다크 × 1280 = **2장**(패키지 테마만이면 지금도 맞음)
+- 라이트 구역 `nest=1` × `ga` · `leaf` × 다크 쪽 × 1280 = **2장**(1-3 — 프리셋 쪽 라이트 구역이 기본 프리셋)
+- 가까움 `named=1&nest=1` × `fix=none` · `not` · `scope` × 다크 쪽 × 1280 = **3장**(1-4)
+- 바탕 `bg=paint` × `ga` × 라이트 · 다크 × 1280 = **2장**
+- 포털 `portal=1` × `ga` · `now` · `leaf` × 라이트 쪽 × 1280(메뉴 펼침) = **3장**
+- 합 **32장**(추정 — 판정 HTML은 묶음 2와 같은 꼴로 후보를 나란히, 정답 칸과 구역 칸이 한 그림에 함께 들어감)
+
+그림 조합(한 줄 주소): 가 권고 `/gap/g12?cand=ga` · 지금 견본 `?cand=now` · 웹 실제 `?cand=leaf` · 반전 토큰 `?cand=na` · 잎 짙은 판 `?cand=fixed` · 기준 `?app=none&cand=now` · 1-4 `?cand=ga&named=1&nest=1&fix=none`.
