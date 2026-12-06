@@ -230,16 +230,53 @@ export default [
         async (t) => {
           // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
           // 스팀덱 리눅스 웹킷에서 막대가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
+          // 관찰 둘째(스팀덱 firefox 30벌 중 5 — 기록에 pop만 있고 url · here 없음 = 견본의 pushState를 Next가 그리기 전에 popstate):
+          // 창의 popstate 듣개마다 돈 때(popL · 듣개 몸 앞 40자 — NavProgress onPop이 도는가) · 주소 쓰기(push · replace — Next가 뒤로 뒤에 주소를 다시 쓰는가)
+          await t.page.addInitScript(() => {
+            window.__trace = []
+            window.__clickAt = 0
+            const at = () => Math.round(performance.now() - window.__clickAt)
+            const add = EventTarget.prototype.addEventListener
+            const remove = EventTarget.prototype.removeEventListener
+            EventTarget.prototype.addEventListener = function (type, fn, o) {
+              if (
+                this === window &&
+                type === "popstate" &&
+                typeof fn === "function"
+              ) {
+                const name = fn.toString().replace(/\s+/g, " ").slice(0, 40)
+                fn.__kuiW ??= function (e) {
+                  window.__trace.push(["popL", at(), name])
+                  return fn.call(this, e)
+                }
+                return add.call(this, type, fn.__kuiW, o)
+              }
+              return add.call(this, type, fn, o)
+            }
+            EventTarget.prototype.removeEventListener = function (type, fn, o) {
+              return remove.call(this, type, fn?.__kuiW ?? fn, o)
+            }
+          })
           await t.open()
           await watch(t)
           // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15벌 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
           await t.page.evaluate(() => {
-            window.__trace = []
-            let t0 = performance.now()
-            const at = () => Math.round(performance.now() - t0)
+            const at = () => Math.round(performance.now() - window.__clickAt)
+            for (const k of ["pushState", "replaceState"]) {
+              const real = history[k]
+              history[k] = function (data, u, url) {
+                window.__trace.push([
+                  k,
+                  at(),
+                  String(url ?? ""),
+                  Boolean(data?.__NA),
+                ])
+                return real.call(this, data, u, url)
+              }
+            }
             document.addEventListener(
               "click",
-              () => (t0 = performance.now()),
+              () => (window.__clickAt = performance.now()),
               true
             )
             addEventListener("popstate", () =>

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # 게이트 몫 + 고친 줄 되풀이 — 맥은 VS Code 터미널에서 `pnpm gate:repeat:mac` · 스팀덱은 scripts/gate-repeat-deck.bat 더블클릭(Claude 세션 없이)
 # 맥에서 Terminal.app으로 띄우는 .command(scripts/gate-repeat-mac.command · gate-mac.command)는 macOS 26.4+ 터미널 보호(XProtect)가 막는다(2026-12-06 — docs/decisions.md 결정 151)
-# 인자: mac | deck. deck은 origin/master 머리로 받아 시험만 돈다(결정 126 — 고치기 · 커밋 없음)
+# 인자: mac | deck [--repeat-only]. deck은 origin/master 머리로 받아 시험만 돈다(결정 126 — 고치기 · 커밋 없음)
+# --repeat-only: 게이트 몫을 건너뛰고 되풀이 줄만 · 환경 PICK=이름,이름 — 되풀이 줄 가운데 고른 것만(이름은 아래 REPEATS 첫 칸)
 # ① 게이트 몫(scripts/gate-run.mjs --part) ② 되풀이 줄(아래 REPEATS — 고친 줄을 부하(PARTS_CONCURRENCY=3)를 걸고 n벌)
 # 결과: 맥 ~/Library/Caches/kriedombu-ui/repeat/<커밋>-mac/결과.md · 스팀덱 ~/.cache/kriedombu-ui/repeat/<커밋>-deck/결과.md
 # 끝나면(성공 · 실패 모두) ~/.claude/hooks/notify-done.sh로 Discord 알림(이월 장부 C-045)
@@ -38,7 +39,7 @@ run() { # 이름 명령…
   echo "  종료 $code"
 }
 # ① 게이트 몫
-run "gate-$part" node scripts/gate-run.mjs --part "$part" --no-notify
+[ "$2" = --repeat-only ] || run "gate-$part" node scripts/gate-run.mjs --part "$part" --no-notify
 # ② 되풀이 줄 — 이번 회차(결정 150): 이름|ONLY|GREP|REPEAT
 REPEATS=(
   "progress-뒤로|progress|주소가 바뀐 바로 뒤|30"
@@ -48,6 +49,7 @@ REPEATS=(
 for r in "${REPEATS[@]}"; do
   name="${r%%|*}"; rest="${r#*|}"; only="${rest%%|*}"; rest="${rest#*|}"
   n="${rest##*|}"; grep_="${rest%|*}"
+  [ -n "$PICK" ] && [[ ",$PICK," != *",$name,"* ]] && continue
   run "$name" env ENGINES="$engines" ONLY="$only" GREP="$grep_" REPEAT="$n" PARTS_CONCURRENCY=3 pnpm -s check:parts
 done
 echo "" >> "$RES"
