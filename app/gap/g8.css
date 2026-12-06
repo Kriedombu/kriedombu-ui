@@ -1,0 +1,69 @@
+/* 빈틈 G8 판정 쪽(결정 160 ③)의 이음 — StatTiles 글 값 후보를 지금 부품으로 늘어놓는 자리. 판정 뒤 StatTiles · card.css로 옮기며 걷는다 */
+
+/* 판정 2 (2) 한 단계 작게(옮기기 전 견본) — 글 값 칸(마지막 칸)만 --kui-s. :has()를 쓰지 않으려고 마지막 칸으로 고른다 */
+/* kui-allow overrides: 판정 쪽 후보 흉내(G8 판정 2 (2)) — 글 값 칸이 없어 한 칸만 작게 · 판정 뒤 걷는다 */
+.demo-gap-g8-tiles[data-size="s"] li:last-child .kui-stat-value {
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+}
+
+/* 판정 3 (2) 두 줄까지 · 넘치면 말줄임(풍선은 그리지 않음 — 잘린 모양만) */
+/* kui-allow overrides: 판정 쪽 후보 흉내(G8 판정 3 (2)) — 글 값 칸이 없어 한 칸만 두 줄 말줄임 · 판정 뒤 걷는다 */
+.demo-gap-g8-tiles[data-cut] li:last-child .kui-stat-value {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 판정 1 (4) 다 · 판정 2 (3) 배지 값 — 값 자리에 노드를 넣을 수 없어 읽는 꼴을 흉내 낸다. 값은 .kui-stat-read · .kui-stat-panel과 같다 */
+.demo-gap-g8-read {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--kui-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 판 높이를 줄에서 맞춤(칸이 늘어남 — .kui-stat-panel height 100%와 같은 결과) */
+.demo-gap-g8-read > li {
+  display: grid;
+  min-width: 0;
+}
+.demo-gap-g8-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kui-space-1);
+  min-width: 0;
+}
+.demo-gap-g8-label,
+.demo-gap-g8-note,
+.demo-gap-g8-unit {
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  font-weight: 400;
+}
+.demo-gap-g8-note,
+.demo-gap-g8-unit {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.demo-gap-g8-value {
+  display: block;
+  max-width: 100%;
+  font-size: var(--kui-t);
+  line-height: var(--kui-t-lh);
+  font-weight: var(--kui-weight-title);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.demo-gap-g8-unit {
+  margin-inline-start: var(--kui-space-1);
+}
+/* 배지는 숫자 값 한 줄 높이 안 가운데 — 옆 칸 보조 글과 줄이 맞게(근거 없음 — 그림용 값) */
+.demo-gap-g8-badge {
+  display: flex;
+  align-items: center;
+  min-height: var(--kui-t-lh);
+}
