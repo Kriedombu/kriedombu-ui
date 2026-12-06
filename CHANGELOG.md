@@ -1,5 +1,25 @@
 # kriedombu-ui
 
+## 0.4.1
+
+### Patch Changes
+
+- 36507b3: Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에서도 돕니다(결정 158).
+
+  - 프로젝트 폴더(`CLAUDE_PROJECT_DIR` · 입력 cwd)와 고친 파일 경로를 디스크 표기로 바꿔 씁니다. 맥은 한글 이름을 NFD(자모 분해)로 두는데 Claude Code는 NFC로 넘겨, `hook stop`의 next build가 React를 두 벌 실어 「reading 'useContext'」로 깨지고 `hook lint`는 표기가 섞이면 조용히 건너뛰었습니다.
+  - `check` 인자 · 한 벌 검사(`copies`)의 앱 폴더도 같은 길입니다.
+  - next build가 실패하면 전체 출력을 파일(임시 폴더 `kriedombu-ui/next-build-<폴더 해시>.log`)로 남기고 그 경로를 실패 줄에 적습니다.
+
+  API는 바뀌지 않았습니다. Stop 명령에서 `CLAUDE_PROJECT_DIR`을 `process.cwd()`로 바꿔 넘기던 앱 우회는 걷을 수 있습니다(README 15절 설정 그대로).
+
+- 90fbaa9: `hook stop`이 띄우는 빌드에 환경을 넘길 수 있습니다 — package.json `"kriedombu-ui".render.env`(결정 159 · D10 F6).
+
+  - `next dev`가 떠 있지 않으면 훅은 `next build` → `next start`로 이 앱을 띄웁니다. `render.env`(이름 → 글)를 그 둘에 함께 넘깁니다. 예: `{ "NEXT_PUBLIC_REVIEW": "1" }`.
+  - 검토 · 시험 빌드에서만 로그인을 여는 앱은 이 자리에 그 환경을 적으면, 준비 모듈(`render.setup`)이 로그인한 뒤 화면을 잽니다. 전에는 일반 빌드라 로그인하지 못해 끝낼 때마다 「재지 못함」으로 막았습니다.
+  - 값이 글이 아니거나 이름이 환경 변수 꼴이 아니면 막습니다. 떠 있는 `next dev`는 그 서버 그대로 씁니다.
+
+  API는 더하기만 했습니다.
+
 ## 0.4.0
 
 ### Minor Changes
