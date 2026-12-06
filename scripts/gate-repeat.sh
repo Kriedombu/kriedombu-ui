@@ -43,10 +43,11 @@ run() { # 이름 명령…
 # ① 게이트 몫(검토 빌드를 그 안에서 함) · 되풀이만일 때는 검토 빌드부터 — 부품을 고친 커밋을 옛 빌드로 재지 않게(2026-12-06 결정 154)
 if [ "$2" = --repeat-only ]; then run build-review pnpm -s build:review
 else run "gate-$part" node scripts/gate-run.mjs --part "$part" --no-notify; fi
-# ② 되풀이 줄 — 이번 회차(결정 150 · 154): 이름|ONLY|GREP|REPEAT
+# ② 되풀이 줄 — 이번 회차(결정 150 · 154 · 155 · 156): 이름|ONLY|GREP|REPEAT
 REPEATS=(
   "progress-뒤로|progress|주소가 바뀐 바로 뒤|30"
   "바뀐-부품-154|progress,undo-list,list-query,search-field,combo-box,filter,address-fields,amount-input,date-field,time-field,date-range,form-dialog,photo-manager,leave-guard,aria-router,back-forward-refresh|.|1"
+  "바뀐-부품-155-156|status-tabs,stats-toolbar,document-page,back-button,golden-document-page,frame-1b,frame-2a,screen-7|.|1"
   "copy-button-시계|copy-button|1500 뒤|resetMs|다시 세고|10"
   "meter-늦음|meter|늦음 주입|5"
 )

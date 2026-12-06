@@ -13,6 +13,14 @@
 // 다시 생기지 않게: check:test-waits ⑦이 `.launch(`를 부르는 scripts/*.mjs · scripts/lib/*.mjs가 runUnit을 쓰는지 본다
 // LINE_TIMES=1이면 끝날 때 가장 긴 단위 셋을 찍는다 — 시험기마다의 기본값을 잰 값으로 정할 때
 
+import { execFile } from "node:child_process"
+import { readdir, stat } from "node:fs/promises"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+/** 운영체제 기록 읽기(journalctl) 상한 — 못 읽으면 「못 읽음」으로 넘어간다(실패 줄을 늦추지 않게) */
+const OS_READ_MS = 5_000
+
 /** 닫기 하나를 기다리는 상한 */
 export const CLOSE_MS = 10_000
 
@@ -41,12 +49,85 @@ export async function closeWithin(target, ms = CLOSE_MS) {
   ]).finally(() => clearTimeout(timer))
 }
 
-/** 실패 한 줄 — 「<이름> — <오류 첫 줄>」. 시간 초과 오류는 이미 이름을 담아 그대로 */
+/** 실패 한 줄 — 「<이름> — <오류 첫 줄>」. 시간 초과 오류는 이미 이름을 담아 그대로. 엔진 기록(err.kuiEngine)은 자르지 않고 끝에 붙인다 */
 export const failLine = (name, err, max = 300) => {
-  const first = String(err?.message ?? err)
-    .split("\n")[0]
+  const tail = err?.kuiEngine ? ` — 엔진: ${err.kuiEngine}` : ""
+  const msg = String(err?.message ?? err).split("\n")[0]
+  const first = (tail && msg.endsWith(tail) ? msg.slice(0, -tail.length) : msg)
     .slice(0, max)
+    .concat(tail)
   return err?.unitTimeout ? first : `${name} — ${first}`
+}
+
+/**
+ * 커널 기록 줄(journalctl -k -o short-iso)을 짧게 — segfault는 「시각 프로세스[pid] segfault at 주소 in 라이브러리」, 메모리 부족(OOM)은 그 줄 앞 140자.
+ * 원인 꼴: 스팀덱 webkit theme-toggle 「엔진: 페이지 충돌」(게이트 e8b5736 · 4,346건 중 1)이 남긴 것은 그 말뿐이라, 메모리 부족인지 엔진 결함인지를
+ * 사람이 기계에서 journalctl을 따로 캐서야 갈랐다(2026-12-07 결정 157 — WPE ThreadedCompositor 주소 0 segfault · OOM 0)
+ */
+export function kernelNotes(text, max = 3) {
+  const out = []
+  for (const raw of String(text).split("\n")) {
+    const m = raw.match(/^(\S+)\s+\S+\s+kernel:\s+(.*)$/)
+    if (!m) continue
+    const time = m[1].match(/T(\d\d:\d\d:\d\d)/)?.[1] ?? m[1]
+    const body = m[2]
+    const seg = body.match(/(\S+\[\d+\]): segfault at (\S+).*? in ([^\s[]+)/)
+    if (seg) out.push(`${time} ${seg[1]} segfault at ${seg[2]} in ${seg[3]}`)
+    else if (
+      /segfault|general protection|traps:|Out of memory|oom-kill|Killed process/.test(
+        body
+      )
+    )
+      out.push(`${time} ${body.slice(0, 140)}`)
+  }
+  return out.slice(-max)
+}
+
+const run = (cmd, args) =>
+  new Promise((ok) =>
+    execFile(cmd, args, { timeout: OS_READ_MS }, (err, stdout) =>
+      ok(err ? null : String(stdout))
+    )
+  )
+
+/**
+ * 엔진이 사라진 단위의 운영체제 쪽 증거 — 리눅스: since(밀리초) 뒤의 커널 기록(journalctl -k — 암호 없이 읽힘 · dmesg는 sudo)에서 segfault · OOM 줄,
+ * 맥: ~/Library/Logs/DiagnosticReports에 since 뒤 생긴 충돌 보고 파일 이름. 못 읽으면 「없음 · 못 읽음」. read는 시험이 갈아 끼운다
+ */
+export async function osEvidence(
+  since,
+  { platform = process.platform, read = run } = {}
+) {
+  const from = Math.floor(since / 1000) - 5
+  if (platform === "linux") {
+    const text = await read("journalctl", [
+      "-k",
+      "--since",
+      `@${from}`,
+      "--no-pager",
+      "-q",
+      "-o",
+      "short-iso",
+    ])
+    if (text === null) return "커널: 못 읽음(journalctl)"
+    const notes = kernelNotes(text)
+    return `커널: ${notes.length ? notes.join(" · ") : "segfault · OOM 없음"}`
+  }
+  if (platform === "darwin") {
+    const dir = join(homedir(), "Library/Logs/DiagnosticReports")
+    const names = await readdir(dir).catch(() => null)
+    if (names === null) return "충돌 보고: 못 읽음(DiagnosticReports)"
+    const fresh = []
+    for (const n of names) {
+      const t = await stat(join(dir, n)).then(
+        (x) => x.mtimeMs,
+        () => 0
+      )
+      if (t >= from * 1000) fresh.push(n)
+    }
+    return `충돌 보고: ${fresh.length ? fresh.slice(-3).join(" · ") : "없음"}`
+  }
+  return `운영체제 기록: 보지 않음(${platform})`
 }
 
 const slowest = []
@@ -66,6 +147,11 @@ if (process.env.LINE_TIMES === "1")
  */
 function watchGone(x, gone, state) {
   if (typeof x?.on !== "function") return
+  // 엔진 이름 · 판 — 사라진 뒤에는 묻지 못하므로 맡길 때 적어 둔다
+  const br =
+    typeof x.pages === "function" ? x.browser?.() : x.context?.().browser?.()
+  if (br && !state.engine)
+    state.engine = `${br.browserType?.().name?.() ?? "엔진"} ${br.version?.() ?? "판 모름"}`
   const onPage = (p) => {
     p.once("crash", () =>
       gone.add("페이지 충돌(page crash — 엔진의 페이지 프로세스가 죽음)")
@@ -99,7 +185,7 @@ function watchGone(x, gone, state) {
 export async function runUnit(name, ms, fn) {
   const owned = []
   const gone = new Set()
-  const state = { closing: false, offs: [] }
+  const state = { closing: false, offs: [], engine: "" }
   const own = (x) => {
     if (x) {
       owned.push(x)
@@ -112,10 +198,18 @@ export async function runUnit(name, ms, fn) {
   let over = false
   const work = Promise.resolve()
     .then(() => fn(own))
-    .catch((err) => {
+    .catch(async (err) => {
       // 엔진 쪽에서 사라진 것이 있으면 실패 줄에 붙인다(「Target … has been closed」만으로는 충돌 · 끊김 · 시험의 닫음을 가를 수 없다)
-      if (gone.size && err instanceof Error)
-        err.message = `${err.message.split("\n")[0]} — 엔진: ${[...gone].join(" · ")}`
+      // 충돌 · 끊김이면 엔진 판과 운영체제 쪽 증거(커널 segfault · OOM)도 — 메모리 부족인지 엔진 결함인지가 결과 파일에서 갈린다(결정 157)
+      if (gone.size && err instanceof Error) {
+        const parts = [...gone]
+        if (parts.some((g) => /충돌|끊김/.test(g))) {
+          if (state.engine) parts.push(`판 ${state.engine}`)
+          parts.push(await osEvidence(t0))
+        }
+        err.kuiEngine = parts.join(" · ")
+        err.message = `${err.message.split("\n")[0]} — 엔진: ${err.kuiEngine}`
+      }
       throw err
     })
   // 넘은 뒤의 거절(맡긴 것을 닫아 풀린 안쪽 기다림)은 받는 이가 없다 — 처리되지 않은 거절로 프로세스가 죽지 않게

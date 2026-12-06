@@ -6,7 +6,12 @@ import { test } from "node:test"
 
 import { chromium } from "playwright"
 
-import { failLine, runUnit } from "./lib/line-timeout.mjs"
+import {
+  failLine,
+  kernelNotes,
+  osEvidence,
+  runUnit,
+} from "./lib/line-timeout.mjs"
 
 const fail = async (fn) => {
   try {
@@ -29,9 +34,73 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async () => {
       await page.evaluate(() => 1)
     })
     assert.match(line, /엔진: .*페이지 충돌/, line)
+    // 결정 157 — 충돌이면 엔진 판과 운영체제 쪽 증거가 같은 줄에
+    assert.match(line, /판 chromium \d+\./, line)
+    assert.match(
+      line,
+      process.platform === "linux"
+        ? / · 커널: /
+        : process.platform === "darwin"
+          ? / · 충돌 보고: /
+          : / · 운영체제 기록: /,
+      line
+    )
   } finally {
     await browser.close()
   }
+})
+
+// 스팀덱 커널 기록(2026-12-06 22:06:30 · 게이트 e8b5736 check:parts webkit)과 같은 꼴 — journalctl -k -o short-iso
+const KERNEL = [
+  "2026-12-06T22:06:20+0900 deck kernel: usb 1-1: new device",
+  "2026-12-06T22:06:30+0900 deck kernel: eadedCompositor[10677]: segfault at 0 ip 00007f3a1c2b4e10 sp 00007f39f8bfe6a0 error 4 in libWPEWebKit-2.0.so.1.12.0[7f3a1b000000+2a00000] likely on CPU 3 (core 3, socket 0)",
+  "2026-12-06T22:07:01+0900 deck kernel: Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB",
+].join("\n")
+
+test("커널 기록 줄이기 — segfault는 프로세스 · 주소 · 라이브러리, OOM은 앞부분, 다른 줄은 뺌(결정 157)", () => {
+  assert.deepEqual(kernelNotes(KERNEL), [
+    "22:06:30 eadedCompositor[10677] segfault at 0 in libWPEWebKit-2.0.so.1.12.0",
+    "22:07:01 Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB",
+  ])
+  assert.deepEqual(kernelNotes("2026-12-06T22:06:20+0900 deck kernel: usb"), [])
+})
+
+test("운영체제 증거 — 리눅스는 단위 시작 5초 전부터의 journalctl -k · 못 읽으면 그렇다고(결정 157)", async () => {
+  const calls = []
+  const read = async (cmd, args) => {
+    calls.push([cmd, ...args])
+    return KERNEL
+  }
+  const note = await osEvidence(1_765_026_390_000, { platform: "linux", read })
+  assert.equal(
+    note,
+    "커널: 22:06:30 eadedCompositor[10677] segfault at 0 in libWPEWebKit-2.0.so.1.12.0 · 22:07:01 Out of memory: Killed process 4242 (WebKitWebProces) total-vm:9000000kB"
+  )
+  assert.deepEqual(calls[0].slice(0, 4), [
+    "journalctl",
+    "-k",
+    "--since",
+    "@1765026385",
+  ])
+  assert.equal(
+    await osEvidence(0, { platform: "linux", read: async () => "" }),
+    "커널: segfault · OOM 없음"
+  )
+  assert.equal(
+    await osEvidence(0, { platform: "linux", read: async () => null }),
+    "커널: 못 읽음(journalctl)"
+  )
+})
+
+test("실패 줄 자르기 — 오류 글이 길어도 엔진 기록은 남음(결정 157)", () => {
+  const err = new Error(`${"가".repeat(500)} — 엔진: 페이지 충돌 · 커널: x`)
+  err.kuiEngine = "페이지 충돌 · 커널: x"
+  const line = failLine("단위", err)
+  assert.ok(line.endsWith(" — 엔진: 페이지 충돌 · 커널: x"), line)
+  assert.equal(
+    line.length,
+    "단위 — ".length + 300 + " — 엔진: 페이지 충돌 · 커널: x".length
+  )
 })
 
 test("브라우저 끊김 — 실패 줄에 「브라우저 끊김」", async () => {
