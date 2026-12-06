@@ -6,15 +6,27 @@
 //   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함) · 덮기 검사. 걸리면 종료 2(표준 오류가 에이전트에게)
 //   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS · 준비 모듈 render.setup). 걸리면 종료 2(끝내지 못함)
 //               잴 서버는 이 앱의 것만(appServer — 떠 있는 이 앱의 next dev(.next/dev/lock) · 없으면 next build → 빈 포트 next start).
+//               render.env(이름 → 글)는 그 next build · next start에 함께 넘김 — 검토 · 시험 빌드에서만 로그인을 여는 앱(결정 159)
 //               옛 render.baseURL은 쓰지 않는다 — 그 주소에 떠 있는 서버가 이 앱인지 알 수 없다(D10 ⑥ 둘째 묶음 #7 · 결정 137)
 // 판정 자료는 패키지의 것(dist/lint · 레포에서는 components/lint 원본) — 린트 · 조립 측정기와 같은 곳
 // 훅 형식: Claude Code hooks 문서(code.claude.com/docs/en/hooks) — 표준 입력 JSON의 tool_input.file_path · stop_hook_active, 종료 2 = 표준 오류를 되돌림
 import { spawn, spawnSync } from "node:child_process"
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { createHash } from "node:crypto"
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs"
 import { createRequire } from "node:module"
 import net from "node:net"
+import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+
+import { diskPath } from "./disk-path.mjs"
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..")
 // 레포(원본이 있음)에서는 원본 .ts를, 묶음에서는 dist를 — Node는 node_modules 밖의 .ts만 형을 지우고 돈다
@@ -44,7 +56,8 @@ function filesUnder(root, targets) {
     else if (SOURCE.test(p)) out.push(p)
   }
   for (const t of targets) {
-    const p = path.resolve(root, t)
+    // 인자가 다른 표기(NFC)의 절대 경로여도 루트와 같은 표기로(결정 158)
+    const p = diskPath(path.resolve(root, t))
     if (existsSync(p)) go(p)
   }
   return out
@@ -81,6 +94,7 @@ async function heroClasses(root) {
 
 /** 덮기 · 장부 · 글꼴 판 — { ok, lines } */
 export async function runCheck(args, root = process.cwd()) {
+  root = diskPath(root)
   let maxAllow = Infinity
   const targets = []
   for (let i = 0; i < args.length; i++)
@@ -197,6 +211,7 @@ async function playwrightOf(root) {
 
 /** 주소마다 그린 쪽 검사 — { ok, lines, unreachable } */
 export async function runRender(args, root = process.cwd()) {
+  root = diskPath(root)
   const urls = []
   const options = {}
   let setup = null
@@ -275,13 +290,18 @@ const stdin = async () => {
   }
 }
 
+/** 훅의 프로젝트 폴더 — Claude Code가 넘긴 표기(NFC)가 아니라 디스크 표기로(결정 158 · bin/disk-path.mjs) */
+const projectRoot = (input) =>
+  diskPath(process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd())
+
 /** PostToolUse — 고친 파일 하나 */
 async function hookLint() {
   const input = await stdin()
-  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+  const root = projectRoot(input)
   const file = input.tool_input?.file_path
   if (!file || !SOURCE.test(file)) return 0
-  const abs = path.resolve(root, file)
+  // 고친 파일도 루트와 같은 디스크 표기로 — 표기가 섞이면 path.relative가 「..」로 빠져 조용히 건너뛴다(결정 158)
+  const abs = diskPath(path.resolve(root, file))
   const relPath = path.relative(root, abs)
   if (relPath.startsWith("..") || SKIP.test(relPath) || !existsSync(abs))
     return 0
@@ -342,7 +362,29 @@ const nextBin = (root) =>
  *  ① 이 앱의 next dev가 떠 있으면 그것 — next dev가 .next/dev/lock에 적는 appUrl · pid(Next 16 문서 guides/ai-agents 「Runtime visibility」)
  *  ② 없으면 next build → 빈 포트(127.0.0.1) next start — next dev와 next build는 출력 폴더가 달라 함께 돌아도 된다(Next 16 cli/next)
  *  돌려줌: { base, how, stop() } 또는 { error, tail } */
-export async function appServer(root, { log = () => {} } = {}) {
+export async function appServer(root, { log = () => {}, env = {} } = {}) {
+  root = diskPath(root)
+  // render.env — 훅이 띄우는 next build · next start에 함께 넘길 환경(검토 · 시험 빌드에서만 로그인을 여는 앱 — 어드민 D11 · 결정 159).
+  //   Playwright webServer.env와 같은 꼴 · NEXT_PUBLIC_*은 빌드 때 박히므로 빌드와 시작에 같은 값을 넘긴다. 떠 있는 next dev는 그 서버 그대로 쓴다
+  const bad = Object.entries(env ?? {}).filter(
+    ([k, v]) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) || typeof v !== "string"
+  )
+  if (
+    env === null ||
+    typeof env !== "object" ||
+    Array.isArray(env) ||
+    bad.length
+  )
+    return {
+      config: true,
+      error: `package.json "kriedombu-ui".render.env는 { 이름: "글" } 꼴이어야 합니다${bad.length ? ` — ${bad.map(([k]) => k).join(" · ")}` : ""}`,
+    }
+  const runEnv = { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...env }
+  const envNote = Object.keys(env).length
+    ? ` · 환경 ${Object.entries(env)
+        .map(([k, v]) => `${k}=${v}`)
+        .join(" ")}`
+    : ""
   try {
     const info = JSON.parse(
       readFileSync(path.join(root, ".next/dev/lock"), "utf8")
@@ -365,21 +407,34 @@ export async function appServer(root, { log = () => {} } = {}) {
         "next를 찾지 못했습니다 — 앱에 next가 깔려 있어야 그린 쪽을 잽니다",
     }
   }
-  log("render — 이 앱을 next build로 빌드합니다")
+  log(`render — 이 앱을 next build로 빌드합니다${envNote}`)
   const b = spawnSync(process.execPath, [bin, "build"], {
     cwd: root,
     encoding: "utf8",
-    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+    env: runEnv,
     maxBuffer: 1 << 26,
   })
-  if (b.status !== 0)
+  if (b.status !== 0) {
+    // 전체 출력은 파일로 — 훅 출력은 끝 몇 줄만 보여 원인을 가르기 어렵다(사용자 웹 D11 · 결정 158)
+    const logFile = path.join(
+      os.tmpdir(),
+      "kriedombu-ui",
+      `next-build-${createHash("sha256").update(root).digest("hex").slice(0, 12)}.log`
+    )
+    try {
+      mkdirSync(path.dirname(logFile), { recursive: true })
+      writeFileSync(logFile, `${root}\n${b.stdout ?? ""}${b.stderr ?? ""}`)
+    } catch {
+      // 남기지 못해도 실패 줄은 그대로
+    }
     return {
-      error: `next build 실패(종료 ${b.status}) — 빌드가 되어야 끝낼 수 있습니다`,
+      error: `next build 실패(종료 ${b.status}) — 빌드가 되어야 끝낼 수 있습니다 · 전체 출력 ${logFile}`,
       tail: `${b.stdout ?? ""}${b.stderr ?? ""}`
         .split("\n")
         .filter((l) => l.trim() && !/^\s+at /.test(l))
         .slice(-15),
     }
+  }
   const port = await freePort()
   const child = spawn(
     process.execPath,
@@ -388,7 +443,7 @@ export async function appServer(root, { log = () => {} } = {}) {
       cwd: root,
       detached: true,
       stdio: "ignore",
-      env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+      env: runEnv,
     }
   )
   const stop = async () => {
@@ -402,7 +457,7 @@ export async function appServer(root, { log = () => {} } = {}) {
   const base = `http://127.0.0.1:${port}`
   for (let i = 0; i < 120; i++) {
     if (await answers(base))
-      return { base, how: `next build · next start(${port})`, stop }
+      return { base, how: `next build · next start(${port})${envNote}`, stop }
     if (child.exitCode !== null) break
     await sleep(500)
   }
@@ -414,7 +469,7 @@ export async function appServer(root, { log = () => {} } = {}) {
  *  막지 않고 표준 출력에 남긴다(Claude Code hooks 문서 — 풀리지 않을 조건으로 끝없이 막지 않게) */
 async function hookStop() {
   const input = await stdin()
-  const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+  const root = projectRoot(input)
   const out = []
   const unmeasured = []
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
@@ -431,9 +486,12 @@ async function hookStop() {
     // 부른 이가 주소를 준 것 — 그 서버가 이 앱인지는 부른 이가 책임진다
     urls = process.env.KUI_RENDER_URLS.split(/[\s,]+/).filter(Boolean)
   else if (conf?.paths?.length) {
-    server = await appServer(root, { log: (m) => console.log(m) })
+    server = await appServer(root, {
+      log: (m) => console.log(m),
+      env: conf.env ?? {},
+    })
     if (server.error) {
-      if (/^next build 실패/.test(server.error))
+      if (server.config || /^next build 실패/.test(server.error))
         out.push(server.error, ...(server.tail ?? []).map((l) => `  ${l}`))
       else unmeasured.push(server.error)
     } else {
