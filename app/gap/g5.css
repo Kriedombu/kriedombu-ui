@@ -1,0 +1,303 @@
+/* 빈틈 G5 판정 쪽(결정 160 ③ · docs/빈틈-G-조사.md G5 「판정 항목과 그리는 법」)의 이음 — 표시 글 크기 후보를 판정용 변수로 흉내 낸다.
+   부품 모양이 아니다: 판정 뒤 토큰(tokens.json 표시 단계) · PageHead size="display" · 히어로 자리로 옮기며 이 파일을 걷는다.
+   역할 셋(히어로 제목 · 페이지 제목 · 큰 절 제목)이 --demo-gap-g5-fs · -lh · -ls · -w 넷을 읽는다. 기본은 지금(now — 모두 --kui-t) */
+
+/* 역할이 읽는 값 — 지금(now) */
+.demo-gap-g5-role {
+  --demo-gap-g5-fs: var(--kui-t);
+  --demo-gap-g5-lh: var(--kui-t-lh);
+  --demo-gap-g5-ls: 0em;
+  --demo-gap-g5-w: var(--kui-weight-title);
+}
+/* 페이지 제목 · 큰 절 제목 칸 — 제목 · 잰 값 줄 · 판을 위에서 아래로 */
+.demo-gap-g5-block {
+  display: grid;
+  gap: var(--kui-space-2);
+  min-width: 0;
+}
+
+/* 히어로 띠(G4 탈출과 같은 꼴 — 전체 폭 색 띠 · 글 칸 54%). 띠 · 칸 모양은 G4가 정한다 */
+.demo-gap-g5-band {
+  padding-block: var(--kui-space-8);
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+.demo-gap-g5-hero {
+  display: grid;
+  gap: var(--kui-space-6);
+  align-items: center;
+  min-width: 0;
+}
+.demo-gap-g5-hero-text {
+  display: grid;
+  gap: var(--kui-space-4);
+  min-width: 0;
+}
+.demo-gap-g5-media {
+  display: none;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--kui-card-r);
+  background: var(--surface-secondary);
+}
+@container kui (min-width: 1024px) {
+  .demo-gap-g5-hero {
+    grid-template-columns: 54% 1fr;
+  }
+  .demo-gap-g5-media {
+    display: block;
+  }
+}
+.demo-gap-g5-hero-title {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--demo-gap-g5-fs);
+  line-height: var(--demo-gap-g5-lh);
+  letter-spacing: calc(var(--demo-gap-g5-ls) * var(--demo-gap-g5-lsk, 1));
+  font-weight: var(--demo-gap-g5-wpick, var(--demo-gap-g5-w));
+  color: var(--foreground);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.demo-gap-g5-lead {
+  margin: 0;
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+  color: var(--muted);
+}
+.demo-gap-g5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-space-2);
+}
+
+/* 페이지 제목 · 큰 절 제목 — 지금 PageHead의 제목에 후보 값을 씌운다(PageHead size="display" 흉내) */
+/* kui-allow overrides: 판정 쪽 후보 흉내 — PageHead size="display"가 생기면 그 부품 값으로 옮기며 걷는다 */
+.demo-gap-g5-role .kui-page-title {
+  font-size: var(--demo-gap-g5-fs);
+  line-height: var(--demo-gap-g5-lh);
+  letter-spacing: calc(var(--demo-gap-g5-ls) * var(--demo-gap-g5-lsk, 1));
+  font-weight: var(--demo-gap-g5-wpick, var(--demo-gap-g5-w));
+}
+
+/* 잰 값 줄 · 판정 정보 — 그림만 보고도 값이 보이게 */
+.demo-gap-g5-measure {
+  margin: 0;
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.demo-gap-g5-body {
+  margin: 0;
+}
+
+/* ── leaf: 옮기기 전 잎(웹 보일러플레이트 135f760 — Tailwind 4xl 36 → 5xl 48 · 큰 절 28 → 36 · 뷰포트 lg 1024 · 굵기 700) ── */
+.demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="hero"] {
+  --demo-gap-g5-fs: 36px;
+  --demo-gap-g5-lh: 1.18;
+  --demo-gap-g5-ls: -0.025em;
+}
+.demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="page"] {
+  --demo-gap-g5-fs: 36px;
+  --demo-gap-g5-lh: 1.25;
+  --demo-gap-g5-ls: -0.025em;
+}
+.demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="sec"] {
+  --demo-gap-g5-fs: 28px;
+  --demo-gap-g5-lh: 1.25;
+  --demo-gap-g5-ls: -0.025em;
+}
+@media (min-width: 1024px) {
+  .demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="hero"],
+  .demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="page"] {
+    --demo-gap-g5-fs: 48px;
+  }
+  .demo-gap-g5[data-cand="leaf"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: 36px;
+  }
+}
+
+/* ── 가: Radix 8 · 9 고정 + kui 칸 문턱에서 한 단계 내림(h = 히어로 · p = 페이지 · 큰 절 / n = 문턱 아래 · w = 문턱 위) ── */
+.demo-gap-g5[data-cand="ga"] {
+  --demo-gap-g5-hn-fs: 35px;
+  --demo-gap-g5-hn-lh: 40px;
+  --demo-gap-g5-hn-ls: -0.01em;
+  --demo-gap-g5-hw-fs: 60px;
+  --demo-gap-g5-hw-lh: 60px;
+  --demo-gap-g5-hw-ls: -0.025em;
+  --demo-gap-g5-pn-fs: 28px;
+  --demo-gap-g5-pn-lh: 36px;
+  --demo-gap-g5-pn-ls: -0.0075em;
+  --demo-gap-g5-pw-fs: 35px;
+  --demo-gap-g5-pw-lh: 40px;
+  --demo-gap-g5-pw-ls: -0.01em;
+}
+/* 판정 3 — wide=8: 넓은 폭도 8(35 / 40) 한 값 */
+.demo-gap-g5[data-cand="ga"][data-wide="8"] {
+  --demo-gap-g5-hw-fs: 35px;
+  --demo-gap-g5-hw-lh: 40px;
+  --demo-gap-g5-hw-ls: -0.01em;
+}
+/* 판정 7 — lh=ko: 넓은 폭 히어로 줄 68(약 1.13 — 근거 없음) */
+.demo-gap-g5[data-cand="ga"][data-lh="ko"] {
+  --demo-gap-g5-hw-lh: 68px;
+}
+/* 판정 6 — follow=1: 밀도마다 한 단계 밂(촘촘은 히어로 7 → 8 · 페이지 · 큰 절 6 → 7 · 보통 · 넉넉은 그대로 — Radix에 9 위 단계가 없음) */
+.demo-gap-g5[data-cand="ga"][data-follow="1"][data-dens="compact"] {
+  --demo-gap-g5-hn-fs: 28px;
+  --demo-gap-g5-hn-lh: 36px;
+  --demo-gap-g5-hn-ls: -0.0075em;
+  --demo-gap-g5-hw-fs: 35px;
+  --demo-gap-g5-hw-lh: 40px;
+  --demo-gap-g5-hw-ls: -0.01em;
+  --demo-gap-g5-pn-fs: 24px;
+  --demo-gap-g5-pn-lh: 30px;
+  --demo-gap-g5-pn-ls: -0.00625em;
+  --demo-gap-g5-pw-fs: 28px;
+  --demo-gap-g5-pw-lh: 36px;
+  --demo-gap-g5-pw-ls: -0.0075em;
+}
+/* 판정 8 — page=35: 페이지 · 큰 절 제목 35 한 값 / page=t: 지금 --kui-t 그대로(표시 단계는 히어로만) */
+.demo-gap-g5[data-cand="ga"][data-page="35"] {
+  --demo-gap-g5-pn-fs: 35px;
+  --demo-gap-g5-pn-lh: 40px;
+  --demo-gap-g5-pn-ls: -0.01em;
+}
+.demo-gap-g5[data-cand="ga"][data-page="t"] {
+  --demo-gap-g5-pn-fs: var(--kui-t);
+  --demo-gap-g5-pn-lh: var(--kui-t-lh);
+  --demo-gap-g5-pn-ls: 0em;
+  --demo-gap-g5-pw-fs: var(--kui-t);
+  --demo-gap-g5-pw-lh: var(--kui-t-lh);
+  --demo-gap-g5-pw-ls: 0em;
+}
+/* 판정 5 — 굵기 · 판정 9 — 자간 0 */
+.demo-gap-g5[data-cand="ga"][data-weight="600"] {
+  --demo-gap-g5-wpick: 600;
+}
+.demo-gap-g5[data-cand="ga"][data-weight="500"] {
+  --demo-gap-g5-wpick: 500;
+}
+.demo-gap-g5[data-cand="ga"][data-track="0"] {
+  --demo-gap-g5-lsk: 0;
+}
+.demo-gap-g5[data-cand="ga"] .demo-gap-g5-role[data-role="hero"] {
+  --demo-gap-g5-fs: var(--demo-gap-g5-hn-fs);
+  --demo-gap-g5-lh: var(--demo-gap-g5-hn-lh);
+  --demo-gap-g5-ls: var(--demo-gap-g5-hn-ls);
+}
+.demo-gap-g5[data-cand="ga"] .demo-gap-g5-role[data-role="page"],
+.demo-gap-g5[data-cand="ga"] .demo-gap-g5-role[data-role="sec"] {
+  --demo-gap-g5-fs: var(--demo-gap-g5-pn-fs);
+  --demo-gap-g5-lh: var(--demo-gap-g5-pn-lh);
+  --demo-gap-g5-ls: var(--demo-gap-g5-pn-ls);
+}
+/* 판정 4 — 내리는 문턱: kui 칸(뷰포트가 아님) 1024 · 768 */
+@container kui (min-width: 1024px) {
+  .demo-gap-g5[data-cand="ga"][data-at="1024"]
+    .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: var(--demo-gap-g5-hw-fs);
+    --demo-gap-g5-lh: var(--demo-gap-g5-hw-lh);
+    --demo-gap-g5-ls: var(--demo-gap-g5-hw-ls);
+  }
+  .demo-gap-g5[data-cand="ga"][data-at="1024"]
+    .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="ga"][data-at="1024"]
+    .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: var(--demo-gap-g5-pw-fs);
+    --demo-gap-g5-lh: var(--demo-gap-g5-pw-lh);
+    --demo-gap-g5-ls: var(--demo-gap-g5-pw-ls);
+  }
+}
+@container kui (min-width: 768px) {
+  .demo-gap-g5[data-cand="ga"][data-at="768"]
+    .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: var(--demo-gap-g5-hw-fs);
+    --demo-gap-g5-lh: var(--demo-gap-g5-hw-lh);
+    --demo-gap-g5-ls: var(--demo-gap-g5-hw-ls);
+  }
+  .demo-gap-g5[data-cand="ga"][data-at="768"]
+    .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="ga"][data-at="768"]
+    .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: var(--demo-gap-g5-pw-fs);
+    --demo-gap-g5-lh: var(--demo-gap-g5-pw-lh);
+    --demo-gap-g5-ls: var(--demo-gap-g5-pw-ls);
+  }
+}
+
+/* ── 나: Carbon expressive 유동(@carbon/type fluid.ts 식 — 문턱 사이를 rem + vw로 잇기 · 600 · 자간 0) ──
+   히어로 fluid-display-02: 42(≤ md 42rem) → 54(lg 66rem) → 60(xlg 82rem) → 76(max 99rem) · 줄 1.19 → 1.16 → 1.13
+   페이지 · 큰 절 fluid-heading-06: 32(sm 20rem) → 36(md) → 42(lg) → 48(xlg) → 60(max) · 줄 1.25 → 1.22 → 1.19 → 1.17 */
+.demo-gap-g5[data-cand="na"] .demo-gap-g5-role {
+  --demo-gap-g5-w: 600;
+}
+.demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="hero"] {
+  --demo-gap-g5-fs: 2.625rem;
+  --demo-gap-g5-lh: 1.19;
+}
+.demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+.demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+  --demo-gap-g5-fs: 2rem;
+  --demo-gap-g5-lh: 1.25;
+}
+@media (min-width: 20rem) {
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: calc(2rem + 0.25 * ((100vw - 20rem) / 22));
+  }
+}
+@media (min-width: 42rem) {
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: calc(2.625rem + 0.75 * ((100vw - 42rem) / 24));
+  }
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: calc(2.25rem + 0.375 * ((100vw - 42rem) / 24));
+    --demo-gap-g5-lh: 1.22;
+  }
+}
+@media (min-width: 66rem) {
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: calc(3.375rem + 0.375 * ((100vw - 66rem) / 16));
+  }
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: calc(2.625rem + 0.375 * ((100vw - 66rem) / 16));
+    --demo-gap-g5-lh: 1.19;
+  }
+}
+@media (min-width: 82rem) {
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: calc(3.75rem + 1 * ((100vw - 82rem) / 17));
+    --demo-gap-g5-lh: 1.16;
+  }
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: calc(3rem + 0.75 * ((100vw - 82rem) / 17));
+    --demo-gap-g5-lh: 1.17;
+  }
+}
+@media (min-width: 99rem) {
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="hero"] {
+    --demo-gap-g5-fs: 4.75rem;
+    --demo-gap-g5-lh: 1.13;
+  }
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="page"],
+  .demo-gap-g5[data-cand="na"] .demo-gap-g5-role[data-role="sec"] {
+    --demo-gap-g5-fs: 3.75rem;
+  }
+}
+
+/* ── 다: clamp(rem + vw) 유동 — 잎 값(36–48 · 28–36)을 양 끝으로 · 기울기 480 → 1024(근거 없음) ── */
+.demo-gap-g5[data-cand="da"] .demo-gap-g5-role[data-role="hero"] {
+  --demo-gap-g5-fs: clamp(2.25rem, 1.5882rem + 2.2059vw, 3rem);
+  --demo-gap-g5-lh: 1.18;
+  --demo-gap-g5-ls: -0.025em;
+}
+.demo-gap-g5[data-cand="da"] .demo-gap-g5-role[data-role="page"],
+.demo-gap-g5[data-cand="da"] .demo-gap-g5-role[data-role="sec"] {
+  --demo-gap-g5-fs: clamp(1.75rem, 1.3088rem + 1.4706vw, 2.25rem);
+  --demo-gap-g5-lh: 1.25;
+  --demo-gap-g5-ls: -0.025em;
+}
