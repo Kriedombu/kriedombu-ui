@@ -8,6 +8,11 @@ import { G4 } from "./g4"
 import { G5 } from "./g5"
 import { G6 } from "./g6"
 import { G7 } from "./g7"
+import { G8 } from "./g8"
+import { G9 } from "./g9"
+import { G10 } from "./g10"
+import { G11 } from "./g11"
+import { G12 } from "./g12"
 import type { GapQuery, GapSlug } from "./slugs"
 
 const DEMOS = {
