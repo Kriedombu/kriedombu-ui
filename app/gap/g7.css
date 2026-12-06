@@ -1,0 +1,147 @@
+/* 빈틈 G7 판정 페이지(결정 160 ③)의 이음 — 옆칸 폭 · 따라옴 후보를 지금 부품(DetailPage · Split)에 흉내 낸다. 부품 모양이 아니다(판정 뒤 틀에 넣으며 걷는다)
+   이름은 .demo-gap-g7-*만 — 다른 판정 페이지와 겹치지 않게 */
+
+/* G7-1 옆칸 폭 — W나 400(--kui-panel-w) · 448(--kui-form-max) · 416(잎 원래 폭) · W다 step(320 → 화면 1024부터 400) */
+@container kui (min-width: 800px) {
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 옆칸 폭 W나 400 · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-w="400"]
+    .kui-split[data-layout="aside"]:not([data-single]) {
+    grid-template-columns: minmax(0, 1fr) var(--kui-panel-w);
+  }
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 옆칸 폭 448(half 옆칸 폭을 두 열 옆칸으로) · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-w="448"]
+    .kui-split[data-layout="aside"]:not([data-single]) {
+    grid-template-columns: minmax(0, 1fr) var(--kui-form-max);
+  }
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 옆칸 폭 416(잎 원래 폭 · 비교 기준) · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-w="416"]
+    .kui-split[data-layout="aside"]:not([data-single]) {
+    grid-template-columns: minmax(0, 1fr) 416px;
+  }
+  @media (min-width: 1024px) {
+    /* kui-allow overrides: 판정 페이지 후보 흉내 — W다 단계(화면 1024부터 400) · 판정 뒤 걷는다 */
+    .demo-gap-g7-w[data-w="step"]
+      .kui-split[data-layout="aside"]:not([data-single]) {
+      grid-template-columns: minmax(0, 1fr) var(--kui-panel-w);
+    }
+  }
+}
+
+/* 잎 원래 꼴(웹 b8d1c59^ 83줄 — grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12) — 화면 1024(lg)부터 두 열 · 옆칸 최대 416 · 사이 48 */
+/* kui-allow overrides: 판정 페이지 후보 흉내 — 잎 원래 꼴(화면 1024 아래는 한 열 · 사이 40) · 판정 뒤 걷는다 */
+.demo-gap-g7-w[data-w="leaf"]
+  .kui-split[data-layout="aside"]:not([data-single]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 잎 원래 꼴(화면 1024부터 본문 + 최대 416 · 사이 48) · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-w="leaf"]
+    .kui-split[data-layout="aside"]:not([data-single]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: 3rem;
+  }
+}
+
+/* G7-6 좁은 폭 옆칸 자리 — start는 한 열일 때 옆칸을 본문 위로(Primer positionWhenNarrow start). 읽는 순서(DOM)는 그대로 본문 → 옆칸 */
+@container kui (max-width: 799.98px) {
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 한 열일 때 옆칸 칸을 본문 위로 · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-narrow="start"]
+    .kui-split[data-layout="aside"]
+    > .kui-split-cell:last-child {
+    order: -1;
+  }
+}
+@container kui (max-width: 759.98px) {
+  /* kui-allow overrides: 판정 페이지 후보 흉내 — 반반이 한 열일 때 옆칸 칸을 본문 위로 · 판정 뒤 걷는다 */
+  .demo-gap-g7-w[data-narrow="start"]
+    .kui-split[data-layout="half"]
+    > .kui-split-cell:last-child {
+    order: -1;
+  }
+}
+
+/* G7-2 · 3 · 4 · 5 따라옴 — 감싸개(가 옆칸 내용 전체 하나 · 나 판마다 하나)가 머리글 아래 + 위 틈에 붙는다.
+   옆칸 칸(.kui-split-cell > .kui-page-aside)은 이미 줄 높이까지 늘어나 있어 감싸개만 붙이면 따라온다(SummaryPanel isSticky와 같은 자리).
+   두 열일 때만(부모 800 · half 760) · 낮은 화면 받침 C34 @media (min-height: 480px) — 자바스크립트 전 · 꺼짐에도 낮은 화면에서 풀린다 */
+.demo-gap-g7-follow {
+  --demo-g7-gap: var(--kui-sec);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  min-width: 0;
+}
+.demo-gap-g7-follow[data-top="0"] {
+  --demo-g7-gap: 0px;
+}
+.demo-gap-g7-follow[data-top="12"] {
+  --demo-g7-gap: 12px;
+}
+.demo-gap-g7-follow[data-top="32"] {
+  --demo-g7-gap: 2rem;
+}
+@media (min-height: 480px) {
+  @container kui (min-width: 800px) {
+    .demo-gap-g7-follow[data-on][data-at="800"] {
+      position: sticky;
+      top: calc(var(--kui-header-h) + var(--demo-g7-gap));
+    }
+    .demo-gap-g7-follow[data-on][data-at="800"][data-tall="scroll"] {
+      max-height: calc(
+        var(--kui-screen-h) - var(--kui-header-h) - 2 * var(--demo-g7-gap)
+      );
+      overflow: auto;
+    }
+  }
+  @container kui (min-width: 760px) {
+    .demo-gap-g7-follow[data-on][data-at="760"] {
+      position: sticky;
+      top: calc(var(--kui-header-h) + var(--demo-g7-gap));
+    }
+    .demo-gap-g7-follow[data-on][data-at="760"][data-tall="scroll"] {
+      max-height: calc(
+        var(--kui-screen-h) - var(--kui-header-h) - 2 * var(--demo-g7-gap)
+      );
+      overflow: auto;
+    }
+  }
+}
+/* 잎 원래 꼴 — 화면 1024부터 머리글 + 32 아래에 붙음 · 길이 재기 · 낮은 화면 받침 없음(옛 꼴 그대로) */
+@media (min-width: 1024px) {
+  .demo-gap-g7-follow[data-on][data-at="leaf"] {
+    position: sticky;
+    top: calc(var(--kui-header-h) + var(--demo-g7-gap));
+  }
+}
+
+/* 견본 내용 */
+.demo-gap-g7-stack {
+  display: grid;
+  gap: var(--kui-k);
+}
+.demo-gap-g7-note,
+.demo-gap-g7-para {
+  margin: 0;
+}
+.demo-gap-g7-note {
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+}
+.demo-gap-g7-units {
+  display: grid;
+  gap: var(--kui-k);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-gap-g7-units li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kui-space-2) var(--kui-k);
+}
+.demo-gap-g7-count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
