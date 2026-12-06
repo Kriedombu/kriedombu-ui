@@ -1,5 +1,73 @@
 # kriedombu-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 7023aae: 상위 이동은 맥락마다 하나 · 제목은 늘 내용 시작선(결정 147). 페이지 틀 `header.parentLink`(`PageHead parentLink` — `{ href, label }`)가 제목 위 자기 줄에 상위 화면 링크를 그림(웹 셸 · 폭과 상관없이 같은 꼴 · 인쇄 빠짐). 어드민 셸(상단바 현재 위치)은 넘기지 않고 `SetCrumb parentHref`로 바로 위 칸 주소(온 목록의 조건)를 바꿈. 옛 `header.back` · `PageHead back`은 같은 자리에 그리고 v0.5에서 걷음. 렌더 검사(`kriedombu-ui/testing`) ⑥ 「상위 이동 둘」 — 보이는 현재 위치와 머리 상위 링크가 함께 있으면 위반. `DocumentPage` 앱 바 뒤로는 그대로.
+- bb9c5db: 렌더 검사가 로그인 뒤 화면을 잽니다(D10 F4).
+
+  - `kriedombu-ui render <주소…> --setup <모듈>` — 재기 전에 준비 모듈(앱 폴더 기준 경로)의 `export default async (page, { baseURL }) => …`를 한 번 부릅니다. 같은 브라우저 문맥이라 로그인 쿠키 · 저장소가 이어집니다.
+  - `hook stop`은 package.json `"kriedombu-ui".render.setup`을 같은 길로 넘깁니다.
+  - 준비 모듈이 없거나 실패하면 재지 못함으로 다룹니다(통과로 두지 않음).
+
+  render paths에서 로그인 뒤 화면을 빼 두었던 앱은 준비 모듈을 적고 paths에 되돌릴 수 있습니다.
+
+- bf75b2f: `StatusTabs wrap={false}` — 한 줄 꼴을 더했습니다(D10 F3).
+
+  - 줄을 바꾸지 않고, 넘치면 칩 줄이 제 안에서 가로로 스크롤합니다. 높이가 정해진 막대(검토 막대 · 좁은 머리 줄)에 씁니다.
+  - 칩 초점 테두리가 스크롤 칸에 잘리지 않게 둘레를 둡니다(자리는 줄바꿈 꼴과 같음). Tab으로 옮기면 가려진 칩이 보이는 자리로 밀립니다.
+  - 기본(`wrap` 생략 · `true`)은 그대로 줄바꿈입니다.
+
+  API는 더하기만 했습니다. 막대에서 줄지 않게 감쌌던 앱 요소(`shrink-0`)는 `wrap={false}`로 바꿀 수 있습니다.
+
+### Patch Changes
+
+- d9ae523: 뒤로 단추를 당기지 않습니다(결정 146 · 규칙 4.7).
+
+  - `PageHead` 뒤로 · `DocumentPage` 위 줄 뒤로 — 화살표 잉크를 끝선에 맞추던 시작 쪽 음수 마진을 걷었습니다. 단추 상자가 줄 시작 끝선에서 시작합니다(다른 컨트롤과 같음).
+  - 까닭: 판 아래 머리(상세 · 등록 화면)에서 화살표만 판 안 글줄보다 튀어나와 보였습니다. 아래가 판인지 보고 가르려면 `:has()`가 필요해(금지 — 시스템 검사 5) 모두 걷었습니다.
+
+  API는 바뀌지 않았습니다. 잎이 덮을 것은 없습니다.
+
+- `DocumentPage` 앱 바 뒤로를 폭과 상관없이 왼쪽 화살표 아이콘 단추 하나로 바꿨습니다(결정 156 · 판정 T9).
+
+  - 「‹ 목록」 글 링크가 제목과 한 줄 자리를 다퉈 따로 놓인 이동 항목처럼 보였습니다. 이제 `BackButton iconOnly`(화살표 20 · 단추는 밀도 높이 32/40/48 · 제목과 사이 12/16)이고, 이름과 풍선은 상위 화면 이름(`bar.back.label`)입니다.
+  - 틀 폭 480 이상에서 「화살표 + 글」로 바꾸던 두 벌과 틀 폭 질의를 걷었습니다.
+  - `BackButton iconOnly`의 아이콘이 꺾쇠에서 왼쪽 화살표(`ArrowLeft` 20)로 바뀌었습니다. 글 붙은 뒤로(`PageHead parentLink`)는 꺾쇠 그대로입니다.
+
+  API는 바뀌지 않았습니다. 시험에서 뒤로를 글로 찾던 잎은 이름(역할 link · 상위 화면 이름)으로 찾습니다.
+
+- ae33dc5: 조립 린트 `no-hand-surface`가 테마 그림자와 ring 테두리로 만든 손 카드를 잡습니다(D10 F1).
+
+  - `shadow-surface` · `shadow-field` · `shadow-overlay`(HeroUI 테마 그림자)와 앱이 `@theme`에 더한 그림자 이름을 그림자로 셉니다. 색 역할과 이름이 겹쳐도(`surface`) 그림자입니다(Tailwind 4가 테마 그림자를 먼저 고름). 그림자 색(`shadow-separator` · `shadow-red-500/20` · `shadow-[#000]`)과 `shadow-none`은 세지 않습니다.
+  - `ring` · `ring-1` · `inset-ring`을 테두리 폭으로 셉니다. 폭 0(`ring-0` · `border-0`)은 세지 않습니다.
+  - 조립 측정기 · `bin check`도 같은 판정을 씁니다. `kui-names.json`에 `shadows`를 더했습니다.
+
+  앱에서 새로 잡히는 손 카드는 `Panel` 등 표면 부품으로 바꿉니다.
+
+- a6e744a: 렌더 검사(`kriedombu-ui/testing` `checkRender` · `bin render` · `hook stop`)가 스크롤 칸이 잘라 낸 주 단추를 세지 않습니다(D10 F5).
+
+  - 한 장씩 보이는 `Rail itemSize="full"` 배너처럼 칸을 모두 DOM에 두는 부품에서, 화면에 보이는 장의 주 단추만 셉니다. 엿보이는 장(일부라도 보임)은 셉니다.
+  - 문서를 아래로 내려야 보이는 단추는 그대로 셉니다.
+
+  앱의 알려진 위반 목록에 Rail 배너 때문에 넣은 줄은 걷을 수 있습니다.
+
+- 뒤로 가기 뒤에 이동 막대가 15초 남던 결함을 고쳤습니다(결정 154).
+
+  - 그리는 중에도 바꾸고 그리기 밖(사건 · 효과)에서도 바꾸는 부품 상태 14곳을 `useReducer` 위의 같은 꼴로 옮겼습니다: `NavProgress` · `UndoList` · `useInstantSearch` · `ComboBox` · `FilterChips` · `FilterDrawer` · `AddressFields` · `AmountInput` · 날짜 · 시각 구획 칸 · `FormDialog` · `PhotoManager`.
+  - 까닭: React의 `useState`는 그리기가 중간에 버려지면 그 그리기가 남긴 값과 견줘 바깥 갱신을 「같은 값」으로 보고 삼킬 수 있습니다(React #14852 · #22445). 주소가 바뀐 바로 뒤에 뒤로 가면 막대가 지워지지 않았습니다(리눅스 firefox · webkit).
+
+  API는 바뀌지 않았습니다. 잎이 덮을 것은 없습니다.
+
+- `StatusTabs` 지금 것을 옅은 강조색으로 바꾸고 칩을 얇게 했습니다(결정 155 · 판정 38).
+
+  - 지금 것: 바탕 `accent-soft` · 테두리 `accent` · 굵기 600(회색 중립을 바꿈). 고른 채 올리면 `accent-soft-hover`.
+  - 칩 높이 32 → 24(37 `FilterChips`와 같음 · 밀도와 상관없음 · WCAG 2.5.8 24 이상). 통계 도구 줄의 단위 칩도 24입니다.
+  - 강제 색 모드는 그대로(Highlight 2px)입니다.
+
+  API는 바뀌지 않았습니다. 그림 비교 기준을 둔 잎은 다시 찍습니다.
+
 ## 0.3.0
 
 ### Minor Changes
