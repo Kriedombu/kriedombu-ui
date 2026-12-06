@@ -7,6 +7,7 @@
 - 조사는 에이전트 셋이 읽기만 하며 했다(kriedombu-ui master 7be2713 · 웹 보일러플레이트 `d11-kui-0.4.0` 4b161d9 · 어드민 보일러플레이트 `d11-kui-0.4.0` 3cfaf8b). 브라우저로 재지 않은 것은 「추정」으로 적었다
 - 묶음 3 조사는 에이전트 셋이 읽기만 하며 했다(G8 · G10 / G9 · G11 / G12 · kriedombu-ui master 40b1717 · 잎은 묶음 2와 같은 커밋)
 - 묶음 2 판정 HTML: 비공개 아티팩트 「빈틈 G 묶음 2 판정」 https://claude.ai/artifact/AWPQ9t3J1yGLtUSwL7GRvx (2026-12-07 · 판정 항목 47 · 그림 224장). 그림은 견본 앱 판정 페이지 `/gap/g3` – `/gap/g7`(검토 모드만 · bfaad15 · 4856057 · 3d93319 · 0280e59 · db7d2f6)을 개발 서버에서 찍었다
+- 묶음 3 판정 HTML: 비공개 아티팩트 「빈틈 G 묶음 3 판정」 https://claude.ai/artifact/Ki8kaikc8EgtuUUMz2tHgr (2026-12-07 · 판정 항목 31 · 그림 160장). 그림은 견본 앱 판정 페이지 `/gap/g8` – `/gap/g12`(검토 모드만 · a0262d0 · 087ef82 · 0aee039 · 2684b14 · 460b429)을 개발 서버에서 찍었다. 찍기의 「움직임 멈춤」 판정에서 스크롤 타임라인 애니메이션(HeroUI ScrollShadow — `animation-timeline: scroll()`이라 늘 running)을 뺐다. G9-3(요일 괄호 앞 띄움)은 근거가 갈려 권고를 두지 않았다
 - 묶음 2 조사는 에이전트 다섯이 빈틈 하나씩 읽기만 하며 했다(kriedombu-ui master ea2d2fb · 웹 보일러플레이트 master 3161ad3 · 어드민 보일러플레이트 master 811c1ef — 맥 사본이 낡아 그 커밋을 레포 밖에 풀어 읽음)
 - 후보 그림과 판정은 판정 HTML(묶음마다 하나)에 있다. 판정 결과는 `docs/decisions.md`에 적는다
 - 묶음 1 판정 HTML: 비공개 아티팩트 「빈틈 G 묶음 1 판정」 https://claude.ai/artifact/Wst3Vp4SmWyK6KJvLxSb5p (2026-12-07 · 판정 항목 13 · 그림 98장 — 라이트 · 다크 × 360 · 800 · 1280). 그림은 견본 앱 판정 페이지 `/gap/g1` · `/gap/g2` · `/gap/g14`(검토 모드만 · 77552a1)를 개발 서버에서 찍었다
