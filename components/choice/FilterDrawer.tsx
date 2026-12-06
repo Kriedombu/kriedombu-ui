@@ -17,6 +17,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { BottomSheet } from "../overlay/BottomSheet.tsx"
 import { Drawer } from "../overlay/Drawer.tsx"
 import { CountBadge } from "../status/CountBadge.tsx"
+import { useRenderState } from "../core/render-state.ts"
 
 export type FilterDrawerProps = DomProps & {
   /** 단추 글 · 서랍 이름 — 기본 「필터」 */
@@ -72,7 +73,7 @@ export function FilterDrawer({
   const isLink = Boolean(resetHref)
 
   // 초기화 — 다음 조건을 걸면(수가 다시 생기면) 「실행 취소」를 걷는다
-  const [cleared, setCleared] = useState<{ href?: string } | null>(null)
+  const [cleared, setCleared] = useRenderState<{ href?: string } | null>(null)
   const [had, setHad] = useState(n > 0)
   if (had !== n > 0) {
     setHad(n > 0)

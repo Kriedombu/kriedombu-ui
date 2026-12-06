@@ -22,6 +22,7 @@ import { StatusIcon } from "../status/StatusIcon.tsx"
 import type { FieldCommonProps } from "./field-parts.tsx"
 import { FieldShell, setRef } from "./field-shell.tsx"
 import { useFieldText } from "./use-field-text.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 export type AddressValue = { zip: string; address: string; detail: string }
 export type Postcode = {
@@ -145,9 +146,9 @@ export function AddressFields({
   const detail = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   // 고르면 우편번호 · 주소의 오류를 감춘다 — 앱이 오류를 거두면 다시 보일 수 있다
-  const [hidden, setHidden] = useState<Pick<typeof errors, "zip" | "address">>(
-    {}
-  )
+  const [hidden, setHidden] = useRenderState<
+    Pick<typeof errors, "zip" | "address">
+  >({})
   if (
     (hidden.zip !== undefined && errors.zip !== hidden.zip) ||
     (hidden.address !== undefined && errors.address !== hidden.address)

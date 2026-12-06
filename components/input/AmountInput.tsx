@@ -10,6 +10,7 @@ import type { FieldCommonProps, FieldWidthProps } from "./field-parts.tsx"
 import { FieldShell, setRef, type FieldEvents } from "./field-shell.tsx"
 import { InputGroup } from "./InputGroup.tsx"
 import { useFieldText } from "./use-field-text.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 export type AmountInputProps = DomProps &
   FieldCommonProps &
@@ -82,7 +83,7 @@ export function AmountInput({
       ? v.toLocaleString("ko-KR", { maximumFractionDigits: maxFractionDigits })
       : String(v)
   }
-  const [text, setText] = useState(() =>
+  const [text, setText] = useRenderState(() =>
     show(value === undefined ? defaultValue : value)
   )
   // 밖에서 값이 바뀌면 글을 맞춘다 — 친 글과 같은 수면 건드리지 않고(치는 중 쉼표가 끼지 않게), NaN은 이 칸이 알린 것이라 무시(05 20-9)

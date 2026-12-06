@@ -11,6 +11,7 @@ import { useScopeAttrs } from "../core/scope.tsx"
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useControlled } from "./use-controlled.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 export type ComboBoxOption = {
   value: string
@@ -53,7 +54,7 @@ export function ComboBox({
   )
   const option = options.find((o) => o.value === picked)
   const labelOf = (v: string) => options.find((o) => o.value === v)?.label ?? ""
-  const [input, setInput] = useState(option?.label ?? "")
+  const [input, setInput] = useRenderState(option?.label ?? "")
   const [isOpen, setOpen] = useState(false)
   /** 사람이 칸을 비웠다(× · 쳐서 다 지움) — 닫힐 때 emptyValue로 */
   const [cleared, setCleared] = useState(false)

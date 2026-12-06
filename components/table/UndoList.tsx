@@ -10,6 +10,7 @@ import { useReady } from "../behavior/use-ready.ts"
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 export type UndoItem = {
   id: string
@@ -62,7 +63,7 @@ export function UndoList({
 }: UndoListProps) {
   const copy = useCopy().undo
   const ready = useReady()
-  const [entries, setEntries] = useState<Entry[]>(() =>
+  const [entries, setEntries] = useRenderState<Entry[]>(() =>
     items.map((item) => ({ item, gone: false }))
   )
   const [synced, setSynced] = useState(items)

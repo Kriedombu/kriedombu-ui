@@ -23,6 +23,7 @@ import { focusFirstError } from "../behavior/forms.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { useReady } from "../behavior/use-ready.ts"
 import { readDate } from "./date-text.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 type Segment = Parameters<Parameters<typeof DateInput>[0]["children"]>[0]
 type State = NonNullable<React.ContextType<typeof DateFieldStateContext>>
@@ -260,11 +261,11 @@ export function useSegmentValue<T>({
 }) {
   const ready = useReady()
   const show = (v: T | null) => (v === null ? "" : write(v))
-  const [inner, setInner] = useState<T | null>(() =>
+  const [inner, setInner] = useRenderState<T | null>(() =>
     read(value ?? defaultValue)
   )
   /** 앱에 알린 글 */
-  const [text, setText] = useState(() => show(inner))
+  const [text, setText] = useRenderState(() => show(inner))
   const [seen, setSeen] = useState(value)
   if (value !== undefined && value !== seen) {
     setSeen(value)

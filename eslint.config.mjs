@@ -3,6 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
 
 import { kuiLint, kuiPlugin } from "./components/lint/index.ts"
+import { kuiLocalPlugin } from "./scripts/lib/lint-render-state.mjs"
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -105,6 +106,13 @@ const eslintConfig = defineConfig([
         },
       ],
     },
+  },
+  // 그리는 중에도 바꾸는 상태는 useRenderState(components/core/render-state.ts — useReducer 위)로만. useState의 미리 셈(eager state)이
+  // 버려진 그리기가 남긴 lastRenderedState와 비교해 바깥 갱신을 삼킨다(2026-12-06 스팀덱 firefox NavProgress 뒤로 가기 · 결정 154)
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    plugins: { "kui-local": kuiLocalPlugin },
+    rules: { "kui-local/render-state": "error" },
   },
   {
     files: ["tests/**/*.mjs"],

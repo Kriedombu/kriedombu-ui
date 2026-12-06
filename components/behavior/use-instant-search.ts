@@ -3,6 +3,7 @@
 // 받은 줄이 그 조건의 전부면 브라우저에서 거르고, 아니면 서버에 보낸다(명세 101 · 어드민 instant-search.ts)
 // 기다림은 useSearchText가 맡는다(두 번 기다리지 않는다)
 import { useState } from "react"
+import { useRenderState } from "../core/render-state.ts"
 
 export function useInstantSearch<T>({
   rows,
@@ -22,7 +23,7 @@ export function useInstantSearch<T>({
   /** 서버 질의(주소 바꾸기) */
   onServer: (q: string) => void
 }) {
-  const [localQ, setLocalQ] = useState("")
+  const [localQ, setLocalQ] = useRenderState("")
   const [seen, setSeen] = useState(currentQ)
   if (seen !== currentQ) {
     setSeen(currentQ)
@@ -53,7 +54,7 @@ export function useInstantSearch<T>({
 
 /** 검색 칸 고르기 상태(6차 #29) — 주소의 field로 시작하고 주소가 바뀌면 따라간다. 칸만 바꿀 때는 주소에 싣지 않는다 */
 export function useSearchField(urlField: string | undefined, all = "all") {
-  const [value, setValue] = useState(urlField ?? all)
+  const [value, setValue] = useRenderState(urlField ?? all)
   const [seen, setSeen] = useState(urlField)
   if (seen !== urlField) {
     setSeen(urlField)

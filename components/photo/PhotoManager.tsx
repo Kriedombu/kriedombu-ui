@@ -30,6 +30,7 @@ import { EmptyState } from "../notice/EmptyState.tsx"
 import { ConfirmDialog } from "../overlay/ConfirmDialog.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 import { usePhotoLoad } from "./use-photo.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 export type ManagedImage = { key: string; src: string | null }
 export type PhotoProblem = { title: string; detail?: string }
@@ -122,8 +123,8 @@ export function PhotoManager({
 }: PhotoManagerProps) {
   const copy = useCopy()
   const c = copy.photoManager
-  const [list, setList] = useState<readonly ManagedImage[]>(images)
-  const [cover, setCover] = useState(coverProp)
+  const [list, setList] = useRenderState<readonly ManagedImage[]>(images)
+  const [cover, setCover] = useRenderState(coverProp)
   const [seen, setSeen] = useState(images)
   // 앱이 새 목록을 주면 그것으로(렌더 중 맞추기) — 키가 같은 줄은 그대로 남아 초점 · 올리는 줄 · 상태 글이 흔들리지 않는다
   if (images !== seen) {

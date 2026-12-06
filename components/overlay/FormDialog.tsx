@@ -34,6 +34,7 @@ import {
   type DialogError,
 } from "./dialog-parts.tsx"
 import { useOverlay, type OverlayProps } from "./use-overlay.ts"
+import { useRenderState } from "../core/render-state.ts"
 
 type Common = DomProps &
   OverlayProps & {
@@ -205,7 +206,7 @@ export function FormDialog(props: FormDialogProps) {
   const copy = useCopy()
   const scope = useScopeAttrs()
   const [busy, setBusy] = useState(false)
-  const [isAsking, setAsking] = useState(false)
+  const [isAsking, setAsking] = useRenderState(false)
   const lastField = useRef<HTMLElement | null>(null)
   const isLeaving = useRef(false)
   const isWorking = form ? (form.isPending ?? busy) : false

@@ -230,91 +230,16 @@ export default [
         async (t) => {
           // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
           // 스팀덱 리눅스 웹킷에서 막대가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
-          // 관찰 둘째(스팀덱 firefox 30벌 중 5 — 기록에 pop만 있고 url · here 없음 = 견본의 pushState를 Next가 그리기 전에 popstate):
-          // 창의 popstate 듣개마다 돈 때(popL · 듣개 몸 앞 40자 — NavProgress onPop이 도는가) · 주소 쓰기(push · replace — Next가 뒤로 뒤에 주소를 다시 쓰는가)
-          await t.page.addInitScript(() => {
-            window.__trace = []
-            window.__clickAt = 0
-            // 관찰 셋째(고침 실험 8c00a48 뒤에도 firefox 30벌 중 2): React가 그릴(커밋) 때마다 NavProgress 훅의 막대 상태(link · list의 go)가
-            // 바뀌면 적는다 — 개발 도구 훅(React가 커밋마다 부름)으로. 상태 칸 div(data-slot nav-progress-status)의 부모 섬유가 NavProgress
-            const find = (f) => {
-              for (let n = f; n; n = n.child ?? null) {
-                for (let c = n; c; c = c.sibling) {
-                  if (c.memoizedProps?.["data-slot"] === "nav-progress-status")
-                    return c.return
-                  const got = c.child && find(c.child)
-                  if (got) return got
-                }
-                return null
-              }
-              return null
-            }
-            let last = ""
-            window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
-              supportsFiber: true,
-              renderers: new Map(),
-              inject: () => 1,
-              checkDCE() {},
-              onScheduleFiberRoot() {},
-              onCommitFiberUnmount() {},
-              onPostCommitFiberRoot() {},
-              onCommitFiberRoot(_, root) {
-                window.__kuiRoot = root
-                if (!window.__clickAt) return
-                const np = find(root.current)
-                const goes = []
-                for (let h = np?.memoizedState; h; h = h.next) {
-                  const v = h.memoizedState
-                  if (v && typeof v === "object" && "go" in v)
-                    goes.push(v.go ? `${v.go.run}:${v.go.again}` : "-")
-                }
-                const now = goes.join("/") || "없음"
-                if (now !== last) window.__trace.push(["commit", at(), now])
-                last = now
-              },
-            }
-            const at = () => Math.round(performance.now() - window.__clickAt)
-            const add = EventTarget.prototype.addEventListener
-            const remove = EventTarget.prototype.removeEventListener
-            EventTarget.prototype.addEventListener = function (type, fn, o) {
-              if (
-                this === window &&
-                type === "popstate" &&
-                typeof fn === "function"
-              ) {
-                const name = fn.toString().replace(/\s+/g, " ").slice(0, 40)
-                fn.__kuiW ??= function (e) {
-                  window.__trace.push(["popL", at(), name])
-                  return fn.call(this, e)
-                }
-                return add.call(this, type, fn.__kuiW, o)
-              }
-              return add.call(this, type, fn, o)
-            }
-            EventTarget.prototype.removeEventListener = function (type, fn, o) {
-              return remove.call(this, type, fn?.__kuiW ?? fn, o)
-            }
-          })
           await t.open()
           await watch(t)
           // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15벌 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
           await t.page.evaluate(() => {
-            const at = () => Math.round(performance.now() - window.__clickAt)
-            for (const k of ["pushState", "replaceState"]) {
-              const real = history[k]
-              history[k] = function (data, u, url) {
-                window.__trace.push([
-                  k,
-                  at(),
-                  String(url ?? ""),
-                  Boolean(data?.__NA),
-                ])
-                return real.call(this, data, u, url)
-              }
-            }
+            window.__trace = []
+            let t0 = performance.now()
+            const at = () => Math.round(performance.now() - t0)
             document.addEventListener(
               "click",
-              () => (window.__clickAt = performance.now()),
+              () => (t0 = performance.now()),
               true
             )
             addEventListener("popstate", () =>
@@ -345,34 +270,6 @@ export default [
                 }, 0)
               })
           )
-          // 관찰 넷째(스팀덱 셋째: 지움은 상태에 들었는데 15초 거둠의 다른 갱신까지 커밋이 없음): 뒤로 300ms 뒤 React 뿌리 — 차선(대기 · 멈춤 · 핑 · 얽힘)
-          // · 예약된 일 · 대기 커밋. 멈춘 그림(데이터 기다림)인지 대기 커밋(자원 기다림)인지 가른다
-          await t.page.evaluate(
-            () =>
-              new Promise((r) =>
-                setTimeout(() => {
-                  const x = window.__kuiRoot
-                  const b = (n) => (n >>> 0).toString(2)
-                  window.__trace.push([
-                    "root",
-                    Math.round(performance.now() - window.__clickAt),
-                    x
-                      ? {
-                          pending: b(x.pendingLanes),
-                          suspended: b(x.suspendedLanes),
-                          pinged: b(x.pingedLanes),
-                          entangled: b(x.entangledLanes),
-                          callback: Boolean(x.callbackNode),
-                          priority: x.callbackPriority,
-                          cancelCommit: Boolean(x.cancelPendingCommit),
-                          timeout: x.timeoutHandle,
-                        }
-                      : "없음",
-                  ])
-                  r()
-                }, 300)
-              )
-          )
           // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
           await barIs(t, "detached")
           // 막대는 주소가 바뀐 그림에서 떨어지고 뒤로 가기는 그 뒤에 닿는다(파이어폭스는 history.back이 비동기 — 관찰 3012 → 3022ms) — 돌아옴은 조건으로
@@ -394,6 +291,75 @@ export default [
             !late,
             `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)${late ? ` · ${JSON.stringify(await t.page.evaluate(() => window.__trace))}` : ""}`
           )
+        },
+      "뒤로 가기 — 막대를 그린 전환 그리기가 끊긴 뒤(주입) · 막대가 남지 않음":
+        async (t) => {
+          // 결정 154: 주소가 바뀐 전환 그리기가 「옮겨졌다」(그리는 중 setState)로 go를 지운 뒤 커밋 전에 뒤로 가기에 끊기면, useState는 그 버려진 값
+          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(뿌리 예약 0 · 15초 거둠까지 막대 — 스팀덱 리눅스 firefox 30벌 중 2-6). 그 순서를 주입한다:
+          // 견본 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 막대보다 먼저 그림) 뒤로 가기를 부르고 popstate가 줄에 서도록 50ms 붙잡은 뒤
+          // 시계(performance.now — React 스케줄러가 양보를 잼)를 멈춰 막대(NavProgress)까지 양보 없이 그리고, 그 뒤 토스트 자리(Region의 placement.startsWith)에서
+          // 시계를 풀어 양보 → 줄에 선 popstate가 그 그리기를 끊는다. 옛 꼴(useState) chromium 4/4 빨강 · 새 꼴(useRenderState) 5/5 초록(2026-12-06)
+          await t.page.addInitScript(() => {
+            window.__inj = []
+            const real = performance.now.bind(performance)
+            let frozen = null
+            performance.now = () => frozen ?? real()
+            let armed = false
+            const push = history.pushState
+            history.pushState = function (d, u, url) {
+              if (String(url ?? "").includes("go=slow")) armed = true
+              return push.call(this, d, u, url)
+            }
+            const qs = URLSearchParams.prototype.toString
+            URLSearchParams.prototype.toString = function () {
+              const out = qs.call(this)
+              if (armed && out === "go=slow") {
+                armed = false
+                window.__inj.push("back")
+                history.back()
+                const end = real() + 50
+                while (real() < end);
+                frozen = -1e9
+              }
+              return out
+            }
+            const sw = String.prototype.startsWith
+            String.prototype.startsWith = function (x, i) {
+              if (
+                frozen !== null &&
+                x === "bottom" &&
+                String(this) === "bottom"
+              ) {
+                frozen = null
+                window.__inj.push("yield")
+              }
+              return sw.call(this, x, i)
+            }
+          })
+          await t.open()
+          await watch(t)
+          await t.$("@slow").click()
+          // 주입이 두 자리를 다 지났다 — 견본 화면 · 토스트 자리가 바뀌어 주입이 조용히 빠지면 빨강
+          await t.page.waitForFunction(() => window.__inj.length === 2, null, {
+            timeout: WAIT_MS,
+          })
+          t.eq(
+            await t.page.evaluate(() => window.__inj),
+            ["back", "yield"],
+            "주입 순서"
+          )
+          await t.page.waitForFunction(
+            () =>
+              document.querySelector('[data-testid="here"]').textContent ===
+              "처음",
+            null,
+            { timeout: WAIT_MS }
+          )
+          // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다
+          await barIs(t, "detached")
+          const l = await log(t)
+          t.eq(l.map((x) => x[0]).at(-1), "off", "마지막은 꺼짐")
+          t.ok(l.at(-1)[1] < 10_000, `15초 거둠 전에 꺼짐(${l.at(-1)[1]}ms)`)
         },
       "뒤로 가기 — 막대가 돌지도 남지도 않음": async (t) => {
         await t.open()
