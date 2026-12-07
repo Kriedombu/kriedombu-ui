@@ -119,7 +119,26 @@ const report = (
     context.report({ node, message })
 }
 
-/** 식 안의 글 조각(cn() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
+/** 이름이 가리키는 같은 파일 변수의 초기 식들(const · let · var 선언의 init — 매개변수 · import는 뺌). 상수 풀기의 공용 도우미(결함 F8):
+ *  글 조각(stringsIn) · 판 제목(no-stat-panel) · 날짜 값(no-runtime-date-format)이 모두 이것으로 이름을 푼다.
+ *  근거: ESLint 문서 Custom Rules 「Accessing Variable Scopes」(sourceCode.getScope) · Scope Manager Interface(Scope#set · Scope#upper · Variable#defs ·
+ *  Definition#type "Variable" · Definition#node = VariableDeclarator) — 가장 가까운 scope에서 위로 올라가며 이름을 찾는다 */
+function declsOf(context: Rule.RuleContext, id: N): N[] {
+  if (id?.type !== "Identifier") return []
+  let scope: N = context.sourceCode.getScope(id)
+  while (scope) {
+    const v = scope.set?.get(id.name)
+    if (v) return v.defs
+    scope = scope.upper
+  }
+  return []
+}
+const initsOf = (context: Rule.RuleContext, id: N): N[] =>
+  declsOf(context, id)
+    .filter((d: N) => d.type === "Variable" && d.node.init)
+    .map((d: N) => d.node.init)
+
+/** 식 안의 글 조각(cn() · clsx() · twMerge() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
 function stringsIn(
   context: Rule.RuleContext,
   node: N,
@@ -135,20 +154,10 @@ function stringsIn(
       for (const q of node.quasis) out.push(q.value.cooked ?? q.value.raw)
       for (const e of node.expressions) stringsIn(context, e, depth, out)
       break
-    case "Identifier": {
-      let scope: N = context.sourceCode.getScope(node)
-      while (scope) {
-        const v = scope.set?.get(node.name)
-        if (v) {
-          for (const d of v.defs)
-            if (d.type === "Variable" && d.node.init)
-              stringsIn(context, d.node.init, depth + 1, out)
-          break
-        }
-        scope = scope.upper
-      }
+    case "Identifier":
+      for (const init of initsOf(context, node))
+        stringsIn(context, init, depth + 1, out)
       break
-    }
     case "MemberExpression":
       stringsIn(context, node.object, depth, out)
       break
@@ -394,12 +403,22 @@ function utilityOfToken(token: string): string {
   return token.slice(cut).replace(/^!|!$/g, "")
 }
 
-/** JSX 요소의 class 토막(className · classNames — 같은 파일 상수 · cn() 인자 · 조건 양쪽까지) */
+/** class를 받는 속성 — className · classNames · 앱 부품이 안쪽 요소로 넘기는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
+const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/
+/** class 글이 날 요소에 닿는 받는 쪽 — 날 요소 · 바깥 패키지 · HeroUI · 앱 부품(className을 제 요소로 넘김 — 결함 F8: 웹 `<RowCards className={cards}>`).
+ *  kui 부품은 no-restyle이 class 자체를 잡는다. className 글을 보는 손 꼴 규칙(격자 · 표면 · sticky · 막대 · 걸침)이 모두 이 판정 하나를 쓴다 */
+const reachesElement = (s: { src: Source }) =>
+  s.src !== "kui" && s.src !== "unknown"
+/** 손 표면 · 손 격자에서 빼는 날 컨트롤(단추 · 입력 — 측정기는 손 컨트롤로 따로 셈) */
+const isControl = (s: { src: Source; name: string }) =>
+  s.src === "html" && CONTROL_TAGS.includes(s.name)
+
+/** JSX 요소의 class 토막(CLASS_ATTR — 같은 파일 상수 · cn() 인자 · 템플릿 조각 · 조건 양쪽까지 — stringsIn · declsOf) */
 function classTokensOf(context: Rule.RuleContext, opening: N): string[] {
   const out: string[] = []
   for (const a of opening.attributes) {
     const n = attrName(a)
-    if ((n === "className" || n === "classNames") && a.value)
+    if (n && CLASS_ATTR.test(n) && a.value)
       for (const str of stringsIn(context, a.value)) out.push(...tokensOf(str))
   }
   return out
@@ -512,12 +531,12 @@ function handClassRule(
 
 const noHandGrid = handClassRule(
   "no-hand-grid",
-  "날 요소에 열 수 class(grid-cols-N)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴)",
+  "날 요소 · 앱 컴포넌트에 넘긴 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴 · 결함 F8)",
   (s, classes) => {
-    if (s.src !== "html" || CONTROL_TAGS.includes(s.name)) return null
+    if (!reachesElement(s) || isControl(s)) return null
     const cols = classes.filter(handGridOf)
     return cols.length
-      ? `손 격자 <${s.name}>(${cols.join(" ")}) — ${GRID_REPLACES}`
+      ? `손 격자 <${s.name}>(${s.src === "html" ? "" : "넘긴 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
       : null
   }
 )
@@ -539,7 +558,7 @@ const noHandSticky: Rule.RuleModule = {
       },
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
-        if (s.src === "kui") return
+        if (!reachesElement(s)) return
         const byClass = classTokensOf(context, node).filter(handStickyOf)
         const byStyle = stylePropsOf(node).some(
           ({ key, prop }) =>
@@ -579,7 +598,7 @@ const noHandSurface: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 요소에 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴)",
+        "날 요소 · 앱 컴포넌트에 넘긴 class(같은 파일 상수 포함)의 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴 · 결함 F8)",
     },
     schema: [],
   },
@@ -591,15 +610,8 @@ const noHandSurface: Rule.RuleModule = {
       },
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
-        if (s.src !== "html" && s.src !== "other") return
-        if (s.src === "html" && CONTROL_TAGS.includes(s.name)) return
-        const classes: string[] = []
-        for (const a of node.attributes) {
-          const n = attrName(a)
-          if ((n === "className" || n === "classNames") && a.value)
-            for (const str of stringsIn(context, a.value))
-              classes.push(...tokensOf(str))
-        }
+        if (!reachesElement(s) || isControl(s)) return
+        const classes = classTokensOf(context, node)
         const surf = surfaceOf(classes, KUI_ROLES, KUI_SHADOWS)
         if (!surf || surf.kind === "채움") return
         report(
@@ -710,7 +722,7 @@ const noHandMeter: Rule.RuleModule = {
       },
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
-        if (s.src !== "html" && s.src !== "other") return
+        if (!reachesElement(s)) return
         const track = meterTrackOf(classTokensOf(context, node))
         if (!track) return
         const fill = childOpenings(node.parent)
@@ -746,7 +758,7 @@ const noHandOverlap: Rule.RuleModule = {
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
         // kui 부품에 준 class는 no-restyle이 잡는다
-        if (s.src === "kui") return
+        if (!reachesElement(s)) return
         const classes = classTokensOf(context, node)
         if (!classes.some((c) => utilityOfToken(c) === "absolute")) return
         const neg = classes
@@ -929,26 +941,18 @@ const hasDateOptions = (args: N[]) =>
 /** toLocaleString의 받는 값이 날짜임이 보이나 — new Date(…) · Temporal에서 나옴 · new Date로 만든 이름 · Date 형을 적은 이름(매개변수 포함) */
 function dateEvident(context: Rule.RuleContext, recv: N): boolean {
   if (isNewDate(recv) || exprRoot(recv) === "Temporal") return true
-  if (recv?.type !== "Identifier") return false
-  let scope: N = context.sourceCode.getScope(recv)
-  while (scope) {
-    const v = scope.set?.get(recv.name)
-    if (v)
-      return v.defs.some((d: N) => {
-        const t = d.name?.typeAnnotation?.typeAnnotation
-        if (
-          t?.type === "TSTypeReference" &&
-          /^(Date|Temporal\.)/.test(context.sourceCode.getText(t.typeName))
-        )
-          return true
-        return (
-          d.node?.type === "VariableDeclarator" &&
-          (isNewDate(d.node.init) || exprRoot(d.node.init) === "Temporal")
-        )
-      })
-    scope = scope.upper
-  }
-  return false
+  return declsOf(context, recv).some((d: N) => {
+    const t = d.name?.typeAnnotation?.typeAnnotation
+    if (
+      t?.type === "TSTypeReference" &&
+      /^(Date|Temporal\.)/.test(context.sourceCode.getText(t.typeName))
+    )
+      return true
+    return (
+      d.node?.type === "VariableDeclarator" &&
+      (isNewDate(d.node.init) || exprRoot(d.node.init) === "Temporal")
+    )
+  })
 }
 
 const noRuntimeDateFormat: Rule.RuleModule = {
@@ -1263,6 +1267,19 @@ function valueTitle(context: Rule.RuleContext, v: N): string | null {
     return typeof e.value === "number"
       ? `숫자 제목 ${e.value}`
       : valueTitle(context, e)
+  // 같은 파일 상수에 담은 제목(결함 F8 — 상수 풀기 공용 도우미)
+  if (e.type === "Identifier") {
+    // 한 단만 — 이름이 다른 이름을 가리키면 멈춤(돌아오는 선언에서 끝나지 않게)
+    for (const init of initsOf(context, e)) {
+      if (init.type === "Identifier") continue
+      const why = valueTitle(context, {
+        type: "JSXExpressionContainer",
+        expression: init,
+      })
+      if (why) return why
+    }
+    return null
+  }
   if (e.type === "TemplateLiteral" && e.expressions.length) {
     const q = e.quasis.map((x: N) => x.value.cooked ?? x.value.raw)
     for (let i = 0; i < e.expressions.length; i++) {

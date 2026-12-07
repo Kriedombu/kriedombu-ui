@@ -3,7 +3,7 @@
 //   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]  그린 쪽 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로.
 //               --setup: 재기 전에 한 번 부르는 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …) — 로그인 뒤 화면을 잰다.
 //               같은 브라우저 문맥이라 준비가 남긴 쿠키 · 저장소가 이어진다(Playwright 인증 문서의 setup 꼴 · D10 F4). 준비가 실패하면 재지 못함
-//   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함) · 덮기 검사. 걸리면 종료 2(표준 오류가 에이전트에게)
+//   hook lint   Claude Code PostToolUse — 고친 파일 하나에 앱의 ESLint(kriedombu-ui/eslint 포함 · 앱 설정 그대로) · 덮기 검사(잴 폴더 checkDirs 안 파일만 — hook stop과 같은 풀이 · 결함 F16). 걸리면 종료 2(표준 오류가 에이전트에게)
 //   hook stop   Claude Code Stop — check 전체 · render(package.json "kriedombu-ui".render.paths 또는 KUI_RENDER_URLS · 준비 모듈 render.setup). 걸리면 종료 2(끝내지 못함)
 //               잴 서버는 이 앱의 것만(appServer — 떠 있는 이 앱의 next dev(.next/dev/lock) · 없으면 next build → 빈 포트 next start).
 //               render.env(이름 → 글)는 그 next build · next start에 함께 넘김 — 검토 · 시험 빌드에서만 로그인을 여는 앱(결정 159)
@@ -90,6 +90,34 @@ async function heroClasses(root) {
   }
   for (const k of ["light", "dark"]) out.delete(k)
   return out
+}
+
+/** 잴 폴더(hook stop · hook lint 공용 — 결함 F16) — KUI_CHECK_DIRS(쉼표) · package.json "kriedombu-ui".check · 없으면 check의 기본(있는 app · src · components · lib · hooks).
+ *  돌려줌: 앱 폴더 기준 상대 경로(「./」 · 끝 「/」 뗌) */
+export function checkDirs(root) {
+  let conf = []
+  if (process.env.KUI_CHECK_DIRS)
+    conf = process.env.KUI_CHECK_DIRS.split(",").filter(Boolean)
+  else
+    try {
+      const pkg = JSON.parse(
+        readFileSync(path.join(root, "package.json"), "utf8")
+      )
+      conf = pkg["kriedombu-ui"]?.check ?? []
+    } catch {
+      // package.json 없음 · 읽지 못함 — 기본 폴더
+    }
+  const dirs = conf.length
+    ? conf
+    : DEFAULT_DIRS.filter((d) => existsSync(path.join(root, d)))
+  return dirs.map((d) =>
+    path.relative(root, path.resolve(root, d)).split(path.sep).join("/")
+  )
+}
+/** 앱 폴더 기준 상대 경로가 잴 폴더(파일 · 폴더) 안인가 */
+export const inCheckDirs = (relPath, dirs) => {
+  const r = relPath.split(path.sep).join("/")
+  return dirs.some((d) => d === "" || r === d || r.startsWith(`${d}/`))
 }
 
 /** 덮기 · 장부 · 글꼴 판 — { ok, lines } */
@@ -331,9 +359,12 @@ async function hookLint() {
       }
     }
   }
-  const c = await runCheck([relPath], root)
-  if (!c.ok)
-    out.push(...c.lines.filter((l) => !/^(조립 검사|탈출 장부|  · )/.test(l)))
+  // 조립 검사는 잴 폴더 안 파일만(hook stop과 같은 풀이 — 결함 F16: 시험 스크립트의 [data-slot=…] 선택자를 「안쪽 부름」으로 봄) · ESLint는 앱 설정 그대로
+  if (inCheckDirs(relPath, checkDirs(root))) {
+    const c = await runCheck([relPath], root)
+    if (!c.ok)
+      out.push(...c.lines.filter((l) => !/^(조립 검사|탈출 장부|  · )/.test(l)))
+  }
   if (!out.length) return 0
   console.error(
     `kriedombu-ui 조립 검사 — ${relPath}를 고칩니다(메시지마다 대신 쓸 부품이 있습니다)\n${out.join("\n")}`
@@ -486,11 +517,8 @@ async function hookStop() {
   const out = []
   const unmeasured = []
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
-  // 잴 폴더 — KUI_CHECK_DIRS(쉼표) · package.json "kriedombu-ui".check · 없으면 check의 기본(app · src · components · lib · hooks)
-  const dirs = process.env.KUI_CHECK_DIRS
-    ? process.env.KUI_CHECK_DIRS.split(",").filter(Boolean)
-    : (pkg["kriedombu-ui"]?.check ?? [])
-  const c = await runCheck(dirs, root)
+  // 잴 폴더 — checkDirs(hook lint와 같은 풀이)
+  const c = await runCheck(checkDirs(root), root)
   if (!c.ok) out.push(...c.lines)
   const conf = pkg["kriedombu-ui"]?.render
   let urls = []

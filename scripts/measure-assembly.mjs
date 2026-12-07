@@ -202,12 +202,14 @@ function literalAttrs(el) {
 const kuiSurface = (name, el, KUI_SURF) =>
   isSurfacePart(name, KUI_SURF, literalAttrs(el))
 
+/** class를 받는 속성 — 린트 CLASS_ATTR과 같음(className · classNames · 앱 부품의 *ClassName — 결함 F8) */
+const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/
 function classesOfElement(el, vars) {
   const out = []
   for (const a of attrsOf(el)) {
     if (!ts.isJsxAttribute(a) || !a.initializer) continue
     const n = a.name.getText()
-    if (n !== "className" && n !== "classNames") continue
+    if (!CLASS_ATTR.test(n)) continue
     for (const s of stringsIn(a.initializer, vars)) out.push(...tokensOf(s))
   }
   return out
@@ -417,7 +419,7 @@ function resolveImport(fromRel, spec, files) {
 // ── 지표 정의(문서에도 그대로 쓴다) ──
 export const METRICS = {
   handSurface:
-    "손으로 만든 표면 — 날 HTML 요소(소문자 태그)와 디자인 시스템 밖 패키지 요소(next/link Link 등 — 결국 날 요소를 그림)의 className(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 폭(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 단추 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「알약」= 모서리가 rounded-full뿐인 것(손 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「손 판」도 센다(카드 갈래 · 빈틈 F13). 참고 줄: 같은 조합이 kui · HeroUI · 앱 부품에 붙은 수(덧칠한 표면), 테두리 · 그림자 없이 rounded + 그 밖의 바탕색(역할 · 팔레트 · 임의 값) + 여백인 「채움 표면」 수",
+    "손으로 만든 표면 — 날 HTML 요소(소문자 태그) · 디자인 시스템 밖 패키지 요소(next/link Link 등) · HeroUI · 앱 부품(className을 제 요소로 넘김 — 결함 F8) — 결국 날 요소를 그리는 받는 쪽의 className · *ClassName(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 폭(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 단추 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「알약」= 모서리가 rounded-full뿐인 것(손 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「손 판」도 센다(카드 갈래 · 빈틈 F13). 참고 줄: 같은 조합이 kui 부품에 붙은 수(덧칠한 표면 — 앱 부품 · HeroUI는 결함 F8 고침부터 손 표면으로 셈), 테두리 · 그림자 없이 rounded + 그 밖의 바탕색(역할 · 팔레트 · 임의 값) + 여백인 「채움 표면」 수",
   heroImports:
     "날 HeroUI import — `@heroui/*`를 부르는 import · re-export 문 수(타입만 부르는 문은 따로), 부른 이름별 수, HeroUI 출처 JSX 요소 사용 수",
   handParts:
@@ -659,7 +661,8 @@ export function measureFiles(files, contract) {
             `<${tag.getText()}> ${surf.kind}`
           )
         } else if (surf && surf.kind !== "채움") {
-          if (src === "html" || src === "other") {
+          // 린트 reachesElement와 같은 받는 쪽 — kui 부품 말고 모두(앱 부품 · HeroUI에 넘긴 class도 날 요소에 닿음 · 결함 F8). kui 부품은 1′ 덧칠
+          if (src !== "kui") {
             m.handSurface.count++
             if (surf.kind === "알약") m.handSurface.pill++
             else m.handSurface.card++
@@ -668,7 +671,7 @@ export function measureFiles(files, contract) {
               rel,
               text,
               line,
-              `<${tag.getText()}>${src === "other" ? `(${p.imports.get(root)?.spec})` : ""} ${surf.kind} · ${classes.filter((c) => /rounded|border|shadow|^p[xytrblse]?-/.test(utilityOf(c))).join(" ")}`
+              `<${tag.getText()}>${src === "other" || src === "heroui" ? `(${p.imports.get(root)?.spec})` : src === "app" || src === "unknown" ? "(앱 부품)" : ""} ${surf.kind} · ${classes.filter((c) => /rounded|border|shadow|^p[xytrblse]?-/.test(utilityOf(c))).join(" ")}`
             )
           } else {
             m.handSurface.onComponents++
@@ -680,10 +683,7 @@ export function measureFiles(files, contract) {
               `(덧칠 — ${src}) <${tag.getText()}> ${surf.kind}`
             )
           }
-        } else if (
-          surf?.kind === "채움" &&
-          (src === "html" || src === "other")
-        ) {
+        } else if (surf?.kind === "채움" && src !== "kui") {
           m.handSurface.fill++
           add("handSurfaceFill", rel, text, line, `<${tag.getText()}> 채움`)
         }
@@ -1147,7 +1147,10 @@ export function summaryRows(m) {
       "1 손 표면(날 요소)",
       `${m.handSurface.count} (카드 ${m.handSurface.card} · 알약 ${m.handSurface.pill})`,
     ],
-    ["1′ 덧칠한 표면(부품에 표면 조합)", String(m.handSurface.onComponents)],
+    [
+      "1′ 덧칠한 표면(kui 부품에 표면 조합)",
+      String(m.handSurface.onComponents),
+    ],
     ["1″ 채움 표면(참고)", String(m.handSurface.fill)],
     [
       "1‴ 손 컨트롤(참고 — 단추 · 입력에 표면 조합)",

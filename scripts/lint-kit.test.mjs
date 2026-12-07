@@ -28,7 +28,7 @@ import {
   HAND_DATE_PATHS,
   RUNTIME_DATE_PATHS,
 } from "../components/lint/rules.ts"
-import { appServer } from "../bin/check.mjs"
+import { appServer, checkDirs, inCheckDirs } from "../bin/check.mjs"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -205,6 +205,58 @@ const CASES = [
     `<div className="absolute top-[-1.5rem] start-4">{show ? <Photo alt="" /> : null}</div>`,
     `import { Photo } from "kriedombu-ui"\nconst show = true\n`,
   ],
+  // 결함 F8(웹 D12 me.tsx · profile.tsx) — 원인 꼴: 손 꼴 규칙이 받는 쪽을 날 요소로 좁혀 앱 부품에 넘긴 class를 보지 않음 · 상수 풀기는 공용 도우미 하나(declsOf)
+  // 13 앱 부품 className에 상수로 넘긴 격자(웹 <RowCards className={cards}>) · 앱 부품의 *ClassName · 템플릿 상수 · clsx 인자 상수
+  [
+    "no-hand-grid",
+    `<RowCards rows={[]} className={cards} />`,
+    `import { RowCards } from "./parts"\nconst cards = "grid gap-4 md:grid-cols-2"\n`,
+  ],
+  [
+    "no-hand-grid",
+    `<StatCards itemClassName={cols} />`,
+    `const StatCards = (p: { itemClassName?: string }) => <dl className={p.itemClassName} />\nconst cols = "grid grid-cols-2"\n`,
+  ],
+  [
+    "no-hand-grid",
+    `<ul className={cards}><li>x</li></ul>`,
+    "const cards = `grid gap-4 md:grid-cols-3`\n",
+  ],
+  [
+    "no-hand-grid",
+    `<ul className={clsx(cols, "gap-4")}><li>x</li></ul>`,
+    `import clsx from "clsx"\nconst cols = "grid lg:grid-cols-4"\n`,
+  ],
+  // 14 상수에 담은 손 판 — 날 요소(웹 profile.tsx — cn(panel, className)) · 앱 부품
+  [
+    "no-hand-surface",
+    `<section className={cn(panel, className)}>x</section>`,
+    `import { cn } from "@/lib/utils"\nconst className = undefined\nconst panel =\n  "flex w-full flex-col gap-6 rounded-(--panel-radius) bg-(--panel) p-6"\n`,
+  ],
+  [
+    "no-hand-surface",
+    `<Box className={panel}>x</Box>`,
+    `import { Box } from "@/components/box"\nconst panel = "rounded-lg border p-4"\n`,
+  ],
+  // 15 앱 부품에 넘긴 손 막대 · 상수 class의 걸침
+  [
+    "no-hand-meter",
+    '<Track className="h-1.5 overflow-hidden rounded-full"><div style={{ width: `${p}%` }} /></Track>',
+    `import { Track } from "./track"\nconst p = 40\n`,
+  ],
+  [
+    "no-hand-overlap",
+    `<div className={pin}><CoverPhoto /></div>`,
+    `const CoverPhoto = () => null\nconst pin = "absolute -top-6 left-4"\n`,
+  ],
+  // 16 상수에 담은 판 제목 값(no-stat-panel — 같은 도우미)
+  [
+    "no-stat-panel",
+    `<Panel title={label} />`,
+    `const label = "등급 — 플러스"\n`,
+  ],
+  // kui 부품의 class는 no-restyle 하나만(손 꼴 규칙은 kui 부품을 받는 쪽으로 보지 않음)
+  ["no-restyle", `<Button className="grid grid-cols-2">b</Button>`],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
@@ -374,6 +426,27 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
       `<div className="relative"><div className="absolute inset-0"><Photo alt="" /></div></div>`,
       `import { Photo } from "kriedombu-ui"\n`,
     ],
+    // 결함 F8 — 앱 부품 · 상수 class와 비슷하지만 정상: 격자 없는 줄 class · 열 없는 grid · 둥근 모서리만 · 앱 부품의 다른 속성 글 ·
+    // 이름이 이름을 가리키는 제목 · 숫자 아닌 상수 제목 · 매개변수 class(풀 상수 없음)
+    [
+      `<RowCards rows={[]} className={rows} />`,
+      `import { RowCards } from "./parts"\nconst rows = "flex flex-col gap-4"\n`,
+    ],
+    [
+      `<Box className={g}>x</Box>`,
+      `import { Box } from "./box"\nconst g = "grid gap-4"\n`,
+    ],
+    [`<Box className="rounded-lg">x</Box>`, `import { Box } from "./box"\n`],
+    [
+      `<Box label="grid-cols-2 rounded-lg border p-4">x</Box>`,
+      `import { Box } from "./box"\n`,
+    ],
+    [`<Panel title={b} />`, `const a = "등급 — 플러스"\nconst b = a\n`],
+    [`<Panel title={name} />`, `const name = "배송 안내"\n`],
+    [
+      `<Wrap className="flex">x</Wrap>`,
+      `const Wrap = ({ className = "grid grid-cols-2" }: { className?: string; children?: unknown }) => <div className={className} />\n`,
+    ],
   ])
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
 })
@@ -445,11 +518,14 @@ test("② eslint-disable로 끄지 못한다(noInlineConfig) — 규칙 1 + 억�
   assert.equal((await lint(all))["kui/no-arbitrary-width"], 1)
 })
 
+// 결함 F8: 앱 부품에 넘긴 class(className · *ClassName — 상수 포함)도 둘 다 손 표면으로 셈(kui 부품만 1′ 덧칠)
 test("③ 린트 수 = 조립 측정기 수(같은 자료) — 섞은 쪽 하나", async () => {
   const code = `import { Chip } from "@heroui/react"
 import { Button, Panel } from "kriedombu-ui"
 import Link from "next/link"
+import { RowCards } from "./parts"
 const card = "rounded-xl shadow-sm p-6"
+const panel = "rounded-(--panel-radius) bg-(--panel) p-6"
 // @ts-expect-error 시험
 const x: number = "1"
 export default function P() {
@@ -462,6 +538,7 @@ export default function P() {
       <p style={{ color: "red" }} className="w-[300px]">{x}</p>
       <button className="rounded border px-2 bg-rose-600">e</button>
       <div className="rounded-(--card-radius) bg-surface p-4">판</div>
+      <RowCards className={panel} itemClassName="rounded-lg border p-4" />
     </section>
   )
 }
@@ -483,7 +560,7 @@ export default function P() {
     "HeroUI import"
   )
   assert.ok(
-    m.handSurface.count >= 3 && m.offTheme.count >= 5,
+    m.handSurface.count >= 5 && m.offTheme.count >= 5,
     JSON.stringify(m.offTheme)
   )
 })
@@ -622,16 +699,19 @@ test("④ bin check — 뿌리(<html>)에만 묶인 테마 블록 빨강 · 생�
   assert.equal(own.status, 0, own.stderr)
 })
 
+const hookLintRun = (file, env = {}) =>
+  run(["hook", "lint"], {
+    input: JSON.stringify({
+      hook_event_name: "PostToolUse",
+      tool_name: "Edit",
+      tool_input: { file_path: file },
+    }),
+    env: { CLAUDE_PROJECT_DIR: APP, KUI_CHECK_DIRS: "", ...env },
+  })
+
 test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표준 오류에 대신 쓸 것) · 잴 것이 아니면 0", () => {
-  const hook = (file) =>
-    run(["hook", "lint"], {
-      input: JSON.stringify({
-        hook_event_name: "PostToolUse",
-        tool_name: "Edit",
-        tool_input: { file_path: file },
-      }),
-      env: { CLAUDE_PROJECT_DIR: APP },
-    })
+  // bad/는 기본 잴 폴더(app …) 밖 — 조립 검사(나. 부품에 넘김)까지 보려고 잴 폴더에 넣음(결함 F16)
+  const hook = (file) => hookLintRun(file, { KUI_CHECK_DIRS: "app,bad" })
   const ok = hook(path.join(APP, "app/page.tsx"))
   assert.equal(ok.status, 0, ok.stderr)
   const bad = hook(path.join(APP, "bad/page.tsx"))
@@ -646,6 +726,56 @@ test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표�
     assert.match(bad.stderr, want)
   assert.equal(hook(path.join(APP, "package.json")).status, 0)
   assert.equal(hook(path.join(ROOT, "README.md")).status, 0)
+})
+
+// 결함 F16(웹 scripts/check-layout.mjs 9곳): hook lint의 조립 검사는 hook stop과 같은 잴 폴더(checkDirs) 안 파일만 — 밖이면 ESLint만(앱 설정 그대로)
+test("④ hook lint — 잴 폴더 밖 파일은 조립 검사를 돌리지 않음(0) · 같은 파일이 잴 폴더 안이면 2 · 잴 폴더 풀이는 hook stop과 하나", () => {
+  const script = path.join(APP, "scripts/check-layout.mjs")
+  // 기본 잴 폴더(있는 app …) 밖 → ESLint만 · 0
+  const outside = hookLintRun(script)
+  assert.equal(outside.status, 0, outside.stderr)
+  // 같은 파일을 잴 폴더에 넣으면 조립 검사가 선택자를 「라. 안쪽 부름」으로 잡음 → 2
+  const inside = hookLintRun(script, { KUI_CHECK_DIRS: "app,scripts" })
+  assert.equal(inside.status, 2, inside.stderr)
+  assert.match(
+    inside.stderr,
+    /라\. 안쪽 부름 scripts\/check-layout\.mjs:3 \[data-slot=panel\]/
+  )
+  // 파일 하나를 잴 폴더로 적어도(./ 붙임 · 끝 /) 같은 풀이
+  assert.equal(
+    hookLintRun(script, { KUI_CHECK_DIRS: "./scripts/check-layout.mjs" })
+      .status,
+    2
+  )
+  assert.equal(hookLintRun(script, { KUI_CHECK_DIRS: "scripts/" }).status, 2)
+  // 이름만 앞이 같은 폴더는 밖(scripts-x ≠ scripts)
+  assert.equal(hookLintRun(script, { KUI_CHECK_DIRS: "script" }).status, 0)
+})
+
+test('④ checkDirs — KUI_CHECK_DIRS › package.json "kriedombu-ui".check › 있는 기본 폴더(hook stop · hook lint 공용)', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "kui-dirs-"))
+  const saved = process.env.KUI_CHECK_DIRS
+  try {
+    delete process.env.KUI_CHECK_DIRS
+    mkdirSync(path.join(dir, "app"))
+    mkdirSync(path.join(dir, "lib"))
+    // package.json 없음 → 있는 기본 폴더
+    assert.deepEqual(checkDirs(dir), ["app", "lib"])
+    writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ "kriedombu-ui": { check: ["./web-src/", "app"] } })
+    )
+    assert.deepEqual(checkDirs(dir), ["web-src", "app"])
+    assert.ok(inCheckDirs("web-src/page.tsx", checkDirs(dir)))
+    assert.ok(!inCheckDirs("scripts/check-layout.mjs", checkDirs(dir)))
+    assert.ok(!inCheckDirs("web-srcx/page.tsx", checkDirs(dir)))
+    process.env.KUI_CHECK_DIRS = "scripts,lib"
+    assert.deepEqual(checkDirs(dir), ["scripts", "lib"])
+  } finally {
+    if (saved === undefined) delete process.env.KUI_CHECK_DIRS
+    else process.env.KUI_CHECK_DIRS = saved
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test("⑤ hook lint — 루트와 고친 파일의 한글 표기(NFC · NFD)가 섞여도 잼(결정 158 — 맥 「외주」 폴더 · Claude Code는 NFC를 넘김)", (t) => {
