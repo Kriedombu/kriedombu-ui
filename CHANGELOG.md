@@ -1,5 +1,123 @@
 # kriedombu-ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 026237f: `Banner` block에 홍보 판 자료(빈틈 G6 · 결정 161). `eyebrow`(제목 위 짧은 분류 글 — `--kui-x`) · `actions`(행동 둘까지 — 앞 주 단추 · 뒤 보조 단추, `BannerAction` 그대로) · `media`(`{ src?, alt, seed?, cover? }` — 끝 칸 그림 16:9, 판 칸 641 이상에서 글 3 : 그림 2). `actions`와 `href`(판 전체 링크)는 형으로 함께 못 씀. 바탕은 부품이 고름 — 행동이 있으면 옅은 판(`--sel` · 글 `--foreground` — 주 단추가 강조색 바탕에 묻히지 않게), 없으면 지금처럼 `--action`. 판 칸 640 아래에서 그림은 한 열 — `alt=""`(장식)이면 숨기고 뜻 있는 그림은 글 위로 쌓음. 제목은 `--kui-s` → `--kui-t`(밀도 따라감 — 모양이 바뀜) · 최소 높이 없음 · 판 밖으로 걸친 그림 없음. block 판을 판 폭을 재는 칸(`.kui-banner-box` — 자리 이름 없음)이 한 겹 감쌈(`data-slot="banner"` · `id` · `data-*` · `aria-*`는 그대로 판 요소에). 새 형 `BannerMedia`.
+- f8c0327: 화면 아래 고정 막대가 쓸 수 있는 화면 높이를 줄입니다 — 새 쪽 변수 `--kui-bottom-h`(결정 161 G14 · WCAG C43).
+
+  - `--kui-bottom-h` = 화면 아래에 고정한 막대의 쉬는 높이 합(막대 + 띄움 · 화면 글쇠판 올림은 뺌). `--kui-screen-h`가 그만큼 줄고(`calc(100dvh - var(--kui-bottom-h))`) 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생깁니다. 화면 높이 틀(FocusPage · 오류 쪽 · 목록 옆 상세 · 문서 틀 · 어드민 틀과 옆 막대)이 막대 옆에서 헛 스크롤되거나 아래 끝이 막대에 가리던 것이 풀립니다.
+  - `StickyBar`(fixed)가 스스로 적습니다. 막대 앞의 자리 div(`data-slot="sticky-bar-space"`)는 걷었습니다. 저장 막대 꼴의 띄움도 자리에 들어갑니다.
+  - 앱의 아래 고정 막대(검토 막대 등)는 `usePageVar("--kui-bottom-h", ref)` 한 줄로 적기만 합니다 — 막대가 둘이면 합으로 쌓이고 `StickyBar`는 앱 막대 위에 섭니다. 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두던 우회는 걷습니다(두 번 셉니다).
+  - `StickyBar`도 `usePageVar`와 같은 장부로 `--kui-float-h`를 적습니다(적는 길 하나 — 서로 지우지 않음). `--kui-float-h`의 뜻은 그대로(막대 윗변 · 글쇠판 올림 포함 — scroll-padding · 토스트).
+  - `scroll-padding-bottom` · 아래 토스트 자리가 `--kui-bottom-h`도 봅니다.
+
+  `PageVar`에 이름 하나를 더했습니다. 앱이 `--kui-screen-h`를 덮지 않았다면 고칠 것이 없습니다.
+
+- 7989490: 웹 셸 틀 `SiteFrame`이 머리글 검색 · 주요 행동 · 계정 메뉴 · 머리글 위 띠 · 바닥글 여러 열 · 로고 줄을 받습니다(결정 161 · 빈틈 G1).
+
+  - 모두 데이터로 받고 틀이 그립니다(닫힌 꼴 — 요소 자리를 열지 않습니다). 헤더 자리 순서는 로고 → 메뉴 → 검색 → 아이콘 링크 → 모드 → 주요 행동 → 계정 → 드로어 버튼으로 고정입니다.
+  - `search` — `{ action, label, placeholder?, name? }`(형 `SiteFrameSearch`). 셸 너비 1024부터 헤더 안 검색 칸(256), 그 아래는 돋보기 버튼 → 위 드로어입니다. 자바스크립트 전에는 GET 폼, 붙은 뒤에는 앱 안 이동입니다. `action`은 질의 없는 경로로 줍니다.
+  - `action` — `{ label, href }`(형 `SiteFrameAction`) 채운 버튼 하나. 셸 너비 640부터 헤더에 보이고, 그 아래는 메뉴 드로어의 한 줄입니다.
+  - `account` — `{ name, description?, avatar?, items }`(형 `SiteFrameAccount`). 머리글자(그림이 있으면 얼굴) 32 + 이름 메뉴 버튼이고, 접근 이름은 「사용자 메뉴: 이름」입니다. `items`는 묶음 배열이고 묶음 사이에 구분선을 그립니다. 항목은 링크(`href`)나 누름(`onPress(opener)` — 로그아웃) 둘 중 하나입니다(형 `UserMenuItem` · `UserMenuGroup` — 어드민 셸 사용자 메뉴와 같은 꼴).
+  - `top` — `{ label, text, shortText?, action? }`(형 `SiteFrameTop` — `Banner variant="strip"` 데이터). 붙은 헤더 밖 위라 내리면 사라집니다. 높이는 `--kui-top-h`에 적힙니다.
+  - `footer.groups`(여러 열 — 열 제목 + 링크 · 형 `SiteFrameFooterGroup`) · `footer.logo`(헤더 로고를 글 줄 위에 한 번 더). 순서는 여러 열 → 로고 줄 → 글 줄 → 하단 메뉴입니다.
+  - `navWideFrom: 768 | 1024`(기본 1024) — 가로 메뉴가 보이기 시작하는 셸 너비. 그 아래는 메뉴 · 모드 · 계정이 드로어로 갑니다.
+  - 바뀌는 모양(넘기는 속성이 없어도): 모드 버튼은 `navWideFrom` 아래에서 헤더 아이콘 대신 드로어 줄로 갑니다. 셸은 짧은 페이지에서도 화면 높이(`--kui-screen-h` − `--kui-top-h`)를 채워 푸터가 화면 아래에 섭니다.
+  - 앱이 `kui-allow no-page-skeleton`으로 손수 그리던 헤더(검색 칸 · 계정 · 주요 행동 · 드로어 덧줄)와 푸터(로고 · 여러 줄)는 `SiteFrame`의 데이터로 옮기면 됩니다. 깨지는 변경은 없습니다(새 속성은 모두 선택).
+
+- cd31252: 상품 카드의 그림 비율을 카드 그리드 하나가 정합니다 — `CardGrid photoRatio` · `ProductCard ratio`(결정 161 · 빈틈 G10).
+
+  - `CardGrid photoRatio?: PhotoRatio`(기본 `"1:1"`) — 안의 `ProductCard` 세로 그림 틀 비율. 비율 여섯(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 가운데 하나를 그리드가 고르고 카드는 모두 따릅니다(`cardVariant`와 같은 꼴 · `ul`의 `data-photo-ratio`). 근거: Shopify Dawn 구역 설정 `image_ratio` · Carbon AspectRatio 열거형.
+  - `ProductCard ratio?: PhotoRatio` — 그리드 밖 카드만 적습니다. 그리드 안에서 다르게 적으면 그리드가 이기고 개발 중 경고가 나옵니다.
+  - 세로 꼴 그림 틀은 사진(`photo`) · 그림 자리(`media`) 모두 그 비율이고 카드 너비를 다 씁니다(세로로 긴 2:3 · 3:4도 — 길면 그리드 `size`로 카드 너비를 줄입니다). 넣은 그림의 제 비율(안 `Photo`의 `ratio`)이 틀과 다르면 틀이 이기고(그림이 틀을 채움) 개발 중 경고가 나옵니다. 지금까지 16:9 그림이 말없이 1:1이 되던 것이 경고로 보입니다.
+  - 가로 꼴(`orientation="horizontal"`)은 그대로입니다 — 그리드 비율을 따르지 않고 `media`는 안 그림 비율 그대로입니다.
+  - `photo.ratio`는 `ratio`로 옮겼습니다(@deprecated · `ratio`가 없을 때만 씀 · v0.6에서 걷음). 기본은 1:1 그대로라 비율을 적지 않은 화면은 고칠 것이 없습니다. 2:3 표지를 1:1 틀에 넣던 화면은 `CardGrid photoRatio="2:3"`(그리드 밖은 카드 `ratio="2:3"`)을 고릅니다.
+
+- 10f32cd: 화면 새로고침 단추를 더했습니다(결정 161 · 빈틈 G11).
+
+  - `ReloadButton` — 누르면 지금 주소(질의 · 조각 그대로)의 문서를 다시 엽니다(`window.location.reload()` — JS 묶음 · 클라이언트 상태도 새로). 동작이라 `button`이고 글 「화면 새로고침」(`copy.command.refresh`) · 테두리 꼴 · 하는 일은 고정, 크기만 `size`(`md` · `sm`)로 고릅니다. 지금 주소 링크(`<a href>` · `TextLink`)로 새로고침을 그리지 마십시오(Carbon Link 「Do not use links for actions」 · WAI-ARIA APG Button).
+  - `CommandResult`에 `reload: true` — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 결과 창이 다시 시도와 같은 자리 · 같은 크기(`sm`)로 「화면 새로고침」을 그립니다(자리 이름 `command-reload`). `retry`와 함께 둘 수 없습니다 — 형이 막습니다.
+  - 앱이 `action`에 넣던 손수 만든 새로고침 링크 · 단추는 `reload: true`로 바꾸면 됩니다. `usePathname()`으로 만든 주소는 질의를 버려 다른 주소로 가므로 쓰지 마십시오.
+
+- 38b8297: 어드민 셸 틀 `AdminFrame`이 사용자 메뉴 · 접힘 기억 · 지금 위치를 받습니다(결정 161 · 빈틈 G2).
+
+  - `user.items` — 사용자 메뉴 항목 묶음(형 `UserMenuGroup[]` — 웹 `SiteFrame account.items`와 같은 형). 항목은 링크(`href`)나 누름(`onPress(opener)` — 로그아웃) 둘 중 하나이고, 묶음 사이에 구분선을 그립니다. 항목 글은 모두 보통 글입니다(로그아웃도 위험 색이 아님). `items`가 있으면 사이드 내비게이션 아래 사람 줄이 메뉴 버튼이 됩니다 — 얼굴 + 이름 · 보조, 접근 이름 「사용자 메뉴: 이름 보조」, 메뉴는 위로 열립니다. 접힌 막대(56)에서는 얼굴만 보이고 올리면 이름 툴팁(기다림 0)이 뜹니다. `items`가 없으면 지금처럼 사람만 그립니다.
+  - `user.avatar` — 얼굴 그림 주소(없으면 머리글자). 형 `AdminFrameUser`를 내보냅니다.
+  - `defaultIsRail` · `isRail` · `onRailChange` — SideNav와 같은 이름의 접힘 셋. 패키지는 쿠키를 쓰지 않습니다 — 서버 레이아웃이 쿠키를 읽어 `defaultIsRail`로 넘기면 첫 그림부터 그 폭이고, 바뀌면 `onRailChange`에서 앱이 적습니다.
+  - `current` — 사이드 내비게이션의 지금 위치(href · `null`이면 없음). 안 주면 지금처럼 `NavLocation` 주소로 가장 구체적인 링크를 고릅니다.
+  - 앱이 `kui-allow no-page-skeleton`으로 손수 짜던 어드민 셸(Shell · SideNavRoot · SideNav · main + 사용자 메뉴 파일)은 `AdminFrame`의 데이터로 옮기면 됩니다. 깨지는 변경은 없습니다(새 속성은 모두 선택).
+
+- bde0e72: 페이지 틀의 행동 자리 · 머리가 메뉴 버튼 · 아이콘 · 위험 · 꺼짐 · 넘침을 자료로 받습니다(결정 161 · 빈틈 G3).
+
+  - 행동 자료에 `icon`(컴포넌트 — `icon: Plus`). 틀이 글 앞에 16으로 그립니다. 어느 행동이든 받지만 한 줄에서 아이콘이 있는 행동과 없는 행동을 섞지 마십시오(Carbon Button — 개발 중 경고 · 렌더 검사 ⑦ 「행동 줄 아이콘 섞임」). 인쇄(`{ print: true }`) 그림은 줄을 따릅니다 — 다른 행동이 아이콘을 받으면 그림, 아무도 안 받으면 글만(인쇄는 `icon`을 받지 않습니다).
+  - 보조 자리에 이름 붙은 메뉴 `MenuAction` — `{ label, menu: MenuSection[], onAction(id, opener), icon?, isDisabled?, isPending? }`. 틀이 테두리 버튼 + 글 + 꺾쇠와 `Menu`를 그립니다(역할 변경 · 상태 변경 — 하나 고르는 묶음은 `selectionMode: "single"`). 주 자리에는 못 둡니다.
+  - 보조 자료에 `tone: "danger"`(테두리 + 위험 글 — 비활성화 · 삭제) · `isDisabled`(누름 · 메뉴 버튼). `PressAction.onPress`가 연 버튼을 받습니다(`(opener) => …` — 확인 창이 닫히면 포커스를 돌려줄 자리. 「더보기」로 접혔으면 그 버튼). `() => …`도 그대로 됩니다.
+  - 넘침은 틀이 접습니다 — 넓은 폭은 주 하나 + 보조 둘까지 버튼, 나머지는 「더보기」(글 + 꺾쇠 · 이름 붙은 메뉴는 제 섹션 · 위험은 맨 아래 섹션). 부모 너비 480 아래는 보조를 모두 「더보기」 하나로 접고 주는 남깁니다(Polaris Page rollup). 폼 틀(`FormPage`)의 [취소][저장]은 접지 않습니다. 글은 `copy.pageHead.more`.
+  - 제출(`type: "submit"`)은 주 자리만 받습니다 — 보조 자리(접히면 메뉴 항목이 됨)에 두던 제출은 tsc 오류입니다.
+  - `header.badge.icon` — 상태 배지의 뜻 있는 아이콘(`StatusBadge icon` 그대로 · 초대 대기의 편지). `header.meta` · `description`은 글 그대로 받고, 긴 이메일 · 번호는 틀이 칸 안에서 끊습니다(자르지 않음) — 머리에 `Wrap`을 넣으려고 `PageHead`를 손으로 그리던 탈출은 걷으면 됩니다.
+  - 앱이 `kui-allow no-page-skeleton`으로 손수 그리던 상세 머리(상태 변경 메뉴 · 삭제 · 역할 변경 · 비활성화)는 `DetailPage`의 `header` · `secondaryActions`로 옮기면 됩니다. 확인 창은 앱이 `ConfirmDialog isOpen` · `returnFocus`로 엽니다.
+
+- f6d8090: 페이지 틀이 화면 폭 띠를 받습니다 — 첫 화면 띠 `OverviewPage hero`와 띠 머리 `header.band`(결정 161 · 빈틈 G4).
+
+  - `OverviewPage`의 `hero`(형 `PageHero`) — `{ title: string | string[], text?, primaryAction?, secondaryAction?, media?: { src, alt } }`. 틀 맨 위에 화면 폭 띠(바탕 `accent-soft` · 위아래 64 · 최소 높이 없음)를 그리고, 띠 너비 760부터 글 60 : 그림 40으로 나란히 놓습니다. 글은 아래 본문과 같은 왼쪽 선에 서고 그림만 오른쪽 화면 끝까지 닿습니다(1584 위에서도). 760 아래는 그림을 글 아래 16:9로 화면 끝에서 끝까지 쌓습니다. 제목은 쪽의 h1이고 크기는 표시 단계(띠 1024 아래 35/40 · 위 60/60)입니다. 행동은 링크 · 누름(`HeroAction`)만 하나씩 — [주][보조] 순서입니다. `hero`와 `header`(· 머리 행동 자리)는 함께 받지 않습니다(tsc 오류).
+  - `header.band: true` — 목록 · 상세 · 폼 · 개요 틀의 머리 줄(상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동)을 틀 맨 위 화면 폭 띠에 얹습니다. 띠 위아래는 틀 값 `--sec`, 띠 안 머리는 본문과 같은 페이지 너비 · 같은 왼쪽 선(폼 한 열이면 같은 열)입니다. 띠 안 상위 링크는 둘레 글 색입니다. 숨은 제목(`isHidden` — 불러오는 중)이어도 띠와 상위 링크는 남습니다. 목록 옆 상세(`ListDetailPage`)는 받지 않습니다.
+  - 띠 색 · 여백 · 글 : 그림 비율 · 쌓는 너비는 고르지 않습니다(형이 받지 않음).
+  - 앱이 `kui-allow no-page-skeleton`(띠 안 `Container`) · `kui-allow no-arbitrary-width`(히어로 글 칸 · 그림 칸 퍼센트 너비)로 손수 그리던 전체 폭 띠 · 히어로는 `hero` · `header.band`로 옮기면 됩니다. 앱 색 변수(`--band` 등)로 칠하던 띠 바탕은 걷습니다.
+
+- a363086: 제목(`--kui-t`)보다 큰 글 — 표시 단계 셋을 더했습니다(결정 161 · 빈틈 G5).
+
+  - 토큰 `--kui-display-7` · `--kui-display-8` · `--kui-display-9`와 그 줄 높이 `-lh` · 자간 `-ls`(28/36 · 35/40 · 60/60 — Radix Themes 글 단계 7 · 8 · 9 그대로). 밀도와 상관없는 한 값이고 `tokens.json`의 `display` 묶음에 있습니다.
+  - `PageHead size="display"` · 페이지 틀 `header.size: "display"` — 큰 제목(목록 가운데 제목 · 큰 절 제목). 컨테이너(`Container`) 폭 1024 위 35/40, 아래 28/36 · 굵기 700. 기본 `size="page"`는 그대로입니다.
+  - 쓰는 곳은 닫혀 있습니다 — 히어로 제목 · 배너 표지 글 · 큰 제목뿐. 앱이 표시 단계 토큰 · 클래스를 바로 부르면 조립 린트 `no-raw-font-size`와 `kriedombu-ui check`(덮기 「사」 — 앱 CSS도)가 막습니다.
+
+- f40369b: 상세 · 폼 틀의 옆칸이 내릴 때 자리째 따라옵니다 — `asideSticky`(결정 161 · 빈틈 G7).
+
+  - `DetailPage asideSticky` · `FormPage asideSticky`(두 열 `layout="two"`만 — 한 열 `one`은 옆칸이 본문 다음이라 받지 않습니다. tsc 오류). 따라오는 것은 옆칸 자리 하나입니다 — 옆칸 안에 판이 여럿이어도 한 덩어리로 따라옵니다(Primer PageLayout.Pane `sticky`).
+  - 두 열일 때만 따라옵니다 — 옆칸 320 · 256은 부모 너비 800부터, 반반(`asideWidth="half"` — 상품 상세 구매 칸)은 760부터. 위치는 헤더 아래 `--sec`(compact 24 · regular 32 · roomy 40)입니다. 한 열에서는 옆칸이 본문 아래에 놓이고 따라오지 않습니다.
+  - 옆칸이 쓸 수 있는 높이(`--kui-screen-h` − 헤더 − 위 틈)보다 길면 따라오지 않습니다. `--kui-screen-h`는 화면 아래 고정 막대를 이미 뺀 높이라, 막대가 따라오는 옆칸의 아래(주 버튼)를 덮지 않습니다. 헤더가 얇아지거나 막대가 생기거나 화면 높이가 바뀌면 다시 잽니다. 높이 480 아래 화면은 자바스크립트 전에도 따라오지 않습니다(WCAG C34).
+  - 옆칸 폭은 그대로 `256 | 320 | "half"`입니다.
+
+  **호환되지 않는 변경** — `SummaryPanel`의 `isSticky`를 걷었습니다(따라오는 길을 틀 하나로). 쓰던 곳은 tsc 오류가 납니다. 이렇게 옮깁니다.
+
+  ```tsx
+  // 전
+  <FormPage aside={<SummaryPanel title="결제 금액" isSticky>…</SummaryPanel>}>
+  // 뒤
+  <FormPage asideSticky aside={<SummaryPanel title="결제 금액">…</SummaryPanel>}>
+  ```
+
+  `Split`을 바로 써서 옆칸을 손으로 조립했다면 `DetailPage aside` · `asideSticky`로 옮깁니다. 앱이 옆칸에 손으로 `sticky` · `lg:sticky`를 걸던 우회(`top: calc(var(--kui-header-h) + 2rem)` 같은)는 걷습니다.
+
+- 61adf11: 날짜 글의 꼴을 셋으로 닫고 날짜 + 시각 글을 더했습니다(결정 161 · 빈틈 G9). 런타임 ICU 없이 셈하므로 서버와 브라우저가 같은 글을 냅니다(결정 121).
+
+  - `dateText(value, options?)` · `dateRangeText(from, to, options?)` — `options`(`DateTextOptions`)로 꼴을 고릅니다. 숫자 「2026.10.12」(기본 · 그대로) · `style: "monthDay"` 「10월 12일」 · `style: "long"` 「2026년 10월 12일」. `weekday: true`면 요일을 괄호 앞에 붙여 「10월 12일(월)」. 월일 꼴은 `today`(기준 날)를 주면 다른 해일 때만 연도를 붙여 「2027년 1월 4일」. 숫자 꼴은 요일 · 기준 날을 받지 않습니다(형으로 막음).
+  - 새 함수 `dateTimeText(value, options?)` — 「2026.12.07 오전 9:05」(시각은 `timeText`와 같은 12시간). 시각이 없는 값은 날짜만.
+  - 고침: 글 함수가 시각이 든 ISO(「2026-12-07T00:05:00Z」 · 「…+09:00」 · 「2026-12-07T09:05」)를 빈 글로 내던 것 — 이제 모두 받습니다. 시간대가 붙은 값은 서울 시각(+09:00)으로 바꿉니다. `timeText`도 시각이 든 날짜 값을 받습니다.
+  - 요일 낱말 · 꼴 글은 문구 `ko.date.weekdays` · `monthDay` · `long` · `withWeekday`에 있습니다.
+
+- 629db8e: 조립 린트가 「배치 · 글 부품이 있는데 손으로 같은 일을 하는」 길을 잡습니다(결정 161 ④ — 규칙 아홉 → 열넷). 쓰는 앱에서 새로 빨강이 날 수 있습니다 — 메시지가 바꿀 부품을 가리킵니다. 정말 예외인 자리는 그 줄 위에 「kui-allow 규칙: 이유」(탈출 장부 `kriedombu-ui check`).
+
+  - `no-page-skeleton`이 날 `<h1>`을 잡습니다 — 페이지 제목은 페이지 틀의 `header.title` · `OverviewPage hero.title` · `DocumentPage bar.title`이 그립니다(보이지 않는 제목은 `header.isHidden`).
+  - `no-raw-font-size`가 함수 꼴 글 크기(`text-[clamp(…)]` · `text-[calc(…)]` · `text-[length:min(…)]`) · 날 요소 `style.fontSize` · 날 줄 높이 · 자간(`leading-*` · `tracking-*` · `style.lineHeight` · `style.letterSpacing`)을 잡습니다. 글 크기 단계와 그 짝(`text-(length:--kui-t)` · `leading-(--kui-t-lh)` · `var(--kui-…)`)은 됩니다.
+  - `no-arbitrary-width`가 임의 열 폭 `grid-cols-[…]`을 잡습니다 — 열은 `CardGrid` · `Columns` · `Split` · `SplitPane` · 틀의 옆칸 폭으로.
+  - 새 규칙 다섯:
+    - `no-hand-grid` — 날 요소의 열 수 class(`grid-cols-N`) → 카드 줄은 `CardGrid`, 칸 나눔은 `Columns` · `Split` · `SplitPane`.
+    - `no-hand-sticky` — 날 요소의 `sticky` class · `style.position: "sticky"` → 옆칸은 `DetailPage` · `FormPage` `asideSticky`, 아래 막대는 `StickyBar`, 머리글은 셸 틀.
+    - `no-hand-link` — 날 `<a>` · `next/link` · `AppLink`에 링크 꼴(`text-link` · `underline`) → `TextLink`.
+    - `no-hand-date` — 손으로 셈한 날짜 · 시각 글(`getMonth() + 1` · `get…()` 둘 이상 이어 붙임 · 「`${m}월 ${d}일`」 · `replaceAll("-", ".")`) → `dateText` · `dateRangeText` · `dateTimeText` · `timeText`. 닫은 목록 `HAND_DATE_PATHS`(판 번호 · 개수 글 · 하이픈 공백 같은 비슷한 꼴은 걸지 않음 — `HAND_DATE_CLEAN`).
+    - `no-stat-panel` — 내용 없는 `Panel`의 `title`에 값(「등급 — 플러스」 · 「12건」) → `StatTiles`(글 값 — 빈틈 G8) · `DetailList`.
+  - 렌더 검사(`kriedombu-ui render` · `kriedombu-ui/testing` `checkRender`)에 ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드의 그림 틀 비율이 둘 이상이면 위반(기초 5). 보고에 `photoRatios`(비율 → 카드 수)를 더했습니다.
+
+- 729d12f: 구역 모드가 앱 테마를 따름(빈틈 G12 · 결정 161). `themeToCss(테마, { root, extra })` — `root`(`<html>`에 맞는 겹 하나 · `:root` · `html`로 시작)를 주면 라이트 · 다크 값을 뿌리와 그 아래 구역 두 꼴로 `kriedombu.theme` 층에 내어, 프리셋 테마를 쪽마다 고르는 앱에서도 `Scope mode="dark"` · `"light"`와 거기서 연 창 · 목록 · 토스트가 그 프리셋의 값을 받음. `extra`는 역할 밖 앱 값을 모드마다 같은 블록에. 명령은 `kriedombu-ui theme --root 선택자 --extra 이름=값`. 이름 없는 기본 출력은 그대로. 이름 테마는 조상 다크 꼴에 `:not([data-theme="light"])`를 걸어 다크 쪽 안 `Scope mode="light"`가 라이트로 나옴(고침). 새 색 역할 다섯 — 반전 판 `--inverse` · `--inverse-foreground` · `--inverse-muted` · `--inverse-link` · `--inverse-focus`(라이트에서 짙고 다크에서 옅음 · 글 · 보조 글 · 링크 4.5 · 초점 3 — 굳힌 테마 · 뽑은 테마 모두). `kriedombu-ui check`가 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`에만 적은 규칙)을 빨강 — 탈출 `kui-allow theme-root: 이유`.
+- d71f6f3: 숫자 타일 `StatTiles`의 칸이 짧은 글 값(등급 · 상태)도 받습니다(결정 161 · 빈틈 G8).
+
+  - `StatTile.value`가 `number | string | null`입니다. 글 값(「플러스」 · 「정상」)은 숫자와 같은 값 자리(`--kui-t` 700 · 본문색)에 그리고, 고정폭 숫자는 숫자 칸에만 겁니다(Ant Design Statistic `value: string | number`).
+  - 글 값에는 단위 · 「전체의 n%」 · `formatValue`가 붙지 않습니다. 글 값 칸에 `unit`을 주면 타입 오류입니다 — 「기한 없음」 같은 꼬리 글은 `hint`로 넣습니다.
+  - 긴 글 값은 낱말 사이에서 줄바꿈하고 자르지 않습니다. 빈 글은 「—」입니다. 글 값은 낱말 하나 둘로 씁니다(문장은 `DetailList`).
+  - 숫자 줄 밖 `Panel` 제목에 등급을 넣던 화면은 그 칸을 숫자 줄 안 한 칸으로 옮길 수 있습니다(`{ id: "tier", label: "등급", value: "플러스", hint: "기한 없음" }`).
+
 ## 0.4.1
 
 ### Patch Changes
