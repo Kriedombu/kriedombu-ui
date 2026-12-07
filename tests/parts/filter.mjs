@@ -803,6 +803,16 @@ export default [
           const m = await where()
           t.eq(m.sheet, false, "넓힌 뒤 오른쪽 서랍")
           t.ok(m.right < 0.5, "넓힌 뒤 오른쪽에 붙음")
+          // 놓임이 바뀌어도 여는 단추는 같은 요소 — 닫으면 초점이 그 단추로 돌아감(APG Dialog (Modal) · WCAG 2.4.3)
+          await t.page.keyboard.press("Escape")
+          await drawerGone(t)
+          t.ok(
+            await t.page.evaluate(
+              (sel) => document.activeElement === document.querySelector(sel),
+              pick("dr-auto")
+            ),
+            "놓임이 바뀐 뒤 닫으면 초점이 여는 단추로"
+          )
         },
       "링크 꼴 서랍 — 안의 링크는 서랍을 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
         async (t) => {
