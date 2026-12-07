@@ -117,6 +117,20 @@ export type SecondaryAction =
   | (PrintAction & { tone?: never; isDisabled?: never })
   | (MenuAction & { tone?: never })
 
+/** 계정 메뉴 한 항목(셸 틀의 계정 자리 — 결정 161 G1-4 · 웹 SiteFrame account와 어드민 AdminFrame user가 한 꼴 · Polaris TopBar.UserMenu actions) —
+ *  다른 화면으로(링크 — 「내 계정」 · 「주문 내역」) · 이 자리에서 하는 일(누름 — 「로그아웃」). opener는 메뉴를 연 단추 — 여는 확인 창이 닫히면 초점을 돌려줄 자리.
+ *  글 색 · 꼴은 고르지 않는다(로그아웃도 보통 글 — G2-2) */
+export type UserMenuItem =
+  | { label: string; href: string; onPress?: never }
+  | {
+      label: string
+      onPress: (opener: HTMLElement | null) => void
+      href?: never
+    }
+
+/** 계정 메뉴 묶음 — 묶음 사이에 구분선(G2-4 「두 묶음 — 구분선」 · Polaris UserMenu actions의 섹션 배열) */
+export type UserMenuGroup = readonly UserMenuItem[]
+
 /** 머리 · 행동을 받는 틀의 공통 속성 */
 export type PageHeadSlots = {
   header?: PageHeader

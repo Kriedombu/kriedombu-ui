@@ -360,6 +360,31 @@ import { NavDrawerRow } from "kriedombu-ui"
   />
 </Panel>`,
   ],
+  SiteFrame: [
+    `import { SiteFrame } from "kriedombu-ui"
+
+// 머리글 자리는 데이터로만(결정 161 G1) — 위 띠 · 검색 · 주요 행동 · 계정 메뉴(링크 · 누름 묶음)
+<SiteFrame
+  brand={{ name: "자재몰", href: "/" }}
+  nav={menu}
+  navTitle="자재몰"
+  navWideFrom={768}
+  top={{ label: "사이트 안내", text: "설 연휴에는 배송이 멈춥니다" }}
+  search={{ action: "/products", label: "상품 검색", placeholder: "상품 이름 · 코드" }}
+  action={{ label: "견적 요청", href: "/quote" }}
+  account={{
+    name: user.name,
+    description: user.email,
+    items: [
+      [{ label: "내 계정", href: "/me" }],
+      [{ label: "로그아웃", onPress: () => signOut() }],
+    ],
+  }}
+  footer={{ logo: true, lines: ["자재몰 · 대표 김하나"] }}
+>
+  {children}
+</SiteFrame>`,
+  ],
   NavLocation: [
     `import { NavLocation } from "kriedombu-ui"
 

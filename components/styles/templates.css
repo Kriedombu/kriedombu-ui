@@ -370,11 +370,104 @@
   .kui-site-frame-gap {
     flex: 1 1 0%;
   }
+  /* 셸 높이 — 짧은 쪽에서도 화면 높이(− 위 띠 · 앱의 위 막대 = --kui-top-h)를 채워 바닥글이 화면 아래에(AdminFrame · FocusPage와 같은 식 · 결정 161 G1).
+     위 띠는 이 칸 밖 앞 형제라 붙은 머리글의 칸(이 칸)은 띠를 빼고 시작한다 */
+  .kui-site-frame {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+  }
   .kui-frame-main {
     min-width: 0;
   }
+  .kui-site-frame > .kui-frame-main {
+    flex: 1 0 auto;
+  }
   .kui-site-frame-line {
     margin: 0;
+  }
+
+  /* 머리글 자리(결정 161 G1) — 검색 칸은 칸 1024부터 256(잎 기본 프리셋 w-64 · 판정 그림), 아래는 돋보기 → 위 서랍(G1-2 가).
+     주요 행동은 칸 640부터(G1-3 나) · 모드 · 계정은 navWideFrom부터(그 아래는 서랍) */
+  .kui-site-search {
+    display: inline-flex;
+    flex: 0 1 256px;
+    min-width: 0;
+  }
+  .kui-site-search > * {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kui-site-search-open,
+  .kui-site-action,
+  .kui-site-wide {
+    display: inline-flex;
+    flex: none;
+  }
+  @container kui-shell (width < 1024px) {
+    .kui-site-search,
+    .kui-site-wide[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 1024px) {
+    .kui-site-search-open {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 768px) {
+    .kui-site-wide[data-wide-from="768"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 640px) {
+    .kui-site-action {
+      display: none;
+    }
+  }
+  /* 계정 단추(G1-4 다) — 머리글자 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 이름에) */
+  .kui-site-account {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-width: 0;
+  }
+  .kui-site-account-name {
+    max-width: calc(var(--kui-space-9) * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 바닥글(결정 161 G1-5 다) — 여러 열 링크 → 로고 줄(머리글 로고와 같은 값) → 글 줄. 사이는 --k, 열 사이는 --gut(판정 그림 /gap/g1 footer=groups).
+     열은 최소 160 자동 채움(GOV.UK footer navigation 열 · 좁으면 한 열씩) · 열 제목은 본문 크기 굵게 · 링크는 둘레 글 색 · 혼자 선 링크(누름 24) */
+  .kui-site-frame-foot {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-site-frame-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: var(--kui-k) var(--kui-gut);
+    padding-block-end: var(--kui-k);
+  }
+  .kui-site-frame-group {
+    min-width: 0;
+  }
+  .kui-site-frame-group-title {
+    margin: 0 0 var(--kui-space-2);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-site-frame-group-links {
+    display: grid;
+    gap: var(--kui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   /* 어드민 셸 — 옆 막대는 화면 높이로 위에 붙고, 상단바 높이는 머리글과 같은 식(05 60·70-4) · 층 40(05 70-8) */

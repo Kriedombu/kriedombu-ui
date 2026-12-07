@@ -107,10 +107,11 @@ async function checkMenuDrawer(own, browser, path, seen) {
     if (!(await trigger.count())) return // 셸이 없거나 단추가 없으면 3번 검사가 이미 적는다
     const menu = page.getByRole("dialog").first()
     // 접힌 묶음(옆 막대의 하위 메뉴 — 81 Disclosure)을 모두 펼쳐 링크를 다 보이게 한다
+    //   메뉴 단추(aria-haspopup — 서랍 안 계정 메뉴 · 결정 161 G1)는 펼침 묶음이 아니다: 누르면 팝오버가 서랍을 덮어 링크를 누를 수 없다
     const expand = async () => {
       for (let i = 0; i < 10; i++) {
         const closed = menu
-          .locator('[aria-expanded="false"]')
+          .locator('[aria-expanded="false"]:not([aria-haspopup])')
           .filter({ visible: true })
         if (!(await closed.count())) return
         await closed.first().click()

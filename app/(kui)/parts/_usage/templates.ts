@@ -5,26 +5,35 @@ import type { Usage } from "../usage.ts"
 
 export const TEMPLATES: Record<string, Usage> = {
   "site-frame": {
-    when: "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+    when: "웹(쇼핑몰 · 안내) 셸 — 위 띠(top — Banner strip 자료 · 붙은 헤더 밖이라 내리면 사라짐) · 헤더(로고 · 메뉴 · 검색 · 아이콘 링크 · 모드 · 주요 행동 · 계정 · 드로어) · 본문 · 푸터(여러 열 · 로고 줄 · 글 줄 · 하단 메뉴)을 한 번에. 앱 레이아웃에 하나. 자리는 자료로만 받고(닫힌 꼴 — 결정 161 G1) 순서 · 좁은 폭 옮김은 틀이 정함",
     avoid:
-      "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 손으로 짜지 않음(kui/no-page-skeleton)",
+      "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 손으로 짜지 않음(kui/no-page-skeleton). 헤더에 넣을 요소(검색 칸 · 계정 버튼 · 행동 버튼)를 손으로 그리지 않음 — search · account · action 자료로",
     props: [
-      {
-        name: "brand",
-        of: "SiteFrame",
-        note: "로고 — 이름 · 첫 화면 주소 · 그림",
-      },
       {
         name: "nav",
         of: "SiteFrame",
-        note: "메뉴 — 넓으면 가로 링크, 좁으면 드로어",
+        note: "메뉴 — navWideFrom(768 · 1024 기본)부터 가로 링크, 그 아래는 메뉴 · 모드 · 계정이 드로어로",
       },
       {
-        name: "tools",
+        name: "search",
         of: "SiteFrame",
-        note: "헤더 오른쪽 아이콘 링크 자료(href · label · icon · count) — 요소는 받지 않음",
+        note: "헤더 검색 자료(action 결과 주소 — 질의 없이 · label · placeholder · name) — 칸 1024부터 넓은 칸, 아래는 돋보기 → 위 드로어",
       },
-      { name: "footer", of: "SiteFrame", note: "푸터 줄 · 아래 메뉴" },
+      {
+        name: "action",
+        of: "SiteFrame",
+        note: "주요 행동 하나(label · href — 채운 버튼) — 칸 640부터 헤더, 아래는 드로어 줄. 아이콘 링크는 tools(href · label · icon · count)",
+      },
+      {
+        name: "account",
+        of: "SiteFrame",
+        note: "계정 메뉴(로그인한 때) — name · description · avatar · items(묶음 배열 — 링크 href · 누름 onPress). 이니셜 아바타 + 이름 메뉴 버튼",
+      },
+      {
+        name: "footer",
+        of: "SiteFrame",
+        note: "푸터 — groups(여러 열 · 열 제목 + 링크) · logo(로고 줄) · lines(글 줄) · links(하단 메뉴)",
+      },
     ],
     code: `import { SiteFrame } from "kriedombu-ui"
 
@@ -32,7 +41,20 @@ export const TEMPLATES: Record<string, Usage> = {
   brand={{ name: "자재몰", href: "/" }}
   nav={[{ href: "/products", label: "상품" }]}
   navTitle="자재몰"
-  footer={{ lines: ["상호 · 사업자 정보"] }}
+  search={{ action: "/products", label: "상품 검색" }}
+  action={{ label: "견적 요청", href: "/quote" }}
+  account={{
+    name: "김하나",
+    items: [
+      [{ label: "주문 내역", href: "/me/orders" }],
+      [{ label: "로그아웃", onPress: signOut }],
+    ],
+  }}
+  footer={{
+    groups: [{ title: "고객 지원", links: [{ href: "/help", label: "도움말" }] }],
+    logo: true,
+    lines: ["상호 · 사업자 정보"],
+  }}
 >
   {children}
 </SiteFrame>`,

@@ -12,7 +12,10 @@ export default async function WebLayout({
 }) {
   const me = await getJson<Me>("/me?area=web")
   return (
-    <WebShell review={<ScreensReview me={me.ok ? me.data : null} />}>
+    <WebShell
+      me={me.ok ? me.data : null}
+      review={<ScreensReview me={me.ok ? me.data : null} />}
+    >
       {children}
     </WebShell>
   )

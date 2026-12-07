@@ -3,6 +3,7 @@
 // 결정 161 G3: 아이콘은 컴포넌트 · 메뉴 단추 · 위험 · 꺼짐은 보조 자리만 · 제출은 주 자리만(「더보기」로 접히지 않게) · 인쇄 그림은 틀이 정함
 // 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
 // 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
+// 결정 161 G1: 셸 머리글 · 바닥글 자리는 닫힌 꼴 — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열은 자료만(요소 · 폭 · 꼴 · 문턱 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
   DetailPage,
@@ -321,6 +322,117 @@ export const cases = [
   </DetailPage>,
   // @ts-expect-error 판의 따라옴(isSticky)은 걷음 — 따라오는 길은 틀 asideSticky 하나(G7-8)
   <SummaryPanel key="39" title="결제 금액" isSticky />,
+  // 셸 자리 자료(결정 161 G1) — 검색 · 주요 행동 · 계정(링크 · 누름 묶음) · 위 띠 · 바닥글 여러 열 · 로고 줄 · 메뉴 문턱 768
+  <SiteFrame
+    key="ok-g1"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    navWideFrom={768}
+    search={{ action: "/s", label: "상품 검색", placeholder: "p", name: "q" }}
+    action={{ label: "견적 요청", href: "/quote" }}
+    account={{
+      name: "김하나",
+      description: "구매 담당",
+      avatar: "/me.png",
+      items: [
+        [{ label: "내 계정", href: "/me" }],
+        [{ label: "로그아웃", onPress: (o) => void o }],
+      ],
+    }}
+    top={{
+      label: "사이트 안내",
+      text: "t",
+      shortText: "s",
+      action: { label: "자세히", href: "/a" },
+    }}
+    footer={{
+      lines: ["l"],
+      logo: true,
+      groups: [{ title: "쇼핑", links: [{ href: "/p", label: "상품" }] }],
+    }}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="40"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    // @ts-expect-error 머리글 검색은 자료(action · label) — 검색 칸 요소는 받지 않음(결정 161 G1-1 닫힌 꼴)
+    search={<input />}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="41"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    // @ts-expect-error 주요 행동은 다른 화면으로 가는 링크 하나 — 누름 · 꼴(variant)은 받지 않음(G1-3)
+    action={{ label: "견적 요청", onPress: () => {} }}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="42"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    account={{
+      name: "김하나",
+      // @ts-expect-error 계정 항목은 링크(href)와 누름(onPress) 둘 중 하나 — 함께 쓰지 않음
+      items: [[{ label: "로그아웃", href: "/logout", onPress: () => {} }]],
+    }}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="43"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    // @ts-expect-error 계정 메뉴 항목은 자료 — 요소(메뉴 · 단추)를 받지 않음(G1-4 꼴은 틀이 그림)
+    account={{ name: "김하나", items: [[<i key="m" />]] }}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="44"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    // @ts-expect-error 바닥글 열은 제목 + 링크 자료 — 노드 자리(body)는 없음(G1-5)
+    footer={{ lines: [], body: <i /> }}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="45"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    // @ts-expect-error 위 띠는 Banner strip 자료(label · text) — 요소는 받지 않음(G1-6)
+    top={<div />}
+  >
+    x
+  </SiteFrame>,
+  <SiteFrame
+    key="46"
+    brand={{ name: "b", href: "/" }}
+    nav={[]}
+    navTitle="메뉴"
+    footer={{ lines: [] }}
+    // @ts-expect-error 메뉴 문턱은 768 · 1024 열거형만 — 다른 숫자는 받지 않음
+    navWideFrom={900}
+  >
+    x
+  </SiteFrame>,
   // @ts-expect-error 셸 없는 틀도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x

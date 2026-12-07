@@ -1478,7 +1478,7 @@
       "id": "site-frame",
       "name": "SiteFrame",
       "import": "import { SiteFrame } from \"kriedombu-ui\"",
-      "summary": "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+      "summary": "웹(쇼핑몰 · 안내) 셸 — 위 띠(top — Banner strip 자료 · 붙은 헤더 밖이라 내리면 사라짐) · 헤더(로고 · 메뉴 · 검색 · 아이콘 링크 · 모드 · 주요 행동 · 계정 · 드로어) · 본문 · 푸터(여러 열 · 로고 줄 · 글 줄 · 하단 메뉴)을 한 번에. 앱 레이아웃에 하나. 자리는 자료로만 받고(닫힌 꼴 — 결정 161 G1) 순서 · 좁은 폭 옮김은 틀이 정함",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/SiteFrame.json"
     },

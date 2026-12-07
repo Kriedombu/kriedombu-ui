@@ -207,7 +207,7 @@ export const TEMPLATE_PICK: readonly {
   {
     name: "SiteFrame",
     kind: "셸",
-    when: "손님이 보는 웹 화면의 셸입니다. 헤더(로고 · 메뉴 · 도구) → 본문 → 푸터 순서입니다.",
+    when: "손님이 보는 웹 화면의 셸입니다. 위 띠 → 헤더(로고 · 메뉴 · 검색 · 도구 · 주요 행동 · 계정) → 본문 → 푸터(여러 열 · 로고 줄 · 글 줄) 순서이고, 자리는 데이터로만 받습니다.",
     not: "어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame)",
     golden: "/golden/list-page",
     file: "dist/golden/site-frame.tsx",

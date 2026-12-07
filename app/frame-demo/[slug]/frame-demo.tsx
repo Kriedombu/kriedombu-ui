@@ -1,6 +1,7 @@
 "use client"
 
 // 셸 틀 셋의 견본 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 틀 하나(OverviewPage · FocusPage)
+// ?shell= — 웹 셸 자리(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문)
 // ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 틀(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
 //   StickyBar(bar) · 앱 막대 + 저장 막대(two — 쌓음). 짧은 쪽이 막대 높이만큼 헛 스크롤되거나 칸 아래 끝이 막대에 가리면 빨강
 import { useRef } from "react"
@@ -215,8 +216,65 @@ function SiteBody({ q }: { q: FrameQuery }) {
   return <Body title="웹 셸 틀" />
 }
 
+/** 웹 셸 자리(결정 161 G1) — 판정한 자리 모두. 로그아웃은 누름(onPress — 견본은 주소만 바꿈) */
+const SITE_ALL = {
+  search: {
+    action: HERE("site-frame"),
+    label: "상품 검색",
+    placeholder: "상품 이름 · 코드",
+  },
+  action: { label: "견적 요청", href: HERE("site-frame", "?at=quote") },
+  top: {
+    label: "사이트 안내",
+    text: "체험판입니다 — 주문은 실제로 접수되지 않습니다",
+    shortText: "체험판 — 주문은 접수되지 않습니다",
+    action: { label: "자세히", href: HERE("site-frame", "?at=trial") },
+  },
+} as const
+
+function siteAccount() {
+  return {
+    name: "김담당",
+    description: "견본 상점 구매 담당",
+    items: [
+      [
+        { label: "내 계정", href: HERE("site-frame", "?at=me") },
+        { label: "주문 내역", href: HERE("site-frame", "?at=orders") },
+      ],
+      [
+        {
+          label: "로그아웃",
+          onPress: () => history.replaceState(null, "", "?at=logout"),
+        },
+      ],
+    ],
+  }
+}
+
+/** 길게 — 내리면 위 띠가 사라지고 머리글이 붙는지(G1-6) */
+function LongBody() {
+  return (
+    <OverviewPage
+      width="full"
+      header={{ title: "웹 셸 틀", description: "본문을 길게 둔 견본입니다" }}
+    >
+      {Array.from({ length: 8 }, (_, i) => (
+        <Panel
+          key={i}
+          title={`판 ${i + 1}`}
+          headingLevel={2}
+          data-testid={i ? undefined : "body-panel"}
+        >
+          <p>틀은 영역과 그 순서만 정합니다.</p>
+        </Panel>
+      ))}
+    </OverviewPage>
+  )
+}
+
 export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
-  if (slug === "site-frame")
+  if (slug === "site-frame") {
+    const all = q.shell !== "bare"
     return (
       <NextNavLocation>
         <SiteFrame
@@ -236,17 +294,41 @@ export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
               count: 3,
             },
           ]}
+          {...(all && { ...SITE_ALL, account: siteAccount() })}
           footer={{
             lines: ["견본 상점", "사업자 정보 견본 줄"],
             links: [
               { href: HERE("site-frame", "?at=terms"), label: "이용약관" },
             ],
+            ...(all && {
+              logo: true,
+              groups: [
+                {
+                  title: "쇼핑",
+                  links: [
+                    { href: HERE("site-frame"), label: "상품" },
+                    {
+                      href: HERE("site-frame", "?at=quote"),
+                      label: "견적 요청",
+                    },
+                  ],
+                },
+                {
+                  title: "고객 지원",
+                  links: [
+                    { href: HERE("site-frame", "?at=help"), label: "도움말" },
+                    { href: HERE("site-frame", "?at=ask"), label: "문의" },
+                  ],
+                },
+              ],
+            }),
           }}
         >
-          <SiteBody q={q} />
+          {q.shell === "long" ? <LongBody /> : <SiteBody q={q} />}
         </SiteFrame>
       </NextNavLocation>
     )
+  }
   if (slug === "admin-frame")
     return (
       <NextNavLocation>

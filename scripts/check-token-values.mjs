@@ -97,6 +97,13 @@ const ALLOW = [
     "W2 판정 7 「81 로고 줄과 같은 값」 — 81 옆 메뉴 고정 크기 14/20(위 줄)과 같은 값. 결정 127 탈출(견본 셸 상표 글 14px)을 D10 ④ 틀 SiteFrame으로 옮김",
   ],
   [
+    "웹 셸 틀(SiteFrame) 머리글 검색 칸 256 · 바닥글 열 최소 160",
+    /^\.kui-site-(search|frame-groups)$/,
+    /^(flex|grid-template-columns)$/,
+    /^(256|160)px$/,
+    "결정 161 G1-2 · G1-5 판정 그림(/gap/g1 — 검색 칸 16rem = 잎 기본 프리셋 header-search w-64 · 바닥글 여러 열 minmax(10rem, 1fr) = GOV.UK footer navigation 열)",
+  ],
+  [
     "바로가기 세로(78 목차) 지금 띠 2",
     /\.kui-anchor-nav\[data-orientation="vertical"\]/,
     /^(box-shadow|border-inline-start)$/,

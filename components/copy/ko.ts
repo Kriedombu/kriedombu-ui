@@ -588,6 +588,8 @@ export const ko = {
   },
   footer: { label: "하단 메뉴" },
   userMenu: "사용자 메뉴",
+  /** 계정 메뉴 단추의 접근 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 틀 계정 자리 결정 161 G1-4) */
+  userMenuFor: (name: string) => `사용자 메뉴: ${name}`,
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },
   codeBlock: {

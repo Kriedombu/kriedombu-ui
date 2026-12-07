@@ -98,6 +98,7 @@ export const copy = {
     webDrawerTitle: "크리돔부 자재몰",
     cart: "장바구니",
     quote: "견적함",
+    logout: "로그아웃",
     footerName: "크리돔부 자재몰",
     footerInfo: "견본 사업자 정보입니다. 실제 회사가 아닙니다.",
     footerLinks: [

@@ -14,8 +14,14 @@ export { OverviewPage, type OverviewPageProps } from "./OverviewPage.tsx"
 export { PlainFrame, type PlainFrameProps } from "./PlainFrame.tsx"
 export {
   SiteFrame,
+  type SiteFrameAccount,
+  type SiteFrameAction,
+  type SiteFrameFooter,
+  type SiteFrameFooterGroup,
   type SiteFrameProps,
+  type SiteFrameSearch,
   type SiteFrameTool,
+  type SiteFrameTop,
 } from "./SiteFrame.tsx"
 export type {
   HeroAction,
@@ -32,4 +38,6 @@ export type {
   PrintAction,
   SecondaryAction,
   SubmitAction,
+  UserMenuGroup,
+  UserMenuItem,
 } from "./types.ts"

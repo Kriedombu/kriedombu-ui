@@ -1,14 +1,17 @@
 "use client"
 
-// 웹 셸 — 패키지 틀 SiteFrame(80 + 본문 + 82 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 아이콘 링크 · 바닥글 글뿐
+// 웹 셸 — 패키지 틀 SiteFrame(80 + 본문 + 82 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 아이콘 링크 · 계정 · 바닥글 글뿐(자료 — 결정 161 G1)
+// 계정(로그인한 사람)은 머리글자 + 이름 메뉴 단추 — 견본에는 세션이 없어 로그아웃은 로그인 화면으로 옮기기만 한다
 // 지금 위치는 NextNavLocation이 Next 이동을 따라 넘긴다. 셸만 화면 폭(768 · 1024)으로 바뀐다(Shell 칸으로 잼)
 import type { ReactNode } from "react"
+import { useRouter } from "next/navigation"
 import { ShoppingCart } from "lucide-react"
 import { SiteFrame } from "kriedombu-ui"
 import { NextNavLocation, ScrollTop } from "kriedombu-ui/next"
 import { BackForwardRefresh } from "kriedombu-ui/app/next"
 
 import { copy } from "@/lib/screens/copy"
+import type { Me } from "@/lib/screens/types"
 
 import { LogoRing } from "./logo-ring"
 
@@ -16,11 +19,15 @@ const NAV = copy.shell.webNav.map((n) => ({ ...n }))
 
 export function WebShell({
   review,
+  me,
   children,
 }: {
   review?: ReactNode
+  /** 로그인한 사람 — 있으면 머리글 계정 메뉴 */
+  me?: Me | null
   children: ReactNode
 }) {
+  const router = useRouter()
   return (
     <NextNavLocation>
       {review}
@@ -43,9 +50,26 @@ export function WebShell({
             icon: <ShoppingCart />,
           },
         ]}
+        account={
+          me
+            ? {
+                name: me.name,
+                description: me.email,
+                items: [
+                  [
+                    {
+                      label: copy.shell.logout,
+                      onPress: () => router.push("/screens/login"),
+                    },
+                  ],
+                ],
+              }
+            : undefined
+        }
         footer={{
           lines: [copy.shell.footerName, copy.shell.footerInfo],
           links: copy.shell.footerLinks,
+          logo: true,
         }}
       >
         <ScrollTop />

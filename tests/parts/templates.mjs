@@ -495,6 +495,315 @@ const siteFrame = {
   },
 }
 
+// ── 셸 자리(결정 161 G1) — 셸 틀 견본(/frame-demo/site-frame)을 쪽으로 열어 잰다(iframe 없이 — 폭을 바꿔 칸 질의를 본다) ──
+const SF = {
+  brand: '[data-slot="site-brand"]',
+  nav: '[data-slot="nav-links"]',
+  search: '[data-slot="site-search"]',
+  searchOpen: '[data-slot="site-search-open"]',
+  tool: '[data-slot="header-icon-link"]',
+  theme: '[data-slot="site-theme"]',
+  action: '[data-slot="site-action"]',
+  account: '[data-slot="site-header"] [data-slot="site-account"]',
+  drawerOpen: '[data-slot="site-header"] [data-nav-trigger]',
+}
+/** 머리글 안 자리마다 보이면 왼쪽 끝(보이지 않으면 null) */
+const slotsAt = (t) =>
+  t.page.evaluate((m) => {
+    const out = {}
+    for (const [k, sel] of Object.entries(m)) {
+      const el = document.querySelector(sel)
+      const r = el?.getBoundingClientRect()
+      out[k] =
+        el && el.getClientRects().length && r.width > 0 ? Math.round(r.x) : null
+    }
+    return out
+  }, SF)
+/** 서랍(메뉴) 아래 묶음 — 줄마다 [자리 이름, 글] */
+const drawerRows = (t) =>
+  t.page
+    .locator('[data-slot="drawer"] .kui-nav-rows')
+    .last()
+    .evaluate((box) =>
+      [...box.children].map((c) => [
+        c.getAttribute("data-slot") ??
+          c.querySelector("[data-slot]")?.getAttribute("data-slot"),
+        c.textContent.trim(),
+      ])
+    )
+/** 메뉴 서랍을 열고 다 나타날 때까지 */
+const openNavDrawer = async (t) => {
+  await hydrated(t, SF.drawerOpen)
+  await t.page.locator(SF.drawerOpen).click()
+  await shownSlot(t, "drawer")
+}
+
+const siteSlots = {
+  slug: "site-frame",
+  path: "/frame-demo/site-frame",
+  tests: {
+    "site-frame 머리글 자리 순서(결정 161 G1-1) — 로고 → 메뉴 → 검색 → 아이콘 링크 → 모드 → 주요 행동 → 계정 · 1280 · 1024 서랍 단추 없음 · 가로 넘침 0":
+      async (t) => {
+        for (const width of [1280, 1024]) {
+          await t.page.setViewportSize({ width, height: 800 })
+          await t.open()
+          const at = await slotsAt(t)
+          const order = [
+            "brand",
+            "nav",
+            "search",
+            "tool",
+            "theme",
+            "action",
+            "account",
+          ]
+          for (const k of order) t.ok(at[k] != null, `${width} ${k} 보임`)
+          for (let i = 1; i < order.length; i++)
+            t.ok(
+              at[order[i - 1]] < at[order[i]],
+              `${width} ${order[i - 1]} → ${order[i]}`
+            )
+          t.eq(at.searchOpen, null, `${width} 돋보기 단추 없음`)
+          t.eq(at.drawerOpen, null, `${width} 서랍 단추 없음`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+    "site-frame 좁은 폭 옮김(결정 161 G1-2 · 3) — 1023 검색은 돋보기 · 메뉴 · 모드 · 계정은 서랍 · 800 주요 행동은 머리글(서랍 줄 없음) · 639 · 360 주요 행동은 서랍 줄 · 넘침 0":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1023, height: 800 })
+        await t.open()
+        let at = await slotsAt(t)
+        t.eq(at.search, null, "1023 검색 칸 숨음")
+        t.ok(at.searchOpen != null, "1023 돋보기 단추")
+        t.eq(
+          [at.nav, at.theme, at.account],
+          [null, null, null],
+          "1023 메뉴 · 모드 · 계정 숨음"
+        )
+        t.ok(
+          at.action != null && at.drawerOpen != null,
+          "1023 주요 행동 · 서랍 단추"
+        )
+        await t.page.setViewportSize({ width: 800, height: 800 })
+        await t.open()
+        at = await slotsAt(t)
+        t.ok(at.action != null, "800 주요 행동 머리글")
+        await openNavDrawer(t)
+        t.eq(
+          (await drawerRows(t)).map((r) => r[0]),
+          ["site-account", "theme-toggle"],
+          "800 서랍 아래 묶음 — 계정 · 모드(주요 행동은 머리글에 있어 없음)"
+        )
+        for (const width of [639, 360]) {
+          await t.page.setViewportSize({ width, height: 800 })
+          await t.open()
+          at = await slotsAt(t)
+          t.eq(at.action, null, `${width} 주요 행동 머리글에서 숨음`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+          await openNavDrawer(t)
+          const rows = await drawerRows(t)
+          t.eq(
+            rows.map((r) => r[0]),
+            ["site-action-row", "site-account", "theme-toggle"],
+            `${width} 서랍 아래 묶음 — 주요 행동 · 계정 · 모드`
+          )
+          t.eq(rows[0][1], "견적 요청", `${width} 주요 행동 줄 글`)
+        }
+      },
+    "site-frame 검색 돋보기 → 위 서랍(결정 161 G1-2) — 360 단추 이름 = 검색 이름 · 위 끝 화면 폭 · 칸에 초점 · 보내면 서랍이 닫히고 결과 주소 q · Esc는 단추로":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        await hydrated(t, SF.searchOpen)
+        t.eq((await named(t, SF.searchOpen)).name, "상품 검색", "단추 이름")
+        await t.page.locator(SF.searchOpen).click()
+        await shownSlot(t, "drawer")
+        const d = await t.box('[data-slot="drawer"]')
+        t.near(d.y, 0, 0.5, "위 끝")
+        t.near(d.w, 360, 0.5, "화면 폭")
+        const form = t.page.locator('[data-slot="drawer"] [role="search"]')
+        t.eq(
+          await form.getAttribute("aria-label"),
+          "상품 검색",
+          "검색 구역 이름"
+        )
+        await t.page.waitForFunction(
+          () =>
+            document.activeElement?.closest(
+              '[data-slot="drawer"] [role="search"]'
+            ) != null
+        )
+        await t.type("담요")
+        await t.page.keyboard.press("Enter")
+        await t.page.waitForURL(/[?&]q=%EB%8B%B4%EC%9A%94/)
+        await gone(t, "drawer")
+        t.eq(await form.count(), 0, "보내면 서랍 닫힘")
+        await t.page.locator(SF.searchOpen).click()
+        await shownSlot(t, "drawer")
+        await t.page.keyboard.press("Escape")
+        await gone(t, "drawer")
+        await focusIs(t, "site-search-open", "Esc 뒤 초점")
+      },
+    "site-frame 계정 메뉴(결정 161 G1-4) — 1280 머리글자 32 + 이름 · 이름 「사용자 메뉴: 김담당」 · Enter로 열면 첫 항목 · 두 묶음 · Esc는 단추로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        await hydrated(t, SF.account)
+        const btn = t.page.locator(SF.account)
+        t.eq(
+          (await named(t, SF.account)).name,
+          "사용자 메뉴: 김담당",
+          "단추 이름"
+        )
+        t.eq(
+          await btn.locator('[data-slot="avatar"]').evaluate((e) => {
+            const r = e.getBoundingClientRect()
+            return [r.width, r.height, e.textContent.trim()]
+          }),
+          [32, 32, "김"],
+          "머리글자 32"
+        )
+        t.eq(
+          await btn.locator(".kui-site-account-name").textContent(),
+          "김담당",
+          "이름 글"
+        )
+        await btn.focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        t.eq(
+          (await menuItems(t)).map((i) => i[0]),
+          ["내 계정", "주문 내역", "로그아웃"],
+          "항목"
+        )
+        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 묶음(구분선)")
+        t.eq(await activeText(t), "내 계정", "첫 항목 초점")
+        await t.page.keyboard.press("Escape")
+        await menuClosed(t)
+        await focusIs(t, "site-account", "Esc 뒤 초점")
+        await btn.click()
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        await t.page
+          .locator(`${MENU} [role^="menuitem"]`, { hasText: "로그아웃" })
+          .click()
+        await menuClosed(t)
+        await t.page.waitForFunction(() =>
+          location.search.includes("at=logout")
+        )
+        t.ok(true, "로그아웃 누름")
+      },
+    "site-frame 머리글 위 띠(결정 161 G1-6) — 붙은 머리글 밖 위(note · 머리글 앞) · --kui-top-h = 띠 높이 · 내리면 띠는 사라지고 머리글은 화면 위에 붙음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 700 })
+        await t.open({ shell: "long" })
+        const top = await t.page.evaluate(() => {
+          const note = document.querySelector('[data-slot="site-top"]')
+          const head = document.querySelector('[data-slot="site-header"]')
+          const box = note.closest('[data-slot="banner"]')
+          const probe = document.createElement("div")
+          probe.style.cssText = "position:absolute;height:var(--kui-top-h)"
+          document.body.append(probe)
+          const topH = probe.offsetHeight
+          probe.remove()
+          return {
+            role: note.getAttribute("role"),
+            inHeader: !!note.closest("header"),
+            before: !!(
+              box.compareDocumentPosition(head) &
+              Node.DOCUMENT_POSITION_FOLLOWING
+            ),
+            h: box.getBoundingClientRect().height,
+            headY: head.getBoundingClientRect().y,
+            topH,
+          }
+        })
+        t.eq(top.role, "note", "띠 note")
+        t.eq(top.inHeader, false, "머리글 밖")
+        t.eq(top.before, true, "머리글 앞")
+        t.ok(top.h > 0, "띠 높이")
+        t.near(top.headY, top.h, 0.5, "머리글은 띠 아래에서 시작")
+        t.near(top.topH, top.h, 0.5, "--kui-top-h = 띠 높이")
+        await t.scrolledTo(600, { scrolled: true })
+        const after = await t.page.evaluate(() => ({
+          strip: document
+            .querySelector('[data-slot="site-top"]')
+            .closest('[data-slot="banner"]')
+            .getBoundingClientRect().bottom,
+          head: document
+            .querySelector('[data-slot="site-header"]')
+            .getBoundingClientRect().y,
+        }))
+        t.ok(after.strip <= 0, `띠가 화면 위로 사라짐(${after.strip})`)
+        t.near(after.head, 0, 0.5, "머리글은 화면 위에 붙음")
+      },
+    "site-frame 바닥글(결정 161 G1-5) — 여러 열 → 로고 줄 → 글 줄 → 하단 메뉴 · 열 제목 h2 · 1280 열 나란히 · 360 한 열 · 짧은 쪽은 셸이 화면을 채워 바닥글이 화면 아래":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const f = await t.page.evaluate(() => {
+            const foot = document.querySelector('[data-slot="site-footer"]')
+            const y = (sel) => foot.querySelector(sel).getBoundingClientRect().y
+            return {
+              order: [
+                y('[data-slot="site-footer-groups"]'),
+                y('[data-slot="site-footer-brand"]'),
+                y(".kui-site-frame-line"),
+                y(".kui-site-footer-nav"),
+              ],
+              heads: [...foot.querySelectorAll("h2")].map((h) =>
+                h.textContent.trim()
+              ),
+              groups: [...foot.querySelectorAll(".kui-site-frame-group")].map(
+                (g) => g.getBoundingClientRect().y
+              ),
+              bottom: foot.getBoundingClientRect().bottom,
+              doc: document.documentElement.scrollHeight,
+              vh: innerHeight,
+            }
+          })
+          for (let i = 1; i < f.order.length; i++)
+            t.ok(f.order[i - 1] < f.order[i], `${width} 바닥글 차례 ${i}`)
+          t.eq(f.heads, ["쇼핑", "고객 지원"], `${width} 열 제목 h2`)
+          if (width === 1280) {
+            t.near(f.groups[0], f.groups[1], 0.5, "1280 열 나란히")
+            t.eq(f.doc, f.vh, "1280 짧은 쪽 — 스크롤 없음")
+            t.near(f.bottom, f.vh, 0.5, "1280 바닥글 아래 끝 = 화면 아래")
+          } else t.ok(f.groups[1] > f.groups[0], "360 한 열씩")
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+    "site-frame 새 자리 없이(shell=bare · 결정 161 G1) — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열 · 로고 줄 없음 · 360 서랍 아래 묶음은 모드 줄만":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open({ shell: "bare" })
+        t.eq(
+          await t.page.evaluate(() =>
+            [
+              "site-search",
+              "site-search-open",
+              "site-action",
+              "site-account",
+              "site-top",
+              "site-footer-groups",
+              "site-footer-brand",
+            ].map((s) => document.querySelectorAll(`[data-slot="${s}"]`).length)
+          ),
+          [0, 0, 0, 0, 0, 0, 0],
+          "새 자리 없음"
+        )
+        await openNavDrawer(t)
+        t.eq(
+          (await drawerRows(t)).map((r) => r[0]),
+          ["theme-toggle"],
+          "서랍 아래 묶음"
+        )
+      },
+  },
+}
+
 const adminFrame = {
   slug: "admin-frame",
   tests: {
@@ -1478,6 +1787,7 @@ const bandInFrame = {
 
 export default [
   siteFrame,
+  siteSlots,
   adminFrame,
   plainFrame,
   listPage,

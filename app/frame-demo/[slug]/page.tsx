@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import { FrameDemo } from "./frame-demo"
 import {
   FRAME_BODIES,
+  FRAME_SHELLS,
   FRAME_SLUGS,
   type FrameQuery,
   type FrameSlug,
@@ -32,6 +33,7 @@ export default async function FrameDemoPage({ params, searchParams }: Props) {
   const q: FrameQuery = {
     bottom: (["bar", "two"] as const).find((v) => v === one("bottom")),
     body: FRAME_BODIES.find((v) => v === one("body")),
+    shell: FRAME_SHELLS.find((v) => v === one("shell")),
   }
   return <FrameDemo slug={slug as FrameSlug} q={q} />
 }
