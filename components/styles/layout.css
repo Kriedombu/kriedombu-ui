@@ -280,6 +280,16 @@
   /* Split filter — 화면1 왼쪽 필터 칸(70 화면1 · W2 판정 3-3). 쪽 본문 자리(위아래 --sec)를 칸마다 가져 왼쪽 칸이 머리글 아래부터 바닥글 위까지 선다.
      부모 760부터 208 + 사이 32, 사이 가운데에 1px separator 세로선(머리글 아래 선과 같은 색 · 위로 그 선과 만남). 760 아래는 왼쪽 칸을 숨긴다(필터는 36 서랍).
      선은 자리를 차지하지 않게 칸의 ::after 테두리로 — 강제 색에서도 남는다 */
+  /* 필터 칸 상자는 이름 kui-filter의 칸 질의도 연다 — 안의 FilterToggle(서랍 단추 자리)이 칸과 같은 잣대(이 상자 760)로 보이고 숨는다(결정 162 G23-1).
+     목록 틀(ListPage filter)도 이 상자를 쓴다 */
+  .kui-grid-box[data-layout="filter"] {
+    container-name: kui kui-filter;
+  }
+  @container kui-filter (min-width: 760px) {
+    .kui-filter-toggle {
+      display: none;
+    }
+  }
   .kui-split[data-layout="filter"] {
     gap: 0;
   }

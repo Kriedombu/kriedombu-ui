@@ -768,6 +768,42 @@ export default [
           "아래 단추"
         )
       },
+      "결정 162 G23-2 · 3 placement=auto — 화면 768 위 오른쪽 서랍 · 아래 아래 시트(한 벌) · 열린 채 문턱을 넘으면 닫지 않고 놓임만 바뀜":
+        async (t) => {
+          const where = () =>
+            t.page.evaluate((dlg) => {
+              const d = document.querySelector(dlg)
+              const r = d.getBoundingClientRect()
+              return {
+                sheet: !!d.querySelector('[data-slot="bottom-sheet"]'),
+                right: Math.abs(r.right - innerWidth),
+                bottom: Math.abs(r.bottom - innerHeight),
+                x: r.x,
+              }
+            }, DLG)
+          for (const [w, sheet] of [
+            [768, false],
+            [767, true],
+          ]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            await openDrawer(t, "dr-auto")
+            const m = await where()
+            t.eq(m.sheet, sheet, `${w} 아래 시트`)
+            if (sheet) t.ok(m.bottom < 0.5, `${w} 아래에 붙음`)
+            else t.ok(m.right < 0.5 && m.x > 0, `${w} 오른쪽 서랍`)
+            await t.page.keyboard.press("Escape")
+            await drawerGone(t)
+          }
+          // 열린 채 767 → 1024: 닫히지 않고 오른쪽 서랍으로
+          await openDrawer(t, "dr-auto")
+          await t.page.setViewportSize({ width: 1024, height: 800 })
+          await t.page.locator(DLG).waitFor({ state: "visible" })
+          await settle(t)
+          const m = await where()
+          t.eq(m.sheet, false, "넓힌 뒤 오른쪽 서랍")
+          t.ok(m.right < 0.5, "넓힌 뒤 오른쪽에 붙음")
+        },
       "링크 꼴 서랍 — 안의 링크는 서랍을 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
         async (t) => {
           // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다

@@ -755,6 +755,27 @@ const grid = {
           t.eq(m.wide.line.right, "-16px", `${d} 사이 가운데`)
         }
       },
+    "결정 162 G23-1 FilterToggle — 필터 칸 상자 759(칸 숨음)에서만 보이고 760(칸 보임)에서 숨음 · 화면 폭과 상관없음":
+      async (t) => {
+        for (const vw of [1280, 900]) {
+          await t.page.setViewportSize({ width: vw, height: 800 })
+          await t.open()
+          const m = await t.page.evaluate(() =>
+            ["759", "760"].map((w) => {
+              const box = document.querySelector(`[data-testid="ft-${w}"]`)
+              const cell = document.querySelector(
+                `[data-testid="filter-${w}"] .kui-split-cell`
+              )
+              return [
+                getComputedStyle(box).display !== "none",
+                getComputedStyle(cell).display !== "none",
+              ]
+            })
+          )
+          t.eq(m[0], [true, false], `${vw} 759 단추 보임 · 칸 숨음`)
+          t.eq(m[1], [false, true], `${vw} 760 단추 숨음 · 칸 보임`)
+        }
+      },
     "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 폭으로 한 열":
       async (t) => {
         await t.open()

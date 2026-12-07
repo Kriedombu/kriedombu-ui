@@ -196,6 +196,11 @@ export const CHOICE: Record<string, Usage> = {
         of: "FilterDrawer",
         note: "적용된 조건 수 — 드로어 여는 버튼에 보임",
       },
+      {
+        name: "placement",
+        of: "FilterDrawer",
+        note: "right(기본) · left · bottom(bottom sheet) · auto(화면 768 아래 bottom sheet · 위 오른쪽 — 한 벌로). 왼쪽 필터 칸 옆이면 FilterToggle 안에 둠",
+      },
     ],
     code: `import { FilterBar, FilterPick, SortMenu } from "kriedombu-ui"
 

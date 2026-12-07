@@ -28,7 +28,7 @@
       "defaultValue": {
         "value": "\"aside\""
       },
-      "description": "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸"
+      "description": "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)"
     },
     "asideWidth": {
       "required": false,
@@ -62,7 +62,7 @@
     {
       "id": "split--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n</Split>"
+      "snippet": "import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <Stack gap=\"item\">\n    <FilterToggle>\n      <FilterDrawer placement=\"auto\">{filters}</FilterDrawer>\n    </FilterToggle>\n    <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n  </Stack>\n</Split>"
     },
     {
       "id": "split--2",

@@ -185,6 +185,19 @@ import { CountBadgeAnchor, IconButton } from "kriedombu-ui"
   }
 />`,
   ],
+  FilterToggle: [
+    `import { FilterDrawer, FilterPanel, FilterToggle, Row, SearchField } from "kriedombu-ui"
+
+// 검색 줄 끝 — 필터 칸이 숨는 폭에서만 단추가 보이고, 서랍은 링크 꼴(주소가 조건)
+<Row justify="between">
+  <SearchField label="상품 검색" name="q" />
+  <FilterToggle>
+    <FilterDrawer placement="auto" count={filterCount} resetHref={PATH}>
+      <FilterPanel groups={groups} />
+    </FilterDrawer>
+  </FilterToggle>
+</Row>`,
+  ],
   InputGroup: [
     `import { InputGroup } from "kriedombu-ui"
 

@@ -84,7 +84,7 @@
     {
       "id": "card-grid--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n</Split>"
+      "snippet": "import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <Stack gap=\"item\">\n    <FilterToggle>\n      <FilterDrawer placement=\"auto\">{filters}</FilterDrawer>\n    </FilterToggle>\n    <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n  </Stack>\n</Split>"
     },
     {
       "id": "card-grid--2",

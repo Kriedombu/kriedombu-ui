@@ -124,7 +124,7 @@ export function Columns({
 }
 
 export type SplitProps = DomProps & {
-  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 서랍) */
+  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 FilterToggle 안 서랍) */
   layout?: "aside" | "half" | "filter"
   /** 옆칸 폭 */
   asideWidth?: 256 | 320
@@ -158,6 +158,21 @@ export function Split({
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+export type FilterToggleProps = DomProps & {
+  /** 필터 서랍 단추(36 FilterDrawer — 놓임은 placement="auto"로 화면 폭에 맞춤) */
+  children: ReactNode
+}
+
+/** 왼쪽 필터 칸(Split filter · ListPage filter)이 숨는 폭(그 칸 상자 760 아래)에서만 보이는 자리 — 필터 서랍 단추를 담는다.
+ *  칸과 단추가 같은 잣대(Split filter 상자의 칸 질의 kui-filter) 하나로 바뀌어 둘이 함께 보이거나 함께 사라지지 않는다(결정 162 G23-1 · Primer PageLayout.Pane hidden) */
+export function FilterToggle({ children, ...rest }: FilterToggleProps) {
+  return (
+    <div {...domProps(rest, "filter-toggle")} className="kui-filter-toggle">
+      {children}
     </div>
   )
 }

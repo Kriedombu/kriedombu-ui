@@ -141,7 +141,7 @@ function StateDrawer({
   hasReset = true,
 }: {
   id: string
-  placement?: "right" | "left" | "bottom"
+  placement?: "right" | "left" | "bottom" | "auto"
   hasReset?: boolean
 }) {
   const [on, setOn] = useState<string[]>([])
@@ -394,12 +394,13 @@ export default function FilterDemo() {
       </Section>
       <Section
         id="drawer"
-        title="필터 드로어 — 오른쪽 · 왼쪽 · 아래 · 링크 방식"
+        title="필터 드로어 — 오른쪽 · 왼쪽 · 아래 · 화면 폭(auto — 768 아래 bottom sheet · 위 오른쪽) · 링크 방식"
       >
         <div className="demo-col">
           <StateDrawer id="dr" />
           <StateDrawer id="dr-left" placement="left" hasReset={false} />
           <StateDrawer id="dr-bottom" placement="bottom" />
+          <StateDrawer id="dr-auto" placement="auto" />
           <LinkDrawer />
           <Scope density="roomy">
             <StateDrawer id="dr-roomy" />

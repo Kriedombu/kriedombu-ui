@@ -1,7 +1,9 @@
 import {
+  Button,
   CardGrid,
   Columns,
   Container,
+  FilterToggle,
   LinkCard,
   Photo,
   ProductCard,
@@ -237,7 +239,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split-filter"
-        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3)"
+        title="Split filter — 왼쪽 필터 열 208 + 32 · 열 오른쪽 세로선 · 759는 왼쪽 열 숨김(W2 판정 3-3) · 드로어 버튼 자리 FilterToggle은 그 폭에서만(결정 162 G23-1)"
       >
         <Wide label="왼쪽 필터 칸">
           {[759, 760].map((w) => (
@@ -245,6 +247,9 @@ export default function GridDemo() {
               <Split layout="filter" data-testid={`filter-${w}`}>
                 <Card n={1} />
                 <div style={{ minHeight: 160 }}>
+                  <FilterToggle data-testid={`ft-${w}`}>
+                    <Button variant="outline">필터</Button>
+                  </FilterToggle>
                   <Card n={2} />
                 </div>
               </Split>

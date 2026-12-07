@@ -826,6 +826,14 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/FilterPick.json"
     },
+    "filter-toggle": {
+      "id": "filter-toggle",
+      "name": "FilterToggle",
+      "import": "import { FilterToggle } from \"kriedombu-ui\"",
+      "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/FilterToggle.json"
+    },
     "focus-page": {
       "id": "focus-page",
       "name": "FocusPage",

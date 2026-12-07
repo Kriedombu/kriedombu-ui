@@ -1,5 +1,5 @@
 // 틀 · 목록(여러 객체 — 상품 목록 · 주문 표) — 영역 filter → header → actions → notice → main(D10 ④)
-// 왼쪽 필터 칸(filter)은 94 Split filter(부모 760부터 208 + 32 · 세로선 · 아래는 숨김 — 서랍은 ListPageFilterToggle 안)
+// 왼쪽 필터 칸(filter)은 94 Split filter(부모 760부터 208 + 32 · 세로선 · 아래는 숨김 — 서랍은 ListPageFilterToggle(= 94 FilterToggle) 안)
 // 근거: SAP Fiori List Report(「여러 객체면 목록」) · Primer PageLayout Pane(position start) · 70 화면1 · 화면2 · 판정 「1AB 둘다」
 import type { ReactNode } from "react"
 
@@ -89,7 +89,8 @@ export type ListPageFilterToggleProps = DomProps & {
   children: ReactNode
 }
 
-/** 왼쪽 필터 칸이 숨는 폭(목록 틀 760 아래)에서만 보이는 자리 — 검색 줄 안의 필터 서랍 단추를 담는다 */
+/** 왼쪽 필터 칸이 숨는 폭(목록 틀 760 아래)에서만 보이는 자리 — 검색 줄 안의 필터 서랍 단추를 담는다.
+ *  94 FilterToggle과 같은 것(목록 틀 밖 Split filter에도 쓰는 이름 — 결정 162 G23-1) — 칸 질의 kui-filter 하나로 칸과 함께 바뀐다 */
 export function ListPageFilterToggle({
   children,
   ...rest
@@ -97,7 +98,7 @@ export function ListPageFilterToggle({
   return (
     <div
       {...domProps(rest, "list-filter-toggle")}
-      className="kui-list-filter-toggle"
+      className="kui-filter-toggle"
     >
       {children}
     </div>
