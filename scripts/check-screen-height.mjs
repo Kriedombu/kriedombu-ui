@@ -78,10 +78,7 @@ if (!html || !/padding-bottom:\s*var\(\s*--kui-bottom-h\s*\)/.test(html))
   bad.push(
     `${BASE}: html { padding-bottom: var(--kui-bottom-h) }가 없다 — 문서 끝 여백은 이 한 곳(G14 · WCAG C43)`
   )
-// 판정 쪽(app/gap — 결정 160 · 후보 흉내)은 막대 자리 div를 감추는 흉내라 이름이 남는다 — 판정 쪽을 걷는 단계에서 함께 빠진다
-const GAP_DEMO = path.normalize("app/gap/")
 for (const file of files) {
-  if (path.normalize(file).includes(GAP_DEMO)) continue
   const src = read(file)
   const text = file.endsWith(".css")
     ? mask(src, { strings: false })
