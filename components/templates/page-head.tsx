@@ -1,73 +1,212 @@
 // 틀의 머리 · 행동 · 알림 자리(안쪽 도우미 — 내보내지 않음). 머리는 83 PageHead, 행동은 kui 단추만 그린다
 // 행동이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주 행동 하나면 단추 하나
+// 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 폭은 보조 둘까지 단추 · 나머지는
+//   「더보기」(G3-6) 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
+//   서버 그림 · 붙기 전과 같은 꼴(폭을 재지 않음). 폼 틀(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
+// 아이콘(G3-1 · 2): 글 앞 · 어느 행동이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
+import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
 import { Button } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { ButtonLink } from "../button/ButtonLink.tsx"
-import { PrintButton } from "../button/PrintButton.tsx"
 import { domProps } from "../core/dom-props.ts"
+import { Menu } from "../overlay/Menu.tsx"
 import { Skeleton, SkeletonGroup } from "../status/Skeleton.tsx"
-import { StatusBadge } from "../status/StatusBadge.tsx"
+import { StatusBadge, type IconType } from "../status/StatusBadge.tsx"
 import { PageHead } from "../text/PageHead.tsx"
+import { PageMore, PagePrint, type MoreItem } from "./page-more.tsx"
 import type {
+  MenuAction,
   PageAction,
   PageHeader,
   PageHeadSlots,
+  PrintAction,
   SecondaryAction,
 } from "./types.ts"
 
-function actionOf(a: SecondaryAction, variant: "primary" | "outline") {
-  const { label } = a
+const isDev = process.env.NODE_ENV !== "production"
+/** 넓은 폭에서 단추로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」 · 결정 161 G3-5 나) */
+const SHOWN = 2
+
+type AnyAction = PageAction | SecondaryAction
+const isPrint = (a: AnyAction): a is PrintAction =>
+  "print" in a && a.print === true
+const isMenu = (a: AnyAction): a is MenuAction =>
+  "menu" in a && a.menu !== undefined
+/** 행동 아이콘 — 16 · 읽지 않음(단추가 감싸 aria-hidden) */
+const iconOf = (Icon?: IconType) => (Icon ? <Icon size={16} /> : undefined)
+const toneOf = (a: AnyAction) =>
+  "tone" in a && a.tone === "danger" ? ("danger" as const) : undefined
+const disabledOf = (a: AnyAction) =>
+  "isDisabled" in a ? Boolean(a.isDisabled) : false
+
+function actionOf(
+  a: AnyAction,
+  variant: "primary" | "outline",
+  printIcon: boolean,
+  key: string
+) {
   const attrs = domProps(a)
-  if ("print" in a && a.print)
-    return <PrintButton key={`p-${label}`} {...attrs} label={label} />
+  if (isPrint(a))
+    return <PagePrint key={key} {...attrs} label={a.label} icon={printIcon} />
+  const { label } = a
+  const startIcon = iconOf(a.icon)
+  if (isMenu(a))
+    return (
+      <Menu
+        key={key}
+        label={label}
+        placement="bottom end"
+        sections={a.menu}
+        onAction={a.onAction}
+        trigger={
+          <Button
+            {...attrs}
+            variant="outline"
+            startIcon={startIcon}
+            endIcon={<ChevronDown size={16} />}
+            isDisabled={a.isDisabled}
+            isPending={a.isPending}
+          >
+            {label}
+          </Button>
+        }
+      />
+    )
   if ("href" in a && a.href)
     return (
-      <ButtonLink key={a.href} {...attrs} variant={variant} href={a.href}>
+      <ButtonLink
+        key={key}
+        {...attrs}
+        variant={variant}
+        tone={toneOf(a)}
+        startIcon={startIcon}
+        href={a.href}
+      >
         {label}
       </ButtonLink>
     )
   if ("type" in a && a.type === "submit")
     return (
       <Button
-        key={`s-${label}`}
+        key={key}
         {...attrs}
         variant={variant}
+        startIcon={startIcon}
         type="submit"
         isPending={a.isPending}
       >
         {label}
       </Button>
     )
-  const p = a as Extract<PageAction, { onPress: () => void }>
+  const p = a as Extract<PageAction, { onPress: unknown }>
   return (
     <Button
-      key={`b-${label}`}
+      key={key}
       {...attrs}
       variant={variant}
+      tone={toneOf(a)}
+      startIcon={startIcon}
+      isDisabled={disabledOf(a) || undefined}
       isPending={p.isPending}
-      onPress={p.onPress}
+      onPress={(e) => p.onPress(e.target as HTMLElement)}
     >
       {label}
     </Button>
   )
 }
 
-/** 행동 줄 — 보조가 있으면 ButtonGroup(주 단추가 처리 중이면 보조 잠김), 주 하나면 단추 하나 */
+/** 「더보기」 안 항목 — 그린 아이콘 · 글 · 주소 · 함수만(page-more.tsx) */
+function moreOf(a: SecondaryAction, rowIcons: boolean) {
+  const icon = rowIcons && !isPrint(a) ? iconOf(a.icon) : undefined
+  if (isPrint(a))
+    return {
+      kind: "print",
+      label: a.label,
+      icon: rowIcons ? <Printer size={16} /> : undefined,
+    } satisfies MoreItem
+  if (isMenu(a))
+    return {
+      kind: "menu",
+      label: a.label,
+      sections: a.menu,
+      isDisabled: a.isDisabled,
+      isPending: a.isPending,
+      onAction: a.onAction,
+    } satisfies MoreItem
+  if ("href" in a && a.href)
+    return {
+      kind: "link",
+      label: a.label,
+      href: a.href,
+      icon,
+      danger: toneOf(a) === "danger",
+    } satisfies MoreItem
+  const p = a as Extract<SecondaryAction, { onPress: unknown }>
+  return {
+    kind: "press",
+    label: p.label,
+    icon,
+    danger: toneOf(p) === "danger",
+    isDisabled: p.isDisabled,
+    isPending: p.isPending,
+    onPress: p.onPress,
+  } satisfies MoreItem
+}
+
+/** 행동 줄 — 보조가 있으면 ButtonGroup(주 단추가 처리 중이면 보조 잠김), 주 하나면 단추 하나. fold면 넘친 보조를 「더보기」로 접는다 */
 export function actionsOf({
   primaryAction,
   secondaryActions,
-}: Pick<PageHeadSlots, "primaryAction" | "secondaryActions">): ReactNode {
-  const primary = primaryAction ? actionOf(primaryAction, "primary") : null
-  if (!secondaryActions) return primary
+  fold = true,
+}: Pick<PageHeadSlots, "primaryAction" | "secondaryActions"> & {
+  fold?: boolean
+}): ReactNode {
+  const secs = secondaryActions ?? []
+  const all: AnyAction[] = primaryAction ? [...secs, primaryAction] : [...secs]
+  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 셈하지 않는다. 다른 행동이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+  const others = all.filter((a) => !isPrint(a))
+  const iconed = others.filter((a) => !isPrint(a) && a.icon)
+  if (isDev && iconed.length > 0 && iconed.length < others.length)
+    console.warn(
+      `kriedombu-ui 페이지 틀: 행동 줄에 아이콘이 있는 행동(${iconed.map((a) => a.label).join(" · ")})과 없는 행동이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`
+    )
+  const rowIcons = iconed.length > 0
+  const printIcon = others.length === 0 || rowIcons
+  const primary = primaryAction
+    ? actionOf(primaryAction, "primary", printIcon, "primary")
+    : null
+  if (!secs.length) return primary
   const pending =
     primaryAction && "isPending" in primaryAction
       ? Boolean(primaryAction.isPending)
       : false
+  const buttons = secs.map((a, i) => actionOf(a, "outline", printIcon, `s${i}`))
+  if (!fold)
+    return (
+      <ButtonGroup isPending={pending}>
+        {buttons}
+        {primary}
+      </ButtonGroup>
+    )
+  const items = secs.map((a) => moreOf(a, rowIcons))
+  // 감싸개(.kui-page-fold — 상자 없음)의 data-fold: wide는 부모 480 아래에서 숨고 narrow는 그 위에서 숨는다(templates.css). 9 ButtonGroup은 wide를 좁은 칸 수에 넣지 않는다
   return (
     <ButtonGroup isPending={pending}>
-      {secondaryActions.map((a) => actionOf(a, "outline"))}
+      {buttons.slice(0, SHOWN).map((b, i) => (
+        <span key={`w${i}`} className="kui-page-fold" data-fold="wide">
+          {b}
+        </span>
+      ))}
+      {items.length > SHOWN && (
+        <span key="more-wide" className="kui-page-fold" data-fold="wide">
+          <PageMore items={items.slice(SHOWN)} />
+        </span>
+      )}
+      <span key="more-narrow" className="kui-page-fold" data-fold="narrow">
+        <PageMore items={items} />
+      </span>
       {primary}
     </ButtonGroup>
   )
@@ -98,7 +237,7 @@ export function HeadSlot({
       back={header.parentLink ? undefined : header.back}
       badge={
         header.badge ? (
-          <StatusBadge tone={header.badge.tone}>
+          <StatusBadge tone={header.badge.tone} icon={header.badge.icon}>
             {header.badge.label}
           </StatusBadge>
         ) : undefined

@@ -22,6 +22,22 @@
     gap: var(--kui-k);
     min-width: 0;
   }
+  /* 행동 줄 넘침(결정 161 G3-5 — Polaris Page rollup): 넓은 줄(보조 둘 + 「더보기」)과 좁은 줄(「더보기」 하나)을 다 그리고 부모 480 아래에서 좁은 줄만.
+     감싸개는 상자를 만들지 않는다(display: contents — 안의 단추가 단추 줄의 칸) */
+  .kui-page-fold {
+    display: contents;
+  }
+  .kui-page-fold[data-fold="narrow"] {
+    display: none;
+  }
+  @container kui (max-width: 480px) {
+    .kui-page-fold[data-fold="wide"] {
+      display: none;
+    }
+    .kui-page-fold[data-fold="narrow"] {
+      display: contents;
+    }
+  }
   /* 두 칸(94 Split) 안의 본문 · 옆칸은 줄 높이까지 늘어난다 — 안의 사진 넘김 · 요약 판이 따라올(sticky) 자리 */
   .kui-split-cell > .kui-page-main,
   .kui-split-cell > .kui-page-aside {

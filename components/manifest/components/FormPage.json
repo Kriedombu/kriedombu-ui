@@ -31,7 +31,7 @@
       "tsType": {
         "name": "PageAction"
       },
-      "description": "제출은 { type: \"submit\" } — 폼 요소는 앱이 틀 밖을 감쌈"
+      "description": "제출은 { type: \"submit\" }(주 자리만) — 폼 요소는 앱이 틀 밖을 감쌈 · 폼의 [취소][저장]은 「더보기」로 접지 않음"
     },
     "secondaryActions": {
       "required": false,

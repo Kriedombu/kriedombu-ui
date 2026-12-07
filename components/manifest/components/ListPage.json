@@ -25,14 +25,14 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 설명 · 건수(meta) — 글 자료 · 큰 제목은 size: \"display\"(표시 단계)"
+      "description": "제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: \"display\"(표시 단계)"
     },
     "primaryAction": {
       "required": false,
       "tsType": {
         "name": "PageAction"
       },
-      "description": "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료"
+      "description": "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료. 글 앞 아이콘은 icon(컴포넌트 — 한 줄에서 섞지 않음)"
     },
     "secondaryActions": {
       "required": false,
@@ -105,7 +105,7 @@
     {
       "id": "list-page--1",
       "name": "쓰는 법",
-      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"주문 관리\", meta: \"전체 12건\" }}\n  primaryAction={{ label: \"상품 등록\", href: \"/products/new\" }}\n>\n  {table}\n</ListPage>"
+      "snippet": "import { Plus } from \"lucide-react\"\nimport { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"주문 관리\", meta: \"전체 12건\" }}\n  primaryAction={{ label: \"상품 등록\", icon: Plus, href: \"/products/new\" }}\n>\n  {table}\n</ListPage>"
     },
     {
       "id": "list-page--2",
@@ -115,7 +115,7 @@
     {
       "id": "list-page--3",
       "name": "데모 앱 /parts/list-page",
-      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{\n    title: \"주문 관리\",\n    description: \"거래처의 주문을 확인하고 처리합니다.\",\n    meta: \"전체 3건\",\n  }}\n  primaryAction={{\n    label: \"상품 등록\",\n    href: \"/parts/list-page?at=new\",\n  }}\n>\n  <>{/* … */}</>\n</ListPage>"
+      "snippet": "import { ListPage } from \"kriedombu-ui\"\nimport { Plus } from \"lucide-react\"\n\n<ListPage\n  header={{\n    title: \"주문 관리\",\n    description: \"거래처의 주문을 확인하고 처리합니다.\",\n    meta: \"전체 3건\",\n  }}\n  primaryAction={{\n    label: \"상품 등록\",\n    icon: Plus,\n    href: \"/parts/list-page?at=new\",\n  }}\n>\n  <>{/* … */}</>\n</ListPage>"
     }
   ]
 }

@@ -29,7 +29,12 @@ export type ButtonGroupProps = DomProps & {
   isPending?: boolean
 }
 
-type ItemProps = { type?: string; href?: string; children?: ReactNode }
+type ItemProps = {
+  type?: string
+  href?: string
+  children?: ReactNode
+  "data-fold"?: string
+}
 type Item = [key: string, node: ReactNode]
 
 /** 조각(Fragment) 안의 단추도 하나씩 */
@@ -62,13 +67,24 @@ export function ButtonGroup({
   const [stacked, setStacked] = useState(false)
   const items = flatten(children)
   const main = mainIndex(items)
+  // 부모 480 아래에서 숨는 칸(틀 행동 줄이 넘친 보조를 「더보기」로 접을 때 — data-fold="wide" · 결정 161 G3-5)은 좁은 칸 수에 넣지 않는다
+  const narrow = items.filter(
+    ([, c]) =>
+      !(
+        isValidElement(c) &&
+        (c as ReactElement<ItemProps>).props["data-fold"] === "wide"
+      )
+  ).length
 
   // 나눈 칸에 한 줄로 안 들어가는 글이 있으면 한 열로 쌓는다
   const measure = useCallback(() => {
     const el = ref.current
     if (!el) return
     const style = getComputedStyle(el)
-    const buttons = [...el.querySelectorAll<HTMLElement>(".kui-button")]
+    // 숨은 칸(틀 행동 줄의 접힌 쪽 — display: none)은 재지 않는다
+    const buttons = [...el.querySelectorAll<HTMLElement>(".kui-button")].filter(
+      (b) => b.getClientRects().length > 0
+    )
     const n = buttons.length
     if (style.display !== "grid" || n < 2) {
       setStacked(false)
@@ -99,7 +115,7 @@ export function ButtonGroup({
       className="kui-button-group"
       data-align={align}
       data-narrow={stackNarrow ? "fill" : undefined}
-      data-count={items.length > 3 ? "many" : items.length}
+      data-count={narrow > 3 ? "many" : narrow}
       data-stacked={stacked ? "" : undefined}
     >
       {items.map(([key, c], i) => (

@@ -84,12 +84,12 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "header",
         of: "ListPage",
-        note: '제목 · 설명 · 건수(meta) — 글 자료 · 큰 제목은 size: "display"(표시 단계)',
+        note: '제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: "display"(표시 단계)',
       },
       {
         name: "primaryAction",
         of: "ListPage",
-        note: "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료",
+        note: "주 행동 버튼 하나 — 링크(href) · 누름(onPress) · 제출(type submit) 가운데 하나의 자료. 글 앞 아이콘은 icon(컴포넌트 — 한 줄에서 섞지 않음)",
       },
       {
         name: "filter",
@@ -103,11 +103,12 @@ export const TEMPLATES: Record<string, Usage> = {
         note: "불러오는 중 — 틀이 본문을 뼈대 묶음으로(읽는 글 label)",
       },
     ],
-    code: `import { ListPage } from "kriedombu-ui"
+    code: `import { Plus } from "lucide-react"
+import { ListPage } from "kriedombu-ui"
 
 <ListPage
   header={{ title: "주문 관리", meta: "전체 12건" }}
-  primaryAction={{ label: "상품 등록", href: "/products/new" }}
+  primaryAction={{ label: "상품 등록", icon: Plus, href: "/products/new" }}
 >
   {table}
 </ListPage>`,
@@ -119,12 +120,12 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "header",
         of: "DetailPage",
-        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label) · 보조 줄(meta)",
+        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음)",
       },
       {
         name: "secondaryActions",
         of: "DetailPage",
-        note: "보조 행동 자료 — 테두리 버튼 · 인쇄({ print: true })",
+        note: '보조 행동 자료 — 테두리 버튼(위험 글 tone: "danger" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 틀이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)를 받음 — 확인 창이 닫히면 포커스을 돌려줄 자리',
       },
       { name: "aside", of: "DetailPage", note: "옆칸(요약 · 활동 · 구매 칸)" },
       { name: "asideWidth", of: "DetailPage", note: "320(기본) · 256 · half" },
@@ -134,7 +135,11 @@ export const TEMPLATES: Record<string, Usage> = {
 
 <DetailPage
   header={{ title: "OR-1124-01", badge: { tone: "warning", label: "승인 대기" } }}
-  secondaryActions={[{ print: true }]}
+  secondaryActions={[
+    { label: "상태 변경", menu: statusSections, onAction: changeStatus },
+    { print: true },
+    { label: "삭제", tone: "danger", onPress: (opener) => askDelete(opener) },
+  ]}
   primaryAction={{ label: "승인", onPress: approve }}
   aside={summary}
 >
@@ -159,7 +164,7 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "primaryAction",
         of: "FormPage",
-        note: '제출은 { type: "submit" } — 폼 요소는 앱이 틀 밖을 감쌈',
+        note: '제출은 { type: "submit" }(주 자리만) — 폼 요소는 앱이 틀 밖을 감쌈 · 폼의 [취소][저장]은 「더보기」로 접지 않음',
       },
       { name: "aside", of: "FormPage", note: "옆칸(요약 · 판매 설정)" },
     ],

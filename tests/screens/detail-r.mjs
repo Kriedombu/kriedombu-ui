@@ -49,7 +49,7 @@ export default {
       await atParent(t, '[data-slot="page-head"]', 479)
       const [a, b] = await t.page
         .locator(
-          '[data-slot="page-head"] [data-slot="button-group"] .kui-button'
+          '[data-slot="page-head"] [data-slot="button-group"] .kui-button:visible'
         )
         .evaluateAll((e) => e.map((x) => x.getBoundingClientRect()))
       t.near(a.width, b.width, 1, "같은 폭")

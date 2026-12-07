@@ -19,6 +19,7 @@ export {
 } from "./SiteFrame.tsx"
 export type {
   LinkAction,
+  MenuAction,
   PageAction,
   PageBack,
   PageHeader,

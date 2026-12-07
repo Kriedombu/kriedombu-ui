@@ -46,7 +46,8 @@ export function FormPage({
   children,
   ...rest
 }: FormPageProps) {
-  const actions = actionsOf({ primaryAction, secondaryActions })
+  // 폼의 [취소][저장]은 늘 보인다 — 「더보기」로 접지 않음(결정 161 G3-5 · 제출은 메뉴 항목이 아님)
+  const actions = actionsOf({ primaryAction, secondaryActions, fold: false })
   const main = (
     <div className="kui-page-main" data-slot="page-main">
       {children}

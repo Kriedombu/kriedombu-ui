@@ -4,7 +4,8 @@
 import type { ReactNode } from "react"
 
 import type { DomProps } from "../core/dom-props.ts"
-import type { StatusTone } from "../status/StatusBadge.tsx"
+import type { MenuSection } from "../overlay/Menu.tsx"
+import type { IconType, StatusTone } from "../status/StatusBadge.tsx"
 import type { PageHeadSize } from "../text/PageHead.tsx"
 
 /** 페이지 폭 — page 1200 · wide 880 · full 없음(Container 크기 · 좌우 --gut 안) */
@@ -25,42 +26,71 @@ export type PageHeader = {
   description?: string
   /** 제목 크기 — 기본 page(밀도의 제목 크기). display는 표시 단계(큰 제목 — 목록 가운데 제목 · 큰 절 제목 · 결정 161 G5) */
   size?: PageHeadSize
-  /** 번호 · 날짜 · 건수(숫자 폭 고정) */
+  /** 번호 · 날짜 · 건수 · 이메일(숫자 폭 고정). 긴 글은 틀이 칸 안에서 끊는다 — 자르지 않음(결정 161 G3-7 · 규칙 26) */
   meta?: string
-  /** 제목 옆 상태 표시 */
-  badge?: { tone: StatusTone; label: string }
+  /** 제목 옆 상태 표시 — icon은 뜻 있는 아이콘(편지 · 상자)으로 바꿈(69 StatusBadge icon 그대로 · 결정 161 G3-8). 없으면 tone 기본 */
+  badge?: { tone: StatusTone; label: string; icon?: IconType }
   /** 상위 화면 링크 — 제목 위 자기 줄. 위 막대 브레드크럼이 있는 셸(AdminFrame)에서는 넘기지 않는다(상위 이동은 하나 — 렌더 검사) */
   parentLink?: PageParentLink
   /** @deprecated parentLink로 — 같은 자리(제목 위 자기 줄)에 그린다. v0.5에서 걷는다 */
   back?: PageBack
 }
 
-type NoAction = { href?: never; onPress?: never; type?: never; print?: never }
+type NoAction = {
+  href?: never
+  onPress?: never
+  type?: never
+  print?: never
+  menu?: never
+}
+/** 글 앞 아이콘(결정 161 G3-1 · 2) — 컴포넌트를 받아 틀이 16 · aria-hidden으로 그린다(69 StatusBadge icon과 같은 형).
+ *  어느 행동이든 받지만 한 줄에서 아이콘 있는 행동과 없는 행동을 섞지 않는다(Carbon Button 「each button … or no icons」 — 개발 경고 · 렌더 검사) */
+type WithIcon = { icon?: IconType }
 /** 다른 화면으로 — ButtonLink */
 export type LinkAction = DomProps &
-  Omit<NoAction, "href"> & { label: string; href: string }
-/** 이 자리에서 하는 일 — Button */
+  Omit<NoAction, "href"> &
+  WithIcon & { label: string; href: string }
+/** 이 자리에서 하는 일 — Button. opener는 누른 단추(「더보기」로 접혔으면 그 단추) — 여는 확인 창이 닫히면 초점을 돌려줄 자리(62 Menu onAction과 같은 꼴) */
 export type PressAction = DomProps &
-  Omit<NoAction, "onPress"> & {
+  Omit<NoAction, "onPress"> &
+  WithIcon & {
     label: string
-    onPress: () => void
+    onPress: (opener: HTMLElement | null) => void
     isPending?: boolean
   }
-/** 감싼 폼 제출 — Button type="submit" */
+/** 감싼 폼 제출 — Button type="submit"(주 자리만 — 「더보기」로 접지 않는다. 메뉴 항목은 폼 제출 단추가 아님) */
 export type SubmitAction = DomProps &
-  Omit<NoAction, "type"> & {
+  Omit<NoAction, "type"> &
+  WithIcon & {
     label: string
     type: "submit"
     isPending?: boolean
   }
-/** 인쇄 — PrintButton(보조 자리만) */
+/** 인쇄 — PrintButton 꼴(보조 자리만). 인쇄 그림은 줄을 따른다(줄의 다른 행동이 아이콘을 받으면 그림 · 아무도 안 받으면 글만) — icon은 받지 않음 */
 export type PrintAction = DomProps &
-  Omit<NoAction, "print"> & { print: true; label?: string }
+  Omit<NoAction, "print"> & { print: true; label?: string; icon?: never }
+/** 이름 붙은 메뉴 단추(역할 변경 · 상태 변경 — 보조 자리만) — 틀이 테두리 단추 + 글 + 꺾쇠(글 뒤)와 62 Menu를 그린다(결정 161 G3-3 ·
+ *  Polaris actionGroups · Carbon menu button · APG Menu Button). 하나 고르는 묶음은 섹션의 selectionMode: "single" */
+export type MenuAction = DomProps &
+  Omit<NoAction, "menu"> &
+  WithIcon & {
+    label: string
+    menu: readonly MenuSection[]
+    /** 메뉴가 다 닫힌 뒤 — opener는 연 단추(「더보기」로 접혔으면 그 단추) */
+    onAction: (id: string, opener: HTMLElement | null) => void
+    isDisabled?: boolean
+    isPending?: boolean
+  }
 
 /** 주 행동 — 단추 하나(primary). 링크 · 누름 · 제출 가운데 하나 */
 export type PageAction = LinkAction | PressAction | SubmitAction
-/** 보조 행동 — 테두리 단추(outline). 주 행동 앞(왼쪽)에 적은 순서대로 */
-export type SecondaryAction = PageAction | PrintAction
+/** 보조 행동 — 테두리 단추(outline). 주 행동 앞(왼쪽)에 적은 순서대로. tone "danger"는 위험 글(비활성화 · 삭제 — 결정 161 G3-4) ·
+ *  isDisabled는 잠깐 못 씀(규칙 29). 넓은 폭은 둘까지 보이고 나머지는 틀이 「더보기」로 접으며, 부모 480 아래는 모두 「더보기」 하나로(결정 161 G3-5) */
+export type SecondaryAction =
+  | (LinkAction & { tone?: "danger"; isDisabled?: never })
+  | (PressAction & { tone?: "danger"; isDisabled?: boolean })
+  | (PrintAction & { tone?: never; isDisabled?: never })
+  | (MenuAction & { tone?: never })
 
 /** 머리 · 행동을 받는 틀의 공통 속성 */
 export type PageHeadSlots = {

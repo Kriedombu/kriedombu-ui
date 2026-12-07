@@ -2,6 +2,7 @@
 // 조건은 주소(101 useListQuery — 필터 · 정렬 · 검색 replace, 페이지 push). 데이터는 서버가 정적 견본 값(lib/mock)에서 받아 넘긴다
 // 필터는 36 FilterPick(상태 — 도구 줄이 이미 role=search라 단추만 · 05 36)
 import type { Metadata } from "next"
+import { Plus } from "lucide-react"
 import { ListPage, Skeleton, type ListPageProps } from "kriedombu-ui"
 
 import { screenCopy } from "@/lib/screens/screen-copy"
@@ -24,11 +25,15 @@ export default async function OrdersPage({
 }) {
   const sp = await searchParams
   const state = readState(sp)
-  // 머리 · 주 행동(등록 — 링크 단추 하나)은 목록 틀이 그린다
+  // 머리 · 주 행동(등록 — 링크 단추 하나 · 글 앞 더하기 아이콘 · 결정 161 G3-1)은 목록 틀이 그린다
   const head = {
     width: "full",
     header: { title: c.title, description: c.description },
-    primaryAction: { label: c.create, href: "/screens/admin/products/new" },
+    primaryAction: {
+      label: c.create,
+      icon: Plus,
+      href: "/screens/admin/products/new",
+    },
   } satisfies Omit<ListPageProps, "children">
   if (state === "loading")
     return (

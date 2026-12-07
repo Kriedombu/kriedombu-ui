@@ -95,7 +95,11 @@ export function PageHead({
         )}
       </div>
       {actions != null && (
-        <div className="kui-page-actions" data-print-hide="">
+        <div
+          className="kui-page-actions"
+          data-slot="page-actions"
+          data-print-hide=""
+        >
           {actions}
         </div>
       )}

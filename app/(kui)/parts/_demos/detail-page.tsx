@@ -1,7 +1,14 @@
 "use client"
 
-import { useState } from "react"
-import { Alert, DetailPage, Panel } from "kriedombu-ui"
+import { useRef, useState } from "react"
+import { Copy, MailPlus, UserCog, UserX } from "lucide-react"
+import {
+  Alert,
+  ConfirmDialog,
+  DetailPage,
+  Panel,
+  type MenuAction,
+} from "kriedombu-ui"
 
 import { Section } from "./_section"
 import { InfoPanel, Rows } from "./_page-fill"
@@ -11,6 +18,147 @@ function Summary() {
     <Panel title="요약" headingLevel={2} data-testid="dp-summary">
       <p>상태 · 금액 · 활동</p>
     </Panel>
+  )
+}
+
+const LONG_EMAIL =
+  "kim.damdang.operations-team-lead.seoul-head-office@example-company.co.kr"
+const ROLES = ["최고 관리자", "관리자", "보기 전용"]
+const STATUSES = ["대기", "진행", "완료"]
+
+/** 결정 161 G3 — 관리자 상세 꼴(보조 넷 + 주 · 아이콘 줄)과 항목 상세 꼴(보조만 · 아이콘 없음). 누른 행동은 dp-log에 적는다 */
+function ActionRows() {
+  const [log, setLog] = useState("")
+  const [role, setRole] = useState("관리자")
+  const [status, setStatus] = useState("진행")
+  const [busy, setBusy] = useState(false)
+  const [ask, setAsk] = useState<"deactivate" | "delete" | null>(null)
+  const opener = useRef<HTMLElement | null>(null)
+  const roleMenu: MenuAction = {
+    label: "역할 변경",
+    icon: UserCog,
+    menu: [
+      {
+        id: "role",
+        selectionMode: "single",
+        items: ROLES.map((r) => ({ id: r, label: r, isSelected: r === role })),
+      },
+    ],
+    onAction: (id) => {
+      setRole(id)
+      setLog(`역할 ${id}`)
+    },
+  }
+  const statusMenu: MenuAction = {
+    label: "상태 변경",
+    isPending: busy,
+    "data-testid": "dp-status-menu",
+    menu: [
+      {
+        id: "status",
+        selectionMode: "single",
+        items: STATUSES.map((x) => ({
+          id: x,
+          label: x,
+          isSelected: x === status,
+        })),
+      },
+    ],
+    onAction: (id) => {
+      setBusy(true)
+      setTimeout(() => {
+        setBusy(false)
+        setStatus(id)
+        setLog(`상태 ${id}`)
+      }, 600)
+    },
+  }
+  const open = (kind: "deactivate" | "delete", from: HTMLElement | null) => {
+    opener.current = from
+    setAsk(kind)
+  }
+  return (
+    <>
+      <Section
+        id="more"
+        title="행동 넘침 — 보조 넷 + 주(아이콘 줄) · 부모 480 아래는 「더보기」 하나"
+        note="관리자 상세 꼴(결정 161 G3) — 이름 붙은 메뉴(테두리 + 글 + 꺾쇠) · 넓은 폭은 보조 둘까지 버튼이고 나머지는 「더보기」(위험은 맨 아래 섹션) · 아이콘은 글 앞 · 줄 전체에 · 배지 아이콘 · 긴 이메일 meta는 칸 안에서 끊음"
+      >
+        <DetailPage
+          data-testid="dp-more"
+          header={{
+            title: "김담당",
+            badge: { tone: "info", label: "초대 대기", icon: MailPlus },
+            meta: `${LONG_EMAIL} · #A-1001`,
+          }}
+          secondaryActions={[
+            roleMenu,
+            {
+              label: "초대 링크 복사",
+              icon: Copy,
+              onPress: () => setLog("복사"),
+            },
+            { print: true },
+            {
+              label: "비활성화",
+              icon: UserX,
+              tone: "danger",
+              onPress: (from) => open("deactivate", from),
+            },
+          ]}
+          primaryAction={{
+            label: "초대 다시 보내기",
+            icon: MailPlus,
+            onPress: () => setLog("다시 보냄"),
+            "data-testid": "dp-resend",
+          }}
+        >
+          <Panel title="기본 정보" headingLevel={2}>
+            <p data-testid="dp-log">{log || "아직 누른 행동이 없습니다"}</p>
+          </Panel>
+        </DetailPage>
+      </Section>
+      <Section
+        id="menu"
+        title="보조만 — 상태 변경 메뉴 + 삭제(위험 글)"
+        note="항목 상세 꼴 — 아이콘 없는 줄 · 위험은 테두리 + 위험 글(G3-4) · 메뉴 버튼 처리 중 · 삭제는 확인 창(닫히면 연 버튼로 포커스)"
+      >
+        <DetailPage
+          data-testid="dp-status"
+          header={{
+            title: "견적 요청서",
+            badge: { tone: "info", label: status },
+            meta: "#Q-2041 · 2026.12.07 등록",
+          }}
+          secondaryActions={[
+            statusMenu,
+            {
+              label: "삭제",
+              tone: "danger",
+              onPress: (from) => open("delete", from),
+              "data-testid": "dp-delete",
+            },
+          ]}
+        >
+          <InfoPanel title="요청 내용" />
+        </DetailPage>
+      </Section>
+      <ConfirmDialog
+        isOpen={ask !== null}
+        onOpenChange={(o) => !o && setAsk(null)}
+        returnFocus={opener}
+        tone="danger"
+        title={
+          ask === "delete"
+            ? "「견적 요청서」를 삭제할까요?"
+            : "「김담당」을 비활성화할까요?"
+        }
+        action={ask === "delete" ? "삭제" : "비활성화"}
+        onConfirm={() => setLog(ask === "delete" ? "삭제" : "비활성화")}
+      >
+        되돌릴 수 없습니다.
+      </ConfirmDialog>
+    </>
   )
 }
 
@@ -85,6 +233,7 @@ export default function DetailPageDemo() {
           <InfoPanel title="공지" />
         </DetailPage>
       </Section>
+      <ActionRows />
     </>
   )
 }

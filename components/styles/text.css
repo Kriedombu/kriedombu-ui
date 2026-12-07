@@ -79,6 +79,11 @@
     line-height: var(--kui-x-lh);
     color: var(--muted);
   }
+  /* 설명 · 번호 줄 — 긴 이메일 · 번호는 칸 안에서 끊는다(자르지 않음 — 결정 161 G3-7 · 규칙 26). 제목과 같은 값 */
+  .kui-page-sub {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
   .kui-page-sub[data-num] {
     font-variant-numeric: tabular-nums;
   }

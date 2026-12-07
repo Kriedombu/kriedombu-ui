@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react"
 import {
   Button,
   ListPage,
@@ -26,6 +27,7 @@ export default function ListPageDemo() {
           }}
           primaryAction={{
             label: "상품 등록",
+            icon: Plus,
             href: "/parts/list-page?at=new",
           }}
         >

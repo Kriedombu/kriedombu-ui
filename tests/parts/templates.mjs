@@ -3,6 +3,75 @@
 //       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 틀 공통
 // 셸 틀 셋은 main을 그리므로 부품 쪽(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 잰다
 
+import { openAxe } from "../open-axe.mjs"
+import {
+  focusIs,
+  gone,
+  hydrated,
+  named,
+  settle,
+  shown as shownSlot,
+} from "../overlay-lib.mjs"
+
+// ── 행동 줄(결정 161 G3) ──
+const MENU = '[role="menu"]'
+const PANEL = ".kui-menu-popover"
+/** 행동 줄에 보이는 단추 — 글 · 자리 이름 · 꼴 · 글 앞/뒤 아이콘 칸 · 메뉴 여는가 · 상자 */
+const actionRow = (t, id) =>
+  t.page
+    .locator(`[data-testid="${id}"] [data-slot="page-actions"]`)
+    .evaluate((r) =>
+      [...r.querySelectorAll(".kui-button")]
+        .filter((b) => b.getClientRects().length > 0)
+        .map((b) => {
+          const x = b.getBoundingClientRect()
+          const kids = [...b.children]
+          return {
+            text: b.textContent.trim(),
+            slot: b.getAttribute("data-slot"),
+            variant: b.getAttribute("data-variant"),
+            tone: b.getAttribute("data-tone"),
+            lead: kids[0]?.classList.contains("kui-button-icon") ?? false,
+            trail:
+              kids.length > 1 &&
+              kids.at(-1).classList.contains("kui-button-icon"),
+            popup: b.getAttribute("aria-haspopup"),
+            y: x.y,
+            w: x.width,
+          }
+        })
+    )
+const menuItems = (t) =>
+  t.page
+    .locator(`${MENU} [role^="menuitem"]`)
+    .evaluateAll((a) =>
+      a.map((x) => [
+        x.textContent.trim(),
+        x.getAttribute("role"),
+        x.getAttribute("aria-checked"),
+        x.getAttribute("data-tone"),
+        Boolean(x.querySelector(".kui-menu-icon")),
+      ])
+    )
+const menuGroups = (t) =>
+  t.page
+    .locator(`${MENU} [role="group"]`)
+    .evaluateAll((a) => a.map((g) => g.getAttribute("aria-label")))
+const activeText = (t) =>
+  t.page.evaluate(() => document.activeElement?.textContent?.trim())
+/** 줄의 보이는 「더보기」를 키보드로 연다(APG Menu Button — Enter) */
+const openMore = async (t, id) => {
+  await hydrated(t, `[data-testid="${id}"] [data-slot="page-more"]`)
+  await t.page
+    .locator(`[data-testid="${id}"] [data-slot="page-more"]:visible`)
+    .focus()
+  await t.page.keyboard.press("Enter")
+  await t.page.locator(MENU).waitFor()
+  await settle(t)
+  await t.still(PANEL)
+}
+const menuClosed = (t) => t.page.locator(MENU).waitFor({ state: "detached" })
+
 /** 셸 틀 iframe 안쪽 — 다 붙을 때까지(t.open의 hydratedPage가 같은 출처 iframe 안 붙기 · 드러냄까지 기다린다 — tests/lib.mjs revealedAndHydrated) */
 async function inFrame(t, id = "frame-wide") {
   const f = t.page.frameLocator(`[data-testid="${id}"]`)
@@ -312,6 +381,21 @@ const listPage = {
         t.eq(await a.getAttribute("data-variant"), "primary", "primary")
         const r = await box(t, '[data-testid="lp-basic"]')
         t.ok(r.w <= 1200 - 32 + 0.5, `폭 ${r.w}`)
+        // 결정 161 G3-1 — 아이콘은 글 앞 · 읽지 않음(이름은 글)
+        t.eq(
+          (await actionRow(t, "lp-basic")).map((b) => [b.text, b.lead]),
+          [["상품 등록", true]],
+          "글 앞 아이콘"
+        )
+        t.eq(
+          await a
+            .locator(".kui-button-icon")
+            .first()
+            .getAttribute("aria-hidden"),
+          "true",
+          "아이콘은 읽지 않음"
+        )
+        t.ok(/link "상품 등록"/.test(await a.ariaSnapshot()), "이름 = 글")
       },
     "list-page 필터 칸 — 넓으면 칸이 보이고 서랍 단추 자리는 숨음, 360은 거꾸로":
       async (t) => {
@@ -382,7 +466,7 @@ const detailPage = {
         t.ok(head.y < note.y && note.y < main.y, "머리 → 알림 → 본문")
         const btns = await t.page
           .locator(
-            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button'
+            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button:visible'
           )
           .evaluateAll((bs) =>
             bs.map((b) => [
@@ -399,6 +483,233 @@ const detailPage = {
           "보조 왼쪽 · 주 오른쪽"
         )
       },
+    "detail-page 행동 넘침(결정 161 G3-5 · 6) — 1280 보조 둘 + 「더보기」(글 + 꺾쇠) + 주 한 줄 · 360 보조는 모두 「더보기」 하나 · [더보기][주] 같은 폭 · 넘침 0":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const wide = await actionRow(t, "dp-more")
+        t.eq(
+          wide.map((b) => b.text),
+          ["역할 변경", "초대 링크 복사", "더보기", "초대 다시 보내기"],
+          "보조 둘 → 더보기 → 주(규칙 12)"
+        )
+        t.ok(
+          wide.every((b) => Math.abs(b.y - wide[0].y) < 0.5),
+          "한 줄"
+        )
+        const more = wide[2]
+        t.eq(
+          [more.slot, more.variant, more.lead, more.trail, more.popup],
+          ["page-more", "outline", false, true, "true"],
+          "더보기 — 테두리 · 글 + 꺾쇠(글 뒤) · 메뉴를 엶"
+        )
+        t.eq(
+          (await actionRow(t, "dp-status")).map((b) => b.text),
+          ["상태 변경", "삭제"],
+          "보조 둘이면 접지 않음"
+        )
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        for (const [id, want] of [
+          ["dp-more", ["더보기", "초대 다시 보내기"]],
+          ["dp-320", ["더보기", "승인"]],
+          ["dp-status", ["더보기"]],
+        ]) {
+          const r = await actionRow(t, id)
+          t.eq(
+            r.map((b) => b.text),
+            want,
+            `${id} 좁으면 보조는 모두 더보기 · 주는 남음`
+          )
+          t.ok(
+            r.every((b) => Math.abs(b.y - r[0].y) < 0.5),
+            `${id} 한 줄`
+          )
+          if (r.length === 2) t.near(r[0].w, r[1].w, 1, `${id} 같은 폭 두 칸`)
+        }
+        const [one] = await actionRow(t, "dp-status")
+        const head = await box(
+          t,
+          '[data-testid="dp-status"] [data-slot="page-head"]'
+        )
+        t.near(one.w, head.w, 1, "더보기 하나면 줄을 채움")
+        t.eq(await t.overflow(), 0, "넘침")
+      },
+    "detail-page 아이콘(G3-1 · 2) · 메뉴 버튼(G3-3) — 글 앞 · 줄 전체 아니면 없음 · 인쇄 그림은 줄을 따름 · 메뉴 버튼은 테두리 + 글 + 꺾쇠 · 넘친 메뉴 항목도 아이콘":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const icons = (await actionRow(t, "dp-more")).filter(
+          (b) => b.slot !== "page-more"
+        )
+        t.eq(
+          icons.map((b) => b.lead),
+          [true, true, true],
+          "아이콘 줄 — 글 앞(메뉴 · 보조 · 주)"
+        )
+        const role = icons[0]
+        t.eq(
+          [role.variant, role.trail, role.popup, role.tone],
+          ["outline", true, "true", null],
+          "이름 붙은 메뉴 — 테두리 · 꺾쇠 글 뒤 · 메뉴를 엶"
+        )
+        for (const id of ["dp-status", "dp-320"])
+          t.eq(
+            (await actionRow(t, id)).map((b) => b.lead),
+            [false, false],
+            `${id} 아이콘 없는 줄 — 인쇄도 글만`
+          )
+        // 넓은 「더보기」 — 넘친 둘(인쇄 · 위험)만, 줄이 아이콘이면 항목도
+        await openMore(t, "dp-more")
+        t.eq(
+          await menuItems(t),
+          [
+            ["인쇄", "menuitem", null, null, true],
+            ["비활성화", "menuitem", null, "danger", true],
+          ],
+          "넘친 보조 — 위험은 맨 아래"
+        )
+        await t.page.keyboard.press("Escape")
+        await menuClosed(t)
+      },
+    "detail-page 「더보기」 메뉴 키보드(360) — Enter로 엶 · 이름 · 섹션(이름 붙은 메뉴 → 단추 → 위험 맨 아래) · Esc는 연 버튼으로 · 고르면 onAction · 위험은 확인 창 → 닫히면 연 버튼으로 포커스":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        await openMore(t, "dp-more")
+        t.eq((await named(t, MENU)).name, "더보기", "메뉴 이름")
+        t.eq(
+          await menuItems(t),
+          [
+            ["최고 관리자", "menuitemradio", "false", null, false],
+            ["관리자", "menuitemradio", "true", null, false],
+            ["보기 전용", "menuitemradio", "false", null, false],
+            ["초대 링크 복사", "menuitem", null, null, true],
+            ["인쇄", "menuitem", null, null, true],
+            ["비활성화", "menuitem", null, "danger", true],
+          ],
+          "항목 · 고른 것 · 위험 맨 아래"
+        )
+        t.eq(
+          (await menuGroups(t))[0],
+          "역할 변경",
+          "이름 붙은 메뉴는 제 묶음(이름 = 메뉴 이름)"
+        )
+        await t.page.keyboard.press("Escape")
+        await menuClosed(t)
+        await focusIs(t, "page-more", "Esc — 연 버튼으로")
+        // 역할 고르기 — End(위험) → ↑ 셋 = 보기 전용
+        await openMore(t, "dp-more")
+        await t.page.keyboard.press("End")
+        t.eq(await activeText(t), "비활성화", "End — 맨 아래 위험")
+        for (let i = 0; i < 3; i++) await t.page.keyboard.press("ArrowUp")
+        t.eq(await activeText(t), "보기 전용", "↑ 셋")
+        await t.page.keyboard.press("Enter")
+        await menuClosed(t)
+        await t.page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid="dp-log"]')?.textContent ===
+            "역할 보기 전용"
+        )
+        // 위험 — 확인 창 · 닫히면 「더보기」로
+        await openMore(t, "dp-more")
+        await t.page.keyboard.press("End")
+        await t.page.keyboard.press("Enter")
+        await menuClosed(t)
+        await shownSlot(t, "confirm-dialog")
+        t.eq(
+          (await named(t, '[data-slot="confirm-dialog"]')).name,
+          "「김담당」을 비활성화할까요?",
+          "확인 창"
+        )
+        await t.page.locator('[data-slot="confirm-cancel"]').click()
+        await gone(t, "confirm-dialog")
+        await focusIs(t, "page-more", "닫히면 연 버튼(더보기)으로")
+      },
+    "detail-page 위험(G3-4) · 메뉴 버튼 처리 중(1280) — 삭제는 테두리 + 위험 글 · 확인 창이 닫히면 삭제로 포커스 · 상태 메뉴를 고르면 처리 중 뒤 배지가 바뀜":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const del = '[data-testid="dp-delete"]'
+        t.eq(
+          [
+            await t.page.locator(del).getAttribute("data-variant"),
+            await t.page.locator(del).getAttribute("data-tone"),
+          ],
+          ["outline", "danger"],
+          "테두리 + 위험"
+        )
+        t.eq(
+          await t.css(del, "color"),
+          await t.token(del, "danger-soft-foreground"),
+          "위험 글색"
+        )
+        await hydrated(t, del)
+        await t.page.locator(del).click()
+        await shownSlot(t, "confirm-dialog")
+        await t.page.locator('[data-slot="confirm-cancel"]').click()
+        await gone(t, "confirm-dialog")
+        await focusIs(t, "dp-delete", "닫히면 연 버튼(삭제)으로")
+        // 상태 변경 — 메뉴 버튼(Enter · End · Enter) → 처리 중 → 배지
+        await hydrated(t, '[data-testid="dp-status-menu"]')
+        await t.$("@dp-status-menu").focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        t.eq((await named(t, MENU)).name, "상태 변경", "메뉴 이름 = 버튼 글")
+        await t.page.keyboard.press("End")
+        await t.page.keyboard.press("Enter")
+        await menuClosed(t)
+        await t.page
+          .locator('[data-testid="dp-status-menu"][data-pending="true"]')
+          .waitFor()
+        await t.page.waitForFunction(
+          () =>
+            document
+              .querySelector(
+                '[data-testid="dp-status"] [data-slot="status-badge"]'
+              )
+              ?.textContent.trim() === "완료"
+        )
+        t.ok(true, "처리 중 → 완료")
+      },
+    "detail-page 머리 글줄(G3-7 · 8) — 360 긴 이메일 meta는 칸 안에서 끊음(글 그대로 · 머리 넘침 0) · 배지는 앱이 준 뜻 있는 아이콘":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        const m = await t.page
+          .locator('[data-testid="dp-more"] [data-slot="page-head"]')
+          .evaluate((h) => {
+            const sub = h.querySelector(".kui-page-sub[data-num]")
+            const lh = parseFloat(getComputedStyle(sub).lineHeight)
+            const badge = h.querySelector('[data-slot="status-badge"] svg')
+            return {
+              text: sub.textContent,
+              lines: Math.round(sub.getBoundingClientRect().height / lh),
+              over: h.scrollWidth - h.clientWidth,
+              subOver: sub.scrollWidth - sub.clientWidth,
+              lucide: badge?.classList.contains("lucide") ?? false,
+              hidden: badge?.getAttribute("aria-hidden"),
+            }
+          })
+        t.eq(
+          m.text,
+          "kim.damdang.operations-team-lead.seoul-head-office@example-company.co.kr · #A-1001",
+          "글 그대로(자르지 않음)"
+        )
+        t.ok(m.lines >= 2, `칸 안에서 끊음(${m.lines}줄)`)
+        t.eq([m.over, m.subOver], [0, 0], "머리 · 글줄 넘침 0")
+        t.eq(
+          [m.lucide, m.hidden],
+          [true, "true"],
+          "배지 아이콘 = 앱 아이콘 · 읽지 않음"
+        )
+        t.eq(await t.overflow(), 0, "쪽 넘침")
+      },
+    "detail-page 열린 「더보기」(360) — 네 테마 axe 0": openAxe(async (t) => {
+      await t.page.setViewportSize({ width: 360, height: 800 })
+      await openMore(t, "dp-more")
+    }),
     "detail-page 주 행동이 처리 중이면 보조(인쇄)도 잠김 — 행동 줄 ButtonGroup isPending":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -407,7 +718,7 @@ const detailPage = {
         await t.page.locator('[data-testid="dp-approve"]').click()
         const print = t.page
           .locator(
-            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button'
+            '[data-testid="dp-320"] [data-slot="button-group"] .kui-button:visible'
           )
           .first()
         await t.page.waitForFunction(
@@ -450,6 +761,28 @@ const formPage = {
           0.5,
           "옆칸 320"
         )
+      },
+    "form-page 좁은 폭(360)에서도 [취소][저장]은 접지 않음 — 「더보기」 없음 · 같은 폭 두 칸(결정 161 G3-5)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        const r = await actionRow(t, "fp-two")
+        t.eq(
+          r.map((b) => [b.text, b.slot]),
+          [
+            ["취소", "button-link"],
+            ["저장", "button"],
+          ],
+          "폼 줄은 그대로"
+        )
+        t.eq(
+          await t.page
+            .locator('[data-testid="fp-two"] [data-slot="page-more"]')
+            .count(),
+          0,
+          "더보기 없음"
+        )
+        t.near(r[0].w, r[1].w, 1, "같은 폭 두 칸")
       },
     "form-page one — 한 열 560 · 단추는 맨 아래(옆칸 다음) · center는 가운데":
       async (t) => {

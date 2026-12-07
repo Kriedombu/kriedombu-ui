@@ -25,7 +25,7 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label) · 보조 줄(meta)"
+      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음)"
     },
     "primaryAction": {
       "required": false,
@@ -38,7 +38,7 @@
       "tsType": {
         "name": "readonly SecondaryAction[]"
       },
-      "description": "보조 행동 자료 — 테두리 버튼 · 인쇄({ print: true })"
+      "description": "보조 행동 자료 — 테두리 버튼(위험 글 tone: \"danger\" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 틀이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)를 받음 — 확인 창이 닫히면 포커스을 돌려줄 자리"
     },
     "notice": {
       "required": false,
@@ -114,7 +114,7 @@
     {
       "id": "detail-page--1",
       "name": "쓰는 법",
-      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"OR-1124-01\", badge: { tone: \"warning\", label: \"승인 대기\" } }}\n  secondaryActions={[{ print: true }]}\n  primaryAction={{ label: \"승인\", onPress: approve }}\n  aside={summary}\n>\n  {sections}\n</DetailPage>"
+      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"OR-1124-01\", badge: { tone: \"warning\", label: \"승인 대기\" } }}\n  secondaryActions={[\n    { label: \"상태 변경\", menu: statusSections, onAction: changeStatus },\n    { print: true },\n    { label: \"삭제\", tone: \"danger\", onPress: (opener) => askDelete(opener) },\n  ]}\n  primaryAction={{ label: \"승인\", onPress: approve }}\n  aside={summary}\n>\n  {sections}\n</DetailPage>"
     },
     {
       "id": "detail-page--2",

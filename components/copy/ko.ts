@@ -506,6 +506,8 @@ export const ko = {
   },
   menu: { label: "메뉴", empty: "항목이 없습니다" },
   rowMenu: { label: (name: string) => `『${name}』 줄 메뉴` },
+  /** 페이지 틀 행동 줄 — 넘친 보조 행동을 담는 메뉴 단추(결정 161 G3-6) */
+  pageHead: { more: "더보기" },
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
   alert: {
     remove: "제거",

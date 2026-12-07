@@ -7,6 +7,8 @@
 //   ⑤ 자리 — 조립 필드(components/lint/assembly-fields.ts)의 allowedIn · mustNotContain(D10 ⑤): 틀이 놓일 셸 · 틀 안의 틀 0
 //   ⑥ 상위 이동 하나 — 보이는 현재 위치(breadcrumb)와 머리 상위 링크(page-parent)가 한 쪽에 함께 있으면 위반(규칙 4.7 · 결정 147 ·
 //      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 틀 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
+//   ⑦ 행동 줄 아이콘 — 머리 행동 자리(page-actions) 한 줄에서 글 앞 아이콘이 있는 단추와 없는 단추를 섞지 않음(결정 161 G3-2 ·
+//      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 셈하지 않는다
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
@@ -278,6 +280,29 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       shown
     ).length,
   }
+  // ⑦ 행동 줄 아이콘 — 보이는 단추마다 첫 자식이 아이콘 칸(kui-button-icon)인지
+  const mixed: string[] = []
+  for (const row of document.querySelectorAll('[data-slot="page-actions"]')) {
+    if (!shown(row)) continue
+    const buttons = [...row.querySelectorAll(".kui-button")].filter(
+      (b) => shown(b) && b.getAttribute("data-slot") !== "page-more"
+    )
+    const lead = buttons.filter((b) =>
+      b.firstElementChild?.classList.contains("kui-button-icon")
+    )
+    if (lead.length && lead.length < buttons.length)
+      mixed.push(
+        `${buttons.length - lead.length}개 없음(${buttons
+          .filter((b) => !lead.includes(b))
+          .map((b) => b.textContent?.trim())
+          .join(" · ")})`
+      )
+  }
+  if (mixed.length)
+    violations.push(
+      `행동 줄 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 행동은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 틀이 줄을 따름)`
+    )
+
   if (upward.breadcrumb && upward.parent)
     violations.push(
       `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`

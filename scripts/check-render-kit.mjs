@@ -52,6 +52,10 @@ const BTN = (n, v = "primary") =>
     (_, i) => `<button data-variant="${v}">단추${i}</button>`
   ).join("")
 
+/** 글 앞 아이콘 칸이 있는 kui 단추(Button startIcon 꼴 — 첫 자식 .kui-button-icon) */
+const ICON_BTN = (label, v = "outline") =>
+  `<button class="kui-button" data-variant="${v}"><span class="kui-button-icon">+</span><span>${label}</span></button>`
+
 // [이름, HTML, 기대(갈래 → 위반 글 꼴 · 없으면 0)]
 const CASES = [
   ["깨끗한 쪽", doc(PANEL(BTN(1)) + PANEL(BTN(1, "secondary"))), []],
@@ -190,6 +194,23 @@ const CASES = [
     [
       /상위 이동 둘 — 현재 위치\(Breadcrumb 1\)와 머리 상위 링크\(parentLink 1\)/,
     ],
+  ],
+  // ⑦ 행동 줄 아이콘(결정 161 G3-2) — 머리 행동 자리 한 줄에서 글 앞 아이콘을 섞지 않음 · 「더보기」(page-more)와 숨은 단추는 셈하지 않음
+  [
+    "행동 줄 아이콘 — 모두 있음 · 모두 없음 · 「더보기」와 숨은 단추는 셈하지 않음 · 줄이 다르면 따로",
+    doc(
+      `<div data-slot="page-actions">${ICON_BTN("복제")}<button class="kui-button" data-slot="page-more"><span>더보기</span><span class="kui-button-icon">v</span></button><span style="display:none"><button class="kui-button"><span>숨음</span></button></span>${ICON_BTN("초대")}</div>` +
+        `<div data-slot="page-actions"><button class="kui-button" data-variant="outline"><span>인쇄</span></button></div>` +
+        PANEL()
+    ),
+    [],
+  ],
+  [
+    "행동 줄 아이콘 섞임 — 아이콘 있는 주 단추 + 아이콘 없는 보조",
+    doc(
+      `<div data-slot="page-actions"><button class="kui-button" data-variant="outline"><span>복제</span></button>${ICON_BTN("초대")}</div>${PANEL()}`
+    ),
+    [/행동 줄 아이콘 섞임 1 — 1개 없음\(복제\)/],
   ],
   [
     "글꼴을 불러오지 못함",
