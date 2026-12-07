@@ -1,8 +1,9 @@
 // 날짜 · 시각 글 — 보이는 꼴은 시스템이 닫는다(규칙 27 · 빈틈 G9 · 결정 161), 값은 ISO
-//   꼴 셋(G9-1 — Atlassian full · long · medium · CLDR dateStyle처럼 길이 단계로 닫음):
+//   꼴 넷(G9-1 — Atlassian full · long · medium · CLDR dateStyle처럼 길이 단계로 닫음 · 결정 162 G19-2가 넓힘):
 //     numeric 「2026.10.12」(기본 — 05 여쭘-2 · 어드민도 점 · G9-7) · monthDay 「10월 12일」 · long 「2026년 10월 12일」
-//   요일은 쓰는 쪽이 켬(G9-2) · 괄호 앞 붙임 「10월 12일(월)」(G9-3) · 월일 꼴의 연도는 기준 날(today)과 다른 해만(G9-4)
-//   날짜 + 시각은 12시간 「2026.12.07 오전 9:05」(G9-8 — timeText 꼴)
+//     short 「10.12」(차트 축 · 툴팁 · 글 요약 — 숫자 꼴에서 연도만 뺀 것 · G19-1)
+//   요일은 쓰는 쪽이 켬(G9-2) · 괄호 앞 붙임 「10월 12일(월)」(G9-3) · 월일 · 짧은 꼴의 연도는 기준 날(today)과 다른 해만(G9-4 · G19-3)
+//   날짜 + 시각은 12시간 「2026.12.07 오전 9:05」(G9-8 — timeText 꼴). 하이픈 「2026-10-12」 · 24시간 「09:00」은 내지 않음(결정 162 G18)
 // 런타임 ICU(Intl.DateTimeFormat)에 맡기지 않는다 — ICU · CLDR 판마다 글이 달라질 수 있고(CLDR 49의 한국어 날짜 「/」처럼)
 // 서버와 브라우저의 판이 다르면 서버 HTML과 첫 그림이 갈린다(결정 121). 낱말은 문구(copy/ko.ts date · time), 셈은 여기
 import {
@@ -131,12 +132,12 @@ function readClock(
 
 // ── 꼴 ────────────────────────────────────────────────
 
-/** 날짜 꼴 — numeric 「2026.10.12」 · monthDay 「10월 12일」 · long 「2026년 10월 12일」(G9-1) */
-export type DateTextStyle = "numeric" | "monthDay" | "long"
+/** 날짜 꼴 — numeric 「2026.10.12」 · monthDay 「10월 12일」 · long 「2026년 10월 12일」(G9-1) · short 「10.12」(G19-2) */
+export type DateTextStyle = "numeric" | "monthDay" | "long" | "short"
 
 /**
- * 날짜 글의 꼴(G9-1 · 2 · 4) — 꼴마다 받는 것을 형으로 닫는다.
- * 숫자 꼴은 요일 · 기준 날을 받지 않고, 기준 날은 월일 꼴만(긴 꼴은 늘 연도가 있다)
+ * 날짜 글의 꼴(G9-1 · 2 · 4 · G19-2 · 3) — 꼴마다 받는 것을 형으로 닫는다.
+ * 숫자 꼴은 요일 · 기준 날을 받지 않고, 기준 날은 월일 · 짧은 꼴만(긴 꼴은 늘 연도가 있다). 짧은 꼴은 요일을 받지 않는다(축 글)
  */
 export type DateTextOptions =
   | { style?: "numeric"; weekday?: never; today?: never }
@@ -156,8 +157,23 @@ export type DateTextOptions =
       weekday?: boolean
       today?: never
     }
+  | {
+      /**
+       * 짧은 꼴 「10.12」 — 차트 축 글 · 툴팁 · 글 요약의 기간(「11.16 - 11.22」 — dateRangeText). 숫자 꼴에서 연도만 뺀 것(G19-1)
+       */
+      style: "short"
+      weekday?: never
+      /**
+       * 기준 날(ISO). 이 날과 다른 해이면 숫자 꼴 「2025.12.29」로 낸다(G19-3 — G9-4와 한 식).
+       * 주지 않거나 못 읽으면 연도를 붙이지 않는다 — 부품은 시계를 보지 않는다
+       */
+      today?: string | null
+    }
 
 const pad = (n: number) => String(n).padStart(2, "0")
+
+const numericText = (v: Moment) =>
+  `${String(v.y).padStart(4, "0")}.${pad(v.m)}.${pad(v.d)}`
 
 function dayText(v: Moment, options: DateTextOptions | undefined): string {
   const o = options ?? {}
@@ -167,7 +183,10 @@ function dayText(v: Moment, options: DateTextOptions | undefined): string {
     const ref = readMoment(o.today)
     text = ref && ref.y !== v.y ? c.long(v.y, v.m, v.d) : c.monthDay(v.m, v.d)
   } else if (o.style === "long") text = c.long(v.y, v.m, v.d)
-  else return `${String(v.y).padStart(4, "0")}.${pad(v.m)}.${pad(v.d)}`
+  else if (o.style === "short") {
+    const ref = readMoment(o.today)
+    return ref && ref.y !== v.y ? numericText(v) : `${pad(v.m)}.${pad(v.d)}`
+  } else return numericText(v)
   if (!o.weekday) return text
   const w = c.weekdays[utcDay(v.y, v.m, v.d).getUTCDay()] ?? ""
   return c.withWeekday(text, w)
@@ -177,7 +196,7 @@ const clockText = (t: { h: number; min: number }) =>
   `${t.h < 12 ? ko.time.am : ko.time.pm} ${t.h % 12 || 12}:${pad(t.min)}`
 
 /**
- * 날짜 글. 기본은 숫자 꼴 「2026.10.12」(규칙 27), options로 월일 · 긴 꼴 · 요일 · 기준 날.
+ * 날짜 글. 기본은 숫자 꼴 「2026.10.12」(규칙 27), options로 월일 · 긴 꼴 · 짧은 꼴(차트 축 「10.12」) · 요일 · 기준 날.
  * 받는 값: 「2026-10-12」 · 「2026-10-12T09:05」(적힌 그대로) · 「2026-10-12T00:05:00Z」 · 「…+09:00」(서울 날짜로). 못 읽으면 빈 글
  */
 export function dateText(
@@ -188,7 +207,10 @@ export function dateText(
   return v ? dayText(v, options) : ""
 }
 
-/** 기간 글 「2026.11.25 - 2026.11.30」 — 꼴은 dateText와 같음. 한쪽만 있으면 그 쪽과 하이픈 */
+/**
+ * 기간 글 「2026.11.25 - 2026.11.30」 — 꼴은 dateText와 같음(짧은 꼴이면 툴팁 · 글 요약의 「11.16 - 11.22」 — G19-4 · 규칙 4.13 하이픈).
+ * 한쪽만 있으면 그 쪽과 하이픈
+ */
 export function dateRangeText(
   from: string | null | undefined,
   to: string | null | undefined,

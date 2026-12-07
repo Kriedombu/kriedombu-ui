@@ -6,6 +6,7 @@ import {
   ChartFrame,
   DonutChart,
   EmptyState,
+  dateText,
   type AreaDatum,
   type DonutDatum,
 } from "kriedombu-ui"
@@ -13,11 +14,17 @@ import {
 import { KO60, Section } from "./_section"
 
 const num = (v: number) => v.toLocaleString("ko-KR")
-const DAYS: AreaDatum[] = Array.from({ length: 30 }, (_, i) => ({
-  label: `11/${i + 1}`,
-  range: `2026.11.${String(i + 1).padStart(2, "0")}`,
-  value: 20 + ((i * 37) % 45) + (i % 7 === 0 ? 30 : 0),
-}))
+/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다) */
+const TODAY = "2026-12-07"
+/** 날짜 축 글은 패키지 짧은 꼴 「11.01」 · 툴팁은 숫자 꼴 「2026.11.01」(결정 162 G19) */
+const DAYS: AreaDatum[] = Array.from({ length: 30 }, (_, i) => {
+  const day = `2026-11-${String(i + 1).padStart(2, "0")}`
+  return {
+    label: dateText(day, { style: "short", today: TODAY }),
+    range: dateText(day),
+    value: 20 + ((i * 37) % 45) + (i % 7 === 0 ? 30 : 0),
+  }
+})
 const STATUS: DonutDatum[] = [
   { id: "wait", label: "승인 대기", value: 5 },
   { id: "ready", label: "출고 준비", value: 3 },

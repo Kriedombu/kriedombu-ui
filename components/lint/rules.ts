@@ -1144,6 +1144,17 @@ export const HAND_DATE_PATHS = [
     example: `<p>{iso.slice(0, 10).replaceAll("-", ".")}</p>`,
     head: `const iso = "2026-11-25"\n`,
   },
+  // 결정 162 G19 구멍: 축 짧은 날짜 「10.12」를 패키지 글을 잘라 · ISO 글 조각을 이어 만드는 길(짧은 꼴은 style: "short")
+  {
+    what: "패키지 날짜 글 자르기(dateText(…).slice · split · replace)",
+    example: `<p>{dateText(iso).slice(5)}</p>`,
+    head: `import { dateText } from "kriedombu-ui"\nconst iso = "2026-10-12"\n`,
+  },
+  {
+    what: "ISO 날짜 글 조각 이어 붙임(「${iso.slice(5, 7)}.${iso.slice(8, 10)}」)",
+    example: "<p>{`${iso.slice(5, 7)}.${iso.slice(8, 10)}`}</p>",
+    head: `const iso = "2026-10-12"\n`,
+  },
 ] as const
 /** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
 export const HAND_DATE_CLEAN = [
@@ -1177,6 +1188,22 @@ export const HAND_DATE_CLEAN = [
     example: `<p>{dateText("2026-11-25")} {dateTimeText("2026-11-25T09:10")}</p>`,
     head: `import { dateText, dateTimeText } from "kriedombu-ui"\n`,
   },
+  {
+    what: "패키지 짧은 꼴을 글에 이어 붙임",
+    example:
+      '<p>{`${dateText(iso, { style: "short" })}부터 ${dateText(iso)}까지`}</p>',
+    head: `import { dateText } from "kriedombu-ui"\nconst iso = "2026-10-12"\n`,
+  },
+  {
+    what: "앞뒤를 잘라 줄인 글(「abcd…0123」)",
+    example: "<p>{`${id.slice(0, 4)}…${id.slice(-4)}`}</p>",
+    head: `const id = "abcdef0123"\n`,
+  },
+  {
+    what: "날짜 함수가 아닌 글 자르기",
+    example: `<p>{title.slice(0, 10)} {name.split(" ")[0]}</p>`,
+    head: `const title = "가나다"\nconst name = "가 나"\n`,
+  },
 ] as const
 
 const DATE_GETTER = /^get(?:UTC)?(?:FullYear|Month|Date|Day|Hours|Minutes)$/
@@ -1204,20 +1231,46 @@ const KO_DATE_FRAME =
 const isLit = (n: N, v: string) => n?.type === "Literal" && n.value === v
 const isDashRegex = (n: N) =>
   n?.type === "Literal" && n.regex?.pattern === "-" && /g/.test(n.regex.flags)
+/** 패키지 날짜 글 함수 부름 — dateText(…) · kui.dateText(…) */
+const DATE_FNS = /^(?:dateText|dateRangeText|dateTimeText|timeText)$/
+const isDateFnCall = (n: N) =>
+  n?.type === "CallExpression" &&
+  DATE_FNS.test(
+    n.callee.type === "Identifier"
+      ? n.callee.name
+      : n.callee.type === "MemberExpression"
+        ? (keyName(n.callee.property) ?? "")
+        : ""
+  )
+/** 글 자르기 · 바꾸기 — 패키지 날짜 글의 꼴을 손으로 바꾸는 길(짧은 꼴은 style: "short" — 결정 162 G19) */
+const CUT = /^(?:slice|substring|substr|split|replace|replaceAll)$/
+const isNumLit = (n: N) =>
+  (n?.type === "Literal" && typeof n.value === "number") ||
+  (n?.type === "UnaryExpression" &&
+    n.operator === "-" &&
+    n.argument?.type === "Literal" &&
+    typeof n.argument.value === "number")
+/** 숫자 자리로 자른 조각 — x.slice(5, 7) · x.substring(8) */
+const isPiece = (n: N) =>
+  isCall(n, /^(?:slice|substring|substr)$/) &&
+  n.arguments.length > 0 &&
+  n.arguments.every(isNumLit)
+/** 날짜 구분 기호 — 조각 사이 글이 이것뿐이면 날짜 글(「…」 같은 줄임은 아님) */
+const DATE_SEP = /^(?:\.|\/|-|\. )$/
 
 const noHandDate: Rule.RuleModule = {
   meta: {
     type: "problem",
     docs: {
       description:
-        '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".")) — dateText · dateTimeText · timeText로(결정 161 G9 · 꼴 · 요일 · 연도는 시스템)',
+        '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".") · 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임) — dateText · dateTimeText · timeText로(결정 161 G9 · 결정 162 G19 짧은 꼴 · 꼴 · 요일 · 연도는 시스템)',
     },
     schema: [],
   },
   create(context) {
     const flagged = new Set<N>()
     const why = (what: string) =>
-      `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 셋 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9)`
+      `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 넷 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9 · 차트 축 짧은 꼴 「10.12」는 style: "short" — 결정 162 G19)`
     const inFlagged = (node: N) =>
       context.sourceCode.getAncestors(node).some((a: N) => flagged.has(a))
     return {
@@ -1227,7 +1280,19 @@ const noHandDate: Rule.RuleModule = {
           .map((q: N) => q.value.cooked ?? q.value.raw)
           .join("\u0001")
         let what: string | null = null
+        const src = (n: N) => context.sourceCode.getText(n.callee.object)
+        const pieces = node.expressions.some(
+          (e: N, i: number) =>
+            i > 0 &&
+            isPiece(e) &&
+            isPiece(node.expressions[i - 1]) &&
+            src(e) === src(node.expressions[i - 1]) &&
+            DATE_SEP.test(
+              node.quasis[i].value.cooked ?? node.quasis[i].value.raw
+            )
+        )
         if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 틀"
+        else if (pieces) what = "ISO 날짜 글 조각 이어 붙임"
         else if (
           node.expressions.reduce(
             (a: number, e: N) => a + dateGetterCalls(e),
@@ -1249,6 +1314,19 @@ const noHandDate: Rule.RuleModule = {
         report(context, "no-hand-date", node, why("월 셈 getMonth() + 1"))
       },
       CallExpression(node: N) {
+        if (isCall(node, CUT) && isDateFnCall(node.callee.object)) {
+          if (inFlagged(node)) return
+          flagged.add(node)
+          report(
+            context,
+            "no-hand-date",
+            node,
+            why(
+              `패키지 날짜 글 자르기 ${keyName(node.callee.property)}() — 꼴은 style로(차트 축 「10.12」는 style: "short")`
+            )
+          )
+          return
+        }
         if (!isCall(node, /^(?:replaceAll|replace)$/)) return
         const [from, to] = node.arguments
         const dash =

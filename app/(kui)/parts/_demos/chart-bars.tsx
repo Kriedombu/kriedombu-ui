@@ -6,6 +6,8 @@ import {
   ChartFrame,
   EmptyState,
   Legend,
+  dateRangeText,
+  dateText,
   type BarDatum,
 } from "kriedombu-ui"
 
@@ -16,17 +18,23 @@ const won = (v: number) => `${num(v)}원`
 const wonAxis = (v: number) =>
   v >= 10000 ? `${num(Math.round(v / 10000))}만` : num(v)
 
-const WEEKS: BarDatum[] = Array.from({ length: 12 }, (_, i) => {
-  const m = 9 + Math.floor(i / 4)
-  const w = (i % 4) + 1
-  return {
-    label: `${m}/${w}`,
-    range: `${m}월 ${w}주`,
-    value:
-      [820, 1200, 640, 1500, 990, 1320, 760, 1100, 1450, 880, 1260, 1380][i] *
-      1000,
-  }
-})
+/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
+const TODAY = "2026-12-07"
+/** 날짜 축 글 · 툴팁 기간 · 글 요약은 패키지 짧은 꼴(결정 162 G19 — 「10.12」 · 「11.16 - 11.22」 · 다른 해만 연도) */
+const SHORT = { style: "short", today: TODAY } as const
+/** 2026-08-31(월)부터 i주 뒤 날짜 값(ISO) */
+const weekDay = (i: number, plus = 0) =>
+  new Date(Date.UTC(2026, 7, 31 + i * 7 + plus)).toISOString().slice(0, 10)
+
+const WEEKS: BarDatum[] = [
+  820, 1200, 640, 1500, 990, 1320, 760, 1100, 1450, 880, 1260, 1380,
+].map((v, i) => ({
+  label: dateText(weekDay(i), SHORT),
+  range: dateRangeText(weekDay(i), weekDay(i, 6), SHORT),
+  value: v * 1000,
+}))
+const TOP = WEEKS.reduce((a, b) => (b.value > a.value ? b : a))
+const WEEKS_SUMMARY = `가장 많은 주는 ${TOP.range}로 ${won(TOP.value)}입니다. 12주 합계는 ${won(WEEKS.reduce((n, w) => n + w.value, 0))}입니다.`
 const KIND: (BarDatum & { share: number })[] = [
   { label: "승인 대기", value: 5, tone: "warning", share: 6 },
   { label: "출고 준비", value: 12, share: 14 },
@@ -42,10 +50,7 @@ export default function BarsDemo() {
     <>
       <Section id="weeks" title="지난 12주 매출">
         <div data-testid="weeks" style={{ maxWidth: 720 }}>
-          <ChartFrame
-            title="주간 매출(12주)"
-            summary="10월 2주가 1,500,000원으로 가장 많습니다. 12주 합계는 13,300,000원입니다."
-          >
+          <ChartFrame title="주간 매출(12주)" summary={WEEKS_SUMMARY}>
             <Bars
               data={WEEKS}
               name="결제 합계"

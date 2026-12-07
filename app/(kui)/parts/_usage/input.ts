@@ -137,7 +137,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "options",
         of: "dateText",
-        note: "날짜 글의 꼴 — 숫자 「2026.10.12」(기본) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · weekday 「(월)」 · today와 다른 해만 연도. 표 · 목록 줄 · 카드 · 머리 meta는 숫자, 정의 목록 · 안내 문장 · 기간은 월일. 하이픈 「2026-10-12」 · 24시간은 내지 않음 — 결정 162 G18",
+        note: "날짜 글의 꼴 — 숫자 「2026.10.12」(기본) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · short 「10.12」 · weekday 「(월)」 · today와 다른 해만 연도. 표 · 목록 줄 · 카드 · 머리 meta는 숫자, 정의 목록 · 안내 문장 · 기간은 월일, 차트 축 · 툴팁 · 글 요약의 기간은 짧은 꼴(결정 162 G19). 하이픈 「2026-10-12」 · 24시간은 내지 않음 — 결정 162 G18",
       },
     ],
     code: `import { DateField, dateText } from "kriedombu-ui"

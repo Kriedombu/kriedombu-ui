@@ -137,7 +137,7 @@ export default {
           "값 이름"
         )
         t.ok(
-          /11월 4주.*1,380,000원/.test(
+          /11\.16 - 11\.22.*1,380,000원/.test(
             await t.$(q("weeks", '[data-slot="chart-tip"]')).textContent()
           ),
           "range · 값 글"
@@ -243,7 +243,10 @@ export default {
               .textContent,
           ])
         t.eq(name, "주간 매출(12주)", "이름")
-        t.ok(desc.startsWith("10월 2주가 1,500,000원"), "설명 = 요약")
+        t.ok(
+          desc.startsWith("가장 많은 주는 09.21 - 09.27로 1,500,000원"),
+          "설명 = 요약(짧은 꼴 기간 — 결정 162 G19-4)"
+        )
         t.eq(
           await t
             .$(q("weeks", '[data-slot="chart-live"]'))
@@ -253,12 +256,27 @@ export default {
         )
         await t.$(svg("weeks")).focus()
         await t.page.keyboard.press("Home")
-        t.eq(await live(t, "weeks"), "9월 1주 820,000원", "읽는 글")
+        t.eq(await live(t, "weeks"), "08.31 - 09.06 820,000원", "읽는 글")
         t.eq(
           await t.$(q("weeks", "figcaption h3")).textContent(),
           "주간 매출(12주)",
           "제목 단계 3"
         )
+      },
+    "빈틈 G19 날짜 축 글은 짧은 꼴 「08.31」(숫자 꼴에서 연도만 뺀 것 · 솎은 뒤 남은 글 모두 · 마지막 칸 11.16)":
+      async (t) => {
+        await t.open()
+        await ready(t, "weeks")
+        const labels = await t.page
+          .locator(q("weeks", "text[data-label]"))
+          .allTextContents()
+        t.ok(labels.length > 1, `축 글 ${labels.length}`)
+        t.eq(
+          labels.filter((l) => !/^\d{2}\.\d{2}$/.test(l)),
+          [],
+          "짧은 꼴이 아닌 축 글"
+        )
+        t.eq(labels.at(-1), "11.16", "끝 라벨")
       },
     "UC-97-05 · 06 범례 — 목록 + 이름 · 글 + 값 + 몫 · 색 점 장식 · 올리면 같은 칸":
       async (t) => {

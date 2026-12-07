@@ -469,8 +469,9 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
 })
 
-// ①-손 날짜(결정 161 ④ · 빈틈 G9 구멍): 닫은 목록(HAND_DATE_PATHS)마다 1 · 비슷한 정상 꼴(HAND_DATE_CLEAN — 판 번호 · + 1 · get 하나 · 개수 글 ·
-// 하이픈 공백 · 패키지 날짜 함수)은 0. 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 꼴 목록으로 잼
+// ①-손 날짜(결정 161 ④ · 빈틈 G9 구멍 · 결정 162 G19 짧은 날짜 구멍 — 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임): 닫은 목록(HAND_DATE_PATHS)마다 1 ·
+// 비슷한 정상 꼴(HAND_DATE_CLEAN — 판 번호 · + 1 · get 하나 · 개수 글 · 하이픈 공백 · 패키지 날짜 함수 · 짧은 꼴 이어 붙임 · 앞뒤 줄임 · 날짜 아닌 글 자르기)은 0.
+// 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 꼴 목록으로 잼
 test("①-손 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 정상 꼴 0", async () => {
   for (const p of HAND_DATE_PATHS)
     assert.deepEqual(
