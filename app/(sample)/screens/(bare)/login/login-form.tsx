@@ -1,6 +1,6 @@
 "use client"
 
-// 화면6 폼 — 48 판 하나: 제목(--t) · 설명(--x) · 65 알림(폼 위, 실패 때) · 13 메일 · 24 비밀번호(보기) · 28 유지 · 1 주 단추(꽉 참) · 안내 글
+// 화면6 폼 — 틀 FocusPage가 판 · 제목(--t) · 설명(--x)을 그림(결정 162 G15) · 65 알림(판 밖 위, 실패 때 — 틀 notice) · 13 메일 · 24 비밀번호(보기) · 28 유지 · 1 주 단추(꽉 참) · 안내 글
 // 빈 칸과 형식은 제출할 때 → 첫 오류 칸 초점. 실패하면 폼 위 알림(남은 시도) + 두 칸 오류 + 첫 칸 초점. 처리 중에는 칸과 단추가 잠긴다.
 // 붙기 전에 적은 글과 유지 체크는 붙은 직후 받는다(13 · 28이 DOM 값을 이어받음). 붙기 전 제출은 아무 일도 하지 않는다(method="dialog").
 // 들어간 뒤 뒤로 가기가 로그인으로 돌아오지 않게 replace. 별표 없음. 잠김 · 막힌 계정도 단추를 막지 않고 누르면 알림(05 60·70-27)
@@ -14,7 +14,6 @@ import {
   Checkbox,
   Field,
   FocusPage,
-  Panel,
   PasswordField,
   notify,
 } from "kriedombu-ui"
@@ -138,108 +137,98 @@ export function LoginForm({
       focusFirstError(form.current)
     }
   }
-  // 판 위 이름 — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4 — 틀 FocusPage의 한 열이 쥠)
-  const panel = (
-    <>
-      <p
-        className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
-        data-slot="demo-brand"
-        data-testid="login-name"
-      >
-        <LogoRing />
-        {screenCopy.login.intro}
-      </p>
-      <Panel as="div" data-testid="login-panel">
-        <form
-          ref={form}
-          method="dialog"
-          noValidate
-          aria-labelledby="login-title"
-          onSubmit={submit}
-          className="flex flex-col gap-(--kui-k)"
-          data-testid="login-form"
-        >
-          {forced && <AutoSubmit selector='[data-testid="login-form"]' />}
-          {/* kui-allow no-page-skeleton: 가운데 한 장 틀(FocusPage)에는 제목 자리가 없어 판 안 폼 이름이 페이지 제목(70 화면6) — 틀 빈틈(결정 161 ④ 보고) */}
-          <h1
-            id="login-title"
-            className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
-          >
-            {c.title}
-          </h1>
-          <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) text-(--muted)">
-            {c.description}
-          </p>
-          {notice && (
-            <Alert
-              tone={notice.tone}
-              live={notice.tone === "danger" ? "alert" : "status"}
-              title={notice.title}
-              description={notice.text}
-            >
-              {notice.link && (
-                <ButtonLink
-                  size="sm"
-                  variant="outline"
-                  href={next ?? "/screens/admin"}
-                >
-                  {c.goNext}
-                </ButtonLink>
-              )}
-            </Alert>
-          )}
-          <Field
-            label={c.email}
-            name="email"
-            type="email"
-            autoComplete="username"
-            defaultValue={
-              forced
-                ? state === "long"
-                  ? `${EN60}@example.com`
-                  : "manager@example.com"
-                : undefined
-            }
-            hideRequiredMark
-            isRequired
-            isPending={busy}
-            isInvalid={Boolean(errors.email)}
-            errorMessage={errors.email}
-          />
-          <PasswordField
-            label={c.password}
-            name="password"
-            autoComplete="current-password"
-            defaultValue={forced ? "wrong-password" : undefined}
-            hideRequiredMark
-            isRequired
-            isPending={busy}
-            isInvalid={Boolean(errors.password)}
-            errorMessage={errors.password}
-          />
-          <Checkbox
-            name="keep"
-            isSelected={keep}
-            onChange={setKeep}
-            isReadOnly={busy}
-          >
-            {c.keep}
-          </Checkbox>
-          <Button type="submit" fullWidth isPending={busy} data-testid="login">
-            {c.submit}
-          </Button>
-          <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) text-(--muted)">
-            {c.help}
-          </p>
-        </form>
-      </Panel>
-    </>
+  // 판 위 이름(top) — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4 — 틀 FocusPage의 한 열이 쥠)
+  const top = (
+    <p
+      className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
+      data-slot="demo-brand"
+      data-testid="login-name"
+    >
+      <LogoRing />
+      {screenCopy.login.intro}
+    </p>
   )
+  // 실패 · 성공 알림은 판 밖 위(틀 notice — 결정 148 · 결정 162 G15-1)
+  const alert = notice && (
+    <Alert
+      tone={notice.tone}
+      live={notice.tone === "danger" ? "alert" : "status"}
+      title={notice.title}
+      description={notice.text}
+    >
+      {notice.link && (
+        <ButtonLink size="sm" variant="outline" href={next ?? "/screens/admin"}>
+          {c.goNext}
+        </ButtonLink>
+      )}
+    </Alert>
+  )
+  // 판 안 맨 위 제목 · 설명은 틀이 그린다(header — 결정 162 G15) · 판 안은 폼만
+  const body = (
+    <form
+      ref={form}
+      method="dialog"
+      noValidate
+      aria-label={c.title}
+      onSubmit={submit}
+      className="flex flex-col gap-(--kui-k)"
+      data-testid="login-form"
+    >
+      {forced && <AutoSubmit selector='[data-testid="login-form"]' />}
+      <Field
+        label={c.email}
+        name="email"
+        type="email"
+        autoComplete="username"
+        defaultValue={
+          forced
+            ? state === "long"
+              ? `${EN60}@example.com`
+              : "manager@example.com"
+            : undefined
+        }
+        hideRequiredMark
+        isRequired
+        isPending={busy}
+        isInvalid={Boolean(errors.email)}
+        errorMessage={errors.email}
+      />
+      <PasswordField
+        label={c.password}
+        name="password"
+        autoComplete="current-password"
+        defaultValue={forced ? "wrong-password" : undefined}
+        hideRequiredMark
+        isRequired
+        isPending={busy}
+        isInvalid={Boolean(errors.password)}
+        errorMessage={errors.password}
+      />
+      <Checkbox
+        name="keep"
+        isSelected={keep}
+        onChange={setKeep}
+        isReadOnly={busy}
+      >
+        {c.keep}
+      </Checkbox>
+      <Button type="submit" fullWidth isPending={busy} data-testid="login">
+        {c.submit}
+      </Button>
+      <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) text-(--muted)">
+        {c.help}
+      </p>
+    </form>
+  )
+  const header = { title: c.title, description: c.description }
   // 가운데 한 장 틀 FocusPage(D10 ④) — 한 열 최대 400 · split이면 부모 760부터 소개와 반반
   if (layout === "split")
     return (
       <FocusPage
         layout="split"
+        header={header}
+        top={top}
+        notice={alert}
         aside={{
           label: c.intro,
           "data-testid": "intro",
@@ -253,8 +242,12 @@ export function LoginForm({
           ),
         }}
       >
-        {panel}
+        {body}
       </FocusPage>
     )
-  return <FocusPage>{panel}</FocusPage>
+  return (
+    <FocusPage header={header} top={top} notice={alert}>
+      {body}
+    </FocusPage>
+  )
 }

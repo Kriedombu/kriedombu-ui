@@ -193,7 +193,7 @@
     margin-inline: auto;
   }
 
-  /* 가운데 한 장 — 화면 높이 틀 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 줄과 판 사이 16(W2 판정 4) */
+  /* 가운데 한 장 — 화면 높이 틀 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 줄(top) · 알림 · 판 사이 16(W2 판정 4) */
   /* 틀의 칸 질의 이름은 kui-page — 부품이 쓰는 이름 kui를 틀이 가지면 안쪽 부품의 @container kui 질의(9 ButtonGroup 꽉 참 등)가 틀 폭을 재게 된다 */
   .kui-focus-page {
     container: kui-page / inline-size;
@@ -240,6 +240,13 @@
     width: 100%;
     min-width: 0;
     max-width: var(--kui-focus-max);
+  }
+  /* 판 안 맨 위 머리(결정 162 G15-1 · 2 · 3) — 제목 · 설명 글 꼴은 83 머리 줄과 같은 값(.kui-page-title --kui-t 700 · .kui-page-sub --kui-x 흐린 색 — text.css),
+     사이는 --kui-k(70 화면6 「제목(--t) · 설명(--x)」 · 83의 --kui-space-1보다 넓음). 판(48 Panel)이 머리와 폼 사이 --kui-k를 쥔다 */
+  .kui-focus-head {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
   }
 
   /* 목록 옆 상세 — 부모 800부터 화면 높이 틀 · 표 1fr + 상세 400(70 3A) · 칸마다 따로 스크롤. 아래는 한 번에 하나 */

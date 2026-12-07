@@ -63,7 +63,7 @@
     {
       "id": "stack--3",
       "name": "황금 페이지 focus-page",
-      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  PasswordField,\n  SectionHead,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<Stack>\n  <SectionHead\n    title=\"로그인\"\n    level={1}\n    description=\"관리자 계정으로 들어갑니다.\"\n  />\n  <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n  <PasswordField\n    label=\"비밀번호\"\n    name=\"pw\"\n    autoComplete=\"current-password\"\n    isRequired\n  />\n  <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n  <Button type=\"submit\" fullWidth>\n    로그인\n  </Button>\n  <TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>\n</Stack>"
+      "snippet": "import {\n  Button,\n  Checkbox,\n  Field,\n  PasswordField,\n  Stack,\n  TextLink,\n} from \"kriedombu-ui\"\n\n<Stack>\n  <Field label=\"아이디\" name=\"id\" autoComplete=\"username\" isRequired />\n  <PasswordField\n    label=\"비밀번호\"\n    name=\"pw\"\n    autoComplete=\"current-password\"\n    isRequired\n  />\n  <Checkbox name=\"keep\">로그인 상태 유지</Checkbox>\n  <Button type=\"submit\" fullWidth>\n    로그인\n  </Button>\n  <TextLink href=\"/golden/list-page\">처음 화면으로</TextLink>\n</Stack>"
     }
   ]
 }

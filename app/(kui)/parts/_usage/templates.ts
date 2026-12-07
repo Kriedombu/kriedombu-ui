@@ -118,7 +118,7 @@ export const TEMPLATES: Record<string, Usage> = {
     code: `import { FocusPage, PlainFrame } from "kriedombu-ui"
 
 <PlainFrame>
-  <FocusPage>{form}</FocusPage>
+  <FocusPage header={{ title: "로그인" }}>{form}</FocusPage>
 </PlainFrame>`,
   },
   "list-page": {
@@ -343,9 +343,25 @@ import { ListPage } from "kriedombu-ui"
 </DocumentPage>`,
   },
   "focus-page": {
-    when: "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반",
-    avoid: "안내 한 장(오류 · 권한 없음)은 ErrorState variant page",
+    when: "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 판 · 판 안 맨 위 제목(h1 — 다른 페이지 틀 제목과 같은 크기) · 설명은 틀이 그림(header — 결정 162 G15)",
+    avoid:
+      "안내 한 장(오류 · 권한 없음)은 ErrorState variant page. 판 안에 날 h1 · SectionHead level 1로 제목을 그리지 않음(kui/no-page-skeleton) — header로",
     props: [
+      {
+        name: "header",
+        of: "FocusPage",
+        note: "페이지 제목 · 설명 글(보이지 않는 제목은 isHidden) — 틀이 판을 그리고 판 안 맨 위에 둠 · children은 판 안 내용(폼). 상태 · 번호 · 띠 · 크기 · 머리 행동은 받지 않음",
+      },
+      {
+        name: "top",
+        of: "FocusPage",
+        note: "판 위 앱 노드(로고 줄 — 고리 + 이름) · 판과 사이 16",
+      },
+      {
+        name: "notice",
+        of: "FocusPage",
+        note: "판 밖 위 알림 자리(로그인 실패 Alert) — 판 안에 알림을 두지 않음(결정 148)",
+      },
       { name: "layout", of: "FocusPage", note: "center(기본) · split" },
       {
         name: "aside",
@@ -353,11 +369,20 @@ import { ListPage } from "kriedombu-ui"
         note: "split의 소개 칸 — 이름(label)과 내용(center에는 없음)",
       },
     ],
-    propsNote: "영역이 소개 · 한 열 둘뿐이라 속성 둘",
-    code: `import { FocusPage, PlainFrame } from "kriedombu-ui"
+    code: `import { Alert, FocusPage, PlainFrame } from "kriedombu-ui"
 
 <PlainFrame>
-  <FocusPage>{loginPanel}</FocusPage>
+  <FocusPage
+    header={{ title: "로그인", description: "관리자 계정으로 들어갑니다." }}
+    top={logo}
+    notice={
+      failed && (
+        <Alert tone="danger" live="alert" title="메일이나 비밀번호가 맞지 않습니다" />
+      )
+    }
+  >
+    {loginForm}
+  </FocusPage>
 </PlainFrame>`,
   },
 }

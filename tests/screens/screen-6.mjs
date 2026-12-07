@@ -11,7 +11,8 @@ import {
   until,
 } from "./_lib.mjs"
 
-const PANEL = '[data-testid="login-panel"]'
+// 판은 틀이 그림(결정 162 G15 — FocusPage header) — 한 열의 판
+const PANEL = '[data-slot="focus-main"] > [data-slot="panel"]'
 const BTN = '[data-testid="login"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
 const fill = async (t, email, pw) => {

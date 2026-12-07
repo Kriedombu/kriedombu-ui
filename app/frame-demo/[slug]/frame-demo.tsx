@@ -410,12 +410,9 @@ export function FrameDemo({
           actions={<TextLink href={HERE("plain-frame")}>틀 견본으로</TextLink>}
         />
       ) : (
-        <FocusPage>
-          <h1 style={{ margin: 0 }}>셸 없는 틀</h1>
-          <Panel as="div" data-testid="body-panel">
-            <p>로그인 · 안내 한 장처럼 머리글 · 옆 막대 없이 한 가지 일만.</p>
-            <TextLink href={HERE("site-frame")}>웹 셸 틀 보기</TextLink>
-          </Panel>
+        <FocusPage header={{ title: "셸 없는 틀" }}>
+          <p>로그인 · 안내 한 장처럼 머리글 · 옆 막대 없이 한 가지 일만.</p>
+          <TextLink href={HERE("site-frame")}>웹 셸 틀 보기</TextLink>
         </FocusPage>
       )}
       <Bottom q={q} />

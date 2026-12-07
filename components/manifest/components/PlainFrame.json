@@ -54,7 +54,7 @@
     {
       "id": "plain-frame--1",
       "name": "쓰는 법",
-      "snippet": "import { FocusPage, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <FocusPage>{form}</FocusPage>\n</PlainFrame>"
+      "snippet": "import { FocusPage, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <FocusPage header={{ title: \"로그인\" }}>{form}</FocusPage>\n</PlainFrame>"
     },
     {
       "id": "plain-frame--2",

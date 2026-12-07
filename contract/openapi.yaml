@@ -379,6 +379,7 @@ x-kui:
         - "FilterPanelItem"
         - "FilterPanelProps"
         - "FilterPickProps"
+        - "FocusPageHeader"
         - "FocusPageProps"
         - "FooterLink"
         - "FooterProps"
@@ -2170,6 +2171,9 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
+        header: { type: "FocusPageHeader", required: false }
+        top: { type: "ReactNode", required: false }
+        notice: { type: "ReactNode", required: false }
         children: { type: "ReactNode", required: true }
         layout: { type: "\"center\" | \"split\"", required: false, default: "\"center\"" }
         aside: { type: "DomProps & { label: string; children: ReactNode }", required: true, only: "layout=split" }

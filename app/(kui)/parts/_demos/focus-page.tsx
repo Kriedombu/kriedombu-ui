@@ -1,15 +1,18 @@
-import { Button, Field, FocusPage, Panel } from "kriedombu-ui"
+import { Alert, Button, Field, FocusPage } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
-function Card() {
+/** 판 안 내용(폼) — 판 · 제목은 틀이 그린다(결정 162 G15) */
+function Form() {
   return (
-    <Panel as="div" data-testid="fo-panel">
+    <>
       <Field label="메일" name="email" type="email" />
       <Button fullWidth>로그인</Button>
-    </Panel>
+    </>
   )
 }
+
+const HEADER = { title: "로그인", description: "견본 관리에 로그인합니다." }
 
 export default function FocusPageDemo() {
   return (
@@ -17,11 +20,34 @@ export default function FocusPageDemo() {
       <Section
         id="center"
         title="가운데(center · 기본) — 한 열 최대 400 · 화면 높이 틀"
-        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 로고 줄과 판 사이 16"
+        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 판 · 제목(판 안 맨 위 h1 — --kui-t 700) · 설명은 틀이 그린다(header) · 로고 줄(top)과 판 사이 16"
       >
-        <FocusPage data-testid="fo-center">
-          <p data-testid="fo-name">견본 관리</p>
-          <Card />
+        <FocusPage
+          data-testid="fo-center"
+          header={HEADER}
+          top={<p data-testid="fo-name">견본 관리</p>}
+        >
+          <Form />
+        </FocusPage>
+      </Section>
+      <Section
+        id="notice"
+        title="알림(notice) — 판 밖 위(결정 148) · 로고 줄 → 알림 → 판 사이 16"
+      >
+        <FocusPage
+          data-testid="fo-notice"
+          header={HEADER}
+          top={<p>견본 관리</p>}
+          notice={
+            <Alert
+              tone="danger"
+              live="alert"
+              title="메일이나 비밀번호가 맞지 않습니다"
+              description="3번 더 틀리면 10분 동안 로그인할 수 없습니다."
+            />
+          }
+        >
+          <Form />
         </FocusPage>
       </Section>
       <Section
@@ -31,6 +57,7 @@ export default function FocusPageDemo() {
         <FocusPage
           data-testid="fo-split"
           layout="split"
+          header={HEADER}
           aside={{
             label: "소개",
             "data-testid": "fo-intro",
@@ -42,7 +69,7 @@ export default function FocusPageDemo() {
             ),
           }}
         >
-          <Card />
+          <Form />
         </FocusPage>
       </Section>
     </>

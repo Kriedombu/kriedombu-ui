@@ -4,6 +4,7 @@
 // 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
 // 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
 // 결정 161 G1: 셸 머리글 · 바닥글 자리는 닫힌 꼴 — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열은 자료만(요소 · 폭 · 꼴 · 문턱 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
+// 결정 162 G15: 가운데 한 장(FocusPage)은 틀이 판 · 제목을 그림 — header(제목 · 설명 · 숨김만)를 주면 판까지 · 로고 줄 top · 알림 notice · 상태 · 띠 · 상위 링크 · 머리 행동은 받지 않음
 // 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 평평한 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
@@ -58,7 +59,12 @@ export const cases = [
   <FormPage key="ok2" layout="one" align="center" aside={<i />}>
     x
   </FormPage>,
-  <FocusPage key="ok3" layout="split" aside={{ label: "소개", children: "x" }}>
+  <FocusPage
+    key="ok3"
+    layout="split"
+    header={{ title: "로그인" }}
+    aside={{ label: "소개", children: "x" }}
+  >
     x
   </FocusPage>,
   // 큰 제목(표시 단계 — 결정 161 G5)은 머리 자료의 size 열거형으로
@@ -153,11 +159,15 @@ export const cases = [
     x
   </FormPage>,
   // @ts-expect-error 가운데 한 장(center)에는 소개 칸이 없음(split만)
-  <FocusPage key="9" aside={{ label: "소개", children: "x" }}>
+  <FocusPage
+    key="9"
+    header={{ title: "t" }}
+    aside={{ label: "소개", children: "x" }}
+  >
     x
   </FocusPage>,
   // @ts-expect-error split은 소개 칸이 필수
-  <FocusPage key="10" layout="split">
+  <FocusPage key="10" header={{ title: "t" }} layout="split">
     x
   </FocusPage>,
   // @ts-expect-error 영역 이름은 닫혀 있음 — 없는 영역(footer)은 받지 않음
@@ -324,6 +334,40 @@ export const cases = [
   </DetailPage>,
   // @ts-expect-error 판의 따라옴(isSticky)은 걷음 — 따라오는 길은 틀 asideSticky 하나(G7-8)
   <SummaryPanel key="39" title="결제 금액" isSticky />,
+
+  // 가운데 한 장 머리(결정 162 G15) — 제목 · 설명 · 숨김 · 로고 줄 · 판 밖 알림
+  <FocusPage
+    key="ok-g15"
+    header={{ title: "로그인", description: "관리자 계정으로 들어갑니다." }}
+    top={<p>로고</p>}
+    notice={<i />}
+  >
+    x
+  </FocusPage>,
+  <FocusPage key="ok-g15-hidden" header={{ title: "로그인", isHidden: true }}>
+    x
+  </FocusPage>,
+  <FocusPage
+    key="g15-2"
+    header={{
+      title: "t",
+      // @ts-expect-error 가운데 한 장 머리는 제목 · 설명만 — 상태 배지 · 번호는 받지 않음
+      badge: { tone: "info", label: "새" },
+    }}
+  >
+    x
+  </FocusPage>,
+  <FocusPage
+    key="g15-3"
+    // @ts-expect-error 제목 크기는 틀이 정함(--kui-t — G15-2) · 띠 · 상위 링크 없음
+    header={{ title: "t", size: "display", band: true }}
+  >
+    x
+  </FocusPage>,
+  // @ts-expect-error 가운데 한 장에는 머리 행동 자리가 없음 — 제출 단추는 판 안 폼
+  <FocusPage key="g15-4" header={{ title: "t" }} primaryAction={ok[0]}>
+    x
+  </FocusPage>,
   // 셸 자리 자료(결정 161 G1) — 검색 · 주요 행동 · 계정(링크 · 누름 묶음) · 위 띠 · 바닥글 여러 열 · 로고 줄 · 메뉴 문턱 768
   <SiteFrame
     key="ok-g1"

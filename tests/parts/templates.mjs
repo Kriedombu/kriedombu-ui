@@ -2074,10 +2074,47 @@ const documentPage = {
   },
 }
 
+// 가운데 한 장 — 판은 틀이 그림(결정 162 G15): 한 열 > [top] > [알림] > 판(48 Panel)
+const FOCUS_PANEL = (id) =>
+  `[data-testid="${id}"] [data-slot="focus-main"] > [data-slot="panel"]`
+/** 가운데 한 장 머리의 자리 · 글 꼴 — 판 안 첫 칸이 머리인지 · h1 · 설명 · 사이 · 밀도 값(--kui-t · --kui-x · --kui-k) */
+const focusHeadAt = (t, id) =>
+  t.page.locator(FOCUS_PANEL(id)).evaluate((panel) => {
+    const R = (e) => e.getBoundingClientRect()
+    const cs = (e) => getComputedStyle(e)
+    const head = panel.querySelector('[data-slot="focus-head"]')
+    const h1 = head.querySelector("h1")
+    const sub = head.querySelector("p")
+    const probe = document.createElement("i")
+    probe.style.cssText =
+      "position:absolute;font-size:var(--kui-t);line-height:var(--kui-t-lh);color:var(--muted)"
+    panel.append(probe)
+    const title = [cs(probe).fontSize, cs(probe).lineHeight, cs(probe).color]
+    probe.style.cssText =
+      "position:absolute;font-size:var(--kui-x);line-height:var(--kui-x-lh)"
+    const x = [cs(probe).fontSize, cs(probe).lineHeight]
+    probe.style.cssText = "position:absolute;width:var(--kui-k)"
+    const k = parseFloat(cs(probe).width)
+    probe.remove()
+    const next = head.nextElementSibling
+    return {
+      first: panel.firstElementChild === head,
+      h1s: panel.closest('[data-slot="focus-page"]').querySelectorAll("h1")
+        .length,
+      title: [cs(h1).fontSize, cs(h1).lineHeight, cs(h1).fontWeight],
+      sub: [cs(sub).fontSize, cs(sub).lineHeight, cs(sub).color],
+      t: title,
+      x,
+      k,
+      gap: R(sub).top - R(h1).bottom,
+      toForm: next ? R(next).top - R(head).bottom : null,
+    }
+  })
+
 const focusPage = {
   slug: "focus-page",
   tests: {
-    "focus-page center — 한 열 최대 400 · 가운데 · 로고 줄과 판 사이 16":
+    "focus-page center — 한 열 최대 400 · 가운데 · 로고 줄(top)과 판 사이 16":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2089,28 +2126,61 @@ const focusPage = {
         const page = await box(t, '[data-testid="fo-center"]')
         t.near(m.x - page.x, page.x + page.w - (m.x + m.w), 1, "가운데")
         const n = await box(t, '[data-testid="fo-name"]')
-        const p = await box(
-          t,
-          '[data-testid="fo-center"] [data-testid="fo-panel"]'
-        )
+        const p = await box(t, FOCUS_PANEL("fo-center"))
         t.near(p.y - (n.y + n.h), 16, 0.5, "사이 16")
+      },
+    "focus-page 머리(결정 162 G15-1 · 2 · 3) — 판 안 맨 위 h1 하나 · 제목 --kui-t 700 · 설명 --kui-x 흐린 색 · 사이 --kui-k · 머리 → 폼 --kui-k":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await focusHeadAt(t, "fo-center")
+          t.ok(a.first, `${width} 머리는 판 안 맨 위`)
+          t.eq(a.h1s, 1, `${width} h1 하나`)
+          t.eq(
+            a.title,
+            [...a.t.slice(0, 2), "700"],
+            `${width} 제목 --kui-t 700`
+          )
+          t.eq(a.sub, [...a.x, a.t[2]], `${width} 설명 --kui-x 흐린 색`)
+          t.near(a.gap, a.k, 0.5, `${width} 제목 ↔ 설명 --kui-k(${a.k})`)
+          t.near(a.toForm, a.k, 0.5, `${width} 머리 ↔ 폼 --kui-k`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+    "focus-page 알림(notice · 결정 162 G15-1 · 결정 148) — 판 밖 위 · 로고 줄 → 알림 → 판 사이 16 · 판 안에 알림 없음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const at = await t.page
+          .locator('[data-testid="fo-notice"] [data-slot="focus-main"]')
+          .evaluate((m) => {
+            const kids = [...m.children]
+            const R = (e) => e.getBoundingClientRect()
+            return {
+              order: kids.map((e) => e.getAttribute("data-slot") ?? e.tagName),
+              gaps: kids.slice(1).map((e, i) => R(e).top - R(kids[i]).bottom),
+              inPanel: m.querySelector(
+                '[data-slot="panel"] [data-slot="alert"]'
+              )
+                ? 1
+                : 0,
+            }
+          })
+        t.eq(at.order, ["P", "page-notice", "panel"], "로고 줄 → 알림 → 판")
+        for (const g of at.gaps) t.near(g, 16, 0.5, "사이 16")
+        t.eq(at.inPanel, 0, "판 안 알림 없음")
       },
     "focus-page split — 넓으면 소개 왼쪽 · 360은 위아래": async (t) => {
       await t.page.setViewportSize({ width: 1280, height: 900 })
       await t.open()
       const i = await box(t, '[data-testid="fo-intro"]')
-      const p = await box(
-        t,
-        '[data-testid="fo-split"] [data-testid="fo-panel"]'
-      )
+      const p = await box(t, FOCUS_PANEL("fo-split"))
       t.ok(i.x + i.w <= p.x + 1, "왼쪽 소개")
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       const i2 = await box(t, '[data-testid="fo-intro"]')
-      const p2 = await box(
-        t,
-        '[data-testid="fo-split"] [data-testid="fo-panel"]'
-      )
+      const p2 = await box(t, FOCUS_PANEL("fo-split"))
       t.ok(p2.y >= i2.y + i2.h - 1, "위아래")
       t.eq(await t.overflow(), 0, "넘침")
     },

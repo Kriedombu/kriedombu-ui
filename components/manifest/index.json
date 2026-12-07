@@ -830,7 +830,7 @@
       "id": "focus-page",
       "name": "FocusPage",
       "import": "import { FocusPage } from \"kriedombu-ui\"",
-      "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반",
+      "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 판 · 판 안 맨 위 제목(h1 — 다른 페이지 틀 제목과 같은 크기) · 설명은 틀이 그림(header — 결정 162 G15)",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/FocusPage.json"
     },

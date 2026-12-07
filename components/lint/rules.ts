@@ -1077,6 +1077,26 @@ const noPageSkeleton: Rule.RuleModule = {
           )
           return
         }
+        // 구역 머리로 만든 페이지 제목(SectionHead level 1) — 같은 일(페이지 h1)의 두 번째 길(결정 162 G15 · 가운데 한 장은 FocusPage header)
+        if (
+          s.src === "kui" &&
+          s.imported === "SectionHead" &&
+          node.attributes?.some(
+            (a: N) =>
+              attrName(a) === "level" &&
+              a.value?.type === "JSXExpressionContainer" &&
+              a.value.expression?.type === "Literal" &&
+              a.value.expression.value === 1
+          )
+        ) {
+          report(
+            context,
+            "no-page-skeleton",
+            node,
+            `페이지 제목(h1)을 구역 머리(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`
+          )
+          return
+        }
         if (s.src === "html" && s.name !== "main") return
         // SideNav.Root처럼 점 붙은 이름은 「원래 이름.속성」으로 본다
         const name =

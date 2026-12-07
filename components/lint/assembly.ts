@@ -393,7 +393,7 @@ export const OVERLAP_REPLACES =
 
 /** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
 export const H1_REPLACES =
-  "페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title"
+  "페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden) · 가운데 한 장 FocusPage header.title(판 안 맨 위) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title"
 /** 손 격자 대신 쓸 것 */
 export const GRID_REPLACES =
   "카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant), 칸 나눔은 Columns · Split · SplitPane"

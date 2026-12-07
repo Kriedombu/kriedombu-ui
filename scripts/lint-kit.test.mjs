@@ -121,6 +121,12 @@ const CASES = [
   // 결정 161 ④ 린트 구멍 — 원인 꼴 「배치 · 글 부품이 있는데 손으로 같은 일」
   // 1 날 h1(페이지 제목은 틀이 그림)
   ["no-page-skeleton", `<h1>상품</h1>`],
+  // 결정 162 G15 — 구역 머리로 만든 페이지 제목(SectionHead level 1 — 가운데 한 장은 FocusPage header)
+  [
+    "no-page-skeleton",
+    `<SectionHead title="로그인" level={1} />`,
+    `import { SectionHead } from "kriedombu-ui"\n`,
+  ],
   // 2 함수 꼴 글 크기
   ["no-raw-font-size", `<p className="text-[clamp(2rem,5vw,3rem)]">x</p>`],
   ["no-raw-font-size", `<p className="text-[calc(var(--kui-t)*2)]">x</p>`],
@@ -279,6 +285,18 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
   assert.match(
     r.messages.find((m) => m.ruleId === "kui/no-heroui-import").message,
     /Chip 대신 Tag · StatusBadge · FilterChips/
+  )
+  // 구역 머리 level 2 이하는 구역 제목 — 페이지 뼈대가 아님(결정 162 G15)
+  assert.deepEqual(
+    kui(
+      await lint(
+        page(
+          `<SectionHead title="배송지" level={2} />`,
+          `import { SectionHead } from "kriedombu-ui"\n`
+        )
+      )
+    ),
+    {}
   )
   // 페이지 뼈대 — 메시지에 쓸 틀 이름과 틀 선택
   const [m] = await eslint.lintText(page("<main>x</main>"), {
