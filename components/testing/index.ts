@@ -9,6 +9,9 @@
 //      Fluent 2 · Primer: 상위 이동 수단은 맥락마다 하나). 문서 틀 앱 바의 뒤로(document-back)는 셈하지 않는다(작업 화면의 따로 된 이동)
 //   ⑦ 행동 줄 아이콘 — 머리 행동 자리(page-actions) 한 줄에서 글 앞 아이콘이 있는 단추와 없는 단추를 섞지 않음(결정 161 G3-2 ·
 //      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 셈하지 않는다
+//   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 틀 비율(data-ratio)이 한 가지(기초 5
+//      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5 · 결정 161 ④). 형은 격자 하나 = 비율 하나(G10 CardGrid photoRatio)까지만 지킨다 —
+//      격자가 둘이거나 격자 밖 카드(ratio)가 섞이면 여기서 잰다. 가로 꼴(줄 썸네일)은 그림 틀을 비율로 고르지 않아 셈하지 않는다
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
@@ -45,6 +48,8 @@ export type RenderReport = {
   placement: string[]
   /** 보이는 상위 이동 — 현재 위치(breadcrumb) 수 · 머리 상위 링크(page-parent) 수 */
   upward: { breadcrumb: number; parent: number }
+  /** 보이는 세로 상품 카드의 그림 틀 비율 → 카드 수 */
+  photoRatios: Record<string, number>
 }
 
 type Arg = {
@@ -303,6 +308,26 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       `행동 줄 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 행동은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 틀이 줄을 따름)`
     )
 
+  // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 틀 비율(카드가 data-ratio로 냄 — 격자 photoRatio · 카드 ratio · 기본 1:1)
+  const photoRatios: Record<string, number> = {}
+  for (const el of document.querySelectorAll(
+    '[data-slot="product-card"][data-orientation="vertical"]'
+  )) {
+    if (!shown(el)) continue
+    const r = el.getAttribute("data-ratio") ?? "1:1"
+    photoRatios[r] = (photoRatios[r] ?? 0) + 1
+  }
+  if (Object.keys(photoRatios).length > 1)
+    violations.push(
+      `상품 사진 비율 ${Object.keys(photoRatios).length}가지 — ${Object.entries(
+        photoRatios
+      )
+        .map(([r, n]) => `${r}(카드 ${n})`)
+        .join(
+          " · "
+        )}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 격자마다 CardGrid photoRatio를 같게, 격자 밖 카드는 ProductCard ratio를 같게 줍니다`
+    )
+
   if (upward.breadcrumb && upward.parent)
     violations.push(
       `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`
@@ -316,6 +341,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     font,
     placement,
     upward,
+    photoRatios,
   }
 }
 

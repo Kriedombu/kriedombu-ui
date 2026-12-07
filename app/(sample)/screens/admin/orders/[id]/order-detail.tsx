@@ -23,6 +23,8 @@ import {
   SummaryPanel,
   Tabs,
   TextArea,
+  dateText,
+  dateTimeText,
   formatBytes,
   notify,
   type StatusTone,
@@ -126,7 +128,7 @@ export function OrderDetailView({
         items={[
           { label: c.account, value: o.account },
           { label: c.manager, value: o.manager },
-          { label: c.date, value: o.dateText },
+          { label: c.date, value: dateText(o.date) },
           { label: c.amount, value: won(o.amount) },
         ]}
       />
@@ -234,7 +236,7 @@ export function OrderDetailView({
         items={o.activity.map((a) => ({
           who: a.who,
           what: a.what,
-          when: a.atText,
+          when: dateTimeText(a.at),
         }))}
       />
     </AsidePanel>
@@ -257,7 +259,7 @@ export function OrderDetailView({
         header={{
           title: o.id,
           badge: { tone: TONE[o.status], label: s[o.status] },
-          meta: `${o.dateText} · ${o.account}`,
+          meta: `${dateText(o.date)} · ${o.account}`,
         }}
         secondaryActions={[{ print: true, label: c.print }]}
         primaryAction={

@@ -13,8 +13,7 @@ import type {
 } from "@/lib/screens/types"
 
 const pad = (n: number, w = 2) => String(n).padStart(w, "0")
-/** 2026.11.25 꼴(05 여쭘-2) · 값은 ISO */
-export const dateText = (iso: string) => iso.slice(0, 10).replaceAll("-", ".")
+// 날짜 · 시각은 값(ISO)만 — 보이는 글은 화면이 패키지 dateText · dateTimeText로 만든다(결정 161 ④ — 손 셈 날짜 글 no-hand-date)
 const dayIso = (d: number) => `2026-11-${pad(Math.max(1, Math.min(30, d)))}`
 
 const BASE = [
@@ -75,13 +74,11 @@ function activity(i: number): Activity[] {
       who: MANAGERS[i % 5],
       what: "주문을 접수했습니다",
       at: `${day}T09:1${i % 10}:00+09:00`,
-      atText: `${dateText(day)} 09:1${i % 10}`,
     },
     {
       who: "박서준",
       what: "결제를 확인했습니다",
       at: `${day}T10:0${i % 10}:00+09:00`,
-      atText: `${dateText(day)} 10:0${i % 10}`,
     },
   ]
 }
@@ -99,7 +96,6 @@ export function order(i: number): Order {
     status: STATUSES[i % STATUSES.length],
     amount: lines.reduce((a, l) => a + l.qty * l.price, 0),
     date: day,
-    dateText: dateText(day),
     manager: MANAGERS[i % 5],
     phone: `010-${pad(1000 + i, 4)}-${pad(5678 - i, 4)}`,
     address: "경기도 성남시 분당구 판교로 1 크리돔부빌딩 3층",
@@ -127,7 +123,6 @@ export function application(i: number): Application {
     title: `${(i % 3) + 11}월 정기 대관 — ${rooms[i % 4]}`,
     applicant: `${ACCOUNTS[i % 5]} ${MANAGERS[(i + 2) % 5]}`,
     date: day,
-    dateText: dateText(day),
     status: (["new", "review", "done"] as const)[i % 3],
     memo: i % 2 ? "의자 배치를 강의식으로 부탁드립니다." : "",
     people: String(20 + (i % 6) * 10),
@@ -147,7 +142,7 @@ export function comment(i: number): Comment {
       "주차 안내 문장이 두 번 나옵니다.",
       "좋습니다. 승인 요청을 올려 주십시오.",
     ][i % 5],
-    atText: `2026.11.${pad(20 + (i % 7))} 1${i % 10}:${pad((i * 7) % 60)}`,
+    at: `2026-11-${pad(20 + (i % 7))}T1${i % 10}:${pad((i * 7) % 60)}:00+09:00`,
   }
 }
 

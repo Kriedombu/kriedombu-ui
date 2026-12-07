@@ -26,7 +26,6 @@ import {
   REVIEW_DOC,
   application,
   comment,
-  dateText,
   longText,
   newPhotoSrc,
   order,
@@ -380,7 +379,6 @@ export function approveOrder({ params, state }: Ctx<unknown>) {
       who: "박서준",
       what: sc.order.approvedActivity,
       at: "2026-11-27T10:00:00+09:00",
-      atText: "2026.11.27 10:00",
     },
     ...o.activity,
   ]
@@ -784,7 +782,7 @@ export function addComment({ body, state }: Ctx<{ text: string }>) {
     id: `c${db.review.comments.length + 1}`,
     who: "박서준",
     text,
-    atText: "2026.11.27 10:00",
+    at: "2026-11-27T10:00:00+09:00",
   }
   db.review.comments.push(c)
   return ok(
@@ -835,4 +833,4 @@ export function getReport({ state }: Ctx<undefined>): MockResponse<Report> {
   })
 }
 
-export { dateText, won }
+export { won }

@@ -38,12 +38,13 @@ export default {
       async (t) => {
         await begin(t)
         await t.open()
-        const sale = '[data-testid="sales"] .grid'
+        // 매출 두 칸은 배치 부품 Columns(결정 161 ④ — 손 격자를 걷음): 접힘 문턱은 Columns 칸(columns — 컨테이너 kui) 폭
+        const sale = '[data-testid="sales"] .kui-columns'
         for (const [w, n] of [
           [639, 1],
           [640, 2],
         ]) {
-          await atParent(t, '[data-testid="sales"] .\\@container', w)
+          await atParent(t, '[data-testid="sales"] [data-slot="columns"]', w)
           t.eq(await columnsOf(t, `${sale} > section`), n, `매출 부모 ${w}`)
         }
         for (const [w, two] of [

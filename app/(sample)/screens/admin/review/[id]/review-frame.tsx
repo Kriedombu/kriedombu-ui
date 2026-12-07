@@ -15,6 +15,7 @@ import {
   ListRow,
   SplitPane,
   TextArea,
+  dateTimeText,
   notify,
   useLeaveGuard,
 } from "kriedombu-ui"
@@ -278,7 +279,7 @@ export function ReviewFrame({
                     key={m.id}
                     title={m.who}
                     description={m.text}
-                    meta={m.atText}
+                    meta={dateTimeText(m.at)}
                   />
                 ))}
               </List>

@@ -23,7 +23,11 @@ import { test } from "node:test"
 import { ESLint } from "eslint"
 
 import { findOverrides } from "../components/lint/overrides.ts"
-import { RUNTIME_DATE_PATHS } from "../components/lint/rules.ts"
+import {
+  HAND_DATE_CLEAN,
+  HAND_DATE_PATHS,
+  RUNTIME_DATE_PATHS,
+} from "../components/lint/rules.ts"
 import { appServer } from "../bin/check.mjs"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
 
@@ -114,6 +118,51 @@ const CASES = [
     `import { StickyHeader } from "kriedombu-ui"\n`,
   ],
   ["no-runtime-date-format", `<DateSegment segment={s} />`],
+  // 결정 161 ④ 린트 구멍 — 원인 꼴 「배치 · 글 부품이 있는데 손으로 같은 일」
+  // 1 날 h1(페이지 제목은 틀이 그림)
+  ["no-page-skeleton", `<h1>상품</h1>`],
+  // 2 함수 꼴 글 크기
+  ["no-raw-font-size", `<p className="text-[clamp(2rem,5vw,3rem)]">x</p>`],
+  ["no-raw-font-size", `<p className="text-[calc(var(--kui-t)*2)]">x</p>`],
+  ["no-raw-font-size", `<p className="lg:text-[length:calc(1rem+2vw)]">x</p>`],
+  // 3 날 요소 style 글 크기 · 줄 높이 · 자간 · class 줄 높이 · 자간
+  ["no-raw-font-size", `<p style={{ fontSize: "3rem" }}>x</p>`],
+  ["no-raw-font-size", `<p style={{ fontSize: 48 }}>x</p>`],
+  ["no-raw-font-size", `<p style={{ lineHeight: 1.18 }}>x</p>`],
+  ["no-raw-font-size", `<p className="leading-[1.18]">x</p>`],
+  ["no-raw-font-size", `<p className="tracking-tight">x</p>`],
+  // 4 임의 값 격자
+  ["no-arbitrary-width", `<div className="grid grid-cols-[208px_1fr]" />`],
+  // 5 손 sticky
+  ["no-hand-sticky", `<aside className="md:sticky md:top-20">x</aside>`],
+  ["no-hand-sticky", `<div style={{ position: "sticky", top: 0 }}>x</div>`],
+  // 6 손 셈 날짜(길마다는 ①-손 날짜 시험)
+  [
+    "no-hand-date",
+    `<p>{iso.replaceAll("-", ".")}</p>`,
+    `const iso = "2026-11-25"\n`,
+  ],
+  // 7 날 <a> · next/link · AppLink에 손 링크 꼴
+  ["no-hand-link", `<a href="/x" className="text-link underline">x</a>`],
+  ["no-hand-link", `<Link href="/x" className="hover:underline">x</Link>`],
+  ["no-hand-link", `<AppLink href="/" className="underline">링크</AppLink>`],
+  // 8 손 카드 격자
+  [
+    "no-hand-grid",
+    `<ul className="grid grid-cols-2 gap-4 md:grid-cols-4"><li>x</li></ul>`,
+  ],
+  // 9 내용 없는 Panel 제목에 값
+  [
+    "no-stat-panel",
+    "<Panel title={`등급 — ${tier}`} />",
+    `const tier = "플러스"\n`,
+  ],
+  [
+    "no-stat-panel",
+    '<Panel title={`${t.label} — ${t.value}`} description="d" />',
+    `const t = { label: "등급", value: "플러스" }\n`,
+  ],
+  ["no-stat-panel", "<Panel title={`${n}건`} />", `const n = 12\n`],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
@@ -191,7 +240,7 @@ test("①-날짜 런타임 ICU 날짜 · 시각 길 목록마다 1 · 숫자 toL
 })
 test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크기 단계 · 단추에 표면 조합 · 형만 부르는 HeroUI · 틀 · 배치 부품", async () => {
   for (const [jsx, head = ""] of [
-    [`<AppLink href="/" className="underline">링크</AppLink>`],
+    [`<AppLink href="/" className="block">링크</AppLink>`],
     [`<div className="max-w-[var(--kui-form-max)] w-full" />`],
     [
       `<p className="bg-surface text-muted border-separator bg-accent/10">x</p>`,
@@ -212,6 +261,86 @@ test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크
     ],
   ])
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
+})
+
+// ①-구멍 헛 빨강(결정 161 ④) — 새 규칙 · 넓힌 규칙이 정상 꼴을 잡지 않는다: 글 크기 단계 · 줄 높이 토큰 · 토큰 열 폭 · 격자 없는 grid ·
+// 다른 위치(relative · fixed 아님) · 링크 아닌 요소의 밑줄 · TextLink · 틀 머리 · h2 · 내용 있는 Panel · 이름만 제목 · 문맥 판(…·…)
+test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () => {
+  for (const [jsx, head = ""] of [
+    [`<h2>절</h2>`],
+    [
+      `<ListPage header={{ title: "상품" }}>x</ListPage>`,
+      `import { ListPage } from "kriedombu-ui"\n`,
+    ],
+    [`<p className="text-(length:--kui-t) leading-(--kui-t-lh)">x</p>`],
+    [
+      `<p className="text-[length:var(--kui-b)] leading-[var(--kui-b-lh)]">x</p>`,
+    ],
+    [
+      `<p style={{ fontSize: "var(--kui-x)", lineHeight: "var(--kui-x-lh)" }}>x</p>`,
+    ],
+    [`<p style={{ fontSize: "inherit", letterSpacing: "normal" }}>x</p>`],
+    [`<p className="text-muted text-center text-link">x</p>`],
+    [`<div className="grid gap-(--kui-k)">x</div>`],
+    [`<div className="grid grid-cols-[var(--kui-aside-w)_1fr]">x</div>`],
+    [`<div className="grid-rows-2 relative">x</div>`],
+    [`<div className="relative top-0 fixed-x">x</div>`],
+    [`<div style={{ position: "relative" }}>x</div>`],
+    [`<span className="underline">강조 아닌 밑줄 글</span>`],
+    [`<a href="/x" className="block">x</a>`],
+    [
+      `<TextLink href="/x">x</TextLink>`,
+      `import { TextLink } from "kriedombu-ui"\n`,
+    ],
+    [`<Panel title="배송 안내">내용</Panel>`],
+    [`<Panel title="배송 안내" description="오늘 출고" />`],
+    [`<Panel title={name} />`, `const name = "판"\n`],
+    ["<Panel title={`주문 ${id}`}>내용</Panel>", `const id = "OR-1"\n`],
+    ["<Panel title={`등급 — ${tier}`}>내용</Panel>", `const tier = "플러스"\n`],
+    [
+      `<CardGrid label="상품">x</CardGrid>`,
+      `import { CardGrid } from "kriedombu-ui"\n`,
+    ],
+  ])
+    assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
+})
+
+// ①-손 날짜(결정 161 ④ · 빈틈 G9 구멍): 닫은 목록(HAND_DATE_PATHS)마다 1 · 비슷한 정상 꼴(HAND_DATE_CLEAN — 판 번호 · + 1 · get 하나 · 개수 글 ·
+// 하이픈 공백 · 패키지 날짜 함수)은 0. 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 꼴 목록으로 잼
+test("①-손 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 정상 꼴 0", async () => {
+  for (const p of HAND_DATE_PATHS)
+    assert.deepEqual(
+      kui(await lint(page(p.example, p.head))),
+      { "kui/no-hand-date": 1 },
+      `${p.what} — ${p.example}`
+    )
+  for (const p of HAND_DATE_CLEAN)
+    assert.deepEqual(
+      kui(await lint(page(p.example, p.head))),
+      {},
+      `헛 빨강 ${p.what} — ${p.example}`
+    )
+  // 한 식에 길이 겹쳐도 하나(이어 붙임 안의 getMonth() + 1)
+  assert.deepEqual(
+    kui(
+      await lint(
+        page(
+          "<p>{`${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`}</p>",
+          `const d = new Date(0)\n`
+        )
+      )
+    ),
+    { "kui/no-hand-date": 1 }
+  )
+  // 메시지는 패키지 날짜 함수를 가리킨다
+  const [r] = await eslint.lintText(
+    page(HAND_DATE_PATHS[0].example, HAND_DATE_PATHS[0].head),
+    { filePath: path.join(APP, "app/x.tsx") }
+  )
+  assert.match(
+    r.messages.find((m) => m.ruleId === "kui/no-hand-date").message,
+    /dateText · dateRangeText · dateTimeText · timeText/
+  )
 })
 
 test("① 탈출 — 이유 있으면 0 · 이유 없으면 규칙 그대로 + no-suppression", async () => {

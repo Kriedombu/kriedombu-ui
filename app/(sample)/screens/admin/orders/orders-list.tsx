@@ -16,6 +16,7 @@ import {
   StatusBadge,
   type Column,
   type StatusTone,
+  dateText,
 } from "kriedombu-ui"
 import { withFrom } from "kriedombu-ui/app"
 import { useListQuery } from "kriedombu-ui/app/next"
@@ -90,7 +91,7 @@ export function OrdersList({ data }: { data: OrderPage }) {
       label: c.columns.date,
       isNowrap: true,
       isSortable: true,
-      cell: (o) => o.dateText,
+      cell: (o) => dateText(o.date),
     },
   ]
   return (

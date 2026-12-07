@@ -160,6 +160,7 @@ export function LoginForm({
           data-testid="login-form"
         >
           {forced && <AutoSubmit selector='[data-testid="login-form"]' />}
+          {/* kui-allow no-page-skeleton: 가운데 한 장 틀(FocusPage)에는 제목 자리가 없어 판 안 폼 이름이 페이지 제목(70 화면6) — 틀 빈틈(결정 161 ④ 보고) */}
           <h1
             id="login-title"
             className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold"

@@ -6,6 +6,7 @@ import {
   Alert,
   Bars,
   ChartFrame,
+  Columns,
   DetailList,
   List,
   ListRow,
@@ -145,12 +146,11 @@ export default async function DashboardPage({
         />
       </section>
       <Panel title={c.sales} data-testid="sales">
-        <div className="@container">
-          <div className="grid gap-(--kui-sec) @min-[640px]:grid-cols-2">
-            <SaleBlock id="sale-today" title={c.today} sale={d.sales.today} />
-            <SaleBlock id="sale-month" title={c.month} sale={d.sales.month} />
-          </div>
-        </div>
+        {/* 오늘 · 이달 두 칸 — 판 안 폭 640부터 나란히(배치 부품 Columns · 사이 --sec) */}
+        <Columns gap="section">
+          <SaleBlock id="sale-today" title={c.today} sale={d.sales.today} />
+          <SaleBlock id="sale-month" title={c.month} sale={d.sales.month} />
+        </Columns>
       </Panel>
       <Split layout="aside" asideWidth={320} data-testid="two">
         <Panel as="div" data-testid="chart">

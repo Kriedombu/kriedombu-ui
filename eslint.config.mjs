@@ -76,6 +76,13 @@ const eslintConfig = defineConfig([
     plugins: { kui: kuiPlugin },
     rules: { "kui/no-runtime-date-format": "error" },
   },
+  // 손으로 셈한 날짜 · 시각 글(결정 161 ④ — 빈틈 G9 구멍)은 견본 데이터(lib)에도 — 견본 화면이 보이는 글의 출처라 꼴이 갈리면 화면 날짜 꼴이 둘이 된다.
+  // 패키지(components)는 그 셈을 맡는 자리(date-text.ts)라 걸지 않는다. 견본 화면 · 황금 페이지는 아래 조립 린트가 건다
+  {
+    files: ["lib/**/*.{ts,tsx}"],
+    plugins: { kui: kuiPlugin },
+    rules: { "kui/no-hand-date": "error" },
+  },
   // 크기 감시는 observeSize(components/core/observe-size.ts — 콜백 일을 다음 그림으로)로만. 콜백 안에서 배치를 바꾸면 같은 그림의 알림이 남아
   // 「ResizeObserver loop completed with undelivered notifications」(2026-12-04 스팀덱 리눅스 웹킷 form-dialog UC-57-14 · 15번 중 13번)
   {

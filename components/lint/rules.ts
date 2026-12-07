@@ -12,10 +12,16 @@ import {
   DISPLAY_REPLACES,
   ESCAPE,
   FONT_SIZE_REPLACES,
+  GRID_REPLACES,
+  H1_REPLACES,
+  LINE_STEP_REPLACES,
+  LINK_REPLACES,
   NAMED_COLORS,
   PAGE_SKELETON,
   PLAIN_PARTS,
   RAW_COLOR_IN,
+  STAT_REPLACES,
+  STICKY_REPLACES,
   STYLE_COLOR_PROPS,
   SUPPRESSION,
   SURFACE_REPLACES,
@@ -24,8 +30,12 @@ import {
   WIDTH_REPLACES,
   arbitraryWidthOf,
   displayStepOf,
+  handGridOf,
+  handLinkOf,
+  handStickyOf,
   offThemeClass,
   rawFontSizeOf,
+  rawLineStepOf,
   replacementOf,
   surfaceOf,
   tokensOf,
@@ -356,22 +366,204 @@ const noRawColors = tokenRule(
 
 const noArbitraryWidth = tokenRule(
   "no-arbitrary-width",
-  "임의 폭 값(w-[…] · max-w-[…])을 쓰지 않는다 — 배치 부품의 열거형으로(no-arbitrary-values)",
+  "임의 폭 값(w-[…] · max-w-[…] · 격자 열 grid-cols-[…])을 쓰지 않는다 — 배치 부품의 열거형으로(no-arbitrary-values)",
   (tok) =>
-    arbitraryWidthOf(tok) === "날 값"
-      ? `임의 폭 ${tok} — 폭은 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
-      : null
+    arbitraryWidthOf(tok) !== "날 값"
+      ? null
+      : /^grid-cols-/.test(utilityOfToken(tok))
+        ? `임의 열 폭 ${tok} — ${GRID_REPLACES}, 본문 옆칸은 틀의 옆칸 폭 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
+        : `임의 폭 ${tok} — 폭은 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
 )
+
+/** 변형 접두를 뗀 유틸리티(메시지 갈래용 — assembly.ts utilityOf와 같은 꼴: 괄호 밖 마지막 「:」 뒤) */
+function utilityOfToken(token: string): string {
+  let depth = 0
+  let cut = 0
+  for (let i = 0; i < token.length; i++) {
+    const c = token[i]
+    if (c === "[" || c === "(") depth++
+    else if (c === "]" || c === ")") depth--
+    else if (c === ":" && depth === 0) cut = i + 1
+  }
+  return token.slice(cut).replace(/^!|!$/g, "")
+}
+
+/** JSX 요소의 class 토막(className · classNames — 같은 파일 상수 · cn() 인자 · 조건 양쪽까지) */
+function classTokensOf(context: Rule.RuleContext, opening: N): string[] {
+  const out: string[] = []
+  for (const a of opening.attributes) {
+    const n = attrName(a)
+    if ((n === "className" || n === "classNames") && a.value)
+      for (const str of stringsIn(context, a.value)) out.push(...tokensOf(str))
+  }
+  return out
+}
+/** JSX 요소의 style 객체 속성들(글 키 · 식별자 키) — 객체 글이 아니면 빈 배열 */
+function stylePropsOf(opening: N): { key: string; prop: N }[] {
+  const out: { key: string; prop: N }[] = []
+  for (const a of opening.attributes) {
+    if (attrName(a) !== "style" || a.value?.type !== "JSXExpressionContainer")
+      continue
+    let e = a.value.expression
+    while (e.type === "TSAsExpression" || e.type === "TSSatisfiesExpression")
+      e = e.expression
+    if (e.type !== "ObjectExpression") continue
+    for (const p of e.properties)
+      if (p.type === "Property") {
+        const key =
+          p.key.type === "Identifier" ? p.key.name : String(p.key.value)
+        out.push({ key, prop: p })
+      }
+  }
+  return out
+}
+
+/** style의 글 크기 · 줄 높이 · 자간 — 날 요소(kui 부품은 no-restyle이 style 자체를 잡는다) */
+const TYPE_STYLE_PROPS: Readonly<Record<string, string>> = {
+  fontSize: "글 크기",
+  lineHeight: "줄 높이",
+  letterSpacing: "자간",
+}
+/** 이 글이면 시스템 값을 부르거나 물려받는 것 — 날 값이 아님 */
+const TYPE_STYLE_OK = /var\(--kui-|^(?:inherit|normal|unset|initial)$/
+const typeStyle: Rule.RuleModule["create"] = (context) => {
+  let imports = new Map<string, { spec: string; imported: string }>()
+  return {
+    Program(node: N) {
+      imports = importsOf(node)
+    },
+    JSXOpeningElement(node: N) {
+      if (sourceOf(node, imports).src === "kui") return
+      for (const { key, prop } of stylePropsOf(node)) {
+        const what = TYPE_STYLE_PROPS[key]
+        if (!what) continue
+        const v = prop.value
+        const strs = stringsIn(context, v)
+        // 표시 단계 글은 글 조각 검사(Literal)가 따로 잡는다 — 두 번 세지 않음
+        if (strs.some((x) => displayStepOf(x))) continue
+        const raw =
+          (v.type === "Literal" && typeof v.value === "number") ||
+          (strs.length
+            ? strs.some((x) => x.trim() && !TYPE_STYLE_OK.test(x.trim()))
+            : true)
+        if (raw)
+          report(
+            context,
+            "no-raw-font-size",
+            prop,
+            `style.${key}에 날 ${what} — ${
+              key === "fontSize" ? FONT_SIZE_REPLACES : LINE_STEP_REPLACES
+            }`
+          )
+      }
+    },
+  }
+}
 
 const noRawFontSize = tokenRule(
   "no-raw-font-size",
-  "날 글자 크기 class(text-sm · text-[13px] …)와 표시 단계(--kui-display-*)를 앱이 쓰지 않는다 — 시스템의 글 크기로",
+  "날 글자 크기(text-sm · text-[13px] · text-[clamp(…)] · style.fontSize …) · 줄 높이 · 자간(leading-* · tracking-*)과 표시 단계(--kui-display-*)를 앱이 쓰지 않는다 — 시스템의 글 크기로",
   (tok) => {
     const u = rawFontSizeOf(tok)
     if (u)
       return `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
-    return displayStepOf(tok)
-      ? `표시 단계 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
+    if (displayStepOf(tok))
+      return `표시 단계 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
+    const l = rawLineStepOf(tok)
+    return l ? `날 ${l} ${tok} — ${LINE_STEP_REPLACES}` : null
+  },
+  typeStyle
+)
+
+/** 날 요소 class 토막을 보는 규칙의 틀(손 격자 · 손 sticky · 손 링크 꼴) — 요소마다 한 번 */
+function handClassRule(
+  name: string,
+  description: string,
+  judge: (
+    s: { src: Source; name: string; imported: string; spec?: string },
+    classes: string[]
+  ) => string | null
+): Rule.RuleModule {
+  return {
+    meta: { type: "problem", docs: { description }, schema: [] },
+    create(context) {
+      let imports = new Map<string, { spec: string; imported: string }>()
+      return {
+        Program(node: N) {
+          imports = importsOf(node)
+        },
+        JSXOpeningElement(node: N) {
+          const s = sourceOf(node, imports)
+          const root = rootName(node.name)
+          const spec = root ? imports.get(root)?.spec : undefined
+          const why = judge({ ...s, spec }, classTokensOf(context, node))
+          if (why) report(context, name, node, why)
+        },
+      }
+    },
+  }
+}
+
+const noHandGrid = handClassRule(
+  "no-hand-grid",
+  "날 요소에 열 수 class(grid-cols-N)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴)",
+  (s, classes) => {
+    if (s.src !== "html" || CONTROL_TAGS.includes(s.name)) return null
+    const cols = classes.filter(handGridOf)
+    return cols.length
+      ? `손 격자 <${s.name}>(${cols.join(" ")}) — ${GRID_REPLACES}`
+      : null
+  }
+)
+
+const noHandSticky: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "날 요소를 손으로 sticky 고정하지 않는다(class sticky · style position: sticky) — 틀의 따라옴 · StickyBar로(Primer PageLayout.Pane sticky 꼴)",
+    },
+    schema: [],
+  },
+  create(context) {
+    let imports = new Map<string, { spec: string; imported: string }>()
+    return {
+      Program(node: N) {
+        imports = importsOf(node)
+      },
+      JSXOpeningElement(node: N) {
+        const s = sourceOf(node, imports)
+        if (s.src === "kui") return
+        const byClass = classTokensOf(context, node).filter(handStickyOf)
+        const byStyle = stylePropsOf(node).some(
+          ({ key, prop }) =>
+            key === "position" &&
+            stringsIn(context, prop.value).some((x) => x.trim() === "sticky")
+        )
+        if (!byClass.length && !byStyle) return
+        report(
+          context,
+          "no-hand-sticky",
+          node,
+          `손 sticky <${s.name}>(${byClass.length ? byClass.join(" ") : "style.position"}) — ${STICKY_REPLACES}`
+        )
+      },
+    }
+  },
+}
+
+const noHandLink = handClassRule(
+  "no-hand-link",
+  "날 <a> · next/link · AppLink에 링크 꼴 class(text-link · underline)를 붙여 TextLink를 흉내 내지 않는다(Atlassian no-html-anchor 꼴)",
+  (s, classes) => {
+    const anchor =
+      (s.src === "html" && s.name === "a") ||
+      (s.spec === "next/link" && s.imported === "default") ||
+      (s.src === "kui" && s.imported === "AppLink")
+    if (!anchor) return null
+    const look = classes.map(handLinkOf).filter((x): x is string => !!x)
+    return look.length
+      ? `손 링크 꼴 <${s.src === "html" ? "a" : s.name}>(${[...new Set(look)].join(" ")}) — ${LINK_REPLACES}`
       : null
   }
 )
@@ -703,7 +895,7 @@ const noPageSkeleton: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "페이지 뼈대(main · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 틀 밖에서 그리지 않는다 — 셸 틀 · 페이지 틀을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
+        "페이지 뼈대(main · 페이지 제목 h1 · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 틀 밖에서 그리지 않는다 — 셸 틀 · 페이지 틀을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
     },
     schema: [],
   },
@@ -716,6 +908,16 @@ const noPageSkeleton: Rule.RuleModule = {
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
         if (s.src !== "html" && s.src !== "kui") return
+        // 페이지 제목(날 h1) — 틀이 h1 하나를 그린다(결정 161 ④ · Atlassian use-heading · Primer PageHeader.Title 꼴)
+        if (s.src === "html" && s.name === "h1") {
+          report(
+            context,
+            "no-page-skeleton",
+            node,
+            `페이지 뼈대 <h1>(페이지 제목)을 틀 밖에서 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`
+          )
+          return
+        }
         if (s.src === "html" && s.name !== "main") return
         // SideNav.Root처럼 점 붙은 이름은 「원래 이름.속성」으로 본다
         const name =
@@ -740,6 +942,220 @@ const noPageSkeleton: Rule.RuleModule = {
   },
 }
 
+/** 손으로 셈한 날짜 · 시각 글의 길 — 닫은 목록(결정 161 ④ · 빈틈 G9 구멍). 정규식 짐작이 아니라 식의 꼴로 본다(헛 빨강을 줄임 — 시험이 정상 꼴 0을 함께 잼).
+ *  example은 시험(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 · clean은 걸리지 않아야 하는 비슷한 꼴 */
+export const HAND_DATE_PATHS = [
+  {
+    what: "월 셈 getMonth() + 1",
+    example: `<p>{d.getMonth() + 1}</p>`,
+    head: `const d = new Date(0)\n`,
+  },
+  {
+    what: "날짜 · 시각 조각 이어 붙임(get…() 둘 이상)",
+    example: "<p>{`${d.getFullYear()}.${d.getDate()}`}</p>",
+    head: `const d = new Date(0)\n`,
+  },
+  {
+    what: "한국어 날짜 글 틀(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)",
+    example: "<p>{`${m}월 ${n}일`}</p>",
+    head: `const m = 1\nconst n = 2\n`,
+  },
+  {
+    what: 'ISO 날짜 글 바꿔 끼움(replaceAll("-", ".") · replace(/-/g, "/"))',
+    example: `<p>{iso.slice(0, 10).replaceAll("-", ".")}</p>`,
+    head: `const iso = "2026-11-25"\n`,
+  },
+] as const
+/** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
+export const HAND_DATE_CLEAN = [
+  {
+    what: "판 번호 이어 붙임",
+    example: "<p>{`${major}.${minor}.${patch}`}</p>",
+    head: `const major = 1\nconst minor = 2\nconst patch = 3\n`,
+  },
+  {
+    what: "달 셈 아닌 + 1",
+    example: `<p>{items.length + 1}</p>`,
+    head: `const items = [1]\n`,
+  },
+  {
+    what: "get…() 하나 · 숫자 글",
+    example: "<p>{`${d.getFullYear()}년도`}</p>",
+    head: `const d = new Date(0)\n`,
+  },
+  {
+    what: "개수 · 단위 글",
+    example: "<p>{`${n}개 ${m}건`}</p>",
+    head: `const n = 1\nconst m = 2\n`,
+  },
+  {
+    what: "하이픈을 공백으로",
+    example: `<p>{slug.replaceAll("-", " ")}</p>`,
+    head: `const slug = "a-b"\n`,
+  },
+  {
+    what: "패키지 날짜 함수",
+    example: `<p>{dateText("2026-11-25")} {dateTimeText("2026-11-25T09:10")}</p>`,
+    head: `import { dateText, dateTimeText } from "kriedombu-ui"\n`,
+  },
+] as const
+
+const DATE_GETTER = /^get(?:UTC)?(?:FullYear|Month|Date|Day|Hours|Minutes)$/
+const isCall = (n: N, re: RegExp) =>
+  n?.type === "CallExpression" &&
+  n.callee.type === "MemberExpression" &&
+  re.test(keyName(n.callee.property) ?? "")
+/** 식 안의 날짜 getter 부름 수(얕게 — 함수 몸 안은 보지 않음) */
+function dateGetterCalls(n: N, depth = 0): number {
+  if (!n || typeof n !== "object" || depth > 12) return 0
+  if (n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression")
+    return 0
+  let c = isCall(n, DATE_GETTER) ? 1 : 0
+  for (const k of Object.keys(n)) {
+    if (k === "parent" || k === "loc" || k === "range") continue
+    const v = n[k]
+    if (Array.isArray(v)) for (const x of v) c += dateGetterCalls(x, depth + 1)
+    else if (v && typeof v.type === "string") c += dateGetterCalls(v, depth + 1)
+  }
+  return c
+}
+/** 한국어 날짜 글 틀 — 식 뒤 「년 · 월 · 시」 + 식 뒤 「월 · 일 · 분」 */
+const KO_DATE_FRAME =
+  /\u0001\s*년\s*\u0001\s*월|\u0001\s*월\s*\u0001\s*일|\u0001\s*시\s*\u0001\s*분/
+const isLit = (n: N, v: string) => n?.type === "Literal" && n.value === v
+const isDashRegex = (n: N) =>
+  n?.type === "Literal" && n.regex?.pattern === "-" && /g/.test(n.regex.flags)
+
+const noHandDate: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".")) — dateText · dateTimeText · timeText로(결정 161 G9 · 꼴 · 요일 · 연도는 시스템)',
+    },
+    schema: [],
+  },
+  create(context) {
+    const flagged = new Set<N>()
+    const why = (what: string) =>
+      `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 셋 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9)`
+    const inFlagged = (node: N) =>
+      context.sourceCode.getAncestors(node).some((a: N) => flagged.has(a))
+    return {
+      TemplateLiteral(node: N) {
+        if (!node.expressions.length || inFlagged(node)) return
+        const frame = node.quasis
+          .map((q: N) => q.value.cooked ?? q.value.raw)
+          .join("\u0001")
+        let what: string | null = null
+        if (KO_DATE_FRAME.test(frame)) what = "한국어 날짜 글 틀"
+        else if (
+          node.expressions.reduce(
+            (a: number, e: N) => a + dateGetterCalls(e),
+            0
+          ) >= 2
+        )
+          what = "날짜 · 시각 조각 이어 붙임"
+        if (!what) return
+        flagged.add(node)
+        report(context, "no-hand-date", node, why(what))
+      },
+      BinaryExpression(node: N) {
+        if (node.operator !== "+") return
+        const month = /^get(?:UTC)?Month$/
+        const hit =
+          (isCall(node.left, month) && node.right?.value === 1) ||
+          (isCall(node.right, month) && node.left?.value === 1)
+        if (!hit || inFlagged(node)) return
+        report(context, "no-hand-date", node, why("월 셈 getMonth() + 1"))
+      },
+      CallExpression(node: N) {
+        if (!isCall(node, /^(?:replaceAll|replace)$/)) return
+        const [from, to] = node.arguments
+        const dash =
+          isLit(from, "-") ||
+          (isDashRegex(from) && keyName(node.callee.property) === "replace")
+        if (!dash || !(isLit(to, ".") || isLit(to, "/"))) return
+        if (inFlagged(node)) return
+        report(
+          context,
+          "no-hand-date",
+          node,
+          why(
+            `ISO 날짜 글 바꿔 끼움 ${keyName(node.callee.property)}("-", "${to.value}")`
+          )
+        )
+      },
+    }
+  },
+}
+
+/** 값을 넣은 판 제목 — 「이름 — 값」 · 「이름: 값」(식이 구분 기호 뒤) · 숫자 · 「${n}건」(식 뒤 단위) */
+const LABEL_SEP = /(?:\s[—–-]|:)\s*$/
+const UNIT_AFTER = /^\s*(?:건|개|원|명|%|점|회|일|시간|분|위)/
+const NUMERIC_TITLE = /^[\d,.\s]+(?:건|개|원|명|%|점|회|위)?$/
+function valueTitle(context: Rule.RuleContext, v: N): string | null {
+  if (!v) return null
+  if (v.type === "Literal" && typeof v.value === "string")
+    return NUMERIC_TITLE.test(v.value.trim())
+      ? `숫자 제목 「${v.value}」`
+      : /\S\s+[—–]\s+\S|\S:\s+\S/.test(v.value)
+        ? `「이름 — 값」 제목 「${v.value}」`
+        : null
+  if (v.type !== "JSXExpressionContainer") return null
+  const e = v.expression
+  if (e.type === "Literal")
+    return typeof e.value === "number"
+      ? `숫자 제목 ${e.value}`
+      : valueTitle(context, e)
+  if (e.type === "TemplateLiteral" && e.expressions.length) {
+    const q = e.quasis.map((x: N) => x.value.cooked ?? x.value.raw)
+    for (let i = 0; i < e.expressions.length; i++) {
+      if (LABEL_SEP.test(q[i]) && (i > 0 || q[i].trim()))
+        return `「이름 — 값」 제목 \`${context.sourceCode.getText(e).slice(1, -1)}\``
+      if (UNIT_AFTER.test(q[i + 1] ?? ""))
+        return `값 + 단위 제목 \`${context.sourceCode.getText(e).slice(1, -1)}\``
+    }
+  }
+  return null
+}
+const childless = (el: N) =>
+  !el.children?.length ||
+  el.children.every((c: N) => c.type === "JSXText" && !c.value.trim())
+
+const noStatPanel: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "내용 없는 Panel의 title에 값을 넣어 숫자 칸처럼 쓰지 않는다(「등급 — 플러스」 · 「12건」) — StatTiles(글 값 — 결정 161 G8) · DetailList로",
+    },
+    schema: [],
+  },
+  create(context) {
+    let imports = new Map<string, { spec: string; imported: string }>()
+    return {
+      Program(node: N) {
+        imports = importsOf(node)
+      },
+      JSXOpeningElement(node: N) {
+        const s = sourceOf(node, imports)
+        if (s.src !== "kui" || s.imported !== "Panel") return
+        if (!childless(node.parent)) return
+        const title = node.attributes.find((a: N) => attrName(a) === "title")
+        const what = valueTitle(context, title?.value)
+        if (!what) return
+        report(
+          context,
+          "no-stat-panel",
+          node,
+          `내용 없는 Panel에 값을 넣은 ${what} — 숫자 칸처럼 쓰지 않습니다: ${STAT_REPLACES}`
+        )
+      },
+    }
+  },
+}
+
 /** 규칙 이름 → 규칙 */
 export const RULES: Readonly<Record<string, Rule.RuleModule>> = {
   "no-heroui-import": noHerouiImport,
@@ -751,4 +1167,9 @@ export const RULES: Readonly<Record<string, Rule.RuleModule>> = {
   "no-suppression": noSuppression,
   "no-runtime-date-format": noRuntimeDateFormat,
   "no-page-skeleton": noPageSkeleton,
+  "no-hand-grid": noHandGrid,
+  "no-hand-sticky": noHandSticky,
+  "no-hand-link": noHandLink,
+  "no-hand-date": noHandDate,
+  "no-stat-panel": noStatPanel,
 }

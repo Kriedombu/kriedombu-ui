@@ -87,8 +87,6 @@ for (const [i, o] of D.orders.entries()) {
     fail(`${o.id}: 주문 줄의 상품 이름이 상품 생성 함수와 다르다`)
   const sum = o.lines.reduce((a, l) => a + l.qty * l.price, 0)
   if (o.amount !== sum) fail(`${o.id}: 금액 ${o.amount} ≠ 줄의 합 ${sum}`)
-  if (o.dateText !== A.dateText(o.date))
-    fail(`${o.id}: 날짜 글 ${o.dateText} ≠ ${A.dateText(o.date)}`)
   // 거래명세서는 그 주문의 것 — 이름 · 받는 파일 이름(결정 97 뒤 data URI로 내려줌 — 05)에 주문 번호(숫자)가 든다
   const no = o.id.replace(/^\D+/, "")
   if (o.file && !(o.file.href.includes(no) && o.file.name.includes(no)))
@@ -101,9 +99,13 @@ for (const [i, o] of D.orders.entries()) {
     if (Number.isNaN(Date.parse(a.at)))
       fail(`${o.id}: 활동 시각 ${a.at}를 읽을 수 없다`)
 }
+// 날짜 글은 목에 두지 않는다 — 화면이 패키지 dateText로 만든다(결정 161 ④). 목은 ISO 날만
 for (const ap of D.applications)
-  if (ap.dateText !== A.dateText(ap.date))
-    fail(`${ap.id}: 날짜 글 ${ap.dateText} ≠ ${A.dateText(ap.date)}`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ap.date))
+    fail(`${ap.id}: 날짜 ${ap.date}가 ISO 날이 아니다`)
+for (const c of D.comments)
+  if (Number.isNaN(Date.parse(c.at)))
+    fail(`${c.id}: 의견 시각 ${c.at}를 읽을 수 없다`)
 for (const t of D.reports) {
   const cols = new Set(t.columns.map((c) => c.id))
   for (const r of t.rows)

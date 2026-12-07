@@ -73,7 +73,7 @@ export type ProductDetail = Product & {
 
 export type OrderStatus = "paid" | "waiting" | "ready" | "shipped" | "canceled"
 export type OrderLine = { name: string; qty: number; price: number }
-export type Activity = { who: string; what: string; at: string; atText: string }
+export type Activity = { who: string; what: string; at: string }
 export type Order = {
   id: string
   account: string
@@ -81,7 +81,6 @@ export type Order = {
   status: OrderStatus
   amount: number
   date: string
-  dateText: string
   manager: string
   phone: string
   address: string
@@ -171,7 +170,6 @@ export type Application = {
   title: string
   applicant: string
   date: string
-  dateText: string
   status: "new" | "review" | "done"
   memo: string
   people: string
@@ -183,7 +181,7 @@ export type ApplicationPage = {
   canEdit: boolean
 }
 
-export type Comment = { id: string; who: string; text: string; atText: string }
+export type Comment = { id: string; who: string; text: string; at: string }
 export type Review = {
   id: string
   title: string

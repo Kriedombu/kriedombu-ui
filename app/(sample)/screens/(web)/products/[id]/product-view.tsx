@@ -113,6 +113,7 @@ export function ProductView({
       asideSticky
       aside={
         <>
+          {/* kui-allow no-page-skeleton: 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆) — DetailPage 머리(header.title)는 두 칸 위에 서서 그 자리가 틀에 없음(빈틈 — 결정 161 ④ 보고) */}
           <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">
             {p.name}
           </h1>
@@ -230,6 +231,7 @@ export function ProductView({
         </>
       }
     >
+      {/* kui-allow no-hand-sticky: 사진 칸이 머리글 아래에 붙어 따라옴(UC-화면3-02 · 70:234) — 틀의 따라옴은 옆칸(asideSticky)뿐이고 본문 칸 자리는 없음(빈틈 — 결정 161 ④ 보고) */}
       <div
         className="@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)"
         data-testid="gallery-box"

@@ -2,7 +2,7 @@
 //  가. 고정 쪽(서버 없이 — 쪽 가로채기로 HTML · 글꼴을 줌): 깨끗한 쪽 0 · 위반 하나를 넣으면 그 갈래만(표면 안 표면 kui · 손 카드 /
 //      모서리 둘 / 주 동작 셋 · 대화 창 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 표면이 아닌 것(aside-panel · error-state page ·
 //      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음 · 자리 규칙(D10 ⑤ 조립 필드 allowedIn · mustNotContain — 셸 밖 페이지 틀 ·
-//      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과)
+//      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 꼴 · 숨은 카드는 셈하지 않음)
 //  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
 //  다. 견본 화면(견본 대장 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
 //      kui가 그린 쪽에서 헛경보가 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
@@ -51,6 +51,10 @@ const BTN = (n, v = "primary") =>
     { length: n },
     (_, i) => `<button data-variant="${v}">단추${i}</button>`
   ).join("")
+
+/** 상품 카드(ProductCard 꼴 — 뿌리 data-slot · 꼴 · 그림 틀 비율) */
+const PRODUCT = (ratio, orientation = "vertical") =>
+  `<article data-slot="product-card" data-orientation="${orientation}" data-ratio="${ratio}"><a href="/p">상품</a></article>`
 
 /** 글 앞 아이콘 칸이 있는 kui 단추(Button startIcon 꼴 — 첫 자식 .kui-button-icon) */
 const ICON_BTN = (label, v = "outline") =>
@@ -211,6 +215,28 @@ const CASES = [
       `<div data-slot="page-actions"><button class="kui-button" data-variant="outline"><span>복제</span></button>${ICON_BTN("초대")}</div>${PANEL()}`
     ),
     [/행동 줄 아이콘 섞임 1 — 1개 없음\(복제\)/],
+  ],
+  // ⑧ 상품 사진 비율 하나(기초 5 · 결정 161 ④) — 보이는 세로 상품 카드의 data-ratio가 한 가지. 가로 꼴 · 숨은 카드는 셈하지 않음
+  [
+    "사진 비율 — 두 격자가 같은 비율 · 가로 꼴 1:1 섞임 · 숨은 다른 비율은 통과",
+    doc(
+      `<ul data-slot="card-grid">${PRODUCT("4:5")}${PRODUCT("4:5")}</ul>` +
+        `<ul data-slot="card-grid">${PRODUCT("4:5")}</ul>` +
+        PRODUCT("1:1", "horizontal") +
+        `<div hidden>${PRODUCT("2:3")}</div>` +
+        PANEL()
+    ),
+    [],
+  ],
+  [
+    "사진 비율 둘 — 격자 1:1 + 격자 4:5 + 격자 밖 카드 4:5",
+    doc(
+      `<ul data-slot="card-grid">${PRODUCT("1:1")}${PRODUCT("1:1")}</ul>` +
+        `<ul data-slot="card-grid">${PRODUCT("4:5")}</ul>` +
+        PRODUCT("4:5") +
+        PANEL()
+    ),
+    [/상품 사진 비율 2가지 — 1:1\(카드 2\) · 4:5\(카드 2\)/],
   ],
   [
     "글꼴을 불러오지 못함",

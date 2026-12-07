@@ -19,6 +19,7 @@ import {
   StatusBadge,
   TextArea,
   TextLink,
+  dateText,
   notify,
   useLeaveGuard,
   type Column,
@@ -122,7 +123,7 @@ function Detail({
         <DetailList
           items={[
             { label: c.applicant, value: item.applicant },
-            { label: c.date, value: item.dateText },
+            { label: c.date, value: dateText(item.date) },
           ]}
         />
         <Select
@@ -238,7 +239,7 @@ export function ApplicationsView({
       id: "date",
       label: c.columns.date,
       isNowrap: true,
-      cell: (a) => a.dateText,
+      cell: (a) => dateText(a.date),
     },
     {
       id: "status",

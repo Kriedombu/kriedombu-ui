@@ -8,7 +8,7 @@
 //  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 견본 테마 15종(app/_themes/seeds.css)과 같은 글자
 //  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 한 벌 검사 · D6)가 ×2로 실패
 //  ⑨ 조립 검사(D10 ②)가 묶음에서도 — bin `check`가 dist의 판정 자료로 돌고(덮기 하나를 심으면 1 · 탈출 표기면 0 · Pretendard 판이 다르면 1),
-//     kriedombu-ui/eslint의 kuiLint가 규칙 아홉을 오류로 · kriedombu-ui/testing의 checkRender가 함수
+//     kriedombu-ui/eslint의 kuiLint가 규칙 열넷을 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 부품 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 부품마다 · 원본과 같은 글자) ·
 //     황금 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
 import { execFileSync, spawnSync } from "node:child_process"
@@ -618,7 +618,7 @@ try {
      console.log(JSON.stringify([Object.keys(kuiPlugin.rules).length, Object.values(kuiLint[0].rules).filter((x) => x === "error").length, kuiLint[0].linterOptions.noInlineConfig, typeof t.checkRender]))`,
     { cwd: app }
   )
-  if (lintEntry.stdout.trim() !== '[9,9,true,"function"]')
+  if (lintEntry.stdout.trim() !== '[14,14,true,"function"]')
     fail.push(
       `묶음의 kriedombu-ui/eslint · testing이 기대와 다르다 — ${lintEntry.stdout.trim() || lintEntry.stderr.split("\n").find((l) => /Error/.test(l))}`
     )
