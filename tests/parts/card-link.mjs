@@ -740,6 +740,128 @@ const statTiles = {
           }
         }
       },
+    // 글 값(결정 161 · 빈틈 G8) — 판정 G8-1 · 2 · 5: 숫자 줄 안 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
+    "G8-1 · 2 · 5 글 값 칸 — 숫자 셋 + 등급 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자 끔 · 세 밀도":
+      async (t) => {
+        for (const [d, i] of DENS) {
+          await t.open({ density: d })
+          const cells = t.$("@text-read").locator('[data-slot="stat-tile"]')
+          t.eq(await cells.count(), 4, `${d} 한 줄 넷`)
+          const look = (n) =>
+            cells
+              .nth(n)
+              .locator(".kui-stat-value")
+              .evaluate((e) => {
+                const s = getComputedStyle(e)
+                return {
+                  size: s.fontSize,
+                  lh: s.lineHeight,
+                  weight: s.fontWeight,
+                  color: s.color,
+                  nums: s.fontVariantNumeric,
+                  text: e.innerText.trim(),
+                }
+              })
+          const [num, txt] = [await look(0), await look(3)]
+          t.eq(txt.text, "플러스", `${d} 글 값 그대로`)
+          t.eq(
+            [txt.size, txt.lh, txt.weight],
+            [num.size, num.lh, num.weight],
+            `${d} 숫자와 같은 값 자리`
+          )
+          t.eq(txt.size, `${[20, 24, 28][i]}px`, `${d} --t`)
+          t.eq(txt.color, num.color, `${d} 본문색`)
+          t.eq(
+            [num.nums, txt.nums],
+            ["tabular-nums", "normal"],
+            `${d} 고정폭 숫자는 숫자에만`
+          )
+          t.eq(
+            await cells.nth(3).locator(".kui-stat-unit").count(),
+            0,
+            `${d} 글 값에 단위 없음`
+          )
+          // 넷째 칸이 숫자 칸과 같은 목록 안(숫자 줄 밖 판으로 빼지 않음 — G8-5)
+          t.eq(
+            await t.$("@text-read").locator("ul > li").count(),
+            4,
+            `${d} 한 목록 넷`
+          )
+        }
+      },
+    "G8-4 글 값에 몫 · 단위 없음 · 숫자 칸은 몫 그대로 · 빈 글 「—」 · 읽는 이름 「연동 상태 정상」":
+      async (t) => {
+        await t.open()
+        const a = await t.aria("@text-link")
+        t.ok(/link "승인 대기 4건 전체의 40%"/.test(a), a)
+        t.ok(/link "연동 상태 정상 5분 전 확인"/.test(a), a)
+        t.ok(!/정상[^"]*전체의/.test(a), "글 값 칸에 몫 없음")
+        const v = t.$("@text-link").locator(".kui-stat-value")
+        t.eq((await v.nth(2).innerText()).trim(), "—", "빈 글")
+        t.eq(
+          await t.$("@text-link").locator(".kui-stat-unit").count(),
+          1,
+          "단위는 숫자 칸 하나에만"
+        )
+        const r = (
+          await t
+            .$("@text-read")
+            .locator('[data-slot="stat-tile"]')
+            .nth(3)
+            .textContent()
+        ).replace(/\s+/g, " ")
+        t.ok(/^등급 플러스 기한 없음/.test(r.trim()), r)
+        t.ok(!/플러스\s*건/.test(r), "「플러스건」이 아님")
+      },
+    "G8-3 긴 글 값 — 320 · 240 칸 · 쪽 360 · 320에서 낱말 사이 줄바꿈 · 자르지 않음 · 넘침 0":
+      async (t) => {
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 800 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 쪽 넘침`)
+          for (const id of ["text-long-320", "text-long-240"]) {
+            const m = await t
+              .$(`@${id}`)
+              .locator(".kui-stat-value")
+              .evaluateAll((es) =>
+                es.map((e) => {
+                  const s = getComputedStyle(e)
+                  const r = e.getBoundingClientRect()
+                  return {
+                    text: e.innerText.trim(),
+                    lines: Math.round(r.height / parseFloat(s.lineHeight)),
+                    inside:
+                      r.right <=
+                      e.closest("li").getBoundingClientRect().right + 0.5,
+                    fits: e.scrollWidth <= e.clientWidth + 0.5,
+                    clamp: s.getPropertyValue("-webkit-line-clamp"),
+                    ellipsis: s.textOverflow,
+                    keep: s.wordBreak,
+                  }
+                })
+              )
+            t.eq(
+              m[0].text,
+              "플러스 등급 · 기한 없음 · 제한 단위까지 신청 가능",
+              `${w} ${id} 글 그대로(자르지 않음)`
+            )
+            t.ok(m[0].lines >= 2, `${w} ${id} 줄바꿈 ${m[0].lines}줄`)
+            t.ok(
+              m.every((x) => x.inside && x.fits),
+              `${w} ${id} 칸 안 · 넘침 0`
+            )
+            t.ok(
+              m.every(
+                (x) =>
+                  x.clamp === "none" &&
+                  x.ellipsis !== "ellipsis" &&
+                  x.keep === "keep-all"
+              ),
+              `${w} ${id} 말줄임 없음 · 낱말 사이 줄바꿈`
+            )
+          }
+        }
+      },
   },
 }
 

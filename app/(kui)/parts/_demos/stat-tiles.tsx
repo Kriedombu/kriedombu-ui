@@ -49,6 +49,25 @@ const SEVEN: StatTile[] = [
   { id: "back", label: "반품", value: 2, href: "/parts/stat-tiles?s=back" },
 ]
 
+// 웹 내 것 화면 — 숫자 셋 + 등급 넷째 칸(G8-5 · 옮기기 전 프리셋 꼴)
+const TIER: StatTile[] = [
+  {
+    id: "active",
+    label: "진행 중",
+    value: 2,
+    unit: "개",
+    hint: "1개 더 신청할 수 있습니다",
+  },
+  { id: "soon", label: "종료 임박", value: 1, unit: "개", hint: "내일 종료" },
+  { id: "past", label: "지난 신청", value: 7, unit: "개" },
+  {
+    id: "tier",
+    label: "등급",
+    value: "플러스",
+    hint: "기한 없음 · 제한 단위까지 신청할 수 있습니다",
+  },
+]
+
 export default function StatTilesDemo() {
   return (
     <>
@@ -148,6 +167,54 @@ export default function StatTilesDemo() {
             { id: "c", label: "이번 달 매출", value: 48200000, unit: "원" },
           ]}
         />
+      </Section>
+      <Section id="text" title="글 값 — 등급 · 상태 · 긴 글 · 빈 글 · 좁은 폭">
+        <StatTiles data-testid="text-read" label="내 현황 요약" tiles={TIER} />
+        <StatTiles
+          data-testid="text-link"
+          label="상태 요약"
+          total={10}
+          tiles={[
+            {
+              id: "wait",
+              label: "승인 대기",
+              value: 4,
+              tone: "warning",
+              href: "/parts/stat-tiles?t=wait",
+            },
+            {
+              id: "state",
+              label: "연동 상태",
+              value: "정상",
+              tone: "success",
+              hint: "5분 전 확인",
+              href: "/parts/stat-tiles?t=state",
+            },
+            { id: "blank", label: "등급", value: "" },
+          ]}
+        />
+        {[320, 240].map((w) => (
+          <div key={w} style={{ width: `min(${w}px, 100%)` }}>
+            <StatTiles
+              data-testid={`text-long-${w}`}
+              label={`긴 글 값 ${w}`}
+              tiles={[
+                {
+                  id: "tier",
+                  label: "등급",
+                  value: "플러스 등급 · 기한 없음 · 제한 단위까지 신청 가능",
+                  tone: "success",
+                  href: "/parts/stat-tiles?t=long",
+                },
+                {
+                  id: "word",
+                  label: "긴 낱말",
+                  value: "프리미엄플러스멤버십최상위등급",
+                },
+              ]}
+            />
+          </div>
+        ))}
       </Section>
     </>
   )

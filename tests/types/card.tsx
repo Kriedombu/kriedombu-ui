@@ -1,0 +1,17 @@
+// 카드 · 숫자 타일의 타입 — 받지 않는 것을 주면 tsc가 멈춘다(tsc --noEmit이 이 파일도 본다)
+// 숫자 타일 글 값(결정 161 · 빈틈 G8): 값은 숫자 · 짧은 글 · null만 · 글 값에는 단위를 붙이지 않음(꼬리 글은 hint)
+import { StatTiles, type StatTile } from "kriedombu-ui"
+
+export const ok: StatTile[] = [
+  { id: "a", label: "진행 중", value: 2, unit: "개" },
+  { id: "b", label: "값 없음", value: null },
+  { id: "c", label: "등급", value: "플러스", hint: "기한 없음" },
+]
+export const okTiles = <StatTiles label="요약" total={10} tiles={ok} />
+
+export const bad: StatTile[] = [
+  // @ts-expect-error 글 값에는 단위가 없다 — 「플러스 등급」 꼬리 글은 hint(G8-4)
+  { id: "a", label: "등급", value: "플러스", unit: "등급" },
+  // @ts-expect-error 값 자리는 노드를 받지 않는다(닫힌 꼴 — G8-1)
+  { id: "b", label: "등급", value: <b>플러스</b> },
+]

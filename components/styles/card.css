@@ -571,6 +571,12 @@
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
+  /* 글 값(결정 161 · 빈틈 G8) — 숫자와 같은 값 자리(--kui-t 700 · 본문색 — Ant Design Statistic) · 고정폭 숫자는 숫자에만(Polaris Text numeric) ·
+     길면 낱말 사이에서 줄바꿈하고 자르지 않음(규칙 26 — 긴 낱말은 위 overflow-wrap이 끊음) */
+  .kui-stat-value[data-text] {
+    font-variant-numeric: normal;
+    word-break: keep-all;
+  }
   .kui-stat-unit {
     margin-inline-start: var(--kui-space-1);
   }

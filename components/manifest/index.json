@@ -1542,7 +1542,7 @@
       "id": "stat-tiles",
       "name": "StatTiles",
       "import": "import { StatTiles } from \"kriedombu-ui\"",
-      "summary": "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+      "summary": "건수 · 금액 · 짧은 글 값(등급 · 상태)을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
       "layer": "유기체",
       "manifest": "dist/manifest/components/StatTiles.json"
     },

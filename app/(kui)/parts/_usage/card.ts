@@ -104,21 +104,28 @@ export const CARD: Record<string, Usage> = {
 </DisclosureGroup>`,
   },
   "stat-tiles": {
-    when: "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
-    avoid: "추이는 Bars · 이름과 값 여럿은 DetailList",
+    when: "건수 · 금액 · 짧은 글 값(등급 · 상태)을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+    avoid:
+      "추이는 Bars · 이름과 값 여럿은 DetailList · 글 값은 낱말 하나 둘(문장은 DetailList) · 글 값에 단위를 붙이지 않음(꼬리 글은 hint)",
     props: [
       {
         name: "tiles",
         of: "StatTiles",
-        note: "칸 목록 — { id, label, value, unit?, href? }",
+        note: "칸 목록 — { id, label, value(숫자 · 짧은 글 · null), unit?(숫자만), hint?, href?, tone? }",
       },
       { name: "label", of: "StatTiles", note: "그룹 이름" },
-      { name: "total", of: "StatTiles", note: "합계 칸" },
-      { name: "formatValue", of: "StatTiles", note: "값 표시 형식" },
+      {
+        name: "total",
+        of: "StatTiles",
+        note: "합계 — 숫자 칸마다 「전체의 n%」",
+      },
+      { name: "formatValue", of: "StatTiles", note: "숫자 값 표시 형식" },
     ],
     code: `import { StatTiles } from "kriedombu-ui"
 
-<StatTiles label="오늘 할 일" tiles={[{ id: "wait", label: "승인 대기", value: 5, href: "/orders?st=wait" }]} />`,
+<StatTiles label="오늘 할 일" tiles={[{ id: "wait", label: "승인 대기", value: 5, href: "/orders?st=wait" }]} />
+
+<StatTiles label="내 현황" tiles={[{ id: "on", label: "진행 중", value: 2, unit: "개" }, { id: "tier", label: "등급", value: "플러스", hint: "기한 없음" }]} />`,
   },
   "editable-section": {
     when: "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
