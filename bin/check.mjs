@@ -1,5 +1,5 @@
 // 앱이 돌리는 조립 검사(액션플랜 D10 ②) — bin/kriedombu-ui.mjs의 check · render · hook 하위 명령의 몸
-//   check [폴더 · 파일…] [--max-allow n]  덮기 검사(components/lint/overrides.ts) · 탈출 표기 장부 · Pretendard 판
+//   check [폴더 · 파일…] [--max-allow n]  덮기 검사(components/lint/overrides.ts) · 뿌리에만 묶인 테마 블록(components/lint/theme-root.ts — 빈틈 G12-6) · 탈출 표기 장부 · Pretendard 판
 //   render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]  그린 쪽 검사(kriedombu-ui/testing checkRender) — 앱의 playwright로.
 //               --setup: 재기 전에 한 번 부르는 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …) — 로그인 뒤 화면을 잰다.
 //               같은 브라우저 문맥이라 준비가 남긴 쿠키 · 저장소가 이어진다(Playwright 인증 문서의 setup 꼴 · D10 F4). 준비가 실패하면 재지 못함
@@ -118,12 +118,21 @@ export async function runCheck(args, root = process.cwd()) {
     hero,
     roles: new Set(NAMES.roles),
   })
+  // 뿌리(<html>)에만 묶인 테마 블록(빈틈 G12-6 — components/lint/theme-root.ts)
+  const { findRootThemeBlocks } = await import(at("lint/theme-root"))
+  const rootThemes = findRootThemeBlocks(texts, new Set(NAMES.roles))
   const lines = []
   let ok = true
   if (bad.length) {
     ok = false
     lines.push(`덮기 검사 실패 ${bad.length}건`)
     for (const b of bad) lines.push(`- ${b.kind} ${b.file}:${b.line} ${b.text}`)
+  }
+  if (rootThemes.bad.length) {
+    ok = false
+    lines.push(`테마 블록 검사 실패 ${rootThemes.bad.length}건`)
+    for (const b of rootThemes.bad)
+      lines.push(`- ${b.file}:${b.line} ${b.text}`)
   }
   // 장부 — 탈출 표기 모두
   const ledger = []
@@ -184,6 +193,10 @@ export async function runCheck(args, root = process.cwd()) {
             .join(" · ")})`
         : ""
     }${allowed.length ? ` · 덮기 탈출 ${allowed.length}` : ""}${
+      rootThemes.allowed.length
+        ? ` · 테마 블록 탈출 ${rootThemes.allowed.length}`
+        : ""
+    }${
       Object.keys(plain).length
         ? ` · 모양 없는 부품 ${Object.entries(plain)
             .map(([k, v]) => `${k} ×${v}`)

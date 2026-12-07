@@ -35,7 +35,7 @@
   "stories": [
     {
       "id": "copy-provider--1",
-      "name": "README 토막 6",
+      "name": "README 토막 7",
       "snippet": "import { CopyProvider, mergeCopy } from \"kriedombu-ui\"\n\nconst COPY = { copy: { label: \"복사하기\" } }\n\n<CopyProvider copy={COPY}>{children}</CopyProvider>\nconst full = mergeCopy(COPY)"
     },
     {

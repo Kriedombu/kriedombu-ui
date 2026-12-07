@@ -4,6 +4,10 @@
 // ⑦ 89 시드 색 자리표시(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 굳힌 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
 //    글이 바탕 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3) · 시드 묶음마다 색이 고르게(웹 보일러플레이트 check-tokens 0절과 같은 기준 —
 //    묶음마다 시드 48 · 모든 색이 나오고 한 색이 고른 몫의 두 배 이하. 묶음: 13자리 체크 숫자 꼴 · 「항목 n」 · it-NN)
+// ⑧ 반전 판(빈틈 G12-5 · components/theme/inverse.ts): 모든 테마(뽑은 447 · 굳힌 넷)에 역할 다섯 · 라이트에서 짙고(밝기 0.5 아래) 다크에서 옅음(0.5 위) ·
+//    대비(글 · 보조 글 · 링크 4.5 · 초점 3)는 measure가 잼(위 ① ④의 「어색한 곳 0」) · 덮은 본문을 따라 다시 고름
+// ⑨ themeToCss 선택자(빈틈 G12-2 · 3): 이름 없는 기본은 그대로 · root를 주면 뿌리와 구역 두 꼴 · 이름 테마의 조상 다크 꼴은 라이트 표시를 거름 ·
+//    root 꼴이 틀리거나 name과 함께면 던짐 · extra는 모드마다 같은 블록에
 import { readFileSync } from "node:fs"
 
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
@@ -14,7 +18,8 @@ import {
   PLACEHOLDER_SCALES,
   placeholderRoles,
 } from "../components/theme/placeholder.ts"
-import { contrast } from "../components/theme/color.ts"
+import { contrast, lch } from "../components/theme/color.ts"
+import { INVERSE_ROLES } from "../components/theme/inverse.ts"
 import { photoTone, TONE_COUNT } from "../components/photo/tone.ts"
 import { SEEDS as SEEDS0, make } from "../research/견본/생성.mjs"
 
@@ -135,6 +140,145 @@ throws(
   "다크에 없는 역할"
 )
 
+// ⑧ 반전 판
+let inverseThemes = 0
+for (const [name, pair] of [
+  ["굳힌 web", darrenWeb],
+  ["굳힌 admin", darrenAdmin],
+  ...[...seeds].map((s) => [
+    `뽑은 ${s}`,
+    { light: generate(s, "light").roles, dark: generate(s, "dark").roles },
+  ]),
+]) {
+  inverseThemes++
+  for (const m of ["light", "dark"]) {
+    const r = pair[m]
+    const miss = INVERSE_ROLES.filter((k) => !r[k])
+    if (miss.length) {
+      fail.push(`반전 판 역할이 없다 — ${name} ${m}: ${miss.join(", ")}`)
+      continue
+    }
+    const L = lch(r.inverse)[0]
+    if (m === "light" ? L >= 0.5 : L <= 0.5)
+      fail.push(
+        `반전 판이 뒤집히지 않았다 — ${name} ${m} inverse ${r.inverse}(밝기 ${L.toFixed(2)} · 라이트는 0.5 아래 · 다크는 0.5 위)`
+      )
+    for (const [f, t] of [
+      ["inverse-foreground", 4.5],
+      ["inverse-muted", 4.5],
+      ["inverse-link", 4.5],
+      ["inverse-focus", 3],
+    ])
+      if (contrast(r[f], r.inverse) < t && fail.length < 60)
+        fail.push(
+          `반전 판 대비 — ${name} ${m} ${f} ${contrast(r[f], r.inverse).toFixed(2)} < ${t}`
+        )
+  }
+}
+const inked = createTheme({
+  seed: "#2d76c5",
+  overrides: { foreground: { light: "#000000" } },
+})
+if (inked.light.inverse !== "#000000")
+  fail.push("반전 판이 덮은 본문(foreground)을 따르지 않는다")
+const pinned = createTheme({
+  seed: "#2d76c5",
+  overrides: { inverse: { dark: "#ffffff" } },
+})
+if (pinned.dark.inverse !== "#ffffff")
+  fail.push("반전 판을 직접 덮은 값이 남지 않는다")
+
+// ⑨ themeToCss 선택자
+const rules = (text) =>
+  [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({
+    sel: m[1]
+      .trim()
+      .split(/,\s*/)
+      .map((x) => x.trim()),
+    body: m[2],
+  }))
+const base = themeToCss(darrenWeb)
+const baseRules = rules(base)
+if (
+  JSON.stringify(baseRules.map((r) => r.sel)) !==
+  JSON.stringify([
+    [":root", '[data-theme="light"]', '[data-theme="light"]'],
+    ['[data-theme="dark"]'],
+    [":root", '[data-theme="dark"]'],
+  ])
+)
+  fail.push(
+    "이름 없는 기본 테마의 선택자가 바뀌었다(굳힌 테마 · 어드민 theme.css가 다시 뽑아야 함)"
+  )
+const R = ':root[data-preset="sale"]'
+const rooted = rules(
+  themeToCss(darrenWeb, {
+    root: R,
+    extra: { hero: { light: "#222f3f", dark: "#1b2433" }, badge: "#1d7744" },
+  })
+)
+const want = [
+  [R, `${R}[data-theme="light"]`, `${R} [data-theme="light"]`],
+  [`${R}[data-theme="dark"]`, `${R} [data-theme="dark"]`],
+  [R, `${R}[data-theme="dark"]`, `${R} [data-theme="dark"]`],
+]
+if (JSON.stringify(rooted.map((r) => r.sel)) !== JSON.stringify(want))
+  fail.push(`root 꼴이 다르다 — ${JSON.stringify(rooted.map((r) => r.sel))}`)
+else {
+  // 구역 꼴(뿌리 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
+  for (const [i, m] of [
+    [0, "light"],
+    [1, "dark"],
+  ])
+    if (!rooted[i].sel.includes(`${R} [data-theme="${m}"]`))
+      fail.push(`root ${m}에 구역 꼴이 없다`)
+  if (
+    !/--hero: #222f3f;/.test(rooted[0].body) ||
+    !/--hero: #1b2433;/.test(rooted[1].body) ||
+    !/--badge: #1d7744;/.test(rooted[1].body) ||
+    !/--hero: #222f3f;/.test(rooted[2].body)
+  )
+    fail.push("extra가 모드마다 같은 블록에 나오지 않는다")
+}
+const named = rules(themeToCss(darrenWeb, { name: "x" }))
+const darkNamed = named[1]?.sel ?? []
+const S = '[data-kui-theme="x"]'
+// 조상에서 다크를 읽는 꼴(「[data-theme="dark"] 이름」)은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 구역(G12-3)
+const ancestor = darkNamed.filter((x) => x.startsWith('[data-theme="dark"] '))
+if (
+  !ancestor.length ||
+  ancestor.some((x) => !x.endsWith(':not([data-theme="light"])'))
+)
+  fail.push(
+    `이름 테마의 조상 다크 꼴이 라이트 구역을 거르지 않는다 — ${ancestor.join(" · ") || "없음"}`
+  )
+if (!darkNamed.includes(`[data-theme="dark"]${S}`))
+  fail.push("이름 테마 다크에 겹 꼴이 없다")
+throws(() => themeToCss(darrenWeb, { name: "x", root: ":root" }), "name과 root")
+for (const bad of [
+  "body",
+  ":root [data-x]",
+  ":root, html",
+  ":root > div",
+  ".app",
+  ":root{",
+])
+  throws(() => themeToCss(darrenWeb, { root: bad }), `root 꼴 ${bad}`)
+for (const ok of [":root", "html.sale", ':root[data-preset="sale"]'])
+  try {
+    themeToCss(darrenWeb, { root: ok })
+  } catch (e) {
+    fail.push(`root ${ok}를 받아야 한다 — ${e.message}`)
+  }
+throws(
+  () => themeToCss(darrenWeb, { extra: { surface: "#000000" } }),
+  "extra에 역할 이름"
+)
+throws(
+  () => themeToCss(darrenWeb, { extra: { hero: "red; color: blue" } }),
+  "extra 값에 ;"
+)
+
 // ⑦ 89 시드 색 자리표시
 if (PLACEHOLDER_SCALES.length !== TONE_COUNT)
   fail.push(
@@ -195,5 +339,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `테마 검사 통과 — 씨앗 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 굳힌 테마 4 · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
+  `테마 검사 통과 — 씨앗 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 굳힌 테마 4 · 반전 판 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
 )

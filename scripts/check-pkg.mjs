@@ -368,6 +368,34 @@ try {
       { seed: "#2D76C5" },
       { name: "brand" },
     ],
+    // 빈틈 G12-2 — 뿌리 선택자 · 역할 밖 앱 값(모드마다) · name과 함께면 던짐 · 뿌리 꼴이 아니면 던짐
+    [
+      [
+        "--seed",
+        "#dc284c",
+        "--root",
+        ':root[data-preset="d-l1"]',
+        "--extra",
+        "hero=#222f3f",
+        "--extra",
+        "hero-muted.dark=#b8c4d4",
+      ],
+      { seed: "#dc284c" },
+      {
+        root: ':root[data-preset="d-l1"]',
+        extra: { hero: "#222f3f", "hero-muted": { dark: "#b8c4d4" } },
+      },
+    ],
+    [
+      ["--seed", "#dc284c", "--name", "x", "--root", ":root"],
+      { seed: "#dc284c" },
+      { name: "x", root: ":root" },
+    ],
+    [
+      ["--seed", "#dc284c", "--root", "body .app"],
+      { seed: "#dc284c" },
+      { root: "body .app" },
+    ],
     // 한 값의 info는 다크 대비에 걸린다(던짐) — 이유를 주면 통과하고 이유가 머리 주석에
     [
       ["--seed", "#2d76c5", "--info", "#1d4ed8"],

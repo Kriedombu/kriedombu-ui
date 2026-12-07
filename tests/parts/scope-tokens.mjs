@@ -1,4 +1,62 @@
 // 구역(Scope) 공용 — 05 60-33 · 00-공통 3. 견본 쪽 하나를 빌려 쪽의 밀도 · 모서리 위에 구역을 얹어 잰다
+// 빈틈 G12 — 구역 모드가 그 앱 테마(themeToCss root · 이름 테마)의 다크 · 라이트 값을 따르는가 · 반전 판 역할이 모드마다 뒤집히는가(셈이 아니라 계산된 값으로)
+import { createTheme, themeToCss } from "../../components/theme/create-theme.ts"
+import { darrenWeb } from "../../components/theme/darren.ts"
+
+// 재는 역할 — 조사 G12 1-3 표의 짝(판 · 글 · 고른 칸 · 올린 칸 · 주 단추 · 링크 · 초점 · 강조)과 반전 판
+const ROLES = [
+  "surface",
+  "foreground",
+  "sel",
+  "hover",
+  "action",
+  "link",
+  "focus",
+  "accent",
+  "inverse",
+  "inverse-foreground",
+]
+// 가짜 앱 프리셋(웹 d-l1 씨앗 #dc284c — 패키지 기본 대런 녹색과 값이 다름) · 뿌리 선택자는 <html>의 시험 속성
+const PRESET = createTheme({ seed: "#dc284c" })
+const ROOT = ':root[data-kui-test-preset="d-l1"]'
+const PRESET_CSS = themeToCss(PRESET, { root: ROOT })
+/** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 견본 쪽 구역 안에 붙였다 뗌 */
+const rolesIn = (t, chain) =>
+  t.page.evaluate(
+    ([c, names]) => {
+      const host = document.querySelector(`[data-slot="scope"]`)
+      let at = host
+      const top = []
+      for (const attrs of c) {
+        const box = document.createElement("div")
+        box.className = "kui-scope"
+        for (const [k, v] of Object.entries(attrs)) box.setAttribute(k, v)
+        at.append(box)
+        top.push(box)
+        at = box
+      }
+      const s = getComputedStyle(at)
+      const out = Object.fromEntries(
+        names.map((n) => [n, s.getPropertyValue(`--${n}`).trim()])
+      )
+      top[0]?.remove()
+      return out
+    },
+    [chain, ROLES]
+  )
+const pick = (roles) => Object.fromEntries(ROLES.map((n) => [n, roles[n]]))
+/** 앱 프리셋 CSS를 붙이고 <html>에 뿌리 속성 — 견본 테마(대런)와 같은 kriedombu.theme 층에 들어감 */
+const attachPreset = (t) =>
+  t.page.evaluate(
+    ([css]) => {
+      const style = document.createElement("style")
+      style.dataset.kuiTest = "preset"
+      style.textContent = css
+      document.head.append(style)
+      document.documentElement.setAttribute("data-kui-test-preset", "d-l1")
+    },
+    [PRESET_CSS]
+  )
 const read = (t, attrs, name) =>
   t.page.evaluate(
     ([a, n]) => {
@@ -61,5 +119,66 @@ export default {
       })
       t.eq(dark, want, "구역의 foreground")
     },
+    "빈틈 G12-1 · 2 — 프리셋 앱(themeToCss root)에서 구역 다크 · 라이트가 그 프리셋의 값(쪽 라이트 · 쪽 다크 · 겹침)":
+      async (t) => {
+        await t.open({ mode: "light" })
+        await attachPreset(t)
+        t.eq(
+          await rolesIn(t, []),
+          pick(PRESET.light),
+          "쪽 라이트 = 프리셋 라이트"
+        )
+        t.eq(
+          await rolesIn(t, [{ "data-theme": "dark" }]),
+          pick(PRESET.dark),
+          "쪽 라이트 · 구역 다크 = 프리셋 다크(HeroUI 기본 다크 · 쪽 값 섞임 없음)"
+        )
+        t.eq(
+          await rolesIn(t, [
+            { "data-theme": "dark" },
+            { "data-theme": "light" },
+          ]),
+          pick(PRESET.light),
+          "다크 구역 안 라이트 구역 = 프리셋 라이트"
+        )
+        await t.open({ mode: "dark" })
+        await attachPreset(t)
+        t.eq(await rolesIn(t, []), pick(PRESET.dark), "쪽 다크 = 프리셋 다크")
+        t.eq(
+          await rolesIn(t, [{ "data-theme": "light" }]),
+          pick(PRESET.light),
+          "쪽 다크 · 구역 라이트 = 프리셋 라이트(기본 테마 라이트가 아님)"
+        )
+      },
+    "빈틈 G12-3 — 이름 테마: 다크 쪽 안 라이트 구역은 라이트 · 라이트 쪽 안 다크 구역은 다크":
+      async (t) => {
+        await t.open({ mode: "dark" })
+        t.eq(
+          await rolesIn(t, [
+            { "data-kui-theme": "web", "data-theme": "light" },
+          ]),
+          pick(darrenWeb.light),
+          "다크 쪽 · 이름 web 라이트 구역"
+        )
+        t.eq(
+          await rolesIn(t, [
+            { "data-kui-theme": "web", "data-theme": "dark" },
+            { "data-kui-theme": "web", "data-theme": "light" },
+          ]),
+          pick(darrenWeb.light),
+          "이름 web 다크 구역 안 라이트 구역(Scope가 합친 속성 그대로)"
+        )
+        t.eq(
+          await rolesIn(t, [{ "data-kui-theme": "web" }]),
+          pick(darrenWeb.dark),
+          "다크 쪽 · 모드 없는 이름 구역은 쪽 다크"
+        )
+        await t.open({ mode: "light" })
+        t.eq(
+          await rolesIn(t, [{ "data-kui-theme": "web", "data-theme": "dark" }]),
+          pick(darrenWeb.dark),
+          "라이트 쪽 · 이름 web 다크 구역"
+        )
+      },
   },
 }

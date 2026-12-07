@@ -352,6 +352,73 @@ test("④ bin check — 깨끗한 폴더 0 · 덮기 1 · 이유 없는 탈출 1
   )
 })
 
+test("④ bin check — 뿌리(<html>)에만 묶인 테마 블록 빨강 · 생성 테마 · 구역 꼴 · 짝 규칙 · 이유 있는 탈출은 0(빈틈 G12-6)", async () => {
+  const { createTheme, themeToCss } =
+    await import("../components/theme/create-theme.ts")
+  const dir = mkdtempSync(path.join(os.tmpdir(), "kui-theme-root-"))
+  try {
+    const t = createTheme({ seed: "#dc284c" })
+    const css = (name, text) => {
+      mkdirSync(path.join(dir, name), { recursive: true })
+      writeFileSync(path.join(dir, name, "theme.css"), text)
+      return path.join(dir, name)
+    }
+    // 잎(웹) 꼴 — 선택자를 손으로 뿌리에 묶음(docs/빈틈-G-조사.md G12 1-2)
+    const leaf = css(
+      "leaf",
+      [
+        `:root, .light, [data-theme="light"] { --surface: #ffffff; --accent: #1f5ed9; }`,
+        `:root[data-theme="dark"] { --surface: #1c2025; }`,
+        `:root:has([data-preset="d-l1"]) { --surface: #fbfbfb; --hero: #222f3f; }`,
+        `:root[data-theme="dark"]:has([data-preset="d-l1"]) { --surface: #241b1c; }`,
+        `@media (prefers-color-scheme: dark) { html { --accent: #93b6ff; } }`,
+        `:root { --kui-space-1: 4px; --hero: #222f3f; }`,
+        "",
+      ].join("\n")
+    )
+    const bad = run(["check", leaf])
+    assert.equal(bad.status, 1, bad.stdout)
+    assert.match(bad.stderr, /테마 블록 검사 실패 4건/)
+    for (const line of [2, 3, 4, 5])
+      assert.match(bad.stderr, new RegExp(`leaf/theme\\.css:${line} `))
+    // 고침 — 생성기 root 꼴 · 이름 테마 · 이름 없는 기본 · Atlassian 꼴 짝(html 규칙 + 같은 값의 구역 규칙) · 이유 있는 탈출
+    const fixed = css(
+      "fixed",
+      [
+        themeToCss(t),
+        themeToCss(t, {
+          root: ':root[data-preset="d-l1"]',
+          extra: { hero: "#222f3f" },
+        }),
+        themeToCss(t, { name: "x" }),
+        `html[data-theme="dark"] { --surface: #111111; --link: #93b6ff; }`,
+        `[data-subtree-theme][data-theme="dark"] { --surface: #111111; --link: #93b6ff; }`,
+        `/* kui-allow theme-root: 인쇄 전용 쪽 — 구역 없음 */`,
+        `:root[data-print] { --surface: #fefefe; }`,
+        "",
+      ].join("\n")
+    )
+    const ok = run(["check", fixed])
+    assert.equal(ok.status, 0, ok.stderr)
+    assert.match(ok.stdout, /테마 블록 탈출 1/)
+    // 짝의 값이 다르면 짝이 아니다
+    const half = css(
+      "half",
+      `html[data-theme="dark"] { --surface: #111111; }\n[data-theme="dark"] { --surface: #222222; }\n`
+    )
+    assert.equal(run(["check", half]).status, 1)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+  // 패키지가 만든 테마 CSS(굳힌 테마 · 견본 이름 테마 · 씨앗 15종)는 모두 통과
+  const own = run([
+    "check",
+    path.join(ROOT, "components/themes"),
+    path.join(ROOT, "app/_themes"),
+  ])
+  assert.equal(own.status, 0, own.stderr)
+})
+
 test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표준 오류에 대신 쓸 것) · 잴 것이 아니면 0", () => {
   const hook = (file) =>
     run(["hook", "lint"], {

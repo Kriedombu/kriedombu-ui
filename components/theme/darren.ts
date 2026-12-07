@@ -1,6 +1,7 @@
 // 굳힌 테마 넷 — 값은 docs/명세/테마-값.json(잰 것 걸림 0)과 같다(scripts/check-theme.mts가 대조한다)
 import type { Roles } from "./generate.ts"
 import values from "./darren-values.json" with { type: "json" }
+import { inverseRoles } from "./inverse.ts"
 import { placeholderRoles } from "./placeholder.ts"
 
 const extra = {
@@ -19,14 +20,19 @@ const extra = {
   },
 }
 const v = values as Record<string, Roles>
+// 반전 판(G12-5)은 같은 굳힌 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
+const pair = (name: string) => ({
+  light: {
+    ...v[`${name}-light`],
+    ...extra.light,
+    ...inverseRoles("light", v[`${name}-light`], v[`${name}-dark`]),
+  },
+  dark: {
+    ...v[`${name}-dark`],
+    ...extra.dark,
+    ...inverseRoles("dark", v[`${name}-dark`], v[`${name}-light`]),
+  },
+})
 
-export const darrenWeb = {
-  light: { ...v["web-light"], ...extra.light },
-  dark: { ...v["web-dark"], ...extra.dark },
-  radius: "up" as const,
-}
-export const darrenAdmin = {
-  light: { ...v["admin-light"], ...extra.light },
-  dark: { ...v["admin-dark"], ...extra.dark },
-  radius: "base" as const,
-}
+export const darrenWeb = { ...pair("web"), radius: "up" as const }
+export const darrenAdmin = { ...pair("admin"), radius: "base" as const }

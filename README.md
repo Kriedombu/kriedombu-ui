@@ -145,9 +145,22 @@ import { useListQuery } from "kriedombu-ui/app/next"
 npx kriedombu-ui theme --seed "#2d76c5" > theme.css
 ```
 
+페이지마다 프리셋 테마를 고르는 앱은 `<html>`에 맞는 뿌리 선택자를 root로 줍니다. 라이트 · 다크 값이 뿌리와 그 아래 스코프 두 꼴로 나와 `Scope mode`와 거기서 연 다이얼로그 · 목록 · 토스트가 그 테마의 값을 받습니다. 역할 밖 앱 값은 extra로 같은 블록에 넣습니다(글 하나면 두 모드 같은 값). 명령은 `--root 선택자` · `--extra 이름=값`(모드 하나면 `이름.dark=값`)입니다. 테마 블록을 `:root[data-theme="dark"]`처럼 `<html>`에만 묶어 손으로 쓰면 `kriedombu-ui check`가 빨강입니다(13).
+
+```ts
+import { createTheme, themeToCss } from "kriedombu-ui/theme"
+
+const css = themeToCss(createTheme({ seed: "#dc284c" }), {
+  root: ':root[data-preset="sale"]',
+  extra: { hero: { light: "#222f3f", dark: "#1b2433" } },
+})
+```
+
 ### 10. 스코프 — Scope(밀도 · radius · 다크 · 테마 이름)
 
 화면 한 영역(스코프)의 밀도 · radius · 다크 · 테마 이름을 바꿉니다. 안의 컴포넌트와 거기서 연 다이얼로그 · 목록 · 토스트가 같은 값을 물려받습니다 — div에 data-density만 적으면 포털로 뜨는 것이 물려받지 못합니다. useScope는 지금 스코프의 값을 읽습니다(앱이 직접 포털을 만들 때).
+
+mode는 그 앱 테마(프리셋 테마 · 9의 생성 테마 · root로 고른 테마)의 다크 · 라이트 값을 따르고, 겹친 스코프는 가장 가까운 mode를 따릅니다(다크 스코프 안 라이트 스코프는 라이트). 스코프는 바탕을 칠하지 않습니다 — 홍보 판의 짙은 바탕은 스코프가 아니라 반전 판 역할(`--inverse` · `--inverse-foreground` · `--inverse-muted` · `--inverse-link` · `--inverse-focus` — 라이트에서 짙고 다크에서 옅음)이 줍니다.
 
 ```tsx
 import { Panel, Scope, useScope } from "kriedombu-ui"
@@ -185,7 +198,7 @@ export default config
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
 
-check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
 
 ```bash
 npx kriedombu-ui check
@@ -253,8 +266,10 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 | `--override 역할=색` · `--override 역할.light=색` | 역할 색 하나를 오버라이드합니다(모드 하나만이면 .light · .dark) — 오버라이드한 값도 대비 검사를 거칩니다 |
 | `--allow 역할=까닭` | 검사에 걸린 역할을 까닭과 함께 넘깁니다(결과 CSS에 남습니다) |
 | `--name 이름` | 이름 테마로 씁니다(`[data-kui-theme="이름"]` 안에서만 — Scope의 theme) |
+| `--root 선택자` | `<html>`에 맞는 뿌리 선택자(`:root` · `html`로 시작하는 겹 하나) 아래에 씁니다 — 뿌리와 스코프 두 꼴(위 9). `--name`과 함께 쓰지 않습니다 |
+| `--extra 이름=값` · `--extra 이름.dark=값` | 역할 밖 앱 값을 같은 블록에 넣습니다(역할 이름 · `kui-`는 안 됨 — 역할은 `--override`) |
 | `kriedombu-ui copies [앱 폴더]` | Context · 저장소를 나눠 갖는 패키지(kriedombu-ui · HeroUI · React 등 — 목록은 bin/kriedombu-ui.mjs)가 앱에 하나씩인지(중복 설치 없음) 셉니다. 둘 이상이면 1과 이름 · 버전 · 자리 |
-| `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
+| `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · `<html>`에만 묶인 테마 블록 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
 | `kriedombu-ui render <주소…>` | 그려진 페이지 검사(위 13 · 14) — `--max-primary n` · `--allow "바깥 › 안쪽"` · `--no-font` · `--font 이름` · `--setup 모듈`(로그인 등 준비) |
 | `kriedombu-ui hook lint` · `hook stop` | Claude Code 훅의 몸(위 15) — 표준 입력의 JSON을 읽고, 걸리면 종료 2와 표준 오류 |
 

@@ -10,6 +10,7 @@ import {
   lch,
   until,
 } from "./color.ts"
+import { inverseRoles } from "./inverse.ts"
 import { placeholderRoles } from "./placeholder.ts"
 import scales from "./radix-scales.json" with { type: "json" }
 
@@ -116,11 +117,29 @@ function point(seed: string, off: Set<Rule>): [string, string] {
   return [light, fromHct(h, Math.min(c * 0.54, 28), 30)]
 }
 
+type Ctx = { gray: boolean; sH: number; seed: string }
+
 export function generate(
   seed0: string,
   mode: Mode,
   off: Set<Rule> = new Set()
 ): Generated {
+  const own = core(seed0, mode, off)
+  // 반전 판(G12-5)은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
+  const other = core(seed0, mode === "dark" ? "light" : "dark", off)
+  Object.assign(own.roles, inverseRoles(mode, own.roles, other.roles))
+  return {
+    roles: own.roles,
+    notes: own.notes,
+    problems: measure(own.roles, mode, own.ctx),
+  }
+}
+
+function core(
+  seed0: string,
+  mode: Mode,
+  off: Set<Rule>
+): { roles: Roles; notes: string[]; ctx: Ctx } {
   const dark = mode === "dark"
   const pt = lch(seed0)[1] < 0.03 ? null : point(seed0, off)
   const seed = pt ? pt[0] : seed0
@@ -374,7 +393,7 @@ export function generate(
   // 89 시드 색 자리표시 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
   for (const [k, v] of Object.entries(placeholderRoles(mode))) set(k, v)
 
-  return { roles: R, notes, problems: measure(R, mode, { gray, sH, seed }) }
+  return { roles: R, notes, ctx: { gray, sH, seed } }
 }
 
 /** 역할 한 벌을 재어 어색한 곳을 모은다 — 뽑은 테마 · 덮은 테마 · 굳힌 테마가 같은 검사를 거친다 */
@@ -491,6 +510,11 @@ export function measure(
     ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
     ["field-border", "surface", "입력 칸 선", 3],
     ["focus", "page", "초점 고리", 3],
+    // 반전 판(G12-5 · inverse.ts) — 판 위 글 · 보조 글 · 링크 4.5 · 초점 3
+    ["inverse-foreground", "inverse", "반전 판 글", 4.5],
+    ["inverse-muted", "inverse", "반전 판 보조 글", 4.5],
+    ["inverse-link", "inverse", "반전 판 링크", 4.5],
+    ["inverse-focus", "inverse", "반전 판 초점 고리", 3],
   ]
   for (const [f, b, t, m] of ratios) {
     const x = contrast(R[f], R[b])

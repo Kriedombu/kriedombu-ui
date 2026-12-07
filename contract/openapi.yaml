@@ -3983,7 +3983,7 @@ x-kui:
       entry: "./theme"
       source: "components/theme/create-theme.ts"
       signature:
-        - "(theme: Pick<Theme, \"light\" | \"dark\"> & Partial<Theme>, { name }?: CssOptions) => string"
+        - "(theme: Pick<Theme, \"light\" | \"dark\"> & Partial<Theme>, options?: CssOptions) => string"
     timeText:
       entry: "."
       source: "components/input/date-text.ts"
@@ -4161,6 +4161,11 @@ x-kui-tokens:
       - "hover"
       - "info-foreground"
       - "info-soft"
+      - "inverse"
+      - "inverse-focus"
+      - "inverse-foreground"
+      - "inverse-link"
+      - "inverse-muted"
       - "link"
       - "lite"
       - "muted"
