@@ -14,6 +14,13 @@ const floatH = (t) =>
       document.documentElement.style.getPropertyValue("--kui-float-h") || "0"
     )
   )
+/** 아래 고정 막대 몫(쉬는 높이 합 — 결정 161 G14) */
+const bottomH = (t) =>
+  t.page.evaluate(() =>
+    parseFloat(
+      document.documentElement.style.getPropertyValue("--kui-bottom-h") || "0"
+    )
+  )
 /** 초점이 막대 안의 어느 줄 · 조각인가 */
 const inBar = (t) =>
   t.page.evaluate(() => {
@@ -449,21 +456,36 @@ export default [
             (await floatH(t)) >= (await t.rect(B)).h,
             "높이에 띄운 자리 포함"
           )
+          // 띄움(--_gap)도 자리에 — 막대 윗변까지가 아래 막대 몫(G14 곁 2)
+          const vh = await t.page.evaluate(() => window.innerHeight)
+          t.near(
+            await bottomH(t),
+            vh - (await t.rect(B)).y,
+            1.1,
+            "아래 막대 몫 = 띄움 + 막대"
+          )
           await t.$("@changed-0").click()
           await t.page.locator(B).waitFor({ state: "detached" })
           t.eq(await st.textContent(), "", "비움")
+          t.eq(await bottomH(t), 0, "사라지면 0")
         },
-      "막대 높이를 문서에 · 자리 채움 같은 높이 · 접으면 따라감(UC-60-12)":
+      "막대 높이를 문서에 · 아래 막대 몫과 html 아래 여백이 같은 높이 · 접으면 따라감(UC-60-12 · G14)":
         async (t) => {
           await t.open()
+          t.eq(
+            await t.page.locator('[data-slot="sticky-bar-space"]').count(),
+            0,
+            "자리 div 없음 — 여백은 html 한 곳"
+          )
           const same = async (at) => {
             const h = (await t.rect(BAR)).h
             t.near(await floatH(t), h, 1.1, `${at} --kui-float-h`)
+            t.near(await bottomH(t), h, 1.1, `${at} --kui-bottom-h`)
             t.near(
-              (await t.rect('[data-slot="sticky-bar-space"]')).h,
+              parseFloat(await t.css("html", "padding-bottom")),
               h,
               1.1,
-              `${at} 자리 채움`
+              `${at} html 아래 여백`
             )
           }
           await same("펼침")
@@ -610,6 +632,53 @@ export default [
         await t.page.emulateMedia({ media: "print" })
         t.eq(await t.css(BAR, "display"), "none", "감춤")
       },
+    },
+  },
+  {
+    // 화면 높이 틀 옆 아래 고정 막대(결정 161 G14) — 셸 틀 견본의 아래 막대 사례(?bottom=)
+    slug: "sticky-bar",
+    path: "/frame-demo/plain-frame",
+    tests: {
+      "짧은 쪽 FocusPage 옆 고정 막대 — 헛 스크롤 없음 · 화면 높이가 막대만큼 줆(G14-1)":
+        async (t) => {
+          await t.page.setViewportSize({ width: 360, height: 800 })
+          await t.open({ bottom: "bar" })
+          const h = (await t.rect(BAR)).h
+          t.near(await bottomH(t), h, 1.1, "--kui-bottom-h")
+          const m = await t.page.evaluate(() => ({
+            room: document.documentElement.scrollHeight - window.innerHeight,
+            grid: document
+              .querySelector(".kui-focus-grid")
+              .getBoundingClientRect().bottom,
+          }))
+          t.ok(m.room <= 0.5, `헛 스크롤 ${m.room}px`)
+          t.ok(
+            m.grid <= (await t.rect(BAR)).y + 0.5,
+            "화면 높이 틀 아래 끝이 막대 위"
+          )
+        },
+      "앱 막대 + 저장 막대 — 쌓아 올림 · 몫은 합 · 헛 스크롤 없음(G14-2)":
+        async (t) => {
+          await t.page.setViewportSize({ width: 360, height: 800 })
+          await t.open({ bottom: "two" })
+          const app = await t.rect("@app-bar")
+          const save = await t.rect(BAR)
+          const vh = await t.page.evaluate(() => window.innerHeight)
+          t.near(app.bottom, vh, 0.6, "앱 막대는 맨 아래")
+          t.ok(save.bottom <= app.y + 0.5, "저장 막대는 앱 막대 위")
+          t.ok(save.bottom < app.y - 0.5, "띄움을 두고")
+          t.near(await bottomH(t), vh - save.y, 1.1, "--kui-bottom-h = 합")
+          t.near(
+            await floatH(t),
+            vh - save.y,
+            1.1,
+            "--kui-float-h = 맨 위 윗변"
+          )
+          const room = await t.page.evaluate(
+            () => document.documentElement.scrollHeight - window.innerHeight
+          )
+          t.ok(room <= 0.5, `헛 스크롤 ${room}px`)
+        },
     },
   },
 ]

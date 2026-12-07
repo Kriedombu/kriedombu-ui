@@ -55,6 +55,8 @@ overrides:
 @import "kriedombu-ui/theme/darren-web.css";
 ```
 
+화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다.
+
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
 글꼴 Pretendard(pretendard 1.3.9 — 패키지의 피어)는 앱이 next/font/local로 싣습니다. variable을 --kui-font-body로 주면 패키지 CSS의 body 글꼴이 그 글꼴을 씁니다 · preload는 기본 참(페이지 head에 글꼴 preload 링크) · adjustFontFallback은 기본 Arial(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함). 가변 글꼴 파일 하나가 약 2MB입니다 — 첫 화면 무게가 걸리면 preload: false로 두거나, next/font/local 대신 pretendard의 dynamic-subset CSS(쓰는 글자 범위만 받음 · 미리 받기 · 크기 맞춤 없음)를 import합니다. 렌더 검사(14)는 불러온 글꼴 이름에서 pretendard를 찾습니다 — next/font/local은 상수 이름을 글꼴 이름으로 쓰므로 상수 이름을 pretendard로 둡니다. data-density(compact · regular · roomy) · data-radius(base · up)가 앱의 기본 밀도 · radius입니다. ThemeScript와 ThemeConfigProvider에는 같은 설정을 줍니다 — 모드 버튼(ThemeToggle · ThemeMenu · useTheme)가 같은 저장 이름을 쓰고, ThemeSync가 다른 탭 · 기기 설정의 모드를 맞춥니다. Toaster · LeaveGuard는 앱에 하나씩 둡니다 — 없으면 notify의 알림 · useLeaveGuard의 이탈 확인 다이얼로그가 뜨지 않습니다. LeaveGuard는 NextRouter 안이면 navigate 없이 Next 라우터로 옮깁니다. 내비게이션 진행 바 NavProgress는 지금 주소(currentKey — usePathname · useSearchParams)를 받으므로 클라이언트 컴포넌트에서 한 번 두고, useSearchParams를 읽는 그 컴포넌트만 Suspense 경계로 감쌉니다(정적으로 미리 그리는 경로에서 경계가 없으면 next build가 실패합니다) — 없으면 useNavBusy가 아무것도 보이지 않습니다.

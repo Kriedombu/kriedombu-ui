@@ -4,17 +4,29 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { FrameDemo } from "./frame-demo"
-import { FRAME_SLUGS, type FrameSlug } from "./slugs"
+import { FRAME_SLUGS, type FrameQuery, type FrameSlug } from "./slugs"
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   return { title: `틀 견본 ${slug}` }
 }
 
-export default async function FrameDemoPage({ params }: Props) {
+export default async function FrameDemoPage({ params, searchParams }: Props) {
   const { slug } = await params
   if (!FRAME_SLUGS.includes(slug as FrameSlug)) notFound()
-  return <FrameDemo slug={slug as FrameSlug} />
+  const raw = await searchParams
+  const one = (k: string) => {
+    const v = raw[k]
+    return Array.isArray(v) ? v[0] : v
+  }
+  const q: FrameQuery = {
+    bottom: (["bar", "two"] as const).find((v) => v === one("bottom")),
+    body: (["error", "list-detail"] as const).find((v) => v === one("body")),
+  }
+  return <FrameDemo slug={slug as FrameSlug} q={q} />
 }

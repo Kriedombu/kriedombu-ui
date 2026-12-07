@@ -1,21 +1,32 @@
 "use client"
 
 // 셸 틀 셋의 견본 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 틀 하나(OverviewPage · FocusPage)
+// ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 틀(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
+//   StickyBar(bar) · 앱 막대 + 저장 막대(two — 쌓음). 짧은 쪽이 막대 높이만큼 헛 스크롤되거나 칸 아래 끝이 막대에 가리면 빨강
+import { useRef } from "react"
 import { BarChart3, Home, Package, ShoppingCart } from "lucide-react"
 import {
   AdminFrame,
+  Button,
+  DetailList,
+  ErrorState,
   FocusPage,
+  List,
+  ListDetailPage,
+  ListRow,
   OverviewPage,
   Panel,
   PlainFrame,
   Scope,
   SiteFrame,
+  StickyBar,
   TextLink,
+  usePageVar,
   type SideNavGroup,
 } from "kriedombu-ui"
 import { NextNavLocation } from "kriedombu-ui/next"
 
-import type { FrameSlug } from "./slugs"
+import type { FrameQuery, FrameSlug } from "./slugs"
 
 const HERE = (s: FrameSlug, q = "") => `/frame-demo/${s}${q}`
 
@@ -63,7 +74,93 @@ function Body({ title }: { title: string }) {
   )
 }
 
-export function FrameDemo({ slug }: { slug: FrameSlug }) {
+/** 앱의 아래 고정 막대(어드민 검토 막대 꼴 — 40) — 높이를 --kui-bottom-h에 적기만 한다(114 usePageVar · G14) */
+function AppBar() {
+  const ref = useRef<HTMLDivElement>(null)
+  usePageVar("--kui-bottom-h", ref)
+  return (
+    <div
+      ref={ref}
+      data-testid="app-bar"
+      data-print-hide=""
+      style={{
+        position: "fixed",
+        insetInline: 0,
+        bottom: 0,
+        zIndex: 30,
+        display: "flex",
+        alignItems: "center",
+        height: 40,
+        paddingInline: 16,
+        borderTop: "1px solid var(--border)",
+        background: "var(--surface)",
+      }}
+    >
+      검토 막대(앱) — 화면 아래 고정
+    </div>
+  )
+}
+
+/** 아래 고정 막대 — bar는 담기 막대 하나, two는 앱 막대 위에 저장 막대 */
+function Bottom({ q }: { q: FrameQuery }) {
+  if (!q.bottom) return null
+  if (q.bottom === "bar")
+    return (
+      <StickyBar data-testid="bar" summaryLabel="고른 상품" summaryValue="3개">
+        <Button>견적 요청</Button>
+      </StickyBar>
+    )
+  return (
+    <>
+      <StickyBar data-testid="bar" changed={2}>
+        <Button variant="outline">취소</Button>
+        <Button>저장</Button>
+      </StickyBar>
+      <AppBar />
+    </>
+  )
+}
+
+/** 목록 옆 상세의 줄 — 칸보다 길게(목록 칸이 따로 스크롤) */
+const APPLICATIONS = Array.from({ length: 30 }, (_, i) => ({
+  id: `AP-${String(i + 1).padStart(3, "0")}`,
+  title: `신청서 ${i + 1}`,
+}))
+
+/** 목록 옆 상세(800부터 화면 높이 틀 · 칸마다 따로 스크롤) */
+function ListDetail() {
+  return (
+    <ListDetailPage
+      data-testid="list-detail"
+      header={{ title: "신청서", meta: `전체 ${APPLICATIONS.length}건` }}
+      list={{
+        label: "신청서 목록",
+        children: (
+          <List label="신청서" variant="flush">
+            {APPLICATIONS.map((a) => (
+              <ListRow key={a.id} title={a.title} meta={a.id} />
+            ))}
+          </List>
+        ),
+      }}
+      detail={{
+        label: "신청서 상세",
+        children: (
+          <Panel title="AP-001" headingLevel={2}>
+            <DetailList
+              items={[
+                { label: "거래처", value: "온누리상사" },
+                { label: "담당", value: "김담당" },
+              ]}
+            />
+          </Panel>
+        ),
+      }}
+    />
+  )
+}
+
+export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
   if (slug === "site-frame")
     return (
       <NextNavLocation>
@@ -109,20 +206,34 @@ export function FrameDemo({ slug }: { slug: FrameSlug }) {
               { label: "대시보드" },
             ]}
           >
-            <Body title="어드민 셸 틀" />
+            {q.body === "list-detail" ? (
+              <ListDetail />
+            ) : (
+              <Body title="어드민 셸 틀" />
+            )}
+            <Bottom q={q} />
           </AdminFrame>
         </Scope>
       </NextNavLocation>
     )
   return (
     <PlainFrame data-testid="frame">
-      <FocusPage>
-        <h1 style={{ margin: 0 }}>셸 없는 틀</h1>
-        <Panel as="div" data-testid="body-panel">
-          <p>로그인 · 안내 한 장처럼 머리글 · 옆 막대 없이 한 가지 일만.</p>
-          <TextLink href={HERE("site-frame")}>웹 셸 틀 보기</TextLink>
-        </Panel>
-      </FocusPage>
+      {q.body === "error" ? (
+        <ErrorState
+          variant="page"
+          code={404}
+          actions={<TextLink href={HERE("plain-frame")}>틀 견본으로</TextLink>}
+        />
+      ) : (
+        <FocusPage>
+          <h1 style={{ margin: 0 }}>셸 없는 틀</h1>
+          <Panel as="div" data-testid="body-panel">
+            <p>로그인 · 안내 한 장처럼 머리글 · 옆 막대 없이 한 가지 일만.</p>
+            <TextLink href={HERE("site-frame")}>웹 셸 틀 보기</TextLink>
+          </Panel>
+        </FocusPage>
+      )}
+      <Bottom q={q} />
     </PlainFrame>
   )
 }

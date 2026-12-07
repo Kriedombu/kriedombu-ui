@@ -262,20 +262,25 @@ const pageVars = {
         t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "머리글")
         t.eq(await htmlVar(t, "--kui-float-h"), "0px", "아래 막대")
         t.eq(await htmlVar(t, "--kui-top-h"), "0px", "위 띠")
+        t.eq(await htmlVar(t, "--kui-bottom-h"), "0px", "아래 고정 막대")
         t.ok(
-          /^100(d)?vh$/.test(await htmlVar(t, "--kui-screen-h")),
-          "화면 높이"
+          /^calc\(\s*100d?vh\s*-\s*0px\s*\)$/.test(
+            await htmlVar(t, "--kui-screen-h")
+          ),
+          "화면 높이 − 아래 고정 막대(G14)"
         )
         t.eq(await pad(t, "top"), "76px", "위 여백 = 64 + 12")
         t.eq(await pad(t, "bottom"), "12px", "아래 여백")
       }
     ),
+    // 아래 고정 막대 몫을 뺀 식 — 막대가 없으면 0px(G14)
     "UC-114-01 화면 높이는 100dvh(되는 브라우저)": async (t) => {
       await t.open()
       const ok = await t.page.evaluate(() => CSS.supports("height", "100dvh"))
+      const v = (await htmlVar(t, "--kui-screen-h")).replace(/\s+/g, " ")
       t.eq(
-        await htmlVar(t, "--kui-screen-h"),
-        ok ? "100dvh" : "100vh",
+        v.replace(/\( /g, "(").replace(/ \)/g, ")"),
+        `calc(${ok ? "100dvh" : "100vh"} - 0px)`,
         "screen-h"
       )
     },

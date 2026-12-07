@@ -264,7 +264,9 @@
   }
 
   /* 60 아래 고정 막대 — 그림자는 견본의 값(만든 쪽 · Radix에 없음) */
+  /* 아래 몫(--_below) — 화면 아래에 먼저 붙은 막대(앱 막대)의 쉬는 높이 합. 부품이 적는다(결정 161 G14 — 쌓아 올림) */
   .kui-sticky {
+    --_below: 0px;
     --_lift: 0px;
     --_gap: 0px;
     container: kui / inline-size;
@@ -287,11 +289,11 @@
   .kui-sticky[data-position="fixed"] {
     position: fixed;
     inset-inline: 0;
-    bottom: calc(var(--_gap) + var(--_lift));
+    bottom: calc(var(--_below) + var(--_gap) + var(--_lift));
   }
   .kui-sticky[data-position="sticky"] {
     position: sticky;
-    bottom: var(--_gap);
+    bottom: calc(var(--_below) + var(--_gap));
   }
   /* 60+ 저장 막대 — 바뀐 글 + 단추 둘 */
   .kui-sticky[data-look="save"] {

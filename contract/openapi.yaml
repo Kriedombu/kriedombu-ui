@@ -4088,6 +4088,7 @@ x-kui-tokens:
       - "--kui-header-h"
       - "--kui-float-h"
       - "--kui-top-h"
+      - "--kui-bottom-h"
       - "--kui-toast-h"
       - "--kui-screen-h"
   local:

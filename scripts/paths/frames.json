@@ -2,11 +2,21 @@
   "layout": [
     "/frame-demo/site-frame",
     "/frame-demo/admin-frame",
-    "/frame-demo/plain-frame"
+    "/frame-demo/plain-frame",
+    "/frame-demo/plain-frame?bottom=bar",
+    "/frame-demo/plain-frame?bottom=bar&body=error",
+    "/frame-demo/plain-frame?bottom=two",
+    "/frame-demo/admin-frame?bottom=bar&body=list-detail",
+    "/frame-demo/admin-frame?bottom=two&body=list-detail"
   ],
   "a11y": [
     "/frame-demo/site-frame",
     "/frame-demo/admin-frame",
-    "/frame-demo/plain-frame"
+    "/frame-demo/plain-frame",
+    "/frame-demo/plain-frame?bottom=bar",
+    "/frame-demo/plain-frame?bottom=bar&body=error",
+    "/frame-demo/plain-frame?bottom=two",
+    "/frame-demo/admin-frame?bottom=bar&body=list-detail",
+    "/frame-demo/admin-frame?bottom=two&body=list-detail"
   ]
 }

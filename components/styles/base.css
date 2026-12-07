@@ -4,8 +4,11 @@
     overflow-wrap: anywhere;
     scroll-padding-top: calc(var(--kui-header-h) + 12px);
     scroll-padding-bottom: calc(
-      max(var(--kui-float-h), var(--btt-reach, 0px)) + 12px
+      max(var(--kui-float-h), var(--kui-bottom-h), var(--btt-reach, 0px)) +
+        12px
     );
+    /* 화면 아래 고정 막대의 자리 — 문서 끝 여백을 여기 한 곳에(WCAG C43 · 결정 161 G14). 화면 높이(--kui-screen-h)도 같은 값만큼 준다 */
+    padding-bottom: var(--kui-bottom-h);
   }
   /* 붙은 머리글 안에 초점이 있는 동안 — 머리글(80)이 켜고 끈다(:has() 없이) */
   html[data-focus-in-header] {

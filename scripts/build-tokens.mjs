@@ -42,12 +42,13 @@ ${Object.entries(EASE)
     --kui-header-h: 4rem;
     --kui-float-h: 0px;
     --kui-top-h: 0px;
+    --kui-bottom-h: 0px;
     --kui-toast-h: 0px;
-    --kui-screen-h: 100vh;
+    --kui-screen-h: calc(100vh - var(--kui-bottom-h));
   }
   @supports (height: 100dvh) {
     :root {
-      --kui-screen-h: 100dvh;
+      --kui-screen-h: calc(100dvh - var(--kui-bottom-h));
     }
   }
 `

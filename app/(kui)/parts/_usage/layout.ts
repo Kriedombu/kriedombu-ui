@@ -121,7 +121,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "name",
         of: "usePageVar",
-        note: "적을 변수 — 헤더 높이 · 아래 막대 높이 · 위 띠 높이",
+        note: "적을 변수 — 헤더 높이 · 아래 막대 높이(포커스 여백) · 위 띠 높이 · 화면 아래 고정 막대 높이(--kui-bottom-h — 화면 높이 · 문서 끝 여백을 패키지가 맞춤)",
       },
       { name: "ref", of: "usePageVar", note: "높이를 잴 요소" },
       { name: "isActive", of: "usePageVar", note: "보일 때만 적음" },
@@ -134,6 +134,7 @@ export const LAYOUT: Record<string, Usage> = {
     lang: "ts",
     code: `import { usePageVar } from "kriedombu-ui"
 
-usePageVar("--kui-float-h", barRef)`,
+// 화면 아래에 고정한 앱 막대 — 높이를 적기만 하면 화면 높이 틀 · 문서 끝 여백이 맞춰짐
+usePageVar("--kui-bottom-h", barRef)`,
   },
 }

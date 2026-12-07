@@ -205,6 +205,11 @@ const reduce = useReducedMotion()
         note: "아래 막대 높이 — 포커스가 그 위로",
       },
       {
+        name: "--kui-bottom-h",
+        of: "토큰",
+        note: "화면 아래 고정 막대의 쉬는 높이 합 — 포커스 여백 · 화면 높이 · 문서 끝 여백",
+      },
+      {
         name: "--kui-focus-offset",
         of: "토큰",
         note: "포커스 링과 칸 사이(기본 2 · 입력 칸 -1)",

@@ -26,6 +26,12 @@
 //      가리지 않고, 중간에서 떠 있는 누르는 요소를 가리지 않는다 ④ Tab으로 닿고 Enter면 맨 위 + 초점이 <main> ⑤ 알림(토스트)이 떠도 상자가
 //      겹치지 않는다(쪽의 「알림」 단추) ⑥ 서랍 · 확인 창이 열리면 겹치지 않는다(같은 쪽에 메뉴 서랍 단추가 있을 때 — 없으면 「대상 없음」을 찍는다)
 //      ⑦ 아래 고정 행동 막대([data-float-avoid])가 생겨도 겹치지 않는다(시험이 막대를 넣는다)
+//  10. 아래 고정 막대가 쓸 수 있는 화면 높이를 줄인다(결정 161 G14 · WCAG C43 · 2.4.11) — 아래 막대 사례(주소에 bottom= — scripts/paths/frames.json:
+//      FocusPage · 오류 쪽 · 목록 옆 상세 800+ 옆 StickyBar · 앱 막대 + 저장 막대) 360 · 1280에서
+//      ① `--kui-screen-h`를 잠깐 늘려 상자 높이가 따라 변하는 요소(화면 높이에 묶인 최소 높이 · 높이)만 고르고, 그 아래 끝(문서 맨 위에서) +
+//         아래 막대 자리(화면 아래 고정 · 폭 절반 넘는 막대 가운데 가장 높은 윗변까지)가 화면 높이를 넘으면 실패 — 짧은 쪽 헛 스크롤 · 칸 아래 끝 가림
+//      ② 막대끼리 겹치지 않는다(쌓아 올림 — G14-2) ③ `--kui-bottom-h` = 막대 자리(쉬는 높이 합 · 띄움 포함)
+//      ④ 따라 변하는 요소 · 막대가 하나는 있어야(주소마다 — 아니면 「잰 것 없음」 실패)
 // 환경: LAYOUT_PATHS(쉼표 — 그것만 · 8-②③④는 그 가운데 틀이 있는 앞 둘) · SCREENS · PARTS(대장을 좁힘 · back-to-top이 빠지면 9는 「대상 없음」) ·
 //       LAYOUT_PART=k/n(경로를 n몫으로 나눈 k번째 — 모든 몫이 0이어야 통과)
 // 사용: pnpm build 뒤 `pnpm check:layout` (next start를 빈 포트에 스스로 띄우고 끈다 — scripts/lib/server.mjs)
@@ -752,6 +758,96 @@ async function checkFilterDrawer(own, browser, path, width, height) {
   }
 }
 
+// 10. 아래 고정 막대 — 화면 높이에 묶인 요소 + 막대 자리 ≤ 화면(결정 161 G14). 위반 주입: tokens 식에서 `- var(--kui-bottom-h)`를 뺌
+const BOTTOM_PATHS = PATHS.filter((p) => /[?&]bottom=/.test(p))
+const bottomSeen = new Map() // 경로 → 따라 변하는 요소를 잰 폭 수
+async function checkBottomBars(own, browser, path, width) {
+  const at = `${path} @ ${width}px 아래 막대 · 화면 높이`
+  const page = await newPage(own, browser, { width, height: 800 })
+  try {
+    await openReady(page, BASE + path)
+    await settle(page)
+    const m = await page.evaluate((BUMP) => {
+      window.scrollTo(0, 0)
+      const html = document.documentElement
+      const els = [...document.body.querySelectorAll("*")].filter(
+        (e) => e.getClientRects().length
+      )
+      const before = els.map((e) => e.getBoundingClientRect())
+      // 화면 높이를 잠깐 늘려 따라 변하는 요소만 고른다(내용이 정한 높이는 그대로)
+      const had = html.style.getPropertyValue("--kui-screen-h")
+      html.style.setProperty("--kui-screen-h", `calc(100dvh + ${BUMP}px)`)
+      const after = els.map((e) => e.getBoundingClientRect().height)
+      if (had) html.style.setProperty("--kui-screen-h", had)
+      else html.style.removeProperty("--kui-screen-h")
+      const name = (e) =>
+        e.getAttribute("data-slot") ||
+        (typeof e.className === "string" && e.className.split(" ")[0]) ||
+        e.tagName.toLowerCase()
+      const followers = els
+        .map((e, i) => ({ e, r: before[i], grew: after[i] - before[i].height }))
+        .filter((x) => x.grew > BUMP / 2)
+        .map((x) => ({ name: name(x.e), bottom: x.r.bottom + window.scrollY }))
+      // 아래 막대 — 화면 아래에 고정 · 폭 절반 넘음 · 화면 아래 절반
+      const H = window.innerHeight
+      const bars = [...document.body.querySelectorAll("*")]
+        .filter((e) => getComputedStyle(e).position === "fixed")
+        .map((e) => ({ name: name(e), r: e.getBoundingClientRect() }))
+        .filter(
+          ({ r }) =>
+            r.height > 0 && r.width > window.innerWidth / 2 && r.top > H / 2
+        )
+        .map(({ name, r }) => ({ name, top: r.top, bottom: r.bottom }))
+      const overlaps = []
+      for (let i = 0; i < bars.length; i++)
+        for (let j = i + 1; j < bars.length; j++) {
+          const o =
+            Math.min(bars[i].bottom, bars[j].bottom) -
+            Math.max(bars[i].top, bars[j].top)
+          if (o > 0.5)
+            overlaps.push(
+              `${bars[i].name} · ${bars[j].name} ${Math.round(o)}px`
+            )
+        }
+      const top = Math.min(H, ...bars.map((b) => b.top))
+      return {
+        H,
+        reserve: H - top,
+        bars: bars.length,
+        overlaps,
+        followers,
+        bottomH:
+          parseFloat(
+            getComputedStyle(html).getPropertyValue("--kui-bottom-h")
+          ) || 0,
+      }
+    }, 100)
+    if (!m.bars) {
+      failures.push(
+        `${at}: 아래 고정 막대가 없다 — 사례가 막대를 그리지 않는다`
+      )
+      return
+    }
+    if (m.followers.length)
+      bottomSeen.set(path, (bottomSeen.get(path) ?? 0) + 1)
+    for (const f of m.followers)
+      if (f.bottom + m.reserve > m.H + 0.5)
+        failures.push(
+          `${at}: 화면 높이에 묶인 ${f.name}의 아래 끝 ${Math.round(f.bottom)} + 막대 자리 ${Math.round(m.reserve)} > 화면 ${m.H} — 짧은 쪽이 ${Math.round(f.bottom + m.reserve - m.H)}px 헛 스크롤되거나 칸 아래가 막대에 가린다(--kui-screen-h가 --kui-bottom-h를 빼야)`
+        )
+    for (const o of m.overlaps)
+      failures.push(`${at}: 아래 막대끼리 겹친다(${o}) — 쌓아 올려야(G14-2)`)
+    if (Math.abs(m.bottomH - m.reserve) > 1)
+      failures.push(
+        `${at}: --kui-bottom-h ${m.bottomH}px ≠ 막대 자리 ${Math.round(m.reserve)}px — 막대의 쉬는 높이(띄움 포함) 합이어야`
+      )
+  } catch (error) {
+    failures.push(`${at}: 실행 오류 ${error.message.split("\n")[0]}`)
+  } finally {
+    await page.close()
+  }
+}
+
 try {
   const browser = await chromium.launch()
   const filterPaths = []
@@ -981,6 +1077,17 @@ try {
       checkBackToTopDialog(own, browser, path)
     )
   }
+  // 10. 아래 고정 막대 — 사례마다 360 · 1280
+  for (const path of BOTTOM_PATHS)
+    for (const width of [360, 1280])
+      await unit(`${path} @ ${width}px 아래 막대 · 화면 높이`, (own) =>
+        checkBottomBars(own, browser, path, width)
+      )
+  for (const path of BOTTOM_PATHS)
+    if (!bottomSeen.get(path))
+      failures.push(
+        `${path}: 화면 높이에 묶인 요소를 한 폭에서도 찾지 못했다 — 아래 막대 사례가 재는 것이 없다`
+      )
   // 몫으로 나눠 돌면 그 몫에 그 대상이 없을 수 있다 — 몫이 없을 때만 「하나는 재야」를 본다
   if (!process.env.LAYOUT_PART && !process.env.LAYOUT_PATHS) {
     // PARTS로 좁혀 맨 위로 단추 쪽이 빠졌으면 잴 대상이 없다 — 「대상 없음」을 찍고 넘긴다(D5 권고 10)
@@ -1007,6 +1114,10 @@ try {
     if (!filterChecks)
       failures.push(`필터 서랍: 필터 서랍이 있는 화면이 없다(화면1)`)
     if (!seenMenus.size) failures.push(`서랍 메뉴: 잰 메뉴가 없다`)
+    if (!BOTTOM_PATHS.length)
+      failures.push(
+        `아래 막대(10): 사례가 없다(scripts/paths/frames.json의 bottom= 주소)`
+      )
   }
   await closeWithin(browser)
 } catch (error) {
@@ -1023,5 +1134,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `레이아웃 게이트 통과${process.env.LAYOUT_PART ? `(몫 ${process.env.LAYOUT_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 서랍 메뉴 ${seenMenus.size}벌(링크마다 닫힘 · 그 링크만 aria-current) · 필터 서랍 ${filterChecks}(360 하나 열림 · 1280 단추 없음) · 고정 머리글 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳 · 초점 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩) · 200% 확대 ${zoomChecked}곳 · 맨 위로 단추 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳 · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 서랍 ${fabRuns.dialog} · 아래 고정 막대 ${fabRuns.bar}`
+  `레이아웃 게이트 통과${process.env.LAYOUT_PART ? `(몫 ${process.env.LAYOUT_PART})` : ""} — ${PATHS.length}개 경로 × ${WIDTHS.join("/")}px · 서랍 메뉴 ${seenMenus.size}벌(링크마다 닫힘 · 그 링크만 aria-current) · 필터 서랍 ${filterChecks}(360 하나 열림 · 1280 단추 없음) · 고정 머리글 360 ${stickyMeasured[360]} · 1280 ${stickyMeasured[1280]}곳 · 초점 ${focusChecked}화면(Tab · Shift+Tab ${FOCUS_STEPS}번씩) · 200% 확대 ${zoomChecked}곳 · 맨 위로 단추 360 ${fabSeen[360]} · 1280 ${fabSeen[1280]}곳 · 키보드 ${fabRuns.keys} · 알림 ${fabRuns.toast} · 서랍 ${fabRuns.dialog} · 아래 고정 막대 ${fabRuns.bar} · 아래 막대 화면 높이 ${BOTTOM_PATHS.length}사례 × 360/1280`
 )
