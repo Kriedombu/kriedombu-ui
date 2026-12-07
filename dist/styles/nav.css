@@ -47,12 +47,12 @@
     white-space: nowrap;
     text-underline-offset: 2px;
   }
-  /* 혼자 선 링크 — 눌리는 높이 24(글 줄이 24보다 낮으면 위아래로 채운다) */
+  /* 혼자 선 링크 — 눌리는 높이 24(글 줄이 24보다 낮으면 위아래로 채운다). 글 맞춤은 부모를 따른다 — 세로 flex 칸에서 줄 폭으로 늘어도
+     글이 가운데로 가지 않게(결함 F10 · 웹 D12 줄 카드 제목이 가운데로 쏠림 — 가운데 둘 자리는 부모가 text-align · 정렬로 정한다) */
   .kui-text-link[data-standalone] {
     display: inline-block;
     min-width: 24px;
     min-height: 24px;
-    text-align: center;
     padding-block: max(0px, calc((var(--kui-space-5) - 1lh) / 2));
     box-sizing: border-box;
   }

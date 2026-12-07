@@ -12,6 +12,14 @@
 //   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 틀 비율(data-ratio)이 한 가지(기초 5
 //      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5 · 결정 161 ④). 형은 격자 하나 = 비율 하나(G10 CardGrid photoRatio)까지만 지킨다 —
 //      격자가 둘이거나 격자 밖 카드(ratio)가 섞이면 여기서 잰다. 가로 꼴(줄 썸네일)은 그림 틀을 비율로 고르지 않아 셈하지 않는다
+//   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 틀(Photo 뿌리 data-slot="photo" · 사진 관리 칸 data-photo)의 폭 또는 높이가 1px 아래(빈틈 F9 ·
+//      웹 d-l1 상세: 세로 flex 판 안 `mx-auto max-w-36` 감쌈이 교차축 auto 여백이라 내용 폭 0으로 줄고, 제 폭이 없는 비율 틀이 0×0 → 빈 막대)
+//   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(빈틈 F13 · 웹 /kit/placeholder 16:9
+//      표지 글이 그림 틀 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 잰다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
+//      문턱 1px. 스크롤 칸(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
+//      재지 않는다. 말줄임(text-overflow: ellipsis · -webkit-line-clamp)으로 접힌 요소는 그 상자 안의 접힘이라 그 요소의 내용 상자를 조상에 대고 잰다.
+//      줄이 모두 가려진 것(넘김 칸 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 셈하지 않는다 — 주 동작 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
+//      「잘린 글」 단언이 없어 직접 만듦 — Range.getClientRects로 줄 상자를 잼)
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.js";
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.js";
@@ -220,6 +228,190 @@ async function inPage(arg) {
             .join(" · ")}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 격자마다 CardGrid photoRatio를 같게, 격자 밖 카드는 ProductCard ratio를 같게 줍니다`);
     if (upward.breadcrumb && upward.parent)
         violations.push(`상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`);
+    // ⑨ 크기 0인 그림 — 보이는 그림 틀(체크: display · content-visibility · visibility)의 폭 · 높이
+    const seen = (el) => typeof el.checkVisibility === "function"
+        ? el.checkVisibility({ visibilityProperty: true })
+        : shown(el);
+    const zeroPhotos = [];
+    for (const el of document.querySelectorAll('[data-slot="photo"],[data-photo]')) {
+        if (!seen(el))
+            continue;
+        const r = el.getBoundingClientRect();
+        if (r.width >= 1 && r.height >= 1)
+            continue;
+        const name = el.getAttribute("aria-label") ?? el.querySelector("img")?.alt ?? "";
+        zeroPhotos.push(`${el.getAttribute("data-slot") ?? el.localName}${name ? `(${name})` : ""} ${Math.round(r.width * 10) / 10}×${Math.round(r.height * 10) / 10}`);
+    }
+    if (zeroPhotos.length)
+        violations.push(`크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 틀(Photo)은 폭을 감싸는 칸에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 감쌈 · 폭 없는 감쌈은 내용 폭(0)으로 줄어듭니다: 감쌈에 폭을 주거나 Row · Split의 칸에 둡니다(빈틈 F9)`);
+    const EDGE = 1;
+    const SKIP_TEXT = new Set([
+        "script",
+        "style",
+        "noscript",
+        "template",
+        "title",
+        "textarea",
+        "select",
+        "option",
+    ]);
+    /** 화면 읽기 전용 숨김(sr-only · visually-hidden) — clip · clip-path · 잘라 내는 1px 상자(자기 또는 조상) */
+    const srMemo = new Map();
+    const srOnly = (el) => {
+        if (!el || el === document.body || el === document.documentElement)
+            return false;
+        const memo = srMemo.get(el);
+        if (memo !== undefined)
+            return memo;
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        const hit = (cs.position === "absolute" && cs.clip !== "auto" && cs.clip !== "") ||
+            cs.clipPath !== "none" ||
+            (cs.overflowX !== "visible" && (r.width <= 1 || r.height <= 1)) ||
+            srOnly(el.parentElement);
+        srMemo.set(el, hit);
+        return hit;
+    };
+    /** 요소의 안쪽(패딩) 상자 — 넘친 것을 자르는 자리 */
+    const paddingBox = (el, cs) => {
+        const r = el.getBoundingClientRect();
+        return {
+            l: r.left + px(cs.borderLeftWidth),
+            t: r.top + px(cs.borderTopWidth),
+            r: r.right - px(cs.borderRightWidth),
+            b: r.bottom - px(cs.borderBottomWidth),
+        };
+    };
+    const boxOnly = /^(?:inline|contents|none|table-row|table-row-group)$/;
+    const clipMemo = new Map();
+    const clipOf = (from) => {
+        if (clipMemo.has(from))
+            return clipMemo.get(from);
+        const c = {
+            l: -Infinity,
+            t: -Infinity,
+            r: Infinity,
+            b: Infinity,
+            fl: -Infinity,
+            fr: Infinity,
+        };
+        let folded = false;
+        let doneX = false;
+        let doneY = false;
+        let any = false;
+        const apply = (a, cs) => {
+            if (boxOnly.test(cs.display))
+                return;
+            const ox = cs.overflowX;
+            const oy = cs.overflowY;
+            if (ox === "visible" && oy === "visible")
+                return;
+            const p = paddingBox(a, cs);
+            if (!doneX) {
+                if (ox === "auto" || ox === "scroll")
+                    doneX = true;
+                else if (ox !== "visible" && cs.textOverflow === "ellipsis") {
+                    if (!folded)
+                        [c.fl, c.fr, folded] = [p.l, p.r, true];
+                }
+                else if (ox !== "visible") {
+                    c.l = Math.max(c.l, p.l);
+                    c.r = Math.min(c.r, p.r);
+                    any = true;
+                }
+            }
+            if (!doneY) {
+                if (oy === "auto" || oy === "scroll")
+                    doneY = true;
+                else if (oy !== "visible") {
+                    c.t = Math.max(c.t, p.t);
+                    c.b = Math.min(c.b, p.b);
+                    any = true;
+                }
+            }
+        };
+        apply(from, getComputedStyle(from));
+        let x = from;
+        let abs = false;
+        while (!(doneX && doneY)) {
+            const xs = getComputedStyle(x);
+            if (xs.position === "fixed")
+                break;
+            if (xs.position === "absolute")
+                abs = true;
+            const a = x.parentElement;
+            if (!a || a === document.body || a === document.documentElement)
+                break;
+            const as = getComputedStyle(a);
+            x = a;
+            if (abs) {
+                if (as.position === "static" && as.transform === "none")
+                    continue;
+                abs = false;
+            }
+            apply(a, as);
+        }
+        const out = any ? c : null;
+        clipMemo.set(from, out);
+        return out;
+    };
+    const clipped = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = (n.nodeValue ?? "").trim();
+        const el = n.parentElement;
+        if (!text || !el || clipped.has(el))
+            continue;
+        if (SKIP_TEXT.has(el.localName) || el.closest("svg"))
+            continue;
+        if ((typeof el.checkVisibility === "function" &&
+            !el.checkVisibility({
+                visibilityProperty: true,
+                opacityProperty: true,
+            })) ||
+            !shown(el) ||
+            srOnly(el))
+            continue;
+        const c = clipOf(el);
+        if (!c)
+            continue;
+        const lh = px(getComputedStyle(el).lineHeight);
+        range.selectNodeContents(n);
+        for (const q of range.getClientRects()) {
+            if (q.width < EDGE || q.height < EDGE)
+                continue;
+            // 줄의 세로 끝은 줄 높이 — 글자 상자(글꼴의 오름 · 내림)가 줄 높이보다 크면 그만큼은 잘려도 글이 아니다
+            const half = lh && lh < q.height ? lh / 2 : q.height / 2;
+            const mid = (q.top + q.bottom) / 2;
+            // 말줄임 요소 안 줄은 그 상자에서 접힌다 — 가로 끝을 그 상자로
+            const line = {
+                l: Math.max(q.left, c.fl),
+                r: Math.min(q.right, c.fr),
+                t: mid - half,
+                b: mid + half,
+            };
+            // 모두 가려진 줄은 보이지 않는 것(넘김 칸 밖 장 · 닫힌 접힘)
+            if (Math.min(line.r, c.r) - Math.max(line.l, c.l) < EDGE ||
+                Math.min(line.b, c.b) - Math.max(line.t, c.t) < EDGE)
+                continue;
+            const sides = [
+                line.t < c.t - EDGE && "위",
+                line.b > c.b + EDGE && "아래",
+                line.l < c.l - EDGE && "왼쪽",
+                line.r > c.r + EDGE && "오른쪽",
+            ].filter(Boolean);
+            if (!sides.length)
+                continue;
+            const cls = [...el.classList].find((k) => k.startsWith("kui-"));
+            const slot = el.closest("[data-slot]")?.getAttribute("data-slot");
+            clipped.set(el, `“${text.slice(0, 16)}${text.length > 16 ? "…" : ""}” ${el.localName}${cls ? `.${cls}` : ""}${slot ? `(${slot})` : ""} — ${sides.join(" · ")}`);
+            break;
+        }
+    }
+    const clippedText = [...clipped.values()];
+    if (clippedText.length)
+        violations.push(`잘린 글 ${clippedText.length} — ${clippedText.slice(0, 6).join(" / ")}${clippedText.length > 6 ? ` 외 ${clippedText.length - 6}` : ""}. 글 줄이 잘라 내는 상자(overflow hidden) 밖으로 나가 보이다 맙니다 — 줄 수를 칸에 맞추거나(줄 제한은 그 글 요소에 — 말줄임) 상자가 글을 담게 크기를 풉니다(빈틈 F13)`);
     return {
         violations,
         surfaces: surfaces.length,
@@ -230,6 +422,8 @@ async function inPage(arg) {
         placement,
         upward,
         photoRatios,
+        zeroPhotos,
+        clippedText,
     };
 }
 /** 그린 쪽을 잰다 — violations가 비면 통과 */

@@ -55,7 +55,7 @@ overrides:
 @import "kriedombu-ui/theme/darren-web.css";
 ```
 
-화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다.
+화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다. 셸 틀 밖 위에 흐름 속으로 둔 앱 막대(검토 막대 등 — 내리면 사라짐)는 높이를 `usePageVar("--kui-top-h", ref)`로 적습니다. 그러면 셸 틀(`SiteFrame` · `AdminFrame`)의 최소 높이가 그만큼 줄어 짧은 페이지에서도 푸터가 화면 아래 끝에 맞습니다(`SiteFrame top` 띠는 틀이 스스로 적음). 틀 안(`main` 첫머리 등)에 둔 막대에는 적지 않습니다 — 틀 높이에 이미 들어 있어 두 번 빠지고 푸터 아래가 막대 높이만큼 빕니다.
 
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
@@ -188,7 +188,7 @@ const full = mergeCopy(COPY)
 
 ### 12. 조립 린트 — kriedombu-ui/eslint(eslint.config.mjs 끝에)
 
-앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 열넷: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width — 격자 열 grid-cols-[…]도) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x · 더 큰 표시 단계는 앱이 부르지 않고 페이지 틀 header.size의 display로 · clamp() · calc() 함수 꼴 · style.fontSize · 날 줄 높이 leading-* · 자간 tracking-*도) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 페이지 제목 h1 · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로) · 손 격자(no-hand-grid — grid-cols-N은 CardGrid · Columns) · 손 sticky(no-hand-sticky — 옆칸은 asideSticky · 아래 막대는 StickyBar) · 손 링크 꼴(no-hand-link — a · next/link · AppLink에 text-link · underline은 TextLink) · 손 셈 날짜 글(no-hand-date — getMonth() + 1 · 「${m}월 ${d}일」 · 하이픈을 점으로 바꿈은 dateText · dateTimeText) · 값을 넣은 판 제목(no-stat-panel — 내용 없는 Panel의 「이름 — 값」 제목은 StatTiles). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
+앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 열여섯: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width — 격자 열 grid-cols-[…]도) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x · 더 큰 표시 단계는 앱이 부르지 않고 페이지 틀 header.size의 display로 · clamp() · calc() 함수 꼴 · style.fontSize · 날 줄 높이 leading-* · 자간 tracking-*도) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백 · 둥근 모서리 + 판 바탕 bg-surface · bg-(--panel) + 여백은 Panel) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 페이지 제목 h1 · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로) · 손 격자(no-hand-grid — grid-cols-N은 CardGrid · Columns) · 손 sticky(no-hand-sticky — 옆칸은 asideSticky · 아래 막대는 StickyBar) · 손 링크 꼴(no-hand-link — a · next/link · AppLink에 text-link · underline은 TextLink) · 손 셈 날짜 글(no-hand-date — getMonth() + 1 · 「${m}월 ${d}일」 · 하이픈을 점으로 바꿈은 dateText · dateTimeText) · 값을 넣은 판 제목(no-stat-panel — 내용 없는 Panel의 「이름 — 값」 제목은 StatTiles) · 손 진행 막대(no-hand-meter — 낮은 둥근 막대 overflow-hidden + rounded-full 안 자식의 style 폭 %는 Meter · ProgressBar) · 그림을 판 밖에 걸침(no-hand-overlap — absolute + 음수 위치 -top-N · -translate-y-N로 Photo를 감싸면 판 안 Row 칸에). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
 
 ```js
 import { kuiLint } from "kriedombu-ui/eslint"
@@ -200,7 +200,7 @@ export default config
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
 
-check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · 크기 0인 그림 틀 없음(Photo의 폭 · 높이가 1px 아래) · 잘린 글 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄 — 스크롤 칸 · 말줄임 · 줄 제한 안의 접힘은 뺌) · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
 
 ```bash
 npx kriedombu-ui check
@@ -254,6 +254,8 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
   }
 }
 ```
+
+`hook stop`은 떠 있는 이 앱의 `next dev`가 없으면 이 앱을 일반 `next build`로 빌드합니다. 출력 폴더는 앱 설정의 기본(`.next`)이라, 검토 · 시험 빌드를 같은 `.next`에 두고 그 빌드를 재는 앱 게이트(시험 로그인 등)는 훅이 돈 뒤 일반 빌드를 재게 됩니다. 검토 빌드는 다른 출력 폴더에 두거나, 앱 게이트가 검토 빌드인지 확인하고 아니면 멈추게 합니다.
 
 ### 16. 에이전트 지식 — 컴포넌트 매니페스트 · 황금 페이지 · 앱 AGENTS.md 샘플
 

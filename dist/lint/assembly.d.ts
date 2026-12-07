@@ -31,6 +31,7 @@ export declare const PART_CATEGORIES: readonly (readonly [HandKind, RegExp, stri
 export declare const SURFACE_REPLACES: {
     readonly 카드: `\uD310 ${string} \u00B7 \uCE74\uB4DC ${string} \u00B7 \uD1B5\uACC4 ${string} \u00B7 \uC548\uB0B4 ${string}`;
     readonly 알약: string;
+    readonly 판: `${string}(\uBC14\uD0D5 \u00B7 \uBAA8\uC11C\uB9AC \u00B7 \uC5EC\uBC31\uC740 \uC2DC\uC2A4\uD15C\uC774 \uC815\uD568)`;
 };
 /** 날 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
 export declare const FONT_SIZE_REPLACES = "\uD398\uC774\uC9C0 \uBA38\uB9AC PageHead \u00B7 \uC808 \uBA38\uB9AC SectionHead \u00B7 \uAE34 \uAE00 Prose \u2014 \uADF8 \uBC16\uC758 \uAE00\uC740 \uAE00 \uD06C\uAE30 \uB2E8\uACC4 var(--kui-t) \u00B7 var(--kui-s) \u00B7 var(--kui-b) \u00B7 var(--kui-x)(\uBC00\uB3C4\uB9C8\uB2E4 \uAC12\uC774 \uBC14\uB010\uB2E4)";
@@ -68,8 +69,13 @@ export declare function utilityOf(token: string): string;
 export declare const tokensOf: (s: string) => string[];
 /** rounded 토막 → 값(`DEFAULT` · `lg` · `full` · `(--card-radius)` · `[6px]`) — 모서리 방향은 뗀다 · rounded가 아니면 null */
 export declare function radiusOf(util: string): string | null;
-export type SurfaceKind = "카드" | "알약" | "채움";
-/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
+/** 판 바탕 — 표면 역할 배경(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…) · bg-[var(--panel…)] ·
+ *  bg-[var(--surface…)]). Panel · 카드가 그리는 바탕이라, 둥근 모서리 + 여백과 함께면 테두리 없이도 손 판이다(빈틈 F13 — 웹 d-l3
+ *  `rounded-(--card-radius) bg-surface` · `rounded-(--panel-radius) bg-(--panel)`이 채움으로 넘어감) */
+export declare const SURFACE_FILL: RegExp;
+export type SurfaceKind = "카드" | "알약" | "판" | "채움";
+/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 ·
+ *  판: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 바탕색 + 여백 */
 export declare function surfaceOf(classes: readonly string[], roles?: ReadonlySet<string>, shadows?: ReadonlySet<string>): {
     kind: SurfaceKind;
     radii: string[];
@@ -90,6 +96,18 @@ export declare const handGridOf: (token: string) => boolean;
 export declare const handStickyOf: (token: string) => boolean;
 /** 손 링크 꼴 — TextLink가 그리는 것(링크 역할 색 · 밑줄)을 class로 흉내 냄 */
 export declare function handLinkOf(token: string): string | null;
+/** 손 진행 막대의 틀 — overflow-hidden(clip) + rounded-full + 낮은 높이(h-px … h-3 · h-[12px 이하]) 셋이 함께면 그 토막들(빈틈 F13 —
+ *  웹 d-l3 `h-1.5 overflow-hidden rounded-full` 안 자식 style.width %). 셋 가운데 하나라도 없으면 null */
+export declare function meterTrackOf(classes: readonly string[]): string[] | null;
+/** 음수 위치 — 상자를 부모 밖으로 내미는 토막(-top-N · -left-N · -right-N · -bottom-N · -inset-N · -inset-x/y-N · -start/-end-N · -translate-x/y-N ·
+ *  임의 음수 값 top-[-…] · translate-y-[-…]). 가운데 맞춤 관용(-translate-x/y-1/2)은 밖으로 내밀지 않아 뺀다 */
+export declare function negativeOffsetOf(token: string): string | null;
+/** 이름이 그림 부품인가 — Photo · 이름이 Photo로 끝나는 앱 부품(CoverPhoto …) */
+export declare const isPhotoName: (name: string) => boolean;
+/** 손 진행 막대 대신 쓸 것(조립 필드 replaces.hand 「막대」) */
+export declare const METER_REPLACES: string;
+/** 그림을 판 밖으로 걸친 손 배치 대신 쓸 것 */
+export declare const OVERLAP_REPLACES = "\uADF8\uB9BC\uC740 \uD310 \uC548\uC5D0 \uB461\uB2C8\uB2E4 \u2014 Panel \uC548 Row(\uC2DC\uC791 \uCE78\uC5D0 Photo \u00B7 \uD3ED\uC740 \uCE78\uC774), \uADF8\uB9BC\uC774 \uC8FC\uC778\uACF5\uC778 \uCE74\uB4DC\uB294 ProductCard \u00B7 LinkCard\uC758 \uADF8\uB9BC \uC790\uB9AC. \uC74C\uC218 \uC704\uCE58\uB85C \uD310 \uBC16\uC5D0 \uAC78\uCE58\uBA74 \uD310\uC758 \uC5EC\uBC31 \u00B7 \uBAA8\uC11C\uB9AC \u00B7 \uC313\uC784\uC744 \uC2DC\uC2A4\uD15C\uC774 \uBAA8\uB985\uB2C8\uB2E4";
 /** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
 export declare const H1_REPLACES = "\uD398\uC774\uC9C0 \uD2C0\uC758 header.title(ListPage \u00B7 DetailPage \u00B7 FormPage \u00B7 OverviewPage \u00B7 ListDetailPage \u2014 \uBCF4\uC774\uC9C0 \uC54A\uB294 \uC81C\uBAA9\uC740 header.isHidden) \u00B7 \uCCAB \uD654\uBA74 \uB760 OverviewPage hero.title \u00B7 DocumentPage bar.title";
 /** 손 격자 대신 쓸 것 */

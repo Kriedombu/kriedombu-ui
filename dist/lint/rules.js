@@ -1,4 +1,4 @@
-import { CONTROL_TAGS, DATE_REPLACES, DISPLAY_REPLACES, ESCAPE, FONT_SIZE_REPLACES, GRID_REPLACES, H1_REPLACES, LINE_STEP_REPLACES, LINK_REPLACES, NAMED_COLORS, PAGE_SKELETON, PLAIN_PARTS, RAW_COLOR_IN, STAT_REPLACES, STICKY_REPLACES, STYLE_COLOR_PROPS, SUPPRESSION, SURFACE_REPLACES, SVG_COLOR_ATTRS, TEMPLATE_GUIDE, WIDTH_REPLACES, arbitraryWidthOf, displayStepOf, handGridOf, handLinkOf, handStickyOf, offThemeClass, rawFontSizeOf, rawLineStepOf, replacementOf, surfaceOf, tokensOf, } from "./assembly.js";
+import { CONTROL_TAGS, DATE_REPLACES, DISPLAY_REPLACES, ESCAPE, FONT_SIZE_REPLACES, GRID_REPLACES, H1_REPLACES, LINE_STEP_REPLACES, LINK_REPLACES, METER_REPLACES, NAMED_COLORS, OVERLAP_REPLACES, PAGE_SKELETON, PLAIN_PARTS, RAW_COLOR_IN, STAT_REPLACES, STICKY_REPLACES, STYLE_COLOR_PROPS, SUPPRESSION, SURFACE_FILL, SURFACE_REPLACES, SVG_COLOR_ATTRS, TEMPLATE_GUIDE, WIDTH_REPLACES, arbitraryWidthOf, displayStepOf, handGridOf, handLinkOf, handStickyOf, isPhotoName, meterTrackOf, negativeOffsetOf, offThemeClass, rawFontSizeOf, rawLineStepOf, replacementOf, surfaceOf, tokensOf, } from "./assembly.js";
 import { KUI_COMPONENTS, KUI_ROLES, KUI_SHADOWS } from "./data.js";
 const kindOf = (spec) => spec === "kriedombu-ui" || spec.startsWith("kriedombu-ui/")
     ? "kui"
@@ -445,7 +445,7 @@ const noHandSurface = {
     meta: {
         type: "problem",
         docs: {
-            description: "날 요소에 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴)",
+            description: "날 요소에 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴)",
         },
         schema: [],
     },
@@ -471,9 +471,151 @@ const noHandSurface = {
                 const surf = surfaceOf(classes, KUI_ROLES, KUI_SHADOWS);
                 if (!surf || surf.kind === "채움")
                     return;
-                report(context, "no-hand-surface", node, `손으로 만든 ${surf.kind === "알약" ? "칩(알약)" : "카드"} <${s.name}>(${classes
-                    .filter((c) => /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c))
+                report(context, "no-hand-surface", node, `손으로 만든 ${surf.kind === "알약" ? "칩(알약)" : surf.kind === "판" ? "판(둥근 모서리 + 판 바탕)" : "카드"} <${s.name}>(${classes
+                    .filter((c) => /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c) ||
+                    (surf.kind === "판" && SURFACE_FILL.test(utilityOfToken(c))))
                     .join(" ")}) — kriedombu-ui의 ${SURFACE_REPLACES[surf.kind]}를 씁니다`);
+            },
+        };
+    },
+};
+/** JSX 요소의 자식 요소 여는 태그 — 글 · 식 안의 조건(&& · ? :) · 묶음(<>)까지, 요소 안으로는 내려가지 않음(바로 자식) */
+function childOpenings(element) {
+    const out = [];
+    const visit = (n) => {
+        if (!n)
+            return;
+        switch (n.type) {
+            case "JSXElement":
+                out.push(n.openingElement);
+                break;
+            case "JSXFragment":
+                n.children.forEach(visit);
+                break;
+            case "JSXExpressionContainer":
+                visit(n.expression);
+                break;
+            case "LogicalExpression":
+                visit(n.right);
+                break;
+            case "ConditionalExpression":
+                visit(n.consequent);
+                visit(n.alternate);
+                break;
+        }
+    };
+    for (const c of element?.children ?? [])
+        visit(c);
+    return out;
+}
+/** JSX 줄기 안 모든 요소 여는 태그(자기 포함 — map 콜백 · 조건 안까지) */
+function allOpenings(node, out = []) {
+    if (!node || typeof node.type !== "string")
+        return out;
+    if (node.type === "JSXOpeningElement")
+        out.push(node);
+    for (const k of Object.keys(node)) {
+        if (k === "parent" || k === "loc" || k === "range")
+            continue;
+        const v = node[k];
+        if (Array.isArray(v))
+            for (const x of v)
+                allOpenings(x, out);
+        else if (v && typeof v === "object" && typeof v.type === "string")
+            allOpenings(v, out);
+    }
+    return out;
+}
+/** 여는 태그의 이름(점 이름은 마지막 조각 — Kit.CoverPhoto → CoverPhoto) */
+const tagName = (opening) => {
+    let n = opening.name;
+    if (n.type === "JSXMemberExpression")
+        n = n.property;
+    return n.type === "JSXIdentifier" ? n.name : "";
+};
+/** 채우는 폭이 값을 따르는가 — style.width · inlineSize가 식(템플릿 · 이름 · 셈)이거나 100%가 아닌 % 글 · transform의 scaleX · translateX 식 */
+function fillsByValue(context, opening) {
+    for (const { key, prop } of stylePropsOf(opening)) {
+        const v = prop.value;
+        if (key === "width" || key === "inlineSize") {
+            if (v.type === "Literal")
+                if (typeof v.value === "string" &&
+                    /%/.test(v.value) &&
+                    v.value.trim() !== "100%")
+                    return `style.${key}`;
+                else
+                    continue;
+            return `style.${key}`;
+        }
+        if (key === "transform" &&
+            v.type !== "Literal" &&
+            stringsIn(context, v).some((x) => /scaleX|translateX/.test(x)))
+            return "style.transform";
+    }
+    return null;
+}
+const noHandMeter = {
+    meta: {
+        type: "problem",
+        docs: {
+            description: "낮은 둥근 막대(overflow-hidden + rounded-full + h-px … h-3) 안 자식의 style 폭(%) · transform으로 진행 막대를 손으로 만들지 않는다 — Meter · ProgressBar로(빈틈 F13)",
+        },
+        schema: [],
+    },
+    create(context) {
+        let imports = new Map();
+        return {
+            Program(node) {
+                imports = importsOf(node);
+            },
+            JSXOpeningElement(node) {
+                const s = sourceOf(node, imports);
+                if (s.src !== "html" && s.src !== "other")
+                    return;
+                const track = meterTrackOf(classTokensOf(context, node));
+                if (!track)
+                    return;
+                const fill = childOpenings(node.parent)
+                    .map((c) => fillsByValue(context, c))
+                    .find(Boolean);
+                if (!fill)
+                    return;
+                report(context, "no-hand-meter", node, `손으로 만든 진행 막대 <${s.name}>(${track.join(" ")} · 자식 ${fill}) — kriedombu-ui의 ${METER_REPLACES}`);
+            },
+        };
+    },
+};
+const noHandOverlap = {
+    meta: {
+        type: "problem",
+        docs: {
+            description: "absolute + 음수 위치(-top-N · -left-N · -inset-N · -translate-y-N …)로 그림(Photo · 이름이 Photo로 끝나는 부품)을 판 밖에 걸치지 않는다 — 그림은 판 안 칸에(빈틈 F13)",
+        },
+        schema: [],
+    },
+    create(context) {
+        let imports = new Map();
+        return {
+            Program(node) {
+                imports = importsOf(node);
+            },
+            JSXOpeningElement(node) {
+                const s = sourceOf(node, imports);
+                // kui 부품에 준 class는 no-restyle이 잡는다
+                if (s.src === "kui")
+                    return;
+                const classes = classTokensOf(context, node);
+                if (!classes.some((c) => utilityOfToken(c) === "absolute"))
+                    return;
+                const neg = classes
+                    .map(negativeOffsetOf)
+                    .filter((x) => !!x);
+                if (!neg.length)
+                    return;
+                const photo = allOpenings(node.parent).map(tagName).find(isPhotoName);
+                if (!photo)
+                    return;
+                report(context, "no-hand-overlap", node, `그림 <${photo}>을 음수 위치로 판 밖에 걸친 손 배치 <${s.name}>(absolute ${neg.join(" ")}) — ${OVERLAP_REPLACES}`);
             },
         };
     },
@@ -970,4 +1112,6 @@ export const RULES = {
     "no-hand-link": noHandLink,
     "no-hand-date": noHandDate,
     "no-stat-panel": noStatPanel,
+    "no-hand-meter": noHandMeter,
+    "no-hand-overlap": noHandOverlap,
 };

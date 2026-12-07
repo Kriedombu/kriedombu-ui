@@ -1,5 +1,5 @@
-/** 손으로 만든 꼴의 갈래 — 측정기 PART_CATEGORIES(이름 꼴)와 린트 손 표면 안내가 같은 갈래를 쓴다 */
-export type HandKind = "카드" | "표면" | "칩" | "통계 칸" | "안내";
+/** 손으로 만든 꼴의 갈래 — 측정기 PART_CATEGORIES(이름 꼴)와 린트 손 표면 안내가 같은 갈래를 쓴다. 막대: 손 진행 막대(린트 no-hand-meter · 빈틈 F13) */
+export type HandKind = "카드" | "표면" | "칩" | "통계 칸" | "안내" | "막대";
 export type AssemblyField = {
     replaces?: {
         heroui?: readonly string[];
