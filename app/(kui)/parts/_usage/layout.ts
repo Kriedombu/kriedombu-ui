@@ -33,7 +33,7 @@ export const LAYOUT: Record<string, Usage> = {
   grid: {
     when: "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
     avoid:
-      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
+      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 폭에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
     props: [
       {
         name: "size",
