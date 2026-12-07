@@ -850,6 +850,11 @@
     width: 32px;
     height: 32px;
   }
+  /* 접힘 — 사용자 메뉴 단추(셸 틀 AdminFrame user.items · 결정 161 G2)도 얼굴 32가 칸 40 가운데: 단추 좌우 안 여백을 빼야
+     얼굴이 안 여백 밖으로 밀리지 않는다(W2 판정 3-2 「얼굴 가운데」) */
+  .kui-side-panel[data-rail] .kui-side-foot .kui-button {
+    padding-inline: 0;
+  }
 
   /* 접힘 하위 판(W2 판정 11) — 단추 바로 뒤 DOM · popover="manual"로 맨 위 층. 판 모양은 우리 Menu 판(바탕 overlay · 그림자 · 모서리 카드 · 안 4),
      폭 200 · 막대 오른쪽 8(자리는 부품이 잰다). 머리는 묶음 이름(Menu 이름 줄 꼴), 줄은 Menu 항목 꼴 · 지금 위치는 nav-active */

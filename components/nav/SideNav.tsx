@@ -124,6 +124,11 @@ export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   )
 }
 
+/** 아래 자리(footer)가 놓인 판이 접혔는가 — 막대 판은 뿌리 상태, 서랍 판은 늘 펼침. 셸 틀 AdminFrame의 사용자 메뉴가 접힌 막대에서만 풍선을 단다(결정 161 G2-3) */
+const FootRailContext = createContext(false)
+/** 아래 자리 안에서 — 그 판이 접혔는가(판 밖이면 false). 패키지 안쪽 전용(진입점에서 내보내지 않음) */
+export const useSideFootRail = () => useContext(FootRailContext)
+
 function useSideNav(what: string) {
   const ctx = useContext(SideNavContext)
   if (!ctx)
@@ -530,7 +535,13 @@ function Panel({ fill = false }: { fill?: boolean }) {
           </div>
         ))}
       </nav>
-      {props.footer && <div className="kui-side-foot">{props.footer}</div>}
+      {props.footer && (
+        <div className="kui-side-foot">
+          <FootRailContext.Provider value={isRail}>
+            {props.footer}
+          </FootRailContext.Provider>
+        </div>
+      )}
     </div>
   )
 }

@@ -7,10 +7,16 @@ export type FrameSlug = (typeof FRAME_SLUGS)[number]
  *  셸 main 안에서 띠가 화면 끝까지 닿는지). 없으면 틀 견본 그대로 */
 export const FRAME_BODIES = ["error", "list-detail", "hero", "band"] as const
 /** 셸 자리(결정 161 G1 — site-frame): 없으면 판정한 자리 모두(위 띠 · 검색 · 주요 행동 · 계정 · 바닥글 여러 열 · 로고 줄).
- *  bare는 꼭 받는 자료만(로고 · 메뉴 · 바닥글 줄) — 새 자리를 넘기지 않은 앱이 그대로인지. long은 본문을 길게(내리면 위 띠가 사라지는지) */
+ *  bare는 꼭 받는 자료만(로고 · 메뉴 · 바닥글 줄) — 새 자리를 넘기지 않은 앱이 그대로인지. long은 본문을 길게(내리면 위 띠가 사라지는지).
+ *  admin-frame(결정 161 G2): 없으면 사용자 메뉴(user.items) · bare는 사람만(이름 · 보조 — items 없음) */
 export const FRAME_SHELLS = ["bare", "long"] as const
+/** admin-frame 지금 위치를 앱이 정한 견본(결정 161 G2 current) — 주소와 다른 메뉴 링크 */
+export const FRAME_CURRENTS = ["reports"] as const
+/** admin-frame 접힘 기억 쿠키(앱 몫 — 견본이 정한 이름 · 이 견본 주소에만) */
+export const FRAME_RAIL_COOKIE = "kui-frame-rail"
 export type FrameQuery = {
   bottom?: "bar" | "two"
   body?: (typeof FRAME_BODIES)[number]
   shell?: (typeof FRAME_SHELLS)[number]
+  current?: (typeof FRAME_CURRENTS)[number]
 }

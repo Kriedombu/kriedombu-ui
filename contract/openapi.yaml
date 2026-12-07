@@ -259,6 +259,7 @@ x-kui:
         - "AddressFieldsProps"
         - "AddressValue"
         - "AdminFrameProps"
+        - "AdminFrameUser"
         - "AlertProps"
         - "AlertReject"
         - "AlertRejectsProps"
@@ -683,8 +684,12 @@ x-kui:
         id: { type: "string", required: false }
         brand: { type: "DomProps & { name: string; logo?: ReactNode }", required: true }
         nav: { type: "readonly SideNavGroup[]", required: true }
-        user: { type: "{ name: string; description?: string }", required: false }
+        user: { type: "AdminFrameUser", required: false }
         crumbs: { type: "readonly Crumb[]", required: true }
+        isRail: { type: "boolean", required: false }
+        defaultIsRail: { type: "boolean", required: false }
+        onRailChange: { type: "(isRail: boolean) => void", required: false }
+        current: { type: "string | null", required: false }
         children: { type: "ReactNode", required: true }
     Alert:
       entry: "."

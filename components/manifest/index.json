@@ -182,7 +182,7 @@
       "id": "admin-frame",
       "name": "AdminFrame",
       "import": "import { AdminFrame } from \"kriedombu-ui\"",
-      "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나",
+      "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 평평한 속성으로 받음(결정 161 G2)",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/AdminFrame.json"
     },

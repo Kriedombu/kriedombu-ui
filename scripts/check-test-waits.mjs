@@ -82,6 +82,10 @@
 //      타이머는 첫 그림보다 먼저 돈다. 부하로 첫 그림이 늦으면 사이가 타이머보다 짧게 잡혔다(스팀덱 firefox copy-button 「사이 1479」 2026-12-06).
 //      앱 타이머의 앞 · 뒤는 쥔 시계(t.openHeld · t.tick — ⑨)로. 시작을 사건(누름 · 포인터)에서 찍고 콜백은 그 시작에서 뺀 값(performance.now() - t0)이나
 //      끝 하나(??=)만 적는 꼴은 괜찮다. 근거: Playwright Clock(https://playwright.dev/docs/clock)
+//   ㉖ (①의 이웃 — 들어오는 중의 색) 창 · 서랍 · 풍선 · 메뉴 판을 보임만 기다린 뒤(waitFor() · waitForSelector(판 고르개)) 여섯 문장 안의 axe · axeViolations —
+//      사이에 기다리는 도구(settle · t.still · t.box …)나 쉼이 없으면. 들어오는 움직임(투명도 · 63 풍선 0.15초) 중에는 글과 바탕이 섞인 색으로 읽혀
+//      color-contrast가 빨강이 된다(admin-frame 「접힌 막대 사용자 단추」 풍선 #7a8072 / #f8faf7 3.87 — 부하 180벌 중 1 · 2026-12-07 결정 161 G2).
+//      근거: axe-core color-contrast는 그때 계산된 색(투명도 포함)을 잰다 — 움직임이 끝난 뒤 재야 한다(Deque axe-core rule-descriptions color-contrast)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -308,6 +312,53 @@ for (const file of files) {
       (prop === "rect" && on && ts.isIdentifier(on) && on.text === "t")
     )
   })
+  // ㉖ 시작 — ①의 보임 기다림 + waitForSelector(판 고르개 · 보임)
+  const isShowSelector26 = (n) => {
+    if (!ts.isCallExpression(n)) return false
+    if (nameOf(n).prop !== "waitForSelector") return false
+    const [a, o] = n.arguments
+    if (
+      !a ||
+      !(
+        ts.isStringLiteral(a) ||
+        ts.isNoSubstitutionTemplateLiteral(a) ||
+        ts.isTemplateExpression(a)
+      )
+    )
+      return false
+    if (
+      o &&
+      ts.isObjectLiteralExpression(o) &&
+      o.properties.some(
+        (p) =>
+          ts.isPropertyAssignment(p) &&
+          p.name.getText(sf) === "state" &&
+          !(
+            ts.isStringLiteral(p.initializer) &&
+            p.initializer.text === "visible"
+          )
+      )
+    )
+      return false
+    return OVERLAY.test(a.getText(sf))
+  }
+  const shows26 = (node) => showsBare(node) || some(node, isShowSelector26)
+  const axes26 = through(
+    (n) =>
+      ts.isCallExpression(n) &&
+      /^(axe|axeViolations)$/.test(nameOf(n).free ?? "")
+  )
+  const hasGuard26 = through(
+    (n) =>
+      isGuardCall(n) ||
+      isGoneWait(n) ||
+      (ts.isCallExpression(n) &&
+        /^(wait|waitForTimeout)$/.test(nameOf(n).prop ?? "")) ||
+      // 쪽 안에서 움직임이 끝나기를 기다림(getAnimations를 읽는 waitForFunction — 파일의 도움 함수 still 등)
+      (ts.isCallExpression(n) &&
+        nameOf(n).prop === "waitForFunction" &&
+        /getAnimations/.test(n.getText(sf)))
+  )
   // ⑪ 시작 — 쪽 밖에서 부른 .focus() · keyboard.press("…Tab…")
   const focuses11 = through((n) => {
     if (!ts.isCallExpression(n) || inPage11(n)) return false
@@ -538,6 +589,14 @@ for (const file of files) {
         if (x)
           bad.push(
             `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
+          )
+      }
+      // ㉖ 판을 보임만 기다리고 axe — 들어오는 움직임 중의 섞인 색으로 대비를 잼
+      if (shows26(s) && !hasGuard26(s)) {
+        const x = after(6, axes26, hasGuard26)
+        if (x)
+          bad.push(
+            `${file}:${line(x)} ㉖ 창 · 판 · 풍선을 보임만 기다리고(${line(s)}줄) axe로 잼 — 들어오는 움직임(투명도) 중의 섞인 색으로 대비를 잼(settle · t.still로 다 들어온 뒤에)`
           )
       }
       // ⑪ 초점을 옮기고(.focus() · Tab) 바로 자리를 읽음 — 초점이 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 틀에 한다

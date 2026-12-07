@@ -53,6 +53,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - LATE_REVEAL=ms: 스트리밍 Suspense 경계의 드러냄을 ms 늦게(injectLate). 붙은 표시만 보고 드러냄을 기다리지 않은 배치 단언이 빨강
  * - RO_SYNC=1: 크기 감시 콜백이 관찰 중인 크기를 그 자리에서 바꾸면 console.error(injectLate). 콜백 안에서 배치를 바꾸는 부품이 빨강
  * - LATE_RENDER=ms: MessageChannel 일감(React의 다시 그림)을 ms 늦게(injectLate). 폭을 바꾸고 몇 ms 뒤 읽는 꼴이 빨강
+ * - LATE_ANIM=ms: 뜨는 판 · 풍선 · 창의 들어오고 나가는 움직임을 ms로 늘림(injectLate). 보임만 기다리고 axe로 대비를 잰 꼴이 빨강(check:test-waits ㉖)
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -123,6 +124,19 @@ export const injectLate = async (ctx) => {
       window.requestAnimationFrame = (fn) =>
         isReveal(fn) ? real(() => raf(fn), late) : raf(fn)
     }, reveal)
+  // LATE_ANIM=ms: 뜨는 판 · 풍선 · 창(settle이 보는 것)의 움직임을 ms로 — 부하 걸린 기계에서 들어오는 움직임(투명도)이 늦게 끝남.
+  // 보임만 기다리고 axe로 잰 꼴이 섞인 색으로 대비 빨강(2026-12-07 admin-frame 풍선 3.87 — 부하 180벌 중 1 · check:test-waits ㉖)
+  const anim = Number(process.env.LATE_ANIM ?? 0)
+  if (anim)
+    await ctx.addInitScript((late) => {
+      const put = () => {
+        const st = document.createElement("style")
+        st.textContent = `.kui-backdrop, .kui-dialog-container, .kui-sheet, .kui-popover, .kui-tooltip { animation-duration: ${late}ms !important; transition-duration: ${late}ms !important; }`
+        document.head.append(st)
+      }
+      if (document.head) put()
+      else addEventListener("DOMContentLoaded", put)
+    }, anim)
   // LATE_RENDER=ms: MessageChannel 일감(React 스케줄러가 상태 바뀜을 그리는 일감)을 ms 늦게 — 느린 기계에서 ResizeObserver가 건 다시 그림이 늦음.
   // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「폭을 바꾸고 몇 ms 뒤 읽기」가 빨강(2026-12-04 스팀덱 screen-7 상태 warn)
   const render = Number(process.env.LATE_RENDER ?? 0)

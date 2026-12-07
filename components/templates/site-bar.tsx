@@ -35,9 +35,9 @@ import {
   type NavItem,
 } from "../nav/TopNav.tsx"
 import { Drawer } from "../overlay/Drawer.tsx"
-import { Menu } from "../overlay/Menu.tsx"
 import { Avatar, Person } from "../text/Avatar.tsx"
 import type { UserMenuGroup } from "./types.ts"
+import { UserMenu } from "./user-menu.tsx"
 
 /** 머리글 오른쪽 아이콘 링크(장바구니 · 견적함 — 수가 붙음) */
 export type SiteFrameTool = {
@@ -136,28 +136,13 @@ function AccountMenu({
   variant: "bar" | "row"
 }) {
   const copy = useCopy()
-  const flat = account.items.flatMap((g, i) =>
-    g.map((it, j) => ({ id: `${i}-${j}`, it }))
-  )
   const named = [account.name, variant === "row" ? account.description : ""]
     .filter(Boolean)
     .join(" ")
   return (
-    <Menu
-      label={copy.userMenu}
+    <UserMenu
+      items={account.items}
       placement={variant === "bar" ? "bottom end" : "bottom start"}
-      sections={account.items.map((g, i) => ({
-        id: `g${i}`,
-        items: g.map((it, j) => ({
-          id: `${i}-${j}`,
-          label: it.label,
-          href: it.href,
-        })),
-      }))}
-      onAction={(id, opener) => {
-        const hit = flat.find((f) => f.id === id)?.it
-        if (hit?.onPress) hit.onPress(opener)
-      }}
       trigger={
         <Button
           variant="ghost"

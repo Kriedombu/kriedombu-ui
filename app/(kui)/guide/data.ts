@@ -216,7 +216,7 @@ export const TEMPLATE_PICK: readonly {
   {
     name: "AdminFrame",
     kind: "셸",
-    when: "어드민 화면의 셸입니다. 사이드 내비게이션 → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다.",
+    when: "어드민 화면의 셸입니다. 사이드 내비게이션(로고 · 메뉴 · 사용자 메뉴) → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. 사용자 메뉴는 데이터로 받고, 접힘 · 지금 위치는 앱이 넘길 수 있습니다.",
     not: "손님이 보는 웹 화면(SiteFrame)",
     golden: "/golden/detail-page",
     file: "dist/golden/admin-frame.tsx",

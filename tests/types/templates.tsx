@@ -4,8 +4,10 @@
 // 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
 // 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
 // 결정 161 G1: 셸 머리글 · 바닥글 자리는 닫힌 꼴 — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열은 자료만(요소 · 폭 · 꼴 · 문턱 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
+// 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 평평한 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
+  AdminFrame,
   DetailPage,
   DocumentPage,
   FocusPage,
@@ -433,6 +435,94 @@ export const cases = [
   >
     x
   </SiteFrame>,
+  // 어드민 셸 자리(결정 161 G2) — 사용자 메뉴 자료(웹 계정과 같은 형) · 접힘 셋 · 지금 위치. 모두 선택(옛 쓰임 그대로 — 아래 ok-g2-old)
+  <AdminFrame
+    key="ok-g2"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[{ label: "대시보드" }]}
+    user={{
+      name: "김담당",
+      description: "admin@example.com",
+      avatar: "/me.png",
+      items: [
+        [{ label: "내 계정", href: "/me" }],
+        [{ label: "로그아웃", onPress: (o) => void o }],
+      ],
+    }}
+    defaultIsRail
+    onRailChange={(rail) => void rail}
+    current={null}
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="ok-g2-old"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    user={{ name: "김담당", description: "관리자" }}
+    isRail={false}
+    current="/orders"
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="50"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    // @ts-expect-error 사용자 메뉴는 자료 — 요소(메뉴 · 단추)를 user에 넣지 않음(G2-1 B · 노드 슬롯 후보 A가 아님)
+    user={<i />}
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="51"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    user={{
+      name: "김담당",
+      // @ts-expect-error 사용자 메뉴 항목은 묶음 배열(묶음 사이 구분선 — G2-4) — 평평한 항목 배열은 받지 않음
+      items: [{ label: "내 계정", href: "/me" }],
+    }}
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="52"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    user={{
+      name: "김담당",
+      // @ts-expect-error 항목 글 색은 고르지 않음 — 로그아웃도 보통 글(G2-2 나)
+      items: [[{ label: "로그아웃", onPress: () => {}, tone: "danger" }]],
+    }}
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="53"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    // @ts-expect-error 접힘은 평평한 셋(defaultIsRail · isRail · onRailChange) — 객체 · 쿠키 이름(저장은 앱 몫 — 후보 C가 아님)은 받지 않음
+    rail={{ cookie: "adminnav" }}
+  >
+    x
+  </AdminFrame>,
+  <AdminFrame
+    key="54"
+    brand={{ name: "관리" }}
+    nav={[]}
+    crumbs={[]}
+    // @ts-expect-error 아래 자리는 user 자료로만 — footer 노드 자리는 열지 않음
+    footer={<i />}
+  >
+    x
+  </AdminFrame>,
   // @ts-expect-error 셸 없는 틀도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x

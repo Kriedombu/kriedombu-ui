@@ -1,7 +1,8 @@
 "use client"
 
 // 셸 틀 셋의 견본 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 틀 하나(OverviewPage · FocusPage)
-// ?shell= — 웹 셸 자리(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문)
+// ?shell= — 웹 셸 자리(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문) · 어드민 사용자 메뉴(G2 — 없으면 user.items · bare 사람만)
+// ?current= — 어드민 지금 위치를 앱이 정함(G2 current) · 접힘 기억은 쿠키(서버 page.tsx가 읽음 · onRailChange가 적음 — 앱 몫)
 // ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 틀(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
 //   StickyBar(bar) · 앱 막대 + 저장 막대(two — 쌓음). 짧은 쪽이 막대 높이만큼 헛 스크롤되거나 칸 아래 끝이 막대에 가리면 빨강
 import { useRef } from "react"
@@ -28,7 +29,7 @@ import {
 } from "kriedombu-ui"
 import { NextNavLocation } from "kriedombu-ui/next"
 
-import type { FrameQuery, FrameSlug } from "./slugs"
+import { FRAME_RAIL_COOKIE, type FrameQuery, type FrameSlug } from "./slugs"
 
 const HERE = (s: FrameSlug, q = "") => `/frame-demo/${s}${q}`
 
@@ -272,7 +273,36 @@ function LongBody() {
   )
 }
 
-export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
+/** 어드민 사용자 메뉴(결정 161 G2) — 두 묶음(내 계정 / 로그아웃). 견본에는 세션이 없어 로그아웃은 주소만 바꾼다 */
+const ADMIN_USER = {
+  name: "김담당",
+  description: "관리자",
+  items: [
+    [{ label: "내 계정", href: HERE("admin-frame", "?at=me") }],
+    [
+      {
+        label: "로그아웃",
+        onPress: () => history.replaceState(null, "", "?at=logout"),
+      },
+    ],
+  ],
+}
+
+/** 접힘을 이 견본 주소의 쿠키에 적는다(앱 몫 — 한 해 · SameSite=Lax는 견본이 고른 값) */
+const rememberRail = (rail: boolean) => {
+  document.cookie = `${FRAME_RAIL_COOKIE}=${rail ? "rail" : "open"}; path=${HERE("admin-frame")}; max-age=31536000; samesite=lax`
+}
+
+export function FrameDemo({
+  slug,
+  q,
+  rail = false,
+}: {
+  slug: FrameSlug
+  q: FrameQuery
+  /** admin-frame 첫 접힘(서버가 쿠키에서 읽음) */
+  rail?: boolean
+}) {
   if (slug === "site-frame") {
     const all = q.shell !== "bare"
     return (
@@ -337,7 +367,16 @@ export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
             data-testid="frame"
             brand={{ name: "견본 관리" }}
             nav={ADMIN_NAV}
-            user={{ name: "김담당", description: "관리자" }}
+            user={
+              q.shell === "bare"
+                ? { name: "김담당", description: "관리자" }
+                : ADMIN_USER
+            }
+            defaultIsRail={rail}
+            onRailChange={rememberRail}
+            current={
+              q.current ? HERE("admin-frame", `?at=${q.current}`) : undefined
+            }
             crumbs={[
               { label: "홈", href: HERE("admin-frame") },
               { label: "대시보드" },

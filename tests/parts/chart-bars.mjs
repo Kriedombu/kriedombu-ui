@@ -542,6 +542,8 @@ export default {
         }
         await hoverBar(t, "status", 2)
         await t.$(q("status", '[data-slot="chart-tip"]')).waitFor()
+        // 풍선이 다 들어온 뒤 잰다(들어오는 중의 섞인 색 — check:test-waits ㉖)
+        await t.still(q("status", '[data-slot="chart-tip"]'))
         t.eq(
           await axe(t.page, '[data-testid="status"]'),
           "",

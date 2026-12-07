@@ -1,4 +1,8 @@
-export { AdminFrame, type AdminFrameProps } from "./AdminFrame.tsx"
+export {
+  AdminFrame,
+  type AdminFrameProps,
+  type AdminFrameUser,
+} from "./AdminFrame.tsx"
 export { DetailPage, type DetailPageProps } from "./DetailPage.tsx"
 export { DocumentPage, type DocumentPageProps } from "./DocumentPage.tsx"
 export { FocusPage, type FocusPageProps } from "./FocusPage.tsx"

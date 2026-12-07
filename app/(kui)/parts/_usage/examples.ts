@@ -3,6 +3,22 @@
 // 검사: pnpm check:usage(이름이 계약 부품 · 토막이 그 이름을 씀 · import가 진입점에서 나감 · 컴파일 — 쓰는 법 코드와 같은 길) · pnpm check:manifest(토막 셋이 찼는가)
 // 글: 부품 견본의 꼴을 따르고(데이터 · 처리기는 토막 밖 이름) · 같은 쪽의 쓰는 법과 겹치지 않는 쓰임을 보인다
 export const EXAMPLES: Readonly<Record<string, readonly string[]>> = {
+  AdminFrame: [
+    `import { AdminFrame } from "kriedombu-ui"
+
+// 접힘을 앱 상태로 쥐고(isRail · onRailChange) 지금 위치를 앱이 정한다(current — 안 주면 주소로 고름)
+<AdminFrame
+  brand={{ name: "관리" }}
+  nav={groups}
+  crumbs={crumbs}
+  user={{ name: me.name, description: me.role }}
+  isRail={isRail}
+  onRailChange={setIsRail}
+  current={activeHref}
+>
+  {children}
+</AdminFrame>`,
+  ],
   AlertActions: [
     `import { Alert, AlertActions, Button } from "kriedombu-ui"
 

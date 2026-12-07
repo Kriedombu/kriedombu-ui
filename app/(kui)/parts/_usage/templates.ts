@@ -60,30 +60,52 @@ export const TEMPLATES: Record<string, Usage> = {
 </SiteFrame>`,
   },
   "admin-frame": {
-    when: "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나",
+    when: "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 평평한 속성으로 받음(결정 161 G2)",
     avoid:
-      "웹은 SiteFrame. SideNav.Root · Shell을 앱이 손으로 짜지 않음(kui/no-page-skeleton)",
+      "웹은 SiteFrame. SideNav.Root · Shell을 앱이 손으로 짜지 않음(kui/no-page-skeleton). 사용자 메뉴(Menu · Button · Person)를 손으로 조립하지 않음 — user.items 자료로. 접힘 쿠키는 패키지가 쓰지 않음 — 앱이 읽고 적음",
     props: [
       { name: "brand", of: "AdminFrame", note: "로고 줄 — 이름 · 그림" },
       {
         name: "nav",
         of: "AdminFrame",
-        note: "사이드 내비게이션 묶음(SideNavGroup)",
+        note: "사이드 내비게이션 묶음(SideNavGroup) — 지금 위치는 current(href · 안 주면 NavLocation 주소로 가장 구체적인 링크 하나)",
       },
       {
         name: "user",
         of: "AdminFrame",
-        note: "아래 자리의 사람 — 이름 · 역할",
+        note: "아래 자리의 사람 — name · description · avatar · items(사용자 메뉴 묶음 배열 — 링크 href · 누름 onPress · 묶음 사이 구분선). items가 있으면 사람 줄이 메뉴 버튼(접힌 막대에서는 얼굴 + 이름 툴팁)",
       },
       {
         name: "crumbs",
         of: "AdminFrame",
         note: "상단바의 지금 위치 — 마지막 조각은 화면이 SetCrumb으로 바꿈",
       },
+      {
+        name: "defaultIsRail",
+        of: "AdminFrame",
+        note: "첫 접힘 — 서버 레이아웃이 쿠키를 읽어 넘기면 첫 그림부터 그 폭. 바꿀 때는 onRailChange(앱이 쿠키에 적음) · 제어는 isRail",
+      },
     ],
     code: `import { AdminFrame } from "kriedombu-ui"
 
-<AdminFrame brand={{ name: "관리" }} nav={groups} crumbs={[{ label: "대시보드" }]}>
+// 접힘 기억은 앱 몫 — 서버 레이아웃이 (await cookies()).get("adminnav")로 읽어 initialRail을 넘기고, 바뀌면 쿠키에 적는다
+<AdminFrame
+  brand={{ name: "관리" }}
+  nav={groups}
+  crumbs={[{ label: "대시보드" }]}
+  user={{
+    name: me.name,
+    description: me.email,
+    items: [
+      [{ label: "내 계정", href: "/me" }],
+      [{ label: "로그아웃", onPress: signOut }],
+    ],
+  }}
+  defaultIsRail={initialRail}
+  onRailChange={(rail) => {
+    document.cookie = \`adminnav=\${rail ? "rail" : "open"}; path=/; max-age=31536000; samesite=lax\`
+  }}
+>
   {children}
 </AdminFrame>`,
   },

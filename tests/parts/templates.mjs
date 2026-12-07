@@ -3,6 +3,7 @@
 //       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 틀 공통
 // 셸 틀 셋은 main을 그리므로 부품 쪽(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 잰다
 
+import { axe } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
   focusIs,
@@ -863,6 +864,226 @@ const adminFrame = {
         t.ok(links.length > 0, "보이는 링크 있음")
         for (const [name, w, h] of links)
           t.ok(w >= 24 && h >= 24, `${name} ${w}×${h}`)
+      },
+  },
+}
+
+// ── 어드민 셸 자리(결정 161 G2) — 셸 틀 견본(/frame-demo/admin-frame)을 쪽으로 열어 잰다(iframe 없이 — 폭 · 쿠키를 바꿔 봄) ──
+const AF = {
+  side: '[data-slot="side-nav"]',
+  user: '[data-slot="side-nav"] [data-slot="admin-user"]',
+  railToggle: '[data-slot="side-nav-rail-toggle"] button',
+  drawerOpen: '[data-slot="side-nav-trigger"] button',
+  drawerUser: '[data-slot="drawer"] [data-slot="admin-user"]',
+}
+/** 옆 막대를 접기 단추로 접고 폭 전환이 끝날 때까지 */
+const railByToggle = async (t) => {
+  await hydrated(t, AF.railToggle)
+  await t.page.locator(AF.railToggle).click()
+  await t.page.locator(`${AF.side}[data-rail]`).waitFor()
+  await t.still(AF.side)
+}
+/** 옆 메뉴에서 지금 위치로 칠한 링크 글 */
+const currentLinks = (t) =>
+  t.page
+    .locator(`${AF.side} a[aria-current="page"]`)
+    .evaluateAll((as) => as.map((a) => a.textContent.trim()))
+
+const adminSlots = {
+  slug: "admin-frame",
+  path: "/frame-demo/admin-frame",
+  tests: {
+    "admin-frame 사용자 메뉴(결정 161 G2-1 · 2 · 4) — 1280 사람 줄이 메뉴 단추 · 이름 「사용자 메뉴: 김담당 관리자」 · Enter로 열면 첫 항목 · 메뉴는 단추 위 · 두 묶음(구분선) · 로그아웃도 보통 글 · Esc는 단추로 · 로그아웃은 메뉴가 닫힌 뒤 누름":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        await hydrated(t, AF.user)
+        const btn = t.page.locator(AF.user)
+        t.eq(
+          (await named(t, AF.user)).name,
+          "사용자 메뉴: 김담당 관리자",
+          "단추 이름"
+        )
+        t.ok(await btn.getAttribute("aria-haspopup"), "메뉴 단추")
+        t.eq(
+          await btn.locator(".kui-person-name").textContent(),
+          "김담당",
+          "보이는 이름"
+        )
+        await btn.focus()
+        await t.page.keyboard.press("Enter")
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        await t.still(PANEL)
+        const items = await menuItems(t)
+        t.eq(
+          items.map((i) => i[0]),
+          ["내 계정", "로그아웃"],
+          "항목"
+        )
+        t.eq(
+          items.map((i) => i[3]),
+          [null, null],
+          "글 색 — 위험 없음(G2-2)"
+        )
+        t.eq(await menuGroups(t).then((g) => g.length), 2, "두 묶음(구분선)")
+        t.ok(
+          await t.page
+            .locator(`${MENU} [role^="menuitem"]`, { hasText: "내 계정" })
+            .evaluate((a) => a.tagName === "A" && /at=me/.test(a.href)),
+          "내 계정은 링크"
+        )
+        t.eq(await activeText(t), "내 계정", "첫 항목 초점")
+        const panel = await t.box(PANEL)
+        const b = await t.box(AF.user)
+        t.ok(panel.y + panel.h <= b.y + 0.5, "메뉴는 단추 위(top start)")
+        await t.page.keyboard.press("Escape")
+        await menuClosed(t)
+        await focusIs(t, "admin-user", "Esc 뒤 초점")
+        await btn.click()
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        await t.page
+          .locator(`${MENU} [role^="menuitem"]`, { hasText: "로그아웃" })
+          .click()
+        await menuClosed(t)
+        await t.page.waitForFunction(() =>
+          location.search.includes("at=logout")
+        )
+        t.ok(true, "로그아웃 누름")
+      },
+    "admin-frame 접힌 막대 사용자 단추(결정 161 G2-3) — 얼굴 32만 막대 가운데(이름 · 보조는 숨은 글) · 올리면 이름 풍선(describedby 없음) · 눌러 메뉴 · axe 0":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        await railByToggle(t)
+        await hydrated(t, AF.user)
+        const btn = t.page.locator(AF.user)
+        const face = await t.page.evaluate((sel) => {
+          const b = document.querySelector(sel)
+          const side = b.closest('[data-slot="side-nav"]')
+          const av = b
+            .querySelector('[data-slot="avatar"]')
+            .getBoundingClientRect()
+          const s = side.getBoundingClientRect()
+          const text = b
+            .querySelector(".kui-person-text")
+            .getBoundingClientRect()
+          return {
+            av: [av.width, av.height],
+            inside: av.x >= s.x && av.x + av.width <= s.x + s.width,
+            mid: av.x + av.width / 2 - (s.x + s.width / 2),
+            text: [text.width, text.height],
+          }
+        }, AF.user)
+        t.eq(face.av, [32, 32], "얼굴 32")
+        t.ok(face.inside, "막대 안")
+        t.near(face.mid, 0, 0.5, "얼굴 가운데(W2 판정 3-2)")
+        t.ok(face.text[0] <= 1 && face.text[1] <= 1, "이름 · 보조는 숨은 글")
+        t.eq(
+          (await named(t, AF.user)).name,
+          "사용자 메뉴: 김담당 관리자",
+          "접혀도 이름"
+        )
+        await btn.hover()
+        await t.page.waitForSelector('[role="tooltip"]')
+        t.eq(
+          await t.page.locator('[role="tooltip"]').textContent(),
+          "김담당",
+          "풍선 글 = 이름"
+        )
+        t.eq(
+          await btn.getAttribute("aria-describedby"),
+          null,
+          "describedby 없음"
+        )
+        // 풍선이 다 들어온 뒤 잰다 — 들어오는 움직임(투명도) 중에는 글 대비가 섞인 색으로 읽힘(부하 180벌 중 1 · check:test-waits ㉖)
+        await settle(t)
+        t.eq(await axe(t.page), "", "axe 0(접힘 · 풍선)")
+        await btn.click()
+        await t.page.locator(MENU).waitFor()
+        await settle(t)
+        t.eq(
+          (await menuItems(t)).map((i) => i[0]),
+          ["내 계정", "로그아웃"],
+          "접혀도 같은 메뉴"
+        )
+        t.eq(
+          await t.page.locator('[role="tooltip"]').count(),
+          0,
+          "누르면 풍선 닫힘"
+        )
+      },
+    "admin-frame 접힘 기억(결정 161 G2-1 — 앱 몫 쿠키) — 접으면 앱이 쿠키에 적고 다시 열면 서버 HTML부터 접힘 · 360 서랍 판은 펼친 꼴(이름 보임 · 풍선 없음)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        t.eq(
+          await t.page.locator(`${AF.side}[data-rail]`).count(),
+          0,
+          "처음은 펼침"
+        )
+        await railByToggle(t)
+        const jar = await t.page.context().cookies()
+        t.eq(
+          jar.find((c) => c.name === "kui-frame-rail")?.value,
+          "rail",
+          "앱이 적은 쿠키"
+        )
+        const res = await t.page.request.get(`${t.base}/frame-demo/admin-frame`)
+        t.ok(
+          /data-slot="side-nav"[^>]*data-rail=""|data-rail=""[^>]*data-slot="side-nav"/.test(
+            await res.text()
+          ),
+          "서버 HTML부터 접힘(깜박임 0)"
+        )
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        await hydrated(t, AF.drawerOpen)
+        await t.page.locator(AF.drawerOpen).click()
+        await shownSlot(t, "drawer")
+        await t.still(AF.drawerUser)
+        const du = t.page.locator(AF.drawerUser)
+        t.ok(
+          await du
+            .locator(".kui-person-name")
+            .evaluate((e) => e.getBoundingClientRect().width > 1),
+          "서랍은 이름 보임"
+        )
+        await du.hover()
+        await t.frames(2)
+        t.eq(
+          await t.page.locator('[role="tooltip"]').count(),
+          0,
+          "서랍 풍선 없음"
+        )
+      },
+    "admin-frame 지금 위치를 앱이 정함(결정 161 G2-1 current) — 안 주면 주소로 고름(대시보드) · ?current=reports면 주소와 달라도 「보고서」 하나만":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open()
+        await hydrated(t, AF.side)
+        t.eq(await currentLinks(t), ["대시보드"], "주소로 고름")
+        await t.open({ current: "reports" })
+        await hydrated(t, AF.side)
+        t.eq(await currentLinks(t), ["보고서"], "앱이 정함")
+      },
+    "admin-frame 사용자 메뉴 없이(shell=bare · 결정 161 G2) — user.items가 없으면 사람만(메뉴 단추 없음 · 이름 · 역할 보임)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open({ shell: "bare" })
+        t.eq(await t.page.locator(AF.user).count(), 0, "메뉴 단추 없음")
+        t.eq(
+          await t.page
+            .locator(`${AF.side} .kui-side-foot`)
+            .evaluate((f) => [
+              f.querySelectorAll("button").length,
+              f.querySelector(".kui-person-name")?.textContent,
+              f.querySelector(".kui-person-desc")?.textContent,
+            ]),
+          [0, "김담당", "관리자"],
+          "사람만"
+        )
       },
   },
 }
@@ -1789,6 +2010,7 @@ export default [
   siteFrame,
   siteSlots,
   adminFrame,
+  adminSlots,
   plainFrame,
   listPage,
   detailPage,

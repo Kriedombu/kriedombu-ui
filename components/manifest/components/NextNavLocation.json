@@ -30,7 +30,7 @@
     {
       "id": "next-nav-location--1",
       "name": "황금 페이지 admin-frame",
-      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  <AdminFrame\n    brand={{ name: \"자재몰 관리\" }}\n    nav={NAV}\n    user={{ name: \"김담당\", description: \"관리자\" }}\n    crumbs={crumbsOf(pathname)}\n  >\n    {children}\n  </AdminFrame>\n</NextNavLocation>"
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\nimport { NextNavLocation } from \"kriedombu-ui/next\"\n\n<NextNavLocation>\n  <AdminFrame\n    brand={{ name: \"자재몰 관리\" }}\n    nav={NAV}\n    user={{\n      name: \"김담당\",\n      description: \"관리자\",\n      items: [\n        [{ label: \"내 계정\", href: \"/golden/overview-page\" }],\n        [{ label: \"로그아웃\", onPress: logout }],\n      ],\n    }}\n    crumbs={crumbsOf(pathname)}\n  >\n    {children}\n  </AdminFrame>\n</NextNavLocation>"
     },
     {
       "id": "next-nav-location--2",

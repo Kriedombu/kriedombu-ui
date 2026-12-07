@@ -1,9 +1,10 @@
 "use client"
 
-// 어드민 셸 — 패키지 틀 AdminFrame(81 + 상단바(접기 단추 · 76 bar · 11) + 본문 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 사람 · 지금 위치뿐
-// 지금 위치는 NextNavLocation이 Next 이동을 따라 넘긴다
+// 어드민 셸 — 패키지 틀 AdminFrame(81 + 상단바(접기 단추 · 76 bar · 11) + 본문 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 사람(사용자 메뉴 항목) · 지금 위치 · 접힘 기억뿐
+// 지금 위치는 NextNavLocation이 Next 이동을 따라 넘긴다. 사용자 메뉴는 자료(user.items — 결정 161 G2) — 견본에는 세션이 없어 로그아웃은 로그인 화면으로 옮기기만 한다
+// 접힘 기억은 앱 몫 쿠키 — 레이아웃(서버)이 읽어 rail로 넘기고, 바뀌면 여기서 적는다(한 해 · SameSite=Lax · 견본 주소 — 견본이 고른 값)
 import type { ReactNode } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   BarChart3,
   ClipboardList,
@@ -19,10 +20,15 @@ import { BackForwardRefresh } from "kriedombu-ui/app/next"
 import { copy } from "@/lib/screens/copy"
 import type { Me } from "@/lib/screens/types"
 
+import { ADMIN_RAIL_COOKIE } from "./admin-rail"
 import { LogoRing } from "./logo-ring"
 
 const N = copy.shell.adminNav
 const A = "/screens/admin"
+/** 옆 막대 접힘을 쿠키에 적는다(앱 몫 — 견본 어드민 주소에만) */
+const rememberRail = (rail: boolean) => {
+  document.cookie = `${ADMIN_RAIL_COOKIE}=${rail ? "rail" : "open"}; path=${A}; max-age=31536000; samesite=lax`
+}
 const GROUPS: SideNavGroup[] = [
   { items: [{ href: A, label: N.home, icon: <Home /> }] },
   {
@@ -89,14 +95,18 @@ function crumbsOf(pathname: string): Crumb[] {
 
 export function AdminShell({
   me,
+  rail = false,
   review,
   children,
 }: {
   me: Me | null
+  /** 첫 접힘 — 레이아웃이 쿠키에서 읽음 */
+  rail?: boolean
   review?: ReactNode
   children: ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
   return (
     <NextNavLocation>
       {review}
@@ -112,8 +122,24 @@ export function AdminShell({
           }}
           nav={GROUPS}
           user={
-            me ? { name: me.name, description: copy.users[me.role] } : undefined
+            me
+              ? {
+                  name: me.name,
+                  description: copy.users[me.role],
+                  items: [
+                    [{ label: copy.shell.myAccount, href: `${A}/settings` }],
+                    [
+                      {
+                        label: copy.shell.logout,
+                        onPress: () => router.push("/screens/login"),
+                      },
+                    ],
+                  ],
+                }
+              : undefined
           }
+          defaultIsRail={rail}
+          onRailChange={rememberRail}
           crumbs={crumbsOf(pathname)}
         >
           <ScrollTop />

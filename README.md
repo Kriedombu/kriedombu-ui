@@ -112,7 +112,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 | 틀 | 갈래 | 언제 | 쓰지 않을 때 | 황금 페이지(데모 앱 주소 · 패키지 파일) | 샘플 화면(데모 앱) |
 | --- | --- | --- | --- | --- | --- |
 | `SiteFrame` | 셸 | 손님이 보는 웹 화면의 셸입니다. 위 띠 → 헤더(로고 · 메뉴 · 검색 · 도구 · 주요 행동 · 계정) → 본문 → 푸터(여러 열 · 로고 줄 · 글 줄) 순서이고, 자리는 데이터로만 받습니다. | 어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame) | `/golden/list-page` · `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products` · `/screens/checkout` |
-| `AdminFrame` | 셸 | 어드민 화면의 셸입니다. 사이드 내비게이션 → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. | 손님이 보는 웹 화면(SiteFrame) | `/golden/detail-page` · `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin` · `/screens/admin/orders` |
+| `AdminFrame` | 셸 | 어드민 화면의 셸입니다. 사이드 내비게이션(로고 · 메뉴 · 사용자 메뉴) → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. 사용자 메뉴는 데이터로 받고, 접힘 · 지금 위치는 앱이 넘길 수 있습니다. | 손님이 보는 웹 화면(SiteFrame) | `/golden/detail-page` · `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin` · `/screens/admin/orders` |
 | `PlainFrame` | 셸 | 메뉴 없이 본문만 놓는 셸입니다(로그인 · 알림 · 오류 페이지). | 메뉴로 다른 화면에 가야 하는 화면(SiteFrame · AdminFrame) | `/golden/focus-page` · `kriedombu-ui/dist/golden/plain-frame.tsx` | `/screens/login` · `/screens/notice?kind=404` |
 | `ListPage` | 페이지 | 같은 종류의 객체 여럿을 찾고 고릅니다(표 · 카드 그리드 + 필터 칸). | 한 객체를 볼 때(DetailPage) · 목록 옆에서 상세를 함께 볼 때(ListDetailPage) | `/golden/list-page` · `kriedombu-ui/dist/golden/list-page.tsx` | `/screens/products` · `/screens/admin/orders` |
 | `DetailPage` | 페이지 | 한 객체를 보고 그 객체에 행동합니다(머리 · 본문 + 옆칸 · 행동 줄). | 값을 입력해 저장할 때(FormPage) | `/golden/detail-page` · `kriedombu-ui/dist/golden/detail-page.tsx` | `/screens/products/p0001` · `/screens/admin/orders/OR-3006` |
@@ -124,7 +124,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ### 7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도
 
-SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.
+SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다. 아래 자리의 사용자 메뉴는 `user.items`(묶음 배열 — 링크 `href` · 누름 `onPress`), 접힘은 `defaultIsRail` · `isRail` · `onRailChange`(쿠키 저장은 앱 — 서버 레이아웃이 읽어 `defaultIsRail`로), 지금 위치는 `current`(안 주면 주소로 고름)입니다.
 
 ```tsx
 import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
