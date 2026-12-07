@@ -4,7 +4,7 @@
   "path": "dist/layout/Grid.d.ts",
   "import": "import { Split } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
   "description": "본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다",
   "jsDocTags": {},
   "layer": "원자",
@@ -28,7 +28,7 @@
       "defaultValue": {
         "value": "\"aside\""
       },
-      "description": "aside · half · filter"
+      "description": "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸"
     },
     "asideWidth": {
       "required": false,

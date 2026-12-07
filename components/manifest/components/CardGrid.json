@@ -4,7 +4,7 @@
   "path": "dist/layout/Grid.d.ts",
   "import": "import { CardGrid } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
   "description": "카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다",
   "jsDocTags": {},
   "layer": "원자",

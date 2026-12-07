@@ -32,7 +32,8 @@ export const LAYOUT: Record<string, Usage> = {
   },
   grid: {
     when: "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-    avoid: "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+    avoid:
+      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
     props: [
       { name: "size", of: "CardGrid", note: "카드 최소 너비 — sm · md · lg" },
       {
@@ -50,7 +51,11 @@ export const LAYOUT: Record<string, Usage> = {
         of: "Columns",
         note: "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열",
       },
-      { name: "layout", of: "Split", note: "aside · half · filter" },
+      {
+        name: "layout",
+        of: "Split",
+        note: "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸",
+      },
     ],
     code: `import { CardGrid, Split } from "kriedombu-ui"
 
