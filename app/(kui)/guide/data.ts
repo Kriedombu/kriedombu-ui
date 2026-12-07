@@ -183,6 +183,10 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
     title: "카드 variant 둘",
     text: "flush는 사진이 카드 위 끝까지 닿고 둘레가 없는 variant(B2B 목록), inset은 안쪽 여백 둘레가 있는 variant(쇼핑몰)입니다. 카드 그리드(CardGrid cardVariant)가 고르고 카드와 gap이 함께 정해집니다.",
   },
+  {
+    title: "카드 그림 비율은 그리드 하나",
+    text: "상품 카드의 그림 틀 비율은 카드 그리드(CardGrid photoRatio)가 하나를 고릅니다 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9. 사진 · 그림 자리 모두 그 틀이고 카드 너비를 다 씁니다. 그리드 밖 카드만 ProductCard ratio를 적고, 넣은 그림의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고).",
+  },
 ]
 
 /** ⑤ 템플릿 선택(D10 ④ — 원칙 1 「배치 셋」) — 셸 틀 셋 · 페이지 틀 일곱.

@@ -62,7 +62,7 @@
     {
       "id": "split--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\">{cards}</CardGrid>\n</Split>"
+      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n</Split>"
     },
     {
       "id": "split--2",

@@ -55,19 +55,23 @@ export const CARD: Record<string, Usage> = {
       {
         name: "href",
         of: "ProductCard",
-        note: "상품 주소 — 사진 · 이름이 링크",
+        note: "상품 주소 — 사진 · 이름이 링크(수량 · 담기 action은 링크 밖)",
       },
       {
         name: "photo",
         of: "ProductCard",
-        note: "사진 — { src, ratio, fit } 값(컴포넌트가 Photo로 렌더)",
+        note: "사진 — { src, fit } 값(컴포넌트가 Photo로 렌더 · 비율은 틀이 정함)",
       },
       {
         name: "media",
         of: "ProductCard",
-        note: "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+        note: "photo 대신 아무 그림(Photo 시드 색 표지 등 — 그림 비율을 틀에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       },
-      { name: "action", of: "ProductCard", note: "링크 밖 동작(수량 · 담기)" },
+      {
+        name: "ratio",
+        of: "ProductCard",
+        note: "그림 틀 비율(기본 1:1) — 격자 밖 카드만. CardGrid 안에서는 격자 photoRatio 하나가 정함(한 화면 한 비율)",
+      },
       {
         name: "orientation",
         of: "ProductCard",
@@ -76,8 +80,8 @@ export const CARD: Record<string, Usage> = {
     ],
     code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"
 
-<CardGrid cardVariant="flush">
-  <ProductCard href="/p/1" name="택배 박스 3호" photo={{ src, ratio: "1:1" }} price={<Price value="1,200원" />} />
+<CardGrid cardVariant="flush" photoRatio="1:1">
+  <ProductCard href="/p/1" name="택배 박스 3호" photo={{ src }} price={<Price value="1,200원" />} />
 </CardGrid>`,
   },
   disclosure: {

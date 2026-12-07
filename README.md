@@ -103,6 +103,8 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 간격은 부모가 쥡니다 — 컴포넌트는 바깥 여백(margin)을 내지 않으므로 형제 사이는 배치 컴포넌트(Stack · Row · Columns)의 `gap`(none · tight · item · card · section)으로만 주고, 좁아질 때 접는 것은 `collapseBelow`(부모 너비 임계값)로 정합니다. 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 표면 안에 놓인 판 · 알림은 스스로 평평해집니다(테두리 · 그림자 없음).
 
+상품 카드의 꼴과 그림 비율도 카드 그리드가 쥡니다 — `CardGrid cardVariant`(flush · inset) · `photoRatio`(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 하나를 고르면 안의 `ProductCard`가 모두 따릅니다. 카드에는 적지 않고, 그리드 밖 카드만 `ratio`를 적습니다. 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고). `photo.ratio`는 `ratio`로 옮겼습니다(v0.6에서 걷음).
+
 #### 템플릿 선택
 
 페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출)만 받습니다 — 틀이 버튼을 그립니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다.

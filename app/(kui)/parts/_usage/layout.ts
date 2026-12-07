@@ -40,11 +40,15 @@ export const LAYOUT: Record<string, Usage> = {
         of: "CardGrid",
         note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함",
       },
-      { name: "count", of: "Columns", note: "열 수" },
       {
-        name: "collapseBelow",
+        name: "photoRatio",
+        of: "CardGrid",
+        note: "안 상품 카드의 그림 틀 비율 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 격자 하나에 하나(카드에는 적지 않음)",
+      },
+      {
+        name: "count",
         of: "Columns",
-        note: "부모 너비가 이보다 좁으면 한 열 — 기본은 kind(640 · 560 · 760)",
+        note: "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열",
       },
       { name: "layout", of: "Split", note: "aside · half · filter" },
     ],
@@ -52,7 +56,7 @@ export const LAYOUT: Record<string, Usage> = {
 
 <Split layout="filter">
   {filters}
-  <CardGrid cardVariant="inset">{cards}</CardGrid>
+  <CardGrid cardVariant="inset" photoRatio="4:5">{cards}</CardGrid>
 </Split>`,
   },
   "split-pane": {

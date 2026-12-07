@@ -1323,6 +1323,7 @@ x-kui:
         id: { type: "string", required: false }
         size: { type: "\"sm\" | \"md\" | \"lg\"", required: false, default: "\"md\"" }
         cardVariant: { type: "ProductCardVariant", required: false, default: "\"flush\"" }
+        photoRatio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
         children: { type: "ReactNode", required: true }
     CellEnd:
       entry: "."
@@ -2900,6 +2901,7 @@ x-kui:
         price: { type: "ReactNode", required: false }
         action: { type: "ReactNode", required: false }
         variant: { type: "ProductCardVariant", required: false }
+        ratio: { type: "PhotoRatio", required: false }
         orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
         media: { type: "ReactNode", required: true, only: "갈래 2" }
     ProgressBar:

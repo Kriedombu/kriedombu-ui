@@ -14,6 +14,9 @@ import {
 
 import { EN60, KO60, Section } from "./_section"
 
+/** 비율 여섯(110 PhotoRatio — 결정 161 G10-2) */
+const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"] as const
+
 /** 값 자리는 84 Price — 풀이(묶음 · 부가세)는 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
 function Won({ value, unit }: { value: number; unit?: string }) {
   const copy = useCopy()
@@ -255,7 +258,6 @@ export default function ProductCardDemo() {
               <Photo
                 src={null}
                 alt=""
-                ratio="2:3"
                 placeholder="tone"
                 seed="item-05"
                 cover={{ title: "달빛 아래 도서관", sub: "한서윤 지음" }}
@@ -274,7 +276,6 @@ export default function ProductCardDemo() {
               <Photo
                 src={null}
                 alt=""
-                ratio="2:3"
                 placeholder="tone"
                 seed="item-08"
                 cover={{ title: "숲의 시간" }}
@@ -288,9 +289,7 @@ export default function ProductCardDemo() {
             name="겨울 강좌 안내"
             eyebrow="행사"
             description="12월 둘째 주부터 매주 토요일 오전에 열립니다."
-            media={
-              <Photo src={null} alt="" ratio="2:3" placeholder="stripes" />
-            }
+            media={<Photo src={null} alt="" placeholder="stripes" />}
           />
         </CardGrid>
       </Section>
@@ -347,6 +346,99 @@ export default function ProductCardDemo() {
             photo={{ src: null }}
             price={<Won value={123456789012} />}
           />
+        </div>
+      </Section>
+      <Section
+        id="ratio"
+        title="그림 비율 — 격자 하나가 정함(CardGrid photoRatio · 기본 1:1 · 결정 161 G10)"
+        note="격자마다 비율 하나 — 사진(photo) · 그림 자리(media) 모두 그 틀이고 카드 폭을 다 씀(세로로 긴 2:3 · 3:4도). 격자 밖 카드는 ratio. 가로 꼴은 위 절 그대로(안 그림 비율)"
+      >
+        <div style={{ display: "grid", gap: 24 }}>
+          {RATIOS.map((r, i) => (
+            <CardGrid
+              key={r}
+              size="sm"
+              photoRatio={r}
+              data-testid={`r-${r}`}
+              aria-label={`비율 ${r}`}
+            >
+              <ProductCard
+                data-testid={`r-${r}-photo`}
+                href={`#p-r-${i}-photo`}
+                name={`사진 ${r}`}
+                photo={{ src: "/icon.svg" }}
+                price={<Won value={12000} />}
+              />
+              <ProductCard
+                data-testid={`r-${r}-media`}
+                href={`#p-r-${i}-media`}
+                name={`표지 ${r}`}
+                eyebrow="도서"
+                media={
+                  <Photo
+                    src={null}
+                    alt=""
+                    ratio={r}
+                    placeholder="tone"
+                    seed={`ratio-${i}`}
+                    cover={{ title: `표지 ${r}` }}
+                  />
+                }
+                price={<Won value={9000} unit="권" />}
+              />
+            </CardGrid>
+          ))}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, minmax(0, 240px))",
+              gap: 16,
+            }}
+          >
+            <ProductCard
+              data-testid="r-solo"
+              ratio="3:4"
+              href="#p-r-solo"
+              name="격자 밖 카드 3:4"
+              photo={{ src: "/icon.svg" }}
+              price={<Won value={15000} />}
+            />
+          </div>
+          <div style={{ width: "min(328px, 100%)" }}>
+            <CardGrid size="lg" photoRatio="2:3" data-testid="r-328">
+              <ProductCard
+                data-testid="r-328-a"
+                href="#p-r-328-a"
+                name={KO60}
+                media={
+                  <Photo
+                    src={null}
+                    alt=""
+                    ratio="2:3"
+                    placeholder="tone"
+                    seed="ratio-328-a"
+                    cover={{ title: "달빛 아래 도서관", sub: "한서윤 지음" }}
+                  />
+                }
+                price={<Won value={123456789012} />}
+              />
+              <ProductCard
+                href="#p-r-328-b"
+                name="숲의 시간"
+                media={
+                  <Photo
+                    src={null}
+                    alt=""
+                    ratio="2:3"
+                    placeholder="tone"
+                    seed="ratio-328-b"
+                    cover={{ title: "숲의 시간" }}
+                  />
+                }
+                price={<Won value={18000} unit="권" />}
+              />
+            </CardGrid>
+          </div>
         </div>
       </Section>
     </>

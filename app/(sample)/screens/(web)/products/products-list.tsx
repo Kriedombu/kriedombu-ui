@@ -150,7 +150,7 @@ export function ProductsList({
           aria-busy={nav.isPending || undefined}
           className="min-w-0"
         >
-          <CardGrid size={size} aria-label={c.listLabel}>
+          <CardGrid size={size} photoRatio="1:1" aria-label={c.listLabel}>
             {data.items.map((p, i) => (
               <ProductCard
                 key={p.id}
@@ -160,7 +160,6 @@ export function ProductsList({
                 spec={p.spec}
                 photo={{
                   src: null,
-                  ratio: "1:1",
                   loading: i < 4 ? "eager" : "lazy",
                   fallbackIcon: <Package />,
                 }}

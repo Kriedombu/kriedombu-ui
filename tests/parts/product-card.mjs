@@ -609,7 +609,7 @@ export default [
                 g.square[1],
                 g.square[0],
                 0.5,
-                `${d} ${id} 그림 자리 1:1 틀(넣은 그림이 2:3이어도 — D9 판정)`
+                `${d} ${id} 그림 자리 1:1 틀(격자 기본 photoRatio — D9 판정 · 결정 161 G10-3)`
               )
               t.ok(
                 g.inLink && g.descInLink,
@@ -896,6 +896,97 @@ export default [
           t.eq(await t.$("@out").locator("input").isDisabled(), true, "수량")
           await t.$("@out").locator("h3").click()
           await t.page.waitForFunction(() => location.hash === "#p-out")
+        },
+      "결정 161 G10 그림 비율 — 격자 photoRatio마다 세로 틀 = 비율(사진 · media 모두 · 안 그림이 틀을 채움) · 카드 폭 전체 · 같은 줄 틀 높이 같음 · 격자 밖 카드 ratio · 가로 꼴은 안 그림 비율 그대로 · 부모 328 · 넘침 0":
+        async (t) => {
+          const Q = {
+            "1:1": 1,
+            "4:5": 4 / 5,
+            "2:3": 2 / 3,
+            "3:4": 3 / 4,
+            "4:3": 4 / 3,
+            "16:9": 16 / 9,
+          }
+          // 카드의 그림 틀(링크 첫 자식 — 사진 갈래는 89 틀 · media는 그림 자리)과 안 그림
+          const frameOf = (s) =>
+            t.$(s).evaluate((c) => {
+              const f = c.querySelector(".kui-product-link > :first-child")
+              const fr = f.getBoundingClientRect()
+              const inner = f.matches(".kui-product-media")
+                ? f.firstElementChild.getBoundingClientRect()
+                : fr
+              return {
+                ratio: c.getAttribute("data-ratio"),
+                w: fr.width,
+                h: fr.height,
+                top: fr.top,
+                card: c.getBoundingClientRect().width,
+                iw: inner.width,
+                ih: inner.height,
+              }
+            })
+          for (const w of [1280, 360]) {
+            await t.page.setViewportSize({ width: w, height: 800 })
+            await t.open()
+            for (const [r, q] of Object.entries(Q)) {
+              t.eq(
+                await t
+                  .$(`@r-${r}`)
+                  .locator("ul")
+                  .getAttribute("data-photo-ratio"),
+                r,
+                `${w} 격자 ${r} 표시`
+              )
+              const both = []
+              for (const kind of ["photo", "media"]) {
+                const g = await frameOf(`@r-${r}-${kind}`)
+                const at = `${w} ${r} ${kind}`
+                t.eq(g.ratio, r, `${at} 카드가 격자 비율을 받음`)
+                t.near(g.h, g.w / q, 1, `${at} 틀 높이 = 폭 ÷ 비율`)
+                t.near(
+                  g.w,
+                  g.card - 2,
+                  0.5,
+                  `${at} 카드 폭 전체(flush 선 안쪽)`
+                )
+                t.near(g.iw, g.w, 0.5, `${at} 안 그림이 틀 폭을 채움`)
+                t.near(g.ih, g.h, 0.5, `${at} 안 그림이 틀 높이를 채움`)
+                both.push(g)
+              }
+              if (both[0].top === both[1].top)
+                t.near(
+                  both[0].h,
+                  both[1].h,
+                  0.5,
+                  `${w} ${r} 같은 줄 틀 높이 같음`
+                )
+            }
+            const solo = await frameOf("@r-solo")
+            t.eq(solo.ratio, "3:4", `${w} 격자 밖 카드 ratio`)
+            t.near(solo.h, (solo.w * 4) / 3, 1, `${w} 격자 밖 3:4 틀`)
+            // 가로 꼴(G10-6) — 그림 열 96 · media는 안 그림 2:3 그대로
+            const h = await t
+              .$("@h-inset")
+              .locator(".kui-product-media")
+              .evaluate((e) => [
+                e.getBoundingClientRect().width,
+                e.getBoundingClientRect().height,
+              ])
+            t.near(h[0], 96, 0.5, `${w} 가로 꼴 그림 열 96`)
+            t.near(h[1], 144, 1, `${w} 가로 꼴 안 그림 2:3 그대로`)
+            // 부모 328 · 세로로 긴 2:3 · 12자리 값
+            const n = await frameOf("@r-328-a")
+            t.near(n.h, n.w * 1.5, 1, `${w} 부모 328 2:3 틀`)
+            const p = await t
+              .$("@r-328-a")
+              .locator('[data-testid="price"]')
+              .evaluate((e) => e.getBoundingClientRect().right)
+            t.ok(
+              p <= (await t.rect("@r-328-a")).right + 0.5,
+              `${w} 부모 328 값이 카드 안`
+            )
+            t.eq(await t.overflow(), 0, `${w} 넘침`)
+          }
         },
     },
   },

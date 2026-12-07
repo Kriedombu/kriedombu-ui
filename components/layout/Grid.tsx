@@ -1,13 +1,15 @@
 // 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
 // 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
+// 격자가 안 카드의 꼴(cardVariant) · 세로 그림 틀 비율(photoRatio — 결정 161 G10)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
 // 서버 컴포넌트에서도 그린다
 import { Children, type ReactNode } from "react"
 
 import {
-  ProductCardVariantScope,
+  ProductCardScope,
   type ProductCardVariant,
 } from "../card/card-variant.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 import type { CollapseBelow, LayoutGap } from "./Container.tsx"
 
 export type CardGridProps = DomProps & {
@@ -15,6 +17,8 @@ export type CardGridProps = DomProps & {
   size?: "sm" | "md" | "lg"
   /** 안의 50 ProductCard 꼴 — 격자 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
   cardVariant?: ProductCardVariant
+  /** 안의 50 ProductCard 세로 그림 틀 비율(사진 · media 모두) — 격자 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 격자가 이김 · 개발 경고) */
+  photoRatio?: PhotoRatio
   /** 카드마다 항목 하나(li로 감싼다) */
   children: ReactNode
 }
@@ -23,6 +27,7 @@ export type CardGridProps = DomProps & {
 export function CardGrid({
   size = "md",
   cardVariant = "flush",
+  photoRatio = "1:1",
   children,
   ...rest
 }: CardGridProps) {
@@ -32,14 +37,19 @@ export function CardGrid({
       data-size={size}
       className="kui-grid-box"
     >
-      <ul className="kui-card-grid" data-size={size} data-card={cardVariant}>
-        <ProductCardVariantScope value={cardVariant}>
+      <ul
+        className="kui-card-grid"
+        data-size={size}
+        data-card={cardVariant}
+        data-photo-ratio={photoRatio}
+      >
+        <ProductCardScope variant={cardVariant} ratio={photoRatio}>
           {Children.toArray(children).map((c, i) => (
             <li key={i} data-size={size} className="kui-card-grid-item">
               {c}
             </li>
           ))}
-        </ProductCardVariantScope>
+        </ProductCardScope>
       </ul>
     </div>
   )

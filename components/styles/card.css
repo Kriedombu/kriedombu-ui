@@ -795,10 +795,32 @@
     border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px) 0
       0;
   }
-  /* 세로 꼴 그림 자리는 사진 칸의 기본과 같은 1:1 틀 — 넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」).
-     안의 비율 틀(110 · 89)은 틀을 채운다 — 자리표시 · 표지 글은 가운데, 사진은 89 fit(cover면 잘림) */
+  /* 세로 꼴 그림 자리는 틀 — 비율은 격자 하나가 정함(결정 161 G10: 94 CardGrid photoRatio · 격자 밖은 카드 ratio · 기본 1:1 — 카드의 data-ratio).
+     넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」 · G10-5 틀이 이김).
+     세로로 긴 비율(2:3 · 3:4)도 카드 폭을 다 씀(G10-4). 비율 값은 110 비율 틀(photo.css)과 같은 여섯.
+     안의 비율 틀(110 · 89)은 틀을 채운다 — 자리표시 · 표지 글은 가운데, 사진은 89 fit(cover면 잘림). 사진 갈래는 89가 같은 비율로 틀을 그림 */
   .kui-product[data-orientation="vertical"] .kui-product-media {
     aspect-ratio: 1;
+  }
+  .kui-product[data-orientation="vertical"][data-ratio="4:5"]
+    .kui-product-media {
+    aspect-ratio: 4 / 5;
+  }
+  .kui-product[data-orientation="vertical"][data-ratio="2:3"]
+    .kui-product-media {
+    aspect-ratio: 2 / 3;
+  }
+  .kui-product[data-orientation="vertical"][data-ratio="3:4"]
+    .kui-product-media {
+    aspect-ratio: 3 / 4;
+  }
+  .kui-product[data-orientation="vertical"][data-ratio="4:3"]
+    .kui-product-media {
+    aspect-ratio: 4 / 3;
+  }
+  .kui-product[data-orientation="vertical"][data-ratio="16:9"]
+    .kui-product-media {
+    aspect-ratio: 16 / 9;
   }
   .kui-product[data-orientation="vertical"] .kui-product-media > .kui-aspect {
     height: 100%;
