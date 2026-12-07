@@ -1,0 +1,71 @@
+/* 빈틈 G23 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — 필터 칸 문턱과 서랍 단추 문턱을 맞출 길 후보. 부품 모양이 아니다(판정 뒤 Grid · FilterDrawer · layout.css로 옮기며 걷는다)
+   근거 · 값: docs/빈틈-G15-G27-조사.md G23 — 칸 문턱 760(Split filter · ListPageFilterToggle) · 화면 1024(잎 lg) · 서랍 두 벌 768(잎 md) */
+
+/* 가 — Split filter 상자와 같은 폭의 이름 붙은 칸(판정 뒤 Split filter가 kui-filter 같은 이름을 연다) */
+.demo-gap-g23 {
+  container: demo-gap-g23-filter / inline-size;
+  min-width: 0;
+}
+.demo-gap-g23-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  min-width: 0;
+}
+.demo-gap-g23-toggle {
+  display: inline-flex;
+}
+@container demo-gap-g23-filter (min-width: 760px) {
+  .demo-gap-g23[data-k="toggle"] .demo-gap-g23-toggle {
+    display: none;
+  }
+}
+/* 나 — 가장 가까운 이름 kui 칸(여기서는 Split 상자 — FilterBar는 칸이 아님) */
+@container kui (min-width: 760px) {
+  .demo-gap-g23[data-k="hide"] .demo-gap-g23-toggle {
+    display: none;
+  }
+}
+/* 다 · 지금 — 단추는 화면 1024 아래만(잎 lg:hidden) */
+@media (min-width: 1024px) {
+  .demo-gap-g23:is([data-k="media"], [data-k="now"]) .demo-gap-g23-toggle {
+    display: none;
+  }
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G23 다) — Split filter 칸 문턱을 화면 1024로 덮는다 · 판정 뒤 걷는다 */
+.demo-gap-g23[data-k="media"] .kui-split[data-layout="filter"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G23 다) — 위와 같음(왼쪽 칸 숨김) */
+.demo-gap-g23[data-k="media"]
+  .kui-split[data-layout="filter"]
+  > .kui-split-cell:first-child {
+  display: none;
+}
+@media (min-width: 1024px) {
+  /* kui-allow overrides: 판정 쪽 후보 흉내(G23 다) — 화면 1024부터 208 + 사이(Split filter 값 그대로) */
+  .demo-gap-g23[data-k="media"] .kui-split[data-layout="filter"] {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+  /* kui-allow overrides: 판정 쪽 후보 흉내(G23 다) — 위와 같음(왼쪽 칸 보임) */
+  .demo-gap-g23[data-k="media"]
+    .kui-split[data-layout="filter"]
+    > .kui-split-cell:first-child {
+    display: flex;
+  }
+}
+
+/* 판정 2 (가) 잎 두 벌 — 화면 768 아래 아래 시트 · 위 오른쪽 서랍(잎 md:hidden · hidden md:block) */
+.demo-gap-g23-two {
+  display: inline-flex;
+}
+@media (min-width: 768px) {
+  .demo-gap-g23-two[data-at="bottom"] {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .demo-gap-g23-two[data-at="right"] {
+    display: none;
+  }
+}

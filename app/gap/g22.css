@@ -1,0 +1,40 @@
+/* 빈틈 G22 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — 히어로 제목 위 표지 글 후보. 부품 모양이 아니다(판정 뒤 templates.css .kui-hero-eyebrow로 옮기며 걷는다)
+   근거 · 값: docs/빈틈-G15-G27-조사.md G22 — (1) --kui-x 흐린 색 = 결정 161 G6-3 Banner eyebrow · Primer Hero.Label muted / (2) 잎 원래 꼴(자간 없이) / (3) GOV.UK caption */
+
+/* 자리 span — .kui-hero-copy(격자 · 사이 --kui-space-1)의 첫 칸이라 사이는 띠 값 그대로(판정 3 (1)) */
+.demo-gap-g22-slot {
+  display: block;
+  min-width: 0;
+}
+/* 판정 3 (2) — 표지와 제목 사이만 --kui-space-3(12). 제목 ↔ 설명은 띠 값 그대로 */
+.demo-gap-g22[data-gap="3"] .demo-gap-g22-slot {
+  margin-block-end: calc(var(--kui-space-3) - var(--kui-space-1));
+}
+/* 판정 3 (3) — h1 안 맨 앞 줄(GOV.UK 「nest the caption within the h1」) · 제목과 사이 --kui-space-1 */
+.demo-gap-g22[data-in] .demo-gap-g22-slot {
+  margin-block-end: var(--kui-space-1);
+}
+
+/* 판정 2 — 글 꼴 */
+.demo-gap-g22-eyebrow {
+  display: block;
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  font-weight: normal;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.demo-gap-g22[data-eb="b"] .demo-gap-g22-eyebrow {
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
+  font-weight: var(--kui-weight-strong);
+}
+.demo-gap-g22[data-eb="s"] .demo-gap-g22-eyebrow {
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+}
+
+/* 판정 1 다 — 열린 노드(Tag) */
+.demo-gap-g22-node {
+  display: flex;
+}

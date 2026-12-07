@@ -1,0 +1,48 @@
+/* 빈틈 G26 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — 히어로 설명 크기 · 제목과 사이 후보. 부품 모양이 아니다(판정 뒤 templates.css로 옮기며 걷는다)
+   근거 · 값: docs/빈틈-G15-G27-조사.md G26 — (나) --kui-s GOV.UK 리드 문단 body-l · (다) --kui-b Primer Brand Hero.Description 200 · 사이 24 Primer Brand Hero */
+
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 1 (나)) — 설명을 --kui-s로 · 판정 뒤 templates.css .kui-hero-sub로 옮기며 걷는다 */
+.demo-gap-g26[data-sub="s"] .kui-hero-sub {
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 1 (다)) — 설명을 --kui-b로 */
+.demo-gap-g26[data-sub="b"] .kui-hero-sub {
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 2 (2)) — 제목 ↔ 설명 사이 12 */
+.demo-gap-g26[data-gap="3"] .kui-hero-copy {
+  gap: var(--kui-space-3);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 2 (3)) — 제목 ↔ 설명 사이 24 */
+.demo-gap-g26[data-gap="5"] .kui-hero-copy {
+  gap: var(--kui-space-5);
+}
+/* 판정 3 (2) 함께 — 표시 머리(PageHead size="display") 설명도 히어로와 같은 값 */
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 3 (2)) — 표시 머리 설명 크기 */
+.demo-gap-g26[data-both][data-sub="s"]
+  .kui-page-head[data-size="display"]
+  .kui-page-sub {
+  font-size: var(--kui-s);
+  line-height: var(--kui-s-lh);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 3 (2)) — 위와 같음(--kui-b) */
+.demo-gap-g26[data-both][data-sub="b"]
+  .kui-page-head[data-size="display"]
+  .kui-page-sub {
+  font-size: var(--kui-b);
+  line-height: var(--kui-b-lh);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 3 (2)) — 표시 머리 제목 ↔ 설명 사이 */
+.demo-gap-g26[data-both][data-gap="3"]
+  .kui-page-head[data-size="display"]
+  .kui-page-text {
+  gap: var(--kui-space-3);
+}
+/* kui-allow overrides: 판정 쪽 후보 흉내(G26 판정 3 (2)) — 위와 같음(24) */
+.demo-gap-g26[data-both][data-gap="5"]
+  .kui-page-head[data-size="display"]
+  .kui-page-text {
+  gap: var(--kui-space-5);
+}

@@ -1,0 +1,74 @@
+/* 빈틈 G24 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — Split 시작 쪽 좁은 칸 후보. 부품 모양이 아니다(판정 뒤 Grid.tsx · layout.css로 옮기며 걷는다)
+   근거 · 값: docs/빈틈-G15-G27-조사.md G24 — 가 Primer Pane position start(폭 256 · 320 · 문턱 800 = 지금 Split aside) · 나 Every Layout Sidebar(sideWidth · contentMin 50%) */
+
+.demo-gap-g24 {
+  container: demo-gap-g24 / inline-size;
+  min-width: 0;
+}
+/* 격자 — 쌓이면 한 열(시작 칸이 위 — 첫째 자식) · 사이는 Split aside 값 --kui-sec */
+.demo-gap-g24-split {
+  --_w: 256px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kui-sec);
+  min-width: 0;
+}
+.demo-gap-g24-split[data-w="320"] {
+  --_w: 320px;
+}
+.demo-gap-g24-split[data-w="176"] {
+  --_w: 176px;
+}
+.demo-gap-g24-split[data-w="240"] {
+  --_w: 240px;
+}
+/* 판정 3 (1) 부모 800 — Split aside 문턱 */
+@container demo-gap-g24 (min-width: 800px) {
+  .demo-gap-g24-split[data-stack="800"] {
+    grid-template-columns: var(--_w) minmax(0, 1fr);
+  }
+}
+/* 판정 3 (2) 부모 760 — Split half 문턱 */
+@container demo-gap-g24 (min-width: 760px) {
+  .demo-gap-g24-split[data-stack="760"] {
+    grid-template-columns: var(--_w) minmax(0, 1fr);
+  }
+}
+/* 판정 3 (3) · 나 — Every Layout Sidebar: 본문이 50% 아래로 좁아지면 줄이 꺾여 쌓임(문턱 px 없음) */
+.demo-gap-g24-split[data-stack="50"] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.demo-gap-g24-split[data-stack="50"] > .demo-gap-g24-start {
+  flex-basis: var(--_w);
+  flex-grow: 1;
+}
+.demo-gap-g24-split[data-stack="50"] > .demo-gap-g24-info {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: 50%;
+}
+.demo-gap-g24-start {
+  min-width: 0;
+}
+/* 판정 4 — 쌓였을 때 그림 칸: (1) 칸 폭 그대로 시작선 · (2) 가운데 · (3) 꽉 참. 나란할 때는 칸이 이미 그 폭이라 같다 */
+.demo-gap-g24-split:is([data-img="start"], [data-img="center"])
+  > .demo-gap-g24-start
+  > * {
+  max-inline-size: var(--_w);
+}
+.demo-gap-g24-split[data-img="center"] > .demo-gap-g24-start > * {
+  margin-inline: auto;
+}
+.demo-gap-g24-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  min-width: 0;
+}
+/* 다(지금 잎) — half 칸 안 그림 최대 256 가운데(웹 /kit/card/[id] max-w-64 · d-l1 mx-auto) */
+.demo-gap-g24-halfart {
+  width: 100%;
+  max-inline-size: 16rem;
+  margin-inline: auto;
+}
