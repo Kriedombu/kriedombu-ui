@@ -35,7 +35,7 @@ export default async function FrameDemoPage({ params, searchParams }: Props) {
     return Array.isArray(v) ? v[0] : v
   }
   const q: FrameQuery = {
-    bottom: (["bar", "two"] as const).find((v) => v === one("bottom")),
+    bottom: (["bar", "two", "app"] as const).find((v) => v === one("bottom")),
     body: FRAME_BODIES.find((v) => v === one("body")),
     shell: FRAME_SHELLS.find((v) => v === one("shell")),
     current: FRAME_CURRENTS.find((v) => v === one("current")),

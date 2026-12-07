@@ -1068,6 +1068,53 @@ const adminSlots = {
         await hydrated(t, AF.side)
         t.eq(await currentLinks(t), ["보고서"], "앱이 정함")
       },
+    "admin-frame 결함 F7 ⓑ 띠 없음 · 문서 아래 여백 52(앱의 아래 고정 막대 40 + 12 — 어드민 앱 꼴) — 1280×900 긴 본문: 옆 막대 아래 끝 = 막대 위(860) · 맨 위와 300 내린 자리에서 사용자 메뉴 단추에 누름 · 초점 + Enter · Tab으로 닿아도 문서 그대로":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open({ bottom: "app", shell: "long" })
+        await hydrated(t, AF.user)
+        await t.page.waitForFunction(
+          () =>
+            getComputedStyle(document.documentElement).scrollPaddingBottom ===
+            "52px"
+        )
+        await scrollAt(t, 0)
+        const g = await sideGeo(t)
+        t.near(g.bottom, g.vh - 40, 0.5, "막대 아래 끝 = 앱 막대 위")
+        t.ok(
+          g.btn > g.vh - 52,
+          `단추 아래 끝 ${g.btn}이 아래 여백 띠(${g.vh - 52} 아래) 안 — 재는 경우가 맞음`
+        )
+        t.ok(
+          await t.page.evaluate(
+            () => document.documentElement.scrollHeight > innerHeight + 300
+          ),
+          "문서가 300 넘게 내려감"
+        )
+        await userStill(t, 0, "맨 위")
+        await userStill(t, 300, "300 내림")
+      },
+    "admin-frame 결함 F7 같은 꼴(붙은 상단바) — 300 내린 뒤 옆 막대 끝에서 Tab으로 상단바에 들어오거나 상단바 링크에 초점을 줘도 문서 그대로(위 여백 72가 붙은 막대를 「가려졌다」고 봄 — 고치기 전 크로미움 맨 위까지 300 · 웹킷 58)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 800 })
+        await t.open({ shell: "long" })
+        await hydrated(t, AF.user)
+        const y0 = await scrollAt(t, 300)
+        t.eq(y0, 300, "300 내림")
+        await t.page
+          .locator(AF.user)
+          .evaluate((el) => el.focus({ preventScroll: true }))
+        await t.page.keyboard.press("Tab")
+        await t.page.waitForFunction(() =>
+          document.activeElement?.closest('[data-slot="top-bar"]')
+        )
+        t.eq((await t.settledScroll()).top, y0, "Tab으로 상단바 — 그대로")
+        await t.page
+          .locator('[data-slot="top-bar"] [data-slot="breadcrumb"] a')
+          .first()
+          .focus()
+        t.eq((await t.settledScroll()).top, y0, "상단바 링크 초점 — 그대로")
+      },
     "admin-frame 사용자 메뉴 없이(shell=bare · 결정 161 G2) — user.items가 없으면 사람만(메뉴 단추 없음 · 이름 · 역할 보임)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 800 })
@@ -1084,6 +1131,114 @@ const adminSlots = {
           [0, "김담당", "관리자"],
           "사람만"
         )
+      },
+  },
+}
+
+// ── 붙은 옆 막대 · 상단바 안 초점이 문서를 밀지 않음(결함 F7 — 잰 경우 둘 · 같은 꼴 훑기에서 나온 상단바) ──
+// 붙은 칸은 문서를 밀어도 자리가 그대로라, 브라우저가 그 안 초점을 「가려졌다」(scroll-padding 띠 안 · 화면 밖)고 보면 헛되이 문서를 민다.
+// 재는 값은 길마다 스크롤이 멈춘 뒤(t.settledScroll — 웹킷 · 파이어폭스는 초점 스크롤을 다음 그림 틀에 함 · 부드러운 굴림이면 여러 틀)
+const USER_WAYS = ["누름", "초점 + Enter", "Tab"]
+/** 사용자 메뉴 단추에 닿는 길 — 누름은 크로미움 locator.click · 파이어폭스 · 웹킷은 좌표 누름(두 엔진의 Playwright 누름은 요소가 아니라 상자로
+ *  스크롤해 scroll-margin을 보지 않는다 — 웹킷 4 · 파이어폭스 가운데로 374를 잼 2026-12-08. 사람의 누름은 화면 안 단추를 스크롤하지 않음 — 세 엔진 0) */
+async function reachUser(t, way) {
+  const btn = t.page.locator(AF.user)
+  if (way === "누름") {
+    if (t.engine === "chromium") return btn.click()
+    const b = await t.box(AF.user)
+    return t.page.mouse.click(b.x + b.w / 2, b.y + b.h / 2)
+  }
+  if (way === "초점 + Enter") {
+    await btn.focus()
+    return t.page.keyboard.press("Enter")
+  }
+  // Tab — 옆 막대에서 바로 앞 요소에 (스크롤 없이) 초점을 둔 뒤
+  await btn.evaluate((el) => {
+    const all = [
+      ...el
+        .closest('[data-slot="side-nav"]')
+        .querySelectorAll("a[href], button:not([disabled])"),
+    ]
+    all[all.indexOf(el) - 1].focus({ preventScroll: true })
+  })
+  return t.page.keyboard.press("Tab")
+}
+/** 문서를 y에 바로(instant — 앱이 부드러운 굴림을 켜도 · LATE_SCROLL) 두고 멈출 때까지. 돌려주는 값은 멈춘 자리 */
+async function scrollAt(t, y) {
+  await t.page.evaluate(
+    (v) => window.scrollTo({ top: v, behavior: "instant" }),
+    y
+  )
+  await t.scrolledTo(null)
+  return (await t.settledScroll()).top
+}
+/** 문서를 at에 두고 길 셋으로 사용자 메뉴 단추에 닿아도 문서 스크롤이 그대로 */
+async function userStill(t, at, label) {
+  for (const way of USER_WAYS) {
+    const y0 = await scrollAt(t, at)
+    await reachUser(t, way)
+    if (way === "Tab") await focusIs(t, "admin-user", `${label} Tab 초점`)
+    else {
+      await t.page.locator(MENU).waitFor()
+      await settle(t)
+    }
+    const y1 = (await t.settledScroll()).top
+    t.eq(y1, y0, `${label} ${way} — 문서 스크롤 그대로`)
+    if (way === "Tab") await t.page.locator(AF.user).blur()
+    else {
+      await t.page.keyboard.press("Escape")
+      await menuClosed(t)
+    }
+  }
+}
+/** 옆 막대 · 사용자 단추 · 화면 높이(잰 값) */
+const sideGeo = (t) =>
+  t.page.evaluate((sel) => {
+    const s = document.querySelector(".kui-admin-side").getBoundingClientRect()
+    const b = document.querySelector(sel).getBoundingClientRect()
+    return {
+      top: s.top,
+      bottom: s.bottom,
+      btn: b.bottom,
+      vh: innerHeight,
+      band:
+        parseFloat(
+          document.documentElement.style.getPropertyValue("--kui-top-h")
+        ) || 0,
+    }
+  }, AF.user)
+
+const adminBand = {
+  slug: "admin-frame",
+  path: "/screens/admin/orders",
+  tests: {
+    "admin-frame 결함 F7 ⓐ 틀 위 흐름 속 띠(견본 검토 막대 → --kui-top-h) — 1280×720 첫 화면에서 옆 막대 = 띠 아래 ~ 화면 아래(사용자 메뉴 단추가 화면 안) · 띠를 반 · 다 내려도 막대 아래 끝 = 화면 아래 · 첫 화면에서 단추에 누름 · 초점 + Enter · Tab으로 닿아도 문서 그대로":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 720 })
+        await t.open()
+        // 검토 막대는 붙은 뒤 효과에서 높이를 적는다 — 적기 전에 재면 띠 없는 쪽을 잰다(늦은 드러냄 · LATE_REVEAL)
+        await t.page.waitForFunction(() => {
+          const bar = document.querySelector("[data-review-top]")
+          const v =
+            parseFloat(
+              document.documentElement.style.getPropertyValue("--kui-top-h")
+            ) || 0
+          return bar && bar.offsetHeight > 0 && v >= bar.offsetHeight - 0.5
+        })
+        await hydrated(t, AF.user)
+        await scrollAt(t, 0)
+        const g = await sideGeo(t)
+        t.ok(g.band > 0, `띠 ${g.band}`)
+        t.near(g.top, g.band, 0.5, "막대 위 = 띠 아래")
+        t.near(g.bottom, g.vh, 0.5, "막대 아래 끝 = 화면 아래")
+        t.ok(g.btn <= g.vh, `단추 아래 끝 ${g.btn} ≤ 화면 ${g.vh}`)
+        for (const y of [Math.round(g.band / 2), g.band]) {
+          await scrollAt(t, y)
+          const h = await sideGeo(t)
+          t.near(h.bottom, h.vh, 0.5, `${y} 내림 — 막대 아래 끝 = 화면 아래`)
+          t.near(h.top, Math.max(0, g.band - y), 0.5, `${y} 내림 — 막대 위`)
+        }
+        await userStill(t, 0, "첫 화면")
       },
   },
 }
@@ -2011,6 +2166,7 @@ export default [
   siteSlots,
   adminFrame,
   adminSlots,
+  adminBand,
   plainFrame,
   listPage,
   detailPage,

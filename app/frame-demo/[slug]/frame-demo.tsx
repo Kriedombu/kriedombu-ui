@@ -104,9 +104,10 @@ function AppBar() {
   )
 }
 
-/** 아래 고정 막대 — bar는 담기 막대 하나, two는 앱 막대 위에 저장 막대 */
+/** 아래 고정 막대 — bar는 담기 막대 하나, two는 앱 막대 위에 저장 막대, app은 앱 막대 하나 */
 function Bottom({ q }: { q: FrameQuery }) {
   if (!q.bottom) return null
+  if (q.bottom === "app") return <AppBar />
   if (q.bottom === "bar")
     return (
       <StickyBar data-testid="bar" summaryLabel="고른 상품" summaryValue="3개">
@@ -252,14 +253,20 @@ function siteAccount() {
   }
 }
 
-/** 길게 — 내리면 위 띠가 사라지고 머리글이 붙는지(G1-6) */
-function LongBody() {
+/** 길게 — 내리면 위 띠가 사라지고 머리글이 붙는지(G1-6) · 어드민은 문서가 내려가는 쪽(결함 F7 — 붙은 옆 막대 · 상단바 안 초점) */
+function LongBody({
+  title = "웹 셸 틀",
+  count = 8,
+}: {
+  title?: string
+  count?: number
+}) {
   return (
     <OverviewPage
       width="full"
-      header={{ title: "웹 셸 틀", description: "본문을 길게 둔 견본입니다" }}
+      header={{ title, description: "본문을 길게 둔 견본입니다" }}
     >
-      {Array.from({ length: 8 }, (_, i) => (
+      {Array.from({ length: count }, (_, i) => (
         <Panel
           key={i}
           title={`판 ${i + 1}`}
@@ -384,6 +391,8 @@ export function FrameDemo({
           >
             {q.body === "list-detail" ? (
               <ListDetail />
+            ) : q.shell === "long" ? (
+              <LongBody title="어드민 셸 틀" count={16} />
             ) : (
               <Body title="어드민 셸 틀" />
             )}

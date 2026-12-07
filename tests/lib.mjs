@@ -54,6 +54,7 @@ export const WAIT_MS = Number(process.env.WAIT_TIMEOUT_MS ?? 30_000)
  * - RO_SYNC=1: 크기 감시 콜백이 관찰 중인 크기를 그 자리에서 바꾸면 console.error(injectLate). 콜백 안에서 배치를 바꾸는 부품이 빨강
  * - LATE_RENDER=ms: MessageChannel 일감(React의 다시 그림)을 ms 늦게(injectLate). 폭을 바꾸고 몇 ms 뒤 읽는 꼴이 빨강
  * - LATE_ANIM=ms: 뜨는 판 · 풍선 · 창의 들어오고 나가는 움직임을 ms로 늘림(injectLate). 보임만 기다리고 axe로 대비를 잰 꼴이 빨강(check:test-waits ㉖)
+ * - LATE_SCROLL=1: 문서 스크롤을 부드럽게(injectLate). 초점 · 누름 바로 뒤 scrollY를 한 번 읽는 꼴이 늦게 끝나는 스크롤을 놓침(결함 F7)
  */
 export const launchOpts = (engine) => ({
   ...(process.env.SLOWMO ? { slowMo: Number(process.env.SLOWMO) } : {}),
@@ -137,6 +138,18 @@ export const injectLate = async (ctx) => {
       if (document.head) put()
       else addEventListener("DOMContentLoaded", put)
     }, anim)
+  // LATE_SCROLL=1: 문서 스크롤을 부드럽게(html scroll-behavior: smooth) — 초점 · 누름이 건 문서 스크롤이 여러 그림 틀에 걸쳐 늦게 끝남(앱이 부드러운 굴림을 켠 꼴).
+  // 누름 · 초점 바로 뒤 scrollY를 한 번 읽는 꼴은 굴림이 시작도 안 한 값을 읽어 놓친다 — 멈춘 뒤(t.settledScroll) 읽는 시험이 옛 꼴(결함 F7 되돌림)에서 빨강이어야 한다(2026-12-08)
+  if (process.env.LATE_SCROLL)
+    await ctx.addInitScript(() => {
+      const put = () => {
+        const st = document.createElement("style")
+        st.textContent = "html { scroll-behavior: smooth !important; }"
+        document.head.append(st)
+      }
+      if (document.head) put()
+      else addEventListener("DOMContentLoaded", put)
+    })
   // LATE_RENDER=ms: MessageChannel 일감(React 스케줄러가 상태 바뀜을 그리는 일감)을 ms 늦게 — 느린 기계에서 ResizeObserver가 건 다시 그림이 늦음.
   // 모든 MessageChannel을 같은 만큼 늦춰 일감 차례는 그대로. 「폭을 바꾸고 몇 ms 뒤 읽기」가 빨강(2026-12-04 스팀덱 screen-7 상태 warn)
   const render = Number(process.env.LATE_RENDER ?? 0)

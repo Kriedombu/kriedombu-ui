@@ -8,7 +8,7 @@
 // 결정 161 G2(B — 자료형): 아래 자리 사용자 메뉴는 자료(user.items — 웹 SiteFrame account와 같은 형 · Polaris TopBar.UserMenu) · 접힘은 SideNav와 같은 이름의
 // 평평한 셋(defaultIsRail · isRail · onRailChange — Carbon · Atlassian · ProLayout) · 지금 위치는 current 통과(안 주면 NavLocation 자동).
 // 접힘 저장(쿠키)은 앱 몫 — 서버 레이아웃이 읽어 defaultIsRail로, onRailChange에서 적는다(Atlassian 「persisted state … onCollapse」 · 명세 81)
-import { useRef, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode, type RefObject } from "react"
 
 import { Button } from "../button/Button.tsx"
 import { ThemeMenu } from "../button/ThemeMenu.tsx"
@@ -120,6 +120,32 @@ function AdminUser({ user }: { user: AdminFrameUser }) {
   )
 }
 
+/** 옆 막대에 내린 만큼(--_scrolled)을 적는다 — 틀 위 띠(--kui-top-h)가 보이는 동안 막대를 그만큼 줄이는 데 쓴다(결함 F7 · templates.css).
+ *  화면 높이를 넘는 띠는 없으니 화면 높이에서 멈춘다(더 내려도 다시 적지 않음) */
+function useScrolled(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let last = -1
+    const write = () => {
+      const v = Math.round(
+        Math.min(Math.max(window.scrollY, 0), window.innerHeight)
+      )
+      if (v === last) return
+      last = v
+      el.style.setProperty("--_scrolled", `${v}px`)
+    }
+    write()
+    window.addEventListener("scroll", write, { passive: true })
+    window.addEventListener("resize", write)
+    return () => {
+      window.removeEventListener("scroll", write)
+      window.removeEventListener("resize", write)
+      el.style.removeProperty("--_scrolled")
+    }
+  }, [ref])
+}
+
 /** 어드민 셸 틀 */
 export function AdminFrame({
   brand,
@@ -134,6 +160,8 @@ export function AdminFrame({
   ...rest
 }: AdminFrameProps) {
   const { name, logo, ...brandRest } = brand
+  const sideRef = useRef<HTMLDivElement>(null)
+  useScrolled(sideRef)
   return (
     <Shell {...domProps(rest)}>
       <SideNavRoot
@@ -154,7 +182,7 @@ export function AdminFrame({
         footer={user ? <AdminUser user={user} /> : undefined}
       >
         <div className="kui-admin-frame">
-          <div className="kui-admin-side">
+          <div ref={sideRef} className="kui-admin-side">
             <SideNav />
           </div>
           <div className="kui-admin-body">

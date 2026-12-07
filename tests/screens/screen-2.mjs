@@ -289,11 +289,26 @@ export default {
     "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 줄 수 10 · 25 · 50":
       async (t) => {
         await begin(t)
+        // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 옆 막대가 검토 막대 88만큼
+        // 문서를 늘린 헛 스크롤 덕에 표가 258에 있었을 뿐 표 맨 위로 옮김을 재지 않았다 — 결함 F7 고침 2026-12-08)
+        await t.page.setViewportSize({ width: 1280, height: 500 })
         await t.open({ state: "many" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
         // 끝까지 내리고 스크롤이 멈춘 뒤에 누른다(screen-1과 같은 도구 — 어드민 셸에는 줄어드는 머리글이 없어 스크롤만 본다)
         await t.scrolledTo(
           await t.page.evaluate(() => document.body.scrollHeight)
+        )
+        t.ok(
+          await t.page.evaluate(
+            () =>
+              document
+                .querySelector('[data-slot="list-panel"] table')
+                .getBoundingClientRect().top <
+              parseFloat(
+                getComputedStyle(document.documentElement).scrollPaddingTop
+              )
+          ),
+          "누르기 전 표 맨 위가 화면 위 여백보다 위(옮김을 잼)"
         )
         await hydrated(t, '[data-slot="pagination"] a')
         await t.page
