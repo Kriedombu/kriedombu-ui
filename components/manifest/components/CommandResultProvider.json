@@ -46,7 +46,7 @@
     {
       "id": "command-result-provider--1",
       "name": "쓰는 법",
-      "snippet": "import { CommandResultProvider, CommandResultSlot, useCommandResult } from \"kriedombu-ui\"\n\n<CommandResultProvider>\n  <CommandResultSlot />\n  {list}\n</CommandResultProvider>\nconst show = useCommandResult()\nshow({ kind: \"success\", title: \"반품을 요청했습니다\" })"
+      "snippet": "import { CommandResultProvider, CommandResultSlot, useCommandResult } from \"kriedombu-ui\"\n\n<CommandResultProvider>\n  <CommandResultSlot />\n  {list}\n</CommandResultProvider>\nconst show = useCommandResult()\nshow({ kind: \"success\", title: \"반품을 요청했습니다\" })\n// 다시 해도 소용없는 실패 — 시스템이 「화면 새로고침」 단추를 그림 · retry와 함께 두지 않음\nshow({ kind: \"error\", title: \"신청할 수 없습니다\", reload: true })"
     },
     {
       "id": "command-result-provider--2",

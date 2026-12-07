@@ -7,17 +7,14 @@ import {
   CommandResultSlot,
   StatusLine,
   useCommandResult,
-  useCopy,
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
 function Commands() {
   const show = useCommandResult()
-  const copy = useCopy()
   const [tries, setTries] = useState(0)
   const [rows, setRows] = useState(["OR-1", "OR-2"])
-  const [refreshed, setRefreshed] = useState(0)
   const retry = () =>
     new Promise<void>((done) => {
       setTries((n) => n + 1)
@@ -70,15 +67,7 @@ function Commands() {
               kind: "error",
               title: "다른 사람이 먼저 바꿨습니다",
               text: "화면을 새로 열어 확인해 주십시오.",
-              action: (
-                <Button
-                  variant="outline"
-                  data-testid="refresh"
-                  onPress={() => setRefreshed((n) => n + 1)}
-                >
-                  {copy.command.refresh}
-                </Button>
-              ),
+              reload: true,
             })
           }
         >
@@ -117,7 +106,6 @@ function Commands() {
           비우기
         </Button>
         <output data-testid="tries">{tries}</output>
-        <output data-testid="refreshed">{refreshed}</output>
       </div>
       <ul className="demo-col">
         {rows.map((r) => (

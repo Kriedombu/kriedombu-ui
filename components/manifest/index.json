@@ -294,7 +294,7 @@
       "id": "back-button",
       "name": "BackButton",
       "import": "import { BackButton } from \"kriedombu-ui\"",
-      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
       "layer": "원자",
       "manifest": "dist/manifest/components/BackButton.json"
     },
@@ -1322,11 +1322,19 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/Rail.json"
     },
+    "reload-button": {
+      "id": "reload-button",
+      "name": "ReloadButton",
+      "import": "import { ReloadButton } from \"kriedombu-ui\"",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ReloadButton.json"
+    },
     "retry-button": {
       "id": "retry-button",
       "name": "RetryButton",
       "import": "import { RetryButton } from \"kriedombu-ui\"",
-      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
       "layer": "원자",
       "manifest": "dist/manifest/components/RetryButton.json"
     },

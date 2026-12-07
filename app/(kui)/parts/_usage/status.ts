@@ -89,7 +89,9 @@ notify.success("장바구니에 담았습니다")`,
   {list}
 </CommandResultProvider>
 const show = useCommandResult()
-show({ kind: "success", title: "반품을 요청했습니다" })`,
+show({ kind: "success", title: "반품을 요청했습니다" })
+// 다시 해도 소용없는 실패 — 시스템이 「화면 새로고침」 단추를 그림 · retry와 함께 두지 않음
+show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
   },
   "empty-state": {
     when: "없을 때 무엇이 없고 무엇을 하면 되는지 — 처음 · 조건에 맞는 것 없음 · 로그인 필요",

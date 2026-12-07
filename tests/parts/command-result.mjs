@@ -193,16 +193,64 @@ export default [
           .catch(() => {})
         t.eq(await text(t), "다시 처리했습니다", "새 결과")
       },
-      "retry가 없으면 다시 시도 없음 · 새로고침은 action으로": async (t) => {
-        await t.open()
-        await t.$("@stale").click()
-        const all = await t.page
-          .locator('[data-testid="slot"] button')
-          .allInnerTexts()
-        t.eq(all, ["화면 새로고침"], "단추")
-        await t.$("@refresh").click()
-        t.eq(await t.$("@refreshed").textContent(), "1", "한 번")
-      },
+      "reload: true(G11) — 시스템이 그린 「화면 새로고침」 하나(sm · 다시 시도 없음 · 자리 이름 command-reload) · 누르면 질의 · 조각 그대로 문서째 다시 엶":
+        async (t) => {
+          await t.open({ k: "1" })
+          await t.page.evaluate(() => {
+            history.replaceState(null, "", "#g11")
+            window.__kept = 1
+          })
+          const url = () =>
+            t.page.evaluate(
+              () => location.pathname + location.search + location.hash
+            )
+          const before = await url()
+          t.ok(
+            /[?&]k=1(&|#)/.test(before) && before.endsWith("#g11"),
+            `연 주소 ${before}`
+          )
+          await t.$("@stale").click()
+          const all = await t.page
+            .locator('[data-testid="slot"] button')
+            .allInnerTexts()
+          t.eq(
+            all.map((s) => s.trim()),
+            ["화면 새로고침"],
+            "단추"
+          )
+          const b = t.$('[data-testid="slot"] [data-slot="command-reload"]')
+          t.eq(await b.getAttribute("data-size"), "sm", "sm")
+          t.eq(
+            await t
+              .$('[data-testid="slot"] [data-slot="reload-button"]')
+              .count(),
+            0,
+            "제 이름으로 덮지 않음"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="slot"]')
+              .getByRole("button", { name: "화면 새로고침" })
+              .count(),
+            1,
+            "역할과 이름"
+          )
+          await Promise.all([t.page.waitForEvent("load"), b.click()])
+          await t.hydrated()
+          t.eq(await url(), before, "주소 그대로")
+          t.eq(
+            await t.page.evaluate(() => window.__kept ?? null),
+            null,
+            "문서째(이 문서의 값이 사라짐)"
+          )
+          t.eq(
+            await t.page
+              .locator('[data-testid="slot"] [data-slot="alert"]')
+              .count(),
+            0,
+            "결과 자리가 빔"
+          )
+        },
       "잇따라 둘 — 뒤의 것 하나만": async (t) => {
         await t.open()
         await t.$("@two").click()

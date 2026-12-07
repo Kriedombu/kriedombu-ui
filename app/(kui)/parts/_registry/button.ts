@@ -77,8 +77,8 @@ export const BUTTON: Part[] = [
   {
     no: "9",
     slug: "back-button",
-    name: "BackButton · RetryButton",
-    title: "뒤로 · 다시 시도",
+    name: "BackButton · RetryButton · ReloadButton",
+    title: "뒤로 · 다시 시도 · 새로고침",
     group,
     layer: "원자",
     load: () => import("../_demos/back-button"),

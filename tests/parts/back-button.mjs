@@ -1,4 +1,6 @@
-// 9 BackButton · RetryButton — 명세 10의 시험 줄 · UC-9
+// 9 BackButton · RetryButton · ReloadButton — 명세 10의 시험 줄 · UC-9 · 결정 161 G11(화면 새로고침)
+import { SZ } from "../lib.mjs"
+
 const path = (t) => {
   const u = new URL(t.page.url())
   return u.pathname + u.search
@@ -69,6 +71,37 @@ const freed = (t) =>
   )
 const log = (t) => t.page.evaluate(() => window.__log)
 const pressed = (t) => t.page.evaluate(() => window.__at)
+/** 쪽의 주소(질의 · 조각) · 기록 수 · 문서를 연 시각 · 이 문서에만 있는 값 */
+const doc = (t) =>
+  t.page.evaluate(() => ({
+    url: location.pathname + location.search + location.hash,
+    n: history.length,
+    origin: performance.timeOrigin,
+    kept: window.__kept ?? null,
+  }))
+/**
+ * 화면 새로고침(G11) — 질의를 붙여 열고 조각을 바꿔 끼운 뒤(기록은 그대로) press로 누르고, 다시 열린 문서를 본다.
+ * 문서째인지는 이 문서에만 둔 값(__kept)이 사라지고 문서를 연 시각(performance.timeOrigin)이 늦어진 것으로 잰다
+ */
+const reloadsBy = async (t, what, press) => {
+  await t.open({ from: "list", k: "1" })
+  await t.page.evaluate(() => {
+    history.replaceState(null, "", "#g11")
+    window.__kept = 1
+  })
+  const a = await doc(t)
+  t.ok(
+    /[?&]k=1(&|#)/.test(a.url) && a.url.endsWith("#g11"),
+    `${what} 연 주소 ${a.url}`
+  )
+  await Promise.all([t.page.waitForEvent("load"), press()])
+  await t.hydrated()
+  const b = await doc(t)
+  t.eq(b.url, a.url, `${what} 주소 그대로(질의 · 조각)`)
+  t.eq(b.n, a.n, `${what} 기록 그대로`)
+  t.eq(b.kept, null, `${what} 클라이언트 상태 새로(문서째)`)
+  t.ok(b.origin > a.origin, `${what} 문서를 연 시각이 늦어짐`)
+}
 /** 앞 화면이 있는 채로 연다 */
 const openFrom = async (t) => {
   // 붙기 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
@@ -408,6 +441,63 @@ export default {
         },
         { context: { reducedMotion: "reduce" } }
       ),
+    "화면 새로고침(G11) — 누르면 지금 주소의 문서를 다시 엶 · 질의 · 조각 · 기록 그대로":
+      async (t) => {
+        await reloadsBy(t, "누름", () => t.$("@reload").click())
+        await reloadsBy(t, "sm 누름", () => t.$("@reload-sm").click())
+      },
+    "화면 새로고침(G11) — 키보드 Enter · Space로도 같음": async (t) => {
+      for (const key of ["Enter", "Space"])
+        await reloadsBy(t, key, async () => {
+          await t.$("@reload").focus()
+          await t.page.keyboard.press(key)
+        })
+    },
+    "화면 새로고침(G11) — 단추(링크 아님) · 접근성 이름 「화면 새로고침」 · 테두리 꼴 · md는 다시 시도와 같은 높이 · sm은 --kui-c-h-sm(세 밀도)":
+      async (t) => {
+        for (const d of ["compact", "regular", "roomy"]) {
+          await t.open({ density: d })
+          for (const id of ["reload", "reload-sm"]) {
+            t.eq(
+              await t
+                .$(`@${id}`)
+                .evaluate((e) => [
+                  e.tagName,
+                  e.getAttribute("type"),
+                  e.hasAttribute("href"),
+                  e.dataset.slot,
+                ]),
+              ["BUTTON", "button", false, "reload-button"],
+              `${d} ${id} 요소`
+            )
+            t.ok(
+              /button "화면 새로고침"/.test(await t.aria(`@${id}`)),
+              `${d} ${id} 역할과 이름`
+            )
+            t.eq(
+              await t.css(`@${id}`, "background-color"),
+              await t.token(`@${id}`, "surface"),
+              `${d} ${id} 테두리 꼴`
+            )
+          }
+          t.eq(
+            (await t.rect("@reload")).h,
+            (await t.rect("@retry")).h,
+            `${d} md 높이`
+          )
+          t.near(
+            (await t.rect("@reload-sm")).h,
+            SZ[d]["c-h-sm"],
+            0.5,
+            `${d} sm 높이`
+          )
+        }
+        t.eq(
+          await t.page.getByRole("button", { name: "화면 새로고침" }).count(),
+          2,
+          "두 단추 모두 이름으로 찾음"
+        )
+      },
     "긴 글 — 360 · 320 넘침 0 · 밀도마다 높이": async (t) => {
       for (const w of [360, 320]) {
         await t.page.setViewportSize({ width: w, height: 800 })

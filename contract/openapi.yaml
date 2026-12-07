@@ -161,6 +161,7 @@ x-kui:
         - "RadarChart"
         - "RadioGroup"
         - "Rail"
+        - "ReloadButton"
         - "RetryButton"
         - "Row"
         - "RowMenu"
@@ -475,6 +476,7 @@ x-kui:
         - "RadioGroupProps"
         - "Radius"
         - "RailProps"
+        - "ReloadButtonProps"
         - "RequiredMark"
         - "ResolvedMode"
         - "RetryButtonProps"
@@ -3017,6 +3019,14 @@ x-kui:
         hasControls: { type: "boolean", required: false, default: "true" }
         hasDots: { type: "boolean", required: false, default: "true" }
         children: { type: "ReactNode", required: true }
+    ReloadButton:
+      entry: "."
+      source: "components/button/ReloadButton.tsx"
+      props: "ReloadButtonProps"
+      passthrough: ["aria-*", "data-*"]
+      attributes:
+        id: { type: "string", required: false }
+        size: { type: "\"md\" | \"sm\"", required: false, default: "\"md\"" }
     RetryButton:
       entry: "."
       source: "components/button/RetryButton.tsx"

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { BackButton, RetryButton } from "kriedombu-ui"
+import { BackButton, ReloadButton, RetryButton } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
 
@@ -103,6 +103,16 @@ export default function BackButtonDemo() {
             }}
           />
           <output data-testid="throw-runs">{thrown}</output>
+        </div>
+      </Section>
+      <Section
+        id="reload"
+        title="화면 새로고침"
+        note="지금 주소(질의 · 조각 그대로)의 문서를 다시 엶 — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에. 글 · 테두리 꼴 · 하는 일은 시스템이 정하고 크기만 고름 — md · sm(결과 창)"
+      >
+        <div className="demo-row">
+          <ReloadButton data-testid="reload" />
+          <ReloadButton size="sm" data-testid="reload-sm" />
         </div>
       </Section>
       <Section id="long" title="긴 글">
