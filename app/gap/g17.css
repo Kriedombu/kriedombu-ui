@@ -1,0 +1,47 @@
+/* 빈틈 G17 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — 본문 칸 따라옴 후보를 흉내 낸다. 부품 모양이 아니다(판정 뒤 틀에 넣으며 걷는다)
+   이름은 .demo-gap-g17-*만. 따라옴 문턱은 반반 두 칸과 같은 부모 760(templates.css asideSticky half와 같음) · 낮은 화면(높이 480 아래)은 풂(WCAG C34) */
+
+.demo-gap-g17-follow {
+  --demo-g17-gap: var(--kui-sec);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-sec);
+  min-width: 0;
+}
+.demo-gap-g17-follow[data-top="0"] {
+  --demo-g17-gap: 0px;
+}
+/* 나 · 가(틀 흉내) — 머리글 + 위 틈 · 길이 재기(data-on은 잣대 안일 때만) */
+@media (min-height: 480px) {
+  @container kui (min-width: 760px) {
+    .demo-gap-g17-follow[data-kind="frame"][data-on] {
+      position: sticky;
+      top: calc(var(--kui-header-h) + var(--demo-g17-gap));
+    }
+  }
+}
+/* 견본 지금(now) — product-view.tsx 「@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)」 그대로: 위 틈 없음 · 길이 재기 · 낮은 화면 풀기 없음 */
+@container kui (min-width: 760px) {
+  .demo-gap-g17-follow[data-kind="now"] {
+    position: sticky;
+    top: var(--kui-header-h);
+  }
+}
+
+.demo-gap-g17-title {
+  margin: 0;
+  font-size: var(--kui-t);
+  line-height: var(--kui-t-lh);
+  font-weight: var(--kui-weight-title);
+  overflow-wrap: anywhere;
+}
+.demo-gap-g17-sub,
+.demo-gap-g17-p {
+  margin: 0;
+}
+.demo-gap-g17-sub {
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

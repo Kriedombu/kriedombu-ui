@@ -1,0 +1,61 @@
+/* 빈틈 G20 판정 쪽(액션플랜-빈틈G15-G27 ③)의 이음 — 2 : 1 칸 후보를 흉내 낸다. 부품 모양이 아니다(판정 뒤 걷는다)
+   이름은 .demo-gap-g20-*만. 칸은 94 Split 칸과 같은 쌓기(세로 · 사이 --kui-k) · 칸 사이 --sec(Split aside · 어드민 옛 손 격자와 같음) */
+
+.demo-gap-g20-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-space-2);
+  min-width: 0;
+}
+.demo-gap-g20-size {
+  margin: 0;
+  font-size: var(--kui-x);
+  line-height: var(--kui-x-lh);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.demo-gap-g20-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--kui-sec);
+  min-width: 0;
+}
+.demo-gap-g20-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-k);
+  min-width: 0;
+}
+/* 나 2fr 1fr · 다 셋 나눔 + 칸 span 2 — 문턱 부모 800(G20-2 가) */
+@container kui (min-width: 800px) {
+  .demo-gap-g20-grid[data-cand="na"][data-at="800"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .demo-gap-g20-grid[data-cand="da"][data-at="800"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .demo-gap-g20-grid[data-cand="da"][data-at="800"] > [data-span] {
+    grid-column: span 2;
+  }
+}
+/* 문턱 부모 1024(G20-2 나) */
+@container kui (min-width: 1024px) {
+  .demo-gap-g20-grid[data-cand="na"][data-at="1024"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .demo-gap-g20-grid[data-cand="da"][data-at="1024"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .demo-gap-g20-grid[data-cand="da"][data-at="1024"] > [data-span] {
+    grid-column: span 2;
+  }
+}
+/* 어드민 옛 손 격자 — 화면 폭 1024(lg)부터 grid-cols-3 + col-span-2 */
+@media (min-width: 1024px) {
+  .demo-gap-g20-grid[data-cand="old"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .demo-gap-g20-grid[data-cand="old"] > [data-span] {
+    grid-column: span 2;
+  }
+}
