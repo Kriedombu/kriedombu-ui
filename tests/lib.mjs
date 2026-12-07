@@ -734,7 +734,9 @@ export function guardPage(page) {
         () => true,
         () => false
       )
-      if (already)
+      // 탐침도 1ms를 기다리므로 그 사이 진짜 이동(누른 뒤 늦게 온 사건)이 탐침을 풀 수 있다 — 이동 수가 그대로일 때만 빈 기다림.
+      // Playwright 클라이언트는 주 틀 이동을 framenavigated(세는 곳)로 먼저 내보낸 뒤 기다림을 푼다(꼴: 누른 뒤 사건이 늦게 와 거짓 빨강 1/1470 · 2026-12-08)
+      if (already && page.__kuiNav === page.__kuiBase)
         throw new Fail(
           `waitForURL(${String(url)}) — 쪽을 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 재지 않는다(바뀐 값을 고르는 식으로)`
         )

@@ -155,6 +155,12 @@ export default function TextLinkDemo() {
             전체 보기
           </TextLink>
         </div>
+        {/* 세로 flex 칸 — 링크가 칸 폭으로 늘어도 글은 시작 쪽(결함 F10) */}
+        <div className="flex flex-col gap-1" data-testid="alone-col">
+          <TextLink data-testid="alone-stretch" href="#all" isStandalone>
+            견본 항목 05
+          </TextLink>
+        </div>
       </Section>
       <Section id="long" title="긴 글">
         <p>

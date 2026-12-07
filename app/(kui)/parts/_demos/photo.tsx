@@ -252,6 +252,19 @@ export default function PhotoDemo() {
               cover={{ title: KO60, sub: EN60 }}
             />
           </div>
+          {/* 가로 칸 — 글은 짧은 변(높이)을 따라 줄어 네 줄이 칸 안(결함 F11) */}
+          <div style={W(320)}>
+            <Photo
+              data-testid="tone-wide"
+              src={null}
+              alt=""
+              ratio="16:9"
+              placeholder="tone"
+              seed="item-04"
+              cover={{ title: KO60, sub: EN60 }}
+            />
+          </div>
+          {/* 짧은 변 120 아래 — 글을 감추고 색 · 위 선만(결함 F11) */}
           <div style={W(64)}>
             <Photo
               data-testid="tone-64"

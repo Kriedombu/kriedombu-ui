@@ -196,6 +196,20 @@ export default {
         "혼자는 예외 아님"
       )
     },
+    "혼자 선 링크가 세로 flex 칸에서 늘어도 글은 시작 쪽(결함 F10)": async (
+      t
+    ) => {
+      await t.open()
+      const [col, text] = await t.$("@alone-stretch").evaluate((el) => {
+        const r = document.createRange()
+        r.selectNodeContents(el)
+        return [
+          el.parentElement.getBoundingClientRect().left,
+          r.getBoundingClientRect().left,
+        ]
+      })
+      t.ok(Math.abs(text - col) <= 1, `글 시작 ${text} · 칸 시작 ${col}`)
+    },
     "tone inherit — 둘레 글색": async (t) => {
       await t.open()
       t.eq(

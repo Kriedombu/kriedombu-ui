@@ -154,6 +154,25 @@ const linkCard = {
         "꺾쇠"
       )
     },
+    "긴 제목은 두 줄에서 말줄임 · 링크 이름은 전체 글(결함 F12)": async (t) => {
+      await t.open()
+      for (const w of [1280, 360]) {
+        await t.page.setViewportSize({ width: w, height: 800 })
+        const [h, lh, full] = await t
+          .$("@long")
+          .locator(".kui-link-card-title")
+          .evaluate((el) => [
+            el.getBoundingClientRect().height,
+            parseFloat(getComputedStyle(el).lineHeight),
+            el.textContent,
+          ])
+        t.ok(h <= lh * 2 + 1, `${w} 높이 ${h} · 줄 ${lh}`)
+        t.ok(
+          (await t.aria("@long")).includes(full.trim()),
+          `${w} 링크 이름에 제목 전체`
+        )
+      }
+    },
     "UC-49-05 · 06 · 07 할 일 surface + sel-border · 끝남 press + muted + 체크와 글 — 라이트 · 다크":
       async (t) => {
         for (const mode of ["light", "dark"]) {

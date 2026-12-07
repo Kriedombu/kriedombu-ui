@@ -130,23 +130,31 @@
     --_tone: var(--placeholder-6);
     --_tone-fg: var(--placeholder-6-foreground);
   }
-  /* 표지 글 — 칸 폭에 비례(cqw · 웹 보일러플레이트 CoverPlaceholder 값): 여백 9 · 사이 4 · 선 30 × 1.5 · 제목 10(줄 1.3 · 네 줄) · 보조 7(한 줄).
-     위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리) */
+  /* 표지 글 — 칸의 짧은 변에 비례(cqmin · 웹 보일러플레이트 CoverPlaceholder 값): 여백 9 · 사이 4 · 선 30 × 1.5 · 제목 10(줄 1.3 · 네 줄) · 보조 7(한 줄).
+     위 선 · 제목은 위, 보조 글은 아래 끝(보조 글이 없어도 한 줄 자리). 세로 칸(2:3 · 3:4 · 1:1)은 짧은 변 = 폭이라 옛 cqw 값 그대로,
+     가로 칸(4:3 · 16:9)은 높이에 맞춰 줄어 네 줄이 칸 안에 남는다. 짧은 변이 120 아래(제목 12px 아래)면 글을 감추고 색 · 선만 —
+     작은 썸네일에서 읽히지 않는 글이 잘리지 않게(결함 F11 · 웹 D12 /kit/placeholder 16:9 · d-l3 56px 썸네일). 이름은 Photo의 alt가 진다(글은 장식) */
   .kui-cover {
     position: absolute;
     inset: 0;
+    container: kui-cover / size;
+  }
+  .kui-cover-in {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 4cqw;
-    padding: 9cqw;
+    gap: 4cqmin;
+    height: 100%;
+    padding: 9cqmin;
+    overflow: hidden;
     text-align: start;
   }
   .kui-cover-rule {
     display: block;
     flex: none;
-    width: 30cqw;
-    height: 1.5cqw;
+    width: 30cqmin;
+    height: 1.5cqmin;
     background: currentColor;
   }
   .kui-cover-title {
@@ -154,7 +162,7 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
     overflow: hidden;
-    font-size: 10cqw;
+    font-size: 10cqmin;
     line-height: 1.3;
     font-weight: var(--kui-weight-title);
     overflow-wrap: anywhere;
@@ -163,10 +171,16 @@
     display: block;
     min-height: 1lh;
     overflow: hidden;
-    font-size: 7cqw;
+    font-size: 7cqmin;
     line-height: 1.3;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+  @container kui-cover (width < 120px) or (height < 120px) {
+    .kui-cover-title,
+    .kui-cover-sub {
+      display: none;
+    }
   }
   /* 89 줄무늬 사진 자리(D9) — 135° 줄 14 · 틈 14(웹 보일러플레이트 PhotoPlaceholder). 색은 역할: 줄 surface-tertiary · 바탕 틀의 surface-secondary */
   .kui-photo-fallback[data-placeholder="stripes"] {

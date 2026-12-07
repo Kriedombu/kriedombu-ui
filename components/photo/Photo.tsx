@@ -91,9 +91,11 @@ export function PhotoFill({
         >
           {cover && (
             <span className="kui-cover">
-              <span className="kui-cover-rule" />
-              <span className="kui-cover-title">{cover.title}</span>
-              <span className="kui-cover-sub">{cover.sub}</span>
+              <span className="kui-cover-in">
+                <span className="kui-cover-rule" />
+                <span className="kui-cover-title">{cover.title}</span>
+                <span className="kui-cover-sub">{cover.sub}</span>
+              </span>
             </span>
           )}
         </span>

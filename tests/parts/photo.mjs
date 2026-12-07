@@ -307,11 +307,11 @@ export default [
             "구역 밖은 라이트"
           )
         },
-      "UC-89-15 표지 글 — 칸 안 · 크기는 칸 폭 비례 · 제목 네 줄 · 보조 글 한 줄 · 보조 글이 없어도 제목 자리 같음(D9)":
+      "UC-89-15 표지 글 — 칸 안 · 크기는 칸의 짧은 변 비례 · 제목 네 줄 · 보조 글 한 줄 · 보조 글이 없어도 제목 자리 같음 · 짧은 변 120 아래는 글 감춤(D9 · 결함 F11)":
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
-            for (const id of ["tone-1", "tone-long", "tone-64"]) {
+            for (const id of ["tone-1", "tone-long", "tone-wide"]) {
               const box = await t.rect(`@${id}`)
               for (const part of ["rule", "title", "sub"]) {
                 const r = await t.rect(
@@ -332,11 +332,33 @@ export default [
                     "font-size"
                   )
                 ),
-                box.w * 0.1,
+                Math.min(box.w, box.h) * 0.1,
                 0.05,
-                `${density} ${id} 제목 크기 = 폭 10%`
+                `${density} ${id} 제목 크기 = 짧은 변 10%`
               )
             }
+            // 가로 칸 — 긴 제목 네 줄 · 보조 글까지 칸 안(위 칸 안 검사) · 작은 칸은 글 없이 색 · 선(결함 F11)
+            const wide = '[data-testid="tone-wide"] .kui-cover-title'
+            t.ok(
+              (await t.rect(wide)).h >
+                parseFloat(await t.css(wide, "line-height")) * 3.5,
+              `${density} 가로 칸 긴 제목도 네 줄`
+            )
+            for (const part of ["title", "sub"])
+              t.eq(
+                await t.css(
+                  `[data-testid="tone-64"] .kui-cover-${part}`,
+                  "display"
+                ),
+                "none",
+                `${density} 64 칸 ${part} 감춤`
+              )
+            const rule = await t.rect('[data-testid="tone-64"] .kui-cover-rule')
+            const small = await t.rect("@tone-64")
+            t.ok(
+              rule.w > 0 && rule.right <= small.right + 0.5,
+              `${density} 64 칸 위 선은 남음`
+            )
             const title = '[data-testid="tone-long"] .kui-cover-title'
             const lh = parseFloat(await t.css(title, "line-height"))
             t.ok(

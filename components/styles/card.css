@@ -355,11 +355,18 @@
     gap: var(--kui-k);
     min-width: 0;
   }
+  /* 제목은 두 줄에서 말줄임 — 상품 카드 이름(.kui-product-name)과 같은 줄 수(결함 F12 · 웹 D12 긴 제목이 여섯 줄로 카드를 늘임).
+     접는 것은 보이는 글만 — 접근 이름은 카드 링크 전체 글 그대로 */
   .kui-link-card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
     min-width: 0;
     font-size: var(--kui-s);
     line-height: var(--kui-s-lh);
     font-weight: var(--kui-weight-strong);
+    overflow-wrap: anywhere;
   }
   .kui-link-card-chevron {
     flex: none;
