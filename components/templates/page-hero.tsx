@@ -6,6 +6,8 @@
 //   (안의 단추 줄이 글 칸 폭으로 바뀜 — 부모 480 아래 꽉 참). 표시 단계 문턱은 띠 폭(kui-hero 1024)으로 잰다
 // 표지 글(eyebrow — 결정 162 G22 · docs/빈틈-G15-G27-판정.md G22-1 … 3): 닫힌 글 자료 · h1 밖 위(페이지 제목은 핵심 문장 그대로) · --kui-x 흐린 색 · 제목과 사이 4
 //   (결정 161 G6-3 Banner eyebrow와 같은 값 — Primer Hero.Label muted · GOV.UK caption)
+// 설명(결정 162 G26 · 같은 판정 파일 G26-1 … 3): --kui-s 흐린 글(GOV.UK body-l) · [표지 글 · 제목] ↔ 설명 사이 --kui-space-5 24(Primer Brand Hero) · 히어로만
+//   (PageHead size="display" 설명은 --kui-x 그대로)
 import { Fragment, useId } from "react"
 
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
@@ -40,23 +42,25 @@ export function HeroBand({ hero }: { hero: PageHero }) {
           <Container size="full">
             <div className="kui-hero-stack">
               <div className="kui-hero-copy">
-                {eyebrow && (
-                  <span className="kui-hero-eyebrow" data-slot="page-eyebrow">
-                    {eyebrow}
-                  </span>
-                )}
-                <h1
-                  id={titleId}
-                  className="kui-hero-title kui-display-hero"
-                  data-slot="page-title"
-                >
-                  {lines.map((line, i) => (
-                    <Fragment key={i}>
-                      {i > 0 && <br />}
-                      {line}
-                    </Fragment>
-                  ))}
-                </h1>
+                <div className="kui-hero-head">
+                  {eyebrow && (
+                    <span className="kui-hero-eyebrow" data-slot="page-eyebrow">
+                      {eyebrow}
+                    </span>
+                  )}
+                  <h1
+                    id={titleId}
+                    className="kui-hero-title kui-display-hero"
+                    data-slot="page-title"
+                  >
+                    {lines.map((line, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && <br />}
+                        {line}
+                      </Fragment>
+                    ))}
+                  </h1>
+                </div>
                 {text != null && <p className="kui-hero-sub">{text}</p>}
               </div>
               {acts.length > 0 && (

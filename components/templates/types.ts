@@ -53,7 +53,7 @@ export type PageHero = DomProps & {
   eyebrow?: string
   /** 쪽의 h1 — 줄을 나눠 보이려면 줄마다 하나(넓은 폭 · 좁은 폭 모두 그 자리에서 줄바꿈) */
   title: string | readonly string[]
-  /** 제목 아래 설명 */
+  /** 제목 아래 설명 — 틀이 --kui-s 흐린 글 · 제목과 사이 24로 그린다(결정 162 G26 · 히어로만) */
   text?: string
   /** 채운 단추 하나(Primer Hero primaryAction) — 행동 줄 맨 앞 */
   primaryAction?: HeroAction

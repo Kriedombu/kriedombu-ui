@@ -84,12 +84,19 @@
     gap: var(--kui-card-p);
     min-width: 0;
   }
+  /* 글 묶음 — [표지 글 · 제목] ↔ 설명 사이 --kui-space-5(24 — 결정 162 G26-2 · Primer Brand Hero) */
   .kui-hero-copy {
+    display: grid;
+    gap: var(--kui-space-5);
+    min-width: 0;
+  }
+  /* 표지 글 + 제목 — 사이 --kui-space-1(4 — G22-3) */
+  .kui-hero-head {
     display: grid;
     gap: var(--kui-space-1);
     min-width: 0;
   }
-  /* 표지 글(결정 162 G22-2 · 3) — h1 밖 위 · --kui-x 흐린 색 · 제목과 사이 --kui-space-1(4 — .kui-hero-copy 사이). 91 Banner eyebrow와 같은 값(G6-3) */
+  /* 표지 글(결정 162 G22-2 · 3) — h1 밖 위 · --kui-x 흐린 색 · 제목과 사이 --kui-space-1(4 — .kui-hero-head 사이). 91 Banner eyebrow와 같은 값(G6-3) */
   .kui-hero-eyebrow {
     min-width: 0;
     font-size: var(--kui-x);
@@ -103,11 +110,12 @@
     min-width: 0;
     color: var(--foreground);
   }
-  /* 설명 — 머리 설명 줄(83 .kui-page-sub)과 같은 값(표시 머리 PageHead size="display"도 같은 설명 글) */
+  /* 설명 — --kui-s 흐린 글(결정 162 G26-1 나 · GOV.UK body-l — 촘촘 16 · 보통 18 · 넉넉 20). 히어로만 — 머리 설명 줄(83 .kui-page-sub)과
+     표시 머리(PageHead size="display")의 설명은 --kui-x 그대로(G26-3) */
   .kui-hero-sub {
     margin: 0;
-    font-size: var(--kui-x);
-    line-height: var(--kui-x-lh);
+    font-size: var(--kui-s);
+    line-height: var(--kui-s-lh);
     color: var(--muted);
     word-break: keep-all;
     overflow-wrap: anywhere;

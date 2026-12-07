@@ -65,7 +65,7 @@ export default function OverviewPageDemo() {
       <Section
         id="hero"
         title="첫 화면 띠(hero) — 글 60 : 그림 40 · 그림은 띠 오른쪽 끝까지 · 띠 760 아래는 그림이 글 아래 16:9"
-        note="머리(header) 대신 틀 맨 위 화면 폭 띠(결정 161 G4) — 바탕 accent-soft · 위아래 64 · 제목 표시 단계(띠 1024 아래 35/40 · 위 60/60) · 제목 위 표지 글(eyebrow — 결정 162 G22). 앱은 글 · 주소 · 그림 주소만"
+        note="머리(header) 대신 틀 맨 위 화면 폭 띠(결정 161 G4) — 바탕 accent-soft · 위아래 64 · 제목 표시 단계(띠 1024 아래 35/40 · 위 60/60) · 제목 위 표지 글(eyebrow — 결정 162 G22) · 설명은 --kui-s 흐린 글로 제목 아래 24(G26). 앱은 글 · 주소 · 그림 주소만"
       >
         <OverviewPage
           data-testid="op-hero"

@@ -2081,6 +2081,61 @@ const overviewPage = {
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
+    "overview-page 첫 화면 띠 설명(hero.text · 결정 162 G26-1 · 2 · 3) — --kui-s 흐린 글 · 제목과 사이 24(표지 글 있음 · 없음) · 설명 ↔ 행동 줄 사이는 그대로 · 밀도마다 16 · 18 · 20(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          for (const id of ["hero", "hero-text"]) {
+            const a = await section(t, id).evaluate((sec) => {
+              const R = (e) => e.getBoundingClientRect()
+              const cs = (e) => getComputedStyle(e)
+              const h1 = sec.querySelector("h1")
+              const sub = sec.querySelector(".kui-hero-sub")
+              const acts = sec.querySelector('[data-slot="page-actions"]')
+              const probe = document.createElement("i")
+              probe.style.cssText =
+                "position:absolute;font-size:var(--kui-s);line-height:var(--kui-s-lh);color:var(--muted)"
+              sub.parentElement.append(probe)
+              const s = [
+                cs(probe).fontSize,
+                cs(probe).lineHeight,
+                cs(probe).color,
+              ]
+              probe.style.cssText = "position:absolute;width:var(--kui-card-p)"
+              const cardP = parseFloat(cs(probe).width)
+              probe.remove()
+              return {
+                font: [cs(sub).fontSize, cs(sub).lineHeight, cs(sub).color],
+                s,
+                gap: R(sub).top - R(h1).bottom,
+                toActs: R(acts).top - R(sub).bottom,
+                cardP,
+              }
+            })
+            t.eq(a.font, a.s, `${width} ${id} 설명 --kui-s 흐린 글(G26-1)`)
+            t.near(a.gap, 24, 0.5, `${width} ${id} 제목과 사이 24(G26-2)`)
+            t.near(
+              a.toActs,
+              a.cardP,
+              0.5,
+              `${width} ${id} 설명 ↔ 행동 줄 사이 그대로(--kui-card-p)`
+            )
+          }
+        }
+        // 밀도마다 --kui-s 값(촘촘 16 · 보통 18 · 넉넉 20 — G26-1 나)
+        const sizes = await section(t, "hero").evaluate((sec) => {
+          const sub = sec.querySelector(".kui-hero-sub")
+          const out = []
+          for (const d of ["compact", "regular", "roomy"]) {
+            sub.closest(".kui-hero").setAttribute("data-density", d)
+            out.push(getComputedStyle(sub).fontSize)
+          }
+          sub.closest(".kui-hero").removeAttribute("data-density")
+          return out
+        })
+        t.eq(sizes, ["16px", "18px", "20px"], "밀도마다 16 · 18 · 20")
+      },
     "overview-page 띠 머리(header.band · 결정 161 G4-1 · 5 · 7) — 띠 위아래 --sec · 제목 · 상위 링크 = 본문 시작선 · 링크는 둘레 글 색(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
