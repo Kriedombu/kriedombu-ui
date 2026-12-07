@@ -84,7 +84,7 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "header",
         of: "ListPage",
-        note: "제목 · 설명 · 건수(meta) — 글 자료",
+        note: '제목 · 설명 · 건수(meta) — 글 자료 · 큰 제목은 size: "display"(표시 단계)',
       },
       {
         name: "primaryAction",

@@ -11,6 +11,7 @@ import {
   CRITERIA_REFS,
   DENSITY_NAMES,
   DENSITY_ROWS,
+  DISPLAY_STEPS,
   INSTALL,
   LAYER_SAMPLES,
   MOTION_ROWS,
@@ -390,6 +391,16 @@ export default {
           ).join(" · "),
         ]),
         "글 단계"
+      )
+      // 표시 단계(결정 161 G5) — 밀도와 상관없는 한 값
+      const display = await cells('[data-testid="display-steps"]')
+      t.eq(
+        display.map(([k, , text]) => [k, text.split(" — ")[0]]),
+        DISPLAY_STEPS.map((s) => [
+          `display-${s.step}`,
+          `${s.step} · ${v(TOKENS.display[`display-${s.step}`])}/${v(TOKENS.display[`display-${s.step}-lh`])} · 자간 ${v(TOKENS.display[`display-${s.step}-ls`])}`,
+        ]),
+        "표시 단계"
       )
       const rad = await cells('[data-testid="radius"]')
       t.eq(

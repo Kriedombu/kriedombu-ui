@@ -36,6 +36,10 @@ export const cases = [
   <FocusPage key="ok3" layout="split" aside={{ label: "소개", children: "x" }}>
     x
   </FocusPage>,
+  // 큰 제목(표시 단계 — 결정 161 G5)은 머리 자료의 size 열거형으로
+  <ListPage key="ok4" header={{ title: "항목 목록", size: "display" }}>
+    x
+  </ListPage>,
 
   // @ts-expect-error 주 행동은 단추 자료 — kui Button 요소도 받지 않음(틀이 그린다)
   <ListPage key="1" primaryAction={<button />}>
@@ -113,6 +117,10 @@ export const cases = [
   >
     x
   </SiteFrame>,
+  // @ts-expect-error 제목 크기는 page · display 열거형만 — 표시 단계 이름(hero · 9)이나 숫자는 받지 않음(닫힌 꼴 — 결정 161 G5)
+  <ListPage key="18" header={{ title: "t", size: "hero" }}>
+    x
+  </ListPage>,
   // @ts-expect-error 셸 없는 틀도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x

@@ -5,6 +5,7 @@ import type { ReactNode } from "react"
 
 import type { DomProps } from "../core/dom-props.ts"
 import type { StatusTone } from "../status/StatusBadge.tsx"
+import type { PageHeadSize } from "../text/PageHead.tsx"
 
 /** 페이지 폭 — page 1200 · wide 880 · full 없음(Container 크기 · 좌우 --gut 안) */
 export type PageWidth = "page" | "wide" | "full"
@@ -22,6 +23,8 @@ export type PageHeader = {
   isHidden?: boolean
   /** 설명 한 줄 */
   description?: string
+  /** 제목 크기 — 기본 page(밀도의 제목 크기). display는 표시 단계(큰 제목 — 목록 가운데 제목 · 큰 절 제목 · 결정 161 G5) */
+  size?: PageHeadSize
   /** 번호 · 날짜 · 건수(숫자 폭 고정) */
   meta?: string
   /** 제목 옆 상태 표시 */

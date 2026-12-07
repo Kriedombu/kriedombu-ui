@@ -25,7 +25,7 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 설명 · 건수(meta) — 글 자료"
+      "description": "제목 · 설명 · 건수(meta) — 글 자료 · 큰 제목은 size: \"display\"(표시 단계)"
     },
     "primaryAction": {
       "required": false,

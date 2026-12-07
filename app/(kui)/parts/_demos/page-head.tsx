@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react"
 import {
   Button,
+  Container,
   PageHead,
   SectionHead,
   StatusBadge,
@@ -55,6 +56,29 @@ export default function PageHeadDemo() {
           title="옛 back 이름"
           back={{ href: "/parts/page-head?from=old", label: "목록" }}
         />
+      </Section>
+      <Section
+        id="display"
+        title="큰 제목(size display) — 표시 단계 · kui 칸 1024 위 35/40 · 아래 28/36"
+        note="밀도와 상관없이 같은 크기 · 굵기 700 · Radix 자간(결정 161 G5). 이 페이지 본문이 kui 컨테이너라 넓은 화면은 35, 아래 상자(칸 600)는 한 단계 내린 28"
+      >
+        <PageHead
+          data-testid="display"
+          size="display"
+          title="카테고리별로 찾아보세요"
+          parentLink={{ href: "/parts/page-head?from=home", label: "홈" }}
+          description="필요한 항목을 고르면 바로 신청할 수 있습니다"
+        />
+        <div className="demo-box" style={{ width: 600, maxWidth: "100%" }}>
+          <Container data-testid="display-box">
+            <PageHead
+              data-testid="display-narrow"
+              level={2}
+              size="display"
+              title="항목 목록"
+            />
+          </Container>
+        </div>
       </Section>
       <Section id="narrow" title="부모 479 · 480 · 481">
         <div className="demo-scroll" data-scroll-x="">

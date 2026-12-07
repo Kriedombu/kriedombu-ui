@@ -137,6 +137,51 @@
     max-width: 100%;
   }
 
+  /* 표시 단계(결정 161 · 빈틈 G5) — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
+     kui 칸 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 문턱마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
+     닫힌 꼴: 히어로 제목 · 배너 표지 글 = .kui-display-hero(8 → 9) · PageHead size="display" = .kui-display-head(7 → 8)만 쓴다.
+     앱은 이 클래스 · --kui-display-*를 부르지 않는다(린트 no-raw-font-size · kriedombu-ui check 「다」 · 「사」). kui 칸 밖이면 내린 단계 그대로 */
+  .kui-display-hero,
+  .kui-display-head {
+    font-weight: var(--kui-weight-title);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-display-hero {
+    font-size: var(--kui-display-8);
+    line-height: var(--kui-display-8-lh);
+    letter-spacing: var(--kui-display-8-ls);
+  }
+  .kui-display-head {
+    font-size: var(--kui-display-7);
+    line-height: var(--kui-display-7-lh);
+    letter-spacing: var(--kui-display-7-ls);
+  }
+  /* 표시 머리의 상위 링크 아래 — 위 .kui-page-parent와 같은 셈(링크 잉크 → 제목 잉크)을 표시 단계 줄의 반 여백으로 */
+  .kui-page-head[data-size="display"] > .kui-page-parent {
+    padding-block-end: calc(
+      var(--kui-space-3) - (var(--kui-display-7-lh) - var(--kui-display-7)) / 2
+    );
+  }
+  @container kui (min-width: 1024px) {
+    .kui-display-hero {
+      font-size: var(--kui-display-9);
+      line-height: var(--kui-display-9-lh);
+      letter-spacing: var(--kui-display-9-ls);
+    }
+    .kui-display-head {
+      font-size: var(--kui-display-8);
+      line-height: var(--kui-display-8-lh);
+      letter-spacing: var(--kui-display-8-ls);
+    }
+    .kui-page-head[data-size="display"] > .kui-page-parent {
+      padding-block-end: calc(
+        var(--kui-space-3) - (var(--kui-display-8-lh) - var(--kui-display-8)) /
+          2
+      );
+    }
+  }
+
   /* 84 금액 — 금액 md --b · lg --t 700, 이름표와 보조는 --x 흐린 글, 사이 8 */
   .kui-price {
     display: flex;

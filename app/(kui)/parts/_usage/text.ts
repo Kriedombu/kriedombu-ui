@@ -12,8 +12,16 @@ export const TEXT: Record<string, Usage> = {
         of: "PageHead",
         note: "{ href, label } — 제목 위 자기 줄 상위 화면 링크(현재 위치가 없는 웹 셸만 · 옛 back)",
       },
-      { name: "badge", of: "PageHead", note: "제목 옆 상태" },
-      { name: "actions", of: "PageHead", note: "오른쪽 동작" },
+      {
+        name: "size",
+        of: "PageHead",
+        note: "page(기본 · 밀도의 제목 크기) · display(표시 단계 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)",
+      },
+      {
+        name: "actions",
+        of: "PageHead",
+        note: "오른쪽 동작 · 제목 옆 상태는 badge",
+      },
       { name: "action", of: "SectionHead", note: "섹션 제목 오른쪽 동작" },
     ],
     code: `import { Button, PageHead, StatusBadge } from "kriedombu-ui"

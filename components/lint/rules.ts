@@ -9,6 +9,7 @@ import type { Rule } from "eslint"
 import {
   CONTROL_TAGS,
   DATE_REPLACES,
+  DISPLAY_REPLACES,
   ESCAPE,
   FONT_SIZE_REPLACES,
   NAMED_COLORS,
@@ -22,6 +23,7 @@ import {
   TEMPLATE_GUIDE,
   WIDTH_REPLACES,
   arbitraryWidthOf,
+  displayStepOf,
   offThemeClass,
   rawFontSizeOf,
   replacementOf,
@@ -363,11 +365,13 @@ const noArbitraryWidth = tokenRule(
 
 const noRawFontSize = tokenRule(
   "no-raw-font-size",
-  "날 글자 크기 class(text-sm · text-[13px] …)를 쓰지 않는다 — 시스템의 글 크기로",
+  "날 글자 크기 class(text-sm · text-[13px] …)와 표시 단계(--kui-display-*)를 앱이 쓰지 않는다 — 시스템의 글 크기로",
   (tok) => {
     const u = rawFontSizeOf(tok)
-    return u
-      ? `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
+    if (u)
+      return `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
+    return displayStepOf(tok)
+      ? `표시 단계 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
       : null
   }
 )

@@ -91,6 +91,7 @@ export function HeadSlot({
   return (
     <PageHead
       title={header.title}
+      size={header.size}
       description={header.description}
       meta={header.meta}
       parentLink={header.parentLink}

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs"
 
 import {
   DENSITIES,
+  DISPLAY,
   EASE,
   FIXED,
   MOTION,
@@ -12,6 +13,14 @@ import {
 } from "../components/tokens/source.mjs"
 
 const px = (v) => `${v}px`
+// 표시 단계의 자간 px — 크기 × em(소수 넷째 자리에서 반올림 · 떠도는 소수 자릿수를 지움)
+const trackPx = ([size, , em]) => Math.round(size * em * 1e4) / 1e4
+const displayDecl = Object.entries(DISPLAY)
+  .map(
+    ([n, v]) =>
+      `    --kui-display-${n}: ${px(v[0])};\n    --kui-display-${n}-lh: ${px(v[1])};\n    --kui-display-${n}-ls: ${px(trackPx(v))};`
+  )
+  .join("\n")
 const decl = (o, i) =>
   Object.entries(o)
     .map(([k, v]) => `    --kui-${k}: ${px(v[i])};`)
@@ -23,6 +32,7 @@ ${Object.entries(FIXED)
   .map(([k, [v, t]]) => `    --kui-${k}: ${t === "px" ? px(v) : v};`)
   .join("\n")}
 ${SPACE.map((v, i) => `    --kui-space-${i + 1}: ${px(v)};`).join("\n")}
+${displayDecl}
 ${Object.entries(MOTION)
   .map(([k, v]) => `    --kui-motion-${k}: ${v}ms;`)
   .join("\n")}
@@ -62,6 +72,14 @@ const json = {
   radius: {},
   fixed: {},
   space: Object.fromEntries(SPACE.map((v, i) => [`space-${i + 1}`, dim(v)])),
+  // 표시 단계 — 밀도와 상관없는 고정 값(Radix 7 · 8 · 9). 쓰는 곳은 패키지의 히어로 자리 · 배너 표지 글 · PageHead size="display"뿐
+  display: Object.fromEntries(
+    Object.entries(DISPLAY).flatMap(([n, v]) => [
+      [`display-${n}`, dim(v[0])],
+      [`display-${n}-lh`, dim(v[1])],
+      [`display-${n}-ls`, dim(trackPx(v))],
+    ])
+  ),
   motion: {
     ...Object.fromEntries(
       Object.entries(MOTION).map(([k, v]) => [

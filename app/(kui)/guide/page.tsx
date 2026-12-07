@@ -26,6 +26,8 @@ import { PARTS } from "../parts/registry"
 import {
   CRITERIA_REFS,
   DENSITY_NAMES,
+  DISPLAY_NOTE,
+  DISPLAY_STEPS,
   DENSITY_ROWS,
   DEPRECATE,
   EASE_ROWS,
@@ -66,6 +68,7 @@ const T = tokens as unknown as {
   density: Record<string, Record<string, Dim>>
   radius: Record<string, Record<string, Record<string, Dim>>>
   space: Record<string, Dim>
+  display: Record<string, Dim>
   motion: Record<string, Leaf>
 }
 const px = (d: Dim | undefined) =>
@@ -256,6 +259,23 @@ export default function GuidePage() {
               ))}
             </tbody>
           </table>
+
+          <h3 className={H3}>표시 단계</h3>
+          <p className="m-0 text-sm">{DISPLAY_NOTE}</p>
+          <ul
+            className="m-0 grid list-none gap-1 p-0 text-sm"
+            data-testid="display-steps"
+          >
+            {DISPLAY_STEPS.map((d) => (
+              <li
+                key={d.step}
+                data-token={`display-${d.step}`}
+                className="tabular-nums"
+              >
+                {`${d.step} · ${px(T.display[`display-${d.step}`])}/${px(T.display[`display-${d.step}-lh`])} · 자간 ${px(T.display[`display-${d.step}-ls`])} — ${d.label}`}
+              </li>
+            ))}
+          </ul>
 
           <h3 className={H3}>간격</h3>
           <ul

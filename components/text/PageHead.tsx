@@ -11,10 +11,15 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type TitleLevel = 1 | 2 | 3 | 4 | 5 | 6
 
+/** 제목 크기 — page(밀도의 --kui-t) · display(표시 단계 — 결정 161 G5: kui 칸 1024 아래 28/36 · 위 35/40 · 밀도와 상관없음) */
+export type PageHeadSize = "page" | "display"
+
 export type PageHeadProps = DomProps & {
   title: string
-  /** 제목 요소(크기는 그대로) */
+  /** 제목 요소(크기는 size가 정함) */
   level?: TitleLevel
+  /** 제목 크기 — 기본 page(--kui-t). display는 큰 절 제목 · 목록 가운데 제목(Radix 7 → 8 · 굵기 700) — 표시 단계는 이 값 · 히어로 자리 · 배너 표지 글로만 쓴다 */
+  size?: PageHeadSize
   /** 제목 위 작은 글 */
   overline?: ReactNode
   /** 제목 옆 — 둘 이상이면 앱이 이름표를 붙인다 */
@@ -36,6 +41,7 @@ export type PageHeadProps = DomProps & {
 export function PageHead({
   title,
   level = 1,
+  size = "page",
   overline,
   badge,
   originalName,
@@ -48,8 +54,13 @@ export function PageHead({
 }: PageHeadProps) {
   const H = `h${level}` as const
   const parent = parentLink ?? back
+  const display = size === "display"
   return (
-    <div {...domProps(rest, "page-head")} className="kui-page-head">
+    <div
+      {...domProps(rest, "page-head")}
+      className="kui-page-head"
+      data-size={display ? "display" : undefined}
+    >
       {parent && (
         <div
           className="kui-page-parent"
@@ -62,7 +73,13 @@ export function PageHead({
       <div className="kui-page-text">
         {overline != null && <p className="kui-page-overline">{overline}</p>}
         <div className="kui-page-line">
-          <H className="kui-page-title">{title}</H>
+          <H
+            className={
+              display ? "kui-page-title kui-display-head" : "kui-page-title"
+            }
+          >
+            {title}
+          </H>
           {badge != null && <span className="kui-page-badge">{badge}</span>}
         </div>
         {originalName && (

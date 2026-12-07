@@ -22,6 +22,7 @@ import { test } from "node:test"
 
 import { ESLint } from "eslint"
 
+import { findOverrides } from "../components/lint/overrides.ts"
 import { RUNTIME_DATE_PATHS } from "../components/lint/rules.ts"
 import { appServer } from "../bin/check.mjs"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
@@ -62,6 +63,14 @@ const CASES = [
   ["no-arbitrary-width", `<div className="max-w-[480px]" />`],
   ["no-raw-font-size", `<p className="text-sm">x</p>`],
   ["no-raw-font-size", `<p className="text-[13px]">x</p>`],
+  // 표시 단계(결정 161 G5 — 닫힌 꼴): 토큰을 class · style 글로 부르거나 패키지 클래스를 빌림
+  ["no-raw-font-size", `<p className="text-(length:--kui-display-9)">x</p>`],
+  [
+    "no-raw-font-size",
+    `<p className="text-[length:var(--kui-display-8)]">x</p>`,
+  ],
+  ["no-raw-font-size", `<p style={{ fontSize: "var(--kui-display-8)" }}>x</p>`],
+  ["no-raw-font-size", `<h2 className="md:kui-display-hero">x</h2>`],
   ["no-hand-surface", `<div className="rounded-lg border p-4">x</div>`],
   [
     "no-hand-surface",
@@ -274,6 +283,52 @@ export default function P() {
     m.handSurface.count >= 3 && m.offTheme.count >= 5,
     JSON.stringify(m.offTheme)
   )
+})
+
+test("④ 사. 표시 단계 토큰(결정 161 G5) — 앱 CSS · 코드 글자가 부르면 1 · 주석 · 다른 토큰 0 · 이유 있는 탈출은 넘김", () => {
+  const data = { slots: new Set(), hero: new Set(), roles: new Set() }
+  const kinds = (files) =>
+    findOverrides(files, data).bad.map(
+      (b) => `${b.kind} ${b.file}:${b.line} ${b.text}`
+    )
+  assert.deepEqual(
+    kinds([
+      {
+        file: "app/hero.css",
+        text: "/* --kui-display-9는 주석 */\n.hero {\n  font-size: var(--kui-display-9);\n  line-height: var(--kui-t-lh);\n}\n",
+      },
+    ]),
+    ["사. 표시 단계를 씀 app/hero.css:3 --kui-display-9"]
+  )
+  assert.deepEqual(
+    kinds([
+      {
+        file: "app/p.tsx",
+        text: 'export const P = () => <p className="text-(length:--kui-display-8)">x</p>\n',
+      },
+    ]),
+    ["사. 표시 단계를 씀 app/p.tsx:1 --kui-display-8"]
+  )
+  assert.deepEqual(
+    kinds([
+      {
+        file: "app/ok.css",
+        text: ".a {\n  font-size: var(--kui-t);\n  --kui-displayed: 1;\n}\n",
+      },
+    ]),
+    []
+  )
+  const esc = findOverrides(
+    [
+      {
+        file: "app/esc.css",
+        text: ".b {\n  /* kui-allow overrides: 인쇄용 표지 */\n  font-size: var(--kui-display-8);\n}\n",
+      },
+    ],
+    data
+  )
+  assert.equal(esc.bad.length, 0)
+  assert.equal(esc.allowed.length, 1)
 })
 
 const run = (args, { input = "", env = {} } = {}) =>

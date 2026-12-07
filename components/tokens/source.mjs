@@ -56,6 +56,16 @@ export const RADIUS = {
 // 간격 단계 — 밀도와 상관없는 고정 단계. 값은 Radix Themes 3.2.1 `--space-1..9`(배율 100%) = S0에서 승인한 「간격」(research/s0/토큰.json)
 //   부품 CSS의 단계 안 숫자는 이 토큰으로 쓴다(05 「사람이 정한 것」 간격 토큰 2026-11-27). 단계 밖 값은 check:token-values 허용 목록(자리마다 견본 근거)
 export const SPACE = [4, 8, 12, 16, 24, 32, 40, 48, 64]
+// 표시 단계(결정 161 · 빈틈 G5) — --kui-t(Radix 5 · 6 · 7 — 밀도별)보다 큰 글. 밀도와 상관없는 고정 값(G5-6)
+//   값은 Radix Themes 3.2.1 글 단계 n의 --font-size-n · --heading-line-height-n · --letter-spacing-n 그대로(G5-2 · G5-7 · G5-9):
+//   단계 → [크기 px, 줄 높이 px, 자간 em]. 자간은 「크기 × em」을 px로 적는다(DTCG 2025.10 dimension은 px · rem뿐 — 크기가 고정이라 같은 값)
+//   7은 표시 머리(PageHead size="display")가 kui 칸 1024 아래에서 내려 쓰는 단계(G5-8). 쓰는 곳은 닫혀 있다(G5-1) — text.css .kui-display-*만 부르고
+//   앱은 부르지 않는다(린트 no-raw-font-size · kriedombu-ui check 「사」)
+export const DISPLAY = {
+  7: [28, 36, -0.0075],
+  8: [35, 40, -0.01],
+  9: [60, 60, -0.025],
+}
 // 밀도와 상관없는 것 — 층은 기초-나머지 2, 폭은 기초 9, 움직임은 명세의 값
 export const FIXED = {
   "z-sticky": [30, "number"],

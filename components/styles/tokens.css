@@ -25,6 +25,15 @@
     --kui-space-7: 40px;
     --kui-space-8: 48px;
     --kui-space-9: 64px;
+    --kui-display-7: 28px;
+    --kui-display-7-lh: 36px;
+    --kui-display-7-ls: -0.21px;
+    --kui-display-8: 35px;
+    --kui-display-8-lh: 40px;
+    --kui-display-8-ls: -0.35px;
+    --kui-display-9: 60px;
+    --kui-display-9-lh: 60px;
+    --kui-display-9-ls: -1.5px;
     --kui-motion-fast-01: 100ms;
     --kui-motion-fast-02: 120ms;
     --kui-motion-moderate-01: 150ms;

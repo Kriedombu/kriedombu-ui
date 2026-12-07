@@ -99,6 +99,15 @@ export const TYPE_STEPS: readonly {
   { size: "x", lh: "x-lh", label: "보조" },
 ]
 
+/** ② 표시 단계 — 제목(t)보다 큰 글(결정 161 G5). 밀도와 상관없는 Radix 단계 고정 값 · 컨테이너 1024 아래에서 한 단계 내림 · 닫힌 꼴 */
+export const DISPLAY_NOTE =
+  "제목(t)보다 큰 글은 표시 단계 셋(Radix 7 · 8 · 9)뿐입니다. 밀도와 상관없이 같은 값이고, 컨테이너(Container 안) 폭 1024 아래에서 한 단계 내립니다(뷰포트 비례 크기 없음). 쓰는 곳은 히어로 제목 · 배너 표지 글 · 큰 제목(페이지 틀 header.size의 display — PageHead size)뿐이고, 앱은 토큰 · 클래스를 바로 부르지 않습니다(조립 린트 no-raw-font-size)."
+export const DISPLAY_STEPS: readonly { step: string; label: string }[] = [
+  { step: "9", label: "히어로 제목(넓은 칸)" },
+  { step: "8", label: "히어로 제목(좁은 칸) · 큰 제목(넓은 칸)" },
+  { step: "7", label: "큰 제목(좁은 칸)" },
+]
+
 /** ② 밀도 셋 — 밀도마다 달라지는 대표 크기 */
 export const DENSITY_ROWS: readonly { token: string; label: string }[] = [
   { token: "c-h", label: "버튼 높이" },
@@ -443,7 +452,7 @@ const full = mergeCopy(COPY)`,
     title: "12. 조립 린트 — kriedombu-ui/eslint(eslint.config.mjs 끝에)",
     kind: "js",
     lang: "js",
-    note: "앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 아홉: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).",
+    note: "앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 아홉: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x · 더 큰 표시 단계는 앱이 부르지 않고 페이지 틀 header.size의 display로) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).",
     code: `import { kuiLint } from "kriedombu-ui/eslint"
 
 const config = [...appConfig, ...kuiLint]

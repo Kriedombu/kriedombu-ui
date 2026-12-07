@@ -19,6 +19,7 @@ export {
   PageHead,
   SectionHead,
   type PageHeadProps,
+  type PageHeadSize,
   type SectionHeadProps,
   type TitleLevel,
 } from "./PageHead.tsx"

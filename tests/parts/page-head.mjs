@@ -86,6 +86,67 @@ export default {
         "크기"
       )
     },
+    "size display — 표시 단계(결정 161 G5): kui 칸 1024 위 35/40 · 자간 −0.35 · 아래 상자(칸 568) 28/36 · −0.21 · 굵기 700 · 밀도와 상관없음 · 링크 아래 = 8 + (12 − 반 여백)":
+      async (t) => {
+        for (const d of ["roomy", "regular", "compact"]) {
+          await t.open({ density: d })
+          const h = '[data-testid="display"] h1'
+          t.eq(await t.css(h, "font-size"), "35px", `${d} 넓음 크기`)
+          t.eq(await t.css(h, "line-height"), "40px", `${d} 넓음 줄`)
+          t.eq(await t.css(h, "letter-spacing"), "-0.35px", `${d} 넓음 자간`)
+          t.eq(await t.css(h, "font-weight"), "700", `${d} 굵기`)
+          const n = '[data-testid="display-narrow"] h2'
+          t.eq(await t.css(n, "font-size"), "28px", `${d} 좁은 칸 크기`)
+          t.eq(await t.css(n, "line-height"), "36px", `${d} 좁은 칸 줄`)
+          t.eq(await t.css(n, "letter-spacing"), "-0.21px", `${d} 좁은 칸 자간`)
+          // 머리 줄 사이 8 + (12 − 제목 줄 반 여백 (40 − 35) / 2) — 위 「다 있는 머리」와 같은 셈
+          const link = await t.rect(
+            '[data-testid="display"] [data-slot="page-parent"] a'
+          )
+          const text = await t.rect('[data-testid="display"] .kui-page-text')
+          t.near(text.y - link.bottom, 8 + 12 - 2.5, 0.5, `${d} 링크 아래`)
+        }
+        // 기본 크기(page)는 그대로 --t — 표시 단계는 size="display"에서만
+        t.eq(
+          await t.css('[data-testid="min"] h2', "font-size"),
+          "20px",
+          "compact 기본 크기"
+        )
+      },
+    "size display — 360에서 한 단계 내림(28/36) · 넘침 0": async (t) => {
+      await t.page.setViewportSize({ width: 360, height: 800 })
+      await t.open()
+      t.eq(
+        await t.css('[data-testid="display"] h1', "font-size"),
+        "28px",
+        "좁음"
+      )
+      t.eq(await t.overflow(), 0, "넘침")
+    },
+    "size display — 확대(WCAG 1.4.4): 1280에서 확대 200 · 300 · 400% 가운데 처음 크기의 두 배에 닿는 배율이 있음(문턱 내림이 확대를 막지 않음)":
+      async (t) => {
+        // 확대는 CSS 뷰포트를 줄인다(1280 ÷ 배율) — 그린 크기 = 잰 font-size × 배율(Roselli 「Responsive Type and Zoom」 · F94 시험 꼴)
+        await t.open()
+        const base = parseFloat(
+          await t.css('[data-testid="display"] h1', "font-size")
+        )
+        const seen = []
+        for (const z of [2, 3, 4]) {
+          await t.page.setViewportSize({
+            width: Math.round(1280 / z),
+            height: 900,
+          })
+          await t.open()
+          const fs = parseFloat(
+            await t.css('[data-testid="display"] h1', "font-size")
+          )
+          seen.push(`${z * 100}% ${fs}×${z}=${fs * z}`)
+        }
+        t.ok(
+          seen.some((x) => Number(x.split("=")[1]) >= base * 2),
+          `처음 ${base} · ${seen.join(" · ")}`
+        )
+      },
     "부모 479 · 480은 단추 셋이 한 줄 같은 폭 칸에 꽉 · 481은 글 길이": async (
       t
     ) => {

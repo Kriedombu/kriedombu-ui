@@ -430,6 +430,7 @@ x-kui:
         - "PageAction"
         - "PageBack"
         - "PageHeadProps"
+        - "PageHeadSize"
         - "PageHeadSlots"
         - "PageHeader"
         - "PageVar"
@@ -2691,6 +2692,7 @@ x-kui:
         id: { type: "string", required: false }
         title: { type: "string", required: true }
         level: { type: "TitleLevel", required: false, default: "1" }
+        size: { type: "PageHeadSize", required: false, default: "\"page\"" }
         overline: { type: "ReactNode", required: false }
         badge: { type: "ReactNode", required: false }
         originalName: { type: "{ text: string; lang: string }", required: false }
@@ -4059,6 +4061,16 @@ x-kui-tokens:
     - "--kui-space-7"
     - "--kui-space-8"
     - "--kui-space-9"
+  display:
+    - "--kui-display-7"
+    - "--kui-display-7-lh"
+    - "--kui-display-7-ls"
+    - "--kui-display-8"
+    - "--kui-display-8-lh"
+    - "--kui-display-8-ls"
+    - "--kui-display-9"
+    - "--kui-display-9-lh"
+    - "--kui-display-9-ls"
   motion:
     - "--kui-motion-fast-01"
     - "--kui-motion-fast-02"

@@ -115,6 +115,10 @@ export const SURFACE_REPLACES = {
 export const FONT_SIZE_REPLACES =
   "페이지 머리 PageHead · 절 머리 SectionHead · 긴 글 Prose — 그 밖의 글은 글 크기 단계 var(--kui-t) · var(--kui-s) · var(--kui-b) · var(--kui-x)(밀도마다 값이 바뀐다)"
 
+/** 표시 단계(--kui-t보다 큰 글 — 결정 161 G5) 대신 쓸 것 — 닫힌 꼴: 앱은 토큰 · 클래스를 부르지 않고 틀 자료로 고른다 */
+export const DISPLAY_REPLACES =
+  '큰 제목은 페이지 틀 header.size="display"(표시 단계 — kui 칸 1024 아래 28 · 위 35) · 히어로 · 배너는 그 틀 · 부품의 자리'
+
 /** 폭 대신 쓸 것 */
 export const WIDTH_REPLACES =
   "틀의 열거형(ListPage · DetailPage · FormPage · OverviewPage width · FocusPage · DocumentPage — D10 ④) · 배치 컴포넌트의 열거형 — Columns · Split · SplitPane · CardGrid · Stack · Row"
@@ -292,6 +296,13 @@ export function rawFontSizeOf(token: string): string | null {
   if (a && /^-?\d*\.?\d+(?:px|r?em|pt|vw|vh|%|ch|ex)$/.test(a[1])) return u
   const v = u.match(/^text-\(length:([^)]+)\)/)
   if (v && !/^--kui-/.test(v[1])) return u
+  return null
+}
+
+/** 표시 단계를 앱이 바로 부름 — --kui-display-* 토큰(클래스 · style 글 · 템플릿 글 어디든) · 패키지 클래스 kui-display-*. 닫힌 꼴(결정 161 G5-1)이라 쓰는 길은 틀 자료뿐 */
+export function displayStepOf(token: string): string | null {
+  if (/--kui-display-/.test(token)) return token
+  if (/^kui-display-/.test(utilityOf(token))) return token
   return null
 }
 
