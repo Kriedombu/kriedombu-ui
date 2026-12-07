@@ -175,20 +175,39 @@ export const CARD: Record<string, Usage> = {
 </SummaryPanel>`,
   },
   banner: {
-    when: "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
-    avoid: "본문 안 알림은 Alert",
+    when: 'block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 행동 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize="full"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)',
+    avoid:
+      "상태 알림 · 본문 안 알림은 Alert · 사이트 공지는 strip · 행동과 href를 함께(판 전체 링크 안에 버튼을 둘 수 없음) · 옆칸 회원 판은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 조립",
     props: [
       { name: "variant", of: "Banner", note: "block(기본) · strip" },
       { name: "aria-label", of: "Banner", note: "strip의 이름(필수)" },
       {
         name: "title",
         of: "Banner",
-        note: "block의 제목 — href가 있으면 전체가 링크",
+        note: "block의 제목 — href가 있으면 전체가 링크 · 위 짧은 분류 글은 eyebrow(20자 안쪽)",
       },
-      { name: "text", of: "Banner", note: "strip의 한 줄 글" },
+      {
+        name: "actions",
+        of: "Banner",
+        note: "block 행동 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 판 · href와 함께 못 씀",
+      },
+      {
+        name: "media",
+        of: "Banner",
+        note: "block 끝 칸 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
+      },
     ],
     code: `import { Banner } from "kriedombu-ui"
 
-<Banner variant="strip" aria-label="점검 안내" text="12월 3일 새벽 2시-4시 점검이 있습니다" />`,
+<Banner
+  eyebrow="겨울 기획전"
+  title="겨울 신상품 최대 30% 할인"
+  description="12월 31일까지 기획전 상품을 할인된 가격에 주문할 수 있습니다."
+  actions={[
+    { label: "기획전 보기", href: "/sale" },
+    { label: "쿠폰 받기", href: "/coupon" },
+  ]}
+  media={{ alt: "", seed: "winter", cover: { title: "겨울 기획", sub: "12월" } }}
+/>`,
   },
 }

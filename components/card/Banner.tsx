@@ -1,35 +1,64 @@
 "use client"
 
-// 55 Banner — 배너 띠(block) · 얇은 안내 띠(strip)(명세 40의 55 · 05 40-18)
+// 55 Banner — 홍보 판(block) · 얇은 안내 띠(strip)(명세 40의 55 · 05 40-18 · 결정 161 빈틈 G6)
 // 원본: 대런 웹 components/site/demo-bar.tsx:20-83(띠) · components/home/home-sections.tsx:57-92(배너)
+// block 자료(G6 판정 — docs/빈틈-G-판정.md G6-1 … G6-12): 제목 위 표지 글(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
+//   행동 둘까지(primary + secondary — Polaris CalloutCard · MediaCard · Primer · Dawn) · 판 한 칸의 그림(끝 칸 글 3 : 그림 2 — Polaris MediaCard · Dawn split).
+//   행동과 판 전체 링크(href)는 형으로 함께 못 쓴다 — 판 전체가 <a>면 안에 단추를 둘 수 없다(HTML a 내용 모형 · MDN).
+//   바탕은 부품이 고른다: 행동이 있으면 옅은 판(--sel — 주 단추가 --action이라 같은 바탕에 묻힘 · G6-4), 없으면 --action. 판 밖으로 걸친 그림 · 최소 높이는 두지 않는다(G6-5 · G6-12)
 import { ExternalLink } from "lucide-react"
 import { useId, useRef, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
+import { ButtonGroup } from "../button/ButtonGroup.tsx"
+import { ButtonLink } from "../button/ButtonLink.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { usePageVar } from "../layout/page-vars.ts"
+import { Photo, type PhotoCover } from "../photo/Photo.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 import type { HeadingLevel } from "./Panel.tsx"
 
 export type BannerAction = {
   label: string
   href: string
-  /** 새 탭 · 체험 계정 같은 안내 — 설명으로 읽히고 title로도 보인다 */
+  /** 새 탭 · 체험 계정 같은 안내 — 설명으로 읽힌다(strip은 title로도 보인다) */
   hint?: string
   isNewTab?: boolean
 }
 
+/** block 판 한 칸의 그림 — Photo 자료. alt가 빈 글이면 장식(판 칸 640 아래에서 숨김), 뜻 있는 글이면 좁을 때 글 위로 쌓는다(G6-6) */
+export type BannerMedia = {
+  /** 없거나 null이면 표지 자리(seed 색 · cover 글) */
+  src?: string | null
+  alt: string
+  seed?: string
+  cover?: PhotoCover
+}
+
+type BannerBlockBase = {
+  variant?: "block"
+  title: ReactNode
+  description?: ReactNode
+  headingLevel?: HeadingLevel
+  /** 제목 위 짧은 분류 글(20자 안쪽 — Carbon eyebrow) */
+  eyebrow?: string
+  /** 판 끝 칸의 그림(16:9) */
+  media?: BannerMedia
+}
+
 export type BannerProps = DomProps &
   (
-    | {
-        variant?: "block"
-        title: ReactNode
-        description?: ReactNode
-        /** 있으면 배너 전체가 앱 링크 */
+    | (BannerBlockBase & {
+        /** 있으면 배너 전체가 앱 링크 — actions와 함께 못 씀 */
         href?: string
-        headingLevel?: HeadingLevel
-      }
+        actions?: never
+      })
+    | (BannerBlockBase & {
+        /** 행동 둘까지 — 앞 = 주 단추 · 뒤 = 보조 단추. 있으면 판 바탕이 옅은 판 · href와 함께 못 씀 */
+        actions: readonly [BannerAction, BannerAction?]
+        href?: never
+      })
     | {
         variant: "strip"
         /** 넓은 글 — 늘 한 줄, 넘치면 말줄임 + 풍선 */
@@ -96,42 +125,100 @@ function Strip({
   )
 }
 
+/** block 행동 줄 — 주 단추가 앞(판정 그림 G6-2 · Polaris CalloutCard · Dawn 단추 1 · 2) · 안내는 숨긴 설명 */
+function BlockActions({
+  actions,
+}: {
+  actions: readonly [BannerAction, BannerAction?]
+}) {
+  const id = useId()
+  const list = actions.filter((a): a is BannerAction => !!a)
+  return (
+    <div className="kui-banner-actions">
+      <ButtonGroup align="start">
+        {list.map((a, i) => (
+          <ButtonLink
+            key={`${i}-${a.href}`}
+            href={a.href}
+            variant={i === 0 ? "primary" : "secondary"}
+            describedBy={a.hint ? `${id}-${i}` : undefined}
+            {...(a.isNewTab && { target: "_blank" as const })}
+          >
+            {a.label}
+          </ButtonLink>
+        ))}
+      </ButtonGroup>
+      {list.map(
+        (a, i) =>
+          a.hint && (
+            <span key={i} id={`${id}-${i}`} hidden>
+              {a.hint}
+            </span>
+          )
+      )}
+    </div>
+  )
+}
+
 export function Banner(props: BannerProps) {
   if (props.variant === "strip") return <Strip {...props} />
   const {
     title,
     description,
     href,
+    actions,
+    eyebrow,
+    media,
     headingLevel = 2,
     variant: _v,
     ...rest
   } = props
   void _v
   const Heading = `h${headingLevel}` as const
+  const decorative = media ? media.alt.trim() === "" : false
   const body = (
     <>
-      <Heading className="kui-banner-title">{title}</Heading>
-      {description && <div className="kui-banner-text">{description}</div>}
+      <div className="kui-banner-body">
+        {eyebrow && <span className="kui-banner-eyebrow">{eyebrow}</span>}
+        <Heading className="kui-banner-title">{title}</Heading>
+        {description && <div className="kui-banner-text">{description}</div>}
+        {actions && <BlockActions actions={actions} />}
+      </div>
+      {media && (
+        <div
+          className="kui-banner-media"
+          data-decorative={decorative ? "" : undefined}
+        >
+          <Photo
+            src={media.src ?? null}
+            alt={media.alt}
+            seed={media.seed}
+            cover={media.cover}
+            placeholder="tone"
+            ratio="16:9"
+          />
+        </div>
+      )}
     </>
   )
-  if (href)
-    return (
-      <AppLink
-        {...domProps(rest, "banner")}
-        href={href}
-        data-variant="block"
-        className="kui-banner"
-      >
-        {body}
-      </AppLink>
-    )
+  const attrs = {
+    "data-variant": "block",
+    "data-tone": actions ? "soft" : "action",
+    "data-media": media ? "end" : undefined,
+    className: "kui-banner",
+  } as const
+  // 판 칸 폭(640 — G6-6)을 재는 칸. 판 자신은 제 폭을 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 꼴)
   return (
-    <div
-      {...domProps(rest, "banner")}
-      data-variant="block"
-      className="kui-banner"
-    >
-      {body}
+    <div className="kui-banner-box">
+      {href ? (
+        <AppLink {...domProps(rest, "banner")} href={href} {...attrs}>
+          {body}
+        </AppLink>
+      ) : (
+        <div {...domProps(rest, "banner")} {...attrs}>
+          {body}
+        </div>
+      )}
     </div>
   )
 }

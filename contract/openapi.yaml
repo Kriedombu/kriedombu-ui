@@ -280,6 +280,7 @@ x-kui:
         - "BankFieldProps"
         - "BankValue"
         - "BannerAction"
+        - "BannerMedia"
         - "BannerProps"
         - "BarDatum"
         - "BarsProps"
@@ -1166,19 +1167,21 @@ x-kui:
       entry: "."
       source: "components/card/Banner.tsx"
       props: "BannerProps"
-      variants: "variant=block · variant=strip"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
         variant: { type: "\"block\" | \"strip\"", required: false }
-        title: { type: "ReactNode", required: true, only: "variant=block" }
-        description: { type: "ReactNode", required: false, only: "variant=block" }
-        href: { type: "string", required: false, only: "variant=block" }
-        headingLevel: { type: "HeadingLevel", required: false, only: "variant=block" }
-        text: { type: "string", required: true, only: "variant=strip" }
-        shortText: { type: "string", required: false, only: "variant=strip" }
-        action: { type: "BannerAction", required: false, only: "variant=strip" }
-        aria-label: { type: "string", required: true, only: "variant=strip" }
+        title: { type: "ReactNode", required: true, only: "갈래 1 · 갈래 2" }
+        description: { type: "ReactNode", required: false, only: "갈래 1 · 갈래 2" }
+        headingLevel: { type: "HeadingLevel", required: false, only: "갈래 1 · 갈래 2" }
+        eyebrow: { type: "string", required: false, only: "갈래 1 · 갈래 2" }
+        media: { type: "BannerMedia", required: false, only: "갈래 1 · 갈래 2" }
+        href: { type: "string", required: false, only: "갈래 1" }
+        actions: { type: "readonly [BannerAction, BannerAction?]", required: true, only: "갈래 2" }
+        text: { type: "string", required: true, only: "갈래 3" }
+        shortText: { type: "string", required: false, only: "갈래 3" }
+        action: { type: "BannerAction", required: false, only: "갈래 3" }
+        aria-label: { type: "string", required: true, only: "갈래 3" }
     Bars:
       entry: "."
       source: "components/chart/Bars.tsx"

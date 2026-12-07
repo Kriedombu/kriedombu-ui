@@ -326,7 +326,7 @@
       "id": "banner",
       "name": "Banner",
       "import": "import { Banner } from \"kriedombu-ui\"",
-      "summary": "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
+      "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 행동 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
       "layer": "분자",
       "manifest": "dist/manifest/components/Banner.json"
     },

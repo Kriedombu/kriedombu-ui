@@ -1,4 +1,7 @@
 // 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 시험 줄과 유즈케이스
+import { checkRender } from "../../components/testing/index.ts"
+import { SZ } from "../lib.mjs"
+
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const DENS = [
   ["compact", 0],
@@ -227,6 +230,40 @@ const panel = {
   },
 }
 
+/** 요소 글색과 판 바탕의 WCAG 대비 — 계산된 색을 캔버스에 칠해 sRGB로 읽는다(색 표기와 상관없이) */
+const contrastOf = (t, fg, bg) =>
+  t.page.evaluate(
+    ([f, b]) => {
+      const q = (s) =>
+        document.querySelector(
+          s.replace(/^@([\w-]+)/, (_, id) => `[data-testid="${id}"]`)
+        )
+      const ctx = document.createElement("canvas").getContext("2d")
+      const rgb = (c) => {
+        ctx.clearRect(0, 0, 1, 1)
+        ctx.fillStyle = c
+        ctx.fillRect(0, 0, 1, 1)
+        return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+      }
+      const lum = (c) =>
+        rgb(c)
+          .map((v) => v / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+          .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
+      const [hi, lo] = [
+        lum(getComputedStyle(q(f)).color),
+        lum(getComputedStyle(q(b)).backgroundColor),
+      ].sort((x, y) => y - x)
+      return (hi + 0.05) / (lo + 0.05)
+    },
+    [fg, bg]
+  )
+/** 견본 절 하나만 남김(null이면 모두 숨김) — 렌더 검사가 쪽 전체를 세므로(주 동작 수 · 표면 겹침) 다른 절을 숨기고 잰다 */
+const only = (t, id) =>
+  t.page.evaluate((keep) => {
+    for (const s of document.querySelectorAll("[data-demo]"))
+      s.style.display = s.getAttribute("data-demo") === keep ? "" : "none"
+  }, id)
 const htmlVar = (t, n) =>
   t.page.evaluate(
     (x) =>
@@ -682,8 +719,233 @@ const banner = {
     "UC-55-12 강제 색 — block 경계 · strip 아래 선": forced(async (t) => {
       await t.open()
       t.eq(await t.css("@block", "border-top-style"), "solid", "block 선")
+      t.eq(await t.css("@act2", "border-top-style"), "solid", "행동 판 선")
       t.eq(await t.css("@strip", "border-bottom-style"), "solid", "strip 선")
     }),
+    "UC-55-13 G6-4 행동 있는 판 — 바탕 옅은 판(sel) · 글 foreground · 표지 글 muted · 대비 4.5 · 주 단추가 바탕과 갈림(두 테마 × 라이트 · 다크)":
+      async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            const at = `${theme} ${mode}`
+            const bg = await t.css("@act2", "background-color")
+            t.eq(bg, await t.token("@act2", "sel"), `${at} 바탕`)
+            t.eq(
+              await t.css("@act2", "color"),
+              await t.token("@act2", "foreground"),
+              `${at} 글`
+            )
+            t.eq(
+              await t.css('[data-testid="act2"] .kui-banner-eyebrow', "color"),
+              await t.token("@act2", "muted"),
+              `${at} 표지 글`
+            )
+            for (const part of [
+              ".kui-banner-title",
+              ".kui-banner-eyebrow",
+              ".kui-banner-text",
+            ]) {
+              const c = await contrastOf(t, `@act2 ${part}`, "@act2")
+              t.ok(c >= 4.5, `${at} ${part} 대비 ${c.toFixed(2)}`)
+            }
+            t.ok(
+              (await t.css(
+                '[data-testid="act2"] [data-variant="primary"]',
+                "background-color"
+              )) !== bg,
+              `${at} 주 단추 바탕이 판 바탕과 다름(묻히지 않음)`
+            )
+          }
+      },
+    "UC-55-14 G6-4 행동 없는 판 — 바탕 action · 표지 글은 바탕 위 글색 · 대비 4.5(두 테마 × 라이트 · 다크)":
+      async (t) => {
+        for (const theme of ["web", "admin"])
+          for (const mode of ["light", "dark"]) {
+            await t.open({ theme, mode })
+            const at = `${theme} ${mode}`
+            t.eq(
+              await t.css("@media-641", "background-color"),
+              await t.token("@media-641", "action"),
+              `${at} 바탕`
+            )
+            t.eq(
+              await t.css(
+                '[data-testid="media-641"] .kui-banner-eyebrow',
+                "color"
+              ),
+              await t.token("@media-641", "action-foreground"),
+              `${at} 표지 글`
+            )
+            for (const part of [".kui-banner-title", ".kui-banner-eyebrow"]) {
+              const c = await contrastOf(t, `@media-641 ${part}`, "@media-641")
+              t.ok(c >= 4.5, `${at} ${part} 대비 ${c.toFixed(2)}`)
+            }
+          }
+      },
+    "UC-55-15 G6-11 · 12 제목 --kui-t(밀도 따라감) · 최소 높이 없음 — 세 밀도":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          for (const id of ["block", "act2", "media-wide"]) {
+            const title = `[data-testid="${id}"] .kui-banner-title`
+            t.eq(
+              await t.css(title, "font-size"),
+              `${SZ[d].t}px`,
+              `${d} ${id} 크기`
+            )
+            t.eq(
+              await t.css(title, "line-height"),
+              `${SZ[d]["t-lh"]}px`,
+              `${d} ${id} 줄 높이`
+            )
+            t.ok(
+              ["auto", "0px"].includes(await t.css(`@${id}`, "min-height")),
+              `${d} ${id} 최소 높이 없음`
+            )
+          }
+        }
+      },
+    "UC-55-16 G6-2 행동 — 앞 주 단추 · 뒤 보조 · 판은 링크 아님 · 새 탭 안내는 설명":
+      async (t) => {
+        await t.open()
+        t.eq(await t.$("@act2").evaluate((e) => e.tagName), "DIV", "판은 div")
+        t.eq(
+          await t
+            .$("@act2")
+            .evaluate((e) =>
+              [...e.querySelectorAll("a")].map((a) => [
+                a.getAttribute("data-variant"),
+                a.textContent.trim(),
+              ])
+            ),
+          [
+            ["primary", "기획전 보기"],
+            ["secondary", "쿠폰 받기"],
+          ],
+          "순서 · 꼴"
+        )
+        t.eq(
+          await t
+            .$("@act1")
+            .locator("a")
+            .evaluate((e) => [
+              e.target,
+              document.getElementById(e.getAttribute("aria-describedby"))
+                ?.textContent,
+            ]),
+          ["_blank", "새 탭에서 열립니다"],
+          "새 탭 · 설명"
+        )
+        t.ok(/\[level=3\]/.test(await t.aria("@act1")), "제목 단계 3")
+      },
+    "UC-55-17 G6-5 · 6 그림 끝 칸 — 넓으면 글 3 : 그림 2 · 판 641 나란히 · 640 장식 숨김 · 뜻 있는 그림은 글 위":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const part = (id, c) =>
+          t
+            .$(`@${id}`)
+            .locator(c)
+            .evaluate((e) => {
+              const b = e.getBoundingClientRect()
+              return {
+                x: b.x,
+                y: b.y,
+                w: b.width,
+                bottom: b.bottom,
+                shown: getComputedStyle(e).display !== "none",
+              }
+            })
+        const body = await part("media-wide", ".kui-banner-body")
+        const media = await part("media-wide", ".kui-banner-media")
+        t.near(body.w / media.w, 1.5, 0.01, "글 3 : 그림 2")
+        t.ok(media.x > body.x + body.w, "그림이 끝 칸")
+        const m641 = await part("media-641", ".kui-banner-media")
+        const b641 = await part("media-641", ".kui-banner-body")
+        t.ok(m641.shown && m641.x > b641.x, "641 나란히")
+        t.eq(
+          (await part("media-deco", ".kui-banner-media")).shown,
+          false,
+          "640 장식 그림 숨김"
+        )
+        const mm = await part("media-meant", ".kui-banner-media")
+        const mb = await part("media-meant", ".kui-banner-body")
+        t.ok(mm.shown, "640 뜻 있는 그림 보임")
+        t.ok(mm.bottom <= mb.y + 0.5, "글 위로 쌓음")
+        t.near(mm.w, await inner(t, "@media-meant"), 1, "한 열 폭")
+        t.ok(
+          /img "첫 주문 무료 배송 안내 그림"/.test(
+            await t.aria("@media-meant")
+          ),
+          "뜻 있는 그림의 이름"
+        )
+        t.ok(!/img/.test(await t.aria("@media-wide")), "장식 그림은 읽지 않음")
+      },
+    "UC-55-18 G6-7 넘김 줄 — 장마다 그림 · 보이는 주 단추 하나(렌더 검사)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        t.eq(
+          await t.$("@rail").locator(".kui-banner .kui-banner-media").count(),
+          3,
+          "장마다 그림"
+        )
+        // 견본 쪽 틀(머리 · 목차)의 주 동작은 빼고 센다 — 절을 모두 숨긴 수가 바탕
+        await only(t, null)
+        const base = await checkRender(t.page, { font: false })
+        await only(t, "rail")
+        const r = await checkRender(t.page, { font: false })
+        t.eq(r.primary[0].count - base.primary[0].count, 1, "보이는 주 단추")
+        t.eq(r.nested, base.nested, "표면 안 표면")
+      },
+    "UC-55-19 좁은 폭 360 · 320 — 넘침 0 · 한글 60자 · 행동 둘이 판 안 · 뜻 있는 그림 보임":
+      async (t) => {
+        for (const w of [360, 320]) {
+          await t.page.setViewportSize({ width: w, height: 900 })
+          await t.open()
+          t.eq(await t.overflow(), 0, `${w} 넘침`)
+          const box = await t.rect("@narrow")
+          t.ok(
+            await t.$("@narrow").evaluate(
+              (e, b) =>
+                [
+                  ...e.querySelectorAll(
+                    ".kui-banner-title, .kui-banner-text, a"
+                  ),
+                ].every((c) => {
+                  const r = c.getBoundingClientRect()
+                  return r.left >= b.x - 0.5 && r.right <= b.right + 0.5
+                }),
+              box
+            ),
+            `${w} 글 · 단추가 판 안`
+          )
+          t.eq(
+            await t
+              .$("@narrow")
+              .locator(".kui-banner-media")
+              .evaluate((e) => getComputedStyle(e).display !== "none"),
+            true,
+            `${w} 뜻 있는 그림 보임`
+          )
+        }
+      },
+    "UC-55-20 G6-8 · 9 · 10 옆칸 회원 판 — 지금 부품 조립 · 표면 안 표면 0 · 그림 96 안쪽":
+      async (t) => {
+        await t.open()
+        const card = await t.rect(
+          '[data-testid="profile"] [data-slot="link-card"]'
+        )
+        const pic = await t.rect('[data-testid="profile"] .kui-link-card-media')
+        t.eq(pic.w, 96, "그림 칸 96")
+        t.ok(pic.y >= card.y && pic.x >= card.x, "그림이 카드 안쪽(걸침 없음)")
+        t.ok(/heading "내 현황"/.test(await t.aria("@profile")), "판 제목")
+        await only(t, null)
+        const base = await checkRender(t.page, { font: false })
+        await only(t, "profile")
+        const r = await checkRender(t.page, { font: false })
+        t.eq(r.nested, base.nested, "표면 안 표면")
+      },
   },
 }
 

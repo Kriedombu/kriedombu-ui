@@ -156,11 +156,22 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 55 Banner block — 바탕 action(견본) · 테두리 없음 · 링크면 올림에 밑줄 */
+  /* 55 Banner block — 홍보 판(결정 161 빈틈 G6). 테두리 없음 · 링크면 올림에 제목 밑줄.
+     바탕: 행동이 있으면 옅은 판 --sel · 글 --foreground(주 단추가 --action이라 같은 바탕에 묻힘 — G6-4), 없으면 --action · --action-foreground(견본).
+     표지 글은 LinkCard eyebrow 값(--kui-x · 흐린 색 — G6-3 · --action 바탕에서는 바탕 위 글색). 제목 --kui-t(G6-11 — 밀도 따라감).
+     그림은 판 안쪽 여백 안 끝 칸 · 글 3 : 그림 2(G6-5 — Polaris MediaCard · Dawn split) · 판 칸 640 아래에서 한 열 — 장식(alt="")이면 숨김 · 뜻 있으면 글 위(G6-6).
+     최소 높이 없음(G6-12 — 글 · 그림 높이대로). 행동 줄 위 여백 --kui-space-3은 판정 그림의 값(근거 없음 — 그림으로 판정) */
+  .kui-banner-box {
+    container: kui / inline-size;
+    width: 100%;
+    min-width: 0;
+  }
   .kui-banner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--kui-space-1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--kui-gut);
+    row-gap: var(--kui-k);
+    align-items: center;
     box-sizing: border-box;
     min-width: 0;
     padding: var(--kui-card-p);
@@ -170,15 +181,52 @@
     text-decoration: none;
     overflow-wrap: anywhere;
   }
+  .kui-banner[data-tone="soft"] {
+    background: var(--sel);
+    color: var(--foreground);
+  }
+  .kui-banner[data-media="end"] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .kui-banner-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-banner-eyebrow {
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+  }
+  .kui-banner[data-tone="soft"] .kui-banner-eyebrow {
+    color: var(--muted);
+  }
   .kui-banner-title {
     margin: 0;
-    font-size: var(--kui-s);
-    line-height: var(--kui-s-lh);
+    font-size: var(--kui-t);
+    line-height: var(--kui-t-lh);
     font-weight: var(--kui-weight-strong);
   }
   .kui-banner-text {
     font-size: var(--kui-b);
     line-height: var(--kui-b-lh);
+  }
+  .kui-banner-actions {
+    margin-top: var(--kui-space-3);
+  }
+  .kui-banner-media {
+    min-width: 0;
+  }
+  @container kui (max-width: 640px) {
+    .kui-banner[data-media="end"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kui-banner-media {
+      order: -1;
+    }
+    .kui-banner-media[data-decorative] {
+      display: none;
+    }
   }
   @media (hover: hover) {
     a.kui-banner:hover .kui-banner-title {

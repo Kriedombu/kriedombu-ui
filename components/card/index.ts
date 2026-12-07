@@ -1,4 +1,9 @@
-export { Banner, type BannerAction, type BannerProps } from "./Banner.tsx"
+export {
+  Banner,
+  type BannerAction,
+  type BannerMedia,
+  type BannerProps,
+} from "./Banner.tsx"
 export {
   Panel,
   type HeadingLevel,
