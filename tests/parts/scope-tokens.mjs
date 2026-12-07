@@ -22,29 +22,40 @@ const ROOT = ':root[data-kui-test-preset="d-l1"]'
 const PRESET_CSS = themeToCss(PRESET, { root: ROOT })
 /** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 견본 쪽 구역 안에 붙였다 뗌 */
 const rolesIn = (t, chain) =>
-  t.page.evaluate(
-    ([c, names]) => {
-      const host = document.querySelector(`[data-slot="scope"]`)
-      let at = host
-      const top = []
-      for (const attrs of c) {
-        const box = document.createElement("div")
-        box.className = "kui-scope"
-        for (const [k, v] of Object.entries(attrs)) box.setAttribute(k, v)
-        at.append(box)
-        top.push(box)
-        at = box
-      }
-      const s = getComputedStyle(at)
-      const out = Object.fromEntries(
-        names.map((n) => [n, s.getPropertyValue(`--${n}`).trim()])
-      )
-      top[0]?.remove()
-      return out
-    },
-    [chain, ROLES]
-  )
-const pick = (roles) => Object.fromEntries(ROLES.map((n) => [n, roles[n]]))
+  t.page
+    .evaluate(
+      ([c, names]) => {
+        const host = document.querySelector(`[data-slot="scope"]`)
+        let at = host
+        const top = []
+        for (const attrs of c) {
+          const box = document.createElement("div")
+          box.className = "kui-scope"
+          for (const [k, v] of Object.entries(attrs)) box.setAttribute(k, v)
+          at.append(box)
+          top.push(box)
+          at = box
+        }
+        const s = getComputedStyle(at)
+        const out = Object.fromEntries(
+          names.map((n) => [n, s.getPropertyValue(`--${n}`).trim()])
+        )
+        top[0]?.remove()
+        return out
+      },
+      [chain, ROLES]
+    )
+    .then((out) =>
+      Object.fromEntries(Object.entries(out).map(([k, v]) => [k, hex(v)]))
+    )
+/** 같은 색의 표기 차(#fff ↔ #ffffff · 대소문자)를 걷음 — 테마 CSS는 짧은 hex로 쓰고 테마 자료는 긴 hex를 들고 있다 */
+const hex = (v) =>
+  typeof v === "string" && /^#[0-9a-f]{3}$/i.test(v)
+    ? `#${[...v.slice(1)].map((c) => c + c).join("")}`.toLowerCase()
+    : typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)
+      ? v.toLowerCase()
+      : v
+const pick = (roles) => Object.fromEntries(ROLES.map((n) => [n, hex(roles[n])]))
 /** 앱 프리셋 CSS를 붙이고 <html>에 뿌리 속성 — 견본 테마(대런)와 같은 kriedombu.theme 층에 들어감 */
 const attachPreset = (t) =>
   t.page.evaluate(

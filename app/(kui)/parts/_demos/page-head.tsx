@@ -69,7 +69,7 @@ export default function PageHeadDemo() {
           parentLink={{ href: "/parts/page-head?from=home", label: "홈" }}
           description="필요한 항목을 고르면 바로 신청할 수 있습니다"
         />
-        <div className="demo-box" style={{ width: 600, maxWidth: "100%" }}>
+        <div className="demo-box" style={{ width: "100%", maxWidth: 600 }}>
           <Container data-testid="display-box">
             <PageHead
               data-testid="display-narrow"
