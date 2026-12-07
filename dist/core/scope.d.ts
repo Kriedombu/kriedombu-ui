@@ -5,7 +5,7 @@ export type ThemeMode = "light" | "dark";
 export type ScopeValue = {
     density?: Density;
     radius?: Radius;
-    /** 구역만 다크로 감쌀 때 */
+    /** 구역만 다크 · 라이트로 감쌀 때 — 그 앱 테마의 값을 따르고(겹치면 가장 가까운 mode) 바탕은 칠하지 않는다. 짙은 판은 반전 판 역할(--inverse …) */
     mode?: ThemeMode;
     /** 한 앱에 테마가 여럿일 때의 이름 */
     theme?: string;

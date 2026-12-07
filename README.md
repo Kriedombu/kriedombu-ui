@@ -9,7 +9,7 @@
 | `kriedombu-ui/app` · `kriedombu-ui/app/next` | 앱 공용 — 목록 쿼리 · 저장 폼 · 멱등성 키 · 뒤로 · 앞으로 때 새로고침 |
 | `kriedombu-ui/theme` | 시드 색 하나로 테마를 만드는 함수 · 프리셋 테마 값 |
 | `kriedombu-ui/styles.css` · `kriedombu-ui/layers.css` · `kriedombu-ui/theme/*.css` | 패키지 CSS · 캐스케이드 레이어 순서 · 프리셋 테마(darren-web · darren-admin) |
-| `kriedombu-ui/tokens.json` | 크기 · 간격 · radius · 모션 토큰(DTCG 2025.10) |
+| `kriedombu-ui/tokens.json` | 크기 · 간격 · radius · 모션 · 표시 단계(`--kui-display-7` · `8` · `9` — 히어로 · 배너 · 큰 제목만) 토큰(DTCG 2025.10) |
 | `kriedombu-ui/eslint` | 조립 린트 — flat config `kuiLint` · 플러그인 `kuiPlugin`(아래 12) |
 | `kriedombu-ui/testing` | 렌더 검사 도우미 `checkRender` — Playwright의 Page · Frame을 받음(아래 14) |
 | `kriedombu-ui/claude-settings.json` | Claude Code 훅 샘플 — 편집 뒤 린트 · 끝낼 때 검사(아래 15) |
@@ -54,6 +54,8 @@ overrides:
 @import "kriedombu-ui/styles.css";
 @import "kriedombu-ui/theme/darren-web.css";
 ```
+
+화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다.
 
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
@@ -101,14 +103,16 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 간격은 부모가 쥡니다 — 컴포넌트는 바깥 여백(margin)을 내지 않으므로 형제 사이는 배치 컴포넌트(Stack · Row · Columns)의 `gap`(none · tight · item · card · section)으로만 주고, 좁아질 때 접는 것은 `collapseBelow`(부모 너비 임계값)로 정합니다. 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 표면 안에 놓인 판 · 알림은 스스로 평평해집니다(테두리 · 그림자 없음).
 
+상품 카드의 꼴과 그림 비율도 카드 그리드가 쥡니다 — `CardGrid cardVariant`(flush · inset) · `photoRatio`(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 하나를 고르면 안의 `ProductCard`가 모두 따릅니다. 카드에는 적지 않고, 그리드 밖 카드만 `ratio`를 적습니다. 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고). `photo.ratio`는 `ratio`로 옮겼습니다(v0.6에서 걷음).
+
 #### 템플릿 선택
 
-페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출)만 받습니다 — 틀이 버튼을 그립니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다.
+페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출 · 인쇄 · 이름 붙은 메뉴)만 받습니다 — 틀이 버튼을 그리고, 넘치는 보조 행동은 「더보기」로 접습니다(넓으면 보조 둘까지 보이고 · 부모 너비 480 아래는 모두). 아이콘은 컴포넌트(`icon: Plus` — 글 앞 · 한 줄에서 섞지 않음)로 넘깁니다. 머리 줄을 화면 폭 띠에 얹으려면 `header.band`, 첫 화면 띠(글 + 화면 끝까지 닿는 그림)는 `OverviewPage`의 `hero`입니다 — 띠 바탕 · 여백 · 글 : 그림 비율 · 쌓는 폭은 틀이 정하고, 앱은 띠를 손으로 그리지 않습니다. 내릴 때 옆칸이 따라오게 하려면 `DetailPage` · `FormPage`(두 열)의 `asideSticky`입니다 — 옆칸 자리째 따라오고(두 열일 때만 · 헤더 아래 · 옆칸이 화면보다 길면 풀림), 옆칸 안 판에 sticky를 걸지 않습니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다.
 
 | 틀 | 갈래 | 언제 | 쓰지 않을 때 | 황금 페이지(데모 앱 주소 · 패키지 파일) | 샘플 화면(데모 앱) |
 | --- | --- | --- | --- | --- | --- |
-| `SiteFrame` | 셸 | 손님이 보는 웹 화면의 셸입니다. 헤더(로고 · 메뉴 · 도구) → 본문 → 푸터 순서입니다. | 어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame) | `/golden/list-page` · `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products` · `/screens/checkout` |
-| `AdminFrame` | 셸 | 어드민 화면의 셸입니다. 사이드 내비게이션 → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. | 손님이 보는 웹 화면(SiteFrame) | `/golden/detail-page` · `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin` · `/screens/admin/orders` |
+| `SiteFrame` | 셸 | 손님이 보는 웹 화면의 셸입니다. 위 띠 → 헤더(로고 · 메뉴 · 검색 · 도구 · 주요 행동 · 계정) → 본문 → 푸터(여러 열 · 로고 줄 · 글 줄) 순서이고, 자리는 데이터로만 받습니다. | 어드민 화면(AdminFrame) · 메뉴 없는 한 가지 일(PlainFrame) | `/golden/list-page` · `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products` · `/screens/checkout` |
+| `AdminFrame` | 셸 | 어드민 화면의 셸입니다. 사이드 내비게이션(로고 · 메뉴 · 사용자 메뉴) → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. 사용자 메뉴는 데이터로 받고, 접힘 · 지금 위치는 앱이 넘길 수 있습니다. | 손님이 보는 웹 화면(SiteFrame) | `/golden/detail-page` · `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin` · `/screens/admin/orders` |
 | `PlainFrame` | 셸 | 메뉴 없이 본문만 놓는 셸입니다(로그인 · 알림 · 오류 페이지). | 메뉴로 다른 화면에 가야 하는 화면(SiteFrame · AdminFrame) | `/golden/focus-page` · `kriedombu-ui/dist/golden/plain-frame.tsx` | `/screens/login` · `/screens/notice?kind=404` |
 | `ListPage` | 페이지 | 같은 종류의 객체 여럿을 찾고 고릅니다(표 · 카드 그리드 + 필터 칸). | 한 객체를 볼 때(DetailPage) · 목록 옆에서 상세를 함께 볼 때(ListDetailPage) | `/golden/list-page` · `kriedombu-ui/dist/golden/list-page.tsx` | `/screens/products` · `/screens/admin/orders` |
 | `DetailPage` | 페이지 | 한 객체를 보고 그 객체에 행동합니다(머리 · 본문 + 옆칸 · 행동 줄). | 값을 입력해 저장할 때(FormPage) | `/golden/detail-page` · `kriedombu-ui/dist/golden/detail-page.tsx` | `/screens/products/p0001` · `/screens/admin/orders/OR-3006` |
@@ -120,7 +124,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 ### 7. 컴파운드 컴포넌트는 이름으로 — 서버 컴포넌트에서도
 
-SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다.
+SideNav.Root · SideNav.Trigger · SideNav.RailToggle · NavDrawer.Row처럼 점 표기는 서버 컴포넌트에서 undefined가 됩니다("use client" 파일에서 함수에 붙인 하위 값). 같은 컴포넌트를 이름으로 내보냅니다 — SideNavRoot · SideNavTrigger · SideNavRailToggle · NavDrawerRow는 서버에서도 이름으로 import하면 됩니다. 사이드 내비게이션(SideNavRoot · SideNav)은 앱이 짜지 않고 셸 틀 AdminFrame의 nav로 넘깁니다 — 줄마다 icon은 필수입니다. 아래 자리의 사용자 메뉴는 `user.items`(묶음 배열 — 링크 `href` · 누름 `onPress`), 접힘은 `defaultIsRail` · `isRail` · `onRailChange`(쿠키 저장은 앱 — 서버 레이아웃이 읽어 `defaultIsRail`로), 지금 위치는 `current`(안 주면 주소로 고름)입니다.
 
 ```tsx
 import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
@@ -143,9 +147,22 @@ import { useListQuery } from "kriedombu-ui/app/next"
 npx kriedombu-ui theme --seed "#2d76c5" > theme.css
 ```
 
+페이지마다 프리셋 테마를 고르는 앱은 `<html>`에 맞는 뿌리 선택자를 root로 줍니다. 라이트 · 다크 값이 뿌리와 그 아래 스코프 두 꼴로 나와 `Scope mode`와 거기서 연 다이얼로그 · 목록 · 토스트가 그 테마의 값을 받습니다. 역할 밖 앱 값은 extra로 같은 블록에 넣습니다(글 하나면 두 모드 같은 값). 명령은 `--root 선택자` · `--extra 이름=값`(모드 하나면 `이름.dark=값`)입니다. 테마 블록을 `:root[data-theme="dark"]`처럼 `<html>`에만 묶어 손으로 쓰면 `kriedombu-ui check`가 빨강입니다(13).
+
+```ts
+import { createTheme, themeToCss } from "kriedombu-ui/theme"
+
+const css = themeToCss(createTheme({ seed: "#dc284c" }), {
+  root: ':root[data-preset="sale"]',
+  extra: { hero: { light: "#222f3f", dark: "#1b2433" } },
+})
+```
+
 ### 10. 스코프 — Scope(밀도 · radius · 다크 · 테마 이름)
 
 화면 한 영역(스코프)의 밀도 · radius · 다크 · 테마 이름을 바꿉니다. 안의 컴포넌트와 거기서 연 다이얼로그 · 목록 · 토스트가 같은 값을 물려받습니다 — div에 data-density만 적으면 포털로 뜨는 것이 물려받지 못합니다. useScope는 지금 스코프의 값을 읽습니다(앱이 직접 포털을 만들 때).
+
+mode는 그 앱 테마(프리셋 테마 · 9의 생성 테마 · root로 고른 테마)의 다크 · 라이트 값을 따르고, 겹친 스코프는 가장 가까운 mode를 따릅니다(다크 스코프 안 라이트 스코프는 라이트). 스코프는 바탕을 칠하지 않습니다 — 홍보 판의 짙은 바탕은 스코프가 아니라 반전 판 역할(`--inverse` · `--inverse-foreground` · `--inverse-muted` · `--inverse-link` · `--inverse-focus` — 라이트에서 짙고 다크에서 옅음)이 줍니다.
 
 ```tsx
 import { Panel, Scope, useScope } from "kriedombu-ui"
@@ -171,7 +188,7 @@ const full = mergeCopy(COPY)
 
 ### 12. 조립 린트 — kriedombu-ui/eslint(eslint.config.mjs 끝에)
 
-앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 아홉: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
+앱의 ESLint 9(flat config) 설정 끝에 붙입니다 — 컴포넌트를 조립하는 앱의 규칙 열넷: HeroUI를 바로 import(no-heroui-import) · kui 컴포넌트에 className · style(no-restyle) · 날 색(no-raw-colors — 테마 역할 색만) · 임의 폭(no-arbitrary-width — 격자 열 grid-cols-[…]도) · 날 글 크기(no-raw-font-size — PageHead · SectionHead · Prose · --kui-t · --kui-s · --kui-b · --kui-x · 더 큰 표시 단계는 앱이 부르지 않고 페이지 틀 header.size의 display로 · clamp() · calc() 함수 꼴 · style.fontSize · 날 줄 높이 leading-* · 자간 tracking-*도) · 손으로 만든 표면(no-hand-surface — 둥근 모서리 + 테두리 · 그림자 + 여백) · 억제 주석(no-suppression) · 런타임 ICU 날짜 · 시각 글(no-runtime-date-format — dateText · timeText) · 틀 밖 페이지 뼈대(no-page-skeleton — main · 페이지 제목 h1 · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead는 템플릿으로) · 손 격자(no-hand-grid — grid-cols-N은 CardGrid · Columns) · 손 sticky(no-hand-sticky — 옆칸은 asideSticky · 아래 막대는 StickyBar) · 손 링크 꼴(no-hand-link — a · next/link · AppLink에 text-link · underline은 TextLink) · 손 셈 날짜 글(no-hand-date — getMonth() + 1 · 「${m}월 ${d}일」 · 하이픈을 점으로 바꿈은 dateText · dateTimeText) · 값을 넣은 판 제목(no-stat-panel — 내용 없는 Panel의 「이름 — 값」 제목은 StatTiles). 메시지마다 대신 쓸 컴포넌트가 있습니다. eslint-disable 주석은 효과가 없습니다(noInlineConfig) — 꼭 넘길 자리는 같은 줄이나 윗줄에 「kui-allow 규칙: 이유」를 적고, kriedombu-ui check가 그 수를 탈출 장부로 셉니다(이유가 없으면 넘기지 않음). eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
 
 ```js
 import { kuiLint } from "kriedombu-ui/eslint"
@@ -183,7 +200,7 @@ export default config
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
 
-check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
 
 ```bash
 npx kriedombu-ui check
@@ -206,7 +223,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 
 ### 15. Claude Code 훅 — 편집 뒤 린트 · 끝낼 때 검사(.claude/settings.json)
 
-패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths · 로그인 뒤 화면이면 render.setup: 준비 모듈 · 검토 · 시험 빌드에서만 로그인을 열면 render.env: 훅이 띄우는 next build · next start에 넘길 환경 — 예 { "NEXT_PUBLIC_REVIEW": "1" })에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다. 프로젝트 폴더와 고친 파일의 경로는 훅이 디스크 표기로 바꿔 씁니다 — 맥 한글 폴더(디스크 NFD · Claude Code가 넘기는 NFC)에서도 앱이 따로 맞추지 않고 아래 설정 그대로 씁니다. next build가 실패하면 전체 출력 파일의 경로를 함께 알립니다.
+패키지의 kriedombu-ui/claude-settings.json과 같은 글입니다 — 앱의 .claude/settings.json에 옮깁니다. 파일을 고칠 때마다(PostToolUse) 그 파일에 조립 린트 · 덮기 검사를 돌리고, 걸리면 종료 2로 메시지를 에이전트에게 돌려줍니다. 끝낼 때(Stop) 앱 전체 check와, package.json의 "kriedombu-ui" 칸(check: 잴 폴더 · render: paths · 로그인 뒤 화면이면 render.setup: 준비 모듈 · 검토 · 시험 빌드에서만 로그인을 열면 render.env: 훅이 띄우는 next build · next start에 넘길 환경 — 예 { "NEXT_PUBLIC_REVIEW": "1" })에 적은 페이지를 render로 잽니다 — 걸리면 끝내지 못하고 고칩니다. 잴 서버는 훅이 이 앱의 것만 씁니다: 이 앱의 next dev가 떠 있으면 그것(.next/dev/lock의 주소), 없으면 next build 뒤 빈 포트에 next start를 띄워 재고 끕니다 — 빌드가 실패해도 끝내지 못합니다. 다른 주소에 떠 있는 서버는 재지 않습니다(옛 render.baseURL은 쓰지 않음). 재지 못하면(playwright 없음 등) 한 번 막고, 그 뒤 다시 끝낼 때는 막지 않습니다. 프로젝트 폴더와 고친 파일의 경로는 훅이 디스크 표기로 바꿔 씁니다 — 맥 한글 폴더(디스크 NFD · Claude Code가 넘기는 NFC)에서도 앱이 따로 맞추지 않고 아래 설정 그대로 씁니다. next build가 실패하면 전체 출력 파일의 경로를 함께 알립니다. render.env로 출력 폴더(distDir)를 바꾸면 Next가 빌드 때 앱 tsconfig.json의 include에 그 폴더의 형 파일을 더합니다 — tsconfig.json이 바뀌지 않게 하려면 그 빌드가 따로 쓸 tsconfig(next.config의 typescript.tsconfigPath)도 같은 환경으로 넘깁니다(어드민 보일러플레이트 D11 · 2026-12-07).
 
 ```json
 {
@@ -251,8 +268,10 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 | `--override 역할=색` · `--override 역할.light=색` | 역할 색 하나를 오버라이드합니다(모드 하나만이면 .light · .dark) — 오버라이드한 값도 대비 검사를 거칩니다 |
 | `--allow 역할=까닭` | 검사에 걸린 역할을 까닭과 함께 넘깁니다(결과 CSS에 남습니다) |
 | `--name 이름` | 이름 테마로 씁니다(`[data-kui-theme="이름"]` 안에서만 — Scope의 theme) |
+| `--root 선택자` | `<html>`에 맞는 뿌리 선택자(`:root` · `html`로 시작하는 겹 하나) 아래에 씁니다 — 뿌리와 스코프 두 꼴(위 9). `--name`과 함께 쓰지 않습니다 |
+| `--extra 이름=값` · `--extra 이름.dark=값` | 역할 밖 앱 값을 같은 블록에 넣습니다(역할 이름 · `kui-`는 안 됨 — 역할은 `--override`) |
 | `kriedombu-ui copies [앱 폴더]` | Context · 저장소를 나눠 갖는 패키지(kriedombu-ui · HeroUI · React 등 — 목록은 bin/kriedombu-ui.mjs)가 앱에 하나씩인지(중복 설치 없음) 셉니다. 둘 이상이면 1과 이름 · 버전 · 자리 |
-| `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
+| `kriedombu-ui check [폴더 · 파일…]` | 컴포넌트 덮기 · `<html>`에만 묶인 테마 블록 · 탈출 장부 · Pretendard 버전(위 13) — 걸리면 1. `--max-allow n`은 탈출이 n건을 넘으면 1 |
 | `kriedombu-ui render <주소…>` | 그려진 페이지 검사(위 13 · 14) — `--max-primary n` · `--allow "바깥 › 안쪽"` · `--no-font` · `--font 이름` · `--setup 모듈`(로그인 등 준비) |
 | `kriedombu-ui hook lint` · `hook stop` | Claude Code 훅의 몸(위 15) — 표준 입력의 JSON을 읽고, 걸리면 종료 2와 표준 오류 |
 
@@ -280,7 +299,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 | `kriedombu-ui` | `useWidth` | 요소 너비(px) — 첫 렌더에서는 0 |
 | `kriedombu-ui` | `anyDirty` · `requestLeave` · `leaveTo` | 바뀐 폼이 있나 · 떠나기 전에 묻기 · 앱 안 이동(LeaveGuard와 같은 저장소) |
 | `kriedombu-ui` | `createThemeScript` | ThemeScript가 머리에 넣는 글 — CSP에 이 글의 해시를 넣을 때 |
-| `kriedombu-ui` | `dateText` · `dateRangeText` · `timeText` | 「2026.11.25」 · 「2026.11.25 - 2026.11.30」 · 「오전 9:05」 글 |
+| `kriedombu-ui` | `dateText` · `dateRangeText` · `dateTimeText` · `timeText` | 「2026.11.25」 · 「2026.11.25 - 2026.11.30」 · 「2026.12.07 오전 9:05」 · 「오전 9:05」 글 — 꼴은 `{ style: "monthDay" \| "long", weekday, today }`로 「10월 12일(월)」 · 「2026년 10월 12일」(기준 날과 다른 해만 연도) · 시각이 든 ISO(`Z` · `+09:00`은 서울 시각)도 받음 |
 | `kriedombu-ui` | `clipText` · `firstGrapheme` | 그래핌 n개까지 + 「…」 · 첫 그래핌 |
 | `kriedombu-ui` | `fitQuantity` · `parseAmount` · `formatBytes` | 수량을 단위에 맞춤 · 금액 글을 수로 · 「1.2MB」 |
 | `kriedombu-ui` | `pageWindow` | Pagination이 보일 번호 |

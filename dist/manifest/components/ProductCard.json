@@ -25,7 +25,7 @@
       "tsType": {
         "name": "ProductPhoto"
       },
-      "description": "사진 — { src, ratio, fit } 값(컴포넌트가 Photo로 렌더)",
+      "description": "사진 — { src, fit } 값(컴포넌트가 Photo로 렌더 · 비율은 틀이 정함)",
       "only": "갈래 1"
     },
     "href": {
@@ -33,7 +33,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "상품 주소 — 사진 · 이름이 링크"
+      "description": "상품 주소 — 사진 · 이름이 링크(수량 · 담기 action은 링크 밖)"
     },
     "name": {
       "required": true,
@@ -90,14 +90,20 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      },
-      "description": "링크 밖 동작(수량 · 담기)"
+      }
     },
     "variant": {
       "required": false,
       "tsType": {
         "name": "ProductCardVariant"
       }
+    },
+    "ratio": {
+      "required": false,
+      "tsType": {
+        "name": "PhotoRatio"
+      },
+      "description": "그림 틀 비율(기본 1:1) — 격자 밖 카드만. CardGrid 안에서는 격자 photoRatio 하나가 정함(한 화면 한 비율)"
     },
     "orientation": {
       "required": false,
@@ -114,7 +120,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "photo 대신 아무 그림(Photo 시드 색 표지 등) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+      "description": "photo 대신 아무 그림(Photo 시드 색 표지 등 — 그림 비율을 틀에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       "only": "갈래 2"
     }
   },
@@ -140,17 +146,17 @@
     {
       "id": "product-card--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Price, ProductCard } from \"kriedombu-ui\"\n\n<CardGrid cardVariant=\"flush\">\n  <ProductCard href=\"/p/1\" name=\"택배 박스 3호\" photo={{ src, ratio: \"1:1\" }} price={<Price value=\"1,200원\" />} />\n</CardGrid>"
+      "snippet": "import { CardGrid, Price, ProductCard } from \"kriedombu-ui\"\n\n<CardGrid cardVariant=\"flush\" photoRatio=\"1:1\">\n  <ProductCard href=\"/p/1\" name=\"택배 박스 3호\" photo={{ src }} price={<Price value=\"1,200원\" />} />\n</CardGrid>"
     },
     {
       "id": "product-card--2",
       "name": "황금 페이지 list-page",
-      "snippet": "import { Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  key={p.id}\n  href={`${PATH}?id=${p.id}`}\n  name={p.name}\n  photo={{ ratio: \"1:1\" }}\n  description={p.note}\n  badges={\n    p.id === \"p02\" ? (\n      <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n    ) : undefined\n  }\n  price={<Price value={p.price} />}\n/>"
+      "snippet": "import { Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  key={p.id}\n  href={`${PATH}?id=${p.id}`}\n  name={p.name}\n  photo={{ src: null }}\n  description={p.note}\n  badges={\n    p.id === \"p02\" ? (\n      <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n    ) : undefined\n  }\n  price={<Price value={p.price} />}\n/>"
     },
     {
       "id": "product-card--3",
       "name": "데모 앱 /parts/product-card",
-      "snippet": "import { Button, Photo, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  href=\"#p-m-book\"\n  name=\"달빛 아래 도서관\"\n  eyebrow=\"소설 · 대출 가능\"\n  description=\"오래된 도서관에서 밤마다 열리는 작은 모임의 이야기입니다. 사서가 남긴 메모를 따라 서가를 지나면 다른 계절이 열립니다.\"\n  media={\n    <Photo\n      src={null}\n      alt=\"\"\n      ratio=\"2:3\"\n      placeholder=\"tone\"\n      seed=\"item-05\"\n      cover={{ title: \"달빛 아래 도서관\", sub: \"한서윤 지음\" }}\n    />\n  }\n  badges={<StatusBadge tone=\"success\">대출 가능</StatusBadge>}\n  action={<Button variant=\"outline\">예약</Button>}\n/>"
+      "snippet": "import { Button, Photo, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<ProductCard\n  href=\"#p-m-book\"\n  name=\"달빛 아래 도서관\"\n  eyebrow=\"소설 · 대출 가능\"\n  description=\"오래된 도서관에서 밤마다 열리는 작은 모임의 이야기입니다. 사서가 남긴 메모를 따라 서가를 지나면 다른 계절이 열립니다.\"\n  media={\n    <Photo\n      src={null}\n      alt=\"\"\n      placeholder=\"tone\"\n      seed=\"item-05\"\n      cover={{ title: \"달빛 아래 도서관\", sub: \"한서윤 지음\" }}\n    />\n  }\n  badges={<StatusBadge tone=\"success\">대출 가능</StatusBadge>}\n  action={<Button variant=\"outline\">예약</Button>}\n/>"
     }
   ]
 }

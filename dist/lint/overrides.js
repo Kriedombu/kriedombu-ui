@@ -8,11 +8,14 @@
 //   라. 앱 코드 글자 속 `.kui-` · `[data-slot="부품 자리"]` 선택자(querySelector · <style> 글) — 부품 안쪽을 부름
 //   마. 앱 요소에 부품의 data-slot(부품이 쓰는 이름)을 달아 부품 규칙(인쇄 · 초점 등)을 빌림
 //   바. style 안에서 부품 토큰(--kui-*) · 역할 색(--accent …) · HeroUI 변수(--disabled-opacity …)를 다시 정함
+//   사. 표시 단계 토큰(--kui-display-* — 결정 161 G5 닫힌 꼴)을 앱 CSS · 코드 글자가 부름 — 읽기만 해도 막는다(쓰는 길은 틀 자료 header.size="display" · 히어로 · 배너 자리)
 // 허용: 데모 배치 클래스(demo-*) · 토큰을 읽기만 하는 것(var(--kui-…)) · 테마 · 밀도 · 모서리 문맥(data-kui-theme · data-density · data-radius) ·
 //   모양 없는 부품(PLAIN_PARTS) · 탈출 표기(`kui-allow overrides: 이유` — 같은 줄 또는 윗줄 · 장부에 셈)
 import { ESCAPE, PLAIN_PARTS } from "./assembly.js";
-import { lineOf, maskJsComments, selectors } from "./source-text.js";
+import { lineOf, mask, maskJsComments, selectors } from "./source-text.js";
 const PKG = /^kriedombu-ui(\/.*)?$/;
+/** 표시 단계 토큰 이름(사.) */
+const DISPLAY_TOKEN = /--kui-display-[\w-]*/g;
 /** <Tag … > 의 깊이 0 속성 이름 · 자리(중괄호 · 문자열 안은 건너뜀) */
 function attrsAt(text, start) {
     const names = [];
@@ -91,6 +94,10 @@ export function findOverrides(files, data) {
                 if (why.length)
                     add(s.line, "가. CSS 겨냥", `${s.shown.slice(0, 90)} — ${why.join(" · ")}`);
             }
+            // 사. 표시 단계 토큰 — 주석 밖 어디든(선언 값 · 변수 정의)
+            const css = mask(src, { strings: false });
+            for (const m of css.matchAll(DISPLAY_TOKEN))
+                add(lineOf(css, m.index), "사. 표시 단계를 씀", m[0]);
             continue;
         }
         const text = maskJsComments(src);
@@ -127,6 +134,9 @@ export function findOverrides(files, data) {
                 for (const tok of s.split(/\s+/))
                     if (/^kui-|\.kui-|\[data-slot/.test(tok))
                         add(line, "다. 부품 클래스를 씀", tok);
+            // 사. 표시 단계 토큰 — class 토막 · style 값 · 템플릿 글 어디든
+            for (const m of s.matchAll(DISPLAY_TOKEN))
+                add(line, "사. 표시 단계를 씀", m[0]);
             // 라. 선택자 글자
             if (!inClass) {
                 if (/(^|[\s,>+~(])\.kui-[\w-]/.test(s))

@@ -3,6 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 66 명령 결과 자리 — 대런 웹 command-result.tsx. 명령한 줄은 목록에서 사라질 수 있어 결과를 목록 위 같은 자리에 둔다
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, } from "react";
 import { refocusAfterOverlay } from "../behavior/refocus.js";
+import { ReloadButton } from "../button/ReloadButton.js";
 import { RetryButton } from "../button/RetryButton.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
@@ -48,7 +49,7 @@ export function CommandResultSlot({ id, ...rest }) {
             "aria-describedby": text ? textId : undefined,
         }), children: r && (
         // 같은 글을 다시 보내도 읽히게 새로 그린다
-        _jsxs(AlertFrame, { tone: isError ? "danger" : "success", titleId: titleId, descriptionId: textId, title: title, description: text, "data-result": r.kind, children: [r.warning && (_jsxs("p", { className: "kui-command-warning", children: [_jsx(StatusIcon, { kind: "warning", size: 14 }), _jsx("span", { children: r.warning })] })), (r.action || r.retry) && (_jsxs(AlertActions, { children: [r.retry && (_jsx(RetryButton, { onRetry: r.retry, label: copy.command.retry, size: "sm", "data-slot": "command-retry" })), r.action] }))] }, n)) }));
+        _jsxs(AlertFrame, { tone: isError ? "danger" : "success", titleId: titleId, descriptionId: textId, title: title, description: text, "data-result": r.kind, children: [r.warning && (_jsxs("p", { className: "kui-command-warning", children: [_jsx(StatusIcon, { kind: "warning", size: 14 }), _jsx("span", { children: r.warning })] })), (r.action || r.retry || r.reload) && (_jsxs(AlertActions, { children: [r.retry && (_jsx(RetryButton, { onRetry: r.retry, label: copy.command.retry, size: "sm", "data-slot": "command-retry" })), r.reload && (_jsx(ReloadButton, { size: "sm", "data-slot": "command-reload" })), r.action] }))] }, n)) }));
 }
 /** 한 줄 상태 글 — 빈 때도 한 줄을 비워 두어 글이 떠도 아래를 밀지 않는다 */
 export function StatusLine({ children, tone, ...rest }) {

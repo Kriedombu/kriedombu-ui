@@ -1,4 +1,4 @@
-export { AdminFrame } from "./AdminFrame.js";
+export { AdminFrame, } from "./AdminFrame.js";
 export { DetailPage } from "./DetailPage.js";
 export { DocumentPage } from "./DocumentPage.js";
 export { FocusPage } from "./FocusPage.js";

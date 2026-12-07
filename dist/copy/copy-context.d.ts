@@ -133,6 +133,10 @@ export declare const useCopy: () => {
         outOfRange: (min?: string, max?: string) => string;
         incomplete: string;
         today: string;
+        weekdays: string;
+        monthDay: (m: number, d: number) => string;
+        long: (y: number, m: number, d: number) => string;
+        withWeekday: (day: string, weekday: string) => string;
     };
     time: {
         period: string;
@@ -445,6 +449,9 @@ export declare const useCopy: () => {
     rowMenu: {
         label: (name: string) => string;
     };
+    pageHead: {
+        more: string;
+    };
     toast: {
         region: string;
         close: string;
@@ -538,6 +545,7 @@ export declare const useCopy: () => {
         label: string;
     };
     userMenu: string;
+    userMenuFor: (name: string) => string;
     price: {
         won: (value: number) => string;
     };

@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
 import { type HeadingLevel } from "./Panel.tsx";
 export type SummaryPanelProps = DomProps & {
@@ -9,10 +9,8 @@ export type SummaryPanelProps = DomProps & {
     children?: ReactNode;
     /** 단추 줄 — 판(부모 480 이하)에서 꽉 찬다 */
     footer?: ReactNode;
-    /** 두 열일 때 머리글 아래에 붙어 따라온다. 판이 화면보다 길면 따라오지 않는다(05 40-16) */
-    isSticky?: boolean;
 };
-export declare function SummaryPanel({ title, headingLevel, meta, children, footer, isSticky, ...rest }: SummaryPanelProps): import("react").JSX.Element;
+export declare function SummaryPanel({ title, headingLevel, meta, children, footer, ...rest }: SummaryPanelProps): import("react").JSX.Element;
 export type AsidePanelProps = DomProps & {
     /** 「주문 요약과 활동」 */
     "aria-label": string;

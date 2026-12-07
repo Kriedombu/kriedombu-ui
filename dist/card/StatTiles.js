@@ -11,10 +11,13 @@ export function StatTiles({ label, tiles, total, formatValue = comma, ...rest })
     if (!tiles.length)
         return null;
     const body = (t, badge) => {
-        const share = total && t.value !== null
-            ? copy.stat.share(Math.round((t.value / total) * 100))
+        // 글 값(G8)은 숫자 서식 · 단위 · 몫을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
+        const num = typeof t.value === "number" ? t.value : null;
+        const text = typeof t.value === "string" ? t.value : null;
+        const share = total && num !== null
+            ? copy.stat.share(Math.round((num / total) * 100))
             : null;
-        return (_jsxs(_Fragment, { children: [badge ? (_jsx(StatusBadge, { tone: t.tone, icon: null, children: t.label })) : (_jsx("span", { className: "kui-stat-label", children: t.label })), " ", _jsxs("span", { className: "kui-stat-value", children: [t.value === null ? copy.emptyValue : formatValue(t.value), t.value !== null && (_jsx("span", { className: "kui-stat-unit", children: t.unit ?? copy.stat.unit }))] }), t.hint && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: t.hint })] })), share && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: share })] }))] }));
+        return (_jsxs(_Fragment, { children: [badge ? (_jsx(StatusBadge, { tone: t.tone, icon: null, children: t.label })) : (_jsx("span", { className: "kui-stat-label", children: t.label })), " ", text !== null ? (_jsx("span", { className: "kui-stat-value", "data-text": "", children: text.trim() ? text : copy.emptyValue })) : (_jsxs("span", { className: "kui-stat-value", children: [num === null ? copy.emptyValue : formatValue(num), num !== null && (_jsx("span", { className: "kui-stat-unit", children: t.unit ?? copy.stat.unit }))] })), t.hint && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: t.hint })] })), share && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: share })] }))] }));
     };
     // 링크 칸이 하나도 없으면 읽는 판 묶음
     if (!tiles.some((t) => t.href))

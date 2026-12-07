@@ -22,10 +22,142 @@
     gap: var(--kui-k);
     min-width: 0;
   }
-  /* 두 칸(94 Split) 안의 본문 · 옆칸은 줄 높이까지 늘어난다 — 안의 사진 넘김 · 요약 판이 따라올(sticky) 자리 */
+  /* 행동 줄 넘침(결정 161 G3-5 — Polaris Page rollup): 넓은 줄(보조 둘 + 「더보기」)과 좁은 줄(「더보기」 하나)을 다 그리고 부모 480 아래에서 좁은 줄만.
+     감싸개는 상자를 만들지 않는다(display: contents — 안의 단추가 단추 줄의 칸) */
+  .kui-page-fold {
+    display: contents;
+  }
+  .kui-page-fold[data-fold="narrow"] {
+    display: none;
+  }
+  @container kui (max-width: 480px) {
+    .kui-page-fold[data-fold="wide"] {
+      display: none;
+    }
+    .kui-page-fold[data-fold="narrow"] {
+      display: contents;
+    }
+  }
+  /* 화면 폭 띠(결정 161 G4 — docs/빈틈-G-판정.md G4-1 … 9). 띠는 틀 맨 위 Container 밖 형제라 셸 main 폭(= 화면 폭) 끝까지 닿는다(100vw 없음).
+     바탕은 accent-soft 하나(G4-5) — 색 · 여백을 고르지 않는다(Primer Section 「닫힌 바탕 이름 + 닫힌 여백」). 띠 아래 본문과의 틈은 본문 쪽 위 --sec */
+  /* 띠 머리(header.band) — 위아래는 틀 값 --sec(G4-7 · 촘촘 24 · 보통 32 · 넉넉 40), 안의 머리는 본문과 같은 쪽 폭 Container */
+  .kui-page-band {
+    min-width: 0;
+    padding-block: var(--kui-sec);
+    background: var(--accent-soft);
+  }
+  /* 띠 안 상위 링크는 둘레 글 색 — --link가 accent-soft 위 4.39(웹 라이트 · AA 못 미침)라 /guide 머리 판과 같은 tone inherit 꼴(권고-기록 2026-12-01 D4) · 밑줄은 그대로 */
+  .kui-page-band .kui-page-parent .kui-back-link {
+    color: inherit;
+  }
+  /* 첫 화면 띠(OverviewPage hero) — 띠가 칸 질의 kui-hero(글 · 그림 나란히 문턱 760 · 제목 표시 단계 문턱 1024를 띠 폭으로 잼) */
+  .kui-hero {
+    container: kui-hero / inline-size;
+    min-width: 0;
+    background: var(--accent-soft);
+  }
+  /* 이름 줄 격자(Mulligan · Comeau · Powell left-only): 쪽 폭 w = min(쪽 최대, 띠) · 쪽 열 c = w − 좌우 --gut.
+     글 칸 = [content-start, media-start] — 왼쪽 --gut + c × 0.6(G4-2 글 60 · Polaris MediaCard), 안의 Container(full)가 좌우 --gut을 넣어 글은 본문과 같은 왼쪽 선 ·
+     그림과의 틈 --gut. 그림 칸 = [media-start, full-end] — c × 0.4 + 끝 쪽 여백 전부(G4-8 1584 위에서도 화면 끝까지) */
+  .kui-hero-grid {
+    --_w: min(var(--kui-page-max), 100%);
+    --_c: calc(var(--_w) - 2 * var(--kui-gut));
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(0, 1fr)
+      [content-start] calc(var(--kui-gut) + var(--_c) * 0.6)
+      [media-start] calc(var(--_c) * 0.4 + var(--kui-gut))
+      [content-end] minmax(0, 1fr)
+      [full-end];
+    min-width: 0;
+  }
+  .kui-hero-text {
+    grid-column: content-start / media-start;
+    align-self: center;
+    min-width: 0;
+    /* G4-6 위아래 64(Radix Section 3 — --space-9) · 최소 높이 없음(내용 높이 + 64) */
+    padding-block: var(--kui-space-9);
+  }
+  .kui-hero-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kui-card-p);
+    min-width: 0;
+  }
+  .kui-hero-copy {
+    display: grid;
+    gap: var(--kui-space-1);
+    min-width: 0;
+  }
+  .kui-hero-title {
+    margin: 0;
+    min-width: 0;
+    color: var(--foreground);
+  }
+  /* 설명 — 머리 설명 줄(83 .kui-page-sub)과 같은 값(표시 머리 PageHead size="display"도 같은 설명 글) */
+  .kui-hero-sub {
+    margin: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .kui-hero-actions {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* 그림 칸 — 띠 높이 전체(격자 줄이 늘인 칸이라 Photo ratio="fill"이 채움 · 모서리 없음) */
+  .kui-hero-media {
+    grid-column: media-start / full-end;
+    min-width: 0;
+  }
+  /* 좁은 띠(760 아래 — G4-4 Split half 문턱): 한 열 · 그림은 글 아래 16:9로 화면 끝에서 끝까지(G4-3 — Primer Hero block-end · WCAG Reflow) */
+  @container kui-hero (width < 760px) {
+    .kui-hero-grid {
+      grid-template-columns: [full-start content-start] minmax(
+          0,
+          1fr
+        ) [content-end full-end];
+    }
+    .kui-hero-text {
+      grid-column: full-start / full-end;
+    }
+    .kui-hero-media {
+      grid-column: full-start / full-end;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* 두 칸(94 Split) 안의 본문 · 옆칸은 줄 높이까지 늘어난다 — 안의 사진 넘김 자리 */
   .kui-split-cell > .kui-page-main,
   .kui-split-cell > .kui-page-aside {
     flex: 1 0 auto;
+  }
+  /* 옆칸 따라옴(asideSticky — 결정 161 G7 · Primer PageLayout.Pane sticky). 따라오는 옆칸은 제 높이 그대로(칸 = 줄 높이가 따라올 자리) — 길이를 재는 것도 이 높이.
+     두 열일 때만(G7-5 · G7-6): aside 부모 800 · half 부모 760(94 Split과 같은 문턱). 위 = 머리글 + --sec(G7-3 — 보통 32 · 쪽 위 여백과 같은 값).
+     옆칸이 (화면 − 머리글 − 틈)보다 길면 data-follow="tall"로 풀림(G7-4 · 9 — page-aside.tsx). 높이 480 아래 화면은 자바스크립트 전에도 풀어 둠(WCAG C34 예시 값) */
+  .kui-split-cell > .kui-page-aside[data-follow] {
+    flex: none;
+  }
+  @media (min-height: 480px) {
+    @container kui (min-width: 800px) {
+      .kui-split[data-layout="aside"]:not([data-single])
+        > .kui-split-cell
+        > .kui-page-aside[data-follow="on"] {
+        position: sticky;
+        top: calc(var(--kui-header-h) + var(--kui-sec));
+      }
+    }
+    @container kui (min-width: 760px) {
+      .kui-split[data-layout="half"]:not([data-single])
+        > .kui-split-cell
+        > .kui-page-aside[data-follow="on"] {
+        position: sticky;
+        top: calc(var(--kui-header-h) + var(--kui-sec));
+      }
+    }
   }
   /* 상세 반반 — 옆칸(구매 칸)은 최대 448(70 화면3 「오른쪽(최대 448)」) */
   .kui-page-aside[data-width="half"] {
@@ -238,11 +370,104 @@
   .kui-site-frame-gap {
     flex: 1 1 0%;
   }
+  /* 셸 높이 — 짧은 쪽에서도 화면 높이(− 위 띠 · 앱의 위 막대 = --kui-top-h)를 채워 바닥글이 화면 아래에(AdminFrame · FocusPage와 같은 식 · 결정 161 G1).
+     위 띠는 이 칸 밖 앞 형제라 붙은 머리글의 칸(이 칸)은 띠를 빼고 시작한다 */
+  .kui-site-frame {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
+  }
   .kui-frame-main {
     min-width: 0;
   }
+  .kui-site-frame > .kui-frame-main {
+    flex: 1 0 auto;
+  }
   .kui-site-frame-line {
     margin: 0;
+  }
+
+  /* 머리글 자리(결정 161 G1) — 검색 칸은 칸 1024부터 256(잎 기본 프리셋 w-64 · 판정 그림), 아래는 돋보기 → 위 서랍(G1-2 가).
+     주요 행동은 칸 640부터(G1-3 나) · 모드 · 계정은 navWideFrom부터(그 아래는 서랍) */
+  .kui-site-search {
+    display: inline-flex;
+    flex: 0 1 256px;
+    min-width: 0;
+  }
+  .kui-site-search > * {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kui-site-search-open,
+  .kui-site-action,
+  .kui-site-wide {
+    display: inline-flex;
+    flex: none;
+  }
+  @container kui-shell (width < 1024px) {
+    .kui-site-search,
+    .kui-site-wide[data-wide-from="1024"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width >= 1024px) {
+    .kui-site-search-open {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 768px) {
+    .kui-site-wide[data-wide-from="768"] {
+      display: none;
+    }
+  }
+  @container kui-shell (width < 640px) {
+    .kui-site-action {
+      display: none;
+    }
+  }
+  /* 계정 단추(G1-4 다) — 머리글자 32(88 Avatar md · 사용자 메뉴 크기) + 이름. 긴 이름은 한 줄 말줄임(이름 전체는 접근 이름에) */
+  .kui-site-account {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kui-space-2);
+    min-width: 0;
+  }
+  .kui-site-account-name {
+    max-width: calc(var(--kui-space-9) * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 바닥글(결정 161 G1-5 다) — 여러 열 링크 → 로고 줄(머리글 로고와 같은 값) → 글 줄. 사이는 --k, 열 사이는 --gut(판정 그림 /gap/g1 footer=groups).
+     열은 최소 160 자동 채움(GOV.UK footer navigation 열 · 좁으면 한 열씩) · 열 제목은 본문 크기 굵게 · 링크는 둘레 글 색 · 혼자 선 링크(누름 24) */
+  .kui-site-frame-foot {
+    display: grid;
+    gap: var(--kui-k);
+    min-width: 0;
+  }
+  .kui-site-frame-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: var(--kui-k) var(--kui-gut);
+    padding-block-end: var(--kui-k);
+  }
+  .kui-site-frame-group {
+    min-width: 0;
+  }
+  .kui-site-frame-group-title {
+    margin: 0 0 var(--kui-space-2);
+    font-size: var(--kui-b);
+    line-height: var(--kui-b-lh);
+    font-weight: var(--kui-weight-strong);
+  }
+  .kui-site-frame-group-links {
+    display: grid;
+    gap: var(--kui-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   /* 어드민 셸 — 옆 막대는 화면 높이로 위에 붙고, 상단바 높이는 머리글과 같은 식(05 60·70-4) · 층 40(05 70-8) */

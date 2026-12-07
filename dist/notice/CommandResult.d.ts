@@ -8,11 +8,20 @@ export type CommandResult = {
     text?: ReactNode;
     /** 성공 + 경고 — 일어났다. 경고는 한 줄로 덧붙인다 */
     warning?: ReactNode;
-    /** 다음에 할 일(예: 「화면 새로고침」) */
+    /** 다음에 할 일 — 앱의 단추 · 링크(화면 새로고침은 reload) */
     action?: ReactNode;
+} & ({
     /** 있으면 다시 시도 — 같은 시도 열쇠(104)는 쓰는 쪽 */
     retry?: () => void | Promise<unknown>;
-};
+    reload?: never;
+} | {
+    /**
+     * 화면 새로고침(ReloadButton — 지금 주소의 문서를 다시 엶) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에.
+     * 다시 시도와 함께 두지 않는다(결정 161 G11-6)
+     */
+    reload: true;
+    retry?: never;
+});
 export type ShowResult = (result: CommandResult | null, options?: {
     /** 명령한 단추가 사라질 때 — 자리로 초점. 그때는 초점으로만 읽힌다 */
     focus?: boolean;

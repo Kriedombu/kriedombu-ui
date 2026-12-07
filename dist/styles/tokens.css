@@ -25,6 +25,15 @@
     --kui-space-7: 40px;
     --kui-space-8: 48px;
     --kui-space-9: 64px;
+    --kui-display-7: 28px;
+    --kui-display-7-lh: 36px;
+    --kui-display-7-ls: -0.21px;
+    --kui-display-8: 35px;
+    --kui-display-8-lh: 40px;
+    --kui-display-8-ls: -0.35px;
+    --kui-display-9: 60px;
+    --kui-display-9-lh: 60px;
+    --kui-display-9-ls: -1.5px;
     --kui-motion-fast-01: 100ms;
     --kui-motion-fast-02: 120ms;
     --kui-motion-moderate-01: 150ms;
@@ -38,12 +47,13 @@
     --kui-header-h: 4rem;
     --kui-float-h: 0px;
     --kui-top-h: 0px;
+    --kui-bottom-h: 0px;
     --kui-toast-h: 0px;
-    --kui-screen-h: 100vh;
+    --kui-screen-h: calc(100vh - var(--kui-bottom-h));
   }
   @supports (height: 100dvh) {
     :root {
-      --kui-screen-h: 100dvh;
+      --kui-screen-h: calc(100dvh - var(--kui-bottom-h));
     }
   }
   :root,

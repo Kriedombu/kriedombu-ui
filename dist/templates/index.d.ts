@@ -1,4 +1,4 @@
-export { AdminFrame, type AdminFrameProps } from "./AdminFrame.tsx";
+export { AdminFrame, type AdminFrameProps, type AdminFrameUser, } from "./AdminFrame.tsx";
 export { DetailPage, type DetailPageProps } from "./DetailPage.tsx";
 export { DocumentPage, type DocumentPageProps } from "./DocumentPage.tsx";
 export { FocusPage, type FocusPageProps } from "./FocusPage.tsx";
@@ -7,5 +7,5 @@ export { ListDetailPage, type ListDetailPageProps } from "./ListDetailPage.tsx";
 export { ListPage, ListPageFilterToggle, type ListPageFilterToggleProps, type ListPageProps, } from "./ListPage.tsx";
 export { OverviewPage, type OverviewPageProps } from "./OverviewPage.tsx";
 export { PlainFrame, type PlainFrameProps } from "./PlainFrame.tsx";
-export { SiteFrame, type SiteFrameProps, type SiteFrameTool, } from "./SiteFrame.tsx";
-export type { LinkAction, PageAction, PageBack, PageHeader, PageHeadSlots, PageWidth, PressAction, PrintAction, SecondaryAction, SubmitAction, } from "./types.ts";
+export { SiteFrame, type SiteFrameAccount, type SiteFrameAction, type SiteFrameFooter, type SiteFrameFooterGroup, type SiteFrameProps, type SiteFrameSearch, type SiteFrameTool, type SiteFrameTop, } from "./SiteFrame.tsx";
+export type { HeroAction, LinkAction, MenuAction, PageAction, PageBack, PageHeader, PageHeadSlots, PageHero, PageHeroMedia, PageWidth, PressAction, PrintAction, SecondaryAction, SubmitAction, UserMenuGroup, UserMenuItem, } from "./types.ts";

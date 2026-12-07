@@ -37,6 +37,8 @@ export type RenderReport = {
         breadcrumb: number;
         parent: number;
     };
+    /** 보이는 세로 상품 카드의 그림 틀 비율 → 카드 수 */
+    photoRatios: Record<string, number>;
 };
 /** 그린 쪽을 잰다 — violations가 비면 통과 */
 export declare function checkRender(page: EvaluatePage, options?: RenderCheckOptions): Promise<RenderReport>;

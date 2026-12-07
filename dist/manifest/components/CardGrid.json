@@ -40,6 +40,16 @@
       },
       "description": "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함"
     },
+    "photoRatio": {
+      "required": false,
+      "tsType": {
+        "name": "PhotoRatio"
+      },
+      "defaultValue": {
+        "value": "\"1:1\""
+      },
+      "description": "안 상품 카드의 그림 틀 비율 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 격자 하나에 하나(카드에는 적지 않음)"
+    },
     "children": {
       "required": true,
       "tsType": {
@@ -63,12 +73,12 @@
     {
       "id": "card-grid--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\">{cards}</CardGrid>\n</Split>"
+      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n</Split>"
     },
     {
       "id": "card-grid--2",
       "name": "황금 페이지 list-page",
-      "snippet": "import { CardGrid, Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<CardGrid aria-label=\"상품 목록\">\n  {PRODUCTS.map((p) => (\n    <ProductCard\n      key={p.id}\n      href={`${PATH}?id=${p.id}`}\n      name={p.name}\n      photo={{ ratio: \"1:1\" }}\n      description={p.note}\n      badges={\n        p.id === \"p02\" ? (\n          <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n        ) : undefined\n      }\n      price={<Price value={p.price} />}\n    />\n  ))}\n</CardGrid>"
+      "snippet": "import { CardGrid, Price, ProductCard, StatusBadge } from \"kriedombu-ui\"\n\n<CardGrid aria-label=\"상품 목록\" photoRatio=\"1:1\">\n  {PRODUCTS.map((p) => (\n    <ProductCard\n      key={p.id}\n      href={`${PATH}?id=${p.id}`}\n      name={p.name}\n      photo={{ src: null }}\n      description={p.note}\n      badges={\n        p.id === \"p02\" ? (\n          <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n        ) : undefined\n      }\n      price={<Price value={p.price} />}\n    />\n  ))}\n</CardGrid>"
     },
     {
       "id": "card-grid--3",

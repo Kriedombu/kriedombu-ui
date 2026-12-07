@@ -7,6 +7,7 @@ export { ButtonLink } from "./ButtonLink.js";
 export { CopyButton } from "./CopyButton.js";
 export { IconButton } from "./IconButton.js";
 export { PrintButton } from "./PrintButton.js";
+export { ReloadButton } from "./ReloadButton.js";
 export { RetryButton } from "./RetryButton.js";
 export { SaveToggle } from "./SaveToggle.js";
 export { StableLabel } from "./StableLabel.js";

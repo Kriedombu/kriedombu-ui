@@ -10,6 +10,7 @@ import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { WillRemove } from "./StickyBarItem.js";
 import { observeSize } from "../core/observe-size.js";
+import { dropPageVar, onBottomTotal, setPageVar } from "../layout/page-vars.js";
 /** 두 번 누름이 밀려 올라온 다음 줄까지 제거하지 않게 하는 때(ms) */
 const AGAIN_MS = 500;
 const flat = (node) => Children.toArray(node).flatMap((c) => isValidElement(c) && c.type === Fragment
@@ -43,34 +44,60 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
     const isInside = useRef(false);
     const gone = useRef(null);
     const removedAt = useRef(-AGAIN_MS);
-    const [height, setHeight] = useState(0);
     const [own, setOwn] = useState(defaultExpanded);
     const open = isExpanded ?? own;
     const hasDetail = flat(detail).length > 0;
-    // 막대 높이를 문서(틀이면 틀)에 적는다 — scroll-padding-bottom이 읽어 Tab 초점과 앵커를 막대 위에 둔다
+    // 막대 높이를 적는다 — 틀 안 sticky는 그 틀에, 아니면 쪽 변수 장부(114 usePageVar와 같은 장부)에.
+    //  --kui-float-h(막대 윗변 · 글쇠판 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 초점과 앵커를 막대 위에 둔다.
+    //  고정(fixed)이면 쉬는 높이(막대 + 띄움 — 글쇠판 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
+    //  문서 끝 여백은 html padding-bottom 한 곳(결정 161 G14 · WCAG C43). 앱 막대가 아래에 있으면 그 위로 쌓인다(--_below)
     useEffect(() => {
         const el = bar.current;
         if (!el)
             return;
         const frame = position === "sticky" ? frameOf(el) : null;
-        const host = frame ?? document.documentElement;
+        const me = Symbol("sticky-bar");
+        let below = 0;
+        let lifted = 0;
         const write = () => {
-            const gap = parseFloat(getComputedStyle(el).bottom) || 0;
-            const h = Math.ceil(el.offsetHeight + gap);
-            host.style.setProperty("--kui-float-h", `${h}px`);
-            if (frame)
-                frame.style.scrollPaddingBottom = `${h + 12}px`;
-            setHeight(Math.ceil(el.offsetHeight));
+            // 계산된 bottom = 아래 몫(--_below) + 띄움(--_gap) + 글쇠판 올림(--_lift)
+            const bottom = parseFloat(getComputedStyle(el).bottom) || 0;
+            const h = el.offsetHeight;
+            const top = Math.ceil(h + bottom);
+            if (frame) {
+                frame.style.setProperty("--kui-float-h", `${top}px`);
+                frame.style.scrollPaddingBottom = `${top + 12}px`;
+                return;
+            }
+            setPageVar("--kui-float-h", me, top);
+            if (position === "fixed")
+                setPageVar("--kui-bottom-h", me, Math.ceil(h + bottom - below - lifted), {
+                    above: true,
+                    onStack: (b) => {
+                        below = b;
+                        el.style.setProperty("--_below", `${b}px`);
+                        write();
+                    },
+                });
         };
         write();
         const stop = observeSize(el, write);
+        // 문서에 붙은 sticky — 화면 아래 고정 막대(앱 막대 · 다른 StickyBar) 위에 붙는다
+        const unlisten = position === "sticky" && !frame
+            ? onBottomTotal((total) => {
+                below = total;
+                el.style.setProperty("--_below", `${total}px`);
+                write();
+            })
+            : null;
         // 화면 글쇠판이 올라오면 그 위로(핀치 확대는 세지 않는다)
         const vv = window.visualViewport;
         const lift = () => {
             const up = vv && Math.abs(vv.scale - 1) < 0.01
                 ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
                 : 0;
-            el.style.setProperty("--_lift", `${Math.round(up)}px`);
+            lifted = Math.round(up);
+            el.style.setProperty("--_lift", `${lifted}px`);
             write();
         };
         if (position === "fixed") {
@@ -79,11 +106,17 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         }
         return () => {
             stop();
+            unlisten?.();
             vv?.removeEventListener("resize", lift);
             vv?.removeEventListener("scroll", lift);
-            host.style.removeProperty("--kui-float-h");
-            if (frame)
+            if (frame) {
+                frame.style.removeProperty("--kui-float-h");
                 frame.style.scrollPaddingBottom = "";
+            }
+            else {
+                dropPageVar("--kui-float-h", me);
+                dropPageVar("--kui-bottom-h", me);
+            }
         };
     }, [position]);
     // 키보드 초점이 막대에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
@@ -190,11 +223,11 @@ function Bar({ position = "fixed", summaryLabel, summaryValue, summaryNote, chil
         ? summaryLabel
         : (summaryLabel ?? copy.stickyBar.changed(changed));
     const hasSummary = label !== undefined || summaryValue !== undefined || Boolean(summaryNote);
-    return (_jsxs(_Fragment, { children: [position === "fixed" && (_jsx("div", { "aria-hidden": "true", "data-slot": "sticky-bar-space", style: { height } })), _jsxs("div", { ...domProps(rest, "sticky-bar"), ref: bar, "data-float-avoid": "", "data-position": position, "data-look": changed === undefined ? "bar" : "save", className: "kui-sticky", children: [_jsx("div", { "aria-live": "polite", className: "kui-sticky-notice", children: notice }), (hasDetail || onClear) && (_jsxs("div", { className: "kui-sticky-head", children: [hasDetail && (_jsxs(Button, { variant: "ghost", ref: toggle, "data-slot": "sticky-bar-toggle", "aria-expanded": open, "aria-controls": listId, endIcon: open ? _jsx(ChevronDown, {}) : _jsx(ChevronUp, {}), onPress: () => {
-                                    if (isExpanded === undefined)
-                                        setOwn(!open);
-                                    onExpandedChange?.(!open);
-                                }, children: [detailLabel, _jsxs("span", { className: "kui-sr-only", children: [" ", open ? copy.stickyBar.collapse : copy.stickyBar.expand] })] })), onClear && (_jsx(Button, { variant: "text", tone: "danger", "data-slot": "sticky-bar-clear", onPress: onClear, children: clearLabel ?? copy.stickyBar.clear }))] })), hasDetail && (_jsx("div", { className: "kui-sticky-fold", "data-slot": "sticky-bar-fold", "data-open": open ? "" : undefined, inert: !open, children: _jsx("div", { className: "kui-sticky-fold-in", children: _jsx(WillRemove.Provider, { value: willRemove, children: _jsx("ul", { ref: list, id: listId, "aria-label": copy.stickyBar.list, className: "kui-sticky-list", children: detail }) }) }) })), _jsxs("div", { className: "kui-sticky-foot", children: [hasSummary && (_jsxs("p", { className: "kui-sticky-sum", "data-slot": "sticky-bar-summary", children: [_jsxs("span", { className: "kui-sticky-total", children: [label !== undefined && _jsx("span", { children: label }), summaryValue !== undefined && (_jsx("strong", { className: "kui-sticky-value", children: summaryValue }))] }), summaryNote && (_jsx("span", { className: "kui-sticky-note", children: summaryNote }))] })), _jsx(ButtonGroup, { children: lockOthers(children) })] })] })] }));
+    return (_jsxs("div", { ...domProps(rest, "sticky-bar"), ref: bar, "data-float-avoid": "", "data-position": position, "data-look": changed === undefined ? "bar" : "save", className: "kui-sticky", children: [_jsx("div", { "aria-live": "polite", className: "kui-sticky-notice", children: notice }), (hasDetail || onClear) && (_jsxs("div", { className: "kui-sticky-head", children: [hasDetail && (_jsxs(Button, { variant: "ghost", ref: toggle, "data-slot": "sticky-bar-toggle", "aria-expanded": open, "aria-controls": listId, endIcon: open ? _jsx(ChevronDown, {}) : _jsx(ChevronUp, {}), onPress: () => {
+                            if (isExpanded === undefined)
+                                setOwn(!open);
+                            onExpandedChange?.(!open);
+                        }, children: [detailLabel, _jsxs("span", { className: "kui-sr-only", children: [" ", open ? copy.stickyBar.collapse : copy.stickyBar.expand] })] })), onClear && (_jsx(Button, { variant: "text", tone: "danger", "data-slot": "sticky-bar-clear", onPress: onClear, children: clearLabel ?? copy.stickyBar.clear }))] })), hasDetail && (_jsx("div", { className: "kui-sticky-fold", "data-slot": "sticky-bar-fold", "data-open": open ? "" : undefined, inert: !open, children: _jsx("div", { className: "kui-sticky-fold-in", children: _jsx(WillRemove.Provider, { value: willRemove, children: _jsx("ul", { ref: list, id: listId, "aria-label": copy.stickyBar.list, className: "kui-sticky-list", children: detail }) }) }) })), _jsxs("div", { className: "kui-sticky-foot", children: [hasSummary && (_jsxs("p", { className: "kui-sticky-sum", "data-slot": "sticky-bar-summary", children: [_jsxs("span", { className: "kui-sticky-total", children: [label !== undefined && _jsx("span", { children: label }), summaryValue !== undefined && (_jsx("strong", { className: "kui-sticky-value", children: summaryValue }))] }), summaryNote && (_jsx("span", { className: "kui-sticky-note", children: summaryNote }))] })), _jsx(ButtonGroup, { children: lockOthers(children) })] })] }));
 }
 /** 아래 고정 막대 — 합계와 주 동작을 늘 보인다. changed를 주면 저장 막대(60+) */
 export function StickyBar(props) {

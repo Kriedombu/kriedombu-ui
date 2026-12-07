@@ -1,36 +1,109 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // 틀의 머리 · 행동 · 알림 자리(안쪽 도우미 — 내보내지 않음). 머리는 83 PageHead, 행동은 kui 단추만 그린다
 // 행동이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주 행동 하나면 단추 하나
+// 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 폭은 보조 둘까지 단추 · 나머지는
+//   「더보기」(G3-6) 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
+//   서버 그림 · 붙기 전과 같은 꼴(폭을 재지 않음). 폼 틀(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
+// 아이콘(G3-1 · 2): 글 앞 · 어느 행동이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
+import { ChevronDown, Printer } from "lucide-react";
 import { Children, Fragment, isValidElement } from "react";
+import { BackButton } from "../button/BackButton.js";
 import { Button } from "../button/Button.js";
 import { ButtonGroup } from "../button/ButtonGroup.js";
 import { ButtonLink } from "../button/ButtonLink.js";
-import { PrintButton } from "../button/PrintButton.js";
 import { domProps } from "../core/dom-props.js";
+import { Container } from "../layout/Container.js";
+import { Menu } from "../overlay/Menu.js";
 import { Skeleton, SkeletonGroup } from "../status/Skeleton.js";
 import { StatusBadge } from "../status/StatusBadge.js";
 import { PageHead } from "../text/PageHead.js";
-function actionOf(a, variant) {
-    const { label } = a;
+import { PageMore, PagePrint } from "./page-more.js";
+const isDev = process.env.NODE_ENV !== "production";
+/** 넓은 폭에서 단추로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」 · 결정 161 G3-5 나) */
+const SHOWN = 2;
+const isPrint = (a) => "print" in a && a.print === true;
+const isMenu = (a) => "menu" in a && a.menu !== undefined;
+/** 행동 아이콘 — 16 · 읽지 않음(단추가 감싸 aria-hidden) */
+const iconOf = (Icon) => (Icon ? _jsx(Icon, { size: 16 }) : undefined);
+const toneOf = (a) => "tone" in a && a.tone === "danger" ? "danger" : undefined;
+const disabledOf = (a) => "isDisabled" in a ? Boolean(a.isDisabled) : false;
+export function actionOf(a, variant, printIcon, key) {
     const attrs = domProps(a);
-    if ("print" in a && a.print)
-        return _jsx(PrintButton, { ...attrs, label: label }, `p-${label}`);
+    if (isPrint(a))
+        return _jsx(PagePrint, { ...attrs, label: a.label, icon: printIcon }, key);
+    const { label } = a;
+    const startIcon = iconOf(a.icon);
+    if (isMenu(a))
+        return (_jsx(Menu, { label: label, placement: "bottom end", sections: a.menu, onAction: a.onAction, trigger: _jsx(Button, { ...attrs, variant: "outline", startIcon: startIcon, endIcon: _jsx(ChevronDown, { size: 16 }), isDisabled: a.isDisabled, isPending: a.isPending, children: label }) }, key));
     if ("href" in a && a.href)
-        return (_jsx(ButtonLink, { ...attrs, variant: variant, href: a.href, children: label }, a.href));
+        return (_jsx(ButtonLink, { ...attrs, variant: variant, tone: toneOf(a), startIcon: startIcon, href: a.href, children: label }, key));
     if ("type" in a && a.type === "submit")
-        return (_jsx(Button, { ...attrs, variant: variant, type: "submit", isPending: a.isPending, children: label }, `s-${label}`));
+        return (_jsx(Button, { ...attrs, variant: variant, startIcon: startIcon, type: "submit", isPending: a.isPending, children: label }, key));
     const p = a;
-    return (_jsx(Button, { ...attrs, variant: variant, isPending: p.isPending, onPress: p.onPress, children: label }, `b-${label}`));
+    return (_jsx(Button, { ...attrs, variant: variant, tone: toneOf(a), startIcon: startIcon, isDisabled: disabledOf(a) || undefined, isPending: p.isPending, onPress: (e) => p.onPress(e.target), children: label }, key));
 }
-/** 행동 줄 — 보조가 있으면 ButtonGroup(주 단추가 처리 중이면 보조 잠김), 주 하나면 단추 하나 */
-export function actionsOf({ primaryAction, secondaryActions, }) {
-    const primary = primaryAction ? actionOf(primaryAction, "primary") : null;
-    if (!secondaryActions)
+/** 「더보기」 안 항목 — 그린 아이콘 · 글 · 주소 · 함수만(page-more.tsx) */
+function moreOf(a, rowIcons) {
+    const icon = rowIcons && !isPrint(a) ? iconOf(a.icon) : undefined;
+    if (isPrint(a))
+        return {
+            kind: "print",
+            label: a.label,
+            icon: rowIcons ? _jsx(Printer, { size: 16 }) : undefined,
+        };
+    if (isMenu(a))
+        return {
+            kind: "menu",
+            label: a.label,
+            sections: a.menu,
+            isDisabled: a.isDisabled,
+            isPending: a.isPending,
+            onAction: a.onAction,
+        };
+    if ("href" in a && a.href)
+        return {
+            kind: "link",
+            label: a.label,
+            href: a.href,
+            icon,
+            danger: toneOf(a) === "danger",
+        };
+    const p = a;
+    return {
+        kind: "press",
+        label: p.label,
+        icon,
+        danger: toneOf(p) === "danger",
+        isDisabled: p.isDisabled,
+        isPending: p.isPending,
+        onPress: p.onPress,
+    };
+}
+/** 행동 줄 — 보조가 있으면 ButtonGroup(주 단추가 처리 중이면 보조 잠김), 주 하나면 단추 하나. fold면 넘친 보조를 「더보기」로 접는다 */
+export function actionsOf({ primaryAction, secondaryActions, fold = true, }) {
+    const secs = secondaryActions ?? [];
+    const all = primaryAction ? [...secs, primaryAction] : [...secs];
+    // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 셈하지 않는다. 다른 행동이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+    const others = all.filter((a) => !isPrint(a));
+    const iconed = others.filter((a) => !isPrint(a) && a.icon);
+    if (isDev && iconed.length > 0 && iconed.length < others.length)
+        console.warn(`kriedombu-ui 페이지 틀: 행동 줄에 아이콘이 있는 행동(${iconed.map((a) => a.label).join(" · ")})과 없는 행동이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`);
+    const rowIcons = iconed.length > 0;
+    const printIcon = others.length === 0 || rowIcons;
+    const primary = primaryAction
+        ? actionOf(primaryAction, "primary", printIcon, "primary")
+        : null;
+    if (!secs.length)
         return primary;
     const pending = primaryAction && "isPending" in primaryAction
         ? Boolean(primaryAction.isPending)
         : false;
-    return (_jsxs(ButtonGroup, { isPending: pending, children: [secondaryActions.map((a) => actionOf(a, "outline")), primary] }));
+    const buttons = secs.map((a, i) => actionOf(a, "outline", printIcon, `s${i}`));
+    if (!fold)
+        return (_jsxs(ButtonGroup, { isPending: pending, children: [buttons, primary] }));
+    const items = secs.map((a) => moreOf(a, rowIcons));
+    // 감싸개(.kui-page-fold — 상자 없음)의 data-fold: wide는 부모 480 아래에서 숨고 narrow는 그 위에서 숨는다(templates.css). 9 ButtonGroup은 wide를 좁은 칸 수에 넣지 않는다
+    return (_jsxs(ButtonGroup, { isPending: pending, children: [buttons.slice(0, SHOWN).map((b, i) => (_jsx("span", { className: "kui-page-fold", "data-fold": "wide", children: b }, `w${i}`))), items.length > SHOWN && (_jsx("span", { className: "kui-page-fold", "data-fold": "wide", children: _jsx(PageMore, { items: items.slice(SHOWN) }) }, "more-wide")), _jsx("span", { className: "kui-page-fold", "data-fold": "narrow", children: _jsx(PageMore, { items: items }) }, "more-narrow"), primary] }));
 }
 /** 머리 줄 — 숨은 제목이면 h1 하나, 아니면 83 PageHead(상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동) */
 export function HeadSlot({ header, actions, }) {
@@ -38,7 +111,20 @@ export function HeadSlot({ header, actions, }) {
         return null;
     if (header.isHidden)
         return (_jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title }));
-    return (_jsx(PageHead, { title: header.title, description: header.description, meta: header.meta, parentLink: header.parentLink, back: header.parentLink ? undefined : header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
+    return (_jsx(PageHead, { title: header.title, size: header.size, description: header.description, meta: header.meta, parentLink: header.parentLink, back: header.parentLink ? undefined : header.back, badge: header.badge ? (_jsx(StatusBadge, { tone: header.badge.tone, icon: header.badge.icon, children: header.badge.label })) : undefined, actions: actions ?? undefined }));
+}
+/** 띠 머리(header.band — 결정 161 G4-1 · 5 · 7) — 틀 맨 위 화면 폭 띠(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 쪽 폭(Container)의 머리 줄.
+ *  column은 폼 한 열(560)의 자리 — 띠 안 머리도 본문 열과 같은 왼쪽 선. 숨은 제목이면 띠는 남기고(상태가 바뀌어도 띠 자리 그대로) 상위 링크만 보인다 */
+export function BandHead({ header, actions, width, column, }) {
+    const parent = header.parentLink ?? header.back;
+    const head = header.isHidden ? (_jsxs(_Fragment, { children: [parent && (_jsx("div", { className: "kui-page-parent", "data-slot": "page-parent", "data-print-hide": "", children: _jsx(BackButton, { variant: "link", href: parent.href, label: parent.label }) })), _jsx("h1", { className: "kui-sr-only", "data-slot": "page-title", children: header.title })] })) : (_jsx(HeadSlot, { header: header, actions: actions }));
+    return (_jsx("div", { className: "kui-page-band", "data-slot": "page-band", children: _jsx(Container, { size: width, children: column ? (_jsx("div", { className: "kui-form-column", "data-align": column, children: head })) : (head) }) }));
+}
+/** 띠 머리가 있으면 [띠 + 쪽] 두 형제(띠는 Container 밖 — 화면 폭), 없으면 쪽만 */
+export function Banded({ band, children, }) {
+    if (band == null)
+        return children;
+    return (_jsxs(_Fragment, { children: [band, children] }));
 }
 /** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 알림이 모두 false인 조각은 빈 자리 */
 function hasContent(node) {
@@ -53,8 +139,8 @@ export function NoticeSlot({ notice }) {
     return (_jsx("div", { className: "kui-page-notice", "data-slot": "page-notice", children: notice }));
 }
 /** 불러오는 중이면 본문을 뼈대 묶음으로 — Polaris SkeletonPage 꼴(틀이 불러오는 중 꼴을 정함). 머리(header)가 없으면 제목 자리 뼈대(40%)를 본문 위에 */
-export function BodySlot({ header, loading, children, }) {
+export function BodySlot({ header, titled = false, loading, children, }) {
     if (!loading)
         return children;
-    return (_jsx(SkeletonGroup, { ...domProps(loading), label: loading.label, children: _jsxs("div", { className: "kui-page-body", children: [header ? null : _jsx(Skeleton, { width: "40%" }), children] }) }));
+    return (_jsx(SkeletonGroup, { ...domProps(loading), label: loading.label, children: _jsxs("div", { className: "kui-page-body", children: [header || titled ? null : _jsx(Skeleton, { width: "40%" }), children] }) }));
 }

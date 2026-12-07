@@ -1,17 +1,20 @@
 import { type ReactNode } from "react";
 import { type ProductCardVariant } from "../card/card-variant.tsx";
 import { type DomProps } from "../core/dom-props.ts";
+import type { PhotoRatio } from "../photo/AspectRatio.tsx";
 import type { CollapseBelow, LayoutGap } from "./Container.tsx";
 export type CardGridProps = DomProps & {
     /** sm 작게 · md 보통 · lg 크게 */
     size?: "sm" | "md" | "lg";
     /** 안의 50 ProductCard 꼴 — 격자 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
     cardVariant?: ProductCardVariant;
+    /** 안의 50 ProductCard 세로 그림 틀 비율(사진 · media 모두) — 격자 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 격자가 이김 · 개발 경고) */
+    photoRatio?: PhotoRatio;
     /** 카드마다 항목 하나(li로 감싼다) */
     children: ReactNode;
 };
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
-export declare function CardGrid({ size, cardVariant, children, ...rest }: CardGridProps): import("react").JSX.Element;
+export declare function CardGrid({ size, cardVariant, photoRatio, children, ...rest }: CardGridProps): import("react").JSX.Element;
 export type ColumnsProps = DomProps & {
     count?: 2 | 3;
     /** panel 판 묶음(부모 640 · 16) · field 폼 칸(560 · --k) · section 설정 구역 카드(760 · --card-p) — 접힘 문턱과 사이의 기본 */

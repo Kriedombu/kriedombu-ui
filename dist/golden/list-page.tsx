@@ -50,13 +50,13 @@ export default function ProductsPage() {
             <FilterPanel groups={GROUPS} headingLevel={3} />
           </FilterDrawer>
         </ListPageFilterToggle>
-        <CardGrid aria-label="상품 목록">
+        <CardGrid aria-label="상품 목록" photoRatio="1:1">
           {PRODUCTS.map((p) => (
             <ProductCard
               key={p.id}
               href={`${PATH}?id=${p.id}`}
               name={p.name}
-              photo={{ ratio: "1:1" }}
+              photo={{ src: null }}
               description={p.note}
               badges={
                 p.id === "p02" ? (

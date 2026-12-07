@@ -127,6 +127,17 @@ export declare const ko: {
         outOfRange: (min?: string, max?: string) => string;
         incomplete: string;
         today: string;
+        /**
+         * 날짜 글 dateText의 낱말(빈틈 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
+         * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
+         */
+        weekdays: string;
+        /** 월일 꼴 「10월 12일」(G9-1) */
+        monthDay: (m: number, d: number) => string;
+        /** 긴 꼴 「2026년 10월 12일」(G9-1) · 월일 꼴이 기준 날과 다른 해일 때도(G9-4) */
+        long: (y: number, m: number, d: number) => string;
+        /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(G9-3 · 국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
+        withWeekday: (day: string, weekday: string) => string;
     };
     time: {
         /** 칸 옆 나눔 단추(26 · 결정 104 ①) */
@@ -451,6 +462,10 @@ export declare const ko: {
     rowMenu: {
         label: (name: string) => string;
     };
+    /** 페이지 틀 행동 줄 — 넘친 보조 행동을 담는 메뉴 단추(결정 161 G3-6) */
+    pageHead: {
+        more: string;
+    };
     toast: {
         region: string;
         close: string;
@@ -544,6 +559,8 @@ export declare const ko: {
         label: string;
     };
     userMenu: string;
+    /** 계정 메뉴 단추의 접근 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 틀 계정 자리 결정 161 G1-4) */
+    userMenuFor: (name: string) => string;
     price: {
         won: (value: number) => string;
     };

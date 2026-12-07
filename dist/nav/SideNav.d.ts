@@ -38,6 +38,8 @@ export type SideNavRootProps = SideNavProps & {
 };
 /** 뿌리 — 옆 막대 · 메뉴 단추 · 접기 단추가 한 상태를 나눈다. SideNav.Root와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
 export declare function SideNavRoot({ children, ...props }: SideNavRootProps): import("react").JSX.Element;
+/** 아래 자리 안에서 — 그 판이 접혔는가(판 밖이면 false). 패키지 안쪽 전용(진입점에서 내보내지 않음) */
+export declare const useSideFootRail: () => boolean;
 declare function SideNavBase(props: Partial<SideNavProps>): import("react").JSX.Element;
 /** 좁은 폭의 메뉴 단추 — 왼쪽 서랍 288에 늘 펼친 판. 링크를 누르면 닫힌다. SideNav.Trigger와 같다 */
 export declare function SideNavTrigger(rest: DomProps): import("react").JSX.Element;

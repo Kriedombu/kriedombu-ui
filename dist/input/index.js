@@ -1,7 +1,7 @@
 export { AddressFields, } from "./AddressFields.js";
 export { AmountInput, parseAmount, } from "./AmountInput.js";
 export { BANK_OTHER, BankField, } from "./BankField.js";
-export { dateRangeText, dateText, timeText } from "./date-text.js";
+export { dateRangeText, dateText, dateTimeText, timeText, } from "./date-text.js";
 export { DateField } from "./DateField.js";
 export { DateRange, } from "./DateRange.js";
 export { Field } from "./Field.js";

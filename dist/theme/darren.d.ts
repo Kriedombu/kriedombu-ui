@@ -1,4 +1,5 @@
 export declare const darrenWeb: {
+    radius: "up";
     light: {
         "empty-border": string;
         backdrop: string;
@@ -9,9 +10,9 @@ export declare const darrenWeb: {
         backdrop: string;
         "overlay-shadow": string;
     };
-    radius: "up";
 };
 export declare const darrenAdmin: {
+    radius: "base";
     light: {
         "empty-border": string;
         backdrop: string;
@@ -22,5 +23,4 @@ export declare const darrenAdmin: {
         backdrop: string;
         "overlay-shadow": string;
     };
-    radius: "base";
 };

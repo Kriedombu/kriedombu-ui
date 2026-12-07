@@ -36,6 +36,16 @@
         "value": "1"
       }
     },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "PageHeadSize"
+      },
+      "defaultValue": {
+        "value": "\"page\""
+      },
+      "description": "page(기본 · 밀도의 제목 크기) · display(표시 단계 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)"
+    },
     "overline": {
       "required": false,
       "tsType": {
@@ -46,8 +56,7 @@
       "required": false,
       "tsType": {
         "name": "ReactNode"
-      },
-      "description": "제목 옆 상태"
+      }
     },
     "originalName": {
       "required": false,
@@ -85,7 +94,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "오른쪽 동작"
+      "description": "오른쪽 동작 · 제목 옆 상태는 badge"
     }
   },
   "passthrough": [
@@ -106,17 +115,17 @@
     {
       "id": "page-head--1",
       "name": "대신 쓰는 틀 ListPage — 쓰는 법",
-      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"주문 관리\", meta: \"전체 12건\" }}\n  primaryAction={{ label: \"상품 등록\", href: \"/products/new\" }}\n>\n  {table}\n</ListPage>"
+      "snippet": "import { Plus } from \"lucide-react\"\nimport { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"주문 관리\", meta: \"전체 12건\" }}\n  primaryAction={{ label: \"상품 등록\", icon: Plus, href: \"/products/new\" }}\n>\n  {table}\n</ListPage>"
     },
     {
       "id": "page-head--2",
       "name": "대신 쓰는 틀 ListPage — 황금 페이지 list-page",
-      "snippet": "import {\n  CardGrid,\n  FilterDrawer,\n  FilterPanel,\n  ListPage,\n  ListPageFilterToggle,\n  Pagination,\n  Price,\n  ProductCard,\n  Stack,\n  StatusBadge,\n} from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"상품\", meta: \"전체 6개\" }}\n  filter={{ label: \"필터\", children: <FilterPanel groups={GROUPS} /> }}\n>\n  <Stack gap=\"section\">\n    <ListPageFilterToggle>\n      <FilterDrawer label=\"필터\" resetHref={PATH}>\n        <FilterPanel groups={GROUPS} headingLevel={3} />\n      </FilterDrawer>\n    </ListPageFilterToggle>\n    <CardGrid aria-label=\"상품 목록\">\n      {PRODUCTS.map((p) => (\n        <ProductCard\n          key={p.id}\n          href={`${PATH}?id=${p.id}`}\n          name={p.name}\n          photo={{ ratio: \"1:1\" }}\n          description={p.note}\n          badges={\n            p.id === \"p02\" ? (\n              <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n            ) : undefined\n          }\n          price={<Price value={p.price} />}\n        />\n      ))}\n    </CardGrid>\n    <Pagination page={1} size={6} total={6} path={PATH} unit=\"개\" />\n  </Stack>\n</ListPage>"
+      "snippet": "import {\n  CardGrid,\n  FilterDrawer,\n  FilterPanel,\n  ListPage,\n  ListPageFilterToggle,\n  Pagination,\n  Price,\n  ProductCard,\n  Stack,\n  StatusBadge,\n} from \"kriedombu-ui\"\n\n<ListPage\n  header={{ title: \"상품\", meta: \"전체 6개\" }}\n  filter={{ label: \"필터\", children: <FilterPanel groups={GROUPS} /> }}\n>\n  <Stack gap=\"section\">\n    <ListPageFilterToggle>\n      <FilterDrawer label=\"필터\" resetHref={PATH}>\n        <FilterPanel groups={GROUPS} headingLevel={3} />\n      </FilterDrawer>\n    </ListPageFilterToggle>\n    <CardGrid aria-label=\"상품 목록\" photoRatio=\"1:1\">\n      {PRODUCTS.map((p) => (\n        <ProductCard\n          key={p.id}\n          href={`${PATH}?id=${p.id}`}\n          name={p.name}\n          photo={{ src: null }}\n          description={p.note}\n          badges={\n            p.id === \"p02\" ? (\n              <StatusBadge tone=\"warning\">재고 적음</StatusBadge>\n            ) : undefined\n          }\n          price={<Price value={p.price} />}\n        />\n      ))}\n    </CardGrid>\n    <Pagination page={1} size={6} total={6} path={PATH} unit=\"개\" />\n  </Stack>\n</ListPage>"
     },
     {
       "id": "page-head--3",
       "name": "대신 쓰는 틀 ListPage — 데모 앱 /parts/list-page",
-      "snippet": "import { ListPage } from \"kriedombu-ui\"\n\n<ListPage\n  header={{\n    title: \"주문 관리\",\n    description: \"거래처의 주문을 확인하고 처리합니다.\",\n    meta: \"전체 3건\",\n  }}\n  primaryAction={{\n    label: \"상품 등록\",\n    href: \"/parts/list-page?at=new\",\n  }}\n>\n  <>{/* … */}</>\n</ListPage>"
+      "snippet": "import { ListPage } from \"kriedombu-ui\"\nimport { Plus } from \"lucide-react\"\n\n<ListPage\n  header={{\n    title: \"주문 관리\",\n    description: \"거래처의 주문을 확인하고 처리합니다.\",\n    meta: \"전체 3건\",\n  }}\n  primaryAction={{\n    label: \"상품 등록\",\n    icon: Plus,\n    href: \"/parts/list-page?at=new\",\n  }}\n>\n  <>{/* … */}</>\n</ListPage>"
     }
   ]
 }

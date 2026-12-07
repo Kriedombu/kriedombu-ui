@@ -1,10 +1,11 @@
 import { type ReactNode } from "react";
 import { type DomProps } from "../core/dom-props.ts";
+import type { PhotoRatio } from "../photo/AspectRatio.tsx";
 import { type ProductCardVariant } from "./card-variant.tsx";
 import type { HeadingLevel } from "./Panel.tsx";
 export type ProductPhoto = {
     src?: string | null;
-    /** 1:1 · 4:5 — 한 화면에서 하나만 */
+    /** @deprecated 카드 ratio로(94 CardGrid 안에서는 격자 photoRatio — 결정 161 G10). 같은 자리에 쓴다. v0.6에서 걷는다 */
     ratio?: "1:1" | "4:5";
     fit?: "contain" | "cover";
     /** 첫 줄만 eager */
@@ -44,7 +45,10 @@ export type ProductCardProps = DomProps & ProductCardMedia & {
     action?: ReactNode;
     /** 꼴 — flush 사진 위 끝까지(기본) · inset 안쪽 여백 둘레. 94 CardGrid 안에서는 적지 않는다(격자 cardVariant를 따름) */
     variant?: ProductCardVariant;
+    /** 그림 틀 비율(사진 · media 모두 · 기본 1:1) — 격자 밖 카드만 적는다. 94 CardGrid 안에서는 격자 photoRatio가 정한다(다르게 적으면 격자가 이김 · 개발 경고).
+     *  가로 꼴은 사진 갈래만 이 비율(media는 안 그림 비율 그대로) */
+    ratio?: PhotoRatio;
     /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
     orientation?: "vertical" | "horizontal";
 };
-export declare function ProductCard({ href, name, headingLevel, photo, media, eyebrow, description, code, spec, badges, price, action, variant, orientation, ...rest }: ProductCardProps): import("react").JSX.Element;
+export declare function ProductCard({ href, name, headingLevel, photo, media, eyebrow, description, code, spec, badges, price, action, variant, ratio, orientation, ...rest }: ProductCardProps): import("react").JSX.Element;

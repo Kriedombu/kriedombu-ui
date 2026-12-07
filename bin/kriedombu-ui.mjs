@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름] > theme.css
+// npx kriedombu-ui theme --seed "#2d76c5" [--info "#…"] [--ink "#…"] [--override 역할=값 | 역할.light=값] [--allow 역할=이유] [--name 이름 | --root 뿌리 선택자] [--extra 이름=값 | 이름.dark=값] > theme.css
 // npx kriedombu-ui copies [앱 폴더] — 한 벌 검사(명세 00-공통 7 · UC-다-03 · D6): 저장소 · 문맥을 나눠 가지면 깨지는 패키지가 앱의 node_modules에 하나씩인가.
 //   두 벌이면 1(이름 · 판 · 자리). 레포의 scripts/check-copies.mjs도 이 길로 돈다(본체는 여기 하나)
 // npx kriedombu-ui check [폴더 · 파일…] [--max-allow n] — 덮기 검사 · 탈출 장부 · Pretendard 판(D10 ②). 레포의 scripts/check-overrides.mjs도 이 길(app/)
@@ -12,7 +12,7 @@ import { diskPath } from "./disk-path.mjs"
 
 const [cmd, ...rest] = process.argv.slice(2)
 const USAGE =
-  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]\n       kriedombu-ui hook lint | hook stop'
+  '쓰는 법: kriedombu-ui theme --seed "#2d76c5" [--info 색] [--ink 색] [--override 역할=색] [--allow 역할=이유] [--name 이름 | --root 뿌리 선택자] [--extra 이름=값]\n       kriedombu-ui copies [앱 폴더]\n       kriedombu-ui check [폴더 · 파일…] [--max-allow n]\n       kriedombu-ui render <주소…> [--max-primary n] [--allow "바깥 › 안쪽"] [--no-font] [--setup 모듈]\n       kriedombu-ui hook lint | hook stop'
 const die = (m) => {
   console.error(m)
   process.exit(1)
@@ -43,28 +43,29 @@ async function kit(name, args) {
 
 async function theme(args) {
   const o = { overrides: {}, allow: {} }
+  const css = {}
   for (let i = 0; i < args.length; i += 2) {
     const [k, v] = [args[i], args[i + 1]]
     if (v === undefined) die(`값이 없습니다 — ${k}`)
-    if (k === "--seed" || k === "--info" || k === "--ink" || k === "--name")
-      o[k.slice(2)] = v
-    else if (k === "--override" || k === "--allow") {
+    if (k === "--seed" || k === "--info" || k === "--ink") o[k.slice(2)] = v
+    else if (k === "--name" || k === "--root") css[k.slice(2)] = v
+    else if (k === "--override" || k === "--allow" || k === "--extra") {
       const at = v.indexOf("=")
-      if (at < 1) die(`${k}는 역할=값 꼴입니다 — ${v}`)
+      if (at < 1) die(`${k}는 이름=값 꼴입니다 — ${v}`)
       const [role, mode] = v.slice(0, at).split(".")
       const val = v.slice(at + 1)
       if (k === "--allow") o.allow[role] = val
-      else
-        o.overrides[role] = mode
-          ? { ...(o.overrides[role] ?? {}), [mode]: val }
-          : val
+      else {
+        const to = k === "--extra" ? (css.extra ??= {}) : o.overrides
+        to[role] = mode ? { ...(to[role] ?? {}), [mode]: val } : val
+      }
     } else die(`모르는 옵션 — ${k}`)
   }
   if (!o.seed) die("--seed가 필요합니다")
   // 패키지 빌드(dist)가 있어야 하는 것은 theme뿐 — copies는 dist 없이 돈다(레포의 정적 검사가 빌드 전에 부른다)
   const { createTheme, themeToCss } = await import("../dist/theme/index.js")
   try {
-    process.stdout.write(themeToCss(createTheme(o), { name: o.name }))
+    process.stdout.write(themeToCss(createTheme(o), css))
   } catch (e) {
     die(e.message)
   }

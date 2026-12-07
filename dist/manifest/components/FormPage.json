@@ -31,7 +31,7 @@
       "tsType": {
         "name": "PageAction"
       },
-      "description": "제출은 { type: \"submit\" } — 폼 요소는 앱이 틀 밖을 감쌈"
+      "description": "제출은 { type: \"submit\" }(주 자리만) — 폼 요소는 앱이 틀 밖을 감쌈 · 폼의 [취소][저장]은 「더보기」로 접지 않음"
     },
     "secondaryActions": {
       "required": false,
@@ -83,6 +83,17 @@
       },
       "description": "two(기본 · 본문 + 옆칸 320) · one(한 열)"
     },
+    "asideSticky": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "two의 옆칸(결제 금액)이 내릴 때 자리째 따라옴 — 부모 800부터 · 화면보다 길면 따라오지 않음(one에는 없음)",
+      "only": "layout=two"
+    },
     "align": {
       "required": false,
       "tsType": {
@@ -128,7 +139,7 @@
     {
       "id": "form-page--2",
       "name": "황금 페이지 form-page",
-      "snippet": "import { FormPage, Panel, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<FormPage\n  header={{\n    title: \"주문서\",\n    description: \"배송지와 결제 수단을 고릅니다.\",\n  }}\n  secondaryActions={[{ label: \"장바구니로\", href: \"/golden/list-page\" }]}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n  aside={\n    <SummaryPanel title=\"결제 금액\" isSticky>\n      <TotalsList\n        items={[\n          { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n          { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n          { label: \"배송비\", value: \"3,000원\" },\n        ]}\n        total={{ label: \"합계\", value: \"87,000원\" }}\n      />\n    </SummaryPanel>\n  }\n>\n  <Panel title=\"받는 곳\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"결제\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</FormPage>"
+      "snippet": "import { FormPage, Panel, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<FormPage\n  header={{\n    title: \"주문서\",\n    description: \"배송지와 결제 수단을 고릅니다.\",\n  }}\n  secondaryActions={[{ label: \"장바구니로\", href: \"/golden/list-page\" }]}\n  primaryAction={{ label: \"주문하기\", type: \"submit\" }}\n  asideSticky\n  aside={\n    <SummaryPanel title=\"결제 금액\">\n      <TotalsList\n        items={[\n          { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n          { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n          { label: \"배송비\", value: \"3,000원\" },\n        ]}\n        total={{ label: \"합계\", value: \"87,000원\" }}\n      />\n    </SummaryPanel>\n  }\n>\n  <Panel title=\"받는 곳\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"결제\" headingLevel={2}>\n    <>{/* … */}</>\n  </Panel>\n</FormPage>"
     },
     {
       "id": "form-page--3",

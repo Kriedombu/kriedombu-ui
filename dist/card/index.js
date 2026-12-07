@@ -1,4 +1,4 @@
-export { Banner } from "./Banner.js";
+export { Banner, } from "./Banner.js";
 export { Panel, } from "./Panel.js";
 export { ActivityPanel, AsidePanel, SummaryPanel, } from "./SummaryPanel.js";
 export { LinkCard, LinkTiles, } from "./LinkCard.js";

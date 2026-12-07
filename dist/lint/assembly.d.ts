@@ -34,6 +34,10 @@ export declare const SURFACE_REPLACES: {
 };
 /** 날 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
 export declare const FONT_SIZE_REPLACES = "\uD398\uC774\uC9C0 \uBA38\uB9AC PageHead \u00B7 \uC808 \uBA38\uB9AC SectionHead \u00B7 \uAE34 \uAE00 Prose \u2014 \uADF8 \uBC16\uC758 \uAE00\uC740 \uAE00 \uD06C\uAE30 \uB2E8\uACC4 var(--kui-t) \u00B7 var(--kui-s) \u00B7 var(--kui-b) \u00B7 var(--kui-x)(\uBC00\uB3C4\uB9C8\uB2E4 \uAC12\uC774 \uBC14\uB010\uB2E4)";
+/** 날 줄 높이 · 자간 대신 쓸 것 — 글 크기 단계의 짝 */
+export declare const LINE_STEP_REPLACES = "\uC904 \uB192\uC774\uB294 \uAE00 \uD06C\uAE30 \uB2E8\uACC4\uC758 \uC9DD var(--kui-t-lh) \u00B7 var(--kui-s-lh) \u00B7 var(--kui-b-lh) \u00B7 var(--kui-x-lh), \uC790\uAC04\uC740 \uC2DC\uC2A4\uD15C \uAC12(\uD45C\uC2DC \uB2E8\uACC4\uC758 \uC790\uAC04\uC740 \uD2C0 \u00B7 \uBD80\uD488 \uC548) \u2014 \uC81C\uBAA9 \u00B7 \uAE34 \uAE00\uC740 \uBD80\uD488(PageHead \u00B7 SectionHead \u00B7 Prose)\uC774 \uC815\uD569\uB2C8\uB2E4";
+/** 표시 단계(--kui-t보다 큰 글 — 결정 161 G5) 대신 쓸 것 — 닫힌 꼴: 앱은 토큰 · 클래스를 부르지 않고 틀 자료로 고른다 */
+export declare const DISPLAY_REPLACES = "\uD070 \uC81C\uBAA9\uC740 \uD398\uC774\uC9C0 \uD2C0 header.size=\"display\"(\uD45C\uC2DC \uB2E8\uACC4 \u2014 kui \uCE78 1024 \uC544\uB798 28 \u00B7 \uC704 35) \u00B7 \uD788\uC5B4\uB85C \u00B7 \uBC30\uB108\uB294 \uADF8 \uD2C0 \u00B7 \uBD80\uD488\uC758 \uC790\uB9AC";
 /** 폭 대신 쓸 것 */
 export declare const WIDTH_REPLACES = "\uD2C0\uC758 \uC5F4\uAC70\uD615(ListPage \u00B7 DetailPage \u00B7 FormPage \u00B7 OverviewPage width \u00B7 FocusPage \u00B7 DocumentPage \u2014 D10 \u2463) \u00B7 \uBC30\uCE58 \uCEF4\uD3EC\uB10C\uD2B8\uC758 \uC5F4\uAC70\uD615 \u2014 Columns \u00B7 Split \u00B7 SplitPane \u00B7 CardGrid \u00B7 Stack \u00B7 Row";
 /** 템플릿 밖 페이지 뼈대(D10 ④ — Primer PageLayout · Polaris s-page) — 뼈대 요소 · 부품 → 대신 쓸 틀. 틀 안에서만 그린다 */
@@ -41,7 +45,7 @@ export declare const PAGE_SKELETON: Readonly<Record<string, string>>;
 /** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
 export declare const TEMPLATE_GUIDE = "\uC5EC\uB7EC \uAC1D\uCCB4\uBA74 ListPage, \uD55C \uAC1D\uCCB4\uBA74 DetailPage, \uC785\uB825\uC774\uBA74 FormPage, \uD310 \uC5EC\uB7FF\uC774\uBA74 OverviewPage, \uBAA9\uB85D \uC606 \uC0C1\uC138\uBA74 ListDetailPage, \uBB38\uC11C + \uD328\uB110\uC774\uBA74 DocumentPage, \uC178 \uBC16 \uD55C \uAC00\uC9C0 \uC77C\uC774\uBA74 FocusPage";
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
-export declare const DATE_REPLACES = "dateText \u00B7 dateRangeText \u00B7 timeText(kriedombu-ui)";
+export declare const DATE_REPLACES = "dateText \u00B7 dateRangeText \u00B7 dateTimeText \u00B7 timeText(kriedombu-ui)";
 /** 억제 주석(Builder.io 「에이전트는 eslint-disable · as any · 시험 지우기로 검사를 피한다」) */
 export declare const SUPPRESSION: RegExp;
 /**
@@ -72,10 +76,32 @@ export declare function surfaceOf(classes: readonly string[], roles?: ReadonlySe
 } | null;
 /** 토막 하나가 테마 밖 색이면 갈래(팔레트 · 임의 값) */
 export declare function offThemeClass(token: string): "팔레트" | "임의 값" | null;
-/** 임의 폭 — w · min-w · max-w · size의 [값]. var(…)로 토큰을 부르는 것은 따로(토큰) */
+/** 임의 폭 — w · min-w · max-w · size의 [값] · 격자 열 grid-cols-[값](열 폭 — 빈틈 G7 구멍 3 · 결정 161 ④). var(…)로 토큰을 부르는 것은 따로(토큰) */
 export declare function arbitraryWidthOf(token: string): "토큰" | "날 값" | null;
-/** 날 글자 크기 — text-xs … text-9xl · text-[13px] · text-[1.1rem] · text-(length:--앱-변수). 글 크기 단계를 부르는 text-(length:--kui-t) · text-[length:var(--kui-b)]는 아님 */
+/** 날 글자 크기 — text-xs … text-9xl · text-[13px] · text-[1.1rem] · 함수 꼴 text-[clamp(…)] · text-[calc(…)] · text-[length:min(…)](결정 161 ④ — 숫자 + 단위만 보던 구멍) ·
+ *  text-(length:--앱-변수). 글 크기 단계를 부르는 text-(length:--kui-t) · text-[length:var(--kui-b)]는 아님 */
 export declare function rawFontSizeOf(token: string): string | null;
+/** 날 줄 높이 · 자간 — leading-* · tracking-*(이름 · 숫자 · 임의 값 · 앱 변수). kui 토큰을 부르는 값(leading-(--kui-t-lh) · tracking-[var(--kui-…)])은 아님 —
+ *  줄 높이는 글 크기 단계의 짝이다(tokens: --kui-*-lh · 결정 161 ④ — 잎 leading-[1.18] · tracking-tight가 린트 밖이던 구멍) */
+export declare function rawLineStepOf(token: string): "줄 높이" | "자간" | null;
+/** 손 격자 — 날 요소의 열 수 class grid-cols-N(변형 접두 포함). 임의 값 grid-cols-[…]는 임의 폭(arbitraryWidthOf)이 본다 */
+export declare const handGridOf: (token: string) => boolean;
+/** 손 sticky — position: sticky class(변형 접두 포함) */
+export declare const handStickyOf: (token: string) => boolean;
+/** 손 링크 꼴 — TextLink가 그리는 것(링크 역할 색 · 밑줄)을 class로 흉내 냄 */
+export declare function handLinkOf(token: string): string | null;
+/** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
+export declare const H1_REPLACES = "\uD398\uC774\uC9C0 \uD2C0\uC758 header.title(ListPage \u00B7 DetailPage \u00B7 FormPage \u00B7 OverviewPage \u00B7 ListDetailPage \u2014 \uBCF4\uC774\uC9C0 \uC54A\uB294 \uC81C\uBAA9\uC740 header.isHidden) \u00B7 \uCCAB \uD654\uBA74 \uB760 OverviewPage hero.title \u00B7 DocumentPage bar.title";
+/** 손 격자 대신 쓸 것 */
+export declare const GRID_REPLACES = "\uCE74\uB4DC \uC904\uC740 CardGrid(\uC5F4 \uC218 \u00B7 \uCE74\uB4DC \uD3ED\uC740 \uC2DC\uC2A4\uD15C \u2014 \uD310\uC815 3B \u00B7 \uADF8\uB9BC \uBE44\uC728 photoRatio \u00B7 \uCE74\uB4DC \uAF34 cardVariant), \uCE78 \uB098\uB214\uC740 Columns \u00B7 Split \u00B7 SplitPane";
+/** 손 sticky 대신 쓸 것 */
+export declare const STICKY_REPLACES = "\uC0C1\uC138 \u00B7 \uD3FC \uC606\uCE78\uC740 DetailPage \u00B7 FormPage asideSticky(\uACB0\uC815 161 G7), \uC544\uB798 \uACE0\uC815 \uB9C9\uB300\uB294 StickyBar, \uBA38\uB9AC\uAE00\uC740 \uC178 \uD2C0 SiteFrame \u00B7 AdminFrame";
+/** 손 링크 꼴 대신 쓸 것 */
+export declare const LINK_REPLACES = "\uAE00 \uC18D \uB9C1\uD06C\uB294 TextLink(\uC0C9 \u00B7 \uBC11\uC904 \u00B7 \uCD08\uC810 \u00B7 \uBC14\uAE65 \uB9C1\uD06C \uD45C\uC2DC\uB294 \uBD80\uD488\uC774), \uBAA8\uC591 \uC5C6\uB294 \uC774\uB3D9\uC740 AppLink(class \uC5C6\uC774), \uB2E8\uCD94 \uAF34 \uC774\uB3D9\uC740 ButtonLink";
+/** 값을 제목에 넣은 판 대신 쓸 것 */
+export declare const STAT_REPLACES = "\uC774\uB984\uACFC \uAC12 \uD55C \uCE78\uC740 StatTiles(value\uC5D0 \uAE00 \uAC12 \u2014 \uACB0\uC815 161 G8 \u00B7 \uB2E8\uC704\uB294 unit), \uC774\uB984-\uAC12 \uC5EC\uB7FF\uC740 DetailList";
+/** 표시 단계를 앱이 바로 부름 — --kui-display-* 토큰(클래스 · style 글 · 템플릿 글 어디든) · 패키지 클래스 kui-display-*. 닫힌 꼴(결정 161 G5-1)이라 쓰는 길은 틀 자료뿐 */
+export declare function displayStepOf(token: string): string | null;
 /** 계약 부품 이름 → 표면 부품(이름 꼴 · NOT_SURFACE가 늘 아님인 것 뺌) */
 export declare const surfacesOf: (components: Iterable<string>) => string[];
 /** 부품 이름 → 뿌리 자리 이름(data-slot) — 부품이 domProps(…, "이름")에 주는 꼴(PascalCase → kebab-case) */

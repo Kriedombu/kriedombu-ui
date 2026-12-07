@@ -166,7 +166,7 @@
       "id": "activity-panel",
       "name": "ActivityPanel",
       "import": "import { ActivityPanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/ActivityPanel.json"
     },
@@ -182,7 +182,7 @@
       "id": "admin-frame",
       "name": "AdminFrame",
       "import": "import { AdminFrame } from \"kriedombu-ui\"",
-      "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나",
+      "summary": "어드민 셸 — 옆 막대(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 평평한 속성으로 받음(결정 161 G2)",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/AdminFrame.json"
     },
@@ -262,7 +262,7 @@
       "id": "aside-panel",
       "name": "AsidePanel",
       "import": "import { AsidePanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/AsidePanel.json"
     },
@@ -294,7 +294,7 @@
       "id": "back-button",
       "name": "BackButton",
       "import": "import { BackButton } from \"kriedombu-ui\"",
-      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
       "layer": "원자",
       "manifest": "dist/manifest/components/BackButton.json"
     },
@@ -326,7 +326,7 @@
       "id": "banner",
       "name": "Banner",
       "import": "import { Banner } from \"kriedombu-ui\"",
-      "summary": "block — 행사 · 단가표 같은 큰 알림 하나 · strip — 화면 맨 위 한 줄 안내(데모 · 점검)",
+      "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 행동 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
       "layer": "분자",
       "manifest": "dist/manifest/components/Banner.json"
     },
@@ -1322,11 +1322,19 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/Rail.json"
     },
+    "reload-button": {
+      "id": "reload-button",
+      "name": "ReloadButton",
+      "import": "import { ReloadButton } from \"kriedombu-ui\"",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/ReloadButton.json"
+    },
     "retry-button": {
       "id": "retry-button",
       "name": "RetryButton",
       "import": "import { RetryButton } from \"kriedombu-ui\"",
-      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더",
+      "summary": "상위 화면으로 — 웹 머리의 상위 링크(페이지 틀 header.parentLink가 그림) · 문서 틀 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
       "layer": "원자",
       "manifest": "dist/manifest/components/RetryButton.json"
     },
@@ -1470,7 +1478,7 @@
       "id": "site-frame",
       "name": "SiteFrame",
       "import": "import { SiteFrame } from \"kriedombu-ui\"",
-      "summary": "웹(쇼핑몰 · 안내) 셸 — 헤더(로고 · 메뉴 · 아이콘 링크 · 모드 버튼 · 드로어) · 본문 · 푸터을 한 번에. 앱 레이아웃에 하나",
+      "summary": "웹(쇼핑몰 · 안내) 셸 — 위 띠(top — Banner strip 자료 · 붙은 헤더 밖이라 내리면 사라짐) · 헤더(로고 · 메뉴 · 검색 · 아이콘 링크 · 모드 · 주요 행동 · 계정 · 드로어) · 본문 · 푸터(여러 열 · 로고 줄 · 글 줄 · 하단 메뉴)을 한 번에. 앱 레이아웃에 하나. 자리는 자료로만 받고(닫힌 꼴 — 결정 161 G1) 순서 · 좁은 폭 옮김은 틀이 정함",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/SiteFrame.json"
     },
@@ -1542,7 +1550,7 @@
       "id": "stat-tiles",
       "name": "StatTiles",
       "import": "import { StatTiles } from \"kriedombu-ui\"",
-      "summary": "건수 · 금액을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
+      "summary": "건수 · 금액 · 짧은 글 값(등급 · 상태)을 크게 보일 때 — 대시보드 위(href가 있으면 링크 타일)",
       "layer": "유기체",
       "manifest": "dist/manifest/components/StatTiles.json"
     },
@@ -1614,7 +1622,7 @@
       "id": "summary-panel",
       "name": "SummaryPanel",
       "import": "import { SummaryPanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/SummaryPanel.json"
     },

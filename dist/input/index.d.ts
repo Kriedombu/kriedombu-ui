@@ -2,7 +2,7 @@ export { AddressFields, type AddressFieldsProps, type AddressValue, type Postcod
 export { AmountInput, parseAmount, type AmountInputProps, type AmountProblem, } from "./AmountInput.tsx";
 export { BANK_OTHER, BankField, type BankFieldProps, type BankValue, } from "./BankField.tsx";
 export { type CountProps } from "./CharacterCount.tsx";
-export { dateRangeText, dateText, timeText } from "./date-text.ts";
+export { dateRangeText, dateText, dateTimeText, timeText, type DateTextOptions, type DateTextStyle, } from "./date-text.ts";
 export { DateField, type DateFieldProps } from "./DateField.tsx";
 export { DateRange, type DateRangeProps, type DateRangeValue, } from "./DateRange.tsx";
 export { Field, type FieldProps } from "./Field.tsx";

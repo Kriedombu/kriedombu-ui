@@ -28,7 +28,7 @@
       "defaultValue": {
         "value": "2"
       },
-      "description": "열 수"
+      "description": "열 수 — 부모 너비가 collapseBelow(기본은 kind의 640 · 560 · 760)보다 좁으면 한 열"
     },
     "kind": {
       "required": false,
@@ -52,8 +52,7 @@
       },
       "defaultValue": {
         "value": "KIND_COLLAPSE[kind]"
-      },
-      "description": "부모 너비가 이보다 좁으면 한 열 — 기본은 kind(640 · 560 · 760)"
+      }
     },
     "children": {
       "required": true,

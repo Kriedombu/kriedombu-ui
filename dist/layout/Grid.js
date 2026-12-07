@@ -1,13 +1,14 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 // 94 CardGrid · Columns · Split — 카드 격자 · 같은 폭 두세 칸 · 본문과 옆칸 · 왼쪽 필터 칸(명세 40의 94 · 묶음 공통 다 · 05 40-1 · 40-26 · 40-27 · W2 판정 3-3 · 4-3)
 // 열 수를 적지 않는다 — 화면이 작게 · 보통 · 크게를 고르고 끝까지 채운다(판정 3B). 보는 폭은 화면이 아니라 뿌리(부모) 폭
+// 격자가 안 카드의 꼴(cardVariant) · 세로 그림 틀 비율(photoRatio — 결정 161 G10)을 정하고 카드는 따른다(ul의 data-card · data-photo-ratio)
 // 서버 컴포넌트에서도 그린다
 import { Children } from "react";
-import { ProductCardVariantScope, } from "../card/card-variant.js";
+import { ProductCardScope, } from "../card/card-variant.js";
 import { domProps } from "../core/dom-props.js";
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
-export function CardGrid({ size = "md", cardVariant = "flush", children, ...rest }) {
-    return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, children: _jsx(ProductCardVariantScope, { value: cardVariant, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
+export function CardGrid({ size = "md", cardVariant = "flush", photoRatio = "1:1", children, ...rest }) {
+    return (_jsx("div", { ...domProps(rest, "card-grid"), "data-size": size, className: "kui-grid-box", children: _jsx("ul", { className: "kui-card-grid", "data-size": size, "data-card": cardVariant, "data-photo-ratio": photoRatio, children: _jsx(ProductCardScope, { variant: cardVariant, ratio: photoRatio, children: Children.toArray(children).map((c, i) => (_jsx("li", { "data-size": size, className: "kui-card-grid-item", children: c }, i))) }) }) }));
 }
 const KIND_COLLAPSE = {
     panel: 640,

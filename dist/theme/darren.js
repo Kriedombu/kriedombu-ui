@@ -1,4 +1,5 @@
 import values from "./darren-values.json" with { type: "json" };
+import { inverseRoles } from "./inverse.js";
 import { placeholderRoles } from "./placeholder.js";
 const extra = {
     light: {
@@ -15,13 +16,18 @@ const extra = {
     },
 };
 const v = values;
-export const darrenWeb = {
-    light: { ...v["web-light"], ...extra.light },
-    dark: { ...v["web-dark"], ...extra.dark },
-    radius: "up",
-};
-export const darrenAdmin = {
-    light: { ...v["admin-light"], ...extra.light },
-    dark: { ...v["admin-dark"], ...extra.dark },
-    radius: "base",
-};
+// 반전 판(G12-5)은 같은 굳힌 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
+const pair = (name) => ({
+    light: {
+        ...v[`${name}-light`],
+        ...extra.light,
+        ...inverseRoles("light", v[`${name}-light`], v[`${name}-dark`]),
+    },
+    dark: {
+        ...v[`${name}-dark`],
+        ...extra.dark,
+        ...inverseRoles("dark", v[`${name}-dark`], v[`${name}-light`]),
+    },
+});
+export const darrenWeb = { ...pair("web"), radius: "up" };
+export const darrenAdmin = { ...pair("admin"), radius: "base" };

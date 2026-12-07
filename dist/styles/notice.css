@@ -12,7 +12,9 @@
     .toast-region--bottom-start,
     .toast-region--bottom-end
   ) {
-    bottom: calc(var(--kui-space-4) + var(--kui-float-h));
+    bottom: calc(
+      var(--kui-space-4) + max(var(--kui-float-h), var(--kui-bottom-h))
+    );
   }
   .kui-toast {
     box-sizing: border-box;

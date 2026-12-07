@@ -80,6 +80,10 @@ export const SURFACE_REPLACES = {
 };
 /** 날 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
 export const FONT_SIZE_REPLACES = "페이지 머리 PageHead · 절 머리 SectionHead · 긴 글 Prose — 그 밖의 글은 글 크기 단계 var(--kui-t) · var(--kui-s) · var(--kui-b) · var(--kui-x)(밀도마다 값이 바뀐다)";
+/** 날 줄 높이 · 자간 대신 쓸 것 — 글 크기 단계의 짝 */
+export const LINE_STEP_REPLACES = "줄 높이는 글 크기 단계의 짝 var(--kui-t-lh) · var(--kui-s-lh) · var(--kui-b-lh) · var(--kui-x-lh), 자간은 시스템 값(표시 단계의 자간은 틀 · 부품 안) — 제목 · 긴 글은 부품(PageHead · SectionHead · Prose)이 정합니다";
+/** 표시 단계(--kui-t보다 큰 글 — 결정 161 G5) 대신 쓸 것 — 닫힌 꼴: 앱은 토큰 · 클래스를 부르지 않고 틀 자료로 고른다 */
+export const DISPLAY_REPLACES = '큰 제목은 페이지 틀 header.size="display"(표시 단계 — kui 칸 1024 아래 28 · 위 35) · 히어로 · 배너는 그 틀 · 부품의 자리';
 /** 폭 대신 쓸 것 */
 export const WIDTH_REPLACES = "틀의 열거형(ListPage · DetailPage · FormPage · OverviewPage width · FocusPage · DocumentPage — D10 ④) · 배치 컴포넌트의 열거형 — Columns · Split · SplitPane · CardGrid · Stack · Row";
 /** 템플릿 밖 페이지 뼈대(D10 ④ — Primer PageLayout · Polaris s-page) — 뼈대 요소 · 부품 → 대신 쓸 틀. 틀 안에서만 그린다 */
@@ -101,7 +105,7 @@ export const PAGE_SKELETON = (() => {
 /** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
 export const TEMPLATE_GUIDE = "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage";
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
-export const DATE_REPLACES = "dateText · dateRangeText · timeText(kriedombu-ui)";
+export const DATE_REPLACES = "dateText · dateRangeText · dateTimeText · timeText(kriedombu-ui)";
 /** 억제 주석(Builder.io 「에이전트는 eslint-disable · as any · 시험 지우기로 검사를 피한다」) */
 export const SUPPRESSION = /eslint-disable(?:-next-line|-line)?|@ts-ignore|@ts-expect-error|@ts-nocheck|stylelint-disable(?:-next-line|-line)?/g;
 /**
@@ -220,25 +224,66 @@ export function offThemeClass(token) {
         return "임의 값";
     return null;
 }
-/** 임의 폭 — w · min-w · max-w · size의 [값]. var(…)로 토큰을 부르는 것은 따로(토큰) */
+/** 임의 폭 — w · min-w · max-w · size의 [값] · 격자 열 grid-cols-[값](열 폭 — 빈틈 G7 구멍 3 · 결정 161 ④). var(…)로 토큰을 부르는 것은 따로(토큰) */
 export function arbitraryWidthOf(token) {
     const u = utilityOf(token);
-    const m = u.match(/^(?:min-w|max-w|w|size)-\[(.+)\]$/);
+    const m = u.match(/^(?:min-w|max-w|w|size|grid-cols)-\[(.+)\]$/);
     if (!m)
         return null;
     return /^(?:var\(|--)/.test(m[1]) ? "토큰" : "날 값";
 }
-/** 날 글자 크기 — text-xs … text-9xl · text-[13px] · text-[1.1rem] · text-(length:--앱-변수). 글 크기 단계를 부르는 text-(length:--kui-t) · text-[length:var(--kui-b)]는 아님 */
+/** 날 글자 크기 — text-xs … text-9xl · text-[13px] · text-[1.1rem] · 함수 꼴 text-[clamp(…)] · text-[calc(…)] · text-[length:min(…)](결정 161 ④ — 숫자 + 단위만 보던 구멍) ·
+ *  text-(length:--앱-변수). 글 크기 단계를 부르는 text-(length:--kui-t) · text-[length:var(--kui-b)]는 아님 */
 export function rawFontSizeOf(token) {
     const u = utilityOf(token);
     if (/^text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:\/\S+)?$/.test(u))
         return u;
-    const a = u.match(/^text-\[(?:length:)?([^\]]+)\](?:\/\S+)?$/);
-    if (a && /^-?\d*\.?\d+(?:px|r?em|pt|vw|vh|%|ch|ex)$/.test(a[1]))
+    const a = u.match(/^text-\[(?:length:)?(.+)\](?:\/\S+)?$/);
+    if (a &&
+        (/^-?\d*\.?\d+(?:px|r?em|pt|vw|vh|%|ch|ex)$/.test(a[1]) ||
+            /^(?:clamp|calc|min|max)\(/.test(a[1])))
         return u;
     const v = u.match(/^text-\(length:([^)]+)\)/);
     if (v && !/^--kui-/.test(v[1]))
         return u;
+    return null;
+}
+/** 날 줄 높이 · 자간 — leading-* · tracking-*(이름 · 숫자 · 임의 값 · 앱 변수). kui 토큰을 부르는 값(leading-(--kui-t-lh) · tracking-[var(--kui-…)])은 아님 —
+ *  줄 높이는 글 크기 단계의 짝이다(tokens: --kui-*-lh · 결정 161 ④ — 잎 leading-[1.18] · tracking-tight가 린트 밖이던 구멍) */
+export function rawLineStepOf(token) {
+    const u = utilityOf(token);
+    const m = u.match(/^(leading|tracking)-(.+)$/);
+    if (!m)
+        return null;
+    if (/^(?:\(--kui-|\[var\(--kui-|\[--kui-)/.test(m[2]))
+        return null;
+    return m[1] === "leading" ? "줄 높이" : "자간";
+}
+/** 손 격자 — 날 요소의 열 수 class grid-cols-N(변형 접두 포함). 임의 값 grid-cols-[…]는 임의 폭(arbitraryWidthOf)이 본다 */
+export const handGridOf = (token) => /^grid-cols-\d+$/.test(utilityOf(token));
+/** 손 sticky — position: sticky class(변형 접두 포함) */
+export const handStickyOf = (token) => utilityOf(token) === "sticky";
+/** 손 링크 꼴 — TextLink가 그리는 것(링크 역할 색 · 밑줄)을 class로 흉내 냄 */
+export function handLinkOf(token) {
+    const u = utilityOf(token);
+    return /^(?:text-link(?:\/\S+)?|underline)$/.test(u) ? u : null;
+}
+/** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
+export const H1_REPLACES = "페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title";
+/** 손 격자 대신 쓸 것 */
+export const GRID_REPLACES = "카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant), 칸 나눔은 Columns · Split · SplitPane";
+/** 손 sticky 대신 쓸 것 */
+export const STICKY_REPLACES = "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame";
+/** 손 링크 꼴 대신 쓸 것 */
+export const LINK_REPLACES = "글 속 링크는 TextLink(색 · 밑줄 · 초점 · 바깥 링크 표시는 부품이), 모양 없는 이동은 AppLink(class 없이), 단추 꼴 이동은 ButtonLink";
+/** 값을 제목에 넣은 판 대신 쓸 것 */
+export const STAT_REPLACES = "이름과 값 한 칸은 StatTiles(value에 글 값 — 결정 161 G8 · 단위는 unit), 이름-값 여럿은 DetailList";
+/** 표시 단계를 앱이 바로 부름 — --kui-display-* 토큰(클래스 · style 글 · 템플릿 글 어디든) · 패키지 클래스 kui-display-*. 닫힌 꼴(결정 161 G5-1)이라 쓰는 길은 틀 자료뿐 */
+export function displayStepOf(token) {
+    if (/--kui-display-/.test(token))
+        return token;
+    if (/^kui-display-/.test(utilityOf(token)))
+        return token;
     return null;
 }
 /** 계약 부품 이름 → 표면 부품(이름 꼴 · NOT_SURFACE가 늘 아님인 것 뺌) */

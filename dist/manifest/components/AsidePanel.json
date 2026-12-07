@@ -3,8 +3,8 @@
   "name": "AsidePanel",
   "path": "dist/card/SummaryPanel.d.ts",
   "import": "import { AsidePanel } from \"kriedombu-ui\"",
-  "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-  "avoid": "본문 너비의 정보는 Panel",
+  "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 틀의 asideSticky(DetailPage · FormPage)가 옆칸 자리째 따라오게 함",
   "description": "상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다",
   "jsDocTags": {},
   "layer": "유기체",
@@ -62,8 +62,8 @@
     },
     {
       "id": "aside-panel--3",
-      "name": "샘플 화면 admin/orders/[id]",
-      "snippet": "import {\n  ActivityPanel,\n  AsidePanel,\n  DetailList,\n  SummaryPanel,\n} from \"kriedombu-ui\"\n\n<AsidePanel aria-label={`${c.summary} · ${c.activity}`}>\n  <SummaryPanel title={c.summary}>\n    <DetailList\n      items={[\n        { label: c.status, value: s[o.status] },\n        { label: c.amount, value: won(o.amount) },\n      ]}\n    />\n  </SummaryPanel>\n  <ActivityPanel\n    title={c.activity}\n    emptyText={c.noActivity}\n    items={o.activity.map((a) => ({\n      who: a.who,\n      what: a.what,\n      when: a.atText,\n    }))}\n  />\n</AsidePanel>"
+      "name": "데모 앱 /parts/banner",
+      "snippet": "import { AsidePanel, LinkCard, Panel, Photo } from \"kriedombu-ui\"\n\n<AsidePanel aria-label=\"회원 현황\">\n  <Panel aria-label=\"회원 정보\">\n    <>{/* … */}</>\n  </Panel>\n  <Panel title=\"내 현황\" headingLevel={3}>\n    <>{/* … */}</>\n  </Panel>\n  <LinkCard\n    href=\"/parts/banner?at=due\"\n    orientation=\"horizontal\"\n    eyebrow=\"종료 임박\"\n    title=\"겨울 기획 세트\"\n    description=\"12월 12일까지\"\n    media={\n      <Photo\n        src={null}\n        alt=\"\"\n        placeholder=\"tone\"\n        seed=\"banner-due\"\n        cover={{ title: \"겨울 기획\" }}\n        ratio=\"2:3\"\n      />\n    }\n  />\n</AsidePanel>"
     }
   ]
 }

@@ -52,5 +52,50 @@ export declare const RUNTIME_DATE_PATHS: readonly [{
     readonly ref: "react-aria-components DateSegment(segment.text)";
     readonly example: "<DateSegment segment={s} />";
 }];
+/** 손으로 셈한 날짜 · 시각 글의 길 — 닫은 목록(결정 161 ④ · 빈틈 G9 구멍). 정규식 짐작이 아니라 식의 꼴로 본다(헛 빨강을 줄임 — 시험이 정상 꼴 0을 함께 잼).
+ *  example은 시험(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 · clean은 걸리지 않아야 하는 비슷한 꼴 */
+export declare const HAND_DATE_PATHS: readonly [{
+    readonly what: "월 셈 getMonth() + 1";
+    readonly example: "<p>{d.getMonth() + 1}</p>";
+    readonly head: "const d = new Date(0)\n";
+}, {
+    readonly what: "날짜 · 시각 조각 이어 붙임(get…() 둘 이상)";
+    readonly example: "<p>{`${d.getFullYear()}.${d.getDate()}`}</p>";
+    readonly head: "const d = new Date(0)\n";
+}, {
+    readonly what: "한국어 날짜 글 틀(「${m}월 ${d}일」 · 「${y}년 ${m}월」 · 「${h}시 ${m}분」)";
+    readonly example: "<p>{`${m}월 ${n}일`}</p>";
+    readonly head: "const m = 1\nconst n = 2\n";
+}, {
+    readonly what: "ISO 날짜 글 바꿔 끼움(replaceAll(\"-\", \".\") · replace(/-/g, \"/\"))";
+    readonly example: "<p>{iso.slice(0, 10).replaceAll(\"-\", \".\")}</p>";
+    readonly head: "const iso = \"2026-11-25\"\n";
+}];
+/** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
+export declare const HAND_DATE_CLEAN: readonly [{
+    readonly what: "판 번호 이어 붙임";
+    readonly example: "<p>{`${major}.${minor}.${patch}`}</p>";
+    readonly head: "const major = 1\nconst minor = 2\nconst patch = 3\n";
+}, {
+    readonly what: "달 셈 아닌 + 1";
+    readonly example: "<p>{items.length + 1}</p>";
+    readonly head: "const items = [1]\n";
+}, {
+    readonly what: "get…() 하나 · 숫자 글";
+    readonly example: "<p>{`${d.getFullYear()}년도`}</p>";
+    readonly head: "const d = new Date(0)\n";
+}, {
+    readonly what: "개수 · 단위 글";
+    readonly example: "<p>{`${n}개 ${m}건`}</p>";
+    readonly head: "const n = 1\nconst m = 2\n";
+}, {
+    readonly what: "하이픈을 공백으로";
+    readonly example: "<p>{slug.replaceAll(\"-\", \" \")}</p>";
+    readonly head: "const slug = \"a-b\"\n";
+}, {
+    readonly what: "패키지 날짜 함수";
+    readonly example: "<p>{dateText(\"2026-11-25\")} {dateTimeText(\"2026-11-25T09:10\")}</p>";
+    readonly head: "import { dateText, dateTimeText } from \"kriedombu-ui\"\n";
+}];
 /** 규칙 이름 → 규칙 */
 export declare const RULES: Readonly<Record<string, Rule.RuleModule>>;

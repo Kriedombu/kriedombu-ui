@@ -23,7 +23,7 @@
     "header": {
       "required": false,
       "tsType": {
-        "name": "PageHeader"
+        "name": "Omit<PageHeader, \"band\"> & { band?: never }"
       }
     },
     "list": {
@@ -100,8 +100,8 @@
     },
     {
       "id": "list-detail-page--3",
-      "name": "쓰는 법 덧토막 1",
-      "snippet": "import { DataTable, DetailList, EmptyState, ListDetailPage } from \"kriedombu-ui\"\n\n<ListDetailPage\n  header={{ title: \"문의\", meta: `전체 ${total}건` }}\n  list={{ label: \"문의 목록\", isEmpty: total === 0, children: <DataTable label=\"문의 목록\" columns={columns} rows={rows} /> }}\n  detail={{\n    label: \"문의 상세\",\n    children: current ? <DetailList items={current.fields} /> : <EmptyState title=\"문의를 고르십시오\" variant=\"line\" />,\n  }}\n  showDetail={Boolean(current)}\n  announce={current ? `${current.title} 상세를 열었습니다` : \"\"}\n/>"
+      "name": "데모 앱 /frame-demo/[slug]",
+      "snippet": "import { DetailList, List, ListDetailPage, ListRow, Panel } from \"kriedombu-ui\"\n\n<ListDetailPage\n  header={{ title: \"신청서\", meta: `전체 ${APPLICATIONS.length}건` }}\n  list={{\n    label: \"신청서 목록\",\n    children: (\n      <List label=\"신청서\" variant=\"flush\">\n        {APPLICATIONS.map((a) => (\n          <ListRow key={a.id} title={a.title} meta={a.id} />\n        ))}\n      </List>\n    ),\n  }}\n  detail={{\n    label: \"신청서 상세\",\n    children: (\n      <Panel title=\"AP-001\" headingLevel={2}>\n        <DetailList\n          items={[\n            { label: \"거래처\", value: \"온누리상사\" },\n            { label: \"담당\", value: \"김담당\" },\n          ]}\n        />\n      </Panel>\n    ),\n  }}\n/>"
     }
   ]
 }
