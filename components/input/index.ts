@@ -17,7 +17,14 @@ export {
   type BankValue,
 } from "./BankField.tsx"
 export { type CountProps } from "./CharacterCount.tsx"
-export { dateRangeText, dateText, timeText } from "./date-text.ts"
+export {
+  dateRangeText,
+  dateText,
+  dateTimeText,
+  timeText,
+  type DateTextOptions,
+  type DateTextStyle,
+} from "./date-text.ts"
 export { DateField, type DateFieldProps } from "./DateField.tsx"
 export {
   DateRange,

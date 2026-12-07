@@ -148,7 +148,8 @@ export const TEMPLATE_GUIDE =
   "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage"
 
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
-export const DATE_REPLACES = "dateText · dateRangeText · timeText(kriedombu-ui)"
+export const DATE_REPLACES =
+  "dateText · dateRangeText · dateTimeText · timeText(kriedombu-ui)"
 
 /** 억제 주석(Builder.io 「에이전트는 eslint-disable · as any · 시험 지우기로 검사를 피한다」) */
 export const SUPPRESSION =

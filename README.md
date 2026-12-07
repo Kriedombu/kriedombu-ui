@@ -297,7 +297,7 @@ async function expectClean(page: Parameters<typeof checkRender>[0]) {
 | `kriedombu-ui` | `useWidth` | 요소 너비(px) — 첫 렌더에서는 0 |
 | `kriedombu-ui` | `anyDirty` · `requestLeave` · `leaveTo` | 바뀐 폼이 있나 · 떠나기 전에 묻기 · 앱 안 이동(LeaveGuard와 같은 저장소) |
 | `kriedombu-ui` | `createThemeScript` | ThemeScript가 머리에 넣는 글 — CSP에 이 글의 해시를 넣을 때 |
-| `kriedombu-ui` | `dateText` · `dateRangeText` · `timeText` | 「2026.11.25」 · 「2026.11.25 - 2026.11.30」 · 「오전 9:05」 글 |
+| `kriedombu-ui` | `dateText` · `dateRangeText` · `dateTimeText` · `timeText` | 「2026.11.25」 · 「2026.11.25 - 2026.11.30」 · 「2026.12.07 오전 9:05」 · 「오전 9:05」 글 — 꼴은 `{ style: "monthDay" \| "long", weekday, today }`로 「10월 12일(월)」 · 「2026년 10월 12일」(기준 날과 다른 해만 연도) · 시각이 든 ISO(`Z` · `+09:00`은 서울 시각)도 받음 |
 | `kriedombu-ui` | `clipText` · `firstGrapheme` | 그래핌 n개까지 + 「…」 · 첫 그래핌 |
 | `kriedombu-ui` | `fitQuantity` · `parseAmount` · `formatBytes` | 수량을 단위에 맞춤 · 금액 글을 수로 · 「1.2MB」 |
 | `kriedombu-ui` | `pageWindow` | Pagination이 보일 번호 |

@@ -146,6 +146,17 @@ export const ko = {
           : `${max}까지의 날짜를 입력해 주십시오`,
     incomplete: "날짜를 모두 입력해 주십시오",
     today: "오늘",
+    /**
+     * 날짜 글 dateText의 낱말(빈틈 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
+     * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
+     */
+    weekdays: "일월화수목금토",
+    /** 월일 꼴 「10월 12일」(G9-1) */
+    monthDay: (m: number, d: number) => `${m}월 ${d}일`,
+    /** 긴 꼴 「2026년 10월 12일」(G9-1) · 월일 꼴이 기준 날과 다른 해일 때도(G9-4) */
+    long: (y: number, m: number, d: number) => `${y}년 ${m}월 ${d}일`,
+    /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(G9-3 · 국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
+    withWeekday: (day: string, weekday: string) => `${day}(${weekday})`,
   },
   time: {
     /** 칸 옆 나눔 단추(26 · 결정 104 ①) */

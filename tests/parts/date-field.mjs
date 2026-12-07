@@ -68,6 +68,18 @@ const dupes = (t, root = "main") =>
     return [...n].filter(([, c]) => c > 1).map(([id]) => id)
   }, root)
 
+/** 견본 「날짜 글」 절이 낼 글(판정 G9-1 … G9-8 · 기준 날 2026-12-07) */
+const G9_TEXTS = [
+  "2026.10.12",
+  "10월 12일",
+  "10월 12일(월)",
+  "2027년 1월 4일(월)",
+  "2026년 10월 12일(월)",
+  "12월 29일 - 2027년 1월 4일",
+  "2026.12.07",
+  "2026.12.07 오전 9:05",
+]
+
 export default {
   slug: "date-field",
   tests: {
@@ -707,6 +719,26 @@ export default {
       })
       await type(t, "early", "20261125")
       t.eq(await shown(t, "early"), "2026.11.25", "붙은 뒤에는 됨")
+    },
+    "빈틈 G9 날짜 글 — 꼴 셋 · 요일 괄호 앞 붙임 · 다른 해만 연도 · 시각이 든 값(서울) · 12시간 · 서버 HTML = 붙은 뒤(브라우저에 CLDR 49 「/」를 심음)":
+      async (t) => {
+        const texts = () =>
+          t.page
+            .locator('[data-testid="date-text"] .kui-detail-text')
+            .allTextContents()
+        await otherIcuLiterals(t)
+        let early = []
+        await beforeHydration(t, "date-field", async () => {
+          early = await texts()
+        })
+        const after = await texts()
+        t.eq(after, G9_TEXTS, "판정 꼴")
+        t.eq(early, after, "서버 HTML과 붙은 뒤가 같음")
+      },
+    "빈틈 G9 날짜 글 — 360에서 넘침 0": async (t) => {
+      await t.page.setViewportSize({ width: 360, height: 800 })
+      await t.open()
+      t.eq(await t.overflow(), 0, "넘침")
     },
     "한글 자판으로 쳐도 글이 깨지지 않음": async (t) => {
       await t.open()

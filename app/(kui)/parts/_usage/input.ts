@@ -134,10 +134,16 @@ export const INPUT: Record<string, Usage> = {
       { name: "minValue", of: "DateField", note: "선택할 수 있는 첫날" },
       { name: "value", of: "DateField", note: "값(「2026-12-01」 꼴)" },
       { name: "onChange", of: "DateField", note: "바뀔 때" },
+      {
+        name: "options",
+        of: "dateText",
+        note: "날짜 글의 꼴 — 숫자 「2026.10.12」(기본) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · weekday 「(월)」 · today와 다른 해만 연도. 표 · 목록 줄 · 카드 · 머리 meta는 숫자, 정의 목록 · 안내 문장 · 기간은 월일",
+      },
     ],
-    code: `import { DateField } from "kriedombu-ui"
+    code: `import { DateField, dateText } from "kriedombu-ui"
 
-<DateField label="희망 납기" name="due" withCalendar />`,
+<DateField label="희망 납기" name="due" withCalendar />
+<p>{dateText(due, { style: "monthDay", weekday: true, today })}까지 받습니다.</p>`,
   },
   "date-range": {
     when: "시작과 끝 날짜 둘을 받을 때",
@@ -309,10 +315,16 @@ export const INPUT: Record<string, Usage> = {
       { name: "value", of: "TimeField", note: "값(조절됨)" },
       { name: "onChange", of: "TimeField", note: "바뀔 때" },
       { name: "minValue", of: "TimeField", note: "가장 이른 시각" },
+      {
+        name: "value",
+        of: "dateTimeText",
+        note: "날짜 + 시각 글 「2026.12.07 오전 9:05」 — 시각이 든 ISO(Z · +09:00은 서울 시각) · 시각은 12시간",
+      },
     ],
-    code: `import { TimeField } from "kriedombu-ui"
+    code: `import { TimeField, dateTimeText } from "kriedombu-ui"
 
-<TimeField label="방문 시각" name="time" />`,
+<TimeField label="방문 시각" name="time" />
+<p>마지막 로그인 {dateTimeText(lastLoginAt)}</p>`,
   },
   slider: {
     when: "범위 안의 값을 끌어서 정할 때(정확한 값은 AmountInput을 함께)",

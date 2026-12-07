@@ -187,7 +187,7 @@
     {
       "id": "time-field--1",
       "name": "쓰는 법",
-      "snippet": "import { TimeField } from \"kriedombu-ui\"\n\n<TimeField label=\"방문 시각\" name=\"time\" />"
+      "snippet": "import { TimeField, dateTimeText } from \"kriedombu-ui\"\n\n<TimeField label=\"방문 시각\" name=\"time\" />\n<p>마지막 로그인 {dateTimeText(lastLoginAt)}</p>"
     },
     {
       "id": "time-field--2",

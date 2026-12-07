@@ -1,7 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Button, DateField, Scope } from "kriedombu-ui"
+import {
+  Button,
+  DateField,
+  DetailList,
+  Scope,
+  dateRangeText,
+  dateText,
+  dateTimeText,
+} from "kriedombu-ui"
 import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
@@ -21,6 +29,47 @@ const STATES = [
   ["invalid-readonly", { errorMessage: "오류 글입니다.", isReadOnly: true }],
   ["warning-readonly", { warningMessage: "주의 글입니다.", isReadOnly: true }],
   ["disabled-invalid", { errorMessage: "오류 글입니다.", isDisabled: true }],
+] as const
+
+/** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
+const TODAY = "2026-12-07"
+
+/** 판정 G9-1 … G9-8(docs/빈틈-G-판정.md) 꼴 사례 — 서버와 브라우저가 같은 글(런타임 ICU 없음 · 결정 121) */
+const DATE_TEXTS = [
+  { label: "숫자 꼴(기본)", value: dateText("2026-10-12") },
+  {
+    label: "월일 꼴",
+    value: dateText("2026-10-12", { style: "monthDay", today: TODAY }),
+  },
+  {
+    label: "월일 꼴 + 요일",
+    value: dateText("2026-10-12", {
+      style: "monthDay",
+      weekday: true,
+      today: TODAY,
+    }),
+  },
+  {
+    label: "기준 날과 다른 해",
+    value: dateText("2027-01-04", {
+      style: "monthDay",
+      weekday: true,
+      today: TODAY,
+    }),
+  },
+  {
+    label: "긴 꼴 + 요일",
+    value: dateText("2026-10-12", { style: "long", weekday: true }),
+  },
+  {
+    label: "기간(월일 꼴)",
+    value: dateRangeText("2026-12-29", "2027-01-04", {
+      style: "monthDay",
+      today: TODAY,
+    }),
+  },
+  { label: "시각이 든 값의 날짜", value: dateText("2026-12-06T15:30:00Z") },
+  { label: "날짜 + 시각", value: dateTimeText("2026-12-07T00:05:00Z") },
 ] as const
 
 export default function DateFieldDemo() {
@@ -186,6 +235,12 @@ export default function DateFieldDemo() {
             withCalendar
           />
         </div>
+      </Section>
+      <Section
+        id="date-text"
+        title="날짜 글 — 꼴 셋 · 요일 · 연도 · 시각(빈틈 G9)"
+      >
+        <DetailList data-testid="date-text" items={DATE_TEXTS} />
       </Section>
       <Section id="early" title="하이드레이션 전">
         <DateField data-testid="early" label="날짜" name="early" />
