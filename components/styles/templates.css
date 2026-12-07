@@ -89,6 +89,15 @@
     gap: var(--kui-space-1);
     min-width: 0;
   }
+  /* 표지 글(결정 162 G22-2 · 3) — h1 밖 위 · --kui-x 흐린 색 · 제목과 사이 --kui-space-1(4 — .kui-hero-copy 사이). 91 Banner eyebrow와 같은 값(G6-3) */
+  .kui-hero-eyebrow {
+    min-width: 0;
+    font-size: var(--kui-x);
+    line-height: var(--kui-x-lh);
+    color: var(--muted);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
   .kui-hero-title {
     margin: 0;
     min-width: 0;

@@ -7,6 +7,7 @@
 // 결정 162 G15: 가운데 한 장(FocusPage)은 틀이 판 · 제목을 그림 — header(제목 · 설명 · 숨김만)를 주면 판까지 · 로고 줄 top · 알림 notice · 상태 · 띠 · 상위 링크 · 머리 행동은 받지 않음
 // 결정 162 G16: 상세 머리 자리는 열거형 headerAt(top · aside) — aside면 같은 header 자료를 옆칸 맨 위에 · 옆칸 필수 · 머리 행동 · 띠 · 상위 링크는 받지 않음
 // 결정 162 G17: 상세 본문 칸 따라옴은 켜고 끄기 하나(mainSticky — asideSticky와 따로 · 둘 다 켤 수 있음)
+// 결정 162 G22: 첫 화면 띠 표지 글은 닫힌 글 자료(hero.eyebrow — 요소는 받지 않음)
 // 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 평평한 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
@@ -400,6 +401,18 @@ export const cases = [
   <DetailPage key="g17-1" aside={<i />} mainSticky="top">
     x
   </DetailPage>,
+
+  // 첫 화면 띠 표지 글(결정 162 G22)
+  <OverviewPage key="ok-g22" hero={{ eyebrow: "거래처 전용", title: "t" }}>
+    x
+  </OverviewPage>,
+  <OverviewPage
+    key="g22-1"
+    // @ts-expect-error 표지 글은 글만 — 요소(알약 · 아이콘)는 받지 않음(G22-1 가)
+    hero={{ eyebrow: <b>새 소식</b>, title: "t" }}
+  >
+    x
+  </OverviewPage>,
 
   // 가운데 한 장 머리(결정 162 G15) — 제목 · 설명 · 숨김 · 로고 줄 · 판 밖 알림
   <FocusPage

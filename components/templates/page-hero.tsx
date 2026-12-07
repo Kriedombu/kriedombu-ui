@@ -4,6 +4,8 @@
 // 배치: 이름 줄 격자(Mulligan 「Layout Breakouts」 · Comeau 「Full-Bleed」 · Powell left-only) — 글은 쪽 열에 서고(Carbon 「type never hangs」) 그림만 끝 쪽
 //   화면 끝(full-end)까지 번진다. 셸 main이 이미 화면 폭이라 100vw를 쓰지 않는다. 글 칸은 Container(full)라 본문 Container와 같은 왼쪽 선 · 이름 kui 칸을 연다
 //   (안의 단추 줄이 글 칸 폭으로 바뀜 — 부모 480 아래 꽉 참). 표시 단계 문턱은 띠 폭(kui-hero 1024)으로 잰다
+// 표지 글(eyebrow — 결정 162 G22 · docs/빈틈-G15-G27-판정.md G22-1 … 3): 닫힌 글 자료 · h1 밖 위(페이지 제목은 핵심 문장 그대로) · --kui-x 흐린 색 · 제목과 사이 4
+//   (결정 161 G6-3 Banner eyebrow와 같은 값 — Primer Hero.Label muted · GOV.UK caption)
 import { Fragment, useId } from "react"
 
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
@@ -18,7 +20,7 @@ const isDev = process.env.NODE_ENV !== "production"
 /** 첫 화면 띠 — section(h1로 이름) > 격자 > 글 칸 · 그림 칸 */
 export function HeroBand({ hero }: { hero: PageHero }) {
   const titleId = useId()
-  const { title, text, primaryAction, secondaryAction, media } = hero
+  const { eyebrow, title, text, primaryAction, secondaryAction, media } = hero
   const lines = typeof title === "string" ? [title] : title
   const acts = [primaryAction, secondaryAction].filter((a) => a != null)
   const iconed = acts.filter((a) => a.icon)
@@ -38,6 +40,11 @@ export function HeroBand({ hero }: { hero: PageHero }) {
           <Container size="full">
             <div className="kui-hero-stack">
               <div className="kui-hero-copy">
+                {eyebrow && (
+                  <span className="kui-hero-eyebrow" data-slot="page-eyebrow">
+                    {eyebrow}
+                  </span>
+                )}
                 <h1
                   id={titleId}
                   className="kui-hero-title kui-display-hero"

@@ -265,7 +265,7 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "hero",
         of: "OverviewPage",
-        note: "첫 화면 띠 — 머리 대신 틀 맨 위 화면 폭 띠(제목 h1 · 설명 · 주 행동 · 보조 행동 · 끝까지 닿는 그림). 글 60 : 그림 40 · 띠 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 틀이 정함. header와 함께 받지 않음",
+        note: "첫 화면 띠 — 머리 대신 틀 맨 위 화면 폭 띠(표지 글 eyebrow · 제목 h1 · 설명 · 주 행동 · 보조 행동 · 끝까지 닿는 그림). 글 60 : 그림 40 · 띠 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 틀이 정함. 표지 글은 글만(h1 밖 위 · 흐린 작은 글). header와 함께 받지 않음",
       },
       { name: "notice", of: "OverviewPage", note: "머리 아래 알림 자리" },
       {
@@ -287,6 +287,7 @@ import { ListPage } from "kriedombu-ui"
 
 <OverviewPage
   hero={{
+    eyebrow: "거래처 전용 자재몰",
     title: ["필요한 상품을 찾아", "바로 견적을 요청하세요"],
     text: "수량과 배송지를 선택하면 지금 받을 수 있는지 먼저 알려 드립니다.",
     primaryAction: { label: "상품 보기", href: "/products" },

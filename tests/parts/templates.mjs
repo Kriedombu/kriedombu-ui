@@ -2027,6 +2027,60 @@ const overviewPage = {
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
+    "overview-page 첫 화면 띠 표지 글(hero.eyebrow · 결정 162 G22-1 · 2 · 3) — h1 밖 위 · --kui-x 흐린 색 · 제목과 사이 4 · 제목 글에 들지 않음 · 없으면 자리 없음(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await section(t, "hero").evaluate((sec) => {
+            const cs = (e) => getComputedStyle(e)
+            const eb = sec.querySelector('[data-slot="page-eyebrow"]')
+            const h1 = sec.querySelector("h1")
+            const probe = document.createElement("i")
+            probe.style.cssText =
+              "position:absolute;font-size:var(--kui-x);line-height:var(--kui-x-lh);color:var(--muted)"
+            eb.parentElement.append(probe)
+            const x = [
+              cs(probe).fontSize,
+              cs(probe).lineHeight,
+              cs(probe).color,
+            ]
+            probe.remove()
+            return {
+              text: eb.textContent,
+              inH1: h1.contains(eb),
+              before: eb.nextElementSibling === h1,
+              font: [cs(eb).fontSize, cs(eb).lineHeight, cs(eb).color],
+              x,
+              gap:
+                h1.getBoundingClientRect().top -
+                eb.getBoundingClientRect().bottom,
+              h1: h1.textContent,
+              left: [
+                eb.getBoundingClientRect().left,
+                h1.getBoundingClientRect().left,
+              ],
+            }
+          })
+          t.eq(a.text, "거래처 전용 자재몰", `${width} 표지 글`)
+          t.ok(!a.inH1 && a.before, `${width} h1 밖 바로 위(G22-3)`)
+          t.eq(a.font, a.x, `${width} --kui-x 흐린 색(G22-2)`)
+          t.near(a.gap, 4, 0.5, `${width} 제목과 사이 4`)
+          t.ok(
+            !a.h1.includes("거래처 전용"),
+            `${width} 페이지 제목은 핵심 문장 그대로`
+          )
+          t.near(a.left[0], a.left[1], 0.5, `${width} 제목과 같은 왼쪽 선`)
+          t.eq(
+            await section(t, "hero-text")
+              .locator('[data-slot="page-eyebrow"]')
+              .count(),
+            0,
+            `${width} 표지 글이 없으면 자리 없음`
+          )
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
     "overview-page 띠 머리(header.band · 결정 161 G4-1 · 5 · 7) — 띠 위아래 --sec · 제목 · 상위 링크 = 본문 시작선 · 링크는 둘레 글 색(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
