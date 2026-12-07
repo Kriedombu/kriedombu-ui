@@ -204,7 +204,7 @@ export default function GridDemo() {
       </Section>
       <Section
         id="split"
-        title="Split — aside 800 · 256 · half 760 · 1024 · 빈 사이드 열"
+        title="Split — aside 800 · 256 · 왼쪽(시작) 옆칸 asideAt=start(800 · 쌓이면 제 폭 그대로 시작선 — 결정 162 G24) · half 760 · 1024 · 빈 사이드 열"
       >
         <Wide label="두 칸">
           {[799, 800].map((w) => (
@@ -224,6 +224,26 @@ export default function GridDemo() {
           {[759, 760, 1024].map((w) => (
             <div key={w} style={{ width: w }}>
               <Split layout="half" data-testid={`half-${w}`}>
+                <Card n={1} />
+                <Card n={2} />
+              </Split>
+            </div>
+          ))}
+          {[799, 800].map((w) => (
+            <div key={`s${w}`} style={{ width: w }}>
+              <Split asideAt="start" data-testid={`start-${w}`}>
+                <Card n={1} />
+                <Card n={2} />
+              </Split>
+            </div>
+          ))}
+          {[799, 900].map((w) => (
+            <div key={`s256-${w}`} style={{ width: w }}>
+              <Split
+                asideAt="start"
+                asideWidth={256}
+                data-testid={`start-256-${w}`}
+              >
                 <Card n={1} />
                 <Card n={2} />
               </Split>

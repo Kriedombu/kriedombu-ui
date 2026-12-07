@@ -58,7 +58,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "layout",
         of: "Split",
-        note: "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)",
+        note: "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)",
       },
     ],
     code: `import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from "kriedombu-ui"

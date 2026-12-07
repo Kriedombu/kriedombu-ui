@@ -20,16 +20,6 @@
         "name": "string"
       }
     },
-    "layout": {
-      "required": false,
-      "tsType": {
-        "name": "\"aside\" | \"half\" | \"filter\""
-      },
-      "defaultValue": {
-        "value": "\"aside\""
-      },
-      "description": "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)"
-    },
     "asideWidth": {
       "required": false,
       "tsType": {
@@ -44,6 +34,26 @@
       "tsType": {
         "name": "ReactNode"
       }
+    },
+    "layout": {
+      "required": false,
+      "tsType": {
+        "name": "\"aside\" | \"half\" | \"filter\""
+      },
+      "defaultValue": {
+        "value": "\"aside\""
+      },
+      "description": "aside 본문 + 옆칸 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 폭의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)"
+    },
+    "asideAt": {
+      "required": false,
+      "tsType": {
+        "name": "\"start\" | \"end\""
+      },
+      "defaultValue": {
+        "value": "\"end\""
+      },
+      "only": "갈래 1"
     }
   },
   "passthrough": [

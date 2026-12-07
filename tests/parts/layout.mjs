@@ -776,6 +776,47 @@ const grid = {
           t.eq(m[1], [false, true], `${vw} 760 단추 숨음 · 칸 보임`)
         }
       },
+    "결정 162 G24 Split asideAt=start — 부모 800부터 시작 칸 320(256) + 본문 · 첫째 자식이 시작 칸 · 799는 쌓여 시작 칸이 위 · 제 폭 그대로 · 시작선 맞춤":
+      async (t) => {
+        await t.open()
+        const at = (id) =>
+          t.page.evaluate((x) => {
+            const grid = document.querySelector(
+              `[data-testid="${x}"]`
+            ).firstElementChild
+            const g = grid.getBoundingClientRect()
+            const [a, b] = [...grid.children].map((c) =>
+              c.getBoundingClientRect()
+            )
+            return {
+              cols: getComputedStyle(grid).gridTemplateColumns.split(" ")
+                .length,
+              a: { x: a.x - g.x, w: a.width, top: a.top - g.top },
+              b: { x: b.x - g.x, w: b.width, top: b.top - g.top },
+              gap: getComputedStyle(grid).columnGap,
+            }
+          }, id)
+        for (const [id, w] of [
+          ["start-800", 320],
+          ["start-256-900", 256],
+        ]) {
+          const m = await at(id)
+          t.eq(m.cols, 2, `${id} 두 칸`)
+          t.eq([m.a.x, m.a.w], [0, w], `${id} 첫째가 시작 칸 ${w}`)
+          t.eq(m.b.x, w + parseFloat(m.gap), `${id} 본문은 사이 --sec 뒤`)
+          t.eq(m.a.top, m.b.top, `${id} 위 맞춤`)
+        }
+        for (const [id, w] of [
+          ["start-799", 320],
+          ["start-256-799", 256],
+        ]) {
+          const m = await at(id)
+          t.eq(m.cols, 1, `${id} 한 열`)
+          t.eq([m.a.x, m.a.w], [0, w], `${id} 시작 칸 제 폭 · 시작선`)
+          t.ok(m.b.top > m.a.top, `${id} 시작 칸이 위`)
+          t.eq(m.b.w, 799, `${id} 본문은 칸 폭`)
+        }
+      },
     "UC-93-05 Container 안의 Split은 화면이 아니라 칸(700) 폭으로 한 열":
       async (t) => {
         await t.open()

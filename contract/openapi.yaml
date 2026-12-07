@@ -3394,9 +3394,10 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        layout: { type: "\"aside\" | \"half\" | \"filter\"", required: false, default: "\"aside\"" }
         asideWidth: { type: "256 | 320", required: false, default: "320" }
         children: { type: "ReactNode", required: true }
+        layout: { type: "\"aside\" | \"half\" | \"filter\"", required: false, default: "\"aside\"" }
+        asideAt: { type: "\"start\" | \"end\"", required: false, only: "갈래 1", default: "\"end\"" }
     SplitPane:
       entry: "."
       source: "components/layout/SplitPane.tsx"

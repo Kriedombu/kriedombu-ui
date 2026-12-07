@@ -124,18 +124,29 @@ export function Columns({
 }
 
 export type SplitProps = DomProps & {
-  /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 FilterToggle 안 서랍) */
-  layout?: "aside" | "half" | "filter"
   /** 옆칸 폭 */
   asideWidth?: 256 | 320
-  /** 두 칸 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 칸) */
+  /** 두 칸 — 둘째가 비면 한 열(filter는 첫째가 왼쪽 칸 · aside asideAt="start"는 첫째가 시작 쪽 옆칸) */
   children: ReactNode
-}
+} & (
+    | {
+        /** aside 본문 + 옆칸(부모 800) · half 반반(부모 760) · filter 왼쪽 필터 칸 208 + 본문(부모 760 — 칸 오른쪽 1px separator 세로선 · 칸마다 위아래 --sec, 쪽 본문 자리를 대신함 · 760 아래는 왼쪽 칸을 숨김 — 필터는 FilterToggle 안 서랍) */
+        layout?: "aside"
+        /** 옆칸 쪽 — end 끝(기본 · 둘째 자식) · start 시작(첫째 자식 — 좁은 그림 + 글. DOM 순서 = 보이는 순서 · 폭 · 문턱은 그대로 · 쌓이면 시작 칸이 위에서 제 폭 그대로 시작선 맞춤 — 결정 162 G24 · Primer PageLayout.Pane position) */
+        asideAt?: "start" | "end"
+      }
+    | {
+        layout: "half" | "filter"
+        /** 옆칸 쪽은 aside만 */
+        asideAt?: never
+      }
+  )
 
 /** 본문과 옆칸 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 옆칸 안의 요약 판이 따라올 자리를 가진다 */
 export function Split({
   layout = "aside",
   asideWidth = 320,
+  asideAt = "end",
   children,
   ...rest
 }: SplitProps) {
@@ -150,6 +161,7 @@ export function Split({
         className="kui-split"
         data-layout={layout}
         data-aside={asideWidth}
+        data-aside-at={layout === "aside" ? asideAt : undefined}
         data-single={cells.length < 2 ? "" : undefined}
       >
         {cells.map((c, i) => (

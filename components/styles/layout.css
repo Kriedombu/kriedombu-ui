@@ -271,6 +271,26 @@
     .kui-split[data-layout="aside"][data-aside="256"]:not([data-single]) {
       grid-template-columns: minmax(0, 1fr) 256px;
     }
+    /* 시작 쪽 옆칸(asideAt="start" — 결정 162 G24 · Primer Pane position start): 첫째 자식이 시작 칸 · 폭 · 문턱 그대로 */
+    .kui-split[data-layout="aside"][data-aside-at="start"]:not([data-single]) {
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+    .kui-split[data-layout="aside"][data-aside-at="start"][data-aside="256"]:not(
+        [data-single]
+      ) {
+      grid-template-columns: 256px minmax(0, 1fr);
+    }
+  }
+  /* 쌓이면(부모 800 아래) 시작 칸은 위에서 제 폭 그대로 · 시작선 맞춤(G24-3 · 4) — 나란할 때는 칸이 이미 그 폭 */
+  .kui-split[data-layout="aside"][data-aside-at="start"]:not([data-single])
+    > .kui-split-cell:first-child {
+    max-inline-size: 320px;
+  }
+  .kui-split[data-layout="aside"][data-aside-at="start"][data-aside="256"]:not(
+      [data-single]
+    )
+    > .kui-split-cell:first-child {
+    max-inline-size: 256px;
   }
   @container kui (min-width: 760px) {
     .kui-split[data-layout="half"]:not([data-single]) {
