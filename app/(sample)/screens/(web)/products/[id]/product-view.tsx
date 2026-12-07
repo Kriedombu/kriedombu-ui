@@ -105,7 +105,7 @@ export function ProductView({
     small: null,
   }))
   // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆 · 틀 headerAt="aside" — 결정 162 G16). 구매 칸 폭(최대 448)은 틀이 정한다.
-  // 구매 칸도 내릴 때 따라옴(asideSticky — 결정 161 G7-5 · 부모 760부터 · 칸이 화면보다 길면 틀이 풂)
+  // 사진 칸 · 구매 칸이 칸마다 내릴 때 따라옴(mainSticky — 결정 162 G17 · asideSticky — 결정 161 G7-5 · 부모 760부터 · 머리글 + --sec 아래 · 칸이 화면보다 길면 틀이 풂)
   return (
     <DetailPage
       data-testid="detail"
@@ -113,6 +113,7 @@ export function ProductView({
       header={{ title: p.name, description: p.spec }}
       asideWidth="half"
       asideSticky
+      mainSticky
       aside={
         <>
           <Price
@@ -226,11 +227,7 @@ export function ProductView({
         </>
       }
     >
-      {/* kui-allow no-hand-sticky: 사진 칸이 머리글 아래에 붙어 따라옴(UC-화면3-02 · 70:234) — 틀의 따라옴은 옆칸(asideSticky)뿐이고 본문 칸 자리는 없음(빈틈 — 결정 161 ④ 보고) */}
-      <div
-        className="@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)"
-        data-testid="gallery-box"
-      >
+      <div data-testid="gallery-box">
         <Gallery
           label={`${p.name} ${c.photos}`}
           images={images}

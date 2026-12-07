@@ -1483,6 +1483,51 @@ const detailPage = {
           "화면이 길어지면 긴 옆칸도 따라옴"
         )
       },
+    "detail-page 본문 칸 따라옴(mainSticky · 결정 162 G17-1 · 2 · 3 · 4) — 1280 내리면 사진 칸이 머리글 + --sec에 붙음 · 긴 구매 칸은 풀림(칸마다 따로) · 사진 칸이 쓸 수 있는 높이보다 길어지면 풀리고 줄면 다시 · 360 한 열은 따라오지 않음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        const M = MAIN("dp-sticky-main")
+        const A = ASIDE("dp-sticky-main")
+        for (const [d, sec] of [
+          ["compact", 24],
+          ["roomy", 40],
+        ]) {
+          await t.open({ density: d })
+          const m0 = await followAt(t, M)
+          t.eq(m0.follow, "on", `${d} 본문 칸 표지`)
+          t.eq(m0.position, "sticky", `${d} 본문 칸 자리가 따라옴`)
+          t.eq(m0.sec, sec, `${d} 위 틈 = --sec(옆칸과 같음 · G17-2)`)
+          const a0 = await followAt(t, A)
+          t.eq(a0.follow, "tall", `${d} 긴 구매 칸은 풀림(G17-4)`)
+          await t.scrolledTo((await docTop(t, M)) + 600)
+          const m = await followAt(t, M)
+          t.near(m.y, m.head + m.sec, 0.5, `${d} 머리글 + --sec 아래`)
+        }
+        // 본문 칸이 (화면 − 머리글 − 틈)보다 길어지면 풀림 · 줄면 다시(G17-3 — G7과 같은 잣대 · 크기 감시)
+        await t.page.evaluate((s) => {
+          const tall = document.createElement("div")
+          tall.id = "dp-sm-grow"
+          tall.style.height = "1200px"
+          document.querySelector(s).append(tall)
+        }, M)
+        await followIs(t, M, "tall")
+        t.ok(
+          (await followAt(t, M)).position !== "sticky",
+          "긴 본문 칸은 따라오지 않음"
+        )
+        await t.page.evaluate(() =>
+          document.getElementById("dp-sm-grow").remove()
+        )
+        await followIs(t, M, "on")
+        t.eq((await followAt(t, M)).position, "sticky", "줄면 다시 따라옴")
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        t.ok(
+          (await followAt(t, M)).position !== "sticky",
+          "360 한 열은 따라오지 않음"
+        )
+        t.eq(await t.overflow(), 0, "360 넘침")
+      },
     "detail-page 옆칸 따라옴 — 반반(half) 구매 칸은 부모 760부터(G7-5 · 쪽 800 = 부모 768에서 두 칸 · 따라옴) · 360 한 열은 본문 아래 · 따라오지 않음(G7-6 · UC-54-03) · 높이 480 아래 화면은 풂(C34)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })

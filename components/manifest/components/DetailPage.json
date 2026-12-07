@@ -5,7 +5,7 @@
   "import": "import { DetailPage } from \"kriedombu-ui\"",
   "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(상태 · 웹은 상위 링크) · 행동 · 알림 · 본문 + 옆칸",
   "avoid": "입력 · 제출이 주인 화면은 FormPage",
-  "description": "상세 틀 — 머리 · 알림 아래 본문과 옆칸(머리는 옆칸 맨 위에도 — headerAt). 따라옴(sticky)은 옆칸 자리째 — asideSticky",
+  "description": "상세 틀 — 머리 · 알림 아래 본문과 옆칸(머리는 옆칸 맨 위에도 — headerAt). 따라옴(sticky)은 칸 자리째 — asideSticky · mainSticky",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
@@ -53,7 +53,16 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음)"
+      "description": "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음). 본문 칸(사진 칸)은 mainSticky — 같은 위 틈 · 같은 잣대 · 칸마다 따로 잼(둘 다 켜면 짧은 칸이 따라옴)"
+    },
+    "mainSticky": {
+      "required": false,
+      "tsType": {
+        "name": "boolean"
+      },
+      "defaultValue": {
+        "value": "false"
+      }
     },
     "children": {
       "required": true,
@@ -134,7 +143,7 @@
     {
       "id": "detail-page--1",
       "name": "쓰는 법",
-      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"OR-1124-01\", badge: { tone: \"warning\", label: \"승인 대기\" } }}\n  secondaryActions={[\n    { label: \"상태 변경\", menu: statusSections, onAction: changeStatus },\n    { print: true },\n    { label: \"삭제\", tone: \"danger\", onPress: (opener) => askDelete(opener) },\n  ]}\n  primaryAction={{ label: \"승인\", onPress: approve }}\n  aside={summary}\n  asideSticky\n>\n  {sections}\n</DetailPage>\n\n<DetailPage\n  headerAt=\"aside\"\n  header={{ title: product.name, description: product.spec }}\n  asideWidth=\"half\"\n  aside={buyPanel}\n>\n  {gallery}\n</DetailPage>"
+      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: \"OR-1124-01\", badge: { tone: \"warning\", label: \"승인 대기\" } }}\n  secondaryActions={[\n    { label: \"상태 변경\", menu: statusSections, onAction: changeStatus },\n    { print: true },\n    { label: \"삭제\", tone: \"danger\", onPress: (opener) => askDelete(opener) },\n  ]}\n  primaryAction={{ label: \"승인\", onPress: approve }}\n  aside={summary}\n  asideSticky\n>\n  {sections}\n</DetailPage>\n\n<DetailPage\n  headerAt=\"aside\"\n  header={{ title: product.name, description: product.spec }}\n  asideWidth=\"half\"\n  asideSticky\n  mainSticky\n  aside={buyPanel}\n>\n  {gallery}\n</DetailPage>"
     },
     {
       "id": "detail-page--2",

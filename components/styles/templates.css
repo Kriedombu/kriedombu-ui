@@ -138,6 +138,8 @@
   /* 옆칸 따라옴(asideSticky — 결정 161 G7 · Primer PageLayout.Pane sticky). 따라오는 옆칸은 제 높이 그대로(칸 = 줄 높이가 따라올 자리) — 길이를 재는 것도 이 높이.
      두 열일 때만(G7-5 · G7-6): aside 부모 800 · half 부모 760(94 Split과 같은 문턱). 위 = 머리글 + --sec(G7-3 — 보통 32 · 쪽 위 여백과 같은 값).
      옆칸이 (화면 − 머리글 − 틈)보다 길면 data-follow="tall"로 풀림(G7-4 · 9 — page-aside.tsx). 높이 480 아래 화면은 자바스크립트 전에도 풀어 둠(WCAG C34 예시 값) */
+  /* 본문 칸 따라옴(mainSticky — 결정 162 G17)도 같은 자리 · 같은 위 틈 · 같은 잣대(G17-2 · 3) — 칸마다 따로 잼(G17-4 · page-aside.tsx) */
+  .kui-split-cell > .kui-page-main[data-follow],
   .kui-split-cell > .kui-page-aside[data-follow] {
     flex: none;
   }
@@ -145,7 +147,7 @@
     @container kui (min-width: 800px) {
       .kui-split[data-layout="aside"]:not([data-single])
         > .kui-split-cell
-        > .kui-page-aside[data-follow="on"] {
+        > :is(.kui-page-main, .kui-page-aside)[data-follow="on"] {
         position: sticky;
         top: calc(var(--kui-header-h) + var(--kui-sec));
       }
@@ -153,7 +155,7 @@
     @container kui (min-width: 760px) {
       .kui-split[data-layout="half"]:not([data-single])
         > .kui-split-cell
-        > .kui-page-aside[data-follow="on"] {
+        > :is(.kui-page-main, .kui-page-aside)[data-follow="on"] {
         position: sticky;
         top: calc(var(--kui-header-h) + var(--kui-sec));
       }

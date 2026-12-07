@@ -184,7 +184,7 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "asideSticky",
         of: "DetailPage",
-        note: "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음)",
+        note: "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음). 본문 칸(사진 칸)은 mainSticky — 같은 위 틈 · 같은 잣대 · 칸마다 따로 잼(둘 다 켜면 짧은 칸이 따라옴)",
       },
     ],
     code: `import { DetailPage } from "kriedombu-ui"
@@ -207,6 +207,8 @@ import { ListPage } from "kriedombu-ui"
   headerAt="aside"
   header={{ title: product.name, description: product.spec }}
   asideWidth="half"
+  asideSticky
+  mainSticky
   aside={buyPanel}
 >
   {gallery}

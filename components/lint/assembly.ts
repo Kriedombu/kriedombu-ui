@@ -399,7 +399,7 @@ export const GRID_REPLACES =
   "카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant), 칸 나눔은 Columns · Split · SplitPane"
 /** 손 sticky 대신 쓸 것 */
 export const STICKY_REPLACES =
-  "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame"
+  "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 상세 본문 칸(사진 칸)은 DetailPage mainSticky(결정 162 G17), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame"
 /** 손 링크 꼴 대신 쓸 것 */
 export const LINK_REPLACES =
   "글 속 링크는 TextLink(색 · 밑줄 · 초점 · 바깥 링크 표시는 부품이), 모양 없는 이동은 AppLink(class 없이), 단추 꼴 이동은 ButtonLink"

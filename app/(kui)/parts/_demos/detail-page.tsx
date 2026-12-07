@@ -379,6 +379,24 @@ export default function DetailPageDemo() {
           <LongMain />
         </DetailPage>
       </Section>
+      <Section
+        id="sticky-main"
+        title="본문 칸 따라옴(mainSticky) — 사진 칸이 헤더 아래 --sec에 붙어 따라옴 · 칸마다 따로 잼(결정 162 G17)"
+        note="옆칸 따라옴(asideSticky)과 같은 위 틈 · 같은 잣대. 둘 다 켜면 짧은 칸은 따라오고 긴 칸(이 데모는 구매 칸 — 판 여덟)은 풀림 · 한 열은 따라오지 않음"
+      >
+        <DetailPage
+          data-testid="dp-sticky-main"
+          header={{ title: "이중골 박스", isHidden: true }}
+          asideWidth="half"
+          mainSticky
+          asideSticky
+          aside={<LongMain />}
+        >
+          <Panel title="사진" headingLevel={2} data-testid="dp-sm-photo">
+            <p>사진 넘김 자리</p>
+          </Panel>
+        </DetailPage>
+      </Section>
       <Section id="one" title="옆칸 없음 — 한 열">
         <DetailPage data-testid="dp-one" header={{ title: "공지 상세" }}>
           <InfoPanel title="공지" />

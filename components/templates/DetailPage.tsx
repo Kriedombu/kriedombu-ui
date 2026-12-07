@@ -1,6 +1,7 @@
 // 틀 · 상세(한 객체 — 상품 상세 · 주문 상세) — 영역 header → actions → notice → main → aside(D10 ④)
 // 옆칸 폭은 열거형만: 256 · 320(부모 800부터 본문 + 옆칸) · half(부모 760부터 반반 — 옆칸은 최대 448 --kui-form-max)
 // 따라옴은 틀이 옆칸 자리째(asideSticky — 결정 161 G7): 두 열에서 머리글 아래 --sec에 붙음 · 옆칸이 쓸 수 있는 높이보다 길면 따라오지 않음 · 한 열은 본문 아래
+// 본문 칸(사진 칸)도 따로 따라옴(mainSticky — 결정 162 G17): 같은 위 틈 · 같은 잣대 · 칸마다 따로 잼(둘 다 켜면 짧은 칸이 따라오고 긴 칸은 풀림)
 // 머리 자리(headerAt — 결정 162 G16): top(기본 · 두 칸 위 전체 폭) · aside(옆칸 맨 위 PageHead — 상품 상세 구매 칸 · 70 화면3 「제목은 사진 옆」).
 //   aside는 옆칸 안 그대로라 DOM에서 본문 뒤 — 한 열이면 사진 → 제목 → 구매 칸(G16-2 나 · Dawn 기본). 옆칸 머리면 머리 행동을 받지 않음(G16-3 다 — 구매 단추는 옆칸 내용)
 // 근거: SAP Fiori Object Page(「한 객체면 상세」) · Primer PageLayout Pane(position end · 폭 열거형 · sticky) · Polaris s-page aside · 70 화면3 · 상세r · 판정 1B
@@ -9,7 +10,7 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
-import { PageAside } from "./page-aside.tsx"
+import { PageAside, PageMain } from "./page-aside.tsx"
 import {
   actionsOf,
   BandHead,
@@ -32,6 +33,8 @@ export type DetailPageProps = DomProps & {
   asideWidth?: 256 | 320 | "half"
   /** 내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 머리글 아래 --sec에 붙고, 옆칸이 (화면 − 머리글 − 틈)보다 길면 따라오지 않음(결정 161 G7) */
   asideSticky?: boolean
+  /** 내릴 때 본문 칸(사진 칸)이 자리째 따라옴 — 옆칸이 있는 두 열일 때만 · asideSticky와 같은 위 틈(머리글 + --sec) · 본문 칸이 (화면 − 머리글 − 틈)보다 길면 따라오지 않음(결정 162 G17) */
+  mainSticky?: boolean
   /** 본문(판 · 사진 넘김) */
   children: ReactNode
 } & (
@@ -50,7 +53,7 @@ export type DetailPageProps = DomProps & {
       })
   )
 
-/** 상세 틀 — 머리 · 알림 아래 본문과 옆칸(머리는 옆칸 맨 위에도 — headerAt). 따라옴(sticky)은 옆칸 자리째 — asideSticky */
+/** 상세 틀 — 머리 · 알림 아래 본문과 옆칸(머리는 옆칸 맨 위에도 — headerAt). 따라옴(sticky)은 칸 자리째 — asideSticky · mainSticky */
 export function DetailPage({
   width = "page",
   header,
@@ -62,13 +65,13 @@ export function DetailPage({
   aside,
   asideWidth = 320,
   asideSticky = false,
+  mainSticky = false,
   children,
   ...rest
 }: DetailPageProps) {
+  // 본문 칸 따라옴은 옆칸이 있는 두 열에서만(한 열 · 옆칸 없음은 따라오지 않음 — G7-6과 같은 잣대)
   const main = (
-    <div className="kui-page-main" data-slot="page-main">
-      {children}
-    </div>
+    <PageMain sticky={mainSticky && aside != null}>{children}</PageMain>
   )
   const actions = actionsOf({ primaryAction, secondaryActions })
   // 옆칸 머리(headerAt "aside" — 결정 162 G16)는 옆칸이 있을 때만 — 머리 줄은 옆칸 맨 위(행동 없음)

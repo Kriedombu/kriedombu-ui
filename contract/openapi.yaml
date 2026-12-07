@@ -1751,6 +1751,7 @@ x-kui:
         aside: { type: "ReactNode", required: false }
         asideWidth: { type: "256 | 320 | \"half\"", required: false, default: "320" }
         asideSticky: { type: "boolean", required: false, default: "false" }
+        mainSticky: { type: "boolean", required: false, default: "false" }
         children: { type: "ReactNode", required: true }
         header: { type: "PageHeader | DetailAsideHeader", required: false }
         primaryAction: { type: "PageAction", required: false, only: "headerAt=top" }

@@ -73,7 +73,7 @@ export default {
         t.ok(d.top >= c.bottom, "한 칸")
         t.near(d.top - c.bottom, 24, 1, "사이 24")
       },
-    "UC-화면3-02 아래로 내림 — 사진이 머리글 아래에 붙어 따라오고 밑에 숨지 않음":
+    "UC-화면3-02 아래로 내림 — 사진이 머리글 + --sec 아래에 붙어 따라오고 밑에 숨지 않음(틀 mainSticky — 결정 162 G17-2)":
       async (t) => {
         await begin(t)
         await t.open({ state: "long" })
@@ -101,8 +101,13 @@ export default {
               .querySelector('[data-slot="site-header"]')
               .getBoundingClientRect().bottom
         )
+        const sec = await t.page
+          .locator(`${SPLIT} [data-slot="page-main"]`)
+          .evaluate((e) =>
+            parseFloat(getComputedStyle(e).getPropertyValue("--kui-sec"))
+          )
         const g = await box(t, '[data-testid="gallery-box"]')
-        t.near(g.y, head, 1.5, "머리글 바로 아래")
+        t.near(g.y, head + sec, 1.5, `머리글 + --sec(${sec}) 아래`)
       },
     "UC-화면3-03 단추 둘 — 부모 481 글 길이로 나란히 사이 8, 479 같은 폭 두 칸으로 꽉":
       async (t) => {
