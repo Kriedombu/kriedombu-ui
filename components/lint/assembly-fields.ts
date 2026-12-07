@@ -13,8 +13,8 @@
 //   부품 매니페스트(scripts/manifest.mjs → components/manifest/). 이름이 계약에 있는지 · 매니페스트가 같은지는 pnpm check:manifest
 // 순서: 같은 HeroUI 이름을 대신하는 부품이 여럿이면 이 표에 적힌 순서가 안내 순서다(앞이 먼저 권하는 것)
 
-/** 손으로 만든 꼴의 갈래 — 측정기 PART_CATEGORIES(이름 꼴)와 린트 손 표면 안내가 같은 갈래를 쓴다 */
-export type HandKind = "카드" | "표면" | "칩" | "통계 칸" | "안내"
+/** 손으로 만든 꼴의 갈래 — 측정기 PART_CATEGORIES(이름 꼴)와 린트 손 표면 안내가 같은 갈래를 쓴다. 막대: 손 진행 막대(린트 no-hand-meter · 빈틈 F13) */
+export type HandKind = "카드" | "표면" | "칩" | "통계 칸" | "안내" | "막대"
 
 export type AssemblyField = {
   replaces?: {
@@ -132,8 +132,8 @@ export const ASSEMBLY_FIELDS: Readonly<Record<string, AssemblyField>> = {
   Breadcrumb: { replaces: { heroui: ["Breadcrumbs"] } },
   Avatar: { replaces: { heroui: ["Avatar"] } },
   Kbd: { replaces: { heroui: ["Kbd"] } },
-  Meter: { replaces: { heroui: ["Meter"] } },
-  ProgressBar: { replaces: { heroui: ["ProgressBar"] } },
+  Meter: { replaces: { heroui: ["Meter"], hand: ["막대"] } },
+  ProgressBar: { replaces: { heroui: ["ProgressBar"], hand: ["막대"] } },
   Divider: { replaces: { heroui: ["Separator"] } },
   DataTable: { replaces: { heroui: ["Table"] } },
   ScrollShadow: { replaces: { heroui: ["ScrollShadow"] } },

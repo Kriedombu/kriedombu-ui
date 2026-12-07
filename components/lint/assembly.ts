@@ -109,6 +109,7 @@ export const PART_CATEGORIES: readonly (readonly [HandKind, RegExp, string])[] =
 export const SURFACE_REPLACES = {
   카드: `판 ${handReplaces("표면")} · 카드 ${handReplaces("카드")} · 통계 ${handReplaces("통계 칸")} · 안내 ${handReplaces("안내")}`,
   알약: handReplaces("칩"),
+  판: `${handReplaces("표면")}(바탕 · 모서리 · 여백은 시스템이 정함)`,
 } as const
 
 /** 날 글자 크기 class 대신 쓸 것 — D14에서 Text · Heading이 생기면 이 글만 바꾼다(결정 후보 · 사용자 2026-12-03 승인 「날 글자 크기 class를 잡아 대신 쓸 것을 알리는 규칙」) */
@@ -250,14 +251,20 @@ const isShadow = (
   if (a && (RAW_COLOR_IN.test(a[1]) || /^color:/.test(a[1]))) return false
   return true
 }
+/** 판 바탕 — 표면 역할 배경(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…) · bg-[var(--panel…)] ·
+ *  bg-[var(--surface…)]). Panel · 카드가 그리는 바탕이라, 둥근 모서리 + 여백과 함께면 테두리 없이도 손 판이다(빈틈 F13 — 웹 d-l3
+ *  `rounded-(--card-radius) bg-surface` · `rounded-(--panel-radius) bg-(--panel)`이 채움으로 넘어감) */
+export const SURFACE_FILL =
+  /^bg-(?:(?:surface(?:-secondary|-tertiary)?|panel)(?:\/\S+)?|\(--(?:surface|panel)[\w-]*\)(?:\/\S+)?|\[var\(--(?:surface|panel)[\w-]*\)\](?:\/\S+)?)$/
 const isFill = (u: string, roles: ReadonlySet<string>) => {
   const m = u.match(/^bg-([a-z][\w-]*)(?:\/\S+)?$/)
   if (!m) return u.startsWith("bg-[") || u.startsWith("bg-(")
   return roles.has(m[1]) || TW_PALETTE_RE.test(u)
 }
 
-export type SurfaceKind = "카드" | "알약" | "채움"
-/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 · 채움: 테두리 · 그림자 없이 rounded + 바탕색 + 여백 */
+export type SurfaceKind = "카드" | "알약" | "판" | "채움"
+/** 클래스 묶음 → 표면 판정(roles: 색 역할 이름 · shadows: 테마 그림자 이름 — 둘 다 kui-names.json). 카드: rounded(none 아님) + (border · ring 폭 또는 shadow) + 안쪽 여백 · 알약: 그 가운데 모서리가 rounded-full뿐 ·
+ *  판: 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(SURFACE_FILL) + 여백 · 채움: 테두리 · 그림자 없이 rounded + 그 밖의 바탕색 + 여백 */
 export function surfaceOf(
   classes: readonly string[],
   roles: ReadonlySet<string> = new Set(),
@@ -273,6 +280,11 @@ export function surfaceOf(
       kind: radii.includes("full") && radii.length === 1 ? "알약" : "카드",
       radii,
     }
+  if (
+    !(radii.includes("full") && radii.length === 1) &&
+    u.some((x) => SURFACE_FILL.test(x))
+  )
+    return { kind: "판", radii }
   if (u.some((x) => isFill(x, roles))) return { kind: "채움", radii }
   return null
 }
@@ -328,6 +340,56 @@ export function handLinkOf(token: string): string | null {
   const u = utilityOf(token)
   return /^(?:text-link(?:\/\S+)?|underline)$/.test(u) ? u : null
 }
+
+/** 변형 접두와 `!`만 뗀 유틸리티 — 음수 접두(`-top-6`)는 남긴다(utilityOf는 뗀다) */
+function rawUtilityOf(token: string): string {
+  let depth = 0
+  let cut = 0
+  for (let i = 0; i < token.length; i++) {
+    const c = token[i]
+    if (c === "[" || c === "(") depth++
+    else if (c === "]" || c === ")") depth--
+    else if (c === ":" && depth === 0) cut = i + 1
+  }
+  return token.slice(cut).replace(/^!|!$/g, "")
+}
+/** 손 진행 막대의 틀 — overflow-hidden(clip) + rounded-full + 낮은 높이(h-px … h-3 · h-[12px 이하]) 셋이 함께면 그 토막들(빈틈 F13 —
+ *  웹 d-l3 `h-1.5 overflow-hidden rounded-full` 안 자식 style.width %). 셋 가운데 하나라도 없으면 null */
+export function meterTrackOf(classes: readonly string[]): string[] | null {
+  const u = classes.map(utilityOf)
+  const clip = u.find((x) => /^overflow-(?:hidden|clip)$/.test(x))
+  const full = u.find((x) => x === "rounded-full")
+  const low = u.find((x) => {
+    if (/^h-(?:px|0\.5|1|1\.5|2|2\.5|3)$/.test(x)) return true
+    const m = x.match(/^h-\[(\d*\.?\d+)(px|rem)\]$/)
+    return !!m && Number(m[1]) * (m[2] === "rem" ? 16 : 1) <= 12
+  })
+  return clip && full && low ? [low, clip, full] : null
+}
+/** 음수 위치 — 상자를 부모 밖으로 내미는 토막(-top-N · -left-N · -right-N · -bottom-N · -inset-N · -inset-x/y-N · -start/-end-N · -translate-x/y-N ·
+ *  임의 음수 값 top-[-…] · translate-y-[-…]). 가운데 맞춤 관용(-translate-x/y-1/2)은 밖으로 내밀지 않아 뺀다 */
+export function negativeOffsetOf(token: string): string | null {
+  const u = rawUtilityOf(token)
+  if (/^-translate-[xy]-1\/2$/.test(u)) return null
+  if (
+    /^-(?:top|right|bottom|left|inset(?:-[xy])?|start|end|translate-[xy])-\S/.test(
+      u
+    ) ||
+    /^(?:top|right|bottom|left|inset(?:-[xy])?|start|end|translate-[xy])-\[-/.test(
+      u
+    )
+  )
+    return u
+  return null
+}
+/** 이름이 그림 부품인가 — Photo · 이름이 Photo로 끝나는 앱 부품(CoverPhoto …) */
+export const isPhotoName = (name: string): boolean => /Photo$/.test(name)
+
+/** 손 진행 막대 대신 쓸 것(조립 필드 replaces.hand 「막대」) */
+export const METER_REPLACES = `${handReplaces("막대")} — 양 · 한도가 있는 값(쓴 몫 · 지난 기간)은 Meter, 일의 진행(올리기 · 단계)은 ProgressBar(접근 이름 · 값 글 · 채움 색은 부품이 — 이름표를 숨기려면 Meter hideLabel)`
+/** 그림을 판 밖으로 걸친 손 배치 대신 쓸 것 */
+export const OVERLAP_REPLACES =
+  "그림은 판 안에 둡니다 — Panel 안 Row(시작 칸에 Photo · 폭은 칸이), 그림이 주인공인 카드는 ProductCard · LinkCard의 그림 자리. 음수 위치로 판 밖에 걸치면 판의 여백 · 모서리 · 쌓임을 시스템이 모릅니다"
 
 /** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
 export const H1_REPLACES =

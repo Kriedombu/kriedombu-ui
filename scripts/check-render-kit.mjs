@@ -2,7 +2,9 @@
 //  가. 고정 쪽(서버 없이 — 쪽 가로채기로 HTML · 글꼴을 줌): 깨끗한 쪽 0 · 위반 하나를 넣으면 그 갈래만(표면 안 표면 kui · 손 카드 /
 //      모서리 둘 / 주 동작 셋 · 대화 창 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 표면이 아닌 것(aside-panel · error-state page ·
 //      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음 · 자리 규칙(D10 ⑤ 조립 필드 allowedIn · mustNotContain — 셸 밖 페이지 틀 ·
-//      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 꼴 · 숨은 카드는 셈하지 않음)
+//      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 꼴 · 숨은 카드는 셈하지 않음) ·
+//      크기 0인 그림(⑨ — 세로 flex 안 mx-auto 감쌈은 위반 · 폭 있는 감쌈 · 숨은 틀은 통과) · 잘린 글(⑩ — 모자란 칸의 걸친 줄 · 낮은 틀 밖 표지 글은 위반,
+//      말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과)
 //  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
 //  다. 견본 화면(견본 대장 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
 //      kui가 그린 쪽에서 헛경보가 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
@@ -44,8 +46,14 @@ body { font-family: "Pretendard Variable", sans-serif; margin: 0; }
 `
 const doc = (body, style = css()) =>
   `<!doctype html><html lang="ko"><head><style>${style}</style></head><body>${body}</body></html>`
-const PANEL = (inner = "", extra = "") =>
-  `<section data-slot="panel" class="s ${extra}"><h2>판</h2>${inner}</section>`
+const PANEL = (inner = "", extra = "", style = "") =>
+  `<section data-slot="panel" class="s ${extra}"${style ? ` style="${style}"` : ""}><h2>판</h2>${inner}</section>`
+/** 그림 틀(Photo 뿌리 꼴 — data-slot · data-photo · 비율만 있고 폭은 감싸는 쪽) */
+const PHOTO = (style = "") =>
+  `<div data-slot="photo" data-photo="none" role="img" aria-label="표지" style="display:block;width:100%;aspect-ratio:2/3;${style}"></div>`
+/** 여러 줄로 꺾이는 글 */
+const LONG =
+  "가나다라 마바사아 자차카타파하 가나다라 마바사아 자차카타파하 가나다라 마바사아 자차카타파하 가나다라 마바사아"
 const BTN = (n, v = "primary") =>
   Array.from(
     { length: n },
@@ -237,6 +245,68 @@ const CASES = [
         PANEL()
     ),
     [/상품 사진 비율 2가지 — 1:1\(카드 2\) · 4:5\(카드 2\)/],
+  ],
+  // ⑨ 크기 0인 그림(빈틈 F9) — 세로 flex 판 안 mx-auto 감쌈은 내용 폭(0)으로 줄어 비율만 있는 그림 틀이 0×0. 폭 있는 감쌈 · 숨은 틀은 통과
+  [
+    "크기 0인 그림 아님 — 폭 있는 감쌈 · 숨은 그림 틀 · 펼친 flex 칸",
+    doc(
+      PANEL(
+        `<div style="margin:0 auto;width:144px">${PHOTO()}</div><div hidden>${PHOTO()}</div><div style="display:flex">${PHOTO("flex:1")}</div>`,
+        "",
+        "display:flex;flex-direction:column"
+      )
+    ),
+    [],
+  ],
+  [
+    "크기 0인 그림 — 세로 flex 판 안 mx-auto max-w 감쌈(웹 d-l1 상세)",
+    doc(
+      PANEL(
+        `<div style="margin:0 auto;max-width:144px">${PHOTO()}</div>`,
+        "",
+        "display:flex;flex-direction:column"
+      )
+    ),
+    [/크기 0인 그림 1 — photo\(표지\) 0×0/],
+  ],
+  // ⑩ 잘린 글(빈틈 F13) — 잘라 내는 상자에 걸쳐 일부만 보이는 줄. 말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 ·
+  // 담는 블록이 바깥인 absolute · 줄 높이보다 큰 글자 상자는 통과
+  [
+    "잘린 글 아님 — 말줄임(틀 안 말줄임 줄도) · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 접힌 칸 · absolute 담는 블록 · 좁은 줄 높이",
+    doc(
+      PANEL(
+        `<p style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${LONG}</p>` +
+          `<p style="width:120px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:20px">${LONG}</p>` +
+          `<div style="height:40px;overflow:auto"><p style="line-height:24px;margin:0">${LONG}</p></div>` +
+          `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">${LONG}</span>` +
+          `<div style="max-height:0;overflow:hidden"><p>${LONG}</p></div>` +
+          `<div style="position:relative;height:80px"><div style="overflow:hidden;height:10px"><p style="position:absolute;top:0;margin:0;line-height:24px">바깥 담는 블록</p></div></div>` +
+          `<div style="overflow:hidden;height:16px"><p style="margin:0;font-size:16px;line-height:16px">좁은 줄 높이</p></div>` +
+          // 잘라 내는 틀 안 말줄임 줄(표지 보조 글 .kui-cover-sub 꼴 — 긴 낱말은 말줄임 상자에서 접힘)
+          `<div style="position:relative;width:120px;height:60px;overflow:hidden"><span style="position:absolute;inset:0;padding:8px;display:flex;flex-direction:column"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Pneumonoultramicroscopicsilicovolcanoconiosis</span></span></div>`
+      )
+    ),
+    [],
+  ],
+  [
+    "잘린 글 — 높이가 모자란 칸의 셋째 줄",
+    doc(
+      PANEL(
+        `<div style="width:120px;height:60px;overflow:hidden"><p style="margin:0;line-height:24px">${LONG}</p></div>`
+      )
+    ),
+    [/잘린 글 1 — “가나다라 마바사아 자차카타파하…” p\(panel\) — 아래/],
+  ],
+  [
+    "잘린 글 — 낮은 그림 틀(16:9) 밖으로 나간 네 줄 표지 글(웹 /kit/placeholder · 빈틈 F11)",
+    doc(
+      PANEL(
+        `<div style="position:relative;width:160px;aspect-ratio:16/9;overflow:hidden"><span style="position:absolute;inset:0;padding:14px;display:flex;flex-direction:column"><span class="kui-cover-title" style="flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:16px;line-height:1.3">${LONG}</span></span></div>`
+      )
+    ),
+    [
+      /잘린 글 1 — “가나다라 마바사아 자차카타파하…” span\.kui-cover-title\(panel\) — 아래/,
+    ],
   ],
   [
     "글꼴을 불러오지 못함",

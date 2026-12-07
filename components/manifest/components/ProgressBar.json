@@ -78,7 +78,9 @@
     "heroui": [
       "ProgressBar"
     ],
-    "hand": [],
+    "hand": [
+      "막대"
+    ],
     "skeleton": []
   },
   "surface": false,

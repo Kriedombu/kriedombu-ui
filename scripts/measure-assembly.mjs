@@ -417,7 +417,7 @@ function resolveImport(fromRel, spec, files) {
 // ── 지표 정의(문서에도 그대로 쓴다) ──
 export const METRICS = {
   handSurface:
-    "손으로 만든 표면 — 날 HTML 요소(소문자 태그)와 디자인 시스템 밖 패키지 요소(next/link Link 등 — 결국 날 요소를 그림)의 className(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 폭(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 단추 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「알약」= 모서리가 rounded-full뿐인 것(손 칩). 참고 줄: 같은 조합이 kui · HeroUI · 앱 부품에 붙은 수(덧칠한 표면), 테두리 · 그림자 없이 rounded + 바탕색(역할 · 팔레트 · 임의 값) + 여백인 「채움 표면」 수",
+    "손으로 만든 표면 — 날 HTML 요소(소문자 태그)와 디자인 시스템 밖 패키지 요소(next/link Link 등 — 결국 날 요소를 그림)의 className(cn() 인자 · 조건 양쪽 · 같은 파일 상수 포함)에 rounded*(none 뺌) + 테두리 폭(border · border-x/t/… · border-2) 또는 그림자(shadow · shadow-sm…) + 안쪽 여백(p · px · py · pt…-*)이 함께 있는 요소 수. 단추 · 입력(button · select · input · textarea)은 빼고 「손 컨트롤」로 따로 센다. 「알약」= 모서리가 rounded-full뿐인 것(손 칩). 테두리 · 그림자 없이 rounded(rounded-full뿐은 아님) + 판 바탕(bg-surface · bg-surface-secondary · bg-surface-tertiary · bg-panel · bg-(--panel…) · bg-(--surface…)) + 여백인 「손 판」도 센다(카드 갈래 · 빈틈 F13). 참고 줄: 같은 조합이 kui · HeroUI · 앱 부품에 붙은 수(덧칠한 표면), 테두리 · 그림자 없이 rounded + 그 밖의 바탕색(역할 · 팔레트 · 임의 값) + 여백인 「채움 표면」 수",
   heroImports:
     "날 HeroUI import — `@heroui/*`를 부르는 import · re-export 문 수(타입만 부르는 문은 따로), 부른 이름별 수, HeroUI 출처 JSX 요소 사용 수",
   handParts:
@@ -547,7 +547,7 @@ export function measureFiles(files, contract) {
       )
         markup = `HeroUI ${tag.text}`
       else if (
-        ["카드", "알약"].includes(
+        ["카드", "알약", "판"].includes(
           surfaceOf(classesOfElement(el, p.vars), roles, shadows)?.kind
         )
       )
@@ -570,7 +570,7 @@ export function measureFiles(files, contract) {
         return true
       const s = surfaceOf(classesOfElement(el, p.vars), roles, shadows)
       return (
-        s?.kind === "카드" &&
+        (s?.kind === "카드" || s?.kind === "판") &&
         !(src === "html" && CONTROL_TAGS.has(tag.getText()))
       )
     })
@@ -784,7 +784,8 @@ export function measureFiles(files, contract) {
           HEROUI_SURFACE.has(imported)
         )
           isSurface = true
-        else if (surf?.kind === "카드" && !control) isSurface = true
+        else if ((surf?.kind === "카드" || surf?.kind === "판") && !control)
+          isSurface = true
         else if (
           appDef &&
           (appDef.surfaceRoot ||

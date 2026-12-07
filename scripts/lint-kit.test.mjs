@@ -163,6 +163,48 @@ const CASES = [
     `const t = { label: "등급", value: "플러스" }\n`,
   ],
   ["no-stat-panel", "<Panel title={`${n}건`} />", `const n = 12\n`],
+  // 빈틈 F13 린트 구멍(웹 d-l3 profile.tsx 166–197) — 손 판 · 손 진행 막대 · 그림을 판 밖에 걸친 음수 위치
+  // 10 둥근 모서리 + 판 바탕(테두리 · 그림자 없음)
+  [
+    "no-hand-surface",
+    `<div className="rounded-(--card-radius) bg-surface py-4 pr-4 pl-6">x</div>`,
+  ],
+  [
+    "no-hand-surface",
+    `<section className="rounded-(--panel-radius) bg-(--panel) p-6">x</section>`,
+  ],
+  // 11 낮은 둥근 막대 안 자식의 값 폭
+  [
+    "no-hand-meter",
+    '<div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-(--gauge-track)"><div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, p * 100)}%` }} /></div>',
+    `const p = 0.4\n`,
+  ],
+  [
+    "no-hand-meter",
+    `<div className="h-2 overflow-hidden rounded-full">{p > 0 && <span className="block h-full bg-accent" style={{ width: "40%" }} />}</div>`,
+    `const p = 1\n`,
+  ],
+  [
+    "no-hand-meter",
+    '<div className="h-[6px] overflow-clip rounded-full"><div className="h-full bg-accent" style={{ transform: `translateX(-${100 - p}%)` }} /></div>',
+    `const p = 40\n`,
+  ],
+  // 12 absolute + 음수 위치로 그림을 걸침(앱의 *Photo 부품 · kui Photo)
+  [
+    "no-hand-overlap",
+    `<div className="relative mt-6"><div className="absolute -top-6 left-4 w-19"><CoverPhoto /></div></div>`,
+    `const CoverPhoto = () => null\n`,
+  ],
+  [
+    "no-hand-overlap",
+    `<div className="absolute md:-translate-y-8"><Photo alt="" /></div>`,
+    `import { Photo } from "kriedombu-ui"\n`,
+  ],
+  [
+    "no-hand-overlap",
+    `<div className="absolute top-[-1.5rem] start-4">{show ? <Photo alt="" /> : null}</div>`,
+    `import { Photo } from "kriedombu-ui"\nconst show = true\n`,
+  ],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
@@ -301,6 +343,37 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
       `<CardGrid label="상품">x</CardGrid>`,
       `import { CardGrid } from "kriedombu-ui"\n`,
     ],
+    // 빈틈 F13 — 손 판 · 손 막대 · 걸침과 비슷하지만 정상: 모서리 없는 판 바탕 띠 · 여백 없는 판 바탕 모서리 · 알약 꼴 바탕 · 판 바탕 아닌 채움 ·
+    // 둥근 그림 칸(높이 큼) · 값 폭 없는 장식 막대 · 100% 채움 · 높은 둥근 칸 · 배지 겹침(그림 없음) · 가운데 맞춤 -translate-1/2 · 음수 없는 absolute 그림
+    [`<p className="bg-surface p-4">띠</p>`],
+    [`<div className="overflow-hidden rounded-lg bg-surface">x</div>`],
+    [`<span className="rounded-full bg-surface px-2">칩 바탕</span>`],
+    [`<div className="rounded-lg bg-accent-soft p-4">x</div>`],
+    [
+      `<div className="size-10 overflow-hidden rounded-full"><Photo alt="" /></div>`,
+      `import { Photo } from "kriedombu-ui"\n`,
+    ],
+    [
+      `<div className="h-1 overflow-hidden rounded-full"><div className="h-full w-1/3 bg-accent" /></div>`,
+    ],
+    [
+      `<div className="h-1 overflow-hidden rounded-full"><div style={{ width: "100%" }} /></div>`,
+    ],
+    [
+      '<div className="h-40 overflow-hidden rounded-full"><div style={{ width: `${p}%` }} /></div>',
+      `const p = 40\n`,
+    ],
+    [
+      `<div className="relative"><span className="absolute -top-1 -right-1">3</span></div>`,
+    ],
+    [
+      `<div className="relative"><div className="absolute top-1/2 -translate-y-1/2"><Photo alt="" /></div></div>`,
+      `import { Photo } from "kriedombu-ui"\n`,
+    ],
+    [
+      `<div className="relative"><div className="absolute inset-0"><Photo alt="" /></div></div>`,
+      `import { Photo } from "kriedombu-ui"\n`,
+    ],
   ])
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
 })
@@ -388,6 +461,7 @@ export default function P() {
       <Panel title="t"><Chip>d</Chip></Panel>
       <p style={{ color: "red" }} className="w-[300px]">{x}</p>
       <button className="rounded border px-2 bg-rose-600">e</button>
+      <div className="rounded-(--card-radius) bg-surface p-4">판</div>
     </section>
   )
 }

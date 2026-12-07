@@ -124,6 +124,20 @@ test("토막 풀기 — 변형 접두 · 괄호 안 콜론 · 모서리 값", ()
   assert.equal(card(["rounded-lg", "p-4", "shadow-red-500/20"]), null) // 그림자 색(팔레트)
   assert.equal(card(["rounded-lg", "p-4", "shadow-[#000]"]), null)
   assert.equal(card(["rounded-lg", "p-4", "shadow-(color:--x)"]), null)
+  // 빈틈 F13 — 테두리 · 그림자 없이 둥근 모서리 + 판 바탕 + 여백은 손 판(웹 d-l3 · 채움으로 넘어가던 꼴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
+  const F = new Set(["surface", "panel", "accent-soft"])
+  const fill = (c) => surfaceOf(c, F, S)?.kind ?? null
+  assert.equal(fill(["rounded-(--card-radius)", "bg-surface", "p-4"]), "판")
+  assert.equal(fill(["rounded-(--panel-radius)", "bg-(--panel)", "p-6"]), "판")
+  assert.equal(
+    fill(["rounded-lg", "bg-[var(--surface-secondary)]", "px-3"]),
+    "판"
+  )
+  assert.equal(fill(["md:rounded-xl", "bg-surface/80", "py-2"]), "판")
+  assert.equal(fill(["rounded-lg", "bg-accent-soft", "p-4"]), "채움")
+  assert.equal(fill(["rounded-full", "bg-surface", "px-2"]), "채움")
+  assert.equal(fill(["rounded-lg", "bg-surface"]), null)
+  assert.equal(fill(["bg-surface", "p-4"]), null)
 })
 
 test("고정 입력의 기준 수", () => {
@@ -201,8 +215,17 @@ test("1 손 표면 — 주입", () => {
     jsx: `<Button className="rounded-lg border p-4">덧칠</Button>`,
   })
   injected((m) => m.handSurface.fill, {
-    jsx: `<div className="rounded-lg bg-surface p-4">채움</div>`,
+    jsx: `<div className="rounded-lg bg-accent p-4">채움</div>`,
   })
+  // 빈틈 F13 — 판 바탕은 채움이 아니라 손 판(린트 no-hand-surface와 같은 수)
+  injected((m) => m.handSurface.count, {
+    jsx: `<div className="rounded-(--card-radius) bg-surface p-4">판</div>`,
+  })
+  injected(
+    (m) => m.handSurface.fill,
+    { jsx: `<div className="rounded-(--card-radius) bg-surface p-4">판</div>` },
+    0
+  )
 })
 
 test("2 날 HeroUI import — 주입", () => {
