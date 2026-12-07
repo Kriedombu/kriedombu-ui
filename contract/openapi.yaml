@@ -1739,6 +1739,7 @@ x-kui:
         width: { type: "PageWidth", required: false, default: "\"page\"" }
         aside: { type: "ReactNode", required: false }
         asideWidth: { type: "256 | 320 | \"half\"", required: false, default: "320" }
+        asideSticky: { type: "boolean", required: false, default: "false" }
         children: { type: "ReactNode", required: true }
     DetailRow:
       entry: "."
@@ -2229,6 +2230,7 @@ x-kui:
         aside: { type: "ReactNode", required: false }
         children: { type: "ReactNode", required: true }
         layout: { type: "\"two\" | \"one\"", required: false, default: "\"two\"" }
+        asideSticky: { type: "boolean", required: false, only: "layout=two", default: "false" }
         align: { type: "\"start\" | \"center\"", required: false, only: "layout=one", default: "\"start\"" }
     FormSection:
       entry: "."
@@ -3510,7 +3512,6 @@ x-kui:
         meta: { type: "ReactNode", required: false }
         children: { type: "ReactNode", required: false }
         footer: { type: "ReactNode", required: false }
-        isSticky: { type: "boolean", required: false, default: "false" }
     Switch:
       entry: "."
       source: "components/choice/Switch.tsx"

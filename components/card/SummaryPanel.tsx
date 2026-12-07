@@ -2,14 +2,15 @@
 
 // 54 SummaryPanel · AsidePanel · ActivityPanel — 요약 판 · 옆칸 · 활동 카드(명세 40의 54 · 05 40-15 · 40-16 · 40-17)
 // 원본: 대런 어드민 components/kit/side-panel.tsx:12-61 · 77-126 · 웹 checkout-form.tsx:510-533(따라오는 판)
+// 따라옴(isSticky)은 걷었다 — 따라오는 길은 틀 하나(DetailPage · FormPage asideSticky · 결정 161 G7-8). 판 · 카드에 따라옴을 두는 레퍼런스가 없고(Polaris Card · Carbon Tile · Radix Card)
+// 한 옆칸 안 판 둘이 같은 top에 겹쳐 올라타는 꼴을 막는다
 // 활동의 얼굴 사진은 88 Avatar(크기 text — 본문 줄 + 보조 줄, 장식)
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Avatar } from "../text/Avatar.tsx"
 import { InAsideProvider, PanelFrame, type HeadingLevel } from "./Panel.tsx"
-import { observeSize } from "../core/observe-size.ts"
 
 export type SummaryPanelProps = DomProps & {
   title: ReactNode
@@ -19,8 +20,6 @@ export type SummaryPanelProps = DomProps & {
   children?: ReactNode
   /** 단추 줄 — 판(부모 480 이하)에서 꽉 찬다 */
   footer?: ReactNode
-  /** 두 열일 때 머리글 아래에 붙어 따라온다. 판이 화면보다 길면 따라오지 않는다(05 40-16) */
-  isSticky?: boolean
 }
 
 export function SummaryPanel({
@@ -29,32 +28,8 @@ export function SummaryPanel({
   meta,
   children,
   footer,
-  isSticky = false,
   ...rest
 }: SummaryPanelProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [tall, setTall] = useState(false)
-  useEffect(() => {
-    const el = ref.current?.parentElement
-    if (!isSticky || !el) return
-    const measure = () => {
-      // 변수는 4rem일 수도 있다 — 길이로 풀어 잰다
-      const probe = document.createElement("div")
-      probe.style.cssText =
-        "position:absolute;visibility:hidden;height:var(--kui-header-h)"
-      document.body.append(probe)
-      const head = probe.offsetHeight
-      probe.remove()
-      setTall(el.offsetHeight > window.innerHeight - head)
-    }
-    measure()
-    const stop = observeSize(el, measure)
-    window.addEventListener("resize", measure)
-    return () => {
-      stop()
-      window.removeEventListener("resize", measure)
-    }
-  }, [isSticky])
   return (
     <PanelFrame
       {...rest}
@@ -63,11 +38,10 @@ export function SummaryPanel({
       headingLevel={headingLevel}
       slot="summary-panel"
       className="kui-panel kui-summary"
-      data-sticky={isSticky && !tall ? "" : undefined}
       head={(id) => {
         const Heading = `h${headingLevel}` as const
         return (
-          <div className="kui-summary-head" ref={ref}>
+          <div className="kui-summary-head">
             <Heading id={id} className="kui-panel-title">
               {title}
             </Heading>

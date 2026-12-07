@@ -395,6 +395,47 @@ function bandShape(t, a, where) {
 }
 const section = (t, id) => t.page.locator(`[data-demo="${id}"]`)
 
+// ── 옆칸 따라옴(결정 161 G7) ──
+const ASIDE = (id) => `[data-testid="${id}"] [data-slot="page-aside"]`
+const MAIN = (id) => `[data-testid="${id}"] [data-slot="page-main"]`
+/** 옆칸 자리의 따라옴 — 표지(data-follow) · position · 화면 위 자리 · 높이 · 위 틈(--kui-sec 잰 값) · 머리글 높이(--kui-header-h를 길이로 풀어 잼) */
+const followAt = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((e) => {
+      const c = getComputedStyle(e)
+      const probe = document.createElement("div")
+      probe.style.cssText =
+        "position:absolute;visibility:hidden;height:var(--kui-header-h)"
+      e.append(probe)
+      const head = probe.offsetHeight
+      probe.remove()
+      const r = e.getBoundingClientRect()
+      return {
+        follow: e.getAttribute("data-follow"),
+        position: c.position,
+        y: r.y,
+        h: r.height,
+        bottom: r.bottom,
+        sec: parseFloat(c.getPropertyValue("--kui-sec")),
+        head,
+      }
+    })
+/** 표지(data-follow)가 v가 될 때까지 — 길이 재기는 크기 감시 다음 그림 틀에 돈다(observeSize) */
+const followIs = (t, sel, v) =>
+  t.page.waitForFunction(
+    ([s, want]) =>
+      document.querySelector(s)?.getAttribute("data-follow") === want,
+    [sel, v]
+  )
+/** 문서에서 옆칸 위 끝 자리(스크롤 0 기준) */
+const docTop = (t, sel) =>
+  t.page
+    .locator(sel)
+    .first()
+    .evaluate((e) => e.getBoundingClientRect().top + window.scrollY)
+
 const shown = (t, sel) =>
   t.page
     .locator(sel)
@@ -638,6 +679,106 @@ const detailPage = {
         "옆칸 없음"
       )
     },
+    "detail-page 옆칸 따라옴(asideSticky · 결정 161 G7-2 · 3 · UC-54-02) — 1280 두 열에서 내리면 옆칸이 자리째 머리글 아래 --sec(촘촘 24 · 보통 32 · 넉넉 40)에 붙음 · 머리글이 얇아지면 따라감 · 판에는 따라옴 없음":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        const A = ASIDE("dp-sticky")
+        for (const [d, sec] of [
+          ["compact", 24],
+          ["regular", 32],
+          ["roomy", 40],
+        ]) {
+          await t.open({ density: d })
+          const a0 = await followAt(t, A)
+          t.eq(a0.follow, "on", `${d} 표지`)
+          t.eq(a0.position, "sticky", `${d} 옆칸 자리가 따라옴`)
+          t.eq(a0.sec, sec, `${d} 위 틈 = --sec`)
+          await t.scrolledTo((await docTop(t, A)) + 600)
+          const a = await followAt(t, A)
+          t.near(a.y, a.head + a.sec, 0.5, `${d} 머리글 + --sec 아래`)
+          const m = await box(t, MAIN("dp-sticky"))
+          t.ok(m.y + m.h > a.bottom, `${d} 본문은 옆칸 아래로 이어짐`)
+          t.ok(
+            (await t.page
+              .locator(`${A} [data-slot="summary-panel"]`)
+              .evaluate((e) => getComputedStyle(e).position)) !== "sticky",
+            `${d} 안의 판은 붙지 않음(옆칸 자리째 따라옴)`
+          )
+        }
+        await t.page.evaluate(() =>
+          document.documentElement.style.setProperty("--kui-header-h", "40px")
+        )
+        const thin = await followAt(t, A)
+        t.near(thin.y, 40 + thin.sec, 0.5, "얇아진 머리글 아래")
+      },
+    "detail-page 옆칸 따라옴 — 길면 따라오지 않음(G7-4 · D-16) · 잣대는 --kui-screen-h − 머리글 − 틈이라 아래 고정 막대가 생겨 넘치면 풀리고 걷으면 다시 따라옴(G7-7 · 9)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const T = ASIDE("dp-sticky-tall")
+        const tall = await followAt(t, T)
+        t.eq(tall.follow, "tall", "긴 옆칸 표지")
+        t.ok(tall.position !== "sticky", "긴 옆칸은 따라오지 않음")
+        t.ok(
+          tall.h > 900 - tall.head - tall.sec,
+          `옆칸 ${tall.h} > 화면 − 머리글 − 틈`
+        )
+        const A = ASIDE("dp-sticky")
+        const a = await followAt(t, A)
+        t.eq(a.follow, "on", "짧은 옆칸은 따라옴")
+        // 막대 높이 — 옆칸이 (화면 − 막대 − 머리글 − 틈)에 8 모자라게
+        const bar = Math.ceil(900 - a.head - a.sec - a.h + 8)
+        await t.page.evaluate(
+          (b) =>
+            document.documentElement.style.setProperty(
+              "--kui-bottom-h",
+              `${b}px`
+            ),
+          bar
+        )
+        await followIs(t, A, "tall")
+        t.ok(
+          (await followAt(t, A)).position !== "sticky",
+          `막대 ${bar} — 풀림(막대가 옆칸 아래를 덮지 않게)`
+        )
+        await t.page.evaluate(() =>
+          document.documentElement.style.removeProperty("--kui-bottom-h")
+        )
+        await followIs(t, A, "on")
+        t.eq((await followAt(t, A)).position, "sticky", "막대를 걷으면 다시")
+        await t.page.setViewportSize({ width: 1280, height: 2400 })
+        await followIs(t, T, "on")
+        t.eq(
+          (await followAt(t, T)).position,
+          "sticky",
+          "화면이 길어지면 긴 옆칸도 따라옴"
+        )
+      },
+    "detail-page 옆칸 따라옴 — 반반(half) 구매 칸은 부모 760부터(G7-5 · 쪽 800 = 부모 768에서 두 칸 · 따라옴) · 360 한 열은 본문 아래 · 따라오지 않음(G7-6 · UC-54-03) · 높이 480 아래 화면은 풂(C34)":
+      async (t) => {
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const H = ASIDE("dp-sticky-half")
+        const pw = await box(t, '[data-testid="dp-sticky-half"] .kui-grid-box')
+        t.ok(pw.w >= 760 && pw.w < 800, `부모 ${pw.w}(760 이상 800 아래)`)
+        const h = await followAt(t, H)
+        t.eq(h.position, "sticky", "반반 구매 칸 따라옴")
+        const hm = await box(t, MAIN("dp-sticky-half"))
+        t.ok(h.y < hm.y + hm.h, "본문 옆(나란히)")
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        for (const id of ["dp-sticky", "dp-sticky-half"]) {
+          const a = await followAt(t, ASIDE(id))
+          t.ok(a.position !== "sticky", `360 ${id} 따라오지 않음`)
+          const m = await box(t, MAIN(id))
+          t.ok(a.y >= m.y + m.h - 0.5, `360 ${id} 본문 아래`)
+        }
+        t.eq(await t.overflow(), 0, "360 넘침")
+        await t.page.setViewportSize({ width: 1280, height: 470 })
+        await t.open()
+        const low = await followAt(t, ASIDE("dp-sticky-half"))
+        t.ok(low.position !== "sticky", "높이 470 — 풂")
+      },
     "detail-page 띠 머리(header.band · 결정 161 G4-7) — 상위 링크 · 제목 · 상태 · 번호 · 행동이 띠 안 · 위아래 --sec · 본문 · 옆칸은 띠 아래 · 불러오는 중에도 띠 자리와 상위 링크(1280 · 360)":
       async (t) => {
         for (const width of [1280, 360]) {
@@ -956,7 +1097,7 @@ const formPage = {
   tests: {
     "form-page 제목 시작선 — 상위 링크(parentLink)가 있든 없든 h1 왼쪽 = 본문 시작선 · 링크는 제목 위 자기 줄 · 누르는 상자 24 · 이름(360 · 1280 · 결정 147)":
       titleStart("fp-two", "fp-center", "상품 목록", false),
-    "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 옆칸 320":
+    "form-page two — 머리 오른쪽 [취소][저장] · 저장은 type submit · 옆칸 320 · 옆칸 따라옴(asideSticky)":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -978,6 +1119,14 @@ const formPage = {
           320,
           0.5,
           "옆칸 320"
+        )
+        // 두 열 폼의 옆칸 따라옴(asideSticky — 결정 161 G7) · 한 열(one)은 받지 않음
+        const f = await followAt(t, ASIDE("fp-two"))
+        t.eq([f.follow, f.position], ["on", "sticky"], "두 열 옆칸 따라옴")
+        t.eq(
+          await t.page.locator(ASIDE("fp-one")).getAttribute("data-follow"),
+          null,
+          "한 열 표지 없음"
         )
       },
     "form-page 좁은 폭(360)에서도 [취소][저장]은 접지 않음 — 「더보기」 없음 · 같은 폭 두 칸(결정 161 G3-5)":

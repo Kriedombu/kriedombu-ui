@@ -4,10 +4,13 @@ import { useRef, useState } from "react"
 import { Copy, MailPlus, UserCog, UserX } from "lucide-react"
 import {
   Alert,
+  Button,
   ConfirmDialog,
   DetailPage,
   Panel,
   Skeleton,
+  SummaryPanel,
+  TotalsList,
   type MenuAction,
 } from "kriedombu-ui"
 
@@ -19,6 +22,32 @@ function Summary() {
     <Panel title="요약" headingLevel={2} data-testid="dp-summary">
       <p>상태 · 금액 · 활동</p>
     </Panel>
+  )
+}
+
+/** 옆칸 따라옴(결정 161 G7)이 보이게 옆칸보다 긴 본문 — 판 여덟 */
+function LongMain() {
+  return Array.from({ length: 8 }, (_, i) => (
+    <InfoPanel key={i} title={`기록 ${i + 1}`} />
+  ))
+}
+
+/** 따라오는 옆칸 — 결제 금액 판 + 주 동작 */
+function Pay({ testid }: { testid: string }) {
+  return (
+    <SummaryPanel
+      title="결제 금액"
+      data-testid={testid}
+      footer={<Button fullWidth>주문하기</Button>}
+    >
+      <TotalsList
+        items={[
+          { label: "상품 금액", value: "120,000원" },
+          { label: "배송비", value: "3,000원" },
+        ]}
+        total={{ label: "합계", value: "123,000원" }}
+      />
+    </SummaryPanel>
   )
 }
 
@@ -273,6 +302,61 @@ export default function DetailPageDemo() {
           aside={<Skeleton shape="box" />}
         >
           <Skeleton lines={4} />
+        </DetailPage>
+      </Section>
+      <Section
+        id="sticky"
+        title="옆칸 따라옴(asideSticky) — 두 열에서 헤더 아래 --sec에 붙어 따라옴 · 한 열은 본문 아래(결정 161 G7)"
+        note="따라오는 것은 옆칸 자리째(틀이 정함 — 판에 따라옴을 걸지 않음). 위 = 헤더 + --sec(compact 24 · regular 32 · roomy 40). 옆칸이 (화면 − 헤더 − 틈)보다 길면 따라오지 않음 · 아래 고정 막대는 화면 높이에서 빠짐"
+      >
+        <DetailPage
+          data-testid="dp-sticky"
+          header={{
+            title: "OR-1125-12",
+            meta: "본문 판 여덟 · 옆칸 결제 금액",
+          }}
+          asideSticky
+          aside={<Pay testid="dp-sticky-pay" />}
+        >
+          <LongMain />
+        </DetailPage>
+      </Section>
+      <Section
+        id="sticky-half"
+        title="반반(half) 구매 칸도 따라옴 — 부모 760부터(이 데모는 페이지 폭 800 · 부모 768)"
+        note="반반은 부모 760부터 두 칸이라 같은 폭의 320 옆칸(부모 800부터)보다 먼저 따라옴(결정 161 G7-5)"
+      >
+        <div style={{ width: "min(800px, 100%)" }}>
+          <DetailPage
+            data-testid="dp-sticky-half"
+            header={{ title: "이중골 박스", isHidden: true }}
+            asideWidth="half"
+            asideSticky
+            aside={<Pay testid="dp-sticky-half-pay" />}
+          >
+            <LongMain />
+          </DetailPage>
+        </div>
+      </Section>
+      <Section
+        id="sticky-tall"
+        title="옆칸이 화면보다 김 — 따라오지 않음(결정 161 G7-4)"
+      >
+        <DetailPage
+          data-testid="dp-sticky-tall"
+          header={{ title: "품목 40줄", isHidden: true }}
+          asideSticky
+          aside={
+            <Panel title="품목" headingLevel={2} data-testid="dp-tall-list">
+              <ol style={{ margin: 0 }}>
+                {Array.from({ length: 40 }, (_, i) => (
+                  <li key={i}>품목 {i + 1}</li>
+                ))}
+              </ol>
+            </Panel>
+          }
+        >
+          <LongMain />
         </DetailPage>
       </Section>
       <Section id="one" title="옆칸 없음 — 한 열">

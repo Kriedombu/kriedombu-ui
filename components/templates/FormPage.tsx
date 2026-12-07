@@ -2,12 +2,14 @@
 // layout two: 머리 오른쪽에 [보조][주] · 본문 + 옆칸 320(부모 800부터) — 70 등록r · 화면4
 // layout one: 한 열(최대 560 --kui-column-max) — 머리 · 알림 · 본문 · 옆칸(요약) 다음 맨 아래에 [보조][주](보조 왼쪽 · 주 오른쪽 — 05 70-5 · 규칙 12)
 //   align start(어드민 — 왼쪽 맞춤) · center(웹 주문서 — 가운데)
+// 따라옴: two의 옆칸은 asideSticky면 자리째 따라옴(DetailPage와 같은 길 — 결정 161 G7). one은 옆칸이 본문 다음이라 받지 않음
 // 근거: Polaris s-page(primary-action · secondary-actions) · Primer PageLayout · 70 화면4 · 등록r · 4.9 「폼(어드민 등록) 두 열 · 머리 오른쪽 [취소][저장] / 한 열」
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
+import { PageAside } from "./page-aside.tsx"
 import {
   actionsOf,
   BandHead,
@@ -31,11 +33,14 @@ export type FormPageProps = DomProps &
         /** two 본문 + 옆칸(기본) · one 한 열 560 */
         layout?: "two"
         align?: never
+        /** 내릴 때 옆칸(요약 판)이 자리째 따라옴 — 부모 800부터 머리글 아래 --sec에 붙고, 옆칸이 (화면 − 머리글 − 틈)보다 길면 따라오지 않음(결정 161 G7) */
+        asideSticky?: boolean
       }
     | {
         layout: "one"
         /** 한 열의 자리 — start(기본) · center */
         align?: "start" | "center"
+        asideSticky?: never
       }
   )
 
@@ -50,6 +55,7 @@ export function FormPage({
   notice,
   loading,
   aside,
+  asideSticky = false,
   children,
   ...rest
 }: FormPageProps) {
@@ -62,9 +68,7 @@ export function FormPage({
   )
   const side =
     aside == null ? null : (
-      <div className="kui-page-aside" data-slot="page-aside">
-        {aside}
-      </div>
+      <PageAside sticky={layout === "two" && asideSticky}>{aside}</PageAside>
     )
   // 띠 머리(header.band — 결정 161 G4)면 머리 줄은 틀 맨 위 화면 폭 띠 안으로. 한 열이면 띠 안 머리도 같은 열(560 · start | center), 행동은 그대로 맨 아래
   const band = !header?.band ? null : layout === "one" ? (

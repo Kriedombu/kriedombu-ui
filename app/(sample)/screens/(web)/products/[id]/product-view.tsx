@@ -104,11 +104,13 @@ export function ProductView({
     large: null,
     small: null,
   }))
-  // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆). 구매 칸 폭(최대 448)은 틀이 정한다
+  // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆). 구매 칸 폭(최대 448)은 틀이 정한다.
+  // 구매 칸도 내릴 때 따라옴(asideSticky — 결정 161 G7-5 · 부모 760부터 · 칸이 화면보다 길면 틀이 풂)
   return (
     <DetailPage
       data-testid="detail"
       asideWidth="half"
+      asideSticky
       aside={
         <>
           <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">

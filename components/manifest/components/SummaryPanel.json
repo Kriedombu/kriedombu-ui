@@ -3,8 +3,8 @@
   "name": "SummaryPanel",
   "path": "dist/card/SummaryPanel.d.ts",
   "import": "import { SummaryPanel } from \"kriedombu-ui\"",
-  "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-  "avoid": "본문 너비의 정보는 Panel",
+  "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+  "avoid": "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 틀의 asideSticky(DetailPage · FormPage)가 옆칸 자리째 따라오게 함",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -53,16 +53,6 @@
         "name": "ReactNode"
       },
       "description": "아래 주 동작"
-    },
-    "isSticky": {
-      "required": false,
-      "tsType": {
-        "name": "boolean"
-      },
-      "defaultValue": {
-        "value": "false"
-      },
-      "description": "내릴 때 따라옴"
     }
   },
   "passthrough": [
@@ -85,7 +75,7 @@
     {
       "id": "summary-panel--1",
       "name": "쓰는 법",
-      "snippet": "import { Button, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<SummaryPanel title=\"결제 금액\" isSticky footer={<Button fullWidth>주문하기</Button>}>\n  <TotalsList items={lines} total={total} />\n</SummaryPanel>"
+      "snippet": "import { Button, SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<SummaryPanel title=\"결제 금액\" footer={<Button fullWidth>주문하기</Button>}>\n  <TotalsList items={lines} total={total} />\n</SummaryPanel>"
     },
     {
       "id": "summary-panel--2",
@@ -95,7 +85,7 @@
     {
       "id": "summary-panel--3",
       "name": "황금 페이지 form-page",
-      "snippet": "import { SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<SummaryPanel title=\"결제 금액\" isSticky>\n  <TotalsList\n    items={[\n      { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n      { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n      { label: \"배송비\", value: \"3,000원\" },\n    ]}\n    total={{ label: \"합계\", value: \"87,000원\" }}\n  />\n</SummaryPanel>"
+      "snippet": "import { SummaryPanel, TotalsList } from \"kriedombu-ui\"\n\n<SummaryPanel title=\"결제 금액\">\n  <TotalsList\n    items={[\n      { label: \"택배 박스 3호 × 40\", value: \"48,000원\" },\n      { label: \"에어캡 롤 50m × 2\", value: \"36,000원\" },\n      { label: \"배송비\", value: \"3,000원\" },\n    ]}\n    total={{ label: \"합계\", value: \"87,000원\" }}\n  />\n</SummaryPanel>"
     }
   ]
 }

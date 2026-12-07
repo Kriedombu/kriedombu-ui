@@ -1,11 +1,13 @@
 // 틀 · 상세(한 객체 — 상품 상세 · 주문 상세) — 영역 header → actions → notice → main → aside(D10 ④)
 // 옆칸 폭은 열거형만: 256 · 320(부모 800부터 본문 + 옆칸) · half(부모 760부터 반반 — 옆칸은 최대 448 --kui-form-max)
-// 근거: SAP Fiori Object Page(「한 객체면 상세」) · Primer PageLayout Pane(position end · 폭 열거형) · Polaris s-page aside · 70 화면3 · 상세r · 판정 1B
+// 따라옴은 틀이 옆칸 자리째(asideSticky — 결정 161 G7): 두 열에서 머리글 아래 --sec에 붙음 · 옆칸이 쓸 수 있는 높이보다 길면 따라오지 않음 · 한 열은 본문 아래
+// 근거: SAP Fiori Object Page(「한 객체면 상세」) · Primer PageLayout Pane(position end · 폭 열거형 · sticky) · Polaris s-page aside · 70 화면3 · 상세r · 판정 1B
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
+import { PageAside } from "./page-aside.tsx"
 import {
   actionsOf,
   BandHead,
@@ -24,11 +26,13 @@ export type DetailPageProps = DomProps &
     aside?: ReactNode
     /** 옆칸 폭 — 320(기본) · 256 · half(반반 · 옆칸 최대 448) */
     asideWidth?: 256 | 320 | "half"
+    /** 내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 머리글 아래 --sec에 붙고, 옆칸이 (화면 − 머리글 − 틈)보다 길면 따라오지 않음(결정 161 G7) */
+    asideSticky?: boolean
     /** 본문(판 · 사진 넘김) */
     children: ReactNode
   }
 
-/** 상세 틀 — 머리 · 알림 아래 본문과 옆칸. 칸은 줄 높이까지 늘어나 안의 판이 따라올(sticky) 자리를 가진다 */
+/** 상세 틀 — 머리 · 알림 아래 본문과 옆칸. 따라옴(sticky)은 옆칸 자리째 — asideSticky */
 export function DetailPage({
   width = "page",
   header,
@@ -38,6 +42,7 @@ export function DetailPage({
   loading,
   aside,
   asideWidth = 320,
+  asideSticky = false,
   children,
   ...rest
 }: DetailPageProps) {
@@ -66,13 +71,9 @@ export function DetailPage({
                 asideWidth={asideWidth === "half" ? undefined : asideWidth}
               >
                 {main}
-                <div
-                  className="kui-page-aside"
-                  data-slot="page-aside"
-                  data-width={asideWidth}
-                >
+                <PageAside sticky={asideSticky} width={asideWidth}>
                   {aside}
-                </div>
+                </PageAside>
               </Split>
             )}
           </BodySlot>

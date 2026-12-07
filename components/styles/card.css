@@ -79,7 +79,7 @@
     }
   }
 
-  /* 54 SummaryPanel — 두 열(부모 800 이상)일 때만 머리글 아래에 붙는다 */
+  /* 54 SummaryPanel — 따라옴은 판이 아니라 틀 옆칸 자리째(DetailPage · FormPage asideSticky — 결정 161 G7-8) */
   .kui-summary-head {
     display: flex;
     flex-direction: column;
@@ -106,12 +106,6 @@
     .kui-summary-footer > *,
     .kui-summary-footer .kui-button {
       width: 100%;
-    }
-  }
-  @container kui (min-width: 800px) {
-    .kui-summary[data-sticky] {
-      position: sticky;
-      top: var(--kui-header-h);
     }
   }
   .kui-aside {

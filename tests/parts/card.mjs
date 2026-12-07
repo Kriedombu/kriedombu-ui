@@ -311,43 +311,12 @@ const summary = {
           )
         }
       },
-    "UC-54-02 두 열에서 머리글 아래에 붙음 · 머리글이 얇아지면 따라감": async (
-      t
-    ) => {
+    // 따라옴(UC-54-02 · 03 · D-16)은 판에서 걷어 틀 옆칸으로 — tests/parts/templates.mjs detail-page 「옆칸 따라옴」(결정 161 G7-8)
+    "D-15 한 열(부모 600)은 본문 아래 · 판은 붙지 않음": async (t) => {
       await t.open()
-      t.eq(await t.css("@sum", "position"), "sticky", "따라옴")
-      const top = await t.$("@main-col").evaluate((el) => {
-        el.scrollIntoView()
-        window.scrollBy(0, 600)
-        return 0
-      })
-      void top
-      await t.wait(100)
-      t.near((await t.rect("@sum")).y, 64, 0.5, "4rem 아래")
-      await t.page.evaluate(() =>
-        document.documentElement.style.setProperty("--kui-header-h", "40px")
-      )
-      await t.wait(100)
-      t.near((await t.rect("@sum")).y, 40, 0.5, "얇아진 머리글 아래")
-      t.eq(await htmlVar(t, "--kui-header-h"), "40px", "변수")
-    },
-    "UC-54-03 · D-15 한 열(부모 600)은 따라오지 않고 본문 아래": async (t) => {
-      await t.open()
-      t.ok((await t.css("@one", "position")) !== "sticky", "한 열")
+      t.ok((await t.css("@one", "position")) !== "sticky", "판은 붙지 않음")
       const main = await t.rect("@one-main")
       t.ok((await t.rect("@one")).y >= main.bottom, "본문 아래")
-    },
-    "D-16 판이 화면보다 길면 따라오지 않음": async (t) => {
-      await t.open()
-      t.eq(await t.$("@tall").getAttribute("data-sticky"), null, "표지 없음")
-      t.ok((await t.css("@tall", "position")) !== "sticky", "따라오지 않음")
-      await t.page.setViewportSize({ width: 1280, height: 2400 })
-      await t.page.waitForFunction(() =>
-        document
-          .querySelector('[data-testid="tall"]')
-          .hasAttribute("data-sticky")
-      )
-      t.eq(await t.css("@tall", "position"), "sticky", "화면이 길어지면 따라옴")
     },
     "UC-54-04 폰에서 꽉 · 부모 481-799의 한 열은 글 길이": async (t) => {
       await t.open()

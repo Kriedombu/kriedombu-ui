@@ -166,7 +166,7 @@
       "id": "activity-panel",
       "name": "ActivityPanel",
       "import": "import { ActivityPanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/ActivityPanel.json"
     },
@@ -262,7 +262,7 @@
       "id": "aside-panel",
       "name": "AsidePanel",
       "import": "import { AsidePanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/AsidePanel.json"
     },
@@ -1622,7 +1622,7 @@
       "id": "summary-panel",
       "name": "SummaryPanel",
       "import": "import { SummaryPanel } from \"kriedombu-ui\"",
-      "summary": "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+      "summary": "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
       "layer": "유기체",
       "manifest": "dist/manifest/components/SummaryPanel.json"
     },

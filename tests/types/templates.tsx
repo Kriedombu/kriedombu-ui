@@ -2,6 +2,7 @@
 // 영역 이름은 닫혀 있고(없는 영역은 받지 않음) · 폭은 열거형만 · 행동 자리는 단추 자료 하나(요소 · 두 갈래 섞기 안 됨)
 // 결정 161 G3: 아이콘은 컴포넌트 · 메뉴 단추 · 위험 · 꺼짐은 보조 자리만 · 제출은 주 자리만(「더보기」로 접히지 않게) · 인쇄 그림은 틀이 정함
 // 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
+// 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
   DetailPage,
@@ -13,6 +14,7 @@ import {
   OverviewPage,
   PlainFrame,
   SiteFrame,
+  SummaryPanel,
   type MenuAction,
   type PageAction,
   type SecondaryAction,
@@ -101,6 +103,14 @@ export const cases = [
     x
   </DetailPage>,
   <FormPage key="ok8" layout="one" header={{ title: "t", band: true }}>
+    x
+  </FormPage>,
+
+  // 옆칸 따라옴(결정 161 G7) — 상세(320 · 256 · half 모두) · 두 열 폼
+  <DetailPage key="ok9" aside={<i />} asideWidth="half" asideSticky>
+    x
+  </DetailPage>,
+  <FormPage key="ok10" aside={<SummaryPanel title="결제 금액" />} asideSticky>
     x
   </FormPage>,
 
@@ -301,6 +311,16 @@ export const cases = [
     header={{ title: "t", band: true }}
     list={{ label: "l", children: "x" }}
   />,
+  // @ts-expect-error 한 열 폼(one)은 옆칸이 본문 다음 — 따라옴을 받지 않음(결정 161 G7-6)
+  <FormPage key="37" layout="one" aside={<i />} asideSticky>
+    x
+  </FormPage>,
+  // @ts-expect-error 따라옴은 켜고 끄기만 — 위 틈 · 긴 옆칸 처리는 틀이 정함(G7-3 · 4)
+  <DetailPage key="38" aside={<i />} asideSticky="top">
+    x
+  </DetailPage>,
+  // @ts-expect-error 판의 따라옴(isSticky)은 걷음 — 따라오는 길은 틀 asideSticky 하나(G7-8)
+  <SummaryPanel key="39" title="결제 금액" isSticky />,
   // @ts-expect-error 셸 없는 틀도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x

@@ -156,10 +156,10 @@ export const CARD: Record<string, Usage> = {
 />`,
   },
   "summary-panel": {
-    when: "본문 옆에서 따라오는 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
-    avoid: "본문 너비의 정보는 Panel",
+    when: "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
+    avoid:
+      "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 틀의 asideSticky(DetailPage · FormPage)가 옆칸 자리째 따라오게 함",
     props: [
-      { name: "isSticky", of: "SummaryPanel", note: "내릴 때 따라옴" },
       { name: "footer", of: "SummaryPanel", note: "아래 주 동작" },
       {
         name: "items",
@@ -170,7 +170,7 @@ export const CARD: Record<string, Usage> = {
     ],
     code: `import { Button, SummaryPanel, TotalsList } from "kriedombu-ui"
 
-<SummaryPanel title="결제 금액" isSticky footer={<Button fullWidth>주문하기</Button>}>
+<SummaryPanel title="결제 금액" footer={<Button fullWidth>주문하기</Button>}>
   <TotalsList items={lines} total={total} />
 </SummaryPanel>`,
   },

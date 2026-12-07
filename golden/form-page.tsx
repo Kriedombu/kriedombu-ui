@@ -1,5 +1,6 @@
 // 황금 페이지 · 폼 틀 FormPage(D10 ⑤) — 값을 입력해 주문하는 화면(주문서). 셸은 SiteFrame(site-frame.tsx)
 // 영역: 머리 → 행동 줄(취소 · 주문하기) → 본문(입력 판들) + 옆칸(결제 금액). 폼 요소는 앱이 틀 밖을 감싸고 주 행동은 { type: "submit" } 자료
+// 결제 금액이 내릴 때 따라오는 것은 틀이 옆칸 자리째(asideSticky) — 판에 따라옴을 걸지 않는다
 // 입력 칸 폭은 width 열거형(half …)만 — 칸 사이 간격은 판 안의 Stack이 정한다
 import {
   Checkbox,
@@ -25,8 +26,9 @@ export default function CheckoutPage() {
         }}
         secondaryActions={[{ label: "장바구니로", href: "/golden/list-page" }]}
         primaryAction={{ label: "주문하기", type: "submit" }}
+        asideSticky
         aside={
-          <SummaryPanel title="결제 금액" isSticky>
+          <SummaryPanel title="결제 금액">
             <TotalsList
               items={[
                 { label: "택배 박스 3호 × 40", value: "48,000원" },

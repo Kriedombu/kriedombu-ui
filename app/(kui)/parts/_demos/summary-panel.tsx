@@ -57,7 +57,8 @@ export default function SummaryPanelDemo() {
     <>
       <Section
         id="two"
-        title="두 열(부모 800 이상) — 요약 패널이 헤더 아래에 붙어 따라옴"
+        title="두 열(부모 800 이상) — 옆칸의 요약 판"
+        note="내릴 때 따라오는 것은 판이 아니라 틀 옆칸 자리째 — DetailPage · FormPage asideSticky(결정 161 G7-8 · /parts/detail-page 「옆칸 따라옴」)"
       >
         <Split data-testid="split">
           <div data-testid="main-col" style={{ display: "grid", gap: 12 }}>
@@ -71,7 +72,6 @@ export default function SummaryPanelDemo() {
             data-testid="sum"
             title="결제 금액"
             meta="주문번호 2026-1125-0012"
-            isSticky
             footer={
               <>
                 <Button data-testid="order">주문하기</Button>
@@ -83,29 +83,13 @@ export default function SummaryPanelDemo() {
           </SummaryPanel>
         </Split>
       </Section>
-      <Section id="tall" title="패널이 화면보다 김 — 따라오지 않음">
-        <Split>
-          <div style={{ height: 1600 }} />
-          <SummaryPanel data-testid="tall" title="품목 40줄" isSticky>
-            <ol style={{ margin: 0 }}>
-              {Array.from({ length: 40 }, (_, i) => (
-                <li key={i}>품목 {i + 1}</li>
-              ))}
-            </ol>
-          </SummaryPanel>
-        </Split>
-      </Section>
-      <Section
-        id="one"
-        title="한 열(부모 600) — 본문 아래 · 따라오지 않음 · 버튼은 글 길이"
-      >
+      <Section id="one" title="한 열(부모 600) — 본문 아래 · 버튼은 글 길이">
         <div style={{ width: "min(600px, 100%)" }}>
           <Split>
             <div data-testid="one-main" style={{ height: 200 }} />
             <SummaryPanel
               data-testid="one"
               title="결제 금액"
-              isSticky
               footer={<Button data-testid="one-btn">주문하기</Button>}
             >
               <Totals />

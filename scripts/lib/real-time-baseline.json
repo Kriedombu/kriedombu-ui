@@ -20,7 +20,7 @@
     "tests/parts/button-group.mjs": 3,
     "tests/parts/button.mjs": 7,
     "tests/parts/card-link.mjs": 6,
-    "tests/parts/card.mjs": 4,
+    "tests/parts/card.mjs": 2,
     "tests/parts/character-count.mjs": 2,
     "tests/parts/chart-area-donut.mjs": 1,
     "tests/parts/chart-bars.mjs": 3,

@@ -127,8 +127,16 @@ import { ListPage } from "kriedombu-ui"
         of: "DetailPage",
         note: '보조 행동 자료 — 테두리 버튼(위험 글 tone: "danger" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 틀이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)를 받음 — 확인 창이 닫히면 포커스을 돌려줄 자리',
       },
-      { name: "aside", of: "DetailPage", note: "옆칸(요약 · 활동 · 구매 칸)" },
-      { name: "asideWidth", of: "DetailPage", note: "320(기본) · 256 · half" },
+      {
+        name: "aside",
+        of: "DetailPage",
+        note: "옆칸(요약 · 활동 · 구매 칸) — 폭은 asideWidth 320(기본) · 256 · half",
+      },
+      {
+        name: "asideSticky",
+        of: "DetailPage",
+        note: "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음)",
+      },
       { name: "notice", of: "DetailPage", note: "머리 아래 알림 자리(Alert)" },
     ],
     code: `import { DetailPage } from "kriedombu-ui"
@@ -142,6 +150,7 @@ import { ListPage } from "kriedombu-ui"
   ]}
   primaryAction={{ label: "승인", onPress: approve }}
   aside={summary}
+  asideSticky
 >
   {sections}
 </DetailPage>`,
@@ -167,6 +176,11 @@ import { ListPage } from "kriedombu-ui"
         note: '제출은 { type: "submit" }(주 자리만) — 폼 요소는 앱이 틀 밖을 감쌈 · 폼의 [취소][저장]은 「더보기」로 접지 않음',
       },
       { name: "aside", of: "FormPage", note: "옆칸(요약 · 판매 설정)" },
+      {
+        name: "asideSticky",
+        of: "FormPage",
+        note: "two의 옆칸(결제 금액)이 내릴 때 자리째 따라옴 — 부모 800부터 · 화면보다 길면 따라오지 않음(one에는 없음)",
+      },
     ],
     code: `import { FormPage } from "kriedombu-ui"
 
