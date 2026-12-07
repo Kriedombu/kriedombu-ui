@@ -389,6 +389,7 @@ x-kui:
         - "GalleryProps"
         - "HeaderIconLinkProps"
         - "HeadingLevel"
+        - "HeroAction"
         - "IconButtonProps"
         - "IconType"
         - "InputGroupProps"
@@ -439,6 +440,8 @@ x-kui:
         - "PageHeadSize"
         - "PageHeadSlots"
         - "PageHeader"
+        - "PageHero"
+        - "PageHeroMedia"
         - "PageVar"
         - "PageWidth"
         - "PaginationProps"
@@ -2426,7 +2429,7 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        header: { type: "PageHeader", required: false }
+        header: { type: "Omit<PageHeader, \"band\"> & { band?: never }", required: false }
         list: { type: "{ label: string; children: ReactNode; isEmpty?: boolean }", required: true }
         detail: { type: "DomProps & { label: string; children: ReactNode }", required: false }
         showDetail: { type: "boolean", required: false, default: "false" }
@@ -2686,13 +2689,14 @@ x-kui:
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        header: { type: "PageHeader", required: false }
-        primaryAction: { type: "PageAction", required: false }
-        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
-        notice: { type: "ReactNode", required: false }
-        loading: { type: "DomProps & { label: string }", required: false }
         width: { type: "PageWidth", required: false, default: "\"page\"" }
         children: { type: "ReactNode", required: true }
+        header: { type: "PageHeader", required: false, only: "갈래 1" }
+        primaryAction: { type: "PageAction", required: false, only: "갈래 1" }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false, only: "갈래 1" }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        hero: { type: "PageHero", required: true, only: "갈래 2" }
     PageHead:
       entry: "."
       source: "components/text/PageHead.tsx"

@@ -194,7 +194,7 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
  *  samples: 그 틀로 조립한 견본 화면(견본 화면 대장 경로)
  *  같은 줄이 패키지 README.md 「템플릿 선택」 표에 글자 그대로 있다 · 이름은 components/templates의 내보낸 틀과 같다(check:usage ⑫) */
 export const TEMPLATE_PICK_NOTE =
-  "페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출 · 인쇄 · 이름 붙은 메뉴)만 받습니다 — 틀이 버튼을 그리고, 넘치는 보조 행동은 「더보기」로 접습니다(넓으면 보조 둘까지 보이고 · 부모 너비 480 아래는 모두). 아이콘은 컴포넌트(`icon: Plus` — 글 앞 · 한 줄에서 섞지 않음)로 넘깁니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다."
+  "페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출 · 인쇄 · 이름 붙은 메뉴)만 받습니다 — 틀이 버튼을 그리고, 넘치는 보조 행동은 「더보기」로 접습니다(넓으면 보조 둘까지 보이고 · 부모 너비 480 아래는 모두). 아이콘은 컴포넌트(`icon: Plus` — 글 앞 · 한 줄에서 섞지 않음)로 넘깁니다. 머리 줄을 화면 폭 띠에 얹으려면 `header.band`, 첫 화면 띠(글 + 화면 끝까지 닿는 그림)는 `OverviewPage`의 `hero`입니다 — 띠 바탕 · 여백 · 글 : 그림 비율 · 쌓는 폭은 틀이 정하고, 앱은 띠를 손으로 그리지 않습니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다."
 export const TEMPLATE_PICK: readonly {
   name: string
   kind: "셸" | "페이지"

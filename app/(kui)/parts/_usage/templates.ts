@@ -84,7 +84,7 @@ export const TEMPLATES: Record<string, Usage> = {
       {
         name: "header",
         of: "ListPage",
-        note: '제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: "display"(표시 단계)',
+        note: '제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: "display"(표시 단계) · band: true면 머리 줄을 틀 맨 위 화면 폭 띠에(필터 칸 위)',
       },
       {
         name: "primaryAction",
@@ -120,7 +120,7 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "header",
         of: "DetailPage",
-        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음)",
+        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음) · band: true면 머리 줄(행동 포함)을 화면 폭 띠에(바탕 · 위아래 여백은 틀이 정함)",
       },
       {
         name: "secondaryActions",
@@ -184,7 +184,16 @@ import { ListPage } from "kriedombu-ui"
     when: "판 여럿을 위에서 아래로(대시보드 · 설정 · 보고서) — 머리 · 알림 · 판",
     avoid: "한 객체의 상세는 DetailPage · 목록은 ListPage",
     props: [
-      { name: "header", of: "OverviewPage", note: "제목 · 설명" },
+      {
+        name: "header",
+        of: "OverviewPage",
+        note: "제목 · 설명 · band: true면 머리 줄을 화면 폭 띠에",
+      },
+      {
+        name: "hero",
+        of: "OverviewPage",
+        note: "첫 화면 띠 — 머리 대신 틀 맨 위 화면 폭 띠(제목 h1 · 설명 · 주 행동 · 보조 행동 · 끝까지 닿는 그림). 글 60 : 그림 40 · 띠 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 틀이 정함. header와 함께 받지 않음",
+      },
       { name: "notice", of: "OverviewPage", note: "머리 아래 알림 자리" },
       {
         name: "width",
@@ -201,6 +210,18 @@ import { ListPage } from "kriedombu-ui"
 
 <OverviewPage width="full" header={{ title: "대시보드" }}>
   {panels}
+</OverviewPage>
+
+<OverviewPage
+  hero={{
+    title: ["필요한 상품을 찾아", "바로 견적을 요청하세요"],
+    text: "수량과 배송지를 선택하면 지금 받을 수 있는지 먼저 알려 드립니다.",
+    primaryAction: { label: "상품 보기", href: "/products" },
+    secondaryAction: { label: "견적 요청", href: "/quote" },
+    media: { src: heroImage, alt: "" },
+  }}
+>
+  {sections}
 </OverviewPage>`,
   },
   "list-detail-page": {

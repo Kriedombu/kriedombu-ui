@@ -58,6 +58,33 @@ export default function ListPageDemo() {
         </ListPage>
       </Section>
       <Section
+        id="band"
+        title="띠 머리(header.band) · 필터 칸 — 띠 아래에서 필터 칸 · 결과가 나뉨(결정 161 G4)"
+      >
+        <ListPage
+          data-testid="lp-band"
+          filter={{
+            label: "필터",
+            children: (
+              <Panel title="필터" headingLevel={2}>
+                <p>분류 · 가격 · 재고</p>
+              </Panel>
+            ),
+          }}
+          header={{
+            title: "겨울 상품",
+            band: true,
+            description: "담요 · 난방 용품 · 방한 의류",
+            meta: "전체 3건",
+          }}
+        >
+          <ListPageFilterToggle>
+            <Button variant="outline">필터 열기</Button>
+          </ListPageFilterToggle>
+          <Rows label="겨울 상품" />
+        </ListPage>
+      </Section>
+      <Section
         id="loading"
         title="불러오는 중(loading) — 틀이 뼈대 묶음을 그림"
       >

@@ -18,12 +18,15 @@ export {
   type SiteFrameTool,
 } from "./SiteFrame.tsx"
 export type {
+  HeroAction,
   LinkAction,
   MenuAction,
   PageAction,
   PageBack,
   PageHeader,
   PageHeadSlots,
+  PageHero,
+  PageHeroMedia,
   PageWidth,
   PressAction,
   PrintAction,

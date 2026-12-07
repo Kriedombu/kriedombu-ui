@@ -84,6 +84,31 @@ export default function FormPageDemo() {
           </FormPage>
         </form>
       </Section>
+      <Section
+        id="band"
+        title="띠 머리(header.band) · 한 열 가운데 — 띠 안 머리도 본문 열(560)과 같은 자리 · 버튼은 맨 아래 그대로(결정 161 G4)"
+      >
+        <form
+          aria-label="견적 요청"
+          method="dialog"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <FormPage
+            data-testid="fp-band"
+            width="wide"
+            layout="one"
+            align="center"
+            header={{
+              title: "견적 요청",
+              band: true,
+              description: "수량과 배송지를 적으면 영업일 하루 안에 답합니다.",
+            }}
+            primaryAction={{ label: "보내기", type: "submit" }}
+          >
+            <Basic />
+          </FormPage>
+        </form>
+      </Section>
     </>
   )
 }

@@ -25,7 +25,7 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음)"
+      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음) · band: true면 머리 줄(행동 포함)을 화면 폭 띠에(바탕 · 위아래 여백은 틀이 정함)"
     },
     "primaryAction": {
       "required": false,
@@ -119,12 +119,12 @@
     {
       "id": "detail-page--2",
       "name": "데모 앱 /parts/detail-page",
-      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage header={{ title: \"공지 상세\" }}>\n  <>{/* … */}</>\n</DetailPage>"
+      "snippet": "import { DetailPage, Skeleton } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{\n    title: \"상품 상세\",\n    isHidden: true,\n    band: true,\n    parentLink: {\n      href: \"/parts/detail-page?at=list\",\n      label: \"상품 목록\",\n    },\n  }}\n  loading={{ label: \"상품 정보를 불러오는 중\" }}\n  aside={<Skeleton shape=\"box\" />}\n>\n  <Skeleton lines={4} />\n</DetailPage>"
     },
     {
       "id": "detail-page--3",
-      "name": "샘플 화면 (web)/products/[id]",
-      "snippet": "import { DetailPage, Skeleton } from \"kriedombu-ui\"\n\n<DetailPage\n  header={{ title: c.loading, isHidden: true }}\n  loading={{ label: c.loading, \"data-testid\": \"loading\" }}\n  asideWidth=\"half\"\n  aside={\n    <>\n      <Skeleton width=\"80%\" />\n      <Skeleton width=\"40%\" />\n      <Skeleton lines={3} />\n    </>\n  }\n>\n  <Skeleton shape=\"box\" />\n</DetailPage>"
+      "name": "데모 앱 /parts/detail-page",
+      "snippet": "import { DetailPage } from \"kriedombu-ui\"\n\n<DetailPage header={{ title: \"공지 상세\" }}>\n  <>{/* … */}</>\n</DetailPage>"
     }
   ]
 }

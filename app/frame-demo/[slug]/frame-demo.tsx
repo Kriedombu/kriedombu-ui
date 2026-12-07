@@ -9,6 +9,7 @@ import {
   AdminFrame,
   Button,
   DetailList,
+  DetailPage,
   ErrorState,
   FocusPage,
   List,
@@ -160,6 +161,60 @@ function ListDetail() {
   )
 }
 
+/** 웹 셸 본문 사례(결정 161 G4) — hero: 첫 화면 띠(글 · 끝까지 닿는 그림) + 판 · band: 띠 머리 상세(상위 링크 · 상태 · 번호) + 옆칸 */
+function SiteBody({ q }: { q: FrameQuery }) {
+  if (q.body === "hero")
+    return (
+      <OverviewPage
+        hero={{
+          "data-testid": "hero",
+          title: ["필요한 상품을 찾아", "바로 견적을 요청하세요"],
+          text: "상세 화면에서 수량과 배송지를 선택하면 지금 받을 수 있는지 먼저 알려 드립니다.",
+          primaryAction: {
+            label: "상품 보기",
+            href: HERE("site-frame", "?at=items"),
+          },
+          secondaryAction: {
+            label: "견적 요청",
+            href: HERE("site-frame", "?at=quote"),
+          },
+          media: { src: null, alt: "" },
+        }}
+      >
+        <Panel
+          title="새로 들어온 상품"
+          headingLevel={2}
+          data-testid="body-panel"
+        >
+          <p>이번 주에 들어온 상품 12개입니다.</p>
+        </Panel>
+      </OverviewPage>
+    )
+  if (q.body === "band")
+    return (
+      <DetailPage
+        header={{
+          title: "겨울 담요 세트",
+          band: true,
+          parentLink: { href: HERE("site-frame"), label: "상품 목록" },
+          badge: { tone: "success", label: "판매 중" },
+          description: "극세사 담요 두 장과 베개 덮개 한 쌍",
+          meta: "상품 번호 A-1024",
+        }}
+        aside={
+          <Panel title="견적 요약" headingLevel={2}>
+            <p>수량을 선택하면 견적 금액이 나옵니다.</p>
+          </Panel>
+        }
+      >
+        <Panel title="상품 설명" headingLevel={2} data-testid="body-panel">
+          <p>두 장 모두 세탁기로 빨 수 있습니다.</p>
+        </Panel>
+      </DetailPage>
+    )
+  return <Body title="웹 셸 틀" />
+}
+
 export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
   if (slug === "site-frame")
     return (
@@ -188,7 +243,7 @@ export function FrameDemo({ slug, q }: { slug: FrameSlug; q: FrameQuery }) {
             ],
           }}
         >
-          <Body title="웹 셸 틀" />
+          <SiteBody q={q} />
         </SiteFrame>
       </NextNavLocation>
     )

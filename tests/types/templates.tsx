@@ -1,6 +1,7 @@
 // 틀(D10 ④)의 슬롯 형 — 막혀야 하는 쓰임이 막히지 않으면 @ts-expect-error가 남아 tsc가 실패한다(돌리지 않는 파일)
 // 영역 이름은 닫혀 있고(없는 영역은 받지 않음) · 폭은 열거형만 · 행동 자리는 단추 자료 하나(요소 · 두 갈래 섞기 안 됨)
 // 결정 161 G3: 아이콘은 컴포넌트 · 메뉴 단추 · 위험 · 꺼짐은 보조 자리만 · 제출은 주 자리만(「더보기」로 접히지 않게) · 인쇄 그림은 틀이 정함
+// 결정 161 G4: 첫 화면 띠(OverviewPage hero)는 머리와 둘 중 하나(h1 하나) · 행동은 링크 · 누름 둘까지 · 색 · 비율 · 여백은 받지 않음 · 띠 머리(header.band)는 켜고 끄기만
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
   DetailPage,
@@ -72,6 +73,36 @@ export const cases = [
   >
     x
   </DetailPage>,
+
+  // 첫 화면 띠 · 띠 머리(결정 161 G4)
+  <OverviewPage
+    key="ok6"
+    hero={{
+      title: ["첫 줄", "둘째 줄"],
+      text: "설명",
+      primaryAction: { label: "보기", href: "/items", icon: Plus },
+      secondaryAction: { label: "요청", onPress: () => {}, icon: MailPlus },
+      media: { src: null, alt: "" },
+    }}
+    notice={<i />}
+    loading={{ label: "불러오는 중" }}
+  >
+    x
+  </OverviewPage>,
+  <DetailPage
+    key="ok7"
+    header={{
+      title: "t",
+      band: true,
+      parentLink: { href: "/", label: "목록" },
+    }}
+    secondaryActions={[{ print: true }]}
+  >
+    x
+  </DetailPage>,
+  <FormPage key="ok8" layout="one" header={{ title: "t", band: true }}>
+    x
+  </FormPage>,
 
   // @ts-expect-error 주 행동은 단추 자료 — kui Button 요소도 받지 않음(틀이 그린다)
   <ListPage key="1" primaryAction={<button />}>
@@ -217,6 +248,59 @@ export const cases = [
   >
     x
   </FormPage>,
+  // @ts-expect-error 첫 화면 띠와 머리는 둘 중 하나 — h1은 쪽에 하나(결정 161 G4-1)
+  <OverviewPage key="29" hero={{ title: "t" }} header={{ title: "h" }}>
+    x
+  </OverviewPage>,
+  // @ts-expect-error 첫 화면 띠의 행동은 띠 안(hero.primaryAction) — 머리 행동 자리는 받지 않음
+  <OverviewPage
+    key="30"
+    hero={{ title: "t" }}
+    primaryAction={{ label: "a", href: "/a" }}
+  >
+    x
+  </OverviewPage>,
+  <OverviewPage
+    key="31"
+    // @ts-expect-error 첫 화면 띠 행동은 링크 · 누름만 — 제출(폼 없음) · 인쇄 · 메뉴는 받지 않음
+    hero={{ title: "t", primaryAction: { label: "저장", type: "submit" } }}
+  >
+    x
+  </OverviewPage>,
+  <OverviewPage
+    key="32"
+    // @ts-expect-error 첫 화면 띠 행동은 둘까지(주 하나 · 보조 하나) — 행동 배열은 받지 않음
+    hero={{ title: "t", actions: [{ label: "a", href: "/a" }] }}
+  >
+    x
+  </OverviewPage>,
+  <OverviewPage
+    key="33"
+    // @ts-expect-error 띠 바탕 · 글 : 그림 비율 · 여백은 틀이 정함(G4-2 · 5 · 6) — 고르지 않음
+    hero={{ title: "t", tone: "subtle", ratio: 50 }}
+  >
+    x
+  </OverviewPage>,
+  <OverviewPage
+    key="34"
+    // @ts-expect-error 그림은 자료(주소 · alt) — 요소는 받지 않고 alt는 필수(장식이면 "")
+    hero={{ title: "t", media: { src: "/a.jpg" } }}
+  >
+    x
+  </OverviewPage>,
+  <DetailPage
+    key="35"
+    // @ts-expect-error 띠 머리는 켜고 끄기만 — 바탕 역할 이름(G4-5 accent-soft 하나)은 받지 않음
+    header={{ title: "t", band: "subtle" }}
+  >
+    x
+  </DetailPage>,
+  <ListDetailPage
+    key="36"
+    // @ts-expect-error 목록 옆 상세(화면 높이 틀)는 띠 머리를 받지 않음
+    header={{ title: "t", band: true }}
+    list={{ label: "l", children: "x" }}
+  />,
   // @ts-expect-error 셸 없는 틀도 style을 받지 않음
   <PlainFrame key="17" style={{ padding: 0 }}>
     x

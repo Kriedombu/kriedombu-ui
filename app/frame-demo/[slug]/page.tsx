@@ -4,7 +4,12 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { FrameDemo } from "./frame-demo"
-import { FRAME_SLUGS, type FrameQuery, type FrameSlug } from "./slugs"
+import {
+  FRAME_BODIES,
+  FRAME_SLUGS,
+  type FrameQuery,
+  type FrameSlug,
+} from "./slugs"
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -26,7 +31,7 @@ export default async function FrameDemoPage({ params, searchParams }: Props) {
   }
   const q: FrameQuery = {
     bottom: (["bar", "two"] as const).find((v) => v === one("bottom")),
-    body: (["error", "list-detail"] as const).find((v) => v === one("body")),
+    body: FRAME_BODIES.find((v) => v === one("body")),
   }
   return <FrameDemo slug={slug as FrameSlug} q={q} />
 }

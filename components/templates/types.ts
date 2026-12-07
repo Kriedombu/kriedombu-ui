@@ -34,6 +34,31 @@ export type PageHeader = {
   parentLink?: PageParentLink
   /** @deprecated parentLink로 — 같은 자리(제목 위 자기 줄)에 그린다. v0.5에서 걷는다 */
   back?: PageBack
+  /** 띠 머리 — 머리 줄(상위 링크 · 제목 · 상태 · 설명 · 행동)을 틀 맨 위 화면 폭 띠(바탕 accent-soft)에 얹는다. 띠 안 머리는 본문과 같은 쪽 폭 ·
+   *  같은 왼쪽 선이고 위아래는 틀 값 --sec(결정 161 G4-1 · 5 · 7 — Primer Section 「닫힌 바탕 이름 + 닫힌 여백」). 색 · 여백은 고르지 않는다 */
+  band?: boolean
+}
+
+/** 첫 화면 띠의 행동 — 다른 화면으로(링크) · 이 자리에서 하는 일(누름). 제출 · 인쇄 · 메뉴는 받지 않음 */
+export type HeroAction = LinkAction | PressAction
+
+/** 첫 화면 띠의 그림 — 주소가 없으면(null) 줄무늬 자리표시. alt ""는 장식 */
+export type PageHeroMedia = { src: string | null; alt: string }
+
+/** 첫 화면 띠(OverviewPage hero — 결정 161 G4). 글 · 주소 · 그림 주소만 받고 띠 · 글 칸 · 그림 칸 · 쌓기는 틀이 그린다(Primer Hero — 자리 정해진 조립).
+ *  넓으면(띠 760부터) 글 60 : 그림 40 · 그림은 끝 쪽 화면 끝까지 · 좁으면 그림을 글 아래 16:9로 화면 끝에서 끝까지(G4-2 · 3 · 4 · 8).
+ *  바탕 accent-soft · 위아래 64 · 최소 높이 없음(G4-5 · 6) · 제목은 표시 단계(띠 1024 아래 35/40 · 위 60/60 — G4-9 · G5) */
+export type PageHero = DomProps & {
+  /** 쪽의 h1 — 줄을 나눠 보이려면 줄마다 하나(넓은 폭 · 좁은 폭 모두 그 자리에서 줄바꿈) */
+  title: string | readonly string[]
+  /** 제목 아래 설명 */
+  text?: string
+  /** 채운 단추 하나(Primer Hero primaryAction) — 행동 줄 맨 앞 */
+  primaryAction?: HeroAction
+  /** 테두리 단추 하나(Primer Hero secondaryAction) — 주 행동 뒤. 셋 이상은 받지 않음 */
+  secondaryAction?: HeroAction
+  /** 끝 쪽 그림 */
+  media?: PageHeroMedia
 }
 
 type NoAction = {

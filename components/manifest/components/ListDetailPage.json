@@ -23,7 +23,7 @@
     "header": {
       "required": false,
       "tsType": {
-        "name": "PageHeader"
+        "name": "Omit<PageHeader, \"band\"> & { band?: never }"
       }
     },
     "list": {

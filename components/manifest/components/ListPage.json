@@ -25,7 +25,7 @@
       "tsType": {
         "name": "PageHeader"
       },
-      "description": "제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: \"display\"(표시 단계)"
+      "description": "제목 · 설명 · 건수(meta) — 글 자료(긴 글은 틀이 칸 안에서 끊음) · 큰 제목은 size: \"display\"(표시 단계) · band: true면 머리 줄을 틀 맨 위 화면 폭 띠에(필터 칸 위)"
     },
     "primaryAction": {
       "required": false,

@@ -229,6 +229,172 @@ const titleStart =
       }
     }
   }
+
+// ── 화면 폭 띠(결정 161 G4 — docs/빈틈-G-판정.md G4-1 … 9) ──
+/** 첫 화면 띠의 자리 — 띠 · 글 칸 안쪽(글 칸 Container의 안쪽 상자) · 그림 · 본문 시작선 · 제목 글 · 단추 · 바탕이 accent-soft인지(같은 값을 칠한 시험 칸과 견줌).
+ *  scope는 띠와 그 아래 본문을 함께 담은 요소(부품 쪽 절 · 셸 견본 main) */
+const heroAt = (loc) =>
+  loc.evaluate((scope) => {
+    const R = (e) => e && e.getBoundingClientRect()
+    const cs = (e) => getComputedStyle(e)
+    const hero = scope.querySelector(".kui-hero")
+    const box = scope.querySelector(".kui-hero-text > .kui-container")
+    const b = R(box)
+    const pad = parseFloat(cs(box).paddingInlineStart)
+    const padEnd = parseFloat(cs(box).paddingInlineEnd)
+    const media = scope.querySelector(".kui-hero-media")
+    const h1 = hero.querySelector("h1")
+    const main = R(scope.querySelector('[data-slot="page-main"]'))
+    const probe = document.createElement("div")
+    probe.style.background = "var(--accent-soft)"
+    hero.parentElement.append(probe)
+    const soft = cs(probe).backgroundColor
+    probe.remove()
+    const text = scope.querySelector(".kui-hero-text")
+    return {
+      hero: R(hero),
+      textLeft: b.left + pad,
+      textRight: b.right - padEnd,
+      text: R(text),
+      padBlock: [cs(text).paddingTop, cs(text).paddingBottom],
+      media: media && R(media),
+      main: { x: main.x, w: main.width },
+      size: cs(h1).fontSize,
+      lh: cs(h1).lineHeight,
+      h1s: hero.querySelectorAll("h1").length,
+      named: hero.getAttribute("aria-labelledby") === h1.id && h1.id !== "",
+      buttons: [...hero.querySelectorAll(".kui-button")].map((x) => {
+        const r = R(x)
+        return {
+          text: x.textContent.trim(),
+          v: x.getAttribute("data-variant"),
+          x: r.x,
+          w: r.width,
+        }
+      }),
+      bg: cs(hero).backgroundColor,
+      soft,
+      gut: pad,
+    }
+  })
+/** 첫 화면 띠 판정 꼴 한 벌 — 띠 폭으로 나란히(760부터) · 쌓기, 제목 단계(1024부터 60/60)를 고른다 */
+function heroShape(t, a, where, { media = true } = {}) {
+  const W = a.hero.width
+  t.eq(a.h1s, 1, `${where} 띠 안 h1 하나`)
+  t.ok(a.named, `${where} 띠(section) 이름 = h1(aria-labelledby)`)
+  t.eq(a.bg, a.soft, `${where} 바탕 accent-soft(G4-5)`)
+  t.eq(a.padBlock, ["64px", "64px"], `${where} 글 위아래 64(G4-6)`)
+  t.near(
+    a.textLeft,
+    a.main.x,
+    0.5,
+    `${where} 글 왼쪽 = 본문 시작선(${a.textLeft} · ${a.main.x})`
+  )
+  t.eq(
+    [a.size, a.lh],
+    W >= 1024 ? ["60px", "60px"] : ["35px", "40px"],
+    `${where} 띠 ${W} 제목 표시 단계(G4-9 · G5)`
+  )
+  if (W >= 760) {
+    // 글 몫 = 쪽 열(c = 본문 폭)의 60%, 그 끝에서 그림 시작(G4-2) · 글과 그림 사이 --gut
+    t.near(
+      a.textRight + a.gut - a.main.x,
+      a.main.w * 0.6,
+      1,
+      `${where} 글 칸 = 쪽 열의 60%`
+    )
+    if (!media) {
+      t.eq(a.media, null, `${where} 그림 없음`)
+      return
+    }
+    t.near(
+      a.media.left - a.main.x,
+      a.main.w * 0.6,
+      1,
+      `${where} 그림 시작 = 쪽 열 60% 자리`
+    )
+    t.near(a.media.right, a.hero.right, 0.5, `${where} 그림 끝 = 띠 끝(G4-8)`)
+    t.near(a.media.top, a.hero.top, 0.5, `${where} 그림 위 = 띠 위`)
+    t.near(
+      a.media.bottom,
+      a.hero.bottom,
+      0.5,
+      `${where} 그림 아래 = 띠 아래(띠 높이 전체)`
+    )
+  } else {
+    t.near(
+      a.textRight,
+      a.main.x + a.main.w,
+      0.5,
+      `${where} 좁은 띠 글 = 본문 폭`
+    )
+    if (!media) return
+    t.ok(a.media.top >= a.text.bottom - 0.5, `${where} 그림은 글 아래(G4-3)`)
+    t.near(a.media.left, a.hero.left, 0.5, `${where} 그림 왼쪽 = 띠 끝`)
+    t.near(a.media.right, a.hero.right, 0.5, `${where} 그림 오른쪽 = 띠 끝`)
+    t.near(a.media.height, (a.media.width * 9) / 16, 1, `${where} 그림 16:9`)
+    t.near(a.media.bottom, a.hero.bottom, 0.5, `${where} 그림 아래 = 띠 아래`)
+  }
+}
+/** 띠 머리의 자리 — 띠 · 위아래 여백 · 제목 · 본문 시작선 · 상위 링크 글 색 = 제목 글 색 · 바탕 */
+const bandAt = (loc) =>
+  loc.evaluate((scope) => {
+    const R = (e) => e && e.getBoundingClientRect()
+    const cs = (e) => getComputedStyle(e)
+    const band = scope.querySelector('[data-slot="page-band"]')
+    const page = scope.querySelector(".kui-page")
+    const h1 = band.querySelector("h1")
+    const link = band.querySelector('[data-slot="page-parent"] a')
+    // 본문 시작선 — 본문 쪽 틀의 안쪽 왼쪽(필터 칸이 있으면 필터 칸 왼쪽 · 폼 한 열이면 그 열 왼쪽)
+    const main = R(page.querySelector(".kui-form-column") ?? page)
+    const probe = document.createElement("div")
+    probe.style.background = "var(--accent-soft)"
+    band.append(probe)
+    const soft = cs(probe).backgroundColor
+    probe.remove()
+    return {
+      band: R(band),
+      pad: [cs(band).paddingTop, cs(band).paddingBottom],
+      sec: cs(page).rowGap,
+      title: h1 && R(h1),
+      hidden: h1 ? R(h1).width <= 1 : null,
+      h1s: scope.querySelectorAll("h1").length,
+      inBand: band.querySelectorAll("h1").length,
+      link: link && {
+        color: cs(link).color,
+        deco: cs(link).textDecorationLine,
+        x: R(link).x,
+      },
+      titleColor: h1 && cs(h1).color,
+      main: { x: main.x, y: main.y },
+      bodyTop: R(page).top,
+      bg: cs(band).backgroundColor,
+      soft,
+    }
+  })
+function bandShape(t, a, where) {
+  t.eq(a.bg, a.soft, `${where} 바탕 accent-soft(G4-5)`)
+  t.eq(
+    a.pad,
+    [a.sec, a.sec],
+    `${where} 띠 위아래 = 틀 값 --sec(G4-7 · ${a.sec})`
+  )
+  t.eq(a.inBand, 1, `${where} h1은 띠 안 하나`)
+  t.eq(a.h1s, 1, `${where} 쪽 안 h1 하나`)
+  t.ok(a.bodyTop >= a.band.bottom - 0.5, `${where} 본문은 띠 아래`)
+  if (!a.hidden) t.near(a.title.x, a.main.x, 0.5, `${where} 제목 = 본문 시작선`)
+  if (a.link) {
+    t.eq(
+      a.link.color,
+      a.titleColor,
+      `${where} 띠 안 상위 링크는 둘레 글 색(--link가 accent-soft 위 4.39 — AA)`
+    )
+    t.eq(a.link.deco, "underline", `${where} 밑줄 그대로`)
+    t.near(a.link.x, a.main.x, 0.5, `${where} 상위 링크 = 본문 시작선`)
+  }
+}
+const section = (t, id) => t.page.locator(`[data-demo="${id}"]`)
+
 const shown = (t, sel) =>
   t.page
     .locator(sel)
@@ -412,6 +578,28 @@ const listPage = {
         t.eq(await shown(t, '[data-testid="lp-toggle"]'), true, "좁음 단추")
         t.eq(await t.overflow(), 0, "넘침")
       },
+    "list-page 띠 머리(header.band · 결정 161 G4) · 필터 칸 — 띠는 필터 칸 위 · 필터 칸과 결과는 띠 아래에서 나뉨(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await bandAt(section(t, "band"))
+          bandShape(t, a, `${width}`)
+          if (width === 1280) {
+            const f = await box(t, '[data-demo="band"] .kui-list-filter')
+            t.ok(f.y >= a.band.bottom - 0.5, "필터 칸은 띠 아래")
+            const m = await box(t, '[data-demo="band"] [data-slot="page-main"]')
+            t.ok(f.x + f.w <= m.x, "필터 칸은 결과 왼쪽")
+            t.near(
+              f.x,
+              a.main.x,
+              0.5,
+              "필터 칸 = 본문 시작선(띠 안 제목과 같은 선)"
+            )
+          }
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
     "list-page 불러오는 중 — 틀이 뼈대 묶음(aria-busy · 읽는 글 하나)": async (
       t
     ) => {
@@ -450,6 +638,36 @@ const detailPage = {
         "옆칸 없음"
       )
     },
+    "detail-page 띠 머리(header.band · 결정 161 G4-7) — 상위 링크 · 제목 · 상태 · 번호 · 행동이 띠 안 · 위아래 --sec · 본문 · 옆칸은 띠 아래 · 불러오는 중에도 띠 자리와 상위 링크(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await bandAt(section(t, "band"))
+          bandShape(t, a, `${width}`)
+          const band = section(t, "band").locator('[data-slot="page-band"]')
+          t.eq(
+            await band.locator('[data-slot="status-badge"]').count(),
+            1,
+            `${width} 상태 배지 띠 안`
+          )
+          t.eq(
+            await band.locator('[data-slot="page-actions"]').count(),
+            1,
+            `${width} 행동 줄 띠 안`
+          )
+          const aside = await box(
+            t,
+            '[data-demo="band"] [data-slot="page-aside"]'
+          )
+          t.ok(aside.y >= a.band.bottom - 0.5, `${width} 옆칸은 띠 아래`)
+          const l = await bandAt(section(t, "band-loading"))
+          bandShape(t, l, `${width} 불러오는 중`)
+          t.ok(l.hidden, `${width} 불러오는 중 제목은 숨은 h1`)
+          t.ok(l.link != null, `${width} 불러오는 중에도 상위 링크`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
     "detail-page 영역 순서 머리 → 알림 → 본문 · 행동은 [인쇄 보조][승인 주]":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -784,6 +1002,27 @@ const formPage = {
         )
         t.near(r[0].w, r[1].w, 1, "같은 폭 두 칸")
       },
+    "form-page 띠 머리(header.band · 결정 161 G4) · 한 열 가운데 — 띠 안 머리도 본문 열(560)과 같은 왼쪽 선 · 버튼은 맨 아래 그대로(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await bandAt(section(t, "band"))
+          bandShape(t, a, `${width}`)
+          const band = section(t, "band").locator('[data-slot="page-band"]')
+          t.eq(
+            await band.locator(".kui-button").count(),
+            0,
+            `${width} 버튼은 띠에 없음`
+          )
+          const btn = await box(t, '[data-testid="fp-band"] .kui-button')
+          const main = await box(
+            t,
+            '[data-testid="fp-band"] [data-slot="page-main"]'
+          )
+          t.ok(btn.y >= main.y + main.h - 0.5, `${width} 버튼은 본문 아래`)
+        }
+      },
     "form-page one — 한 열 560 · 단추는 맨 아래(옆칸 다음) · center는 가운데":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -831,6 +1070,51 @@ const overviewPage = {
         "판 사이 = 틀 영역 사이(--sec)"
       )
     },
+    "overview-page 첫 화면 띠(결정 161 G4-2 · 3 · 4 · 5 · 6 · 9) — 1280 · 360 띠 폭 760부터 글 60 : 그림 40 · 그림은 끝 쪽 띠 끝까지 · 아래는 글 아래 16:9 · 글 = 본문 시작선 · 바탕 accent-soft · 위아래 64 · 제목 표시 단계 · 넘침 0":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          const a = await heroAt(section(t, "hero"))
+          heroShape(t, a, `${width} 그림`)
+          const b = await heroAt(section(t, "hero-text"))
+          heroShape(t, b, `${width} 그림 없음`, { media: false })
+          t.eq(
+            a.buttons.map((x) => [x.text, x.v]),
+            [
+              ["상품 보기", "primary"],
+              ["견적 요청", "outline"],
+            ],
+            `${width} 행동 [주][보조](Primer Hero)`
+          )
+          if (width === 360) {
+            t.near(
+              a.buttons[0].w,
+              a.buttons[1].w,
+              0.5,
+              "360 단추 같은 폭(부모 480 아래 꽉 참)"
+            )
+            t.near(
+              a.buttons[1].x + a.buttons[1].w - a.buttons[0].x,
+              a.textRight - a.textLeft,
+              0.5,
+              "360 단추 줄 = 글 칸 폭"
+            )
+          }
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+    "overview-page 띠 머리(header.band · 결정 161 G4-1 · 5 · 7) — 띠 위아래 --sec · 제목 · 상위 링크 = 본문 시작선 · 링크는 둘레 글 색(1280 · 360)":
+      async (t) => {
+        for (const width of [1280, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open()
+          bandShape(t, await bandAt(section(t, "band")), `${width}`)
+        }
+      },
+    "overview-page 첫 화면 띠 · 띠 머리 — 네 테마 axe 0": openAxe(
+      async () => {}
+    ),
     "overview-page 머리 없이 불러오는 중 — 제목 자리 뼈대(40%)가 본문 위 · h1 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
@@ -999,6 +1283,50 @@ const focusPage = {
   },
 }
 
+// 셸 안 화면 폭 띠(결정 161 G4) — 셸 틀 견본(/frame-demo/site-frame?body=)을 쪽으로 열어 띠가 화면(셸 main) 끝까지 닿는지 · 아주 넓은 화면(1584 위)
+const heroInFrame = {
+  slug: "overview-page",
+  path: "/frame-demo/site-frame",
+  tests: {
+    "overview-page 셸 안 첫 화면 띠(결정 161 G4-3 · 4 · 8 · 9) — 1920 · 1280 · 800 · 360 띠 · 그림이 화면 끝까지(1584 위도) · 글 = 본문 시작선 · 띠 760부터 나란히 · 1024부터 제목 60/60 · 가로 넘침 0":
+      async (t) => {
+        for (const width of [1920, 1280, 800, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open({ body: "hero" })
+          const a = await heroAt(t.page.locator("main"))
+          const vw = await t.page.evaluate(
+            () => document.documentElement.clientWidth
+          )
+          t.near(a.hero.left, 0, 0.5, `${width} 띠 왼쪽 = 화면 끝`)
+          t.near(a.hero.right, vw, 0.5, `${width} 띠 오른쪽 = 화면 끝`)
+          heroShape(t, a, `${width}`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+  },
+}
+const bandInFrame = {
+  slug: "detail-page",
+  path: "/frame-demo/site-frame",
+  tests: {
+    "detail-page 셸 안 띠 머리(결정 161 G4-7) — 1920 · 360 띠가 화면 끝에서 끝까지 · 위아래 --sec · 제목 = 본문 시작선 · 가로 넘침 0":
+      async (t) => {
+        for (const width of [1920, 360]) {
+          await t.page.setViewportSize({ width, height: 900 })
+          await t.open({ body: "band" })
+          const a = await bandAt(t.page.locator("main"))
+          const vw = await t.page.evaluate(
+            () => document.documentElement.clientWidth
+          )
+          t.near(a.band.left, 0, 0.5, `${width} 띠 왼쪽 = 화면 끝`)
+          t.near(a.band.right, vw, 0.5, `${width} 띠 오른쪽 = 화면 끝`)
+          bandShape(t, a, `${width}`)
+          t.eq(await t.overflow(), 0, `${width} 넘침`)
+        }
+      },
+  },
+}
+
 export default [
   siteFrame,
   adminFrame,
@@ -1007,6 +1335,8 @@ export default [
   detailPage,
   formPage,
   overviewPage,
+  heroInFrame,
+  bandInFrame,
   listDetailPage,
   documentPage,
   focusPage,

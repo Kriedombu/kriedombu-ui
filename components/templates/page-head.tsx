@@ -7,10 +7,12 @@
 import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
+import { BackButton } from "../button/BackButton.tsx"
 import { Button } from "../button/Button.tsx"
 import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { ButtonLink } from "../button/ButtonLink.tsx"
 import { domProps } from "../core/dom-props.ts"
+import { Container, type ContainerSize } from "../layout/Container.tsx"
 import { Menu } from "../overlay/Menu.tsx"
 import { Skeleton, SkeletonGroup } from "../status/Skeleton.tsx"
 import { StatusBadge, type IconType } from "../status/StatusBadge.tsx"
@@ -41,7 +43,7 @@ const toneOf = (a: AnyAction) =>
 const disabledOf = (a: AnyAction) =>
   "isDisabled" in a ? Boolean(a.isDisabled) : false
 
-function actionOf(
+export function actionOf(
   a: AnyAction,
   variant: "primary" | "outline",
   printIcon: boolean,
@@ -247,6 +249,70 @@ export function HeadSlot({
   )
 }
 
+/** 띠 머리(header.band — 결정 161 G4-1 · 5 · 7) — 틀 맨 위 화면 폭 띠(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 쪽 폭(Container)의 머리 줄.
+ *  column은 폼 한 열(560)의 자리 — 띠 안 머리도 본문 열과 같은 왼쪽 선. 숨은 제목이면 띠는 남기고(상태가 바뀌어도 띠 자리 그대로) 상위 링크만 보인다 */
+export function BandHead({
+  header,
+  actions,
+  width,
+  column,
+}: {
+  header: PageHeader
+  actions?: ReactNode
+  width: ContainerSize
+  column?: "start" | "center"
+}) {
+  const parent = header.parentLink ?? header.back
+  const head = header.isHidden ? (
+    <>
+      {parent && (
+        <div
+          className="kui-page-parent"
+          data-slot="page-parent"
+          data-print-hide=""
+        >
+          <BackButton variant="link" href={parent.href} label={parent.label} />
+        </div>
+      )}
+      <h1 className="kui-sr-only" data-slot="page-title">
+        {header.title}
+      </h1>
+    </>
+  ) : (
+    <HeadSlot header={header} actions={actions} />
+  )
+  return (
+    <div className="kui-page-band" data-slot="page-band">
+      <Container size={width}>
+        {column ? (
+          <div className="kui-form-column" data-align={column}>
+            {head}
+          </div>
+        ) : (
+          head
+        )}
+      </Container>
+    </div>
+  )
+}
+
+/** 띠 머리가 있으면 [띠 + 쪽] 두 형제(띠는 Container 밖 — 화면 폭), 없으면 쪽만 */
+export function Banded({
+  band,
+  children,
+}: {
+  band: ReactNode
+  children: ReactNode
+}) {
+  if (band == null) return children
+  return (
+    <>
+      {band}
+      {children}
+    </>
+  )
+}
+
 /** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 알림이 모두 false인 조각은 빈 자리 */
 function hasContent(node: ReactNode): boolean {
   return Children.toArray(node).some((x) =>
@@ -269,10 +335,13 @@ export function NoticeSlot({ notice }: { notice?: ReactNode }) {
 /** 불러오는 중이면 본문을 뼈대 묶음으로 — Polaris SkeletonPage 꼴(틀이 불러오는 중 꼴을 정함). 머리(header)가 없으면 제목 자리 뼈대(40%)를 본문 위에 */
 export function BodySlot({
   header,
+  titled = false,
   loading,
   children,
 }: {
   header?: PageHeader
+  /** 제목이 머리 밖(첫 화면 띠 hero)에 이미 있음 — 제목 자리 뼈대를 그리지 않는다 */
+  titled?: boolean
   loading?: PageHeadSlots["loading"]
   children: ReactNode
 }) {
@@ -280,7 +349,7 @@ export function BodySlot({
   return (
     <SkeletonGroup {...domProps(loading)} label={loading.label}>
       <div className="kui-page-body">
-        {header ? null : <Skeleton width="40%" />}
+        {header || titled ? null : <Skeleton width="40%" />}
         {children}
       </div>
     </SkeletonGroup>

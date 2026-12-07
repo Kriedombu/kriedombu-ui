@@ -62,6 +62,71 @@ export default function OverviewPageDemo() {
           <InfoPanel title="최근 주문" />
         </OverviewPage>
       </Section>
+      <Section
+        id="hero"
+        title="첫 화면 띠(hero) — 글 60 : 그림 40 · 그림은 띠 오른쪽 끝까지 · 띠 760 아래는 그림이 글 아래 16:9"
+        note="머리(header) 대신 틀 맨 위 화면 폭 띠(결정 161 G4) — 바탕 accent-soft · 위아래 64 · 제목 표시 단계(띠 1024 아래 35/40 · 위 60/60). 앱은 글 · 주소 · 그림 주소만"
+      >
+        <OverviewPage
+          data-testid="op-hero"
+          hero={{
+            "data-testid": "op-hero-band",
+            title: ["필요한 상품을 찾아", "바로 견적을 요청하세요"],
+            text: "상세 화면에서 수량과 배송지를 선택하면 지금 받을 수 있는지 먼저 알려 드립니다.",
+            primaryAction: {
+              label: "상품 보기",
+              href: "/parts/overview-page?at=items",
+            },
+            secondaryAction: {
+              label: "견적 요청",
+              href: "/parts/overview-page?at=quote",
+            },
+            media: { src: null, alt: "" },
+          }}
+        >
+          <InfoPanel title="새로 들어온 상품" testid="op-hero-panel" />
+        </OverviewPage>
+      </Section>
+      <Section
+        id="hero-text"
+        title="첫 화면 띠 · 그림 없음 — 글 칸은 그대로 60(긴 줄을 만들지 않음)"
+      >
+        <OverviewPage
+          data-testid="op-hero-text"
+          hero={{
+            "data-testid": "op-hero-text-band",
+            title: "설 연휴 배송 안내",
+            text: "2월 7일부터 2월 11일까지 들어온 주문은 2월 12일에 보냅니다.",
+            primaryAction: {
+              label: "공지 보기",
+              href: "/parts/overview-page?at=notice",
+            },
+          }}
+        >
+          <InfoPanel title="최근 주문" />
+        </OverviewPage>
+      </Section>
+      <Section
+        id="band"
+        title="띠 머리(header.band) — 머리 줄을 화면 폭 띠에 · 위아래 --sec · 머리는 본문과 같은 왼쪽 선"
+        note="상위 링크는 띠 안에서 둘레 글 색(--link가 accent-soft 위 4.39) · 밑줄 그대로"
+      >
+        <OverviewPage
+          data-testid="op-band"
+          header={{
+            title: "내 계정",
+            band: true,
+            parentLink: { href: "/parts/overview-page?at=home", label: "홈" },
+            description: "주문 · 배송지 · 알림 설정",
+          }}
+          primaryAction={{
+            label: "배송지 추가",
+            href: "/parts/overview-page?at=address",
+          }}
+        >
+          <InfoPanel title="최근 주문" testid="op-band-panel" />
+        </OverviewPage>
+      </Section>
       <Section id="full" title="폭 full(어드민 본문)">
         <OverviewPage
           data-testid="op-full"

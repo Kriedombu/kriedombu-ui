@@ -6,7 +6,14 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
-import { actionsOf, BodySlot, HeadSlot, NoticeSlot } from "./page-head.tsx"
+import {
+  actionsOf,
+  BandHead,
+  Banded,
+  BodySlot,
+  HeadSlot,
+  NoticeSlot,
+} from "./page-head.tsx"
 import type { PageHeadSlots, PageWidth } from "./types.ts"
 
 export type DetailPageProps = DomProps &
@@ -39,34 +46,38 @@ export function DetailPage({
       {children}
     </div>
   )
+  const actions = actionsOf({ primaryAction, secondaryActions })
+  // 띠 머리(header.band — 결정 161 G4)면 머리 줄은 틀 맨 위 화면 폭 띠 안으로
+  const band = header?.band ? (
+    <BandHead header={header} actions={actions} width={width} />
+  ) : null
   return (
-    <Container size={width}>
-      <div {...domProps(rest, "detail-page")} className="kui-page">
-        <HeadSlot
-          header={header}
-          actions={actionsOf({ primaryAction, secondaryActions })}
-        />
-        <NoticeSlot notice={notice} />
-        <BodySlot header={header} loading={loading}>
-          {aside == null ? (
-            main
-          ) : (
-            <Split
-              layout={asideWidth === "half" ? "half" : "aside"}
-              asideWidth={asideWidth === "half" ? undefined : asideWidth}
-            >
-              {main}
-              <div
-                className="kui-page-aside"
-                data-slot="page-aside"
-                data-width={asideWidth}
+    <Banded band={band}>
+      <Container size={width}>
+        <div {...domProps(rest, "detail-page")} className="kui-page">
+          {band == null && <HeadSlot header={header} actions={actions} />}
+          <NoticeSlot notice={notice} />
+          <BodySlot header={header} loading={loading}>
+            {aside == null ? (
+              main
+            ) : (
+              <Split
+                layout={asideWidth === "half" ? "half" : "aside"}
+                asideWidth={asideWidth === "half" ? undefined : asideWidth}
               >
-                {aside}
-              </div>
-            </Split>
-          )}
-        </BodySlot>
-      </div>
-    </Container>
+                {main}
+                <div
+                  className="kui-page-aside"
+                  data-slot="page-aside"
+                  data-width={asideWidth}
+                >
+                  {aside}
+                </div>
+              </Split>
+            )}
+          </BodySlot>
+        </div>
+      </Container>
+    </Banded>
   )
 }

@@ -7,6 +7,7 @@ import {
   ConfirmDialog,
   DetailPage,
   Panel,
+  Skeleton,
   type MenuAction,
 } from "kriedombu-ui"
 
@@ -226,6 +227,52 @@ export default function DetailPageDemo() {
           <Panel title="사진" headingLevel={2}>
             <p>사진 넘김 자리</p>
           </Panel>
+        </DetailPage>
+      </Section>
+      <Section
+        id="band"
+        title="띠 머리(header.band) — 상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동을 화면 폭 띠에(결정 161 G4)"
+        note="띠 위아래는 틀 값 --sec · 띠 안 머리는 본문과 같은 페이지 폭 · 같은 왼쪽 선. 아래 본문 · 옆칸은 그대로"
+      >
+        <DetailPage
+          data-testid="dp-band"
+          header={{
+            title: "겨울 담요 세트",
+            band: true,
+            parentLink: {
+              href: "/parts/detail-page?at=list",
+              label: "상품 목록",
+            },
+            badge: { tone: "success", label: "판매 중" },
+            description: "극세사 담요 두 장과 베개 덮개 한 쌍",
+            meta: "상품 번호 A-1024 · 2026-12-07 등록",
+          }}
+          secondaryActions={[{ print: true }]}
+          primaryAction={{ label: "견적 요청", onPress: () => {} }}
+          aside={<Summary />}
+        >
+          <InfoPanel title="상품 정보" testid="dp-band-info" />
+        </DetailPage>
+      </Section>
+      <Section
+        id="band-loading"
+        title="띠 머리 · 불러오는 중 — 제목은 숨은 h1, 띠 자리와 상위 링크는 그대로"
+      >
+        <DetailPage
+          data-testid="dp-band-loading"
+          header={{
+            title: "상품 상세",
+            isHidden: true,
+            band: true,
+            parentLink: {
+              href: "/parts/detail-page?at=list",
+              label: "상품 목록",
+            },
+          }}
+          loading={{ label: "상품 정보를 불러오는 중" }}
+          aside={<Skeleton shape="box" />}
+        >
+          <Skeleton lines={4} />
         </DetailPage>
       </Section>
       <Section id="one" title="옆칸 없음 — 한 열">

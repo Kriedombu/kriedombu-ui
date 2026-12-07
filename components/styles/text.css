@@ -144,6 +144,7 @@
 
   /* 표시 단계(결정 161 · 빈틈 G5) — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
      kui 칸 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 문턱마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
+     첫 화면 띠(OverviewPage hero — 결정 161 G4-9) 안의 .kui-display-hero는 띠 폭(칸 질의 kui-hero)으로 잰다 — 글 칸(kui)은 띠의 60%라 1024에 닿지 않는다.
      닫힌 꼴: 히어로 제목 · 배너 표지 글 = .kui-display-hero(8 → 9) · PageHead size="display" = .kui-display-head(7 → 8)만 쓴다.
      앱은 이 클래스 · --kui-display-*를 부르지 않는다(린트 no-raw-font-size · kriedombu-ui check 「다」 · 「사」). kui 칸 밖이면 내린 단계 그대로 */
   .kui-display-hero,
@@ -184,6 +185,13 @@
         var(--kui-space-3) - (var(--kui-display-8-lh) - var(--kui-display-8)) /
           2
       );
+    }
+  }
+  @container kui-hero (min-width: 1024px) {
+    .kui-display-hero {
+      font-size: var(--kui-display-9);
+      line-height: var(--kui-display-9-lh);
+      letter-spacing: var(--kui-display-9-ls);
     }
   }
 

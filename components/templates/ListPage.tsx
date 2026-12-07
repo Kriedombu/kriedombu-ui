@@ -6,7 +6,14 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
-import { actionsOf, BodySlot, HeadSlot, NoticeSlot } from "./page-head.tsx"
+import {
+  actionsOf,
+  BandHead,
+  Banded,
+  BodySlot,
+  HeadSlot,
+  NoticeSlot,
+} from "./page-head.tsx"
 import type { PageHeadSlots } from "./types.ts"
 
 export type ListPageProps = DomProps &
@@ -31,12 +38,14 @@ export function ListPage({
   children,
   ...rest
 }: ListPageProps) {
+  const actions = actionsOf({ primaryAction, secondaryActions })
+  // 띠 머리(header.band — 결정 161 G4)면 머리 줄은 틀 맨 위 화면 폭 띠 안으로(필터 칸 위 — 띠 아래에서 필터 칸 · 결과가 나뉨)
+  const band = header?.band ? (
+    <BandHead header={header} actions={actions} width={width} />
+  ) : null
   const body = (
     <>
-      <HeadSlot
-        header={header}
-        actions={actionsOf({ primaryAction, secondaryActions })}
-      />
+      {band == null && <HeadSlot header={header} actions={actions} />}
       <NoticeSlot notice={notice} />
       <BodySlot header={header} loading={loading}>
         <div className="kui-page-main" data-slot="page-main">
@@ -46,30 +55,32 @@ export function ListPage({
     </>
   )
   return (
-    <Container size={width}>
-      <div
-        {...domProps(rest, "list-page")}
-        className="kui-page"
-        data-filter={filter ? "" : undefined}
-      >
-        {filter ? (
-          <Split layout="filter">
-            <aside
-              {...domProps(filter, "list-filter")}
-              aria-label={filter.label}
-              className="kui-list-filter"
-            >
-              {filter.children}
-            </aside>
-            <div className="kui-page-body" data-slot="page-body">
-              {body}
-            </div>
-          </Split>
-        ) : (
-          body
-        )}
-      </div>
-    </Container>
+    <Banded band={band}>
+      <Container size={width}>
+        <div
+          {...domProps(rest, "list-page")}
+          className="kui-page"
+          data-filter={filter ? "" : undefined}
+        >
+          {filter ? (
+            <Split layout="filter">
+              <aside
+                {...domProps(filter, "list-filter")}
+                aria-label={filter.label}
+                className="kui-list-filter"
+              >
+                {filter.children}
+              </aside>
+              <div className="kui-page-body" data-slot="page-body">
+                {body}
+              </div>
+            </Split>
+          ) : (
+            body
+          )}
+        </div>
+      </Container>
+    </Banded>
   )
 }
 

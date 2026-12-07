@@ -8,7 +8,14 @@ import type { ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Container } from "../layout/Container.tsx"
 import { Split } from "../layout/Grid.tsx"
-import { actionsOf, BodySlot, HeadSlot, NoticeSlot } from "./page-head.tsx"
+import {
+  actionsOf,
+  BandHead,
+  Banded,
+  BodySlot,
+  HeadSlot,
+  NoticeSlot,
+} from "./page-head.tsx"
 import type { PageHeadSlots, PageWidth } from "./types.ts"
 
 export type FormPageProps = DomProps &
@@ -59,38 +66,48 @@ export function FormPage({
         {aside}
       </div>
     )
+  // 띠 머리(header.band — 결정 161 G4)면 머리 줄은 틀 맨 위 화면 폭 띠 안으로. 한 열이면 띠 안 머리도 같은 열(560 · start | center), 행동은 그대로 맨 아래
+  const band = !header?.band ? null : layout === "one" ? (
+    <BandHead header={header} width={width} column={align} />
+  ) : (
+    <BandHead header={header} actions={actions} width={width} />
+  )
   if (layout === "one")
     return (
-      <Container size={width}>
-        <div {...domProps(rest, "form-page")} className="kui-page">
-          <div className="kui-form-column" data-align={align}>
-            <HeadSlot header={header} />
-            <NoticeSlot notice={notice} />
-            <BodySlot header={header} loading={loading}>
-              {main}
-              {side}
-            </BodySlot>
-            {actions}
+      <Banded band={band}>
+        <Container size={width}>
+          <div {...domProps(rest, "form-page")} className="kui-page">
+            <div className="kui-form-column" data-align={align}>
+              {band == null && <HeadSlot header={header} />}
+              <NoticeSlot notice={notice} />
+              <BodySlot header={header} loading={loading}>
+                {main}
+                {side}
+              </BodySlot>
+              {actions}
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </Banded>
     )
   return (
-    <Container size={width}>
-      <div {...domProps(rest, "form-page")} className="kui-page">
-        <HeadSlot header={header} actions={actions} />
-        <NoticeSlot notice={notice} />
-        <BodySlot header={header} loading={loading}>
-          {side ? (
-            <Split layout="aside" asideWidth={320}>
-              {main}
-              {side}
-            </Split>
-          ) : (
-            main
-          )}
-        </BodySlot>
-      </div>
-    </Container>
+    <Banded band={band}>
+      <Container size={width}>
+        <div {...domProps(rest, "form-page")} className="kui-page">
+          {band == null && <HeadSlot header={header} actions={actions} />}
+          <NoticeSlot notice={notice} />
+          <BodySlot header={header} loading={loading}>
+            {side ? (
+              <Split layout="aside" asideWidth={320}>
+                {main}
+                {side}
+              </Split>
+            ) : (
+              main
+            )}
+          </BodySlot>
+        </div>
+      </Container>
+    </Banded>
   )
 }
