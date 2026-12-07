@@ -1364,6 +1364,50 @@ const detailPage = {
         "옆칸 없음"
       )
     },
+    "detail-page 옆칸 머리(headerAt aside · 결정 162 G16-1 · 2) — 1280 제목 h1은 옆칸 맨 위 하나(두 칸 위 머리 줄 없음 · 사진 옆) · 360 한 열은 사진 → 제목 → 구매 칸 · 넘침 0":
+      async (t) => {
+        const at = () =>
+          t.page.locator('[data-testid="dp-aside-head"]').evaluate((p) => {
+            const R = (e) => e.getBoundingClientRect()
+            const aside = p.querySelector('[data-slot="page-aside"]')
+            const h1 = p.querySelector("h1")
+            return {
+              h1s: p.querySelectorAll("h1").length,
+              inAside: aside.contains(h1),
+              first: aside.firstElementChild?.getAttribute("data-slot"),
+              topHead: [...p.children].some(
+                (e) => e.getAttribute("data-slot") === "page-head"
+              ),
+              title: R(h1),
+              aside: R(aside),
+              photo: R(p.querySelector('[data-testid="dp-ah-photo"]')),
+              buy: R(p.querySelector('[data-testid="dp-ah-buy"]')),
+              afterPhoto: Boolean(
+                p
+                  .querySelector('[data-testid="dp-ah-photo"]')
+                  .compareDocumentPosition(h1) &
+                Node.DOCUMENT_POSITION_FOLLOWING
+              ),
+            }
+          })
+        await t.page.setViewportSize({ width: 1280, height: 900 })
+        await t.open()
+        const w = await at()
+        t.eq(w.h1s, 1, "h1 하나")
+        t.ok(w.inAside, "제목은 옆칸 안")
+        t.eq(w.first, "page-head", "옆칸 맨 위 = 머리(83 PageHead)")
+        t.ok(!w.topHead, "두 칸 위 머리 줄 없음")
+        t.near(w.title.top, w.aside.top, 0.5, "제목 위 = 옆칸 위")
+        t.near(w.title.top, w.photo.top, 0.5, "사진 옆(같은 위)")
+        t.ok(w.buy.top >= w.title.bottom - 0.5, "구매 칸은 제목 아래")
+        t.ok(w.afterPhoto, "DOM 순서 사진 → 제목(읽는 순서)")
+        await t.page.setViewportSize({ width: 360, height: 800 })
+        await t.open()
+        const n = await at()
+        t.ok(n.title.top >= n.photo.bottom - 0.5, "360 사진 → 제목(G16-2 나)")
+        t.ok(n.buy.top >= n.title.bottom - 0.5, "360 제목 → 구매 칸")
+        t.eq(await t.overflow(), 0, "360 넘침")
+      },
     "detail-page 옆칸 따라옴(asideSticky · 결정 161 G7-2 · 3 · UC-54-02) — 1280 두 열에서 내리면 옆칸이 자리째 머리글 아래 --sec(촘촘 24 · 보통 32 · 넉넉 40)에 붙음 · 머리글이 얇아지면 따라감 · 판에는 따라옴 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })

@@ -5,6 +5,7 @@
 // 결정 161 G7: 옆칸 따라옴은 틀의 켜고 끄기 하나(asideSticky — 상세 · 두 열 폼) · 한 열 폼은 받지 않음 · 판의 따라옴(SummaryPanel isSticky)은 걷음
 // 결정 161 G1: 셸 머리글 · 바닥글 자리는 닫힌 꼴 — 검색 · 주요 행동 · 계정 · 위 띠 · 바닥글 열은 자료만(요소 · 폭 · 꼴 · 문턱 숫자는 받지 않음) · 계정 항목은 링크와 누름 둘 중 하나
 // 결정 162 G15: 가운데 한 장(FocusPage)은 틀이 판 · 제목을 그림 — header(제목 · 설명 · 숨김만)를 주면 판까지 · 로고 줄 top · 알림 notice · 상태 · 띠 · 상위 링크 · 머리 행동은 받지 않음
+// 결정 162 G16: 상세 머리 자리는 열거형 headerAt(top · aside) — aside면 같은 header 자료를 옆칸 맨 위에 · 옆칸 필수 · 머리 행동 · 띠 · 상위 링크는 받지 않음
 // 결정 161 G2: 어드민 사용자 메뉴도 자료(user.items — 웹 계정과 같은 형 · 요소 · 위험 글은 받지 않음) · 접힘은 평평한 셋(객체 · 쿠키 이름은 받지 않음) · current 통과 · 아래 자리 노드(footer)는 없음
 import { MailPlus, Plus, UserCog } from "lucide-react"
 import {
@@ -334,6 +335,53 @@ export const cases = [
   </DetailPage>,
   // @ts-expect-error 판의 따라옴(isSticky)은 걷음 — 따라오는 길은 틀 asideSticky 하나(G7-8)
   <SummaryPanel key="39" title="결제 금액" isSticky />,
+
+  // 옆칸 머리(결정 162 G16) — 같은 header 자료 · 상태 · 번호 · 따라옴과 함께
+  <DetailPage
+    key="ok-g16"
+    headerAt="aside"
+    header={{
+      title: "스테인리스 작업대",
+      description: "1200 × 600",
+      badge: { tone: "info", label: "새 상품" },
+    }}
+    aside={<i />}
+    asideWidth="half"
+    asideSticky
+    notice={<i />}
+  >
+    x
+  </DetailPage>,
+  <DetailPage key="ok-g16-top" headerAt="top" header={{ title: "t" }}>
+    x
+  </DetailPage>,
+  // @ts-expect-error 옆칸 머리면 머리 행동을 받지 않음 — 구매 단추는 옆칸 내용(G16-3)
+  <DetailPage
+    key="g16-1"
+    headerAt="aside"
+    header={{ title: "t" }}
+    aside={<i />}
+    primaryAction={ok[0]}
+  >
+    x
+  </DetailPage>,
+  // @ts-expect-error 띠 머리 · 상위 링크는 머리가 위일 때만
+  <DetailPage
+    key="g16-2"
+    headerAt="aside"
+    header={{ title: "t", band: true }}
+    aside={<i />}
+  >
+    x
+  </DetailPage>,
+  // @ts-expect-error 옆칸 머리는 옆칸이 있어야 함
+  <DetailPage key="g16-3" headerAt="aside" header={{ title: "t" }}>
+    x
+  </DetailPage>,
+  // @ts-expect-error 머리 자리는 열거형(top · aside)만
+  <DetailPage key="g16-4" headerAt="side" header={{ title: "t" }} aside={<i />}>
+    x
+  </DetailPage>,
 
   // 가운데 한 장 머리(결정 162 G15) — 제목 · 설명 · 숨김 · 로고 줄 · 판 밖 알림
   <FocusPage

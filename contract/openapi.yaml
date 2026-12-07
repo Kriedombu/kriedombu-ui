@@ -335,6 +335,7 @@ x-kui:
         - "DateTextOptions"
         - "DateTextStyle"
         - "Density"
+        - "DetailAsideHeader"
         - "DetailItem"
         - "DetailListProps"
         - "DetailPageProps"
@@ -1742,19 +1743,21 @@ x-kui:
       entry: "."
       source: "components/templates/DetailPage.tsx"
       props: "DetailPageProps"
+      variants: "headerAt=top · headerAt=aside"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        header: { type: "PageHeader", required: false }
-        primaryAction: { type: "PageAction", required: false }
-        secondaryActions: { type: "readonly SecondaryAction[]", required: false }
-        notice: { type: "ReactNode", required: false }
-        loading: { type: "DomProps & { label: string }", required: false }
         width: { type: "PageWidth", required: false, default: "\"page\"" }
         aside: { type: "ReactNode", required: false }
         asideWidth: { type: "256 | 320 | \"half\"", required: false, default: "320" }
         asideSticky: { type: "boolean", required: false, default: "false" }
         children: { type: "ReactNode", required: true }
+        header: { type: "PageHeader | DetailAsideHeader", required: false }
+        primaryAction: { type: "PageAction", required: false, only: "headerAt=top" }
+        secondaryActions: { type: "readonly SecondaryAction[]", required: false, only: "headerAt=top" }
+        notice: { type: "ReactNode", required: false }
+        loading: { type: "DomProps & { label: string }", required: false }
+        headerAt: { type: "\"top\" | \"aside\"", required: false, default: "\"top\"" }
     DetailRow:
       entry: "."
       source: "components/table/DetailList.tsx"

@@ -104,22 +104,17 @@ export function ProductView({
     large: null,
     small: null,
   }))
-  // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆). 구매 칸 폭(최대 448)은 틀이 정한다.
+  // 반반 상세 — 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆 · 틀 headerAt="aside" — 결정 162 G16). 구매 칸 폭(최대 448)은 틀이 정한다.
   // 구매 칸도 내릴 때 따라옴(asideSticky — 결정 161 G7-5 · 부모 760부터 · 칸이 화면보다 길면 틀이 풂)
   return (
     <DetailPage
       data-testid="detail"
+      headerAt="aside"
+      header={{ title: p.name, description: p.spec }}
       asideWidth="half"
       asideSticky
       aside={
         <>
-          {/* kui-allow no-page-skeleton: 제목은 구매 칸 맨 위(70 화면3 판정 — 사진 옆) — DetailPage 머리(header.title)는 두 칸 위에 서서 그 자리가 틀에 없음(빈틈 — 결정 161 ④ 보고) */}
-          <h1 className="m-0 text-(length:--kui-t) leading-(--kui-t-lh) font-bold [overflow-wrap:anywhere]">
-            {p.name}
-          </h1>
-          <p className="m-0 text-(length:--kui-x) leading-(--kui-x-lh) [overflow-wrap:anywhere] text-(--muted)">
-            {p.spec}
-          </p>
           <Price
             size="lg"
             label={c.priceLabel}

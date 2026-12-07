@@ -259,6 +259,26 @@ export default function DetailPageDemo() {
         </DetailPage>
       </Section>
       <Section
+        id="aside-head"
+        title="옆칸 머리(headerAt aside) — 제목은 옆칸 맨 위(사진 옆 · 결정 162 G16) · 한 열이면 사진 → 제목 → 구매 칸"
+        note="같은 header 자료를 옆칸 맨 위 PageHead로 — 옆칸 머리면 머리 행동을 받지 않음(구매 버튼은 옆칸 내용)"
+      >
+        <DetailPage
+          data-testid="dp-aside-head"
+          headerAt="aside"
+          header={{
+            title: "스테인리스 작업대 1200",
+            description: "1200 × 600 × 800 mm · 스테인리스 304",
+          }}
+          asideWidth="half"
+          aside={<InfoPanel title="구매" testid="dp-ah-buy" />}
+        >
+          <Panel title="사진" headingLevel={2} data-testid="dp-ah-photo">
+            <p>사진 넘김 자리</p>
+          </Panel>
+        </DetailPage>
+      </Section>
+      <Section
         id="band"
         title="띠 머리(header.band) — 상위 링크 · 제목 · 상태 · 설명 · 번호 · 행동을 화면 폭 띠에(결정 161 G4)"
         note="띠 위아래는 틀 값 --sec · 띠 안 머리는 본문과 같은 페이지 폭 · 같은 왼쪽 선. 아래 본문 · 옆칸은 그대로"

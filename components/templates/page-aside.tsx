@@ -15,10 +15,17 @@ export type PageAsideProps = {
   sticky?: boolean
   /** 상세 옆칸 폭(data-width — half면 최대 448) */
   width?: 256 | 320 | "half"
+  /** 옆칸 맨 위 머리(DetailPage headerAt "aside" — 결정 162 G16) — 옆칸 자리 안이라 함께 따라오고 길이 재기에도 듦 */
+  head?: ReactNode
   children: ReactNode
 }
 
-export function PageAside({ sticky = false, width, children }: PageAsideProps) {
+export function PageAside({
+  sticky = false,
+  width,
+  head,
+  children,
+}: PageAsideProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [tall, setTall] = useState(false)
   useEffect(() => {
@@ -51,6 +58,7 @@ export function PageAside({ sticky = false, width, children }: PageAsideProps) {
       data-width={width}
       data-follow={sticky ? (tall ? "tall" : "on") : undefined}
     >
+      {head}
       {children}
     </div>
   )

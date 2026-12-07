@@ -3,7 +3,11 @@ export {
   type AdminFrameProps,
   type AdminFrameUser,
 } from "./AdminFrame.tsx"
-export { DetailPage, type DetailPageProps } from "./DetailPage.tsx"
+export {
+  DetailPage,
+  type DetailAsideHeader,
+  type DetailPageProps,
+} from "./DetailPage.tsx"
 export { DocumentPage, type DocumentPageProps } from "./DocumentPage.tsx"
 export {
   FocusPage,

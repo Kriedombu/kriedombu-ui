@@ -164,7 +164,12 @@ import { ListPage } from "kriedombu-ui"
       {
         name: "header",
         of: "DetailPage",
-        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음) · band: true면 머리 줄(행동 포함)을 화면 폭 띠에(바탕 · 위아래 여백은 틀이 정함)",
+        note: "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 틀이 끊음) · band: true면 머리 줄(행동 포함)을 화면 폭 띠에(바탕 · 위아래 여백은 틀이 정함). 머리 아래 알림은 notice",
+      },
+      {
+        name: "headerAt",
+        of: "DetailPage",
+        note: 'top(기본 · 두 칸 위 전체 폭) · "aside"면 같은 header를 옆칸 맨 위 머리로(상품 상세 — 제목이 사진 옆 · 한 열이면 사진 → 제목 → 구매 칸). aside면 머리 행동 · 띠 · 상위 링크를 받지 않음 — 구매 버튼은 옆칸 내용',
       },
       {
         name: "secondaryActions",
@@ -181,7 +186,6 @@ import { ListPage } from "kriedombu-ui"
         of: "DetailPage",
         note: "내릴 때 옆칸이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 옆칸이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 옆칸 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 걷음)",
       },
-      { name: "notice", of: "DetailPage", note: "머리 아래 알림 자리(Alert)" },
     ],
     code: `import { DetailPage } from "kriedombu-ui"
 
@@ -197,6 +201,15 @@ import { ListPage } from "kriedombu-ui"
   asideSticky
 >
   {sections}
+</DetailPage>
+
+<DetailPage
+  headerAt="aside"
+  header={{ title: product.name, description: product.spec }}
+  asideWidth="half"
+  aside={buyPanel}
+>
+  {gallery}
 </DetailPage>`,
   },
   "form-page": {
