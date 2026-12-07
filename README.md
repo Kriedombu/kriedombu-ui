@@ -103,6 +103,8 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 간격은 부모가 쥡니다 — 컴포넌트는 바깥 여백(margin)을 내지 않으므로 형제 사이는 배치 컴포넌트(Stack · Row · Columns)의 `gap`(none · tight · item · card · section)으로만 주고, 좁아질 때 접는 것은 `collapseBelow`(부모 너비 임계값)로 정합니다. 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다. 표면 안에 놓인 판 · 알림은 스스로 평평해집니다(테두리 · 그림자 없음).
 
+판(`Panel`)은 내용 폭에 맞추는 감쌈(`self-start` · `items-start` · `w-fit` · `inline-block`) 안에 두지 않습니다 — 뿌리가 크기 봉쇄 컨테이너(`container-type: inline-size`)라 제 내용으로 폭을 정하지 않아 폭이 0이 되고 글이 한 자씩 세로로 섭니다. 감쌈을 늘이거나(`w-full` · 늘임) Row · Split의 칸에 둡니다. 부모 너비로 접는 다른 컴포넌트(DetailList · 표 · List · 폼 · 카드 그리드 · Banner · Disclosure · FilterBar · Stepper · Pagination 등 — 뿌리가 같은 컨테이너)도 같습니다. render는 이것을 「크기 0인 칸」으로 잡습니다.
+
 상품 카드의 꼴과 그림 비율도 카드 그리드가 쥡니다 — `CardGrid cardVariant`(flush · inset) · `photoRatio`(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 하나를 고르면 안의 `ProductCard`가 모두 따릅니다. 카드에는 적지 않고, 그리드 밖 카드만 `ratio`를 적습니다. 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고). `photo.ratio`는 `ratio`로 옮겼습니다(v0.6에서 걷음).
 
 #### 템플릿 선택
@@ -200,7 +202,7 @@ export default config
 
 ### 13. 조립 검사 · 렌더 검사 — kriedombu-ui check · render
 
-check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · 크기 0인 그림 틀 없음(Photo의 폭 · 높이가 1px 아래) · 잘린 글 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄 — 스크롤 칸 · 말줄임 · 줄 제한 안의 접힘은 뺌) · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
+check는 앱 폴더(기본 app · src · components · lib · hooks)에서 컴포넌트 덮기(컴포넌트에 넘긴 className · style · HeroUI 클래스 · data-slot 선택자)와 `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`처럼 뿌리에만 적은 CSS 규칙 — 같은 목록에 스코프 꼴이 없고, 같은 파일에 같은 값의 스코프 꼴 규칙도 없으면 · 9의 root로 만들면 됨)를 찾고, 탈출 장부와 Pretendard 판(요구 1.3.9)을 보입니다. render는 띄운 앱의 주소마다 그려진 페이지를 잽니다 — 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · 한 화면의 상품 사진 비율 한 가지(세로 상품 카드 — 기초 5) · 크기 0인 그림 틀 없음(Photo의 폭 · 높이가 1px 아래) · 크기 0인 칸 없음(크기 봉쇄 컨테이너 — Panel 등 — 의 내용 폭이 1px 아래 · 6 참고) · 잘린 글 없음(잘라 내는 상자에 걸쳐 일부만 보이는 줄 — 스크롤 칸 · 말줄임 · 줄 제한 안의 접힘은 뺌 · transform은 자르는 상자의 좌표계에서 잼 — 기운 표지 안 글은 잘림이 아님) · Pretendard를 불러왔고 body의 첫 글꼴인가. 앱의 playwright로 엽니다. 둘 다 걸리면 1입니다. 로그인 뒤 화면은 --setup에 준비 모듈(앱 폴더 기준 경로 · export default async (page, { baseURL }) => …)을 줍니다 — 재기 전에 한 번 부르고, 같은 브라우저 문맥이라 로그인 쿠키가 이어집니다. 준비가 없거나 실패하면 재지 못함으로 1입니다.
 
 ```bash
 npx kriedombu-ui check

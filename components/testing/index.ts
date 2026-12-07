@@ -13,13 +13,22 @@
 //      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5 · 결정 161 ④). 형은 격자 하나 = 비율 하나(G10 CardGrid photoRatio)까지만 지킨다 —
 //      격자가 둘이거나 격자 밖 카드(ratio)가 섞이면 여기서 잰다. 가로 꼴(줄 썸네일)은 그림 틀을 비율로 고르지 않아 셈하지 않는다
 //   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 틀(Photo 뿌리 data-slot="photo" · 사진 관리 칸 data-photo)의 폭 또는 높이가 1px 아래(빈틈 F9 ·
-//      웹 d-l1 상세: 세로 flex 판 안 `mx-auto max-w-36` 감쌈이 교차축 auto 여백이라 내용 폭 0으로 줄고, 제 폭이 없는 비율 틀이 0×0 → 빈 막대)
+//      웹 d-l1 상세: 세로 flex 판 안 `mx-auto max-w-36` 감쌈이 교차축 auto 여백이라 내용 폭 0으로 줄고, 제 폭이 없는 비율 틀이 0×0 → 빈 막대) ·
+//      크기 0인 칸 — 보이는 크기 봉쇄 칸(계산된 container-type이 inline-size · size — Panel 등 부품 뿌리)에 글이나 자식이 있는데 내용 상자 폭(size면
+//      높이도)이 1px 아래(빈틈 F15 · 웹 d-l3 신청 칸: 크기 봉쇄는 제 내용으로 폭을 정하지 않아 — CSS Containment 3 「size containment」 — 내용 폭
+//      감쌈(self-start · items-start · w-fit) 안에서 여백만 남고 글이 한 자씩 세로로 섬). 그림 틀 · 이미 걸린 칸 안쪽은 다시 세지 않는다
 //   ⑩ 잘린 글 — 글이 보이다 만다: 글 줄이 잘라 내는(overflow hidden · clip) 조상 상자에 걸쳐 일부만 보이면 위반(빈틈 F13 · 웹 /kit/placeholder 16:9
 //      표지 글이 그림 틀 밖으로 나가 줄 중간이 잘림). 줄의 세로 끝은 줄 높이(line-height)로 잰다(글자 상자가 줄 높이보다 큰 만큼은 잘림이 아님) ·
 //      문턱 1px. 스크롤 칸(overflow auto · scroll — 그 축은 내려 보면 보임) · position: fixed 바깥 · 화면 읽기 전용 숨김(clip · clip-path · 1px 상자)은
 //      재지 않는다. 말줄임(text-overflow: ellipsis · -webkit-line-clamp)으로 접힌 요소는 그 상자 안의 접힘이라 그 요소의 내용 상자를 조상에 대고 잰다.
 //      줄이 모두 가려진 것(넘김 칸 밖 장 · 닫힌 접힘)은 보이지 않는 것으로 셈하지 않는다 — 주 동작 ②의 clippedOut과 같은 판단(Playwright 공개 자료에
 //      「잘린 글」 단언이 없어 직접 만듦 — Range.getClientRects로 줄 상자를 잼)
+// transform(빈틈 F14) — transform은 레이아웃을 바꾸지 않고 그림만 옮긴다(CSS Transforms 1 §3 「does not affect the flow」). getBoundingClientRect ·
+//   Range.getClientRects는 조상의 transform을 얹은 화면 좌표(기울면 축 맞춘 큰 상자)이고 offset* 계열은 transform을 뺀 레이아웃 값이다(CSSOM View).
+//   그래서 잴 동안 쪽의 transform(transform · translate · rotate · scale)을 모두 끄고(인라인 !important · transition none — 끝나면 그대로 되돌림)
+//   상자 좌표를 레이아웃 좌표로 잰다: 크기(①의 알약 · ⑨)는 그대로, 잘라 냄(② 잘린 단추 · ⑩)은 자르는 상자의 좌표계에서 — 글(단추)과 자르는 상자
+//   사이(자르는 상자는 빼고)의 transform만 행렬로 다시 얹는다(CSS Transforms 2 §6 순서 — origin → translate → rotate → scale → transform → −origin).
+//   자르는 상자 자신이나 그 위의 transform은 글과 상자를 함께 옮기므로 잘림을 바꾸지 않는다 — 기운 표지 안 글은 통과, 기운 상자 안 진짜 넘친 글은 위반
 // 표면 · 자리 이름 · 자리 규칙은 린트 · 조립 측정기 · 부품 매니페스트와 같은 자료(components/lint/assembly-fields.ts → assembly.ts · kui-names.json)
 import { CONTROL_TAGS, NESTING_ALLOWED, NOT_SURFACE } from "../lint/assembly.ts"
 import { KUI_PLACEMENT, KUI_SURFACES } from "../lint/data.ts"
@@ -60,6 +69,8 @@ export type RenderReport = {
   photoRatios: Record<string, number>
   /** 보이는데 크기가 0인 그림 틀 「자리 이름 폭×높이」 */
   zeroPhotos: string[]
+  /** 보이는데 내용 폭(size 봉쇄면 높이도)이 0인 크기 봉쇄 칸 「자리 이름 — 내용 폭 n」(빈틈 F15) */
+  zeroBoxes: string[]
   /** 잘린 글 「“글 앞머리” 요소 — 잘린 쪽」 */
   clippedText: string[]
 }
@@ -79,474 +90,702 @@ type Arg = {
 
 // 브라우저에서 도는 몸 — 바깥 이름을 부르지 않는다(Playwright가 글로 옮겨 보냄)
 async function inPage(arg: Arg): Promise<RenderReport> {
+  // 글꼴은 먼저 기다린다 — 아래 잼은 transform을 끈 채 기다림 없이 한 번에 돈다(끈 모습이 그려질 틈이 없게)
+  if (arg.font !== false) await document.fonts.ready
   const slotSurface = new Set(Object.values(arg.surfaces))
   const px = (v: string) => parseFloat(v) || 0
-  const shown = (el: Element) =>
-    el.getClientRects().length > 0 &&
-    getComputedStyle(el).visibility !== "hidden"
-  /** 상자를 그리는가 — 보이는 테두리 · 그림자 · 배경 중 하나. 표면 이름의 부품이라도 상자를 그리지 않는 감싸개(filter-panel · list-panel ·
-   *  choice-card 묶음 · stat-tiles 격자)는 표면이 아니다 — 상자는 안쪽 칸이 그린다(샘플 화면 대조 2026-12-03) */
-  const drawsBox = (cs: CSSStyleDeclaration) =>
-    (["top", "right", "bottom", "left"] as const).some(
-      (s) =>
-        px(cs.getPropertyValue(`border-${s}-width`)) > 0 &&
-        cs.getPropertyValue(`border-${s}-style`) !== "none"
-    ) ||
-    cs.boxShadow !== "none" ||
-    !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor)
-  const kuiSurface = (el: Element) => {
-    const slot = el.getAttribute("data-slot")
-    if (!slot || !slotSurface.has(slot)) return false
-    const not = arg.notSurface[slot]
-    if (
-      not &&
-      Object.entries(not).every(([k, v]) => el.getAttribute(`data-${k}`) === v)
-    )
-      return false
-    return drawsBox(getComputedStyle(el))
+
+  // ── transform 끄기(빈틈 F14 — 머리 주석) ──
+  type Tf = { m: DOMMatrix; ox: number; oy: number; style: string | null }
+  const tfs = new Map<HTMLElement | SVGElement, Tf>()
+  /** 괄호 밖 빈칸으로 나눔 — 계산 값 「calc(-50% + 4px) 0px」 */
+  const words = (v: string) => {
+    const out: string[] = []
+    let depth = 0
+    let cur = ""
+    for (const ch of v.trim()) {
+      if (ch === "(") depth++
+      if (ch === ")") depth--
+      if (ch === " " && !depth) {
+        if (cur) out.push(cur)
+        cur = ""
+      } else cur += ch
+    }
+    if (cur) out.push(cur)
+    return out
   }
-  const CONTROL_ROLES =
-    "[role=button],[role=switch],[role=checkbox],[role=radio],[role=tab],[role=option],[role=combobox],[role=slider],[role=textbox],[role=spinbutton]"
-  /** 손 카드 · 알약 — 자리 이름이 없는 요소가 둥근 모서리 + (테두리 또는 그림자) + 안쪽 여백. 표면이 아닌 kui 부품 안쪽은 부품의 것이라 뺀다 */
-  const handSurface = (el: Element): "카드" | "알약" | null => {
-    if (el.hasAttribute("data-slot")) return null
-    if (arg.controls.includes(el.localName) || el.matches(CONTROL_ROLES))
-      return null
+  const AXIS: Record<string, string> = { x: "X", y: "Y", z: "Z" }
+  for (const el of [
+    document.documentElement,
+    document.body,
+    ...document.body.querySelectorAll("*"),
+  ]) {
+    // svg 안쪽 도형은 재지 않는다(⑩도 svg 글을 건너뜀)
+    if (!(el instanceof HTMLElement) && el.localName !== "svg") continue
     const cs = getComputedStyle(el)
-    const r = px(cs.borderTopLeftRadius)
-    if (!r) return null
-    const pad =
-      px(cs.paddingTop) +
-        px(cs.paddingRight) +
-        px(cs.paddingBottom) +
-        px(cs.paddingLeft) >
-      0
-    const border =
+    if (
+      cs.transform === "none" &&
+      cs.translate === "none" &&
+      cs.rotate === "none" &&
+      cs.scale === "none"
+    )
+      continue
+    // 계산 값의 퍼센트(translate: -50%)는 transform 함수로 옮겨 적으면 브라우저가 상자에 대어 행렬로 푼다
+    const list: string[] = []
+    const t = cs.translate === "none" ? [] : words(cs.translate)
+    if (t.length) list.push(`translate3d(${[...t, "0px", "0px"].slice(0, 3)})`)
+    const r = cs.rotate === "none" ? [] : words(cs.rotate)
+    if (r.length === 1) list.push(`rotate(${r[0]})`)
+    else if (r.length === 2) list.push(`rotate${AXIS[r[0]] ?? "Z"}(${r[1]})`)
+    else if (r.length === 4) list.push(`rotate3d(${r})`)
+    const s = cs.scale === "none" ? [] : words(cs.scale)
+    if (s.length)
+      list.push(
+        `scale3d(${[...s, s.length === 1 ? s[0] : "1", "1"].slice(0, 3)})`
+      )
+    if (cs.transform !== "none") list.push(cs.transform)
+    const o = words(cs.transformOrigin)
+    const e = el as HTMLElement | SVGElement
+    tfs.set(e, {
+      m: new DOMMatrix(),
+      ox: px(o[0] ?? ""),
+      oy: px(o[1] ?? ""),
+      style: e.getAttribute("style"),
+    })
+    e.style.setProperty("transition", "none", "important")
+    for (const k of ["translate", "rotate", "scale"])
+      e.style.setProperty(k, "none", "important")
+    e.style.setProperty("transform", list.join(" ") || "none", "important")
+  }
+  for (const [e, t] of tfs) {
+    const m = getComputedStyle(e).transform
+    t.m = new DOMMatrix(m === "none" ? undefined : m)
+  }
+  for (const e of tfs.keys())
+    e.style.setProperty("transform", "none", "important")
+  /** 되돌림 — transform을 먼저 원래대로(transition은 none인 채 스타일을 다시 셈 → 옮김 효과 없음) 뒤 인라인 스타일을 그대로 */
+  const restore = () => {
+    for (const [e, t] of tfs) {
+      if (t.style === null) e.removeAttribute("style")
+      else e.setAttribute("style", t.style)
+      e.style.setProperty("transition", "none", "important")
+    }
+    for (const e of tfs.keys()) void getComputedStyle(e).transform
+    for (const [e, t] of tfs)
+      if (t.style === null) e.removeAttribute("style")
+      else e.setAttribute("style", t.style)
+  }
+  /** 요소와 조상 가운데 transform이 있던 것 — 안쪽부터 */
+  const tchain = (el: Element) => {
+    const out: Element[] = []
+    for (let x: Element | null = el; x; x = x.parentElement)
+      if (tfs.has(x as HTMLElement)) out.push(x)
+    return out
+  }
+  /** 레이아웃 상자를 자르는 상자 frame의 좌표계로 — 둘 사이(frame은 빼고)의 transform을 안쪽부터 얹은 네 모서리의 축 맞춘 상자.
+   *  네 모서리가 모두 frame 안이면 기운 상자도 안이다(볼록) — 넘침 판정은 그대로 맞다 */
+  const toFrame = <B extends { l: number; t: number; r: number; b: number }>(
+    box: B,
+    chain: Element[],
+    frame: Element
+  ): B => {
+    const on = chain.filter((x) => x !== frame && frame.contains(x))
+    if (!on.length) return box
+    const pts = [
+      [box.l, box.t],
+      [box.r, box.t],
+      [box.l, box.b],
+      [box.r, box.b],
+    ].map(([x0, y0]) => {
+      let [x, y] = [x0, y0]
+      for (const el of on) {
+        const t = tfs.get(el as HTMLElement)!
+        const a = el.getBoundingClientRect()
+        const [cx, cy] = [a.left + t.ox, a.top + t.oy]
+        const q = t.m.transformPoint(new DOMPoint(x - cx, y - cy))
+        ;[x, y] = [cx + q.x / (q.w || 1), cy + q.y / (q.w || 1)]
+      }
+      return [x, y]
+    })
+    const xs = pts.map((p) => p[0])
+    const ys = pts.map((p) => p[1])
+    return {
+      ...box,
+      l: Math.min(...xs),
+      t: Math.min(...ys),
+      r: Math.max(...xs),
+      b: Math.max(...ys),
+    }
+  }
+  try {
+    const shown = (el: Element) =>
+      el.getClientRects().length > 0 &&
+      getComputedStyle(el).visibility !== "hidden"
+    /** 상자를 그리는가 — 보이는 테두리 · 그림자 · 배경 중 하나. 표면 이름의 부품이라도 상자를 그리지 않는 감싸개(filter-panel · list-panel ·
+     *  choice-card 묶음 · stat-tiles 격자)는 표면이 아니다 — 상자는 안쪽 칸이 그린다(샘플 화면 대조 2026-12-03) */
+    const drawsBox = (cs: CSSStyleDeclaration) =>
       (["top", "right", "bottom", "left"] as const).some(
         (s) =>
           px(cs.getPropertyValue(`border-${s}-width`)) > 0 &&
           cs.getPropertyValue(`border-${s}-style`) !== "none"
-      ) || cs.boxShadow !== "none"
-    if (!pad || !border) return null
-    const owner = el.parentElement?.closest("[data-slot]")
-    if (owner && !kuiSurface(owner)) return null
-    return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "알약" : "카드"
-  }
-  const label = (el: Element) =>
-    kuiSurface(el) ? el.getAttribute("data-slot")! : `손(${el.localName})`
-
-  const surfaces: Element[] = []
-  for (const el of document.body.querySelectorAll("*"))
-    if (shown(el) && (kuiSurface(el) || handSurface(el) === "카드"))
-      surfaces.push(el)
-  const set = new Set(surfaces)
-  const violations: string[] = []
-  const nested: string[] = []
-  for (const el of surfaces) {
-    let up = el.parentElement
-    while (up && !set.has(up)) up = up.parentElement
-    if (!up) continue
-    const pair = `${label(up)} › ${label(el)}`
-    if (!arg.allow.includes(pair)) nested.push(pair)
-  }
-  if (nested.length)
-    violations.push(
-      `표면 안 표면 ${nested.length} — ${[...new Set(nested)].join(" · ")}. 안쪽을 평평한 배치(Stack · Row · DetailList)로 바꾸거나 바깥 표면을 걷습니다`
-    )
-
-  const radii: Record<string, string> = {}
-  for (const el of surfaces) {
-    const r = `${Math.round(px(getComputedStyle(el).borderTopLeftRadius) * 10) / 10}px`
-    radii[r] ??= label(el)
-  }
-  if (Object.keys(radii).length > 1)
-    violations.push(
-      `표면 모서리 값 ${Object.keys(radii).length}가지 — ${Object.entries(radii)
-        .map(([r, w]) => `${r}(${w})`)
-        .join(
-          " · "
-        )}. 손 카드를 kui 표면 부품으로 바꾸면 모서리는 시스템(data-radius) 하나가 됩니다`
-    )
-
-  // kui Button은 꼴과 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
-  // 클래스는 data-variant가 없는 단추(HeroUI를 바로 쓴 것)에만
-  // 잘려 안 보이는 단추는 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 칸 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
-  // 한 장씩 보이는 Rail itemSize="full" 배너는 칸을 모두 DOM에 둔다(D5) — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨(D10 F5 · 웹 /presets/d-l1 · /kit/rail).
-  // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
-  const clippedOut = (el: Element) => {
-    const r = el.getBoundingClientRect()
-    let [L, T, R, B] = [r.left, r.top, r.right, r.bottom]
-    for (
-      let cur: Element | null = el;
-      cur &&
-      cur.parentElement &&
-      cur.parentElement !== document.body &&
-      cur.parentElement !== document.documentElement;
-      cur = cur.parentElement
-    ) {
-      if (getComputedStyle(cur).position === "fixed") break
-      const cs = getComputedStyle(cur.parentElement)
-      const cx = cs.overflowX !== "visible"
-      const cy = cs.overflowY !== "visible"
-      if (!cx && !cy) continue
-      const a = cur.parentElement.getBoundingClientRect()
-      if (cx) [L, R] = [Math.max(L, a.left), Math.min(R, a.right)]
-      if (cy) [T, B] = [Math.max(T, a.top), Math.min(B, a.bottom)]
-      if (R - L < 1 || B - T < 1) return true
+      ) ||
+      cs.boxShadow !== "none" ||
+      !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor)
+    const kuiSurface = (el: Element) => {
+      const slot = el.getAttribute("data-slot")
+      if (!slot || !slotSurface.has(slot)) return false
+      const not = arg.notSurface[slot]
+      if (
+        not &&
+        Object.entries(not).every(
+          ([k, v]) => el.getAttribute(`data-${k}`) === v
+        )
+      )
+        return false
+      return drawsBox(getComputedStyle(el))
     }
-    return false
-  }
-  const isPrimary = (el: Element) =>
-    shown(el) &&
-    !clippedOut(el) &&
-    (el.hasAttribute("data-variant")
-      ? el.getAttribute("data-variant") === "primary"
-      : el.classList.contains("button--primary")) &&
-    (el.localName === "button" ||
-      el.localName === "a" ||
-      el.getAttribute("role") === "button")
-  const dialogs = [
-    ...document.querySelectorAll("[role=dialog],[role=alertdialog]"),
-  ].filter(shown)
-  const primary: { where: string; count: number }[] = []
-  const all = [...document.querySelectorAll("button,a,[role=button]")].filter(
-    isPrimary
-  )
-  primary.push({
-    where: "페이지",
-    count: all.filter((el) => !dialogs.some((d) => d.contains(el))).length,
-  })
-  dialogs.forEach((d, i) =>
-    primary.push({
-      where: `대화 창 ${i + 1}(${d.getAttribute("aria-label") ?? d.querySelector("h1,h2,h3")?.textContent?.trim() ?? ""})`,
-      count: all.filter((el) => d.contains(el)).length,
-    })
-  )
-  for (const p of primary)
-    if (p.count > arg.maxPrimary)
+    const CONTROL_ROLES =
+      "[role=button],[role=switch],[role=checkbox],[role=radio],[role=tab],[role=option],[role=combobox],[role=slider],[role=textbox],[role=spinbutton]"
+    /** 손 카드 · 알약 — 자리 이름이 없는 요소가 둥근 모서리 + (테두리 또는 그림자) + 안쪽 여백. 표면이 아닌 kui 부품 안쪽은 부품의 것이라 뺀다 */
+    const handSurface = (el: Element): "카드" | "알약" | null => {
+      if (el.hasAttribute("data-slot")) return null
+      if (arg.controls.includes(el.localName) || el.matches(CONTROL_ROLES))
+        return null
+      const cs = getComputedStyle(el)
+      const r = px(cs.borderTopLeftRadius)
+      if (!r) return null
+      const pad =
+        px(cs.paddingTop) +
+          px(cs.paddingRight) +
+          px(cs.paddingBottom) +
+          px(cs.paddingLeft) >
+        0
+      const border =
+        (["top", "right", "bottom", "left"] as const).some(
+          (s) =>
+            px(cs.getPropertyValue(`border-${s}-width`)) > 0 &&
+            cs.getPropertyValue(`border-${s}-style`) !== "none"
+        ) || cs.boxShadow !== "none"
+      if (!pad || !border) return null
+      const owner = el.parentElement?.closest("[data-slot]")
+      if (owner && !kuiSurface(owner)) return null
+      return r >= el.getBoundingClientRect().height / 2 - 0.5 ? "알약" : "카드"
+    }
+    const label = (el: Element) =>
+      kuiSurface(el) ? el.getAttribute("data-slot")! : `손(${el.localName})`
+
+    const surfaces: Element[] = []
+    for (const el of document.body.querySelectorAll("*"))
+      if (shown(el) && (kuiSurface(el) || handSurface(el) === "카드"))
+        surfaces.push(el)
+    const set = new Set(surfaces)
+    const violations: string[] = []
+    const nested: string[] = []
+    for (const el of surfaces) {
+      let up = el.parentElement
+      while (up && !set.has(up)) up = up.parentElement
+      if (!up) continue
+      const pair = `${label(up)} › ${label(el)}`
+      if (!arg.allow.includes(pair)) nested.push(pair)
+    }
+    if (nested.length)
       violations.push(
-        `주 동작 ${p.count}개(${p.where}) — 한 자리에 ${arg.maxPrimary}개까지. 나머지는 variant="secondary" · "outline" · "ghost"로 낮춥니다`
+        `표면 안 표면 ${nested.length} — ${[...new Set(nested)].join(" · ")}. 안쪽을 평평한 배치(Stack · Row · DetailList)로 바꾸거나 바깥 표면을 걷습니다`
       )
 
-  let font: RenderReport["font"] = null
-  if (arg.font !== false) {
-    await document.fonts.ready
-    const want = new RegExp(arg.font, "i")
-    const loaded = [
-      ...new Set(
-        [...document.fonts]
-          .filter(
-            (f) =>
-              f.status === "loaded" &&
-              want.test(f.family) &&
-              !/fallback/i.test(f.family)
+    const radii: Record<string, string> = {}
+    for (const el of surfaces) {
+      const r = `${Math.round(px(getComputedStyle(el).borderTopLeftRadius) * 10) / 10}px`
+      radii[r] ??= label(el)
+    }
+    if (Object.keys(radii).length > 1)
+      violations.push(
+        `표면 모서리 값 ${Object.keys(radii).length}가지 — ${Object.entries(
+          radii
+        )
+          .map(([r, w]) => `${r}(${w})`)
+          .join(
+            " · "
+          )}. 손 카드를 kui 표면 부품으로 바꾸면 모서리는 시스템(data-radius) 하나가 됩니다`
+      )
+
+    // kui Button은 꼴과 상관없이 HeroUI 클래스 button--primary를 단다 — data-variant가 있으면 그것만 본다(샘플 화면 대조 2026-12-03).
+    // 클래스는 data-variant가 없는 단추(HeroUI를 바로 쓴 것)에만
+    // 잘려 안 보이는 단추는 세지 않는다 — overflow가 visible이 아닌 조상(스크롤 칸 · 잘라 냄)의 보이는 상자와 겹치는 곳이 1px 아래면 안 보임.
+    // 한 장씩 보이는 Rail itemSize="full" 배너는 칸을 모두 DOM에 둔다(D5) — 장마다 primary를 다 세면 화면에 하나뿐인데 넷이 됨(D10 F5 · 웹 /presets/d-l1 · /kit/rail).
+    // 문서 스크롤(html · body)은 자르지 않는다(아래로 내리면 보임) · position: fixed는 조상의 잘라 냄을 벗어나므로 거기서 멈춘다
+    // transform이 단추와 자르는 상자 사이에 있으면 그 상자의 좌표계에서 하나씩 댄다(빈틈 F14 — 머리 주석)
+    const clippedOut = (el: Element) => {
+      const r = el.getBoundingClientRect()
+      let [L, T, R, B] = [r.left, r.top, r.right, r.bottom]
+      const chain = tchain(el)
+      const own = { l: L, t: T, r: R, b: B }
+      for (
+        let cur: Element | null = el;
+        cur &&
+        cur.parentElement &&
+        cur.parentElement !== document.body &&
+        cur.parentElement !== document.documentElement;
+        cur = cur.parentElement
+      ) {
+        if (getComputedStyle(cur).position === "fixed") break
+        const cs = getComputedStyle(cur.parentElement)
+        const cx = cs.overflowX !== "visible"
+        const cy = cs.overflowY !== "visible"
+        if (!cx && !cy) continue
+        const a = cur.parentElement.getBoundingClientRect()
+        if (chain.length) {
+          const m = toFrame(own, chain, cur.parentElement)
+          if (
+            (cx && Math.min(m.r, a.right) - Math.max(m.l, a.left) < 1) ||
+            (cy && Math.min(m.b, a.bottom) - Math.max(m.t, a.top) < 1)
           )
-          .map((f) => f.family.replace(/^["']|["']$/g, ""))
-      ),
-    ]
-    const body = getComputedStyle(document.body)
-      .fontFamily.split(",")[0]
-      .trim()
-      .replace(/^["']|["']$/g, "")
-    font = { loaded, body }
-    if (!loaded.length)
-      violations.push(
-        `글꼴 ${arg.font}을 불러오지 않았습니다 — 앱 루트 레이아웃에서 next/font/local로 싣습니다(README 5)`
-      )
-    else if (!loaded.includes(body))
-      violations.push(
-        `body 글꼴의 첫 이름이 ${body} — 불러온 ${loaded.join(" · ")}가 아닙니다(next/font/local의 variable을 --kui-font-body로 · html에 className)`
-      )
-  }
-
-  // ⑤ 자리 — 자리 이름 → 놓일 곳(조상 자리) · 안에 두지 않을 것(자손 자리)
-  const placement: string[] = []
-  for (const [slot, rule] of Object.entries(arg.placement)) {
-    const who = rule.names.join(" · ")
-    for (const el of document.querySelectorAll(`[data-slot="${slot}"]`)) {
-      if (!shown(el)) continue
-      if (
-        rule.allowedIn.length &&
-        !rule.allowedIn.some((a) =>
-          el.parentElement?.closest(`[data-slot="${a}"]`)
-        )
-      )
-        placement.push(
-          `${who} — ${rule.allowedIn.join(" · ")} 안에 둡니다(지금 밖)`
-        )
-      for (const n of rule.mustNotContain) {
-        const inner = [...el.querySelectorAll(`[data-slot="${n}"]`)].filter(
-          shown
-        )
-        if (inner.length)
-          placement.push(`${who} — 안에 ${n}을 두지 않습니다(${inner.length})`)
+            return true
+          continue
+        }
+        if (cx) [L, R] = [Math.max(L, a.left), Math.min(R, a.right)]
+        if (cy) [T, B] = [Math.max(T, a.top), Math.min(B, a.bottom)]
+        if (R - L < 1 || B - T < 1) return true
       }
-    }
-  }
-  if (placement.length)
-    violations.push(
-      `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`
-    )
-
-  // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘
-  const upward = {
-    breadcrumb: [
-      ...document.querySelectorAll('[data-slot="breadcrumb"]'),
-    ].filter(shown).length,
-    parent: [...document.querySelectorAll('[data-slot="page-parent"]')].filter(
-      shown
-    ).length,
-  }
-  // ⑦ 행동 줄 아이콘 — 보이는 단추마다 첫 자식이 아이콘 칸(kui-button-icon)인지
-  const mixed: string[] = []
-  for (const row of document.querySelectorAll('[data-slot="page-actions"]')) {
-    if (!shown(row)) continue
-    const buttons = [...row.querySelectorAll(".kui-button")].filter(
-      (b) => shown(b) && b.getAttribute("data-slot") !== "page-more"
-    )
-    const lead = buttons.filter((b) =>
-      b.firstElementChild?.classList.contains("kui-button-icon")
-    )
-    if (lead.length && lead.length < buttons.length)
-      mixed.push(
-        `${buttons.length - lead.length}개 없음(${buttons
-          .filter((b) => !lead.includes(b))
-          .map((b) => b.textContent?.trim())
-          .join(" · ")})`
-      )
-  }
-  if (mixed.length)
-    violations.push(
-      `행동 줄 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 행동은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 틀이 줄을 따름)`
-    )
-
-  // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 틀 비율(카드가 data-ratio로 냄 — 격자 photoRatio · 카드 ratio · 기본 1:1)
-  const photoRatios: Record<string, number> = {}
-  for (const el of document.querySelectorAll(
-    '[data-slot="product-card"][data-orientation="vertical"]'
-  )) {
-    if (!shown(el)) continue
-    const r = el.getAttribute("data-ratio") ?? "1:1"
-    photoRatios[r] = (photoRatios[r] ?? 0) + 1
-  }
-  if (Object.keys(photoRatios).length > 1)
-    violations.push(
-      `상품 사진 비율 ${Object.keys(photoRatios).length}가지 — ${Object.entries(
-        photoRatios
-      )
-        .map(([r, n]) => `${r}(카드 ${n})`)
-        .join(
-          " · "
-        )}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 격자마다 CardGrid photoRatio를 같게, 격자 밖 카드는 ProductCard ratio를 같게 줍니다`
-    )
-
-  if (upward.breadcrumb && upward.parent)
-    violations.push(
-      `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`
-    )
-  // ⑨ 크기 0인 그림 — 보이는 그림 틀(체크: display · content-visibility · visibility)의 폭 · 높이
-  const seen = (el: Element) =>
-    typeof el.checkVisibility === "function"
-      ? el.checkVisibility({ visibilityProperty: true })
-      : shown(el)
-  const zeroPhotos: string[] = []
-  for (const el of document.querySelectorAll(
-    '[data-slot="photo"],[data-photo]'
-  )) {
-    if (!seen(el)) continue
-    const r = el.getBoundingClientRect()
-    if (r.width >= 1 && r.height >= 1) continue
-    const name =
-      el.getAttribute("aria-label") ?? el.querySelector("img")?.alt ?? ""
-    zeroPhotos.push(
-      `${el.getAttribute("data-slot") ?? el.localName}${name ? `(${name})` : ""} ${Math.round(r.width * 10) / 10}×${Math.round(r.height * 10) / 10}`
-    )
-  }
-  if (zeroPhotos.length)
-    violations.push(
-      `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 틀(Photo)은 폭을 감싸는 칸에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 감쌈 · 폭 없는 감쌈은 내용 폭(0)으로 줄어듭니다: 감쌈에 폭을 주거나 Row · Split의 칸에 둡니다(빈틈 F9)`
-    )
-
-  // ⑩ 잘린 글 — 글 줄 상자(Range.getClientRects)를 잘라 내는 조상들의 보이는 상자와 대어 「일부만 보이는 줄」을 센다
-  type Box = { l: number; t: number; r: number; b: number }
-  const EDGE = 1
-  const SKIP_TEXT = new Set([
-    "script",
-    "style",
-    "noscript",
-    "template",
-    "title",
-    "textarea",
-    "select",
-    "option",
-  ])
-  /** 화면 읽기 전용 숨김(sr-only · visually-hidden) — clip · clip-path · 잘라 내는 1px 상자(자기 또는 조상) */
-  const srMemo = new Map<Element, boolean>()
-  const srOnly = (el: Element | null): boolean => {
-    if (!el || el === document.body || el === document.documentElement)
       return false
-    const memo = srMemo.get(el)
-    if (memo !== undefined) return memo
-    const cs = getComputedStyle(el)
-    const r = el.getBoundingClientRect()
-    const hit =
-      (cs.position === "absolute" && cs.clip !== "auto" && cs.clip !== "") ||
-      cs.clipPath !== "none" ||
-      (cs.overflowX !== "visible" && (r.width <= 1 || r.height <= 1)) ||
-      srOnly(el.parentElement)
-    srMemo.set(el, hit)
-    return hit
-  }
-  /** 요소의 안쪽(패딩) 상자 — 넘친 것을 자르는 자리 */
-  const paddingBox = (el: Element, cs: CSSStyleDeclaration): Box => {
-    const r = el.getBoundingClientRect()
-    return {
-      l: r.left + px(cs.borderLeftWidth),
-      t: r.top + px(cs.borderTopWidth),
-      r: r.right - px(cs.borderRightWidth),
-      b: r.bottom - px(cs.borderBottomWidth),
     }
-  }
-  const boxOnly = /^(?:inline|contents|none|table-row|table-row-group)$/
-  /** 글을 품은 요소에서 위로 — 잘라 내는 상자들의 겹친 곳(축마다: hidden · clip이면 자름 · auto · scroll이면 그 축은 거기서 멈춤 ·
-   *  말줄임 요소는 가로 축을 자르는 곳이 아니라 접는 곳(fl · fr — 가장 가까운 것 하나: 줄의 가로 끝을 그 상자로 접은 뒤 바깥 조상에 댐) ·
-   *  position: absolute는 담는 블록까지 건너뜀 · fixed에서 멈춤 · 문서 스크롤 html · body는 자르지 않음) */
-  type Clip = Box & { fl: number; fr: number }
-  const clipMemo = new Map<Element, Clip | null>()
-  const clipOf = (from: Element): Clip | null => {
-    if (clipMemo.has(from)) return clipMemo.get(from)!
-    const c: Clip = {
-      l: -Infinity,
-      t: -Infinity,
-      r: Infinity,
-      b: Infinity,
-      fl: -Infinity,
-      fr: Infinity,
-    }
-    let folded = false
-    let doneX = false
-    let doneY = false
-    let any = false
-    const apply = (a: Element, cs: CSSStyleDeclaration) => {
-      if (boxOnly.test(cs.display)) return
-      const ox = cs.overflowX
-      const oy = cs.overflowY
-      if (ox === "visible" && oy === "visible") return
-      const p = paddingBox(a, cs)
-      if (!doneX) {
-        if (ox === "auto" || ox === "scroll") doneX = true
-        else if (ox !== "visible" && cs.textOverflow === "ellipsis") {
-          if (!folded) [c.fl, c.fr, folded] = [p.l, p.r, true]
-        } else if (ox !== "visible") {
-          c.l = Math.max(c.l, p.l)
-          c.r = Math.min(c.r, p.r)
-          any = true
-        }
-      }
-      if (!doneY) {
-        if (oy === "auto" || oy === "scroll") doneY = true
-        else if (oy !== "visible") {
-          c.t = Math.max(c.t, p.t)
-          c.b = Math.min(c.b, p.b)
-          any = true
-        }
-      }
-    }
-    apply(from, getComputedStyle(from))
-    let x: Element = from
-    let abs = false
-    while (!(doneX && doneY)) {
-      const xs = getComputedStyle(x)
-      if (xs.position === "fixed") break
-      if (xs.position === "absolute") abs = true
-      const a = x.parentElement
-      if (!a || a === document.body || a === document.documentElement) break
-      const as = getComputedStyle(a)
-      x = a
-      if (abs) {
-        if (as.position === "static" && as.transform === "none") continue
-        abs = false
-      }
-      apply(a, as)
-    }
-    const out = any ? c : null
-    clipMemo.set(from, out)
-    return out
-  }
-  const clipped = new Map<Element, string>()
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-  const range = document.createRange()
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const text = (n.nodeValue ?? "").trim()
-    const el = n.parentElement
-    if (!text || !el || clipped.has(el)) continue
-    if (SKIP_TEXT.has(el.localName) || el.closest("svg")) continue
-    if (
-      (typeof el.checkVisibility === "function" &&
-        !el.checkVisibility({
-          visibilityProperty: true,
-          opacityProperty: true,
-        })) ||
-      !shown(el) ||
-      srOnly(el)
+    const isPrimary = (el: Element) =>
+      shown(el) &&
+      !clippedOut(el) &&
+      (el.hasAttribute("data-variant")
+        ? el.getAttribute("data-variant") === "primary"
+        : el.classList.contains("button--primary")) &&
+      (el.localName === "button" ||
+        el.localName === "a" ||
+        el.getAttribute("role") === "button")
+    const dialogs = [
+      ...document.querySelectorAll("[role=dialog],[role=alertdialog]"),
+    ].filter(shown)
+    const primary: { where: string; count: number }[] = []
+    const all = [...document.querySelectorAll("button,a,[role=button]")].filter(
+      isPrimary
     )
-      continue
-    const c = clipOf(el)
-    if (!c) continue
-    const lh = px(getComputedStyle(el).lineHeight)
-    range.selectNodeContents(n)
-    for (const q of range.getClientRects()) {
-      if (q.width < EDGE || q.height < EDGE) continue
-      // 줄의 세로 끝은 줄 높이 — 글자 상자(글꼴의 오름 · 내림)가 줄 높이보다 크면 그만큼은 잘려도 글이 아니다
-      const half = lh && lh < q.height ? lh / 2 : q.height / 2
-      const mid = (q.top + q.bottom) / 2
-      // 말줄임 요소 안 줄은 그 상자에서 접힌다 — 가로 끝을 그 상자로
-      const line = {
-        l: Math.max(q.left, c.fl),
-        r: Math.min(q.right, c.fr),
-        t: mid - half,
-        b: mid + half,
+    primary.push({
+      where: "페이지",
+      count: all.filter((el) => !dialogs.some((d) => d.contains(el))).length,
+    })
+    dialogs.forEach((d, i) =>
+      primary.push({
+        where: `대화 창 ${i + 1}(${d.getAttribute("aria-label") ?? d.querySelector("h1,h2,h3")?.textContent?.trim() ?? ""})`,
+        count: all.filter((el) => d.contains(el)).length,
+      })
+    )
+    for (const p of primary)
+      if (p.count > arg.maxPrimary)
+        violations.push(
+          `주 동작 ${p.count}개(${p.where}) — 한 자리에 ${arg.maxPrimary}개까지. 나머지는 variant="secondary" · "outline" · "ghost"로 낮춥니다`
+        )
+
+    let font: RenderReport["font"] = null
+    if (arg.font !== false) {
+      // document.fonts.ready는 맨 앞에서 기다렸다
+      const want = new RegExp(arg.font, "i")
+      const loaded = [
+        ...new Set(
+          [...document.fonts]
+            .filter(
+              (f) =>
+                f.status === "loaded" &&
+                want.test(f.family) &&
+                !/fallback/i.test(f.family)
+            )
+            .map((f) => f.family.replace(/^["']|["']$/g, ""))
+        ),
+      ]
+      const body = getComputedStyle(document.body)
+        .fontFamily.split(",")[0]
+        .trim()
+        .replace(/^["']|["']$/g, "")
+      font = { loaded, body }
+      if (!loaded.length)
+        violations.push(
+          `글꼴 ${arg.font}을 불러오지 않았습니다 — 앱 루트 레이아웃에서 next/font/local로 싣습니다(README 5)`
+        )
+      else if (!loaded.includes(body))
+        violations.push(
+          `body 글꼴의 첫 이름이 ${body} — 불러온 ${loaded.join(" · ")}가 아닙니다(next/font/local의 variable을 --kui-font-body로 · html에 className)`
+        )
+    }
+
+    // ⑤ 자리 — 자리 이름 → 놓일 곳(조상 자리) · 안에 두지 않을 것(자손 자리)
+    const placement: string[] = []
+    for (const [slot, rule] of Object.entries(arg.placement)) {
+      const who = rule.names.join(" · ")
+      for (const el of document.querySelectorAll(`[data-slot="${slot}"]`)) {
+        if (!shown(el)) continue
+        if (
+          rule.allowedIn.length &&
+          !rule.allowedIn.some((a) =>
+            el.parentElement?.closest(`[data-slot="${a}"]`)
+          )
+        )
+          placement.push(
+            `${who} — ${rule.allowedIn.join(" · ")} 안에 둡니다(지금 밖)`
+          )
+        for (const n of rule.mustNotContain) {
+          const inner = [...el.querySelectorAll(`[data-slot="${n}"]`)].filter(
+            shown
+          )
+          if (inner.length)
+            placement.push(
+              `${who} — 안에 ${n}을 두지 않습니다(${inner.length})`
+            )
+        }
       }
-      // 모두 가려진 줄은 보이지 않는 것(넘김 칸 밖 장 · 닫힌 접힘)
+    }
+    if (placement.length)
+      violations.push(
+        `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`
+      )
+
+    // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘
+    const upward = {
+      breadcrumb: [
+        ...document.querySelectorAll('[data-slot="breadcrumb"]'),
+      ].filter(shown).length,
+      parent: [
+        ...document.querySelectorAll('[data-slot="page-parent"]'),
+      ].filter(shown).length,
+    }
+    // ⑦ 행동 줄 아이콘 — 보이는 단추마다 첫 자식이 아이콘 칸(kui-button-icon)인지
+    const mixed: string[] = []
+    for (const row of document.querySelectorAll('[data-slot="page-actions"]')) {
+      if (!shown(row)) continue
+      const buttons = [...row.querySelectorAll(".kui-button")].filter(
+        (b) => shown(b) && b.getAttribute("data-slot") !== "page-more"
+      )
+      const lead = buttons.filter((b) =>
+        b.firstElementChild?.classList.contains("kui-button-icon")
+      )
+      if (lead.length && lead.length < buttons.length)
+        mixed.push(
+          `${buttons.length - lead.length}개 없음(${buttons
+            .filter((b) => !lead.includes(b))
+            .map((b) => b.textContent?.trim())
+            .join(" · ")})`
+        )
+    }
+    if (mixed.length)
+      violations.push(
+        `행동 줄 아이콘 섞임 ${mixed.length} — ${mixed.join(" / ")}. 한 줄의 행동은 모두 icon을 주거나 모두 뺍니다(결정 161 G3-2 · 인쇄 그림은 틀이 줄을 따름)`
+      )
+
+    // ⑧ 상품 사진 비율 하나 — 보이는 세로 상품 카드의 그림 틀 비율(카드가 data-ratio로 냄 — 격자 photoRatio · 카드 ratio · 기본 1:1)
+    const photoRatios: Record<string, number> = {}
+    for (const el of document.querySelectorAll(
+      '[data-slot="product-card"][data-orientation="vertical"]'
+    )) {
+      if (!shown(el)) continue
+      const r = el.getAttribute("data-ratio") ?? "1:1"
+      photoRatios[r] = (photoRatios[r] ?? 0) + 1
+    }
+    if (Object.keys(photoRatios).length > 1)
+      violations.push(
+        `상품 사진 비율 ${Object.keys(photoRatios).length}가지 — ${Object.entries(
+          photoRatios
+        )
+          .map(([r, n]) => `${r}(카드 ${n})`)
+          .join(
+            " · "
+          )}. 한 화면의 상품 사진 비율은 하나입니다(기초 5) — 격자마다 CardGrid photoRatio를 같게, 격자 밖 카드는 ProductCard ratio를 같게 줍니다`
+      )
+
+    if (upward.breadcrumb && upward.parent)
+      violations.push(
+        `상위 이동 둘 — 현재 위치(Breadcrumb ${upward.breadcrumb})와 머리 상위 링크(parentLink ${upward.parent})가 함께 있습니다. 현재 위치가 있는 셸(AdminFrame)에서는 header.parentLink를 넘기지 않습니다(목록 조건은 SetCrumb parentHref · 규칙 4.7)`
+      )
+    // ⑨ 크기 0인 그림 — 보이는 그림 틀(체크: display · content-visibility · visibility)의 폭 · 높이
+    const seen = (el: Element) =>
+      typeof el.checkVisibility === "function"
+        ? el.checkVisibility({ visibilityProperty: true })
+        : shown(el)
+    const zeroPhotos: string[] = []
+    /** 이미 걸린 그림 틀 · 칸 — 그 안쪽은 다시 세지 않는다 */
+    const zeroAt: Element[] = []
+    for (const el of document.querySelectorAll(
+      '[data-slot="photo"],[data-photo]'
+    )) {
+      if (!seen(el)) continue
+      const r = el.getBoundingClientRect()
+      if (r.width >= 1 && r.height >= 1) continue
+      zeroAt.push(el)
+      const name =
+        el.getAttribute("aria-label") ?? el.querySelector("img")?.alt ?? ""
+      zeroPhotos.push(
+        `${el.getAttribute("data-slot") ?? el.localName}${name ? `(${name})` : ""} ${Math.round(r.width * 10) / 10}×${Math.round(r.height * 10) / 10}`
+      )
+    }
+    if (zeroPhotos.length)
+      violations.push(
+        `크기 0인 그림 ${zeroPhotos.length} — ${[...new Set(zeroPhotos)].join(" · ")}. 그림 틀(Photo)은 폭을 감싸는 칸에서 받고 높이는 비율이 정합니다 — 세로 flex 안의 mx-auto 감쌈 · 폭 없는 감쌈은 내용 폭(0)으로 줄어듭니다: 감쌈에 폭을 주거나 Row · Split의 칸에 둡니다(빈틈 F9)`
+      )
+    // ⑨ 크기 0인 칸 — 크기 봉쇄 칸(container-type inline-size · size)의 내용 상자(테두리 · 안쪽 여백을 뺀 레이아웃 폭 · size면 높이도)
+    const zeroBoxes: string[] = []
+    for (const el of document.body.querySelectorAll("*")) {
+      const cs = getComputedStyle(el)
+      const ct = cs.containerType ?? ""
+      const inline = /(?:^|\s)inline-size(?:\s|$)/.test(ct)
+      const both = /(?:^|\s)size(?:\s|$)/.test(ct)
+      if (!inline && !both) continue
+      // 인라인 상자에는 크기 봉쇄가 걸리지 않는다 · contents는 상자가 없다
+      if (/^(?:inline|contents|none)$/.test(cs.display) || !seen(el)) continue
+      if (!el.children.length && !el.textContent?.trim()) continue
+      if (zeroAt.some((z) => z.contains(el))) continue
+      const r = el.getBoundingClientRect()
+      const w =
+        r.width -
+        px(cs.borderLeftWidth) -
+        px(cs.borderRightWidth) -
+        px(cs.paddingLeft) -
+        px(cs.paddingRight)
+      const h =
+        r.height -
+        px(cs.borderTopWidth) -
+        px(cs.borderBottomWidth) -
+        px(cs.paddingTop) -
+        px(cs.paddingBottom)
+      const lack = [
+        w < 1 && `내용 폭 ${Math.round(w * 10) / 10}`,
+        both && h < 1 && `내용 높이 ${Math.round(h * 10) / 10}`,
+      ].filter(Boolean)
+      if (!lack.length) continue
+      zeroAt.push(el)
+      const cls = [...el.classList].find((k) => k.startsWith("kui-"))
+      zeroBoxes.push(
+        `${el.getAttribute("data-slot") ?? (cls ? `.${cls}` : el.localName)} ${lack.join(" · ")}`
+      )
+    }
+    if (zeroBoxes.length)
+      violations.push(
+        `크기 0인 칸 ${zeroBoxes.length} — ${[...new Set(zeroBoxes)].join(" · ")}. 크기 봉쇄 칸(뿌리가 컨테이너인 부품 — Panel 등)은 제 내용으로 폭을 정하지 않습니다 — 내용 폭에 맞추는 감쌈(self-start · items-start · w-fit · inline-block) 안에 두지 말고, 감쌈을 늘이거나(w-full · 늘임) Row · Split의 칸에 둡니다(빈틈 F15)`
+      )
+
+    // ⑩ 잘린 글 — 글 줄 상자(Range.getClientRects)를 잘라 내는 조상들의 보이는 상자와 대어 「일부만 보이는 줄」을 센다
+    type Box = { l: number; t: number; r: number; b: number }
+    const EDGE = 1
+    const SKIP_TEXT = new Set([
+      "script",
+      "style",
+      "noscript",
+      "template",
+      "title",
+      "textarea",
+      "select",
+      "option",
+    ])
+    /** 화면 읽기 전용 숨김(sr-only · visually-hidden) — clip · clip-path · 잘라 내는 1px 상자(자기 또는 조상) */
+    const srMemo = new Map<Element, boolean>()
+    const srOnly = (el: Element | null): boolean => {
+      if (!el || el === document.body || el === document.documentElement)
+        return false
+      const memo = srMemo.get(el)
+      if (memo !== undefined) return memo
+      const cs = getComputedStyle(el)
+      const r = el.getBoundingClientRect()
+      const hit =
+        (cs.position === "absolute" && cs.clip !== "auto" && cs.clip !== "") ||
+        cs.clipPath !== "none" ||
+        (cs.overflowX !== "visible" && (r.width <= 1 || r.height <= 1)) ||
+        srOnly(el.parentElement)
+      srMemo.set(el, hit)
+      return hit
+    }
+    /** 요소의 안쪽(패딩) 상자 — 넘친 것을 자르는 자리 */
+    const paddingBox = (el: Element, cs: CSSStyleDeclaration): Box => {
+      const r = el.getBoundingClientRect()
+      return {
+        l: r.left + px(cs.borderLeftWidth),
+        t: r.top + px(cs.borderTopWidth),
+        r: r.right - px(cs.borderRightWidth),
+        b: r.bottom - px(cs.borderBottomWidth),
+      }
+    }
+    const boxOnly = /^(?:inline|contents|none|table-row|table-row-group)$/
+    /** 글을 품은 요소에서 위로 — 잘라 내는 상자들의 겹친 곳(축마다: hidden · clip이면 자름 · auto · scroll이면 그 축은 거기서 멈춤 ·
+     *  말줄임 요소는 가로 축을 자르는 곳이 아니라 접는 곳(fl · fr — 가장 가까운 것 하나: 줄의 가로 끝을 그 상자로 접은 뒤 바깥 조상에 댐) ·
+     *  position: absolute는 담는 블록까지 건너뜀 · fixed에서 멈춤 · 문서 스크롤 html · body는 자르지 않음) */
+    /** 겹친 곳(c) 말고 자르는 상자 하나하나(at — 그 상자 · 자르는 축) — transform이 글과 상자 사이에 있으면 상자의 좌표계에서 하나씩 댄다 */
+    type Clip = Box & {
+      fl: number
+      fr: number
+      at: { el: Element; x: boolean; y: boolean; p: Box }[]
+    }
+    const clipMemo = new Map<Element, Clip | null>()
+    const clipOf = (from: Element): Clip | null => {
+      if (clipMemo.has(from)) return clipMemo.get(from)!
+      const c: Clip = {
+        l: -Infinity,
+        t: -Infinity,
+        r: Infinity,
+        b: Infinity,
+        fl: -Infinity,
+        fr: Infinity,
+        at: [],
+      }
+      let folded = false
+      let doneX = false
+      let doneY = false
+      let any = false
+      const apply = (a: Element, cs: CSSStyleDeclaration) => {
+        if (boxOnly.test(cs.display)) return
+        const ox = cs.overflowX
+        const oy = cs.overflowY
+        if (ox === "visible" && oy === "visible") return
+        const p = paddingBox(a, cs)
+        let x = false
+        let y = false
+        if (!doneX) {
+          if (ox === "auto" || ox === "scroll") doneX = true
+          else if (ox !== "visible" && cs.textOverflow === "ellipsis") {
+            if (!folded) [c.fl, c.fr, folded] = [p.l, p.r, true]
+          } else if (ox !== "visible") {
+            c.l = Math.max(c.l, p.l)
+            c.r = Math.min(c.r, p.r)
+            any = x = true
+          }
+        }
+        if (!doneY) {
+          if (oy === "auto" || oy === "scroll") doneY = true
+          else if (oy !== "visible") {
+            c.t = Math.max(c.t, p.t)
+            c.b = Math.min(c.b, p.b)
+            any = y = true
+          }
+        }
+        if (x || y) c.at.push({ el: a, x, y, p })
+      }
+      apply(from, getComputedStyle(from))
+      let x: Element = from
+      let abs = false
+      while (!(doneX && doneY)) {
+        const xs = getComputedStyle(x)
+        if (xs.position === "fixed") break
+        if (xs.position === "absolute") abs = true
+        const a = x.parentElement
+        if (!a || a === document.body || a === document.documentElement) break
+        const as = getComputedStyle(a)
+        x = a
+        if (abs) {
+          // transform(translate · rotate · scale도)은 담는 블록을 연다 — 잴 동안 껐으므로 끄기 전 목록으로 본다
+          if (as.position === "static" && !tfs.has(a as HTMLElement)) continue
+          abs = false
+        }
+        apply(a, as)
+      }
+      const out = any ? c : null
+      clipMemo.set(from, out)
+      return out
+    }
+    const clipped = new Map<Element, string>()
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    )
+    const range = document.createRange()
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const text = (n.nodeValue ?? "").trim()
+      const el = n.parentElement
+      if (!text || !el || clipped.has(el)) continue
+      if (SKIP_TEXT.has(el.localName) || el.closest("svg")) continue
       if (
-        Math.min(line.r, c.r) - Math.max(line.l, c.l) < EDGE ||
-        Math.min(line.b, c.b) - Math.max(line.t, c.t) < EDGE
+        (typeof el.checkVisibility === "function" &&
+          !el.checkVisibility({
+            visibilityProperty: true,
+            opacityProperty: true,
+          })) ||
+        !shown(el) ||
+        srOnly(el)
       )
         continue
-      const sides = [
-        line.t < c.t - EDGE && "위",
-        line.b > c.b + EDGE && "아래",
-        line.l < c.l - EDGE && "왼쪽",
-        line.r > c.r + EDGE && "오른쪽",
-      ].filter(Boolean)
-      if (!sides.length) continue
-      const cls = [...el.classList].find((k) => k.startsWith("kui-"))
-      const slot = el.closest("[data-slot]")?.getAttribute("data-slot")
-      clipped.set(
-        el,
-        `“${text.slice(0, 16)}${text.length > 16 ? "…" : ""}” ${el.localName}${cls ? `.${cls}` : ""}${slot ? `(${slot})` : ""} — ${sides.join(" · ")}`
-      )
-      break
+      const c = clipOf(el)
+      if (!c) continue
+      const chain = tchain(el)
+      const lh = px(getComputedStyle(el).lineHeight)
+      range.selectNodeContents(n)
+      for (const q of range.getClientRects()) {
+        if (q.width < EDGE || q.height < EDGE) continue
+        // 줄의 세로 끝은 줄 높이 — 글자 상자(글꼴의 오름 · 내림)가 줄 높이보다 크면 그만큼은 잘려도 글이 아니다
+        const half = lh && lh < q.height ? lh / 2 : q.height / 2
+        const mid = (q.top + q.bottom) / 2
+        // 말줄임 요소 안 줄은 그 상자에서 접힌다 — 가로 끝을 그 상자로
+        const line = {
+          l: Math.max(q.left, c.fl),
+          r: Math.min(q.right, c.fr),
+          t: mid - half,
+          b: mid + half,
+        }
+        let sides: string[]
+        if (!chain.length) {
+          // 모두 가려진 줄은 보이지 않는 것(넘김 칸 밖 장 · 닫힌 접힘)
+          if (
+            Math.min(line.r, c.r) - Math.max(line.l, c.l) < EDGE ||
+            Math.min(line.b, c.b) - Math.max(line.t, c.t) < EDGE
+          )
+            continue
+          sides = [
+            line.t < c.t - EDGE && "위",
+            line.b > c.b + EDGE && "아래",
+            line.l < c.l - EDGE && "왼쪽",
+            line.r > c.r + EDGE && "오른쪽",
+          ].filter((v): v is string => !!v)
+        } else {
+          // transform이 있으면 자르는 상자마다 그 좌표계에서 — 한 상자에 모두 가려지면 보이지 않는 줄
+          const out = new Set<string>()
+          let hidden = false
+          for (const k of c.at) {
+            const m = toFrame(line, chain, k.el)
+            if (
+              (k.x && Math.min(m.r, k.p.r) - Math.max(m.l, k.p.l) < EDGE) ||
+              (k.y && Math.min(m.b, k.p.b) - Math.max(m.t, k.p.t) < EDGE)
+            ) {
+              hidden = true
+              break
+            }
+            if (k.y && m.t < k.p.t - EDGE) out.add("위")
+            if (k.y && m.b > k.p.b + EDGE) out.add("아래")
+            if (k.x && m.l < k.p.l - EDGE) out.add("왼쪽")
+            if (k.x && m.r > k.p.r + EDGE) out.add("오른쪽")
+          }
+          if (hidden) continue
+          sides = ["위", "아래", "왼쪽", "오른쪽"].filter((v) => out.has(v))
+        }
+        if (!sides.length) continue
+        const cls = [...el.classList].find((k) => k.startsWith("kui-"))
+        const slot = el.closest("[data-slot]")?.getAttribute("data-slot")
+        clipped.set(
+          el,
+          `“${text.slice(0, 16)}${text.length > 16 ? "…" : ""}” ${el.localName}${cls ? `.${cls}` : ""}${slot ? `(${slot})` : ""} — ${sides.join(" · ")}`
+        )
+        break
+      }
     }
-  }
-  const clippedText = [...clipped.values()]
-  if (clippedText.length)
-    violations.push(
-      `잘린 글 ${clippedText.length} — ${clippedText.slice(0, 6).join(" / ")}${clippedText.length > 6 ? ` 외 ${clippedText.length - 6}` : ""}. 글 줄이 잘라 내는 상자(overflow hidden) 밖으로 나가 보이다 맙니다 — 줄 수를 칸에 맞추거나(줄 제한은 그 글 요소에 — 말줄임) 상자가 글을 담게 크기를 풉니다(빈틈 F13)`
-    )
+    const clippedText = [...clipped.values()]
+    if (clippedText.length)
+      violations.push(
+        `잘린 글 ${clippedText.length} — ${clippedText.slice(0, 6).join(" / ")}${clippedText.length > 6 ? ` 외 ${clippedText.length - 6}` : ""}. 글 줄이 잘라 내는 상자(overflow hidden) 밖으로 나가 보이다 맙니다 — 줄 수를 칸에 맞추거나(줄 제한은 그 글 요소에 — 말줄임) 상자가 글을 담게 크기를 풉니다(빈틈 F13)`
+      )
 
-  return {
-    violations,
-    surfaces: surfaces.length,
-    nested,
-    primary,
-    radii,
-    font,
-    placement,
-    upward,
-    photoRatios,
-    zeroPhotos,
-    clippedText,
+    return {
+      violations,
+      surfaces: surfaces.length,
+      nested,
+      primary,
+      radii,
+      font,
+      placement,
+      upward,
+      photoRatios,
+      zeroPhotos,
+      zeroBoxes,
+      clippedText,
+    }
+  } finally {
+    restore()
   }
 }
 

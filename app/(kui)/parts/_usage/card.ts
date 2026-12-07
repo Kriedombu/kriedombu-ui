@@ -5,7 +5,7 @@ export const CARD: Record<string, Usage> = {
   panel: {
     when: "읽는 내용 한 그룹을 담을 때 — 상세 · 설정 · 폼의 섹션, 표를 담는 패널",
     avoid:
-      "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection",
+      "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection · 내용 폭 감쌈(self-start · items-start · w-fit) 안에 두지 않음 — 크기 봉쇄라 폭 0(감쌈을 늘이거나 Row · Split의 칸에)",
     props: [
       { name: "title", of: "Panel", note: "패널 제목" },
       { name: "headingLevel", of: "Panel", note: "제목 단계(2 · 3 …)" },

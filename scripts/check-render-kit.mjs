@@ -4,7 +4,9 @@
 //      empty-state line · 알약 · 표면 아닌 부품 안쪽 · 숨은 요소)은 세지 않음 · 자리 규칙(D10 ⑤ 조립 필드 allowedIn · mustNotContain — 셸 밖 페이지 틀 ·
 //      PlainFrame 밖 FocusPage · 틀 안 틀은 위반, 셸 안 페이지 틀은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 꼴 · 숨은 카드는 셈하지 않음) ·
 //      크기 0인 그림(⑨ — 세로 flex 안 mx-auto 감쌈은 위반 · 폭 있는 감쌈 · 숨은 틀은 통과) · 잘린 글(⑩ — 모자란 칸의 걸친 줄 · 낮은 틀 밖 표지 글은 위반,
-//      말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과)
+//      말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과) ·
+//      transform(빈틈 F14 — 기운 표지 안 줄 제한 글은 통과 · 기운 상자 안 넘친 글 · 상자 안에서 밀려난 줄은 위반 · translate 띠의 주 동작은 띠에 대어 셈 ·
+//      기운 0 폭 그림 틀은 위반) · 크기 0인 칸(빈틈 F15 — self-start · w-fit 감쌈 안 판은 위반, 늘인 감쌈 · 숨은 판 · 빈 칸 · 높이 있는 size 봉쇄는 통과)
 //  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
 //  다. 견본 화면(견본 대장 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
 //      kui가 그린 쪽에서 헛경보가 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
@@ -51,6 +53,11 @@ const PANEL = (inner = "", extra = "", style = "") =>
 /** 그림 틀(Photo 뿌리 꼴 — data-slot · data-photo · 비율만 있고 폭은 감싸는 쪽) */
 const PHOTO = (style = "") =>
   `<div data-slot="photo" data-photo="none" role="img" aria-label="표지" style="display:block;width:100%;aspect-ratio:2/3;${style}"></div>`
+/** 판 뿌리의 크기 봉쇄(card.css .kui-panel — container: kui / inline-size) */
+const CQ = "container:kui/inline-size"
+/** 표지 그림 틀(Photo 자리표시 꼴 — 비율 틀 잘라 냄 · .kui-cover size 봉쇄 · .kui-cover-in 잘라 냄 · 네 줄 제한 제목 · 말줄임 보조 글). tilt는 감싸개의 기울기 */
+const COVER = (tilt) =>
+  `<div style="grid-column:1;grid-row:1;width:128px;${tilt}"><div data-slot="photo" role="img" aria-label="표지" style="position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:#ddd"><span style="position:absolute;inset:0;container:kui-cover/size"><span style="box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:4cqmin;height:100%;padding:9cqmin;overflow:hidden"><span class="kui-cover-title" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:10cqmin;line-height:1.3;overflow-wrap:anywhere">${"가나다라 마바사아 자차카타파하 ".repeat(6)}</span><span style="display:block;min-height:1lh;overflow:hidden;font-size:7cqmin;line-height:1.3;white-space:nowrap;text-overflow:ellipsis">보조 글</span></span></span></div></div>`
 /** 여러 줄로 꺾이는 글 */
 const LONG =
   "가나다라 마바사아 자차카타파하 가나다라 마바사아 자차카타파하 가나다라 마바사아 자차카타파하 가나다라 마바사아"
@@ -307,6 +314,67 @@ const CASES = [
     [
       /잘린 글 1 — “가나다라 마바사아 자차카타파하…” span\.kui-cover-title\(panel\) — 아래/,
     ],
+  ],
+  // 빈틈 F14 — transform은 레이아웃이 아니라 그림만 옮긴다: 자르는 상자 자신이나 그 위의 transform은 잘림을 바꾸지 않고,
+  // 글과 자르는 상자 사이의 transform만 글을 상자에 대어 옮긴다(자르는 상자의 좌표계에서 잼)
+  [
+    "잘린 글 아님 — 기운 표지(rotate · transform) 안 줄 제한 글 · 잘라 내는 배너에 걸친 기운 표지(웹 /presets/d-l1 · 빈틈 F14)",
+    doc(
+      `<div style="position:relative;width:1200px;height:360px;overflow:hidden"><div style="position:absolute;top:0;bottom:0;right:0;width:42%"><div style="position:relative;display:grid;height:100%;place-items:center"><div style="position:relative;display:grid;place-items:center">${COVER("rotate:-12deg;translate:-64px 0")}${COVER("z-index:10")}${COVER("transform:rotate(12deg) translateX(64px)")}</div></div></div></div>` +
+        PANEL()
+    ),
+    [],
+  ],
+  [
+    "잘린 글 — 기운 상자 안 높이가 모자란 글 · 기운 상자 안에서 translate로 밀려난 줄(빈틈 F14)",
+    doc(
+      PANEL(
+        `<div style="rotate:15deg;width:120px;height:60px;overflow:hidden;margin:40px"><p style="margin:0;line-height:24px">${LONG}</p></div>` +
+          `<div style="rotate:-8deg;width:200px;height:60px;overflow:hidden;margin:40px"><p style="margin:0;line-height:20px;translate:0 50px">아래로 밀린 줄</p></div>`
+      )
+    ),
+    [
+      /잘린 글 2 — “가나다라 마바사아 자차카타파하…” p\(panel\) — 아래 \/ “아래로 밀린 줄” p\(panel\) — 아래/,
+    ],
+  ],
+  [
+    "주 동작 — translate로 넘기는 띠는 띠 상자에 대어 셈(40% 폭 5장을 -560px 밀면 보이는 2장 · 빈틈 F14 같은 꼴 ②)",
+    doc(
+      `<div style="overflow:hidden;width:400px"><div style="display:flex;transform:translateX(-560px)">${Array.from(
+        { length: 5 },
+        (_, i) => `<div style="flex:0 0 160px">장 ${i}${BTN(1)}</div>`
+      ).join("")}</div></div>`
+    ),
+    [],
+  ],
+  [
+    "크기 0인 그림 — 기운 그림 틀(화면의 축 맞춘 상자는 0이 아님 · 빈틈 F14 같은 꼴 ⑨)",
+    doc(PANEL(PHOTO("width:0;aspect-ratio:auto;height:100px;rotate:45deg"))),
+    [/크기 0인 그림 1 — photo\(표지\) 0×100/],
+  ],
+  // 빈틈 F15 — 크기 봉쇄 칸(Panel 뿌리 container: kui / inline-size)은 제 내용으로 폭을 정하지 않아 내용 폭 감쌈 안에서 폭 0
+  [
+    "크기 0인 칸 아님 — 늘인 감쌈 · w-full 감쌈 안 판 · 숨은 판 · 빈 크기 봉쇄 칸 · 높이 있는 size 봉쇄 칸",
+    doc(
+      `<div style="display:flex;flex-direction:column;width:320px">` +
+        `<div>${PANEL("", "", CQ)}</div>` +
+        `<div style="align-self:flex-start;width:100%">${PANEL("", "", CQ)}</div>` +
+        `<div style="align-self:flex-start" hidden>${PANEL("", "", CQ)}</div>` +
+        `<div style="align-self:flex-start"><div style="container-type:inline-size;padding:4px"></div></div>` +
+        `<div style="position:relative;height:80px"><span style="position:absolute;inset:0;container-type:size">표지</span></div>` +
+        `</div>`
+    ),
+    [],
+  ],
+  [
+    "크기 0인 칸 — 세로 flex 안 self-start 감쌈 · w-fit 감쌈 안 판(웹 d-l3 신청 칸 · 빈틈 F15)",
+    doc(
+      `<div style="display:flex;flex-direction:column;width:320px">` +
+        `<div style="align-self:flex-start">${PANEL("<p>신청</p>", "", CQ)}</div>` +
+        `<div style="width:fit-content">${PANEL("<p>신청</p>", "", CQ)}</div>` +
+        `</div>`
+    ),
+    [/크기 0인 칸 2 — panel 내용 폭 0\./],
   ],
   [
     "글꼴을 불러오지 못함",
