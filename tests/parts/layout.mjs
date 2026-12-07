@@ -437,6 +437,53 @@ const grid = {
               t.eq(await cols(t, `g-${s}-${w}`), v[i], `${d} ${s} ${w}`)
         }
       },
+    "결정 162 G21 줄 카드 격자 — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로 카드와 같음 · 안 카드는 격자 방향(ProductCard · LinkCard)":
+      async (t) => {
+        for (const [d] of DENS) {
+          await t.open({ density: d })
+          const p = SZ[d]["card-p"]
+          for (const [w, n] of [
+            [1168, 4],
+            [928, 3],
+            [500, 1],
+            [328, 1],
+          ]) {
+            t.eq(await cols(t, `h-${w}`), n, `${d} ${w} 열 수`)
+            const m = await t.page.evaluate((id) => {
+              const ul = document.querySelector(`[data-testid="${id}"] ul`)
+              const c = getComputedStyle(ul)
+              return {
+                min: c.getPropertyValue("--_min").trim(),
+                gap: [c.columnGap, c.rowGap],
+                o: [...ul.querySelectorAll('[data-slot="product-card"]')].map(
+                  (x) => x.getAttribute("data-orientation")
+                ),
+                w: Math.min(
+                  ...[...ul.children].map(
+                    (x) => x.getBoundingClientRect().width
+                  )
+                ),
+              }
+            }, `h-${w}`)
+            t.eq(m.min, "256px", `${d} ${w} 최소 칸`)
+            t.eq(m.gap, ["16px", `${Math.max(p, 16)}px`], `${d} ${w} 틈`)
+            t.eq(new Set(m.o), new Set(["horizontal"]), `${d} ${w} 카드 방향`)
+            t.ok(m.w >= Math.min(256, w) - 0.5, `${d} ${w} 칸 폭 ${m.w}`)
+          }
+          const links = await t.page.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                '[data-testid="h-link"] [data-slot="link-card"]'
+              ),
+            ].map((x) => x.getAttribute("data-orientation"))
+          )
+          t.eq(
+            links,
+            ["horizontal", "horizontal", "horizontal"],
+            `${d} 링크 카드`
+          )
+        }
+      },
     "UC-94-01 카드는 열 폭을 끝까지 채움 · 열 사이 16 · 줄 사이 --card-p이되 16 아래로 안 내려감(W2 판정 4-2)":
       async (t) => {
         for (const [d, i] of DENS) {

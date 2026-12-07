@@ -1,0 +1,25 @@
+// 배치(94 CardGrid · Split)의 형 — 막혀야 하는 쓰임이 막히지 않으면 @ts-expect-error가 남아 tsc가 실패한다(돌리지 않는 파일)
+// 줄 카드 격자(결정 162 G21): orientation="horizontal"은 최소 칸이 하나(256)라 size를 받지 않고, 가로 꼴은 격자 비율을 따르지 않아 photoRatio를 받지 않음
+import { CardGrid } from "kriedombu-ui"
+
+export const cases = [
+  // 통과해야 하는 쓰임 — 세로(기본 · 크기 · 비율) · 가로 줄 카드(꼴만)
+  <CardGrid key="ok1" size="lg" photoRatio="4:5">
+    {null}
+  </CardGrid>,
+  <CardGrid key="ok2" orientation="vertical" size="sm">
+    {null}
+  </CardGrid>,
+  <CardGrid key="ok3" orientation="horizontal" cardVariant="inset">
+    {null}
+  </CardGrid>,
+
+  // @ts-expect-error 줄 카드 격자는 크기를 고르지 않음(최소 칸 256 하나 — G21-2)
+  <CardGrid key="1" orientation="horizontal" size="sm">
+    {null}
+  </CardGrid>,
+  // @ts-expect-error 가로 꼴은 격자 비율을 따르지 않음(G10-6)
+  <CardGrid key="2" orientation="horizontal" photoRatio="4:5">
+    {null}
+  </CardGrid>,
+]

@@ -1,6 +1,23 @@
-import { CardGrid, Columns, Container, ProductCard, Split } from "kriedombu-ui"
+import {
+  CardGrid,
+  Columns,
+  Container,
+  LinkCard,
+  Photo,
+  ProductCard,
+  Split,
+} from "kriedombu-ui"
 
 import { Section } from "./_section"
+
+/** 줄 카드 — 이름 한 줄 · 두 줄 섞음 */
+const LINES = [
+  ["겨울 담요 세트", "침구"],
+  ["도톰한 양면 극세사 담요와 베개 덮개 한 쌍 묶음", "침구 · 묶음"],
+  ["면 수건 10장", "욕실"],
+  ["유리 보관 용기", "주방"],
+  ["스테인리스 이중 보온 텀블러 500ml 두 개 묶음", "주방 · 묶음"],
+] as const
 
 const WIDTHS = [1168, 1024, 1023, 928, 788, 640, 639, 500, 481, 480, 328, 288]
 const CARD = {
@@ -78,6 +95,59 @@ export default function GridDemo() {
         <CardGrid data-testid="few">
           <Card n={1} />
           <Card n={2} />
+        </CardGrid>
+      </Section>
+      <Section
+        id="card-horizontal"
+        title="줄 카드 격자 orientation=horizontal — 최소 칸 256(1168 네 열 · 928 세 열 · 500 · 328 한 열) · 틈은 세로와 같음 · 카드는 방향을 적지 않음(결정 162 G21)"
+      >
+        <Wide label="줄 카드 격자">
+          {[1168, 928, 500, 328].map((w) => (
+            <div key={w} style={{ width: w }}>
+              <CardGrid orientation="horizontal" data-testid={`h-${w}`}>
+                {LINES.map(([name, eyebrow], i) => (
+                  <ProductCard
+                    key={i}
+                    href={`#h-${w}-${i + 1}`}
+                    name={name}
+                    eyebrow={eyebrow}
+                    media={
+                      <Photo
+                        src={null}
+                        alt=""
+                        ratio="2:3"
+                        placeholder="tone"
+                        seed={`grid-h-${i + 1}`}
+                      />
+                    }
+                  />
+                ))}
+              </CardGrid>
+            </div>
+          ))}
+        </Wide>
+        <CardGrid
+          orientation="horizontal"
+          cardVariant="inset"
+          data-testid="h-link"
+        >
+          {LINES.slice(0, 3).map(([name, eyebrow], i) => (
+            <LinkCard
+              key={i}
+              href={`#h-link-${i + 1}`}
+              title={name}
+              eyebrow={eyebrow}
+              media={
+                <Photo
+                  src={null}
+                  alt=""
+                  ratio="2:3"
+                  placeholder="tone"
+                  seed={`grid-hl-${i + 1}`}
+                />
+              }
+            />
+          ))}
         </CardGrid>
       </Section>
       <Section

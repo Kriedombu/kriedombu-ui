@@ -13,21 +13,35 @@ import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 import type { CollapseBelow, LayoutGap } from "./Container.tsx"
 
 export type CardGridProps = DomProps & {
-  /** sm 작게 · md 보통 · lg 크게 */
-  size?: "sm" | "md" | "lg"
   /** 안의 50 ProductCard 꼴 — 격자 틈이 함께 정해진다(flush 열 16 · 줄 max(--card-p, 16) · inset 그 0.75 — W2 판정 4-3). 카드에는 꼴을 적지 않는다 */
   cardVariant?: ProductCardVariant
-  /** 안의 50 ProductCard 세로 그림 틀 비율(사진 · media 모두) — 격자 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 격자가 이김 · 개발 경고) */
-  photoRatio?: PhotoRatio
   /** 카드마다 항목 하나(li로 감싼다) */
   children: ReactNode
-}
+} & (
+    | {
+        /** vertical 그림 위 · 글 아래 카드(기본) · horizontal 줄 카드(그림 96 왼쪽 · 글 오른쪽 — 50 ProductCard · 49 LinkCard). 격자 하나에 방향 하나 — 카드에는 적지 않는다(결정 162 G21) */
+        orientation?: "vertical"
+        /** sm 작게 · md 보통 · lg 크게 */
+        size?: "sm" | "md" | "lg"
+        /** 안의 50 ProductCard 세로 그림 틀 비율(사진 · media 모두) — 격자 하나에 비율 하나(결정 161 G10 · Shopify Dawn 구역 image_ratio). 카드에는 비율을 적지 않는다(적으면 격자가 이김 · 개발 경고) */
+        photoRatio?: PhotoRatio
+      }
+    | {
+        /** 줄 카드 격자 — 최소 칸 256으로 끝까지 채운다(결정 162 G21-2 · 1280 쪽 열에서 네 열 · 좁으면 한 열). 틈은 세로 카드와 같은 격자 값 */
+        orientation: "horizontal"
+        /** 줄 카드 최소 칸은 하나(256) — 크기를 고르지 않는다 */
+        size?: never
+        /** 가로 꼴은 격자 비율을 따르지 않는다(결정 161 G10-6 — 안 그림 비율 그대로) */
+        photoRatio?: never
+      }
+  )
 
 /** 카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다 */
 export function CardGrid({
   size = "md",
   cardVariant = "flush",
   photoRatio = "1:1",
+  orientation = "vertical",
   children,
   ...rest
 }: CardGridProps) {
@@ -42,8 +56,13 @@ export function CardGrid({
         data-size={size}
         data-card={cardVariant}
         data-photo-ratio={photoRatio}
+        data-orientation={orientation}
       >
-        <ProductCardScope variant={cardVariant} ratio={photoRatio}>
+        <ProductCardScope
+          variant={cardVariant}
+          ratio={photoRatio}
+          orientation={orientation}
+        >
           {Children.toArray(children).map((c, i) => (
             <li key={i} data-size={size} className="kui-card-grid-item">
               {c}

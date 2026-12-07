@@ -3,7 +3,7 @@
   "name": "Columns",
   "path": "dist/layout/Grid.d.ts",
   "import": "import { Columns } from \"kriedombu-ui\"",
-  "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+  "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
   "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
   "description": "같은 폭 두세 칸 — 부모 폭이 문턱보다 좁으면 한 열",
   "jsDocTags": {},

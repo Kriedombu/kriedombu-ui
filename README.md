@@ -105,7 +105,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 판(`Panel`)은 내용 폭에 맞추는 감쌈(`self-start` · `items-start` · `w-fit` · `inline-block`) 안에 두지 않습니다 — 뿌리가 크기 봉쇄 컨테이너(`container-type: inline-size`)라 제 내용으로 폭을 정하지 않아 폭이 0이 되고 글이 한 자씩 세로로 섭니다. 감쌈을 늘이거나(`w-full` · 늘임) Row · Split의 칸에 둡니다. 부모 너비로 접는 다른 컴포넌트(DetailList · 표 · List · 폼 · 카드 그리드 · Banner · Disclosure · FilterBar · Stepper · Pagination 등 — 뿌리가 같은 컨테이너)도 같습니다. render는 이것을 「크기 0인 칸」으로 잡습니다.
 
-상품 카드의 꼴과 그림 비율도 카드 그리드가 쥡니다 — `CardGrid cardVariant`(flush · inset) · `photoRatio`(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 하나를 고르면 안의 `ProductCard`가 모두 따릅니다. 카드에는 적지 않고, 그리드 밖 카드만 `ratio`를 적습니다. 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고). `photo.ratio`는 `ratio`로 옮겼습니다(v0.6에서 걷음).
+상품 카드의 꼴과 그림 비율도 카드 그리드가 쥡니다 — `CardGrid cardVariant`(flush · inset) · `photoRatio`(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 하나를 고르면 안의 `ProductCard`가 모두 따릅니다. 카드에는 적지 않고, 그리드 밖 카드만 `ratio`를 적습니다. 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이깁니다(개발 중 경고). `photo.ratio`는 `ratio`로 옮겼습니다(v0.6에서 걷음). 그림 + 글이 가로로 놓인 줄 카드 목록은 `CardGrid orientation="horizontal"`입니다 — 안의 `ProductCard` · `LinkCard`가 가로 꼴을 따르고(카드에는 적지 않음 · 다르게 적으면 격자가 이김), 최소 칸 256으로 끝까지 채웁니다(페이지 폭 1168에서 네 열 · 좁으면 한 열 · 크기 `size` · 비율 `photoRatio`는 받지 않음). 손 격자 `grid-cols-*`로 줄 카드를 세우지 않습니다.
 
 칸 나눔도 배치 컴포넌트가 쥡니다 — 같은 폭 두세 칸은 `Columns`, 본문 + 옆칸은 `Split`. 「주 + 보조」(대시보드의 차트 + 할 일처럼 2 : 1로 나누던 자리)는 `Split layout="aside"`(옆칸 `asideWidth` 320 · 256 — 부모 800부터 두 칸)이고, 비율 칸(2fr 1fr)은 두지 않습니다.
 

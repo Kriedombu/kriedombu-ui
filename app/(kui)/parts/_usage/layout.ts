@@ -31,20 +31,24 @@ export const LAYOUT: Record<string, Usage> = {
 </Container>`,
   },
   grid: {
-    when: "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+    when: "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
     avoid:
       "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside",
     props: [
-      { name: "size", of: "CardGrid", note: "카드 최소 너비 — sm · md · lg" },
+      {
+        name: "size",
+        of: "CardGrid",
+        note: "세로 카드 최소 너비 — sm · md · lg",
+      },
+      {
+        name: "orientation",
+        of: "CardGrid",
+        note: "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 격자 하나에 방향 하나(카드에는 적지 않음)",
+      },
       {
         name: "cardVariant",
         of: "CardGrid",
-        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함",
-      },
-      {
-        name: "photoRatio",
-        of: "CardGrid",
-        note: "안 상품 카드의 그림 틀 비율 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 격자 하나에 하나(카드에는 적지 않음)",
+        note: "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 그림 틀 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 — 격자 하나에 하나)",
       },
       {
         name: "count",

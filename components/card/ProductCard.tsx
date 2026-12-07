@@ -25,6 +25,7 @@ import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 import { Photo } from "../photo/Photo.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 import {
+  useCardOrientation,
   useGridCardVariant,
   useGridPhotoRatio,
   type ProductCardVariant,
@@ -86,7 +87,7 @@ export type ProductCardProps = DomProps &
     /** 그림 틀 비율(사진 · media 모두 · 기본 1:1) — 격자 밖 카드만 적는다. 94 CardGrid 안에서는 격자 photoRatio가 정한다(다르게 적으면 격자가 이김 · 개발 경고).
      *  가로 꼴은 사진 갈래만 이 비율(media는 안 그림 비율 그대로) */
     ratio?: PhotoRatio
-    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) — 격자 밖 카드만 적는다. 94 CardGrid 안에서는 격자 orientation이 정한다(다르게 적으면 격자가 이김 · 개발 경고 — 결정 162 G21) */
     orientation?: "vertical" | "horizontal"
   }
 
@@ -105,11 +106,16 @@ export function ProductCard({
   action,
   variant,
   ratio,
-  orientation = "vertical",
+  orientation: ownOrientation,
   ...rest
 }: ProductCardProps) {
   const badgeId = useId()
   const fromGrid = useGridCardVariant()
+  // 방향(결정 162 G21) — 격자 → 카드 → vertical
+  const { orientation, warning: orientationWarning } = useCardOrientation(
+    "ProductCard",
+    ownOrientation
+  )
   // 그림 틀 비율(결정 161 G10) — 세로는 격자 → 카드 → 1:1 · 가로는 카드 → 1:1
   const ratioIn = {
     orientation,
@@ -124,6 +130,7 @@ export function ProductCard({
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return
     if (gridWarning) console.warn(gridWarning)
+    if (orientationWarning) console.warn(orientationWarning)
     // 세로 틀에 넣은 그림의 제 비율(안 비율 틀 110 · 89의 data-ratio)이 틀과 다르면 — 틀이 이김(card.css)
     if (!vertical) return
     const inner = mediaRef.current
@@ -131,7 +138,7 @@ export function ProductCard({
       ?.getAttribute("data-ratio")
     const w = mediaRatioWarning(frame, inner)
     if (w) console.warn(w)
-  }, [gridWarning, vertical, frame])
+  }, [gridWarning, orientationWarning, vertical, frame])
   if (
     process.env.NODE_ENV !== "production" &&
     variant &&

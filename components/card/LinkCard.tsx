@@ -18,6 +18,7 @@ import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { observeSize } from "../core/observe-size.ts"
+import { useCardOrientation } from "./card-variant.tsx"
 
 export type LinkCardProps = DomProps & {
   href: string
@@ -30,7 +31,7 @@ export type LinkCardProps = DomProps & {
   media?: ReactNode
   /** card의 제목 위 짧은 글(분류 · 상태) */
   eyebrow?: ReactNode
-  /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+  /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록). 94 CardGrid 안에서는 격자 orientation이 정한다(다르게 적으면 격자가 이김 · 개발 경고 — 결정 162 G21) */
   orientation?: "vertical" | "horizontal"
   /** tile의 그림(24 · 선 1.6) */
   icon?: ReactNode
@@ -64,7 +65,7 @@ export function LinkCard({
   description,
   media,
   eyebrow,
-  orientation = "vertical",
+  orientation: ownOrientation,
   icon,
   status,
   statusText,
@@ -73,6 +74,15 @@ export function LinkCard({
 }: LinkCardProps) {
   const name = useRef<HTMLSpanElement>(null)
   const cut = useCut(name, title)
+  // 방향(결정 162 G21) — 격자 → 카드 → vertical
+  const { orientation, warning: orientationWarning } = useCardOrientation(
+    "LinkCard",
+    layout === "card" ? ownOrientation : undefined
+  )
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && orientationWarning)
+      console.warn(orientationWarning)
+  }, [orientationWarning])
   useEffect(() => {
     if (
       process.env.NODE_ENV !== "production" &&

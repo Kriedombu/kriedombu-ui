@@ -396,7 +396,7 @@ export const H1_REPLACES =
   '페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden · 상세 옆칸 맨 위 제목은 DetailPage headerAt="aside") · 가운데 한 장 FocusPage header.title(판 안 맨 위) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title'
 /** 손 격자 대신 쓸 것 */
 export const GRID_REPLACES =
-  "카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant), 칸 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 칸은 Split aside(옆칸 320 · 256 — 비율 칸은 두지 않음)"
+  '카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant · 그림 + 글 가로 줄 카드 목록은 orientation="horizontal"), 칸 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 칸은 Split aside(옆칸 320 · 256 — 비율 칸은 두지 않음)'
 /** 손 sticky 대신 쓸 것 */
 export const STICKY_REPLACES =
   "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 상세 본문 칸(사진 칸)은 DetailPage mainSticky(결정 162 G17), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame"

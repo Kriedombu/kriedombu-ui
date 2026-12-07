@@ -33,7 +33,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "orientation",
         of: "LinkCard",
-        note: "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) · 제목 위 짧은 글은 eyebrow",
+        note: "vertical(그림 위) · horizontal(그림 왼쪽 — 리스트) — 격자 밖 카드만. CardGrid 안에서는 격자 orientation이 정함 · 제목 위 짧은 글은 eyebrow",
       },
     ],
     code: `import { CardGrid, LinkCard, Photo } from "kriedombu-ui"
@@ -75,7 +75,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "orientation",
         of: "ProductCard",
-        note: "vertical · horizontal(그림 왼쪽 96 — 리스트) · 꼴 variant flush · inset은 대개 CardGrid가 정함",
+        note: "vertical · horizontal(그림 왼쪽 96 — 리스트) — 격자 밖 카드만. CardGrid 안에서는 격자 orientation이 정함 · 꼴 variant flush · inset도 대개 CardGrid가 정함",
       },
     ],
     code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"

@@ -1340,13 +1340,15 @@ x-kui:
       entry: "."
       source: "components/layout/Grid.tsx"
       props: "CardGridProps"
+      variants: "orientation=vertical · orientation=horizontal"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
-        size: { type: "\"sm\" | \"md\" | \"lg\"", required: false, default: "\"md\"" }
         cardVariant: { type: "ProductCardVariant", required: false, default: "\"flush\"" }
-        photoRatio: { type: "PhotoRatio", required: false, default: "\"1:1\"" }
         children: { type: "ReactNode", required: true }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
+        size: { type: "\"sm\" | \"md\" | \"lg\"", required: false, only: "orientation=vertical", default: "\"md\"" }
+        photoRatio: { type: "PhotoRatio", required: false, only: "orientation=vertical", default: "\"1:1\"" }
     CellEnd:
       entry: "."
       source: "components/table/cells.tsx"
@@ -2419,7 +2421,7 @@ x-kui:
         description: { type: "ReactNode", required: false }
         media: { type: "ReactNode", required: false }
         eyebrow: { type: "ReactNode", required: false }
-        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false }
         icon: { type: "ReactNode", required: false }
         status: { type: "\"todo\" | \"done\"", required: false }
         statusText: { type: "string", required: false }
@@ -2933,7 +2935,7 @@ x-kui:
         action: { type: "ReactNode", required: false }
         variant: { type: "ProductCardVariant", required: false }
         ratio: { type: "PhotoRatio", required: false }
-        orientation: { type: "\"vertical\" | \"horizontal\"", required: false, default: "\"vertical\"" }
+        orientation: { type: "\"vertical\" | \"horizontal\"", required: false }
         media: { type: "ReactNode", required: true, only: "갈래 2" }
     ProgressBar:
       entry: "."
