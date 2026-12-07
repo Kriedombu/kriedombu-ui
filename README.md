@@ -55,7 +55,7 @@ overrides:
 @import "kriedombu-ui/theme/darren-web.css";
 ```
 
-화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다.
+화면 높이 · 문서 끝 여백은 패키지가 정합니다 — 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다. 화면 아래에 고정한 앱 막대(검토 막대 등)는 높이를 `usePageVar("--kui-bottom-h", ref)`로 적기만 합니다. 그러면 `--kui-screen-h`가 그만큼 줄고(화면 높이 틀 · 어드민 옆 막대가 따라옴), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생기며, 포커스 · 앵커 · 토스트가 막대 위로 비킵니다(WCAG C43). 막대가 둘이면 합으로 쌓이고, 패키지 `StickyBar`는 앱 막대 위에 섭니다. 맨 위로 버튼이 비키게 하려면 막대에 `data-float-avoid`를 둡니다. 셸 틀 밖 위에 흐름 속으로 둔 앱 막대(검토 막대 등 — 내리면 사라짐)는 높이를 `usePageVar("--kui-top-h", ref)`로 적습니다. 그러면 셸 틀(`SiteFrame` · `AdminFrame`)의 최소 높이가 그만큼 줄어 짧은 페이지에서도 푸터가 화면 아래 끝에 맞습니다(`SiteFrame top` 띠는 틀이 스스로 적음).
 
 ### 5. 루트 레이아웃(Next) — html 속성 · ThemeScript · ThemeConfigProvider · NextRouter · Toaster · LeaveGuard 한 번 · 글꼴
 
