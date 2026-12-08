@@ -315,6 +315,15 @@
     text-decoration-color: color-mix(in oklab, var(--link) 35%, transparent);
     text-underline-offset: 3px;
   }
+  /* 줄 목록(좁은 폭)의 값 칸 · 제목 칸은 폭이 정해져 있다 — 칸 글 · 이름 링크의 고정 최대 폭(16rem · 18rem)이 칸보다 넓으면
+     칸 밖으로 나가던 것(결함 F17 · 어드민 D13 관리자 목록 긴 글 상태 · 값 칸 223px). 여기서만 칸에 묶는다 — 표 칸 · 격자 열처럼
+     내용으로 폭이 정해지는 곳은 퍼센트가 순환해 열 폭 계산에서 최대 폭이 빠지므로(CSS Sizing 3 §5.2.1c) 고정 값 그대로 */
+  .kui-table-list .kui-truncate {
+    max-width: min(var(--kui-truncate-max, 100%), 100%);
+  }
+  .kui-table-list .kui-cell-link {
+    max-width: min(18rem, 100%);
+  }
   .kui-cell-link-text {
     display: block;
     min-width: 0;
