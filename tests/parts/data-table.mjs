@@ -783,6 +783,90 @@ export default [
             "title 속성 없음(05 30-1 — react-aria 체크의 빈 title만)"
           )
         },
+      "줄 목록 360 — 긴 이름 링크(CellLink) · 긴 글(CellText)도 제 칸 안에서 말줄임(최대 폭은 칸 폭을 넘지 않음 · 결함 F17 — 어드민 D13 /admins?state=long)":
+        async (t) => {
+          await t.open()
+          await t.page.setViewportSize({ width: 360, height: 800 })
+          const item =
+            '[data-testid="list-360"] .kui-table-list .kui-table-item'
+          // 견본 거래처 · 주문번호는 짧고 값 칸(약 287)이 CellText 최대 16rem(256)보다 넓다 — 시험이 브라우저 안에서
+          // 목록의 바깥 상자를 300으로 좁히고(값 칸 256 아래 · 어드민 223과 같은 조건) 첫 줄의 글을 60자로 바꿔 잰다(앱 코드는 그대로)
+          await t.page.evaluate((sel) => {
+            const li = document.querySelector(sel)
+            li.closest(".demo-box").style.width = "300px"
+            const long = "가나다라마바사아자차카타파하".repeat(5)
+            for (const el of li.querySelectorAll(
+              ".kui-truncate, .kui-cell-link-text"
+            ))
+              el.textContent = long
+          }, item)
+          await t.still(`${item} .kui-truncate`, { frames: 3 })
+          const over = await t.page.evaluate((sel) => {
+            const li = document.querySelector(sel)
+            const edge = li.getBoundingClientRect().right
+            const bad = []
+            for (const el of li.querySelectorAll(
+              ".kui-truncate, .kui-cell-link"
+            )) {
+              // 풍선 고리(display: contents)는 상자가 없다 — 값 칸(dd) · 제목 칸이 잣대
+              const box = el
+                .closest("dd, .kui-table-item-title")
+                .getBoundingClientRect()
+              const r = el.getBoundingClientRect()
+              if (r.right > Math.min(box.right, edge) + 0.5)
+                bad.push(
+                  `${el.className} ${r.right.toFixed(1)} > 칸 ${box.right.toFixed(1)}`
+                )
+            }
+            return {
+              n: li.querySelectorAll(".kui-truncate, .kui-cell-link").length,
+              dd: Math.max(
+                ...[...li.querySelectorAll("dd")].map(
+                  (d) => d.getBoundingClientRect().width
+                )
+              ),
+              bad,
+            }
+          }, item)
+          t.ok(over.n >= 2, `잰 글 ${over.n}`)
+          t.ok(over.dd < 256, `값 칸 ${over.dd.toFixed(1)} < 16rem — 넘칠 조건`)
+          t.eq(over.bad, [], "칸을 넘는 글")
+        },
+      "표 칸 — 긴 글(CellText 16rem) · 긴 이름 링크(CellLink 18rem)가 열을 늘리지 않음(F17 고침의 반대쪽 — 표 칸의 퍼센트 최대 폭은 열 폭 계산에서 빠짐)":
+        async (t) => {
+          await t.open()
+          await t.page.setViewportSize({ width: 1280, height: 800 })
+          const table = '[data-testid="list-640"] .kui-table-wide'
+          await t.page.evaluate((sel) => {
+            const long = "가나다라마바사아자차카타파하".repeat(5)
+            const row = document.querySelector(`${sel} tbody tr`)
+            for (const el of row.querySelectorAll(
+              ".kui-truncate, .kui-cell-link-text"
+            ))
+              el.textContent = long
+          }, table)
+          // 가로 넘김 그림자(ScrollShadow — animation-timeline: scroll())가 늘 running이라 t.still이 끝나지 않는다 — 글을 바꾼 뒤 그림 틀 수로
+          await t.frames(3)
+          const cells = await t.page.evaluate((sel) => {
+            const row = document.querySelector(`${sel} tbody tr`)
+            return [
+              ...row.querySelectorAll(".kui-truncate, .kui-cell-link"),
+            ].map((el) => ({
+              name: el.className,
+              el: el.getBoundingClientRect().width,
+              cell: el.closest("td, th").getBoundingClientRect().width,
+            }))
+          }, table)
+          t.ok(cells.length >= 2, `잰 칸 ${cells.length}`)
+          for (const c of cells) {
+            t.ok(c.el <= 288.5, `${c.name} 폭 ${c.el.toFixed(1)} ≤ 최대`)
+            // 칸 = 글 + 칸 안쪽 여백(양쪽 합 32 이하) — 넘으면 열이 글 전체 폭으로 늘어난 것
+            t.ok(
+              c.cell - c.el <= 32.5,
+              `${c.name} 칸 ${c.cell.toFixed(1)} − 글 ${c.el.toFixed(1)} ≤ 32`
+            )
+          }
+        },
       "줄 메뉴 — 360에서 60자 항목도 화면 안 · 줄 목록 안 크기 같음(UC-40-07)":
         Object.assign(
           async (t) => {

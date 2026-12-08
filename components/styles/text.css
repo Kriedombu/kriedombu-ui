@@ -3,9 +3,11 @@
 
   /* 85 Truncate · Wrap — 이 파일은 맨 뒤에 읽힌다. 여러 줄 꼴은 :where로 단독 선택자 무게(0,1,0)에 두어
      문맥 규칙(.kui-product-name .kui-truncate 등 — 앞 파일들)이 overlay-base.css에 있던 때처럼 이긴다 */
+  /* 최대 폭은 Truncate maxWidth → --kui-truncate-max(고정 값 — 내용으로 폭이 정해지는 표 칸 · 격자 열이 그 값에서 멈춤).
+     폭이 정해진 칸 안에서 칸에 묶는 것은 문맥 규칙이 한다(줄 목록 — table.css · 결함 F17) */
   .kui-truncate {
     display: inline-block;
-    max-width: 100%;
+    max-width: var(--kui-truncate-max, 100%);
     min-width: 0;
     vertical-align: bottom;
     overflow: hidden;

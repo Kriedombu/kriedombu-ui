@@ -590,6 +590,15 @@ export const SITES = [
     "research/견본/부품.css:384",
     "max-width:18rem",
   ],
+  // 결함 F17: 줄 목록(폭이 정해진 칸)에서만 같은 18rem을 칸(100%)에 묶음
+  [
+    "table.css",
+    ".kui-table-list .kui-cell-link",
+    "max-width",
+    "18rem",
+    "research/견본/부품.css:384",
+    "max-width:18rem",
+  ],
   [
     "table.css",
     ".kui-detail",

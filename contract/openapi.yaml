@@ -4187,6 +4187,9 @@ x-kui-tokens:
       "--kui-rows":
         readBy: ["components/styles/input.css"]
         setBy: ["components/input/TextArea.tsx"]
+      "--kui-truncate-max":
+        readBy: ["components/styles/table.css", "components/styles/text.css"]
+        setBy: ["components/text/Truncate.tsx"]
   roles:
     source: "components/theme/generate.ts · components/theme/darren.ts"
     spec: "docs/명세/01-테마.md 2"
