@@ -23,6 +23,7 @@
 //     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 토막이라 생기는 것(쓰는 곳이 토막 밖인 값 ·
 //     컴포넌트 몸통 없이 적은 훅)과 부품 자기 쪽 쓰는 법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
 //  ⑮ useSearchParams를 부르는 토막은 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
+//  ⑯ 설치 줄의 판 태그(#v<판>)가 package.json version과 같다 — README · 한 페이지 설명(결정 167)
 // 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -305,6 +306,31 @@ for (const c of guide.INSTALL)
     fail(
       `README.md — 한 페이지 설명 쓰는 법 ${c.id}(${c.title})의 토막이 없다(글자 그대로)`
     )
+
+// ⑯ 설치 줄의 판 태그(github:…#v<판>) = package.json version — README · 한 페이지 설명 모두(2026-12-09 결정 167:
+//    README · 가이드가 v0.1.0을 v0.6.1까지 그대로 가르쳤음). 판을 올리는 커밋(changeset version)에서 함께 고치게 한다
+const PKG_VERSION = JSON.parse(
+  readFileSync(path.resolve(root, "package.json"), "utf8")
+).version
+const pinsOf = (text) =>
+  [
+    ...text.matchAll(/kriedombu-ui@github:[\w.-]+\/kriedombu-ui#v([^\s`"']+)/g),
+  ].map((m) => m[1])
+const readmePins = pinsOf(README)
+if (!readmePins.length)
+  fail("README.md에 설치 줄(kriedombu-ui@github:…#v<판>)이 없다")
+for (const [where, pins] of [
+  ["README.md", readmePins],
+  [
+    "한 페이지 설명(app/(kui)/guide/data.ts INSTALL)",
+    guide.INSTALL.flatMap((c) => pinsOf(c.code)),
+  ],
+])
+  for (const v of pins)
+    if (v !== PKG_VERSION)
+      fail(
+        `${where} 설치 줄의 판 태그 #v${v}가 package.json version ${PKG_VERSION}과 다르다 — #v${PKG_VERSION}로`
+      )
 
 // ⑦ 코드 블록(121 CodeBlock — D4 사용자 말 2026-12-01 「복사 버튼 우측 상단」 · 「어떤 언어인지 좌측 상단」)
 //   쓰는 법의 lang은 tsx(기본) · ts뿐이고, JSX가 없는 토막은 ts · 있는 토막은 tsx — 보이는 언어가 코드와 어긋나지 않는다
