@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 게이트 몫 + 고친 줄 되풀이 — 맥은 VS Code 터미널에서 `pnpm gate:repeat:mac` · 스팀덱은 scripts/gate-repeat-deck.bat 더블클릭(Claude 세션 없이)
-# 맥에서 Terminal.app으로 띄우는 .command(scripts/gate-repeat-mac.command · gate-mac.command)는 macOS 26.4+ 터미널 보호(XProtect)가 막는다(2026-12-06 — docs/decisions.md 결정 151)
+# 맥에서 Terminal.app으로 띄우는 .command는 macOS 26.4+ 터미널 보호(XProtect)가 막는다(2026-12-06 — docs/decisions.md 결정 151) — 실행기 파일은 지웠다(결정 166)
 # 인자: mac | deck [--repeat-only]. deck은 origin/master 머리로 받아 시험만 돈다(결정 126 — 고치기 · 커밋 없음)
 # --repeat-only: 게이트 몫을 건너뛰고 검토 빌드 + 되풀이 줄만 · 환경 PICK=이름,이름 — 되풀이 줄 가운데 고른 것만(이름은 아래 REPEATS 첫 칸)
 # ① 게이트 몫(scripts/gate-run.mjs --part) ② 되풀이 줄(아래 REPEATS — 고친 줄을 부하(PARTS_CONCURRENCY=3)를 걸고 n벌)

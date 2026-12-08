@@ -1,6 +1,6 @@
 // 게이트 실행기(결정 136) — 게이트 한 바퀴를 끝까지 돌리고 짧은 결과 파일 하나를 쓴다. Claude는 그 파일만 읽는다(토큰 아낌)
 //   node scripts/gate-run.mjs [--part all|mac|deck] [--fresh] [--only 단계,…] [--no-notify]
-//   더블클릭: scripts/gate-mac.command(맥 몫) · scripts/gate-all.command(맥 혼자 전부) · 스팀덱은 scripts/gate-deck.sh(WSL — .bat이 부름)
+//   맥은 VS Code 터미널에서 `pnpm gate:mac`(맥 몫) · `node scripts/gate-run.mjs --part all`(맥 혼자 전부) · 스팀덱은 scripts/gate-deck.sh(WSL — .bat이 부름)
 // 단계 목록은 package.json "gate"에서 읽는다 — 게이트를 고치면 실행기도 따라온다(따로 적은 목록 없음)
 // 몫(결정 133 — 맥 ↔ 스팀덱 동시):
 //   all   게이트 그대로(한 기계)

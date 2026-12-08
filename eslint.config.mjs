@@ -158,7 +158,6 @@ const eslintConfig = defineConfig([
     "research/**",
     // 조립 측정기의 고정 입력(앱 꼴 견본 — 일부러 위반을 담는다)
     "scripts/fixtures/**",
-    "외부검토/**",
     "dist/**",
     ".claude/**",
   ]),

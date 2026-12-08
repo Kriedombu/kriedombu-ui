@@ -52,8 +52,6 @@ const COPY = [
   "lib",
   "hooks",
   "public",
-  "instrumentation.ts",
-  "instrumentation-client.ts",
   "next.config.ts",
   "postcss.config.mjs",
   "pnpm-workspace.yaml",

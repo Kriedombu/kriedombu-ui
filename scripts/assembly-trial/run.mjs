@@ -1,4 +1,4 @@
-// 조립 비교 실험을 돌린다(액션플랜 D10 ⑥) — 사람이 run-assembly-trial.command를 더블클릭해 부른다(세션 안에서는 돌리지 않는다)
+// 조립 비교 실험을 돌린다(액션플랜 D10 ⑥) — 사람이 터미널에서 부른다(세션 안에서는 돌리지 않는다 · .command 실행기는 XProtect가 막아 지움 — 결정 166)
 //   node scripts/assembly-trial/run.mjs            빠진 준비를 하고 → 계획(plan.json)에서 끝나지 않은 회차를 차례로
 //   node scripts/assembly-trial/run.mjs --plan     계획만 만들고 보임(돌리지 않음)
 //   node scripts/assembly-trial/run.mjs --only 03  그 회차 하나만(이미 끝났으면 건너뜀)
