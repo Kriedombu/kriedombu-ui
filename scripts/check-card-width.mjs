@@ -2,6 +2,7 @@
 // 기준(부모 = 격자를 담은 kui 컨테이너의 안쪽 폭 P, 열 사이 16 고정, auto-fill · 최대 폭 없음):
 //   P ≤ 480: 세 크기 모두 136(05 「40」 26 — 표의 140을 고침) · 481-639: sm 150 · md 200 · lg 212(05 40-1) ·
 //   640 이상: sm 150 · md 200 · lg 240(05 「40」 26 — 표의 1024 이상 270을 고침)
+//   줄 카드 격자(orientation="horizontal" — 결정 162 G21-2): 폭 · 크기와 상관없이 256
 // 잰다: 견본 앱에서 CardGrid가 있는 쪽마다 두 길 —
 //   가. 그려진 그대로 — 창 320 · 360 · 768 · 1024 · 1280에서 격자마다(견본이 놓은 부모 폭 그대로)
 //   나. 부모 폭을 정해서 — 격자의 뿌리(kui 컨테이너) 폭을 40 94 시험 줄(1168 · 928 · 788 · 640 · 500 · 328)과 경계(480 · 481 · 639 · 1023 · 1024)로
@@ -21,12 +22,14 @@ import {
 import { startServer } from "./lib/server.mjs"
 import { openReady, setViewport } from "../tests/lib.mjs"
 
-const MIN = (size, P) =>
-  P <= 480
-    ? 136
-    : P < 640
-      ? { sm: 150, md: 200, lg: 212 }[size]
-      : { sm: 150, md: 200, lg: 240 }[size]
+const MIN = (size, P, orientation) =>
+  orientation === "horizontal"
+    ? 256
+    : P <= 480
+      ? 136
+      : P < 640
+        ? { sm: 150, md: 200, lg: 212 }[size]
+        : { sm: 150, md: 200, lg: 240 }[size]
 const PARENTS = [1168, 928, 788, 640, 500, 328, 480, 481, 639, 1023, 1024]
 // 열 사이 — 격자의 카드 꼴(data-card)마다(W2 판정 4-3 · 명세 40 94)
 const GAPS = { flush: 16, inset: 12 }
@@ -102,6 +105,7 @@ try {
                 ul.closest("section[id]")?.id ??
                 "",
               size: ul.dataset.size,
+              orientation: ul.dataset.orientation,
               card: ul.dataset.card,
               P: ul.clientWidth,
               items: lis.length,
@@ -124,7 +128,7 @@ try {
       for (const g of rows) {
         measured++
         const at = `${slug} [${g.id || "격자"}] ${g.size} · ${how} · 부모 ${g.P.toFixed(1)}`
-        const m = MIN(g.size, g.P)
+        const m = MIN(g.size, g.P, g.orientation)
         const GAP = GAPS[g.card]
         if (GAP === undefined) {
           bad.push(`${at} — 카드 꼴 「${g.card}」을 모름`)
