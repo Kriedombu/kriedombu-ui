@@ -1,5 +1,155 @@
 # kriedombu-ui
 
+## 0.6.0
+
+### Minor Changes
+
+- 4b39c64: 가운데 한 장 틀(`FocusPage`)이 판과 페이지 제목을 그립니다 — `header` · `top` · `notice`(결정 162 · 빈틈 G15).
+
+  - `header`(제목 · 설명 · `isHidden`만)를 주면 틀이 판(`Panel`)을 그리고 판 안 맨 위에 제목 h1(`--kui-t` 700 — 다른 페이지 틀 제목과 같은 크기)과 설명(`--kui-x` 흐린 색)을 둡니다. 제목 ↔ 설명 · 머리 ↔ 폼 사이는 `--kui-k`입니다. `children`은 판 안 내용(폼)입니다.
+  - `top`은 판 위 앱 노드(로고 줄 — 고리 + 이름)이고, `notice`는 판 밖 위 알림 자리(로그인 실패 `Alert`)입니다. 한 열 사이는 16 그대로입니다.
+  - 상태 · 번호 · 띠 · 제목 크기 · 머리 행동은 받지 않습니다(tsc 오류).
+  - 조립 린트 `no-page-skeleton`이 `SectionHead level={1}`도 빨강으로 칩니다 — 페이지 제목(h1)을 구역 머리로 만드는 두 번째 길이었습니다. 메시지가 `FocusPage header.title`을 안내합니다.
+  - `header` 없이 쓰던 옛 꼴(`children`이 한 열 그대로 — 판을 앱이 그림)도 받습니다. 이때 `top` · `notice`는 `children` 앞에 섭니다.
+
+  옮기는 법 — 판 안 `SectionHead level={1}`이나 날 `h1`로 제목을 그리던 로그인 화면:
+
+  ```tsx
+  // 전
+  <FocusPage>
+    <p>{logo}</p>
+    {failed && <Alert … />}
+    <Panel as="div">
+      <SectionHead title="로그인" level={1} description="관리자 계정으로 들어갑니다." />
+      <form>…</form>
+    </Panel>
+  </FocusPage>
+  // 뒤
+  <FocusPage
+    header={{ title: "로그인", description: "관리자 계정으로 들어갑니다." }}
+    top={<p>{logo}</p>}
+    notice={failed && <Alert … />}
+  >
+    <form>…</form>
+  </FocusPage>
+  ```
+
+  제목 크기가 `SectionHead`(`--kui-s`)에서 `--kui-t`로 한 단계 커집니다.
+
+- b7d193a: 상세 틀(`DetailPage`)의 머리를 옆칸 맨 위에 둘 수 있습니다 — `headerAt`(결정 162 · 빈틈 G16).
+
+  - `headerAt`은 `"top"`(기본 — 두 칸 위 전체 폭)과 `"aside"` 둘뿐입니다. 자료는 같은 `header` 하나이고, `"aside"`면 틀이 옆칸 맨 위에 머리(제목 h1 · 설명 · 번호 · 상태)를 그립니다 — 상품 상세처럼 제목이 사진 옆에 서는 화면입니다.
+  - 옆칸 머리는 옆칸 자리 안이라 `asideSticky`면 함께 따라옵니다. 좁은 폭(한 열)에서는 옆칸이 본문 아래로 가므로 사진 → 제목 → 구매 칸 순서입니다.
+  - `"aside"`면 머리 행동(`primaryAction` · `secondaryActions`) · 띠(`header.band`) · 상위 링크(`header.parentLink`)를 받지 않고, `aside`가 있어야 합니다(tsc 오류). 구매 버튼은 옆칸 내용으로 둡니다.
+  - 불러오는 중(`loading`)에는 옆칸이 뼈대 묶음이라, 틀이 읽는 프로그램만 읽는 제목(h1)을 따로 둡니다.
+
+  옮기는 법 — 옆칸 맨 위에 날 `h1`을 손으로 그리던 상품 상세:
+
+  ```tsx
+  // 전
+  <DetailPage asideWidth="half" aside={<>{/* kui-allow no-page-skeleton: … */}<h1>{name}</h1><p>{spec}</p><Price … /></>}>
+  // 뒤
+  <DetailPage headerAt="aside" header={{ title: name, description: spec }} asideWidth="half" aside={<Price … />}>
+  ```
+
+  제목과 설명 사이는 머리 줄 값(4)입니다.
+
+- 37e761e: 상세 틀(`DetailPage`)의 본문 칸(사진 칸)도 내릴 때 자리째 따라옵니다 — `mainSticky`(결정 162 · 빈틈 G17).
+
+  - `mainSticky`는 `asideSticky`와 따로 켜고 끕니다(둘 다 켤 수 있음). 옆칸이 있는 두 열일 때만 따라오고(옆칸 320 · 256은 부모 너비 800부터 · 반반은 760부터), 한 열에서는 따라오지 않습니다.
+  - 위치 · 잣대는 옆칸 따라옴과 같습니다 — 헤더 아래 `--sec`에 붙고, 본문 칸이 쓸 수 있는 높이(`--kui-screen-h` − 헤더 − 위 틈)보다 길면 따라오지 않습니다. 높이 480 아래 화면은 자바스크립트 전에도 따라오지 않습니다(WCAG C34).
+  - 칸마다 따로 잽니다 — 둘 다 켜면 짧은 칸은 따라오고 긴 칸은 풀립니다(펼침 묶음이 열려 구매 칸이 길어지면 사진 칸만 따라옴).
+
+  옮기는 법 — 사진 칸에 손으로 `sticky`를 걸던 상품 상세(`kui-allow no-hand-sticky`):
+
+  ```tsx
+  // 전
+  <DetailPage asideWidth="half" asideSticky aside={buy}>
+    {/* kui-allow no-hand-sticky: … */}
+    <div className="@min-[760px]:sticky @min-[760px]:top-(--kui-header-h)">{gallery}</div>
+  </DetailPage>
+  // 뒤
+  <DetailPage asideWidth="half" asideSticky mainSticky aside={buy}>
+    {gallery}
+  </DetailPage>
+  ```
+
+  위 틈이 0에서 `--sec`(compact 24 · regular 32 · roomy 40)로 바뀝니다 — 옆칸과 윗선이 맞습니다.
+
+- 4e77879: 날짜 글에 차트 축용 짧은 꼴을 더했습니다(결정 162 · 빈틈 G19). 런타임 ICU 없이 셈합니다(결정 121).
+
+  - `dateText(value, { style: "short", today? })` — 「10.12」(숫자 꼴 「2026.10.12」에서 연도만 뺀 것). `today`(기준 날)와 다른 해이면 숫자 꼴 「2025.12.29」로 냅니다. 짧은 꼴은 요일을 받지 않습니다(형으로 막음).
+  - `dateRangeText(from, to, { style: "short", today })` — 툴팁 · 글 요약의 기간 「11.16 - 11.22」(하이픈). 끝마다 같은 연도 규칙을 따릅니다.
+  - 차트 `Bars` · `AreaChart`의 날짜 축 `label`은 짧은 꼴, 툴팁 `range`는 `dateRangeText` · `dateText`로 만드는 것을 쓰는 법에 적었습니다(부품 API는 그대로).
+  - 조립 린트 `no-hand-date`가 잡는 길 둘을 더했습니다: 패키지 날짜 글 자르기(`dateText(…).slice(5)` · `split` · `replace`) · ISO 글 조각 이어 붙임(`${iso.slice(5, 7)}.${iso.slice(8, 10)}`).
+  - 하이픈 꼴 「2026-10-12」 · 24시간 「09:00」은 내지 않습니다(결정 162 G18 — 그대로).
+
+- 4c85960: 줄 카드(그림 + 글 가로) 목록 격자 — `CardGrid orientation="horizontal"`(결정 162 · 빈틈 G21).
+
+  - 격자가 안 카드의 방향을 쥡니다 — 안의 `ProductCard` · `LinkCard`(card)는 `orientation`을 적지 않고 격자를 따릅니다. 카드에 다르게 적으면 격자가 이기고 개발 중 경고가 납니다(한 격자에 방향 하나 — `photoRatio`와 같은 길).
+  - 최소 칸 256 하나로 끝까지 채웁니다(열 수를 적지 않음 — 판정 3B) — 부모 1168에서 네 열 · 928에서 세 열 · 좁으면 한 열. 틈은 세로 카드와 같은 격자 값(줄 `max(--kui-card-p, 16)` · 열 16 · `cardVariant="inset"`이면 그 0.75).
+  - `orientation="horizontal"`은 `size` · `photoRatio`를 받지 않습니다(tsc 오류 — 최소 칸이 하나이고, 가로 꼴은 격자 비율을 따르지 않음).
+  - 목록 뜻(`ul` · `li`)은 그대로입니다. 손 격자(`ul.grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4`)로 세우던 줄 카드는 이것으로 옮깁니다 — 조립 린트 `no-hand-grid` 안내에 같은 줄을 더했습니다.
+
+- 188067d: 첫 화면 띠(`OverviewPage hero`)에 제목 위 짧은 분류 글 자리가 생겼습니다 — `hero.eyebrow`(결정 162 · 빈틈 G22).
+
+  - 글만 받습니다(`eyebrow?: string` — 요소 · 알약 · 아이콘은 tsc 오류). 틀이 제목(h1) 밖 바로 위에 그리고, 페이지 제목은 핵심 문장 그대로입니다.
+  - 모양은 큰 알림(`Banner`)의 표지 글과 같습니다 — `--kui-x` 흐린 색 · 제목과 사이 4. 20자 안쪽으로 씁니다.
+
+  옮기는 법 — 설명 글 앞에 분류를 붙이던 첫 화면:
+
+  ```tsx
+  // 전
+  hero={{ title: "…", text: "자리표시 — 보조 설명 문장." }}
+  // 뒤
+  hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
+  ```
+
+- 3c74e3e: 왼쪽 필터 칸과 필터 서랍 단추가 같은 잣대로 바뀝니다 — `FilterToggle` · `FilterDrawer placement="auto"`(결정 162 · 빈틈 G23).
+
+  - 새 `FilterToggle` — 왼쪽 필터 칸(`Split layout="filter"`)이 숨는 폭(칸 상자 760 아래)에서만 보이는 서랍 단추 자리입니다. `Split filter` 상자가 칸 질의 이름 `kui-filter`를 열고 단추 자리가 그것을 잽니다 — 화면 폭이 아니라 칸 폭이라 화면 약 800–1023에서 칸과 단추가 함께 보이지 않습니다. 목록 틀의 `ListPageFilterToggle`은 같은 것으로 남습니다(같은 잣대 하나 — 옛 칸 질의 이름 `kui-list`는 걷음).
+  - `FilterDrawer placement="auto"` — 화면 768 아래 아래 시트(59) · 위 오른쪽 서랍(58)을 한 벌로 고릅니다(시트는 화면을 덮는 겹침이라 화면 폭 — M3 아래 시트 ↔ 옆 시트). 서버 · 첫 그림은 아래 시트이고, 열린 채 문턱을 넘으면 닫지 않고 놓임만 바뀝니다. 화면 폭 클래스로 서랍 두 벌을 그려 하나를 감추던 것은 이것 하나로 옮깁니다.
+
+- 39a06d1: `Split layout="aside"`의 옆칸을 시작 쪽에 둡니다 — `asideAt="start"`(결정 162 · 빈틈 G24).
+
+  - 「좁은 그림 + 글」 꼴입니다 — 첫째 자식이 시작 칸입니다(보이는 순서 = DOM 순서). 폭은 `asideWidth` 320 · 256 그대로, 두 칸이 되는 것도 부모 800 그대로입니다(Primer PageLayout.Pane `position`).
+  - 부모 800 아래에서는 시작 칸이 위로 쌓이고, 칸 폭(320 · 256) 그대로 시작선에 맞춥니다.
+  - `asideAt`은 `layout="aside"`만 받습니다(tsc 오류 — `half` · `filter`). 기본은 `end`(지금과 같음).
+  - 반반 `half` 안에 그림을 가운데 두거나 임의 열 폭(`grid-cols-[11rem_1fr]`)으로 세우던 자리는 이것으로 옮깁니다 — 조립 린트 `no-hand-grid` · `no-arbitrary-width` 안내에 같은 줄을 더했습니다.
+
+- 33cdf41: 첫 화면 띠(`OverviewPage hero`) 설명 글이 한 단계 커지고 제목과 사이가 넓어집니다(결정 162 · 빈틈 G26).
+
+  - 설명(`hero.text`)은 `--kui-s` 흐린 글입니다(촘촘 16 · 보통 18 · 넉넉 20 — GOV.UK body-l). 전에는 머리 설명 줄과 같은 `--kui-x`였습니다.
+  - [표지 글 · 제목] ↔ 설명 사이는 `--kui-space-5`(24 — Primer Brand Hero)입니다. 표지 글 ↔ 제목 사이 4와 설명 ↔ 행동 줄 사이는 그대로입니다.
+  - 히어로만 바뀝니다 — 머리 설명 줄과 표시 머리(`PageHead size="display"`)의 설명은 `--kui-x` 그대로입니다.
+  - 앱 쪽에서 바꿀 것은 없습니다. 띠 글 칸 안에 표지 글과 제목을 묶는 칸(`.kui-hero-head`)이 하나 생겼습니다.
+
+### Patch Changes
+
+- 6fc8591: AdminFrame: 옆 막대 끝 사용자 메뉴 단추 · 상단바에 포커스가 가도 문서가 밀리지 않습니다(결함 F7). 틀 위 흐름 속 띠(`--kui-top-h`)가 보이는 동안 옆 막대가 그만큼 줄어 첫 화면에서 막대 끝이 화면 안에 있고, 막대 끝 · 상단바 안 포커스의 스크롤 상자를 문서 아래 · 위 여백(scroll-padding)만큼 옮깁니다. 띠가 없는 화면의 모양은 그대로이고 앱이 덧댈 것은 없습니다.
+- a589559: 조립 린트의 손 꼴 규칙이 앱 컴포넌트에 넘긴 class를 보고, `hook lint`가 잴 폴더 밖 파일에 조립 검사를 돌리지 않습니다(결함 F8 · F16). 쓰는 앱에서 새로 빨강이 날 수 있습니다 — 메시지가 바꿀 부품을 가리킵니다. 정말 예외인 린트 자리는 그 줄 위에 「kui-allow 규칙: 이유」(탈출 장부 `kriedombu-ui check`).
+
+  - 손 꼴 규칙(`no-hand-grid` · `no-hand-surface` · `no-hand-sticky` · `no-hand-meter` · `no-hand-overlap`)이 받는 요소 판정 하나를 씁니다 — 날 요소 · 바깥 패키지 요소에 더해 앱 컴포넌트(`import … from "./parts"` · 같은 파일에서 만든 컴포넌트) · HeroUI 요소에 넘긴 class도 봅니다. 앱 컴포넌트는 받은 class를 제 요소에 그대로 넘기므로 `<RowCards className={cards} />`(`const cards = "grid gap-4 md:grid-cols-2"`)도 손 격자입니다 → `CardGrid` · `Columns`. 전에는 날 요소(`no-hand-grid`) · 날 요소와 바깥 패키지(`no-hand-surface` · `no-hand-meter`)만 봐서 놓쳤습니다. kui 컴포넌트에 넘긴 class는 그대로 `no-restyle` 하나만 잡습니다.
+  - class를 받는 속성은 `className` · `classNames`와 앱 컴포넌트의 `*ClassName`(`itemClassName` 등)입니다.
+  - 같은 파일 상수 풀기(const · let 선언의 값 · 템플릿 글 조각 · `cn()` · `clsx()` · `twMerge()` 인자 · 조건 양쪽)는 도우미 하나로 모았고, `no-stat-panel`도 같은 도우미로 상수에 담은 제목(`const label = "등급 — 플러스"` → `<Panel title={label} />`)을 잡습니다.
+  - 조립 측정기(`measure:assembly`)도 같은 받는 요소로 셉니다 — 앱 컴포넌트 · HeroUI에 붙은 표면 조합은 「1 손 표면」으로, 「1′ 덧칠한 표면」은 kui 컴포넌트에 붙은 것만(두 줄의 합은 같음).
+  - `hook lint`(PostToolUse): 고친 파일이 잴 폴더(`KUI_CHECK_DIRS` · `package.json "kriedombu-ui".check` · 없으면 있는 `app` · `src` · `components` · `lib` · `hooks`) 밖이면 덮기 검사(`check`)를 돌리지 않습니다 — 시험 스크립트가 DOM을 읽는 `[data-slot=…]` 선택자를 「안쪽 부름」으로 보고 막던 것. 앱의 ESLint는 앱 설정 그대로 돕니다. 잴 폴더 풀이는 `hook stop`과 같은 함수 하나입니다.
+
+- 9b388a0: 「주 + 보조」 두 칸(옛 2 : 1 — 대시보드 차트 + 할 일)은 `Split layout="aside"`라고 안내합니다(결정 162 · 빈틈 G20). 비율 칸(2fr 1fr)은 더하지 않습니다 — 옆칸 폭은 열거형 그대로(256 · 320 · `half`).
+
+  - 조립 린트 `no-hand-grid` · `no-arbitrary-width`의 안내 글에 「주 + 보조(2 : 1) 칸은 Split aside(옆칸 320 · 256 — 비율 칸은 두지 않음)」를 더했습니다.
+  - 쓰는 법(`/parts/grid`) · README 6절에 같은 줄을 적었습니다. 코드 바뀜은 없습니다.
+
+- bd433c5: `CardGrid`는 좁은 폭에서 n번째부터 카드를 감추지 않습니다 — 「하지 않음」으로 적었습니다(결정 162 · 빈틈 G25).
+
+  - 마지막 줄 빈칸은 그대로 둡니다. 감추면 그 폭의 사용자가 항목을 잃습니다(WCAG 1.4.10). 줄을 맞추려면 앱이 카드 개수(자료 — 넷 · 여섯)를 고릅니다(Shopify Dawn `products_to_show`).
+  - 쓰는 법(`/parts/grid` 쓰지 말 것) · README 6절에 적었습니다. 코드 바뀜은 없습니다.
+
+- 5938cbc: 렌더 검사가 transform을 알고, 폭이 0인 크기 봉쇄 칸을 잡습니다(빈틈 F14 · F15 — 웹 D12). 기운 표지에서 난 헛경보는 사라지고, 내용 폭 감쌈 안의 판은 새로 빨강이 날 수 있습니다 — 메시지가 고칠 것을 가리킵니다.
+
+  - 렌더 검사(`kriedombu-ui render` · `kriedombu-ui/testing` `checkRender` · 훅 `hook stop`)는 잴 동안 쪽의 transform(`transform` · `translate` · `rotate` · `scale`)을 끄고 레이아웃 좌표로 잽니다(끝나면 인라인 스타일을 그대로 되돌림 · 옮김 효과 없음). 잘라 냄(⑩ 잘린 글 · ② 잘린 단추)은 자르는 상자의 좌표계에서 대고, 글과 자르는 상자 사이의 transform만 행렬로 다시 얹습니다 — 기운 표지(`-rotate-12` 감쌈 안 `Photo` 자리표시) 안 줄 제한 글은 잘림이 아니고, 기운 상자 안에서 정말 넘친 글 · 상자 안에서 밀려 나간 줄은 그대로 위반입니다. ⑨ 크기 0인 그림 · 알약 판별도 화면의 축 맞춘 상자가 아니라 레이아웃 크기로 잽니다.
+  - ⑨ 크기 0인 칸: 보이는 크기 봉쇄 칸(`container-type`이 `inline-size` · `size` — `Panel` 등 부모 너비로 접는 컴포넌트의 뿌리)에 글이나 자식이 있는데 내용 폭(`size`면 높이도)이 1px 아래면 위반입니다. 크기 봉쇄는 제 내용으로 폭을 정하지 않아 `self-start` · `items-start` · `w-fit` 감쌈 안에서 폭이 0이 됩니다 — 감쌈을 늘이거나 `Row` · `Split`의 칸에 둡니다. 보고서에 `zeroBoxes`가 생깁니다. `Panel` 쓰는 법 · README 6절에 같은 주의를 적었습니다.
+
 ## 0.5.1
 
 ### Patch Changes
