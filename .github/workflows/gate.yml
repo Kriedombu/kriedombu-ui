@@ -29,7 +29,15 @@ jobs:
           node-version: "26.13.1"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      # 브라우저: --with-deps(apt)를 쓰지 않는다 — ubuntu-24.04 러너에는 chromium 헤드리스 셸의 시스템 라이브러리가 이미 있고,
+      # apt 미러가 느린 날 이 단계가 938초 걸려 20분 제한에 걸림(2026-12-08 run 48108285872 · 평소 14초 · WordPress Core #62822도 같은 까닭으로 뺌).
+      # 브라우저 파일은 잠금 파일(= Playwright 판)마다 캐시하고, 받기는 5분 안에 끝나야 한다
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --only-shell chromium
+        timeout-minutes: 5
       - run: pnpm gate:fast
       - run: pnpm check:residue
       - run: pnpm check:terms
