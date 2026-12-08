@@ -10,6 +10,7 @@ import { AppLink } from "../behavior/aria-router.js";
 import { domProps } from "../core/dom-props.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { observeSize } from "../core/observe-size.js";
+import { useCardOrientation } from "./card-variant.js";
 /** 잘렸는지 — 폭이 바뀌거나 글꼴이 늦게 와도 다시 잰다 */
 function useCut(ref, text) {
     const [cut, setCut] = useState(false);
@@ -25,9 +26,15 @@ function useCut(ref, text) {
     }, [ref, text]);
     return cut;
 }
-export function LinkCard({ href, layout = "card", title, description, media, eyebrow, orientation = "vertical", icon, status, statusText, isPending = false, ...rest }) {
+export function LinkCard({ href, layout = "card", title, description, media, eyebrow, orientation: ownOrientation, icon, status, statusText, isPending = false, ...rest }) {
     const name = useRef(null);
     const cut = useCut(name, title);
+    // 방향(결정 162 G21) — 격자 → 카드 → vertical
+    const { orientation, warning: orientationWarning } = useCardOrientation("LinkCard", layout === "card" ? ownOrientation : undefined);
+    useEffect(() => {
+        if (process.env.NODE_ENV !== "production" && orientationWarning)
+            console.warn(orientationWarning);
+    }, [orientationWarning]);
     useEffect(() => {
         if (process.env.NODE_ENV !== "production" &&
             status === "todo" &&

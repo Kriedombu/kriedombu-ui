@@ -25,7 +25,7 @@
       "tsType": {
         "name": "readonly BarDatum[]"
       },
-      "description": "막대 — { label, value, range? }"
+      "description": "막대 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: \"short\", today }) 「10.12」(다른 해만 「2025.12.29」), 툴팁 · 글 요약의 기간 range는 dateRangeText 「11.16 - 11.22」(결정 162 G19)"
     },
     "name": {
       "required": true,
@@ -90,7 +90,7 @@
     {
       "id": "bars--1",
       "name": "쓰는 법",
-      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame title=\"최근 7일 주문\" summary=\"화요일이 가장 많습니다(42건)\">\n  <Bars name=\"주문 수\" data={days} />\n</ChartFrame>"
+      "snippet": "import { Bars, ChartFrame, dateRangeText, dateText } from \"kriedombu-ui\"\n\nconst axis = { style: \"short\", today } as const\nconst week = { label: dateText(from, axis), range: dateRangeText(from, to, axis), value: orders }\n\n<ChartFrame title=\"최근 4주 주문\" summary={`가장 많은 주는 ${week.range}입니다`}>\n  <Bars name=\"주문 수\" data={[week]} />\n</ChartFrame>"
     },
     {
       "id": "bars--2",

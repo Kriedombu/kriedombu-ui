@@ -8,7 +8,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 결정 161 G2(B — 자료형): 아래 자리 사용자 메뉴는 자료(user.items — 웹 SiteFrame account와 같은 형 · Polaris TopBar.UserMenu) · 접힘은 SideNav와 같은 이름의
 // 평평한 셋(defaultIsRail · isRail · onRailChange — Carbon · Atlassian · ProLayout) · 지금 위치는 current 통과(안 주면 NavLocation 자동).
 // 접힘 저장(쿠키)은 앱 몫 — 서버 레이아웃이 읽어 defaultIsRail로, onRailChange에서 적는다(Atlassian 「persisted state … onCollapse」 · 명세 81)
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "../button/Button.js";
 import { ThemeMenu } from "../button/ThemeMenu.js";
 import { useCopy } from "../copy/copy-context.js";
@@ -36,8 +36,35 @@ function AdminUser({ user }) {
     const button = (_jsx(Button, { variant: "ghost", fullWidth: true, "aria-label": copy.userMenuFor([name, description].filter(Boolean).join(" ")), "data-slot": "admin-user", children: _jsx(Person, { size: "sm", name: name, description: description, src: avatar }) }));
     return (_jsx(UserMenu, { items: items, placement: "top start", trigger: isRail ? (_jsx(Tooltip, { content: name, delay: 0, describes: false, placement: "end", offset: 8, children: button })) : (button) }));
 }
+/** 옆 막대에 내린 만큼(--_scrolled)을 적는다 — 틀 위 띠(--kui-top-h)가 보이는 동안 막대를 그만큼 줄이는 데 쓴다(결함 F7 · templates.css).
+ *  화면 높이를 넘는 띠는 없으니 화면 높이에서 멈춘다(더 내려도 다시 적지 않음) */
+function useScrolled(ref) {
+    useEffect(() => {
+        const el = ref.current;
+        if (!el)
+            return;
+        let last = -1;
+        const write = () => {
+            const v = Math.round(Math.min(Math.max(window.scrollY, 0), window.innerHeight));
+            if (v === last)
+                return;
+            last = v;
+            el.style.setProperty("--_scrolled", `${v}px`);
+        };
+        write();
+        window.addEventListener("scroll", write, { passive: true });
+        window.addEventListener("resize", write);
+        return () => {
+            window.removeEventListener("scroll", write);
+            window.removeEventListener("resize", write);
+            el.style.removeProperty("--_scrolled");
+        };
+    }, [ref]);
+}
 /** 어드민 셸 틀 */
 export function AdminFrame({ brand, nav, user, crumbs, isRail, defaultIsRail, onRailChange, current, children, ...rest }) {
     const { name, logo, ...brandRest } = brand;
-    return (_jsx(Shell, { ...domProps(rest), children: _jsx(SideNavRoot, { items: nav, isRail: isRail, defaultIsRail: defaultIsRail, onRailChange: onRailChange, current: current, logo: logo, brand: _jsx("span", { ...domProps(brandRest, "admin-brand"), className: "kui-admin-brand", children: name }), footer: user ? _jsx(AdminUser, { user: user }) : undefined, children: _jsxs("div", { className: "kui-admin-frame", children: [_jsx("div", { className: "kui-admin-side", children: _jsx(SideNav, {}) }), _jsxs("div", { className: "kui-admin-body", children: [_jsx(TopBar, { crumbs: crumbs }), _jsx("main", { id: "main", tabIndex: -1, className: "kui-admin-main", children: children })] })] }) }) }));
+    const sideRef = useRef(null);
+    useScrolled(sideRef);
+    return (_jsx(Shell, { ...domProps(rest), children: _jsx(SideNavRoot, { items: nav, isRail: isRail, defaultIsRail: defaultIsRail, onRailChange: onRailChange, current: current, logo: logo, brand: _jsx("span", { ...domProps(brandRest, "admin-brand"), className: "kui-admin-brand", children: name }), footer: user ? _jsx(AdminUser, { user: user }) : undefined, children: _jsxs("div", { className: "kui-admin-frame", children: [_jsx("div", { ref: sideRef, className: "kui-admin-side", children: _jsx(SideNav, {}) }), _jsxs("div", { className: "kui-admin-body", children: [_jsx(TopBar, { crumbs: crumbs }), _jsx("main", { id: "main", tabIndex: -1, className: "kui-admin-main", children: children })] })] }) }) }));
 }

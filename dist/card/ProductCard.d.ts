@@ -48,7 +48,7 @@ export type ProductCardProps = DomProps & ProductCardMedia & {
     /** 그림 틀 비율(사진 · media 모두 · 기본 1:1) — 격자 밖 카드만 적는다. 94 CardGrid 안에서는 격자 photoRatio가 정한다(다르게 적으면 격자가 이김 · 개발 경고).
      *  가로 꼴은 사진 갈래만 이 비율(media는 안 그림 비율 그대로) */
     ratio?: PhotoRatio;
-    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+    /** vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) — 격자 밖 카드만 적는다. 94 CardGrid 안에서는 격자 orientation이 정한다(다르게 적으면 격자가 이김 · 개발 경고 — 결정 162 G21) */
     orientation?: "vertical" | "horizontal";
 };
-export declare function ProductCard({ href, name, headingLevel, photo, media, eyebrow, description, code, spec, badges, price, action, variant, ratio, orientation, ...rest }: ProductCardProps): import("react").JSX.Element;
+export declare function ProductCard({ href, name, headingLevel, photo, media, eyebrow, description, code, spec, badges, price, action, variant, ratio, orientation: ownOrientation, ...rest }: ProductCardProps): import("react").JSX.Element;

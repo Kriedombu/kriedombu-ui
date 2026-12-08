@@ -71,12 +71,12 @@
     {
       "id": "chart-frame--1",
       "name": "쓰는 법",
-      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame title=\"최근 7일 주문\" summary=\"화요일이 가장 많습니다(42건)\">\n  <Bars name=\"주문 수\" data={days} />\n</ChartFrame>"
+      "snippet": "import { Bars, ChartFrame, dateRangeText, dateText } from \"kriedombu-ui\"\n\nconst axis = { style: \"short\", today } as const\nconst week = { label: dateText(from, axis), range: dateRangeText(from, to, axis), value: orders }\n\n<ChartFrame title=\"최근 4주 주문\" summary={`가장 많은 주는 ${week.range}입니다`}>\n  <Bars name=\"주문 수\" data={[week]} />\n</ChartFrame>"
     },
     {
       "id": "chart-frame--2",
       "name": "데모 앱 /parts/chart-bars",
-      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame\n  title=\"주간 매출(12주)\"\n  summary=\"10월 2주가 1,500,000원으로 가장 많습니다. 12주 합계는 13,300,000원입니다.\"\n>\n  <Bars\n    data={WEEKS}\n    name=\"결제 합계\"\n    format={won}\n    axis={wonAxis}\n    onActiveChange={setOwn}\n  />\n</ChartFrame>"
+      "snippet": "import { Bars, ChartFrame } from \"kriedombu-ui\"\n\n<ChartFrame title=\"주간 매출(12주)\" summary={WEEKS_SUMMARY}>\n  <Bars\n    data={WEEKS}\n    name=\"결제 합계\"\n    format={won}\n    axis={wonAxis}\n    onActiveChange={setOwn}\n  />\n</ChartFrame>"
     },
     {
       "id": "chart-frame--3",

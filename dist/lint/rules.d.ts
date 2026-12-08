@@ -70,6 +70,14 @@ export declare const HAND_DATE_PATHS: readonly [{
     readonly what: "ISO 날짜 글 바꿔 끼움(replaceAll(\"-\", \".\") · replace(/-/g, \"/\"))";
     readonly example: "<p>{iso.slice(0, 10).replaceAll(\"-\", \".\")}</p>";
     readonly head: "const iso = \"2026-11-25\"\n";
+}, {
+    readonly what: "패키지 날짜 글 자르기(dateText(…).slice · split · replace)";
+    readonly example: "<p>{dateText(iso).slice(5)}</p>";
+    readonly head: "import { dateText } from \"kriedombu-ui\"\nconst iso = \"2026-10-12\"\n";
+}, {
+    readonly what: "ISO 날짜 글 조각 이어 붙임(「${iso.slice(5, 7)}.${iso.slice(8, 10)}」)";
+    readonly example: "<p>{`${iso.slice(5, 7)}.${iso.slice(8, 10)}`}</p>";
+    readonly head: "const iso = \"2026-10-12\"\n";
 }];
 /** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
 export declare const HAND_DATE_CLEAN: readonly [{
@@ -96,6 +104,18 @@ export declare const HAND_DATE_CLEAN: readonly [{
     readonly what: "패키지 날짜 함수";
     readonly example: "<p>{dateText(\"2026-11-25\")} {dateTimeText(\"2026-11-25T09:10\")}</p>";
     readonly head: "import { dateText, dateTimeText } from \"kriedombu-ui\"\n";
+}, {
+    readonly what: "패키지 짧은 꼴을 글에 이어 붙임";
+    readonly example: "<p>{`${dateText(iso, { style: \"short\" })}부터 ${dateText(iso)}까지`}</p>";
+    readonly head: "import { dateText } from \"kriedombu-ui\"\nconst iso = \"2026-10-12\"\n";
+}, {
+    readonly what: "앞뒤를 잘라 줄인 글(「abcd…0123」)";
+    readonly example: "<p>{`${id.slice(0, 4)}…${id.slice(-4)}`}</p>";
+    readonly head: "const id = \"abcdef0123\"\n";
+}, {
+    readonly what: "날짜 함수가 아닌 글 자르기";
+    readonly example: "<p>{title.slice(0, 10)} {name.split(\" \")[0]}</p>";
+    readonly head: "const title = \"가나다\"\nconst name = \"가 나\"\n";
 }];
 /** 규칙 이름 → 규칙 */
 export declare const RULES: Readonly<Record<string, Rule.RuleModule>>;

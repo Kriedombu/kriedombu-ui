@@ -5,8 +5,8 @@ export type FilterDrawerProps = DomProps & {
     label?: string;
     /** 걸린 조건 수 — 0이면 숫자를 붙이지 않음(05 10-27) */
     count?: number;
-    /** right(기본) · left는 서랍 58, bottom은 아래 시트 59(손잡이 + ×) */
-    placement?: "right" | "left" | "bottom";
+    /** right(기본) · left는 서랍 58, bottom은 아래 시트 59(손잡이 + ×), auto는 화면 768 아래 아래 시트 · 위 오른쪽 서랍(한 벌 — 결정 162 G23-2 · 3) */
+    placement?: "right" | "left" | "bottom" | "auto";
     /** 닫고 결과로 가는 단추 글 — 「24개 보기」는 앱이 만든다. 0건이면 앱이 준 글 그대로 */
     resultLabel?: string;
     /** 결과 수를 불러오는 동안 — 주 단추가 앞 글을 지키고 처리 중(05 10-27) */

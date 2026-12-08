@@ -406,7 +406,7 @@
       "id": "card-grid",
       "name": "CardGrid",
       "import": "import { CardGrid } from \"kriedombu-ui\"",
-      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
       "layer": "원자",
       "manifest": "dist/manifest/components/CardGrid.json"
     },
@@ -494,7 +494,7 @@
       "id": "columns",
       "name": "Columns",
       "import": "import { Columns } from \"kriedombu-ui\"",
-      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
       "layer": "원자",
       "manifest": "dist/manifest/components/Columns.json"
     },
@@ -826,11 +826,19 @@
       "layer": "유기체",
       "manifest": "dist/manifest/components/FilterPick.json"
     },
+    "filter-toggle": {
+      "id": "filter-toggle",
+      "name": "FilterToggle",
+      "import": "import { FilterToggle } from \"kriedombu-ui\"",
+      "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "layer": "원자",
+      "manifest": "dist/manifest/components/FilterToggle.json"
+    },
     "focus-page": {
       "id": "focus-page",
       "name": "FocusPage",
       "import": "import { FocusPage } from \"kriedombu-ui\"",
-      "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반",
+      "summary": "셸 밖에서 한 가지 일(로그인 · 가입) — 화면 높이 가운데 한 열(최대 400), split은 소개와 반반. 판 · 판 안 맨 위 제목(h1 — 다른 페이지 틀 제목과 같은 크기) · 설명은 틀이 그림(header — 결정 162 G15)",
       "layer": "템플릿",
       "manifest": "dist/manifest/components/FocusPage.json"
     },
@@ -1518,7 +1526,7 @@
       "id": "split",
       "name": "Split",
       "import": "import { Split } from \"kriedombu-ui\"",
-      "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+      "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
       "layer": "원자",
       "manifest": "dist/manifest/components/Split.json"
     },

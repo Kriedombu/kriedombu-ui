@@ -11,7 +11,7 @@ export type LinkCardProps = DomProps & {
     media?: ReactNode;
     /** card의 제목 위 짧은 글(분류 · 상태) */
     eyebrow?: ReactNode;
-    /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록) */
+    /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(줄 목록). 94 CardGrid 안에서는 격자 orientation이 정한다(다르게 적으면 격자가 이김 · 개발 경고 — 결정 162 G21) */
     orientation?: "vertical" | "horizontal";
     /** tile의 그림(24 · 선 1.6) */
     icon?: ReactNode;
@@ -22,7 +22,7 @@ export type LinkCardProps = DomProps & {
     /** 이동 중 — 흐리지 않고, 다시 눌러도 나가지 않는다 */
     isPending?: boolean;
 };
-export declare function LinkCard({ href, layout, title, description, media, eyebrow, orientation, icon, status, statusText, isPending, ...rest }: LinkCardProps): import("react").JSX.Element;
+export declare function LinkCard({ href, layout, title, description, media, eyebrow, orientation: ownOrientation, icon, status, statusText, isPending, ...rest }: LinkCardProps): import("react").JSX.Element;
 export type LinkTilesProps = DomProps & {
     /** 목록 이름 */
     "aria-label"?: string;

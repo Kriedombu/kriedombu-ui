@@ -18,5 +18,6 @@ export type ListPageFilterToggleProps = DomProps & {
     /** 필터 서랍 단추(36 FilterDrawer) */
     children: ReactNode;
 };
-/** 왼쪽 필터 칸이 숨는 폭(목록 틀 760 아래)에서만 보이는 자리 — 검색 줄 안의 필터 서랍 단추를 담는다 */
+/** 왼쪽 필터 칸이 숨는 폭(목록 틀 760 아래)에서만 보이는 자리 — 검색 줄 안의 필터 서랍 단추를 담는다.
+ *  94 FilterToggle과 같은 것(목록 틀 밖 Split filter에도 쓰는 이름 — 결정 162 G23-1) — 칸 질의 kui-filter 하나로 칸과 함께 바뀐다 */
 export declare function ListPageFilterToggle({ children, ...rest }: ListPageFilterToggleProps): import("react").JSX.Element;

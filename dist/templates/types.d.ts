@@ -51,9 +51,11 @@ export type PageHeroMedia = {
  *  넓으면(띠 760부터) 글 60 : 그림 40 · 그림은 끝 쪽 화면 끝까지 · 좁으면 그림을 글 아래 16:9로 화면 끝에서 끝까지(G4-2 · 3 · 4 · 8).
  *  바탕 accent-soft · 위아래 64 · 최소 높이 없음(G4-5 · 6) · 제목은 표시 단계(띠 1024 아래 35/40 · 위 60/60 — G4-9 · G5) */
 export type PageHero = DomProps & {
+    /** 제목 위 짧은 분류 글(20자 안쪽 — Carbon eyebrow · Primer Hero.Label) — 틀이 h1 밖 위에 --kui-x 흐린 색 · 제목과 사이 4로 그린다(결정 162 G22). 글만 받음 */
+    eyebrow?: string;
     /** 쪽의 h1 — 줄을 나눠 보이려면 줄마다 하나(넓은 폭 · 좁은 폭 모두 그 자리에서 줄바꿈) */
     title: string | readonly string[];
-    /** 제목 아래 설명 */
+    /** 제목 아래 설명 — 틀이 --kui-s 흐린 글 · 제목과 사이 24로 그린다(결정 162 G26 · 히어로만) */
     text?: string;
     /** 채운 단추 하나(Primer Hero primaryAction) — 행동 줄 맨 앞 */
     primaryAction?: HeroAction;

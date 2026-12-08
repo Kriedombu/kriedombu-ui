@@ -22,11 +22,13 @@ import { AppLink } from "../behavior/aria-router.js";
 import { domProps } from "../core/dom-props.js";
 import { Photo } from "../photo/Photo.js";
 import { Truncate } from "../text/Truncate.js";
-import { useGridCardVariant, useGridPhotoRatio, } from "./card-variant.js";
+import { useCardOrientation, useGridCardVariant, useGridPhotoRatio, } from "./card-variant.js";
 import { frameRatio, gridRatioWarning, mediaRatioWarning, } from "./product-ratio.js";
-export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebrow, description, code, spec, badges, price, action, variant, ratio, orientation = "vertical", ...rest }) {
+export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebrow, description, code, spec, badges, price, action, variant, ratio, orientation: ownOrientation, ...rest }) {
     const badgeId = useId();
     const fromGrid = useGridCardVariant();
+    // 방향(결정 162 G21) — 격자 → 카드 → vertical
+    const { orientation, warning: orientationWarning } = useCardOrientation("ProductCard", ownOrientation);
     // 그림 틀 비율(결정 161 G10) — 세로는 격자 → 카드 → 1:1 · 가로는 카드 → 1:1
     const ratioIn = {
         orientation,
@@ -43,6 +45,8 @@ export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebro
             return;
         if (gridWarning)
             console.warn(gridWarning);
+        if (orientationWarning)
+            console.warn(orientationWarning);
         // 세로 틀에 넣은 그림의 제 비율(안 비율 틀 110 · 89의 data-ratio)이 틀과 다르면 — 틀이 이김(card.css)
         if (!vertical)
             return;
@@ -52,7 +56,7 @@ export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebro
         const w = mediaRatioWarning(frame, inner);
         if (w)
             console.warn(w);
-    }, [gridWarning, vertical, frame]);
+    }, [gridWarning, orientationWarning, vertical, frame]);
     if (process.env.NODE_ENV !== "production" &&
         variant &&
         fromGrid &&

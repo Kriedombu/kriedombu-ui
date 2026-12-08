@@ -3,8 +3,8 @@
   "name": "CardGrid",
   "path": "dist/layout/Grid.d.ts",
   "import": "import { CardGrid } from \"kriedombu-ui\"",
-  "summary": "카드 줄 세우기(CardGrid) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable",
+  "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 폭에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
   "description": "카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다",
   "jsDocTags": {},
   "layer": "원자",
@@ -20,16 +20,6 @@
         "name": "string"
       }
     },
-    "size": {
-      "required": false,
-      "tsType": {
-        "name": "\"sm\" | \"md\" | \"lg\""
-      },
-      "defaultValue": {
-        "value": "\"md\""
-      },
-      "description": "카드 최소 너비 — sm · md · lg"
-    },
     "cardVariant": {
       "required": false,
       "tsType": {
@@ -38,7 +28,34 @@
       "defaultValue": {
         "value": "\"flush\""
       },
-      "description": "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함"
+      "description": "flush(B2B · 기본) · inset(쇼핑몰) — 안 카드 variant와 gap을 함께 정함. 그림 틀 비율은 photoRatio(1:1 기본 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 — 격자 하나에 하나)"
+    },
+    "children": {
+      "required": true,
+      "tsType": {
+        "name": "ReactNode"
+      }
+    },
+    "orientation": {
+      "required": false,
+      "tsType": {
+        "name": "\"vertical\" | \"horizontal\""
+      },
+      "defaultValue": {
+        "value": "\"vertical\""
+      },
+      "description": "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 격자 하나에 방향 하나(카드에는 적지 않음)"
+    },
+    "size": {
+      "required": false,
+      "tsType": {
+        "name": "\"sm\" | \"md\" | \"lg\""
+      },
+      "defaultValue": {
+        "value": "\"md\""
+      },
+      "description": "세로 카드 최소 너비 — sm · md · lg",
+      "only": "orientation=vertical"
     },
     "photoRatio": {
       "required": false,
@@ -48,13 +65,7 @@
       "defaultValue": {
         "value": "\"1:1\""
       },
-      "description": "안 상품 카드의 그림 틀 비율 — 1:1(기본) · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · 격자 하나에 하나(카드에는 적지 않음)"
-    },
-    "children": {
-      "required": true,
-      "tsType": {
-        "name": "ReactNode"
-      }
+      "only": "orientation=vertical"
     }
   },
   "passthrough": [
@@ -73,7 +84,7 @@
     {
       "id": "card-grid--1",
       "name": "쓰는 법",
-      "snippet": "import { CardGrid, Split } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n</Split>"
+      "snippet": "import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from \"kriedombu-ui\"\n\n<Split layout=\"filter\">\n  {filters}\n  <Stack gap=\"item\">\n    <FilterToggle>\n      <FilterDrawer placement=\"auto\">{filters}</FilterDrawer>\n    </FilterToggle>\n    <CardGrid cardVariant=\"inset\" photoRatio=\"4:5\">{cards}</CardGrid>\n  </Stack>\n</Split>"
     },
     {
       "id": "card-grid--2",

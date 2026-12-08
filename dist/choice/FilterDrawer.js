@@ -4,8 +4,10 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 // 아래 단추 둘: 「초기화」(테두리) · 닫고 결과로(주 단추 — 「24개 보기」는 앱의 글)(05 10-22 · 26 · 29). onReset이 없으면 주 단추 하나
 // 초기화하면 그 자리에 「실행 취소」가 다음 조건을 걸거나 화면을 떠날 때까지 남는다(05 10-28 — 초를 세지 않음)
 // 원본: 대런 웹 kit/filter-drawer.tsx:19-116 · 견본 견본.jsx:42 · 130(Dr) · 부품.css:392-396
+// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 칸이 아니라 화면 폭으로 놓임을 고른다(M3 아래 시트 ↔ 옆 시트 · 문턱 768 = Radix sm).
+//   서버 · 첫 그림은 아래 시트 · 열린 채 문턱을 넘으면 닫지 않고 놓임만 바꾼다(열림은 이 부품이 쥠 — 앱의 isOpen이 있으면 그것)
 import { SlidersHorizontal } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AppLink } from "../behavior/aria-router.js";
 import { useReady } from "../behavior/use-ready.js";
 import { buttonAttrs } from "../button/attrs.js";
@@ -17,9 +19,26 @@ import { BottomSheet } from "../overlay/BottomSheet.js";
 import { Drawer } from "../overlay/Drawer.js";
 import { CountBadge } from "../status/CountBadge.js";
 import { useRenderState } from "../core/render-state.js";
+/** auto 놓임의 문턱 — 화면 768부터 오른쪽 서랍 */
+const WIDE = "(min-width: 768px)";
+/** 화면이 문턱 위인가 — 서버 · 첫 그림은 아래(false). on이 아니면 재지 않음 */
+function useWideScreen(on) {
+    return useSyncExternalStore((cb) => {
+        if (!on)
+            return () => { };
+        const m = matchMedia(WIDE);
+        m.addEventListener("change", cb);
+        return () => m.removeEventListener("change", cb);
+    }, () => on && matchMedia(WIDE).matches, () => false);
+}
 export function FilterDrawer({ label, count = 0, placement = "right", resultLabel, isLoading = false, onReset, resetHref, onUndo, undoHref, replace = true, isOpen, defaultOpen, onOpenChange, isDisabled = false, children, ...rest }) {
     const copy = useCopy().filterDrawer;
     const ready = useReady();
+    // auto — 화면 폭으로 놓임 · 열림은 여기서 쥐어 놓임이 바뀌어도 이어진다
+    const auto = placement === "auto";
+    const wide = useWideScreen(auto);
+    const [ownOpen, setOwnOpen] = useState(defaultOpen ?? false);
+    const side = auto ? (wide ? "right" : "bottom") : placement;
     const name = label ?? copy.label;
     const n = Math.max(0, Math.floor(count) || 0);
     const isLink = Boolean(resetHref);
@@ -67,10 +86,16 @@ export function FilterDrawer({ label, count = 0, placement = "right", resultLabe
         footer,
         // 안의 조건 링크는 서랍을 닫지 않는다 — 바꾸는 즉시 적용되고 결과 단추로 닫는다(대런 웹)
         closeOnLink: false,
-        isOpen,
-        defaultOpen,
-        onOpenChange,
+        ...(auto
+            ? {
+                isOpen: isOpen ?? ownOpen,
+                onOpenChange: (o) => {
+                    setOwnOpen(o);
+                    onOpenChange?.(o);
+                },
+            }
+            : { isOpen, defaultOpen, onOpenChange }),
         children,
     };
-    return placement === "bottom" ? (_jsx(BottomSheet, { ...sheet })) : (_jsx(Drawer, { ...sheet, placement: placement, size: "panel" }));
+    return side === "bottom" ? (_jsx(BottomSheet, { ...sheet })) : (_jsx(Drawer, { ...sheet, placement: side, size: "panel" }));
 }

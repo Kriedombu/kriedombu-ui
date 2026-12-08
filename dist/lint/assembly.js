@@ -324,11 +324,11 @@ export const METER_REPLACES = `${handReplaces("막대")} — 양 · 한도가 �
 /** 그림을 판 밖으로 걸친 손 배치 대신 쓸 것 */
 export const OVERLAP_REPLACES = "그림은 판 안에 둡니다 — Panel 안 Row(시작 칸에 Photo · 폭은 칸이), 그림이 주인공인 카드는 ProductCard · LinkCard의 그림 자리. 음수 위치로 판 밖에 걸치면 판의 여백 · 모서리 · 쌓임을 시스템이 모릅니다";
 /** 페이지 제목(날 h1) 대신 쓸 것 — 틀이 h1 하나를 그린다(4.9 「main 하나 · h1 하나」) */
-export const H1_REPLACES = "페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title";
+export const H1_REPLACES = '페이지 틀의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden · 상세 옆칸 맨 위 제목은 DetailPage headerAt="aside") · 가운데 한 장 FocusPage header.title(판 안 맨 위) · 첫 화면 띠 OverviewPage hero.title · DocumentPage bar.title';
 /** 손 격자 대신 쓸 것 */
-export const GRID_REPLACES = "카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant), 칸 나눔은 Columns · Split · SplitPane";
+export const GRID_REPLACES = '카드 줄은 CardGrid(열 수 · 카드 폭은 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 꼴 cardVariant · 그림 + 글 가로 줄 카드 목록은 orientation="horizontal"), 칸 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 칸은 Split aside(옆칸 320 · 256 — 비율 칸은 두지 않음), 좁은 그림 + 글([11rem_1fr] 같은 왼쪽(시작) 좁은 칸)은 Split aside asideAt="start"';
 /** 손 sticky 대신 쓸 것 */
-export const STICKY_REPLACES = "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame";
+export const STICKY_REPLACES = "상세 · 폼 옆칸은 DetailPage · FormPage asideSticky(결정 161 G7), 상세 본문 칸(사진 칸)은 DetailPage mainSticky(결정 162 G17), 아래 고정 막대는 StickyBar, 머리글은 셸 틀 SiteFrame · AdminFrame";
 /** 손 링크 꼴 대신 쓸 것 */
 export const LINK_REPLACES = "글 속 링크는 TextLink(색 · 밑줄 · 초점 · 바깥 링크 표시는 부품이), 모양 없는 이동은 AppLink(class 없이), 단추 꼴 이동은 ButtonLink";
 /** 값을 제목에 넣은 판 대신 쓸 것 */

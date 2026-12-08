@@ -5,6 +5,10 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 배치: 이름 줄 격자(Mulligan 「Layout Breakouts」 · Comeau 「Full-Bleed」 · Powell left-only) — 글은 쪽 열에 서고(Carbon 「type never hangs」) 그림만 끝 쪽
 //   화면 끝(full-end)까지 번진다. 셸 main이 이미 화면 폭이라 100vw를 쓰지 않는다. 글 칸은 Container(full)라 본문 Container와 같은 왼쪽 선 · 이름 kui 칸을 연다
 //   (안의 단추 줄이 글 칸 폭으로 바뀜 — 부모 480 아래 꽉 참). 표시 단계 문턱은 띠 폭(kui-hero 1024)으로 잰다
+// 표지 글(eyebrow — 결정 162 G22 · docs/빈틈-G15-G27-판정.md G22-1 … 3): 닫힌 글 자료 · h1 밖 위(페이지 제목은 핵심 문장 그대로) · --kui-x 흐린 색 · 제목과 사이 4
+//   (결정 161 G6-3 Banner eyebrow와 같은 값 — Primer Hero.Label muted · GOV.UK caption)
+// 설명(결정 162 G26 · 같은 판정 파일 G26-1 … 3): --kui-s 흐린 글(GOV.UK body-l) · [표지 글 · 제목] ↔ 설명 사이 --kui-space-5 24(Primer Brand Hero) · 히어로만
+//   (PageHead size="display" 설명은 --kui-x 그대로)
 import { Fragment, useId } from "react";
 import { ButtonGroup } from "../button/ButtonGroup.js";
 import { domProps } from "../core/dom-props.js";
@@ -15,14 +19,14 @@ const isDev = process.env.NODE_ENV !== "production";
 /** 첫 화면 띠 — section(h1로 이름) > 격자 > 글 칸 · 그림 칸 */
 export function HeroBand({ hero }) {
     const titleId = useId();
-    const { title, text, primaryAction, secondaryAction, media } = hero;
+    const { eyebrow, title, text, primaryAction, secondaryAction, media } = hero;
     const lines = typeof title === "string" ? [title] : title;
     const acts = [primaryAction, secondaryAction].filter((a) => a != null);
     const iconed = acts.filter((a) => a.icon);
     // 한 줄에서 아이콘을 섞지 않음(결정 161 G3-2 · Carbon Button) — 머리 행동 줄과 같은 규칙
     if (isDev && iconed.length > 0 && iconed.length < acts.length)
         console.warn(`kriedombu-ui 첫 화면 띠: 행동 줄에 아이콘이 있는 행동(${iconed.map((a) => a.label).join(" · ")})과 없는 행동이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`);
-    return (_jsx("section", { ...domProps(hero, "page-hero"), "aria-labelledby": titleId, className: "kui-hero", children: _jsxs("div", { className: "kui-hero-grid", "data-media": media ? "" : undefined, children: [_jsx("div", { className: "kui-hero-text", children: _jsx(Container, { size: "full", children: _jsxs("div", { className: "kui-hero-stack", children: [_jsxs("div", { className: "kui-hero-copy", children: [_jsx("h1", { id: titleId, className: "kui-hero-title kui-display-hero", "data-slot": "page-title", children: lines.map((line, i) => (_jsxs(Fragment, { children: [i > 0 && _jsx("br", {}), line] }, i))) }), text != null && _jsx("p", { className: "kui-hero-sub", children: text })] }), acts.length > 0 && (_jsx("div", { className: "kui-hero-actions", "data-slot": "page-actions", "data-print-hide": "", children: _jsxs(ButtonGroup, { align: "start", children: [primaryAction &&
+    return (_jsx("section", { ...domProps(hero, "page-hero"), "aria-labelledby": titleId, className: "kui-hero", children: _jsxs("div", { className: "kui-hero-grid", "data-media": media ? "" : undefined, children: [_jsx("div", { className: "kui-hero-text", children: _jsx(Container, { size: "full", children: _jsxs("div", { className: "kui-hero-stack", children: [_jsxs("div", { className: "kui-hero-copy", children: [_jsxs("div", { className: "kui-hero-head", children: [eyebrow && (_jsx("span", { className: "kui-hero-eyebrow", "data-slot": "page-eyebrow", children: eyebrow })), _jsx("h1", { id: titleId, className: "kui-hero-title kui-display-hero", "data-slot": "page-title", children: lines.map((line, i) => (_jsxs(Fragment, { children: [i > 0 && _jsx("br", {}), line] }, i))) })] }), text != null && _jsx("p", { className: "kui-hero-sub", children: text })] }), acts.length > 0 && (_jsx("div", { className: "kui-hero-actions", "data-slot": "page-actions", "data-print-hide": "", children: _jsxs(ButtonGroup, { align: "start", children: [primaryAction &&
                                                 actionOf(primaryAction, "primary", false, "primary"), secondaryAction &&
                                                 actionOf(secondaryAction, "outline", false, "secondary")] }) }))] }) }) }), media && (_jsx("div", { className: "kui-hero-media", "data-slot": "page-hero-media", children: _jsx(Photo, { src: media.src, alt: media.alt, ratio: "fill", radius: "none", placeholder: "stripes", isPriority: true }) }))] }) }));
 }

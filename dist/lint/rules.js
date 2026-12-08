@@ -55,7 +55,26 @@ const report = (context, rule, node, message) => {
     if (!escaped(context, node.loc.start.line, rule))
         context.report({ node, message });
 };
-/** 식 안의 글 조각(cn() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
+/** 이름이 가리키는 같은 파일 변수의 초기 식들(const · let · var 선언의 init — 매개변수 · import는 뺌). 상수 풀기의 공용 도우미(결함 F8):
+ *  글 조각(stringsIn) · 판 제목(no-stat-panel) · 날짜 값(no-runtime-date-format)이 모두 이것으로 이름을 푼다.
+ *  근거: ESLint 문서 Custom Rules 「Accessing Variable Scopes」(sourceCode.getScope) · Scope Manager Interface(Scope#set · Scope#upper · Variable#defs ·
+ *  Definition#type "Variable" · Definition#node = VariableDeclarator) — 가장 가까운 scope에서 위로 올라가며 이름을 찾는다 */
+function declsOf(context, id) {
+    if (id?.type !== "Identifier")
+        return [];
+    let scope = context.sourceCode.getScope(id);
+    while (scope) {
+        const v = scope.set?.get(id.name);
+        if (v)
+            return v.defs;
+        scope = scope.upper;
+    }
+    return [];
+}
+const initsOf = (context, id) => declsOf(context, id)
+    .filter((d) => d.type === "Variable" && d.node.init)
+    .map((d) => d.node.init);
+/** 식 안의 글 조각(cn() · clsx() · twMerge() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
 function stringsIn(context, node, depth = 0, out = []) {
     if (!node || depth > 4)
         return out;
@@ -70,20 +89,10 @@ function stringsIn(context, node, depth = 0, out = []) {
             for (const e of node.expressions)
                 stringsIn(context, e, depth, out);
             break;
-        case "Identifier": {
-            let scope = context.sourceCode.getScope(node);
-            while (scope) {
-                const v = scope.set?.get(node.name);
-                if (v) {
-                    for (const d of v.defs)
-                        if (d.type === "Variable" && d.node.init)
-                            stringsIn(context, d.node.init, depth + 1, out);
-                    break;
-                }
-                scope = scope.upper;
-            }
+        case "Identifier":
+            for (const init of initsOf(context, node))
+                stringsIn(context, init, depth + 1, out);
             break;
-        }
         case "MemberExpression":
             stringsIn(context, node.object, depth, out);
             break;
@@ -297,12 +306,19 @@ function utilityOfToken(token) {
     }
     return token.slice(cut).replace(/^!|!$/g, "");
 }
-/** JSX 요소의 class 토막(className · classNames — 같은 파일 상수 · cn() 인자 · 조건 양쪽까지) */
+/** class를 받는 속성 — className · classNames · 앱 부품이 안쪽 요소로 넘기는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
+const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/;
+/** class 글이 날 요소에 닿는 받는 쪽 — 날 요소 · 바깥 패키지 · HeroUI · 앱 부품(className을 제 요소로 넘김 — 결함 F8: 웹 `<RowCards className={cards}>`).
+ *  kui 부품은 no-restyle이 class 자체를 잡는다. className 글을 보는 손 꼴 규칙(격자 · 표면 · sticky · 막대 · 걸침)이 모두 이 판정 하나를 쓴다 */
+const reachesElement = (s) => s.src !== "kui" && s.src !== "unknown";
+/** 손 표면 · 손 격자에서 빼는 날 컨트롤(단추 · 입력 — 측정기는 손 컨트롤로 따로 셈) */
+const isControl = (s) => s.src === "html" && CONTROL_TAGS.includes(s.name);
+/** JSX 요소의 class 토막(CLASS_ATTR — 같은 파일 상수 · cn() 인자 · 템플릿 조각 · 조건 양쪽까지 — stringsIn · declsOf) */
 function classTokensOf(context, opening) {
     const out = [];
     for (const a of opening.attributes) {
         const n = attrName(a);
-        if ((n === "className" || n === "classNames") && a.value)
+        if (n && CLASS_ATTR.test(n) && a.value)
             for (const str of stringsIn(context, a.value))
                 out.push(...tokensOf(str));
     }
@@ -394,12 +410,12 @@ function handClassRule(name, description, judge) {
         },
     };
 }
-const noHandGrid = handClassRule("no-hand-grid", "날 요소에 열 수 class(grid-cols-N)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴)", (s, classes) => {
-    if (s.src !== "html" || CONTROL_TAGS.includes(s.name))
+const noHandGrid = handClassRule("no-hand-grid", "날 요소 · 앱 컴포넌트에 넘긴 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 손 격자를 만들지 않는다 — 배치 부품 CardGrid · Columns로(Atlassian use-primitives 꼴 · 결함 F8)", (s, classes) => {
+    if (!reachesElement(s) || isControl(s))
         return null;
     const cols = classes.filter(handGridOf);
     return cols.length
-        ? `손 격자 <${s.name}>(${cols.join(" ")}) — ${GRID_REPLACES}`
+        ? `손 격자 <${s.name}>(${s.src === "html" ? "" : "넘긴 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
         : null;
 });
 const noHandSticky = {
@@ -418,7 +434,7 @@ const noHandSticky = {
             },
             JSXOpeningElement(node) {
                 const s = sourceOf(node, imports);
-                if (s.src === "kui")
+                if (!reachesElement(s))
                     return;
                 const byClass = classTokensOf(context, node).filter(handStickyOf);
                 const byStyle = stylePropsOf(node).some(({ key, prop }) => key === "position" &&
@@ -445,7 +461,7 @@ const noHandSurface = {
     meta: {
         type: "problem",
         docs: {
-            description: "날 요소에 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴)",
+            description: "날 요소 · 앱 컴포넌트에 넘긴 class(같은 파일 상수 포함)의 둥근 모서리 + 테두리(그림자) + 안쪽 여백으로 손 카드 · 칩을, 둥근 모서리 + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 손 판을 만들지 않는다 — kui 표면 부품으로(no-nested-card-surface 꼴 · 결함 F8)",
         },
         schema: [],
     },
@@ -457,17 +473,9 @@ const noHandSurface = {
             },
             JSXOpeningElement(node) {
                 const s = sourceOf(node, imports);
-                if (s.src !== "html" && s.src !== "other")
+                if (!reachesElement(s) || isControl(s))
                     return;
-                if (s.src === "html" && CONTROL_TAGS.includes(s.name))
-                    return;
-                const classes = [];
-                for (const a of node.attributes) {
-                    const n = attrName(a);
-                    if ((n === "className" || n === "classNames") && a.value)
-                        for (const str of stringsIn(context, a.value))
-                            classes.push(...tokensOf(str));
-                }
+                const classes = classTokensOf(context, node);
                 const surf = surfaceOf(classes, KUI_ROLES, KUI_SHADOWS);
                 if (!surf || surf.kind === "채움")
                     return;
@@ -570,7 +578,7 @@ const noHandMeter = {
             },
             JSXOpeningElement(node) {
                 const s = sourceOf(node, imports);
-                if (s.src !== "html" && s.src !== "other")
+                if (!reachesElement(s))
                     return;
                 const track = meterTrackOf(classTokensOf(context, node));
                 if (!track)
@@ -602,7 +610,7 @@ const noHandOverlap = {
             JSXOpeningElement(node) {
                 const s = sourceOf(node, imports);
                 // kui 부품에 준 class는 no-restyle이 잡는다
-                if (s.src === "kui")
+                if (!reachesElement(s))
                     return;
                 const classes = classTokensOf(context, node);
                 if (!classes.some((c) => utilityOfToken(c) === "absolute"))
@@ -772,23 +780,14 @@ const hasDateOptions = (args) => args.some((a) => a?.type === "ObjectExpression"
 function dateEvident(context, recv) {
     if (isNewDate(recv) || exprRoot(recv) === "Temporal")
         return true;
-    if (recv?.type !== "Identifier")
-        return false;
-    let scope = context.sourceCode.getScope(recv);
-    while (scope) {
-        const v = scope.set?.get(recv.name);
-        if (v)
-            return v.defs.some((d) => {
-                const t = d.name?.typeAnnotation?.typeAnnotation;
-                if (t?.type === "TSTypeReference" &&
-                    /^(Date|Temporal\.)/.test(context.sourceCode.getText(t.typeName)))
-                    return true;
-                return (d.node?.type === "VariableDeclarator" &&
-                    (isNewDate(d.node.init) || exprRoot(d.node.init) === "Temporal"));
-            });
-        scope = scope.upper;
-    }
-    return false;
+    return declsOf(context, recv).some((d) => {
+        const t = d.name?.typeAnnotation?.typeAnnotation;
+        if (t?.type === "TSTypeReference" &&
+            /^(Date|Temporal\.)/.test(context.sourceCode.getText(t.typeName)))
+            return true;
+        return (d.node?.type === "VariableDeclarator" &&
+            (isNewDate(d.node.init) || exprRoot(d.node.init) === "Temporal"));
+    });
 }
 const noRuntimeDateFormat = {
     meta: {
@@ -877,6 +876,16 @@ const noPageSkeleton = {
                     report(context, "no-page-skeleton", node, `페이지 뼈대 <h1>(페이지 제목)을 틀 밖에서 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`);
                     return;
                 }
+                // 구역 머리로 만든 페이지 제목(SectionHead level 1) — 같은 일(페이지 h1)의 두 번째 길(결정 162 G15 · 가운데 한 장은 FocusPage header)
+                if (s.src === "kui" &&
+                    s.imported === "SectionHead" &&
+                    node.attributes?.some((a) => attrName(a) === "level" &&
+                        a.value?.type === "JSXExpressionContainer" &&
+                        a.value.expression?.type === "Literal" &&
+                        a.value.expression.value === 1)) {
+                    report(context, "no-page-skeleton", node, `페이지 제목(h1)을 구역 머리(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 틀 선택: ${TEMPLATE_GUIDE}`);
+                    return;
+                }
                 if (s.src === "html" && s.name !== "main")
                     return;
                 // SideNav.Root처럼 점 붙은 이름은 「원래 이름.속성」으로 본다
@@ -919,6 +928,17 @@ export const HAND_DATE_PATHS = [
         example: `<p>{iso.slice(0, 10).replaceAll("-", ".")}</p>`,
         head: `const iso = "2026-11-25"\n`,
     },
+    // 결정 162 G19 구멍: 축 짧은 날짜 「10.12」를 패키지 글을 잘라 · ISO 글 조각을 이어 만드는 길(짧은 꼴은 style: "short")
+    {
+        what: "패키지 날짜 글 자르기(dateText(…).slice · split · replace)",
+        example: `<p>{dateText(iso).slice(5)}</p>`,
+        head: `import { dateText } from "kriedombu-ui"\nconst iso = "2026-10-12"\n`,
+    },
+    {
+        what: "ISO 날짜 글 조각 이어 붙임(「${iso.slice(5, 7)}.${iso.slice(8, 10)}」)",
+        example: "<p>{`${iso.slice(5, 7)}.${iso.slice(8, 10)}`}</p>",
+        head: `const iso = "2026-10-12"\n`,
+    },
 ];
 /** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 시험) */
 export const HAND_DATE_CLEAN = [
@@ -952,6 +972,21 @@ export const HAND_DATE_CLEAN = [
         example: `<p>{dateText("2026-11-25")} {dateTimeText("2026-11-25T09:10")}</p>`,
         head: `import { dateText, dateTimeText } from "kriedombu-ui"\n`,
     },
+    {
+        what: "패키지 짧은 꼴을 글에 이어 붙임",
+        example: '<p>{`${dateText(iso, { style: "short" })}부터 ${dateText(iso)}까지`}</p>',
+        head: `import { dateText } from "kriedombu-ui"\nconst iso = "2026-10-12"\n`,
+    },
+    {
+        what: "앞뒤를 잘라 줄인 글(「abcd…0123」)",
+        example: "<p>{`${id.slice(0, 4)}…${id.slice(-4)}`}</p>",
+        head: `const id = "abcdef0123"\n`,
+    },
+    {
+        what: "날짜 함수가 아닌 글 자르기",
+        example: `<p>{title.slice(0, 10)} {name.split(" ")[0]}</p>`,
+        head: `const title = "가나다"\nconst name = "가 나"\n`,
+    },
 ];
 const DATE_GETTER = /^get(?:UTC)?(?:FullYear|Month|Date|Day|Hours|Minutes)$/;
 const isCall = (n, re) => n?.type === "CallExpression" &&
@@ -980,17 +1015,38 @@ function dateGetterCalls(n, depth = 0) {
 const KO_DATE_FRAME = /\u0001\s*년\s*\u0001\s*월|\u0001\s*월\s*\u0001\s*일|\u0001\s*시\s*\u0001\s*분/;
 const isLit = (n, v) => n?.type === "Literal" && n.value === v;
 const isDashRegex = (n) => n?.type === "Literal" && n.regex?.pattern === "-" && /g/.test(n.regex.flags);
+/** 패키지 날짜 글 함수 부름 — dateText(…) · kui.dateText(…) */
+const DATE_FNS = /^(?:dateText|dateRangeText|dateTimeText|timeText)$/;
+const isDateFnCall = (n) => n?.type === "CallExpression" &&
+    DATE_FNS.test(n.callee.type === "Identifier"
+        ? n.callee.name
+        : n.callee.type === "MemberExpression"
+            ? (keyName(n.callee.property) ?? "")
+            : "");
+/** 글 자르기 · 바꾸기 — 패키지 날짜 글의 꼴을 손으로 바꾸는 길(짧은 꼴은 style: "short" — 결정 162 G19) */
+const CUT = /^(?:slice|substring|substr|split|replace|replaceAll)$/;
+const isNumLit = (n) => (n?.type === "Literal" && typeof n.value === "number") ||
+    (n?.type === "UnaryExpression" &&
+        n.operator === "-" &&
+        n.argument?.type === "Literal" &&
+        typeof n.argument.value === "number");
+/** 숫자 자리로 자른 조각 — x.slice(5, 7) · x.substring(8) */
+const isPiece = (n) => isCall(n, /^(?:slice|substring|substr)$/) &&
+    n.arguments.length > 0 &&
+    n.arguments.every(isNumLit);
+/** 날짜 구분 기호 — 조각 사이 글이 이것뿐이면 날짜 글(「…」 같은 줄임은 아님) */
+const DATE_SEP = /^(?:\.|\/|-|\. )$/;
 const noHandDate = {
     meta: {
         type: "problem",
         docs: {
-            description: '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".")) — dateText · dateTimeText · timeText로(결정 161 G9 · 꼴 · 요일 · 연도는 시스템)',
+            description: '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".") · 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임) — dateText · dateTimeText · timeText로(결정 161 G9 · 결정 162 G19 짧은 꼴 · 꼴 · 요일 · 연도는 시스템)',
         },
         schema: [],
     },
     create(context) {
         const flagged = new Set();
-        const why = (what) => `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 셋 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9)`;
+        const why = (what) => `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 넷 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9 · 차트 축 짧은 꼴 「10.12」는 style: "short" — 결정 162 G19)`;
         const inFlagged = (node) => context.sourceCode.getAncestors(node).some((a) => flagged.has(a));
         return {
             TemplateLiteral(node) {
@@ -1000,8 +1056,16 @@ const noHandDate = {
                     .map((q) => q.value.cooked ?? q.value.raw)
                     .join("\u0001");
                 let what = null;
+                const src = (n) => context.sourceCode.getText(n.callee.object);
+                const pieces = node.expressions.some((e, i) => i > 0 &&
+                    isPiece(e) &&
+                    isPiece(node.expressions[i - 1]) &&
+                    src(e) === src(node.expressions[i - 1]) &&
+                    DATE_SEP.test(node.quasis[i].value.cooked ?? node.quasis[i].value.raw));
                 if (KO_DATE_FRAME.test(frame))
                     what = "한국어 날짜 글 틀";
+                else if (pieces)
+                    what = "ISO 날짜 글 조각 이어 붙임";
                 else if (node.expressions.reduce((a, e) => a + dateGetterCalls(e), 0) >= 2)
                     what = "날짜 · 시각 조각 이어 붙임";
                 if (!what)
@@ -1020,6 +1084,13 @@ const noHandDate = {
                 report(context, "no-hand-date", node, why("월 셈 getMonth() + 1"));
             },
             CallExpression(node) {
+                if (isCall(node, CUT) && isDateFnCall(node.callee.object)) {
+                    if (inFlagged(node))
+                        return;
+                    flagged.add(node);
+                    report(context, "no-hand-date", node, why(`패키지 날짜 글 자르기 ${keyName(node.callee.property)}() — 꼴은 style로(차트 축 「10.12」는 style: "short")`));
+                    return;
+                }
                 if (!isCall(node, /^(?:replaceAll|replace)$/))
                     return;
                 const [from, to] = node.arguments;
@@ -1054,6 +1125,21 @@ function valueTitle(context, v) {
         return typeof e.value === "number"
             ? `숫자 제목 ${e.value}`
             : valueTitle(context, e);
+    // 같은 파일 상수에 담은 제목(결함 F8 — 상수 풀기 공용 도우미)
+    if (e.type === "Identifier") {
+        // 한 단만 — 이름이 다른 이름을 가리키면 멈춤(돌아오는 선언에서 끝나지 않게)
+        for (const init of initsOf(context, e)) {
+            if (init.type === "Identifier")
+                continue;
+            const why = valueTitle(context, {
+                type: "JSXExpressionContainer",
+                expression: init,
+            });
+            if (why)
+                return why;
+        }
+        return null;
+    }
     if (e.type === "TemplateLiteral" && e.expressions.length) {
         const q = e.quasis.map((x) => x.value.cooked ?? x.value.raw);
         for (let i = 0; i < e.expressions.length; i++) {

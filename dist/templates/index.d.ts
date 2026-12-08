@@ -1,7 +1,7 @@
 export { AdminFrame, type AdminFrameProps, type AdminFrameUser, } from "./AdminFrame.tsx";
-export { DetailPage, type DetailPageProps } from "./DetailPage.tsx";
+export { DetailPage, type DetailAsideHeader, type DetailPageProps, } from "./DetailPage.tsx";
 export { DocumentPage, type DocumentPageProps } from "./DocumentPage.tsx";
-export { FocusPage, type FocusPageProps } from "./FocusPage.tsx";
+export { FocusPage, type FocusPageHeader, type FocusPageProps, } from "./FocusPage.tsx";
 export { FormPage, type FormPageProps } from "./FormPage.tsx";
 export { ListDetailPage, type ListDetailPageProps } from "./ListDetailPage.tsx";
 export { ListPage, ListPageFilterToggle, type ListPageFilterToggleProps, type ListPageProps, } from "./ListPage.tsx";

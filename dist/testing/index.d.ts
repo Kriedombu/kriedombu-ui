@@ -41,6 +41,8 @@ export type RenderReport = {
     photoRatios: Record<string, number>;
     /** 보이는데 크기가 0인 그림 틀 「자리 이름 폭×높이」 */
     zeroPhotos: string[];
+    /** 보이는데 내용 폭(size 봉쇄면 높이도)이 0인 크기 봉쇄 칸 「자리 이름 — 내용 폭 n」(빈틈 F15) */
+    zeroBoxes: string[];
     /** 잘린 글 「“글 앞머리” 요소 — 잘린 쪽」 */
     clippedText: string[];
 };
