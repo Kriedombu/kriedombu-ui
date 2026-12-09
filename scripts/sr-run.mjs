@@ -87,7 +87,10 @@ const summary = {
   exit: tested,
   pages: rows.length,
   ended: rows.filter((r) => r.end).length,
-  limit: rows.filter((r) => !r.end).map((r) => r.slug),
+  repeated: rows
+    .filter((r) => r.repeated != null)
+    .map((r) => `${r.slug}: ${r.repeated}`),
+  limit: rows.filter((r) => !r.end && r.repeated == null).map((r) => r.slug),
   steps: rows.reduce((n, r) => n + r.steps, 0),
   ms: rows.reduce((n, r) => n + r.ms, 0),
 }
@@ -96,6 +99,6 @@ writeFileSync(
   JSON.stringify(summary, null, 1) + "\n"
 )
 console.log(
-  `낭독 기록 ${READER} — 쪽 ${summary.pages} · 끝까지 ${summary.ended} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 시험 종료 ${tested}`
+  `낭독 기록 ${READER} — 쪽 ${summary.pages} · 끝까지 ${summary.ended} · 되풀이 ${summary.repeated.length} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 시험 종료 ${tested}`
 )
 process.exit(tested)

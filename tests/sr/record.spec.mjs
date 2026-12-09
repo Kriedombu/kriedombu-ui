@@ -38,7 +38,11 @@ for (const p of parts())
     const started = Date.now()
     await openReady(page, `/parts/${p.slug}`)
     const first = await enterWebContent(page, sr, browserName)
-    const { said, end } = await walk(sr, undefined, first)
+    const { said, end, repeated } = await walk(sr, undefined, first)
+    if (repeated)
+      console.log(
+        `되풀이로 그침 — ${p.slug}: 「${repeated}」 (${said.length}걸음)`
+      )
     writeFileSync(
       path.join(OUT, `${p.slug}.json`),
       JSON.stringify(
@@ -47,6 +51,8 @@ for (const p of parts())
           layer: p.layer,
           reader: READER,
           end,
+          // 10번을 넘어 되풀이한 말 — 그 자리에서 그쳤다(고칠 것 후보)
+          repeated,
           steps: said.length,
           ms: Date.now() - started,
           // 시험 뒤 창 제목 — NVDA 진입 동안 바꾼 제목이 되돌아왔는지

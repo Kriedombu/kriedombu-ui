@@ -85,14 +85,25 @@ export async function enterWebContent(page, sr, browserName) {
   return first
 }
 
-/** 다음 요소로 끝까지 — 끝 표시(END)를 읽으면 문서 끝. 못 읽고 상한에 닿으면 end: false(상한은 긴 페이지 — 알림 64줄 · 표 — 를 담게 3000걸음) */
+// 되풀이 — 빈 말을 빼고 같은 말이 REPEAT번을 넘어 이어지면 그친다(사용자 2026-12-09 「반복이 10회를 초과하면 중단하고 로그 남기는걸로」).
+// 낭독기가 더 나아가지 못하는 자리(combo-box — 열린 채 시작하는 목록 상자의 마지막 항목 「12호 창고 (6개 중 6번째)」를 146번 넘게)나
+// 같은 것을 거듭 읽는 자리(password-field 「비어 있음 스크롤 영역」 97번)는 모두 고칠 것 후보로 기록에 남긴다. 정상 페이지의 최대는 8번(button 같은 이름 단추)
+const REPEAT = 10
+
+/** 다음 요소로 끝까지 — 끝 표시(END)를 읽으면 끝(end: true). 같은 말이 REPEAT번을 넘으면 repeated에 그 말 · 상한(3000걸음)에 닿으면 end: false */
 export async function walk(sr, limit = 3000, first = "") {
   const said = first ? [first] : []
+  let prev = null
+  let run = 0
   for (let i = 0; i < limit; i++) {
     await sr.next()
     const s = (await sr.lastSpokenPhrase()) ?? ""
-    if (s.includes(END)) return { said, end: true }
+    if (s.includes(END)) return { said, end: true, repeated: null }
     said.push(s)
+    if (!s) continue
+    run = s === prev ? run + 1 : 1
+    prev = s
+    if (run > REPEAT) return { said, end: false, repeated: s }
   }
-  return { said, end: false }
+  return { said, end: false, repeated: null }
 }
