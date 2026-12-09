@@ -92,7 +92,8 @@ export default function Page() {
             className="demo-section"
           >
             <h2 id={`layer-${i}`}>
-              {i + 1}. {l.name} <span lang="en">({l.en})</span>
+              {`${i + 1}. ${l.name} `}
+              <span lang="en">({l.en})</span>
             </h2>
             <p data-testid="layer-meaning">{l.meaning}</p>
             <p data-testid="layer-count">

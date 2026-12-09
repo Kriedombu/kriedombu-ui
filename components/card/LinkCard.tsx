@@ -16,6 +16,7 @@ import {
 
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { observeSize } from "../core/observe-size.ts"
 import { useCardOrientation } from "./card-variant.tsx"
@@ -125,13 +126,22 @@ export function LinkCard({
             {title}
           </span>
           {description && (
-            <span className="kui-link-card-count">{description}</span>
+            <>
+              <SrGap />
+              <span className="kui-link-card-count">{description}</span>
+            </>
           )}
+          {mark && <SrGap />}
           {mark}
         </>
       ) : (
         <CardBody media={media}>
-          {eyebrow && <span className="kui-link-card-eyebrow">{eyebrow}</span>}
+          {eyebrow && (
+            <>
+              <span className="kui-link-card-eyebrow">{eyebrow}</span>
+              <SrGap />
+            </>
+          )}
           <span className="kui-link-card-head">
             <span className="kui-link-card-title">{title}</span>
             <ChevronRight
@@ -140,8 +150,12 @@ export function LinkCard({
             />
           </span>
           {description && (
-            <span className="kui-link-card-text">{description}</span>
+            <>
+              <SrGap />
+              <span className="kui-link-card-text">{description}</span>
+            </>
           )}
+          {mark && <SrGap />}
           {mark}
         </CardBody>
       )}

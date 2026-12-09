@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Pick = {
   id: string
@@ -89,8 +90,8 @@ function Cart({
         <Button variant="outline" data-testid="tail" ref={back}>
           맨 아래 단추
         </Button>
-        <output data-testid="sent">{sent}</output>
-        <output data-testid="hidden">{hidden}</output>
+        <TestOut data-testid="sent">{sent}</TestOut>
+        <TestOut data-testid="hidden">{hidden}</TestOut>
       </div>
       {picks.length > 0 && (
         <StickyBar

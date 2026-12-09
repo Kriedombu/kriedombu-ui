@@ -10,6 +10,7 @@ import {
 import { focusFirstError } from "kriedombu-ui/app"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const LIST = [
   ["13529", "경기도 성남시 분당구 판교로 1"],
@@ -109,9 +110,9 @@ function Case({
         postcode={pc.postcode}
       />
       {pc.node}
-      <output data-testid={`${id}-out`}>{JSON.stringify(v)}</output>
-      <output data-testid={`${id}-opens`}>{pc.opens}</output>
-      <output data-testid={`${id}-preloads`}>{pc.preloads}</output>
+      <TestOut data-testid={`${id}-out`}>{JSON.stringify(v)}</TestOut>
+      <TestOut data-testid={`${id}-opens`}>{pc.opens}</TestOut>
+      <TestOut data-testid={`${id}-preloads`}>{pc.preloads}</TestOut>
     </div>
   )
 }
@@ -158,7 +159,7 @@ export default function AddressFieldsDemo() {
             저장
           </Button>
         </form>
-        <output data-testid="sent">{sent.join("|")}</output>
+        <TestOut data-testid="sent">{sent.join("|")}</TestOut>
       </Section>
       <Section id="company" title="회사 주소">
         <form
@@ -206,7 +207,7 @@ export default function AddressFieldsDemo() {
             저장
           </Button>
         </form>
-        <output data-testid="fails-sent">{failSent.join("|")}</output>
+        <TestOut data-testid="fails-sent">{failSent.join("|")}</TestOut>
       </Section>
       <Section id="states" title="상태">
         <div className="demo-col">

@@ -5,6 +5,7 @@ import { Bold, Italic } from "lucide-react"
 import { ToggleButton } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function ToggleButtonDemo() {
   const [log, setLog] = useState<string[]>([])
@@ -26,7 +27,7 @@ export default function ToggleButtonDemo() {
           <ToggleButton startIcon={<Bold />} data-testid="icon-text">
             강조
           </ToggleButton>
-          <output data-testid="log">{log.join(",")}</output>
+          <TestOut data-testid="log">{log.join(",")}</TestOut>
         </div>
       </Section>
       <Section id="control" title="조절됨">
@@ -45,7 +46,7 @@ export default function ToggleButtonDemo() {
           >
             밑줄
           </ToggleButton>
-          <output data-testid="tries">{tries}</output>
+          <TestOut data-testid="tries">{tries}</TestOut>
         </div>
       </Section>
       <Section id="icon-only" title="아이콘만">

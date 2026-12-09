@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const PERIOD = [
   { value: "w", label: "1주" },
@@ -42,7 +43,7 @@ export default function SegmentedControlDemo() {
             value={early.v}
             onChange={(x) => setEarly((e) => ({ v: x, n: e.n + 1 }))}
           />
-          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <TestOut data-testid="early-out">{`${early.v}|${early.n}`}</TestOut>
           <SegmentedControl
             data-testid="early-u"
             label="기간(조절 안 됨)"
@@ -79,8 +80,8 @@ export default function SegmentedControlDemo() {
           </Button>
         </div>
         <div className="demo-row">
-          <output data-testid="base-value">{v}</output>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-value">{v}</TestOut>
+          <TestOut data-testid="base-count">{n}</TestOut>
         </div>
       </Section>
       <Section id="none" title="아무것도 선택하지 않음 · 비활성 칸">
@@ -91,7 +92,7 @@ export default function SegmentedControlDemo() {
           value={none}
           onChange={setNone}
         />
-        <output data-testid="none-value">{none ?? "null"}</output>
+        <TestOut data-testid="none-value">{none ?? "null"}</TestOut>
       </Section>
       <Section id="required" title="필수 · 거절 · 도움말 · 주의">
         <form

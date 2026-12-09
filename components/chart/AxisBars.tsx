@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 
 export type AxisBarDatum = {
   label: string
@@ -40,7 +41,9 @@ export function AxisBars({
         return (
           <li key={`${d.label}-${i}`} className="kui-axis-row">
             <span className="kui-axis-name">{d.label}</span>
+            <SrGap />
             <span className="kui-axis-value">{formatValue(v)}</span>
+            <SrGap />
             <span
               className="kui-axis-track"
               aria-hidden="true"
@@ -50,6 +53,7 @@ export function AxisBars({
             </span>
             <span className="kui-axis-ends">
               <span>{d.start}</span>
+              <SrGap />
               <span>{d.end}</span>
             </span>
           </li>

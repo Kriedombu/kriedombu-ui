@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { Button, FilterChips, SortMenu } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Cond = { key: string; label: string }
 const START: Cond[] = [
@@ -42,7 +43,7 @@ function StateList() {
       />
       <p data-testid="list">목록</p>
       <div className="demo-row">
-        <output data-testid="state-log">{log.join(",")}</output>
+        <TestOut data-testid="state-log">{log.join(",")}</TestOut>
         <Button
           variant="outline"
           data-testid="add"
@@ -80,7 +81,7 @@ function SlowList() {
           )
         }}
       />
-      <output data-testid="slow-count">{n}</output>
+      <TestOut data-testid="slow-count">{n}</TestOut>
     </div>
   )
 }

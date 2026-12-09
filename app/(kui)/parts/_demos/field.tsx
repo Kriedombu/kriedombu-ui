@@ -16,6 +16,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS, PANEL, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 칸 폭 견본의 선택 칸 보기 */
 const OPTS = [
@@ -91,7 +92,7 @@ export default function FieldDemo() {
           />
           <Field data-testid="no-label" aria-label="메모" placeholder="메모" />
         </div>
-        <output data-testid="calls">{calls.join("|")}</output>
+        <TestOut data-testid="calls">{calls.join("|")}</TestOut>
       </Section>
       <Section id="required" title="필수 · 선택">
         <FormSection title="별표 폼(기본)">
@@ -213,7 +214,7 @@ export default function FieldDemo() {
             다음 단추
           </Button>
           <button type="submit" hidden />
-          <output data-testid="sent">{sent}</output>
+          <TestOut data-testid="sent">{sent}</TestOut>
         </form>
       </Section>
       <Section id="submit" title="첫 오류 칸으로 포커스">
@@ -343,7 +344,7 @@ export default function FieldDemo() {
             setEarlyCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${early}|${earlyCalls}`}</output>
+        <TestOut data-testid="early-out">{`${early}|${earlyCalls}`}</TestOut>
       </Section>
       <Section id="limit" title="한도(막음)">
         <Field

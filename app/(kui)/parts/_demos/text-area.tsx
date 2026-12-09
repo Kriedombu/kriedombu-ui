@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const LONG = Array.from({ length: 12 }, (_, i) => `${i + 1}번째 줄입니다.`)
 const STATES = [
@@ -56,8 +57,8 @@ export default function TextAreaDemo() {
           <TextArea data-testid="next" label="다음 칸" rows={2} />
           <button type="submit" hidden />
         </form>
-        <output data-testid="memo-out">{JSON.stringify(memo)}</output>
-        <output data-testid="sent">{sent}</output>
+        <TestOut data-testid="memo-out">{JSON.stringify(memo)}</TestOut>
+        <TestOut data-testid="sent">{sent}</TestOut>
       </Section>
       <Section id="grow" title="글에 맞춰 자람">
         <div style={{ maxWidth: 448 }} className="demo-col">
@@ -156,7 +157,7 @@ export default function TextAreaDemo() {
               저장
             </Button>
           </div>
-          <output data-testid="reject">{reject}</output>
+          <TestOut data-testid="reject">{reject}</TestOut>
         </form>
       </Section>
       <Section id="early" title="하이드레이션 전에 친 글">
@@ -171,9 +172,9 @@ export default function TextAreaDemo() {
             setCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">
+        <TestOut data-testid="early-out">
           {JSON.stringify([early, calls])}
-        </output>
+        </TestOut>
       </Section>
       <Section id="long" title="긴 글">
         <div style={COLS}>

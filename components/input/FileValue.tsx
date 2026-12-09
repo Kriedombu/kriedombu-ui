@@ -8,6 +8,7 @@ import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Wrap } from "../text/Truncate.tsx"
 
 export type FileValueProps = DomProps & {
@@ -45,12 +46,18 @@ export function FileValue({
           </span>
           <span className="kui-file-value-name">
             <Wrap>{name}</Wrap>
-            {size && <span className="kui-file-value-size">{size}</span>}
+            {size && (
+              <>
+                <SrGap />
+                <span className="kui-file-value-size">{size}</span>
+              </>
+            )}
           </span>
         </span>
       ) : (
         <span className="kui-file-value-none">{copy.none}</span>
       )}
+      {hasName && isLocked && <SrGap />}
       {hasName && isLocked && (
         <span className="kui-file-value-locked">{copy.locked}</span>
       )}

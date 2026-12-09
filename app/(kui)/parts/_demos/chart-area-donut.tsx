@@ -12,6 +12,7 @@ import {
 } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const num = (v: number) => v.toLocaleString("ko-KR")
 /** 기준 날 — 그림이 날마다 바뀌지 않게 고정(부품은 시계를 보지 않는다) */
@@ -51,7 +52,7 @@ export default function AreaDonutDemo() {
               onActiveChange={setArea}
             />
           </ChartFrame>
-          <output data-testid="area-active">{String(area)}</output>
+          <TestOut data-testid="area-active">{String(area)}</TestOut>
         </div>
       </Section>
       <Section id="area-edge" title="영역 — 점 하나 · 모두 0 · 자료 없음">
@@ -99,7 +100,7 @@ export default function AreaDonutDemo() {
               onActiveChange={setDonut}
             />
           </ChartFrame>
-          <output data-testid="donut-active">{String(donut)}</output>
+          <TestOut data-testid="donut-active">{String(donut)}</TestOut>
         </div>
       </Section>
       <Section

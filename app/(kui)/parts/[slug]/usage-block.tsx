@@ -40,8 +40,8 @@ export function UsageBlock({ layer, usage }: { layer: string; usage: Usage }) {
                 >
                   <span className="font-mono">
                     {p.of === "토큰" ? p.name : `${p.of} ${p.name}`}
-                  </span>{" "}
-                  — {p.note}
+                  </span>
+                  {` — ${p.note}`}
                 </li>
               ))}
             </ul>

@@ -10,6 +10,7 @@ import { useRef, type ReactNode } from "react"
 import { useCopy } from "../copy/copy-context.tsx"
 import { cx } from "../core/cx.ts"
 import { domProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import {
   splitField,
@@ -186,7 +187,10 @@ function CheckOption({
         <span className="kui-choice-text">
           <span>{option.label}</span>
           {option.help && (
-            <span className="kui-choice-help">{option.help}</span>
+            <>
+              <SrGap />
+              <span className="kui-choice-help">{option.help}</span>
+            </>
           )}
         </span>
       </HeroCheckbox.Content>

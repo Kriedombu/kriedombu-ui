@@ -7,6 +7,7 @@ import { useId } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { CheckboxGroup } from "./Checkbox.tsx"
 
 export type FilterPanelItem = {
@@ -62,7 +63,10 @@ function Line({
         <span>{text}</span>
       </span>
       {item.count !== undefined && (
-        <span className="kui-filter-count">{num(item.count)}</span>
+        <>
+          <SrGap />
+          <span className="kui-filter-count">{num(item.count)}</span>
+        </>
       )}
     </>
   )
@@ -122,7 +126,7 @@ function Group({
                 it.label
               ) : (
                 <>
-                  {it.label}{" "}
+                  {`${it.label} `}
                   <span className="kui-filter-count">{num(it.count)}</span>
                 </>
               ),

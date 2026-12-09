@@ -11,6 +11,7 @@ import { useReady } from "../behavior/use-ready.ts"
 import { Button } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { useScopeAttrs } from "../core/scope.tsx"
 import { EmptyLine, OptionLine, type SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
@@ -64,6 +65,7 @@ export function FilterPick({
           {current && (
             <>
               <span className="kui-filter-pick-bar" aria-hidden="true" />
+              <SrGap />
               <span className="kui-filter-pick-value">{current.label}</span>
             </>
           )}

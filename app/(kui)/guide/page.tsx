@@ -541,7 +541,7 @@ export default function GuidePage() {
                     · 파일 <code>{`kriedombu-ui/${r.file}`}</code>
                   </p>
                   <p className="m-0 text-sm">
-                    샘플 화면:{" "}
+                    {"샘플 화면: "}
                     {r.samples.map((p, i) => (
                       <span key={p}>
                         {i ? " · " : null}
@@ -644,7 +644,7 @@ export default function GuidePage() {
             className="m-0 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] [overflow-wrap:anywhere] text-[var(--muted)]"
             data-testid="criteria-refs"
           >
-            근거 줄:{" "}
+            {"근거 줄: "}
             {CRITERIA_REFS.map((r, i) => (
               <span
                 key={`${r.file}:${r.line}`}

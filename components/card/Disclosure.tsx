@@ -22,6 +22,7 @@ import { AppLink } from "../behavior/aria-router.tsx"
 import { StableLabel } from "../button/StableLabel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import type { HeadingLevel } from "./Panel.tsx"
 import { observeSize } from "../core/observe-size.ts"
 
@@ -136,7 +137,12 @@ export function DisclosureItem({
         }}
         head={
           <span className="kui-faq-head">
-            {meta && <span className="kui-fold-meta">{meta}</span>}
+            {meta && (
+              <>
+                <span className="kui-fold-meta">{meta}</span>
+                <SrGap />
+              </>
+            )}
             <span className="kui-faq-title">{title}</span>
           </span>
         }
@@ -155,7 +161,12 @@ export function DisclosureItem({
       <Accordion.Heading level={g.headingLevel} className="kui-fold-heading">
         <Accordion.Trigger className="kui-fold-trigger">
           <span className="kui-fold-head">
-            {meta && <span className="kui-fold-meta">{meta}</span>}
+            {meta && (
+              <>
+                <span className="kui-fold-meta">{meta}</span>
+                <SrGap />
+              </>
+            )}
             <span className="kui-fold-title">{title}</span>
           </span>
           <Accordion.Indicator className="kui-fold-chevron" />
@@ -354,7 +365,12 @@ export function Disclosure({
           <HeroDisclosure.Trigger className="kui-fold-trigger">
             <span className="kui-fold-head">
               <span className="kui-fold-title">{title}</span>
-              {subtitle && <span className="kui-fold-sub">{subtitle}</span>}
+              {subtitle && (
+                <>
+                  <SrGap />
+                  <span className="kui-fold-sub">{subtitle}</span>
+                </>
+              )}
             </span>
             <HeroDisclosure.Indicator className="kui-fold-chevron" />
           </HeroDisclosure.Trigger>

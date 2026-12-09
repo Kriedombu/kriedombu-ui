@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Scope, ThemeMenu, ThemeToggle } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function ThemeToggleDemo() {
   const [mode, setMode] = useState<"system" | "light" | "dark">("light")
@@ -38,13 +39,13 @@ export default function ThemeToggleDemo() {
             onModeChange={(m) => setAsked((l) => [...l, m])}
             data-testid="stuck"
           />
-          <output data-testid="asked">{asked.join(",")}</output>
+          <TestOut data-testid="asked">{asked.join(",")}</TestOut>
           <ThemeMenu
             mode={mode}
             onModeChange={setMode}
             data-testid="menu-controlled"
           />
-          <output data-testid="mode">{mode}</output>
+          <TestOut data-testid="mode">{mode}</TestOut>
         </div>
       </Section>
       <Section id="scope" title="roomy 스코프">

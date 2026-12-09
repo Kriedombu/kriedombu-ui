@@ -11,6 +11,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const COLUMNS: EditableColumn[] = [
   { id: "item", label: "품목", kind: "text", minWidth: 160 },
@@ -169,7 +170,7 @@ function Live({ id, rowAction }: { id: string; rowAction?: boolean }) {
           save(r)
         }}
       />
-      <output data-testid={`${id}-log`}>{log.join("|")}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join("|")}</TestOut>
     </>
   )
 }
@@ -228,7 +229,7 @@ export default function EditableTableDemo() {
           }}
         >
           <Live id="live" />
-          <output data-testid="submits">{submits}</output>
+          <TestOut data-testid="submits">{submits}</TestOut>
         </form>
       </Section>
       <Section

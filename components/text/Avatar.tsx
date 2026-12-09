@@ -9,6 +9,7 @@ import type { ReactNode } from "react"
 
 import { graphemes } from "../core/count-text.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 
 /** sm 24(활동의 사람) · md 32(사용자 메뉴) · lg 40(견본 88) · text 이름 두 줄 높이(--b-lh + --x-lh, 활동 목록) */
 export type AvatarSize = "sm" | "md" | "lg" | "text"
@@ -76,9 +77,14 @@ export function Person({ name, src, description, size, ...rest }: PersonProps) {
       <span className="kui-person-text">
         <span className="kui-person-name">{name}</span>
         {description != null && (
-          <span className="kui-person-desc">{description}</span>
+          <>
+            <SrGap />
+            <span className="kui-person-desc">{description}</span>
+          </>
         )}
       </span>
+      {/* 나란한 사람이 붙어 읽히지 않게(「구매 담당이서연」) */}
+      <SrGap />
     </span>
   )
 }

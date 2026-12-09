@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const RESULTS = {
   성공: { ok: true },
@@ -82,10 +83,10 @@ export default function EditableSectionDemo() {
             )
           )}
         </div>
-        <output data-testid="sent">{sent}</output>
-        <output data-testid="keys" hidden>
+        <TestOut data-testid="sent">{sent}</TestOut>
+        <TestOut data-testid="keys" hidden>
           {keys.join(",")}
-        </output>
+        </TestOut>
       </Section>
       <Section id="sections" title="섹션 셋 — 한 번에 하나만 고침">
         <div style={{ maxWidth: 640, display: "grid", gap: 16 }}>

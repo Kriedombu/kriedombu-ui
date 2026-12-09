@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 
 export type PriceProps = DomProps & {
   /** 금액 글(「14,500원」) — 품절 · 손님 글도 앱이 여기에 */
@@ -32,11 +33,16 @@ export function Price({
       data-stacked={isStacked ? "" : undefined}
       className="kui-price"
     >
-      {label != null && <span className="kui-price-label">{label}</span>}
+      {label != null && (
+        <>
+          <span className="kui-price-label">{label}</span>
+          <SrGap />
+        </>
+      )}
       <span className="kui-price-value">{value}</span>
       {note != null && (
         <>
-          {" "}
+          <SrGap />
           <span className="kui-price-note">{note}</span>
         </>
       )}

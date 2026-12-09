@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { TextLink } from "../nav/TextLink.tsx"
 
 export type QuoteSource = {
@@ -65,6 +66,7 @@ export function Quote({
       {(from || isGone) && (
         <footer className="kui-quote-source">
           {from}
+          {from && isGone && <SrGap />}
           {isGone && <span>{goneText ?? copy.quote.gone}</span>}
         </footer>
       )}

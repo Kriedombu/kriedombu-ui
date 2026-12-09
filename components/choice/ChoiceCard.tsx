@@ -13,6 +13,7 @@ import { useRef, type ReactNode, type RefObject } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
@@ -205,7 +206,7 @@ function Inside({ option: o }: { option: ChoiceCardOption }) {
         <span className="kui-choice-card-title">{o.title}</span>
         {o.description && (
           <>
-            {" "}
+            <SrGap />
             <span className="kui-choice-card-desc">{o.description}</span>
           </>
         )}

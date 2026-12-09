@@ -1,6 +1,7 @@
 // 103 견본 — 서버 컴포넌트. 서버가 그린 번호가 바뀌면 서버에서 새로 받은 것이다(router.refresh · 이동)
 import { BackForwardClient } from "./_back-forward"
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 let served = 0
 /** 서버가 이 견본을 그린 차례 */
@@ -13,9 +14,9 @@ export default function BackForwardRefreshDemo() {
       <p>
         서버가 그린 번호{" "}
         {/* 서버 프로세스의 세기 — 그림 비교는 이 글을 가리고 찍는다(data-visual-mask · scripts/lib/visual.mjs) */}
-        <output data-testid="served" data-visual-mask="">
+        <TestOut data-testid="served" data-visual-mask="">
           {n}
-        </output>
+        </TestOut>
       </p>
       <BackForwardClient />
     </Section>

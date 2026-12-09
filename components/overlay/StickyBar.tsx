@@ -328,7 +328,6 @@ function Bar({
             >
               {detailLabel}
               <span className="kui-sr-only">
-                {" "}
                 {open ? copy.stickyBar.collapse : copy.stickyBar.expand}
               </span>
             </Button>

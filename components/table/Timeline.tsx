@@ -4,6 +4,7 @@
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { Avatar } from "../text/Avatar.tsx"
 import { TableText } from "./table-text.tsx"
@@ -70,13 +71,14 @@ export function Timeline({
               <span className="kui-timeline-text">
                 {variant === "activity" && it.who && (
                   <>
-                    <span className="kui-timeline-who">{it.who}</span>{" "}
+                    <span className="kui-timeline-who">{it.who}</span> <SrGap />
                   </>
                 )}
                 {it.text}
                 {it.note && (
                   <>
                     {" "}
+                    <SrGap />
                     <span className="kui-timeline-note">{it.note}</span>
                   </>
                 )}

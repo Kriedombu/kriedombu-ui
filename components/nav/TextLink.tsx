@@ -86,7 +86,7 @@ export function TextLink({
             aria-hidden="true"
             className="kui-text-link-icon"
           />
-          <span className="kui-sr-only"> {copy.link.newTab}</span>
+          <span className="kui-sr-only">{copy.link.newTab}</span>
         </>
       )}
     </AppLink>

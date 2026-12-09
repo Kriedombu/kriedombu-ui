@@ -4,6 +4,7 @@ import { useState } from "react"
 import { CopyButton } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function CopyButtonDemo() {
   const [done, setDone] = useState(0)
@@ -20,8 +21,8 @@ export default function CopyButtonDemo() {
             onCopied={() => setDone((n) => n + 1)}
             onFailed={() => setFailed((n) => n + 1)}
           />
-          <output data-testid="done">{done}</output>
-          <output data-testid="failed">{failed}</output>
+          <TestOut data-testid="done">{done}</TestOut>
+          <TestOut data-testid="failed">{failed}</TestOut>
           <CopyButton
             value="6012345678"
             accessibleLabel="송장 번호 복사"
@@ -39,7 +40,7 @@ export default function CopyButtonDemo() {
             label="주소 복사"
             data-testid="fn"
           />
-          <output data-testid="calls">{calls}</output>
+          <TestOut data-testid="calls">{calls}</TestOut>
           <CopyButton value="" label="빈 글 복사" data-testid="empty" />
           <CopyButton
             value="a"

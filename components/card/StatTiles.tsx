@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { AppLink } from "../behavior/aria-router.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
 import { PanelFrame } from "./Panel.tsx"
 
@@ -75,7 +76,8 @@ export function StatTiles({
         ) : (
           <span className="kui-stat-label">{t.label}</span>
         )}
-        {/* 칸의 읽는 이름이 이어 붙지 않게 사이 빈칸(보이지 않음) */}{" "}
+        {/* 칸의 읽는 이름이 이어 붙지 않게 낭독 경계(보이지 않음) */}
+        <SrGap />
         {text !== null ? (
           <span className="kui-stat-value" data-text="">
             {text.trim() ? text : copy.emptyValue}
@@ -90,13 +92,13 @@ export function StatTiles({
         )}
         {t.hint && (
           <>
-            {" "}
+            <SrGap />
             <span className="kui-stat-note">{t.hint}</span>
           </>
         )}
         {share && (
           <>
-            {" "}
+            <SrGap />
             <span className="kui-stat-note">{share}</span>
           </>
         )}

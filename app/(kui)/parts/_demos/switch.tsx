@@ -6,6 +6,7 @@ import { Switch } from "kriedombu-ui"
 import { EchoForm } from "./_echo-form"
 import { held, useFailingSave } from "./_failing-save"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
 /** 붙기 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 기다림) · 비활성 */
@@ -32,7 +33,7 @@ function EarlyLocked({
       >
         {label}
       </Switch>
-      <output data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -62,7 +63,7 @@ export default function SwitchDemo() {
           >
             알림 받기(조절됨)
           </Switch>
-          <output data-testid="early-out">{`${early.on}|${early.n}`}</output>
+          <TestOut data-testid="early-out">{`${early.on}|${early.n}`}</TestOut>
           <Switch data-testid="early-u" name="early-u">
             광고 알림(조절 안 됨)
           </Switch>
@@ -80,7 +81,7 @@ export default function SwitchDemo() {
           >
             알림 받기
           </Switch>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-count">{n}</TestOut>
           <Switch defaultSelected data-testid="uncontrolled">
             자동 승인
           </Switch>
@@ -116,7 +117,7 @@ export default function SwitchDemo() {
           >
             자동 결제
           </Switch>
-          <output data-testid="lock-count">{calls}</output>
+          <TestOut data-testid="lock-count">{calls}</TestOut>
         </div>
       </Section>
       <Section id="states" title="비활성 · 읽기 전용">
@@ -153,7 +154,7 @@ export default function SwitchDemo() {
         >
           <Switch data-testid="enter">알림 받기</Switch>
           <button type="submit" hidden />
-          <output data-testid="submits">{submits}</output>
+          <TestOut data-testid="submits">{submits}</TestOut>
         </form>
       </Section>
       <Section id="form" title="폼 값">

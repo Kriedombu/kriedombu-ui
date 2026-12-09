@@ -62,7 +62,7 @@ function Table({
                         minHeight: 24,
                       }}
                     >
-                      {c} {r}
+                      {`${c} ${r}`}
                     </a>
                   ) : (
                     `${c} ${r}`

@@ -14,6 +14,7 @@ import {
 
 import { DemoField } from "./_field"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 const BASE = { name: "김민지", memo: "", mail: false, kind: "box" }
@@ -113,8 +114,8 @@ function Person({
           메일 받기
         </Checkbox>
       </FormDialog>
-      <output data-testid={`${id}-n`}>{n}</output>
-      <output data-testid={`${id}-saved`}>{saved.name}</output>
+      <TestOut data-testid={`${id}-n`}>{n}</TestOut>
+      <TestOut data-testid={`${id}-saved`}>{saved.name}</TestOut>
     </div>
   )
 }

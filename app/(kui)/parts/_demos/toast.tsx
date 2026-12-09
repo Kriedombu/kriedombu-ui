@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 구역 안에서 부르는 것 — 구역의 밀도 · 테마를 물려받는다 */
 function InScope({ id }: { id: string }) {
@@ -99,7 +100,7 @@ export default function ToastDemo() {
           >
             실패(닫을 때까지 남음)
           </Button>
-          <output data-testid="closed">{closed}</output>
+          <TestOut data-testid="closed">{closed}</TestOut>
         </div>
       </Section>
       <Section id="link" title="링크 · 설명">

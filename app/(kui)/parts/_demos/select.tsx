@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const CITY = [
   { value: "seoul", label: "서울" },
@@ -52,8 +53,8 @@ export default function SelectDemo() {
           description="출고지를 정합니다."
         />
         <div className="demo-row">
-          <output data-testid="base-value">{city ?? "null"}</output>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-value">{city ?? "null"}</TestOut>
+          <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
             다음 칸
           </Button>
@@ -75,7 +76,7 @@ export default function SelectDemo() {
           }}
           description="나중에 바꿀 수 있습니다."
         />
-        <output data-testid="inco-last">{last}</output>
+        <TestOut data-testid="inco-last">{last}</TestOut>
       </Section>
       <Section id="required" title="라벨 감춤 · 필수 · 거절">
         <form
@@ -216,7 +217,7 @@ export default function SelectDemo() {
               setSortN((c) => c + 1)
             }}
           />
-          <output data-testid="sort-count">{sortN}</output>
+          <TestOut data-testid="sort-count">{sortN}</TestOut>
         </div>
         <div className="demo-row" data-height="chip">
           <SortMenu data-testid="sort-chip" options={SORT} defaultValue="low" />

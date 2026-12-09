@@ -12,6 +12,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 /** 아무것도 그리지 않는 덧붙임(화면의 「들어오면 제목에 초점」 같은 것) — 빈 칸 · 사이가 생기지 않는지 */
@@ -117,7 +118,7 @@ export default function ErrorStateDemo() {
             />
           }
         />
-        <output data-testid="tries">{tries}</output>
+        <TestOut data-testid="tries">{tries}</TestOut>
         <ErrorState
           data-testid="block-403"
           code={403}

@@ -58,7 +58,63 @@ const renderState = {
   },
 }
 
+// kui-local/sr-gap(결정 174 A) — 공백만 있는 글 마디({" "} · 「{a} {b}」의 가운데)가 {식} 옆에 붙으면 빨강.
+// 서버 그림은 이웃한 글 마디 사이에 <!-- -->를 끼우고, NVDA + Chromium은 주석 사이의 공백만 있는 마디를 버린다
+// (「1Button」 — 스팀덱 NVDA 2026.3.2 탐침 tests/sr/gap-probe 24번 · 트리에는 공백이 남아 axe · 트리 검사로는 안 보임).
+// 고침: 글 마디 하나(템플릿 글 `${a} ${b}`) · 보이는 칸 사이면 SrGap(components/core/sr-gap.tsx)
+const isBlankText = (c) =>
+  (c.type === "JSXText" && /^[ \t ]+$/.test(c.value)) ||
+  (c.type === "JSXExpressionContainer" &&
+    ((c.expression.type === "Literal" &&
+      typeof c.expression.value === "string" &&
+      /^\s+$/.test(c.expression.value)) ||
+      (c.expression.type === "TemplateLiteral" &&
+        c.expression.expressions.length === 0 &&
+        /^\s+$/.test(c.expression.quasis[0].value.cooked))))
+const isExpr = (c) =>
+  c?.type === "JSXExpressionContainer" &&
+  c.expression.type !== "JSXEmptyExpression" &&
+  !isBlankText(c)
+// JSX 주석({/* */})과 줄바꿈만 있는 마디(JSX가 버림)는 건너뛰고 옆을 본다
+const skip = (c) =>
+  (c.type === "JSXExpressionContainer" &&
+    c.expression.type === "JSXEmptyExpression") ||
+  (c.type === "JSXText" && /^\s*\n\s*$/.test(c.value))
+const srGap = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "공백만 있는 글 마디를 {식} 옆에 두지 않는다 — 서버 그림의 주석 사이에 끼어 NVDA가 버린다",
+    },
+    schema: [],
+  },
+  create(context) {
+    const check = (node) => {
+      const kids = node.children
+      for (let i = 0; i < kids.length; i++) {
+        if (!isBlankText(kids[i])) continue
+        let p = i - 1
+        while (p >= 0 && skip(kids[p])) p--
+        let n = i + 1
+        while (n < kids.length && skip(kids[n])) n++
+        // 옆에 SrGap이 있으면 낭독 경계는 그것이 맡는다(보이는 공백 + 감춘 경계)
+        const gap = (c) =>
+          c?.type === "JSXElement" && c.openingElement.name.name === "SrGap"
+        if (gap(kids[p]) || gap(kids[n])) continue
+        if (isExpr(kids[p]) || isExpr(kids[n]))
+          context.report({
+            node: kids[i],
+            message:
+              "공백만 있는 글 마디가 {식} 옆에 있다 — 서버 그림이 사이에 <!-- -->를 끼우고 NVDA가 그 공백을 버려 붙여 읽는다(「1Button」). 글 마디 하나(템플릿 글 `${a} ${b}`)로 · 보이는 칸 사이면 SrGap(components/core/sr-gap.tsx)(결정 174 A)",
+          })
+      }
+    }
+    return { JSXElement: check, JSXFragment: check }
+  },
+}
+
 export const kuiLocalPlugin = {
   meta: { name: "kriedombu-ui-local" },
-  rules: { "render-state": renderState },
+  rules: { "render-state": renderState, "sr-gap": srGap },
 }

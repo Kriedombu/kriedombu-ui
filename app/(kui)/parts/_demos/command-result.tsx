@@ -10,6 +10,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 function Commands() {
   const show = useCommandResult()
@@ -105,7 +106,7 @@ function Commands() {
         >
           비우기
         </Button>
-        <output data-testid="tries">{tries}</output>
+        <TestOut data-testid="tries">{tries}</TestOut>
       </div>
       <ul className="demo-col">
         {rows.map((r) => (

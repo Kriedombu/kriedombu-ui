@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { Button, ErrorSummary } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const FIELDS = [
   ["name", "상품명", "입력해 주십시오."],
@@ -176,8 +177,8 @@ export default function ErrorSummaryDemo() {
             },
           ]}
         />
-        <output data-testid="gone">{gone}</output>
-        <output data-testid="goes">{goes}</output>
+        <TestOut data-testid="gone">{gone}</TestOut>
+        <TestOut data-testid="goes">{goes}</TestOut>
       </Section>
       <Section id="form" title="제출 → 요약 → 칸">
         <Form />

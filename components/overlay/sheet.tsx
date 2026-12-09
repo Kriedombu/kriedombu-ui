@@ -64,7 +64,7 @@ function Counted({ trigger, count }: { trigger: ReactElement; count: number }) {
     children: (
       <>
         {el.props.children}
-        <span className="kui-sr-only"> {copy.drawer.applied(count)}</span>
+        <span className="kui-sr-only">{copy.drawer.applied(count)}</span>
       </>
     ),
   })

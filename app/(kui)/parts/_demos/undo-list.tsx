@@ -4,6 +4,7 @@ import { useState } from "react"
 import { EmptyState, UndoList, type UndoItem } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const make = (names: string[]): UndoItem[] =>
   names.map((n, i) => ({
@@ -33,8 +34,8 @@ function Live({ id, layout }: { id: string; layout?: "list" | "grid" }) {
         onUndo={(x) => setUndone((r) => [...r, x])}
         empty={<EmptyState variant="line" title="저장한 상품이 없습니다" />}
       />
-      <output data-testid={`${id}-removed`}>{removed.join(",")}</output>
-      <output data-testid={`${id}-undone`}>{undone.join(",")}</output>
+      <TestOut data-testid={`${id}-removed`}>{removed.join(",")}</TestOut>
+      <TestOut data-testid={`${id}-undone`}>{undone.join(",")}</TestOut>
     </>
   )
 }

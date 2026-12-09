@@ -12,6 +12,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const TONES = ["info", "success", "warning", "danger"] as const
 const ROWS = [
@@ -66,8 +67,8 @@ function Rejects({
           />
         </Alert>
       )}
-      <output data-testid={`${id}-log`}>{log.join(",")}</output>
-      <output data-testid={`${id}-all`}>{all}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join(",")}</TestOut>
+      <TestOut data-testid={`${id}-all`}>{all}</TestOut>
     </div>
   )
 }
@@ -139,7 +140,7 @@ export default function AlertDemo() {
             </Button>
           </AlertActions>
         </Alert>
-        <output data-testid="reloads">{reloads}</output>
+        <TestOut data-testid="reloads">{reloads}</TestOut>
         <Alert tone="warning" title="확인해 주십시오">
           <AlertList
             data-testid="list"

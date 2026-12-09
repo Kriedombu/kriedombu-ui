@@ -151,7 +151,7 @@ function SaidLabel({ children, said }: { children: ReactNode; said: string }) {
   return (
     <>
       {children}
-      <span className="kui-sr-only"> {said}</span>
+      <span className="kui-sr-only">{said}</span>
     </>
   )
 }

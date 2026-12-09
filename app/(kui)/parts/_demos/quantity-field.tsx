@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button, QuantityField } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const KEEP = "담은 수량은 그대로 둡니다. 삭제하려면 「품목 삭제」를 누르십시오."
 
@@ -29,7 +30,7 @@ function Case({
           setLog((l) => [...l, n])
         }}
       />
-      <output data-testid={`${id}-log`}>{log.join("|")}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join("|")}</TestOut>
     </div>
   )
 }
@@ -77,7 +78,7 @@ export default function QuantityFieldDemo() {
           />
           <button type="submit" hidden />
         </form>
-        <output data-testid="sent">{sent}</output>
+        <TestOut data-testid="sent">{sent}</TestOut>
       </Section>
       <Section
         id="sample"
@@ -136,7 +137,7 @@ export default function QuantityFieldDemo() {
               return had ? KEEP : null
             }}
           />
-          <output data-testid="empties">{empties.join("|")}</output>
+          <TestOut data-testid="empties">{empties.join("|")}</TestOut>
         </div>
       </Section>
       <Section id="digits" title="자리 수">
@@ -191,7 +192,7 @@ export default function QuantityFieldDemo() {
               }, 500)
             }}
           />
-          <output data-testid="saved">{saved}</output>
+          <TestOut data-testid="saved">{saved}</TestOut>
         </div>
       </Section>
       <Section id="card" title="카드에서 꽉 참 · 긴 이름">
@@ -211,7 +212,7 @@ export default function QuantityFieldDemo() {
             setEarlyCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${early}|${earlyCalls}`}</output>
+        <TestOut data-testid="early-out">{`${early}|${earlyCalls}`}</TestOut>
         <div style={{ height: 600 }} />
         {/* 화면 아래에 걸친 칸 — 터치 때 밀리지 않는지 */}
         <div data-testid="edge-row">

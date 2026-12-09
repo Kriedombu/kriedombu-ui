@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { Button, FileButton, FileList, type FileItem } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function FileButtonDemo() {
   const [log, setLog] = useState<string[]>([])
@@ -93,7 +94,7 @@ export default function FileButtonDemo() {
             }, 2000)
           }}
         />
-        <output data-testid="log">{log.join("|")}</output>
+        <TestOut data-testid="log">{log.join("|")}</TestOut>
       </Section>
       <Section id="states" title="상태">
         <div className="demo-col">
@@ -130,7 +131,7 @@ export default function FileButtonDemo() {
         <div style={{ maxWidth: 448 }}>
           <FileList data-testid="list" items={items} />
         </div>
-        <output data-testid="retries">{retries}</output>
+        <TestOut data-testid="retries">{retries}</TestOut>
       </Section>
       <Section id="remove" title="삭제한 뒤 포커스">
         <div style={{ maxWidth: 448 }} className="demo-col">

@@ -14,6 +14,7 @@ import { ButtonGroup } from "../button/ButtonGroup.tsx"
 import { ButtonLink } from "../button/ButtonLink.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { usePageVar } from "../layout/page-vars.ts"
 import { Photo, type PhotoCover } from "../photo/Photo.tsx"
 import { Truncate } from "../text/Truncate.tsx"
@@ -179,9 +180,19 @@ export function Banner(props: BannerProps) {
   const body = (
     <>
       <div className="kui-banner-body">
-        {eyebrow && <span className="kui-banner-eyebrow">{eyebrow}</span>}
+        {eyebrow && (
+          <>
+            <span className="kui-banner-eyebrow">{eyebrow}</span>
+            <SrGap />
+          </>
+        )}
         <Heading className="kui-banner-title">{title}</Heading>
-        {description && <div className="kui-banner-text">{description}</div>}
+        {description && (
+          <>
+            <SrGap />
+            <div className="kui-banner-text">{description}</div>
+          </>
+        )}
         {actions && <BlockActions actions={actions} />}
       </div>
       {media && (

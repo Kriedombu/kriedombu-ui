@@ -264,7 +264,7 @@ export function LineCard({
         </p>
         {amount !== undefined && (
           <p className="kui-line-amount">
-            <span className="kui-sr-only">{copy.amount} </span>
+            <span className="kui-sr-only">{copy.amount}</span>
             {amount}
           </p>
         )}

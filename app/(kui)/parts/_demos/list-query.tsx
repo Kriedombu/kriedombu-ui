@@ -21,6 +21,8 @@ import {
 } from "kriedombu-ui/app/next"
 
 import { Section } from "./_section"
+import { SrGap } from "./_sr-gap"
+import { TestOut } from "./_test-out"
 
 const SIZE = 10
 const NAMES = [
@@ -246,6 +248,7 @@ function List() {
             >
               {r.id}
             </AppLink>{" "}
+            <SrGap />
             {r.name} · {STATUS.find((s) => s.value === r.status)?.label}
           </li>
         ))}
@@ -281,8 +284,8 @@ function List() {
         >
           주소 검색어를 「박스」로
         </Button>
-        <output data-testid="instant-log">{log.join("|")}</output>
-        <output data-testid="href">{query.hrefWith({ q: "커피" })}</output>
+        <TestOut data-testid="instant-log">{log.join("|")}</TestOut>
+        <TestOut data-testid="href">{query.hrefWith({ q: "커피" })}</TestOut>
       </div>
     </div>
   )

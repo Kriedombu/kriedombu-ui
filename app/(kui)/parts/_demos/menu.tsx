@@ -15,6 +15,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 계정 메뉴 — 로그인 · 승인 대기 · 손님 */
 function Account({ kind }: { kind: "in" | "wait" | "guest" }) {
@@ -115,8 +116,8 @@ function Row() {
           if (id === "delete") setOpen(true)
         }}
       />
-      <output data-testid="done">{done}</output>
-      <output data-testid="opener">{opener}</output>
+      <TestOut data-testid="done">{done}</TestOut>
+      <TestOut data-testid="opener">{opener}</TestOut>
       <ConfirmDialog
         isOpen={isOpen}
         onOpenChange={setOpen}
@@ -192,7 +193,7 @@ function Controlled() {
           안에서 닫기
         </Button>
       </Popover>
-      <output data-testid="changes">{n}</output>
+      <TestOut data-testid="changes">{n}</TestOut>
     </div>
   )
 }
@@ -231,7 +232,7 @@ export default function MenuDemo() {
             }
             title={KO60}
           >
-            {KO60} {EN60}
+            {`${KO60} ${EN60}`}
           </Popover>
           <Controlled />
         </div>

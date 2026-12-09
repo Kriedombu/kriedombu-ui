@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "kriedombu-ui"
+import { TestOut } from "./_test-out"
 
 /** 폼이 내보내는 값을 그대로 보인다 — 자바스크립트가 없으면 GET으로 주소에 나간다. isAction이면 React 폼 동작 */
 export function EchoForm({
@@ -39,7 +40,7 @@ export function EchoForm({
         <Button type="reset" variant="ghost">
           처음 값
         </Button>
-        <output data-testid={`${id}-out`}>{out}</output>
+        <TestOut data-testid={`${id}-out`}>{out}</TestOut>
       </div>
     </form>
   )

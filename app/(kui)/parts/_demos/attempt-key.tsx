@@ -6,6 +6,7 @@ import { useAttemptKey } from "kriedombu-ui/app"
 
 import { DemoField } from "./_field"
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Answer = "ok" | "reject" | "offline" | "5xx"
 const ANSWERS = [
@@ -81,11 +82,11 @@ function Attempt() {
         </Button>
       </div>
       <p>
-        키 <output data-testid="keys">{keys.join(" ")}</output>
+        키 <TestOut data-testid="keys">{keys.join(" ")}</TestOut>
       </p>
       <p>
-        결과 <output data-testid="results">{results.join(" ")}</output> · 서버
-        효과 <output data-testid="effects">{server.effects}</output>
+        결과 <TestOut data-testid="results">{results.join(" ")}</TestOut> · 서버
+        효과 <TestOut data-testid="effects">{server.effects}</TestOut>
       </p>
     </form>
   )
@@ -120,7 +121,7 @@ function Custom() {
       >
         확정
       </Button>
-      <output data-testid="custom-keys">{keys.join(" ")}</output>
+      <TestOut data-testid="custom-keys">{keys.join(" ")}</TestOut>
     </div>
   )
 }

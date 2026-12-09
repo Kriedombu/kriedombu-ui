@@ -12,6 +12,7 @@ import {
 
 import { KO60, Section } from "./_section"
 import { SHOTS } from "./_photos"
+import { SrGap } from "./_sr-gap"
 
 const NAMES = [
   "이중골 택배 박스 A-12",
@@ -35,7 +36,7 @@ function Card({ i, hidden }: { i: number; hidden?: string }) {
     >
       <Photo src={SHOTS[i % 5]} alt="" />
       <span>{NAMES[i % NAMES.length]}</span>
-      {hidden && <span className="sr-only">{hidden}</span>}
+      {hidden && <span className="sr-only">{`\u00a0${hidden}`}</span>}
     </a>
   )
 }
@@ -75,7 +76,9 @@ function SampleCard({ i }: { i: number }) {
           </StatusBadge>
         )}
       </div>
+      <SrGap />
       <div>{name}</div>
+      <SrGap />
       <div
         style={{
           fontSize: "var(--kui-x)",
@@ -85,6 +88,7 @@ function SampleCard({ i }: { i: number }) {
       >
         {spec}
       </div>
+      <SrGap />
       <Price value={`${price.toLocaleString("ko-KR")}원`} />
     </a>
   )
@@ -119,7 +123,7 @@ function Slide({ i }: { i: number }) {
       </span>
       <span>{text}</span>
       <a href={`#notice-${i}`} style={{ minHeight: 24, width: "fit-content" }}>
-        자세히<span className="sr-only"> — {title}</span>
+        자세히<span className="sr-only">{`\u00a0— ${title}`}</span>
       </a>
     </div>
   )

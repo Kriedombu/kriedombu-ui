@@ -12,6 +12,7 @@ import {
 } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const num = (v: number) => v.toLocaleString("ko-KR")
 const won = (v: number) => `${num(v)}원`
@@ -59,7 +60,7 @@ export default function BarsDemo() {
               onActiveChange={setOwn}
             />
           </ChartFrame>
-          <output data-testid="weeks-active">{String(own)}</output>
+          <TestOut data-testid="weeks-active">{String(own)}</TestOut>
         </div>
       </Section>
       <Section id="status" title="상태별 건수 — 뜻 있는 막대 · 범례 잇기">

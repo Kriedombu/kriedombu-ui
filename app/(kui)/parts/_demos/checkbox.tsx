@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const EVENTS = [
   {
@@ -56,7 +57,7 @@ function EarlyOne({
       >
         {label}
       </Checkbox>
-      <output data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.on}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -79,7 +80,7 @@ function EarlyGroup({
         onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
         {...lock}
       />
-      <output data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -109,7 +110,7 @@ export default function CheckboxDemo() {
           >
             로그인 유지
           </Checkbox>
-          <output data-testid="one-count">{n}</output>
+          <TestOut data-testid="one-count">{n}</TestOut>
           <Checkbox defaultSelected data-testid="uncontrolled">
             광고 메일을 받겠습니다(선택)
           </Checkbox>
@@ -131,7 +132,7 @@ export default function CheckboxDemo() {
           >
             로그인 유지(조절됨)
           </Checkbox>
-          <output data-testid="early-out">{`${early.on}|${early.n}`}</output>
+          <TestOut data-testid="early-out">{`${early.on}|${early.n}`}</TestOut>
           <Checkbox data-testid="early-u" name="early-u">
             광고 메일(조절 안 됨)
           </Checkbox>
@@ -143,7 +144,7 @@ export default function CheckboxDemo() {
             value={earlyG.v}
             onChange={(v) => setEarlyG((x) => ({ v, n: x.n + 1 }))}
           />
-          <output data-testid="early-g-value">{`${earlyG.v.join(",")}|${earlyG.n}`}</output>
+          <TestOut data-testid="early-g-value">{`${earlyG.v.join(",")}|${earlyG.n}`}</TestOut>
           <CheckboxGroup
             data-testid="early-gu"
             label="받을 알림(조절 안 됨)"
@@ -271,7 +272,7 @@ export default function CheckboxDemo() {
             description="하나 이상 선택해 주십시오."
             errorMessage={err && "받을 알림을 하나 이상 선택해 주십시오."}
           />
-          <output data-testid="group-value">{picked.join(",")}</output>
+          <TestOut data-testid="group-value">{picked.join(",")}</TestOut>
           <div className="demo-row">
             <Button type="submit">저장</Button>
           </div>

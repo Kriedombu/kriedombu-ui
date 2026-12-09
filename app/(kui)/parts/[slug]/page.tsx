@@ -31,7 +31,7 @@ export default async function PartPage({ params, searchParams }: Props) {
   return (
     <>
       <h1 className="text-xl font-bold">
-        {part.no} {part.name} — {part.title}
+        {`${part.no} ${part.name} — ${part.title}`}
       </h1>
       {part.entry && (
         <p data-testid="part-entry" className="mt-1 text-sm">

@@ -4,6 +4,7 @@ import { useState } from "react"
 import { PrevNext } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function PrevNextDemo() {
   const [log, setLog] = useState<number[]>([])
@@ -17,7 +18,7 @@ export default function PrevNextDemo() {
           defaultValue={3}
           onChange={(v) => setLog((l) => [...l, v])}
         />
-        <output data-testid="log">{log.join(",")}</output>
+        <TestOut data-testid="log">{log.join(",")}</TestOut>
       </Section>
       <Section id="sample" title="시안 120과 같은 값 — 버튼 방식 12 / 60">
         <PrevNext data-testid="sample-mid" total={60} defaultValue={12} />

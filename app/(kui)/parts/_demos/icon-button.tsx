@@ -5,6 +5,7 @@ import { Bell, Pencil, Trash2 } from "lucide-react"
 import { IconButton } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function IconButtonDemo() {
   const [count, setCount] = useState(0)
@@ -39,7 +40,7 @@ export default function IconButtonDemo() {
             tone="danger"
             data-testid="outline-danger"
           />
-          <output data-testid="count">{count}</output>
+          <TestOut data-testid="count">{count}</TestOut>
         </div>
       </Section>
       <Section id="sizes" title="작은 크기">
@@ -71,7 +72,7 @@ export default function IconButtonDemo() {
               setTimeout(() => setBusy(false), 1500)
             }}
           />
-          <output data-testid="runs">{runs}</output>
+          <TestOut data-testid="runs">{runs}</TestOut>
           <IconButton
             label="저장"
             icon={<Pencil />}

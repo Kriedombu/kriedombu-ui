@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { EN60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATES = [
   ["plain", {}],
@@ -55,7 +56,7 @@ export default function PasswordFieldDemo() {
             }}
           />
         </form>
-        <output data-testid="out">{`${pw}|${changes}|${sent}`}</output>
+        <TestOut data-testid="out">{`${pw}|${changes}|${sent}`}</TestOut>
       </Section>
       <Section id="login" title="로그인(처리 중 · 실패)">
         <form
@@ -146,7 +147,7 @@ export default function PasswordFieldDemo() {
             setCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${early}|${calls}`}</output>
+        <TestOut data-testid="early-out">{`${early}|${calls}`}</TestOut>
       </Section>
       <Section id="long" title="긴 비밀번호">
         <PasswordField

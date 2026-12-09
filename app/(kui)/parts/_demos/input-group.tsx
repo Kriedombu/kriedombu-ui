@@ -5,6 +5,7 @@ import { Button, Field, InputGroup } from "kriedombu-ui"
 
 import { COLS } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATES = [
   ["plain", {}],
@@ -85,7 +86,7 @@ export default function InputGroupDemo() {
               </Button>
             }
           />
-          <output data-testid="runs">{runs}</output>
+          <TestOut data-testid="runs">{runs}</TestOut>
         </div>
       </Section>
       <Section id="alone" title="상자만">
@@ -122,7 +123,7 @@ export default function InputGroupDemo() {
             setCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${early}|${calls}`}</output>
+        <TestOut data-testid="early-out">{`${early}|${calls}`}</TestOut>
       </Section>
       <Section id="long" title="긴 글 · 긴 붙임">
         <div style={COLS}>

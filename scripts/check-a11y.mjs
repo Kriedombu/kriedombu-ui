@@ -6,6 +6,7 @@
 // 경로 × 폭 × 모드를 A11Y_CONCURRENCY(기본 4)개씩 함께 연다 — 화면을 바꾸지 않고 보기만 하므로 서로 걸리지 않는다. 결과는 경로 순서로 적는다
 // 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 견본 화면 대장의 화면 · 틀(상태 전부 · 맨 아래) + 부품 목차의 부품 쪽 · A11Y_PATHS · 인수로 주면 그것만
 //   SCREENS · PARTS로 대장을 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
+// 낭독 경계(결정 174 A): 장마다 tests/sr-gaps.mjs — NVDA가 붙여 읽는 글 조각(주석 사이 공백 · 이름 안 상자 경계)도 위반으로 센다
 // 사용: pnpm build:review 뒤 `pnpm check:a11y`(상태 경로는 검토 빌드에서만 그 상태를 그린다)
 import { chromium } from "playwright"
 
@@ -18,6 +19,7 @@ import {
 import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 import { AXE_TAGS as TAGS, axeViolations } from "../tests/axe.mjs"
+import { srGaps } from "../tests/sr-gaps.mjs"
 import { appQuiet, openReady, trackApp } from "../tests/lib.mjs"
 
 const argPaths = process.argv.slice(2).filter((a) => a.startsWith("/"))
@@ -99,6 +101,14 @@ async function measure(own, browser, base, [path, width, mode]) {
       count++
       lines.push(`✗ ${at} — 브라우저 오류: ${e}`)
     }
+    // 낭독 경계(결정 174 A — tests/sr-gaps.mjs): NVDA가 붙여 읽는 글 조각. 폭마다 첫 모드에서만(모드는 상자를 바꾸지 않는다)
+    if (mode === MODES[0])
+      for (const g of await srGaps(page)) {
+        count++
+        lines.push(
+          `✗ ${at} — 낭독 경계(${g.kind === "comment" ? "주석 사이 공백" : "상자 경계"}) ${g.where} 「${g.text}」 — SrGap(components/core/sr-gap.tsx) · 글 마디 하나로`
+        )
+      }
     for (const v of result) {
       count += v.n
       lines.push(`✗ ${at} — ${v.id} (${v.impact}) ${v.help}`)

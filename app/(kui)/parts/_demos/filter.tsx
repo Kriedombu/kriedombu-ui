@@ -18,6 +18,7 @@ import { useListQuery } from "kriedombu-ui/app/next"
 
 import { EN60, KO60, Section } from "./_section"
 import { ORDERS, STATES } from "./_orders"
+import { TestOut } from "./_test-out"
 
 const PATH = "/parts/filter"
 const PM = ["무통장 입금", "카드", "가상계좌"] as const
@@ -124,7 +125,7 @@ function Logged({
         defaultValue={defaultValue}
         onChange={(v) => setLog((l) => [...l, v ?? "null"])}
       />
-      <output data-testid={`${id}-log`}>{log.join(",")}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join(",")}</TestOut>
     </div>
   )
 }
@@ -189,8 +190,8 @@ function StateDrawer({
           ))}
         </div>
       </FilterDrawer>
-      <output data-testid={`${id}-on`}>{on.join(",")}</output>
-      <output data-testid={`${id}-total`}>{total}</output>
+      <TestOut data-testid={`${id}-on`}>{on.join(",")}</TestOut>
+      <TestOut data-testid={`${id}-total`}>{total}</TestOut>
     </div>
   )
 }
@@ -269,7 +270,7 @@ function Panel({ testId }: { testId: string }) {
           { title: "빈 묶음", items: [] },
         ]}
       />
-      <output data-testid={`${testId}-state`}>{picked.join(",")}</output>
+      <TestOut data-testid={`${testId}-state`}>{picked.join(",")}</TestOut>
     </div>
   )
 }

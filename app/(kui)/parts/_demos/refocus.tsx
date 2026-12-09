@@ -16,6 +16,7 @@ import {
 
 import { DemoField } from "./_field"
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 프레임을 센다 — 부른 뒤 몇 프레임 만에 일이 일어났는지 */
 function frameClock() {
@@ -334,7 +335,7 @@ function Direct() {
           취소한 예약
         </Button>
       </div>
-      <output data-testid="direct-log">{log.join(" ")}</output>
+      <TestOut data-testid="direct-log">{log.join(" ")}</TestOut>
       {fake && (
         <div
           ref={fakeRef}

@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Quote } from "kriedombu-ui"
 
 import { EN60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function QuoteDemo() {
   const [opened, setOpened] = useState(0)
@@ -25,7 +26,7 @@ export default function QuoteDemo() {
         >
           수량은 1,100개로 합니다.
         </Quote>
-        <output data-testid="opened">{opened}</output>
+        <TestOut data-testid="opened">{opened}</TestOut>
         <Quote data-testid="plain" source={{ label: "회의록 11월 24일" }}>
           납품은 다음 달 첫 주입니다.
         </Quote>

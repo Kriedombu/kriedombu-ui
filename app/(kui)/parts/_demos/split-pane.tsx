@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { Button, Field, SplitPane } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const DOC = `<!doctype html><html lang="ko"><body style="font:14px sans-serif;margin:16px"><h1 style="font-size:16px">발주서</h1><p>${"골판지 상자 10묶음 · ".repeat(40)}</p></body></html>`
 
@@ -60,9 +61,9 @@ export default function SplitPaneDemo() {
             <Panel id="wide-panel" />
           </SplitPane>
         </div>
-        <output data-testid="saved">
+        <TestOut data-testid="saved">
           {saved === null ? "없음" : saved.toFixed(4)}
-        </output>
+        </TestOut>
       </Section>
       <Section id="controlled" title="조절됨(ratio)">
         <div style={{ height: 240, width: "min(1000px, 100%)" }}>

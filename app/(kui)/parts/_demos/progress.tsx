@@ -14,6 +14,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 정해진 때 뒤에 주소가 바뀌는 이동 — 이동 막대는 뿌리(app/providers)에 있다. 보조 글쇠 · 가운데 단추는 브라우저의 새 탭으로 둔다(점검 4) */
 const after = (ms: number | null, to: string) => (e: MouseEvent) => {
@@ -73,7 +74,7 @@ function Waiting() {
         >
           다음 단계
         </Button>
-        <output data-testid="aborts">{aborts}</output>
+        <TestOut data-testid="aborts">{aborts}</TestOut>
       </div>
       <BusyNote data-testid="busy-only" title="내보내는 중입니다." />
       <BusyNote
@@ -92,7 +93,7 @@ export default function ProgressDemo() {
   return (
     <>
       <Section id="nav" title="내비게이션 진행 바">
-        <output data-testid="here">{here || "처음"}</output>
+        <TestOut data-testid="here">{here || "처음"}</TestOut>
         <div className="demo-row">
           <Link
             prefetch={false}

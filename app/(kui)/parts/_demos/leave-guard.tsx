@@ -16,6 +16,7 @@ import {
 
 import { DemoField } from "./_field"
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const LINK = { display: "inline-block", minHeight: 24 }
 const FIELDS = ["name", "memo", "mail"] as const
@@ -62,7 +63,7 @@ function Form({ id }: { id: string }) {
         >
           안내 끄기
         </Button>
-        <output data-testid={`${id}-saved`}>{saved}</output>
+        <TestOut data-testid={`${id}-saved`}>{saved}</TestOut>
       </div>
     </form>
   )
@@ -111,7 +112,7 @@ function Inner() {
         >
           저장하고 옮김(replace)
         </Button>
-        <output data-testid="c-saved">{saved}</output>
+        <TestOut data-testid="c-saved">{saved}</TestOut>
       </div>
     </form>
   )
@@ -176,7 +177,7 @@ function Moves() {
       >
         단추로 옮김
       </Button>
-      <output data-testid="moved">{moved}</output>
+      <TestOut data-testid="moved">{moved}</TestOut>
       <Menu
         trigger={
           <Button variant="outline" data-testid="menu">

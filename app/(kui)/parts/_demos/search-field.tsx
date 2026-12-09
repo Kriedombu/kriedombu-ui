@@ -6,6 +6,7 @@ import { useInstantSearch } from "kriedombu-ui/app"
 
 import { COLS, ST } from "./_cols"
 import { EN60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const GOODS = [
   "제주 감귤",
@@ -32,7 +33,7 @@ function Log({
         {...p}
         onSearch={(q) => setLog((l) => [...l, `「${q}」`])}
       />
-      <output data-testid={`${id}-log`}>{log.join("")}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join("")}</TestOut>
     </div>
   )
 }
@@ -65,8 +66,8 @@ function Kinds({
         onFieldChange={(f) => setKinds((l) => [...l, `[${f}]`])}
         onSearch={(q, f) => setLog((l) => [...l, `「${q}/${f}」`])}
       />
-      <output data-testid={`${id}-log`}>{log.join("")}</output>
-      <output data-testid={`${id}-kinds`}>{kinds.join("")}</output>
+      <TestOut data-testid={`${id}-log`}>{log.join("")}</TestOut>
+      <TestOut data-testid={`${id}-kinds`}>{kinds.join("")}</TestOut>
     </div>
   )
 }
@@ -163,7 +164,7 @@ export default function SearchFieldDemo() {
             <Log id="esc" label="창 안 검색" />
           </div>
         )}
-        <output data-testid="esc-count">{esc}</output>
+        <TestOut data-testid="esc-count">{esc}</TestOut>
       </Section>
       <Section id="get" title="자바스크립트 없이 GET">
         <SearchField

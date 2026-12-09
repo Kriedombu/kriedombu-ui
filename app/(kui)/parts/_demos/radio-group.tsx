@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const PROOF = [
   { value: "tax", label: "세금계산서", help: "사업자등록번호로 발행합니다." },
@@ -43,7 +44,7 @@ function EarlyLocked({
         onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
         {...lock}
       />
-      <output data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -66,7 +67,7 @@ export default function RadioGroupDemo() {
             value={early.v}
             onChange={(v) => setEarly((x) => ({ v, n: x.n + 1 }))}
           />
-          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <TestOut data-testid="early-out">{`${early.v}|${early.n}`}</TestOut>
           <RadioGroup
             data-testid="early-u"
             label="배송 방법(조절 안 됨)"
@@ -87,8 +88,8 @@ export default function RadioGroupDemo() {
           }}
         />
         <div className="demo-row">
-          <output data-testid="base-value">{v ?? "없음"}</output>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-value">{v ?? "없음"}</TestOut>
+          <TestOut data-testid="base-count">{n}</TestOut>
         </div>
       </Section>
       <Section id="required" title="필수 · 거절 · 두 열">

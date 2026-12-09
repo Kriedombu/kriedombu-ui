@@ -5,6 +5,7 @@ import { Button, createThemeScript, useTheme } from "kriedombu-ui"
 import { THEME_CONFIG } from "@/lib/theme-config"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const MODES = [
   ["system", "시스템 설정"],
@@ -29,8 +30,8 @@ function Modes({ id }: { id: string }) {
           {label}
         </Button>
       ))}
-      <output data-testid={`${id}-mode`}>{mode}</output>
-      <output data-testid={`${id}-theme`}>{theme}</output>
+      <TestOut data-testid={`${id}-mode`}>{mode}</TestOut>
+      <TestOut data-testid={`${id}-theme`}>{theme}</TestOut>
     </div>
   )
 }

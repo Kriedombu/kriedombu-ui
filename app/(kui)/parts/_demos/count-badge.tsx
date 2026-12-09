@@ -16,6 +16,7 @@ import {
 } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const COUNTS = [0, 1, 9, 99, 100, 1234]
 
@@ -124,7 +125,7 @@ export default function CountBadgeDemo() {
             />
           </CountBadge.Anchor>
         </div>
-        <output data-testid="pressed">{pressed}</output>
+        <TestOut data-testid="pressed">{pressed}</TestOut>
       </Section>
       <Section
         id="sample"

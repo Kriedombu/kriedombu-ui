@@ -11,6 +11,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const NOTICES = [
   { title: "12월 배송 일정 안내", href: "#n-1", date: "2026.11.25" },
@@ -106,7 +107,7 @@ export default function DisclosureDemo() {
             고정 둘째 내용
           </DisclosureItem>
         </DisclosureGroup>
-        <output data-testid="calls">{calls}</output>
+        <TestOut data-testid="calls">{calls}</TestOut>
       </Section>
       <Section id="card" title="자주 묻는 질문(card) — 자바스크립트 없이 열림">
         <DisclosureGroup
@@ -130,7 +131,7 @@ export default function DisclosureDemo() {
             준비 중입니다.
           </DisclosureItem>
         </DisclosureGroup>
-        <output data-testid="card-keys">{cardKeys.join(",")}</output>
+        <TestOut data-testid="card-keys">{cardKeys.join(",")}</TestOut>
       </Section>
       <Section id="card-sample" title="시안 51r과 같은 질문 넷">
         <DisclosureGroup

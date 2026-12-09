@@ -4,6 +4,7 @@ import { useState } from "react"
 import { AmountInput, Slider } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function SliderDemo() {
   const [v, setV] = useState(40)
@@ -50,8 +51,8 @@ export default function SliderDemo() {
           />
           <Slider data-testid="aria" aria-label="이름표 없는 막대" />
         </form>
-        <output data-testid="v">{v}</output>
-        <output data-testid="ends">{ends.join("|")}</output>
+        <TestOut data-testid="v">{v}</TestOut>
+        <TestOut data-testid="ends">{ends.join("|")}</TestOut>
       </Section>
       <Section id="states" title="상태">
         <div className="demo-col" style={{ maxWidth: 448 }}>

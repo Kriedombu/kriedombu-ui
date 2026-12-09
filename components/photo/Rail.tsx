@@ -175,7 +175,7 @@ export function Rail({
         </div>
       ) : (
         <p data-slot="rail-count" className="kui-rail-count">
-          <span className="kui-sr-only">{copy.rail.pages(name)} </span>
+          <span className="kui-sr-only">{copy.rail.pages(name)}</span>
           {view.page + 1} / {view.pages}
         </p>
       )

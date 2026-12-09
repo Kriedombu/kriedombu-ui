@@ -5,6 +5,7 @@ import { DataTable, Pagination, type Column } from "kriedombu-ui"
 
 import { Section } from "./_section"
 import { MANY, won, type Order } from "./_orders"
+import { TestOut } from "./_test-out"
 
 const PATH = "/parts/pagination"
 const TOTAL = 315
@@ -47,7 +48,7 @@ function Live() {
         query={query}
         pageSizes={[10, 25, 50]}
       />
-      <output data-testid="now">{`${at}/${size}`}</output>
+      <TestOut data-testid="now">{`${at}/${size}`}</TestOut>
     </>
   )
 }

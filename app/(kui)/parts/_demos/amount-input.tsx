@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS, ST } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATES = [
   ["plain", {}],
@@ -102,9 +103,9 @@ export default function AmountInputDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="price-out">{text(price)}</output>
-        <output data-testid="log">{log.join("|")}</output>
-        <output data-testid="sent">{sent.join("|")}</output>
+        <TestOut data-testid="price-out">{text(price)}</TestOut>
+        <TestOut data-testid="log">{log.join("|")}</TestOut>
+        <TestOut data-testid="sent">{sent.join("|")}</TestOut>
       </Section>
       <Section id="outside" title="밖에서 값을 바꿈">
         <div style={{ maxWidth: 448 }} className="demo-col">
@@ -157,7 +158,7 @@ export default function AmountInputDemo() {
             placeholder="비어 있음"
           />
         </div>
-        <output data-testid="abv-out">{text(abv)}</output>
+        <TestOut data-testid="abv-out">{text(abv)}</TestOut>
       </Section>
       <Section
         id="sample"
@@ -240,7 +241,7 @@ export default function AmountInputDemo() {
             setCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${text(early)}|${calls}`}</output>
+        <TestOut data-testid="early-out">{`${text(early)}|${calls}`}</TestOut>
       </Section>
       <Section id="long" title="긴 글">
         <div style={COLS}>

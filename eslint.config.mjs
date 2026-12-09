@@ -121,6 +121,28 @@ const eslintConfig = defineConfig([
     plugins: { "kui-local": kuiLocalPlugin },
     rules: { "kui-local/render-state": "error" },
   },
+  // 시험용 값 칸(결정 174 G1) — 견본의 날 <output>은 낭독기가 「0」 · 「output이(가) 비어 있음」을 읽는다. TestOut(aria-hidden)으로만
+  {
+    files: ["app/(kui)/**/*.tsx"],
+    ignores: ["app/(kui)/parts/_demos/_test-out.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXOpeningElement[name.name='output']",
+          message:
+            "시험용 값 칸은 TestOut(app/(kui)/parts/_demos/_test-out.tsx — aria-hidden) — 날 <output>은 낭독기가 「0」을 읽는다(결정 174 G1)",
+        },
+      ],
+    },
+  },
+  // 낭독 경계(결정 174 A) — 공백만 있는 글 마디를 {식} 옆에 두지 않는다(서버 그림의 주석 사이에 끼어 NVDA가 버림 · 「1Button」).
+  // 부품과 견본 앱 모두(견본 h1도 같은 꼴이었음). 붙은 칸 경계는 check:a11y 낭독 경계(tests/sr-gaps.mjs)가 브라우저에서 잰다
+  {
+    files: ["components/**/*.tsx", "app/**/*.tsx", "golden/**/*.tsx"],
+    plugins: { "kui-local": kuiLocalPlugin },
+    rules: { "kui-local/sr-gap": "error" },
+  },
   {
     files: ["tests/**/*.mjs"],
     rules: { "import/no-anonymous-default-export": "off" },

@@ -60,7 +60,6 @@ export function ButtonLink({
             <ExternalLink size={16} />
           </span>
           <span className="kui-sr-only">
-            {" "}
             {srText ?? <CopyText pick="link.newTab" />}
           </span>
         </>

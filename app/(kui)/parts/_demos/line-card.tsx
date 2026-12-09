@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Item = LineCardLine & {
   code: string
@@ -178,10 +179,10 @@ function Cart({
         }}
         empty={<EmptyState variant="line" title="장바구니가 비었습니다" />}
       />
-      <output data-testid={`${id}-sent`}>{sent.join(",")}</output>
-      <output
+      <TestOut data-testid={`${id}-sent`}>{sent.join(",")}</TestOut>
+      <TestOut
         data-testid={`${id}-calls`}
-      >{`${calls.remove}/${calls.undo}`}</output>
+      >{`${calls.remove}/${calls.undo}`}</TestOut>
     </>
   )
 }
@@ -197,7 +198,7 @@ function Submits() {
       }}
     >
       <Cart id="cart" />
-      <output data-testid="submits">{n}</output>
+      <TestOut data-testid="submits">{n}</TestOut>
     </form>
   )
 }

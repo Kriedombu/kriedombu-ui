@@ -131,6 +131,62 @@ export const CASES = [
     "주문 내역 보기 최근 주문 12건",
     `<a href="#k18"><span class="b gap-after">주문 내역 보기</span><span class="b">최근 주문 12건</span></a>`,
   ],
+  // 둘째 묶음(2026-12-10 스팀덱) — 9번(칸 사이 감춘 공백 요소)이 grid 밖 꼴에서도 통하는지 · 실제로 붙던 자리(링크 안 flex · React 글 마디)
+  [
+    "19",
+    "링크 안 블록 둘 · 칸 사이 감춘 공백 요소",
+    "주문 내역 보기 최근 주문 12건",
+    `<a href="#k19"><span class="b">주문 내역 보기</span><span class="sr">&nbsp;</span><span class="b">최근 주문 12건</span></a>`,
+  ],
+  [
+    "20",
+    "링크 안 flex 칸 사이 공백 글 마디(지금 product-card Price)",
+    "24,000원 묶음",
+    `<a href="#k20"><span class="f"><strong>24,000원</strong> <span>묶음</span></span></a>`,
+  ],
+  [
+    "21",
+    "링크 안 flex 칸 사이 감춘 공백 요소",
+    "24,000원 묶음",
+    `<a href="#k21"><span class="f"><strong>24,000원</strong><span class="sr">&nbsp;</span><span>묶음</span></span></a>`,
+  ],
+  [
+    "22",
+    "블록 앞 칸 사이 감춘 공백 요소(15번 고침)",
+    "12건 전체의 30 퍼센트",
+    `<p><span>12건</span><span class="sr">&nbsp;</span><span class="b">전체의 30%</span></p>`,
+  ],
+  [
+    "23",
+    "제목 안 React 글 마디 셋(「1」 「 」 「Button」 — 지금 페이지 h1)",
+    "1 Button",
+    `<h3 id="k23"></h3><script>document.getElementById("k23").append(document.createTextNode("1"), document.createTextNode(" "), document.createTextNode("Button"), document.createTextNode(" — "), document.createTextNode("버튼"))</script>`,
+  ],
+  // 셋째 묶음 — 서버 그림(SSR)의 글 마디 사이 주석(<!-- -->) · 감춘 글 클래스의 ::before · ::after 공백만으로 칸 사이를 띄우는 빈 요소
+  [
+    "24",
+    "제목 안 SSR 글 마디(주석 사이 — 지금 페이지 h1 서버 그림)",
+    "1 Button",
+    `<h3>1<!-- --> <!-- -->Button<!-- --> — <!-- -->버튼</h3>`,
+  ],
+  [
+    "25",
+    "grid label 칸 사이 빈 감춘 요소(::before · ::after 공백만)",
+    "주문 상태 승인 출고",
+    `<label class="g"><input type="checkbox"><span>주문 상태</span><span class="sr sr-nbsp"></span><span>승인 출고 배송이 바뀔 때마다 보냅니다.</span></label>`,
+  ],
+  [
+    "26",
+    "링크 안 블록 둘 · 칸 사이 빈 감춘 요소(::before · ::after 공백만)",
+    "주문 내역 보기 최근 주문 12건",
+    `<a href="#k26"><span class="b">주문 내역 보기</span><span class="sr sr-nbsp"></span><span class="b">최근 주문 12건</span></a>`,
+  ],
+  [
+    "27",
+    "단추 안 감춘 글만(::before · ::after 공백 — 이름이 감춘 글뿐인 단추)",
+    "닫기",
+    `<button><span class="sr sr-nbsp">닫기</span></button>`,
+  ],
 ]
 
 const HTML = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>gap probe</title><style>${CSS}</style></head>

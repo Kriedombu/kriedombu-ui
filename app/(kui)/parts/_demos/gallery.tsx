@@ -5,6 +5,7 @@ import { Button, Gallery, type GalleryImage } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
 import { MISSING, SHOTS } from "./_photos"
+import { TestOut } from "./_test-out"
 
 const NAME = "이중골 택배 박스 A-12"
 const img = (id: string, src: string | null): GalleryImage => ({
@@ -44,8 +45,8 @@ export default function GalleryDemo() {
           />
         </div>
         <p className="demo-row">
-          <output data-testid="g5-count">{changes}</output>
-          <output data-testid="g5-at">{at}</output>
+          <TestOut data-testid="g5-count">{changes}</TestOut>
+          <TestOut data-testid="g5-at">{at}</TestOut>
         </p>
       </Section>
       <Section id="five-ok" title="시안 90r과 같은 다섯 장(모두 받음)">
@@ -100,7 +101,7 @@ export default function GalleryDemo() {
               >
                 첫 장
               </Button>
-              <output data-testid="gctl-at">{ctl}</output>
+              <TestOut data-testid="gctl-at">{ctl}</TestOut>
             </div>
           </div>
           <div style={{ width: 240, maxWidth: "100%" }}>

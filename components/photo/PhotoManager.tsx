@@ -25,6 +25,7 @@ import { Button } from "../button/Button.tsx"
 import { PanelFrame } from "../card/Panel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Alert, AlertActions } from "../notice/Alert.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { ConfirmDialog } from "../overlay/ConfirmDialog.tsx"
@@ -539,6 +540,7 @@ export function PhotoManager({
         <span className="kui-photo-count" data-slot="photo-count">
           {c.count(list.length, limit)}
         </span>
+        {full && <SrGap />}
         {full && (
           <span className="kui-photo-full" data-slot="photo-full">
             {c.full(limit)}
@@ -595,6 +597,7 @@ export function PhotoManager({
               <PhotoBox src={img.src} alt={c.alt(label, i + 1)} />
               <div className="kui-photo-name">
                 <span className="kui-photo-number">{c.image(i + 1)}</span>
+                {img.key === cover && <SrGap />}
                 {img.key === cover && (
                   <span className="kui-photo-cover" data-slot="photo-cover">
                     <Star aria-hidden="true" fill="currentColor" />

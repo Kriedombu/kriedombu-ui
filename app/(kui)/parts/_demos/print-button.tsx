@@ -16,6 +16,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Line = { id: string }
 const LINES: Line[] = [{ id: "line-1" }]
@@ -43,7 +44,7 @@ export default function PrintButtonDemo() {
             data-testid="wrapped"
             onPress={() => setWrapped((n) => n + 1)}
           />
-          <output data-testid="wrapped-count">{wrapped}</output>
+          <TestOut data-testid="wrapped-count">{wrapped}</TestOut>
         </div>
       </Section>
       <Section id="rules" title="인쇄에서 빠지고 풀리는 것">

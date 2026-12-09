@@ -19,6 +19,7 @@ import {
 } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const ITEMS: NavItem[] = [
   { href: "/parts/top-nav", label: "상품" },
@@ -104,9 +105,9 @@ export default function TopNavClient({ serverRow }: { serverRow: ReactNode }) {
           </NavDrawer>
         </StickyHeader>
         <Section id="pick" title="지금 위치 선택(currentHref)">
-          <output data-testid="pick">{PICK}</output>
-          <output data-testid="pick2">{PICK2}</output>
-          <output data-testid="pick3">{String(PICK3)}</output>
+          <TestOut data-testid="pick">{PICK}</TestOut>
+          <TestOut data-testid="pick2">{PICK2}</TestOut>
+          <TestOut data-testid="pick3">{String(PICK3)}</TestOut>
           <NavLinks
             data-testid="fixed"
             label="고정 지금 위치"

@@ -5,6 +5,7 @@ import { ButtonLink, SaveToggle } from "kriedombu-ui"
 
 import { useFailingSave } from "./_failing-save"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function SaveToggleDemo() {
   const [log, setLog] = useState<string[]>([])
@@ -20,7 +21,7 @@ export default function SaveToggleDemo() {
             onChange={(v) => setLog((l) => [...l, String(v)])}
           />
           <SaveToggle data-testid="on" defaultSelected />
-          <output data-testid="log">{log.join(",")}</output>
+          <TestOut data-testid="log">{log.join(",")}</TestOut>
         </div>
       </Section>
       <Section id="items" title="여럿 — 이름에 대상">
@@ -43,7 +44,7 @@ export default function SaveToggleDemo() {
             </div>
           }
         />
-        <output data-testid="guest-count">{guest}</output>
+        <TestOut data-testid="guest-count">{guest}</TestOut>
       </Section>
       <Section
         id="states"
@@ -63,7 +64,7 @@ export default function SaveToggleDemo() {
             data-testid="disabled"
           />
           <SaveToggle isDisabled defaultSelected />
-          <output data-testid="locked">{locked}</output>
+          <TestOut data-testid="locked">{locked}</TestOut>
         </div>
       </Section>
       <Section

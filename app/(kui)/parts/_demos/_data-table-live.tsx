@@ -22,6 +22,7 @@ import {
 
 import { KO60, Section } from "./_section"
 import { ORDERS, STATES, TONE, won, type Order } from "./_orders"
+import { TestOut } from "./_test-out"
 
 const PATH = "/parts/data-table"
 const badge = (s: Order["st"]) => <StatusBadge tone={TONE[s]}>{s}</StatusBadge>
@@ -177,8 +178,8 @@ export function LiveTable() {
           />
         )}
       />
-      <output data-testid="log">{log}</output>
-      <output data-testid="acts">{acts}</output>
+      <TestOut data-testid="log">{log}</TestOut>
+      <TestOut data-testid="acts">{acts}</TestOut>
       <ConfirmDialog
         isOpen={del !== null}
         onOpenChange={(v) => !v && setDel(null)}
@@ -308,7 +309,7 @@ export function EmptyTables() {
           />
         }
       />
-      <output data-testid="cleared">{cleared}</output>
+      <TestOut data-testid="cleared">{cleared}</TestOut>
       <DataTable
         data-testid="empty-missing"
         label="없는 페이지"
@@ -363,7 +364,7 @@ export function SelectTable() {
           />
         </div>
       </div>
-      <output data-testid="selected">{keys.join(",")}</output>
+      <TestOut data-testid="selected">{keys.join(",")}</TestOut>
     </div>
   )
 }
@@ -496,7 +497,7 @@ export function ClientSort() {
         sort={sort}
         onSortChange={setSort}
       />
-      <output data-testid="client-sort">{`${sort.column}:${sort.direction}`}</output>
+      <TestOut data-testid="client-sort">{`${sort.column}:${sort.direction}`}</TestOut>
     </>
   )
 }

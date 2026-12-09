@@ -7,6 +7,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const PAY = [
   {
@@ -87,7 +88,7 @@ function EarlyOne({
         onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
         {...lock}
       />
-      <output data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.v}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -110,7 +111,7 @@ function EarlyMany({
         onChange={(v) => setS((x) => ({ v, n: x.n + 1 }))}
         {...lock}
       />
-      <output data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${s.v.join(",")}|${s.n}`}</TestOut>
     </>
   )
 }
@@ -135,7 +136,7 @@ export default function ChoiceCardDemo() {
             value={early.v}
             onChange={(v) => setEarly((x) => ({ v, n: x.n + 1 }))}
           />
-          <output data-testid="early-out">{`${early.v}|${early.n}`}</output>
+          <TestOut data-testid="early-out">{`${early.v}|${early.n}`}</TestOut>
           <ChoiceCard
             data-testid="early-u"
             label="결제 방법(조절 안 됨)"
@@ -151,7 +152,7 @@ export default function ChoiceCardDemo() {
             value={earlyM.v}
             onChange={(v) => setEarlyM((x) => ({ v, n: x.n + 1 }))}
           />
-          <output data-testid="early-m-out">{`${earlyM.v.join(",")}|${earlyM.n}`}</output>
+          <TestOut data-testid="early-m-out">{`${earlyM.v.join(",")}|${earlyM.n}`}</TestOut>
           <ChoiceCard
             type="multiple"
             data-testid="early-mu"
@@ -173,8 +174,8 @@ export default function ChoiceCardDemo() {
           }}
         />
         <div className="demo-row">
-          <output data-testid="one-value">{pay}</output>
-          <output data-testid="one-count">{n}</output>
+          <TestOut data-testid="one-value">{pay}</TestOut>
+          <TestOut data-testid="one-count">{n}</TestOut>
         </div>
       </Section>
       <Section id="many" title="여러 개">
@@ -186,7 +187,7 @@ export default function ChoiceCardDemo() {
           value={ev}
           onChange={setEv}
         />
-        <output data-testid="many-value">{ev.join(",")}</output>
+        <TestOut data-testid="many-value">{ev.join(",")}</TestOut>
       </Section>
       <Section id="required" title="필수 · 거절">
         <form

@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATE = [
   { value: "wait", label: "승인 대기" },
@@ -35,8 +36,8 @@ export default function MultiSelectDemo() {
           }}
         />
         <div className="demo-row">
-          <output data-testid="base-value">{v.join(",")}</output>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-value">{v.join(",")}</TestOut>
+          <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
             다음 칸
           </Button>

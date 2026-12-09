@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Button, ButtonLink, EmptyState, useCopy } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function EmptyStateDemo() {
   const copy = useCopy()
@@ -70,9 +71,9 @@ export default function EmptyStateDemo() {
             </>
           }
         />
-        <output data-testid="filtered">
+        <TestOut data-testid="filtered">
           {filtered ? "조건 있음" : "없음"}
-        </output>
+        </TestOut>
       </Section>
       <Section id="page" title="없는 페이지">
         <EmptyState

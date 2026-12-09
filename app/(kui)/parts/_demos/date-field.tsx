@@ -14,6 +14,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATES = [
   ["plain", {}],
@@ -145,9 +146,9 @@ export default function DateFieldDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="log">{log.join("|")}</output>
-        <output data-testid="b-out">{b}</output>
-        <output data-testid="sent">{sent.join("|")}</output>
+        <TestOut data-testid="log">{log.join("|")}</TestOut>
+        <TestOut data-testid="b-out">{b}</TestOut>
+        <TestOut data-testid="sent">{sent.join("|")}</TestOut>
       </Section>
       <Section id="calendar" title="달력 · 선택할 수 있는 기간(17+)">
         <div style={COLS}>
@@ -188,7 +189,7 @@ export default function DateFieldDemo() {
             defaultValue="2026-11-11"
           />
         </div>
-        <output data-testid="ranged-out">{ranged}</output>
+        <TestOut data-testid="ranged-out">{ranged}</TestOut>
       </Section>
       <Section id="roomy" title="roomy 스코프의 달력">
         <Scope density="roomy">

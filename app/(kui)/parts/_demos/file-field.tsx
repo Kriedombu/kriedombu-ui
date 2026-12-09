@@ -5,6 +5,7 @@ import { Button, FileField } from "kriedombu-ui"
 import { focusFirstError } from "kriedombu-ui/app"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const RULE = {
   accept: ".jpg,.jpeg,.png,application/pdf,.pdf",
@@ -54,8 +55,8 @@ export default function FileFieldDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="log">{log.join("")}</output>
-        <output data-testid="sent">{sent.join("|")}</output>
+        <TestOut data-testid="log">{log.join("")}</TestOut>
+        <TestOut data-testid="sent">{sent.join("|")}</TestOut>
       </Section>
       <Section id="novalidate" title="noValidate 폼 · 여럿">
         <form

@@ -11,6 +11,7 @@ import { Button } from "../button/Button.tsx"
 import { StableLabel } from "../button/StableLabel.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { useCut } from "./use-cut.ts"
 import { useRenderState } from "../core/render-state.ts"
@@ -238,7 +239,8 @@ export function FilterChips({
       {count !== undefined && (
         <p ref={result} className="kui-chips-result" tabIndex={-1}>
           <span role="status" aria-busy={isLoading || undefined}>
-            {has || all === undefined ? copy.result : copy.all}{" "}
+            {has || all === undefined ? copy.result : copy.all}
+            <SrGap />{" "}
             <b>
               {(has || all === undefined ? count : all).toLocaleString("ko-KR")}
             </b>
@@ -246,8 +248,9 @@ export function FilterChips({
           </span>
           {has && all !== undefined && (
             <>
-              {" "}
-              / {copy.all} {all.toLocaleString("ko-KR")}
+              <SrGap /> {"/ "}
+              {copy.all}
+              <SrGap /> {all.toLocaleString("ko-KR")}
               {unit ?? copy.unit}
             </>
           )}

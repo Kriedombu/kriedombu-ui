@@ -5,6 +5,7 @@ import { Button, ButtonGroup, ButtonLink, IconButton } from "kriedombu-ui"
 import { Pencil } from "lucide-react"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const WIDTHS = [480, 481, 360]
 
@@ -67,8 +68,8 @@ export default function ButtonGroupDemo() {
             </Button>
           </ButtonGroup>
         </form>
-        <output data-testid="sent">{sent}</output>
-        <output data-testid="log">{log.join(",")}</output>
+        <TestOut data-testid="sent">{sent}</TestOut>
+        <TestOut data-testid="log">{log.join(",")}</TestOut>
         <ButtonGroup isPending data-testid="locked">
           <>
             <IconButton label="수정" icon={<Pencil />} data-testid="l-icon" />

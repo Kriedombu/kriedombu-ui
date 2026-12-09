@@ -11,6 +11,7 @@ import {
 } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Phase = "wait" | "done" | "fail" | "fail-end" | "none"
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
@@ -81,7 +82,7 @@ function Load() {
         {phase === "none" && <EmptyState title="주문이 없습니다" />}
       </div>
       <p data-testid="after">뼈대 아래의 줄</p>
-      <output data-testid="tries">{tries}</output>
+      <TestOut data-testid="tries">{tries}</TestOut>
     </>
   )
 }

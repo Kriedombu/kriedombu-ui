@@ -4,6 +4,7 @@ import { useState } from "react"
 import { BackButton, ReloadButton, RetryButton } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const after = (ms: number, fail = false) =>
   new Promise<void>((ok, no) =>
@@ -61,7 +62,7 @@ export default function BackButtonDemo() {
             data-testid="retry"
             onRetry={() => setRuns((n) => n + 1)}
           />
-          <output data-testid="runs">{runs}</output>
+          <TestOut data-testid="runs">{runs}</TestOut>
           <RetryButton
             data-testid="retry-end"
             iconPlacement="end"
@@ -75,7 +76,7 @@ export default function BackButtonDemo() {
               return after(2000)
             }}
           />
-          <output data-testid="slow-runs">{slow}</output>
+          <TestOut data-testid="slow-runs">{slow}</TestOut>
           <RetryButton
             data-testid="fast"
             label="다시 올리기"
@@ -84,7 +85,7 @@ export default function BackButtonDemo() {
               return after(50)
             }}
           />
-          <output data-testid="fast-runs">{fast}</output>
+          <TestOut data-testid="fast-runs">{fast}</TestOut>
           <RetryButton
             data-testid="fails"
             label="다시 불러오기"
@@ -93,7 +94,7 @@ export default function BackButtonDemo() {
               return after(900, true)
             }}
           />
-          <output data-testid="fail-runs">{fails}</output>
+          <TestOut data-testid="fail-runs">{fails}</TestOut>
           <RetryButton
             data-testid="throws"
             label="다시 계산"
@@ -102,7 +103,7 @@ export default function BackButtonDemo() {
               throw new Error("sync")
             }}
           />
-          <output data-testid="throw-runs">{thrown}</output>
+          <TestOut data-testid="throw-runs">{thrown}</TestOut>
         </div>
       </Section>
       <Section

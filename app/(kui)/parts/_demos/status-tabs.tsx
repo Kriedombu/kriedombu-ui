@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation"
 import { Divider, Row, StatusTabs } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const ITEMS = [
   { key: "", label: "전체", count: 1312 },
@@ -35,7 +36,7 @@ function Live() {
           isCurrent: i.key === now,
         }))}
       />
-      <output data-testid="now">{now || "전체"}</output>
+      <TestOut data-testid="now">{now || "전체"}</TestOut>
     </>
   )
 }

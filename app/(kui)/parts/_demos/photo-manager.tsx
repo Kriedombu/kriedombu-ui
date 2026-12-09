@@ -11,6 +11,7 @@ import {
 
 import { KO60, Section } from "./_section"
 import { BROKEN, SHOTS } from "./_photos"
+import { TestOut } from "./_test-out"
 
 type Mode =
   "ok" | "conflict" | "unsure-landed" | "unsure-lost" | "problem" | "slow"
@@ -182,10 +183,10 @@ function Manager({
               {text}
             </Button>
           ))}
-          <output data-testid={`${id}-mode`}>{shown}</output>
-          <output data-testid={`${id}-arrange`}>{calls.arrange}</output>
-          <output data-testid={`${id}-upload`}>{calls.upload}</output>
-          <output data-testid={`${id}-inflight`}>{calls.inflight}</output>
+          <TestOut data-testid={`${id}-mode`}>{shown}</TestOut>
+          <TestOut data-testid={`${id}-arrange`}>{calls.arrange}</TestOut>
+          <TestOut data-testid={`${id}-upload`}>{calls.upload}</TestOut>
+          <TestOut data-testid={`${id}-inflight`}>{calls.inflight}</TestOut>
         </div>
       )}
     </div>

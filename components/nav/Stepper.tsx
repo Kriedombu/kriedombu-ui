@@ -56,7 +56,7 @@ export function Stepper({ steps, label, ...rest }: StepperProps) {
               ) : (
                 <Truncate isFocusable={!isLink}>{s.label}</Truncate>
               )}
-              <span className="kui-sr-only"> {copy[s.state]}</span>
+              <span className="kui-sr-only">{copy[s.state]}</span>
             </span>
           </>
         )

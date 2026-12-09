@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 접은 옆 메뉴의 꼴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
 function Rail({ isOpen }: { isOpen: boolean }) {
@@ -60,7 +61,7 @@ export default function TooltipDemo() {
               주문 한도
             </Button>
           </Tooltip>
-          <output data-testid="pressed">{n}</output>
+          <TestOut data-testid="pressed">{n}</TestOut>
           <IconButton
             label="한도 설명"
             icon={<Info />}

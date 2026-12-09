@@ -15,6 +15,7 @@ import {
 
 import { DemoField } from "./_field"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const wait = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((done) => {
@@ -51,8 +52,8 @@ function Basic() {
       >
         출고 준비를 시작한 주문입니다.
       </ConfirmDialog>
-      <output data-testid="basic-n">{n}</output>
-      <output data-testid="basic-closes">{closes}</output>
+      <TestOut data-testid="basic-n">{n}</TestOut>
+      <TestOut data-testid="basic-closes">{closes}</TestOut>
       <ConfirmDialog
         trigger={
           <Button variant="outline" data-testid="slow">
@@ -67,7 +68,7 @@ function Basic() {
           await wait(1200)
         }}
       />
-      <output data-testid="slow-n">{slow}</output>
+      <TestOut data-testid="slow-n">{slow}</TestOut>
       <ConfirmDialog
         trigger={
           <Button variant="outline" data-testid="slow-end">
@@ -122,7 +123,7 @@ function Errors() {
       >
         가격 12,000원 → 14,500원
       </ConfirmDialog>
-      <output data-testid="reject-n">{tries}</output>
+      <TestOut data-testid="reject-n">{tries}</TestOut>
       <ConfirmDialog
         trigger={
           <Button variant="outline" data-testid="silent">
@@ -194,8 +195,8 @@ function Abort() {
       >
         최대 10,000건까지 내려받습니다.
       </ConfirmDialog>
-      <output data-testid="aborted">{aborted}</output>
-      <output data-testid="signal">{signal}</output>
+      <TestOut data-testid="aborted">{aborted}</TestOut>
+      <TestOut data-testid="signal">{signal}</TestOut>
       <Button
         variant="ghost"
         data-testid="abort-fast"
@@ -228,7 +229,7 @@ function Typed() {
       >
         주문과 견적도 함께 사라집니다.
       </ConfirmDialog>
-      <output data-testid="typed-n">{n}</output>
+      <TestOut data-testid="typed-n">{n}</TestOut>
     </div>
   )
 }
@@ -297,7 +298,7 @@ function Outside() {
           if (id === "del") setMenu(true)
         }}
       />
-      <output data-testid="picked">{picked}</output>
+      <TestOut data-testid="picked">{picked}</TestOut>
       <ConfirmDialog
         isOpen={menu}
         onOpenChange={setMenu}
@@ -400,7 +401,7 @@ function Controlled() {
           }, 500)
         }}
       />
-      <output data-testid="pending-n">{n}</output>
+      <TestOut data-testid="pending-n">{n}</TestOut>
     </div>
   )
 }
@@ -485,7 +486,7 @@ export default function ConfirmDialogDemo() {
             action="입금 확인하고 거래처에 알리기"
             onConfirm={() => {}}
           >
-            {KO60} {EN60}
+            {`${KO60} ${EN60}`}
           </ConfirmDialog>
           <ConfirmDialog
             trigger={

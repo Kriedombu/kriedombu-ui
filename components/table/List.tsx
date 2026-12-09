@@ -5,6 +5,7 @@ import { Children, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 import { TableText } from "./table-text.tsx"
@@ -92,7 +93,7 @@ export function ListRow({
     <span className="kui-rows-title" data-unread={isUnread ? "" : undefined}>
       {isUnread && (
         <span className="kui-sr-only">
-          <TableText pick="list.unread" />{" "}
+          <TableText pick="list.unread" />
         </span>
       )}
       {titleHref && !href ? (
@@ -108,10 +109,21 @@ export function ListRow({
     <>
       <span className="kui-rows-main">
         <span className="kui-rows-head">
-          {badge && <span className="kui-rows-badge">{badge}</span>}
+          {badge && (
+            <>
+              <span className="kui-rows-badge">{badge}</span>
+              <SrGap />
+            </>
+          )}
           {name}
         </span>
-        {description && <span className="kui-rows-desc">{description}</span>}
+        {description && (
+          <>
+            <SrGap />
+            <span className="kui-rows-desc">{description}</span>
+          </>
+        )}
+        {note && <SrGap />}
         {note && (
           <span className="kui-rows-note" data-tone={noteTone}>
             {noteTone && <StatusIcon kind={noteTone} size={14} />}
@@ -119,6 +131,7 @@ export function ListRow({
           </span>
         )}
       </span>
+      {meta !== undefined && meta !== null && meta !== "" && <SrGap />}
       {meta !== undefined && meta !== null && meta !== "" && (
         <span
           className="kui-rows-meta"

@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { EchoForm } from "./_echo-form"
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const ACC = [
   { value: "ALL", label: "전체" },
@@ -33,7 +34,7 @@ function Early({ id, label }: { id: string; label: string }) {
         emptyValue="ALL"
         onChange={(v) => setX((e) => ({ v, n: e.n + 1 }))}
       />
-      <output data-testid={`${id}-out`}>{`${x.v}|${x.n}`}</output>
+      <TestOut data-testid={`${id}-out`}>{`${x.v}|${x.n}`}</TestOut>
     </div>
   )
 }
@@ -73,8 +74,8 @@ export default function ComboBoxDemo() {
           description="이름이나 사업자등록번호로 검색합니다."
         />
         <div className="demo-row">
-          <output data-testid="base-value">{v}</output>
-          <output data-testid="base-count">{n}</output>
+          <TestOut data-testid="base-value">{v}</TestOut>
+          <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
             다음 칸
           </Button>
@@ -103,8 +104,8 @@ export default function ComboBoxDemo() {
             onChange={setPlain}
             placeholder="이름으로 검색"
           />
-          <output data-testid="plain-value">{plain}</output>
-          <output data-testid="submits">{submits}</output>
+          <TestOut data-testid="plain-value">{plain}</TestOut>
+          <TestOut data-testid="submits">{submits}</TestOut>
         </form>
       </Section>
       <Section id="required" title="필수 · 거절">

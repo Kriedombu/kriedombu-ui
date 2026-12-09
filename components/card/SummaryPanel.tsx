@@ -9,6 +9,7 @@ import type { ReactNode } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Avatar } from "../text/Avatar.tsx"
 import { InAsideProvider, PanelFrame, type HeadingLevel } from "./Panel.tsx"
 
@@ -112,7 +113,8 @@ export function ActivityPanel({
               <Avatar name={a.who} size="text" />
               <div className="kui-activity-text">
                 <p>
-                  <span className="kui-activity-who">{a.who}</span> {a.what}
+                  <span className="kui-activity-who">{a.who}</span> <SrGap />
+                  {a.what}
                 </p>
                 <p className="kui-activity-when">{a.when}</p>
               </div>

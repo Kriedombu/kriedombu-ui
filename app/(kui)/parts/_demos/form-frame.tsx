@@ -12,6 +12,7 @@ import {
 import { fieldsOf, useSave, type SaveResult } from "kriedombu-ui/app"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const PHONE = /^0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}$/
 const PHONE_HINT =
@@ -73,7 +74,8 @@ export default function FormFrameDemo() {
             notice={
               save.result && (
                 <p data-testid="notice">
-                  <b>{save.result.title}</b> {save.result.text}
+                  <b>{save.result.title}</b>
+                  {` ${save.result.text}`}
                 </p>
               )
             }
@@ -139,7 +141,7 @@ export default function FormFrameDemo() {
             />
           </FormFrame>
         </div>
-        <output data-testid="out">{`${sent}|${done}`}</output>
+        <TestOut data-testid="out">{`${sent}|${done}`}</TestOut>
       </Section>
       <Section id="width" title="버튼 — 480 이하에서 꽉">
         <div className="demo-scroll" data-scroll-x="">

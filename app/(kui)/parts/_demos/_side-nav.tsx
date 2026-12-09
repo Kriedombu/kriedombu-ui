@@ -21,6 +21,7 @@ import {
 } from "kriedombu-ui"
 
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const ITEMS: SideNavGroup[] = [
   {
@@ -164,7 +165,7 @@ export default function SideNavClient() {
             </div>
           </SideNav.Root>
         </Shell>
-        <output data-testid="asked">{asked.join(",")}</output>
+        <TestOut data-testid="asked">{asked.join(",")}</TestOut>
       </Section>
       <Section id="many" title="메뉴 60개(패널 안 스크롤)">
         <Shell>

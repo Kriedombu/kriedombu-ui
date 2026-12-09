@@ -13,6 +13,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const BANKS = ["국민은행", "신한은행", "우리은행", "하나은행", "농협은행"]
 /** 「기타: 」 머리 — 묶어 보내기와 되풀기는 앱(어드민 bankValueOf · bankDraftOf) */
@@ -115,8 +116,8 @@ export default function BankFieldDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="value">{JSON.stringify(v)}</output>
-        <output data-testid="sent">{sent}</output>
+        <TestOut data-testid="value">{JSON.stringify(v)}</TestOut>
+        <TestOut data-testid="sent">{sent}</TestOut>
       </Section>
       <Section id="sample" title="시안 짝(스크린샷 비교 — 시안 22와 같은 내용)">
         <div style={{ maxWidth: 448 }}>
@@ -135,7 +136,7 @@ export default function BankFieldDemo() {
             value={old}
             onChange={setOld}
           />
-          <output data-testid="old-out">{valueOf(old)}</output>
+          <TestOut data-testid="old-out">{valueOf(old)}</TestOut>
         </div>
       </Section>
       <Section id="roomy" title="roomy 스코프의 패널">

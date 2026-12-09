@@ -5,6 +5,7 @@ import { Download, FileText } from "lucide-react"
 import { ButtonLink } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function ButtonLinkDemo() {
   const [starts, setStarts] = useState(0)
@@ -62,7 +63,7 @@ export default function ButtonLinkDemo() {
             상품 내려받기
           </ButtonLink>
           <span id="dl-note">조건에 맞는 상품만 들어 있습니다.</span>
-          <output data-testid="starts">{starts}</output>
+          <TestOut data-testid="starts">{starts}</TestOut>
         </div>
       </Section>
       <Section id="long" title="긴 글">

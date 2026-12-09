@@ -13,6 +13,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 /** 비율 여섯(110 PhotoRatio — 결정 161 G10-2) */
 const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"] as const
@@ -58,9 +59,9 @@ function Qty({ name, out }: { name: string; out?: boolean }) {
         isDisabled={out}
         fullWidth
       />
-      <output hidden data-testid="qty-changes">
+      <TestOut hidden data-testid="qty-changes">
         {n}
-      </output>
+      </TestOut>
     </>
   )
 }

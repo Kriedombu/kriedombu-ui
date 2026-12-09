@@ -55,7 +55,7 @@ export default function AspectRatioDemo() {
           <div style={W(200)}>
             <AspectRatio data-testid="long">
               <p style={{ margin: 0, padding: 8 }}>
-                {KO60} {KO60} {KO60} {KO60} {KO60}
+                {Array(5).fill(KO60).join(" ")}
               </p>
             </AspectRatio>
           </div>

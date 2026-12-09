@@ -6,6 +6,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const STATES = [
   ["plain", {}],
@@ -84,9 +85,9 @@ export default function TimeFieldDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="log">{log.join("|")}</output>
-        <output data-testid="b-out">{b}</output>
-        <output data-testid="sent">{sent.join("|")}</output>
+        <TestOut data-testid="log">{log.join("|")}</TestOut>
+        <TestOut data-testid="b-out">{b}</TestOut>
+        <TestOut data-testid="sent">{sent.join("|")}</TestOut>
       </Section>
       <Section id="range" title="선택할 수 있는 시각">
         <div style={{ maxWidth: 448 }}>
@@ -99,7 +100,7 @@ export default function TimeFieldDemo() {
             onChange={setRanged}
           />
         </div>
-        <output data-testid="ranged-out">{ranged}</output>
+        <TestOut data-testid="ranged-out">{ranged}</TestOut>
       </Section>
       <Section id="states" title="상태와 겹침">
         <div style={COLS}>

@@ -15,6 +15,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const LINK = "flex items-center"
 /** 앱의 링크 부품을 거치지 않는 링크 — 문서를 새로 연다 */
@@ -135,7 +136,7 @@ function MenuDrawer({
           </Button>
         </form>
       </Drawer>
-      <output data-testid={`${id}-sent`}>{sent}</output>
+      <TestOut data-testid={`${id}-sent`}>{sent}</TestOut>
     </div>
   )
 }
@@ -220,7 +221,7 @@ function HeaderSearch() {
           data-testid="top-field"
         />
       </Drawer>
-      <output data-testid="top-sent">{q}</output>
+      <TestOut data-testid="top-sent">{q}</TestOut>
     </div>
   )
 }

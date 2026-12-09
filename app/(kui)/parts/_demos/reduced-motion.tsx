@@ -4,6 +4,7 @@ import { useState } from "react"
 import { AppLink, Button, useReducedMotion } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const LINK = { display: "inline-block", minHeight: 24 }
 
@@ -13,7 +14,7 @@ function Motion() {
   return (
     <div className="demo-col">
       <p>
-        움직임 줄이기 <output data-testid="rm">{String(reduced)}</output>
+        움직임 줄이기 <TestOut data-testid="rm">{String(reduced)}</TestOut>
       </p>
       <div style={{ width: 240, height: 24, position: "relative" }}>
         <span

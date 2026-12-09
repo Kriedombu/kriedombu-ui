@@ -5,6 +5,7 @@ import { Alert, Button, Field, FormFrame, SegmentedControl } from "kriedombu-ui"
 import { fieldsOf, useReady, useSave, type SaveResult } from "kriedombu-ui/app"
 
 import { Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 type Answer = "ok" | "warn" | "reject" | "fields" | "offline" | "500" | "move"
 const ANSWERS = [
@@ -157,10 +158,10 @@ function SaveForm() {
         />
       </FormFrame>
       <p>
-        붙음 <output data-testid="ready">{String(ready)}</output> · 보낸 키{" "}
-        <output data-testid="sent">{sent.join(" ")}</output> · 새로 받기{" "}
-        <output data-testid="refreshes">{refreshes}</output> · 옮김{" "}
-        <output data-testid="moved">{moved}</output>
+        붙음 <TestOut data-testid="ready">{String(ready)}</TestOut> · 보낸 키{" "}
+        <TestOut data-testid="sent">{sent.join(" ")}</TestOut> · 새로 받기{" "}
+        <TestOut data-testid="refreshes">{refreshes}</TestOut> · 옮김{" "}
+        <TestOut data-testid="moved">{moved}</TestOut>
       </p>
     </div>
   )
@@ -183,7 +184,7 @@ function Fields() {
       >
         값 읽기
       </Button>
-      <output data-testid="fields-out">{out}</output>
+      <TestOut data-testid="fields-out">{out}</TestOut>
     </form>
   )
 }

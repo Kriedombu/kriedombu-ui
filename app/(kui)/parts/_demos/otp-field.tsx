@@ -7,6 +7,7 @@ import { focusFirstError } from "kriedombu-ui/app"
 
 import { COLS } from "./_cols"
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 export default function OTPFieldDemo() {
   const [v, setV] = useState("")
@@ -46,9 +47,9 @@ export default function OTPFieldDemo() {
           <OTPField data-testid="four" label="네 자리" maxLength={4} />
           <OTPField data-testid="aria" aria-label="이름표 없는 인증번호" />
         </form>
-        <output data-testid="log">{log.join("|")}</output>
-        <output data-testid="done">{done.join("|")}</output>
-        <output data-testid="sent">{sent}</output>
+        <TestOut data-testid="log">{log.join("|")}</TestOut>
+        <TestOut data-testid="done">{done.join("|")}</TestOut>
+        <TestOut data-testid="sent">{sent}</TestOut>
       </Section>
       <Section id="check" title="확인 중 · 거절">
         <form
@@ -146,7 +147,7 @@ export default function OTPFieldDemo() {
             setCalls((n) => n + 1)
           }}
         />
-        <output data-testid="early-out">{`${early}|${calls}`}</output>
+        <TestOut data-testid="early-out">{`${early}|${calls}`}</TestOut>
       </Section>
     </>
   )

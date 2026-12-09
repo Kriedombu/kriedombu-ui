@@ -5,6 +5,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react"
 import { Button } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const VARIANTS = [
   "primary",
@@ -92,7 +93,7 @@ export default function ButtonDemo() {
           >
             변경 사항 저장
           </Button>
-          <output data-testid="pend-count">{count}</output>
+          <TestOut data-testid="pend-count">{count}</TestOut>
           <Button
             data-testid="pend-label"
             isPending
@@ -132,7 +133,7 @@ export default function ButtonDemo() {
           <Button type="submit" isPending={busy}>
             제출
           </Button>
-          <output data-testid="submits">{submits}</output>
+          <TestOut data-testid="submits">{submits}</TestOut>
         </form>
       </Section>
       <Section id="labels" title="글이 바뀌는 버튼">
@@ -194,7 +195,7 @@ export default function ButtonDemo() {
           <Button type="submit" name="act" value="send" variant="outline">
             보내기
           </Button>
-          <output data-testid="posted">{posted}</output>
+          <TestOut data-testid="posted">{posted}</TestOut>
         </form>
       </Section>
     </>

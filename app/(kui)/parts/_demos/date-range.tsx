@@ -10,6 +10,7 @@ import {
 import { focusFirstError } from "kriedombu-ui/app"
 
 import { KO60, Section } from "./_section"
+import { TestOut } from "./_test-out"
 
 const DAY = { from: "2026-11-01", to: "2026-11-25" }
 const STATES = [
@@ -68,10 +69,10 @@ export default function DateRangeDemo() {
             </Button>
           </div>
         </form>
-        <output data-testid="out">{JSON.stringify(v)}</output>
-        <output data-testid="text">{dateRangeText(v.from, v.to)}</output>
-        <output data-testid="applied">{applied.join("|")}</output>
-        <output data-testid="keys">{keys}</output>
+        <TestOut data-testid="out">{JSON.stringify(v)}</TestOut>
+        <TestOut data-testid="text">{dateRangeText(v.from, v.to)}</TestOut>
+        <TestOut data-testid="applied">{applied.join("|")}</TestOut>
+        <TestOut data-testid="keys">{keys}</TestOut>
       </Section>
       <Section id="calendar" title="달력 · 기간 제한 · 보이는 그룹 이름">
         <div style={{ maxWidth: 448 }}>
