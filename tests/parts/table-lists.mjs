@@ -387,8 +387,11 @@ export default [
           for (const id of ["v-null", "v-undef", "v-empty"])
             t.eq(
               await t.page
-                .locator(`[data-testid="${id}"] .kui-detail-text`)
+                .locator(
+                  `[data-testid="${id}"] .kui-detail-text [aria-hidden="true"]`
+                )
                 .textContent(),
+              // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
               "—",
               id
             )

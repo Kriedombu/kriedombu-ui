@@ -252,7 +252,7 @@ export function EditableSection({
             form={formId}
             isDisabled={!editing}
             isPending={save.isPending}
-            pendingLabel={copy.edit.saving}
+            // 처리 중 말은 기본(「저장 처리 중」) — 「저장 중」을 덧붙이면 「저장 저장 중」(결정 174 C4)
             data-slot="section-save"
           >
             {saveLabel ?? copy.edit.save}

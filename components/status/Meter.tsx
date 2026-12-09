@@ -1,10 +1,11 @@
 "use client"
 
 // 73 정도 막대 — 대런 웹 meter-bar.tsx. react-aria는 role="meter progressbar" 두 낱말을 주는데 axe가 역할 없음으로 보고
-// aria-valuenow를 걸어 role 하나만 남긴다
+// role 하나만 남긴다. 역할 · 값은 막대(Track)에 — 이름표가 역할 안이면 NVDA가 읽지 않는다(결정 174 C7 · bar-role.ts)
 import { Label, Meter as HeroMeter } from "@heroui/react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { withoutRole } from "./bar-role.ts"
 
 export type MeterProps = DomProps & {
   label: string
@@ -40,17 +41,28 @@ export function Meter({
       value={value}
       maxValue={maxValue}
       valueLabel={valueLabel}
-      render={(p) => (
-        <div {...p} role="meter" aria-valuenow={p["aria-valuenow"]} />
-      )}
+      render={(p) => <div {...withoutRole(p)} />}
     >
-      <Label className={hideLabel ? "kui-sr-only" : "kui-progress-label"}>
-        {label}
-      </Label>
-      <HeroMeter.Output className="kui-progress-value" />
-      <HeroMeter.Track className="kui-progress-track">
-        <HeroMeter.Fill className="kui-progress-fill" />
-      </HeroMeter.Track>
+      {({ valueText }) => (
+        <>
+          <Label className={hideLabel ? "kui-sr-only" : "kui-progress-label"}>
+            {label}
+          </Label>
+          {/* 값 글은 막대가 읽는다 — 두 번 듣지 않게 */}
+          <HeroMeter.Output aria-hidden="true" className="kui-progress-value" />
+          <HeroMeter.Track
+            role="meter"
+            aria-label={label}
+            aria-valuemin={0}
+            aria-valuemax={maxValue}
+            aria-valuenow={Math.min(Math.max(value, 0), maxValue)}
+            aria-valuetext={valueText}
+            className="kui-progress-track"
+          >
+            <HeroMeter.Fill className="kui-progress-fill" />
+          </HeroMeter.Track>
+        </>
+      )}
     </HeroMeter>
   )
 }

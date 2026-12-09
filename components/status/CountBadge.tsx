@@ -33,14 +33,21 @@ function Badge({
   const n = whole(count)
   if (!n) return null
   return (
-    <span
-      {...domProps(rest, "count-badge")}
-      data-placement={placement}
-      aria-hidden="true"
-      className="kui-count"
-    >
-      {n > max ? copy.countBadge.max(max) : n}
-    </span>
+    <>
+      <span
+        {...domProps(rest, "count-badge")}
+        data-placement={placement}
+        aria-hidden="true"
+        className="kui-count"
+      >
+        {n > max ? copy.countBadge.max(max) : n}
+      </span>
+      {/* 줄 안 배지는 개수를 말로 — 늘 aria-hidden이라 개수가 낭독에서 사라졌다(결정 174 C14).
+          겹친 배지(overlap)는 감싼 것의 이름이 개수를 담는다 */}
+      {placement === "inline" && (
+        <span className="kui-sr-only">{copy.countBadge.label(n)}</span>
+      )}
+    </>
   )
 }
 

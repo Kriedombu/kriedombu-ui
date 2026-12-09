@@ -236,9 +236,18 @@ export default {
       async (t) => {
         await t.open()
         await next(t, "g5")
-        const p = t.$(q("g5", '[data-slot="gallery-position"]'))
+        // 알림은 감춘 칸 — 보이는 위치 글은 낭독에서 감춤(결정 174 C11)
+        const p = t.$(q("g5", '[data-slot="gallery-said"]'))
         t.eq(await p.getAttribute("aria-live"), "polite", "live")
         t.eq(await p.getAttribute("aria-atomic"), "true", "atomic")
+        t.eq(await p.textContent(), "이미지 2 / 5", "옮긴 뒤 알림 글")
+        t.eq(
+          await t
+            .$(q("g5", '[data-slot="gallery-position"]'))
+            .getAttribute("aria-hidden"),
+          "true",
+          "보이는 위치 글 감춤"
+        )
         t.eq(
           await t.$("@g5").getAttribute("aria-roledescription"),
           "슬라이드",
@@ -281,7 +290,8 @@ export default {
         t.eq(slides[0][2], "true", "나머지 숨김")
         t.eq(
           await t.$(q("g5", "[data-current] img")).getAttribute("alt"),
-          "이중골 택배 박스 A-12 — 이미지 2/5",
+          // 이름만 — 위치는 장 이름이 말함(결정 174 C11)
+          "이중골 택배 박스 A-12",
           "사진 글"
         )
         const track = await t
@@ -397,7 +407,7 @@ export default {
         t.eq(await cur.getAttribute("role"), "img", "역할")
         t.eq(
           await cur.getAttribute("aria-label"),
-          "이중골 택배 박스 A-12 — 이미지 3/5 — 불러오지 못했습니다",
+          "이중골 택배 박스 A-12 — 불러오지 못했습니다",
           "이름"
         )
         t.eq(

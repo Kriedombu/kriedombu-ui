@@ -526,7 +526,7 @@ export function PhotoManager({
           variant="outline"
           isDisabled={full}
           isPending={uploading}
-          pendingLabel={c.uploading}
+          // 처리 중 말은 기본 — 「업로드 중」을 덧붙이면 「이미지 업로드 업로드 중」(결정 174 C4)
           startIcon={<ImagePlus />}
           labels={[c.upload, c.uploading]}
           data-slot="photo-upload"

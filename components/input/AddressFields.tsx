@@ -92,7 +92,12 @@ function AddressInput({
   onChange: (v: string) => void
   control?: Pick<
     InputHTMLAttributes<HTMLInputElement>,
-    "onClick" | "onKeyDown" | "onFocus" | "onMouseDown" | "tabIndex"
+    | "onClick"
+    | "onKeyDown"
+    | "onFocus"
+    | "onMouseDown"
+    | "tabIndex"
+    | "aria-haspopup"
   >
   inputRef?: Ref<HTMLInputElement>
   /** 잠긴 칸 — search 누르면 창, hold 초점을 받지 않음 */
@@ -208,6 +213,8 @@ export function AddressFields({
           void find()
         },
         onFocus: () => postcode.preload?.(),
+        // 누르면 검색 창이 열린다고 알린다(결정 174 C15 — ARIA 1.2 textbox의 aria-haspopup)
+        "aria-haspopup": "dialog" as const,
       }
     : undefined
   const common = { form, isDisabled, isPending, isRequired }

@@ -9,6 +9,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { ScrollShadow } from "../layout/ScrollShadow.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { StatusBadge } from "../status/StatusBadge.tsx"
+import { EmptyValue } from "../text/Num.tsx"
 
 export type CompareState = "different" | "same" | "onlyLeft" | "onlyRight"
 export type CompareItem = {
@@ -61,7 +62,8 @@ export function ValueCompare({
     (s === "different" && (emphasize === "both" || emphasize === side)) ||
     (s === "onlyLeft" && side === "left") ||
     (s === "onlyRight" && side === "right")
-  const value = (v: ReactNode) => (blank(v) ? copy.emptyValue : v)
+  // 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6)
+  const value = (v: ReactNode) => (blank(v) ? <EmptyValue /> : v)
   if (!rows.length)
     return (
       <div {...domProps(rest, "value-compare")} data-empty="">

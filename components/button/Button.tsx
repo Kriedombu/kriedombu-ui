@@ -29,7 +29,8 @@ export type ButtonProps = DomProps & {
   fullWidth?: boolean | "narrow"
   /** 처리 중 — 흐리지 않고 다시 눌러도 나가지 않는다 */
   isPending?: boolean
-  /** 처리 중에 읽는 글 */
+  /** 처리 중에 읽는 글 — 글을 보이지 않는 처리 중(기본)은 보이는 이름 뒤에 붙어 읽힌다(「저장 처리 중」).
+   *  단추 글의 동사를 되풀이하지 않는다(「저장 저장 중」 — 결정 174 C4). showPendingLabel이면 보이는 글 */
   pendingLabel?: string
   /** 처리 중 글을 보이게(확인 창) */
   showPendingLabel?: boolean

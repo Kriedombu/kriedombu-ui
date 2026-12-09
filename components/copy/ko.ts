@@ -211,6 +211,8 @@ export const ko = {
     chosen: (name: string) => `선택한 파일: ${name}`,
     remove: (label: string) => `선택한 파일 삭제 — ${label}`,
     removeOne: (name: string) => `${name} 삭제`,
+    /** 파일 줄의 다시 시도 단추 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+    retryOne: (name: string) => `${name} 다시 시도`,
     wrongType: (kinds: string, name: string) =>
       `${kinds} 파일만 첨부할 수 있습니다 — 「${name}」`,
     tooBig: (max: string, name: string, size: string) =>
@@ -517,6 +519,8 @@ export const ko = {
   pageHead: { more: "더보기" },
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
   alert: {
+    /** 알림 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로(결정 174 C13) */
+    kind: { info: "정보", success: "성공", warning: "주의", danger: "오류" },
     remove: "제거",
     removeNamed: (name: string) => `『${name}』 품목 제거`,
     removeAll: (count: number) => `담지 못한 품목 ${n(count)}개 제거`,

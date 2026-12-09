@@ -227,7 +227,7 @@
   .kui-progress[data-label="hidden"] {
     gap: 0;
   }
-  .kui-progress:not([aria-valuenow]) .kui-progress-fill {
+  .kui-progress[data-indeterminate] .kui-progress-fill {
     width: 33.34%;
     animation: kui-flow 1.1s ease-in-out infinite;
   }
@@ -344,7 +344,7 @@
       transition: none;
     }
     .kui-nav-progress-bar,
-    .kui-progress:not([aria-valuenow]) .kui-progress-fill {
+    .kui-progress[data-indeterminate] .kui-progress-fill {
       width: 100%;
       opacity: 0.6;
       animation: none;

@@ -2,16 +2,19 @@
 import { axe } from "../axe.mjs"
 import { K, holdTransition } from "../lib.mjs"
 
+// 역할 · 값은 막대(Track)에 — 이름표가 역할 밖 글로 읽히게(결정 174 C7). 뿌리에는 역할이 없다
 const meter = (t, id) =>
-  t.$(`@${id}`).evaluate((el) => ({
-    role: el.getAttribute("role"),
-    now: el.getAttribute("aria-valuenow"),
-    min: el.getAttribute("aria-valuemin"),
-    max: el.getAttribute("aria-valuemax"),
-    text: el.getAttribute("aria-valuetext"),
-    name: document.getElementById(el.getAttribute("aria-labelledby"))
-      ?.textContent,
-  }))
+  t.$(`@${id}`).evaluate((root) => {
+    const el = root.querySelector('[role="meter"]')
+    return {
+      role: el?.getAttribute("role") ?? null,
+      now: el?.getAttribute("aria-valuenow") ?? null,
+      min: el?.getAttribute("aria-valuemin") ?? null,
+      max: el?.getAttribute("aria-valuemax") ?? null,
+      text: el?.getAttribute("aria-valuetext") ?? null,
+      name: el?.getAttribute("aria-label") ?? null,
+    }
+  })
 /** 지금 채움 폭의 몫(%) — 차오르는 중에도 그 자리에서 읽는다 */
 const shareNow = (t, id) =>
   t.$(`@${id}`).evaluate((el) => {
@@ -110,6 +113,17 @@ export default [
           "속성"
         )
         t.ok(/meter "정원"/.test(await t.aria("@seats")), "이름")
+        // 이름표 · 값 글은 역할 밖 — 뿌리에 역할이 없고 이름표는 막대 앞 글(결정 174 C7)
+        t.eq(await t.$("@seats").getAttribute("role"), null, "뿌리 역할 없음")
+        t.eq(
+          await t
+            .$("@seats")
+            .evaluate(
+              (el) => !!el.querySelector('[role="meter"] .kui-progress-label')
+            ),
+          false,
+          "이름표는 역할 밖"
+        )
       },
       "0 · 1 · 99 · 100 — 채움과 기본 퍼센트": async (t) => {
         await t.open()

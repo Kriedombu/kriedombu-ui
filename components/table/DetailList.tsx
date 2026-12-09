@@ -3,7 +3,7 @@
 // 원본: 대런 웹 kit/detail-list.tsx:10-46 · 어드민 kit/detail-section.tsx:122-140 · 견본 부품.css:30 · 138 · 158 · 169 · 390 · 466
 import { Children, type CSSProperties, type ReactNode } from "react"
 
-import { CopyText } from "../copy/copy-context.tsx"
+import { EmptyValue } from "../text/Num.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { TableText } from "./table-text.tsx"
@@ -55,7 +55,8 @@ export function DetailRow({
       <dd className="kui-detail-value">
         <span className="kui-detail-main">
           <span className="kui-detail-text">
-            {blank(value) ? <CopyText pick="emptyValue" /> : value}
+            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6) */}
+            {blank(value) ? <EmptyValue /> : value}
           </span>
           {action && <span className="kui-detail-action">{action}</span>}
         </span>

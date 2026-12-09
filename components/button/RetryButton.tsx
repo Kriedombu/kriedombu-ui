@@ -119,6 +119,8 @@ export function RetryButton({
   const name = label ?? copy.retry.label
   const resting = phase === "rest"
   const busy = phase === "busy"
+  // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에(결정 174 C1)
+  const own = (rest as { "aria-label"?: string })["aria-label"]
   const icon = <RotateCw size={16} className="kui-retry-icon" />
   return (
     <Button
@@ -127,7 +129,13 @@ export function RetryButton({
       data-turning={busy ? "" : undefined}
       data-resting={resting ? "" : undefined}
       aria-disabled={resting || undefined}
-      aria-label={resting ? copy.retry.waitName(name, left) : undefined}
+      aria-label={
+        resting
+          ? copy.retry.waitName(own ?? name, left)
+          : busy && own
+            ? copy.iconButton.pendingName(own, copy.button.pending)
+            : own
+      }
       variant={variant}
       size={size}
       isPending={busy}

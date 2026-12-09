@@ -141,7 +141,12 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
                     {copy.replace}
                   </Button>
                 )}
-                {a.onRetry && <RetryButton onRetry={a.onRetry} />}
+                {a.onRetry && (
+                  <RetryButton
+                    aria-label={copy.retryOne(x.name)}
+                    onRetry={a.onRetry}
+                  />
+                )}
                 {a.onRemove && (
                   <IconButton
                     variant="ghost"

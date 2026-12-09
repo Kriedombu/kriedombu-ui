@@ -603,7 +603,9 @@ const statTiles = {
           .$("@over")
           .locator(".kui-stat-value")
           .nth(1)
+          .locator('[aria-hidden="true"]')
           .innerText()
+        // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
         t.eq(v.trim(), "—", "값 없음")
         t.eq(
           await t.$("@empty").evaluate((e) => e.children.length),
@@ -816,7 +818,11 @@ const statTiles = {
         t.ok(/link "연동 상태 정상 5분 전 확인"/.test(a), a)
         t.ok(!/정상[^"]*전체의/.test(a), "글 값 칸에 몫 없음")
         const v = t.$("@text-link").locator(".kui-stat-value")
-        t.eq((await v.nth(2).innerText()).trim(), "—", "빈 글")
+        t.eq(
+          (await v.nth(2).locator('[aria-hidden="true"]').innerText()).trim(),
+          "—",
+          "빈 글"
+        )
         t.eq(
           await t.$("@text-link").locator(".kui-stat-unit").count(),
           1,

@@ -161,6 +161,8 @@ export function ProductCard({
       data-ratio={frame}
       className="kui-product"
     >
+      {/* 표지 글은 링크 앞에 한 번 — 링크 이름은 상품 이름만이라(05 40-5) 그 안의 표지 글이 읽히지 않았다(결정 174 C2) */}
+      {eyebrow && <span className="kui-sr-only">{eyebrow}</span>}
       <AppLink
         href={href}
         aria-label={name}

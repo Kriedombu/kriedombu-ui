@@ -116,7 +116,9 @@ export function Breadcrumb({
       className="kui-breadcrumb"
     >
       <Breadcrumbs
-        aria-label={name}
+        // 이름은 nav 하나에만 — ol에도 달면 「현재 위치」를 두 번 듣는다(결정 174 C3 · APG Breadcrumb).
+        // react-aria는 이름이 없으면 영어 기본 이름을 달아 render로 지운다
+        render={(p) => <ol {...p} aria-label={undefined} />}
         className="kui-crumbs"
         separator={
           <ChevronRight size={placement === "bar" ? 12 : 14} aria-hidden />

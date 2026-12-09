@@ -57,7 +57,8 @@ function Slide({
 }) {
   const copy = useCopy()
   const [load, imgRef] = usePhotoLoad(image.large)
-  const alt = copy.gallery.alt(label, i + 1, n)
+  // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(결정 174 C11 · 셋이던 위치 말을 하나로)
+  const alt = label
   const on = i === at
   return (
     <div
@@ -293,15 +294,24 @@ export function Gallery({
             <ChevronRight />
           </span>
         </button>
+        {/* 보이는 위치 글은 낭독에서 감춤 — 둘러보기에서 장 이름과 같은 위치를 또 읽었다(결정 174 C11).
+            옮길 때 알림은 감춘 알림 칸이 맡는다 — 첫 화면에는 비어 있어 읽지 않음 */}
         <p
-          aria-live="polite"
-          aria-atomic="true"
+          aria-hidden="true"
           data-slot="gallery-position"
           className="kui-gallery-position"
         >
           <span className="kui-sr-only">{copy.gallery.position}</span>
           {at + 1} / {n}
         </p>
+        <span
+          aria-live="polite"
+          aria-atomic="true"
+          data-slot="gallery-said"
+          className="kui-sr-only"
+        >
+          {move.seq ? `${copy.gallery.position}${at + 1} / ${n}` : ""}
+        </span>
       </div>
       <div
         role="group"

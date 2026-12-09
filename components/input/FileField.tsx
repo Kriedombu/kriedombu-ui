@@ -180,6 +180,9 @@ export function FileField({
   const star = isRequired && !hideRequiredMark && mark === "asterisk"
   const optional = isOptional && mark === "optional"
   const chosen = files.length > 0
+  // 고른 파일도 올린 파일도 없을 때 상태 글은 브라우저가 파일 칸 이름에 붙이는 「선택된 파일 없음」과 같은 뜻 —
+  // 그때만 낭독에서 감춘다(결정 174 C12 · 같은 것을 다른 말로 두 번). 올린 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
+  const blank = !chosen && !current
   const status = chosen
     ? files.map((f) => `${f.name} (${formatBytes(f.size)})`).join(", ")
     : current
@@ -251,6 +254,7 @@ export function FileField({
           <Paperclip size={16} aria-hidden="true" className="kui-file-icon" />
           <span
             id={ids.status}
+            aria-hidden={(blank && !isOver) || undefined}
             className="kui-file-status"
             data-empty={chosen || current ? undefined : ""}
           >
@@ -277,7 +281,7 @@ export function FileField({
             aria-label={label ? undefined : ariaLabel}
             aria-labelledby={label ? ids.label : undefined}
             aria-describedby={[
-              ids.status,
+              !blank && ids.status,
               hasNote && ids.note,
               rest["aria-describedby"],
             ]

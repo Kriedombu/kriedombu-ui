@@ -1850,7 +1850,7 @@ export const SITES = [
   ],
   [
     "status.css",
-    ".kui-progress:not([aria-valuenow]) .kui-progress-fill",
+    ".kui-progress[data-indeterminate] .kui-progress-fill",
     "width",
     "33.34%",
     "관계 값",

@@ -8,6 +8,7 @@ import { AppLink } from "../behavior/aria-router.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
+import { EmptyValue } from "../text/Num.tsx"
 import { StatusBadge, type StatusTone } from "../status/StatusBadge.tsx"
 import { PanelFrame } from "./Panel.tsx"
 
@@ -80,11 +81,12 @@ export function StatTiles({
         <SrGap />{" "}
         {text !== null ? (
           <span className="kui-stat-value" data-text="">
-            {text.trim() ? text : copy.emptyValue}
+            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6) */}
+            {text.trim() ? text : <EmptyValue />}
           </span>
         ) : (
           <span className="kui-stat-value">
-            {num === null ? copy.emptyValue : formatValue(num)}
+            {num === null ? <EmptyValue /> : formatValue(num)}
             {num !== null && (
               <span className="kui-stat-unit">{t.unit ?? copy.stat.unit}</span>
             )}

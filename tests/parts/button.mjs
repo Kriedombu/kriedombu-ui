@@ -100,7 +100,11 @@ export default [
             "aria-disabled"
           )
           t.ok(/변경 사항 저장/.test(await t.aria("@pend")), "이름에 글이 남음")
-          t.ok(/저장 중/.test(await t.aria("@pend")), "읽는 글 저장 중")
+          // 처리 중 말은 기본 「처리 중」 — 단추 글 「저장」을 되풀이하지 않음(결정 174 C4)
+          t.ok(
+            /변경 사항 저장 처리 중/.test(await t.aria("@pend")),
+            "읽는 글 「변경 사항 저장 처리 중」"
+          )
           await t.wait(1700)
           t.eq(await t.rect("@pend"), a, "끝난 뒤 상자")
         },

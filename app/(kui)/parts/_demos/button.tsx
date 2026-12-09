@@ -84,7 +84,6 @@ export default function ButtonDemo() {
           <Button
             data-testid="pend"
             isPending={busy}
-            pendingLabel="저장 중"
             onPress={() => {
               setCount((c) => c + 1)
               setBusy(true)

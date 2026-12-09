@@ -72,8 +72,11 @@ export default [
           )
           t.eq(
             await t.page
-              .locator(`${row("conflict", 2)} td:nth-of-type(1)`)
+              .locator(
+                `${row("conflict", 2)} td:nth-of-type(1) [aria-hidden="true"]`
+              )
               .textContent(),
+            // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
             "—",
             "없는 쪽 —"
           )

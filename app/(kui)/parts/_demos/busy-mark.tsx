@@ -14,7 +14,7 @@ export default function BusyMarkDemo() {
       </Section>
       <Section id="inside" title="버튼 안">
         <div className="demo-row">
-          <Button isPending pendingLabel="저장 중" data-testid="inside">
+          <Button isPending data-testid="inside">
             저장
           </Button>
         </div>

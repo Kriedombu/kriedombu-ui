@@ -142,7 +142,9 @@ export default [
             .click({ force: true })
           t.eq(await t.$("@sent").textContent(), "1", "요청 1")
           const s = sec(t, "ship").locator('[data-slot="section-save"]')
-          t.ok(/저장 중/.test(await s.ariaSnapshot()), "읽는 글")
+          // 「저장 처리 중」 — 「저장 저장 중」이 아님(결정 174 C4)
+          t.ok(/저장 처리 중/.test(await s.ariaSnapshot()), "읽는 글")
+          t.ok(!/저장 저장/.test(await s.ariaSnapshot()), "같은 말 두 번 아님")
           t.eq(
             await s.evaluate((e) => getComputedStyle(e).opacity),
             "1",

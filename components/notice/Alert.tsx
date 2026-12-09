@@ -40,6 +40,7 @@ export function AlertFrame({
   descriptionId,
   ...rest
 }: AlertProps & { titleId: string; descriptionId?: string }) {
+  const copy = useCopy()
   return (
     <TitleContext.Provider value={titleId}>
       <HeroAlert
@@ -50,6 +51,8 @@ export function AlertFrame({
       >
         <HeroAlert.Indicator className="kui-alert-icon">
           <StatusIcon kind={tone} size={16} />
+          {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 밖이라 제목을 이름으로 쓰는 묶음은 그대로 */}
+          <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
         </HeroAlert.Indicator>
         <HeroAlert.Content className="kui-alert-content">
           <HeroAlert.Title id={titleId} className="kui-alert-title">

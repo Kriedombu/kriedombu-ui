@@ -43,10 +43,11 @@ export default {
       async (t) => {
         await t.open()
         t.eq(await t.$("@page").getAttribute("aria-label"), "현재 위치", "nav")
+        // 이름은 nav 하나에만 — 목록에도 달면 「현재 위치」를 두 번 듣는다(결정 174 C3)
         t.eq(
           await t.$('[data-testid="page"] ol').getAttribute("aria-label"),
-          "현재 위치",
-          "목록"
+          null,
+          "목록 이름 없음"
         )
         t.ok(
           !/Breadcrumbs/.test(await t.page.locator("main").ariaSnapshot()),

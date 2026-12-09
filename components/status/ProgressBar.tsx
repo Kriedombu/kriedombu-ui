@@ -8,6 +8,7 @@ import { BusyDot } from "../button/BusyMark.tsx"
 import { Button, type SpinnerPlacement } from "../button/Button.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { withoutRole } from "./bar-role.ts"
 
 export type ProgressBarProps = DomProps & {
   /** 없으면 얼마나 걸릴지 모름 — 흐른다 */
@@ -41,16 +42,39 @@ export function ProgressBar({
       maxValue={maxValue}
       valueLabel={valueText}
       isIndeterminate={value === undefined}
+      // 역할 · 값은 막대(Track)에 — 이름표가 역할 안이면 NVDA가 읽지 않는다(결정 174 C7 · bar-role.ts)
+      render={(p) => <div {...withoutRole(p)} />}
+      data-indeterminate={value === undefined || undefined}
     >
-      <Label className={hideLabel ? "kui-sr-only" : "kui-progress-label"}>
-        {label}
-      </Label>
-      {!hideLabel && value !== undefined && (
-        <HeroProgressBar.Output className="kui-progress-value" />
+      {({ valueText: said }) => (
+        <>
+          <Label className={hideLabel ? "kui-sr-only" : "kui-progress-label"}>
+            {label}
+          </Label>
+          {!hideLabel && value !== undefined && (
+            // 값 글은 막대가 읽는다 — 두 번 듣지 않게
+            <HeroProgressBar.Output
+              aria-hidden="true"
+              className="kui-progress-value"
+            />
+          )}
+          <HeroProgressBar.Track
+            role="progressbar"
+            aria-label={label}
+            {...(value === undefined
+              ? {}
+              : {
+                  "aria-valuemin": 0,
+                  "aria-valuemax": maxValue,
+                  "aria-valuenow": Math.min(Math.max(value, 0), maxValue),
+                  "aria-valuetext": said,
+                })}
+            className="kui-progress-track"
+          >
+            <HeroProgressBar.Fill className="kui-progress-fill" />
+          </HeroProgressBar.Track>
+        </>
       )}
-      <HeroProgressBar.Track className="kui-progress-track">
-        <HeroProgressBar.Fill className="kui-progress-fill" />
-      </HeroProgressBar.Track>
     </HeroProgressBar>
   )
 }

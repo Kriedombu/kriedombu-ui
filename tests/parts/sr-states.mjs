@@ -146,4 +146,153 @@ export default [
         },
     },
   },
+  {
+    slug: "file-button",
+    tests: {
+      "C1 실패한 파일의 다시 시도 단추는 파일 이름을 담는다(결정 174 C1)":
+        async (t) => {
+          await t.open()
+          const names = await t.page
+            .locator(".kui-file-list button")
+            .evaluateAll((a) =>
+              a.map((e) => e.getAttribute("aria-label") ?? "")
+            )
+          t.ok(
+            names.includes("계획서.pdf 다시 시도"),
+            `단추 이름 ${JSON.stringify(names.filter((n) => /다시/.test(n)))}`
+          )
+        },
+    },
+  },
+  {
+    slug: "product-card",
+    tests: {
+      "C2 머리말(eyebrow)이 링크 앞 감춘 글로도 읽힌다(결정 174 C2)": async (
+        t
+      ) => {
+        await t.open()
+        const said = await t.page
+          .locator(".kui-sr-only", { hasText: "포장재" })
+          .count()
+        t.ok(said > 0, "감춘 머리말 있음")
+      },
+    },
+  },
+  {
+    slug: "otp-field",
+    tests: {
+      "C5 칸 묶음은 감춘다 — 숨은 입력 하나만 읽힌다(결정 174 C5)": async (
+        t
+      ) => {
+        await t.open()
+        const g = t.page.locator('[data-testid="four"] .kui-otp-group')
+        t.eq(await g.getAttribute("aria-hidden"), "true", "칸 묶음 감춤")
+      },
+    },
+  },
+  {
+    slug: "slider",
+    tests: {
+      "C8 보이는 값은 감춘다 — 값은 슬라이더 aria-valuetext가 말한다(결정 174 C8)":
+        async (t) => {
+          await t.open()
+          const out = await t.page
+            .locator(".kui-slider-value")
+            .evaluateAll((a) => a.map((e) => e.getAttribute("aria-hidden")))
+          t.ok(out.length > 0, "값 있음")
+          t.ok(
+            out.every((v) => v === "true"),
+            `감춤 ${JSON.stringify(out)}`
+          )
+        },
+    },
+  },
+  {
+    slug: "line-card",
+    tests: {
+      "C10 줄 그림은 감춘다 — 이름을 두 번 듣지 않게(결정 174 C10)": async (
+        t
+      ) => {
+        await t.open()
+        const m = await t.page
+          .locator(".kui-line-media")
+          .evaluateAll((a) => a.map((e) => e.getAttribute("aria-hidden")))
+        t.ok(m.length > 0, "그림 있음")
+        t.ok(
+          m.every((v) => v === "true"),
+          `감춤 ${JSON.stringify(m.slice(0, 4))}`
+        )
+      },
+    },
+  },
+  {
+    slug: "file-field",
+    tests: {
+      "C12 아무것도 고르지 않은 칸은 「선택된 파일 없음」을 설명에 걸지 않는다(결정 174 C12)":
+        async (t) => {
+          await t.open()
+          const input = t.page.locator('[data-testid="a"] input[type="file"]')
+          const ids = (await input.getAttribute("aria-describedby")) ?? ""
+          const said = await t.page.evaluate(
+            (ids) =>
+              ids
+                .split(" ")
+                .filter(Boolean)
+                .map((id) => document.getElementById(id)?.textContent ?? "")
+                .join(" "),
+            ids
+          )
+          t.ok(!/선택된 파일 없음/.test(said), `설명 ${said.slice(0, 80)}`)
+        },
+    },
+  },
+  {
+    slug: "alert",
+    tests: {
+      "C13 알림은 종류를 말한다 — 그림만으로 알리지 않게(결정 174 C13)": async (
+        t
+      ) => {
+        await t.open()
+        const kinds = await t.page
+          .locator(".kui-alert-icon .kui-sr-only")
+          .evaluateAll((a) => a.map((e) => e.textContent))
+        t.ok(kinds.length > 0, "종류 글 있음")
+        t.ok(
+          kinds.every((k) => ["정보", "성공", "주의", "오류"].includes(k)),
+          `종류 ${JSON.stringify([...new Set(kinds)])}`
+        )
+      },
+    },
+  },
+  {
+    slug: "count-badge",
+    tests: {
+      "C14 줄 안 배지는 개수를 감춘 글로 말한다(결정 174 C14)": async (t) => {
+        await t.open()
+        const said = await t.page
+          .locator('[data-testid="max-10"] .kui-sr-only')
+          .textContent()
+        t.eq(said, "10개", "개수 말")
+        t.eq(
+          await t.page.locator('[data-testid="h-filter"] .kui-sr-only').count(),
+          0,
+          "겹친 배지는 감싼 것의 이름이 말함"
+        )
+      },
+    },
+  },
+  {
+    slug: "address-fields",
+    tests: {
+      "C15 검색 창을 여는 주소 칸은 aria-haspopup=dialog(결정 174 C15)": async (
+        t
+      ) => {
+        await t.open()
+        t.ok(
+          (await t.page.locator('input[aria-haspopup="dialog"]').count()) > 0,
+          "창 열림 알림"
+        )
+      },
+    },
+  },
 ]

@@ -43,14 +43,17 @@ const log = (t) => t.page.evaluate(() => window.__log)
 const barIs = (t, state) =>
   t.page.locator(BAR).waitFor({ state, timeout: WAIT_MS })
 const said = (t) => t.page.evaluate(() => window.__said)
+// 역할 · 값은 막대(Track)에 — 이름표가 역할 밖 글로 읽히게(결정 174 C7). 뿌리에는 역할이 없다
 const bar = (t, id) =>
-  t.$(`@${id}`).evaluate((el) => ({
-    role: el.getAttribute("role"),
-    now: el.getAttribute("aria-valuenow"),
-    text: el.getAttribute("aria-valuetext"),
-    name: document.getElementById(el.getAttribute("aria-labelledby"))
-      ?.textContent,
-  }))
+  t.$(`@${id}`).evaluate((root) => {
+    const el = root.querySelector('[role="progressbar"]')
+    return {
+      role: el?.getAttribute("role") ?? null,
+      now: el?.getAttribute("aria-valuenow") ?? null,
+      text: el?.getAttribute("aria-valuetext") ?? null,
+      name: el?.getAttribute("aria-label") ?? null,
+    }
+  })
 
 export default [
   {

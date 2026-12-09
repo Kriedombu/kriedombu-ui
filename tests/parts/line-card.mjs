@@ -124,12 +124,12 @@ export default [
         async (t) => {
           await t.open()
           t.eq(await t.page.locator(del("cart", N.p1)).count(), 1, "삭제 이름")
-          t.ok(
-            (
-              await t.page
-                .locator(`${line("cart", "p1")} .kui-line-amount`)
-                .textContent()
-            ).startsWith("금액 "),
+          // 「금액」 뒤 띄움은 .kui-sr-only의 ::after 공백이 맡는다 — 글 마디에 공백을 두면 NVDA가 버림(결정 177)
+          t.eq(
+            await t.page
+              .locator(`${line("cart", "p1")} .kui-line-amount > .kui-sr-only`)
+              .textContent(),
+            "금액",
             "금액"
           )
           t.eq(
