@@ -84,6 +84,7 @@
     "check:tokens-src": "node scripts/build-tokens.mjs --check && node scripts/build-themes.mjs --check",
     "check:theme": "node scripts/check-theme.mjs",
     "check:parts": "node scripts/check-parts.mjs",
+    "sr:record": "node scripts/sr-run.mjs",
     "check:judgement": "node scripts/check-judgement.mjs",
     "check:common": "node scripts/check-common.mjs",
     "check:copies": "node scripts/check-copies.mjs",
@@ -144,6 +145,10 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
+    "@guidepup/guidepup": "0.41.0",
+    "@guidepup/playwright": "0.21.0",
+    "@guidepup/setup": "0.30.0",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.3.0",

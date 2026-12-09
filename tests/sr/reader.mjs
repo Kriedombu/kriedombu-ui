@@ -1,0 +1,73 @@
+// 화면 낭독기 대본 시험(D17) — 낭독기 고르기 · 웹 내용 들어가기 · 끝까지 훑기. 맥 = VoiceOver(WebKit) · Windows = NVDA(Chromium)
+// 근거: Guidepup(https://www.guidepup.dev) · @guidepup/playwright 0.21 — voiceOverTest · nvdaTest가 낭독기를 켜고 끈다
+//   맥: Guidepup의 navigateToWebContent는 VoiceOver가 영어로 「item chooser」 · 「web content」라고 말해야 지나가서 한국어 맥에서 멈춘다
+//   (guidepup-playwright #51 「navigateToWebContent only works with VoiceOver in English」 · 2026-12-09 이 맥에서 3분 멈춤 재현).
+//   같은 이슈의 방법 1 — 시작 표시 단추에 키보드 초점을 두고 VoiceOver 커서를 초점으로 옮긴 뒤 표시 이름을 읽었는지로 확인 — 은 언어와 상관없다
+//   Windows: nvda.navigateToWebContent는 창 제목 · 키 입력만 써서 한국어 NVDA에서 돌았다(2026-12-09 스팀덱 탐침 0)
+import { macOSActivateId } from "@guidepup/guidepup"
+import { nvdaTest, voiceOverTest } from "@guidepup/playwright"
+import { expect } from "@playwright/test"
+
+import { WAIT_MS } from "../lib.mjs"
+
+export const WIN = process.platform === "win32"
+export const READER = WIN ? "nvda" : "voiceover"
+
+/** 낭독기 하나를 `sr`로 받는 시험 — 맥은 VoiceOver, Windows는 NVDA */
+export const test = WIN
+  ? nvdaTest.extend({ sr: async ({ nvda }, provide) => provide(nvda) })
+  : voiceOverTest.extend({
+      sr: async ({ voiceOver }, provide) => provide(voiceOver),
+    })
+
+// Playwright가 띄운 브라우저 앱(@guidepup/playwright applicationIdMap과 같은 값)
+const APP = {
+  webkit: "org.webkit.Playwright",
+  chromium: "com.google.chrome.for.testing",
+}
+const MARK = "kui-sr-start"
+
+/** 웹 내용의 맨 앞에 낭독기 커서를 두고 읽은 말 기록을 비운다 — 다음 next()가 쪽의 첫 요소를 읽는다 */
+export async function enterWebContent(page, sr, browserName) {
+  if (WIN) {
+    await sr.navigateToWebContent()
+  } else {
+    // 시작 표시 — 쪽 맨 앞의 보이지 않는 단추. 초점을 받고 VoiceOver가 그 이름을 읽으면 웹 내용 안이다
+    await page.evaluate((m) => {
+      const el = document.createElement("button")
+      el.id = m
+      el.type = "button"
+      el.textContent = m
+      el.style.cssText =
+        "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"
+      document.body.prepend(el)
+    }, MARK)
+    await expect
+      .poll(
+        async () => {
+          await macOSActivateId(APP[browserName])
+          await page.bringToFront()
+          await page.focus(`#${MARK}`)
+          await sr.perform(sr.keyboardCommands.moveCursorToKeyboardFocus)
+          return (await sr.lastSpokenPhrase()) ?? ""
+        },
+        { timeout: WAIT_MS, message: "VoiceOver가 시작 표시를 읽지 않음" }
+      )
+      .toContain(MARK)
+  }
+  await sr.clearSpokenPhraseLog()
+}
+
+/** 다음 요소로 끝까지 — 같은 말이 세 번 이어지면 문서 끝(VoiceOver는 빈 말 · NVDA는 마지막 줄을 다시 읽음) */
+export async function walk(sr, limit = 300) {
+  const said = []
+  let same = 0
+  for (let i = 0; i < limit; i++) {
+    await sr.next()
+    const s = (await sr.lastSpokenPhrase()) ?? ""
+    same = said.length && s === said.at(-1) ? same + 1 : 0
+    said.push(s)
+    if (same >= 2) return { said: said.slice(0, -2), end: true }
+  }
+  return { said, end: false }
+}

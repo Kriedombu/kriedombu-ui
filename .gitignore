@@ -57,3 +57,6 @@ next-env.d.ts
 *.tgz
 # 그림 비교의 기준 PNG — 커밋하지 않는다(05:26 · D3). 레포 밖 캐시(<sha256>.png)에 두고 기준.sha256.json만 커밋(scripts/lib/visual.mjs 머리)
 /research/기준-그림/*/
+
+# 화면 낭독기 기록(D17 · pnpm sr:record)
+.sr-out/

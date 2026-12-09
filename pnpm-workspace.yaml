@@ -5,6 +5,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   msw: false
+  ffmpeg-static: false
 
 minimumReleaseAgeExclude:
   - '@next/env@16.5.0'

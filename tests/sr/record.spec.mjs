@@ -1,0 +1,55 @@
+// 화면 낭독기가 컴포넌트 쪽(견본 판)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
+// 쪽 목록은 부품 목차 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<낭독기>)/<slug>.json
+import { mkdirSync, writeFileSync } from "node:fs"
+import path from "node:path"
+
+import { parts } from "../../scripts/lib/paths.mjs"
+import { openReady } from "../lib.mjs"
+import { READER, WIN, enterWebContent, test, walk } from "./reader.mjs"
+
+const OUT = path.resolve(process.env.SR_OUT ?? `.sr-out/${READER}`)
+mkdirSync(OUT, { recursive: true })
+
+// 견본 판 — 쓰는 법 블록 없이 견본만(app/(kui)/parts/[slug]/page.tsx)
+test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
+// NVDA 강조 표시는 끈다 — 화면을 덮어 다른 시험 그림에 남지 않게(스팀덱 탐침과 같은 설정)
+if (WIN)
+  test.use({
+    nvdaStartOptions: {
+      capture: "initial",
+      settings: {
+        vision: {
+          NVDAHighlighter: {
+            enabled: false,
+            highlightFocus: false,
+            highlightNavigator: false,
+            highlightBrowseMode: false,
+          },
+        },
+      },
+    },
+  })
+
+for (const p of parts())
+  test(`${p.slug} — 읽은 말 기록`, async ({ page, sr, browserName }) => {
+    const started = Date.now()
+    await openReady(page, `/parts/${p.slug}`)
+    await enterWebContent(page, sr, browserName)
+    const { said, end } = await walk(sr)
+    writeFileSync(
+      path.join(OUT, `${p.slug}.json`),
+      JSON.stringify(
+        {
+          slug: p.slug,
+          layer: p.layer,
+          reader: READER,
+          end,
+          steps: said.length,
+          ms: Date.now() - started,
+          said,
+        },
+        null,
+        1
+      ) + "\n"
+    )
+  })
