@@ -13,7 +13,7 @@ import {
   textWidth,
 } from "./chart-math.ts"
 import { CHART_H, type BarsProps } from "./Bars.tsx"
-import { ChartTip, useChartFrame } from "./ChartFrame.tsx"
+import { ChartData, ChartTip, useChartFrame } from "./ChartFrame.tsx"
 import { useActive, useBox, useEnter } from "./use-chart.ts"
 
 /** 점 — label · range는 Bars와 같음(날짜 축은 dateText(날, { style: "short", today }) · 툴팁은 dateText(날) — 결정 162 G19) */
@@ -190,6 +190,12 @@ export function AreaChart({
           ]}
         />
       )}
+      <ChartData
+        rows={data.map((d, i) => ({
+          label: d.range ?? d.label,
+          value: format(values[i]),
+        }))}
+      />
       <div aria-live="polite" className="kui-sr-only" data-slot="chart-live">
         {cur && act !== null
           ? `${cur.range ?? cur.label} ${format(values[act])}`

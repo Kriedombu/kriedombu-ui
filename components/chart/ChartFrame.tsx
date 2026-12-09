@@ -73,6 +73,31 @@ export function ChartFrame({
   )
 }
 
+/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 낭독기가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
+ *  보이는 그림은 그대로 · 낭독기는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
+export function ChartData({
+  rows,
+}: {
+  rows: readonly { label: string; value: string }[]
+}) {
+  const frame = useChartFrame("ChartData")
+  return (
+    <div data-slot="chart-data" className="kui-sr-only">
+      <table>
+        <caption>{frame.title}</caption>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={`${r.label}-${i}`}>
+              <th scope="row">{r.label}</th>
+              <td>{r.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export type LegendRow = {
   label: string
   value: number | string

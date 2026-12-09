@@ -15,6 +15,7 @@ import { Container } from "../layout/Container.tsx"
 import { Footer, type FooterLink } from "../nav/Footer.tsx"
 import { TextLink } from "../nav/TextLink.tsx"
 import { Shell, type NavItem } from "../nav/TopNav.tsx"
+import { SkipLink } from "./skip-link.tsx"
 import {
   SiteBar,
   type SiteFrameAccount,
@@ -105,6 +106,7 @@ export function SiteFrame({
   const groups = footer.groups ?? []
   return (
     <Shell {...domProps(rest)}>
+      <SkipLink />
       {top && (
         <Banner
           variant="strip"

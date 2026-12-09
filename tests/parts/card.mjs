@@ -58,32 +58,31 @@ const panel = {
           )
         }
       },
-    "UC-48-02 · 03 · 04 · D-01 이름이 있을 때만 구역 · div는 역할 없음": async (
-      t
-    ) => {
-      await t.open()
-      const tag = (s) => t.$(s).evaluate((e) => e.tagName)
-      t.eq(await tag("@basic"), "SECTION", "제목 있는 판")
-      t.ok(
-        /region "주문 정보"/.test(await t.aria("@basic")),
-        "구역 이름 = 제목"
-      )
-      t.ok(
-        /heading "주문 정보" \[level=3\]/.test(await t.aria("@basic")),
-        "제목 단계 3"
-      )
-      t.eq(await tag("@label-only"), "SECTION", "이름만 준 판")
-      t.ok(/region "품목 24개"/.test(await t.aria("@label-only")), "구역 이름")
-      t.eq(await tag("@no-name"), "DIV", "이름 없는 판")
-      t.eq(await tag("@as-div"), "DIV", "as=div")
-      t.eq(
-        await t.$("@as-div").getAttribute("aria-labelledby"),
-        null,
-        "div에 이름 없음"
-      )
-      t.ok(!/region/.test(await t.aria("@as-div")), "as=div는 구역이 아님")
-      t.ok(/\[level=2\]/.test(await t.aria("@h2")), "headingLevel 2")
-    },
+    "UC-48-02 · 03 · 04 · D-01 기본은 역할 없는 div(제목으로 찾음) · section + 이름일 때만 구역(결정 174 D1)":
+      async (t) => {
+        await t.open()
+        const tag = (s) => t.$(s).evaluate((e) => e.tagName)
+        t.eq(await tag("@basic"), "DIV", "제목 있는 판도 기본 div")
+        t.ok(!/region/.test(await t.aria("@basic")), "구역 아님")
+        t.ok(
+          /heading "주문 정보" \[level=3\]/.test(await t.aria("@basic")),
+          "제목 단계 3"
+        )
+        t.eq(await tag("@label-only"), "SECTION", "as=section + 이름")
+        t.ok(
+          /region "품목 24개"/.test(await t.aria("@label-only")),
+          "구역 이름"
+        )
+        t.eq(await tag("@no-name"), "DIV", "이름 없는 판")
+        t.eq(await tag("@as-div"), "DIV", "as=div")
+        t.eq(
+          await t.$("@as-div").getAttribute("aria-labelledby"),
+          null,
+          "div에 이름 없음"
+        )
+        t.ok(!/region/.test(await t.aria("@as-div")), "as=div는 구역이 아님")
+        t.ok(/\[level=2\]/.test(await t.aria("@h2")), "headingLevel 2")
+      },
     "UC-48-05 올려도 선 · 바탕 · 크기 · 커서 그대로": async (t) => {
       await t.open()
       const a = await t.rect("@basic")

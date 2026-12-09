@@ -28,6 +28,7 @@ import { Shell } from "../nav/TopNav.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { Person } from "../text/Avatar.tsx"
 import type { UserMenuGroup } from "./types.ts"
+import { SkipLink } from "./skip-link.tsx"
 import { UserMenu } from "./user-menu.tsx"
 
 /** 아래 자리의 사람(결정 161 G2-1 — 웹 SiteFrameAccount와 한 꼴). items가 있으면 사람 줄이 사용자 메뉴 단추가 된다 */
@@ -164,6 +165,7 @@ export function AdminFrame({
   useScrolled(sideRef)
   return (
     <Shell {...domProps(rest)}>
+      <SkipLink />
       <SideNavRoot
         items={nav}
         isRail={isRail}

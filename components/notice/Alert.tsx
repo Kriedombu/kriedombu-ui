@@ -38,8 +38,14 @@ export function AlertFrame({
   live,
   titleId,
   descriptionId,
+  titleAs,
   ...rest
-}: AlertProps & { titleId: string; descriptionId?: string }) {
+}: AlertProps & {
+  titleId: string
+  descriptionId?: string
+  /** 제목을 제목(heading)으로 — 오류 요약(GOV.UK h2) */
+  titleAs?: "h2"
+}) {
   const copy = useCopy()
   return (
     <TitleContext.Provider value={titleId}>
@@ -55,7 +61,11 @@ export function AlertFrame({
           <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
         </HeroAlert.Indicator>
         <HeroAlert.Content className="kui-alert-content">
-          <HeroAlert.Title id={titleId} className="kui-alert-title">
+          <HeroAlert.Title
+            id={titleId}
+            className="kui-alert-title"
+            render={titleAs ? (p) => <h2 {...p} /> : undefined}
+          >
             {title}
           </HeroAlert.Title>
           {description && (

@@ -771,19 +771,20 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
-    "읽기 — aside + nav 「주 메뉴」 + 목록(묶음 제목이 이름)": async (t) => {
-      await t.open()
-      t.eq(await t.$(side).evaluate((e) => e.tagName), "ASIDE", "aside")
-      t.eq(
-        await t.$(`${side} nav`).getAttribute("aria-label"),
-        "주 메뉴",
-        "nav"
-      )
-      t.ok(
-        (await t.$(side).ariaSnapshot()).includes('list "주문과 거래"'),
-        "묶음 이름"
-      )
-    },
+    "읽기 — div + nav 「주 메뉴」 + 목록(묶음 제목이 이름) · 주 메뉴를 보조 영역(aside)에 넣지 않음(결정 174 D2)":
+      async (t) => {
+        await t.open()
+        t.eq(await t.$(side).evaluate((e) => e.tagName), "DIV", "뿌리 div")
+        t.eq(
+          await t.$(`${side} nav`).getAttribute("aria-label"),
+          "주 메뉴",
+          "nav"
+        )
+        t.ok(
+          (await t.$(side).ariaSnapshot()).includes('list "주문과 거래"'),
+          "묶음 이름"
+        )
+      },
     "움직임 줄이기 — 전환 없음": Object.assign(
       async (t) => {
         await t.open()
@@ -844,7 +845,7 @@ export default {
         for (const id of ["side-s", "trigger-s", "rail-s"])
           t.ok(html.includes(`data-testid="${id}"`), `서버 HTML ${id}`)
         await t.open()
-        t.eq(await t.$(s).evaluate((e) => e.tagName), "ASIDE", "aside")
+        t.eq(await t.$(s).evaluate((e) => e.tagName), "DIV", "뿌리 div")
         t.eq(
           await t.$(`${s} nav`).getAttribute("aria-label"),
           "서버 메뉴",

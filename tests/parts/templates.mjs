@@ -465,9 +465,43 @@ const narrowNoOverflow = async (t) => {
   t.eq(await inner(f), 0, "넘침")
 }
 
+/** 본문 바로 가기 — 틀의 첫 초점 · #main · 초점 전에는 1px 감춤 · 초점이면 보임(결정 174 D4) */
+const skipLink = async (t) => {
+  await t.open()
+  const f = await inFrame(t)
+  const a = f.locator('[data-slot="skip-link"]')
+  t.eq(await a.count(), 1, "하나")
+  t.eq(await a.getAttribute("href"), "#main", "#main으로")
+  t.eq((await a.textContent()).trim(), "본문 바로 가기", "글")
+  t.eq(
+    await f
+      .locator("body")
+      .evaluate(
+        (b) =>
+          b.querySelector(
+            "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])"
+          )?.dataset.slot
+      ),
+    "skip-link",
+    "첫 초점 자리"
+  )
+  const hidden = await a.boundingBox()
+  t.ok(hidden && hidden.width <= 1 && hidden.height <= 1, "초점 전 감춤")
+  await a.focus()
+  // 초점이 옮긴 자리가 멈춘 뒤 잰다(check:test-waits ⑪)
+  const shown = await t.box(a, { frames: 3 })
+  t.ok(shown && shown.width > 40 && shown.height > 16, "초점이면 보임")
+  t.eq(
+    await a.evaluate((e) => getComputedStyle(e).position),
+    "fixed",
+    "왼쪽 위에 고정"
+  )
+}
+
 const siteFrame = {
   slug: "site-frame",
   tests: {
+    "site-frame 본문 바로 가기(결정 174 D4)": skipLink,
     "site-frame 영역 순서 header → main → footer — main 하나 · id=main · 부품 쪽 main도 하나":
       regionOrder(["header", "main", "footer"]),
     "site-frame 폭 360 — 틀 안 가로 넘침 0": narrowNoOverflow,
@@ -808,8 +842,9 @@ const siteSlots = {
 const adminFrame = {
   slug: "admin-frame",
   tests: {
-    "admin-frame 영역 순서 aside → header → main — main 하나 · id=main · 부품 쪽 main도 하나":
-      regionOrder(["aside", "header", "main"]),
+    "admin-frame 본문 바로 가기(결정 174 D4)": skipLink,
+    "admin-frame 영역 순서 nav → header → main — main 하나 · id=main · 부품 쪽 main도 하나(옆 메뉴는 aside가 아닌 nav — 결정 174 D2)":
+      regionOrder(["nav", "header", "main"]),
     "admin-frame 폭 360 — 틀 안 가로 넘침 0": narrowNoOverflow,
     "admin-frame 상단바 높이 = 머리글과 같은 식(토큰 c-h · gut · k의 합 — 잰 값끼리 비교) · 인쇄에서 빠지는 자리(data-slot top-bar)":
       async (t) => {

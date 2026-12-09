@@ -295,4 +295,79 @@ export default [
       },
     },
   },
+  {
+    slug: "filter",
+    tests: {
+      "D3 필터 줄 안 검색 칸은 검색 구역을 또 만들지 않는다(결정 174 D3)":
+        async (t) => {
+          await t.open()
+          const bar = t.page.locator('[data-testid="bar"]')
+          t.eq(await bar.getAttribute("role"), "search", "바깥 검색 구역")
+          t.eq(
+            await bar.locator('[role="search"], form[aria-label]').count(),
+            0,
+            "안쪽 구역 없음"
+          )
+        },
+    },
+  },
+  {
+    slug: "list-panel",
+    tests: {
+      "D3 목록 판 도구 줄 안 검색 칸은 같은 이름 구역을 또 만들지 않는다(결정 174 D3)":
+        async (t) => {
+          await t.open()
+          const tools = t.page.locator(
+            '[data-testid="panel"] .kui-listing-tools'
+          )
+          t.eq(await tools.getAttribute("role"), "search", "바깥 검색 구역")
+          t.eq(
+            await tools.locator('[role="search"], form[aria-label]').count(),
+            0,
+            "안쪽 구역 없음"
+          )
+        },
+    },
+  },
+  {
+    slug: "error-summary",
+    tests: {
+      "D5 오류 요약 제목은 h2(결정 174 D5)": async (t) => {
+        await t.open()
+        await t.page.locator('[data-testid="submit"]').click()
+        const h = t.page.locator('[data-testid="summary"] .kui-alert-title')
+        await h.waitFor()
+        t.eq(await h.evaluate((e) => e.tagName), "H2", "제목 h2")
+        t.eq(
+          await t.page
+            .locator('[data-testid="summary"]')
+            .getAttribute("aria-labelledby"),
+          await h.getAttribute("id"),
+          "묶음 이름 = 제목"
+        )
+      },
+    },
+  },
+  {
+    slug: "chart-bars",
+    tests: {
+      "D6 막대 값은 감춘 자료 표로 닿는다(결정 174 D6)": async (t) => {
+        await t.open()
+        const table = t.page.locator(
+          '[data-testid="weeks"] [data-slot="chart-data"] table'
+        )
+        t.eq(
+          await table.locator("caption").textContent(),
+          "주간 매출(12주)",
+          "표 제목 = 그림 제목"
+        )
+        t.eq(await table.locator("tbody tr").count(), 12, "막대마다 한 줄")
+        t.eq(
+          await table.locator("th[scope=row]").count(),
+          12,
+          "줄 머리 = 막대 이름"
+        )
+      },
+    },
+  },
 ]

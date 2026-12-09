@@ -483,6 +483,8 @@ export function PhotoManager({
     // 판은 48 — 제목이 구역 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 초점 자리)
     <PanelFrame
       {...domProps(rest)}
+      // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 구역 이름을 그대로 둔다(UC-92-12 · Panel 기본 div는 결정 174 D1)
+      as="section"
       slot="photo-manager"
       title={title ?? c.title}
       headingLevel={headingLevel}

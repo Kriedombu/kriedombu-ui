@@ -52,7 +52,7 @@ export default function PanelDemo() {
           >
             <Details name="받는 분" />
           </Panel>
-          <Panel data-testid="label-only" aria-label="품목 24개">
+          <Panel data-testid="label-only" as="section" aria-label="품목 24개">
             <p style={{ margin: 0 }}>제목 없이 이름만 준 판</p>
           </Panel>
           <Panel data-testid="no-name">

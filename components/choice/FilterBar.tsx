@@ -4,6 +4,7 @@
 import type { ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SearchScope } from "../input/search-scope.tsx"
 
 export type FilterBarProps = DomProps & {
   /** 검색 구역의 이름 — 「주문 필터」 */
@@ -23,7 +24,7 @@ export function FilterBar({ label, children, sort, ...rest }: FilterBarProps) {
       aria-label={label}
       className="kui-filter-bar"
     >
-      {children}
+      <SearchScope>{children}</SearchScope>
       {sort && <div className="kui-filter-bar-sort">{sort}</div>}
     </div>
   )

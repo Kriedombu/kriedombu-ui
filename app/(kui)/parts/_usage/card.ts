@@ -11,6 +11,11 @@ export const CARD: Record<string, Usage> = {
       { name: "headingLevel", of: "Panel", note: "제목 단계(2 · 3 …)" },
       { name: "description", of: "Panel", note: "제목 아래 풀이" },
       { name: "actions", of: "Panel", note: "제목 줄 오른쪽 버튼" },
+      {
+        name: "as",
+        of: "Panel",
+        note: "뿌리 — 기본 div(제목으로 찾음) · 페이지의 큰 갈래 하나만 section + 이름(구역)",
+      },
     ],
     code: `import { DetailList, Panel } from "kriedombu-ui"
 

@@ -42,7 +42,9 @@
     display: contents;
     color: var(--foreground);
   }
-  .kui-sr-only {
+  /* 본문 바로 가기(결정 174 D4)도 초점 전에는 같은 감춤 */
+  .kui-sr-only,
+  .kui-skip-link:not(:focus) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -52,6 +54,19 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+  /* 본문 바로 가기 — 초점을 받으면 왼쪽 위 겉면 위에(결정 174 D4) */
+  .kui-skip-link:focus {
+    position: fixed;
+    inset-block-start: var(--kui-space-2);
+    inset-inline-start: var(--kui-space-2);
+    z-index: var(--kui-z-progress);
+    padding-block: var(--kui-space-2);
+    padding-inline: var(--kui-space-3);
+    border-radius: var(--kui-c-r);
+    color: var(--foreground);
+    background: var(--background);
+    box-shadow: inset 0 0 0 1px var(--border);
   }
   /* 낭독 경계(결정 174 A) — NVDA + Chromium은 감춘 글과 옆 글 사이 공백(감춘 글 안 앞 공백 · 밖 공백 마디 모두)을 버려 「수정처리 중」 · 「은행필수」로
      붙여 읽는다. 앞뒤에 줄바꿈 없는 공백을 둔다(Drupal #3591112 · #3592976 — 스팀덱 NVDA 2026.3.2 탐침 tests/sr/gap-probe 2 · 6번).

@@ -548,8 +548,9 @@ function Panel({ fill = false }: { fill?: boolean }) {
 
 function Aside(rest: DomProps) {
   const { props, isRail, panelId } = useSideNav("SideNav")
+  // 뿌리는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다(결정 174 D2)
   return (
-    <aside
+    <div
       {...domProps(rest, "side-nav")}
       id={panelId}
       data-rail={isRail ? "" : undefined}
@@ -557,7 +558,7 @@ function Aside(rest: DomProps) {
       className="kui-side-nav"
     >
       <Panel />
-    </aside>
+    </div>
   )
 }
 

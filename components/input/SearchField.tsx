@@ -9,6 +9,7 @@ import { Search, X } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 
 import { useSearchText } from "../behavior/use-search-text.ts"
+import { useInSearch } from "./search-scope.tsx"
 import { Select } from "../choice/Select.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
@@ -68,6 +69,8 @@ export function SearchField({
   ...rest
 }: SearchFieldProps) {
   const copy = useCopy().search
+  // 바깥 검색 구역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 칸 이름은 그대로(결정 174 D3)
+  const inSearch = useInSearch()
   const resultId = `${useId()}-result`
   const composing = useRef(false)
   const kinds = layout === "inside" && fields?.length ? fields : undefined
@@ -128,8 +131,8 @@ export function SearchField({
       {...domProps(rest, "search-field")}
       data-layout={layout}
       data-disabled={isDisabled || undefined}
-      role="search"
-      aria-label={label}
+      role={inSearch ? undefined : "search"}
+      aria-label={inSearch ? undefined : label}
       action={action}
       className="kui-field kui-search"
       onSubmit={(e) => {

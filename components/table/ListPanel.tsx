@@ -9,6 +9,7 @@ import type { ReactNode } from "react"
 import { Panel } from "../card/Panel.tsx"
 import { FilterChips, type FilterChipsProps } from "../choice/FilterChips.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SearchScope } from "../input/search-scope.tsx"
 
 export type ListPanelProps = DomProps & {
   /** 도구 줄과 검색 칸의 이름(05 30-33) — 「주문 필터」 */
@@ -56,7 +57,7 @@ export function ListPanel({
           className="kui-listing-tools"
           data-print-hide=""
         >
-          {toolbar}
+          <SearchScope>{toolbar}</SearchScope>
           {sort && <div className="kui-listing-sort">{sort}</div>}
         </div>
         <div className="kui-listing-conds">

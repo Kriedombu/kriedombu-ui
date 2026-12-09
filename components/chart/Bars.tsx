@@ -13,6 +13,7 @@ import {
   textWidth,
 } from "./chart-math.ts"
 import {
+  ChartData,
   ChartTip,
   TONE_FILL,
   useChartFrame,
@@ -199,6 +200,12 @@ export function Bars({
           rows={[{ color: fill(cur), label: name, value: format(values[act]) }]}
         />
       )}
+      <ChartData
+        rows={data.map((d, i) => ({
+          label: d.range ?? d.label,
+          value: format(values[i]),
+        }))}
+      />
       <div aria-live="polite" className="kui-sr-only" data-slot="chart-live">
         {cur && act !== null
           ? `${cur.range ?? cur.label} ${format(values[act])}`
