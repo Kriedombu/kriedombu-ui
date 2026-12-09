@@ -1,7 +1,7 @@
 // 화면 낭독기 기록 실행기(D17) — `pnpm sr:record`. 맥(VoiceOver) · Windows(NVDA) 같은 명령
 // 1) 일반 빌드(NEXT_PUBLIC_REVIEW=0 next build — 검토 막대가 낭독에 섞이지 않게) · SR_SKIP_BUILD=1이면 건너뜀
 // 2) tests/sr 시험(Playwright Test · Guidepup) — 넘긴 인자는 그대로(예: `pnpm sr:record -- --grep button`)
-// 3) 결과 요약 — SR_OUT(기본 .sr-out/<낭독기>)/summary.json: 쪽 수 · 끝까지 읽음 · 상한 · 걸음 · 시간
+// 3) 결과 요약 — SR_OUT(기본 .sr-out/<낭독기>)/summary.json: 페이지 수 · 끝까지 읽음 · 되풀이 · 멈춤(한 걸음 40초) · 상한 · 걸음 · 시간
 // 낭독기 준비(한 번): 맥 — VoiceOver 유틸리티 「AppleScript로 제어 허용」 · 손쉬운 사용 · 전체 디스크 접근(IDE) · `pnpm exec guidepup install voiceover`
 //                    Windows — `pnpm exec guidepup install nvda`
 import { spawnSync } from "node:child_process"
@@ -90,7 +90,12 @@ const summary = {
   repeated: rows
     .filter((r) => r.repeated != null)
     .map((r) => `${r.slug}: ${r.repeated}`),
-  limit: rows.filter((r) => !r.end && r.repeated == null).map((r) => r.slug),
+  stalled: rows
+    .filter((r) => r.stalled != null)
+    .map((r) => `${r.slug}: ${r.stalled.step}걸음째 · ${r.stalled.after}`),
+  limit: rows
+    .filter((r) => !r.end && r.repeated == null && r.stalled == null)
+    .map((r) => r.slug),
   steps: rows.reduce((n, r) => n + r.steps, 0),
   ms: rows.reduce((n, r) => n + r.ms, 0),
 }
@@ -99,6 +104,6 @@ writeFileSync(
   JSON.stringify(summary, null, 1) + "\n"
 )
 console.log(
-  `낭독 기록 ${READER} — 쪽 ${summary.pages} · 끝까지 ${summary.ended} · 되풀이 ${summary.repeated.length} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 시험 종료 ${tested}`
+  `낭독 기록 ${READER} — 쪽 ${summary.pages} · 끝까지 ${summary.ended} · 되풀이 ${summary.repeated.length} · 멈춤 ${summary.stalled.length} · 상한 ${summary.limit.length} · 걸음 ${summary.steps} · ${Math.round(summary.ms / 1000)}초 · 시험 종료 ${tested}`
 )
 process.exit(tested)

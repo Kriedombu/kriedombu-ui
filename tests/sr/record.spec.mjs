@@ -38,10 +38,14 @@ for (const p of parts())
     const started = Date.now()
     await openReady(page, `/parts/${p.slug}`)
     const first = await enterWebContent(page, sr, browserName)
-    const { said, end, repeated } = await walk(sr, undefined, first)
+    const { said, end, repeated, stalled } = await walk(sr, undefined, first)
     if (repeated)
       console.log(
         `되풀이로 그침 — ${p.slug}: 「${repeated}」 (${said.length}걸음)`
+      )
+    if (stalled)
+      console.log(
+        `한 걸음 40초 넘어 그침 — ${p.slug}: ${stalled.step}걸음째 · 앞 말 「${stalled.after}」`
       )
     writeFileSync(
       path.join(OUT, `${p.slug}.json`),
@@ -53,6 +57,8 @@ for (const p of parts())
           end,
           // 10번을 넘어 되풀이한 말 — 그 자리에서 그쳤다(고칠 것 후보)
           repeated,
+          // 한 걸음이 40초를 넘어 그친 자리 — { step, after: 앞 말 }(고칠 것 후보)
+          stalled,
           steps: said.length,
           ms: Date.now() - started,
           // 시험 뒤 창 제목 — NVDA 진입 동안 바꾼 제목이 되돌아왔는지
