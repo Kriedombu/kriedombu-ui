@@ -38,7 +38,7 @@ for (const p of parts())
     const started = Date.now()
     await openReady(page, `/parts/${p.slug}`)
     const first = await enterWebContent(page, sr, browserName)
-    const { said, end } = await walk(sr, 300, first)
+    const { said, end } = await walk(sr, undefined, first)
     writeFileSync(
       path.join(OUT, `${p.slug}.json`),
       JSON.stringify(
@@ -49,6 +49,8 @@ for (const p of parts())
           end,
           steps: said.length,
           ms: Date.now() - started,
+          // 시험 뒤 창 제목 — NVDA 진입 동안 바꾼 제목이 되돌아왔는지
+          title: await page.title(),
           said,
         },
         null,

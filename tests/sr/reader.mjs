@@ -26,10 +26,23 @@ const APP = {
   chromium: "com.google.chrome.for.testing",
 }
 const MARK = "kui-sr-start"
+// 끝 표시 — 기호 없는 글자만(한국어 NVDA는 '-'를 「대시」로 읽어 「kui-sr-end」가 어긋났다 · 2026-12-09 스팀덱)
+const END = "kuisrend"
 
 /** 웹 내용의 맨 앞에 낭독기 커서를 두고 읽은 말 기록을 비운다 — 맥은 다음 next()가 첫 요소를 읽고, NVDA는 들어가며 읽은 첫 줄을 돌려준다 */
 export async function enterWebContent(page, sr, browserName) {
   let first = ""
+  // 끝 표시 — 페이지 맨 뒤의 보이지 않는 글. 낭독기가 이 말을 읽으면 문서 끝.
+  // 「같은 말 세 번 = 끝」은 같은 이름 단추가 이어지는 페이지에서 끝으로 오판했고(NVDA button 3걸음 · 2026-12-09 스팀덱),
+  // VoiceOver는 떠 있는 「맨 위로」와 빈 말 사이를 맴돌아 끝나지 않았다(back-to-top 300걸음)
+  await page.evaluate((m) => {
+    const el = document.createElement("p")
+    el.id = m
+    el.textContent = m
+    el.style.cssText =
+      "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"
+    document.body.append(el)
+  }, END)
   if (WIN) {
     // Guidepup 창 찾기는 NVDA가 읽은 창 제목이 페이지 제목으로 시작하거나 "Google Chrome For Testing"을 담아야 지나간다.
     // 한국어 NVDA는 제목의 '-'를 「대시」로 읽고(ko symbols.dic · 기본 기호 단계 some) 창 이름은 「Chrome for Testing」이라
@@ -72,16 +85,14 @@ export async function enterWebContent(page, sr, browserName) {
   return first
 }
 
-/** 다음 요소로 끝까지 — 같은 말이 세 번 이어지면 문서 끝(VoiceOver는 빈 말 · NVDA는 마지막 줄을 다시 읽음) */
-export async function walk(sr, limit = 300, first = "") {
+/** 다음 요소로 끝까지 — 끝 표시(END)를 읽으면 문서 끝. 못 읽고 상한에 닿으면 end: false(상한은 긴 페이지 — 알림 64줄 · 표 — 를 담게 3000걸음) */
+export async function walk(sr, limit = 3000, first = "") {
   const said = first ? [first] : []
-  let same = 0
   for (let i = 0; i < limit; i++) {
     await sr.next()
     const s = (await sr.lastSpokenPhrase()) ?? ""
-    same = said.length && s === said.at(-1) ? same + 1 : 0
+    if (s.includes(END)) return { said, end: true }
     said.push(s)
-    if (same >= 2) return { said: said.slice(0, -2), end: true }
   }
   return { said, end: false }
 }
