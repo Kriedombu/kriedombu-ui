@@ -228,7 +228,8 @@ const checkbox = {
     ) => {
       await t.open()
       const a = await t.aria("@group")
-      t.ok(/group "받을 알림":/.test(a), `이름 ${a.slice(0, 60)}`)
+      // 「하나 이상」 필수는 묶음 이름에(결정 174 B7)
+      t.ok(/group "받을 알림 필수":/.test(a), `이름 ${a.slice(0, 60)}`)
       t.ok(!/\*/.test(a), "별표")
       t.ok(
         /checkbox "주문 상태 ?승인 · 출고 · 배송이 바뀔 때마다 보냅니다\."/.test(
@@ -272,10 +273,11 @@ const checkbox = {
           "true",
           "aria-invalid"
         )
+        // 낱개는 aria-required 없음 — 넷 모두 「필요함」으로 들리지 않게(결정 174 B7)
         t.eq(
           await t.$(input("group")).getAttribute("aria-required"),
-          "true",
-          "aria-required"
+          null,
+          "낱개 aria-required 없음"
         )
         t.eq(
           await t.css(box("group"), "border-top-color"),

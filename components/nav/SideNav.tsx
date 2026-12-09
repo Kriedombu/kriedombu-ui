@@ -440,9 +440,9 @@ function Branch({
     >
       <Disclosure.Trigger
         className="kui-side-item"
+        // 지금 위치를 품으면 늘 열려 있다(05 60·70-9) — 눌러도 닫히지 않음은 aria-current · 펼침으로 알린다.
+        // aria-disabled는 NVDA가 「사용불가」로 읽어 지금 위치를 막힌 것으로 들려준다(결정 174 B4)
         aria-current={inside ? "true" : undefined}
-        // 지금 위치를 품으면 늘 열려 있다 — 눌러도 닫히지 않으니 막힌 단추로 알린다(05 60·70-9)
-        aria-disabled={inside || undefined}
       >
         <span className="kui-side-icon" aria-hidden="true">
           {item.icon}

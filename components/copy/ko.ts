@@ -52,6 +52,8 @@ export const ko = {
     /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
     required: "필수",
     readOnly: "읽기 전용",
+    /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
+    invalid: "입력 오류",
   },
   sort: { label: "정렬", change: "정렬 변경" },
   combo: {
@@ -64,6 +66,9 @@ export const ko = {
   filter: {
     pick: (label: string) => `${label} 필터`,
     clearOne: (label: string) => `${label} 필터 해제`,
+    /** 필터 판 체크 줄(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다(결정 174 B5) */
+    on: "선택됨",
+    off: "선택 안 됨",
   },
   /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
   filterDrawer: {
@@ -260,6 +265,8 @@ export const ko = {
     loadingStatus: (label: string) => `${label} — 불러오는 중입니다.`,
     loaded: (label: string, count: number) => `${label} — ${n(count)}건`,
     selectAll: "전체 선택",
+    /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
+    selectColumn: "선택",
     selectRow: (name: string) => `${name} 선택`,
     /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
     sortBy: (label: string, ascending: boolean) =>

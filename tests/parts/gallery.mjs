@@ -77,12 +77,14 @@ export default {
         )
         const th = thumb(t, "g5", 1)
         t.eq(await th.getAttribute("data-selected"), "true", "선택")
-        // APG Carousel(Grouped) — 지금 장의 고르기 단추는 aria-disabled(Tab에 남음) · 눌림 상태는 쓰지 않음
+        // APG Carousel(Grouped) — 지금 장의 고르기 단추는 Tab에 남음 · 눌림 상태는 쓰지 않음.
+        // 지금 장은 aria-current(결정 174 B4 — aria-disabled는 NVDA가 「사용불가」로 읽음)
         t.eq(
-          await th.getAttribute("aria-disabled"),
+          await th.getAttribute("aria-current"),
           "true",
-          "지금 장 aria-disabled"
+          "지금 장 aria-current"
         )
+        t.eq(await th.getAttribute("aria-disabled"), null, "aria-disabled 없음")
         t.eq(await th.getAttribute("aria-pressed"), null, "aria-pressed 없음")
         const sel = await t.token(q("g5"), "sel")
         // HeroUI의 바탕 전환이 끝나기를 지켜본다
@@ -171,7 +173,7 @@ export default {
         ],
         "거리와 상관없이 한 칸"
       )
-      // 지금 장의 단추는 aria-disabled — Playwright는 그것을 누를 수 없는 것으로 보고 기다리므로 force(사람은 누를 수 있고 아무 일도 없다)
+      // 지금 장의 단추는 눌러도 아무 일이 없다(옛 aria-disabled 때 Playwright가 기다려 force — 결정 174 B4 뒤에도 그대로 둠)(사람은 누를 수 있고 아무 일도 없다)
       await thumb(t, "g5", 3).click({ force: true })
       t.eq(
         await thumb(t, "g5", 3).getAttribute("data-selected"),
@@ -255,10 +257,10 @@ export default {
           await t.page
             .locator(q("g5", ".kui-gallery-thumb"))
             .evaluateAll((els) =>
-              els.map((el) => el.getAttribute("aria-disabled"))
+              els.map((el) => el.getAttribute("aria-current"))
             ),
           [null, "true", null, null, null],
-          "지금 장 단추만 aria-disabled"
+          "지금 장 단추만 aria-current"
         )
         t.eq(
           await t.$("@g5").getAttribute("aria-label"),
@@ -356,7 +358,7 @@ export default {
       await thumb(t, "gsame", 1).click()
       t.eq(await pos(t, "gsame"), "이미지 2 / 2", "둘째 선택")
       t.eq(
-        await thumb(t, "gsame", 0).getAttribute("aria-disabled"),
+        await thumb(t, "gsame", 0).getAttribute("aria-current"),
         null,
         "첫째 풀림"
       )

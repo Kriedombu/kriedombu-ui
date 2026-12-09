@@ -51,6 +51,17 @@ const currentRow = (
   // 가상 목록(div)은 쓰지 않는다 — 늘 tr
   <tr {...(props as ComponentPropsWithRef<"tr">)} aria-current="true" />
 )
+/** 머리 칸 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
+ *  NVDA가 정렬 없는 머리에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 머리는 쓰지 않는다 */
+function plainHead(label?: string) {
+  return function PlainHead(
+    props: ComponentPropsWithRef<"th"> | ComponentPropsWithRef<"div">
+  ) {
+    const p = { ...(props as ComponentPropsWithRef<"th">) }
+    delete p.onClick
+    return <th {...p} aria-label={label ?? p["aria-label"]} />
+  }
+}
 export type DataTableViewProps = DomProps & {
   label: string
   columns: ViewColumn[]
@@ -240,6 +251,9 @@ export function DataTableView({
         id={c.id}
         isRowHeader={c === head}
         allowsSorting={can}
+        // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 머리 칸이 함수라 비었다(결정 174 B8)
+        textValue={c.label || c.srLabel || c.id}
+        render={can ? undefined : plainHead()}
         className="kui-table-th"
         data-numeric={c.isNumeric ? "" : undefined}
         data-pinned={c.pin ? "" : undefined}
@@ -370,6 +384,8 @@ export function DataTableView({
                           key="__select"
                           id="__select"
                           className="kui-table-th kui-table-check"
+                          textValue={copy.table.selectColumn}
+                          render={plainHead(copy.table.selectColumn)}
                         >
                           <HeroCheckbox
                             slot="selection"
@@ -389,6 +405,7 @@ export function DataTableView({
                           key="__menu"
                           id="__menu"
                           className="kui-table-th kui-table-menu"
+                          render={plainHead()}
                           data-pinned={hasPin ? "" : undefined}
                         >
                           <span className="kui-sr-only">{copy.table.more}</span>

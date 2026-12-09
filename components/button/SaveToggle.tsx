@@ -40,6 +40,7 @@ export function SaveToggle({
   const [own, setOwn] = useState(defaultSelected)
   const [asked, setAsked] = useState(false)
   const saved = isSelected ?? own
+  const name = itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label)
   return (
     <div {...domProps(rest, "save-toggle")} className="kui-save">
       <HeroToggle
@@ -47,8 +48,11 @@ export function SaveToggle({
         data-slot="save-toggle-button"
         data-variant="save"
         className="kui-button kui-toggle"
+        // 처리 중은 이름에 — aria-disabled만으로는 「사용불가」로만 들린다(결정 174 B3 · Button · IconButton과 같은 말)
         aria-label={
-          itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label)
+          name && isPending
+            ? copy.iconButton.pendingName(name, copy.button.pending)
+            : name
         }
         aria-disabled={isPending || undefined}
         data-pending={isPending ? "true" : undefined}
@@ -68,6 +72,9 @@ export function SaveToggle({
           <Heart size={16} fill={saved ? "currentColor" : "none"} />
         </span>
         <span className="kui-label">{copy.save.label}</span>
+        {isPending && !name && (
+          <span className="kui-sr-only">{copy.button.pending}</span>
+        )}
       </HeroToggle>
       {/* 늘 있어야 새 안내를 읽는다 — 비면 높이 0 */}
       <div role="status" className="kui-save-notice">

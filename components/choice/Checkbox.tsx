@@ -18,6 +18,7 @@ import {
   type ChoiceOption,
 } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
+import { SaidLabel } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
 import { useEarlyChecked, useEarlyMany } from "./use-early.ts"
 
@@ -150,8 +151,25 @@ export function CheckboxGroup({
       isDisabled={f.isDisabled}
       isReadOnly={f.isLocked}
       validationBehavior="aria"
+      {...(f.isRequired && f.rest["aria-label"]
+        ? {
+            "aria-label": `${String(f.rest["aria-label"])} ${copy.select.required}`,
+          }
+        : {})}
     >
-      <FieldLabel {...f.labelProps} />
+      {/* 「하나 이상」 필수는 묶음 이름에 — 낱개마다 aria-required면 넷 모두 「필요함」으로 들린다(결정 174 B7) */}
+      <FieldLabel
+        {...f.labelProps}
+        label={
+          f.isRequired && f.labelProps.label ? (
+            <SaidLabel said={copy.select.required}>
+              {f.labelProps.label}
+            </SaidLabel>
+          ) : (
+            f.labelProps.label
+          )
+        }
+      />
       <div ref={box} className="kui-choice-options" data-columns={columns}>
         {options.map((o) => (
           <CheckOption key={o.value} option={o} isTarget={o.value === first} />
@@ -179,6 +197,8 @@ function CheckOption({
       isDisabled={option.isDisabled}
       // 묶음에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 말풍선이 뜨고 aria-required가 빠진다
       validationBehavior="aria"
+      // 필수는 묶음 이름이 말한다(결정 174 B7) — 낱개가 묶음의 isRequired를 물려받지 않게
+      isRequired={false}
       inputRef={inputRef}
       className="kui-choice"
     >

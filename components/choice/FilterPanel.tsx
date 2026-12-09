@@ -6,6 +6,7 @@ import { Check } from "lucide-react"
 import { useId } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
+import { CopyText } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { CheckboxGroup } from "./Checkbox.tsx"
@@ -67,6 +68,12 @@ function Line({
           <SrGap />
           <span className="kui-filter-count">{num(item.count)}</span>
         </>
+      )}
+      {kind === "check" && (
+        // 켜짐 · 꺼짐을 말로 — 링크라 aria-checked를 못 쓰고 aria-current만으로는 꺼짐이 들리지 않는다(결정 174 B5)
+        <span className="kui-sr-only">
+          <CopyText pick={item.isCurrent ? "filter.on" : "filter.off"} />
+        </span>
       )}
     </>
   )

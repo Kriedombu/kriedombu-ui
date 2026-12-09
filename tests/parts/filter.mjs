@@ -300,7 +300,10 @@ export default [
           await t.page.waitForFunction(
             (s) =>
               [...document.querySelectorAll(`${s} a[aria-current="true"]`)]
-                .map((a) => a.textContent)
+                // 보이는 글만 — 체크 줄 끝의 감춘 상태 말(결정 174 B5)은 빼고
+                .map(
+                  (a) => a.querySelector(".kui-filter-line-text")?.textContent
+                )
                 .includes("친환경"),
             P
           )

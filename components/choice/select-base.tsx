@@ -66,6 +66,8 @@ export function SelectBase({
   const said = [
     f.isRequired && copy.select.required,
     f.isReadOnly && copy.select.readOnly,
+    // 오류도 이름에 — useSelect는 단추에 aria-invalid를 걸지 않고 단추 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
+    f.isInvalid && copy.select.invalid,
   ]
     .filter(Boolean)
     .join(" ")
@@ -146,8 +148,14 @@ export function SelectBase({
   )
 }
 
-/** 이름표 뒤에 읽기만 하는 글 */
-function SaidLabel({ children, said }: { children: ReactNode; said: string }) {
+/** 이름표 뒤에 읽기만 하는 글 — 단추 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 낭독기가 말하지 않는 자리 */
+export function SaidLabel({
+  children,
+  said,
+}: {
+  children: ReactNode
+  said: string
+}) {
   return (
     <>
       {children}

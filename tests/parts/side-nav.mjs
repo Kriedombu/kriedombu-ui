@@ -274,7 +274,7 @@ export default {
       },
       { context: { hasTouch: true, isMobile: true } }
     ),
-    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-disabled) · 접힌 것은 옆 하위 판을 여는 단추(W2 판정 11)":
+    "Branch — 펼친 것은 하위가 열리고 닫힘(하위 왼쪽 32) · 지금 위치를 품은 것은 늘 열림(aria-current — 결정 174 B4) · 접힌 것은 옆 하위 판을 여는 단추(W2 판정 11)":
       async (t) => {
         await t.open()
         const prod = t.page.locator(`${side} button`, { hasText: "상품" })
@@ -299,7 +299,12 @@ export default {
           "true",
           "품은 것은 열림"
         )
-        t.eq(await order.getAttribute("aria-disabled"), "true", "막힌 단추")
+        t.eq(await order.getAttribute("aria-current"), "true", "지금 위치")
+        t.eq(
+          await order.getAttribute("aria-disabled"),
+          null,
+          "「사용불가」 아님"
+        )
         t.eq(
           await order.evaluate((e) => getComputedStyle(e).opacity),
           "1",

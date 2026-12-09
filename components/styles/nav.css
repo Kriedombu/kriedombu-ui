@@ -745,7 +745,8 @@
   .kui-side-item:hover {
     background: var(--hover);
   }
-  .kui-side-item[aria-disabled="true"] {
+  /* 지금 위치를 품은 갈래 단추 — 눌러도 닫히지 않는다(결정 174 B4 — aria-disabled 대신 aria-current) */
+  .kui-side-branch .kui-side-item[aria-current="true"] {
     cursor: default;
   }
   .kui-side-item:focus-visible,

@@ -283,7 +283,8 @@ export function FileField({
             ]
               .filter(Boolean)
               .join(" ")}
-            aria-invalid={isInvalid || undefined}
+            // 늘 적는다 — 비어 있는 필수 칸을 Chromium이 첫 화면부터 「입력 오류」로 내보내지 않게(결정 174 B2 · 제출 뒤 오류에서 true)
+            aria-invalid={isInvalid === true}
             data-focus-target=""
             className="kui-sr-only"
             // 저장 중에는 파일 창이 열리지 않는다(모양은 그대로)

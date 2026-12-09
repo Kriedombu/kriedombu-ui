@@ -122,14 +122,33 @@ export function Breadcrumb({
           <ChevronRight size={placement === "bar" ? 12 : 14} aria-hidden />
         }
       >
-        {list.map((c, i) => (
-          <Breadcrumbs.Item
-            key={`${i}-${c.label}`}
-            href={i === list.length - 1 ? undefined : c.href}
-          >
-            <span className="kui-crumb-text">{c.label}</span>
-          </Breadcrumbs.Item>
-        ))}
+        {list.map((c, i) => {
+          const last = i === list.length - 1
+          return (
+            <Breadcrumbs.Item
+              key={`${i}-${c.label}`}
+              href={last ? undefined : c.href}
+            >
+              {last ? (
+                // 지금 위치는 aria-current만 — react-aria는 role=link + aria-disabled로 그려 NVDA가 「사용불가」로 읽는다(결정 174 B4).
+                // 클래스 · data-current · data-disabled는 react-aria가 그리던 것 그대로(모양 같음)
+                () => (
+                  <span
+                    data-slot="link"
+                    className="link breadcrumbs__link"
+                    aria-current="page"
+                    data-current="true"
+                    data-disabled="true"
+                  >
+                    <span className="kui-crumb-text">{c.label}</span>
+                  </span>
+                )
+              ) : (
+                <span className="kui-crumb-text">{c.label}</span>
+              )}
+            </Breadcrumbs.Item>
+          )
+        })}
       </Breadcrumbs>
     </nav>
   )
