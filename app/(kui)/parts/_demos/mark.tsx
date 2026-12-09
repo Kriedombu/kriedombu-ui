@@ -5,6 +5,7 @@ import { CalendarClock } from "lucide-react"
 import { Button, DueText, Mark } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { Spaced } from "./_sr-gap"
 
 /** 앱이 서버 시각으로 만든 글 — 부품은 시계를 보지 않는다 */
 const due = (left: number) =>
@@ -20,23 +21,27 @@ export default function MarkDemo() {
     <>
       <Section id="mark" title="됨 · 안 됨">
         <div className="demo-row">
-          <Mark isOn data-testid="on" />
-          <Mark isOn={false} data-testid="off" />
-          <Mark isOn data-testid="own-on">
-            서류 확인됨
-          </Mark>
-          <Mark isOn={false}>결제 안 됨</Mark>
+          <Spaced>
+            <Mark isOn data-testid="on" />
+            <Mark isOn={false} data-testid="off" />
+            <Mark isOn data-testid="own-on">
+              서류 확인됨
+            </Mark>
+            <Mark isOn={false}>결제 안 됨</Mark>
+          </Spaced>
         </div>
       </Section>
       <Section id="due" title="남은 날">
         <div className="demo-row">
-          <DueText text="3일 남음" data-testid="later" />
-          <DueText text="오늘 마감" tone="today" data-testid="today" />
-          <DueText text="기한 지남" tone="over" data-testid="over" />
-          <DueText text="3일 남음" icon={CalendarClock} data-testid="icon" />
-          {[0, 1, 99, 100].map((n) => (
-            <DueText key={n} text={`${n}일 남음`} data-testid={`n-${n}`} />
-          ))}
+          <Spaced>
+            <DueText text="3일 남음" data-testid="later" />
+            <DueText text="오늘 마감" tone="today" data-testid="today" />
+            <DueText text="기한 지남" tone="over" data-testid="over" />
+            <DueText text="3일 남음" icon={CalendarClock} data-testid="icon" />
+            {[0, 1, 99, 100].map((n) => (
+              <DueText key={n} text={`${n}일 남음`} data-testid={`n-${n}`} />
+            ))}
+          </Spaced>
         </div>
       </Section>
       <Section id="table" title="표 셀">

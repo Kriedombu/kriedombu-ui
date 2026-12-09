@@ -93,7 +93,7 @@ export function ListRow({
     <span className="kui-rows-title" data-unread={isUnread ? "" : undefined}>
       {isUnread && (
         <span className="kui-sr-only">
-          <TableText pick="list.unread" />
+          <TableText pick="list.unread" />{" "}
         </span>
       )}
       {titleHref && !href ? (

@@ -98,7 +98,9 @@ function Toolbar() {
   const csv = `/parts/stats-toolbar?csv=1&unit=${unit.key}&period=${period}`
   return (
     <div className="grid gap-[var(--kui-k)]">
-      <nav
+      {/* 단위 링크(nav) · 기간 단추 · 내려받기를 묶은 도구 줄 — 탐색 랜드마크 안에 탐색을 겹치지 않는다(결정 174 G6) */}
+      <div
+        role="group"
         aria-label="통계 도구"
         data-testid="toolbar"
         data-height="chip"
@@ -151,7 +153,7 @@ function Toolbar() {
         >
           CSV 내려받기
         </ButtonLink>
-      </nav>
+      </div>
       {open && (
         <Panel title="기간 직접 입력" headingLevel={3} data-testid="custom">
           <form

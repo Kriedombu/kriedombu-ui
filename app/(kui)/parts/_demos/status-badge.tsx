@@ -5,6 +5,7 @@ import { Clock, Package, Pencil, Truck } from "lucide-react"
 import { Button, StatusBadge, StatusIcon, Tag } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { Spaced } from "./_sr-gap"
 
 const TONES = ["info", "success", "warning", "danger", "neutral"] as const
 const KINDS = ["success", "warning", "danger", "info"] as const
@@ -23,40 +24,46 @@ export default function StatusBadgeDemo() {
     <>
       <Section id="tones" title="다섯 tone">
         <div className="demo-row" data-testid="tones">
-          {TONES.map((t) => (
-            <StatusBadge key={t} tone={t} data-testid={t}>
-              배송 완료
-            </StatusBadge>
-          ))}
-          <StatusBadge data-testid="default">임시 저장</StatusBadge>
+          <Spaced>
+            {TONES.map((t) => (
+              <StatusBadge key={t} tone={t} data-testid={t}>
+                배송 완료
+              </StatusBadge>
+            ))}
+            <StatusBadge data-testid="default">임시 저장</StatusBadge>
+          </Spaced>
         </div>
       </Section>
       <Section id="icons" title="앱의 아이콘">
         <div className="demo-row">
-          <StatusBadge tone="info" icon={Package} data-testid="box">
-            출고 준비
-          </StatusBadge>
-          <StatusBadge tone="info" icon={Truck}>
-            배송 중
-          </StatusBadge>
-          <StatusBadge icon={Pencil}>임시 저장</StatusBadge>
-          <StatusBadge tone="warning" icon={Clock} data-testid="clock">
-            승인 대기
-          </StatusBadge>
-          <StatusBadge tone="success" icon={null} data-testid="no-icon">
-            아이콘 없음
-          </StatusBadge>
+          <Spaced>
+            <StatusBadge tone="info" icon={Package} data-testid="box">
+              출고 준비
+            </StatusBadge>
+            <StatusBadge tone="info" icon={Truck}>
+              배송 중
+            </StatusBadge>
+            <StatusBadge icon={Pencil}>임시 저장</StatusBadge>
+            <StatusBadge tone="warning" icon={Clock} data-testid="clock">
+              승인 대기
+            </StatusBadge>
+            <StatusBadge tone="success" icon={null} data-testid="no-icon">
+              아이콘 없음
+            </StatusBadge>
+          </Spaced>
         </div>
       </Section>
       <Section id="tags" title="태그">
         <div className="demo-row">
-          <Tag data-testid="tag">전시</Tag>
-          <Tag>2027.01.11 - 2027.01.20</Tag>
-          {[0, 1, 99, 100].map((n) => (
-            <Tag key={n} data-testid={`tag-${n}`}>
-              {`수정 ${n}회`}
-            </Tag>
-          ))}
+          <Spaced>
+            <Tag data-testid="tag">전시</Tag>
+            <Tag>2027.01.11 - 2027.01.20</Tag>
+            {[0, 1, 99, 100].map((n) => (
+              <Tag key={n} data-testid={`tag-${n}`}>
+                {`수정 ${n}회`}
+              </Tag>
+            ))}
+          </Spaced>
         </div>
       </Section>
       <Section id="table" title="표 — 왼쪽 시작이 같고 열 너비 고정">
@@ -108,19 +115,23 @@ export default function StatusBadgeDemo() {
         </Button>
       </Section>
       <Section id="long" title="긴 글(표 밖 — 부모보다 길 때만 줄바꿈)">
-        <StatusBadge tone="info" data-testid="long-ko">
-          {KO60}
-        </StatusBadge>
-        <StatusBadge tone="danger" data-testid="long-en">
-          {EN60}
-        </StatusBadge>
-        <Tag data-testid="tag-long">{KO60}</Tag>
-        <div className="demo-row" style={{ flexWrap: "nowrap" }}>
-          <span>제목</span>
-          <StatusBadge tone="success" data-testid="beside">
-            접수 중
+        <Spaced>
+          <StatusBadge tone="info" data-testid="long-ko">
+            {KO60}
           </StatusBadge>
-          <span style={{ minWidth: 0 }}>{KO60}</span>
+          <StatusBadge tone="danger" data-testid="long-en">
+            {EN60}
+          </StatusBadge>
+          <Tag data-testid="tag-long">{KO60}</Tag>
+        </Spaced>
+        <div className="demo-row" style={{ flexWrap: "nowrap" }}>
+          <Spaced>
+            <span>제목</span>
+            <StatusBadge tone="success" data-testid="beside">
+              접수 중
+            </StatusBadge>
+            <span style={{ minWidth: 0 }}>{KO60}</span>
+          </Spaced>
         </div>
       </Section>
       <Section id="status-icons" title="상태 아이콘 한 세트(12 · 14 · 16 · 20)">

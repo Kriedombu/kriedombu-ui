@@ -11,6 +11,7 @@ import {
 } from "kriedombu-ui"
 
 import { Section } from "./_section"
+import { SrGap } from "./_sr-gap"
 
 type Sale = { net: string; paid: string; count: string; back: string }
 
@@ -36,7 +37,7 @@ function Block({
   else if (state === "error")
     body = (
       <ErrorState
-        level={4}
+        level={5}
         title={`${title} 매출을 불러오지 못했습니다`}
         actions={<Button variant="outline">다시 시도</Button>}
       />
@@ -51,6 +52,7 @@ function Block({
           data-slot="demo-sales-figure"
         >
           {sale!.net}
+          <SrGap />
           <span className="ms-1 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] font-normal text-[var(--muted)]">
             순매출
           </span>
@@ -70,12 +72,13 @@ function Block({
       className="grid min-w-0 content-start gap-2"
       data-testid={id}
     >
-      <h3
+      {/* 「매출」 판(h3) 안의 칸이라 한 층 아래(결정 174 G6) */}
+      <h4
         id={id}
         className="m-0 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] font-semibold"
       >
         {title}
-      </h3>
+      </h4>
       {body}
     </section>
   )

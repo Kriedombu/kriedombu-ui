@@ -77,7 +77,7 @@ export function StatTiles({
           <span className="kui-stat-label">{t.label}</span>
         )}
         {/* 칸의 읽는 이름이 이어 붙지 않게 낭독 경계(보이지 않음) */}
-        <SrGap />
+        <SrGap />{" "}
         {text !== null ? (
           <span className="kui-stat-value" data-text="">
             {text.trim() ? text : copy.emptyValue}
@@ -92,14 +92,12 @@ export function StatTiles({
         )}
         {t.hint && (
           <>
-            <SrGap />
-            <span className="kui-stat-note">{t.hint}</span>
+            <SrGap /> <span className="kui-stat-note">{t.hint}</span>
           </>
         )}
         {share && (
           <>
-            <SrGap />
-            <span className="kui-stat-note">{share}</span>
+            <SrGap /> <span className="kui-stat-note">{share}</span>
           </>
         )}
       </>

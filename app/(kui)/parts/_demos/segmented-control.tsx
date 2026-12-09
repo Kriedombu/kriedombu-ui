@@ -16,7 +16,8 @@ const PERIOD = [
 const LANG = [
   { value: "ko", label: "한국어" },
   { value: "en", label: "English", isDisabled: true },
-  { value: "ja", label: "日本語" },
+  // 다른 말 글은 lang으로 알린다(3.1.2 · 결정 174 G5)
+  { value: "ja", label: <span lang="ja">日本語</span> },
 ]
 const SCORE = Array.from({ length: 10 }, (_, i) => ({
   value: String(i + 1),

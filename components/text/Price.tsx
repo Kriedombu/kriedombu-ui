@@ -42,8 +42,7 @@ export function Price({
       <span className="kui-price-value">{value}</span>
       {note != null && (
         <>
-          <SrGap />
-          <span className="kui-price-note">{note}</span>
+          <SrGap /> <span className="kui-price-note">{note}</span>
         </>
       )}
     </p>

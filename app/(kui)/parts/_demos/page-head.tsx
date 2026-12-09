@@ -11,6 +11,7 @@ import {
 } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { Spaced } from "./_sr-gap"
 
 const three = (
   <>
@@ -33,12 +34,12 @@ export default function PageHeadDemo() {
           }}
           overline="주문 관리"
           badge={
-            <>
+            <Spaced>
               <StatusBadge tone="info" data-testid="badge">
                 출고 준비
               </StatusBadge>
               <StatusBadge tone="success">결제 완료</StatusBadge>
-            </>
+            </Spaced>
           }
           originalName={{ text: "Order OR-1124-03", lang: "en" }}
           description="한빛식품 · 담당 김민지"

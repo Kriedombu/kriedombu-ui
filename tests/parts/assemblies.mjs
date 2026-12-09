@@ -45,7 +45,7 @@ export default [
             "고른 폭"
           )
           t.eq(
-            await css(t, '[data-testid="sales-today"] h3', "fontWeight"),
+            await css(t, '[data-testid="sales-today"] h4', "fontWeight"),
             "600",
             "제목 600"
           )
@@ -174,10 +174,10 @@ export default [
           t.eq((await t.rect(`${units} a >> nth=1`)).w, w, "굵어져도 폭 그대로")
           t.eq(await css(t, cur, "fontWeight"), "600", "600")
           t.ok(
-            /navigation "통계 도구"/.test(
+            /group "통계 도구"/.test(
               await t.page.locator('[data-testid="toolbar"]').ariaSnapshot()
             ),
-            "nav 이름"
+            "도구 줄 이름(group — nav 안 nav 없음)"
           )
           t.eq(
             await t.page.locator('[data-testid="range"]').textContent(),

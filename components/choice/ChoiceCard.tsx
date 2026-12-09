@@ -206,7 +206,7 @@ function Inside({ option: o }: { option: ChoiceCardOption }) {
         <span className="kui-choice-card-title">{o.title}</span>
         {o.description && (
           <>
-            <SrGap />
+            <SrGap />{" "}
             <span className="kui-choice-card-desc">{o.description}</span>
           </>
         )}
