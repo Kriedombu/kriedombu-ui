@@ -5,11 +5,13 @@
 // 낭독기 준비(한 번): 맥 — VoiceOver 유틸리티 「AppleScript로 제어 허용」 · 손쉬운 사용 · 전체 디스크 접근(IDE) · `pnpm exec guidepup install voiceover`
 //                    Windows — `pnpm exec guidepup install nvda`
 import { spawnSync } from "node:child_process"
+import net from "node:net"
 import {
   existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
+  statSync,
   writeFileSync,
 } from "node:fs"
 import path from "node:path"
@@ -18,6 +20,27 @@ const WIN = process.platform === "win32"
 const READER = WIN ? "nvda" : "voiceover"
 const OUT = path.resolve(process.env.SR_OUT ?? `.sr-out/${READER}`)
 mkdirSync(OUT, { recursive: true })
+const PORT = Number(process.env.SR_PORT ?? 3917)
+const STARTED = Date.now()
+
+// 먼저 볼 것 둘 — 앞 실행을 끊으면(창 닫기 · 권한 창 취소) 서버와 VoiceOver가 남아 다음 실행이 「포트를 이미 씀」으로 멈춘다(2026-12-09)
+const busy = await new Promise((resolve) => {
+  const socket = net.connect({ host: "127.0.0.1", port: PORT })
+  socket.once("connect", () => (socket.destroy(), resolve(true)))
+  socket.once("error", () => resolve(false))
+})
+if (busy) {
+  console.error(
+    `포트 ${PORT}에 서버가 이미 떠 있다 — 앞 실행이 남긴 것일 수 있다. 확인: lsof -nP -iTCP:${PORT} -sTCP:LISTEN · 그 PID를 끈 뒤 다시`
+  )
+  process.exit(2)
+}
+if (!WIN && spawnSync("pgrep", ["-x", "VoiceOver"]).status === 0) {
+  console.error(
+    "VoiceOver가 이미 켜져 있다 — 끈 뒤 다시(Command-F5 · 또는 osascript -e 'tell application \"VoiceOver\" to quit')"
+  )
+  process.exit(2)
+}
 const run = (cmd, args, env = {}) =>
   spawnSync(cmd, args, {
     stdio: "inherit",
@@ -50,7 +73,13 @@ const tested = run(
 
 const rows = existsSync(OUT)
   ? readdirSync(OUT)
-      .filter((f) => f.endsWith(".json") && f !== "summary.json")
+      // 이번 실행에서 쓴 기록만 — PARTS로 좁혀 돌린 앞 기록은 세지 않는다
+      .filter(
+        (f) =>
+          f.endsWith(".json") &&
+          f !== "summary.json" &&
+          statSync(path.join(OUT, f)).mtimeMs >= STARTED
+      )
       .map((f) => JSON.parse(readFileSync(path.join(OUT, f), "utf8")))
   : []
 const summary = {
