@@ -18,6 +18,9 @@ if (WIN)
     nvdaStartOptions: {
       capture: "initial",
       settings: {
+        // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 단추 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
+        // 실제 NVDA 사용자의 기본값은 켬 — 대본의 NVDA 줄은 「화면 배치 끔」 기준
+        virtualBuffers: { useScreenLayout: false },
         vision: {
           NVDAHighlighter: {
             enabled: false,
@@ -34,8 +37,8 @@ for (const p of parts())
   test(`${p.slug} — 읽은 말 기록`, async ({ page, sr, browserName }) => {
     const started = Date.now()
     await openReady(page, `/parts/${p.slug}`)
-    await enterWebContent(page, sr, browserName)
-    const { said, end } = await walk(sr)
+    const first = await enterWebContent(page, sr, browserName)
+    const { said, end } = await walk(sr, 300, first)
     writeFileSync(
       path.join(OUT, `${p.slug}.json`),
       JSON.stringify(

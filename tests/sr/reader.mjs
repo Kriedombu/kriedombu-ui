@@ -27,10 +27,23 @@ const APP = {
 }
 const MARK = "kui-sr-start"
 
-/** 웹 내용의 맨 앞에 낭독기 커서를 두고 읽은 말 기록을 비운다 — 다음 next()가 쪽의 첫 요소를 읽는다 */
+/** 웹 내용의 맨 앞에 낭독기 커서를 두고 읽은 말 기록을 비운다 — 맥은 다음 next()가 첫 요소를 읽고, NVDA는 들어가며 읽은 첫 줄을 돌려준다 */
 export async function enterWebContent(page, sr, browserName) {
+  let first = ""
   if (WIN) {
+    // Guidepup 창 찾기는 NVDA가 읽은 창 제목이 페이지 제목으로 시작하거나 "Google Chrome For Testing"을 담아야 지나간다.
+    // 한국어 NVDA는 제목의 '-'를 「대시」로 읽고(ko symbols.dic · 기본 기호 단계 some) 창 이름은 「Chrome for Testing」이라
+    // 둘 다 어긋나 견본 페이지 135개 모두 막혔다(2026-12-09 스팀덱 — 「… · kriedombu-ui 견본」) — 들어가는 동안만 기호 없는 제목
+    const title = await page.title()
+    await page.evaluate(() => {
+      document.title = "kui sr"
+    })
     await sr.navigateToWebContent()
+    // navigateToWebContent는 Ctrl+Home으로 첫 줄을 읽고 끝난다 — 그 말이 첫 걸음
+    first = (await sr.lastSpokenPhrase()) ?? ""
+    await page.evaluate((t) => {
+      document.title = t
+    }, title)
   } else {
     // 시작 표시 — 쪽 맨 앞의 보이지 않는 단추. 초점을 받고 VoiceOver가 그 이름을 읽으면 웹 내용 안이다
     await page.evaluate((m) => {
@@ -56,11 +69,12 @@ export async function enterWebContent(page, sr, browserName) {
       .toContain(MARK)
   }
   await sr.clearSpokenPhraseLog()
+  return first
 }
 
 /** 다음 요소로 끝까지 — 같은 말이 세 번 이어지면 문서 끝(VoiceOver는 빈 말 · NVDA는 마지막 줄을 다시 읽음) */
-export async function walk(sr, limit = 300) {
-  const said = []
+export async function walk(sr, limit = 300, first = "") {
+  const said = first ? [first] : []
   let same = 0
   for (let i = 0; i < limit; i++) {
     await sr.next()
