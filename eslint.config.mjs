@@ -131,6 +131,61 @@ const eslintConfig = defineConfig([
     files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
     rules: { "no-undef": "error" },
   },
+  // Windows에서도 도는 스크립트(결정 176 — 2026-12-10 스팀덱 네이티브 Windows에서 gate:fast 7단계가 환경 탓으로 빨강): 경로 · .cmd 띄우기 ·
+  // 프로세스 묶음 끄기 · 폴더 링크는 bin/platform.mjs(relPath · slash · cmdArgs · killTree · linkDir)로만
+  {
+    files: ["tests/**/*.mjs", "scripts/**/*.mjs", "bin/**/*.mjs"],
+    ignores: ["bin/platform.mjs"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "path",
+          property: "relative",
+          message:
+            "path.relative는 Windows에서 「\\」를 낸다 — bin/platform.mjs relPath(열쇠 · 대조 · 정규식에 쓰는 경로는 「/」 하나로)",
+        },
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: ["node:fs", "fs"].map((name) => ({
+            name,
+            importNames: ["symlinkSync"],
+            message:
+              "Windows symlink는 개발자 모드 · 관리자가 있어야 만든다(EPERM) — bin/platform.mjs linkDir(junction)",
+          })),
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.name=/^(spawn|spawnSync|execFile|execFileSync)$/] > Literal:first-child[value=/^(pnpm|npm|npx|yarn|next|tsc|eslint|prettier|playwright)$/]",
+          message:
+            "pnpm · npx · node_modules/.bin은 Windows에서 .cmd라 셸 없이 뜨지 않는다(CVE-2024-27980) — spawnSync(...cmdArgs(명령, 인자, 옵션)) (bin/platform.mjs)",
+        },
+        {
+          selector:
+            "CallExpression[callee.name=/^(spawn|spawnSync|execFile|execFileSync|sh|run)$/] > Literal:first-child[value='tar']",
+          message:
+            "Git Bash의 GNU tar는 「C:」를 원격 호스트로 읽는다 — bin/platform.mjs extractTar(풀 자리를 cwd로 · 상대 경로)",
+        },
+        {
+          selector:
+            "ImportExpression > CallExpression.source[callee.object.name='path']",
+          message:
+            "import()에 날 경로를 넘기면 Windows에서 「C:」를 URL 꼴로 읽어 실패한다 — pathToFileURL(경로).href",
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name='kill'] > UnaryExpression[operator='-']",
+          message:
+            "process.kill(-pid)(프로세스 묶음)은 Windows에 없다 — bin/platform.mjs killTree",
+        },
+      ],
+    },
+  },
   // 조립 린트(kriedombu-ui/eslint — D10 ②)를 견본 화면(app/(sample) — 앱이 쓰는 꼴)과 황금 페이지(golden · app/golden — D10 ⑤, 탈출 없이 0)에 건다.
   // 부품 쪽 · 한 페이지 설명(app/(kui))은 부품을 보여 주는 문서라 걸지 않는다
   ...kuiLint.map((c) => ({

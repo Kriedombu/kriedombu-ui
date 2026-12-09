@@ -10,6 +10,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
 import { devTexts, lineOf } from "./lib/dev-text.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 
@@ -71,7 +72,7 @@ for (const file of files) {
       for (const [old, use] of TERMS)
         if (old.test(code))
           failures.push(
-            `${path.relative(root, file)}:${i + 1} 「${code.trim().slice(0, 60)}」 — ${use}`
+            `${relPath(root, file)}:${i + 1} 「${code.trim().slice(0, 60)}」 — ${use}`
           )
     })
 }
@@ -89,7 +90,7 @@ const DEV = /["'`](kriedombu-ui\b|\$\{\w+\}:|[A-Za-z]\w*:)/
 const HANGUL_RE = /\/[^/\n]*\[[^\]]*[ㄱ-힣][^\]]*\][^/\n]*\//
 let partFiles = 0
 for (const file of files) {
-  const rel = path.relative(root, file)
+  const rel = relPath(root, file)
   if (
     !rel.startsWith("components/") ||
     /^components\/(copy|theme|lint|testing)\//.test(rel)

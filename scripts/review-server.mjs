@@ -12,6 +12,8 @@ import fs from "node:fs"
 import net from "node:net"
 import path from "node:path"
 
+import { cmdArgs, killTree } from "../bin/platform.mjs"
+
 const root = path.resolve(import.meta.dirname, "..")
 const DIST = ".next-review"
 const PORT = Number(process.env.REVIEW_PORT ?? 3210)
@@ -47,11 +49,7 @@ const ourPid = () => {
 async function stop() {
   const pid = ourPid()
   if (pid) {
-    try {
-      process.kill(-pid, "SIGTERM")
-    } catch (e) {
-      if (e.code !== "ESRCH") throw e
-    }
+    killTree(pid)
     for (let i = 0; i < 40 && (alive(pid) || (await busy())); i++)
       await new Promise((r) => setTimeout(r, 250))
     if (alive(pid)) {
@@ -83,22 +81,26 @@ async function start() {
   console.log(
     `검토 빌드 — ${DIST} (커밋 ${head}${dirty ? " + 커밋 안 한 변경" : ""})`
   )
-  execFileSync("pnpm", ["exec", "next", "build"], {
-    cwd: root,
-    env,
-    stdio: "inherit",
-  })
+  execFileSync(
+    ...cmdArgs("pnpm", ["exec", "next", "build"], {
+      cwd: root,
+      env,
+      stdio: "inherit",
+    })
+  )
   fs.writeFileSync(
     builtFile,
     `${head}${dirty ? " +dirty" : ""} ${new Date().toISOString()}\n`
   )
   const log = fs.openSync(logFile, "w")
-  const child = spawn("pnpm", ["exec", "next", "start", "-p", String(PORT)], {
-    cwd: root,
-    env,
-    stdio: ["ignore", log, log],
-    detached: true,
-  })
+  const child = spawn(
+    ...cmdArgs("pnpm", ["exec", "next", "start", "-p", String(PORT)], {
+      cwd: root,
+      env,
+      stdio: ["ignore", log, log],
+      detached: true,
+    })
+  )
   child.unref()
   fs.writeFileSync(pidFile, String(child.pid))
   for (let i = 0; i < 120; i++) {

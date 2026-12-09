@@ -8,6 +8,7 @@
 //   - engines(node 26)도 그대로 — 시험한 판만 적는다(README 1 · 피어와 같은 원칙 · D5 권고 28)
 import fs from "node:fs"
 import path from "node:path"
+import { relPath } from "../../bin/platform.mjs"
 
 // tsc가 낸 문장 머리의 import · export … from, 부르기만 하는 import "x", 늦게 부르는 import("x")
 const IMPORT =
@@ -35,7 +36,7 @@ export function bareImports(dist) {
       const parts = spec.split("/")
       const name = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]
       if (!out.has(name)) out.set(name, new Set())
-      out.get(name).add(path.relative(dist, f))
+      out.get(name).add(relPath(dist, f))
     }
   return out
 }

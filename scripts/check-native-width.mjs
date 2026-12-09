@@ -13,6 +13,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 
 import ts from "typescript"
+import { relPath } from "../bin/platform.mjs"
 
 const ROOTS = (process.env.NATIVE_WIDTH_ROOTS ?? "app,components")
   .split(",")
@@ -131,7 +132,7 @@ for (const file of ROOTS.flatMap((r) => walk(r))) {
           }
         if (!WIDTH_CLASS.test(cls) && !style.some((k) => WIDTH_STYLE.test(k)))
           bad.push(
-            `${path.relative(process.cwd(), file)}:${sf.getLineAndCharacterOfPosition(el.getStart(sf)).line + 1} <${el.tagName.text}> 폭을 묶지 않음(className ${JSON.stringify(cls.trim())}) — 고유 폭이 글꼴 지표(OS/2 평균 글자 폭)를 따라 리눅스 · 윈도에서 넓어진다. w-full · max-w-full · min-w-0 따위로`
+            `${relPath(process.cwd(), file)}:${sf.getLineAndCharacterOfPosition(el.getStart(sf)).line + 1} <${el.tagName.text}> 폭을 묶지 않음(className ${JSON.stringify(cls.trim())}) — 고유 폭이 글꼴 지표(OS/2 평균 글자 폭)를 따라 리눅스 · 윈도에서 넓어진다. w-full · max-w-full · min-w-0 따위로`
           )
       }
     }

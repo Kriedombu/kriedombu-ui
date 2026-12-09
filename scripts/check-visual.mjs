@@ -52,6 +52,7 @@ import {
   splitRel,
 } from "./lib/visual-shots.mjs"
 import { folderOf } from "./lib/visual.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const PIXEL = Number(process.env.PIXEL ?? 0.1)
 const RATIO = Number(process.env.RATIO ?? 0.002)
@@ -117,7 +118,7 @@ const 바뀐파일 = process.env.VISUAL_REV
     )
       .split("\n")
       .filter(Boolean)
-      .filter((l) => !l.endsWith(path.relative(process.cwd(), SHA_FILE)))
+      .filter((l) => !l.endsWith(relPath(process.cwd(), SHA_FILE)))
 const t0 = Date.now()
 console.log(
   `그림 비교: 조합 ${list.length} · 부품 쪽 ${slugs.length} · 페이지 ${JOBS} · 기준 줄 ${Object.keys(want).length}(${shaList ? `승인 판 ${shaList.판?.slice(0, 7)}` : "목록 없음"}) → ${RUN_DIR}`
@@ -240,7 +241,7 @@ for (const r of results.filter((r) => BAD.includes(r.판정)).slice(0, 40))
 for (const f of fail.slice(0, 40)) console.error(`  - ${f}`)
 if (!shaList)
   console.error(
-    `기준 목록이 없다: ${path.relative(process.cwd(), SHA_FILE)} — 그림을 본 뒤 pnpm visual:approve ${RUN_DIR}`
+    `기준 목록이 없다: ${relPath(process.cwd(), SHA_FILE)} — 그림을 본 뒤 pnpm visual:approve ${RUN_DIR}`
   )
 const nBad = BAD.reduce((s, k) => s + count(k), 0)
 console.log(

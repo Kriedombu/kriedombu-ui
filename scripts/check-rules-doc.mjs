@@ -9,6 +9,7 @@
 import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const docPath = path.resolve(root, process.env.RULES_DOC ?? "docs/규칙.md")
@@ -185,7 +186,7 @@ else {
 }
 
 const rel = docPath.startsWith(root + path.sep)
-  ? path.relative(root, docPath)
+  ? relPath(root, docPath)
   : docPath
 if (failures.length) {
   console.error(`쓰는 규칙 문서 검사 실패 ${failures.length}건 — ${rel}`)

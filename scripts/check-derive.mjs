@@ -17,11 +17,12 @@ import {
   readdirSync,
   renameSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+
+import { WIN, cmdArgs, linkDir } from "../bin/platform.mjs"
 
 // 견본 화면 · 견본 데이터(템플릿 몫) — 있는 것만 지운다(결정 97로 HTTP 목 API · lib/api가 걷히면 그 줄은 저절로 빠진다)
 const SAMPLE_SCREENS = [
@@ -47,14 +48,14 @@ try {
     .split("\0")
     .filter((f) => f && existsSync(f))
   for (const f of files) cpSync(f, path.join(dir, f))
-  symlinkSync(path.join(root, "node_modules"), path.join(dir, "node_modules"))
+  linkDir(path.join(root, "node_modules"), path.join(dir, "node_modules"))
 
-  const bin = (name) => path.join(root, "node_modules", ".bin", name)
+  const bin = (name) =>
+    path.join(root, "node_modules", ".bin", WIN ? `${name}.cmd` : name)
   // 지우기 전 판의 개발 서버 타입(backlog 76) — typegen이 만든 .next/types를 .next/dev/types로 옮겨 둔다
-  const before = spawnSync(bin("next"), ["typegen"], {
-    cwd: dir,
-    encoding: "utf8",
-  })
+  const before = spawnSync(
+    ...cmdArgs(bin("next"), ["typegen"], { cwd: dir, encoding: "utf8" })
+  )
   if (before.status !== 0)
     throw new Error(`지우기 전 next typegen exit ${before.status}`)
   // 한 층 깊어지므로 상대 경로를 개발 서버가 쓰는 꼴("../../../app/…")로 고친다
@@ -96,7 +97,7 @@ try {
     ["eslint --max-warnings 0", bin("eslint"), ["--max-warnings", "0"]],
   ]
   for (const [name, cmd, args] of steps) {
-    const r = spawnSync(cmd, args, { cwd: dir, encoding: "utf8" })
+    const r = spawnSync(...cmdArgs(cmd, args, { cwd: dir, encoding: "utf8" }))
     if (r.status !== 0) {
       const out = `${r.stdout ?? ""}${r.stderr ?? ""}`
         .split("\n")

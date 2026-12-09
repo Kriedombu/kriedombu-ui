@@ -10,9 +10,10 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 
 import ts from "typescript"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
-const rel = (p) => path.relative(root, p).split(path.sep).join("/")
+const rel = (p) => relPath(root, p)
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
 const entries = []
 for (const [key, val] of Object.entries(pkg.exports)) {

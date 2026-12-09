@@ -21,10 +21,11 @@ import {
 import path from "node:path"
 
 import { PACK_DIR, REPO } from "./lib/source.mjs"
+import { cmdArgs, relPath } from "../bin/platform.mjs"
 
 const MARK = ".kui-pack-app"
 const run = (cmd, args, opts = {}) =>
-  execFileSync(cmd, args, { stdio: "inherit", ...opts })
+  execFileSync(...cmdArgs(cmd, args, { stdio: "inherit", ...opts }))
 
 // 지우기 전에 우리가 만든 폴더인지 본다 — 남의 폴더를 지우지 않는다
 if (
@@ -91,7 +92,7 @@ for (const f of walk(PACK_DIR).filter((x) => /\.(css|tsx?|mjs)$/.test(x))) {
     /(?:from|import)\s*\(?\s*["']([^"']*components\/[^"']*)["']/g
   ))
     if (/^(?:\.\.?\/|@\/)/.test(spec))
-      left.push(`${path.relative(PACK_DIR, f)} — ${spec}`)
+      left.push(`${relPath(PACK_DIR, f)} — ${spec}`)
 }
 if (left.length) {
   console.error(

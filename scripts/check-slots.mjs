@@ -13,6 +13,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
 import ts from "typescript"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const ROOTS = (process.env.SLOT_ROOTS ?? "components")
@@ -79,7 +80,7 @@ for (const file of files) {
       if (first < 0 || i < first) return
       const line = sf.getLineAndCharacterOfPosition(p.getStart()).line + 1
       bad.push(
-        `${path.relative(root, file)}:${line} ${p.getText().slice(0, 80)} — 받은 속성 ${items[first].getText().slice(0, 40)} 뒤`
+        `${relPath(root, file)}:${line} ${p.getText().slice(0, 80)} — 받은 속성 ${items[first].getText().slice(0, 40)} 뒤`
       )
     })
   }

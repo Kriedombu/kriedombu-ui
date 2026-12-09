@@ -9,10 +9,14 @@ import { execFileSync } from "node:child_process"
 import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs"
 import path from "node:path"
 
+import { cmdArgs } from "../bin/platform.mjs"
+
 rmSync("dist", { recursive: true, force: true })
-execFileSync("pnpm", ["exec", "tsc", "-p", "tsconfig.pkg.json"], {
-  stdio: "inherit",
-})
+execFileSync(
+  ...cmdArgs("pnpm", ["exec", "tsc", "-p", "tsconfig.pkg.json"], {
+    stdio: "inherit",
+  })
+)
 cpSync("components/styles.css", "dist/styles.css")
 // tsc는 JSON을 다시 써서(들여쓰기 4) 원본과 글자가 달라진다 — 원본 그대로 덮는다(tokens.json은 내보내기 ./tokens.json)
 for (const f of readdirSync("components", { recursive: true }))

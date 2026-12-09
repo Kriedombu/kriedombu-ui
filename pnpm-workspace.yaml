@@ -20,3 +20,6 @@ minimumReleaseAgeExclude:
   - next@16.5.0
   - '@next/eslint-plugin-next@16.5.0'
   - eslint-config-next@16.5.0
+
+# package.json 스크립트의 「VAR=값 명령」(build · build:review · check:weights-css)을 Windows cmd.exe에서도 — pnpm이 bash 흉내 셸로 돈다(결정 176 · https://pnpm.io/settings#shellemulator)
+shellEmulator: true

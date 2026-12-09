@@ -35,6 +35,7 @@ import {
 import { copyBlankApp, measureRun } from "./measure.mjs"
 import { all as prepareAll } from "./prepare.mjs"
 import { renderMeasured, summarize } from "./summarize.mjs"
+import { cmdArgs, killTree } from "../../bin/platform.mjs"
 
 const TASK_FILE = path.join(HERE, "task.txt")
 const LOG = path.join(TRIAL_DIR, "run-log.txt")
@@ -177,13 +178,11 @@ async function runOne(run, plan) {
   // ① 빈 앱 복사 · 설치 · 첫 커밋
   const app = copyBlankApp(run.cond, "runs", run.id)
   const inst = spawnSync(
-    "pnpm",
-    ["install", "--frozen-lockfile", "--offline"],
-    {
+    ...cmdArgs("pnpm", ["install", "--frozen-lockfile", "--offline"], {
       cwd: app,
       stdio: "ignore",
       env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
-    }
+    })
   )
   if (inst.status !== 0)
     throw new Error(`${run.id}: 오프라인 설치 실패(${inst.status})`)
@@ -226,18 +225,8 @@ async function runOne(run, plan) {
   const killer = setTimeout(() => {
     timedOut = true
     say(`${run.id}: ${LIMITS.minutes}분 상한 — 멈춤`)
-    try {
-      process.kill(-child.pid, "SIGTERM")
-    } catch {
-      // 이미 끝남
-    }
-    setTimeout(() => {
-      try {
-        process.kill(-child.pid, "SIGKILL")
-      } catch {
-        // 이미 끝남
-      }
-    }, 10_000).unref()
+    killTree(child.pid)
+    setTimeout(() => killTree(child.pid, "SIGKILL"), 10_000).unref()
   }, LIMITS.minutes * 60_000)
   const tick = setInterval(() => {
     const min = ((Date.now() - t0) / 60_000).toFixed(0)
@@ -306,12 +295,10 @@ async function smoke() {
   const app = copyBlankApp("S5", "smoke", stamp)
   const runDir = path.dirname(app)
   const inst = spawnSync(
-    "pnpm",
-    ["install", "--frozen-lockfile", "--offline"],
-    {
+    ...cmdArgs("pnpm", ["install", "--frozen-lockfile", "--offline"], {
       cwd: app,
       stdio: "ignore",
-    }
+    })
   )
   if (inst.status !== 0) throw new Error(`오프라인 설치 실패(${inst.status})`)
   git(app, ["init", "-q", "-b", "main"])

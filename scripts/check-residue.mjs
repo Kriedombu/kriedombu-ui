@@ -17,6 +17,7 @@ import path from "node:path"
 
 import { LEDGER, openLedgerIds } from "./lib/ledger.mjs"
 import { TEMPLATE_ONLY } from "./lib/template-only.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
 const TEMPLATE = pkg.name === "fullstack-boilerplate-user-web"
@@ -111,9 +112,8 @@ const SCREEN_ROOTS = [
 // 파일 → 주소 꼴(경로 묶음 「(…)」은 주소에 없고, [이름]은 한 칸)
 const routeOf = (f, base) =>
   "/" +
-  path
-    .relative(base, path.dirname(f))
-    .split(path.sep)
+  relPath(base, path.dirname(f))
+    .split("/")
     .filter((s) => !/^\(.+\)$/.test(s))
     .join("/")
 const routeRe = (r) =>

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 
 import { startServer } from "../../scripts/lib/server.mjs"
 import { axe } from "../axe.mjs"
@@ -978,8 +979,8 @@ export default [
               "--input-type=module",
               "-e",
               `globalThis.window = globalThis
-               const a = await import(${JSON.stringify(file)} + "?copy=1")
-               const b = await import(${JSON.stringify(file)} + "?copy=2")
+               const a = await import(${JSON.stringify(pathToFileURL(file).href)} + "?copy=1")
+               const b = await import(${JSON.stringify(pathToFileURL(file).href)} + "?copy=2")
                a.notify.success("가"); b.notify.success("나"); b.notify.danger("다")
                console.log(a.toastQueue() === b.toastQueue(), a.toastQueue().visibleToasts.length)`,
             ],

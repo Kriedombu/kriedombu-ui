@@ -24,6 +24,8 @@ import {
 import os from "node:os"
 import path from "node:path"
 
+import { cmdArgs } from "../bin/platform.mjs"
+
 const REPO = path.resolve(import.meta.dirname, "..")
 
 /** 게이트 단계 — package.json "gate"(또는 key — "gate:fast")의 `pnpm <이름>` 줄 */
@@ -177,7 +179,7 @@ async function main() {
       const out = createWriteStream(log)
       const started = Date.now()
       const env = { ...baseEnv, ...r.env }
-      const c = spawn("pnpm", ["-s", r.stage], { cwd: REPO, env })
+      const c = spawn(...cmdArgs("pnpm", ["-s", r.stage], { cwd: REPO, env }))
       c.stdout.pipe(out, { end: false })
       c.stderr.pipe(out, { end: false })
       c.on("close", (code, signal) => {

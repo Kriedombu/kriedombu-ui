@@ -98,6 +98,7 @@ import {
 import path from "node:path"
 
 import ts from "typescript"
+import { relPath } from "../bin/platform.mjs"
 
 const ROOTS = (process.env.WAITS_ROOTS ?? "tests").split(",").filter(Boolean)
 /** ⑧의 기준 — tests/lib.mjs의 WAIT_MS 기본값(환경 변수로 바꾼 값이 아니라 적힌 수) */
@@ -566,7 +567,7 @@ for (const file of files) {
   })
   if (n)
     sleeps[
-      path.relative(path.resolve(import.meta.dirname, ".."), path.resolve(file))
+      relPath(path.resolve(import.meta.dirname, ".."), path.resolve(file))
     ] = n
 
   // ① ② ④ — 같은 블록의 문장 차례
@@ -727,7 +728,7 @@ for (const file of files) {
   )
     continue
   enterFiles++
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const ls = src.split("\n")
   const content =
     /kui-chart-(slice|bar|spin|grow)\b|data-slot=\\?"(bars|area-chart)|svg\(/
@@ -786,7 +787,7 @@ for (const file of files) {
     )
     if (!after)
       bad.push(
-        `${path.relative(process.cwd(), file)}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1} ⑬ page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심기만 한 시계는 실제 시간을 따라 흘러 앱 타이머가 부하에서 시험 동작 사이에 돈다(t.openHeld로)`
+        `${relPath(process.cwd(), file)}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1} ⑬ page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심기만 한 시계는 실제 시간을 따라 흘러 앱 타이머가 부하에서 시험 동작 사이에 돈다(t.openHeld로)`
       )
   })
 }
@@ -797,7 +798,7 @@ for (const file of files) {
 //    (Playwright 입력 안내 · toBeFocused). 옛 꼴: 판정 표 stats-toolbar/시1 부하 1번 · 초점 0-120ms 늦춤 주입 20번에 2번 빨강(2026-12-03)
 for (const file of files) {
   const src = readFileSync(file, "utf8")
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const own = path.resolve(file) === LIB
   src.split("\n").forEach((l, i) => {
     if (/^\s*(\/\/|\*)/.test(l)) return
@@ -810,7 +811,7 @@ for (const file of files) {
 }
 // ⑮ 닫기 경로의 떠남 경고 — runBeforeUnload를 쓰면 빨강(머리글 ⑮)
 for (const file of files) {
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((l, i) => {
@@ -824,7 +825,7 @@ for (const file of files) {
 // ⑯ 날 두 번 누름 — tests/lib.mjs 밖의 .dblclick(를 쓰면 빨강(머리글 ⑯)
 for (const file of files) {
   if (path.resolve(file) === LIB) continue
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   readFileSync(file, "utf8")
     .split("\n")
     .forEach((l, i) => {
@@ -854,7 +855,7 @@ let gotoReady = 0
 let gotoBefore = 0
 for (const file of gotoFiles) {
   if (path.resolve(file) === LIB) continue
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const lines = readFileSync(file, "utf8").split("\n")
   lines.forEach((l, i) => {
     if (/^\s*(\/\/|\*)/.test(l) || !/\.goto\(/.test(l)) return
@@ -881,7 +882,7 @@ for (const file of gotoFiles) {
     ""
   if (!/waitForFunction\(revealedAndHydrated\b/.test(hp))
     bad.push(
-      `${path.relative(process.cwd(), LIB)} ⑱ hydratedPage가 revealedAndHydrated를 기다리지 않는다 — 붙은 표시만 보면 스트리밍 경계의 드러냄 전에 잰다`
+      `${relPath(process.cwd(), LIB)} ⑱ hydratedPage가 revealedAndHydrated를 기다리지 않는다 — 붙은 표시만 보면 스트리밍 경계의 드러냄 전에 잰다`
     )
   if (
     !rh.includes('"$?"') ||
@@ -889,7 +890,7 @@ for (const file of gotoFiles) {
     !rh.includes("data-kui-hydrated")
   )
     bad.push(
-      `${path.relative(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
+      `${relPath(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
     )
   // ㉔ 쪽 열기(tools open · openReady)는 붙은 뒤 크기 멈춤까지(머리글 ㉔)
   const openBody =
@@ -907,7 +908,7 @@ for (const file of gotoFiles) {
       )
     )
       bad.push(
-        `${path.relative(process.cwd(), LIB)} ㉔ ${name}가 붙은 뒤 resizeSettled를 기다리지 않는다 — 크기 감시가 잰 값(첫 잼의 다시 그림)을 재기 전 기본값으로 읽는다`
+        `${relPath(process.cwd(), LIB)} ㉔ ${name}가 붙은 뒤 resizeSettled를 기다리지 않는다 — 크기 감시가 잰 값(첫 잼의 다시 그림)을 재기 전 기본값으로 읽는다`
       )
     else if (
       !/resizeSettled\(page[^)]*\{ moving: "skip" \}\)/.test(
@@ -915,7 +916,7 @@ for (const file of gotoFiles) {
       )
     )
       bad.push(
-        `${path.relative(process.cwd(), LIB)} ㉔ ${name}의 resizeSettled가 { moving: "skip" } 없이 움직임까지 센다 — 처음 그림을 늦춰 재는 시험(meter 차오름)이 열기에서 막힌다`
+        `${relPath(process.cwd(), LIB)} ㉔ ${name}의 resizeSettled가 { moving: "skip" } 없이 움직임까지 센다 — 처음 그림을 늦춰 재는 시험(meter 차오름)이 열기에서 막힌다`
       )
   const settledBody =
     lib.match(/export function sizeSettledInPage\([\s\S]*?\n\}/)?.[0] ?? ""
@@ -925,7 +926,7 @@ for (const file of gotoFiles) {
     !/playState === "running"/.test(settledBody)
   )
     bad.push(
-      `${path.relative(process.cwd(), LIB)} ㉔ sizeSettledInPage가 moving "skip"에서 움직이는 요소(getAnimations · playState running)를 빼지 않는다`
+      `${relPath(process.cwd(), LIB)} ㉔ sizeSettledInPage가 moving "skip"에서 움직이는 요소(getAnimations · playState running)를 빼지 않는다`
     )
   // ㉓ 같은 출처 iframe 안쪽도 — 바깥만 보면 iframe 안 하이드레이션 전에 읽는다(머리글 ㉓)
   if (
@@ -934,13 +935,13 @@ for (const file of gotoFiles) {
     !rh.includes('readyState !== "complete"')
   )
     bad.push(
-      `${path.relative(process.cwd(), LIB)} ㉓ revealedAndHydrated가 같은 출처 iframe(src="/…") 안 문서의 읽힘 · 붙음 · 드러냄을 보지 않는다 — 바깥 load 뒤에도 iframe 안은 아직 붙는 중이다`
+      `${relPath(process.cwd(), LIB)} ㉓ revealedAndHydrated가 같은 출처 iframe(src="/…") 안 문서의 읽힘 · 붙음 · 드러냄을 보지 않는다 — 바깥 load 뒤에도 iframe 안은 아직 붙는 중이다`
     )
 }
 let rawMarkWaits = 0
 for (const file of gotoFiles) {
   if (path.resolve(file) === LIB) continue
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const lines = readFileSync(file, "utf8").split("\n")
   lines.forEach((l, i) => {
     if (/^\s*(\/\/|\*)/.test(l) || !/\b(waitForFunction|until)\(/.test(l))
@@ -956,7 +957,7 @@ for (const file of gotoFiles) {
 // ㉑ 네트워크 조용함으로 준비 판정 — 「// networkidle: 까닭」 없으면 빨강(머리글 ㉑)
 let idleWaits = 0
 for (const file of gotoFiles) {
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const lines = readFileSync(file, "utf8").split("\n")
   lines.forEach((l, i) => {
     if (/^\s*(\/\/|\*)/.test(l) || !/["'`]networkidle["'`]/.test(l)) return
@@ -979,7 +980,7 @@ const AXE_ENTRY = path.resolve(
 let axeCallers = 0
 for (const file of gotoFiles) {
   if (path.resolve(file) === AXE_ENTRY) continue
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const src = readFileSync(file, "utf8")
   if (/\baxeViolations\(|\baxe\(|\bopenAxe\(/.test(src)) axeCallers++
   // 줄을 나눈 꼴(window.axe↵.run()도 — 주석 줄을 지운 글 전체에서
@@ -1004,7 +1005,7 @@ for (const file of gotoFiles) {
   const runAt = fn.search(/\baxe\s*\.\s*run\s*\(/)
   if (quietAt < 0 || runAt < 0 || quietAt > runAt)
     bad.push(
-      `${path.relative(process.cwd(), AXE_ENTRY)} ㉒ axeViolations가 재기 전에 appQuiet(page)를 기다리지 않는다`
+      `${relPath(process.cwd(), AXE_ENTRY)} ㉒ axeViolations가 재기 전에 appQuiet(page)를 기다리지 않는다`
     )
   const gp =
     readFileSync(LIB, "utf8").match(
@@ -1012,13 +1013,13 @@ for (const file of gotoFiles) {
     )?.[0] ?? ""
   if (!/\btrackApp\(page\)/.test(gp))
     bad.push(
-      `${path.relative(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 쪽을 연 뒤의 새로 받기를 appQuiet가 모른다`
+      `${relPath(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 쪽을 연 뒤의 새로 받기를 appQuiet가 모른다`
     )
 }
 // ⑲ · ⑳ 시험 쪽 감쌈 — 폭 바꾼 뒤 크기 멈춤 · 헛 waitForURL(머리글 ⑲ · ⑳)
 {
   const lib = readFileSync(LIB, "utf8")
-  const rel = path.relative(process.cwd(), LIB)
+  const rel = relPath(process.cwd(), LIB)
   const gp =
     lib.match(/export function guardPage\(page\) \{[\s\S]*?\n\}/)?.[0] ?? ""
   const sv =
@@ -1052,7 +1053,7 @@ for (const file of gotoFiles) {
 let rawResizes = 0
 for (const file of gotoFiles) {
   if (path.resolve(file) === LIB) continue
-  const rel = path.relative(process.cwd(), file)
+  const rel = relPath(process.cwd(), file)
   const lines = readFileSync(file, "utf8").split("\n")
   lines.forEach((l, i) => {
     if (/^\s*(\/\/|\*)/.test(l)) return
@@ -1090,7 +1091,7 @@ for (const f of files) {
     const cb = src.slice(m.index, i).replace(/\/\/.*$/gm, "")
     if (/\.push\(/.test(cb) && /(performance|Date)\.now\(\)(?!\s*-)/.test(cb))
       observedTimes.push(
-        `${path.relative(process.cwd(), f)}:${src.slice(0, m.index).split("\n").length}`
+        `${relPath(process.cwd(), f)}:${src.slice(0, m.index).split("\n").length}`
       )
   }
 }
@@ -1144,7 +1145,7 @@ if (ROOTS.join() === "tests") {
       판정표: tableRows.filter((id) => known.has(id) || !existsSync(BASELINE)),
     }
     writeFileSync(BASELINE, `${JSON.stringify(next, null, 2)}\n`)
-    console.log(`⑨ 기준을 내림 — ${path.relative(process.cwd(), BASELINE)}`)
+    console.log(`⑨ 기준을 내림 — ${relPath(process.cwd(), BASELINE)}`)
   }
 }
 

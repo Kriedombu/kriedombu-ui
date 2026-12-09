@@ -11,7 +11,7 @@
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 부품 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 부품마다 · 원본과 같은 글자) ·
 //     황금 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
-import { execFileSync, spawnSync } from "node:child_process"
+import { spawnSync } from "node:child_process"
 import {
   cpSync,
   existsSync,
@@ -21,18 +21,18 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 import ts from "typescript"
 
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
 import { SEEDS } from "../components/theme/generate.ts"
 import { RULES } from "../components/lint/rules.ts"
 import { bareImports, packedManifest } from "./lib/pkg-manifest.mjs"
+import { cmdArgs, extractTar, linkDir, relPath } from "../bin/platform.mjs"
 
 const fail = []
 const REPO = process.cwd()
@@ -54,10 +54,12 @@ const walk = (dir) =>
 
 try {
   // 묶음 — prepack이 pnpm pkg:build를 돈다. 만들지 못하면(빌드 오류 · 선언 안 된 패키지를 부름) 거기서 멈춘다
-  const packed = spawnSync("pnpm", ["pack", "--pack-destination", tmp], {
-    encoding: "utf8",
-  })
-  if (packed.status) {
+  const packed = spawnSync(
+    ...cmdArgs("pnpm", ["pack", "--pack-destination", tmp], {
+      encoding: "utf8",
+    })
+  )
+  if (packed.status !== 0) {
     const why = `${packed.stderr}\n${packed.stdout}`
       .split("\n")
       .filter((l) => /실패|error|Error/.test(l))
@@ -74,12 +76,17 @@ try {
   const app = path.join(tmp, "app")
   const at = path.join(app, "node_modules", "kriedombu-ui")
   mkdirSync(at, { recursive: true })
-  execFileSync("tar", ["-xzf", tgz, "-C", at, "--strip-components=1"])
-  const files = walk(at).map((f) => path.relative(at, f))
+  const untar = extractTar(tgz, at, {
+    gzip: true,
+    extra: ["--strip-components=1"],
+  })
+  if (untar.status !== 0)
+    throw new Error(`묶음을 풀지 못했다 — ${untar.stderr}`)
+  const files = walk(at).map((f) => relPath(at, f))
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check|disk-path)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
+    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check|disk-path|platform)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
@@ -119,6 +126,7 @@ try {
     "bin/kriedombu-ui.mjs",
     "bin/check.mjs",
     "bin/disk-path.mjs",
+    "bin/platform.mjs",
     "dist/lint/kui-names.json",
     "CHANGELOG.md",
   ])
@@ -167,7 +175,7 @@ try {
     mkdirSync(path.dirname(path.join(app, "node_modules", d)), {
       recursive: true,
     })
-    symlinkSync(realpathSync(src), path.join(app, "node_modules", d), "dir")
+    linkDir(realpathSync(src), path.join(app, "node_modules", d))
   }
 
   // ③ 진입점
@@ -306,7 +314,7 @@ try {
   )) {
     const out = path.join(
       dist,
-      path.relative("components", f).replace(/\.tsx?$/, ".js")
+      relPath("components", f).replace(/\.tsx?$/, ".js")
     )
     if (!existsSync(out)) {
       fail.push(`dist에 없다 — ${f}`)
@@ -317,7 +325,7 @@ try {
     if (a) clients++
     if (a !== b)
       fail.push(
-        `"use client"가 ${a ? "빠졌다" : "생겼다"} — ${path.relative(at, out)}`
+        `"use client"가 ${a ? "빠졌다" : "생겼다"} — ${relPath(at, out)}`
       )
   }
 
@@ -336,7 +344,7 @@ try {
         const s = a ?? b
         if (s === "next" || s.startsWith("next/"))
           fail.push(
-            `${entry}에서 닿는 ${path.relative(dist, f)}가 ${s}를 부른다(UC-103-06)`
+            `${entry}에서 닿는 ${relPath(dist, f)}가 ${s}를 부른다(UC-103-06)`
           )
         if (s.startsWith(".") && s.endsWith(".js"))
           todo.push(path.resolve(path.dirname(f), s))
@@ -533,8 +541,8 @@ try {
   const store = (env) =>
     node(
       `globalThis.window = globalThis
-       const a = await import(${JSON.stringify(path.join(at, "dist/notice/toast-store.js"))})
-       const b = await import(${JSON.stringify(path.join(two, "dist/notice/toast-store.js"))})
+       const a = await import(${JSON.stringify(pathToFileURL(path.join(at, "dist/notice/toast-store.js")).href)})
+       const b = await import(${JSON.stringify(pathToFileURL(path.join(two, "dist/notice/toast-store.js")).href)})
        a.notify.success("가"); b.notify.success("나"); b.notify.danger("다")
        console.log(a.toastQueue() === b.toastQueue(), a.toastQueue().visibleToasts.length)`,
       { cwd: app, env: { NODE_ENV: env } }
@@ -553,7 +561,7 @@ try {
     fail.push("운영에서 두 벌 처리가 다르다")
   const single = node(
     `globalThis.window = globalThis
-     const a = await import(${JSON.stringify(path.join(at, "dist/notice/toast-store.js"))})
+     const a = await import(${JSON.stringify(pathToFileURL(path.join(at, "dist/notice/toast-store.js")).href)})
      a.notify.success("가"); console.log(a.toastQueue().visibleToasts.length)`,
     { cwd: app, env: { NODE_ENV: "development" } }
   )

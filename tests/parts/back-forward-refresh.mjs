@@ -5,6 +5,7 @@ import path from "node:path"
 import { countRsc } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
+import { relPath } from "../../bin/platform.mjs"
 
 const served = (t) => t.$("@served").textContent()
 const step = (t) => t.$("@step").textContent()
@@ -169,7 +170,7 @@ export default {
             if (n !== "next") walk(p)
           } else if (/\.(ts|tsx)$/.test(n)) {
             if (/from "next\//.test(readFileSync(p, "utf8")))
-              bad.push(path.relative(root, p))
+              bad.push(relPath(root, p))
           }
         }
       }

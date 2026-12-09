@@ -23,6 +23,7 @@ import {
 } from "../components/lint/assembly.ts"
 import { read, walk } from "./lib/css-walk.mjs"
 import { entries, roles } from "./lib/contract-read.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const OUT = path.join(root, "components/lint/kui-names.json")
@@ -70,7 +71,7 @@ for (const f of shadowFiles) {
   try {
     t = read(f)
   } catch {
-    fail.push(`그림자 이름을 읽을 파일이 없다: ${path.relative(root, f)}`)
+    fail.push(`그림자 이름을 읽을 파일이 없다: ${relPath(root, f)}`)
   }
   for (const m of t.matchAll(/--shadow-([a-z0-9][\w-]*)\s*:/g))
     shadows.add(m[1])

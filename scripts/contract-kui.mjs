@@ -14,9 +14,10 @@ import path from "node:path"
 import ts from "typescript"
 
 import { parts } from "./lib/paths.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
-const rel = (p) => path.relative(root, p).split(path.sep).join("/")
+const rel = (p) => relPath(root, p)
 const CONTRACT = path.join(root, "contract/openapi.yaml")
 const BEGIN =
   "# ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──"

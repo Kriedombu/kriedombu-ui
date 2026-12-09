@@ -18,6 +18,7 @@ import {
   putCache,
   readShaList,
 } from "./lib/visual-shots.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const dirs = (
   process.argv.slice(2).length ? process.argv.slice(2) : [RUN_DIR]
@@ -111,5 +112,5 @@ JSON.parse(text)
 mkdirSync(path.dirname(SHA_FILE), { recursive: true })
 writeFileSync(SHA_FILE, text)
 console.log(
-  `승인: 기준 ${sorted.length}장(바뀜 · 새것 ${changed} · 빠짐 ${removed}) · 판 ${판.slice(0, 7)} · 회차 ${runs.length} → ${path.relative(process.cwd(), SHA_FILE)}`
+  `승인: 기준 ${sorted.length}장(바뀜 · 새것 ${changed} · 빠짐 ${removed}) · 판 ${판.slice(0, 7)} · 회차 ${runs.length} → ${relPath(process.cwd(), SHA_FILE)}`
 )

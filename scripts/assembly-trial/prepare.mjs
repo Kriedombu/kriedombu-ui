@@ -20,10 +20,11 @@ import {
 } from "node:fs"
 import path from "node:path"
 
+import { cmdArgs, extractTar } from "../../bin/platform.mjs"
 import { BASE, CONDITIONS, PATHS, REPO, byId } from "./conditions.mjs"
 
 const sh = (cmd, args, opts = {}) =>
-  spawnSync(cmd, args, { stdio: "inherit", ...opts }).status
+  spawnSync(...cmdArgs(cmd, args, { stdio: "inherit", ...opts })).status
 const must = (code, what) => {
   if (code !== 0) throw new Error(`${what} — 종료 코드 ${code}`)
 }
@@ -95,7 +96,7 @@ export function pack(id) {
   rmSync(path.join(PATHS.packs, id), { recursive: true, force: true })
   mkdirSync(path.join(PATHS.packs, id), { recursive: true })
   must(
-    sh("tar", ["-xzf", packFile(id), "-C", path.join(PATHS.packs, id)]),
+    extractTar(packFile(id), path.join(PATHS.packs, id), { gzip: true }).status,
     "tar -x(묶음 풀기)"
   )
   writeFileSync(

@@ -2,6 +2,7 @@
 // 환경: ENGINES=chromium,firefox,webkit · ONLY=button,field · PART=1/3(부품 몫) · TPART=1/3(시험 줄 몫) · GREP=정규식(시험 줄 이름) · REPEAT=n(고른 줄 n벌 — 부하 반복) · KUI_BASE=주소(기준 주소 매개변수 — 사본 · 묶음 · 빈 앱)
 import { readdirSync } from "node:fs"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 import { chromium, firefox, webkit } from "playwright"
 
 import { injectLate, launchOpts, tools } from "../tests/lib.mjs"
@@ -32,7 +33,7 @@ const files = ["tests/parts", "tests/screens"].flatMap((dir) =>
 )
 const suites = []
 for (const f of files) {
-  const mod = await import(f)
+  const mod = await import(pathToFileURL(f).href)
   for (const s of [mod.default].flat())
     if (!only || only.includes(s.slug)) suites.push(s)
 }

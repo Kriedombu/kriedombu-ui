@@ -33,6 +33,7 @@ import {
 import path from "node:path"
 
 import { PACK_DIR, REPO } from "./lib/source.mjs"
+import { cmdArgs, relPath } from "../bin/platform.mjs"
 
 const fails = []
 const fail = (m) => fails.push(m)
@@ -60,7 +61,7 @@ for (const f of walk(SRC_ROOT)) {
   ].some((m) => /Suspense/.test(m[1]))
   if (!hookDoc)
     fail(
-      `${path.relative(REPO, f)} — useSearchParams를 부르는데 제 Suspense 경계가 없다(훅이면 내보낸 훅 JSDoc에 Suspense를 적는다)`
+      `${relPath(REPO, f)} — useSearchParams를 부르는데 제 Suspense 경계가 없다(훅이면 내보낸 훅 JSDoc에 Suspense를 적는다)`
     )
 }
 
@@ -76,7 +77,7 @@ for (const f of walk(SRC_ROOT)) {
   poppers++
   if (!/\bpopstateNow\s*\(/.test(code))
     fail(
-      `${path.relative(REPO, f)} — Next 라우터 곁에서 popstate를 듣는데 popstateNow()를 보지 않는다(크로뮴은 붙은 순서 — 늦게 붙으면 경로 효과가 듣기보다 먼저 온다 · components/next/popstate.ts)`
+      `${relPath(REPO, f)} — Next 라우터 곁에서 popstate를 듣는데 popstateNow()를 보지 않는다(크로뮴은 붙은 순서 — 늦게 붙으면 경로 효과가 듣기보다 먼저 온다 · components/next/popstate.ts)`
     )
 }
 
@@ -229,9 +230,11 @@ export default nextConfig
   ))
     copyFileSync(path.join(PACK_DIR, f), path.join(APP, f))
   const inst = spawnSync(
-    "pnpm",
-    ["install", "--frozen-lockfile", "--offline", "--reporter=append-only"],
-    { cwd: APP, encoding: "utf8", maxBuffer: 1 << 26 }
+    ...cmdArgs(
+      "pnpm",
+      ["install", "--frozen-lockfile", "--offline", "--reporter=append-only"],
+      { cwd: APP, encoding: "utf8", maxBuffer: 1 << 26 }
+    )
   )
   if (inst.status !== 0) {
     process.stdout.write(inst.stdout ?? "")

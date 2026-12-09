@@ -16,6 +16,7 @@ import path from "node:path"
 import ts from "typescript"
 
 import { declarations, read, walk } from "./lib/css-walk.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const CSS_DIR = path.resolve(
@@ -23,7 +24,7 @@ const CSS_DIR = path.resolve(
   process.env.OUTER_MARGIN_CSS ?? "components/styles"
 )
 const TSX_DIR = path.resolve(root, process.env.OUTER_MARGIN_TSX ?? "components")
-const rel = (p) => path.relative(root, p).split(path.sep).join("/")
+const rel = (p) => relPath(root, p)
 
 // ── 부품 뿌리 클래스 ─────────────────────────────────────────
 const PICK = /^(domProps|rootDomProps)$/

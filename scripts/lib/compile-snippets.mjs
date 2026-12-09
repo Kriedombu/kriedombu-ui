@@ -9,6 +9,8 @@ import path from "node:path"
 
 import ts from "typescript"
 
+import { slash } from "../../bin/platform.mjs"
+
 const root = path.resolve(import.meta.dirname, "../..")
 
 /** 정의 안 한 이름 — 토막은 앞뒤 코드(데이터 · 상태 · 처리기)를 적지 않으므로 이 셋만 거른다 */
@@ -113,7 +115,8 @@ export function compileSnippets(snippets, { ignore = [] } = {}) {
       },
     }
     const program = ts.createProgram([...files, env], options)
-    const byFile = new Map(files.map((f, i) => [f, snippets[i]]))
+    // 컴파일러는 파일 이름을 「/」 표기로 돌려준다(Windows) — 열쇠도 같은 표기로
+    const byFile = new Map(files.map((f, i) => [slash(f), snippets[i]]))
     const errors = []
     const diags = [
       ...program.getOptionsDiagnostics(),
@@ -131,7 +134,7 @@ export function compileSnippets(snippets, { ignore = [] } = {}) {
       errors.push({
         where: s
           ? s.where
-          : (d.file?.fileName.replace(`${root}/`, "") ?? "설정"),
+          : (d.file?.fileName.replace(`${slash(root)}/`, "") ?? "설정"),
         code: d.code,
         line,
         text: ts.flattenDiagnosticMessageText(d.messageText, " "),

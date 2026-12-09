@@ -12,13 +12,13 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs"
 import http from "node:http"
 import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
+import { pathToFileURL } from "node:url"
 
 import { ESLint } from "eslint"
 
@@ -29,6 +29,7 @@ import {
   RUNTIME_DATE_PATHS,
 } from "../components/lint/rules.ts"
 import { appServer, checkDirs, inCheckDirs } from "../bin/check.mjs"
+import { linkDir } from "../bin/platform.mjs"
 import { measureFiles, readContract } from "./measure-assembly.mjs"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
@@ -877,7 +878,7 @@ function tmpApp(render, { withNext = false, lock } = {}) {
   )
   mkdirSync(path.join(dir, "app"))
   if (withNext)
-    symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"))
+    linkDir(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"))
   if (lock) {
     mkdirSync(path.join(dir, ".next/dev"), { recursive: true })
     writeFileSync(path.join(dir, ".next/dev/lock"), JSON.stringify(lock))
@@ -984,7 +985,7 @@ function fakeNextApp(render) {
   )
   writeFileSync(path.join(nm, "next/dist/bin/next"), FAKE_NEXT)
   for (const p of ["playwright", "playwright-core"])
-    symlinkSync(path.join(ROOT, "node_modules", p), path.join(nm, p))
+    linkDir(path.join(ROOT, "node_modules", p), path.join(nm, p))
   // 검토 모드에서만 로그인하는 앱의 준비 모듈 흉내(어드민 scripts/render-login.mjs)
   writeFileSync(
     path.join(dir, "login.mjs"),
@@ -1118,7 +1119,9 @@ test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 
     path.join(ROOT, "components/lint/claude-settings.json"),
     "utf8"
   ).trimEnd()
-  const { INSTALL } = await import(path.join(ROOT, "app/(kui)/guide/data.ts"))
+  const { INSTALL } = await import(
+    pathToFileURL(path.join(ROOT, "app/(kui)/guide/data.ts")).href
+  )
   assert.equal(INSTALL.find((c) => c.id === "hooks")?.code, file)
   const hooks = JSON.parse(file).hooks
   assert.deepEqual(Object.keys(hooks), ["PostToolUse", "Stop"])

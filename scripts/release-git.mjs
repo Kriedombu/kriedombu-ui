@@ -13,16 +13,19 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { cmdArgs, extractTar, relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const push = process.argv.includes("--push")
 const sh = (cmd, args, o = {}) =>
-  execFileSync(cmd, args, {
-    cwd: root,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-    ...o,
-  }).trim()
+  execFileSync(
+    ...cmdArgs(cmd, args, {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      ...o,
+    })
+  ).trim()
 const git = (args, o) => sh("git", args, o)
 const die = (m) => {
   console.error(`판 내기 실패 — ${m}`)
@@ -66,12 +69,13 @@ try {
   sh("pnpm", ["pack", "--pack-destination", tmp], { stdio: "pipe" })
   const tgz = fs.readdirSync(tmp).find((f) => f.endsWith(".tgz"))
   if (!tgz) die("묶음 tgz가 없다")
-  sh("tar", ["-xzf", path.join(tmp, tgz), "-C", tmp])
+  const untar = extractTar(path.join(tmp, tgz), tmp, { gzip: true })
+  if (untar.status !== 0) die(`묶음을 풀지 못했다 — ${untar.stderr}`)
   const pack = path.join(tmp, "package")
   const walk = (d) =>
     fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
       const p = path.join(d, e.name)
-      return e.isDirectory() ? walk(p) : [path.relative(pack, p)]
+      return e.isDirectory() ? walk(p) : [relPath(pack, p)]
     })
   const files = walk(pack).sort()
 

@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, rmSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
+import { cmdArgs, extractTar } from "../bin/platform.mjs"
 import { REPO, SHA_FILE } from "./lib/visual.mjs"
 import { readShaList } from "./lib/visual-shots.mjs"
 
@@ -30,7 +31,9 @@ if (dir === REPO || dir.startsWith(REPO + path.sep)) {
 }
 const run = (cmd, args, opts = {}) => {
   console.log(`$ ${cmd} ${args.join(" ")}`)
-  const r = spawnSync(cmd, args, { cwd: dir, stdio: "inherit", ...opts })
+  const r = spawnSync(
+    ...cmdArgs(cmd, args, { cwd: dir, stdio: "inherit", ...opts })
+  )
   return r.status ?? 1
 }
 if (!existsSync(path.join(dir, "package.json"))) {
@@ -39,7 +42,7 @@ if (!existsSync(path.join(dir, "package.json"))) {
     cwd: REPO,
     maxBuffer: 1 << 30,
   })
-  const x = spawnSync("tar", ["-x", "-C", dir], { input: tar })
+  const x = extractTar(null, dir, { input: tar })
   if (x.status) {
     console.error(`판 ${list.판.slice(0, 7)}을 풀지 못했다`)
     process.exit(1)

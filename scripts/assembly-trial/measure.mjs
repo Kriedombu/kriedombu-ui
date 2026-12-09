@@ -20,7 +20,6 @@ import {
   readdirSync,
   rmSync,
   statSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs"
 import { createRequire } from "node:module"
@@ -31,6 +30,7 @@ import { pathToFileURL } from "node:url"
 import { closeWithin, runUnit, unitLimit } from "../lib/line-timeout.mjs"
 import { measure as measureStatic } from "../measure-assembly.mjs"
 import { INSTRUMENT, PATHS, REPO, TASK_ROUTES } from "./conditions.mjs"
+import { cmdArgs, killTree, linkDir } from "../../bin/platform.mjs"
 
 const ENV = { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }
 const instrumentApp = () => path.join(PATHS.apps, INSTRUMENT)
@@ -220,13 +220,7 @@ export async function render(
     ],
     { cwd: app, env: ENV, detached: true, stdio: "ignore" }
   )
-  const stop = () => {
-    try {
-      process.kill(-server.pid, "SIGTERM")
-    } catch {
-      // 이미 끝남
-    }
-  }
+  const stop = () => killTree(server.pid)
   const base = `http://127.0.0.1:${port}`
   const out = { port, routes: [] }
   try {
@@ -493,11 +487,13 @@ function gitChanges(app) {
 
 function ensureInstalled(app) {
   if (existsSync(path.join(app, "node_modules/.modules.yaml"))) return 0
-  return spawnSync("pnpm", ["install", "--frozen-lockfile", "--offline"], {
-    cwd: app,
-    env: ENV,
-    stdio: "inherit",
-  }).status
+  return spawnSync(
+    ...cmdArgs("pnpm", ["install", "--frozen-lockfile", "--offline"], {
+      cwd: app,
+      env: ENV,
+      stdio: "inherit",
+    })
+  ).status
 }
 
 /** 한 회(또는 앱 폴더 하나) 재기 */
@@ -559,7 +555,7 @@ export function copyBlankApp(cond, group, name) {
   const groupDir = path.join(path.dirname(PATHS.packs), group)
   mkdirSync(groupDir, { recursive: true })
   const link = path.join(groupDir, "packs")
-  if (!existsSync(link)) symlinkSync(PATHS.packs, link)
+  if (!existsSync(link)) linkDir(PATHS.packs, link)
   const app = path.join(groupDir, name, "app")
   rmSync(path.dirname(app), { recursive: true, force: true })
   mkdirSync(app, { recursive: true })

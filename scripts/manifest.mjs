@@ -45,6 +45,7 @@ import {
 import { compileSnippets } from "./lib/compile-snippets.mjs"
 import { lintSnippet } from "./lib/lint-snippets.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
+import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const CHECK = process.argv.includes("--check")
@@ -537,7 +538,7 @@ const FRAG_FILES = [
   ...["app/layout.tsx", "app/providers.tsx", "app/not-found.tsx"]
     .map((f) => path.join(root, f))
     .filter(existsSync),
-].map((f) => path.relative(root, f))
+].map((f) => relPath(root, f))
 const fragLabel = (f) =>
   f.startsWith("golden/")
     ? `황금 페이지 ${path.basename(f, ".tsx")}`
@@ -808,18 +809,18 @@ if (CHECK) {
   for (const [rel, v] of files) {
     const p = path.join(OUT, rel)
     if (!existsSync(p))
-      fail(`매니페스트가 없다 — ${path.relative(root, p)}(pnpm manifest)`)
+      fail(`매니페스트가 없다 — ${relPath(root, p)}(pnpm manifest)`)
     else if (readFileSync(p, "utf8") !== text(v))
       fail(
-        `매니페스트가 다시 만든 것과 다르다 — ${path.relative(root, p)}(손으로 고쳤거나 원료가 바뀜 — pnpm manifest)`
+        `매니페스트가 다시 만든 것과 다르다 — ${relPath(root, p)}(손으로 고쳤거나 원료가 바뀜 — pnpm manifest)`
       )
   }
   for (const f of walk(path.join(OUT, "components")).map((f) =>
-    path.relative(OUT, f)
+    relPath(OUT, f)
   ))
     if (!files.has(f))
       fail(
-        `계약에 없는 부품의 매니페스트 — ${path.relative(root, path.join(OUT, f))}`
+        `계약에 없는 부품의 매니페스트 — ${relPath(root, path.join(OUT, f))}`
       )
 } else {
   rmSync(path.join(OUT, "components"), { recursive: true, force: true })
@@ -829,7 +830,7 @@ if (CHECK) {
 
 // ── 앱 AGENTS.md 샘플 — 경로가 묶음 자리(dist · bin · README)에 있고 README가 가리킨다 ──
 if (!existsSync(AGENTS))
-  fail(`앱 AGENTS.md 샘플이 없다 — ${path.relative(root, AGENTS)}`)
+  fail(`앱 AGENTS.md 샘플이 없다 — ${relPath(root, AGENTS)}`)
 else {
   const md = readFileSync(AGENTS, "utf8")
   const paths = [...md.matchAll(/node_modules\/kriedombu-ui\/([^\s`)]+)/g)].map(
@@ -890,5 +891,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 부품 ${comps.length}(계약 부품 모두 · 틀 ${FRAMES.length + PAGES.length}) · 코드 토막 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 조립 린트 위반 ${linted.size}) · 조립 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 무리 ${Object.keys(GROUPS).length} · 황금 페이지 ${goldenSlugs.length} · ${path.relative(root, OUT)}`
+  `매니페스트 ${CHECK ? "검사 통과" : "만듦"} — 부품 ${comps.length}(계약 부품 모두 · 틀 ${FRAMES.length + PAGES.length}) · 코드 토막 ${stories}(후보 ${all.length} — 컴파일 실패 ${bad.size} · 조립 린트 위반 ${linted.size}) · 조립 필드 ${Object.keys(ASSEMBLY_FIELDS).length} · 무리 ${Object.keys(GROUPS).length} · 황금 페이지 ${goldenSlugs.length} · ${relPath(root, OUT)}`
 )

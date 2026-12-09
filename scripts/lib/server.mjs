@@ -11,6 +11,7 @@ import { spawn } from "node:child_process"
 import net from "node:net"
 import os from "node:os"
 
+import { cmdArgs, killTree } from "../../bin/platform.mjs"
 import { SOURCE, appDir } from "./source.mjs"
 
 function freePort() {
@@ -55,13 +56,15 @@ export async function startServer(envName, { dev = false } = {}) {
   }
   const port = fixed ?? (await freePort())
   const child = spawn(
-    "pnpm",
-    ["exec", "next", dev ? "dev" : "start", "-p", String(port)],
-    {
-      cwd: appDir(),
-      stdio: "ignore",
-      detached: true,
-    }
+    ...cmdArgs(
+      "pnpm",
+      ["exec", "next", dev ? "dev" : "start", "-p", String(port)],
+      {
+        cwd: appDir(),
+        stdio: "ignore",
+        detached: true,
+      }
+    )
   )
   const onExit = () => {
     try {
@@ -105,9 +108,5 @@ export async function startServer(envName, { dev = false } = {}) {
 }
 
 export function stopServer(child) {
-  try {
-    process.kill(-child.pid, "SIGTERM")
-  } catch (e) {
-    if (e.code !== "ESRCH") throw e
-  }
+  killTree(child.pid)
 }
