@@ -14,7 +14,7 @@
 - **`ComboBox`는 초점만으로 목록을 열지 않습니다(결정 182).** Tab으로 들어오면 닫힌 채이고 ↓ · Alt+↓로 엽니다. 칸을 누르면 모든 보기가 열립니다. 초점에 열린 목록이 바깥을 감춰 낭독기가 칸에 갇히던 것을 고쳤습니다.
 - **읽기 전용 `ComboBox`는 입력 칸 대신 이름표와 값 글로 그립니다(결정 182).** 낭독기가 readonly 콤보를 「편집 가능」으로 읽었습니다. `name`을 주면 값은 숨은 입력으로 폼에 나갑니다. 그림이 바뀝니다.
 - `RadioGroup` · `ChoiceCard`(하나) · `SegmentedControl` · `DateField` · `DateRange` · `TimeField`의 읽기 전용은 이름 끝에 「읽기 전용」을 감춘 글로 붙입니다(결정 184 — NVDA가 이 역할들의 읽기 전용을 말하지 않음). 그림은 그대로입니다.
-- 같은 말을 두 번 읽지 않고, 그림 · 기호만이던 정보를 말로 냅니다(C). 빈 값 「—」는 `EmptyValue`(「값 없음」)로 읽습니다. `Meter` · `ProgressBar`는 역할 · 값 · 이름을 막대에 둡니다. 알림 종류 · 줄 안 수 배지(「n개」)는 감춘 글로 읽고, 주소 검색 칸은 `aria-haspopup="dialog"`를 답니다.
+- 같은 말을 두 번 읽지 않고, 그림 · 기호만이던 정보를 말로 냅니다(C). 빈 값 「—」는 `EmptyValue`(「값 없음」)로 읽습니다. `Meter` · `ProgressBar`는 역할 · 값 · 이름을 막대에 둡니다. 알림 종류(제목 맨 앞 — `ErrorSummary` · `CommandResult` 묶음 이름도 「오류 …」 · 「성공 …」로 시작) · 줄 안 수 배지(「n개」)는 감춘 글로 읽고, 주소 검색 칸은 `aria-haspopup="dialog"`를 답니다.
 - 화면 글(`copy`)에 키를 더합니다(빼거나 바꾼 키는 없습니다): `select.invalid` · `filter.on` · `filter.off` · `table.selectColumn` · `file.retryOne` · `alert.kind` · `nav.skip`.
 
 옮기는 법 — 판을 구역 랜드마크로 쓰던 곳:

@@ -28,7 +28,7 @@ export default [
           await submit(t)
           t.eq(await active(t), "summary", "초점")
           t.eq(
-            await t.$(`${SUM} .kui-alert-title`).textContent(),
+            await t.$(`${SUM} .kui-alert-title-text`).textContent(),
             "입력을 확인해 주십시오 (4)",
             "제목"
           )
@@ -63,14 +63,18 @@ export default [
         t.eq(await t.$(SUM).getAttribute("role"), "group", "group")
         t.eq(await t.$(SUM).getAttribute("tabindex"), "-1", "tabindex")
         t.eq(
-          await t
-            .$(SUM)
-            .evaluate(
-              (el) =>
-                document.getElementById(el.getAttribute("aria-labelledby"))
-                  ?.textContent
-            ),
-          "입력을 확인해 주십시오 (4)",
+          await t.$(SUM).evaluate((el) => {
+            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3 · 띄움은 감춘 글 앞뒤 공백)
+            const h = document.getElementById(
+              el.getAttribute("aria-labelledby")
+            )
+            return [
+              h?.querySelector(":scope > .kui-sr-only:first-child")
+                ?.textContent,
+              h?.querySelector(".kui-alert-title-text")?.textContent,
+            ]
+          }),
+          ["오류", "입력을 확인해 주십시오 (4)"],
           "이름"
         )
         t.eq(
@@ -175,7 +179,7 @@ export default [
         await t.type("박스")
         t.eq((await links(t)).length, 3, "한 줄 줄어듦")
         t.eq(
-          await t.$(`${SUM} .kui-alert-title`).textContent(),
+          await t.$(`${SUM} .kui-alert-title-text`).textContent(),
           "입력을 확인해 주십시오 (3)",
           "제목 (3)"
         )
@@ -217,7 +221,9 @@ export default [
         )
         for (const n of [1, 99, 100]) {
           t.eq(
-            await t.$(`[data-testid="n-${n}"] .kui-alert-title`).textContent(),
+            await t
+              .$(`[data-testid="n-${n}"] .kui-alert-title-text`)
+              .textContent(),
             `입력을 확인해 주십시오 (${n})`,
             `제목 ${n}`
           )
@@ -231,7 +237,7 @@ export default [
       "onGo — 한 번 · 앱의 글 · 없으면 href의 요소로": async (t) => {
         await t.open()
         t.eq(
-          await t.$('[data-testid="go"] .kui-alert-title').textContent(),
+          await t.$('[data-testid="go"] .kui-alert-title-text').textContent(),
           "담당자 정보를 확인해 주십시오",
           "앱의 제목"
         )

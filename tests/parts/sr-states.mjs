@@ -261,19 +261,28 @@ export default [
   {
     slug: "alert",
     tests: {
-      "C13 알림은 종류를 말한다 — 그림만으로 알리지 않게(결정 174 C13)": async (
-        t
-      ) => {
-        await t.open()
-        const kinds = await t.page
-          .locator(".kui-alert-icon .kui-sr-only")
-          .evaluateAll((a) => a.map((e) => e.textContent))
-        t.ok(kinds.length > 0, "종류 글 있음")
-        t.ok(
-          kinds.every((k) => ["정보", "성공", "주의", "오류"].includes(k)),
-          `종류 ${JSON.stringify([...new Set(kinds)])}`
-        )
-      },
+      "C13 · N3 알림은 종류를 제목 맨 앞에서 말한다 — 그림만으로 알리지 않게 · 아이콘 칸에 두면 앞 알림에 붙어 읽힘(결정 174 C13 · 182 N3)":
+        async (t) => {
+          await t.open()
+          t.eq(
+            await t.page.locator(".kui-alert-icon .kui-sr-only").count(),
+            0,
+            "아이콘 칸에 종류 글 없음"
+          )
+          const kinds = await t.page
+            .locator(".kui-alert-title > .kui-sr-only:first-child")
+            .evaluateAll((a) => a.map((e) => e.textContent))
+          t.eq(
+            kinds.length,
+            await t.page.locator(".kui-alert-title").count(),
+            "제목마다 맨 앞에 종류 글"
+          )
+          t.ok(kinds.length > 0, "종류 글 있음")
+          t.ok(
+            kinds.every((k) => ["정보", "성공", "주의", "오류"].includes(k)),
+            `종류 ${JSON.stringify([...new Set(kinds)])}`
+          )
+        },
     },
   },
   {

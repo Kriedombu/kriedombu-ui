@@ -57,8 +57,6 @@ export function AlertFrame({
       >
         <HeroAlert.Indicator className="kui-alert-icon">
           <StatusIcon kind={tone} size={16} />
-          {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 밖이라 제목을 이름으로 쓰는 묶음은 그대로 */}
-          <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
         </HeroAlert.Indicator>
         <HeroAlert.Content className="kui-alert-content">
           <HeroAlert.Title
@@ -66,7 +64,10 @@ export function AlertFrame({
             className="kui-alert-title"
             render={titleAs ? (p) => <h2 {...p} /> : undefined}
           >
-            {title}
+            {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 맨 앞 — 아이콘 칸(따로 선 블록)에 두면 NVDA가
+                앞 알림 끝 줄에 붙여 읽었다(결정 182 N3 · 3차 alert 「…입니다. 성공」) */}
+            <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
+            <span className="kui-alert-title-text">{title}</span>
           </HeroAlert.Title>
           {description && (
             <HeroAlert.Description

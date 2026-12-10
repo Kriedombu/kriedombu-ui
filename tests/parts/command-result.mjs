@@ -3,7 +3,7 @@ import { axe } from "../axe.mjs"
 import { SZ, WAIT_MS } from "../lib.mjs"
 
 const text = (t, s = "slot") =>
-  t.$(`[data-testid="${s}"] .kui-alert-title`).textContent()
+  t.$(`[data-testid="${s}"] .kui-alert-title-text`).textContent()
 const active = (t) =>
   t.page.evaluate(
     () =>
@@ -98,14 +98,19 @@ export default [
         t.eq(await active(t), "slot", "자리")
         t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "초점으로만")
         t.eq(
-          await t
-            .$("@slot")
-            .evaluate((el) => [
+          await t.$("@slot").evaluate((el) => {
+            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3)
+            const h = document.getElementById(
+              el.getAttribute("aria-labelledby")
+            )
+            return [
               el.getAttribute("role"),
-              document.getElementById(el.getAttribute("aria-labelledby"))
+              h?.querySelector(":scope > .kui-sr-only:first-child")
                 ?.textContent,
-            ]),
-          ["group", "OR-1 주문을 취소했습니다"],
+              h?.querySelector(".kui-alert-title-text")?.textContent,
+            ]
+          }),
+          ["group", "성공", "OR-1 주문을 취소했습니다"],
           "이름"
         )
         t.eq(await t.css("@slot", "outline-width"), "2px", "고리")
@@ -186,7 +191,7 @@ export default [
         t.eq(await t.$("@tries").textContent(), "1", "한 번")
         await t.tick(1300)
         await t.page
-          .locator('[data-testid="slot"] .kui-alert-title', {
+          .locator('[data-testid="slot"] .kui-alert-title-text', {
             hasText: "다시 처리했습니다",
           })
           .waitFor({ timeout: WAIT_MS })
