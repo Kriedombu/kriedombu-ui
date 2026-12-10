@@ -60,7 +60,7 @@ export default {
           t.ok(await same(t), "떠나기는 앱 이동")
         }
       },
-    "UC-100-10 고스트 클릭 — 누르면 사라지는 단추의 둘째 누름은 아래 단추에 닿지 않음 · 500ms 뒤 누름은 지나감 · 같은 단추 두 번은 둘 다(결정 186)":
+    "UC-100-10 고스트 클릭 — 누르면 사라지는 단추의 둘째 누름은 아래 단추에 닿지 않음 · 500ms 뒤 누름은 지나감 · 운영 체제가 따로 본 누름(클릭 수 1)은 사이가 0이어도 지나감 · 같은 단추 두 번은 둘 다(결정 186)":
       async (t) => {
         // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 견본을 바꾸지 않고 날 단추 둘을 겹쳐 놓고 잰다.
         // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 두 누름 사이가 늘어도 같은 연속 클릭으로 갈린다(옛 꼴 아래 1번)
@@ -106,6 +106,21 @@ export default {
         await t.tick(600)
         await press(60, 1)
         t.eq((await got()).under, 1, "500ms 뒤 누름은 지나감")
+        // 같은 연속 클릭인가는 운영 체제의 클릭 수로 가른다 — 클릭 수 1이면 쥔 시계로 사이가 0이어도 따로 누른 한 번(옛 꼴 아래 1번)
+        await t.tick(600)
+        await t.page.evaluate(() => {
+          const top = document.createElement("button")
+          top.id = "ghost-top"
+          top.textContent = "ghost-top"
+          top.style.cssText =
+            "position:fixed;left:40px;top:40px;width:120px;height:40px;z-index:99"
+          top.addEventListener("click", () => top.remove())
+          document.body.append(top)
+        })
+        await press(60, 1)
+        t.eq(await t.page.locator("#ghost-top").count(), 0, "다시 지움")
+        await press(60, 1)
+        t.eq((await got()).under, 2, "클릭 수 1은 지나감")
         await t.tick(600)
         await t.dbl(t.page.locator("#ghost-same"))
         t.eq((await got()).same, 2, "같은 단추 두 번은 둘 다")
