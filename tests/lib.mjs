@@ -605,6 +605,34 @@ export async function openReady(
  * (meter 「처음 그림은 0에서 차오르는 중」 — 차오름 60초)이 30초 상한에 걸렸다(스팀덱 firefox · webkit 2026-12-06 · check:test-waits ㉔).
  * 폭 바꾸기(setViewport · guardPage)는 모두 센다. 근거: MDN Element.getAnimations · Animation.playState
  */
+/**
+ * 쥔 시계를 ms 옮기고, 그 사이 돈 타이머가 건 다시 그림이 끝날 때까지 — 가짜 시계를 옮기는 곳은 이것 하나(t.tick · 판정 표 「시계」 · check:test-waits ㉘).
+ * 타이머 콜백의 상태 바뀜은 React 스케줄러가 MessageChannel 일감으로 그린다 — 이 일감은 가짜 시계 밖이라 runFor가 돌아올 때 아직 그려지지 않았을 수 있다.
+ * 옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 — +301에 「」 17/20 · 실제 0.5초 뒤 13/13 「감」 2026-12-10).
+ * 그래서 내 MessageChannel 일감(React 일감 뒤 — 같은 줄은 건 차례대로) → 진짜 그림 틀 → 다시 일감(그림 뒤 효과가 건 일감)을 돈다. 시각을 세지 않는다
+ * 근거: Playwright Clock(https://playwright.dev/docs/clock) · HTML 일감 차례(https://html.spec.whatwg.org/multipage/web-messaging.html#message-ports)
+ */
+export async function clockRun(page, ms) {
+  await page.clock.runFor(ms)
+  await page.evaluate(renderFlushedInPage)
+}
+/** 브라우저 안 — MessageChannel 일감 · 진짜 그림 틀 · 일감(쥔 시계의 requestAnimationFrame은 멈춰 있어 원래 것을 쓴다) */
+export function renderFlushedInPage() {
+  const B = globalThis.__pwClock?.builtins
+  const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
+  const task = () =>
+    new Promise((r) => {
+      const c = new MessageChannel()
+      c.port1.onmessage = () => {
+        c.port1.close()
+        r()
+      }
+      c.port2.postMessage(null)
+    })
+  return task()
+    .then(() => new Promise((r) => raf(() => r())))
+    .then(task)
+}
 export function sizeSettledInPage(o) {
   const B = globalThis.__pwClock?.builtins
   const raf = B?.requestAnimationFrame ?? requestAnimationFrame.bind(window)
@@ -1135,7 +1163,7 @@ export function tools({ page, engine, base, slug, path }) {
       await page.clock.pauseAt(new Date(Date.parse(time) + 3_600_000))
     },
     /** 쥔 시계를 ms만큼 옮긴다(그 사이 타이머가 차례로 돈다 — page.clock.runFor) */
-    tick: (ms) => page.clock.runFor(ms),
+    tick: (ms) => clockRun(page, ms),
     /** 알림 막대 시계를 쥔다(holdToastsInPage) — 연 뒤 · 띄우기 전에 */
     holdToasts: () => page.evaluate(holdToastsInPage, TOAST_TIMER),
     /** 쥔 알림 막대를 ms 옮긴다(tickToastsInPage) — 닫힘(onfinish 뒤 setTimeout 0 · 나가는 움직임)은 조건으로 기다린다 */

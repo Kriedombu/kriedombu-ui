@@ -18,7 +18,13 @@ import {
   Star,
   Trash2,
 } from "lucide-react"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 
 import { useLeaveGuard } from "../behavior/leave-guard-store.ts"
 import { Button } from "../button/Button.tsx"
@@ -230,21 +236,32 @@ export function PhotoManager({
     (key: string, action: Action) => (el: HTMLButtonElement | null) => {
       buttons.current.set(`${key}:${action}`, el)
     }
-  /** 같은 사진의 같은 단추 → 없으면 옆(아래로 · 위로 · 변경) → 제목 */
-  const focusLater = (key: string, action: Action) =>
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const order: Action[] =
-          action === "down"
-            ? [action, "up", "replace"]
-            : [action, "down", "up", "replace"]
-        for (const a of order) {
-          const el = buttons.current.get(`${key}:${a}`)
-          if (el?.isConnected) return el.focus()
-        }
-        titleRef.current?.focus()
-      })
-    )
+  /**
+   * 같은 사진의 같은 단추 → 없으면 옆(아래로 · 위로 · 변경) → 제목. 바뀐 목록을 그린 뒤(레이아웃 효과)에 준다 —
+   * 그림 틀 두 번 뒤에 주면 느린 엔진에서 아직 옛 목록이라, 옮긴 사진의 옛 「위로」(곧 사라짐)나 새 사진 키가 없어 제목에 갔다
+   * (스팀덱 Windows WebKit UC-92-03 · 06 초점이 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 빨강 2026-12-10).
+   * 요청은 목록 바꿈(apply)과 같은 일괄 그림에 들어간다(React 자동 일괄 — 같은 일감 안의 상태 바꿈)
+   */
+  const focusWant = useRef<{ key: string; action: Action } | null>(null)
+  const [focusAsk, setFocusAsk] = useState(0)
+  const focusLater = (key: string, action: Action) => {
+    focusWant.current = { key, action }
+    setFocusAsk((n) => n + 1)
+  }
+  useLayoutEffect(() => {
+    const want = focusWant.current
+    if (!want) return
+    focusWant.current = null
+    const order: Action[] =
+      want.action === "down"
+        ? [want.action, "up", "replace"]
+        : [want.action, "down", "up", "replace"]
+    for (const a of order) {
+      const el = buttons.current.get(`${want.key}:${a}`)
+      if (el?.isConnected) return el.focus()
+    }
+    titleRef.current?.focus()
+  }, [focusAsk])
 
   const begin = () => {
     if (busyRef.current) {

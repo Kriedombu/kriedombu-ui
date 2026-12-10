@@ -98,6 +98,10 @@
 //      (다) countRsc의 .n을 고정 쉼(t.wait · waitForTimeout) 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(rsc.settled · pressWhilePending).
 //      근거: Playwright Clock(https://playwright.dev/docs/clock — pauseAt 뒤에는 runFor · fastForward 전에 타이머가 돌지 않음) ·
 //      Playwright Route(https://playwright.dev/docs/api/class-route — 처리기가 기다린 뒤 route.continue()) · 판정 표 「시계무관: 까닭」(tests/judgement.mjs)과 같은 표시
+//   ㉘ (날 시계 옮김 — 그림 앞 읽기) tests/lib.mjs 밖에서 .clock.runFor( · .clock.fastForward( · .clock.runAllTimers( · .clock.runToLast(를 부르면 빨강.
+//      가짜 시계를 옮기면 타이머 콜백은 돌지만, 그 상태 바뀜을 React가 그리는 일감(MessageChannel)은 시계 밖이라 옮김이 돌아올 때 아직 그려지지 않았을 수 있다 —
+//      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 꼴 4/5 빨강 2026-12-10).
+//      옮김은 t.tick · clockRun(tests/lib.mjs — runFor 뒤 다시 그림 끝까지)으로만. 근거: Playwright Clock(https://playwright.dev/docs/clock)
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -1025,6 +1029,21 @@ for (const file of files) {
   })
 }
 
+// ㉘ 날 시계 옮김 — tests/lib.mjs 밖의 .clock.runFor( · fastForward( · runAllTimers( · runToLast((머리글 ㉘)
+let rawClockRuns = 0
+for (const file of files) {
+  if (path.resolve(file) === LIB) continue
+  const lines = readFileSync(file, "utf8").split("\n")
+  lines.forEach((l, i) => {
+    if (!/\.clock\.(runFor|fastForward|runAllTimers|runToLast)\(/.test(l))
+      return
+    rawClockRuns++
+    bad.push(
+      `${relPath(process.cwd(), file)}:${i + 1} ㉘ 날 시계 옮김 — 옮긴 타이머가 건 다시 그림(MessageChannel)은 시계 밖이라 바로 뒤 읽기가 앞 그림을 읽는다(t.tick · clockRun으로)`
+    )
+  })
+}
+
 // ⑭ 날 치기 — tests/lib.mjs 밖에서 .keyboard.type( · .pressSequentially(를 부르면 빨강. 치기는 t.type · typeInto로만 —
 //    둘은 치기 전에 focusSettled(브라우저 안에서 setTimeout 0 → rAF → rAF)를 기다려, 앱이 미룬 초점 이동(focusFirstError · refocus ·
 //    Alert · segment-field)이 치는 도중에 끼어들지 않게 한다. 키는 그때 초점 있는 요소로 간다 — 치기 전에 초점이 자리 잡아야 한다
@@ -1388,5 +1407,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 까닭 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 까닭 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ㉘ 날 시계 옮김 ${rawClockRuns}(t.tick · clockRun만) · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

@@ -1237,11 +1237,11 @@ const sw = {
         await t.$(row("fail")).click()
         await t.$(row("fail")).click()
         t.ok(!(await on(t, input("fail"))), "두 번째 누름은 바로 꺼짐")
-        await t.page.clock.runFor(1000)
+        await t.tick(1000)
         t.ok(!(await on(t, input("fail"))), "되돌림 뒤 저장된 값")
         await t.$(row("fail")).click()
         t.ok(await on(t, input("fail")), "다시 누르면 바로 켜짐")
-        await t.page.clock.runFor(1000)
+        await t.tick(1000)
         t.ok(!(await on(t, input("fail"))), "한 번 되돌아감")
       },
     "UC-34-05 응답 전 다시 눌러도 나가지 않음 · 흐리지 않음 · 초점 그대로":

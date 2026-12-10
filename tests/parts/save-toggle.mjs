@@ -166,11 +166,11 @@ export default {
         await t.$(btn("fails")).click()
         await t.$(btn("fails")).click()
         t.eq(await pressed(t, "fails"), "false", "두 번째 누름은 바로 꺼짐")
-        await t.page.clock.runFor(1000)
+        await t.tick(1000)
         t.eq(await pressed(t, "fails"), "false", "되돌림 뒤 저장된 값")
         await t.$(btn("fails")).click()
         t.eq(await pressed(t, "fails"), "true", "다시 누르면 바로 켜짐")
-        await t.page.clock.runFor(1000)
+        await t.tick(1000)
         t.eq(await pressed(t, "fails"), "false", "한 번 되돌아감")
       },
     "절 머리의 설명 — 조절됨 · 긴 대상이 무엇을 보이는지": async (t) => {

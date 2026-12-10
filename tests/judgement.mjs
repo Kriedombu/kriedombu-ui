@@ -19,6 +19,7 @@ import { isDeepStrictEqual } from "node:util"
 import {
   Fail,
   WAIT_MS,
+  clockRun,
   focusSettled,
   hydratedPage,
   pressTwice,
@@ -231,7 +232,7 @@ async function act(t, step) {
   if ("창값" in step)
     return page.evaluate((o) => Object.assign(window, o), step.창값)
   if ("멈춤" in step) return page.clock.pauseAt(new Date(step.멈춤))
-  if ("시계" in step) return page.clock.runFor(step.시계)
+  if ("시계" in step) return clockRun(page, step.시계)
   if ("시각" in step) return page.clock.setFixedTime(new Date(step.시각))
   if ("막대쥠" in step) return t.holdToasts()
   if ("막대" in step) return t.toastTick(step.막대)

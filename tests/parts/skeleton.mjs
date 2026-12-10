@@ -8,7 +8,7 @@ const RETRY = '[data-testid="fail"] [data-error-retry]'
 /** 한 번 누르고 처리(0.8초)가 끝날 때까지 시계를 옮긴다 — 끝난 뒤 돌던 화살표가 바퀴를 마칠 때(진짜 시간의 CSS 움직임)까지 기다린다(W2 D2 71) */
 const retryOnce = async (t) => {
   await t.$(RETRY).click()
-  await t.page.clock.runFor(1000)
+  await t.tick(1000)
   await t.page.locator(`${RETRY}:not([data-pending="true"])`).waitFor()
 }
 /** 누른 동안의 단추 — 글 · 화살표 · 가운데 도는 표시 · 화살표의 각을 그림 틀마다 적는다(처리 중이 풀리면 멈춤) */
@@ -90,16 +90,16 @@ export default [
           )
           t.eq((await t.rect(RETRY)).w, w, "쉬는 동안 폭")
           await t.$(RETRY).click({ force: true })
-          await t.page.clock.runFor(500)
+          await t.tick(500)
           t.eq(await t.$("@tries").textContent(), "3", "쉬는 동안 누름 0")
-          await t.page.clock.runFor(2000)
+          await t.tick(2000)
           t.eq(await t.$(RETRY).getAttribute("aria-disabled"), null, "쉼 끝")
           t.ok(/다시 시도/.test(await t.$(RETRY).innerText()), "글 되돌아감")
           await retryOnce(t)
           t.eq(await t.$("@tries").textContent(), "4", "네 번째")
           t.ok(/4초 뒤/.test(await t.$(RETRY).innerText()), "쉼 4초")
           // 쉰 뒤 30초가 지나면 처음부터 센다
-          await t.page.clock.runFor(4500 + 31000)
+          await t.tick(4500 + 31000)
           await retryOnce(t)
           t.eq(
             await t.$(RETRY).getAttribute("aria-disabled"),
