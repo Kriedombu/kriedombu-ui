@@ -102,8 +102,8 @@ export default [
             )
             t.eq(
               await root.locator(".kui-field-label .kui-sr-only").textContent(),
-              "읽기 전용",
-              `${id} 이름표 뒤 읽는 글`
+              id === "ro" ? "읽기 전용" : "읽기 전용 입력 오류",
+              `${id} 이름표 뒤 읽는 글(오류는 「입력 오류」도)`
             )
             t.eq(
               await root.locator(".kui-combo-value").innerText(),

@@ -140,7 +140,10 @@ export function ComboBox({
   // 입력도 편집 가능으로 넘기고 NVDA는 콤보상자의 읽기 전용을 버림 — aria-readonly도 효과 없음). 폼 값은 숨은 입력
   if (f.isReadOnly) {
     const { "aria-label": aria, ...rest } = f.rest as Record<string, unknown>
-    const said = copy.select.readOnly
+    // 오류도 이름에 — 입력 칸이 없어 aria-invalid를 걸 곳이 없다(고르기 결정 174 B1과 같은 꼴 · NVDA 4차 「입력 오류」 빠짐)
+    const said = [copy.select.readOnly, f.isInvalid && copy.select.invalid]
+      .filter(Boolean)
+      .join(" ")
     return (
       <div
         {...domProps(rest, "combo-box")}
