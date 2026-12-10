@@ -1,6 +1,6 @@
 // 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 시험 줄과 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
-import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage } from "../lib.mjs"
+import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage, srText } from "../lib.mjs"
 
 const DENS = [
   ["compact", 32],
@@ -597,9 +597,7 @@ const filterChips = {
       await t.$(x("state")).click()
       t.eq(await said(t, "state"), "결과 31건", "읽히는 글")
       t.eq(
-        (
-          await t.$('[data-testid="state"] .kui-chips-result').innerText()
-        ).trim(),
+        await t.$('[data-testid="state"] .kui-chips-result').evaluate(srText),
         "결과 31건 / 전체 312건",
         "보이는 글"
       )

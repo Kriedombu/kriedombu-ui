@@ -1,6 +1,6 @@
 // 79 Stepper — 명세 60의 시험 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
-import { WAIT_MS, ease, holdTransition, motionS } from "../lib.mjs"
+import { WAIT_MS, ease, holdTransition, motionS, srText } from "../lib.mjs"
 
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
@@ -160,7 +160,7 @@ export default {
         await first.focus()
         await tab(t)
         t.eq(
-          await t.page.evaluate(() => document.activeElement?.textContent),
+          await t.page.locator(":focus").evaluate(srText),
           "신청자 정보 완료",
           "둘째 링크"
         )

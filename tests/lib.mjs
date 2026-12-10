@@ -714,6 +714,19 @@ export async function appQuiet(page) {
     await new Promise((r) => setTimeout(r, 50))
 }
 /**
+ * 낭독기가 읽는 글 — 감춘 글(.kui-sr-only) 경계를 공백으로 센다(앞뒤 공백 의사 요소 · SrGap — 결정 174 A). locator.evaluate(srText)로 부른다.
+ * 날 textContent에는 의사 요소 공백이 없어 「신청자 정보완료」, innerText는 절대 위치 감춘 글을 블록으로 보고 줄바꿈을 끼운다(「결과\n 31건」) —
+ * 띄어쓰기를 재는 시험은 이것으로(stepper · filter-chips가 d154dd6 뒤 날 글 읽기로 빨강 · 2026-12-10)
+ */
+export function srText(el) {
+  const c = el.cloneNode(true)
+  for (const s of c.querySelectorAll(".kui-sr-only")) {
+    s.before(" ")
+    s.after(" ")
+  }
+  return c.textContent.replace(/\s+/g, " ").trim()
+}
+/**
  * Playwright waitForURL의 맞춤을 주어진 주소에 — 정규식 · 함수(URL을 받음) · glob 글(** = 아무 글 · * = / 밖 글 · 나머지는 글자 그대로)
  * (https://playwright.dev/docs/api/class-page#page-wait-for-url) · 글은 앞뒤를 묶는다
  */
