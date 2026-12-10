@@ -17,8 +17,8 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
 import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import { EmptyValue } from "../text/Num.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
-import { SaidLabel } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
 import { useRenderState } from "../core/render-state.ts"
 
@@ -136,16 +136,37 @@ export function ComboBox({
       : String((f.rest as Record<string, unknown>)["aria-label"] ?? "")
   const canClear = picked !== emptyValue && !f.isLocked && !f.isDisabled
 
+  // 읽기 전용 — 입력 칸 대신 이름표 + 값 글(결정 182 B6). readonly 콤보 입력은 NVDA가 「편집 가능」으로 읽는다(Chromium이 readonly
+  // 입력도 편집 가능으로 넘기고 NVDA는 콤보상자의 읽기 전용을 버림 — aria-readonly도 효과 없음). 폼 값은 숨은 입력
+  if (f.isReadOnly) {
+    const { "aria-label": aria, ...rest } = f.rest as Record<string, unknown>
+    const said = copy.select.readOnly
+    return (
+      <div
+        {...domProps(rest, "combo-box")}
+        {...f.state}
+        className="kui-combo-box"
+      >
+        {f.label ? (
+          <FieldLabel {...f.labelProps} said={said} />
+        ) : (
+          <span className="kui-sr-only">{`${String(aria ?? "")} ${said}`}</span>
+        )}
+        <p className="kui-combo-value">
+          {option ? option.label : <EmptyValue />}
+        </p>
+        {f.name && (
+          <input type="hidden" name={f.name} form={f.form} value={picked} />
+        )}
+        <FieldNote {...f.noteProps} id={`${id}note`} inset={false} />
+      </div>
+    )
+  }
+
   return (
     <HeroComboBox
       {...domProps(f.rest, "combo-box")}
-      {...(f.isReadOnly && f.rest["aria-label"]
-        ? {
-            "aria-label": `${String(f.rest["aria-label"])} ${copy.select.readOnly}`,
-          }
-        : {})}
       {...f.state}
-      data-readonly={f.isReadOnly || undefined}
       className="kui-combo-box"
       items={shown as ComboBoxOption[]}
       selectedKey={picked || null}
@@ -182,19 +203,7 @@ export function ComboBox({
       isReadOnly={f.isLocked}
       validationBehavior="aria"
     >
-      {/* 읽기 전용은 이름에 — NVDA는 글 칸 콤보상자의 readonly를 말하지 않고 「편집 가능」으로 읽는다(결정 174 B6 · 고르기와 같은 꼴) */}
-      <FieldLabel
-        {...f.labelProps}
-        label={
-          f.isReadOnly && f.labelProps.label ? (
-            <SaidLabel said={copy.select.readOnly}>
-              {f.labelProps.label}
-            </SaidLabel>
-          ) : (
-            f.labelProps.label
-          )
-        }
-      />
+      <FieldLabel {...f.labelProps} />
       <OpenOnPress openRef={openAll} />
       <HeroComboBox.InputGroup className="kui-combo-field">
         <Input

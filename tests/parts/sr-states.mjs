@@ -88,17 +88,29 @@ export default [
   {
     slug: "combo-box",
     tests: {
-      "B6 읽기 전용 콤보상자는 이름에 「읽기 전용」 — NVDA가 「편집 가능」만 말해서(결정 174 B6)":
+      "B6 읽기 전용 콤보는 입력 칸 대신 글 — 콤보상자 역할 없음 · 이름표 뒤 「읽기 전용」 · 값 글(결정 182 B6)":
         async (t) => {
           await t.open()
-          const label = t.page
-            .locator(".kui-combo-box[data-readonly] .kui-field-label")
-            .first()
-          t.eq(
-            await label.locator(".kui-sr-only").textContent(),
-            "읽기 전용",
-            "이름표 뒤 읽는 글"
-          )
+          for (const id of ["ro", "ro-bad"]) {
+            const root = t.page.locator(`[data-testid="${id}"]`)
+            t.eq(
+              await root
+                .locator('input:not([type="hidden"]),[role="combobox"]')
+                .count(),
+              0,
+              `${id} 입력 칸 · 콤보상자 없음`
+            )
+            t.eq(
+              await root.locator(".kui-field-label .kui-sr-only").textContent(),
+              "읽기 전용",
+              `${id} 이름표 뒤 읽는 글`
+            )
+            t.eq(
+              await root.locator(".kui-combo-value").innerText(),
+              "가온물류 남동센터",
+              `${id} 값 글`
+            )
+          }
         },
     },
   },

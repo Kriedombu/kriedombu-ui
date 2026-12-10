@@ -13,11 +13,12 @@ import { useCopy } from "../copy/copy-context.tsx"
 import type { DomProps } from "../core/dom-props.ts"
 import { readTime, timeText, writeTime } from "./date-text.ts"
 import {
+  assertField,
   FieldLabel,
   FieldNote,
-  assertField,
   fieldState,
   isFieldInvalid,
+  saidName,
   type FieldCommonProps,
 } from "./field-parts.tsx"
 import { FieldLive, rootDomProps } from "./field-shell.tsx"
@@ -45,9 +46,12 @@ export type TimeFieldProps = DomProps &
 function PeriodToggle({
   isDisabled,
   isLocked,
+  said,
 }: {
   isDisabled: boolean
   isLocked: boolean
+  /** 읽기 전용 — 이름 뒤에(결정 184) */
+  said?: string | false
 }) {
   const state = useContext(TimeFieldStateContext)
   const copy = useCopy().time
@@ -80,7 +84,7 @@ function PeriodToggle({
   return (
     <div
       role="radiogroup"
-      aria-label={copy.period}
+      aria-label={said ? `${copy.period} ${said}` : copy.period}
       aria-disabled={isDisabled || undefined}
       aria-readonly={(isLocked && !isDisabled) || undefined}
       data-slot="time-period"
@@ -138,6 +142,9 @@ export function TimeField({
   ...rest
 }: TimeFieldProps) {
   const copy = useCopy().time
+  // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 묶음의 읽기 전용을 말하지 않는다(결정 184)
+  const readOnly = useCopy().select.readOnly
+  const said = isReadOnly && readOnly
   const ariaLabel = rest["aria-label"] as string | undefined
   assertField(
     { label, "aria-label": ariaLabel, isRequired, isOptional },
@@ -195,6 +202,7 @@ export function TimeField({
   return (
     <HeroTimeField
       aria-label={ariaLabel}
+      {...saidName(ariaLabel, said)}
       aria-labelledby={rest["aria-labelledby"] as string | undefined}
       aria-describedby={
         [hasNote && noteId, rest["aria-describedby"]]
@@ -230,6 +238,7 @@ export function TimeField({
     >
       <FieldLabel
         label={label}
+        said={said}
         isRequired={isRequired}
         isOptional={isOptional}
         hideRequiredMark={hideRequiredMark}
@@ -241,6 +250,7 @@ export function TimeField({
         <PeriodToggle
           isDisabled={isDisabled}
           isLocked={isReadOnly || isPending || !ready}
+          said={said}
         />
       </div>
       <FieldNote

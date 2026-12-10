@@ -8,7 +8,12 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { cx } from "../core/cx.ts"
 import { domProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  assertField,
+  FieldLabel,
+  FieldNote,
+  saidName,
+} from "../input/field-parts.tsx"
 import {
   splitField,
   type ChoiceFieldProps,
@@ -41,6 +46,8 @@ export function RadioGroup({
   assertField(props, "RadioGroup")
   const copy = useCopy()
   const f = splitField(props)
+  // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184)
+  const said = f.isReadOnly && copy.select.readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
   // 붙기 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 막힌 보기 · 마감 · 비활성 묶음은 받지 않는다
@@ -57,6 +64,7 @@ export function RadioGroup({
   return (
     <HeroRadioGroup
       {...domProps(f.rest, "radio-group")}
+      {...saidName(f.rest["aria-label"], said)}
       {...f.state}
       className={cx("kui-choice-group", columns === 2 && "kui-choice-wide")}
       value={picked}
@@ -70,7 +78,7 @@ export function RadioGroup({
       isReadOnly={f.isLocked}
       validationBehavior="aria"
     >
-      <FieldLabel {...f.labelProps} />
+      <FieldLabel {...f.labelProps} said={said} />
       <div
         ref={box}
         className="kui-choice-options"

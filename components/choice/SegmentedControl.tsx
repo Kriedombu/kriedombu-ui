@@ -6,7 +6,12 @@ import { Radio, RadioGroup } from "react-aria-components"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  assertField,
+  FieldLabel,
+  FieldNote,
+  saidName,
+} from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
@@ -44,6 +49,8 @@ export function SegmentedControl({
   assertField(props, "SegmentedControl")
   const copy = useCopy()
   const f = splitField(props)
+  // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184)
+  const said = f.isReadOnly && copy.select.readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
   // 붙기 전에 누른 칸 — 붙은 직후 받는다(05 20-5). 막힌 칸 · 마감 · 비활성 묶음은 받지 않는다
@@ -60,6 +67,7 @@ export function SegmentedControl({
   return (
     <RadioGroup
       {...domProps(f.rest, "segmented-control")}
+      {...saidName(f.rest["aria-label"], said)}
       {...f.state}
       data-scale={scale}
       data-full={fullWidth || undefined}
@@ -75,7 +83,7 @@ export function SegmentedControl({
       isReadOnly={f.isLocked}
       validationBehavior="aria"
     >
-      <FieldLabel {...f.labelProps} />
+      <FieldLabel {...f.labelProps} said={said} />
       {options.length ? (
         <div ref={box} className="kui-seg-frame">
           {options.map((o) => (

@@ -256,7 +256,11 @@ const segmented = {
           await t.token("@pend", "foreground"),
           "저장 중"
         )
-        t.ok(/radiogroup "기간\(마감\)"/.test(await t.aria("@ro")), "마감")
+        // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184)
+        t.ok(
+          /radiogroup "기간\(마감\) 읽기 전용"/.test(await t.aria("@ro")),
+          "마감 · 이름에 읽기 전용"
+        )
         t.eq(await fade(t, item("dis")), 0.5, "비활성")
       },
     "UC-35-07 점수 — 401 한 줄 · 400 다섯씩 두 줄 · 최대 480 · 사이 4 · 24 이상":

@@ -462,7 +462,7 @@ export default [
           await t.open()
           t.eq(await t.css("@dis", "opacity"), "0.5", "비활성")
           t.ok(await t.$(box("dis")).isDisabled(), "비활성")
-          for (const id of ["ro", "pend"]) {
+          for (const id of ["pend"]) {
             await t.$(box(id)).click()
             await t.type("나")
             await t.page.keyboard.press("ArrowDown")
@@ -472,19 +472,34 @@ export default [
             t.eq(await val(t, id), "가온물류 남동센터", `${id} 값`)
             t.eq(await t.page.locator(clear(id)).count(), 0, `${id} × 없음`)
           }
-          t.ok(
-            (await t.$(box("ro")).getAttribute("readonly")) !== null,
-            "readonly"
-          )
+          // 읽기 전용은 입력 칸 대신 글(결정 182 B6) — 칸 · 단추 없이 값 글 · 오류 글은 그대로
+          for (const id of ["ro", "ro-bad"]) {
+            t.eq(
+              await t.page
+                .locator(`${field(id)},${arrow(id)},${box(id)}`)
+                .count(),
+              0,
+              `${id} 칸 없음`
+            )
+            t.eq(
+              await t.$(`[data-testid="${id}"] .kui-combo-value`).innerText(),
+              "가온물류 남동센터",
+              `${id} 값 글`
+            )
+            t.eq(
+              await t.css(`[data-testid="${id}"] .kui-combo-value`, "color"),
+              await t.token(`@${id}`, "foreground"),
+              `${id} 글 색`
+            )
+          }
           t.eq(
-            await t.css(field("ro"), "background-color"),
-            await t.token("@ro", "surface-secondary"),
-            "바탕"
-          )
-          t.eq(
-            await t.css(field("ro-bad"), "border-top-color"),
-            await t.token("@ro-bad", "danger"),
-            "오류 + 읽기 전용"
+            await t.page
+              .locator(
+                '[data-testid="ro-bad"] .kui-field-note[data-kind="error"]'
+              )
+              .innerText(),
+            "거래가 멈춘 곳입니다.",
+            "오류 + 읽기 전용 — 오류 글"
           )
           t.eq(
             await t.css(field("pend"), "background-color"),

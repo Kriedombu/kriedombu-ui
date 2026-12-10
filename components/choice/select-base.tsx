@@ -13,6 +13,7 @@ import { useScopeAttrs } from "../core/scope.tsx"
 import {
   FieldLabel,
   FieldNote,
+  SaidLabel,
   type FieldWidth,
 } from "../input/field-parts.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
@@ -145,22 +146,6 @@ export function SelectBase({
         </TabOut>
       </HeroSelect.Popover>
     </HeroSelect>
-  )
-}
-
-/** 이름표 뒤에 읽기만 하는 글 — 단추 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 낭독기가 말하지 않는 자리 */
-export function SaidLabel({
-  children,
-  said,
-}: {
-  children: ReactNode
-  said: string
-}) {
-  return (
-    <>
-      {children}
-      <span className="kui-sr-only">{said}</span>
-    </>
   )
 }
 

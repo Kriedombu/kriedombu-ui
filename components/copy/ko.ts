@@ -195,7 +195,7 @@ export const ko = {
     detail: "상세 주소",
     detailHelp: "동 · 층 · 호",
     search: "우편번호 검색",
-    locked: "눌러서 우편번호 검색",
+    locked: "우편번호 검색",
     filled: "우편번호 검색으로 채워집니다",
     digits: "숫자 5자리",
     failed:

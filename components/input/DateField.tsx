@@ -30,11 +30,12 @@ import type { DomProps } from "../core/dom-props.ts"
 import { useScopeAttrs } from "../core/scope.tsx"
 import { dateText, readDate } from "./date-text.ts"
 import {
+  assertField,
   FieldLabel,
   FieldNote,
-  assertField,
   fieldState,
   isFieldInvalid,
+  saidName,
   type FieldCommonProps,
 } from "./field-parts.tsx"
 import { FieldLive, rootDomProps } from "./field-shell.tsx"
@@ -179,6 +180,9 @@ export function DateField({
   ...rest
 }: DateFieldProps) {
   const copy = useCopy().date
+  // 읽기 전용은 이름에 — NVDA는 날짜 조각(값조절기)의 읽기 전용을 말하지 않는다(결정 184)
+  const readOnly = useCopy().select.readOnly
+  const said = isReadOnly && readOnly
   const scope = useScopeAttrs()
   const ariaLabel = rest["aria-label"] as string | undefined
   assertField(
@@ -243,6 +247,7 @@ export function DateField({
   const root = rootDomProps(rest, "date-field")
   const common = {
     "aria-label": ariaLabel,
+    ...saidName(ariaLabel, said),
     "aria-labelledby": rest["aria-labelledby"] as string | undefined,
     "aria-describedby":
       [hasNote && noteId, rest["aria-describedby"]].filter(Boolean).join(" ") ||
@@ -277,6 +282,7 @@ export function DateField({
   const head = (
     <FieldLabel
       label={label}
+      said={said}
       isRequired={isRequired}
       isOptional={isOptional}
       hideRequiredMark={hideRequiredMark}

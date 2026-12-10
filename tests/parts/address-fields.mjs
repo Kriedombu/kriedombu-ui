@@ -159,7 +159,7 @@ export default {
           t.eq(await t.css(box("a", part), "cursor"), "pointer", `${part} 커서`)
           t.eq(
             await described(input(t, "a", part)),
-            "눌러서 우편번호 검색",
+            "우편번호 검색",
             `${part} 설명`
           )
           await input(t, "a", part).click()

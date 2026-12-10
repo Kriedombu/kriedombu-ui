@@ -66,9 +66,31 @@ export const fieldState = (p: FieldCommonProps) => {
   }
 }
 
+/** 이름표 뒤에 읽기만 하는 글 — 단추 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 낭독기가 말하지 않는 자리.
+ *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 묶음 · 날짜 · 시각 조각 · 단추)의 읽기 전용을 말하지 않는다(결정 184) */
+export function SaidLabel({
+  children,
+  said,
+}: {
+  children: ReactNode
+  said: string
+}) {
+  return (
+    <>
+      {children}
+      <span className="kui-sr-only">{said}</span>
+    </>
+  )
+}
+
+/** 이름표 없이 aria-label만 준 칸 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
+export const saidName = (aria: unknown, said?: string | false | null) =>
+  aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}
+
 /** 이름표 — 별표는 보이기만 하고 읽지 않는다 */
 export function FieldLabel({
   label,
+  said,
   isRequired,
   isOptional,
   hideRequiredMark,
@@ -80,6 +102,8 @@ export function FieldLabel({
   "label" | "isRequired" | "isOptional" | "hideRequiredMark"
 > & {
   isHidden?: boolean
+  /** 이름 뒤에 읽기만 하는 글(SaidLabel) — 읽기 전용 · 필수 · 오류를 낭독기가 말하지 않는 역할 */
+  said?: string | false | null
   /** 문맥이 잇지 않는 칸(인증번호) */
   htmlFor?: string
   id?: string
@@ -96,7 +120,7 @@ export function FieldLabel({
       className={isHidden ? "kui-sr-only" : "kui-field-label"}
       data-star={star ? "" : undefined}
     >
-      {label}
+      {said ? <SaidLabel said={said}>{label}</SaidLabel> : label}
       {optional && (
         <span className="kui-field-optional">{copy.field.optional}</span>
       )}

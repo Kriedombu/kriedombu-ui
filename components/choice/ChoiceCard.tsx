@@ -14,7 +14,12 @@ import { useRef, type ReactNode, type RefObject } from "react"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  assertField,
+  FieldLabel,
+  FieldNote,
+  saidName,
+} from "../input/field-parts.tsx"
 import { splitField, type ChoiceFieldProps } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
 import { useControlled } from "./use-controlled.ts"
@@ -73,6 +78,9 @@ function One({
   ...props
 }: Extract<ChoiceCardProps, { type?: "single" }>) {
   const f = splitField(props)
+  // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
+  const readOnly = useCopy().select.readOnly
+  const said = f.isReadOnly && readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
   // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
@@ -89,6 +97,7 @@ function One({
   return (
     <HeroRadioGroup
       {...domProps(f.rest, "choice-card")}
+      {...saidName(f.rest["aria-label"], said)}
       {...f.state}
       className="kui-choice-group"
       value={picked}
@@ -103,7 +112,7 @@ function One({
       isReadOnly={f.isLocked}
       validationBehavior="aria"
     >
-      <FieldLabel {...f.labelProps} />
+      <FieldLabel {...f.labelProps} said={said} />
       <Cards options={options} boxRef={box} columns={columns}>
         {(o) => (
           <OneCard key={o.value} option={o} isTarget={o.value === first} />

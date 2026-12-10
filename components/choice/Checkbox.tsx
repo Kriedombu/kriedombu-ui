@@ -11,14 +11,18 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { cx } from "../core/cx.ts"
 import { domProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.tsx"
+import {
+  assertField,
+  FieldLabel,
+  FieldNote,
+  SaidLabel,
+} from "../input/field-parts.tsx"
 import {
   splitField,
   type ChoiceFieldProps,
   type ChoiceOption,
 } from "./choice-field.ts"
 import { useInputAttrs } from "./input-attrs.ts"
-import { SaidLabel } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
 import { useEarlyChecked, useEarlyMany } from "./use-early.ts"
 
