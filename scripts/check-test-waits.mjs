@@ -58,6 +58,8 @@
 //   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 누름 · 보내기 뒤 처음 주소에 이미 맞는 식은
 //      아무것도 재지 않고 옛 쪽을 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 누름이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 잼 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 빨강).
 //      tests/lib.mjs guardPage가 waitForURL을 감싸 쪽을 연 뒤 옮기지 않았는데 이미 맞으면 빨강을 내야 한다(감쌈이 빠지면 빨강)
+//      맞춤은 앞 단계 주소(쪽을 연 때 · 앞 waitForURL이 끝난 때 — page.__kuiStep)에 대고 한다: 이동 사건이 오는 때와 무관하게 늘 빨강.
+//      이동 수만 보던 옛 꼴은 사건이 늦은 엔진에서만 빨강이라 흔들렸다(firefox card UC-55-09 20벌 중 9 · 2026-12-10)
 //   ㉑ (네트워크 조용함으로 준비 판정) waitUntil "networkidle" · waitForLoadState("networkidle") — 시험(tests)과 시험기(LAUNCH_ROOTS · scripts/assembly-trial 포함)에서
 //      바로 위 3줄 안에 「// networkidle: 까닭」 주석이 없으면 빨강. 쪽 안의 링크 미리 받기 · 열린 연결이 닫히지 않으면 영영 오지 않는다 —
 //      조립 비교 첫 바퀴(2026-12-04)에서 없는 주소로 가는 링크의 미리 받기가 닫히지 않아 렌더 재기 18회가 모두 60초를 넘겼고, 요약은 그것을 「위반 0」으로 셌다.
@@ -1040,12 +1042,12 @@ for (const file of gotoFiles) {
       `${rel} ⑲ guardPage · setViewport가 폭을 바꾼 뒤 크기가 멈출 때까지(resizeSettled) 기다리지 않는다`
     )
   if (
-    !/page\.waitForURL = async[\s\S]*?page\.__kuiNav === page\.__kuiBase[\s\S]*?throw new Fail/.test(
+    !/page\.waitForURL = async[\s\S]*?urlMatches\(url, page\.__kuiStep\)[\s\S]*?throw new Fail[\s\S]*?page\.__kuiStep = page\.url\(\)/.test(
       gp
     )
   )
     bad.push(
-      `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 쪽을 연 뒤 옮기지 않았는데 이미 맞는 기다림이 빈 채로 지나간다`
+      `${rel} ⑳ guardPage가 waitForURL을 감싸지 않는다 — 앞 단계 주소(쪽을 연 때 · 앞 기다림이 끝난 때)에 이미 맞는 기다림이 빈 채로 지나간다`
     )
   if (!callsGuard)
     bad.push(`${rel} ⑲ · ⑳ tools가 시험 쪽을 guardPage로 감싸지 않는다`)

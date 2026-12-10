@@ -303,7 +303,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
             continue
           if (
             el.closest(
-              ".kui-sr-only, [aria-hidden='true'] [style*='height: 0']"
+              ".kui-sr-only, .kui-sr-block, [aria-hidden='true'] [style*='height: 0']"
             )
           )
             continue

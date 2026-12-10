@@ -101,7 +101,10 @@ export default function BannerDemo() {
               aria-label={`안내 ${w}`}
               text="데모 사이트입니다 · 매시 정각에 처음 모습으로 돌아갑니다 · 04분 남음"
               shortText="데모 · 04분 남음"
-              action={{ label: "관리자 화면 보기", href: "/parts/banner" }}
+              action={{
+                label: "관리자 화면 보기",
+                href: `/parts/banner?from=strip-${w}`,
+              }}
             />
           </div>
         ))}

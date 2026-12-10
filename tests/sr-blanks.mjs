@@ -1,0 +1,134 @@
+// 빈줄 검사(결정 183 N2) — NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 자리를 문서에서 찾는다. check:a11y가 장마다 부른다(Chromium만).
+// 근거: 감춘 글(.kui-sr-only)의 앞뒤 공백 의사 요소(::before · ::after "\00a0" — 결정 177 띄어쓰기)는 줄바꿈 없는 공백뿐이라,
+//   그것만 한 줄이 되면 NVDA가 「빈줄」로 읽는다(NVDA speech — 공백뿐인 줄).
+//   스팀덱 NVDA 2026.3.2 빈줄 탐침(tests/sr/blank-probe.spec.mjs · 4차)과 원인 가르기(tests/sr/blank-cause.spec.mjs · 2026-12-10):
+//     블록 사이 빈 감춘 요소 → 빈줄(banner 제목 h → 설명 div 12곳 · 의사 요소를 끄면 0) · 감춘 표 싸개 → 빈줄(chart-bars 16 · chart-area-donut 6 · 의사 요소를 끄면 0)
+//     글 안 요소(span) 옆 빈 감춘 요소 → 빈줄 없음(banner 눈썹 글 span → 제목 · list · checkbox · choice-card — 의사 요소를 끄면 오히려 띄어쓰기가 붙음)
+//   그래서 감춤은 두 꼴이다: 글 줄 안 = .kui-sr-only(공백 의사 요소) · 블록을 싸는 것 = .kui-sr-block(의사 요소 없음 — components/styles/base.css)
+// 보는 것(둘):
+//   ① 블록 싸개 — .kui-sr-only 안에 블록으로 그려지는 요소(표 · div · 목록 …)가 있다 → .kui-sr-block
+//   ② 블록 사이 빈 감춘 요소 — 글 없는 .kui-sr-only(SrGap 등)의 양옆(공백 · 주석 마디를 건넌 가장 가까운 마디)에 글 마디도 글 안 요소도 없다
+//      → 지운다(블록 사이는 줄이 나뉘어 띄울 일이 없다). 이름을 내용에서 만드는 요소(링크 · 단추 …) 안에서 블록 둘을 띄워야 하면
+//      SrGap을 뒤 블록의 글 첫머리에 둔다(banner 판 전체 링크 — 제목 ↔ 설명)
+//   글 안 요소는 태그로 가른다 — flex · grid 칸이 된 span도 NVDA는 한 줄로 이어 읽었다(list 「2026.11.23 4,920,000원」 · 의사 요소를 끄면 붙음)
+//   비어 있는 알림 자리(aria-live · status · alert · log) 안과 입력 요소는 뺀다(NVDA 3차 전체 기록: line-card · file-field에 빈줄 없음)
+// 낭독기가 실제로 그렇게 읽는지는 sr:record로 다시 기록해 확인한다 — 이 검사는 다시 생기는 것을 막는 그물이다
+
+/** 글 안 요소(HTML phrasing content 가운데 그려지는 것) — 계산된 display가 flex · grid 칸으로 블록이 되어도 NVDA는 줄을 나누지 않았다 */
+const PHRASING = [
+  "a",
+  "abbr",
+  "b",
+  "bdi",
+  "bdo",
+  "br",
+  "button",
+  "cite",
+  "code",
+  "data",
+  "dfn",
+  "em",
+  "i",
+  "img",
+  "input",
+  "kbd",
+  "label",
+  "mark",
+  "meter",
+  "output",
+  "progress",
+  "q",
+  "s",
+  "samp",
+  "select",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "svg",
+  "textarea",
+  "time",
+  "u",
+  "var",
+  "wbr",
+]
+
+/** 브라우저 안에서 부름 — [{ kind: "wrap" | "lone", where, inner? }] */
+function findBlanks(PHRASING) {
+  const phrasing = new Set(PHRASING)
+  const out = []
+  const where = (el) => {
+    const slot = el.closest("[data-slot]")?.getAttribute("data-slot")
+    const tid = el.closest("[data-testid]")?.getAttribute("data-testid")
+    const p = el.parentElement
+    const pc = p ? [...p.classList].slice(0, 2).join(".") : ""
+    return `${p?.tagName.toLowerCase() ?? ""}${pc ? `.${pc}` : ""} > ${el.tagName.toLowerCase()}.${el.classList[0]}${slot ? ` [data-slot=${slot}]` : ""}${tid ? ` [data-testid=${tid}]` : ""}`
+  }
+  const hidden = (el) =>
+    Boolean(el.closest('[aria-hidden="true"],[hidden],[inert]')) ||
+    getComputedStyle(el).display === "none"
+  const inlineDisplay = (d) => d.startsWith("inline") || d === "contents"
+  const isComment = (n) => n?.nodeType === Node.COMMENT_NODE
+  /** 공백 글 · 주석 마디를 건넌 가장 가까운 이웃 */
+  const near = (n, dir) => {
+    let c = n[dir]
+    while (c && (isComment(c) || (c.nodeType === 3 && !c.data.trim())))
+      c = c[dir]
+    return c
+  }
+  /** 글 줄로 이어지는 이웃인가 — 글 마디 · 글 안 요소(태그) · 인라인으로 그려지는 요소(감춘 글 · 숨긴 것은 빼고) */
+  const joins = (c) => {
+    if (!c) return false
+    if (c.nodeType === 3) return true
+    if (c.nodeType !== 1 || hidden(c) || c.classList.contains("kui-sr-only"))
+      return false
+    return (
+      phrasing.has(c.localName) || inlineDisplay(getComputedStyle(c).display)
+    )
+  }
+  for (const el of document.querySelectorAll(".kui-sr-only")) {
+    if (hidden(el)) continue
+    // ① 블록 싸개
+    //   글 안 요소는 블록이 아니다 — 감춘 글 안 감춘 글(「필수」 span)은 절대 위치라 계산된 display가 block이어도 한 줄로 읽혔다(select)
+    const block = [...el.querySelectorAll("*")].find(
+      (d) =>
+        !hidden(d) &&
+        !phrasing.has(d.localName) &&
+        !inlineDisplay(getComputedStyle(d).display)
+    )
+    if (block) {
+      out.push({
+        kind: "wrap",
+        where: where(el),
+        inner: block.tagName.toLowerCase(),
+      })
+      continue
+    }
+    // ② 블록 사이 빈 감춘 요소
+    //   입력 요소(감춘 file input — 글 칸 이름으로 읽힘)와 알림 자리 안(line-card 「줄을 지웠습니다」 자리 — 비어 있을 때)은 뺀다:
+    //   NVDA 3차 전체 기록 135쪽에서 file-field · line-card에 빈줄이 없었다
+    if (
+      el.textContent.trim() ||
+      /^(input|select|textarea|button)$/.test(el.localName)
+    )
+      continue
+    if (
+      el.closest(
+        '[aria-live],[role="status"],[role="alert"],[role="log"],[role="timer"],[role="marquee"]'
+      )
+    )
+      continue
+    if (joins(near(el, "previousSibling")) || joins(near(el, "nextSibling")))
+      continue
+    out.push({ kind: "lone", where: where(el) })
+  }
+  return out
+}
+
+/** [{ kind, where, inner? }] — 빈줄이 날 감춘 글 자리 */
+export async function srBlanks(page) {
+  return page.evaluate(
+    `(${findBlanks.toString()})(${JSON.stringify(PHRASING)})`
+  )
+}

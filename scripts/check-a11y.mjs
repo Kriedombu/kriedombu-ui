@@ -7,6 +7,7 @@
 // 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 견본 화면 대장의 화면 · 틀(상태 전부 · 맨 아래) + 부품 목차의 부품 쪽 · A11Y_PATHS · 인수로 주면 그것만
 //   SCREENS · PARTS로 대장을 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
 // 낭독 경계(결정 174 A): 장마다 tests/sr-gaps.mjs — NVDA가 붙여 읽는 글 조각(주석 사이 공백 · 이름 안 상자 경계)도 위반으로 센다
+// 빈줄(결정 183 N2): 장마다 tests/sr-blanks.mjs — 감춘 블록 싸개 · 블록 사이 빈 감춘 요소(NVDA 「빈줄」)
 // 읽기 전용 이름(결정 184): 장마다 tests/sr-readonly.mjs — 편집창 · 체크박스 · 스위치 밖 역할의 읽기 전용은 이름에 「읽기 전용」
 // 사용: pnpm build:review 뒤 `pnpm check:a11y`(상태 경로는 검토 빌드에서만 그 상태를 그린다)
 import { chromium } from "playwright"
@@ -21,6 +22,7 @@ import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 import { AXE_TAGS as TAGS, axeViolations } from "../tests/axe.mjs"
 import { srGaps } from "../tests/sr-gaps.mjs"
+import { srBlanks } from "../tests/sr-blanks.mjs"
 import { srReadOnly } from "../tests/sr-readonly.mjs"
 import { appQuiet, openReady, trackApp } from "../tests/lib.mjs"
 
@@ -117,6 +119,16 @@ async function measure(own, browser, base, [path, width, mode]) {
         count++
         lines.push(
           `✗ ${at} — 읽기 전용을 말하지 않음 ${r.where} ${r.role} 「${r.name}」 — 이름에 「읽기 전용」(SaidLabel · copy select.readOnly)`
+        )
+      }
+    // 빈줄(결정 183 N2 — tests/sr-blanks.mjs): NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 자리. 폭마다 첫 모드에서만
+    if (mode === MODES[0])
+      for (const b of await srBlanks(page)) {
+        count++
+        lines.push(
+          b.kind === "wrap"
+            ? `✗ ${at} — 빈줄(감춘 블록 싸개 · 안에 ${b.inner}) ${b.where} — .kui-sr-only 대신 .kui-sr-block`
+            : `✗ ${at} — 빈줄(블록 사이 빈 감춘 요소) ${b.where} — 지우거나 뒤 블록의 글 첫머리로`
         )
       }
     for (const v of result) {

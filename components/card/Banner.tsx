@@ -187,11 +187,13 @@ export function Banner(props: BannerProps) {
           </>
         )}
         <Heading className="kui-banner-title">{title}</Heading>
+        {/* 제목 ↔ 설명 띄움은 판 전체 링크일 때만(링크 이름 「제목 설명」 — 결정 174 A) · 설명 글 첫머리에 둔다.
+            두 블록 사이에 두면 NVDA 열람 모드가 공백만 든 그 줄을 「빈줄」로 읽었다(결정 183 N2 — 원인 가르기 banner 12 · tests/sr-blanks.mjs) */}
         {description && (
-          <>
-            <SrGap />
-            <div className="kui-banner-text">{description}</div>
-          </>
+          <div className="kui-banner-text">
+            {href && <SrGap />}
+            {description}
+          </div>
         )}
         {actions && <BlockActions actions={actions} />}
       </div>

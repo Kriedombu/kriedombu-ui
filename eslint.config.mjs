@@ -164,7 +164,8 @@ const eslintConfig = defineConfig([
   {
     files: ["components/**/*.tsx", "app/**/*.tsx", "golden/**/*.tsx"],
     plugins: { "kui-local": kuiLocalPlugin },
-    rules: { "kui-local/sr-gap": "error" },
+    // 빈줄(결정 183 N2) — 감춘 글이 블록을 품거나 SrGap이 블록 사이에 있으면 NVDA가 「빈줄」로 읽는다(브라우저 그물: check:a11y 빈줄 · tests/sr-blanks.mjs)
+    rules: { "kui-local/sr-gap": "error", "kui-local/sr-blank": "error" },
   },
   {
     files: ["tests/**/*.mjs"],

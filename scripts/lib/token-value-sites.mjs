@@ -762,7 +762,7 @@ export const SITES = [
   ],
   [
     "base.css",
-    ".kui-sr-only, .kui-skip-link:not(:focus)",
+    ".kui-sr-only, .kui-sr-block, .kui-skip-link:not(:focus)",
     "clip-path",
     "50%",
     "research/견본/부품.css:134",

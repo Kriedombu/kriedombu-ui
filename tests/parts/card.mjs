@@ -655,7 +655,8 @@ const banner = {
       const b = await link.boundingBox()
       t.ok(b.height >= 24 && b.width >= 24, "24 이상")
       await t.page.keyboard.press("Enter")
-      await t.page.waitForURL(/\/parts\/banner$/)
+      // 견본 링크는 지금 쪽과 다른 주소 — 같은 주소를 기다리면 누름 앞뒤를 가르지 못한다(guardPage 앞 단계 주소 · check:test-waits ⑳)
+      await t.page.waitForURL(/\/parts\/banner\?from=strip-641$/)
     },
     "UC-55-10 --kui-top-h = 띠 높이의 합 · --kui-float-h는 그대로": async (
       t

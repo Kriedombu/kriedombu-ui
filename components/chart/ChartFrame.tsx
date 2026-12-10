@@ -82,7 +82,7 @@ export function ChartData({
 }) {
   const frame = useChartFrame("ChartData")
   return (
-    <div data-slot="chart-data" className="kui-sr-only">
+    <div data-slot="chart-data" className="kui-sr-block">
       <table>
         <caption>{frame.title}</caption>
         <tbody>

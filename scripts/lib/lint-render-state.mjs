@@ -114,7 +114,122 @@ const srGap = {
   },
 }
 
+// kui-local/sr-blank(결정 183 N2) — NVDA 열람 모드가 「빈줄」로 읽는 감춘 글 꼴을 JSX에서 먼저 막는다(브라우저 그물은 check:a11y 빈줄 — tests/sr-blanks.mjs).
+// .kui-sr-only의 앞뒤 공백 의사 요소가 블록 앞뒤나 블록 사이에서 공백만 든 줄이 된다(스팀덱 NVDA 2026.3.2 원인 가르기 — banner 12 · chart-bars 16 · chart-area-donut 6).
+//   ① className "kui-sr-only" 요소가 블록 태그(div · table · ul …)를 바로 품는다 → className "kui-sr-block"(의사 요소 없음)
+//   ② <SrGap />의 양옆(주석 · 줄바꿈 마디를 건넌 가장 가까운 마디)이 블록 태그이거나 없고, 적어도 한쪽이 블록 태그 → 지운다 · 뒤 블록의 글 첫머리로
+// 부품(대문자 이름)은 무엇을 그릴지 몰라 세지 않는다 — 브라우저 그물이 잰다
+const BLOCK_TAGS = new Set([
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "dd",
+  "details",
+  "dialog",
+  "div",
+  "dl",
+  "dt",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "hr",
+  "li",
+  "main",
+  "nav",
+  "ol",
+  "p",
+  "pre",
+  "section",
+  "table",
+  "ul",
+])
+const tagOf = (c) =>
+  c?.type === "JSXElement" && c.openingElement.name.type === "JSXIdentifier"
+    ? c.openingElement.name.name
+    : null
+const isBlockTag = (c) => BLOCK_TAGS.has(tagOf(c) ?? "")
+const classOf = (el) => {
+  const a = el.openingElement.attributes.find(
+    (x) => x.type === "JSXAttribute" && x.name.name === "className"
+  )
+  const v = a?.value
+  if (v?.type === "Literal") return String(v.value)
+  if (
+    v?.type === "JSXExpressionContainer" &&
+    v.expression.type === "Literal" &&
+    typeof v.expression.value === "string"
+  )
+    return v.expression.value
+  return ""
+}
+const srBlank = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "감춘 글(.kui-sr-only)을 블록 앞뒤 · 블록 사이에 두지 않는다 — NVDA가 공백만 든 줄을 「빈줄」로 읽는다",
+    },
+    schema: [],
+  },
+  create(context) {
+    // ②는 패키지 SrGap(components/core/sr-gap.tsx — 공백 의사 요소)만 — 견본 전용 _sr-gap(Tailwind sr-only · 공백 글)은 의사 요소가 없다
+    let pkgGap = false
+    const check = (node) => {
+      const kids = node.children
+      if (
+        node.type === "JSXElement" &&
+        /(^|\s)kui-sr-only(\s|$)/.test(classOf(node))
+      ) {
+        const inner = kids.find(isBlockTag)
+        if (inner)
+          context.report({
+            node: inner,
+            message: `감춘 글(.kui-sr-only)이 블록 <${tagOf(inner)}>을 품는다 — 앞뒤 공백 의사 요소가 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. className "kui-sr-block"(의사 요소 없는 감춤)으로(결정 183 N2)`,
+          })
+      }
+      for (let i = 0; i < kids.length; i++) {
+        if (!pkgGap || tagOf(kids[i]) !== "SrGap") continue
+        let p = i - 1
+        while (p >= 0 && skip(kids[p])) p--
+        let n = i + 1
+        while (n < kids.length && skip(kids[n])) n++
+        const a = kids[p]
+        const b = kids[n]
+        if ((!a || isBlockTag(a)) && (!b || isBlockTag(b)) && (a || b))
+          context.report({
+            node: kids[i],
+            message:
+              "SrGap이 블록 사이(또는 블록 옆 홀로)에 있다 — 공백만 든 줄이 되어 NVDA가 「빈줄」로 읽는다. 블록 사이는 줄이 나뉘어 띄울 일이 없으니 지우고, 링크 · 단추 이름 안이면 뒤 블록의 글 첫머리로(결정 183 N2)",
+          })
+      }
+    }
+    return {
+      ImportDeclaration(node) {
+        if (
+          /^kriedombu-ui$|core\/sr-gap(\.tsx)?$/.test(
+            String(node.source.value)
+          ) &&
+          node.specifiers.some((x) => x.local.name === "SrGap")
+        )
+          pkgGap = true
+      },
+      JSXElement: check,
+      JSXFragment: check,
+    }
+  },
+}
+
 export const kuiLocalPlugin = {
   meta: { name: "kriedombu-ui-local" },
-  rules: { "render-state": renderState, "sr-gap": srGap },
+  rules: { "render-state": renderState, "sr-gap": srGap, "sr-blank": srBlank },
 }

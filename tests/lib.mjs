@@ -713,6 +713,28 @@ export async function appQuiet(page) {
   )
     await new Promise((r) => setTimeout(r, 50))
 }
+/**
+ * Playwright waitForURL의 맞춤을 주어진 주소에 — 정규식 · 함수(URL을 받음) · glob 글(** = 아무 글 · * = / 밖 글 · 나머지는 글자 그대로)
+ * (https://playwright.dev/docs/api/class-page#page-wait-for-url) · 글은 앞뒤를 묶는다
+ */
+export function urlMatches(match, href) {
+  if (match instanceof RegExp) {
+    match.lastIndex = 0
+    return match.test(href)
+  }
+  if (typeof match === "function") return Boolean(match(new URL(href)))
+  const glob = String(match)
+  let re = ""
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i]
+    if (c === "*" && glob[i + 1] === "*") {
+      re += ".*"
+      i++
+    } else if (c === "*") re += "[^/]*"
+    else re += c.replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+  }
+  return new RegExp(`^${re}$`).test(href)
+}
 export function guardPage(page) {
   if (page.__kuiGuard) return page
   page.__kuiGuard = true
@@ -733,11 +755,19 @@ export function guardPage(page) {
     page[name] = async (...a) => {
       const r = await raw(...a)
       page.__kuiBase = page.__kuiNav
+      page.__kuiStep = page.url()
       return r
     }
   }
+  // 앞 단계 주소(쪽을 연 때 · 앞 waitForURL이 끝난 때) — 기다릴 주소가 이것과 맞으면 누름 앞뒤를 가르지 못한다(늘 빨강).
+  //   이동 사건이 오는 때와 무관하다 — 옛 꼴(이동 수만 봄)은 사건이 늦은 엔진에서만 빨강이라 흔들렸다
+  //   (firefox card UC-55-09 — 견본 링크가 지금 쪽 /parts/banner · 같은 줄 20벌 중 9 빨강 · chromium · webkit 0 — 2026-12-10)
   const rawUrl = page.waitForURL.bind(page)
   page.waitForURL = async (url, opts = {}) => {
+    if (page.__kuiStep && urlMatches(url, page.__kuiStep))
+      throw new Fail(
+        `waitForURL(${String(url)}) — 앞 단계 주소 ${page.__kuiStep}에 이미 맞아 누름 · 보내기 앞뒤를 가르지 못한다(견본 링크를 다른 주소로 · 바뀐 값을 고르는 식으로)`
+      )
     if (page.__kuiNav === page.__kuiBase) {
       // 지금 주소가 맞는지 — Playwright의 맞춤(glob · 정규식 · 함수)을 그대로 쓴다: 맞으면 곧바로 돌아오고, 아니면 1ms에 끝남
       const already = await rawUrl(url, {
@@ -754,7 +784,9 @@ export function guardPage(page) {
           `waitForURL(${String(url)}) — 쪽을 연 뒤 아직 옮기지 않았는데 지금 주소 ${page.url()}가 이미 맞아 기다림이 아무것도 재지 않는다(바뀐 값을 고르는 식으로)`
         )
     }
-    return rawUrl(url, opts)
+    const r = await rawUrl(url, opts)
+    page.__kuiStep = page.url()
+    return r
   }
   return page
 }

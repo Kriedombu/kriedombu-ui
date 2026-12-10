@@ -277,6 +277,7 @@ try {
                             s.textOverflow === "ellipsis" ||
                             s.webkitLineClamp !== "none" ||
                             y.classList.contains("kui-sr-only") ||
+                            y.classList.contains("kui-sr-block") ||
                             y.classList.contains("sr-only")
                           )
                             return true
