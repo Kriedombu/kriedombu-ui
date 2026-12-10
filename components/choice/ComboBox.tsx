@@ -3,7 +3,15 @@
 // 검색 선택(명세 32) — 원본 대런 어드민 form-fields.tsx SearchSelectInput(동작 여섯 그대로). 누르면 비고 모든 보기, 안 치고 닫으면 고른 이름
 import { ComboBox as HeroComboBox, Input, ListBox } from "@heroui/react"
 import { Check, X } from "lucide-react"
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import {
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
+import { ComboBoxStateContext } from "react-aria-components"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps } from "../core/dom-props.ts"
@@ -72,7 +80,7 @@ export function ComboBox({
     }
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
-  // × 뒤 칸에 초점 — 판을 열지 않는 차례(quiet)가 그려진 뒤에 준다. 누름 안에서 바로 주면 menuTrigger="focus"로 열리고
+  // × 뒤 칸에 초점 — 판을 열지 않는 차례(quiet)가 그려진 뒤에 준다. 누름 안에서 바로 주면 비운 글(입력 바뀜)로 판이 열리고
   // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 틀 번쩍이고(그 사이 판이 칸 옆 엉뚱한 자리) 쪽이 밀렸다(W2 D2 32)
   const refocus = useRef(false)
   useLayoutEffect(() => {
@@ -82,6 +90,9 @@ export function ComboBox({
   })
   // 붙기 전에 친 글(05 20-5) — 칸에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 초점을 다시 주어 판을 연다.
   // 이미 떠났으면 닫힌 것과 같다 — 비웠으면 emptyValue(④), 아니면 고른 이름(③). 값을 고르지 않았으므로 onChange는 ④에서만
+  // 누르면 모든 보기(UC-32-01) — 초점만으로는 열지 않는다(결정 182: 열린 동안 react-aria가 칸 · 판 밖을 aria-hidden으로 감춰
+  // VoiceOver 커서가 칸에 닿기만 해도 판 안에 갇혔다 — HeroUI 기본 menuTrigger "focus" · react-spectrum #4937)
+  const openAll = useRef<(() => void) | null>(null)
   const took = useRef(false)
   useLayoutEffect(() => {
     if (took.current) return
@@ -162,7 +173,7 @@ export function ComboBox({
         setCleared(false)
       }}
       allowsEmptyCollection
-      menuTrigger={quiet ? "manual" : "focus"}
+      menuTrigger={quiet ? "manual" : "input"}
       name={f.name}
       form={f.form}
       isRequired={f.isRequired}
@@ -184,15 +195,19 @@ export function ComboBox({
           )
         }
       />
+      <OpenOnPress openRef={openAll} />
       <HeroComboBox.InputGroup className="kui-combo-field">
         <Input
           ref={inputRef}
           data-focus-target=""
           className="kui-combo-input"
           placeholder={option?.label || placeholder}
-          // 누르면(포인터) 칸을 비워 모든 보기를 보인다. 키보드로 들어오면 비우지 않는다
+          // 누르면(포인터) 칸을 비워 모든 보기를 보인다. 키보드로 들어오면 열지도 비우지도 않는다(결정 182)
           onPointerDown={() => {
             if (!isOpen && !f.isLocked && !f.isDisabled) setInput("")
+          }}
+          onClick={() => {
+            if (!f.isLocked && !f.isDisabled) openAll.current?.()
           }}
           onInput={(e) => setCleared(!e.currentTarget.value.trim())}
         />
@@ -255,4 +270,17 @@ export function ComboBox({
       </HeroComboBox.Popover>
     </HeroComboBox>
   )
+}
+
+/** 판 상태를 바깥 누름 처리에 넘긴다 — ComboBox 안에서만 react-aria 상태 문맥이 있다(select-base의 SelectStateContext와 같은 길) */
+function OpenOnPress({
+  openRef,
+}: {
+  openRef: React.RefObject<(() => void) | null>
+}) {
+  const state = useContext(ComboBoxStateContext)
+  useLayoutEffect(() => {
+    openRef.current = state ? () => state.open(null, "manual") : null
+  })
+  return null
 }

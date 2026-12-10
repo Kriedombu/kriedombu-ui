@@ -121,6 +121,29 @@ const eslintConfig = defineConfig([
     plugins: { "kui-local": kuiLocalPlugin },
     rules: { "kui-local/render-state": "error" },
   },
+  // 콤보는 초점만으로 열지 않는다(결정 182) — HeroUI ComboBox는 menuTrigger를 빼면 "focus"가 기본이고, 열린 동안 react-aria가 칸 · 판 밖을
+  // aria-hidden으로 감춰(useComboBox ariaHideOutside · 끄는 길 없음 — react-spectrum #4937) VoiceOver 커서가 칸에 닿기만 해도 판 안에 갇혔다.
+  // 부품만 — no-restricted-syntax는 블록마다 통째로 바뀌므로 견본(app) 블록과 겹치지 않게 둔다
+  {
+    files: ["components/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "JSXAttribute[name.name='menuTrigger'] Literal[value='focus']",
+          message:
+            'menuTrigger "focus" 금지 — 초점만으로 판을 열면 VoiceOver 커서가 판 안에 갇힌다. "input" + 누르면 모든 보기(결정 182 · ComboBox.tsx OpenOnPress)',
+        },
+        {
+          selector:
+            "JSXOpeningElement[name.name='HeroComboBox']:not(:has(JSXAttribute[name.name='menuTrigger']))",
+          message:
+            'HeroUI ComboBox는 menuTrigger를 빼면 "focus"가 기본 — menuTrigger를 "input"(또는 "manual")로 적는다(결정 182)',
+        },
+      ],
+    },
+  },
   // 시험용 값 칸(결정 174 G1) — 견본의 날 <output>은 낭독기가 「0」 · 「output이(가) 비어 있음」을 읽는다. TestOut(aria-hidden)으로만
   {
     files: ["app/(kui)/**/*.tsx"],

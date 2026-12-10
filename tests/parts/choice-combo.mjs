@@ -125,9 +125,30 @@ export default [
         )
         t.eq((await lines(t)).length, 6, "모든 보기")
       },
-      "UC-32-02 키보드로 들어오면 안 비고 모든 보기": async (t) => {
+      // 결정 182 — 초점만으로는 열지 않는다(열린 동안 react-aria가 판 밖을 감춰 VoiceOver 커서가 갇혔다). Tab · 스크립트 초점(낭독기 커서가 옮긴 초점)
+      // 모두 닫힌 채 · ↓로 열면 안 비고 모든 보기
+      "UC-32-02 키보드로 들어오면 열지 않음 · ↓로 안 비고 모든 보기": async (
+        t
+      ) => {
+        // 초점을 react-aria가 받은 그림(data-focused) 뒤에 읽는다 — 초점에 여는 꼴이면 같은 그림에서 aria-expanded가 true
+        const focusedClosed = async (id, what) => {
+          await t.page
+            .locator(`${box(id)}[data-focused]`)
+            .waitFor({ timeout: WAIT_MS })
+          t.eq(
+            await t.$(box(id)).getAttribute("aria-expanded"),
+            "false",
+            `${what} — 접힘`
+          )
+          t.eq(await t.page.locator(panel).count(), 0, `${what} — 판 없음`)
+        }
         await t.open()
         await tabInto(t, "base")
+        await focusedClosed("base", "Tab")
+        await t.$(box("plain")).focus()
+        await focusedClosed("plain", "스크립트 초점")
+        await tabInto(t, "base")
+        await t.page.keyboard.press("ArrowDown")
         await opened(t)
         t.eq(await val(t, "base"), "한빛상사", "그대로")
         t.eq((await lines(t)).length, 6, "모든 보기(이름 그대로면)")
