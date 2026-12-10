@@ -85,6 +85,7 @@
     "check:theme": "node scripts/check-theme.mjs",
     "check:parts": "node scripts/check-parts.mjs",
     "sr:record": "node scripts/sr-run.mjs",
+    "sr:record:mac": "caffeinate -i node scripts/sr-run.mjs",
     "check:judgement": "node scripts/check-judgement.mjs",
     "check:common": "node scripts/check-common.mjs",
     "check:copies": "node scripts/check-copies.mjs",
