@@ -198,6 +198,36 @@ export default {
       },
       { context: { reducedMotion: "reduce" } }
     ),
+    "두 번 빠르게 · 움직임 줄이기 — 단추가 바로 사라져도 둘째 누름은 아래 본문에 닿지 않음 · 초점은 본문(UC-10-14 · 결정 186)":
+      Object.assign(
+        async (t) => {
+          // 움직임 줄이기면 첫 누름에 바로 맨 위 → 단추가 문서에서 빠진다 → 같은 자리 둘째 누름이 그 아래 본문에 떨어진다(고스트 클릭).
+          // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 사이가 늘어도 같은 연속 클릭(components/behavior/ghost-click.ts)
+          await t.openHeld()
+          await to(t, 2200)
+          await t.page.locator(BTN).waitFor()
+          const b = await t.page.locator(BTN).boundingBox()
+          const [x, cy] = [b.x + b.width / 2, b.y + b.height / 2]
+          await t.page.mouse.move(x, cy)
+          await t.page.mouse.down({ clickCount: 1 })
+          await t.page.mouse.up({ clickCount: 1 })
+          await t.page.locator(BTT).waitFor({ state: "detached" })
+          t.eq(await y(t), 0, "바로 맨 위")
+          await t.page.evaluate(() => {
+            window.__ghostHits = 0
+            document.addEventListener("pointerdown", () => window.__ghostHits++)
+          })
+          await t.page.mouse.down({ clickCount: 2 })
+          await t.page.mouse.up({ clickCount: 2 })
+          t.eq(
+            await t.page.evaluate(() => window.__ghostHits),
+            0,
+            "둘째 누름이 문서에 닿지 않음"
+          )
+          t.ok(await mainFocused(t), "초점은 본문")
+        },
+        { context: { reducedMotion: "reduce" } }
+      ),
     "두 번 빠르게 — 맨 위 · 초점은 본문": async (t) => {
       await down(t)
       // 첫 누름의 부드러운 스크롤이 맨 위에 닿으면 단추가 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 누름 사이가

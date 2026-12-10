@@ -4,6 +4,7 @@
 import {
   createContext,
   useContext,
+  useLayoutEffect,
   useMemo,
   type AnchorHTMLAttributes,
   type ElementType,
@@ -12,6 +13,7 @@ import {
 } from "react"
 import { I18nProvider, RouterProvider } from "react-aria-components"
 
+import { guardGhostClicks } from "./ghost-click.ts"
 import { requestLeave } from "./leave-guard-store.ts"
 
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -42,6 +44,8 @@ export function AriaRouter({
   children: ReactNode
 }) {
   const value = useMemo(() => ({ link, timeZone }), [link, timeZone])
+  // 고스트 클릭 막기(결정 186 — ghost-click.ts) — 앱 뿌리에 한 번. 레이아웃 효과라 자식의 효과(떠날 때 안내의 클릭 듣개)보다 먼저 듣는다
+  useLayoutEffect(() => guardGhostClicks(), [])
   return (
     <I18nProvider locale={locale}>
       <RouterProvider

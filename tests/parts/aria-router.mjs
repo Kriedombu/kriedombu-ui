@@ -60,6 +60,56 @@ export default {
           t.ok(await same(t), "떠나기는 앱 이동")
         }
       },
+    "UC-100-10 고스트 클릭 — 누르면 사라지는 단추의 둘째 누름은 아래 단추에 닿지 않음 · 500ms 뒤 누름은 지나감 · 같은 단추 두 번은 둘 다(결정 186)":
+      async (t) => {
+        // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 견본을 바꾸지 않고 날 단추 둘을 겹쳐 놓고 잰다.
+        // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 두 누름 사이가 늘어도 같은 연속 클릭으로 갈린다(옛 꼴 아래 1번)
+        await t.openHeld()
+        await hydrated(t, '[data-testid="menu"]')
+        await t.page.evaluate(() => {
+          const at = (b, top) =>
+            (b.style.cssText = `position:fixed;left:40px;top:${top}px;width:120px;height:40px;z-index:99`)
+          const button = (id) => {
+            const b = document.createElement("button")
+            b.id = id
+            b.textContent = id
+            return b
+          }
+          window.__ghost = { under: 0, same: 0 }
+          const under = button("ghost-under")
+          at(under, 40)
+          const top = button("ghost-top")
+          at(top, 40)
+          const same = button("ghost-same")
+          at(same, 120)
+          under.addEventListener("click", () => window.__ghost.under++)
+          top.addEventListener("click", () => top.remove())
+          same.addEventListener("click", () => window.__ghost.same++)
+          document.body.append(under, top, same)
+        })
+        const press = async (y, clickCount) => {
+          await t.page.mouse.move(100, y)
+          await t.page.mouse.down({ clickCount })
+          await t.page.mouse.up({ clickCount })
+        }
+        const got = () => t.page.evaluate(() => ({ ...window.__ghost }))
+        await press(60, 1)
+        t.eq(await t.page.locator("#ghost-top").count(), 0, "첫 누름이 지움")
+        await press(60, 2)
+        t.eq((await got()).under, 0, "둘째 누름은 아래 단추에 닿지 않음")
+        t.ok(
+          await t.page.evaluate(
+            () => document.activeElement?.id !== "ghost-under"
+          ),
+          "아래 단추에 초점 없음"
+        )
+        await t.tick(600)
+        await press(60, 1)
+        t.eq((await got()).under, 1, "500ms 뒤 누름은 지나감")
+        await t.tick(600)
+        await t.dbl(t.page.locator("#ghost-same"))
+        t.eq((await got()).same, 2, "같은 단추 두 번은 둘 다")
+      },
     "UC-100-09 떠날 때 안내 — 묻는 동안 · 「계속 입력」 뒤 이동 막대(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
       async (t) => {
         // 늦음 주입 — 메뉴 판이 닫히는 움직임을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21틀 뒤에 묻는다). 부하의 파이어폭스에서

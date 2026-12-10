@@ -1,5 +1,5 @@
 // 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 시험 줄 · UC-0 · UC-39 · UC-40
-import { focusIsHeld, hydrated } from "../overlay-lib.mjs"
+import { focusIsHeld, hydrated, settle } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
 const W = (id) => `[data-testid="${id}"] .kui-table-wide`
@@ -411,6 +411,49 @@ export default [
                 '[data-testid="live"] [data-pay="OR-1120-02"]'
               )
           )
+        },
+      "서버가 더블클릭보다 빨리 답함 — 창의 확인을 두 번 눌러도 둘째 누름은 창 아래에 닿지 않음 · 초점은 다음 줄의 같은 단추로(UC-39-15 · 결정 186)":
+        async (t) => {
+          // 고스트 클릭: 첫 누름 → 0.3초 처리(쥔 시계) → 창이 닫힘 → 같은 자리 둘째 누름. 쥔 시계라 두 누름 사이 performance.now는 300 —
+          // 사람의 더블클릭 간격(500) 안이다. 옛 꼴: 둘째 누름이 창 아래 쪽에 닿아 초점 돌려주기가 「사람이 옮김」으로 보고 비켰다
+          // (UC-39-08 시험이 2026-12-10 부하에서 잡은 30초 멈춤과 같은 꼴 — 지킴이 components/behavior/ghost-click.ts)
+          await t.openHeld()
+          await hydrated(t, '[data-pay="OR-1123-11"]')
+          const label = (x) =>
+            x.page.evaluate(() =>
+              document.activeElement?.getAttribute("aria-label")
+            )
+          await t.page.locator(`${W("live")} [data-pay="OR-1123-11"]`).click()
+          const dlg = t.page.locator('[data-slot="confirm-dialog"]')
+          await dlg.waitFor()
+          const ok = dlg.getByRole("button", { name: "입금 확인" })
+          // 여는 움직임이 다 끝난 자리
+          await settle(t)
+          const b = await ok.boundingBox()
+          const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]
+          await t.page.mouse.move(x, y)
+          await t.page.mouse.down({ clickCount: 1 })
+          await t.page.mouse.up({ clickCount: 1 })
+          await t.tick(300)
+          await dlg.waitFor({ state: "detached" })
+          await t.page.evaluate(() => {
+            window.__ghostHits = 0
+            document.addEventListener("pointerdown", () => window.__ghostHits++)
+          })
+          await t.page.mouse.down({ clickCount: 2 })
+          await t.page.mouse.up({ clickCount: 2 })
+          t.eq(
+            await t.page.evaluate(() => window.__ghostHits),
+            0,
+            "둘째 누름이 문서에 닿지 않음"
+          )
+          await focusIsHeld(
+            t,
+            "OR-1124-03 입금 확인",
+            "다음 줄의 같은 단추",
+            label
+          )
+          t.eq(await dlg.count(), 0, "창이 다시 열리지 않음")
         },
       "줄 메뉴 — 이름 · 열고 첫 항목 · Esc는 ⋯로 · 꺼진 항목 · 삭제 창 뒤 본문으로(UC-40)":
         async (t) => {
