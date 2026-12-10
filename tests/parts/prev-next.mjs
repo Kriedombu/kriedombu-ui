@@ -55,6 +55,7 @@ export default {
       },
     "빠르게 두 번 — 끝에서 멈춤(13으로 부르지 않음)": async (t) => {
       await t.open()
+      // 시계무관: 누를 때마다 한 칸(처리 중 · 타이머 없음) · 끝에서 멈춤 — 사이와 무관
       await t.dbl(btn(t, "end", "다음"))
       t.eq(await of(t, "end"), "12 / 12", "끝")
     },

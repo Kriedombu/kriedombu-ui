@@ -1,5 +1,5 @@
 // 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 시험 줄
-import { busyBeside } from "../lib.mjs"
+import { WAIT_MS, busyBeside } from "../lib.mjs"
 
 const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "text"]
 const BG = {
@@ -85,10 +85,11 @@ export default [
       },
       "처리 중 — 폭 그대로 · 다시 눌러도 한 번 · 흐리지 않음 · 이름에 글과 처리 중":
         async (t) => {
-          await t.open()
+          // 견본의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+          await t.openHeld()
           const a = await t.rect("@pend")
           await t.$("@pend").click()
-          await t.wait(100)
+          await t.page.waitForSelector('[data-testid="pend"][data-pending]')
           await t.$("@pend").click({ force: true })
           await t.$("@pend").click({ force: true })
           t.eq(await t.$("@pend-count").textContent(), "1", "누른 수")
@@ -105,7 +106,11 @@ export default [
             /변경 사항 저장 처리 중/.test(await t.aria("@pend")),
             "읽는 글 「변경 사항 저장 처리 중」"
           )
-          await t.wait(1700)
+          await t.tick(1500)
+          await t.page.waitForSelector(
+            '[data-testid="pend"]:not([data-pending])',
+            { timeout: WAIT_MS }
+          )
           t.eq(await t.rect("@pend"), a, "끝난 뒤 상자")
         },
       "처리 중 글 — 도는 표시가 글 앞에 나란히 · 겹침 0 · 세로 가운데(세 밀도 · W2 D2 1)":
@@ -135,11 +140,15 @@ export default [
           }
         },
       "처리 중인 폼 — Enter로도 두 번째 제출 0": async (t) => {
-        await t.open()
+        // 견본의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누른 Enter가 처리 중이 끝난 뒤에 와 다시 제출됐다(SLOWMO=1500 옛 꼴)
+        await t.openHeld()
         const input = t.page.locator('[data-testid="pend-form"] input')
         await input.focus()
         await t.page.keyboard.press("Enter")
-        await t.wait(80)
+        await t.page.waitForSelector(
+          '[data-testid="pend-form"] button[data-pending]',
+          { timeout: WAIT_MS }
+        )
         await t.page.keyboard.press("Enter")
         await t.page.keyboard.press("Enter")
         t.eq(await t.$("@submits").textContent(), "1", "제출 수")
@@ -215,7 +224,12 @@ export default [
       ) => {
         await t.open()
         const dl = t.page.waitForEvent("download")
-        await t.dbl(t.$("@download"))
+        // 0.5초 막음은 누름 사건의 e.timeStamp(DownloadAnchor.tsx — 사건이 생긴 실제 시각)로 잰다. 쥔 시계(page.clock)는 사건 시각을 멈추지 못해
+        // 두 누름을 쪽 안 한 번에 보낸다(사이 0 — 부하에서 Playwright 두 누름 사이가 0.5초를 넘어 「2 ≠ 1」 · DOUBLE_GAP=600 옛 꼴 빨강)
+        await t.$("@download").evaluate((a) => {
+          a.click()
+          a.click()
+        })
         const name = (await dl).suggestedFilename().normalize("NFC")
         t.ok(/^상품-\d+\.svg$/.test(name), `이름 ${name}`)
         t.eq(await t.$("@starts").textContent(), "1", "시작 알림 한 번")

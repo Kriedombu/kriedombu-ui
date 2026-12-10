@@ -205,6 +205,7 @@ export default [
         await t.open()
         await submit(t)
         await t.page.locator(`${SUM} a`).first().click()
+        // 시계무관: 제출마다 요약을 다시 그리고 초점을 준다(타이머 없음) — 둘째 제출이 언제 와도 요약 하나 · 초점 요약
         await t.dbl(t.$("@submit"))
         await t.wait(150)
         t.eq(await active(t), "summary", "다시 초점")

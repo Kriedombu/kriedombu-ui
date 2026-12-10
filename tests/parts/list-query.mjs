@@ -245,7 +245,8 @@ export default {
             document.querySelector('[data-testid="count"]')?.textContent ?? ""
           )
         )
-        await t.wait(300)
+        // 거른 글이 뜬 때 = 디바운스가 돌아 브라우저에서 거르기로 정한 때(서버로 보낸다면 같은 자리에서 나감) — 나간 요청이 끝난 뒤 센다
+        await rsc.settled()
         t.eq(rsc.n, 0, "서버 요청 0")
         t.ok(!search(t).has("q"), "주소에 검색어 없음")
         const shown = await rows(t)
@@ -258,7 +259,8 @@ export default {
         rsc.reset()
         await q(t).fill("원두")
         await urlHas(t, /q=원두/)
-        await t.wait(400)
+        // 고정 쉼(0.4초) 뒤 한 번 읽지 않고 — 받기가 나가 끝날 때까지(조건)
+        await rsc.settled(1)
         t.eq(rsc.n, 1, "서버에 한 번")
       },
     "UC-101-13 자바스크립트 없이 검색 폼 — GET · keepFor가 다른 조건을 싣고 검색어 · 페이지는 뺌":

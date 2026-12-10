@@ -748,17 +748,20 @@ export default [
       "앱이 처리 중을 정함 — 끝나면 닫힘 · 이유가 있으면 열린 채": async (
         t
       ) => {
-        await t.open()
+        // 견본의 처리 중 0.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 처리 중이 끝난 뒤에 와 다시 불렸다(DOUBLE_GAP=600 옛 꼴 「2 ≠ 1」)
+        await t.openHeld()
         await open(t, "pending-app")
         await t.dbl(t.$(ACT))
         t.eq(await num(t, "pending-n"), "1", "한 번")
         await t.page.keyboard.press("Escape")
+        await t.tick(500)
         await t.page.locator(`${DLG} [data-slot="alert"]`).waitFor()
         t.eq(await count(t, S), 1, "열린 채")
         await t.$(ACT).click()
+        await t.tick(500)
         await gone(t, S)
         t.eq(await num(t, "pending-n"), "2", "두 번째")
-        await focusIs(t, "pending-app")
+        await focusIsHeld(t, "pending-app")
       },
       "열린 채 axe — 기본": openAxe((t) => open(t, "basic")),
       "열린 채 axe — 처리 중": openAxe(async (t) => {

@@ -109,7 +109,10 @@ export default {
       },
     "UC-105-03 두 번 누름 — 전송 1 · isPending(흐리지 않음 · 폭 그대로 · 처리 중 글)":
       async (t) => {
-        await start(t)
+        // 견본의 응답 0.4초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 응답 뒤에 와 처리 중을 놓쳤다(SLOWMO=1500 옛 꼴 빨강).
+        // 쥔 시계는 다시 연 문서에도 이어진다(page.clock — 심기 · 멈춤을 새 문서에 다시 건다)
+        await t.openHeld()
+        await hydrated(t, '[data-testid="save"]')
         await fill(t)
         const w = (await t.rect("@save")).w
         await t.$("@save").click()
@@ -119,6 +122,7 @@ export default {
         t.eq(await t.css("@save", "opacity"), "1", "흐리지 않음")
         t.eq((await t.rect("@save")).w, w, "폭")
         t.ok(/처리 중/.test(await t.$("@save").innerText()), "읽는 글")
+        await t.tick(400)
         await idle(t)
         t.eq((await sent(t)).length, 1, "전송 1")
         // 다시 그리기 전에 두 번(같은 일 안의 제출 둘) — 단추가 아니라 훅이 막는다
@@ -130,6 +134,7 @@ export default {
           f.requestSubmit()
         })
         await t.page.waitForSelector('[data-testid="save"][data-pending]')
+        await t.tick(400)
         await idle(t)
         t.eq((await sent(t)).length, 1, "같은 일 안의 두 제출도 전송 1")
       },

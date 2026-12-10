@@ -482,6 +482,7 @@ export default {
         await input(t, "manual").fill("감귤")
         await t.wait(1000)
         t.eq(await log(t, "manual"), "", "0회")
+        // 시계무관: 같은 값은 한 번만 알린다(use-search-text same) — 둘째 누름이 언제 와도 1회
         await t.dbl(go(t, "manual"))
         t.eq(await log(t, "manual"), "「감귤」", "1회")
         await input(t, "manual").fill("박스")

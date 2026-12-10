@@ -200,7 +200,12 @@ export default {
     ),
     "두 번 빠르게 — 맨 위 · 초점은 본문": async (t) => {
       await down(t)
-      await t.dbl(t.$(BTN))
+      // 첫 누름의 부드러운 스크롤이 맨 위에 닿으면 단추가 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 누름 사이가
+      // 부하에서 늘면 둘째 누름이 사라진 단추 아래의 본문에 닿아 초점을 옮겼다(DOUBLE_GAP=1500 옛 꼴 「초점」 빨강) — 두 누름을 쪽 안 한 번에(사이 0)
+      await t.$(BTN).evaluate((b) => {
+        b.click()
+        b.click()
+      })
       t.eq(await top(t), 0, "맨 위")
       t.ok(await mainFocused(t), "초점")
     },

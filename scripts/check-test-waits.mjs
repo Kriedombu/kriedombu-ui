@@ -88,6 +88,16 @@
 //      사이에 기다리는 도구(settle · t.still · t.box …)나 쉼이 없으면. 들어오는 움직임(투명도 · 63 풍선 0.15초) 중에는 글과 바탕이 섞인 색으로 읽혀
 //      color-contrast가 빨강이 된다(admin-frame 「접힌 막대 사용자 단추」 풍선 #7a8072 / #f8faf7 3.87 — 부하 180벌 중 1 · 2026-12-07 결정 161 G2).
 //      근거: axe-core color-contrast는 그때 계산된 색(투명도 포함)을 잰다 — 움직임이 끝난 뒤 재야 한다(Deque axe-core rule-descriptions color-contrast)
+//   ㉗ (처리 중에 다시 누름 — 첫 일의 창을 쥐지 않음) 「두 번(n번) 눌러도 한 번」을 재는 시험이 첫 누름의 일(앱 타이머 · 서버 받기 · 움직임)을
+//      시험 쪽에서 쥐지 않고 둘째 누름이 실제 시간 안에 오기를 바라면, 부하(동시 4 · 누름 사이 300-1,000ms — tests/lib.mjs pressTwice 머리말)에서 둘째 누름이
+//      첫 일이 끝난 뒤에 와 부품이 맞게 다시 한다(frame-5a UC-5A-05 「한 번: 2 ≠ 1」 · data-table UC-39-08 둘째 누름이 닫힌 창 아래에 닿아 초점 30초 멈춤 2026-12-10 ·
+//      주입 SLOWMO=1500 · DOUBLE_GAP=600 옛 꼴 빨강). 시험 줄(「이름」: (t) => …)마다
+//      (가) t.dbl( · pressTwice( — (나) 같은 과녁을 이어서(사이에는 쉼 · 기다림만) 두 번 이상 누르고(click · tap · Enter · Space · 되풀이 안의 누름) 그 뒤 첫 t.eq가 1 · "1" —
+//      둘 다 그 줄에 쥔 표시(t.openHeld · clock.install · pauseAt · holdRsc · pressWhilePending · __kuiHold — 도움 함수 너머까지)가 없고, 그 문장(이나 감싼 문장)
+//      바로 위에 「// 시계무관: 까닭」(결과가 누름 사이와 무관) · 「// 처리 중 보장: 까닭」(타이머 없는 걸쇠) 주석이 없으면 빨강. 쪽 안 한 번(evaluate)의 누름은 세지 않는다.
+//      (다) countRsc의 .n을 고정 쉼(t.wait · waitForTimeout) 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(rsc.settled · pressWhilePending).
+//      근거: Playwright Clock(https://playwright.dev/docs/clock — pauseAt 뒤에는 runFor · fastForward 전에 타이머가 돌지 않음) ·
+//      Playwright Route(https://playwright.dev/docs/api/class-route — 처리기가 기다린 뒤 route.continue()) · 판정 표 「시계무관: 까닭」(tests/judgement.mjs)과 같은 표시
 // 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 시험용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
@@ -193,6 +203,8 @@ const some = (node, pred) => {
 
 const bad = []
 let blocks = 0
+/** ㉗ 센 곳 — 빠르게 두 번 · 여러 번 누름 + 한 번 · 그 가운데 쥐거나 까닭 표시로 통과한 곳 */
+const tally27 = { dbl: 0, repeat: 0, ok: 0 }
 /** ⑨ 파일마다 실제 시간 쉼 수 — t.wait(…) · ….waitForTimeout(…) */
 const sleeps = {}
 for (const file of files) {
@@ -626,6 +638,225 @@ for (const file of files) {
       }
     })
   })
+
+  // ㉗ 처리 중에 다시 누름 — 첫 일의 창을 시험이 쥐지 않음(머리글 ㉗)
+  if (path.resolve(file) !== LIB) {
+    // 시험 줄 — 「이름」: (t) => … · Object.assign((t) => …, …) · openAxe((t) => …)
+    const testFns = []
+    each(sf, (n) => {
+      if (!ts.isPropertyAssignment(n) || !n.initializer) return
+      let fn = n.initializer
+      if (ts.isCallExpression(fn)) fn = fn.arguments[0]
+      if (
+        fn &&
+        (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn)) &&
+        fn.parameters[0] &&
+        ts.isIdentifier(fn.parameters[0].name) &&
+        fn.parameters[0].name.text === "t"
+      )
+        testFns.push(fn)
+    })
+    // 첫 일의 창을 쥔 표시 — 쥔 시계 · 붙잡은 받기 · 견본 손잡이(도움 함수 너머까지)
+    const holds27 = through((n) => {
+      if (ts.isCallExpression(n)) {
+        const { free, prop, on } = nameOf(n)
+        if (
+          /^(openHeld|pauseAt|holdRsc|pressWhilePending)$/.test(
+            free ?? prop ?? ""
+          )
+        )
+          return true
+        if (prop === "install" && on && /clock$/.test(on.getText(sf)))
+          return true
+      }
+      return (
+        (ts.isIdentifier(n) || ts.isStringLiteral(n)) &&
+        /__kuiHold/.test(n.text)
+      )
+    })
+    const MARK27 = /\/\/\s*(시계무관|처리 중 보장):\s*\S/
+    /** 그 문장이나 감싼 문장(시험 몸까지)의 바로 위 주석에 까닭 표시가 있는가 */
+    const marked27 = (node, body) => {
+      for (let p = node; p && p !== body; p = p.parent) {
+        if (!ts.isStatement(p)) continue
+        const cs = ts.getLeadingCommentRanges(src, p.getFullStart()) ?? []
+        if (cs.some((c) => MARK27.test(src.slice(c.pos, c.end)))) return true
+      }
+      return false
+    }
+    const isKey27 = (a) =>
+      a &&
+      (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) &&
+      /^(Enter|Space| )$/.test(a.text)
+    /** 문장 안의 누름 — [과녁 글] (쪽 안 함수의 누름 · 마우스 좌표 누름은 빼고) */
+    const presses27 = (stmt) => {
+      const out = []
+      // 안쪽 블록(갈래 · 되풀이의 { }) · 안쪽 함수는 따로 본다 — 그 문장 자체의 누름만
+      const walk = (n, fn) => {
+        fn(n)
+        ts.forEachChild(n, (c) => {
+          if (c !== stmt && (ts.isBlock(c) || ts.isFunctionLike(c))) return
+          walk(c, fn)
+        })
+      }
+      walk(stmt, (n) => {
+        if (!ts.isCallExpression(n) || inPage(n)) return
+        const { free, prop, on } = nameOf(n)
+        if (
+          free === "pressTwice" ||
+          (prop === "dbl" && on?.getText(sf) === "t")
+        )
+          out.push({ dbl: true, target: n.arguments[0]?.getText(sf) ?? "?" })
+        else if ((prop === "click" || prop === "tap") && on) {
+          const who = on.getText(sf)
+          if (!/\.mouse$/.test(who)) out.push({ target: who })
+        } else if (prop === "press" && on && isKey27(n.arguments[0]))
+          out.push({
+            target: /\.keyboard$/.test(on.getText(sf))
+              ? "글쇠"
+              : on.getText(sf),
+          })
+      })
+      return out
+    }
+    /** 누름 사이에 끼어도 이어진 누름으로 보는 문장 — 쉼 · 기다림(단언 · 초점 옮김이 끼면 따로 누른 것) */
+    const filler27 = (stmt) => {
+      const e = ts.isExpressionStatement(stmt) ? stmt.expression : null
+      const call =
+        e && ts.isAwaitExpression(e) && ts.isCallExpression(e.expression)
+          ? e.expression
+          : null
+      return Boolean(
+        call &&
+        /^(wait|waitForTimeout|waitForSelector|waitFor|waitForFunction)$/.test(
+          nameOf(call).prop ?? ""
+        )
+      )
+    }
+    /** t.eq(…, 1 | "1", …) — 한 번 */
+    const once27 = (stmt) =>
+      some(stmt, (n) => {
+        if (!ts.isCallExpression(n) || nameOf(n).prop !== "eq") return false
+        const b = n.arguments[1]
+        return Boolean(
+          b &&
+          ((ts.isNumericLiteral(b) && b.text === "1") ||
+            (ts.isStringLiteral(b) && b.text === "1"))
+        )
+      })
+    for (const fn of testFns) {
+      const body = fn.body
+      if (!ts.isBlock(body)) continue
+      const held = holds27(body)
+      each(body, (blk) => {
+        if (!ts.isBlock(blk)) return
+        // 이 블록이 다른 시험 줄의 몸이면 그 줄이 본다
+        if (blk !== body && testFns.includes(blk.parent)) return
+        const st = [...blk.statements]
+        /** 앞 이어진 누름이 끝난 자리 — 그 안의 문장은 다시 세지 않는다 */
+        let runEnd = -1
+        st.forEach((s, i) => {
+          const ps = presses27(s)
+          if (!ps.length) return
+          const where = `${file}:${line(s)}`
+          const exempt = held || marked27(s, body)
+          // (가) 빠르게 두 번(t.dbl · pressTwice)
+          if (ps.some((p) => p.dbl)) {
+            tally27.dbl++
+            if (exempt) tally27.ok++
+            else
+              bad.push(
+                `${where} ㉗ 빠르게 두 번(t.dbl · pressTwice)인데 첫 누름의 일을 시험이 쥐지 않음 — 둘째 누름이 첫 일(타이머 · 받기 · 움직임) 안에 오는지가 부하에 달림(t.openHeld + t.tick · pressWhilePending · 쪽 안 한 번의 누름 · 사이와 무관하면 바로 위에 「// 시계무관: 까닭」)`
+              )
+            return
+          }
+          if (i <= runEnd) return
+          // (나) 같은 과녁을 두 번 이상 누른 뒤 「한 번」을 단언 — 이 문장부터 이어진 누름(사이에는 쉼 · 기다림만)
+          const seen = new Map()
+          // 되풀이 안의 누름은 두 번으로 센다
+          const isLoop = (x) =>
+            ts.isForStatement(x) ||
+            ts.isForOfStatement(x) ||
+            ts.isForInStatement(x) ||
+            ts.isWhileStatement(x) ||
+            ts.isDoStatement(x)
+          const add = (stmt) => {
+            const k = isLoop(stmt) ? 2 : 1
+            for (const p of presses27(stmt))
+              seen.set(p.target, (seen.get(p.target) ?? 0) + k)
+          }
+          add(s)
+          let last = i
+          for (let k = i + 1; k < st.length && k <= last + 2; k++) {
+            const pk = presses27(st[k])
+            if (pk.some((p) => p.dbl)) break
+            if (pk.length) {
+              add(st[k])
+              last = k
+            } else if (!filler27(st[k])) break
+          }
+          runEnd = last
+          if (![...seen.values()].some((v) => v >= 2)) return
+          // 이어진 누름 뒤 첫 t.eq(다음 누름 전 · 열 문장 안)가 「한 번」을 단언하는가
+          const isEq = (x) =>
+            some(x, (n) => ts.isCallExpression(n) && nameOf(n).prop === "eq")
+          const firstEq = st
+            .slice(last + 1, last + 11)
+            .find((x) => isEq(x) || presses27(x).length)
+          if (!firstEq || !isEq(firstEq) || !once27(firstEq)) return
+          tally27.repeat++
+          if (exempt) tally27.ok++
+          else
+            bad.push(
+              `${where} ㉗ 같은 과녁을 여러 번 누른 뒤 「한 번」을 단언하는데 첫 일의 창을 시험이 쥐지 않음 — 다시 누름이 처리 중에 오는지가 부하에 달림(t.openHeld + t.tick · holdRsc · pressWhilePending · __kuiHold · 쪽 안 한 번의 누름 · 걸쇠면 바로 위에 「// 처리 중 보장: 까닭」)`
+            )
+        })
+      })
+    }
+    // (다) countRsc의 n을 고정 쉼 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(countRsc settled · pressWhilePending)
+    const counters = new Set()
+    each(sf, (n) => {
+      if (
+        ts.isVariableDeclaration(n) &&
+        ts.isIdentifier(n.name) &&
+        n.initializer &&
+        ts.isCallExpression(n.initializer) &&
+        nameOf(n.initializer).free === "countRsc"
+      )
+        counters.add(n.name.text)
+    })
+    const sleeps27 = (stmt) =>
+      some(stmt, (n) => {
+        if (!ts.isCallExpression(n)) return false
+        const { prop, on } = nameOf(n)
+        return (
+          prop === "waitForTimeout" ||
+          (prop === "wait" && on && ts.isIdentifier(on) && on.text === "t")
+        )
+      })
+    const readsN27 = (stmt) =>
+      some(
+        stmt,
+        (n) =>
+          ts.isPropertyAccessExpression(n) &&
+          n.name.text === "n" &&
+          ts.isIdentifier(n.expression) &&
+          counters.has(n.expression.text)
+      )
+    if (counters.size)
+      each(sf, (blk) => {
+        if (!ts.isBlock(blk)) return
+        const st = [...blk.statements]
+        st.forEach((s, i) => {
+          if (!sleeps27(s)) return
+          const x = st.slice(i + 1, i + 4).find(readsN27)
+          if (x)
+            bad.push(
+              `${file}:${line(x)} ㉗ 고정 쉼(${line(s)}줄) 뒤 RSC 수(countRsc .n)를 한 번 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(rsc.settled(n) · pressWhilePending)`
+            )
+        })
+      })
+  }
 }
 // ⑦ 브라우저를 띄우는 시험기는 시간 제한 단위(runUnit)를 쓴다
 const LAUNCH_ROOTS = (
@@ -1157,5 +1388,5 @@ if (bad.length) {
   process.exit(1)
 }
 console.log(
-  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
+  `시험이 재는 때 검사 통과 — ${ROOTS.join(" · ")} 파일 ${files.length} · 블록 ${blocks} · 꼴 여섯(① 보임만 뒤 자리 ② 스크롤 넣고 읽기 ③ 약속 판정 ④ scrollTo 뒤 누름 ⑤ --k 수 ⑥ React 키로 붙음) · ⑦ 브라우저를 띄우는 시험기 ${launchers}(${LAUNCH_ROOTS.join(" · ")}) 모두 runUnit · ⑧ 기다림 상한 ${WAIT_DEFAULT} 밑의 수 0(시험 ${files.length} + 시험기 폴더 ${capFiles}) · ⑫ 차트 들어옴 t.entered(파일 ${enterFiles}) · ⑬ 시계 심기 ${installs}곳 모두 pauseAt · ⑭ 치기 ${typeCalls}곳 모두 t.type · typeInto · ⑮ runBeforeUnload 0 · ⑯ 두 번 누름 ${dblCalls}곳 모두 t.dbl · pressTwice · ⑰ 날 goto ${gotoReady + gotoBefore}곳(붙기 기다림 ${gotoReady} · 「붙기 전」 ${gotoBefore}) · ⑱ 붙기 기다림은 드러냄까지 · 날 붙은 표시 기다림 ${rawMarkWaits} · ⑲ 폭 바꾼 뒤 크기 멈춤(guardPage · setViewport) · 날 setViewportSize ${rawResizes} · ⑳ 헛 waitForURL 감쌈 · ㉑ networkidle ${idleWaits}곳 모두 까닭 주석 · ㉒ axe 입구 하나(부르는 파일 ${axeCallers} · 재기 전 조용함) · ㉓ iframe 안 붙기 · ㉔ 쪽 열기 뒤 크기 멈춤(움직임 뺌) · ㉕ 그림 본 때끼리의 사이 0 · ㉗ 처리 중에 다시 누름 ${tally27.dbl + tally27.repeat}곳(빠르게 두 번 ${tally27.dbl} · 여러 번 + 한 번 ${tally27.repeat}) 모두 쥠 · 까닭 표시(${tally27.ok}) · 고정 쉼 뒤 RSC 수 0 · ⑨ 실제 시간 쉼 ${Object.values(sleeps).reduce((a, b) => a + b, 0)}(파일 ${Object.keys(sleeps).length}) · 시계 없는 판정 줄 ${tableRows.length} — 기준보다 늘지 않음${lowered ? ` · 줄어든 곳 ${lowered} — --update로 기준을 내린다` : ""}`
 )

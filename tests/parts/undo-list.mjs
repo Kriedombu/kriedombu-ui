@@ -19,7 +19,9 @@ export default [
     tests: {
       "삭제 — 묻지 않고 그 자리에 글과 실행 취소 · onRemove 한 번 · 초점은 그 실행 취소(UC-43-01 · 05 30-19)":
         async (t) => {
-          await t.open()
+          // 0.5초 막음은 performance.now로 잰다(UndoList.tsx) — 쥔 시계로. 실제 시간이면 부하에서 두 누름 사이가 0.5초를 넘어
+          // 둘째 누름이 그 자리에 생긴 실행 취소를 눌렀다(DOUBLE_GAP=600 옛 꼴 30초 멈춤)
+          await t.openHeld()
           await hydrated(t, del("list", "친환경 완충재"))
           const y = (await t.rect(item("list", 1))).y
           await t.dbl(t.page.locator(del("list", "친환경 완충재")))

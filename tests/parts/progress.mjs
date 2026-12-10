@@ -623,6 +623,7 @@ export default [
           const b = t.$('[data-testid="busy"] button')
           t.eq((await b.innerText()).trim().split("\n")[0], "중단", "글")
           const w = (await t.rect('[data-testid="busy"] button')).w
+          // 처리 중 보장: 첫 누름이 isAborting을 켜고 풀지 않는다(ProgressBar.tsx BusyNote — 타이머 없는 걸쇠)
           await t.dbl(b)
           await b.click({ force: true })
           t.eq(await t.$("@aborts").textContent(), "1", "한 번")

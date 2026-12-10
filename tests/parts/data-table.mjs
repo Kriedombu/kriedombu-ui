@@ -1,5 +1,5 @@
 // 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 시험 줄 · UC-0 · UC-39 · UC-40
-import { hydrated } from "../overlay-lib.mjs"
+import { focusIsHeld, hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
 const W = (id) => `[data-testid="${id}"] .kui-table-wide`
@@ -366,8 +366,15 @@ export default [
       },
       "입금 확인 연달아 — 초점이 다음 줄의 같은 단추로 · 거절은 창 안 이유 · 닫으면 단추가 사라짐(UC-39-08 · 09 · 10)":
         async (t) => {
-          await t.open()
+          // 견본의 입금 확인 0.3초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 창이 닫힌 뒤 아래 쪽에 닿아
+          // 초점 돌려주기가 「사람이 초점을 옮김」으로 보고 비켰다(refocus.ts — 맞는 동작 · DOUBLE_GAP=600 옛 꼴 30초 멈춤).
+          // 창이 사라진 뒤에 시계를 한 틀씩 옮긴다 — 먼저 많이 옮기면 초점 돌려주기의 틀 상한(60)이 창이 있는 동안 다 지난다
+          await t.openHeld()
           await hydrated(t, '[data-pay="OR-1123-11"]')
+          const label = (x) =>
+            x.page.evaluate(() =>
+              document.activeElement?.getAttribute("aria-label")
+            )
           for (const [id, next] of [
             ["OR-1123-11", "OR-1124-03 입금 확인"],
             ["OR-1124-03", "OR-1122-04 입금 확인"],
@@ -376,12 +383,9 @@ export default [
             const dlg = t.page.locator('[data-slot="confirm-dialog"]')
             await dlg.waitFor()
             await t.dbl(dlg.getByRole("button", { name: "입금 확인" }))
+            await t.tick(300)
             await dlg.waitFor({ state: "detached" })
-            await t.page.waitForFunction(
-              (n) => document.activeElement?.getAttribute("aria-label") === n,
-              next,
-              { timeout: WAIT_MS }
-            )
+            await focusIsHeld(t, next, `${id} 다음 줄의 같은 단추`, label)
             t.eq(
               await t.page.locator(`${W("live")} [data-pay="${id}"]`).count(),
               0,
@@ -392,6 +396,7 @@ export default [
           const dlg = t.page.locator('[data-slot="confirm-dialog"]')
           await dlg.waitFor()
           await dlg.getByRole("button", { name: "입금 확인" }).click()
+          await t.tick(300)
           await t.page
             .getByText("이미 다른 담당자가 입금을 확인했습니다")
             .waitFor()
@@ -481,6 +486,7 @@ export default [
           // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
           await t.page.locator(trig).click()
           await at("메뉴 6", menu.waitFor())
+          // 시계무관: 첫 누름에 메뉴가 닫혀 둘째 누름은 닫히는 메뉴(움직임 — 쥔 시계 밖)나 그 아래에 닿는다 — onAction 수는 사이와 무관(DOUBLE_GAP=1500에서도 초록)
           await t.dbl(t.page.getByRole("menuitem", { name: "복제" }))
           await t.wait(400)
           t.eq(await t.$("@acts").textContent(), "2", "onAction 수")

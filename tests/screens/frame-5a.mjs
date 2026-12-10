@@ -1,5 +1,5 @@
 // 5A 이어지는 표 — 명세 70 5A(시험: 열 여섯 표가 375에서 문서를 밀지 않음 · 판마다 이름이 다름) · UC-5A-01-10
-import { countRsc } from "../behavior-lib.mjs"
+import { pressWhilePending } from "../behavior-lib.mjs"
 import {
   addressCheck,
   begin,
@@ -117,14 +117,11 @@ export default {
           "다른 판"
         )
         await hydrated(t, '[data-testid="table-accounts"] button')
-        const rsc = countRsc(t.page)
         const b = t.page.locator('[data-testid="table-accounts"] button', {
           hasText: "다시 시도",
         })
-        await b.click()
-        await b.click({ force: true })
-        await t.wait(1500)
-        t.eq(rsc.n, 1, "한 번")
+        // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+        t.eq(await pressWhilePending(t, b), 1, "한 번")
       },
     "UC-5A-06 많음(표마다 200줄) — 판마다 이어지고 화면 하나만 스크롤": async (
       t

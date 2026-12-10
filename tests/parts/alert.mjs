@@ -1,5 +1,6 @@
 // 65 Alert · AlertActions · AlertList · AlertRejects — 명세 50의 시험 줄 · UC-65 · UC-라-02 · UC-마
 import { axe } from "../axe.mjs"
+import { WAIT_MS } from "../lib.mjs"
 
 const TONES = {
   info: "info-foreground",
@@ -253,6 +254,7 @@ export default [
           const b = t.$(`[data-testid="${id}"] [data-slot="alert-remove-all"]`)
           t.eq(await b.innerText(), `담지 못한 품목 ${n}개 제거`, `${n}`)
           // 마우스 두 번 — 둘째 누름은 사라진 자리의 아래 것을 누른다. 초점은 글쇠로 본다
+          // 시계무관: 첫 누름에 알림째 곧바로 사라져(타이머 없음) 둘째 누름은 그 아래에 닿거나 같은 단추면 0.5초 막음 — 수는 사이와 무관
           if (n === 100) {
             await b.focus()
             await t.page.keyboard.press("Enter")
@@ -272,13 +274,17 @@ export default [
         )
       },
       "빠르게 두 번 눌러도 누른 줄만 — 밀려 올라온 줄은 그대로": async (t) => {
-        await t.open()
+        // 0.5초 막음은 performance.now로 잰다(Alert.tsx AGAIN_MS) — 쥔 시계로. 실제 시간이면 부하에서 두 누름 사이가 0.5초를 넘어
+        // 밀려 올라온 줄까지 지웠다(DOUBLE_GAP=600 옛 꼴 「cb0,pb1 ≠ cb0」). 「뒤에는 됨」은 시계를 0.6초 옮긴 뒤
+        await t.openHeld()
         await t.dbl(btn(t, "rej", 0))
-        await t.wait(200)
         t.eq(await t.$("@rej-log").textContent(), "cb0", "한 줄만")
-        await t.wait(600)
+        await t.tick(600)
         await btn(t, "rej", 0).click()
-        await t.wait(100)
+        await t.page
+          .locator('[data-testid="rej-log"]', { hasText: "cb0,pb1" })
+          .waitFor({ timeout: WAIT_MS })
+          .catch(() => {})
         t.eq(await t.$("@rej-log").textContent(), "cb0,pb1", "뒤에는 됨")
       },
       "폼 — 성공은 토스트라 폼이 밀리지 않고, 거절만 위에": async (t) => {

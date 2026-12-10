@@ -304,6 +304,7 @@ const linkCard = {
             window.__kuiGo++
         })
       })
+      // 처리 중 보장: 첫 누름이 견본의 isPending을 켜고 풀지 않는다(link-card.tsx 감싼 div onClick — 타이머 없는 걸쇠)
       await t.$("@pend").click()
       await t.$("@pend").click({ force: true, noWaitAfter: true })
       await t.$("@pend").click({ force: true, noWaitAfter: true })

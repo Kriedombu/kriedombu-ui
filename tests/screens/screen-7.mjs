@@ -1,5 +1,5 @@
 // 화면7 대시보드 + 어드민 셸(틀 공통) — 명세 70 화면7 · 틀 공통 · UC-화면7-01-12 · UC-틀공통 · 05 「이동 · 글」 80(NavLocation)
-import { countRsc } from "../behavior-lib.mjs"
+import { pressWhilePending } from "../behavior-lib.mjs"
 import { headerH } from "../lib.mjs"
 import {
   addressCheck,
@@ -188,11 +188,8 @@ export default {
         hasText: "다시 시도",
       })
       await hydrated(t, '[data-testid="chart"] button')
-      const rsc = countRsc(t.page)
-      await btn.click()
-      await btn.click({ force: true })
-      await t.wait(1500)
-      t.eq(rsc.n, 1, "받기 한 번")
+      // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+      t.eq(await pressWhilePending(t, btn), 1, "받기 한 번")
     },
     "UC-화면7-12 시계를 자정 앞뒤로 — 그림이 같다(틀은 시계를 읽지 않음)":
       async (t) => {

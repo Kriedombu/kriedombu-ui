@@ -237,14 +237,19 @@ export default {
         )
       },
     "UC-20-10 다시 시도 — 빠르게 두 번 눌러도 1회 · 크기 그대로": async (t) => {
-      await t.open()
+      // 견본의 다시 시도 0.9초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 · 셋째 누름이 일이 끝난 뒤에 와 다시 시도가 늘었다(SLOWMO=1500 옛 꼴)
+      await t.openHeld()
       const b = row(t, "계획서").getByRole("button")
       const w = (await b.boundingBox()).width
       await t.dbl(b)
       await b.click({ force: true })
       t.eq(await t.$("@retries").textContent(), "1", "1회")
       t.eq((await b.boundingBox()).width, w, "폭")
-      await t.wait(1600)
+      // 일을 끝내고 — 도는 화살표의 바퀴 끝(CSS 움직임 · 시계 밖)에 처리 중이 풀린다
+      await t.tick(900)
+      await b
+        .and(t.page.locator(":not([data-pending])"))
+        .waitFor({ timeout: WAIT_MS })
       await b.click()
       t.eq(await t.$("@retries").textContent(), "2", "끝나면 다시")
     },

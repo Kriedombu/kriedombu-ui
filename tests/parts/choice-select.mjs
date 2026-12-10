@@ -458,6 +458,7 @@ const select = {
       },
     "UC-31-11 빠르게 두 번 누르면 값 그대로": async (t) => {
       await t.open()
+      // 시계무관: 누를 때마다 판을 열고 닫는다 — 고르기가 없어 값 · onChange는 사이와 무관
       await t.dbl(t.$(trig("base")))
       await t.wait(400)
       t.eq(await t.$("@base-count").textContent(), "0", "onChange")
@@ -784,6 +785,7 @@ const multi = {
     "UC-33-09 같은 줄을 빠르게 두 번 — 켰다 꺼짐 · 열린 채": async (t) => {
       await t.open()
       await open(t, "base")
+      // 시계무관: 같은 줄을 누를 때마다 켜고 끈다(여러 고르기 · 판은 열린 채) — 사이와 무관
       await t.dbl(t.$(opt(2)))
       t.eq(await t.$("@base-value").textContent(), "", "값")
       t.eq(await t.page.locator(panel).count(), 1, "열린 채")

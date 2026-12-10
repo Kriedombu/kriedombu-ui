@@ -217,7 +217,8 @@ export default [
           t.eq(await floatH(t), 0, "높이를 지움")
         },
       "두 번 누름이 다음 줄까지 제거하지 않음": async (t) => {
-        await t.open()
+        // 0.5초 막음은 performance.now로 잰다(StickyBar.tsx AGAIN_MS) — 쥔 시계로(두 누름 사이가 부하에서 0.5초를 넘어도 막음 안)
+        await t.openHeld()
         await t.dbl(
           t.page.locator(`${item("box")} [data-slot="sticky-bar-remove"]`)
         )

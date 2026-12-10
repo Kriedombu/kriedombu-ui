@@ -1,5 +1,5 @@
 // 4A 안내 한 장 — 명세 70 4A의 시험 줄(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 틀 공통
-import { countRsc } from "../behavior-lib.mjs"
+import { pressWhilePending } from "../behavior-lib.mjs"
 import {
   addressCheck,
   begin,
@@ -120,11 +120,8 @@ export default {
         const home = await box(t, '[data-slot="error-state"] a')
         const retry = await btn.boundingBox()
         t.ok(home.x < retry.x, "보조 왼쪽 · 주 오른쪽")
-        const rsc = countRsc(t.page)
-        await btn.click()
-        await btn.click({ force: true })
-        await t.wait(1500)
-        t.eq(rsc.n, 1, "다시 받기 한 번")
+        // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+        t.eq(await pressWhilePending(t, btn), 1, "다시 받기 한 번")
       },
     "UC-4A-05 권한 없음 — 같은 틀 · 단추 둘(보조 왼쪽 · 주 오른쪽)": async (
       t

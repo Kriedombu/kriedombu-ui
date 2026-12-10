@@ -454,6 +454,7 @@ const checkbox = {
     }),
     "UC-28-12 빠르게 두 번 누르면 처음 상태 · onChange 2": async (t) => {
       await t.open()
+      // 시계무관: 누를 때마다 켜고 끈다 — 두 번이면 처음 상태 · onChange 2 · 사이와 무관
       await t.dbl(t.$(row("one")))
       t.ok(!(await on(t, input("one"))), "처음")
       t.eq(await t.$("@one-count").textContent(), "2", "onChange")
@@ -588,6 +589,7 @@ const radio = {
     },
     "UC-29-02 다시 눌러도 그대로 · onChange 0": async (t) => {
       await t.open()
+      // 시계무관: 라디오는 고른 것을 다시 눌러도 바뀌지 않는다(처리 중 · 타이머 없음) — 사이와 무관
       await t.$(row("base")).click()
       await t.$(row("base")).click()
       t.ok(await on(t, input("base")), "켜짐")

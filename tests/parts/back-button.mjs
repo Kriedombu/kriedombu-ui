@@ -332,9 +332,14 @@ export default {
         }
       },
     "연달아 다섯 번 — 한 번만": async (t) => {
-      await t.open()
+      // 견본의 일 2초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다섯 누름 · Enter가 2초를 넘겨 다시 실행됐다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+      await t.openHeld()
       for (let i = 0; i < 5; i++) await t.$("@slow").click({ force: true })
       await t.page.keyboard.press("Enter")
+      t.ok(
+        (await t.$("@slow").getAttribute("data-pending")) !== null,
+        "전제: 누르는 동안 처리 중"
+      )
       t.eq(await t.$("@slow-runs").textContent(), "1", "실행")
     },
     "약속 — 끝날 때까지 · 끝나면 다시 눌림": async (t) => {

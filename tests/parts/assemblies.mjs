@@ -373,7 +373,11 @@ export default [
             "조건이 실림"
           )
           const dl = t.page.waitForEvent("download")
-          await t.dbl(t.page.locator(a))
+          // 0.5초 막음은 누름 사건의 e.timeStamp(DownloadAnchor.tsx — 실제 시각 · 쥔 시계 밖)로 잰다 — 두 누름을 쪽 안 한 번에(사이 0)
+          await t.page.locator(a).evaluate((x) => {
+            x.click()
+            x.click()
+          })
           await dl
           await t.page.locator('[data-slot="toast"]').first().waitFor()
           t.eq(

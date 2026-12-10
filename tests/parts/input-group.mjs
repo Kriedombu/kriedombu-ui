@@ -118,7 +118,8 @@ export default {
     },
     "UC-109-03 · 04 Tab 순서 · 단추를 눌러도 초점이 튀지 않음 · 24 · 처리 중 다시 나가지 않음":
       async (t) => {
-        await t.open()
+        // 견본의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+        await t.openHeld()
         await control(t, "btn").focus()
         // 초점이 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 틀에 굴림 — check:test-waits ⑪)
         await t.still(":focus", { frames: 3 })
@@ -142,7 +143,13 @@ export default {
         await b.click({ force: true })
         await b.click({ force: true })
         t.eq(await t.$("@runs").textContent(), "1", "한 번만")
-        await t.wait(1000)
+        await t.tick(800)
+        await t.page.waitForSelector(
+          '[data-testid="apply"]:not([data-pending])',
+          {
+            timeout: WAIT_MS,
+          }
+        )
         await t.dbl(b)
         t.eq(await t.$("@runs").textContent(), "2", "두 번 눌러도 한 번")
         t.ok(!(await active(control(t, "btn"))), "입력으로 튀지 않음")

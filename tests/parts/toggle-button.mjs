@@ -13,6 +13,7 @@ export default {
       t.eq(await pressed(t, "@off"), "true", "켬")
       await t.$("@off").click()
       t.eq(await t.$("@log").textContent(), "true,false", "onChange")
+      // 시계무관: 누를 때마다 켜고 끈다(처리 중 · 타이머 없음) — 두 번이면 처음 상태 · 사이와 무관
       await t.dbl(t.$("@off"))
       t.eq(await pressed(t, "@off"), "false", "두 번")
       t.eq(await t.$("@log").textContent(), "true,false,true,false", "네 번")

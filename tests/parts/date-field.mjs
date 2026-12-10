@@ -593,6 +593,7 @@ export default {
         await t.page.mouse.click(b.x + 12, b.y + 12)
         await closed(t)
         t.eq(await panel(t).count(), 0, "두 번째 누름에 닫힘")
+        // 시계무관: 「많아야 하나」만 잰다 — 두 누름 사이가 어떻든 판은 0이나 1
         await t.dbl(trigger(t, "cal"), { force: true })
         await t.wait(400)
         t.ok((await panel(t).count()) <= 1, "많아야 하나")
