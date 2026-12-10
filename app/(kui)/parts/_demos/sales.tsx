@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import {
   Button,
   DetailList,
+  EmptyValue,
   ErrorState,
   Panel,
   Skeleton,
@@ -13,7 +14,12 @@ import {
 import { Section } from "./_section"
 import { SrGap } from "./_sr-gap"
 
-type Sale = { net: string; paid: string; count: string; back: string }
+type Sale = {
+  net: ReactNode
+  paid: ReactNode
+  count: ReactNode
+  back: ReactNode
+}
 
 function Block({
   id,
@@ -60,7 +66,15 @@ function Block({
         <DetailList
           data-testid={`${id}-list`}
           items={[
-            { label: "결제 합계", value: `${sale!.paid} · ${sale!.count}` },
+            {
+              label: "결제 합계",
+              // 값이 부품(EmptyValue)일 수 있어 글 틀로 잇지 않는다
+              value: (
+                <>
+                  {sale!.paid} · {sale!.count}
+                </>
+              ),
+            },
             { label: "환불", value: sale!.back },
           ]}
         />
@@ -133,7 +147,15 @@ export default function SalesDemo() {
           today={{
             sale: { net: "0원", paid: "0원", count: "0건", back: "0원" },
           }}
-          month={{ sale: { net: "—", paid: "—", count: "—", back: "—" } }}
+          // 모르는 값은 EmptyValue — 「—」만 두면 낭독기가 홀로 선 줄표로 읽는다(결정 183 · NVDA 3차 sales 27 · 29)
+          month={{
+            sale: {
+              net: <EmptyValue />,
+              paid: <EmptyValue />,
+              count: <EmptyValue />,
+              back: <EmptyValue />,
+            },
+          }}
         />
       </Section>
       <Section

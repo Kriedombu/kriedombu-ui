@@ -116,6 +116,16 @@ export default [
           ).startsWith("—"),
           "—"
         )
+        // 모르는 값은 EmptyValue — 「값 없음」으로 읽힘(결정 183)
+        t.eq(
+          await t.page
+            .locator(
+              '[data-testid="zero-month-net"] [data-slot="empty-value"] .kui-sr-only'
+            )
+            .textContent(),
+          "값 없음",
+          "읽는 글"
+        )
       },
       "불러오는 중은 뼈대 · 한 구역만 실패하면 그 구역만 68(UC-매출r-05 · 05 30-36)":
         async (t) => {
