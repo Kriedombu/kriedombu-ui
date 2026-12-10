@@ -9,7 +9,7 @@
 //   막대쥠: 알림(토스트) 남은 시간 막대를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 막대를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
 //   움직임쥠: 곳 — 그 요소(와 안)의 CSS 움직임을 걸리는 그 자리에서 멈춰 둔다(속성 · 자식이 바뀔 때마다 — 누르기 전에) · 움직임놓음: 곳 — 멈춰 둔 것을 다시 돌린다.
 //     CSS 움직임의 끝(animationiteration 같은 사건)을 기다리는 부품을 쥔 시계(시각)로 잴 때 — 움직임은 page.clock 밖이라 실제 시간에 끝난다(움직임 붙잡기)
-//   보기: [{ 글 | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
+//   보기: [{ 글 | 그린글(감춘 글 .kui-sr-only · .kui-sr-block을 뺀 글 — 결정 174 C 뒤 「6」+감춘 「6개」) | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 초점 | 초점id | 스크롤 | 창 | 기록 | 요청 | 낱말 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
 // 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
 // 보기마다 실제 값을 남긴다 — 사본과 묶음의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
 import { readFileSync } from "node:fs"
@@ -50,6 +50,17 @@ async function observe(t, check) {
   const { page } = t
   const loc = (s) => page.locator(sel(s)).first()
   if ("글" in check) return norm(await loc(check.글).textContent())
+  // 그린글 — 화면에 그린 글만(감춘 글 빼고). 「글」(textContent)은 감춘 글까지 붙여 읽는다 — 결정 174 C(24ced16)가 개수 배지 · 빈 값 · 차트에
+  //   감춘 글을 더한 뒤 「6」이 「66개」로 읽혀 판정 7줄이 빨강(2026-12-11). 감춘 글은 check:a11y · 부품 시험 srText가 잰다
+  if ("그린글" in check)
+    return norm(
+      await loc(check.그린글).evaluate((el) => {
+        const c = el.cloneNode(true)
+        for (const h of c.querySelectorAll(".kui-sr-only, .kui-sr-block"))
+          h.remove()
+        return c.textContent
+      })
+    )
   if ("보이는글" in check) return norm(await loc(check.보이는글).innerText())
   if ("값" in check) return loc(check.값).inputValue()
   if ("속성" in check)
