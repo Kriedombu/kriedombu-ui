@@ -70,9 +70,15 @@ export function Tabs({
           ))}
         </HeroTabs.List>
       </ScrollShadow>
-      {/* 모두 막혔으면 내용 없음 — react-aria는 그래도 첫 탭을 고른 것으로 두므로 내용 칸은 비워 그린다(aria-controls가 가리킬 곳) */}
+      {/* 모두 막혔으면 내용 없음 — react-aria는 그래도 첫 탭을 고른 것으로 두므로 내용 칸은 비워 그린다(aria-controls가 가리킬 곳).
+          빈 칸에 초점이 서고 NVDA가 「빈줄」로 읽지 않게 inert(결정 189) */}
       {items.map((t) => (
-        <HeroTabs.Panel key={t.id} id={t.id} className="kui-tab-panel">
+        <HeroTabs.Panel
+          key={t.id}
+          id={t.id}
+          inert={usable.length === 0 || undefined}
+          className="kui-tab-panel"
+        >
           {usable.length > 0 ? t.content : null}
         </HeroTabs.Panel>
       ))}

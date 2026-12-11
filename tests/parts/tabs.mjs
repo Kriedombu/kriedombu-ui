@@ -232,17 +232,33 @@ export default {
         t.eq(await sel(t, "first-off"), ["배송"], "첫 탭 막힘")
         t.eq(await sel(t, "missing"), ["상품 정보"], "없는 키")
       },
-    "모두 막힘은 내용 없음 · 빈 탭은 그리지 않음": async (t) => {
-      await t.open()
-      t.eq(
-        await t.page
-          .locator('[data-testid="all-off"] [role="tabpanel"]')
-          .evaluateAll((a) => a.map((x) => x.textContent)),
-        [""],
-        "내용 없음"
-      )
-      t.eq(await t.$("@empty-box").innerHTML(), "", "빈 탭")
-    },
+    "모두 막힘은 내용 없음(초점도 서지 않음 — 결정 189) · 빈 탭은 그리지 않음":
+      async (t) => {
+        await t.open()
+        t.eq(
+          await t.page
+            .locator('[data-testid="all-off"] [role="tabpanel"]')
+            .evaluateAll((a) => a.map((x) => x.textContent)),
+          [""],
+          "내용 없음"
+        )
+        t.eq(
+          await t.page.locator('[data-testid="all-off"]').evaluate((box) => {
+            const panel = box.querySelector('[role="tabpanel"]')
+            panel.focus()
+            return {
+              inert: panel.inert,
+              focused: document.activeElement === panel,
+              controls: [...box.querySelectorAll("[aria-controls]")].every(
+                (x) => document.getElementById(x.getAttribute("aria-controls"))
+              ),
+            }
+          }),
+          { inert: true, focused: false, controls: true },
+          "빈 칸 — 초점 없음 · aria-controls가 가리킬 곳은 있음"
+        )
+        t.eq(await t.$("@empty-box").innerHTML(), "", "빈 탭")
+      },
     "탭 열둘 — 360 넘침 0 · 화살표로 옮기면 가려진 탭이 보임": async (t) => {
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()

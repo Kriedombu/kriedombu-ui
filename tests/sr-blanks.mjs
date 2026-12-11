@@ -5,13 +5,17 @@
 //     블록 사이 빈 감춘 요소 → 빈줄(banner 제목 h → 설명 div 12곳 · 의사 요소를 끄면 0) · 감춘 표 싸개 → 빈줄(chart-bars 16 · chart-area-donut 6 · 의사 요소를 끄면 0)
 //     글 안 요소(span) 옆 빈 감춘 요소 → 빈줄 없음(banner 눈썹 글 span → 제목 · list · checkbox · choice-card — 의사 요소를 끄면 오히려 띄어쓰기가 붙음)
 //   그래서 감춤은 두 꼴이다: 글 줄 안 = .kui-sr-only(공백 의사 요소) · 블록을 싸는 것 = .kui-sr-block(의사 요소 없음 — components/styles/base.css)
-// 보는 것(둘):
+// 보는 것(셋):
 //   ① 블록 싸개 — .kui-sr-only 안에 블록으로 그려지는 요소(표 · div · 목록 …)가 있다 → .kui-sr-block
 //   ② 블록 사이 빈 감춘 요소 — 글 없는 .kui-sr-only(SrGap 등)의 양옆(공백 · 주석 마디를 건넌 가장 가까운 마디)에 글 마디도 글 안 요소도 없다
 //      → 지운다(블록 사이는 줄이 나뉘어 띄울 일이 없다). 이름을 내용에서 만드는 요소(링크 · 단추 …) 안에서 블록 둘을 띄워야 하면
 //      SrGap을 뒤 블록의 글 첫머리에 둔다(banner 판 전체 링크 — 제목 ↔ 설명)
 //   글 안 요소는 태그로 가른다 — flex · grid 칸이 된 span도 NVDA는 한 줄로 이어 읽었다(list 「2026.11.23 4,920,000원」 · 의사 요소를 끄면 붙음)
 //   비어 있는 알림 자리(aria-live · status · alert · log) 안과 입력 요소는 뺀다(NVDA 3차 전체 기록: line-card · file-field에 빈줄 없음)
+//   ③ 빈 초점 자리 — 글 · 그림 · 컨트롤이 없는데 tabindex(-1 포함)가 붙은 요소. NVDA는 초점을 받는 요소가 비어 있으면 그 자리에 빈칸을 그린다
+//      (nvaccess/nvda gecko_ia2.cpp 「If the node is interactive or otherwise relevant even when empty … render a space」 — 초점 · 막힘 · 클릭 · 이름 · 설명)
+//      → 비었을 때는 tabindex를 떼고, 옮길 때만 붙였다 초점이 떠나면 뗀다(GOV.UK Frontend setFocus). 역할을 읽어 주는 것(구분선 · 막대 등)은 빈줄이 아니라 뺀다
+//      스팀덱 NVDA 빈줄 2차 탐침(2026-12-11): command-result 빈 자리 3 · tabs 모두 막힌 판 1 — tabindex를 떼면 0
 // 낭독기가 실제로 그렇게 읽는지는 sr:record로 다시 기록해 확인한다 — 이 검사는 다시 생기는 것을 막는 그물이다
 
 /** 글 안 요소(HTML phrasing content 가운데 그려지는 것) — 계산된 display가 flex · grid 칸으로 블록이 되어도 NVDA는 줄을 나누지 않았다 */
@@ -54,7 +58,7 @@ const PHRASING = [
   "wbr",
 ]
 
-/** 브라우저 안에서 부름 — [{ kind: "wrap" | "lone", where, inner? }] */
+/** 브라우저 안에서 부름 — [{ kind: "wrap" | "lone" | "focus", where, inner? }] */
 function findBlanks(PHRASING) {
   const phrasing = new Set(PHRASING)
   const out = []
@@ -64,6 +68,12 @@ function findBlanks(PHRASING) {
     const p = el.parentElement
     const pc = p ? [...p.classList].slice(0, 2).join(".") : ""
     return `${p?.tagName.toLowerCase() ?? ""}${pc ? `.${pc}` : ""} > ${el.tagName.toLowerCase()}.${el.classList[0]}${slot ? ` [data-slot=${slot}]` : ""}${tid ? ` [data-testid=${tid}]` : ""}`
+  }
+  /** 제 이름부터 — 감춘 글이 아닌 요소(클래스가 없을 수 있음) */
+  const whereOwn = (el) => {
+    const slot = el.getAttribute("data-slot")
+    const tid = el.closest("[data-testid]")?.getAttribute("data-testid")
+    return `${el.localName}${el.classList[0] ? `.${el.classList[0]}` : ""}${slot ? ` [data-slot=${slot}]` : ""}${tid ? ` [data-testid=${tid}]` : ""}`
   }
   const hidden = (el) =>
     Boolean(el.closest('[aria-hidden="true"],[hidden],[inert]')) ||
@@ -122,6 +132,23 @@ function findBlanks(PHRASING) {
     if (joins(near(el, "previousSibling")) || joins(near(el, "nextSibling")))
       continue
     out.push({ kind: "lone", where: where(el) })
+  }
+  // ③ 빈 초점 자리
+  const SPEAKS =
+    "a[href],button,input,select,textarea,summary,iframe,img[alt]:not([alt='']),video,audio,canvas,[role='img'],svg[aria-label]"
+  for (const el of document.querySelectorAll("[tabindex]")) {
+    if (hidden(el) || getComputedStyle(el).visibility === "hidden") continue
+    if (el.matches(SPEAKS) || el.querySelector(SPEAKS)) continue
+    // 역할을 읽어 주는 것은 빈줄이 아니다 — 역할 없음 · 감춘 역할 · 탭 판만
+    const role = el.getAttribute("role")
+    if (role && !/^(none|presentation|generic|group|tabpanel)$/.test(role))
+      continue
+    const said = [...el.querySelectorAll("*"), el].some(
+      (d) =>
+        !hidden(d) &&
+        [...d.childNodes].some((c) => c.nodeType === 3 && c.data.trim())
+    )
+    if (!said) out.push({ kind: "focus", where: whereOwn(el) })
   }
   return out
 }

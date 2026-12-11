@@ -63,7 +63,7 @@ export default [
               await s.getAttribute("aria-atomic"),
               await s.getAttribute("tabindex"),
             ],
-            ["polite", "true", "-1"],
+            ["polite", "true", null],
             "자리"
           )
           await t.$("@ok").click()
@@ -121,6 +121,39 @@ export default [
           "다음 결과는 다시 polite"
         )
       },
+      "tabindex — 초점을 옮길 때만 달고 떠나면 뗌 · 초점이 있는 동안 비워도 초점을 잃지 않음(UC-66-12 · 결정 189)":
+        async (t) => {
+          await t.open()
+          const tab = (id) => t.$(`@${id}`).getAttribute("tabindex")
+          t.eq(await tab("slot"), null, "빈 자리")
+          t.eq(await tab("initial"), null, "미리 채운 자리")
+          await t.$("@ok").click()
+          t.eq(await tab("slot"), null, "초점을 옮기지 않는 결과")
+          await t.$("@cancel-OR-1").focus()
+          await t.page.keyboard.press("Enter")
+          await t.page.waitForFunction(
+            () => document.activeElement?.dataset.testid === "slot",
+            null,
+            { timeout: WAIT_MS }
+          )
+          t.eq(await tab("slot"), "-1", "초점을 옮긴 자리")
+          // 초점이 있는 채로 비움(사람의 누름은 초점을 옮기므로 스크립트로)
+          await t.$("@empty").evaluate((el) => el.click())
+          await t.$('[data-testid="slot"][data-empty]').waitFor({
+            state: "attached",
+          })
+          t.eq(await active(t), "slot", "비워도 초점 그대로")
+          t.eq(await tab("slot"), "-1", "초점이 있는 동안은 그대로")
+          await t.page.keyboard.press("Tab")
+          await t.page.waitForFunction(
+            () =>
+              !document
+                .querySelector('[data-testid="slot"]')
+                .hasAttribute("tabindex"),
+            null,
+            { timeout: WAIT_MS }
+          )
+        },
       "focus — 확인 창이 닫힌 뒤에 옮김": async (t) => {
         await t.open()
         // 창 부품(56)이 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
