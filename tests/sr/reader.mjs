@@ -27,7 +27,7 @@ const APP = {
 }
 const MARK = "kui-sr-start"
 // 끝 표시 — 기호 없는 글자만(한국어 NVDA는 '-'를 「대시」로 읽어 「kui-sr-end」가 어긋났다 · 2026-12-09 스팀덱)
-const END = "kuisrend"
+export const END = "kuisrend"
 // NVDA 시작 표시 — 같은 까닭으로 기호 없는 글자만
 const START = "kuisrstart"
 

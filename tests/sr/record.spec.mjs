@@ -1,4 +1,5 @@
 // 화면 낭독기가 컴포넌트 쪽(견본 판)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
+// 화면 배치(useScreenLayout)는 끔 — SR_LAYOUT=1이면 NVDA 사용자 기본값인 켬으로(결과 폴더를 SR_OUT으로 따로 준다 · 붙어 읽힌 곳은 tests/sr/glue.mjs가 끔 기록과 견줌)
 // 쪽 목록은 부품 목차 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<낭독기>)/<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -20,7 +21,7 @@ if (WIN)
       settings: {
         // 화면 배치 끔 — 누를 수 있는 요소마다 한 줄(NVDA ↓는 줄 단위 · 켜면 인라인 단추 · 링크가 한 줄로 읽힘 · 스팀덱 A 측정 2026-12-09).
         // 실제 NVDA 사용자의 기본값은 켬 — 대본의 NVDA 줄은 「화면 배치 끔」 기준
-        virtualBuffers: { useScreenLayout: false },
+        virtualBuffers: { useScreenLayout: process.env.SR_LAYOUT === "1" },
         vision: {
           NVDAHighlighter: {
             enabled: false,
