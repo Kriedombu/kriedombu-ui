@@ -27,6 +27,7 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 import { diskPath } from "./disk-path.mjs"
+import { killTree, relPath, slash } from "./platform.mjs"
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..")
 // 레포(원본이 있음)에서는 원본 .ts를, 묶음에서는 dist를 — Node는 node_modules 밖의 .ts만 형을 지우고 돈다
@@ -49,7 +50,7 @@ const DEFAULT_DIRS = ["app", "src", "components", "lib", "hooks"]
 function filesUnder(root, targets) {
   const out = []
   const go = (p) => {
-    if (SKIP.test(path.relative(root, p))) return
+    if (SKIP.test(relPath(root, p))) return
     const st = statSync(p)
     if (st.isDirectory())
       for (const n of readdirSync(p).sort()) go(path.join(p, n))
@@ -110,13 +111,11 @@ export function checkDirs(root) {
   const dirs = conf.length
     ? conf
     : DEFAULT_DIRS.filter((d) => existsSync(path.join(root, d)))
-  return dirs.map((d) =>
-    path.relative(root, path.resolve(root, d)).split(path.sep).join("/")
-  )
+  return dirs.map((d) => relPath(root, path.resolve(root, d)))
 }
 /** 앱 폴더 기준 상대 경로가 잴 폴더(파일 · 폴더) 안인가 */
-export const inCheckDirs = (relPath, dirs) => {
-  const r = relPath.split(path.sep).join("/")
+export const inCheckDirs = (file, dirs) => {
+  const r = slash(file)
   return dirs.some((d) => d === "" || r === d || r.startsWith(`${d}/`))
 }
 
@@ -135,7 +134,7 @@ export async function runCheck(args, root = process.cwd()) {
   const { findOverrides } = await import(at("lint/overrides"))
   const { commentsOf } = await import(at("lint/source-text"))
   const { ESCAPE } = await import(at("lint/assembly"))
-  const rel = (f) => path.relative(root, f).split(path.sep).join("/")
+  const rel = (f) => relPath(root, f)
   const texts = files.map((f) => ({
     file: rel(f),
     text: readFileSync(f, "utf8"),
@@ -343,9 +342,8 @@ async function hookLint() {
   if (!file || !SOURCE.test(file)) return 0
   // 고친 파일도 루트와 같은 디스크 표기로 — 표기가 섞이면 path.relative가 「..」로 빠져 조용히 건너뛴다(결정 158)
   const abs = diskPath(path.resolve(root, file))
-  const relPath = path.relative(root, abs)
-  if (relPath.startsWith("..") || SKIP.test(relPath) || !existsSync(abs))
-    return 0
+  const rel = relPath(root, abs)
+  if (rel.startsWith("..") || SKIP.test(rel) || !existsSync(abs)) return 0
   const out = []
   if (!abs.endsWith(".css")) {
     const req = createRequire(path.join(root, "package.json"))
@@ -360,14 +358,14 @@ async function hookLint() {
     }
   }
   // 조립 검사는 잴 폴더 안 파일만(hook stop과 같은 풀이 — 결함 F16: 시험 스크립트의 [data-slot=…] 선택자를 「안쪽 부름」으로 봄) · ESLint는 앱 설정 그대로
-  if (inCheckDirs(relPath, checkDirs(root))) {
-    const c = await runCheck([relPath], root)
+  if (inCheckDirs(rel, checkDirs(root))) {
+    const c = await runCheck([rel], root)
     if (!c.ok)
       out.push(...c.lines.filter((l) => !/^(조립 검사|탈출 장부|  · )/.test(l)))
   }
   if (!out.length) return 0
   console.error(
-    `kriedombu-ui 조립 검사 — ${relPath}를 고칩니다(메시지마다 대신 쓸 부품이 있습니다)\n${out.join("\n")}`
+    `kriedombu-ui 조립 검사 — ${rel}를 고칩니다(메시지마다 대신 쓸 부품이 있습니다)\n${out.join("\n")}`
   )
   return 2
 }
@@ -491,11 +489,7 @@ export async function appServer(root, { log = () => {}, env = {} } = {}) {
     }
   )
   const stop = async () => {
-    try {
-      process.kill(-child.pid, "SIGTERM")
-    } catch {
-      // 이미 끝남
-    }
+    killTree(child.pid)
     await sleep(300)
   }
   const base = `http://127.0.0.1:${port}`

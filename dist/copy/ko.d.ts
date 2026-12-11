@@ -49,6 +49,8 @@ export declare const ko: {
         /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
         required: string;
         readOnly: string;
+        /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
+        invalid: string;
     };
     sort: {
         label: string;
@@ -66,6 +68,9 @@ export declare const ko: {
     filter: {
         pick: (label: string) => string;
         clearOne: (label: string) => string;
+        /** 필터 판 체크 줄(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다(결정 174 B5) */
+        on: string;
+        off: string;
     };
     /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
     filterDrawer: {
@@ -180,6 +185,8 @@ export declare const ko: {
         chosen: (name: string) => string;
         remove: (label: string) => string;
         removeOne: (name: string) => string;
+        /** 파일 줄의 다시 시도 단추 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+        retryOne: (name: string) => string;
         wrongType: (kinds: string, name: string) => string;
         tooBig: (max: string, name: string, size: string) => string;
         blank: (name: string) => string;
@@ -230,6 +237,8 @@ export declare const ko: {
         loadingStatus: (label: string) => string;
         loaded: (label: string, count: number) => string;
         selectAll: string;
+        /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
+        selectColumn: string;
         selectRow: (name: string) => string;
         /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
         sortBy: (label: string, ascending: boolean) => string;
@@ -472,6 +481,13 @@ export declare const ko: {
         pending: string;
     };
     alert: {
+        /** 알림 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로(결정 174 C13) */
+        kind: {
+            info: string;
+            success: string;
+            warning: string;
+            danger: string;
+        };
         remove: string;
         removeNamed: (name: string) => string;
         removeAll: (count: number) => string;
@@ -522,6 +538,7 @@ export declare const ko: {
     nav: {
         loading: string;
         main: string;
+        skip: string;
         open: string;
         close: string;
         dialog: string;

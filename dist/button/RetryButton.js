@@ -98,8 +98,14 @@ export function RetryButton({ onRetry, label, variant = "outline", size = "md", 
     const name = label ?? copy.retry.label;
     const resting = phase === "rest";
     const busy = phase === "busy";
+    // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에(결정 174 C1)
+    const own = rest["aria-label"];
     const icon = _jsx(RotateCw, { size: 16, className: "kui-retry-icon" });
-    return (_jsx(Button, { ...domProps(rest, "retry-button"), ref: button, "data-turning": busy ? "" : undefined, "data-resting": resting ? "" : undefined, "aria-disabled": resting || undefined, "aria-label": resting ? copy.retry.waitName(name, left) : undefined, variant: variant, size: size, isPending: busy, 
+    return (_jsx(Button, { ...domProps(rest, "retry-button"), ref: button, "data-turning": busy ? "" : undefined, "data-resting": resting ? "" : undefined, "aria-disabled": resting || undefined, "aria-label": resting
+            ? copy.retry.waitName(own ?? name, left)
+            : busy && own
+                ? copy.iconButton.pendingName(own, copy.button.pending)
+                : own, variant: variant, size: size, isPending: busy, 
         // 쉬는 동안의 글로 폭이 바뀌지 않게 — 가장 긴 쉼(30초)의 글을 미리 둔다
         labels: [name, copy.retry.wait(Math.ceil(REST_MAX_MS / 1000))], startIcon: iconPlacement === "start" ? icon : undefined, endIcon: iconPlacement === "end" ? icon : undefined, onPress: press, children: resting ? copy.retry.wait(left) : name }));
 }

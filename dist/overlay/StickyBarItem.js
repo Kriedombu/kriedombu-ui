@@ -1,5 +1,5 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // 60 막대 목록의 한 줄 — 되살림-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 풍선 — 05 30-1)
 import { Minus, Plus } from "lucide-react";
 import { createContext, useContext, useRef } from "react";
@@ -9,6 +9,7 @@ import { IconButton } from "../button/IconButton.js";
 import { useCut } from "../choice/use-cut.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "./Tooltip.js";
 /** 제거하기 전 — 막대가 다음 초점을 기억한다. 두 번 누름이면 false */
 export const WillRemove = createContext(() => true);
@@ -25,7 +26,7 @@ export function StickyBarItem({ name, href, note, amount, quantity, onLess, onMo
     const copy = useCopy();
     const willRemove = useContext(WillRemove);
     const li = useRef(null);
-    return (_jsxs("li", { ...domProps(rest, "sticky-bar-item"), ref: li, className: "kui-sticky-item", children: [_jsx(ItemName, { name: name, href: href }), note && _jsx("span", { className: "kui-sticky-note", children: note }), amount !== undefined && (_jsx("span", { className: "kui-sticky-amount", children: amount })), (onLess || onMore || quantity !== undefined) && (_jsxs("span", { className: "kui-sticky-nudge", children: [onLess && (_jsx(Nudge, { slot: "sticky-bar-less", label: copy.stickyBar.less(name), icon: _jsx(Minus, {}), lock: lessLock, onPress: onLess })), quantity !== undefined && (_jsx("span", { className: "kui-sticky-quantity", children: quantity })), onMore && (_jsx(Nudge, { slot: "sticky-bar-more", label: copy.stickyBar.more(name), icon: _jsx(Plus, {}), lock: moreLock, onPress: onMore }))] })), onRemove && (_jsx(Button, { variant: "ghost", size: "xs", "data-slot": "sticky-bar-remove", "aria-label": copy.stickyBar.removeNamed(name), onPress: () => {
+    return (_jsxs("li", { ...domProps(rest, "sticky-bar-item"), ref: li, className: "kui-sticky-item", children: [_jsx(ItemName, { name: name, href: href }), note && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-sticky-note", children: note })] })), amount !== undefined && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-sticky-amount", children: amount })] })), (onLess || onMore || quantity !== undefined) && (_jsxs("span", { className: "kui-sticky-nudge", children: [onLess && (_jsx(Nudge, { slot: "sticky-bar-less", label: copy.stickyBar.less(name), icon: _jsx(Minus, {}), lock: lessLock, onPress: onLess })), quantity !== undefined && (_jsx("span", { className: "kui-sticky-quantity", children: quantity })), onMore && (_jsx(Nudge, { slot: "sticky-bar-more", label: copy.stickyBar.more(name), icon: _jsx(Plus, {}), lock: moreLock, onPress: onMore }))] })), onRemove && (_jsx(Button, { variant: "ghost", size: "xs", "data-slot": "sticky-bar-remove", "aria-label": copy.stickyBar.removeNamed(name), onPress: () => {
                     if (willRemove(li.current))
                         onRemove();
                 }, children: copy.stickyBar.remove }))] }));

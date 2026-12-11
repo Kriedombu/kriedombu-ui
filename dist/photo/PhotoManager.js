@@ -9,12 +9,13 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 //  - 올리는 중 떠나면 안내(61 useLeaveGuard — 새로고침 · 탭 닫기는 브라우저 경고)
 /* eslint-disable @next/next/no-img-element */
 import { ArrowDown, ArrowUp, ImageOff, ImagePlus, LoaderCircle, Replace, Star, Trash2, } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, } from "react";
 import { useLeaveGuard } from "../behavior/leave-guard-store.js";
 import { Button } from "../button/Button.js";
 import { PanelFrame } from "../card/Panel.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Alert, AlertActions } from "../notice/Alert.js";
 import { EmptyState } from "../notice/EmptyState.js";
 import { ConfirmDialog } from "../overlay/ConfirmDialog.js";
@@ -136,18 +137,33 @@ export function PhotoManager({ label, images, cover: coverProp, limit = 5, accep
     const ref = (key, action) => (el) => {
         buttons.current.set(`${key}:${action}`, el);
     };
-    /** 같은 사진의 같은 단추 → 없으면 옆(아래로 · 위로 · 변경) → 제목 */
-    const focusLater = (key, action) => requestAnimationFrame(() => requestAnimationFrame(() => {
-        const order = action === "down"
-            ? [action, "up", "replace"]
-            : [action, "down", "up", "replace"];
+    /**
+     * 같은 사진의 같은 단추 → 없으면 옆(아래로 · 위로 · 변경) → 제목. 바뀐 목록을 그린 뒤(레이아웃 효과)에 준다 —
+     * 그림 틀 두 번 뒤에 주면 느린 엔진에서 아직 옛 목록이라, 옮긴 사진의 옛 「위로」(곧 사라짐)나 새 사진 키가 없어 제목에 갔다
+     * (스팀덱 Windows WebKit UC-92-03 · 06 초점이 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 빨강 2026-12-10).
+     * 요청은 목록 바꿈(apply)과 같은 일괄 그림에 들어간다(React 자동 일괄 — 같은 일감 안의 상태 바꿈)
+     */
+    const focusWant = useRef(null);
+    const [focusAsk, setFocusAsk] = useState(0);
+    const focusLater = (key, action) => {
+        focusWant.current = { key, action };
+        setFocusAsk((n) => n + 1);
+    };
+    useLayoutEffect(() => {
+        const want = focusWant.current;
+        if (!want)
+            return;
+        focusWant.current = null;
+        const order = want.action === "down"
+            ? [want.action, "up", "replace"]
+            : [want.action, "down", "up", "replace"];
         for (const a of order) {
-            const el = buttons.current.get(`${key}:${a}`);
+            const el = buttons.current.get(`${want.key}:${a}`);
             if (el?.isConnected)
                 return el.focus();
         }
         titleRef.current?.focus();
-    }));
+    }, [focusAsk]);
     const begin = () => {
         if (busyRef.current) {
             setStatus(c.busy);
@@ -370,7 +386,9 @@ export function PhotoManager({ label, images, cover: coverProp, limit = 5, accep
     const actionText = (a) => c[a];
     return (
     // 판은 48 — 제목이 구역 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 초점 자리)
-    _jsxs(PanelFrame, { ...domProps(rest), slot: "photo-manager", title: title ?? c.title, headingLevel: headingLevel, description: description ?? c.description, titleRef: titleRef, children: [_jsx("input", { ref: addInput, type: "file", accept: acceptText, multiple: true, hidden: true, tabIndex: -1, "aria-label": c.pickAdd, "data-photo-input": "add", onChange: (e) => {
+    _jsxs(PanelFrame, { ...domProps(rest), 
+        // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 구역 이름을 그대로 둔다(UC-92-12 · Panel 기본 div는 결정 174 D1)
+        as: "section", slot: "photo-manager", title: title ?? c.title, headingLevel: headingLevel, description: description ?? c.description, titleRef: titleRef, children: [_jsx("input", { ref: addInput, type: "file", accept: acceptText, multiple: true, hidden: true, tabIndex: -1, "aria-label": c.pickAdd, "data-photo-input": "add", onChange: (e) => {
                     const files = [...(e.currentTarget.files ?? [])];
                     e.currentTarget.value = "";
                     void choose(files);
@@ -381,12 +399,14 @@ export function PhotoManager({ label, images, cover: coverProp, limit = 5, accep
                     replaceKey.current = null;
                     if (key)
                         void choose(files, key);
-                } }), _jsxs("div", { className: "kui-photo-upload", children: [_jsx(Button, { ref: uploadBtn, variant: "outline", isDisabled: full, isPending: uploading, pendingLabel: c.uploading, startIcon: _jsx(ImagePlus, {}), labels: [c.upload, c.uploading], "data-slot": "photo-upload", onPress: () => {
+                } }), _jsxs("div", { className: "kui-photo-upload", children: [_jsx(Button, { ref: uploadBtn, variant: "outline", isDisabled: full, isPending: uploading, 
+                        // 처리 중 말은 기본 — 「업로드 중」을 덧붙이면 「이미지 업로드 업로드 중」(결정 174 C4)
+                        startIcon: _jsx(ImagePlus, {}), labels: [c.upload, c.uploading], "data-slot": "photo-upload", onPress: () => {
                             if (busyRef.current)
                                 begin();
                             else
                                 addInput.current?.click();
-                        }, children: c.upload }), _jsx("span", { className: "kui-photo-count", "data-slot": "photo-count", children: c.count(list.length, limit) }), full && (_jsx("span", { className: "kui-photo-full", "data-slot": "photo-full", children: c.full(limit) }))] }), _jsx("p", { role: "status", className: "kui-photo-status", "data-slot": "photo-status", children: status }), conflict && (_jsx(Alert, { tone: "danger", live: "alert", title: conflict.title, description: conflict.detail, "data-kind": "conflict", children: _jsx(AlertActions, { children: _jsx(Button, { variant: "outline", size: "sm", isPending: reloading, onPress: () => void reloadAfterConflict(), children: c.reload }) }) })), problem && (_jsx(Alert, { tone: "danger", live: "alert", title: problem.title, description: problem.detail, "data-kind": "problem" })), list.length === 0 && pending.length === 0 ? (_jsx(EmptyState, { title: emptyText ?? c.empty })) : (_jsxs("ol", { "aria-label": c.list(label), "aria-busy": busy, className: "kui-photo-list", "data-slot": "photo-list", children: [list.map((img, i) => (_jsxs("li", { className: "kui-photo-row", "data-photo-key": img.key, children: [_jsx(PhotoBox, { src: img.src, alt: c.alt(label, i + 1) }), _jsxs("div", { className: "kui-photo-name", children: [_jsx("span", { className: "kui-photo-number", children: c.image(i + 1) }), img.key === cover && (_jsxs("span", { className: "kui-photo-cover", "data-slot": "photo-cover", children: [_jsx(Star, { "aria-hidden": "true", fill: "currentColor" }), c.cover] }))] }), _jsxs("div", { className: "kui-photo-actions", children: [["up", "down", "first"].map((a) => {
+                        }, children: c.upload }), _jsx("span", { className: "kui-photo-count", "data-slot": "photo-count", children: c.count(list.length, limit) }), full && _jsx(SrGap, {}), full && (_jsx("span", { className: "kui-photo-full", "data-slot": "photo-full", children: c.full(limit) }))] }), _jsx("p", { role: "status", className: "kui-photo-status", "data-slot": "photo-status", children: status }), conflict && (_jsx(Alert, { tone: "danger", live: "alert", title: conflict.title, description: conflict.detail, "data-kind": "conflict", children: _jsx(AlertActions, { children: _jsx(Button, { variant: "outline", size: "sm", isPending: reloading, onPress: () => void reloadAfterConflict(), children: c.reload }) }) })), problem && (_jsx(Alert, { tone: "danger", live: "alert", title: problem.title, description: problem.detail, "data-kind": "problem" })), list.length === 0 && pending.length === 0 ? (_jsx(EmptyState, { title: emptyText ?? c.empty })) : (_jsxs("ol", { "aria-label": c.list(label), "aria-busy": busy, className: "kui-photo-list", "data-slot": "photo-list", children: [list.map((img, i) => (_jsxs("li", { className: "kui-photo-row", "data-photo-key": img.key, children: [_jsx(PhotoBox, { src: img.src, alt: c.alt(label, i + 1) }), _jsxs("div", { className: "kui-photo-name", children: [_jsx("span", { className: "kui-photo-number", children: c.image(i + 1) }), img.key === cover && _jsx(SrGap, {}), img.key === cover && (_jsxs("span", { className: "kui-photo-cover", "data-slot": "photo-cover", children: [_jsx(Star, { "aria-hidden": "true", fill: "currentColor" }), c.cover] }))] }), _jsxs("div", { className: "kui-photo-actions", children: [["up", "down", "first"].map((a) => {
                                         const show = a === "up"
                                             ? i > 0
                                             : a === "down"

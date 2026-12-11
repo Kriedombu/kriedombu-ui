@@ -8,6 +8,7 @@ import { SearchField as HeroSearchField } from "@heroui/react";
 import { Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useSearchText } from "../behavior/use-search-text.js";
+import { useInSearch } from "./search-scope.js";
 import { Select } from "../choice/Select.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
@@ -17,6 +18,8 @@ const FIELD_NAME = "field";
 const NEVER = 2 ** 31 - 1;
 export function SearchField({ layout = "leading", label, value, onSearch, fields, field, onFieldChange, isInstant = true, placeholder, resultText, showResult = true, isDisabled = false, autoFocus, name = "q", action, keep, ...rest }) {
     const copy = useCopy().search;
+    // 바깥 검색 구역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 칸 이름은 그대로(결정 174 D3)
+    const inSearch = useInSearch();
     const resultId = `${useId()}-result`;
     const composing = useRef(false);
     const kinds = layout === "inside" && fields?.length ? fields : undefined;
@@ -58,7 +61,7 @@ export function SearchField({ layout = "leading", label, value, onSearch, fields
     // 상자의 고리는 글 칸에 초점이 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
     const [inner, setInner] = useState(false);
     const go = (_jsx("button", { type: "submit", className: "kui-search-go", "aria-label": copy.submit, disabled: isDisabled, children: _jsx(Search, { size: 16, "aria-hidden": "true" }) }));
-    return (_jsxs("form", { ...domProps(rest, "search-field"), "data-layout": layout, "data-disabled": isDisabled || undefined, role: "search", "aria-label": label, action: action, className: "kui-field kui-search", onSubmit: (e) => {
+    return (_jsxs("form", { ...domProps(rest, "search-field"), "data-layout": layout, "data-disabled": isDisabled || undefined, role: inSearch ? undefined : "search", "aria-label": inSearch ? undefined : label, action: action, className: "kui-field kui-search", onSubmit: (e) => {
             if (onSearch) {
                 e.preventDefault();
                 flush();

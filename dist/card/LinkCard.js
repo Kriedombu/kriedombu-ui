@@ -8,6 +8,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { Children, useEffect, useRef, useState, } from "react";
 import { AppLink } from "../behavior/aria-router.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { observeSize } from "../core/observe-size.js";
 import { useCardOrientation } from "./card-variant.js";
@@ -46,7 +47,7 @@ export function LinkCard({ href, layout = "card", title, description, media, eye
             e.preventDefault();
     };
     const mark = status && statusText && (_jsxs("span", { className: "kui-link-card-status", children: [status === "done" && _jsx(Check, { "aria-hidden": "true" }), statusText] }));
-    const link = (_jsx(AppLink, { ...domProps(rest, "link-card"), href: href, "data-layout": layout, "data-orientation": layout === "card" && media ? orientation : undefined, "data-status": status, "data-pending": isPending ? "" : undefined, "aria-busy": isPending || undefined, className: "kui-link-card", onClick: onClick, children: layout === "tile" ? (_jsxs(_Fragment, { children: [icon && (_jsx("span", { className: "kui-link-card-icon", "aria-hidden": "true", children: icon })), _jsx("span", { ref: name, className: "kui-link-card-name", children: title }), description && (_jsx("span", { className: "kui-link-card-count", children: description })), mark] })) : (_jsxs(CardBody, { media: media, children: [eyebrow && _jsx("span", { className: "kui-link-card-eyebrow", children: eyebrow }), _jsxs("span", { className: "kui-link-card-head", children: [_jsx("span", { className: "kui-link-card-title", children: title }), _jsx(ChevronRight, { className: "kui-link-card-chevron", "aria-hidden": "true" })] }), description && (_jsx("span", { className: "kui-link-card-text", children: description })), mark] })) }));
+    const link = (_jsx(AppLink, { ...domProps(rest, "link-card"), href: href, "data-layout": layout, "data-orientation": layout === "card" && media ? orientation : undefined, "data-status": status, "data-pending": isPending ? "" : undefined, "aria-busy": isPending || undefined, className: "kui-link-card", onClick: onClick, children: layout === "tile" ? (_jsxs(_Fragment, { children: [icon && (_jsx("span", { className: "kui-link-card-icon", "aria-hidden": "true", children: icon })), _jsx("span", { ref: name, className: "kui-link-card-name", children: title }), description && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-link-card-count", children: description })] })), mark && _jsx(SrGap, {}), mark] })) : (_jsxs(CardBody, { media: media, children: [eyebrow && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-link-card-eyebrow", children: eyebrow }), _jsx(SrGap, {})] })), _jsxs("span", { className: "kui-link-card-head", children: [_jsx("span", { className: "kui-link-card-title", children: title }), _jsx(ChevronRight, { className: "kui-link-card-chevron", "aria-hidden": "true" })] }), description && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-link-card-text", children: description })] })), mark && _jsx(SrGap, {}), mark] })) }));
     if (layout !== "tile")
         return link;
     // 잘린 이름에만 풍선 — 링크 이름에 이미 전체가 있어 설명으로 잇지 않는다

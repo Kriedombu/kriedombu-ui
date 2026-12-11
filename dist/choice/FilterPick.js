@@ -10,6 +10,7 @@ import { useReady } from "../behavior/use-ready.js";
 import { Button } from "../button/Button.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { useScopeAttrs } from "../core/scope.js";
 import { EmptyLine, OptionLine } from "./select-base.js";
 import { useControlled } from "./use-controlled.js";
@@ -24,7 +25,7 @@ export function FilterPick({ label, options, value, defaultValue = null, onChang
         setOpen(false);
         setPicked(v);
     };
-    return (_jsxs(HeroPopover, { isOpen: isOpen, onOpenChange: setOpen, children: [_jsx(Button, { ...domProps(rest, "filter-pick"), "data-picked": current ? "" : undefined, variant: "outline", startIcon: _jsx(CirclePlus, {}), isDisabled: isDisabled || !ready, children: _jsxs("span", { className: "kui-filter-pick-in", children: [_jsx("span", { className: "kui-filter-pick-name", children: label }), current && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-filter-pick-bar", "aria-hidden": "true" }), _jsx("span", { className: "kui-filter-pick-value", children: current.label })] }))] }) }), _jsx(HeroPopover.Content, { ...scope, "data-slot": "filter-pick-panel", placement: "bottom start", className: "kui-list-panel kui-filter-pick-panel", children: _jsxs(HeroPopover.Dialog, { "aria-label": copy.pick(label), className: "kui-filter-pick-dialog", children: [_jsx(ListBox, { "aria-label": label, className: "kui-list", selectionMode: "single", 
+    return (_jsxs(HeroPopover, { isOpen: isOpen, onOpenChange: setOpen, children: [_jsx(Button, { ...domProps(rest, "filter-pick"), "data-picked": current ? "" : undefined, variant: "outline", startIcon: _jsx(CirclePlus, {}), isDisabled: isDisabled || !ready, children: _jsxs("span", { className: "kui-filter-pick-in", children: [_jsx("span", { className: "kui-filter-pick-name", children: label }), current && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-filter-pick-bar", "aria-hidden": "true" }), _jsx(SrGap, {}), _jsx("span", { className: "kui-filter-pick-value", children: current.label })] }))] }) }), _jsx(HeroPopover.Content, { ...scope, "data-slot": "filter-pick-panel", placement: "bottom start", className: "kui-list-panel kui-filter-pick-panel", children: _jsxs(HeroPopover.Dialog, { "aria-label": copy.pick(label), className: "kui-filter-pick-dialog", children: [_jsx(ListBox, { "aria-label": label, className: "kui-list", selectionMode: "single", 
                             // react-aria 기본은 Esc가 고른 것을 지운다 — 판만 닫히게(toolbar.tsx:251)
                             escapeKeyBehavior: "none", 
                             // 열면 고른 줄(없으면 첫 줄)에 초점 — 방향키 · Enter가 바로 목록에 닿게

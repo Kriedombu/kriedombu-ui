@@ -1,5 +1,5 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 선택 칸의 공통 — 하나(31)와 여럿(33)이 함께 쓴다. 원본 대런 어드민 form-fields.tsx SelectInput · 웹 list-filters.tsx FilterSelect
 import { ListBox, Select as HeroSelect } from "@heroui/react";
 import { Check } from "lucide-react";
@@ -9,7 +9,7 @@ import { flushSync } from "react-dom";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
 import { useScopeAttrs } from "../core/scope.js";
-import { FieldLabel, FieldNote, } from "../input/field-parts.js";
+import { FieldLabel, FieldNote, SaidLabel, } from "../input/field-parts.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { splitField } from "./choice-field.js";
 import { useCut } from "./use-cut.js";
@@ -28,6 +28,8 @@ export function SelectBase({ slot, mode, field, options, emptyOption, keys, onKe
     const said = [
         f.isRequired && copy.select.required,
         f.isReadOnly && copy.select.readOnly,
+        // 오류도 이름에 — useSelect는 단추에 aria-invalid를 걸지 않고 단추 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
+        f.isInvalid && copy.select.invalid,
     ]
         .filter(Boolean)
         .join(" ");
@@ -40,10 +42,6 @@ export function SelectBase({ slot, mode, field, options, emptyOption, keys, onKe
             if (!f.isLocked)
                 onKeys(k);
         }, placeholder: shown, isOpen: isOpen && !f.isLocked, onOpenChange: setOpen, allowsEmptyCollection: true, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, name: f.name, form: f.form, autoComplete: f.autoComplete, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps, label: label }), _jsx(Tooltip, { content: shown, describes: false, isDisabled: !isCut || isOpen, children: _jsxs(HeroSelect.Trigger, { ref: trigger, "data-focus-target": "", className: "kui-select-trigger", children: [_jsx(HeroSelect.Value, { className: "kui-select-value", children: () => (_jsx("span", { ref: cutRef, className: "kui-select-text", "data-empty": text ? undefined : "", children: shown })) }), _jsx(HeroSelect.Indicator, { className: "kui-select-arrow" })] }) }), _jsx(FieldNote, { ...f.noteProps }), _jsx(HeroSelect.Popover, { ...scope, className: "kui-list-panel", children: _jsx(TabOut, { trigger: trigger, children: _jsxs(ListBox, { className: "kui-list", renderEmptyState: EmptyLine, children: [emptyOption && (_jsx(OptionLine, { value: EMPTY_KEY, text: emptyOption, children: emptyOption })), options.map((o) => (_jsx(OptionLine, { value: o.value, text: o.label, isDisabled: o.isDisabled, children: o.label }, o.value)))] }) }) })] }));
-}
-/** 이름표 뒤에 읽기만 하는 글 */
-function SaidLabel({ children, said }) {
-    return (_jsxs(_Fragment, { children: [children, _jsxs("span", { className: "kui-sr-only", children: [" ", said] })] }));
 }
 /** 펼친 목록의 빈 글 */
 export const EmptyLine = () => _jsx(EmptyText, {});

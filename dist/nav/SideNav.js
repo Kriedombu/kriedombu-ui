@@ -266,7 +266,7 @@ function Branch({ item, now, isRail, }) {
     return (_jsxs(Disclosure, { "data-slot": "side-nav-branch", className: "kui-side-branch", isExpanded: open || inside, onExpandedChange: (v) => {
             if (!inside)
                 setOpen(v);
-        }, children: [_jsxs(Disclosure.Trigger, { className: "kui-side-item", "aria-current": inside ? "true" : undefined, "aria-disabled": inside || undefined, children: [_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: item.icon }), _jsx("span", { className: "kui-side-label", children: item.label }), _jsx(ChevronRight, { size: 16, "aria-hidden": "true", className: "kui-side-chevron" })] }), _jsx(Disclosure.Content, { className: "kui-side-sub", children: _jsx("ul", { className: "kui-side-list", "data-sub": "", children: kids.map((c) => (_jsx("li", { children: _jsx(ItemLink, { href: c.href, label: c.label, current: c.href === now ? "page" : undefined, isRail: false }) }, c.href + c.label))) }) })] }));
+        }, children: [_jsxs(Disclosure.Trigger, { className: "kui-side-item", "aria-current": inside ? "true" : undefined, children: [_jsx("span", { className: "kui-side-icon", "aria-hidden": "true", children: item.icon }), _jsx("span", { className: "kui-side-label", children: item.label }), _jsx(ChevronRight, { size: 16, "aria-hidden": "true", className: "kui-side-chevron" })] }), _jsx(Disclosure.Content, { className: "kui-side-sub", children: _jsx("ul", { className: "kui-side-list", "data-sub": "", children: kids.map((c) => (_jsx("li", { children: _jsx(ItemLink, { href: c.href, label: c.label, current: c.href === now ? "page" : undefined, isRail: false }) }, c.href + c.label))) }) })] }));
 }
 /** 판 — 로고 줄 · 주 메뉴 · 아래 자리. fill이면 서랍 폭을 채운다(늘 펼침) */
 function Panel({ fill = false }) {
@@ -278,7 +278,8 @@ function Panel({ fill = false }) {
 }
 function Aside(rest) {
     const { props, isRail, panelId } = useSideNav("SideNav");
-    return (_jsx("aside", { ...domProps(rest, "side-nav"), id: panelId, "data-rail": isRail ? "" : undefined, "data-wide-from": props.wideFrom ?? 768, className: "kui-side-nav", children: _jsx(Panel, {}) }));
+    // 뿌리는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다(결정 174 D2)
+    return (_jsx("div", { ...domProps(rest, "side-nav"), id: panelId, "data-rail": isRail ? "" : undefined, "data-wide-from": props.wideFrom ?? 768, className: "kui-side-nav", children: _jsx(Panel, {}) }));
 }
 function SideNavBase(props) {
     const ctx = useContext(SideNavContext);

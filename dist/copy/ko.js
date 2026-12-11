@@ -51,6 +51,8 @@ export const ko = {
         /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 단추 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
         required: "필수",
         readOnly: "읽기 전용",
+        /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
+        invalid: "입력 오류",
     },
     sort: { label: "정렬", change: "정렬 변경" },
     combo: {
@@ -63,6 +65,9 @@ export const ko = {
     filter: {
         pick: (label) => `${label} 필터`,
         clearOne: (label) => `${label} 필터 해제`,
+        /** 필터 판 체크 줄(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다(결정 174 B5) */
+        on: "선택됨",
+        off: "선택 안 됨",
     },
     /** 필터 서랍(36 FilterDrawer) — 58의 drawer.*와 따로(05 50-25) */
     filterDrawer: {
@@ -176,7 +181,7 @@ export const ko = {
         detail: "상세 주소",
         detailHelp: "동 · 층 · 호",
         search: "우편번호 검색",
-        locked: "눌러서 우편번호 검색",
+        locked: "우편번호 검색",
         filled: "우편번호 검색으로 채워집니다",
         digits: "숫자 5자리",
         failed: "우편번호 검색을 불러오지 못했습니다. 우편번호와 주소를 직접 입력해 주십시오.",
@@ -191,6 +196,8 @@ export const ko = {
         chosen: (name) => `선택한 파일: ${name}`,
         remove: (label) => `선택한 파일 삭제 — ${label}`,
         removeOne: (name) => `${name} 삭제`,
+        /** 파일 줄의 다시 시도 단추 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+        retryOne: (name) => `${name} 다시 시도`,
         wrongType: (kinds, name) => `${kinds} 파일만 첨부할 수 있습니다 — 「${name}」`,
         tooBig: (max, name, size) => `${max}보다 큰 파일은 첨부할 수 없습니다 — 「${name}」 ${size}`,
         blank: (name) => `빈 파일은 첨부할 수 없습니다 — 「${name}」`,
@@ -243,6 +250,8 @@ export const ko = {
         loadingStatus: (label) => `${label} — 불러오는 중입니다.`,
         loaded: (label, count) => `${label} — ${n(count)}건`,
         selectAll: "전체 선택",
+        /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
+        selectColumn: "선택",
         selectRow: (name) => `${name} 선택`,
         /** 좁은 줄 목록의 정렬 메뉴 한 줄 */
         sortBy: (label, ascending) => `${label} ${ascending ? "오름차순" : "내림차순"}`,
@@ -475,6 +484,8 @@ export const ko = {
     pageHead: { more: "더보기" },
     toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
     alert: {
+        /** 알림 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로(결정 174 C13) */
+        kind: { info: "정보", success: "성공", warning: "주의", danger: "오류" },
         remove: "제거",
         removeNamed: (name) => `『${name}』 품목 제거`,
         removeAll: (count) => `담지 못한 품목 ${n(count)}개 제거`,
@@ -521,6 +532,7 @@ export const ko = {
     nav: {
         loading: "페이지를 불러오는 중입니다",
         main: "주 메뉴",
+        skip: "본문 바로 가기",
         open: "메뉴 열기",
         close: "메뉴 닫기",
         dialog: "메뉴",

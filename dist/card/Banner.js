@@ -13,6 +13,7 @@ import { ButtonGroup } from "../button/ButtonGroup.js";
 import { ButtonLink } from "../button/ButtonLink.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { usePageVar } from "../layout/page-vars.js";
 import { Photo } from "../photo/Photo.js";
 import { Truncate } from "../text/Truncate.js";
@@ -43,7 +44,7 @@ export function Banner(props) {
     void _v;
     const Heading = `h${headingLevel}`;
     const decorative = media ? media.alt.trim() === "" : false;
-    const body = (_jsxs(_Fragment, { children: [_jsxs("div", { className: "kui-banner-body", children: [eyebrow && _jsx("span", { className: "kui-banner-eyebrow", children: eyebrow }), _jsx(Heading, { className: "kui-banner-title", children: title }), description && _jsx("div", { className: "kui-banner-text", children: description }), actions && _jsx(BlockActions, { actions: actions })] }), media && (_jsx("div", { className: "kui-banner-media", "data-decorative": decorative ? "" : undefined, children: _jsx(Photo, { src: media.src ?? null, alt: media.alt, seed: media.seed, cover: media.cover, placeholder: "tone", ratio: "16:9" }) }))] }));
+    const body = (_jsxs(_Fragment, { children: [_jsxs("div", { className: "kui-banner-body", children: [eyebrow && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-banner-eyebrow", children: eyebrow }), _jsx(SrGap, {})] })), _jsx(Heading, { className: "kui-banner-title", children: title }), description && (_jsxs("div", { className: "kui-banner-text", children: [href && _jsx(SrGap, {}), description] })), actions && _jsx(BlockActions, { actions: actions })] }), media && (_jsx("div", { className: "kui-banner-media", "data-decorative": decorative ? "" : undefined, children: _jsx(Photo, { src: media.src ?? null, alt: media.alt, seed: media.seed, cover: media.cover, placeholder: "tone", ratio: "16:9" }) }))] }));
     const attrs = {
         "data-variant": "block",
         "data-tone": actions ? "soft" : "action",

@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Avatar } from "../text/Avatar.js";
 import { InAsideProvider, PanelFrame } from "./Panel.js";
 export function SummaryPanel({ title, headingLevel = 2, meta, children, footer, ...rest }) {
@@ -16,5 +17,5 @@ export function AsidePanel({ children, ...rest }) {
 }
 export function ActivityPanel({ title, headingLevel = 3, items, emptyText, ...rest }) {
     const copy = useCopy();
-    return (_jsx(PanelFrame, { ...rest, title: title ?? copy.activity.title, headingLevel: headingLevel, slot: "activity-panel", children: items.length === 0 ? (_jsx("p", { className: "kui-activity-empty", children: emptyText ?? copy.activity.empty })) : (_jsx("ol", { className: "kui-activity", children: items.map((a, i) => (_jsxs("li", { className: "kui-activity-item", children: [_jsx(Avatar, { name: a.who, size: "text" }), _jsxs("div", { className: "kui-activity-text", children: [_jsxs("p", { children: [_jsx("span", { className: "kui-activity-who", children: a.who }), " ", a.what] }), _jsx("p", { className: "kui-activity-when", children: a.when })] })] }, i))) })) }));
+    return (_jsx(PanelFrame, { ...rest, title: title ?? copy.activity.title, headingLevel: headingLevel, slot: "activity-panel", children: items.length === 0 ? (_jsx("p", { className: "kui-activity-empty", children: emptyText ?? copy.activity.empty })) : (_jsx("ol", { className: "kui-activity", children: items.map((a, i) => (_jsxs("li", { className: "kui-activity-item", children: [_jsx(Avatar, { name: a.who, size: "text" }), _jsxs("div", { className: "kui-activity-text", children: [_jsxs("p", { children: [_jsx("span", { className: "kui-activity-who", children: a.who }), " ", _jsx(SrGap, {}), a.what] }), _jsx("p", { className: "kui-activity-when", children: a.when })] })] }, i))) })) }));
 }

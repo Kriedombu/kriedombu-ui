@@ -5,7 +5,7 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 import { useId, useRef } from "react";
 import { domProps } from "../core/dom-props.js";
 import { barPath, cleanValue, comma, niceTicks, textWidth, } from "./chart-math.js";
-import { ChartTip, TONE_FILL, useChartFrame, } from "./ChartFrame.js";
+import { ChartData, ChartTip, TONE_FILL, useChartFrame, } from "./ChartFrame.js";
 import { useActive, useBox, useEnter } from "./use-chart.js";
 export const CHART_H = 224;
 const BAR_IN = [
@@ -54,7 +54,10 @@ export function Bars({ data, name, format = comma, axis = format, isInteger = fa
                         const half = tw(d.label) / 2;
                         const x = Math.max(half, Math.min(L + slot * i + slot / 2, width - half));
                         return (_jsx("text", { className: "kui-chart-axis", "data-label": i, x: x, y: CHART_H - fs / 2, textAnchor: "middle", children: d.label }, i));
-                    })] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: L + slot * act + slot / 2, y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [{ color: fill(cur), label: name, value: format(values[act]) }] })), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
+                    })] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: L + slot * act + slot / 2, y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [{ color: fill(cur), label: name, value: format(values[act]) }] })), _jsx(ChartData, { rows: data.map((d, i) => ({
+                    label: d.range ?? d.label,
+                    value: format(values[i]),
+                })) }), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
                     ? `${cur.range ?? cur.label} ${format(values[act])}`
                     : "" })] }));
 }

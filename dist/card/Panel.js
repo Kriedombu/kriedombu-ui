@@ -10,7 +10,7 @@ const InAsideContext = createContext(false);
 export const InAsideProvider = InAsideContext.Provider;
 export const useInAside = () => useContext(InAsideContext);
 /** 판의 안쪽 — 54 · 53이 같은 머리를 쓴다 */
-export function PanelFrame({ title, headingLevel = 3, description, actions, as = "section", titleRef, children, slot = "panel", className, head, ...rest }) {
+export function PanelFrame({ title, headingLevel = 3, description, actions, as = "div", titleRef, children, slot = "panel", className, head, ...rest }) {
     const titleId = useId();
     const inAside = useInAside();
     const label = rest["aria-label"];

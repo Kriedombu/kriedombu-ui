@@ -117,6 +117,9 @@ export function FileField({ label, description, errorMessage, warningMessage, is
     const star = isRequired && !hideRequiredMark && mark === "asterisk";
     const optional = isOptional && mark === "optional";
     const chosen = files.length > 0;
+    // 고른 파일도 올린 파일도 없을 때 상태 글은 브라우저가 파일 칸 이름에 붙이는 「선택된 파일 없음」과 같은 뜻 —
+    // 그때만 낭독에서 감춘다(결정 174 C12 · 같은 것을 다른 말로 두 번). 올린 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
+    const blank = !chosen && !current;
     const status = chosen
         ? files.map((f) => `${f.name} (${formatBytes(f.size)})`).join(", ")
         : current
@@ -156,13 +159,13 @@ export function FileField({ label, description, errorMessage, warningMessage, is
                             e.preventDefault();
                             const { files: dropped, folders } = readDrop(e.dataTransfer);
                             take(dropped, folders);
-                        }, children: [_jsx(Paperclip, { size: 16, "aria-hidden": "true", className: "kui-file-icon" }), _jsx("span", { id: ids.status, className: "kui-file-status", "data-empty": chosen || current ? undefined : "", children: isOver ? copy.drop : status }), _jsx("span", { "aria-hidden": "true", className: "kui-button kui-file-button", ...buttonAttrs({ variant: "outline" }), children: _jsx(StableLabel, { labels: [copy.choose, copy.change], children: chosen || current ? copy.change : copy.choose }) }), _jsx("input", { ref: input, type: "file", name: name, form: form, accept: accept, multiple: multiple, required: isRequired && !current, disabled: isDisabled, "aria-label": label ? undefined : ariaLabel, "aria-labelledby": label ? ids.label : undefined, "aria-describedby": [
-                                    ids.status,
+                        }, children: [_jsx(Paperclip, { size: 16, "aria-hidden": "true", className: "kui-file-icon" }), _jsx("span", { id: ids.status, "aria-hidden": (blank && !isOver) || undefined, className: "kui-file-status", "data-empty": chosen || current ? undefined : "", children: isOver ? copy.drop : status }), _jsx("span", { "aria-hidden": "true", className: "kui-button kui-file-button", ...buttonAttrs({ variant: "outline" }), children: _jsx(StableLabel, { labels: [copy.choose, copy.change], children: chosen || current ? copy.change : copy.choose }) }), _jsx("input", { ref: input, type: "file", name: name, form: form, accept: accept, multiple: multiple, required: isRequired && !current, disabled: isDisabled, "aria-label": label ? undefined : ariaLabel, "aria-labelledby": label ? ids.label : undefined, "aria-describedby": [
+                                    !blank && ids.status,
                                     hasNote && ids.note,
                                     rest["aria-describedby"],
                                 ]
                                     .filter(Boolean)
-                                    .join(" "), "aria-invalid": isInvalid || undefined, "data-focus-target": "", className: "kui-sr-only", 
+                                    .join(" "), "aria-invalid": isInvalid === true, "data-focus-target": "", className: "kui-sr-only", 
                                 // 저장 중에는 파일 창이 열리지 않는다(모양은 그대로)
                                 onClick: (e) => {
                                     if (isPending)

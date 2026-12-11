@@ -6,7 +6,8 @@ import { Check } from "lucide-react";
 import { useRef } from "react";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.js";
+import { SrGap } from "../core/sr-gap.js";
+import { assertField, FieldLabel, FieldNote, saidName, } from "../input/field-parts.js";
 import { splitField } from "./choice-field.js";
 import { useInputAttrs } from "./input-attrs.js";
 import { useControlled } from "./use-controlled.js";
@@ -22,6 +23,9 @@ export function ChoiceCard(props) {
 const NONE = [];
 function One({ options, value, defaultValue = null, onChange, columns = "auto", ...props }) {
     const f = splitField(props);
+    // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
+    const readOnly = useCopy().select.readOnly;
+    const said = f.isReadOnly && readOnly;
     const [picked, setPicked] = useControlled(value, defaultValue, onChange);
     const first = options.find((o) => !o.isDisabled)?.value;
     // 붙기 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
@@ -29,10 +33,10 @@ function One({ options, value, defaultValue = null, onChange, columns = "auto", 
     useEarlyOne(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
-    return (_jsxs(HeroRadioGroup, { ...domProps(f.rest, "choice-card"), ...f.state, className: "kui-choice-group", value: picked, onChange: (v) => {
+    return (_jsxs(HeroRadioGroup, { ...domProps(f.rest, "choice-card"), ...saidName(f.rest["aria-label"], said), ...f.state, className: "kui-choice-group", value: picked, onChange: (v) => {
             if (!options.some((o) => o.value === v && o.isDisabled))
                 setPicked(v);
-        }, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsx(Cards, { options: options, boxRef: box, columns: columns, children: (o) => (_jsx(OneCard, { option: o, isTarget: o.value === first }, o.value)) }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
+        }, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps, said: said }), _jsx(Cards, { options: options, boxRef: box, columns: columns, children: (o) => (_jsx(OneCard, { option: o, isTarget: o.value === first }, o.value)) }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
 }
 function Many({ options, value, defaultValue = NONE, onChange, columns = "auto", ...props }) {
     const f = splitField(props);
@@ -55,7 +59,7 @@ function Cards({ options, boxRef, columns, children, }) {
     return (_jsxs("div", { ref: boxRef, className: "kui-choice-cards", "data-columns": columns, children: [options.map(children), !options.length && (_jsx("p", { className: "kui-choice-none", children: copy.select.empty }))] }));
 }
 function Inside({ option: o }) {
-    return (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-choice-card-ring", "aria-hidden": "true" }), o.icon && (_jsx("span", { className: "kui-choice-card-icon", "aria-hidden": "true", children: o.icon })), _jsxs("span", { className: "kui-choice-card-text", children: [_jsx("span", { className: "kui-choice-card-title", children: o.title }), o.description && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-choice-card-desc", children: o.description })] }))] })] }));
+    return (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-choice-card-ring", "aria-hidden": "true" }), o.icon && (_jsx("span", { className: "kui-choice-card-icon", "aria-hidden": "true", children: o.icon })), _jsxs("span", { className: "kui-choice-card-text", children: [_jsx("span", { className: "kui-choice-card-title", children: o.title }), o.description && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), " ", _jsx("span", { className: "kui-choice-card-desc", children: o.description })] }))] })] }));
 }
 const Reason = ({ option: o }) => isBlocked(o) ? (_jsx(Description, { className: "kui-choice-card-reason", children: o.disabledReason })) : null;
 function OneCard({ option, isTarget, }) {

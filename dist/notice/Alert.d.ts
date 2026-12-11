@@ -11,9 +11,11 @@ export type AlertProps = DomProps & {
     live?: "status" | "alert";
 };
 /** 안쪽 — 오류 요약 · 명령 결과가 제목과 설명의 id를 준다 */
-export declare function AlertFrame({ tone, title, description, children, live, titleId, descriptionId, ...rest }: AlertProps & {
+export declare function AlertFrame({ tone, title, description, children, live, titleId, descriptionId, titleAs, ...rest }: AlertProps & {
     titleId: string;
     descriptionId?: string;
+    /** 제목을 제목(heading)으로 — 오류 요약(GOV.UK h2) */
+    titleAs?: "h2";
 }): import("react").JSX.Element;
 /** 화면 안에 남는 알림 — 닫기 단추가 없다(규칙 18) */
 export declare function Alert(props: AlertProps): import("react").JSX.Element;

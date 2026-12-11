@@ -1,5 +1,5 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // 51 Disclosure · DisclosureGroup · LatestFold — 펼치는 카드 · 공지 접기(명세 40의 51 · 05 40-7 · 40-8 · 40-9)
 // line = HeroUI Accordion · card · divided = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
 // 펼침 움직임은 모든 꼴이 같은 값(W2 판정 2-2 · W2 D2 51 — 150ms · card.css 「51 펼침 움직임」). card · divided는 line(HeroUI Accordion ·
@@ -13,6 +13,7 @@ import { AppLink } from "../behavior/aria-router.js";
 import { StableLabel } from "../button/StableLabel.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { observeSize } from "../core/observe-size.js";
 const GroupContext = createContext({
     variant: "line",
@@ -45,9 +46,9 @@ export function DisclosureItem({ id, title, meta, isDisabled = false, children, 
         return (_jsx(FoldDetails, { rest: rest, isOpen: isOpen, isDisabled: isDisabled, onToggle: (on) => {
                 if (on !== isOpen)
                     g.toggle?.(id, on);
-            }, head: _jsxs("span", { className: "kui-faq-head", children: [meta && _jsx("span", { className: "kui-fold-meta", children: meta }), _jsx("span", { className: "kui-faq-title", children: title })] }), children: children }));
+            }, head: _jsxs("span", { className: "kui-faq-head", children: [meta && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-fold-meta", children: meta }), _jsx(SrGap, {})] })), _jsx("span", { className: "kui-faq-title", children: title })] }), children: children }));
     }
-    return (_jsxs(Accordion.Item, { ...domProps(rest), id: id, isDisabled: isDisabled, className: "kui-fold-item", children: [_jsx(Accordion.Heading, { level: g.headingLevel, className: "kui-fold-heading", children: _jsxs(Accordion.Trigger, { className: "kui-fold-trigger", children: [_jsxs("span", { className: "kui-fold-head", children: [meta && _jsx("span", { className: "kui-fold-meta", children: meta }), _jsx("span", { className: "kui-fold-title", children: title })] }), _jsx(Accordion.Indicator, { className: "kui-fold-chevron" })] }) }), _jsx(Accordion.Panel, { className: "kui-fold-panel", children: _jsx(Accordion.Body, { className: "kui-fold-body", children: children }) })] }));
+    return (_jsxs(Accordion.Item, { ...domProps(rest), id: id, isDisabled: isDisabled, className: "kui-fold-item", children: [_jsx(Accordion.Heading, { level: g.headingLevel, className: "kui-fold-heading", children: _jsxs(Accordion.Trigger, { className: "kui-fold-trigger", children: [_jsxs("span", { className: "kui-fold-head", children: [meta && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-fold-meta", children: meta }), _jsx(SrGap, {})] })), _jsx("span", { className: "kui-fold-title", children: title })] }), _jsx(Accordion.Indicator, { className: "kui-fold-chevron" })] }) }), _jsx(Accordion.Panel, { className: "kui-fold-panel", children: _jsx(Accordion.Body, { className: "kui-fold-body", children: children }) })] }));
 }
 /** 전환 시간(ms) — 계산된 transition-duration 가운데 가장 긴 것. 움직임 줄이기(base.css 0.01ms · 꼴의 none)면 0 */
 const motionMs = (el) => {
@@ -160,7 +161,7 @@ export function Disclosure({ title, subtitle, headingLevel = 3, isExpanded, defa
             setInner(v);
         onExpandedChange?.(v);
     };
-    return (_jsx("div", { ref: root, className: "kui-fold-box", "data-collapse": collapseBelow, "data-wide": collapseBelow && wide ? "" : undefined, "data-attached": !collapseBelow || wide !== null ? "" : undefined, children: _jsxs(HeroDisclosure, { ...domProps(rest, "disclosure"), className: "kui-fold-item kui-fold-one", isExpanded: expanded, onExpandedChange: change, isDisabled: isDisabled, children: [_jsx(HeroDisclosure.Heading, { level: headingLevel, className: "kui-fold-heading", children: _jsxs(HeroDisclosure.Trigger, { className: "kui-fold-trigger", children: [_jsxs("span", { className: "kui-fold-head", children: [_jsx("span", { className: "kui-fold-title", children: title }), subtitle && _jsx("span", { className: "kui-fold-sub", children: subtitle })] }), _jsx(HeroDisclosure.Indicator, { className: "kui-fold-chevron" })] }) }), _jsx(HeroDisclosure.Content, { className: "kui-fold-panel", children: _jsx(HeroDisclosure.Body, { className: "kui-fold-body", children: children }) })] }) }));
+    return (_jsx("div", { ref: root, className: "kui-fold-box", "data-collapse": collapseBelow, "data-wide": collapseBelow && wide ? "" : undefined, "data-attached": !collapseBelow || wide !== null ? "" : undefined, children: _jsxs(HeroDisclosure, { ...domProps(rest, "disclosure"), className: "kui-fold-item kui-fold-one", isExpanded: expanded, onExpandedChange: change, isDisabled: isDisabled, children: [_jsx(HeroDisclosure.Heading, { level: headingLevel, className: "kui-fold-heading", children: _jsxs(HeroDisclosure.Trigger, { className: "kui-fold-trigger", children: [_jsxs("span", { className: "kui-fold-head", children: [_jsx("span", { className: "kui-fold-title", children: title }), subtitle && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-fold-sub", children: subtitle })] }))] }), _jsx(HeroDisclosure.Indicator, { className: "kui-fold-chevron" })] }) }), _jsx(HeroDisclosure.Content, { className: "kui-fold-panel", children: _jsx(HeroDisclosure.Body, { className: "kui-fold-body", children: children }) })] }) }));
 }
 /** 접되 최신 공지 하나를 보이는 접기 */
 export function LatestFold({ title, headingLevel = 3, latest, items, more, ...rest }) {

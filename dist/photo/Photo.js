@@ -12,6 +12,7 @@ import { Package } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { RatioFrame } from "./AspectRatio.js";
 import { photoTone } from "./tone.js";
 import { usePhotoLoad } from "./use-photo.js";
@@ -19,7 +20,7 @@ import { usePhotoLoad } from "./use-photo.js";
 export function PhotoFill({ alt, fit = "contain", placeholder = "icon", seed, cover, fallbackIcon, fallbackText, loading = "lazy", isPriority = false, load, imgRef, }) {
     if (load.state === "none" || load.state === "failed") {
         if (placeholder === "tone")
-            return (_jsx("span", { className: "kui-photo-fallback", "data-slot": "photo-fallback", "data-placeholder": "tone", "data-tone": photoTone(seed ?? cover?.title ?? alt), children: cover && (_jsx("span", { className: "kui-cover", children: _jsxs("span", { className: "kui-cover-in", children: [_jsx("span", { className: "kui-cover-rule" }), _jsx("span", { className: "kui-cover-title", children: cover.title }), _jsx("span", { className: "kui-cover-sub", children: cover.sub })] }) })) }));
+            return (_jsx("span", { className: "kui-photo-fallback", "data-slot": "photo-fallback", "data-placeholder": "tone", "data-tone": photoTone(seed ?? cover?.title ?? alt), children: cover && (_jsx("span", { className: "kui-cover", children: _jsxs("span", { className: "kui-cover-in", children: [_jsx("span", { className: "kui-cover-rule" }), _jsx("span", { className: "kui-cover-title", children: cover.title }), _jsxs("span", { className: "kui-cover-sub", children: [cover.sub && _jsx(SrGap, {}), cover.sub] })] }) })) }));
         return (_jsxs("span", { className: "kui-photo-fallback", "data-slot": "photo-fallback", "data-placeholder": placeholder, children: [placeholder === "icon" && (_jsx("span", { className: "kui-photo-icon", "aria-hidden": "true", children: fallbackIcon ?? _jsx(Package, { strokeWidth: 1.2 }) })), fallbackText && _jsx("span", { className: "kui-photo-text", children: fallbackText })] }));
     }
     return (_jsx("img", { ref: imgRef, src: load.url ?? undefined, alt: alt, className: "kui-photo-img", "data-fit": fit, loading: isPriority ? "eager" : loading, fetchPriority: isPriority ? "high" : undefined, decoding: "async", draggable: false, onLoad: load.onLoad, onError: load.onError }));

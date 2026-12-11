@@ -12,7 +12,7 @@ import { useTimeZone } from "../behavior/aria-router.js";
 import { useCopy } from "../copy/copy-context.js";
 import { useScopeAttrs } from "../core/scope.js";
 import { dateText, readDate } from "./date-text.js";
-import { FieldLabel, FieldNote, assertField, fieldState, isFieldInvalid, } from "./field-parts.js";
+import { assertField, FieldLabel, FieldNote, fieldState, isFieldInvalid, saidName, } from "./field-parts.js";
 import { FieldLive, rootDomProps } from "./field-shell.js";
 import { SegmentInput, useSegmentValue } from "./segment-field.js";
 import { useFieldLive } from "./use-field-live.js";
@@ -53,6 +53,9 @@ function CalendarPanel({ min, max, now, hasValue, }) {
 }
 export function DateField({ label, description, errorMessage, warningMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isReadOnly = false, isPending = false, name, form, autoComplete, value, defaultValue = "", onChange, onBlur, withCalendar = false, minValue, maxValue, id, ...rest }) {
     const copy = useCopy().date;
+    // 읽기 전용은 이름에 — NVDA는 날짜 조각(값조절기)의 읽기 전용을 말하지 않는다(결정 184)
+    const readOnly = useCopy().select.readOnly;
+    const said = isReadOnly && readOnly;
     const scope = useScopeAttrs();
     const ariaLabel = rest["aria-label"];
     assertField({ label, "aria-label": ariaLabel, isRequired, isOptional }, "DateField");
@@ -98,6 +101,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
     const root = rootDomProps(rest, "date-field");
     const common = {
         "aria-label": ariaLabel,
+        ...saidName(ariaLabel, said),
         "aria-labelledby": rest["aria-labelledby"],
         "aria-describedby": [hasNote && noteId, rest["aria-describedby"]].filter(Boolean).join(" ") ||
             undefined,
@@ -128,7 +132,7 @@ export function DateField({ label, description, errorMessage, warningMessage, is
             onBlur?.();
         },
     };
-    const head = (_jsx(FieldLabel, { label: label, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }));
+    const head = (_jsx(FieldLabel, { label: label, said: said, isRequired: isRequired, isOptional: isOptional, hideRequiredMark: hideRequiredMark }));
     const input = _jsx(SegmentInput, { onStatus: onStatus });
     const foot = (_jsxs(_Fragment, { children: [_jsx(FieldNote, { id: noteId, description: help, errorMessage: error, warningMessage: warningMessage, isInvalid: isInvalid, isDisabled: isDisabled }), name && (_jsx("input", { type: "hidden", name: name, form: form, value: text, disabled: isDisabled })), _jsx(FieldLive, { children: live })] }));
     const draw = (p) => (_jsx("div", { ...p, ...root, id: id }));

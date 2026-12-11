@@ -10,6 +10,7 @@ import { Button } from "../button/Button.js";
 import { StableLabel } from "../button/StableLabel.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { useCut } from "./use-cut.js";
 import { useRenderState } from "../core/render-state.js";
@@ -110,7 +111,7 @@ export function FilterChips({ items, getRemoveHref, clearHref, undoHref, replace
                                 setCleared({});
                                 onClear?.();
                             }
-                        }, children: shownClear }, "clear"))), count !== undefined && (_jsxs("p", { ref: result, className: "kui-chips-result", tabIndex: -1, children: [_jsxs("span", { role: "status", "aria-busy": isLoading || undefined, children: [has || all === undefined ? copy.result : copy.all, " ", _jsx("b", { children: (has || all === undefined ? count : all).toLocaleString("ko-KR") }), unit ?? copy.unit] }), has && all !== undefined && (_jsxs(_Fragment, { children: [" ", "/ ", copy.all, " ", all.toLocaleString("ko-KR"), unit ?? copy.unit] }))] }))] }));
+                        }, children: shownClear }, "clear"))), count !== undefined && (_jsxs("p", { ref: result, className: "kui-chips-result", tabIndex: -1, children: [_jsxs("span", { role: "status", "aria-busy": isLoading || undefined, children: [has || all === undefined ? copy.result : copy.all, _jsx(SrGap, {}), " ", _jsx("b", { children: (has || all === undefined ? count : all).toLocaleString("ko-KR") }), unit ?? copy.unit] }), has && all !== undefined && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), " ", "/ ", copy.all, _jsx(SrGap, {}), " ", all.toLocaleString("ko-KR"), unit ?? copy.unit] }))] }))] }));
 }
 function StateChip({ item }) {
     const copy = useCopy().filterChips;

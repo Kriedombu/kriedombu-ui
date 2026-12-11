@@ -34,6 +34,10 @@ export function CommandResultSlot({ id, ...rest }) {
     const textId = useId();
     const n = entry?.n ?? 0;
     const isFocused = entry?.isFocused ?? false;
+    // 초점을 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 자리를 NVDA가 「빈줄」로 읽는다.
+    // 옮길 결과가 오면 달고, 초점이 떠나면 뗀다. 초점이 있는 동안은 다음 결과 · 비우기에도 떼지 않는다(초점이 본문으로 사라지지 않게)
+    const [isHere, setHere] = useState(false);
+    const [left, setLeft] = useState(0);
     useEffect(() => {
         // 확인 창이 닫히며 초점을 연 단추에 돌려준 뒤에 옮긴다
         if (n && isFocused)
@@ -43,7 +47,17 @@ export function CommandResultSlot({ id, ...rest }) {
     const isError = r?.kind === "error";
     const title = r?.title ?? (isError ? copy.command.failed : "");
     const text = r?.text ?? (isError && !r.title ? copy.command.failedBody : undefined);
-    return (_jsx("div", { ...domProps(rest, "command-result"), id: id, ref: ref, tabIndex: -1, "data-empty": r ? undefined : "", "aria-live": isFocused ? "off" : "polite", "aria-atomic": "true", className: "kui-command-result", ...(r && {
+    return (_jsx("div", { ...domProps(rest, "command-result"), id: id, ref: ref, tabIndex: isHere || (r && isFocused && left !== n) ? -1 : undefined, onFocus: (e) => {
+            if (e.target === e.currentTarget)
+                setHere(true);
+        }, onBlur: (e) => {
+            // 브라우저 창을 옮긴 것이면(문서의 초점은 그대로) 두고 본다
+            if (e.target !== e.currentTarget ||
+                document.activeElement === e.currentTarget)
+                return;
+            setHere(false);
+            setLeft(n);
+        }, "data-empty": r ? undefined : "", "aria-live": isFocused ? "off" : "polite", "aria-atomic": "true", className: "kui-command-result", ...(r && {
             role: "group",
             "aria-labelledby": titleId,
             "aria-describedby": text ? textId : undefined,

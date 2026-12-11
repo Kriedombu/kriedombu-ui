@@ -7,6 +7,7 @@ import { domProps } from "../core/dom-props.js";
 import { FieldLabel, FieldNote, assertField, fieldState, isFieldInvalid, } from "./field-parts.js";
 import { FieldLive, rootDomProps } from "./field-shell.js";
 import { useFieldLive } from "./use-field-live.js";
+import { useOwnSelection } from "./use-own-selection.js";
 const digits = (v, max) => v.replace(/\D/g, "").slice(0, max);
 export function OTPField({ label, description, errorMessage, isRequired = false, isOptional, hideRequiredMark, isInvalid: invalidProp, isDisabled = false, isPending = false, name, form, value, defaultValue = "", onChange, maxLength = 6, onComplete, onBlur, id, ...rest }) {
     const ariaLabel = rest["aria-label"];
@@ -15,6 +16,7 @@ export function OTPField({ label, description, errorMessage, isRequired = false,
     const inputId = `${uid}-input`;
     const noteId = `${uid}-note`;
     const rootRef = useRef(null);
+    useOwnSelection(rootRef);
     const [own, setOwn] = useState(() => digits(defaultValue, maxLength));
     const text = value === undefined ? own : digits(value, maxLength);
     const isInvalid = isFieldInvalid({ isInvalid: invalidProp, errorMessage });
@@ -37,5 +39,7 @@ export function OTPField({ label, description, errorMessage, isRequired = false,
                         e.preventDefault();
                 }, "data-slot": undefined, "data-focus-target": "", "aria-label": ariaLabel, "aria-labelledby": rest["aria-labelledby"], "aria-required": isRequired || undefined, "aria-invalid": isInvalid || undefined, "aria-describedby": [hasNote && noteId, domProps(rest)["aria-describedby"]]
                     .filter(Boolean)
-                    .join(" ") || undefined, className: "kui-otp-box", inputClassName: "kui-otp-input", children: _jsx(InputOTP.Group, { className: "kui-otp-group", style: { "--kui-otp-n": maxLength }, children: Array.from({ length: maxLength }, (_, i) => (_jsx(InputOTP.Slot, { index: i, className: "kui-otp-slot" }, i))) }) }), _jsx(FieldNote, { id: noteId, description: description, errorMessage: errorMessage, isInvalid: isInvalid, isDisabled: isDisabled }), _jsx(FieldLive, { children: live })] }));
+                    .join(" ") || undefined, className: "kui-otp-box", inputClassName: "kui-otp-input", children: _jsx(InputOTP.Group
+                // 칸은 그림만 — 값은 아래 입력 칸이 읽는다(결정 174 C5 · 같은 숫자를 두 번 듣지 않게)
+                , { "aria-hidden": "true", className: "kui-otp-group", style: { "--kui-otp-n": maxLength }, children: Array.from({ length: maxLength }, (_, i) => (_jsx(InputOTP.Slot, { index: i, className: "kui-otp-slot" }, i))) }) }), _jsx(FieldNote, { id: noteId, description: description, errorMessage: errorMessage, isInvalid: isInvalid, isDisabled: isDisabled }), _jsx(FieldLive, { children: live })] }));
 }

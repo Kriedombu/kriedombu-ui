@@ -790,7 +790,7 @@
   /* 사진 위 배지는 모두 바탕 있는 티켓(W2 D2 50 — 사진 때문에 바탕 없는 글이 잘 안 보였다). 69 StatusBadge는 제 톤 그대로,
      글만 넘긴 표시(「신상품」 · 「반품 불가」)는 69 neutral과 같은 무채 티켓(바탕 default-soft · 여백 · 모서리 · 글 크기 · 500) —
      앱이 준 글색은 그대로 둔다. 바탕은 불투명이라 사진과 상관없이 글 대비가 정해진다(네 테마 4.5 이상 — 시험) */
-  .kui-product-badges > :not(.kui-badge) {
+  .kui-product-badges > :not(.kui-badge):not(.kui-sr-only) {
     box-sizing: border-box;
     max-width: 100%;
     padding: var(--kui-ch-py) var(--kui-ch-px);
@@ -804,7 +804,7 @@
     overflow-wrap: anywhere;
   }
   @media (forced-colors: active) {
-    .kui-product-badges > :not(.kui-badge) {
+    .kui-product-badges > :not(.kui-badge):not(.kui-sr-only) {
       border: 1px solid CanvasText;
     }
   }

@@ -5,6 +5,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { Children } from "react";
 import { AppLink } from "../behavior/aria-router.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { EmptyState } from "../notice/EmptyState.js";
 import { StatusIcon } from "../status/StatusIcon.js";
 import { TableText } from "./table-text.js";
@@ -16,6 +17,6 @@ export function List({ label, variant = "plain", isOrdered = false, empty, child
 }
 export function ListRow({ href, titleHref, title, description, meta, isMetaStrong = false, note, noteTone, isUnread = false, badge, ...rest }) {
     const name = (_jsxs("span", { className: "kui-rows-title", "data-unread": isUnread ? "" : undefined, children: [isUnread && (_jsxs("span", { className: "kui-sr-only", children: [_jsx(TableText, { pick: "list.unread" }), " "] })), titleHref && !href ? (_jsx(AppLink, { href: titleHref, className: "kui-rows-title-link", children: title })) : (title)] }));
-    const body = (_jsxs(_Fragment, { children: [_jsxs("span", { className: "kui-rows-main", children: [_jsxs("span", { className: "kui-rows-head", children: [badge && _jsx("span", { className: "kui-rows-badge", children: badge }), name] }), description && _jsx("span", { className: "kui-rows-desc", children: description }), note && (_jsxs("span", { className: "kui-rows-note", "data-tone": noteTone, children: [noteTone && _jsx(StatusIcon, { kind: noteTone, size: 14 }), _jsx("span", { children: note })] }))] }), meta !== undefined && meta !== null && meta !== "" && (_jsx("span", { className: "kui-rows-meta", "data-strong": isMetaStrong ? "" : undefined, children: meta }))] }));
+    const body = (_jsxs(_Fragment, { children: [_jsxs("span", { className: "kui-rows-main", children: [_jsxs("span", { className: "kui-rows-head", children: [badge && (_jsxs(_Fragment, { children: [_jsx("span", { className: "kui-rows-badge", children: badge }), _jsx(SrGap, {})] })), name] }), description && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-rows-desc", children: description })] })), note && _jsx(SrGap, {}), note && (_jsxs("span", { className: "kui-rows-note", "data-tone": noteTone, children: [noteTone && _jsx(StatusIcon, { kind: noteTone, size: 14 }), _jsx("span", { children: note })] }))] }), meta !== undefined && meta !== null && meta !== "" && _jsx(SrGap, {}), meta !== undefined && meta !== null && meta !== "" && (_jsx("span", { className: "kui-rows-meta", "data-strong": isMetaStrong ? "" : undefined, children: meta }))] }));
     return (_jsx("li", { ...domProps(rest), className: "kui-rows-item", children: href ? (_jsx(AppLink, { href: href, className: "kui-rows-row", "data-link": "", children: body })) : (_jsx("div", { className: "kui-rows-row", children: body })) }));
 }

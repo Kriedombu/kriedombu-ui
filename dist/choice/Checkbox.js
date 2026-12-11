@@ -1,12 +1,13 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 // 체크박스와 묶음(명세 28) — 원본 대런 어드민 form-fields.tsx ChecksInput · 웹 checkout-form.tsx 모두 동의
 import { Checkbox as HeroCheckbox, CheckboxGroup as HeroCheckboxGroup, } from "@heroui/react";
 import { useRef } from "react";
 import { useCopy } from "../copy/copy-context.js";
 import { cx } from "../core/cx.js";
 import { domProps } from "../core/dom-props.js";
-import { assertField, FieldLabel, FieldNote } from "../input/field-parts.js";
+import { SrGap } from "../core/sr-gap.js";
+import { assertField, FieldLabel, FieldNote, SaidLabel, } from "../input/field-parts.js";
 import { splitField, } from "./choice-field.js";
 import { useInputAttrs } from "./input-attrs.js";
 import { useControlled } from "./use-controlled.js";
@@ -41,11 +42,17 @@ export function CheckboxGroup({ options, value, defaultValue = NONE, onChange, c
     useEarlyMany(box, picked, setPicked, (v) => !f.isLocked &&
         !f.isDisabled &&
         options.some((o) => o.value === v && !o.isDisabled));
-    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest, "checkbox-group"), ...f.state, className: cx("kui-choice-group", columns === 2 && "kui-choice-wide"), value: [...picked], onChange: setPicked, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", children: [_jsx(FieldLabel, { ...f.labelProps }), _jsxs("div", { ref: box, className: "kui-choice-options", "data-columns": columns, children: [options.map((o) => (_jsx(CheckOption, { option: o, isTarget: o.value === first }, o.value))), !options.length && (_jsx("p", { className: "kui-choice-none", children: copy.select.empty }))] }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
+    return (_jsxs(HeroCheckboxGroup, { ...domProps(f.rest, "checkbox-group"), ...f.state, className: cx("kui-choice-group", columns === 2 && "kui-choice-wide"), value: [...picked], onChange: setPicked, name: f.name, form: f.form, isRequired: f.isRequired, isInvalid: f.isInvalid, isDisabled: f.isDisabled, isReadOnly: f.isLocked, validationBehavior: "aria", ...(f.isRequired && f.rest["aria-label"]
+            ? {
+                "aria-label": `${String(f.rest["aria-label"])} ${copy.select.required}`,
+            }
+            : {}), children: [_jsx(FieldLabel, { ...f.labelProps, label: f.isRequired && f.labelProps.label ? (_jsx(SaidLabel, { said: copy.select.required, children: f.labelProps.label })) : (f.labelProps.label) }), _jsxs("div", { ref: box, className: "kui-choice-options", "data-columns": columns, children: [options.map((o) => (_jsx(CheckOption, { option: o, isTarget: o.value === first }, o.value))), !options.length && (_jsx("p", { className: "kui-choice-none", children: copy.select.empty }))] }), _jsx(FieldNote, { ...f.noteProps, inset: false })] }));
 }
 function CheckOption({ option, isTarget, }) {
     const inputRef = useInputAttrs({ isTarget });
     return (_jsx(HeroCheckbox, { value: option.value, isDisabled: option.isDisabled, 
         // 묶음에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 말풍선이 뜨고 aria-required가 빠진다
-        validationBehavior: "aria", inputRef: inputRef, className: "kui-choice", children: _jsxs(HeroCheckbox.Content, { className: "kui-choice-row", children: [_jsx(Box, {}), _jsxs("span", { className: "kui-choice-text", children: [_jsx("span", { children: option.label }), option.help && (_jsx("span", { className: "kui-choice-help", children: option.help }))] })] }) }));
+        validationBehavior: "aria", 
+        // 필수는 묶음 이름이 말한다(결정 174 B7) — 낱개가 묶음의 isRequired를 물려받지 않게
+        isRequired: false, inputRef: inputRef, className: "kui-choice", children: _jsxs(HeroCheckbox.Content, { className: "kui-choice-row", children: [_jsx(Box, {}), _jsxs("span", { className: "kui-choice-text", children: [_jsx("span", { children: option.label }), option.help && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-choice-help", children: option.help })] }))] })] }) }));
 }

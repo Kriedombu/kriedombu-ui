@@ -65,5 +65,17 @@ export function Breadcrumb({ items, placement = "page", lastMax, label, ...rest 
         const text = override?.label ?? c.label;
         return { ...c, label: max ? clipText(text, max) : text };
     });
-    return (_jsx("nav", { ...domProps(rest, "breadcrumb"), "data-placement": placement, "aria-label": name, className: "kui-breadcrumb", children: _jsx(Breadcrumbs, { "aria-label": name, className: "kui-crumbs", separator: _jsx(ChevronRight, { size: placement === "bar" ? 12 : 14, "aria-hidden": true }), children: list.map((c, i) => (_jsx(Breadcrumbs.Item, { href: i === list.length - 1 ? undefined : c.href, children: _jsx("span", { className: "kui-crumb-text", children: c.label }) }, `${i}-${c.label}`))) }) }));
+    return (_jsx("nav", { ...domProps(rest, "breadcrumb"), "data-placement": placement, "aria-label": name, className: "kui-breadcrumb", children: _jsx(Breadcrumbs
+        // 이름은 nav 하나에만 — ol에도 달면 「현재 위치」를 두 번 듣는다(결정 174 C3 · APG Breadcrumb).
+        // react-aria는 이름이 없으면 영어 기본 이름을 달아 render로 지운다
+        , { 
+            // 이름은 nav 하나에만 — ol에도 달면 「현재 위치」를 두 번 듣는다(결정 174 C3 · APG Breadcrumb).
+            // react-aria는 이름이 없으면 영어 기본 이름을 달아 render로 지운다
+            render: (p) => _jsx("ol", { ...p, "aria-label": undefined }), className: "kui-crumbs", separator: _jsx(ChevronRight, { size: placement === "bar" ? 12 : 14, "aria-hidden": true }), children: list.map((c, i) => {
+                const last = i === list.length - 1;
+                return (_jsx(Breadcrumbs.Item, { href: last ? undefined : c.href, children: last ? (
+                    // 지금 위치는 aria-current만 — react-aria는 role=link + aria-disabled로 그려 NVDA가 「사용불가」로 읽는다(결정 174 B4).
+                    // 클래스 · data-current · data-disabled는 react-aria가 그리던 것 그대로(모양 같음)
+                    () => (_jsx("span", { "data-slot": "link", className: "link breadcrumbs__link", "aria-current": "page", "data-current": "true", "data-disabled": "true", children: _jsx("span", { className: "kui-crumb-text", children: c.label }) }))) : (_jsx("span", { className: "kui-crumb-text", children: c.label })) }, `${i}-${c.label}`));
+            }) }) }));
 }

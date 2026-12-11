@@ -58,6 +58,7 @@ export declare const useCopy: () => {
         empty: string;
         required: string;
         readOnly: string;
+        invalid: string;
     };
     sort: {
         label: string;
@@ -74,6 +75,8 @@ export declare const useCopy: () => {
     filter: {
         pick: (label: string) => string;
         clearOne: (label: string) => string;
+        on: string;
+        off: string;
     };
     filterDrawer: {
         label: string;
@@ -177,6 +180,7 @@ export declare const useCopy: () => {
         chosen: (name: string) => string;
         remove: (label: string) => string;
         removeOne: (name: string) => string;
+        retryOne: (name: string) => string;
         wrongType: (kinds: string, name: string) => string;
         tooBig: (max: string, name: string, size: string) => string;
         blank: (name: string) => string;
@@ -226,6 +230,7 @@ export declare const useCopy: () => {
         loadingStatus: (label: string) => string;
         loaded: (label: string, count: number) => string;
         selectAll: string;
+        selectColumn: string;
         selectRow: (name: string) => string;
         sortBy: (label: string, ascending: boolean) => string;
     };
@@ -458,6 +463,12 @@ export declare const useCopy: () => {
         pending: string;
     };
     alert: {
+        kind: {
+            info: string;
+            success: string;
+            warning: string;
+            danger: string;
+        };
         remove: string;
         removeNamed: (name: string) => string;
         removeAll: (count: number) => string;
@@ -508,6 +519,7 @@ export declare const useCopy: () => {
     nav: {
         loading: string;
         main: string;
+        skip: string;
         open: string;
         close: string;
         dialog: string;
@@ -560,6 +572,6 @@ export declare const useCopy: () => {
     };
 };
 /** 서버 컴포넌트가 기본 글을 그릴 때 — 글 하나만 클라이언트로 */
-export declare function CopyText({ pick }: {
-    pick: "link.newTab" | "emptyValue";
+export declare function CopyText({ pick, }: {
+    pick: "link.newTab" | "emptyValue" | "filter.on" | "filter.off";
 }): import("react").JSX.Element;

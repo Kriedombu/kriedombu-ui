@@ -21,6 +21,14 @@ export type ChartFrameProps = DomProps & {
     children: ReactNode;
 };
 export declare function ChartFrame({ title, headingLevel, summary, empty, children, ...rest }: ChartFrameProps): import("react").JSX.Element;
+/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 낭독기가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
+ *  보이는 그림은 그대로 · 낭독기는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
+export declare function ChartData({ rows, }: {
+    rows: readonly {
+        label: string;
+        value: string;
+    }[];
+}): import("react").JSX.Element;
 export type LegendRow = {
     label: string;
     value: number | string;

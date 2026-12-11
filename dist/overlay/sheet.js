@@ -1,5 +1,5 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // 58 서랍(왼 · 오른 · 위) · 59 아래 시트의 공통 — HeroUI Drawer. 링크를 누르거나 폼을 보내면 닫힌다(대런 웹 kit/filter-drawer.tsx · site/site-nav.tsx)
 import { Drawer as HeroDrawer } from "@heroui/react";
 import { cloneElement, isValidElement, useEffect, useEffectEvent, useRef, } from "react";
@@ -19,7 +19,7 @@ function Counted({ trigger, count }) {
         return (_jsx(CountBadgeAnchor, { count: count, label: copy.drawer.applied, children: trigger }));
     return cloneElement(el, {
         endIcon: _jsx(CountBadge, { count: count }),
-        children: (_jsxs(_Fragment, { children: [el.props.children, _jsxs("span", { className: "kui-sr-only", children: [" ", copy.drawer.applied(count)] })] })),
+        children: (_jsxs(_Fragment, { children: [el.props.children, _jsx("span", { className: "kui-sr-only", children: copy.drawer.applied(count) })] })),
     });
 }
 /** 감춰진 트리거의 폭에서 쓰는 메뉴 — 첫 메뉴 링크(05 50-7) */

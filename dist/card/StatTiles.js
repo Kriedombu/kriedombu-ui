@@ -3,6 +3,8 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { AppLink } from "../behavior/aria-router.js";
 import { useCopy } from "../copy/copy-context.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
+import { EmptyValue } from "../text/Num.js";
 import { StatusBadge } from "../status/StatusBadge.js";
 import { PanelFrame } from "./Panel.js";
 const comma = (n) => n.toLocaleString("ko-KR");
@@ -17,7 +19,7 @@ export function StatTiles({ label, tiles, total, formatValue = comma, ...rest })
         const share = total && num !== null
             ? copy.stat.share(Math.round((num / total) * 100))
             : null;
-        return (_jsxs(_Fragment, { children: [badge ? (_jsx(StatusBadge, { tone: t.tone, icon: null, children: t.label })) : (_jsx("span", { className: "kui-stat-label", children: t.label })), " ", text !== null ? (_jsx("span", { className: "kui-stat-value", "data-text": "", children: text.trim() ? text : copy.emptyValue })) : (_jsxs("span", { className: "kui-stat-value", children: [num === null ? copy.emptyValue : formatValue(num), num !== null && (_jsx("span", { className: "kui-stat-unit", children: t.unit ?? copy.stat.unit }))] })), t.hint && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: t.hint })] })), share && (_jsxs(_Fragment, { children: [" ", _jsx("span", { className: "kui-stat-note", children: share })] }))] }));
+        return (_jsxs(_Fragment, { children: [badge ? (_jsx(StatusBadge, { tone: t.tone, icon: null, children: t.label })) : (_jsx("span", { className: "kui-stat-label", children: t.label })), _jsx(SrGap, {}), " ", text !== null ? (_jsx("span", { className: "kui-stat-value", "data-text": "", children: text.trim() ? text : _jsx(EmptyValue, {}) })) : (_jsxs("span", { className: "kui-stat-value", children: [num === null ? _jsx(EmptyValue, {}) : formatValue(num), num !== null && (_jsx("span", { className: "kui-stat-unit", children: t.unit ?? copy.stat.unit }))] })), t.hint && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), " ", _jsx("span", { className: "kui-stat-note", children: t.hint })] })), share && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), " ", _jsx("span", { className: "kui-stat-note", children: share })] }))] }));
     };
     // 링크 칸이 하나도 없으면 읽는 판 묶음
     if (!tiles.some((t) => t.href))

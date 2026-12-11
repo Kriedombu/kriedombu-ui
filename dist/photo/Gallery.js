@@ -3,7 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // 90 사진 넘김 — 큰 사진 한 장 + 좌우 단추 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 되살림-A 90r
 // 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 움직임 줄이기면 바로
 // 역할: APG Carousel(Grouped) — 뿌리 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
-//   작은 사진 단추는 이름 붙은 group(gallery.picker) 안, 지금 장의 단추는 aria-disabled(Tab에 남는다 — APG)
+//   작은 사진 단추는 이름 붙은 group(gallery.picker) 안, 지금 장의 단추는 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { buttonAttrs } from "../button/attrs.js";
@@ -17,14 +17,15 @@ const SWIPE = 40;
 function Slide({ image, i, n, at, label, fallbackIcon, slideRef, }) {
     const copy = useCopy();
     const [load, imgRef] = usePhotoLoad(image.large);
-    const alt = copy.gallery.alt(label, i + 1, n);
+    // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(결정 174 C11 · 셋이던 위치 말을 하나로)
+    const alt = label;
     const on = i === at;
     return (_jsx("div", { ref: slideRef, role: "group", "aria-roledescription": copy.gallery.slide, "aria-label": `${i + 1} / ${n}`, "aria-hidden": on ? undefined : true, inert: !on, "data-slot": "gallery-slide", "data-current": on || undefined, "data-photo": load.state, className: "kui-gallery-slide", children: _jsx("span", { className: "kui-gallery-photo", ...photoA11y(load.state, alt, copy.photo.failed), children: _jsx(PhotoFill, { alt: alt, fallbackIcon: fallbackIcon, loading: on ? "eager" : "lazy", isPriority: i === 0, load: load, imgRef: imgRef }) }) }));
 }
 function Thumb({ image, i, selected, fallbackIcon, onSelect, }) {
     const copy = useCopy();
     const [load, imgRef] = usePhotoLoad(image.small);
-    return (_jsx("button", { type: "button", "aria-label": copy.gallery.show(i + 1), "aria-disabled": selected || undefined, "data-selected": selected ? "true" : undefined, "data-photo": load.state, className: "kui-gallery-thumb", onClick: () => !selected && onSelect(), children: _jsx("span", { className: "kui-gallery-thumb-photo", "aria-hidden": "true", children: _jsx(PhotoFill, { alt: "", fallbackIcon: fallbackIcon, load: load, imgRef: imgRef }) }) }));
+    return (_jsx("button", { type: "button", "aria-label": copy.gallery.show(i + 1), "aria-current": selected || undefined, "data-selected": selected ? "true" : undefined, "data-photo": load.state, className: "kui-gallery-thumb", onClick: () => !selected && onSelect(), children: _jsx("span", { className: "kui-gallery-thumb-photo", "aria-hidden": "true", children: _jsx(PhotoFill, { alt: "", fallbackIcon: fallbackIcon, load: load, imgRef: imgRef }) }) }));
 }
 export function Gallery({ label, images, index, defaultIndex = 0, onChange, ratio = "1:1", fallbackIcon, ...rest }) {
     const copy = useCopy();
@@ -100,5 +101,5 @@ export function Gallery({ label, images, index, defaultIndex = 0, onChange, rati
                         go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
                 }, onPointerCancel: () => (touch.current = null), children: [_jsx("div", { id: `${id}-slides`, className: "kui-gallery-track", "data-slot": "gallery-track", children: images.map((img, i) => (_jsx(Slide, { image: img, i: i, n: n, at: at, label: label, fallbackIcon: fallbackIcon, slideRef: (el) => {
                                 slides.current[i] = el;
-                            } }, img.id))) }), _jsx("button", { type: "button", ...arrow, "aria-label": copy.gallery.prev, "aria-controls": `${id}-slides`, "data-slot": "gallery-prev", "data-side": "start", className: "kui-button kui-gallery-arrow", onClick: () => go(at - 1, -1), children: _jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: _jsx(ChevronLeft, {}) }) }), _jsx("button", { type: "button", ...arrow, "aria-label": copy.gallery.next, "aria-controls": `${id}-slides`, "data-slot": "gallery-next", "data-side": "end", className: "kui-button kui-gallery-arrow", onClick: () => go(at + 1, 1), children: _jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: _jsx(ChevronRight, {}) }) }), _jsxs("p", { "aria-live": "polite", "aria-atomic": "true", "data-slot": "gallery-position", className: "kui-gallery-position", children: [_jsx("span", { className: "kui-sr-only", children: copy.gallery.position }), at + 1, " / ", n] })] }), _jsx("div", { role: "group", "aria-label": copy.gallery.picker, className: "kui-gallery-thumbs", "data-slot": "gallery-thumbs", children: images.map((img, i) => (_jsx(Thumb, { image: img, i: i, selected: i === at, fallbackIcon: fallbackIcon, onSelect: () => go(i, i > at ? 1 : -1) }, img.id))) })] }));
+                            } }, img.id))) }), _jsx("button", { type: "button", ...arrow, "aria-label": copy.gallery.prev, "aria-controls": `${id}-slides`, "data-slot": "gallery-prev", "data-side": "start", className: "kui-button kui-gallery-arrow", onClick: () => go(at - 1, -1), children: _jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: _jsx(ChevronLeft, {}) }) }), _jsx("button", { type: "button", ...arrow, "aria-label": copy.gallery.next, "aria-controls": `${id}-slides`, "data-slot": "gallery-next", "data-side": "end", className: "kui-button kui-gallery-arrow", onClick: () => go(at + 1, 1), children: _jsx("span", { className: "kui-button-icon", "aria-hidden": "true", children: _jsx(ChevronRight, {}) }) }), _jsxs("p", { "aria-hidden": "true", "data-slot": "gallery-position", className: "kui-gallery-position", children: [_jsx("span", { className: "kui-sr-only", children: copy.gallery.position }), at + 1, " / ", n] }), _jsx("span", { "aria-live": "polite", "aria-atomic": "true", "data-slot": "gallery-said", className: "kui-sr-only", children: move.seq ? `${copy.gallery.position}${at + 1} / ${n}` : "" })] }), _jsx("div", { role: "group", "aria-label": copy.gallery.picker, className: "kui-gallery-thumbs", "data-slot": "gallery-thumbs", children: images.map((img, i) => (_jsx(Thumb, { image: img, i: i, selected: i === at, fallbackIcon: fallbackIcon, onSelect: () => go(i, i > at ? 1 : -1) }, img.id))) })] }));
 }

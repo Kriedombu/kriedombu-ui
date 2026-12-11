@@ -27,6 +27,12 @@ export function ChartFrame({ title, headingLevel = 3, summary, empty, children, 
     const H = `h${headingLevel}`;
     return (_jsxs("figure", { ...domProps(rest, "chart-frame"), className: "kui-chart", children: [_jsxs("figcaption", { className: "kui-chart-caption", children: [_jsx(H, { className: "kui-chart-title", children: title }), _jsx("p", { id: summaryId, className: "kui-chart-summary", children: summary })] }), _jsx(FrameContext.Provider, { value: { title, summaryId, empty }, children: children })] }));
 }
+/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 낭독기가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
+ *  보이는 그림은 그대로 · 낭독기는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
+export function ChartData({ rows, }) {
+    const frame = useChartFrame("ChartData");
+    return (_jsx("div", { "data-slot": "chart-data", className: "kui-sr-block", children: _jsxs("table", { children: [_jsx("caption", { children: frame.title }), _jsx("tbody", { children: rows.map((r, i) => (_jsxs("tr", { children: [_jsx("th", { scope: "row", children: r.label }), _jsx("td", { children: r.value })] }, `${r.label}-${i}`))) })] }) }));
+}
 /** 범례 — 색 점(장식) + 이름 + 값 + 몫. 올리면 같은 칸이 고른다 */
 export function Legend({ rows, label, activeIndex, onActiveChange, ...rest }) {
     return (_jsx("ul", { ...domProps(rest, "chart-legend"), "aria-label": label, className: "kui-chart-legend", children: rows.map((r, i) => (_jsxs("li", { "data-on": activeIndex === i || undefined, onPointerEnter: () => onActiveChange?.(i), onPointerLeave: () => onActiveChange?.(null), children: [_jsx("i", { "aria-hidden": "true", className: "kui-chart-swatch", style: { background: r.color ?? TONE_FILL[r.tone ?? "accent"] } }), _jsx("span", { className: "kui-chart-legend-label", children: r.label }), _jsx("b", { className: "kui-chart-legend-value", children: typeof r.value === "number" ? comma(r.value) : r.value }), r.share !== undefined && (_jsxs("span", { className: "kui-chart-legend-share", children: [r.share, "%"] }))] }, `${r.label}-${i}`))) }));

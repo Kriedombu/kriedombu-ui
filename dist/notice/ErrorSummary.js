@@ -36,5 +36,7 @@ export function ErrorSummary({ ref, items, title, hint, onGo, ...rest }) {
         else
             go(it.href);
     };
-    return (_jsx("div", { ...domProps(rest, "error-summary"), ref: ref, role: "group", tabIndex: -1, "aria-labelledby": titleId, className: "kui-error-summary", children: _jsx(AlertFrame, { tone: "danger", titleId: titleId, title: title ?? copy.errorSummary.title(items.length), description: hint ?? copy.errorSummary.hint, children: _jsx("ul", { className: "kui-alert-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: it.href, tone: "inherit", isStandalone: true, onClick: (e) => onClick(e, it), children: copy.errorSummary.item(it.label, it.message) }) }, it.key))) }) }) }));
+    return (_jsx("div", { ...domProps(rest, "error-summary"), ref: ref, role: "group", tabIndex: -1, "aria-labelledby": titleId, className: "kui-error-summary", children: _jsx(AlertFrame, { tone: "danger", titleId: titleId, 
+            // 요약 제목은 h2 — 제목으로 건너뛰는 사람이 오류 요약에 닿는다(결정 174 D5 · GOV.UK error summary)
+            titleAs: "h2", title: title ?? copy.errorSummary.title(items.length), description: hint ?? copy.errorSummary.hint, children: _jsx("ul", { className: "kui-alert-list", children: items.map((it) => (_jsx("li", { children: _jsx(TextLink, { href: it.href, tone: "inherit", isStandalone: true, onClick: (e) => onClick(e, it), children: copy.errorSummary.item(it.label, it.message) }) }, it.key))) }) }) }));
 }

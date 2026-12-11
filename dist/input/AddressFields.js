@@ -107,6 +107,8 @@ export function AddressFields({ value: controlled, defaultValue = EMPTY, onChang
                 void find();
             },
             onFocus: () => postcode.preload?.(),
+            // 누르면 검색 창이 열린다고 알린다(결정 174 C15 — ARIA 1.2 textbox의 aria-haspopup)
+            "aria-haspopup": "dialog",
         }
         : undefined;
     const common = { form, isDisabled, isPending, isRequired };

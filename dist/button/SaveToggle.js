@@ -12,7 +12,10 @@ export function SaveToggle({ isSelected, defaultSelected = false, onChange, item
     const [own, setOwn] = useState(defaultSelected);
     const [asked, setAsked] = useState(false);
     const saved = isSelected ?? own;
-    return (_jsxs("div", { ...domProps(rest, "save-toggle"), className: "kui-save", children: [_jsxs(HeroToggle, { ...buttonAttrs({}), "data-slot": "save-toggle-button", "data-variant": "save", className: "kui-button kui-toggle", "aria-label": itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label), "aria-disabled": isPending || undefined, "data-pending": isPending ? "true" : undefined, isSelected: saved, onChange: (next) => {
+    const name = itemLabel && copy.saveToggle.itemName(itemLabel, copy.save.label);
+    return (_jsxs("div", { ...domProps(rest, "save-toggle"), className: "kui-save", children: [_jsxs(HeroToggle, { ...buttonAttrs({}), "data-slot": "save-toggle-button", "data-variant": "save", className: "kui-button kui-toggle", "aria-label": name && isPending
+                    ? copy.iconButton.pendingName(name, copy.button.pending)
+                    : name, "aria-disabled": isPending || undefined, "data-pending": isPending ? "true" : undefined, isSelected: saved, onChange: (next) => {
                     if (isPending)
                         return;
                     if (isGuest) {
@@ -21,5 +24,5 @@ export function SaveToggle({ isSelected, defaultSelected = false, onChange, item
                     }
                     setOwn(next);
                     onChange?.(next);
-                }, isDisabled: isDisabled, children: [_jsx("span", { className: "kui-button-icon kui-save-heart", "aria-hidden": "true", children: _jsx(Heart, { size: 16, fill: saved ? "currentColor" : "none" }) }), _jsx("span", { className: "kui-label", children: copy.save.label })] }), _jsx("div", { role: "status", className: "kui-save-notice", children: isGuest && asked && guestNotice })] }));
+                }, isDisabled: isDisabled, children: [_jsx("span", { className: "kui-button-icon kui-save-heart", "aria-hidden": "true", children: _jsx(Heart, { size: 16, fill: saved ? "currentColor" : "none" }) }), _jsx("span", { className: "kui-label", children: copy.save.label }), isPending && !name && (_jsx("span", { className: "kui-sr-only", children: copy.button.pending }))] }), _jsx("div", { role: "status", className: "kui-save-notice", children: isGuest && asked && guestNotice })] }));
 }

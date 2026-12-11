@@ -1,8 +1,9 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { AppLink } from "../behavior/aria-router.js";
 import { useCut } from "../choice/use-cut.js";
 import { domProps } from "../core/dom-props.js";
+import { SrGap } from "../core/sr-gap.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { Truncate } from "../text/Truncate.js";
 /** 이름 칸 링크 — 미리 불러오기를 끈다(목록만 열어도 「조회」 기록이 남던 것 — 대런 :291) */
@@ -16,7 +17,7 @@ export function CellText({ children, maxWidth = "16rem", ...rest }) {
 }
 /** 두 줄 칸 — 첫 줄 본문, 둘째 줄 보조(줄바꿈이 기본, isSubTruncated면 말줄임) */
 export function CellStack({ children, sub, isSubTruncated = false, ...rest }) {
-    return (_jsxs("span", { ...domProps(rest, "cell-stack"), className: "kui-cell-stack", children: [_jsx("span", { className: "kui-cell-stack-main", children: children }), sub !== undefined && sub !== null && sub !== "" && (_jsx("span", { className: "kui-cell-stack-sub", "data-cut": isSubTruncated ? "" : undefined, children: sub }))] }));
+    return (_jsxs("span", { ...domProps(rest, "cell-stack"), className: "kui-cell-stack", children: [_jsx("span", { className: "kui-cell-stack-main", children: children }), sub !== undefined && sub !== null && sub !== "" && (_jsxs(_Fragment, { children: [_jsx(SrGap, {}), _jsx("span", { className: "kui-cell-stack-sub", "data-cut": isSubTruncated ? "" : undefined, children: sub })] }))] }));
 }
 /** 값 + 칸 오른쪽 끝의 작은 링크(줄마다 같은 자리) — 링크는 인쇄에서 감춘다 */
 export function CellEnd({ children, action, ...rest }) {

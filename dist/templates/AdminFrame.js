@@ -19,6 +19,7 @@ import { SideNav, SideNavRailToggle, SideNavRoot, SideNavTrigger, useSideFootRai
 import { Shell } from "../nav/TopNav.js";
 import { Tooltip } from "../overlay/Tooltip.js";
 import { Person } from "../text/Avatar.js";
+import { SkipLink } from "./skip-link.js";
 import { UserMenu } from "./user-menu.js";
 function TopBar({ crumbs }) {
     const ref = useRef(null);
@@ -66,5 +67,5 @@ export function AdminFrame({ brand, nav, user, crumbs, isRail, defaultIsRail, on
     const { name, logo, ...brandRest } = brand;
     const sideRef = useRef(null);
     useScrolled(sideRef);
-    return (_jsx(Shell, { ...domProps(rest), children: _jsx(SideNavRoot, { items: nav, isRail: isRail, defaultIsRail: defaultIsRail, onRailChange: onRailChange, current: current, logo: logo, brand: _jsx("span", { ...domProps(brandRest, "admin-brand"), className: "kui-admin-brand", children: name }), footer: user ? _jsx(AdminUser, { user: user }) : undefined, children: _jsxs("div", { className: "kui-admin-frame", children: [_jsx("div", { ref: sideRef, className: "kui-admin-side", children: _jsx(SideNav, {}) }), _jsxs("div", { className: "kui-admin-body", children: [_jsx(TopBar, { crumbs: crumbs }), _jsx("main", { id: "main", tabIndex: -1, className: "kui-admin-main", children: children })] })] }) }) }));
+    return (_jsxs(Shell, { ...domProps(rest), children: [_jsx(SkipLink, {}), _jsx(SideNavRoot, { items: nav, isRail: isRail, defaultIsRail: defaultIsRail, onRailChange: onRailChange, current: current, logo: logo, brand: _jsx("span", { ...domProps(brandRest, "admin-brand"), className: "kui-admin-brand", children: name }), footer: user ? _jsx(AdminUser, { user: user }) : undefined, children: _jsxs("div", { className: "kui-admin-frame", children: [_jsx("div", { ref: sideRef, className: "kui-admin-side", children: _jsx(SideNav, {}) }), _jsxs("div", { className: "kui-admin-body", children: [_jsx(TopBar, { crumbs: crumbs }), _jsx("main", { id: "main", tabIndex: -1, className: "kui-admin-main", children: children })] })] }) })] }));
 }

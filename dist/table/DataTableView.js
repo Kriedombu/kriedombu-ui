@@ -25,6 +25,15 @@ const NARROW = 640;
 const currentRow = (props) => (
 // 가상 목록(div)은 쓰지 않는다 — 늘 tr
 _jsx("tr", { ...props, "aria-current": "true" }));
+/** 머리 칸 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
+ *  NVDA가 정렬 없는 머리에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 머리는 쓰지 않는다 */
+function plainHead(label) {
+    return function PlainHead(props) {
+        const p = { ...props };
+        delete p.onClick;
+        return _jsx("th", { ...p, "aria-label": label ?? p["aria-label"] });
+    };
+}
 const NONE = [];
 /** 28 Checkbox와 같은 네모(누르는 자리 = Content) */
 const Box = () => (_jsx(HeroCheckbox.Content, { className: "kui-choice-row", children: _jsx(HeroCheckbox.Control, { className: "kui-choice-box", "data-kind": "check", children: _jsx(HeroCheckbox.Indicator, { className: "kui-choice-tick" }) }) }));
@@ -120,7 +129,9 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
     const header = (c) => {
         const can = sortable(c);
         const href = sortHrefs?.[c.id]?.next;
-        return (_jsx(Table.Column, { id: c.id, isRowHeader: c === head, allowsSorting: can, className: "kui-table-th", "data-numeric": c.isNumeric ? "" : undefined, "data-pinned": c.pin ? "" : undefined, style: c.width ? { width: c.width } : undefined, children: ({ sortDirection }) => (_jsxs(_Fragment, { children: [can && href ? (_jsxs(AppLink, { href: href, replace: true, scroll: false, prefetch: false, "data-sort-to": `${c.id}:next`, className: "kui-table-sort", 
+        return (_jsx(Table.Column, { id: c.id, isRowHeader: c === head, allowsSorting: can, 
+            // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 머리 칸이 함수라 비었다(결정 174 B8)
+            textValue: c.label || c.srLabel || c.id, render: can ? undefined : plainHead(), className: "kui-table-th", "data-numeric": c.isNumeric ? "" : undefined, "data-pinned": c.pin ? "" : undefined, style: c.width ? { width: c.width } : undefined, children: ({ sortDirection }) => (_jsxs(_Fragment, { children: [can && href ? (_jsxs(AppLink, { href: href, replace: true, scroll: false, prefetch: false, "data-sort-to": `${c.id}:next`, className: "kui-table-sort", 
                         // 붙은 뒤에는 머리 칸이 글쇠를 받는다 — 링크는 자바스크립트 없을 때의 길
                         tabIndex: ready ? -1 : undefined, onPointerDown: (e) => e.stopPropagation(), onClick: (e) => e.stopPropagation(), onKeyDown: (e) => {
                             if (e.key === "Enter")
@@ -154,13 +165,13 @@ export function DataTableView({ label, columns, rows, hasMenu, canSort, sort, de
                             : undefined, children: [_jsx(Table.Header, { className: "kui-table-head", children: [
                                     ...(selection
                                         ? [
-                                            _jsx(Table.Column, { id: "__select", className: "kui-table-th kui-table-check", children: _jsx(HeroCheckbox, { slot: "selection", "aria-label": copy.table.selectAll, className: "kui-choice kui-choice-alone", isDisabled: !ready || isLoading || !rows.length, children: _jsx(Box, {}) }) }, "__select"),
+                                            _jsx(Table.Column, { id: "__select", className: "kui-table-th kui-table-check", textValue: copy.table.selectColumn, render: plainHead(copy.table.selectColumn), children: _jsx(HeroCheckbox, { slot: "selection", "aria-label": copy.table.selectAll, className: "kui-choice kui-choice-alone", isDisabled: !ready || isLoading || !rows.length, children: _jsx(Box, {}) }) }, "__select"),
                                         ]
                                         : []),
                                     ...columns.map(header),
                                     ...(hasMenu
                                         ? [
-                                            _jsx(Table.Column, { id: "__menu", className: "kui-table-th kui-table-menu", "data-pinned": hasPin ? "" : undefined, children: _jsx("span", { className: "kui-sr-only", children: copy.table.more }) }, "__menu"),
+                                            _jsx(Table.Column, { id: "__menu", className: "kui-table-th kui-table-menu", render: plainHead(), "data-pinned": hasPin ? "" : undefined, children: _jsx("span", { className: "kui-sr-only", children: copy.table.more }) }, "__menu"),
                                         ]
                                         : []),
                                 ] }), _jsx(Table.Body, { className: "kui-table-body", renderEmptyState: () => (_jsx("div", { className: "kui-table-empty", children: emptyNode })), children: isLoading

@@ -537,12 +537,7 @@
     background: var(--warning-soft);
   }
   .kui-select[data-readonly="true"]:not([data-warning="true"])
-    .kui-select-trigger,
-  .kui-combo-box[data-readonly="true"]:not(
-      [data-warning="true"],
-      [data-pending-field]
-    )
-    .kui-combo-field {
+    .kui-select-trigger {
     border-color: var(--border);
     background: var(--surface-secondary);
   }
@@ -616,7 +611,14 @@
     width: var(--kui-space-4);
     height: var(--kui-space-4);
   }
-  .kui-combo-box[data-readonly="true"] .kui-combo-field .kui-combo-trigger,
+  /* 읽기 전용 — 입력 칸 대신 글(결정 182 B6). 글 크기 · 줄 높이는 칸 글과 같게 */
+  .kui-combo-value {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--kui-i-fs);
+    line-height: var(--kui-i-lh);
+    overflow-wrap: anywhere;
+  }
   .kui-combo-box[data-disabled="true"] .kui-combo-field .kui-combo-trigger {
     background: none;
     cursor: default;

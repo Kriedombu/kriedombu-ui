@@ -141,7 +141,7 @@
     {
       "id": "banner--3",
       "name": "데모 앱 /parts/banner",
-      "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner\n  variant=\"strip\"\n  aria-label={`안내 ${w}`}\n  text=\"데모 사이트입니다 · 매시 정각에 처음 모습으로 돌아갑니다 · 04분 남음\"\n  shortText=\"데모 · 04분 남음\"\n  action={{ label: \"관리자 화면 보기\", href: \"/parts/banner\" }}\n/>"
+      "snippet": "import { Banner } from \"kriedombu-ui\"\n\n<Banner\n  variant=\"strip\"\n  aria-label={`안내 ${w}`}\n  text=\"데모 사이트입니다 · 매시 정각에 처음 모습으로 돌아갑니다 · 04분 남음\"\n  shortText=\"데모 · 04분 남음\"\n  action={{\n    label: \"관리자 화면 보기\",\n    href: `/parts/banner?from=strip-${w}`,\n  }}\n/>"
     }
   ]
 }

@@ -6,7 +6,7 @@ import { useId, useRef } from "react";
 import { domProps } from "../core/dom-props.js";
 import { cleanValue, comma, monotone, niceTicks, textWidth, } from "./chart-math.js";
 import { CHART_H } from "./Bars.js";
-import { ChartTip, useChartFrame } from "./ChartFrame.js";
+import { ChartData, ChartTip, useChartFrame } from "./ChartFrame.js";
 import { useActive, useBox, useEnter } from "./use-chart.js";
 const AREA_IN = [
     { opacity: 0, transform: "translateY(8px)" },
@@ -61,7 +61,10 @@ export function AreaChart({ data, name, format = comma, axis = format, isInteger
                                     ? "end"
                                     : "middle", children: d.label }, i)) : null)] })), cur && act !== null && width > 0 && (_jsx(ChartTip, { x: x(act), y: y(values[act]), width: width, title: cur.range ?? cur.label, rows: [
                     { color: "var(--accent)", label: name, value: format(values[act]) },
-                ] })), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
+                ] })), _jsx(ChartData, { rows: data.map((d, i) => ({
+                    label: d.range ?? d.label,
+                    value: format(values[i]),
+                })) }), _jsx("div", { "aria-live": "polite", className: "kui-sr-only", "data-slot": "chart-live", children: cur && act !== null
                     ? `${cur.range ?? cur.label} ${format(values[act])}`
                     : "" })] }));
 }

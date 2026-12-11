@@ -22,7 +22,13 @@ export function CopyProvider({ copy, children, }) {
 }
 export const useCopy = () => useContext(CopyContext);
 /** 서버 컴포넌트가 기본 글을 그릴 때 — 글 하나만 클라이언트로 */
-export function CopyText({ pick }) {
+export function CopyText({ pick, }) {
     const c = useCopy();
-    return _jsx(_Fragment, { children: pick === "link.newTab" ? c.link.newTab : c.emptyValue });
+    const text = {
+        "link.newTab": c.link.newTab,
+        emptyValue: c.emptyValue,
+        "filter.on": c.filter.on,
+        "filter.off": c.filter.off,
+    }[pick];
+    return _jsx(_Fragment, { children: text });
 }
