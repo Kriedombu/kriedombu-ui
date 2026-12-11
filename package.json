@@ -106,7 +106,6 @@
     "prepack": "node scripts/pkg-build.mjs",
     "pkg:app": "node scripts/pkg-app.mjs",
     "check:pkg": "node scripts/check-pkg.mjs",
-    "release:notes": "node scripts/release-notes.mjs",
     "manifest": "node scripts/manifest.mjs",
     "check:manifest": "node scripts/manifest.mjs --check",
     "check:exports": "node scripts/check-exports.mjs",
