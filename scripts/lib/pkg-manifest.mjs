@@ -6,6 +6,8 @@
 // 레포 package.json의 dependencies를 그대로 두는 까닭: `pnpm check:audit`(pnpm audit --prod)가 견본 앱의 next 등을 계속 재게
 //   - "private": true는 둔다(D5 권고 27) — 묶음은 비공개 GitHub 레포 · tgz로 나누고 레지스트리에 publish하지 않는다. 레지스트리로 나누게 되면 여기서 뺀다
 //   - engines(node 26)도 그대로 — 시험한 판만 적는다(README 1 · 피어와 같은 원칙 · D5 권고 28)
+//   - "sideEffects": CSS만(결정 198 · D18) — 없으면 번들러가 dist/index.js의 export * 묶음을 통째로 남겨 안 쓰는 부품까지 앱에 실린다
+//     (황금 앱 빈 페이지 JS 334.8KB → 254.6KB). 레포 package.json에는 두지 않는다 — 견본 앱 파일까지 부작용 없음이 되므로 묶을 때만
 import fs from "node:fs"
 import path from "node:path"
 import { relPath } from "../../bin/platform.mjs"
@@ -41,6 +43,9 @@ export function bareImports(dist) {
   return out
 }
 
+/** 묶음이 부작용 있다고 알리는 파일 — CSS만. dist의 JS는 맨 import(부르기만 하는 import "x")를 두지 않는다(check:pkg ⑪) */
+export const SIDE_EFFECTS = ["**/*.css"]
+
 export function packedManifest(pkg, dist) {
   const peers = new Set(Object.keys(pkg.peerDependencies ?? {}))
   const deps = {}
@@ -53,7 +58,7 @@ export function packedManifest(pkg, dist) {
       )
     deps[name] = v
   }
-  const out = { ...pkg, dependencies: deps }
+  const out = { ...pkg, sideEffects: SIDE_EFFECTS, dependencies: deps }
   delete out.devDependencies
   delete out.scripts
   delete out.packageManager

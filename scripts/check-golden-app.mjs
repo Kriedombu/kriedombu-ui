@@ -15,6 +15,8 @@
 // 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
 // 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(황금 페이지 파일을 읽을 폴더 — 위반 주입 시험용 · 기본 묶음의 dist/golden)
 //       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 시험용 · 기본 components)
+//  ⑥ (결정 198 · D18) 크기 예산 — hook stop이 빌드한 이 앱(일반 빌드)을 띄워 빈 페이지(뿌리 레이아웃만 · scripts/lib/size.mjs EMPTY_ROUTE) ·
+//     황금 페이지마다 첫 로드 JS · CSS(전송 바이트)를 재 docs/명세/크기-예산.json 한도와 견줌. 빈 페이지는 render · check 대상이 아님(null을 그림)
 //  ③ (D10 ⑥ 다시 재기 — 103-02 두 번 받음) 경계 안 부품은 늦게 붙어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
 //     새 주소를 곧바로 그려 경로 효과가 부품의 듣기보다 먼저 온다. next/navigation을 부르며 popstate를 듣는 원본은 효과에서 popstateNow()로
 //     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
@@ -34,6 +36,7 @@ import {
 import path from "node:path"
 
 import { PACK_DIR, REPO } from "./lib/source.mjs"
+import { EMPTY_PAGE, EMPTY_ROUTE, firstLoad, judgeSize } from "./lib/size.mjs"
 import { cmdArgs, relPath } from "../bin/platform.mjs"
 
 const fails = []
@@ -192,6 +195,8 @@ export default nextConfig
     "postcss.config.mjs": `${fence(2, "js")}\n`,
     "app/globals.css": `${fence(4, "css")}\n`,
     "app/layout.tsx": rootLayout(fence(5, "tsx")),
+    // ⑥ 크기 재기용 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫
+    [`app${EMPTY_ROUTE}/page.tsx`]: EMPTY_PAGE,
   }
   const read = (slug) =>
     readFileSync(path.join(GOLDEN_FROM, `${slug}.tsx`), "utf8")
@@ -282,6 +287,18 @@ export default nextConfig
       "hook stop이 이 앱을 스스로 빌드 · 띄워 재지 않았다(render — next build · next start 줄 없음)"
     )
   else built = { pages: G.pages.length, frames: G.frames.length }
+  // ⑥ 크기 예산 — 빌드가 남긴 .next를 그대로 띄워 잰다(빌드는 hook stop 한 번)
+  if (built) {
+    const rows = await firstLoad(APP, [
+      EMPTY_ROUTE,
+      ...G.pages.map((p) => `/${p.slug}`),
+    ])
+    const s = judgeSize(REPO, rows)
+    for (const m of s.fails) fail(m)
+    for (const r of rows)
+      console.log(`  크기 ${r.route} — JS ${r.js}KB · CSS ${r.css}KB`)
+    built.size = s.values
+  }
   if (process.env.KEEP !== "1") rmSync(APP, { recursive: true, force: true })
   else rmSync(path.join(APP, ".next"), { recursive: true, force: true })
 }
@@ -292,5 +309,5 @@ if (fails.length) {
   process.exit(1)
 }
 console.log(
-  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 틀 ${built.frames})`
+  `황금 페이지 홀로 선 앱 검사 통과 — useSearchParams 부르는 원본 ${readers}(경계 · 훅 안내) · popstate 듣기 ${poppers}(popstateNow) · hook stop 0 — next build · 빈 포트 next start · render(페이지 ${built.pages} · 셸 틀 ${built.frames}) · 크기(빈 페이지 JS ${built.size.emptyPageJs}KB · 황금 최대 JS ${built.size.goldenPageJsMax}KB · CSS ${built.size.css}KB — 한도 안)`
 )

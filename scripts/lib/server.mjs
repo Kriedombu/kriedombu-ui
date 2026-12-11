@@ -41,8 +41,9 @@ function answers(host, port) {
   })
 }
 
-/** env 이름(예: "LAYOUT_PORT")에 값이 있으면 그 포트, 없으면 OS가 고른 빈 포트로 next start(dev면 next dev)를 띄운다 */
-export async function startServer(envName, { dev = false } = {}) {
+/** env 이름(예: "LAYOUT_PORT")에 값이 있으면 그 포트, 없으면 OS가 고른 빈 포트로 next start(dev면 next dev)를 띄운다.
+ *  cwd를 주면 그 앱을 띄운다(check:golden-app ⑥ 크기 재기 — 홀로 선 앱) · 없으면 사본 · 묶음 스위치의 앱 */
+export async function startServer(envName, { dev = false, cwd } = {}) {
   const fixed = process.env[envName] ? Number(process.env[envName]) : null
   if (fixed) {
     const busy =
@@ -60,7 +61,7 @@ export async function startServer(envName, { dev = false } = {}) {
       "pnpm",
       ["exec", "next", dev ? "dev" : "start", "-p", String(port)],
       {
-        cwd: appDir(),
+        cwd: cwd ?? appDir(),
         stdio: "ignore",
         detached: true,
       }

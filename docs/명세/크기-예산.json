@@ -1,0 +1,15 @@
+{
+  "_": "결정 198 · D18 성능 예산 — 황금 앱(묶음 설치 · 일반 빌드 · check:golden-app ⑥)에서 chromium이 처음 열 때 받은 JS · CSS(전송 바이트 · KB = 1024바이트). 한도 = 잰 값 + 10%(10KB 단위 올림) — 늘리려면 사용자 판정",
+  "emptyPageJs": 280,
+  "goldenPageJsMax": 360,
+  "css": 80,
+  "measured": {
+    "date": "2026-12-12",
+    "commit": "8876923 + sideEffects",
+    "emptyPageJs": 253.7,
+    "goldenPageJsMax": 319.6,
+    "goldenPageJsMaxRoute": "/overview-page",
+    "css": 72.7,
+    "bareNextJs": 133.5
+  }
+}

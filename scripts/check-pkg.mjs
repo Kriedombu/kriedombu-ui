@@ -11,6 +11,7 @@
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 부품 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 부품마다 · 원본과 같은 글자) ·
 //     황금 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
+//  ⑪ (결정 198 · D18) 트리 셰이킹 — 묶음 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(부르기만 하는 import "x" — sideEffects가 지우는 것) 0
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
 import {
@@ -32,7 +33,11 @@ import ts from "typescript"
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
 import { SEEDS } from "../components/theme/generate.ts"
 import { RULES } from "../components/lint/rules.ts"
-import { bareImports, packedManifest } from "./lib/pkg-manifest.mjs"
+import {
+  bareImports,
+  packedManifest,
+  SIDE_EFFECTS,
+} from "./lib/pkg-manifest.mjs"
 import { cmdArgs, extractTar, linkDir, relPath } from "../bin/platform.mjs"
 
 const fail = []
@@ -144,6 +149,18 @@ try {
     fail.push(
       "묶음의 package.json이 패키지 몫(pkg-manifest)과 다르다 — .pnpmfile.mjs가 돌았나"
     )
+  // ⑪ 트리 셰이킹
+  if (JSON.stringify(pkg.sideEffects) !== JSON.stringify(SIDE_EFFECTS))
+    fail.push(
+      `묶음 package.json의 sideEffects가 ${JSON.stringify(SIDE_EFFECTS)}가 아니다 — 안 쓰는 부품까지 앱에 실린다`
+    )
+  for (const f of walk(path.join(at, "dist")).filter((x) => x.endsWith(".js")))
+    for (const m of readFileSync(f, "utf8").matchAll(
+      /^\s*import\s*["']([^"']+)["']/gm
+    ))
+      fail.push(
+        `dist에 맨 import — ${path.relative(at, f)}: import "${m[1]}" (sideEffects가 지운다 · 이름을 받아 쓰거나 CSS는 앱이 부름)`
+      )
   for (const k of ["scripts", "devDependencies"])
     if (pkg[k]) fail.push(`묶음 package.json에 ${k}가 있다`)
   const deps = Object.keys(pkg.dependencies ?? {})
