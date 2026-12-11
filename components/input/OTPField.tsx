@@ -15,6 +15,7 @@ import {
 } from "./field-parts.tsx"
 import { FieldLive, rootDomProps } from "./field-shell.tsx"
 import { useFieldLive } from "./use-field-live.ts"
+import { useOwnSelection } from "./use-own-selection.ts"
 
 export type OTPFieldProps = DomProps &
   Omit<FieldCommonProps, "warningMessage" | "autoComplete" | "isReadOnly"> & {
@@ -60,6 +61,7 @@ export function OTPField({
   const inputId = `${uid}-input`
   const noteId = `${uid}-note`
   const rootRef = useRef<HTMLDivElement>(null)
+  useOwnSelection(rootRef)
   const [own, setOwn] = useState(() => digits(defaultValue, maxLength))
   const text = value === undefined ? own : digits(value, maxLength)
   const isInvalid = isFieldInvalid({ isInvalid: invalidProp, errorMessage })

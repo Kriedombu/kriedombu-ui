@@ -400,6 +400,46 @@ export default {
       },
       { context: { forcedColors: "active" } }
     ),
+    "UC-25-10 값이 있는 칸에 초점이 남은 채 문서의 선택이 밖으로 나가면 되찾지 않음 — VoiceOver가 다음 글로 넘어감(결정 190)":
+      async (t) => {
+        await t.open()
+        for (const typed of ["123", "123456"]) {
+          await input(t, "a").focus()
+          await t.type(typed, { delay: 40 })
+          t.eq(await shown(t, "a"), typed.padEnd(6, "_"), "친 번호")
+          // VoiceOver 커서가 다음 글로 가면 문서의 선택은 그 글로, DOM 초점은 입력에 남는다
+          const seen = await t.page.evaluate(async () => {
+            const el = document.querySelector('[data-testid="a"] input')
+            const p = document.createElement("p")
+            p.textContent = "다음 글"
+            document.querySelector("main").append(p)
+            const frame = () => new Promise((r) => requestAnimationFrame(r))
+            await frame()
+            getSelection().collapse(p.firstChild, 0)
+            const kept = document.activeElement === el
+            let left = 0
+            // 되찾는 쪽은 selectionchange(다음 일감)에서 부른다 — 열 프레임 동안 밖에 있는지 본다
+            for (let i = 0; i < 10; i++) {
+              await frame()
+              if (getSelection().anchorNode !== p.firstChild) left++
+            }
+            p.remove()
+            return { kept, left }
+          })
+          t.eq(seen, { kept: true, left: 0 }, `${typed} — 선택이 밖에 남음`)
+          // 다시 들어오면 끝에서 이어 친다
+          await input(t, "a").evaluate((x) => x.blur())
+          await input(t, "a").focus()
+          await t.page.keyboard.press("Backspace")
+          t.eq(
+            await shown(t, "a"),
+            typed.slice(0, -1).padEnd(6, "_"),
+            "다시 들어와 지움"
+          )
+          for (let i = 1; i < typed.length; i++)
+            await t.page.keyboard.press("Backspace")
+        }
+      },
     "05 20-5 붙기 전에 친 번호가 남고 onChange 한 번": async (t) => {
       await beforeHydration(t, "otp-field", async () => {
         await input(t, "early").focus()
