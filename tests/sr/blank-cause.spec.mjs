@@ -1,68 +1,59 @@
 // 빈줄 원인 가르기 탐침(결정 183 N2) — NVDA 3차 · 4차에서 「빈줄」이 새로 난 쪽마다 의심 요소를 하나씩 끄고 다시 듣는다.
-// 빈줄 탐침(blank-probe) 1 · 4번으로 확인된 꼴은 둘뿐(블록 사이 빈 감춘 요소 · 감춘 표 싸개)이고, tabs · split-pane처럼 본문에 감춘 글이 없는
-// 쪽에도 빈줄이 났다(2차 → 3차 사이 결정 174 — 감춘 글 공백 의사 요소 · 시험용 값 칸 TestOut(aria-hidden output) · SrGap).
-// 꼴 넷(같은 쪽 · 같은 실행):
-//   그대로 · 의사요소끔(.kui-sr-only ::before · ::after 없음) · 숨김요소끔(aria-hidden="true" 요소 display none) ·
-//   빈감춤끔(글 없는 .kui-sr-only — 알림 자리 aria-live · status 빼고 — display none)
-// 대조: list · checkbox(SrGap · TestOut이 있어도 빈줄이 안 나던 쪽)
-// 돌리기: `pnpm sr:record blank-cause.spec` → .sr-out/<낭독기>-probe/blank-cause/<slug>--<꼴>.json(빈줄 수 · 앞뒤 줄 · 읽은 말) · 쪽 × 꼴마다 시험 하나
+// 1차(2026-12-10 · 스팀덱 · 964e959 — docs/낭독기-고칠것.md 「빈줄 원인 가르기」): 감춘 글 공백 의사 요소 · aria-hidden 요소 · 빈 감춘 요소를
+//   끄는 꼴 셋으로 banner · 차트는 가렸고(고침 576a9eb) editable-table 입력 칸 뒤 · tabs 「링크, 배송 안내」 뒤 · command-result 그룹 · 영역 끝 앞뒤 ·
+//   site-frame · plain-frame · split-pane 틀 끝은 셋 다 원인이 아니었다(choice-card · radio-group은 났다 안 났다 함).
+// 2차(이 판): 그 자리의 요소를 꼴마다 끈다 —
+//   모든의사요소끔(모든 요소의 ::before · ::after — 감춘 글 밖의 공백 · 그림 글자) · 빈블록끔(글 · 그림 · 입력 · 이름 없는 블록 — 칸막이 · 자리 잡기) ·
+//   영역끔(랜드마크 · region · group · fieldset의 역할을 none — 「영역 끝」 · 「그룹 끝」 경계) · 입력칸끔(input · textarea · select) ·
+//   공백접기(white-space normal — 글 안 줄바꿈이 줄로 살아남는 것)
+//   초점칸끔(컨트롤이 아닌데 tabindex가 붙은 컨테이너 — 탭 판 · 스크롤 영역)
+//   기본은 그대로 · 빈블록끔 · 영역끔 · 초점칸끔 · 입력칸끔. 모든의사요소끔 · 공백접기는 맥 Chromium으로 미리 세어 이 쪽들에서 바꿀 것이 없어 기본에서 뺐다
+//   (감춘 글 밖 의사 요소 글은 필수 표시 「*」(대체 글 빈 것)뿐 — 1차 의사요소끔과 같음 · 줄바꿈을 살리는 공백 설정에 줄바꿈 글이 든 요소 0 · 2026-12-11)
+//   1차 꼴(의사요소끔 · 숨김요소끔 · 빈감춤끔)과 그 둘도 BLANK_VARIANTS로 고를 수 있다
+// 함께 잼: 화면 배치(useScreenLayout — NVDA 사용자 기본값은 켬 · 기록은 끔) 켬 = BLANK_LAYOUT=1(결과 폴더 blank-cause-layout) ·
+//   쪽 여는 시간(openMs — editable-table이 기록 조건에서 hydratedPage 시간을 넘긴 일) · 흔들림은 BLANK_REPEAT=n(같은 꼴 n번)
+// 대조: list · checkbox(1차에서 빈줄 0)
+// 돌리기: `pnpm sr:record blank-cause.spec` → .sr-out/<낭독기>-probe/blank-cause[-layout]/<slug>--<꼴>[--n].json(빈줄 수 · 앞뒤 줄 · 읽은 말 · openMs)
+// 환경: BLANK_PARTS=쪽,… · BLANK_VARIANTS=꼴,… · BLANK_LAYOUT=1 · BLANK_REPEAT=n
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import { openReady } from "../lib.mjs"
+import { ALL, LIVE } from "./blank-variants.mjs"
 import { READER, WIN, enterWebContent, test, walk } from "./reader.mjs"
 
-const OUT = path.resolve(`.sr-out/${READER}-probe/blank-cause`)
+const LAYOUT = process.env.BLANK_LAYOUT === "1"
+const OUT = path.resolve(
+  `.sr-out/${READER}-probe/blank-cause${LAYOUT ? "-layout" : ""}`
+)
 mkdirSync(OUT, { recursive: true })
 
 const SLUGS = (
   process.env.BLANK_PARTS ??
-  "banner,chart-bars,chart-area-donut,editable-table,tabs,site-frame,plain-frame,split-pane,radio-group,choice-card,command-result,list,checkbox"
+  "editable-table,tabs,command-result,site-frame,plain-frame,split-pane,choice-card,radio-group,list,checkbox"
 )
   .split(",")
   .filter(Boolean)
+const REPEAT = Math.max(1, Number(process.env.BLANK_REPEAT ?? 1))
 
-/** [꼴, 쪽에 하는 일(브라우저 안)] */
-const VARIANTS = [
-  ["그대로", null],
-  [
-    "의사요소끔",
-    () => {
-      const s = document.createElement("style")
-      s.textContent =
-        ".kui-sr-only::before,.kui-sr-only::after{content:none!important}"
-      document.head.append(s)
-    },
-  ],
-  [
-    "숨김요소끔",
-    () => {
-      for (const el of document.querySelectorAll('[aria-hidden="true"]'))
-        el.style.setProperty("display", "none", "important")
-    },
-  ],
-  [
-    "빈감춤끔",
-    () => {
-      for (const el of document.querySelectorAll(".kui-sr-only"))
-        if (
-          !el.textContent.trim() &&
-          !el.hasAttribute("aria-live") &&
-          !/^(status|alert|log)$/.test(el.getAttribute("role") ?? "")
-        )
-          el.style.setProperty("display", "none", "important")
-    },
-  ],
-]
+const PICK = (
+  process.env.BLANK_VARIANTS ?? "그대로,빈블록끔,영역끔,초점칸끔,입력칸끔"
+)
+  .split(",")
+  .filter(Boolean)
+const unknown = PICK.filter((n) => !ALL.some(([name]) => name === n))
+if (unknown.length)
+  throw new Error(`빈줄 탐침 — 없는 꼴: ${unknown.join(" · ")}`)
+const VARIANTS = ALL.filter(([name]) => PICK.includes(name))
 
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
-// 기록(record.spec)과 같은 설정 — 화면 배치 끔 · 강조 끔
+// 기록(record.spec)과 같은 설정 — 강조 끔 · 화면 배치는 끔(BLANK_LAYOUT=1이면 켬)
 if (WIN)
   test.use({
     nvdaStartOptions: {
       capture: "initial",
       settings: {
-        virtualBuffers: { useScreenLayout: false },
+        virtualBuffers: { useScreenLayout: LAYOUT },
         vision: {
           NVDAHighlighter: {
             enabled: false,
@@ -79,31 +70,46 @@ const isBlank = (s) => /(^|, )빈줄$/.test(s ?? "") || s === "blank"
 
 for (const slug of SLUGS)
   for (const [name, fn] of VARIANTS)
-    test(`빈줄 원인 — ${slug} · ${name}`, async ({ page, sr, browserName }) => {
-      await openReady(page, `/parts/${slug}`)
-      if (fn) await page.evaluate(fn)
-      const first = await enterWebContent(page, sr, browserName)
-      const { said, end, repeated, stalled } = await walk(sr, undefined, first)
-      const where = said.flatMap((s, i) =>
-        isBlank(s) ? [{ at: i + 1, prev: said[i - 1], next: said[i + 1] }] : []
-      )
-      writeFileSync(
-        path.join(OUT, `${slug}--${name}.json`),
-        JSON.stringify(
-          {
-            reader: READER,
-            slug,
-            variant: name,
-            end,
-            repeated,
-            stalled,
-            steps: said.length,
-            blanks: where.length,
-            where,
-            said,
-          },
-          null,
-          1
-        ) + "\n"
-      )
-    })
+    for (let n = 1; n <= REPEAT; n++)
+      test(`빈줄 원인 — ${slug} · ${name}${REPEAT > 1 ? ` · ${n}` : ""}`, async ({
+        page,
+        sr,
+        browserName,
+      }) => {
+        const t0 = Date.now()
+        await openReady(page, `/parts/${slug}`)
+        const openMs = Date.now() - t0
+        if (fn) await page.evaluate(fn, LIVE)
+        const first = await enterWebContent(page, sr, browserName)
+        const { said, end, repeated, stalled } = await walk(
+          sr,
+          undefined,
+          first
+        )
+        const where = said.flatMap((s, i) =>
+          isBlank(s)
+            ? [{ at: i + 1, prev: said[i - 1], next: said[i + 1] }]
+            : []
+        )
+        writeFileSync(
+          path.join(OUT, `${slug}--${name}${REPEAT > 1 ? `--${n}` : ""}.json`),
+          JSON.stringify(
+            {
+              reader: READER,
+              slug,
+              variant: name,
+              layout: LAYOUT,
+              openMs,
+              end,
+              repeated,
+              stalled,
+              steps: said.length,
+              blanks: where.length,
+              where,
+              said,
+            },
+            null,
+            1
+          ) + "\n"
+        )
+      })
