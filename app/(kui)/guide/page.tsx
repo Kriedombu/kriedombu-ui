@@ -202,7 +202,7 @@ export default function GuidePage() {
 
         <Section id="tokens">
           <p className="m-0 text-sm">
-            토큰은 컴포넌트가 쓰는 이름 붙은 값입니다(DTCG 형식 ·{" "}
+            {"토큰은 컴포넌트가 쓰는 이름 붙은 값입니다(DTCG 형식 · "}
             <code>kriedombu-ui/tokens.json</code>). 아래 수는 그 파일에서 읽은
             값이고 단위는 px입니다.
           </p>
@@ -218,7 +218,8 @@ export default function GuidePage() {
           >
             {ROLE_GROUPS.map((g) => (
               <li key={g.title}>
-                <strong className="font-semibold">{g.title}</strong> — {g.note}:{" "}
+                <strong className="font-semibold">{g.title}</strong>
+                {` — ${g.note}: `}
                 <span className="[overflow-wrap:anywhere]">
                   {g.roles.join(" · ")}
                 </span>
@@ -557,9 +558,12 @@ export default function GuidePage() {
 
         <Section id="use">
           <p className="m-0 text-sm">
-            컴포넌트는 <code>kriedombu-ui</code>, Next에 기대는 것은{" "}
-            <code>kriedombu-ui/next</code>, 앱 일(목록 쿼리 · 저장 폼 · 멱등성
-            키 · 뒤로 · 앞으로 때 새로고침)은 앱 공용{" "}
+            컴포넌트는 <code>kriedombu-ui</code>
+            {", Next에 기대는 것은 "}
+            <code>kriedombu-ui/next</code>
+            {
+              ", 앱 일(목록 쿼리 · 저장 폼 · 멱등성 키 · 뒤로 · 앞으로 때 새로고침)은 앱 공용 "
+            }
             <code>kriedombu-ui/app</code> · <code>kriedombu-ui/app/next</code>
             에서 import합니다. 컴포넌트마다의 사용법은 각 컴포넌트 페이지 머리에
             있습니다.

@@ -279,7 +279,10 @@ export const SHOT_TIMEOUT = 120_000
 /** 찍기 직전에 요소를 한 번 다시 그리게 한다 — 한 프레임 감췄다(visibility) 되돌리고 settle.
  *  sticky + backdrop-filter 막대(60 pick-open)는 스크롤 · 자리 옮김 뒤 옛 래스터를 옮겨 그린 그림과 새로 그린 그림이 굽기마다 갈렸고,
  *  한 굽기 안에서는 4초 · 8장 내내 같은 값으로 굳었다(「연달아 두 장 같음」 대기로는 풀리지 않음 — 게이트 기록 2026-11-29).
- *  스크롤이 가라앉은 뒤(capture의 쉼) 다시 그리게 하면 새로 그린 쪽 한 값으로 모인다. 두 쪽(기준 굽기 · 우리 그림)이 같은 법 */
+ *  스크롤이 가라앉은 뒤(capture의 쉼) 다시 그리게 하면 새로 그린 쪽 한 값으로 모인다. 두 쪽(기준 굽기 · 우리 그림)이 같은 법.
+ *  감춘 동안 그 안의 초점은 크롬이 저절로 푼다 — 그런데 푸는 일은 감춘 다음 프레임 뒤에 하므로 두 프레임 안에 못 끝나면 초점이 남아
+ *  초점 고리가 든 그림이 찍혔다(53 editable-section server-error — 16조합 중 1 · 2026-12-11. 잼: 한 프레임만 감추면 10/10 남음 · 두 프레임이면 10/10 풀림).
+ *  그래서 손으로 푼다 — 다시 그린 뒤에는 언제나 초점이 없다(결정 192) */
 async function repaint(locator) {
   await locator.evaluate(
     (el) =>
@@ -292,6 +295,14 @@ async function repaint(locator) {
         el.style.setProperty("visibility", "hidden", "important")
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
+            // 열린 그림자 나무 · 프레임 속까지는 보지 않는다 — 감춘 안의 초점(겉 요소)만
+            const on = document.activeElement
+            if (
+              on &&
+              el.contains(on) &&
+              getComputedStyle(on).visibility === "hidden"
+            )
+              on.blur()
             if (was[0]) el.style.setProperty("visibility", was[0], was[1])
             else el.style.removeProperty("visibility")
             if (!hadStyle && !el.getAttribute("style"))
