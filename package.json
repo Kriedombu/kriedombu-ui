@@ -3,7 +3,6 @@
   "version": "0.7.0",
   "type": "module",
   "private": true,
-  "license": "MIT",
   "description": "웹과 어드민이 같이 쓰는 디자인 시스템 패키지 — 부품 · 동작 · 토큰 · 테마",
   "exports": {
     ".": {
@@ -44,18 +43,7 @@
   "files": [
     "dist",
     "bin",
-    "CHANGELOG.md",
-    "LICENSE",
-    "docs/intro.md",
-    "docs/getting-started.md",
-    "docs/composition.md",
-    "docs/templates.md",
-    "docs/theming.md",
-    "docs/checks.md",
-    "docs/ai-agents.md",
-    "docs/api.md",
-    "docs/support.md",
-    "docs/development.md"
+    "CHANGELOG.md"
   ],
   "bin": {
     "kriedombu-ui": "bin/kriedombu-ui.mjs"

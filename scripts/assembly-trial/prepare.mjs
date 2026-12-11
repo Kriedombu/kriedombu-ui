@@ -125,12 +125,8 @@ export function pack(id) {
 
 // ── ② 빈 앱 원본 ──
 /** README 1절의 설치 줄 — `pnpm add kriedombu-ui@… 이름@판 …` · `pnpm add -D …` */
-// h — 번호 절 머리: 옛 README(0.7.0까지)는 「### n. 」 · 새 꼴(결정 196)은 docs/getting-started.md 「## n. 」
-export function readmeInstall(readme, h = "###") {
-  const sec =
-    readme
-      .split(new RegExp(`^${h} 1\\. `, "m"))[1]
-      ?.split(new RegExp(`^${h} 2\\. `, "m"))[0] ?? ""
+export function readmeInstall(readme) {
+  const sec = readme.split(/^### 1\. /m)[1]?.split(/^### 2\. /m)[0] ?? ""
   const deps = {}
   const dev = {}
   for (const line of sec.split("\n")) {
@@ -294,19 +290,11 @@ const GLOBALS_CSS = `@import "kriedombu-ui/layers.css";
 export function appFiles(id) {
   const c = byId(id)
   const pkgDir = packDir(id)
-  // 설치 절이 있는 문서 — 새 꼴(결정 196)은 docs/getting-started.md 「## n. 」 · 옛 판은 README 「### n. 」
-  const newDoc = existsSync(path.join(pkgDir, "docs/getting-started.md"))
-  const h = newDoc ? "##" : "###"
-  const readme = readFileSync(
-    path.join(pkgDir, newDoc ? "docs/getting-started.md" : "README.md"),
-    "utf8"
-  )
-  const { deps, dev } = readmeInstall(readme, h)
-  // 5절의 글꼴 꼴을 그 판 문서에서 확인 — 조건 표와 어긋나면 멈춘다
+  const readme = readFileSync(path.join(pkgDir, "README.md"), "utf8")
+  const { deps, dev } = readmeInstall(readme)
+  // README 5절의 글꼴 꼴을 그 판 README에서 확인 — 조건 표와 어긋나면 멈춘다
   const local = /next\/font\/local/.test(
-    readme
-      .split(new RegExp(`^${h} 5\\. `, "m"))[1]
-      ?.split(new RegExp(`^${h} `, "m"))[0] ?? ""
+    readme.split(/^### 5\. /m)[1]?.split(/^### 6\. /m)[0] ?? ""
   )
   if (local !== (c.enable.font === "local"))
     throw new Error(

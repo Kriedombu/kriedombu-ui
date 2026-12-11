@@ -111,7 +111,7 @@
     },
     {
       "id": "form-frame--2",
-      "name": "README.md 토막 1",
+      "name": "README 토막 1",
       "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
     },
     {

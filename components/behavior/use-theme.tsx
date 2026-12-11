@@ -30,7 +30,7 @@ const ThemeContext = createContext<ThemeConfig>(DEFAULT)
 
 /**
  * 앱의 저장 열쇠 · 주소창 색을 안에 알린다 + 모드를 늘 맞춘다(다른 탭 · 기기 설정 · 개발 모드의 다시 붙기)
- * @root 앱 뿌리에 한 번 — docs/getting-started.md 5절(check:usage ⑪)
+ * @root 앱 뿌리에 한 번 — README 5절(check:usage ⑪)
  */
 export function ThemeConfigProvider({
   config,
@@ -65,7 +65,7 @@ export function ThemeSync() {
 
 /**
  * <head>에 하나 — 첫 그림 전에 모드를 정한다
- * @root 앱 뿌리에 한 번 — docs/getting-started.md 5절(check:usage ⑪)
+ * @root 앱 뿌리에 한 번 — README 5절(check:usage ⑪)
  */
 export function ThemeScript({
   config = DEFAULT,

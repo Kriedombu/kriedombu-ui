@@ -147,7 +147,7 @@ export const PAGE_SKELETON: Readonly<Record<string, string>> = (() => {
     ])
   )
 })()
-/** 틀 선택(docs/templates.md 템플릿 선택 한 줄) — 메시지 끝에 붙인다 */
+/** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
 export const TEMPLATE_GUIDE =
   "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage"
 

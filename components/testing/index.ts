@@ -404,7 +404,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
       font = { loaded, body }
       if (!loaded.length)
         violations.push(
-          `글꼴 ${arg.font}을 불러오지 않았습니다 — 앱 루트 레이아웃에서 next/font/local로 싣습니다(docs/getting-started.md 5)`
+          `글꼴 ${arg.font}을 불러오지 않았습니다 — 앱 루트 레이아웃에서 next/font/local로 싣습니다(README 5)`
         )
       else if (!loaded.includes(body))
         violations.push(
@@ -440,7 +440,7 @@ async function inPage(arg: Arg): Promise<RenderReport> {
     }
     if (placement.length)
       violations.push(
-        `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — docs/templates.md)`
+        `자리 규칙 ${placement.length} — ${[...new Set(placement)].join(" / ")}. 셸 틀은 앱 레이아웃에 하나, 페이지 틀은 화면마다 하나(템플릿 선택 — README 6절)`
       )
 
     // ⑥ 상위 이동 하나 — 현재 위치와 머리 상위 링크가 함께 보이면 둘

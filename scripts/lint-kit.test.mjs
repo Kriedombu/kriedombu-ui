@@ -1114,7 +1114,7 @@ test("④ hook stop · render — 준비 모듈(render.setup · --setup)로 로�
   }
 })
 
-test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 설명 hooks 토막(= docs/ai-agents.md · check:usage ⑥) · 명령이 bin hook", async () => {
+test("④ 훅 견본 — 패키지 파일(claude-settings.json) = 한 페이지 설명 hooks 토막(= README 15 · check:usage ⑥) · 명령이 bin hook", async () => {
   const file = readFileSync(
     path.join(ROOT, "components/lint/claude-settings.json"),
     "utf8"

@@ -137,7 +137,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
     ],
     code: `import { LeaveGuard, useLeaveGuard } from "kriedombu-ui"
 
-// 앱 뿌리 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(docs/getting-started.md 5절)
+// 앱 뿌리 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(README 5절)
 <LeaveGuard />
 
 // 폼마다

@@ -1,5 +1,5 @@
 // 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 묶음(tgz)을 새로 만들어 임시 폴더에 풀고 잰다(레포의 dist가 아니라 나가는 것을)
-//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록) · LICENSE · 패키지 문서 docs/ 10(scripts/lib/docs.mjs PKG_DOCS · 결정 196) · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
+//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록 — Changesets) · bin · dist(.js · .d.ts · .css · .json)뿐 — 견본 앱 · 시험 · 목 · 비밀 · 이 컴퓨터 경로 0
 //  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 견본 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
 //  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
 //  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · app-common/index.ts · app-common/next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
@@ -11,7 +11,6 @@
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
 //  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 부품 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 부품마다 · 원본과 같은 글자) ·
 //     황금 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
-import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
 import {
   cpSync,
@@ -87,11 +86,10 @@ try {
 
   // ① 파일
   const OK =
-    /^(package\.json|README\.md|CHANGELOG\.md|LICENSE|bin\/(kriedombu-ui|check|disk-path|platform)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
+    /^(package\.json|README\.md|CHANGELOG\.md|bin\/(kriedombu-ui|check|disk-path|platform)\.mjs|dist\/.+\.(js|d\.ts|css|json)|dist\/golden\/[\w-]+\.tsx|dist\/manifest\/AGENTS\.md)$/
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
-    if (PKG_DOCS.includes(f)) continue // 패키지 문서(영어 이름 10)만 docs/에서 싣는다
     if (!OK.test(f)) fail.push(`묶음에 들어가면 안 되는 파일 — ${f}`)
     if (BAD_PATH.test(f)) fail.push(`견본 앱 · 시험 · 비밀 자리 — ${f}`)
   }
@@ -131,8 +129,6 @@ try {
     "bin/platform.mjs",
     "dist/lint/kui-names.json",
     "CHANGELOG.md",
-    "LICENSE",
-    ...PKG_DOCS,
   ])
     if (!files.includes(need)) fail.push(`묶음에 없다 — ${need}`)
 

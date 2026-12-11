@@ -1,4 +1,4 @@
-/* kriedombu-ui — 앱에서: ① layers.css ② @heroui/styles(Tailwind 포함 — tailwindcss를 따로 부르지 않는다) ③ 이 파일 ④ 테마. docs/getting-started.md 4와 같다 */
+/* kriedombu-ui — 앱에서: ① layers.css ② @heroui/styles(Tailwind 포함 — tailwindcss를 따로 부르지 않는다) ③ 이 파일 ④ 테마. README 4와 같다 */
 @import "./styles/layers.css";
 @import "./styles/base.css";
 @import "./styles/tokens.css";
