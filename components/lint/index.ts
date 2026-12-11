@@ -14,7 +14,7 @@ export const kuiPlugin: ESLint.Plugin = {
   rules: { ...RULES },
 }
 
-/** 앱 설정 배열 끝에 펼쳐 넣는 조립 린트 — 규칙 열여섯을 오류로 · 인라인 설정 주석 끔 */
+/** 앱 설정 배열 끝에 펼쳐 넣는 조립 린트 — 원본 규칙(RULES) 모두를 오류로 · 인라인 설정 주석 끔 */
 export const kuiLint: Linter.Config[] = [
   {
     name: "kriedombu-ui/assembly",

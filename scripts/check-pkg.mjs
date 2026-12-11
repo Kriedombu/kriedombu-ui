@@ -159,7 +159,7 @@ try {
       /^\s*import\s*["']([^"']+)["']/gm
     ))
       fail.push(
-        `dist에 맨 import — ${path.relative(at, f)}: import "${m[1]}" (sideEffects가 지운다 · 이름을 받아 쓰거나 CSS는 앱이 부름)`
+        `dist에 맨 import — ${relPath(at, f)}: import "${m[1]}" (sideEffects가 지운다 · 이름을 받아 쓰거나 CSS는 앱이 부름)`
       )
   for (const k of ["scripts", "devDependencies"])
     if (pkg[k]) fail.push(`묶음 package.json에 ${k}가 있다`)

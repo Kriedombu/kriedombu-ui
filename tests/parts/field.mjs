@@ -1,5 +1,5 @@
 // 13 Field · 폼 틀 — 명세 20의 0절 · 13의 시험 줄과 유즈케이스 UC-13
-import { K, WAIT_MS } from "../lib.mjs"
+import { ABSENT_MS, K, WAIT_MS } from "../lib.mjs"
 import {
   axName,
   beforeHydration,
@@ -694,6 +694,50 @@ export default [
   {
     slug: "form-frame",
     tests: {
+      "결정 198 ③ 자바스크립트 끔 · action 없는 폼 — 눌러도 · Enter도 보내지 않음 · 주소 그대로 · 값 그대로 · 단추는 aria-disabled(모양 그대로)":
+        async (t, { ctx }) => {
+          // 붙기 전(끝내 붙지 않음): 자바스크립트 끔 — 서버 그림의 method="dialog"가 브라우저 기본 제출(지금 주소로 GET)을 막는가
+          const off = await ctx.browser().newContext({
+            javaScriptEnabled: false,
+            locale: "ko-KR",
+          })
+          try {
+            const page = await off.newPage()
+            // 붙기 전: 자바스크립트 끔 — 끝내 붙지 않는 쪽의 서버 그림 · 브라우저 기본 제출을 잰다
+            await page.goto(`${t.base}/parts/form-frame`, { waitUntil: "load" })
+            const frame = page.locator('[data-testid="frame"]')
+            t.eq(await frame.getAttribute("method"), "dialog", "붙기 전 method")
+            const save = page.locator('[data-testid="save"]')
+            t.eq(
+              await save.getAttribute("aria-disabled"),
+              "true",
+              "aria-disabled"
+            )
+            t.eq(
+              await save.evaluate((el) => getComputedStyle(el).opacity),
+              "1",
+              "흐리지 않음"
+            )
+            const who = page.locator('[data-testid="who"] input')
+            await who.fill("김담당")
+            // 「없음」을 보는 기다림 — 일어나지 않아야 하는 이동을 ABSENT_MS 동안 기다려 본다
+            const moved = page
+              .waitForRequest((r) => r.isNavigationRequest(), {
+                timeout: ABSENT_MS,
+              })
+              .then(
+                (r) => `${r.method()} ${r.url()}`,
+                () => null
+              )
+            await save.click({ force: true })
+            await who.press("Enter")
+            t.eq(await moved, null, "보낸 것 0(이동 없음)")
+            t.eq(new URL(page.url()).search, "", "주소 그대로")
+            t.eq(await who.inputValue(), "김담당", "값 그대로")
+          } finally {
+            await off.close()
+          }
+        },
       "UC-13-08 성공 — 폼 높이 변화 0 · 값 그대로": async (t) => {
         // 견본의 저장 흉내 0.6초(setTimeout) — 쥔 시계로(실제 0.9초로 기다리면 부하에서 타이머가 늦어 성공이 아직 없었다)
         await t.openHeld()

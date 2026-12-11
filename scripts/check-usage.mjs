@@ -24,6 +24,7 @@
 //     컴포넌트 몸통 없이 적은 훅)과 부품 자기 쪽 쓰는 법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
 //  ⑮ useSearchParams를 부르는 토막은 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
 //  ⑯ 설치 줄의 판 태그(#v<판>)가 package.json version과 같다 — 패키지 문서 · 한 페이지 설명(결정 167) · CHANGELOG 맨 위 판 절도 같다(결정 196)
+//  ⑰ 조립 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 줄 이름 · 한 페이지 설명 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 손으로 적은 수가 규칙을 더할 때마다 어긋났다)
 // 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 묶음 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -36,6 +37,7 @@ import { lintSnippets } from "./lib/lint-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
 import { readDocs, setupSection, SETUP_DOC } from "./lib/docs.mjs"
+import { RULES } from "../components/lint/rules.ts"
 
 const root = path.resolve(import.meta.dirname, "..")
 const USAGE_FILE = process.env.USAGE_FILE ?? "app/(kui)/parts/usage.ts"
@@ -691,6 +693,42 @@ if (!tplGuide) fail("조립 린트 안내 TEMPLATE_GUIDE를 찾지 못했다")
 for (const r of pick.filter((x) => x.kind === "페이지"))
   if (tplGuide && !named(tplGuide, r.name))
     fail(`조립 린트 안내(TEMPLATE_GUIDE)가 페이지 틀 ${r.name}을 부르지 않는다`)
+
+// ⑰ 조립 린트 규칙 목록 = 원본 RULES — 문서 · 한 페이지 설명이 손으로 적은 수 · 이름이 규칙을 더할 때 어긋나지 않게(결정 198 ③)
+const RULE_NAMES = Object.keys(RULES)
+const KO_NUM = (n) =>
+  (n >= 20 ? ["", "", "스물"][Math.floor(n / 10)] : n >= 10 ? "열" : "") +
+  ["", "하나", "둘", "셋", "넷", "다섯", "여섯", "일곱", "여덟", "아홉"][n % 10]
+const CHECKS_DOC = readFileSync(
+  path.resolve(root, process.env.CHECKS_DOC ?? "docs/checks.md"),
+  "utf8"
+)
+const ruleHead = /^### (\d+) rules$/m.exec(CHECKS_DOC)
+if (!ruleHead) fail("docs/checks.md에 「### N rules」 제목이 없다")
+else if (Number(ruleHead[1]) !== RULE_NAMES.length)
+  fail(
+    `docs/checks.md 「### ${ruleHead[1]} rules」 — 원본 규칙은 ${RULE_NAMES.length}개(components/lint/rules.ts RULES)`
+  )
+const ruleRows = new Set(
+  [...CHECKS_DOC.matchAll(/^\| `(no-[a-z-]+)` \|/gm)].map((m) => m[1])
+)
+for (const r of RULE_NAMES)
+  if (!ruleRows.has(r)) fail(`docs/checks.md 규칙 표에 ${r} 줄이 없다`)
+for (const r of ruleRows)
+  if (!RULE_NAMES.includes(r))
+    fail(`docs/checks.md 규칙 표의 ${r}는 원본 규칙(RULES)에 없다`)
+const lintNote = guide.INSTALL.find((c) => c.id === "lint")?.note ?? ""
+if (!lintNote) fail("한 페이지 설명 INSTALL에 lint 안내가 없다")
+else {
+  const want = `규칙 ${KO_NUM(RULE_NAMES.length)}:`
+  if (!lintNote.includes(want))
+    fail(
+      `한 페이지 설명 lint 안내의 규칙 수가 원본과 다르다 — 「${want}」(RULES ${RULE_NAMES.length}개)`
+    )
+  for (const r of RULE_NAMES)
+    if (!new RegExp(`\\(${r}\\b`).test(lintNote))
+      fail(`한 페이지 설명 lint 안내에 규칙 ${r}의 설명(「(${r} …」)이 없다`)
+}
 
 if (failures.length) {
   console.error(

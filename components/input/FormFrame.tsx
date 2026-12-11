@@ -2,8 +2,16 @@
 
 // 폼 틀(명세 20의 0-5) — 브라우저 말풍선을 쓰지 않고(noValidate), 맨 위에 늘 있는 실패 알림 자리.
 // 성공은 토스트라 폼이 밀리지 않는다. 단추 줄의 단추는 부모 480 이하에서만 꽉 찬다(Button fullWidth="narrow")
+// 붙기 전 제출(결정 198 ③ · React PR #29019 「붙기 전엔 action, 붙은 뒤엔 onSubmit」):
+//  - action이 있으면 막지 않는다 — JS가 늦거나 끝내 실패해도 브라우저가 action으로 보낸다(GOV.UK 점진적 향상). 주소 action의 기본 method는 post
+//    (값이 주소 · 기록 · 리퍼러에 남지 않게 — F18). 붙은 뒤에는 앱의 onSubmit이 preventDefault 뒤 useSave로 가로챈다
+//  - action이 없으면 받을 곳이 없으니 기본 제출은 해만 된다(지금 주소로 GET — 값이 주소에 실리고 친 값은 사라짐) →
+//    붙기 전에는 method="dialog"(대화 상자 밖의 dialog 제출은 아무것도 보내지 않음 — HTML) · 안의 제출 단추는 aria-disabled(모양 그대로),
+//    붙은 뒤에는 늘 preventDefault. 칸은 비우지 않는다(4.4 「값은 그대로」)
 import type { ComponentProps, ReactNode } from "react"
 
+import { FormGate } from "../behavior/form-gate.ts"
+import { useReady } from "../behavior/use-ready.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import {
   RequiredMarkProvider,
@@ -38,25 +46,37 @@ export function FormFrame({
   ...rest
 }: FormFrameProps) {
   const inherited = useRequiredMark()
+  const ready = useReady()
+  const hasAction = action !== undefined
+  const gated = !hasAction && !ready
   return (
     <form
       {...domProps(rest, "form-frame")}
       className="kui-form"
       noValidate
       ref={ref}
-      onSubmit={onSubmit}
+      onSubmit={(e) => {
+        if (!hasAction) e.preventDefault()
+        onSubmit?.(e)
+      }}
       onReset={onReset}
       action={action}
-      method={method}
+      method={
+        gated
+          ? "dialog"
+          : (method ?? (typeof action === "string" ? "post" : undefined))
+      }
       autoComplete={autoComplete}
     >
-      <div className="kui-form-notice" aria-live="polite">
-        {notice}
-      </div>
-      <RequiredMarkProvider value={requiredMark ?? inherited}>
-        {children}
-      </RequiredMarkProvider>
-      {actions && <div className="kui-form-actions">{actions}</div>}
+      <FormGate value={gated}>
+        <div className="kui-form-notice" aria-live="polite">
+          {notice}
+        </div>
+        <RequiredMarkProvider value={requiredMark ?? inherited}>
+          {children}
+        </RequiredMarkProvider>
+        {actions && <div className="kui-form-actions">{actions}</div>}
+      </FormGate>
     </form>
   )
 }

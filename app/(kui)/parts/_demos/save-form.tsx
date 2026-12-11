@@ -48,11 +48,6 @@ const RESULTS: Record<Exclude<Answer, "offline">, SaveResult> = {
   },
 }
 type Body = { name: string; email: string; memo: string }
-const READY_LOOK = {
-  display: "contents",
-  // kui-allow overrides: 05 「105」 모양 그대로(aria-disabled)와 HeroUI .button[aria-disabled=true]의 0.5가 어긋남 — 견본은 그 자리만 --disabled-opacity: 1로 덮음
-  "--disabled-opacity": 1,
-} as React.CSSProperties
 
 function SaveForm() {
   const ready = useReady()
@@ -118,19 +113,10 @@ function SaveForm() {
         }}
         actions={
           <>
-            {/* 붙기 전 — 꺼진 기본 제출 단추가 Enter의 암묵 제출을 막고, 보이는 단추는 type=button(모양 그대로 · aria-disabled) */}
-            {!ready && <button type="submit" disabled hidden />}
-            {/* HeroUI는 aria-disabled 단추를 --disabled-opacity로 흐린다 — 붙기 전 막기는 모양 그대로(05 60·70-21)라 이 자리에서만 1로 */}
-            <span style={READY_LOOK}>
-              <Button
-                type={ready ? "submit" : "button"}
-                aria-disabled={ready ? undefined : true}
-                isPending={save.isPending}
-                data-testid="save"
-              >
-                저장
-              </Button>
-            </span>
+            {/* 붙기 전 제출은 FormFrame이 막는다(action 없음 → method="dialog" · 제출 단추는 모양 그대로 aria-disabled — 결정 198 ③) */}
+            <Button type="submit" isPending={save.isPending} data-testid="save">
+              저장
+            </Button>
           </>
         }
       >

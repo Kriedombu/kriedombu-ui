@@ -132,7 +132,7 @@
     {
       "id": "drawer--3",
       "name": "데모 앱 /parts/drawer",
-      "snippet": "import { Button, Drawer, IconButton, ThemeToggle } from \"kriedombu-ui\"\nimport { Menu as MenuIcon } from \"lucide-react\"\n\n<Drawer\n  trigger={<IconButton label=\"메뉴 열기\" icon={<MenuIcon />} tooltip={false} />}\n  size=\"menu\"\n  title=\"메뉴\"\n  closeOnLink={closeOnLink}\n>\n  <nav aria-label=\"서랍 메뉴\">\n    <ul>\n      <>{/* … */}</>\n    </ul>\n  </nav>\n  <ThemeToggle variant=\"row\" />\n  <form\n    onSubmit={(e) => {\n      e.preventDefault()\n      setSent((x) => x + 1)\n    }}\n  >\n    <Button type=\"submit\" variant=\"outline\">\n      <>{/* … */}</>\n    </Button>\n  </form>\n  <form method=\"get\" action=\"/parts/drawer\">\n    <input type=\"hidden\" name=\"q\" value=\"box\" />\n    <Button type=\"submit\" variant=\"outline\">\n      <>{/* … */}</>\n    </Button>\n  </form>\n</Drawer>"
+      "snippet": "import { Button, Drawer } from \"kriedombu-ui\"\n\n<Drawer\n  trigger={<Button variant=\"outline\">좁은 폭 서랍</Button>}\n  title=\"좁은 폭 서랍\"\n  defaultOpen={first}\n>\n  좁은 폭\n</Drawer>"
     }
   ]
 }

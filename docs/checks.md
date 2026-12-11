@@ -32,7 +32,7 @@ export default config
 
 eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
 
-### 16 rules
+### 17 rules
 
 | 규칙 | 막는 것 | 대신 쓸 것 |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ eslint는 앱의 것을 씁니다(패키지의 의존성이 아님).
 | `no-stat-panel` | 내용 없는 `Panel`의 「이름 — 값」 제목 | `StatTiles` |
 | `no-hand-meter` | 낮은 둥근 막대(`overflow-hidden` + `rounded-full`) 안 자식의 `style` 폭 % | `Meter`, `ProgressBar` |
 | `no-hand-overlap` | `absolute` + 음수 위치(`-top-N`, `-translate-y-N`)로 `Photo`를 감쌈 | 판 안 `Row` 칸 |
+| `no-implicit-get` | `method` 없는 날 `form`(기본 GET이라 값이 주소에 실림), 비밀번호 칸이 든 `method="get"` 폼 | `action`이 있으면 `method="post"`, 브라우저에서만 보내면 `FormFrame` |
 
 - 손 꼴 규칙(표면, 격자, sticky, 진행 막대, 걸침)은 날 요소뿐 아니라 앱 컴포넌트와 바깥 패키지 요소에 넘긴 class(`className`, `itemClassName` 같은 `*ClassName`)도 봅니다.
 - 같은 파일의 상수(`const`, 템플릿 글, `cn()`, `clsx()` 인자)를 풀어서 봅니다.

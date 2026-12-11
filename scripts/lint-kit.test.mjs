@@ -264,6 +264,19 @@ const CASES = [
   ],
   // kui 부품의 class는 no-restyle 하나만(손 꼴 규칙은 kui 부품을 받는 쪽으로 보지 않음)
   ["no-restyle", `<Button className="grid grid-cols-2">b</Button>`],
+  // 17 기본 GET 폼(결정 198 · 결함 F18 — 황금 로그인이 비밀번호를 주소에 실음)
+  ["no-implicit-get", `<form onSubmit={() => {}}><input name="q" /></form>`],
+  ["no-implicit-get", `<form action="/login"><input name="id" /></form>`],
+  [
+    "no-implicit-get",
+    `<form method="get" action="/login"><PasswordField label="비밀번호" name="pw" /></form>`,
+    `import { PasswordField } from "kriedombu-ui"\n`,
+  ],
+  [
+    "no-implicit-get",
+    `<FormFrame method="GET" action="/x">{ok && <input type="password" name="pw" />}</FormFrame>`,
+    `import { FormFrame } from "kriedombu-ui"\nconst ok = true\n`,
+  ],
 ]
 
 test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · 빼면 0", async () => {
@@ -372,6 +385,18 @@ test("① 허용 — 모양 없는 부품 · 토큰 폭 · 역할 색 · 글 크
       `<p>x</p>`,
       `import type { CardProps } from "@heroui/react"\nexport type T = CardProps\n`,
     ],
+    // 폼 — POST · 검색 GET · JS로만(dialog) · FormFrame(action이 있으면 POST가 기본) · 펼친 속성(method를 모름)
+    [
+      `<form method="post" action="/login"><PasswordField label="비밀번호" name="pw" /></form>`,
+      `import { PasswordField } from "kriedombu-ui"\n`,
+    ],
+    [`<form method="get" action="/search"><input name="q" /></form>`],
+    [`<form method="dialog" onSubmit={() => {}}><input name="q" /></form>`],
+    [
+      `<FormFrame action="/login"><PasswordField label="비밀번호" name="pw" /></FormFrame>`,
+      `import { FormFrame, PasswordField } from "kriedombu-ui"\n`,
+    ],
+    [`<form {...props} />`, `const props = {}\n`],
   ])
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
 })

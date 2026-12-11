@@ -8,12 +8,16 @@ import path from "node:path"
 
 import { chromium } from "playwright"
 
+import { runUnit, unitLimit } from "./line-timeout.mjs"
 import { startServer } from "./server.mjs"
 
 export const BUDGET_FILE = "docs/명세/크기-예산.json"
 /** 뿌리 레이아웃만 그리는 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫을 잰다 */
 export const EMPTY_ROUTE = "/kui-size-empty"
 export const EMPTY_PAGE = "export default function Page() {\n  return null\n}\n"
+
+/** 경로 하나를 재는 상한 — 안쪽 기다림(goto · evaluate)이 멈추면 그 경로 이름으로 빨강(check:test-waits ⑦) */
+const LIMIT = unitLimit(60_000)
 
 const kb = (b) => Math.round((b / 1024) * 10) / 10
 
@@ -23,10 +27,11 @@ export async function firstLoad(cwd, routes) {
   const browser = await chromium.launch()
   const out = []
   try {
-    for (const route of routes) {
-      const ctx = await browser.newContext({ locale: "ko-KR" })
-      try {
+    for (const route of routes)
+      await runUnit(`크기 ${route}`, LIMIT, async (own) => {
+        const ctx = own(await browser.newContext({ locale: "ko-KR" }))
         const page = await ctx.newPage()
+        // 붙기 전: 붙기를 기다리지 않는다 — load까지 받은 바이트(첫 로드)만 잰다
         const res = await page.goto(server.base + route, { waitUntil: "load" })
         const entries = await page.evaluate(() =>
           performance
@@ -48,10 +53,7 @@ export async function firstLoad(cwd, routes) {
           js: kb(sum(".js")),
           css: kb(sum(".css")),
         })
-      } finally {
-        await ctx.close()
-      }
-    }
+      })
   } finally {
     await browser.close()
     server.stop()

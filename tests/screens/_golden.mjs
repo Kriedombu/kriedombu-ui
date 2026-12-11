@@ -3,7 +3,9 @@
 //  frameCheck  틀 하나가 셸 안에 · main 하나 · h1 하나 · 렌더 검사(kriedombu-ui/testing checkRender) 위반 0 — 앱이 같은 파일을 옮겨 쓴 모습에서 헛경보 · 조립 위반이 없다
 //  widthCheck  폭 넷(320 · 360 · 768 · 1280) 넘침 0
 //  jsOffCheck  자바스크립트 끔 — 서버 그림에 틀 · h1 · 링크가 있다(황금 페이지는 서버 컴포넌트 · 링크 · 폼 — 붙기 전에도 읽히고 옮겨 간다)
+//  postCheck   자바스크립트 끔 — 폼을 채워 내면 POST로 가고 친 값이 주소에 없다(결함 F18 — 황금 로그인이 GET으로 비밀번호를 주소에 실었음 · 결정 198 ③)
 import { checkRender } from "../../components/testing/index.ts"
+import { WAIT_MS } from "../lib.mjs"
 import { WIDTHS, layoutFaults } from "./_lib.mjs"
 
 export const frameCheck = (slug) => async (t) => {
@@ -40,6 +42,62 @@ export const jsOffCheck =
       t.eq(await page.locator(`[data-slot="${slug}"]`).count(), 1, `틀 ${slug}`)
       t.eq(await page.locator("h1").count(), 1, "h1 하나")
       t.ok((await page.locator("a[href]").count()) > 0, "링크")
+    } finally {
+      await off.close()
+    }
+  }
+
+export const postCheck =
+  (slug) =>
+  async (t, { ctx }) => {
+    const off = await ctx.browser().newContext({
+      javaScriptEnabled: false,
+      locale: "ko-KR",
+    })
+    try {
+      const page = await off.newPage()
+      // 붙기 전: 자바스크립트 끔 — 붙지 않는 쪽의 브라우저 기본 제출을 잰다
+      await page.goto(`${t.base}/golden/${slug}`, { waitUntil: "load" })
+      // 보내는 폼 하나(셸의 검색 폼 등 GET 폼은 뺌 — 황금 폼은 method="post"를 적는다)
+      const form = page.locator('form[method="post"]')
+      t.eq(await form.count(), 1, "보내는 폼 하나")
+      // 글 칸은 모두 알아볼 값으로(필수 칸 · 비밀번호 포함) · 필수 확인란은 켬 — 브라우저 검사에 막히지 않게
+      const typed = []
+      const boxes = form.locator(
+        'input:not([type]), input[type="text"], input[type="password"], input[type="email"], input[type="tel"], textarea'
+      )
+      for (let i = 0; i < (await boxes.count()); i++) {
+        const v = `probe${i}x`
+        await boxes.nth(i).fill(v)
+        typed.push(v)
+      }
+      // 필수 확인란은 라벨을 눌러 켠다 — 숨긴 입력에 check()는 firefox · webkit에서 상태를 못 바꾼다(자바스크립트 끔 · 라벨 누름은 브라우저 기본 동작)
+      const must = form.locator('label:has(input[type="checkbox"][required])')
+      for (let i = 0; i < (await must.count()); i++) {
+        await must.nth(i).click()
+        t.ok(
+          await must.nth(i).locator("input").isChecked(),
+          `필수 확인란 ${i + 1} 켬`
+        )
+      }
+      t.ok(typed.length > 0, "친 칸")
+      const sent = page.waitForRequest(
+        (r) => r.isNavigationRequest() && r.frame() === page.mainFrame(),
+        { timeout: WAIT_MS }
+      )
+      await form.locator('button[type="submit"]').first().click()
+      const req = await sent
+      t.eq(req.method(), "POST", "POST로 감")
+      const url = new URL(req.url())
+      t.eq(
+        typed.filter((v) => url.search.includes(v)),
+        [],
+        "친 값이 주소에 없음"
+      )
+      t.ok(
+        typed.every((v) => (req.postData() ?? "").includes(v)),
+        "친 값은 본문에"
+      )
     } finally {
       await off.close()
     }

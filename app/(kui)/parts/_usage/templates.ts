@@ -243,7 +243,7 @@ import { ListPage } from "kriedombu-ui"
     ],
     code: `import { FormPage } from "kriedombu-ui"
 
-<form aria-label="상품 등록" onSubmit={submit}>
+<form aria-label="상품 등록" action="/admin/products" method="post" onSubmit={submit}>
   <FormPage
     header={{ title: "상품 등록" }}
     secondaryActions={[{ label: "취소", href: "/admin" }]}

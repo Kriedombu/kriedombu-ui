@@ -2,8 +2,10 @@
 
 import { Button as HeroButton } from "@heroui/react"
 import type { ReactNode, Ref } from "react"
+import { useFormStatus } from "react-dom"
 import type { ButtonProps as AriaButtonProps } from "react-aria-components"
 
+import { useFormGate } from "../behavior/form-gate.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { buttonAttrs } from "./attrs.ts"
@@ -79,8 +81,12 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
+  // 제출 단추는 폼의 함수 action이 도는 동안 스스로 처리 중(useFormStatus — 앱이 isPending을 넘기지 않아도 · 결정 198 ③)
+  const formPending = useFormStatus().pending && type === "submit"
+  // 붙기 전 제출을 막는 FormFrame 안의 제출 단추 — 모양 그대로 aria-disabled(05 「105」 · 흐리지 않음 data-gate)
+  const gated = useFormGate() && type === "submit"
   const { isPending, isDisabled } = useGroupItem({
-    isPending: ownPending,
+    isPending: ownPending || formPending,
     isDisabled: ownDisabled,
   })
   const copy = useCopy()
@@ -115,6 +121,7 @@ export function Button({
       {...domProps(rest, "button")}
       {...buttonAttrs({ variant, tone, size, fullWidth })}
       data-pending-label={showPendingLabel ? "" : undefined}
+      {...(gated ? { "aria-disabled": true, "data-gate": "" } : {})}
       ref={ref}
       className="kui-button"
       type={type}

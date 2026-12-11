@@ -41,6 +41,11 @@ export const INPUT: Record<string, Usage> = {
     props: [
       { name: "onSubmit", of: "FormFrame", note: "제출할 때" },
       {
+        name: "action",
+        of: "FormFrame",
+        note: "받는 곳(주소 · 서버 함수) — 있으면 붙기 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 붙기 전 제출을 틀이 막고 붙은 뒤엔 onSubmit만",
+      },
+      {
         name: "notice",
         of: "FormFrame",
         note: "맨 위 결과 · 거절 안내 자리",

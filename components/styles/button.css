@@ -35,6 +35,10 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
+  /* 붙기 전 제출을 막는 폼 안의 제출 단추 — 모양 그대로(05 「105」 · HeroUI는 aria-disabled를 --disabled-opacity로 흐림 · 결정 198 ③) */
+  .kui-button[data-gate] {
+    --disabled-opacity: 1;
+  }
   .kui-button[data-size="sm"] {
     min-height: var(--kui-c-h-sm);
     padding-inline: var(--kui-c-px-sm);
