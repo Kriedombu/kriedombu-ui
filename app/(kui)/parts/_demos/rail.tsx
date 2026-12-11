@@ -76,9 +76,10 @@ function SampleCard({ i }: { i: number }) {
           </StatusBadge>
         )}
       </div>
-      <SrGap />
-      <div>{name}</div>
-      <SrGap />
+      <div>
+        <SrGap />
+        {name}
+      </div>
       <div
         style={{
           fontSize: "var(--kui-x)",
@@ -86,9 +87,10 @@ function SampleCard({ i }: { i: number }) {
           color: "var(--muted)",
         }}
       >
+        <SrGap />
         {spec}
+        <SrGap />
       </div>
-      <SrGap />
       <Price value={`${price.toLocaleString("ko-KR")}원`} />
     </a>
   )

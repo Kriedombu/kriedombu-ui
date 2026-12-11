@@ -88,17 +88,36 @@ function findBlanks(PHRASING) {
     return c
   }
   /** 글 줄로 이어지는 이웃인가 — 글 마디 · 글 안 요소(태그) · 인라인으로 그려지는 요소(감춘 글 · 숨긴 것은 빼고) */
-  const joins = (c) => {
+  const PRESS =
+    'a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="link"]'
+  const joins = (c, el) => {
     if (!c) return false
     if (c.nodeType === 3) return true
     if (c.nodeType !== 1 || hidden(c) || c.classList.contains("kui-sr-only"))
       return false
-    return (
-      phrasing.has(c.localName) || inlineDisplay(getComputedStyle(c).display)
+    if (
+      !phrasing.has(c.localName) &&
+      !inlineDisplay(getComputedStyle(c).display)
     )
+      return false
+    // 초점을 받는 것은 NVDA가 제 줄로 읽어 감춘 공백과 이어지지 않는다 — 그 밖의 글이 있어야 이웃(file-button 잘린 이름 ↔ 단추 · 2026-12-11)
+    if (c.matches("img,svg,canvas")) return true
+    const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT)
+    for (let t = walker.nextNode(); t; t = walker.nextNode())
+      if (
+        t.data.trim() &&
+        !t.parentElement.closest(PRESS) &&
+        !hidden(t.parentElement)
+      )
+        return true
+      else if (t.data.trim() && t.parentElement.closest(PRESS)?.contains(el))
+        return true
+    return false
   }
-  for (const el of document.querySelectorAll(".kui-sr-only")) {
+  // .sr-only(Tailwind — 견본 · 앱의 감춘 글)는 빈 것만 본다 — 결정 194 뒤 rail 견본에서 빠져나갔다
+  for (const el of document.querySelectorAll(".kui-sr-only, .sr-only")) {
     if (hidden(el)) continue
+    if (!el.classList.contains("kui-sr-only") && el.textContent.trim()) continue
     // ① 블록 싸개
     //   글 안 요소는 블록이 아니다 — 감춘 글 안 감춘 글(「필수」 span)은 절대 위치라 계산된 display가 block이어도 한 줄로 읽혔다(select)
     const block = [...el.querySelectorAll("*")].find(
@@ -129,7 +148,10 @@ function findBlanks(PHRASING) {
       )
     )
       continue
-    if (joins(near(el, "previousSibling")) || joins(near(el, "nextSibling")))
+    if (
+      joins(near(el, "previousSibling"), el) ||
+      joins(near(el, "nextSibling"), el)
+    )
       continue
     out.push({ kind: "lone", where: where(el) })
   }

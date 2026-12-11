@@ -113,7 +113,6 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
               data-status={x.status}
             >
               <Truncate>{x.name}</Truncate>
-              <SrGap />
               <span className="kui-file-actions">
                 {a.onCancel && (
                   <Button
@@ -175,14 +174,22 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
               {x.status === "error" && x.error ? (
                 <div className="kui-file-meta" data-kind="error">
                   <StatusIcon kind="danger" size={14} />
+                  <SrGap />
                   <span>{x.error}</span>
                 </div>
               ) : x.status === "uploading" ? (
                 <div className="kui-file-meta">
+                  <SrGap />
                   {any ? copy.uploadingAny : copy.uploading(pct)}
                 </div>
               ) : (
-                x.meta && <div className="kui-file-meta">{x.meta}</div>
+                x.meta && (
+                  // 낭독 경계는 글 첫머리에 — 이름 뒤에 두면 잘린 이름(초점 자리)과 단추 사이에서 「빈줄」로 읽힌다(결정 194)
+                  <div className="kui-file-meta">
+                    <SrGap />
+                    {x.meta}
+                  </div>
+                )
               )}
             </li>
           )

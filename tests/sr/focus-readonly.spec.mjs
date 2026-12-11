@@ -5,15 +5,11 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-import { expect } from "@playwright/test"
-
 import { openReady } from "../lib.mjs"
 import { READER, WIN, enterWebContent, test } from "./reader.mjs"
 
 const OUT = path.resolve(`.sr-out/${READER}-probe`)
 mkdirSync(OUT, { recursive: true })
-/** 구획의 역할 말이 이만큼 안에 오지 않으면 「없음」 */
-const NO_ROLE_MS = 5000
 
 const SLUGS = (process.env.FOCUS_PARTS ?? "date-field,time-field,date-range")
   .split(",")
@@ -82,20 +78,14 @@ for (const slug of SLUGS)
       g.steps = []
       for (let n = 0; n < g.segments; n++) {
         await sr.clearSpokenPhraseLog()
-        await sr.press("Tab")
-        await sr.lastSpokenPhrase()
-        // 보통 칸의 첫 Tab은 그룹 이름만 남았다(2026-12-11) — 말이 늦게 오는 것을 놓친 것인지 가르려고 구획의 역할 말까지 5초 기다린다
-        const noRole = await expect
-          .poll(async () => (await sr.spokenPhraseLog()).join(" "), {
-            timeout: NO_ROLE_MS,
-          })
-          .toContain("값조절기")
-          .then(() => false)
-          .catch(() => true)
+        // capture: true — 말이 1초 끊길 때까지 모두 받는다. 기본("initial")은 첫 마디 하나만 받고 뒷말을 버려(guidepup NVDAClient.js),
+        // 보통 칸의 첫 Tab에서 그룹 이름만 남았다(2026-12-11 — 읽기 모드가 바뀌며 말이 둘로 나뉘는 자리인지 이것으로 가른다)
+        await sr.press("Tab", { capture: true })
+        const said = await sr.spokenPhraseLog()
         g.steps.push({
-          said: await sr.spokenPhraseLog(),
-          // 5초 안에 구획의 역할 말(값조절기)이 오지 않음
-          noRole,
+          said,
+          // 구획의 역할 말(값조절기)이 없음
+          noRole: !said.join(" ").includes("값조절기"),
           // 정말 그 칸의 구획에 섰는지
           focus: await page.evaluate(() => {
             const e = document.activeElement
