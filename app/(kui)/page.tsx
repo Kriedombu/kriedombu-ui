@@ -5,6 +5,7 @@ import { StatusBadge, Tag, type StatusTone } from "kriedombu-ui"
 import judgedData from "../../docs/W2-부품판정.json"
 import { SCREENS } from "../(sample)/_sample/registry"
 import { LAYERS } from "./parts/layers"
+import { SrGap } from "./parts/_demos/_sr-gap"
 import { PARTS } from "./parts/registry"
 
 /**
@@ -116,6 +117,7 @@ export default function Page() {
                     >
                       {r.label}
                     </Link>
+                    <SrGap />
                     {r.entry && (
                       <Tag data-entry={r.entry}>앱 공용 · {r.entry}</Tag>
                     )}

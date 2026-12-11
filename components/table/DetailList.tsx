@@ -5,6 +5,7 @@ import { Children, type CSSProperties, type ReactNode } from "react"
 
 import { EmptyValue } from "../text/Num.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { EmptyState } from "../notice/EmptyState.tsx"
 import { TableText } from "./table-text.tsx"
 
@@ -60,7 +61,12 @@ export function DetailRow({
           </span>
           {action && <span className="kui-detail-action">{action}</span>}
         </span>
-        {note && <span className="kui-detail-note">{note}</span>}
+        {note && (
+          <>
+            <SrGap />
+            <span className="kui-detail-note">{note}</span>
+          </>
+        )}
       </dd>
     </div>
   )

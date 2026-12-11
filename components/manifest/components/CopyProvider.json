@@ -41,7 +41,7 @@
     {
       "id": "copy-provider--2",
       "name": "데모 앱 /parts/num",
-      "snippet": "import { CopyProvider, EmptyValue, Num } from \"kriedombu-ui\"\n\n<div>\n  <Num>0</Num>\n  <span>해당 없음</span>\n  <EmptyValue label=\"입금일 없음\" />\n  <CopyProvider copy={{ empty: { value: \"No value\" } }}>\n    <EmptyValue />\n  </CopyProvider>\n</div>"
+      "snippet": "import { CopyProvider, EmptyValue } from \"kriedombu-ui\"\n\n<CopyProvider copy={{ empty: { value: \"No value\" } }}>\n  <EmptyValue />\n</CopyProvider>"
     },
     {
       "id": "copy-provider--3",

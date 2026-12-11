@@ -2,6 +2,7 @@
 import type { ComponentType, ReactNode } from "react"
 
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { StatusIcon } from "./StatusIcon.tsx"
 
 export type IconType = ComponentType<{
@@ -34,7 +35,10 @@ export function StatusBadge({
       ) : Icon === undefined && tone !== "neutral" ? (
         <StatusIcon kind={tone} size={12} narrow />
       ) : null}
+      {/* 글 앞뒤 낭독 경계 — 나란히 선 배지 · 글과 붙어 읽히지 않게(결정 194 「재고 있음신상품」) */}
+      <SrGap />
       <span className="chip__label kui-badge-label">{children}</span>
+      <SrGap />
     </span>
   )
 }
@@ -43,7 +47,9 @@ export function StatusBadge({
 export function Tag({ children, ...rest }: DomProps & { children: ReactNode }) {
   return (
     <span {...domProps(rest, "tag")} className="kui-tag">
+      <SrGap />
       {children}
+      <SrGap />
     </span>
   )
 }

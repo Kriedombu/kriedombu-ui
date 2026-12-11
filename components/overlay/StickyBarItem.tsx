@@ -10,6 +10,7 @@ import { IconButton } from "../button/IconButton.tsx"
 import { useCut } from "../choice/use-cut.ts"
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "./Tooltip.tsx"
 
 /** 제거하기 전 — 막대가 다음 초점을 기억한다. 두 번 누름이면 false */
@@ -118,9 +119,17 @@ export function StickyBarItem({
       className="kui-sticky-item"
     >
       <ItemName name={name} href={href} />
-      {note && <span className="kui-sticky-note">{note}</span>}
+      {note && (
+        <>
+          <SrGap />
+          <span className="kui-sticky-note">{note}</span>
+        </>
+      )}
       {amount !== undefined && (
-        <span className="kui-sticky-amount">{amount}</span>
+        <>
+          <SrGap />
+          <span className="kui-sticky-amount">{amount}</span>
+        </>
       )}
       {(onLess || onMore || quantity !== undefined) && (
         <span className="kui-sticky-nudge">

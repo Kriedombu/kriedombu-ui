@@ -22,6 +22,7 @@ import tokens from "kriedombu-ui/tokens.json"
 
 import { SCREENS } from "../../(sample)/_sample/registry"
 import { LAYERS } from "../parts/layers"
+import { SrGap } from "../parts/_demos/_sr-gap"
 import { PARTS } from "../parts/registry"
 import {
   CRITERIA_REFS,
@@ -395,6 +396,7 @@ export default function GuidePage() {
                   className="h-3 rounded-sm bg-[var(--muted)]"
                   style={{ width: `${(durationMs(r.token) / maxMs) * 40}%` }}
                 />
+                <SrGap />
                 <span className="text-[var(--muted)]">{r.label}</span>
               </li>
             ))}
@@ -412,6 +414,7 @@ export default function GuidePage() {
                 <Curve token={r.token} />
                 <span className="grid">
                   <span>{r.token}</span>
+                  <SrGap />
                   <span className="text-[var(--muted)]">{r.label}</span>
                 </span>
               </li>

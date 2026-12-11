@@ -7,6 +7,7 @@
 // 경로(scripts/lib/paths.mjs): 목차 첫 화면(/) + 견본 화면 대장의 화면 · 틀(상태 전부 · 맨 아래) + 부품 목차의 부품 쪽 · A11Y_PATHS · 인수로 주면 그것만
 //   SCREENS · PARTS로 대장을 좁히고, A11Y_PART=k/n이면 경로를 n몫으로 나눈 k번째만 잰다(한 번에 길 때 — 모든 몫이 0이어야 통과)
 // 낭독 경계(결정 174 A): 장마다 tests/sr-gaps.mjs — NVDA가 붙여 읽는 글 조각(주석 사이 공백 · 이름 안 상자 경계)도 위반으로 센다
+// 이어 읽힘(결정 194): 장마다 tests/sr-joins.mjs — 크롬이 트리에서 뺀 flex · grid 칸의 글이 공백 없이 이웃함(NVDA 「재고 있음신상품」)
 // 빈줄(결정 183 N2): 장마다 tests/sr-blanks.mjs — 감춘 블록 싸개 · 블록 사이 빈 감춘 요소(NVDA 「빈줄」)
 // 읽기 전용 이름(결정 184): 장마다 tests/sr-readonly.mjs — 편집창 · 체크박스 · 스위치 밖 역할의 읽기 전용은 이름에 「읽기 전용」
 // 사용: pnpm build:review 뒤 `pnpm check:a11y`(상태 경로는 검토 빌드에서만 그 상태를 그린다)
@@ -22,6 +23,7 @@ import { a11yPaths, share } from "./lib/paths.mjs"
 import { startServer } from "./lib/server.mjs"
 import { AXE_TAGS as TAGS, axeViolations } from "../tests/axe.mjs"
 import { srGaps } from "../tests/sr-gaps.mjs"
+import { srJoins } from "../tests/sr-joins.mjs"
 import { srBlanks } from "../tests/sr-blanks.mjs"
 import { srReadOnly } from "../tests/sr-readonly.mjs"
 import { appQuiet, openReady, trackApp } from "../tests/lib.mjs"
@@ -111,6 +113,14 @@ async function measure(own, browser, base, [path, width, mode]) {
         count++
         lines.push(
           `✗ ${at} — 낭독 경계(${g.kind === "comment" ? "주석 사이 공백" : "상자 경계"}) ${g.where} 「${g.text}」 — SrGap(components/core/sr-gap.tsx) · 글 마디 하나로`
+        )
+      }
+    // 이어 읽힘(결정 194 — tests/sr-joins.mjs): 한 줄로 붙여 읽는 이웃 글. 폭마다 첫 모드에서만
+    if (mode === MODES[0])
+      for (const j of await srJoins(page)) {
+        count++
+        lines.push(
+          `✗ ${at} — 이어 읽힘 ${j.where} 「${j.text}」 — 조각 사이 SrGap(components/core/sr-gap.tsx) · flex <p>는 role="paragraph"`
         )
       }
     // 읽기 전용 이름(결정 184 — tests/sr-readonly.mjs): NVDA가 말하지 않는 역할의 읽기 전용. 폭마다 첫 모드에서만

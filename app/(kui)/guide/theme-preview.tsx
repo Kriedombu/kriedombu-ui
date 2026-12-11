@@ -12,6 +12,8 @@ import {
   type ThemeMode,
 } from "kriedombu-ui"
 
+import { SrGap } from "../parts/_demos/_sr-gap"
+
 const THEMES = [
   { value: "web", label: "웹" },
   { value: "admin", label: "어드민" },
@@ -100,6 +102,7 @@ export function ThemePreview({
                     />
                     <span className="grid min-w-0">
                       <span className="[overflow-wrap:anywhere]">{r}</span>
+                      <SrGap />
                       <span
                         data-value={r}
                         className="text-[var(--muted)] tabular-nums"

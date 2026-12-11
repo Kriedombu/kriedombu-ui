@@ -3,6 +3,7 @@
 import { CopyProvider, EmptyValue, Num } from "kriedombu-ui"
 
 import { EN60, Section } from "./_section"
+import { SrGap } from "./_sr-gap"
 
 const ROWS = [
   ["사과 박스", "1,111"],
@@ -59,7 +60,9 @@ export default function NumDemo() {
       <Section id="values" title="0 · 뜻 있는 빈 값 · 접근 가능한 이름">
         <div className="demo-row">
           <Num data-testid="zero">0</Num>
+          <SrGap />
           <span data-testid="na">해당 없음</span>
+          <SrGap />
           <EmptyValue data-testid="own" label="입금일 없음" />
           <CopyProvider copy={{ empty: { value: "No value" } }}>
             <EmptyValue data-testid="en" />

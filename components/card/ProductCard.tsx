@@ -21,6 +21,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { withGaps } from "../core/sr-gap.tsx"
 import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 import { Photo } from "../photo/Photo.tsx"
 import { Truncate } from "../text/Truncate.tsx"
@@ -208,7 +209,7 @@ export function ProductCard({
         {/* 배지는 링크 밖(값 구역 · 링크의 설명). 세로 photo는 사진 안 오른쪽 위에 세로로 쌓이고 누름을 받지 않아 눌러도 상품으로 간다(W2 판정 2) ·
             그 밖은 값 다음 줄에 가로로(D10 ①) */}
         <div id={badgeId} className="kui-product-badges">
-          {badges}
+          {withGaps(badges)}
         </div>
         {action}
       </div>

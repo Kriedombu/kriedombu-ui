@@ -1,3 +1,5 @@
+import { Children, Fragment, isValidElement, type ReactNode } from "react"
+
 /**
  * 낭독 경계(결정 174 A) — 보이는 칸 사이에 두는 감춘 빈 요소. 내용은 없고 .kui-sr-only의 ::before · ::after 줄바꿈 없는 공백뿐이다.
  * NVDA + Chromium은 이름을 내용에서 만드는 자리(링크 · 단추 · 제목 · label)와 글 줄에서 블록 · flex · grid 칸의 경계를 띄우지 않고
@@ -7,3 +9,22 @@
  * 다시 생기지 않게: eslint kui-local/sr-gap(칸 사이 공백 마디) · check:a11y 낭독 경계(붙은 글 조각)
  */
 export const SrGap = () => <span className="kui-sr-only" />
+
+const pieces = (node: ReactNode): ReactNode[] =>
+  Children.toArray(node).flatMap((c) =>
+    isValidElement<{ children?: ReactNode }>(c) && c.type === Fragment
+      ? pieces(c.props.children)
+      : [c]
+  )
+
+/** 앱이 넘긴 조각 묶음(배지 자리 등)의 사이마다 낭독 경계 — Fragment 안까지(결정 194) */
+export function withGaps(node: ReactNode): ReactNode {
+  const all = pieces(node)
+  if (all.length < 2) return node
+  return all.map((c, i) => (
+    <Fragment key={i}>
+      {i > 0 && <SrGap />}
+      {c}
+    </Fragment>
+  ))
+}

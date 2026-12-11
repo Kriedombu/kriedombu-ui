@@ -10,6 +10,7 @@ import { RetryButton } from "../button/RetryButton.tsx"
 import { useCopy } from "../copy/copy-context.tsx"
 import type { Copy } from "../copy/ko.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { StatusIcon } from "../status/StatusIcon.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 
@@ -112,6 +113,7 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
               data-status={x.status}
             >
               <Truncate>{x.name}</Truncate>
+              <SrGap />
               <span className="kui-file-actions">
                 {a.onCancel && (
                   <Button

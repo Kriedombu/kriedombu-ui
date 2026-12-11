@@ -3,6 +3,7 @@
 import { Code, Kbd } from "kriedombu-ui"
 
 import { EN60, KO60, Section } from "./_section"
+import { SrGap } from "./_sr-gap"
 
 export default function CodeKbdDemo() {
   return (
@@ -22,7 +23,9 @@ export default function CodeKbdDemo() {
       <Section id="kbd" title="키">
         <div className="demo-row">
           <Kbd data-testid="esc">Esc</Kbd>
+          <SrGap />
           <Kbd data-testid="cmd">⌘ K</Kbd>
+          <SrGap />
           <span data-testid="kbd-line">
             <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>로 복사합니다
           </span>

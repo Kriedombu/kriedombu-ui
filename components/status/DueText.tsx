@@ -1,5 +1,6 @@
 // 74 남은 날 — 글은 앱이 서버 시각 하나로 만든다(화면마다 다르지 않게). 부품은 시계를 보지 않는다
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import type { IconType } from "./StatusBadge.tsx"
 
 export type DueTextProps = DomProps & {
@@ -18,7 +19,9 @@ export function DueText({
   return (
     <span {...domProps(rest, "due-text")} data-tone={tone} className="kui-due">
       {Icon && <Icon size={14} aria-hidden />}
+      <SrGap />
       <span>{text}</span>
+      <SrGap />
     </span>
   )
 }

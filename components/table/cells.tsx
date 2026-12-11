@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { AppLink } from "../behavior/aria-router.tsx"
 import { useCut } from "../choice/use-cut.ts"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "../overlay/Tooltip.tsx"
 import { Truncate } from "../text/Truncate.tsx"
 
@@ -79,12 +80,15 @@ export function CellStack({
     <span {...domProps(rest, "cell-stack")} className="kui-cell-stack">
       <span className="kui-cell-stack-main">{children}</span>
       {sub !== undefined && sub !== null && sub !== "" && (
-        <span
-          className="kui-cell-stack-sub"
-          data-cut={isSubTruncated ? "" : undefined}
-        >
-          {sub}
-        </span>
+        <>
+          <SrGap />
+          <span
+            className="kui-cell-stack-sub"
+            data-cut={isSubTruncated ? "" : undefined}
+          >
+            {sub}
+          </span>
+        </>
       )}
     </span>
   )

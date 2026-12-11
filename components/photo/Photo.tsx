@@ -13,6 +13,7 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
+import { SrGap } from "../core/sr-gap.tsx"
 import { RatioFrame, type PhotoRatio } from "./AspectRatio.tsx"
 import { photoTone } from "./tone.ts"
 import { usePhotoLoad, type PhotoLoad, type PhotoState } from "./use-photo.ts"
@@ -94,7 +95,10 @@ export function PhotoFill({
               <span className="kui-cover-in">
                 <span className="kui-cover-rule" />
                 <span className="kui-cover-title">{cover.title}</span>
-                <span className="kui-cover-sub">{cover.sub}</span>
+                <span className="kui-cover-sub">
+                  {cover.sub && <SrGap />}
+                  {cover.sub}
+                </span>
               </span>
             </span>
           )}

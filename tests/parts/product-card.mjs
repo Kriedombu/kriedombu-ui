@@ -254,7 +254,9 @@ export default [
                   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
                 }
                 return [
-                  ...card.querySelectorAll(".kui-product-badges > *"),
+                  ...card.querySelectorAll(
+                    ".kui-product-badges > :not(.kui-sr-only)"
+                  ),
                 ].map((b) => {
                   const s = getComputedStyle(b)
                   const bg = rgba(s.backgroundColor)
@@ -304,9 +306,11 @@ export default [
                 .querySelector('[data-slot="photo"]')
                 .getBoundingClientRect()
                 .toJSON(),
-              [...e.querySelectorAll(".kui-product-badges > *")].map((b) =>
-                b.getBoundingClientRect().toJSON()
-              ),
+              [
+                ...e.querySelectorAll(
+                  ".kui-product-badges > :not(.kui-sr-only)"
+                ),
+              ].map((b) => b.getBoundingClientRect().toJSON()),
             ])
           t.eq(badges.length, 3, "배지 셋")
           t.near(badges[0].top - photo.top, 8, 0.5, "사진 위에서 8")
@@ -536,7 +540,9 @@ export default [
                   const rad = parseFloat(
                     getComputedStyle(ph).borderTopRightRadius
                   )
-                  const b = R(c.querySelector(".kui-product-badges > *"))
+                  const b = R(
+                    c.querySelector(".kui-product-badges > :not(.kui-sr-only)")
+                  )
                   const cr = R(c)
                   // 배지 오른쪽 위 꼭짓점이 사진 둥근 모서리 원 안(모서리 자리면) — 둥글게 잘린 바깥에 걸리지 않음
                   const dx = pr.right - rad - b.right
@@ -653,7 +659,9 @@ export default [
                 const mr = R(media)
                 const info = R(c.querySelector(".kui-product-info"))
                 const buy = R(c.querySelector(".kui-product-buy"))
-                const badge = R(c.querySelector(".kui-product-badges > *"))
+                const badge = R(
+                  c.querySelector(".kui-product-badges > :not(.kui-sr-only)")
+                )
                 return {
                   media: [mr.left - cr.left, mr.top - cr.top, mr.width],
                   mediaRight: mr.right - cr.left,
@@ -784,7 +792,7 @@ export default [
           // force — 누름을 받지 않는 요소라 행동 검사(「누름을 받는가」)를 건너뛰고 그 자리를 누른다
           await t
             .$("@m-book")
-            .locator(".kui-product-badges > *")
+            .locator(".kui-product-badges > :not(.kui-sr-only)")
             .first()
             .click({ force: true })
           t.eq(await hash(t), "", "값 구역 배지를 눌러도 이동 0")

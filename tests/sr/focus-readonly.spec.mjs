@@ -5,11 +5,15 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
+import { expect } from "@playwright/test"
+
 import { openReady } from "../lib.mjs"
 import { READER, WIN, enterWebContent, test } from "./reader.mjs"
 
 const OUT = path.resolve(`.sr-out/${READER}-probe`)
 mkdirSync(OUT, { recursive: true })
+/** 구획의 역할 말이 이만큼 안에 오지 않으면 「없음」 */
+const NO_ROLE_MS = 5000
 
 const SLUGS = (process.env.FOCUS_PARTS ?? "date-field,time-field,date-range")
   .split(",")
@@ -80,8 +84,18 @@ for (const slug of SLUGS)
         await sr.clearSpokenPhraseLog()
         await sr.press("Tab")
         await sr.lastSpokenPhrase()
+        // 보통 칸의 첫 Tab은 그룹 이름만 남았다(2026-12-11) — 말이 늦게 오는 것을 놓친 것인지 가르려고 구획의 역할 말까지 5초 기다린다
+        const noRole = await expect
+          .poll(async () => (await sr.spokenPhraseLog()).join(" "), {
+            timeout: NO_ROLE_MS,
+          })
+          .toContain("값조절기")
+          .then(() => false)
+          .catch(() => true)
         g.steps.push({
           said: await sr.spokenPhraseLog(),
+          // 5초 안에 구획의 역할 말(값조절기)이 오지 않음
+          noRole,
           // 정말 그 칸의 구획에 섰는지
           focus: await page.evaluate(() => {
             const e = document.activeElement

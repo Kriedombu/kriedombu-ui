@@ -61,6 +61,7 @@ export function FileValue({
       {hasName && isLocked && (
         <span className="kui-file-value-locked">{copy.locked}</span>
       )}
+      <SrGap />
       {showActions && (
         <span className="kui-file-value-actions" data-print-hide="">
           {actions}
