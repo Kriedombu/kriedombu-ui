@@ -4,7 +4,8 @@
 // 맨 HTML에서도 나면 NVDA × Chromium의 동작이라 우리가 고칠 것이 아니고, 나지 않으면 우리 마크업에서 다시 찾는다
 // 꼴 둘: 그대로 · 다시그림(쪽이 뜬 뒤 main의 역할을 바꿔 접근성 트리를 다시 만들게 함)
 // 함께: 틀 견본을 iframe 없이 바로 연 쪽(/frame-demo/site-frame · plain-frame) — 앱에서 쓰는 꼴
-// 돌리기: `pnpm sr:record blank-plain.spec` → .sr-out/<낭독기>-probe/blank-plain[-layout]/<이름>.json · 화면 배치 켬은 BLANK_LAYOUT=1
+// 돌리기: `pnpm sr:record blank-plain.spec` → .sr-out/<낭독기>-probe/blank-plain[-layout]/<이름>.json · 화면 배치 켬은 BLANK_LAYOUT=1 ·
+//   났다 안 났다 하는 자리라 한 번의 0은 근거가 아니다 → BLANK_REPEAT=n(같은 꼴 n번 — 이름 뒤에 --1..n)
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -12,6 +13,10 @@ import { openReady } from "../lib.mjs"
 import { READER, WIN, enterWebContent, test, walk } from "./reader.mjs"
 
 const LAYOUT = process.env.BLANK_LAYOUT === "1"
+const REPEAT = Math.max(1, Number(process.env.BLANK_REPEAT ?? 1))
+const TIMES = Array.from({ length: REPEAT }, (_, i) =>
+  REPEAT > 1 ? `--${i + 1}` : ""
+)
 const OUT = path.resolve(
   `.sr-out/${READER}-probe/blank-plain${LAYOUT ? "-layout" : ""}`
 )
@@ -81,28 +86,33 @@ async function listen(page, sr, browserName, name) {
 
 for (const [name, body] of Object.entries(PAGES))
   for (const variant of ["그대로", "다시그림"])
-    test(`맨 HTML — ${name} · ${variant}`, async ({
-      page,
-      sr,
-      browserName,
-    }) => {
-      await page.route("**/plain-probe", (r) =>
-        r.fulfill({ contentType: "text/html; charset=utf-8", body: html(body) })
-      )
-      // 붙기 전: 스크립트가 없는 맨 HTML이라 붙을 것이 없다
-      await page.goto("/plain-probe")
-      if (variant === "다시그림")
-        await page.evaluate(() => {
-          document.querySelector("main").setAttribute("role", "none")
-          const s = document.createElement("style")
-          s.textContent = "*::before,*::after{content:none!important}"
-          document.head.append(s)
-        })
-      await listen(page, sr, browserName, `${name}--${variant}`)
-    })
+    for (const n of TIMES)
+      test(`맨 HTML — ${name} · ${variant}${n}`, async ({
+        page,
+        sr,
+        browserName,
+      }) => {
+        await page.route("**/plain-probe", (r) =>
+          r.fulfill({
+            contentType: "text/html; charset=utf-8",
+            body: html(body),
+          })
+        )
+        // 붙기 전: 스크립트가 없는 맨 HTML이라 붙을 것이 없다
+        await page.goto("/plain-probe")
+        if (variant === "다시그림")
+          await page.evaluate(() => {
+            document.querySelector("main").setAttribute("role", "none")
+            const s = document.createElement("style")
+            s.textContent = "*::before,*::after{content:none!important}"
+            document.head.append(s)
+          })
+        await listen(page, sr, browserName, `${name}--${variant}${n}`)
+      })
 
 for (const slug of ["site-frame", "plain-frame"])
-  test(`틀 바로 열기 — ${slug}`, async ({ page, sr, browserName }) => {
-    await openReady(page, `/frame-demo/${slug}`)
-    await listen(page, sr, browserName, `frame-${slug}`)
-  })
+  for (const n of TIMES)
+    test(`틀 바로 열기 — ${slug}${n}`, async ({ page, sr, browserName }) => {
+      await openReady(page, `/frame-demo/${slug}`)
+      await listen(page, sr, browserName, `frame-${slug}${n}`)
+    })
