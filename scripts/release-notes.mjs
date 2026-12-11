@@ -14,6 +14,18 @@ import { changelogSections } from "./lib/changelog.mjs"
 const root = path.resolve(import.meta.dirname, "..")
 const REPO = "Kriedombu/kriedombu-ui"
 
+const BLOB = `https://github.com/${REPO}/blob/master/`
+// 상대 링크(./ · 맨 이름)를 절대 주소로(../는 CHANGELOG가 레포 뿌리라 틀린 링크 — 멈춤) · #앵커 · http(s) · mailto는 그대로 · 바꾼 뒤 남은 상대 링크는 멈춤
+const releaseBody = (body) => {
+  const out = body.replace(
+    /\]\((?!https?:|mailto:|#|\.\.\/)(?:\.\/)?([^)\s]+)\)/g,
+    (_, p) => `](${BLOB}${p})`
+  )
+  const left = out.match(/\]\((?!https?:|mailto:|#)[^)]*\)/g)
+  if (left) throw new Error(`릴리스 본문에 상대 링크가 남음: ${left.join(" ")}`)
+  return out
+}
+
 const cmp = (a, b) => {
   const x = a.split(".").map(Number)
   const y = b.split(".").map(Number)
@@ -66,7 +78,9 @@ const cmp = (a, b) => {
       }
       const tag = `v${v}`
       const file = path.join(tmp, `${tag}.md`)
-      fs.writeFileSync(file, `${s.body}\n`)
+      // 릴리스 페이지에서는 상대 링크가 …/releases/tag/ 아래로 풀려 깨진다 → master의 파일 주소로(태그 커밋엔 문서가 없음)
+      const body = releaseBody(s.body)
+      fs.writeFileSync(file, `${body}\n`)
       const latest = `--latest=${v === top}`
       try {
         if (exists(tag)) {
