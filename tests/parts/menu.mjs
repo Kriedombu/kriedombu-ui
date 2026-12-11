@@ -391,6 +391,16 @@ export default [
         await t.wait(400)
         t.ok((await t.page.locator(MENU).count()) <= 1, "판 하나 이하")
       },
+      "트리거 더블클릭 — 판은 열린 채 하나(UC-62-11 · 결정 188)": async (t) => {
+        // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 둘째 누름은 판 바깥 막에 떨어져 삼켜진다
+        await t.openHeld()
+        await hydrated(t, '[data-testid="row"]')
+        await t.dbl(t.$("@row"))
+        await t.page.locator(MENU).waitFor()
+        // 닫히는 판도 움직임이 끝날 때까지 문서에 있다 — 들고 나는 움직임이 다 끝난 뒤 센다
+        await settle(t)
+        t.eq(await t.page.locator(MENU).count(), 1, "열린 채 하나")
+      },
       "로그아웃 실패 — 메뉴는 닫히고 앱이 토스트로(UC-62-12)": async (t) => {
         await t.open()
         await openMenu(t, "account-in")

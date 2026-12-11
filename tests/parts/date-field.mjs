@@ -12,7 +12,7 @@ import {
   spyLive,
 } from "../input-tools.mjs"
 import { axeViolations } from "../axe.mjs"
-import { WAIT_MS } from "../lib.mjs"
+import { WAIT_MS, hydratedPage } from "../lib.mjs"
 import { settle } from "../overlay-lib.mjs"
 
 const segs = (t, id) =>
@@ -603,6 +603,16 @@ export default {
         t.eq(await panel(t).count(), 0, "바깥")
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
+    "UC-17-12 · 결정 188 펼침 단추 더블클릭 — 판은 열린 채 하나": async (t) => {
+      // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 둘째 누름은 판 바깥 막에 떨어져 삼켜진다
+      await t.openHeld()
+      await hydratedPage(t.page)
+      await t.dbl(trigger(t, "cal"))
+      await panel(t).waitFor()
+      // 닫히는 판도 움직임이 끝날 때까지 문서에 있다 — 들고 나는 움직임이 다 끝난 뒤 센다
+      await settle(t)
+      t.eq(await panel(t).count(), 1, "열린 채 하나")
+    },
     "UC-17-13 · 05 20-18 시간대 — 값은 밀리지 않음 · 오늘은 Asia/Seoul · 자정을 넘기면 다시 열 때 바뀜":
       Object.assign(
         async (t) => {

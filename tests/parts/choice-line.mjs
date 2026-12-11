@@ -707,6 +707,15 @@ const filterChips = {
       t.eq(await chips(t, "state"), ["묶음 할인"], "둘 다 풀림")
       t.eq(await t.$("@state-log").textContent(), "stock,box", "한 번씩")
     },
+    "UC-37-09 · 결정 188 더블클릭이면 첫 칩만 — 둘째 누름은 그 자리로 올라온 칩에 닿지 않음":
+      async (t) => {
+        // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭(실제 시간이면 둘째 누름이 500ms를 넘어 둘 다 풀릴 수 있다)
+        await t.openHeld()
+        await hydratedPage(t.page)
+        await t.dbl(t.$(x("state", 0)))
+        t.eq(await chips(t, "state"), ["분류: 박스", "묶음 할인"], "첫 칩만")
+        t.eq(await t.$("@state-log").textContent(), "stock", "한 번")
+      },
     "UC-37-10 0건 · 단위 · total만 · 불러오는 중에는 앞 수 + aria-busy": async (
       t
     ) => {
