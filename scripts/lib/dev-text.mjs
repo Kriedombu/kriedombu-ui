@@ -8,6 +8,7 @@
 //   app/(kui)/parts/_registry/*.ts — title(컴포넌트 목록 제목)
 //   app/(kui)/parts/_demos/*.tsx — <Section>의 title · note
 // 돌려주는 것: { file(레포 기준), start, end(파일 안 글자 자리), text }
+import { DOC_FILES } from "./docs.mjs"
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -44,7 +45,7 @@ const ls = (dir, re) =>
 /** 범위 파일 목록(레포 기준 경로) */
 export function devTextFiles() {
   return [
-    "README.md",
+    ...DOC_FILES,
     `${KUI}/guide/data.ts`,
     ...ls(`${KUI}/guide`, /\.tsx$/),
     `${KUI}/page.tsx`,

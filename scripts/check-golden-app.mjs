@@ -4,7 +4,7 @@
 //  ① 패키지 원본(components/**)에서 useSearchParams를 부르는 파일은 제 Suspense 경계를 둔다(<Suspense) — 훅이라 둘 수 없으면
 //     내보낸 훅의 JSDoc에 Suspense를 적는다(앱이 경계를 둘 자리를 앎). 앱은 경계를 몰라도 된다(원칙 1)
 //  ② 묶음 앱(pkg:app — pnpm pack을 설치한 node_modules)을 빌려 그 옆에 홀로 선 앱(<묶음 앱 자리>-golden)을 만든다:
-//     postcss = README 2절 · 앱 CSS = README 4절 · 뿌리 레이아웃 = README 5절 토막(그대로 감쌈) ·
+//     postcss = docs/getting-started.md 2절 · 앱 CSS = 4절 · 뿌리 레이아웃 = 5절 토막(그대로 감쌈 · 결정 196) ·
 //     셸 틀 레이아웃 = 묶음의 dist/golden/<셸>.tsx · 페이지 = dist/golden/<페이지>.tsx(대장 golden/golden.json의 frame 아래 경로 그룹)
 //     → next build 0이어야 한다. 견본 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 황금 페이지를 옮겨 쓴 첫날 모습)
 //  ④ (D10 ⑥ 둘째 묶음 #7 · 결정 137) 빌드는 묶음 bin의 `hook stop`이 한다 — 앱 check · next build · 빈 포트 next start · 황금 페이지마다 render 위반 0.
@@ -18,6 +18,7 @@
 //  ③ (D10 ⑥ 다시 재기 — 103-02 두 번 받음) 경계 안 부품은 늦게 붙어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
 //     새 주소를 곧바로 그려 경로 효과가 부품의 듣기보다 먼저 온다. next/navigation을 부르며 popstate를 듣는 원본은 효과에서 popstateNow()로
 //     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
+import { setupSection, SETUP_DOC } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
 import {
   copyFileSync,
@@ -82,23 +83,20 @@ for (const f of walk(SRC_ROOT)) {
 }
 
 // ② 홀로 선 앱
-const README = readFileSync(path.join(REPO, "README.md"), "utf8")
-/** README 「### n.」 절의 첫 lang 울타리 */
+/** 설치 문서(docs/getting-started.md) 「## n.」 절의 첫 lang 울타리 */
 function fence(n, lang) {
-  const sec = README.split(new RegExp(`^### ${n}\\. `, "m"))[1]?.split(
-    /^### /m
-  )[0]
+  const sec = setupSection(REPO, n)
   const code = sec?.match(
     new RegExp("```" + lang + "\\n([\\s\\S]*?)\\n```")
   )?.[1]
-  if (!code) throw new Error(`README ${n}절 ${lang} 토막을 읽지 못했다`)
+  if (!code) throw new Error(`${SETUP_DOC} ${n}절 ${lang} 토막을 읽지 못했다`)
   return code
 }
-/** README 5절 토막(import · 상수 · <html> JSX) → 뿌리 레이아웃 파일 — 토막 글은 바꾸지 않고 감싸기만 */
+/** 설치 문서 5절 토막(import · 상수 · <html> JSX) → 뿌리 레이아웃 파일 — 토막 글은 바꾸지 않고 감싸기만 */
 function rootLayout(code) {
   const lines = code.split("\n")
   const at = lines.findIndex((l) => /^<html\b/.test(l))
-  if (at < 0) throw new Error("README 5절 토막에 <html>이 없다")
+  if (at < 0) throw new Error(`${SETUP_DOC} 5절 토막에 <html>이 없다`)
   return [
     'import type { ReactNode } from "react"',
     ...lines.slice(0, at),
@@ -143,7 +141,7 @@ else {
     readFileSync(path.join(PACK_DIR, "package.json"), "utf8")
   )
   const files = {
-    // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(README 15절 꼴 — render.paths만 · 서버는 훅이 스스로 띄움)
+    // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(docs/ai-agents.md 훅 꼴 — render.paths만 · 서버는 훅이 스스로 띄움)
     "package.json":
       JSON.stringify(
         {

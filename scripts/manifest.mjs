@@ -11,7 +11,7 @@
 //     조립 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 자료)
 //     판정 자료 kui-names.json          surface(표면 부품 — 「@surface」를 mustNotContain에)
 //     황금 페이지 golden/golden.json    틀마다 황금 페이지 파일(dist/golden/<slug>.tsx)
-//   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → README 울타리 → 황금 페이지 · 데모 앱 부품 쪽(_demos) · 샘플 화면 · 데모 앱 루트에서
+//   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 쪽(_demos) · 샘플 화면 · 데모 앱 루트에서
 //     그 부품이 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 걷고 · 데모 앱 안쪽 부품이 든 조각은 버림 ·
 //     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 쓰는 법 덧토막(app/(kui)/parts/_usage/examples.ts) 순서로 모아
 //     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
@@ -20,7 +20,7 @@
 // 사용: pnpm manifest(쓰기) · pnpm check:manifest(= node scripts/manifest.mjs --check — 다시 만든 것 = 커밋한 것 · 아래 대조)
 //   대조: 계약 부품마다 매니페스트 · 매니페스트마다 계약 부품 · 토막 셋 · 조립 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 부품 · 무리 · 뼈대 요소 ·
 //     「@templates」를 쓰는 부품 = 틀의 skeleton에 적힌 부품 · 황금 페이지 대장 ↔ golden/*.tsx ↔ 견본 화면 대장 ↔ 경로 지도(app/golden/[slug]) ·
-//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 묶음 자리에 있음 · README가 그 견본을 가리킴
+//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 묶음 자리에 있음 · 패키지 문서가 그 견본을 가리킴
 // 환경: MANIFEST_DIR(쓰는 · 읽는 자리 — 위반 주입 시험용 · 기본 components/manifest)
 import {
   existsSync,
@@ -45,6 +45,7 @@ import {
 import { compileSnippets } from "./lib/compile-snippets.mjs"
 import { lintSnippet } from "./lib/lint-snippets.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
+import { DOC_FILES, readDocs } from "./lib/docs.mjs"
 import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -319,7 +320,7 @@ const LAYERS = layers()
 const S = screens()
 const { USAGE, EXAMPLES } = await load("app/(kui)/parts/usage.ts")
 const GOLD = JSON.parse(readFileSync(GOLDEN, "utf8"))
-const README = read("README.md")
+const README = readDocs(root)
 const comps = Object.keys(C).sort()
 const rowNames = (p) => p.name.split(" · ").map((s) => s.trim())
 const rowOfName = new Map()
@@ -510,11 +511,11 @@ const goldenOf = (name) => {
 }
 
 // ── 토막 후보 ──
-const readmeFences = [...README.matchAll(/```(tsx|ts)\n([\s\S]*?)\n```/g)].map(
-  (m, i) => ({
-    name: `README 토막 ${i + 1}`,
+const readmeFences = DOC_FILES.flatMap((f) =>
+  [...read(f).matchAll(/```(tsx|ts)\n([\s\S]*?)\n```/g)].map((m, i) => ({
+    name: `${f} 토막 ${i + 1}`,
     code: m[2],
-  })
+  }))
 )
 const usesName = (code, n) =>
   new RegExp(`(^|[^\\w.$])${n.replace(/\$/g, "\\$")}\\b`).test(
@@ -828,7 +829,7 @@ if (CHECK) {
   for (const [rel, v] of files) writeFileSync(path.join(OUT, rel), text(v))
 }
 
-// ── 앱 AGENTS.md 샘플 — 경로가 묶음 자리(dist · bin · README)에 있고 README가 가리킨다 ──
+// ── 앱 AGENTS.md 샘플 — 경로가 묶음 자리(dist · bin · 패키지 문서)에 있고 패키지 문서가 가리킨다 ──
 if (!existsSync(AGENTS))
   fail(`앱 AGENTS.md 샘플이 없다 — ${relPath(root, AGENTS)}`)
 else {
@@ -841,7 +842,7 @@ else {
       `앱 AGENTS.md 샘플 — 패키지 경로(node_modules/kriedombu-ui/…)가 ${paths.length}개`
     )
   const shipped = (p) => {
-    if (p === "README.md" || p === "package.json")
+    if (DOC_FILES.includes(p) || p === "package.json")
       return existsSync(path.join(root, p))
     if (p.startsWith("bin/")) return existsSync(path.join(root, p))
     if (p.startsWith("dist/manifest/")) {
@@ -875,7 +876,7 @@ else {
       fail(`앱 AGENTS.md 샘플 — 검사 명령 「${cmd}」가 없다`)
   if (!README.includes("dist/manifest/AGENTS.md"))
     fail(
-      "README.md — 앱 AGENTS.md 샘플(dist/manifest/AGENTS.md)을 가리키지 않는다"
+      "패키지 문서(README · docs/) — 앱 AGENTS.md 샘플(dist/manifest/AGENTS.md)을 가리키지 않는다"
     )
 }
 

@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs"
 
 import { axe } from "../axe.mjs"
 import { layers, parts, screens } from "../../scripts/lib/paths.mjs"
+import { readDocs } from "../../scripts/lib/docs.mjs"
 import {
   CRITERIA_REFS,
   DENSITY_NAMES,
@@ -501,7 +502,9 @@ export default {
         "층별 수"
       )
     },
-    "D4 설치 토막 = 데이터 · 패키지 README와 같은 글": async (t) => {
+    "D4 설치 토막 = 데이터 · 패키지 문서(README · docs/)와 같은 글": async (
+      t
+    ) => {
       await t.open()
       const got = await t.page
         .locator("[data-install]")
@@ -518,11 +521,11 @@ export default {
         INSTALL.map((c) => [c.id, c.code, c.lang, 1]),
         "설치 토막 · 언어 · 복사 단추(121 코드 블록)"
       )
-      const readme = readFileSync("README.md", "utf8")
+      const readme = readDocs(".")
       t.eq(
         INSTALL.filter((c) => !readme.includes(c.code)).map((c) => c.id),
         [],
-        "README에 없는 토막"
+        "패키지 문서에 없는 토막"
       )
     },
     "D10 ④ 템플릿 선택 — 줄 = 데이터(틀 이름 · 황금 페이지 링크 · 견본 화면 링크 · 링크는 견본 화면 대장 경로) · 배치 규칙 절 안":

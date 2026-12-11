@@ -1,4 +1,4 @@
-// 쓰는 법 덧토막(D10 ⑤) — 부품 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 토막 셋(stories)을 쓰는 법 · README · 황금 페이지 · 부품 견본 · 견본 화면에서
+// 쓰는 법 덧토막(D10 ⑤) — 부품 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 토막 셋(stories)을 쓰는 법 · 패키지 문서 · 황금 페이지 · 부품 견본 · 견본 화면에서
 // 다 채우지 못한 부품만 손으로 더한다. 키 = 계약 부품 이름(쓰는 법 줄 하나가 여러 이름을 덮고, 대장 줄이 없는 기반 부품도 있어 slug가 아니라 이름)
 // 검사: pnpm check:usage(이름이 계약 부품 · 토막이 그 이름을 씀 · import가 진입점에서 나감 · 컴파일 — 쓰는 법 코드와 같은 길) · pnpm check:manifest(토막 셋이 찼는가)
 // 글: 부품 견본의 꼴을 따르고(데이터 · 처리기는 토막 밖 이름) · 같은 쪽의 쓰는 법과 겹치지 않는 쓰임을 보인다
