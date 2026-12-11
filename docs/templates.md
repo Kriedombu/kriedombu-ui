@@ -1,0 +1,88 @@
+# Templates
+
+셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다.
+
+페이지 뼈대(`main`, 셸, 헤더, 사이드 내비게이션, `Container`, `PageHead`)는 틀 밖에서 그리지 않습니다. 조립 린트 `no-page-skeleton`이 막습니다.
+
+## Shell frames
+
+| 틀 | 사용할 때 | 쓰지 않을 때 |
+| --- | --- | --- |
+| `SiteFrame` | 웹(사용자가 보는 화면)의 셸입니다. 위 띠 → 헤더(로고, 메뉴, 검색, 도구, 주요 행동, 계정) → 본문 → 푸터(여러 열, 로고 줄, 글 줄) 순서이고, 자리는 데이터로만 받습니다. | 어드민(`AdminFrame`), 메뉴 없는 한 가지 일(`PlainFrame`) |
+| `AdminFrame` | 어드민(관리자가 보는 화면)의 셸입니다. 사이드 내비게이션(로고, 메뉴, 사용자 메뉴) → 상단바 → 본문 순서이고, 좁으면 사이드 내비게이션이 드로어가 됩니다. | 웹(`SiteFrame`) |
+| `PlainFrame` | 메뉴 없이 본문만 놓는 셸입니다(로그인, 알림, 오류 페이지). | 메뉴로 다른 화면에 가야 하는 화면(`SiteFrame`, `AdminFrame`) |
+
+`AdminFrame`이 받는 것:
+
+- `nav`: 사이드 내비게이션 줄. 줄마다 `icon`이 필수입니다.
+- `user.items`: 아래 자리의 사용자 메뉴(묶음 배열 — 링크 `href` 또는 누름 `onPress`)
+- `defaultIsRail`, `isRail`, `onRailChange`: 접힘. 쿠키 저장은 앱이 하고, 서버 레이아웃이 읽어 `defaultIsRail`로 넘깁니다.
+- `current`: 지금 위치. 안 주면 주소로 고릅니다.
+
+## Page frames
+
+| 틀 | 사용할 때 | 쓰지 않을 때 |
+| --- | --- | --- |
+| `ListPage` | 같은 종류의 객체 여럿을 찾고 고릅니다(표, 카드 그리드 + 필터 칸). | 한 객체를 볼 때(`DetailPage`), 목록 옆에서 상세를 함께 볼 때(`ListDetailPage`) |
+| `DetailPage` | 한 객체를 보고 그 객체에 행동합니다(머리, 본문 + 옆칸, 행동 줄). | 값을 입력해 저장할 때(`FormPage`) |
+| `FormPage` | 값을 입력해 저장하거나 주문합니다(두 열, 한 열, 가운데). | 읽기 위주인 객체(`DetailPage`), 셸 밖 한 가지 일(`FocusPage`) |
+| `OverviewPage` | 판 여럿을 한 페이지에 놓습니다(대시보드, 설정, 보고서). | 한 종류의 목록(`ListPage`) |
+| `ListDetailPage` | 목록에서 고른 줄의 상세를 옆 칸에서 봅니다(부모 800 아래는 목록만). | 상세가 길어 페이지를 옮겨야 할 때(`DetailPage`) |
+| `DocumentPage` | 문서 한 장을 앞뒤로 넘기며 봅니다(검토, 미리 보기 — 위 줄에 뒤로, 제목, 앞뒤 이동). | 행동이 많은 객체(`DetailPage`) |
+| `FocusPage` | 셸 밖에서 한 가지 일만 합니다(로그인 — 가운데, 둘로 나눔). | 셸 안의 입력(`FormPage`) |
+
+## Golden pages and sample screens
+
+황금 페이지는 틀마다 하나씩 둔 정답 예입니다. 패키지 파일을 복사해 시작합니다.
+
+| 틀 | 황금 페이지(데모 앱) | 패키지 파일 | 샘플 화면(데모 앱) |
+| --- | --- | --- | --- |
+| `SiteFrame` | `/golden/list-page` | `kriedombu-ui/dist/golden/site-frame.tsx` | `/screens/products`, `/screens/checkout` |
+| `AdminFrame` | `/golden/detail-page` | `kriedombu-ui/dist/golden/admin-frame.tsx` | `/screens/admin`, `/screens/admin/orders` |
+| `PlainFrame` | `/golden/focus-page` | `kriedombu-ui/dist/golden/plain-frame.tsx` | `/screens/login`, `/screens/notice?kind=404` |
+| `ListPage` | `/golden/list-page` | `kriedombu-ui/dist/golden/list-page.tsx` | `/screens/products`, `/screens/admin/orders` |
+| `DetailPage` | `/golden/detail-page` | `kriedombu-ui/dist/golden/detail-page.tsx` | `/screens/products/p0001`, `/screens/admin/orders/OR-3006` |
+| `FormPage` | `/golden/form-page` | `kriedombu-ui/dist/golden/form-page.tsx` | `/screens/checkout`, `/screens/admin/products/new` |
+| `OverviewPage` | `/golden/overview-page` | `kriedombu-ui/dist/golden/overview-page.tsx` | `/screens/admin`, `/screens/admin/settings`, `/screens/admin/reports` |
+| `ListDetailPage` | `/golden/list-detail-page` | `kriedombu-ui/dist/golden/list-detail-page.tsx` | `/screens/admin/applications` |
+| `DocumentPage` | `/golden/document-page` | `kriedombu-ui/dist/golden/document-page.tsx` | `/screens/admin/review/1` |
+| `FocusPage` | `/golden/focus-page` | `kriedombu-ui/dist/golden/focus-page.tsx` | `/screens/login` |
+
+## What frames decide
+
+- 영역 이름은 틀이 닫았습니다. 폭과 간격은 열거형만 받습니다.
+- 영역 순서가 곧 화면 읽기 순서이고 Tab 순서입니다.
+
+### Action placement
+
+행동은 데이터로만 받고, 버튼은 틀이 그립니다. 받는 것은 링크, 누름, 제출, 인쇄, 이름 붙은 메뉴입니다.
+
+- 넘치는 보조 행동은 「더보기」로 접습니다. 넓으면 보조 둘까지 보이고, 부모 너비 480 아래는 모두 접습니다.
+- 아이콘은 컴포넌트로 넘깁니다(`icon: Plus`). 글 앞에 놓이고, 한 줄에서 아이콘이 있는 행동과 없는 행동을 섞지 않습니다.
+
+### Bands and hero
+
+| 하고 싶은 것 | 쓰는 것 |
+| --- | --- |
+| 머리 줄을 화면 폭 띠에 얹기 | `header.band` |
+| 첫 화면 띠(글 + 화면 끝까지 닿는 그림) | `OverviewPage`의 `hero` |
+| 제목 위 짧은 분류 글 | `hero.eyebrow` (글만) |
+
+띠의 바탕, 여백, 글과 그림의 비율, 쌓는 폭은 틀이 정합니다. 앱은 띠를 손으로 그리지 않습니다.
+`hero.text`(설명)는 머리 설명보다 한 단계 큰 흐린 글로, 제목 아래 24에 섭니다.
+
+### Sticky columns
+
+| 하고 싶은 것 | 쓰는 것 |
+| --- | --- |
+| 내릴 때 옆칸이 따라오게 | `DetailPage`, `FormPage`(두 열)의 `asideSticky` |
+| 상세 본문 칸(사진 칸)이 따라오게 | `DetailPage`의 `mainSticky` |
+
+- 옆칸 자리째 따라옵니다. 두 열일 때만, 헤더 아래에서 따라오고, 옆칸이 화면보다 길면 풀립니다.
+- 옆칸 안 판에 `sticky`를 걸지 않습니다.
+- `mainSticky`는 `asideSticky`와 같은 위치, 같은 잣대이고 칸마다 따로 잽니다. 둘 다 켜면 짧은 칸이 따라옵니다.
+
+### Title placement
+
+- **상품 상세처럼 제목이 사진 옆에 설 때:** `DetailPage`의 `headerAt="aside"`. 같은 `header`를 옆칸 맨 위에 그립니다. 한 열이면 사진 → 제목 → 구매 칸 순서이고, 머리 행동은 받지 않습니다.
+- **셸 밖 한 가지 일(`FocusPage`):** 판과 판 안 맨 위 제목, 설명(`header`)을 틀이 그립니다. 로고 줄은 `top`, 실패 알림은 판 밖 위 `notice`입니다. 판 안에 날 `h1`이나 `SectionHead level={1}`을 두지 않습니다.

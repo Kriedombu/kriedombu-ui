@@ -101,7 +101,7 @@
     },
     {
       "id": "panel--2",
-      "name": "README 토막 7",
+      "name": "docs/theming.md 토막 2",
       "snippet": "import { Panel, Scope, useScope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <Panel title=\"안내\">{children}</Panel>\n</Scope>\nconst { density } = useScope()"
     },
     {

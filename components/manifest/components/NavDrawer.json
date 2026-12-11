@@ -93,7 +93,7 @@
   "stories": [
     {
       "id": "nav-drawer--1",
-      "name": "README 토막 4",
+      "name": "docs/composition.md 토막 2",
       "snippet": "import { NavDrawer, NavDrawerRow } from \"kriedombu-ui\"\n\n<NavDrawer items={menu} current={pathname} title=\"자재몰\">\n  <NavDrawerRow href=\"/cart\">장바구니</NavDrawerRow>\n</NavDrawer>"
     },
     {

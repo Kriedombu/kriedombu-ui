@@ -8,23 +8,23 @@
 //     JSX 태그(대문자)는 모두 import됨 · 계약에 있는 이름을 쓰면 import됨 ·
 //     앱 공용 부품(대장 entry)은 그 진입점에서 부름. 한 페이지 설명의 css 토막은 @import "kriedombu-ui/…"가 exports에 있다
 //  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 견본 slug(층도 같음) · 절 id 겹침 없음
-//  ⑥ 패키지 README.md에 한 페이지 설명 ⑥(설치 · 쓰는 법)의 토막이 글자 그대로 있다
-//  ⑦ 코드 블록(121 CodeBlock): 쓰는 법 lang(tsx · ts)이 토막과 맞음 · 한 페이지 설명 lang = README 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
+//  ⑥ 패키지 문서(README.md + docs/ 영어 이름 문서 10 — scripts/lib/docs.mjs · 결정 196)에 한 페이지 설명 ⑥(설치 · 쓰는 법)의 토막이 글자 그대로 있다
+//  ⑦ 코드 블록(121 CodeBlock): 쓰는 법 lang(tsx · ts)이 토막과 맞음 · 한 페이지 설명 lang = 문서 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
 //  ⑧ 한 페이지 설명 7절(정한 기준 · 넓히는 법): 근거 줄(파일:줄)에 근거 낱말이 있음 · 따른 곳 = 원칙 2의 다섯 · 넓히는 법 코드 토막 대조
-//  ⑨ 코드 토막을 컴파일(D5 찾은 것 1 · 2): 쓰는 법 · 한 페이지 설명(js · ts · tsx) · README.md의 ts · tsx · js 울타리 토막을 레포 밖 임시 폴더에 파일로 뽑아
+//  ⑨ 코드 토막을 컴파일(D5 찾은 것 1 · 2): 쓰는 법 · 한 페이지 설명(js · ts · tsx) · 패키지 문서의 ts · tsx · js 울타리 토막을 레포 밖 임시 폴더에 파일로 뽑아
 //     kriedombu-ui 진입점을 레포 원본에 잇고 tsc — 정의 안 한 이름(TS2304 · TS2552 · TS18004 — 토막 밖 데이터 · 상태)만 거르고 나머지 오류는 빨강(속성 · 필수 속성 · 형).
-//     토막이 부르는 바깥 패키지(import · css @import)는 설치 줄(한 페이지 설명 add · README에 같은 글)의 pnpm add에 있다
-//  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): README · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
-//     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 README 「보조 이름」 표에 적는다
-//  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)에 이름이 있다(D8 후속)
+//     토막이 부르는 바깥 패키지(import · css @import)는 설치 줄(한 페이지 설명 add · 문서에 같은 글)의 pnpm add에 있다
+//  ⑩ 내보낸 이름(형 말고 — 부품 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): 패키지 문서 · 한 페이지 설명(data · page) · 쓰는 법 · 부품 목차 대장.
+//     목차의 「Cell*」 꼴은 앞이 같은 이름. 쓰는 법에 없는 도우미는 docs/api.md 「Additional exports」에 적는다
+//  ⑪ 앱 뿌리에 한 번 두는 부품(components의 내보낸 함수 중 JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · docs/getting-started.md 「## 5.」 절)에 이름이 있다(D8 후속)
 //  ⑫ 템플릿 선택(D10 ④ · ⑤): 한 페이지 설명 TEMPLATE_PICK = 내보낸 틀(…Page · …Frame) · 황금 페이지(golden · file) = 황금 페이지 대장 golden/golden.json
-//     (페이지 틀은 /golden/<slug> · 셸 틀은 그 셸을 쓰는 첫 페이지) · 견본 화면(samples) = 견본 화면 대장 경로 · README 「템플릿 선택」 표 줄이 글자 그대로 · 린트 안내가 페이지 틀을 모두 부름
+//     (페이지 틀은 /golden/<slug> · 셸 틀은 그 셸을 쓰는 첫 페이지) · 견본 화면(samples) = 견본 화면 대장 경로 · docs/templates.md 갈래 표에 틀 줄 · 황금 페이지 표 줄(경로 · 파일 · 샘플 화면)이 같은 값 · 린트 안내가 페이지 틀을 모두 부름
 //  ⑭ 코드 토막을 쓰는 앱의 린트 꼴로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 토막 모두(쓰는 법 · 한 페이지 설명 · README · 덧토막)를
 //     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 토막이라 생기는 것(쓰는 곳이 토막 밖인 값 ·
 //     컴포넌트 몸통 없이 적은 훅)과 부품 자기 쪽 쓰는 법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
 //  ⑮ useSearchParams를 부르는 토막은 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
-//  ⑯ 설치 줄의 판 태그(#v<판>)가 package.json version과 같다 — README · 한 페이지 설명(결정 167)
-// 환경: USAGE_FILE · GUIDE_FILE · README_FILE · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
+//  ⑯ 설치 줄의 판 태그(#v<판>)가 package.json version과 같다 — 패키지 문서 · 한 페이지 설명(결정 167) · CHANGELOG 맨 위 판 절도 같다(결정 196)
+// 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 묶음 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 시험용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 쓰는 법 블록 · 한 페이지 설명 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -35,6 +35,7 @@ import { compileSnippets, packageOf } from "./lib/compile-snippets.mjs"
 import { lintSnippets } from "./lib/lint-snippets.mjs"
 import { entries, members, tokenNames } from "./lib/contract-read.mjs"
 import { layers, parts, screens } from "./lib/paths.mjs"
+import { readDocs, setupSection, SETUP_DOC } from "./lib/docs.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
 const USAGE_FILE = process.env.USAGE_FILE ?? "app/(kui)/parts/usage.ts"
@@ -296,18 +297,15 @@ for (const c of guide.INSTALL) {
     }
 }
 
-// ⑥ 패키지 README(묶음에 실림)에 한 페이지 설명 ⑥의 토막이 글자 그대로 — 두 곳이 갈라지지 않게
-const README = readFileSync(
-  path.resolve(root, process.env.README_FILE ?? "README.md"),
-  "utf8"
-)
+// ⑥ 패키지 문서(README + docs/ 10 — 묶음에 실림)에 한 페이지 설명 ⑥의 토막이 글자 그대로 — 두 곳이 갈라지지 않게
+const README = readDocs(root)
 for (const c of guide.INSTALL)
   if (!README.includes(c.code))
     fail(
-      `README.md — 한 페이지 설명 쓰는 법 ${c.id}(${c.title})의 토막이 없다(글자 그대로)`
+      `패키지 문서(README · docs/) — 한 페이지 설명 쓰는 법 ${c.id}(${c.title})의 토막이 없다(글자 그대로)`
     )
 
-// ⑯ 설치 줄의 판 태그(github:…#v<판>) = package.json version — README · 한 페이지 설명 모두(2026-12-09 결정 167:
+// ⑯ 설치 줄의 판 태그(github:…#v<판>) = package.json version — 패키지 문서 · 한 페이지 설명 모두(2026-12-09 결정 167:
 //    README · 가이드가 v0.1.0을 v0.6.1까지 그대로 가르쳤음). 판을 올리는 커밋(changeset version)에서 함께 고치게 한다
 const PKG_VERSION = JSON.parse(
   readFileSync(path.resolve(root, "package.json"), "utf8")
@@ -318,9 +316,11 @@ const pinsOf = (text) =>
   ].map((m) => m[1])
 const readmePins = pinsOf(README)
 if (!readmePins.length)
-  fail("README.md에 설치 줄(kriedombu-ui@github:…#v<판>)이 없다")
+  fail(
+    "패키지 문서(README · docs/)에 설치 줄(kriedombu-ui@github:…#v<판>)이 없다"
+  )
 for (const [where, pins] of [
-  ["README.md", readmePins],
+  ["패키지 문서(README · docs/)", readmePins],
   [
     "한 페이지 설명(app/(kui)/guide/data.ts INSTALL)",
     guide.INSTALL.flatMap((c) => pinsOf(c.code)),
@@ -331,10 +331,21 @@ for (const [where, pins] of [
       fail(
         `${where} 설치 줄의 판 태그 #v${v}가 package.json version ${PKG_VERSION}과 다르다 — #v${PKG_VERSION}로`
       )
+// ⑯ 덧: CHANGELOG.md 맨 위 판 절 = package.json version — Changesets는 판 번호만 올리고 CHANGELOG는 손으로 쓴다(결정 196)
+const topLog = /^## \[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(
+  readFileSync(
+    path.resolve(root, process.env.CHANGELOG_FILE ?? "CHANGELOG.md"),
+    "utf8"
+  )
+)?.[1]
+if (topLog !== PKG_VERSION)
+  fail(
+    `CHANGELOG.md 맨 위 판 절이 ${topLog ?? "(없음)"} — package.json version ${PKG_VERSION}의 절(「## [${PKG_VERSION}](…) — 날짜」)을 맨 위에 쓴다`
+  )
 
 // ⑦ 코드 블록(121 CodeBlock — D4 사용자 말 2026-12-01 「복사 버튼 우측 상단」 · 「어떤 언어인지 좌측 상단」)
 //   쓰는 법의 lang은 tsx(기본) · ts뿐이고, JSX가 없는 토막은 ts · 있는 토막은 tsx — 보이는 언어가 코드와 어긋나지 않는다
-//   한 페이지 설명 ⑥의 lang은 README의 같은 토막 울타리(```lang)와 같다 · 문서 쪽 코드는 모두 CodeBlock(<pre>를 손으로 그리지 않는다)
+//   한 페이지 설명 ⑥의 lang은 패키지 문서의 같은 토막 울타리(```lang)와 같다 · 문서 쪽 코드는 모두 CodeBlock(<pre>를 손으로 그리지 않는다)
 const hasJsx = (code) =>
   /(^|[^\w.])<[A-Za-z]/.test(
     code
@@ -366,7 +377,7 @@ for (const c of guide.INSTALL) {
     )
   if (!README.includes("```" + c.lang + "\n" + c.code + "\n```"))
     fail(
-      `README.md — 한 페이지 설명 쓰는 법 ${c.id}의 울타리 언어가 ${c.lang}이 아니다(\`\`\`${c.lang})`
+      `패키지 문서 — 한 페이지 설명 쓰는 법 ${c.id}의 울타리 언어가 ${c.lang}이 아니다(\`\`\`${c.lang})`
     )
 }
 for (const f of (
@@ -455,7 +466,7 @@ for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {
   fence++
   if (!known.has(m[2]))
     SNIPPETS.push({
-      where: `README.md ${m[1]} 토막 ${fence}`,
+      where: `패키지 문서 ${m[1]} 토막 ${fence}`,
       code: m[2],
       lang: m[1],
     })
@@ -527,10 +538,10 @@ const undocumented = [...KIND]
   .map(([n]) => `${n}(${exported.get(n)})`)
 if (undocumented.length)
   fail(
-    `내보냈는데 문서(README · 한 페이지 설명 · 쓰는 법 · 부품 목차)에 없는 이름 ${undocumented.length} — 쓰는 법이나 README 「보조 이름」 표에: ${undocumented.join(" · ")}`
+    `내보냈는데 문서(README · docs/ · 한 페이지 설명 · 쓰는 법 · 부품 목차)에 없는 이름 ${undocumented.length} — 쓰는 법이나 docs/api.md 「Additional exports」에: ${undocumented.join(" · ")}`
   )
 
-// ⑪ 앱 뿌리에 한 번 두는 부품(JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · README 「### 5.」 절)의 토막이나 풀이에 이름이 있다
+// ⑪ 앱 뿌리에 한 번 두는 부품(JSDoc @root)은 뿌리 레이아웃 절(한 페이지 설명 root · docs/getting-started.md 「## 5.」 절)의 토막이나 풀이에 이름이 있다
 //    (D8 후속 — admin-web 보고 「README 5절에 LeaveGuard를 앱 뿌리에 한 번 두라는 자리가 없습니다. 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다」.
 //    원인 꼴: 훅이 기대는 뿌리 부품이 설치 안내에 없어 앱이 빠뜨리면 조용히 아무 일도 없음 — LeaveGuard · NavProgress가 같은 꼴)
 const ROOT_PARTS = []
@@ -562,10 +573,10 @@ const ROOT_PARTS = []
   }
 }
 const rootSection = guide.INSTALL.find((c) => c.id === "root")
-const readmeRoot = README.match(/\n### 5\.[\s\S]*?(?=\n### 6\.)/)?.[0] ?? ""
+const readmeRoot = process.env.DOCS_FILE ? README : setupSection(root, 5)
 if (!ROOT_PARTS.length) fail("뿌리 부품(@root)을 하나도 찾지 못했다")
 if (!rootSection) fail("한 페이지 설명에 뿌리 레이아웃 절(id root)이 없다")
-if (!readmeRoot) fail("README.md에 「### 5.」 절이 없다")
+if (!readmeRoot) fail(`${SETUP_DOC}에 「## 5.」 절이 없다`)
 const named = (text, n) => new RegExp(`(^|[^\\w$])${n}(?![\\w$])`).test(text)
 for (const n of ROOT_PARTS) {
   if (
@@ -576,11 +587,11 @@ for (const n of ROOT_PARTS) {
       `뿌리 부품 ${n}(@root)이 한 페이지 설명 뿌리 레이아웃 절(root)의 토막 · 풀이에 없다 — 앱이 빠뜨리면 조용히 아무 일도 없다`
     )
   if (readmeRoot && !named(readmeRoot, n))
-    fail(`뿌리 부품 ${n}(@root)이 README.md 「### 5.」 절에 없다`)
+    fail(`뿌리 부품 ${n}(@root)이 ${SETUP_DOC} 「## 5.」 절에 없다`)
 }
 
 // ⑫ 템플릿 선택(D10 ④): 한 페이지 설명 TEMPLATE_PICK의 이름 = components/templates의 내보낸 틀(…Page · …Frame — 하위 부품 빼고) ·
-//    황금 페이지는 견본 화면 대장 경로 · README.md 「템플릿 선택」 표에 줄이 글자 그대로 · 조립 린트 안내(TEMPLATE_GUIDE)가 페이지 틀을 모두 부름
+//    황금 페이지는 견본 화면 대장 경로 · docs/templates.md 갈래 표 · 황금 페이지 표 줄(결정 196 — 글은 다시 써도 사실은 같게) · 조립 린트 안내(TEMPLATE_GUIDE)가 페이지 틀을 모두 부름
 const TEMPLATES_INDEX = path.resolve(
   root,
   process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
@@ -630,8 +641,16 @@ const goldenOf = (name) => {
     }
   return null
 }
-const guideFix = (r) =>
-  `| \`${r.name}\` | ${r.kind} | ${r.when} | ${r.not} | \`${r.golden}\` · \`kriedombu-ui/${r.file}\` | ${(r.samples ?? []).map((p) => "`" + p + "`").join(" · ")} |`
+// 템플릿 문서(docs/templates.md — 결정 196)는 글을 사람에게 맞춰 다시 쓴다. 갈라지면 안 되는 사실만 줄마다 대조한다:
+//   ① 갈래 표(셸 틀 「## Shell frames」 · 페이지 틀 「## Page frames」)에 그 틀 줄이 있다
+//   ② 황금 페이지 표 줄 = 황금 페이지 경로 · 패키지 파일 · 샘플 화면(한 페이지 설명과 같은 값 · 같은 순서)
+const TPL_DOC = process.env.DOCS_FILE
+  ? README
+  : readFileSync(path.resolve(root, "docs/templates.md"), "utf8")
+const tplTable = (head) =>
+  TPL_DOC.split(new RegExp(`^## ${head}$`, "m"))[1]?.split(/^## /m)[0] ?? ""
+const goldenRow = (r) =>
+  `| \`${r.name}\` | \`${r.golden}\` | \`kriedombu-ui/${r.file}\` | ${(r.samples ?? []).map((p) => "`" + p + "`").join(", ")} |`
 for (const r of pick) {
   const want = goldenOf(r.name)
   if (!want)
@@ -650,14 +669,19 @@ for (const r of pick) {
       fail(
         `템플릿 선택 ${r.name}의 견본 화면 ${p}가 견본 화면 대장(app/(sample)/_sample/registry.ts) 경로가 아니다`
       )
-  if (!README.includes(guideFix(r)))
+  const kindHead = r.kind === "셸" ? "Shell frames" : "Page frames"
+  if (!new RegExp(`^\\| \`${r.name}\` \\|`, "m").test(tplTable(kindHead)))
     fail(
-      `README.md 「템플릿 선택」 표에 ${r.name} 줄이 한 페이지 설명과 글자 그대로 같지 않다`
+      `docs/templates.md 「${kindHead}」 표에 ${r.name} 줄이 없다(한 페이지 설명 갈래 ${r.kind})`
+    )
+  if (!TPL_DOC.includes(goldenRow(r)))
+    fail(
+      `docs/templates.md 황금 페이지 표의 ${r.name} 줄이 한 페이지 설명(황금 페이지 · 파일 · 샘플 화면)과 다르다 — 이 줄로: ${goldenRow(r)}`
     )
 }
-if (!README.includes(guide.TEMPLATE_PICK_NOTE ?? "\u0000"))
+if (!/no-page-skeleton/.test(TPL_DOC))
   fail(
-    "README.md 「템플릿 선택」에 한 페이지 설명의 풀이(TEMPLATE_PICK_NOTE)가 없다"
+    "docs/templates.md에 틀 밖 뼈대를 막는 린트(no-page-skeleton) 안내가 없다"
   )
 const tplGuide =
   readFileSync(ASSEMBLY_FILE, "utf8").match(

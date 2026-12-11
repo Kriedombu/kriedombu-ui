@@ -192,7 +192,7 @@ export const LAYOUT_RULES: readonly { title: string; text: string }[] = [
 /** ⑤ 템플릿 선택(D10 ④ — 원칙 1 「배치 셋」) — 셸 틀 셋 · 페이지 틀 일곱.
  *  golden · file: 황금 페이지(D10 ⑤ — 틀마다 실제 내용을 넣은 한 장 · 패키지에 실린 파일 dist/golden/<slug>.tsx · 데모 앱 주소 /golden/<slug>) — golden/golden.json과 같다(check:usage ⑫)
  *  samples: 그 틀로 조립한 견본 화면(견본 화면 대장 경로)
- *  같은 줄이 패키지 README.md 「템플릿 선택」 표에 글자 그대로 있다 · 이름은 components/templates의 내보낸 틀과 같다(check:usage ⑫) */
+ *  같은 틀 이름 · 황금 페이지 · 파일 · 샘플 화면이 패키지 docs/templates.md 표에 같은 값으로 있다 · 이름은 components/templates의 내보낸 틀과 같다(check:usage ⑫) */
 export const TEMPLATE_PICK_NOTE =
   '페이지 뼈대(main · 셸 · 헤더 · 사이드 내비게이션 · Container · PageHead)는 틀 밖에서 그리지 않습니다(조립 린트 no-page-skeleton). 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다. 영역 이름은 틀이 닫았고 폭 · 간격은 열거형만, 행동 자리는 데이터(링크 · 누름 · 제출 · 인쇄 · 이름 붙은 메뉴)만 받습니다 — 틀이 버튼을 그리고, 넘치는 보조 행동은 「더보기」로 접습니다(넓으면 보조 둘까지 보이고 · 부모 너비 480 아래는 모두). 아이콘은 컴포넌트(`icon: Plus` — 글 앞 · 한 줄에서 섞지 않음)로 넘깁니다. 머리 줄을 화면 폭 띠에 얹으려면 `header.band`, 첫 화면 띠(글 + 화면 끝까지 닿는 그림)는 `OverviewPage`의 `hero`입니다 — 띠 바탕 · 여백 · 글 : 그림 비율 · 쌓는 폭은 틀이 정하고, 앱은 띠를 손으로 그리지 않습니다. 제목 위 짧은 분류 글은 `hero.eyebrow`(글만 — 제목 밖 위 흐린 작은 글)이고, 설명(`hero.text`)은 머리 설명보다 한 단계 큰 흐린 글로 제목 아래 24에 섭니다. 내릴 때 옆칸이 따라오게 하려면 `DetailPage` · `FormPage`(두 열)의 `asideSticky`입니다 — 옆칸 자리째 따라오고(두 열일 때만 · 헤더 아래 · 옆칸이 화면보다 길면 풀림), 옆칸 안 판에 sticky를 걸지 않습니다. 상세 본문 칸(사진 칸)은 `mainSticky`로 따로 켭니다 — 같은 위치 · 같은 잣대이고 칸마다 따로 재서, 둘 다 켜면 짧은 칸이 따라옵니다. 상품 상세처럼 제목이 사진 옆(옆칸 맨 위)이면 `DetailPage`의 `headerAt="aside"`입니다 — 같은 `header`를 옆칸 맨 위에 그리고(한 열이면 사진 → 제목 → 구매 칸), 머리 행동은 받지 않습니다. 셸 밖 한 가지 일(`FocusPage`)은 판과 판 안 맨 위 제목 · 설명(`header`)을 틀이 그립니다 — 로고 줄은 `top`, 실패 알림은 판 밖 위 `notice`이고 판 안에 날 h1 · `SectionHead level={1}`을 두지 않습니다. 영역 순서가 곧 화면 읽기 · Tab 순서입니다.'
 export const TEMPLATE_PICK: readonly {
@@ -301,12 +301,12 @@ export const TEMPLATE_PICK: readonly {
 ]
 
 /** ⑥ 설치 · 쓰는 법 — 코드 토막(lang: 보이는 언어 · kind: js는 import를 계약과 대조 · css는 @import 자리를 exports와 대조 · sh · text는 대조 없음).
- *  D6 설치 시험(빈 Next 앱에 묶음을 설치해 빌드 0)에서 찾은 빈 곳 아홉을 담는다. 같은 토막이 패키지 README.md에도 있어야 한다(check:usage) */
+ *  D6 설치 시험(빈 Next 앱에 묶음을 설치해 빌드 0)에서 찾은 빈 곳 아홉을 담는다. 같은 토막이 패키지 문서(README · docs/)에도 있어야 한다(check:usage) */
 export const INSTALL: readonly {
   id: string
   title: string
   kind: "js" | "css" | "sh" | "text"
-  /** 코드 블록(121) 왼쪽 위 언어 — README의 같은 토막 울타리(세 역따옴표 + 언어)와 같다(check:usage) */
+  /** 코드 블록(121) 왼쪽 위 언어 — 패키지 문서의 같은 토막 울타리(세 역따옴표 + 언어)와 같다(check:usage) */
   lang: "bash" | "js" | "yaml" | "css" | "tsx" | "json"
   note?: string
   code: string
