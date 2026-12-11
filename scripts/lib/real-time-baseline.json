@@ -99,11 +99,8 @@
     "tests/screens/screen-6.mjs": 1
   },
   "판정표": [
-    "button-link/동1",
-    "button-link/시1",
     "toggle-button/동1",
     "print-button/동1",
-    "back-to-top/동1",
     "theme-toggle/동1",
     "checkbox/동1",
     "select/동1",
@@ -113,15 +110,12 @@
     "search-field/동1",
     "password-field/동1",
     "data-table/동1",
-    "stats-toolbar/동1",
     "link-card/동1",
     "page-vars/동1",
     "drawer/동1",
     "bottom-sheet/동1",
-    "sticky-bar/동1",
     "menu/동1",
     "tooltip/동1",
-    "alert/동1",
     "error-summary/동1",
     "progress/동1",
     "breadcrumb/동1",
@@ -135,7 +129,6 @@
     "list-query/동1",
     "refocus/가1",
     "attempt-key/동2",
-    "attempt-key/동3",
-    "file-value/동1"
+    "attempt-key/동3"
   ]
 }

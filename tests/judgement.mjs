@@ -5,7 +5,7 @@
 //   시각: ISO — 열기 전에 브라우저 시계를 그 시각으로 심고 연 뒤 멈춘다(page.clock — 멈춰열기면 열기 전에 멈춤) · 고정시각: ISO — Date만 그 시각(setFixedTime)
 //   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 줄에서 거르는 알려진 브라우저 경고(정규식)
 //   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
-//   하기: [{ 누름 | 고름 | 두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 막대쥠 | 막대(ms) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
+//   하기: [{ 누름 | 고름 | 두번 | 한번에두번 | 연타(번) | 채움(값) | 침(글) | 글쇠(곳) | 초점 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 막대쥠 | 막대(ms) | 폭 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
 //   막대쥠: 알림(토스트) 남은 시간 막대를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 막대를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
 //   움직임쥠: 곳 — 그 요소(와 안)의 CSS 움직임을 걸리는 그 자리에서 멈춰 둔다(속성 · 자식이 바뀔 때마다 — 누르기 전에) · 움직임놓음: 곳 — 멈춰 둔 것을 다시 돌린다.
 //     CSS 움직임의 끝(animationiteration 같은 사건)을 기다리는 부품을 쥔 시계(시각)로 잴 때 — 움직임은 page.clock 밖이라 실제 시간에 끝난다(움직임 붙잡기)
@@ -201,14 +201,29 @@ async function act(t, step) {
     await hydrated(el)
     return el
   }
-  if ("누름" in step) return (await ready(step.누름)).click()
+  // 누름 · 올림 · 초점 — 화면 밖이면 먼저 굴리고 그 스크롤이 끝난 뒤에. Playwright는 누르기 직전에 굴리는데 그 스크롤 사건은 누른 뒤의 그림 틀에 온다 —
+  //   판 · 풍선은 트리거 둘레가 스크롤되면 닫히므로(react-aria useCloseOnScroll) 열린 지 0.16초 만에 사라진다. 빠른 기계는 닫히기 전에 읽어
+  //   초록이었다(combo-box/가2 2026-12-12 · 주입 SLOWMO=500 옛 꼴 늘 빨강)
+  const inView = async (s) => {
+    const el = await ready(s)
+    await el.scrollIntoViewIfNeeded()
+    await t.scrolledTo(null)
+    return el
+  }
+  if ("누름" in step) return (await inView(step.누름)).click()
   // 숨은 라디오 · 체크 — 라벨 너머의 입력을 고른다
   if ("고름" in step) return (await ready(step.고름)).check({ force: true })
   if ("뒤로" in step) return page.goBack({ waitUntil: "commit" })
   if ("앞으로" in step) return page.goForward({ waitUntil: "commit" })
   if ("요청0" in step) return (t.rsc.length = 0)
   // 빠르게 두 번 — 둘째 누름은 요소의 지금 자리로(tests/lib.mjs pressTwice — 첫 누름이 건 움직임에 옆 것을 누르지 않게)
-  if ("두번" in step) return pressTwice(page, await ready(step.두번))
+  if ("두번" in step) return pressTwice(page, await inView(step.두번))
+  // 한 일감에서 두 번 — 첫 누름이 과녁을 치우는 것(맨 위로 — 10). 실제 누름 둘이면 부하에서 둘째가 사라진 단추 아래에 닿는다
+  if ("한번에두번" in step)
+    return (await inView(step.한번에두번)).evaluate((el) => {
+      el.click()
+      el.click()
+    })
   if ("내림" in step)
     return page.evaluate(
       (v) =>
@@ -220,10 +235,8 @@ async function act(t, step) {
     )
   if ("연타" in step) {
     // 앞의 누름이 처리되기 전에 — 기다리지 않고 잇달아 보낸다
-    const el = await ready(step.연타)
-    await el.scrollIntoViewIfNeeded()
     // 스크롤 · 머리글(80)이 멈추고 그 요소가 움직이지 않을 때의 자리 — 움직이는 중의 좌표를 누르면 옆을 누른다
-    await t.scrolledTo(null)
+    const el = await inView(step.연타)
     const box = await t.box(el)
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
     for (let i = 0; i < step.번; i++) await page.mouse.click(x, y)
@@ -238,8 +251,8 @@ async function act(t, step) {
       ? (await ready(step.곳)).press(step.글쇠)
       : page.keyboard.press(step.글쇠)
   }
-  if ("초점" in step) return (await ready(step.초점)).focus()
-  if ("올림" in step) return (await ready(step.올림)).hover()
+  if ("초점" in step) return (await inView(step.초점)).focus()
+  if ("올림" in step) return (await inView(step.올림)).hover()
   if ("창값" in step)
     return page.evaluate((o) => Object.assign(window, o), step.창값)
   if ("멈춤" in step) return page.clock.pauseAt(new Date(step.멈춤))
@@ -409,14 +422,16 @@ export function checkShape(table, parts, cover = parts) {
     if (r.시험 && !r.시험.보기?.length) errors.push(`${where} — 보기 없음`)
     // 같은 곳을 따로 여러 번 누르는 동시 요청 줄 — 누름 사이의 실제 시간은 부하에 따라 늘어난다(2026-12-03 attempt-key/동1:
     // 가짜 서버 300ms 안에 둘째 누름이 들어가야 했는데 firefox 묶음 부하에서 늦어 새 키 [2,2]). 첫 누름이 연 창(응답 · 타이머) 안에
+    // 빠르게 두 번 · 연타도 같다(2026-12-12 button-link/동1: 0.5초 막음이 부하에서 풀려 둘째 누름이 다시 받음 — 주입 DOUBLE_GAP=1500 · SLOWMO=500).
     // 둘째가 들어가야 하면 시계를 심고(시각) 「시계」로 옮기거나 창값 · 막대쥠으로 잡는다. 결과가 누름 사이 시간과 무관하면 「시계무관: 까닭」
     if (r.시험 && r.갈래 === "동시 요청" && !r.시험.시각 && !r.시험.시계무관) {
       const steps = r.시험.하기 ?? []
       const presses = steps.filter((s) => "누름" in s).map((s) => s.누름)
       const held = steps.some((s) => "창값" in s || "막대쥠" in s)
-      if (!held && presses.some((p, i) => presses.indexOf(p) !== i))
+      const quick = steps.some((s) => "두번" in s || "연타" in s)
+      if (!held && (quick || presses.some((p, i) => presses.indexOf(p) !== i)))
         errors.push(
-          `${where} — 같은 곳을 따로 여러 번 누르는 동시 요청 줄: 시계를 심거나(시각 + 하기 「시계」) 창값 · 막대쥠으로 잡거나, 시간과 무관하면 「시계무관: 까닭」`
+          `${where} — 같은 곳을 여러 번 누르는 동시 요청 줄: 시계를 심거나(시각 + 하기 「시계」) 창값 · 막대쥠으로 잡거나, 시간과 무관하면 「시계무관: 까닭」`
         )
     }
   }
