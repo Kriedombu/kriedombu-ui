@@ -2,7 +2,7 @@
 
 버전 번호는 주.부.수를 따릅니다. 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
-## [0.7.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.7.0) — 2026-12-12
+## [0.7.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.7.0) — 2026-12-12
 
 화면 낭독기(NVDA 2026.3.2 · VoiceOver)로 컴포넌트를 들어 보고 나온 고칠 것을 고쳤습니다. 그림이 바뀌는 곳은 읽기 전용 `ComboBox`와 주소 검색 칸 설명 글뿐입니다. 호환되지 않는 변경이 있습니다 — `Panel`의 기본 뿌리가 `section`에서 `div`로 바뀌고, `ComboBox`가 초점만으로 열리지 않습니다. 아래 「Migration」을 따릅니다.
 
@@ -69,7 +69,7 @@
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.1...v0.7.0
 
-## [0.6.1](https://github.com/Kriedombu/kriedombu-ui/tree/v0.6.1) — 2026-12-09
+## [0.6.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.6.1) — 2026-12-09
 
 `DataTable`의 좁은 폭 리스트 꼴에서 긴 셀 글이 칸 밖으로 넘치던 것을 고쳤습니다. 속성 이름은 바뀌지 않았습니다.
 
@@ -82,7 +82,7 @@
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.0...v0.6.1
 
-## [0.6.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.6.0) — 2026-12-08
+## [0.6.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.6.0) — 2026-12-08
 
 페이지 틀이 그리는 자리가 늘었습니다(`FocusPage header`, `DetailPage headerAt` · `mainSticky`, 히어로 `eyebrow`). 배치 컴포넌트에 줄 카드 격자와 시작 방향 옆칸이 생겼고, 차트 축용 짧은 날짜 글이 추가됐습니다. 호환되지 않는 변경은 없습니다. 다만 조립 린트와 렌더 검사가 더 많은 꼴을 잡으므로 앱에서 새 빨강이 날 수 있습니다.
 
@@ -209,7 +209,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.1...v0.6.0
 
-## [0.5.1](https://github.com/Kriedombu/kriedombu-ui/tree/v0.5.1) — 2026-12-08
+## [0.5.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.5.1) — 2026-12-08
 
 렌더 검사와 조립 린트가 놓치던 꼴을 더 잡고, `TextLink` · `Photo` · `LinkCard`의 결함 셋을 고쳤습니다. 컴포넌트 고침은 앱에서 고칠 것 없음. 검사가 늘어 앱에서 새 빨강이 날 수 있습니다.
 
@@ -234,7 +234,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.0...v0.5.1
 
-## [0.5.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.5.0) — 2026-12-07
+## [0.5.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.5.0) — 2026-12-07
 
 셸 틀(`SiteFrame` · `AdminFrame`)과 페이지 틀이 헤더 검색 · 계정 메뉴 · 히어로 · 띠 · 따라오는 옆칸 같은 자리를 데이터로 받습니다. 앱이 `kui-allow`로 손수 그리던 자리를 틀로 옮길 수 있습니다. 호환되지 않는 변경이 하나 있습니다 — `SummaryPanel`의 `isSticky`를 제거했으니 `asideSticky`로 옮깁니다. 조립 린트 규칙이 아홉에서 열넷으로 늘어 앱에서 새 빨강이 날 수 있습니다.
 
@@ -364,7 +364,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.1...v0.5.0
 
-## [0.4.1](https://github.com/Kriedombu/kriedombu-ui/tree/v0.4.1) — 2026-12-07
+## [0.4.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.4.1) — 2026-12-07
 
 Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에서도 돌고, `hook stop`이 띄우는 빌드에 환경 변수를 넘길 수 있습니다. API는 더하기만 했고 앱에서 고칠 것 없음.
 
@@ -387,7 +387,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.0...v0.4.1
 
-## [0.4.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.4.0) — 2026-12-07
+## [0.4.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.4.0) — 2026-12-07
 
 상위 화면 이동을 `header.parentLink` 하나로 모았고, 렌더 검사가 로그인 뒤 화면을 잴 수 있으며, `StatusTabs`에 한 줄 꼴이 생겼습니다. `header.back` · `PageHead back`은 제거 예정(deprecated)이니 `parentLink`로 옮깁니다. `StatusTabs` · `DocumentPage` 뒤로 버튼의 모양이 바뀌어, 그림 비교 기준을 둔 앱은 다시 찍습니다.
 
@@ -434,7 +434,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.3.0...v0.4.0
 
-## [0.3.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.3.0) — 2026-12-05
+## [0.3.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.3.0) — 2026-12-05
 
 템플릿 층(셸 틀 셋 · 페이지 틀 일곱)과 앱으로 내보내는 조립 검사(ESLint 규칙 · 렌더 검사 · 명령 · Claude Code 훅), 에이전트용 매니페스트 · 황금 페이지가 생겼습니다. 앱이 할 일이 셋 있습니다. `kriedombu-ui/next`를 쓰면 Next를 16.5.0으로 올리고, 페이지 뼈대를 직접 그렸다면 새 린트 `no-page-skeleton`의 빨강을 틀로 옮기며, `Alert` 밖에 따로 둔 `AlertActions` · `AlertList`에는 배치 컴포넌트 gap으로 위 간격을 줍니다.
 
@@ -512,7 +512,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.1...v0.3.0
 
-## [0.1.2](https://github.com/Kriedombu/kriedombu-ui/tree/v0.1.2) — 2026-12-03
+## [0.1.2](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.1.2) — 2026-12-03
 
 0.1 줄 유지 버전입니다. 0.2.1과 같은 고침 — 서버와 브라우저의 ICU 버전이 달라 날짜 · 시각 입력 칸의 첫 그림이 깨지던 것 — 을 0.1 줄에 옮겼습니다. 겉모양과 API는 그대로이고 앱에서 고칠 것 없음. 테스트한 Node는 26.13.1입니다.
 
@@ -527,7 +527,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.1.2
 
-## [0.2.1](https://github.com/Kriedombu/kriedombu-ui/tree/v0.2.1) — 2026-12-03
+## [0.2.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.2.1) — 2026-12-03
 
 서버와 브라우저의 ICU 버전이 달라 날짜 · 시각 입력 칸의 첫 그림이 깨지던 것을 고쳤습니다. 겉모양과 API는 그대로이고 앱에서 고칠 것 없음. 테스트한 Node는 26.13.1입니다.
 
@@ -542,7 +542,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.0...v0.2.1
 
-## [0.2.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.2.0) — 2026-12-02
+## [0.2.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.2.0) — 2026-12-02
 
 `Photo`에 비율 넷과 자리표시 둘이, `LinkCard` · `ProductCard`에 그림 자리 · 위 글 · 가로 꼴이, `Rail`에 항목 너비와 앞뒤 화살표가, `Drawer`에 위에서 여는 자리가 생겼습니다. 기존 값과 기본 모양은 그대로이고 앱에서 고칠 것 없음.
 
@@ -569,7 +569,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.2.0
 
-## [0.1.1](https://github.com/Kriedombu/kriedombu-ui/tree/v0.1.1) — 2026-12-02
+## [0.1.1](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.1.1) — 2026-12-02
 
 첫 버전 뒤에 찾은 결함을 고쳤습니다. `LeaveGuard`의 `navigate`가 선택 속성이 되어, NextRouter 안이라면 루트 레이아웃에 `<LeaveGuard />` 하나만 두면 됩니다. 나머지는 앱에서 고칠 것 없음.
 
@@ -588,7 +588,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 **전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.0...v0.1.1
 
-## [0.1.0](https://github.com/Kriedombu/kriedombu-ui/tree/v0.1.0) — 2026-12-01
+## [0.1.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.1.0) — 2026-12-01
 
 웹(사용자가 보는 화면)과 어드민(관리자가 보는 화면)이 같이 쓰는 디자인 시스템 패키지의 첫 버전입니다. 컴포넌트 · 토큰 · 프리셋 테마 둘 · 진입점 다섯 · 명령 둘을 담았습니다.
 

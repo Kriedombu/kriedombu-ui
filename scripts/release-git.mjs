@@ -7,7 +7,7 @@
 //
 // 순서: 판 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version`(판 번호만 — CHANGELOG는 쓰지 않음 · 결정 196) →
 //   CHANGELOG.md 맨 위에 「## [<판>](…/tree/v<판>) — 날짜」 절을 손으로(소비한 changeset 글을 Breaking · Features · Fixes · Migration 꼴로) →
-//   `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`
+//   `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`(태그 뒤 GitHub 릴리스까지 — scripts/release-notes.mjs)
 // 지키는 것: 작업 트리 깨끗 · master 또는 유지 줄기 · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
 // 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 앞 판 줄에 고침만 내는 흔한 꼴(semantic-release 「Workflow configuration」의
 // maintenance branch `N.N.x` — 그 줄기는 범위 안 판만 낸다 · Node.js `v20.x` 줄). package.json 판의 major.minor가 줄기 이름과 같을 때만
@@ -143,6 +143,14 @@ try {
     console.log(
       `올림 — origin release · ${tag}. 앱: pnpm add github:Kriedombu/${pkg.name}#${tag}`
     )
+    // GitHub 릴리스 = CHANGELOG 판 절(결정 196 후속) — 실패하면 태그는 올라간 채 알림
+    try {
+      sh("node", ["scripts/release-notes.mjs", tag], { stdio: "inherit" })
+    } catch {
+      die(
+        `${tag}는 올렸으나 GitHub 릴리스를 만들지 못했다 — pnpm release:notes ${tag}`
+      )
+    }
   } else
     console.log(
       `올리려면: git push origin release ${tag} (또는 처음부터 pnpm release --push)`

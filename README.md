@@ -3,10 +3,11 @@
 **디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 React 디자인 시스템입니다.**
 
 [![gate](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml/badge.svg)](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml)
-[![version v0.7.0](https://img.shields.io/badge/version-v0.7.0-2f6feb)](./CHANGELOG.md)
+[![version v0.7.0](https://img.shields.io/badge/version-v0.7.0-2f6feb)](https://github.com/Kriedombu/kriedombu-ui/releases)
 [![license MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
 
 [![WCAG 2.2 AA target](https://img.shields.io/badge/WCAG%202.2-AA%20target-6f42c1)](./docs/support.md#accessibility)
+[![screen readers NVDA · VoiceOver](https://img.shields.io/badge/screen%20readers-NVDA%20%C2%B7%20VoiceOver-6f42c1)](./docs/support.md#screen-readers)
 [![React 19 · Next 16 · HeroUI 3 · Tailwind 4](https://img.shields.io/badge/React%2019%20%C2%B7%20Next%2016-HeroUI%203%20%C2%B7%20Tailwind%204-087ea4?logo=react&logoColor=white)](./docs/getting-started.md#requirements)
 [![tested chromium · firefox · webkit](https://img.shields.io/badge/tested-chromium%20%C2%B7%20firefox%20%C2%B7%20webkit-2d7d9a)](./docs/support.md#browsers)
 [![tokens W3C DTCG 2025.10](https://img.shields.io/badge/tokens-W3C%20DTCG%202025.10-e36209)](./docs/api.md#entry-points)
