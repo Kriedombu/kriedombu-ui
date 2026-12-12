@@ -1,4 +1,4 @@
-// 89 색 자리 표시자의 색 번호 — 시드 글 → 1 … TONE_COUNT(D9 · 결정 115). 같은 시드는 늘 같은 색(목록 · 상세가 같은 표지)
+// 89 색 자리 표시자의 색 번호 — 시드 글 → 1 … TONE_COUNT. 같은 시드는 늘 같은 색(목록 · 상세가 같은 표지)
 // 색 수 여섯은 Carbon for IBM Products UserAvatar의 색 여섯(cyan · gray · green · magenta · purple · teal — 시드마다 사람 칸 색을 고르는 자리) ·
 //   색 값은 그 여섯과 색상각이 가장 가까운 Radix 스케일 — 테마 역할 --placeholder-n(components/theme/placeholder.ts)
 // 해시: FNV-1a 32비트(IETF draft-eastlake-fnv) + 마지막 섞기 MurmurHash3 fmix32 — FNV-1a만으로는 마지막 비트가 글자 코드 짝홀의 합이라

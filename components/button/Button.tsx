@@ -32,11 +32,11 @@ export type ButtonProps = DomProps & {
   /** 처리 중 — 흐리지 않고 다시 눌러도 나가지 않는다 */
   isPending?: boolean
   /** 처리 중에 읽는 글 — 글을 보이지 않는 처리 중(기본)은 보이는 이름 뒤에 붙어 읽힌다(「저장 처리 중」).
-   *  버튼 글의 동사를 되풀이하지 않는다(「저장 저장 중」 — 결정 174 C4). showPendingLabel이면 보이는 글 */
+   *  버튼 글의 동사를 되풀이하지 않는다(「저장 저장 중」). showPendingLabel이면 보이는 글 */
   pendingLabel?: string
   /** 처리 중 글을 보이게(확인 다이얼로그) */
   showPendingLabel?: boolean
-  /** 처리 중 글을 보일 때 스피너의 위치 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름 · W2 D2 1). 글을 보이지 않는 처리 중은 늘 가운데 */
+  /** 처리 중 글을 보일 때 스피너의 위치 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름). 글을 보이지 않는 처리 중은 늘 가운데 */
   spinnerPlacement?: SpinnerPlacement
   /** 글이 바뀌는 버튼이 미리 알려 주는 나올 글 */
   labels?: readonly ReactNode[]
@@ -81,7 +81,7 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
-  // 제출 버튼은 폼의 함수 action이 도는 동안 스스로 처리 중(useFormStatus — 앱이 isPending을 전달하지 않아도 · 결정 198 ③)
+  // 제출 버튼은 폼의 함수 action이 도는 동안 스스로 처리 중(useFormStatus — 앱이 isPending을 전달하지 않아도)
   const formPending = useFormStatus().pending && type === "submit"
   // 하이드레이션 전 제출을 막는 FormFrame 안의 제출 버튼 — 모양 그대로 aria-disabled(05 「105」 · 흐리지 않음 data-gate)
   const gated = useFormGate() && type === "submit"
@@ -91,7 +91,7 @@ export function Button({
   })
   const copy = useCopy()
   const busy = pendingLabel ?? copy.button.pending
-  // 처리 중 글 — 스피너(16)를 글 앞(start) 또는 뒤(end)에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 데모.jsx 63 · W2 D2 1). 너비를 잡는 겹친 글에는 같은 위치에 같은 크기의 빈 공간
+  // 처리 중 글 — 스피너(16)를 글 앞(start) 또는 뒤(end)에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 데모.jsx 63). 너비를 잡는 겹친 글에는 같은 위치에 같은 크기의 빈 공간
   const atEnd = spinnerPlacement === "end"
   const shown =
     showPendingLabel && isPending ? (

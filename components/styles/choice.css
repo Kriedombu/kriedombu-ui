@@ -421,7 +421,7 @@
     width: fit-content;
     max-width: 100%;
   }
-  /* 필드 너비 1/2 · 1/4(명세 20 0-1 · 10 31 — W2 판정 5-1). 텍스트 필드(input.css)과 같은 식 — 틈 --k를 넣고 계산 · 부모 400 아래는 1/1 */
+  /* 필드 너비 1/2 · 1/4(명세 20 0-1 · 10 31). 텍스트 필드(input.css)과 같은 식 — 틈 --k를 넣고 계산 · 부모 400 아래는 1/1 */
   .kui-select[data-width="half"] {
     width: max(
       calc((100% - var(--kui-k)) / 2),
@@ -611,7 +611,7 @@
     width: var(--kui-space-4);
     height: var(--kui-space-4);
   }
-  /* 읽기 전용 — 입력 칸 대신 글(결정 182 B6). 글 크기 · 줄 높이는 필드 글과 같게 */
+  /* 읽기 전용 — 입력 칸 대신 글. 글 크기 · 줄 높이는 필드 글과 같게 */
   .kui-combo-value {
     margin: 0;
     color: var(--foreground);
@@ -852,7 +852,7 @@
 
   /* ── 36 필터 바 · 필터 버튼 · 왼쪽 필터 영역 · 드로어 */
   /* 필터 바는 한 줄을 다 쓰는 툴바. 검색 필드는 툴바 값 224에서 320까지(명세 10 36 — 필드 너비 1/1 · 1/2 · 1/4와 따로) — 남는 너비를 다 먹지 않고,
-     부모가 「검색 224 + 필터 버튼 + 정렬」을 담는 동안 한 줄(W2 판정 2-6). 부모 400 아래(폰)는 어느 툴바도 한 줄이 못 되어 검색이 한 줄 꽉 */
+     부모가 「검색 224 + 필터 버튼 + 정렬」을 담는 동안 한 줄. 부모 400 아래(폰)는 어느 툴바도 한 줄이 못 되어 검색이 한 줄 꽉 */
   .kui-filter-bar {
     container: kui / inline-size;
     display: flex;
@@ -1057,7 +1057,7 @@
     }
   }
 
-  /* ── 37 적용된 필터 · 38 상태 링크 — 줄 32 · 38 칩 32(세 밀도 같음 · 판정 4A) · 37 칩 24(W2 판정 1) */
+  /* ── 37 적용된 필터 · 38 상태 링크 — 줄 32 · 38 칩 32(세 밀도 같음) · 37 칩 24 */
   .kui-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1121,7 +1121,7 @@
     transition: none;
     cursor: pointer;
   }
-  /* 37 적용된 필터 칩 — 옅은 선 · 바탕 없음 · 500 · 높이 24(W2 판정 1 · 명세 10 37). 38의 지금 것(aria-current)은 아래.
+  /* 37 적용된 필터 칩 — 옅은 선 · 바탕 없음 · 500 · 높이 24(명세 10 37). 38의 지금 것(aria-current)은 아래.
      보이는 거리: 칩 끝 → 글 = 선 1 + 8 = × 그림 끝 → 칩 끝. 글 ↔ × 그림 = 4 + 2.5(× 열이 12였을 때 그림 둘레 빈 곳) */
   .kui-chip[data-on] {
     column-gap: calc(var(--kui-space-1) + 2.5px);
@@ -1138,7 +1138,7 @@
       background: transparent;
     }
   }
-  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 버튼(1 outline · ghost)의 올림 · 누름 · 전환(W2 판정 4-1).
+  /* 37 링크 칩 — 칩 전체가 「이 필터 빼기」 링크라 × 쪽 올림 없이 칩 전체에 일반 버튼(1 outline · ghost)의 올림 · 누름 · 전환.
      올림 hover · 누름 sel = button.css outline · ghost의 --_bg-hover · --_bg-press. 전환 = 버튼이 HeroUI .button에서 받는 그대로
      (heroui styles button.css 11-14: 바탕 · 그림자 100ms cubic-bezier(0, 0, 0.2, 1) — transform 250ms는 버튼도 transform: none이라 움직이지 않음).
      동작 줄이기는 base.css가 0.01ms로 */
@@ -1156,7 +1156,7 @@
     background: var(--sel);
   }
   /* 38 지금 것 — 옅은 강조 바탕(accent-soft) · 강조 선(accent) · 600. 중립(sel + sel-border)은 회색이라 다른 칩과 갈리지 않았다
-     (사용자 판정 2026-12-07 「회색 말고 배경색은 옅은 포인트컬러, 테두리도 포인트컬러」 · 결정 155). 글은 본문색 그대로 */
+     (사용자 판정 2026-12-07 「회색 말고 배경색은 옅은 포인트컬러, 테두리도 포인트컬러」). 글은 본문색 그대로 */
   .kui-chip[aria-current="page"] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -1194,7 +1194,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* × 열 = × 그림 크기 7(svg viewBox를 그림 둘레 5 5 14 14로 잘라 선 굵기 1 그대로 — FilterChips.tsx) · W2 판정 1 */
+  /* × 열 = × 그림 크기 7(svg viewBox를 그림 둘레 5 5 14 14로 잘라 선 굵기 1 그대로 — FilterChips.tsx) */
   .kui-chip .kui-chip-x {
     position: relative;
     display: grid;
@@ -1231,7 +1231,7 @@
   }
   /* 상태 칩 × 올림 — × 그림 7에 맞춘 원 15 = 그림 + 양쪽 4(HeroUI close-button.css 5 · 41-43: 버튼 24 = 그림 16 + 안쪽 여백 p-1 4 — 같은 둘레 4를 7 그림에).
      예전 올림(터치 영역 24의 선 안쪽 22 네모 · 전환 없이 0초에 켜짐)을 바꿈. 터치 영역 24(::after)는 그대로 · 바탕 없음.
-     색 lite(W2 판정 1 그대로) · 전환 = 버튼과 같은 바탕 100ms cubic-bezier(0, 0, 0.2, 1)(W2 판정 4-1) */
+     색 lite · 전환 = 버튼과 같은 바탕 100ms cubic-bezier(0, 0, 0.2, 1) */
   .kui-chip button.kui-chip-x::before {
     content: "";
     position: absolute;
@@ -1271,7 +1271,7 @@
     min-width: 0;
     max-width: 100%;
   }
-  /* 38 칩 높이 24 — 37 필터 칩과 같은 값(밀도마다 그대로). 32는 두꺼웠다(사용자 판정 2026-12-07 「버튼도 더 얇게」 · 결정 155) */
+  /* 38 칩 높이 24 — 37 필터 칩과 같은 값(밀도마다 그대로). 32는 두꺼웠다(사용자 판정 2026-12-07 「버튼도 더 얇게」) */
   .kui-status-tabs .kui-chip {
     min-height: var(--kui-space-5);
   }

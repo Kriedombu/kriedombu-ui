@@ -1,6 +1,6 @@
 "use client"
 
-// 56 확인 다이얼로그 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
+// 56 확인 다이얼로그 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
 import { AlertDialog } from "@heroui/react"
 import {
   useEffect,
@@ -47,7 +47,7 @@ export type ConfirmDialogProps = DomProps &
     /** primary 버튼 동사 */
     action: string
     pendingLabel?: string
-    /** 처리 중 글 옆 스피너의 위치(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement · W2 D2 1) */
+    /** 처리 중 글 옆 스피너의 위치(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement) */
     spinnerPlacement?: SpinnerPlacement
     /** 닫는 글 */
     cancel?: string

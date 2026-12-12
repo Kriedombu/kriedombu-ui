@@ -1,6 +1,6 @@
-// 템플릿 · 개요(대시보드 · 설정 · 보고서처럼 패널 여러 개를 위에서 아래로) — 영역 header → actions → notice → main(D10 ④)
+// 템플릿 · 개요(대시보드 · 설정 · 보고서처럼 패널 여러 개를 위에서 아래로) — 영역 header → actions → notice → main
 // 페이지 레이아웃: Container(width) 안에 위아래 --sec · 영역 사이 --sec(70 템플릿 공통 「본문 자리」). 영역 순서 = 읽는 순서 = Tab 순서
-// 첫 화면 밴드(hero — 결정 161 G4): 헤더 대신 템플릿 맨 위 화면 너비 밴드(글 + 끝까지 닿는 그림 · page-hero.tsx) → 얼럿 → 본문. hero와 header는 둘 중 하나(h1 하나)
+// 첫 화면 밴드(hero): 헤더 대신 템플릿 맨 위 화면 너비 밴드(글 + 끝까지 닿는 그림 · page-hero.tsx) → 얼럿 → 본문. hero와 header는 둘 중 하나(h1 하나)
 // 근거: Primer PageLayout(Header · Content · 너비 열거형) · Polaris s-page(primary-action 버튼 하나) · SAP Fiori Overview Page · Primer Brand Hero(슬롯이 정해진 첫 화면)
 import type { ReactNode } from "react"
 
@@ -25,7 +25,7 @@ export type OverviewPageProps = DomProps & {
 } & (
     | (PageHeadSlots & { hero?: never })
     | (Pick<PageHeadSlots, "notice" | "loading"> & {
-        /** 첫 화면 밴드 — 헤더(header) 대신 템플릿 맨 위 화면 너비 밴드(제목 h1 · 설명 · 액션 둘 · 끝까지 닿는 그림 — 결정 161 G4). header · 헤더 액션과 함께 받지 않음 */
+        /** 첫 화면 밴드 — 헤더(header) 대신 템플릿 맨 위 화면 너비 밴드(제목 h1 · 설명 · 액션 둘 · 끝까지 닿는 그림). header · 헤더 액션과 함께 받지 않음 */
         hero: PageHero
         header?: never
         primaryAction?: never

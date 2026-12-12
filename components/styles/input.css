@@ -107,7 +107,7 @@
     width: 100%;
     min-width: 0;
   }
-  /* 필드 너비 — 부모 안쪽 너비의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1 「대런 어드민처럼 전체 길이 1/1 1/2 1/4」). Select(31)는 choice.css에 같은 식.
+  /* 필드 너비 — 부모 안쪽 너비의 1/1 · 1/2 · 1/4(명세 20 0-1 — 「대런 어드민처럼 전체 길이 1/1 1/2 1/4」). Select(31)는 choice.css에 같은 식.
      필드 사이 틈 --k를 넣고 계산한다 — 1/2 = (100% − k) / 2 · 1/4 = (100% − 3k) / 4라 틈 --k로 나란히 두면 1/2 둘 · 1/4 넷 · 1/2 + 1/4 둘이 꼭 한 줄(대런 그리드 gap 포함과 같음).
      부모가 400 아래(폰)면 1/1 — 두 번째 항이 그때만 100%가 된다(부모 너비 기준 전환 · 컨테이너 없이도 됨 · GOV.UK 너비 클래스는 좁은 화면에서 100%) */
   .kui-field[data-width="half"] {
@@ -457,7 +457,7 @@
     position: absolute;
   }
 
-  /* 26 필드 옆 「오전 | 오후」(결정 104 ①) — 35 segmented control의 형태(choice.css .kui-seg) 그대로 · 필드와 같은 높이(--i-h = --c-h) · 사이 8 ·
+  /* 26 필드 옆 「오전 | 오후」 — 35 segmented control의 형태(choice.css .kui-seg) 그대로 · 필드와 같은 높이(--i-h = --c-h) · 사이 8 ·
      필드가 남는 너비를 가짐. 올림 · 포커스는 button이라 :hover · :focus-visible로 */
   .kui-time-row {
     display: flex;
@@ -1168,7 +1168,7 @@
     line-height: inherit;
     letter-spacing: 0;
   }
-  /* 숫자는 바로 보인다 — HeroUI의 숫자 들어옴(slot-value-in 250ms · 투명도 0 → 1 · 아래에서 올라오며 0.8 → 1)을 제거(W2 D2 25 「숫자 시인성」).
+  /* 숫자는 바로 보인다 — HeroUI의 숫자 들어옴(slot-value-in 250ms · 투명도 0 → 1 · 아래에서 올라오며 0.8 → 1)을 제거(「숫자 시인성」).
      커서 깜박임은 그대로 */
   .kui-otp-slot > [data-slot="input-otp-slot-value"] {
     animation: none;
@@ -1299,7 +1299,7 @@
 
   /* 폼 템플릿(0-5) — 필드 사이와 버튼 앞은 --k(05 폼 간격 1A).
      폼 필드 그룹(폼 템플릿 · 폼 그룹 · 53 칸 자리)은 네 열 그리드(사이 --k) — 아이는 모두 한 줄을 다 쓰고, 필드 너비 half · quarter만 두 열 · 한 열을 차지해
-     이어진 필드가 나란히 선다(대런 어드민 grid sm:grid-cols-2 + col-span-2와 같은 패턴 · W2 판정 5-1). 그룹이 400 아래면 모두 한 줄(1/1) */
+     이어진 필드가 나란히 선다(대런 어드민 grid sm:grid-cols-2 + col-span-2와 같은 패턴). 그룹이 400 아래면 모두 한 줄(1/1) */
   .kui-form,
   .kui-form-section {
     display: grid;

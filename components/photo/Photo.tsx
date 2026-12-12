@@ -2,9 +2,9 @@
 
 // 89 사진(실패 대비) — 비율 템플릿(110) 안에 img. 없거나 받지 못하면 자리 표시자(깨진 그림을 보이지 않는다). 대런 웹 product-photo.tsx · product-card.tsx ProductThumb
 // next/image를 쓰지 않는다 — 주소는 응답 그대로(명세 89)
-// 사진이 없을 때의 자리 표시자는 셋(D9 결정 115 — 웹 보일러플레이트 placeholder.tsx를 패키지로): icon 상자 그림(기본) ·
+// 사진이 없을 때의 자리 표시자는 셋(웹 보일러플레이트 placeholder.tsx를 패키지로): icon 상자 그림(기본) ·
 //   tone 시드 색 영역(Radix Avatar soft variant — 바탕 3단 · 글 12단, 색 여섯 · 해시는 tone.ts) + 표지 글 · stripes 줄무늬 자리 표시자
-// 바깥 배치 둘(D10 ① — 보고서 「닫힌 API는 바깥 배치만 열고 안쪽 모양은 닫습니다」 · Spectrum 2 styles가 배치 · 크기만 받는 선):
+// 바깥 배치 둘(보고서 「닫힌 API는 바깥 배치만 열고 안쪽 모양은 닫습니다」 · Spectrum 2 styles가 배치 · 크기만 받는 선):
 //   ratio="fill" 비율 대신 부모 영역을 채움(Next.js Image fill — 「부모 요소의 크기로 늘어남」 · 부모에 높이가 있어야 함) ·
 //   radius="none" radius 없음(Radix Themes radius="none" · 영역 끝까지 닿는 그림 — Radix Inset). 색 · 안쪽 여백 · 자리 표시자 모양은 닫힌 채
 /* eslint-disable @next/next/no-img-element */
@@ -23,7 +23,7 @@ export type PhotoFit = "contain" | "cover"
 export type PhotoPlaceholder = "icon" | "tone" | "stripes"
 /** tone 영역 위의 표지 글 — 제목(네 줄까지) · 보조 글(한 줄) */
 export type PhotoCover = { title: string; sub?: string }
-/** 사진 radius — photo(기본) · none(영역 끝까지 닿는 그림 · D10 ①) */
+/** 사진 radius — photo(기본) · none(영역 끝까지 닿는 그림) */
 export type PhotoRadius = "photo" | "none"
 
 export type PhotoProps = DomProps & {

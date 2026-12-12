@@ -850,7 +850,7 @@ export function measureFiles(files, contract) {
             add("offTheme", rel, text, line, `${c} ${tok}`)
           }
           const w = arbitraryWidthOf(tok)
-          if (w === "날 값") {
+          if (w === "하드코딩 값") {
             m.arbitraryWidth.count++
             add("arbitraryWidth", rel, text, line, tok)
           } else if (w === "토큰") m.arbitraryWidth.tokenBacked++

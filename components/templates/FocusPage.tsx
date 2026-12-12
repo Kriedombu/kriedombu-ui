@@ -1,8 +1,8 @@
-// 템플릿 · 가운데 한 장(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main(D10 ④)
-// center: 화면 높이 템플릿 가운데에 한 열(최대 400 --kui-focus-max · 위아래 --sec · 좌우 --gut) — 70 화면6 · 판정 8A
+// 템플릿 · 가운데 한 장(로그인 · 가입처럼 셸 밖에서 한 가지 일만) — 영역 aside → main
+// center: 화면 높이 템플릿 가운데에 한 열(최대 400 --kui-focus-max · 위아래 --sec · 좌우 --gut) — 70 화면6
 // split: 부모 760부터 반반 — 한쪽은 소개(aside), 다른 쪽 가운데에 한 열. 아래는 위아래(05 여쭘-1)
-// 한 열(결정 162 G15): 템플릿이 패널까지 그린다 — [top(로고 행 — 앱 노드 · G15-4)] → [얼럿 — 패널 밖 위 · 결정 148] → 패널[제목 h1 · 설명 → children(폼)].
-//   제목은 패널 안 맨 위(G15-3) · 크기 --kui-t 700(다른 페이지 템플릿 h1과 같음 · G15-2) · 설명 --kui-x 보조 텍스트 색 · 사이 --kui-k(70 화면6). 한 열 사이 16(W2 판정 4)
+// 한 열: 템플릿이 패널까지 그린다 — [top(로고 행 — 앱 노드)] → [얼럿 — 패널 밖 위] → 패널[제목 h1 · 설명 → children(폼)].
+//   제목은 패널 안 맨 위 · 크기 --kui-t 700(다른 페이지 템플릿 h1과 같음) · 설명 --kui-x 보조 텍스트 색 · 사이 --kui-k(70 화면6). 한 열 사이 16
 // 근거: Polaris s-page inlineSize="small"(좁은 한 열 페이지) · Primer PageLayout(제목은 템플릿의 Header 영역) · 70 화면6 · 6r
 import type { ReactNode } from "react"
 
@@ -11,19 +11,19 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { NoticeSlot } from "./page-head.tsx"
 import type { PageHeader } from "./types.ts"
 
-/** 가운데 한 장 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다(결정 162 G15) */
+/** 가운데 한 장 헤더 — 제목 · 설명 글만(패널 안 맨 위 h1). 상태 · 번호 · 상위 링크 · 밴드 · 크기는 받지 않는다 */
 export type FocusPageHeader = Pick<
   PageHeader,
   "title" | "description" | "isHidden"
 >
 
 export type FocusPageProps = DomProps & {
-  /** 페이지 제목 — 주면 템플릿이 패널(48 Panel)을 그리고 패널 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다(결정 162 G15). 보이지 않는 제목은 isHidden.
+  /** 페이지 제목 — 주면 템플릿이 패널(48 Panel)을 그리고 패널 안 맨 위에 h1(--kui-t 700) · 설명(--kui-x 보조 텍스트 색)을 둔다. 보이지 않는 제목은 isHidden.
    *  없으면 children이 한 열 그대로(옛 패턴 — 패널을 앱이 그림). 패널 안 네이티브 h1 · SectionHead level 1은 컴포지션 린트 실패 */
   header?: FocusPageHeader
   /** 패널 위 앱 노드(로고 행 — 고리 + 이름) — 한 열 사이 16 */
   top?: ReactNode
-  /** 패널 밖 위 얼럿 슬롯(Alert — 로그인 실패 · 결정 148). 비면 그리지 않음 */
+  /** 패널 밖 위 얼럿 슬롯(Alert — 로그인 실패). 비면 그리지 않음 */
   notice?: ReactNode
   /** header가 있으면 패널 안 내용(폼 — 제목 아래 사이 --kui-k), 없으면 한 열 */
   children: ReactNode

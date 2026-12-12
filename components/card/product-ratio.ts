@@ -1,9 +1,9 @@
-// 50 ProductCard 그림 템플릿 비율을 고르는 계산(결정 161 G10 — 판정 G10-1 … G10-6). 렌더와 테스트(scripts/product-ratio.test.mjs)이 같은 계산을 쓴다
+// 50 ProductCard 그림 템플릿 비율을 고르는 계산. 렌더와 테스트(scripts/product-ratio.test.mjs)이 같은 계산을 쓴다
 // 형만 import한다 — Node가 바로 읽는다(형 지우기)
-//   G10-1 그리드 하나가 정함 — 94 CardGrid photoRatio(컨텍스트) · 그리드 밖 카드는 카드 ratio. 그리드 안에서 카드가 다르게 적으면 그리드가 이기고 개발 경고
-//   G10-3 아무도 적지 않으면 1:1(Shopify Dawn 카드 기본 square · 결정 116)
-//   G10-5 세로 템플릿에 넣은 그림(media)의 제 비율이 템플릿과 다르면 템플릿이 이기고(그림이 템플릿을 채움) 개발 경고
-//   G10-6 가로 형태는 그리드 비율을 따르지 않음 — media는 안 그림 비율 그대로 · 사진 종류는 카드 제 비율
+//   그리드 하나가 정함 — 94 CardGrid photoRatio(컨텍스트) · 그리드 밖 카드는 카드 ratio. 그리드 안에서 카드가 다르게 적으면 그리드가 이기고 개발 경고
+//   아무도 적지 않으면 1:1(Shopify Dawn 카드 기본 square)
+//   세로 템플릿에 넣은 그림(media)의 제 비율이 템플릿과 다르면 템플릿이 이기고(그림이 템플릿을 채움) 개발 경고
+//   가로 형태는 그리드 비율을 따르지 않음 — media는 안 그림 비율 그대로 · 사진 종류는 카드 제 비율
 import type { PhotoRatio } from "../photo/AspectRatio.tsx"
 
 export type RatioInput = {

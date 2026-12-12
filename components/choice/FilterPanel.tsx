@@ -70,7 +70,7 @@ function Line({
         </>
       )}
       {kind === "check" && (
-        // 켜짐 · 꺼짐을 말로 — 링크라 aria-checked를 못 쓰고 aria-current만으로는 꺼짐이 들리지 않는다(결정 174 B5)
+        // 켜짐 · 꺼짐을 말로 — 링크라 aria-checked를 못 쓰고 aria-current만으로는 꺼짐이 들리지 않는다
         <span className="kui-sr-only">
           <CopyText pick={item.isCurrent ? "filter.on" : "filter.off"} />
         </span>

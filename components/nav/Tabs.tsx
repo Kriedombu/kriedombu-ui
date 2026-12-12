@@ -71,7 +71,7 @@ export function Tabs({
         </HeroTabs.List>
       </ScrollShadow>
       {/* 모두 막혔으면 내용 없음 — react-aria는 그래도 첫 탭을 고른 것으로 두므로 내용 영역은 비워 그린다(aria-controls가 가리킬 곳).
-          빈 영역에 포커스가 서고 NVDA가 「빈줄」로 읽지 않게 inert(결정 189) */}
+          빈 영역에 포커스가 서고 NVDA가 「빈줄」로 읽지 않게 inert */}
       {items.map((t) => (
         <HeroTabs.Panel
           key={t.id}

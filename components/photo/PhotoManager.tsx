@@ -239,7 +239,7 @@ export function PhotoManager({
   /**
    * 같은 사진의 같은 버튼 → 없으면 옆(아래로 · 위로 · 변경) → 제목. 바뀐 목록을 그린 뒤(레이아웃 효과)에 준다 —
    * 그림 템플릿 두 번 뒤에 주면 느린 엔진에서 아직 옛 목록이라, 옮긴 사진의 옛 「위로」(곧 사라짐)나 새 사진 키가 없어 제목에 갔다
-   * (스팀덱 Windows WebKit UC-92-03 · 06 포커스가 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 실패 2026-12-10).
+   * (Windows WebKit UC-92-03 · 06 포커스가 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 실패 2026-12-10).
    * 요청은 목록 바꿈(apply)과 같은 일괄 그림에 들어간다(React 자동 일괄 — 같은 일감 안의 상태 바꿈)
    */
   const focusWant = useRef<{ key: string; action: Action } | null>(null)
@@ -500,7 +500,7 @@ export function PhotoManager({
     // 패널은 48 — 제목이 섹션 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 포커스 위치)
     <PanelFrame
       {...domProps(rest)}
-      // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 섹션 이름을 그대로 둔다(UC-92-12 · Panel 기본 div는 결정 174 D1)
+      // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 섹션 이름을 그대로 둔다(UC-92-12 · Panel 기본은 div)
       as="section"
       slot="photo-manager"
       title={title ?? c.title}
@@ -545,7 +545,7 @@ export function PhotoManager({
           variant="outline"
           isDisabled={full}
           isPending={uploading}
-          // 처리 중 말은 기본 — 「업로드 중」을 덧붙이면 「이미지 업로드 업로드 중」(결정 174 C4)
+          // 처리 중 말은 기본 — 「업로드 중」을 덧붙이면 「이미지 업로드 업로드 중」
           startIcon={<ImagePlus />}
           labels={[c.upload, c.uploading]}
           data-slot="photo-upload"

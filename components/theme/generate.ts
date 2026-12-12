@@ -89,7 +89,7 @@ function neutral(seed: string, mode: Mode): string[] {
   )
 }
 
-// 시맨틱 색 — 대런 값 + 팔레트 판정 2C(색각 거리 8): [채움, 채움 글, 옅은 칸, 옅은 글]
+// 시맨틱 색 — 대런 값 + 팔레트 판정(색각 거리 8): [채움, 채움 글, 소프트 배경, 소프트 글]
 const STATUS: Record<
   Mode,
   Record<"success" | "warning" | "danger", string[]>
@@ -125,7 +125,7 @@ export function generate(
   off: Set<Rule> = new Set()
 ): Generated {
   const own = core(seed0, mode, off)
-  // 반전 패널(G12-5)은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
+  // 반전 패널은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
   const other = core(seed0, mode === "dark" ? "light" : "dark", off)
   Object.assign(own.roles, inverseRoles(mode, own.roles, other.roles))
   return {
@@ -274,7 +274,7 @@ function core(
         )
   )
 
-  // 강조 글 · 옅은 칸(R10 채도 · R8 형광빛)
+  // 강조 글 · 소프트 배경(R10 채도 · R8 형광빛)
   const calm = (x: string) => {
     if (off.has("R10")) return x
     const [l, c, h] = lch(x)
@@ -390,7 +390,7 @@ function core(
       ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
       : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)"
   )
-  // 89 시드 색 자리 표시자 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
+  // 89 시드 색 자리 표시자 여섯 쌍 — 시드와 상관없는 고정 값(placeholder.ts)
   for (const [k, v] of Object.entries(placeholderRoles(mode))) set(k, v)
 
   return { roles: R, notes, ctx: { gray, sH, seed } }
@@ -427,7 +427,7 @@ export function measure(
   const apart: [string, string, string, number][] = [
     ["hover", "page", "올린 색과 페이지 바탕", 2],
     ["hover", "surface", "올린 색과 판", 2],
-    ["hover", "surface-secondary", "올린 색과 옅은 칸", 2],
+    ["hover", "surface-secondary", "올린 색과 보조 서피스", 2],
     ["sel", "page", "선택한 칸과 페이지 바탕", 2],
     ["press", "page", "누르는 카드와 페이지 바탕", 1.2],
     ["surface-secondary", "page", "표 헤더와 페이지 바탕", 1.5],
@@ -510,11 +510,11 @@ export function measure(
     ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
     ["field-border", "surface", "입력 칸 선", 3],
     ["focus", "page", "포커스 링", 3],
-    // 반전 패널(G12-5 · inverse.ts) — 패널 위 글 · 보조 글 · 링크 4.5 · 포커스 3
-    ["inverse-foreground", "inverse", "반전 판 글", 4.5],
-    ["inverse-muted", "inverse", "반전 판 보조 글", 4.5],
-    ["inverse-link", "inverse", "반전 판 링크", 4.5],
-    ["inverse-focus", "inverse", "반전 판 포커스 링", 3],
+    // 반전 패널(inverse.ts) — 패널 위 글 · 보조 글 · 링크 4.5 · 포커스 3
+    ["inverse-foreground", "inverse", "반전 서피스 글", 4.5],
+    ["inverse-muted", "inverse", "반전 서피스 보조 글", 4.5],
+    ["inverse-link", "inverse", "반전 서피스 링크", 4.5],
+    ["inverse-focus", "inverse", "반전 서피스 포커스 링", 3],
   ]
   for (const [f, b, t, m] of ratios) {
     const x = contrast(R[f], R[b])

@@ -29,7 +29,7 @@ export function Price({
   return (
     <p
       {...domProps(rest, "price")}
-      // Chromium은 flex <p>를 접근성 트리에서 빼 이웃 글과 한 줄로 붙는다 — 역할을 적어 문단으로 남긴다(결정 194)
+      // Chromium은 flex <p>를 접근성 트리에서 빼 이웃 글과 한 줄로 붙는다 — 역할을 적어 문단으로 남긴다
       role="paragraph"
       data-size={size}
       data-stacked={isStacked ? "" : undefined}

@@ -56,7 +56,7 @@ export type FormDialogProps = Common &
         /** 쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다 */
         isPending?: boolean
         pendingLabel?: string
-        /** 처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement · W2 D2 1) */
+        /** 처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement) */
         spinnerPlacement?: SpinnerPlacement
         submitLabel?: string
         cancel?: string

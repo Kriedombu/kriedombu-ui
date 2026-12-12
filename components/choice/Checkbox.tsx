@@ -161,7 +161,7 @@ export function CheckboxGroup({
           }
         : {})}
     >
-      {/* 「하나 이상」 필수는 그룹 이름에 — 낱개마다 aria-required면 넷 모두 「필요함」으로 들린다(결정 174 B7) */}
+      {/* 「하나 이상」 필수는 그룹 이름에 — 낱개마다 aria-required면 넷 모두 「필요함」으로 들린다 */}
       <FieldLabel
         {...f.labelProps}
         label={
@@ -201,7 +201,7 @@ function CheckOption({
       isDisabled={option.isDisabled}
       // 그룹에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 popover가 뜨고 aria-required가 빠진다
       validationBehavior="aria"
-      // 필수는 그룹 이름이 말한다(결정 174 B7) — 낱개가 그룹의 isRequired를 물려받지 않게
+      // 필수는 그룹 이름이 말한다 — 낱개가 그룹의 isRequired를 물려받지 않게
       isRequired={false}
       inputRef={inputRef}
       className="kui-choice"

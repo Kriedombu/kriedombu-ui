@@ -49,7 +49,7 @@ export function BackButton({
   const router = useRouter()
   const text = label ?? copy.back.label
   const common = { ...domProps(rest, "back-button") }
-  // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 헤더 메뉴 버튼과 같은 20 · 결정 156)
+  // 글 붙은 뒤로는 꺾쇠 16(글 앞 기호) · 아이콘만은 화살표 20(앱 바 이끄는 아이콘 — 헤더 메뉴 버튼과 같은 20)
   const icon = iconOnly ? (
     <ArrowLeft size={20} />
   ) : (

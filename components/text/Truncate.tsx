@@ -65,7 +65,7 @@ export function Truncate({
         ref={ref}
         data-cut={cut ? "" : undefined}
         className="kui-truncate"
-        // 받은 최대 너비는 변수로 — CSS가 셀 안에 묶는다(표 셀 밖은 min(최대, 100%) · 결함 F17). 인라인 max-width는 CSS의 100%를 오버라이드했다
+        // 받은 최대 너비는 변수로 — CSS가 셀 안에 묶는다(표 셀 밖은 min(최대, 100%)). 인라인 max-width는 CSS의 100%를 오버라이드했다
         style={
           {
             "--kui-truncate-max": maxWidth,

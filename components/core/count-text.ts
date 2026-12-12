@@ -1,4 +1,4 @@
-// 글자 세기 · 나누기 한 곳(W2 D2 23) — 23 CharacterCount · 13 · 14의 한도(use-field-text) · 88 Avatar 첫 글자 · 76 Breadcrumb 자르기가 같은 함수를 쓴다
+// 글자 세기 · 나누기 한 곳 — 23 CharacterCount · 13 · 14의 한도(use-field-text) · 88 Avatar 첫 글자 · 76 Breadcrumb 자르기가 같은 함수를 쓴다
 // 세는 법 셋: "utf16"(기본 — 브라우저 maxlength · JavaScript length와 같음) · "codepoint"(유니코드 코드 포인트 — 서버가 코드 포인트로 셀 때) ·
 // "grapheme"(보이는 글자 — Intl.Segmenter 글자 묶음: 👍🏽 · 👨‍👩‍👧 · 🇰🇷 · 풀어 쓴 한글 한 음절이 모두 1). 함수를 주면 그 법으로 센다
 

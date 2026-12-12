@@ -223,7 +223,7 @@
   }
 
   /* 좁은 너비 리스트 — 두 벌을 그리고 하나만(display:none은 화면 읽기에도 없다).
-     리스트는 부모 400 아래(폰 — 툴바 · 41의 폰 기준과 같음)만. 400-639(반 화면 너비)는 표 그대로, 넘치는 열은 가로 스크롤(W2 판정 3-5) */
+     리스트는 부모 400 아래(폰 — 툴바 · 41의 폰 기준과 같음)만. 400-639(반 화면 너비)는 표 그대로, 넘치는 열은 가로 스크롤 */
   .kui-table-list {
     display: none;
   }
@@ -316,7 +316,7 @@
     text-underline-offset: 3px;
   }
   /* 리스트(좁은 너비)의 값 셀 · 제목 셀은 너비가 정해져 있다 — 셀 글 · 이름 링크의 고정 최대 너비(16rem · 18rem)가 셀보다 넓으면
-     셀 밖으로 나가던 것(결함 F17 · 어드민 D13 관리자 목록 긴 글 상태 · 값 셀 223px). 여기서만 셀에 묶는다 — 표 셀 · 그리드 열처럼
+     셀 밖으로 나가던 것(관리자 목록 긴 글 상태 · 값 셀 223px). 여기서만 셀에 묶는다 — 표 셀 · 그리드 열처럼
      내용으로 너비가 정해지는 곳은 퍼센트가 순환해 열 너비 계산에서 최대 너비가 빠지므로(CSS Sizing 3 §5.2.1c) 고정 값 그대로 */
   .kui-table-list .kui-truncate {
     max-width: min(var(--kui-truncate-max, 100%), 100%);
@@ -506,7 +506,7 @@
     > .kui-detail-name {
     background: var(--surface-secondary);
   }
-  /* lined(패널 안 · 1D — 패널 = 48 · 51 펼침 하나와 펼침 그룹(W2 판정 2-2) · 53 · 54) — 행 사이 separator만 · 이름 좌우 0 / 12 · 값 좌우 0 · 위아래 8 · 이름 열 최대 40% */
+  /* lined(패널 안 · 1D — 패널 = 48 · 51 펼침 하나와 펼침 그룹 · 53 · 54) — 행 사이 separator만 · 이름 좌우 0 / 12 · 값 좌우 0 · 위아래 8 · 이름 열 최대 40% */
   .kui-detail.kui-detail[data-variant="lined"],
   :is(
       [data-slot="panel"],
@@ -624,7 +624,7 @@
     }
   }
 
-  /* ── 41 Pagination — 루트가 kui 컨테이너. 칸 최소 너비 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(필) · 사이 4 — 어드민 그대로(W2 판정 10) */
+  /* ── 41 Pagination — 루트가 kui 컨테이너. 칸 최소 너비 · 높이 --c-h · 글 --c-fs 500 · 둥근 칸(필) · 사이 4 — 어드민 그대로 */
   .kui-pager-box {
     container: kui / inline-size;
     width: 100%;
@@ -712,7 +712,7 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
-  /* 지금 페이지 — 강조색 채움 accent + 글 accent-foreground + 600(너비 그대로 — 굵은 글 자리를 미리 잡음). 11A 「강조색 채움 금지」의 예외(W2 판정 10) */
+  /* 지금 페이지 — 강조색 채움 accent + 글 accent-foreground + 600(너비 그대로 — 굵은 글 자리를 미리 잡음). 11A 「강조색 채움 금지」의 예외 */
   a.kui-pager-link[aria-current="page"],
   a.kui-pager-link[aria-current="page"]:hover {
     background: var(--accent);
@@ -754,7 +754,7 @@
   .kui-pager-size {
     display: inline-flex;
   }
-  /* 부모 640 아래 — 번호 대신 「이전 · 3 / 10 · 다음」, 요약과 한 줄(반 화면 너비 · W2 판정 2-6) */
+  /* 부모 640 아래 — 번호 대신 「이전 · 3 / 10 · 다음」, 요약과 한 줄(반 화면 너비) */
   @container kui (max-width: 639.98px) {
     .kui-pager-list[data-wide] {
       display: none;
@@ -1478,7 +1478,7 @@
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
-  /* 주의 — 테두리 warning 옅은 글 + 바탕 warning 옅은 칸 · 오류 — 테두리 danger */
+  /* 주의 — 테두리 warning 옅은 글 + 바탕 warning 소프트 배경 · 오류 — 테두리 danger */
   [data-slot="editable-cell"][data-tone="warning"] .kui-etable-input {
     border-color: var(--warning-soft-foreground);
     background: var(--warning-soft);
@@ -1550,7 +1550,7 @@
     }
   }
 
-  /* ── 화면2r ListPanel — 툴바 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉 · W2 판정 2-6) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
+  /* ── 화면2r ListPanel — 툴바 높이 --c-h · 글 --i-fs · 사이 8 · 감김. 검색 224-320(36 FilterBar와 같은 규칙 — 부모 400 아래 꽉) · 정렬 오른쪽 끝. 조건 줄 최소 32 */
   .kui-listing {
     container: kui / inline-size;
     display: flex;
@@ -1589,7 +1589,7 @@
     }
   }
 
-  /* ── 통계r — 툴바의 내려받기 링크 버튼도 칩 높이 32 · 글 --x · 좌우 8(05 30-39 · 판정 4A) */
+  /* ── 통계r — 툴바의 내려받기 링크 버튼도 칩 높이 32 · 글 --x · 좌우 8(05 30-39) */
   [data-height="chip"] .kui-button[data-slot="button-link"] {
     height: var(--kui-space-6);
     min-height: var(--kui-space-6);

@@ -20,7 +20,7 @@ const extra = {
   },
 }
 const v = values as Record<string, Roles>
-// 반전 패널(G12-5)은 같은 프리셋 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
+// 반전 패널은 같은 프리셋 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
 const pair = (name: string) => ({
   light: {
     ...v[`${name}-light`],

@@ -69,7 +69,7 @@ export function SearchField({
   ...rest
 }: SearchFieldProps) {
   const copy = useCopy().search
-  // 바깥 검색 영역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 필드 이름은 그대로(결정 174 D3)
+  // 바깥 검색 영역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 필드 이름은 그대로
   const inSearch = useInSearch()
   const resultId = `${useId()}-result`
   const composing = useRef(false)

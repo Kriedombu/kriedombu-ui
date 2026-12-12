@@ -116,7 +116,7 @@ export function AmountInput({
     else if (!Number.isNaN(v)) {
       // 「12.」 「.5」는 12 · 0.5로(05 20-8)
       if (groupOnBlur || /^\.|\.$/.test(text.trim())) setText(show(v))
-      // 쉼표 없는 필드도 앞자리 0은 지운다 — 「0001」은 1로 읽히는데 글은 0001로 남아 앱의 「1」 오류와 어긋나 보였다(W2 D2 15)
+      // 쉼표 없는 필드도 앞자리 0은 지운다 — 「0001」은 1로 읽히는데 글은 0001로 남아 앱의 「1」 오류와 어긋나 보였다
       else setText(text.trim().replace(/^[\s,0]+(?=\d)/, ""))
     }
     onBlur?.()

@@ -48,7 +48,7 @@ export function SaveToggle({
         data-slot="save-toggle-button"
         data-variant="save"
         className="kui-button kui-toggle"
-        // 처리 중은 이름에 — aria-disabled만으로는 「사용불가」로만 들린다(결정 174 B3 · Button · IconButton과 같은 말)
+        // 처리 중은 이름에 — aria-disabled만으로는 「사용불가」로만 들린다(Button · IconButton과 같은 말)
         aria-label={
           name && isPending
             ? copy.iconButton.pendingName(name, copy.button.pending)

@@ -42,7 +42,7 @@ export type UseOverlayOptions = OverlayProps & {
   returnFocus?: RefObject<HTMLElement | null>
   /** 처리 중 — 닫히지 않고 뒤로 가기도 막는다 */
   isLocked?: boolean
-  /** 닫아 달라는 요청을 가로챈다(입력 창의 이탈 확인) — true면 닫지 않는다 */
+  /** 닫아 달라는 요청을 가로챈다(입력 폼의 이탈 확인) — true면 닫지 않는다 */
   onCloseRequest?: () => boolean
   /** 연 위치를 호출하는 쪽이 정한다 — react-aria가 돌려준 위치보다 앞선다 */
   opener?: () => HTMLElement | null

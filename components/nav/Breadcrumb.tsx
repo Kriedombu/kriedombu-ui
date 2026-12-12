@@ -3,7 +3,7 @@
 // 76 현재 위치(명세 60의 76 · 05 60·70-8) — nav + HeroUI Breadcrumbs(ol의 영어 이름 「Breadcrumbs」를 nav와 같은 글로 오버라이드한다)
 // page는 본문 위(웹, 줄바꿈), bar는 어드민 상단 바(줄바꿈 없음 · 마지막 항목만 줄어 말줄임 · 28자 + 「…」)
 // 링크는 react-aria 링크라 AriaRouter(100) 안에서 앱의 이동. SetCrumb은 그 화면이 보이는 동안 상단 바(bar) 마지막 항목 글을 바꾼다 —
-// parentHref를 주면 바로 위 항목(상위 화면)의 주소도 바꾼다: 상단 바가 상위 이동 하나뿐인 셸(AdminFrame — 결정 147)에서 목록의 조건(필터 · 페이지)을
+// parentHref를 주면 바로 위 항목(상위 화면)의 주소도 바꾼다: 상단 바가 상위 이동 하나뿐인 셸(AdminFrame)에서 목록의 조건(필터 · 페이지)을
 // 복원해 돌아가게(이전 헤더 「뒤로」 + listBack이 하던 일)
 // 원본: 웹 kit/page-crumbs.tsx:17-47 · 어드민 shell/topbar.tsx:18 · 56-84 · shell/crumb.tsx:9-35 · 데모 데모.jsx:175 · 복원-B.jsx:124-132 · 252
 import { Breadcrumbs } from "@heroui/react"
@@ -116,7 +116,7 @@ export function Breadcrumb({
       className="kui-breadcrumb"
     >
       <Breadcrumbs
-        // 이름은 nav 하나에만 — ol에도 달면 「현재 위치」를 두 번 듣는다(결정 174 C3 · APG Breadcrumb).
+        // 이름은 nav 하나에만 — ol에도 달면 「현재 위치」를 두 번 듣는다(APG Breadcrumb).
         // react-aria는 이름이 없으면 영어 기본 이름을 달아 render로 지운다
         render={(p) => <ol {...p} aria-label={undefined} />}
         className="kui-crumbs"
@@ -132,7 +132,7 @@ export function Breadcrumb({
               href={last ? undefined : c.href}
             >
               {last ? (
-                // 지금 위치는 aria-current만 — react-aria는 role=link + aria-disabled로 그려 NVDA가 「사용불가」로 읽는다(결정 174 B4).
+                // 지금 위치는 aria-current만 — react-aria는 role=link + aria-disabled로 그려 NVDA가 「사용불가」로 읽는다.
                 // 클래스 · data-current · data-disabled는 react-aria가 그리던 것 그대로(모양 같음)
                 () => (
                   <span

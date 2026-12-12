@@ -80,7 +80,7 @@ type TimeCopy = ReturnType<typeof useCopy>["time"]
 /**
  * 오전/오후 세그먼트 · 시 세그먼트의 글 — 런타임 ICU가 준 글(segment.text · react-aria의 aria-valuetext)을 쓰지 않고 시스템 문구(copy.time.am · pm)로 만든다.
  * 같은 Node · 같은 CLDR이어도 브라우저 빌드에 따라 오전/오후 글이 다르다(리눅스 웹킷 한 기계에서 「PM 2:30」 — 서버 HTML 「오후」와 갈려 React #418 ·
- * 2026-12-03 스팀덱). 세그먼트 사이 글(literalText)과 같은 결정 — 보이는 형식은 시스템이 만든다.
+ * 2026-12-03). 세그먼트 사이 글(literalText)과 같은 결정 — 보이는 형식은 시스템이 만든다.
  * text = 그리는 글(오전/오후 세그먼트만 — 시 · 분은 react-aria가 숫자로 만든 글 그대로) · valueText = aria-valuetext(오전/오후 · 시 — 값이 있을 때)
  * 값: 오전 0 · 오후 1(react-stately IncompleteDate) · 비면 react-aria의 자리 표시자 값(00:00 — 오전)
  */

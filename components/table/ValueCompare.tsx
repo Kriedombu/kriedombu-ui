@@ -62,7 +62,7 @@ export function ValueCompare({
     (s === "different" && (emphasize === "both" || emphasize === side)) ||
     (s === "onlyLeft" && side === "left") ||
     (s === "onlyRight" && side === "right")
-  // 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6)
+  // 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로
   const value = (v: ReactNode) => (blank(v) ? <EmptyValue /> : v)
   if (!rows.length)
     return (

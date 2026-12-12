@@ -5,7 +5,7 @@
 //  - --kui-float-h: 하단 바(60) · SplitPane의 이동 버튼 그룹 — 바 윗변이 화면 아래에서 얼마나 떨어졌나(키버전 올림 포함).
 //    scroll-padding · 토스트가 읽는다. 쌓인 바는 맨 위 것의 윗변이라 합이 아니라 큰 것, 둘이면 개발 때 경고
 //  - --kui-top-h: 셸 밖 최소 높이에서 빼는 위 밴드(55 strip) + 앱의 검토 바 — 둘 다 쌓이므로 합
-//  - --kui-bottom-h: 화면 아래에 고정한 바의 쉬는 높이(바 + 띄움 · 키버전 올림 뺌 — 결정 161 G14). 쌓이므로 합.
+//  - --kui-bottom-h: 화면 아래에 고정한 바의 쉬는 높이(바 + 띄움 · 키버전 올림 뺌). 쌓이므로 합.
 //    --kui-screen-h가 이만큼 줄고(tokens.css) 문서 끝 여백은 html padding-bottom 한 곳(base.css — WCAG C43 · EUI EuiBottomBar 패턴).
 //    쌓는 차례: 앱 바(usePageVar)가 아래부터 적은 차례로, 패키지 바(StickyBar)는 그 위 — 패키지 바는 아래 몫을 --_below로 받는다
 // 지우면(바가 사라지면) 기본값(CSS의 4rem · 0px)으로 돌아간다

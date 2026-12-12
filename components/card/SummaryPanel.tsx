@@ -2,7 +2,7 @@
 
 // 54 SummaryPanel · AsidePanel · ActivityPanel — 요약 패널 · 사이드 영역 · 활동 카드(명세 40의 54 · 05 40-15 · 40-16 · 40-17)
 // 원본: 대런 어드민 components/kit/side-panel.tsx:12-61 · 77-126 · 웹 checkout-form.tsx:510-533(sticky 패널)
-// sticky(isSticky)는 제거했다 — sticky로 두는 길은 템플릿 하나(DetailPage · FormPage asideSticky · 결정 161 G7-8). 패널 · 카드에 sticky를 두는 레퍼런스가 없고(Polaris Card · Carbon Tile · Radix Card)
+// sticky(isSticky)는 제거했다 — sticky로 두는 길은 템플릿 하나(DetailPage · FormPage asideSticky). 패널 · 카드에 sticky를 두는 레퍼런스가 없고(Polaris Card · Carbon Tile · Radix Card)
 // 한 사이드 영역 안 패널 둘이 같은 top에 겹쳐 올라타는 패턴을 막는다
 // 활동의 아바타는 88 Avatar(크기 text — 본문 줄 + 보조 줄, 장식)
 import type { ReactNode } from "react"

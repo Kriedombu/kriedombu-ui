@@ -10,7 +10,7 @@
 //   ⑦ 액션 바 아이콘 — 헤더 액션 슬롯(page-actions) 한 줄에서 글 앞 아이콘이 있는 버튼과 없는 버튼을 섞지 않음(
 //      Carbon Button 「showing an icon for each button in a button group or showing no icons」). 「더보기」(page-more — 글 + 꺾쇠)는 세지 않는다
 //   ⑧ 상품 사진 비율 하나 — 한 페이지에 보이는 세로 상품 카드(product-card · data-orientation vertical)의 그림 템플릿 비율(data-ratio)이 한 가지(기초 5
-//      「사진 비율은 한 화면에서 하나」 · docs/기초-나머지.md 5). 형은 그리드 하나 = 비율 하나(CardGrid photoRatio)까지만 지킨다 —
+//      「사진 비율은 한 화면에서 하나」). 형은 그리드 하나 = 비율 하나(CardGrid photoRatio)까지만 지킨다 —
 //      그리드가 둘이거나 그리드 밖 카드(ratio)가 섞이면 여기서 검사한다. 가로 variant(줄 썸네일)는 그림 템플릿을 비율로 고르지 않아 세지 않는다
 //   ⑨ 크기 0인 그림 — 보이는(checkVisibility) 그림 템플릿(Photo 루트 data-slot="photo" · 사진 관리 항목 data-photo)의 너비 또는 높이가 1px 아래(
 //      웹 d-l1 상세: 세로 flex 패널 안 `mx-auto max-w-36` 래퍼가 교차축 auto 여백이라 내용 너비 0으로 줄고, 제 너비가 없는 비율 템플릿이 0×0 → 빈 막대) ·

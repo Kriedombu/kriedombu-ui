@@ -181,7 +181,7 @@ export function FileField({
   const optional = isOptional && mark === "optional"
   const chosen = files.length > 0
   // 고른 파일도 업로드한 파일도 없을 때 상태 글은 브라우저가 파일 필드 이름에 붙이는 「선택된 파일 없음」과 같은 뜻 —
-  // 그때만 낭독에서 숨긴다(결정 174 C12 · 같은 것을 다른 말로 두 번). 업로드한 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
+  // 그때만 낭독에서 숨긴다(같은 것을 다른 말로 두 번). 업로드한 파일 · 고른 파일 · 끌어 놓기 글은 그대로 읽는다
   const blank = !chosen && !current
   const status = chosen
     ? files.map((f) => `${f.name} (${formatBytes(f.size)})`).join(", ")
@@ -287,7 +287,7 @@ export function FileField({
             ]
               .filter(Boolean)
               .join(" ")}
-            // 늘 적는다 — 비어 있는 필수 필드를 Chromium이 첫 화면부터 「입력 오류」로 내보내지 않게(결정 174 B2 · 제출 뒤 오류에서 true)
+            // 늘 적는다 — 비어 있는 필수 필드를 Chromium이 첫 화면부터 「입력 오류」로 내보내지 않게(제출 뒤 오류에서 true)
             aria-invalid={isInvalid === true}
             data-focus-target=""
             className="kui-sr-only"

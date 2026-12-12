@@ -31,7 +31,7 @@ const emit = () => listeners.forEach((l) => l())
 export type LeaveStep = "ask" | "stay" | "go"
 const steps = new Set<(step: LeaveStep) => void>()
 const tell = (step: LeaveStep) => steps.forEach((l) => l(step))
-/** 묻는 동안(ask) · 「계속 입력」(stay) · 「떠나기」(go) — 누른 이동이 묻는 동안 멈추고, 머물면 없던 일이 된다(W2 D2 100) */
+/** 묻는 동안(ask) · 「계속 입력」(stay) · 「떠나기」(go) — 누른 이동이 묻는 동안 멈추고, 머물면 없던 일이 된다 */
 export const watchLeaveSteps = (l: (step: LeaveStep) => void) => {
   steps.add(l)
   return () => {
@@ -147,7 +147,7 @@ export function requestLeave(go: () => void) {
       )
   }
   if (!anyDirty() || !listeners.size) return go()
-  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 내비게이션 진행 바가 먼저 뜨지 않게(W2 D2 100)
+  // 물을 것이 정해진 때 바로 알린다 — 메뉴가 닫히기를 기다리는 동안(부하에서 150ms 넘게) 내비게이션 진행 바가 먼저 뜨지 않게
   tell("ask")
   afterMenusClose(() =>
     // 메뉴가 닫히며 포커스를 연 버튼으로 돌려준 다음

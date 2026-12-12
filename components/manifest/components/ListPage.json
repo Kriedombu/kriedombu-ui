@@ -5,7 +5,7 @@
   "import": "import { ListPage } from \"kriedombu-ui\"",
   "summary": "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 헤더 · 주요 액션 · 얼럿 · 목록, 왼쪽 필터 영역은 filter",
   "avoid": "한 객체는 DetailPage · 목록 옆에 상세를 붙이면 ListDetailPage",
-  "description": "목록 템플릿 — 왼쪽 필터 영역이 있으면 열마다 위아래 --sec(필터 영역의 세로선이 헤더 아래부터 닿게 — W2 판정 3-3)",
+  "description": "목록 템플릿 — 왼쪽 필터 영역이 있으면 열마다 위아래 --sec(필터 영역의 세로선이 헤더 아래부터 닿게)",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",

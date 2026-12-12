@@ -44,7 +44,7 @@ export function AriaRouter({
   children: ReactNode
 }) {
   const value = useMemo(() => ({ link, timeZone }), [link, timeZone])
-  // 고스트 클릭 막기(결정 186 — ghost-click.ts) — 앱 루트에 한 번. 레이아웃 효과라 자식의 효과(이탈 확인의 클릭 듣개)보다 먼저 듣는다
+  // 고스트 클릭 막기(ghost-click.ts) — 앱 루트에 한 번. 레이아웃 효과라 자식의 효과(이탈 확인의 클릭 듣개)보다 먼저 듣는다
   useLayoutEffect(() => guardGhostClicks(), [])
   return (
     <I18nProvider locale={locale}>

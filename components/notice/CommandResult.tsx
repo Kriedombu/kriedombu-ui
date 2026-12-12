@@ -39,7 +39,7 @@ export type CommandResult = {
   | {
       /**
        * 화면 새로고침(ReloadButton — 지금 주소의 문서를 다시 엶) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에.
-       * 다시 시도와 함께 두지 않는다(결정 161 G11-6)
+       * 다시 시도와 함께 두지 않는다
        */
       reload: true
       retry?: never
@@ -102,7 +102,7 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
   const textId = useId()
   const n = entry?.n ?? 0
   const isFocused = entry?.isFocused ?? false
-  // 포커스를 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 슬롯을 NVDA가 「빈줄」로 읽는다.
+  // 포커스를 받을 때만 tabindex를 단다(GOV.UK Frontend setFocus). 늘 달면 빈 슬롯을 NVDA가 「빈줄」로 읽는다.
   // 옮길 결과가 오면 달고, 포커스가 떠나면 뗀다. 포커스가 있는 동안은 다음 결과 · 비우기에도 떼지 않는다(포커스가 본문으로 사라지지 않게)
   const [isHere, setHere] = useState(false)
   const [left, setLeft] = useState(0)

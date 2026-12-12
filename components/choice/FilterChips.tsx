@@ -16,7 +16,7 @@ import { Tooltip } from "../overlay/Tooltip.tsx"
 import { useCut } from "./use-cut.ts"
 import { useRenderState } from "../core/render-state.ts"
 
-// × 그림 둘레(lucide X 24 상자의 선 6-18 + 선 반폭 1)로 자른 상자 — 7로 그리면 선 굵기 1 그대로, 칸 = 그림(W2 판정 1)
+// × 그림 둘레(lucide X 24 상자의 선 6-18 + 선 반폭 1)로 자른 상자 — 7로 그리면 선 굵기 1 그대로, 칸 = 그림
 const X_BOX = "5 5 14 14"
 
 export type FilterChip = { key: string; label: string }

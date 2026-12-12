@@ -16,7 +16,7 @@ export type SelectProps = ChoiceFieldProps & {
   placeholder?: string
   /** 맨 위 한 항목 — 고르면 null */
   emptyOption?: string
-  /** 폼은 full, 툴바는 글 길이(fit). 부모의 1/2 · 1/4는 half · quarter(20 0-1 — W2 판정 5-1) */
+  /** 폼은 full, 툴바는 글 길이(fit). 부모의 1/2 · 1/4는 half · quarter(20 0-1) */
   width?: "fit" | FieldWidth
 }
 

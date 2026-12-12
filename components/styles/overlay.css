@@ -219,7 +219,7 @@
     max-height: min(85dvh, 100%);
     border-radius: var(--kui-dlg-r) var(--kui-dlg-r) 0 0;
   }
-  /* 58 위 드로어(D9 · 결정 115) — 59 bottom sheet를 위아래 뒤집은 형태: 너비 100% · 높이 내용만큼 85dvh까지 · 아래 radius --dlg-r · 손잡이 없음 */
+  /* 58 위 드로어 — 59 bottom sheet를 위아래 뒤집은 형태: 너비 100% · 높이 내용만큼 85dvh까지 · 아래 radius --dlg-r · 손잡이 없음 */
   .kui-sheet[data-place="top"] {
     width: 100%;
     max-height: min(85dvh, 100%);
@@ -264,7 +264,7 @@
   }
 
   /* 60 하단 고정 바 — 그림자는 데모의 값(만든 쪽 · Radix에 없음) */
-  /* 아래 몫(--_below) — 화면 아래에 먼저 sticky 바(앱 바)의 쉬는 높이 합. 컴포넌트가 적는다(결정 161 G14 — 쌓아 올림) */
+  /* 아래 몫(--_below) — 화면 아래에 먼저 sticky 바(앱 바)의 쉬는 높이 합. 컴포넌트가 적는다(쌓아 올림) */
   .kui-sticky {
     --_below: 0px;
     --_lift: 0px;

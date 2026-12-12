@@ -213,7 +213,7 @@ export function AddressFields({
           void find()
         },
         onFocus: () => postcode.preload?.(),
-        // 누르면 검색 창이 열린다고 알린다(결정 174 C15 — ARIA 1.2 textbox의 aria-haspopup)
+        // 누르면 검색 창이 열린다고 알린다(ARIA 1.2 textbox의 aria-haspopup)
         "aria-haspopup": "dialog" as const,
       }
     : undefined

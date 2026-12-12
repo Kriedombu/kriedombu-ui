@@ -1,4 +1,4 @@
-// 89 시드 색 자리 표시자의 색 역할 — placeholder-1 … 6(바탕) · placeholder-1-foreground …(글) (D9 결정 115)
+// 89 시드 색 자리 표시자의 색 역할 — placeholder-1 … 6(바탕) · placeholder-1-foreground …(글)
 // 색은 테마 담당이라(00-공통 · 01-테마 — 크기 토큰에 색을 두지 않는다) 프리셋 테마 · 뽑은 테마가 모두 이 여섯 쌍을 라이트 · 다크로 갖는다.
 // 시드와 상관없는 고정 값 — 테마를 바꿔도 같은 시드는 같은 색 이름(값은 모드마다)
 // - 색 수 여섯: Carbon for IBM Products UserAvatar의 색 여섯(cyan · gray · green · magenta · purple · teal — 사람마다 칸 색을 고르는 자리)

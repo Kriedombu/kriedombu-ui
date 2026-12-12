@@ -79,7 +79,7 @@
     }
   }
 
-  /* 54 SummaryPanel — sticky는 패널이 아니라 템플릿 사이드 영역 전체(DetailPage · FormPage asideSticky — 결정 161 G7-8) */
+  /* 54 SummaryPanel — sticky는 패널이 아니라 템플릿 사이드 영역 전체(DetailPage · FormPage asideSticky) */
   .kui-summary-head {
     display: flex;
     flex-direction: column;
@@ -150,11 +150,11 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 55 Banner block — 홍보 패널(결정 161 누락 기능 G6). 테두리 없음 · 링크면 올림에 제목 밑줄.
-     바탕: 액션이 있으면 옅은 패널 --sel · 글 --foreground(primary 버튼이 --action이라 같은 바탕에 묻힘 — G6-4), 없으면 --action · --action-foreground(데모).
-     eyebrow는 LinkCard eyebrow 값(--kui-x · 보조 텍스트 색 — G6-3 · --action 바탕에서는 바탕 위 글색). 제목 --kui-t(G6-11 — 밀도 따라감).
-     그림은 패널 안쪽 여백 안 끝 열 · 글 3 : 그림 2(G6-5 — Polaris MediaCard · Dawn split) · 패널 컨테이너 640 아래에서 한 열 — 장식(alt="")이면 숨김 · 뜻 있으면 글 위(G6-6).
-     최소 높이 없음(G6-12 — 글 · 그림 높이대로). 액션 바 위 여백 --kui-space-3은 판정 그림의 값(근거 없음 — 그림으로 판정) */
+  /* 55 Banner block — 홍보 패널. 테두리 없음 · 링크면 올림에 제목 밑줄.
+     바탕: 액션이 있으면 옅은 패널 --sel · 글 --foreground(primary 버튼이 --action이라 같은 바탕에 묻힘), 없으면 --action · --action-foreground(데모).
+     eyebrow는 LinkCard eyebrow 값(--kui-x · 보조 텍스트 색 · --action 바탕에서는 바탕 위 글색). 제목 --kui-t(밀도 따라감).
+     그림은 패널 안쪽 여백 안 끝 열 · 글 3 : 그림 2(Polaris MediaCard · Dawn split) · 패널 컨테이너 640 아래에서 한 열 — 장식(alt="")이면 숨김 · 뜻 있으면 글 위.
+     최소 높이 없음(글 · 그림 높이대로). 액션 바 위 여백 --kui-space-3은 판정 그림의 값(근거 없음 — 그림으로 판정) */
   .kui-banner-box {
     container: kui / inline-size;
     width: 100%;
@@ -355,7 +355,7 @@
     gap: var(--kui-k);
     min-width: 0;
   }
-  /* 제목은 두 줄에서 말줄임 — 상품 카드 이름(.kui-product-name)과 같은 줄 수(결함 F12 · 웹 D12 긴 제목이 여섯 줄로 카드를 늘임).
+  /* 제목은 두 줄에서 말줄임 — 상품 카드 이름(.kui-product-name)과 같은 줄 수(긴 제목이 여섯 줄로 카드를 늘임).
      접는 것은 보이는 글만 — 접근 가능한 이름은 카드 링크 전체 글 그대로 */
   .kui-link-card-title {
     display: -webkit-box;
@@ -378,7 +378,7 @@
     line-height: var(--kui-x-lh);
     color: var(--muted);
   }
-  /* card의 위 글 · 이미지 영역 · 가로 형태(D9 결정 115). 위 글은 보조 글과 같은 --x · muted, 칩 여럿이면 줄바꿈(사이 4).
+  /* card의 위 글 · 이미지 영역 · 가로 형태. 위 글은 보조 글과 같은 --x · muted, 칩 여럿이면 줄바꿈(사이 4).
      세로 그림은 Radix Inset side="top" — 카드 여백만큼 위 · 양옆으로 나가 선 안쪽 끝까지(위 두 radius = radius − 1 · 아래 radius 없음 — 50 flush와 같은 위치).
      가로 그림은 열 96(기초 5 크기 단계) · 안쪽 여백 안 · 위 맞춤 · 그림 radius는 그림 제 것(89 --card-r × 0.75) */
   .kui-link-card-eyebrow {
@@ -514,7 +514,7 @@
     }
   }
 
-  /* 52 StatTiles — 한 패널을 타일로(Radix Card surface variant · W2 판정 5): 흰 바탕 surface · 바깥 press-border 1 · 타일 사이 separator 1 구분선(양 끝 --card-p 띄움 · W2 D2 52) · 올림 hover · 포커스 안쪽 2(-4) */
+  /* 52 StatTiles — 한 패널을 타일로(Radix Card surface variant): 흰 바탕 surface · 바깥 press-border 1 · 타일 사이 separator 1 구분선(양 끝 --card-p 띄움) · 올림 hover · 포커스 안쪽 2(-4) */
   .kui-stat-tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -537,7 +537,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* 타일 사이는 구분선(W2 D2 52 「가장자리 border와 안쪽 border가 맞닿지 않았으면」) — 타일 사이 1px 틈(gap)에 separator 선을 긋고
+  /* 타일 사이는 구분선(「가장자리 border와 안쪽 border가 맞닿지 않았으면」) — 타일 사이 1px 틈(gap)에 separator 선을 긋고
      양 끝을 패널 안 여백(--card-p — 타일의 안쪽 여백)만큼 띄워 바깥 테두리와 닿지 않음(Material 3 Divider 「inset」 — 띄움은 내용의 시작과 맞춤).
      세로선 = 행의 첫 타일이 아닌 타일의 앞(::before · 위아래 띄움) · 가로선 = 첫 행이 아닌 타일의 위(::after · 좌우 띄움).
      열 수(1 · 2 · 4 — 아래 컨테이너 질의)마다 어느 타일이 행의 처음 · 첫 행인지 정한다 */
@@ -620,7 +620,7 @@
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  /* 글 값(결정 161 · 누락 기능 G8) — 숫자와 같은 값 영역(--kui-t 700 · 본문색 — Ant Design Statistic) · 고정폭 숫자는 숫자에만(Polaris Text numeric) ·
+  /* 글 값 — 숫자와 같은 값 영역(--kui-t 700 · 본문색 — Ant Design Statistic) · 고정폭 숫자는 숫자에만(Polaris Text numeric) ·
      길면 낱말 사이에서 줄바꿈하고 자르지 않음(규칙 26 — 긴 낱말은 위 overflow-wrap이 끊음) */
   .kui-stat-value[data-text] {
     font-variant-numeric: normal;
@@ -662,13 +662,13 @@
     }
   }
 
-  /* 50 ProductCard — 옅은 테두리 variant 둘(W2 판정 4-3 · 9차 시안 값): 선 1px separator(48 Panel과 같은 읽는 패널 선) · radius --card-r · 바탕 surface.
+  /* 50 ProductCard — 옅은 테두리 variant 둘(시안 값): 선 1px separator(48 Panel과 같은 읽는 패널 선) · radius --card-r · 바탕 surface.
      flush(기본) 사진은 선 안쪽 위 끝까지(위 두 radius = radius − 1 · 아래 radius 없음) · 안쪽 여백은 글 쪽만(정보 · 값 영역 좌우 --card-p · 아래 --card-p).
      inset 안쪽 여백 둘레 --card-p · 사진도 안쪽(사진 radius는 89 그대로 --card-r × 0.75).
      올림은 선이 separator → border(한 단계 진한 선) + 이름 밑줄 — 링크 영역에 올렸을 때만. :has()를 쓰지 않으려고 링크의 ::after가 카드 선 위에 겹쳐 그린다.
      링크 영역이 남는 높이를 가져 같은 행의 값 줄이 맞는다. 사진의 템플릿 · 자리 표시자는 89(photo.css)
-     배지는 사진 안 오른쪽 위(위 8 · 오른쪽 8)에 세로로 쌓고(사이 4) 클릭을 받지 않는다 — 누르면 밑의 사진(링크)으로 감(W2 판정 2).
-     링크 영역 ↔ 값 영역(규격 → 가격)은 정보 글줄 사이와 같은 4 — 카드 행 사이(그리드 16 — W2 판정 4-2)보다 뚜렷이 좁게(W2 판정 2-1) */
+     배지는 사진 안 오른쪽 위(위 8 · 오른쪽 8)에 세로로 쌓고(사이 4) 클릭을 받지 않는다 — 누르면 밑의 사진(링크)으로 감.
+     링크 영역 ↔ 값 영역(규격 → 가격)은 정보 글줄 사이와 같은 4 — 카드 행 사이(그리드 16)보다 뚜렷이 좁게 */
   .kui-product {
     position: relative;
     display: flex;
@@ -787,7 +787,7 @@
   .kui-product-badges:empty {
     display: none;
   }
-  /* 사진 위 배지는 모두 바탕 있는 티켓(W2 D2 50 — 사진 때문에 바탕 없는 글이 잘 안 보였다). 69 StatusBadge는 제 톤 그대로,
+  /* 사진 위 배지는 모두 바탕 있는 티켓(사진 때문에 바탕 없는 글이 잘 안 보였다). 69 StatusBadge는 제 톤 그대로,
      글만 전달한 표시(「신상품」 · 「반품 불가」)는 69 neutral과 같은 무채 티켓(바탕 default-soft · 여백 · radius · 글 크기 · 500) —
      앱이 준 글색은 그대로 둔다. 바탕은 불투명이라 사진과 상관없이 글 대비가 정해진다(네 테마 4.5 이상 — 테스트) */
   .kui-product-badges > :not(.kui-badge):not(.kui-sr-only) {
@@ -816,7 +816,7 @@
   .kui-product-price .kui-price-note {
     flex-basis: 100%;
   }
-  /* 50 배지 위치(D10 ①) — 사진 위 겹침은 세로 photo만(data-badges-at="photo" — 위 규칙 그대로). media · 가로 형태는 그림 밖 값 영역의 값 다음 줄:
+  /* 50 배지 위치 — 사진 위 겹침은 세로 photo만(data-badges-at="photo" — 위 규칙 그대로). media · 가로 형태는 그림 밖 값 영역의 값 다음 줄:
      흐름 안 · 가로로 놓고 넘치면 다음 줄(사이 4) · 시작 맞춤 · 티켓 스타일은 그대로(위 :not(.kui-badge) 규칙). 값 영역 사이(8)는 값 → 배지 → 동작 그대로.
      variant · 방향마다 겹침 위치(위 · 오른쪽 · 최대 너비)를 적은 위 규칙보다 뒤 · 더 구체적이라 그것들을 모두 오버라이드한다 */
   .kui-product[data-badges-at="buy"][data-orientation][data-variant]
@@ -829,10 +829,10 @@
     justify-content: flex-start;
     max-width: 100%;
   }
-  /* 50 이미지 영역 · 위 글 · 설명 · 가로 형태(D9 결정 115). 이미지 영역은 사진 영역과 같은 위치 · radius(flush 위 두 radius = radius − 1 · inset --card-r × 0.75).
+  /* 50 이미지 영역 · 위 글 · 설명 · 가로 형태. 이미지 영역은 사진 영역과 같은 위치 · radius(flush 위 두 radius = radius − 1 · inset --card-r × 0.75).
      위 글은 품번과 같은 --x · muted(칩 여럿이면 줄바꿈 · 사이 4) · 설명은 --x · muted 두 줄까지.
      가로는 그림 열 96(기초 5 크기 단계) 왼쪽 · 위 맞춤 · 글 오른쪽, 두 형태 모두 안쪽 여백 둘레 --card-p(flush의 「사진 위 끝까지」는 세로에서만) ·
-     값 영역은 글 열과 시작을 맞춤 · 배지는 값 다음 줄(D10 ① — 앞은 그림 오른쪽 위 8) */
+     값 영역은 글 열과 시작을 맞춤 · 배지는 값 다음 줄(앞은 그림 오른쪽 위 8) */
   .kui-product-media {
     display: block;
     min-width: 0;
@@ -844,9 +844,9 @@
     border-radius: calc(var(--kui-card-r) - 1px) calc(var(--kui-card-r) - 1px) 0
       0;
   }
-  /* 세로 형태 이미지 영역은 템플릿 — 비율은 그리드 하나가 정함(결정 161 G10: 94 CardGrid photoRatio · 그리드 밖은 카드 ratio · 기본 1:1 — 카드의 data-ratio).
-     넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(D9 판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」 · G10-5 템플릿이 이김).
-     세로로 긴 비율(2:3 · 3:4)도 카드 너비를 다 씀(G10-4). 비율 값은 110 비율 템플릿(photo.css)과 같은 여섯.
+  /* 세로 형태 이미지 영역은 템플릿 — 비율은 그리드 하나가 정함(94 CardGrid photoRatio · 그리드 밖은 카드 ratio · 기본 1:1 — 카드의 data-ratio).
+     넣은 그림의 비율(2:3 표지 등)이 카드 길이를 정하지 않는다(판정 「카드 전체 길이 대비 그림 영역이 많이 길어보여」 · 템플릿이 이김).
+     세로로 긴 비율(2:3 · 3:4)도 카드 너비를 다 씀. 비율 값은 110 비율 템플릿(photo.css)과 같은 여섯.
      안의 비율 템플릿(110 · 89)은 템플릿을 채운다 — 자리 표시자 · 표지 글은 가운데, 사진은 89 fit(cover면 잘림). 사진 갈래는 89가 같은 비율로 템플릿을 그림 */
   .kui-product[data-orientation="vertical"] .kui-product-media {
     aspect-ratio: 1;
@@ -1025,7 +1025,7 @@
       rotate var(--kui-motion-moderate-01) var(--kui-ease-out),
       transform var(--kui-motion-moderate-01) var(--kui-ease-out);
   }
-  /* 51 펼침 모션 — 모든 variant(line · card · divided · Disclosure · LatestFold) 같은 값(W2 D2 51): 높이 150ms --ease-out-quad · 투명도 150ms --ease-out ·
+  /* 51 펼침 모션 — 모든 variant(line · card · divided · Disclosure · LatestFold) 같은 값: 높이 150ms --ease-out-quad · 투명도 150ms --ease-out ·
      꺾쇠 150ms --ease-out(HeroUI Accordion의 곡선 · accordion.css 104-120 — HeroUI 기본 200ms를 divided의 150ms에 맞춤 · Carbon $duration-moderate-01).
      line · Disclosure · LatestFold는 HeroUI(react-aria)가 높이를 측정해 주고, card · divided는 Disclosure.tsx가 측정한다. 동작 줄이기면 없음 */
   .kui-fold-panel.kui-fold-panel,
@@ -1156,7 +1156,7 @@
     border-top: 1px solid var(--separator);
   }
 
-  /* 51 divided — 구분선만(W2 판정 2-2): 테두리 · 바탕 없음 · 그룹 사이에만 separator · 헤더 좌우 0 · --b 600 · 포커스 바깥 2 ·
+  /* 51 divided — 구분선만: 테두리 · 바탕 없음 · 그룹 사이에만 separator · 헤더 좌우 0 · --b 600 · 포커스 바깥 2 ·
      펼친 안 아래 16. 펼침 모션은 위 「51 펼침 모션」(모든 variant 같음) */
   .kui-faq[data-variant="divided"] {
     gap: 0;
@@ -1367,7 +1367,7 @@
     gap: var(--kui-card-p);
     min-width: 0;
   }
-  /* 필드 영역 — 폼 필드 그룹(네 열 그리드 · 필드 너비 half · quarter가 나란히 — input.css 폼 템플릿 · W2 판정 5-1) */
+  /* 필드 영역 — 폼 필드 그룹(네 열 그리드 · 필드 너비 half · quarter가 나란히 — input.css 폼 템플릿) */
   .kui-edit-fields {
     container: kui-fields / inline-size;
     display: grid;

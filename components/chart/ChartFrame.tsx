@@ -74,7 +74,7 @@ export function ChartFrame({
 }
 
 /** 그림 속 값을 숨긴 표로 — role=img 안(막대 · 점 · 축 글)은 스크린 리더가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
- *  보이는 그림은 그대로 · 스크린 리더는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
+ *  보이는 그림은 그대로 · 스크린 리더는 표 탐색으로 값마다(W3C WAI Complex Images 「자료 표」) */
 export function ChartData({
   rows,
 }: {

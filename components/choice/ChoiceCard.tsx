@@ -78,7 +78,7 @@ function One({
   ...props
 }: Extract<ChoiceCardProps, { type?: "single" }>) {
   const f = splitField(props)
-  // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
+  // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(여럿은 체크박스가 말함)
   const readOnly = useCopy().select.readOnly
   const said = f.isReadOnly && readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)

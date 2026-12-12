@@ -52,7 +52,7 @@ export function useInstantSearch<T>({
   }
 }
 
-/** 검색 필드 고르기 상태(6차 #29) — 주소의 field로 시작하고 주소가 바뀌면 따라간다. 필드만 바꿀 때는 주소에 포함하지 않는다 */
+/** 검색 필드 고르기 상태 — 주소의 field로 시작하고 주소가 바뀌면 따라간다. 필드만 바꿀 때는 주소에 포함하지 않는다 */
 export function useSearchField(urlField: string | undefined, all = "all") {
   const [value, setValue] = useRenderState(urlField ?? all)
   const [seen, setSeen] = useState(urlField)

@@ -67,7 +67,7 @@ export function SelectBase({
   const said = [
     f.isRequired && copy.select.required,
     f.isReadOnly && copy.select.readOnly,
-    // 오류도 이름에 — useSelect는 버튼에 aria-invalid를 걸지 않고 버튼 역할의 aria-invalid는 ARIA 1.3에서 빠진다(결정 174 B1)
+    // 오류도 이름에 — useSelect는 버튼에 aria-invalid를 걸지 않고 버튼 역할의 aria-invalid는 ARIA 1.3에서 빠진다
     f.isInvalid && copy.select.invalid,
   ]
     .filter(Boolean)

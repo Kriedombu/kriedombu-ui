@@ -383,7 +383,7 @@ const noArbitraryWidth = tokenRule(
   "no-arbitrary-width",
   "임의 너비 값(w-[…] · max-w-[…] · 그리드 열 grid-cols-[…])을 쓰지 않는다 — 배치 컴포넌트의 열거형으로(no-arbitrary-values)",
   (tok) =>
-    arbitraryWidthOf(tok) !== "날 값"
+    arbitraryWidthOf(tok) !== "하드코딩 값"
       ? null
       : /^grid-cols-/.test(utilityOfToken(tok))
         ? `임의 열 너비 ${tok} — ${GRID_REPLACES}, 본문 사이드 영역은 템플릿의 사이드 영역 너비 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 참조하는 [var(--kui-…)]는 됩니다)`

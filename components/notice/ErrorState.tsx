@@ -16,11 +16,11 @@ export type ErrorStateProps = DomProps & {
   description?: string
   /** 뒤로(테두리) → 다시 시도 · 홈으로(주) */
   actions?: ReactNode
-  /** 주면 다시 시도(9 RetryButton)를 버튼 그룹 끝에 그린다 — page는 primary 버튼 · block은 테두리. 연달아 누르면 쉬는 시간(W2 D2 71) */
+  /** 주면 다시 시도(9 RetryButton)를 버튼 그룹 끝에 그린다 — page는 primary 버튼 · block은 테두리. 연달아 누르면 쉬는 시간 */
   onRetry?: () => void | Promise<unknown>
   /** 다시 시도 글 — 기본 retry.label */
   retryLabel?: string
-  /** 다시 시도 화살표의 위치 — start 글 앞 · end 글 뒤(9 RetryButton iconPlacement · W2 D2 71) */
+  /** 다시 시도 화살표의 위치 — start 글 앞 · end 글 뒤(9 RetryButton iconPlacement) */
   retryIconPlacement?: "start" | "end"
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** 나중에 생긴 실패면 role="alert" */
@@ -32,7 +32,7 @@ export type ErrorStateProps = DomProps & {
   /** 덧붙임 — 설명 아래 · 버튼 그룹 위(성공 + 경고의 65 얼럿 · 불러오는 중의 71 등) */
   children?: ReactNode
   /** 그려지면 제목에 포커스(tabIndex -1) — 전체 페이지 안내(05 정한 것 34 「4A는 제목에 포커스」) · 앱 오류 화면(error.tsx · global-error.tsx · not-found.tsx).
-   *  그리다 던져 화면이 바뀌면 누른 버튼이 사라져 포커스가 body로 떨어지고 스크린 리더는 말하지 않는다(세 엔진 잼 — 결정 198 ④ E4) */
+   *  그리다 던져 화면이 바뀌면 누른 버튼이 사라져 포커스가 body로 떨어지고 스크린 리더는 말하지 않는다(세 엔진 잼) */
   focusTitle?: boolean
 }
 

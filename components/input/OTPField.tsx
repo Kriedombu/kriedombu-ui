@@ -125,7 +125,7 @@ export function OTPField({
         inputClassName="kui-otp-input"
       >
         <InputOTP.Group
-          // 칸은 그림만 — 값은 아래 입력 칸이 읽는다(결정 174 C5 · 같은 숫자를 두 번 듣지 않게)
+          // 칸은 그림만 — 값은 아래 입력 칸이 읽는다(같은 숫자를 두 번 듣지 않게)
           aria-hidden="true"
           className="kui-otp-group"
           style={{ "--kui-otp-n": maxLength } as React.CSSProperties}

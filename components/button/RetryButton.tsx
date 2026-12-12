@@ -13,9 +13,9 @@ export type RetryButtonProps = DomProps & {
   label?: string
   /** 오류 화면의 주요 액션은 primary */
   variant?: "outline" | "primary"
-  /** md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 다이얼로그(66)은 sm(W2 D2 66) */
+  /** md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 다이얼로그(66)은 sm */
   size?: "md" | "sm"
-  /** 도는 화살표의 위치 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 패턴 · W2 D2 71) */
+  /** 도는 화살표의 위치 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 패턴) */
   iconPlacement?: "start" | "end"
 }
 
@@ -24,7 +24,7 @@ const TURN_MS = 600
 /** 끝을 모를 때 처리 중을 푸는 시간 */
 const UNKNOWN_MS = 1200
 /**
- * 연달아 다시 시도할 때의 쉬는 시간(W2 D2 71) — 쉰 뒤 30초 안에 다시 누르면 이어 센다. 두 번까지는 쉬지 않고,
+ * 연달아 다시 시도할 때의 쉬는 시간 — 쉰 뒤 30초 안에 다시 누르면 이어 센다. 두 번까지는 쉬지 않고,
  * 세 번째부터 2 · 4 · 8 · 16초, 그 뒤로는 30초에서 멈춘다(지수 물러남 + 상한 — AWS Well-Architected REL05-BP03 · 권고 기록)
  */
 const FREE = 2
@@ -91,7 +91,7 @@ export function RetryButton({
     if (Date.now() - s.at > STREAK_MS) s.n = 0
     s.n++
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 스피너로 바꾸지 않는다(W2 D2 71). 동작 줄이기면 돌지 않는다
+    // 처리 중 내내 글과 화살표가 그대로 있고 화살표만 돈다 — 가운데 스피너로 바꾸지 않는다. 동작 줄이기면 돌지 않는다
     setPhase("busy")
     let work: Promise<unknown>
     try {
@@ -119,7 +119,7 @@ export function RetryButton({
   const name = label ?? copy.retry.label
   const resting = phase === "rest"
   const busy = phase === "busy"
-  // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에(결정 174 C1)
+  // 앱이 준 이름(「사업자등록증.pdf 다시 시도」)을 지우지 않는다 — 쉼 · 처리 중 말은 그 이름 뒤에
   const own = (rest as { "aria-label"?: string })["aria-label"]
   const icon = <RotateCw size={16} className="kui-retry-icon" />
   return (

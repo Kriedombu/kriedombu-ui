@@ -1,6 +1,6 @@
 "use client"
 
-// 52 StatTiles — 숫자 타일(명세 40의 52 · 05 40-10 · 40-11 · 40-15) · 글 값 칸(결정 161 · 누락 기능 G8)
+// 52 StatTiles — 숫자 타일(명세 40의 52 · 05 40-10 · 40-11 · 40-15) · 글 값 칸
 // 링크가 있으면 한 패널을 칸으로 나눈 링크 타일, 없으면 읽는 패널 그룹. 원본: 대런 어드민 components/kit/stat-tiles.tsx:37-97
 import type { ReactNode } from "react"
 
@@ -22,7 +22,7 @@ type StatTileBase = {
   tone?: StatusTone
 }
 
-/** 칸 하나 — 값은 숫자 또는 짧은 글(결정 161 · 누락 기능 G8 — Ant Design Statistic `value: string | number`) */
+/** 칸 하나 — 값은 숫자 또는 짧은 글(Ant Design Statistic `value: string | number`) */
 export type StatTile = StatTileBase &
   (
     | {
@@ -34,7 +34,7 @@ export type StatTile = StatTileBase &
     | {
         /** 글 값(등급 · 상태 — 낱말 하나 둘) — 숫자와 같은 크기 · 길면 줄바꿈(자르지 않음) · 빈 글이면 「—」 */
         value: string
-        /** 글 값에는 단위가 없음 — 꼬리 글은 hint(G8-4) */
+        /** 글 값에는 단위가 없음 — 꼬리 글은 hint */
         unit?: never
       }
   )
@@ -61,7 +61,7 @@ export function StatTiles({
   const copy = useCopy()
   if (!tiles.length) return null
   const body = (t: StatTile, badge: boolean) => {
-    // 글 값(G8)은 숫자 서식 · 단위 · 비율을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
+    // 글 값은 숫자 서식 · 단위 · 비율을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
     const num = typeof t.value === "number" ? t.value : null
     const text = typeof t.value === "string" ? t.value : null
     const share =
@@ -81,7 +81,7 @@ export function StatTiles({
         <SrGap />{" "}
         {text !== null ? (
           <span className="kui-stat-value" data-text="">
-            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6) */}
+            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로 */}
             {text.trim() ? text : <EmptyValue />}
           </span>
         ) : (

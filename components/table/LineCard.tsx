@@ -222,7 +222,7 @@ export function LineCard({
       data-bad={bad ? "" : undefined}
       className="kui-line"
     >
-      {/* 썸네일은 꾸밈 — 바로 뒤 이름 링크와 같은 말을 두 번 읽지 않게(결정 174 C10 · ProductCard의 alt="" 규칙과 같음) */}
+      {/* 썸네일은 꾸밈 — 바로 뒤 이름 링크와 같은 말을 두 번 읽지 않게(ProductCard의 alt="" 규칙과 같음) */}
       <div className="kui-line-media" aria-hidden="true">
         {media}
       </div>

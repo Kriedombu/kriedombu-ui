@@ -64,8 +64,8 @@ export function AlertFrame({
             className="kui-alert-title"
             render={titleAs ? (p) => <h2 {...p} /> : undefined}
           >
-            {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 맨 앞 — 아이콘 영역(따로 선 블록)에 두면 NVDA가
-                앞 얼럿 끝 줄에 붙여 읽었다(결정 182 N3 · 3차 alert 「…입니다. 성공」) */}
+            {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(1.4.1). 제목 맨 앞 — 아이콘 영역(따로 선 블록)에 두면 NVDA가
+                앞 얼럿 끝 줄에 붙여 읽었다(alert 「…입니다. 성공」) */}
             <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
             <span className="kui-alert-title-text">{title}</span>
           </HeroAlert.Title>

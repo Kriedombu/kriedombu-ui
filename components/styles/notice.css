@@ -68,7 +68,7 @@
   .kui-toast[data-kind="info"] {
     --_kind: var(--info-foreground);
   }
-  /* 진행 바를 토스트 모양으로 자르는 템플릿 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
+  /* 진행 바를 토스트 모양으로 자르는 템플릿 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다 */
   .kui-toast-track {
     position: absolute;
     inset: 0;
@@ -385,7 +385,7 @@
     font-weight: var(--kui-weight-strong);
     color: var(--foreground);
   }
-  /* 제목에 포커스(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(포커스가 그리로 간 것을 알린다 · 116 오류 요약과 같은 패턴) */
+  /* 제목에 포커스(focusTitle — 05 정한 것 34) — 마우스로 눌러 바뀌어도 고리가 보인다(포커스가 그리로 간 것을 알린다 · 116 오류 요약과 같은 패턴) */
   .kui-error-title:focus {
     outline: 2px solid var(--focus);
     outline-offset: 2px;

@@ -1,7 +1,7 @@
 "use client"
 
 // 39 DataTable의 행 · 셀 요소 — 여기서만 만든다(명세 30의 0.6). 셀 내용은 DataTable.tsx가 서버에서 만든 것
-// 두 가지(표 · 리스트)를 그리고 부모 너비 400으로 하나만 보인다(리스트는 폰 — 400 아래만 · 400-639는 표 그대로 가로 스크롤 — W2 판정 3-5).
+// 두 가지(표 · 리스트)를 그리고 부모 너비 400으로 하나만 보인다(리스트는 폰 — 400 아래만 · 400-639는 표 그대로 가로 스크롤).
 // 숨은 것은 display:none이라 셀 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
@@ -52,7 +52,7 @@ const currentRow = (
   <tr {...(props as ComponentPropsWithRef<"tr">)} aria-current="true" />
 )
 /** 헤더 셀 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
- *  NVDA가 정렬 없는 헤더에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 헤더는 쓰지 않는다 */
+ *  NVDA가 정렬 없는 헤더에 「클릭 가능」을 붙인다. 정렬하는 헤더는 쓰지 않는다 */
 function plainHead(label?: string) {
   return function PlainHead(
     props: ComponentPropsWithRef<"th"> | ComponentPropsWithRef<"div">
@@ -251,7 +251,7 @@ export function DataTableView({
         id={c.id}
         isRowHeader={c === head}
         allowsSorting={can}
-        // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 헤더 셀이 함수라 비었다(결정 174 B8)
+        // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 헤더 셀이 함수라 비었다
         textValue={c.label || c.srLabel || c.id}
         render={can ? undefined : plainHead()}
         className="kui-table-th"

@@ -299,11 +299,11 @@ export function offThemeClass(token: string): "팔레트" | "임의 값" | null 
   return null
 }
 /** 임의 너비 — w · min-w · max-w · size의 [값] · 그리드 열 grid-cols-[값](열 너비). var(…)로 토큰을 참조하는 것은 따로(토큰) */
-export function arbitraryWidthOf(token: string): "토큰" | "날 값" | null {
+export function arbitraryWidthOf(token: string): "토큰" | "하드코딩 값" | null {
   const u = utilityOf(token)
   const m = u.match(/^(?:min-w|max-w|w|size|grid-cols)-\[(.+)\]$/)
   if (!m) return null
-  return /^(?:var\(|--)/.test(m[1]) ? "토큰" : "날 값"
+  return /^(?:var\(|--)/.test(m[1]) ? "토큰" : "하드코딩 값"
 }
 /** 하드코딩 글자 크기 — text-xs … text-9xl · text-[13px] · text-[1.1rem] · 함수 형식 text-[clamp(…)] · text-[calc(…)] · text-[length:min(…)](숫자 + 단위만 보던 구멍) ·
  *  text-(length:--앱-변수). 타이포그래피 스케일을 참조하는 text-(length:--kui-t) · text-[length:var(--kui-b)]는 아님 */
@@ -397,7 +397,7 @@ export const H1_REPLACES =
   '페이지 템플릿의 header.title(ListPage · DetailPage · FormPage · OverviewPage · ListDetailPage — 보이지 않는 제목은 header.isHidden · 상세 사이드 영역 맨 위 제목은 DetailPage headerAt="aside") · 가운데 한 페이지 FocusPage header.title(패널 안 맨 위) · 첫 화면 밴드 OverviewPage hero.title · DocumentPage bar.title'
 /** 직접 만든 그리드 대신 쓸 것 */
 export const GRID_REPLACES =
-  '카드 줄은 CardGrid(열 수 · 카드 너비는 시스템 — 판정 3B · 그림 비율 photoRatio · 카드 variant cardVariant · 그림 + 글 가로 줄 카드 목록은 orientation="horizontal"), 열 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 열은 Split aside(사이드 영역 320 · 256 — 비율 열은 두지 않음), 좁은 그림 + 글([11rem_1fr] 같은 왼쪽(시작) 좁은 열)은 Split aside asideAt="start"'
+  '카드 줄은 CardGrid(열 수 · 카드 너비는 시스템 · 그림 비율 photoRatio · 카드 variant cardVariant · 그림 + 글 가로 줄 카드 목록은 orientation="horizontal"), 열 나눔은 Columns · Split · SplitPane — 주 + 보조(2 : 1) 열은 Split aside(사이드 영역 320 · 256 — 비율 열은 두지 않음), 좁은 그림 + 글([11rem_1fr] 같은 왼쪽(시작) 좁은 열)은 Split aside asideAt="start"'
 /** 직접 만든 sticky 대신 쓸 것 */
 export const STICKY_REPLACES =
   "상세 · 폼 사이드 영역은 DetailPage · FormPage asideSticky, 상세 본문 열(사진 열)은 DetailPage mainSticky, 하단 고정 바는 StickyBar, 헤더는 셸 템플릿 SiteFrame · AdminFrame"

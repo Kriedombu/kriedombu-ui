@@ -6,10 +6,14 @@
 //   ② 부품 파일(components/ — 문구 components/copy와 개발 도구 — 테마 만들기 components/theme · 조립 린트 components/lint · 렌더 검사 components/testing(메시지는 앱 개발자에게 가는 글 · D10 ②) — 는 뺌)의 주석 밖 한글은 개발자 알림 꼴만 —
 //      그 줄의 글이 「kriedombu-ui」 · 「이름:」 · 「${이름}:」으로 시작하거나(throw · console의 글) 한글 범위를 재는 정규식. 화면 글(JSX 글 · aria-label 등)은 0
 //   ③ 문구 파일(components/copy/ko.ts · lib/screens/copy.ts · lib/screens/screen-copy.ts)에 해요체 끝맺음 0(「~해 주세요」 · 「~하세요」 같은 청하는 꼴은 씀 — 규칙 4.13)
+import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
 import { devTexts, lineOf } from "./lib/dev-text.mjs"
+import { PKG_DOCS } from "./lib/docs.mjs"
+import { BLOCK, DEV_ONLY, RECORD_NO } from "./lib/term-map.mjs"
+import { scanRepo } from "./terms-rewrite.mjs"
 import { relPath } from "../bin/platform.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -124,55 +128,86 @@ for (const rel of COPY_FILES)
 // ④ 개발자 글(가이드 · README · 컴포넌트 목록 · 컴포넌트 쪽 사용법 · 데모 절 제목 · 설명)의 완역 용어(결정 112 · docs/용어-개발자글.md)
 //    자리는 scripts/lib/dev-text.mjs가 뽑는다 — README는 코드 울타리 · 인라인 코드 밖, .ts(x)는 주석 밖 글(데모는 <Section> title · note,
 //    _registry는 title). 화면 문구 파일(components/copy · lib/screens)과 데모 안의 흉내 낸 앱 글은 보지 않는다. 「」 안 인용은 뺀다.
-//    뜻이 하나인 옛 말만 — 칸 · 줄 · 자리 · 판 · 묶음처럼 뜻이 여럿인 말은 문장마다 사람이 본다
-const DEV_TERMS = [
-  [/촘촘|넉넉/, "compact · roomy(밀도 density)"],
-  [/씨앗/, "시드"],
-  [/뿌리 레이아웃|앱 뿌리/, "루트 레이아웃"],
-  [/(?<![가-힣])움직임/, "모션 · 동작 줄이기"],
-  [/굳힌 테마/, "프리셋 테마"],
-  [/단추/, "버튼"],
-  [/(?<![/])부품(?!-)/, "컴포넌트"],
-  [
-    /판 올리기|판 태그|(?<![가-힣])[부주] 판(?![가-힣])/,
-    "버전 올리기 · 버전 태그 · 부 버전",
-  ],
-  [/초점/, "포커스"],
-  [/서랍/, "드로어"],
-  [/머리글/, "헤더"],
-  [/바닥글/, "푸터"],
-  [/도는 표시/, "스피너"],
-  [/경로 표시/, "breadcrumb"],
-  [/이름표/, "라벨"],
-  [/말풍선|풍선/, "popover · 툴팁"],
-  [/한 페이지 설명|부품 목차/, "가이드 · 컴포넌트 목록"],
-  [/견본/, "데모 · 샘플 화면 · 시안"],
-  [/쓰는 법|언제 쓰나|쓰지 말 것/, "사용법 · 사용할 때 · 사용하지 않을 때"],
-  [/글쇠|꼬리표|나눔선|얼굴 사진/, "키 · 태그 · 구분선 · 아바타"],
-  [
-    /미끄럼 막대|정도 막대|이동 막대|옆 메뉴/,
-    "슬라이더 · 미터 · 내비게이션 진행 바 · 사이드 내비게이션",
-  ],
-  [/재전송 키|새로 받기/, "멱등성 키 · 새로고침"],
-  [/깨는 바꿈|없앨 예정/, "호환되지 않는 변경 · 제거 예정(deprecated)"],
-  [
-    /척도|글 단계|상태 회색|뜻 색|문턱|갈림/,
-    "스케일 · 타이포그래피 스케일 · 상태 색 · 시맨틱 색 · 임계값 · 면 구분",
-  ],
-  [
-    /나눔 선택|아래 시트|끄는 두 패널|줄 목록|선택 칸/,
-    "segmented control · bottom sheet · 크기 조절 분할 패널 · 리스트 · 항목 배열 · 셀렉트 · 선택 항목",
-  ],
-]
+//    뜻이 하나인 옛 말만 — 칸 · 줄 · 자리 · 판 · 묶음처럼 뜻이 여럿인 말은 문장마다 사람이 본다. 표는 scripts/lib/term-map.mjs DEV_ONLY(결정 200)
 const devPieces = devTexts(root)
 const devFiles = new Set(devPieces.map((p) => p.file))
 for (const p of devPieces) {
   const text = p.text.replace(/「[^」]*」/g, "「」").replace(/\s+/g, " ")
-  for (const [old, use] of DEV_TERMS)
-    if (old.test(text))
+  for (const [old, use] of DEV_ONLY)
+    if (typeof old === "string" ? text.includes(old) : old.test(text))
       failures.push(
-        `${p.file}:${lineOf(p.src, p.start)} 「${text.trim().slice(0, 60)}」 — 개발자 글 ${use}(결정 112)`
+        `${p.file}:${lineOf(p.src, p.start)} 「${text.trim().slice(0, 60)}」 — 개발자 글 ${use}(결정 112 · 200)`
       )
+}
+
+// ⑤ 용어 표(scripts/lib/term-map.mjs FIXED)의 옛 말이 레포에 다시 들어오지 않았나(결정 200) — 바꾸기 도구와 같은 셈을 부른다
+const scan = scanRepo()
+if (scan.count || scan.renames.length) {
+  for (const l of scan.lines.slice(0, 20))
+    failures.push(
+      `${l.at} 「${l.old.slice(0, 60)}」 → 「${l.new.slice(0, 60)}」 — 업계 용어(결정 200)`
+    )
+  for (const [a, b] of scan.renames.slice(0, 20))
+    failures.push(`${a} → ${b} — 파일 이름도 업계 용어(결정 200)`)
+  failures.push(
+    `용어 표의 옛 말 ${scan.count}곳 · 이름 ${scan.renames.length}개 — node scripts/terms-rewrite.mjs --write 로 고친 뒤 다시 검사합니다`
+  )
+}
+
+// 패키지로 나가는 글 — 코드 주석도 dist(.js · .d.ts)에 남는다
+const tracked = execFileSync(
+  "git",
+  ["-c", "core.quotepath=false", "ls-files"],
+  {
+    cwd: root,
+    encoding: "utf8",
+  }
+)
+  .trim()
+  .split("\n")
+  .filter((f) => /\.(md|json|mjs|cjs|js|jsx|ts|tsx|css)$/.test(f))
+const exists = (f) => {
+  try {
+    return statSync(path.join(root, f)).isFile()
+  } catch {
+    return false
+  }
+}
+const PKG_TEXT = new Set(["README.md", ...PKG_DOCS])
+const isPkg = (f) => PKG_TEXT.has(f) || /^(components|bin|examples)\//.test(f)
+// ⑥ 지어낸 짝말(term-map BLOCK) — 패키지 글과 컴포넌트 페이지(app/(kui)). 용어 결정 자체를 적은 줄은 뺀다
+const TERM_LINE = /결정 (112|200)(?!\d)/
+let blockFiles = 0
+for (const f of tracked.filter(
+  (f) => exists(f) && (isPkg(f) || f.startsWith("app/(kui)/"))
+)) {
+  blockFiles++
+  readFileSync(path.join(root, f), "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      if (TERM_LINE.test(line)) return
+      for (const [old, use] of BLOCK)
+        if (line.includes(old))
+          failures.push(
+            `${f}:${i + 1} 「${line.trim().slice(0, 60)}」 — 「${old}」 → ${use}(결정 200)`
+          )
+    })
+}
+// ⑦ 내부 기록 번호(term-map RECORD_NO) — 패키지 글에만. 앱 개발자는 결정 · 단계 · 회차 기록을 볼 수 없다
+let recordFiles = 0
+for (const f of tracked.filter((f) => exists(f) && isPkg(f))) {
+  recordFiles++
+  readFileSync(path.join(root, f), "utf8")
+    .split("\n")
+    .forEach((line, i) => {
+      for (const re of RECORD_NO) {
+        const m = line.match(re)
+        if (m)
+          failures.push(
+            `${f}:${i + 1} 「${line.trim().slice(0, 60)}」 — 내부 기록 번호 「${m[0]}」는 패키지 글에 두지 않습니다(결정 200)`
+          )
+      }
+    })
 }
 
 if (failures.length) {
@@ -181,5 +216,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_TERMS.length}묶음 없음`
+  `화면 용어 검사 통과 — 파일 ${files.length} · 옛 용어 ${TERMS.length}묶음 없음 · 부품 파일 ${partFiles}의 화면 글 0 · 문구 파일 ${COPY_FILES.length}의 해요체 0 · 개발자 글 ${devFiles.size}파일 ${devPieces.length}조각에 완역 용어 ${DEV_ONLY.length}묶음 없음 · 용어 표 옛 말 0 · 짝말 ${BLOCK.length}개(${blockFiles}파일) 0 · 내부 기록 번호(${recordFiles}파일) 0`
 )

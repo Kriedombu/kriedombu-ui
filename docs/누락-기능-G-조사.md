@@ -477,7 +477,7 @@ G6 조사에서 함께 드러난 것: `Banner` block 바탕(`card.css:168`)과 p
 - 대신 **직접 그린 h1이 10곳**(`sr-only` 뺌) — `no-page-skeleton`은 `PageHead` 이름을 짚고 네이티브 `<h1>`은 짚지 않아 억제 목록에 안 잡힌다:
   - 목록 헤더 셋(`components/presets/d-l1/list.tsx:27` · `d-l3/list.tsx:29` · `w-l3/list.tsx:50`) · 내 것 둘(`d-l1/me.tsx:22` · `d-l3/me.tsx:25`) — `title` + 설명 한 줄로 `header`가 그대로 받는 내용이다. 직접 그린 이유는 프리셋마다 다른 **제목 무게(medium · bold) · 가운데 맞춤(w-l3)** — G3이 아니라 G1 C안(프리셋 형태 열거형)과 같은 종류
   - 상세 셋(`d-l1/detail.tsx:45` · `d-l3/detail.tsx:41` · `w-l3/detail.tsx:80`)과 첫 화면 둘(`app/(site)/page.tsx:23` · `w-l3/home.tsx:46`) — 그림 옆 영역 · 히어로 안의 제목이라 G4(전체 너비 밴드 · 히어로) 종류. 이 가운데 헤더 형태로 읽을 만한 것은 제목 위 작은 글(eyebrow — `d-l3/detail.tsx:38` · `w-l3/detail.tsx:86`)과 D-L1 상세의 「`<span className="text-link">{분류}</span> · 부제」(`d-l1/detail.tsx:48-50` — 설명 안 색 글)뿐이다. `PageHead`에는 `overline`이 있으나 `PageHeader` 데이터에 열려 있지 않다
-- 템플릿 데모(잎으로 파생할 때 지우는 것) 둘: `app/(site)/(sample)/sample/page.tsx:66-68` — `ListPage` 헤더 바로 아래 본문에 `<p><TextLink href="/sample/me">내 신청</TextLink></p>`(보조 액션을 글 링크로 — `secondaryActions`는 outline 버튼라 고르지 않은 것으로 보임 · 추정) · `app/(site)/(sample)/kit/_parts/kit-page.tsx:29-37` — 헤더 **아래** 본문에 `Breadcrumb` + 직접 쓴 회색 글 「출처: …」(`meta`로 받을 수 있는 글)
+- 템플릿 데모(잎으로 파생할 때 지우는 것) 둘: `app/(site)/(sample)/sample/page.tsx:66-68` — `ListPage` 헤더 바로 아래 본문에 `<p><TextLink href="/sample/me">내 신청</TextLink></p>`(보조 액션을 글 링크로 — `secondaryActions`는 outline 버튼이라 고르지 않은 것으로 보임 · 추정) · `app/(site)/(sample)/kit/_parts/kit-page.tsx:29-37` — 헤더 **아래** 본문에 `Breadcrumb` + 직접 쓴 회색 글 「출처: …」(`meta`로 받을 수 있는 글)
 
 ### 2. 레퍼런스
 

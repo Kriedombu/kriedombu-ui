@@ -2,7 +2,7 @@
 
 // 51 Disclosure · DisclosureGroup · LatestFold — 펼치는 카드 · 공지 접기(명세 40의 51 · 05 40-7 · 40-8 · 40-9)
 // line = HeroUI Accordion · card · divided = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
-// 펼침 모션은 모든 variant가 같은 값(W2 판정 2-2 · W2 D2 51 — 150ms · card.css 「51 펼침 모션」). card · divided는 line(HeroUI Accordion ·
+// 펼침 모션은 모든 variant가 같은 값(150ms · card.css 「51 펼침 모션」). card · divided는 line(HeroUI Accordion ·
 // react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 측정해 주고 CSS가 높이 · 투명도를 전환한다(세 엔진).
 // ::details-content + interpolate-size는 Chromium만이라 쓰지 않는다. 자바스크립트가 없으면 모션 없이 열림
 // 원본: 대런 웹 components/home/notice-fold.tsx:29-109 · app/(site)/faq/page.tsx:67-90 · components/kit/narrow-fold.tsx:19-75 · 복원-D:250-252

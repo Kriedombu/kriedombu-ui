@@ -1,7 +1,7 @@
 "use client"
 
 // 시간 선택(명세 26) — 세그먼트(오전/오후 · 시 · 분). 바깥 상자는 17의 달력 없는 형태와 같이 평범한 div(중복 id)
-// 필드 옆에 「오전 | 오후」 나눔 버튼(결정 104 ① · SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
+// 필드 옆에 「오전 | 오후」 나눔 버튼(SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
 // Tab은 고른 항목(없으면 첫 항목)에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space는 고름. 세그먼트의 방향키 · 글자 입력도 그대로.
 // 24시간제(세그먼트에 오전/오후가 없음)에는 그리지 않는다
 import type { Time } from "@internationalized/date"
@@ -50,7 +50,7 @@ function PeriodToggle({
 }: {
   isDisabled: boolean
   isLocked: boolean
-  /** 읽기 전용 — 이름 뒤에(결정 184) */
+  /** 읽기 전용 — 이름 뒤에 */
   said?: string | false
 }) {
   const state = useContext(TimeFieldStateContext)
@@ -142,7 +142,7 @@ export function TimeField({
   ...rest
 }: TimeFieldProps) {
   const copy = useCopy().time
-  // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 그룹의 읽기 전용을 말하지 않는다(결정 184)
+  // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 그룹의 읽기 전용을 말하지 않는다
   const readOnly = useCopy().select.readOnly
   const said = isReadOnly && readOnly
   const ariaLabel = rest["aria-label"] as string | undefined

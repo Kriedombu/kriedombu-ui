@@ -5,7 +5,7 @@
   "import": "import { FilterToggle } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
   "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 열은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 숨기지 않음 — 마지막 행 빈칸은 두고, 행을 맞추려면 카드 개수(데이터)로",
-  "description": "왼쪽 필터 영역(Split filter · ListPage filter)이 숨는 너비(그 영역 상자 760 아래)에서만 보이는 영역 — 필터 드로어 버튼을 담는다.\n영역과 버튼이 같은 기준(Split filter 상자의 컨테이너 쿼리 kui-filter) 하나로 바뀌어 둘이 함께 보이거나 함께 사라지지 않는다(결정 162 G23-1 · Primer PageLayout.Pane hidden)",
+  "description": "왼쪽 필터 영역(Split filter · ListPage filter)이 숨는 너비(그 영역 상자 760 아래)에서만 보이는 영역 — 필터 드로어 버튼을 담는다.\n영역과 버튼이 같은 기준(Split filter 상자의 컨테이너 쿼리 kui-filter) 하나로 바뀌어 둘이 함께 보이거나 함께 사라지지 않는다(Primer PageLayout.Pane hidden)",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",

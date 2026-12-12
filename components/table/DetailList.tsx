@@ -56,7 +56,7 @@ export function DetailRow({
       <dd className="kui-detail-value">
         <span className="kui-detail-main">
           <span className="kui-detail-text">
-            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로(결정 174 C6) */}
+            {/* 빈 값은 EmptyValue — 「—」만 읽히지 않고 「값 없음」으로 */}
             {blank(value) ? <EmptyValue /> : value}
           </span>
           {action && <span className="kui-detail-action">{action}</span>}

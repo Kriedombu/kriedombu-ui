@@ -4,7 +4,7 @@
 // 아래 버튼 둘: 「초기화」(테두리) · 닫고 결과로(primary 버튼 — 「24개 보기」는 앱의 글)(05 10-22 · 26 · 29). onReset이 없으면 primary 버튼 하나
 // 초기화하면 같은 위치에 「실행 취소」가 다음 조건을 걸거나 화면을 떠날 때까지 남는다(05 10-28 — 초를 세지 않음)
 // 원본: 대런 웹 kit/filter-drawer.tsx:19-116 · 데모 데모.jsx:42 · 130(Dr) · 컴포넌트.css:392-396
-// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 영역이 아니라 화면 너비로 놓임을 고른다(M3 bottom sheet ↔ 옆 시트 · 임계값 768 = Radix sm).
+// placement="auto": 시트는 화면을 덮는 겹침이라 영역이 아니라 화면 너비로 놓임을 고른다(M3 bottom sheet ↔ 옆 시트 · 임계값 768 = Radix sm).
 //   서버 · 첫 렌더는 bottom sheet · 열린 채 임계값을 넘으면 닫지 않고 놓임만 바꾼다(열림은 이 컴포넌트가 쥠 — 앱의 isOpen이 있으면 그것)
 import { SlidersHorizontal } from "lucide-react"
 import { useState, useSyncExternalStore, type ReactNode } from "react"
@@ -26,7 +26,7 @@ export type FilterDrawerProps = DomProps & {
   label?: string
   /** 걸린 조건 수 — 0이면 숫자를 붙이지 않음(05 10-27) */
   count?: number
-  /** right(기본) · left는 드로어 58, bottom은 bottom sheet 59(손잡이 + ×), auto는 화면 768 아래 bottom sheet · 위 오른쪽 드로어(한 벌 — 결정 162 G23-2 · 3) */
+  /** right(기본) · left는 드로어 58, bottom은 bottom sheet 59(손잡이 + ×), auto는 화면 768 아래 bottom sheet · 위 오른쪽 드로어(한 벌) */
   placement?: "right" | "left" | "bottom" | "auto"
   /** 닫고 결과로 가는 버튼 글 — 「24개 보기」는 앱이 만든다. 0건이면 앱이 준 글 그대로 */
   resultLabel?: string

@@ -1,4 +1,4 @@
-// 템플릿 · 목록 옆 상세(표 1fr + 상세 영역 400 --kui-panel-w) — 영역 header → list → detail(D10 ④)
+// 템플릿 · 목록 옆 상세(표 1fr + 상세 영역 400 --kui-panel-w) — 영역 header → list → detail
 // 화면 높이 템플릿(부모 800부터): 표와 상세 영역이 따로 스크롤. 부모 800 아래는 한 번에 하나 — showDetail이면 상세가 화면 전체, 아니면 헤더 · 목록
 // 근거: Material 3 list-detail(창 크기에 따라 영역 수가 바뀜) · SAP Fiori Flexible Column Layout · 70 3A · 05 60·70-29
 import type { ReactNode, Ref } from "react"
@@ -8,7 +8,7 @@ import { HeadSlot } from "./page-head.tsx"
 import type { PageHeader } from "./types.ts"
 
 export type ListDetailPageProps = DomProps & {
-  /** 헤더 행 — 밴드 헤더(band)는 받지 않음: 화면 높이 템플릿이라 헤더 영역이 목록 영역 위 한 줄(결정 161 G4 — 밴드 헤더는 목록 · 상세 · 폼 · 개요 템플릿) */
+  /** 헤더 행 — 밴드 헤더(band)는 받지 않음: 화면 높이 템플릿이라 헤더 영역이 목록 영역 위 한 줄(밴드 헤더는 목록 · 상세 · 폼 · 개요 템플릿) */
   header?: Omit<PageHeader, "band"> & { band?: never }
   /** 목록 영역 — 이름(region의 aria-label) · 내용(표). isEmpty면 Tab에 서지 않음 */
   list: { label: string; children: ReactNode; isEmpty?: boolean }

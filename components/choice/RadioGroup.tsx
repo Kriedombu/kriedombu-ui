@@ -46,7 +46,7 @@ export function RadioGroup({
   assertField(props, "RadioGroup")
   const copy = useCopy()
   const f = splitField(props)
-  // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(결정 184)
+  // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다
   const said = f.isReadOnly && copy.select.readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value

@@ -1,9 +1,9 @@
 // 템플릿의 헤더 · 액션 · 얼럿 슬롯(안쪽 도우미 — 내보내지 않음). 헤더는 83 PageHead, 액션은 kui 버튼만 그린다
 // 액션이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주요 액션 하나면 버튼 하나
-// 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
-//   「더보기」(G3-6) 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
+// 넘침(Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
+//   「더보기」 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
 //   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
-// 아이콘(G3-1 · 2): 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
+// 아이콘: 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 
@@ -28,7 +28,7 @@ import type {
 } from "./types.ts"
 
 const isDev = process.env.NODE_ENV !== "production"
-/** 넓은 너비에서 버튼으로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」 · 결정 161 G3-5 나) */
+/** 넓은 너비에서 버튼으로 보이는 보조 수 — 주 1 + 보조 2(Carbon 「셋 넘으면 메뉴」) */
 const SHOWN = 2
 
 type AnyAction = PageAction | SecondaryAction
@@ -167,12 +167,12 @@ export function actionsOf({
 }): ReactNode {
   const secs = secondaryActions ?? []
   const all: AnyAction[] = primaryAction ? [...secs, primaryAction] : [...secs]
-  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 계산하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+  // 한 줄에서 아이콘을 섞지 않음 — 인쇄는 줄을 따르므로 계산하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
   const others = all.filter((a) => !isPrint(a))
   const iconed = others.filter((a) => !isPrint(a) && a.icon)
   if (isDev && iconed.length > 0 && iconed.length < others.length)
     console.warn(
-      `kriedombu-ui 페이지 템플릿: 액션 바에 아이콘이 있는 액션(${iconed.map((a) => a.label).join(" · ")})과 없는 액션이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button · 결정 161 G3-2).`
+      `kriedombu-ui 페이지 템플릿: 액션 바에 아이콘이 있는 액션(${iconed.map((a) => a.label).join(" · ")})과 없는 액션이 섞였습니다 — 모두 주거나 모두 빼십시오(Carbon Button).`
     )
   const rowIcons = iconed.length > 0
   const printIcon = others.length === 0 || rowIcons
@@ -249,7 +249,7 @@ export function HeadSlot({
   )
 }
 
-/** 밴드 헤더(header.band — 결정 161 G4-1 · 5 · 7) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 페이지 너비(Container)의 헤더 행.
+/** 밴드 헤더(header.band) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 페이지 너비(Container)의 헤더 행.
  *  column은 폼 한 열(560)의 위치 — 밴드 안 헤더도 본문 열과 같은 왼쪽 선. 숨은 제목이면 밴드는 남기고(상태가 바뀌어도 밴드 영역 그대로) 상위 링크만 보인다 */
 export function BandHead({
   header,

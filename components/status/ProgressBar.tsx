@@ -42,7 +42,7 @@ export function ProgressBar({
       maxValue={maxValue}
       valueLabel={valueText}
       isIndeterminate={value === undefined}
-      // 역할 · 값은 바(Track)에 — 라벨이 역할 안이면 NVDA가 읽지 않는다(결정 174 C7 · bar-role.ts)
+      // 역할 · 값은 바(Track)에 — 라벨이 역할 안이면 NVDA가 읽지 않는다(bar-role.ts)
       render={(p) => <div {...withoutRole(p)} />}
       data-indeterminate={value === undefined || undefined}
     >
@@ -86,7 +86,7 @@ export type BusyNoteProps = DomProps & {
   /** 지난 시간(초) — 초마다 읽지 않게 보이기만 한다 */
   elapsed?: number
   onAbort?: () => void
-  /** 중단 버튼의 「중단 중」 옆 스피너 위치(1 Button spinnerPlacement · W2 D2 1) */
+  /** 중단 버튼의 「중단 중」 옆 스피너 위치(1 Button spinnerPlacement) */
   spinnerPlacement?: SpinnerPlacement
 }
 

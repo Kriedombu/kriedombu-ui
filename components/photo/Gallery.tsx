@@ -3,7 +3,7 @@
 // 90 사진 슬라이드 — 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 행. 대런 웹 product-gallery.tsx:33-243 · 복원-A 90r
 // 슬라이드는 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 자동으로 슬라이드하지 않음 · 동작 줄이기면 바로
 // 역할: APG Carousel(Grouped) — 루트 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
-//   작은 사진 버튼은 이름 붙은 group(gallery.picker) 안, 지금 장의 버튼은 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
+//   작은 사진 버튼은 이름 붙은 group(gallery.picker) 안, 지금 장의 버튼은 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 바꿈)
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 
@@ -57,7 +57,7 @@ function Slide({
 }) {
   const copy = useCopy()
   const [load, imgRef] = usePhotoLoad(image.large)
-  // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(결정 174 C11 · 셋이던 위치 말을 하나로)
+  // 대체 글은 이름만 — 위치는 장의 이름(「1 / 5」)이 한 번 말한다(셋이던 위치 말을 하나로)
   const alt = label
   const on = i === at
   return (
@@ -109,7 +109,7 @@ function Thumb({
     <button
       type="button"
       aria-label={copy.gallery.show(i + 1)}
-      // 지금 장은 aria-current — aria-disabled는 NVDA가 「사용불가」로 읽는다(결정 174 B4 · Rail과 같음). 눌러도 그대로
+      // 지금 장은 aria-current — aria-disabled는 NVDA가 「사용불가」로 읽는다(Rail과 같음). 눌러도 그대로
       aria-current={selected || undefined}
       data-selected={selected ? "true" : undefined}
       data-photo={load.state}
@@ -294,7 +294,7 @@ export function Gallery({
             <ChevronRight />
           </span>
         </button>
-        {/* 보이는 위치 글은 낭독에서 숨김 — 둘러보기에서 장 이름과 같은 위치를 또 읽었다(결정 174 C11).
+        {/* 보이는 위치 글은 낭독에서 숨김 — 둘러보기에서 장 이름과 같은 위치를 또 읽었다.
             옮길 때 알림은 숨긴 라이브 리전이 맡는다 — 첫 화면에는 비어 있어 읽지 않음 */}
         <p
           aria-hidden="true"

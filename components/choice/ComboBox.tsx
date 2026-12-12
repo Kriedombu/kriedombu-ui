@@ -81,7 +81,7 @@ export function ComboBox({
   }, [quiet])
   const inputRef = useRef<HTMLInputElement>(null)
   // × 뒤 필드에 포커스 — 패널을 열지 않는 차례(quiet)가 그려진 뒤에 준다. press 안에서 바로 주면 비운 글(입력 바뀜)로 패널이 열리고
-  // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 템플릿 번쩍이고(그 사이 패널이 필드 옆 엉뚱한 위치) 페이지가 밀렸다(W2 D2 32)
+  // 값이 바뀌어 react-stately가 곧 닫아 목록이 네 템플릿 번쩍이고(그 사이 패널이 필드 옆 엉뚱한 위치) 페이지가 밀렸다
   const refocus = useRef(false)
   useLayoutEffect(() => {
     if (!refocus.current) return
@@ -90,7 +90,7 @@ export function ComboBox({
   })
   // 하이드레이션 전에 친 글(05 20-5) — 필드에 머물러 있으면 그 글을 받아 거르고, react-aria가 놓친 포커스를 다시 주어 패널을 연다.
   // 이미 떠났으면 닫힌 것과 같다 — 비웠으면 emptyValue(④), 아니면 고른 이름(③). 값을 고르지 않았으므로 onChange는 ④에서만
-  // 누르면 모든 보기(UC-32-01) — 포커스만으로는 열지 않는다(결정 182: 열린 동안 react-aria가 필드 · 패널 밖을 aria-hidden으로 숨겨
+  // 누르면 모든 보기(UC-32-01) — 포커스만으로는 열지 않는다(열린 동안 react-aria가 필드 · 패널 밖을 aria-hidden으로 숨겨
   // VoiceOver 커서가 필드에 닿기만 해도 패널 안에 갇혔다 — HeroUI 기본 menuTrigger "focus" · react-spectrum #4937)
   const openAll = useRef<(() => void) | null>(null)
   const took = useRef(false)
@@ -136,11 +136,11 @@ export function ComboBox({
       : String((f.rest as Record<string, unknown>)["aria-label"] ?? "")
   const canClear = picked !== emptyValue && !f.isLocked && !f.isDisabled
 
-  // 읽기 전용 — 입력 칸 대신 라벨 + 값 텍스트(결정 182 B6). readonly 콤보 입력은 NVDA가 「편집 가능」으로 읽는다(Chromium이 readonly
+  // 읽기 전용 — 입력 칸 대신 라벨 + 값 텍스트. readonly 콤보 입력은 NVDA가 「편집 가능」으로 읽는다(Chromium이 readonly
   // 입력도 편집 가능으로 전달하고 NVDA는 콤보상자의 읽기 전용을 버림 — aria-readonly도 효과 없음). 폼 값은 숨은 입력
   if (f.isReadOnly) {
     const { "aria-label": aria, ...rest } = f.rest as Record<string, unknown>
-    // 오류도 이름에 — 입력 칸이 없어 aria-invalid를 걸 곳이 없다(고르기 결정 174 B1과 같은 패턴 · NVDA 4차 「입력 오류」 빠짐)
+    // 오류도 이름에 — 입력 칸이 없어 aria-invalid를 걸 곳이 없다(고르기와 같은 패턴 · NVDA 「입력 오류」 빠짐)
     const said = [copy.select.readOnly, f.isInvalid && copy.select.invalid]
       .filter(Boolean)
       .join(" ")
@@ -214,7 +214,7 @@ export function ComboBox({
           data-focus-target=""
           className="kui-combo-input"
           placeholder={option?.label || placeholder}
-          // 누르면(포인터) 필드를 비워 모든 보기를 보인다. 키보드로 들어오면 열지도 비우지도 않는다(결정 182)
+          // 누르면(포인터) 필드를 비워 모든 보기를 보인다. 키보드로 들어오면 열지도 비우지도 않는다
           onPointerDown={() => {
             if (!isOpen && !f.isLocked && !f.isDisabled) setInput("")
           }}

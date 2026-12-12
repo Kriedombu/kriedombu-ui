@@ -1,11 +1,11 @@
 "use client"
 
-// 55 Banner — 홍보 패널(block) · 얇은 안내 밴드(strip)(명세 40의 55 · 05 40-18 · 결정 161 누락 기능 G6)
+// 55 Banner — 홍보 패널(block) · 얇은 안내 밴드(strip)(명세 40의 55 · 05 40-18)
 // 원본: 대런 웹 components/site/demo-bar.tsx:20-83(밴드) · components/home/home-sections.tsx:57-92(배너)
-// block 데이터(G6 판정 — docs/누락-기능-G-판정.md G6-1 … G6-12): 제목 위 eyebrow(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
+// block 데이터: 제목 위 eyebrow(글 꼴 · Carbon Card eyebrow · Dawn caption) ·
 //   액션 둘까지(primary + secondary — Polaris CalloutCard · MediaCard · Primer · Dawn) · 패널 한 열의 그림(끝 열 글 3 : 그림 2 — Polaris MediaCard · Dawn split).
 //   액션과 패널 전체 링크(href)는 형으로 함께 못 쓴다 — 패널 전체가 <a>면 안에 버튼을 둘 수 없다(HTML a 내용 모형 · MDN).
-//   바탕은 컴포넌트가 고른다: 액션이 있으면 옅은 패널(--sel — primary 버튼이 --action이라 같은 바탕에 묻힘 · G6-4), 없으면 --action. 패널 밖으로 오버랩한 그림 · 최소 높이는 두지 않는다(G6-5 · G6-12)
+//   바탕은 컴포넌트가 고른다: 액션이 있으면 옅은 패널(--sel — primary 버튼이 --action이라 같은 바탕에 묻힘), 없으면 --action. 패널 밖으로 오버랩한 그림 · 최소 높이는 두지 않는다
 import { ExternalLink } from "lucide-react"
 import { useId, useRef, type ReactNode } from "react"
 
@@ -28,7 +28,7 @@ export type BannerAction = {
   isNewTab?: boolean
 }
 
-/** block 패널 한 열의 그림 — Photo 데이터. alt가 빈 글이면 장식(패널 640 아래에서 숨김), 뜻 있는 글이면 좁을 때 글 위로 쌓는다(G6-6) */
+/** block 패널 한 열의 그림 — Photo 데이터. alt가 빈 글이면 장식(패널 640 아래에서 숨김), 뜻 있는 글이면 좁을 때 글 위로 쌓는다 */
 export type BannerMedia = {
   /** 없거나 null이면 플레이스홀더(seed 색 · cover 글) */
   src?: string | null
@@ -126,7 +126,7 @@ function Strip({
   )
 }
 
-/** block 액션 바 — primary 버튼이 앞(판정 그림 G6-2 · Polaris CalloutCard · Dawn 버튼 1 · 2) · 안내는 숨긴 설명 */
+/** block 액션 바 — primary 버튼이 앞(판정 그림 · Polaris CalloutCard · Dawn 버튼 1 · 2) · 안내는 숨긴 설명 */
 function BlockActions({
   actions,
 }: {
@@ -187,8 +187,8 @@ export function Banner(props: BannerProps) {
           </>
         )}
         <Heading className="kui-banner-title">{title}</Heading>
-        {/* 제목 ↔ 설명 띄움은 패널 전체 링크일 때만(링크 이름 「제목 설명」 — 결정 174 A) · 설명 글 첫머리에 둔다.
-            두 블록 사이에 두면 NVDA 브라우즈 모드가 공백만 든 그 줄을 「빈줄」로 읽었다(결정 183 N2 — 원인 가르기 banner 12 · tests/sr-blanks.mjs) */}
+        {/* 제목 ↔ 설명 띄움은 패널 전체 링크일 때만(링크 이름 「제목 설명」) · 설명 글 첫머리에 둔다.
+            두 블록 사이에 두면 NVDA 브라우즈 모드가 공백만 든 그 줄을 「빈줄」로 읽었다(원인 가르기 banner 12 · tests/sr-blanks.mjs) */}
         {description && (
           <div className="kui-banner-text">
             {href && <SrGap />}
@@ -220,7 +220,7 @@ export function Banner(props: BannerProps) {
     "data-media": media ? "end" : undefined,
     className: "kui-banner",
   } as const
-  // 패널 너비(640 — G6-6)를 측정하는 영역. 패널 자신은 제 너비를 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 패턴)
+  // 패널 너비(640)를 측정하는 영역. 패널 자신은 제 너비를 질의할 수 없어 감싼다(strip의 .kui-strip-box와 같은 패턴)
   return (
     <div className="kui-banner-box">
       {href ? (

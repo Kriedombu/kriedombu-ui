@@ -31,7 +31,7 @@ export const SIZE = {
   "ch-lh": [16, 16, 20],
   "ch-py": [2, 4, 4],
   "ch-px": [6, 8, 10],
-  // 촘촘 8 → 12: W2 판정 9(docs/W2-판정.md:19 「--kui-k 8→12로 통일」 · 2026-11-30) — S0 승인값(8)과 다름. 대조 예외는 scripts/build-tokens.mjs AFTER_S0
+  // 촘촘 8 → 12(「--kui-k 8→12로 통일」 · 2026-11-30) — S0 승인값(8)과 다름. 대조 예외는 scripts/build-tokens.mjs AFTER_S0
   k: [12, 12, 16],
   sec: [24, 32, 40],
   gut: [16, 16, 16],
@@ -56,10 +56,10 @@ export const RADIUS = {
 // 간격 단계 — 밀도와 상관없는 고정 단계. 값은 Radix Themes 3.2.1 `--space-1..9`(배율 100%) = S0에서 승인한 「간격」(research/s0/토큰.json)
 //   컴포넌트 CSS의 단계 안 숫자는 이 토큰으로 쓴다(05 「사람이 정한 것」 간격 토큰 2026-11-27). 단계 밖 값은 check:token-values 허용 목록(위치마다 데모 근거)
 export const SPACE = [4, 8, 12, 16, 24, 32, 40, 48, 64]
-// 디스플레이 스케일(결정 161 · 누락 기능 G5) — --kui-t(Radix 5 · 6 · 7 — 밀도별)보다 큰 글. 밀도와 상관없는 고정 값(G5-6)
-//   값은 Radix Themes 3.2.1 타이포그래피 스케일 n의 --font-size-n · --heading-line-height-n · --letter-spacing-n 그대로(G5-2 · G5-7 · G5-9):
+// 디스플레이 스케일 — --kui-t(Radix 5 · 6 · 7 — 밀도별)보다 큰 글. 밀도와 상관없는 고정 값
+//   값은 Radix Themes 3.2.1 타이포그래피 스케일 n의 --font-size-n · --heading-line-height-n · --letter-spacing-n 그대로:
 //   단계 → [크기 px, 줄 높이 px, 자간 em]. 자간은 「크기 × em」을 px로 적는다(DTCG 2025.10 dimension은 px · rem뿐 — 크기가 고정이라 같은 값)
-//   7은 표시 헤더(PageHead size="display")가 kui 컨테이너 1024 아래에서 내려 쓰는 단계(G5-8). 쓰는 곳은 닫혀 있다(G5-1) — text.css .kui-display-*만 사용하고
+//   7은 표시 헤더(PageHead size="display")가 kui 컨테이너 1024 아래에서 내려 쓰는 단계. 쓰는 곳은 닫혀 있다 — text.css .kui-display-*만 사용하고
 //   앱은 사용하지 않는다(린트 no-raw-font-size · kriedombu-ui check 「사」)
 export const DISPLAY = {
   7: [28, 36, -0.0075],
@@ -76,7 +76,7 @@ export const FIXED = {
   "text-max": [688, "px"],
   "form-max": [448, "px"],
   "prose-max": [640, "px"],
-  // 템플릿(D10 ④)의 한 열 너비 — 70의 판정 값: 가운데 한 장 400(화면6 「최대 400」) · 폰 너비 열 480(2A) · 폼 한 열 560(화면4 · 등록r) · 목록 옆 상세 영역 400(3A)
+  // 템플릿의 한 열 너비 — 70의 판정 값: 가운데 한 장 400(화면6 「최대 400」) · 폰 너비 열 480(2A) · 폼 한 열 560(화면4 · 등록r) · 목록 옆 상세 영역 400(3A)
   "focus-max": [400, "px"],
   "phone-max": [480, "px"],
   "column-max": [560, "px"],
@@ -85,9 +85,9 @@ export const FIXED = {
   "weight-strong": [600, "number"],
   "weight-control": [500, "number"],
 }
-// 모션 — 값은 컴포넌트에 숫자로 박혀 있던 값 그대로(W2 D2 51 · 2026-11-30). 이름 짓는 법은 Carbon motion 토큰(duration fast-01 · fast-02 ·
+// 모션 — 값은 컴포넌트에 숫자로 박혀 있던 값 그대로(2026-11-30). 이름 짓는 법은 Carbon motion 토큰(duration fast-01 · fast-02 ·
 //   moderate-01 · moderate-02 · slow-01 · slow-02 / easing) — 값은 Carbon과 다르다(HeroUI · 데모 · 대런에서 온 값. 150 = Carbon moderate-01과 같음).
-//   반복 주기(스피너 · 스켈레톤 · 흐르는 진행 바)는 토큰이 아니라 컴포넌트 값(docs/권고-기록.md D2)
+//   반복 주기(스피너 · 스켈레톤 · 흐르는 진행 바)는 토큰이 아니라 컴포넌트 값
 // 시간(ms) — DTCG duration
 export const MOTION = {
   "fast-01": 100, // 버튼 바탕 · 그림자(HeroUI button 100ms) · 툴팁 따라감

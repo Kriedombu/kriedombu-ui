@@ -4,7 +4,7 @@
   /* 85 Truncate · Wrap — 이 파일은 맨 뒤에 읽힌다. 여러 줄 variant는 :where로 단독 선택자 무게(0,1,0)에 두어
      컨텍스트 규칙(.kui-product-name .kui-truncate 등 — 앞 파일들)이 overlay-base.css에 있던 때처럼 이긴다 */
   /* 최대 너비는 Truncate maxWidth → --kui-truncate-max(고정 값 — 내용으로 너비가 정해지는 표 셀 · 그리드 열이 그 값에서 멈춤).
-     너비가 정해진 셀 안에서 셀에 묶는 것은 컨텍스트 규칙이 한다(리스트 — table.css · 결함 F17) */
+     너비가 정해진 셀 안에서 셀에 묶는 것은 컨텍스트 규칙이 한다(리스트 — table.css) */
   .kui-truncate {
     display: inline-block;
     max-width: var(--kui-truncate-max, 100%);
@@ -32,10 +32,10 @@
     gap: var(--kui-space-2) var(--kui-space-4);
     min-width: 0;
   }
-  /* 상위 링크 — 제목 위 자기 줄(줄 전체 · flex-basis 100%). 제목은 상위 링크가 있든 없든 내용 시작선에서 시작(결정 147).
+  /* 상위 링크 — 제목 위 자기 줄(줄 전체 · flex-basis 100%). 제목은 상위 링크가 있든 없든 내용 시작선에서 시작.
      글 링크 스타일이라 화살표 잉크가 시작선에 닿는다(BackButton variant="link" — 안쪽 여백 0 · 누르는 상자 최소 24).
      링크 잉크 끝 → 제목 잉크 시작이 22–24(Primer ParentLink 24 · Polaris s-page 22 — 잉크로 측정한 값)가 되게 아래 여백을 더한다(헤더 행 사이 8에 더해).
-     제목 줄 높이의 반 여백(밀도마다 3–4)을 빼 밀도가 바뀌어도 잉크 사이가 같다 — 측정한 값은 결정 147 */
+     제목 줄 높이의 반 여백(밀도마다 3–4)을 빼 밀도가 바뀌어도 잉크 사이가 같다 */
   .kui-page-parent {
     display: flex;
     flex: 1 1 100%;
@@ -81,7 +81,7 @@
     line-height: var(--kui-x-lh);
     color: var(--muted);
   }
-  /* 설명 · 번호 줄 — 긴 이메일 · 번호는 칸 안에서 끊는다(자르지 않음 — 결정 161 G3-7 · 규칙 26). 제목과 같은 값 */
+  /* 설명 · 번호 줄 — 긴 이메일 · 번호는 칸 안에서 끊는다(자르지 않음 · 규칙 26). 제목과 같은 값 */
   .kui-page-sub {
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -144,9 +144,9 @@
     max-width: 100%;
   }
 
-  /* 디스플레이 스케일(결정 161 · 누락 기능 G5) — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
+  /* 디스플레이 스케일 — --kui-t보다 큰 글. 값은 Radix 단계 고정(크기 · 줄 · 자간이 한 짝 · 밀도와 상관없음) · 굵기 700.
      kui 컨테이너 1024 아래에서 한 단계 내린다(Radix Heading 반응형 size — 임계값마다 단계 · Primer 「Switch to title.large on narrow viewports」 — 유동 vw 없음 · WCAG F94).
-     첫 화면 밴드(OverviewPage hero — 결정 161 G4-9) 안의 .kui-display-hero는 밴드 너비(컨테이너 쿼리 kui-hero)로 측정한다 — 글 영역(kui)은 밴드의 60%라 1024에 닿지 않는다.
+     첫 화면 밴드(OverviewPage hero) 안의 .kui-display-hero는 밴드 너비(컨테이너 쿼리 kui-hero)로 측정한다 — 글 영역(kui)은 밴드의 60%라 1024에 닿지 않는다.
      닫힌 패턴: 히어로 제목 · 배너 eyebrow = .kui-display-hero(8 → 9) · PageHead size="display" = .kui-display-head(7 → 8)만 쓴다.
      앱은 이 클래스 · --kui-display-*를 사용하지 않는다(린트 no-raw-font-size · kriedombu-ui check 「다」 · 「사」). kui 컨테이너 밖이면 내린 단계 그대로 */
   .kui-display-hero,
@@ -295,7 +295,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* 88 아바타 — radius 8(9B), 바탕 강조색 옅은 칸, 글자 --x 500 */
+  /* 88 아바타 — radius 8(9B), 바탕 강조색 소프트 배경(accent-soft), 글자 --x 500 */
   .kui-avatar {
     box-sizing: border-box;
     flex: none;

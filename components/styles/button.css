@@ -35,7 +35,7 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  /* 하이드레이션 전 제출을 막는 폼 안의 제출 버튼 — 모양 그대로(05 「105」 · HeroUI는 aria-disabled를 --disabled-opacity로 흐림 · 결정 198 ③) */
+  /* 하이드레이션 전 제출을 막는 폼 안의 제출 버튼 — 모양 그대로(05 「105」 · HeroUI는 aria-disabled를 --disabled-opacity로 흐림) */
   .kui-button[data-gate] {
     --disabled-opacity: 1;
   }
@@ -225,7 +225,7 @@
     > .kui-button-icon {
     opacity: 0;
   }
-  /* 처리 중 글을 보이는 버튼 — 스피너는 글 앞에 나란히(Button이 글 위치에 그림 · W2 D2 1). 너비를 잡는 겹친 글의 빈 자리 */
+  /* 처리 중 글을 보이는 버튼 — 스피너는 글 앞에 나란히(Button이 글 위치에 그림). 너비를 잡는 겹친 글의 빈 자리 */
   .kui-busy-slot {
     display: inline-block;
     width: var(--kui-space-4);
@@ -388,7 +388,7 @@
     > .kui-button-icon {
     opacity: 1;
   }
-  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 스피너 없음 · W2 D2 71) */
+  /* 다시 시도 — 처리 중 내내 글과 화살표가 그대로 있고 화살표만 바퀴를 되풀이한다(가운데 스피너 없음) */
   .kui-button[data-turning] .kui-retry-icon {
     animation: kui-turn 0.6s ease-in-out infinite;
   }

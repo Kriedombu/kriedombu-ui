@@ -1,16 +1,16 @@
 "use client"
 
 // 81 사이드 내비게이션 — 뼈대(명세 60의 81 · 05 60-4 · 60-5 · 60·70-2 · 3 · 9). 대런 어드민 그대로라 크기가 토큰이 아닌 고정 값이다
-// - 펼침 256 · 접힘 56(패널 안 좌우 8 + 메뉴 항목 40×40 정사각형 + 8 — W2 판정 2-4 · 3-2). 너비 전환 200ms는 바깥 aside만 움직이고 패널은 고정 너비(글이 세로로 서지 않음). 동작 줄이기면 전환 없음
+// - 펼침 256 · 접힘 56(패널 안 좌우 8 + 메뉴 항목 40×40 정사각형 + 8). 너비 전환 200ms는 바깥 aside만 움직이고 패널은 고정 너비(글이 세로로 서지 않음). 동작 줄이기면 전환 없음
 // - 접히면 이름은 숨은 글, 툴팁은 기다림 0(앞 툴팁은 바로 치움 · Esc와 포커스 이탈에 닫힘 · 터치에는 안 뜸 · aria-describedby로 잇지 않음)
 // - 펼친 Branch는 지금 위치를 품으면 늘 열림(버튼은 aria-disabled)
-// - 접힌 Branch는 옆에 뜨는 하위 패널(W2 판정 11 — WAI-ARIA APG 디스클로저 내비게이션 패턴): 버튼(aria-expanded · aria-controls)에 올리거나
+// - 접힌 Branch는 옆에 뜨는 하위 패널(WAI-ARIA APG 디스클로저 내비게이션 패턴): 버튼(aria-expanded · aria-controls)에 올리거나
 //   키보드 포커스가 가거나 누르면 사이드바 오른쪽 8에 하위 패널(그룹 이름 + 하위 링크). 패널은 버튼 바로 뒤 DOM(Tab 순서 그대로)이고 popover="manual"로
 //   맨 위 레이어에 그린다(사이드바의 overflow에 잘리지 않음). 마우스가 아이콘에서 패널로 옮겨 가는 길에 다른 아이콘을 지나도 바뀌지 않게 —
 //   패널이 열린 동안 다른 그룹은 SWITCH_MS 머물러야 바뀌고, 아이콘 · 패널을 떠나면 CLOSE_MS 뒤에 닫힌다(지연 — hover intent).
 //   Enter · Space · → · ↓는 열고 첫 링크로, ↑는 끝 링크로, 패널 안 ↑ ↓ Home End는 링크 사이, Esc · ←는 닫고 버튼으로. 패널 밖을 누르거나
 //   포커스가 그룹 밖으로 나가면 닫힘. 하위 링크를 누르면 접힌 채 이동하고 패널은 닫힌다(포커스는 버튼으로)
-// - 로고 행 = 헤더 · 상단 바와 같은 식 --c-h + --gut + --k(촘촘 60 — W2 판정 3-2) · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 슬롯의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
+// - 로고 행 = 헤더 · 상단 바와 같은 식 --c-h + --gut + --k(촘촘 60) · 로고 그림(logo)은 펼침 · 접힘 모두, 이름(brand)은 접히면 숨은 글. 아래 슬롯의 사람(88 Person)은 접히면 얼굴만(이름 · 역할은 숨은 글)
 // - 셸을 감싼 컨테이너(Shell)가 wideFrom 아래면 사이드바 대신 메뉴 버튼(SideNav.Trigger) + 왼쪽 드로어 288. 상단 바 접기 버튼은 SideNav.RailToggle
 // - 사이드바 · 버튼 · 접기 버튼이 한 상태를 보게 SideNav.Root가 감싼다(Root 없이 쓰면 SideNav가 스스로 Root가 된다 — [만든 쪽])
 // 원본: 어드민 shell/side-panel.tsx:71-341 · shell.tsx:32-68 · topbar.tsx:21-44 · mobile-menu.tsx:12-42 · rail.ts · user-menu.tsx:25-74,
@@ -124,12 +124,12 @@ export function SideNavRoot({ children, ...props }: SideNavRootProps) {
   )
 }
 
-/** 아래 슬롯(footer)이 놓인 패널이 접혔는가 — 사이드바 패널은 루트 상태, 드로어 패널은 늘 펼침. 셸 템플릿 AdminFrame의 사용자 메뉴가 접힌 사이드바에서만 툴팁을 단다(결정 161 G2-3) */
+/** 아래 슬롯(footer)이 놓인 패널이 접혔는가 — 사이드바 패널은 루트 상태, 드로어 패널은 늘 펼침. 셸 템플릿 AdminFrame의 사용자 메뉴가 접힌 사이드바에서만 툴팁을 단다 */
 const FootRailContext = createContext(false)
 /** 아래 슬롯 안에서 — 그 패널이 접혔는가(패널 밖이면 false). 패키지 안쪽 전용(진입점에서 내보내지 않음) */
 export const useSideFootRail = () => useContext(FootRailContext)
 
-/** Root 밖 — 운영에서는 빈 메뉴로 넘긴다(던지면 화면 전체가 오류 경계로 바뀜 — 결정 198 ④) */
+/** Root 밖 — 운영에서는 빈 메뉴로 넘긴다(던지면 화면 전체가 오류 경계로 바뀜) */
 const NO_ROOT: Ctx = {
   props: { items: [] },
   isRail: false,
@@ -204,7 +204,7 @@ const linksIn = (el: HTMLElement | null) => [
   ...(el?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []),
 ]
 
-/** 접힌 Branch — 그룹 아이콘 버튼 + 옆에 뜨는 하위 패널(W2 판정 11) */
+/** 접힌 Branch — 그룹 아이콘 버튼 + 옆에 뜨는 하위 패널 */
 function RailBranch({ item, now }: { item: SideNavItem; now: string | null }) {
   const { fly, openFly, closeFly } = useSideNav("SideNav")
   const key = item.href + item.label
@@ -454,7 +454,7 @@ function Branch({
       <Disclosure.Trigger
         className="kui-side-item"
         // 지금 위치를 품으면 늘 열려 있다(05 60·70-9) — 눌러도 닫히지 않음은 aria-current · 펼침으로 알린다.
-        // aria-disabled는 NVDA가 「사용불가」로 읽어 지금 위치를 막힌 것으로 들려준다(결정 174 B4)
+        // aria-disabled는 NVDA가 「사용불가」로 읽어 지금 위치를 막힌 것으로 들려준다
         aria-current={inside ? "true" : undefined}
       >
         <span className="kui-side-icon" aria-hidden="true">
@@ -561,7 +561,7 @@ function Panel({ fill = false }: { fill?: boolean }) {
 
 function Aside(rest: DomProps) {
   const { props, isRail, panelId } = useSideNav("SideNav")
-  // 루트는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다(결정 174 D2)
+  // 루트는 div — 안의 nav 「주 메뉴」가 랜드마크. aside(complementary)로 감싸면 이름 없는 보조 영역 안에 주 메뉴가 들어간다
   return (
     <div
       {...domProps(rest, "side-nav")}

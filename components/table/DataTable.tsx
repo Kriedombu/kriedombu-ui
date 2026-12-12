@@ -1,4 +1,4 @@
-// 39 DataTable — 표(폰 너비이면 리스트 · 반 화면 너비는 표 그대로 가로 스크롤 — W2 판정 3-5). "use client"가 없다: 셀 내용만 여기서 만들고 행 · 셀 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
+// 39 DataTable — 표(폰 너비이면 리스트 · 반 화면 너비는 표 그대로 가로 스크롤). "use client"가 없다: 셀 내용만 여기서 만들고 행 · 셀 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
 // 서버가 행 · 셀 요소를 만들면 스트림 중에 행이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
 // 원본: 대런 어드민 kit/data-table.tsx:37-344 · 웹 kit/responsive-table.tsx:27-125
 import type { ReactNode } from "react"
@@ -32,7 +32,7 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   isLoading?: boolean
   /** 스켈레톤 행 수 — 페이지 크기를 전달한다(대런 10) */
   skeletonRows?: number
-  /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤(W2 판정 3-5) / scroll: 늘 가로 스크롤 */
+  /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤 / scroll: 늘 가로 스크롤 */
   narrow?: "list" | "scroll"
   /** 리스트 한 항목 — 없으면 열에서 만든다 */
   listItem?: (row: T) => ReactNode
@@ -60,7 +60,7 @@ export function DataTable<T extends { id: string }>({
   selectionMode = "none",
   ...rest
 }: DataTableProps<T>) {
-  // 개발 때만 던진다 — 운영에서는 행 id로 이름을 대신한다(DataTableView r.name ?? r.id · 결정 198 ④)
+  // 개발 때만 던진다 — 운영에서는 행 id로 이름을 대신한다(DataTableView r.name ?? r.id)
   if (
     process.env.NODE_ENV !== "production" &&
     (selectionMode !== "none" || rowMenu) &&

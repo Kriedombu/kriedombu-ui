@@ -13,7 +13,7 @@ const MarkContext = createContext<RequiredMark>("asterisk")
 export const RequiredMarkProvider = MarkContext.Provider
 export const useRequiredMark = () => useContext(MarkContext)
 
-/** 필드 너비 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 필드 사이 틈(--kui-k)을 넣고 계산해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
+/** 필드 너비 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1). 필드 사이 틈(--kui-k)을 넣고 계산해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
 export type FieldWidth = "full" | "half" | "quarter"
 export type FieldWidthProps = {
   /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 너비 기준. 부모가 400 아래면 1/1. 폼 필드 그룹(FormFrame · FormSection · EditableSection 필드 슬롯) 안에서는 이어진 필드가 한 줄에 나란히 */
@@ -67,7 +67,7 @@ export const fieldState = (p: FieldCommonProps) => {
 }
 
 /** 라벨 뒤에 읽기만 하는 글 — 버튼 · 그룹 역할처럼 aria-required · aria-readonly를 못 쓰거나 스크린 리더가 말하지 않는 자리.
- *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 그룹 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다(결정 184) */
+ *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 그룹 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다 */
 export function SaidLabel({
   children,
   said,
@@ -83,7 +83,7 @@ export function SaidLabel({
   )
 }
 
-/** 라벨 없이 aria-label만 준 필드 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
+/** 라벨 없이 aria-label만 준 필드 — SaidLabel과 같은 말을 이름 끝에(05 정-18) */
 export const saidName = (aria: unknown, said?: string | false | null) =>
   aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}
 

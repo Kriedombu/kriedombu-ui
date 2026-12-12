@@ -3,7 +3,7 @@
 // 94 SplitPane — 끄는 두 영역(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 템플릿 1B · 2A)
 // 처음 반반 · 최소 영역 320 · 키 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 너비 · 끌기를 대신하는 버튼 셋.
 // 너비는 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 영역 이동 버튼 그룹은
-// 두지 않는다(W2 판정 3-1 · 2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 형태는 같은 DOM이라 넘나들어도 적던 글과 포커스가 남는다
+// 두지 않는다(2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 형태는 같은 DOM이라 넘나들어도 적던 글과 포커스가 남는다
 import { ChevronsLeft, ChevronsRight, Columns2 } from "lucide-react"
 import {
   Children,
@@ -34,7 +34,7 @@ export type SplitPaneProps = DomProps & {
   minSize?: number
   /** 막대의 이름 */
   label?: string
-  /** 두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다(W2 판정 3-1) */
+  /** 두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다 */
   sections?: readonly SplitPaneSection[]
   /** 두 영역 */
   children: ReactNode

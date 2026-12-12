@@ -67,7 +67,7 @@ export function ButtonGroup({
   const [stacked, setStacked] = useState(false)
   const items = flatten(children)
   const main = mainIndex(items)
-  // 부모 480 아래에서 숨는 칸(템플릿 액션 바가 넘친 보조를 「더보기」로 접을 때 — data-fold="wide" · 결정 161 G3-5)은 좁은 칸 수에 넣지 않는다
+  // 부모 480 아래에서 숨는 칸(템플릿 액션 바가 넘친 보조를 「더보기」로 접을 때 — data-fold="wide")은 좁은 칸 수에 넣지 않는다
   const narrow = items.filter(
     ([, c]) =>
       !(

@@ -155,13 +155,13 @@ for (const [name, pair] of [
     const r = pair[m]
     const miss = INVERSE_ROLES.filter((k) => !r[k])
     if (miss.length) {
-      fail.push(`반전 판 역할이 없다 — ${name} ${m}: ${miss.join(", ")}`)
+      fail.push(`반전 서피스 역할이 없다 — ${name} ${m}: ${miss.join(", ")}`)
       continue
     }
     const L = lch(r.inverse)[0]
     if (m === "light" ? L >= 0.5 : L <= 0.5)
       fail.push(
-        `반전 판이 뒤집히지 않았다 — ${name} ${m} inverse ${r.inverse}(밝기 ${L.toFixed(2)} · 라이트는 0.5 아래 · 다크는 0.5 위)`
+        `반전 서피스이 뒤집히지 않았다 — ${name} ${m} inverse ${r.inverse}(밝기 ${L.toFixed(2)} · 라이트는 0.5 아래 · 다크는 0.5 위)`
       )
     for (const [f, t] of [
       ["inverse-foreground", 4.5],
@@ -171,7 +171,7 @@ for (const [name, pair] of [
     ])
       if (contrast(r[f], r.inverse) < t && fail.length < 60)
         fail.push(
-          `반전 판 대비 — ${name} ${m} ${f} ${contrast(r[f], r.inverse).toFixed(2)} < ${t}`
+          `반전 서피스 대비 — ${name} ${m} ${f} ${contrast(r[f], r.inverse).toFixed(2)} < ${t}`
         )
   }
 }
@@ -180,13 +180,13 @@ const inked = createTheme({
   overrides: { foreground: { light: "#000000" } },
 })
 if (inked.light.inverse !== "#000000")
-  fail.push("반전 판이 덮은 본문(foreground)을 따르지 않는다")
+  fail.push("반전 서피스이 덮은 본문(foreground)을 따르지 않는다")
 const pinned = createTheme({
   seed: "#2d76c5",
   overrides: { inverse: { dark: "#ffffff" } },
 })
 if (pinned.dark.inverse !== "#ffffff")
-  fail.push("반전 판을 직접 덮은 값이 남지 않는다")
+  fail.push("반전 서피스을 직접 덮은 값이 남지 않는다")
 
 // ⑨ themeToCss 선택자
 const rules = (text) =>
@@ -339,5 +339,5 @@ if (fail.length) {
   process.exit(1)
 }
 console.log(
-  `테마 검사 통과 — 시드 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 프리셋 테마 4 · 반전 판 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
+  `테마 검사 통과 — 시드 ${seeds.size} × 2 · 같은 값 ${same} · 어색한 곳 0 · 규칙을 끄면 걸리는 벌(${off.join(" · ")}) · 프리셋 테마 4 · 반전 서피스 ${inverseThemes}벌 × 2 · themeToCss 선택자(기본 · root · 이름 가까움) · 자리표시 ${TONE_COUNT}쌍 × 2(대비 ${placeholderPairs} · 시드 묶음 ${spread.join(" / ")})`
 )

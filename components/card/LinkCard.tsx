@@ -2,7 +2,7 @@
 
 // 49 LinkCard · LinkTiles — 누르는 카드 · 분류 타일(명세 40의 49 · 05 여쭘-5 · 40-3 · 40-4)
 // 상자 전체가 링크 하나 — 안에 다른 포커스 위치가 없다. 원본: 대런 웹 components/home/home-sections.tsx:224-264(타일) · :94-221(내 거래 영역)
-// card의 이미지 영역 · 위 글 · 가로 형태(D9 결정 115 — 웹 보일러플레이트 ItemCard): 세로는 그림이 위 · 양옆 끝까지(Radix Card + Inset side="top"),
+// card의 이미지 영역 · 위 글 · 가로 형태(웹 보일러플레이트 ItemCard): 세로는 그림이 위 · 양옆 끝까지(Radix Card + Inset side="top"),
 //   가로는 그림 열 96(기초 5 크기 단계)이 안쪽 여백 안 왼쪽 · 위 맞춤 · 글은 오른쪽
 import { Check, ChevronRight } from "lucide-react"
 import {
@@ -32,7 +32,7 @@ export type LinkCardProps = DomProps & {
   media?: ReactNode
   /** card의 제목 위 짧은 글(분류 · 상태) */
   eyebrow?: ReactNode
-  /** card의 형태 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트). 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고 — 결정 162 G21) */
+  /** card의 형태 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트). 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고) */
   orientation?: "vertical" | "horizontal"
   /** tile의 그림(24 · 선 1.6) */
   icon?: ReactNode
@@ -75,7 +75,7 @@ export function LinkCard({
 }: LinkCardProps) {
   const name = useRef<HTMLSpanElement>(null)
   const cut = useCut(name, title)
-  // 방향(결정 162 G21) — 그리드 → 카드 → vertical
+  // 방향 — 그리드 → 카드 → vertical
   const { orientation, warning: orientationWarning } = useCardOrientation(
     "LinkCard",
     layout === "card" ? ownOrientation : undefined

@@ -30,7 +30,7 @@ export const ko = {
   back: { label: "뒤로" },
   retry: {
     label: "다시 시도",
-    /** 연달아 누른 뒤 쉬는 동안 보이는 글(W2 D2 71) — 「다시 시도」보다 짧아 너비가 그대로 */
+    /** 연달아 누른 뒤 쉬는 동안 보이는 글 — 「다시 시도」보다 짧아 너비가 그대로 */
     wait: (s: number) => `${s}초 뒤`,
     waitName: (name: string, s: number) =>
       `${name} — ${s}초 뒤에 누를 수 있습니다`,
@@ -156,11 +156,11 @@ export const ko = {
      * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
      */
     weekdays: "일월화수목금토",
-    /** 월일 형식 「10월 12일」(G9-1) */
+    /** 월일 형식 「10월 12일」 */
     monthDay: (m: number, d: number) => `${m}월 ${d}일`,
-    /** 긴 형식 「2026년 10월 12일」(G9-1) · 월일 형식이 기준 날과 다른 해일 때도(G9-4) */
+    /** 긴 형식 「2026년 10월 12일」 · 월일 형식이 기준 날과 다른 해일 때도 */
     long: (y: number, m: number, d: number) => `${y}년 ${m}월 ${d}일`,
-    /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(G9-3 · 국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
+    /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
     withWeekday: (day: string, weekday: string) => `${day}(${weekday})`,
   },
   time: {
@@ -475,7 +475,7 @@ export const ko = {
       `확인을 위해 「${text}」을(를) 입력해 주십시오`,
     typeMismatch:
       "입력한 내용이 일치하지 않습니다. 같은 내용을 입력해 주십시오.",
-    /** 본문이 없는 확인 창의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
+    /** 본문이 없는 확인 다이얼로그의 설명(alertdialog의 aria-describedby — 화면에는 보이지 않음) */
     describe: (action: string) => `「${action}」을(를) 누르면 진행합니다.`,
   },
   form: {

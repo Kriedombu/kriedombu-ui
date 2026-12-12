@@ -1,7 +1,7 @@
 // 83 제목 · 섹션 헤더(명세 60의 83 · 05 60·70-1) — 화면의 h1 줄과 패널 · 섹션의 h2 · h3 줄. 글은 모두 앱이 넣는다
 // 부모 480 이하에서 액션 슬롯이 한 줄 같은 너비 칸이 되어 꽉 찬다. 인쇄에서 상위 링크 · 액션 슬롯은 빠진다
 // 상위 링크(parentLink)는 제목의 앞 액션이 아니라 따로 선 이동 — 제목 위 자기 줄 · 글 링크 스타일(화살표 잉크가 제목 시작선).
-//   제목은 상위 링크가 있든 없든 내용 시작선에서 시작한다(결정 147 · Primer PageHeader ParentLink · GOV.UK back link · Polaris s-page breadcrumb-actions)
+//   제목은 상위 링크가 있든 없든 내용 시작선에서 시작한다(Primer PageHeader ParentLink · GOV.UK back link · Polaris s-page breadcrumb-actions)
 // 원본: 어드민 kit/page-head.tsx:15-63 · products/_components/product-form.tsx:229-254 · orders/_components/order-detail.tsx:160-218,
 //       웹 components/home/home-sections.tsx:27-52 · 데모 복원-D.jsx:227 · 데모.jsx:182 · 컴포넌트.css:424-425
 import type { ReactNode } from "react"
@@ -11,7 +11,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type TitleLevel = 1 | 2 | 3 | 4 | 5 | 6
 
-/** 제목 크기 — page(밀도의 --kui-t) · display(디스플레이 스케일 — 결정 161 G5: kui 컨테이너 1024 아래 28/36 · 위 35/40 · 밀도와 상관없음) */
+/** 제목 크기 — page(밀도의 --kui-t) · display(디스플레이 스케일: kui 컨테이너 1024 아래 28/36 · 위 35/40 · 밀도와 상관없음) */
 export type PageHeadSize = "page" | "display"
 
 export type PageHeadProps = DomProps & {

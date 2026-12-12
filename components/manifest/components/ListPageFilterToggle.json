@@ -5,7 +5,7 @@
   "import": "import { ListPageFilterToggle } from \"kriedombu-ui\"",
   "summary": "여러 객체를 고르고 찾는 화면(주문 목록 · 상품 목록) — 헤더 · 주요 액션 · 얼럿 · 목록, 왼쪽 필터 영역은 filter",
   "avoid": "한 객체는 DetailPage · 목록 옆에 상세를 붙이면 ListDetailPage",
-  "description": "왼쪽 필터 영역이 숨는 너비(목록 템플릿 760 아래)에서만 보이는 영역 — 검색 줄 안의 필터 드로어 버튼을 담는다.\n94 FilterToggle과 같은 것(목록 템플릿 밖 Split filter에도 쓰는 이름 — 결정 162 G23-1) — 컨테이너 쿼리 kui-filter 하나로 필터 영역과 함께 바뀐다",
+  "description": "왼쪽 필터 영역이 숨는 너비(목록 템플릿 760 아래)에서만 보이는 영역 — 검색 줄 안의 필터 드로어 버튼을 담는다.\n94 FilterToggle과 같은 것(목록 템플릿 밖 Split filter에도 쓰는 이름) — 컨테이너 쿼리 kui-filter 하나로 필터 영역과 함께 바뀐다",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",

@@ -16,7 +16,7 @@ import { CHART_H, type BarsProps } from "./Bars.tsx"
 import { ChartData, ChartTip, useChartFrame } from "./ChartFrame.tsx"
 import { useActive, useBox, useEnter } from "./use-chart.ts"
 
-/** 점 — label · range는 Bars와 같음(날짜 축은 dateText(날, { style: "short", today }) · 툴팁은 dateText(날) — 결정 162 G19) */
+/** 점 — label · range는 Bars와 같음(날짜 축은 dateText(날, { style: "short", today }) · 툴팁은 dateText(날)) */
 export type AreaDatum = { label: string; range?: string; value: number }
 export type AreaChartProps = Omit<BarsProps, "data"> & {
   data: readonly AreaDatum[]

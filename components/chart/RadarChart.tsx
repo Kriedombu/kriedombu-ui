@@ -2,7 +2,7 @@
 // 그리드 1/3 · 2/3 · 1(border) · 값 선 2 accent + 칠 0.2 · 축 이름 --x foreground · 이름은 값을 모두 읽음
 // 3-8축(6이 아니면 개발 경고) · 값은 0-1로 자름 · 긴 이름은 줄바꿈 · 너비는 부모까지 줄어듦(05 40-35)
 // 값 영역은 처음 그려질 때 · 값이 바뀔 때 가운데에서 펼쳐짐 — 다른 차트의 들어옴과 같은 0.42초 · cubic-bezier(.2, .8, .2, 1)(CSS 키프레임 ·
-// 값이 바뀌면 key로 다시 붙여 다시 펼침 · 서버 그림에서도 같음 · 동작 줄이기면 없음 · W2 D2 99)
+// 값이 바뀌면 key로 다시 붙여 다시 펼침 · 서버 그림에서도 같음 · 동작 줄이기면 없음)
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type RadarDatum = { label: string; value: number }

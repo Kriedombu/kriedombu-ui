@@ -387,7 +387,7 @@ export default {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
         const tipped = t.page.getByRole("button", { name: "메뉴 접기" })
-        // 메뉴를 열기 전에 측정한다 — 헤더의 버튼라 메뉴가 열려도 옮기지 않는다
+        // 메뉴를 열기 전에 측정한다 — 헤더의 버튼이라 메뉴가 열려도 옮기지 않는다
         const r = await tipped.boundingBox()
         await hydrated(t, '[data-slot="theme-menu"]')
         await t.$('[data-slot="theme-menu"]').focus()

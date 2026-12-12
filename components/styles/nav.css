@@ -48,7 +48,7 @@
     text-underline-offset: 2px;
   }
   /* 혼자 선 링크 — 눌리는 높이 24(글 줄이 24보다 낮으면 위아래로 채운다). 글 맞춤은 부모를 따른다 — 세로 flex 칸에서 줄 너비로 늘어도
-     글이 가운데로 가지 않게(결함 F10 · 웹 D12 줄 카드 제목이 가운데로 쏠림 — 가운데 둘 자리는 부모가 text-align · 정렬로 정한다) */
+     글이 가운데로 가지 않게(줄 카드 제목이 가운데로 쏠림 — 가운데 둘 자리는 부모가 text-align · 정렬로 정한다) */
   .kui-text-link[data-standalone] {
     display: inline-block;
     min-width: 24px;
@@ -308,8 +308,8 @@
   .kui-step[data-current] {
     min-width: auto;
   }
-  /* 막대 = 바탕(--lite) 위의 채움(::after). 다음 · 이전으로 갈 때 채움이 시작 쪽에서 늘고 줆 0.3초(73 Meter와 같은 값 · --ease-out ·
-     W2 D2 79) · 처음 그림은 움직이지 않음 · 동작 줄이기면 바로 */
+  /* 막대 = 바탕(--lite) 위의 채움(::after). 다음 · 이전으로 갈 때 채움이 시작 쪽에서 늘고 줆 0.3초(73 Meter와 같은 값 · --ease-out) ·
+     처음 그림은 움직이지 않음 · 동작 줄이기면 바로 */
   .kui-step-bar {
     position: relative;
     display: block;
@@ -402,7 +402,7 @@
   }
 
   /* 80 위 내비게이션 진행 바 — 안쪽 높이 --c-h + --gut + --k(촘촘 60), 내리면 --c-h + --k(44). 200ms.
-     아래 1px separator 선은 내리기 전에도 늘(W2 판정 3-3 — 앞은 평소 투명 · 내리면 선) */
+     아래 1px separator 선은 내리기 전에도 늘(앞은 평소 투명 · 내리면 선) */
   .kui-site-header {
     position: sticky;
     top: 0;
@@ -535,7 +535,7 @@
   .kui-nav-row:active {
     background: var(--hover);
   }
-  /* 드로어 지금 항목(D10 ① — 웹 보일러플레이트에서 보조 서피스 + 안쪽 1px 선이 바로 아래 검색 필드 · 입력 칸과 같은 형태로 읽혀 「지금 페이지」이 드러나지 않음).
+  /* 드로어 지금 항목(웹 보일러플레이트에서 보조 서피스 + 안쪽 1px 선이 바로 아래 검색 필드 · 입력 칸과 같은 형태로 읽혀 「지금 페이지」이 드러나지 않음).
      81 사이드바의 지금 위치와 같은 역할 · 같은 패턴: 바탕 nav-active · 글 · 아이콘 accent-soft-foreground(nav-active 위 AA — 81에서 잼) ·
      시작 쪽 2px accent 밴드(위아래 8 안쪽) · 굵은 글. 근거: Carbon UI Shell 왼쪽 패널 선택 항목 = 선택 바탕 + 시작 쪽 밴드(border-interactive) ·
      APG aria-current="page". 구분선은 숨김 · radius --c-r 그대로 */
@@ -623,7 +623,7 @@
   }
 
   /* 81 사이드 내비게이션 — 대런 어드민의 고정 값: 256 · 항목 40 · radius 8 · 좌우 12 · 사이 12 · 14/20 500 · 아이콘 20.
-     접힘은 56 — 패널 안 좌우 8, 메뉴 항목을 높이와 같은 40×40 정사각형으로(8 + 40 + 8 · 대런 72의 48×40을 바꿈 — W2 판정 2-4 · 3-2) */
+     접힘은 56 — 패널 안 좌우 8, 메뉴 항목을 높이와 같은 40×40 정사각형으로(8 + 40 + 8 · 대런 72의 48×40을 바꿈) */
   .kui-side-nav {
     display: flex;
     flex: none;
@@ -658,7 +658,7 @@
   .kui-side-panel[data-fill] {
     width: 100%;
   }
-  /* 로고 행 = 80 헤더 · 어드민 상단 바와 같은 식 --c-h + --gut + --k(촘촘 60 — 아래 선이 상단 바 아래 선과 한 줄 · W2 판정 3-2. 앞은 대런 h-16 64 — 판정 7)
+  /* 로고 행 = 80 헤더 · 어드민 상단 바와 같은 식 --c-h + --gut + --k(촘촘 60 — 아래 선이 상단 바 아래 선과 한 줄. 앞은 대런 h-16 64)
      · 그림 + 이름 사이 12. 접히면 그림만 가운데(이름은 숨은 글) */
   .kui-side-brand {
     display: flex;
@@ -745,7 +745,7 @@
   .kui-side-item:hover {
     background: var(--hover);
   }
-  /* 지금 위치를 품은 갈래 버튼 — 눌러도 닫히지 않는다(결정 174 B4 — aria-disabled 대신 aria-current) */
+  /* 지금 위치를 품은 갈래 버튼 — 눌러도 닫히지 않는다(aria-disabled 대신 aria-current) */
   .kui-side-branch .kui-side-item[aria-current="true"] {
     cursor: default;
   }
@@ -787,7 +787,7 @@
   .kui-side-item[aria-current="page"] {
     background: var(--nav-active);
   }
-  /* 접힘 — 하위 패널이 열린 그룹은 올림 바탕, 지금 위치를 품은 그룹은 바탕 nav-active(W2 판정 11 · 대런 어드민 접힘 형태) */
+  /* 접힘 — 하위 패널이 열린 그룹은 올림 바탕, 지금 위치를 품은 그룹은 바탕 nav-active(대런 어드민 접힘 형태) */
   .kui-side-panel[data-rail] .kui-side-item[aria-expanded="true"] {
     background: var(--hover);
   }
@@ -832,7 +832,7 @@
     padding: 8px 12px;
     border-top: 1px solid var(--chrome-line);
   }
-  /* 접힘 — 아래 영역의 사람(88)은 얼굴 32만 가운데, 이름 · 역할은 숨은 글(W2 판정 11 · 대런 어드민 user-menu 접힘) */
+  /* 접힘 — 아래 영역의 사람(88)은 얼굴 32만 가운데, 이름 · 역할은 숨은 글(대런 어드민 user-menu 접힘) */
   .kui-side-panel[data-rail] .kui-side-foot {
     display: flex;
     justify-content: center;
@@ -851,13 +851,13 @@
     width: 32px;
     height: 32px;
   }
-  /* 접힘 — 사용자 메뉴 버튼(셸 템플릿 AdminFrame user.items · 결정 161 G2)도 얼굴 32가 칸 40 가운데: 버튼 좌우 안 여백을 빼야
-     얼굴이 안 여백 밖으로 밀리지 않는다(W2 판정 3-2 「얼굴 가운데」) */
+  /* 접힘 — 사용자 메뉴 버튼(셸 템플릿 AdminFrame user.items)도 얼굴 32가 칸 40 가운데: 버튼 좌우 안 여백을 빼야
+     얼굴이 안 여백 밖으로 밀리지 않는다(「얼굴 가운데」) */
   .kui-side-panel[data-rail] .kui-side-foot .kui-button {
     padding-inline: 0;
   }
 
-  /* 접힘 하위 패널(W2 판정 11) — 버튼 바로 뒤 DOM · popover="manual"로 맨 위 레이어. 패널 모양은 우리 Menu 패널(바탕 overlay · 그림자 · radius 카드 · 안 4),
+  /* 접힘 하위 패널 — 버튼 바로 뒤 DOM · popover="manual"로 맨 위 레이어. 패널 모양은 우리 Menu 패널(바탕 overlay · 그림자 · radius 카드 · 안 4),
      너비 200 · 사이드바 오른쪽 8(위치는 컴포넌트가 측정한다). 헤더는 그룹 이름(Menu 이름 행 형태), 각 항목은 Menu 항목 형태 · 지금 위치는 nav-active */
   .kui-side-fly-box {
     display: block;

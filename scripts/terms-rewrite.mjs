@@ -254,10 +254,11 @@ export function rewrite(file, text, hits) {
   return mapProse(text, ctx)
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+/** 걸릴 수 있는 파일만 고르는 거름 — FIXED를 합친 정규식. rewrite는 FIXED가 맞은 곳에서만 글을 바꾸므로(조사도 그 뒤만) 이 거름은 결과를 바꾸지 않는다 */
+const ANY = new RegExp(FIXED.map(([o]) => `(?:${o})`).join("|"), "u")
+
+/** 레포 전체 셈(막는 검사 check:terms ⑤도 부름) — { changed, count, lines: [「파일:줄」 · 옛 · 새], renames } */
+export function scanRepo({ write = false } = {}) {
   const all = execFileSync("git", ["-c", "core.quotepath=false", "ls-files"], {
     encoding: "utf8",
   })
@@ -266,40 +267,63 @@ if (
   const files = all.filter((f) => TEXT_EXT.test(f) && !SKIP_FILES.has(f))
   let changed = 0
   let count = 0
-  const list = []
+  const lines = []
   const renames = []
   for (const f of files) {
-    const text = readFileSync(f, "utf8")
-    if (!HANGUL.test(text) && !HANGUL.test(f)) continue
+    let text
+    try {
+      text = readFileSync(f, "utf8")
+    } catch {
+      continue // 지운 파일(작업 트리에 없음)
+    }
+    if (!ANY.test(text)) continue
     const hits = []
     const next = rewrite(f, text, hits)
-    if (next !== text) {
-      changed++
-      count += hits.length
-      if (LIST) {
-        const a = text.split("\n")
-        const b = next.split("\n")
-        a.forEach((line, i) => {
-          if (line !== b[i])
-            list.push(
-              `${f}:${i + 1}\n  - ${line.trim().slice(0, 300)}\n  + ${(b[i] ?? "").trim().slice(0, 300)}`
-            )
+    if (next === text) continue
+    changed++
+    count += hits.length
+    const a = text.split("\n")
+    const b = next.split("\n")
+    a.forEach((line, i) => {
+      if (line !== b[i])
+        lines.push({
+          at: `${f}:${i + 1}`,
+          old: line.trim(),
+          new: (b[i] ?? "").trim(),
         })
-      }
-      if (WRITE) writeFileSync(f, next)
-    }
+    })
+    if (write) writeFileSync(f, next)
   }
   // 이름 바꾸기는 올라간 파일 모두(글이 아닌 파일 · 건너뛰는 파일도 폴더와 함께 옮김)
   for (const f of all) {
+    if (!HANGUL.test(f) || !ANY.test(f.replaceAll("-", " "))) continue
     const np = mapPath(f, !isRecord(f))
     if (np !== f) renames.push([f, np])
   }
-  if (LIST) writeFileSync(LIST, list.join("\n") + "\n")
-  if (WRITE)
+  if (write)
     for (const [a, b] of renames) {
       execFileSync("mkdir", ["-p", path.dirname(b)])
       execFileSync("git", ["mv", a, b])
     }
+  return { changed, count, lines, renames }
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const { changed, count, lines, renames } = scanRepo({ write: WRITE })
+  if (LIST)
+    writeFileSync(
+      LIST,
+      lines
+        .map(
+          (l) =>
+            `${l.at}\n  - ${l.old.slice(0, 300)}\n  + ${l.new.slice(0, 300)}`
+        )
+        .concat(renames.map(([a, b]) => `${a} → ${b}`))
+        .join("\n") + "\n"
+    )
   console.log(
     `용어 바꾸기 ${WRITE ? "함" : "셈"} — 파일 ${changed} · 바꿀 곳 ${count} · 이름 바뀌는 파일 ${renames.length}`
   )
