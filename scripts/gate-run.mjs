@@ -1,5 +1,6 @@
 // 게이트 실행기(결정 136) — 게이트 전체를 한 번 끝까지 돌리고 짧은 결과 파일 하나를 쓴다. Claude는 그 파일만 읽는다(토큰 아낌)
-//   node scripts/gate-run.mjs [--part all|mac|deck] [--fresh] [--only 단계,…] [--no-notify]
+//   node scripts/gate-run.mjs [--part all|mac|deck] [--fresh] [--only 단계,…] [--from 단계] [--no-notify]
+//   --from: 그 단계부터 끝까지(`pnpm gate:browser` = 맥 혼자 build:review부터 — 정적은 gate:fast로 이미 돈 뒤 브라우저 단계만 다시 잴 때)
 //   맥은 VS Code 터미널에서 `pnpm gate:mac`(맥 담당) · `node scripts/gate-run.mjs --part all`(맥 혼자 전부) · 스팀덱은 scripts/gate-deck.sh(WSL — .bat이 호출함)
 // 단계 목록은 package.json "gate"에서 읽는다 — 게이트를 고치면 실행기도 따라온다(따로 적은 목록 없음)
 // 담당(결정 133 — 맥 ↔ 스팀덱 동시):
@@ -92,6 +93,17 @@ export function plan(part, stages = gateStages()) {
   throw new Error(`--part ${part} — all · mac · deck 가운데 하나`)
 }
 
+/** 돌 단계 고르기 — only(이름 목록) · from(그 단계부터 끝까지). from이 목록에 없으면 오류 */
+export function pick(rows, { only, from } = {}) {
+  let out = rows
+  if (from) {
+    const i = out.findIndex((r) => r.stage === from)
+    if (i < 0) throw new Error(`--from ${from} — 이 샤드의 단계가 아님`)
+    out = out.slice(i)
+  }
+  return only ? out.filter((r) => only.includes(r.stage)) : out
+}
+
 const args = process.argv.slice(2)
 const flag = (n) => args.includes(n)
 const opt = (n) => {
@@ -145,7 +157,7 @@ async function main() {
       : { commit, part, tree, stages: {} }
   const save = () => writeFileSync(statePath, JSON.stringify(state, null, 2))
   const only = opt("--only")?.split(",").filter(Boolean)
-  const rows = plan(part).filter((r) => !only || only.includes(r.stage))
+  const rows = pick(plan(part), { only, from: opt("--from") })
   const browsers = process.env.BROWSERS ?? (deck ? "3" : "2")
   const baseEnv = {
     ...process.env,

@@ -6,7 +6,7 @@ import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 
-import { gateStages, plan, treePrint } from "./gate-run.mjs"
+import { gateStages, pick, plan, treePrint } from "./gate-run.mjs"
 
 const stages = gateStages()
 const ENGINES = ["chromium", "firefox", "webkit"]
@@ -62,6 +62,21 @@ test("deck — 스크린샷 비교 없음 · 사슬(build:review · pkg:app)이 
   assert.ok(!deck.includes("check:visual"))
   assert.ok(deck.indexOf("build:review") < deck.indexOf("check:parts"))
   assert.ok(deck.indexOf("pkg:app") < deck.indexOf("check:judgement"))
+})
+
+test("--from — 그 단계부터 끝까지 · 없는 단계는 오류 · --only와 함께 걸림", () => {
+  const all = gateStages()
+  const got = pick(plan("all"), { from: "build:review" }).map((r) => r.stage)
+  assert.deepEqual(got, all.slice(all.indexOf("build:review")))
+  assert.equal(got.includes("check:terms"), false)
+  assert.throws(() => pick(plan("all"), { from: "없는 단계" }), /--from/)
+  assert.deepEqual(
+    pick(plan("all"), {
+      from: "build:review",
+      only: ["check:terms", "build"],
+    }).map((r) => r.stage),
+    ["build"]
+  )
 })
 
 test("정적은 함께(build:review 앞) · check:pkg만 홀로 · 나머지는 차례", () => {

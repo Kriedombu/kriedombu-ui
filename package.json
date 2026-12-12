@@ -74,6 +74,7 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,mjs}\"",
     "check:layout": "node scripts/check-layout.mjs",
     "gate:mac": "caffeinate -i node scripts/gate-run.mjs --part mac",
+    "gate:browser": "caffeinate -i node scripts/gate-run.mjs --part all --from build:review",
     "gate:repeat:mac": "caffeinate -i bash scripts/gate-repeat.sh mac",
     "gate:repeat:deck": "bash scripts/gate-repeat.sh deck",
     "repeat:mac": "caffeinate -i bash scripts/gate-repeat.sh mac --repeat-only",
