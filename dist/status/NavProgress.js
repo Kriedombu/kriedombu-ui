@@ -37,7 +37,7 @@ const pageOf = (u) => {
     const q = new URLSearchParams(u.search).toString();
     return q ? `${u.pathname}?${q}` : u.pathname;
 };
-/** @root 앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(README 5절 · check:usage ⑪) */
+/** @root 앱 뿌리에 한 번 — currentKey(지금 주소)를 받으므로 클라이언트 컴포넌트에서. 없으면 useNavBusy가 아무것도 보이지 않는다(docs/getting-started.md 5절 · check:usage ⑪) */
 export function NavProgress({ currentKey, ...rest }) {
     const copy = useCopy();
     const busy = useNavBusyCount();

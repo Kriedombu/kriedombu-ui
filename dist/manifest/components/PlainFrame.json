@@ -58,13 +58,13 @@
     },
     {
       "id": "plain-frame--2",
-      "name": "황금 페이지 plain-frame",
-      "snippet": "import { PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>{children}</PlainFrame>"
+      "name": "황금 페이지 error",
+      "snippet": "import { ButtonLink, ErrorState, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <title>{copy[\"500\"].title}</title>\n  <ErrorState\n    variant=\"page\"\n    code={500}\n    focusTitle\n    onRetry={retry}\n    actions={\n      <ButtonLink href=\"/\" variant=\"outline\">\n        {copy.home}\n      </ButtonLink>\n    }\n  />\n</PlainFrame>"
     },
     {
       "id": "plain-frame--3",
-      "name": "샘플 화면 (bare)",
-      "snippet": "import { PlainFrame } from \"kriedombu-ui\"\nimport { ScrollTop } from \"kriedombu-ui/next\"\n\n<PlainFrame data-demo=\"bare\">\n  <ScrollTop />\n  {children}\n</PlainFrame>"
+      "name": "황금 페이지 global-error",
+      "snippet": "import { ButtonLink, ErrorState, PlainFrame } from \"kriedombu-ui\"\n\n<PlainFrame>\n  <ErrorState\n    variant=\"page\"\n    code={500}\n    focusTitle\n    onRetry={retry}\n    actions={\n      <ButtonLink href=\"/\" variant=\"outline\">\n        {copy.home}\n      </ButtonLink>\n    }\n  />\n</PlainFrame>"
     }
   ]
 }

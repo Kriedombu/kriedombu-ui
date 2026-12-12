@@ -12,6 +12,8 @@ import {
   type Column,
 } from "kriedombu-ui"
 
+import PanelBoundary from "./panel-boundary"
+
 type Order = {
   id: string
   no: string
@@ -61,7 +63,9 @@ export default function DashboardPage() {
       />
       <Columns>
         <Panel title="최근 주문" headingLevel={2}>
-          <DataTable label="최근 주문" columns={COLUMNS} rows={ORDERS} />
+          <PanelBoundary>
+            <DataTable label="최근 주문" columns={COLUMNS} rows={ORDERS} />
+          </PanelBoundary>
         </Panel>
         <Panel title="바로 가기" headingLevel={2}>
           <Stack gap="tight">

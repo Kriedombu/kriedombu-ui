@@ -8,7 +8,7 @@
   "description": "앱의 저장 열쇠 · 주소창 색을 안에 알린다 + 모드를 늘 맞춘다(다른 탭 · 기기 설정 · 개발 모드의 다시 붙기)",
   "jsDocTags": {
     "root": [
-      "앱 뿌리에 한 번 — README 5절(check:usage ⑪)"
+      "앱 뿌리에 한 번 — docs/getting-started.md 5절(check:usage ⑪)"
     ]
   },
   "layer": "원자",
@@ -50,13 +50,13 @@
     },
     {
       "id": "theme-config-provider--2",
-      "name": "README 토막 2",
+      "name": "docs/getting-started.md 토막 1",
       "snippet": "import localFont from \"next/font/local\"\nimport \"./globals.css\"\nimport { LeaveGuard, ThemeConfigProvider, ThemeScript, Toaster } from \"kriedombu-ui\"\nimport { NextRouter, RouteAnnouncer } from \"kriedombu-ui/next\"\n\nconst pretendard = localFont({\n  src: \"../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2\",\n  weight: \"45 920\",\n  variable: \"--kui-font-body\",\n})\nconst THEME = { storageKey: \"my-theme\", colors: { light: \"#ffffff\", dark: \"#12140f\" } }\n\n<html lang=\"ko\" data-theme=\"light\" data-density=\"compact\" data-radius=\"up\" className={`light ${pretendard.variable}`} suppressHydrationWarning>\n  <head>\n    <ThemeScript config={THEME} />\n  </head>\n  <body>\n    <NextRouter>\n      <ThemeConfigProvider config={THEME}>\n        {children}\n        <RouteAnnouncer />\n        <Toaster />\n        <LeaveGuard />\n      </ThemeConfigProvider>\n    </NextRouter>\n  </body>\n</html>"
     },
     {
       "id": "theme-config-provider--3",
-      "name": "데모 앱 루트 providers",
-      "snippet": "import { ThemeConfigProvider } from \"kriedombu-ui\"\nimport { NextRouter } from \"kriedombu-ui/next\"\n\n<NextRouter>\n  <ThemeConfigProvider config={THEME_CONFIG}>\n    <>{/* … */}</>\n  </ThemeConfigProvider>\n</NextRouter>"
+      "name": "황금 페이지 global-error",
+      "snippet": "import {\n  ButtonLink,\n  ErrorState,\n  PlainFrame,\n  ThemeConfigProvider,\n} from \"kriedombu-ui\"\n\n<body>\n  <ThemeConfigProvider config={THEME}>\n    <PlainFrame>\n      <ErrorState\n        variant=\"page\"\n        code={500}\n        focusTitle\n        onRetry={retry}\n        actions={\n          <ButtonLink href=\"/\" variant=\"outline\">\n            {copy.home}\n          </ButtonLink>\n        }\n      />\n    </PlainFrame>\n  </ThemeConfigProvider>\n</body>"
     }
   ]
 }

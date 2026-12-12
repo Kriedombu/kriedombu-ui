@@ -134,7 +134,7 @@
     {
       "id": "form-page--1",
       "name": "쓰는 법",
-      "snippet": "import { FormPage } from \"kriedombu-ui\"\n\n<form aria-label=\"상품 등록\" onSubmit={submit}>\n  <FormPage\n    header={{ title: \"상품 등록\" }}\n    secondaryActions={[{ label: \"취소\", href: \"/admin\" }]}\n    primaryAction={{ label: \"저장\", type: \"submit\" }}\n  >\n    {fields}\n  </FormPage>\n</form>"
+      "snippet": "import { FormPage } from \"kriedombu-ui\"\n\n<form aria-label=\"상품 등록\" action=\"/admin/products\" method=\"post\" onSubmit={submit}>\n  <FormPage\n    header={{ title: \"상품 등록\" }}\n    secondaryActions={[{ label: \"취소\", href: \"/admin\" }]}\n    primaryAction={{ label: \"저장\", type: \"submit\" }}\n  >\n    {fields}\n  </FormPage>\n</form>"
     },
     {
       "id": "form-page--2",

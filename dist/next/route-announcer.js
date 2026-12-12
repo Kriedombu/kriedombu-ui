@@ -3,7 +3,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 // 화면을 옮긴 뒤 제목을 한 번 읽는다(05 60-34) — 초점은 옮기지 않는다
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-/** @root 앱 뿌리에 한 번 — README 5절(check:usage ⑪) */
+/** @root 앱 뿌리에 한 번 — docs/getting-started.md 5절(check:usage ⑪) */
 export function RouteAnnouncer() {
     const pathname = usePathname();
     const first = useRef(true);

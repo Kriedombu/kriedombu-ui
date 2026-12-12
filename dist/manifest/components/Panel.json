@@ -101,13 +101,13 @@
     },
     {
       "id": "panel--2",
-      "name": "README 토막 7",
-      "snippet": "import { Panel, Scope, useScope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <Panel title=\"안내\">{children}</Panel>\n</Scope>\nconst { density } = useScope()"
+      "name": "docs/getting-started.md 토막 2",
+      "snippet": "import { DataTable, Panel } from \"kriedombu-ui\"\n\nimport PanelBoundary from \"./panel-boundary\"\n\nasync function RecentOrders() {\n  const orders = await getRecentOrders()\n  return <DataTable label=\"최근 주문\" columns={COLUMNS} rows={orders} />\n}\n\n<Panel title=\"최근 주문\" headingLevel={2}>\n  <PanelBoundary>\n    <RecentOrders />\n  </PanelBoundary>\n</Panel>"
     },
     {
       "id": "panel--3",
-      "name": "황금 페이지 detail-page",
-      "snippet": "import { DetailList, Panel } from \"kriedombu-ui\"\n\n<Panel title=\"주문 정보\" headingLevel={2}>\n  <DetailList\n    items={[\n      { label: \"거래처\", value: \"나란상사\" },\n      { label: \"담당자\", value: \"이두리\" },\n      { label: \"배송지\", value: \"서울시 성동구 성수이로 00\" },\n    ]}\n  />\n</Panel>"
+      "name": "docs/theming.md 토막 2",
+      "snippet": "import { Panel, Scope, useScope } from \"kriedombu-ui\"\n\n<Scope density=\"roomy\">\n  <Panel title=\"안내\">{children}</Panel>\n</Scope>\nconst { density } = useScope()"
     }
   ]
 }

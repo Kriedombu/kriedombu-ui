@@ -59,11 +59,24 @@ export function SideNavRoot({ children, ...props }) {
 const FootRailContext = createContext(false);
 /** 아래 자리 안에서 — 그 판이 접혔는가(판 밖이면 false). 패키지 안쪽 전용(진입점에서 내보내지 않음) */
 export const useSideFootRail = () => useContext(FootRailContext);
+/** Root 밖 — 운영에서는 빈 메뉴로 넘긴다(던지면 화면 전체가 오류 경계로 바뀜 — 결정 198 ④) */
+const NO_ROOT = {
+    props: { items: [] },
+    isRail: false,
+    setRail: () => { },
+    now: null,
+    panelId: "",
+    fly: null,
+    openFly: () => { },
+    closeFly: () => { },
+};
 function useSideNav(what) {
     const ctx = useContext(SideNavContext);
-    if (!ctx)
+    if (ctx)
+        return ctx;
+    if (process.env.NODE_ENV !== "production")
         throw new Error(`kriedombu-ui: ${what}는 SideNav.Root(SideNavRoot) 안에 둡니다`);
-    return ctx;
+    return NO_ROOT;
 }
 /** 한 줄 — 접히면 그림만 + 숨은 이름 + 기다림 0 풍선 */
 function ItemLink({ href, label, icon, current, isRail, }) {

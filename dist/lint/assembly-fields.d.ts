@@ -18,7 +18,7 @@ export type AssemblyField = {
  *  부품 매니페스트(안쪽 부품의 allowedIn에 바깥)가 읽는다(D10 ⑥ 고침 4 — 측정기 정의 글이 「Panel 안 EmptyState는 허용 짝」이라 하고
  *  렌더 검사는 위반으로 셌음). 표면 부품의 allowedIn에 표면 부품을 적지 않는다(겹침 허용은 여기만 — assembly.ts가 막음).
  *  지금 0 — 근거: D10 ③ 권고 「렌더 검사 — 평평하게 그린 겹침도 표면 안 표면 경고」(지시 「중첩 경고는 그대로」) · 보고서 3단계 「표면 부품 안의 표면 부품 0개」 ·
- *  README 13절 「표면 안 표면 0」 · 견본 앱(황금 페이지 · 샘플 화면 14)이 쓰는 짝 0. 판 안 빈 화면은 짝이 아니라 EmptyState variant="line"(notSurface).
+ *  docs/checks.md 렌더 검사 「표면 안 표면 0」 · 견본 앱(황금 페이지 · 샘플 화면 14)이 쓰는 짝 0. 판 안 빈 화면은 짝이 아니라 EmptyState variant="line"(notSurface).
  *  D10 ③이 평평하게 그리는 넷(판 · 알림 · 빈 화면 · 오류 덩어리가 상자 표면 안)을 짝으로 올릴지는 사람 판정(권고 기록 D10 ⑥) */
 export declare const NESTING_ALLOWED_PAIRS: readonly (readonly [
     outer: string,

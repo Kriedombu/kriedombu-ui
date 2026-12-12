@@ -203,7 +203,7 @@ export async function runCheck(args, root = process.cwd()) {
     lines.push(
       got
         ? `Pretendard ${got} — kriedombu-ui는 ${want}를 씁니다(pnpm add pretendard@${want})`
-        : `Pretendard가 앱에 없습니다 — pnpm add pretendard@${want}(글꼴은 README 5대로 next/font/local로 싣습니다)`
+        : `Pretendard가 앱에 없습니다 — pnpm add pretendard@${want}(글꼴은 docs/getting-started.md 5대로 next/font/local로 싣습니다)`
     )
   }
   const byRule = {}

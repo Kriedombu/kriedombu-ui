@@ -35,7 +35,6 @@ export function ProductCard({ href, name, headingLevel = 3, photo, media, eyebro
         orientation,
         grid: useGridPhotoRatio(),
         card: ratio,
-        legacy: photo?.ratio,
     };
     const frame = frameRatio(ratioIn);
     const gridWarning = gridRatioWarning(ratioIn);

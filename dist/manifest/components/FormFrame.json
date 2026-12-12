@@ -39,6 +39,7 @@
       "tsType": {
         "name": "string | ((formData: FormData) => void | Promise<void>)"
       },
+      "description": "받는 곳(주소 · 서버 함수) — 있으면 붙기 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 붙기 전 제출을 틀이 막고 붙은 뒤엔 onSubmit만",
       "from": "@types/react"
     },
     "onSubmit": {
@@ -111,7 +112,7 @@
     },
     {
       "id": "form-frame--2",
-      "name": "README 토막 1",
+      "name": "README.md 토막 1",
       "snippet": "import { Button, Field, FormFrame } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"거래처\" onSubmit={save} actions={<Button type=\"submit\">저장</Button>}>\n  <Field label=\"상호\" name=\"company\" isRequired />\n</FormFrame>"
     },
     {

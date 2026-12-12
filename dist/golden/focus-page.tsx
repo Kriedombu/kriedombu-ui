@@ -28,7 +28,8 @@ export default function LoginPage() {
         ),
       }}
     >
-      <form aria-label="로그인" action="/golden/overview-page">
+      {/* 값을 보내는 폼은 POST — GET이면 비밀번호가 주소 · 기록 · 리퍼러에 남는다(결함 F18 · 조립 린트 no-implicit-get). action은 앱의 로그인 처리 주소 */}
+      <form aria-label="로그인" action="/golden/overview-page" method="post">
         <Stack>
           <Field label="아이디" name="id" autoComplete="username" isRequired />
           <PasswordField

@@ -18,7 +18,8 @@ const PATH = "/golden/form-page"
 
 export default function CheckoutPage() {
   return (
-    <form aria-label="주문서" action={PATH}>
+    // 주문 값은 POST로 — GET이면 이름 · 연락처 · 주소가 주소창 · 기록에 남는다(결함 F18 · 조립 린트 no-implicit-get)
+    <form aria-label="주문서" action={PATH} method="post">
       <FormPage
         header={{
           title: "주문서",

@@ -43,7 +43,7 @@ export declare const DISPLAY_REPLACES = "\uD070 \uC81C\uBAA9\uC740 \uD398\uC774\
 export declare const WIDTH_REPLACES = "\uD2C0\uC758 \uC5F4\uAC70\uD615(ListPage \u00B7 DetailPage \u00B7 FormPage \u00B7 OverviewPage width \u00B7 FocusPage \u00B7 DocumentPage \u2014 D10 \u2463) \u00B7 \uBC30\uCE58 \uCEF4\uD3EC\uB10C\uD2B8\uC758 \uC5F4\uAC70\uD615 \u2014 Columns \u00B7 Split \u00B7 SplitPane \u00B7 CardGrid \u00B7 Stack \u00B7 Row";
 /** 템플릿 밖 페이지 뼈대(D10 ④ — Primer PageLayout · Polaris s-page) — 뼈대 요소 · 부품 → 대신 쓸 틀. 틀 안에서만 그린다 */
 export declare const PAGE_SKELETON: Readonly<Record<string, string>>;
-/** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
+/** 틀 선택(docs/templates.md 템플릿 선택 한 줄) — 메시지 끝에 붙인다 */
 export declare const TEMPLATE_GUIDE = "\uC5EC\uB7EC \uAC1D\uCCB4\uBA74 ListPage, \uD55C \uAC1D\uCCB4\uBA74 DetailPage, \uC785\uB825\uC774\uBA74 FormPage, \uD310 \uC5EC\uB7FF\uC774\uBA74 OverviewPage, \uBAA9\uB85D \uC606 \uC0C1\uC138\uBA74 ListDetailPage, \uBB38\uC11C + \uD328\uB110\uC774\uBA74 DocumentPage, \uC178 \uBC16 \uD55C \uAC00\uC9C0 \uC77C\uC774\uBA74 FocusPage";
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
 export declare const DATE_REPLACES = "dateText \u00B7 dateRangeText \u00B7 dateTimeText \u00B7 timeText(kriedombu-ui)";

@@ -385,6 +385,11 @@
     font-weight: var(--kui-weight-strong);
     color: var(--foreground);
   }
+  /* 제목에 초점(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(초점이 그리로 간 것을 알린다 · 116 오류 요약과 같은 꼴) */
+  .kui-error-title:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
   .kui-empty-text,
   .kui-error-text,
   .kui-error-code,

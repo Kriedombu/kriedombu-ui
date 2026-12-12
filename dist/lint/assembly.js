@@ -24,6 +24,7 @@ export const NESTING_ALLOWED = NESTING_ALLOWED_PAIRS.map(([outer, inner]) => `${
 for (const [inner, f] of FIELD_ROWS)
     for (const outer of f.allowedIn ?? [])
         if (SURFACE_SUFFIX.test(inner) && SURFACE_SUFFIX.test(outer))
+            // kui-allow dev-throw: 그리는 중이 아니라 모듈을 부를 때 자료를 검사 — 틀린 조립 자료는 린트 · 빌드에서 멈춰야 한다
             throw new Error(`조립 필드 ${inner}.allowedIn에 표면 ${outer} — 겹침 허용은 NESTING_ALLOWED_PAIRS에 적는다(assembly-fields.ts)`);
 /** 모양이 없는 부품 — 앱의 요소를 그대로 그리므로 className · style은 앱 요소의 것(70:22 100 「견본 화면 없는 동작」) */
 export const PLAIN_PARTS = FIELD_ROWS.filter(([, f]) => f.plain).map(([n]) => n);
@@ -103,7 +104,7 @@ export const PAGE_SKELETON = (() => {
             .join(" · "),
     ]));
 })();
-/** 틀 선택(README 「템플릿 선택 안내」 한 줄) — 메시지 끝에 붙인다 */
+/** 틀 선택(docs/templates.md 템플릿 선택 한 줄) — 메시지 끝에 붙인다 */
 export const TEMPLATE_GUIDE = "여러 객체면 ListPage, 한 객체면 DetailPage, 입력이면 FormPage, 판 여럿이면 OverviewPage, 목록 옆 상세면 ListDetailPage, 문서 + 패널이면 DocumentPage, 셸 밖 한 가지 일이면 FocusPage";
 /** 런타임 ICU 날짜 · 시각 글 대신 쓸 것(결정 121 — CLDR 49가 서버 · 브라우저 글을 갈랐다) */
 export const DATE_REPLACES = "dateText · dateRangeText · dateTimeText · timeText(kriedombu-ui)";

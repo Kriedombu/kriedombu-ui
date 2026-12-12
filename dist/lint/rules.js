@@ -1182,6 +1182,94 @@ const noStatPanel = {
         };
     },
 };
+// 날 <form>의 기본 제출(결정 198 · 결함 F18) — method를 적지 않으면 GET이라 값이 주소 · 기록 · 리퍼러에 남고, action이 없으면 지금 주소로 간다.
+// 자바스크립트가 늦거나 끝내 실패해도(붙기 전) 브라우저가 이 기본 제출을 한다(GOV.UK 「The JavaScript layer is not fault-tolerant」 · OWASP 「Information exposure through query strings」)
+const FORM_METHOD_FIX = '값을 보내는 폼은 method="post" · 자바스크립트로만 처리하는 폼은 FormFrame(붙기 전 제출을 스스로 막음) 또는 method="dialog" · 주소에 남아도 되는 검색 폼만 method="get"';
+const literalOf = (v) => v?.type === "Literal"
+    ? String(v.value)
+    : v?.type === "JSXExpressionContainer" && v.expression.type === "Literal"
+        ? String(v.expression.value)
+        : null;
+/** 폼 요소 안(같은 JSX 나무)에 비밀번호 칸이 있는가 — kui PasswordField · 날 input type="password" */
+function hasPassword(el, imports) {
+    for (const c of el?.children ?? []) {
+        if (c.type !== "JSXElement") {
+            if (c.type === "JSXExpressionContainer" || c.type === "JSXFragment")
+                for (const x of jsxIn(c))
+                    if (hasPassword(x, imports) || isPassword(x.openingElement, imports))
+                        return true;
+            continue;
+        }
+        if (isPassword(c.openingElement, imports) || hasPassword(c, imports))
+            return true;
+    }
+    return false;
+}
+function isPassword(o, imports) {
+    const s = sourceOf(o, imports);
+    if (s.src === "kui" && s.imported === "PasswordField")
+        return true;
+    return (s.src === "html" &&
+        s.name === "input" &&
+        o.attributes.some((a) => attrName(a) === "type" && literalOf(a.value) === "password"));
+}
+/** 식 · 조각 안의 JSX 요소(조건 · 목록 그리기 안의 칸까지) */
+function jsxIn(n) {
+    const out = [];
+    const walk = (x) => {
+        if (!x || typeof x !== "object")
+            return;
+        if (x.type === "JSXElement")
+            return void out.push(x);
+        for (const k of Object.keys(x)) {
+            if (k === "parent" || k === "loc" || k === "range")
+                continue;
+            const v = x[k];
+            if (Array.isArray(v))
+                v.forEach(walk);
+            else if (v && typeof v === "object" && typeof v.type === "string")
+                walk(v);
+        }
+    };
+    walk(n);
+    return out;
+}
+const noImplicitGet = {
+    meta: {
+        type: "problem",
+        docs: {
+            description: "날 <form>은 method를 적고, GET 폼에 비밀번호 칸을 두지 않는다 — 기본 GET은 값을 주소에 싣는다(결정 198 · F18)",
+        },
+        schema: [],
+    },
+    create(context) {
+        let imports = new Map();
+        return {
+            Program(node) {
+                imports = importsOf(node);
+            },
+            JSXOpeningElement(node) {
+                const s = sourceOf(node, imports);
+                const raw = s.src === "html" && s.name === "form";
+                const frame = s.src === "kui" && s.imported === "FormFrame";
+                if (!raw && !frame)
+                    return;
+                // 펼친 속성(...props)은 method를 모른다 — 넘긴다
+                if (node.attributes.some((a) => a.type === "JSXSpreadAttribute"))
+                    return;
+                const m = node.attributes.find((a) => attrName(a) === "method");
+                if (raw && !m) {
+                    report(context, "no-implicit-get", node, `날 <form>에 method가 없습니다 — 기본은 GET이라 자바스크립트가 붙기 전 · 실패했을 때 값이 주소에 실립니다: ${FORM_METHOD_FIX}`);
+                    return;
+                }
+                if (m &&
+                    literalOf(m.value)?.toLowerCase() === "get" &&
+                    hasPassword(node.parent, imports))
+                    report(context, "no-implicit-get", node, `GET 폼에 비밀번호 칸 — 비밀번호가 주소 · 기록 · 리퍼러에 남습니다: method="post" 또는 FormFrame`);
+            },
+        };
+    },
+};
 /** 규칙 이름 → 규칙 */
 export const RULES = {
     "no-heroui-import": noHerouiImport,
@@ -1200,4 +1288,5 @@ export const RULES = {
     "no-stat-panel": noStatPanel,
     "no-hand-meter": noHandMeter,
     "no-hand-overlap": noHandOverlap,
+    "no-implicit-get": noImplicitGet,
 };
