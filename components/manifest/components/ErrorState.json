@@ -73,7 +73,7 @@
       "tsType": {
         "name": "\"start\" | \"end\""
       },
-      "description": "다시 시도 화살표의 자리 — start · end"
+      "description": "다시 시도 화살표의 위치 — start · end"
     },
     "level": {
       "required": false,

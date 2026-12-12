@@ -1,4 +1,4 @@
-// 사용법 — 창과 시트(56-63) · 원문 docs/명세/50-창-알림-상태.md
+// 사용법 — 다이얼로그와 시트(56-63) · 원문 docs/명세/50-창-알림-상태.md
 import type { Usage } from "../usage.ts"
 
 export const OVERLAY: Record<string, Usage> = {
@@ -36,8 +36,8 @@ export const OVERLAY: Record<string, Usage> = {
 />`,
   },
   "form-dialog": {
-    when: "다이얼로그 안에서 칸 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
-    avoid: "칸이 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
+    when: "다이얼로그 안에서 필드 몇 개를 고치거나(form) 짧은 안내를 읽게 할 때(info)",
+    avoid: "필드가 많으면 페이지 · EditableSection · 확인만 하면 ConfirmDialog",
     props: [
       { name: "trigger", of: "FormDialog", note: "다이얼로그를 여는 버튼" },
       { name: "kind", of: "FormDialog", note: "form(기본) · info(읽기만)" },
@@ -101,7 +101,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
   },
   "sticky-bar": {
     when: "화면 아래에 붙어 합계와 주요 액션을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
-    avoid: "칸 몇 개인 폼의 저장은 ButtonGroup",
+    avoid: "필드 몇 개인 폼의 저장은 ButtonGroup",
     props: [
       { name: "summaryLabel", of: "StickyBar", note: "합계 이름(「합계」)" },
       { name: "summaryValue", of: "StickyBar", note: "합계 값" },
@@ -111,7 +111,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
         note: "펼치면 보이는 품목 줄(StickyBarItem)",
       },
       { name: "onClear", of: "StickyBar", note: "모두 비울 때" },
-      { name: "position", of: "StickyBar", note: "붙는 자리 — 화면 · 섹션" },
+      { name: "position", of: "StickyBar", note: "붙는 위치 — 화면 · 섹션" },
     ],
     code: `import { Button, StickyBar } from "kriedombu-ui"
 
@@ -137,7 +137,7 @@ import { Button, Drawer, IconButton, SearchField } from "kriedombu-ui"
     ],
     code: `import { LeaveGuard, useLeaveGuard } from "kriedombu-ui"
 
-// 앱 루트 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(docs/getting-started.md 5절)
+// 앱 루트 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 다이얼로그가 뜨지 않습니다(docs/getting-started.md 5절)
 <LeaveGuard />
 
 // 폼마다
@@ -173,7 +173,7 @@ const guard = useLeaveGuard({ formRef, fields: ["name", "phone"] })`,
       {
         name: "placement",
         of: "Tooltip",
-        note: "자리 — top(기본) · bottom 등",
+        note: "위치 — top(기본) · bottom 등",
       },
       {
         name: "describes",

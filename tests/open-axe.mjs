@@ -1,4 +1,4 @@
-// 열린 판 · 창의 axe(WCAG 2.2 AA) — 공통 테스트(check-common)는 닫힌 채로만 잰다
+// 열린 패널 · 다이얼로그의 axe(WCAG 2.2 AA) — 공통 테스트(check-common)는 닫힌 채로만 검사한다
 import { axeViolations } from "./axe.mjs"
 import { setLook } from "./lib.mjs"
 

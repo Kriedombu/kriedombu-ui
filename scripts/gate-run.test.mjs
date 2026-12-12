@@ -1,4 +1,4 @@
-// 게이트 실행기 계획 테스트(결정 136 · 133) — 단계는 package.json gate에서 · 몫을 합치면 게이트 그대로
+// 게이트 실행기 계획 테스트(결정 136 · 133) — 단계는 package.json gate에서 · 담당을 합치면 게이트 그대로
 import assert from "node:assert/strict"
 import { spawnSync } from "node:child_process"
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
@@ -21,7 +21,7 @@ test("단계 = package.json gate 그대로(all)", () => {
 })
 
 // 커밋 전 검사(gate:fast) = 게이트의 정적 단계(build:review 앞) 전부 — 사람 승인을 기다리는 것만 뺌.
-// 정적 검사가 게이트에만 있으면 커밋 전에 돌지 않아 두 시간 한 바퀴 뒤에야 걸린다(8eda2b7 check:checklist · ae6ca8c check:terms — 결정 140)
+// 정적 검사가 게이트에만 있으면 커밋 전에 돌지 않아 두 시간짜리 전체 실행 1회 뒤에야 걸린다(8eda2b7 check:checklist · ae6ca8c check:terms — 결정 140)
 const NOT_FAST = {
   "check:part-tables":
     "그림 기준 조각 — 사람이 visual:approve하기 전까지 빨강(새 조각이 있는 동안 커밋을 막지 않게)",
@@ -101,7 +101,7 @@ test("이어 돌기 지문 — 커밋 전 파일 · 새 파일이 바뀌면 달�
   }
 })
 
-// 셸 실행기는 몸 전체를 { … }로 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 자리를 읽는다
+// 셸 실행기는 몸 전체를 { … }로 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 위치를 읽는다
 // (2026-12-06 gate-repeat 실행 중 커밋 → 「e: command not found」 · 「syntax error near unexpected token }」 · 결정 152)
 test("scripts/*.sh — 머리 주석 뒤 몸 전체가 { … exit } 안", async () => {
   const { readdirSync, readFileSync } = await import("node:fs")

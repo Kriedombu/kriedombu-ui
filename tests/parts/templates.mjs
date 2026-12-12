@@ -1,7 +1,7 @@
-// 템플릿 T1-T10(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 층에) — 영역 순서(= 랜드마크 · Tab 순서) · 너비 열거형 · 액션 자리 · 좁은 너비의 꼴
+// 템플릿 T1-T10(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 단계에) — 영역 순서(= 랜드마크 · Tab 순서) · 너비 열거형 · 액션 슬롯 · 좁은 너비의 형태
 // 근거: docs/액션플랜-디자인시스템.md:35 · reports/에이전트 화면 컴포지션 안정화.md:23(템플릿은 영역 이름을 닫고 크기는 열거형만) ·
 //       Atlassian navigation-system(영역 순서 = 화면 읽기 · Tab 순서) · Primer PageLayout · Polaris s-page · 70 템플릿 공통
-// 셸 템플릿 셋은 main을 그리므로 컴포넌트 쪽(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 잰다
+// 셸 템플릿 셋은 main을 그리므로 컴포넌트 페이지(main 안)이 아니라 /frame-demo/<slug>를 iframe으로 본다 — 안쪽은 frameLocator로 검사한다
 
 import { axe } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
@@ -17,7 +17,7 @@ import {
 // ── 액션 바(결정 161 G3) ──
 const MENU = '[role="menu"]'
 const PANEL = ".kui-menu-popover"
-/** 액션 바에 보이는 버튼 — 글 · 자리 이름 · 꼴 · 글 앞/뒤 아이콘 칸 · 메뉴 여는가 · 상자 */
+/** 액션 바에 보이는 버튼 — 글 · 슬롯 이름 · variant · 글 앞/뒤 아이콘 슬롯 · 메뉴 여는가 · 상자 */
 const actionRow = (t, id) =>
   t.page
     .locator(`[data-testid="${id}"] [data-slot="page-actions"]`)
@@ -79,7 +79,7 @@ async function inFrame(t, id = "frame-wide") {
   await f.locator('[data-testid="frame"]').waitFor()
   return f
 }
-/** iframe 안 문서의 지금 상태 한 줄 — 원인 재기용(읽힘 · 붙음 · 주소 · 빵 조각 링크마다 상자 수 · 감춘 조상 · iframe 크기) */
+/** iframe 안 문서의 지금 상태 한 줄 — 원인 측정용(읽힘 · 하이드레이션 · 주소 · 빵 조각 링크마다 상자 수 · 숨긴 조상 · iframe 크기) */
 const frameState = (f) =>
   f.locator("html").evaluate((d) => {
     const doc = d.ownerDocument
@@ -131,7 +131,7 @@ const box = (t, sel) =>
       const r = e.getBoundingClientRect()
       return { x: r.x, y: r.y, w: r.width, h: r.height }
     })
-// 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 꼴과 자리 — box = 버튼 상자 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) ·
+// 줄(sel) 안에 보이는 뒤로(9 BackButton) 하나의 형태와 위치 — box = 버튼 상자 왼쪽 − 줄의 시작 끝선(줄 왼쪽 + 안쪽 여백) ·
 //   ink = 화살표 잉크 왼쪽(그림 칸 왼쪽 + (첫 path 기하 왼쪽 − 선 굵기 절반) × (그림 너비 ÷ viewBox 24)) − 시작 끝선 · 규칙 4.7 「뒤로 자리」(결정 139 · 146 — 당기지 않음 · 147부터 문서 템플릿 앱 바만)
 const backAt = (t, sel) =>
   t.page
@@ -165,7 +165,7 @@ const backAt = (t, sel) =>
         edge,
       }
     })
-// 머리의 상위 링크(parentLink)와 제목의 자리 — 제목 · 링크 상자 왼쪽이 본문(page-main) 시작선인지 · 링크가 제목 위 자기 줄인지(규칙 4.7 · 결정 147)
+// 헤더의 상위 링크(parentLink)와 제목의 위치 — 제목 · 링크 상자 왼쪽이 본문(page-main) 시작선인지 · 링크가 제목 위 자기 줄인지(규칙 4.7 · 결정 147)
 const parentLine = (t, id) =>
   t.page.locator(`[data-testid="${id}"]`).evaluate((root) => {
     const R = (e) => e && e.getBoundingClientRect()
@@ -190,7 +190,7 @@ const parentLine = (t, id) =>
       href: a?.getAttribute("href") ?? null,
     }
   })
-/** 제목 시작선 불변 — with는 상위 링크를 넘긴 템플릿, without은 안 넘긴 템플릿. 두 너비 모두 제목 왼쪽 = 본문 시작선.
+/** 제목 시작선 불변 — with는 상위 링크를 전달한 템플릿, without은 전달하지 않은 템플릿. 두 너비 모두 제목 왼쪽 = 본문 시작선.
  *  same이면 두 템플릿의 배치가 같아 제목 X 절대값도 같음(폼은 링크 없는 데모가 가운데 정렬이라 본문 시작선에서의 거리로 견줌) */
 const titleStart =
   (withId, withoutId, name, same = true) =>
@@ -237,8 +237,8 @@ const titleStart =
   }
 
 // ── 화면 너비 밴드(결정 161 G4 — docs/누락-기능-G-판정.md G4-1 … 9) ──
-/** 첫 화면 밴드의 자리 — 밴드 · 글 칸 안쪽(글 칸 Container의 안쪽 상자) · 그림 · 본문 시작선 · 제목 글 · 버튼 · 바탕이 accent-soft인지(같은 값을 칠한 테스트 칸과 견줌).
- *  scope는 밴드와 그 아래 본문을 함께 담은 요소(컴포넌트 쪽 절 · 셸 데모 main) */
+/** 첫 화면 밴드의 위치 — 밴드 · 글 영역 안쪽(글 영역 Container의 안쪽 상자) · 그림 · 본문 시작선 · 제목 글 · 버튼 · 바탕이 accent-soft인지(같은 값을 칠한 테스트 칸과 견줌).
+ *  scope는 밴드와 그 아래 본문을 함께 담은 요소(컴포넌트 페이지 섹션 · 셸 데모 main) */
 const heroAt = (loc) =>
   loc.evaluate((scope) => {
     const R = (e) => e && e.getBoundingClientRect()
@@ -283,7 +283,7 @@ const heroAt = (loc) =>
       gut: pad,
     }
   })
-/** 첫 화면 밴드 판정 꼴 한 벌 — 밴드 너비로 나란히(760부터) · 쌓기, 제목 단계(1024부터 60/60)를 고른다 */
+/** 첫 화면 밴드 판정 형태 세트 — 밴드 너비로 나란히(760부터) · 스택, 제목 단계(1024부터 60/60)를 고른다 */
 function heroShape(t, a, where, { media = true } = {}) {
   const W = a.hero.width
   t.eq(a.h1s, 1, `${where} 밴드 안 h1 하나`)
@@ -302,7 +302,7 @@ function heroShape(t, a, where, { media = true } = {}) {
     `${where} 밴드 ${W} 제목 디스플레이 스케일(G4-9 · G5)`
   )
   if (W >= 760) {
-    // 글 몫 = 쪽 열(c = 본문 너비)의 60%, 그 끝에서 그림 시작(G4-2) · 글과 그림 사이 --gut
+    // 글 몫 = 페이지 열(c = 본문 너비)의 60%, 그 끝에서 그림 시작(G4-2) · 글과 그림 사이 --gut
     t.near(
       a.textRight + a.gut - a.main.x,
       a.main.w * 0.6,
@@ -342,7 +342,7 @@ function heroShape(t, a, where, { media = true } = {}) {
     t.near(a.media.bottom, a.hero.bottom, 0.5, `${where} 그림 아래 = 밴드 아래`)
   }
 }
-/** 밴드 머리의 자리 — 밴드 · 위아래 여백 · 제목 · 본문 시작선 · 상위 링크 글 색 = 제목 글 색 · 바탕 */
+/** 밴드 헤더의 위치 — 밴드 · 위아래 여백 · 제목 · 본문 시작선 · 상위 링크 글 색 = 제목 글 색 · 바탕 */
 const bandAt = (loc) =>
   loc.evaluate((scope) => {
     const R = (e) => e && e.getBoundingClientRect()
@@ -351,7 +351,7 @@ const bandAt = (loc) =>
     const page = scope.querySelector(".kui-page")
     const h1 = band.querySelector("h1")
     const link = band.querySelector('[data-slot="page-parent"] a')
-    // 본문 시작선 — 본문 쪽 템플릿의 안쪽 왼쪽(필터 칸이 있으면 필터 칸 왼쪽 · 폼 한 열이면 그 열 왼쪽)
+    // 본문 시작선 — 본문 쪽 템플릿의 안쪽 왼쪽(필터 영역이 있으면 필터 영역 왼쪽 · 폼 한 열이면 그 열 왼쪽)
     const main = R(page.querySelector(".kui-form-column") ?? page)
     const probe = document.createElement("div")
     probe.style.background = "var(--accent-soft)"
@@ -401,10 +401,10 @@ function bandShape(t, a, where) {
 }
 const section = (t, id) => t.page.locator(`[data-demo="${id}"]`)
 
-// ── 사이드 영역 따라옴(결정 161 G7) ──
+// ── 사이드 영역 sticky(결정 161 G7) ──
 const ASIDE = (id) => `[data-testid="${id}"] [data-slot="page-aside"]`
 const MAIN = (id) => `[data-testid="${id}"] [data-slot="page-main"]`
-/** 사이드 영역 자리의 따라옴 — 표지(data-follow) · position · 화면 위 자리 · 높이 · 위 틈(--kui-sec 잰 값) · 헤더 높이(--kui-header-h를 길이로 풀어 잼) */
+/** 사이드 영역 슬롯의 sticky — 표시(data-follow) · position · 화면 위 위치 · 높이 · 위 틈(--kui-sec 측정값) · 헤더 높이(--kui-header-h를 길이로 풀어 측정) */
 const followAt = (t, sel) =>
   t.page
     .locator(sel)
@@ -428,14 +428,14 @@ const followAt = (t, sel) =>
         head,
       }
     })
-/** 표지(data-follow)가 v가 될 때까지 — 길이 재기는 ResizeObserver 다음 그림 템플릿에 돈다(observeSize) */
+/** 표시(data-follow)가 v가 될 때까지 — 길이 측정은 ResizeObserver 다음 그림 템플릿에 돈다(observeSize) */
 const followIs = (t, sel, v) =>
   t.page.waitForFunction(
     ([s, want]) =>
       document.querySelector(s)?.getAttribute("data-follow") === want,
     [sel, v]
   )
-/** 문서에서 사이드 영역 위 끝 자리(스크롤 0 기준) */
+/** 문서에서 사이드 영역 위 끝 위치(스크롤 0 기준) */
 const docTop = (t, sel) =>
   t.page
     .locator(sel)
@@ -448,7 +448,7 @@ const shown = (t, sel) =>
     .first()
     .evaluate((e) => getComputedStyle(e).display !== "none")
 
-// 테스트 이름은 글자 그대로 적는다 — 점검 표(check:checklist)가 이름으로 줄을 찾는다
+// 테스트 이름은 글자 그대로 적는다 — 점검 표(check:checklist)가 이름으로 행을 찾는다
 const regionOrder = (order) => async (t) => {
   await t.open()
   t.eq(await t.page.locator("main").count(), 1, "컴포넌트 쪽 main 하나")
@@ -470,7 +470,7 @@ const narrowNoOverflow = async (t) => {
   t.eq(await inner(f), 0, "넘침")
 }
 
-/** 본문 건너뛰기 링크 — 템플릿의 첫 포커스 · #main · 포커스 전에는 1px 감춤 · 포커스이면 보임(결정 174 D4) */
+/** 본문 건너뛰기 링크 — 템플릿의 첫 포커스 · #main · 포커스 전에는 1px 숨김 · 포커스이면 보임(결정 174 D4) */
 const skipLink = async (t) => {
   await t.open()
   const f = await inFrame(t)
@@ -493,7 +493,7 @@ const skipLink = async (t) => {
   const hidden = await a.boundingBox()
   t.ok(hidden && hidden.width <= 1 && hidden.height <= 1, "포커스 전 감춤")
   await a.focus()
-  // 포커스가 옮긴 자리가 멈춘 뒤 잰다(check:test-waits ⑪)
+  // 포커스가 옮긴 위치가 멈춘 뒤 측정한다(check:test-waits ⑪)
   const shown = await t.box(a, { frames: 3 })
   t.ok(shown && shown.width > 40 && shown.height > 16, "포커스이면 보임")
   t.eq(
@@ -535,7 +535,7 @@ const siteFrame = {
   },
 }
 
-// ── 셸 자리(결정 161 G1) — 셸 템플릿 데모(/frame-demo/site-frame)을 쪽으로 열어 잰다(iframe 없이 — 너비를 바꿔 칸 질의를 본다) ──
+// ── 셸 슬롯(결정 161 G1) — 셸 템플릿 데모(/frame-demo/site-frame)을 페이지로 열어 검사한다(iframe 없이 — 너비를 바꿔 컨테이너 쿼리를 본다) ──
 const SF = {
   brand: '[data-slot="site-brand"]',
   nav: '[data-slot="nav-links"]',
@@ -547,7 +547,7 @@ const SF = {
   account: '[data-slot="site-header"] [data-slot="site-account"]',
   drawerOpen: '[data-slot="site-header"] [data-nav-trigger]',
 }
-/** 헤더 안 자리마다 보이면 왼쪽 끝(보이지 않으면 null) */
+/** 헤더 안 슬롯마다 보이면 왼쪽 끝(보이지 않으면 null) */
 const slotsAt = (t) =>
   t.page.evaluate((m) => {
     const out = {}
@@ -559,7 +559,7 @@ const slotsAt = (t) =>
     }
     return out
   }, SF)
-/** 드로어(메뉴) 아래 묶음 — 줄마다 [자리 이름, 글] */
+/** 드로어(메뉴) 아래 그룹 — 행마다 [슬롯 이름, 글] */
 const drawerRows = (t) =>
   t.page
     .locator('[data-slot="drawer"] .kui-nav-rows')
@@ -632,7 +632,7 @@ const siteSlots = {
         t.eq(
           (await drawerRows(t)).map((r) => r[0]),
           ["site-account", "theme-toggle"],
-          "800 드로어 아래 묶음 — 계정 · 모드(주요 액션은 헤더에 있어 없음)"
+          "800 드로어 아래 그룹 — 계정 · 모드(주요 액션은 헤더에 있어 없음)"
         )
         for (const width of [639, 360]) {
           await t.page.setViewportSize({ width, height: 800 })
@@ -645,7 +645,7 @@ const siteSlots = {
           t.eq(
             rows.map((r) => r[0]),
             ["site-action-row", "site-account", "theme-toggle"],
-            `${width} 드로어 아래 묶음 — 주요 액션 · 계정 · 모드`
+            `${width} 드로어 아래 그룹 — 주요 액션 · 계정 · 모드`
           )
           t.eq(rows[0][1], "견적 요청", `${width} 주요 액션 바 글`)
         }
@@ -815,7 +815,7 @@ const siteSlots = {
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "site-frame 새 자리 없이(shell=bare · 결정 161 G1) — 검색 · 주요 액션 · 계정 · 위 밴드 · 푸터 열 · 로고 줄 없음 · 360 드로어 아래 묶음은 모드 줄만":
+    "site-frame 새 자리 없이(shell=bare · 결정 161 G1) — 검색 · 주요 액션 · 계정 · 위 밴드 · 푸터 열 · 로고 줄 없음 · 360 드로어 아래 그룹은 모드 줄만":
       async (t) => {
         await t.page.setViewportSize({ width: 360, height: 800 })
         await t.open({ shell: "bare" })
@@ -838,7 +838,7 @@ const siteSlots = {
         t.eq(
           (await drawerRows(t)).map((r) => r[0]),
           ["theme-toggle"],
-          "드로어 아래 묶음"
+          "드로어 아래 그룹"
         )
       },
   },
@@ -876,8 +876,8 @@ const adminFrame = {
         const crumbLinks = f.locator(
           '[data-slot="top-bar"] [data-slot="breadcrumb"] a'
         )
-        // 보일 때까지 다시 재며 기다린 뒤 읽는다(한 번 읽기 아님 — 스팀덱 webkit 10벌 중 2 「0개」 · 2026-12-06 · 원인 확인 못 함).
-        // 처음 읽기가 0개면 그때의 iframe 문서 상태를 기록에 남긴다(원인 재기 — frameState)
+        // 보일 때까지 다시 측정하며 기다린 뒤 읽는다(한 번 읽기 아님 — 스팀덱 webkit 10회 중 2 「0개」 · 2026-12-06 · 원인 확인 못 함).
+        // 처음 읽기가 0개면 그때의 iframe 문서 상태를 기록에 남긴다(원인 측정 — frameState)
         const read = () =>
           crumbLinks.evaluateAll((as) =>
             as
@@ -908,7 +908,7 @@ const adminFrame = {
   },
 }
 
-// ── 어드민 셸 자리(결정 161 G2) — 셸 템플릿 데모(/frame-demo/admin-frame)을 쪽으로 열어 잰다(iframe 없이 — 너비 · 쿠키를 바꿔 봄) ──
+// ── 어드민 셸 슬롯(결정 161 G2) — 셸 템플릿 데모(/frame-demo/admin-frame)을 페이지로 열어 검사한다(iframe 없이 — 너비 · 쿠키를 바꿔 봄) ──
 const AF = {
   side: '[data-slot="side-nav"]',
   user: '[data-slot="side-nav"] [data-slot="admin-user"]',
@@ -1037,7 +1037,7 @@ const adminSlots = {
           null,
           "describedby 없음"
         )
-        // 툴팁이 다 들어온 뒤 잰다 — 들어오는 모션(투명도) 중에는 글 대비가 섞인 색으로 읽힘(부하 180벌 중 1 · check:test-waits ㉖)
+        // 툴팁이 다 들어온 뒤 측정한다 — 들어오는 모션(투명도) 중에는 글 대비가 섞인 색으로 읽힘(부하 180회 중 1 · check:test-waits ㉖)
         await settle(t)
         t.eq(await axe(t.page), "", "axe 0(접힘 · 툴팁)")
         await btn.click()
@@ -1175,12 +1175,12 @@ const adminSlots = {
   },
 }
 
-// ── 붙은 사이드바 · 상단 바 안 포커스가 문서를 밀지 않음(결함 F7 — 잰 경우 둘 · 같은 꼴 훑기에서 나온 상단 바) ──
-// 붙은 칸은 문서를 밀어도 자리가 그대로라, 브라우저가 그 안 포커스를 「가려졌다」(scroll-padding 밴드 안 · 화면 밖)고 보면 헛되이 문서를 민다.
-// 재는 값은 길마다 스크롤이 멈춘 뒤(t.settledScroll — 웹킷 · 파이어폭스는 포커스 스크롤을 다음 그림 템플릿에 함 · 부드러운 굴림이면 여러 템플릿)
+// ── 붙은 사이드바 · 상단 바 안 포커스가 문서를 밀지 않음(결함 F7 — 검사한 경우 둘 · 같은 패턴 훑기에서 나온 상단 바) ──
+// 붙은 영역은 문서를 밀어도 위치가 그대로라, 브라우저가 그 안 포커스를 「가려졌다」(scroll-padding 밴드 안 · 화면 밖)고 보면 헛되이 문서를 민다.
+// 측정하는 값은 길마다 스크롤이 멈춘 뒤(t.settledScroll — 웹킷 · 파이어폭스는 포커스 스크롤을 다음 그림 템플릿에 함 · 부드러운 굴림이면 여러 템플릿)
 const USER_WAYS = ["누름", "포커스 + Enter", "Tab"]
-/** 사용자 메뉴 버튼에 닿는 길 — 누름은 크로미움 locator.click · 파이어폭스 · 웹킷은 좌표 누름(두 엔진의 Playwright 누름은 요소가 아니라 상자로
- *  스크롤해 scroll-margin을 보지 않는다 — 웹킷 4 · 파이어폭스 가운데로 374를 잼 2026-12-08. 사람의 누름은 화면 안 버튼을 스크롤하지 않음 — 세 엔진 0) */
+/** 사용자 메뉴 버튼에 닿는 길 — 클릭은 크로미움 locator.click · 파이어폭스 · 웹킷은 좌표 클릭(두 엔진의 Playwright 클릭은 요소가 아니라 상자로
+ *  스크롤해 scroll-margin을 보지 않는다 — 웹킷 4 · 파이어폭스 가운데로 374를 측정함 2026-12-08. 사람의 클릭은 화면 안 버튼을 스크롤하지 않음 — 세 엔진 0) */
 async function reachUser(t, way) {
   const btn = t.page.locator(AF.user)
   if (way === "누름") {
@@ -1203,7 +1203,7 @@ async function reachUser(t, way) {
   })
   return t.page.keyboard.press("Tab")
 }
-/** 문서를 y에 바로(instant — 앱이 부드러운 굴림을 켜도 · LATE_SCROLL) 두고 멈출 때까지. 돌려주는 값은 멈춘 자리 */
+/** 문서를 y에 바로(instant — 앱이 부드러운 굴림을 켜도 · LATE_SCROLL) 두고 멈출 때까지. 돌려주는 값은 멈춘 위치 */
 async function scrollAt(t, y) {
   await t.page.evaluate(
     (v) => window.scrollTo({ top: v, behavior: "instant" }),
@@ -1231,7 +1231,7 @@ async function userStill(t, at, label) {
     }
   }
 }
-/** 사이드바 · 사용자 버튼 · 화면 높이(잰 값) */
+/** 사이드바 · 사용자 버튼 · 화면 높이(측정값) */
 const sideGeo = (t) =>
   t.page.evaluate((sel) => {
     const s = document.querySelector(".kui-admin-side").getBoundingClientRect()
@@ -1256,7 +1256,7 @@ const adminBand = {
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 720 })
         await t.open()
-        // 검토 막대는 붙은 뒤 효과에서 높이를 적는다 — 적기 전에 재면 밴드 없는 쪽을 잰다(늦은 드러냄 · LATE_REVEAL)
+        // 검토 바는 하이드레이션 후 효과에서 높이를 적는다 — 적기 전에 측정하면 밴드 없는 페이지를 측정한다(늦은 드러냄 · LATE_REVEAL)
         await t.page.waitForFunction(() => {
           const bar = document.querySelector("[data-review-top]")
           const v =
@@ -1541,7 +1541,7 @@ const detailPage = {
           const m = await followAt(t, M)
           t.near(m.y, m.head + m.sec, 0.5, `${d} 헤더 + --sec 아래`)
         }
-        // 본문 칸이 (화면 − 헤더 − 틈)보다 길어지면 풀림 · 줄면 다시(G17-3 — G7과 같은 잣대 · ResizeObserver)
+        // 본문 영역이 (화면 − 헤더 − 틈)보다 길어지면 풀림 · 줄면 다시(G17-3 — G7과 같은 기준 · ResizeObserver)
         await t.page.evaluate((s) => {
           const tall = document.createElement("div")
           tall.id = "dp-sm-grow"
@@ -1785,7 +1785,7 @@ const detailPage = {
             document.querySelector('[data-testid="dp-log"]')?.textContent ===
             "역할 보기 전용"
         )
-        // 위험 — 확인 창 · 닫히면 「더보기」로
+        // 위험 — 확인 다이얼로그 · 닫히면 「더보기」로
         await openMore(t, "dp-more")
         await t.page.keyboard.press("End")
         await t.page.keyboard.press("Enter")
@@ -1935,7 +1935,7 @@ const formPage = {
           0.5,
           "사이드 영역 320"
         )
-        // 두 열 폼의 사이드 영역 따라옴(asideSticky — 결정 161 G7) · 한 열(one)은 받지 않음
+        // 두 열 폼의 사이드 영역 sticky(asideSticky — 결정 161 G7) · 한 열(one)은 받지 않음
         const f = await followAt(t, ASIDE("fp-two"))
         t.eq(
           [f.follow, f.position],
@@ -2173,7 +2173,7 @@ const overviewPage = {
           const sub = sec.querySelector(".kui-hero-sub")
           const out = []
           for (const d of ["compact", "regular", "roomy"]) {
-            // 크기 안 읽음: 계산된 글자 크기(--kui-s)만 — 바꾼 즉시 다시 셈
+            // 크기 안 읽음: 계산된 글자 크기(--kui-s)만 — 바꾼 즉시 다시 계산
             sub.closest(".kui-hero").setAttribute("data-density", d)
             out.push(getComputedStyle(sub).fontSize)
           }
@@ -2193,7 +2193,7 @@ const overviewPage = {
     "overview-page 첫 화면 밴드 · 밴드 머리 — 네 테마 axe 0": openAxe(
       async () => {}
     ),
-    "overview-page 머리 없이 불러오는 중 — 제목 자리 뼈대(40%)가 본문 위 · h1 없음":
+    "overview-page 머리 없이 불러오는 중 — 제목 위치 뼈대(40%)가 본문 위 · h1 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2201,7 +2201,7 @@ const overviewPage = {
         const bars = await g
           .locator(".kui-skeleton")
           .evaluateAll((bs) => bs.map((b) => b.style.width))
-        t.eq(bars[0], "40%", "제목 자리")
+        t.eq(bars[0], "40%", "제목 위치")
         t.eq(
           await t.page.locator('[data-testid="op-loading"] h1').count(),
           0,
@@ -2303,7 +2303,7 @@ const documentPage = {
           t.near(b.box, 0, 0.5, `${w} — 버튼 상자가 시작 끝선(${b.box})`)
           t.ok(b.edge > 4, `${w} — 화살표 잉크는 끝선 안쪽(${b.edge})`)
           names.push(b.name)
-          // 화살표만 꼴은 툴팁이 이름(상위 화면 이름)을 보인다(규칙 3)
+          // 화살표만 variant는 툴팁이 이름(상위 화면 이름)을 보인다(규칙 3)
           await t.page
             .locator(`${bar} [data-slot="back-button"][data-icon-only]`)
             .hover()
@@ -2318,10 +2318,10 @@ const documentPage = {
   },
 }
 
-// 가운데 한 장 — 판은 템플릿이 그림(결정 162 G15): 한 열 > [top] > [알림] > 판(48 Panel)
+// 가운데 한 페이지 — 패널은 템플릿이 그림(결정 162 G15): 한 열 > [top] > [알림] > 패널(48 Panel)
 const FOCUS_PANEL = (id) =>
   `[data-testid="${id}"] [data-slot="focus-main"] > [data-slot="panel"]`
-/** 가운데 한 장 머리의 자리 · 글 꼴 — 판 안 첫 칸이 머리인지 · h1 · 설명 · 사이 · 밀도 값(--kui-t · --kui-x · --kui-k) */
+/** 가운데 한 페이지 헤더의 위치 · 글 형식 — 패널 안 첫 칸이 헤더인지 · h1 · 설명 · 사이 · 밀도 값(--kui-t · --kui-x · --kui-k) */
 const focusHeadAt = (t, id) =>
   t.page.locator(FOCUS_PANEL(id)).evaluate((panel) => {
     const R = (e) => e.getBoundingClientRect()
@@ -2392,7 +2392,7 @@ const focusPage = {
           t.eq(await t.overflow(), 0, `${width} 넘침`)
         }
       },
-    "focus-page 알림(notice · 결정 162 G15-1 · 결정 148) — 판 밖 위 · 로고 줄 → 알림 → 판 사이 16 · 판 안에 알림 없음":
+    "focus-page 알림(notice · 결정 162 G15-1 · 결정 148) — 판 밖 위 · 로고 행 → 얼럿 → 패널 사이 16 · 판 안에 알림 없음":
       async (t) => {
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
@@ -2411,7 +2411,7 @@ const focusPage = {
                 : 0,
             }
           })
-        t.eq(at.order, ["P", "page-notice", "panel"], "로고 줄 → 알림 → 판")
+        t.eq(at.order, ["P", "page-notice", "panel"], "로고 행 → 얼럿 → 패널")
         for (const g of at.gaps) t.near(g, 16, 0.5, "사이 16")
         t.eq(at.inPanel, 0, "판 안 알림 없음")
       },
@@ -2431,7 +2431,7 @@ const focusPage = {
   },
 }
 
-// 셸 안 화면 너비 밴드(결정 161 G4) — 셸 템플릿 데모(/frame-demo/site-frame?body=)을 쪽으로 열어 밴드가 화면(셸 main) 끝까지 닿는지 · 아주 넓은 화면(1584 위)
+// 셸 안 화면 너비 밴드(결정 161 G4) — 셸 템플릿 데모(/frame-demo/site-frame?body=)을 페이지로 열어 밴드가 화면(셸 main) 끝까지 닿는지 · 아주 넓은 화면(1584 위)
 const heroInFrame = {
   slug: "overview-page",
   path: "/frame-demo/site-frame",

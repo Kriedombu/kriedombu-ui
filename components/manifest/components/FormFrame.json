@@ -4,7 +4,7 @@
   "path": "dist/input/FormFrame.d.ts",
   "import": "import { FormFrame } from \"kriedombu-ui\"",
   "summary": "저장하는 폼 하나의 템플릿 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
-  "avoid": "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
+  "avoid": "다이얼로그 안의 필드 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -39,7 +39,7 @@
       "tsType": {
         "name": "string | ((formData: FormData) => void | Promise<void>)"
       },
-      "description": "받는 곳(주소 · 서버 함수) — 있으면 하이드레이션 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 하이드레이션 전 제출을 템플릿이 막고 붙은 뒤엔 onSubmit만",
+      "description": "받는 곳(주소 · 서버 함수) — 있으면 하이드레이션 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 하이드레이션 전 제출을 템플릿이 막고 하이드레이션 후엔 onSubmit만",
       "from": "@types/react"
     },
     "onSubmit": {
@@ -69,7 +69,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "맨 위 결과 · 거절 안내 자리"
+      "description": "맨 위 결과 · 거절 안내 슬롯"
     },
     "actions": {
       "required": false,
@@ -83,7 +83,7 @@
       "tsType": {
         "name": "RequiredMark"
       },
-      "description": "필수 표시 방식 — 칸마다 별표 · 필수가 아닌 칸에 「선택」"
+      "description": "필수 표시 방식 — 필드마다 별표 · 필수가 아닌 필드에 「선택」"
     },
     "children": {
       "required": true,

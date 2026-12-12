@@ -2,7 +2,7 @@
 //   코드 예마다 레포 밖 임시 폴더에 파일로 뽑고, kriedombu-ui 진입점(package.json exports)을 레포 원본(components/)에 잇는
 //   설정으로 tsc(컴파일러 API)를 돌린다 — 업계의 typescript-docs-verifier(BBC) · twoslash와 같은 길(코드 예 = 파일 하나 · 컴파일만, 실행 안 함)
 //   코드 예이라 생기는 오류(정의 안 한 이름 — 코드 예 밖 데이터 · 상태)만 거르고 나머지는 모두 돌려준다
-//   부르는 바깥 모듈(import "x")의 패키지 이름도 돌려준다 — 설치 줄 대조는 부르는 쪽(check-usage)이 한다
+//   import하는 바깥 모듈(import "x")의 패키지 이름도 돌려준다 — 설치 줄 대조는 호출하는 쪽(check-usage)이 한다
 import {
   copyFileSync,
   mkdtempSync,
@@ -27,7 +27,7 @@ export const SNIPPET_ONLY = new Set([
 ])
 
 /**
- * 코드 예의 꼴(문서 약속): import 줄 · 문장(const · 부르기) · JSX 덩어리가 섞인다. JSX 덩어리 = 맨 앞 칸의 「<」로 시작하는 줄부터,
+ * 코드 예의 형식(문서 약속): import 줄 · 문장(const · 호출) · JSX 덩어리가 섞인다. JSX 덩어리 = 맨 앞 열의 「<」로 시작하는 줄부터,
  * 들여 쓴 줄 · 「<」 · 「{」 · 「/」 · 「>」로 시작하는 줄이 이어지는 데까지. 형제가 여럿일 수 있으므로 덩어리마다 조각(<>…</>)으로 감싼 식 하나로
  * 컴파일한다 — 줄 번호는 그대로(첫 줄 앞에 「;<>」 · 끝 줄 뒤에 「</>」)
  */
@@ -82,7 +82,7 @@ export const packageOf = (mod) => {
 
 /**
  * snippets: { where, code }[] → { errors: { where, code, line, text }[], modules: Map(패키지 → where[]) }
- * 코드 예는 모두 .tsx 파일 하나(JSX가 없는 코드 예도 같다). 형 · 속성 · import 이름 · 필수 속성 · 꼴이 틀리면 errors
+ * 코드 예는 모두 .tsx 파일 하나(JSX가 없는 코드 예도 같다). 형 · 속성 · import 이름 · 필수 속성 · 형태가 틀리면 errors
  * ignore: SNIPPET_ONLY에 더해 거를 오류 번호 — 컴포넌트 매니페스트(scripts/manifest.mjs)는 데모에서 잘라 낸 조각이라 TS7006(정의 안 한 이름의 되부름 인자가 암묵 any)을 더 거른다
  */
 export function compileSnippets(snippets, { ignore = [] } = {}) {
@@ -97,8 +97,8 @@ export function compileSnippets(snippets, { ignore = [] } = {}) {
     // CSS · 그림 import(앱 쪽 파일 · 글꼴 CSS)는 형이 없다 — 모듈로만 받는다
     const env = path.join(dir, "env.d.ts")
     writeFileSync(env, 'declare module "*.css"\n')
-    // 예제 페이지 옆 도우미(golden/golden.json helpers — 결정 198 ④ E5)는 문서 코드 예가 ./<slug>로 부른다 — 임시 폴더에
-    // 같은 이름으로 두어 실제 파일의 형으로 잰다(앱도 쓰는 페이지 옆에 옮겨 둠)
+    // 예제 페이지 옆 도우미(golden/golden.json helpers — 결정 198 ④ E5)는 문서 코드 예가 ./<slug>로 import한다 — 임시 폴더에
+    // 같은 이름으로 두어 실제 파일의 형으로 검사한다(앱도 쓰는 페이지 옆에 옮겨 둠)
     const golden = JSON.parse(
       readFileSync(path.join(root, "golden/golden.json"), "utf8")
     )

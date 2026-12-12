@@ -10,7 +10,7 @@ export default function QuoteDemo() {
   const [opened, setOpened] = useState(0)
   return (
     <>
-      <Section id="link" title="원문 자리로 가는 링크">
+      <Section id="link" title="원문 위치로 가는 링크">
         <Quote
           data-testid="link"
           source={{ label: "3페이지 원문 보기", href: "#page-3" }}

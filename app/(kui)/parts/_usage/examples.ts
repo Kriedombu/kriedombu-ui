@@ -1,7 +1,7 @@
-// 사용법 추가 코드 예(D10 ⑤) — 컴포넌트 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 예 셋(stories)을 사용법 · 패키지 문서 · 예제 페이지 · 컴포넌트 데모 · 샘플 화면에서
-// 다 채우지 못한 컴포넌트만 손으로 더한다. 키 = 계약 컴포넌트 이름(사용법 줄 하나가 여러 이름을 덮고, 레지스트리 줄이 없는 기반 컴포넌트도 있어 slug가 아니라 이름)
+// 사용법 추가 코드 예 — 컴포넌트 매니페스트(scripts/manifest.mjs → components/manifest/)의 코드 예 셋(stories)을 사용법 · 패키지 문서 · 예제 페이지 · 컴포넌트 데모 · 샘플 화면에서
+// 다 채우지 못한 컴포넌트만 직접 더한다. 키 = 계약 컴포넌트 이름(사용법 항목 하나가 여러 이름을 덮고, 레지스트리 항목이 없는 기반 컴포넌트도 있어 slug가 아니라 이름)
 // 검사: pnpm check:usage(이름이 계약 컴포넌트 · 코드 예가 그 이름을 씀 · import가 진입점에서 나감 · 컴파일 — 사용법 코드와 같은 길) · pnpm check:manifest(코드 예 셋이 찼는가)
-// 글: 컴포넌트 데모의 꼴을 따르고(데이터 · 처리기는 코드 예 밖 이름) · 같은 쪽의 사용법과 겹치지 않는 쓰임을 보인다
+// 글: 컴포넌트 데모의 형식을 따르고(데이터 · 처리기는 코드 예 밖 이름) · 같은 페이지의 사용법과 겹치지 않는 쓰임을 보인다
 export const EXAMPLES: Readonly<Record<string, readonly string[]>> = {
   AdminFrame: [
     `import { AdminFrame } from "kriedombu-ui"
@@ -38,7 +38,7 @@ export const EXAMPLES: Readonly<Record<string, readonly string[]>> = {
   AriaRouter: [
     `import { AriaRouter } from "kriedombu-ui"
 
-// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)
+// Next가 아닌 앱 — 앱 라우터의 이동 함수를 전달한다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)
 <AriaRouter navigate={(href) => navigate(href)} locale="ko-KR" timeZone="Asia/Seoul">
   {children}
 </AriaRouter>`,
@@ -188,7 +188,7 @@ import { CountBadgeAnchor, IconButton } from "kriedombu-ui"
   FilterToggle: [
     `import { FilterDrawer, FilterPanel, FilterToggle, Row, SearchField } from "kriedombu-ui"
 
-// 검색 줄 끝 — 필터 칸이 숨는 너비에서만 버튼이 보이고, 드로어는 링크 꼴(주소가 조건)
+// 검색 줄 끝 — 필터 영역이 숨는 너비에서만 버튼이 보이고, 드로어는 링크 형식(주소가 조건)
 <Row justify="between">
   <SearchField label="상품 검색" name="q" />
   <FilterToggle>
@@ -392,7 +392,7 @@ import { NavDrawerRow } from "kriedombu-ui"
   SiteFrame: [
     `import { SiteFrame } from "kriedombu-ui"
 
-// 헤더 자리는 데이터로만(결정 161 G1) — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · 누름 묶음)
+// 헤더 슬롯은 데이터로만 — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · press 그룹)
 <SiteFrame
   brand={{ name: "자재몰", href: "/" }}
   nav={menu}
@@ -417,7 +417,7 @@ import { NavDrawerRow } from "kriedombu-ui"
   NavLocation: [
     `import { NavLocation } from "kriedombu-ui"
 
-// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 넘긴다(Next 앱은 kriedombu-ui/next의 위치 컴포넌트가 대신 넘긴다)
+// Next가 아닌 앱 — 라우터의 지금 주소를 셸에 전달한다(Next 앱은 kriedombu-ui/next의 위치 컴포넌트가 대신 전달한다)
 <NavLocation value={{ pathname: location.pathname, search: location.search }}>
   {shell}
 </NavLocation>`,

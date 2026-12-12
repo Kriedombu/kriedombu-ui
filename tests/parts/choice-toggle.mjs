@@ -1,4 +1,4 @@
-// 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 테스트 줄과 유즈케이스
+// 28 Checkbox · CheckboxGroup · 29 RadioGroup · 30 ChoiceCard · 34 Switch — 명세 10의 테스트 케이스와 유즈케이스
 import { K } from "../lib.mjs"
 import { beforeHydration } from "../input-tools.mjs"
 
@@ -28,8 +28,8 @@ const fade = (t, sel) =>
 /** 지금 포커스의 값(입력) */
 const here = (t) => t.page.evaluate(() => document.activeElement?.value ?? "")
 /**
- * 줄 끝을 누른다 — 누르는 자리(label · .kui-choice-row)가 줄 전체인지(D8 후속 · user-web backlog 47 · WAI-ARIA APG · WCAG 2.2 2.5.8).
- * 누르는 줄의 너비 = 루트(.kui-choice · .kui-switch) 너비이고, 글 밖에 40 넘는 자리가 있어야 테스트가 뜻을 가진다. 누르는 자리는 루트 오른쪽 끝 4 안
+ * 행 끝을 누른다 — 터치 영역(label · .kui-choice-row)이 행 전체인지(D8 후속 · user-web backlog 47 · WAI-ARIA APG · WCAG 2.2 2.5.8).
+ * 누르는 행의 너비 = 루트(.kui-choice · .kui-switch) 너비이고, 글 밖에 40 넘는 영역이 있어야 테스트가 뜻을 가진다. 누르는 위치는 루트 오른쪽 끝 4 안
  */
 const rowEnd = async (t, sel) => {
   await t.$(sel).scrollIntoViewIfNeeded()
@@ -74,7 +74,7 @@ const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const reduced = (f) =>
   Object.assign(f, { context: { reducedMotion: "reduce" } })
 
-/** 칸 하나의 지금 — 알림 글 · 켜진 입력(DOM, 폼에 나갈 값) · 켜짐으로 그린 보기 수(data-selected) */
+/** 필드 하나의 지금 — 알림 글 · 켜진 입력(DOM, 폼에 나갈 값) · 켜짐으로 그린 보기 수(data-selected) */
 const snap = (t, id) =>
   t.$(`@${id}`).evaluate((root, out) => {
     const inputs = root.querySelectorAll('input:not([type="hidden"])')
@@ -88,8 +88,8 @@ const snap = (t, id) =>
     ]
   }, `${id}-out`)
 /**
- * 05 20-5 하이드레이션 전 누름 — 마감(읽기 전용 · 저장 중) · 비활성 · 막힌 보기는 붙은 뒤에도 처음 그대로(알림 0 · DOM · 그림).
- * cells = [칸, 누를 보기 값(없으면 첫 입력)]
+ * 05 20-5 하이드레이션 전 클릭 — 마감(읽기 전용 · 저장 중) · 비활성 · 막힌 보기는 하이드레이션 후에도 처음 그대로(알림 0 · DOM · 그림).
+ * cells = [필드, 누를 보기 값(없으면 첫 입력)]
  */
 const earlyLocked = async (t, slug, cells) => {
   const sel = ([id, v]) =>
@@ -106,7 +106,7 @@ const earlyLocked = async (t, slug, cells) => {
     pressed = await all()
   })
   const after = await all()
-  // 바뀐 칸만 짧게 — 칸마다 붙은 뒤의 「알림 · 켜진 입력 · 그린 수」, 그리고 하이드레이션 전에 브라우저가 입력을 바꾼 칸
+  // 바뀐 필드만 짧게 — 필드마다 하이드레이션 후의 「알림 · 켜진 입력 · 그린 수」, 그리고 하이드레이션 전에 브라우저가 입력을 바꾼 필드
   const short = (id) => id.replace(/^early-/, "")
   const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b)
   const changed = cells
@@ -183,7 +183,7 @@ const checkbox = {
             .isChecked(),
           "묶음(조절 안 됨) — 켜짐"
         )
-        // 붙은 뒤 누름은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
+        // 하이드레이션 후 클릭은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
         await t.$(row("early")).click()
         t.eq(await t.$("@early-out").textContent(), "false|2", "이어짐")
         await t.$(row("early-u")).click()
@@ -228,7 +228,7 @@ const checkbox = {
     ) => {
       await t.open()
       const a = await t.aria("@group")
-      // 「하나 이상」 필수는 묶음 이름에(결정 174 B7)
+      // 「하나 이상」 필수는 그룹 이름에(결정 174 B7)
       t.ok(/group "받을 알림 필수":/.test(a), `이름 ${a.slice(0, 60)}`)
       t.ok(!/\*/.test(a), "별표")
       t.ok(
@@ -439,7 +439,7 @@ const checkbox = {
       )
     },
     "UC-28-11 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/checkbox`)
       await t.page
         .locator('[data-testid="f-group"] label', { hasText: "단가 변경" })
@@ -532,7 +532,7 @@ const radio = {
           await on(t, '[data-testid="early-u"] input[value="pickup"]'),
           "조절 안 됨 — 켜짐"
         )
-        // 붙은 뒤 누름은 이어받은 값에서 시작
+        // 하이드레이션 후 클릭은 이어받은 값에서 시작
         await t.$(row("early", 0)).click()
         t.eq(await t.$("@early-out").textContent(), "parcel|2", "이어짐")
         await t.$(row("early-u", 0)).click()
@@ -740,7 +740,7 @@ const radio = {
       t.eq(await t.$("@echo-action-out").textContent(), "proof=tax", "폼 동작")
     },
     "UC-29-10 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/radio-group`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "세금계산서" })
@@ -820,7 +820,7 @@ const choiceCard = {
             await on(t, `[data-testid="${id}"] input[value="card"]`),
             `${id} — 켜짐`
           )
-        // 붙은 뒤 누름은 이어받은 값에서 시작
+        // 하이드레이션 후 클릭은 이어받은 값에서 시작
         await t.$(card("early", 0)).click()
         t.eq(await t.$("@early-out").textContent(), "month|2", "하나 — 이어짐")
         await t.$(card("early-m", 0)).click()
@@ -1063,7 +1063,7 @@ const choiceCard = {
       )
     },
     "UC-30-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/choice-card`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "월말 청구" })
@@ -1140,7 +1140,7 @@ const sw = {
         )
         t.ok(await on(t, input("early")), "제어됨 — 켜짐")
         t.ok(await on(t, input("early-u")), "조절 안 됨 — 켜짐")
-        // 붙은 뒤 누름은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
+        // 하이드레이션 후 클릭은 이어받은 값에서 시작 — 한 번 누르면 꺼짐
         await t.$('[data-testid="early"] .kui-switch-row').click()
         t.eq(await t.$("@early-out").textContent(), "false|2", "이어짐")
         await t.$('[data-testid="early-u"] .kui-switch-row').click()
@@ -1214,7 +1214,7 @@ const sw = {
     },
     "UC-34-04 실패하면 값이 되돌아가고 읽힘": async (t) => {
       await t.open()
-      // 실패하는 때를 테스트가 정한다(데모의 0.3초 대신) — 「바로 켜짐」을 재기 전에 끝나지 않게
+      // 실패하는 때를 테스트가 정한다(데모의 0.3초 대신) — 「바로 켜짐」을 검사하기 전에 끝나지 않게
       await t.page.evaluate(() => (window.__kuiHold = true))
       await t.$(row("fail")).click()
       t.ok(await on(t, input("fail")), "바로 켜짐")
@@ -1231,8 +1231,8 @@ const sw = {
     },
     "UC-34-04 실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
       async (t) => {
-        // 데모의 0.3초를 테스트가 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이).
-        // 심기만 한 시계(page.clock.install)는 실제 시간을 따라 흘러 누름 사이에 0.3초가 지나면 되돌림이 돈다 — 열고 멈추는 t.openHeld로(check:test-waits ⑬)
+        // 데모의 0.3초를 테스트가 옮긴다 — 두 번째 클릭이 앞 되돌림보다 먼저 오게(부하와 상관없이).
+        // 심기만 한 시계(page.clock.install)는 실제 시간을 따라 흘러 클릭 사이에 0.3초가 지나면 되돌림이 돈다 — 열고 멈추는 t.openHeld로(check:test-waits ⑬)
         await t.openHeld()
         await t.$(row("fail")).click()
         await t.$(row("fail")).click()
@@ -1326,7 +1326,7 @@ const sw = {
     },
     "UC-34-08 새로고침 뒤 앱 값대로 · 자바스크립트 없이 폼 값": noJs(
       async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/switch`)
         t.ok(
           await t.page

@@ -122,11 +122,11 @@
     min-width: 0;
   }
   /* CardGrid — 부모 480 이하 136(05 40-26) · 481-639 sm 150 · md 200 · lg 212(05 40-1) · 640 이상 sm 150 · md 200 · lg 240(05 40-26).
-     최대 너비 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 줄 사이 --card-p이되 16(--kui-space-4) 아래로 내려가지 않음
+     최대 너비 없음 · auto-fill이라 한두 장이면 늘어나지 않는다. 열 사이 16 고정, 행 사이 --card-p이되 16(--kui-space-4) 아래로 내려가지 않음
      — 촘촘 12 → 16 · 보통 16 · 넉넉 24 그대로(W2 판정 4-2 「카드간 세로 간격이 너무 좁아. 16px정도로 늘려줘.」).
-     안의 카드 꼴이 inset(안쪽 여백 둘레)이면 가로 · 세로 틈 모두 flush의 0.75 — 촘촘 16 · 16 → 12 · 12, 보통 12 · 12, 넉넉 줄 24 → 18 · 열 12.
+     안의 카드 variant가 inset(안쪽 여백 둘레)이면 가로 · 세로 틈 모두 flush의 0.75 — 촘촘 16 · 16 → 12 · 12, 보통 12 · 12, 넉넉 행 24 → 18 · 열 12.
      둘레 여백이 카드 사이를 이미 띄우므로 틈을 줄임(W2 판정 4-3 「안쪽 여백 둘레 둘꺼면 카드 gap을 줄여야할거같은데 … 가로 세로 갭 다 줄여야」).
-     꼴은 CardGrid cardVariant가 data-card로 — 카드와 같은 값(컨텍스트) */
+     variant는 CardGrid cardVariant가 data-card로 — 카드와 같은 값(컨텍스트) */
   .kui-card-grid {
     --_min: 136px;
     display: grid;
@@ -160,13 +160,13 @@
       --_min: 240px;
     }
   }
-  /* 줄 카드 그리드(orientation="horizontal" — 결정 162 G21): 최소 칸 하나 256(Split aside 256 · 쪽 열 1168에서 네 열 · 본문 약 928에서 세 열 · 좁으면 한 열).
+  /* 줄 카드 그리드(orientation="horizontal" — 결정 162 G21): 최소 열 하나 256(Split aside 256 · 페이지 열 1168에서 네 열 · 본문 약 928에서 세 열 · 좁으면 한 열).
      크기 단계 위 임계값을 따르지 않고(뒤에 적어 이김) 틈은 세로 카드와 같은 그리드 값(G21-3) */
   .kui-card-grid[data-orientation="horizontal"] {
     --_min: 256px;
   }
-  /* 칸마다 두 줄(링크 구역 · 값 구역)을 그리드와 나눠 쓴다 — 같은 줄 상품 카드의 값 줄이 맞는다(50 · UC-50-08).
-     한 덩이 카드는 두 줄에 걸친다 */
+  /* 셀마다 두 행(링크 영역 · 값 영역)을 그리드와 나눠 쓴다 — 같은 행 상품 카드의 값 행이 맞는다(50 · UC-50-08).
+     한 덩이 카드는 두 행에 걸친다 */
   .kui-card-grid-item {
     display: grid;
     grid-row: span 2;
@@ -248,7 +248,7 @@
     }
   }
   /* Split — aside: 부모 800 이상 본문 + 320(256), 사이 --sec. half: 부모 760 이상 1:1, 사이 24 → 부모 1024부터 40(05 40-27).
-     칸은 줄 높이까지 늘어나고(따라오는 판의 자리) 안의 것은 위에서부터 */
+     영역은 행 높이까지 늘어나고(sticky 패널의 위치) 안의 것은 위에서부터 */
   .kui-split {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -271,7 +271,7 @@
     .kui-split[data-layout="aside"][data-aside="256"]:not([data-single]) {
       grid-template-columns: minmax(0, 1fr) 256px;
     }
-    /* 시작 쪽 사이드 영역(asideAt="start" — 결정 162 G24 · Primer Pane position start): 첫째 자식이 시작 칸 · 너비 · 임계값 그대로 */
+    /* 시작 쪽 사이드 영역(asideAt="start" — 결정 162 G24 · Primer Pane position start): 첫째 자식이 시작 영역 · 너비 · 임계값 그대로 */
     .kui-split[data-layout="aside"][data-aside-at="start"]:not([data-single]) {
       grid-template-columns: 320px minmax(0, 1fr);
     }
@@ -281,7 +281,7 @@
       grid-template-columns: 256px minmax(0, 1fr);
     }
   }
-  /* 쌓이면(부모 800 아래) 시작 칸은 위에서 제 너비 그대로 · 시작선 맞춤(G24-3 · 4) — 나란할 때는 칸이 이미 그 너비 */
+  /* 쌓이면(부모 800 아래) 시작 영역은 위에서 제 너비 그대로 · 시작선 맞춤(G24-3 · 4) — 나란할 때는 영역이 이미 그 너비 */
   .kui-split[data-layout="aside"][data-aside-at="start"]:not([data-single])
     > .kui-split-cell:first-child {
     max-inline-size: 320px;
@@ -297,10 +297,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  /* Split filter — 화면1 왼쪽 필터 칸(70 화면1 · W2 판정 3-3). 쪽 본문 자리(위아래 --sec)를 칸마다 가져 왼쪽 패널이 헤더 아래부터 푸터 위까지 선다.
+  /* Split filter — 화면1 왼쪽 필터 영역(70 화면1 · W2 판정 3-3). 페이지 본문 영역(위아래 --sec)을 열마다 가져 왼쪽 패널이 헤더 아래부터 푸터 위까지 선다.
      부모 760부터 208 + 사이 32, 사이 가운데에 1px separator 세로선(헤더 아래 선과 같은 색 · 위로 그 선과 만남). 760 아래는 왼쪽 패널을 숨긴다(필터는 36 드로어).
-     선은 자리를 차지하지 않게 칸의 ::after 테두리로 — 강제 색상에서도 남는다 */
-  /* 필터 칸 상자는 이름 kui-filter의 칸 질의도 연다 — 안의 FilterToggle(드로어 버튼 자리)이 칸과 같은 잣대(이 상자 760)로 보이고 숨는다(결정 162 G23-1).
+     선은 자리를 차지하지 않게 열의 ::after 테두리로 — 강제 색상에서도 남는다 */
+  /* 필터 영역 상자는 이름 kui-filter의 컨테이너 쿼리도 연다 — 안의 FilterToggle(드로어 버튼 위치)이 영역과 같은 기준(이 상자 760)로 보이고 숨는다(결정 162 G23-1).
      목록 템플릿(ListPage filter)도 이 상자를 쓴다 */
   .kui-grid-box[data-layout="filter"] {
     container-name: kui kui-filter;
@@ -348,8 +348,8 @@
     }
   }
 
-  /* 94 SplitPane — 처음 반반 · 칸마다 따로 스크롤 · 막대 8(손잡이 2 × 24). 부모 768 아래는 위아래로 이어지고 막대 없음(2A).
-     아래에 고정하는 구역 이동 버튼 그룹은 없다(W2 판정 3-1 · 2026-11-30) */
+  /* 94 SplitPane — 처음 반반 · 영역마다 따로 스크롤 · 막대 8(손잡이 2 × 24). 부모 768 아래는 위아래로 이어지고 막대 없음(2A).
+     아래에 고정하는 섹션 이동 버튼 그룹은 없다(W2 판정 3-1 · 2026-11-30) */
   .kui-split-pane {
     container: kui / inline-size;
     position: relative;
@@ -385,7 +385,7 @@
     user-select: none;
     cursor: col-resize;
   }
-  /* 끄는 동안 안쪽 문서 템플릿이 누름과 키를 가져가지 않게 */
+  /* 끄는 동안 안쪽 문서 템플릿이 클릭과 키를 가져가지 않게 */
   .kui-split-pane[data-dragging] .kui-split-pane-cell {
     pointer-events: none;
   }
@@ -400,7 +400,7 @@
     cursor: col-resize;
     touch-action: none;
   }
-  /* 눌리는 자리를 24로 넓힌다 */
+  /* 터치 영역을 24로 넓힌다 */
   .kui-split-pane-bar::after {
     content: "";
     position: absolute;
@@ -457,7 +457,7 @@
   }
 
   /* 96 ScrollShadow — 너비 100% · min-width 0. 고리는 바래지 않는 바깥 상자에 */
-  /* 안의 넓은 표가 부모(그리드 칸)를 넓히지 않게 — 안쪽 너비는 크기 계산에서 뺀다 */
+  /* 안의 넓은 표가 부모(그리드 셀)를 넓히지 않게 — 안쪽 너비는 크기 계산에서 뺀다 */
   .kui-scroll-box {
     contain: inline-size;
     width: 100%;
@@ -525,10 +525,10 @@
   }
 }
 
-/* 서피스 단계 컨텍스트 — 서피스 안에 놓인 읽는 판 · 알림 서피스는 스스로 평평해진다(테두리 · 그림자를 뗌 · 바탕 · 안쪽 여백 · radius는 그대로).
-   Polaris s-section이 겹치면 스스로 모양을 바꾸는 꼴(보고서 「에이전트 화면 컴포지션 안정화」 3단계 · D10 ③). 조상 서피스는 상자를 그리는 kui 서피스 모두,
-   평평해지는 것은 담는 서피스(판 · 알림 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 줄 카드의 테두리는 누름 자리 · 고른 상태라 남긴다.
-   층 kriedombu.context는 kriedombu.components 뒤(layers.css)라 컴포넌트의 상태 규칙(특정도)과 상관없이 이긴다.
+/* 서피스 단계 컨텍스트 — 서피스 안에 놓인 읽는 패널 · 얼럿 서피스는 스스로 평평해진다(테두리 · 그림자를 뗌 · 바탕 · 안쪽 여백 · radius는 그대로).
+   Polaris s-section이 겹치면 스스로 모양을 바꾸는 패턴(보고서 「에이전트 화면 컴포지션 안정화」 3단계 · D10 ③). 조상 서피스는 상자를 그리는 kui 서피스 모두,
+   평평해지는 것은 담는 서피스(패널 · 얼럿 · 빈 화면 · 오류 덩어리)뿐 — 누르는 카드 · 고르는 카드 · 줄 카드의 테두리는 클릭 영역 · 고른 상태라 남긴다.
+   캐스케이드 레이어 kriedombu.context는 kriedombu.components 뒤(layers.css)라 컴포넌트의 상태 규칙(특정도)과 상관없이 이긴다.
    렌더 검사(kriedombu-ui/testing checkRender)의 「서피스 안 서피스」 경고는 그대로 남는다 — 평평하게 그려도 겹친 컴포지션은 고칠 대상 */
 @layer kriedombu.context {
   .kui-panel .kui-panel,

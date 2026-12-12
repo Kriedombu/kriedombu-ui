@@ -38,7 +38,7 @@ export default {
       async (t) => {
         await begin(t)
         await t.open()
-        // 매출 두 칸은 배치 컴포넌트 Columns(결정 161 ④ — 직접 만든 그리드를 제거): 접힘 임계값은 Columns 칸(columns — 컨테이너 kui) 너비
+        // 매출 두 열은 배치 컴포넌트 Columns(결정 161 ④ — 직접 만든 그리드를 제거): 접힘 임계값은 Columns 컨테이너(columns — 컨테이너 kui) 너비
         const sale = '[data-testid="sales"] .kui-columns'
         for (const [w, n] of [
           [639, 1],
@@ -160,11 +160,11 @@ export default {
             document.activeElement.getAttribute("href")
           ),
         ]
-        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(Option+Tab) — 웹킷은 그 키로 잰다
+        // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다(Option+Tab) — 웹킷은 그 키로 검사한다
         const tab = t.engine === "webkit" ? "Alt+Tab" : "Tab"
         for (let i = 1; i < links.length; i++) {
           await t.page.keyboard.press(tab)
-          // 차트의 포커스 자리를 건너뛴다(차트는 99와 같이 포커스 없음 — 있으면 다음)
+          // 차트의 포커스 위치를 건너뛴다(차트는 99와 같이 포커스 없음 — 있으면 다음)
           let h = await t.page.evaluate(() =>
             document.activeElement.getAttribute("href")
           )
@@ -188,7 +188,7 @@ export default {
         hasText: "다시 시도",
       })
       await hydrated(t, '[data-testid="chart"] button')
-      // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+      // 두 번째 클릭은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
       t.eq(await pressWhilePending(t, btn), 1, "받기 한 번")
     },
     "UC-화면7-12 시계를 자정 앞뒤로 — 그림이 같다(템플릿은 시계를 읽지 않음)":

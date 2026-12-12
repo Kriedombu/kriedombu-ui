@@ -1,4 +1,4 @@
-// 알림 · 상태의 타입 — 받지 않는 것을 주면 tsc가 멈춘다(tsc --noEmit이 이 파일도 본다)
+// 얼럿 · 상태의 타입 — 받지 않는 것을 주면 tsc가 멈춘다(tsc --noEmit이 이 파일도 본다)
 import {
   Alert,
   EmptyState,
@@ -17,7 +17,7 @@ export const bad = [
   <EmptyState key="1" title="없습니다" icon={null} />,
   // @ts-expect-error 됨 · 안 됨의 아이콘은 체크와 ×로 고정
   <Mark key="2" isOn icon={null} />,
-  // @ts-expect-error 모양을 덮는 길을 열지 않는다
+  // @ts-expect-error 모양을 오버라이드하는 길을 열지 않는다
   <Alert key="3" title="알림" className="x" />,
   // @ts-expect-error 닫기 버튼이 없다(규칙 18)
   <Alert key="4" title="알림" onClose={() => {}} />,
@@ -39,6 +39,6 @@ export const reloads = [
   <ReloadButton key="2" label="새로고침" />,
   // @ts-expect-error 하는 일은 문서째 다시 열기 하나(G11-2)
   <ReloadButton key="3" onPress={() => {}} />,
-  // @ts-expect-error 테두리 꼴 하나(G11-5)
+  // @ts-expect-error 테두리 variant 하나(G11-5)
   <ReloadButton key="4" variant="primary" />,
 ]

@@ -1,4 +1,4 @@
-// 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 테스트 줄 · UC-0 · UC-39 · UC-40
+// 39 DataTable · 40 RowMenu · 0절 공통 — 명세 30의 테스트 케이스 · UC-0 · UC-39 · UC-40
 import { focusIsHeld, hydrated, settle } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -28,7 +28,7 @@ const focusedText = (t) =>
     const a = document.activeElement
     return a?.getAttribute("aria-label") ?? a?.textContent?.trim() ?? ""
   })
-/** 웹킷에서 react-aria 판 자리 잡기가 내는 ResizeObserver 경고 하나만 거른다(menu.mjs와 같음) */
+/** 웹킷에서 react-aria 패널 위치 잡기가 내는 ResizeObserver 경고 하나만 거른다(menu.mjs와 같음) */
 const quietResize = (t) =>
   t.page.addInitScript(() =>
     window.addEventListener(
@@ -42,7 +42,7 @@ const quietResize = (t) =>
       true
     )
   )
-/** 기다림이 실패하면 어느 자리인지 */
+/** 기다림이 실패하면 어느 위치인지 */
 const at = (name, p) =>
   p.catch((e) => {
     throw new Error(`${name} — ${e.message.split("\n")[0]}`)
@@ -188,7 +188,7 @@ export default [
         async (t) => {
           await t.open()
           await hydrated(t, '[data-testid="live"] .kui-table-grid')
-          // 머리 칸(주문번호)에 포커스를 두고 → 로 금액
+          // 헤더 셀(주문번호)에 포커스를 두고 → 로 금액
           await t.page.locator(`${W("live")} .kui-table-th >> nth=0`).focus()
           await t.page.keyboard.press("ArrowRight")
           const label = await t.page.evaluate(() =>
@@ -204,7 +204,7 @@ export default [
           )
           await t.page.keyboard.press("Enter")
           await t.page.waitForURL(/dir=ascending/)
-          // 줄 → Enter → 그 줄 첫 링크
+          // 행 → Enter → 그 행 첫 링크
           await t.page.locator(`${W("live")} [role="grid"]`).focus()
           await t.page.keyboard.press("ArrowDown")
           await t.page.keyboard.press("ArrowDown")
@@ -246,7 +246,7 @@ export default [
           })
           const page = await off.newPage()
           try {
-            // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+            // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
             await page.goto(`${t.base}/parts/data-table?current=OR-1124-03`)
             const cur = (sel) =>
               page
@@ -274,7 +274,7 @@ export default [
           } finally {
             await off.close()
           }
-          // 붙은 뒤 줄을 바꿔 그려도(정렬 링크 · 다른 지금 줄) 줄이 DOM에 들어오는 그때 이미 있음
+          // 하이드레이션 후 행을 바꿔 그려도(정렬 링크 · 다른 지금 행) 행이 DOM에 들어오는 그때 이미 있음
           await t.page.addInitScript(() => {
             window.__cur = []
             new MutationObserver((ms) => {
@@ -365,9 +365,9 @@ export default [
         },
       "입금 확인 연달아 — 포커스가 다음 줄의 같은 버튼으로 · 거절은 창 안 이유 · 닫으면 버튼이 사라짐(UC-39-08 · 09 · 10)":
         async (t) => {
-          // 데모의 입금 확인 0.3초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 창이 닫힌 뒤 아래 쪽에 닿아
-          // 포커스 돌려주기가 「사람이 포커스를 옮김」으로 보고 비켰다(refocus.ts — 맞는 동작 · DOUBLE_GAP=600 옛 꼴 30초 멈춤).
-          // 창이 사라진 뒤에 시계를 한 템플릿씩 옮긴다 — 먼저 많이 옮기면 포커스 돌려주기의 템플릿 상한(60)이 창이 있는 동안 다 지난다
+          // 데모의 입금 확인 0.3초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 두 번째 클릭이 다이얼로그가 닫힌 뒤 아래 페이지에 닿아
+          // 포커스 돌려주기가 「사람이 포커스를 옮김」으로 보고 비켰다(refocus.ts — 맞는 동작 · DOUBLE_GAP=600 옛 패턴 30초 멈춤).
+          // 다이얼로그가 사라진 뒤에 시계를 한 템플릿씩 옮긴다 — 먼저 많이 옮기면 포커스 돌려주기의 템플릿 상한(60)이 다이얼로그가 있는 동안 다 지난다
           await t.openHeld()
           await hydrated(t, '[data-pay="OR-1123-11"]')
           const label = (x) =>
@@ -413,9 +413,9 @@ export default [
         },
       "서버가 더블클릭보다 빨리 답함 — 창의 확인을 두 번 눌러도 둘째 누름은 창 아래에 닿지 않음 · 포커스는 다음 줄의 같은 버튼으로(UC-39-15 · 결정 186)":
         async (t) => {
-          // 고스트 클릭: 첫 누름 → 0.3초 처리(쥔 시계) → 창이 닫힘 → 같은 자리 둘째 누름. 쥔 시계라 두 누름 사이 performance.now는 300 —
-          // 사람의 더블클릭 간격(500) 안이다. 옛 꼴: 둘째 누름이 창 아래 쪽에 닿아 포커스 돌려주기가 「사람이 옮김」으로 보고 비켰다
-          // (UC-39-08 테스트가 2026-12-10 부하에서 잡은 30초 멈춤과 같은 꼴 — 지킴이 components/behavior/ghost-click.ts)
+          // 고스트 클릭: 첫 클릭 → 0.3초 처리(쥔 시계) → 다이얼로그가 닫힘 → 같은 위치 두 번째 클릭. 쥔 시계라 두 클릭 사이 performance.now는 300 —
+          // 사람의 더블클릭 간격(500) 안이다. 옛 패턴: 두 번째 클릭이 다이얼로그 아래 페이지에 닿아 포커스 돌려주기가 「사람이 옮김」으로 보고 비켰다
+          // (UC-39-08 테스트가 2026-12-10 부하에서 잡은 30초 멈춤과 같은 패턴 — 지킴이 components/behavior/ghost-click.ts)
           await t.openHeld()
           await hydrated(t, '[data-pay="OR-1123-11"]')
           const label = (x) =>
@@ -426,7 +426,7 @@ export default [
           const dlg = t.page.locator('[data-slot="confirm-dialog"]')
           await dlg.waitFor()
           const ok = dlg.getByRole("button", { name: "입금 확인" })
-          // 여는 모션이 다 끝난 자리
+          // 여는 모션이 다 끝난 위치
           await settle(t)
           const b = await ok.boundingBox()
           const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]
@@ -465,7 +465,7 @@ export default [
             ),
             "이름"
           )
-          // 그리드 밖에서 버튼에 바로 포커스를 주면 react-aria가 줄로 옮긴다 — 한 번 열고 닫아 버튼에 포커스를 둔다
+          // 그리드 밖에서 버튼에 바로 포커스를 주면 react-aria가 행으로 옮긴다 — 한 번 열고 닫아 버튼에 포커스를 둔다
           const menu = t.page.locator('[role="menu"]')
           await t.page.locator(trig).click()
           await at("메뉴 1", menu.waitFor())
@@ -484,7 +484,7 @@ export default [
             "『OR-1124-02』 행 메뉴",
             "메뉴 이름"
           )
-          // 들어오는 모션(scale)이 끝난 뒤의 줄 높이 — 지연 주입(모션 4배 느리게)에서 46으로 잼
+          // 들어오는 모션(scale)이 끝난 뒤의 줄 높이 — 지연 주입(모션 4배 느리게)에서 46으로 측정
           await t.still('[role="menu"]')
           t.eq(await focusedText(t), "상세 보기", "첫 항목")
           t.eq(
@@ -525,14 +525,14 @@ export default [
               document.querySelector('[data-testid="log"]')?.textContent ===
               "OR-1124-02 copy"
           )
-          // 항목을 빠르게 두 번 — 첫 누름에 닫혀 한 번만(UC-40-05)
+          // 항목을 빠르게 두 번 — 첫 클릭에 닫혀 한 번만(UC-40-05)
           await t.page.locator(trig).click()
           await at("메뉴 6", menu.waitFor())
-          // 시계무관: 첫 누름에 메뉴가 닫혀 둘째 누름은 닫히는 메뉴(모션 — 쥔 시계 밖)나 그 아래에 닿는다 — onAction 수는 사이와 무관(DOUBLE_GAP=1500에서도 초록)
+          // 시계무관: 첫 클릭에 메뉴가 닫혀 두 번째 클릭은 닫히는 메뉴(모션 — 쥔 시계 밖)나 그 아래에 닿는다 — onAction 수는 사이와 무관(DOUBLE_GAP=1500에서도 통과)
           await t.dbl(t.page.getByRole("menuitem", { name: "복제" }))
           await t.wait(400)
           t.eq(await t.$("@acts").textContent(), "2", "onAction 수")
-          // 삭제 — 메뉴가 닫힌 뒤 창(겹치지 않음) · 취소하면 ⋯로
+          // 삭제 — 메뉴가 닫힌 뒤 다이얼로그(겹치지 않음) · 취소하면 ⋯로
           await t.page.locator(trig).click()
           await at("메뉴 7", menu.waitFor())
           await t.page.getByRole("menuitem", { name: "삭제" }).click()
@@ -839,8 +839,8 @@ export default [
           await t.page.setViewportSize({ width: 360, height: 800 })
           const item =
             '[data-testid="list-360"] .kui-table-list .kui-table-item'
-          // 데모 거래처 · 주문번호는 짧고 값 칸(약 287)이 CellText 최대 16rem(256)보다 넓다 — 테스트가 브라우저 안에서
-          // 목록의 바깥 상자를 300으로 좁히고(값 칸 256 아래 · 어드민 223과 같은 조건) 첫 줄의 글을 60자로 바꿔 잰다(앱 코드는 그대로)
+          // 데모 거래처 · 주문번호는 짧고 값 셀(약 287)이 CellText 최대 16rem(256)보다 넓다 — 테스트가 브라우저 안에서
+          // 목록의 바깥 상자를 300으로 좁히고(값 셀 256 아래 · 어드민 223과 같은 조건) 첫 행의 글을 60자로 바꿔 검사한다(앱 코드는 그대로)
           await t.page.evaluate((sel) => {
             const li = document.querySelector(sel)
             li.closest(".demo-box").style.width = "300px"
@@ -858,7 +858,7 @@ export default [
             for (const el of li.querySelectorAll(
               ".kui-truncate, .kui-cell-link"
             )) {
-              // 툴팁 고리(display: contents)는 상자가 없다 — 값 칸(dd) · 제목 칸이 잣대
+              // 툴팁 고리(display: contents)는 상자가 없다 — 값 셀(dd) · 제목 셀이 기준
               const box = el
                 .closest("dd, .kui-table-item-title")
                 .getBoundingClientRect()
@@ -910,7 +910,7 @@ export default [
           t.ok(cells.length >= 2, `잰 칸 ${cells.length}`)
           for (const c of cells) {
             t.ok(c.el <= 288.5, `${c.name} 너비 ${c.el.toFixed(1)} ≤ 최대`)
-            // 칸 = 글 + 칸 안쪽 여백(양쪽 합 32 이하) — 넘으면 열이 글 전체 너비로 늘어난 것
+            // 셀 = 글 + 셀 안쪽 여백(양쪽 합 32 이하) — 넘으면 열이 글 전체 너비로 늘어난 것
             t.ok(
               c.cell - c.el <= 32.5,
               `${c.name} 칸 ${c.cell.toFixed(1)} − 글 ${c.el.toFixed(1)} ≤ 32`
@@ -920,7 +920,7 @@ export default [
       "행 메뉴 — 360에서 60자 항목도 화면 안 · 리스트 안 크기 같음(UC-40-07)":
         Object.assign(
           async (t) => {
-            // 웹킷은 react-aria 판 자리 잡기의 ResizeObserver 경고를 오류로 낸다 — 그것만 거르고 나머지 오류는 여기서 잰다
+            // 웹킷은 react-aria 패널 위치 잡기의 ResizeObserver 경고를 오류로 낸다 — 그것만 거르고 나머지 오류는 여기서 검사한다
             const errors = []
             t.page.on(
               "pageerror",
@@ -975,7 +975,7 @@ export default [
                   getComputedStyle(e).webkitMaskImage
               )
           await t.wait(300)
-          // 넘치지 않으면 바램 너비가 0(스크롤 타임라인이 쉬어 칠이 다 불투명) — 마스크 글에 24px가 있는지로 잰다
+          // 넘치지 않으면 바램 너비가 0(스크롤 타임라인이 쉬어 칠이 다 불투명) — 마스크 글에 24px가 있는지로 검사한다
           t.ok(
             /24px/.test(await mask("scroll-700")),
             `700 바램 ${await mask("scroll-700")}`
@@ -1055,7 +1055,7 @@ export default [
       },
       "자바스크립트 끔 — 줄 · 링크 · 정렬 링크가 있고 정렬이 링크로 됨(05 30-7)":
         noJs(async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/data-table`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(`${W("server")} [data-row-id]`).count(),

@@ -1,9 +1,9 @@
 // 쓰는 규칙 문서 검사(W1-첫일 3절 10 「docs/규칙.md · 데모 앱의 컴포넌트 쪽 — 규칙 35와 판정이 모두 실림」)
 // 보는 것 — docs/규칙.md(RULES_DOC로 바꿀 수 있음 · 위반 주입 테스트용)
 //   ① 데모 경로: 문서의 /parts/<slug>가 모두 등록표(app/(kui)/parts/_registry/*.ts)에 있고, 등록표의 slug가 모두 문서에 한 번 이상 나온다
-//   ② 규칙 35: 「## 3.」 절의 표에 1-35가 한 줄씩(docs/업계-대조.md 갈래 2의 번호와 같다 — 그 표의 줄 수도 센다)
-//   ③ 판정 대조: 「05-사람 n」 = 05-정한-것.md 「사람이 정한 것」 표의 줄 1..N · 「결정 n」 = docs/decisions.md 표의 줄 1..N ·
-//      「모음 <절>.n」 = 판정-모음.md 절마다의 줄 1..N(1-A-1-F 표 · 2-6 목록). 빠진 번호 · 남는 번호 · 두 번 나온 번호를 적는다
+//   ② 규칙 35: 「## 3.」 섹션의 표에 1-35가 한 행씩(docs/업계-대조.md 갈래 2의 번호와 같다 — 그 표의 행 수도 센다)
+//   ③ 판정 대조: 「05-사람 n」 = 05-정한-것.md 「사람이 정한 것」 표의 행 1..N · 「결정 n」 = docs/decisions.md 표의 행 1..N ·
+//      「모음 <절>.n」 = 판정-모음.md 섹션마다의 행 1..N(1-A-1-F 표 · 2-6 목록). 빠진 번호 · 남는 번호 · 두 번 나온 번호를 적는다
 //   판정-모음.md는 레포 밖(ddd-b2b-order-backend — 읽기만)이라 없는 기계면 ③의 모음 부분만 건너뛰고 그렇게 적는다
 // 환경: RULES_DOC(문서 경로) · PANJEONG_FILE(판정-모음.md 경로)
 import { execFileSync } from "node:child_process"
@@ -38,7 +38,7 @@ for (const s of slugs)
   if (!used.has(s))
     failures.push(`데모 경로 /parts/${s} — 등록표에 있으나 문서에 없음`)
 
-// 표 줄의 첫 칸
+// 표 행의 첫 셀
 const firstCells = (from, to) =>
   lines
     .slice(from, to)

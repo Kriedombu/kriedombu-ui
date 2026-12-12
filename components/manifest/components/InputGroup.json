@@ -3,8 +3,8 @@
   "name": "InputGroup",
   "path": "dist/input/InputGroup.d.ts",
   "import": "import { InputGroup } from \"kriedombu-ui\"",
-  "summary": "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
-  "avoid": "검색 칸은 SearchField · 우편번호 버튼은 AddressFields",
+  "summary": "필드 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
+  "avoid": "검색 필드는 SearchField · 우편번호 버튼은 AddressFields",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -25,14 +25,14 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "칸 앞 글"
+      "description": "필드 앞 글"
     },
     "suffix": {
       "required": false,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "칸 뒤 글 · 버튼"
+      "description": "필드 뒤 글 · 버튼"
     },
     "prefixId": {
       "required": false,
@@ -69,7 +69,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "수 칸 — 오른쪽 정렬"
+      "description": "수 필드 — 오른쪽 정렬"
     },
     "hasLine": {
       "required": false,

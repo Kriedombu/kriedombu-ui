@@ -55,11 +55,11 @@ import {
 import { ThemePreview } from "./theme-preview"
 
 /**
- * 가이드(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 꼴은 시안 13 B(Carbon 꼴 — 사용자 D4-1 「B를 메인으로」):
- * 왼쪽 목차(78 세로 · Split filter 왼쪽 패널에 붙음 · 760 아래는 위 링크 줄) + 옅은 강조 머리 + 절 카드. 「누가 무엇을 보면 되나」는 제거(D4-1).
+ * 가이드(액션플랜-디자인시스템 D4) — 디자인 시스템을 한 페이지로 본다. 형태는 시안 13 B(Carbon 형태 — 사용자 D4-1 「B를 메인으로」):
+ * 왼쪽 목차(78 세로 · Split filter 왼쪽 패널에 붙음 · 760 아래는 위 링크 줄) + 옅은 강조 헤더 + 섹션 카드. 「누가 무엇을 보면 되나」는 제거(D4-1).
  * 포인트 색 녹색 = 웹 테마의 강조 역할(--accent · --link · --nav-active · --accent-soft — 대런 웹 강조가 녹색)
  * 값은 적지 않는다: 크기 · 간격 · radius · 모션은 tokens.json(DTCG — kriedombu-ui/tokens.json), 색은 그려진 테마(theme-preview.tsx),
- * 컴포넌트 수 · 층은 두 레지스트리(컴포넌트 목록 · 샘플 화면 레지스트리)에서 읽는다. 글 · 순서는 ./data.ts. 테스트 tests/parts/guide.mjs · 정적 검사 check:usage
+ * 컴포넌트 수 · 단계는 두 레지스트리(컴포넌트 목록 · 샘플 화면 레지스트리)에서 읽는다. 글 · 순서는 ./data.ts. 테스트 tests/parts/guide.mjs · 정적 검사 check:usage
  */
 export const metadata: Metadata = { title: "가이드" }
 
@@ -88,7 +88,7 @@ const TABLE =
 
 const titleOf = (id: string) => SECTIONS.find((s) => s.id === id)!.title
 
-/** 목차 — 절 제목으로 간다(78이 제목에 포커스를 옮김) */
+/** 목차 — 섹션 제목으로 간다(78이 제목에 포커스를 옮김) */
 const TOC = SECTIONS.map((s) => ({ id: `${s.id}-h`, label: s.title }))
 const TOC_LABEL = "가이드 목차"
 
@@ -210,7 +210,7 @@ export default function GuidePage() {
 
           <h3 className={H3}>색 역할</h3>
           <p className="m-0 text-sm">
-            색은 값이 아니라 역할 이름(<code>var(--accent)</code> 꼴)으로만
+            색은 값이 아니라 역할 이름(<code>var(--accent)</code> 형식)으로만
             씁니다. 값은 테마가 정하고, 3절에서 바꿔 봅니다.
           </p>
           <ul
@@ -433,8 +433,8 @@ export default function GuidePage() {
 
         <Section id="layers">
           <p className="m-0 text-sm">
-            컴포넌트는 Atomic Design 다섯 층으로 묶습니다. 수는 컴포넌트 목록의
-            줄 수입니다(한 페이지에 컴포넌트가 여럿이면 한 줄).
+            컴포넌트는 Atomic Design 다섯 단계로 묶습니다. 수는 컴포넌트 목록의
+            행 수입니다(한 페이지에 컴포넌트가 여럿이면 한 행).
           </p>
           <div className="grid gap-4">
             {LAYERS.map((l) => {

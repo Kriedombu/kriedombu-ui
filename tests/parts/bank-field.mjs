@@ -1,4 +1,4 @@
-// 22 BankField — 명세 22의 테스트 줄과 유즈케이스 UC-22
+// 22 BankField — 명세 22의 테스트 케이스와 유즈케이스 UC-22
 import { K } from "../lib.mjs"
 import { DENSITIES } from "../input-tools.mjs"
 
@@ -7,7 +7,7 @@ const trig = (t, id) =>
 const nameBox = (t, id) =>
   t.page.locator(`[data-testid="${id}"] [data-slot="field"] input`)
 const active = (loc) => loc.evaluate((x) => x === document.activeElement)
-/** 막 연 판(마지막)에서 고른다 */
+/** 막 연 패널(마지막)에서 고른다 */
 const pick = async (t, id, label) => {
   await trig(t, id).click()
   await t.page.getByRole("option", { name: label, exact: true }).last().click()
@@ -162,7 +162,7 @@ export default {
         "목록 + 기타"
       )
       t.eq(
-        // 판이 열리는 모션(크기)과 상관없이 — 줄의 레이아웃 높이
+        // 패널이 열리는 모션(크기)과 상관없이 — 항목의 레이아웃 높이
         await t.page
           .getByRole("option")
           .first()

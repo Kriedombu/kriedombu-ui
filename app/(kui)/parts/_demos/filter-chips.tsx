@@ -16,7 +16,7 @@ const START: Cond[] = [
 const ALL = 312
 const countOf = (n: number) => [ALL, 120, 31, 24][n] ?? 12
 
-/** 상태 꼴 — 검색 칸이 있는 목록 */
+/** 상태 방식 — 검색 필드가 있는 목록 */
 function StateList() {
   const [items, setItems] = useState(START)
   const [log, setLog] = useState<string[]>([])
@@ -63,7 +63,7 @@ function StateList() {
   )
 }
 
-/** 검색 칸이 없는 화면 · 앱의 응답이 늦음 */
+/** 검색 필드가 없는 화면 · 앱의 응답이 늦음 */
 function SlowList() {
   const [items, setItems] = useState(START.slice(0, 2))
   const [n, setN] = useState(0)
@@ -86,13 +86,13 @@ function SlowList() {
   )
 }
 
-/** 링크 꼴 — 조건이 주소에 있다 */
+/** 링크 방식 — 조건이 주소에 있다 */
 function LinkList() {
   const sp = useSearchParams()
   const set = sp.get("cond")
   const on = (set ?? "stock.box.sale").split(".").filter(Boolean)
   const items = START.filter((c) => on.includes(c.key))
-  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 꼴
+  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 패턴
   const push = sp.get("history") === "push"
   const href = (keys: string[]) =>
     `/parts/filter-chips?${push ? "history=push&" : ""}cond=${keys.join(".")}`
@@ -114,10 +114,10 @@ export default function FilterChipsDemo() {
   const [total, setTotal] = useState<number | undefined>(24)
   return (
     <>
-      <Section id="state" title="상태 방식 — 검색 칸이 있는 목록">
+      <Section id="state" title="상태 방식 — 검색 필드가 있는 목록">
         <StateList />
       </Section>
-      <Section id="slow" title="검색 칸 없음 · 늦은 응답">
+      <Section id="slow" title="검색 필드 없음 · 늦은 응답">
         <SlowList />
       </Section>
       <Section id="link" title="링크 방식">
@@ -197,7 +197,7 @@ export default function FilterChipsDemo() {
           clearHref="/parts/filter-chips"
         />
       </Section>
-      <Section id="sort" title="칩 줄 옆의 정렬은 32">
+      <Section id="sort" title="칩 행 옆의 정렬은 32">
         <div className="demo-row" data-height="chip">
           <FilterChips items={START.slice(0, 1)} onRemove={() => {}} />
           <SortMenu

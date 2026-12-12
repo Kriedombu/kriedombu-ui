@@ -140,7 +140,7 @@ function Errors() {
       <ConfirmDialog
         trigger={
           <Button variant="outline" data-testid="with-field">
-            칸의 오류
+            필드의 오류
           </Button>
         }
         title="주문을 내려받으시겠습니까?"
@@ -251,7 +251,7 @@ function Outside() {
       <ConfirmDialog
         isOpen={isOpen}
         onOpenChange={setOpen}
-        title="바깥에서 연 창"
+        title="바깥에서 연 다이얼로그"
         action="확인"
         tone="primary"
         icon="success"
@@ -264,7 +264,7 @@ function Outside() {
         data-testid="mounted"
         onPress={() => setMounted(true)}
       >
-        열 때만 그리는 창
+        열 때만 그리는 다이얼로그
       </Button>
       {mounted && (
         <ConfirmDialog
@@ -272,7 +272,7 @@ function Outside() {
           onOpenChange={(v) => {
             if (!v) setMounted(false)
           }}
-          title="열 때만 그린 창"
+          title="열 때만 그린 다이얼로그"
           action="확인"
           onConfirm={() => {}}
         />
@@ -302,7 +302,7 @@ function Outside() {
       <ConfirmDialog
         isOpen={menu}
         onOpenChange={setMenu}
-        title="메뉴에서 연 창"
+        title="메뉴에서 연 다이얼로그"
         action="삭제"
         onConfirm={() => {}}
       />
@@ -331,7 +331,7 @@ function Rows({ id, hasReturn }: { id: string; hasReturn: boolean }) {
               next.current = document.querySelector<HTMLElement>(
                 `[data-testid="${id}-${rows[i + 1] ?? rows[i - 1]}"]`
               )
-              // 목록은 창이 닫힌 뒤 다시 그려진다(서버 새로고침)
+              // 목록은 다이얼로그가 닫힌 뒤 다시 그려진다(서버 새로고침)
               setTimeout(
                 () => setRows((x) => x.filter((y) => y !== r)),
                 hasReturn ? 500 : 0
@@ -372,7 +372,7 @@ function Result() {
   )
 }
 
-/** 처리 중을 앱이 정하는 꼴 */
+/** 처리 중을 앱이 정하는 패턴 */
 function Controlled() {
   const [isPending, setPending] = useState(false)
   const [error, setError] = useState<DialogError | null>(null)
@@ -412,7 +412,7 @@ export default function ConfirmDialogDemo() {
       <Section id="basic" title="확인 · 처리 중">
         <Basic />
       </Section>
-      <Section id="errors" title="거절 이유 · 이유 없는 실패 · 칸의 오류">
+      <Section id="errors" title="거절 이유 · 이유 없는 실패 · 필드의 오류">
         <Errors />
       </Section>
       <Section id="abort" title="진행 글 · 중단">
@@ -465,7 +465,7 @@ export default function ConfirmDialogDemo() {
         <Rows id="with" hasReturn />
         <Rows id="without" hasReturn={false} />
       </Section>
-      <Section id="result" title="결과 자리로 포커스">
+      <Section id="result" title="결과 슬롯으로 포커스">
         <CommandResultProvider>
           <Result />
         </CommandResultProvider>
@@ -509,10 +509,10 @@ export default function ConfirmDialogDemo() {
           <ConfirmDialog
             trigger={
               <Button variant="outline" data-testid="scoped">
-                구역에서 열기
+                스코프에서 열기
               </Button>
             }
-            title="구역의 값을 물려받습니다"
+            title="스코프의 값을 물려받습니다"
             action="확인"
             onConfirm={() => {}}
           >

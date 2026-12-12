@@ -1,4 +1,4 @@
-// 매출r · 통계r — 컴포지션(명세 30의 매출r · 통계r 테스트 줄 · 05 30-36 · 30-37 · 30-38 · 30-39 · UC-매출r · UC-통계r)
+// 매출r · 통계r — 컴포지션(명세 30의 매출r · 통계r 테스트 케이스 · 05 30-36 · 30-37 · 30-38 · 30-39 · UC-매출r · UC-통계r)
 import { hydrated } from "../overlay-lib.mjs"
 
 const css = (t, s, p) =>
@@ -154,7 +154,7 @@ export default [
           )
         },
       "자바스크립트 끔 — 값이 있음(UC-매출r-06)": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/sales`, { waitUntil: "load" })
         t.ok(
           (
@@ -377,7 +377,7 @@ export default [
             "조건이 실림"
           )
           const dl = t.page.waitForEvent("download")
-          // 0.5초 막음은 누름 사건의 e.timeStamp(DownloadAnchor.tsx — 실제 시각 · 쥔 시계 밖)로 잰다 — 두 누름을 쪽 안 한 번에(사이 0)
+          // 0.5초 막음은 클릭 사건의 e.timeStamp(DownloadAnchor.tsx — 실제 시각 · 쥔 시계 밖)로 측정한다 — 두 클릭을 페이지 안 한 번에(사이 0)
           await t.page.locator(a).evaluate((x) => {
             x.click()
             x.click()
@@ -418,7 +418,7 @@ export default [
         },
       "자바스크립트 끔 — 단위 링크 · 내려받기 링크는 이동(UC-통계r-09)": noJs(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/stats-toolbar`, {
             waitUntil: "load",
           })

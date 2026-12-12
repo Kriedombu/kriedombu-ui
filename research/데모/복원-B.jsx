@@ -1,4 +1,4 @@
-// 복원 B — 헤더 · 막대 · 드로어 · 사이드바 · 현재 위치 · 화면 모드 · 페이지 번호 · 이탈 확인 · 맨 위로
+// 복원 B — 헤더 · 바 · 드로어 · 사이드바 · 현재 위치 · 화면 모드 · 페이지 번호 · 이탈 확인 · 맨 위로
 // 화면 전체에 걸리는 것은 높이 정한 템플릿(Frame) 안의 스크롤 상자(.rvb-sc)에서 움직인다. 드로어는 템플릿 안에 그린다(UNSTABLE_portalContainer)
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { AlertDialog, Breadcrumbs, Button, Disclosure, Drawer, Dropdown, Input, Label, Pagination, TextField, TextArea, useOverlayState } from "@heroui/react"
@@ -25,7 +25,7 @@ function useMode() {
   return { dark, mode: p === "system" ? (sysDark() === dark ? "system" : dark ? "dark" : "light") : dark ? "dark" : "light" }
 }
 
-/* ── 템플릿: 바깥 상자(높이 · 넘침 가림) 안의 스크롤 상자. over = 스크롤되지 않는 층(떠 있는 것 · 드로어가 그려지는 자리) ── */
+/* ── 템플릿: 바깥 상자(높이 · 넘침 가림) 안의 스크롤 상자. over = 스크롤되지 않는 레이어(떠 있는 것 · 드로어가 그려지는 영역) ── */
 function Frame({ h, w, label, scRef, over, children, className = "", top }) {
   return <div className={"rvb-fr " + className} style={{ "--rvb-h": h + "px", maxWidth: w }}>{top}<div className="rvb-sc" ref={scRef} tabIndex={0} role="region" aria-label={label}>{children}</div>{over}</div>
 }
@@ -50,7 +50,7 @@ const Cnt = ({ n }) => n ? <span className="rvb-cnt" aria-hidden>{n > 99 ? "99+"
 const Act = ({ I, t, n, wide }) => <a className={"rvb-ic" + (wide ? " rvb-wide" : "")} href="#n70r" onClick={no}><I aria-hidden /><span className="vh2">{t}{n ? ` ${n}개` : ""}</span><Cnt n={n} /></a>
 const Logo = () => <a className="rvb-logo" href="#n80r" onClick={no}><Package aria-hidden />크리돔부</a>
 
-/* 드로어 메뉴 — 줄 꼴 하나(구분선 · 간격 0 · 올림 바탕). 안의 링크를 누르면 닫히고, 모드 줄은 연 채로 바뀐다 */
+/* 드로어 메뉴 — 항목 형태 하나(구분선 · 간격 0 · 올림 바탕). 안의 링크를 누르면 닫히고, 모드 항목은 연 채로 바뀐다 */
 function DrawerNav({ host, cur, onGo }) {
   const s = useOverlayState(), { dark } = useMode()
   return <Drawer state={s}><Button variant="ghost" isIconOnly aria-label="메뉴 열기" className="rvb-mb"><Menu aria-hidden /></Button>
@@ -71,7 +71,7 @@ function WebFrame({ p, h, w, label, n, children, cart, quote, kind = "in" }) {
   return <Frame h={h} w={w} label={label} scRef={sc} over={<div ref={setHost} className="rvb-host" />}><Header sc={sc} host={host} cur={cur} onGo={go} cart={cart} quote={quote} account={<AccountMenu p={p} kind={kind} />} /><div className="rvb-pg0"><h4 className="s">{cur}</h4>{children ?? <Goods won={p.won} n={n} />}</div></Frame>
 }
 
-/* ── 62 계정 메뉴의 묶음 ── */
+/* ── 62 계정 메뉴의 그룹 ── */
 function AccountMenu({ p, kind = "in", label }) {
   const { dark } = useMode(), { Badge, notify } = p, who = kind === "guest" ? null : "나란상사 김민지 님", wait = kind === "wait"
   const links = !who ? ["로그인"] : wait ? ["마이페이지", "내 문의"] : ["마이페이지", "주문 내역", "견적 내역"], say = (t) => () => notify("success", t + " 화면으로 이동합니다.")
@@ -120,7 +120,7 @@ function ThemeMenu({ variant = "ghost" }) {
   return <Dropdown><Button variant={variant} isIconOnly aria-label={"화면 모드: " + cur[1]}><I aria-hidden /></Button><Dropdown.Popover placement="bottom end" className="rvb-pop"><Dropdown.Menu aria-label="화면 모드" className="rvb-mn" selectionMode="single" disallowEmptySelection selectedKeys={new Set([mode])} onSelectionChange={(k) => { const v = [...k][0]; if (v) setMode(v) }}>{MODES.map(([id, t, Ic]) => <Dropdown.Item key={id} id={id} textValue={t} className="rvb-mode"><Ic aria-hidden />{t}<Dropdown.ItemIndicator /></Dropdown.Item>)}</Dropdown.Menu></Dropdown.Popover></Dropdown>
 }
 
-/* ── 76 상단 바 한 벌과 현재 위치(마지막 칸 28자) ── */
+/* ── 76 상단 바 세트와 현재 위치(마지막 항목 28자) ── */
 const CRUMB_MAX = 28, clip = (t) => t.length > CRUMB_MAX ? t.slice(0, CRUMB_MAX) + "…" : t
 const LONG = "온누리 농산물 영농조합법인 경기남부지점 제2물류센터 냉동 보관동"
 function Crumbs({ list, onGo }) {
@@ -228,7 +228,7 @@ function ToTop({ p }) {
     up(); el.addEventListener("scroll", onS, { passive: true }); const L = ["wheel", "touchstart", "keydown"]; L.forEach((k) => el.addEventListener(k, take, { passive: true })); const ro = new ResizeObserver(up); ro.observe(el)
     return () => { clearTimeout(settle); el.removeEventListener("scroll", onS); L.forEach((k) => el.removeEventListener(k, take)); ro.disconnect() }
   }, [])
-  // 같은 세로 줄에 떠 있는 것(data-float-avoid)의 위로 비킨다
+  // 같은 세로 열에 떠 있는 것(data-float-avoid)의 위로 비킨다
   useEffect(() => {
     if (!shown) return
     const m = () => { const b = box.current, f = b?.parentElement; if (!b) return; const R = f.getBoundingClientRect(), r0 = b.getBoundingClientRect(); let next = GAP; f.querySelectorAll("[data-float-avoid]").forEach((a) => { const r = a.getBoundingClientRect(); if (r.height && r.right > r0.left && r.left < r0.right) next = Math.max(next, R.bottom - r.top + GAP / 2) }); setBottom(Math.round(next)) }

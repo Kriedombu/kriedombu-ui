@@ -1,4 +1,4 @@
-// 화면2r ListPanel — 명세 30의 화면2r 테스트 줄 · 05 30-32 · 30-33 · 30-35 · 70-7 · UC-화면2r
+// 화면2r ListPanel — 명세 30의 화면2r 테스트 케이스 · 05 30-32 · 30-33 · 30-35 · 70-7 · UC-화면2r
 import { focusIs, hydrated } from "../overlay-lib.mjs"
 
 const P = '[data-testid="panel"]'
@@ -16,7 +16,7 @@ export default [
   {
     slug: "list-panel",
     tests: {
-      "한 판 — 툴바(role=search 「주문 필터」) → 조건 줄 → flush 표 → 페이지 · 조건 없음은 「전체 23건」 · 초기화 없음(UC-화면2r-01 · 03)":
+      "한 판 — 툴바(role=search 「주문 필터」) → 조건 행 → flush 표 → 페이지 · 조건 없음은 「전체 23건」 · 초기화 없음(UC-화면2r-01 · 03)":
         async (t) => {
           await t.open()
           t.eq(
@@ -71,7 +71,7 @@ export default [
           const trig = `${P} [data-slot="filter-pick"]`
           await hydrated(t, trig)
           await t.page.evaluate(() => window.scrollTo(0, 60))
-          // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 잰다
+          // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 측정한다
           await t.page.locator(trig).focus()
           // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
@@ -143,9 +143,9 @@ export default [
           await hydrated(t, input)
           await t.page.evaluate(() => window.scrollTo(0, 60))
           const hist = await t.page.evaluate(() => history.length)
-          // 칸에 글을 넣을 때 테스트 도구가 칸을 화면 안으로 옮긴다 — 자리는 넣은 뒤부터 잰다
+          // 필드에 글을 넣을 때 테스트 도구가 필드를 화면 안으로 옮긴다 — 위치는 넣은 뒤부터 측정한다
           await t.page.locator(input).fill("OR-300")
-          // 칸에 포커스가 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 템플릿에서 옮겨, 표의 y를 옮기기 전에 재고 스크롤은 옮긴 뒤에 쟀다(잼 — y 134 → 149 · 스크롤 60 → 45)
+          // 필드에 포커스가 가며 엔진이 하는 스크롤(scroll-padding)이 끝난 뒤 — 파이어폭스는 다음 그림 템플릿에서 옮겨, 표의 y를 옮기기 전에 측정하고 스크롤은 옮긴 뒤에 측정했다(측정 — y 134 → 149 · 스크롤 60 → 45)
           await t.still('[data-testid="table"]', { frames: 3 })
           const y = await tableY(t)
           const sy = await t.page.evaluate(() => scrollY)
@@ -365,7 +365,7 @@ export default [
               m.search >= 223.5 && m.search <= 320.5,
               `${w} 검색 ${m.search}`
             )
-            // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+            // 조각 높이 — 검색 필드가 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
             t.ok(
               Math.max(...m.hs) - Math.min(...m.hs) < 1,
               `${w} 조각 높이 같음 ${m.hs}`
@@ -384,19 +384,19 @@ export default [
             )
           }
         },
-      "인쇄 — 툴바 · 조건 줄 · 페이지 없음": async (t) => {
+      "인쇄 — 툴바 · 조건 행 · 페이지 없음": async (t) => {
         await t.open({ st: "승인 대기" })
         await t.page.emulateMedia({ media: "print" })
         t.eq(await css(t, `${P} .kui-listing-tools`, "display"), "none", "툴바")
         t.eq(
           await css(t, `${P} [data-slot="filter-chips"]`, "display"),
           "none",
-          "조건 줄"
+          "조건 행"
         )
       },
       "자바스크립트 끔 — 검색은 GET 폼 · 표 헤더 정렬은 링크 · 필터 버튼은 하이드레이션 전 비활성(05 30-7 · 예외)":
         noJs(async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/list-panel?st=${ST}`, {
             waitUntil: "load",
           })

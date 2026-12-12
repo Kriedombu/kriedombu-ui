@@ -1,6 +1,6 @@
 "use client"
 
-// 사진 받기 상태(명세 89) — onError + 붙은 뒤 이미 끝난 그림 확인(React가 하이드레이션 전에 난 error는 onError로 오지 않는다 · 대런 웹 product-photo.tsx:33-38).
+// 사진 받기 상태(명세 89) — onError + 하이드레이션 후 이미 끝난 그림 확인(React가 하이드레이션 전에 난 error는 onError로 오지 않는다 · 대런 웹 product-photo.tsx:33-38).
 // 서버 첫 렌더는 「image」 — 자바스크립트가 꺼져도 img가 alt와 함께 남는다(05 40-19)
 import { useCallback, useEffect, useRef, useState } from "react"
 

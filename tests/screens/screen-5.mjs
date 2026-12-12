@@ -1,4 +1,4 @@
-// 화면5 · 5r 설정 — 명세 70 화면5(테스트: 한 구역을 열어도 옆 카드의 높이와 자리 그대로) · UC-화면5-01-13 · 05 40-12-14 · 60·70-28
+// 화면5 · 5r 설정 — 명세 70 화면5(테스트: 한 섹션을 열어도 옆 카드의 높이와 위치 그대로) · UC-화면5-01-13 · 05 40-12-14 · 60·70-28
 import {
   addressCheck,
   atParent,
@@ -237,7 +237,7 @@ export default {
         const sw = t.page.locator('[data-testid="notify-ad"] input')
         await hydrated(t, '[data-testid="notify-ad"] input')
         await edit(t, "manager").click()
-        // 구역이 열리며 첫 칸에 포커스가 간다 — 파이어폭스는 그 스크롤을 다음 그림 템플릿에 해, 자리를 잰 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
+        // 섹션이 열리며 첫 필드에 포커스가 간다 — 파이어폭스는 그 스크롤을 다음 그림 템플릿에 해, 위치를 측정한 뒤 옮겨 간 스위치를 헛누를 수 있다. 멈춘 뒤 누른다
         await t.still('[data-testid="notify-ad"]', { frames: 3 })
         await t.$('[data-testid="notify-ad"] label').click()
         await t.page
@@ -249,7 +249,7 @@ export default {
         t.ok(await sw.isChecked(), "켜짐")
         await t.open({ state: "reject" })
         await hydrated(t, '[data-testid="notify-ad"] input')
-        // 강제 거절은 붙은 뒤 회사 구역을 한 번 내고 구역 안 알림을 그린다(05 강제 결과 보이기) — 그만큼 아래 스위치가 내려간다. 다 그린 뒤 멈춘 다음 누른다
+        // 강제 거절은 하이드레이션 후 회사 섹션을 한 번 내고 섹션 안 알림을 그린다(05 강제 결과 보이기) — 그만큼 아래 스위치가 내려간다. 다 그린 뒤 멈춘 다음 누른다
         await t.page.locator(`${sec("company")} [role="alert"]`).waitFor()
         await t.still('[data-testid="notify-ad"]', { frames: 3 })
         const before = await sw.isChecked()

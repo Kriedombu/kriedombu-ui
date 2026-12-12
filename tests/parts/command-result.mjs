@@ -1,4 +1,4 @@
-// 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 테스트 줄 · UC-66 · UC-라-04 · 08
+// 66 CommandResult(Provider · Slot · StatusLine) — 명세 50의 테스트 케이스 · UC-66 · UC-라-04 · 08
 import { axe } from "../axe.mjs"
 import { SZ, WAIT_MS } from "../lib.mjs"
 
@@ -9,7 +9,7 @@ const active = (t) =>
     () =>
       document.activeElement.dataset.testid ?? document.activeElement.tagName
   )
-/** 문서에서의 세로 자리 */
+/** 문서에서의 세로 위치 */
 const top = (t, s) =>
   t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)
 
@@ -24,7 +24,7 @@ export default [
             await t.$("@fail").click()
             const r = t.$('[data-testid="slot"] [data-slot="command-retry"]')
             await r.waitFor()
-            // RetryButton이 제 이름(retry-button)으로 덮지 않는다 — user-web 역반영 검수 D8 5절
+            // RetryButton이 제 이름(retry-button)으로 오버라이드하지 않는다 — user-web 역반영 검수 D8 5절
             t.eq(
               await t
                 .$('[data-testid="slot"] [data-slot="retry-button"]')
@@ -76,7 +76,7 @@ export default [
             0,
             "안쪽 읽는 자리 0"
           )
-          // 같은 글을 다시 — 자리의 내용이 바뀌어야(다시 그려져야) 읽힌다
+          // 같은 글을 다시 — 슬롯의 내용이 바뀌어야(다시 그려져야) 읽힌다
           await t.page.evaluate(() => {
             window.__n = 0
             new MutationObserver((m) => {
@@ -99,7 +99,7 @@ export default [
         t.eq(await t.$("@slot").getAttribute("aria-live"), "off", "포커스로만")
         t.eq(
           await t.$("@slot").evaluate((el) => {
-            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3)
+            // 이름 = 제목 — 맨 앞 숨긴 종류 말 + 보이는 제목(결정 182 N3)
             const h = document.getElementById(
               el.getAttribute("aria-labelledby")
             )
@@ -137,7 +137,7 @@ export default [
             { timeout: WAIT_MS }
           )
           t.eq(await tab("slot"), "-1", "포커스를 옮긴 자리")
-          // 포커스가 있는 채로 비움(사람의 누름은 포커스를 옮기므로 스크립트로)
+          // 포커스가 있는 채로 비움(사람의 클릭은 포커스를 옮기므로 스크립트로)
           await t.$("@empty").evaluate((el) => el.click())
           await t.$('[data-testid="slot"][data-empty]').waitFor({
             state: "attached",
@@ -156,7 +156,7 @@ export default [
         },
       "focus — 확인 창이 닫힌 뒤에 옮김": async (t) => {
         await t.open()
-        // 창 컴포넌트(56)가 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
+        // 다이얼로그 컴포넌트(56)가 닫히기 전이라 같은 data-slot의 조각을 띄웠다 지운다
         await t.page.evaluate(() => {
           const d = document.createElement("div")
           d.dataset.slot = "confirm-dialog"
@@ -322,7 +322,7 @@ export default [
       "자리 둘 — 제 자리에만 · id · 포커스": async (t) => {
         await t.open()
         await t.$("@to-a").click()
-        t.eq(await text(t, "slot-a"), "위 자리의 결과", "위")
+        t.eq(await text(t, "slot-a"), "위 슬롯의 결과", "위")
         t.eq(
           await t.page
             .locator('[data-testid="slot-b"] [data-slot="alert"]')
@@ -333,9 +333,9 @@ export default [
         t.eq(await t.$("@slot-a").getAttribute("id"), "slot-a", "id")
         await t.$("@to-b").click()
         await t.wait(250)
-        t.eq(await text(t, "slot-b"), "아래 자리의 결과", "아래")
+        t.eq(await text(t, "slot-b"), "아래 슬롯의 결과", "아래")
         t.eq(await active(t), "slot-b", "그 자리로 포커스")
-        t.eq(await text(t, "slot-a"), "위 자리의 결과", "위는 그대로")
+        t.eq(await text(t, "slot-a"), "위 슬롯의 결과", "위는 그대로")
       },
       "initial — 처음부터 보이고 포커스를 빼앗지 않음 · 새로고침하면 빔":
         async (t) => {
@@ -352,46 +352,48 @@ export default [
             "빔"
           )
         },
-      "한 줄 상태 — 떠도 아래 모션 0(세 밀도 · 배지 꼴도) · status": async (
-        t
-      ) => {
-        for (const [density, lh] of [
-          ["compact", 20],
-          ["regular", 24],
-          ["roomy", 24],
-        ]) {
-          await t.open({ density })
-          t.eq(await t.$("@line").getAttribute("role"), "status", "역할")
-          t.ok((await t.rect("@line")).h >= lh, `${density} 한 줄 높이`)
-          const a = [await top(t, "@after-line"), await top(t, "@after-badge")]
-          await t.$("@line-on").click()
-          t.eq(
-            [await top(t, "@after-line"), await top(t, "@after-badge")],
-            a,
-            `${density} 아래 자리`
-          )
-          t.eq(
-            await t
-              .$('[data-testid="badge"] [data-slot="status-badge"]')
-              .getAttribute("data-tone"),
-            "success",
-            "배지 꼴"
-          )
-          t.eq(
-            await t.page
-              .locator('[data-testid="line"] [data-slot="status-badge"]')
-              .count(),
-            0,
-            "그냥 글"
-          )
-          await t.$("@line-off").click()
-          t.eq(
-            [await top(t, "@after-line"), await top(t, "@after-badge")],
-            a,
-            `${density} 비운 뒤`
-          )
-        }
-      },
+      "한 줄 상태 — 떠도 아래 모션 0(세 밀도 · 배지 variant도) · status":
+        async (t) => {
+          for (const [density, lh] of [
+            ["compact", 20],
+            ["regular", 24],
+            ["roomy", 24],
+          ]) {
+            await t.open({ density })
+            t.eq(await t.$("@line").getAttribute("role"), "status", "역할")
+            t.ok((await t.rect("@line")).h >= lh, `${density} 한 줄 높이`)
+            const a = [
+              await top(t, "@after-line"),
+              await top(t, "@after-badge"),
+            ]
+            await t.$("@line-on").click()
+            t.eq(
+              [await top(t, "@after-line"), await top(t, "@after-badge")],
+              a,
+              `${density} 아래 자리`
+            )
+            t.eq(
+              await t
+                .$('[data-testid="badge"] [data-slot="status-badge"]')
+                .getAttribute("data-tone"),
+              "success",
+              "배지 variant"
+            )
+            t.eq(
+              await t.page
+                .locator('[data-testid="line"] [data-slot="status-badge"]')
+                .count(),
+              0,
+              "그냥 글"
+            )
+            await t.$("@line-off").click()
+            t.eq(
+              [await top(t, "@after-line"), await top(t, "@after-badge")],
+              a,
+              `${density} 비운 뒤`
+            )
+          }
+        },
       "긴 글 — 320 · 360에서 줄바꿈 · 넘침 0": async (t) => {
         for (const w of [320, 360]) {
           await t.page.setViewportSize({ width: w, height: 800 })

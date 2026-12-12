@@ -62,11 +62,11 @@ const EVENTS = [
 ]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 비활성 낱개(적립금) · 막힌 보기(외상 — 이유) */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 카드 — 마감(읽기 전용 · 저장 중) · 비활성 그룹 · 비활성 낱개(적립금) · 막힌 보기(외상 — 이유) */
 const LOCKED: [string, string, Lock][] = [
   ["ro", "읽기 전용", { isReadOnly: true }],
   ["pend", "저장 중", { isPending: true }],
-  ["dis", "비활성 묶음", { isDisabled: true }],
+  ["dis", "비활성 그룹", { isDisabled: true }],
   ["opt", "비활성 낱개", {}],
   ["blk", "막힌 보기", {}],
 ]
@@ -162,7 +162,7 @@ export default function ChoiceCardDemo() {
           />
         </div>
       </Section>
-      <Section id="one" title="하나 — 막힌 칸의 이유">
+      <Section id="one" title="하나 — 막힌 항목의 이유">
         <ChoiceCard
           data-testid="one"
           label="결제 방법"

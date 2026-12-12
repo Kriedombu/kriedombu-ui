@@ -1,5 +1,5 @@
-// 화면5 · 화면5r 설정(명세 70 화면5 · 판정 7A · 1D 2B) — 83 → 53 EditableSection 카드(담당자 · 회사 · 비밀번호) + 48 판(알림 34 스위치)
-// 카드 두 열은 부모 760부터(94 Columns section · 사이 --card-p — 05 「설정 구역 카드 사이」), 위 맞춤. 한 번에 한 구역만 고친다
+// 화면5 · 화면5r 설정(명세 70 화면5 · 판정 7A · 1D 2B) — 83 → 53 EditableSection 카드(담당자 · 회사 · 비밀번호) + 48 패널(알림 34 스위치)
+// 카드 두 열은 부모 760부터(94 Columns section · 사이 --card-p — 05 「설정 구역 카드 사이」), 위 맞춤. 한 번에 한 섹션만 고친다
 import type { Metadata } from "next"
 import { Columns, OverviewPage, Skeleton } from "kriedombu-ui"
 

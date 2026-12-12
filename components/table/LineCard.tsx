@@ -1,7 +1,7 @@
 "use client"
 
-// 42-2 LineCard — 담은 줄 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
-// 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 알림 줄(05 30-3 — 담은 줄은 목록 위). 업무 값은 앱이 채운다
+// 42-2 LineCard — 담은 항목 카드(명세 30의 42-2 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · 30-20)
+// 사진 | 내용 | 오른쪽(수량 · 금액 · 삭제). 위에 43과 같은 얼럿(05 30-3 — 담은 항목은 목록 위). 업무 값은 앱이 채운다
 // 원본: 대런 웹 components/cart/cart-view.tsx:93-246 · 258-395 · quotes/basket-view.tsx:187-293 · 데모 복원-A.jsx:265-305 · 컴포넌트.css:245-248 · 259
 import { Trash2 } from "lucide-react"
 import {
@@ -28,11 +28,11 @@ export type LineCardListProps = DomProps & {
   label: string
   lines: readonly LineCardLine[]
   renderLine: (line: LineCardLine) => ReactNode
-  /** false(또는 던짐)면 줄을 남기고 실패 줄을 보인다 */
+  /** false(또는 던짐)면 항목을 남기고 실패 줄을 보인다 */
   onRemove: (id: string) => Promise<Result> | Result
-  /** false(또는 던짐)면 복원하지 않고 실패를 알림 줄에 보인다(05 30-17) */
+  /** false(또는 던짐)면 복원하지 않고 실패를 얼럿에 보인다(05 30-17) */
   onUndo: (id: string) => Promise<Result> | Result
-  /** 저장 중인 줄 — 모든 줄의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
+  /** 저장 중인 항목 — 모든 항목의 수량은 읽기 전용(앱이 useLineCard().isBusy로), 삭제는 aria-disabled(05 30-16) */
   busyId?: string | null
   empty?: ReactNode
 }
@@ -45,7 +45,7 @@ type LineContext = {
 }
 const Ctx = createContext<LineContext | null>(null)
 
-/** 줄 안에서 — 저장 중인지(수량 칸을 읽기 전용으로) */
+/** 항목 안에서 — 저장 중인지(수량 필드를 읽기 전용으로) */
 export function useLineCard() {
   const c = useContext(Ctx)
   return { isBusy: c?.isBusy ?? false, name: c?.line.name ?? "" }
@@ -137,7 +137,7 @@ export function LineCardList({
       ref={root}
       className="kui-lines-box"
     >
-      {/* 알림 글은 늘 있고 버튼은 그 밖(살아 있는 영역에 누를 것을 넣지 않는다) */}
+      {/* 얼럿 글은 늘 있고 버튼은 그 밖(라이브 리전에 누를 것을 넣지 않는다) */}
       <div className="kui-lines-notice" data-shown={removed ? "" : undefined}>
         <p role="status" className="kui-lines-said">
           <span className={removed ? undefined : "kui-sr-only"}>{said}</span>
@@ -190,7 +190,7 @@ export type LineCardProps = DomProps & {
   notice?: { tone: "warning" | "danger"; text: ReactNode }
   /** 저장 실패 줄 — 다시 시도는 실패한 그 값을 다시 보낸다 */
   error?: { title: ReactNode; text?: ReactNode; onRetry?: () => void }
-  /** 수량 칸(16) */
+  /** 수량 필드(16) */
   quantity?: ReactNode
   /** 맞춤 안내(정중히 읽음) */
   adjusted?: ReactNode

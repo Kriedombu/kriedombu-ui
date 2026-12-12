@@ -1,4 +1,4 @@
-// 데모 앱의 TS 파일(경로 별칭 @/ · 확장자 없는 상대 경로)을 node로 바로 부르는 길 — 목 데이터 점검(check:fixtures)이 목의 생성 함수를 부른다
+// 데모 앱의 TS 파일(경로 별칭 @/ · 확장자 없는 상대 경로)을 node로 바로 import하는 길 — 목 데이터 점검(check:fixtures)이 목의 생성 함수를 호출한다
 // node 24는 .ts의 타입을 제거해 돌리지만(type stripping) tsconfig의 paths와 확장자 없는 경로는 풀지 않는다 — 그 둘만 여기서 푼다.
 // 쓰는 쪽: `import { register } from "node:module"; register("./lib/ts-alias.mjs", import.meta.url)` 뒤에 동적 import
 import { existsSync, statSync } from "node:fs"

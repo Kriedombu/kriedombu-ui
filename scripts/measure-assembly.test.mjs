@@ -26,7 +26,7 @@ const run = (files) => measureFiles(files, contract).metrics
 
 const PAGE = "app/page.tsx"
 const MARK = "{/*@*/}"
-/** page.tsx의 표시 자리에 JSX를 넣고, head가 있으면 파일 맨 위에 붙인다 · extra는 더할 파일 */
+/** page.tsx의 표시 위치에 JSX를 넣고, head가 있으면 파일 맨 위에 붙인다 · extra는 더할 파일 */
 function inject({ jsx = "", head = "", extra = {}, css = "" } = {}) {
   const f = base()
   assert.ok(f[PAGE].includes(MARK), "고정 입력에 표시 자리가 없다")
@@ -102,7 +102,7 @@ test("코드 예 풀기 — 변형 접두 · 괄호 안 콜론 · radius 값", (
   assert.equal(surfaceOf(["rounded-lg", "border", "p-4"]).kind, "카드")
   assert.equal(surfaceOf(["rounded-lg", "border-separator", "p-4"]), null) // 색만 있고 너비가 없는 테두리
   assert.equal(surfaceOf(["rounded-none", "border", "p-4"]), null)
-  // D10 F1 — 테마 그림자 이름 · ring 너비(웹 직접 만든 카드 6곳을 놓친 꼴)
+  // D10 F1 — 테마 그림자 이름 · ring 너비(웹 직접 만든 카드 6곳을 놓친 패턴)
   const R = new Set(["surface", "separator"])
   const S = new Set(["surface", "field", "overlay"])
   const card = (c) => surfaceOf(c, R, S)?.kind ?? null
@@ -124,7 +124,7 @@ test("코드 예 풀기 — 변형 접두 · 괄호 안 콜론 · radius 값", (
   assert.equal(card(["rounded-lg", "p-4", "shadow-red-500/20"]), null) // 그림자 색(팔레트)
   assert.equal(card(["rounded-lg", "p-4", "shadow-[#000]"]), null)
   assert.equal(card(["rounded-lg", "p-4", "shadow-(color:--x)"]), null)
-  // 누락 기능 F13 — 테두리 · 그림자 없이 둥근 radius + 판 바탕 + 여백은 직접 만든 판(웹 d-l3 · 채움으로 넘어가던 꼴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
+  // 누락 기능 F13 — 테두리 · 그림자 없이 둥근 radius + 패널 바탕 + 여백은 직접 만든 패널(웹 d-l3 · 채움으로 넘어가던 패턴). 다른 바탕 · rounded-full뿐 · 여백 없음은 그대로
   const F = new Set(["surface", "panel", "accent-soft"])
   const fill = (c) => surfaceOf(c, F, S)?.kind ?? null
   assert.equal(fill(["rounded-(--card-radius)", "bg-surface", "p-4"]), "판")
@@ -201,7 +201,7 @@ test("1 직접 만든 서피스 — 주입", () => {
   injected((m) => m.handSurface.count, {
     jsx: `<div className="md:rounded-2xl border-2 px-3">변형 접두</div>`,
   })
-  // 버튼은 직접 만든 서피스가 아니라 손 컨트롤
+  // 버튼은 직접 만든 서피스가 아니라 직접 만든 컨트롤
   injected(
     (m) => m.handSurface.count,
     { jsx: `<button className="rounded border px-2">버튼</button>` },
@@ -217,7 +217,7 @@ test("1 직접 만든 서피스 — 주입", () => {
   injected((m) => m.handSurface.fill, {
     jsx: `<div className="rounded-lg bg-accent p-4">채움</div>`,
   })
-  // 누락 기능 F13 — 판 바탕은 채움이 아니라 직접 만든 판(린트 no-hand-surface와 같은 수)
+  // 누락 기능 F13 — 패널 바탕은 채움이 아니라 직접 만든 패널(린트 no-hand-surface와 같은 수)
   injected((m) => m.handSurface.count, {
     jsx: `<div className="rounded-(--card-radius) bg-surface p-4">판</div>`,
   })
@@ -411,7 +411,7 @@ test("6 섞인 radius — 주입(섞이지 않은 /b 화면에)", () => {
     pick(onB("rounded-full rounded-t-full")).routesMixed,
     before.routesMixed
   )
-  // 화면이 부르는 앱 파일의 값도 화면에 든다
+  // 화면이 import하는 앱 파일의 값도 화면에 든다
   const box = {
     "components/box.tsx": `export function Box() {\n  return <i className="rounded-sm" />\n}\n`,
   }

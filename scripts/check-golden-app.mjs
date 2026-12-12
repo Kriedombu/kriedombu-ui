@@ -1,30 +1,30 @@
 // 예제 페이지를 독립 실행 앱에 넣어 next build(D10 ⑥ 고침 2 — 결정 후보 2).
-// 원인 꼴: 예제 페이지가 레포 데모 앱(app/golden/[slug] — 요청마다 그림 · 데모 레이아웃)에서만 테스트돼, 그 경계가 문제를 가린다
+// 원인 패턴: 예제 페이지가 레포 데모 앱(app/golden/[slug] — 요청마다 그림 · 데모 레이아웃)에서만 테스트돼, 그 경계가 문제를 가린다
 //   (AdminFrame 예제 페이지를 새 앱 레이아웃에 옮기면 NextNavLocation의 useSearchParams가 Suspense 밖 → next build 실패 missing-suspense-with-csr-bailout)
-//  ① 패키지 원본(components/**)에서 useSearchParams를 부르는 파일은 제 Suspense 경계를 둔다(<Suspense) — 훅이라 둘 수 없으면
-//     내보낸 훅의 JSDoc에 Suspense를 적는다(앱이 경계를 둘 자리를 앎). 앱은 경계를 몰라도 된다(원칙 1)
-//  ② 묶음 앱(pkg:app — pnpm pack을 설치한 node_modules)을 빌려 그 옆에 독립 실행 앱(<묶음 앱 자리>-golden)을 만든다:
+//  ① 패키지 원본(components/**)에서 useSearchParams를 호출하는 파일은 제 Suspense 경계를 둔다(<Suspense) — 훅이라 둘 수 없으면
+//     내보낸 훅의 JSDoc에 Suspense를 적는다(앱이 경계를 둘 위치를 앎). 앱은 경계를 몰라도 된다(원칙 1)
+//  ② 패키지 앱(pkg:app — pnpm pack을 설치한 node_modules)을 빌려 그 옆에 독립 실행 앱(<패키지 앱 위치>-golden)을 만든다:
 //     postcss = docs/getting-started.md 2절 · 앱 CSS = 4절 · 루트 레이아웃 = 5절 코드 예(그대로 래퍼 · 결정 196) ·
-//     셸 템플릿 레이아웃 = 묶음의 dist/golden/<셸>.tsx · 페이지 = dist/golden/<페이지>.tsx(레지스트리 golden/golden.json의 frame 아래 경로 그룹)
+//     셸 템플릿 레이아웃 = 패키지의 dist/golden/<셸>.tsx · 페이지 = dist/golden/<페이지>.tsx(레지스트리 golden/golden.json의 frame 아래 경로 그룹)
 //     → next build 0이어야 한다. 데모 앱의 레이아웃 · 경계 · 요청마다 그림은 하나도 없다(앱이 예제 페이지를 옮겨 쓴 첫날 모습)
-//  ④ (D10 ⑥ 둘째 묶음 #7 · 결정 137) 빌드는 묶음 bin의 `hook stop`이 한다 — 앱 check · next build · 빈 포트 next start · 예제 페이지마다 render 위반 0.
-//     Stop 훅이 떠 있는 남의 서버(localhost:3000)를 재던 꼴을 막고, 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다
-//  ⑤ (결정 158) 독립 실행 앱 자리는 한글 이름(디스크에 NFD로 만듦)이고, 훅에는 Claude Code처럼 NFC 경로(CLAUDE_PROJECT_DIR)를 넘긴다 —
-//     맥 「외주」 폴더 아래 앱에서 hook stop의 next build가 React 두 벌(「reading 'useContext'」)로 깨졌다(사용자 웹 D11 · 2026-12-07).
-//     NFC가 같은 폴더로 열리지 않는 파일 시스템(리눅스 ext4 — 표기가 다르면 다른 이름)에서는 디스크 표기 그대로 넘긴다
+//  ④ (D10 ⑥ 둘째 묶음 #7 · 결정 137) 빌드는 패키지 bin의 `hook stop`이 한다 — 앱 check · next build · 빈 포트 next start · 예제 페이지마다 render 위반 0.
+//     Stop 훅이 떠 있는 남의 서버(localhost:3000)를 검사하던 패턴을 막고, 스스로 띄워 검사하는 길을 실제 앱에서 끝까지 돈다
+//  ⑤ (결정 158) 독립 실행 앱 위치는 한글 이름(디스크에 NFD로 만듦)이고, 훅에는 Claude Code처럼 NFC 경로(CLAUDE_PROJECT_DIR)를 전달한다 —
+//     맥 「외주」 폴더 아래 앱에서 hook stop의 next build가 React 중복 설치(「reading 'useContext'」)로 깨졌다(사용자 웹 D11 · 2026-12-07).
+//     NFC가 같은 폴더로 열리지 않는 파일 시스템(리눅스 ext4 — 표기가 다르면 다른 이름)에서는 디스크 표기 그대로 전달한다
 // 사용: pnpm check:golden-app(pkg:app 뒤 — 게이트 사슬에서 pkg:app 다음). 다 돌면 그 폴더를 지운다(KEEP=1이면 .next만 지우고 남김)
-// 환경: KUI_PACK_DIR(묶음 앱 자리 — scripts/lib/source.mjs) · GOLDEN_FROM(예제 페이지 파일을 읽을 폴더 — 위반 주입 테스트용 · 기본 묶음의 dist/golden)
-//       SRC_ROOT(① · ③ 원본 자리 — 위반 주입 테스트용 · 기본 components)
+// 환경: KUI_PACK_DIR(패키지 앱 위치 — scripts/lib/source.mjs) · GOLDEN_FROM(예제 페이지 파일을 읽을 폴더 — 위반 주입 테스트용 · 기본 패키지의 dist/golden)
+//       SRC_ROOT(① · ③ 원본 위치 — 위반 주입 테스트용 · 기본 components)
 //  ⑥ (결정 198 · D18) 번들 크기 예산 — hook stop이 빌드한 이 앱(일반 빌드)을 띄워 빈 페이지(루트 레이아웃만 · scripts/lib/size.mjs EMPTY_ROUTE) ·
 //     예제 페이지마다 첫 로드 JS · CSS(전송 바이트)를 재 docs/명세/번들-크기-예산.json 한도와 견줌. 빈 페이지는 render · check 대상이 아님(null을 그림)
-//  ⑦ (결정 198 ④ E2) 예제 오류 화면 셋(레지스트리 errors — error · global-error · not-found)을 앱 루트 그 자리(file)에 넣고, 던지는 경로(THROW_ROUTE)를 더해
-//     빌드 뒤 없는 주소(404) · 던지는 경로(error.tsx)를 열어 ErrorState · h1 · 다시 시도 · 제목 포커스를 잰다(scripts/lib/golden-errors.mjs).
+//  ⑦ (결정 198 ④ E2) 예제 오류 화면 셋(레지스트리 errors — error · global-error · not-found)을 앱 루트 그 위치(file)에 넣고, 던지는 경로(THROW_ROUTE)를 더해
+//     빌드 뒤 없는 주소(404) · 던지는 경로(error.tsx)를 열어 ErrorState · h1 · 다시 시도 · 제목 포커스를 검사한다(scripts/lib/golden-errors.mjs).
 //     global-error는 루트 레이아웃을 바꿔 그리므로 5절 루트 레이아웃과 같은 <html> 속성 · 글꼴(localFont) · THEME · 전역 CSS · ThemeScript ·
 //     ThemeConfigProvider · <title>을 가졌는지 글로 대조(실행은 데모 앱 테스트 — 루트 레이아웃이 던지는 길이 독립 실행 앱에는 없다)
-//  ⑧ (결정 198 ④ E5) 페이지 옆 도우미(레지스트리 helpers — 패널 에러 바운더리 panel-boundary)를 그 페이지(beside)와 같은 폴더에 넣고, 판 안에서 서버 컴포넌트가
-//     던지는 경로(PANEL_ROUTE)를 열어 응답 200 · 페이지 h1 그대로 · 그 판 안만 ErrorState block(h3 · 다시 시도) · 오류 글 안 보임을 잰다
-//  ③ (D10 ⑥ 다시 재기 — 103-02 두 번 받음) 경계 안 컴포넌트는 늦게 붙어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
-//     새 주소를 곧바로 그려 경로 효과가 컴포넌트의 듣기보다 먼저 온다. next/navigation을 부르며 popstate를 듣는 원본은 효과에서 popstateNow()로
+//  ⑧ (결정 198 ④ E5) 페이지 옆 도우미(레지스트리 helpers — 패널 에러 바운더리 panel-boundary)를 그 페이지(beside)와 같은 폴더에 넣고, 패널 안에서 서버 컴포넌트가
+//     던지는 경로(PANEL_ROUTE)를 열어 응답 200 · 페이지 h1 그대로 · 그 패널 안만 ErrorState block(h3 · 다시 시도) · 오류 글 안 보임을 검사한다
+//  ③ (D10 ⑥ 다시 측정 — 103-02 두 번 받음) 경계 안 컴포넌트는 늦게 하이드레이션되어 크로뮴에서 popstate를 Next 라우터 뒤에 듣는다 — React는 그 사건 안에서
+//     새 주소를 곧바로 그려 경로 효과가 컴포넌트의 듣기보다 먼저 온다. next/navigation을 import하며 popstate를 듣는 원본은 효과에서 popstateNow()로
 //     「지금 popstate 안인가」도 본다(components/next/popstate.ts — 듣는 순서와 상관없이 같은 길)
 import { setupSection, SETUP_DOC } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
@@ -99,7 +99,7 @@ for (const f of walk(SRC_ROOT)) {
 }
 
 // ② 독립 실행 앱
-/** 설치 문서(docs/getting-started.md) 「## n.」 절의 첫 lang 울타리 */
+/** 설치 문서(docs/getting-started.md) 「## n.」 섹션의 첫 lang 울타리 */
 function fence(n, lang) {
   const sec = setupSection(REPO, n)
   const code = sec?.match(
@@ -131,10 +131,10 @@ const KUI = path.join(PACK_DIR, "node_modules/kriedombu-ui")
 const GOLDEN_FROM = process.env.GOLDEN_FROM
   ? path.resolve(REPO, process.env.GOLDEN_FROM)
   : path.join(KUI, "dist/golden")
-// 묶음 앱 옆(안에 두면 Next가 묶음 앱의 instrumentation.ts를 집어 데모 앱이 섞인다) — node_modules는 묶음 앱 것을 링크로
-// 이름 끝 「한글」은 NFD(자모 분해)로 만든다 — 맥 파인더 · 옛 도구가 만든 한글 폴더와 같은 꼴(⑤ · 결정 158)
+// 패키지 앱 옆(안에 두면 Next가 패키지 앱의 instrumentation.ts를 집어 데모 앱이 섞인다) — node_modules는 패키지 앱 것을 링크로
+// 이름 끝 「한글」은 NFD(자모 분해)로 만든다 — 맥 파인더 · 옛 도구가 만든 한글 폴더와 같은 형식(⑤ · 결정 158)
 const APP = `${PACK_DIR}-golden-${"한글".normalize("NFD")}`
-/** 훅에 넘길 프로젝트 경로 — NFC가 같은 폴더로 열리면 NFC(Claude Code가 넘기는 꼴), 아니면 디스크 표기 */
+/** 훅에 전달할 프로젝트 경로 — NFC가 같은 폴더로 열리면 NFC(Claude Code가 전달하는 형식), 아니면 디스크 표기 */
 const hookDir = () => {
   const nfc = APP.normalize("NFC")
   try {
@@ -147,18 +147,18 @@ let built = null
 if (!existsSync(path.join(KUI, "package.json")))
   fail(`묶음 앱이 없다 — ${PACK_DIR}에 pnpm pkg:app 먼저`)
 else {
-  // 레지스트리는 레포 golden/golden.json(묶음에는 페이지 파일만 실림)
+  // 레지스트리는 레포 golden/golden.json(패키지에는 페이지 파일만 포함됨)
   const G = JSON.parse(
     readFileSync(path.join(REPO, "golden/golden.json"), "utf8")
   )
   const frameOf = Object.fromEntries(G.frames.map((f) => [f.template, f.slug]))
-  // ⑤ 실제 앱처럼 제 node_modules를 둔다 — 묶음 앱의 의존성 · 잠금 파일 · tgz를 그대로 옮겨 저장소에서 설치(--offline · 같은 판).
-  //    이전 버전은 묶음 앱 node_modules를 링크로 빌리고 Turbopack 루트를 둘을 품는 폴더로 박아, 실제 앱의 경로 꼴(NFC/NFD)을 재지 못했다(결정 158)
+  // ⑤ 실제 앱처럼 제 node_modules를 둔다 — 패키지 앱의 의존성 · 잠금 파일 · tgz를 그대로 옮겨 저장소에서 설치(--offline · 같은 버전).
+  //    이전 버전은 패키지 앱 node_modules를 링크로 빌리고 Turbopack 루트를 둘을 품는 폴더로 박아, 실제 앱의 경로 형식(NFC/NFD)을 검사하지 못했다(결정 158)
   const packPkg = JSON.parse(
     readFileSync(path.join(PACK_DIR, "package.json"), "utf8")
   )
   const files = {
-    // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(docs/ai-agents.md 훅 꼴 — render.paths만 · 서버는 훅이 스스로 띄움)
+    // ④ 앱이 쓰는 Stop 훅으로 빌드 · 렌더까지(docs/ai-agents.md 훅 형식 — render.paths만 · 서버는 훅이 스스로 띄움)
     "package.json":
       JSON.stringify(
         {
@@ -209,15 +209,15 @@ export default nextConfig
     "postcss.config.mjs": `${fence(2, "js")}\n`,
     "app/globals.css": `${fence(4, "css")}\n`,
     "app/layout.tsx": rootLayout(fence(5, "tsx")),
-    // ⑥ 크기 재기용 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫
+    // ⑥ 크기 측정용 빈 페이지 — 패키지가 모든 앱 바닥에 더하는 몫
     [`app${EMPTY_ROUTE}/page.tsx`]: EMPTY_PAGE,
-    // ⑦ 그리다 던지는 경로 — 예제 error.tsx를 잰다
+    // ⑦ 그리다 던지는 경로 — 예제 error.tsx를 검사한다
     [`app${THROW_ROUTE}/page.tsx`]: THROW_PAGE,
   }
   const read = (slug) =>
     readFileSync(path.join(GOLDEN_FROM, `${slug}.tsx`), "utf8")
   for (const f of G.frames) files[`app/(${f.slug})/layout.tsx`] = read(f.slug)
-  // ⑦ 오류 화면 셋 — 앱 루트 그 자리
+  // ⑦ 오류 화면 셋 — 앱 루트 그 위치
   for (const e of G.errors ?? []) files[e.file] = read(e.slug)
   const ge = (G.errors ?? []).find((e) => e.slug === "global-error")
   if (!ge) fail("예제 오류 화면 — 레지스트리 errors에 global-error가 없다")
@@ -267,7 +267,7 @@ export default nextConfig
       )
     else files[`app/(${frame})/${p.slug}/page.tsx`] = read(p.slug)
   }
-  // ⑧ 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지와 같은 폴더. 패널 에러 바운더리는 던지는 판 경로(PANEL_ROUTE)로도 잰다
+  // ⑧ 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지와 같은 폴더. 패널 에러 바운더리는 던지는 패널 경로(PANEL_ROUTE)로도 검사한다
   let panelAt = null
   for (const h of G.helpers ?? []) {
     const p = G.pages.find((x) => x.slug === h.beside)
@@ -323,9 +323,9 @@ export default nextConfig
       `독립 실행 앱 설치 ${inst.status ?? inst.signal}(pnpm install --frozen-lockfile --offline — 묶음 앱의 잠금 파일 · 저장소)`
     )
   }
-  // ④ 묶음에 실린 bin의 hook stop — 앱 check · next build · 빈 포트 next start · 예제 페이지마다 render(D10 ⑥ 둘째 묶음 #7 · 결정 137).
-  //    떠 있는 남의 서버가 아니라 이 앱을 스스로 띄워 재는 길을 실제 앱에서 끝까지 돈다 — 빌드는 이 한 번
-  // 이 앱에 설치된 bin(node_modules/kriedombu-ui — 앱이 훅으로 부르는 것)
+  // ④ 패키지에 포함된 bin의 hook stop — 앱 check · next build · 빈 포트 next start · 예제 페이지마다 render(D10 ⑥ 둘째 묶음 #7 · 결정 137).
+  //    떠 있는 남의 서버가 아니라 이 앱을 스스로 띄워 검사하는 길을 실제 앱에서 끝까지 돈다 — 빌드는 이 한 번
+  // 이 앱에 설치된 bin(node_modules/kriedombu-ui — 앱이 훅으로 호출하는 것)
   const r =
     inst.status !== 0
       ? null
@@ -364,7 +364,7 @@ export default nextConfig
       "hook stop이 이 앱을 스스로 빌드 · 띄워 재지 않았다(render — next build · next start 줄 없음)"
     )
   else built = { pages: G.pages.length, frames: G.frames.length }
-  // ⑥ 번들 크기 예산 — 빌드가 남긴 .next를 그대로 띄워 잰다(빌드는 hook stop 한 번)
+  // ⑥ 번들 크기 예산 — 빌드가 남긴 .next를 그대로 띄워 측정한다(빌드는 hook stop 한 번)
   if (built) {
     const rows = await firstLoad(APP, [
       EMPTY_ROUTE,

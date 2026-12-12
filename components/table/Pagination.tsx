@@ -1,7 +1,7 @@
 "use client"
 
 // 41 Pagination — 페이지 번호를 링크로(명세 30의 41 · 05 30-4 · 30-9 · 30-10 · 30-11 · 30-12 · 70-7)
-// HeroUI Pagination의 뼈대(nav · ul · li · 요약)만 쓰고 칸은 앱 링크 — Pagination.Link는 버튼라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
+// HeroUI Pagination의 뼈대(nav · ul · li · 요약)만 쓰고 항목은 앱 링크 — Pagination.Link는 버튼라 주소가 없다(대런 웹 kit/page-links.tsx:2-3)
 // 원본: 대런 웹 kit/page-links.tsx:17-143 · 어드민 kit/pagination.tsx:20-181 · 데모 복원-B.jsx:170-199 · 컴포넌트.css:323-325
 import { Pagination as HeroPagination } from "@heroui/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -22,7 +22,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 export type PaginationProps = DomProps & {
   /** 지금 페이지 — 0 · 음수 · 글자는 1(05 30-11) */
   page: number
-  /** 한 페이지 줄 수 */
+  /** 한 페이지 행 수 */
   size: number
   total: number
   /** 서버 컴포넌트에서 — 지금 경로와 조건. 1페이지는 page를 뺀다 */
@@ -37,11 +37,11 @@ export type PaginationProps = DomProps & {
   unit?: string
   /** 지금 앞뒤 번호 수 */
   siblings?: number
-  /** 같은 탭 이동만(보조 키 · 가운데 버튼은 부르지 않음) */
+  /** 같은 탭 이동만(보조 키 · 가운데 버튼은 호출하지 않음) */
   onNavigate?: (page: number, event: MouseEvent<HTMLAnchorElement>) => void
   /** 넘긴 뒤 맨 위를 맞출 목록 — 없으면 문서 순서로 바로 앞의 39 · 42 */
   scrollTargetId?: string
-  /** 줄 수 선택(05 30-5 · 30-9) — 바꾸면 1페이지 · 자리 유지 · replace */
+  /** 행 수 선택(05 30-5 · 30-9) — 바꾸면 1페이지 · 위치 유지 · replace */
   pageSizes?: readonly number[]
   sizeParam?: string
   onSizeChange?: (size: number) => void
@@ -111,7 +111,7 @@ export function Pagination({
   const copy = useCopy().pagination
   const root = useRef<HTMLDivElement>(null)
   const moved = useRef(false)
-  /** 누른 뒤 지킬 문서 자리 — 웹킷에서 Next가 새 페이지를 그리며 문서를 맨 위로 옮긴다(scroll={false}여도 · 잼 2026-11-27) */
+  /** 누른 뒤 지킬 문서 위치 — 웹킷에서 Next가 새 페이지를 그리며 문서를 맨 위로 옮긴다(scroll={false}여도 · 잼 2026-11-27) */
   const keep = useRef<number | null>(null)
   const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1
   const count = size > 0 ? Math.max(1, Math.ceil(total / size)) : 1
@@ -119,7 +119,7 @@ export function Pagination({
   const at = Math.min(page, count)
   const u = unit ?? copy.unit
 
-  // 새 페이지가 그려진 그 자리(칠하기 전)에서 누른 때 정한 자리로 — 목록 맨 위 또는 그대로(명세 41 동작)
+  // 새 페이지가 그려진 그 자리(칠하기 전)에서 누른 때 정한 위치로 — 목록 맨 위 또는 그대로(명세 41 동작)
   useLayoutEffect(() => {
     const y = keep.current
     keep.current = null
@@ -189,7 +189,7 @@ export function Pagination({
       <ChevronRight size={16} aria-hidden="true" />
     </>
   )
-  // 첫 페이지의 이전 · 끝 페이지의 다음은 자리만 남기고 감춘다(흐리면 대비 2.52 — page-links.tsx:6)
+  // 첫 페이지의 이전 · 끝 페이지의 다음은 자리만 남기고 숨긴다(흐리면 대비 2.52 — page-links.tsx:6)
   const spot = (children: ReactNode) => (
     <span className="kui-pager-link" data-spot="" aria-hidden="true">
       {children}

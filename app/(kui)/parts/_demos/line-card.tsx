@@ -22,7 +22,7 @@ type Item = LineCardLine & {
   spec: string
   notice?: { tone: "warning" | "danger"; text: string }
   returnable?: boolean
-  /** 보조 줄을 통째로(스크린샷 비교 짝 — 데모 글 꼴) */
+  /** 보조 줄을 통째로(스크린샷 비교 짝 — 데모 글 형식) */
   desc?: string
   /** 분류 그림(사진이 없을 때) */
   icon?: ReactNode

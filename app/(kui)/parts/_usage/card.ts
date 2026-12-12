@@ -1,16 +1,16 @@
-// 사용법 — 카드와 판(48-55) · 원문 docs/명세/40-카드-사진-배치-차트.md
+// 사용법 — 카드와 패널(48-55) · 원문 docs/명세/40-카드-사진-배치-차트.md
 import type { Usage } from "../usage.ts"
 
 export const CARD: Record<string, Usage> = {
   panel: {
     when: "읽는 내용 한 그룹을 담을 때 — 상세 · 설정 · 폼의 섹션, 표를 담는 패널",
     avoid:
-      "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection · 내용 너비 래퍼(self-start · items-start · w-fit) 안에 두지 않음 — 크기 컨테인먼트라 너비 0(래퍼를 늘이거나 Row · Split의 칸에)",
+      "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection · 내용 너비 래퍼(self-start · items-start · w-fit) 안에 두지 않음 — 크기 컨테인먼트라 너비 0(래퍼를 늘이거나 Row · Split의 영역에)",
     props: [
       { name: "title", of: "Panel", note: "패널 제목" },
       { name: "headingLevel", of: "Panel", note: "제목 단계(2 · 3 …)" },
       { name: "description", of: "Panel", note: "제목 아래 설명" },
-      { name: "actions", of: "Panel", note: "제목 줄 오른쪽 버튼" },
+      { name: "actions", of: "Panel", note: "제목 행 오른쪽 버튼" },
       {
         name: "as",
         of: "Panel",
@@ -33,7 +33,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "media",
         of: "LinkCard",
-        note: "그림 자리(Photo 자리표시 · 표지) — card만",
+        note: "이미지 영역(Photo 자리 표시자 · 표지) — card만",
       },
       {
         name: "orientation",
@@ -70,7 +70,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "media",
         of: "ProductCard",
-        note: "photo 대신 아무 그림(Photo 시드 색 표지 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+        note: "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       },
       {
         name: "ratio",
@@ -80,7 +80,7 @@ export const CARD: Record<string, Usage> = {
       {
         name: "orientation",
         of: "ProductCard",
-        note: "vertical · horizontal(그림 왼쪽 96 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · 꼴 variant flush · inset도 대개 CardGrid가 정함",
+        note: "vertical · horizontal(그림 왼쪽 96 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · variant flush · inset도 대개 CardGrid가 정함",
       },
     ],
     code: `import { CardGrid, Price, ProductCard } from "kriedombu-ui"
@@ -91,7 +91,7 @@ export const CARD: Record<string, Usage> = {
   },
   disclosure: {
     when: "제목을 누르면 아래가 펼쳐질 때 — 상세 아래 내용 · 자주 묻는 질문 · 최신 하나만 보이는 접기",
-    avoid: "나란히 견줄 내용은 Panel · 아래 담기 막대의 접기는 StickyBar",
+    avoid: "나란히 견줄 내용은 Panel · 하단 담기 바의 접기는 StickyBar",
     props: [
       {
         name: "variant",
@@ -120,13 +120,13 @@ export const CARD: Record<string, Usage> = {
       {
         name: "tiles",
         of: "StatTiles",
-        note: "칸 목록 — { id, label, value(숫자 · 짧은 글 · null), unit?(숫자만), hint?, href?, tone? }",
+        note: "타일 목록 — { id, label, value(숫자 · 짧은 글 · null), unit?(숫자만), hint?, href?, tone? }",
       },
       { name: "label", of: "StatTiles", note: "그룹 이름" },
       {
         name: "total",
         of: "StatTiles",
-        note: "합계 — 숫자 칸마다 「전체의 n%」",
+        note: "합계 — 숫자 타일마다 「전체의 n%」",
       },
       { name: "formatValue", of: "StatTiles", note: "숫자 값 표시 형식" },
     ],
@@ -137,11 +137,11 @@ export const CARD: Record<string, Usage> = {
 <StatTiles label="내 현황" tiles={[{ id: "on", label: "진행 중", value: 2, unit: "개" }, { id: "tier", label: "등급", value: "플러스", hint: "기한 없음" }]} />`,
   },
   "editable-section": {
-    when: "패널 안의 정보를 보다가 「수정」을 누르면 같은 자리에서 고칠 때 — 계정 · 거래처",
+    when: "패널 안의 정보를 보다가 「수정」을 누르면 같은 위치에서 고칠 때 — 계정 · 거래처",
     avoid: "새로 만들기는 폼 화면 · 값 하나 바로 저장은 EditableTable · Switch",
     props: [
       { name: "view", of: "EditableSection", note: "볼 때 렌더" },
-      { name: "form", of: "EditableSection", note: "고칠 때 칸들" },
+      { name: "form", of: "EditableSection", note: "고칠 때 필드들" },
       {
         name: "onSubmit",
         of: "EditableSection",
@@ -163,7 +163,7 @@ export const CARD: Record<string, Usage> = {
   "summary-panel": {
     when: "본문 옆 요약(결제 금액) · 상세 오른쪽 열 · 최근 활동",
     avoid:
-      "본문 너비의 정보는 Panel · 내릴 때 따라오게 하려고 판에 sticky를 걸지 않음 — 템플릿의 asideSticky(DetailPage · FormPage)가 사이드 영역 자리째 따라오게 함",
+      "본문 너비의 정보는 Panel · 내릴 때 붙어 있게 하려고 패널에 sticky를 걸지 않음 — 템플릿의 asideSticky(DetailPage · FormPage)가 사이드 영역 슬롯째 sticky로 둠",
     props: [
       { name: "footer", of: "SummaryPanel", note: "아래 주요 액션" },
       {
@@ -180,9 +180,9 @@ export const CARD: Record<string, Usage> = {
 </SummaryPanel>`,
   },
   banner: {
-    when: 'block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 액션 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize="full"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)',
+    when: 'block — 행사 · 기획전 · 단가표 같은 홍보 패널 하나(eyebrow · 액션 둘까지 · 끝 영역 그림 · 슬라이드 Rail itemSize="full"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)',
     avoid:
-      "상태 알림 · 본문 안 알림은 Alert · 사이트 공지는 strip · 액션과 href를 함께(판 전체 링크 안에 버튼을 둘 수 없음) · 사이드 영역 회원 판은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 컴포지션",
+      "상태 얼럿 · 본문 안 얼럿은 Alert · 사이트 공지는 strip · 액션과 href를 함께(패널 전체 링크 안에 버튼을 둘 수 없음) · 사이드 영역 회원 패널은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 컴포지션",
     props: [
       { name: "variant", of: "Banner", note: "block(기본) · strip" },
       { name: "aria-label", of: "Banner", note: "strip의 이름(필수)" },
@@ -194,12 +194,12 @@ export const CARD: Record<string, Usage> = {
       {
         name: "actions",
         of: "Banner",
-        note: "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 판 · href와 함께 못 씀",
+        note: "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 패널 · href와 함께 못 씀",
       },
       {
         name: "media",
         of: "Banner",
-        note: "block 끝 칸 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
+        note: "block 끝 영역 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
       },
     ],
     code: `import { Banner } from "kriedombu-ui"

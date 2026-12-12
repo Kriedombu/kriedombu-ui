@@ -1,4 +1,4 @@
-// 88 Avatar · Person — 명세 60의 테스트 줄 · UC-88 · 05 60-12
+// 88 Avatar · Person — 명세 60의 테스트 케이스 · UC-88 · 05 60-12
 import { axe } from "../axe.mjs"
 
 const face = (t, id) =>

@@ -1,11 +1,11 @@
-// 빈줄 순수 HTML 탐침(결정 189) — 우리 컴포넌트 · 스타일이 하나도 없는 HTML에서도 NVDA가 같은 자리를 「빈줄」로 읽는지 본다.
-// 2차 탐침(blank-cause) 뒤 남은 자리 셋 — 표 입력 칸 뒤(editable-table) · 문단 끝 링크 뒤(tabs) · iframe 안팎(site-frame · plain-frame · split-pane) — 은
-// 같은 조건에서도 났다 안 났다 했고, 쪽 전체를 다시 그리게 하는 꼴(main 역할을 바꿈 · 스타일을 더함)에서 편집 표의 입력 칸 모두에 났다.
+// 빈줄 순수 HTML 탐침(결정 189) — 우리 컴포넌트 · 스타일이 하나도 없는 HTML에서도 NVDA가 같은 위치를 「빈줄」로 읽는지 본다.
+// 2차 탐침(blank-cause) 뒤 남은 위치 셋 — 표 입력 칸 뒤(editable-table) · 문단 끝 링크 뒤(tabs) · iframe 안팎(site-frame · plain-frame · split-pane) — 은
+// 같은 조건에서도 났다 안 났다 했고, 페이지 전체를 다시 그리게 하는 variant(main 역할을 바꿈 · 스타일을 더함)에서 편집 표의 입력 칸 모두에 났다.
 // 순수 HTML에서도 나면 NVDA × Chromium의 동작이라 우리가 고칠 것이 아니고, 나지 않으면 우리 마크업에서 다시 찾는다
-// 꼴 둘: 그대로 · 다시그림(쪽이 뜬 뒤 main의 역할을 바꿔 접근성 트리를 다시 만들게 함)
-// 함께: 템플릿 데모를 iframe 없이 바로 연 쪽(/frame-demo/site-frame · plain-frame) — 앱에서 쓰는 꼴
+// variant 둘: 그대로 · 다시그림(페이지가 뜬 뒤 main의 역할을 바꿔 접근성 트리를 다시 만들게 함)
+// 함께: 템플릿 데모를 iframe 없이 바로 연 페이지(/frame-demo/site-frame · plain-frame) — 앱에서 쓰는 형태
 // 돌리기: `pnpm sr:record blank-plain.spec` → .sr-out/<스크린 리더>-probe/blank-plain[-layout]/<이름>.json · 화면 배치 켬은 BLANK_LAYOUT=1 ·
-//   났다 안 났다 하는 자리라 한 번의 0은 근거가 아니다 → BLANK_REPEAT=n(같은 꼴 n번 — 이름 뒤에 --1..n)
+//   났다 안 났다 하는 위치라 한 번의 0은 근거가 아니다 → BLANK_REPEAT=n(같은 variant n번 — 이름 뒤에 --1..n)
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 

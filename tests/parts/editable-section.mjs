@@ -1,4 +1,4 @@
-// 53 EditableSection · EditableSections — 명세 40의 테스트 줄과 유즈케이스
+// 53 EditableSection · EditableSections — 명세 40의 테스트 케이스와 유즈케이스
 const DENS = [
   ["compact", 0],
   ["regular", 1],
@@ -27,7 +27,7 @@ const viewing = (t, id) =>
         .hasAttribute("data-editing"),
     id
   )
-/** 구역 안에서의 자리 — 문서가 스크롤돼도 같은 값 */
+/** 섹션 안에서의 위치 — 문서가 스크롤돼도 같은 값 */
 const at = (t, sel) =>
   t.page.locator(`[data-testid="ship"] ${sel}`).evaluate((e) => {
     const r = e.getBoundingClientRect()
@@ -130,7 +130,7 @@ export default [
         },
       "UC-53-05 · 104 저장 두 번 → 요청 1 · 스피너 + 「저장 중」 · 흐리지 않음 · 너비 0 · 취소 잠김":
         async (t) => {
-          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 두 번 누름 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝난다
+          // 데모의 저장 흉내 0.6초(setTimeout) — 쥔 시계로. 두 번 클릭 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝난다
           await t.openHeld()
           await edit(t, "ship", "배송지").click()
           await editing(t, "ship")

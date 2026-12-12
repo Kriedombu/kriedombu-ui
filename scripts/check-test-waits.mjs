@@ -1,113 +1,113 @@
-// 테스트가 재는 때 검사 — 브라우저 테스트(tests/**/*.mjs)이 움직이는 · 굴러가는 중의 값을 재는 꼴 넷을 막는다(결정 99 · 05 「불안정한 테스트 · 그림 고침」)
+// 테스트가 측정하는 때 검사 — 브라우저 테스트(tests/**/*.mjs)이 움직이는 · 굴러가는 중의 값을 측정하는 패턴 넷을 막는다(결정 99 · 05 「불안정한 테스트 · 그림 고침」)
 // 근거: Luo 외 2014 · Romano 외 2021(불안정한 테스트의 원인 1위는 비동기 기다림 — 고정 시간 지연보다 「조건이 될 때까지 기다리기」) ·
 //   Playwright web-first assertion · expect.poll. 기다리는 공용 도구는 tests/lib.mjs의 t.box · t.still · t.frames · t.settledScroll · t.scrolledTo와
 //   tests/overlay-lib.mjs의 settle · shown · openBy
-// 꼴(거짓 경보가 적은 것만 — 같은 블록 안의 문장 차례를 TypeScript 구문 나무로 본다. 정규식이 아니다):
-//   ① 창 · 드로어 · 툴팁 · 메뉴 판을 waitFor()(보임)만 기다린 뒤 여섯 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 자리)
+// 패턴(거짓 경보가 적은 것만 — 같은 블록 안의 문장 차례를 TypeScript 구문 나무로 본다. 정규식이 아니다):
+//   ① 다이얼로그 · 드로어 · 툴팁 · 메뉴 패널을 waitFor()(보임)만 기다린 뒤 여섯 문장 안의 boundingBox · t.rect 읽기 — 사이에 기다리는 도구가 없으면(들어오는 중의 위치)
 //   ② 같은 요소의 scrollTop · scrollLeft 대입이나 .select() 뒤 세 문장 안의 scrollTop · scrollLeft 읽기 — 사이에 t.settledScroll이 없으면(브라우저가 다음 템플릿에 굴림)
-//   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 셈해 false로 풀려도 다시 재지 않고 끝난다
-//   ④ window.scrollTo 뒤 네 문장 안의 누름(click · dblclick · tap — 쪽 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(헤더가 줄어드는 0.2초 동안 자리가 옮겨 감)
-//   ⑤ (재는 때가 아니라 재는 값) 이름에 「--k」가 있는 테스트의 몸에 K가 없거나, 설명 글에 「--k」가 있는 t.eq · t.near에 수를 적음 — tests/lib.mjs K(토큰 원본)로
-//   ⑥ tests/lib.mjs 밖에 「__react」 글(React 키로 붙음을 판정) — 키는 렌더 단계에 붙어 커밋 · 효과 전(react-aria useIsSSR가 아직 true)이라
-//      그 틈에 누르면 펼침이 모션 없이 열렸다(W2 D2 51 · 2026-12-01 주입 12/12). 붙음은 tests/lib.mjs hydratedPage · hydratedEl · untouched로만
+//   ③ waitForFunction에 약속을 돌려주는 판정(async · new Promise) — 약속 자체가 참으로 계산돼 false로 풀려도 다시 검사하지 않고 끝난다
+//   ④ window.scrollTo 뒤 네 문장 안의 클릭(click · dblclick · tap — 페이지 안 함수의 el.click()은 빼고) — 사이에 t.scrolledTo가 없으면(헤더가 줄어드는 0.2초 동안 위치가 옮겨 감)
+//   ⑤ (측정하는 때가 아니라 측정하는 값) 이름에 「--k」가 있는 테스트의 몸에 K가 없거나, 설명 글에 「--k」가 있는 t.eq · t.near에 수를 적음 — tests/lib.mjs K(토큰 원본)로
+//   ⑥ tests/lib.mjs 밖에 「__react」 글(React 키로 하이드레이션을 판정) — 키는 렌더 단계에 붙어 커밋 · 효과 전(react-aria useIsSSR가 아직 true)이라
+//      그 틈에 누르면 펼침이 모션 없이 열렸다(W2 D2 51 · 2026-12-01 주입 12/12). 하이드레이션 확인은 tests/lib.mjs hydratedPage · hydratedEl · untouched로만
 //      (근거: React useSyncExternalStore getServerSnapshot — 하이드레이션 동안 서버 값 · react-aria useIsSSR 「hydration 뒤 false」)
-//   ⑦ (재는 때가 아니라 멈춤) 브라우저를 띄우는 테스트 도구 — scripts/*.mjs · scripts/lib/*.mjs 가운데 `.launch(`를 부르는 파일이
-//      scripts/lib/line-timeout.mjs를 부르지 않거나 runUnit을 부르지 않음. 안쪽 기다림(page.evaluate · rAF · context.close — 시간 제한 없음)이
-//      풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춘다(부하 30바퀴 중 firefox 1번 · 2026-12-01 · Mozilla 1937118 · Playwright 30399).
-//      근거: Playwright Test의 테스트마다 timeout — 단위(줄 · 경로 · 쪽)마다 runUnit으로 시간 제한을 두고 넘으면 그 단위 이름으로 빨강
-//   ⑧ (재는 때가 아니라 끊는 자리) 안쪽 기다림의 상한을 공용 WAIT_MS(tests/lib.mjs)보다 작은 수로 적음 — tests/**와 LAUNCH_ROOTS의 테스트 도구에서
+//   ⑦ (측정하는 때가 아니라 멈춤) 브라우저를 띄우는 테스트 도구 — scripts/*.mjs · scripts/lib/*.mjs 가운데 `.launch(`를 호출하는 파일이
+//      scripts/lib/line-timeout.mjs를 import하지 않거나 runUnit을 호출하지 않음. 안쪽 기다림(page.evaluate · rAF · context.close — 시간 제한 없음)이
+//      풀리지 않으면 바깥에 시간 제한이 없어 명령 전체가 소리 없이 멈춘다(부하 30회 중 firefox 1번 · 2026-12-01 · Mozilla 1937118 · Playwright 30399).
+//      근거: Playwright Test의 테스트마다 timeout — 단위(행 · 경로 · 페이지)마다 runUnit으로 시간 제한을 두고 넘으면 그 단위 이름으로 실패
+//   ⑧ (측정하는 때가 아니라 끊는 위치) 안쪽 기다림의 상한을 공용 WAIT_MS(tests/lib.mjs)보다 작은 수로 적음 — tests/**와 LAUNCH_ROOTS의 테스트 도구에서
 //      `timeout: 수` · `timeout = 수`(매개변수 기본값) · `setDefaultTimeout(수)`. 보통 0.15초인 기다림이 부하(load 27 · CPU 8)에서 5초를 넘겨
-//      맞는 테스트가 빨강이 됐다(date-field 「열린 달력 — axe 0」 settle 5000 · 2026-12-01). 상한은 끊는 자리일 뿐이라 WAIT_MS 하나로 쓰고
-//      줄 하나의 제한(runUnit)이 묶는다(근거: Playwright Test — 동작에는 상한이 없고 테스트 하나의 timeout이 묶음 · https://playwright.dev/docs/test-timeouts).
+//      맞는 테스트가 실패가 됐다(date-field 「열린 달력 — axe 0」 settle 5000 · 2026-12-01). 상한은 끊는 위치일 뿐이라 WAIT_MS 하나로 쓰고
+//      테스트 하나의 제한(runUnit)이 묶는다(근거: Playwright Test — 동작에는 상한이 없고 테스트 하나의 timeout이 묶음 · https://playwright.dev/docs/test-timeouts).
 //      「없음」을 끝까지 기다리는 것은 이름 있는 상수(ABSENT_MS 등)로 — 수를 바로 적지 않는다. WAIT_MS 이상의 수는 막지 않는다
-//   ⑨ (실제 시간 쉼 — 톱니) 앱 타이머(지연 · 디바운스 · 저장 흉내 · 토스트 수명)의 앞 · 뒤를 실제 시간으로 재던 꼴(tooltip 「200 앞」 ·
+//   ⑨ (실제 시간 쉼 — 톱니) 앱 타이머(지연 · 디바운스 · 저장 흉내 · 토스트 수명)의 앞 · 뒤를 실제 시간으로 측정하던 패턴(tooltip 「200 앞」 ·
 //      판정 quantity-field/동1 · banner/기1 2026-12-01)은 모두 실제 시간 쉼(t.wait · waitForTimeout · 판정 표의 쉼)이나 시계를 쥐지 않은
 //      연타 · 두번에서 생긴다. 고친 길은 쥔 시계(t.openHeld · t.tick · 판정 표 시각 · 시계)와 쥔 막대(t.holdToasts · 막대쥠)다.
 //      남은 쉼은 대부분 「없음」 확인 · 모션 기다림이라 한꺼번에 금지하지 않고 톱니(ratchet)로 묶는다 — 파일마다 쉼 수 · 판정 표의
-//      「시계 없이 쉼 · 연타 · 두번을 쓰는 줄」 수가 scripts/lib/real-time-baseline.json보다 늘면 빨강. 줄면 통과하고
-//      `node scripts/check-test-waits.mjs --update`로 기준을 내린다(올리지는 않는다 — 올려야 하면 기준 파일을 손으로 고쳐 검토에 드러나게).
+//      「시계 없이 쉼 · 연타 · 두번을 쓰는 줄」 수가 scripts/lib/real-time-baseline.json보다 늘면 실패. 줄면 통과하고
+//      `node scripts/check-test-waits.mjs --update`로 기준을 내린다(올리지는 않는다 — 올려야 하면 기준 파일을 직접 고쳐 검토에 드러나게).
 //      근거: Playwright page.waitForTimeout 「Never wait for timeout in production. Tests that wait for time are inherently flaky.」
 //      (https://playwright.dev/docs/api/class-page#page-wait-for-timeout) · Playwright Clock(https://playwright.dev/docs/clock)
 //   ⑪ (①의 이웃) 포커스를 옮긴 뒤(.focus() · Tab 누름) 여섯 문장 안의 t.rect · boundingBox — 사이에 기다리는 도구가 없으면. 포커스가 건 스크롤을
-//      웹킷 · 파이어폭스는 다음 그림 템플릿에 한다 — 바로 읽으면 굴리기 전 자리(filter 「포커스 링 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
-//   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 누름으로 새 탭을 여는 테스트 도구(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
+//      웹킷 · 파이어폭스는 다음 그림 템플릿에 한다 — 바로 읽으면 굴리기 전 위치(filter 「포커스 링 2px」 webkit y 856 ≠ 466 · 부하 2026-12-02)
+//   ⑩ (새 탭) 수정키(⌘ · Ctrl) · 가운데 클릭으로 새 탭을 여는 테스트 도구(그 글이 있거나 tests/parts · tests/judgement.mjs를 도는 것)는 모든 .launch(를
 //      tests/lib.mjs launchOpts(엔진)로 — Playwright 1.62-1.65 headless shell 크로미움에서 새 탭이 이따금 안 열린다(빈 기계에서 checkbox ④ 4/6 ·
 //      https://github.com/microsoft/playwright/issues/42142 · 우회 channel "chromium"). 1.66 이상으로 올리면 launchOpts의 그 줄을 제거한다
 //   ⑬ (⑨의 이웃 — 흐르는 가짜 시계) tests/lib.mjs 밖의 page.clock.install 뒤 같은 함수에 pauseAt이 없음 — 심은 시계는 멈추기 전까지 실제 시간을 따라 흐른다(쥔 시계는 t.openHeld)
-//   ⑭ (치기 — 미룬 포커스) tests/lib.mjs 밖의 날 치기(.keyboard.type( · .pressSequentially() — 앱이 setTimeout 0 · rAF로 미룬 포커스 이동보다 먼저 치기
+//   ⑭ (치기 — 미룬 포커스) tests/lib.mjs 밖의 직접 치기(.keyboard.type( · .pressSequentially() — 앱이 setTimeout 0 · rAF로 미룬 포커스 이동보다 먼저 치기
 //      시작하면 치는 도중 포커스가 옮겨 글이 갈린다(stats-toolbar/시1 끝 칸 「1125.11.26」 2026-12-03). 치기는 t.type · typeInto(tests/lib.mjs focusSettled)로만
 //   ⑮ (떠남 경고 — 닫기 경로) runBeforeUnload(page.close({ runBeforeUnload: true }))를 씀 — 리눅스 웹킷은 이 닫기 경로에서 beforeunload 경고 없이
-//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 줄을 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
-//      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 잰다(61 · 59 테스트와 같은 길)
-//   ⑯ (빠르게 두 번 — 자리) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 누름의 자리에 두 번 누른다. 두 누름 사이 실제 시간이 기계 빠르기를
-//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 누름이 건 모션(81 접기 버튼의 너비 전환)에 둘째 누름이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
-//      두 번 누름은 t.dbl · pressTwice(tests/lib.mjs — 둘째 누름은 요소의 지금 자리로)로만
-//   ⑰ (하이드레이션 전 — 쪽 열기) 날 .goto( — 테스트(tests)와 테스트 도구(LAUNCH_ROOTS)에서 쪽을 연 뒤 붙기(data-kui-hydrated)를 기다리지 않고
-//      누르거나 표시를 달면, 부하 걸린 기계에서 하이드레이션 전에 닿는다: 누름이 헛돌고, 붙으며 다시 만들어진 요소(react-aria-components 표의 칸 —
+//      닫는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 같은 테스트를 새로고침으로 16번 중 0번 · 스팀덱 photo-manager UC-92-14 120초 멈춤 2026-12-03).
+//      떠남 경고는 새로고침 · 옮김(page.reload · goto)과 page.on("dialog")로 검사한다(61 · 59 테스트와 같은 길)
+//   ⑯ (빠르게 두 번 — 위치) tests/lib.mjs 밖의 .dblclick( — Playwright dblclick은 첫 클릭의 위치에 두 번 누른다. 두 클릭 사이 실제 시간이 기계 빠르기를
+//      따라 늘면(부하 걸린 리눅스 300-1,000ms) 첫 클릭이 건 모션(81 접기 버튼의 너비 전환)에 둘째 클릭이 옆 것에 닿는다(스팀덱 side-nav/동1 2026-12-03).
+//      두 번 클릭은 t.dbl · pressTwice(tests/lib.mjs — 둘째 클릭은 요소의 지금 위치로)로만
+//   ⑰ (하이드레이션 전 — 페이지 열기) 직접 .goto( — 테스트(tests)와 테스트 도구(LAUNCH_ROOTS)에서 페이지를 연 뒤 하이드레이션(data-kui-hydrated)을 기다리지 않고
+//      누르거나 표시를 달면, 부하 걸린 기계에서 하이드레이션 전에 닿는다: 클릭이 헛돌고, 하이드레이션되며 다시 만들어진 요소(react-aria-components 표의 셀 —
 //      263 링크 중 116)에서 표시가 사라진다(스팀덱 browser-items ④ data-table 2026-12-03 · 「load 뒤 300ms」를 붙은 때로 썼다).
-//      goto 뒤 12줄 안에 붙기 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「하이드레이션 전」 주석(이유 —
-//      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 쪽 열기는 openReady(tests/lib.mjs)로
+//      goto 뒤 12줄 안에 하이드레이션 기다림(openReady · hydratedPage · hydratedEl · hydrated)이 있거나, 바로 위 3줄 안에 「하이드레이션 전」 주석(이유 —
+//      자바스크립트 끔 · 서버 글만 읽음 · 목차 링크 주소만 등)이 있어야 한다. 페이지 열기는 openReady(tests/lib.mjs)로
 //   ⑱ (붙은 표시만 — 드러냄 전) 붙기 기다림은 붙은 표시(data-kui-hydrated)에 더해 스트리밍 Suspense 경계가 모두 드러난 때까지다.
-//      React 19 서버 스트림은 다 온 경계를 「$~」로 줄 세웠다가 300ms 뒤(setTimeout · rAF)에 넣어, 느린 기계에서는 붙은 표시 뒤에 검토 막대(88px)가
-//      들어와 쪽을 연 직후 잰 배치가 재는 도중 아래로 밀렸다(스팀덱 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 꼴 12번 중 9번 빨강).
-//      tests/lib.mjs hydratedPage가 revealedAndHydrated(「$?」 · 「$~」 경계 없음)를 기다려야 하고, 그 밖에서 붙은 표시를 날로 기다리는 waitForFunction · until은 빨강
+//      React 19 서버 스트림은 다 온 경계를 「$~」로 줄 세웠다가 300ms 뒤(setTimeout · rAF)에 넣어, 느린 기계에서는 하이드레이션 표시 뒤에 검토 바(88px)가
+//      들어와 페이지를 연 직후 측정한 배치가 측정 도중 아래로 밀렸다(스팀덱 create-r 5-1 2026-12-04 · 주입 LATE_REVEAL로 옛 패턴 12번 중 9번 실패).
+//      tests/lib.mjs hydratedPage가 revealedAndHydrated(「$?」 · 「$~」 경계 없음)를 기다려야 하고, 그 밖에서 하이드레이션 표시를 직접 기다리는 waitForFunction · until은 실패
 //   ⑲ (너비 바꾸고 몇 ms 뒤 한 번 읽기) setViewportSize 뒤 고정 쉼(120ms) 다음 배치를 한 번 읽으면, 느린 기계에서 ResizeObserver(ResizeObserver)가 건
-//      React 다시 그림이 그 뒤에 와 옛 크기를 읽는다(스팀덱 webkit screen-7 상태 warn 320 — 15번 중 6번 · 주입 LATE_RENDER로 옛 꼴 빨강 2026-12-04).
-//      tests/lib.mjs guardPage가 setViewportSize를 감싸 크기가 멈출 때까지(resizeSettled) 기다려야 하고, tools가 guardPage를 부르고,
-//      그 밖(테스트 · 테스트 도구)에서 t.page가 아닌 쪽의 날 .setViewportSize(는 빨강 — setViewport(page, 크기)로
-//   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 누름 · 보내기 뒤 처음 주소에 이미 맞는 식은
-//      아무것도 재지 않고 옛 쪽을 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 누름이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 잼 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 빨강).
-//      tests/lib.mjs guardPage가 waitForURL을 감싸 쪽을 연 뒤 옮기지 않았는데 이미 맞으면 빨강을 내야 한다(래퍼가 빠지면 빨강)
-//      맞춤은 앞 단계 주소(쪽을 연 때 · 앞 waitForURL이 끝난 때 — page.__kuiStep)에 대고 한다: 이동 사건이 오는 때와 무관하게 늘 빨강.
-//      이동 수만 보던 옛 꼴은 사건이 늦은 엔진에서만 빨강이라 흔들렸다(firefox card UC-55-09 20벌 중 9 · 2026-12-10)
+//      React 다시 그림이 그 뒤에 와 옛 크기를 읽는다(스팀덱 webkit screen-7 상태 warn 320 — 15번 중 6번 · 주입 LATE_RENDER로 옛 패턴 실패 2026-12-04).
+//      tests/lib.mjs guardPage가 setViewportSize를 감싸 크기가 멈출 때까지(resizeSettled) 기다려야 하고, tools가 guardPage를 호출하고,
+//      그 밖(테스트 · 테스트 도구)에서 t.page가 아닌 페이지의 직접 .setViewportSize(는 실패 — setViewport(page, 크기)로
+//   ⑳ (헛 waitForURL) Playwright waitForURL은 지금 주소가 이미 맞으면 곧바로 돌아온다 — 클릭 · 보내기 뒤 처음 주소에 이미 맞는 식은
+//      아무것도 검사하지 않고 옛 페이지를 읽는다(스팀덱 webkit list-query UC-101-13 — 처음 주소의 q=old에 /q=/가 맞음 2026-12-04 · 맥에서는 웹킷 · 크로미움 · 파이어폭스 모두 클릭이 이동 시작을 기다려 재현되지 않아 「아직 옮기지 않은 쪽」에서 기다림만 걸어 측정 — 감싸지 않은 옛 식은 곧바로 옛 q · page를 읽고, 감싼 쪽은 실패).
+//      tests/lib.mjs guardPage가 waitForURL을 감싸 페이지를 연 뒤 옮기지 않았는데 이미 맞으면 실패를 내야 한다(래퍼가 빠지면 실패)
+//      맞춤은 앞 단계 주소(페이지를 연 때 · 앞 waitForURL이 끝난 때 — page.__kuiStep)에 대고 한다: 이동 사건이 오는 때와 무관하게 늘 실패.
+//      이동 수만 보던 옛 패턴은 사건이 늦은 엔진에서만 실패라 흔들렸다(firefox card UC-55-09 20회 중 9 · 2026-12-10)
 //   ㉑ (네트워크 조용함으로 준비 판정) waitUntil "networkidle" · waitForLoadState("networkidle") — 테스트(tests)와 테스트 도구(LAUNCH_ROOTS · scripts/assembly-trial 포함)에서
-//      바로 위 3줄 안에 「// networkidle: 이유」 주석이 없으면 빨강. 쪽 안의 링크 미리 받기 · 열린 연결이 닫히지 않으면 영영 오지 않는다 —
-//      컴포지션 비교 첫 바퀴(2026-12-04)에서 없는 주소로 가는 링크의 미리 받기가 닫히지 않아 렌더 재기 18회가 모두 60초를 넘겼고, 요약은 그것을 「위반 0」으로 셌다.
+//      바로 위 3줄 안에 「// networkidle: 이유」 주석이 없으면 실패. 페이지 안의 링크 미리 받기 · 열린 연결이 닫히지 않으면 영영 오지 않는다 —
+//      컴포지션 비교 첫 실행(2026-12-04)에서 없는 주소로 가는 링크의 미리 받기가 닫히지 않아 렌더 측정 18회가 모두 60초를 넘겼고, 요약은 그것을 「위반 0」으로 셌다.
 //      근거: Playwright page.goto 「'networkidle' - DISCOURAGED … rely on web assertions to assess readiness instead」(https://playwright.dev/docs/api/class-page#page-goto).
-//      준비는 openReady(데모 앱) · 앱 무관 몫은 load → 글꼴 → 스트림 경계 드러남 → 쪽 조용함(assembly-trial/measure.mjs settledInPage)
-//   ㉒ (옮기는 도중의 문서를 axe로 잼) axe는 tests/axe.mjs axeViolations 하나로만 — 그 밖(테스트 · 테스트 도구)에서 axe.run( · axe-core/axe.min.js를 부르면 빨강.
-//      axeViolations는 재기 전에 appQuiet(앱 요청 · 옮김이 600ms 조용할 때까지)를 기다려야 하고, guardPage가 trackApp을 걸어야 한다(빠지면 빨강).
-//      자동 제출 뒤 새로고침(router.refresh)이 머리를 다시 그리는 동안 Next 스트리밍 메타데이터의 <title>이 잠깐 빠진다 — 그 틈에 잰 axe가
-//      document-title로 빨강이었다(check:a11y 2026-11-28 · 12-03 → 03d6054에서 그 테스트 도구만 고침 · 컴포넌트 테스트 frame-3a 상태 success 게이트 a296a2a — 입구가 넷이라 셋이 남았던 꼴).
+//      준비는 openReady(데모 앱) · 앱과 무관한 부분은 load → 글꼴 → 스트림 경계 드러남 → 페이지 조용함(assembly-trial/measure.mjs settledInPage)
+//   ㉒ (옮기는 도중의 문서를 axe로 검사) axe는 tests/axe.mjs axeViolations 하나로만 — 그 밖(테스트 · 테스트 도구)에서 axe.run( · axe-core/axe.min.js를 쓰면 실패.
+//      axeViolations는 검사 전에 appQuiet(앱 요청 · 옮김이 600ms 조용할 때까지)를 기다려야 하고, guardPage가 trackApp을 걸어야 한다(빠지면 실패).
+//      자동 제출 뒤 새로고침(router.refresh)이 머리를 다시 그리는 동안 Next 스트리밍 메타데이터의 <title>이 잠깐 빠진다 — 그 틈에 검사한 axe가
+//      document-title로 실패였다(check:a11y 2026-11-28 · 12-03 → 03d6054에서 그 테스트 도구만 고침 · 컴포넌트 테스트 frame-3a 상태 success 게이트 a296a2a — 입구가 넷이라 셋이 남았던 패턴).
 //      근거: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#streaming-metadata
-//   ㉓ (iframe 안 — 바깥만 붙음) tests/lib.mjs revealedAndHydrated가 같은 출처 앱 iframe(src="/…" — 셸 템플릿 데모 /frame-demo) 안 문서도
-//      다 읽힘(readyState complete) · 붙음 · 드러냄까지 보아야 한다. 바깥 load는 iframe의 load만 기다리고 그 안 하이드레이션은 기다리지 않아,
-//      바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린 리눅스 웹킷에서 상단 바 링크가 0개로 읽혔다(스팀덱 admin-frame 10벌 중 2 · 2026-12-06).
-//      근거: Playwright — iframe은 그 안 내용을 다시 재며 기다린다(locator 자동 기다림 · web-first assertion)
-//   ㉔ (쪽 열기 직후 — ResizeObserver 전) tests/lib.mjs tools의 open과 openReady는 붙은 뒤 resizeSettled까지 기다린다. 컴포넌트가 observeSize로 잰 너비를
-//      상태에 넣어 다시 그리는 값(SplitPane aria-valuemin · max 등)은 첫 잼 뒤 React 일감에서 나와, 붙은 직후 한 번 읽으면 재기 전 기본값(0 · 100)을 읽는다
-//      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 꼴 6/6 빨강 2026-12-06).
+//   ㉓ (iframe 안 — 바깥만 하이드레이션) tests/lib.mjs revealedAndHydrated가 같은 출처 앱 iframe(src="/…" — 셸 템플릿 데모 /frame-demo) 안 문서도
+//      다 읽힘(readyState complete) · 하이드레이션 · 드러냄까지 보아야 한다. 바깥 load는 iframe의 load만 기다리고 그 안 하이드레이션은 기다리지 않아,
+//      바깥만 보고 iframe 안을 한 번 읽으면 부하 걸린 리눅스 웹킷에서 상단 바 링크가 0개로 읽혔다(스팀덱 admin-frame 10회 중 2 · 2026-12-06).
+//      근거: Playwright — iframe은 그 안 내용을 다시 검사하며 기다린다(locator 자동 기다림 · web-first assertion)
+//   ㉔ (페이지 열기 직후 — ResizeObserver 전) tests/lib.mjs tools의 open과 openReady는 하이드레이션 후 resizeSettled까지 기다린다. 컴포넌트가 observeSize로 측정한 너비를
+//      상태에 넣어 다시 그리는 값(SplitPane aria-valuemin · max 등)은 첫 측정 뒤 React 일감에서 나와, 하이드레이션 직후 한 번 읽으면 측정 전 기본값(0 · 100)을 읽는다
+//      (split-pane UC-94-09 「범위」 맥 webkit 57건 중 1 · 주입 LATE_RENDER=200 옛 패턴 6/6 실패 2026-12-06).
 //      그 기다림은 { moving: "skip" }(sizeSettledInPage가 제 몸에 도는 모션 — getAnimations · playState "running" — 이 있는 요소의 알림을 뺌)로 —
-//      모션까지 세면 처음 그림을 늦춰 재는 테스트(meter 차오름 60초)가 열기에서 30초 상한에 걸렸다(스팀덱 firefox · webkit · 맥 chromium 2026-12-06)
+//      모션까지 세면 처음 그림을 늦춰 측정하는 테스트(meter 차오름 60초)가 열기에서 30초 상한에 걸렸다(스팀덱 firefox · webkit · 맥 chromium 2026-12-06)
 //   ㉕ (그림 본 때끼리의 사이) tests/lib.mjs 밖 MutationObserver 콜백이 시각(performance.now · Date.now)을 그대로 줄에 쌓음(.push) —
 //      사이의 두 끝이 모두 「바뀐 그림이 붙은 때」라, 앱이 같은 처리기에서 상태와 타이머를 함께 걸면(CopyButton setResult("done") · setTimeout 1500)
 //      타이머는 첫 렌더보다 먼저 돈다. 부하로 첫 렌더가 늦으면 사이가 타이머보다 짧게 잡혔다(스팀덱 firefox copy-button 「사이 1479」 2026-12-06).
-//      앱 타이머의 앞 · 뒤는 쥔 시계(t.openHeld · t.tick — ⑨)로. 시작을 사건(누름 · 포인터)에서 찍고 콜백은 그 시작에서 뺀 값(performance.now() - t0)이나
-//      끝 하나(??=)만 적는 꼴은 괜찮다. 근거: Playwright Clock(https://playwright.dev/docs/clock)
-//   ㉖ (①의 이웃 — 들어오는 중의 색) 창 · 드로어 · 툴팁 · 메뉴 판을 보임만 기다린 뒤(waitFor() · waitForSelector(판 고르개)) 여섯 문장 안의 axe · axeViolations —
+//      앱 타이머의 앞 · 뒤는 쥔 시계(t.openHeld · t.tick — ⑨)로. 시작을 사건(클릭 · 포인터)에서 찍고 콜백은 그 시작에서 뺀 값(performance.now() - t0)이나
+//      끝 하나(??=)만 적는 패턴은 괜찮다. 근거: Playwright Clock(https://playwright.dev/docs/clock)
+//   ㉖ (①의 이웃 — 들어오는 중의 색) 다이얼로그 · 드로어 · 툴팁 · 메뉴 패널을 보임만 기다린 뒤(waitFor() · waitForSelector(패널 고르개)) 여섯 문장 안의 axe · axeViolations —
 //      사이에 기다리는 도구(settle · t.still · t.box …)나 쉼이 없으면. 들어오는 모션(투명도 · 63 툴팁 0.15초) 중에는 글과 바탕이 섞인 색으로 읽혀
-//      color-contrast가 빨강이 된다(admin-frame 「접힌 막대 사용자 버튼」 툴팁 #7a8072 / #f8faf7 3.87 — 부하 180벌 중 1 · 2026-12-07 결정 161 G2).
-//      근거: axe-core color-contrast는 그때 계산된 색(투명도 포함)을 잰다 — 모션이 끝난 뒤 재야 한다(Deque axe-core rule-descriptions color-contrast)
-//   ㉗ (처리 중에 다시 누름 — 첫 일의 창을 쥐지 않음) 「두 번(n번) 눌러도 한 번」을 재는 테스트가 첫 누름의 일(앱 타이머 · 서버 받기 · 모션)을
-//      테스트 쪽에서 쥐지 않고 둘째 누름이 실제 시간 안에 오기를 바라면, 부하(동시 4 · 누름 사이 300-1,000ms — tests/lib.mjs pressTwice 머리말)에서 둘째 누름이
-//      첫 일이 끝난 뒤에 와 컴포넌트가 맞게 다시 한다(frame-5a UC-5A-05 「한 번: 2 ≠ 1」 · data-table UC-39-08 둘째 누름이 닫힌 창 아래에 닿아 포커스 30초 멈춤 2026-12-10 ·
-//      주입 SLOWMO=1500 · DOUBLE_GAP=600 옛 꼴 빨강). 테스트 줄(「이름」: (t) => …)마다
-//      (가) t.dbl( · pressTwice( — (나) 같은 과녁을 이어서(사이에는 쉼 · 기다림만) 두 번 이상 누르고(click · tap · Enter · Space · 되풀이 안의 누름) 그 뒤 첫 t.eq가 1 · "1" —
-//      둘 다 그 줄에 쥔 표시(t.openHeld · clock.install · pauseAt · holdRsc · pressWhilePending · __kuiHold — 도움 함수 너머까지)가 없고, 그 문장(이나 감싼 문장)
-//      바로 위에 「// 시계무관: 이유」(결과가 누름 사이와 무관) · 「// 처리 중 보장: 이유」(타이머 없는 걸쇠) 주석이 없으면 빨강. 쪽 안 한 번(evaluate)의 누름은 세지 않는다.
-//      (다) countRsc의 .n을 고정 쉼(t.wait · waitForTimeout) 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(rsc.settled · pressWhilePending).
+//      color-contrast가 실패가 된다(admin-frame 「접힌 막대 사용자 버튼」 툴팁 #7a8072 / #f8faf7 3.87 — 부하 180회 중 1 · 2026-12-07 결정 161 G2).
+//      근거: axe-core color-contrast는 그때 계산된 색(투명도 포함)을 검사한다 — 모션이 끝난 뒤 검사해야 한다(Deque axe-core rule-descriptions color-contrast)
+//   ㉗ (처리 중에 다시 클릭 — 첫 일의 창을 쥐지 않음) 「두 번(n번) 눌러도 한 번」을 검사하는 테스트가 첫 클릭의 일(앱 타이머 · 서버 받기 · 모션)을
+//      테스트 쪽에서 쥐지 않고 둘째 클릭이 실제 시간 안에 오기를 바라면, 부하(동시 4 · 클릭 사이 300-1,000ms — tests/lib.mjs pressTwice 머리말)에서 둘째 클릭이
+//      첫 일이 끝난 뒤에 와 컴포넌트가 맞게 다시 한다(frame-5a UC-5A-05 「한 번: 2 ≠ 1」 · data-table UC-39-08 둘째 클릭이 닫힌 다이얼로그 아래에 닿아 포커스 30초 멈춤 2026-12-10 ·
+//      주입 SLOWMO=1500 · DOUBLE_GAP=600 옛 패턴 실패). 테스트 케이스(「이름」: (t) => …)마다
+//      (가) t.dbl( · pressTwice( — (나) 같은 과녁을 이어서(사이에는 쉼 · 기다림만) 두 번 이상 누르고(click · tap · Enter · Space · 되풀이 안의 클릭) 그 뒤 첫 t.eq가 1 · "1" —
+//      둘 다 그 테스트에 쥔 표시(t.openHeld · clock.install · pauseAt · holdRsc · pressWhilePending · __kuiHold — 도움 함수 너머까지)가 없고, 그 문장(이나 감싼 문장)
+//      바로 위에 「// 시계무관: 이유」(결과가 클릭 사이와 무관) · 「// 처리 중 보장: 이유」(타이머 없는 걸쇠) 주석이 없으면 실패. 페이지 안 한 번(evaluate)의 클릭은 세지 않는다.
+//      (다) countRsc의 .n을 고정 쉼(t.wait · waitForTimeout) 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 측정한다(rsc.settled · pressWhilePending).
 //      근거: Playwright Clock(https://playwright.dev/docs/clock — pauseAt 뒤에는 runFor · fastForward 전에 타이머가 돌지 않음) ·
 //      Playwright Route(https://playwright.dev/docs/api/class-route — 처리기가 기다린 뒤 route.continue()) · 판정 표 「시계무관: 이유」(tests/judgement.mjs)과 같은 표시
-//   ㉘ (날 시계 옮김 — 그림 앞 읽기) tests/lib.mjs 밖에서 .clock.runFor( · .clock.fastForward( · .clock.runAllTimers( · .clock.runToLast(를 부르면 빨강.
+//   ㉘ (직접 시계 옮김 — 그림 앞 읽기) tests/lib.mjs 밖에서 .clock.runFor( · .clock.fastForward( · .clock.runAllTimers( · .clock.runToLast(를 호출하면 실패.
 //      가짜 시계를 옮기면 타이머 콜백은 돌지만, 그 상태 바뀜을 React가 그리는 일감(MessageChannel)은 시계 밖이라 옮김이 돌아올 때 아직 그려지지 않았을 수 있다 —
-//      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 꼴 4/5 빨강 2026-12-10).
+//      옮긴 바로 뒤 한 번 읽으면 느린 엔진에서 앞 그림을 읽는다(스팀덱 Windows WebKit search-field 「0.3초 앞뒤」 +301에 「」 17/20 · 맥 LATE_RENDER=50 주입 옛 패턴 4/5 실패 2026-12-10).
 //      옮김은 t.tick · clockRun(tests/lib.mjs — runFor 뒤 다시 그림 끝까지)으로만. 근거: Playwright Clock(https://playwright.dev/docs/clock)
-//   ㉙ (⑲의 이웃 — 밀도 · 테마 바꾸고 바로 · 몇 ms 뒤 한 번 읽기) tests/lib.mjs 밖에서 data-density · data-kui-theme · data-radius를 날로 바꾸면 빨강
+//   ㉙ (⑲의 이웃 — 밀도 · 테마 바꾸고 바로 · 몇 ms 뒤 한 번 읽기) tests/lib.mjs 밖에서 data-density · data-kui-theme · data-radius를 직접 바꾸면 실패
 //      (dataset.density · kuiTheme · radius 대입 · setAttribute("data-…")). 밀도를 바꾸면 ResizeObserver(observeSize)가 건 React 다시 그림이 뒤에 와
-//      바꾼 직후 읽으면 옛 꼴을 읽는다(0.8.0 게이트 check:common screen-fail 「올리면 크기가 바뀜」 — roomy에서 쌓인 버튼 그룹 · 부하 32벌 중 12 ·
-//      주입 LATE_RENDER=200 옛 꼴 5/5 빨강 · 새 꼴 0/5 2026-12-12). 바꾸기는 setLook(page, look) — 크기 멈춤(resizeSettled) + 끝이 있는 모션 끝까지.
+//      바꾼 직후 읽으면 옛 형태를 읽는다(0.8.0 게이트 check:common screen-fail 「올리면 크기가 바뀜」 — roomy에서 쌓인 버튼 그룹 · 부하 32회 중 12 ·
+//      주입 LATE_RENDER=200 옛 패턴 5/5 실패 · 새 패턴 0/5 2026-12-12). 바꾸기는 setLook(page, look) — 크기 멈춤(resizeSettled) + 끝이 있는 모션 끝까지.
 //      같은 evaluate 안에서 계산된 색 · 글자 크기만 읽는 곳은 바로 위 3줄 안에 「// 크기 안 읽음: 이유」
-// 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 꼴의 시작 · 읽기로 셈한다(한 겹 넘게 따라감)
+// 같은 파일의 도움 함수(const 이름 = (…) => … · function 이름)는 몸을 보고 기다리는 도구 · 패턴의 시작 · 읽기로 본다(한 겹 넘게 따라감)
 // 환경: WAITS_ROOTS(쉼표 — 위반 주입 테스트용. 기본 tests) · LAUNCH_ROOTS(⑦이 볼 폴더 — 쉼표 · 하위 폴더는 보지 않음. 기본 scripts,scripts/lib)
 import {
   existsSync,
@@ -162,7 +162,7 @@ const shortCaps = (sf, file) => {
   })
   return out
 }
-/** ⑥의 단 하나 예외 — 붙음 도구가 사는 곳 */
+/** ⑥의 단 하나 예외 — 하이드레이션 도구가 사는 곳 */
 const LIB = path.resolve(import.meta.dirname, "../tests/lib.mjs")
 const walk = (dir) =>
   readdirSync(dir).flatMap((f) => {
@@ -183,7 +183,7 @@ const T_GUARDS = new Set([
 ])
 /** 이름(…) — overlay-lib의 기다리는 도구(같은 파일에 같은 이름이 있으면 그 몸을 본다) */
 const FREE_GUARDS = new Set(["settle", "shown", "openBy"])
-/** ①의 waitFor 받는 쪽 — 창 · 드로어 · 툴팁 · 메뉴 판 · 오버레이 */
+/** ①의 waitFor 받는 쪽 — 다이얼로그 · 드로어 · 툴팁 · 메뉴 패널 · 오버레이 */
 const OVERLAY =
   /dialog|dlg|drawer|sheet|tooltip|\bTIP\b|menu|\bMENU\b|popover|\bPOP\b|panel|\bPANEL\b/i
 const CLICKS = new Set(["click", "dblclick", "tap"])
@@ -212,7 +212,7 @@ const some = (node, pred) => {
 
 const bad = []
 let blocks = 0
-/** ㉗ 센 곳 — 빠르게 두 번 · 여러 번 누름 + 한 번 · 그 가운데 쥐거나 이유 표시로 통과한 곳 */
+/** ㉗ 센 곳 — 빠르게 두 번 · 여러 번 클릭 + 한 번 · 그 가운데 쥐거나 이유 표시로 통과한 곳 */
 const tally27 = { dbl: 0, repeat: 0, ok: 0 }
 /** ⑨ 파일마다 실제 시간 쉼 수 — t.wait(…) · ….waitForTimeout(…) */
 const sleeps = {}
@@ -263,7 +263,7 @@ for (const file of files) {
     return Boolean(free && FREE_GUARDS.has(free) && !helpers.has(free))
   }
   const hasGuard = through(isGuardCall)
-  /** 쪽 안 함수(evaluate · waitForFunction …) 안의 부름인가 */
+  /** 페이지 안 함수(evaluate · waitForFunction …) 안의 호출인가 */
   const inPage11 = (n) => {
     for (let q = n.parent; q; q = q.parent)
       if (
@@ -276,7 +276,7 @@ for (const file of files) {
         return true
     return false
   }
-  // ①에서는 판이 사라지기를 기다린 것(waitFor 「detached」 · 「hidden」 · gone)도 끊음 — 읽는 것은 다음 판이거나 판 밖
+  // ①에서는 패널이 사라지기를 기다린 것(waitFor 「detached」 · 「hidden」 · gone)도 끊음 — 읽는 것은 다음 패널이거나 패널 밖
   const isGoneWait = (n) => {
     if (!ts.isCallExpression(n)) return false
     const { free, prop } = nameOf(n)
@@ -296,7 +296,7 @@ for (const file of files) {
     )
   }
   const hasGuard1 = through((n) => isGuardCall(n) || isGoneWait(n))
-  // ① 시작 — 창 · 판을 waitFor()(보임)만
+  // ① 시작 — 다이얼로그 · 패널을 waitFor()(보임)만
   const isBareShow = (n) => {
     if (!ts.isCallExpression(n)) return false
     const { prop, on } = nameOf(n)
@@ -318,7 +318,7 @@ for (const file of files) {
     }
     return OVERLAY.test(on.getText(sf))
   }
-  // 도움 함수의 몸에 보임 기다림이 있고 기다리는 도구가 없으면 그 도움 함수 부름도 ①의 시작
+  // 도움 함수의 몸에 보임 기다림이 있고 기다리는 도구가 없으면 그 도움 함수 호출도 ①의 시작
   const showsBare = (node) =>
     some(node, (n) => {
       if (isBareShow(n)) return true
@@ -336,7 +336,7 @@ for (const file of files) {
       (prop === "rect" && on && ts.isIdentifier(on) && on.text === "t")
     )
   })
-  // ㉖ 시작 — ①의 보임 기다림 + waitForSelector(판 고르개 · 보임)
+  // ㉖ 시작 — ①의 보임 기다림 + waitForSelector(패널 고르개 · 보임)
   const isShowSelector26 = (n) => {
     if (!ts.isCallExpression(n)) return false
     if (nameOf(n).prop !== "waitForSelector") return false
@@ -378,12 +378,12 @@ for (const file of files) {
       isGoneWait(n) ||
       (ts.isCallExpression(n) &&
         /^(wait|waitForTimeout)$/.test(nameOf(n).prop ?? "")) ||
-      // 쪽 안에서 모션이 끝나기를 기다림(getAnimations를 읽는 waitForFunction — 파일의 도움 함수 still 등)
+      // 페이지 안에서 모션이 끝나기를 기다림(getAnimations를 읽는 waitForFunction — 파일의 도움 함수 still 등)
       (ts.isCallExpression(n) &&
         nameOf(n).prop === "waitForFunction" &&
         /getAnimations/.test(n.getText(sf)))
   )
-  // ⑪ 시작 — 쪽 밖에서 부른 .focus() · keyboard.press("…Tab…")
+  // ⑪ 시작 — 페이지 밖에서 호출한 .focus() · keyboard.press("…Tab…")
   const focuses11 = through((n) => {
     if (!ts.isCallExpression(n) || inPage11(n)) return false
     const { prop } = nameOf(n)
@@ -418,7 +418,7 @@ for (const file of files) {
     )
   const sets2 = through(isSet2)
   const reads2 = through(isRead2)
-  /** 그 문장에서 pred가 걸린 요소 — 쪽 안 함수를 넘긴 X.evaluate의 X 글. 도움 함수 너머 · evaluate 밖이면 "?"(모름 — 같은 요소로 셈) */
+  /** 그 문장에서 pred가 걸린 요소 — 페이지 안 함수를 전달한 X.evaluate의 X 글. 도움 함수 너머 · evaluate 밖이면 "?"(모름 — 같은 요소로 봄) */
   const receivers = (stmt, pred, deep) => {
     const out = new Set()
     each(stmt, (n) => {
@@ -438,13 +438,13 @@ for (const file of files) {
     })
     return out
   }
-  /** ②는 같은 요소일 때만 — 한 칸에 넣고 다른 칸을 읽는 것(옆 칸은 그대로)은 세지 않는다 */
+  /** ②는 같은 요소일 때만 — 한 필드에 넣고 다른 필드를 읽는 것(옆 필드는 그대로)은 세지 않는다 */
   const sameEl2 = (s, x) => {
     const a = receivers(s, isSet2, sets2)
     const b = receivers(x, isRead2, reads2)
     return [...b].some((r) => r === "?" || a.has(r) || a.has("?"))
   }
-  // ④ 시작 — window.scrollTo(…) · scrollTo(…)(쪽 안 함수) — t.scrolledTo는 아님
+  // ④ 시작 — window.scrollTo(…) · scrollTo(…)(페이지 안 함수) — t.scrolledTo는 아님
   const scrolls4 = through((n) => {
     if (!ts.isCallExpression(n)) return false
     const { free, prop, on } = nameOf(n)
@@ -453,7 +453,7 @@ for (const file of files) {
       prop === "scrollTo" && on && ts.isIdentifier(on) && on.text === "window"
     )
   })
-  // 쪽 안에서 도는 함수(evaluate · waitForFunction · addInitScript에 넘긴 것) 안의 el.click()은 좌표로 누르지 않아 세지 않는다
+  // 페이지 안에서 도는 함수(evaluate · waitForFunction · addInitScript에 전달한 것) 안의 el.click()은 좌표로 누르지 않아 세지 않는다
   const inPage = (n) => {
     for (let p = n.parent; p; p = p.parent)
       if (
@@ -517,7 +517,7 @@ for (const file of files) {
       )
   })
 
-  // ⑤ 토큰 수 — --kui-k를 재는 테스트가 밀도마다의 값을 수로 적음(W2 판정 9로 촘촘 8 → 12가 되며 한꺼번에 어긋난 꼴).
+  // ⑤ 토큰 수 — --kui-k를 검사하는 테스트가 밀도마다의 값을 수로 적음(W2 판정 9로 촘촘 8 → 12가 되며 한꺼번에 어긋난 패턴).
   //   값은 tests/lib.mjs의 K(토큰 원본 components/tokens/source.mjs에서)로 — 근거: 디자인 토큰은 값의 단일 출처(Fowler 「Design Token-Based UI Architecture」)
   //   (a) 이름에 「--k」가 있는 테스트(「이름」: 함수)의 몸에 K가 없음 (b) 설명 글에 「--k」가 있는 t.eq · t.near에 수 · 「Npx」 글이 있음
   const isK = (n) =>
@@ -559,7 +559,7 @@ for (const file of files) {
       )
   })
 
-  // ⑥ 붙음 판정 글 — tests/lib.mjs만
+  // ⑥ 하이드레이션 판정 글 — tests/lib.mjs만
   if (path.resolve(file) !== LIB)
     each(sf, (n) => {
       if (
@@ -595,7 +595,7 @@ for (const file of files) {
 
   // ① ② ④ — 같은 블록의 문장 차례
   each(sf, (n) => {
-    // 함수 몸 · 반복 · 갈래의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
+    // 함수 몸 · 반복 · 분기의 블록만(파일 맨 위는 정의의 차례라 보지 않는다)
     const list = ts.isBlock(n) ? n.statements : null
     if (!list) return
     blocks++
@@ -615,7 +615,7 @@ for (const file of files) {
             `${file}:${line(x)} ① 창 · 판을 보임만 기다리고(${line(s)}줄) 자리를 읽음 — 들어오는 중의 값(t.box · settle로 다 들어온 뒤에)`
           )
       }
-      // ㉖ 판을 보임만 기다리고 axe — 들어오는 모션 중의 섞인 색으로 대비를 잼
+      // ㉖ 패널을 보임만 기다리고 axe — 들어오는 모션 중의 섞인 색으로 대비를 검사함
       if (shows26(s) && !hasGuard26(s)) {
         const x = after(6, axes26, hasGuard26)
         if (x)
@@ -623,7 +623,7 @@ for (const file of files) {
             `${file}:${line(x)} ㉖ 창 · 판 · 툴팁을 보임만 기다리고(${line(s)}줄) axe로 잼 — 들어오는 모션(투명도) 중의 섞인 색으로 대비를 잼(settle · t.still로 다 들어온 뒤에)`
           )
       }
-      // ⑪ 포커스를 옮기고(.focus() · Tab) 바로 자리를 읽음 — 포커스가 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 템플릿에 한다
+      // ⑪ 포커스를 옮기고(.focus() · Tab) 바로 위치를 읽음 — 포커스가 건 스크롤을 웹킷 · 파이어폭스는 다음 그림 템플릿에 한다
       if (focuses11(s) && !hasGuard(s)) {
         const x = after(6, reads1, hasGuard)
         if (x)
@@ -648,9 +648,9 @@ for (const file of files) {
     })
   })
 
-  // ㉗ 처리 중에 다시 누름 — 첫 일의 창을 테스트가 쥐지 않음(헤더 ㉗)
+  // ㉗ 처리 중에 다시 클릭 — 첫 일의 창을 테스트가 쥐지 않음(헤더 ㉗)
   if (path.resolve(file) !== LIB) {
-    // 테스트 줄 — 「이름」: (t) => … · Object.assign((t) => …, …) · openAxe((t) => …)
+    // 테스트 케이스 — 「이름」: (t) => … · Object.assign((t) => …, …) · openAxe((t) => …)
     const testFns = []
     each(sf, (n) => {
       if (!ts.isPropertyAssignment(n) || !n.initializer) return
@@ -697,10 +697,10 @@ for (const file of files) {
       a &&
       (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) &&
       /^(Enter|Space| )$/.test(a.text)
-    /** 문장 안의 누름 — [과녁 글] (쪽 안 함수의 누름 · 마우스 좌표 누름은 빼고) */
+    /** 문장 안의 클릭 — [과녁 글] (페이지 안 함수의 클릭 · 마우스 좌표 클릭은 빼고) */
     const presses27 = (stmt) => {
       const out = []
-      // 안쪽 블록(갈래 · 되풀이의 { }) · 안쪽 함수는 따로 본다 — 그 문장 자체의 누름만
+      // 안쪽 블록(분기 · 되풀이의 { }) · 안쪽 함수는 따로 본다 — 그 문장 자체의 클릭만
       const walk = (n, fn) => {
         fn(n)
         ts.forEachChild(n, (c) => {
@@ -726,7 +726,7 @@ for (const file of files) {
       })
       return out
     }
-    /** 누름 사이에 끼어도 이어진 누름으로 보는 문장 — 쉼 · 기다림(단언 · 포커스 옮김이 끼면 따로 누른 것) */
+    /** 클릭 사이에 끼어도 이어진 클릭으로 보는 문장 — 쉼 · 기다림(단언 · 포커스 옮김이 끼면 따로 누른 것) */
     const filler27 = (stmt) => {
       const e = ts.isExpressionStatement(stmt) ? stmt.expression : null
       const call =
@@ -757,10 +757,10 @@ for (const file of files) {
       const held = holds27(body)
       each(body, (blk) => {
         if (!ts.isBlock(blk)) return
-        // 이 블록이 다른 테스트 줄의 몸이면 그 줄이 본다
+        // 이 블록이 다른 테스트의 몸이면 그 테스트가 본다
         if (blk !== body && testFns.includes(blk.parent)) return
         const st = [...blk.statements]
-        /** 앞 이어진 누름이 끝난 자리 — 그 안의 문장은 다시 세지 않는다 */
+        /** 앞 이어진 클릭이 끝난 위치 — 그 안의 문장은 다시 세지 않는다 */
         let runEnd = -1
         st.forEach((s, i) => {
           const ps = presses27(s)
@@ -778,9 +778,9 @@ for (const file of files) {
             return
           }
           if (i <= runEnd) return
-          // (나) 같은 과녁을 두 번 이상 누른 뒤 「한 번」을 단언 — 이 문장부터 이어진 누름(사이에는 쉼 · 기다림만)
+          // (나) 같은 과녁을 두 번 이상 누른 뒤 「한 번」을 단언 — 이 문장부터 이어진 클릭(사이에는 쉼 · 기다림만)
           const seen = new Map()
-          // 되풀이 안의 누름은 두 번으로 센다
+          // 되풀이 안의 클릭은 두 번으로 센다
           const isLoop = (x) =>
             ts.isForStatement(x) ||
             ts.isForOfStatement(x) ||
@@ -804,7 +804,7 @@ for (const file of files) {
           }
           runEnd = last
           if (![...seen.values()].some((v) => v >= 2)) return
-          // 이어진 누름 뒤 첫 t.eq(다음 누름 전 · 열 문장 안)가 「한 번」을 단언하는가
+          // 이어진 클릭 뒤 첫 t.eq(다음 클릭 전 · 열 문장 안)가 「한 번」을 단언하는가
           const isEq = (x) =>
             some(x, (n) => ts.isCallExpression(n) && nameOf(n).prop === "eq")
           const firstEq = st
@@ -820,7 +820,7 @@ for (const file of files) {
         })
       })
     }
-    // (다) countRsc의 n을 고정 쉼 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 잰다(countRsc settled · pressWhilePending)
+    // (다) countRsc의 n을 고정 쉼 뒤 세 문장 안에 읽음 — 받기가 끝난 때가 아니라 쉼이 끝난 때를 측정한다(countRsc settled · pressWhilePending)
     const counters = new Set()
     each(sf, (n) => {
       if (
@@ -914,8 +914,8 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
     })
     if (!launch) continue
     launchers++
-    // ⑩ 수정키 · 가운데 누름의 새 탭을 여는(그런 테스트를 도는) 테스트 도구는 launchOpts(엔진)로 띄운다
-    // 코드 안의 것만 — 수정키 속성(modifiers) · 가운데 누름(button: "middle") · tests/parts · tests/judgement.mjs를 부르는 글(주석은 보지 않음)
+    // ⑩ 수정키 · 가운데 클릭의 새 탭을 여는(그런 테스트를 도는) 테스트 도구는 launchOpts(엔진)로 띄운다
+    // 코드 안의 것만 — 수정키 속성(modifiers) · 가운데 클릭(button: "middle") · tests/parts · tests/judgement.mjs를 호출하는 글(주석은 보지 않음)
     const opensTabs = some(
       sf,
       (n) =>
@@ -952,15 +952,15 @@ for (const dir of LAUNCH_ROOTS.filter(existsSync)) {
   }
 }
 
-// ⑫ 들어옴 모션(차트 useEnter — 보이면 IntersectionObserver가 늦게 거는 transform 모션)을 재는 테스트는 t.entered로 — 차트 그림(.kui-chart-)을
-//    잡는 테스트 파일(.kui-chart-slice · bar · spin · grow · data-slot bars · area-chart)에서 scrollIntoViewIfNeeded를 바로 부르지 않고, 자리 읽기 · 포인터(boundingBox · t.rect · t.box · mouse.move)가 있으면 t.entered가 있다.
+// ⑫ 들어옴 모션(차트 useEnter — 보이면 IntersectionObserver가 늦게 거는 transform 모션)을 검사하는 테스트는 t.entered로 — 차트 그림(.kui-chart-)을
+//    잡는 테스트 파일(.kui-chart-slice · bar · spin · grow · data-slot bars · area-chart)에서 scrollIntoViewIfNeeded를 바로 호출하지 않고, 위치 읽기 · 포인터(boundingBox · t.rect · t.box · mouse.move)가 있으면 t.entered가 있다.
 //    스크롤 직후 「도는 모션 없음」은 알림 전이라 참이 되고, 그다음 읽기가 들어오는 중의 조각을 읽었다(chart-area-donut UC-98-05 firefox
-//    부하 · LATE_IO 60에서 4번에 2번 빨강 2026-12-02). 근거: IntersectionObserver 알림은 그림 갱신 단계에서 재고 일감으로 늦게 온다
+//    부하 · LATE_IO 60에서 4번에 2번 실패 2026-12-02). 근거: IntersectionObserver 알림은 그림 갱신 단계에서 측정하고 일감으로 늦게 온다
 //    (W3C IntersectionObserver 「queue an intersection observer task」 · https://bugzilla.mozilla.org/show_bug.cgi?id=1608931)
 let enterFiles = 0
 for (const file of files) {
   const src = readFileSync(file, "utf8")
-  // useEnter가 걸린 그림(Bars · AreaChart · DonutChart — components/chart)의 자리 · 조각을 잡는 파일만(RadarChart는 들어옴 모션 없음)
+  // useEnter가 걸린 그림(Bars · AreaChart · DonutChart — components/chart)의 위치 · 조각을 잡는 파일만(RadarChart는 들어옴 모션 없음)
   if (
     !/kui-chart-(slice|bar|spin|grow)\b|data-slot=\\?"(bars|area-chart)/.test(
       src
@@ -979,7 +979,7 @@ for (const file of files) {
       bad.push(
         `${rel}:${i + 1} ⑫ 차트 테스트가 scrollIntoViewIfNeeded를 바로 부름 — 들어옴 모션(IntersectionObserver)이 아직 시작 전이다(t.entered로)`
       )
-    // 차트 그림(조각 · 막대 · 그림 층 · svg)의 자리 읽기 · 포인터 — 그 줄이나 앞 세 줄에 그림 고르개
+    // 차트 그림(조각 · 막대 · 그림 레이어 · svg)의 위치 읽기 · 포인터 — 그 줄이나 앞 세 줄에 그림 고르개
     if (
       /boundingBox\(|t\.rect\(|t\.box\(|mouse\.move\(/.test(l) &&
       ls.slice(Math.max(0, i - 3), i + 1).some((x) => content.test(x))
@@ -992,9 +992,9 @@ for (const file of files) {
     )
 }
 
-// ⑬ 심기만 한 시계 — tests/lib.mjs 밖에서 page.clock.install(…)을 부른 함수에 그 뒤의 page.clock.pauseAt(…)이 없으면 빨강.
+// ⑬ 심기만 한 시계 — tests/lib.mjs 밖에서 page.clock.install(…)을 호출한 함수에 그 뒤의 page.clock.pauseAt(…)이 없으면 실패.
 //    심은 시계는 멈추기 전까지 실제 시간을 따라 흘러 타이머가 제때 돈다 — 「데모의 0.3초를 테스트가 옮긴다」고 적은 테스트도
-//    부하에서 누름 사이에 0.3초가 지나 앞 되돌림이 돌았다(switch UC-34-04 「빠르게 두 번」 firefox 부하 1번 · SLOWMO 400 주입 옛 꼴 15/15 빨강
+//    부하에서 클릭 사이에 0.3초가 지나 앞 되돌림이 돌았다(switch UC-34-04 「빠르게 두 번」 firefox 부하 1번 · SLOWMO 400 주입 옛 패턴 15/15 실패
 //    2026-12-02). 쥔 시계는 t.openHeld(열고 pauseAt) — 시각을 정해야 하면 install 뒤 같은 함수에서 pauseAt.
 //    근거: Playwright Clock 「pauseAt — Once this method is called, no timers are fired unless runFor, fastForward, pauseAt or resume is called」 ·
 //    「resume — time resumes flowing, timers are fired as usual」(https://playwright.dev/docs/api/class-clock · https://playwright.dev/docs/clock)
@@ -1032,7 +1032,7 @@ for (const file of files) {
   })
 }
 
-// ㉘ 날 시계 옮김 — tests/lib.mjs 밖의 .clock.runFor( · fastForward( · runAllTimers( · runToLast((헤더 ㉘)
+// ㉘ 직접 시계 옮김 — tests/lib.mjs 밖의 .clock.runFor( · fastForward( · runAllTimers( · runToLast((헤더 ㉘)
 let rawClockRuns = 0
 for (const file of files) {
   if (path.resolve(file) === LIB) continue
@@ -1047,10 +1047,10 @@ for (const file of files) {
   })
 }
 
-// ⑭ 날 치기 — tests/lib.mjs 밖에서 .keyboard.type( · .pressSequentially(를 부르면 빨강. 치기는 t.type · typeInto로만 —
+// ⑭ 직접 치기 — tests/lib.mjs 밖에서 .keyboard.type( · .pressSequentially(를 호출하면 실패. 치기는 t.type · typeInto로만 —
 //    둘은 치기 전에 focusSettled(브라우저 안에서 setTimeout 0 → rAF → rAF)를 기다려, 앱이 미룬 포커스 이동(focusFirstError · refocus ·
 //    Alert · segment-field)이 치는 도중에 끼어들지 않게 한다. 키는 그때 포커스 있는 요소로 간다 — 치기 전에 포커스가 자리 잡아야 한다
-//    (Playwright 입력 안내 · toBeFocused). 옛 꼴: 판정 표 stats-toolbar/시1 부하 1번 · 포커스 0-120ms 늦춤 주입 20번에 2번 빨강(2026-12-03)
+//    (Playwright 입력 안내 · toBeFocused). 옛 패턴: 판정 표 stats-toolbar/시1 부하 1번 · 포커스 0-120ms 늦춤 주입 20번에 2번 실패(2026-12-03)
 for (const file of files) {
   const src = readFileSync(file, "utf8")
   const rel = relPath(process.cwd(), file)
@@ -1064,7 +1064,7 @@ for (const file of files) {
     )
   })
 }
-// ⑮ 닫기 경로의 떠남 경고 — runBeforeUnload를 쓰면 빨강(헤더 ⑮)
+// ⑮ 닫기 경로의 떠남 경고 — runBeforeUnload를 쓰면 실패(헤더 ⑮)
 for (const file of files) {
   const rel = relPath(process.cwd(), file)
   readFileSync(file, "utf8")
@@ -1077,7 +1077,7 @@ for (const file of files) {
       )
     })
 }
-// ⑯ 날 두 번 누름 — tests/lib.mjs 밖의 .dblclick(를 쓰면 빨강(헤더 ⑯)
+// ⑯ 직접 두 번 클릭 — tests/lib.mjs 밖의 .dblclick(를 쓰면 실패(헤더 ⑯)
 for (const file of files) {
   if (path.resolve(file) === LIB) continue
   const rel = relPath(process.cwd(), file)
@@ -1090,7 +1090,7 @@ for (const file of files) {
       )
     })
 }
-// ⑰ 날 쪽 열기 — goto 뒤 붙기 기다림 · 「하이드레이션 전」 주석 없으면 빨강(헤더 ⑰)
+// ⑰ 직접 페이지 열기 — goto 뒤 하이드레이션 기다림 · 「하이드레이션 전」 주석 없으면 실패(헤더 ⑰)
 const HYD_WAIT = /\b(openReady|hydratedPage|hydratedEl|hydrated)\(/
 const gotoFiles = [
   ...files,
@@ -1127,7 +1127,7 @@ for (const file of gotoFiles) {
     )
   })
 }
-// ⑱ 붙기 기다림이 드러냄까지 — 도우미의 몸 · 날 붙은 표시 기다림(헤더 ⑱)
+// ⑱ 하이드레이션 기다림이 드러냄까지 — 도우미의 몸 · 직접 하이드레이션 표시 기다림(헤더 ⑱)
 {
   const lib = readFileSync(LIB, "utf8")
   const hp =
@@ -1147,7 +1147,7 @@ for (const file of gotoFiles) {
     bad.push(
       `${relPath(process.cwd(), LIB)} ⑱ revealedAndHydrated가 붙은 표시 · 「$?」 · 「$~」 경계를 모두 보지 않는다`
     )
-  // ㉔ 쪽 열기(tools open · openReady)는 붙은 뒤 크기 멈춤까지(헤더 ㉔)
+  // ㉔ 페이지 열기(tools open · openReady)는 하이드레이션 후 크기 멈춤까지(헤더 ㉔)
   const openBody =
     lib.match(/const open = async \(query = \{\}\) => \{[\s\S]*?\n  \}/)?.[0] ??
     ""
@@ -1209,7 +1209,7 @@ for (const file of gotoFiles) {
     )
   })
 }
-// ㉑ 네트워크 조용함으로 준비 판정 — 「// networkidle: 이유」 없으면 빨강(헤더 ㉑)
+// ㉑ 네트워크 조용함으로 준비 판정 — 「// networkidle: 이유」 없으면 실패(헤더 ㉑)
 let idleWaits = 0
 for (const file of gotoFiles) {
   const rel = relPath(process.cwd(), file)
@@ -1227,7 +1227,7 @@ for (const file of gotoFiles) {
     )
   })
 }
-// ㉒ axe의 하나뿐인 입구 — tests/axe.mjs axeViolations(재기 전 appQuiet) · guardPage가 trackApp(헤더 ㉒)
+// ㉒ axe의 하나뿐인 입구 — tests/axe.mjs axeViolations(검사 전 appQuiet) · guardPage가 trackApp(헤더 ㉒)
 const AXE_ENTRY = path.resolve(
   import.meta.dirname,
   process.env.AXE_ENTRY ?? "../tests/axe.mjs"
@@ -1238,7 +1238,7 @@ for (const file of gotoFiles) {
   const rel = relPath(process.cwd(), file)
   const src = readFileSync(file, "utf8")
   if (/\baxeViolations\(|\baxe\(|\bopenAxe\(/.test(src)) axeCallers++
-  // 줄을 나눈 꼴(window.axe↵.run()도 — 주석 줄을 지운 글 전체에서
+  // 줄을 나눈 형태(window.axe↵.run()도 — 주석 줄을 지운 글 전체에서
   const code = src
     .split("\n")
     .map((l) => (/^\s*(\/\/|\*)/.test(l) ? "" : l))
@@ -1271,7 +1271,7 @@ for (const file of gotoFiles) {
       `${relPath(process.cwd(), LIB)} ㉒ guardPage가 trackApp을 걸지 않는다 — 쪽을 연 뒤의 새로고침을 appQuiet가 모른다`
     )
 }
-// ⑲ · ⑳ 테스트 쪽 래퍼 — 너비 바꾼 뒤 크기 멈춤 · 헛 waitForURL(헤더 ⑲ · ⑳)
+// ⑲ · ⑳ 테스트 페이지 래퍼 — 너비 바꾼 뒤 크기 멈춤 · 헛 waitForURL(헤더 ⑲ · ⑳)
 {
   const lib = readFileSync(LIB, "utf8")
   const rel = relPath(process.cwd(), LIB)

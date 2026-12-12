@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const NAV: Record<string, Usage> = {
   "text-link": {
-    when: "글 안이나 패널 · 표 · 알림 안에서 다른 곳으로 가는 글",
+    when: "글 안이나 패널 · 표 · 얼럿 안에서 다른 곳으로 가는 글",
     avoid: "일을 시키면 Button · 버튼 모양 링크는 ButtonLink",
     props: [
       { name: "href", of: "TextLink", note: "갈 주소(안쪽은 앱의 이동)" },
@@ -32,23 +32,23 @@ export const NAV: Record<string, Usage> = {
       {
         name: "items",
         of: "Breadcrumb",
-        note: "{ label, href? } — 첫 칸 「홈」 · 마지막은 href 없이",
+        note: "{ label, href? } — 첫 항목 「홈」 · 마지막은 href 없이",
       },
       { name: "placement", of: "Breadcrumb", note: "page · bar" },
       {
         name: "lastMax",
         of: "Breadcrumb",
-        note: "마지막 칸 최대 글자 — 넘치면 말줄임",
+        note: "마지막 항목 최대 글자 — 넘치면 말줄임",
       },
       {
         name: "label",
         of: "SetCrumb",
-        note: "화면이 상단 바(bar) 마지막 칸 글을 알릴 때",
+        note: "화면이 상단 바(bar) 마지막 항목 글을 알릴 때",
       },
       {
         name: "parentHref",
         of: "SetCrumb",
-        note: "바로 위 칸(상위 화면) 주소 — 온 목록의 조건을 복원할 때",
+        note: "바로 위 항목(상위 화면) 주소 — 온 목록의 조건을 복원할 때",
       },
     ],
     code: `import { Breadcrumb } from "kriedombu-ui"
@@ -56,7 +56,7 @@ export const NAV: Record<string, Usage> = {
 <Breadcrumb items={[{ label: "홈", href: "/" }, { label: "주문", href: "/orders" }, { label: "주문 상세" }]} />`,
   },
   tabs: {
-    when: "같은 자리의 내용을 바꿔 보일 때",
+    when: "같은 위치의 내용을 바꿔 보일 때",
     avoid:
       "주소가 다른 화면으로 가면 StatusTabs · 상품 상세 아래 내용은 Disclosure · 값 선택은 SegmentedControl",
     props: [
@@ -94,7 +94,7 @@ export const NAV: Record<string, Usage> = {
 <AnchorNav label="상품 정보 바로가기" items={[{ id: "spec", label: "규격" }, { id: "ship", label: "배송" }]} />`,
   },
   stepper: {
-    when: "여러 화면에 나뉜 일의 순서와 지금 자리",
+    when: "여러 화면에 나뉜 일의 순서와 현재 위치",
     avoid:
       "이미 일어난 일의 기록은 Timeline · 오래 걸리는 일의 진행은 ProgressBar",
     props: [
@@ -113,7 +113,7 @@ export const NAV: Record<string, Usage> = {
   "top-nav": {
     when: "sticky 헤더와 그 안의 가로 메뉴 · 드로어 메뉴 · 수가 붙은 아이콘 링크(로고 · 메뉴 항목은 앱)",
     avoid:
-      "어드민 왼쪽 막대는 SideNav · 드로어 안 줄은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
+      "어드민 왼쪽 사이드바는 SideNav · 드로어 안 항목은 점 표기(NavDrawer.Row) 대신 이름 NavDrawerRow로(서버 컴포넌트에서도 됨)",
     props: [
       {
         name: "shrinkAt",
@@ -131,7 +131,7 @@ export const NAV: Record<string, Usage> = {
 </StickyHeader>`,
   },
   "side-nav": {
-    when: "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+    when: "어드민 왼쪽 사이드바 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
     avoid:
       "웹 헤더 메뉴는 NavLinks · NavDrawer · 점 표기(SideNav.Root)는 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
     props: [
@@ -146,7 +146,7 @@ export const NAV: Record<string, Usage> = {
         note: "접힘(제어됨 — 앱이 쿠키에 저장)",
       },
       { name: "current", of: "SideNav", note: "지금 위치 주소" },
-      { name: "brand", of: "SideNav", note: "로고 줄 이름" },
+      { name: "brand", of: "SideNav", note: "로고 행 이름" },
     ],
     code: `import { Home } from "lucide-react"
 import { SideNav, SideNavRoot, SideNavTrigger, type SideNavGroup } from "kriedombu-ui"
@@ -158,7 +158,7 @@ const groups: SideNavGroup[] = [{ items: [{ href: "/", label: "대시보드", ic
 </SideNavRoot>`,
   },
   footer: {
-    when: "푸터의 자리와 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
+    when: "푸터의 슬롯과 랜드마크(문구 · 사업자 정보 · 링크는 앱)",
     avoid: "본문 안의 링크 줄은 TextLink 목록",
     props: [
       { name: "children", of: "Footer", note: "왼쪽 영역(상호 · 사업자 정보)" },

@@ -1,6 +1,6 @@
 "use client"
 
-// 칸의 라벨 줄과 아래 글(명세 20의 0-1 · 0-2 · 0-4) — 글 칸 · 선택 칸 · 묶음이 함께 쓴다
+// 필드의 라벨 줄과 아래 글(명세 20의 0-1 · 0-2 · 0-4) — 텍스트 필드 · 선택 필드 · 그룹이 함께 쓴다
 import { Description, FieldError, Label } from "@heroui/react"
 import { createContext, useContext, type ReactNode } from "react"
 
@@ -13,10 +13,10 @@ const MarkContext = createContext<RequiredMark>("asterisk")
 export const RequiredMarkProvider = MarkContext.Provider
 export const useRequiredMark = () => useContext(MarkContext)
 
-/** 칸 너비 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 칸 사이 틈(--kui-k)을 넣고 셈해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
+/** 필드 너비 — 부모의 1/1 · 1/2 · 1/4(명세 20 0-1 — W2 판정 5-1). 필드 사이 틈(--kui-k)을 넣고 계산해 1/2 둘 · 1/4 넷이 한 줄에 맞는다 */
 export type FieldWidth = "full" | "half" | "quarter"
 export type FieldWidthProps = {
-  /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 너비 기준. 부모가 400 아래면 1/1. 폼 칸 묶음(FormFrame · FormSection · EditableSection 칸 자리) 안에서는 이어진 칸이 한 줄에 나란히 */
+  /** full 1/1(기본) · half 1/2 · quarter 1/4 — 부모 안쪽 너비 기준. 부모가 400 아래면 1/1. 폼 필드 그룹(FormFrame · FormSection · EditableSection 필드 슬롯) 안에서는 이어진 필드가 한 줄에 나란히 */
   width?: FieldWidth
 }
 
@@ -66,8 +66,8 @@ export const fieldState = (p: FieldCommonProps) => {
   }
 }
 
-/** 라벨 뒤에 읽기만 하는 글 — 버튼 · 묶음 역할처럼 aria-required · aria-readonly를 못 쓰거나 스크린 리더가 말하지 않는 자리.
- *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 묶음 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다(결정 184) */
+/** 라벨 뒤에 읽기만 하는 글 — 버튼 · 그룹 역할처럼 aria-required · aria-readonly를 못 쓰거나 스크린 리더가 말하지 않는 자리.
+ *  NVDA는 편집창 · 체크박스 · 스위치 밖 역할(라디오 그룹 · 날짜 · 시각 조각 · 버튼)의 읽기 전용을 말하지 않는다(결정 184) */
 export function SaidLabel({
   children,
   said,
@@ -83,7 +83,7 @@ export function SaidLabel({
   )
 }
 
-/** 라벨 없이 aria-label만 준 칸 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
+/** 라벨 없이 aria-label만 준 필드 — SaidLabel과 같은 말을 이름 끝에(결정 184 · 05 정-18) */
 export const saidName = (aria: unknown, said?: string | false | null) =>
   aria && said ? { "aria-label": `${String(aria)} ${said}` } : {}
 
@@ -104,7 +104,7 @@ export function FieldLabel({
   isHidden?: boolean
   /** 이름 뒤에 읽기만 하는 글(SaidLabel) — 읽기 전용 · 필수 · 오류를 스크린 리더가 말하지 않는 역할 */
   said?: string | false | null
-  /** 컨텍스트가 잇지 않는 칸(인증번호) */
+  /** 컨텍스트가 잇지 않는 필드(인증번호) */
   htmlFor?: string
   id?: string
 }) {
@@ -128,8 +128,8 @@ export function FieldLabel({
   )
 }
 
-/** 아래 글 한 자리 — 오류 → 주의 → 도움말. 오른쪽에 글자 수.
- *  id를 주면 그 id의 글로 그린다(칸이 aria-describedby에 직접 잇는 꼴 — react-aria는 글이 나중에 생기면 설명에 잇지 않는다).
+/** 아래 글 한 위치 — 오류 → 주의 → 도움말. 오른쪽에 글자 수.
+ *  id를 주면 그 id의 글로 그린다(필드가 aria-describedby에 직접 잇는 패턴 — react-aria는 글이 나중에 생기면 설명에 잇지 않는다).
  *  id가 없으면 HeroUI의 Description · FieldError(컨텍스트가 잇는다) */
 export function FieldNote({
   id,
@@ -147,9 +147,9 @@ export function FieldNote({
 > & {
   id?: string
   count?: ReactNode
-  /** 자리만 지킨다(글자 수 넘침 — 도움말을 감추되 높이는 그대로) */
+  /** 자리만 지킨다(글자 수 넘침 — 도움말을 숨기되 높이는 그대로) */
   isHidden?: boolean
-  /** 칸 안 글자와 시작을 맞춘다 — 체크 · 라디오 · 파일 버튼은 false */
+  /** 필드 안 글자와 시작을 맞춘다 — 체크 · 라디오 · 파일 버튼은 false */
   inset?: boolean
 }) {
   const kind = errorMessage
@@ -189,7 +189,7 @@ export function FieldNote({
   )
   if (!note && !count) return null
   return (
-    // 비활성 칸의 아래 글은 칸과 함께 흐리다 — 쓸 수 없는 컴포넌트의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
+    // 비활성 필드의 아래 글은 필드와 함께 흐리다 — 쓸 수 없는 컴포넌트의 글임을 알린다(WCAG 1.4.3의 비활성 예외)
     <div
       className="kui-field-notes"
       data-inset={inset ? "" : undefined}
@@ -201,7 +201,7 @@ export function FieldNote({
   )
 }
 
-/** 오류 글 안의 링크 묶음 — 링크끼리 줄을 나누지 않는다(13r-2) */
+/** 오류 글 안의 링크 그룹 — 링크끼리 줄을 나누지 않는다(13r-2) */
 export function FieldLinks({ children }: { children: ReactNode }) {
   return (
     <span className="kui-field-links" data-inline-target="">

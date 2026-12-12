@@ -1,4 +1,4 @@
-// 컴포넌트 데모의 등록표 — 컴포넌트를 더하는 쪽은 자기 묶음의 파일 하나만 고친다(_registry/<묶음>.ts)
+// 컴포넌트 데모의 등록표 — 컴포넌트를 더하는 쪽은 자기 그룹의 파일 하나만 고친다(_registry/<묶음>.ts)
 import type { ComponentType } from "react"
 
 import type { LayerName } from "./layers"
@@ -25,11 +25,11 @@ export type Part = {
   name: string
   title: string
   group: string
-  /** Atomic Design 층(./layers.ts) — 층 값은 이 줄에만 둔다. 빠지면 check:layers가 빨강 */
+  /** Atomic Design 단계(./layers.ts) — 단계 값은 이 항목에만 둔다. 빠지면 check:layers가 실패 */
   layer: LayerName
-  /** 앱 공용 진입점(결정 104 ②) — 디자인 시스템 공개 진입점(kriedombu-ui)이 아닌 곳에서 부를 때만. 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴 · 맞는지는 check:contract */
+  /** 앱 공용 진입점 — 디자인 시스템 공개 진입점(kriedombu-ui)이 아닌 곳에서 import할 때만. 「kriedombu-ui/app · kriedombu-ui/app/next」 형식 · 맞는지는 check:contract */
   entry?: string
-  /** 이름이 공개 이름(내보낸 이름)이 아닐 때 닿는 공개 이름 — 「TextArea」 · 「Toaster · notify」 꼴. 없거나 틀리면 check:contract가 빨강(D5 찾은 것 13) */
+  /** 이름이 공개 이름(내보낸 이름)이 아닐 때 닿는 공개 이름 — 「TextArea」 · 「Toaster · notify」 형식. 없거나 틀리면 check:contract가 실패(D5 찾은 것 13) */
   reach?: string
   load: () => Promise<{ default: ComponentType }>
 }

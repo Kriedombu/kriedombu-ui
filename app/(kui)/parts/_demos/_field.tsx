@@ -1,4 +1,4 @@
-/** 창 데모의 칸 — 창은 어떤 칸이든 받는다는 것을 HTML 칸(같은 표지 data-slot · data-invalid)으로 본다. 13 Field와 함께인 것은 56의 이름 칸 */
+/** 다이얼로그 데모의 필드 — 다이얼로그는 어떤 필드든 받는다는 것을 HTML 필드(같은 표시 data-slot · data-invalid)으로 본다. 13 Field와 함께인 것은 56의 이름 필드 */
 export function DemoField({
   label,
   error,

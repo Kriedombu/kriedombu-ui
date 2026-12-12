@@ -1,7 +1,7 @@
 "use client"
 
-// 이탈 확인의 저장소와 훅(명세 61 · 대런 웹 kit/leave-guard.tsx). 창은 overlay/LeaveGuard가 그린다
-// 처음 바뀌면 같은 주소로 기록 한 칸(__leaveGuard)을 더해 두고, 안내가 꺼지면 제거한다 — 그 popstate는 라우터에 넘기지 않는다
+// 이탈 확인의 저장소와 훅(명세 61 · 대런 웹 kit/leave-guard.tsx). 다이얼로그는 overlay/LeaveGuard가 그린다
+// 처음 바뀌면 같은 주소로 기록 항목 하나(__leaveGuard)을 더해 두고, 안내가 꺼지면 제거한다 — 그 popstate는 라우터에 전달하지 않는다
 import { useEffect, useRef, type RefObject } from "react"
 
 import { afterMenusClose } from "./refocus.ts"
@@ -12,22 +12,22 @@ export type NavigateMode = "push" | "replace"
 export type Navigate = (href: string, mode: NavigateMode) => void
 
 const guards = new Set<Guard>()
-/** 더해 둔 칸 — 그 칸의 주소를 함께 둔다(화면이 옮겨졌으면 없는 것으로 본다) */
+/** 더해 둔 항목 — 그 항목의 주소를 함께 둔다(화면이 옮겨졌으면 없는 것으로 본다) */
 let mark: { at: string; hash: string } | null = null
 let navigate: Navigate = (href, mode) =>
   mode === "replace" ? location.replace(href) : location.assign(href)
 let asking: { go: () => void } | null = null
-/** 「계속 입력」 뒤 포커스가 갈 자리 — 누른 링크 · 마지막 칸 */
+/** 「계속 입력」 뒤 포커스가 갈 위치 — 누른 링크 · 마지막 필드 */
 let askedFrom: HTMLElement | null = null
-/** 처리 중인 창이 있으면 뒤로 가기를 막는다(05 50-6) */
+/** 처리 중인 다이얼로그가 있으면 뒤로 가기를 막는다(05 50-6) */
 let locks = 0
-/** 다른 안내(입력 창의 「이 창을 닫으시겠습니까?」)가 떠 있다 — 안내는 하나만 */
+/** 다른 안내(입력 다이얼로그의 「이 창을 닫으시겠습니까?」)가 떠 있다 — 안내는 하나만 */
 let holds = 0
-/** 마지막으로 포커스가 있던 칸 */
+/** 마지막으로 포커스가 있던 필드 */
 let lastField: HTMLElement | null = null
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
-/** 묻기 · 고름을 듣는 쪽(72 내비게이션 진행 바) — 안내 창의 있고 없음(listeners — requestLeave가 셈)에는 들지 않는다 */
+/** 묻기 · 고름을 듣는 쪽(72 내비게이션 진행 바) — 안내 다이얼로그의 있고 없음(listeners — requestLeave가 계산)에는 들지 않는다 */
 export type LeaveStep = "ask" | "stay" | "go"
 const steps = new Set<(step: LeaveStep) => void>()
 const tell = (step: LeaveStep) => steps.forEach((l) => l(step))
@@ -88,7 +88,7 @@ function walkBack(then?: () => void) {
   let restoring = false
   const swallow = (e: PopStateEvent) => {
     e.stopImmediatePropagation()
-    // 제거하는 사이 앱이 먼저 옮겼다(더한 칸에 닿음) — 앞으로 되돌린다
+    // 제거하는 사이 앱이 먼저 옮겼다(더한 항목에 닿음) — 앞으로 되돌린다
     if (!restoring && onMark()) {
       restoring = true
       history.forward()
@@ -108,7 +108,7 @@ function arm() {
   }
   if (isArmed()) return
   try {
-    // 앞으로 가기로 남은 칸에 다시 닿아 있으면 더하지 않는다
+    // 앞으로 가기로 남은 항목에 다시 닿아 있으면 더하지 않는다
     if (!onMark())
       history.pushState({ ...history.state, [MARK]: true }, "", location.href)
     mark = { at: at(), hash: location.hash }
@@ -133,12 +133,12 @@ const active = () => {
   return a instanceof HTMLElement && a !== document.body ? a : null
 }
 
-/** 떠나기 — 바뀐 것이 있으면 묻고, 없으면 바로. 메뉴에서 부르면 메뉴가 다 닫힌 뒤 묻는다 */
-/** 창 없이 물으려 한 것을 한 번만 알린다 */
+/** 떠나기 — 바뀐 것이 있으면 묻고, 없으면 바로. 메뉴에서 호출하면 메뉴가 다 닫힌 뒤 묻는다 */
+/** 다이얼로그 없이 물으려 한 것을 한 번만 알린다 */
 let warnedNoGuard = false
 
 export function requestLeave(go: () => void) {
-  // 안내 창이 없는 앱에서 이동이 막히지 않게 — 개발 때는 루트에 창이 없다고 알린다(D8 후속 · admin-web 보고)
+  // 안내 다이얼로그가 없는 앱에서 이동이 막히지 않게 — 개발 때는 루트에 다이얼로그가 없다고 알린다(D8 후속 · admin-web 보고)
   if (anyDirty() && !listeners.size && !warnedNoGuard) {
     warnedNoGuard = true
     if (process.env.NODE_ENV !== "production")
@@ -155,7 +155,7 @@ export function requestLeave(go: () => void) {
   )
 }
 
-/** 앱 안 이동 — 더해 둔 기록 칸 위면 replace */
+/** 앱 안 이동 — 더해 둔 기록 항목 위면 replace */
 export function leaveTo(href: string) {
   if (walking) {
     walking.push(() => leaveTo(href))
@@ -165,7 +165,7 @@ export function leaveTo(href: string) {
   } else navigate(href, "push")
 }
 
-/** 「계속 입력」 — 빠진 기록 칸을 다시 더한다 */
+/** 「계속 입력」 — 빠진 기록 항목을 다시 더한다 */
 export function stayHere() {
   asking = null
   emit()
@@ -190,7 +190,7 @@ export function holdAsk() {
   }
 }
 
-/** 처리 중인 동안 뒤로 가기를 막는다 — 창이 켜고 끈다 */
+/** 처리 중인 동안 뒤로 가기를 막는다 — 다이얼로그가 켜고 끈다 */
 export function lockLeave() {
   locks++
   arm()
@@ -203,7 +203,7 @@ export function lockLeave() {
 }
 
 const onPop = () => {
-  // 더한 칸에 (앞으로) 닿음
+  // 더한 항목에 (앞으로) 닿음
   if (onMark()) {
     if (anyDirty() || locks) mark = { at: at(), hash: location.hash }
     return
@@ -218,7 +218,7 @@ const onPop = () => {
   const a = active()
   ask(
     () => {
-      // 묻는 동안 앞으로 가기로 더한 칸에 닿아 있을 수 있다
+      // 묻는 동안 앞으로 가기로 더한 항목에 닿아 있을 수 있다
       if (isArmed()) {
         mark = null
         history.go(-2)
@@ -240,7 +240,7 @@ const isField = (el: Element) =>
     'input, textarea, select, [contenteditable="true"], [role="combobox"], [role="spinbutton"]'
   )
 
-/** 링크 · 뒤로 가기를 본다 — LeaveGuard가 한 번 부른다 */
+/** 링크 · 뒤로 가기를 본다 — LeaveGuard가 한 번 호출한다 */
 export function watchLeave() {
   const onClick = (e: MouseEvent) => {
     if (
@@ -255,7 +255,7 @@ export function watchLeave() {
     const a = (e.target as Element | null)?.closest?.("a[href]")
     if (!(a instanceof HTMLAnchorElement)) return
     if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return
-    // 메뉴 항목은 react-aria가 이동을 부른다 — AriaRouter의 requestLeave가 묻는다
+    // 메뉴 항목은 react-aria가 이동을 호출한다 — AriaRouter의 requestLeave가 묻는다
     if (a.closest('[role="menu"]')) return
     const url = new URL(a.href, location.href)
     if (url.origin !== location.origin) return
@@ -297,7 +297,7 @@ type TextField = HTMLInputElement | HTMLTextAreaElement
 type Item = Element | RadioNodeList | null
 const isText = (el: unknown): el is TextField =>
   el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
-/** 칸 하나의 값을 글 하나로 — `initial`이면 처음 값(default*), 아니면 지금 값. 체크 · 라디오는 켜짐, 선택 칸은 고른 보기 */
+/** 필드 하나의 값을 글 하나로 — `initial`이면 처음 값(default*), 아니면 지금 값. 체크 · 라디오는 켜짐, 선택 필드는 고른 보기 */
 function valueOf(el: Item, initial: boolean): string {
   if (el instanceof RadioNodeList)
     return [...el]
@@ -308,7 +308,7 @@ function valueOf(el: Item, initial: boolean): string {
   if (el instanceof HTMLSelectElement) {
     const opts = [...el.options]
     let on = opts.filter((o) => (initial ? o.defaultSelected : o.selected))
-    // 처음 고른 것이 표시되지 않은 칸 — 클라이언트에서 그린 조절된 선택 칸(React가 defaultSelected를 적지 않음)은 지금 값이 처음 값
+    // 처음 고른 것이 표시되지 않은 필드 — 클라이언트에서 그린 조절된 선택 필드(React가 defaultSelected를 적지 않음)은 지금 값이 처음 값
     if (initial && !on.length) on = opts.filter((o) => o.selected)
     return on.map((o) => o.value).join("\u0001")
   }
@@ -317,7 +317,7 @@ function valueOf(el: Item, initial: boolean): string {
 
 export type UseLeaveGuardOptions =
   | {
-      /** 칸 값이 처음 값과 다르면 바뀜 — 처음 값은 붙을 때 기억한다(안에서 조절되는 칸도 · 하이드레이션 전 편집도 바뀜) */
+      /** 필드 값이 처음 값과 다르면 바뀜 — 처음 값은 붙을 때 기억한다(안에서 조절되는 필드도 · 하이드레이션 전 편집도 바뀜) */
       formRef: RefObject<HTMLFormElement | null>
       fields: readonly string[]
       isDirty?: undefined
@@ -334,7 +334,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
   const guard = useRef<Guard | null>(null)
   const dirtyRef = useRef(false)
   const cleared = useRef(false)
-  /** formRef 꼴 — 그린 뒤마다 바뀜을 다시 본다(입력 사건 없이 바뀌는 칸: 선택 칸 · 주소 찾기 · 앱이 넣은 값) */
+  /** formRef 패턴 — 그린 뒤마다 바뀜을 다시 본다(입력 사건 없이 바뀌는 필드: 선택 필드 · 주소 찾기 · 앱이 넣은 값) */
   const recheck = useRef<(() => void) | null>(null)
   const key = fields?.join("\n")
 
@@ -343,12 +343,12 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
     const form = formRef?.current ?? null
     const names = (key ?? "").split("\n")
     const item = (n: string) => (form ? form.elements.namedItem(n) : null)
-    // 처음 값 — 붙을 때의 default*. 13 Field처럼 안에서 조절되는 칸은 React가 default*를 값과 함께 바꾸므로
+    // 처음 값 — 붙을 때의 default*. 13 Field처럼 안에서 조절되는 필드는 React가 default*를 값과 함께 바꾸므로
     // 그 뒤의 default*와 견주면 늘 같다(그래서 기억한다). 하이드레이션 전 편집은 서버가 그린 default*와 달라 바뀜으로 본다(05 20-5).
     // null = 저장 · 안내 끄기 직후 — 앱이 그 뒤 그린 값을 다음 프레임에 새 처음 값으로 삼는다(그동안은 바뀜 없음)
     let base: Map<string, string> | null = new Map()
     const baseOf = (b: Map<string, string>, n: string) => {
-      // 붙은 뒤 생긴 칸은 처음 본 때의 default*
+      // 붙은 뒤 생긴 필드는 처음 본 때의 default*
       if (!b.has(n)) {
         const it = item(n)
         if (it) b.set(n, valueOf(it, true))
@@ -405,7 +405,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
       else if (!anyDirty() && !locks) walkBack()
     }
     recheck.current = form ? check : null
-    // 입력 사건이 없는 값(포털 판에서 고른 선택 칸 · 주소 찾기) — 포커스가 폼으로 돌아오거나 change가 나면 다음 프레임에 다시 본다
+    // 입력 사건이 없는 값(포털 패널에서 고른 선택 필드 · 주소 찾기) — 포커스가 폼으로 돌아오거나 change가 나면 다음 프레임에 다시 본다
     let later = 0
     const soon = () => {
       cancelAnimationFrame(later)
@@ -433,7 +433,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
     }
   }, [formRef, key])
 
-  // formRef 꼴 — 그린 뒤마다(하이드레이션 전 편집을 이어받은 칸 · 입력 사건이 없는 값)
+  // formRef 패턴 — 그린 뒤마다(하이드레이션 전 편집을 이어받은 필드 · 입력 사건이 없는 값)
   useEffect(() => {
     recheck.current?.()
   })
@@ -450,7 +450,7 @@ export function useLeaveGuard(options: UseLeaveGuardOptions) {
   }, [isDirty])
 
   return {
-    /** 저장 뒤 그 화면에 머묾 — 안내를 끄고 더해 둔 칸을 제거한다 */
+    /** 저장 뒤 그 화면에 머묾 — 안내를 끄고 더해 둔 항목을 제거한다 */
     clear: () => {
       guard.current?.reset()
       if (!anyDirty()) walkBack()

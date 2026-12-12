@@ -1,6 +1,6 @@
 import type { Part } from "../registry"
 
-// 템플릿(D10 ④ — 원칙 1 「배치 셋」을 패키지 templates 층에) — 셸 템플릿 셋 + 페이지 템플릿 일곱. 층은 템플릿(Atomic Design — 컴포넌트를 영역에 놓는 뼈대)
+// 템플릿(원칙 1 「배치 셋」을 패키지 templates 단계에) — 셸 템플릿 셋 + 페이지 템플릿 일곱. 단계는 템플릿(Atomic Design — 컴포넌트를 영역에 놓는 페이지 레이아웃)
 // 번호는 명세 컴포넌트 번호와 겹치지 않게 T1-T10. 셸 템플릿 셋은 main을 그리므로 데모가 /frame-demo/<slug>(iframe)에 있다
 const group = "템플릿"
 export const FRAME: Part[] = [
@@ -62,7 +62,7 @@ export const FRAME: Part[] = [
     no: "T7",
     slug: "overview-page",
     name: "OverviewPage",
-    title: "개요 템플릿(판 여럿)",
+    title: "개요 템플릿(패널 여럿)",
     group,
     layer: "템플릿",
     load: () => import("../_demos/overview-page"),

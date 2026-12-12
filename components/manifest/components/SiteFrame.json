@@ -3,8 +3,8 @@
   "name": "SiteFrame",
   "path": "dist/templates/SiteFrame.d.ts",
   "import": "import { SiteFrame } from \"kriedombu-ui\"",
-  "summary": "웹(쇼핑몰 · 안내) 셸 — 위 밴드(top — Banner strip 자료 · 붙은 헤더 밖이라 내리면 사라짐) · 헤더(로고 · 메뉴 · 검색 · 아이콘 링크 · 모드 · 주요 액션 · 계정 · 드로어) · 본문 · 푸터(여러 열 · 로고 줄 · 글 줄 · 하단 메뉴)을 한 번에. 앱 레이아웃에 하나. 자리는 자료로만 받고(닫힌 꼴 — 결정 161 G1) 순서 · 좁은 너비 옮김은 템플릿이 정함",
-  "avoid": "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 직접 짜지 않음(kui/no-page-skeleton). 헤더에 넣을 요소(검색 칸 · 계정 버튼 · 액션 버튼)를 손으로 그리지 않음 — search · account · action 자료로",
+  "summary": "웹(쇼핑몰 · 안내) 셸 — 위 밴드(top — Banner strip 데이터 · sticky 헤더 밖이라 내리면 사라짐) · 헤더(로고 · 메뉴 · 검색 · 아이콘 링크 · 모드 · 주요 액션 · 계정 · 드로어) · 본문 · 푸터(여러 열 · 로고 행 · 글 줄 · 하단 메뉴)을 한 번에. 앱 레이아웃에 하나. 슬롯은 데이터로만 받고(닫힌 패턴) 순서 · 좁은 너비 옮김은 템플릿이 정함",
+  "avoid": "어드민은 AdminFrame · 로그인처럼 셸이 없는 화면은 PlainFrame. Shell · StickyHeader · main을 앱이 직접 짜지 않음(kui/no-page-skeleton). 헤더에 넣을 요소(검색 필드 · 계정 버튼 · 액션 버튼)를 직접 그리지 않음 — search · account · action 데이터로",
   "description": "웹 셸 템플릿",
   "jsDocTags": {},
   "layer": "템플릿",
@@ -71,21 +71,21 @@
       "tsType": {
         "name": "SiteFrameSearch"
       },
-      "description": "헤더 검색 자료(action 결과 주소 — 질의 없이 · label · placeholder · name) — 칸 1024부터 넓은 칸, 아래는 돋보기 → 위 드로어"
+      "description": "헤더 검색 데이터(action 결과 주소 — 질의 없이 · label · placeholder · name) — 영역 1024부터 넓은 필드, 아래는 돋보기 → 위 드로어"
     },
     "action": {
       "required": false,
       "tsType": {
         "name": "SiteFrameAction"
       },
-      "description": "주요 액션 하나(label · href — solid 버튼) — 칸 640부터 헤더, 아래는 드로어 줄. 아이콘 링크는 tools(href · label · icon · count)"
+      "description": "주요 액션 하나(label · href — solid 버튼) — 영역 640부터 헤더, 아래는 드로어 항목. 아이콘 링크는 tools(href · label · icon · count)"
     },
     "account": {
       "required": false,
       "tsType": {
         "name": "SiteFrameAccount"
       },
-      "description": "계정 메뉴(로그인한 때) — name · description · avatar · items(묶음 배열 — 링크 href · 누름 onPress). 이니셜 아바타 + 이름 메뉴 버튼"
+      "description": "계정 메뉴(로그인한 때) — name · description · avatar · items(그룹 배열 — 링크 href · press onPress). 이니셜 아바타 + 이름 메뉴 버튼"
     },
     "top": {
       "required": false,
@@ -98,7 +98,7 @@
       "tsType": {
         "name": "SiteFrameFooter"
       },
-      "description": "푸터 — groups(여러 열 · 열 제목 + 링크) · logo(로고 줄) · lines(글 줄) · links(하단 메뉴)"
+      "description": "푸터 — groups(여러 열 · 열 제목 + 링크) · logo(로고 행) · lines(글 줄) · links(하단 메뉴)"
     },
     "children": {
       "required": true,
@@ -147,7 +147,7 @@
     {
       "id": "site-frame--3",
       "name": "사용법 추가 코드 예 1",
-      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n// 헤더 자리는 데이터로만(결정 161 G1) — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · 누름 묶음)\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={menu}\n  navTitle=\"자재몰\"\n  navWideFrom={768}\n  top={{ label: \"사이트 안내\", text: \"설 연휴에는 배송이 멈춥니다\" }}\n  search={{ action: \"/products\", label: \"상품 검색\", placeholder: \"상품 이름 · 코드\" }}\n  action={{ label: \"견적 요청\", href: \"/quote\" }}\n  account={{\n    name: user.name,\n    description: user.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: () => signOut() }],\n    ],\n  }}\n  footer={{ logo: true, lines: [\"자재몰 · 대표 김하나\"] }}\n>\n  {children}\n</SiteFrame>"
+      "snippet": "import { SiteFrame } from \"kriedombu-ui\"\n\n// 헤더 슬롯은 데이터로만 — 위 밴드 · 검색 · 주요 액션 · 계정 메뉴(링크 · press 그룹)\n<SiteFrame\n  brand={{ name: \"자재몰\", href: \"/\" }}\n  nav={menu}\n  navTitle=\"자재몰\"\n  navWideFrom={768}\n  top={{ label: \"사이트 안내\", text: \"설 연휴에는 배송이 멈춥니다\" }}\n  search={{ action: \"/products\", label: \"상품 검색\", placeholder: \"상품 이름 · 코드\" }}\n  action={{ label: \"견적 요청\", href: \"/quote\" }}\n  account={{\n    name: user.name,\n    description: user.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: () => signOut() }],\n    ],\n  }}\n  footer={{ logo: true, lines: [\"자재몰 · 대표 김하나\"] }}\n>\n  {children}\n</SiteFrame>"
     }
   ]
 }

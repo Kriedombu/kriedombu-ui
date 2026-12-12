@@ -1,4 +1,4 @@
-// 79 Stepper — 명세 60의 테스트 줄 · UC-79 · 05 60-3 · 60·70-6 · 7
+// 79 Stepper — 명세 60의 테스트 · UC-79 · 05 60-3 · 60·70-6 · 7
 import { axe } from "../axe.mjs"
 import { WAIT_MS, ease, holdTransition, motionS, srText } from "../lib.mjs"
 
@@ -34,18 +34,18 @@ const steps = (t, id) =>
     })
   )
 
-/** n번째 단계 막대의 채움 몫(0-1) — 지금 그 자리(움직이는 중에도) */
+/** n번째 단계 막대의 채움 비율(0-1) — 지금 그 위치(움직이는 중에도) */
 const fillNow = (t, n) =>
   t
     .$(`[data-testid="move"] > li:nth-child(${n}) .kui-step-bar`)
     .evaluate((bar) => {
       const r = bar.getBoundingClientRect()
       const s = getComputedStyle(bar, "::after")
-      // 가상 요소는 상자를 재지 못한다 — 계산된 scale의 가로 몫(움직이는 중의 값도 계산값에 나온다)
+      // 가상 요소는 상자를 측정하지 못한다 — 계산된 scale의 가로 비율(움직이는 중의 값도 계산값에 나온다)
       const x = s.scale === "none" ? 1 : parseFloat(s.scale.split(" ")[0])
       return r.width > 0 ? Math.round(x * 1000) / 1000 : 0
     })
-/** 채움 몫 — 막대의 모션이 끝난 뒤 */
+/** 채움 비율 — 막대의 모션이 끝난 뒤 */
 const fill = async (t, n) => {
   await t.page.waitForFunction(
     () =>
@@ -242,7 +242,7 @@ export default {
         '[data-testid="narrow-long"] li[data-state="todo"] .kui-truncate[data-cut]'
       )
       t.ok((await cut.count()) > 0, "잘린 아직 단계")
-      // 포커스가 가며 스크롤되면 툴팁(63)이 닫힌다 — 화면 안에 둔 채 잰다
+      // 포커스가 가며 스크롤되면 툴팁(63)이 닫힌다 — 화면 안에 둔 채 측정한다
       await cut.first().scrollIntoViewIfNeeded()
       await cut.first().focus()
       await t.page.keyboard.press("Shift+Tab")
@@ -254,7 +254,7 @@ export default {
       )
       // 뜨고 닫히는 것을 조건으로 기다린다 — 3초 한도는 부하의 파이어폭스에서 시각에 매였다(재현 못 함 · 추정)
       // Esc 뒤 「닫힘」을 30초 기다려도 안 닫히던 불안정(크로미움 부하 40벌에 1)은 테스트가 아니라 툴팁 탓 — focus()와 Tab의 두 포커스가 미뤄 둔 열기 둘 중
-      // 늦은 것이 Esc 뒤 다시 열었다. 닫힘이 미뤄 둔 열기를 지우게 고침(D10 ⑤ · tooltip 「뜨기 전에 닫음」이 지연 주입으로 잰다)
+      // 늦은 것이 Esc 뒤 다시 열었다. 닫힘이 미뤄 둔 열기를 지우게 고침(D10 ⑤ · tooltip 「뜨기 전에 닫음」이 지연 주입으로 검사한다)
       await t.page.waitForSelector('[role="tooltip"]')
       await t.page.keyboard.press("Escape")
       await t.page.waitForSelector('[role="tooltip"]', { state: "detached" })
@@ -311,8 +311,8 @@ export default {
       await slowBar(t)
       await t.open()
       t.eq(await fillNow(t, 4), 0, "처음 — 빔")
-      // 모션 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 몫 지점에 둬 읽는다. 예전에는 몇 템플릿 뒤 읽은 「늘어남」과 「줄어듦」을
-      // 여유 0.01로 견줬는데 두 누름 사이의 실제 시간만큼 더 차 있어 부하(크로미움 동시 4)에서 빨강이었다(0.029 · 2026-12-04 — tests/lib.mjs holdTransition)
+      // 모션 붙잡기 — 다음 · 이전을 한 일감 안에서 누르고 전환을 길이의 비율 지점에 둬 읽는다. 예전에는 몇 템플릿 뒤 읽은 「늘어남」과 「줄어듦」을
+      // 여유 0.01로 견줬는데 두 클릭 사이의 실제 시간만큼 더 차 있어 부하(크로미움 동시 4)에서 실패였다(0.029 · 2026-12-04 — tests/lib.mjs holdTransition)
       const [next, prev] = await holdTransition(t.page, {
         target: '[data-testid="move"] > li:nth-child(4) .kui-step-bar',
         pseudo: "::after",

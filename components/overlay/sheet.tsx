@@ -103,7 +103,7 @@ export function Sheet({
   const overlay = useOverlay({
     trigger,
     isOpen,
-    // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 감춘 쪽이 열리지 않게(backlog 49)
+    // 처음 그림 뒤 트리거가 보일 때만 연다 — 너비마다 다른 드로어가 있을 때 숨긴 쪽이 열리지 않게(backlog 49)
     defaultOpen: trigger ? false : defaultOpen,
     onOpenChange,
     fallback: firstNavLink,
@@ -159,7 +159,7 @@ export function Sheet({
         className="kui-backdrop"
       >
         <HeroDrawer.Content placement={placement} className="kui-sheet-content">
-          {/* HeroUI의 끌어 닫기는 창의 data-slot="drawer-dialog"를 본다 — 이 컴포넌트의 이름은 안쪽 판에 둔다 */}
+          {/* HeroUI의 끌어 닫기는 다이얼로그의 data-slot="drawer-dialog"를 본다 — 이 컴포넌트의 이름은 안쪽 패널에 둔다 */}
           <HeroDrawer.Dialog
             {...domProps(rest)}
             data-size={size}

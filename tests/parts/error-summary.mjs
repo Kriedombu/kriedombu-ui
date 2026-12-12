@@ -1,4 +1,4 @@
-// 116 ErrorSummary — 명세 50의 테스트 줄 · UC-116 · UC-라-03
+// 116 ErrorSummary — 명세 50의 테스트 케이스 · UC-116 · UC-라-03
 import { axe } from "../axe.mjs"
 
 const SUM = '[data-testid="summary"]'
@@ -64,7 +64,7 @@ export default [
         t.eq(await t.$(SUM).getAttribute("tabindex"), "-1", "tabindex")
         t.eq(
           await t.$(SUM).evaluate((el) => {
-            // 이름 = 제목 — 맨 앞 감춘 종류 말 + 보이는 제목(결정 182 N3 · 띄움은 시각적으로 숨긴 텍스트 앞뒤 공백)
+            // 이름 = 제목 — 맨 앞 숨긴 종류 말 + 보이는 제목(결정 182 N3 · 띄움은 시각적으로 숨긴 텍스트 앞뒤 공백)
             const h = document.getElementById(
               el.getAttribute("aria-labelledby")
             )
@@ -253,7 +253,7 @@ export default [
       },
       "자바스크립트를 꺼도 href로 칸에 감": Object.assign(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/error-summary`)
           await t.$('[data-testid="static"] a').click()
           await t.page.waitForURL("**#static-name")

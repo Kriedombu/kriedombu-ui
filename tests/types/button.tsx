@@ -16,6 +16,6 @@ export const cases = [
   >
     a
   </ButtonLink>,
-  // @ts-expect-error 모양을 덮는 className은 받지 않음
+  // @ts-expect-error 모양을 오버라이드하는 className은 받지 않음
   <IconButton key="4" label="a" icon={<i />} className="x" />,
 ]

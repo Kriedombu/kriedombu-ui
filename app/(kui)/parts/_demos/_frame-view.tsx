@@ -1,5 +1,5 @@
-// 셸 템플릿 데모 — 셸 템플릿은 main을 그리므로 컴포넌트 쪽(main 안)에 바로 두지 않고 /frame-demo/<slug>를 iframe으로 보인다(main 하나 · 4.9)
-// 넓은 꼴(칸 너비 그대로)과 좁은 꼴(360 — 메뉴 버튼 · 드로어) 두 절
+// 셸 템플릿 데모 — 셸 템플릿은 main을 그리므로 컴포넌트 페이지(main 안)에 바로 두지 않고 /frame-demo/<slug>를 iframe으로 보인다(main 하나 · 4.9)
+// 넓은 형태(영역 너비 그대로)와 좁은 형태(360 — 메뉴 버튼 · 드로어) 두 섹션
 import { Section } from "./_section"
 
 const BOX = {
@@ -21,10 +21,10 @@ export function FrameView({
   const src = `/frame-demo/${slug}`
   return (
     <>
-      <Section id="wide" title={`${name} — 넓은 꼴`} note={note}>
+      <Section id="wide" title={`${name} — 넓은 형태`} note={note}>
         <iframe
           src={src}
-          title={`${name} 데모 — 넓은 꼴`}
+          title={`${name} 데모 — 넓은 형태`}
           data-testid="frame-wide"
           style={{ ...BOX, width: "100%", height: 560 }}
         />

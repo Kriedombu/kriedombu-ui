@@ -1,7 +1,7 @@
 // 컴포지션 비교 실험 요약(액션플랜 D10 ⑥) — 회차마다의 measure.json → 조건별 분포(중앙값 · 사분위 · 최소 · 최대 · 회차별 값) + 기준선 대비 표
-//   node scripts/assembly-trial/summarize.mjs     → TRIAL_DIR/summary/요약.md · summary.json (run.mjs가 끝에 부른다)
-// 사분위는 선형 보간(R type 7 · numpy 기본). 「흩어짐」 = 사분위 범위(IQR) · 최대 ÷ 최소(Atlassian이 회차 사이 토큰 분산을 「약 2.7배」로 적은 꼴)
-// 빈 앱 원본 값(조건마다 · 과제 전)도 함께 낸다 — 정적 지표는 앱 전체를 세므로, 과제가 더한 몫 = 회차 값 − 빈 앱 값
+//   node scripts/assembly-trial/summarize.mjs     → TRIAL_DIR/summary/요약.md · summary.json (run.mjs가 끝에 호출한다)
+// 사분위는 선형 보간(R type 7 · numpy 기본). 「흩어짐」 = 사분위 범위(IQR) · 최대 ÷ 최소(Atlassian이 회차 사이 토큰 분산을 「약 2.7배」로 적은 형식)
+// 빈 앱 원본 값(조건마다 · 과제 전)도 함께 낸다 — 정적 지표는 앱 전체를 세므로, 과제가 더한 부분 = 회차 값 − 빈 앱 값
 import {
   existsSync,
   mkdirSync,
@@ -41,7 +41,7 @@ export function dist(values) {
   }
 }
 
-/** 렌더를 끝까지 잰 회만 — 재기 오류 · 빠진 주소 · 주소마다의 오류가 있으면 null(「확인 못 함」). 빈 목록을 0으로 세지 않는다(2026-12-04 — 18회 모두 재기 실패가 「위반 0」으로 보임) */
+/** 렌더를 끝까지 측정한 회만 — 측정 오류 · 빠진 주소 · 주소마다의 오류가 있으면 null(「확인 못 함」). 빈 목록을 0으로 세지 않는다(2026-12-04 — 18회 모두 측정 실패가 「위반 0」으로 보임) */
 export const renderMeasured = (m) =>
   Boolean(
     m.render?.routes &&

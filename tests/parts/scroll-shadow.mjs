@@ -1,4 +1,4 @@
-// 96 ScrollShadow — 명세 40의 테스트 줄과 유즈케이스
+// 96 ScrollShadow — 명세 40의 테스트와 유즈케이스
 // 크롬은 스크롤 타임라인 길, 웹킷 · 파이어폭스는 스크립트 길(HeroUI) — 두 길의 mask 글을 [왼쪽 바램, 오른쪽 바램](px)로 읽는다
 import { WAIT_MS } from "../lib.mjs"
 
@@ -145,7 +145,7 @@ export default [
         )
         await t.page.keyboard.press("ArrowRight")
         await t.page.keyboard.press("ArrowRight")
-        // 넘김은 브라우저 동작 — Playwright 웹킷은 포커스 둔 칸을 방향키로 넘기지 않는다(확인 못 함 · 기록)
+        // 스크롤은 브라우저 동작 — Playwright 웹킷은 포커스 둔 컨테이너를 방향키로 스크롤하지 않는다(확인 못 함 · 기록)
         if (t.engine !== "webkit")
           await t.page.waitForFunction(
             () => document.querySelector('[data-testid="basic"]').scrollLeft > 0
@@ -160,7 +160,7 @@ export default [
       "끝 칸 링크에 포커스 — 끝까지 넘겨져 오른쪽이 바래지 않음": async (t) => {
         await t.open()
         await t.$("@links-a-1-6").focus()
-        // 포커스가 건 칸의 가로 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪). 칸에는 스크롤에 매인
+        // 포커스가 건 컨테이너의 가로 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪). 컨테이너에는 스크롤에 매인
         // 바램 모션이 늘 걸려 있어 t.still(":focus")은 끝나지 않는다 — 스크롤 값으로 본다
         await t.settledScroll("@links", { frames: 3 })
         await waitFades(t, "@links", [24, 0])

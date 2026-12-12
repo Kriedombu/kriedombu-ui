@@ -3,7 +3,7 @@
   "name": "ScrollShadow",
   "path": "dist/layout/ScrollShadow.d.ts",
   "import": "import { ScrollShadow } from \"kriedombu-ui\"",
-  "summary": "가로로 넘치는 칸의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
+  "summary": "가로로 넘치는 영역의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
   "avoid": "좁은 너비의 표는 리스트가 기본(DataTable narrow)",
   "description": "",
   "jsDocTags": {},

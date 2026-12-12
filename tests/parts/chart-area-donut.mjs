@@ -1,10 +1,10 @@
-// 98 AreaChart · DonutChart — 명세 40의 테스트 줄 · 유즈케이스 UC-98 · 05 40-33 · 34
+// 98 AreaChart · DonutChart — 명세 40의 테스트 케이스 · 유즈케이스 UC-98 · 05 40-33 · 34
 import { axe } from "../axe.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
-// 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝난 뒤 잰다. 스크롤 직후 「도는 모션 없음」만 보면
-// 알림 전이라 그다음 자리 읽기가 들어오는 중의 조각을 읽었다(firefox 부하 · LATE_IO 60에서 UC-98-05 빨강 2026-12-02 — t.entered)
+// 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝난 뒤 측정한다. 스크롤 직후 「도는 모션 없음」만 보면
+// 알림 전이라 그다음 위치 읽기가 들어오는 중의 조각을 읽었다(firefox 부하 · LATE_IO 60에서 UC-98-05 실패 2026-12-02 — t.entered)
 const ready = async (t, id) => {
   await t.$(svg(id)).waitFor()
   await t.entered(svg(id))
@@ -29,7 +29,7 @@ const center = (t, id) =>
   t.page
     .locator(q(id, ":is(.kui-chart-center, .kui-chart-center-label)"))
     .allTextContents()
-/** animate 부름을 센다 */
+/** animate 호출을 센다 */
 const countAnimate = (t) =>
   t.page.addInitScript(() => {
     window.__enter = []
@@ -136,7 +136,7 @@ export default {
         "점"
       )
       await ready(t, "area0")
-      // 그림 좌표(getBBox)로 잰다 — 들어오는 모션(부모 g의 transform)과 상관없이
+      // 그림 좌표(getBBox)로 측정한다 — 들어오는 모션(부모 g의 transform)과 상관없이
       const [line, zero] = await t.page.evaluate(() => {
         const l = document
           .querySelector('[data-testid="area0"] .kui-chart-line')
@@ -392,7 +392,7 @@ export default {
           t.eq(await t.page.locator(q(id, "svg")).count(), 0, `${id} 그림 없음`)
           t.eq(
             await t.$(q(id, '[data-slot="empty-state"]')).textContent(),
-            "자료가 없습니다.",
+            "데이터가 없습니다.",
             `${id} 빈 화면`
           )
           t.ok(

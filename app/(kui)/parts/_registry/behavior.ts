@@ -81,8 +81,8 @@ export const BEHAVIOR: Part[] = [
   {
     no: "108",
     slug: "focus-ring",
-    name: "포커스 링 · 앵커 자리",
-    title: "포커스 링 · 앵커 자리",
+    name: "포커스 링 · 앵커 위치",
+    title: "포커스 링 · 앵커 위치",
     group,
     layer: "원자",
     load: () => import("../_demos/focus-ring"),

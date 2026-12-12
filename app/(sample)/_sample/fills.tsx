@@ -1,6 +1,6 @@
 "use client"
 
-// 그림이 없는 상태를 채우는 기본 꼴(05 60·70-22 · 23) — 로딩 71 · 오류 68(+ 다시 시도 9) · 권한 없음 · 손님은 4A(68 page)
+// 그림이 없는 상태를 채우는 기본 형태(05 60·70-22 · 23) — 로딩 71 · 오류 68(+ 다시 시도 9) · 권한 없음 · 손님은 4A(68 page)
 import { useEffect, useRef, useTransition, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 import {
@@ -30,7 +30,7 @@ export function useRefresh() {
     })
 }
 
-/** 오류 — 판 안이면 block, 화면 전체면 page(4A) */
+/** 오류 — 패널 안이면 block, 화면 전체면 page(4A) */
 export function ErrorFill({
   title = copy.fill.errorTitle,
   description = copy.fill.errorText,
@@ -47,7 +47,7 @@ export function ErrorFill({
   code?: number
   /** 보조 버튼(왼쪽) — 주요 액션 다시 시도는 오른쪽(규칙 12 · 05 10-10) */
   secondary?: ReactNode
-  /** 들어오면 제목에 포커스(안내 한 장 — 05 정한 것 34) */
+  /** 들어오면 제목에 포커스(안내 한 페이지 — 05 정한 것 34) */
   focusTitle?: boolean
 }) {
   const refresh = useRefresh()
@@ -83,7 +83,7 @@ export function ForbiddenFill({ home }: { home: string }) {
   )
 }
 
-/** 손님 — 로그인이 필요한 화면(셸 안 최소 420). 로그인 뒤 돌아올 주소를 넘긴다 */
+/** 손님 — 로그인이 필요한 화면(셸 안 최소 420). 로그인 뒤 돌아올 주소를 전달한다 */
 export function GuestFill({ next }: { next: string }) {
   return (
     <ErrorState

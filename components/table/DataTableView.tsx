@@ -1,8 +1,8 @@
 "use client"
 
-// 39 DataTable의 줄 · 칸 요소 — 여기서만 만든다(명세 30의 0.6). 칸 내용은 DataTable.tsx가 서버에서 만든 것
-// 두 벌(표 · 리스트)을 그리고 부모 너비 400으로 하나만 보인다(리스트는 폰 — 400 아래만 · 400-639는 표 그대로 가로 스크롤 — W2 판정 3-5).
-// 숨은 벌은 display:none이라 칸 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
+// 39 DataTable의 행 · 셀 요소 — 여기서만 만든다(명세 30의 0.6). 셀 내용은 DataTable.tsx가 서버에서 만든 것
+// 두 가지(표 · 리스트)를 그리고 부모 너비 400으로 하나만 보인다(리스트는 폰 — 400 아래만 · 400-639는 표 그대로 가로 스크롤 — W2 판정 3-5).
+// 숨은 것은 display:none이라 셀 안에 id를 쓰지 않는다(0.3). 고정 열 · 왼쪽만 바램은 640 아래 그대로
 import { Checkbox as HeroCheckbox, Table } from "@heroui/react"
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react"
 import {
@@ -34,7 +34,7 @@ import type {
   ViewRow,
 } from "./table-types.ts"
 
-/** 뼈대 첫 열 너비(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
+/** 스켈레톤 첫 열 너비(%) — 돌려 쓴다(대런 :61 · 명세 0.4) */
 const SKELETON_W = [72, 56, 64, 48, 80, 60]
 /** 고정 열이 붙는 너비 — 부모 640 아래 */
 const NARROW = 640
@@ -44,15 +44,15 @@ type SortHrefs = Record<
   { next: string; ascending: string; descending: string }
 >
 
-/** 지금 줄(39+ · 3A) — react-aria 줄은 aria-current를 걸러 내므로 줄 요소를 직접 그려 서버 첫 렌더부터 둔다 */
+/** 지금 행(39+ · 3A) — react-aria 행은 aria-current를 걸러 내므로 행 요소를 직접 그려 서버 첫 렌더부터 둔다 */
 const currentRow = (
   props: ComponentPropsWithRef<"tr"> | ComponentPropsWithRef<"div">
 ) => (
   // 가상 목록(div)은 쓰지 않는다 — 늘 tr
   <tr {...(props as ComponentPropsWithRef<"tr">)} aria-current="true" />
 )
-/** 머리 칸 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
- *  NVDA가 정렬 없는 머리에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 머리는 쓰지 않는다 */
+/** 헤더 셀 — react-aria가 정렬 여부와 상관없이 거는 onClick을 뺀다. React가 onclick을 달면 Chromium이 「누를 수 있음」을 내보내
+ *  NVDA가 정렬 없는 헤더에 「클릭 가능」을 붙인다(결정 174 E2). 정렬하는 헤더는 쓰지 않는다 */
 function plainHead(label?: string) {
   return function PlainHead(
     props: ComponentPropsWithRef<"th"> | ComponentPropsWithRef<"div">
@@ -87,7 +87,7 @@ export type DataTableViewProps = DomProps & {
 
 const NONE: readonly string[] = []
 
-/** 28 Checkbox와 같은 네모(누르는 자리 = Content) */
+/** 28 Checkbox와 같은 네모(터치 영역 = Content) */
 const Box = () => (
   <HeroCheckbox.Content className="kui-choice-row">
     <HeroCheckbox.Control className="kui-choice-box" data-kind="check">
@@ -96,14 +96,14 @@ const Box = () => (
   </HeroCheckbox.Content>
 )
 
-/** 줄에 포커스가 있을 때 Enter · Space → 그 줄의 첫 링크(대런 :86-95). 선택 표의 Space는 선택(05 30-4) */
+/** 행에 포커스가 있을 때 Enter · Space → 그 행의 첫 링크(대런 :86-95). 선택 표의 Space는 선택(05 30-4) */
 const rowKey = (selection: boolean) => (e: KeyboardEvent<HTMLDivElement>) => {
   if (e.key !== "Enter" && e.key !== " ") return
   if (e.key === " " && selection) return
   const el = e.target as HTMLElement
   const role = el.getAttribute?.("role")
   if (role !== "row" && role !== "gridcell" && role !== "rowheader") return
-  // 칸이면 그 칸의 링크, 없으면 그 줄의 첫 링크
+  // 셀이면 그 셀의 링크, 없으면 그 행의 첫 링크
   const a =
     (role === "row" ? null : el.querySelector<HTMLAnchorElement>("a[href]")) ??
     el.closest('[role="row"]')?.querySelector<HTMLAnchorElement>("a[href]")
@@ -117,12 +117,12 @@ const CELLS = new Set(["row", "gridcell", "rowheader", "columnheader"])
 const OVERLAY =
   '[role="menu"], [role="dialog"], [role="alertdialog"], [data-slot="popover"]'
 
-/** 메뉴 · 창이 닫혀 포커스가 돌아올 때 react-aria는 표를 멈춤 하나로 보고 칸 · 줄로 옮긴다 — 연 버튼으로 다시(명세 40 Esc · 56) */
+/** 메뉴 · 다이얼로그가 닫혀 포커스가 돌아올 때 react-aria는 표를 멈춤 하나로 보고 셀 · 행으로 옮긴다 — 연 버튼으로 다시(명세 40 Esc · 56) */
 const useReturnFocus = () => {
   const last = useRef<HTMLElement | null>(null)
   return (e: FocusEvent<HTMLDivElement>) => {
     const t = e.target as HTMLElement
-    // 포털(메뉴 · 창)의 포커스도 React 나무를 타고 오른다 — 표 DOM 안의 것만 본다
+    // 포털(메뉴 · 다이얼로그)의 포커스도 React 나무를 타고 오른다 — 표 DOM 안의 것만 본다
     if (!e.currentTarget.contains(t)) return
     if (!CELLS.has(t.getAttribute("role") ?? "")) {
       last.current = t
@@ -138,7 +138,7 @@ const useReturnFocus = () => {
   }
 }
 
-/** 선택 표에서 줄을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
+/** 선택 표에서 행을 마우스로 누르면 선택되는 react-aria 동작을 막는다 — 글 선택이 막히고 누르는 것은 링크 · 체크뿐(명세 0.2) */
 const pressGuard = (e: PointerEvent<HTMLDivElement>) => {
   const t = e.target as Element
   if (
@@ -251,7 +251,7 @@ export function DataTableView({
         id={c.id}
         isRowHeader={c === head}
         allowsSorting={can}
-        // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 머리 칸이 함수라 비었다(결정 174 B8)
+        // 정렬 설명(「… 열을 기준으로 정렬됨」)의 열 이름 — 헤더 셀이 함수라 비었다(결정 174 B8)
         textValue={c.label || c.srLabel || c.id}
         render={can ? undefined : plainHead()}
         className="kui-table-th"
@@ -269,7 +269,7 @@ export function DataTableView({
                 prefetch={false}
                 data-sort-to={`${c.id}:next`}
                 className="kui-table-sort"
-                // 붙은 뒤에는 머리 칸이 키를 받는다 — 링크는 자바스크립트 없을 때의 길
+                // 하이드레이션 후에는 헤더 셀이 키를 받는다 — 링크는 자바스크립트 없을 때의 길
                 tabIndex={ready ? -1 : undefined}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}

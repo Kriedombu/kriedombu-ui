@@ -1,5 +1,5 @@
 // 컴포넌트 목록 첫 화면(/) — 액션플랜-디자인시스템 D2 「컴포넌트 목록을 층(원자 · 분자 · 유기체 · 템플릿 · 페이지)으로 묶어 컴포넌트 한 쪽씩 「좋음 / 다시」」
-//  층 다섯이 다 있음 · 모든 쪽이 한 층에만(빠진 것 0 · 두 층 0) · 층 머리(이름 · 뜻 · 수) · W2 판정 표시 = docs/W2-컴포넌트판정.json · 링크가 다 열림 · 사용법 세 줄
+//  단계 다섯이 다 있음 · 모든 페이지가 한 단계에만(빠진 것 0 · 두 단계 0) · 단계 헤더(이름 · 뜻 · 수) · W2 판정 표시 = docs/W2-컴포넌트판정.json · 링크가 다 열림 · 사용법 세 줄
 //  기대값은 레지스트리 글에서 읽는다(scripts/lib/paths.mjs — check:layers와 같은 길). 정적 검사는 check:layers
 import { judgements, layers, parts, screens } from "../../scripts/lib/paths.mjs"
 
@@ -21,7 +21,7 @@ const ROWS = [
 ]
 const statusOf = (slug) => J[slug]?.status ?? "판정 안 됨"
 
-/** 화면에 그려진 층 묶음 — [{ layer, h2, meaning, count, rows: [{ slug, href, screen, status, label }] }] */
+/** 화면에 그려진 단계 그룹 — [{ layer, h2, meaning, count, rows: [{ slug, href, screen, status, label }] }] */
 const read = (t) =>
   t.page.locator("section[data-layer]").evaluateAll((secs) =>
     secs.map((s) => ({
@@ -79,14 +79,14 @@ export default {
           "태그"
         )
         for (const [slug, entry] of Object.entries(want)) {
-          // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+          // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
           await t.page.goto(`${t.base}/parts/${slug}`)
           t.ok(
             (await t.$("@part-entry").textContent()).includes(entry),
             `${slug} 쪽 머리`
           )
         }
-        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
         await t.page.goto(`${t.base}/parts/button`)
         t.eq(
           await t.page.locator('[data-testid="part-entry"]').count(),
@@ -197,7 +197,7 @@ export default {
         if (r.status() >= 400) bad.push(`${h} → ${r.status()}`)
       }
       t.eq(bad, [], "열리지 않는 링크")
-      // 눌러서도 열린다 — 첫 줄(원자의 첫 컴포넌트)
+      // 눌러서도 열린다 — 첫 행(원자의 첫 컴포넌트)
       const first = t.page.locator("li[data-slug] a[href]").first()
       const to = await first.getAttribute("href")
       await first.click()

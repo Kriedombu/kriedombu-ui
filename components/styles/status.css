@@ -109,7 +109,7 @@
     box-shadow: 0 0 0 2px var(--background);
   }
 
-  /* 71 뼈대 */
+  /* 71 스켈레톤 */
   .kui-skeleton {
     box-sizing: border-box;
     max-width: 100%;
@@ -169,7 +169,7 @@
     }
   }
 
-  /* 72 진행 막대 · 73 미터 */
+  /* 72 진행 바 · 73 미터 */
   .kui-progress {
     display: grid;
     grid-template-columns: minmax(0, 1fr) fit-content(60%);

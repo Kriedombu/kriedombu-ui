@@ -1,4 +1,4 @@
-// 5 ToggleButton — 명세 10의 테스트 줄 · UC-5
+// 5 ToggleButton — 명세 10의 테스트 · UC-5
 const pressed = (t, id) => t.$(id).getAttribute("aria-pressed")
 
 export default {

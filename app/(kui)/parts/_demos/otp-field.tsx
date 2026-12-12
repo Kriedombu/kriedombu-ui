@@ -94,7 +94,7 @@ export default function OTPFieldDemo() {
       </Section>
       <Section id="states" title="상태">
         <div style={COLS}>
-          <OTPField data-testid="s-empty" label="빈 칸" />
+          <OTPField data-testid="s-empty" label="빈 필드" />
           <OTPField data-testid="s-part" label="채움" defaultValue="123" />
           <OTPField
             data-testid="s-invalid"

@@ -1,6 +1,6 @@
 "use client"
 
-// 71 뼈대 — 실제 글이 올 때 자리가 밀리지 않게 줄 높이가 같다. 언제 보일지(1초 · 4초)는 앱이 고른다(delay 없음)
+// 71 스켈레톤 — 실제 글이 올 때 자리가 밀리지 않게 줄 높이가 같다. 언제 보일지(1초 · 4초)는 앱이 고른다(delay 없음)
 import { Skeleton as HeroSkeleton } from "@heroui/react"
 import type { ReactNode } from "react"
 
@@ -47,7 +47,7 @@ export function Skeleton({
   )
 }
 
-/** 묶음 — 읽는 글 하나, 조각은 모두 장식 */
+/** 그룹 — 읽는 글 하나, 조각은 모두 장식 */
 export function SkeletonGroup({
   label,
   children,

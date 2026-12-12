@@ -38,7 +38,7 @@ export default function InputGroupDemo() {
             prefix="https://"
             suffix="kg"
             defaultValue="kriedombu"
-            description="아래 글은 칸의 안쪽에 맞춥니다."
+            description="아래 글은 필드의 안쪽에 맞춥니다."
           />
           <Field
             data-testid="prefix"

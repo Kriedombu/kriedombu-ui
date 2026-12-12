@@ -20,7 +20,7 @@ const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 const BASE = { name: "김민지", memo: "", mail: false, kind: "box" }
 type Values = typeof BASE
 
-/** 담당자 수정 — 칸 검사 · 거절 · 처리 중 · 성공 */
+/** 담당자 수정 — 필드 검사 · 거절 · 처리 중 · 성공 */
 function Person({
   id,
   mode,
@@ -30,7 +30,7 @@ function Person({
   id: string
   mode?: "reject" | "down" | "danger" | "slow"
   ms?: number
-  /** 「저장 중」 옆 스피너 자리(W2 D2 1) */
+  /** 「저장 중」 옆 스피너 위치(W2 D2 1) */
   spinner?: SpinnerPlacement
 }) {
   const [saved, setSaved] = useState<Values>(BASE)
@@ -134,7 +134,7 @@ function Outside() {
       <FormDialog
         isOpen={isOpen}
         onOpenChange={setOpen}
-        title="바깥에서 연 입력 창"
+        title="바깥에서 연 입력 다이얼로그"
         onSubmit={() => {}}
       >
         <DemoField label="이름" name="outside-name" />
@@ -189,7 +189,7 @@ export default function FormDialogDemo() {
           </FormDialog>
         </div>
       </Section>
-      <Section id="long" title="긴 글 · 많은 칸">
+      <Section id="long" title="긴 글 · 많은 필드">
         <div className="demo-row">
           <FormDialog
             trigger={
@@ -217,17 +217,17 @@ export default function FormDialogDemo() {
           <FormDialog
             trigger={
               <Button variant="outline" data-testid="scoped">
-                구역에서 열기
+                스코프에서 열기
               </Button>
             }
-            title="구역의 값을 물려받습니다"
+            title="스코프의 값을 물려받습니다"
             onSubmit={() => {}}
           >
             <DemoField label="이름" name="scoped-name" />
           </FormDialog>
         </Scope>
       </Section>
-      {/* 창이 길어도 화면이 스크롤되는지 보는 자리 */}
+      {/* 다이얼로그가 길어도 화면이 스크롤되는지 보는 위치 */}
       <div style={{ height: 900 }} />
     </>
   )

@@ -39,7 +39,7 @@ function Account({ kind }: { kind: "in" | "wait" | "guest" }) {
       label: "고객센터",
       items: [{ id: "help", label: "고객센터" }],
     },
-    // 손님에게는 없는 묶음 — 선이 겹치지 않는다
+    // 손님에게는 없는 그룹 — 선이 겹치지 않는다
     {
       id: "out",
       label: "로그아웃",
@@ -174,10 +174,10 @@ function Controlled() {
       <Popover
         trigger={
           <Button variant="outline" data-testid="controlled">
-            조절된 판
+            조절된 패널
           </Button>
         }
-        title="조절된 판"
+        title="조절된 패널"
         isOpen={isOpen}
         onOpenChange={(v) => {
           setOpen(v)
@@ -216,7 +216,7 @@ export default function MenuDemo() {
           <Popover
             trigger={
               <Button variant="outline" data-testid="untitled">
-                제목 없는 판
+                제목 없는 패널
               </Button>
             }
             aria-label="설명"

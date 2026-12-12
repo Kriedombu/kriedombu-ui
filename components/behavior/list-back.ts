@@ -22,7 +22,7 @@ export function listBack(
   return u.pathname + u.search
 }
 
-/** 상세로 갈 주소 — 지금 목록에 조건이 있으면 from으로 싣는다 */
+/** 상세로 갈 주소 — 지금 목록에 조건이 있으면 from으로 포함한다 */
 export function withFrom(href: string, path: string, query: string): string {
   if (!query || href.includes("?")) return href
   return `${href}?${FROM_PARAM}=${encodeURIComponent(`${path}?${query}`)}`

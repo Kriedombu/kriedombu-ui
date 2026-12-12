@@ -85,20 +85,20 @@ export default function BottomSheetDemo() {
           <ConfirmDialog
             trigger={
               <Button variant="outline" data-testid="confirm">
-                확인 창
+                확인 다이얼로그
               </Button>
             }
-            title="확인 창은 가운데"
+            title="확인 다이얼로그는 가운데"
             action="확인"
             onConfirm={() => {}}
           />
           <FormDialog
             trigger={
               <Button variant="outline" data-testid="form">
-                입력 창
+                입력 다이얼로그
               </Button>
             }
-            title="입력 창도 가운데"
+            title="입력 다이얼로그도 가운데"
             onSubmit={() => {}}
           >
             <DemoField label="이름" name="never-name" />

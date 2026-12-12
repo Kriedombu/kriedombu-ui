@@ -1,6 +1,6 @@
 "use client"
 
-// 인증번호 칸(명세 25) — 실제 입력은 하나(input-otp), 보이는 자리는 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
+// 인증번호 필드(명세 25) — 실제 입력은 하나(input-otp), 보이는 자리는 여섯. 숫자만 받고 빈칸 · 하이픈 · 글자는 버린다(05 20-31)
 import { InputOTP } from "@heroui/react"
 import { useId, useRef, useState } from "react"
 
@@ -109,7 +109,7 @@ export function OTPField({
         onKeyDown={(e) => {
           if (isPending && e.key === "Backspace") e.preventDefault()
         }}
-        // 안쪽 입력의 이름(input-otp)을 뺀다 — 컴포넌트의 자리는 루트 하나
+        // 안쪽 입력의 이름(input-otp)을 뺀다 — 컴포넌트의 슬롯은 루트 하나
         data-slot={undefined}
         data-focus-target=""
         aria-label={ariaLabel}

@@ -73,7 +73,7 @@
     {
       "id": "aria-router--2",
       "name": "사용법 추가 코드 예 1",
-      "snippet": "import { AriaRouter } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 앱 라우터의 이동 함수를 넘긴다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)\n<AriaRouter navigate={(href) => navigate(href)} locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n</AriaRouter>"
+      "snippet": "import { AriaRouter } from \"kriedombu-ui\"\n\n// Next가 아닌 앱 — 앱 라우터의 이동 함수를 전달한다(Next 앱은 kriedombu-ui/next의 라우터 컴포넌트)\n<AriaRouter navigate={(href) => navigate(href)} locale=\"ko-KR\" timeZone=\"Asia/Seoul\">\n  {children}\n</AriaRouter>"
     },
     {
       "id": "aria-router--3",

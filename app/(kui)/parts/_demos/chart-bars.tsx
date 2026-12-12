@@ -21,7 +21,7 @@ const wonAxis = (v: number) =>
 
 /** 기준 날 — 그림이 날마다 바뀌지 않게 고정(컴포넌트는 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
 const TODAY = "2026-12-07"
-/** 날짜 축 글 · 툴팁 기간 · 글 요약은 패키지 짧은 꼴(결정 162 G19 — 「10.12」 · 「11.16 - 11.22」 · 다른 해만 연도) */
+/** 날짜 축 글 · 툴팁 기간 · 글 요약은 패키지 짧은 형식(「10.12」 · 「11.16 - 11.22」 · 다른 해만 연도) */
 const SHORT = { style: "short", today: TODAY } as const
 /** 2026-08-31(월)부터 i주 뒤 날짜 값(ISO) */
 const weekDay = (i: number, plus = 0) =>
@@ -172,7 +172,7 @@ export default function BarsDemo() {
       </Section>
       <Section
         id="empty"
-        title="자료 없음 — 제목 · 요약은 남고 차트 자리에 빈 화면"
+        title="데이터 없음 — 제목 · 요약은 남고 차트 영역에 빈 화면"
       >
         <div data-testid="empty" style={{ maxWidth: 560 }}>
           <ChartFrame
@@ -181,7 +181,7 @@ export default function BarsDemo() {
             empty={
               <EmptyState
                 variant="line"
-                title="선택한 기간에 자료가 없습니다."
+                title="선택한 기간에 데이터가 없습니다."
               />
             }
           >

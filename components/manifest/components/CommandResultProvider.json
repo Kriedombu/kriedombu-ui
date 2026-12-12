@@ -3,7 +3,7 @@
   "name": "CommandResultProvider",
   "path": "dist/notice/CommandResult.d.ts",
   "import": "import { CommandResultProvider } from \"kriedombu-ui\"",
-  "summary": "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+  "summary": "명령의 결과를 목록 위 같은 위치에 남길 때(명령한 행이 사라질 수 있음)",
   "avoid": "잠깐 알림은 Toast",
   "description": "",
   "jsDocTags": {},
@@ -30,7 +30,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "결과를 보일 목록 — 자리와 명령 버튼을 함께 래퍼"
+      "description": "결과를 보일 목록 — 영역과 명령 버튼을 함께 래퍼"
     }
   },
   "passthrough": [],

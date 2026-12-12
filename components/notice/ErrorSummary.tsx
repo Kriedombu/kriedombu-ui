@@ -13,7 +13,7 @@ export type ErrorSummaryItem = {
   key: string
   label: string
   message: string
-  /** 칸의 앵커(#id) — 자바스크립트 없이도 칸으로 간다 */
+  /** 필드의 앵커(#id) — 자바스크립트 없이도 필드로 간다 */
   href: string
 }
 export type ErrorSummaryProps = DomProps & {
@@ -21,14 +21,14 @@ export type ErrorSummaryProps = DomProps & {
   items: readonly ErrorSummaryItem[]
   title?: string
   hint?: string
-  /** 그 칸에 포커스 — 없으면 href의 요소로 */
+  /** 그 필드에 포커스 — 없으면 href의 요소로 */
   onGo?: (key: string) => void
 }
 
 const FOCUSABLE =
   'input:not([type="hidden"]):not(:disabled),textarea:not(:disabled),select:not(:disabled),button:not(:disabled),[tabindex]:not([tabindex="-1"])'
 
-/** 앵커의 요소 — 묶음이면 안의 눌리는 요소 */
+/** 앵커의 요소 — 그룹이면 안의 눌리는 요소 */
 function go(href: string) {
   const el = document.getElementById(decodeURIComponent(href.slice(1)))
   if (!el) return
@@ -36,7 +36,7 @@ function go(href: string) {
     el.querySelector<HTMLElement>("[data-focus-target]") ??
     (el.matches(FOCUSABLE) ? el : el.querySelector<HTMLElement>(FOCUSABLE)) ??
     el
-  // 고정 헤더 · 아래 막대에 가리지 않게 — scroll-padding을 지키는 길로
+  // 고정 헤더 · 하단 바에 가리지 않게 — scroll-padding을 지키는 길로
   to.focus({ preventScroll: true })
   ;(to.closest("[data-invalid][data-slot]") ?? to).scrollIntoView({
     block: "nearest",

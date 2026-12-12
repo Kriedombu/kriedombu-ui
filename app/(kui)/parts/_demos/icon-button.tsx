@@ -46,13 +46,13 @@ export default function IconButtonDemo() {
       <Section id="sizes" title="작은 크기">
         <div className="demo-row">
           <IconButton
-            label="줄 수정"
+            label="행 수정"
             icon={<Pencil />}
             size="sm"
             data-testid="sm"
           />
           <IconButton
-            label="줄 삭제"
+            label="행 삭제"
             icon={<Trash2 />}
             size="sm"
             variant="ghost"

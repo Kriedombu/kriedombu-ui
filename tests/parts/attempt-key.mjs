@@ -1,4 +1,4 @@
-// 104 useAttemptKey — 명세 70의 테스트 줄 · UC-104 · 05 60·70-20
+// 104 useAttemptKey — 명세 70의 테스트 케이스 · UC-104 · 05 60·70-20
 import { pick } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -27,7 +27,7 @@ export default {
     "UC-104-01 · 05 같은 내용으로 두 번 — 같은 키 · 서버 효과 하나": async (
       t
     ) => {
-      // 가짜 서버의 답 0.3초(setTimeout) — 쥔 시계로. 두 번 누름이 답 앞에 드는지를 실제 시간에 맡기면 부하에서 둘째 누름이 답 뒤로 나가 새 키가 된다
+      // 가짜 서버의 답 0.3초(setTimeout) — 쥔 시계로. 두 번 클릭이 답 앞에 드는지를 실제 시간에 맡기면 부하에서 두 번째 클릭이 답 뒤로 나가 새 키가 된다
       await t.openHeld()
       await hydrated(t, '[data-testid="send"]')
       await t.$("@send").click()
@@ -136,7 +136,7 @@ export default {
       },
     "UC-104-08 시계를 하루 옮겨도 내용이 같으면 같은 키(시각으로 갈리지 않음)":
       async (t) => {
-        // 쥔 시계(심기만 한 시계는 실제 시간을 따라 흐른다 — check:test-waits ⑬) · 하루는 쪽의 시각에서 센다
+        // 쥔 시계(심기만 한 시계는 실제 시간을 따라 흐른다 — check:test-waits ⑬) · 하루는 페이지의 시각에서 센다
         await t.openHeld()
         await hydrated(t, '[data-testid="send"]')
         await answer(t, "끊김").click()

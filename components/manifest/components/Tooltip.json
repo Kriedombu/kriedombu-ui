@@ -35,7 +35,7 @@
       "defaultValue": {
         "value": "\"top\""
       },
-      "description": "자리 — top(기본) · bottom 등"
+      "description": "위치 — top(기본) · bottom 등"
     },
     "offset": {
       "required": false,

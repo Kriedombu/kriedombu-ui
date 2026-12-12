@@ -1,7 +1,7 @@
-// 36 왼쪽 필터 칸(FilterPanel) — 묶음마다 제목 + 줄. 링크라 자바스크립트 없이도 · 새 탭에서 됨(대런 웹 filter-panel.tsx:18-98)
-// kind="link"는 하나 고르기(주소), kind="check"는 여럿 고르기 — 주소가 있으면 켜고 끄는 링크, 묶음에 onChange가 있으면 체크박스 28(05 10-25)
-// 지금 것은 본문색 + 600(대런의 강조색 글은 11A로 뺌 — 05 10-28). 굵어져도 줄의 글 자리는 그대로(굵은 글을 숨겨 겹침)
-// 드로어(FilterDrawer) 안에서도 같은 칸을 쓴다 — 제목 id가 겹치지 않게 useId
+// 36 왼쪽 필터 영역(FilterPanel) — 그룹마다 제목 + 항목. 링크라 자바스크립트 없이도 · 새 탭에서 됨(대런 웹 filter-panel.tsx:18-98)
+// kind="link"는 하나 고르기(주소), kind="check"는 여럿 고르기 — 주소가 있으면 켜고 끄는 링크, 그룹에 onChange가 있으면 체크박스 28(05 10-25)
+// 지금 것은 본문색 + 600(대런의 강조색 글은 11A로 뺌 — 05 10-28). 굵어져도 항목의 글 위치는 그대로(굵은 글을 숨겨 겹침)
+// 드로어(FilterDrawer) 안에서도 같은 영역을 쓴다 — 제목 id가 겹치지 않게 useId
 import { Check } from "lucide-react"
 import { useId } from "react"
 
@@ -12,10 +12,10 @@ import { SrGap } from "../core/sr-gap.tsx"
 import { CheckboxGroup } from "./Checkbox.tsx"
 
 export type FilterPanelItem = {
-  /** 체크박스 묶음의 값 — 없으면 label */
+  /** 체크박스 그룹의 값 — 없으면 label */
   key?: string
   label: string
-  /** 링크 줄의 주소 — 그 조건을 걸거나(켜고 끄기면 푼) 주소 */
+  /** 링크 항목의 주소 — 그 조건을 걸거나(켜고 끄기면 푼) 주소 */
   href?: string
   isCurrent?: boolean
   /** 글 뒤의 건수 */
@@ -27,15 +27,15 @@ export type FilterPanelGroup = {
   /** link 하나 고르기(기본) · check 여럿 고르기 */
   kind?: "link" | "check"
   items: readonly FilterPanelItem[]
-  /** check 묶음을 주소가 아니라 체크박스로 — 켠 값들 */
+  /** check 그룹을 주소가 아니라 체크박스로 — 켠 값들 */
   onChange?: (keys: string[]) => void
-  /** 묶음 끝의 켜고 끄는 줄 하나(대런 「재고 있음만」) */
+  /** 그룹 끝의 켜고 끄는 항목 하나(대런 「재고 있음만」) */
   toggle?: FilterPanelItem
 }
 
 export type FilterPanelProps = DomProps & {
   groups: readonly FilterPanelGroup[]
-  /** 묶음 제목 단계 — 기본 2 */
+  /** 그룹 제목 단계 — 기본 2 */
   headingLevel?: 2 | 3 | 4 | 5 | 6
   /** 링크는 기록을 더하지 않는다(05 70-7) */
   replace?: boolean
@@ -161,7 +161,7 @@ function Group({
   )
 }
 
-/** 서버 컴포넌트에서도 그린다(체크박스 묶음의 onChange는 앱의 클라이언트 파일에서) */
+/** 서버 컴포넌트에서도 그린다(체크박스 그룹의 onChange는 앱의 클라이언트 파일에서) */
 export function FilterPanel({
   groups,
   headingLevel = 2,

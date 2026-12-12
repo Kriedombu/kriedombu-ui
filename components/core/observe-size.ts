@@ -1,5 +1,5 @@
 // ResizeObserver — 컴포넌트가 ResizeObserver를 쓰는 유일한 길(린트 no-restricted-syntax · 이 파일만 예외)
-// 콜백 일(재기 · 상태 · CSS 변수 · 속성 · 요소 넣고 빼기)은 다음 그림(requestAnimationFrame)에서 한 번 한다.
+// 콜백 일(측정 · 상태 · CSS 변수 · 속성 · 요소 넣고 빼기)은 다음 그림(requestAnimationFrame)에서 한 번 한다.
 // ResizeObserver 콜백 안에서 배치를 바꾸면 같은 그림의 알림 고리에서 이미 알린 요소의 크기가 다시 바뀌어 남고, 브라우저는
 // 「ResizeObserver loop completed with undelivered notifications」 오류를 낸다(MDN ResizeObserver — 콜백의 바꿈은 다음 프레임으로 ·
 // 2026-12-04 스팀덱 리눅스 웹킷 form-dialog UC-57-14 15번 중 13번). rAF는 다음 그림의 배치 · ResizeObserver 앞에 돌아 한 그림 늦을 뿐 고리가 없다.

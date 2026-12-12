@@ -1,5 +1,5 @@
 // 컴포넌트마다 사용법 블록(액션플랜-디자인시스템 D4 「컴포넌트마다 사용법(언제 · 사용하지 않을 때 · 속성 · 짧은 코드)」) — 모든 컴포넌트 페이지 헤더
-//  ① 블록이 있다(빠짐 0) · 층 = 레지스트리 줄의 layer · 언제 · 사용하지 않을 때 · 속성 · 이유 · 코드 = 데이터(app/(kui)/parts/usage.ts)
+//  ① 블록이 있다(빠짐 0) · 단계 = 레지스트리 행의 layer · 언제 · 사용하지 않을 때 · 속성 · 이유 · 코드 = 데이터(app/(kui)/parts/usage.ts)
 //  ② 블록 안에 포커스 가는 것 · 누르는 것은 코드 블록(121)의 복사 버튼 하나 · 코드 블록의 언어 = 데이터(lang · 없으면 tsx) ·
 //     h1 바로 뒤(앱 공용 줄이 있으면 그 뒤) · 컴포넌트 데모(Scope)보다 위. 컴포넌트 테스트는 캔버스 보기(블록 없음)에서 돌아 이 버튼이 끼지 않는다(아래 캔버스 보기 테스트)
 //  ③ axe 0(블록) — 라이트 · 기기 다크(colorScheme dark → ThemeScript가 루트를 다크로)
@@ -10,17 +10,17 @@ import { parts } from "../../scripts/lib/paths.mjs"
 import { USAGE, usageLang } from "../../app/(kui)/parts/usage.ts"
 
 const P = parts()
-// 묶음 = 레지스트리 파일(_registry/<묶음>.ts) — 줄의 group이 비어 있는 묶음이 있어 파일 이름으로 나눈다
+// 그룹 = 레지스트리 파일(_registry/<묶음>.ts) — 행의 group이 비어 있는 그룹이 있어 파일 이름으로 나눈다
 const groupOf = (p) => p.file.split("/").pop().replace(/\.ts$/, "")
 const groups = [...new Set(P.map(groupOf))]
 
 const go = async (t, slug) => {
-  // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+  // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
   await t.page.goto(`${t.base}/parts/${slug}`, { waitUntil: "load" })
   await t.page.evaluate(() => document.fonts.ready)
 }
 
-/** 그려진 블록 — 칸마다 글 · 속성 줄 · 코드 · 포커스 가는 것 수 · 자리 */
+/** 그려진 블록 — 칸마다 글 · 속성 행 · 코드 · 포커스 가는 것 수 · 위치 */
 const read = (t) =>
   t.page.evaluate(() => {
     const b = document.querySelector('[data-testid="usage"]')
@@ -135,7 +135,7 @@ for (const g of groups) {
     )
 }
 
-// 캔버스 보기(canvas — 컴포넌트 테스트가 도는 판)에는 블록이 없고 데모가 h1(· 앱 공용 줄) 바로 뒤 — 문서 블록이 컴포넌트 테스트의 자리를 밀지 않게 막는다
+// 캔버스 보기(canvas — 컴포넌트 테스트가 도는 보기)에는 블록이 없고 데모가 h1(· 앱 공용 줄) 바로 뒤 — 문서 블록이 컴포넌트 테스트의 위치를 밀지 않게 막는다
 tests[
   "D4 캔버스 보기(x-kui-view: canvas) — 블록 0 · 데모가 h1 바로 뒤(컴포넌트 테스트의 자리 그대로)"
 ] = Object.assign(
@@ -162,7 +162,7 @@ tests[
   { context: { extraHTTPHeaders: { "x-kui-view": "canvas" } } }
 )
 
-// 블록은 문서 판(docs)에서 잰다 — 컴포넌트 테스트 판의 머리(x-kui-view: canvas · scripts/check-parts.mjs)를 비움
+// 블록은 문서 보기(docs)에서 검사한다 — 컴포넌트 테스트 보기의 요청 헤더(x-kui-view: canvas · scripts/check-parts.mjs)를 비움
 export default {
   slug: "parts-usage",
   path: "/",

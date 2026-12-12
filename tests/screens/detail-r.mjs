@@ -197,7 +197,7 @@ export default {
         await t.page.waitForURL(/\/orders\/OR-\d+\?from=/)
         await t.page.reload()
         await hydrated(t, '[data-slot="breadcrumb"] a')
-        // SetCrumb parentHref는 붙은 뒤 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
+        // SetCrumb parentHref는 하이드레이션 후 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
         const crumb = t.page.locator(
           '[data-slot="breadcrumb"] a[href^="/screens/admin/orders?"]',
           { hasText: "주문 목록" }

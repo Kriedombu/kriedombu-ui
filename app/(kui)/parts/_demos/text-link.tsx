@@ -20,7 +20,7 @@ export default function TextLinkDemo() {
           </TextLink>
           를 보십시오.
         </p>
-        <Panel title="판 안">
+        <Panel title="패널 안">
           <p>
             찾는 답이 없으면{" "}
             <TextLink data-testid="in-panel" href="#text">
@@ -89,7 +89,7 @@ export default function TextLinkDemo() {
           </table>
         </div>
       </Section>
-      <Section id="notice" title="알림 · 칸 오류 · 오류 요약">
+      <Section id="notice" title="얼럿 · 필드 오류 · 오류 요약">
         <Alert
           tone="warning"
           title="한도가 얼마 남지 않았습니다"
@@ -155,7 +155,7 @@ export default function TextLinkDemo() {
             전체 보기
           </TextLink>
         </div>
-        {/* 세로 flex 칸 — 링크가 칸 너비로 늘어도 글은 시작 쪽(결함 F10) */}
+        {/* 세로 flex 영역 — 링크가 영역 너비로 늘어도 글은 시작 쪽 */}
         <div className="flex flex-col gap-1" data-testid="alone-col">
           <TextLink data-testid="alone-stretch" href="#all" isStandalone>
             데모 항목 05

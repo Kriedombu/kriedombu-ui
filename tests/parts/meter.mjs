@@ -1,8 +1,8 @@
-// 73 Meter — 명세 50의 테스트 줄 · UC-73
+// 73 Meter — 명세 50의 테스트 케이스 · UC-73
 import { axe } from "../axe.mjs"
 import { K, holdTransition } from "../lib.mjs"
 
-// 역할 · 값은 막대(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
+// 역할 · 값은 바(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
 const meter = (t, id) =>
   t.$(`@${id}`).evaluate((root) => {
     const el = root.querySelector('[role="meter"]')
@@ -115,7 +115,7 @@ export default [
           "속성"
         )
         t.ok(/meter "정원"/.test(await t.aria("@seats")), "이름")
-        // 라벨 · 값 텍스트는 역할 밖 — 루트에 역할이 없고 라벨은 막대 앞 글(결정 174 C7)
+        // 라벨 · 값 텍스트는 역할 밖 — 루트에 역할이 없고 라벨은 바 앞 글(결정 174 C7)
         t.eq(await t.$("@seats").getAttribute("role"), null, "루트 역할 없음")
         t.eq(
           await t
@@ -202,7 +202,7 @@ export default [
           )
         },
       "지연 주입 — 처음 그림은 0에서 차오르는 중(W2 D2 73)": async (t) => {
-        // 처음 그림: 차오름을 60초로 — 다 그린 뒤에도 아직 차오르는 중(옛 꼴은 바로 23%)
+        // 처음 그림: 차오름을 60초로 — 다 그린 뒤에도 아직 차오르는 중(옛 패턴은 바로 23%)
         await slowFill(t, "animation-duration:60s !important")
         await t.open()
         await t.frames(5)
@@ -217,8 +217,8 @@ export default [
           )
           await t.open()
           t.near(await shareNow(t, "seats"), 23.33, 0.5, "처음은 바로")
-          // 모션 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 템플릿 뒤 읽으면 누름부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
-          // 시각에 매인다(79 stepper와 같은 꼴 · 2026-12-04 훑기 — tests/lib.mjs holdTransition)
+          // 모션 붙잡기 — 전환을 길이의 2% 지점에 멈춰 읽는다. 몇 템플릿 뒤 읽으면 클릭부터의 실제 시간만큼 더 차서(빠른 시작 곡선 — 부하 1.4초쯤이면 한도 0.3을 넘음)
+          // 시각에 매인다(79 stepper와 같은 패턴 · 2026-12-04 훑기 — tests/lib.mjs holdTransition)
           const [add] = await holdTransition(t.page, {
             target: '[data-testid="seats"] .kui-progress-fill',
             prop: "width",

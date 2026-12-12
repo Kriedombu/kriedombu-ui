@@ -1,9 +1,9 @@
 "use client"
 
-// 시간 선택(명세 26) — 구획(오전/오후 · 시 · 분). 바깥 상자는 17의 달력 없는 꼴과 같이 평범한 div(중복 id)
-// 칸 옆에 「오전 | 오후」 나눔 버튼(결정 104 ① · SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
-// Tab은 고른 칸(없으면 첫 칸)에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space는 고름. 구획의 방향키 · 글자 입력도 그대로.
-// 24시간제(구획에 오전/오후가 없음)에는 그리지 않는다
+// 시간 선택(명세 26) — 세그먼트(오전/오후 · 시 · 분). 바깥 상자는 17의 달력 없는 형태와 같이 평범한 div(중복 id)
+// 필드 옆에 「오전 | 오후」 나눔 버튼(결정 104 ① · SAP Fiori TimePicker · Material 3 time picker의 period selector) — APG Radio Group:
+// Tab은 고른 항목(없으면 첫 항목)에 한 번 · 방향키는 옮기며 고름(끝에서 돌아감) · Space는 고름. 세그먼트의 방향키 · 글자 입력도 그대로.
+// 24시간제(세그먼트에 오전/오후가 없음)에는 그리지 않는다
 import type { Time } from "@internationalized/date"
 import { TimeField as HeroTimeField } from "@heroui/react"
 import { useContext, useId, useRef, type KeyboardEvent } from "react"
@@ -35,13 +35,13 @@ export type TimeFieldProps = DomProps &
     /** 선택할 수 있는 시각 — 밖이면 떠날 때 오류 */
     minValue?: string
     maxValue?: string
-    /** 12 = 오전/오후 구획 + 칸 옆 「오전 | 오후」(기본 · 데모) · 24 = 24시간제(나눔 버튼 없음) */
+    /** 12 = 오전/오후 세그먼트 + 필드 옆 「오전 | 오후」(기본 · 데모) · 24 = 24시간제(나눔 버튼 없음) */
     hourCycle?: 12 | 24
   }
 
 /**
- * 칸 옆 「오전 | 오후」 — TimeField 컨텍스트의 구획 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 구획이 채워짐).
- * 폼에 따로 나가지 않게 input이 아닌 button[role=radio]로 그린다(값은 TimeField의 숨은 칸 하나)
+ * 필드 옆 「오전 | 오후」 — TimeField 컨텍스트의 세그먼트 상태를 그대로 바꾼다(setSegment — 일부만 친 때도 오전/오후 세그먼트가 채워짐).
+ * 폼에 따로 나가지 않게 input이 아닌 button[role=radio]로 그린다(값은 TimeField의 숨은 필드 하나)
  */
 function PeriodToggle({
   isDisabled,
@@ -58,7 +58,7 @@ function PeriodToggle({
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const seg = state?.segments.find((x) => x.type === "dayPeriod")
   if (!state || !seg) return null
-  // 구획 값 — 오전 0 · 오후 1(react-stately IncompleteDate의 dayPeriod)
+  // 세그먼트 값 — 오전 0 · 오후 1(react-stately IncompleteDate의 dayPeriod)
   const picked = seg.isPlaceholder ? null : seg.value === 1 ? 1 : 0
   const pick = (i: number) => {
     if (isDisabled || isLocked || i === picked) return
@@ -142,7 +142,7 @@ export function TimeField({
   ...rest
 }: TimeFieldProps) {
   const copy = useCopy().time
-  // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 묶음의 읽기 전용을 말하지 않는다(결정 184)
+  // 읽기 전용은 이름에 — NVDA는 시각 조각(값조절기) · 오전 오후 그룹의 읽기 전용을 말하지 않는다(결정 184)
   const readOnly = useCopy().select.readOnly
   const said = isReadOnly && readOnly
   const ariaLabel = rest["aria-label"] as string | undefined
@@ -215,7 +215,7 @@ export function TimeField({
         isReadOnly,
         isDisabled,
         isRequired,
-        // 하이드레이션 전에는 구획을 잠근다(05 20-5) — 모양은 그대로
+        // 하이드레이션 전에는 세그먼트를 잠근다(05 20-5) — 모양은 그대로
         isPending: isPending || !ready,
       })}
       ref={rootRef}

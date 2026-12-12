@@ -4,7 +4,7 @@
   "path": "dist/overlay/StickyBarItem.d.ts",
   "import": "import { StickyBarItem } from \"kriedombu-ui\"",
   "summary": "화면 아래에 붙어 합계와 주요 액션을 늘 보일 때 — 여러 개 담기 · 바뀐 것 저장",
-  "avoid": "칸 몇 개인 폼의 저장은 ButtonGroup",
+  "avoid": "필드 몇 개인 폼의 저장은 ButtonGroup",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",

@@ -1,4 +1,4 @@
-// 109 InputGroup — 명세 109의 테스트 줄과 유즈케이스 UC-109
+// 109 InputGroup — 명세 109의 테스트 케이스와 유즈케이스 UC-109
 import {
   axName,
   beforeHydration,
@@ -118,7 +118,7 @@ export default {
     },
     "UC-109-03 · 04 Tab 순서 · 버튼을 눌러도 포커스가 튀지 않음 · 24 · 처리 중 다시 나가지 않음":
       async (t) => {
-        // 데모의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+        // 데모의 처리 중 0.8초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 클릭이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 패턴 「3 ≠ 1」)
         await t.openHeld()
         await control(t, "btn").focus()
         // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
@@ -207,7 +207,7 @@ export default {
         await t.page
           .locator('[data-slot="tooltip"]')
           .waitFor({ timeout: WAIT_MS })
-        // 툴팁이 들어오는 모션이 끝날 때까지(뒤 자리 읽기가 그 사이 값을 재지 않게)
+        // 툴팁이 들어오는 모션이 끝날 때까지(뒤 위치 읽기가 그 사이 값을 측정하지 않게)
         await t.still('[data-slot="tooltip"]')
         t.ok(await t.page.locator('[data-slot="tooltip"]').isVisible(), "툴팁")
         t.eq(

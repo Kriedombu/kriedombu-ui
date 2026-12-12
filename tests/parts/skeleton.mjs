@@ -1,4 +1,4 @@
-// 71 Skeleton · SkeletonGroup — 명세 50의 테스트 줄 · UC-71 · UC-라-07
+// 71 Skeleton · SkeletonGroup — 명세 50의 테스트 · UC-71 · UC-라-07
 import { K } from "../lib.mjs"
 const top = (t, s) =>
   t.$(s).evaluate((el) => el.getBoundingClientRect().y + window.scrollY)

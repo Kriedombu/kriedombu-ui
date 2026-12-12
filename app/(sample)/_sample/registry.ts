@@ -1,18 +1,18 @@
-// 샘플 화면과 템플릿의 등록표 — 첫 화면 목차 · 검토 막대 · 공통 테스트(check-common의 [data-screen] 링크)가 여기서 읽는다
-// layer는 Atomic Design 층(app/(kui)/parts/layers.ts) — 샘플 화면 = 페이지 · 화면 템플릿 = 템플릿
-// slug는 테스트 파일(tests/screens/<slug>.mjs)의 이름과 같다. 화면을 더하는 쪽은 이 표에 한 줄
+// 샘플 화면과 템플릿의 등록표 — 첫 화면 목차 · 검토 바 · 공통 테스트(check-common의 [data-screen] 링크)가 여기서 읽는다
+// layer는 Atomic Design 단계(app/(kui)/parts/layers.ts) — 샘플 화면 = 페이지 · 화면 템플릿 = 템플릿
+// slug는 테스트 파일(tests/screens/<slug>.mjs)의 이름과 같다. 화면을 더하는 쪽은 이 표에 한 행
 import type { LayerName } from "../../(kui)/parts/layers"
 
 export type ScreenEntry = {
-  /** 명세 70의 절 이름 */
+  /** 명세 70의 섹션 이름 */
   no: string
   slug: string
   title: string
   /** 처음 여는 주소(상태 없음) */
   path: string
-  /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 샘플 화면 파일마다 레지스트리 줄을 찾을 때 함께 본다 */
+  /** 이 화면에서만 들어가는 다음 주소(제출 뒤 화면 등) — 잔재 검사 5가 샘플 화면 파일마다 레지스트리 항목을 찾을 때 함께 본다 */
   steps?: string[]
-  /** 예제 페이지(D10 ⑤) — 템플릿마다 실제 내용을 넣은 한 장 · 파일은 golden/<slug>.tsx(패키지에 실림) · 레지스트리 golden/golden.json */
+  /** 예제 페이지(D10 ⑤) — 템플릿마다 실제 내용을 넣은 한 페이지 · 파일은 golden/<slug>.tsx(패키지에 포함됨) · 레지스트리 golden/golden.json */
   group: "샘플 화면" | "화면 템플릿" | "예제 페이지"
   layer: LayerName
 }

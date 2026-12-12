@@ -5,7 +5,7 @@
   "import": "import { Popover } from \"kriedombu-ui\"",
   "summary": "Menu — 동작과 링크 목록(계정 · 행 메뉴) · Popover — 짧은 설명(배송비 기준)",
   "avoid": "값 선택은 Select · 긴 안내는 FormDialog(info)",
-  "description": "popover 판 — 짧은 설명(명세 62). 제목이 없으면 aria-label을 준다",
+  "description": "popover 패널 — 짧은 설명(명세 62). 제목이 없으면 aria-label을 준다",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
@@ -85,7 +85,7 @@
     {
       "id": "popover--1",
       "name": "데모 앱 /parts/menu",
-      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">조절된 판</Button>}\n  title=\"조절된 판\"\n  isOpen={isOpen}\n  onOpenChange={(v) => {\n    setOpen(v)\n    setN((x) => x + 1)\n  }}\n>\n  <Button variant=\"outline\" size=\"sm\" onPress={() => setOpen(false)}>\n    안에서 닫기\n  </Button>\n</Popover>"
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">조절된 패널</Button>}\n  title=\"조절된 패널\"\n  isOpen={isOpen}\n  onOpenChange={(v) => {\n    setOpen(v)\n    setN((x) => x + 1)\n  }}\n>\n  <Button variant=\"outline\" size=\"sm\" onPress={() => setOpen(false)}>\n    안에서 닫기\n  </Button>\n</Popover>"
     },
     {
       "id": "popover--2",
@@ -95,7 +95,7 @@
     {
       "id": "popover--3",
       "name": "데모 앱 /parts/menu",
-      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">제목 없는 판</Button>}\n  aria-label=\"설명\"\n  placement=\"end\"\n>\n  제목이 없으면 이름을 줍니다.\n</Popover>"
+      "snippet": "import { Button, Popover } from \"kriedombu-ui\"\n\n<Popover\n  trigger={<Button variant=\"outline\">제목 없는 패널</Button>}\n  aria-label=\"설명\"\n  placement=\"end\"\n>\n  제목이 없으면 이름을 줍니다.\n</Popover>"
     }
   ]
 }

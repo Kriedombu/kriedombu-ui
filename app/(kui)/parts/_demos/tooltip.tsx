@@ -15,7 +15,7 @@ import {
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 접은 사이드 내비게이션의 꼴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
+/** 접은 사이드 내비게이션의 패턴 — 기다림 0 · 오른쪽 8 · 이름과 같은 글이라 잇지 않는다 */
 function Rail({ isOpen }: { isOpen: boolean }) {
   return (
     <nav
@@ -78,10 +78,10 @@ export default function TooltipDemo() {
           </Button>
         </div>
       </Section>
-      <Section id="sides" title="자리 넷">
+      <Section id="sides" title="위치 넷">
         <div className="demo-row" style={{ justifyContent: "center" }}>
           {(["top", "bottom", "start", "end"] as const).map((p) => (
-            <Tooltip key={p} content={`${p} 자리`} placement={p}>
+            <Tooltip key={p} content={`${p} 위치`} placement={p}>
               <Button variant="outline" data-testid={`side-${p}`}>
                 {p}
               </Button>
@@ -137,7 +137,7 @@ export default function TooltipDemo() {
             title="안내"
           >
             <IconButton
-              label="창 안 설명"
+              label="다이얼로그 안 설명"
               icon={<Info />}
               data-testid="in-dialog"
             />
@@ -146,9 +146,9 @@ export default function TooltipDemo() {
       </Section>
       <Section id="scope" title="roomy · 다크 스코프">
         <Scope density="roomy" radius="up" mode="dark">
-          <Tooltip content="구역의 툴팁">
+          <Tooltip content="스코프의 툴팁">
             <Button variant="outline" data-testid="scoped">
-              구역
+              스코프
             </Button>
           </Tooltip>
         </Scope>

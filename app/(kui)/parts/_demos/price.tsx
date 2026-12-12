@@ -52,7 +52,7 @@ export default function PriceDemo() {
           ))}
         </div>
       </Section>
-      <Section id="narrow" title="칸 너비 150">
+      <Section id="narrow" title="영역 너비 150">
         <div data-testid="w150" style={{ width: 150 }}>
           <Price
             data-testid="p150"

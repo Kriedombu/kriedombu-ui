@@ -1,10 +1,10 @@
-// 컴포넌트 동작 판정 표의 테스트 — docs/판정-표.json을 읽어 tests/judgement.mjs로 줄마다 돈다(첫 일 3절 8 · 4절 :96)
-// 기준 주소: 사본(KUI_SOURCE=copy — 레포의 검토 빌드) · 묶음(KUI_SOURCE=pack — `pnpm pkg:app`의 앱) 두 곳을 차례로 돌고
-//   ① 두 곳 모두 기대대로인가 ② 보기마다의 실제 값이 두 곳에서 같은가(다르면 결함)를 본다. 빈 앱은 원문 자리인 W4a
-// 먼저: `pnpm build:review`(사본) · `pnpm pkg:app`(묶음 — KUI_PACK_DIR)
-// 환경: SOURCES=copy,pack(기본 둘) · ENGINES=chromium,firefox,webkit · ONLY=button,toast(컴포넌트 쪽) · PART=1/3(컴포넌트 몫) · GREP=정규식(줄 id · 요청)
-//       REPEAT=n(고른 줄 n벌 — 부하 반복 · 둘째 벌부터 키에 「#k」)
-//       PARTS_CONCURRENCY(기본 2 — 결정 93 · 94) · KUI_BASE=주소(이미 떠 있는 서버를 잴 때 — 한 곳만)
+// 컴포넌트 동작 판정 표의 테스트 — docs/판정-표.json을 읽어 tests/judgement.mjs로 행마다 돈다(첫 일 3절 8 · 4절 :96)
+// 기준 주소: 사본(KUI_SOURCE=copy — 레포의 검토 빌드) · 패키지(KUI_SOURCE=pack — `pnpm pkg:app`의 앱) 두 곳을 차례로 돌고
+//   ① 두 곳 모두 기대대로인가 ② 보기마다의 실제 값이 두 곳에서 같은가(다르면 결함)를 본다. 빈 앱은 원문 위치인 W4a
+// 먼저: `pnpm build:review`(사본) · `pnpm pkg:app`(패키지 — KUI_PACK_DIR)
+// 환경: SOURCES=copy,pack(기본 둘) · ENGINES=chromium,firefox,webkit · ONLY=button,toast(컴포넌트 페이지) · PART=1/3(컴포넌트 샤드) · GREP=정규식(행 id · 요청)
+//       REPEAT=n(고른 행 n회 — 부하 반복 · 둘째 회부터 키에 「#k」)
+//       PARTS_CONCURRENCY(기본 2 — 결정 93 · 94) · KUI_BASE=주소(이미 떠 있는 서버를 검사할 때 — 한 곳만)
 import { execFileSync } from "node:child_process"
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import os from "node:os"
@@ -16,7 +16,7 @@ const REPO = path.resolve(import.meta.dirname, "..")
 const { loadTable, runnable, checkShape, runRow } =
   await import("../tests/judgement.mjs")
 
-/** 두 곳의 보기 값이 처음 갈리는 자리 — 글이면 처음 다른 줄을 보인다(접근 트리처럼 긴 값) */
+/** 두 곳의 보기 값이 처음 갈리는 위치 — 글이면 처음 다른 줄을 보인다(접근 트리처럼 긴 값) */
 function where(a, b) {
   const i = a.findIndex((x, n) => !isDeepStrictEqual(x, b[n]))
   const [x, y] = [a[i], b[i]]
@@ -30,7 +30,7 @@ function where(a, b) {
   return `보기 ${i + 1}: 사본 ${JSON.stringify(x)?.slice(0, 200)} · 묶음 ${JSON.stringify(y)?.slice(0, 200)}`
 }
 
-/** 등록표의 컴포넌트 쪽 — app/(kui)/parts/_registry/*.ts의 slug */
+/** 등록표의 컴포넌트 페이지 — app/(kui)/parts/_registry/*.ts의 slug */
 function registeredParts() {
   const dir = path.join(REPO, "app/(kui)/parts/_registry")
   return readdirSync(dir)
@@ -57,8 +57,8 @@ const rows = runnable(table).filter(
 )
 
 if (!process.env.JUDGE_CHILD) {
-  // ── 부모: 표의 꼴을 보고, 기준 주소마다 아이를 띄워 돌고, 두 곳을 맞댄다
-  // ONLY가 있으면 그 컴포넌트만 갈래 넷을 갖췄는지 본다(나눠 돌 때)
+  // ── 부모: 표의 형식을 보고, 기준 주소마다 아이를 띄워 돌고, 두 곳을 맞댄다
+  // ONLY가 있으면 그 컴포넌트만 종류 넷을 갖췄는지 본다(나눠 돌 때)
   const parts = registeredParts()
   const shape = checkShape(
     table,
@@ -109,7 +109,7 @@ if (!process.env.JUDGE_CHILD) {
       failed = true
     }
   }
-  // 두 곳 맞대기 — 같은 줄 · 같은 엔진에서 통과 여부와 보기 값이 같아야 한다
+  // 두 곳 맞대기 — 같은 행 · 같은 엔진에서 통과 여부와 보기 값이 같아야 한다
   const diffs = []
   if (results.copy && results.pack) {
     const keys = new Set([
@@ -142,12 +142,12 @@ if (!process.env.JUDGE_CHILD) {
   process.exit(0)
 }
 
-// ── 아이: 기준 주소 하나(KUI_SOURCE)에서 줄을 돈다
+// ── 아이: 기준 주소 하나(KUI_SOURCE)에서 행을 돈다
 const { chromium, firefox, webkit } = await import("playwright")
 const { startServer } = await import("./lib/server.mjs")
 const { closeWithin, runUnit, unitLimit } =
   await import("./lib/line-timeout.mjs")
-// 시간 제한 단위 = 판정 줄 하나(기준 주소 · 엔진 · 줄 id). 상한 = 60초 — 2026-12-01 잰 가장 긴 줄 2.6초(webkit · menu/가1 · 동시 2)의 약 23배. 줄 안의 동작 · 읽기 하나의 상한은 WAIT_MS(tests/lib.mjs — 30초 · 끊는 자리일 뿐) · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 판정 행 하나(기준 주소 · 엔진 · 행 id). 상한 = 60초 — 2026-12-01 측정한 가장 긴 행 2.6초(webkit · menu/가1 · 동시 2)의 약 23배. 행 안의 동작 · 읽기 하나의 상한은 WAIT_MS(tests/lib.mjs — 30초 · 끊는 위치일 뿐) · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(60_000)
 const ENGINES = { chromium, firefox, webkit }
 const engines = (process.env.ENGINES ?? "chromium,firefox,webkit")
@@ -166,8 +166,8 @@ const results = {}
 const failures = []
 try {
   for (const e of engines) {
-    // REPEAT=n — 고른 줄을 n벌 함께 돈다(고친 줄을 부하를 건 채 되풀이 — 동시 수는 PARTS_CONCURRENCY · 명령 하나 안에서).
-    // 첫 벌의 키는 그대로(사본 ↔ 묶음 맞대기) · 둘째 벌부터 「#k」
+    // REPEAT=n — 고른 행을 n회 함께 돈다(고친 행을 부하를 건 채 되풀이 — 동시 수는 PARTS_CONCURRENCY · 명령 하나 안에서).
+    // 첫 회의 키는 그대로(사본 ↔ 패키지 맞대기) · 둘째 회부터 「#k」
     const tasks = rows.flatMap((row) =>
       Array.from({ length: Number(process.env.REPEAT ?? 1) }, (_, k) => ({
         row,
@@ -183,8 +183,8 @@ try {
           const spec = row.테스트
           if (spec.엔진 && !spec.엔진.includes(e)) continue
           try {
-            // 판정 줄 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 안쪽 기다림이 풀리지 않아도 그 줄 이름으로 빨강
-            // 이름에 기준 주소를 넣지 않는다 — 실패 글이 보기 값(seen)이 되어 사본 ↔ 묶음을 맞대므로
+            // 판정 행 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 안쪽 기다림이 풀리지 않아도 그 행 이름으로 실패
+            // 이름에 기준 주소를 넣지 않는다 — 실패 글이 보기 값(seen)이 되어 사본 ↔ 패키지를 맞대므로
             const seen = await runUnit(key, LIMIT, async (own) => {
               const ctx = own(
                 await browser.newContext({
@@ -199,7 +199,7 @@ try {
               )
               await injectLate(ctx)
               const page = await ctx.newPage()
-              // 안쪽 기다림의 상한은 공용 WAIT_MS 하나(tests/lib.mjs) — 부하에서 보통 0.2초인 기다림이 몇 초가 되어도 줄 하나의 제한(60초)이 묶는다
+              // 안쪽 기다림의 상한은 공용 WAIT_MS 하나(tests/lib.mjs) — 부하에서 보통 0.2초인 기다림이 몇 초가 되어도 행 하나의 제한(60초)이 묶는다
               page.setDefaultTimeout(WAIT_MS)
               const errors = []
               const ignored =
@@ -221,7 +221,7 @@ try {
                 }),
                 row
               )
-              // 오류거름 — 그 줄에서만 거르는 알려진 경고(정규식). 웹킷의 react-aria 판 자리 잡기 ResizeObserver 경고처럼(tests/parts/menu.mjs와 같음)
+              // 오류거름 — 그 행에서만 거르는 알려진 경고(정규식). 웹킷의 react-aria 판 자리 잡기 ResizeObserver 경고처럼(tests/parts/menu.mjs와 같음)
               const left = spec.오류거름
                 ? errors.filter((x) => !new RegExp(spec.오류거름).test(x))
                 : errors

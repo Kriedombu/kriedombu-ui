@@ -1,9 +1,9 @@
 "use client"
 
-// 화면6 폼 — 템플릿 FocusPage가 판 · 제목(--t) · 설명(--x)을 그림(결정 162 G15) · 65 알림(판 밖 위, 실패 때 — 템플릿 notice) · 13 메일 · 24 비밀번호(보기) · 28 유지 · 1 primary 버튼(꽉 참) · 안내 글
-// 빈 칸과 형식은 제출할 때 → 첫 오류 칸 포커스. 실패하면 폼 위 알림(남은 시도) + 두 칸 오류 + 첫 칸 포커스. 처리 중에는 칸과 버튼이 잠긴다.
+// 화면6 폼 — 템플릿 FocusPage가 패널 · 제목(--t) · 설명(--x)을 그림(결정 162 G15) · 65 얼럿(패널 밖 위, 실패 때 — 템플릿 notice) · 13 메일 · 24 비밀번호(보기) · 28 유지 · 1 primary 버튼(꽉 참) · 안내 글
+// 빈 필드와 형식은 제출할 때 → 첫 오류 필드 포커스. 실패하면 폼 위 얼럿(남은 시도) + 두 필드 오류 + 첫 필드 포커스. 처리 중에는 필드와 버튼이 잠긴다.
 // 하이드레이션 전에 적은 글과 유지 체크는 붙은 직후 받는다(13 · 28이 DOM 값을 이어받음). 하이드레이션 전 제출은 아무 일도 하지 않는다(method="dialog").
-// 들어간 뒤 뒤로 가기가 로그인으로 돌아오지 않게 replace. 별표 없음. 잠김 · 막힌 계정도 버튼을 막지 않고 누르면 알림(05 60·70-27)
+// 들어간 뒤 뒤로 가기가 로그인으로 돌아오지 않게 replace. 별표 없음. 잠김 · 막힌 계정도 버튼을 막지 않고 누르면 얼럿(05 60·70-27)
 import { useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { useRouter } from "next/navigation"
@@ -137,7 +137,7 @@ export function LoginForm({
       focusFirstError(form.current)
     }
   }
-  // 판 위 이름(top) — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16(W2 판정 4 — 템플릿 FocusPage의 한 열이 쥠)
+  // 패널 위 이름(top) — 고리 24 + 이름 20/28 · 700 · 고리↔글 8 · 패널과 사이 16(W2 판정 4 — 템플릿 FocusPage의 한 열이 쥠)
   const top = (
     <p
       className="m-0 flex items-center justify-center gap-(--kui-space-2) text-(length:--kui-t) leading-(--kui-t-lh) font-bold"
@@ -148,7 +148,7 @@ export function LoginForm({
       {screenCopy.login.intro}
     </p>
   )
-  // 실패 · 성공 알림은 판 밖 위(템플릿 notice — 결정 148 · 결정 162 G15-1)
+  // 실패 · 성공 얼럿은 패널 밖 위(템플릿 notice — 결정 148 · 결정 162 G15-1)
   const alert = notice && (
     <Alert
       tone={notice.tone}
@@ -163,7 +163,7 @@ export function LoginForm({
       )}
     </Alert>
   )
-  // 판 안 맨 위 제목 · 설명은 템플릿이 그린다(header — 결정 162 G15) · 판 안은 폼만
+  // 패널 안 맨 위 제목 · 설명은 템플릿이 그린다(header — 결정 162 G15) · 패널 안은 폼만
   const body = (
     <form
       ref={form}

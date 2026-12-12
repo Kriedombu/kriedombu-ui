@@ -4,7 +4,7 @@
   "path": "dist/layout/Grid.d.ts",
   "import": "import { CardGrid } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 열은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 숨기지 않음 — 마지막 행 빈칸은 두고, 행을 맞추려면 카드 개수(데이터)로",
   "description": "카드 줄 세우기 — 목록(ul)이라 「몇 개 가운데 몇 번째」가 읽힌다",
   "jsDocTags": {},
   "layer": "원자",
@@ -44,7 +44,7 @@
       "defaultValue": {
         "value": "\"vertical\""
       },
-      "description": "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 그리드 하나에 방향 하나(카드에는 적지 않음)"
+      "description": "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 열 256으로 채움) — 그리드 하나에 방향 하나(카드에는 적지 않음)"
     },
     "size": {
       "required": false,

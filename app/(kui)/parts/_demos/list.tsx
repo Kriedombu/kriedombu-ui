@@ -34,7 +34,7 @@ const orders = (link: boolean) => [
 export default function ListDemo() {
   return (
     <>
-      <Section id="variants" title="plain · card · flush — 누르는 줄">
+      <Section id="variants" title="plain · card · flush — 누르는 항목">
         <div className="demo-col">
           <List data-testid="plain" label="최근 주문(plain)">
             {orders(true)}
@@ -49,12 +49,12 @@ export default function ListDemo() {
           </Panel>
         </div>
       </Section>
-      <Section id="read" title="읽는 줄(card) · 한 줄">
+      <Section id="read" title="읽는 항목(card) · 한 항목">
         <div className="demo-col">
           <List data-testid="read-card" label="주문 품목" variant="card">
             {orders(false)}
           </List>
-          <List data-testid="one" label="한 줄" variant="card">
+          <List data-testid="one" label="한 항목" variant="card">
             <ListRow title="크라프트 쇼핑백 무지(중)" meta="87,000원" />
           </List>
         </div>
@@ -80,7 +80,7 @@ export default function ListDemo() {
           />
         </List>
       </Section>
-      <Section id="notes" title="상태 글 · 모두 있는 줄 · 하나도 없는 줄">
+      <Section id="notes" title="상태 글 · 모두 있는 항목 · 하나도 없는 항목">
         <List data-testid="notes" label="담은 품목" variant="card">
           <ListRow
             data-testid="full"
@@ -112,7 +112,7 @@ export default function ListDemo() {
           <ListRow title={EN60} meta={KO60} />
         </List>
       </Section>
-      <Section id="empty" title="줄 0개 — 기본 빈 글 · 앱의 글">
+      <Section id="empty" title="항목 0개 — 기본 빈 글 · 앱의 글">
         <List data-testid="empty" label="빈 목록" />
         <List
           data-testid="empty-app"

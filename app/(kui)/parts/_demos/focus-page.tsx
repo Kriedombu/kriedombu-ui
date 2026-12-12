@@ -2,7 +2,7 @@ import { Alert, Button, Field, FocusPage } from "kriedombu-ui"
 
 import { Section } from "./_section"
 
-/** 판 안 내용(폼) — 판 · 제목은 템플릿이 그린다(결정 162 G15) */
+/** 패널 안 내용(폼) — 패널 · 제목은 템플릿이 그린다 */
 function Form() {
   return (
     <>
@@ -20,7 +20,7 @@ export default function FocusPageDemo() {
       <Section
         id="center"
         title="가운데(center · 기본) — 한 열 최대 400 · 화면 높이 템플릿"
-        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 판 · 제목(판 안 맨 위 h1 — --kui-t 700) · 설명은 템플릿이 그린다(header) · 로고 줄(top)과 판 사이 16"
+        note="셸 밖에서 한 가지 일(로그인 · 가입) — PlainFrame 안에 둔다. 패널 · 제목(패널 안 맨 위 h1 — --kui-t 700) · 설명은 템플릿이 그린다(header) · 로고 행(top)과 패널 사이 16"
       >
         <FocusPage
           data-testid="fo-center"
@@ -32,7 +32,7 @@ export default function FocusPageDemo() {
       </Section>
       <Section
         id="notice"
-        title="알림(notice) — 판 밖 위(결정 148) · 로고 줄 → 알림 → 판 사이 16"
+        title="얼럿(notice) — 패널 밖 위 · 로고 행 → 얼럿 → 패널 사이 16"
       >
         <FocusPage
           data-testid="fo-notice"

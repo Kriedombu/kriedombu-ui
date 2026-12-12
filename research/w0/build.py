@@ -14,7 +14,7 @@ for it in C:
                     used[a][k]=(it['n'],p)
 for it in C:
     for a in D: it[a+'_items']=[k for k,v in used[a].items() if v[0]==it['n']]
-# 이름이 같은 Wrap 둘은 묶음으로 가른다
+# 이름이 같은 Wrap 둘은 그룹으로 가른다
 for k,x in enumerate(D['admin']):
     if x['name']=='Wrap' and k not in used['admin']:
         t=next(i for i in C if i['en']==('ChartFrame · Bars' if x['group']=='배치' else 'Truncate · Wrap')); used['admin'][k]=(t['n'],'Wrap'); t['admin_items'].append(k)

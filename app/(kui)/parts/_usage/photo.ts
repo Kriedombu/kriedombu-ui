@@ -3,10 +3,10 @@ import type { Usage } from "../usage.ts"
 
 export const PHOTO: Record<string, Usage> = {
   photo: {
-    when: "카드 · 줄 · 상세의 모든 사진 — 비율 템플릿 안에, 없거나 받지 못하면 자리표시(상자 그림 · 시드 색 표지 · 줄무늬)",
+    when: "카드 · 줄 · 상세의 모든 사진 — 비율 템플릿 안에, 없거나 받지 못하면 자리 표시자(상자 그림 · 시드 색 표지 · 줄무늬)",
     avoid: "사람은 Avatar · 여러 장은 Gallery",
     props: [
-      { name: "src", of: "Photo", note: "주소 — 없으면 자리표시" },
+      { name: "src", of: "Photo", note: "주소 — 없으면 자리 표시자" },
       {
         name: "alt",
         of: "Photo",
@@ -15,7 +15,7 @@ export const PHOTO: Record<string, Usage> = {
       {
         name: "ratio",
         of: "Photo",
-        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · fill(비율 없이 부모 칸을 채움 — 부모에 높이가 있어야 함)",
+        note: "1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9 · fill(비율 없이 부모 영역을 채움 — 부모에 높이가 있어야 함)",
       },
       {
         name: "placeholder",
@@ -25,7 +25,7 @@ export const PHOTO: Record<string, Usage> = {
       {
         name: "radius",
         of: "Photo",
-        note: "photo(기본) · none(칸 끝까지 닿는 그림 — 감싸서 덮지 않음)",
+        note: "photo(기본) · none(영역 끝까지 닿는 그림 — 감싸서 덮지 않음)",
       },
     ],
     code: `import { Photo } from "kriedombu-ui"
@@ -37,7 +37,7 @@ export const PHOTO: Record<string, Usage> = {
 <Photo src={hero.image} alt="" ratio="fill" radius="none" placeholder="stripes" />`,
   },
   "aspect-ratio": {
-    when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리표시",
+    when: "안의 것을 정한 비율(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9)로 자를 때 — 사진 · 자리 표시자",
     avoid: "그 밖의 비율(지도 · 21:9 동영상)은 앱",
     props: [
       {
@@ -82,10 +82,10 @@ export const PHOTO: Record<string, Usage> = {
       {
         name: "controls",
         of: "Rail",
-        note: "이전 · 다음 버튼 자리 — header(기본) · footer(리스트 아래) · sides(리스트 양 끝 위에 겹침)",
+        note: "이전 · 다음 버튼 위치 — header(기본) · footer(리스트 아래) · sides(리스트 양 끝 위에 겹침)",
       },
       { name: "hasDots", of: "Rail", note: "아래 점(위치)" },
-      { name: "action", of: "Rail", note: "제목 줄 오른쪽(「전체 보기」)" },
+      { name: "action", of: "Rail", note: "제목 행 오른쪽(「전체 보기」)" },
     ],
     code: `import { Rail } from "kriedombu-ui"
 

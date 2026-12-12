@@ -16,7 +16,7 @@ import { TestOut } from "./_test-out"
 type Phase = "wait" | "done" | "fail" | "fail-end" | "none"
 const slow = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
-/** 조회 하나 — 끝나면 뼈대가 글 · 실패 · 없음으로 바뀐다 */
+/** 조회 하나 — 끝나면 스켈레톤이 글 · 실패 · 없음으로 바뀐다 */
 function Load() {
   const copy = useCopy()
   const [phase, setPhase] = useState<Phase>("wait")
@@ -81,7 +81,7 @@ function Load() {
         )}
         {phase === "none" && <EmptyState title="주문이 없습니다" />}
       </div>
-      <p data-testid="after">뼈대 아래의 줄</p>
+      <p data-testid="after">스켈레톤 아래의 줄</p>
       <TestOut data-testid="tries">{tries}</TestOut>
     </>
   )
@@ -119,7 +119,7 @@ export default function SkeletonDemo() {
       <Section id="load" title="조회 — 글이 와도 레이아웃 이동 0">
         <Load />
       </Section>
-      <Section id="table" title="표의 스켈레톤 줄">
+      <Section id="table" title="표의 스켈레톤 행">
         <div
           className="demo-scroll"
           data-scroll-x=""

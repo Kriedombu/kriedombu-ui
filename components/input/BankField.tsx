@@ -1,8 +1,8 @@
 "use client"
 
-// 은행 칸(명세 22) — 대런 웹 kit/bank-field.tsx · 어드민 trade/bank-field.tsx
+// 은행 필드(명세 22) — 대런 웹 kit/bank-field.tsx · 어드민 trade/bank-field.tsx
 //  - 31 Select(목록 + 「기타(직접 입력)」) → 기타를 고르면 그 아래 Field 하나(사이 --k — 05 폼 간격 1A)
-//  - 기타에서 다른 은행으로 바꿔도 이름 글은 버리지 않고 감춤만(어드민 { ...value, bank }) — 감춘 칸은 폼에 실리지 않는다
+//  - 기타에서 다른 은행으로 바꿔도 이름 글은 버리지 않고 숨김만(어드민 { ...value, bank }) — 숨긴 필드는 폼에 포함되지 않는다
 //  - 「기타: 이름」으로 묶어 보내기와 저장된 글을 되풀기는 앱(어드민 bankValueOf · bankDraftOf)
 import { Select } from "../choice/Select.tsx"
 import { useControlled } from "../choice/use-controlled.ts"
@@ -24,12 +24,12 @@ export type BankFieldProps = DomProps & {
   onChange?: (value: BankValue) => void
   /** 기타 이름의 길이 상한(앱 — 대런 계약은 30자에서 머리를 뺀 26) */
   otherMaxLength?: number
-  /** 칸마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽) */
+  /** 필드마다의 오류 — 한 번에 하나만 보인다(기타면 이름 쪽) */
   errors?: { bank?: string; other?: string }
   /** 기본 「은행」 */
   label?: string
   isRequired?: boolean
-  /** 고르기 칸의 폼 이름 — 이름 칸은 {name}Other */
+  /** 고르기 필드의 폼 이름 — 이름 필드는 {name}Other */
   name?: string
   form?: string
   isDisabled?: boolean

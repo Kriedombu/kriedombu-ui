@@ -1,4 +1,4 @@
-// 84 Price — 명세 60의 테스트 줄 · UC-84
+// 84 Price — 명세 60의 테스트 · UC-84
 import { axe } from "../axe.mjs"
 
 export default {

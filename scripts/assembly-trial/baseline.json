@@ -1,5 +1,5 @@
 {
- "note": "D10 ⑥ 기준선(정적 지표) — 2026-12-03 scratchpad 기준선.json에서 지표만 옮김(근거 목록 뺌). 측정기 scripts/measure-assembly.mjs · 계약 kriedombu-ui contract/openapi.yaml @ f59241e. HEAD 측정기로 같은 사본을 다시 재면 넷 모두 같은 값(2026-12-04 확인)",
+ "note": "D10 ⑥ 기준선(정적 지표) — 2026-12-03 scratchpad 기준선.json에서 지표만 옮김(근거 목록 뺌). 측정기 scripts/measure-assembly.mjs · 계약 kriedombu-ui contract/openapi.yaml @ f59241e. HEAD 측정기로 같은 사본을 다시 측정하면 넷 모두 같은 값(2026-12-04 확인)",
  "measuredAt": "2026-12-03",
  "contract": "kriedombu-ui contract/openapi.yaml @ master f59241e (scratchpad 사본)",
  "targets": [

@@ -1,7 +1,7 @@
-// 모든 컴포넌트의 공통 테스트(명세 00-공통 10) — 등록표의 컴포넌트 쪽마다
+// 모든 컴포넌트의 공통 테스트(명세 00-공통 10) — 등록표의 컴포넌트 페이지마다
 //  ① axe WCAG 2.2 AA 0 — 네 테마 × 세 밀도 전부 + 뽑은 15종 × 두 모드는 색 대비(촘촘) ② 너비 320 · 360 · 768 · 1280 × 세 밀도 가로 넘침 0
 //  ③ 한 줄이어야 할 것의 두 줄 꺾임 · 같은 줄 세로 가운데 1px(C-027 — data-one-line · data-align-row) ④ 올림 크기 변화 0 ⑤ 포커스가 보임(Tab마다 outline 2px)
-//  ⑥ 눌리는 자리 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0
+//  ⑥ 터치 영역 24 ⑦ 강제 색상 · 동작 줄이기에서 오류 0
 // 환경: ONLY=slug,… · PART=1/3 · FAST=1(네 테마 · 촘촘만) · KUI_BASE
 import { readFileSync } from "node:fs"
 import { chromium } from "playwright"
@@ -31,8 +31,8 @@ const FAST = process.env.FAST === "1"
 const CONCURRENCY = Number(process.env.COMMON_CONCURRENCY ?? 4)
 const DENSITIES = FAST ? ["compact"] : ["compact", "regular", "roomy"]
 const seeds = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
-// 시간 제한 단위 = 한 쪽의 한 모드(라이트 · 다크 — axe · 너비 · 올림 · 포커스) 또는 한 미디어(강제 색상 · 동작 줄이기).
-//   상한 = 180초 — 2026-12-01 잰 가장 긴 단위 11.3초(screen-1 light — axe 21번 · 너비 12 · 올림 60 · Tab 40 · 동시 4)의 약 16배 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 페이지의 한 모드(라이트 · 다크 — axe · 너비 · 올림 · 포커스) 또는 한 미디어(강제 색상 · 동작 줄이기).
+//   상한 = 180초 — 2026-12-01 측정한 가장 긴 단위 11.3초(screen-1 light — axe 21번 · 너비 12 · 올림 60 · Tab 40 · 동시 4)의 약 16배 · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(180_000)
 
 const server = process.env.KUI_BASE
@@ -46,7 +46,7 @@ try {
     const home = own(await browser.newPage())
     // 하이드레이션 전 읽기: 목차 링크 주소만
     await home.goto(server.base)
-    // 컴포넌트 쪽(/parts/<slug>)과 샘플 화면 · 템플릿(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
+    // 컴포넌트 페이지(/parts/<slug>)과 샘플 화면 · 템플릿(목차의 [data-screen] 링크 — 주소는 그 화면의 것)
     const parts = await home
       .locator('a[href^="/parts/"]')
       .evaluateAll((a) => a.map((x) => x.getAttribute("href").slice(7)))
@@ -80,7 +80,7 @@ try {
     for (const [id, n, t, why] of v)
       failures.push(`${at} — axe ${id} ×${n} ${t} ${why.slice(0, 160)}`)
   }
-  // 한 쪽의 한 모드 — ① axe ② 너비 ③ 한 줄 · 가운데(라이트) ④ 올림 ⑥ 24 ⑤ 포커스(라이트)
+  // 한 페이지의 한 모드 — ① axe ② 너비 ③ 한 줄 · 가운데(라이트) ④ 올림 ⑥ 24 ⑤ 포커스(라이트)
   const oneMode = async (own, slug, mode) => {
     {
       const ctx = own(
@@ -208,8 +208,8 @@ try {
                   el.parentElement?.getBoundingClientRect().height >= 24)
               )
             )) &&
-            // 보이는 상자는 작아도 누르는 자리(가상 요소 ::after 24 등 — 37 상태 칩 × 칸 7 · W2 판정 1)가 24면 통과.
-            // 가운데에서 네 쪽으로 11을 눌러 그 요소가 받는지 본다(tests/parts/choice-line.mjs 누르는 자리와 같은 법 — 끝 0.5는 엔진마다 픽셀 맞춤이 달라 재지 않음)
+            // 보이는 상자는 작아도 터치 영역(가상 요소 ::after 24 등 — 37 상태 칩 × 칸 7 · W2 판정 1)가 24면 통과.
+            // 가운데에서 네 쪽으로 11을 눌러 그 요소가 받는지 본다(tests/parts/choice-line.mjs 터치 영역과 같은 법 — 끝 0.5는 엔진마다 픽셀 맞춤이 달라 검사하지 않음)
             !(await b.evaluate((el) => {
               el.scrollIntoView({ block: "center", behavior: "instant" })
               const r = el.getBoundingClientRect()
@@ -272,7 +272,7 @@ try {
                 break
               }
             }
-            // 감춘 입력의 고리는 옆 · 자식(표시)에 그린다
+            // 숨긴 입력의 고리는 옆 · 자식(표시)에 그린다
             if (!seen)
               for (const x of el
                 .closest("label, [data-slot]")
@@ -300,7 +300,7 @@ try {
         failures.push(`${slug} ${mode} — 브라우저 오류 ${e}`)
     }
   }
-  // 한 쪽의 한 미디어 — ⑦ 강제 색상 · 동작 줄이기에서 오류 0
+  // 한 페이지의 한 미디어 — ⑦ 강제 색상 · 동작 줄이기에서 오류 0
   const oneMedia = async (own, slug, media) => {
     {
       const ctx = own(
@@ -319,7 +319,7 @@ try {
         failures.push(`${slug} ${JSON.stringify(media)} — ${errors[0]}`)
     }
   }
-  // 단위 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 단위 이름으로 빨강
+  // 단위 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 단위 이름으로 실패
   const tasks = slugs.flatMap((s) => [
     ...["light", "dark"].map((mode) => ({
       name: `${s} ${mode}`,
@@ -351,7 +351,7 @@ try {
       `공통 테스트 통과 — ${slugs.length}컴포넌트 · axe ${axeRuns}번 · 너비 320/360/768/1280 × 밀도 ${DENSITIES.length}`
     )
 } catch (e) {
-  // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
+  // 목차 단위가 넘거나 페이지가 없음 — 이름 있는 실패 한 줄로
   failures.push(failLine("실행 오류", e))
 } finally {
   server.stop()

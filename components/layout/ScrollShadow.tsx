@@ -1,8 +1,8 @@
 "use client"
 
-// 96 ScrollShadow — 넘치는 칸의 남은 쪽 가장자리를 바래게(명세 40의 96 · 05 40-31). HeroUI ScrollShadow를 감싼다
+// 96 ScrollShadow — 넘치는 영역의 남은 쪽 가장자리를 바래게(명세 40의 96 · 05 40-31). HeroUI ScrollShadow를 감싼다
 // 원본: 대런 어드민 components/kit/data-table.tsx:70-81(바램 24) · 데모 컴포넌트.css:128 · :407
-// 바램(mask)은 칸 자신의 포커스 링까지 지우므로, 고리는 바래지 않는 바깥 상자에 그린다
+// 바램(mask)은 영역 자신의 포커스 링까지 지우므로, 고리는 바래지 않는 바깥 상자에 그린다
 import { ScrollShadow as HeroScrollShadow } from "@heroui/react"
 import { useRef, useState, type FocusEvent, type ReactNode } from "react"
 
@@ -14,7 +14,7 @@ export type ScrollShadowProps = DomProps & {
   size?: number
   /** 오른쪽 끝 열이 붙어 있으면 start — 오른쪽은 바래지 않고 붙은 열의 그림자가 대신한다 */
   fadeEdge?: "both" | "start"
-  /** 있으면 키로 넘기는 구역(role="region") — 넘칠 때만 Tab이 선다 */
+  /** 있으면 키로 스크롤하는 영역(role="region") — 넘칠 때만 Tab이 선다 */
   label?: string
   children: ReactNode
 }

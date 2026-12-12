@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 게이트 — 스팀덱 몫(결정 133 · 136 · WSL2 Ubuntu). Windows 바탕화면의 scripts/gate-deck.bat이 부른다 — Claude 세션 없이 더블클릭만
+# 게이트 — 스팀덱 담당(결정 133 · 136 · WSL2 Ubuntu). Windows 바탕화면의 scripts/gate-deck.bat이 호출한다 — Claude 세션 없이 더블클릭만
 # 테스트만 돈다(결정 126 — 고치기 · 커밋 없음). 커밋을 주면 그 커밋으로, 없으면 origin/master 머리로
 # 실행기까지 못 가고 멈춰도(가져오기 · 설치 실패) Discord로 알린다 — 실행기가 돌면 실행기가 알림
-# 몸 전체를 { … }로 감싼다 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 자리를 읽는다(2026-12-06 gate-repeat 「e: command not found」 · scripts/gate-run.test.mjs)
+# 몸 전체를 { … }로 감싼다 — bash는 스크립트를 돌리면서 이어 읽어, 도는 중에 파일이 바뀌면(커밋 · git switch) 엉뚱한 위치를 읽는다(2026-12-06 gate-repeat 「e: command not found」 · scripts/gate-run.test.mjs)
 {
 notify() {
   local hook="$HOME/.claude/hooks/discord-notify.sh"

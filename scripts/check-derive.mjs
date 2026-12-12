@@ -1,10 +1,10 @@
-// 파생 테스트(backlog 60) — 샘플 화면을 제거한 빈 데모 앱(패키지 + 컴포넌트 목록 + 검토 막대)이 컴파일 · 린트를 통과하는가
+// 파생 테스트(backlog 60) — 샘플 화면을 제거한 빈 데모 앱(패키지 + 컴포넌트 목록 + 검토 바)이 컴파일 · 린트를 통과하는가
 // 보일러플레이트의 파생 테스트는 「체크리스트 6대로 템플릿 전용을 지운 빈 사용하는 앱」을 쟀다(템플릿 모드에서만 — 이 레포는 사용하는 앱이라 늘 건너뛰었다).
 // 이 레포에서 같은 목적: 샘플 화면(템플릿 몫 — 웹 · 어드민 사용하는 앱이 각자 제 화면으로 바꿀 것)을 지워도 남는 것(components/ · 컴포넌트 목록 app/(kui) ·
-// 검토 막대 app/_review · 앱 루트)이 샘플 화면 · 데모 데이터를 부르지 않는가. 지우는 목록은 SAMPLE_SCREENS(아래) — 레지스트리 registry.ts는 목차가
-// 부르므로 남기고 SCREENS를 빈 배열로 바꾼다(빈 사용하는 앱의 레지스트리)
+// 검토 바 app/_review · 앱 루트)이 샘플 화면 · 데모 데이터를 import하지 않는가. 지우는 목록은 SAMPLE_SCREENS(아래) — 레지스트리 registry.ts는 목차가
+// import하므로 남기고 SCREENS를 빈 배열로 바꾼다(빈 사용하는 앱의 레지스트리)
 // 작업 트리(추적 + 무시되지 않은 새 파일)를 임시 폴더에 옮겨 지운 뒤 next typegen → tsc --noEmit(부수 효과 import까지) → eslint --max-warnings 0.
-// 지우기 전에 개발 서버를 한 번 띄운 사용하는 앱을 흉내 낸다 — 지우기 전 판의 타입(typegen 결과)을 `.next/dev/types`에 남긴 채 지운다(backlog 76)
+// 지우기 전에 개발 서버를 한 번 띄운 사용하는 앱을 흉내 낸다 — 지우기 전 버전의 타입(typegen 결과)을 `.next/dev/types`에 남긴 채 지운다(backlog 76)
 // node_modules는 이 레포 것을 링크로 쓴다. 임시 폴더는 끝에 지운다
 // 사용: pnpm check:derive (gate에 들어 있다)
 import { execFileSync, spawnSync } from "node:child_process"
@@ -52,13 +52,13 @@ try {
 
   const bin = (name) =>
     path.join(root, "node_modules", ".bin", WIN ? `${name}.cmd` : name)
-  // 지우기 전 판의 개발 서버 타입(backlog 76) — typegen이 만든 .next/types를 .next/dev/types로 옮겨 둔다
+  // 지우기 전 버전의 개발 서버 타입(backlog 76) — typegen이 만든 .next/types를 .next/dev/types로 옮겨 둔다
   const before = spawnSync(
     ...cmdArgs(bin("next"), ["typegen"], { cwd: dir, encoding: "utf8" })
   )
   if (before.status !== 0)
     throw new Error(`지우기 전 next typegen exit ${before.status}`)
-  // 한 층 깊어지므로 상대 경로를 개발 서버가 쓰는 꼴("../../../app/…")로 고친다
+  // 한 단계 깊어지므로 상대 경로를 개발 서버가 쓰는 형식("../../../app/…")로 고친다
   const devTypes = path.join(dir, ".next", "dev", "types")
   mkdirSync(path.dirname(devTypes), { recursive: true })
   renameSync(path.join(dir, ".next", "types"), devTypes)
@@ -74,7 +74,7 @@ try {
   const removed = SAMPLE_SCREENS.filter((f) => existsSync(path.join(dir, f)))
   for (const f of removed)
     rmSync(path.join(dir, f), { recursive: true, force: true })
-  // 빈 사용하는 앱의 레지스트리 — 꼴(타입)은 그대로, 줄만 0
+  // 빈 사용하는 앱의 레지스트리 — 형태(타입)는 그대로, 항목만 0
   const empty = registry.replace(
     /export const SCREENS: ScreenEntry\[\] = \[[\s\S]*\]\s*$/,
     "export const SCREENS: ScreenEntry[] = []\n"
@@ -88,7 +88,7 @@ try {
 
   const steps = [
     ["next typegen", bin("next"), ["typegen"]],
-    // 부수 효과 import(`import "…"`)도 풀리는지 본다 — tsc는 기본으로 보지 않는다(지운 모듈을 그렇게 부르면 놓친다)
+    // 부수 효과 import(`import "…"`)도 풀리는지 본다 — tsc는 기본으로 보지 않는다(지운 모듈을 그렇게 import하면 놓친다)
     [
       "tsc --noEmit --noUncheckedSideEffectImports",
       bin("tsc"),

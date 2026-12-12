@@ -1,5 +1,5 @@
 // 42 List — 리스트(명세 30의 42 · 05 30-13 · 30-14). 서버 컴포넌트에서도 그린다. HeroUI 컴포넌트 없음
-// 루트는 테두리 없는 컨테이너(부모 560을 테두리 없이 잰다) — 모양은 안쪽 ul
+// 루트는 테두리 없는 컨테이너(부모 560을 테두리 없이 측정한다) — 모양은 안쪽 ul
 // 원본: 대런 웹 app/(site)/my/page.tsx:126-157 · checkout-form.tsx:340-372 · home/notice-fold.tsx:70-96 · 데모 컴포넌트.css:29 · 170 · 438
 import { Children, type ReactNode } from "react"
 
@@ -13,7 +13,7 @@ import { TableText } from "./table-text.tsx"
 export type ListProps = DomProps & {
   /** 목록 이름 — 보이는 제목이 있으면 aria-labelledby를 대신 준다 */
   label?: string
-  /** plain = 위 선 + 줄 아래 선 · card = 테두리 + radius + 줄 사이 선 · flush = 판 안 */
+  /** plain = 위 선 + 항목 아래 선 · card = 테두리 + radius + 항목 사이 선 · flush = 패널 안 */
   variant?: "plain" | "card" | "flush"
   /** 차례가 뜻이 있으면 ol */
   isOrdered?: boolean
@@ -59,7 +59,7 @@ export function List({
 }
 
 export type ListRowProps = DomProps & {
-  /** 있으면 줄 전체가 링크 */
+  /** 있으면 항목 전체가 링크 */
   href?: string
   /** 이름만 링크(공지) — 올리면 밑줄 */
   titleHref?: string

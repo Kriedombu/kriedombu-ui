@@ -85,7 +85,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "아래 페이지 자리"
+      "description": "아래 페이지네이션 슬롯"
     }
   },
   "passthrough": [

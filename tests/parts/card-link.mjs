@@ -1,4 +1,4 @@
-// 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 테스트 줄과 유즈케이스
+// 49 LinkCard · LinkTiles · 52 StatTiles — 명세 40의 테스트 케이스와 유즈케이스
 import { K, SZ } from "../lib.mjs"
 
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
@@ -23,7 +23,7 @@ const visits = (t) => t.page.evaluate(() => window.history.length)
 const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 
-/** 카드 안 조각의 자리(카드 바깥 상자 기준) · 카드 radius 변수 */
+/** 카드 안 조각의 위치(카드 바깥 상자 기준) · 카드 radius 변수 */
 const geo = (t, s) =>
   t.$(s).evaluate((c) => {
     const R = (e) => e?.getBoundingClientRect()
@@ -296,7 +296,7 @@ const linkCard = {
     "UC-49-11 이동 중 — 흐리지 않음 · 두 번 눌러도 이동 한 번": async (t) => {
       await t.open()
       const len = await visits(t)
-      // 막히지 않고 브라우저까지 간 누름 — 창에서 센다(React 뒤)
+      // 막히지 않고 브라우저까지 간 클릭 — 창에서 센다(React 뒤)
       await t.page.evaluate(() => {
         window.__kuiGo = 0
         window.addEventListener("click", (e) => {
@@ -304,7 +304,7 @@ const linkCard = {
             window.__kuiGo++
         })
       })
-      // 처리 중 보장: 첫 누름이 데모의 isPending을 켜고 풀지 않는다(link-card.tsx 감싼 div onClick — 타이머 없는 걸쇠)
+      // 처리 중 보장: 첫 클릭이 데모의 isPending을 켜고 풀지 않는다(link-card.tsx 감싼 div onClick — 타이머 없는 걸쇠)
       await t.$("@pend").click()
       await t.$("@pend").click({ force: true, noWaitAfter: true })
       await t.$("@pend").click({ force: true, noWaitAfter: true })
@@ -328,7 +328,7 @@ const linkCard = {
       t.eq(await t.css("@orders", "outline-style"), "solid", "고리")
     }),
     "UC-49-14 자바스크립트 없이 — 진짜 링크로 이동": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/link-card`)
       await t.page.locator('[data-testid="tax"]').click()
       await t.page.waitForURL(/#to-tax$/)
@@ -431,8 +431,8 @@ const linkCard = {
 }
 
 /**
- * 52 칸 사이 구분선(W2 D2 52) — 칸의 ::before(세로) · ::after(가로)를 계산값으로 화면 자리에 옮김(가상 요소는 상자를 재지 못한다).
- * ends = 선의 양 끝 가운데 바깥 테두리 안쪽에 가까운 쪽까지의 거리(가장자리 칸이면 --card-p · 닿으면 0)
+ * 52 셀 사이 구분선(W2 D2 52) — 셀의 ::before(세로) · ::after(가로)를 계산값으로 화면 위치에 옮김(가상 요소는 상자를 측정하지 못한다).
+ * ends = 선의 양 끝 가운데 바깥 테두리 안쪽에 가까운 쪽까지의 거리(가장자리 셀이면 --card-p · 닿으면 0)
  */
 const dividers = (t, sel) =>
   t.$(sel).evaluate((root) => {
@@ -561,7 +561,7 @@ const statTiles = {
           document.activeElement.getAttribute("href")
         ),
         "/parts/stat-tiles?s=ready",
-        "다음 칸"
+        "다음 필드"
       )
       await t.page.keyboard.press("Enter")
       await t.page.waitForURL(/s=ready/)
@@ -606,7 +606,7 @@ const statTiles = {
           .nth(1)
           .locator('[aria-hidden="true"]')
           .innerText()
-        // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
+        // 보이는 「—」 — 빈 값은 EmptyValue(숨긴 「값 없음」과 함께 · 결정 174 C6)
         t.eq(v.trim(), "—", "값 없음")
         t.eq(
           await t.$("@empty").evaluate((e) => e.children.length),
@@ -632,7 +632,7 @@ const statTiles = {
               getComputedStyle(e).overflow,
             ])
           t.eq(m, ["1px", "hidden"], `${w} 틈 1 · 판 자름`)
-          // 칸 사이 선은 구분선(W2 D2 52) — 줄의 첫 칸이 아니면 세로선, 첫 줄이 아니면 가로선
+          // 셀 사이 선은 구분선(W2 D2 52) — 행의 첫 셀이 아니면 세로선, 첫 행이 아니면 가로선
           const l = await dividers(t, `@seven-${w}`)
           const rows = Math.ceil(7 / n)
           t.eq([l.v.length, l.h.length], [7 - rows, 7 - n], `${w} 선`)
@@ -709,7 +709,7 @@ const statTiles = {
         "lite"
       )
     },
-    // 칸 구분선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
+    // 셀 구분선은 구분선(CanvasText · W2 D2 52) — 점검 표가 이 이름을 가리킨다
     "UC-52-14 강제 색상 — 칸 구분선이 보임": forced(async (t) => {
       await t.open()
       const lines = await dividers(t, "@seven-1200")
@@ -744,7 +744,7 @@ const statTiles = {
               [v, h],
               `${d} ${id} 세로 ${v} · 가로 ${h}(줄의 첫 칸 · 첫 줄은 없음)`
             )
-            // 선의 끝은 바깥 테두리에서 --card-p 이상 떨어짐(닿지 않음) · 가장자리 칸의 선은 꼭 --card-p
+            // 선의 끝은 바깥 테두리에서 --card-p 이상 떨어짐(닿지 않음) · 가장자리 셀의 선은 꼭 --card-p
             for (const [k, ls] of [
               ["세로", l.v],
               ["가로", l.h],
@@ -764,7 +764,7 @@ const statTiles = {
           }
         }
       },
-    // 글 값(결정 161 · 누락 기능 G8) — 판정 G8-1 · 2 · 5: 숫자 줄 안 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
+    // 글 값(결정 161 · 누락 기능 G8) — 판정 G8-1 · 2 · 5: 숫자 행 안 넷째 셀 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자는 숫자에만
     "G8-1 · 2 · 5 글 값 칸 — 숫자 셋 + 등급 넷째 칸 · 숫자와 같은 --t 700 · 본문색 · 고정폭 숫자 끔 · 세 밀도":
       async (t) => {
         for (const [d, i] of DENS) {
@@ -805,7 +805,7 @@ const statTiles = {
             0,
             `${d} 글 값에 단위 없음`
           )
-          // 넷째 칸이 숫자 칸과 같은 목록 안(숫자 줄 밖 판으로 빼지 않음 — G8-5)
+          // 넷째 셀이 숫자 셀과 같은 목록 안(숫자 행 밖 패널로 빼지 않음 — G8-5)
           t.eq(
             await t.$("@text-read").locator("ul > li").count(),
             4,

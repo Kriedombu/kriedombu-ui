@@ -23,7 +23,7 @@ export type AlertProps = DomProps & {
   description?: ReactNode
   /** 설명 아래 — AlertActions · AlertList · AlertRejects */
   children?: ReactNode
-  /** 나중에 생기는 알림만 — 처음부터 그려진 것은 역할이 없다(명세 50 공통 라) */
+  /** 나중에 생기는 얼럿만 — 처음부터 그려진 것은 역할이 없다(명세 50 공통 라) */
   live?: "status" | "alert"
 }
 
@@ -64,8 +64,8 @@ export function AlertFrame({
             className="kui-alert-title"
             render={titleAs ? (p) => <h2 {...p} /> : undefined}
           >
-            {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 맨 앞 — 아이콘 칸(따로 선 블록)에 두면 NVDA가
-                앞 알림 끝 줄에 붙여 읽었다(결정 182 N3 · 3차 alert 「…입니다. 성공」) */}
+            {/* 종류를 말로 — 아이콘 · 색에만 있던 뜻(결정 174 C13 · 1.4.1). 제목 맨 앞 — 아이콘 영역(따로 선 블록)에 두면 NVDA가
+                앞 얼럿 끝 줄에 붙여 읽었다(결정 182 N3 · 3차 alert 「…입니다. 성공」) */}
             <span className="kui-sr-only">{copy.alert.kind[tone]}</span>
             <span className="kui-alert-title-text">{title}</span>
           </HeroAlert.Title>
@@ -84,12 +84,12 @@ export function AlertFrame({
   )
 }
 
-/** 화면 안에 남는 알림 — 닫기 버튼이 없다(규칙 18) */
+/** 화면 안에 남는 얼럿 — 닫기 버튼이 없다(규칙 18) */
 export function Alert(props: AlertProps) {
   return <AlertFrame {...props} titleId={useId()} />
 }
 
-/** 알림 안 버튼 그룹 */
+/** 얼럿 안 버튼 그룹 */
 export function AlertActions({
   children,
   ...rest
@@ -101,7 +101,7 @@ export function AlertActions({
   )
 }
 
-/** 알림 안 목록 — 앞 점 없음. 없으면 그리지 않는다 */
+/** 얼럿 안 목록 — 앞 점 없음. 없으면 그리지 않는다 */
 export function AlertList({
   items,
   ...rest
@@ -140,7 +140,7 @@ export type AlertRejectsProps = DomProps & {
   removeAllLabel?: string
 }
 
-/** 두 번 누름이 밀려 올라온 다음 줄까지 지우지 않게 하는 때(ms) */
+/** 두 번 클릭이 밀려 올라온 다음 항목까지 지우지 않게 하는 때(ms) */
 const AGAIN_MS = 500
 function isAgain(last: RefObject<number>) {
   const now = performance.now()
@@ -149,7 +149,7 @@ function isAgain(last: RefObject<number>) {
   return false
 }
 
-/** 줄마다 이유와 「제거」 — 누른 줄이 사라지면 다음(없으면 앞) 줄의 버튼으로, 줄이 없으면 묶음으로 포커스 */
+/** 항목마다 이유와 「제거」 — 누른 항목이 사라지면 다음(없으면 앞) 항목의 버튼으로, 항목이 없으면 그룹으로 포커스 */
 export function AlertRejects({
   items,
   onRemoveAll,
@@ -161,7 +161,7 @@ export function AlertRejects({
   const box = useRef<HTMLDivElement>(null)
   const last = useRef(-AGAIN_MS)
   const gone = useRef<{ id: string | null; at: number } | null>(null)
-  /** 알림째 사라질 때 갈 곳 — 앱의 묶음이나 본문 */
+  /** 얼럿째 사라질 때 갈 곳 — 앱의 그룹이나 본문 */
   const outer = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -180,7 +180,7 @@ export function AlertRejects({
       if (!gone.current) return
       gone.current = null
       const to = outer.current
-      // 같은 자리에 다시 그려지는 일이 있어 다음 차례에 본다
+      // 같은 위치에 다시 그려지는 일이 있어 다음 차례에 본다
       setTimeout(() => {
         const a = document.activeElement
         if (to?.isConnected && (!a || a === document.body)) to.focus()

@@ -36,7 +36,7 @@
 | `--info 색` | 진행, 안내에 쓸 글 색(파랑 대신) |
 | `--ink 색` | solid 버튼을 잉크 색으로 바꾸는 색(action 오버라이드의 짧은 이름) |
 | `--override 역할=색` | 역할 색 하나를 바꿈. 모드 하나만이면 `역할.light=색`, `역할.dark=색`. 바꾼 값도 대비 검사를 거침 |
-| `--allow 역할=이유` | 검사에 걸린 역할을 이유와 함께 넘김(결과 CSS에 남음) |
+| `--allow 역할=이유` | 검사에 걸린 역할을 이유와 함께 억제(결과 CSS에 남음) |
 | `--name 이름` | 이름 테마로 씀(`[data-kui-theme="이름"]` 안에서만 — `Scope`의 `theme`) |
 | `--root 선택자` | `<html>`에 맞는 루트 선택자 아래에 씀. `:root`나 `html`로 시작하는 겹 하나. `--name`과 함께 쓰지 않음 |
 | `--extra 이름=값` | 역할 밖 앱 값을 같은 블록에 넣음. 모드 하나만이면 `이름.dark=값`. 역할 이름과 `kui-`는 안 됨 |
@@ -45,7 +45,7 @@
 
 | 명령 | 무엇 |
 | --- | --- |
-| `kriedombu-ui copies [앱 폴더]` | Context나 저장소를 나눠 갖는 패키지(kriedombu-ui, HeroUI, React 등)가 앱에 하나씩인지 셉니다. 둘 이상이면 1과 이름, 버전, 자리를 냅니다 |
+| `kriedombu-ui copies [앱 폴더]` | Context나 저장소를 나눠 갖는 패키지(kriedombu-ui, HeroUI, React 등)가 앱에 하나씩인지 셉니다. 둘 이상이면 1과 이름, 버전, 위치를 냅니다 |
 | `kriedombu-ui check [폴더, 파일…]` | [컴포지션 검사](./checks.md#composition-check). `--max-allow n`이면 억제가 n건을 넘을 때 1 |
 | `kriedombu-ui render <주소…>` | [렌더 검사](./checks.md#render-check). `--max-primary n`, `--allow "바깥 › 안쪽"`, `--no-font`, `--font 이름`, `--setup 모듈` |
 | `kriedombu-ui hook lint`, `hook stop` | [Claude Code 훅](./ai-agents.md#claude-code-hooks)의 몸. 표준 입력의 JSON을 읽고, 걸리면 종료 코드 2와 표준 오류 |
@@ -67,7 +67,7 @@
 
 | 이름 | 무엇 |
 | --- | --- |
-| `AlertActions`, `AlertList`, `AlertRejects` | `Alert` 안의 버튼 그룹, 목록, 줄마다 이유와 「제거」 |
+| `AlertActions`, `AlertList`, `AlertRejects` | `Alert` 안의 버튼 그룹, 목록, 항목마다 이유와 「제거」 |
 | `StatusIcon`, `StatusLine` | 상태 아이콘 한 세트(장식), 빈 때도 한 줄을 비워 두는 상태 글 |
 | `CellText`, `CellStack`, `CellEnd` | `DataTable` 셀 — 한 줄 말줄임, 두 줄, 값과 오른쪽 끝 작은 링크 |
 | `CountBadgeAnchor` | 아이콘 버튼이나 링크에 겹치는 개수 배지(`CountBadge.Anchor`와 같음) |
@@ -80,7 +80,7 @@
 | 이름 | 무엇 |
 | --- | --- |
 | `useCopy` | 지금 UI 문구 한 세트(`CopyProvider`가 바꾼 것 포함) |
-| `useLineCard` | `LineCard` 줄 안에서 저장 중인지 |
+| `useLineCard` | `LineCard` 행 안에서 저장 중인지 |
 | `useNotify` | 연 스코프의 밀도, radius, 테마를 물려받는 `notify` |
 | `useTimeZone` | `NextRouter`에 준 시간대 |
 | `useWidth` | 요소 너비(px). 첫 렌더에서는 0 |
@@ -99,7 +99,7 @@
 
 #### Date and time text
 
-| 부름 | 결과 |
+| 호출 | 결과 |
 | --- | --- |
 | `dateText(v)` | 「2026.11.25」 |
 | `dateText(v, { style: "monthDay", weekday: true })` | 「10월 12일(월)」 |
@@ -110,10 +110,10 @@
 | `dateTimeText(v)` | 「2026.12.07 오전 9:05」 |
 | `timeText(v)` | 「오전 9:05」 |
 
-- 월일 꼴과 짧은 꼴은 `today`(기준 날)와 다른 해일 때만 연도를 붙입니다. 짧은 꼴은 「2025.12.29」로 냅니다.
+- 월일 형식과 짧은 형식은 `today`(기준 날)와 다른 해일 때만 연도를 붙입니다. 짧은 형식은 「2025.12.29」로 냅니다.
 - 시각이 든 ISO도 받습니다. `Z`, `+09:00`이 붙은 값은 서울 시각으로 바꿉니다.
-- 하이픈 꼴(「2026-10-12」)과 24시간 꼴은 내지 않습니다.
-- 런타임 ICU 없이 셈하므로 서버와 브라우저가 같은 글을 냅니다.
+- 하이픈 형식(「2026-10-12」)과 24시간 형식은 내지 않습니다.
+- 런타임 ICU 없이 계산하므로 서버와 브라우저가 같은 글을 냅니다.
 
 ### `kriedombu-ui/app`
 
@@ -122,7 +122,7 @@
 | `pageOf`, `pageCountOf`, `keepFor` | 주소의 페이지 번호, 전체 페이지 수, 검색 폼이 함께 보낼 조건 |
 | `LIST_ALL`, `RESET_ON_CHANGE`, `SEARCH_DEBOUNCE_MS` | 「전체」 값, 조건이 바뀌면 지우는 것(페이지), 입력이 멈춘 뒤 기다리는 시간 |
 | `useSearchField` | 검색 필드 선택 상태(주소의 `field`로 시작) |
-| `withFrom`, `listBack`, `FROM_PARAM` | 상세로 갈 주소에 목록 쿼리 싣기, 돌아올 주소, 그 쿼리 이름 |
+| `withFrom`, `listBack`, `FROM_PARAM` | 상세로 갈 주소에 목록 쿼리 포함하기, 돌아올 주소, 그 쿼리 이름 |
 
 ### `kriedombu-ui/app/next`
 
@@ -134,6 +134,6 @@
 
 | 이름 | 무엇 |
 | --- | --- |
-| `measure` | 역할 한 세트의 대비와 면 구분(패널과 페이지 배경의 색 거리)을 재어 어색한 곳을 모음(`createTheme`가 쓰는 검사) |
+| `measure` | 역할 한 세트의 대비와 면 구분(패널과 페이지 배경의 색 거리)을 측정해 어색한 곳을 모음(`createTheme`가 쓰는 검사) |
 | `darrenWeb`, `darrenAdmin` | 프리셋 테마 값(웹 — 사용자가 보는 화면, 어드민 — 관리자가 보는 화면). CSS는 `kriedombu-ui/theme/*.css` |
 | `SEEDS` | 테스트와 데모에 쓰는 시드 15종 |

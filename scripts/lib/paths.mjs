@@ -1,12 +1,12 @@
-// 게이트 · 캡처가 잴 경로 — 이 레포의 두 레지스트리에서 만든다(보일러플레이트의 프리셋 레지스트리 lib/presets/registry.json은 제거했다 · docs/보일러플레이트-짝.md)
+// 게이트 · 캡처가 검사할 경로 — 이 레포의 두 레지스트리에서 만든다(보일러플레이트의 프리셋 레지스트리 lib/presets/registry.json은 제거했다 · docs/보일러플레이트-짝.md)
 //   1. 샘플 화면 레지스트리 app/(sample)/_sample/registry.ts — 샘플 화면 · 화면 템플릿(주소 · 제출 뒤 주소 steps · 그룹)
-//   2. 컴포넌트 목록 app/(kui)/parts/registry.ts + _registry/<묶음>.ts — 컴포넌트 데모 쪽 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
-//   층(Atomic Design)은 두 레지스트리 줄의 layer · 층의 이름 · 뜻 · 순서는 app/(kui)/parts/layers.ts(layers()) — 검사 check:layers · 컴포넌트 목록 테스트 · 문서(D4)가 여기서 읽는다
+//   2. 컴포넌트 목록 app/(kui)/parts/registry.ts + _registry/<그룹>.ts — 컴포넌트 데모 페이지 /parts/<slug>(목차 첫 화면 /가 링크로 늘어놓는다)
+//   단계(Atomic Design)는 두 레지스트리 항목의 layer · 단계의 이름 · 뜻 · 순서는 app/(kui)/parts/layers.ts(layers()) — 검사 check:layers · 컴포넌트 목록 테스트 · 문서(D4)가 여기서 읽는다
 //   W2 컴포넌트 판정은 docs/W2-컴포넌트판정.json(judgements() — slug → { status, date, ref, words })
 //   상태(?state=)는 샘플 화면의 상태 목록 app/(sample)/_sample/states.ts의 STATE_IDS(검토 모드에서만 읽는다)
-//   그 밖에 잴 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(레지스트리에 없는 주소만)
-// 레지스트리 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 부르지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(레지스트리 꼴이 바뀌면 검사가 헛돌지 않게)
-// 환경 변수: LAYOUT_PATHS · A11Y_PATHS(쉼표 — 그것만) · SCREENS=slug,…(샘플 화면을 좁힘) · PARTS=slug,…(컴포넌트 쪽을 좁힘 · PARTS=none이면 컴포넌트 쪽 없음)
+//   그 밖에 검사할 경로가 있으면 scripts/paths/*.json에 { "layout": [...], "a11y": [...] }로 더한다(레지스트리에 없는 주소만)
+// 레지스트리 파일은 TS(경로 별칭 · 늦은 import)라 node로 바로 import하지 않고 글에서 읽는다 — 읽은 수가 0이면 던진다(레지스트리 형식이 바뀌면 검사가 헛돌지 않게)
+// 환경 변수: LAYOUT_PATHS · A11Y_PATHS(쉼표 — 그것만) · SCREENS=slug,…(샘플 화면을 좁힘) · PARTS=slug,…(컴포넌트 페이지를 좁힘 · PARTS=none이면 컴포넌트 페이지 없음)
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 
@@ -34,7 +34,7 @@ function lists() {
     .map((f) => JSON.parse(readFileSync(path.join(DIR, f), "utf8")))
 }
 
-/** 층 — layers.ts의 LAYERS 순서대로 { name, en, meaning } */
+/** 단계 — layers.ts의 LAYERS 순서대로 { name, en, meaning } */
 export function layers() {
   const src = readFileSync(LAYERS, "utf8")
   const body = src.slice(src.indexOf("export const LAYERS"))
@@ -51,7 +51,7 @@ export function layers() {
 /** W2 컴포넌트 판정 — slug → { status, date, ref, words } (줄이 없으면 판정 안 됨) */
 export const judgements = () => JSON.parse(readFileSync(JUDGEMENTS, "utf8"))
 
-/** 샘플 화면 레지스트리의 줄 전부 — { no, slug, title, path, steps, group, layer } (SCREENS로 좁힌다) */
+/** 샘플 화면 레지스트리의 항목 전부 — { no, slug, title, path, steps, group, layer } (SCREENS로 좁힌다) */
 export function screens() {
   const src = readFileSync(SCREEN_REGISTRY, "utf8")
   const body = src.slice(src.indexOf("export const SCREENS"))
@@ -103,9 +103,9 @@ export function parts() {
         title: str(m[1], "title"),
         group,
         layer: str(m[1], "layer"),
-        // 앱 공용 진입점(결정 104 ②) — 있으면 「kriedombu-ui/app · kriedombu-ui/app/next」 꼴
+        // 앱 공용 진입점(결정 104 ②) — 있으면 「kriedombu-ui/app · kriedombu-ui/app/next」 형식
         entry: str(m[1], "entry"),
-        // 이름이 공개 이름이 아닐 때 닿는 공개 이름(D5 찾은 것 13) — 「TextArea」 · 「Toaster · notify」 꼴 · 맞는지는 check:contract
+        // 이름이 공개 이름이 아닐 때 닿는 공개 이름(D5 찾은 것 13) — 「TextArea」 · 「Toaster · notify」 형식 · 맞는지는 check:contract
         reach: str(m[1], "reach"),
         file: `${PART_DIR}/${n}.ts`,
       }))
@@ -138,14 +138,14 @@ export function stateIds() {
 export const withState = (p, s) =>
   `${p}${p.includes("?") ? "&" : "?"}state=${s}`
 
-/** 컴포넌트 데모 쪽 주소 */
+/** 컴포넌트 데모 페이지 주소 */
 export const partPaths = () => parts().map((p) => `/parts/${p.slug}`)
 
 /** 샘플 화면의 상태 경로 — 화면마다 상태 전부 */
 export const screenStatePaths = () =>
   screens().flatMap((s) => stateIds().map((st) => withState(s.path, st)))
 
-/** 레이아웃 · 헤더 · 캡처가 여는 주소 — 목차 첫 화면(/) + 샘플 화면 · 템플릿 + 컴포넌트 쪽 + scripts/paths의 layout */
+/** 레이아웃 · 헤더 · 캡처가 여는 주소 — 목차 첫 화면(/) + 샘플 화면 · 템플릿 + 컴포넌트 페이지 + scripts/paths의 layout */
 export function layoutPaths() {
   if (process.env.LAYOUT_PATHS) return process.env.LAYOUT_PATHS.split(",")
   return uniq([
@@ -156,7 +156,7 @@ export function layoutPaths() {
   ])
 }
 
-/** 맨 아래까지 내린 화면(「<주소>#bottom」 — 얇아진 고정 헤더 · 맨 위로 버튼이 보이는 상태) — 샘플 화면 · 템플릿 + 맨 위로 버튼 데모 쪽 */
+/** 맨 아래까지 내린 화면(「<주소>#bottom」 — 얇아진 고정 헤더 · 맨 위로 버튼이 보이는 상태) — 샘플 화면 · 템플릿 + 맨 위로 버튼 데모 페이지 */
 export const bottomPaths = () => [
   ...screens().map((s) => `${s.path}#bottom`),
   ...parts()
@@ -176,7 +176,7 @@ export function a11yPaths() {
   ])
 }
 
-/** 몫 — 환경 변수 name=k/n이면 목록을 n몫으로 나눈 k번째(1부터 · 번갈아 나눔). 없으면 그대로 */
+/** 샤드 — 환경 변수 name=k/n이면 목록을 n샤드로 나눈 k번째(1부터 · 번갈아 나눔). 없으면 그대로 */
 export function share(list, name) {
   const v = process.env[name]
   if (!v) return list

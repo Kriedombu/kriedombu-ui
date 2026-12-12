@@ -10,7 +10,7 @@ for(const t of ["web-light","web-dark","admin-light","admin-dark"]){const dk=t.e
  const raw=await p.evaluate(([t,m,fin,roles])=>{const r=document.documentElement;r.removeAttribute("style");r.dataset.tm=t;r.dataset.theme=m;r.className=m;for(const[k,v]of Object.entries(fin))r.style.setProperty("--"+k,v);const d=document.createElement("i");document.body.append(d);const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d",{willReadFrequently:true});const o={};for(const k of roles){d.style.color="";d.style.color="var(--"+k+",rgb(1,2,3))";const s=getComputedStyle(d).color;if(s==="rgb(1, 2, 3)"||!s)continue;x.clearRect(0,0,1,1);x.fillStyle=s;x.fillRect(0,0,1,1);const a=[...x.getImageData(0,0,1,1).data];o[k]={h:"#"+a.slice(0,3).map(v=>v.toString(16).padStart(2,"0")).join(""),a:a[3],s}}d.remove();return o},[t,m,V.fin[t],roles])
  const v={};for(const k of roles)if(raw[k])v[k]=raw[k].h
  v.page=v.page&&t.startsWith("admin")?v.page:v.background; v.bandbg=v.surface
- // 투명한 값(옅은 칸)은 판 위에 겹친 색으로
+ // 투명한 값(보조 서피스)은 패널 위에 겹친 색으로
  const al=k=>raw[k]&&raw[k].a<255
  const over=(k)=>{const s=raw[k].s;return s}
  for(const k of roles)if(al(k)){const a=raw[k].a/255,f=[1,3,5].map(i=>parseInt(raw[k].h.slice(i,i+2),16)),g=[1,3,5].map(i=>parseInt(v.surface.slice(i,i+2),16));v[k]="#"+f.map((x,i)=>Math.round(x*a+g[i]*(1-a)).toString(16).padStart(2,"0")).join("")}

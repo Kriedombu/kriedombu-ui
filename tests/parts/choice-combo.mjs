@@ -1,4 +1,4 @@
-// 32 ComboBox — 명세 10의 테스트 줄과 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
+// 32 ComboBox — 명세 10의 테스트 케이스와 유즈케이스(대런 동작 여섯을 마우스와 키보드로)
 import { beforeHydration } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -21,14 +21,14 @@ const val = (t, id) => t.$(box(id)).inputValue()
 const out = (t, id = "base") => t.$(`@${id}-value`).textContent()
 const opened = async (t) => {
   await t.page.locator(panel).waitFor({ timeout: WAIT_MS })
-  // 나타나는 모션(0.15초)이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션(0.15초)이 끝나고 패널이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still(panel)
 }
 const closed = (t) =>
   t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
 const isFocus = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
-/** 판은 화면이 스크롤되면 닫힌다(react-aria) — 먼저 가운데로 */
+/** 패널은 화면이 스크롤되면 닫힌다(react-aria) — 먼저 가운데로 */
 const settle = async (t, id) => {
   await t
     .$(field(id))
@@ -37,7 +37,7 @@ const settle = async (t, id) => {
     )
   await t.wait(200)
 }
-/** 앞 칸에서 Tab으로 — 키보드로 들어간다 */
+/** 앞 필드에서 Tab으로 — 키보드로 들어간다 */
 const tabInto = async (t, id) => {
   await t.$(box(id)).focus()
   await t.page.keyboard.press("Escape")
@@ -76,7 +76,7 @@ export default [
             await typeIn("early-empty", "")
             await typeIn("early", "가온")
           })
-          // 머문 칸 — 친 글이 남고, 값은 그대로(고른 것이 없음), 판은 그 글로 거른 보기
+          // 머문 필드 — 친 글이 남고, 값은 그대로(고른 것이 없음), 패널은 그 글로 거른 보기
           await opened(t)
           t.eq(await val(t, "early"), "가온", "머문 칸 — 친 글")
           t.eq(
@@ -94,7 +94,7 @@ export default [
           await closed(t)
           t.eq(await t.$("@early-out").textContent(), "gaon|1", "고름")
           t.eq(await val(t, "early"), "가온물류 남동센터", "고른 이름")
-          // 떠난 칸 — 안 고르고 닫은 것과 같음(③), 비우고 떠난 칸은 ④
+          // 떠난 필드 — 안 고르고 닫은 것과 같음(③), 비우고 떠난 필드는 ④
           t.eq(await val(t, "early-left"), "한빛상사", "떠난 칸 — 고른 이름")
           t.eq(
             await t.$("@early-left-out").textContent(),
@@ -125,12 +125,12 @@ export default [
         )
         t.eq((await lines(t)).length, 6, "모든 보기")
       },
-      // 결정 182 — 포커스만으로는 열지 않는다(열린 동안 react-aria가 판 밖을 감춰 VoiceOver 커서가 갇혔다). Tab · 스크립트 포커스(스크린 리더 커서가 옮긴 포커스)
+      // 결정 182 — 포커스만으로는 열지 않는다(열린 동안 react-aria가 패널 밖을 숨겨 VoiceOver 커서가 갇혔다). Tab · 스크립트 포커스(스크린 리더 커서가 옮긴 포커스)
       // 모두 닫힌 채 · ↓로 열면 안 비고 모든 보기
       "UC-32-02 키보드로 들어오면 열지 않음 · ↓로 안 비고 모든 보기": async (
         t
       ) => {
-        // 포커스를 react-aria가 받은 그림(data-focused) 뒤에 읽는다 — 포커스에 여는 꼴이면 같은 그림에서 aria-expanded가 true
+        // 포커스를 react-aria가 받은 그림(data-focused) 뒤에 읽는다 — 포커스에 여는 패턴이면 같은 그림에서 aria-expanded가 true
         const focusedClosed = async (id, what) => {
           await t.page
             .locator(`${box(id)}[data-focused]`)
@@ -299,7 +299,7 @@ export default [
             await t.page.setViewportSize({ width, height: 800 })
             await t.open()
             await settle(t, "base")
-            // 누른 뒤 그림 템플릿 30개 동안 목록(판 · listbox)과 문서 스크롤을 쪽 안에서 적는다
+            // 누른 뒤 그림 템플릿 30개 동안 목록(패널 · listbox)과 문서 스크롤을 페이지 안에서 적는다
             await t.page.evaluate(() => {
               window.__log = []
               window.__watch = () => {
@@ -337,7 +337,7 @@ export default [
               "전체",
               `${width} 칸은 emptyValue의 이름`
             )
-            // 다시 열면 판이 칸 바로 아래 · 왼쪽이 칸과 같음 · 쪽 그대로
+            // 다시 열면 패널이 필드 바로 아래 · 왼쪽이 필드와 같음 · 페이지 그대로
             await t.$(arrow("base")).click()
             await opened(t)
             const f = await t.rect(field("base"))
@@ -419,8 +419,8 @@ export default [
             "aria-required"
           )
           t.ok(
-            /combobox "감춘 라벨"/.test(await t.aria("@hidden")),
-            "감춘 라벨"
+            /combobox "숨긴 라벨"/.test(await t.aria("@hidden")),
+            "숨긴 라벨"
           )
           await t.page
             .locator('[data-testid="req-form"] button[type="submit"]')
@@ -472,7 +472,7 @@ export default [
             t.eq(await val(t, id), "가온물류 남동센터", `${id} 값`)
             t.eq(await t.page.locator(clear(id)).count(), 0, `${id} × 없음`)
           }
-          // 읽기 전용은 입력 칸 대신 글(결정 182 B6) — 칸 · 버튼 없이 값 텍스트 · 오류 글은 그대로
+          // 읽기 전용은 입력 칸 대신 글(결정 182 B6) — 필드 · 버튼 없이 값 텍스트 · 오류 글은 그대로
           for (const id of ["ro", "ro-bad"]) {
             t.eq(
               await t.page
@@ -593,7 +593,7 @@ export default [
         )
       },
       "UC-32-14 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/combo-box`)
         await t.page
           .locator('[data-testid="echo"] button[type="submit"]')
@@ -601,8 +601,8 @@ export default [
         await t.page.waitForURL(/acc=/)
         t.eq(new URL(t.page.url()).searchParams.get("acc"), "naran", "값")
       }),
-      // aria-hidden-focus — react-aria는 판이 열린 동안 칸과 판 말고를 aria-hidden으로 감춘다(1.21.1). 포커스가 나가면 판이 닫히고
-      // 감춤도 풀리므로 감춘 것에 포커스가 앉지 않는다 — UC-32-10이 그것을 잰다
+      // aria-hidden-focus — react-aria는 패널이 열린 동안 필드와 패널 말고를 aria-hidden으로 숨긴다(1.21.1). 포커스가 나가면 패널이 닫히고
+      // 숨김도 풀리므로 숨긴 것에 포커스가 앉지 않는다 — UC-32-10이 그것을 검사한다
       "열린 판 axe 0 — 네 테마": openAxe(
         async (t) => {
           await t.$(box("base")).click()

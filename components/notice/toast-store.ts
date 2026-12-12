@@ -14,7 +14,7 @@ export type ToastOptions = {
   /** 닫힐 때까지 ms — 성공 · 정보 · 주의 3000, 위험 0(닫을 때까지) */
   timeout?: number
   onClose?: () => void
-  /** 연 구역의 밀도 — useNotify가 넣는다 */
+  /** 연 스코프의 밀도 — useNotify가 넣는다 */
   scope?: ScopeValue
 }
 export type ToastContent = {
@@ -25,7 +25,7 @@ export type ToastContent = {
 
 type Store = {
   queue: ToastQueue<ToastContent>
-  /** 저장소를 만든 사본의 자리 — 고쳐서 다시 읽은 같은 파일(HMR)은 같은 자리라 사본으로 세지 않는다 */
+  /** 저장소를 만든 사본의 위치 — 고쳐서 다시 읽은 같은 파일(HMR)은 같은 위치라 사본으로 세지 않는다 */
   owner: string
   /** 그려진 Toaster들 — 첫 것만 그린다 */
   toasters: string[]
@@ -44,7 +44,7 @@ function store(): Store {
     if (had.owner !== ME && !warned && isDev()) {
       warned = true
       console.error(
-        "kriedombu-ui: 패키지가 두 벌 실려 토스트 저장소를 나눠 씁니다. 피어로 하나만 설치해 주십시오."
+        "kriedombu-ui: 패키지가 중복으로 로드되어 토스트 저장소를 나눠 씁니다. 피어로 하나만 설치해 주십시오."
       )
     }
     return had
@@ -109,11 +109,11 @@ const show = (
           scope,
           ms: timeout ?? (kind === "danger" ? 0 : 3000),
         },
-        // 시계는 토스트 안의 남은 시간 막대 하나 — 큐의 시계는 끈다
+        // 시계는 토스트 안의 남은 시간 진행 바 하나 — 큐의 시계는 끈다
         { timeout: 0, onClose }
       )
 
-/** 컴포넌트 밖에서도 부른다 — 앱의 기본 밀도 */
+/** 컴포넌트 밖에서도 호출한다 — 앱의 기본 밀도 */
 export const notify = {
   success: (title: ReactNode, o?: ToastOptions) => show("success", title, o),
   danger: (title: ReactNode, o?: ToastOptions) => show("danger", title, o),

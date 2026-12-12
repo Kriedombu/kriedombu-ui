@@ -1,4 +1,4 @@
-// 42-2 LineCard — 명세 30의 42-2 테스트 줄 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · UC-42-2
+// 42-2 LineCard — 명세 30의 42-2 테스트 케이스 · 05 30-3 · 30-15 · 30-16 · 30-17 · 30-18 · UC-42-2
 import { hydrated } from "../overlay-lib.mjs"
 
 const line = (cart, id) => `[data-testid="${cart}"] [data-line="${id}"]`
@@ -149,7 +149,7 @@ export default [
         },
       "저장 중 — 수량은 읽기 전용 · 삭제는 aria-disabled(흐리지 않음 · 포커스 유지) · 보낸 값 = 보이는 값(UC-42-2-06 · 05 30-16)":
         async (t) => {
-          // 데모의 저장 흉내 0.4초(setTimeout) — 쥔 시계로. 읽기 · 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 삭제가 나간다
+          // 데모의 저장 흉내 0.4초(setTimeout) — 쥔 시계로. 읽기 · 클릭이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 삭제가 나간다
           await t.openHeld()
           const plus = `${line("cart", "p1")} [aria-label="『${N.p1}』 수량 늘리기"]`
           await hydrated(t, plus)

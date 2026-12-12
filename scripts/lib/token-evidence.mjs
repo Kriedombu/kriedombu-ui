@@ -1,14 +1,14 @@
-// 시스템 검사 1(check:token-values)의 자리 허용 근거 대조 — 근거 세 갈래(05 「사람이 정한 것」 2026-11-28 「다른 스케일의 숫자」 · 「데모 근거 없는 값」)
+// 시스템 검사 1(check:token-values)의 위치 허용 근거 대조 — 근거 세 가지(05 「사람이 정한 것」 2026-11-28 「다른 스케일의 숫자」 · 「데모 근거 없는 값」)
 //   데모  research/데모/<파일>:<줄>
 //   명세  docs/명세/<파일>:<줄>
-//   HeroUI @heroui/styles@<판>/<패키지 안 경로>:<줄> — 설치된 판이 적힌 판과 같아야 한다(판이 바뀌면 기본값이 바뀔 수 있다)
+//   HeroUI @heroui/styles@<버전>/<패키지 안 경로>:<줄> — 설치된 버전이 적힌 버전과 같아야 한다(버전이 바뀌면 기본값이 바뀔 수 있다)
 // 대조: ① 근거 줄에 조각이 글자 그대로 있다 ② 조각에 값의 수가 있다 —
-//   수는 앞의 0을 뺀 꼴(-.02em)도, 백분율은 소수 꼴(20% ↔ .2)도 받는다. 색 값은 같은 색 함수 이름이 조각에 있어야 한다.
+//   수는 앞의 0을 뺀 형식(-.02em)도, 백분율은 소수 형식(20% ↔ .2)도 받는다. 색 값은 같은 색 함수 이름이 조각에 있어야 한다.
 //   HeroUI 조각은 Tailwind로 적혀 수가 다를 수 있다 — 그때는 Tailwind(node_modules/tailwindcss/theme.css)와
-//   HeroUI 테마(dist/themes)의 값으로 px을 셈해 같은지 본다(간격 n × --spacing · rem × 16 · text-* · leading-* · max-w-* · rounded-*).
-//   관계 값(05 「사람이 정한 것」 토큰 밖 값의 남은 26) — 어느 크기의 몇 분의 몇 · 화면/칸 너비 · 줄 높이 · 글자 너비에 대한 값.
-//   근거 자리에 「관계 값」, 조각 자리에 그 자리가 무엇과의 관계인지를 적고, 검사는 단위가 % · vw · cqw · lh · em · ch인지 본다.
-//   숫자 px(rem)로 적힌 큰 너비는 이 꼴로 둘 수 없다 — 근거 줄이 있어야 한다.
+//   HeroUI 테마(dist/themes)의 값으로 px을 계산해 같은지 본다(간격 n × --spacing · rem × 16 · text-* · leading-* · max-w-* · rounded-*).
+//   관계 값(05 「사람이 정한 것」 토큰 밖 값의 남은 26) — 어느 크기의 몇 분의 몇 · 화면/컨테이너 너비 · 줄 높이 · 글자 너비에 대한 값.
+//   근거 위치에 「관계 값」, 조각 위치에 그 위치가 무엇과의 관계인지를 적고, 검사는 단위가 % · vw · cqw · lh · em · ch인지 본다.
+//   숫자 px(rem)로 적힌 큰 너비는 이 형식으로 둘 수 없다 — 근거 줄이 있어야 한다.
 import { readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -77,7 +77,7 @@ function twTheme(root) {
 const SPACING_UTIL =
   /(?<![\w-])-?(?:w|h|size|min-w|min-h|max-w|max-h|p|px|py|ps|pe|pt|pb|pl|pr|m|mx|my|ms|me|mt|mb|ml|mr|gap|gap-x|gap-y|inset|top|bottom|left|right|leading)-(\d+(?:\.\d+)?)(?![\w.])/g
 
-/** HeroUI 조각에서 셈할 수 있는 px 값들 */
+/** HeroUI 조각에서 계산할 수 있는 px 값들 */
 export function tailwindPx(snip, root = ".") {
   const t = twTheme(root)
   const out = new Set()
@@ -134,7 +134,7 @@ function resolve(ev, root) {
   return { err: `근거 자리가 데모 · 명세 · HeroUI가 아니다 — ${ev}` }
 }
 
-/** 자리 하나의 근거를 본다 — 어긋나면 글, 맞으면 null. kind는 결과 셈에 쓴다 */
+/** 위치 하나의 근거를 본다 — 어긋나면 글, 맞으면 null. kind는 결과 계산에 쓴다 */
 export function checkEvidence([, , , tok, ev, snip], root = ".") {
   if (ev === RELATION) {
     // 관계 값 — 근거 줄 대신 단위를 본다. 이유(무엇과의 관계)는 비워 두지 않는다

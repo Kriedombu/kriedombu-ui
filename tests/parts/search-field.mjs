@@ -1,4 +1,4 @@
-// 19 SearchField — 명세 19의 테스트 줄과 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
+// 19 SearchField — 명세 19의 테스트와 유즈케이스 UC-19(종류 선택 UC-19-08 — 31 Select)
 import { DENSITIES, beforeHydration } from "../input-tools.mjs"
 import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
 
@@ -10,10 +10,10 @@ const clear = (t, id) =>
 const log = (t, id) => t.$(`@${id}-log`).textContent()
 const kind = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-select-trigger`)
-/** 종류를 누름으로 고른다 */
+/** 종류를 클릭으로 고른다 */
 const pick = async (t, id, label) => {
   await kind(t, id).click()
-  // 시계를 멈추면 닫힌 판이 사라지는 모션이 끝나지 않는다 — 막 연 판(마지막)에서 고른다
+  // 시계를 멈추면 닫힌 패널이 사라지는 모션이 끝나지 않는다 — 막 연 패널(마지막)에서 고른다
   await t.page.getByRole("option", { name: label, exact: true }).last().click()
 }
 /** 조건이 맞을 때까지 본다(바쁜 기계에서 시각에 매이지 않게 — 쥔 시계에서는 알림 뒤 React가 그리기를 기다림) */
@@ -66,7 +66,7 @@ export default {
   tests: {
     "UC-19-01 멈춘 뒤 0.3초에 한 번 · 앞에서는 0회 · 결과 글은 polite 자리":
       async (t) => {
-        // 디바운스 300은 앱의 setTimeout — 쥔 시계로 옮긴다(실제 시간으로 재면 부하에서 「0.3초 앞」을 지나 읽거나 0.45초 안에 알림이 오지 않는다)
+        // 디바운스 300은 앱의 setTimeout — 쥔 시계로 옮긴다(실제 시간으로 측정하면 부하에서 「0.3초 앞」을 지나 읽거나 0.45초 안에 알림이 오지 않는다)
         await t.openHeld()
         await input(t, "leading").focus()
         await t.type("감귤")
@@ -264,7 +264,7 @@ export default {
       await t.wait(60)
       t.eq(await input(t, "outer").inputValue(), "봉투", "포커스 없음")
     },
-    "UC-19-08 종류 — 기본 「전체」 · 이름 · 고른 줄 체크 · 글이 비면 종류만":
+    "UC-19-08 종류 — 기본 「전체」 · 이름 · 고른 행 체크 · 글이 비면 종류만":
       async (t) => {
         await t.open()
         t.eq((await kind(t, "kind").textContent()).trim(), "전체", "기본")
@@ -279,7 +279,7 @@ export default {
         )
         await kind(t, "kind").click()
         const all = t.page.getByRole("option", { name: "전체", exact: true })
-        t.eq(await all.getAttribute("aria-selected"), "true", "고른 줄")
+        t.eq(await all.getAttribute("aria-selected"), "true", "고른 행")
         t.eq(
           await all
             .locator(".kui-option-check")
@@ -482,7 +482,7 @@ export default {
         await input(t, "manual").fill("감귤")
         await t.wait(1000)
         t.eq(await log(t, "manual"), "", "0회")
-        // 시계무관: 같은 값은 한 번만 알린다(use-search-text same) — 둘째 누름이 언제 와도 1회
+        // 시계무관: 같은 값은 한 번만 알린다(use-search-text same) — 두 번째 클릭이 언제 와도 1회
         await t.dbl(go(t, "manual"))
         t.eq(await log(t, "manual"), "「감귤」", "1회")
         await input(t, "manual").fill("박스")
@@ -494,7 +494,7 @@ export default {
     "UC-19-12 하이드레이션 전에 친 글이 남고 0.3초 뒤 알림(05 20-22)": async (
       t
     ) => {
-      // 붙은 직후 건 디바운스 300 — 쥔 시계로(쪽을 열기 전에 멈춘다 · 실제 0.7초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
+      // 하이드레이션 직후 건 디바운스 300 — 쥔 시계로(페이지를 열기 전에 멈춘다 · 실제 0.7초 뒤 한 번 읽으면 부하에서 알림 앞을 읽는다)
       await t.page.clock.install({ time: new Date(CLOCK_T0) })
       await t.page.clock.pauseAt(new Date(Date.parse(CLOCK_T0) + 3_600_000))
       await beforeHydration(t, "search-field", async () => {
@@ -538,7 +538,7 @@ export default {
       },
     "UC-19-12 자바스크립트가 꺼져도 GET으로 감": Object.assign(
       async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/search-field`, { waitUntil: "load" })
         await input(t, "get").fill("감귤")
         await input(t, "get").press("Enter")

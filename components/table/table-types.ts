@@ -1,4 +1,4 @@
-// 39 DataTable의 열 · 정렬 — 서버 · 클라이언트 둘 다 부른다
+// 39 DataTable의 열 · 정렬 — 서버 · 클라이언트 둘 다 import한다
 import type { ReactNode } from "react"
 
 export type SortDirection = "ascending" | "descending"
@@ -6,15 +6,15 @@ export type TableSort = { column: string; direction: SortDirection }
 
 export type Column<T> = {
   id: string
-  /** 머리 글. 빈 글이면 srLabel을 숨은 글로 */
+  /** 헤더 글. 빈 글이면 srLabel을 숨은 글로 */
   label: string
   srLabel?: string
-  /** 칸 내용 — 서버에서 부른다 */
+  /** 셀 내용 — 서버에서 호출한다 */
   cell: (row: T) => ReactNode
   isSortable?: boolean
   /** 수 · 금액 — 오른쪽 + 고른 너비 숫자 + 줄바꿈 없음 */
   isNumeric?: boolean
-  /** 줄 머리(하나 — 없으면 첫 열) */
+  /** 행 헤더(하나 — 없으면 첫 열) */
   isRowHeader?: boolean
   /** 짧은 값(번호 · 날짜 · 수단) — 줄바꿈 없음 */
   isNowrap?: boolean
@@ -30,7 +30,7 @@ export type Column<T> = {
   width?: string
 }
 
-/** 클라이언트로 넘기는 열 — 함수가 없다 */
+/** 클라이언트로 전달하는 열 — 함수가 없다 */
 export type ViewColumn = Omit<Column<unknown>, "cell">
 
 export type ViewRow = {
@@ -42,7 +42,7 @@ export type ViewRow = {
   item?: ReactNode
 }
 
-/** 정렬 머리를 누르면 갈 방향 — react-aria와 같다(같은 열이면 뒤집고, 새 열이면 오름) */
+/** 정렬 헤더를 누르면 갈 방향 — react-aria와 같다(같은 열이면 뒤집고, 새 열이면 오름) */
 export const nextSort = (
   sort: TableSort | undefined,
   column: string

@@ -1,5 +1,5 @@
-// 화면3 상세(상품 · 웹)(명세 70 화면3 · 판정 1B 2B 3B) — 상세 템플릿 DetailPage half(D10 ④) · 왼쪽 90 사진 넘김(헤더 아래에 붙음), 오른쪽(최대 448) 이름 · 규격 · 84 · 16 · 버튼 둘 · 51 카드 묶음
-// 부모 760부터 반반(사이 05 40-27), 아래는 한 칸. 상태: 로딩(71) · 오류(68) · 품절(84 자리 글 + 버튼 막힘) · 긴 이름(줄바꿈) · 없는 상품은 4A
+// 화면3 상세(상품 · 웹)(명세 70 화면3 · 판정 1B 2B 3B) — 상세 템플릿 DetailPage half(D10 ④) · 왼쪽 90 사진 슬라이드(헤더 아래에 붙음), 오른쪽(최대 448) 이름 · 규격 · 84 · 16 · 버튼 둘 · 51 카드 그룹
+// 부모 760부터 반반(사이 05 40-27), 아래는 한 열. 상태: 로딩(71) · 오류(68) · 품절(84 영역 글 + 버튼 막힘) · 긴 이름(줄바꿈) · 없는 상품은 4A
 import type { Metadata } from "next"
 import { ButtonLink, DetailPage, ErrorState, Skeleton } from "kriedombu-ui"
 
@@ -23,7 +23,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const state = readState(await searchParams)
   if (state === "loading")
     return (
-      // 불러오는 중 — 상세 템플릿이 반반(구매 칸 최대 448)과 뼈대 묶음을 그린다
+      // 불러오는 중 — 상세 템플릿이 반반(구매 영역 최대 448)과 스켈레톤 그룹을 그린다
       <DetailPage
         header={{ title: c.loading, isHidden: true }}
         loading={{ label: c.loading, "data-testid": "loading" }}

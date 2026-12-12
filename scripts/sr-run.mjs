@@ -1,6 +1,6 @@
 // 스크린 리더 기록 실행기(D17) — `pnpm sr:record`. 맥(VoiceOver) · Windows(NVDA) 같은 명령
-// 1) 일반 빌드(NEXT_PUBLIC_REVIEW=0 next build — 검토 막대가 낭독에 섞이지 않게) · SR_SKIP_BUILD=1이면 건너뜀
-// 2) tests/sr 테스트(Playwright Test · Guidepup) — 넘긴 인자는 그대로(예: `pnpm sr:record -- --grep button`)
+// 1) 일반 빌드(NEXT_PUBLIC_REVIEW=0 next build — 검토 바가 낭독에 섞이지 않게) · SR_SKIP_BUILD=1이면 건너뜀
+// 2) tests/sr 테스트(Playwright Test · Guidepup) — 전달한 인자는 그대로(예: `pnpm sr:record -- --grep button`)
 // 3) 결과 요약 — SR_OUT(기본 .sr-out/<스크린 리더>)/summary.json: 페이지 수 · 끝까지 읽음 · 되풀이 · 멈춤(한 걸음 40초) · 상한 · 걸음 · 시간
 // 맥 긴 실행: `pnpm sr:record:mac`(caffeinate로 잠들지 않음) · 끝나면(성공 · 실패 모두) ~/.claude/hooks/notify-done.sh로 Discord 알림(이월 장부 C-045 · 있을 때만)
 // 스크린 리더 준비(한 번): 맥 — VoiceOver 유틸리티 「AppleScript로 제어 허용」 · 손쉬운 사용 · 전체 디스크 접근(IDE) · `pnpm exec guidepup install voiceover`

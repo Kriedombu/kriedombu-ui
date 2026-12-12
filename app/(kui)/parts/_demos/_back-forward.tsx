@@ -7,7 +7,7 @@ import { DemoField } from "./_field"
 
 const LINK = { display: "inline-block", minHeight: 24 }
 
-/** 103 데모의 움직이는 쪽 — 목록(step 없음) ↔ 상세(?step=detail) · 해시 · 조건 바꾸기 */
+/** 103 데모의 움직이는 페이지 — 목록(step 없음) ↔ 상세(?step=detail) · 해시 · 조건 바꾸기 */
 export function BackForwardClient() {
   const { params, set } = useListQuery()
   const step = params.get("step") === "detail" ? "상세" : "목록"
@@ -31,7 +31,7 @@ export function BackForwardClient() {
           목록으로
         </AppLink>
         <a href="#bfr-bottom" style={LINK} data-testid="to-hash">
-          아래 자리로(해시)
+          아래 위치로(해시)
         </a>
         <Button
           variant="outline"
@@ -47,7 +47,7 @@ export function BackForwardClient() {
       <DemoField label="적던 글" name="bfr-memo" />
       <div style={{ height: 1400 }} aria-hidden="true" />
       <p id="bfr-bottom" data-testid="bottom">
-        아래 자리
+        아래 위치
       </p>
     </div>
   )

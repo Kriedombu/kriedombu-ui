@@ -32,14 +32,14 @@
       "tsType": {
         "name": "number"
       },
-      "description": "한 페이지의 줄 수"
+      "description": "한 페이지의 행 수"
     },
     "total": {
       "required": true,
       "tsType": {
         "name": "number"
       },
-      "description": "전체 줄 수"
+      "description": "전체 행 수"
     },
     "path": {
       "required": false,
@@ -107,7 +107,7 @@
       "tsType": {
         "name": "readonly number[]"
       },
-      "description": "한 페이지 줄 수 선택(20 · 50 · 100)"
+      "description": "한 페이지 행 수 선택(20 · 50 · 100)"
     },
     "sizeParam": {
       "required": false,

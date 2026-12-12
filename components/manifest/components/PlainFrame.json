@@ -3,7 +3,7 @@
   "name": "PlainFrame",
   "path": "dist/templates/PlainFrame.d.ts",
   "import": "import { PlainFrame } from \"kriedombu-ui\"",
-  "summary": "셸 없는 화면(로그인 · 안내 한 장) — main 하나와 페이지 바탕만",
+  "summary": "셸 없는 화면(로그인 · 안내 한 페이지) — main 하나와 페이지 바탕만",
   "avoid": "헤더 · 사이드바가 있는 화면은 SiteFrame · AdminFrame",
   "description": "셸 없는 템플릿",
   "jsDocTags": {},

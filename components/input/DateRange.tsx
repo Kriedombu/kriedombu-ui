@@ -1,6 +1,6 @@
 "use client"
 
-// 기간 선택(명세 18) — 날짜 칸 둘 + 묶음 오류 한 자리. 앞뒤가 바뀐 것은 앱이 판정해 errorMessage로
+// 기간 선택(명세 18) — 날짜 필드 둘 + 그룹 오류 한 위치. 앞뒤가 바뀐 것은 앱이 판정해 errorMessage로
 import { useEffect, useId, useRef, useState } from "react"
 
 import { useCopy } from "../copy/copy-context.tsx"
@@ -19,9 +19,9 @@ export type DateRangeValue = { from: string; to: string }
 
 export type DateRangeProps = DomProps &
   Omit<FieldCommonProps, "label" | "aria-label" | "autoComplete"> & {
-    /** 묶음 이름 */
+    /** 그룹 이름 */
     label: string
-    /** 묶음 이름을 보인다 */
+    /** 그룹 이름을 보인다 */
     showLabel?: boolean
     /** 빈 쪽은 "" */
     value?: DateRangeValue
@@ -32,7 +32,7 @@ export type DateRangeProps = DomProps &
     withCalendar?: boolean
     minValue?: string
     maxValue?: string
-    /** 구획의 Enter를 적용으로 잇는 것은 앱 */
+    /** 세그먼트의 Enter를 적용으로 잇는 것은 앱 */
     onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
   }
 
@@ -79,7 +79,7 @@ export function DateRange({
   const hasNote = Boolean(
     errorMessage || (warningMessage && !isInvalid) || help
   )
-  // 두 칸이 같은 때 알려도(폼 초기화) 앞의 것을 잃지 않게
+  // 두 필드가 같은 때 알려도(폼 초기화) 앞의 것을 잃지 않게
   const latest = useRef(range)
   useEffect(() => {
     latest.current = range
@@ -102,7 +102,7 @@ export function DateRange({
     withCalendar,
     minValue,
     maxValue,
-    // 기간 제한 · 도움말은 묶음 아래 한 자리에
+    // 기간 제한 · 도움말은 그룹 아래 한 위치에
     description: null,
     warningMessage: undefined,
     "aria-describedby": hasNote ? noteId : undefined,
@@ -115,7 +115,7 @@ export function DateRange({
       aria-label={showLabel ? undefined : label}
       aria-labelledby={showLabel ? labelId : undefined}
       className="kui-date-range"
-      // react-aria는 구획의 키 사건을 위로 넘기지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 판(포털)의 키는 넘기지 않는다
+      // react-aria는 세그먼트의 키 사건을 위로 전달하지 않는다(1.21.1 실측) — 내려가는 길에서 앱에 알린다. 달력 패널(포털)의 키는 전달하지 않는다
       onKeyDownCapture={(e) => {
         if (e.currentTarget.contains(e.target as Node)) onKeyDown?.(e)
       }}

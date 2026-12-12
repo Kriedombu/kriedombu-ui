@@ -59,7 +59,7 @@ const OrdF = ({ m }) => <Web><div className="m880 sec"><h4 className="t">주문�
 const L = [
   ["상세의 버튼", "1", [["둘을 나란히(대런 웹 방식) · 열 너비 448", <Buy m="pair"><More /></Buy>, 1], ["글 길이만큼", <Buy m="fit"><More /></Buy>], ["둘을 나란히 + 높이 40", <Buy m="big"><More /></Buy>]]],
   ["상세 아래 내용", "버튼은 나란히로", [["이어서 다 보임", <Buy><More /></Buy>, 1], ["펼치고 접음", <Buy><H.Accordion aria-label="상품 안내" defaultExpandedKeys={["상품 정보"]}>{D3.map(([t, c]) => <H.Accordion.Item key={t} id={t}><H.Accordion.Heading><H.Accordion.Trigger>{t}<H.Accordion.Indicator /></H.Accordion.Trigger></H.Accordion.Heading><H.Accordion.Panel><H.Accordion.Body>{c}</H.Accordion.Body></H.Accordion.Panel></H.Accordion.Item>)}</H.Accordion></Buy>], ["탭", <Buy><TabsX /></Buy>]]],
-  ["주문서 요약 판의 버튼", "좌우 여백 880", [["글 길이만큼 · 오른쪽", <OrdF m="fit" />, 1], ["판에 꽉 참(지금 288)", <OrdF m="full" />], ["꽉 참 + 높이 40", <OrdF m="big" />]]],
+  ["주문서 요약 패널의 버튼", "좌우 여백 880", [["글 길이만큼 · 오른쪽", <OrdF m="fit" />, 1], ["패널에 꽉 참(지금 288)", <OrdF m="full" />], ["꽉 참 + 높이 40", <OrdF m="big" />]]],
 ]
 const AB = "ABCD"
 function App() { const [p, set] = useState({}); const [z, setZ] = useState("pair"); const txt = L.map((x, i) => (p[i] ? `${i + 1}${AB[p[i] - 1]}` : null)).filter(Boolean).join(" ")

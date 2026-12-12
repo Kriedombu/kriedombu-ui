@@ -1,4 +1,4 @@
-// 85 Truncate · Wrap — 명세 60의 테스트 줄 · UC-85 · 05 30-1 · 60-5
+// 85 Truncate · Wrap — 명세 60의 테스트 · UC-85 · 05 30-1 · 60-5
 import { axe } from "../axe.mjs"
 
 const tip = (t) => t.page.locator('[role="tooltip"]')

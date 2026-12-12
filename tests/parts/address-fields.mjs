@@ -1,4 +1,4 @@
-// 21 AddressFields — 명세 21의 테스트 줄과 유즈케이스 UC-21 · 05 20-27 · 28
+// 21 AddressFields — 명세 21의 테스트 케이스와 유즈케이스 UC-21 · 05 20-27 · 28
 import { DENSITIES, beforeHydration, described } from "../input-tools.mjs"
 import { WAIT_MS, setLook } from "../lib.mjs"
 
@@ -17,7 +17,7 @@ const errs = (t, id, part) =>
       `[data-testid="${id}"] [data-part="${part}"] .kui-field-note[data-kind="error"]`
     )
     .allTextContents()
-/** 데모의 불러오기 흉내 0.3초(setTimeout) 뒤 거절이 그려질 때까지 — 쥔 시계를 옮긴 뒤(t.tick) React가 그리기를 기다림. 끝내 아니면 읽는 자리에서 빨강 */
+/** 데모의 불러오기 흉내 0.3초(setTimeout) 뒤 거절이 그려질 때까지 — 쥔 시계를 옮긴 뒤(t.tick) React가 그리기를 기다림. 끝내 아니면 읽는 위치에서 실패 */
 const failedShown = (t, id) =>
   t.page
     .waitForFunction(
@@ -61,7 +61,7 @@ export default {
         )
         await input(t, "a", "detail").fill("302호")
         const w = (await btn(t, "a").boundingBox()).width
-        // 처리 중(창이 뜨기 전 0.3초)을 시각이 아니라 바뀐 그대로 적는다 — 부하에서 0.1초 뒤에 재면 이미 창이 떠 풀려 있었다
+        // 처리 중(다이얼로그가 뜨기 전 0.3초)을 시각이 아니라 바뀐 그대로 적는다 — 부하에서 0.1초 뒤에 검사하면 이미 다이얼로그가 떠 풀려 있었다
         await btn(t, "a").evaluate((b) => {
           window.__busy = []
           new MutationObserver(() =>
@@ -89,7 +89,7 @@ export default {
           null,
           "창이 뜨면 풀림"
         )
-        // 상세 주소에 포커스가 오는 때 창이 아직 있었는지 적는다(창은 고른 뒤 0.15초에 사라짐)
+        // 상세 주소에 포커스가 오는 때 다이얼로그가 아직 있었는지 적는다(다이얼로그는 고른 뒤 0.15초에 사라짐)
         await input(t, "a", "detail").evaluate((x) => {
           window.__early = null
           x.addEventListener(
@@ -179,7 +179,7 @@ export default {
         t.ok(Number(await t.$("@a-preloads").textContent()) >= 1, "preload")
         for (const k of ["Enter", "Space"]) {
           await input(t, "a", "zip").focus()
-          // 포커스가 건 스크롤(파이어폭스는 다음 그림 템플릿)이 끝난 자리 → 창이 뜬 뒤 스크롤이 멈춘 자리
+          // 포커스가 건 스크롤(파이어폭스는 다음 그림 템플릿)이 끝난 위치 → 다이얼로그가 뜬 뒤 스크롤이 멈춘 위치
           const { top: y } = await t.settledScroll(null, { frames: 3 })
           await t.page.keyboard.press(k)
           await dialog(t).waitFor()
@@ -263,7 +263,7 @@ export default {
             await t.open()
             await btn(t, "a").click()
             await dialog(t).waitFor()
-            // 사람이 옮기는 때를 굳힌다 — 창이 문서에서 빠진 그 순간(되돌림 앞) · 갈 자리에 온 그 순간(다음 프레임 앞)
+            // 사람이 옮기는 때를 굳힌다 — 다이얼로그가 문서에서 빠진 그 순간(되돌림 앞) · 갈 위치에 온 그 순간(다음 프레임 앞)
             await t.page.evaluate(
               ([to, w]) => {
                 const goal =
@@ -334,7 +334,7 @@ export default {
     },
     "UC-21-06 · 07 거절 — 두 칸이 풀림 · 안내(role status) · 다시 잠기지 않음 · 손으로 적어 냄":
       async (t) => {
-        // 데모의 불러오기 흉내 0.3초(setTimeout) — 쥔 시계로(실제 시간 0.6초로 재면 부하에서 타이머가 늦어 안내가 비었다)
+        // 데모의 불러오기 흉내 0.3초(setTimeout) — 쥔 시계로(실제 시간 0.6초로 검사하면 부하에서 타이머가 늦어 안내가 비었다)
         await t.openHeld({ theme: "web" })
         const st = t.page.locator('[data-testid="fails"] [role="status"]')
         t.eq(await st.count(), 1, "늘 있는 자리")

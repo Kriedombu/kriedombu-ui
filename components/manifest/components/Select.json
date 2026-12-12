@@ -5,7 +5,7 @@
   "import": "import { Select } from \"kriedombu-ui\"",
   "summary": "보기 5개 이상에서 하나를 펼쳐 선택할 때 · 정렬(SortMenu)",
   "avoid": "찾아야 하면 ComboBox · 여럿이면 MultiSelect · 2-4개는 RadioGroup · SegmentedControl",
-  "description": "선택 칸(명세 31)",
+  "description": "선택 필드(명세 31)",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",
@@ -162,7 +162,7 @@
       "tsType": {
         "name": "\"fit\" | FieldWidth"
       },
-      "description": "칸 너비 — full · half · quarter · fit"
+      "description": "필드 너비 — full · half · quarter · fit"
     }
   },
   "passthrough": [

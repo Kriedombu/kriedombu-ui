@@ -6,11 +6,11 @@ info:
     웹 · 어드민이 같이 쓰는 디자인 시스템 패키지 `kriedombu-ui`의 약속 파일이다(액션플랜 W1 「공개 API와 토큰 이름」 · CLAUDE.md 파생 기록 7).
     HTTP API는 없다 — 데모 앱의 목 API와 그 `paths` 계약은 뺐다(결정 97). 그래서 `paths`는 비어 있다.
     - **`x-kui` = 컴포넌트 공개 API.** 진입점(package.json `exports`)마다 내보내는 이름, 컴포넌트마다 공개 속성(이름 · 타입 · 기본값 · 필수),
-      훅 · 함수의 부르는 꼴
-    - **`x-kui-tokens` = 토큰 이름.** tokens.json(DTCG 2025.10)의 `--kui-*`(밀도 · radius · 고정 · 간격) · 토큰 층에만 있는 런타임 이름 ·
+      훅 · 함수의 호출 형식
+    - **`x-kui-tokens` = 토큰 이름.** tokens.json(DTCG 2025.10)의 `--kui-*`(밀도 · radius · 고정 · 간격) · 토큰 레이어에만 있는 런타임 이름 ·
       컴포넌트 안 변수(토큰이 아님 — 컴포넌트가 넣거나 기본값을 둠) · 색 역할 이름(테마가 이름 그대로 CSS 변수로 쓴다)
     - **`x-planned` = 만들지 않는 컴포넌트의 자리**
-    세 절 모두 코드(components/)가 원본이고 `pnpm contract:kui`가 맨 아래 표시 줄 사이를 다시 쓴다(손으로 고치지 않는다).
+    세 섹션 모두 코드(components/)가 원본이고 `pnpm contract:kui`가 맨 아래 표시 줄 사이를 다시 쓴다(직접 고치지 않는다).
     어긋나면 `pnpm check:contract`가 실패한다
 paths: {}
 # ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──
@@ -3463,7 +3463,7 @@ x-kui:
     StatusLine:
       entry: "."
       source: "components/notice/CommandResult.tsx"
-      props: "DomProps & { children?: ReactNode /** 주면 69 배지 꼴 */ tone?: StatusTone }"
+      props: "DomProps & { children?: ReactNode /** 주면 69 배지 형태 */ tone?: StatusTone }"
       passthrough: ["aria-*", "data-*"]
       attributes:
         id: { type: "string", required: false }
@@ -4297,9 +4297,9 @@ x-planned:
       number: 111
       name: "오른쪽 누름 메뉴"
       status: "만들지 않음 · 자리만"
-      reason: "컴포넌트 목록 111 「해당 없음」(쓰는 화면 없음), 데모에도 그리지 않았습니다(`데모.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 줄의 동작은 RowMenu(40)를 씁니다."
+      reason: "컴포넌트 목록 111 「해당 없음」(쓰는 화면 없음), 데모에도 그리지 않았습니다(`데모.jsx:211` 「쓰는 화면이 없어 그리지 않은 것」). 행의 동작은 RowMenu(40)를 씁니다."
       evidence:
-        - "docs/명세/60-이동-글.md 「111 ContextMenu — 오른쪽 누름 메뉴」"
+        - "docs/명세/60-이동-글.md 「111 ContextMenu — 오른쪽 클릭 메뉴」"
         - "docs/컴포넌트-목록.md 「111 ContextMenu」 줄 — 해당 없음"
         - "docs/W1-첫일.md 3절 「컴포넌트는 번호 120 가운데 만들지 않음 셋(47 · 111 · 113)을 뺀 117」 — 2026-11-26 00:04 사용자 「권고대로」로 확인"
         - "docs/명세/05-정한-것.md — 이 셋을 다룬 줄 없음(정한 곳은 컴포넌트 목록)"

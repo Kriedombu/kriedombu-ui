@@ -1,8 +1,8 @@
-// 템플릿의 머리 · 액션 · 알림 자리(안쪽 도우미 — 내보내지 않음). 머리는 83 PageHead, 액션은 kui 버튼만 그린다
+// 템플릿의 헤더 · 액션 · 얼럿 슬롯(안쪽 도우미 — 내보내지 않음). 헤더는 83 PageHead, 액션은 kui 버튼만 그린다
 // 액션이 둘 이상이면 9 ButtonGroup(보조 왼쪽 · 주 오른쪽 — 명세 10의 4 · 규칙 12), 주요 액션 하나면 버튼 하나
 // 넘침(결정 161 G3-5 — Polaris Page rollup · Carbon Button 「more than three actions … menu buttons」): 넓은 너비는 보조 둘까지 버튼 · 나머지는
 //   「더보기」(G3-6) 메뉴, 부모 480 아래는 보조를 모두 「더보기」 하나로 · 주는 남김. 두 줄을 다 그리고 CSS(@container kui)가 하나만 보인다 —
-//   서버 그림 · 하이드레이션 전과 같은 꼴(너비를 재지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
+//   서버 그림 · 하이드레이션 전과 같은 형태(너비를 측정하지 않음). 폼 템플릿(FormPage)은 접지 않는다([취소][저장]은 늘 보임)
 // 아이콘(G3-1 · 2): 글 앞 · 어느 액션이든 · 한 줄에서 섞지 않음(Carbon) — 섞이면 개발 경고(렌더 검사 ⑦도 잡음). 인쇄 그림은 줄을 따른다
 import { ChevronDown, Printer } from "lucide-react"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
@@ -167,7 +167,7 @@ export function actionsOf({
 }): ReactNode {
   const secs = secondaryActions ?? []
   const all: AnyAction[] = primaryAction ? [...secs, primaryAction] : [...secs]
-  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 셈하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
+  // 한 줄에서 아이콘을 섞지 않음(G3-2) — 인쇄는 줄을 따르므로 계산하지 않는다. 다른 액션이 없으면 인쇄는 9 PrintButton처럼 그림을 가진다
   const others = all.filter((a) => !isPrint(a))
   const iconed = others.filter((a) => !isPrint(a) && a.icon)
   if (isDev && iconed.length > 0 && iconed.length < others.length)
@@ -249,8 +249,8 @@ export function HeadSlot({
   )
 }
 
-/** 밴드 머리(header.band — 결정 161 G4-1 · 5 · 7) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 쪽 너비(Container)의 헤더 행.
- *  column은 폼 한 열(560)의 자리 — 밴드 안 머리도 본문 열과 같은 왼쪽 선. 숨은 제목이면 밴드는 남기고(상태가 바뀌어도 밴드 자리 그대로) 상위 링크만 보인다 */
+/** 밴드 헤더(header.band — 결정 161 G4-1 · 5 · 7) — 템플릿 맨 위 화면 너비 밴드(바탕 accent-soft · 위아래 --sec) 안에 본문과 같은 페이지 너비(Container)의 헤더 행.
+ *  column은 폼 한 열(560)의 위치 — 밴드 안 헤더도 본문 열과 같은 왼쪽 선. 숨은 제목이면 밴드는 남기고(상태가 바뀌어도 밴드 영역 그대로) 상위 링크만 보인다 */
 export function BandHead({
   header,
   actions,
@@ -296,7 +296,7 @@ export function BandHead({
   )
 }
 
-/** 밴드 머리가 있으면 [밴드 + 쪽] 두 형제(밴드는 Container 밖 — 화면 너비), 없으면 쪽만 */
+/** 밴드 헤더가 있으면 [밴드 + 페이지] 두 형제(밴드는 Container 밖 — 화면 너비), 없으면 페이지만 */
 export function Banded({
   band,
   children,
@@ -313,7 +313,7 @@ export function Banded({
   )
 }
 
-/** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 알림이 모두 false인 조각은 빈 자리 */
+/** 조각(<>…</>)을 풀어 그릴 것이 있는지 — 조건부 얼럿이 모두 false인 조각은 빈 슬롯 */
 function hasContent(node: ReactNode): boolean {
   return Children.toArray(node).some((x) =>
     isValidElement<{ children?: ReactNode }>(x) && x.type === Fragment
@@ -322,7 +322,7 @@ function hasContent(node: ReactNode): boolean {
   )
 }
 
-/** 머리 아래 알림 자리 — 비면(조각 안이 모두 비어도) 그리지 않음 */
+/** 헤더 아래 얼럿 슬롯 — 비면(조각 안이 모두 비어도) 그리지 않음 */
 export function NoticeSlot({ notice }: { notice?: ReactNode }) {
   if (!hasContent(notice)) return null
   return (
@@ -332,7 +332,7 @@ export function NoticeSlot({ notice }: { notice?: ReactNode }) {
   )
 }
 
-/** 불러오는 중이면 본문을 뼈대 묶음으로 — Polaris SkeletonPage 꼴(템플릿이 불러오는 중 꼴을 정함). 머리(header)가 없으면 제목 자리 뼈대(40%)를 본문 위에 */
+/** 불러오는 중이면 본문을 스켈레톤 그룹으로 — Polaris SkeletonPage 패턴(템플릿이 불러오는 중 패턴을 정함). 헤더(header)가 없으면 제목 스켈레톤(40%)을 본문 위에 */
 export function BodySlot({
   header,
   titled = false,
@@ -340,7 +340,7 @@ export function BodySlot({
   children,
 }: {
   header?: PageHeader
-  /** 제목이 머리 밖(첫 화면 밴드 hero)에 이미 있음 — 제목 자리 뼈대를 그리지 않는다 */
+  /** 제목이 헤더 밖(첫 화면 밴드 hero)에 이미 있음 — 제목 스켈레톤을 그리지 않는다 */
   titled?: boolean
   loading?: PageHeadSlots["loading"]
   children: ReactNode

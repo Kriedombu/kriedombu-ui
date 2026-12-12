@@ -1,4 +1,4 @@
-// 25 OTPField — 명세 25의 테스트 줄과 유즈케이스 UC-25
+// 25 OTPField — 명세 25의 테스트 케이스와 유즈케이스 UC-25
 import {
   DENSITIES,
   THEMES,
@@ -152,7 +152,7 @@ export default {
     "UC-25-06 확인 중 잠김(모양 그대로) · 거절 — 포커스와 오류 · 비활성 + 오류":
       async (t) => {
         await t.open({ theme: "web" })
-        // 거절하는 때를 테스트가 정한다(데모의 0.6초 대신) — 확인 중을 재는 동안 끝나지 않게
+        // 거절하는 때를 테스트가 정한다(데모의 0.6초 대신) — 확인 중을 검사하는 동안 끝나지 않게
         await t.page.evaluate(() => (window.__kuiHold = true))
         await input(t, "check").focus()
         await t.type("111111", { delay: 30 })
@@ -418,7 +418,7 @@ export default {
             getSelection().collapse(p.firstChild, 0)
             const kept = document.activeElement === el
             let left = 0
-            // 되찾는 쪽은 selectionchange(다음 일감)에서 부른다 — 열 프레임 동안 밖에 있는지 본다
+            // 되찾는 쪽은 selectionchange(다음 일감)에서 호출한다 — 열 프레임 동안 밖에 있는지 본다
             for (let i = 0; i < 10; i++) {
               await frame()
               if (getSelection().anchorNode !== p.firstChild) left++

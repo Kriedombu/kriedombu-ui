@@ -1,4 +1,4 @@
-// 예제 페이지 list-page(D10 ⑤ — golden/list-page.tsx) — 테스트 몸은 _golden.mjs · 이름은 여기 글자 그대로(점검 표가 이름으로 줄을 찾는다)
+// 예제 페이지 list-page(D10 ⑤ — golden/list-page.tsx) — 테스트 몸은 _golden.mjs · 이름은 여기 글자 그대로(점검 표가 이름으로 행을 찾는다)
 import { frameCheck, jsOffCheck, widthCheck } from "./_golden.mjs"
 
 export default {

@@ -8,8 +8,8 @@ export default function OverviewPageDemo() {
     <>
       <Section
         id="basic"
-        title="머리 · 알림 · 판 여럿(너비 page)"
-        note="판 여럿을 위에서 아래로(대시보드 · 설정 · 보고서 — Fiori Overview Page). 알림 자리는 머리 아래 전체 너비"
+        title="헤더 · 얼럿 · 패널 여럿(너비 page)"
+        note="패널 여럿을 위에서 아래로(대시보드 · 설정 · 보고서 — Fiori Overview Page). 얼럿 영역은 헤더 아래 전체 너비"
       >
         <OverviewPage
           data-testid="op-basic"
@@ -37,7 +37,7 @@ export default function OverviewPageDemo() {
       </Section>
       <Section
         id="loading"
-        title="불러오는 중 · 머리 없음 — 템플릿이 제목 자리 뼈대(40%)를 본문 위에"
+        title="불러오는 중 · 헤더 없음 — 템플릿이 제목 위치 스켈레톤(40%)을 본문 위에"
       >
         <OverviewPage
           data-testid="op-loading"
@@ -49,7 +49,7 @@ export default function OverviewPageDemo() {
       <Section
         id="parent"
         title="상위 링크(parentLink) — 제목 위 자기 줄 · 제목은 본문 시작선 그대로"
-        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단 바 현재 위치가 맡아 넘기지 않음"
+        note="브레드크럼이 없는 셸(SiteFrame)에서 상위 화면으로 — 어드민(AdminFrame)은 상단 바 현재 위치가 맡아 전달하지 않음"
       >
         <OverviewPage
           data-testid="op-parent"
@@ -65,7 +65,7 @@ export default function OverviewPageDemo() {
       <Section
         id="hero"
         title="첫 화면 밴드(hero) — 글 60 : 그림 40 · 그림은 밴드 오른쪽 끝까지 · 밴드 760 아래는 그림이 글 아래 16:9"
-        note="머리(header) 대신 템플릿 맨 위 화면 너비 밴드(결정 161 G4) — 바탕 accent-soft · 위아래 64 · 제목 디스플레이 스케일(밴드 1024 아래 35/40 · 위 60/60) · 제목 위 표지 글(eyebrow — 결정 162 G22) · 설명은 --kui-s 보조 텍스트로 제목 아래 24(G26). 앱은 글 · 주소 · 그림 주소만"
+        note="헤더(header) 대신 템플릿 맨 위 화면 너비 밴드 — 바탕 accent-soft · 위아래 64 · 제목 디스플레이 스케일(밴드 1024 아래 35/40 · 위 60/60) · 제목 위 eyebrow · 설명은 --kui-s 보조 텍스트로 제목 아래 24. 앱은 글 · 주소 · 그림 주소만"
       >
         <OverviewPage
           data-testid="op-hero"
@@ -90,7 +90,7 @@ export default function OverviewPageDemo() {
       </Section>
       <Section
         id="hero-text"
-        title="첫 화면 밴드 · 그림 없음 — 글 칸은 그대로 60(긴 줄을 만들지 않음)"
+        title="첫 화면 밴드 · 그림 없음 — 글 영역은 그대로 60(긴 줄을 만들지 않음)"
       >
         <OverviewPage
           data-testid="op-hero-text"
@@ -109,7 +109,7 @@ export default function OverviewPageDemo() {
       </Section>
       <Section
         id="band"
-        title="밴드 머리(header.band) — 헤더 행을 화면 너비 밴드에 · 위아래 --sec · 머리는 본문과 같은 왼쪽 선"
+        title="밴드 헤더(header.band) — 헤더 행을 화면 너비 밴드에 · 위아래 --sec · 헤더는 본문과 같은 왼쪽 선"
         note="상위 링크는 밴드 안에서 둘레 글 색(--link가 accent-soft 위 4.39) · 밑줄 그대로"
       >
         <OverviewPage

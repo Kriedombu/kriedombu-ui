@@ -1,4 +1,4 @@
-// 4 ButtonGroup — 명세 10의 테스트 줄 · UC-4
+// 4 ButtonGroup — 명세 10의 테스트 케이스 · UC-4
 const kids = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-button`).evaluateAll((a) =>
     a.map((e) => {
@@ -60,7 +60,7 @@ export default {
     },
     "처리 중 — 취소 잠김 · primary 버튼 처리 중 · 링크 막힘 · 너비 그대로 · 끝나면 다시":
       async (t) => {
-        // 데모의 처리 흉내 1.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 링크가 열린다
+        // 데모의 처리 흉내 1.5초(setTimeout) — 쥔 시계로. 클릭 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 링크가 열린다
         await t.openHeld()
         const before = await kids(t, "pend")
         await t.$("@pend-save").click()

@@ -1,4 +1,4 @@
-// 복원 C — 입력 칸 · 검색 · 제자리 고치는 구역 · 설정 · 로그인 (대런 웹 · 어드민에서 옮김. 캔버스 보기정이 앞선다)
+// 복원 C — 입력 칸 · 검색 · 제자리 고치는 섹션 · 설정 · 로그인 (대런 웹 · 어드민에서 옮김. 캔버스 보기정이 앞선다)
 import { useEffect, useId, useRef, useState } from "react"
 import * as H from "@heroui/react"
 import { Eye, EyeOff, FileUp, LogIn, Paperclip, Search, X } from "lucide-react"
@@ -10,18 +10,18 @@ const PHONE_RE = /^0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}$/ // 웹 components/kit/pho
 const PHONE_HINT = "0으로 시작하는 전화번호를 입력해 주십시오. 하이픈(-)을 포함하지 않고 입력하셔도 정상적으로 접수됩니다." // 웹 lib/copy/ko.ts:1284 원문
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const NET = { title: "연결이 끊겼습니다", detail: "네트워크를 확인한 뒤 다시 시도해 주십시오. 입력한 내용은 그대로 있습니다." }
-/** 첫 오류 칸에 포커스 — 웹 components/kit/form-field.tsx focusFirst */
+/** 첫 오류 필드에 포커스 — 웹 components/kit/form-field.tsx focusFirst */
 const focusFirst = (form, errs) => { const k = Object.keys(errs)[0]; if (k) form.querySelector(`[name="${k}"]`)?.focus(); return !!k }
 const Er = ({ children }) => <FieldError className="rvc-er"><K.No size={14} /><span>{children}</span></FieldError>
 const Lb = ({ label, opt }) => <Label>{label}{opt && <span className="rvc-opt"> (선택)</span>}</Label>
 /** 입력 칸 하나 — 별표는 isRequired(css ::after · 대체 글 비움) · 오류가 있으면 도움말 대신 오류 */
 const Fld = ({ label, opt, req = !opt, quiet, help, err, children, inputRef, inp, className = "", srHelp, ...p }) => <TextField {...p} className={"rvc-f " + className} isRequired={req && !quiet} isInvalid={!!err} validationBehavior="aria"><Lb label={label} opt={opt} />{children || <Input ref={inputRef} aria-required={(req && quiet) || undefined} {...inp} />}{help && !err && <Description className={srHelp ? "vh2" : ""}>{help}</Description>}{err && <Er>{err}</Er>}</TextField>
-/** 글에 맞춰 높이가 늘어나는 칸 — 보기 값과 같은 줄 수가 된다 */
+/** 글에 맞춰 높이가 늘어나는 필드 — 보기 값과 같은 줄 수가 된다 */
 const Grow = ({ v, ...p }) => <div className="rvc-grow" data-v={v + " "}><TextArea rows={1} {...p} /></div>
 const Busy = ({ on, t }) => <K.Keep i={on ? 1 : 0} of={[t, <><Spinner size="sm" color="current" /><span className="vh2">{t} 중</span></>]} />
 const PwIn = ({ inputRef, inp }) => { const [on, set] = useState(false); return <InputGroup><InputGroup.Input ref={inputRef} type={on ? "text" : "password"} {...inp} /><InputGroup.Suffix className="rvc-sfx"><button type="button" className="pwb" aria-pressed={on} aria-label={on ? "비밀번호 숨기기" : "비밀번호 보기"} disabled={inp?.disabled} onClick={(e) => { e.stopPropagation(); set(!on) }}>{on ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}</button></InputGroup.Suffix></InputGroup> }
 
-/* ── 주소(웹 postcode-button.tsx usePostcode) — 창은 데모 안의 흉내 창 ── */
+/* ── 주소(웹 postcode-button.tsx usePostcode) — 다이얼로그는 데모 안의 흉내 다이얼로그 ── */
 const ADDR = [["13529", "경기도 성남시 분당구 판교로 1"], ["04524", "서울특별시 중구 세종대로 2 (가상빌딩)"], ["48058", "부산광역시 해운대구 센텀로 3"]]
 function usePost({ onPick, detail, fail }) {
   const [state, set] = useState("idle"), [open, setOpen] = useState(false), [q, setQ] = useState("")
@@ -36,8 +36,8 @@ function usePost({ onPick, detail, fail }) {
 const PostBtn = ({ pc, off }) => pc?.state === "failed" ? <p role="status" className="rvc-pfail"><K.Bang size={14} /><span>우편번호 검색을 불러오지 못했습니다. 우편번호와 주소를 직접 입력해 주십시오.</span></p> : <Button variant="outline" className="rvc-pbtn" isPending={pc?.state === "loading"} onPress={pc?.find} {...(off ? { excludeFromTabOrder: true } : {})}>{pc?.state === "loading" ? <Spinner size="sm" color="current" /> : <Search aria-hidden />}우편번호 검색</Button>
 const ZIP_HINT = "눌러서 우편번호 검색"
 
-/* ── 53 제자리 고치는 구역 ── */
-/** 구역 템플릿 — 「수정」과 [취소 · 저장]은 머리의 같은 자리에 겹쳐 두어 누를 때 크기가 변하지 않는다. 읽는 차례는 칸 다음 버튼 */
+/* ── 53 제자리 고치는 섹션 ── */
+/** 섹션 템플릿 — 「수정」과 [취소 · 저장]은 헤더의 같은 위치에 겹쳐 두어 누를 때 크기가 변하지 않는다. 읽는 차례는 필드 다음 버튼 */
 function EdSec({ title, desc, editing, locked, pending, problem, onEdit, onCancel, onSubmit, view, form, slot, H4 = "h4" }) {
   const hid = useId(), btn = useRef(null), body = useRef(null), was = useRef(editing)
   useEffect(() => { if (!was.current && editing) body.current?.querySelector("input:not([type=hidden]):not([readonly]), textarea:not([readonly])")?.focus(); if (was.current && !editing) btn.current?.focus(); was.current = editing }, [editing])
@@ -48,7 +48,7 @@ function EdSec({ title, desc, editing, locked, pending, problem, onEdit, onCance
   </form></section>
 }
 const KVe = ({ d }) => <dl className="kv">{d.flatMap(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"} data-v={k}>{v}</dd>])}</dl>
-/** 계정 구역들 — 한 번에 한 구역(웹 account-sections.tsx) */
+/** 계정 섹션들 — 한 번에 한 섹션(웹 account-sections.tsx) */
 function Account({ which, cards, H4 }) {
   const [ed, setEd] = useState(null), [val, setVal] = useState({ name: "김민지", phone: "010-0000-0000", email: "manager@example.com", cphone: "02-000-0000", zip: "13529", addr: "경기도 성남시 분당구 판교로 1", detail: "2층 201호", next: "", again: "" })
   const [d, setD] = useState(val), [er, setEr] = useState({}), [pend, setPend] = useState(false), [prob, setProb] = useState(null), [fail, setFail] = useState(false), det = useRef(null)
@@ -88,12 +88,12 @@ function SaveForm() {
   const go = async (e) => { e.preventDefault(); if (pend) return; const form = e.currentTarget, x = { ...(!d.who.trim() && { who: "받는 분을 입력해 주십시오" }), ...(!PHONE_RE.test(d.phone.trim()) && { phone: PHONE_HINT }) }; setEr(x); if (focusFirst(form, x)) return; setPend(true); setProb(null); await wait(900); setPend(false); if (fail) return setProb(NET); K.notify("success", "배송 정보를 저장했습니다.") }
   return <><form noValidate aria-label="배송 정보" className="form rvc-form" onSubmit={go}><div aria-live="polite" className="rvc-live">{prob && <K.Al c="danger" t={prob.title} d={prob.detail} />}</div><Fld label="받는 분" {...f("who")} /><Fld label="연락처" type="tel" inputMode="tel" {...f("phone")} /><Fld label="배송 요청" opt help="배송 기사님께 전달됩니다." {...f("memo")} /><div className="row rvc-save"><Button type="submit" isPending={pend}><Busy on={pend} t="저장" /></Button></div></form><K.Ck isSelected={fail} onChange={setFail}>저장이 실패하는 것으로 보기</K.Ck></>
 }
-/* ── 칸 오류 안의 링크(웹 signup-form.tsx TakenError) ── */
+/* ── 필드 오류 안의 링크(웹 signup-form.tsx TakenError) ── */
 const Taken = () => { const no = (e) => e.preventDefault(), [v, set] = useState("manager@example.com"); return <div className="form"><Fld label="이메일" type="email" value={v} onChange={set} err={v === "manager@example.com" && <><b className="rvc-b">이미 가입된 이메일입니다.</b> 로그인하거나 다른 이메일로 가입해 주십시오. <span className="rvc-links"><a href="#n13r-2" onClick={no}>로그인</a> · <a href="#n13r-2" onClick={no}>비밀번호 재설정</a></span></>} /></div> }
-/* ── 전화 칸(웹 kit/phone.ts) ── */
+/* ── 전화 필드(웹 kit/phone.ts) ── */
 const Phone = () => { const [v, set] = useState("01000000000"), [r, setR] = useState(null); return <form noValidate className="form rvc-form" aria-label="전화 칸" onSubmit={(e) => { e.preventDefault(); const ok = PHONE_RE.test(v.trim()); setR(ok); if (!ok) e.currentTarget.querySelector("input").focus() }}><Fld label="연락처" name="phone" type="tel" inputMode="tel" autoComplete="off" maxLength={20} value={v} onChange={(x) => { set(x); setR(null) }} help={PHONE_HINT} err={r === false && PHONE_HINT} /><div className="row rvc-save"><Button variant="outline" type="submit">확인</Button><span role="status" className="x">{r && "접수할 수 있는 번호입니다."}</span></div></form> }
 
-/* ── 15 금액 칸(어드민 form-fields.tsx AmountInput) ── */
+/* ── 15 금액 필드(어드민 form-fields.tsx AmountInput) ── */
 const parseAmount = (t) => { const s = t.replace(/[,\s]/g, ""); return s === "" ? null : /^\d{1,15}$/.test(s) ? Number(s) : NaN }
 function Amount({ label, opt, help, err, value, onChange, unit = "원", name }) {
   const show = (v) => (v === null || Number.isNaN(v) ? "" : v.toLocaleString("ko-KR"))
@@ -104,7 +104,7 @@ function Amount({ label, opt, help, err, value, onChange, unit = "원", name }) 
 }
 const AmountDemo = () => { const [v, set] = useState(1284500); return <div className="form rvc-form"><Amount label="입금액" name="amount" value={v} onChange={set} help="0 이상 정수" /><p className="x" data-amount>저장할 값: {v === null ? "없음" : Number.isNaN(v) ? "없음(숫자가 아님)" : K.won(v)}</p><div className="row rvc-save"><Button variant="outline" onPress={() => set(980000)}>980,000원 입력</Button></div></div> }
 
-/* ── 19 검색 칸(웹 search-form.tsx · lib/use-search-text.ts · product-search.tsx) ── */
+/* ── 19 검색 필드(웹 search-form.tsx · lib/use-search-text.ts · product-search.tsx) ── */
 function useSearchText({ value, field = "", onInstant, debounceMs = 300 }) {
   const [text, setText] = useState(value ?? ""), sent = useRef({ q: (value ?? "").trim(), field }), timer = useRef(null), inputRef = useRef(null)
   const clearTimer = () => { if (timer.current) clearTimeout(timer.current); timer.current = null }
@@ -132,7 +132,7 @@ function SearchDemo({ fields, label }) {
     <div className="rows">{rows.map((g) => <div key={g[1]}><span className="rvc-min">{g[0]}<br /><span className="x">{g[2]}</span></span><span className="x n nw">{g[1]}</span></div>)}</div></div>
 }
 
-/* ── 20 파일 칸(웹 file-field.tsx) ── */
+/* ── 20 파일 필드(웹 file-field.tsx) ── */
 const bytes = (n) => { let v = n, i = 0; while (v >= 1024 && i < 3) { v /= 1024; i++ } return `${i === 0 || v >= 10 ? Math.round(v) : v.toFixed(1)}${["B", "KB", "MB", "GB"][i]}` }
 const accepted = (file, accept) => accept.split(",").map((t) => t.trim().toLowerCase()).some((t) => t.startsWith(".") ? file.name.toLowerCase().endsWith(t) : file.type.toLowerCase() === t)
 function FileField({ name, label, help, accept, acceptLabel, maxSize, req }) {
@@ -152,7 +152,7 @@ function FileBtn({ label, title, accept, ok, notOk, max, tooBig, help, variant, 
   return <div className="rvc-fbw"><span id={id + "l"} className="label">{title}{req && <span aria-hidden className="rvc-star">*</span>}</span><div className="rvc-fbr"><input ref={input} type="file" accept={accept} hidden tabIndex={-1} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = "" }} /><Button id={id + "b"} variant={variant} isDisabled={busy} onPress={() => input.current.click()} aria-labelledby={`${id}l ${id}b`} aria-describedby={id + "h " + id + "e"}><FileUp aria-hidden />{label}</Button><span id={id + "h"} className="x rvc-min">{f ? hint(f) : "선택한 파일 없음"} · {help}</span></div><p role="status" className="x rvc-live">{busy ? `${f.name} 읽는 중…` : done}</p><div id={id + "e"} role="alert" className="rvc-live">{err && <p className="rvc-u rvc-u0 bd"><K.No size={14} /><span>{f.name}: {err}</span></p>}</div></div>
 }
 
-/* ── 21 주소 칸 ── */
+/* ── 21 주소 필드 ── */
 function Address() {
   const [fail, setFail] = useState(false), [d, setD] = useState({ zip: "", addr: "", detail: "" }), [er, setEr] = useState({}), det = useRef(null)
   const pc = usePost({ detail: det, fail, onPick: (zip, addr) => { setD((x) => ({ ...x, zip, addr })); setEr({}) } })
@@ -162,7 +162,7 @@ function Address() {
   return <><form noValidate aria-label="배송지" className="form rvc-form" onSubmit={go}><div className="rvc-zipw"><div className={pc.locked ? "rvc-zip" : "rvc-zip rvc-off"}><Fld label="우편번호" inputMode="numeric" autoComplete="postal-code" maxLength={5} isReadOnly={pc.locked} help={pc.locked ? ZIP_HINT : "숫자 5자리"} inp={lock} {...f("zip")} /><PostBtn pc={pc} /></div></div><Fld label="주소" autoComplete="address-line1" isReadOnly={pc.locked} inp={lock} {...f("addr")} help={pc.locked ? ZIP_HINT : undefined} /><Fld label="상세 주소" opt autoComplete="address-line2" maxLength={60} inputRef={det} help="동 · 층 · 호" {...f("detail")} /><div className="row rvc-save"><Button type="submit">저장</Button></div></form>{pc.node}<K.Ck isSelected={fail} onChange={(v) => { setFail(v); pc.reset() }}>불러오기가 실패하는 것으로 보기</K.Ck></>
 }
 
-/* ── 22 은행 칸 ── */
+/* ── 22 은행 필드 ── */
 const OTHER = "__other", BANKS = ["국민은행", "신한은행", "우리은행", "하나은행"]
 function Bank() {
   const [b, set] = useState({ bank: null, other: "" }), [er, setEr] = useState({}), trig = useRef(null), oth = useRef(null)
@@ -170,7 +170,7 @@ function Bank() {
   return <form noValidate aria-label="환불 계좌" className="form rvc-form" onSubmit={go}><Select className="rvc-f" value={b.bank} onChange={(k) => { set({ ...b, bank: k === null ? null : String(k) }); setEr({}) }} placeholder="은행 선택" isRequired isInvalid={!!er.bank} validationBehavior="aria"><Label>은행</Label><Select.Trigger ref={trig}><Select.Value /><Select.Indicator /></Select.Trigger>{er.bank && <Er>{er.bank}</Er>}<Select.Popover><ListBox>{[...BANKS, OTHER].map((x) => { const t = x === OTHER ? "기타(직접 입력)" : x; return <ListBox.Item key={x} id={x} textValue={t}>{t}<ListBox.ItemIndicator /></ListBox.Item> })}</ListBox></Select.Popover></Select>{b.bank === OTHER && <Fld label="은행 이름" maxLength={26} inputRef={oth} value={b.other} onChange={(other) => set({ ...b, other })} help="목록에 없는 은행 — 「기타: 은행 이름」으로 저장합니다." err={er.other} />}<div className="row rvc-save"><Button type="submit">저장</Button></div></form>
 }
 
-/* ── 28 · 29 묶음(어드민 form-fields.tsx ChoiceInput · ChecksInput) ── */
+/* ── 28 · 29 그룹(어드민 form-fields.tsx ChoiceInput · ChecksInput) ── */
 const OptT = ({ t, h }) => <span className="rvc-ot"><span>{t}</span>{h && <span className="x">{h}</span>}</span>
 const EV = [["o", "주문 상태", "승인 · 출고 · 배송이 바뀔 때마다 보냅니다."], ["p", "단가 변경", "단가표가 바뀌면 보냅니다."], ["q", "견적 답변", "담당자가 답하면 보냅니다."], ["s", "문자 알림", "휴대폰 번호를 먼저 등록해 주십시오.", 1]]
 function Checks() { const [v, set] = useState(["o"]), [e, setE] = useState(false), bx = useRef(null); return <form noValidate aria-label="알림 설정" className="rvc-form" onSubmit={(x) => { x.preventDefault(); setE(!v.length); if (!v.length) return bx.current?.querySelector("input")?.focus(); K.notify("success", "받을 알림을 저장했습니다.") }}><CheckboxGroup className="rvc-grp" value={v} onChange={(n) => { set(n); setE(false) }} isRequired isInvalid={e} validationBehavior="aria"><Label>받을 알림</Label><div className="rvc-2col" ref={bx}>{EV.map(([k, t, h, x]) => <Checkbox key={k} value={k} isDisabled={!!x}><Checkbox.Content className="rvc-oc"><Checkbox.Control><Checkbox.Indicator /></Checkbox.Control><OptT t={t} h={h} /></Checkbox.Content></Checkbox>)}</div>{!e && <Description>하나 이상 선택해 주십시오.</Description>}{e && <Er>받을 알림을 하나 이상 선택해 주십시오</Er>}</CheckboxGroup><div className="row rvc-save"><Button type="submit">저장</Button></div></form> }

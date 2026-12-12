@@ -9,9 +9,9 @@ import { SrGap } from "./parts/_demos/_sr-gap"
 import { PARTS } from "./parts/registry"
 
 /**
- * 컴포넌트 목록 — Atomic Design 층(./parts/layers.ts) 순서로 묶는다. 줄은 두 레지스트리(컴포넌트 목록 · 샘플 화면 레지스트리)에서 저절로 늘고, 층은 레지스트리 줄의 layer.
+ * 컴포넌트 목록 — Atomic Design 단계(./parts/layers.ts) 순서로 묶는다. 행은 두 레지스트리(컴포넌트 목록 · 샘플 화면 레지스트리)에서 저절로 늘고, 단계는 레지스트리 행의 layer.
  * W2 판정(D2)은 docs/W2-컴포넌트판정.json(slug → 상태 · 날짜 · 말씀)에서 읽는다 — 줄이 없으면 「판정 안 됨」.
- * 공통 테스트 · 굵은 글 · 카드 너비 · 강조색 검사가 이 쪽의 링크로 쪽을 모은다(컴포넌트 a[href^="/parts/"] · 화면 [data-screen]) — 쪽마다 링크 하나
+ * 공통 테스트 · 굵은 글 · 카드 너비 · 강조색 검사가 이 페이지의 링크로 페이지를 모은다(컴포넌트 a[href^="/parts/"] · 화면 [data-screen]) — 페이지마다 링크 하나
  */
 type Status = "좋음" | "다시" | "판정 안 됨"
 type Judgement = { status: Status; date: string; ref: string; words: string }
@@ -32,7 +32,7 @@ type Row = {
   group: string
   layer: string
   screen: boolean
-  /** 앱 공용 진입점(결정 104 ②) */
+  /** 앱 공용 진입점 */
   entry?: string
 }
 const ROWS: Row[] = [
@@ -66,7 +66,7 @@ export default function Page() {
         className="mt-3 grid list-decimal gap-1 ps-6 text-sm"
       >
         <li>
-          층 순서(원자 → 분자 → 유기체 → 템플릿 → 페이지)로 컴포넌트를 열어
+          단계 순서(원자 → 분자 → 유기체 → 템플릿 → 페이지)로 컴포넌트를 열어
           봅니다.
         </li>
         <li>마음에 들면 이 대화에 「컴포넌트 이름 좋음」이라고 적습니다.</li>
@@ -77,7 +77,7 @@ export default function Page() {
         <Link href="/guide" className="underline">
           디자인 시스템 가이드
         </Link>
-        부터 봅니다(토큰 · 테마 · 층 · 사용법 · 버전 올리기).
+        부터 봅니다(토큰 · 테마 · 단계 · 사용법 · 버전 올리기).
       </p>
       <p data-testid="total" className="mt-3 text-sm">
         모두 {ROWS.length}개 · 판정 안 됨 {open}개

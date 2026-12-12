@@ -16,7 +16,7 @@ import { Section } from "./_section"
 
 const LINK = { display: "inline-block", minHeight: 24 }
 
-/** 주소 있는 메뉴 — 누름이 클릭보다 먼저인 링크 */
+/** 주소 있는 메뉴 — press가 클릭보다 먼저인 링크 */
 function MoveMenu({ id }: { id: string }) {
   return (
     <Menu

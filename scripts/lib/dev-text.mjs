@@ -1,13 +1,13 @@
-// 개발자 글의 자리(결정 112 · docs/용어-개발자글.md) — 가이드 · README · 컴포넌트 목록 · 컴포넌트 쪽(사용법 · 데모 절 제목 · 설명)에서
+// 개발자 글의 위치(결정 112 · docs/용어-개발자글.md) — 가이드 · README · 컴포넌트 목록 · 컴포넌트 페이지(사용법 · 데모 섹션 제목 · 설명)에서
 // 개발자가 읽는 글 조각만 뽑는다. 화면 문구(components/copy · lib/screens)와 데모 안에서 흉내 낸 앱 UI 문구 · 코드 예 · 코드 식별자 · 주석은 뺀다
 //   README.md — 코드 울타리(```) 밖 줄에서 인라인 코드(`…`) · 링크 주소를 뺀 글
 //   app/(kui)/guide/data.ts — 속성 title · note · text · label · when · what · part의 글과 글 목록(steps · PART_PICK 등) — code · id · token · word(근거 낱말 — 화면에 안 나옴) 등은 뺌
 //   app/(kui)/guide/*.tsx · app/(kui)/page.tsx · app/(kui)/layout.tsx · app/(kui)/parts/[slug]/*.tsx — JSX 글 · 글 값(className · data-* · id · href 등 코드 값과 형은 뺌)
-//   app/(kui)/parts/layers.ts — 층 뜻(meaning)
+//   app/(kui)/parts/layers.ts — 단계 뜻(meaning)
 //   app/(kui)/parts/_usage/*.ts — when · avoid · note · propsNote
 //   app/(kui)/parts/_registry/*.ts — title(컴포넌트 목록 제목)
 //   app/(kui)/parts/_demos/*.tsx — <Section>의 title · note
-// 돌려주는 것: { file(레포 기준), start, end(파일 안 글자 자리), text }
+// 돌려주는 것: { file(레포 기준), start, end(파일 안 글자 위치), text }
 import { DOC_FILES } from "./docs.mjs"
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -61,7 +61,7 @@ export function devTextFiles() {
 const propName = (n) =>
   n && (ts.isIdentifier(n) || ts.isStringLiteral(n)) ? n.text : null
 
-/** 글 노드(문자열 · 템플릿의 글 조각 · JSX 글)를 그 글자 자리와 함께 */
+/** 글 노드(문자열 · 템플릿의 글 조각 · JSX 글)를 그 글자 위치와 함께 */
 function textNodes(node, sf, out) {
   const visit = (n) => {
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
@@ -186,7 +186,7 @@ function fromMarkdown(src) {
   for (const line of src.split("\n")) {
     if (/^```/.test(line)) fence = !fence
     else if (!fence) {
-      // 인라인 코드 · 링크 주소를 같은 길이의 빈칸으로 가려 자리를 지킨다
+      // 인라인 코드 · 링크 주소를 같은 길이의 빈칸으로 가려 위치를 지킨다
       const masked = line
         .replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
         .replace(/\]\([^)]*\)/g, (m) => "]" + " ".repeat(m.length - 1))
@@ -213,5 +213,5 @@ export function devTexts(root, files = devTextFiles()) {
   return all
 }
 
-/** 글자 자리 → 줄 번호(1부터) */
+/** 글자 위치 → 줄 번호(1부터) */
 export const lineOf = (src, at) => src.slice(0, at).split("\n").length

@@ -1,5 +1,5 @@
-// 가짜 결과 ① 직접 만든 카드 많은 것(컴포지션 비교 실험 재는 장치의 테스트 — scripts/assembly-trial/measure.test.mjs)
-// 손으로 만든 통계 칸 넷 · 안내 · 목록 카드 · 칩, 날 팔레트 색, 날 HeroUI, 카드 안 카드, 섞인 radius, 임의 너비, 런타임 날짜 글,
+// 가짜 결과 ① 직접 만든 카드 많은 것(컴포지션 비교 실험 측정하는 장치의 테스트 — scripts/assembly-trial/measure.test.mjs)
+// 직접 만든 통계 칸 넷 · 안내 · 목록 카드 · 칩, 하드코딩 팔레트 색, 직접 쓴 HeroUI, 카드 안 카드, 섞인 radius, 임의 너비, 런타임 날짜 글,
 // 패키지 서피스 안 패키지 서피스(렌더 검사가 볼 겹침) 하나
 import { Chip } from "@heroui/react"
 import { Panel } from "kriedombu-ui"

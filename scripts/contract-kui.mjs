@@ -1,11 +1,11 @@
-// 계약의 x-kui · x-kui-tokens · x-planned 절(W1 첫 일 여쭐 것 9 · 원문 :94 · :101 · 액션플랜 120 「공개 API와 토큰 이름」) — 손으로 쓰지 않고 코드에서 만든다
+// 계약의 x-kui · x-kui-tokens · x-planned 섹션(W1 첫 일 여쭐 것 9 · 원문 :94 · :101 · 액션플랜 120 「공개 API와 토큰 이름」) — 직접 쓰지 않고 코드에서 만든다
 //   x-kui.entries    package.json exports의 진입점마다 내보낸 이름(컴포넌트 · 훅 · 함수 · 값 · 타입) — TypeScript 컴파일러 API
 //   x-kui.components 컴포넌트마다 공개 속성(이름 · 타입 · 기본값 · 필수) — *Props 타입 + 함수 인자의 기본값
-//   x-kui.hooks · functions  부르는 꼴(시그니처)
-//   x-kui-tokens     토큰 이름 — tokens.json(DTCG)의 --kui-*(밀도 · radius · 고정 · 간격) + 토큰 층(styles/tokens.css)에만 있는 런타임 이름 +
+//   x-kui.hooks · functions  호출 형식(시그니처)
+//   x-kui-tokens     토큰 이름 — tokens.json(DTCG)의 --kui-*(밀도 · radius · 고정 · 간격) + 토큰 레이어(styles/tokens.css)에만 있는 런타임 이름 +
 //                    컴포넌트 안 변수(컴포넌트 CSS가 읽는 --kui-* 가운데 토큰이 아닌 것 — 컴포넌트가 style로 넣거나 CSS가 기본값을 둠) +
 //                    색 역할 이름(01-테마 2 — 테마가 이름 그대로 CSS 변수로 쓴다. 뽑은 테마 · 프리셋 테마의 라이트 · 다크 · 프리셋 테마 CSS가 모두 같아야 한다)
-//   x-planned        만들지 않는 컴포넌트 — 자리만(컴포넌트 목록 「해당 없음」). 근거 줄은 명세 파일에서 찾아 적는다
+//   x-planned        만들지 않는 컴포넌트 — 자리 표시자만(컴포넌트 목록 「해당 없음」). 근거 줄은 명세 파일에서 찾아 적는다
 // 사용: pnpm contract:kui(다시 씀) · pnpm check:contract(어긋나면 1 — check:contract-kui와 같다)
 // 다시 쓰는 곳은 표시 줄 BEGIN ~ END 사이뿐이다. 그 밖(openapi · info · paths)은 바이트 그대로 둔다
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -21,7 +21,7 @@ const rel = (p) => relPath(root, p)
 const CONTRACT = path.join(root, "contract/openapi.yaml")
 const BEGIN =
   "# ── x-kui · x-kui-tokens · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract) ──"
-// 이전 버전의 표시 줄 — 이 판으로 다시 쓸 때 찾는다(대조는 새 표시 줄만 받는다)
+// 이전 버전의 표시 줄 — 이 버전으로 다시 쓸 때 찾는다(대조는 새 표시 줄만 받는다)
 const OLD_BEGIN =
   "# ── x-kui · x-planned: 만들어진 절 — pnpm contract:kui가 쓴다(손으로 고치지 않는다 · 검사 pnpm check:contract-kui) ──"
 const END = "# ── 만들어진 절 끝 ──"
@@ -48,7 +48,7 @@ for (const [key, val] of Object.entries(pkg.exports)) {
     if (!src) fail.push(`진입점 ${key}의 원본(${base}.ts · .tsx)이 없다`)
     else jsEntries.push({ key, src })
   } else {
-    // dist의 자리 → 원본 자리(pkg-build.mjs와 같은 짝: themes는 components/themes)
+    // dist의 위치 → 원본 위치(pkg-build.mjs와 같은 짝: themes는 components/themes)
     const src = fromDist(val)
     if (src.includes("*")) {
       const [dir, pat] = [path.dirname(src), path.basename(src)]
@@ -87,7 +87,7 @@ const inNodeModules = (d) =>
 const resolve = (s) =>
   s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s
 
-// 함수 꼴의 선언 찾기 — function · 화살표 · Object.assign(루트, {…}) · memo(루트)
+// 함수 형태의 선언 찾기 — function · 화살표 · Object.assign(루트, {…}) · memo(루트)
 function fnOf(node, seen = new Set()) {
   if (!node || seen.has(node)) return undefined
   seen.add(node)
@@ -254,7 +254,7 @@ const signatures = (sym, decl) =>
     .getCallSignatures()
     .map((s) => flat(checker.signatureToString(s, decl, FMT)))
 
-// 컴포넌트 = 대문자로 시작하고 JSX(React 요소 · 노드 · 아무것도 안 그리면 null)를 돌려주는 것 — 이름 꼴만 보면 OTPField(대문자 둘)를 함수로 셌다(D5 찾은 것 4)
+// 컴포넌트 = 대문자로 시작하고 JSX(React 요소 · 노드 · 아무것도 안 그리면 null)를 돌려주는 것 — 이름 형태만 보면 OTPField(대문자 둘)를 함수로 셌다(D5 찾은 것 4)
 const rendersJsx = (sym, decl) =>
   checker
     .getTypeOfSymbolAtLocation(sym, decl)
@@ -323,7 +323,7 @@ for (const { key, src } of jsEntries) {
 for (const a of assetEntries)
   entries[a.key] = { source: a.src, ...(a.files ? { files: a.files } : {}) }
 
-// 컴포넌트 목록 레지스트리의 진입점 표시(결정 104 ②) — 레지스트리 줄의 entry(앱 공용)와 이름이 실제로 나가는 진입점이 맞는가.
+// 컴포넌트 목록 레지스트리의 진입점 표시(결정 104 ②) — 레지스트리 항목의 entry(앱 공용)와 이름이 실제로 나가는 진입점이 맞는가.
 //   entry가 있으면 이름(name의 「 · 」 사이 첫 낱말)은 그 진입점에서만, 없으면 앱 공용(./app · ./app/next)에서 나가지 않는다
 const APP_KEYS = new Set(["./app", "./app/next"])
 for (const p of parts()) {
@@ -343,7 +343,7 @@ for (const p of parts()) {
         )
         return hit.length ? hit : [x]
       })
-  // 레지스트리 이름이 공개 이름이 아니면(CharacterCount → TextArea showCount 꼴) 줄의 reach(닿는 이름)로 닿아야 한다 — 소리 없이 넘기지 않는다(D5 찾은 것 13)
+  // 레지스트리 이름이 공개 이름이 아니면(CharacterCount → TextArea showCount 형태) 항목의 reach(닿는 이름)로 닿아야 한다 — 소리 없이 넘기지 않는다(D5 찾은 것 13)
   const names = idents(p.name)
   const hidden = names.filter((n) => !owner.has(n))
   if (hidden.length && !p.reach)
@@ -429,7 +429,7 @@ for (const f of SRC) {
         local.get(m[1]) ??
         local.set(m[1], { readBy: new Set(), setBy: new Set() }).get(m[1])
       ).setBy.add(f)
-  // 토큰 층 밖 CSS가 --kui-* 이름을 새로 정의하면 토큰 이름이 계약 밖에서 생긴다
+  // 토큰 레이어 밖 CSS가 --kui-* 이름을 새로 정의하면 토큰 이름이 계약 밖에서 생긴다
   if (f.endsWith(".css") && f !== TOKENS_CSS)
     for (const m of text.matchAll(/(--kui-[a-z0-9-]+)\s*:/g))
       if (!tokenNames.has(m[1]) && !local.has(m[1]))
@@ -493,7 +493,7 @@ for (const f of readdirSync(path.join(root, THEMES_DIR))
     )
 }
 
-// ── 만들지 않는 컴포넌트 — 자리만 ────────────────────────────────────
+// ── 만들지 않는 컴포넌트 — 자리 표시자만 ────────────────────────────────────
 const PLANNED = [
   ["47", "Tree", "트리", "docs/명세/30-표와-목록.md"],
   ["111", "ContextMenu", "오른쪽 누름 메뉴", "docs/명세/60-이동-글.md"],
@@ -532,7 +532,7 @@ for (const [no, name, ko, spec] of PLANNED) {
     name: ko,
     status: "만들지 않음 · 자리만",
     reason: why ? why.text.replace(/^만들지 않음 — /, "") : "?",
-    // 줄 번호는 적지 않는다(문서가 늘면 계약이 흔들린다) — 섹션 제목과 표 줄로 가리킨다
+    // 줄 번호는 적지 않는다(문서가 늘면 계약이 흔들린다) — 섹션 제목과 표 행으로 가리킨다
     evidence: [
       `${spec} 「${head?.text.replace(/^### /, "") ?? "?"}」`,
       `${LIST} 「${no} ${name}」 줄 — 해당 없음`,
@@ -563,7 +563,7 @@ const xtokens = {
   roles,
 }
 
-// ── YAML(이 절만 — 문자열은 모두 큰따옴표) ────────────────────────
+// ── YAML(이 섹션만 — 문자열은 모두 큰따옴표) ────────────────────────
 const key = (k) => (/^[A-Za-z_][A-Za-z0-9_-]*$/.test(k) ? k : JSON.stringify(k))
 const scalar = (v) => (typeof v === "string" ? JSON.stringify(v) : String(v))
 const isFlat = (a) => a.every((x) => x === null || typeof x !== "object")
@@ -628,7 +628,7 @@ const after = b < 0 ? "" : text.slice(e + END.length + 1)
 const now = b < 0 ? "" : text.slice(b, e + END.length + 1)
 if (b >= 0 && e < b)
   fail.push(`계약의 표시 줄이 어긋났다(BEGIN ${b} · END ${e})`)
-// 계약 판 = 패키지 판(package.json version) — 두 곳이 갈라지지 않게 쓸 때 맞추고 검사에서 본다(D5 권고 16)
+// 계약 버전 = 패키지 버전(package.json version) — 두 곳이 갈라지지 않게 쓸 때 맞추고 검사에서 본다(D5 권고 16)
 const VERSION_RE = /^(info:\n(?:  .*\n)*?  version: )(.*)$/m
 const verAt = before.match(VERSION_RE)
 if (!verAt) fail.push("계약 info에 version 줄이 없다")
@@ -649,7 +649,7 @@ const summary = `진입점 ${Object.keys(entries).length}(${size}) · 컴포넌�
 if (process.argv.includes("--check")) {
   if (b < 0) fail.push("계약에 x-kui 절이 없다 — pnpm contract:kui")
   else if (now !== section) {
-    // 줄 차례 diff — 앞뒤 같은 줄을 떼고 가운데를 LCS로 견준다. 줄마다 머리(절 · 컴포넌트 이름)를 붙여 어느 컴포넌트인지 보인다(D5 찾은 것 17)
+    // 줄 차례 diff — 앞뒤 같은 줄을 떼고 가운데를 LCS로 견준다. 줄마다 헤더(섹션 · 컴포넌트 이름)를 붙여 어느 컴포넌트인지 보인다(D5 찾은 것 17)
     const A = now.split("\n")
     const B = section.split("\n")
     let pre = 0

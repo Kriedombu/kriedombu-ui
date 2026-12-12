@@ -1,4 +1,4 @@
-// 58 Drawer — 명세 50의 테스트 줄 · UC-58
+// 58 Drawer — 명세 50의 테스트 케이스 · UC-58
 import { openAxe } from "../open-axe.mjs"
 import {
   comeFrom,
@@ -15,11 +15,11 @@ import {
 } from "../overlay-lib.mjs"
 
 const S = "drawer"
-/** 창(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 판에 있다 */
+/** 다이얼로그(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 패널에 있다 */
 const DLG = '[data-slot="drawer-dialog"]'
 const X = '[data-slot="dialog-close"]'
 const open = (t, id) => openBy(t, id, S)
-/** 드로어 반대쪽 빈 자리 */
+/** 드로어 반대쪽 빈 영역 */
 const beside = async (t) => {
   const d = await t.rect(DLG)
   const w = await t.page.evaluate(() => innerWidth)
@@ -492,8 +492,8 @@ const suites = [
         },
       "D9-58-05 위 드로어 — 위로 끌어 닫기(아래 버튼 그룹의 빈 자리에서 · 화면 안에서만 모션)":
         async (t) => {
-          // 화면 밖(y < 0)으로 끌면 파이어폭스는 모션을 보내지 않는다(잼 2026-12-02 — 머리에서 드로어 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
-          // 그래서 드로어 아래쪽 버튼 그룹의 빈 자리에서 시작해 화면 안에서 높이의 60%를 올린다
+          // 화면 밖(y < 0)으로 끌면 파이어폭스는 모션을 보내지 않는다(측정 2026-12-02 — 헤더에서 드로어 높이만큼 위로 끌면 파이어폭스만 닫히지 않음).
+          // 그래서 드로어 아래쪽 버튼 그룹의 빈 영역에서 시작해 화면 안에서 높이의 60%를 올린다
           await t.open()
           await open(t, "top-get")
           const f = await t.rect(`${DLG} .kui-dialog-footer`)

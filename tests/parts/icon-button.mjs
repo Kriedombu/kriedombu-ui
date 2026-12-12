@@ -1,4 +1,4 @@
-// 3 IconButton — 명세 10의 테스트 줄 · UC-3
+// 3 IconButton — 명세 10의 테스트 케이스 · UC-3
 import { WAIT_MS } from "../lib.mjs"
 const tip = (t) => t.page.locator('[data-slot="tooltip"]')
 
@@ -61,7 +61,7 @@ export default {
     "마우스 — 200 앞에는 없고 뒤에 툴팁이 이름을 보임 · 자리를 가리지 않음":
       async (t) => {
         await t.open()
-        // 나타난 때를 화면 안에서 잰다(테스트 도구의 늦음을 빼고)
+        // 나타난 때를 화면 안에서 측정한다(테스트 도구의 늦음을 빼고)
         await t.page.evaluate(() => {
           document.addEventListener(
             "pointerover",
@@ -163,7 +163,7 @@ export default {
         t.eq(
           await t.css('[data-testid="pend"] .kui-button-icon', "opacity"),
           "0",
-          "그림 자리"
+          "이미지 영역"
         )
         await t.tick(1900)
         await t.page

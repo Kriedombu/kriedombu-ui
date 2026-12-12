@@ -2,13 +2,13 @@
 //   원문: 팩토리 guides/수주-워크플로.md 「브라우저 점검 목록」(:215-245) · :98 「새 화면 · 기능마다 … 해당 항목을 골라 표시하고 흐름을 붙인다」
 //   결정 96 「브라우저 점검 17은 모두 표에 올리고 해당 없음은 이유」 · 결정 97 ④ 「앱 쪽 항목은 뺀다」(표에는 「결정 97로 뺌」으로 남김)
 // 보는 것
-//   ① 줄 = 컴포넌트 목차(app/(kui)/parts/_registry)의 페이지 전부 + 샘플 화면 레지스트리(registry.ts)의 화면 · 템플릿 전부 — 빠진 것 · 남는 것 · 두 번
-//   ② 칸 = 줄마다 항목 1-17이 하나씩(줄에 없으면 항목의 기본 칸) — 갈래는 검사 · 해당 없음 · 결정 97 · W2 넷 가운데 하나.
-//      해당 없음 · 결정 97 · W2는 이유가 있고, 결정 97은 앱 쪽 · 섞임 항목에만, 검사는 잰 것(테스트 · 판정 줄 · 게이트 단계)이 하나 이상
-//   ③ 잰 것이 실물에 있다 — 테스트(tests/parts · tests/screens의 쪽 · 이름 — 모듈을 불러 확인하고 파일:줄을 찾는다) ·
-//      판정 줄(docs/판정-표.json의 id — 「해당 없음」 · 「결정 97로 뺌」 줄은 검사로 세지 않는다) · 게이트 단계(파일에 그 글이 있는 줄)
-//   ④ 테스트가 있는데 표가 모른다 — 테스트 이름에 항목의 낱말(REVERSE)이 든 테스트는 그 쪽 그 항목 칸에 있어야 한다(「빼는 테스트」에 이유를 적은 것은 뺌)
-//   ⑤ 시계 표 — 줄마다 코드의 값(파일에 그 글)과 잰 테스트 · 판정 줄이 있다
+//   ① 행 = 컴포넌트 목차(app/(kui)/parts/_registry)의 페이지 전부 + 샘플 화면 레지스트리(registry.ts)의 화면 · 템플릿 전부 — 빠진 것 · 남는 것 · 두 번
+//   ② 셀 = 행마다 항목 1-17이 하나씩(행에 없으면 항목의 기본 셀) — 종류는 검사 · 해당 없음 · 결정 97 · W2 넷 가운데 하나.
+//      해당 없음 · 결정 97 · W2는 이유가 있고, 결정 97은 앱 쪽 · 섞임 항목에만, 검사는 검사한 것(테스트 · 판정 행 · 게이트 단계)이 하나 이상
+//   ③ 검사한 것이 실물에 있다 — 테스트(tests/parts · tests/screens의 페이지 · 이름 — 모듈을 import해 확인하고 파일:줄을 찾는다) ·
+//      판정 행(docs/판정-표.json의 id — 「해당 없음」 · 「결정 97로 뺌」 행은 검사로 세지 않는다) · 게이트 단계(파일에 그 글이 있는 줄)
+//   ④ 테스트가 있는데 표가 모른다 — 테스트 이름에 항목의 낱말(REVERSE)이 든 테스트는 그 페이지 그 항목 셀에 있어야 한다(「빼는 테스트」에 이유를 적은 것은 뺌)
+//   ⑤ 시계 표 — 행마다 코드의 값(파일에 그 글)과 검사하는 테스트 · 판정 행이 있다
 //   ⑥ docs/점검-표.md · docs/시계-표.md가 지금 만든 것과 같다(파일:줄이 밀리면 다시 만든다)
 // 사용: `pnpm check:checklist`(서버 없이 돈다) · 고친 뒤 `node scripts/check-checklist.mjs --write`로 두 문서를 다시 쓴다
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
@@ -26,7 +26,7 @@ const data = JSON.parse(readFileSync(path.resolve(root, DATA), "utf8"))
 const failures = []
 const fail = (m) => failures.push(m)
 
-/** 테스트 이름에 이 낱말이 들면 그 쪽의 그 항목 칸에 그 테스트가 있어야 한다 */
+/** 테스트 이름에 이 낱말이 들면 그 페이지의 그 항목 셀에 그 테스트가 있어야 한다 */
 const REVERSE = {
   2: /새로고침|새로 고침/,
   4: /새 탭|⌘|Ctrl|플랫폼 키|보조 키/,
@@ -37,7 +37,7 @@ const REVERSE = {
 }
 const KINDS = ["검사", "해당 없음", "결정 97", "W2"]
 
-// ── 테스트 모듈(쪽 · 이름 → 파일:줄) ──
+// ── 테스트 모듈(페이지 · 이름 → 파일:줄) ──
 const tests = new Map()
 for (const dir of ["tests/parts", "tests/screens"]) {
   for (const f of readdirSync(path.join(root, dir))
@@ -76,7 +76,7 @@ const linesOf = (f) => {
   return fileCache.get(f)
 }
 
-/** 잰 것 하나 → { 글, 자리 } (없으면 실패를 적고 null) */
+/** 검사한 것 하나 → { 글, 자리 } (없으면 실패를 적고 null) */
 function resolve(ref, where) {
   if (ref.테스트) {
     const t = tests.get(`${ref.테스트}\n${ref.이름}`)
@@ -122,7 +122,7 @@ function resolve(ref, where) {
   return null
 }
 
-// ── ① 줄 ──
+// ── ① 행 ──
 const rows = [
   ...parts().map((p) => ({
     slug: p.slug,
@@ -142,7 +142,7 @@ for (const s of Object.keys(data.줄))
 for (const r of rows)
   if (!data.줄[r.slug]) fail(`줄 ${r.slug}(${r.label}) — 표에 없음`)
 
-// ── ② · ③ 칸 ──
+// ── ② · ③ 셀 ──
 const items = data.항목
 if (items.length !== 17 || items.some((it, i) => it.번호 !== i + 1))
   fail(

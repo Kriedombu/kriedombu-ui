@@ -3,8 +3,8 @@
   "name": "TotalsList",
   "path": "dist/table/TotalsList.d.ts",
   "import": "import { TotalsList } from \"kriedombu-ui\"",
-  "summary": "금액 줄과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
-  "avoid": "이름과 값은 DetailList · 아래 고정 막대의 한 줄 합계는 StickyBar",
+  "summary": "금액 행과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
+  "avoid": "이름과 값은 DetailList · 하단 고정 바의 한 줄 합계는 StickyBar",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -25,14 +25,14 @@
       "tsType": {
         "name": "readonly TotalsItem[]"
       },
-      "description": "금액 줄 — { label, value }"
+      "description": "금액 행 — { label, value }"
     },
     "total": {
       "required": true,
       "tsType": {
         "name": "TotalsItem | null"
       },
-      "description": "합계 줄(굵게)"
+      "description": "합계 행(굵게)"
     },
     "note": {
       "required": false,

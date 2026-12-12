@@ -1,17 +1,17 @@
-// 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 묶음(tgz)을 새로 만들어 임시 폴더에 풀고 잰다(레포의 dist가 아니라 나가는 것을)
-//  ① 묶음에 든 파일 = package.json · README.md · CHANGELOG.md(판 기록) · LICENSE · 패키지 문서 docs/ 10(scripts/lib/docs.mjs PKG_DOCS · 결정 196) · bin · dist(.js · .d.ts · .css · .json)뿐 — 데모 앱 · 테스트 · 목 · 비밀 · 이 컴퓨터 경로 0
-//  ② 묶음의 package.json = 패키지 몫(scripts/lib/pkg-manifest.mjs) — 데모 앱 의존성 · scripts 없음 · dist가 부르는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
-//  ③ exports의 모든 진입점이 열린다(설치한 자리에서 이름으로) — JS는 불러 보고, CSS · JSON은 원본과 같은지
+// 패키지 검사(첫 일 3절 1 · 3 · 8 · UC-103-06 · UC-다-03) — 패키지 파일(tgz)을 새로 만들어 임시 폴더에 풀고 검사한다(레포의 dist가 아니라 나가는 것을)
+//  ① 패키지에 든 파일 = package.json · README.md · CHANGELOG.md(버전 기록) · LICENSE · 패키지 문서 docs/ 10(scripts/lib/docs.mjs PKG_DOCS · 결정 196) · bin · dist(.js · .d.ts · .css · .json)뿐 — 데모 앱 · 테스트 · 목 · 비밀 · 이 컴퓨터 경로 0
+//  ② 패키지의 package.json = 패키지 전용(scripts/lib/pkg-manifest.mjs) — 데모 앱 의존성 · scripts 없음 · dist가 import하는 것 ⊆ 의존성 ∪ 피어 · 둘이 겹치지 않음
+//  ③ exports의 모든 진입점이 열린다(설치한 위치에서 이름으로) — JS는 import해 보고, CSS · JSON은 원본과 같은지
 //  ④ 내보낸 이름 = 원본(components/index.ts · next/index.ts · app-common/index.ts · app-common/next/index.ts · theme/index.ts) — 타입까지(.d.ts) · 실행 값(import)
 //  ⑤ 컴포넌트 파일 머리의 "use client"가 dist에도 같은 파일에 남는다
-//  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 부르는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
-//  ⑦ CLI(묶음의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 데모 테마 15종(app/_themes/seeds.css)과 같은 글자
-//  ⑧ 사본 판정(import.meta.url)이 묶음에서도 — 두 벌을 깔면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 묶음의 bin `copies`(앱이 돌리는 중복 설치 검사 · D6)가 ×2로 실패
-//  ⑨ 컴포지션 검사(D10 ②)가 묶음에서도 — bin `check`가 dist의 판정 자료로 돌고(오버라이드 하나를 심으면 1 · 억제 주석면 0 · Pretendard 판이 다르면 1),
+//  ⑥ kriedombu-ui · /app · /theme에서 닿는 파일에 next/* 0(Next가 아닌 앱 — UC-103-06). next를 import하는 곳은 dist/next/만(/app/next는 그 파일을 다시 내보냄 — 결정 104 ②)
+//  ⑦ CLI(패키지의 bin) = 원본 createTheme · themeToCss · `build-themes`가 만든 데모 테마 15종(app/_themes/seeds.css)과 같은 글자
+//  ⑧ 사본 판정(import.meta.url)이 패키지에서도 — 중복 설치하면 저장소 하나 · 개발 오류 한 번 · 운영 조용, 패키지의 bin `copies`(앱이 돌리는 중복 설치 검사 · D6)가 ×2로 실패
+//  ⑨ 컴포지션 검사(D10 ②)가 패키지에서도 — bin `check`가 dist의 판정 데이터로 돌고(오버라이드 하나를 심으면 1 · 억제 주석면 0 · Pretendard 버전이 다르면 1),
 //     kriedombu-ui/eslint의 kuiLint가 원본 규칙(components/lint/rules.ts RULES) 모두를 오류로 · kriedombu-ui/testing의 checkRender가 함수
-//  ⑩ 에이전트 지식(D10 ⑤)이 묶음에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
-//     예제 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 자리에 있음
-//  ⑪ (결정 198 · D18) 트리 셰이킹 — 묶음 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(부르기만 하는 import "x" — sideEffects가 지우는 것) 0
+//  ⑩ 에이전트 지식(D10 ⑤)이 패키지에 — 컴포넌트 매니페스트 dist/manifest/index.json · components/<이름>.json(계약 컴포넌트마다 · 원본과 같은 글자) ·
+//     예제 페이지 dist/golden/<slug>.tsx(golden/golden.json마다 · 원본과 같은 글자) · 앱 AGENTS.md 샘플 dist/manifest/AGENTS.md의 경로(node_modules/kriedombu-ui/…)가 설치한 위치에 있음
+//  ⑪ (결정 198 · D18) 트리 셰이킹 — 패키지 package.json의 sideEffects = CSS만 · dist의 .js에 맨 import(가져오기만 하는 import "x" — sideEffects가 지우는 것) 0
 import { PKG_DOCS } from "./lib/docs.mjs"
 import { spawnSync } from "node:child_process"
 import {
@@ -59,7 +59,7 @@ const walk = (dir) =>
   )
 
 try {
-  // 묶음 — prepack이 pnpm pkg:build를 돈다. 만들지 못하면(빌드 오류 · 선언 안 된 패키지를 부름) 거기서 멈춘다
+  // 패키지 파일 — prepack이 pnpm pkg:build를 돈다. 만들지 못하면(빌드 오류 · 선언 안 된 패키지를 import함) 거기서 멈춘다
   const packed = spawnSync(
     ...cmdArgs("pnpm", ["pack", "--pack-destination", tmp], {
       encoding: "utf8",
@@ -96,7 +96,7 @@ try {
   const BAD_PATH =
     /(^|\/)(app|tests?|mock|_base|_review|review|research|docs|외부검토|node_modules)(\/|$)|\.env|\.pem$|계정|PROJECT\.md|\.map$/i
   for (const f of files) {
-    if (PKG_DOCS.includes(f)) continue // 패키지 문서(영어 이름 10)만 docs/에서 싣는다
+    if (PKG_DOCS.includes(f)) continue // 패키지 문서(영어 이름 10)만 docs/에서 포함한다
     if (!OK.test(f)) fail.push(`묶음에 들어가면 안 되는 파일 — ${f}`)
     if (BAD_PATH.test(f)) fail.push(`데모 앱 · 테스트 · 비밀 자리 — ${f}`)
   }
@@ -186,7 +186,7 @@ try {
   if (!binFile || !files.includes(binFile))
     fail.push(`bin이 묶음에 없다 — ${binFile}`)
 
-  // 설치 자리 — 의존성 · 피어는 레포의 것을 잇는다(설치한 앱처럼 이름으로 찾게)
+  // 설치 위치 — 의존성 · 피어는 레포의 것을 잇는다(설치한 앱처럼 이름으로 찾게)
   for (const d of new Set([...deps, ...peers])) {
     const src = path.join(REPO, "node_modules", d)
     if (!existsSync(src)) {
@@ -255,7 +255,7 @@ try {
           fail.push(`진입점이 원본과 다르다 — ${key} ≠ ${src}`)
       })
 
-  // ④ 이름 — 원본의 타입 검사기 · 묶음의 .d.ts · 실행 값
+  // ④ 이름 — 원본의 타입 검사기 · 패키지의 .d.ts · 실행 값
   const names = (roots, options) => {
     const program = ts.createProgram(roots, {
       noEmit: true,
@@ -285,7 +285,7 @@ try {
   }
   const src = names(JS.map(([, f]) => path.resolve(f)))
   const dts = names(
-    // 타입 자리는 exports의 types(./app → dist/app-common — 묶음에 「app」 폴더를 두지 않는다 · 결정 104 ②)
+    // 타입 위치는 exports의 types(./app → dist/app-common — 패키지에 「app」 폴더를 두지 않는다 · 결정 104 ②)
     JS.map(([k]) => path.join(at, pkg.exports[k].types))
   )
   const run = node(
@@ -398,7 +398,7 @@ try {
       { seed: "#2D76C5" },
       { name: "brand" },
     ],
-    // 누락 기능 G12-2 — 루트 선택자 · 역할 밖 앱 값(모드마다) · name과 함께면 던짐 · 루트 꼴이 아니면 던짐
+    // 누락 기능 G12-2 — 루트 선택자 · 역할 밖 앱 값(모드마다) · name과 함께면 던짐 · 루트 형식이 아니면 던짐
     [
       [
         "--seed",
@@ -528,14 +528,14 @@ try {
     "node_modules",
     "kriedombu-ui"
   )
-  // 묶음의 bin으로 — 앱이 `npx kriedombu-ui copies`로 돌리는 그것(D6). dist 없이 도는지도 본다(theme만 dist를 부른다)
+  // 패키지의 bin으로 — 앱이 `npx kriedombu-ui copies`로 돌리는 그것(D6). dist 없이 도는지도 본다(theme만 dist를 import한다)
   const copies = () => cli(["copies", app])
   const one = copies()
   if (one.status !== 0)
     fail.push(
       `한 벌인데 bin copies가 실패 — ${one.stderr.split("\n").slice(0, 3).join(" ")}`
     )
-  // 닿지 않는 옛 판(pnpm은 판을 바꾼 뒤 .pnpm에 한동안 남긴다 — D6 빈 앱)은 세지 않는다
+  // 닿지 않는 이전 버전(pnpm은 버전을 바꾼 뒤 .pnpm에 한동안 남긴다 — D6 빈 앱)은 세지 않는다
   const orphan = path.join(
     app,
     "node_modules",
@@ -573,7 +573,7 @@ try {
     fail.push(
       `두 벌의 토스트 저장소가 하나가 아니다 — ${dev.stdout.trim() || dev.stderr.split("\n")[0]}`
     )
-  if (dev.stderr.split("패키지가 두 벌").length - 1 !== 1)
+  if (dev.stderr.split("패키지가 중복으로 로드되어").length - 1 !== 1)
     fail.push(
       "두 벌일 때 개발 오류가 한 번이 아니다(사본 판정 import.meta.url)"
     )
@@ -589,10 +589,10 @@ try {
   if (single.stdout.trim() !== "1" || /두 벌/.test(single.stderr))
     fail.push("한 벌인데 사본 오류가 난다")
 
-  // ⑨ 컴포지션 검사 — 묶음의 bin check · eslint · testing
+  // ⑨ 컴포지션 검사 — 패키지의 bin check · eslint · testing
   const appSrc = path.join(app, "app")
   mkdirSync(appSrc, { recursive: true })
-  // 피어로 이은 pretendard는 레포의 것(심링크) — 판을 바꿔 보려고 사본으로 갈아 끼운다(레포의 것은 건드리지 않는다)
+  // 피어로 이은 pretendard는 레포의 것(심링크) — 버전을 바꿔 보려고 사본으로 갈아 끼운다(레포의 것은 건드리지 않는다)
   const fontAt = path.join(app, "node_modules/pretendard")
   rmSync(fontAt, { force: true })
   mkdirSync(fontAt, { recursive: true })
@@ -623,7 +623,7 @@ try {
     )
   writePage('<Panel title="x" className="mt-2" />')
   const dirty = kit()
-  if (dirty.status !== 1 || !/나\. 컴포넌트에 넘김/.test(dirty.stderr))
+  if (dirty.status !== 1 || !/나\. 컴포넌트에 전달함/.test(dirty.stderr))
     fail.push(
       `묶음의 bin check가 컴포넌트 오버라이드를 잡지 못한다(종료 ${dirty.status})`
     )
@@ -648,7 +648,7 @@ try {
      console.log(JSON.stringify([Object.keys(kuiPlugin.rules).length, Object.values(kuiLint[0].rules).filter((x) => x === "error").length, kuiLint[0].linterOptions.noInlineConfig, typeof t.checkRender]))`,
     { cwd: app }
   )
-  // 규칙 수는 원본 RULES에서 — 손으로 적은 수(옛 14)는 규칙을 더할 때마다 어긋났다(누락 기능 F13 열넷 → 열여섯)
+  // 규칙 수는 원본 RULES에서 — 직접 적은 수(옛 14)는 규칙을 더할 때마다 어긋났다(누락 기능 F13 열넷 → 열여섯)
   const ruleCount = Object.keys(RULES).length
   if (
     lintEntry.stdout.trim() !==
@@ -691,7 +691,7 @@ try {
       ...md.matchAll(/node_modules\/kriedombu-ui\/([^\s`)]+)/g),
     ].map((m) => m[1])
     for (const r of refs) {
-      // 「<이름>」 · 「<slug>」 자리는 그 폴더에 파일이 하나 이상
+      // 「<이름>」 · 「<slug>」 위치는 그 폴더에 파일이 하나 이상
       const ok = r.includes("<")
         ? files.some((f) =>
             new RegExp(

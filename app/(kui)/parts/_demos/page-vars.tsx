@@ -71,21 +71,21 @@ export default function PageVarsDemo() {
   return (
     <>
       <Header thin={thin} />
-      <Section id="controls" title="막대 켜고 끄기">
+      <Section id="controls" title="바 켜고 끄기">
         <div className="demo-row">
           <Button
             variant="outline"
             data-testid="toggle-bar"
             onPress={() => setBar((v) => !v)}
           >
-            아래 막대 {bar ? "끄기" : "켜기"}
+            하단 바 {bar ? "끄기" : "켜기"}
           </Button>
           <Button
             variant="outline"
             data-testid="toggle-two"
             onPress={() => setTwo((v) => !v)}
           >
-            둘째 막대 {two ? "끄기" : "켜기"}
+            둘째 바 {two ? "끄기" : "켜기"}
           </Button>
           <Button
             variant="outline"

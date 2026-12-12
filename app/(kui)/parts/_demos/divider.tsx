@@ -47,13 +47,13 @@ export default function DividerDemo() {
           <div>출금 내역</div>
         </div>
         <Row>
-          <span>왼쪽 묶음</span>
+          <span>왼쪽 그룹</span>
           <Divider
             orientation="vertical"
             isDecorative={false}
             data-testid="sep-v"
           />
-          <span>오른쪽 묶음</span>
+          <span>오른쪽 그룹</span>
         </Row>
       </Section>
     </>

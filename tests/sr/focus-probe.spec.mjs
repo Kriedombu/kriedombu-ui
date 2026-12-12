@@ -1,5 +1,5 @@
-// 포커스 모드 탐침(결정 174 F2) — 날짜 · 시간 칸에서 Tab으로 구획을 옮길 때 스크린 리더가 「연도 · 월 · 일 · 시 · 분」 구획 이름을
-// 말하는지 남긴다. 둘러보기(↓)에서는 라벨이 있는 칸이 값만 읽혔다(date-field 「11」 · 「11」 — NVDA 2차 기록).
+// 포커스 모드 탐침(결정 174 F2) — 날짜 · 시간 필드에서 Tab으로 세그먼트를 옮길 때 스크린 리더가 「연도 · 월 · 일 · 시 · 분」 세그먼트 이름을
+// 말하는지 남긴다. 둘러보기(↓)에서는 라벨이 있는 필드가 값만 읽혔다(date-field 「11」 · 「11」 — NVDA 2차 기록).
 // 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record focus-probe` → .sr-out/<스크린 리더>-probe/focus-<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -37,7 +37,7 @@ if (WIN)
     },
   })
 
-// Tab 횟수 — 페이지 앞쪽 날짜 · 시간 칸 몇 개를 지나기에 넉넉한 수
+// Tab 횟수 — 페이지 앞쪽 날짜 · 시간 필드 몇 개를 지나기에 넉넉한 수
 const TABS = Number(process.env.FOCUS_TABS ?? 30)
 
 for (const slug of SLUGS)
@@ -48,7 +48,7 @@ for (const slug of SLUGS)
     for (let i = 0; i < TABS; i++) {
       await sr.clearSpokenPhraseLog()
       await sr.press("Tab")
-      // 낭독이 끝나기를 기다림 — Guidepup이 말이 그칠 때까지 기다려 돌려준다(전체 기록 walk와 같은 꼴)
+      // 낭독이 끝나기를 기다림 — Guidepup이 말이 그칠 때까지 기다려 돌려준다(전체 기록 walk와 같은 패턴)
       await sr.lastSpokenPhrase()
       const log = await sr.spokenPhraseLog()
       const focus = await page.evaluate(() => {

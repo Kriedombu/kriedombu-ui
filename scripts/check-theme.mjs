@@ -1,13 +1,13 @@
 // 테마 검사(명세 01-테마 5) — ① 옮긴 생성 코드가 승인된 코드(research/데모/생성.mjs)와 값이 같은가 ② 고르지 않은 432색 × 두 모드에서 어색한 곳 0
 // ③ 규칙을 하나씩 끄면 걸리는가(위반 주입을 늘 함께 돈다) ④ 프리셋 테마 넷 = 테마-값.json · 대비와 갈림 걸림 0 ⑤ 다크가 라이트의 역할을 모두 정하는가
 // ⑥ createTheme의 오버라이드 · 이유 · 잘못된 시드
-// ⑦ 89 시드 색 자리표시(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 프리셋 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
-//    글이 바탕 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3) · 시드 묶음마다 색이 고르게(웹 보일러플레이트 check-tokens 0절과 같은 기준 —
-//    묶음마다 시드 48 · 모든 색이 나오고 한 색이 고른 몫의 두 배 이하. 묶음: 13자리 체크 숫자 꼴 · 「항목 n」 · it-NN)
-// ⑧ 반전 판(누락 기능 G12-5 · components/theme/inverse.ts): 모든 테마(뽑은 447 · 굳힌 넷)에 역할 다섯 · 라이트에서 짙고(밝기 0.5 아래) 다크에서 옅음(0.5 위) ·
-//    대비(글 · 보조 글 · 링크 4.5 · 포커스 3)는 measure가 잼(위 ① ④의 「어색한 곳 0」) · 덮은 본문을 따라 다시 고름
-// ⑨ themeToCss 선택자(누락 기능 G12-2 · 3): 이름 없는 기본은 그대로 · root를 주면 루트와 구역 두 꼴 · 이름 테마의 조상 다크 꼴은 라이트 표시를 거름 ·
-//    root 꼴이 틀리거나 name과 함께면 던짐 · extra는 모드마다 같은 블록에
+// ⑦ 89 시드 색 자리 표시자(D9 결정 115): 역할 쌍의 수 = 해시의 색 수(components/photo/tone.ts) · 프리셋 테마 · 뽑은 테마가 모두 같은 값(placeholder.ts) ·
+//    글이 바탕 위 4.5:1 이상(라이트 · 다크 — WCAG 1.4.3) · 시드 세트마다 색이 고르게(웹 보일러플레이트 check-tokens 0절과 같은 기준 —
+//    세트마다 시드 48 · 모든 색이 나오고 한 색이 고른 몫의 두 배 이하. 세트: 13자리 체크 숫자 형식 · 「항목 n」 · it-NN)
+// ⑧ 반전 패널(누락 기능 G12-5 · components/theme/inverse.ts): 모든 테마(뽑은 447 · 굳힌 넷)에 역할 다섯 · 라이트에서 짙고(밝기 0.5 아래) 다크에서 옅음(0.5 위) ·
+//    대비(글 · 보조 글 · 링크 4.5 · 포커스 3)는 measure가 측정함(위 ① ④의 「어색한 곳 0」) · 덮은 본문을 따라 다시 고름
+// ⑨ themeToCss 선택자(누락 기능 G12-2 · 3): 이름 없는 기본은 그대로 · root를 주면 루트와 스코프 두 형식 · 이름 테마의 조상 다크 형식은 라이트 표시를 거름 ·
+//    root 형식이 틀리거나 name과 함께면 던짐 · extra는 모드마다 같은 블록에
 import { readFileSync } from "node:fs"
 
 import { createTheme, themeToCss } from "../components/theme/create-theme.ts"
@@ -31,7 +31,7 @@ const NAME = {
   "danger-fill-fg": "danger-fill-foreground",
 }
 
-// 테스트 색 — 승인된 테스트와 같은 묶음(15종 + 색상 36 × 밝기 · 채도 12)
+// 테스트 색 — 승인된 테스트와 같은 세트(15종 + 색상 36 × 밝기 · 채도 12)
 const seeds = new Set(SEEDS0.map((x) => x[1]))
 for (let h = 0; h < 360; h += 10)
   for (const [L, C] of [
@@ -96,7 +96,7 @@ for (const [name, theme] of [
     for (const [k, v] of Object.entries(want))
       if (theme[m][k] !== v)
         fail.push(`프리셋 테마 ${name}-${m} ${k} ${theme[m][k]} ≠ ${v}`)
-    // 대런 라이트 쪽 바탕은 흰색이라 「누르는 카드와 쪽」 등은 명세가 잰 임계값 그대로 — 걸리면 실패
+    // 대런 라이트 쪽 바탕은 흰색이라 「누르는 카드와 쪽」 등은 명세가 측정한 임계값 그대로 — 걸리면 실패
     const bad = measure(theme[m], m)
     if (bad.length)
       fail.push(
@@ -140,7 +140,7 @@ throws(
   "다크에 없는 역할"
 )
 
-// ⑧ 반전 판
+// ⑧ 반전 패널
 let inverseThemes = 0
 for (const [name, pair] of [
   ["굳힌 web", darrenWeb],
@@ -225,7 +225,7 @@ const want = [
 if (JSON.stringify(rooted.map((r) => r.sel)) !== JSON.stringify(want))
   fail.push(`root 꼴이 다르다 — ${JSON.stringify(rooted.map((r) => r.sel))}`)
 else {
-  // 구역 꼴(루트 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
+  // 스코프 형식(루트 아래 [data-theme])이 라이트 · 다크 모두에 있어야 Scope mode가 앱 테마를 받는다
   for (const [i, m] of [
     [0, "light"],
     [1, "dark"],
@@ -243,7 +243,7 @@ else {
 const named = rules(themeToCss(darrenWeb, { name: "x" }))
 const darkNamed = named[1]?.sel ?? []
 const S = '[data-kui-theme="x"]'
-// 조상에서 다크를 읽는 꼴(「[data-theme="dark"] 이름」)은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 구역(G12-3)
+// 조상에서 다크를 읽는 형식(「[data-theme="dark"] 이름」)은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 스코프(G12-3)
 const ancestor = darkNamed.filter((x) => x.startsWith('[data-theme="dark"] '))
 if (
   !ancestor.length ||
@@ -279,7 +279,7 @@ throws(
   "extra 값에 ;"
 )
 
-// ⑦ 89 시드 색 자리표시
+// ⑦ 89 시드 색 자리 표시자
 if (PLACEHOLDER_SCALES.length !== TONE_COUNT)
   fail.push(
     `자리표시 색 ${PLACEHOLDER_SCALES.length}쌍(placeholder.ts) ≠ 해시의 색 수 ${TONE_COUNT}(tone.ts)`

@@ -56,7 +56,7 @@ export default function SelectDemo() {
           <TestOut data-testid="base-value">{city ?? "null"}</TestOut>
           <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
-            다음 칸
+            다음 필드
           </Button>
         </div>
       </Section>
@@ -78,7 +78,7 @@ export default function SelectDemo() {
         />
         <TestOut data-testid="inco-last">{last}</TestOut>
       </Section>
-      <Section id="required" title="라벨 감춤 · 필수 · 거절">
+      <Section id="required" title="라벨 숨김 · 필수 · 거절">
         <form
           noValidate
           className="demo-col"
@@ -114,7 +114,7 @@ export default function SelectDemo() {
         <Select data-testid="star" label="국가" isRequired options={CITY} />
         <Select
           data-testid="aria"
-          aria-label="라벨 없는 칸"
+          aria-label="라벨 없는 필드"
           isRequired
           options={CITY}
         />

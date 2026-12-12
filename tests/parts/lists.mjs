@@ -1,4 +1,4 @@
-// 87 BulletList · NumberList — 명세 60의 테스트 줄 · UC-87
+// 87 BulletList · NumberList — 명세 60의 테스트 케이스 · UC-87
 import { axe } from "../axe.mjs"
 
 /** 체크(::before)의 세로 가운데와 첫 줄의 세로 가운데 */
@@ -77,7 +77,7 @@ export default {
         await t.open()
         t.eq(await t.css("@number3", "padding-left"), "20px", "왼쪽 20")
         t.eq(await t.css("@number3", "row-gap"), "8px", "줄 사이")
-        // 표시 상자는 ::marker라 재지 못한다 — 두 자리 칸이 한 자리 칸보다 넓다(최소 「12.」 너비)
+        // 표시 상자는 ::marker라 측정하지 못한다 — 두 자리 칸이 한 자리 칸보다 넓다(최소 「12.」 너비)
         const pad = parseFloat(await t.css("@number", "padding-left"))
         const need = await t.$("@number").evaluate((ol) => {
           const s = document.createElement("span")

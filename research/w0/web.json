@@ -129,18 +129,18 @@
    "긴 문자열": "없음"
   },
   "dark": "solid 버튼만 --action* 따로(짙은 칸 #3b4d23 + 글 #d9e7cb · globals.css:198 · presets.css:88-90). 라이트 --action = --accent",
-  "behavior": "react-aria Button — Enter · Space · 포커스 링 · 누름 scale(HeroUI 기본)",
+  "behavior": "react-aria Button — Enter · Space · 포커스 링 · press scale(HeroUI 기본)",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[권고] 「1 버튼 radius = `--radius`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:660)",
    "[확인 못 함] 「사용자 판정 2026-10-20 · 버튼 시안 3」 — CSS 주석뿐 · 원문 기록 못 찾음 (ddd-b2b-order-web/app/globals.css:197)",
-   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 꼴(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)",
+   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 스타일(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)",
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)",
    "[권고] 「권고대로」 — 판단 다 — 처리 중 버튼은 버튼 안 진행 표시 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "감싼 컴포넌트가 없다 — 쓰는 곳 36파일이 HeroUI Button을 바로 부른다. 앱 CSS가 덮는 것: radius · primary 색 · 처리 중 표시. 「권한 없음」은 isDisabled로(상품 상세 재고 없음 · 장바구니 주문 불가) · 셈: AST의 <Button> 여는 태그(app · components, 컴포넌트 안 정의 자리와 쓰는 화면 0 컴포넌트 포함)"
+  "notes": "감싼 컴포넌트가 없다 — 쓰는 곳 36파일이 HeroUI Button을 바로 import한다. 앱 CSS가 오버라이드하는 것: radius · primary 색 · 처리 중 표시. 「권한 없음」은 isDisabled로(상품 상세 재고 없음 · 장바구니 주문 불가) · 계산: AST의 <Button> 여는 태그(app · components, 컴포넌트 안 정의 위치와 쓰는 화면 0 컴포넌트 포함)"
  },
  {
   "name": "ButtonLink",
@@ -182,7 +182,7 @@
   ],
   "heroui": "buttonVariants(모양만) + next/link",
   "sizes": "sm 36/32(좁음/md 이상) px 12 14px · md 40/36 px 16 14px · lg 44/40 px 16 16px · 사이 8 · 글 500 · radius --radius 6(globals.css:207)",
-  "variants": "tone primary(기본 · 9곳) · outline(7곳) / size sm · md · lg(실제로는 sm · lg만 넘김) / fullWidth 1곳",
+  "variants": "tone primary(기본 · 9곳) · outline(7곳) / size sm · md · lg(실제로는 sm · lg만 전달) / fullWidth 1곳",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -200,10 +200,10 @@
   "rulings": [
    "[권고] 「11 링크 버튼 = `ButtonLink`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:667)",
    "[메모] 「버튼 모양 링크도 버튼과 같은 크기 규칙」 — 6차 #27 메모(원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:32)",
-   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 꼴(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)"
+   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 스타일(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)"
   ],
   "zero_use": false,
-  "notes": "어드민 ButtonLink와 API가 다름(컴포넌트짝 2-12) · 죽은 save-share 안 1곳 포함 · 직접 짠 링크 버튼 3곳이 따로 있다 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어드민 ButtonLink와 API가 다름(컴포넌트짝 2-12) · 죽은 save-share 안 1곳 포함 · 직접 짠 링크 버튼 3곳이 따로 있다 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 직접 짠 링크 버튼",
@@ -243,7 +243,7 @@
    "[권고] 「11 링크 버튼 = `ButtonLink`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:667)"
   ],
   "zero_use": false,
-  "notes": "ButtonLink(lg는 44/40 · 16px)와 크기 · 글자 · hover가 다르다 — 앞선 조사에 없음. 클래스 묶음이 세 곳에서 글자 그대로 같지는 않다(윤곽 둘은 자리 클래스만 다름) · 셈: h-11 rounded-(--radius) 낱말을 함께 가진 className(AST)"
+  "notes": "ButtonLink(lg는 44/40 · 16px)와 크기 · 글자 · hover가 다르다 — 앞선 조사에 없음. 클래스 목록이 세 곳에서 글자 그대로 같지는 않다(윤곽 둘은 위치 클래스만 다름) · 계산: h-11 rounded-(--radius) 낱말을 함께 가진 className(AST)"
  },
  {
   "name": "인라인: 바탕 없는 글 버튼",
@@ -282,7 +282,7 @@
    "[메모] 「담기가 거절한 줄에 「빼기」 · 견적함 담기도 걸린 줄을 표시」 — 6차 #23 메모 · 인용은 기록 글 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:28)"
   ],
   "zero_use": false,
-  "notes": "모두 cart-picker 한 파일. hover · pressed 바탕을 data-[hovered] · data-[pressed]로 일일이 지운다 · 셈: border-0 bg-transparent를 함께 가진 className(AST)"
+  "notes": "모두 cart-picker 한 파일. hover · pressed 바탕을 data-[hovered] · data-[pressed]로 일일이 지운다 · 계산: border-0 bg-transparent를 함께 가진 className(AST)"
  },
  {
   "name": "CopyButton",
@@ -317,7 +317,7 @@
    "[권고] 「권고대로」 — 복사 알림은 토스트(BE:444) (ddd-b2b-order-backend/docs/decisions.md:434)"
   ],
   "zero_use": false,
-  "notes": "어드민에 없음(컴포넌트짝 2-20) · 어느 곳도 넘기지 않는 prop: label · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어드민에 없음(컴포넌트짝 2-20) · 어느 곳도 전달하지 않는 prop: label · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PrintButton",
@@ -351,7 +351,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "LogoutButton",
@@ -379,7 +379,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "Button outline md",
-  "sizes": "md 40/36 · 아이콘 16 · 아래 결과 알림 gap 8",
+  "sizes": "md 40/36 · 아이콘 16 · 아래 결과 얼럿 gap 8",
   "variants": "align start · end / slot 이름",
   "states": {
    "빈": "해당 없음",
@@ -394,10 +394,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "POST 뒤 router.replace(\"/\") + refresh · 담을 목록 지움",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "처리 중 버튼 + 버튼 아래 실패 알림 자리(ResultAlert)",
+  "generic": "처리 중 버튼 + 버튼 아래 실패 얼럿 영역(ResultAlert)",
   "rulings": [],
   "zero_use": false,
-  "notes": "화면은 정지 안내(SuspendedBlock)를 거친 것까지 세어 넓다 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "화면은 정지 안내(SuspendedBlock)를 거친 것까지 세어 넓다 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SectionButtons",
@@ -432,7 +432,7 @@
    "[직접] 「텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록.」 (ddd-b2b-order-backend/docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "파일 안 함수(export 아님) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수(export 아님) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PayCardButton",
@@ -464,10 +464,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "한 시도 한 키(useAttemptKey) · 성공하면 문서 이동",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "버튼 + 아래 실패 알림 자리 + 「다시 시도」로 글 바뀜",
+  "generic": "버튼 + 아래 실패 얼럿 영역 + 「다시 시도」로 글 바뀜",
   "rulings": [],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: label · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: label · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CancelOrderButton",
@@ -500,7 +500,7 @@
   "generic": "되돌릴 수 없는 명령(IrreversibleCommand)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "WithdrawClaimButton",
@@ -533,7 +533,7 @@
   "generic": "IrreversibleCommand",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "WithdrawQuoteButton",
@@ -566,7 +566,7 @@
   "generic": "IrreversibleCommand",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ReorderButton",
@@ -597,10 +597,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "useAttemptKey · useCommandResult(focus)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "처리 중 버튼 + 결과를 화면 위 알림 자리로",
+  "generic": "처리 중 버튼 + 결과를 화면 위 알림 영역으로",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "RequoteLink",
@@ -633,7 +633,7 @@
   "generic": "ButtonLink",
   "rulings": [],
   "zero_use": false,
-  "notes": "서버 컴포넌트(async) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "서버 컴포넌트(async) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SaveToggle",
@@ -664,7 +664,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": ".toggle-button 고른 칸 색은 globals.css:189 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": ".toggle-button 고른 칸 색은 globals.css:189 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ShareButton",
@@ -695,7 +695,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "CopyButton과 복사 방식이 다르다(execCommand 대비 없음) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "CopyButton과 복사 방식이 다르다(execCommand 대비 없음) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ThemeToggle",
@@ -728,7 +728,7 @@
    "[직접] 「다크 / 라이트모드 변경은 한칸으로 두는게 나을거 같아. 기기설정/라이트/다크 한줄이나 라이트/다크 전환만.」 (ddd-b2b-order-web/docs/decisions.md:325)"
   ],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ThemeMenuRow",
@@ -762,7 +762,7 @@
    "[직접] 「다크 / 라이트모드 변경은 한칸으로 두는게 나을거 같아. 기기설정/라이트/다크 한줄이나 라이트/다크 전환만.」 (ddd-b2b-order-web/docs/decisions.md:325)"
   ],
   "zero_use": true,
-  "notes": "MobileNav 안에서 부르지만 그 한 곳이 themeRow={false}(shell.tsx:146)라 화면에 그려지지 않는다 — 앞선 조사(컴포넌트짝 2-18)는 「꺼짐」으로 적음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "MobileNav 안에서 호출하지만 그 한 곳이 themeRow={false}(shell.tsx:146)라 화면에 그려지지 않는다 — 앞선 조사(컴포넌트짝 2-18)는 「꺼짐」으로 적음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FormField",
@@ -785,7 +785,7 @@
    "app/(site)/signup/page.tsx"
   ],
   "heroui": "Label · Input · TextArea · Description",
-  "sizes": "칸 px 12 py 8 + 16px 글(줄 24) + 테두리 1 ≈ 42(높이 지정 없음) · radius --field-radius 6 · 라벨 14/500 · 설명 12 · 오류 14 · 사이 4",
+  "sizes": "필드 px 12 py 8 + 16px 글(줄 24) + 테두리 1 ≈ 42(높이 지정 없음) · radius --field-radius 6 · 라벨 14/500 · 설명 12 · 오류 14 · 사이 4",
   "variants": "quiet 6곳 · optional 1 · multiline 1 · readOnly 2 · type email/password/tel",
   "states": {
    "빈": "있음",
@@ -797,24 +797,24 @@
    "많음": "해당 없음",
    "긴 문자열": "있음"
   },
-  "dark": "칸 바탕 --field-background #1e211a · 테두리 --field-border #757971",
+  "dark": "필드 바탕 --field-background #1e211a · 테두리 --field-border #757971",
   "behavior": "비제어(defaultValue · FormData) · aria-describedby · aria-invalid · required. 전역 상태 없음. HeroUI TextField를 쓰지 않음(하이드레이션 전 글을 덮음)",
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[메모] 「로그인 칸 * 불필요」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)",
-   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 손 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)",
-   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 칸은 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)",
+   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 수동 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 필드는 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)",
    "[세션] 「필수 * 접근 가능한 이름」 — 방식 통일은 BE:449로 미룸 (ddd-b2b-order-web/docs/decisions.md:670)",
    "[권고] 「읽기 전용 주소 칸」 — 회색 바탕 기본값대로 · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:669)"
   ],
   "zero_use": false,
-  "notes": "도움: fieldsOf(8곳/4파일) · focusFirst(6곳/4파일). 긴 값은 maxLength로 막음. 같은 묶음을 따로 짠 곳: ShipField · FieldRow · 맨 Label+칸 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "도움: fieldsOf(8곳/4파일) · focusFirst(6곳/4파일). 긴 값은 maxLength로 막음. 같은 그룹을 따로 짠 곳: ShipField · FieldRow · 맨 Label+필드 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ShipField",
-  "ko": "배송지 칸",
+  "ko": "배송지 필드",
   "group": "입력",
   "files": [
    "components/checkout/checkout-form.tsx:645"
@@ -842,15 +842,15 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)"
   ],
   "zero_use": false,
-  "notes": "FormField의 사본(다른 점: LIMITS로 maxLength · defaultValue 필수 · 여러 줄 자리표시 고정) — 파일 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "FormField의 사본(다른 점: LIMITS로 maxLength · defaultValue 필수 · 여러 줄 자리 표시자 고정) — 파일 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FieldRow",
-  "ko": "창 안 글 칸",
+  "ko": "다이얼로그 안 글 필드",
   "group": "입력",
   "files": [
    "components/orders/order-actions.tsx:290"
@@ -878,10 +878,10 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)"
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)"
   ],
   "zero_use": false,
-  "notes": "FormField의 줄인 사본(설명 · 선택 표시 없음) — 파일 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "FormField의 줄인 사본(설명 · 선택 표시 없음) — 파일 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 맨 라벨 + 칸 묶음",
@@ -922,11 +922,11 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "기간 두 칸(orders/page.tsx) · 견적 메모 · 다시 요청 메모 · 취소 · 반품 사유 · 은행 이름. FormField를 거치지 않는다 · 셈: AST의 <Input> · <TextArea> 가운데 form-field · checkout-form 밖"
+  "notes": "기간 두 필드(orders/page.tsx) · 견적 메모 · 다시 요청 메모 · 취소 · 반품 사유 · 은행 이름. FormField를 거치지 않는다 · 계산: AST의 <Input> · <TextArea> 가운데 form-field · checkout-form 밖"
  },
  {
   "name": "인라인: 칸 밑 오류 글",
@@ -983,11 +983,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "FileField만 text-danger로 다른 빨강(file-field.tsx:256) — 확인됨(컴포넌트짝 2-3). 글자 조합만 같은 자리라 칸 오류(6) · 줄 알림 · 조회 실패 글이 섞임 · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "FileField만 text-danger로 다른 빨강(file-field.tsx:256) — 확인됨(컴포넌트짝 2-3). 글자 조합만 같은 위치라 필드 오류(6) · 줄 알림 · 조회 실패 글이 섞임 · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "FileField",
-  "ko": "파일 고르기 칸",
+  "ko": "파일 고르기 필드",
   "group": "입력",
   "files": [
    "components/kit/file-field.tsx:54"
@@ -1000,7 +1000,7 @@
    "app/(site)/signup/page.tsx"
   ],
   "heroui": "Button · buttonVariants(모양)",
-  "sizes": "점선 칸 p 16 · 14px · 아이콘 20 · radius --field-radius 6 · 안 버튼 outline sm · 빼기 ghost 아이콘 40/36 · 라벨 14/500 mb 8 · 도움말 · 오류 14",
+  "sizes": "점선 영역 p 16 · 14px · 아이콘 20 · radius --field-radius 6 · 안 버튼 outline sm · 빼기 ghost 아이콘 40/36 · 라벨 14/500 mb 8 · 도움말 · 오류 14",
   "variants": "고르기 전 · 고른 뒤 · 이미 업로드한 파일(current) · 여러 개(multiple)",
   "states": {
    "빈": "있음",
@@ -1013,19 +1013,19 @@
    "긴 문자열": "있음"
   },
   "dark": "점선 --field-border #757971",
-  "behavior": "진짜 input(sr-only) · :has(input:focus-visible) 고리 · setCustomValidity · aria-live polite 오류 자리 · 끌어다 놓기 없음",
+  "behavior": "진짜 input(sr-only) · :has(input:focus-visible) 고리 · setCustomValidity · aria-live polite 오류 영역 · 끌어다 놓기 없음",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[권고] 「파일 칸도 다른 칸과 같은 너비」 — 3차 검토 「권고대로」 ① (ddd-b2b-order-backend/docs/decisions.md:391)",
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)"
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)"
   ],
   "zero_use": false,
-  "notes": "업로드 중(로딩) 표시는 컴포넌트에 없음(쓰는 폼의 처리 중 버튼). 긴 파일 이름은 break-all. 필수 * 는 라벨 안 aria-hidden 글(FormField의 CSS ::after와 다름). current · multiple · onFilesChange는 쓰는 곳 0 · 어느 곳도 넘기지 않는 prop: multiple, current, buttonLabel, placeholder, onFilesChange, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "업로드 중(로딩) 표시는 컴포넌트에 없음(쓰는 폼의 처리 중 버튼). 긴 파일 이름은 break-all. 필수 * 는 라벨 안 aria-hidden 글(FormField의 CSS ::after와 다름). current · multiple · onFilesChange는 쓰는 곳 0 · 어느 곳도 전달하지 않는 prop: multiple, current, buttonLabel, placeholder, onFilesChange, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "BankField",
-  "ko": "은행 칸",
+  "ko": "은행 필드",
   "group": "입력",
   "files": [
    "components/kit/bank-field.tsx:29"
@@ -1036,7 +1036,7 @@
    "app/(site)/my/orders/[id]/page.tsx"
   ],
   "heroui": "Select · ListBox · Label · Input",
-  "sizes": "Select 칸 min-h 36 px 12 py 8 · 값 텍스트 16(좁음)/14(sm 이상) · 오류 14 · 사이 12",
+  "sizes": "Select 필드 min-h 36 px 12 py 8 · 값 텍스트 16(좁음)/14(sm 이상) · 오류 14 · 사이 12",
   "variants": "목록 · 기타(직접 입력)",
   "states": {
    "빈": "없음",
@@ -1049,18 +1049,18 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "폼 이름 둘(name · nameOther) → readBank · 「기타」면 칸이 하나 더 열림",
+  "behavior": "폼 이름 둘(name · nameOther) → readBank · 「기타」면 필드가 하나 더 열림",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "고르기 + 「기타(직접 입력)」 칸",
+  "generic": "고르기 + 「기타(직접 입력)」 필드",
   "rulings": [
    "[권고] 「권고대로」 — ⑭ 은행은 목록 + 「기타(직접 입력)」 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "문구 상수가 저장값 길이 계산에 들어감(:13-14) · 은행 0개 처리 없음 · 어느 곳도 넘기지 않는 prop: name · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "문구 상수가 저장값 길이 계산에 들어감(:13-14) · 은행 0개 처리 없음 · 어느 곳도 전달하지 않는 prop: name · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "AddressFields",
-  "ko": "주소 칸 셋",
+  "ko": "주소 필드 셋",
   "group": "입력",
   "files": [
    "components/kit/address-fields.tsx:19"
@@ -1089,7 +1089,7 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "잠긴 사업장 주소는 tabIndex -1 · 누를 때 포커스 막음 · caret-transparent",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "읽기 전용 + 팝업으로 채우는 칸 묶음",
+  "generic": "읽기 전용 + 팝업으로 채우는 필드 그룹",
   "rulings": [
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)",
    "[메모] 「가입 「사업장 주소」 disabled로」 — 7차 #6 메모(원문 확인 못 함) · 구현은 readOnly(세션 대안) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:17)",
@@ -1097,7 +1097,7 @@
    "[권고] 「읽기 전용 주소 칸」 — 회색 바탕 기본값대로 · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:669)"
   ],
   "zero_use": false,
-  "notes": "readAddress가 세 칸 → 한 값(120자). 주문서(ShipField)는 같은 배치를 따로 짬 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "readAddress가 세 필드 → 한 값(120자). 주문서(ShipField)는 같은 배치를 따로 짬 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PostcodeButton",
@@ -1131,13 +1131,13 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "usePostcode와 짝 · 모듈 전역 loading · opening · 외부 스크립트(카카오) · 8초 제한",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "외부 팝업으로 칸을 채우는 버튼",
+  "generic": "외부 팝업으로 필드를 채우는 버튼",
   "rulings": [
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)",
    "[메모] 「사업장 주소 칸은 눌러도 팝」 — 6차 #20 메모(원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:26)"
   ],
   "zero_use": false,
-  "notes": "한국 주소 서비스 전용. POPUP_KEY b2b-postcode(:26) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "한국 주소 서비스 전용. POPUP_KEY b2b-postcode(:26) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "usePostcode",
@@ -1169,18 +1169,18 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "두 칸에 줄 trigger(onClick · Enter · Space · onFocus 미리 불러오기) · 같은 폼 칸에 값 넣고 input 이벤트",
+  "behavior": "두 필드에 줄 trigger(onClick · Enter · Space · onFocus 미리 불러오기) · 같은 폼 필드에 값 넣고 input 이벤트",
   "domain": "도메인(안에 일반 있음)",
   "generic": "외부 스크립트 한 번 불러오기 + 팝업",
   "rulings": [
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SearchForm",
-  "ko": "검색 칸",
+  "ko": "검색 필드",
   "group": "입력",
   "files": [
    "components/kit/search-form.tsx:31"
@@ -1193,7 +1193,7 @@
    "app/(site)/support/page.tsx"
   ],
   "heroui": "SearchField · Select · ListBox · Button · next/form",
-  "sizes": "칸 h 36 · 글 16(좁음)/14 · 지우기 24 · 종류 고르기 너비 96(칸 밖 왼쪽 · 줄 높이에 맞춤) · 버튼 outline md 40/36(칸 밖 오른쪽) · 사이 8",
+  "sizes": "필드 h 36 · 글 16(좁음)/14 · 지우기 24 · 종류 고르기 너비 96(필드 밖 왼쪽 · 줄 높이에 맞춤) · 버튼 outline md 40/36(필드 밖 오른쪽) · 사이 8",
   "variants": "fields 1곳 · instant 1곳 · hideSubmit 0곳 · autoFocus 0곳",
   "states": {
    "빈": "있음",
@@ -1205,7 +1205,7 @@
    "많음": "해당 없음",
    "긴 문자열": "없음"
   },
-  "dark": "칸 토큰",
+  "dark": "필드 토큰",
   "behavior": "role=search · GET 폼(자바스크립트 없이 감) · Esc로 비우기 · 지우면 바로 적용 · useSearchText(0.3초 · 한글 조합 · 하이드레이션 전 글)",
   "domain": "일반",
   "generic": "",
@@ -1215,10 +1215,10 @@
    "[직접] 「입력할 때마다 걸러지는 검색 한번 만들어봤으면 좋겠어.」 (ddd-b2b-order-backend/docs/decisions.md:417)",
    "[직접] 「검색 버튼은 만들어 두는게 좋을거같아. 지금은 실시간 필터링 적용으로 버튼 배치하지 않더라도, 역반영할때 쓸 수 있도록.」 (ddd-b2b-order-backend/docs/decisions.md:422)",
    "[직접] 「가나다 같은 한글을 치면, 이전 글자까지만 실시간 검색이돼.」 (ddd-b2b-order-backend/docs/decisions.md:454)",
-   "[메모] 「웹 헤더 검색창」 — 6차 #6 메모 — 헤더 검색 칸 뺌 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:15)"
+   "[메모] 「웹 헤더 검색창」 — 6차 #6 메모 — 헤더 검색 필드 뺌 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:15)"
   ],
   "zero_use": false,
-  "notes": "BE:454 판정(칸 안 필터 · 돋보기 제출)이 코드에 없음 — 컴포넌트짝 2-5와 같음. 로딩 표시 없음. HeroUI 칸(36)과 버튼(40/36) 높이가 좁은 너비에서 다름 · 어느 곳도 넘기지 않는 prop: name, submitLabel, hideSubmit, autoFocus, onSubmit, fieldName, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "BE:454 판정(필드 안 필터 · 돋보기 제출)이 코드에 없음 — 컴포넌트짝 2-5와 같음. 로딩 표시 없음. HeroUI 필드(36)와 버튼(40/36) 높이가 좁은 너비에서 다름 · 어느 곳도 전달하지 않는 prop: name, submitLabel, hideSubmit, autoFocus, onSubmit, fieldName, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductSearch",
@@ -1234,7 +1234,7 @@
   ],
   "heroui": "SearchForm",
   "sizes": "max-w 576",
-  "variants": "브라우저에서 셈 · 서버 질의",
+  "variants": "브라우저에서 계산 · 서버 질의",
   "states": {
    "빈": "있음",
    "로딩": "없음",
@@ -1255,7 +1255,7 @@
    "[직접] 「검색창 드랍다운 필터 기본값은 전체 아니야? 한단계가 더 생기는게 아니라 편의성 아닌가 싶다?」 (ddd-b2b-order-backend/docs/decisions.md:418)"
   ],
   "zero_use": false,
-  "notes": "거르는 동안(로딩) 눈에 보이는 표시 없음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "거르는 동안(로딩) 눈에 보이는 표시 없음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "OrderSearch",
@@ -1288,7 +1288,7 @@
   "generic": "SearchForm",
   "rulings": [],
   "zero_use": false,
-  "notes": "페이지 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "페이지 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PeriodForm",
@@ -1303,7 +1303,7 @@
    "app/(site)/my/orders/page.tsx"
   ],
   "heroui": "Label · Input type=date 2 · Button outline md",
-  "sizes": "칸 16px · 사이 12 · 오류 14/600",
+  "sizes": "필드 16px · 사이 12 · 오류 14/600",
   "variants": "걸림 · 안 걸림 · 시작 > 끝",
   "states": {
    "빈": "있음",
@@ -1318,14 +1318,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "GET 폼 · aria-invalid · role=alert · NarrowFold 안",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "날짜 두 칸 + 적용 · 초기화",
+  "generic": "날짜 두 필드 + 적용 · 초기화",
   "rulings": [],
   "zero_use": false,
-  "notes": "걸린 기간을 물결(~)로 보임(page.tsx:270). 페이지 안 함수. uses 2는 같은 파일 안 두 갈래 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "걸린 기간을 물결(~)로 보임(page.tsx:270). 페이지 안 함수. uses 2는 같은 파일 안 두 분기 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "QtyPicker",
-  "ko": "카드 수량 칸",
+  "ko": "카드 수량 필드",
   "group": "입력",
   "files": [
    "components/product/cart-picker.tsx:177"
@@ -1337,7 +1337,7 @@
    "app/(site)/products/page.tsx"
   ],
   "heroui": "NumberField",
-  "sizes": "묶음 높이 44+테두리 · − + 너비 44 · 입력 16px 가운데 min-w 40 · 안내 12",
+  "sizes": "그룹 높이 44+테두리 · − + 너비 44 · 입력 16px 가운데 min-w 40 · 안내 12",
   "variants": "비어 있음 · 고름 · 최소(− 꺼짐) · 재고 없음(막음)",
   "states": {
    "빈": "있음",
@@ -1352,19 +1352,19 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "usePicks 저장소(계정별 localStorage) · 터치 때 preventScroll 포커스 · aria-live 안내",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "수량 칸(최소 · 단위 · 맞춘 알림)",
+  "generic": "수량 필드(최소 · 단위 · 맞춘 알림)",
   "rulings": [
-   "[권고] 「권고대로 진행」 — 카드마다 수량 칸 + 아래 고정 막대 (ddd-b2b-order-web/docs/decisions.md:227)",
+   "[권고] 「권고대로 진행」 — 카드마다 수량 필드 + 하단 고정 바 (ddd-b2b-order-web/docs/decisions.md:227)",
    "[직접] 「모바일 스크린 하단 경계에 있는 수량 변경 누르면 이동」 (ddd-b2b-order-backend/docs/decisions.md:392)",
    "[메모] 「최소 수량에서 「−」 끄기(줄여서 지우기 없음)」 — 2차 검토 메모 (ddd-b2b-order-backend/docs/decisions.md:390)",
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 수량 칸(NumberField)",
-  "ko": "인라인 수량 칸",
+  "ko": "인라인 수량 필드",
   "group": "입력",
   "files": [
    "components/cart/cart-view.tsx:322",
@@ -1384,7 +1384,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "NumberField(Group · DecrementButton · Input · IncrementButton) · Label",
-  "sizes": "묶음 h 36(HeroUI h-9 · 카드만 44+) · − + 너비 40(카드만 44) · 입력 min-w 40 가운데 16px 고정폭 숫자 · 칸 너비 176(장바구니 · 상세) · 144(견적함) · 128(다시 요청 창) · 꽉 참(카드)",
+  "sizes": "그룹 h 36(HeroUI h-9 · 카드만 44+) · − + 너비 40(카드만 44) · 입력 min-w 40 가운데 16px 고정폭 숫자 · 필드 너비 176(장바구니 · 상세) · 144(견적함) · 128(다시 요청 다이얼로그) · 꽉 참(카드)",
   "variants": "라벨 sr-only 4 · 보임 1 / 읽기 전용(저장 중) 2 · 비활성 3",
   "states": {
    "빈": "없음",
@@ -1396,8 +1396,8 @@
    "많음": "없음",
    "긴 문자열": "없음"
   },
-  "dark": "칸 토큰",
-  "behavior": "react-aria NumberField — 위아래 키 · Enter 확정 · Enter 폼 제출 막기는 견적함 · 다시 요청 창 둘만(장바구니는 폼이 아님) · 맞춘 값 알림(qty-note) 3곳(장바구니는 adjustNote를 직접)",
+  "dark": "필드 토큰",
+  "behavior": "react-aria NumberField — 위아래 키 · Enter 확정 · Enter 폼 제출 막기는 견적함 · 다시 요청 다이얼로그 둘만(장바구니는 폼이 아님) · 맞춘 값 알림(qty-note) 3곳(장바구니는 adjustNote를 직접)",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -1409,7 +1409,7 @@
    "[메모] 「최소 수량에서 「−」 끄기(줄여서 지우기 없음)」 — 2차 검토 메모 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "컴포넌트 없이 5곳이 같은 다섯 칸을 짬. CSS 보정 globals.css:261-267(세로 가운데). 칸 너비 넷 · 이유는 장바구니 176(N03 「10,000」이 잘림)만 적힘. 견적함 144는 그대로라 같은 잘림이 나는지 확인 못 함 · 셈: AST의 <NumberField> 태그"
+  "notes": "컴포넌트 없이 5곳이 같은 다섯 칸을 짬. CSS 보정 globals.css:261-267(세로 가운데). 필드 너비 넷 · 이유는 장바구니 176(N03 「10,000」이 잘림)만 적힘. 견적함 144는 그대로라 같은 잘림이 나는지 확인 못 함 · 계산: AST의 <NumberField> 태그"
  },
  {
   "name": "useQtyNote · adjustNote",
@@ -1441,10 +1441,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "입력한 글자 · 확정 값을 견줘 한 줄",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 값이 저절로 바뀌었을 때 알림",
+  "generic": "필드 값이 저절로 바뀌었을 때 알림",
   "rulings": [],
   "zero_use": false,
-  "notes": "adjustNote는 장바구니가 직접 부름(모두 2곳) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "adjustNote는 장바구니가 직접 호출(모두 2곳) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 수량 − + 버튼 그룹",
@@ -1480,7 +1480,7 @@
    "[메모] 「막대 기본 펼침 · 빠른 애니메이션」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "담기 막대 안 1곳뿐 — NumberField가 아니라 버튼 둘 + 글. 한 곳이지만 수량 칸과 같은 일이라 올림 · 셈: 코드 읽기(1곳)"
+  "notes": "담기 바 안 1곳뿐 — NumberField가 아니라 버튼 둘 + 글. 한 곳이지만 수량 필드와 같은 일이라 올림 · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "SortSelect",
@@ -1495,7 +1495,7 @@
    "app/(site)/products/page.tsx"
   ],
   "heroui": "Select · ListBox",
-  "sizes": "너비 176 · 칸 min-h 36",
+  "sizes": "너비 176 · 필드 min-h 36",
   "variants": "hideLabel",
   "states": {
    "빈": "해당 없음",
@@ -1513,7 +1513,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "바뀌는 동안 표시(ListPending)를 붙인 곳 0 · 어느 곳도 넘기지 않는 prop: param, label, hideLabel, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "바뀌는 동안 표시(ListPending)를 붙인 곳 0 · 어느 곳도 전달하지 않는 prop: param, label, hideLabel, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FilterSelect",
@@ -1526,7 +1526,7 @@
   "use_files": 0,
   "screens": [],
   "heroui": "Select · ListBox",
-  "sizes": "칸 min-h 36 · 너비 100%",
+  "sizes": "필드 min-h 36 · 너비 100%",
   "variants": "allLabel · hideLabel",
   "states": {
    "빈": "없음",
@@ -1544,7 +1544,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FilterRadio",
@@ -1575,7 +1575,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FilterCheck",
@@ -1606,7 +1606,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "QueryChips",
@@ -1637,7 +1637,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "같은 일을 화면 셋이 인라인으로 짬(아래 항목) — 고른 모양이 다르다(채움 ↔ 테두리 + 글자색) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "같은 일을 화면 셋이 인라인으로 짬(아래 항목) — 고른 모양이 다르다(채움 ↔ 테두리 + 글자색) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 필 칩 링크",
@@ -1678,7 +1678,7 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "주문 · 견적 상태(StatusLinks 둘) · FAQ 분류 · 고객센터 분류. 줄이 길면 줄바꿈(flex-wrap) · 셈: inline-flex min-h-10 rounded-full border border-separator를 가진 <Link>(AST) — 글자까지 같은 것 3 + aria-current 없는 것 1"
+  "notes": "주문 · 견적 상태(StatusLinks 둘) · FAQ 분류 · 고객센터 분류. 줄이 길면 줄바꿈(flex-wrap) · 계산: inline-flex min-h-10 rounded-full border border-separator를 가진 <Link>(AST) — 글자까지 같은 것 3 + aria-current 없는 것 1"
  },
  {
   "name": "StatusLinks(주문)",
@@ -1711,7 +1711,7 @@
   "generic": "칩 줄",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "StatusLinks(견적)",
@@ -1744,11 +1744,11 @@
   "generic": "칩 줄",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FilterPanel",
-  "ko": "상품 거르기 칸",
+  "ko": "상품 거르기 영역",
   "group": "고르기",
   "files": [
    "components/products/filter-panel.tsx:18"
@@ -1759,8 +1759,8 @@
    "app/(site)/products/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "줄 min-h 40 · px 8 · 14px · --radius · 체크 네모 20 · 제목 14/700",
-  "variants": "고른 줄 600 강조색",
+  "sizes": "항목 min-h 40 · px 8 · 14px · --radius · 체크 네모 20 · 제목 14/700",
+  "variants": "고른 항목 600 강조색",
   "states": {
    "빈": "있음",
    "로딩": "해당 없음",
@@ -1774,14 +1774,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "링크(자바스크립트 없이) · aria-current",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "세로 링크 목록 거르기 · 링크로 된 체크 줄",
+  "generic": "세로 링크 목록 거르기 · 링크로 된 체크 항목",
   "rulings": [],
   "zero_use": false,
-  "notes": "0개 분류는 숨김 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "0개 분류는 숨김 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PayChoice",
-  "ko": "결제 수단 고르기 칸",
+  "ko": "결제 수단 고르기 필드",
   "group": "고르기",
   "files": [
    "components/checkout/checkout-form.tsx:716"
@@ -1792,7 +1792,7 @@
    "app/(site)/checkout/page.tsx"
   ],
   "heroui": "Radio · Description",
-  "sizes": "칸 px 16 py 12 · --card-radius 8 · border-border · 이름 600 · 설명 14",
+  "sizes": "필드 px 16 py 12 · --card-radius 8 · border-border · 이름 600 · 설명 14",
   "variants": "고름(테두리 강조) · 막힘(이유 줄 + 다음 할 일 링크)",
   "states": {
    "빈": "해당 없음",
@@ -1810,7 +1810,7 @@
   "generic": "카드형 라디오(이름 · 설명 · 막힌 이유)",
   "rulings": [],
   "zero_use": false,
-  "notes": "CommandPanel의 라디오 줄과 같은 생김새의 사본(radius · 여백만 다름) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "CommandPanel의 라디오 줄과 같은 생김새의 사본(radius · 여백만 다름) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 약관 동의 묶음",
@@ -1846,7 +1846,7 @@
   "generic": "체크 + 옆 링크 줄 · 모두 켜고 끄기",
   "rulings": [],
   "zero_use": false,
-  "notes": "두 화면이 각각 짬 · 셈: AST의 <Checkbox> 가운데 list-filters 밖(3)"
+  "notes": "두 화면이 각각 짬 · 계산: AST의 <Checkbox> 가운데 list-filters 밖(3)"
  },
  {
   "name": "CommandPanel",
@@ -1872,12 +1872,12 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "useAttemptKey · 확인 창 · aria-live 결과 자리 · 처리 중 닫히지 않음",
+  "behavior": "useAttemptKey · 확인 다이얼로그 · aria-live 결과 영역 · 처리 중 닫히지 않음",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "ToggleButtonGroup은 이 컴포넌트에만(앞선 조사와 같음) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "ToggleButtonGroup은 이 컴포넌트에만(앞선 조사와 같음) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ResponsiveTable",
@@ -1897,7 +1897,7 @@
    "app/(site)/my/quotes/page.tsx"
   ],
   "heroui": "Table(TableView) · DetailList",
-  "sizes": "리스트: 줄 py 16 사이 8 · 제목 600 / 표: 머리 px 16 py 10 12/500 · 칸 px 16 py 12 14px · 바깥 radius 15(6×2.5) 안 12(6×2)",
+  "sizes": "리스트: 항목 py 16 사이 8 · 제목 600 / 표: 헤더 px 16 py 10 12/500 · 셀 px 16 py 12 14px · 바깥 radius 15(6×2.5) 안 12(6×2)",
   "variants": "breakpoint md 4 · lg 2 · variant primary만(secondary 0곳) · empty 4곳",
   "states": {
    "빈": "있음",
@@ -1909,15 +1909,15 @@
    "많음": "해당 없음",
    "긴 문자열": "없음"
   },
-  "dark": "표 바탕 --surface-secondary · 칸 --surface",
-  "behavior": "두 벌을 그려 너비로 하나만 · 칸 글은 서버에서 · HeroUI 표 키보드(줄 포커스)",
+  "dark": "표 바탕 --surface-secondary · 셀 --surface",
+  "behavior": "두 개를 그려 너비로 하나만 · 셀 글은 서버에서 · HeroUI 표 키보드(행 포커스)",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "로딩은 컴포넌트에 없음(쓰는 화면이 LoadingCards로 바꿔 그림). 정렬 · 줄 고르기 · 행 메뉴 없음. 많음은 쪽 넘김(PageLinks)을 쓰는 쪽이 붙임. 좁은 너비 리스트 → 표 전환 너비가 화면마다 md/lg 다름(배지 줄바꿈 때문 — WEB:333) · 어느 곳도 넘기지 않는 prop: variant, className, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "로딩은 컴포넌트에 없음(쓰는 화면이 LoadingCards로 바꿔 그림). 정렬 · 행 고르기 · 행 메뉴 없음. 많음은 페이지네이션(PageLinks)을 쓰는 쪽이 붙임. 좁은 너비 리스트 → 표 전환 너비가 화면마다 md/lg 다름(배지 줄바꿈 때문 — WEB:333) · 어느 곳도 전달하지 않는 prop: variant, className, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "TableView",
@@ -1950,12 +1950,12 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "줄 · 칸 요소를 클라이언트에서 만듦(React #418 때문) · Table.ScrollContainer",
+  "behavior": "행 · 셀 요소를 클라이언트에서 만듦(React #418 때문) · Table.ScrollContainer",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "ResponsiveTable만 씀 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "ResponsiveTable만 씀 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "COLUMNS(열 정의)",
@@ -1995,13 +1995,13 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "열 칸 꼴: 링크 번호 · 이름+보조 두 줄 · 오른쪽 숫자 · 배지 · 버튼 칸",
+  "generic": "열 셀 형태: 링크 번호 · 이름+보조 두 줄 · 오른쪽 숫자 · 배지 · 버튼 셀",
   "rulings": [
    "[메모] 「견적 · 주문 내역에서 상품 이름 → 상품 상세 없음」 — 7차 #3 메모 (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:14)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」 (ddd-b2b-order-web/docs/decisions.md:327)"
   ],
   "zero_use": false,
-  "notes": "ResponsiveTable 6곳의 열 배열(두 곳은 함수) · 셈: 코드 읽기(ResponsiveTable을 쓰는 6화면)"
+  "notes": "ResponsiveTable 6곳의 열 배열(두 곳은 함수) · 계산: 코드 읽기(ResponsiveTable을 쓰는 6화면)"
  },
  {
   "name": "인라인: 구분선 줄 카드 목록",
@@ -2020,8 +2020,8 @@
    "app/(site)/notices/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "줄 px 16 py 12 · --card-radius 8 · 사이 선 --separator",
-  "variants": "링크 줄(hover 바탕) 2 · 글 줄 1",
+  "sizes": "항목 px 16 py 12 · --card-radius 8 · 사이 선 --separator",
+  "variants": "링크 항목(hover 바탕) 2 · 글 항목 1",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -2041,11 +2041,11 @@
    "[메모] 「웹 구역 카드가 라이트에서 안 보임」 — 7차 #9 메모(원문 확인 못 함) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:20)"
   ],
   "zero_use": false,
-  "notes": "최근 주문 · 공지 · 주문서 품목. 비슷한 꼴이 더 있음(테두리만: requote-quote.tsx:230 · 스크롤: cart-picker.tsx:661 · 바탕 없음 divide-y: support:163 · notice-fold:72 · responsive-table:63) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "최근 주문 · 공지 · 주문서 품목. 비슷한 패턴이 더 있음(테두리만: requote-quote.tsx:230 · 스크롤: cart-picker.tsx:661 · 바탕 없음 divide-y: support:163 · notice-fold:72 · responsive-table:63) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 공지 줄",
-  "ko": "인라인 공지 줄",
+  "ko": "인라인 공지 항목",
   "group": "표와 목록",
   "files": [
    "app/(site)/notices/page.tsx:66",
@@ -2081,7 +2081,7 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "같은 줄을 세 화면이 각각 짬 — 여백 · 글자 · hover(바탕 ↔ 밑줄) · 배지 글(「중요」 ↔ 「고정」)이 다름 · 셈: 코드 읽기(공지 제목 + 날짜 링크 줄 3곳)"
+  "notes": "같은 항목을 세 화면이 각각 짬 — 여백 · 글자 · hover(바탕 ↔ 밑줄) · 배지 글(「중요」 ↔ 「고정」)이 다름 · 계산: 코드 읽기(공지 제목 + 날짜 링크 항목 3곳)"
  },
  {
   "name": "인라인: 담은 줄 카드",
@@ -2098,7 +2098,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "NumberField · Button ghost sm · ProductThumb",
-  "sizes": "그림 72(좁음)/88 · p 12 · 사이 12 · --card-radius · 이름 14/500 · 품번 · 규격 12 · 오류 줄 테두리 danger/40",
+  "sizes": "그림 72(좁음)/88 · p 12 · 사이 12 · --card-radius · 이름 14/500 · 품번 · 규격 12 · 오류 항목 테두리 danger/40",
   "variants": "알림 줄 4종(장바구니) · 3종(견적함)",
   "states": {
    "빈": "해당 없음",
@@ -2113,12 +2113,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "그림 + 이름 + 값 칸 + 액션 바 카드 · 줄 안 오류(제목 · 글 · 다시 시도)",
+  "generic": "그림 + 이름 + 값 칸 + 액션 바 카드 · 항목 안 오류(제목 · 글 · 다시 시도)",
   "rulings": [
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "글자까지 같은 className 2곳(3곳 미만이지만 같은 일이라 올림) · 셈: 같은 className(AST) 2곳"
+  "notes": "글자까지 같은 className 2곳(3곳 미만이지만 같은 일이라 올림) · 계산: 같은 className(AST) 2곳"
  },
  {
   "name": "UndoList",
@@ -2131,7 +2131,7 @@
   "use_files": 0,
   "screens": [],
   "heroui": "Button",
-  "sizes": "줄 py 12 · 알림 줄 px 16 py 12 --surface-secondary 14px · 버튼 sm",
+  "sizes": "항목 py 12 · 알림 줄 px 16 py 12 --surface-secondary 14px · 버튼 sm",
   "variants": "layout list · grid",
   "states": {
    "빈": "있음",
@@ -2144,16 +2144,16 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "지운 뒤 포커스를 다음 줄로 · role=status",
+  "behavior": "지운 뒤 포커스를 다음 항목으로 · role=status",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "장바구니(cart-view.tsx:214-238)가 같은 알림 줄 + 되돌리기를 따로 짬(주석 「UndoList와 같은 꼴」) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "장바구니(cart-view.tsx:214-238)가 같은 알림 줄 + 되돌리기를 따로 짬(주석 「UndoList와 같은 꼴」) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PageLinks",
-  "ko": "쪽 번호",
+  "ko": "페이지 번호",
   "group": "이동",
   "files": [
    "components/kit/page-links.tsx:32"
@@ -2182,15 +2182,15 @@
    "많음": "있음",
    "긴 문자열": "해당 없음"
   },
-  "dark": "지금 쪽 --accent 채움(#86ac4f) + 어두운 글자 — 버튼 --action과 다름",
-  "behavior": "진짜 링크 · aria-current=page · 1쪽이면 안 그림 · 좁은 너비 「이전 3/10 다음」",
+  "dark": "지금 페이지 --accent 채움(#86ac4f) + 어두운 글자 — 버튼 --action과 다름",
+  "behavior": "진짜 링크 · aria-current=page · 1페이지면 안 그림 · 좁은 너비 「이전 3/10 다음」",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[권고] 「9 쪽 넘김」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:665)"
   ],
   "zero_use": false,
-  "notes": "빈: 1쪽이면 null. 없는 쪽 번호는 다루지 않음(쓰는 화면이 마지막 쪽을 다시 읽음). list-query hrefWith에 기댐 · 어느 곳도 넘기지 않는 prop: label, siblings, className, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "빈: 1페이지면 null. 없는 페이지 번호는 다루지 않음(쓰는 화면이 마지막 페이지를 다시 읽음). list-query hrefWith에 기댐 · 어느 곳도 전달하지 않는 prop: label, siblings, className, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FaqList",
@@ -2205,7 +2205,7 @@
    "app/(site)/support/page.tsx"
   ],
   "heroui": "없음(details)",
-  "sizes": "줄 min-h 48 px 16 py 12 · 분류 12 · 질문 500 · 답 14",
+  "sizes": "항목 min-h 48 px 16 py 12 · 분류 12 · 질문 500 · 답 14",
   "variants": "펼침 · 접힘",
   "states": {
    "빈": "해당 없음",
@@ -2225,12 +2225,12 @@
    "[직접] 「고객센터는 일단 만들어 봐야할거같아. 정답을 아는게 아니라. 지금은 오답인걸 아는거라서 네가 레퍼런스 기준으로 수정해주면 좋을거같아.」 (ddd-b2b-order-backend/docs/decisions.md:419)"
   ],
   "zero_use": false,
-  "notes": "/faq가 같은 꼴을 인라인으로 다시 짬 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "/faq가 같은 패턴을 인라인으로 다시 짬 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 펼침 카드(details)",
   "ko": "인라인 펼침 카드",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "app/(site)/faq/page.tsx:67",
    "app/(site)/support/page.tsx:219"
@@ -2263,7 +2263,7 @@
    "[직접] 「고객센터는 일단 만들어 봐야할거같아. 정답을 아는게 아니라. 지금은 오답인걸 아는거라서 네가 레퍼런스 기준으로 수정해주면 좋을거같아.」 (ddd-b2b-order-backend/docs/decisions.md:419)"
   ],
   "zero_use": false,
-  "notes": "/faq · /support 2곳이 글자까지 같음(3곳 미만이지만 같은 컴포넌트의 사본). 견적 차수의 details(quotes/[id]:392)는 다른 모양(글 요약) · 셈: 같은 className(AST) 2곳"
+  "notes": "/faq · /support 2곳이 글자까지 같음(3곳 미만이지만 같은 컴포넌트의 사본). 견적 차수의 details(quotes/[id]:392)는 다른 모양(글 요약) · 계산: 같은 className(AST) 2곳"
  },
  {
   "name": "OfferHistory",
@@ -2296,7 +2296,7 @@
   "generic": "이력 카드 + 이름-값 + 펼치는 작은 표",
   "rulings": [],
   "zero_use": false,
-  "notes": "직접 쓴 dl(x3 y1) · 직접 쓴 <table>(앱에서 검토 화면 밖 하나뿐) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "직접 쓴 dl(x3 y1) · 직접 쓴 <table>(앱에서 검토 화면 밖 하나뿐) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 진행 이력 줄",
@@ -2311,7 +2311,7 @@
    "app/(site)/my/orders/[id]/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "14px · 시각 칸 너비 160 · 사이 12/8",
+  "sizes": "14px · 시각 열 너비 160 · 사이 12/8",
   "variants": "되돌아감 표시(글)",
   "states": {
    "빈": "해당 없음",
@@ -2329,7 +2329,7 @@
   "generic": "시각 + 일 이력 목록(ol)",
   "rulings": [],
   "zero_use": false,
-  "notes": "1곳 — 같은 앱에 다른 이력 목록은 OfferHistory뿐 · 셈: 코드 읽기(1곳)"
+  "notes": "1곳 — 같은 앱에 다른 이력 목록은 OfferHistory뿐 · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "QuoteChain",
@@ -2359,10 +2359,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "앞뒤 문서 링크 묶음",
+  "generic": "앞뒤 문서 링크 그룹",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 점 목록",
@@ -2416,12 +2416,12 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "확인 창 notes 안(confirm.tsx:158)과 같은 클래스를 가입 취소 · 탈퇴 창이 body에 다시 짬(notes prop을 안 씀). 들여쓰기 방식 둘(ps-5 · pl-5 — 값은 같은 20) · 셈: list-disc를 가진 className(AST)"
+  "notes": "확인 다이얼로그 notes 안(confirm.tsx:158)과 같은 클래스를 가입 취소 · 탈퇴 다이얼로그가 body에 다시 짬(notes prop을 안 씀). 들여쓰기 방식 둘(ps-5 · pl-5 — 값은 같은 20) · 계산: list-disc를 가진 className(AST)"
  },
  {
   "name": "인라인: 카드 상자",
   "ko": "인라인 카드",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "app/(site)/faq/page.tsx:67",
    "app/(site)/my/account/page.tsx:94",
@@ -2504,12 +2504,12 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "HeroUI Card를 쓰는 곳은 DetailSection · (죽은) ItemCard 둘뿐이고 나머지는 이 클래스를 직접 적음. 홈 두 파일은 상수 CARD(home-sections.tsx:25 · notice-fold.tsx:20)와 support의 CARD로 따로 묶음(아래 항목) — 이 셈에 없음. BE:466 「카드 상자 39곳」은 그때 센 법을 확인 못 함 · 셈: border border-border bg-surface를 함께 가진 className 문자열(AST · 상수로 뺀 것 제외)"
+  "notes": "HeroUI Card를 쓰는 곳은 DetailSection · (죽은) ItemCard 둘뿐이고 나머지는 이 클래스를 직접 적음. 홈 두 파일은 상수 CARD(home-sections.tsx:25 · notice-fold.tsx:20)와 support의 CARD로 따로 묶음(아래 항목) — 이 계산에 없음. BE:466 「카드 상자 39곳」은 그때 센 법을 확인 못 함 · 계산: border border-border bg-surface를 함께 가진 className 문자열(AST · 상수로 뺀 것 제외)"
  },
  {
   "name": "인라인: CARD 상수",
   "ko": "카드 상수",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/home-sections.tsx:25",
    "components/home/notice-fold.tsx:20",
@@ -2543,12 +2543,12 @@
    "[메모] 「다 됐어」 — 8차 — 카드 상자 테두리 통일(화면 요청 원문 확인 못 함) (ddd-b2b-order-backend/docs/decisions.md:466)"
   ],
   "zero_use": false,
-  "notes": "같은 이름의 상수가 세 파일에 따로 · 셈: rg 「const CARD」"
+  "notes": "같은 이름의 상수가 세 파일에 따로 · 계산: rg 「const CARD」"
  },
  {
   "name": "인라인: 구역 카드(p 20 · section)",
-  "ko": "인라인 구역 카드",
-  "group": "카드와 판",
+  "ko": "인라인 섹션 카드",
+  "group": "카드와 패널",
   "files": [
    "app/(site)/my/orders/[id]/page.tsx:237",
    "app/(site)/orders/[id]/complete/page.tsx:80",
@@ -2588,12 +2588,12 @@
    "[메모] 「웹 구역 카드가 라이트에서 안 보임」 — 7차 #9 메모(원문 확인 못 함) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:20)"
   ],
   "zero_use": false,
-  "notes": "너비 제한 · 자리 클래스를 더한 변형이 4곳 더(inquiries/[id] 2 · quotes/[id]:209 · orders LastClaim cn) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "너비 제한 · 위치 클래스를 더한 변형이 4곳 더(inquiries/[id] 2 · quotes/[id]:209 · orders LastClaim cn) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 옆 고정 요약 판",
-  "ko": "인라인 요약 판",
-  "group": "카드와 판",
+  "ko": "인라인 요약 패널",
+  "group": "카드와 패널",
   "files": [
    "components/cart/cart-view.tsx:399",
    "components/checkout/checkout-form.tsx:512",
@@ -2622,10 +2622,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "--header-h(sticky-header.tsx가 잼)에 기댐",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "옆에 붙는 요약 + 주요 액션 판",
+  "generic": "옆에 붙는 요약 + 주요 액션 패널",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 합계 표",
@@ -2646,8 +2646,8 @@
    "app/(site)/my/quotes/[id]/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "두 칸 같은 너비 · 줄 사이 8 · 14px · 합계 줄 위 선 pt 8 · 18/700 고정폭",
-  "variants": "카드 안(2) · 카드 자체(2) · 지난 합계 줄(견적)",
+  "sizes": "두 열 같은 너비 · 행 사이 8 · 14px · 합계 행 위 선 pt 8 · 18/700 고정폭",
+  "variants": "카드 안(2) · 카드 자체(2) · 지난 합계 행(견적)",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -2666,11 +2666,11 @@
    "[직접] 「전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」 (ddd-b2b-order-backend/docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "DetailList에서 일부러 뺀 꼴(detail-list.tsx:5) · 셈: <dl> 가운데 text-right tabular-nums 값 + 합계 줄(AST · 4곳)"
+  "notes": "DetailList에서 일부러 뺀 패턴(detail-list.tsx:5) · 계산: <dl> 가운데 text-right tabular-nums 값 + 합계 행(AST · 4곳)"
  },
  {
   "name": "PreviousTotal",
-  "ko": "지난 견적 합계 줄",
+  "ko": "지난 견적 합계 행",
   "group": "글과 값",
   "files": [
    "app/(site)/my/quotes/[id]/page.tsx:266"
@@ -2699,7 +2699,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CurrentPrice",
@@ -2732,12 +2732,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DetailSection",
-  "ko": "상세 구역(보기 → 수정)",
-  "group": "카드와 판",
+  "ko": "상세 섹션(보기 → 수정)",
+  "group": "카드와 패널",
   "files": [
    "components/kit/detail-section.tsx:15"
   ],
@@ -2760,7 +2760,7 @@
    "긴 문자열": "있음"
   },
   "dark": "카드 #1e211a · 선 #32362f",
-  "behavior": "수정을 열면 첫 칸 포커스 · 끝나면 「수정」으로 · 한 번에 한 구역(쓰는 쪽이 locked)",
+  "behavior": "수정을 열면 첫 필드 포커스 · 끝나면 「수정」으로 · 한 번에 한 섹션(쓰는 쪽이 locked)",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -2769,7 +2769,7 @@
    "[메모] 「웹 구역 카드가 라이트에서 안 보임」 — 7차 #9 메모(원문 확인 못 함) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:20)"
   ],
   "zero_use": false,
-  "notes": "저장 · 취소 버튼 · 결과 알림은 쓰는 폼이 가짐(어드민과 다름). secondary sm 버튼은 앱에서 이 한 곳뿐 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "저장 · 취소 버튼 · 결과 얼럿은 쓰는 폼이 가짐(어드민과 다름). secondary sm 버튼은 앱에서 이 한 곳뿐 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DetailValues",
@@ -2804,12 +2804,12 @@
    "[직접] 「텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록.」 (ddd-b2b-order-backend/docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "입력 칸(테두리 포함 약 42)과 같은 자리라고 주석(detail-section.tsx:7)은 40px — 실제 높이 차이는 화면에서 재지 않음 · 어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "입력 칸(테두리 포함 약 42)과 같은 위치라고 주석(detail-section.tsx:7)은 40px — 실제 높이 차이는 화면에서 측정하지 않음 · 어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ItemCard",
   "ko": "카드(제목 링크가 전체)",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/kit/item-card.tsx:15"
   ],
@@ -2818,7 +2818,7 @@
   "screens": [],
   "heroui": "Card + next/link",
   "sizes": "제목 16/600 2줄 · 그림 너비 80/112(가로형) · 사이 6/16",
-  "variants": "layout vertical · horizontal / variant 4 / headingLevel 3 / classNames 8칸",
+  "variants": "layout vertical · horizontal / variant 4 / headingLevel 3 / classNames 슬롯 8개",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -2835,12 +2835,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "ProductCard는 이 컴포넌트가 아니라 따로(링크 구역 방식이 판정으로 다름 — BE:393) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "ProductCard는 이 컴포넌트가 아니라 따로(링크 영역 방식이 판정으로 다름 — BE:393) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductCard",
   "ko": "상품 카드",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/product/product-card.tsx:129"
   ],
@@ -2853,7 +2853,7 @@
   ],
   "heroui": "StatusBadge · next/link",
   "sizes": "p 12 · 사이 12 · --card-radius 8 · 품번 · 규격 12 · 이름 14/500 2줄 · 값 16/700",
-  "variants": "viewer dealer · waiting · guest / action(수량 칸)",
+  "variants": "viewer dealer · waiting · guest / action(수량 필드)",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -2867,19 +2867,19 @@
   "dark": "토큰",
   "behavior": "사진+품목 정보 링크 하나(aria-label 이름) · 가격 · 수량은 링크 밖 · 포커스 링 4px 밖",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "그림 + 정보 링크 구역 + 링크 밖 액션 바 카드",
+  "generic": "그림 + 정보 링크 영역 + 링크 밖 액션 바 카드",
   "rulings": [
    "[직접] 「품목 카드에서 상세품목으로 이동가능한 영역이 좀 넓었으면 좋겠어.」 (ddd-b2b-order-backend/docs/decisions.md:393)",
    "[직접] 「모바일 스크린 하단 경계에 있는 수량 변경 누르면 이동」 (ddd-b2b-order-backend/docs/decisions.md:392)",
    "[직접] 「내가말한건 d3였어.」 — D3 시안 (ddd-b2b-order-web/docs/decisions.md:105)"
   ],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Banners",
   "ko": "배너 밴드",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/home-sections.tsx:57"
   ],
@@ -2910,12 +2910,12 @@
    "[직접] 「포인트 컬러가 버튼 컬러에 맞춰져 있는 만큼」 — CSS 주석에 남은 말 (ddd-b2b-order-web/app/presets.css:41)"
   ],
   "zero_use": false,
-  "notes": "넷째부터 버림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "넷째부터 버림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "MyDeals",
   "ko": "내 거래 칸",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/home-sections.tsx:112"
   ],
@@ -2944,12 +2944,12 @@
   "generic": "수 칸(이름 왼쪽 · 수 오른쪽 링크 타일) · 안내 카드 + 버튼 둘",
   "rulings": [],
   "zero_use": false,
-  "notes": "직접 짠 링크 버튼 3 · 오류는 이 칸만 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "직접 짠 링크 버튼 3 · 오류는 이 칸만 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CategoryTiles",
   "ko": "분류 타일",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/home-sections.tsx:224"
   ],
@@ -2979,12 +2979,12 @@
    "[권고] 「메인 카테고리 이름 한 줄 + 말줄임」 (ddd-b2b-order-backend/docs/decisions.md:392)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 바로가기 타일",
   "ko": "바로가기 타일",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "app/(site)/my/page.tsx:174"
   ],
@@ -3012,12 +3012,12 @@
   "generic": "아이콘 + 이름 링크 타일",
   "rulings": [],
   "zero_use": false,
-  "notes": "1곳(목록 map). MyDeals · CategoryTiles와 같은 hover 규칙 · 셈: 코드 읽기(1곳)"
+  "notes": "1곳(목록 map). MyDeals · CategoryTiles와 같은 hover 규칙 · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "OrderNotice",
   "ko": "주문 안내 밴드",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/home-sections.tsx:332"
   ],
@@ -3045,7 +3045,7 @@
   "generic": "칸 셋 안내 밴드",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductRow",
@@ -3060,7 +3060,7 @@
    "app/(site)/page.tsx"
   ],
   "heroui": "ProductCard",
-  "sizes": "2 · 3 · 5칸 · 사이 12",
+  "sizes": "2 · 3 · 5열 · 사이 12",
   "variants": "없음",
   "states": {
    "빈": "있음",
@@ -3075,14 +3075,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "구역 머리 + 카드 그리드(너비마다 개수)",
+  "generic": "섹션 헤더 + 카드 그리드(너비마다 개수)",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SectionHead",
-  "ko": "구역 머리",
+  "ko": "섹션 헤더",
   "group": "글과 값",
   "files": [
    "components/home/home-sections.tsx:27"
@@ -3113,12 +3113,12 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "홈 안 함수. 다른 화면은 h2 + TextLink를 인라인으로(my/page:119 · support:89,152 · checkout-form:332) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "홈 안 함수. 다른 화면은 h2 + TextLink를 인라인으로(my/page:119 · support:89,152 · checkout-form:332) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NoticeFold",
   "ko": "공지 접기",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/home/notice-fold.tsx:29"
   ],
@@ -3148,12 +3148,12 @@
    "[직접] 「접되 최신 공지하나를 보여주는거로 하자.」 (ddd-b2b-order-backend/docs/decisions.md:416)"
   ],
   "zero_use": false,
-  "notes": "HeroUI Disclosure를 쓰는 유일한 곳 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "HeroUI Disclosure를 쓰는 유일한 곳 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NarrowFold",
-  "ko": "좁은 너비만 접는 칸",
-  "group": "카드와 판",
+  "ko": "좁은 너비만 접는 영역",
+  "group": "카드와 패널",
   "files": [
    "components/kit/narrow-fold.tsx:19"
   ],
@@ -3181,12 +3181,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "쓰는 곳 하나. 요약 글이 길어도 줄임 없음 · 어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "쓰는 곳 하나. 요약 글이 길어도 줄임 없음 · 어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 높이로 접는 칸",
-  "ko": "막대 접기",
-  "group": "카드와 판",
+  "ko": "바 접기",
+  "group": "카드와 패널",
   "files": [
    "components/product/cart-picker.tsx:647"
   ],
@@ -3216,12 +3216,12 @@
    "[메모] 「막대 기본 펼침 · 빠른 애니메이션」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "1곳. 접기 방식이 앱에 넷(Disclosure · details · NarrowFold · 이것) · 셈: 코드 읽기(1곳)"
+  "notes": "1곳. 접기 방식이 앱에 넷(Disclosure · details · NarrowFold · 이것) · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "PaymentBox",
   "ko": "결제 칸",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/orders/payment-box.tsx:17"
   ],
@@ -3251,12 +3251,12 @@
   "generic": "강조 카드(테두리 2px) + 이름-값",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PaymentRecord",
   "ko": "결제 뒤 기록",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "components/orders/payment-box.tsx:117"
   ],
@@ -3284,12 +3284,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "LastClaim",
   "ko": "지난 요청 결과",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "app/(site)/my/orders/[id]/page.tsx:483"
   ],
@@ -3317,7 +3317,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PayFrame",
@@ -3352,7 +3352,7 @@
   "generic": "사이트 템플릿 없는 가운데 화면",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DocumentPage",
@@ -3386,7 +3386,7 @@
   "generic": "글 문서 화면 템플릿",
   "rulings": [],
   "zero_use": false,
-  "notes": "본문 자리만 있음(발주처 글을 받기 전) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "본문 슬롯만 있음(발주처 글을 받기 전) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 상품 정보 표",
@@ -3401,7 +3401,7 @@
    "app/(site)/products/[id]/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "칸 px 16 py 8 14px · 이름 칸 회색(--default) · --card-radius",
+  "sizes": "셀 px 16 py 8 14px · 이름 셀 회색(--default) · --card-radius",
   "variants": "좁은 너비 1열 · sm 2열",
   "states": {
    "빈": "있음",
@@ -3416,16 +3416,16 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "회색 이름 칸 표(명세 표)",
+  "generic": "회색 이름 셀 표(명세 표)",
   "rulings": [
    "[직접] 「전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」 (ddd-b2b-order-backend/docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "1곳. 빈 값은 줄째 뺌 · 셈: 코드 읽기(1곳)"
+  "notes": "1곳. 빈 값은 행째 뺌 · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "인라인: 쪽 안 바로가기",
-  "ko": "쪽 안 바로가기",
+  "ko": "페이지 안 바로가기",
   "group": "이동",
   "files": [
    "app/(site)/products/[id]/page.tsx:244"
@@ -3454,12 +3454,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "1곳 · 셈: 코드 읽기(1곳)"
+  "notes": "1곳 · 계산: 코드 읽기(1곳)"
  },
  {
   "name": "ConfirmDialog",
-  "ko": "확인 창",
-  "group": "창과 시트",
+  "ko": "확인 다이얼로그",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/kit/confirm.tsx:65"
   ],
@@ -3475,7 +3475,7 @@
   ],
   "heroui": "AlertDialog · Button · Spinner",
   "sizes": "sm(max-w-sm) · md · p 24(HeroUI) · radius --card-radius 8 · × 32 --radius · 제목 16/500 · 본문 14 · 버튼 md 40/36",
-  "variants": "icon danger(기본) · warning · accent · 없음 / tone danger(기본) · primary 4곳 / size md 3곳 / 폼 창(onSubmit) 3곳 / notes 1곳 / 바깥 제어 9곳 모두",
+  "variants": "icon danger(기본) · warning · accent · 없음 / tone danger(기본) · primary 4곳 / size md 3곳 / 폼 다이얼로그(onSubmit) 3곳 / notes 1곳 / 바깥 제어 9곳 모두",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -3486,17 +3486,17 @@
    "많음": "없음",
    "긴 문자열": "없음"
   },
-  "dark": "덮개 · 창 --overlay #1e211a",
-  "behavior": "바깥 누르기로 안 닫힘 · 처리 중 × · Esc · 닫기 모두 막음 · 연 자리로 포커스 되돌림 · ClearAnnouncer(react-aria/private) ",
+  "dark": "덮개 · 다이얼로그 --overlay #1e211a",
+  "behavior": "바깥 클릭으로 안 닫힘 · 처리 중 × · Esc · 닫기 모두 막음 · 연 위치로 포커스 되돌림 · ClearAnnouncer(react-aria/private) ",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[권고] 「바깥 누르기로는 닫히지 않음」 — 「모두 권고대로」(BE:449) · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:661)",
-   "[권고] 「모두 권고대로」 — 비교표 묶음 승인 (ddd-b2b-order-backend/docs/decisions.md:449)",
+   "[권고] 「모두 권고대로」 — 비교표 일괄 승인 (ddd-b2b-order-backend/docs/decisions.md:449)",
    "[권고] 「권고대로」 — 판단 다 — 처리 중 버튼은 버튼 안 진행 표시 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "오류 · 거절 자리는 컴포넌트에 없음(쓰는 쪽 body). 컴포넌트 머리 주석은 「여섯」이라 하고 여덟을 나열. 9곳 중 1곳은 죽은 CommandPanel. afterMenusClose(:218) 쓰는 곳 0 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "오류 · 거절 영역은 컴포넌트에 없음(쓰는 쪽 body). 컴포넌트 머리 주석은 「여섯」이라 하고 여덟을 나열. 9곳 중 1곳은 죽은 CommandPanel. afterMenusClose(:218) 쓰는 곳 0 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "afterMenusClose",
@@ -3527,11 +3527,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "refocusAfterDialog",
-  "ko": "창 닫힌 뒤 포커스",
+  "ko": "다이얼로그 닫힌 뒤 포커스",
   "group": "동작 전용",
   "files": [
    "components/kit/confirm.tsx:229"
@@ -3560,17 +3560,17 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "열린 창이 없어질 때까지 60프레임 → opener 또는 #main",
+  "behavior": "열린 다이얼로그가 없어질 때까지 60프레임 → opener 또는 #main",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "컴포넌트 안에서만 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "컴포넌트 안에서만 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "IrreversibleCommand",
   "ko": "되돌릴 수 없는 명령",
-  "group": "창과 시트",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/command/irreversible-command.tsx:49"
   ],
@@ -3601,12 +3601,12 @@
    "[권고] 「바깥 누르기로는 닫히지 않음」 — 「모두 권고대로」(BE:449) · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:661)"
   ],
   "zero_use": false,
-  "notes": "CommandResultProvider 안에서만 동작 · 어느 곳도 넘기지 않는 prop: review, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "CommandResultProvider 안에서만 동작 · 어느 곳도 전달하지 않는 prop: review, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FilterDrawer",
   "ko": "거르기 드로어",
-  "group": "창과 시트",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/kit/filter-drawer.tsx:19"
   ],
@@ -3629,17 +3629,17 @@
    "긴 문자열": "없음"
   },
   "dark": "--overlay",
-  "behavior": "Drawer 포커스 가둠 · Esc · 감춘 쪽은 안 열림(checkVisibility)",
+  "behavior": "Drawer 포커스 가둠 · Esc · 숨긴 쪽은 안 열림(checkVisibility)",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 상태 defaultOpen · 어느 곳도 넘기지 않는 prop: label, placement, className, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 상태 defaultOpen · 어느 곳도 전달하지 않는 prop: label, placement, className, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CartBar · PickBar",
-  "ko": "아래 담기 막대",
-  "group": "창과 시트",
+  "ko": "하단 담기 바",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/product/cart-picker.tsx:137",
    "components/product/cart-picker.tsx:277(CartBar · 파일 안)"
@@ -3650,8 +3650,8 @@
    "app/(site)/layout.tsx(모든 사이트 화면)"
   ],
   "heroui": "Alert · Button · ConfirmDialog",
-  "sizes": "화면 아래 고정 z 30 · py 12 · 목록 max-h 35vh · 줄 px 12 py 8 · 이름 14 말줄임 · 위 그림자 · 바탕 흐림 95%",
-  "variants": "펼침 · 접힘 · 담기 전 확인 · 거절 줄 · 오류",
+  "sizes": "화면 아래 고정 z 30 · py 12 · 목록 max-h 35vh · 항목 px 12 py 8 · 이름 14 말줄임 · 위 그림자 · 바탕 흐림 95%",
+  "variants": "펼침 · 접힘 · 담기 전 확인 · 거절 항목 · 오류",
   "states": {
    "빈": "있음",
    "로딩": "있음",
@@ -3665,23 +3665,23 @@
   "dark": "bg-surface/95 · 그림자는 라이트 · 다크 같은 값(rgb(0 0 0/0.06))",
   "behavior": "--float-h를 문서에 적음(ResizeObserver) · [data-float-avoid] · 포커스 가림 막기 · 사라질 때 포커스 되돌림 · 계정별 localStorage",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "아래 고정 막대 · 펼치는 목록 · 빈자리 채움(cart-bar-space) · 줄 안 오류 · 높이 변수",
+  "generic": "하단 고정 바 · 펼치는 목록 · 빈자리 채움(cart-bar-space) · 항목 안 오류 · 높이 변수",
   "rulings": [
-   "[권고] 「권고대로 진행」 — 카드마다 수량 칸 + 아래 고정 막대 (ddd-b2b-order-web/docs/decisions.md:227)",
+   "[권고] 「권고대로 진행」 — 카드마다 수량 필드 + 하단 고정 바 (ddd-b2b-order-web/docs/decisions.md:227)",
    "[메모] 「막대 기본 펼침 · 빠른 애니메이션」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)",
    "[권고] 「막대 헤더 행 오른쪽 끝 「전체 비우기」(테두리 · 배경 없는 회색 글자 · hover 빨간 글자)」 (ddd-b2b-order-backend/docs/decisions.md:391)",
    "[권고] 「막대 품목 이름 한 줄 + 말줄임」 (ddd-b2b-order-backend/docs/decisions.md:392)",
    "[메모] 「담기 전에는 구매 불가 · 수량 안내가 없음」 — 7차 #2 메모(원문 확인 못 함) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:13)",
-   "[권고] 「권고대로」 — 담기 막대 금액 · 합계(판정-모음 BE:441) (ddd-b2b-order-backend/docs/decisions.md:434)",
+   "[권고] 「권고대로」 — 담기 바 금액 · 합계(판정-모음 BE:441) (ddd-b2b-order-backend/docs/decisions.md:434)",
    "[메모] 「담기가 거절한 줄에 「빼기」 · 견적함 담기도 걸린 줄을 표시」 — 6차 #23 메모 · 인용은 기록 글 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:28)"
   ],
   "zero_use": false,
-  "notes": "보이는 곳은 홈 · 목록 · 상세뿐(SHOWN). 로딩 = 버튼 처리 중 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "보이는 곳은 홈 · 목록 · 상세뿐(SHOWN). 로딩 = 버튼 처리 중 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "LeaveGuard",
-  "ko": "이탈 확인 창",
-  "group": "창과 시트",
+  "ko": "이탈 확인 다이얼로그",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/kit/leave-guard.tsx:173"
   ],
@@ -3711,7 +3711,7 @@
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)"
   ],
   "zero_use": false,
-  "notes": "전역 상태라 사본이 둘이면 깨짐(실물확인-웹 5절) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "전역 상태라 사본이 둘이면 깨짐(실물확인-웹 5절) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useLeaveGuard",
@@ -3743,19 +3743,19 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "폼 ref + 칸 이름 배열 · beforeunload · clear · release · done",
+  "behavior": "폼 ref + 필드 이름 배열 · beforeunload · clear · release · done",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ClaimButton",
-  "ko": "취소 · 반품 요청 창",
-  "group": "창과 시트",
+  "ko": "취소 · 반품 요청 다이얼로그",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/orders/order-actions.tsx:96"
   ],
@@ -3765,7 +3765,7 @@
    "app/(site)/my/orders/[id]/page.tsx"
   ],
   "heroui": "ConfirmDialog(폼) · TextArea · BankField",
-  "sizes": "md · 칸 사이 16",
+  "sizes": "md · 필드 사이 16",
   "variants": "취소 · 반품 · 환불 계좌 있음",
   "states": {
    "빈": "해당 없음",
@@ -3778,20 +3778,20 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "끊기면 창을 닫지 않고 같은 키로",
+  "behavior": "끊기면 다이얼로그를 닫지 않고 같은 키로",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 창(사유 + 칸 + 창 안 실패 글)",
+  "generic": "폼 다이얼로그(사유 + 필드 + 다이얼로그 안 실패 글)",
   "rulings": [
    "[권고] 「바깥 누르기로는 닫히지 않음」 — 「모두 권고대로」(BE:449) · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:661)",
    "[권고] 「권고대로」 — ⑭ 은행은 목록 + 「기타(직접 입력)」 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "RefundAccountButton",
-  "ko": "환불 계좌 변경 창",
-  "group": "창과 시트",
+  "ko": "환불 계좌 변경 다이얼로그",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/orders/order-actions.tsx:370"
   ],
@@ -3816,18 +3816,18 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 창 + 비밀번호 다시 확인",
+  "generic": "폼 다이얼로그 + 비밀번호 다시 확인",
   "rulings": [
    "[권고] 「바깥 누르기로는 닫히지 않음」 — 「모두 권고대로」(BE:449) · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:661)",
    "[권고] 「권고대로」 — ⑭ 은행은 목록 + 「기타(직접 입력)」 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "RequoteQuote",
-  "ko": "같은 품목 다시 요청 창",
-  "group": "창과 시트",
+  "ko": "같은 품목 다시 요청 다이얼로그",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/quotes/requote-quote.tsx:51"
   ],
@@ -3837,8 +3837,8 @@
    "app/(site)/my/quotes/[id]/page.tsx"
   ],
   "heroui": "ConfirmDialog(폼) · NumberField · TextArea",
-  "sizes": "줄 px 12 py 8 · 수량 너비 128",
-  "variants": "줄 상태: 읽는 중 · 없음 · 판매 중지 · 수량 기준 · 모름",
+  "sizes": "항목 px 12 py 8 · 수량 너비 128",
+  "variants": "항목 상태: 읽는 중 · 없음 · 판매 중지 · 수량 기준 · 모름",
   "states": {
    "빈": "있음",
    "로딩": "있음",
@@ -3852,18 +3852,18 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 창 안 리스트 + 줄마다 상태",
+  "generic": "폼 다이얼로그 안 리스트 + 항목마다 상태",
   "rulings": [
    "[메모] 「「같은 품목으로 다시 요청」을 모달로」 — 7차 #4 메모 (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:15)",
    "[직접] 「엔터 눌렀을때 폼 제출 이건 막아야하지 않을까?」 (ddd-b2b-order-web/docs/decisions.md:537)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SignupCancel",
   "ko": "가입 신청 취소",
-  "group": "창과 시트",
+  "group": "다이얼로그와 시트",
   "files": [
    "components/account/signup-cancel.tsx:22"
   ],
@@ -3889,14 +3889,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "구역(제목 + 글 + 버튼 + 결과 자리 + 확인 창)",
+  "generic": "섹션(제목 + 글 + 버튼 + 결과 영역 + 확인 다이얼로그)",
   "rulings": [],
   "zero_use": false,
-  "notes": "본문 점 목록을 notes 대신 body에 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "본문 점 목록을 notes 대신 body에 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Toaster",
-  "ko": "알림 자리",
+  "ko": "알림 영역",
   "group": "알림",
   "files": [
    "components/kit/toaster.tsx:28"
@@ -3907,7 +3907,7 @@
    "app/layout.tsx(루트 · 모든 화면)"
   ],
   "heroui": "Toast(Provider · Toast · Indicator · Content · Title · Description · ActionButton · CloseButton) · Spinner",
-  "sizes": "--card-radius 8(HeroUI 18 → 덮음) · px 16 py 12 · 오른쪽 여백 44 · 제목 14/500 · 막대 3px · × 28 원형(8px 안쪽)",
+  "sizes": "--card-radius 8(HeroUI 18 → 오버라이드) · px 16 py 12 · 오른쪽 여백 44 · 제목 14/500 · 바 3px · × 28 원형(8px 안쪽)",
   "variants": "success · danger · warning · info · isLoading / placement 6(쓰는 값 bottom)",
   "states": {
    "빈": "해당 없음",
@@ -3919,8 +3919,8 @@
    "많음": "해당 없음",
    "긴 문자열": "없음"
   },
-  "dark": "바탕 --surface · 막대 --accent",
-  "behavior": "막대 애니메이션이 시계 · hover · 포커스 · 창 숨음이면 멈춤 · 누른 뒤 포커스 풀기 · /cart · /quote-basket에 들어서면 모두 닫음(:26) · data-page-hidden",
+  "dark": "바탕 --surface · 바 --accent",
+  "behavior": "바 애니메이션이 시계 · hover · 포커스 · 창 숨음이면 멈춤 · 누른 뒤 포커스 풀기 · /cart · /quote-basket에 들어서면 모두 닫음(:26) · data-page-hidden",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -3929,14 +3929,14 @@
    "[직접] 「링크 있는 알림은 5초로」 — 뒤에 3초로 되돌림(WEB:634) (ddd-b2b-order-backend/docs/decisions.md:392)",
    "[직접] 「맞춰서 줄여줘」 — 둥글기를 줄이는 쪽은 세션 해석 → BE:414 「웹에서 올라온 물음 셋은 권고대로.」 (ddd-b2b-order-web/docs/decisions.md:635)",
    "[권고] 「4 오류 알림(`notify.danger`) 기본 = 닫을 때까지 남음」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:662)",
-   "[권고] 「모두 권고대로」 — 비교표 묶음 승인 (ddd-b2b-order-backend/docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 비교표 일괄 승인 (ddd-b2b-order-backend/docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "CSS는 층 밖(globals.css:354-441). 주석 :6이 금지된 toast 직접 호출을 안내. 많음: HeroUI 큐 겹침 기본값(앱이 정한 것 없음) · 어느 곳도 넘기지 않는 prop: placement · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "CSS는 레이어 밖(globals.css:354-441). 주석 :6이 금지된 toast 직접 호출을 안내. 많음: HeroUI 큐 겹침 기본값(앱이 정한 것 없음) · 어느 곳도 전달하지 않는 prop: placement · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "notify",
-  "ko": "알림 띄우기",
+  "ko": "토스트 띄우기",
   "group": "동작 전용",
   "files": [
    "components/kit/notify.ts:51"
@@ -3980,11 +3980,11 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "success 10 · danger 4 · warning 0 · info 0 · close 0(부르는 줄). 셈은 notify.x 속성 접근(P) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)(P = 값 · 속성 참조 포함)"
+  "notes": "success 10 · danger 4 · warning 0 · info 0 · close 0(호출하는 줄). 계산은 notify.x 속성 접근(P) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)(P = 값 · 속성 참조 포함)"
  },
  {
   "name": "ToastLink",
-  "ko": "알림 안 링크",
+  "ko": "토스트 안 링크",
   "group": "알림",
   "files": [
    "components/kit/toast-link.tsx:5"
@@ -4005,7 +4005,7 @@
    "app/not-found.tsx"
   ],
   "heroui": "next/link",
-  "sizes": "min-h 44 · 14px(알림 글 따름)/600 · 화살표 글자",
+  "sizes": "min-h 44 · 14px(토스트 글 따름)/600 · 화살표 글자",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -4018,7 +4018,7 @@
    "긴 문자열": "없음"
   },
   "dark": "없음(토큰이 바뀔 뿐)",
-  "behavior": "누르면 알림 닫힘(Toaster)",
+  "behavior": "누르면 토스트 닫힘(Toaster)",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -4026,7 +4026,7 @@
    "[메모] 「글 「견적함으로 이동」 · 버튼 오른쪽 같은 줄 · 웹에 글 링크 공용 컴포넌트 `TextLink`(토스트 링크 크기 — 14px」 — 6차 #3 메모(사용자 원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:13)"
   ],
   "zero_use": false,
-  "notes": "notify가 createElement로 그림 — JSX 0, createElement 1 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)(JCR = 값 · 속성 참조 포함)"
+  "notes": "notify가 createElement로 그림 — JSX 0, createElement 1 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)(JCR = 값 · 속성 참조 포함)"
  },
  {
   "name": "notifySessionLost · isSessionLost",
@@ -4061,11 +4061,11 @@
   "generic": "할 일 링크가 있는 닫히지 않는 알림",
   "rulings": [],
   "zero_use": false,
-  "notes": "isSessionLost 4곳/3파일. 손잡이 loginHref는 my/guard에 기댐 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "isSessionLost 4곳/3파일. 손잡이 loginHref는 my/guard에 기댐 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CommandResultProvider",
-  "ko": "결과 알림 값",
+  "ko": "결과 얼럿 값",
   "group": "동작 전용",
   "files": [
    "components/command/command-result.tsx:29"
@@ -4096,11 +4096,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: initial · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: initial · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CommandResultSlot",
-  "ko": "결과 알림 자리",
+  "ko": "결과 얼럿 영역",
   "group": "알림",
   "files": [
    "components/command/command-result.tsx:56"
@@ -4113,7 +4113,7 @@
    "app/(site)/my/quotes/[id]/page.tsx"
   ],
   "heroui": "Alert",
-  "sizes": "radius 자리 rounded-2xl(12) · Alert 자체 18",
+  "sizes": "radius 영역 rounded-2xl(12) · Alert 자체 18",
   "variants": "성공 · 오류 · 덧붙임 링크",
   "states": {
    "빈": "있음",
@@ -4131,11 +4131,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "빈 자리는 empty:absolute. 바깥 radius(12)와 Alert(18 = min(32, radius-3xl))가 다름 · 어느 곳도 넘기지 않는 prop: className, alertClassName · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "빈 영역은 empty:absolute. 바깥 radius(12)와 Alert(18 = min(32, radius-3xl))가 다름 · 어느 곳도 전달하지 않는 prop: className, alertClassName · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useCommandResult",
-  "ko": "결과 알림 훅",
+  "ko": "결과 얼럿 훅",
   "group": "동작 전용",
   "files": [
    "components/command/command-result.tsx:51"
@@ -4166,11 +4166,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Alert(HeroUI 그대로)",
-  "ko": "알림 칸",
+  "ko": "얼럿 상자",
   "group": "알림",
   "files": [
    "app/(site)/my/inquiries/[id]/page.tsx:65",
@@ -4274,18 +4274,18 @@
    "긴 문자열": "없음"
   },
   "dark": "바탕 --surface · 글 *-soft-foreground 토큰",
-  "behavior": "없음(aria-live 자리는 쓰는 쪽)",
+  "behavior": "없음(aria-live 영역은 쓰는 쪽)",
   "domain": "일반",
   "generic": "",
   "rulings": [
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "감싼 컴포넌트 없이 30파일 49곳에서 Indicator + Content + Title + Description을 다시 적음. radius 18px는 앱이 덮지 않음 — 버튼 6 · 카드 8 · 알림(토스트) 8과 다르고 앞선 조사에 없음 · 셈: AST의 <Alert>(컴포넌트 안 정의 자리 포함)"
+  "notes": "감싼 컴포넌트 없이 30파일 49곳에서 Indicator + Content + Title + Description을 다시 적음. radius 18px는 앱이 오버라이드하지 않음 — 버튼 6 · 카드 8 · 알림(토스트) 8과 다르고 앞선 조사에 없음 · 계산: AST의 <Alert>(컴포넌트 안 정의 위치 포함)"
  },
  {
   "name": "인라인: 결과 알림 자리",
-  "ko": "인라인 결과 자리",
+  "ko": "인라인 결과 영역",
   "group": "알림",
   "files": [
    "components/account/auth-forms.tsx:85",
@@ -4355,11 +4355,11 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "같은 짜임이 15파일 16곳에서 되풀이. FormAlert · ResultAlert · FormNotice는 그 사본 셋(파일마다 하나) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "같은 짜임이 15파일 16곳에서 되풀이. FormAlert · ResultAlert · FormNotice는 그 사본 셋(파일마다 하나) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "FormAlert",
-  "ko": "폼 위 알림(로그인)",
+  "ko": "폼 위 얼럿(로그인)",
   "group": "알림",
   "files": [
    "components/account/auth-forms.tsx:75"
@@ -4391,11 +4391,11 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "파일 안 함수 · 어느 곳도 넘기지 않는 prop: status · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수 · 어느 곳도 전달하지 않는 prop: status · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ResultAlert",
-  "ko": "폼 위 알림(설정)",
+  "ko": "폼 위 얼럿(설정)",
   "group": "알림",
   "files": [
    "components/account/settings-forms.tsx:60"
@@ -4440,11 +4440,11 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "파일 안 함수. 성공은 토스트로 옮겨 실패만 쓰임(useSave) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수. 성공은 토스트로 옮겨 실패만 쓰임(useSave) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "FormNotice",
-  "ko": "폼 위 알림(가입)",
+  "ko": "폼 위 얼럿(가입)",
   "group": "알림",
   "files": [
    "components/account/signup-form.tsx:179"
@@ -4475,11 +4475,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "파일 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "OutcomeAlert(주문서)",
-  "ko": "주문 거절 알림",
+  "ko": "주문 거절 얼럿",
   "group": "알림",
   "files": [
    "components/checkout/checkout-form.tsx:770"
@@ -4508,11 +4508,11 @@
   "generic": "거절 이유 + 걸린 이름들 + 다음 할 일 링크",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "OutcomeAlert(명령 패널)",
-  "ko": "명령 결과 알림",
+  "ko": "명령 결과 얼럿",
   "group": "알림",
   "files": [
    "components/command/command-panel.tsx:434"
@@ -4539,7 +4539,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "죽은 CommandPanel 안에서만 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "죽은 CommandPanel 안에서만 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "GuestNotice",
@@ -4570,7 +4570,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "죽은 SaveToggle 안에서만(1곳) — 앞선 조사의 쓰는 화면 0 목록에 이름이 없음 · 어느 곳도 넘기지 않는 prop: loginLabel, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "죽은 SaveToggle 안에서만(1곳) — 앞선 조사의 쓰는 화면 0 목록에 이름이 없음 · 어느 곳도 전달하지 않는 prop: loginLabel, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "LoginNext",
@@ -4603,7 +4603,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "TakenError",
@@ -4633,12 +4633,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 밑 오류 + 링크",
+  "generic": "필드 밑 오류 + 링크",
   "rulings": [
    "[직접] 「문구만 이미 가입된 사업자번호등록번호입니다로. 바꾸고 나머지는 권고대로 진행」 (ddd-b2b-order-backend/docs/decisions.md:351)"
   ],
   "zero_use": false,
-  "notes": "TextLink를 쓰지 않고 링크 클래스를 직접(빨간 글자색을 물려받음) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "TextLink를 쓰지 않고 링크 클래스를 직접(빨간 글자색을 물려받음) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DemoLogin",
@@ -4671,7 +4671,7 @@
   "generic": "값을 보여 주고 폼을 채우는 안내",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DemoSignup",
@@ -4704,7 +4704,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DemoLocked",
@@ -4738,7 +4738,7 @@
   "generic": "막힘 안내",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "StatusNote",
@@ -4770,11 +4770,11 @@
   "domain": "도메인(안에 일반 있음)",
   "generic": "상태 안내 + 액션 바(버튼 + 글 링크 같은 줄)",
   "rulings": [
-   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 꼴(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)",
+   "[직접] 「문의하기 버튼이 포인트컬러로 되어있어서 클릭할 수 있는 링크라는걸 뒤늦게 알았어.」 — 액션은 버튼 스타일(outline은 세션) (ddd-b2b-order-web/docs/decisions.md:343)",
    "[메모] 「글 「견적함으로 이동」 · 버튼 오른쪽 같은 줄 · 웹에 글 링크 공용 컴포넌트 `TextLink`(토스트 링크 크기 — 14px」 — 6차 #3 메모(사용자 원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:13)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ReturnNote",
@@ -4807,11 +4807,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Notice(장바구니 줄)",
-  "ko": "장바구니 줄 알림",
+  "ko": "장바구니 항목 얼럿",
   "group": "알림",
   "files": [
    "components/cart/cart-view.tsx:526"
@@ -4837,14 +4837,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "줄 안 알림 글(주의 · 위험)",
+  "generic": "항목 안 얼럿 글(주의 · 위험)",
   "rulings": [],
   "zero_use": false,
-  "notes": "파일 안 함수. 색만으로 가름 + 글 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수. 색만으로 가름 + 글 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "BasketNotice",
-  "ko": "견적함 줄 알림",
+  "ko": "견적함 항목 얼럿",
   "group": "알림",
   "files": [
    "components/quotes/basket-view.tsx:388"
@@ -4870,10 +4870,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "줄 안 알림 글",
+  "generic": "항목 안 얼럿 글",
   "rulings": [],
   "zero_use": false,
-  "notes": "Notice의 사본(셋) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "Notice의 사본(셋) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PriceNotice",
@@ -4908,7 +4908,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "TextLink",
@@ -4957,7 +4957,7 @@
   ],
   "heroui": "next/link",
   "sizes": "14px · 600 · --link · 밑줄 offset 4",
-  "variants": "className(자리만)",
+  "variants": "className(위치만)",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -4976,7 +4976,7 @@
    "[메모] 「글 「견적함으로 이동」 · 버튼 오른쪽 같은 줄 · 웹에 글 링크 공용 컴포넌트 `TextLink`(토스트 링크 크기 — 14px」 — 6차 #3 메모(사용자 원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:13)"
   ],
   "zero_use": false,
-  "notes": "textLinkClass 10곳/7파일 · textLinkColor 2곳/2파일. 이 컴포넌트를 거치지 않는 글 링크: my/page.tsx:185(회색 밑줄) · signup-form TakenError · 줄 전체 링크들 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "textLinkClass 10곳/7파일 · textLinkColor 2곳/2파일. 이 컴포넌트를 거치지 않는 글 링크: my/page.tsx:185(회색 밑줄) · signup-form TakenError · 줄 전체 링크들 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 새 창 글 링크",
@@ -5012,7 +5012,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "데모 밴드 링크(demo-bar.tsx:65)는 다른 모양 — 같은 ExternalLink 아이콘 · 셈: target=_blank인 <a>(AST 묶음 inline-flex items-center gap-1 + textLinkClass) 3곳"
+  "notes": "데모 밴드 링크(demo-bar.tsx:65)는 다른 모양 — 같은 ExternalLink 아이콘 · 계산: target=_blank인 <a>(AST 클래스 목록 inline-flex items-center gap-1 + textLinkClass) 3곳"
  },
  {
   "name": "PageCrumbs",
@@ -5065,7 +5065,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "상품 목록 · 홈 · 로그인 등은 두지 않음(21화면) · 어느 곳도 넘기지 않는 prop: label, className, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "상품 목록 · 홈 · 로그인 등은 두지 않음(21화면) · 어느 곳도 전달하지 않는 prop: label, className, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ActiveFilters",
@@ -5098,7 +5098,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "쓰는 쪽이 한 줄 가로 스크롤로 바꿔 CLS를 막음(products/page.tsx:336) · 어느 곳도 넘기지 않는 prop: label, clearLabel · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "쓰는 쪽이 한 줄 가로 스크롤로 바꿔 CLS를 막음(products/page.tsx:336) · 어느 곳도 전달하지 않는 prop: label, clearLabel · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NavLinks",
@@ -5135,7 +5135,7 @@
    "[직접] 「가장 중요한 기능이 견적서랑 장바구니일텐데 반절짜리 해상도에서 안보이는건 좀 그렇다.」 (ddd-b2b-order-web/docs/decisions.md:310)"
   ],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: label, withIcons, className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: label, withIcons, className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "MobileNav",
@@ -5151,7 +5151,7 @@
    "app/not-found.tsx"
   ],
   "heroui": "Drawer · Button ghost 아이콘 · useOverlayState",
-  "sizes": "여는 버튼 40/36 · 줄 min-h 48 16/500 · px 8 바깥 -8",
+  "sizes": "여는 버튼 40/36 · 항목 min-h 48 16/500 · px 8 바깥 -8",
   "variants": "breakpoint · placement · themeRow",
   "states": {
    "빈": "해당 없음",
@@ -5173,7 +5173,7 @@
    "[직접] 「사이드바의 어두운 화면으로 바꾸기가 불필요하게 크다는 생각이 들어. 좌우 패딩도 없고.」 (ddd-b2b-order-web/docs/decisions.md:306)"
   ],
   "zero_use": false,
-  "notes": "drawerRowClass 3곳/2파일 · 어느 곳도 넘기지 않는 prop: label, defaultOpen, classNames · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "drawerRowClass 3곳/2파일 · 어느 곳도 전달하지 않는 prop: label, defaultOpen, classNames · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NavIcon",
@@ -5204,7 +5204,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "NavLinks withIcons 안에서만 — 켠 곳 0이라 화면에 그려지지 않음. 앞선 조사의 쓰는 화면 0 목록에 없음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "NavLinks withIcons 안에서만 — 켠 곳 0이라 화면에 그려지지 않음. 앞선 조사의 쓰는 화면 0 목록에 없음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "WithCurrent",
@@ -5238,7 +5238,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "AccountMenu",
@@ -5269,7 +5269,7 @@
   "dark": "--overlay",
   "behavior": "react-aria 메뉴(화살표 · Esc) · 링크 + 동작 · 승인 전이면 열 때 refresh",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "아이콘 여는 드롭다운 메뉴(제목 · 구역 · 링크 · 동작)",
+  "generic": "아이콘 여는 드롭다운 메뉴(제목 · 섹션 · 링크 · 동작)",
   "rulings": [
    "[직접] 「로그아웃하려면 반드시 마이페이지로 가야하는건 불필요하지 않나?」 (ddd-b2b-order-web/docs/decisions.md:307)",
    "[직접] 「마이페이지는 아이콘 눌렀을때 나오는 드랍다운 메뉴에 있어야할거같다」 (ddd-b2b-order-web/docs/decisions.md:559)",
@@ -5277,7 +5277,7 @@
    "[직접] 「네 귀퉁이만 잘려서 어색해. 테두리를 없애거나 네 귀퉁이도 보이게 해줘.」 (ddd-b2b-order-web/docs/decisions.md:329)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ActionLink",
@@ -5313,7 +5313,7 @@
    "[직접] 「가장 중요한 기능이 견적서랑 장바구니일텐데 반절짜리 해상도에서 안보이는건 좀 그렇다.」 (ddd-b2b-order-web/docs/decisions.md:310)"
   ],
   "zero_use": false,
-  "notes": "큰 수(세 자리) 줄임 없음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "큰 수(세 자리) 줄임 없음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 수 배지",
@@ -5349,7 +5349,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "2곳 · 크기가 다름(3곳 미만이지만 같은 일) · 셈: 코드 읽기(수를 담은 필 2곳)"
+  "notes": "2곳 · 크기가 다름(3곳 미만이지만 같은 일) · 계산: 코드 읽기(수를 담은 필 2곳)"
  },
  {
   "name": "BoxLogo",
@@ -5385,7 +5385,7 @@
    "[직접] 「대런패키징 앞에 로고가 테어링이 나타나는거 같아.」 (ddd-b2b-order-web/docs/decisions.md:734)"
   ],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "GreenBandHeader",
@@ -5422,10 +5422,10 @@
    "[직접] 「포인트 컬러가 버튼 컬러에 맞춰져 있는 만큼」 — CSS 주석에 남은 말 (ddd-b2b-order-web/app/presets.css:41)",
    "[직접] 「헤더 위에 별도의 줄이 필요한가?」 (ddd-b2b-order-web/docs/decisions.md:304)",
    "[직접] 「전체 분류라는 버튼이 의미가 있나? 전체 상품도, 전체 분류도 동일한 페이지로 이동해.」 (ddd-b2b-order-web/docs/decisions.md:305)",
-   "[메모] 「웹 헤더 검색창」 — 6차 #6 메모 — 헤더 검색 칸 뺌 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:15)"
+   "[메모] 「웹 헤더 검색창」 — 6차 #6 메모 — 헤더 검색 필드 뺌 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:15)"
   ],
   "zero_use": false,
-  "notes": "site.utility · site.browse 값이 lib/site.ts에 없어 보조 줄 · 전체 분류 버튼 갈래는 그려지지 않음(판정으로 뺀 것의 코드가 남음). ShellSite의 search · cta · account.initial도 이 헤더가 그리지 않음 · 셈: variants.tsx의 이름 → 컴포넌트 표(HEADERS · FOOTERS)가 값으로 부름 1 — JSX 태그는 0(createElement)"
+  "notes": "site.utility · site.browse 값이 lib/site.ts에 없어 보조 줄 · 전체 분류 버튼 분기는 그려지지 않음(판정으로 뺀 것의 코드가 남음). ShellSite의 search · cta · account.initial도 이 헤더가 그리지 않음 · 계산: variants.tsx의 이름 → 컴포넌트 표(HEADERS · FOOTERS)가 값으로 호출 1 — JSX 태그는 0(createElement)"
  },
  {
   "name": "GreenBandFooter",
@@ -5459,7 +5459,7 @@
   "generic": "로고 + 사업자 정보 + 링크 푸터",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: variants.tsx의 이름 → 컴포넌트 표(HEADERS · FOOTERS)가 값으로 부름 1 — JSX 태그는 0(createElement)"
+  "notes": "계산: variants.tsx의 이름 → 컴포넌트 표(HEADERS · FOOTERS)가 값으로 호출 1 — JSX 태그는 0(createElement)"
  },
  {
   "name": "PresetShell",
@@ -5493,7 +5493,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "프리셋은 d-b3 하나 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "프리셋은 d-b3 하나 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "StickyHeader",
@@ -5530,11 +5530,11 @@
    "[확인 못 함] 「사용자 판정 2026-10-20(헤더 시안 3」 — CSS 주석뿐 (ddd-b2b-order-web/app/globals.css:277)"
   ],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Container",
-  "ko": "쪽 너비",
+  "ko": "페이지 너비",
   "group": "배치",
   "files": [
    "components/site/container.tsx:6"
@@ -5596,11 +5596,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 쪽 본문 묶음",
-  "ko": "인라인 쪽 본문",
+  "ko": "인라인 페이지 본문",
   "group": "배치",
   "files": [
    "app/(site)/cart/page.tsx:68",
@@ -5678,11 +5678,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "쪽마다 같은 className — 쪽 템플릿 컴포넌트가 없음(어드민 PageHead 짝 없음) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "페이지마다 같은 className — 페이지 템플릿 컴포넌트가 없음(어드민 PageHead 짝 없음) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 쪽 제목 h1",
-  "ko": "인라인 쪽 제목",
+  "ko": "인라인 페이지 제목",
   "group": "글과 값",
   "files": [
    "app/(site)/cart/page.tsx:69",
@@ -5766,11 +5766,11 @@
    "[권고] 「글꼴은 Pretendard 하나」 — 사용자 미확인 표시 (ddd-b2b-order-web/docs/decisions.md:29)"
   ],
   "zero_use": false,
-  "notes": "h1 전체 36곳/35파일(검토 화면 · global-error 포함) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "h1 전체 36곳/35파일(검토 화면 · global-error 포함) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 구역 제목 h2",
-  "ko": "인라인 구역 제목",
+  "ko": "인라인 섹션 제목",
   "group": "글과 값",
   "files": [
    "app/(review)/review/page.tsx:718",
@@ -5834,7 +5834,7 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "구역 제목 크기가 셋(18 · 16 · 18/20) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "섹션 제목 크기가 셋(18 · 16 · 18/20) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 보조 글",
@@ -5944,11 +5944,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "p만 셈(span · h2 · dt 제외) · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "p만 계산(span · h2 · dt 제외) · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "인라인: 두 칸 화면(본문 + 옆 판)",
-  "ko": "인라인 두 칸",
+  "ko": "인라인 두 열",
   "group": "배치",
   "files": [
    "app/(site)/orders/[id]/complete/page.tsx:75",
@@ -5983,7 +5983,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "장바구니 · 주문 완료(320) · 주문서 · 견적함(352). 상품 목록은 [13rem 1fr]로 따로 · 셈: 같은 낱말을 가진 className(AST)"
+  "notes": "장바구니 · 주문 완료(320) · 주문서 · 견적함(352). 상품 목록은 [13rem 1fr]로 따로 · 계산: 같은 낱말을 가진 className(AST)"
  },
  {
   "name": "인라인: 상품 카드 그리드",
@@ -6017,7 +6017,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "없음",
-  "sizes": "2칸 → md 3 → xl 4(목록) · md 4(함께) · md 3 lg 5(홈 · 로딩) · 사이 12",
+  "sizes": "2열 → md 3 → xl 4(목록) · md 4(함께) · md 3 lg 5(홈 · 로딩) · 사이 12",
   "variants": "셋 다 다름",
   "states": {
    "빈": "해당 없음",
@@ -6035,7 +6035,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "칸 수가 화면마다 다름 · 셈: grid-cols-2 gap-3인 <ul> · 로딩 그리드(코드 읽기)"
+  "notes": "열 수가 화면마다 다름 · 계산: grid-cols-2 gap-3인 <ul> · 로딩 그리드(코드 읽기)"
  },
  {
   "name": "인라인: 좁은 폼 화면",
@@ -6070,7 +6070,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "2곳(PayFrame도 448이지만 따로) · 셈: 같은 className(AST) 2곳"
+  "notes": "2곳(PayFrame도 448이지만 따로) · 계산: 같은 className(AST) 2곳"
  },
  {
   "name": "인라인: 폼 칸 묶음",
@@ -6100,7 +6100,7 @@
   ],
   "heroui": "없음",
   "sizes": "max-w 576 · 사이 16",
-  "variants": "칸 하나만 max-w-xl로 준 곳이 따로",
+  "variants": "필드 하나만 max-w-xl로 준 곳이 따로",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -6116,11 +6116,11 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 칸은 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)",
-   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 손 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)"
+   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 필드는 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)",
+   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 수동 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)"
   ],
   "zero_use": false,
-  "notes": "셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "BackToTop",
@@ -6149,12 +6149,12 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "바탕 --surface",
-  "behavior": ".toast · [data-float-avoid] 위로 비킴 · --btt-reach · 포커스 #main · 열린 창이면 감춤(globals.css:299)",
+  "behavior": ".toast · [data-float-avoid] 위로 비킴 · --btt-reach · 포커스 #main · 열린 다이얼로그면 숨김(globals.css:299)",
   "domain": "일반",
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NavProgress",
@@ -6190,7 +6190,7 @@
    "[메모] 「뒤로 가기 때 로딩 막대가 오래 돔」 (ddd-b2b-order-backend/docs/decisions.md:383)"
   ],
   "zero_use": false,
-  "notes": "router.push · 거르기(replace)는 잡지 않음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "router.push · 거르기(replace)는 잡지 않음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "BackForwardRefresh",
@@ -6223,7 +6223,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SignupStatusRefresh",
@@ -6258,7 +6258,7 @@
    "[직접] 「새로고침 하지 않는 한 메뉴가 여전히 가입상태 메뉴만 나오더라」 (ddd-b2b-order-web/docs/decisions.md:559)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "AriaRouter",
@@ -6291,7 +6291,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DemoBar",
@@ -6328,7 +6328,7 @@
    "[직접] 「한쪽은 4분남음, 한쪽은 04분 남음이야. 04분 남음으로 형식 통일해줘」 (ddd-b2b-order-web/docs/decisions.md:733)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "StatusBadge",
@@ -6376,10 +6376,10 @@
   "rulings": [
    "[권고] 「6 상태 배지 = `StatusBadge`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:663)",
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」 (ddd-b2b-order-web/docs/decisions.md:327)",
-   "[권고] 「모두 권고대로」 — 비교표 묶음 승인 (ddd-b2b-order-backend/docs/decisions.md:449)"
+   "[권고] 「모두 권고대로」 — 비교표 일괄 승인 (ddd-b2b-order-backend/docs/decisions.md:449)"
   ],
   "zero_use": false,
-  "notes": "대응표 components/order/status-tones.ts(주문 · 결제 · 견적 · 문의 · 재고 · 계정 · 표시). 글이 길면 한 줄이라 칸을 밀 수 있음(잘라 주지 않음) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "대응표 components/order/status-tones.ts(주문 · 결제 · 견적 · 문의 · 재고 · 계정 · 표시). 글이 길면 한 줄이라 셀을 밀 수 있음(잘라 주지 않음) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "status-tones 대응표",
@@ -6428,7 +6428,7 @@
    "[권고] 「6 상태 배지 = `StatusBadge`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:663)"
   ],
   "zero_use": false,
-  "notes": "ORDER · PAYMENT · QUOTE · INQUIRY · STOCK · ACCOUNT · MARK · 셈: *_TONES 상수를 읽는 자리(AST 속성 · 값 참조)"
+  "notes": "ORDER · PAYMENT · QUOTE · INQUIRY · STOCK · ACCOUNT · MARK · 계산: *_TONES 상수를 읽는 위치(AST 속성 · 값 참조)"
  },
  {
   "name": "인라인: 반품 불가 글 표시",
@@ -6469,7 +6469,7 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "같은 뜻(반품 불가)이 상세 · 주문 상세에서는 StatusBadge, 카드 · 장바구니 · 주문서에서는 글 · 셈: className 문자열을 AST로 모아 낱말 묶음이 같은 자리(app · components, 검토 화면 포함)"
+  "notes": "같은 뜻(반품 불가)이 상세 · 주문 상세에서는 StatusBadge, 카드 · 장바구니 · 주문서에서는 글 · 계산: className 문자열을 AST로 모아 낱말 묶음이 같은 위치(app · components, 검토 화면 포함)"
  },
  {
   "name": "EmptyBlock",
@@ -6527,7 +6527,7 @@
    "[권고] 「12 빈 상태 `EmptyBlock`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:668)"
   ],
   "zero_use": false,
-  "notes": "손님 · 승인 전 · 정지 안내(권한 없음)도 이것으로 그림 — 빈 상태와 모양이 같음 · 어느 곳도 넘기지 않는 prop: icon, className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "손님 · 승인 전 · 정지 안내(권한 없음)도 이것으로 그림 — 빈 상태와 모양이 같음 · 어느 곳도 전달하지 않는 prop: icon, className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ErrorBlock",
@@ -6581,7 +6581,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "고객센터는 같은 일을 <p role=alert> 글 두 줄로(support:119,159) · 어느 곳도 넘기지 않는 prop: className · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "고객센터는 같은 일을 <p role=alert> 글 두 줄로(support:119,159) · 어느 곳도 전달하지 않는 prop: className · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "LoadingCards",
@@ -6612,7 +6612,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "Skeleton",
-  "sizes": "칸 p 12 · 정사각 그림 · 2 → md 3 → lg 5",
+  "sizes": "셀 p 12 · 정사각 그림 · 2 → md 3 → lg 5",
   "variants": "count · className 1곳",
   "states": {
    "빈": "해당 없음",
@@ -6630,7 +6630,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "표 · 상세 · 폼 화면도 모두 카드 그리드 뼈대 하나를 씀. ?state=loading 검토 상태에서만 그려짐(loading.tsx를 쓰지 않음 — nav-progress.tsx:6) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "표 · 상세 · 폼 화면도 모두 카드 그리드 스켈레톤 하나를 씀. ?state=loading 검토 상태에서만 그려짐(loading.tsx를 쓰지 않음 — nav-progress.tsx:6) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "HomeSkeleton",
@@ -6660,10 +6660,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "뼈대",
+  "generic": "스켈레톤",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 상태에서만 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 상태에서만 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ListPending",
@@ -6694,7 +6694,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CSS: 처리 중 버튼 표시",
@@ -6729,7 +6729,7 @@
    "[권고] 「권고대로」 — 판단 다 — 처리 중 버튼은 버튼 안 진행 표시 (ddd-b2b-order-backend/docs/decisions.md:400)"
   ],
   "zero_use": false,
-  "notes": "걸리는 버튼: isPending을 넘긴 <Button> 27곳(앞선 조사 31/17은 다른 셈법 · CSS 주석은 36곳). [data-busy-mark]는 쓰는 곳 0 · 셈: 규칙 1곳(버튼 수는 AST의 isPending 속성)"
+  "notes": "걸리는 버튼: isPending을 전달한 <Button> 27곳(앞선 조사 31/17은 다른 계산법 · CSS 주석은 36곳). [data-busy-mark]는 쓰는 곳 0 · 계산: 규칙 1곳(버튼 수는 AST의 isPending 속성)"
  },
  {
   "name": "MeterBar",
@@ -6760,7 +6760,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "NotFoundBody",
@@ -6794,7 +6794,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "코드값을 싣지 않음(D14) — 500 화면(error.tsx:25)은 「500」을 보임 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "코드값을 포함하지 않음(D14) — 500 화면(error.tsx:25)은 「500」을 보임 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SiteError",
@@ -6827,7 +6827,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "Next가 부름(JSX 0) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "Next가 호출(JSX 0) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "GlobalError",
@@ -6860,7 +6860,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "Next가 부름(JSX 0). 테마 · 글꼴 CSS 없이 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "Next가 호출(JSX 0). 테마 · 글꼴 CSS 없이 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SuspendedBlock",
@@ -6888,7 +6888,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "EmptyBlock",
-  "sizes": "점선 칸",
+  "sizes": "점선 영역",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -6903,10 +6903,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "권한 없음 안내 칸",
+  "generic": "권한 없음 안내 영역",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PreApprovalBlock · myGate",
@@ -6933,7 +6933,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "EmptyBlock",
-  "sizes": "점선 칸",
+  "sizes": "점선 영역",
   "variants": "손님 · 승인 전 · 반려 · 정지",
   "states": {
    "빈": "해당 없음",
@@ -6948,10 +6948,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "권한 없음 안내 칸",
+  "generic": "권한 없음 안내 영역",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SuspendedGate",
@@ -6984,7 +6984,7 @@
   "generic": "주소로 화면을 안내로 바꾸는 문",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SignupStatus",
@@ -7018,7 +7018,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Head(주문 완료)",
@@ -7048,10 +7048,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "아이콘 + 제목 + 한 줄 결과 머리",
+  "generic": "아이콘 + 제목 + 한 줄 결과 헤더",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DetailList",
@@ -7078,7 +7078,7 @@
    "app/checkout/pay/[id]/success/page.tsx"
   ],
   "heroui": "없음(dl)",
-  "sizes": "이름 칸 auto(가장 긴 이름) · 사이 12 · 줄 8 · 14px",
+  "sizes": "이름 열 auto(가장 긴 이름) · 사이 12 · 행 8 · 14px",
   "variants": "items(0곳) · children · nameWidth 1곳(7rem)",
   "states": {
    "빈": "없음",
@@ -7099,7 +7099,7 @@
    "[직접] 「전체적으로 웹이랑 어드민 돌면서 간격 너무 넓다 싶으면 줄여줬으면」 (ddd-b2b-order-backend/docs/decisions.md:431)"
   ],
   "zero_use": false,
-  "notes": "직접 쓴 dl은 검토 화면 밖 9곳(컴포넌트짝과 같음) · 어느 곳도 넘기지 않는 prop: items · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "직접 쓴 dl은 검토 화면 밖 9곳(컴포넌트짝과 같음) · 어느 곳도 전달하지 않는 prop: items · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "인라인: 직접 쓴 dl",
@@ -7160,7 +7160,7 @@
    "[권고] 「10 이름 · 값 목록 = 공용 `DetailList`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:666)"
   ],
   "zero_use": false,
-  "notes": "합계 표 4 · 명세 표 1은 다른 항목에도 있음 · 셈: AST의 <dl>(검토 화면 · DetailList · DetailValues 제외)"
+  "notes": "합계 표 4 · 명세 표 1은 다른 항목에도 있음 · 계산: AST의 <dl>(검토 화면 · DetailList · DetailValues 제외)"
  },
  {
   "name": "PriceLine",
@@ -7195,7 +7195,7 @@
   "generic": "큰 값 + 곁글 + 라벨",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SupportContact",
@@ -7245,11 +7245,11 @@
    "[직접] 「고객센터는 일단 만들어 봐야할거같아. 정답을 아는게 아니라. 지금은 오답인걸 아는거라서 네가 레퍼런스 기준으로 수정해주면 좋을거같아.」 (ddd-b2b-order-backend/docs/decisions.md:419)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PrintParties",
-  "ko": "인쇄 머리 칸",
+  "ko": "인쇄 헤더 영역",
   "group": "글과 값",
   "files": [
    "components/kit/print-parties.tsx:20"
@@ -7261,7 +7261,7 @@
    "app/(site)/my/quotes/[id]/page.tsx"
   ],
   "heroui": "DetailList",
-  "sizes": "제목 24/700 · 칸 p 12 · 이름 칸 112",
+  "sizes": "제목 24/700 · 셀 p 12 · 이름 셀 112",
   "variants": "없음",
   "states": {
    "빈": "있음",
@@ -7276,10 +7276,10 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "화면에서 숨김(hidden print:block)",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "인쇄 때만 보이는 당사자 칸",
+  "generic": "인쇄 때만 보이는 당사자 영역",
   "rulings": [],
   "zero_use": false,
-  "notes": "lib/site · 계약 타입에 기댐 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "lib/site · 계약 타입에 기댐 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CSS: 인쇄용 보기",
@@ -7312,7 +7312,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "PrintButton · PrintParties와 한 벌 · 셈: 규칙 1곳"
+  "notes": "PrintButton · PrintParties와 한 세트 · 계산: 규칙 1곳"
  },
  {
   "name": "SearchHint",
@@ -7345,7 +7345,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "금액 글(won · num · packLabel)",
@@ -7393,7 +7393,7 @@
   "generic": "천 단위 쉼표 + 원",
   "rulings": [],
   "zero_use": false,
-  "notes": "컴포넌트가 아니라 글 함수. 값은 tabular-nums를 쓰는 쪽이 붙임(글자까지 tabular-nums뿐인 className만 40곳) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "컴포넌트가 아니라 글 함수. 값은 tabular-nums를 쓰는 쪽이 붙임(글자까지 tabular-nums뿐인 className만 40곳) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductPhoto",
@@ -7424,13 +7424,13 @@
    "많음": "해당 없음",
    "긴 문자열": "해당 없음"
   },
-  "dark": "자리표시 회색",
+  "dark": "자리 표시자 회색",
   "behavior": "onError + 하이드레이션 전 실패 확인",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "실패하면 자리표시로 바뀌는 그림",
+  "generic": "실패하면 자리 표시자로 바뀌는 그림",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductThumb",
@@ -7467,11 +7467,11 @@
   "generic": "정사각 그림 템플릿",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ProductGallery",
-  "ko": "사진 넘김",
+  "ko": "사진 슬라이드",
   "group": "사진",
   "files": [
    "components/product/product-gallery.tsx:33"
@@ -7497,13 +7497,13 @@
   "dark": "bg-surface/90",
   "behavior": "aria-roledescription carousel · ← → · 밀기 40px · Web Animations 300ms · 동작 줄이기 · 무한",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "사진 넘김(무한 · 미끄러짐 · 위치 표시 · 작은 그림)",
+  "generic": "사진 슬라이드(무한 · 미끄러짐 · 위치 표시 · 작은 그림)",
   "rulings": [
    "[직접] 「당연히 있을줄 알았어. 무한 회전으로.」 (ddd-b2b-order-backend/docs/decisions.md:199)",
    "[직접] 「마지막 장에서 첫장 넘어갈때만 애니메이션이 없으니까 어색해서.」 · 「바로 전환되서 어색해. 의도한거야?」 (ddd-b2b-order-backend/docs/decisions.md:220)"
   ],
   "zero_use": false,
-  "notes": "작은 그림은 줄바꿈으로 늘어남(많음 처리 없음). Rail(점 · 스크롤 스냅)과 다른 방식 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "작은 그림은 줄바꿈으로 늘어남(많음 처리 없음). Rail(점 · 스크롤 스냅)과 다른 방식 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Rail",
@@ -7517,7 +7517,7 @@
   "screens": [],
   "heroui": "buttonVariants(모양)",
   "sizes": "칸 너비 256 · 사이 16 · 화살표 40/36 · 점 24(눈금 6/16)",
-  "variants": "controls header · footer / dots / classNames 13칸",
+  "variants": "controls header · footer / dots / classNames 슬롯 13개",
   "states": {
    "빈": "해당 없음",
    "로딩": "해당 없음",
@@ -7534,7 +7534,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "HeroUI에 캐러셀이 없음 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "HeroUI에 캐러셀이 없음 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CategoryIcon",
@@ -7575,11 +7575,11 @@
    "[직접] 「대런패키징 앞에 로고가 테어링이 나타나는거 같아.」 (ddd-b2b-order-web/docs/decisions.md:734)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CoverPlaceholder",
-  "ko": "표지 자리표시",
+  "ko": "표지 자리 표시자",
   "group": "사진",
   "files": [
    "components/kit/placeholder.tsx:25"
@@ -7606,11 +7606,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PhotoPlaceholder",
-  "ko": "사진 자리표시",
+  "ko": "사진 자리 표시자",
   "group": "사진",
   "files": [
    "components/kit/placeholder.tsx:88"
@@ -7637,11 +7637,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "placeholderTone",
-  "ko": "자리표시 색 번호",
+  "ko": "자리 표시자 색 번호",
   "group": "동작 전용",
   "files": [
    "components/kit/placeholder-tone.ts:7"
@@ -7668,7 +7668,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "죽은 placeholder와 게이트 scripts/check-tokens.mjs:13만 부름 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "죽은 placeholder와 게이트 scripts/check-tokens.mjs:13만 호출 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useAttemptKey",
@@ -7720,7 +7720,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "list-query(hrefWith · one · pageOf · pageCountOf · keepFor)",
@@ -7761,7 +7761,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈은 hrefWith 하나 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산은 hrefWith 하나 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useListQuery",
@@ -7794,7 +7794,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "4곳 중 3곳은 쓰는 화면 0인 거르기 컴포넌트, 살아 있는 것은 SortSelect 1 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "4곳 중 3곳은 쓰는 화면 0인 거르기 컴포넌트, 살아 있는 것은 SortSelect 1 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ListQueryProvider",
@@ -7825,7 +7825,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useSearchText",
@@ -7863,11 +7863,11 @@
    "[직접] 「가나다 같은 한글을 치면, 이전 글자까지만 실시간 검색이돼.」 (ddd-b2b-order-backend/docs/decisions.md:454)"
   ],
   "zero_use": false,
-  "notes": "어드민이 바이트 사본 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어드민이 바이트 사본 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "phone(isPhone · isZip · HINT)",
-  "ko": "전화 · 우편번호 꼴",
+  "ko": "전화 · 우편번호 형식",
   "group": "동작 전용",
   "files": [
    "components/kit/phone.ts:6"
@@ -7896,12 +7896,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 검사 + 안내 글",
+  "generic": "필드 검사 + 안내 글",
   "rulings": [
    "[직접] 「하이픈(-)을 포함하지 않고 입력하셔도 정상적으로 접수됩니다.로 문구수정.」 (ddd-b2b-order-backend/docs/decisions.md:430)"
   ],
   "zero_use": false,
-  "notes": "isPhone 4 · PHONE_HINT 4(2파일) · support/contact.tsx:9에 다른 뜻의 isPhone이 따로 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "isPhone 4 · PHONE_HINT 4(2파일) · support/contact.tsx:9에 다른 뜻의 isPhone이 따로 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "fieldsOf · focusFirst",
@@ -7941,7 +7941,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "focusFirst 6곳/4파일. order-actions의 focusField(은행 칸 때문)가 따로 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "focusFirst 6곳/4파일. order-actions의 focusField(은행 필드 때문)가 따로 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useSave",
@@ -7977,7 +7977,7 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "파일 안 훅 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 훅 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useReady(사본)",
@@ -8019,7 +8019,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "같은 훅 정의가 세 파일에(checkout-form · basket-view · inquiry-form도 ready를 씀 — 정의 방식은 세지 않음) · 셈: 이름이 useReady인 정의(AST) 3"
+  "notes": "같은 훅 정의가 세 파일에(checkout-form · basket-view · inquiry-form도 ready를 씀 — 정의 방식은 세지 않음) · 계산: 이름이 useReady인 정의(AST) 3"
  },
  {
   "name": "useTheme · ThemeSync",
@@ -8055,7 +8055,7 @@
    "[직접] 「다크 / 라이트모드 변경은 한칸으로 두는게 나을거 같아. 기기설정/라이트/다크 한줄이나 라이트/다크 전환만.」 (ddd-b2b-order-web/docs/decisions.md:325)"
   ],
   "zero_use": false,
-  "notes": "ThemeSync 1곳(app/layout.tsx) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "ThemeSync 1곳(app/layout.tsx) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "pick-store(usePicks · setPick …)",
@@ -8091,7 +8091,7 @@
   "generic": "계정별 브라우저 저장 목록 + 구독",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "useUpload",
@@ -8126,11 +8126,11 @@
   "generic": "같은 파일 두 번 안 올리기",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "slots(SlotClassNames)",
-  "ko": "안쪽 칸 클래스 타입",
+  "ko": "안쪽 슬롯 클래스 타입",
   "group": "동작 전용",
   "files": [
    "components/kit/slots.ts:6"
@@ -8159,7 +8159,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "타입 · 셈: SlotClassNames를 import하는 파일(rg)"
+  "notes": "타입 · 계산: SlotClassNames를 import하는 파일(rg)"
  },
  {
   "name": "LoginForm",
@@ -8189,12 +8189,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "거절이면 비밀번호 비움",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 + 폼 위 알림 + 처리 중",
+  "generic": "폼 + 폼 위 얼럿 + 처리 중",
   "rulings": [
    "[메모] 「로그인 칸 * 불필요」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ResetRequestForm",
@@ -8229,7 +8229,7 @@
    "[메모] 「로그인 칸 * 불필요」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ResetConfirmForm",
@@ -8264,7 +8264,7 @@
    "[메모] 「로그인 칸 * 불필요」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ReauthForm",
@@ -8299,7 +8299,7 @@
    "[메모] 「로그인 칸 * 불필요」 — 2차 검토 메모 + 「괜찮네 진행해」 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ManagerForm",
@@ -8315,7 +8315,7 @@
   ],
   "heroui": "FormField · Button",
   "sizes": "max-w 576 · 사이 16 · md",
-  "variants": "구역 안",
+  "variants": "섹션 안",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -8335,7 +8335,7 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CompanyForm",
@@ -8351,7 +8351,7 @@
   ],
   "heroui": "FormField · Button",
   "sizes": "max-w 576 · md",
-  "variants": "구역 안",
+  "variants": "섹션 안",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -8372,7 +8372,7 @@
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PasswordForm",
@@ -8388,7 +8388,7 @@
   ],
   "heroui": "FormField · Button",
   "sizes": "max-w 576 · md",
-  "variants": "구역 안",
+  "variants": "섹션 안",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -8408,7 +8408,7 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "TaxInfoForm",
@@ -8444,7 +8444,7 @@
    "[직접] 「굳이 위에 메시지 띄워서 폼이 아래로 밀릴 필요가 없어.」 (ddd-b2b-order-backend/docs/decisions.md:428)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "WithdrawForm",
@@ -8459,8 +8459,8 @@
    "app/(site)/my/withdraw/page.tsx"
   ],
   "heroui": "FormField · Button danger · ConfirmDialog",
-  "sizes": "칸 max-w 384 · danger md",
-  "variants": "확인 창",
+  "sizes": "필드 max-w 384 · danger md",
+  "variants": "확인 다이얼로그",
   "states": {
    "빈": "해당 없음",
    "로딩": "있음",
@@ -8474,12 +8474,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "위험한 명령 폼 + 확인 창",
+  "generic": "위험한 명령 폼 + 확인 다이얼로그",
   "rulings": [
    "[권고] 「바깥 누르기로는 닫히지 않음」 — 「모두 권고대로」(BE:449) · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:661)"
   ],
   "zero_use": false,
-  "notes": "danger solid 버튼은 앱에서 이곳 + 확인 창(tone)뿐 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "danger solid 버튼은 앱에서 이곳 + 확인 다이얼로그(tone)뿐 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SignupForm",
@@ -8494,7 +8494,7 @@
    "app/(site)/signup/page.tsx"
   ],
   "heroui": "FormField · FileField · Checkbox · Button",
-  "sizes": "구역 사이 32 · 구역 제목 18/700 · lg",
+  "sizes": "섹션 사이 32 · 섹션 제목 18/700 · lg",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -8509,16 +8509,16 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "여러 구역 폼(fieldset · legend) + 파일 + 동의",
+  "generic": "여러 섹션 폼(fieldset · legend) + 파일 + 동의",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
-   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 손 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「폼은 라벨 위 · 칸 아래 세로」 — 수동 테스트 결정 ④ · 인용은 기록 글 (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)",
    "[직접] 「문구만 이미 가입된 사업자번호등록번호입니다로. 바꾸고 나머지는 권고대로 진행」 (ddd-b2b-order-backend/docs/decisions.md:351)",
-   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 칸은 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)"
+   "[메모] 「가입 이메일 칸 너비」 — 한 폼의 필드는 같은 너비 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ResubmitForm",
@@ -8552,11 +8552,11 @@
   "generic": "폼 + 파일",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CompanyFields",
-  "ko": "회사 칸 여섯",
+  "ko": "회사 필드 여섯",
   "group": "입력",
   "files": [
    "components/account/signup-form.tsx:59"
@@ -8584,13 +8584,13 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "칸 묶음",
+  "generic": "필드 그룹",
   "rulings": [
    "[직접] 「하이픈(-)을 포함하지 않고 입력하셔도 정상적으로 접수됩니다.로 문구수정.」 (ddd-b2b-order-backend/docs/decisions.md:430)",
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)"
   ],
   "zero_use": false,
-  "notes": "파일 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "파일 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "InquiryForm",
@@ -8620,12 +8620,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "폼 + 폼 위 알림 + 이탈 확인",
+  "generic": "폼 + 폼 위 얼럿 + 이탈 확인",
   "rulings": [
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CheckoutForm",
@@ -8640,7 +8640,7 @@
    "app/(site)/checkout/page.tsx"
   ],
   "heroui": "Alert · RadioGroup · Checkbox · Button · Label · Input · TextArea",
-  "sizes": "두 칸 [1fr 352] · 사이 24/32",
+  "sizes": "두 열 [1fr 352] · 사이 24/32",
   "variants": "막힘 · 가격 바뀜 · 줄 바뀜",
   "states": {
    "빈": "해당 없음",
@@ -8655,14 +8655,14 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "useLeaveGuard · 한 시도 한 키 · noscript",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "두 칸 폼 · 옆 요약 판 · 카드형 라디오 · 동의 묶음 · 합계 표",
+  "generic": "두 열 폼 · 옆 요약 패널 · 카드형 라디오 · 동의 그룹 · 합계 표",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)",
    "[직접] 「우편번호 원래는 팝업창에서 검색해서 넣는 방식 아닌가? 직접 입력은 막혀있어야하고. 텍스트 필드 클릭해도 팝업창 열리는게 맞는거 같아.」 (ddd-b2b-order-backend/docs/decisions.md:427)"
   ],
   "zero_use": false,
-  "notes": "동의 전 주문하기 버튼 막기는 하지 않음(WEB:309 세션 유지) · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "동의 전 주문하기 버튼 막기는 하지 않음(WEB:309 세션 유지) · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CartView",
@@ -8677,7 +8677,7 @@
    "app/(site)/cart/page.tsx"
   ],
   "heroui": "NumberField · Alert · Button",
-  "sizes": "두 칸 [1fr 320]",
+  "sizes": "두 열 [1fr 320]",
   "variants": "줄 알림 4 · 삭제 되돌리기",
   "states": {
    "빈": "있음",
@@ -8692,12 +8692,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "삭제 뒤 포커스 옮김 · role=status",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "줄 카드 · 수량 칸 · 삭제 되돌리기 알림 줄 · 옆 고정 요약 판 · 합계 표 · 줄 안 오류",
+  "generic": "줄 카드 · 수량 필드 · 삭제 되돌리기 알림 줄 · 옆 고정 요약 패널 · 합계 표 · 항목 안 오류",
   "rulings": [
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "BasketView",
@@ -8712,7 +8712,7 @@
    "app/(site)/quote-basket/page.tsx"
   ],
   "heroui": "NumberField · TextArea · Alert · Button",
-  "sizes": "두 칸 [1fr 352]",
+  "sizes": "두 열 [1fr 352]",
   "variants": "줄 알림 3",
   "states": {
    "빈": "있음",
@@ -8727,18 +8727,18 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "useLeaveGuard · 수량 Enter 제출 막기",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "줄 카드 · 수량 칸 · 옆 요청 판 · 줄 안 오류",
+  "generic": "줄 카드 · 수량 필드 · 옆 요청 패널 · 항목 안 오류",
   "rulings": [
    "[직접] 「엔터 눌렀을때 폼 제출 이건 막아야하지 않을까?」 (ddd-b2b-order-web/docs/decisions.md:537)",
    "[직접] 「엔터 눌렀을때 폼 제출」 — 코드 주석 원문(2026-10-29) (ddd-b2b-order-web/components/quotes/basket-view.tsx:268)",
    "[직접] 「새로고침해도 남기는게 아니라, 페이지 떠나면 입력 정보가 없어진다고 안내하는 모달을 남기는게 일반적이지 않아?」 (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:4)"
   ],
   "zero_use": false,
-  "notes": "삭제 되돌리기는 없음(장바구니와 다름) · 성공은 견적 내역 화면의 Alert · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "삭제 되돌리기는 없음(장바구니와 다름) · 성공은 견적 내역 화면의 Alert · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "DetailBuy",
-  "ko": "상세 사는 칸",
+  "ko": "상세 사는 영역",
   "group": "입력",
   "files": [
    "components/product/detail-buy.tsx:41"
@@ -8749,7 +8749,7 @@
    "app/(site)/products/[id]/page.tsx"
   ],
   "heroui": "NumberField · Button · Alert",
-  "sizes": "칸 너비 176 · 합계 24/700 · 버튼 lg 꽉 참 2칸",
+  "sizes": "필드 너비 176 · 합계 24/700 · 버튼 lg 꽉 참 2열",
   "variants": "재고 없음 · 판매 중지 · 견적 권한 없음",
   "states": {
    "빈": "해당 없음",
@@ -8764,12 +8764,12 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "usePicks와 같이 바뀜",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "수량 칸 + 합계 + 주 · 보조 버튼 + 결과 자리",
+  "generic": "수량 필드 + 합계 + 주 · 보조 버튼 + 결과 영역",
   "rulings": [
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "MockPayWindow",
@@ -8802,7 +8802,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "TossPayWindow",
@@ -8835,7 +8835,7 @@
   "generic": "외부 창을 여는 중 · 다시 열기 · 새로고침",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PayReturn",
@@ -8869,11 +8869,11 @@
   "generic": "확인 중 + 다시 시도",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "AccountEditing",
-  "ko": "한 구역만 수정(값)",
+  "ko": "한 섹션만 수정(값)",
   "group": "동작 전용",
   "files": [
    "components/account/account-sections.tsx:30"
@@ -8899,17 +8899,17 @@
   "dark": "없음(토큰이 바뀔 뿐)",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "한 번에 한 구역만 여는 값(context)",
+  "generic": "한 번에 한 섹션만 여는 값(context)",
   "rulings": [
    "[직접] 「텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록.」 (ddd-b2b-order-backend/docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ManagerSection",
-  "ko": "담당자 구역",
-  "group": "카드와 판",
+  "ko": "담당자 섹션",
+  "group": "카드와 패널",
   "files": [
    "components/account/account-sections.tsx:35"
   ],
@@ -8939,12 +8939,12 @@
    "[직접] 「텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록.」 (ddd-b2b-order-backend/docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "어느 곳도 넘기지 않는 prop: description · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "어느 곳도 전달하지 않는 prop: description · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CompanySection",
-  "ko": "회사 연락처 구역",
-  "group": "카드와 판",
+  "ko": "회사 연락처 섹션",
+  "group": "카드와 패널",
   "files": [
    "components/account/account-sections.tsx:72"
   ],
@@ -8974,12 +8974,12 @@
    "[직접] 「텍스트던 수정 불가능한 필드던 높이나 너비는 동일하게 해서 레이아웃 움직이는건 없도록.」 (ddd-b2b-order-backend/docs/decisions.md:429)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "PasswordSection",
-  "ko": "비밀번호 구역",
-  "group": "카드와 판",
+  "ko": "비밀번호 섹션",
+  "group": "카드와 패널",
   "files": [
    "components/account/account-sections.tsx:108"
   ],
@@ -9010,11 +9010,11 @@
    "[메모] 「담당자 정보처럼 「수정」을 눌러야 칸이 나옴」 — 6차 #1 메모(원문 확인 못 함 · 인용은 기록 글) (ddd-b2b-order-backend/docs/W8-6차-결과-고침.md:11)"
   ],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Shell(홈)",
-  "ko": "홈 쪽 템플릿",
+  "ko": "홈 페이지 템플릿",
   "group": "배치",
   "files": [
    "app/(site)/page.tsx:120"
@@ -9043,11 +9043,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ReviewBar",
-  "ko": "검토 막대(서버)",
+  "ko": "검토 바(서버)",
   "group": "기타",
   "files": [
    "components/review/review-bar.tsx:11"
@@ -9076,11 +9076,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ReviewBarClient",
-  "ko": "검토 막대",
+  "ko": "검토 바",
   "group": "기타",
   "files": [
    "components/review/review-bar-client.tsx:35"
@@ -9103,13 +9103,13 @@
    "많음": "해당 없음",
    "긴 문자열": "해당 없음"
   },
-  "dark": "막대는 모드와 관계없이 zinc-900 고정",
+  "dark": "바는 모드와 관계없이 zinc-900 고정",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "검토 막대(사용자 · 상태 고르기)",
+  "generic": "검토 바(사용자 · 상태 고르기)",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ClockTools",
@@ -9142,11 +9142,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "StaffActions",
-  "ko": "담당자 동작 칸",
+  "ko": "담당자 동작 영역",
   "group": "기타",
   "files": [
    "components/review/staff-actions.tsx:19"
@@ -9177,10 +9177,10 @@
   "dark": "없음",
   "behavior": "없음",
   "domain": "도메인(안에 일반 있음)",
-  "generic": "점선 도구 칸 + 버튼 그룹",
+  "generic": "점선 도구 영역 + 버튼 그룹",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "JudgeProvider",
@@ -9213,11 +9213,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Judge",
-  "ko": "판정 칸",
+  "ko": "판정 영역",
   "group": "기타",
   "files": [
    "components/review/package-client.tsx:65"
@@ -9246,7 +9246,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "CopyJudgments",
@@ -9279,7 +9279,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "OpenAs",
@@ -9312,7 +9312,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "Md(검토 화면)",
@@ -9345,7 +9345,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 화면 안 함수 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 화면 안 함수 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "ModeIcon",
@@ -9376,11 +9376,11 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "ThemeToggle · ThemeMenuRow 안에서만(둘 다 화면에 그려지지 않음) — 계정 메뉴는 아이콘을 따로 그림 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "ThemeToggle · ThemeMenuRow 안에서만(둘 다 화면에 그려지지 않음) — 계정 메뉴는 아이콘을 따로 그림 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "SiteReviewBar",
-  "ko": "검토 막대 값 모으기",
+  "ko": "검토 바 값 모으기",
   "group": "기타",
   "files": [
    "app/(site)/layout.tsx:191"
@@ -9409,7 +9409,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "검토 모드에서만 · 셈: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
+  "notes": "검토 모드에서만 · 계산: TypeScript AST — app · components · lib의 JSX 태그 + 함수 호출(정의 자신 · import · 타입 · 주석 제외, 검토 화면 포함)"
  },
  {
   "name": "opengraph-image",
@@ -9442,7 +9442,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "셈: Next가 부르는 파일 1"
+  "notes": "계산: Next가 호출하는 파일 1"
  },
  {
   "name": "CSS: .toggle-button 고른 칸",
@@ -9475,7 +9475,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "HeroUI 기본(강조 15%)을 강조 채움으로 · 화면에서 쓰는 곳은 사진 넘김 작은 그림뿐 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "HeroUI 기본(강조 15%)을 강조 채움으로 · 화면에서 쓰는 곳은 사진 슬라이드 작은 그림뿐 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .button--primary",
@@ -9510,7 +9510,7 @@
    "[확인 못 함] 「사용자 판정 2026-10-20 · 버튼 시안 3」 — CSS 주석뿐 · 원문 기록 못 찾음 (ddd-b2b-order-web/app/globals.css:197)"
   ],
   "zero_use": false,
-  "notes": "--action* 3 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "--action* 3 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .button radius",
@@ -9545,7 +9545,7 @@
    "[권고] 「1 버튼 radius = `--radius`」 — 「모두 권고대로」(BE:449) (ddd-b2b-order-web/docs/decisions.md:660)"
   ],
   "zero_use": false,
-  "notes": "ToggleButton · Pagination 칸 · Alert에는 걸리지 않아 그 셋은 18 그대로(앞선 조사에 없음) · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "ToggleButton · Pagination 칸 · Alert에는 걸리지 않아 그 셋은 18 그대로(앞선 조사에 없음) · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .radio 원",
@@ -9578,12 +9578,12 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "--radius에 묶인 네모를 되돌림 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "--radius에 묶인 네모를 되돌림 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .card radius · 선",
   "ko": "카드 radius · 테두리",
-  "group": "카드와 판",
+  "group": "카드와 패널",
   "files": [
    "app/globals.css:219"
   ],
@@ -9613,7 +9613,7 @@
    "[메모] 「웹 구역 카드가 라이트에서 안 보임」 — 7차 #9 메모(원문 확인 못 함) (ddd-b2b-order-backend/docs/W8-7차-결과-고침.md:20)"
   ],
   "zero_use": false,
-  "notes": "쓰는 곳 DetailSection(과 죽은 ItemCard) · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "쓰는 곳 DetailSection(과 죽은 ItemCard) · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .chip 한 줄",
@@ -9648,7 +9648,7 @@
    "[직접] 「절반짜리 해상도에서 결재대기, 취소요청같은 아이콘이 두줄로 줄바꿈돼서 뚱뚱해. 확인해봐.」 (ddd-b2b-order-web/docs/decisions.md:327)"
   ],
   "zero_use": false,
-  "notes": "StatusBadge도 whitespace-nowrap을 또 가짐 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "StatusBadge도 whitespace-nowrap을 또 가짐 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 필수 * 대체 글",
@@ -9680,15 +9680,15 @@
   "domain": "일반",
   "generic": "",
   "rulings": [
-   "[메모] 「필수 칸 빨간 *」 — 손 테스트(원문은 요약) → ① 모든 입력 화면 필수 칸에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
+   "[메모] 「필수 칸 빨간 *」 — 수동 테스트(원문은 요약) → ① 모든 입력 화면 필수 필드에 빨간 * (ddd-b2b-order-backend/docs/decisions.md:383)",
    "[세션] 「필수 * 접근 가능한 이름」 — 방식 통일은 BE:449로 미룸 (ddd-b2b-order-web/docs/decisions.md:670)"
   ],
   "zero_use": false,
-  "notes": "보이기만 하고 접근 가능한 이름에서 뺌 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "보이기만 하고 접근 가능한 이름에서 뺌 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 읽기 전용 칸 바탕",
-  "ko": "읽기 전용 칸",
+  "ko": "읽기 전용 필드",
   "group": "입력",
   "files": [
    "app/globals.css:248"
@@ -9719,11 +9719,11 @@
    "[권고] 「읽기 전용 주소 칸」 — 회색 바탕 기본값대로 · 인용은 기록 글 (ddd-b2b-order-web/docs/decisions.md:669)"
   ],
   "zero_use": false,
-  "notes": "hover · focus에도 회색 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "hover · focus에도 회색 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 수량 칸 세로 가운데",
-  "ko": "수량 칸 보정",
+  "ko": "수량 필드 보정",
   "group": "입력",
   "files": [
    "app/globals.css:261"
@@ -9734,7 +9734,7 @@
    "확인 못 함(전역 규칙)"
   ],
   "heroui": "NumberField",
-  "sizes": "묶음 줄 높이 100% · 입력 py 0",
+  "sizes": "그룹 줄 높이 100% · 입력 py 0",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -9754,7 +9754,7 @@
    "[직접] 「동일한 기능을 하는데 모양만 다른 컴포넌트라던가, 수량 변경 컴포넌트 등의 세로 정렬이 안맞는걸 지적했잖아.」 (ddd-b2b-order-web/docs/decisions.md:379)"
   ],
   "zero_use": false,
-  "notes": "칸 36 안에 40이 들어가 아래가 잘리던 것 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "필드 36 안에 40이 들어가 아래가 잘리던 것 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: .mono-hangul",
@@ -9785,7 +9785,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": true,
-  "notes": "쓰는 곳 0 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "쓰는 곳 0 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 헤더 얇아짐 여백",
@@ -9821,11 +9821,11 @@
    "[확인 못 함] 「사용자 판정 2026-10-20(헤더 시안 3」 — CSS 주석뿐 (ddd-b2b-order-web/app/globals.css:277)"
   ],
   "zero_use": false,
-  "notes": "동작 줄이기면 전환 없음(:284) · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "동작 줄이기면 전환 없음(:284) · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 알림 모양(.toast)",
-  "ko": "알림 모양",
+  "ko": "토스트 모양",
   "group": "알림",
   "files": [
    "app/globals.css:354"
@@ -9836,7 +9836,7 @@
    "확인 못 함(전역 규칙)"
   ],
   "heroui": "Toast",
-  "sizes": "--card-radius 8 · 막대 3 · × 28 원형",
+  "sizes": "--card-radius 8 · 바 3 · × 28 원형",
   "variants": "없음",
   "states": {
    "빈": "해당 없음",
@@ -9849,7 +9849,7 @@
    "긴 문자열": "해당 없음"
   },
   "dark": "토큰",
-  "behavior": "hover · 포커스 · 창 숨음이면 막대 멈춤",
+  "behavior": "hover · 포커스 · 창 숨음이면 바 멈춤",
   "domain": "일반",
   "generic": "",
   "rulings": [
@@ -9858,7 +9858,7 @@
    "[메모] 「알림 「×」 늘 보이게」 — 2차 검토 메모 (ddd-b2b-order-backend/docs/decisions.md:390)"
   ],
   "zero_use": false,
-  "notes": "층 밖 규칙 묶음(354-441) · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "레이어 밖 규칙 그룹(354-441) · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 포커스 · 앵커 자리",
@@ -9891,7 +9891,7 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "@layer base · 헤더 안 포커스이면 위 여백 0(:176) · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "@layer base · 헤더 안 포커스이면 위 여백 0(:176) · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  },
  {
   "name": "CSS: 글자 끊기",
@@ -9924,6 +9924,6 @@
   "generic": "",
   "rulings": [],
   "zero_use": false,
-  "notes": "컴포넌트마다 「긴 문자열」이 「없음」인 것은 이 전역 규칙에만 기댄다는 뜻 · 셈: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
+  "notes": "컴포넌트마다 「긴 문자열」이 「없음」인 것은 이 전역 규칙에만 기댄다는 뜻 · 계산: 규칙 1곳(걸리는 컴포넌트 수는 세지 않음)"
  }
 ]

@@ -3,9 +3,9 @@
   "name": "DetailPage",
   "path": "dist/templates/DetailPage.d.ts",
   "import": "import { DetailPage } from \"kriedombu-ui\"",
-  "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 머리(상태 · 웹은 상위 링크) · 액션 · 알림 · 본문 + 사이드 영역",
+  "summary": "한 객체를 보는 화면(주문 상세 · 상품 상세) — 헤더(상태 · 웹은 상위 링크) · 액션 · 얼럿 · 본문 + 사이드 영역",
   "avoid": "입력 · 제출이 주인 화면은 FormPage",
-  "description": "상세 템플릿 — 머리 · 알림 아래 본문과 사이드 영역(머리는 사이드 영역 맨 위에도 — headerAt). 따라옴(sticky)은 칸 자리째 — asideSticky · mainSticky",
+  "description": "상세 템플릿 — 헤더 · 얼럿 아래 본문과 사이드 영역(헤더는 사이드 영역 맨 위에도 — headerAt). sticky는 영역째 — asideSticky · mainSticky",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
@@ -34,7 +34,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "사이드 영역(요약 · 활동 · 구매 칸) — 너비는 asideWidth 320(기본) · 256 · half"
+      "description": "사이드 영역(요약 · 활동 · 구매 영역) — 너비는 asideWidth 320(기본) · 256 · half"
     },
     "asideWidth": {
       "required": false,
@@ -53,7 +53,7 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "내릴 때 사이드 영역이 자리째 따라옴 — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 사이드 영역이 화면보다 길면 따라오지 않음 · 한 열은 본문 아래. 사이드 영역 안 판에 따라옴을 걸지 않음(SummaryPanel isSticky는 제거). 본문 칸(사진 칸)은 mainSticky — 같은 위 틈 · 같은 잣대 · 칸마다 따로 잼(둘 다 켜면 짧은 칸이 따라옴)"
+      "description": "내릴 때 사이드 영역이 슬롯째 sticky — 두 열일 때만(320 · 256 부모 800 · half 부모 760) 헤더 아래 --sec · 사이드 영역이 화면보다 길면 sticky가 아님 · 한 열은 본문 아래. 사이드 영역 안 패널에 sticky를 걸지 않음(SummaryPanel isSticky는 제거). 본문 영역(사진 영역)은 mainSticky — 같은 위 틈 · 같은 기준 · 영역마다 따로 측정(둘 다 켜면 짧은 영역이 sticky)"
     },
     "mainSticky": {
       "required": false,
@@ -75,7 +75,7 @@
       "tsType": {
         "name": "PageHeader | DetailAsideHeader"
       },
-      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단 바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 템플릿이 끊음) · band: true면 헤더 행(액션 포함)을 화면 너비 밴드에(바탕 · 위아래 여백은 템플릿이 정함). 머리 아래 알림은 notice"
+      "description": "제목 · 상위 링크(parentLink — 웹 셸만 · 어드민은 상단 바 현재 위치) · 상태(badge tone · label · 뜻 있는 아이콘 icon) · 보조 줄(meta — 긴 이메일 · 번호는 템플릿이 끊음) · band: true면 헤더 행(액션 포함)을 화면 너비 밴드에(바탕 · 위아래 여백은 템플릿이 정함). 헤더 아래 얼럿은 notice"
     },
     "primaryAction": {
       "required": false,
@@ -89,7 +89,7 @@
       "tsType": {
         "name": "readonly SecondaryAction[]"
       },
-      "description": "보조 액션 자료 — 테두리 버튼(위험 글 tone: \"danger\" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 템플릿이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)을 받음 — 확인 창이 닫히면 포커스를 돌려줄 자리",
+      "description": "보조 액션 데이터 — 테두리 버튼(위험 글 tone: \"danger\" · 꺼짐 isDisabled) · 인쇄({ print: true }) · 이름 붙은 메뉴({ label, menu, onAction } — 꺾쇠 버튼). 넓으면 둘까지 보이고 나머지 · 좁으면(부모 480 아래) 모두 템플릿이 「더보기」로 접음. onPress · onAction은 연 버튼(opener)을 받음 — 확인 다이얼로그가 닫히면 포커스를 돌려줄 위치",
       "only": "headerAt=top"
     },
     "notice": {
@@ -112,7 +112,7 @@
       "defaultValue": {
         "value": "\"top\""
       },
-      "description": "top(기본 · 두 칸 위 전체 너비) · \"aside\"면 같은 header를 사이드 영역 맨 위 머리로(상품 상세 — 제목이 사진 옆 · 한 열이면 사진 → 제목 → 구매 칸). aside면 머리 액션 · 밴드 · 상위 링크를 받지 않음 — 구매 버튼은 사이드 영역 내용"
+      "description": "top(기본 · 두 열 위 전체 너비) · \"aside\"면 같은 header를 사이드 영역 맨 위 헤더로(상품 상세 — 제목이 사진 옆 · 한 열이면 사진 → 제목 → 구매 영역). aside면 헤더 액션 · 밴드 · 상위 링크를 받지 않음 — 구매 버튼은 사이드 영역 내용"
     }
   },
   "passthrough": [

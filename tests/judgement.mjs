@@ -1,17 +1,17 @@
 // 컴포넌트 동작 판정 표(docs/판정-표.json)를 읽어 도는 테스트 — 첫 일 3절 8 「요청(동작) → 기대 · 사본 · 묶음 두 곳에서 같은 결과」
-// 줄 하나 = 컴포넌트 × 갈래(가장자리 · 동시 요청 · 시간 · 기준 주소) × 요청 → 기대. 「해당 없음」 · 「결정 97로 뺌」 · 「W4a」 줄은 테스트 없이 자리만
-// 테스트 칸(줄.테스트)의 꼴 — 사람이 읽는 「요청」 · 「기대」를 기계가 하는 말로 옮긴 것:
-//   쪽: 컴포넌트 쪽 slug(없으면 줄.컴포넌트.쪽) · 열기: 주소 질의({ density, theme, … }) · 너비 · 높이: 화면 크기 · 모션: "reduce" · 언어: 브라우저 로캘(기본 ko-KR)
+// 행 하나 = 컴포넌트 × 종류(가장자리 · 동시 요청 · 시간 · 기준 주소) × 요청 → 기대. 「해당 없음」 · 「결정 97로 뺌」 · 「W4a」 행은 테스트 없이 자리만
+// 테스트 셀(줄.테스트)의 형식 — 사람이 읽는 「요청」 · 「기대」를 기계가 하는 말로 옮긴 것:
+//   쪽: 컴포넌트 페이지 slug(없으면 줄.컴포넌트.쪽) · 열기: 주소 질의({ density, theme, … }) · 너비 · 높이: 화면 크기 · 모션: "reduce" · 언어: 브라우저 로캘(기본 ko-KR)
 //   시각: ISO — 열기 전에 브라우저 시계를 그 시각으로 심고 연 뒤 멈춘다(page.clock — 멈춰열기면 열기 전에 멈춤) · 고정시각: ISO — Date만 그 시각(setFixedTime)
-//   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 줄에서 거르는 알려진 브라우저 경고(정규식)
+//   준비: [이름] — 열기 전에 심는 것(PREPARE — 클립보드 · 인쇄 창 · 막힌 저장소) · 엔진: [그 엔진만] · 오류거름: 그 행에서 거르는 알려진 브라우저 경고(정규식)
 //   요청셈: true — 서버에서 화면을 받은 수(RSC)를 센다(보기 「요청」 · 하기 「요청0」)
 //   하기: [{ 누름 | 고름 | 두번 | 한번에두번 | 연타(번) | 채움(값) | 침(글) | 키(곳) | 포커스 | 올림 | 내림(px | "끝") | 창값({}) | 멈춤(ISO) | 시계(ms) | 시각(ISO) | 막대쥠 | 막대(ms) | 너비 | 뒤로 | 앞으로 | 요청0 | 기다림 | 사라짐 | 쉼(ms) | 봄(보기 하나) }]
-//   막대쥠: 알림(토스트) 남은 시간 막대를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 막대를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
+//   막대쥠: 토스트 남은 시간 바를 쥔다(t.holdToasts — 수명은 Web Animation이라 page.clock 밖) · 막대: 쥔 바를 ms 옮긴다(t.toastTick — 끝에 닿으면 닫힘)
 //   모션쥠: 곳 — 그 요소(와 안)의 CSS 모션을 걸리는 그 자리에서 멈춰 둔다(속성 · 자식이 바뀔 때마다 — 누르기 전에) · 모션놓음: 곳 — 멈춰 둔 것을 다시 돌린다.
-//     CSS 모션의 끝(animationiteration 같은 사건)을 기다리는 컴포넌트를 쥔 시계(시각)로 잴 때 — 모션은 page.clock 밖이라 실제 시간에 끝난다(모션 붙잡기)
-//   보기: [{ 글 | 그린글(시각적으로 숨긴 텍스트 .kui-sr-only · .kui-sr-block을 뺀 글 — 결정 174 C 뒤 「6」+감춘 「6개」) | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 포커스 | 포커스id | 스크롤 | 창 | 기록 | 요청 | 용어 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
+//     CSS 모션의 끝(animationiteration 같은 사건)을 기다리는 컴포넌트를 쥔 시계(시각)로 검사할 때 — 모션은 page.clock 밖이라 실제 시간에 끝난다(모션 붙잡기)
+//   보기: [{ 글 | 그린글(시각적으로 숨긴 텍스트 .kui-sr-only · .kui-sr-block을 뺀 글 — 결정 174 C 뒤 「6」+숨긴 「6개」) | 보이는글 | 값 | 속성(이름) | 개수 | 보임 | 켜짐 | 가로넘침 | 쪽넘침 | 화면안 | 막힘 | 상자 | 폭비([안, 밖]) | 변수(--이름) | 스타일(이름) | 가로스크롤 | 포커스 | 포커스id | 스크롤 | 창 | 기록 | 요청 | 용어 | 주소 | 접근트리(가림: [정규식]) , 같음(「=이름」 · 「=이름+1」은 기억한 값) | 포함 | 최대 | 기억(이름) , 기다림(ms) }]
 // 곳: "@아이디"는 data-testid, 그 뒤는 Playwright 고르개(" >> "로 잇기) — 예: "@live >> role=link[name=\"다음 페이지\"]"
-// 보기마다 실제 값을 남긴다 — 사본과 묶음의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
+// 보기마다 실제 값을 남긴다 — 사본과 패키지의 값을 check-judgement가 맞대어 본다(같지 않으면 결함)
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { isDeepStrictEqual } from "node:util"
@@ -32,14 +32,14 @@ export const TABLE_PATH = path.resolve(
   "../docs/판정-표.json"
 )
 export const GROUPS = ["가장자리", "동시 요청", "시간", "기준 주소"]
-/** 사본과 묶음을 맞대는 기대 — 한 곳에서는 값이 있는지만 본다 */
+/** 사본과 패키지를 맞대는 기대 — 한 곳에서는 값이 있는지만 본다 */
 export const SAME_AS_COPY = "사본과 같음"
 
 export function loadTable(file = TABLE_PATH) {
   return JSON.parse(readFileSync(file, "utf8"))
 }
 
-/** 테스트를 도는 줄 — 테스트 칸이 있는 줄 */
+/** 테스트를 도는 행 — 테스트 셀이 있는 행 */
 export const runnable = (table) => table.줄.filter((r) => r.테스트)
 
 const sel = (s) =>
@@ -51,7 +51,7 @@ async function observe(t, check) {
   const loc = (s) => page.locator(sel(s)).first()
   if ("글" in check) return norm(await loc(check.글).textContent())
   // 그린글 — 화면에 그린 글만(시각적으로 숨긴 텍스트 빼고). 「글」(textContent)은 시각적으로 숨긴 텍스트까지 붙여 읽는다 — 결정 174 C(24ced16)가 개수 배지 · 빈 값 · 차트에
-  //   시각적으로 숨긴 텍스트를 더한 뒤 「6」이 「66개」로 읽혀 판정 7줄이 빨강(2026-12-11). 시각적으로 숨긴 텍스트는 check:a11y · 컴포넌트 테스트 srText가 잰다
+  //   시각적으로 숨긴 텍스트를 더한 뒤 「6」이 「66개」로 읽혀 판정 7행이 실패(2026-12-11). 시각적으로 숨긴 텍스트는 check:a11y · 컴포넌트 테스트 srText가 검사한다
   if ("그린글" in check)
     return norm(
       await loc(check.그린글).evaluate((el) => {
@@ -150,7 +150,7 @@ async function observe(t, check) {
   }
   if ("접근트리" in check) {
     // 늦게 오는 조각(스트리밍 · 늦은 상태 글)이 있으면 그림이 멈출 때까지 — 0.3초 사이 두 번 같을 때(5초까지)
-    // 가림 — 서버마다 다른 값(데모 서버가 그린 차례처럼)을 지운다. 지운 자리는 표에 적는다
+    // 가림 — 서버마다 다른 값(데모 서버가 그린 차례처럼)을 지운다. 지운 위치는 표에 적는다
     const snap = async () => {
       let v = await loc(check.접근트리).ariaSnapshot()
       for (const re of check.가림 ?? [])
@@ -186,8 +186,8 @@ const matches = (got, check, mem = {}) => {
   return isDeepStrictEqual(got, want(check, mem))
 }
 
-/** 붙은 뒤(하이드레이션의 커밋 · 효과까지 — tests/lib.mjs hydratedPage)에 그 요소가 있을 때까지 — 하이드레이션 전에 누른 것은 사라진다.
- *  붙은 뒤 문서에 있는 요소는 React가 그린 것이거나 끝내 붙지 않는 것이라 요소의 키를 따로 보지 않는다 */
+/** 하이드레이션 후(커밋 · 효과까지 — tests/lib.mjs hydratedPage)에 그 요소가 있을 때까지 — 하이드레이션 전에 누른 것은 사라진다.
+ *  하이드레이션 후 문서에 있는 요소는 React가 그린 것이거나 끝내 하이드레이션되지 않는 것이라 요소의 키를 따로 보지 않는다 */
 async function hydrated(el) {
   await hydratedPage(el.page())
   await el.waitFor({ state: "attached", timeout: WAIT_MS }).catch(() => {})
@@ -202,8 +202,8 @@ async function act(t, step) {
     return el
   }
   // 누름 · 올림 · 포커스 — 화면 밖이면 먼저 굴리고 그 스크롤이 끝난 뒤에. Playwright는 누르기 직전에 굴리는데 그 스크롤 사건은 누른 뒤의 그림 템플릿에 온다 —
-  //   판 · 툴팁은 트리거 둘레가 스크롤되면 닫히므로(react-aria useCloseOnScroll) 열린 지 0.16초 만에 사라진다. 빠른 기계는 닫히기 전에 읽어
-  //   초록이었다(combo-box/가2 2026-12-12 · 주입 SLOWMO=500 옛 꼴 늘 빨강)
+  //   패널 · 툴팁은 트리거 둘레가 스크롤되면 닫히므로(react-aria useCloseOnScroll) 열린 지 0.16초 만에 사라진다. 빠른 기계는 닫히기 전에 읽어
+  //   통과였다(combo-box/가2 2026-12-12 · 주입 SLOWMO=500 옛 패턴 늘 실패)
   const inView = async (s) => {
     const el = await ready(s)
     await el.scrollIntoViewIfNeeded()
@@ -216,9 +216,9 @@ async function act(t, step) {
   if ("뒤로" in step) return page.goBack({ waitUntil: "commit" })
   if ("앞으로" in step) return page.goForward({ waitUntil: "commit" })
   if ("요청0" in step) return (t.rsc.length = 0)
-  // 빠르게 두 번 — 둘째 누름은 요소의 지금 자리로(tests/lib.mjs pressTwice — 첫 누름이 건 모션에 옆 것을 누르지 않게)
+  // 빠르게 두 번 — 두 번째 클릭은 요소의 지금 위치로(tests/lib.mjs pressTwice — 첫 클릭이 건 모션에 옆 것을 누르지 않게)
   if ("두번" in step) return pressTwice(page, await inView(step.두번))
-  // 한 일감에서 두 번 — 첫 누름이 과녁을 치우는 것(맨 위로 — 10). 실제 누름 둘이면 부하에서 둘째가 사라진 버튼 아래에 닿는다
+  // 한 일감에서 두 번 — 첫 클릭이 과녁을 치우는 것(맨 위로 — 10). 실제 클릭 둘이면 부하에서 둘째가 사라진 버튼 아래에 닿는다
   if ("한번에두번" in step)
     return (await inView(step.한번에두번)).evaluate((el) => {
       el.click()
@@ -234,8 +234,8 @@ async function act(t, step) {
       step.내림
     )
   if ("연타" in step) {
-    // 앞의 누름이 처리되기 전에 — 기다리지 않고 잇달아 보낸다
-    // 스크롤 · 헤더(80)가 멈추고 그 요소가 움직이지 않을 때의 자리 — 움직이는 중의 좌표를 누르면 옆을 누른다
+    // 앞의 클릭이 처리되기 전에 — 기다리지 않고 잇달아 보낸다
+    // 스크롤 · 헤더(80)가 멈추고 그 요소가 움직이지 않을 때의 위치 — 움직이는 중의 좌표를 누르면 옆을 누른다
     const el = await inView(step.연타)
     const box = await t.box(el)
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
@@ -328,7 +328,7 @@ const PREPARE = {
   },
 }
 
-/** 줄 하나를 돈다 — 보기마다의 실제 값(사본 ↔ 묶음 맞대기에 씀)을 돌려준다. 기대와 다르면 Fail */
+/** 행 하나를 돈다 — 보기마다의 실제 값(사본 ↔ 패키지 맞대기에 씀)을 돌려준다. 기대와 다르면 Fail */
 export async function runRow(t, row) {
   const spec = row.테스트
   for (const name of spec.준비 ?? []) {
@@ -349,14 +349,14 @@ export async function runRow(t, row) {
     await t.page.clock.pauseAt(new Date(Date.parse(spec.시각) + 1000))
   if (spec.고정시각) await t.page.clock.setFixedTime(new Date(spec.고정시각))
   await t.open(spec.열기 ?? {})
-  // 심은 시계는 실제 시간을 따라 흐른다 — 열고 나서 멈춰 「시계」 줄만 시간을 옮기게 한다(10분 뒤 자리에서 멈춤)
+  // 심은 시계는 실제 시간을 따라 흐른다 — 열고 나서 멈춰 「시계」 행만 시간을 옮기게 한다(10분 뒤 자리에서 멈춤)
   if (spec.시각 && !spec.멈춰열기)
     await t.page.clock.pauseAt(new Date(Date.parse(spec.시각) + 600_000))
   const seen = []
   const wrong = []
   const mem = {}
   const look = async (check) => {
-    // 바뀌는 데 시간이 걸리는 화면 — 맞을 때까지 다시 본다(시계를 멈춘 줄에서도 실제 시간으로 기다린다). 끝까지 다르면 마지막 값으로 실패
+    // 바뀌는 데 시간이 걸리는 화면 — 맞을 때까지 다시 본다(시계를 멈춘 행에서도 실제 시간으로 기다린다). 끝까지 다르면 마지막 값으로 실패
     const end =
       Date.now() + (check.기다림 ?? Number(process.env.JUDGE_WAIT ?? WAIT_MS))
     let got
@@ -385,13 +385,13 @@ export async function runRow(t, row) {
     // 「최대」는 판정(넘지 않음)을 남긴다 — 0과 1이 엔진 · 때에 따라 갈려도 같은 결과로 맞댄다
     if ("기억" in check) mem[check.기억] = got
     seen.push("최대" in check ? matches(got, check) : got)
-    // 틀린 보기를 모두 적는다 — 한 줄에서 무엇이 어긋났는지 한 번에 보이게
+    // 틀린 보기를 모두 적는다 — 한 행에서 무엇이 어긋났는지 한 번에 보이게
     if (!matches(got, check, mem))
       wrong.push(
         `${Object.keys(check)[0]} ${JSON.stringify(Object.values(check)[0])}: ${JSON.stringify(got)} ≠ ${JSON.stringify(check.포함 ?? check.최대 ?? want(check, mem))}${"포함" in check ? "(포함)" : "최대" in check ? "(최대)" : ""}`
       )
   }
-  // 하기 사이의 「봄」은 그 자리에서 보는 보기(시계를 옮기기 전후를 한 줄에서)
+  // 하기 사이의 「봄」은 그 자리에서 보는 보기(시계를 옮기기 전후를 한 행에서)
   for (const step of spec.하기 ?? [])
     if ("봄" in step) await look(step.봄)
     else await act(t, step)
@@ -400,7 +400,7 @@ export async function runRow(t, row) {
   return seen
 }
 
-/** 표의 꼴 검사 — 테스트 전에(빠진 칸 · 모르는 갈래 · 컴포넌트 × 갈래의 빈칸) */
+/** 표의 형식 검사 — 테스트 전에(빠진 셀 · 모르는 종류 · 컴포넌트 × 종류의 빈칸) */
 export function checkShape(table, parts, cover = parts) {
   const errors = []
   const ids = new Set()
@@ -421,10 +421,10 @@ export function checkShape(table, parts, cover = parts) {
         `${where} — 테스트 · 해당없음 · 뺌 · 자리 가운데 하나만(지금 ${marks.join(" · ") || "없음"})`
       )
     if (r.테스트 && !r.테스트.보기?.length) errors.push(`${where} — 보기 없음`)
-    // 같은 곳을 따로 여러 번 누르는 동시 요청 줄 — 누름 사이의 실제 시간은 부하에 따라 늘어난다(2026-12-03 attempt-key/동1:
-    // 가짜 서버 300ms 안에 둘째 누름이 들어가야 했는데 firefox 묶음 부하에서 늦어 새 키 [2,2]). 첫 누름이 연 창(응답 · 타이머) 안에
-    // 빠르게 두 번 · 연타도 같다(2026-12-12 button-link/동1: 0.5초 막음이 부하에서 풀려 둘째 누름이 다시 받음 — 주입 DOUBLE_GAP=1500 · SLOWMO=500).
-    // 둘째가 들어가야 하면 시계를 심고(시각) 「시계」로 옮기거나 창값 · 막대쥠으로 잡는다. 결과가 누름 사이 시간과 무관하면 「시계무관: 이유」
+    // 같은 곳을 따로 여러 번 누르는 동시 요청 행 — 클릭 사이의 실제 시간은 부하에 따라 늘어난다(2026-12-03 attempt-key/동1:
+    // 가짜 서버 300ms 안에 두 번째 클릭이 들어가야 했는데 firefox 묶음 부하에서 늦어 새 키 [2,2]). 첫 클릭이 연 창(응답 · 타이머) 안에
+    // 빠르게 두 번 · 연타도 같다(2026-12-12 button-link/동1: 0.5초 막음이 부하에서 풀려 두 번째 클릭이 다시 받음 — 주입 DOUBLE_GAP=1500 · SLOWMO=500).
+    // 둘째가 들어가야 하면 시계를 심고(시각) 「시계」로 옮기거나 창값 · 막대쥠으로 잡는다. 결과가 클릭 사이 시간과 무관하면 「시계무관: 이유」
     if (
       r.테스트 &&
       r.갈래 === "동시 요청" &&
@@ -441,7 +441,7 @@ export function checkShape(table, parts, cover = parts) {
         )
     }
   }
-  // 컴포넌트 쪽마다 갈래 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 줄로
+  // 컴포넌트 페이지마다 종류 넷이 모두 있어야 한다 — 해당 없으면 「해당없음」 행으로
   for (const slug of cover)
     for (const g of GROUPS)
       if (!table.줄.some((r) => r.컴포넌트?.쪽 === slug && r.갈래 === g))

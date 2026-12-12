@@ -1,4 +1,4 @@
-// 70 CountBadge — 명세 50의 테스트 줄 · UC-70 · UC-라-06
+// 70 CountBadge — 명세 50의 테스트 케이스 · UC-70 · UC-라-06
 import { axe } from "../axe.mjs"
 
 const SLOT = '[data-slot="count-badge"]'

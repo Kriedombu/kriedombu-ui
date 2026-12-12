@@ -1,4 +1,4 @@
-// 106 useTheme · ThemeScript · ThemeSync — 명세 70의 테스트 줄 · UC-106
+// 106 useTheme · ThemeScript · ThemeSync — 명세 70의 테스트 · UC-106
 import { createHash } from "node:crypto"
 
 import { holdScripts } from "../behavior-lib.mjs"

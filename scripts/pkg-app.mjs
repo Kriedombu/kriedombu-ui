@@ -1,11 +1,11 @@
-// 묶음 앱(첫 일 3절 7 · 8 — 기준 주소의 「묶음」 = `pnpm pack`을 설치한 앱) — 레포 밖 KUI_PACK_DIR에 데모 앱을 옮기고
+// 패키지 앱(첫 일 3절 7 · 8 — 기준 주소의 「묶음」 = `pnpm pack`을 설치한 앱) — 레포 밖 KUI_PACK_DIR에 데모 앱을 옮기고
 // components/ 대신 tgz를 설치해 빌드한다. 띄우기 · 테스트는 스위치 하나: KUI_SOURCE=pack pnpm check:parts (scripts/lib/source.mjs)
 //   ① pnpm pack(prepack이 pnpm pkg:build) → tgz  ② 데모 앱 파일을 옮김 — components/는 옮기지 않는다
-//   ③ 데모 앱이 components/를 부르는 자리는 CSS 셋뿐(JS는 이미 kriedombu-ui · kriedombu-ui/next로 부른다 — 린트) → 패키지 이름으로.
-//      그 밖에 components/를 부르는 곳이 있으면 멈춘다  ④ tsconfig의 kriedombu-ui paths를 뺀다(node_modules의 exports로 찾게)
-//   ⑤ package.json = 레포의 dependencies · devDependencies + kriedombu-ui(tgz). 잠금 파일도 레포 것을 옮겨 같은 판으로 푼다 —
-//      사본과 묶음의 차이가 패키지 경계 하나뿐이게(잠금 없이 새로 풀면 @adobe/react-spectrum 3.47.7이 react-aria-components 1.22.1을
-//      한 벌 더 들여 check:copies가 실패한다 — 2026-11-27 잼. 빈 앱(W4a)이 볼 일)  ⑥ pnpm install → next build
+//   ③ 데모 앱이 components/를 import하는 위치는 CSS 셋뿐(JS는 이미 kriedombu-ui · kriedombu-ui/next로 import한다 — 린트) → 패키지 이름으로.
+//      그 밖에 components/를 import하는 곳이 있으면 멈춘다  ④ tsconfig의 kriedombu-ui paths를 뺀다(node_modules의 exports로 찾게)
+//   ⑤ package.json = 레포의 dependencies · devDependencies + kriedombu-ui(tgz). 잠금 파일도 레포 것을 옮겨 같은 버전으로 푼다 —
+//      사본과 패키지의 차이가 패키지 경계 하나뿐이게(잠금 없이 새로 풀면 @adobe/react-spectrum 3.47.7이 react-aria-components 1.22.1을
+//      하나 더 들여 check:copies가 실패한다 — 2026-11-27 측정. 빈 앱(W4a)이 볼 일)  ⑥ pnpm install → next build
 // 환경: NEXT_PUBLIC_REVIEW(기본 1 — 검토 빌드. 0이면 일반 빌드) · KUI_PACK_DIR(없으면 레포 경로마다 다른 임시 폴더 — scripts/lib/source.mjs)
 import { execFileSync } from "node:child_process"
 import {
@@ -42,7 +42,7 @@ rmSync(PACK_DIR, { recursive: true, force: true })
 mkdirSync(PACK_DIR, { recursive: true })
 writeFileSync(path.join(PACK_DIR, MARK), "pnpm pkg:app이 만든 폴더\n")
 
-// ① 묶음
+// ① 패키지 파일
 run("pnpm", ["pack", "--pack-destination", PACK_DIR], { cwd: REPO })
 const tgz = readdirSync(PACK_DIR).find((f) => f.endsWith(".tgz"))
 if (!tgz) throw new Error("tgz가 없다")
@@ -59,7 +59,7 @@ const COPY = [
   "pnpm-lock.yaml",
   // 컴포넌트 목록 첫 화면이 읽는 W2 판정(app/(kui)/page.tsx)
   "docs/W2-컴포넌트판정.json",
-  // 예제 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 꼴 파일이라 묶음 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
+  // 예제 페이지(D10 ⑤ — app/golden/[slug]가 그림). 앱 형태 파일이라 패키지 앱에서는 설치한 패키지로 빌드된다(앱이 dist/golden을 옮겨 쓴 모습)
   "golden",
 ]
 for (const f of COPY)
@@ -68,7 +68,7 @@ for (const f of COPY)
     cpSync(path.join(REPO, f), path.join(PACK_DIR, f), { recursive: true })
   }
 
-// ③ components/를 부르는 자리
+// ③ components/를 import하는 위치
 const CSS = [
   [/(?:\.\.\/)+components\/styles\/layers\.css/g, "kriedombu-ui/layers.css"],
   [/(?:\.\.\/)+components\/styles\.css/g, "kriedombu-ui/styles.css"],
@@ -133,7 +133,7 @@ writeFileSync(
 run("pnpm", ["install", "--prefer-offline", "--no-frozen-lockfile"], {
   cwd: PACK_DIR,
 })
-// 설치한 자리의 피어 한 벌(00-공통 7 · UC-다-03) — 묶음 설치에서도 check:copies가 맞는가
+// 설치한 위치의 피어 하나(00-공통 7 · UC-다-03) — 패키지 설치에서도 check:copies가 맞는가
 run(process.execPath, [path.join(REPO, "scripts/check-copies.mjs"), PACK_DIR])
 const review = process.env.NEXT_PUBLIC_REVIEW ?? "1"
 run("pnpm", ["exec", "next", "build"], {

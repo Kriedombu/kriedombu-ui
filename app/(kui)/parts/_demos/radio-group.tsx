@@ -19,11 +19,11 @@ const SHIP = [
 ]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 묶음 · 막힌 보기(퀵) */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 그룹 · 막힌 보기(퀵) */
 const LOCKED: [string, string, Lock][] = [
   ["early-ro", "읽기 전용", { isReadOnly: true }],
   ["early-pend", "저장 중", { isPending: true }],
-  ["early-dis", "비활성 묶음", { isDisabled: true }],
+  ["early-dis", "비활성 그룹", { isDisabled: true }],
   ["early-opt", "막힌 보기", {}],
 ]
 
@@ -122,7 +122,7 @@ export default function RadioGroupDemo() {
             <Button type="submit">저장</Button>
           </div>
         </form>
-        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 측정한다 */}
         <div style={{ maxWidth: 500 }}>
           <RadioGroup
             data-testid="plain"

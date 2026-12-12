@@ -16,7 +16,7 @@ export default function BackToTopDemo() {
             data-testid="first"
             onPress={() => setBar((v) => !v)}
           >
-            아래 막대
+            하단 바
           </Button>
           <Button
             variant="outline"

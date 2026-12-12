@@ -1,7 +1,7 @@
 "use client"
 
 // 맨 위로 — 원본 대런 웹 components/site/back-to-top.tsx를 옮겼다. 템플릿이 화면에 한 번 둔다
-// 한 화면 넘게 내렸을 때만 문서에 있고, 같은 세로 줄에 떠 있는 것(토스트 · 아래 막대) 위로 비키고, 창이 열린 동안 감춘다
+// 한 화면 넘게 내렸을 때만 문서에 있고, 같은 세로 줄에 떠 있는 것(토스트 · 하단 바) 위로 비키고, 오버레이가 열린 동안 숨긴다
 import { ArrowUp } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
@@ -78,7 +78,7 @@ export function BackToTop({
       if (!going.current) return
       if (e instanceof KeyboardEvent && !SCROLL_KEYS.has(e.key)) return
       going.current = null
-      // 같은 자리로는 파이어폭스가 부드러운 스크롤을 멈추지 않는다 — 1px 옮겨 멈춘다
+      // 같은 위치로는 파이어폭스가 부드러운 스크롤을 멈추지 않는다 — 1px 옮겨 멈춘다
       window.scrollTo({ top: window.scrollY - 1, behavior: "instant" })
       update()
     }
@@ -98,7 +98,7 @@ export function BackToTop({
     }
   }, [])
 
-  // 열린 창이 있으면 감춘다 — 창 묶음이 <html data-kui-overlay>를 켜고 끈다(:has() 없이)
+  // 열린 오버레이가 있으면 숨긴다 — 오버레이 그룹이 <html data-kui-overlay>를 켜고 끈다(:has() 없이)
   useEffect(() => {
     const look = () => setCovered(isCovered())
     look()
@@ -177,7 +177,7 @@ export function BackToTop({
     main?.focus({ preventScroll: true })
   }
 
-  // 문서 끝에 — 본문 뒤라 Tab 순서가 마지막이고, 감싼 칸(컨테이너)이 고정 자리를 가두지 않는다
+  // 문서 끝에 — 본문 뒤라 Tab 순서가 마지막이고, 감싼 영역(컨테이너)이 고정 위치를 가두지 않는다
   return createPortal(
     <div
       {...domProps(rest, "back-to-top")}

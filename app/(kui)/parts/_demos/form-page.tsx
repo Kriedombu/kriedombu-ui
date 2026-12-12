@@ -34,8 +34,8 @@ export default function FormPageDemo() {
     <>
       <Section
         id="two"
-        title="두 열(two · 기본) — 머리 오른쪽 [취소][저장] · 본문 + 사이드 영역 320 · 사이드 영역 따라옴(asideSticky)"
-        note="폼 요소(<form>)는 앱이 템플릿 밖을 감싼다 — 주요 액션 type submit이 그 폼을 제출. 사이드 영역은 두 열에서 헤더 아래 --sec에 붙어 따라옴(결정 161 G7 · 한 열 one은 받지 않음)"
+        title="두 열(two · 기본) — 헤더 오른쪽 [취소][저장] · 본문 + 사이드 영역 320 · 사이드 영역 sticky(asideSticky)"
+        note="폼 요소(<form>)는 앱이 템플릿 밖을 감싼다 — 주요 액션 type submit이 그 폼을 제출. 사이드 영역은 두 열에서 헤더 아래 --sec에 붙음(한 열 one은 받지 않음)"
       >
         <form
           aria-label="상품 등록 두 열"
@@ -86,7 +86,7 @@ export default function FormPageDemo() {
       </Section>
       <Section
         id="band"
-        title="밴드 머리(header.band) · 한 열 가운데 — 밴드 안 머리도 본문 열(560)과 같은 자리 · 버튼은 맨 아래 그대로(결정 161 G4)"
+        title="밴드 헤더(header.band) · 한 열 가운데 — 밴드 안 헤더도 본문 열(560)과 같은 위치 · 버튼은 맨 아래 그대로"
       >
         <form
           aria-label="견적 요청"

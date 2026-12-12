@@ -47,7 +47,7 @@
     box-shadow: var(--overlay-shadow);
     pointer-events: auto;
   }
-  /* 펼친 사이를 덮는 자리 — HeroUI는 위에 뜨는 것을 아래로 넘치게 덮어 scrollHeight(토스트 높이)에 9가 더해진다. 위로 덮는다 */
+  /* 펼친 사이를 덮는 영역 — HeroUI는 위에 뜨는 것을 아래로 넘치게 덮어 scrollHeight(토스트 높이)에 9가 더해진다. 위로 덮는다 */
   .kui-toast:is(
       .toast--top,
       .toast--top-start,
@@ -68,7 +68,7 @@
   .kui-toast[data-kind="info"] {
     --_kind: var(--info-foreground);
   }
-  /* 막대를 토스트 모양으로 자르는 템플릿 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
+  /* 진행 바를 토스트 모양으로 자르는 템플릿 — 토스트 자체를 자르면 펼친 사이를 덮는 ::after가 잘린다(대런 웹 6차 검토 2) */
   .kui-toast-track {
     position: absolute;
     inset: 0;
@@ -182,8 +182,8 @@
     margin: 0;
   }
 
-  /* 65 본문 알림 */
-  /* 아이콘 칸 · 사이는 데모(HeroUI 기본 그대로 — 사이 16 · 아이콘 칸 안 여백 4 → 24 × 24) */
+  /* 65 본문 얼럿 */
+  /* 아이콘 영역 · 사이는 데모(HeroUI 기본 그대로 — 사이 16 · 아이콘 영역 안 여백 4 → 24 × 24) */
   .kui-alert {
     box-sizing: border-box;
     min-width: 0;
@@ -245,7 +245,7 @@
     gap: var(--kui-space-2) var(--kui-space-3);
     max-width: 100%;
   }
-  /* 알림 안 버튼 그룹 · 목록의 위 사이 8은 알림(부모)이 쥔다 — 컴포넌트는 바깥 여백을 내지 않는다(check:outer-margin) */
+  /* 얼럿 안 버튼 그룹 · 목록의 위 사이 8은 얼럿(부모)이 쥔다 — 컴포넌트는 바깥 여백을 내지 않는다(check:outer-margin) */
   .kui-alert-content > .kui-alert-actions,
   .kui-alert-content > .kui-alert-list,
   .kui-alert-rejects > .kui-alert-list {
@@ -311,7 +311,7 @@
     }
   }
 
-  /* 66 명령 결과 자리 */
+  /* 66 명령 결과 영역 */
   .kui-command-result {
     border-radius: var(--kui-card-r);
   }
@@ -341,7 +341,7 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  /* 배지 꼴이 한 줄 높이보다 큰 밀도(넉넉)에서도 밀지 않게 */
+  /* 배지 형태가 한 줄 높이보다 큰 밀도(넉넉)에서도 밀지 않게 */
   .kui-status-line {
     display: flex;
     align-items: center;
@@ -385,7 +385,7 @@
     font-weight: var(--kui-weight-strong);
     color: var(--foreground);
   }
-  /* 제목에 포커스(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(포커스가 그리로 간 것을 알린다 · 116 오류 요약과 같은 꼴) */
+  /* 제목에 포커스(focusTitle — 05 정한 것 34 · 결정 198 ④ E4) — 마우스로 눌러 바뀌어도 고리가 보인다(포커스가 그리로 간 것을 알린다 · 116 오류 요약과 같은 패턴) */
   .kui-error-title:focus {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -429,7 +429,7 @@
     color: var(--muted);
   }
 
-  /* 68 오류 — page는 가운데 한 장(4A) */
+  /* 68 오류 — page는 가운데 전체 페이지(4A) */
   .kui-error {
     container: kui / inline-size;
     min-width: 0;

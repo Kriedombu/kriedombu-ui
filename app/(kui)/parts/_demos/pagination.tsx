@@ -80,7 +80,7 @@ const fixed = (n: number) => `${PATH}?fixed=${n}`
 export default function PaginationDemo() {
   return (
     <>
-      <Section id="live" title="주소로 이동 — 315건 · 줄 수 선택">
+      <Section id="live" title="주소로 이동 — 315건 · 행 수 선택">
         <Live />
       </Section>
       <div style={{ height: 1200 }} data-testid="spacer" />
@@ -90,7 +90,7 @@ export default function PaginationDemo() {
       >
         <Second />
       </Section>
-      <Section id="cases" title="0건 · 1줄 · 한 페이지 · 11건 · 일곱 페이지">
+      <Section id="cases" title="0건 · 1행 · 한 페이지 · 11건 · 일곱 페이지">
         <div className="demo-col">
           <div data-testid="zero">
             <Pagination page={1} size={10} total={0} hrefFor={fixed} />
@@ -127,7 +127,7 @@ export default function PaginationDemo() {
           />
           <Pagination
             data-testid="sizes-one"
-            label="한 페이지 + 줄 수"
+            label="한 페이지 + 행 수"
             page={1}
             size={50}
             total={23}

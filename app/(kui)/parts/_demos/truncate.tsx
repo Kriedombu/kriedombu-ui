@@ -66,7 +66,7 @@ export default function TruncateDemo() {
           <Truncate isFocusable={false}>{NAME}</Truncate>
         </a>
       </Section>
-      <Section id="resize" title="칸 너비를 바꿈">
+      <Section id="resize" title="영역 너비를 바꿈">
         <div
           data-testid="box"
           style={{ width: wide ? "min(900px, 100%)" : 160 }}

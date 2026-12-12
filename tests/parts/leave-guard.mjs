@@ -1,4 +1,4 @@
-// 61 LeaveGuard — 명세 50의 테스트 줄 · UC-61
+// 61 LeaveGuard — 명세 50의 테스트 케이스 · UC-61
 import { beforeHydration, control } from "../input-tools.mjs"
 import { openAxe } from "../open-axe.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
@@ -39,7 +39,7 @@ const stay = async (t) => {
   await gone(t, "confirm-dialog")
 }
 const back = (t) => t.page.evaluate(() => history.back())
-/** 61이 더한 기록 칸을 제거하는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
+/** 61이 더한 기록 항목을 제거하는 뒤로 가기를 0.3초 늦춘다(느린 기기 · 웹킷의 비동기 순서를 굳힘) */
 const slowBack = (t) =>
   t.page.evaluate(() => {
     const real = history.back.bind(history)
@@ -136,7 +136,7 @@ export default [
             await dirty(t)
             await t.$("@to-mark").click()
             await asked(t)
-            // 사람이 옮기는 때를 굳힌다 — 창이 문서에서 빠진 그 순간(되돌림 앞) · 링크에 돌아온 그 순간(다음 프레임 앞)
+            // 사람이 옮기는 때를 굳힌다 — 다이얼로그가 문서에서 빠진 그 순간(되돌림 앞) · 링크에 돌아온 그 순간(다음 프레임 앞)
             await t.page.evaluate((w) => {
               const link = document.querySelector('[data-testid="to-mark"]')
               const name = document.querySelector('[data-testid="a-name"]')
@@ -433,7 +433,7 @@ export default [
         },
       "formRef 꼴 · 하이드레이션 전에 친 글도 바뀐 것(05 20-5)": async (t) => {
         await beforeHydration(t, "leave-guard", async () => {
-          // 웹킷은 하이드레이션 전(스크립트를 막은 동안) 누름의 「멈춘 요소」 기다림이 끝나지 않는다 — 포커스로
+          // 웹킷은 하이드레이션 전(스크립트를 막은 동안) 클릭의 「멈춘 요소」 기다림이 끝나지 않는다 — 포커스로
           await control(t, "early").focus()
           await t.type("님")
         })

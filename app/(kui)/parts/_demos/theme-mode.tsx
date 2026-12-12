@@ -75,7 +75,7 @@ export default function ThemeModeDemo() {
       <Section id="modes" title="모드 — 시스템 설정 · 라이트 · 다크">
         <Modes id="a" />
         <Modes id="b" />
-        <p data-testid="probe">모드를 바꿔도 이 글의 자리는 그대로입니다.</p>
+        <p data-testid="probe">모드를 바꿔도 이 글의 위치는 그대로입니다.</p>
       </Section>
       <Section id="script" title="첫 렌더 스크립트의 해시(CSP)">
         <Hashes />

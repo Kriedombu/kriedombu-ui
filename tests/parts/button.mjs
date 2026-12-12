@@ -1,4 +1,4 @@
-// 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 테스트 줄
+// 1 Button · 2 ButtonLink · 12 BusyMark — 명세 10의 테스트 케이스
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 
 const VARIANTS = ["primary", "secondary", "outline", "ghost", "danger", "text"]
@@ -85,7 +85,7 @@ export default [
       },
       "처리 중 — 너비 그대로 · 다시 눌러도 한 번 · 흐리지 않음 · 이름에 글과 처리 중":
         async (t) => {
-          // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+          // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 클릭이 처리 중이 끝난 뒤에 와 수가 늘었다(SLOWMO=1500 옛 패턴 「3 ≠ 1」)
           await t.openHeld()
           const a = await t.rect("@pend")
           await t.$("@pend").click()
@@ -140,7 +140,7 @@ export default [
           }
         },
       "처리 중인 폼 — Enter로도 두 번째 제출 0": async (t) => {
-        // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누른 Enter가 처리 중이 끝난 뒤에 와 다시 제출됐다(SLOWMO=1500 옛 꼴)
+        // 데모의 처리 중 1.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누른 Enter가 처리 중이 끝난 뒤에 와 다시 제출됐다(SLOWMO=1500 옛 패턴)
         await t.openHeld()
         const input = t.page.locator('[data-testid="pend-form"] input')
         await input.focus()
@@ -224,8 +224,8 @@ export default [
       ) => {
         await t.open()
         const dl = t.page.waitForEvent("download")
-        // 0.5초 막음은 누름 사건의 e.timeStamp(DownloadAnchor.tsx — 사건이 생긴 실제 시각)로 잰다. 쥔 시계(page.clock)는 사건 시각을 멈추지 못해
-        // 두 누름을 쪽 안 한 번에 보낸다(사이 0 — 부하에서 Playwright 두 누름 사이가 0.5초를 넘어 「2 ≠ 1」 · DOUBLE_GAP=600 옛 꼴 빨강)
+        // 0.5초 막음은 클릭 사건의 e.timeStamp(DownloadAnchor.tsx — 사건이 생긴 실제 시각)로 측정한다. 쥔 시계(page.clock)는 사건 시각을 멈추지 못해
+        // 두 클릭을 페이지 안 한 번에 보낸다(사이 0 — 부하에서 Playwright 두 클릭 사이가 0.5초를 넘어 「2 ≠ 1」 · DOUBLE_GAP=600 옛 패턴 실패)
         await t.$("@download").evaluate((a) => {
           a.click()
           a.click()

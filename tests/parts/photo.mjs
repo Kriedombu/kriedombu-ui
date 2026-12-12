@@ -1,8 +1,8 @@
-// 89 Photo · 110 AspectRatio — 명세 40의 테스트 줄 · 유즈케이스 UC-89 · UC-110 · 05 40-19
+// 89 Photo · 110 AspectRatio — 명세 40의 테스트 · 유즈케이스 UC-89 · UC-110 · 05 40-19
 import { placeholderRoles } from "../../components/theme/placeholder.ts"
 import { WAIT_MS } from "../lib.mjs"
 
-// 89 시드 색 자리표시 — 테마 역할 --placeholder-n(components/theme/placeholder.ts)의 라이트 · 다크 값 → 브라우저가 주는 rgb 글
+// 89 시드 색 자리 표시자 — 테마 역할 --placeholder-n(components/theme/placeholder.ts)의 라이트 · 다크 값 → 브라우저가 주는 rgb 글
 const ROLES = {
   light: placeholderRoles("light"),
   dark: placeholderRoles("dark"),
@@ -26,8 +26,8 @@ const contrastIn = (a, b) => {
 const fb = (id) => `[data-testid="${id}"] .kui-photo-fallback`
 
 const state = (t, id) => t.$(`@${id}`).getAttribute("data-photo")
-/** 사진 상태를 기다린다 — 먼저 칸을 화면 안으로: loading="lazy" 그림은 화면 가까이 와야 받기 시작해(HTML 「lazy loading」)
- *  화면 밖 칸은 받는 중 · 받음 · 실패로 넘어가지 않는다(D9에서 데모 절이 늘어 아래 칸이 화면 밖으로 밀리며 UC-89-10이 세 엔진에서 30초 넘김) */
+/** 사진 상태를 기다린다 — 먼저 셀을 화면 안으로: loading="lazy" 그림은 화면 가까이 와야 받기 시작해(HTML 「lazy loading」)
+ *  화면 밖 셀은 받는 중 · 받음 · 실패로 넘어가지 않는다(D9에서 데모 섹션이 늘어 아래 셀이 화면 밖으로 밀리며 UC-89-10이 세 엔진에서 30초 넘김) */
 const waitState = async (t, id, v) => {
   await t.$(`@${id}`).scrollIntoViewIfNeeded()
   return t.page.waitForFunction(
@@ -289,7 +289,7 @@ export default [
               `${mode} 같은 시드 같은 색`
             )
           }
-          // 다크 구역(Scope와 같은 data-theme) 안 — 쪽은 라이트여도 구역의 color-scheme을 따른다
+          // 다크 스코프(Scope와 같은 data-theme) 안 — 페이지는 라이트여도 스코프의 color-scheme을 따른다
           await t.open({ mode: "light" })
           await t
             .$("@tone-3")
@@ -473,7 +473,7 @@ export default [
         async (t) => {
           for (const density of ["compact", "roomy"]) {
             await t.open({ density })
-            // 그리드 칸(높이 160 · 오른쪽 42%)을 그대로 채움
+            // 그리드 셀(높이 160 · 오른쪽 42%)을 그대로 채움
             const cell = await t.$("@fill-none").evaluate((el) => {
               const p = el.parentElement.getBoundingClientRect()
               const b = el.getBoundingClientRect()
@@ -527,7 +527,7 @@ export default [
         },
       "05 40-19 자바스크립트가 꺼지면 alt 글과 자리 바탕": Object.assign(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/photo`, { waitUntil: "load" })
           const img = t.page.locator('[data-testid="fail"] img')
           t.eq(await img.count(), 1, "img 남음")

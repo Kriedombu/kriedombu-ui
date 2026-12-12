@@ -4,7 +4,7 @@
   "path": "dist/card/Panel.d.ts",
   "import": "import { Panel } from \"kriedombu-ui\"",
   "summary": "읽는 내용 한 그룹을 담을 때 — 상세 · 설정 · 폼의 섹션, 표를 담는 패널",
-  "avoid": "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection · 내용 너비 래퍼(self-start · items-start · w-fit) 안에 두지 않음 — 크기 컨테인먼트라 너비 0(래퍼를 늘이거나 Row · Split의 칸에)",
+  "avoid": "눌러서 이동하면 LinkCard · 선택하면 ChoiceCard · 고치면 EditableSection · 내용 너비 래퍼(self-start · items-start · w-fit) 안에 두지 않음 — 크기 컨테인먼트라 너비 0(래퍼를 늘이거나 Row · Split의 영역에)",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -46,7 +46,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "제목 줄 오른쪽 버튼"
+      "description": "제목 행 오른쪽 버튼"
     },
     "aria-label": {
       "required": false,

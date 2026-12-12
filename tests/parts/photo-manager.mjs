@@ -1,4 +1,4 @@
-// 92 PhotoManager — 명세 40의 테스트 줄 · 유즈케이스 UC-92 · 05 40-22 · 23 · 24
+// 92 PhotoManager — 명세 40의 테스트 · 유즈케이스 UC-92 · 05 40-22 · 23 · 24
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -386,7 +386,7 @@ export default {
           await add(t, "pm", [heic])
           await t.$(q("pm", '[data-photo-pending="failed"]')).waitFor()
           await still()
-          // 문서 끝의 react-aria 알림 자리(role="log" 안 빈 img)는 이 컴포넌트 것이 아니라 구역만 본다
+          // 문서 끝의 react-aria 알림 영역(role="log" 안 빈 img)는 이 컴포넌트 것이 아니라 영역만 본다
           t.eq(
             await axe(t.page, '[data-testid="pm"]'),
             "",
@@ -542,7 +542,7 @@ export default {
       await t.$("@pm0-slow").click()
       await add(t, "pm0", [png()])
       await t.$(q("pm0", '[data-photo-pending="uploading"]')).waitFor()
-      // 떠나기는 새로고침으로 잰다(61 「새로고침 — 바뀐 때만 브라우저 경고」와 같은 길). page.close({ runBeforeUnload })는
+      // 떠나기는 새로고침으로 검사한다(61 「새로고침 — 바뀐 때만 브라우저 경고」와 같은 길). page.close({ runBeforeUnload })는
       // 리눅스 웹킷에서 경고 없이 닫히는 때가 있다(맥 Docker 리눅스 웹킷 16번 중 5번 · 새로고침 16번 중 0번 — 2026-12-03 스팀덱 6)
       const seen = []
       t.page.on("dialog", (d) => {

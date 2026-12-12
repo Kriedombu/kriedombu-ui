@@ -1,4 +1,4 @@
-// 118 Prose — 명세 60의 테스트 줄 · UC-118 · 05 60-7 · 60-14
+// 118 Prose — 명세 60의 테스트 · UC-118 · 05 60-7 · 60-14
 import { axe } from "../axe.mjs"
 
 const tab = (t, shift = "") =>

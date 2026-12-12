@@ -137,7 +137,7 @@ export default function ProgressDemo() {
           <ListBusy ms={900} id="list" label="목록 쿼리 바꿈(0.9초)" />
           <ListBusy ms={60000} id="stuck" label="응답 없는 목록" />
           <Popover
-            title="창"
+            title="다이얼로그"
             trigger={
               <Button variant="outline" data-testid="pop">
                 popover
@@ -180,7 +180,7 @@ export default function ProgressDemo() {
           </a>
         </div>
       </Section>
-      <Section id="bar" title="진행 막대">
+      <Section id="bar" title="진행 바">
         <div style={{ maxWidth: 360 }} className="demo-col">
           {[0, 1, 60, 99, 100].map((v) => (
             <ProgressBar

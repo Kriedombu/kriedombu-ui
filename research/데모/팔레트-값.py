@@ -1,4 +1,4 @@
-# 팔레트 판정 화면의 값 — 대런 두 앱(테마.css) + Radix Colors 스케일에서 만든다. 손으로 고른 값은 없다(대비가 모자라면 같은 색상 · 채도에서 밝기만 낮춘다)
+# 팔레트 판정 화면의 값 — 대런 두 앱(테마.css) + Radix Colors 스케일에서 만든다. 직접 고른 값은 없다(대비가 모자라면 같은 색상 · 채도에서 밝기만 낮춘다)
 import json,math,re,sys
 R=sys.argv[1]
 def rgb(h): h=h.lstrip('#'); return [int(h[i:i+2],16)/255 for i in (0,2,4)]
@@ -80,7 +80,7 @@ num={'warn':{k:{'웹':D(w1,d1),'어드민':D(w2,d2)} for k,w1,d1,w2,d2 in [('A',
 import os
 # ── 판정(2026-11-25 「1번 3 6 9 · 2C · 3A · 4C · 5A · 6A · 7A · 8A」)을 모은 마지막 값
 FIN={t:dict(fix[t]) for t in ['web-light','web-dark','admin-light','admin-dark']}
-for t in ('web-light','admin-light'): FIN[t].update({k:x for k,x in Q['warn']['C'][t].items() if k!='danger'})  # 2C는 글자 — 채움(삭제 버튼 · 오류 칸 선)은 대런 값 그대로
+for t in ('web-light','admin-light'): FIN[t].update({k:x for k,x in Q['warn']['C'][t].items() if k!='danger'})  # 2C는 글자 — 채움(삭제 버튼 · 오류 필드 선)은 대런 값 그대로
 FIN['admin-light'].update(Q['adm']['C']['admin-light']); FIN['admin-dark'].update(Q['adm']['C']['admin-dark'])
 for t in FIN: FIN[t].update(G(None,t.endswith('dark')))
 json.dump({'neut':neut,'fix':fix,'Q':Q,'num':num,'fin':FIN},open('팔레트-값.json','w'),ensure_ascii=False,indent=0)

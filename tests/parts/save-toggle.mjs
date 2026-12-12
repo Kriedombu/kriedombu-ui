@@ -1,4 +1,4 @@
-// 6 SaveToggle — 명세 10의 테스트 줄 · UC-6
+// 6 SaveToggle — 명세 10의 테스트 · UC-6
 const btn = (id) => `[data-testid="${id}"] button`
 const pressed = (t, id) => t.$(btn(id)).getAttribute("aria-pressed")
 
@@ -129,7 +129,7 @@ export default {
       },
     "처음부터 켜짐 — 서버 글부터 찬 하트": Object.assign(
       async (t) => {
-        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+        // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
         await t.page.goto(`${t.base}/parts/save-toggle`)
         t.eq(await pressed(t, "on"), "true", "aria-pressed")
         t.eq(
@@ -160,7 +160,7 @@ export default {
     },
     "실패 — 빠르게 두 번 눌러도 앞 되돌림이 지워져 저장된 값(꺼짐)으로 끝남(W2 D2 6)":
       async (t) => {
-        // 데모의 0.4초를 테스트가 옮긴다 — 두 번째 누름이 앞 되돌림보다 먼저 오게(부하와 상관없이).
+        // 데모의 0.4초를 테스트가 옮긴다 — 두 번째 클릭이 앞 되돌림보다 먼저 오게(부하와 상관없이).
         // 심기만 한 시계는 실제 시간을 따라 흐른다 — 열고 멈추는 t.openHeld로(check:test-waits ⑬)
         await t.openHeld()
         await t.$(btn("fails")).click()

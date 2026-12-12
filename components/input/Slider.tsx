@@ -147,7 +147,7 @@ export function Slider({
       )}
     >
       <FieldLabel label={label} />
-      {/* 보이는 값은 낭독에서 감춤 — 손잡이의 aria-valuetext가 같은 값을 읽는다(결정 174 C8) */}
+      {/* 보이는 값은 낭독에서 숨김 — 손잡이의 aria-valuetext가 같은 값을 읽는다(결정 174 C8) */}
       <HeroSlider.Output aria-hidden="true" className="kui-slider-value">
         {({ state }) => formatValue(state.getThumbValue(0))}
       </HeroSlider.Output>

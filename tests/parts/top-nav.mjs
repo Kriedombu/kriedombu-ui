@@ -1,4 +1,4 @@
-// 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 테스트 줄 · UC-80 · 05 60·70-2 · 3 · 10
+// 80 TopNav 뼈대(StickyHeader · NavLinks · NavDrawer · HeaderIconLink) — 명세 60의 테스트 · UC-80 · 05 60·70-2 · 3 · 10
 import { axe } from "../axe.mjs"
 import { WAIT_MS, headerH, headerThinH, openReady } from "../lib.mjs"
 
@@ -6,8 +6,8 @@ const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const inner = (t) => t.rect('[data-testid="header"] .kui-site-header-in')
 /** 헤더가 얇아지는 동안(0.2초) 아래 내용이 16 올라간다 — 내리기는 t.scrolledTo(얇아짐 표시 · 헤더 모션 끝 · 스크롤 멈춤)로.
- *  흐름 안 높이는 아래 바깥 여백으로 그대로라 브라우저의 스크롤 고정(overflow-anchor)이 자리를 당기지 않는다(D8 후속 — 전에는 16만큼 당겼다) */
-/** 임계값 테스트 — 스크롤 고정을 끄고 정확한 자리에서 잰다 */
+ *  흐름 안 높이는 아래 바깥 여백으로 그대로라 브라우저의 스크롤 고정(overflow-anchor)이 위치를 당기지 않는다(D8 후속 — 전에는 16만큼 당겼다) */
+/** 임계값 테스트 — 스크롤 고정을 끄고 정확한 위치에서 검사한다 */
 const exact = async (t, y) => {
   await t.page.evaluate((v) => {
     document.documentElement.style.overflowAnchor = "none"
@@ -40,7 +40,7 @@ export default {
         await exact(t, 64)
         t.eq(await scrolled(t), null, "64 그대로")
         await exact(t, 65)
-        // 얇아지는 모션(0.2초)이 끝난 뒤에 되돌림 임계값을 잰다
+        // 얇아지는 모션(0.2초)이 끝난 뒤에 되돌림 임계값을 측정한다
         await t.scrolledTo(null, { scrolled: true })
         await exact(t, 9)
         t.eq(await scrolled(t), "", "9 얇은 채")
@@ -195,7 +195,7 @@ export default {
           [1023, false],
           [1024, true],
         ]) {
-          // 데모 쪽의 좌우 여백 16 × 2
+          // 데모 페이지의 좌우 여백 16 × 2
           await t.page.setViewportSize({ width: w + 32, height: 800 })
           await t.open()
           t.eq((await t.rect("@shell")).w, w, "셸 너비")
@@ -271,7 +271,7 @@ export default {
         await trig.click()
         const dlg = t.page.getByRole("dialog", { name: "크리돔부" })
         await dlg.waitFor()
-        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 자리(x = 0 ±1)를 잰다
+        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 위치(x = 0 ±1)를 측정한다
         const box = await t.box(dlg)
         t.near(box.x, 0, 1, "왼쪽")
         t.near(box.width, Math.min(288, 375 * 0.85), 1, "너비")
@@ -288,7 +288,7 @@ export default {
           "지금 줄은 구분선 감춤"
         )
         t.eq(await rows.nth(0).getAttribute("aria-current"), "page", "지금 줄")
-        // 지금 줄 = 81 사이드바의 지금 위치와 같은 꼴(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 밴드(위아래 8 안쪽) · 굵은 글
+        // 지금 항목 = 81 사이드바의 지금 위치와 같은 형태(D10 ①): 바탕 nav-active · 글 accent-soft-foreground · 시작 쪽 2px accent 밴드(위아래 8 안쪽) · 굵은 글
         const cur = await rows.nth(0).evaluate((e) => {
           const cs = getComputedStyle(e)
           const bar = getComputedStyle(e, "::before")
@@ -324,7 +324,7 @@ export default {
         )
         t.eq(cur.bar.slice(3), [8, 8, 0], "밴드 위아래 8 · 시작 끝")
         if (cur.iconFg) t.eq(cur.iconFg, cur.fg, "아이콘도 같은 글색")
-        // 다른 줄은 바탕 · 밴드 없음
+        // 다른 항목은 바탕 · 밴드 없음
         const other = await rows
           .nth(1)
           .evaluate((e) => [
@@ -379,7 +379,7 @@ export default {
       t
     ) => {
       await t.open()
-      // 변수는 크기를 본 뒤에 적힌다 — 바쁜 기계에서 늦으니 맞춰질 때까지 기다린다(5초 안에 안 맞으면 아래에서 빨강)
+      // 변수는 크기를 본 뒤에 적힌다 — 바쁜 기계에서 늦으니 맞춰질 때까지 기다린다(5초 안에 안 맞으면 아래에서 실패)
       const varSettled = () =>
         t.page
           .waitForFunction(
@@ -407,7 +407,7 @@ export default {
         )
       )
       t.eq(h, (await t.rect("@header")).h, "변수")
-      // 변수는 붙은 뒤 효과가 적는다 — 하이드레이션 전에 읽으면 CSS 기본값(4rem)이다(check:test-waits ⑰)
+      // 변수는 하이드레이션 후 효과가 적는다 — 하이드레이션 전에 읽으면 CSS 기본값(4rem)이다(check:test-waits ⑰)
       await openReady(t.page, `${t.base}/parts/top-nav#end`)
       await t.scrolledTo(null, { scrolled: true })
       await varSettled()
@@ -429,7 +429,7 @@ export default {
         await t.$("@b-13").focus()
         for (let i = 0; i < 14; i++) {
           await tab(t, "Shift+")
-          // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 자리
+          // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 위치
           await t.still(":focus", { frames: 3 })
           const r = await t.page.evaluate(() => {
             const el = document.activeElement
@@ -443,7 +443,7 @@ export default {
           })
           if (r !== null) t.ok(r >= -0.5, `가림 ${r}`)
         }
-        // 헤더가 얇아지는 200ms 동안 스크롤 고정이 자리를 당긴다 — 끝난 뒤의 자리에서
+        // 헤더가 얇아지는 200ms 동안 스크롤 고정이 위치를 당긴다 — 끝난 뒤의 위치에서
         const { y: y0 } = await t.scrolledTo(500, { scrolled: true })
         await t.$('[data-testid="cart"] a').focus()
         t.eq(
@@ -453,7 +453,7 @@ export default {
           true,
           "표시"
         )
-        // 끌었다면 포커스 다음 그림 템플릿(page-vars)에 — 그 템플릿이 지나고 스크롤이 멈춘 자리
+        // 끌었다면 포커스 다음 그림 템플릿(page-vars)에 — 그 템플릿이 지나고 스크롤이 멈춘 위치
         await t.frames(2)
         t.near((await t.settledScroll()).top, y0, 1, "끌지 않음")
         // Tab으로 헤더에 들어와도 같다

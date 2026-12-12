@@ -1,4 +1,4 @@
-// 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 테스트 줄 · UC-100 · 05 60·70-34
+// 100 AriaRouter · AppLink · RouteAnnouncer — 명세 70의 테스트 케이스 · UC-100 · 05 60·70-34
 import { holdScripts } from "../behavior-lib.mjs"
 import { ABSENT_MS, NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import { gone, hydrated, settle } from "../overlay-lib.mjs"
@@ -62,8 +62,8 @@ export default {
       },
     "UC-100-10 고스트 클릭 — 누르면 사라지는 버튼의 둘째 누름은 아래 버튼에 닿지 않음 · 500ms 뒤 누름은 지나감 · 운영 체제가 따로 본 누름(클릭 수 1)은 사이가 0이어도 지나감 · 같은 버튼 두 번은 둘 다(결정 186)":
       async (t) => {
-        // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 데모를 바꾸지 않고 날 버튼 둘을 겹쳐 놓고 잰다.
-        // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 두 누름 사이가 늘어도 같은 연속 클릭으로 갈린다(옛 꼴 아래 1번)
+        // 지킴이(components/behavior/ghost-click.ts)는 DOM 사건 단계에서 듣는다 — 데모를 바꾸지 않고 네이티브 버튼 둘을 겹쳐 놓고 검사한다.
+        // 쥔 시계라 두 클릭 사이 performance.now가 0 — 부하로 두 클릭 사이가 늘어도 같은 연속 클릭으로 갈린다(옛 패턴 아래 1번)
         await t.openHeld()
         await hydrated(t, '[data-testid="menu"]')
         await t.page.evaluate(() => {
@@ -106,7 +106,7 @@ export default {
         await t.tick(600)
         await press(60, 1)
         t.eq((await got()).under, 1, "500ms 뒤 누름은 지나감")
-        // 같은 연속 클릭인가는 운영 체제의 클릭 수로 가른다 — 클릭 수 1이면 쥔 시계로 사이가 0이어도 따로 누른 한 번(옛 꼴 아래 1번)
+        // 같은 연속 클릭인가는 운영 체제의 클릭 수로 가른다 — 클릭 수 1이면 쥔 시계로 사이가 0이어도 따로 누른 한 번(옛 패턴 아래 1번)
         await t.tick(600)
         await t.page.evaluate(() => {
           const top = document.createElement("button")
@@ -127,8 +127,8 @@ export default {
       },
     "UC-100-09 이탈 확인 — 묻는 동안 · 「계속 입력」 뒤 내비게이션 진행 바(72)가 돌지 않음 · 떠나기는 그대로 앱 이동(W2 D2 100)":
       async (t) => {
-        // 지연 주입 — 메뉴 판이 닫히는 모션을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21템플릿 뒤에 묻는다). 부하의 파이어폭스에서
-        // 메뉴가 늦게 닫혀 누른 뒤 150ms가 지나 막대가 먼저 떴다(21ms 깜박임 — 잼). 이 주입으로 그 늦음을 늘 만든다
+        // 지연 주입 — 메뉴 패널이 닫히는 모션을 3초로(안내는 메뉴가 닫힌 뒤 · 최대 21템플릿 뒤에 묻는다). 부하의 파이어폭스에서
+        // 메뉴가 늦게 닫혀 누른 뒤 150ms가 지나 바가 먼저 떴다(21ms 깜박임 — 측정). 이 주입으로 그 늦음을 늘 만든다
         await t.page.addInitScript(() =>
           document.addEventListener("DOMContentLoaded", () => {
             const st = document.createElement("style")
@@ -144,7 +144,7 @@ export default {
           await start(t)
           await t.$("@router-memo").fill("문 앞에 놓아 주십시오")
           await t.wait(100)
-          // 막대가 붙고 떨어진 것을 쪽 안에서 적는다(누른 때부터)
+          // 바가 붙고 떨어진 것을 페이지 안에서 적는다(누른 때부터)
           await t.page.evaluate(() => {
             const now = () =>
               Boolean(document.querySelector('[data-slot="nav-progress"]'))
@@ -165,7 +165,7 @@ export default {
             .locator(ASK)
             .waitFor({ state: "visible", timeout: WAIT_MS })
           await settle(t)
-          // 막대가 보이는 때(누른 뒤 150ms)를 넉넉히 지난 뒤 — 옛 꼴은 이때 막대가 떠 15초 돌았다
+          // 바가 보이는 때(누른 뒤 150ms)를 넉넉히 지난 뒤 — 옛 패턴은 이때 바가 떠 15초 돌았다
           await t.page.waitForFunction(
             () => performance.now() - window.__at > 400
           )
@@ -249,12 +249,12 @@ export default {
     "UC-100-06 Enter는 앱 이동 · 가운데 누름 · ⌘/Ctrl 누름은 새 탭(지금 화면 그대로)":
       async (t, { ctx }) => {
         await start(t)
-        // 웹킷(Playwright)의 가운데 누름은 지금 탭을 옮겨 버린다(브라우저 흉내 — 컴포넌트 밖) — 보조 키 누름만 잰다
+        // 웹킷(Playwright)의 가운데 클릭은 지금 탭을 옮겨 버린다(브라우저 흉내 — 컴포넌트 밖) — 보조 키 클릭만 검사한다
         const hows =
           t.engine === "webkit" ? ["modifier"] : ["middle", "modifier"]
         for (const how of hows) {
           // 새 탭이 생길 때까지 — 시각 한도로 끊지 않는다(부하의 파이어폭스는 탭이 생기는 데 2-20초 · 36 UC-36-06에서 잼).
-          // 웹킷(Playwright)은 보조 누름의 새 탭을 만들지 않으므로 「안 생김」을 재는 그 엔진만 4초를 본다
+          // 웹킷(Playwright)은 보조 클릭의 새 탭을 만들지 않으므로 「안 생김」을 검사하는 그 엔진만 4초를 본다
           const tab = ctx
             .waitForEvent(
               "page",
@@ -269,9 +269,9 @@ export default {
           if (how === "middle") await t.$("@inner").click({ button: "middle" })
           else await t.$("@inner").click({ modifiers: ["ControlOrMeta"] })
           const p = await tab
-          // 웹킷(Playwright)은 보조 누름의 새 탭을 만들지 않는다 — 앱 이동이 아니라는 것(지금 화면 · 같은 문서)만 잰다
+          // 웹킷(Playwright)은 보조 클릭의 새 탭을 만들지 않는다 — 앱 이동이 아니라는 것(지금 화면 · 같은 문서)만 검사한다
           if (p) {
-            // 그 주소로 가기 시작할 때까지(다 받기는 재지 않음)
+            // 그 주소로 가기 시작할 때까지(다 받기는 검사하지 않음)
             await p.waitForURL(/\/parts\/mark$/, {
               waitUntil: "commit",
               timeout: NEW_TAB_TIMEOUT,

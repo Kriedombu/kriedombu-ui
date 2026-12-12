@@ -19,9 +19,9 @@ export type TruncateProps = DomProps & {
   children: string
   /** 2 이상이면 그 줄 수에서 자른다 */
   lines?: number
-  /** 표 칸의 최대 너비(대런은 칸마다 8-18rem) */
+  /** 표 셀의 최대 너비(대런은 셀마다 8-18rem) */
   maxWidth?: string
-  /** 툴팁 글 — 기본은 children, null이면 툴팁을 달지 않는다(포커스 자리도 없음) */
+  /** 툴팁 글 — 기본은 children, null이면 툴팁을 달지 않는다(포커스 위치도 없음) */
   title?: string | null
   /** 링크 · 버튼 안에 있으면 false — 감싼 것이 포커스를 받는다 */
   isFocusable?: boolean
@@ -47,7 +47,7 @@ export function Truncate({
       )
     measure()
     const stop = observeSize(el, measure)
-    // 글꼴이 늦게 와도 다시 잰다
+    // 글꼴이 늦게 와도 다시 측정한다
     void document.fonts?.ready.then(measure)
     return stop
   }, [children, lines])
@@ -65,7 +65,7 @@ export function Truncate({
         ref={ref}
         data-cut={cut ? "" : undefined}
         className="kui-truncate"
-        // 받은 최대 너비는 변수로 — CSS가 칸 안에 묶는다(표 칸 밖은 min(최대, 100%) · 결함 F17). 인라인 max-width는 CSS의 100%를 덮었다
+        // 받은 최대 너비는 변수로 — CSS가 셀 안에 묶는다(표 셀 밖은 min(최대, 100%) · 결함 F17). 인라인 max-width는 CSS의 100%를 오버라이드했다
         style={
           {
             "--kui-truncate-max": maxWidth,

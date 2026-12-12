@@ -54,7 +54,7 @@ export default function TextAreaDemo() {
             onChange={setMemo}
           />
           <TextArea data-testid="two" label="두 줄" rows={2} />
-          <TextArea data-testid="next" label="다음 칸" rows={2} />
+          <TextArea data-testid="next" label="다음 필드" rows={2} />
           <button type="submit" hidden />
         </form>
         <TestOut data-testid="memo-out">{JSON.stringify(memo)}</TestOut>
@@ -113,7 +113,7 @@ export default function TextAreaDemo() {
             <TextArea
               key={id}
               data-testid={`s-${id}`}
-              label={`칸 ${id}`}
+              label={`필드 ${id}`}
               defaultValue={LONG.join("\n")}
               {...p}
             />

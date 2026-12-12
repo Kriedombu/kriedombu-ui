@@ -1,4 +1,4 @@
-// 화면6 · 6r 로그인 — 명세 70 화면6(테스트: 하이드레이션 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 판 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
+// 화면6 · 6r 로그인 — 명세 70 화면6(테스트: 하이드레이션 전에 적고 제출해도 글이 남음 · 폰 세로 스크롤 0 · 오류 글이 떠도 패널 위쪽이 화면 안) · UC-화면6-01-13 · 05 60·70-27
 import { K } from "../lib.mjs"
 import { holdScripts } from "../behavior-lib.mjs"
 import {
@@ -11,7 +11,7 @@ import {
   until,
 } from "./_lib.mjs"
 
-// 판은 템플릿이 그림(결정 162 G15 — FocusPage header) — 한 열의 판
+// 패널은 템플릿이 그림(결정 162 G15 — FocusPage header) — 한 열의 패널
 const PANEL = '[data-slot="focus-main"] > [data-slot="panel"]'
 const BTN = '[data-testid="login"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
@@ -25,7 +25,7 @@ export default {
   path: "/screens/login",
   tests: {
     ...stateTests(),
-    "W2 판정 4 — 판 위 이름: 고리 24(테두리 5 · accent) + 이름 20/28 · 700 · 고리↔글 8 · 판과 사이 16":
+    "W2 판정 4 — 판 위 이름: 고리 24(테두리 5 · accent) + 이름 20/28 · 700 · 고리↔글 8 · 패널과 사이 16":
       async (t) => {
         await begin(t)
         await t.open()
@@ -68,7 +68,7 @@ export default {
         t.near(gap, 8, 0.5, "고리↔글 8")
         const n = await box(t, name)
         const p = await box(t, PANEL)
-        t.near(p.y - (n.y + n.height), 16, 0.5, "판과 사이 16")
+        t.near(p.y - (n.y + n.height), 16, 0.5, "패널과 사이 16")
       },
     "UC-화면6-01 1280 · 375 — 가운데 판 하나 최대 400 · 바깥 --gut · 칸 사이 --k · primary 버튼 꽉 참 · 별표 없음":
       async (t) => {
@@ -256,7 +256,7 @@ export default {
         const release = await holdScripts(t, "/screens/login", BTN)
         await fill(t, "manager@example.com", "password1")
         await t.page.locator('input[name="keep"]').evaluate((i) => i.click())
-        // 웹킷은 하이드레이션 전 누름의 기다림이 끝나지 않는다(잼) — 같은 누름 사건을 바로 보낸다
+        // 웹킷은 하이드레이션 전 클릭의 기다림이 끝나지 않는다(측정) — 같은 클릭 사건을 바로 보낸다
         await t.$(BTN).dispatchEvent("click")
         await t.wait(300)
         t.ok(t.page.url().endsWith("/screens/login"), "그대로")

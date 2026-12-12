@@ -25,7 +25,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "HTML 글 — 꼴은 컴포넌트가 정함"
+      "description": "HTML 글 — 형태는 컴포넌트가 정함"
     }
   },
   "passthrough": [

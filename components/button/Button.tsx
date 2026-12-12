@@ -15,7 +15,7 @@ import { StableLabel } from "./StableLabel.tsx"
 
 export type ButtonVariant =
   "primary" | "secondary" | "outline" | "ghost" | "danger" | "text"
-/** md 버튼 높이 · sm 구역의 「수정」(글 그대로) · xs 표 안 처리(12/16) */
+/** md 버튼 높이 · sm 섹션의 「수정」(글 그대로) · xs 표 안 처리(12/16) */
 export type ButtonSize = "md" | "sm" | "xs"
 
 /** 스피너 · 그림이 글의 어느 쪽에 서는지 — start 앞 · end 뒤 */
@@ -34,9 +34,9 @@ export type ButtonProps = DomProps & {
   /** 처리 중에 읽는 글 — 글을 보이지 않는 처리 중(기본)은 보이는 이름 뒤에 붙어 읽힌다(「저장 처리 중」).
    *  버튼 글의 동사를 되풀이하지 않는다(「저장 저장 중」 — 결정 174 C4). showPendingLabel이면 보이는 글 */
   pendingLabel?: string
-  /** 처리 중 글을 보이게(확인 창) */
+  /** 처리 중 글을 보이게(확인 다이얼로그) */
   showPendingLabel?: boolean
-  /** 처리 중 글을 보일 때 스피너의 자리 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름 · W2 D2 1). 글을 보이지 않는 처리 중은 늘 가운데 */
+  /** 처리 중 글을 보일 때 스피너의 위치 — start 글 앞 · end 글 뒤(HeroUI v2 Button의 같은 이름 · W2 D2 1). 글을 보이지 않는 처리 중은 늘 가운데 */
   spinnerPlacement?: SpinnerPlacement
   /** 글이 바뀌는 버튼이 미리 알려 주는 나올 글 */
   labels?: readonly ReactNode[]
@@ -81,7 +81,7 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
-  // 제출 버튼은 폼의 함수 action이 도는 동안 스스로 처리 중(useFormStatus — 앱이 isPending을 넘기지 않아도 · 결정 198 ③)
+  // 제출 버튼은 폼의 함수 action이 도는 동안 스스로 처리 중(useFormStatus — 앱이 isPending을 전달하지 않아도 · 결정 198 ③)
   const formPending = useFormStatus().pending && type === "submit"
   // 하이드레이션 전 제출을 막는 FormFrame 안의 제출 버튼 — 모양 그대로 aria-disabled(05 「105」 · 흐리지 않음 data-gate)
   const gated = useFormGate() && type === "submit"
@@ -91,7 +91,7 @@ export function Button({
   })
   const copy = useCopy()
   const busy = pendingLabel ?? copy.button.pending
-  // 처리 중 글 — 스피너(16)를 글 앞(start) 또는 뒤(end)에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 데모.jsx 63 · W2 D2 1). 너비를 잡는 겹친 글에는 같은 자리에 같은 크기의 빈 자리
+  // 처리 중 글 — 스피너(16)를 글 앞(start) 또는 뒤(end)에 나란히(사이 = 아이콘 ↔ 글 · 명세 50 나 · 데모.jsx 63 · W2 D2 1). 너비를 잡는 겹친 글에는 같은 위치에 같은 크기의 빈 공간
   const atEnd = spinnerPlacement === "end"
   const shown =
     showPendingLabel && isPending ? (
@@ -154,9 +154,9 @@ export function Button({
       )}
     </HeroButton>
   )
-  // react-aria는 처리 중인 제출 버튼을 type="button"으로 바꾼다 — 칸이 하나인 폼은 그래도 Enter로 제출된다(HTML 암묵 제출).
+  // react-aria는 처리 중인 제출 버튼을 type="button"으로 바꾼다 — 필드가 하나인 폼은 그래도 Enter로 제출된다(HTML 암묵 제출).
   // 꺼진 제출 버튼이 폼의 기본 버튼면 막힌다.
-  // 나무 꼴은 늘 같게 둔다 — 처리 중에 꼴이 바뀌면 버튼이 다시 붙어 포커스가 body로 빠진다(파이어폭스 · 창 57에서 잼)
+  // 트리 구조는 늘 같게 둔다 — 처리 중에 구조가 바뀌면 버튼이 다시 붙어 포커스가 body로 빠진다(파이어폭스 · 다이얼로그 57에서 측정)
   return (
     <>
       {isPending && type === "submit" && (

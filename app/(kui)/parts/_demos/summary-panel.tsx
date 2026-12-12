@@ -10,7 +10,7 @@ import {
 
 import { EN60, KO60, Section } from "./_section"
 
-/** 45 TotalsList — 금액 줄과 합계 */
+/** 45 TotalsList — 금액 행과 합계 */
 function Totals({ total = "123,000원" }: { total?: string }) {
   return (
     <TotalsList
@@ -32,7 +32,7 @@ const ACTS = [
   { who: "이도윤", what: "메모를 남겼습니다", when: "2026.11.25 09:40" },
   { who: " ", what: "자동 처리", when: "2026.11.24 18:00" },
 ]
-/** 스크린샷 비교 짝(데모 사이드 영역r 활동 카드)과 같은 기록 셋 — 시각 글 꼴은 앱의 것(명세 40의 54) */
+/** 스크린샷 비교 짝(데모 사이드 영역r 활동 카드)과 같은 기록 셋 — 시각 글 형식은 앱의 것(명세 40의 54) */
 const SAMPLE_ACTS = [
   {
     who: "김민지",
@@ -57,8 +57,8 @@ export default function SummaryPanelDemo() {
     <>
       <Section
         id="two"
-        title="두 열(부모 800 이상) — 사이드 영역의 요약 판"
-        note="내릴 때 따라오는 것은 판이 아니라 템플릿 사이드 영역 자리째 — DetailPage · FormPage asideSticky(결정 161 G7-8 · /parts/detail-page 「사이드 영역 따라옴」)"
+        title="두 열(부모 800 이상) — 사이드 영역의 요약 패널"
+        note="내릴 때 sticky인 것은 패널이 아니라 템플릿 사이드 영역 슬롯째 — DetailPage · FormPage asideSticky(/parts/detail-page 「사이드 영역 따라옴」)"
       >
         <Split data-testid="split">
           <div data-testid="main-col" style={{ display: "grid", gap: 12 }}>

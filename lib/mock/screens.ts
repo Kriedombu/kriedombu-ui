@@ -1,6 +1,6 @@
 // 샘플 화면의 목 처리 — 조회는 강제 상태(빈 · 많음 · 긴 문자열 · 거절 · 성공 · 성공 + 경고)를 여기서 낸다.
-// 명령은 강제 거절이면 그 화면의 거절 · 강제 경고면 성공 + 경고 · 칸 오류면 422. 모두 복사본으로 내보낸다(C-026 ①)
-// 판(version) 409 · 같은 키 재생은 제거했다(D1 ① — 앱의 서버 몫). 버전 번호는 화면이 다시 그릴 때 쓰는 값으로만 남는다
+// 명령은 강제 거절이면 그 화면의 거절 · 강제 경고면 성공 + 경고 · 필드 오류면 422. 모두 복사본으로 내보낸다(C-026 ①)
+// 버전(version) 409 · 같은 키 재생은 제거했다(D1 ① — 앱의 서버 담당). 버전 번호는 화면이 다시 그릴 때 쓰는 값으로만 남는다
 import { copy, won } from "@/lib/screens/copy"
 import { screenCopy } from "@/lib/screens/screen-copy"
 import type {
@@ -42,7 +42,7 @@ import {
 
 const sc = screenCopy
 
-/** 강제한 명령 결과 — 조회 응답에 실어 화면이 처음부터 그 결과를 그린다 */
+/** 강제한 명령 결과 — 조회 응답에 포함해 화면이 처음부터 그 결과를 그린다 */
 function outcome(
   state: ScreenState | null,
   reject: { title: string; detail?: string; code: string },
@@ -292,7 +292,7 @@ export function placeOrder({ body, state }: Ctx<PlaceBody>) {
   s.db.placed.set(id, placed)
   return ok(clone(placed), 201)
 }
-/** 낸 주문(완료 화면) — 명령은 브라우저 쪽 사본에서 돌므로 화면(서버)은 번호 꼴(A-000)만 보고 정적 값으로 낸다.
+/** 낸 주문(완료 화면) — 명령은 브라우저 쪽 사본에서 돌므로 화면(서버)은 번호 형식(A-000)만 보고 정적 값으로 낸다.
  *  강제 경고(warn)면 성공 + 경고 */
 export function getPlaced({ params, state }: Ctx<undefined>) {
   if (!/^A-\d{3}$/.test(params.id ?? "")) return notFound()
@@ -444,7 +444,7 @@ export function createProduct({ body, state }: Ctx<CreateBody>) {
     201
   )
 }
-/** 사진 묶음의 응답 — 목록 · 대표 · 판 */
+/** 사진 그룹의 응답 — 목록 · 대표 · 버전 */
 const photoSet = (db: ReturnType<typeof store>["db"]) => ({
   photos: clone(db.photos),
   cover: db.photosCover,

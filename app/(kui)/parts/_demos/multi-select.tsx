@@ -39,11 +39,11 @@ export default function MultiSelectDemo() {
           <TestOut data-testid="base-value">{v.join(",")}</TestOut>
           <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
-            다음 칸
+            다음 필드
           </Button>
         </div>
       </Section>
-      <Section id="narrow" title="좁은 칸 — 말줄임과 툴팁">
+      <Section id="narrow" title="좁은 필드 — 말줄임과 툴팁">
         <div className="demo-box" style={{ width: 160, maxWidth: "100%" }}>
           <MultiSelect
             data-testid="cut"
@@ -59,7 +59,7 @@ export default function MultiSelectDemo() {
           />
         </div>
       </Section>
-      <Section id="format" title="칸에 보일 글을 앱이 정함">
+      <Section id="format" title="필드에 보일 글을 앱이 정함">
         <div className="demo-box" style={{ width: 240, maxWidth: "100%" }}>
           <MultiSelect
             data-testid="format"

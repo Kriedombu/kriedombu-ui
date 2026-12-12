@@ -2,10 +2,10 @@
 
 // 92 사진 관리 — 올리기 · 순서 · 대표 · 변경 · 삭제. 파일을 저장하지 않고 주소만 받는다(줄이기 · 저장은 앱).
 // 대런 어드민 app/(admin)/products/_components/product-photos.tsx:81-889 · 복원-A 92r
-//  - 대표는 순서와 따로 — 「대표 지정」은 순서를 바꾸지 않고 배지가 사진을 따라간다. 대표를 삭제하면 남은 첫 장이 대표(확인 창에 한 줄)
+//  - 대표는 순서와 따로 — 「대표 지정」은 순서를 바꾸지 않고 배지가 사진을 따라간다. 대표를 삭제하면 남은 첫 장이 대표(확인 다이얼로그에 한 줄)
 //  - 누를 때마다 저장, 한 번에 하나(저장 중 누르면 상태 글) · 여러 장은 한 장씩 차례로 · 형식이 틀린 파일은 자리를 먹지 않음
-//  - 실패: 그 줄에 이유 + 「다시 업로드」 · 충돌(conflict)은 구역 알림 + 「새로고침」(끝나면 포커스는 제목)
-//    · 끊김 · 5xx(unsure)는 새로 받아 이미 붙은 줄을 제거하고 나머지만 다시 · 오프라인이면 온라인이 된 뒤 새로 받음
+//  - 실패: 그 항목에 이유 + 「다시 업로드」 · 충돌(conflict)은 섹션 얼럿 + 「새로고침」(끝나면 포커스는 제목)
+//    · 끊김 · 5xx(unsure)는 새로 받아 이미 붙은 항목을 제거하고 나머지만 다시 · 오프라인이면 온라인이 된 뒤 새로 받음
 //  - 업로드 중 떠나면 안내(61 useLeaveGuard — 새로고침 · 탭 닫기는 브라우저 경고)
 /* eslint-disable @next/next/no-img-element */
 import {
@@ -72,7 +72,7 @@ export type PhotoManagerProps = DomProps & {
   emptyText?: ReactNode
   onUpload: (file: File, options: { replace?: string }) => Promise<PhotoResult>
   onArrange: (change: PhotoArrange) => Promise<PhotoResult>
-  /** 새로고침 — 앱이 images · cover를 새로 넘긴다 */
+  /** 새로고침 — 앱이 images · cover를 새로 전달한다 */
   onReload: () => Promise<unknown>
 }
 
@@ -133,7 +133,7 @@ export function PhotoManager({
   const [list, setList] = useRenderState<readonly ManagedImage[]>(images)
   const [cover, setCover] = useRenderState(coverProp)
   const [seen, setSeen] = useState(images)
-  // 앱이 새 목록을 주면 그것으로(렌더 중 맞추기) — 키가 같은 줄은 그대로 남아 포커스 · 올리는 줄 · 상태 글이 흔들리지 않는다
+  // 앱이 새 목록을 주면 그것으로(렌더 중 맞추기) — 키가 같은 항목은 그대로 남아 포커스 · 올리는 항목 · 상태 글이 흔들리지 않는다
   if (images !== seen) {
     setSeen(images)
     setList(images)
@@ -168,9 +168,9 @@ export function PhotoManager({
     key: string
     opener: HTMLElement | null
   } | null>(null)
-  /** 삭제 뒤 포커스 — undefined 삭제 안 함(연 버튼) · null 마지막 한 장(올리기) · 키 그 줄의 삭제 */
+  /** 삭제 뒤 포커스 — undefined 삭제 안 함(연 버튼) · null 마지막 한 장(올리기) · 키 그 항목의 삭제 */
   const afterRemove = useRef<string | null | undefined>(undefined)
-  /** 확인 창(56)이 닫힌 뒤 연 삭제 버튼이 사라졌을 때의 자리 */
+  /** 확인 다이얼로그(56)가 닫힌 뒤 연 삭제 버튼이 사라졌을 때의 위치 */
   const removeReturn = useRef<HTMLElement | null>(null)
   const addInput = useRef<HTMLInputElement>(null)
   const replaceInput = useRef<HTMLInputElement>(null)
@@ -185,7 +185,7 @@ export function PhotoManager({
   // 업로드 중 떠나면 안내(05 40-24 — 61에 등록)
   useLeaveGuard({ isDirty: uploading })
 
-  // 끊김 · 5xx 뒤 새로고침 — 이 화면이 알던 목록과 새 목록을 견주어 붙은 줄을 제거한다
+  // 끊김 · 5xx 뒤 새로고침 — 이 화면이 알던 목록과 새 목록을 견주어 붙은 항목을 제거한다
   const checkAfter = useRef<string[] | null>(null)
   const [synced, setSynced] = useState(0)
   const waitOnline = useRef(false)
@@ -239,7 +239,7 @@ export function PhotoManager({
   /**
    * 같은 사진의 같은 버튼 → 없으면 옆(아래로 · 위로 · 변경) → 제목. 바뀐 목록을 그린 뒤(레이아웃 효과)에 준다 —
    * 그림 템플릿 두 번 뒤에 주면 느린 엔진에서 아직 옛 목록이라, 옮긴 사진의 옛 「위로」(곧 사라짐)나 새 사진 키가 없어 제목에 갔다
-   * (스팀덱 Windows WebKit UC-92-03 · 06 포커스가 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 빨강 2026-12-10).
+   * (스팀덱 Windows WebKit UC-92-03 · 06 포커스가 H3 · BODY에 30초 · 맥 LATE_RENDER=50 주입 12/12 실패 2026-12-10).
    * 요청은 목록 바꿈(apply)과 같은 일괄 그림에 들어간다(React 자동 일괄 — 같은 일감 안의 상태 바꿈)
    */
   const focusWant = useRef<{ key: string; action: Action } | null>(null)
@@ -341,11 +341,11 @@ export function PhotoManager({
           ? c.coverNow(keys.indexOf(nextCover) + 1)
           : "")
     )
-    // 다음 줄의 삭제 → 마지막 한 장이었으면 올리기
+    // 다음 항목의 삭제 → 마지막 한 장이었으면 올리기
     afterRemove.current = keys[Math.min(index, keys.length - 1)] ?? null
   }
 
-  /** 한 장 — 성공이면 새 목록, 끊김이면 "unsure", 아니면 그 줄에 이유 */
+  /** 한 장 — 성공이면 새 목록, 끊김이면 "unsure", 아니면 그 항목에 이유 */
   const uploadOne = async (
     p: Pending
   ): Promise<readonly ManagedImage[] | "unsure" | null> => {
@@ -411,7 +411,7 @@ export function PhotoManager({
         focusLater(after[at].key, "replace")
       } else setStatus(c.uploaded(after.length, after.length))
     }
-    // 못 올린 것이 있으면 묶음 끝에 한 줄(줄 상태만으로는 읽히지 않는다)
+    // 못 올린 것이 있으면 묶음 끝에 한 줄(항목 상태만으로는 읽히지 않는다)
     const missed = rejected + items.length - added
     if (missed) {
       const total = listRef.current.length
@@ -497,10 +497,10 @@ export function PhotoManager({
   const actionText = (a: "up" | "down" | "first") => c[a]
 
   return (
-    // 판은 48 — 제목이 구역 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 포커스 자리)
+    // 패널은 48 — 제목이 섹션 이름(aria-labelledby) · titleRef를 주어 제목이 tabIndex=-1(충돌 뒤 포커스 위치)
     <PanelFrame
       {...domProps(rest)}
-      // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 구역 이름을 그대로 둔다(UC-92-12 · Panel 기본 div는 결정 174 D1)
+      // 사진 관리는 상태 글 · 순서 바꾸기가 있는 한 덩어리 — 섹션 이름을 그대로 둔다(UC-92-12 · Panel 기본 div는 결정 174 D1)
       as="section"
       slot="photo-manager"
       title={title ?? c.title}
@@ -633,7 +633,7 @@ export function PhotoManager({
                         ? i < list.length - 1
                         : img.key !== cover
                   const Icon = ICON[a]
-                  // 없는 버튼은 같은 너비 빈자리 — 줄마다 버튼 x가 같다
+                  // 없는 버튼은 같은 너비 빈자리 — 항목마다 버튼 x가 같다
                   if (!show)
                     return (
                       <span
@@ -710,7 +710,7 @@ export function PhotoManager({
           ))}
         </ol>
       )}
-      {/* 삭제 확인(56) — 버튼으로만 닫히고 처리 중에는 잠김. 닫힌 뒤 포커스는 연 삭제 버튼, 그 줄이 지워졌으면 returnFocus(다음 줄의 삭제 · 없으면 올리기) */}
+      {/* 삭제 확인(56) — 버튼으로만 닫히고 처리 중에는 잠김. 닫힌 뒤 포커스는 연 삭제 버튼, 그 항목이 지워졌으면 returnFocus(다음 항목의 삭제 · 없으면 올리기) */}
       {removing && (
         <ConfirmDialog
           isOpen

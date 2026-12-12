@@ -12,7 +12,7 @@ export const okTiles = <StatTiles label="요약" total={10} tiles={ok} />
 export const bad: StatTile[] = [
   // @ts-expect-error 글 값에는 단위가 없다 — 「플러스 등급」 꼬리 글은 hint(G8-4)
   { id: "a", label: "등급", value: "플러스", unit: "등급" },
-  // @ts-expect-error 값 자리는 노드를 받지 않는다(닫힌 꼴 — G8-1)
+  // @ts-expect-error 값 슬롯은 노드를 받지 않는다(닫힌 패턴 — G8-1)
   { id: "b", label: "등급", value: <b>플러스</b> },
 ]
 

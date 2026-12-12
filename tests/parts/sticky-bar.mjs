@@ -1,4 +1,4 @@
-// 60 StickyBar — 명세 50의 테스트 줄 · UC-60
+// 60 StickyBar — 명세 50의 테스트 · UC-60
 import { openAxe } from "../open-axe.mjs"
 import { focusIs, gone, num, openBy, shown } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
@@ -14,28 +14,28 @@ const floatH = (t) =>
       document.documentElement.style.getPropertyValue("--kui-float-h") || "0"
     )
   )
-/** 아래 고정 막대 몫(쉬는 높이 합 — 결정 161 G14) */
+/** 하단 고정 바 몫(쉬는 높이 합 — 결정 161 G14) */
 const bottomH = (t) =>
   t.page.evaluate(() =>
     parseFloat(
       document.documentElement.style.getPropertyValue("--kui-bottom-h") || "0"
     )
   )
-/** 포커스가 막대 안의 어느 줄 · 조각인가 */
+/** 포커스가 고정 바 안의 어느 행 · 조각인가 */
 const inBar = (t) =>
   t.page.evaluate(() => {
     const a = document.activeElement
     return `${a?.closest('[data-slot="sticky-bar-item"]')?.dataset.testid ?? ""}/${a?.dataset.slot ?? ""}`
   })
-/** 펼침 · 접음 · 너비 바꿈 뒤 막대가 멈출 때까지 — 접는 칸의 모션이 끝나고 막대 상자가 그림 템플릿 둘 동안 같을 때(시각을 세지 않는다) */
+/** 펼침 · 접음 · 너비 바꿈 뒤 고정 바가 멈출 때까지 — 접는 영역의 모션이 끝나고 바 상자가 그림 템플릿 둘 동안 같을 때(시각을 세지 않는다) */
 const steady = async (t) => {
   await t.still(FOLD)
   await t.still(BAR)
 }
-/** 수량 칸(16)의 입력 · 늘림 버튼 */
+/** 수량 필드(16)의 입력 · 늘림 버튼 */
 const qty = (id) => `[data-testid="${id}"] input:not([type="hidden"])`
 const qtyMore = (id) => `[data-testid="${id}"] button[slot="increment"]`
-/** 포커스가 그 수량 칸의 입력인가 */
+/** 포커스가 그 수량 필드의 입력인가 */
 const qtyFocused = async (t, id, what) => {
   let got = ""
   for (let i = 0; i < 50; i++) {
@@ -153,7 +153,7 @@ export default [
           await t.$(qty("q0")).focus()
           for (let i = 0; i < 24; i++) {
             await t.page.keyboard.press("Tab")
-            // 브라우저의 포커스 스크롤 · 막대 위로 올림(page-vars — 포커스 다음 그림 템플릿)이 끝난 뒤의 자리
+            // 브라우저의 포커스 스크롤 · 고정 바 위로 올림(page-vars — 포커스 다음 그림 템플릿)이 끝난 뒤의 위치
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const a = document.activeElement
@@ -171,7 +171,7 @@ export default [
         async (t) => {
           await t.open()
           const bar = await t.rect(BAR)
-          // 막대에 반쯤 가린 칸을 만든다
+          // 고정 바에 반쯤 가린 필드를 만든다
           await t.page.evaluate((top) => {
             const el = document.querySelector(
               '[data-testid="q5"] input:not([type="hidden"])'
@@ -195,7 +195,7 @@ export default [
       "줄 제거 — 다음(없으면 앞) 줄의 같은 버튼 · 마지막이면 막대 밖 마지막 칸(UC-60-05)":
         async (t) => {
           await t.open()
-          // 수량 칸 안의 버튼(늘림)에서 나왔으면 그 칸의 입력으로 돌아온다
+          // 수량 필드 안의 버튼(늘림)에서 나왔으면 그 필드의 입력으로 돌아온다
           await t.$(qtyMore("q3")).focus()
           const rm = (id) =>
             t.page.locator(`${item(id)} [data-slot="sticky-bar-remove"]`)
@@ -217,7 +217,7 @@ export default [
           t.eq(await floatH(t), 0, "높이를 지움")
         },
       "두 번 누름이 다음 줄까지 제거하지 않음": async (t) => {
-        // 0.5초 막음은 performance.now로 잰다(StickyBar.tsx AGAIN_MS) — 쥔 시계로(두 누름 사이가 부하에서 0.5초를 넘어도 막음 안)
+        // 0.5초 막음은 performance.now로 측정한다(StickyBar.tsx AGAIN_MS) — 쥔 시계로(두 클릭 사이가 부하에서 0.5초를 넘어도 막음 안)
         await t.openHeld()
         await t.dbl(
           t.page.locator(`${item("box")} [data-slot="sticky-bar-remove"]`)
@@ -272,7 +272,7 @@ export default [
         },
       "처리 중 — 한 번 · 누른 것만 처리 중 · 다른 버튼 비활성 · 너비 그대로(UC-60-07)":
         async (t) => {
-          // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.08초 앞 · 0.78초 뒤가 어긋난다)
+          // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 측정하면 부하에서 0.08초 앞 · 0.78초 뒤가 어긋난다)
           await t.openHeld()
           const a = await t.rect("@cart")
           const q = await t.rect("@quote")
@@ -462,7 +462,7 @@ export default [
             (await floatH(t)) >= (await t.rect(B)).h,
             "높이에 띄운 자리 포함"
           )
-          // 띄움(--_gap)도 자리에 — 막대 윗변까지가 아래 막대 몫(G14 곁 2)
+          // 띄움(--_gap)도 자리에 — 고정 바 윗변까지가 하단 바 몫(G14 곁 2)
           const vh = await t.page.evaluate(() => window.innerHeight)
           t.near(
             await bottomH(t),
@@ -643,7 +643,7 @@ export default [
     },
   },
   {
-    // 화면 높이 템플릿 옆 아래 고정 막대(결정 161 G14) — 셸 템플릿 데모의 아래 막대 사례(?bottom=)
+    // 화면 높이 템플릿 옆 하단 고정 바(결정 161 G14) — 셸 템플릿 데모의 하단 바 사례(?bottom=)
     slug: "sticky-bar",
     path: "/frame-demo/plain-frame",
     tests: {

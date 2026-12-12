@@ -1,11 +1,11 @@
 // 스크린샷 비교 기준 캐시 복원 — 기준 PNG는 커밋하지 않으므로(05:26) 캐시(레포 밖 BASE_CACHE)가 비면 check:visual이 차이 그림을 만들지 못한다
-// (「기준 이미지 없음」 빨강). 이 명령이 기준 목록의 「판」(승인 회차의 커밋)을 레포 밖에 풀어 다시 찍고, 목록과 바이트까지 같은 그림을 캐시에 넣는다
-// 사용: `pnpm visual:restore` — check:visual과 같은 좁히기(PARTS · VISUAL_PART · THEME · WIDTH · RADIUS · COMBOS · VISUAL_JOBS)를 그대로 넘긴다
-// 차례: ① git archive <판> → 레포 밖 임시 폴더(VISUAL_RESTORE_DIR · 기본 OS 임시 폴더/kriedombu-ui-visual-restore-<판 7자>)
+// (「기준 이미지 없음」 실패). 이 명령이 기준 목록의 「판」(승인 회차의 커밋)을 레포 밖에 풀어 다시 찍고, 목록과 바이트까지 같은 그림을 캐시에 넣는다
+// 사용: `pnpm visual:restore` — check:visual과 같은 좁히기(PARTS · VISUAL_PART · THEME · WIDTH · RADIUS · COMBOS · VISUAL_JOBS)를 그대로 전달한다
+// 차례: ① git archive <버전> → 레포 밖 임시 폴더(VISUAL_RESTORE_DIR · 기본 OS 임시 폴더/kriedombu-ui-visual-restore-<버전 7자>)
 //       ② pnpm install(오프라인 먼저) ③ pnpm build:review
-//       ④ 지금 레포의 check:visual을 그 폴더에서 돈다(cwd = 그 폴더 — 서버 · 컴포넌트 목록은 판의 것, 찍는 법 · 기준 목록은 지금 레포의 것 ·
-//          판 커밋에는 그 판을 찍은 목록이 아직 없고 풀어 낸 폴더에는 git이 없다 — VISUAL_REV=<판>). 목록과 같은 그림이 캐시에 들어간다.
-//          그 회차의 빨강은 「판이 목록대로 찍히지 않음」(불안정 · 찍는 법이나 환경이 판 뒤에 바뀜)이라 그대로 알린다
+//       ④ 지금 레포의 check:visual을 그 폴더에서 돈다(cwd = 그 폴더 — 서버 · 컴포넌트 목록은 버전의 것, 찍는 법 · 기준 목록은 지금 레포의 것 ·
+//          버전 커밋에는 그 버전을 찍은 목록이 아직 없고 풀어 낸 폴더에는 git이 없다 — VISUAL_REV=<버전>). 목록과 같은 그림이 캐시에 들어간다.
+//          그 회차의 실패는 「버전이 목록대로 찍히지 않음」(불안정 · 찍는 법이나 환경이 버전 뒤에 바뀜)이라 그대로 알린다
 //       ⑤ 폴더를 지움(VISUAL_RESTORE_KEEP=1이면 남김)
 import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, rmSync } from "node:fs"

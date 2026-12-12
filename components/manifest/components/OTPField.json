@@ -11,7 +11,7 @@
   "layerEn": "Molecules",
   "part": {
     "slug": "otp-field",
-    "title": "인증번호 칸"
+    "title": "인증번호 필드"
   },
   "props": {
     "id": {

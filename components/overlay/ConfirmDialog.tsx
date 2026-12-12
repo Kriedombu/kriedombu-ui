@@ -1,6 +1,6 @@
 "use client"
 
-// 56 확인 창 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
+// 56 확인 다이얼로그 — 버튼으로만 닫힌다(× 없음 · Esc와 바깥도 막음 — 판정 1B 2B 3B). 대런 웹 · 어드민 components/kit/confirm.tsx · 복원-D 56r
 import { AlertDialog } from "@heroui/react"
 import {
   useEffect,
@@ -40,14 +40,14 @@ export type ConfirmDialogProps = DomProps &
     children?: ReactNode
     /** 되돌릴 수 없음 같은 줄 */
     notes?: readonly ReactNode[]
-    /** 머리 그림 — null이면 없음 */
+    /** 헤더 그림 — null이면 없음 */
     icon?: StatusKind | null
     /** primary 버튼 색 */
     tone?: "danger" | "primary"
     /** primary 버튼 동사 */
     action: string
     pendingLabel?: string
-    /** 처리 중 글 옆 스피너의 자리(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement · W2 D2 1) */
+    /** 처리 중 글 옆 스피너의 위치(primary 버튼 · 중단 버튼 — 1 Button spinnerPlacement · W2 D2 1) */
     spinnerPlacement?: SpinnerPlacement
     /** 닫는 글 */
     cancel?: string
@@ -65,18 +65,18 @@ export type ConfirmDialogProps = DomProps &
     isConfirmDisabled?: boolean
     /** 이름을 쳐야 하는 삭제 — 다르면 누를 때 오류로 알린다 */
     confirmText?: string
-    /** 연 버튼이 사라졌을 때 포커스가 갈 자리(없으면 본문) */
+    /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>
   }
 
-/** 안쪽 — 입력 창의 이탈 확인 · 61이 포커스 자리를 정한다 */
+/** 안쪽 — 폼 다이얼로그의 이탈 확인 · 61이 포커스 위치를 정한다 */
 export type ConfirmInnerProps = ConfirmDialogProps &
   Pick<UseOverlayOptions, "opener" | "isRefocusOff">
 
 const isDev = process.env.NODE_ENV !== "production"
 const INVALID = '[data-invalid="true"][data-slot], [data-invalid=""][data-slot]'
 
-/** 던진 뒤 — 칸의 오류면 첫 칸으로, 아니면 이유를 보인다(앱이 error를 주지 않았으면 기본 글 — 05 50-2) */
+/** 던진 뒤 — 필드의 오류면 첫 필드로, 아니면 이유를 보인다(앱이 error를 주지 않았으면 기본 글 — 05 50-2) */
 export function useFailure(
   content: RefObject<HTMLElement | null>,
   error: DialogError | null | undefined,
@@ -94,7 +94,7 @@ export function useFailure(
         "kriedombu-ui: 창의 일이 실패했는데 error가 없습니다. 거절 이유를 error로 주십시오."
       )
   })
-  // 앱이 던지기 전에 적은 칸의 오류가 그려진 다음에 본다
+  // 앱이 던지기 전에 적은 필드의 오류가 그려진 다음에 본다
   useEffect(() => {
     if (phase !== "look") return
     const t = setTimeout(() => look(), 0)
@@ -125,7 +125,7 @@ export function usePendingEnd(isPending: boolean | undefined) {
   }, [isPending])
   return () =>
     new Promise<void>((done) => {
-      // 부른 일이 처리 중을 켠 그림이 나온 다음에 본다
+      // 호출한 일이 처리 중을 켠 그림이 나온 다음에 본다
       setTimeout(() => {
         if (latest.current) waiting.current = done
         else done()
@@ -258,7 +258,7 @@ function Content({
           )}
         </div>
         {confirmText !== undefined && (
-          // 칸에서 Enter는 확인(05 50-4) — 창에는 폼이 없다
+          // 필드에서 Enter는 확인(05 50-4) — 다이얼로그에는 폼이 없다
           <div
             className="kui-dialog-type"
             onKeyDown={(e) => {
@@ -282,7 +282,7 @@ function Content({
             />
           </div>
         )}
-        {/* 늘 있는 읽기 자리 — 빈 때도 한 줄을 비워 두어 밀리지 않는다 */}
+        {/* 늘 있는 라이브 리전 — 빈 때도 한 줄을 비워 두어 밀리지 않는다 */}
         <p
           role="status"
           className="kui-dialog-busy"
@@ -394,7 +394,7 @@ export function ConfirmInner({
   )
 }
 
-/** 확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다 */
+/** 확인 다이얼로그 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다 */
 export function ConfirmDialog(props: ConfirmDialogProps) {
   return <ConfirmInner {...props} />
 }

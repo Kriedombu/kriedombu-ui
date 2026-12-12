@@ -25,8 +25,8 @@ export default async function PartPage({ params, searchParams }: Props) {
   const part = PARTS.find((p) => p.slug === slug)
   if (!part) notFound()
   const { default: Demo } = await part.load()
-  // 캔버스 보기(canvas) — 컴포넌트 테스트가 요청 머리 x-kui-view: canvas로 부르면 사용법 블록 없이 데모만(Storybook이 테스트를 docs가 아닌
-  // story canvas — iframe.html?viewMode=story — 에서 도는 것과 같은 나눔). 주소는 그대로. 블록은 tests/parts/usage.mjs가 docs 판에서 잰다
+  // 캔버스 보기(canvas) — 컴포넌트 테스트가 요청 헤더 x-kui-view: canvas로 요청하면 사용법 블록 없이 데모만(Storybook이 테스트를 docs가 아닌
+  // story canvas — iframe.html?viewMode=story — 에서 도는 것과 같은 나눔). 주소는 그대로. 블록은 tests/parts/usage.mjs가 docs 보기에서 검사한다
   const canvas = (await headers()).get("x-kui-view") === "canvas"
   return (
     <>
@@ -35,8 +35,8 @@ export default async function PartPage({ params, searchParams }: Props) {
       </h1>
       {part.entry && (
         <p data-testid="part-entry" className="mt-1 text-sm">
-          앱 공용 — <code>{part.entry}</code>에서 부릅니다(디자인 시스템 진입점
-          kriedombu-ui에는 없음 · 결정 104 ②)
+          앱 공용 — <code>{part.entry}</code>에서 import합니다(디자인 시스템
+          진입점 kriedombu-ui에는 없음)
         </p>
       )}
       {!canvas && USAGE[part.slug] && (

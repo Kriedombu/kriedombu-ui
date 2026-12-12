@@ -1,4 +1,4 @@
-// 102 refocusAfterOverlay · afterMenusClose — 명세 70의 테스트 줄 · UC-102 · 05 60·70-18 · 05 「창이 닫힌 뒤 포커스 함수」
+// 102 refocusAfterOverlay · afterMenusClose — 명세 70의 테스트 · UC-102 · 05 60·70-18 · 05 「창이 닫힌 뒤 포커스 함수」
 import { focusIs, gone, hydrated, shown } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 

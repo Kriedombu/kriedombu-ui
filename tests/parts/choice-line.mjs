@@ -1,4 +1,4 @@
-// 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 테스트 줄과 유즈케이스
+// 35 SegmentedControl · 37 FilterChips · 38 StatusTabs — 명세 10의 테스트 케이스와 유즈케이스
 import { beforeHydration } from "../input-tools.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS, hydratedPage, srText } from "../lib.mjs"
 
@@ -18,7 +18,7 @@ const chips = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-chip-text`).allTextContents()
 const isFocus = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
-/** 칩 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 읽는 자리에서 빨강 */
+/** 칩 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 읽는 위치에서 실패 */
 const chipsAre = (t, id, want) =>
   t.page
     .waitForFunction(
@@ -37,7 +37,7 @@ const inside = (t, id) =>
     (i) => Boolean(document.activeElement?.closest(`[data-testid="${i}"]`)),
     id
   )
-/** 결과 자리에 읽히는 글 */
+/** 결과 영역에 읽히는 글 */
 const said = (t, id) =>
   t.$(`[data-testid="${id}"] [role="status"]`).textContent()
 const fade = (t, sel) =>
@@ -55,8 +55,8 @@ const desc = (t, sel) =>
       .map((id) => document.getElementById(id)?.textContent ?? "")
       .join("|")
   )
-/** 링크 미리 부르기가 끝난 뒤 — 도중에 옮기면 웹킷이 끊긴 요청을 오류로 적는다 */
-// networkidle: 미리 받기가 끝나기를 기다리는 것이 뜻 — 데모 쪽 링크는 모두 있는 주소라 끝난다(줄마다 runUnit이 묶음)
+/** 링크 프리페치가 끝난 뒤 — 도중에 옮기면 웹킷이 끊긴 요청을 오류로 적는다 */
+// networkidle: 미리 받기가 끝나기를 기다리는 것이 뜻 — 데모 페이지 링크는 모두 있는 주소라 끝난다(테스트마다 runUnit이 묶음)
 const idle = (t) => t.page.waitForLoadState("networkidle")
 const noOverflow = async (t) => {
   for (const [d] of DENS)
@@ -86,7 +86,7 @@ const bgSettled = async (t, sel, want, pseudo = null) => {
     .catch(() => {})
   return t.css(sel, "background-color", pseudo)
 }
-/** 바탕 전환 한 칸 — transition 목록에서 background-color의 길이 · 곡선 */
+/** 바탕 전환 한 항목 — transition 목록에서 background-color의 길이 · 곡선 */
 const bgMove = (t, sel, pseudo = null) =>
   t.$(sel).evaluate((el, ps) => {
     const c = getComputedStyle(el, ps)
@@ -130,7 +130,7 @@ const segmented = {
           await on('[data-testid="early-ro"] input[value="w"]'),
           "마감 — 처음 값 그대로"
         )
-        // 붙은 뒤 누름은 이어받은 값에서 시작
+        // 하이드레이션 후 클릭은 이어받은 값에서 시작
         await t.$(item("early", 0)).click()
         t.eq(await t.$("@early-out").textContent(), "w|2", "이어짐")
         await t.$(item("early-u", 1)).click()
@@ -256,7 +256,7 @@ const segmented = {
           await t.token("@pend", "foreground"),
           "저장 중"
         )
-        // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184)
+        // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(결정 184)
         t.ok(
           /radiogroup "기간\(마감\) 읽기 전용"/.test(await t.aria("@ro")),
           "마감 · 이름에 읽기 전용"
@@ -366,7 +366,7 @@ const segmented = {
       t.eq(await t.$("@echo-action-out").textContent(), "period=q", "폼 동작")
     },
     "UC-35-12 자바스크립트 없이도 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/segmented-control`)
       await t.page
         .locator('[data-testid="f"] label', { hasText: "1주" })
@@ -492,7 +492,7 @@ const filterChips = {
         )
       },
     "UC-37-02 자바스크립트 없이 · 새 탭": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/filter-chips?cond=stock.box`)
       await t.page.locator('[data-testid="link"] li a').first().click()
       await t.page.waitForURL(/cond=box/)
@@ -533,7 +533,7 @@ const filterChips = {
         t.ok(await isFocus(t, "@search"), "다 풀면 검색 칸")
       },
     "05 10-29 검색 칸이 없으면 결과 수 자리 · 같은 칩은 한 번만": async (t) => {
-      // 데모 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 포커스(두 그림 템플릿 rAF) — 쥔 시계로. 세 번 누름이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
+      // 데모 앱의 늦은 응답 0.3초(setTimeout) · 푼 뒤 포커스(두 그림 템플릿 rAF) — 쥔 시계로. 세 번 클릭이 응답 앞에 드는지 · 응답 뒤를 실제 시간에 맡기면 부하에서 어긋난다
       await t.openHeld()
       await t.dbl(t.$(x("slow", 0)))
       await t.$(x("slow", 0)).click()
@@ -709,7 +709,7 @@ const filterChips = {
     },
     "UC-37-09 · 결정 188 더블클릭이면 첫 칩만 — 둘째 누름은 그 자리로 올라온 칩에 닿지 않음":
       async (t) => {
-        // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭(실제 시간이면 둘째 누름이 500ms를 넘어 둘 다 풀릴 수 있다)
+        // 쥔 시계 — 두 클릭 사이 performance.now가 0이라 부하에서도 같은 더블클릭(실제 시간이면 두 번째 클릭이 500ms를 넘어 둘 다 풀릴 수 있다)
         await t.openHeld()
         await hydratedPage(t.page)
         await t.dbl(t.$(x("state", 0)))
@@ -833,7 +833,7 @@ const filterChips = {
               const cx = (inkL + inkR) / 2
               const cy = (inkT + inkB) / 2
               const isLink = c.tagName === "A"
-              // 누르는 자리 — 상태 꼴은 × 버튼(::after 24 상자), 링크 꼴은 칩 전체가 링크(×는 장식)
+              // 터치 영역 — 상태 variant는 × 버튼(::after 24 상자), 링크 variant는 칩 전체가 링크(×는 장식)
               const hit = (px, py) => {
                 const e = document.elementFromPoint(px, py)
                 return (
@@ -852,11 +852,11 @@ const filterChips = {
                 left: t.left - r.left,
                 right: r.right - inkR,
                 ink: [inkR - inkL, inkB - inkT],
-                // 자리의 상자 — 상태 꼴은 ::after의 크기, 링크 꼴은 칩
+                // 터치 영역의 상자 — 상태 variant는 ::after의 크기, 링크 variant는 칩
                 box: isLink
                   ? [r.width, r.height]
                   : [parseFloat(a.width), parseFloat(a.height)],
-                // × 그림 가운데에서 네 쪽으로 11(24 상자 안 — 엔진마다 끝 0.5 안쪽 픽셀 맞춤이 달라 끝은 재지 않는다)
+                // × 그림 가운데에서 네 쪽으로 11(24 상자 안 — 엔진마다 끝 0.5 안쪽 픽셀 맞춤이 달라 끝은 측정하지 않는다)
                 edges: [
                   [-11, 0],
                   [11, 0],
@@ -958,7 +958,7 @@ const filterChips = {
     "05 70-7 링크 꼴은 기록을 더하지 않는다 — 풀기 · 초기화 · 실행 취소":
       async (t) => {
         // 미리 받기가 없는 앞 화면
-        // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+        // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
         await t.page.goto(`${t.base}/icon.svg`)
         await t.open()
         const before = await t.page.evaluate(() => history.length)
@@ -1073,7 +1073,7 @@ const tabs = {
       t.eq(await t.page.evaluate(() => window.scrollY), y, "스크롤")
     },
     "UC-38-05 자바스크립트 없이 이동": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/status-tabs`)
       await t.page
         .locator('[data-testid="live"] a', { hasText: "배송 중" })
@@ -1087,7 +1087,7 @@ const tabs = {
     }),
     "UC-38-05 새 탭 열기(플랫폼 키) — 원래 탭은 그대로": async (t) => {
       await t.open()
-      // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음 — 36 UC-36-06과 같음). 시각 한도로 끊지 않는다
+      // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 검사하지 않음 — 36 UC-36-06과 같음). 시각 한도로 끊지 않는다
       const wait = t.page
         .context()
         .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
@@ -1104,7 +1104,7 @@ const tabs = {
       t
     ) => {
       // 미리 받기가 없는 앞 화면
-      // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+      // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
       await t.page.goto(`${t.base}/icon.svg`)
       await t.open()
       const before = await t.page.evaluate(() => history.length)
@@ -1265,7 +1265,7 @@ const tabs = {
           t.ok(sw > cw, `${w} 제 안 스크롤 ${sw} > ${cw}`)
           t.eq(await t.overflow(), 0, `${w} 쪽 넘침`)
           // Tab으로 끝 칩까지 — 가로는 일부라도 보임(WCAG 2.4.11 AA 「모두 가려지지 않음」 — Chromium · Firefox는 일부 보이면 스크롤하지 않음 · 모두 보임은 2.4.12 AAA) ·
-          // 위아래는 둘레 4(테두리 2 + 떨어짐 2)가 칩 줄 안(스크롤 칸이 세로도 자름)
+          // 위아래는 둘레 4(테두리 2 + 떨어짐 2)가 칩 줄 안(스크롤 컨테이너가 세로도 자름)
           const box0 = await t
             .$(row)
             .evaluate((e) => e.getBoundingClientRect().left + e.clientWidth)

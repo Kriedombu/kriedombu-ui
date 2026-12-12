@@ -10,7 +10,7 @@ export const STATUS: Record<string, Usage> = {
       {
         name: "placement",
         of: "Toaster",
-        note: "뜨는 자리 — 앱에 한 번 둔 Toaster에서",
+        note: "뜨는 위치 — 앱에 한 번 둔 Toaster에서",
       },
       { name: "look", of: "Toaster", note: "card(기본) · pill" },
       { name: "maxVisible", of: "Toaster", note: "한 번에 보일 수" },
@@ -21,9 +21,9 @@ export const STATUS: Record<string, Usage> = {
 notify.success("장바구니에 담았습니다")`,
   },
   alert: {
-    when: "화면 안에 남는 알림 — 폼 거절 · 상태 안내 · 줄마다 이유가 있는 거절",
+    when: "화면 안에 남는 얼럿 — 폼 거절 · 상태 안내 · 행마다 이유가 있는 거절",
     avoid:
-      "잠깐 알림은 Toast · 칸 하나의 오류는 그 칸 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
+      "잠깐 알림은 Toast · 필드 하나의 오류는 그 필드 · 폼 오류 모음은 ErrorSummary · 명령 결과는 CommandResult",
     props: [
       {
         name: "tone",
@@ -43,19 +43,20 @@ notify.success("장바구니에 담았습니다")`,
 <Alert tone="warning" title="재고가 부족한 품목이 있습니다" description="수량을 줄이거나 삭제해 주세요." />`,
   },
   "error-summary": {
-    when: "제출했는데 틀린 칸이 여럿일 때 맨 위에 모아 보이고 그 칸으로 보낼 때",
-    avoid: "칸 한둘은 첫 오류 칸에 포커스(focusFirstError) · 서버 거절은 Alert",
+    when: "제출했는데 틀린 필드가 여럿일 때 맨 위에 모아 보이고 그 필드로 보낼 때",
+    avoid:
+      "필드 한둘은 첫 오류 필드에 포커스(focusFirstError) · 서버 거절은 Alert",
     props: [
       {
         name: "items",
         of: "ErrorSummary",
-        note: "틀린 칸 목록 — 이름과 칸 id",
+        note: "틀린 필드 목록 — 이름과 필드 id",
       },
       { name: "title", of: "ErrorSummary", note: "요약 제목" },
       {
         name: "onGo",
         of: "ErrorSummary",
-        note: "줄을 누를 때(기본은 그 칸으로)",
+        note: "항목을 클릭할 때(기본은 그 필드로)",
       },
     ],
     code: `import { ErrorSummary } from "kriedombu-ui"
@@ -63,7 +64,7 @@ notify.success("장바구니에 담았습니다")`,
 <ErrorSummary ref={summaryRef} items={errors} />`,
   },
   "command-result": {
-    when: "명령의 결과를 목록 위 같은 자리에 남길 때(명령한 줄이 사라질 수 있음)",
+    when: "명령의 결과를 목록 위 같은 위치에 남길 때(명령한 행이 사라질 수 있음)",
     avoid: "잠깐 알림은 Toast",
     props: [
       {
@@ -74,12 +75,12 @@ notify.success("장바구니에 담았습니다")`,
       {
         name: "id",
         of: "CommandResultSlot",
-        note: "자리 이름 — 자리가 둘일 때",
+        note: "영역 이름 — 영역이 둘일 때",
       },
       {
         name: "children",
         of: "CommandResultProvider",
-        note: "결과를 보일 목록 — 자리와 명령 버튼을 함께 래퍼",
+        note: "결과를 보일 목록 — 영역과 명령 버튼을 함께 래퍼",
       },
     ],
     code: `import { CommandResultProvider, CommandResultSlot, useCommandResult } from "kriedombu-ui"
@@ -100,7 +101,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       { name: "title", of: "EmptyState", note: "무엇이 없나" },
       { name: "description", of: "EmptyState", note: "무엇을 하면 되나" },
       { name: "actions", of: "EmptyState", note: "갈 길 버튼" },
-      { name: "variant", of: "EmptyState", note: "line이면 한 문장 꼴" },
+      { name: "variant", of: "EmptyState", note: "line이면 한 문장 형태" },
     ],
     code: `import { ButtonLink, EmptyState } from "kriedombu-ui"
 
@@ -123,7 +124,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       {
         name: "retryIconPlacement",
         of: "ErrorState",
-        note: "다시 시도 화살표의 자리 — start · end",
+        note: "다시 시도 화살표의 위치 — start · end",
       },
     ],
     code: `import { ErrorState } from "kriedombu-ui"
@@ -152,7 +153,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
 <Tag>정기 주문</Tag>`,
   },
   "count-badge": {
-    when: "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
+    when: "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 항목 끝 · 필터 버튼",
     avoid: "상태는 StatusBadge · 0은 그리지 않음",
     props: [
       { name: "count", of: "CountBadge", note: "수(0이면 렌더하지 않음)" },
@@ -185,7 +186,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
 <DueText text="입금 기한 오늘" tone="today" />`,
   },
   skeleton: {
-    when: "자리가 정해진 것을 기다리는 동안 자리를 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
+    when: "위치가 정해진 것을 기다리는 동안 그 영역을 보일 때 — 목록 · 카드 · 상세의 첫 렌더",
     avoid: "버튼 처리 중은 Button isPending · 화면 이동은 NavProgress",
     props: [
       { name: "shape", of: "Skeleton", note: "line · box · circle" },
@@ -237,7 +238,7 @@ show({ kind: "error", title: "신청할 수 없습니다", reload: true })`,
       {
         name: "currentKey",
         of: "NavProgress",
-        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)",
+        note: "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 진행 바는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)",
       },
       { name: "onAbort", of: "BusyNote", note: "중단 버튼을 붙임" },
     ],

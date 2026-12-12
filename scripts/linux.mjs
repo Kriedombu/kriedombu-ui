@@ -1,15 +1,15 @@
 // 리눅스 브라우저 재현 템플릿 — 맥 Docker 안 Playwright 공식 리눅스 이미지에서 이 레포의 단계를 돈다(스팀덱에 가기 전 리눅스 차이를 먼저 잡는 길)
-//   pnpm linux setup              처음 한 번 — 볼륨에 Node(공식 nodejs.org 바이너리 · engines 판) · pnpm(packageManager 판)을 받는다
+//   pnpm linux setup              처음 한 번 — 볼륨에 Node(공식 nodejs.org 바이너리 · engines 버전) · pnpm(packageManager 버전)을 받는다
 //   pnpm linux sync               지금 작업 트리(추적 파일 + 커밋 안 한 고침 — `git stash create`)를 볼륨에 풀고 pnpm install --frozen-lockfile
-//                                 (node_modules · 빌드 폴더는 둔다. 새로 만든 파일은 git add 뒤에 실린다)
+//                                 (node_modules · 빌드 폴더는 둔다. 새로 만든 파일은 git add 뒤에 포함된다)
 //   pnpm linux run [이름=값 …] <명령 …>   예: pnpm linux run ENGINES=webkit ONLY=time-field pnpm check:judgement
-//   pnpm linux shell              볼륨을 건 채 bash(손으로 볼 때)
+//   pnpm linux shell              볼륨을 건 채 bash(직접 볼 때)
 // 지킴: 컨테이너는 호출마다 `docker run --rm`(떼어 두지 않음) · CPU 4 이하(LINUX_CPUS · 기본 4) · 메모리 LINUX_MEM(기본 5g) ·
-//   맥 node_modules를 걸지 않는다(네이티브 바이너리가 다름) · 비밀(.env · 토큰)을 넣지 않는다 — 실리는 것은 git 추적 파일뿐 ·
-//   이미지는 Playwright 공식(mcr.microsoft.com/playwright — 레포의 playwright 판과 같은 태그)
+//   맥 node_modules를 걸지 않는다(네이티브 바이너리가 다름) · 비밀(.env · 토큰)을 넣지 않는다 — 포함되는 것은 git 추적 파일뿐 ·
+//   이미지는 Playwright 공식(mcr.microsoft.com/playwright — 레포의 playwright 버전과 같은 태그)
 // 볼륨은 레포(worktree) 경로마다 따로(kui-linux-<경로 sha256 앞 12자>) — 다른 worktree의 템플릿과 섞이지 않게.
 // LINUX_ARCH=amd64면 x86_64 이미지(맥 arm64에서는 에뮬레이션 — 느림 · 스팀덱과 같은 아키텍처)로 · 볼륨도 따로(-amd64).
-// 묶음 앱(KUI_PACK_DIR)은 볼륨 안 /work/pack · 시간대는 맥의 TZ(기본 Asia/Seoul — 맥 gate와 같은 조건, LINUX_TZ로 바꿈)
+// 패키지 앱(KUI_PACK_DIR)은 볼륨 안 /work/pack · 시간대는 맥의 TZ(기본 Asia/Seoul — 맥 gate와 같은 조건, LINUX_TZ로 바꿈)
 import { execFileSync, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
@@ -150,7 +150,7 @@ if (cmd === "run") {
     process.exit(2)
   }
   const quoted = rest.map((a) => `'${a.replaceAll("'", `'\\''`)}'`).join(" ")
-  // 표준 입력은 그대로 넘긴다 — 볼륨 밖 탐침 글을 `pnpm linux run node - < 탐침.cjs`로
+  // 표준 입력은 그대로 전달한다 — 볼륨 밖 탐침 글을 `pnpm linux run node - < 탐침.cjs`로
   process.exit(
     inContainer(
       `echo "[linux $(uname -m) · 판 $(cat .linux-src 2>/dev/null)]" >&2; ${quoted}`,

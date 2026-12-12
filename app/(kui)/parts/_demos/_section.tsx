@@ -1,4 +1,4 @@
-/** 데모 한 절 — id는 테스트가 찾는 자리(data-demo) */
+/** 데모 한 섹션 — id는 테스트가 찾는 위치(data-demo) */
 export function Section({
   id,
   title,
@@ -7,7 +7,7 @@ export function Section({
 }: {
   id: string
   title: string
-  /** 섹션 제목 아래 한 줄 — 이 절이 무엇을 보이는지(흉내 낸 앱의 일 등) */
+  /** 섹션 제목 아래 한 줄 — 이 섹션이 무엇을 보이는지(흉내 낸 앱의 일 등) */
   note?: string
   children: React.ReactNode
 }) {

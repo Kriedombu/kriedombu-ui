@@ -14,7 +14,7 @@ import { useRenderState } from "../core/render-state.ts"
 const DELAY = 150
 const GIVE_UP = 15_000
 
-/** run은 시작마다 새로, again은 도는 중의 다시 누름마다 — 다시 누르면 시간만 처음부터 센다(깜박이지 않게 보임은 그대로) */
+/** run은 시작마다 새로, again은 도는 중의 다시 클릭할 때마다 — 다시 누르면 시간만 처음부터 센다(깜박이지 않게 보임은 그대로) */
 type Go = { run: number; again: number } | null
 const next = (go: Go, last: number): Go =>
   go ? { run: go.run, again: go.again + 1 } : { run: last + 1, again: 0 }
@@ -38,7 +38,7 @@ function useShown(go: Go) {
   return run !== undefined && late === run && over !== key
 }
 
-/** 쪽 열쇠 — 해시는 보지 않는다 */
+/** 페이지 키 — 해시는 보지 않는다 */
 const pageOf = (u: URL | Location) => {
   const q = new URLSearchParams(u.search).toString()
   return q ? `${u.pathname}?${q}` : u.pathname
@@ -99,9 +99,9 @@ export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
       })
     }
     // 뒤로 · 앞으로 가기는 누른 이동을 앞선다 — 지운다. 주소가 바뀐 그림이 그려지기 전에 뒤로 가면(느린 기계 · 웹킷은 주소 바꿈과 뒤로가 한 번에 그려짐)
-    // currentKey가 누르기 전 값 그대로라 위의 「옮겨졌다」가 돌지 않고 막대가 15초 돌았다(스팀덱 리눅스 웹킷 2026-12-03)
+    // currentKey가 누르기 전 값 그대로라 위의 「옮겨졌다」가 돌지 않고 진행 바가 15초 돌았다(스팀덱 리눅스 웹킷 2026-12-03)
     // link는 useRenderState — 주소가 바뀐 전환 그리기가 「옮겨졌다」로 go를 지운 채 뒤로 가기에 끊기면, useState는 그 버려진 값과 비교해
-    // 이 지움을 삼켰다(루트 예약 0 · 15초 뒤 다른 갱신 때에야 반영 — 스팀덱 리눅스 firefox 30벌 중 2-6 · 2026-12-06 결정 154. 사건 밖으로 미룬 결정 153은 효과 없어 제거)
+    // 이 지움을 삼켰다(루트 예약 0 · 15초 뒤 다른 갱신 때에야 반영 — 스팀덱 리눅스 firefox 30회 중 2-6 · 2026-12-06 결정 154. 사건 밖으로 미룬 결정 153은 효과 없어 제거)
     const onPop = () => setLink((v) => (v.go ? { ...v, go: null } : v))
     document.addEventListener("click", onClick, true)
     window.addEventListener("popstate", onPop)
@@ -111,7 +111,7 @@ export function NavProgress({ currentKey, ...rest }: NavProgressProps) {
     }
   }, [setLink])
 
-  // 메뉴 항목의 이동은 react-aria가 누름 뒤에 부르고 안내는 그 뒤에 묻는다 — 이 잡기 단계는 이미 누른 것으로 셌다
+  // 메뉴 항목의 이동은 react-aria가 press 뒤에 호출하고 안내는 그 뒤에 묻는다 — 이 잡기 단계는 이미 누른 것으로 셌다
   const [asked, setAsked] = useState(false)
   useEffect(
     () =>

@@ -1,4 +1,4 @@
-// 75 TextLink — 명세 60의 테스트 줄 · UC-75
+// 75 TextLink — 명세 60의 테스트 · UC-75
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -91,7 +91,7 @@ export default {
           0,
           "안 잘린 칸은 툴팁 없음"
         )
-        // 표 줄 높이를 늘리지 않고 눌리는 자리는 24
+        // 표 행 높이를 늘리지 않고 터치 영역은 24
         t.ok((await t.rect("@cell-0")).h >= 23.5, "cell 24")
       },
     "sub — --x · 줄 24 · 띄움 2 · 줄바꿈 없음 · 같은 글이 여럿이면 앱의 aria-label":

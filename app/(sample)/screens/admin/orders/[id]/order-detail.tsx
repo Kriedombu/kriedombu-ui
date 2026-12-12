@@ -1,7 +1,7 @@
 "use client"
 
-// 상세r의 본문 — 승인(한 시도 한 키 · 처리 중 다시 눌러도 안 나감 · 성공은 토스트 + 새로고침 C-030 · 거절과 먼저 바뀜은 알림 role=alert 한 번)
-// 배송 메모는 53 EditableSection(한 번에 한 구역 · 실패는 구역 안 알림 · 성공 + 경고는 구역 안 warning) · 파일은 파일r FileValue
+// 상세r의 본문 — 승인(한 시도 한 키 · 처리 중 다시 눌러도 안 나감 · 성공은 토스트 + 새로고침 C-030 · 거절과 먼저 바뀜은 얼럿 role=alert 한 번)
+// 배송 메모는 53 EditableSection(한 번에 한 섹션 · 실패는 섹션 안 얼럿 · 성공 + 경고는 섹션 안 warning) · 파일은 파일r FileValue
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
@@ -249,7 +249,7 @@ export function OrderDetailView({
       {file}
     </>
   )
-  // 상세 템플릿 DetailPage full(D10 ④) — 머리(제목 · 배지 · 보조 줄) · 액션(인쇄 보조 + 승인 주) · 알림 · 본문 + 사이드 영역 320
+  // 상세 템플릿 DetailPage full(D10 ④) — 헤더(제목 · 배지 · 보조 줄) · 액션(인쇄 보조 + 승인 주) · 얼럿 · 본문 + 사이드 영역 320
   return (
     <>
       {/* 상위 이동은 상단 바 현재 위치 하나(결정 147) — 「주문 목록」 칸이 온 목록의 조건을 복원한다(listBack이 거른 주소) */}

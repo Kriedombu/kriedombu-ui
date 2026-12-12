@@ -3,7 +3,7 @@
   "name": "CountBadgeAnchor",
   "path": "dist/status/CountBadge.d.ts",
   "import": "import { CountBadgeAnchor } from \"kriedombu-ui\"",
-  "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 줄 끝 · 필터 버튼",
+  "summary": "개수를 숫자로 — 헤더 아이콘에 겹침 · 메뉴 항목 끝 · 필터 버튼",
   "avoid": "상태는 StatusBadge · 0은 그리지 않음",
   "description": "아이콘 버튼 · 링크에 겹친다 — 이름 뒤에 개수를 잇는다(제 이름 + 숨은 글)",
   "jsDocTags": {},

@@ -1,6 +1,6 @@
-// 띄어쓰기 탐침(결정 174 · 스크린 리더 고칠 것 A) — 보이는 글 · 시각적으로 숨긴 텍스트 · 옆 칸 글 사이 공백이 낭독에서 사라지는 꼴과 고침 후보를 한 페이지에 모아
-// 스크린 리더가 실제로 읽은 말을 남긴다. 맥 Chromium 접근성 트리에는 공백이 남는데 NVDA에서만 붙은 자리가 있어(Timeline · Price · 페이지 h1),
-// 공용 해법은 스크린 리더로 재고 고른다. 레퍼런스: Drupal #3591112 · #3592976(시각적으로 숨긴 텍스트 앞뒤 ::before · ::after "\00a0")
+// 띄어쓰기 탐침(결정 174 · 스크린 리더 고칠 것 A) — 보이는 글 · 시각적으로 숨긴 텍스트 · 옆 칸 글 사이 공백이 낭독에서 사라지는 패턴과 고침 후보를 한 페이지에 모아
+// 스크린 리더가 실제로 읽은 말을 남긴다. 맥 Chromium 접근성 트리에는 공백이 남는데 NVDA에서만 붙은 위치가 있어(Timeline · Price · 페이지 h1),
+// 공용 해법은 스크린 리더로 측정하고 고른다. 레퍼런스: Drupal #3591112 · #3592976(시각적으로 숨긴 텍스트 앞뒤 ::before · ::after "\00a0")
 // 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record gap-probe` → .sr-out/<스크린 리더>-probe/gap-probe.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -131,7 +131,7 @@ export const CASES = [
     "주문 내역 보기 최근 주문 12건",
     `<a href="#k18"><span class="b gap-after">주문 내역 보기</span><span class="b">최근 주문 12건</span></a>`,
   ],
-  // 둘째 묶음(2026-12-10 스팀덱) — 9번(칸 사이 감춘 공백 요소)이 grid 밖 꼴에서도 통하는지 · 실제로 붙던 자리(링크 안 flex · React 글 마디)
+  // 둘째 세트(2026-12-10 스팀덱) — 9번(셀 사이 숨긴 공백 요소)이 grid 밖 패턴에서도 통하는지 · 실제로 붙던 위치(링크 안 flex · React 글 마디)
   [
     "19",
     "링크 안 블록 둘 · 칸 사이 감춘 공백 요소",
@@ -162,7 +162,7 @@ export const CASES = [
     "1 Button",
     `<h3 id="k23"></h3><script>document.getElementById("k23").append(document.createTextNode("1"), document.createTextNode(" "), document.createTextNode("Button"), document.createTextNode(" — "), document.createTextNode("버튼"))</script>`,
   ],
-  // 셋째 묶음 — 서버 그림(SSR)의 글 마디 사이 주석(<!-- -->) · 시각적으로 숨긴 텍스트 클래스의 ::before · ::after 공백만으로 칸 사이를 띄우는 빈 요소
+  // 셋째 세트 — 서버 그림(SSR)의 글 마디 사이 주석(<!-- -->) · 시각적으로 숨긴 텍스트 클래스의 ::before · ::after 공백만으로 셀 사이를 띄우는 빈 요소
   [
     "24",
     "제목 안 SSR 글 마디(주석 사이 — 지금 페이지 h1 서버 그림)",

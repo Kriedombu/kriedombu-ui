@@ -28,7 +28,7 @@ export type MenuSection = {
   id: string
   label?: string
   items: readonly MenuItem[]
-  /** single이면 하나 고르는 묶음(menuitemradio) */
+  /** single이면 하나 고르는 그룹(menuitemradio) */
   selectionMode?: "none" | "single"
 }
 export type MenuProps = DomProps & {
@@ -37,9 +37,9 @@ export type MenuProps = DomProps & {
   /** 메뉴 이름 */
   label: string
   sections: readonly MenuSection[]
-  /** 맨 위 이름 줄(눌리지 않음) */
+  /** 맨 위 이름 항목(눌리지 않음) */
   header?: { label: string; badge?: ReactNode }
-  /** 동작 — opener는 연 버튼(창이 닫힌 뒤 포커스를 돌려줄 자리). 메뉴가 다 닫힌 뒤에 불린다 */
+  /** 동작 — opener는 연 버튼(다이얼로그가 닫힌 뒤 포커스를 돌려줄 위치). 메뉴가 다 닫힌 뒤에 불린다 */
   onAction?: (id: string, opener: HTMLElement | null) => void
   placement?: "bottom start" | "bottom end" | "top start" | "top end"
   isOpen?: boolean
@@ -66,9 +66,9 @@ export function Menu({
   const labelId = useId()
   const headId = useId()
   const badgeId = useId()
-  // 빈 묶음은 선만 남는다
+  // 빈 그룹은 선만 남는다
   const groups = sections.filter((s) => s.items.length > 0)
-  // 선택(체크)은 single 묶음에서만 읽힌다(menuitemradio · aria-checked) — 아니면 그림만 보이고 상태가 안 읽힘(WCAG 1.3.1)
+  // 선택(체크)은 single 그룹에서만 읽힌다(menuitemradio · aria-checked) — 아니면 그림만 보이고 상태가 안 읽힘(WCAG 1.3.1)
   if (isDev)
     for (const s of groups)
       if (s.selectionMode !== "single" && s.items.some((i) => i.isSelected))
@@ -81,7 +81,7 @@ export function Menu({
       anchor.current?.querySelector<HTMLElement>("button, a") ?? null
     if (onAction)
       afterMenusClose(() => {
-        // 메뉴가 닫히며 포커스가 아직 돌아오지 않았으면 — 여기서 여는 창이 연 자리를 기억하게
+        // 메뉴가 닫히며 포커스가 아직 돌아오지 않았으면 — 여기서 여는 다이얼로그가 연 위치를 기억하게
         if (document.activeElement === document.body) opener?.focus()
         onAction(String(key), opener)
       })
@@ -137,7 +137,7 @@ export function Menu({
           <TabOut anchor={anchor}>
             <Dropdown.Menu
               {...domProps(rest, "menu")}
-              // 이름 줄은 포커스가 가지 않아 메뉴 이름에 잇는다(05 50-9)
+              // 이름 항목은 포커스가 가지 않아 메뉴 이름에 잇는다(05 50-9)
               aria-labelledby={
                 header
                   ? [labelId, headId, header.badge && badgeId]
@@ -181,7 +181,7 @@ export function Menu({
   )
 }
 
-/** Tab은 메뉴를 닫고 연 버튼 다음으로 — react-aria는 판 안에 포커스를 가둔다(명세 62 키보드 · APG) */
+/** Tab은 메뉴를 닫고 연 버튼 다음으로 — react-aria는 패널 안에 포커스를 가둔다(명세 62 키보드 · APG) */
 function TabOut({
   anchor,
   children,

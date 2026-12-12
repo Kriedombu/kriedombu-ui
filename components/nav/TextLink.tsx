@@ -1,6 +1,6 @@
 "use client"
 
-// 75 글 링크(명세 60의 75 · 05 60-1 · 30-6 · 30-1) — 글 안이나 판 · 표 · 알림 안에서 다른 곳으로 가는 글. HeroUI Link를 감싸지 않는다
+// 75 글 링크(명세 60의 75 · 05 60-1 · 30-6 · 30-1) — 글 안이나 패널 · 표 · 얼럿 안에서 다른 곳으로 가는 글. HeroUI Link를 감싸지 않는다
 // 안쪽 주소는 앱의 링크 컴포넌트(101 AppLink), 바깥 · 새 탭 · tel · mailto는 <a>. 새 탭은 바깥 아이콘 16 + 숨은 글(link.newTab)
 // cell은 한 줄 말줄임 — 잘렸을 때만 툴팁(title 속성은 쓰지 않는다). 인쇄에서는 둘레 글과 같게(8의 인쇄 규칙)
 // 원본: 웹 components/kit/text-link.tsx:13-30 · my/orders/[id]/page.tsx:285-298, 어드민 kit/data-table.tsx:313-329 ·
@@ -23,7 +23,7 @@ import { observeSize } from "../core/observe-size.ts"
 export type TextLinkProps = DomProps & {
   href: string
   children: ReactNode
-  /** text 글 링크 · cell 표의 이름 칸 · sub 셀 오른쪽 끝의 작은 링크 */
+  /** text 글 링크 · cell 표의 이름 셀 · sub 셀 오른쪽 끝의 작은 링크 */
   variant?: "text" | "cell" | "sub"
   /** inherit는 오류 요약 항목 · 인용 출처 · 긴 글 밖의 둘레 글색 */
   tone?: "link" | "inherit"
@@ -31,7 +31,7 @@ export type TextLinkProps = DomProps & {
   isExternal?: boolean
   /** 글 안이 아니라 혼자 선 링크 — 눌리는 높이 24 */
   isStandalone?: boolean
-  /** 이동 뒤 자리(Next의 scroll) */
+  /** 이동 뒤 스크롤 위치(Next의 scroll) */
   scroll?: boolean
   replace?: boolean
   onClick?: (e: MouseEvent<HTMLAnchorElement>) => void

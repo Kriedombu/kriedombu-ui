@@ -52,7 +52,7 @@ export default {
             t.eq(
               Math.abs(got[label].top - got["상품 이름"].top) < 0.5,
               one,
-              // 틀리면 잰 값을 함께 — 스팀덱 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
+              // 틀리면 측정값을 함께 — 스팀덱 chromium에서 한 번 틀렸고(2026-12-03) 맥 · 리눅스 Docker(arm64 · amd64 · 부하)에서는 재현 못 함
               `${at} ${label} ${one ? "이름과 한 줄" : "아래 줄(묶음 400 아래)"} (위 ${got[label].top} · 이름 위 ${got["상품 이름"].top} · 묶음 ${got["상품 이름"].slot} · 너비 ${got[label].w} · 쪽 너비 ${await t.page.evaluate(() => document.documentElement.clientWidth)})`
             )
           checkWidth(
@@ -82,7 +82,7 @@ export default {
           1,
           "사이드 영역 320"
         )
-        // 칸 묶음(FormSection) 400부터 이름 · 코드 · 분류가 한 줄, 399는 한 칸씩(W2 판정 5-1)
+        // 필드 그룹(FormSection) 400부터 이름 · 코드 · 분류가 한 행, 399는 한 필드씩(W2 판정 5-1)
         const GROUP = '[data-testid="basic"] [data-slot="form-section"]'
         await atParent(t, GROUP, 400)
         const [n, c] = [

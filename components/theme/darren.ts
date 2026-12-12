@@ -1,4 +1,4 @@
-// 프리셋 테마 넷 — 값은 docs/명세/테마-값.json(잰 것 걸림 0)과 같다(scripts/check-theme.mts가 대조한다)
+// 프리셋 테마 넷 — 값은 docs/명세/테마-값.json(검사한 것 걸림 0)과 같다(scripts/check-theme.mts가 대조한다)
 import type { Roles } from "./generate.ts"
 import values from "./darren-values.json" with { type: "json" }
 import { inverseRoles } from "./inverse.ts"
@@ -20,7 +20,7 @@ const extra = {
   },
 }
 const v = values as Record<string, Roles>
-// 반전 판(G12-5)은 같은 프리셋 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
+// 반전 패널(G12-5)은 같은 프리셋 테마 두 모드의 값에서 고른다 — 뽑은 테마와 같은 규칙(inverse.ts)
 const pair = (name: string) => ({
   light: {
     ...v[`${name}-light`],

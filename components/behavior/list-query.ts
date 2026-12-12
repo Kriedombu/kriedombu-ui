@@ -1,4 +1,4 @@
-// 목록 쿼리 ↔ 주소 — 아무것도 부르지 않는 순수 함수(명세 101 · 웹 list-query.ts · 어드민 list-nav.ts)
+// 목록 쿼리 ↔ 주소 — 아무것도 import하지 않는 순수 함수(명세 101 · 웹 list-query.ts · 어드민 list-nav.ts)
 export type QueryRecord = Record<string, string | string[] | undefined>
 export type QueryChanges = Record<string, string | null | undefined>
 export type HrefOptions = {
@@ -66,7 +66,7 @@ export function hrefWith(
   return s ? `${path}?${s}` : path
 }
 
-/** 검색 폼이 함께 보낼 조건(숨은 칸) — 검색어 · 페이지를 뺀 지금 조건 */
+/** 검색 폼이 함께 보낼 조건(숨은 필드) — 검색어 · 페이지를 뺀 지금 조건 */
 export function keepFor(
   params: QueryRecord,
   name = "q",

@@ -1,7 +1,7 @@
 "use client"
 
 // 52 StatTiles — 숫자 타일(명세 40의 52 · 05 40-10 · 40-11 · 40-15) · 글 값 칸(결정 161 · 누락 기능 G8)
-// 링크가 있으면 한 판을 칸으로 나눈 링크 타일, 없으면 읽는 판 묶음. 원본: 대런 어드민 components/kit/stat-tiles.tsx:37-97
+// 링크가 있으면 한 패널을 칸으로 나눈 링크 타일, 없으면 읽는 패널 그룹. 원본: 대런 어드민 components/kit/stat-tiles.tsx:37-97
 import type { ReactNode } from "react"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -61,7 +61,7 @@ export function StatTiles({
   const copy = useCopy()
   if (!tiles.length) return null
   const body = (t: StatTile, badge: boolean) => {
-    // 글 값(G8)은 숫자 서식 · 단위 · 몫을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
+    // 글 값(G8)은 숫자 서식 · 단위 · 비율을 건너뜀(Chakra FormatNumber · Polaris Text numeric — 숫자 서식은 숫자에만)
     const num = typeof t.value === "number" ? t.value : null
     const text = typeof t.value === "string" ? t.value : null
     const share =
@@ -105,7 +105,7 @@ export function StatTiles({
       </>
     )
   }
-  // 링크 칸이 하나도 없으면 읽는 판 묶음
+  // 링크 칸이 하나도 없으면 읽는 패널 그룹
   if (!tiles.some((t) => t.href))
     return (
       <div {...domProps(rest, "stat-tiles")} data-kind="read">
@@ -124,7 +124,7 @@ export function StatTiles({
         </ul>
       </div>
     )
-  // 섞이면 링크 없는 칸은 같은 판 안의 읽는 칸(05 40-11)
+  // 섞이면 링크 없는 칸은 같은 패널 안의 읽는 칸(05 40-11)
   return (
     <div
       {...domProps(rest, "stat-tiles")}

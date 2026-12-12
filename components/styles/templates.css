@@ -1,5 +1,5 @@
 @layer kriedombu.components {
-  /* 템플릿(D10 ④) — 페이지 뼈대. 영역 사이는 템플릿이 쥔다(--sec · 70 템플릿 공통 「본문 자리」), 너비는 열거형 토큰(--kui-*-max)만.
+  /* 템플릿(D10 ④) — 페이지 레이아웃. 영역 사이는 템플릿이 쥔다(--sec · 70 템플릿 공통 「본문 자리」), 너비는 열거형 토큰(--kui-*-max)만.
      영역은 DOM 순서 = 읽는 순서 = Tab 순서(Atlassian navigation-system) */
   .kui-page {
     display: flex;
@@ -23,7 +23,7 @@
     min-width: 0;
   }
   /* 액션 바 넘침(결정 161 G3-5 — Polaris Page rollup): 넓은 줄(보조 둘 + 「더보기」)과 좁은 줄(「더보기」 하나)을 다 그리고 부모 480 아래에서 좁은 줄만.
-     래퍼는 상자를 만들지 않는다(display: contents — 안의 버튼이 버튼 그룹의 칸) */
+     래퍼는 상자를 만들지 않는다(display: contents — 안의 버튼이 버튼 그룹의 항목) */
   .kui-page-fold {
     display: contents;
   }
@@ -40,25 +40,25 @@
   }
   /* 화면 너비 밴드(결정 161 G4 — docs/누락-기능-G-판정.md G4-1 … 9). 밴드는 템플릿 맨 위 Container 밖 형제라 셸 main 너비(= 화면 너비) 끝까지 닿는다(100vw 없음).
      바탕은 accent-soft 하나(G4-5) — 색 · 여백을 고르지 않는다(Primer Section 「닫힌 바탕 이름 + 닫힌 여백」). 밴드 아래 본문과의 틈은 본문 쪽 위 --sec */
-  /* 밴드 머리(header.band) — 위아래는 템플릿 값 --sec(G4-7 · 촘촘 24 · 보통 32 · 넉넉 40), 안의 머리는 본문과 같은 쪽 너비 Container */
+  /* 밴드 헤더(header.band) — 위아래는 템플릿 값 --sec(G4-7 · 촘촘 24 · 보통 32 · 넉넉 40), 안의 헤더는 본문과 같은 페이지 너비 Container */
   .kui-page-band {
     min-width: 0;
     padding-block: var(--kui-sec);
     background: var(--accent-soft);
   }
-  /* 밴드 안 상위 링크는 둘레 글 색 — --link가 accent-soft 위 4.39(웹 라이트 · AA 못 미침)라 /guide 머리 판과 같은 tone inherit 꼴(권고-기록 2026-12-01 D4) · 밑줄은 그대로 */
+  /* 밴드 안 상위 링크는 둘레 글 색 — --link가 accent-soft 위 4.39(웹 라이트 · AA 못 미침)라 /guide 헤더 패널과 같은 tone inherit 패턴(권고-기록 2026-12-01 D4) · 밑줄은 그대로 */
   .kui-page-band .kui-page-parent .kui-back-link {
     color: inherit;
   }
-  /* 첫 화면 밴드(OverviewPage hero) — 밴드가 칸 질의 kui-hero(글 · 그림 나란히 임계값 760 · 제목 디스플레이 스케일 임계값 1024를 밴드 너비로 잼) */
+  /* 첫 화면 밴드(OverviewPage hero) — 밴드가 컨테이너 쿼리 kui-hero(글 · 그림 나란히 임계값 760 · 제목 디스플레이 스케일 임계값 1024를 밴드 너비로 잼) */
   .kui-hero {
     container: kui-hero / inline-size;
     min-width: 0;
     background: var(--accent-soft);
   }
-  /* 이름 줄 그리드(Mulligan · Comeau · Powell left-only): 쪽 너비 w = min(쪽 최대, 밴드) · 쪽 열 c = w − 좌우 --gut.
-     글 칸 = [content-start, media-start] — 왼쪽 --gut + c × 0.6(G4-2 글 60 · Polaris MediaCard), 안의 Container(full)가 좌우 --gut을 넣어 글은 본문과 같은 왼쪽 선 ·
-     그림과의 틈 --gut. 그림 칸 = [media-start, full-end] — c × 0.4 + 끝 쪽 여백 전부(G4-8 1584 위에서도 화면 끝까지) */
+  /* 이름 줄 그리드(Mulligan · Comeau · Powell left-only): 페이지 너비 w = min(페이지 최대, 밴드) · 페이지 열 c = w − 좌우 --gut.
+     글 영역 = [content-start, media-start] — 왼쪽 --gut + c × 0.6(G4-2 글 60 · Polaris MediaCard), 안의 Container(full)가 좌우 --gut을 넣어 글은 본문과 같은 왼쪽 선 ·
+     그림과의 틈 --gut. 그림 영역 = [media-start, full-end] — c × 0.4 + 끝 쪽 여백 전부(G4-8 1584 위에서도 화면 끝까지) */
   .kui-hero-grid {
     --_w: min(var(--kui-page-max), 100%);
     --_c: calc(var(--_w) - 2 * var(--kui-gut));
@@ -84,19 +84,19 @@
     gap: var(--kui-card-p);
     min-width: 0;
   }
-  /* 글 묶음 — [표지 글 · 제목] ↔ 설명 사이 --kui-space-5(24 — 결정 162 G26-2 · Primer Brand Hero) */
+  /* 글 그룹 — [eyebrow · 제목] ↔ 설명 사이 --kui-space-5(24 — 결정 162 G26-2 · Primer Brand Hero) */
   .kui-hero-copy {
     display: grid;
     gap: var(--kui-space-5);
     min-width: 0;
   }
-  /* 표지 글 + 제목 — 사이 --kui-space-1(4 — G22-3) */
+  /* eyebrow + 제목 — 사이 --kui-space-1(4 — G22-3) */
   .kui-hero-head {
     display: grid;
     gap: var(--kui-space-1);
     min-width: 0;
   }
-  /* 표지 글(결정 162 G22-2 · 3) — h1 밖 위 · --kui-x 보조 텍스트 색 · 제목과 사이 --kui-space-1(4 — .kui-hero-head 사이). 91 Banner eyebrow와 같은 값(G6-3) */
+  /* eyebrow(결정 162 G22-2 · 3) — h1 밖 위 · --kui-x 보조 텍스트 색 · 제목과 사이 --kui-space-1(4 — .kui-hero-head 사이). 91 Banner eyebrow와 같은 값(G6-3) */
   .kui-hero-eyebrow {
     min-width: 0;
     font-size: var(--kui-x);
@@ -110,8 +110,8 @@
     min-width: 0;
     color: var(--foreground);
   }
-  /* 설명 — --kui-s 보조 텍스트(결정 162 G26-1 나 · GOV.UK body-l — 촘촘 16 · 보통 18 · 넉넉 20). 히어로만 — 머리 설명 줄(83 .kui-page-sub)과
-     표시 머리(PageHead size="display")의 설명은 --kui-x 그대로(G26-3) */
+  /* 설명 — --kui-s 보조 텍스트(결정 162 G26-1 나 · GOV.UK body-l — 촘촘 16 · 보통 18 · 넉넉 20). 히어로만 — 헤더 설명 줄(83 .kui-page-sub)과
+     표시 헤더(PageHead size="display")의 설명은 --kui-x 그대로(G26-3) */
   .kui-hero-sub {
     margin: 0;
     font-size: var(--kui-s);
@@ -125,7 +125,7 @@
     min-width: 0;
     max-width: 100%;
   }
-  /* 그림 칸 — 밴드 높이 전체(그리드 줄이 늘인 칸이라 Photo ratio="fill"이 채움 · radius 없음) */
+  /* 그림 영역 — 밴드 높이 전체(그리드 행이 늘인 영역이라 Photo ratio="fill"이 채움 · radius 없음) */
   .kui-hero-media {
     grid-column: media-start / full-end;
     min-width: 0;
@@ -146,15 +146,15 @@
     }
   }
 
-  /* 두 칸(94 Split) 안의 본문 · 사이드 영역은 줄 높이까지 늘어난다 — 안의 사진 넘김 자리 */
+  /* 두 열(94 Split) 안의 본문 · 사이드 영역은 행 높이까지 늘어난다 — 안의 사진 슬라이드 영역 */
   .kui-split-cell > .kui-page-main,
   .kui-split-cell > .kui-page-aside {
     flex: 1 0 auto;
   }
-  /* 사이드 영역 따라옴(asideSticky — 결정 161 G7 · Primer PageLayout.Pane sticky). 따라오는 사이드 영역은 제 높이 그대로(칸 = 줄 높이가 따라올 자리) — 길이를 재는 것도 이 높이.
-     두 열일 때만(G7-5 · G7-6): aside 부모 800 · half 부모 760(94 Split과 같은 임계값). 위 = 헤더 + --sec(G7-3 — 보통 32 · 쪽 위 여백과 같은 값).
+  /* 사이드 영역 sticky(asideSticky — 결정 161 G7 · Primer PageLayout.Pane sticky). sticky 사이드 영역은 제 높이 그대로(영역 = 행 높이가 sticky로 움직일 범위) — 길이를 측정하는 것도 이 높이.
+     두 열일 때만(G7-5 · G7-6): aside 부모 800 · half 부모 760(94 Split과 같은 임계값). 위 = 헤더 + --sec(G7-3 — 보통 32 · 페이지 위 여백과 같은 값).
      사이드 영역이 (화면 − 헤더 − 틈)보다 길면 data-follow="tall"로 풀림(G7-4 · 9 — page-aside.tsx). 높이 480 아래 화면은 자바스크립트 전에도 풀어 둠(WCAG C34 예시 값) */
-  /* 본문 칸 따라옴(mainSticky — 결정 162 G17)도 같은 자리 · 같은 위 틈 · 같은 잣대(G17-2 · 3) — 칸마다 따로 잼(G17-4 · page-aside.tsx) */
+  /* 본문 영역 sticky(mainSticky — 결정 162 G17)도 같은 위치 · 같은 위 틈 · 같은 기준(G17-2 · 3) — 영역마다 따로 측정(G17-4 · page-aside.tsx) */
   .kui-split-cell > .kui-page-main[data-follow],
   .kui-split-cell > .kui-page-aside[data-follow] {
     flex: none;
@@ -177,20 +177,20 @@
       }
     }
   }
-  /* 상세 반반 — 사이드 영역(구매 칸)은 최대 448(70 화면3 「오른쪽(최대 448)」) */
+  /* 상세 반반 — 사이드 영역(구매 영역)은 최대 448(70 화면3 「오른쪽(최대 448)」) */
   .kui-page-aside[data-width="half"] {
     width: 100%;
     max-width: var(--kui-form-max);
   }
 
-  /* 목록 — 왼쪽 필터 칸이 있으면 칸마다 위아래 --sec를 94 Split filter가 가진다(페이지 본문 자리를 대신함 — W2 판정 3-3) */
+  /* 목록 — 왼쪽 필터 영역이 있으면 열마다 위아래 --sec를 94 Split filter가 가진다(페이지 본문 영역을 대신함 — W2 판정 3-3) */
   .kui-page[data-filter] {
     padding-block: 0;
   }
   .kui-list-filter {
     min-width: 0;
   }
-  /* 필터 칸이 숨는 너비에서만 보이는 드로어 버튼 자리(ListPageFilterToggle · FilterToggle)는 94 Split filter 상자의 칸 질의 kui-filter 하나로 — layout.css(결정 162 G23-1) */
+  /* 필터 영역이 숨는 너비에서만 보이는 드로어 버튼 위치(ListPageFilterToggle · FilterToggle)는 94 Split filter 상자의 컨테이너 쿼리 kui-filter 하나로 — layout.css(결정 162 G23-1) */
 
   /* 폼 한 열 — 최대 560(70 화면4 · 등록r 한 열) · align center면 가운데 */
   .kui-form-column {
@@ -205,8 +205,8 @@
     margin-inline: auto;
   }
 
-  /* 가운데 한 장 — 화면 높이 템플릿 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 줄(top) · 알림 · 판 사이 16(W2 판정 4) */
-  /* 템플릿의 칸 질의 이름은 kui-page — 컴포넌트가 쓰는 이름 kui를 템플릿이 가지면 안쪽 컴포넌트의 @container kui 질의(9 ButtonGroup 꽉 참 등)가 템플릿 너비를 재게 된다 */
+  /* 가운데 한 장 — 화면 높이 템플릿 · 좌우 --gut · 위아래 --sec. 한 열 최대 400(70 화면6) · 로고 행(top) · 얼럿 · 패널 사이 16(W2 판정 4) */
+  /* 템플릿의 컨테이너 쿼리 이름은 kui-page — 컴포넌트가 쓰는 이름 kui를 템플릿이 가지면 안쪽 컴포넌트의 @container kui 질의(9 ButtonGroup 꽉 참 등)가 템플릿 너비를 재게 된다 */
   .kui-focus-page {
     container: kui-page / inline-size;
     min-width: 0;
@@ -253,15 +253,15 @@
     min-width: 0;
     max-width: var(--kui-focus-max);
   }
-  /* 판 안 맨 위 머리(결정 162 G15-1 · 2 · 3) — 제목 · 설명 글 꼴은 83 헤더 행과 같은 값(.kui-page-title --kui-t 700 · .kui-page-sub --kui-x 보조 텍스트 색 — text.css),
-     사이는 --kui-k(70 화면6 「제목(--t) · 설명(--x)」 · 83의 --kui-space-1보다 넓음). 판(48 Panel)이 머리와 폼 사이 --kui-k를 쥔다 */
+  /* 패널 안 맨 위 헤더(결정 162 G15-1 · 2 · 3) — 제목 · 설명 글 형식은 83 헤더 행과 같은 값(.kui-page-title --kui-t 700 · .kui-page-sub --kui-x 보조 텍스트 색 — text.css),
+     사이는 --kui-k(70 화면6 「제목(--t) · 설명(--x)」 · 83의 --kui-space-1보다 넓음). 패널(48 Panel)이 헤더와 폼 사이 --kui-k를 쥔다 */
   .kui-focus-head {
     display: grid;
     gap: var(--kui-k);
     min-width: 0;
   }
 
-  /* 목록 옆 상세 — 부모 800부터 화면 높이 템플릿 · 표 1fr + 상세 400(70 3A) · 칸마다 따로 스크롤. 아래는 한 번에 하나 */
+  /* 목록 옆 상세 — 부모 800부터 화면 높이 템플릿 · 표 1fr + 상세 400(70 3A) · 영역마다 따로 스크롤. 아래는 한 번에 하나 */
   .kui-list-detail {
     container: kui-page / inline-size;
     display: flex;
@@ -318,7 +318,7 @@
     }
   }
 
-  /* 문서 + 패널 — 부모 768부터 화면 높이 템플릿(위 줄 + 남은 높이) · phone은 폰 너비 한 열(최대 480 · 가운데 — 70 2A) */
+  /* 문서 + 패널 — 부모 768부터 화면 높이 템플릿(위 행 + 남은 높이) · phone은 폰 너비 한 열(최대 480 · 가운데 — 70 2A) */
   .kui-doc-page {
     container: kui-page / inline-size;
     display: flex;
@@ -352,7 +352,7 @@
     padding: var(--kui-k) var(--kui-gut);
     border-bottom: 1px solid var(--border);
   }
-  /* 뒤로 — 같은 줄 맨 앞(앱 바 꼴 · 규칙 4.7 「뒤로 자리」) · 아이콘 버튼 하나(결정 156). 제목과 사이는 줄 간격 --kui-k(12 · 여유 16).
+  /* 뒤로 — 같은 줄 맨 앞(앱 바 패턴 · 규칙 4.7 「뒤로 자리」) · 아이콘 버튼 하나(결정 156). 제목과 사이는 행 간격 --kui-k(12 · 여유 16).
      버튼 상자가 위 줄 시작 끝선(--kui-gut)에서 시작 — 당기지 않음(83 PageHead와 같음 · 결정 146) */
   .kui-doc-back {
     display: inline-flex;
@@ -371,7 +371,7 @@
     min-height: 0;
   }
 
-  /* 웹 셸 — 로고 14/20 · 600 · 고리↔글 12(W2 판정 7 — 81 로고 줄과 같은 값) · 로고 뒤 --gut(헤더 안 자리 사이는 헤더가 쥠) */
+  /* 웹 셸 — 로고 14/20 · 600 · 고리↔글 12(W2 판정 7 — 81 로고 행과 같은 값) · 로고 뒤 --gut(헤더 안 슬롯 사이는 헤더가 쥠) */
   .kui-site-brand {
     display: inline-flex;
     align-items: center;
@@ -389,8 +389,8 @@
   .kui-site-frame-gap {
     flex: 1 1 0%;
   }
-  /* 셸 높이 — 짧은 쪽에서도 화면 높이(− 위 밴드 · 앱의 상단 바 = --kui-top-h)를 채워 푸터가 화면 아래에(AdminFrame · FocusPage와 같은 식 · 결정 161 G1).
-     위 밴드는 이 칸 밖 앞 형제라 붙은 헤더의 칸(이 칸)은 밴드를 빼고 시작한다 */
+  /* 셸 높이 — 짧은 페이지에서도 화면 높이(− 위 밴드 · 앱의 상단 바 = --kui-top-h)를 채워 푸터가 화면 아래에(AdminFrame · FocusPage와 같은 식 · 결정 161 G1).
+     위 밴드는 이 영역 밖 앞 형제라 붙은 헤더의 영역(이 영역)은 밴드를 빼고 시작한다 */
   .kui-site-frame {
     display: flex;
     flex-direction: column;
@@ -407,8 +407,8 @@
     margin: 0;
   }
 
-  /* 헤더 자리(결정 161 G1) — 검색 칸은 칸 1024부터 256(사용하는 앱 기본 프리셋 w-64 · 판정 그림), 아래는 돋보기 → 위 드로어(G1-2 가).
-     주요 액션은 칸 640부터(G1-3 나) · 모드 · 계정은 navWideFrom부터(그 아래는 드로어) */
+  /* 헤더 슬롯(결정 161 G1) — 검색 필드는 컨테이너 1024부터 256(사용하는 앱 기본 프리셋 w-64 · 판정 그림), 아래는 돋보기 → 위 드로어(G1-2 가).
+     주요 액션은 컨테이너 640부터(G1-3 나) · 모드 · 계정은 navWideFrom부터(그 아래는 드로어) */
   .kui-site-search {
     display: inline-flex;
     flex: 0 1 256px;
@@ -459,8 +459,8 @@
     white-space: nowrap;
   }
 
-  /* 푸터(결정 161 G1-5 다) — 여러 열 링크 → 로고 줄(헤더 로고와 같은 값) → 글 줄. 사이는 --k, 열 사이는 --gut(판정 그림 /gap/g1 footer=groups).
-     열은 최소 160 자동 채움(GOV.UK footer navigation 열 · 좁으면 한 열씩) · 열 제목은 본문 크기 굵게 · 링크는 둘레 글 색 · 혼자 선 링크(누름 24) */
+  /* 푸터(결정 161 G1-5 다) — 여러 열 링크 → 로고 행(헤더 로고와 같은 값) → 글 행. 사이는 --k, 열 사이는 --gut(판정 그림 /gap/g1 footer=groups).
+     열은 최소 160 자동 채움(GOV.UK footer navigation 열 · 좁으면 한 열씩) · 열 제목은 본문 크기 굵게 · 링크는 둘레 글 색 · 혼자 선 링크(클릭 영역 24) */
   .kui-site-frame-foot {
     display: grid;
     gap: var(--kui-k);
@@ -489,18 +489,18 @@
     list-style: none;
   }
 
-  /* 어드민 셸 — 사이드바는 화면 높이로 위에 붙고, 상단 바 높이는 헤더와 같은 식(05 60·70-4) · 층 40(05 70-8) */
+  /* 어드민 셸 — 사이드바는 화면 높이로 위에 붙고, 상단 바 높이는 헤더와 같은 식(05 60·70-4) · 레이어 40(05 70-8) */
   .kui-admin-frame {
     display: flex;
     min-width: 0;
     min-height: calc(var(--kui-screen-h) - var(--kui-top-h));
     background: var(--page, var(--background));
   }
-  /* 사이드바 = 문서가 보이는 곳(결함 F7). 붙은 칸은 문서를 밀어도 자리가 그대로라, 그 안 포커스가 「가려졌다」고 보이면 브라우저가 헛되이 문서를 민다.
+  /* 사이드바 = 문서가 보이는 곳(결함 F7). 붙은 영역은 문서를 밀어도 위치가 그대로라, 그 안 포커스가 「가려졌다」고 보이면 브라우저가 헛되이 문서를 민다.
      ① 높이 — 템플릿 위 흐름 속 밴드(--kui-top-h)가 보이는 동안 그만큼 줄인다: 화면 높이 − (밴드 − 내린 만큼). 내린 만큼(--_scrolled)은 AdminFrame이 적는다(스크롤마다 · 화면 높이까지).
-        늘 화면 높이면 첫 화면에서 막대 끝(사용자 메뉴 버튼)이 화면 밖이라 포커스 · 누름이 문서를 밴드만큼 민다(잼 1280×720 · 밴드 88 → 104)
-     ② 막대 끝 내용(.kui-side-foot)의 스크롤 상자를 문서 아래 여백(scroll-padding-bottom — base.css와 같은 식)만큼 위로 옮긴다 — 상자가 「보기 좋은 곳」 안에 들어
-        포커스 스크롤이 일지 않는다(CSS Scroll Snap 1 §4.2 scroll-padding은 「scroll into view」의 보기 좋은 곳 · §5.1 scroll-margin은 그 상자를 옮김 — 붙은 헤더와 같은 꼴 · nav.css).
+        늘 화면 높이면 첫 화면에서 사이드바 끝(사용자 메뉴 버튼)이 화면 밖이라 포커스 · 클릭이 문서를 밴드만큼 민다(잼 1280×720 · 밴드 88 → 104)
+     ② 사이드바 끝 내용(.kui-side-foot)의 스크롤 상자를 문서 아래 여백(scroll-padding-bottom — base.css와 같은 식)만큼 위로 옮긴다 — 상자가 「보기 좋은 곳」 안에 들어
+        포커스 스크롤이 일지 않는다(CSS Scroll Snap 1 §4.2 scroll-padding은 「scroll into view」의 보기 좋은 곳 · §5.1 scroll-margin은 그 상자를 옮김 — 붙은 헤더와 같은 패턴 · nav.css).
         늘지 않고 옮기기만 한다(위아래를 같은 만큼 — 줄이기만 하면 상자가 뒤집혀 웹킷이 엉뚱한 곳으로 민다 · nav.css 같은 줄) */
   .kui-admin-side {
     position: sticky;
@@ -542,7 +542,7 @@
     border-bottom: 1px solid var(--chrome-line);
     background: var(--background);
   }
-  /* 붙은 상단 바 안 포커스 — 위 여백(scroll-padding-top = 이 막대 높이 + 12)이 막대를 「가려졌다」고 보고 문서를 끌어올린다(F7 같은 꼴 훑기 —
+  /* 붙은 상단 바 안 포커스 — 위 여백(scroll-padding-top = 이 바 높이 + 12)이 바를 「가려졌다」고 보고 문서를 끌어올린다(F7 같은 패턴 훑기 —
      내린 뒤 Tab으로 들어오면 크롬은 맨 위까지 300 · 웹킷 58). 붙은 헤더와 같이 스크롤 상자를 위 여백만큼 아래로 옮긴다(nav.css .kui-site-header *) */
   .kui-admin-bar * {
     scroll-margin-top: calc((var(--kui-header-h) + 12px) * -1);

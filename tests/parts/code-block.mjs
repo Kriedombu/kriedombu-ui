@@ -1,4 +1,4 @@
-// 121 CodeBlock — 명세 60의 121 테스트 줄 · D4 사용자 말 2026-12-01(복사 버튼 오른쪽 위 · 언어 왼쪽 위 작은 글)
+// 121 CodeBlock — 명세 60의 121 테스트 케이스 · D4 사용자 말 2026-12-01(복사 버튼 오른쪽 위 · 언어 왼쪽 위 작은 글)
 import { axe } from "../axe.mjs"
 import { SZ, WAIT_MS } from "../lib.mjs"
 
@@ -68,10 +68,10 @@ export default {
         t.eq(m.data, "tsx", "data-lang")
         t.eq(m.tag, "PRE", "pre 안 code")
         t.eq(m.codeText, TSX, "코드 글 그대로")
-        // 왼쪽 위: 판 왼쪽 안쪽 · 판 위에서 버튼 높이 안
+        // 왼쪽 위: 패널 왼쪽 안쪽 · 패널 위에서 버튼 높이 안
         t.ok(m.lang[0] - m.box[0] < 20, `언어 왼쪽 ${m.lang[0] - m.box[0]}`)
         t.ok(m.lang[1] - m.box[1] < 20, `언어 위 ${m.lang[1] - m.box[1]}`)
-        // 오른쪽 위: 판 오른쪽 안쪽 · 판 위
+        // 오른쪽 위: 패널 오른쪽 안쪽 · 패널 위
         t.ok(m.box[2] - m.copy[2] < 12, `버튼 오른쪽 ${m.box[2] - m.copy[2]}`)
         t.ok(m.copy[1] - m.box[1] < 12, `버튼 위 ${m.copy[1] - m.box[1]}`)
         t.ok(m.copy[0] > m.lang[0], "버튼이 언어 오른쪽")
@@ -258,7 +258,7 @@ export default {
       await clip(t)
       for (const theme of ["web", "admin"])
         for (const mode of ["light", "dark"]) {
-          // 쪽 전체를 그 모드로(데모 섹션 제목도 같은 바탕 위) — 112 code-kbd 테스트와 같은 꼴
+          // 페이지 전체를 그 모드로(데모 섹션 제목도 같은 바탕 위) — 112 code-kbd 테스트와 같은 패턴
           await t.page.emulateMedia({ colorScheme: mode })
           await t.open({ theme, mode })
           t.eq(await axe(t.page, "main"), "", `${theme}-${mode} axe`)

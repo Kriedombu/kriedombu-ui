@@ -1,6 +1,6 @@
-// 셸 템플릿 데모(D10 ④) — 컴포넌트 쪽(/parts/<slug>)은 이미 main 안이라 셸 템플릿(main을 그림)을 그 자리에 그리면 main이 둘이 된다.
-// 그래서 셸 템플릿 셋은 이 주소(main 없는 루트 레이아웃 바로 아래)에서 그리고, 컴포넌트 쪽은 이 주소를 iframe으로 보인다
-// admin-frame의 접힘 기억(결정 161 G2)은 앱 몫 — 이 서버 쪽이 쿠키를 읽어 첫 렌더부터 그 너비로 넘긴다(쓰기는 데모의 onRailChange)
+// 셸 템플릿 데모(D10 ④) — 컴포넌트 페이지(/parts/<slug>)은 이미 main 안이라 셸 템플릿(main을 그림)을 그 위치에 그리면 main이 둘이 된다.
+// 그래서 셸 템플릿 셋은 이 주소(main 없는 루트 레이아웃 바로 아래)에서 그리고, 컴포넌트 페이지는 이 주소를 iframe으로 보인다
+// admin-frame의 접힘 기억(결정 161 G2)은 앱이 맡음 — 이 서버 쪽이 쿠키를 읽어 첫 렌더부터 그 너비로 전달한다(쓰기는 데모의 onRailChange)
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { notFound } from "next/navigation"

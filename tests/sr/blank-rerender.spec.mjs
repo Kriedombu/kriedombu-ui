@@ -2,10 +2,10 @@
 // 원인(NVDA 소스로 확인 · nvaccess/nvda master와 2025.1–2026.1): 요소에 사건(상태 · 이름 바뀜)이 오면 NVDA는 그 요소만 다시 그리고 바뀌지 않은
 //   자식은 앞서 그린 것을 다시 쓴다(vbufBase/backend.cpp reuseExistingNodeInRender). 다시 쓰는 자식은 자리만 잡는 노드라 길이가 0이다
 //   (vbufBase/storage.h VBufStorage_referenceNode_t). 그런데 빈 요소에 빈칸을 그리는 조건이 그 길이를 본다(gecko_ia2.cpp —
-//   이름 · 설명 · 포커스가 있거나 표 칸인데 길이 0이면 빈칸) → 자식이 모두 다시 쓰인 요소의 **끝**에 빈칸이 하나 붙어 「빈줄」로 읽힌다.
-//   우리 쪽에서 나던 자리가 모두 그 꼴이다: 탭 판(이름) 끝 링크 뒤 · 편집 표 칸(칸) 입력 뒤 · 검색 구역(이름) 끝 버튼 뒤 · iframe(이름) 앞뒤.
-// 꼴: 그대로(사건 없음) · 사건(NVDA가 들어간 뒤 그 요소 하나의 tabindex를 떼거나 이름을 바꿈 — react-aria 탭 판이 붙은 뒤 tabindex를 떼는 것과 같음)
-// 기대: 판 · 칸 · 구역 · 템플릿은 그대로 0 → 사건 1. 대조(글만 · 이름없음)는 사건이 와도 0. 어긋나면 이 설명이 틀린 것이다
+//   이름 · 설명 · 포커스가 있거나 표 셀인데 길이 0이면 빈칸) → 자식이 모두 다시 쓰인 요소의 **끝**에 빈칸이 하나 붙어 「빈줄」로 읽힌다.
+//   우리 쪽에서 나던 위치가 모두 그 패턴이다: 탭 패널(이름) 끝 링크 뒤 · 편집 표 셀(셀) 입력 뒤 · 검색 영역(이름) 끝 버튼 뒤 · iframe(이름) 앞뒤.
+// variant: 그대로(사건 없음) · 사건(NVDA가 들어간 뒤 그 요소 하나의 tabindex를 떼거나 이름을 바꿈 — react-aria 탭 패널이 하이드레이션 후 tabindex를 떼는 것과 같음)
+// 기대: 패널 · 셀 · 영역 · 템플릿은 그대로 0 → 사건 1. 대조(글만 · 이름없음)는 사건이 와도 0. 어긋나면 이 설명이 틀린 것이다
 // 돌리기: `pnpm sr:record blank-rerender.spec` → .sr-out/<스크린 리더>-probe/blank-rerender[-layout]/<이름>--<꼴>--<n>.json · BLANK_LAYOUT=1 · BLANK_REPEAT=n
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"

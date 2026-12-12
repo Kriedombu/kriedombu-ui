@@ -35,7 +35,7 @@ const RESULTS = {
 } satisfies Record<string, EditResult>
 type Kind = keyof typeof RESULTS | "끊김"
 
-/** 보기 — 44 DetailList(판 안이면 lined) */
+/** 보기 — 44 DetailList(패널 안이면 lined) */
 function View({ rows }: { rows: [string, string][] }) {
   return (
     <DetailList
@@ -176,7 +176,7 @@ export default function EditableSectionDemo() {
       </Section>
       <Section
         id="server-error"
-        title="서버가 준 칸 오류 — 열린 채 시작(비밀번호)"
+        title="서버가 준 필드 오류 — 열린 채 시작(비밀번호)"
       >
         <div style={{ maxWidth: 640, display: "grid", gap: 16 }}>
           <EditableSections>

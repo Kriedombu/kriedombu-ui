@@ -1,4 +1,4 @@
-// 2A 휴대폰 — 이어짐 · 명세 70 2A(테스트: 아래 고정 이동 버튼 그룹 없음 — W2 판정 3-1 · 포커스가 가려지지 않음 · 키로 세 구역) · UC-2A-01-11
+// 2A 휴대폰 — 이어짐 · 명세 70 2A(테스트: 아래 고정 이동 버튼 그룹 없음 — W2 판정 3-1 · 포커스가 가려지지 않음 · 키로 세 영역) · UC-2A-01-11
 import {
   addressCheck,
   begin,
@@ -104,7 +104,7 @@ export default {
       },
     "UC-2A-04 Tab으로 끝까지 — 아래 고정 줄이 없어 포커스가 화면 안(W2 판정 3-1 · 108)":
       async (t) => {
-        // 웹킷은 Tab 포커스의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 포커스를 밀어 보정(세 엔진 모두 잰다)
+        // 웹킷은 Tab 포커스의 스크롤에 scroll-padding-bottom(108)을 쓰지 않는다 — 114 쪽 변수가 가려진 포커스를 밀어 보정(세 엔진 모두 검사한다)
         await begin(t)
         await t.page.setViewportSize(phone)
         await t.open({ frame: "" })
@@ -174,7 +174,7 @@ export default {
           .locator('[data-slot="toast"]', { hasText: "점수를 저장했습니다" })
           .first()
         await toast.waitFor()
-        // 들어오는 모션(올라옴)이 끝난 자리에서 잰다
+        // 들어오는 모션(올라옴)이 끝난 위치에서 측정한다
         await t.still('[data-slot="toast"]')
         const tb = await toast.boundingBox()
         t.ok(

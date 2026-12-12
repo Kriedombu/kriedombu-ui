@@ -1,18 +1,18 @@
-// 스크린샷 비교 검사(명세 00-공통 10.7 · 액션플랜-디자인시스템 D3 · 05 「D3 스크린샷 비교 기준 바꿈」) — 컴포넌트 쪽 요소 스크린샷을 마지막으로 승인한 기준과 견준다
-// 사용: `pnpm build:review` 뒤 `pnpm check:visual` — 빨강이면 차이 그림을 보고, 바뀐 모양이 맞으면 `pnpm visual:approve`(사람이 본 뒤에만)
-//   ① 찍기: 컴포넌트 목록의 쪽마다 /parts/<slug>(캔버스 보기 — x-kui-view: canvas)를 조합 16(촘촘 × 테마 4 × 너비 2 × radius 2)으로 조각마다 찍는다
+// 스크린샷 비교 검사(명세 00-공통 10.7 · 액션플랜-디자인시스템 D3 · 05 「D3 스크린샷 비교 기준 바꿈」) — 컴포넌트 페이지 요소 스크린샷을 마지막으로 승인한 기준과 견준다
+// 사용: `pnpm build:review` 뒤 `pnpm check:visual` — 실패면 차이 그림을 보고, 바뀐 모양이 맞으면 `pnpm visual:approve`(사람이 본 뒤에만)
+//   ① 찍기: 컴포넌트 목록의 페이지마다 /parts/<slug>(캔버스 보기 — x-kui-view: canvas)를 조합 16(촘촘 × 테마 4 × 너비 2 × radius 2)으로 조각마다 찍는다
 //      (찍는 법 · 조각 · 조합은 scripts/lib/visual.mjs 머리 · 찍기는 scripts/lib/visual-shots.mjs)
-//   ② 대조: 조각마다 커밋한 기준 목록(research/기준-이미지/기준.sha256.json)의 줄과 견준다
+//   ② 대조: 조각마다 커밋한 기준 목록(research/기준-이미지/기준.sha256.json)의 항목과 견준다
 //      - 바이트까지 같음(sha256) → 같음
-//      - 다름 → 캐시의 기준 이미지(레포 밖 BASE_CACHE/<sha256>.png)와 화소 비교: 임계값을 넘으면 「넘음」(빨강 · 차이 그림), 안이면 「임계값 안」(초록 · 셈만)
+//      - 다름 → 캐시의 기준 이미지(레포 밖 BASE_CACHE/<sha256>.png)와 화소 비교: 임계값을 넘으면 「넘음」(실패 · 차이 그림), 안이면 「임계값 안」(통과 · 세기만)
 //        임계값: 화소 PIXEL(기본 0.1 — pixelmatch 기본값과 같은 YIQ 거리) · 다른 화소 비율 RATIO(기본 0.002) · 크기 차 SIZE(기본 0px)
 //        🔴 RATIO · SIZE는 명세에 근거가 없다(00-공통 10.7) — 만든 쪽 제안이고 사람이 정할 것(D3에서도 그대로)
-//      - 기준 이미지가 캐시에 없음 → 「기준 이미지 없음」(빨강 — 견줄 수 없다. `pnpm visual:restore`로 승인 판을 다시 찍어 캐시를 채운다)
-//      - 보임이 갈림(한쪽만 「안 보임」) → 넘음 · 목록에 없는 조각 → 「새 조각」 · 목록에 있는데 안 찍힘 → 「없어진 조각」(둘 다 빨강 — 승인하면 목록에 들어가고 빠진다)
-//   좁히기(한 명령이 길면 몫으로): PARTS=<slug,…> · VISUAL_PART=<k>/<n>(컴포넌트 쪽 목록의 코드 예) · THEME · WIDTH · RADIUS · COMBOS=<처음>-<끝>(16 조합 순서) ·
-//   VISUAL_JOBS=<n>(한 브라우저 안 동시 페이지 수 · 기본 4). 몫으로 돌리면 이번에 찍은 조합 × 쪽의 줄만 대조한다
+//      - 기준 이미지가 캐시에 없음 → 「기준 이미지 없음」(실패 — 견줄 수 없다. `pnpm visual:restore`로 승인 버전을 다시 찍어 캐시를 채운다)
+//      - 보임이 갈림(한쪽만 「안 보임」) → 넘음 · 목록에 없는 조각 → 「새 조각」 · 목록에 있는데 안 찍힘 → 「없어진 조각」(둘 다 실패 — 승인하면 목록에 들어가고 빠진다)
+//   좁히기(한 명령이 길면 샤드로): PARTS=<slug,…> · VISUAL_PART=<k>/<n>(컴포넌트 페이지 목록의 코드 예) · THEME · WIDTH · RADIUS · COMBOS=<처음>-<끝>(16 조합 순서) ·
+//   VISUAL_JOBS=<n>(한 브라우저 안 동시 페이지 수 · 기본 4). 샤드로 돌리면 이번에 찍은 조합 × 페이지의 항목만 대조한다
 //   VISUAL_TMP(기본 OS 임시 폴더/kriedombu-ui-visual-<레포 경로 해시>)에 이번 그림(바뀐 것 · 새것 — VISUAL_KEEP=all이면 모두) · 차이 그림 · 결과.json을 남긴다 —
-//   돌 때마다 그 폴더를 비우므로 몫으로 나눠 돌리며 나중에 승인할 것은 몫마다 VISUAL_TMP를 달리 준다
+//   돌 때마다 그 폴더를 비우므로 샤드로 나눠 돌리며 나중에 승인할 것은 샤드마다 VISUAL_TMP를 달리 준다
 // - 실패(1): 넘음 · 기준 이미지 없음 · 새 조각 · 없어진 조각 · 찍기 실패 · 페이지 오류 · 기준 목록 없음. 서버는 scripts/lib/server.mjs가 빈 포트에 띄우고 끈다
 import { execFileSync } from "node:child_process"
 import {
@@ -58,7 +58,7 @@ const PIXEL = Number(process.env.PIXEL ?? 0.1)
 const RATIO = Number(process.env.RATIO ?? 0.002)
 const SIZE = Number(process.env.SIZE ?? 0)
 const KEEP_ALL = process.env.VISUAL_KEEP === "all"
-// ② 대조의 시간 제한 단위 = 요소 스크린샷 하나(기준 ↔ 지금 화소 비교). 상한 = 60초 — 조각 하나의 대조는 1초 안(추정 · 2026-12-01 몫에서는 다른 그림이 없어 대조가 돌지 않아 못 잼)의 60배 넘게 · LINE_TIMEOUT_MS로 덮음
+// ② 대조의 시간 제한 단위 = 요소 스크린샷 하나(기준 ↔ 지금 화소 비교). 상한 = 60초 — 조각 하나의 대조는 1초 안(추정 · 2026-12-01 샤드에서는 다른 그림이 없어 대조가 돌지 않아 못 측정)의 60배 넘게 · LINE_TIMEOUT_MS로 오버라이드
 //   (① 찍기의 단위 · 상한은 scripts/lib/visual-shots.mjs)
 const LIMIT = unitLimit(60_000)
 
@@ -105,7 +105,7 @@ const want = Object.fromEntries(
 rmSync(RUN_DIR, { recursive: true, force: true })
 mkdirSync(RUN_DIR, { recursive: true })
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim()
-// 판 — 이번에 찍은 커밋. visual:restore는 git이 없는 풀어 낸 폴더에서 돌므로 VISUAL_REV로 판을 주고, 그 회차는 승인할 수 없게 「바뀐 파일」을 채운다
+// 버전 — 이번에 찍은 커밋. visual:restore는 git이 없는 풀어 낸 폴더에서 돌므로 VISUAL_REV로 버전을 주고, 그 회차는 승인할 수 없게 「바뀐 파일」을 채운다
 const 판 = process.env.VISUAL_REV ?? git("rev-parse", "HEAD")
 const 바뀐파일 = process.env.VISUAL_REV
   ? ["(visual:restore — 풀어 낸 판이라 승인하지 않는다)"]

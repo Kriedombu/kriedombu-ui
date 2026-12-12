@@ -18,7 +18,7 @@ import { DemoField } from "./_field"
 import { Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 프레임을 센다 — 부른 뒤 몇 프레임 만에 일이 일어났는지 */
+/** 프레임을 센다 — 호출한 뒤 몇 프레임 만에 일이 일어났는지 */
 function frameClock() {
   let n = 0
   let on = true
@@ -147,7 +147,7 @@ function Vanish() {
   )
 }
 
-/** 행 메뉴에서 창 — 메뉴가 다 닫힌 뒤에 연다 */
+/** 행 메뉴에서 다이얼로그 — 메뉴가 다 닫힌 뒤에 연다 */
 function FromMenu() {
   const [open, setOpen] = useState(false)
   return (
@@ -183,7 +183,7 @@ function FromMenu() {
   )
 }
 
-/** 함수를 바로 부름 — 가짜 창 · 가짜 메뉴로 기다림을 잰다 */
+/** 함수를 바로 호출 — 가짜 다이얼로그 · 가짜 메뉴로 기다림을 측정한다 */
 function Direct() {
   const [fake, setFake] = useState<"" | "wait" | "stuck">("")
   const [menu, setMenu] = useState(false)
@@ -208,7 +208,7 @@ function Direct() {
           data-testid="direct-gone"
           onPress={() => refocusAfterOverlay(null)}
         >
-          연 자리 없이 되돌림
+          연 위치 없이 되돌림
         </Button>
         <Button
           variant="outline"
@@ -232,7 +232,7 @@ function Direct() {
             setFake("")
           }}
         >
-          이 창만 기다림
+          이 다이얼로그만 기다림
         </Button>
         <Button
           variant="outline"
@@ -254,7 +254,7 @@ function Direct() {
             refocusAfterOverlay(btn)
           }}
         >
-          안 닫히는 창 — 60프레임
+          안 닫히는 다이얼로그 — 60프레임
         </Button>
         <Button
           variant="outline"
@@ -266,7 +266,7 @@ function Direct() {
             let arrived = 0
             const count = () => arrived++
             btn?.addEventListener("focus", count)
-            // 사람이 돌아온 바로 그 뒤(다음 프레임 앞)에 다른 자리로 옮긴다
+            // 사람이 돌아온 바로 그 뒤(다음 프레임 앞)에 다른 위치로 옮긴다
             btn?.addEventListener(
               "focus",
               () => queueMicrotask(() => elsewhere.current?.focus()),
@@ -284,7 +284,7 @@ function Direct() {
           돌아온 뒤 옮김 — 빼앗지 않음
         </Button>
         <Button variant="ghost" data-testid="direct-elsewhere" ref={elsewhere}>
-          옮겨 갈 자리
+          옮겨 갈 위치
         </Button>
       </div>
       <div className="demo-row">
@@ -342,11 +342,11 @@ function Direct() {
           data-slot={fake === "wait" ? "drawer" : "bottom-sheet"}
           data-testid="fake"
           role="dialog"
-          aria-label="가짜 창"
+          aria-label="가짜 다이얼로그"
         >
           <input
             ref={decoy}
-            aria-label="가짜 창의 칸"
+            aria-label="가짜 다이얼로그의 필드"
             data-testid="decoy"
             className="max-w-full min-w-0"
           />

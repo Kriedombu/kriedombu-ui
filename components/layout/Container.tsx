@@ -1,4 +1,4 @@
-// 93 Container · Stack · Row — 쪽 너비 · 쌓기 · 가로 줄(명세 40의 93 · 05 40-25). 서버 컴포넌트에서도 그린다
+// 93 Container · Stack · Row — 페이지 너비 · 세로 스택 · 가로 행(명세 40의 93 · 05 40-25). 서버 컴포넌트에서도 그린다
 // 원본: 대런 웹 components/site/container.tsx:6-17(--page-max · 좌우 16)
 import type { ReactNode } from "react"
 
@@ -15,7 +15,7 @@ export type ContainerProps = DomProps & {
   children: ReactNode
 }
 
-/** 쪽 너비와 좌우 여백 — 이름 kui의 컨테이너를 연다(안의 컴포넌트가 이 너비로 바뀐다). 위아래 여백은 화면이 준다 */
+/** 페이지 너비와 좌우 여백 — 이름 kui의 컨테이너를 연다(안의 컴포넌트가 이 너비로 바뀐다). 위아래 여백은 화면이 준다 */
 export function Container({
   size = "page",
   as: Tag = "div",
@@ -42,7 +42,7 @@ export type StackGap = LayoutGap
 
 /**
  * 접힘 임계값 — 부모(이름 kui의 컨테이너) 너비가 이보다 좁으면 한 열로(Braid `collapseBelow` · Every Layout Switcher — 화면이 아니라 그릇 너비).
- * 값은 이미 쓰는 컨테이너 임계값만(480 판 머리 · 560 폼 두 칸 · 640 판 묶음 · 760 반반 · 설정 구역 · 800 본문 + 사이드 영역 — 05 40-2 · 70 템플릿 공통)
+ * 값은 이미 쓰는 컨테이너 임계값만(480 패널 헤더 · 560 폼 두 열 · 640 패널 그룹 · 760 반반 · 설정 섹션 · 800 본문 + 사이드 영역 — 05 40-2 · 70 템플릿 공통)
  */
 export type CollapseBelow = 480 | 560 | 640 | 760 | 800
 
@@ -52,7 +52,7 @@ export type StackProps = DomProps & {
   children: ReactNode
 }
 
-/** 세로 쌓기 */
+/** 세로 스택 */
 export function Stack({ gap = "item", children, ...rest }: StackProps) {
   return (
     <div {...domProps(rest, "stack")} data-gap={gap} className="kui-stack">
@@ -73,7 +73,7 @@ export type RowProps = DomProps & {
   children: ReactNode
 }
 
-/** 가로 줄 */
+/** 가로 행 */
 export function Row({
   gap = "tight",
   align = "center",

@@ -1,4 +1,4 @@
-// 63 Tooltip — 명세 50의 테스트 줄 · UC-63
+// 63 Tooltip — 명세 50의 테스트 · UC-63
 import { openAxe } from "../open-axe.mjs"
 import { focus, gone, hydrated, num, openBy } from "../overlay-lib.mjs"
 import { ABSENT_MS, WAIT_MS } from "../lib.mjs"
@@ -29,7 +29,7 @@ export default [
       "올림 — 200 앞에는 없고 뒤에 뜸 · 떼면 사라짐 · 모양(UC-63-01)": async (
         t
       ) => {
-        // 지연 200은 앱의 setTimeout — 테스트가 쥔 시계로 옮긴다(실제 시간으로 재면 부하에서 「200 앞」을 지나 읽는다 · 2026-12-01 webkit)
+        // 지연 200은 앱의 setTimeout — 테스트가 쥔 시계로 옮긴다(실제 시간으로 측정하면 부하에서 「200 앞」을 지나 읽는다 · 2026-12-01 webkit)
         await t.openHeld({ theme: "web" })
         await hydrated(t, '[data-testid="described"]')
         await t.page.mouse.move(...(await at(t, "described")))
@@ -55,7 +55,7 @@ export default [
       "접은 메뉴 — 0.1초 안 · 오른쪽 8 · 펼친 메뉴는 안 뜸(UC-63-02)": async (
         t
       ) => {
-        // 접은 메뉴는 지연 0 — 앱 시간을 옮기지 않고(쥔 시계) 뜨면 「0.1초 안」. 실제 시간 0.1초 뒤 한 번 읽으면 부하에서 그리기가 늦어 빨강
+        // 접은 메뉴는 지연 0 — 앱 시간을 옮기지 않고(쥔 시계) 뜨면 「0.1초 안」. 실제 시간 0.1초 뒤 한 번 읽으면 부하에서 그리기가 늦어 실패
         await t.openHeld()
         await hydrated(t, '[data-testid="r0"]')
         await t.page.mouse.move(...(await at(t, "r0")))
@@ -84,7 +84,7 @@ export default [
         t.eq(most, 1, "하나")
       },
       "툴팁 위로 옮겨도 닫히지 않음(UC-63-04 · WCAG 1.4.13)": async (t) => {
-        // 틈에 머무는 시간 · 닫힘 기다림(GRACE 100)은 앱의 setTimeout — 쥔 시계로 옮긴다(예전에는 실제 시간을 재어 바쁜 기계에서 세 번까지 다시 쟀다)
+        // 틈에 머무는 시간 · 닫힘 기다림(GRACE 100)은 앱의 setTimeout — 쥔 시계로 옮긴다(예전에는 실제 시간을 측정해 바쁜 기계에서 세 번까지 다시 측정했다)
         await t.openHeld()
         await hydrated(t, '[data-testid="described"]')
         await t.page.mouse.move(...(await at(t, "described")))
@@ -146,7 +146,7 @@ export default [
           for (const how of ["Escape", "누름"]) {
             await t.openHeld()
             await hydrated(t, '[data-testid="described"]')
-            // 자리는 포커스 전에 읽는다 — 포커스 뒤에는 템플릿을 넘기지 않으므로
+            // 위치는 포커스 전에 읽는다 — 포커스 뒤에는 템플릿을 넘기지 않으므로
             const xy = await at(t, "described")
             await keyFocus(t, "described")
             if (how === "Escape") await t.page.keyboard.press("Escape")
@@ -166,7 +166,7 @@ export default [
                 () => false
               )
             t.eq(late, false, `${how} 뒤 다시 뜨지 않음`)
-            // 웹킷은 누른 버튼에 포커스를 두지 않는다(엔진 동작) — 포커스는 Esc 쪽만 잰다
+            // 웹킷은 누른 버튼에 포커스를 두지 않는다(엔진 동작) — 포커스는 Esc 쪽만 검사한다
             if (how === "Escape")
               t.eq(await focus(t), "described", "Esc 뒤 포커스 그대로")
           }
@@ -213,7 +213,7 @@ export default [
           await keyFocus(t, "r11")
           t.eq(await focus(t), "r11", "아래쪽 항목")
           await tipShown(t)
-          // 들어오는 모션(scale 0.9 + 4px · 0.15초)과 막대 스크롤이 끝난 뒤의 자리
+          // 들어오는 모션(scale 0.9 + 4px · 0.15초)과 막대 스크롤이 끝난 뒤의 위치
           const a = await t.box("@r11")
           const p = await t.box(TIP)
           t.ok(Math.abs(p.y + p.h / 2 - (a.y + a.h / 2)) < 2, "옆에 붙음")
@@ -221,14 +221,14 @@ export default [
       "늦게 온 스크롤 — 포커스로 연 툴팁이 닫힌 채 남지 않고 스크롤 뒤 버튼 옆에 다시 뜸(UC-63-06)":
         async (t) => {
           await t.page.setViewportSize({ width: 1280, height: 800 })
-          // 지연 주입: 포커스가 건 문서 스크롤이 두 템플릿보다 늦게 오는 꼴(부하 걸린 리눅스 webkit — 스팀덱 9fd15b84e36d UC-63-10 · 결정 143)을
+          // 지연 주입: 포커스가 건 문서 스크롤이 두 템플릿보다 늦게 오는 패턴(부하 걸린 리눅스 webkit — 스팀덱 9fd15b84e36d UC-63-10 · 결정 143)을
           // 툴팁이 뜬 뒤의 스크롤 10px로 일으킨다. react-aria는 열린 동안 트리거 둘레의 스크롤이면 닫는다(useCloseOnScroll)
           await t.open()
           await hydrated(t, '[data-testid="long"]')
           await keyFocus(t, "long")
           await tipShown(t)
           // 스크롤 사건이 처리될 때까지 — 닫기 · 다시 열기(두 템플릿)는 그 뒤. 부하에서는 닫기가 그려지기 전에 다시 열기가 와
-          // React가 한 번에 처리해 요소가 그대로 남을 수 있다(스팀덱 firefox 1/60) — 「새 요소」가 아니라 「떠 있음」을 잰다
+          // React가 한 번에 처리해 요소가 그대로 남을 수 있다(스팀덱 firefox 1/60) — 「새 요소」가 아니라 「떠 있음」을 검사한다
           const moved = await t.page.evaluate(
             () =>
               new Promise((done) => {
@@ -242,7 +242,7 @@ export default [
               })
           )
           t.ok(moved, "문서가 굴렀음")
-          // 다시 여는 일은 스크롤 뒤 두 템플릿 — 넉넉히 돌린 뒤 떠 있어야 한다(옛 꼴은 닫힌 채)
+          // 다시 여는 일은 스크롤 뒤 두 템플릿 — 넉넉히 돌린 뒤 떠 있어야 한다(옛 패턴은 닫힌 채)
           await t.frames(6)
           await tipShown(t)
           t.eq(await focus(t), "long", "포커스는 그대로")

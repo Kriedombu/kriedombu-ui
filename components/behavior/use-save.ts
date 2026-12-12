@@ -1,7 +1,7 @@
 "use client"
 
 // 저장 폼 공통 — 읽기 · 검사 · 보내기(한 시도 한 키) · 결과(명세 105 · 대런 웹 settings-forms.tsx useSave)
-// 성공은 토스트(폼을 밀지 않음), 거절 · 오류는 폼 위 알림(result), 값은 그대로. 문제 코드는 앱이 onReject에서 본다
+// 성공은 토스트(폼을 밀지 않음), 거절 · 오류는 폼 위 얼럿(result), 값은 그대로. 문제 코드는 앱이 onReject에서 본다
 import { useRef, useState } from "react"
 import { flushSync } from "react-dom"
 
@@ -42,9 +42,9 @@ export function useSave<B>({
   failed: SaveProblem
   /** 성공 뒤 값을 다시 받기(앱의 router.refresh) */
   refresh?: () => void
-  /** 오류가 있을 때 포커스 — 첫 칸 또는 오류 요약(앱이 요약에 준다) */
+  /** 오류가 있을 때 포커스 — 첫 필드 또는 오류 요약(앱이 요약에 준다) */
   focus?: "field" | "summary"
-  /** 거절을 앱이 먼저 본다 — true를 돌려주면 알림을 띄우지 않는다(화면을 옮긴 때 등) */
+  /** 거절을 앱이 먼저 본다 — true를 돌려주면 얼럿을 띄우지 않는다(화면을 옮긴 때 등) */
   onReject?: (problem: SaveProblem) => boolean | void
 }) {
   const attempt = useAttemptKey()
@@ -66,7 +66,7 @@ export function useSave<B>({
     const errs: SaveErrors = {}
     const body = read(errs)
     if (Object.keys(errs).length) return showErrors(form, errs)
-    // 앞 시도의 오류를 제거한 뒤에도 틀린 칸(일부만 채운 날짜 — 값은 "")이 있으면 보내지 않는다
+    // 앞 시도의 오류를 제거한 뒤에도 틀린 필드(일부만 채운 날짜 — 값은 "")이 있으면 보내지 않는다
     flushSync(() => setErrors({}))
     if (focusFirstError(form)) return
     busy.current = true

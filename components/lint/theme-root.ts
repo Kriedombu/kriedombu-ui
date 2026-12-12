@@ -1,8 +1,8 @@
-// 루트에만 묶인 테마 블록 검사(누락 기능 G12-6) — 앱이 돌리는 `kriedombu-ui check`(bin/check.mjs)가 부른다. 파일을 읽지 않는다(bin이 읽어 넘김).
-// 원인 꼴: 테마 블록(색 역할 --accent … 을 적은 CSS 규칙)이 모드 표시를 <html>에서만 읽는다(`:root[data-theme="dark"]` · `html.dark` · `:root` 뿐인 목록) —
-//   Scope mode · 포털 루트가 제 data-theme를 적어도 그 값을 받을 규칙이 없어, 구역 안은 HeroUI 기본 다크와 쪽 값이 섞인다(docs/누락-기능-G-조사.md G12 1-3).
-// 맞는 꼴: 같은 목록에 구역 꼴(어느 요소에나 맞는 `[data-theme="dark"]` · `루트 [data-theme="dark"]` · `.dark`)이 함께 있음 — themeToCss(테마, { root })가 내는 꼴 ·
-//   또는 같은 파일에 같은 모드의 구역 꼴 규칙이 그 블록의 역할을 같은 값으로 모두 적음(Atlassian 산출물의 html + subtree 두 규칙 꼴).
+// 루트에만 묶인 테마 블록 검사 — 앱이 돌리는 `kriedombu-ui check`(bin/check.mjs)가 호출한다. 파일을 읽지 않는다(bin이 읽어 전달).
+// 원인 패턴: 테마 블록(색 역할 --accent … 을 적은 CSS 규칙)이 모드 표시를 <html>에서만 읽는다(`:root[data-theme="dark"]` · `html.dark` · `:root` 뿐인 목록) —
+//   Scope mode · 포털 루트가 제 data-theme를 적어도 그 값을 받을 규칙이 없어, 스코프 안은 HeroUI 기본 다크와 쪽 값이 섞인다(docs/누락-기능-G-조사.md G12 1-3).
+// 맞는 패턴: 같은 목록에 스코프 패턴(어느 요소에나 맞는 `[data-theme="dark"]` · `루트 [data-theme="dark"]` · `.dark`)이 함께 있음 — themeToCss(테마, { root })가 내는 패턴 ·
+//   또는 같은 파일에 같은 모드의 스코프 패턴 규칙이 그 블록의 역할을 같은 값으로 모두 적음(Atlassian 산출물의 html + subtree 두 규칙 패턴).
 // 억제: 그 규칙 줄 또는 윗줄 `kui-allow theme-root: 이유`(장부에 셈)
 import { escaped } from "./overrides.ts"
 import { lineOf } from "./source-text.ts"
@@ -106,7 +106,7 @@ function modeOf(s: string): "dark" | "light" | "base" {
   return "base"
 }
 
-/** 파일 묶음 → 루트에만 묶인 테마 블록 · 억제로 넘긴 것 */
+/** 파일 세트 → 루트에만 묶인 테마 블록 · 억제한 것 */
 export function findRootThemeBlocks(
   files: readonly { file: string; text: string }[],
   roles: ReadonlySet<string>
@@ -121,7 +121,7 @@ export function findRootThemeBlocks(
     for (const rule of rules) {
       const own = [...rule.decl].filter(([k]) => ROLE.has(k))
       if (!own.length || !rule.selectors.every(rootBound)) continue
-      // 같은 파일의 구역 꼴 짝: 같은 모드(base는 light) · 이 블록의 역할을 같은 값으로 모두 적음
+      // 같은 파일의 스코프 패턴 짝: 같은 모드(base는 light) · 이 블록의 역할을 같은 값으로 모두 적음
       const modes = new Set(
         rule.selectors.map((s) => (modeOf(s) === "dark" ? "dark" : "light"))
       )
@@ -137,7 +137,7 @@ export function findRootThemeBlocks(
       const finding = {
         file,
         line: rule.line,
-        text: `${rule.selectors.join(", ").slice(0, 90)} — 역할 ${own.length}개를 루트(<html>)에만 적은 테마 블록: Scope mode · 포털이 이 값을 받지 못합니다. themeToCss(테마, { root: "루트 선택자" })로 만들거나 같은 목록에 구역 꼴(루트 [data-theme="dark"])을 함께 적습니다`,
+        text: `${rule.selectors.join(", ").slice(0, 90)} — 역할 ${own.length}개를 루트(<html>)에만 적은 테마 블록: Scope mode · 포털이 이 값을 받지 못합니다. themeToCss(테마, { root: "루트 선택자" })로 만들거나 같은 목록에 스코프 패턴(루트 [data-theme="dark"])을 함께 적습니다`,
       }
       ;(escaped(lines, rule.line, "theme-root") ? allowed : bad).push(finding)
     }

@@ -1,9 +1,9 @@
 "use client"
 
-// 94 SplitPane — 끄는 두 칸(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 템플릿 1B · 2A)
-// 처음 반반 · 최소 칸 320 · 키 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 너비 · 끌기를 대신하는 버튼 셋.
-// 너비는 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 구역 이동 버튼 그룹은
-// 두지 않는다(W2 판정 3-1 · 2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 꼴은 같은 DOM이라 넘나들어도 적던 글과 포커스가 남는다
+// 94 SplitPane — 끄는 두 영역(명세 40의 94 · 05 40-14 · 40-28-30 · 60·70-30 · 화면 템플릿 1B · 2A)
+// 처음 반반 · 최소 영역 320 · 키 한 번에 5%(Home/End 끝) · Enter는 반반 ↔ 앞 너비 · 끌기를 대신하는 버튼 셋.
+// 너비는 앱이 기억한다(defaultRatio · onRatioChange). 부모 768 아래는 위아래로 이어지기만 한다(2A) — 아래에 고정하는 영역 이동 버튼 그룹은
+// 두지 않는다(W2 판정 3-1 · 2026-11-30 — 모바일은 OS가 아래에 기능을 두고, 이 화면에 필요 없음). 넓고 좁은 형태는 같은 DOM이라 넘나들어도 적던 글과 포커스가 남는다
 import { ChevronsLeft, ChevronsRight, Columns2 } from "lucide-react"
 import {
   Children,
@@ -24,26 +24,26 @@ import { observeSize } from "../core/observe-size.ts"
 export type SplitPaneSection = { id: string; label: string }
 
 export type SplitPaneProps = DomProps & {
-  /** 왼쪽 패널의 몫(0-1) — 조절할 때 */
+  /** 왼쪽 패널의 비율(0-1) — 조절할 때 */
   ratio?: number
-  /** 처음 몫(기본 반반) — 앱이 기억한 값 */
+  /** 처음 비율(기본 반반) — 앱이 기억한 값 */
   defaultRatio?: number
   /** 끌기를 놓을 때 · 키 · 버튼으로 바뀔 때 */
   onRatioChange?: (ratio: number) => void
-  /** 칸의 최소 너비(px) */
+  /** 영역의 최소 너비(px) */
   minSize?: number
   /** 막대의 이름 */
   label?: string
-  /** 두 칸의 이름(앞 둘) — 칸이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다(W2 판정 3-1) */
+  /** 두 영역의 이름(앞 둘) — 영역이 따로 스크롤할 때(넘칠 때) 영역 이름. 아래 고정 이동 버튼은 없다(W2 판정 3-1) */
   sections?: readonly SplitPaneSection[]
-  /** 두 칸 */
+  /** 두 영역 */
   children: ReactNode
 }
 
 const BAR = 8
 const STEP = 0.05
 
-/** 칸 하나 — 따로 스크롤하는 동안만 키로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
+/** 영역 하나 — 따로 스크롤하는 동안만 키로 닿는다(넘칠 때 Tab · 이름은 sections의 글) */
 function Cell({
   id,
   pane,
@@ -182,7 +182,7 @@ export function SplitPane({
           role="separator"
           aria-orientation="vertical"
           aria-label={name}
-          // APG Window Splitter — 막대가 크기를 정하는 앞 칸(primary pane) 하나
+          // APG Window Splitter — 막대가 크기를 정하는 앞 영역(primary pane) 하나
           aria-controls={startId}
           aria-valuenow={pct(ratio)}
           aria-valuetext={copy.splitPane.value(

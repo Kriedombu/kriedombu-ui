@@ -1,5 +1,5 @@
 // 44 DetailList — 이름 - 값 목록(명세 30의 44 · 05 30-14 · 30-21). 서버 컴포넌트에서도 그린다
-// auto는 React 컨텍스트가 아니라 CSS로 — 판(48 · 51 · 53 · 54) 안이면 lined, 밖이면 boxed
+// auto는 React 컨텍스트가 아니라 CSS로 — 패널(48 · 51 · 53 · 54) 안이면 lined, 밖이면 boxed
 // 원본: 대런 웹 kit/detail-list.tsx:10-46 · 어드민 kit/detail-section.tsx:122-140 · 데모 컴포넌트.css:30 · 138 · 158 · 169 · 390 · 466
 import { Children, type CSSProperties, type ReactNode } from "react"
 
@@ -26,11 +26,11 @@ export type DetailListProps = DomProps & {
   items?: readonly DetailItem[]
   children?: ReactNode
   variant?: "auto" | "boxed" | "lined" | "bare" | "columns"
-  /** 이름 칸 고정(나란히 선 두 목록) */
+  /** 이름 열 고정(나란히 선 두 목록) */
   nameWidth?: string
   /** stack = 부모 640 아래 한 열 */
   narrow?: "two" | "stack"
-  /** columns 꼴의 칸 수(2-4 — 넷이면 부모 900부터 네 칸, 640-899는 두 칸) */
+  /** columns variant의 열 수(2-4 — 넷이면 부모 900부터 네 열, 640-899는 두 열) */
   columns?: 2 | 3 | 4
   /** 줄이 없을 때(05 30-14) — 기본 67 line */
   empty?: ReactNode

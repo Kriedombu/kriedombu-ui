@@ -1,12 +1,12 @@
 // 시스템 검사 1 — 토큰 밖 값(W1-첫일 3절 11 · 00-공통 3 「크기는 역할 토큰만 쓴다. 숫자를 적지 않는다」 · 4 「색은 역할 이름만」 ·
 //   컴포넌트-사용법 규칙 「숫자는 토큰(--kui-*)만(명세가 「고정」이라 적은 값은 예외) · 색은 역할 변수만」)
 // 보는 것: components/styles/*.css의 선언 값 안 길이(px · rem · em · % · vw · vh …)와 색(#hex · rgb() · oklch() · 이름 색).
-//   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 자리라 보지 않는다.
+//   var(--…)는 토큰이라 통과하고, var의 기본값(쉼표 뒤)은 값이라 본다. tokens.css는 토큰을 정하는 위치라 보지 않는다.
 //   @media · @container · @supports의 머리(너비 기준)는 선언이 아니라 보지 않는다 — 너비 기준은 00-공통 8 · 각 명세의 부모 너비이고 CSS가 var를 받지 않는다.
 //   길이가 아닌 수(opacity · flex · z-index · line-height 배수 · 시간 · 각도 · fr)는 보지 않는다(굵기는 검사 3).
-// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(줄마다 명세 · 05 근거) · SITES(토큰과 같지 않은 값 — 자리마다 데모 · HeroUI 기본값 · 명세 근거, scripts/lib/token-value-sites.mjs).
+// 허용: 0 · ±1px(선) · 100% 와 아래 ALLOW(항목마다 명세 · 05 근거) · SITES(토큰과 같지 않은 값 — 위치마다 데모 · HeroUI 기본값 · 명세 근거, scripts/lib/token-value-sites.mjs).
 //   간격 · 크기의 단계 값(4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64)은 --kui-space-1..9로 쓴다(05 「사람이 정한 것」 간격 토큰 · 다른 스케일의 숫자). 그 밖은 모두 위반으로 적는다.
-//   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며(대조는 scripts/lib/token-evidence.mjs), 쓰이지 않는 자리가 있으면 실패한다(묵은 허용을 남기지 않는다).
+//   SITES는 근거 줄에 근거 조각이 그대로 있고 조각에 값의 수가 있어야 하며(대조는 scripts/lib/token-evidence.mjs), 쓰이지 않는 위치가 있으면 실패한다(묵은 허용을 남기지 않는다).
 // 환경: STYLES_DIR(위반 주입 테스트용 — 기본 components/styles) · SAMPLE_DIR(근거 줄 주입 테스트용 — 기본 레포 루트)
 import path from "node:path"
 
@@ -15,7 +15,7 @@ import { checkEvidence } from "./lib/token-evidence.mjs"
 import { SITES } from "./lib/token-value-sites.mjs"
 
 const DIR = process.env.STYLES_DIR ?? "components/styles"
-const SKIP_FILES = new Set(["tokens.css"]) // 토큰을 정하는 자리(만들어진 파일 — components/tokens/source.mjs)
+const SKIP_FILES = new Set(["tokens.css"]) // 토큰을 정하는 위치(만들어진 파일 — components/tokens/source.mjs)
 
 // 허용 — [이름, 선택자(정규식 · 없으면 모두), 속성(정규식), 값 조각(정규식), 근거]
 const ALLOW = [
@@ -210,7 +210,7 @@ function allowedBy(d, tok) {
   return null
 }
 
-// 자리마다 허용(SITES)의 근거를 먼저 본다 — 근거 줄에 조각이 그대로, 조각에 값의 수가(scripts/lib/token-evidence.mjs)
+// 위치마다 허용(SITES)의 근거를 먼저 본다 — 근거 줄에 조각이 그대로, 조각에 값의 수가(scripts/lib/token-evidence.mjs)
 const SAMPLE_DIR = process.env.SAMPLE_DIR ?? "."
 const siteBad = []
 const byKind = new Map()
@@ -268,7 +268,7 @@ for (const file of files)
 
 // 모션(W2 D2 51) — 전환 · 들어옴의 시간과 곡선은 모션 토큰(--kui-motion-* · --kui-ease-* — components/tokens/source.mjs)만 쓴다.
 //   숫자 시간(150ms · 0.3s) · cubic-bezier() · steps() · 곡선 낱말(ease-out …)을 적으면 위반. 0 · 0.01ms(동작 줄이기의 끄는 값)는 통과.
-//   반복 모션(infinite — 스피너 · 뼈대 · 흐르는 막대)과 MOTION_ALLOW는 컴포넌트 값(docs/권고-기록.md D2 「반복 주기」).
+//   반복 모션(infinite — 스피너 · 스켈레톤 · 흐르는 진행 바)과 MOTION_ALLOW는 컴포넌트 값(docs/권고-기록.md D2 「반복 주기」).
 //   자바스크립트(components/**/*.ts(x))의 Web Animations도 본다 — 숫자 duration · 곡선 글은 core/motion.ts로 토큰을 읽는다(TS_DIR — 위반 주입용)
 const MOTION_PROP =
   /^(transition|transition-duration|transition-timing-function|transition-delay|animation|animation-duration|animation-timing-function|animation-delay)$/
@@ -327,7 +327,7 @@ if (motionBad.length) {
 }
 
 const unused = ALLOW.filter(([n]) => !used.has(n)).map(([n]) => n)
-// 위반 주입(STYLES_DIR)은 일부 파일만 볼 수 있다 — 본 파일에 있는 자리만 쓰였는지 본다
+// 위반 주입(STYLES_DIR)은 일부 파일만 볼 수 있다 — 본 파일에 있는 위치만 쓰였는지 본다
 const shown = new Set(files.map((f) => path.basename(f)))
 for (const [k, s] of siteMap)
   if (shown.has(s[0]) && !siteUsed.has(k))

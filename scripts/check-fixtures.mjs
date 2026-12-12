@@ -1,17 +1,17 @@
-// 목 데이터 점검 — 데모 목 데이터(lib/mock/seed.ts)가 샘플 화면의 상태를 모두 내는지, 서버 없이 생성 함수를 불러 센다 (backlog 13 · B40)
+// 목 데이터 점검 — 데모 목 데이터(lib/mock/seed.ts)가 샘플 화면의 상태를 모두 내는지, 서버 없이 생성 함수를 호출해 센다 (backlog 13 · B40)
 //   보일러플레이트의 목(lib/sample/fixtures — 생성기 build.mjs → sample.json · 판정 규칙 lib/mock/service.ts · 계약 enum)은 템플릿 전용이라 지웠다.
 //   이 레포의 데모 데이터는 정적 값을 만드는 생성 함수(seed.ts)이고, 모양은 lib/screens/types.ts가 정한다(결정 97 — HTTP 목 API · 목 서버 상태는 뺐다)
-//   1. 정해진 식인가 — seed.ts는 돌릴 때마다 같다(파일 머리의 약속): 무작위 · 지금 시각을 쓰지 않고, 같은 생성 함수를 두 번 불러 같은 값
+//   1. 정해진 식인가 — seed.ts는 돌릴 때마다 같다(파일 머리의 약속): 무작위 · 지금 시각을 쓰지 않고, 같은 생성 함수를 두 번 호출해 같은 값
 //   2. 무결성 — id 겹침 · 상품 코드 겹침 · 주문 줄의 상품 · 금액 = 줄의 합 · 날짜 글 = 날짜 · 파일 주소 = 주문 번호 · 보고서 칸
 //      (결정 97로 뺌: 등록r 제출의 「겹친 코드」 거절에 쓰던 store.ts codes가 실제 상품 코드인가 — 제출 흐름)
 //   3. 모양 값이 모두 나오는가 — types.ts의 합 타입(재고 · 주문 상태 · 신청 상태 · 분류)의 값마다 처음 상태 데이터에 하나 이상
 //      (타입에 값을 더하면 데이터도 더해야 화면에서 그 모양을 본다 — 보일러플레이트의 「계약 enum이 모두 나오는가」)
-//   4. 이야기 — 화면마다 처음 상태로 보여야 하는 것(새 상품 · 품절 · 적음 · 사진 많음 · 쪽이 둘 이상 · 메모 있음/없음 · 파일 없음 ·
-//      빈 값 칸 · 넓은 표 · 긴 글 60자 · 많음)
+//   4. 이야기 — 화면마다 처음 상태로 보여야 하는 것(새 상품 · 품절 · 적음 · 사진 많음 · 페이지가 둘 이상 · 메모 있음/없음 · 파일 없음 ·
+//      빈 값 셀 · 넓은 표 · 긴 글 60자 · 많음)
 //   5. 복사본(이월 C-026 ① 「목 · 연결층은 상태 참조를 내보내지 않는다」) — 상태를 가진 조회(getOrder · store.ts)의 결과를 받은 쪽이 고쳐도
 //      다음 조회가 같고, 명령(runCommand)의 결과가 처리기가 쥔 값과 따로다(run.ts structuredClone · store.ts clone).
 //   (D1 ①로 뺌: 6절 같은 키 · 먼저 바뀜 — 판정 표 attempt-key/동4 · 동5 · 동6. 같은 키 재생 · 422 KEY_REUSED · 처리 중 같은 키 · 409 CHANGED는
-//    앱의 서버 몫이라 데모 데이터(run.ts · screens.ts)에서 제거했다 — 컴포넌트 쪽 같은 키는 판정 표 attempt-key/동1-3 · 시1)
+//    앱의 서버가 맡는 일이라 데모 데이터(run.ts · screens.ts)에서 제거했다 — 컴포넌트 페이지 같은 키는 판정 표 attempt-key/동1-3 · 시1)
 // 사용: pnpm check:fixtures (서버 없이 돈다 — gate에 들어 있다). 데이터를 바꾸려면 lib/mock/seed.ts의 생성 함수를 고친다
 import { readFileSync } from "node:fs"
 import { register } from "node:module"
@@ -40,7 +40,7 @@ for (const [re, what] of [
 
 const A = await load()
 const B = await load()
-// 의견 · 사진은 생성 함수가 번호마다 만든다 — 화면이 쓰는 앞 몇 개(의견 다섯 · 사진 셋)를 잰다
+// 의견 · 사진은 생성 함수가 번호마다 만든다 — 화면이 쓰는 앞 몇 개(의견 다섯 · 사진 셋)를 검사한다
 // 목 서버의 처음 상태(store.ts)와 등록r의 「겹친 코드」 거절(제출 흐름)은 결정 97로 뺐다 — HTTP 목 API · 목 리셋을 데모 앱에서 뺐다
 const COMMENTS = 5
 const PHOTOS = 3
@@ -115,7 +115,7 @@ for (const t of D.reports) {
 
 // ── 3. 모양 값이 모두 나오는가(types.ts의 합 타입) ───────────────
 const typesSrc = readFileSync(TYPES, "utf8")
-/** export type 이름 = "a" | "b" … 또는 타입 안의 칸: "a" | "b" */
+/** export type 이름 = "a" | "b" … 또는 타입 안의 필드: "a" | "b" */
 function unionOf(re, label) {
   const m = typesSrc.match(re)
   const values = m ? [...m[1].matchAll(/"([\w-]+)"/g)].map((x) => x[1]) : []
@@ -152,8 +152,8 @@ for (const [name, [need, got]] of Object.entries(NEED)) {
 }
 
 // ── 4. 이야기 ───────────────────────────────────────────────
-const PAGE_PRODUCTS = 12 // listProducts 기본 쪽 크기(lib/mock/screens.ts)
-const PAGE_ORDERS = 10 // listOrders 기본 쪽 크기
+const PAGE_PRODUCTS = 12 // listProducts 기본 페이지 크기(lib/mock/screens.ts)
+const PAGE_ORDERS = 10 // listOrders 기본 페이지 크기
 const stories = {
   "화면1 — 새 상품이 있다": D.products.some((p) => p.isNew),
   "화면1 — 새 상품이 아닌 것도 있다": D.products.some((p) => !p.isNew),

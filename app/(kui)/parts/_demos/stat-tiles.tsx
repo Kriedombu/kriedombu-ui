@@ -49,7 +49,7 @@ const SEVEN: StatTile[] = [
   { id: "back", label: "반품", value: 2, href: "/parts/stat-tiles?s=back" },
 ]
 
-// 웹 내 것 화면 — 숫자 셋 + 등급 넷째 칸(G8-5 · 옮기기 전 프리셋 꼴)
+// 웹 내 것 화면 — 숫자 셋 + 등급 넷째 타일(G8-5 · 옮기기 전 프리셋 형태)
 const TIER: StatTile[] = [
   {
     id: "active",
@@ -71,7 +71,7 @@ const TIER: StatTile[] = [
 export default function StatTilesDemo() {
   return (
     <>
-      <Section id="link" title="링크 칸 넷 — 전체 40">
+      <Section id="link" title="링크 타일 넷 — 전체 40">
         <StatTiles
           data-testid="four"
           label="상태별 건수"
@@ -79,12 +79,12 @@ export default function StatTilesDemo() {
           tiles={SEVEN.slice(0, 4)}
         />
       </Section>
-      <Section id="seven" title="일곱 칸 — 부모 1200 · 900 · 560 · 559">
+      <Section id="seven" title="일곱 타일 — 부모 1200 · 900 · 560 · 559">
         {[1200, 900, 560, 559].map((w) => (
           <div key={w} style={{ width: `min(${w}px, 100%)` }}>
             <StatTiles
               data-testid={`seven-${w}`}
-              label={`일곱 칸 ${w}`}
+              label={`일곱 타일 ${w}`}
               tiles={SEVEN}
             />
           </div>
@@ -140,7 +140,7 @@ export default function StatTilesDemo() {
               unit: "원",
               href: "/parts/stat-tiles?m=a",
             },
-            { id: "b", label: "읽는 칸", value: 48, hint: "링크 없음" },
+            { id: "b", label: "읽는 타일", value: 48, hint: "링크 없음" },
           ]}
         />
         <div data-testid="empty">

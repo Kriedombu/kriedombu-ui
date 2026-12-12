@@ -1,7 +1,7 @@
 "use client"
 
-// 90 사진 넘김 — 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 줄. 대런 웹 product-gallery.tsx:33-243 · 복원-A 90r
-// 넘김은 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 저절로 넘기지 않음 · 동작 줄이기면 바로
+// 90 사진 슬라이드 — 큰 사진 한 장 + 좌우 버튼 + 위치 + 작은 사진 행. 대런 웹 product-gallery.tsx:33-243 · 복원-A 90r
+// 슬라이드는 늘 한 칸(지금 장이 나가고 고른 장이 들어옴) · 끝 ↔ 처음 순환 · 자동으로 슬라이드하지 않음 · 동작 줄이기면 바로
 // 역할: APG Carousel(Grouped) — 루트 roledescription(문구 gallery.carousel) · 장마다 group + roledescription(gallery.slide) ·
 //   작은 사진 버튼은 이름 붙은 group(gallery.picker) 안, 지금 장의 버튼은 aria-current(Tab에 남는다 — APG · aria-disabled는 NVDA가 「사용불가」로 읽어 결정 174 B4에서 바꿈)
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -15,7 +15,7 @@ import type { PhotoRatio } from "./AspectRatio.tsx"
 import { Photo, PhotoFill, photoA11y } from "./Photo.tsx"
 import { usePhotoLoad } from "./use-photo.ts"
 
-/** 손가락 가로 거리(px) — 세로보다 커야 넘긴다 */
+/** 손가락 가로 거리(px) — 세로보다 커야 슬라이드한다 */
 const SWIPE = 40
 
 export type GalleryImage = {
@@ -294,8 +294,8 @@ export function Gallery({
             <ChevronRight />
           </span>
         </button>
-        {/* 보이는 위치 글은 낭독에서 감춤 — 둘러보기에서 장 이름과 같은 위치를 또 읽었다(결정 174 C11).
-            옮길 때 알림은 감춘 알림 칸이 맡는다 — 첫 화면에는 비어 있어 읽지 않음 */}
+        {/* 보이는 위치 글은 낭독에서 숨김 — 둘러보기에서 장 이름과 같은 위치를 또 읽었다(결정 174 C11).
+            옮길 때 알림은 숨긴 라이브 리전이 맡는다 — 첫 화면에는 비어 있어 읽지 않음 */}
         <p
           aria-hidden="true"
           data-slot="gallery-position"

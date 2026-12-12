@@ -4,7 +4,7 @@
   "path": "dist/text/Price.d.ts",
   "import": "import { Price } from \"kriedombu-ui\"",
   "summary": "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
-  "avoid": "합계 줄은 TotalsList",
+  "avoid": "합계 행은 TotalsList",
   "description": "",
   "jsDocTags": {},
   "layer": "원자",

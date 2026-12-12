@@ -17,7 +17,7 @@ const LIST = [
   ["04524", "서울특별시 중구 세종대로 2 (가상빌딩)"],
 ] as const
 
-/** 앱의 우편번호 창을 흉내 낸 것 — 열리는 데 0.3초 */
+/** 앱의 우편번호 다이얼로그를 흉내 낸 것 — 열리는 데 0.3초 */
 function usePostcode({ fails = false } = {}) {
   const [session, setSession] = useState<{
     done: (zip: string, address: string) => void
@@ -59,7 +59,7 @@ function usePostcode({ fails = false } = {}) {
           data-testid={`pick-${zip}`}
           onPress={() => {
             session.done(zip, address)
-            // 창은 조금 뒤에 사라진다
+            // 다이얼로그는 조금 뒤에 사라진다
             setTimeout(() => setSession(null), 150)
           }}
         >
@@ -187,7 +187,7 @@ export default function AddressFieldsDemo() {
           </Button>
         </form>
       </Section>
-      <Section id="failed" title="불러오지 못함 — 손으로 적음">
+      <Section id="failed" title="불러오지 못함 — 직접 적음">
         <form
           noValidate
           onSubmit={(e) => {

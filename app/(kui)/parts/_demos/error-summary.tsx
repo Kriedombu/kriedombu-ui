@@ -14,7 +14,7 @@ const FIELDS = [
 ] as const
 type Key = (typeof FIELDS)[number][0]
 
-/** 많은 칸의 폼 — 칸 컴포넌트(13-20)가 닫히기 전이라 같은 표지(data-slot · data-invalid · data-focus-target)를 단 칸으로 */
+/** 많은 필드의 폼 — 필드 컴포넌트(13-20)가 닫히기 전이라 같은 표시(data-slot · data-invalid · data-focus-target)를 단 필드로 */
 function Form() {
   const summary = useRef<HTMLDivElement>(null)
   const [errors, setErrors] = useState<Partial<Record<Key, string>>>({})
@@ -138,7 +138,7 @@ export default function ErrorSummaryDemo() {
       )}
       <Section
         id="static"
-        title="처음부터 그려진 것(자바스크립트 없이도 칸으로)"
+        title="처음부터 그려진 것(자바스크립트 없이도 필드로)"
       >
         <ErrorSummary
           data-testid="static"
@@ -163,7 +163,7 @@ export default function ErrorSummaryDemo() {
         <ErrorSummary
           data-testid="go"
           title="담당자 정보를 확인해 주십시오"
-          hint="줄을 누르면 옮겨 갑니다."
+          hint="항목을 누르면 옮겨 갑니다."
           onGo={(k) => {
             setGone(k)
             setGoes((n) => n + 1)
@@ -180,10 +180,10 @@ export default function ErrorSummaryDemo() {
         <TestOut data-testid="gone">{gone}</TestOut>
         <TestOut data-testid="goes">{goes}</TestOut>
       </Section>
-      <Section id="form" title="제출 → 요약 → 칸">
+      <Section id="form" title="제출 → 요약 → 필드">
         <Form />
       </Section>
-      <Section id="target" title="앵커의 칸">
+      <Section id="target" title="앵커의 필드">
         <label htmlFor="static-name">담당자 이름</label>
         <input id="static-name" className="w-full border px-2 py-1" />
       </Section>

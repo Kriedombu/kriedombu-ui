@@ -1,4 +1,4 @@
-// 103 BackForwardRefresh — 명세 70의 테스트 줄 · UC-103 · 05 60·70-19
+// 103 BackForwardRefresh — 명세 70의 테스트 케이스 · UC-103 · 05 60·70-19
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
@@ -26,10 +26,10 @@ const toDetail = async (t) => {
   )
 }
 /**
- * 돌아온 뒤 컴포넌트가 할 일을 끝낼 때까지 — <html data-kui-back-refresh>가 빠질 때(0.6초 창의 끝 · 부른 refresh가 그려짐).
- * 실제 시간을 세지 않는다 — 예전 「1.2초 쉼」은 부하(앱 타이머가 밀림 · LATE_TIMERS 600)에서 창이 끝나기 전에 세어 빨강이었다(D8 후속).
+ * 돌아온 뒤 컴포넌트가 할 일을 끝낼 때까지 — <html data-kui-back-refresh>가 빠질 때(0.6초 창의 끝 · 호출한 refresh가 그려짐).
+ * 실제 시간을 세지 않는다 — 예전 「1.2초 쉼」은 부하(앱 타이머가 밀림 · LATE_TIMERS 600)에서 창이 끝나기 전에 세어 실패였다(D8 후속).
  * 쥔 시계는 쓰지 않는다 — Playwright 가짜 시계가 performance를 덮어 getEntriesByType이 빈 목록이 되면 컴포넌트의 판단(Next가 스스로 받았나)이 바뀐다.
- * 표시가 빠진 뒤에는 컴포넌트가 더 부르지 않는다 — 그때까지 나간 요청이 전부다(두 번 받음도 그 안에 보인다)
+ * 표시가 빠진 뒤에는 컴포넌트가 더 요청하지 않는다 — 그때까지 나간 요청이 전부다(두 번 받음도 그 안에 보인다)
  */
 const settled = (t) =>
   t.page.waitForFunction(

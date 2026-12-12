@@ -3,7 +3,7 @@
   "name": "Stepper",
   "path": "dist/nav/Stepper.d.ts",
   "import": "import { Stepper } from \"kriedombu-ui\"",
-  "summary": "여러 화면에 나뉜 일의 순서와 지금 자리",
+  "summary": "여러 화면에 나뉜 일의 순서와 현재 위치",
   "avoid": "이미 일어난 일의 기록은 Timeline · 오래 걸리는 일의 진행은 ProgressBar",
   "description": "",
   "jsDocTags": {},

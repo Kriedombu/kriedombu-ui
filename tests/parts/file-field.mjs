@@ -1,4 +1,4 @@
-// 20 FileField — 명세 20의 테스트 줄과 유즈케이스 UC-20(칸) · 05 20-24 · 25
+// 20 FileField — 명세 20의 테스트 케이스와 유즈케이스 UC-20(필드) · 05 20-24 · 25
 import {
   DENSITIES,
   THEMES,
@@ -12,7 +12,7 @@ import { setLook } from "../lib.mjs"
 const input = (t, id) =>
   t.page.locator(`[data-testid="${id}"] input[type="file"]`)
 /**
- * 파일 창 — 테스트 내내 가로채기를 켜 둔다. waitForEvent마다 켜고 끄면 끄는 일과 켜는 일이 다음 누름과 엇갈려
+ * 파일 창 — 테스트 내내 가로채기를 켜 둔다. waitForEvent마다 켜고 끄면 끄는 일과 켜는 일이 다음 클릭과 엇갈려
  * 창을 놓친다(부하에서 30초 기다림). by(act)는 act 뒤 창이 하나 오고 0.15초 동안 더 오지 않는지 본다
  */
 const choosers = (t) => {
@@ -137,7 +137,7 @@ export default {
         t.eq(await names(t, "a"), [], "입력 값")
         t.ok((await t.$("@log").textContent()).endsWith("[]"), "알림")
         t.ok(await active(input(t, "a")), "포커스")
-        // 키보드로 지우면 고리가 칸에 보인다
+        // 키보드로 지우면 고리가 필드에 보인다
         await input(t, "a").setInputFiles(pdf())
         await remove(t, "a").focus()
         await t.page.keyboard.press("Enter")

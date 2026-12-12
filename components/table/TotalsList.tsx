@@ -10,9 +10,9 @@ export type TotalsItem = { label: ReactNode; value: ReactNode; key?: string }
 
 export type TotalsListProps = DomProps & {
   items: readonly TotalsItem[]
-  /** 합계 줄 — null이고 줄도 없으면 empty */
+  /** 합계 행 — null이고 행도 없으면 empty */
   total: TotalsItem | null
-  /** 합계 아래 보조 줄(지난 합계) */
+  /** 합계 아래 보조 행(지난 합계) */
   note?: ReactNode
   empty?: ReactNode
 }
@@ -44,7 +44,7 @@ export function TotalsList({
         </div>
       ))}
       {total && (
-        // 줄 없이 합계만이면 위 선이 없다(05 30-14)
+        // 행 없이 합계만이면 위 선이 없다(05 30-14)
         <div
           className="kui-totals-row"
           data-total=""

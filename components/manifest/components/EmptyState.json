@@ -55,7 +55,7 @@
       "defaultValue": {
         "value": "\"box\""
       },
-      "description": "line이면 한 문장 꼴"
+      "description": "line이면 한 문장 형태"
     },
     "level": {
       "required": false,

@@ -1,4 +1,4 @@
-// 셸 밖 샘플 화면(로그인 · 안내 한 장) — 패키지 템플릿 PlainFrame(main 하나 · h1 하나 — 템플릿 공통 · D10 ④)
+// 셸 밖 샘플 화면(로그인 · 안내 한 페이지) — 패키지 템플릿 PlainFrame(main 하나 · h1 하나 — 템플릿 공통 · D10 ④)
 import { PlainFrame } from "kriedombu-ui"
 import { ScrollTop } from "kriedombu-ui/next"
 

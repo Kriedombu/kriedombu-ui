@@ -14,10 +14,10 @@ export const CHART: Record<string, Usage> = {
       {
         name: "data",
         of: "Bars",
-        note: '막대 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「10.12」(다른 해만 「2025.12.29」), 툴팁 · 글 요약의 기간 range는 dateRangeText 「11.16 - 11.22」(결정 162 G19)',
+        note: '막대 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「10.12」(다른 해만 「2025.12.29」), 툴팁 · 글 요약의 기간 range는 dateRangeText 「11.16 - 11.22」',
       },
       { name: "format", of: "Bars", note: "값 표시 형식(「1.2만원」)" },
-      { name: "rows", of: "Legend", note: "범례 줄" },
+      { name: "rows", of: "Legend", note: "범례 항목" },
     ],
     code: `import { Bars, ChartFrame, dateRangeText, dateText } from "kriedombu-ui"
 
@@ -35,7 +35,7 @@ const week = { label: dateText(from, axis), range: dateRangeText(from, to, axis)
       {
         name: "data",
         of: "AreaChart",
-        note: '점 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「11.01」 · 툴팁 range는 dateText(날)(결정 162 G19)',
+        note: '점 — { label, value, range? }. 날짜 축 label은 dateText(날, { style: "short", today }) 「11.01」 · 툴팁 range는 dateText(날)',
       },
       { name: "data", of: "DonutChart", note: "조각 — { id, label, value }" },
       { name: "totalLabel", of: "DonutChart", note: "가운데 합계 이름" },

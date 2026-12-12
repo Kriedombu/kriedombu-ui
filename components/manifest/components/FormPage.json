@@ -3,9 +3,9 @@
   "name": "FormPage",
   "path": "dist/templates/FormPage.d.ts",
   "import": "import { FormPage } from \"kriedombu-ui\"",
-  "summary": "입력하고 제출하는 화면(등록 · 주문서) — two는 머리 오른쪽 [취소][저장] · one은 한 열 560 · 버튼 맨 아래",
+  "summary": "입력하고 제출하는 화면(등록 · 주문서) — two는 헤더 오른쪽 [취소][저장] · one은 한 열 560 · 버튼 맨 아래",
   "avoid": "한 칸씩 고치는 설정은 OverviewPage + EditableSection · 셸 밖 로그인은 FocusPage",
-  "description": "폼 템플릿 — 액션 자리는 두 열이면 머리 오른쪽, 한 열이면 맨 아래",
+  "description": "폼 템플릿 — 액션 위치는 두 열이면 헤더 오른쪽, 한 열이면 맨 아래",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
@@ -31,7 +31,7 @@
       "tsType": {
         "name": "PageAction"
       },
-      "description": "제출은 { type: \"submit\" }(주 자리만) — 폼 요소는 앱이 템플릿 밖을 래퍼 · 폼의 [취소][저장]은 「더보기」로 접지 않음"
+      "description": "제출은 { type: \"submit\" }(주 슬롯만) — 폼 요소는 앱이 템플릿 밖을 래퍼 · 폼의 [취소][저장]은 「더보기」로 접지 않음"
     },
     "secondaryActions": {
       "required": false,
@@ -91,7 +91,7 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "two의 사이드 영역(결제 금액)이 내릴 때 자리째 따라옴 — 부모 800부터 · 화면보다 길면 따라오지 않음(one에는 없음)",
+      "description": "two의 사이드 영역(결제 금액)이 내릴 때 슬롯째 sticky — 부모 800부터 · 화면보다 길면 sticky가 아님(one에는 없음)",
       "only": "layout=two"
     },
     "align": {
@@ -102,7 +102,7 @@
       "defaultValue": {
         "value": "\"start\""
       },
-      "description": "one의 자리 — start · center(two에는 없음)",
+      "description": "one의 위치 — start · center(two에는 없음)",
       "only": "layout=one"
     }
   },

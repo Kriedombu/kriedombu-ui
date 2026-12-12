@@ -2,8 +2,8 @@
 
 import { ArrowLeft, ChevronLeft } from "lucide-react"
 import { Button as AriaButton } from "react-aria-components"
-// 피어 react-aria에서 부른다 — RouterProvider(react-aria-components → react-aria)와 같은 컨텍스트. @react-aria/utils는 react-aria를 따로 의존해
-//   범위 안 새 버전이 한 벌 더 들어오면 컨텍스트가 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 꼴 — 피어 판이 고정(3.52.1)
+// 피어 react-aria에서 import한다 — RouterProvider(react-aria-components → react-aria)와 같은 컨텍스트. @react-aria/utils는 react-aria를 따로 의존해
+//   범위 안 새 버전이 하나 더 설치되면 컨텍스트가 갈린다(D5 찾은 것 26). 안쪽 경로는 dialog-parts의 LiveAnnouncer와 같은 패턴 — 피어 버전이 고정(3.52.1)
 import { useRouter } from "react-aria/private/utils/openLink"
 
 import { AppLink } from "../behavior/aria-router.tsx"
@@ -26,7 +26,7 @@ export type BackButtonProps = DomProps & {
   /** outline은 오류 화면의 버튼 그룹(68) */
   variant?: "ghost" | "outline" | "link"
   /** 글을 숨기고 왼쪽 화살표(arrow-left)만 — 이름(label)은 화면 읽기 이름 + 툴팁(규칙 3). 앱 바 맨 앞(DocumentPage · 규칙 4.7 「뒤로 자리」 ·
-   *  Material top app bar의 이끄는 아이콘). ghost · outline만(link 꼴은 ghost로 그림) */
+   *  Material top app bar의 이끄는 아이콘). ghost · outline만(link variant는 ghost로 그림) */
   iconOnly?: boolean
 }
 

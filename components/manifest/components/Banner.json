@@ -3,8 +3,8 @@
   "name": "Banner",
   "path": "dist/card/Banner.d.ts",
   "import": "import { Banner } from \"kriedombu-ui\"",
-  "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 판 하나(표지 글 · 액션 둘까지 · 끝 칸 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
-  "avoid": "상태 알림 · 본문 안 알림은 Alert · 사이트 공지는 strip · 액션과 href를 함께(판 전체 링크 안에 버튼을 둘 수 없음) · 사이드 영역 회원 판은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 컴포지션",
+  "summary": "block — 행사 · 기획전 · 단가표 같은 홍보 패널 하나(eyebrow · 액션 둘까지 · 끝 영역 그림 · 슬라이드 Rail itemSize=\"full\"에 장마다) · strip — 화면 맨 위 한 줄 사이트 공지(데모 · 점검)",
+  "avoid": "상태 얼럿 · 본문 안 얼럿은 Alert · 사이트 공지는 strip · 액션과 href를 함께(패널 전체 링크 안에 버튼을 둘 수 없음) · 사이드 영역 회원 패널은 Banner가 아니라 AsidePanel 안 Panel · LinkCard 컴포지션",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",
@@ -61,7 +61,7 @@
       "tsType": {
         "name": "BannerMedia"
       },
-      "description": "block 끝 칸 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
+      "description": "block 끝 영역 그림 — alt가 빈 글이면 장식(좁으면 숨김) · 뜻 있으면 좁을 때 글 위",
       "only": "갈래 1 · 갈래 2"
     },
     "href": {
@@ -76,7 +76,7 @@
       "tsType": {
         "name": "readonly [BannerAction, BannerAction?]"
       },
-      "description": "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 판 · href와 함께 못 씀",
+      "description": "block 액션 둘까지(앞 = 주 버튼) — 있으면 바탕이 옅은 패널 · href와 함께 못 씀",
       "only": "갈래 2"
     },
     "text": {

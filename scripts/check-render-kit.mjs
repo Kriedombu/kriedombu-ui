@@ -1,15 +1,15 @@
 // 렌더 검사 도우미 테스트(D10 ② — kriedombu-ui/testing checkRender · bin `render`)
-//  가. 고정 쪽(서버 없이 — 쪽 가로채기로 HTML · 글꼴을 줌): 깨끗한 쪽 0 · 위반 하나를 넣으면 그 갈래만(서피스 안 서피스 kui · 직접 만든 카드 /
-//      radius 둘 / 주요 액션 셋 · 대화 창 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 서피스가 아닌 것(aside-panel · error-state page ·
-//      empty-state line · 필 · 서피스 아닌 컴포넌트 안쪽 · 숨은 요소)은 세지 않음 · 자리 규칙(D10 ⑤ 컴포지션 필드 allowedIn · mustNotContain — 셸 밖 페이지 템플릿 ·
-//      PlainFrame 밖 FocusPage · 템플릿 안 템플릿은 위반, 셸 안 페이지 템플릿은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 꼴 · 숨은 카드는 셈하지 않음) ·
-//      크기 0인 그림(⑨ — 세로 flex 안 mx-auto 래퍼는 위반 · 너비 있는 래퍼 · 숨은 템플릿은 통과) · 잘린 글(⑩ — 모자란 칸의 걸친 줄 · 낮은 템플릿 밖 표지 글은 위반,
-//      말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과) ·
-//      transform(누락 기능 F14 — 기운 표지 안 줄 제한 글은 통과 · 기운 상자 안 넘친 글 · 상자 안에서 밀려난 줄은 위반 · translate 밴드의 주요 액션은 밴드에 대어 셈 ·
-//      기운 0 너비 그림 템플릿은 위반) · 크기 0인 칸(누락 기능 F15 — self-start · w-fit 래퍼 안 판은 위반, 늘인 래퍼 · 숨은 판 · 빈 칸 · 높이 있는 size 봉쇄는 통과)
-//  나. bin render — 작은 HTTP 서버의 깨끗한 쪽 0 · 걸린 쪽 1 · 닿지 않는 주소 1
+//  가. 고정 페이지(서버 없이 — 페이지 가로채기로 HTML · 글꼴을 줌): 깨끗한 페이지 0 · 위반 하나를 넣으면 그 종류만(서피스 안 서피스 kui · 직접 만든 카드 /
+//      radius 둘 / 주요 액션 셋 · 다이얼로그 따로 / 글꼴 못 불러옴 · body 첫 글꼴이 다름) · 서피스가 아닌 것(aside-panel · error-state page ·
+//      empty-state line · 필 · 서피스 아닌 컴포넌트 안쪽 · 숨은 요소)은 세지 않음 · 위치 규칙(D10 ⑤ 컴포지션 필드 allowedIn · mustNotContain — 셸 밖 페이지 템플릿 ·
+//      PlainFrame 밖 FocusPage · 템플릿 안 템플릿은 위반, 셸 안 페이지 템플릿은 통과) · 상품 사진 비율 하나(⑧ — 두 비율이면 위반 · 가로 variant · 숨은 카드는 세지 않음) ·
+//      크기 0인 그림(⑨ — 세로 flex 안 mx-auto 래퍼는 위반 · 너비 있는 래퍼 · 숨은 템플릿은 통과) · 잘린 글(⑩ — 모자란 컨테이너의 걸친 줄 · 낮은 템플릿 밖 표지 글은 위반,
+//      말줄임 · 꼭 맞는 줄 제한 · 스크롤 컨테이너 · 화면 읽기 전용 · 모두 가려진 줄 · 담는 블록이 바깥인 absolute · 좁은 줄 높이는 통과) ·
+//      transform(누락 기능 F14 — 기운 표지 안 줄 제한 글은 통과 · 기운 상자 안 넘친 글 · 상자 안에서 밀려난 줄은 위반 · translate 밴드의 주요 액션은 밴드에 대어 계산 ·
+//      기운 0 너비 그림 템플릿은 위반) · 크기 0인 컨테이너(누락 기능 F15 — self-start · w-fit 래퍼 안 패널은 위반, 늘인 래퍼 · 숨은 패널 · 빈 컨테이너 · 높이 있는 size 봉쇄는 통과)
+//  나. bin render — 작은 HTTP 서버의 깨끗한 페이지 0 · 걸린 페이지 1 · 닿지 않는 주소 1
 //  다. 샘플 화면(데모 레지스트리 app/(sample)/_sample/registry.ts의 모든 화면) — 빌드한 앱(pnpm build:review 뒤 · next start)에서 위반 0.
-//      kui가 그린 쪽에서 오탐이 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
+//      kui가 그린 페이지에서 오탐이 없는가를 본다(RENDER_REAL=0이면 건너뜀 · KUI_BASE면 그 서버)
 // 환경: REPEAT=n(가.를 n벌 동시에 — 부하) · RENDER_REAL=0 · KUI_BASE · LINE_TIMEOUT_MS
 import { readFileSync } from "node:fs"
 import http from "node:http"
@@ -36,7 +36,7 @@ const FONT = readFileSync(
 )
 const fails = []
 
-// ── 가. 고정 쪽 ──
+// ── 가. 고정 페이지 ──
 const css = (font = "/font.woff2") => `
 @font-face { font-family: "Pretendard Variable"; src: url(${font}) format("woff2"); font-weight: 45 920; }
 body { font-family: "Pretendard Variable", sans-serif; margin: 0; }
@@ -50,12 +50,12 @@ const doc = (body, style = css()) =>
   `<!doctype html><html lang="ko"><head><style>${style}</style></head><body>${body}</body></html>`
 const PANEL = (inner = "", extra = "", style = "") =>
   `<section data-slot="panel" class="s ${extra}"${style ? ` style="${style}"` : ""}><h2>판</h2>${inner}</section>`
-/** 그림 템플릿(Photo 루트 꼴 — data-slot · data-photo · 비율만 있고 너비는 감싸는 쪽) */
+/** 그림 템플릿(Photo 루트 형태 — data-slot · data-photo · 비율만 있고 너비는 감싸는 쪽) */
 const PHOTO = (style = "") =>
   `<div data-slot="photo" data-photo="none" role="img" aria-label="표지" style="display:block;width:100%;aspect-ratio:2/3;${style}"></div>`
-/** 판 루트의 크기 봉쇄(card.css .kui-panel — container: kui / inline-size) */
+/** 패널 루트의 크기 봉쇄(card.css .kui-panel — container: kui / inline-size) */
 const CQ = "container:kui/inline-size"
-/** 표지 그림 템플릿(Photo 자리표시 꼴 — 비율 템플릿 잘라 냄 · .kui-cover size 봉쇄 · .kui-cover-in 잘라 냄 · 네 줄 제한 제목 · 말줄임 보조 글). tilt는 래퍼의 기울기 */
+/** 표지 그림 템플릿(Photo 자리 표시자 형태 — 비율 템플릿 잘라 냄 · .kui-cover size 봉쇄 · .kui-cover-in 잘라 냄 · 네 줄 제한 제목 · 말줄임 보조 글). tilt는 래퍼의 기울기 */
 const COVER = (tilt) =>
   `<div style="grid-column:1;grid-row:1;width:128px;${tilt}"><div data-slot="photo" role="img" aria-label="표지" style="position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;background:#ddd"><span style="position:absolute;inset:0;container:kui-cover/size"><span style="box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:4cqmin;height:100%;padding:9cqmin;overflow:hidden"><span class="kui-cover-title" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:10cqmin;line-height:1.3;overflow-wrap:anywhere">${"가나다라 마바사아 자차카타파하 ".repeat(6)}</span><span style="display:block;min-height:1lh;overflow:hidden;font-size:7cqmin;line-height:1.3;white-space:nowrap;text-overflow:ellipsis">보조 글</span></span></span></div></div>`
 /** 여러 줄로 꺾이는 글 */
@@ -67,15 +67,15 @@ const BTN = (n, v = "primary") =>
     (_, i) => `<button data-variant="${v}">버튼${i}</button>`
   ).join("")
 
-/** 상품 카드(ProductCard 꼴 — 루트 data-slot · 꼴 · 그림 템플릿 비율) */
+/** 상품 카드(ProductCard 형태 — 루트 data-slot · variant · 그림 템플릿 비율) */
 const PRODUCT = (ratio, orientation = "vertical") =>
   `<article data-slot="product-card" data-orientation="${orientation}" data-ratio="${ratio}"><a href="/p">상품</a></article>`
 
-/** 글 앞 아이콘 칸이 있는 kui 버튼(Button startIcon 꼴 — 첫 자식 .kui-button-icon) */
+/** 글 앞 아이콘 슬롯이 있는 kui 버튼(Button startIcon 형태 — 첫 자식 .kui-button-icon) */
 const ICON_BTN = (label, v = "outline") =>
   `<button class="kui-button" data-variant="${v}"><span class="kui-button-icon">+</span><span>${label}</span></button>`
 
-// [이름, HTML, 기대(갈래 → 위반 글 꼴 · 없으면 0)]
+// [이름, HTML, 기대(종류 → 위반 글 형식 · 없으면 0)]
 const CASES = [
   ["깨끗한 쪽", doc(PANEL(BTN(1)) + PANEL(BTN(1, "secondary"))), []],
   [
@@ -141,7 +141,7 @@ const CASES = [
     [/서피스 radius 값 2가지 — 8px\(panel\) · 12px\(panel\)/],
   ],
   ["주요 액션 셋", doc(PANEL(BTN(3))), [/주 동작 3개\(페이지\)/]],
-  // D10 F5 — 스크롤 칸이 잘라 낸 버튼은 세지 않음(한 장씩 보이는 Rail 배너 — 칸을 모두 DOM에 둠) · 엿보이는 장은 셈 · 문서 아래쪽은 셈
+  // D10 F5 — 스크롤 컨테이너가 잘라 낸 버튼은 세지 않음(한 장씩 보이는 Rail 배너 — 슬라이드를 모두 DOM에 둠) · 엿보이는 장은 셈 · 문서 아래쪽은 셈
   [
     "스크롤 칸 밖 — 한 장씩 보이는 배너 4장(장마다 주요 액션 1)은 1 · 문서 아래쪽 주요 액션은 셈",
     doc(
@@ -169,7 +169,7 @@ const CASES = [
         `<div role="dialog" aria-label="확인">${BTN(2)}</div>` +
         `<div role="alertdialog" aria-label="지우기">${BTN(3)}</div>`
     ),
-    [/주 동작 3개\(대화 창 2\(지우기\)\)/],
+    [/주 동작 3개\(다이얼로그 2\(지우기\)\)/],
   ],
   [
     "자리 — 셸 안 페이지 템플릿 · 셸 없는 템플릿 안 가운데 한 장은 통과(컴포지션 필드 allowedIn)",
@@ -187,7 +187,7 @@ const CASES = [
         `<div data-slot="shell"><div data-slot="detail-page"><div data-slot="form-page"></div></div></div>`
     ),
     [
-      /자리 규칙 3 — DetailPage — 안에 form-page을 두지 않습니다\(1\) \/ FocusPage — plain-frame 안에 둡니다\(지금 밖\) \/ ListPage — plain-frame · shell 안에 둡니다\(지금 밖\)\./,
+      /위치 규칙 3 — DetailPage — 안에 form-page을 두지 않습니다\(1\) \/ FocusPage — plain-frame 안에 둡니다\(지금 밖\) \/ ListPage — plain-frame · shell 안에 둡니다\(지금 밖\)\./,
     ],
   ],
   [
@@ -211,10 +211,10 @@ const CASES = [
         `<div data-slot="page-head"><div data-slot="page-parent"><a href="/l">목록</a></div><h1>상세</h1></div>${PANEL()}`
     ),
     [
-      /상위 이동 둘 — 현재 위치\(Breadcrumb 1\)와 머리 상위 링크\(parentLink 1\)/,
+      /상위 이동 둘 — 현재 위치\(Breadcrumb 1\)와 헤더 상위 링크\(parentLink 1\)/,
     ],
   ],
-  // ⑦ 액션 바 아이콘(결정 161 G3-2) — 머리 액션 자리 한 줄에서 글 앞 아이콘을 섞지 않음 · 「더보기」(page-more)와 숨은 버튼은 셈하지 않음
+  // ⑦ 액션 바 아이콘(결정 161 G3-2) — 헤더 액션 영역 한 줄에서 글 앞 아이콘을 섞지 않음 · 「더보기」(page-more)와 숨은 버튼은 셈하지 않음
   [
     "액션 바 아이콘 — 모두 있음 · 모두 없음 · 「더보기」와 숨은 버튼은 셈하지 않음 · 줄이 다르면 따로",
     doc(
@@ -231,7 +231,7 @@ const CASES = [
     ),
     [/액션 줄 아이콘 섞임 1 — 1개 없음\(복제\)/],
   ],
-  // ⑧ 상품 사진 비율 하나(기초 5 · 결정 161 ④) — 보이는 세로 상품 카드의 data-ratio가 한 가지. 가로 꼴 · 숨은 카드는 셈하지 않음
+  // ⑧ 상품 사진 비율 하나(기초 5 · 결정 161 ④) — 보이는 세로 상품 카드의 data-ratio가 한 가지. 가로 variant · 숨은 카드는 세지 않음
   [
     "사진 비율 — 두 그리드가 같은 비율 · 가로 꼴 1:1 섞임 · 숨은 다른 비율은 통과",
     doc(
@@ -253,7 +253,7 @@ const CASES = [
     ),
     [/상품 사진 비율 2가지 — 1:1\(카드 2\) · 4:5\(카드 2\)/],
   ],
-  // ⑨ 크기 0인 그림(누락 기능 F9) — 세로 flex 판 안 mx-auto 래퍼는 내용 너비(0)로 줄어 비율만 있는 그림 템플릿이 0×0. 너비 있는 래퍼 · 숨은 템플릿은 통과
+  // ⑨ 크기 0인 그림(누락 기능 F9) — 세로 flex 패널 안 mx-auto 래퍼는 내용 너비(0)로 줄어 비율만 있는 그림 템플릿이 0×0. 너비 있는 래퍼 · 숨은 템플릿은 통과
   [
     "크기 0인 그림 아님 — 너비 있는 래퍼 · 숨은 그림 템플릿 · 펼친 flex 칸",
     doc(
@@ -276,7 +276,7 @@ const CASES = [
     ),
     [/크기 0인 그림 1 — photo\(표지\) 0×0/],
   ],
-  // ⑩ 잘린 글(누락 기능 F13) — 잘라 내는 상자에 걸쳐 일부만 보이는 줄. 말줄임 · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 모두 가려진 줄 ·
+  // ⑩ 잘린 글(누락 기능 F13) — 잘라 내는 상자에 걸쳐 일부만 보이는 줄. 말줄임 · 꼭 맞는 줄 제한 · 스크롤 컨테이너 · 화면 읽기 전용 · 모두 가려진 줄 ·
   // 담는 블록이 바깥인 absolute · 줄 높이보다 큰 글자 상자는 통과
   [
     "잘린 글 아님 — 말줄임(템플릿 안 말줄임 줄도) · 꼭 맞는 줄 제한 · 스크롤 칸 · 화면 읽기 전용 · 접힌 칸 · absolute 담는 블록 · 좁은 줄 높이",
@@ -289,7 +289,7 @@ const CASES = [
           `<div style="max-height:0;overflow:hidden"><p>${LONG}</p></div>` +
           `<div style="position:relative;height:80px"><div style="overflow:hidden;height:10px"><p style="position:absolute;top:0;margin:0;line-height:24px">바깥 담는 블록</p></div></div>` +
           `<div style="overflow:hidden;height:16px"><p style="margin:0;font-size:16px;line-height:16px">좁은 줄 높이</p></div>` +
-          // 잘라 내는 템플릿 안 말줄임 줄(표지 보조 글 .kui-cover-sub 꼴 — 긴 낱말은 말줄임 상자에서 접힘)
+          // 잘라 내는 템플릿 안 말줄임 줄(표지 보조 글 .kui-cover-sub 형태 — 긴 낱말은 말줄임 상자에서 접힘)
           `<div style="position:relative;width:120px;height:60px;overflow:hidden"><span style="position:absolute;inset:0;padding:8px;display:flex;flex-direction:column"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Pneumonoultramicroscopicsilicovolcanoconiosis</span></span></div>`
       )
     ),
@@ -352,7 +352,7 @@ const CASES = [
     doc(PANEL(PHOTO("width:0;aspect-ratio:auto;height:100px;rotate:45deg"))),
     [/크기 0인 그림 1 — photo\(표지\) 0×100/],
   ],
-  // 누락 기능 F15 — 크기 컨테인먼트 칸(Panel 루트 container: kui / inline-size)은 제 내용으로 너비를 정하지 않아 내용 너비 래퍼 안에서 너비 0
+  // 누락 기능 F15 — 크기 컨테인먼트 컨테이너(Panel 루트 container: kui / inline-size)은 제 내용으로 너비를 정하지 않아 내용 너비 래퍼 안에서 너비 0
   [
     "크기 0인 칸 아님 — 늘인 래퍼 · w-full 래퍼 안 판 · 숨은 판 · 빈 크기 컨테인먼트 칸 · 높이 있는 size 봉쇄 칸",
     doc(
@@ -379,7 +379,7 @@ const CASES = [
   [
     "글꼴을 불러오지 못함",
     doc(PANEL(), css("/없는-글꼴.woff2")),
-    [/글꼴 pretendard을 불러오지 않았습니다/],
+    [/글꼴 pretendard을 로드하지 않았습니다/],
   ],
   [
     "body 첫 글꼴이 다름",
@@ -411,7 +411,7 @@ async function fixtureRound(browser, round) {
               })
             return route.fulfill({ status: 404, body: "" })
           })
-          // 하이드레이션 전: 바깥 테스트 쪽(route로 만든 글 — 앱이 아니어서 붙기 표시 없음)
+          // 하이드레이션 전: 바깥 테스트 페이지(route로 만든 글 — 앱이 아니어서 하이드레이션 표시 없음)
           await page.goto("http://kit.test/")
           const r = await checkRender(page)
           const ok =

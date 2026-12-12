@@ -1,4 +1,4 @@
-// 115 EditableTable — 명세 30의 115 테스트 줄 · 05 30-24 - 30-30 · UC-115
+// 115 EditableTable — 명세 30의 115 테스트 케이스 · 05 30-24 - 30-30 · UC-115
 import { hydrated } from "../overlay-lib.mjs"
 
 const cell = (id, row, col) =>
@@ -30,7 +30,7 @@ export default [
             const pad = await t.page
               .locator(input)
               .evaluate((e) => parseFloat(getComputedStyle(e).paddingLeft))
-            // 수 칸(오른쪽 정렬)의 메시지도 왼쪽에서 — 칸 안쪽 왼쪽(테두리 1 + --i-px)에 맞춘다
+            // 수 셀(오른쪽 정렬)의 메시지도 왼쪽에서 — 셀 안쪽 왼쪽(테두리 1 + --i-px)에 맞춘다
             const msg = await t.page
               .locator(
                 '[data-testid="live"] tr[data-row-id="r3"] .kui-etable-msg'
@@ -100,7 +100,7 @@ export default [
             1,
             "Enter 뒤 떠남은 다시 부르지 않음"
           )
-          // 그대로 떠나면 부르지 않음
+          // 그대로 떠나면 호출하지 않음
           await t.page.keyboard.press("Shift+Tab")
           await t.page.keyboard.press("Tab")
           t.eq(count(await log(t, "live"), "commit r5"), 1, "같은 값")
@@ -302,7 +302,7 @@ export default [
         })
         t.eq(count(await log(t, "live"), "commit r7"), 0, "조합 중")
       },
-      "선택 칸 — 고르면 확정 · 줄 끝 버튼과 마지막 칸 Enter가 onSubmitRow(05 30-25 · 30-29)":
+      "선택 칸 — 고르면 확정 · 행 끝 버튼과 마지막 칸 Enter가 onSubmitRow(05 30-25 · 30-29)":
         async (t) => {
           await t.open()
           const trig =
@@ -323,7 +323,7 @@ export default [
             .locator('[data-testid="row"] tr[data-row-id="r3"]')
             .getByRole("button", { name: "Label roll 저장" })
             .click()
-          t.ok((await log(t, "row")).includes("submit r3"), "줄 끝 버튼")
+          t.ok((await log(t, "row")).includes("submit r3"), "행 끝 버튼")
           await t.page.locator(cell("row", "r2", "품목")).click()
           await t.page.keyboard.press("Enter")
           t.eq(

@@ -1,4 +1,4 @@
-// 57 FormDialog — 명세 50의 테스트 줄 · UC-57 · UC-가-09 · 10
+// 57 FormDialog — 명세 50의 테스트 케이스 · UC-57 · UC-가-09 · 10
 import { K, WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
 import {
@@ -239,7 +239,7 @@ const suites = [
         },
       "처리 중 — 넷 다 잠김 · 한 번 · 너비 그대로 · 칸은 읽기 전용(모양 그대로) · 포커스 그대로(UC-57-06 · 05 50-5)":
         async (t) => {
-          // 데모의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 창이 닫힌다
+          // 데모의 저장 흉내 1.2초(setTimeout) — 쥔 시계로. 클릭 · 치기 · 읽기가 저장 안에 드는지를 실제 시간에 맡기면 부하에서 저장이 먼저 끝나 다이얼로그가 닫힌다
           await t.openHeld()
           await open(t, "slow")
           await t.$("@slow-name").fill("박서준")

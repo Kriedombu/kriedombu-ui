@@ -16,7 +16,7 @@ export type PopoverProps = DomProps & {
   onOpenChange?: (isOpen: boolean) => void
 }
 
-/** popover 판 — 짧은 설명(명세 62). 제목이 없으면 aria-label을 준다 */
+/** popover 패널 — 짧은 설명(명세 62). 제목이 없으면 aria-label을 준다 */
 export function Popover({
   trigger,
   title,

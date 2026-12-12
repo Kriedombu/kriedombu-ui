@@ -17,7 +17,7 @@ import { TestOut } from "./_test-out"
 const num = (v: number) => v.toLocaleString("ko-KR")
 /** 기준 날 — 그림이 날마다 바뀌지 않게 고정(컴포넌트는 시계를 보지 않는다) */
 const TODAY = "2026-12-07"
-/** 날짜 축 글은 패키지 짧은 꼴 「11.01」 · 툴팁은 숫자 꼴 「2026.11.01」(결정 162 G19) */
+/** 날짜 축 글은 패키지 짧은 형식 「11.01」 · 툴팁은 숫자 형식 「2026.11.01」 */
 const DAYS: AreaDatum[] = Array.from({ length: 30 }, (_, i) => {
   const day = `2026-11-${String(i + 1).padStart(2, "0")}`
   return {
@@ -55,7 +55,7 @@ export default function AreaDonutDemo() {
           <TestOut data-testid="area-active">{String(area)}</TestOut>
         </div>
       </Section>
-      <Section id="area-edge" title="영역 — 점 하나 · 모두 0 · 자료 없음">
+      <Section id="area-edge" title="영역 — 점 하나 · 모두 0 · 데이터 없음">
         <div className="demo-col" style={BOX}>
           <div data-testid="area1">
             <ChartFrame title="오늘 주문" summary="오늘 32건입니다.">
@@ -77,7 +77,7 @@ export default function AreaDonutDemo() {
             <ChartFrame
               title="주문 추이"
               summary="기간에 주문이 없습니다."
-              empty={<EmptyState variant="line" title="자료가 없습니다." />}
+              empty={<EmptyState variant="line" title="데이터가 없습니다." />}
             >
               <AreaChart data={[]} name="주문" />
             </ChartFrame>
@@ -105,7 +105,7 @@ export default function AreaDonutDemo() {
       </Section>
       <Section
         id="donut-edge"
-        title="도넛 — 시맨틱 색 · 하나가 100% · 0인 조각 · 모두 0 · 자료 없음"
+        title="도넛 — 시맨틱 색 · 하나가 100% · 0인 조각 · 모두 0 · 데이터 없음"
       >
         <div
           style={{
@@ -162,7 +162,7 @@ export default function AreaDonutDemo() {
             <ChartFrame
               title="결제 방법"
               summary="결제가 없습니다."
-              empty={<EmptyState variant="line" title="자료가 없습니다." />}
+              empty={<EmptyState variant="line" title="데이터가 없습니다." />}
             >
               <DonutChart data={[]} legendLabel="결제 방법" />
             </ChartFrame>

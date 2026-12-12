@@ -1,6 +1,6 @@
 // 응답 하나를 결과로 — 샘플 화면의 서버 조회와 브라우저 명령이 같은 곳에서 나눈다
 //  2xx JSON → 성공 · problem+json(code 문자열) → 그 문제 · problem이 아닌 5xx → 서버 오류(다시 시도) · 그 밖 → 예상 밖 응답
-//  요청이나 본문 읽기가 끊기면 부르는 쪽이 끊김(status 0)으로 만든다
+//  요청이나 본문 읽기가 끊기면 호출하는 쪽이 끊김(status 0)으로 만든다
 import { copy } from "./copy"
 import type { ApiResult, Problem } from "./types"
 

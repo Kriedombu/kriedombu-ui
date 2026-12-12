@@ -49,10 +49,10 @@ export const ko = {
   select: {
     placeholder: "선택해 주십시오",
     empty: "항목이 없습니다",
-    /** 선택 칸의 이름 뒤에 읽기만 하는 글 — 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
+    /** 선택 필드의 이름 뒤에 읽기만 하는 글 — 버튼 역할에는 aria-required · aria-readonly를 쓸 수 없다 */
     required: "필수",
     readOnly: "읽기 전용",
-    /** 오류 상태 — NVDA가 다른 칸에서 말하는 「입력 오류」와 같은 말 */
+    /** 오류 상태 — NVDA가 다른 필드에서 말하는 「입력 오류」와 같은 말 */
     invalid: "입력 오류",
   },
   sort: { label: "정렬", change: "정렬 변경" },
@@ -62,11 +62,11 @@ export const ko = {
     clear: (label: string) => `${label} 선택 해제`.trim(),
   },
   multi: { separator: ", " },
-  /** 필터 버튼(36 FilterPick) — 판 이름 · 판 아래 해제 줄 */
+  /** 필터 버튼(36 FilterPick) — 패널 이름 · 패널 아래 해제 항목 */
   filter: {
     pick: (label: string) => `${label} 필터`,
     clearOne: (label: string) => `${label} 필터 해제`,
-    /** 필터 판 체크 줄(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다(결정 174 B5) */
+    /** 필터 패널 체크 항목(링크)의 켜짐 · 꺼짐 — 켜짐을 aria-current로만 알려 꺼짐이 들리지 않았다 */
     on: "선택됨",
     off: "선택 안 됨",
   },
@@ -152,23 +152,23 @@ export const ko = {
     incomplete: "날짜를 모두 입력해 주십시오",
     today: "오늘",
     /**
-     * 날짜 글 dateText의 낱말(누락 기능 G9 · 결정 161) — 런타임 ICU에 맡기지 않고 이 글로 셈한다(결정 121).
+     * 날짜 글 dateText의 낱말 — 런타임 ICU에 맡기지 않고 이 글로 계산한다.
      * 요일은 일요일부터(Date getUTCDay 차례) 한 글자씩
      */
     weekdays: "일월화수목금토",
-    /** 월일 꼴 「10월 12일」(G9-1) */
+    /** 월일 형식 「10월 12일」(G9-1) */
     monthDay: (m: number, d: number) => `${m}월 ${d}일`,
-    /** 긴 꼴 「2026년 10월 12일」(G9-1) · 월일 꼴이 기준 날과 다른 해일 때도(G9-4) */
+    /** 긴 형식 「2026년 10월 12일」(G9-1) · 월일 형식이 기준 날과 다른 해일 때도(G9-4) */
     long: (y: number, m: number, d: number) => `${y}년 ${m}월 ${d}일`,
     /** 요일 붙임 「10월 12일(월)」 — 괄호 앞을 붙인다(G9-3 · 국립국어원 문장 부호 소괄호 예 「2014. 12. 19.(금)」) */
     withWeekday: (day: string, weekday: string) => `${day}(${weekday})`,
   },
   time: {
-    /** 칸 옆 나눔 버튼(26 · 결정 104 ①) */
+    /** 필드 옆 나눔 버튼(26) */
     period: "오전 · 오후",
     am: "오전",
     pm: "오후",
-    /** 시 구획을 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
+    /** 시 세그먼트를 읽는 글(aria-valuetext 「오후 2시」 · 「14시」) — 런타임 ICU에 맡기지 않음 */
     hourUnit: "시",
     incomplete: "시각을 모두 입력해 주십시오",
     outOfRange: (min?: string, max?: string) =>
@@ -211,7 +211,7 @@ export const ko = {
     chosen: (name: string) => `선택한 파일: ${name}`,
     remove: (label: string) => `선택한 파일 삭제 — ${label}`,
     removeOne: (name: string) => `${name} 삭제`,
-    /** 파일 줄의 다시 시도 버튼 이름 — 어느 파일인지(결정 174 C1 · 보이는 「다시 시도」를 담음 2.5.3) */
+    /** 파일 항목의 다시 시도 버튼 이름 — 어느 파일인지(보이는 「다시 시도」를 담음 2.5.3) */
     retryOne: (name: string) => `${name} 다시 시도`,
     wrongType: (kinds: string, name: string) =>
       `${kinds} 파일만 첨부할 수 있습니다 — 「${name}」`,
@@ -267,10 +267,10 @@ export const ko = {
     loadingStatus: (label: string) => `${label} — 불러오는 중입니다.`,
     loaded: (label: string, count: number) => `${label} — ${n(count)}건`,
     selectAll: "전체 선택",
-    /** 줄 고르기 열의 머리 이름 — 칸의 체크 상자 「전체 선택」이 줄마다 열 머리로 읽히지 않게(결정 174 B9) */
+    /** 행 고르기 열의 헤더 이름 — 셀의 체크 상자 「전체 선택」이 행마다 열 헤더로 읽히지 않게 */
     selectColumn: "선택",
     selectRow: (name: string) => `${name} 선택`,
-    /** 좁은 리스트의 정렬 메뉴 한 줄 */
+    /** 좁은 리스트의 정렬 메뉴 한 항목 */
     sortBy: (label: string, ascending: boolean) =>
       `${label} ${ascending ? "오름차순" : "내림차순"}`,
   },
@@ -380,7 +380,7 @@ export const ko = {
     next: "다음 이미지",
     position: "이미지 ",
     show: (i: number) => `이미지 ${i} 보기`,
-    /** 작은 사진 묶음(APG Carousel Grouped — 「Choose slide to display」) */
+    /** 작은 사진 그룹(APG Carousel Grouped — 「Choose slide to display」) */
     picker: "표시할 이미지 선택",
     alt: (name: string, i: number, total: number) =>
       `${name} — 이미지 ${i}/${total}`,
@@ -463,7 +463,7 @@ export const ko = {
   },
   chart: { total: "전체" },
   // ── 40 끝
-  // ── 50 창 · 알림 · 상태
+  // ── 50 다이얼로그 · 알림 · 상태
   confirm: {
     close: "닫기",
     abort: "중단",
@@ -516,11 +516,11 @@ export const ko = {
   },
   menu: { label: "메뉴", empty: "항목이 없습니다" },
   rowMenu: { label: (name: string) => `『${name}』 행 메뉴` },
-  /** 페이지 템플릿 액션 바 — 넘친 보조 액션을 담는 메뉴 버튼(결정 161 G3-6) */
+  /** 페이지 템플릿 액션 바 — 넘친 보조 액션을 담는 메뉴 버튼 */
   pageHead: { more: "더보기" },
   toast: { region: "알림", close: "알림 닫기", pending: "처리하는 중" },
   alert: {
-    /** 알림 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로(결정 174 C13) */
+    /** 얼럿 종류 — 아이콘 · 색만으로 알리지 않게 낭독에 말로 */
     kind: { info: "정보", success: "성공", warning: "주의", danger: "오류" },
     remove: "제거",
     removeNamed: (name: string) => `『${name}』 품목 제거`,
@@ -601,7 +601,7 @@ export const ko = {
   },
   footer: { label: "하단 메뉴" },
   userMenu: "사용자 메뉴",
-  /** 계정 메뉴 버튼의 접근 가능한 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 템플릿 계정 자리 결정 161 G1-4) */
+  /** 계정 메뉴 버튼의 접근 가능한 이름 — 보이는 이름을 품는다(WCAG 2.5.3 · 셸 템플릿 계정 슬롯) */
   userMenuFor: (name: string) => `사용자 메뉴: ${name}`,
   price: { won: (value: number) => `${n(value)}원` },
   quote: { gone: "원문이 삭제되었습니다." },

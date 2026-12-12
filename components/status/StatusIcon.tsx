@@ -9,7 +9,7 @@ export type StatusKind = "success" | "warning" | "danger" | "info"
 const NARROW_W = (14 * 7) / 12
 const NARROW_BOX = `${7 - NARROW_W / 2} 0 ${NARROW_W} 14`
 
-/** 상태 아이콘 한 벌 — 원 · 세모 없이 체크 · 느낌표 · × · i(판정 2H). 그림은 승인된 데모(데모.jsx:17-20). 늘 장식이다 */
+/** 상태 아이콘 세트 — 원 · 세모 없이 체크 · 느낌표 · × · i. 그림은 승인된 데모(데모.jsx:17-20). 늘 장식이다 */
 export function StatusIcon({
   kind,
   size = 16,

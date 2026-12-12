@@ -38,7 +38,7 @@
       "tsType": {
         "name": "(line: LineCardLine) => ReactNode"
       },
-      "description": "줄마다 LineCard를 렌더"
+      "description": "항목마다 LineCard를 렌더"
     },
     "onRemove": {
       "required": true,

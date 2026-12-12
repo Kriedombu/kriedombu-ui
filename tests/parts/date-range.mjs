@@ -1,4 +1,4 @@
-// 18 DateRange — 명세 18의 테스트 줄과 유즈케이스 UC-18 · 05 20-19 · 20
+// 18 DateRange — 명세 18의 테스트 케이스와 유즈케이스 UC-18 · 05 20-19 · 20
 import { DENSITIES, THEMES } from "../input-tools.mjs"
 
 const fields = (t, id) =>
@@ -212,7 +212,7 @@ export default {
               off,
               `${i} ${d}일`
             )
-          // 열린 채 다른 칸의 버튼을 눌러도 판은 하나
+          // 열린 채 다른 필드의 버튼을 눌러도 패널은 하나
           const b = await trig.nth(1 - i).boundingBox()
           await t.page.mouse.click(b.x + 12, b.y + 12)
           await t.wait(400)

@@ -1,4 +1,4 @@
-// 파일r FileValue — 명세 70의 테스트 줄 · UC-파일r · 05 60·70-16 · 35
+// 파일r FileValue — 명세 70의 테스트 케이스 · UC-파일r · 05 60·70-16 · 35
 import { hydrated } from "../overlay-lib.mjs"
 
 const start = async (t) => {
@@ -159,7 +159,7 @@ export default {
           t.ok(name.h > lh * 1.5, `${w} ${id} 줄바꿈`)
           const box = await t.rect(`@${id}`)
           t.ok(name.right <= box.right + 0.5, `${w} ${id} 칸 안`)
-          // 크기는 이름에 이어 붙음 — 마지막 줄에 자리가 없으면 그다음 줄(아이콘 밑이 아니라 이름 칸 안)
+          // 크기는 이름에 이어 붙음 — 마지막 줄에 자리가 없으면 그다음 줄(아이콘 밑이 아니라 이름 영역 안)
           const last = await t.page
             .locator(inFile(id, '[data-slot="wrap"]'))
             .evaluate((el) => {

@@ -16,7 +16,7 @@ const PERIOD = [
 const LANG = [
   { value: "ko", label: "한국어" },
   { value: "en", label: "English", isDisabled: true },
-  // 다른 말 글은 lang으로 알린다(3.1.2 · 결정 174 G5)
+  // 다른 말 글은 lang으로 알린다(3.1.2)
   { value: "ja", label: <span lang="ja">日本語</span> },
 ]
 const SCORE = Array.from({ length: 10 }, (_, i) => ({
@@ -194,7 +194,7 @@ export default function SegmentedControlDemo() {
           errorMessage="점수를 선택해 주십시오."
           options={SCORE}
         />
-        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 측정한다 */}
         <div style={{ maxWidth: 380 }}>
           <SegmentedControl
             data-testid="plain"

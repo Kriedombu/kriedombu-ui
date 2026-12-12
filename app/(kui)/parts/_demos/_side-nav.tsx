@@ -117,7 +117,7 @@ export default function SideNavClient() {
           >
             <SideNav data-testid="side" />
             <div style={{ flex: 1, minWidth: 0 }}>
-              {/* 상단 바 — 어드민 셸과 같은 식 --c-h + --gut + --k(촘촘 60 · 아래 선 포함) — 로고 줄과 높이 · 아래 선이 한 줄(W2 판정 3-2 · W2 D2 81 — 앞은 56 고정이라 4 · 12 · 24 어긋남) */}
+              {/* 상단 바 — 어드민 셸과 같은 식 --c-h + --gut + --k(촘촘 60 · 아래 선 포함) — 로고 행과 높이 · 아래 선이 한 줄(W2 판정 3-2 · W2 D2 81 — 앞은 56 고정이라 4 · 12 · 24 어긋남) */}
               <div
                 data-testid="topbar"
                 style={{
@@ -175,7 +175,7 @@ export default function SideNavClient() {
               label="많은 메뉴"
               items={SIXTY}
               current={null}
-              footer={<span>아래 자리</span>}
+              footer={<span>아래 슬롯</span>}
             />
           </div>
         </Shell>

@@ -19,7 +19,7 @@ export default function FileFieldDemo() {
   const [error, setError] = useState("")
   return (
     <>
-      <Section id="basic" title="점선 칸(브라우저 검증 폼)">
+      <Section id="basic" title="점선 영역(브라우저 검증 폼)">
         <form
           className="demo-col"
           style={{ maxWidth: 448 }}
@@ -92,7 +92,7 @@ export default function FileFieldDemo() {
       </Section>
       <Section id="states" title="상태">
         <form className="demo-col" style={{ maxWidth: 448 }} noValidate>
-          <FileField data-testid="s-plain" label="빈 칸" />
+          <FileField data-testid="s-plain" label="빈 필드" />
           <FileField
             data-testid="s-current"
             label="이미 업로드한 파일"

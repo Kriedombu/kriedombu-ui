@@ -214,7 +214,7 @@ export default function QuantityFieldDemo() {
         />
         <TestOut data-testid="early-out">{`${early}|${earlyCalls}`}</TestOut>
         <div style={{ height: 600 }} />
-        {/* 화면 아래에 걸친 칸 — 터치 때 밀리지 않는지 */}
+        {/* 화면 아래에 걸친 필드 — 터치 때 밀리지 않는지 */}
         <div data-testid="edge-row">
           <Case id="edge" init={5} />
         </div>

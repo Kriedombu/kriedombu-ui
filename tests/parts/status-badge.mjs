@@ -1,4 +1,4 @@
-// 69 StatusBadge · Tag · 공통 마 — 명세 50의 테스트 줄 · UC-69 · UC-마
+// 69 StatusBadge · Tag · 공통 마 — 명세 50의 테스트 · UC-69 · UC-마
 const ROLE = {
   info: ["info-soft", "info-foreground"],
   success: ["success-soft", "success-soft-foreground"],
@@ -236,7 +236,7 @@ export default [
           t.eq(await t.$(`@tag-${n}`).textContent(), `수정 ${n}회`, `${n}`)
         t.eq(await t.page.locator('[data-slot="tag"] svg').count(), 0, "아이콘")
       },
-      "표 — 왼쪽 시작이 같음 · 글이 바뀌어도 옆 칸이 안 밀림 · 긴 글은 한 줄":
+      "표 — 왼쪽 시작이 같음 · 글이 바뀌어도 옆 영역이 안 밀림 · 긴 글은 한 줄":
         async (t) => {
           await t.open()
           const xs = await t.page
@@ -245,7 +245,7 @@ export default [
           t.ok(Math.max(...xs) - Math.min(...xs) < 0.6, `왼쪽 시작 ${xs}`)
           const x = (await t.rect("@co-0")).x
           await t.$("@change").click()
-          t.eq((await t.rect("@co-0")).x, x, "옆 칸")
+          t.eq((await t.rect("@co-0")).x, x, "옆 영역")
           t.eq(
             (await t.rect("@cell-long")).h,
             (await t.rect("@success")).h,

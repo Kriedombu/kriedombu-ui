@@ -1,4 +1,4 @@
-// 27 Slider — 명세 27의 테스트 줄과 유즈케이스 UC-27
+// 27 Slider — 명세 27의 테스트와 유즈케이스 UC-27
 import { THEMES } from "../input-tools.mjs"
 
 const input = (t, id) =>

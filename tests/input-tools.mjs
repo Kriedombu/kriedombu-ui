@@ -1,4 +1,4 @@
-// 20 입력 묶음의 테스트 도구 — 이름 · 설명 · 읽는 자리 · 하이드레이션 전에 친 글
+// 20 입력 그룹의 테스트 도구 — 이름 · 설명 · 라이브 리전 · 하이드레이션 전에 친 글
 import { WAIT_MS, englishDayPeriod, hydratedPage, untouched } from "./lib.mjs"
 
 export const DENSITIES = ["compact", "regular", "roomy"]
@@ -7,7 +7,7 @@ export const THEMES = ["web", "admin"].flatMap((theme) =>
   ["light", "dark"].map((mode) => ({ theme, mode }))
 )
 
-/** 칸(@이름) 안의 입력 */
+/** 필드(@이름) 안의 입력 */
 export const control = (t, id) =>
   t.page.locator(
     `[data-testid="${id}"] :is(input:not([type="hidden"]), textarea)`
@@ -43,7 +43,7 @@ export async function axName(t, loc) {
   return nodes[0]?.name?.value ?? ""
 }
 
-/** 읽는 자리(aria-live)에 들어간 글을 모은다 */
+/** 라이브 리전(aria-live)에 들어간 글을 모은다 */
 export async function spyLive(t, id) {
   await t.page.evaluate((testid) => {
     const el = document.querySelector(
@@ -57,7 +57,7 @@ export async function spyLive(t, id) {
 }
 export const liveLog = (t) => t.page.evaluate(() => window.__live)
 /**
- * 읽는 자리에 글이 들어올 때까지 본 뒤 그림 템플릿 둘을 더 지나(같은 글이 또 들어오는지) 모은 글.
+ * 라이브 리전에 글이 들어올 때까지 본 뒤 그림 템플릿 둘을 더 지나(같은 글이 또 들어오는지) 모은 글.
  * 쥔 시계(t.openHeld)에서 t.tick으로 SETTLE 150(use-field-live)을 지난 뒤에 쓴다 — 실제 0.4-0.5초 뒤 한 번 읽으면 부하에서 SETTLE 앞을 읽는다
  */
 export const liveSaid = async (t) => {
@@ -87,7 +87,7 @@ export async function beforeHydration(t, slug, act) {
   await t.wait(300)
 }
 
-/** 칸 안 글자의 왼쪽과 아래 글의 왼쪽 */
+/** 필드 안 글자의 왼쪽과 아래 글의 왼쪽 */
 export const lefts = (t, id) =>
   t.page.locator(`[data-testid="${id}"]`).evaluate((root) => {
     const box = root.querySelector(".kui-box")
@@ -104,7 +104,7 @@ export const lefts = (t, id) =>
     }
   })
 
-/** 상태 표 0-3과 겹침 — s-<이름> 칸들의 상자 색을 역할 값으로 잰다 */
+/** 상태 표 0-3과 겹침 — s-<이름> 필드들의 상자 색을 역할 값으로 검사한다 */
 export async function checkStates(t, names, extra = {}) {
   const want = {
     plain: ["surface", "field-border"],
@@ -171,11 +171,11 @@ export async function checkStates(t, names, extra = {}) {
 }
 
 /**
- * 브라우저의 ICU 구분자를 바꿔 심는다 — Intl.DateTimeFormat의 formatToParts가 내는 구획 사이 글(literal)을 모두 「/」로.
- * CLDR 49는 한국어 숫자 날짜를 「2026/11/25」로 바꿨다(CLDR 48까지 「2026. 11. 25.」). 서버(Node)와 브라우저의 ICU 판이 다르면
- * 서버 HTML과 첫 렌더가 갈린다(React #418). 칸은 런타임 구분자를 그리지 않으므로 심어도 보이는 꼴이 같아야 한다. t.open 앞에 부른다
+ * 브라우저의 ICU 구분자를 바꿔 심는다 — Intl.DateTimeFormat의 formatToParts가 내는 세그먼트 사이 글(literal)을 모두 「/」로.
+ * CLDR 49는 한국어 숫자 날짜를 「2026/11/25」로 바꿨다(CLDR 48까지 「2026. 11. 25.」). 서버(Node)와 브라우저의 ICU 버전이 다르면
+ * 서버 HTML과 첫 렌더가 갈린다(React #418). 필드는 런타임 구분자를 그리지 않으므로 심어도 보이는 형태가 같아야 한다. t.open 앞에 호출한다
  */
-/** 브라우저의 오전/오후 글을 「AM · PM」으로 심는다(tests/lib.mjs englishDayPeriod) — t.open 앞에 부른다 */
+/** 브라우저의 오전/오후 글을 「AM · PM」으로 심는다(tests/lib.mjs englishDayPeriod) — t.open 앞에 호출한다 */
 export const otherIcuDayPeriod = (t) => t.page.addInitScript(englishDayPeriod)
 
 export const otherIcuLiterals = (t) =>

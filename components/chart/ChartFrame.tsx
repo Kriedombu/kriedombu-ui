@@ -1,7 +1,7 @@
 "use client"
 
 // 97 차트 템플릿 — 제목 + 글 요약 + 그림 + 범례. 그림은 요약을 설명으로 잇는다(aria-describedby). 대런 어드민 charts/frame.tsx:10-128 · 복원-D:184-185
-// 색만으로 뜻을 전하지 않는다 — 범례는 글 + 값 + 몫, 색 점은 장식
+// 색만으로 뜻을 전하지 않는다 — 범례는 글 + 값 + 비율, 색 점은 장식
 import {
   createContext,
   useContext,
@@ -43,7 +43,7 @@ export type ChartFrameProps = DomProps & {
   headingLevel?: 2 | 3 | 4 | 5
   /** 글 요약 — 필수(그림의 설명) */
   summary: ReactNode
-  /** 자료가 없을 때 그림 자리에(앱 — 빈 화면 67) */
+  /** 데이터가 없을 때 이미지 영역에(앱 — 빈 화면 67) */
   empty?: ReactNode
   children: ReactNode
 }
@@ -73,7 +73,7 @@ export function ChartFrame({
   )
 }
 
-/** 그림 속 값을 감춘 표로 — role=img 안(막대 · 점 · 축 글)은 스크린 리더가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
+/** 그림 속 값을 숨긴 표로 — role=img 안(막대 · 점 · 축 글)은 스크린 리더가 읽지 않아 요약 한 줄 말고 값에 닿지 않았다.
  *  보이는 그림은 그대로 · 스크린 리더는 표 탐색으로 값마다(결정 174 D6 · W3C WAI Complex Images 「자료 표」) */
 export function ChartData({
   rows,
@@ -101,7 +101,7 @@ export function ChartData({
 export type LegendRow = {
   label: string
   value: number | string
-  /** 몫(%) */
+  /** 비율(%) */
   share?: number
   tone?: ChartTone
   /** 정한 색(도넛의 tone 없는 조각) — 안에서만 */
@@ -116,7 +116,7 @@ export type LegendProps = DomProps & {
   onActiveChange?: (i: number | null) => void
 }
 
-/** 범례 — 색 점(장식) + 이름 + 값 + 몫. 올리면 같은 칸이 고른다 */
+/** 범례 — 색 점(장식) + 이름 + 값 + 비율. 올리면 같은 칸이 고른다 */
 export function Legend({
   rows,
   label,
@@ -157,7 +157,7 @@ export function Legend({
 
 export type TipRow = { color: string; label: string; value: string }
 
-/** 툴팁 — 그림 밖 div(읽지 않음). 기준점 위에 띄우고 판 밖으로 나가지 않게 붙든다 */
+/** 툴팁 — 그림 밖 div(읽지 않음). 기준점 위에 띄우고 패널 밖으로 나가지 않게 붙든다 */
 export function ChartTip({
   x,
   y,
@@ -172,7 +172,7 @@ export function ChartTip({
   rows: TipRow[]
 }) {
   const box = useRef<HTMLDivElement>(null)
-  // 너비는 글에 맞춘다(줄을 꺾지 않음) — 그린 뒤 잰 너비로 판 안에
+  // 너비는 글에 맞춘다(줄을 꺾지 않음) — 그린 뒤 측정한 너비로 패널 안에
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return

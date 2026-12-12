@@ -14,7 +14,7 @@ import { setLook } from "../lib.mjs"
 const PANEL = '[data-slot="list-panel"]'
 const TOOLS = `${PANEL} [role="search"]`
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
-/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 너비(W2 판정 2-6) */
+/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 필드 너비(W2 판정 2-6) */
 const lineOf = (t, tools, pager) =>
   t.page.evaluate(
     ([ts, ps]) => {
@@ -27,7 +27,7 @@ const lineOf = (t, tools, pager) =>
       const nav = document.querySelector(ps)
       return {
         tools: [...tool.children].filter(vis).map(mid),
-        // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+        // 조각 높이 — 검색 필드가 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
         hs: [...tool.children]
           .filter(vis)
           .map((e) => e.getBoundingClientRect().height),
@@ -284,8 +284,8 @@ export default {
     "UC-화면2-07 많음 — 페이지를 옮길 때만 표 맨 위로 · 줄 수 10 · 25 · 50":
       async (t) => {
         await begin(t)
-        // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 사이드바가 검토 막대 88만큼
-        // 문서를 늘린 헛 스크롤 덕에 표가 258에 있었을 뿐 표 맨 위로 옮김을 재지 않았다 — 결함 F7 고침 2026-12-08)
+        // 높이 500 — 끝까지 내리면 표 맨 위가 화면 위 여백(72)보다 올라가는 높이(1280×900은 문서가 내려가지 않는다. 옛 통과는 사이드바가 검토 바 88만큼
+        // 문서를 늘린 헛 스크롤 덕에 표가 258에 있었을 뿐 표 맨 위로 옮김을 검사하지 않았다 — 결함 F7 고침 2026-12-08)
         await t.page.setViewportSize({ width: 1280, height: 500 })
         await t.open({ state: "many" })
         t.eq(await t.page.locator(`${PANEL} tbody tr`).count(), 10, "10줄")
@@ -330,7 +330,7 @@ export default {
         await t.page.locator(`${PANEL} [data-slot="cell-link"]`).first().click()
         await t.page.waitForURL(/\/orders\/OR-/)
         await hydrated(t, '[data-slot="breadcrumb"] a')
-        // SetCrumb parentHref는 붙은 뒤 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
+        // SetCrumb parentHref는 하이드레이션 후 효과에서 칸 주소를 바꾼다 — 바뀐 주소를 기다린다
         const crumb = t.page.locator(
           '[data-slot="breadcrumb"] a[href^="/screens/admin/orders?"]',
           { hasText: "주문 목록" }
@@ -378,16 +378,16 @@ export default {
       t.ok(!t.page.url().includes("amount"), "앞 응답이 덮지 않음")
       t.eq(await historyLength(t), before, "replace")
     },
-    // D5 찾은 것 25 — 툴팁은 Esc를 문서에서 먼저 가로챈다. 메뉴(판도 같은 react-aria Popover)가 열린 채 마우스로 띄운 툴팁이
-    // 있으면 Esc를 한 번 더 눌러야 하는지 잰다: 열린 판 밖은 누르기 · 올림이 닿지 않아(react-aria 판의 바깥 막기) 툴팁이 뜰 수 없고
-    // Esc 한 번에 메뉴가 닫힌다. 판 안의 툴팁은 창 안의 툴팁과 같은 꼴(tests/parts/tooltip.mjs 「마우스로 연 툴팁도 Esc로 닫힘」)
+    // D5 찾은 것 25 — 툴팁은 Esc를 문서에서 먼저 가로챈다. 메뉴(패널도 같은 react-aria Popover)가 열린 채 마우스로 띄운 툴팁이
+    // 있으면 Esc를 한 번 더 눌러야 하는지 검사한다: 열린 패널 밖은 누르기 · 올림이 닿지 않아(react-aria 패널의 바깥 막기) 툴팁이 뜰 수 없고
+    // Esc 한 번에 메뉴가 닫힌다. 패널 안의 툴팁은 다이얼로그 안의 툴팁과 같은 패턴(tests/parts/tooltip.mjs 「마우스로 연 툴팁도 Esc로 닫힘」)
     "D5-25 메뉴가 열린 채 — 바깥 툴팁 버튼에 마우스가 닿지 않음 · Esc 한 번에 메뉴 닫힘 · 닫힌 뒤에는 툴팁이 뜸":
       async (t) => {
         await begin(t)
         await t.page.setViewportSize({ width: 1280, height: 900 })
         await t.open()
         const tipped = t.page.getByRole("button", { name: "메뉴 접기" })
-        // 메뉴를 열기 전에 잰다 — 헤더의 버튼라 메뉴가 열려도 옮기지 않는다
+        // 메뉴를 열기 전에 측정한다 — 헤더의 버튼라 메뉴가 열려도 옮기지 않는다
         const r = await tipped.boundingBox()
         await hydrated(t, '[data-slot="theme-menu"]')
         await t.$('[data-slot="theme-menu"]').focus()
@@ -404,7 +404,7 @@ export default {
         t.eq(await reach([x, y]), false, "열린 메뉴 밖 — 툴팁 버튼에 닿지 않음")
         await t.page.mouse.move(x, y)
         await t.page.keyboard.press("Escape")
-        // Esc 한 번에 닫힘(툴팁이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「툴팁 없음」은 재지 않는다 —
+        // Esc 한 번에 닫힘(툴팁이 Esc를 가로채면 여기서 멈춘다). 닫힌 직후 「툴팁 없음」은 검사하지 않는다 —
         // 멈춘 마우스 아래 요소가 바뀌면 브라우저가 올림을 다시 보내 기다림(200) 뒤 툴팁이 뜨는 것이 맞는 동작(부하 10번 중 1번 잼)
         await t.page.locator('[role="menu"]').waitFor({ state: "detached" })
         // 대조 — 메뉴가 닫히면 같은 버튼에 툴팁이 뜬다(이 버튼이 툴팁을 가짐)
@@ -421,7 +421,7 @@ export default {
         const off = await ctx.browser().newContext({ javaScriptEnabled: false })
         const page = await off.newPage()
         try {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await page.goto(`${t.base}/screens/admin/orders`)
           await page.locator('input[name="q"]').fill("OR-3002")
           await page.keyboard.press("Enter")

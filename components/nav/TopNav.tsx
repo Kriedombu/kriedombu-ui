@@ -4,11 +4,11 @@
 // 아이콘 링크까지만 주고 로고 · 메뉴 목록 · 계정 메뉴의 항목은 앱이 넣는다
 // - StickyHeader: 64 넘게 내리면 얇아지고 8 안으로 올라와야 되돌아온다(같은 값이면 떨림). 높이 · 옆 여백 200ms, 동작 줄이기면 바로.
 //   아래 1px separator 선은 내리기 전에도 늘(W2 판정 3-3)
-//   잰 높이를 --kui-header-h(114)에 적고, 안에 포커스가 있는 동안 <html data-focus-in-header>(108).
+//   측정한 높이를 --kui-header-h(114)에 적고, 안에 포커스가 있는 동안 <html data-focus-in-header>(108).
 //   얇아진 만큼(--kui-gut) 아래 바깥 여백을 같은 모션으로 더해 문서 흐름 안의 높이는 그대로 — 아래 내용이 밀리지 않아 브라우저 스크롤 고정이
 //   scrollY를 고치지 않는다(D8 후속 · nav.css 80)
-// - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 버튼 + 왼쪽 드로어(58). 너비는 셸을 감싼 칸(Shell)으로 잰다
-//   지금 위치는 굵은 글 + 아래 2px(가로) · 바탕 nav-active + 글 accent-soft-foreground + 시작 쪽 2px accent 밴드 + 굵은 글(드로어 — 81 사이드바와 같은 꼴 · D10 ①). 굵어져도 너비는 그대로(굵은 글을 같은 칸에 숨겨 너비를 잡음)
+// - NavLinks · NavDrawer: wideFrom(768 · 1024)부터 가로 메뉴, 그 아래는 메뉴 버튼 + 왼쪽 드로어(58). 너비는 셸을 감싼 컨테이너(Shell)로 측정한다
+//   지금 위치는 굵은 글 + 아래 2px(가로) · 바탕 nav-active + 글 accent-soft-foreground + 시작 쪽 2px accent 밴드 + 굵은 글(드로어 — 81 사이드바와 같은 형태 · D10 ①). 굵어져도 너비는 그대로(굵은 글을 같은 셀에 숨겨 너비를 잡음)
 // - HeaderIconLink: 아이콘 + 겹친 수(70 CountBadge.Anchor) — 이름은 「장바구니 4개」. isWideOnly면 1024 아래에서 접힌다
 // 원본: 웹 components/site/sticky-header.tsx:17-72 · site/site-nav.tsx:29-54 · 88-142 · 146-246 · presets/d-b3/shell.tsx:84-110 · 112-210 ·
 //       app/globals.css:275-296 · 데모 데모.jsx:78 · 179 · 옵션.jsx:35 · 복원-B.jsx:36-72 · 245-248 · 컴포넌트.css:52 · 173 · 276-296 · 450-451
@@ -30,7 +30,7 @@ import { Drawer } from "../overlay/Drawer.tsx"
 import { CountBadgeAnchor } from "../status/CountBadge.tsx"
 import { useCurrent } from "./current.ts"
 
-/** 셸을 감싸는 칸 — 셸 바(80 · 81)가 이 너비로 가로 메뉴 · 드로어를 고른다(05 60·70-2 · 3) */
+/** 셸을 감싸는 컨테이너 — 셸 바(80 · 81)가 이 너비로 가로 메뉴 · 드로어를 고른다(05 60·70-2 · 3) */
 export function Shell({
   children,
   ...rest
@@ -103,7 +103,7 @@ type NavListProps = DomProps & {
   label?: string
 }
 
-/** 굵어져도 너비가 그대로 — 굵은 글을 같은 칸에 숨겨 너비를 잡는다(content: attr(data-t) — 두 번 읽히지 않음) */
+/** 굵어져도 너비가 그대로 — 굵은 글을 같은 셀에 숨겨 너비를 잡는다(content: attr(data-t) — 두 번 읽히지 않음) */
 const Bold = ({ text }: { text: string }) => (
   <span className="kui-nav-label" data-t={text}>
     {text}
@@ -155,9 +155,9 @@ export function NavLinks({
 }
 
 export type NavDrawerProps = NavListProps & {
-  /** 드로어 머리 */
+  /** 드로어 헤더 */
   title: string
-  /** 메뉴 아래 묶음 — 줄 꼴은 NavDrawer.Row(모드 한 줄은 ThemeToggle variant="row") */
+  /** 메뉴 아래 그룹 — 항목 형태는 NavDrawer.Row(모드 한 줄은 ThemeToggle variant="row") */
   children?: ReactNode
   isOpen?: boolean
   defaultOpen?: boolean
@@ -238,7 +238,7 @@ export type NavDrawerRowProps = DomProps & {
   children: string
 }
 
-/** 드로어 아래 묶음의 한 줄 — 메뉴 줄과 같은 꼴(높이 --row-h + 4 · 아래 구분선 · 사이 0). NavDrawer.Row와 같다(서버 컴포넌트에서는 이 이름으로 — D6) */
+/** 드로어 아래 그룹의 한 항목 — 메뉴 항목과 같은 형태(높이 --row-h + 4 · 아래 구분선 · 사이 0). NavDrawer.Row와 같다(서버 컴포넌트에서는 이 이름으로) */
 export function NavDrawerRow({
   href,
   icon,

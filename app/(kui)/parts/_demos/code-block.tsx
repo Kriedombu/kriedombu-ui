@@ -36,7 +36,7 @@ export default function CodeBlockDemo() {
           {`overrides:\n  "@adobe/react-spectrum": "3.47.5"`}
         </CodeBlock>
       </Section>
-      <Section id="long" title="긴 줄 — 칸 안에서 끊음">
+      <Section id="long" title="긴 줄 — 영역 안에서 끊음">
         <CodeBlock lang="text" data-testid="long">
           {`${EN60}${EN60}\n${KO60}`}
         </CodeBlock>

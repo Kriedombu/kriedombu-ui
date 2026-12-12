@@ -1,4 +1,4 @@
-// kriedombu-ui/eslint — 앱이 켜는 컴포지션 린트(액션플랜 D10 ② · 결정 121). ESLint 9 flat config
+// kriedombu-ui/eslint — 앱이 켜는 컴포지션 린트. ESLint 9 flat config
 //   import { kuiLint } from "kriedombu-ui/eslint"
 //   const config = [...앱 설정, ...kuiLint]
 //   export default config  (이름 붙여 내보냄 — 익명이면 eslint-config-next import/no-anonymous-default-export 경고)
@@ -8,7 +8,7 @@ import type { ESLint, Linter } from "eslint"
 
 import { RULES } from "./rules.ts"
 
-/** 컴포지션 규칙 묶음(플러그인 이름 kui — 규칙은 kui/no-heroui-import …) */
+/** 컴포지션 규칙 세트(플러그인 이름 kui — 규칙은 kui/no-heroui-import …) */
 export const kuiPlugin: ESLint.Plugin = {
   meta: { name: "kriedombu-ui" },
   rules: { ...RULES },

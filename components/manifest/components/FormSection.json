@@ -4,8 +4,8 @@
   "path": "dist/input/FormFrame.d.ts",
   "import": "import { FormSection } from \"kriedombu-ui\"",
   "summary": "저장하는 폼 하나의 템플릿 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
-  "avoid": "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
-  "description": "폼의 묶음 — 칸 사이 간격과 필수 표시 방식",
+  "avoid": "다이얼로그 안의 필드 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
+  "description": "폼의 그룹 — 필드 사이 간격과 필수 표시 방식",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",
@@ -76,7 +76,7 @@
     {
       "id": "form-section--2",
       "name": "데모 앱 /parts/form-frame",
-      "snippet": "import { Field, FormFrame, FormSection } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"묶음이 둘인 폼\" requiredMark=\"optional\">\n  <FormSection title=\"담당자\" description=\"연락을 받는 분입니다.\">\n    <Field label=\"이름\" isRequired />\n    <Field label=\"부서\" isOptional />\n  </FormSection>\n  <FormSection title=\"별표로 바꾼 묶음\" requiredMark=\"asterisk\">\n    <Field label=\"이름\" isRequired />\n  </FormSection>\n</FormFrame>"
+      "snippet": "import { Field, FormFrame, FormSection } from \"kriedombu-ui\"\n\n<FormFrame aria-label=\"그룹이 둘인 폼\" requiredMark=\"optional\">\n  <FormSection title=\"담당자\" description=\"연락을 받는 분입니다.\">\n    <Field label=\"이름\" isRequired />\n    <Field label=\"부서\" isOptional />\n  </FormSection>\n  <FormSection title=\"별표로 바꾼 그룹\" requiredMark=\"asterisk\">\n    <Field label=\"이름\" isRequired />\n  </FormSection>\n</FormFrame>"
     },
     {
       "id": "form-section--3",

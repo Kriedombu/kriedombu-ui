@@ -111,7 +111,7 @@ export default function FocusRingDemo() {
             앱 utilities가 이김
           </button>
           <a href="#sec-far" style={LINK} data-testid="anchor">
-            아래 구역으로
+            아래 섹션으로
           </a>
         </div>
       </Section>
@@ -126,11 +126,11 @@ export default function FocusRingDemo() {
           ))}
         </div>
         <h3 id="sec-far" tabIndex={-1} data-testid="sec-far">
-          아래 구역
+          아래 섹션
         </h3>
         <div style={{ height: 900 }} aria-hidden="true" />
         <div style={{ maxWidth: 320 }}>
-          <Field label="끝의 칸" data-testid="last-field" />
+          <Field label="끝의 필드" data-testid="last-field" />
         </div>
       </Section>
       <Bar />

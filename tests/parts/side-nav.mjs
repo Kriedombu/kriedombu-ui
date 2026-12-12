@@ -1,4 +1,4 @@
-// 81 SideNav 뼈대 — 명세 60의 테스트 줄 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
+// 81 SideNav 뼈대 — 명세 60의 테스트 · UC-81 · 05 60-4 · 60·70-2 · 3 · 9
 import { axe } from "../axe.mjs"
 import { WAIT_MS, headerH } from "../lib.mjs"
 
@@ -6,7 +6,7 @@ const tab = (t, shift = "") =>
   t.page.keyboard.press(`${shift}${t.engine === "webkit" ? "Alt+Tab" : "Tab"}`)
 const side = '[data-testid="side"]'
 const toggle = (t) => t.page.locator('[data-testid="rail"]')
-// 접힘 하위 판(W2 판정 11) — 묶음 버튼과 그 판
+// 접힘 하위 패널(W2 판정 11) — 그룹 버튼과 그 패널
 const flyBtn = (t, name) =>
   t.page
     .locator(side)
@@ -15,7 +15,7 @@ const flyBtn = (t, name) =>
 const flyOf = (t, name) =>
   flyBtn(t, name).locator("xpath=following-sibling::*[1]")
 const expanded = (t, name) => flyBtn(t, name).getAttribute("aria-expanded")
-/** 열림 · 닫힘이 그림 템플릿 둘 동안 그대로일 때의 값(판은 모션이 없다 — React가 그린 뒤를 읽는다) */
+/** 열림 · 닫힘이 그림 템플릿 둘 동안 그대로일 때의 값(패널은 모션이 없다 — React가 그린 뒤를 읽는다) */
 const openState = async (t, name) => {
   await t.frames(2)
   return [
@@ -184,7 +184,7 @@ export default {
       },
     "접힌 항목 — 훑으면 툴팁이 바로(0.1초 안) · 앞 툴팁은 바로 사라짐 · 이름은 숨은 글 한 번(묶음이 아닌 링크 — 묶음은 하위 판)":
       async (t) => {
-        // 「바로」를 실제 시간(누름 포함 0.6초)으로 재면 부하에서 올림 동작이 늘어 넘는다 — 쥔 시계로 앱 시간 0.1초 안(지연 200을 거치지 않음)
+        // 「바로」를 실제 시간(클릭 포함 0.6초)으로 측정하면 부하에서 올림 동작이 늘어 넘는다 — 쥔 시계로 앱 시간 0.1초 안(지연 200을 거치지 않음)
         await t.openHeld({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
         await items.nth(0).hover()
@@ -242,7 +242,7 @@ export default {
       async (t) => {
         await t.open({ rail: "1" })
         const items = t.page.locator(`${side} .kui-side-item`)
-        // 거래처 → 통계(묶음이 아닌 링크 — 묶음 버튼은 하위 판을 연다)
+        // 거래처 → 통계(그룹이 아닌 링크 — 그룹 버튼은 하위 패널을 연다)
         await items.nth(3).focus()
         await tab(t)
         await t.page.waitForSelector('[role="tooltip"]')
@@ -362,7 +362,7 @@ export default {
         await t.page.locator('[data-testid="trigger"] button').click()
         const dlg = t.page.getByRole("dialog", { name: "메뉴" })
         await dlg.waitFor()
-        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 자리(x = 0 ±1)를 잰다
+        // 왼쪽에서 들어오는 동안에도 「x ≤ 1」은 맞다 — 다 들어온 뒤의 위치(x = 0 ±1)를 측정한다
         const box = await t.box(dlg)
         t.near(box.width, 288, 1, "288")
         t.near(box.x, 0, 1, "왼쪽")
@@ -373,7 +373,7 @@ export default {
     "제어됨 — 눌러도 접히지 않고 onRailChange(true) 한 번": async (t) => {
       await t.open()
       await t.page.locator('[data-testid="rail-c"]').click()
-      // 알림이 그려진 뒤(접는 렌더가 있었다면 같은 때) 접기 모션(0.2초)이 있었다면 끝난 뒤의 너비 — 첫머리는 아직 256이라 바로 재면 맞아 버린다
+      // 알림이 그려진 뒤(접는 렌더가 있었다면 같은 때) 접기 모션(0.2초)이 있었다면 끝난 뒤의 너비 — 첫머리는 아직 256이라 바로 측정하면 맞아 버린다
       await t.page
         .waitForFunction(
           () =>
@@ -387,7 +387,7 @@ export default {
       await t.frames(2)
       t.eq((await t.box('[data-testid="side-c"]')).w, 256, "그대로")
     },
-    "메뉴 60개 · 긴 이름 — 판 안에서 스크롤 · 아래 자리가 남음 · 넘침 0":
+    "메뉴 60개 · 긴 이름 — 판 안에서 스크롤 · 아래 슬롯이 남음 · 넘침 0":
       async (t) => {
         await t.open()
         const sc = await t
@@ -399,7 +399,7 @@ export default {
         t.eq(sc, [true, "auto"], "스크롤")
         const foot = await t.rect('[data-testid="side-many"] .kui-side-foot')
         const box = await t.rect('[data-testid="side-many"]')
-        t.ok(foot.bottom <= box.bottom + 0.5 && foot.h > 0, "아래 자리")
+        t.ok(foot.bottom <= box.bottom + 0.5 && foot.h > 0, "아래 슬롯")
         await t.page.setViewportSize({ width: 320, height: 800 })
         await t.open()
         t.eq(await t.overflow(), 0, "넘침")
@@ -443,7 +443,7 @@ export default {
         t.eq(name.slice(1), ["14px", "20px", "600"], "이름 14/20 600")
         t.near(name[0].left - logo.right, 12, 0.5, "고리↔글 12")
       },
-    "W2 판정 11 — 접힘: 로고는 고리만 · 이름은 숨은 글 · 아래 자리는 얼굴 32만(이름 · 역할 숨은 글) · 지금 위치 묶음 바탕 nav-active":
+    "W2 판정 11 — 접힘: 로고는 고리만 · 이름은 숨은 글 · 아래 슬롯은 얼굴 32만(이름 · 역할 숨은 글) · 지금 위치 묶음 바탕 nav-active":
       async (t) => {
         await t.open({ rail: "1" })
         const m = await t.$(side).evaluate((s) => {
@@ -582,7 +582,7 @@ export default {
           0,
           "묶음은 이름 툴팁 없음(판 머리가 대신)"
         )
-        // 떠나면 닫힘(쪽 본문으로)
+        // 떠나면 닫힘(페이지 본문으로)
         await t.page.mouse.move(
           ...(await mid(t.page.getByText("본문입니다.", { exact: true })))
         )
@@ -601,7 +601,7 @@ export default {
         await t.page.clock.pauseAt(new Date("2026-11-30T01:00:00Z"))
         await t.page.mouse.move(...(await mid(flyBtn(t, "주문"))))
         t.eq(await openState(t, "주문"), ["true", true], "주문 열림")
-        // 주문 아이콘 → 상품 아이콘을 지나 → 주문 판의 끝 링크(GitLab 함정 — 아래 아이콘을 비스듬히 지나는 길)
+        // 주문 아이콘 → 상품 아이콘을 지나 → 주문 패널의 끝 링크(GitLab 함정 — 아래 아이콘을 비스듬히 지나는 길)
         const via = await mid(flyBtn(t, "상품"))
         const to = await mid(flyOf(t, "주문").getByRole("link").last())
         await t.page.mouse.move(...via, { steps: 4 })
@@ -616,7 +616,7 @@ export default {
         await t.tick(100)
         t.eq(await openState(t, "상품"), ["true", true], "250에 상품")
         t.eq(await openState(t, "주문"), ["false", false], "주문 닫힘")
-        // 아이콘 · 판을 떠나면 300 뒤 닫힘 — 그 앞에는 열린 채(사이 8을 건너는 동안)
+        // 아이콘 · 패널을 떠나면 300 뒤 닫힘 — 그 앞에는 열린 채(사이 8을 건너는 동안)
         await t.page.mouse.move(
           ...(await mid(t.page.getByText("본문입니다.", { exact: true })))
         )
@@ -664,7 +664,7 @@ export default {
         await t.page.keyboard.press("Escape")
         await t.page.keyboard.press("ArrowUp")
         t.eq(await focusedText(t), "주문 등록", "↑ → 끝 링크")
-        // 끝 링크에서 Tab — 다음 묶음 버튼으로, 이전 버전은 닫힘
+        // 끝 링크에서 Tab — 다음 그룹 버튼으로, 앞 패널은 닫힘
         await tab(t)
         t.eq(
           await openState(t, "주문"),

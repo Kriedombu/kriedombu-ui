@@ -1,4 +1,4 @@
-// 86 Num · EmptyValue — 명세 60의 테스트 줄 · UC-86
+// 86 Num · EmptyValue — 명세 60의 테스트 케이스 · UC-86
 import { axe } from "../axe.mjs"
 
 export default {

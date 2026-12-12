@@ -1,4 +1,4 @@
-// 시드 색 하나에서 팔레트 한 벌(라이트 · 다크)을 만든다.
+// 시드 색 하나에서 팔레트 한 세트(라이트 · 다크)을 만든다.
 // 스케일: Radix Colors 3.0.0에서 시드에 가장 가까운 두 스케일을 섞고 색상을 시드에 맞춘다(Radix 「사용자 팔레트」 만드는 법을 따라 씀 — 원문 코드는 이번에 다시 열지 않음).
 // v=1: 규칙 그대로 · v=2: 15종에서 어색했던 것을 막는 규칙을 더함(R1-R6)
 import { Hct, argbFromHex, hexFromArgb } from "@material/material-color-utilities"
@@ -72,10 +72,10 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
     const warm = dark && sH > 35 && sH < 115 // R7 어두운 노랑 · 갈색은 올리브로 보인다 — 다크에서 따뜻한 색상의 기운을 줄임
     const c = warm ? .005 : Math.min(.014, sC); if (warm) notes.push("R7 다크 바탕의 기운을 줄임(올리브로 탁해지는 색상)")
     page = dark ? hex(.187, c * .85, sH) : hex(.982, Math.min(.009, sC * .5), sH); card = dark ? hex(.235, c, sH) : WHITE
-    if (!warm) for (let i = 0; i < 8; i++) { const [l, k] = lch(N[i]); N[i] = hex(l, Math.max(k, dark ? c : lch(page)[1] * .6), sH) } // R9 표 헤더 · 사진 자리 · 선도 판과 같은 기운
+    if (!warm) for (let i = 0; i < 8; i++) { const [l, k] = lch(N[i]); N[i] = hex(l, Math.max(k, dark ? c : lch(page)[1] * .6), sH) } // R9 표 헤더 · 이미지 영역 · 선도 패널과 같은 기운
     if (warm) for (let i = 0; i < 9; i++) { const [l, k] = lch(N[i]); N[i] = hex(l, Math.min(k, .006), sH) }
   }
-  if (gray) { page = A[v === 2 ? 0 : 1] } // 무채는 한 단계 아래에서 시작해야 판과 갈린다
+  if (gray) { page = A[v === 2 ? 0 : 1] } // 무채는 한 단계 아래에서 시작해야 패널과 갈린다
   set("background", page); set("page", page); set("bandbg", dark ? card : page); set("surface", card); set("overlay", dark ? N[2] : WHITE)
   let sec = N[2]; if (v === 2 && dE(sec, page) < 1.5) sec = N[3]
   for (const k of ["surface-secondary", "band", "panel"]) set(k, sec)
@@ -84,11 +84,11 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   set("border", N[5]); set("chrome-line", N[5]); set("control-line", dark ? N[6] : N[5]); set("separator", N[4])
   set("field-background", dark && v === 1 ? N[1] : card); set("field-border", until(N[8], [card, page], 3.05, dark)); set("control-bg", card)
   if (v === 2 && dark) set("control-line", until(R["control-line"], [card, page], 2.2, true)) // R13 다크 outline 버튼의 선(판정 C)
-  // 상태 색(8A 무채) — v2 R3: 놓이는 바탕(쪽 · 판) 모두와 2 이상 갈릴 때까지 한 단계씩
+  // 상태 색(8A 무채) — v2 R3: 놓이는 바탕(페이지 · 패널) 모두와 2 이상 갈릴 때까지 한 단계씩
   const gr = v === 2 && tint && !gray ? N.map((x) => { const [l, c] = lch(x); return hex(l, Math.max(c, dark ? lch(card)[1] : lch(page)[1] * .6), sH) }) : RX.gray[mode], // 8A 무채(기본) · tint = 물든 회색
      pick = (from, grounds, min) => { for (let i = from; i < 9; i++) if (grounds.every((g) => dE(gr[i], g) >= min)) return gr[i]; return gr[8] }
   set("press", v === 1 ? gr[1 + (dark ? 1 : 0)] : pick(dark ? 2 : 1, [page], 1.2)); set("sel", v === 1 ? gr[2 + (dark ? 1 : 0)] : pick(dark ? 3 : 2, [page, card], 2)); set("hover", v === 1 ? (dark ? N[3] : N[2]) : pick(dark ? 3 : 2, [page, card, sec], 2))
-  set("rowh", v === 1 ? R.press : pick(dark ? 2 : 1, [card], 1.2)) // 판 위에서 올린 줄
+  set("rowh", v === 1 ? R.press : pick(dark ? 2 : 1, [card], 1.2)) // 패널 위에서 올린 행
   set("press-border", gr[dark ? 4 : 4]); set("sel-border", gr[10]); set("lite", gr[5])
   // 글
   set("muted", until(N[10], [page, card, sec, R.sel], 4.6, dark)); set("field-placeholder", R.muted); set("nav-icon", R.muted)
@@ -108,8 +108,8 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   const [fL, fC, fH] = lch(fill), up = mode1 === "짙은 글자" || dark
   const hv = hex(fL + ((up && mode1 !== "짙은 글자") || (gray && soft12) ? .05 : -.05), fC, fH)
   set("action", fill); set("action-foreground", on); set("action-hover", cr(hv, on) >= 4.5 ? hv : hex(fL + (cr(WHITE, on) > cr("#000000", on) ? .05 : -.05), fC, fH))
-  // 강조 글 · 옅은 칸
-  const calm = (x) => { if (v === 1 || basis === "raw") return x; const [l, c, h] = lch(x); return hex(l, Math.min(c, dark ? .045 : .035), h) } // R10 옅은 칸의 채도를 대런 시맨틱 색의 칸(라이트 0.02-0.03 · 다크 0.03-0.05)에 맞춤
+  // 강조 글 · 보조 서피스
+  const calm = (x) => { if (v === 1 || basis === "raw") return x; const [l, c, h] = lch(x); return hex(l, Math.min(c, dark ? .045 : .035), h) } // R10 보조 서피스의 채도를 대런 시맨틱 색의 칸(라이트 0.02-0.03 · 다크 0.03-0.05)에 맞춤
   let soft = calm(A[2]), ik = gray ? inkPt : (() => { const [l, c, h] = lch(A[10]); if (v === 2 && dark && c > .12) { notes.push("R8 다크 강조 글의 채도를 0.12로 낮춤(형광빛)"); return hex(l, .12, h) } return A[10] })(), ink = until(ik, [page, card, R.sel, soft], 4.6, dark)
   if (gray) soft = N[3]
   set("link", ink); set("accent", dark ? ink : mode1 === "짙은 글자" ? ink : fill); set("accent-foreground", dark ? page : WHITE); set("accent-hover", dark ? (gray && soft12 ? N[11] : A[11]) : hex(lch(R.accent)[0] - .05, lch(R.accent)[1], sH)); set("focus", until(R.accent, [page, card], 3.05, dark))
@@ -126,7 +126,7 @@ export function make(seed, mode, v = 2, tint = false, basis = "raw", inkStep = 1
   let isoft = soft, ifg = ink, clash = ["success", "warning", "danger"].map((k) => [k, Math.min(dE(ink, S[k][3])), dE(ink, S[k][3], "d")]).filter((x) => x[1] < 10 || x[2] < 5)
   if (v === 2 && (clash.length || gray)) { isoft = calm(RX.blue[mode][2]); const bl = RX.blue[mode][10], [bh, bc, bt] = hct(bl); ifg = until(basis === "raw" ? bl : ht(bh, Math.min(bc, dark ? 40 : 52), bt), [isoft, card, page], 4.6, dark); notes.push(gray ? "R6 잉크 색은 진행 · 안내를 파랑으로" : `R6 강조가 ${clash.map((x) => ({ success: "성공", warning: "주의", danger: "위험" }[x[0]])).join(" · ")}에 가까워 진행 · 안내를 파랑으로`) }
   set("info-soft", isoft); set("info-fg", ifg)
-  // 재기
+  // 측정
   const K = { success: "성공", warning: "주의", danger: "위험" }, P = []
   if (!pt && !gray && dE(fill, seed) > 11 && !dark) P.push(["색이 달라짐", `버튼이 시드와 ${dE(fill, seed).toFixed(0)} 다름(흰 글자를 맞추느라 어두워짐)`])
   if (!pt && dark && !gray && dE(hex(fL, fC, fH), seed) > 34) P.push(["색이 달라짐", `다크 버튼이 시드와 ${dE(fill, seed).toFixed(0)} 다름`])

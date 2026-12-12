@@ -1,4 +1,4 @@
-// 36 Filter(FilterBar · FilterPick · FilterPanel · FilterDrawer) — 명세 10의 36 테스트 줄 · 키보드 표 · UC-36 · 05 10-24-29 · 30-7 예외 · 70-7
+// 36 Filter(FilterBar · FilterPick · FilterPanel · FilterDrawer) — 명세 10의 36 테스트 케이스 · 키보드 표 · UC-36 · 05 10-24-29 · 30-7 예외 · 70-7
 import { openAxe } from "../open-axe.mjs"
 import { NEW_TAB_TIMEOUT, WAIT_MS } from "../lib.mjs"
 import { focusIs, hydrated, settle } from "../overlay-lib.mjs"
@@ -11,7 +11,7 @@ const DENS = [
 const pick = (id) => `[data-testid="${id}"]`
 const value = (id) => `${pick(id)} .kui-filter-pick-value`
 const log = (t, id) => t.$(`@${id}-log`).textContent()
-/** 열린 판(role=dialog) — 한 번에 하나 */
+/** 열린 패널(role=dialog) — 한 번에 하나 */
 const PANEL = '[data-slot="filter-pick-panel"] [role="dialog"]'
 const DLG = '[role="dialog"].kui-sheet'
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
@@ -152,7 +152,7 @@ export default [
           await closed(t)
           t.eq(await log(t, "p-set"), "취소", "End → Enter")
           await focusIs(t, "p-set", "Enter 뒤 버튼")
-          // 판 안 Tab — 목록 → 해제 줄 → Enter로 해제
+          // 패널 안 Tab — 목록 → 해제 항목 → Enter로 해제
           await t.page.keyboard.press("Enter")
           await t.page.locator(PANEL).waitFor()
           await settle(t)
@@ -197,7 +197,7 @@ export default [
             /option "배송 중" \[selected\]/.test(
               await t.page.locator(PANEL).ariaSnapshot()
             ),
-            "고른 줄"
+            "고른 행"
           )
           await t.page.keyboard.press("Escape")
           await closed(t)
@@ -217,7 +217,7 @@ export default [
           await hydrated(t, pick("bar-st"))
           await t.page.evaluate(() => window.scrollTo(0, 20))
           await t.wait(100)
-          // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 잰다
+          // 버튼에 포커스를 줄 때 브라우저가 헤더 밑의 버튼을 보이게 당긴다 — 그 뒤부터 측정한다
           await t.$(pick("bar-st")).focus()
           // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)
           await t.still(":focus", { frames: 3 })
@@ -226,7 +226,7 @@ export default [
           t.ok(sy > 0, "내려온 자리")
           const y = (await t.rect("@bar-list")).y
           const hist = await t.page.evaluate(() => history.length)
-          // 판이 나타나는 동안 곧바로 누른다 — 커지는 모션이 있으면 react-aria가 줄을 맞추려고 쪽을 내린다
+          // 패널이 나타나는 동안 곧바로 누른다 — 커지는 모션이 있으면 react-aria가 항목을 맞추려고 페이지를 내린다
           await t.$(pick("bar-st")).click()
           await option(t, "배송 중").click()
           await t.page.waitForURL(/st=/)
@@ -293,14 +293,14 @@ export default [
             "400",
             "다른 줄 400"
           )
-          // 체크 줄(여럿 · 주소)
+          // 체크 항목(여럿 · 주소)
           const eco = t.page.locator(P).getByRole("link", { name: "친환경" })
           await eco.click()
           await t.page.waitForURL(/tags=eco/)
           await t.page.waitForFunction(
             (s) =>
               [...document.querySelectorAll(`${s} a[aria-current="true"]`)]
-                // 보이는 글만 — 체크 줄 끝의 감춘 상태 말(결정 174 B5)은 빼고
+                // 보이는 글만 — 체크 항목 끝의 숨긴 상태 말(결정 174 B5)은 빼고
                 .map(
                   (a) => a.querySelector(".kui-filter-line-text")?.textContent
                 )
@@ -332,14 +332,14 @@ export default [
           t.eq(await t.page.evaluate(() => window.__same), 1, "같은 문서")
           t.ok(/heading "분류" \[level=3\]/.test(await t.aria(P)), "묶음 제목")
           t.eq(
-            await t.page.locator(P).getByText("빈 묶음").count(),
+            await t.page.locator(P).getByText("빈 그룹").count(),
             0,
-            "빈 묶음은 그리지 않음"
+            "빈 그룹은 그리지 않음"
           )
         },
       "UC-36-06 자바스크립트 꺼짐 — 왼쪽 패널 링크 이동 · 필터 버튼과 드로어 버튼은 하이드레이션 전 비활성(05 30-7 예외)":
         noJs(async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/filter`, { waitUntil: "load" })
           for (const id of ["bar-st", "p-none", "dr", "chip-pick"])
             t.eq(
@@ -369,7 +369,7 @@ export default [
       "UC-36-06 새 탭(플랫폼 키) — 원래 탭은 그대로": async (t) => {
         await t.open()
         await hydrated(t, '[data-testid="panel"] a')
-        // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 재지 않음) — 부하의 파이어폭스는 탭이 생기는 데 2-20초 · 다 받는 데 11-25초가 걸렸다(잼)
+        // 새 탭이 생기고 그 주소로 가기 시작할 때까지(다 받기는 검사하지 않음) — 부하의 파이어폭스는 탭이 생기는 데 2-20초 · 다 받는 데 11-25초가 걸렸다(측정)
         const wait = t.page
           .context()
           .waitForEvent("page", { timeout: NEW_TAB_TIMEOUT })
@@ -658,7 +658,7 @@ export default [
               m.search >= 223.5 && m.search <= 320.5,
               `${w} 검색 ${m.search}`
             )
-            // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+            // 조각 높이 — 검색 필드가 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
             t.ok(
               Math.max(...m.hs) - Math.min(...m.hs) < 1,
               `${w} 조각 높이 같음 ${m.hs}`
@@ -818,7 +818,7 @@ export default [
         },
       "링크 꼴 드로어 — 안의 링크는 드로어를 닫지 않음(즉시 적용) · 초기화는 주소 · 「실행 취소」는 앞 주소 · 기록을 더하지 않음":
         async (t) => {
-          // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+          // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
           await t.page.goto(`${t.base}/icon.svg`)
           // 하이드레이션 전 읽기: history.length만 — 붙기가 바꾸지 않는다(다음 드로어 열기는 hydrated 뒤)
           await t.page.goto(`${t.base}/parts/filter?cat=box&stock=1`, {
@@ -912,7 +912,7 @@ export default [
         await t.page.keyboard.press("Tab")
         t.eq(await t.css(pick("p-none"), "outline-width"), "2px", "버튼 고리")
         t.eq(await t.css(pick("p-none"), "outline-offset"), "2px", "띄움 2")
-        // 포커스 · 올림이 건 스크롤이 멈춘 뒤의 상자(그림 템플릿 셋 같음) — 바로 읽으면 웹킷이 다음 템플릿에 굴리기 전 자리를 읽는다(부하 2026-12-02 y 856 ≠ 466)
+        // 포커스 · 올림이 건 스크롤이 멈춘 뒤의 상자(그림 템플릿 셋 같음) — 바로 읽으면 웹킷이 다음 템플릿에 굴리기 전 위치를 읽는다(부하 2026-12-02 y 856 ≠ 466)
         const r = await t.box(pick("p-none"), { frames: 3 })
         await t.$(pick("p-none")).hover()
         await t.wait(200)

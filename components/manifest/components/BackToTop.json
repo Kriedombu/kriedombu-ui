@@ -4,7 +4,7 @@
   "path": "dist/button/BackToTop.d.ts",
   "import": "import { BackToTop } from \"kriedombu-ui\"",
   "summary": "긴 목록이 있는 화면에서 맨 위로 — 화면 템플릿에 한 번",
-  "avoid": "페이지 안의 특정 자리로 가면 AnchorNav",
+  "avoid": "페이지 안의 특정 위치로 가면 AnchorNav",
   "description": "",
   "jsDocTags": {},
   "layer": "원자",

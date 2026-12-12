@@ -1,6 +1,6 @@
-// 8 PrintButton — 명세 10의 테스트 줄 · UC-8
+// 8 PrintButton — 명세 10의 테스트 · UC-8
 const shown = (t, id) => t.$(id).isVisible()
-// 실물 컴포넌트 안쪽 — 39 DataTable의 넘김 칸(96) · 고정 열 · 94 Columns의 그리드
+// 실물 컴포넌트 안쪽 — 39 DataTable의 스크롤 컨테이너(96) · 고정 열 · 94 Columns의 그리드
 const SCROLL = '[data-testid="p-table"] [data-slot="scroll-shadow"]'
 const PIN = '[data-testid="p-table"] td[data-pinned]:not(.kui-table-menu)'
 const COLS = '[data-testid="p-columns"] .kui-columns'

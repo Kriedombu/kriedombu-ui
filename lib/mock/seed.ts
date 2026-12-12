@@ -13,7 +13,7 @@ import type {
 } from "@/lib/screens/types"
 
 const pad = (n: number, w = 2) => String(n).padStart(w, "0")
-// 날짜 · 시각은 값(ISO)만 — 보이는 글은 화면이 패키지 dateText · dateTimeText로 만든다(결정 161 ④ — 손 셈 날짜 글 no-hand-date)
+// 날짜 · 시각은 값(ISO)만 — 보이는 글은 화면이 패키지 dateText · dateTimeText로 만든다(결정 161 ④ — 직접 계산 날짜 글 no-hand-date)
 const dayIso = (d: number) => `2026-11-${pad(Math.max(1, Math.min(30, d)))}`
 
 const BASE = [

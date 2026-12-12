@@ -44,7 +44,7 @@ export default function AnchorNavDemo() {
           <h2 id={p.id} data-testid={`h-${p.id}`}>
             {p.label}
           </h2>
-          <p>{p.label} 구역의 내용입니다.</p>
+          <p>{p.label} 섹션의 내용입니다.</p>
           <Button variant="outline" data-testid={`btn-${p.id}`}>
             {p.label} 수정
           </Button>

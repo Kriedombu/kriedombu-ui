@@ -71,7 +71,7 @@ export default function MeterDemo() {
           <Meter data-testid="sample-68" label="이번 달 한도" value={68} />
         </div>
       </Section>
-      <Section id="hidden" title="이름 감춤">
+      <Section id="hidden" title="이름 숨김">
         <div style={{ maxWidth: 360 }}>
           <Meter
             data-testid="hidden"

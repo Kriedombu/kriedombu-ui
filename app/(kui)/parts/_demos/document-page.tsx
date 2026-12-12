@@ -19,7 +19,7 @@ function Panes() {
       </article>
       <section aria-labelledby="dp-talk" style={{ padding: 16 }}>
         <h2 id="dp-talk">대화</h2>
-        <p>댓글 · 점수 자리</p>
+        <p>댓글 · 점수 영역</p>
       </section>
     </SplitPane>
   )

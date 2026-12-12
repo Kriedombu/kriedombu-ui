@@ -1,6 +1,6 @@
-// 스크린 리더가 컴포넌트 쪽(캔버스 보기)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
+// 스크린 리더가 컴포넌트 페이지(캔버스 보기)마다 읽은 말을 원문 그대로 남긴다 — 대본(기대)을 짐작하지 않고 쓰기 위한 재료(D17)
 // 화면 배치(useScreenLayout)는 끔 — SR_LAYOUT=1이면 NVDA 사용자 기본값인 켬으로(결과 폴더를 SR_OUT으로 따로 준다 · 붙어 읽힌 곳은 tests/sr/glue.mjs가 끔 기록과 견줌)
-// 쪽 목록은 컴포넌트 목록 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<스크린 리더>)/<slug>.json
+// 페이지 목록은 컴포넌트 목록 전부(scripts/lib/paths.mjs parts() — PARTS=slug,…로 좁힘) · 결과는 SR_OUT(기본 .sr-out/<스크린 리더>)/<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
@@ -58,7 +58,7 @@ for (const p of parts())
           end,
           // 10번을 넘어 되풀이한 말 — 그 자리에서 그쳤다(고칠 것 후보)
           repeated,
-          // 한 걸음이 40초를 넘어 그친 자리 — { step, after: 앞 말 }(고칠 것 후보)
+          // 한 걸음이 40초를 넘어 그친 위치 — { step, after: 앞 말 }(고칠 것 후보)
           stalled,
           steps: said.length,
           ms: Date.now() - started,

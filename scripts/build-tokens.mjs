@@ -73,7 +73,7 @@ const json = {
   radius: {},
   fixed: {},
   space: Object.fromEntries(SPACE.map((v, i) => [`space-${i + 1}`, dim(v)])),
-  // 디스플레이 스케일 — 밀도와 상관없는 고정 값(Radix 7 · 8 · 9). 쓰는 곳은 패키지의 히어로 자리 · 배너 표지 글 · PageHead size="display"뿐
+  // 디스플레이 스케일 — 밀도와 상관없는 고정 값(Radix 7 · 8 · 9). 쓰는 곳은 패키지의 히어로 영역 · 배너 eyebrow · PageHead size="display"뿐
   display: Object.fromEntries(
     Object.entries(DISPLAY).flatMap(([n, v]) => [
       [`display-${n}`, dim(v[0])],

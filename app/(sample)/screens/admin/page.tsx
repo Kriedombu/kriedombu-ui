@@ -1,6 +1,6 @@
-// 화면7 대시보드(명세 70 화면7 · 판정 9A) — 83 → 할 일 머리(83 SectionHead + 남은 수) → 52 StatTiles(한 판을 선으로 나눔) →
-// 매출 판(48 + 매출r) → 두 열(97 차트 판 + 할 일 42 판, 부모 800부터 1fr + 320). 할 일이 0이면 타일 위에 성공 줄(role=status)
-// 상태: 로딩은 타일 판 높이의 뼈대 · 오류는 판 안(차트만 실패 — 거절 상태) · 화면 전체 오류는 68 + 다시 시도
+// 화면7 대시보드(명세 70 화면7 · 판정 9A) — 83 → 할 일 헤더(83 SectionHead + 남은 수) → 52 StatTiles(한 패널을 선으로 나눔) →
+// 매출 패널(48 + 매출r) → 두 열(97 차트 패널 + 할 일 42 패널, 부모 800부터 1fr + 320). 할 일이 0이면 타일 위에 성공 줄(role=status)
+// 상태: 로딩은 타일 패널 높이의 스켈레톤 · 오류는 패널 안(차트만 실패 — 거절 상태) · 화면 전체 오류는 68 + 다시 시도
 import type { Metadata } from "next"
 import {
   Alert,
@@ -31,7 +31,7 @@ export const metadata: Metadata = { title: c.title }
 
 type Sale = Dashboard["sales"]["today"]
 
-/** 매출r — 판(48) 안에 큰 값 + 44 lined(05 40-11). 구역 id는 고정 이름 */
+/** 매출r — 패널(48) 안에 큰 값 + 44 lined(05 40-11). 섹션 id는 고정 이름 */
 function SaleBlock({
   id,
   title,

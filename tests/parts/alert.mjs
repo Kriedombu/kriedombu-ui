@@ -1,4 +1,4 @@
-// 65 Alert · AlertActions · AlertList · AlertRejects — 명세 50의 테스트 줄 · UC-65 · UC-라-02 · UC-마
+// 65 Alert · AlertActions · AlertList · AlertRejects — 명세 50의 테스트 케이스 · UC-65 · UC-라-02 · UC-마
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -12,7 +12,7 @@ const names = (t, id) =>
   t.page
     .locator(`[data-testid="${id}"] [data-slot="alert-reject"]`)
     .evaluateAll((a) => a.map((x) => x.dataset.id))
-/** id 묶음의 i번째 줄 버튼 */
+/** id 그룹의 i번째 항목 버튼 */
 const btn = (t, id, i) =>
   t.page
     .locator(`[data-testid="${id}"] [data-slot="alert-reject"] button`)
@@ -253,8 +253,8 @@ export default [
         ]) {
           const b = t.$(`[data-testid="${id}"] [data-slot="alert-remove-all"]`)
           t.eq(await b.innerText(), `담지 못한 품목 ${n}개 제거`, `${n}`)
-          // 마우스 두 번 — 둘째 누름은 사라진 자리의 아래 것을 누른다. 포커스는 키로 본다
-          // 시계무관: 첫 누름에 알림째 곧바로 사라져(타이머 없음) 둘째 누름은 그 아래에 닿거나 같은 버튼면 0.5초 막음 — 수는 사이와 무관
+          // 마우스 두 번 — 두 번째 클릭은 사라진 위치의 아래 것을 누른다. 포커스는 키로 본다
+          // 시계무관: 첫 클릭에 얼럿째 곧바로 사라져(타이머 없음) 두 번째 클릭은 그 아래에 닿거나 같은 버튼면 0.5초 막음 — 수는 사이와 무관
           if (n === 100) {
             await b.focus()
             await t.page.keyboard.press("Enter")
@@ -274,8 +274,8 @@ export default [
         )
       },
       "빠르게 두 번 눌러도 누른 줄만 — 밀려 올라온 줄은 그대로": async (t) => {
-        // 0.5초 막음은 performance.now로 잰다(Alert.tsx AGAIN_MS) — 쥔 시계로. 실제 시간이면 부하에서 두 누름 사이가 0.5초를 넘어
-        // 밀려 올라온 줄까지 지웠다(DOUBLE_GAP=600 옛 꼴 「cb0,pb1 ≠ cb0」). 「뒤에는 됨」은 시계를 0.6초 옮긴 뒤
+        // 0.5초 막음은 performance.now로 측정한다(Alert.tsx AGAIN_MS) — 쥔 시계로. 실제 시간이면 부하에서 두 클릭 사이가 0.5초를 넘어
+        // 밀려 올라온 항목까지 지웠다(DOUBLE_GAP=600 옛 패턴 「cb0,pb1 ≠ cb0」). 「뒤에는 됨」은 시계를 0.6초 옮긴 뒤
         await t.openHeld()
         await t.dbl(btn(t, "rej", 0))
         t.eq(await t.$("@rej-log").textContent(), "cb0", "한 줄만")

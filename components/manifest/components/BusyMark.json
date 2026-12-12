@@ -35,7 +35,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "보일 때만 렌더 — 자리는 지킴"
+      "description": "보일 때만 렌더 — 영역은 지킴"
     }
   },
   "passthrough": [

@@ -1,4 +1,4 @@
-// 59 BottomSheet — 명세 50의 테스트 줄 · UC-59
+// 59 BottomSheet — 명세 50의 테스트 케이스 · UC-59
 import { openAxe } from "../open-axe.mjs"
 import {
   count,
@@ -13,7 +13,7 @@ import {
 } from "../overlay-lib.mjs"
 
 const S = "bottom-sheet"
-/** 창(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 판에 있다 */
+/** 다이얼로그(role=dialog) — 이 컴포넌트의 이름(data-slot)은 안쪽 패널에 있다 */
 const DLG = '[data-slot="drawer-dialog"]'
 const X = '[data-slot="dialog-close"]'
 const HANDLE = '[data-slot="drawer-handle"]'

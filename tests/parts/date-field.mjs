@@ -1,4 +1,4 @@
-// 17 DateField — 명세 17의 테스트 줄과 유즈케이스 UC-17 · 05 20-15 ~ 18
+// 17 DateField — 명세 17의 테스트 케이스와 유즈케이스 UC-17 · 05 20-15 ~ 18
 
 import {
   DENSITIES,
@@ -17,7 +17,7 @@ import { settle } from "../overlay-lib.mjs"
 
 const segs = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-segment`)
-/** 칸에 보이는 글 */
+/** 필드에 보이는 글 */
 const shown = (t, id) =>
   t.page
     .locator(`[data-testid="${id}"] .kui-date-input`)
@@ -38,13 +38,13 @@ const err = (t, id) =>
 const trigger = (t, id) =>
   t.page.locator(`[data-testid="${id}"] .kui-date-trigger`)
 const panel = (t) => t.page.locator(".kui-date-popover")
-/** 판이 닫히는 모션까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 모션에서 닫히는 판이 남아 다음 판과 겹친다 */
+/** 패널이 닫히는 모션까지 끝나 문서에서 빠질 때까지 — 닫은 뒤 고정 시간(0.3-0.4초)을 쉬면 부하 · 느린 모션에서 닫히는 패널이 남아 다음 패널과 겹친다 */
 const closed = (t) =>
   panel(t).first().waitFor({ state: "detached", timeout: WAIT_MS })
 const open = async (t, id) => {
   await trigger(t, id).click()
   await panel(t).waitFor()
-  // 들어오는 모션이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
+  // 들어오는 모션이 끝나고 패널이 제자리에 멈출 때까지(시각을 세지 않는다)
   await settle(t)
   await t.still(".kui-date-popover")
 }
@@ -59,7 +59,7 @@ const focusInfo = (t) =>
     text: document.activeElement?.textContent,
     label: document.activeElement?.getAttribute("aria-label") ?? "",
   }))
-/** 쪽 안의 중복 id */
+/** 페이지 안의 중복 id */
 const dupes = (t, root = "main") =>
   t.page.evaluate((r) => {
     const n = new Map()
@@ -68,7 +68,7 @@ const dupes = (t, root = "main") =>
     return [...n].filter(([, c]) => c > 1).map(([id]) => id)
   }, root)
 
-/** 데모 「날짜 글」 절이 낼 글(판정 G9-1 … G9-8 · G19-1 … 4 · 기준 날 2026-12-07) */
+/** 데모 「날짜 글」 섹션이 낼 글(판정 G9-1 … G9-8 · G19-1 … 4 · 기준 날 2026-12-07) */
 const G9_TEXTS = [
   "2026.10.12",
   "10월 12일",
@@ -78,7 +78,7 @@ const G9_TEXTS = [
   "12월 29일 - 2027년 1월 4일",
   "2026.12.07",
   "2026.12.07 오전 9:05",
-  // 짧은 꼴(결정 162 G19-1 · 3 · 4)
+  // 짧은 형식(결정 162 G19-1 · 3 · 4)
   "10.12",
   "2025.12.29",
   "11.16 - 11.22",
@@ -593,7 +593,7 @@ export default {
         await t.page.mouse.click(b.x + 12, b.y + 12)
         await closed(t)
         t.eq(await panel(t).count(), 0, "두 번째 누름에 닫힘")
-        // 시계무관: 「많아야 하나」만 잰다 — 두 누름 사이가 어떻든 판은 0이나 1
+        // 시계무관: 「많아야 하나」만 검사한다 — 두 클릭 사이가 어떻든 패널은 0이나 1
         await t.dbl(trigger(t, "cal"), { force: true })
         await t.wait(400)
         t.ok((await panel(t).count()) <= 1, "많아야 하나")
@@ -604,12 +604,12 @@ export default {
         t.eq(await shown(t, "cal"), "2026.11.11", "값")
       },
     "UC-17-12 · 결정 188 펼침 버튼 더블클릭 — 판은 열린 채 하나": async (t) => {
-      // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 둘째 누름은 판 바깥 막에 떨어져 삼켜진다
+      // 쥔 시계 — 두 클릭 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 두 번째 클릭은 패널 바깥 막에 떨어져 삼켜진다
       await t.openHeld()
       await hydratedPage(t.page)
       await t.dbl(trigger(t, "cal"))
       await panel(t).waitFor()
-      // 닫히는 판도 모션이 끝날 때까지 문서에 있다 — 들고 나는 모션이 다 끝난 뒤 센다
+      // 닫히는 패널도 모션이 끝날 때까지 문서에 있다 — 들고 나는 모션이 다 끝난 뒤 센다
       await settle(t)
       t.eq(await panel(t).count(), 1, "열린 채 하나")
     },

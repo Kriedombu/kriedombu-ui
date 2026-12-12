@@ -1,6 +1,6 @@
-// 83 제목 · 구역 머리(명세 60의 83 · 05 60·70-1) — 화면의 h1 줄과 판 · 구역의 h2 · h3 줄. 글은 모두 앱이 넣는다
-// 부모 480 이하에서 액션 자리가 한 줄 같은 너비 칸이 되어 꽉 찬다. 인쇄에서 상위 링크 · 액션 자리는 빠진다
-// 상위 링크(parentLink)는 제목의 앞 액션이 아니라 따로 선 이동 — 제목 위 자기 줄 · 글 링크 꼴(화살표 잉크가 제목 시작선).
+// 83 제목 · 섹션 헤더(명세 60의 83 · 05 60·70-1) — 화면의 h1 줄과 패널 · 섹션의 h2 · h3 줄. 글은 모두 앱이 넣는다
+// 부모 480 이하에서 액션 슬롯이 한 줄 같은 너비 칸이 되어 꽉 찬다. 인쇄에서 상위 링크 · 액션 슬롯은 빠진다
+// 상위 링크(parentLink)는 제목의 앞 액션이 아니라 따로 선 이동 — 제목 위 자기 줄 · 글 링크 스타일(화살표 잉크가 제목 시작선).
 //   제목은 상위 링크가 있든 없든 내용 시작선에서 시작한다(결정 147 · Primer PageHeader ParentLink · GOV.UK back link · Polaris s-page breadcrumb-actions)
 // 원본: 어드민 kit/page-head.tsx:15-63 · products/_components/product-form.tsx:229-254 · orders/_components/order-detail.tsx:160-218,
 //       웹 components/home/home-sections.tsx:27-52 · 데모 복원-D.jsx:227 · 데모.jsx:182 · 컴포넌트.css:424-425
@@ -11,14 +11,14 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type TitleLevel = 1 | 2 | 3 | 4 | 5 | 6
 
-/** 제목 크기 — page(밀도의 --kui-t) · display(디스플레이 스케일 — 결정 161 G5: kui 칸 1024 아래 28/36 · 위 35/40 · 밀도와 상관없음) */
+/** 제목 크기 — page(밀도의 --kui-t) · display(디스플레이 스케일 — 결정 161 G5: kui 컨테이너 1024 아래 28/36 · 위 35/40 · 밀도와 상관없음) */
 export type PageHeadSize = "page" | "display"
 
 export type PageHeadProps = DomProps & {
   title: string
   /** 제목 요소(크기는 size가 정함) */
   level?: TitleLevel
-  /** 제목 크기 — 기본 page(--kui-t). display는 큰 절 제목 · 목록 가운데 제목(Radix 7 → 8 · 굵기 700) — 디스플레이 스케일은 이 값 · 히어로 자리 · 배너 표지 글로만 쓴다 */
+  /** 제목 크기 — 기본 page(--kui-t). display는 큰 섹션 제목 · 목록 가운데 제목(Radix 7 → 8 · 굵기 700) — 디스플레이 스케일은 이 값 · 히어로 영역 · 배너 eyebrow로만 쓴다 */
   size?: PageHeadSize
   /** 제목 위 작은 글 */
   overline?: ReactNode
@@ -30,9 +30,9 @@ export type PageHeadProps = DomProps & {
   description?: ReactNode
   /** 번호와 날짜(숫자 너비 고정) */
   meta?: ReactNode
-  /** 상위 화면 링크 — 제목 위 자기 줄(9 BackButton 글 링크 꼴). label은 상위 화면 이름 */
+  /** 상위 화면 링크 — 제목 위 자기 줄(9 BackButton 글 링크 스타일). label은 상위 화면 이름 */
   parentLink?: { href: string; label: string }
-  /** @deprecated parentLink로 — 같은 자리에 그린다. v0.5에서 제거한다 */
+  /** @deprecated parentLink로 — 같은 위치에 그린다. v0.5에서 제거한다 */
   back?: { href: string; label?: string }
   /** 오른쪽 버튼 */
   actions?: ReactNode

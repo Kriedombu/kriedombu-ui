@@ -1,4 +1,4 @@
-// 3A 목록 옆 상세 패널 — 명세 70 3A(테스트: 줄 60개 · 긴 제목 · 바뀐 값이 있는 채 줄 바꿈 · 강제 색상 모드에서 지금 줄이 보임) · UC-3A-01-14 · 05 60·70-29
+// 3A 목록 옆 상세 패널 — 명세 70 3A(테스트: 행 60개 · 긴 제목 · 바뀐 값이 있는 채 행 바꿈 · 강제 색상 모드에서 지금 행이 보임) · UC-3A-01-14 · 05 60·70-29
 import {
   addressCheck,
   atParent,
@@ -53,7 +53,7 @@ export default {
         await off.addCookies(await t.page.context().cookies())
         const page = await off.newPage()
         try {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await page.goto(`${t.base}/screens/admin/applications?id=ap-002`)
           t.eq(
             await page
@@ -79,7 +79,7 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, ROW("ap-003"))
-        // 키로 줄을 바꾼다(웹킷은 링크를 눌러도 포커스를 주지 않는다)
+        // 키로 행을 바꾼다(웹킷은 링크를 눌러도 포커스를 주지 않는다)
         await t.page.locator('tr[data-row-id="ap-001"]').focus()
         await t.page.keyboard.press("ArrowDown")
         await t.page.keyboard.press("ArrowDown")
@@ -213,7 +213,7 @@ export default {
         await begin(t)
         await t.open()
         await hydrated(t, ROW("ap-007"))
-        // 39 그리드 — Tab은 줄에 서고 ↓로 옮긴 뒤 Enter가 그 줄의 링크(05 39)
+        // 39 그리드 — Tab은 행에 서고 ↓로 옮긴 뒤 Enter가 그 행의 링크(05 39)
         await t.page.locator('tr[data-row-id="ap-001"]').focus()
         for (let i = 0; i < 6; i++) await t.page.keyboard.press("ArrowDown")
         await t.page.keyboard.press("Enter")

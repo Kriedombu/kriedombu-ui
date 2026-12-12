@@ -1,9 +1,9 @@
 "use client"
 
-// 1B · 2A 템플릿의 본문 — 문서 칸 바탕 surface-secondary · 패널 surface. 막대는 94(키 · 끌기 · 대신하는 버튼 셋)
-// 너비는 앱이 기억한다(쿠키 kui-ratio — 새로고침해도 첫 렌더부터 그 너비). 댓글 · 점수는 한 시도 한 키 · 거절은 글 쓰는 줄 위 알림 · 적던 글은 61
-// 막대 위쪽 가운데의 대신하는 버튼 셋(94)이 두 칸의 제목을 가리지 않게 넓은 꼴에서 칸 위에 그만큼 띄운다
-// 2A: 부모 768 아래에서 위아래로 이어지기만 한다 — 아래 고정 이동 버튼 그룹은 없다(W2 판정 3-1 · 2026-11-30). 구역은 제목(h2)으로 읽힌다
+// 1B · 2A 템플릿의 본문 — 문서 영역 바탕 surface-secondary · 패널 surface. 막대는 94(키 · 끌기 · 대신하는 버튼 셋)
+// 너비는 앱이 기억한다(쿠키 kui-ratio — 새로고침해도 첫 렌더부터 그 너비). 댓글 · 점수는 한 시도 한 키 · 거절은 글 쓰는 줄 위 얼럿 · 적던 글은 61
+// 막대 위쪽 가운데의 대신하는 버튼 셋(94)이 두 영역의 제목을 가리지 않게 넓은 형태에서 영역 위에 그만큼 띄운다
+// 2A: 부모 768 아래에서 위아래로 이어지기만 한다 — 아래 고정 이동 버튼 그룹은 없다(W2 판정 3-1 · 2026-11-30). 섹션은 제목(h2)으로 읽힌다
 import { useRef } from "react"
 import { useRouter } from "next/navigation"
 import {
@@ -28,7 +28,7 @@ import { AutoSubmit } from "../../../../_sample/auto-submit"
 import { post, toSave } from "../../../../_sample/client-api"
 
 const c = screenCopy.review
-/** 이탈 확인(61)이 보는 칸 — 처음 값과 다르면 바뀜 */
+/** 이탈 확인(61)이 보는 필드 — 처음 값과 다르면 바뀜 */
 const WRITE_FIELDS = ["text"]
 const SCORE_FIELDS = ["value", "note"]
 const H2 = "m-0 text-(length:--kui-s) leading-(--kui-s-lh) font-semibold"
@@ -213,7 +213,7 @@ export function ReviewFrame({
   const n = Number(review.id)
   const forced = Boolean(review.outcome)
   return (
-    // 문서 템플릿 DocumentPage(D10 ④) — 전체 높이 템플릿은 넓은 꼴(부모 768부터)에만 · 좁은 꼴(2A)은 화면 하나가 스크롤 · phone은 폰 너비 한 열
+    // 문서 템플릿 DocumentPage(D10 ④) — 전체 높이 템플릿은 넓은 형태(부모 768부터)에만 · 좁은 형태(2A)은 화면 하나가 스크롤 · phone은 폰 너비 한 열
     <DocumentPage
       data-testid="frame"
       width={phone ? "phone" : "full"}

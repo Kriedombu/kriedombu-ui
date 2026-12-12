@@ -15,7 +15,7 @@ export type ButtonLinkProps = DomProps &
   > & {
     href: string
     variant?: Exclude<ButtonProps["variant"], "text">
-    /** false면 이동 뒤 자리 그대로 */
+    /** false면 이동 뒤 위치 그대로 */
     scroll?: boolean
     target?: "_blank"
     /** 새 탭일 때 화면 읽기에만 */

@@ -1,4 +1,4 @@
-// 82 Footer 뼈대 — 명세 60의 테스트 줄 · UC-82
+// 82 Footer 뼈대 — 명세 60의 테스트 케이스 · UC-82
 import { axe } from "../axe.mjs"
 
 const tab = (t, shift = "") =>
@@ -72,7 +72,7 @@ export default {
           "하단 메뉴",
           "이름"
         )
-        // 셸 자리(body 바로 아래)에 옮겨 contentinfo가 되는지 잰다
+        // 셸 위치(body 바로 아래)에 옮겨 contentinfo가 되는지 검사한다
         const role = await t.page.evaluate(() => {
           const f = document.querySelector('[data-testid="footer"]')
           document.body.append(f)

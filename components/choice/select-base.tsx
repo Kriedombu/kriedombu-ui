@@ -1,6 +1,6 @@
 "use client"
 
-// 선택 칸의 공통 — 하나(31)와 여럿(33)이 함께 쓴다. 원본 대런 어드민 form-fields.tsx SelectInput · 웹 list-filters.tsx FilterSelect
+// 선택 필드의 공통 — 하나(31)와 여럿(33)이 함께 쓴다. 원본 대런 어드민 form-fields.tsx SelectInput · 웹 list-filters.tsx FilterSelect
 import { ListBox, Select as HeroSelect } from "@heroui/react"
 import { Check } from "lucide-react"
 import { useContext, useRef, useState, type ReactNode } from "react"
@@ -26,7 +26,7 @@ export type SelectOption = {
   isDisabled?: boolean
 }
 
-/** 「정하지 않음」 줄의 열쇠 — 폼에는 빈 글로 나간다 */
+/** 「정하지 않음」 항목의 열쇠 — 폼에는 빈 글로 나간다 */
 export const EMPTY_KEY = ""
 
 type Props = {
@@ -37,7 +37,7 @@ type Props = {
   emptyOption?: string
   keys: Key | readonly Key[] | null
   onKeys: (keys: Key | readonly Key[] | null) => void
-  /** 칸에 보일 글 — 비면 자리글 */
+  /** 필드에 보일 글 — 비면 자리 표시자 */
   text: string
   placeholder?: string
   width?: "fit" | FieldWidth
@@ -156,7 +156,7 @@ function EmptyText({ children }: { children?: ReactNode }) {
   return <p className="kui-list-none">{children ?? copy.select.empty}</p>
 }
 
-/** 목록 한 줄 — 선택한 줄은 오른쪽 체크만 */
+/** 목록 한 항목 — 선택한 항목은 오른쪽 체크만 */
 export function OptionLine({
   value,
   text,
@@ -181,7 +181,7 @@ export function OptionLine({
   )
 }
 
-/** Tab은 판을 닫고 다음 칸으로 — react-aria는 판 안에 포커스를 가둔다(05 10-20) */
+/** Tab은 패널을 닫고 다음 필드로 — react-aria는 패널 안에 포커스를 가둔다(05 10-20) */
 function TabOut({
   trigger,
   children,

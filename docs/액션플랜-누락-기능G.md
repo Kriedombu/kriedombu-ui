@@ -9,26 +9,26 @@
 
 ## 해석
 
-- 판정한 모양을 패키지에 넣는다(컴포넌트 · 템플릿 · 토큰 · 계약 · 사용법 · 매니페스트 · 테스트). 원칙 1에 따라 잎이 덮던 자리를 시스템이 정한다
-- 결함 셋과 린트 구멍은 판정 없이 고친다. 새 검사는 위반 주입 → 빨강 → 원복 → 초록
-- 판정 쪽 `/gap/*`은 구현이 들어가면 제거한다(`app/gap/gap.css` 머리 주석 「판정 뒤 템플릿에 넣으며 제거한다」)
+- 판정한 모양을 패키지에 넣는다(컴포넌트 · 템플릿 · 토큰 · 계약 · 사용법 · 매니페스트 · 테스트). 원칙 1에 따라 잎이 오버라이드하던 자리를 시스템이 정한다
+- 결함 셋과 린트 구멍은 판정 없이 고친다. 새 검사는 위반 주입 → 실패 → 원복 → 통과
+- 판정 페이지 `/gap/*`은 구현이 들어가면 제거한다(`app/gap/gap.css` 머리 주석 「판정 뒤 템플릿에 넣으며 제거한다」)
 - G13은 결정 155로 풀렸다. 이번에 하지 않는다
 
 ## 산출물
 
 | 무엇                                                                                                                                                                                  | 어디                                                                                                           | 형태                                            |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| ① 기초: G5 표시 타이포그래피 스케일 · G14 아래 막대 높이 · G12 구역 다크 + 결함 2(다크 안 `Scope mode="light"`)                                                                                   | `components/styles/tokens.css` · `base.css` · `components/theme/` · `tokens.json`                              | 토큰 · CSS · `themeToCss` 루트 선택자           |
-| ② 컴포넌트 세부: G9 `dateText` 꼴 + 결함 1(시각 든 ISO가 빈 글) · G8 `StatTiles` 글 값 · G10 `CardGrid photoRatio` · G11 `ReloadButton` · `CommandResult reload` · G6 `Banner` block 자료 | `components/` 해당 컴포넌트 · `components/copy/ko.ts`                                                              | 컴포넌트 · 형                                       |
-| ③ 템플릿: G3 액션 · 머리 · G4 `OverviewPage.hero` · `header.band` · G7 `DetailPage asideSticky`(half 포함) · G1 `SiteFrame` 자리 · G2 `AdminFrame` 사용자 메뉴 · 접힘 · `current`         | `components/templates/` · `components/styles/templates.css`                                                    | 템플릿 · 슬롯 형                                    |
-| ④ 린트 구멍: 날 `<h1>` · `clamp()` · `style.fontSize` · 임의 값 그리드 · 직접 만든 sticky · 직접 만든 날짜 셈 · 날 `<a>` 링크 꼴 · 직접 만든 카드 그리드 · `Panel` 제목 값 · 한 화면 사진 비율 하나            | `components/lint/` · `components/testing/`                                                                     | 쓰는 앱 린트 규칙 · 렌더 검사                   |
+| ① 기초: G5 표시 타이포그래피 스케일 · G14 하단 바 높이 · G12 섹션 다크 + 결함 2(다크 안 `Scope mode="light"`)                                                                                   | `components/styles/tokens.css` · `base.css` · `components/theme/` · `tokens.json`                              | 토큰 · CSS · `themeToCss` 루트 선택자           |
+| ② 컴포넌트 세부: G9 `dateText` 형식 + 결함 1(시각 든 ISO가 빈 글) · G8 `StatTiles` 글 값 · G10 `CardGrid photoRatio` · G11 `ReloadButton` · `CommandResult reload` · G6 `Banner` block 데이터 | `components/` 해당 컴포넌트 · `components/copy/ko.ts`                                                              | 컴포넌트 · 형                                       |
+| ③ 템플릿: G3 액션 · 헤더 · G4 `OverviewPage.hero` · `header.band` · G7 `DetailPage asideSticky`(half 포함) · G1 `SiteFrame` 슬롯 · G2 `AdminFrame` 사용자 메뉴 · 접힘 · `current`         | `components/templates/` · `components/styles/templates.css`                                                    | 템플릿 · 슬롯 형                                    |
+| ④ 린트 구멍: 네이티브 `<h1>` · `clamp()` · `style.fontSize` · 임의 값 그리드 · 직접 만든 sticky · 직접 만든 날짜 포맷 · 네이티브 `<a>` 링크 스타일 · 직접 만든 카드 그리드 · `Panel` 제목 값 · 한 화면 사진 비율 하나            | `components/lint/` · `components/testing/`                                                                     | 쓰는 앱 린트 규칙 · 렌더 검사                   |
 | ⑤ 문서 · 지식                                                                                                                                                                         | `contract/openapi.yaml` · `app/(kui)/parts/_usage/` · `components/manifest/` · 예제 페이지 · README · `/guide` | 계약 · 사용법 · 매니페스트(게이트가 대조)      |
-| ⑥ 테스트                                                                                                                                                                                | `tests/` 컴포넌트 테스트 · 위반 주입                                                                                 | 상태마다 · 새 검사마다 빨강 확인                |
-| ⑦ 컴포넌트 쪽 그림                                                                                                                                                                        | 바뀐 컴포넌트 쪽 `/parts/<slug>` 조각                                                                              | 차이 그림 → 사용자 승인 → `pnpm visual:approve` |
-| ⑧ 판                                                                                                                                                                                  | changeset(minor) → `pnpm release --push`                                                                       | 0.5.0 태그(release 줄기)                        |
+| ⑥ 테스트                                                                                                                                                                                | `tests/` 컴포넌트 테스트 · 위반 주입                                                                                 | 상태마다 · 새 검사마다 실패 확인                |
+| ⑦ 컴포넌트 페이지 그림                                                                                                                                                                        | 바뀐 컴포넌트 페이지 `/parts/<slug>` 조각                                                                              | 차이 그림 → 사용자 승인 → `pnpm visual:approve` |
+| ⑧ 버전                                                                                                                                                                                  | changeset(minor) → `pnpm release --push`                                                                       | 0.5.0 태그(release 줄기)                        |
 | ⑨ 두 잎 억제 제거                                                                                                                                                                     | 웹 · 어드민 보일러플레이트                                                                                     | 전달문(웹은 맥 세션 · 어드민은 스팀덱 세션)     |
 
-이번에 나오지 않는 것: 잎 코드 고침(⑨는 잎 세션 몫 — 이 레포는 전달문만) · G13 · 액션플랜 D11-D19의 다른 일.
+이번에 나오지 않는 것: 잎 코드 고침(⑨는 잎 세션 담당 — 이 레포는 전달문만) · G13 · 액션플랜 D11-D19의 다른 일.
 
 ## 순서 · 멈춤
 
@@ -38,18 +38,18 @@
 | 1   | ① 기초(뒤 단계가 G5 · G14 값을 씀)                                                                                                                 | `gate:fast` 0 · 커밋                                   | —                               |
 | 2   | ② 컴포넌트 세부 다섯 — 서로 파일이 갈려 에이전트가 worktree마다 하나씩 만들고, 합치기는 하나씩(계약 · 매니페스트 · 문구 파일 겹침은 합칠 때 다시 만듦) | 컴포넌트마다 `gate:fast` 0 · 커밋                          | —                               |
 | 3   | ③ 템플릿 다섯(G3 → G4 → G7 → G1 → G2 — 같은 `templates.css` · `types.ts`를 써서 차례로)                                                                | 템플릿마다 `gate:fast` 0 · 커밋                            | —                               |
-| 4   | ④ 린트 구멍(원인 꼴 「배치 · 글 컴포넌트 대신 손으로」로 묶어 한 번에)                                                                                 | 규칙마다 주입 빨강 → 원복 초록                         | —                               |
+| 4   | ④ 린트 구멍(원인 패턴 「배치 · 글 컴포넌트 대신 직접」로 묶어 한 번에)                                                                                 | 규칙마다 주입 실패 → 원복 통과                         | —                               |
 | 5   | `/gap/*` 제거 · 판정 페이지 레지스트리 정리                                                                                                              | `check:residue` 0                                      | —                               |
-| 6   | 게이트 한 바퀴 — 맥 몫(정적 · 빌드 · chromium · 스크린샷 비교) + 스팀덱 몫(firefox · webkit — 결정 126 · 133)                                          | 단계마다 원시 종료 코드 0(`docs/게이트-기록.md`)       | 스팀덱 몫은 전달문              |
-| 7   | ⑦ 바뀐 컴포넌트 쪽 그림                                                                                                                                | 차이 그림 목록                                         | **사용자 그림 승인**            |
-| 8   | ⑧ 판 0.5.0                                                                                                                                         | CHANGELOG · 태그                                       | **판 · 태그 승인**              |
+| 6   | 게이트 전체 실행 1회 — 맥 담당(정적 · 빌드 · chromium · 스크린샷 비교) + 스팀덱 담당(firefox · webkit — 결정 126 · 133)                                          | 단계마다 원시 종료 코드 0(`docs/게이트-기록.md`)       | 스팀덱 담당은 전달문              |
+| 7   | ⑦ 바뀐 컴포넌트 페이지 그림                                                                                                                                | 차이 그림 목록                                         | **사용자 그림 승인**            |
+| 8   | ⑧ 버전 0.5.0                                                                                                                                         | CHANGELOG · 태그                                       | **버전 · 태그 승인**              |
 | 9   | ⑨ 두 잎 전달문                                                                                                                                     | 잎 억제 목록(웹 15 · 어드민 6)이 줄어든 수 · 잎 gate 0 | 잎 세션의 그림 판정 · 태그 승인 |
 
 ## 기계 나눔(스팀덱)
 
-- 고치기 · 커밋 · 스크린샷 비교는 맥(결정 126). 스팀덱은 6의 리눅스 브라우저 몫만 — 맥이 push한 커밋을 받아 잰다. 2-5는 정적 검사 · 맥 chromium만이라 나누지 않는다
+- 고치기 · 커밋 · 스크린샷 비교는 맥(결정 126). 스팀덱은 6의 리눅스 브라우저 샤드만 — 맥이 push한 커밋을 받아 검사한다. 2-5는 정적 검사 · 맥 chromium만이라 나누지 않는다
 - 기준 이미지(sha256)는 맥 바이트라 스팀덱으로 옮기지 않는다
 
-## 시간(추정 — 재지 않음)
+## 시간(추정 — 측정하지 않음)
 
-1 반나절 · 2 하루 · 3 하루-하루 반 · 4 반나절 · 5-6 맥 게이트 약 3시간(스팀덱 몫 동시) · 7-9는 승인 대기에 따라.
+1 반나절 · 2 하루 · 3 하루-하루 반 · 4 반나절 · 5-6 맥 게이트 약 3시간(스팀덱 담당 동시) · 7-9는 승인 대기에 따라.

@@ -1,6 +1,6 @@
 "use client"
 
-// 글 칸의 템플릿 — 13 Field · 14 TextArea · 15 AmountInput · 24 PasswordField가 함께 쓴다(명세 20의 0절). 밖으로 내보내지 않는다
+// 텍스트 필드의 템플릿 — 13 Field · 14 TextArea · 15 AmountInput · 24 PasswordField가 함께 쓴다(명세 20의 0절). 밖으로 내보내지 않는다
 import { TextField } from "@heroui/react"
 import {
   useEffect,
@@ -31,7 +31,7 @@ import type { useFieldText } from "./use-field-text.ts"
 
 export type TextEl = HTMLInputElement | HTMLTextAreaElement
 
-/** 포커스 사건 — 형식 검사는 칸을 떠날 때(0-5) */
+/** 포커스 사건 — 형식 검사는 필드를 떠날 때(0-5) */
 export type FieldEvents = {
   onBlur?: () => void
   onFocus?: () => void
@@ -61,9 +61,9 @@ export type FieldShellProps = DomProps &
     suffixId?: string
     /** 보이는 입력에 폼 이름을 주지 않는다(숨은 입력이 대신) */
     hidesName?: boolean
-    /** 칸 — 안의 입력은 HeroUI 컨텍스트를 받는다 */
+    /** 필드 — 안의 입력은 HeroUI 컨텍스트를 받는다 */
     children: ReactNode
-    /** 칸 뒤에 그릴 것(숨은 입력) */
+    /** 필드 뒤에 그릴 것(숨은 입력) */
     after?: ReactNode
   }
 
@@ -139,7 +139,7 @@ export function FieldShell({
 
   useEffect(() => {
     if (!autoFocus) return
-    // 창이 열리며 바로 포커스를 주면 react-aria가 렌더 중 flushSync를 부른다(대런 form-fields.tsx:195-201)
+    // 다이얼로그가 열리며 바로 포커스를 주면 react-aria가 렌더 중 flushSync를 호출한다(대런 form-fields.tsx:195-201)
     const raf = requestAnimationFrame(() => controlRef.current?.focus())
     return () => cancelAnimationFrame(raf)
   }, [autoFocus, controlRef])
@@ -234,7 +234,7 @@ export function FieldShell({
   )
 }
 
-/** 늘 있는 읽는 자리 */
+/** 늘 있는 라이브 리전 */
 export function FieldLive({ children }: { children: string }) {
   return (
     <span className="kui-sr-only" aria-live="polite" data-field-live="">

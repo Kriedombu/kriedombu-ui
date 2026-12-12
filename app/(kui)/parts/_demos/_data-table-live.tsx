@@ -87,7 +87,7 @@ function baseColumns(
   ]
 }
 
-/** 주소로 정렬하는 표 — 링크 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 지금 줄 */
+/** 주소로 정렬하는 표 — 링크 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 현재 행 */
 export function LiveTable() {
   const sp = useSearchParams()
   const sort: TableSort = {
@@ -196,7 +196,7 @@ export function LiveTable() {
         isOpen={pay !== null}
         onOpenChange={(v) => {
           if (v) return
-          // 거절되었으면 닫을 때 목록을 새로 받는다 — 다른 사람이 먼저 확인한 줄은 버튼이 사라진다
+          // 거절되었으면 닫을 때 목록을 새로 받는다 — 다른 사람이 먼저 확인한 행은 버튼이 사라진다
           if (refused && pay) setPaid((p) => [...p, pay.id])
           setPay(null)
         }}
@@ -221,7 +221,7 @@ export function LiveTable() {
             setRefused(true)
             throw new Error("refused")
           }
-          // 다음 줄의 같은 버튼 → 없으면 그 줄의 이름 링크(대런 payments-list.tsx:92-114)
+          // 다음 행의 같은 버튼 → 없으면 그 행의 이름 링크(대런 payments-list.tsx:92-114)
           const all = [
             ...document.querySelectorAll<HTMLElement>(
               '[data-testid="live"] [data-pay]'
@@ -481,7 +481,7 @@ export function FlushTable() {
   )
 }
 
-/** 클라이언트 정렬 — 링크 없이 머리 칸이 버튼처럼(앱이 상태로 정렬) */
+/** 클라이언트 정렬 — 링크 없이 헤더 셀이 버튼처럼(앱이 상태로 정렬) */
 export function ClientSort() {
   const [sort, setSort] = useState<TableSort>({
     column: "id",
@@ -507,20 +507,20 @@ export function Sections() {
     <>
       <Section
         id="live"
-        title="주소로 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 지금 줄"
+        title="주소로 정렬 · 고정 열의 입금 확인 · 행 메뉴 · 현재 행"
       >
         <LiveTable />
       </Section>
       <Section id="client" title="화면에서 정렬(링크 없음)">
         <ClientSort />
       </Section>
-      <Section id="loading" title="불러오는 중 — 스켈레톤 줄">
+      <Section id="loading" title="불러오는 중 — 스켈레톤 행">
         <LoadingTable />
       </Section>
-      <Section id="empty" title="빈 줄 세 갈래 · 기본 · 한 줄">
+      <Section id="empty" title="빈 행 세 가지 · 기본 · 한 줄">
         <EmptyTables />
       </Section>
-      <Section id="select" title="여러 줄 선택">
+      <Section id="select" title="여러 행 선택">
         <SelectTable />
       </Section>
       <Section id="narrow" title="좁은 너비 — 리스트 · 가로 스크롤 · 고정 열">

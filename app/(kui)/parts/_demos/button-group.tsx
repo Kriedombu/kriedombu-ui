@@ -16,7 +16,7 @@ export default function ButtonGroupDemo() {
   const add = (s: string) => setLog((l) => [...l, s])
   return (
     <>
-      <Section id="basic" title="다이얼로그 바닥 · 머리(끝) — 폼 끝(시작)">
+      <Section id="basic" title="다이얼로그 바닥 · 헤더(끝) — 폼 끝(시작)">
         <ButtonGroup aria-label="주문 동작" data-testid="end">
           <Button variant="outline" data-testid="end-cancel">
             취소

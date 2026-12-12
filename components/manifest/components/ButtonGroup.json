@@ -4,7 +4,7 @@
   "path": "dist/button/ButtonGroup.d.ts",
   "import": "import { ButtonGroup } from \"kriedombu-ui\"",
   "summary": "저장 · 취소처럼 함께 서는 버튼의 순서와 사이 — 폼 끝 · 섹션 헤더",
-  "avoid": "하나만 선택하면 SegmentedControl · 표 줄의 여러 동작은 RowMenu",
+  "avoid": "하나만 선택하면 SegmentedControl · 표 행의 여러 동작은 RowMenu",
   "description": "",
   "jsDocTags": {},
   "layer": "분자",

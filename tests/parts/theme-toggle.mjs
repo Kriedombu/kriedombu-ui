@@ -1,4 +1,4 @@
-// 11 ThemeToggle · ThemeMenu — 명세 10의 테스트 줄 · UC-11
+// 11 ThemeToggle · ThemeMenu — 명세 10의 테스트 · UC-11
 import { openReady } from "../lib.mjs"
 const html = (t, n) =>
   t.page.evaluate((k) => document.documentElement.getAttribute(k), n)
@@ -18,7 +18,7 @@ const icons = (page, id) =>
 const open = async (t, id) => {
   await t.$(`@${id}`).click()
   await t.page.getByRole("menu").waitFor()
-  // 나타나는 모션이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션이 끝나고 패널이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still('[role="menu"]')
 }
 const row = (t, name) => t.page.getByRole("menuitemradio", { name })
@@ -223,7 +223,7 @@ export default {
     "다른 탭에서 고른 것이 반영": async (t, { ctx }) => {
       await t.open()
       const other = await ctx.newPage()
-      // 붙을 때까지(800ms 쉼은 부하에서 하이드레이션 전에 눌러 누름이 헛돌았다 — check:test-waits ⑰)
+      // 하이드레이션될 때까지(800ms 쉼은 부하에서 하이드레이션 전에 눌러 클릭이 헛돌았다 — check:test-waits ⑰)
       await openReady(other, `${t.base}/parts/theme-toggle`)
       await other.locator('[data-testid="text"]').click()
       await dark(t)

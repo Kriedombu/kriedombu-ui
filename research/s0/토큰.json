@@ -322,7 +322,7 @@
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.5}",
-          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+          "$description": "추정 — 글자 단계만 Radix, 페이지 제목에 짝지은 것은 추정"
         },
         "줄": {
           "$type": "dimension",
@@ -500,7 +500,7 @@
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.6}",
-          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+          "$description": "추정 — 글자 단계만 Radix, 페이지 제목에 짝지은 것은 추정"
         },
         "줄": {
           "$type": "dimension",
@@ -673,7 +673,7 @@
         "크기": {
           "$type": "dimension",
           "$value": "{글자크기.7}",
-          "$description": "추정 — 글자 단계만 Radix, 쪽 제목에 짝지은 것은 추정"
+          "$description": "추정 — 글자 단계만 Radix, 페이지 제목에 짝지은 것은 추정"
         },
         "줄": {
           "$type": "dimension",

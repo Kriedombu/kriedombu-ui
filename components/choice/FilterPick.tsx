@@ -1,6 +1,6 @@
 "use client"
 
-// 36 필터 버튼(FilterPick) — 점선 버튼 → 판(HeroUI Popover) → 목록 하나 선택. 고르면 바로 닫히고, 값이 있으면 버튼 안 작은 칸
+// 36 필터 버튼(FilterPick) — 점선 버튼 → 패널(HeroUI Popover) → 목록 하나 선택. 고르면 바로 닫히고, 값이 있으면 버튼 안 작은 칸
 // 원본: 대런 어드민 kit/toolbar.tsx:203-285(FilterPick) · 데모 복원-D.jsx:65-71 · 컴포넌트.css:392-395
 // 너비는 글 길이 + 고른 값만(2D — 값이 없으면 「전체」도 없음). 하이드레이션 전에는 누를 수 없다(05 30-7 예외 — 필터 고르기는 자바스크립트가 있어야 됨)
 import { ListBox, Popover as HeroPopover } from "@heroui/react"
@@ -17,14 +17,14 @@ import { EmptyLine, OptionLine, type SelectOption } from "./select-base.tsx"
 import { useControlled } from "./use-controlled.ts"
 
 export type FilterPickProps = DomProps & {
-  /** 버튼 글 · 판 이름(「{label} 필터」) */
+  /** 버튼 글 · 패널 이름(「{label} 필터」) */
   label: string
   options: readonly SelectOption[]
   /** 고른 값 — null이면 고르지 않음 */
   value?: string | null
   defaultValue?: string | null
   onChange?: (value: string | null) => void
-  /** 판 아래 「{label} 필터 해제」(값이 있을 때만). false면 다시 골라도 값이 그대로(통계r 기간) */
+  /** 패널 아래 「{label} 필터 해제」(값이 있을 때만). false면 다시 골라도 값이 그대로(통계r 기간) */
   clearable?: boolean
   clearLabel?: string
   isDisabled?: boolean
@@ -85,9 +85,9 @@ export function FilterPick({
             aria-label={label}
             className="kui-list"
             selectionMode="single"
-            // react-aria 기본은 Esc가 고른 것을 지운다 — 판만 닫히게(toolbar.tsx:251)
+            // react-aria 기본은 Esc가 고른 것을 지운다 — 패널만 닫히게(toolbar.tsx:251)
             escapeKeyBehavior="none"
-            // 열면 고른 줄(없으면 첫 줄)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
+            // 열면 고른 항목(없으면 첫 항목)에 포커스 — 방향키 · Enter가 바로 목록에 닿게
             autoFocus
             selectedKeys={current ? [current.value] : []}
             onSelectionChange={(keys) => {

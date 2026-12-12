@@ -13,7 +13,7 @@ import {
 import { COLS } from "./_cols"
 import { EN60, KO60, Section } from "./_section"
 
-/** 판 안의 정보 — 44 DetailList */
+/** 패널 안의 정보 — 44 DetailList */
 function Details({ name }: { name: string }) {
   return (
     <DetailList
@@ -26,7 +26,7 @@ function Details({ name }: { name: string }) {
   )
 }
 
-/** 판 안의 표 — 39 DataTable */
+/** 패널 안의 표 — 39 DataTable */
 type Item = { id: string; name: string; qty: string }
 const ITEMS: Item[] = [{ id: "box", name: "상자", qty: "12" }]
 const ITEM_COLS: Column<Item>[] = [
@@ -53,12 +53,12 @@ export default function PanelDemo() {
             <Details name="받는 분" />
           </Panel>
           <Panel data-testid="label-only" as="section" aria-label="품목 24개">
-            <p style={{ margin: 0 }}>제목 없이 이름만 준 판</p>
+            <p style={{ margin: 0 }}>제목 없이 이름만 준 패널</p>
           </Panel>
           <Panel data-testid="no-name">
-            <p style={{ margin: 0 }}>이름 없는 판</p>
+            <p style={{ margin: 0 }}>이름 없는 패널</p>
           </Panel>
-          <Panel data-testid="as-div" as="div" title="div로 그린 판">
+          <Panel data-testid="as-div" as="div" title="div로 그린 패널">
             <p style={{ margin: 0 }}>역할 없음</p>
           </Panel>
           <Panel data-testid="h2" title="제목 단계 2" headingLevel={2}>
@@ -144,15 +144,15 @@ export default function PanelDemo() {
       </Section>
       <Section
         id="nested"
-        title="판 안의 판 · 알림 — 스스로 평평(테두리 · 그림자 뗌 · 바탕과 여백은 그대로). 겹친 컴포지션은 렌더 검사가 경고"
+        title="패널 안의 패널 · 얼럿 — 스스로 평평(테두리 · 그림자 뗌 · 바탕과 여백은 그대로). 겹친 컴포지션은 렌더 검사가 경고"
       >
-        <Panel title="바깥 판" data-testid="outer">
-          <Panel title="안쪽 판" headingLevel={4} data-testid="inner">
-            <p style={{ margin: 0 }}>안쪽 판의 글</p>
+        <Panel title="바깥 패널" data-testid="outer">
+          <Panel title="안쪽 패널" headingLevel={4} data-testid="inner">
+            <p style={{ margin: 0 }}>안쪽 패널의 글</p>
           </Panel>
           <Alert
             tone="warning"
-            title="판 안의 알림"
+            title="패널 안의 얼럿"
             description="테두리 없이 그려집니다"
             data-testid="inner-alert"
           />

@@ -1,10 +1,10 @@
-// 97 ChartFrame · Bars · Legend — 명세 40의 테스트 줄 · 유즈케이스 UC-97 · 05 40-32 · 33
+// 97 ChartFrame · Bars · Legend — 명세 40의 테스트 케이스 · 유즈케이스 UC-97 · 05 40-32 · 33
 import { axe } from "../axe.mjs"
 import { easeNums, easeOf, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
 const svg = (id) => q(id, 'svg[role="img"]')
-/** 그려지고 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝날 때까지(t.entered · chart-area-donut과 같은 꼴) */
+/** 그려지고 들어오는 모션(useEnter — 보이면 IntersectionObserver가 늦게 건다)이 끝날 때까지(t.entered · chart-area-donut과 같은 패턴) */
 const ready = async (t, id) => {
   await t.$(svg(id)).waitFor()
   await t.entered(svg(id))
@@ -23,13 +23,13 @@ const bars = (t, id) =>
 const opacities = async (t, id) => (await bars(t, id)).map((b) => b[0])
 const live = (t, id) => t.$(q(id, '[data-slot="chart-live"]')).textContent()
 /**
- * 막대 i의 자리(화면 기준) — 공용 t.box(상자가 비지 않고 그림 템플릿 둘 동안 같으며 막대를 감싼 것에 도는 모션이 없을 때 · 5초 넘으면 빨강).
- * 파이어폭스는 scaleY(0)인 막대(들어오는 모션의 첫 템플릿 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(잼 2026-11-29: 시각 0에 멈춘 모션에서
- * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 자리를 누르면 칸 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
+ * 막대 i의 위치(화면 기준) — 공용 t.box(상자가 비지 않고 그림 템플릿 둘 동안 같으며 막대를 감싼 것에 도는 모션이 없을 때 · 5초 넘으면 실패).
+ * 파이어폭스는 scaleY(0)인 막대(들어오는 모션의 첫 템플릿 — 부하에서 길어짐)의 상자를 svg 원점의 0×0으로 준다(측정 2026-11-29: 시각 0에 멈춘 모션에서
+ * {x:56,y:149,0×0} · 크로뮴 · 웹킷은 제 x에 높이 0). 그 위치를 누르면 영역 밖이라 「누르면 선택: "null" ≠ "3"」으로 흔들렸다
  */
 const barBox = (t, id, i) =>
   t.box(t.page.locator(q(id, ".kui-chart-bar")).nth(i))
-/** 다 들어온 뒤의 막대 너비 — 들어오는 동안(0 · 0×0)의 너비로 「최대 28」을 재면 맞아 버린다 */
+/** 다 들어온 뒤의 막대 너비 — 들어오는 동안(0 · 0×0)의 너비로 「최대 28」을 검사하면 맞아 버린다 */
 const barWidths = async (t, id) => {
   const n = await t.page.locator(q(id, ".kui-chart-bar")).count()
   const w = []
@@ -115,7 +115,7 @@ export default {
             await t.token("@weeks", "sel"),
             "밴드 sel"
           )
-          // 자리 옮김(0.1초)이 끝난 뒤 — 시각을 세지 않고 모션이 멈추기를
+          // 위치 옮김(0.1초)이 끝난 뒤 — 시각을 세지 않고 모션이 멈추기를
           await t.still(q("weeks", '[data-slot="chart-tip"]'))
           const tip = await t.rect(q("weeks", '[data-slot="chart-tip"]'))
           t.ok(
@@ -376,7 +376,7 @@ export default {
         )
         t.eq(
           await t.$(q("empty", '[data-slot="empty-state"]')).textContent(),
-          "선택한 기간에 자료가 없습니다.",
+          "선택한 기간에 데이터가 없습니다.",
           "빈 화면"
         )
       },
@@ -529,7 +529,7 @@ export default {
     "UC-97-14 다크 — 막대와 판 대비 4.5 이상 · 고른 상태 axe": async (t) => {
       for (const mode of ["light", "dark"]) {
         for (const theme of ["web", "admin"]) {
-          // 쪽 전체를 그 모드로(구역 Scope의 다크는 바탕을 칠하지 않아 투명한 차트에는 맞지 않는다)
+          // 페이지 전체를 그 모드로(Scope의 다크 스코프는 바탕을 칠하지 않아 투명한 차트에는 맞지 않는다)
           await t.page.emulateMedia({ colorScheme: mode })
           await t.open({ theme })
           await ready(t, "status")
@@ -560,7 +560,7 @@ export default {
         }
         await hoverBar(t, "status", 2)
         await t.$(q("status", '[data-slot="chart-tip"]')).waitFor()
-        // 툴팁이 다 들어온 뒤 잰다(들어오는 중의 섞인 색 — check:test-waits ㉖)
+        // 툴팁이 다 들어온 뒤 검사한다(들어오는 중의 섞인 색 — check:test-waits ㉖)
         await t.still(q("status", '[data-slot="chart-tip"]'))
         t.eq(
           await axe(t.page, '[data-testid="status"]'),
@@ -591,7 +591,7 @@ export default {
     ),
     "UC-97-14 자바스크립트 꺼짐 — 제목과 요약은 읽힘": Object.assign(
       async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/chart-bars`, { waitUntil: "load" })
         t.eq(
           await t.$(q("weeks", "figcaption h3")).textContent(),

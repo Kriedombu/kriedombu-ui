@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// GitHub 릴리스 = CHANGELOG.md의 판 절(결정 196 후속 — 사용자 「릴리즈 정보는 왜 업데이트 안해?」).
-// `pnpm release --push`가 태그를 올린 뒤 이것을 부른다. 이전 버전을 채우거나 글을 고칠 때는 손으로:
-//   pnpm release:notes v0.7.0            — 그 태그의 릴리스를 만들거나(없으면) 본문을 CHANGELOG 절로 바꿈(있으면)
-//   pnpm release:notes --all             — CHANGELOG의 모든 판 절
-// 본문 = 「## [<판>](…) — 날짜」 헤더 행을 뺀 절 그대로(미리보기 레포 릴리스와 같은 꼴). 「Latest」는 가장 높은 판 하나.
+// GitHub 릴리스 = CHANGELOG.md의 버전 섹션(결정 196 후속 — 사용자 「릴리즈 정보는 왜 업데이트 안해?」).
+// `pnpm release --push`가 태그를 올린 뒤 이것을 호출한다. 이전 버전을 채우거나 글을 고칠 때는 직접:
+//   pnpm release:notes v0.7.0            — 그 태그의 릴리스를 만들거나(없으면) 본문을 CHANGELOG 섹션으로 바꿈(있으면)
+//   pnpm release:notes --all             — CHANGELOG의 모든 버전 섹션
+// 본문 = 「## [<판>](…) — 날짜」 헤더 행을 뺀 섹션 그대로(미리보기 레포 릴리스와 같은 형식). 「Latest」는 가장 높은 버전 하나.
 // 태그가 원격에 없으면 만들지 않는다(--verify-tag) · gh는 이 컴퓨터의 활성 계정(레포 쓰기 권한)으로
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
@@ -68,7 +68,7 @@ const cmp = (a, b) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kui-notes-"))
   let bad = 0
   try {
-    // 오래된 판부터 — 목록 순서가 판 순서와 같게
+    // 오래된 버전부터 — 목록 순서가 버전 순서와 같게
     for (const v of [...want].sort(cmp)) {
       const s = sections.find((x) => x.version === v)
       if (!s) {

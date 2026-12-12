@@ -3,7 +3,7 @@
   "name": "PageHead",
   "path": "dist/text/PageHead.d.ts",
   "import": "import { PageHead } from \"kriedombu-ui\"",
-  "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+  "summary": "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 슬롯) · 패널과 섹션의 h2 · h3 줄",
   "avoid": "패널 안 제목만이면 Panel title",
   "description": "",
   "jsDocTags": {},
@@ -44,7 +44,7 @@
       "defaultValue": {
         "value": "\"page\""
       },
-      "description": "page(기본 · 밀도의 제목 크기) · display(디스플레이 스케일 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)"
+      "description": "page(기본 · 밀도의 제목 크기) · display(디스플레이 스케일 큰 제목 — 영역 1024 아래 28 · 위 35 · 밀도와 상관없음)"
     },
     "overline": {
       "required": false,

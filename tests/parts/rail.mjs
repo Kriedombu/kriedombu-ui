@@ -1,4 +1,4 @@
-// 91 Rail — 명세 40의 테스트 줄 · 유즈케이스 UC-91 · 05 40-8 · 40-21
+// 91 Rail — 명세 40의 테스트 · 유즈케이스 UC-91 · 05 40-8 · 40-21
 import { ease, motionMs } from "../lib.mjs"
 
 const q = (id, s = "") => `[data-testid="${id}"] ${s}`
@@ -8,7 +8,7 @@ const current = (t, id) =>
   dots(t, id).evaluateAll((els) =>
     els.findIndex((el) => el.getAttribute("aria-current") === "true")
   )
-/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 템플릿 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 빨강) */
+/** 스크롤이 멈출 때까지 지켜본다 — 공용 t.settledScroll(그림 템플릿 여섯 동안 같을 때 · 부드러운 굴림 · 붙임까지 · 5초 넘으면 실패) */
 const settle = (t, id) => t.settledScroll(list(id), { frames: 6 })
 const scroll = (t, id) => t.$(list(id)).evaluate((el) => el.scrollLeft)
 
@@ -155,7 +155,7 @@ export default [
             "슬라이드 이전",
             "글 아닌 제목"
           )
-          // 역할 — 제목으로 이름 붙은 region + 이름 붙은 목록(가로 스크롤 줄). 캐러셀이라 밝히지 않는다(D5 찾은 것 7)
+          // 역할 — 제목으로 이름 붙은 region + 이름 붙은 목록(가로 스크롤 행). 캐러셀이라 밝히지 않는다(D5 찾은 것 7)
           t.eq(
             await t.$("@r12").getAttribute("aria-roledescription"),
             null,
@@ -413,7 +413,7 @@ export default [
             .evaluate((el) =>
               Math.min(el.clientWidth, el.scrollWidth - el.clientWidth)
             )
-          // 「바로」 — 누른 그 evaluate 안에서(그림 템플릿이 지나기 전) 잰다. 붙임(scroll-snap)이 다음 템플릿에 옮기면 그 뒤에 재는 값이 흐려진다
+          // 「바로」 — 누른 그 evaluate 안에서(그림 템플릿이 지나기 전) 측정한다. 붙임(scroll-snap)이 다음 템플릿에 옮기면 그 뒤에 측정하는 값이 흐려진다
           const now = await t
             .$(q("r12", '[data-slot="rail-next"]'))
             .evaluate((el) => {
@@ -423,14 +423,14 @@ export default [
                 .querySelector('[data-slot="rail-list"]').scrollLeft
             })
           t.near(now, w, 2, "바로")
-          // 멈춘 뒤에도 그 자리
+          // 멈춘 뒤에도 같은 위치
           t.near((await settle(t, "r12")).left, w, 2, "그 자리에 멈춤")
         },
         { context: { reducedMotion: "reduce" } }
       ),
       "UC-91-14 자바스크립트 꺼짐 — 가로 스크롤로 모든 카드": Object.assign(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/rail`, { waitUntil: "load" })
           t.eq(
             await t.page.locator(q("r12", ".kui-rail-item")).count(),

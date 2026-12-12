@@ -1,4 +1,4 @@
-// 시드 색 하나 → 라이트 · 다크 한 벌(팔레트 판정 승인 2026-11-25 22:31 — 「대런만큼 · 고친 규칙 · 상태 색 물듦 · 잉크 색 보통」)
+// 시드 색 하나 → 라이트 · 다크 한 세트(팔레트 판정 승인 2026-11-25 22:31 — 「대런만큼 · 고친 규칙 · 상태 색 물듦 · 잉크 색 보통」)
 // 승인된 코드 research/데모/생성.mjs의 make(seed, mode, 2, true, "darren", 1)과 값이 같다(scripts/check-theme.mts가 대조한다)
 import {
   contrast,
@@ -23,7 +23,7 @@ export type Generated = {
   roles: Roles
   /** 걸린 규칙 */
   notes: string[]
-  /** 잰 어색한 곳 — [갈래, 무엇] */
+  /** 검사한 어색한 곳 — [종류, 무엇] */
   problems: [string, string][]
 }
 
@@ -125,7 +125,7 @@ export function generate(
   off: Set<Rule> = new Set()
 ): Generated {
   const own = core(seed0, mode, off)
-  // 반전 판(G12-5)은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
+  // 반전 패널(G12-5)은 같은 테마의 반대 모드 역할에서 고른다(inverse.ts)
   const other = core(seed0, mode === "dark" ? "light" : "dark", off)
   Object.assign(own.roles, inverseRoles(mode, own.roles, other.roles))
   return {
@@ -176,7 +176,7 @@ function core(
       ? hex(0.187, c * 0.85, sH)
       : hex(0.982, Math.min(0.009, sC * 0.5), sH)
     card = dark ? hex(0.235, c, sH) : WHITE
-    // R9 표 헤더 · 사진 자리 · 선도 판과 같은 기운
+    // R9 표 헤더 · 사진 자리 표시자 · 선도 패널과 같은 기운
     if (!warm)
       for (let i = 0; i < 8; i++) {
         const [l, k] = lch(N[i])
@@ -381,7 +381,7 @@ function core(
   }
   set("info-soft", infoSoft)
   set("info-foreground", infoInk)
-  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 창 뒤와 오버레이 그림자(한 벌)는 HeroUI 3.2.6 값 — 데모가 그 값이었다
+  // 명세 01의 역할 가운데 승인 코드에 없던 셋(05 50-12) — 빈 화면 점선은 중립 9단계, 다이얼로그 뒤와 오버레이 그림자(한 세트)는 HeroUI 3.2.6 값 — 데모가 그 값이었다
   set("empty-border", N[8])
   set("backdrop", dark ? "rgb(0 0 0 / 0.6)" : "rgb(0 0 0 / 0.5)")
   set(
@@ -390,13 +390,13 @@ function core(
       ? "0 0 1px 0 rgba(255, 255, 255, 0.3) inset"
       : "0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08)"
   )
-  // 89 시드 색 자리표시 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
+  // 89 시드 색 자리 표시자 여섯 쌍(D9 결정 115) — 시드와 상관없는 고정 값(placeholder.ts)
   for (const [k, v] of Object.entries(placeholderRoles(mode))) set(k, v)
 
   return { roles: R, notes, ctx: { gray, sH, seed } }
 }
 
-/** 역할 한 벌을 재어 어색한 곳을 모은다 — 뽑은 테마 · 덮은 테마 · 프리셋 테마가 같은 검사를 거친다 */
+/** 역할 한 세트를 검사해 어색한 곳을 모은다 — 뽑은 테마 · 오버라이드한 테마 · 프리셋 테마가 같은 검사를 거친다 */
 export function measure(
   R: Roles,
   mode: Mode,
@@ -510,7 +510,7 @@ export function measure(
     ["danger-soft-foreground", "page", "위험 글(페이지 바탕)", 4.5],
     ["field-border", "surface", "입력 칸 선", 3],
     ["focus", "page", "포커스 링", 3],
-    // 반전 판(G12-5 · inverse.ts) — 판 위 글 · 보조 글 · 링크 4.5 · 포커스 3
+    // 반전 패널(G12-5 · inverse.ts) — 패널 위 글 · 보조 글 · 링크 4.5 · 포커스 3
     ["inverse-foreground", "inverse", "반전 판 글", 4.5],
     ["inverse-muted", "inverse", "반전 판 보조 글", 4.5],
     ["inverse-link", "inverse", "반전 판 링크", 4.5],

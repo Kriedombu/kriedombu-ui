@@ -5,7 +5,7 @@
   "import": "import { FieldLinks } from \"kriedombu-ui\"",
   "summary": "한 줄 글을 받을 때 — 라벨 · 도움말 · 오류 · 주의를 함께",
   "avoid": "여러 줄은 TextArea · 수는 AmountInput · QuantityField · 값이 정해져 있으면 Select",
-  "description": "오류 글 안의 링크 묶음 — 링크끼리 줄을 나누지 않는다(13r-2)",
+  "description": "오류 글 안의 링크 그룹 — 링크끼리 줄을 나누지 않는다(13r-2)",
   "jsDocTags": {},
   "layer": "분자",
   "layerEn": "Molecules",

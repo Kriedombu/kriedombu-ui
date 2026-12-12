@@ -1,5 +1,5 @@
 // 화면2 목록(어드민 표) — 목록 템플릿 ListPage(full · D10 ④) — 81 + 상단 바 → 83(제목 · 설명 · 등록 버튼) → 화면2r ListPanel(검색 19 · 필터 36 · 정렬 31 · 칩 37 · 표 39 · 41)
-// 조건은 주소(101 useListQuery — 필터 · 정렬 · 검색 replace, 페이지 push). 데이터는 서버가 정적 데모 값(lib/mock)에서 받아 넘긴다
+// 조건은 주소(101 useListQuery — 필터 · 정렬 · 검색 replace, 페이지 push). 데이터는 서버가 정적 데모 값(lib/mock)에서 받아 전달한다
 // 필터는 36 FilterPick(상태 — 툴바가 이미 role=search라 버튼만 · 05 36)
 import type { Metadata } from "next"
 import { Plus } from "lucide-react"
@@ -25,7 +25,7 @@ export default async function OrdersPage({
 }) {
   const sp = await searchParams
   const state = readState(sp)
-  // 머리 · 주요 액션(등록 — 링크 버튼 하나 · 글 앞 더하기 아이콘 · 결정 161 G3-1)은 목록 템플릿이 그린다
+  // 헤더 · 주요 액션(등록 — 링크 버튼 하나 · 글 앞 더하기 아이콘 · 결정 161 G3-1)은 목록 템플릿이 그린다
   const head = {
     width: "full",
     header: { title: c.title, description: c.description },

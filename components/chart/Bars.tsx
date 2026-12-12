@@ -1,6 +1,6 @@
 "use client"
 
-// 97 막대 — 인라인 SVG, 너비를 재서 픽셀로 그린다(새 의존성 없음). 대런 어드민 charts/svg.tsx:234-376 · 복원-D:181-183
+// 97 막대 — 인라인 SVG, 너비를 측정해 픽셀로 그린다(새 의존성 없음). 대런 어드민 charts/svg.tsx:234-376 · 복원-D:181-183
 // 가로 그리드만 점선 3 3(0은 실선) · 위만 둥근 막대 5 · 막대 너비 칸의 0.6(최대 28) · 라벨은 뒤에서부터 솎음 · 고르면 밴드 + 나머지 0.4
 import { useId, useRef, type PointerEvent } from "react"
 
@@ -24,7 +24,7 @@ import { useActive, useBox, useEnter } from "./use-chart.ts"
 export const CHART_H = 224
 
 export type BarDatum = {
-  /** 축 글(짧게) — 날짜 축은 dateText(날, { style: "short", today }) 「10.12」(결정 162 G19 — 손으로 만들지 않음) */
+  /** 축 글(짧게) — 날짜 축은 dateText(날, { style: "short", today }) 「10.12」(결정 162 G19 — 직접 만들지 않음) */
   label: string
   /** 툴팁 · 읽는 글(길게) — 없으면 label. 주 · 기간은 dateRangeText(처음, 끝, { style: "short", today }) 「11.16 - 11.22」 · 하루는 dateText(날) */
   range?: string
@@ -77,7 +77,7 @@ export function Bars({
   const B = fs * 2
   const L = Math.max(
     28,
-    // 엔진마다 SVG 글이 잰 너비보다 조금 넓다(파이어폭스 ~1px) — 5% 더
+    // 엔진마다 SVG 글이 측정한 너비보다 조금 넓다(파이어폭스 ~1px) — 5% 더
     Math.ceil(Math.max(...ticks.map((v) => tw(axis(v)))) * 1.05) + 10
   )
   const R = 4

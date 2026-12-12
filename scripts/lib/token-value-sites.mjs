@@ -1,7 +1,7 @@
-// 시스템 검사 1(check:token-values)의 자리마다 허용 — 간격 단계(--kui-space-1..9) 밖의 값을 데모에서 가져온 자리
+// 시스템 검사 1(check:token-values)의 위치마다 허용 — 간격 단계(--kui-space-1..9) 밖의 값을 데모에서 가져온 위치
 //   05 「사람이 정한 것」 간격 토큰(2026-11-27): 「단계 밖 값(2 · 3 · 6 · 10 · 14 · 20 등)은 데모 근거와 함께 check:token-values 허용 목록 — 모양 그대로」
 //   [CSS 파일, 선택자, 속성, 값, 근거(데모 파일:줄), 근거 조각] — 검사가 근거 줄에 조각이 그대로 있는지 · 조각에 값의 수가 있는지 본다
-//   근거를 못 찾은 자리는 여기 넣지 않는다(검사에 위반으로 남는다)
+//   근거를 못 찾은 위치는 여기 넣지 않는다(검사에 위반으로 남는다)
 export const SITES = [
   [
     "button.css",
@@ -163,7 +163,7 @@ export const SITES = [
     "research/데모/컴포넌트.css:25",
     "gap:2px;padding:2px",
   ],
-  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 칸 224-320(데모 260을 바꿈 · 칸 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
+  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 필드 224-320(데모 260을 바꿈 · 필드 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
   [
     "choice.css",
     '.kui-filter-bar > [data-slot="search-field"]',
@@ -195,7 +195,7 @@ export const SITES = [
     "width",
     "7px",
     "docs/명세/10-버튼-선택.md:727",
-    "× 칸 = × 그림 7(",
+    "× 영역 = × 그림 7(",
   ],
   [
     "choice.css",
@@ -203,7 +203,7 @@ export const SITES = [
     "height",
     "7px",
     "docs/명세/10-버튼-선택.md:727",
-    "× 칸 = × 그림 7(",
+    "× 영역 = × 그림 7(",
   ],
   [
     "choice.css",
@@ -671,7 +671,7 @@ export const SITES = [
     "research/데모/컴포넌트.css:144",
     "min-width:72px",
   ],
-  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 칸 224-320(데모 260을 바꿈 · 칸 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
+  // W2 판정 2-6(docs/W2-판정.md:36 · 2026-11-30) — 툴바 검색 필드 224-320(데모 260을 바꿈 · 필드 너비 1/1 · 1/2 · 1/4와 따로 — W2 판정 5-1)
   [
     "table.css",
     '.kui-listing-tools > [data-slot="search-field"]',
@@ -966,7 +966,7 @@ export const SITES = [
     "padding-inline-start",
     "2px",
     "docs/명세/05-정한-것.md:197",
-    "지금 줄은 왼쪽 2px 테두리",
+    "지금 행은 왼쪽 2px 테두리",
   ],
   [
     "choice.css",
@@ -974,7 +974,7 @@ export const SITES = [
     "border-inline-start",
     "2px",
     "docs/명세/05-정한-것.md:197",
-    "지금 줄은 왼쪽 2px 테두리",
+    "지금 행은 왼쪽 2px 테두리",
   ],
   [
     "input.css",
@@ -1214,7 +1214,7 @@ export const SITES = [
     "border-inline-start",
     "2px",
     "docs/명세/05-정한-것.md:197",
-    "지금 줄은 왼쪽 2px 테두리",
+    "지금 행은 왼쪽 2px 테두리",
   ],
   [
     "notice.css",
@@ -1342,7 +1342,7 @@ export const SITES = [
     "width",
     "28px",
     "docs/명세/50-창-알림-상태.md:129",
-    "× 자리 28 정사각",
+    "× 영역 28 정사각",
   ],
   [
     "overlay.css",
@@ -1350,7 +1350,7 @@ export const SITES = [
     "height",
     "28px",
     "docs/명세/50-창-알림-상태.md:129",
-    "× 자리 28 정사각",
+    "× 영역 28 정사각",
   ],
   [
     "overlay.css",
@@ -1542,7 +1542,7 @@ export const SITES = [
     "box-shadow",
     "2px",
     "docs/명세/30-표와-목록.md:23",
-    "첫 칸 안쪽 왼쪽 2px",
+    "첫 셀 안쪽 왼쪽 2px",
   ],
   [
     "table.css",
@@ -1574,7 +1574,7 @@ export const SITES = [
     "border-inline-start",
     "2px",
     "docs/명세/05-정한-것.md:197",
-    "지금 줄은 왼쪽 2px 테두리",
+    "지금 행은 왼쪽 2px 테두리",
   ],
   [
     "table.css",

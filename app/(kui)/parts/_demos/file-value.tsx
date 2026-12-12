@@ -6,7 +6,7 @@ import { Button, ButtonLink, FileValue } from "kriedombu-ui"
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 정보 목록(44)의 한 줄 — 44가 오기 전의 자리 */
+/** 정보 목록(44)의 한 행 — 44가 오기 전의 자리 표시자 */
 function Row({
   label,
   children,

@@ -1,4 +1,4 @@
-// 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 테스트 줄 · UC-42 · 44 · 45 · 46
+// 42 List · 44 DetailList · 45 TotalsList · 46 Timeline — 명세 30의 테스트 · UC-42 · 44 · 45 · 46
 import { K } from "../lib.mjs"
 const css = (t, sel, p) =>
   t.page
@@ -148,7 +148,7 @@ export default [
       "키보드 — 링크 줄마다 멈춤 · 포커스 2 안쪽 -2 · Enter 이동(UC-42-03)":
         async (t) => {
           await t.open()
-          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 포커스와 Enter만 잰다
+          // 웹킷은 기본 설정에서 Tab이 링크에 서지 않는다 — 포커스와 Enter만 검사한다
           if (t.engine === "webkit") {
             await t.page
               .locator('[data-testid="card"] a.kui-rows-row')
@@ -297,7 +297,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 서버가 그린 링크로 이동(UC-42-10)": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/list`, { waitUntil: "load" })
         await t.page
           .locator('[data-testid="card"] a.kui-rows-row')
@@ -391,7 +391,7 @@ export default [
                   `[data-testid="${id}"] .kui-detail-text [aria-hidden="true"]`
                 )
                 .textContent(),
-              // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
+              // 보이는 「—」 — 빈 값은 EmptyValue(숨긴 「값 없음」과 함께 · 결정 174 C6)
               "—",
               id
             )
@@ -419,7 +419,7 @@ export default [
             const act = await t.rect(`[data-testid="${id}"] .kui-detail-action`)
             t.near(act.right, val.right - 12, 0.6, `${id} 동작은 값 오른쪽 끝`)
           }
-          // 줄 끝 동작 — 글 링크(75 sub)
+          // 행 끝 동작 — 글 링크(75 sub)
           const link = '[data-testid="v-action"] .kui-detail-action a'
           t.eq(
             await t.page.locator(link).getAttribute("data-slot"),
@@ -463,12 +463,12 @@ export default [
           t.near(btn.y - text, 8, 0.6, "버튼은 다음 줄 사이 8")
           const dt = await t.rect('[data-testid="v-button"] dt')
           const dd = await t.rect('[data-testid="v-button"] .kui-detail-text')
-          // 이름 칸과 값 칸은 같은 여백(8) 안에서 첫 줄이 시작한다
+          // 이름 셀과 값 셀은 같은 여백(8) 안에서 첫 줄이 시작한다
           t.near(dt.y + 8, dd.y, 0.6, "이름과 첫 줄이 같은 높이")
         },
       "줄 끝 글 링크(75)는 이동 — 자바스크립트 없이도 · 포커스 링(UC-44-06)":
         noJs(async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/detail-list`, {
             waitUntil: "load",
           })
@@ -926,7 +926,7 @@ export default [
         )
       },
       "자바스크립트 끔 — 글 · 때가 있음(UC-46-10)": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/timeline`, { waitUntil: "load" })
         t.eq(await t.page.locator('[data-testid="dots"] li').count(), 4, "줄")
         t.eq(

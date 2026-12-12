@@ -1,6 +1,6 @@
 "use client"
 
-// 60 막대 목록의 한 줄 — 복원-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 툴팁 — 05 30-1)
+// 60 바 목록의 한 항목 — 복원-A 60r. 이름은 한 줄 말줄임(잘렸을 때만 툴팁 — 05 30-1)
 import { Minus, Plus } from "lucide-react"
 import { createContext, useContext, useRef, type ReactNode } from "react"
 
@@ -13,7 +13,7 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 import { SrGap } from "../core/sr-gap.tsx"
 import { Tooltip } from "./Tooltip.tsx"
 
-/** 제거하기 전 — 막대가 다음 포커스를 기억한다. 두 번 누름이면 false */
+/** 제거하기 전 — 바가 다음 포커스를 기억한다. 두 번 클릭이면 false */
 export const WillRemove = createContext<(li: HTMLElement | null) => boolean>(
   () => true
 )

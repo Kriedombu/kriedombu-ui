@@ -15,7 +15,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "size",
         of: "Button",
-        note: "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 버튼 그룹 — SplitPane 너비 버튼)",
+        note: "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 영역의 작은 버튼 그룹 — SplitPane 너비 버튼)",
       },
       {
         name: "isPending",
@@ -25,7 +25,7 @@ export const BUTTON: Record<string, Usage> = {
       {
         name: "spinnerPlacement",
         of: "Button",
-        note: "처리 중 글을 보일 때 스피너의 자리 — start(글 앞) · end(글 뒤)",
+        note: "처리 중 글을 보일 때 스피너의 위치 — start(글 앞) · end(글 뒤)",
       },
       { name: "onPress", of: "Button", note: "누를 때 할 일" },
     ],
@@ -59,8 +59,8 @@ export const BUTTON: Record<string, Usage> = {
 </ButtonLink>`,
   },
   "icon-button": {
-    when: "자리가 좁고 아이콘이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
-    avoid: "글이 들어갈 자리가 있으면 Button",
+    when: "영역이 좁고 아이콘이 잘 알려진 동작 — 수정 · 삭제 · 알림 · 닫기",
+    avoid: "글이 들어갈 영역이 있으면 Button",
     props: [
       {
         name: "label",
@@ -78,7 +78,7 @@ import { IconButton } from "kriedombu-ui"
   },
   "button-group": {
     when: "저장 · 취소처럼 함께 서는 버튼의 순서와 사이 — 폼 끝 · 섹션 헤더",
-    avoid: "하나만 선택하면 SegmentedControl · 표 줄의 여러 동작은 RowMenu",
+    avoid: "하나만 선택하면 SegmentedControl · 표 행의 여러 동작은 RowMenu",
     props: [
       {
         name: "align",
@@ -184,9 +184,9 @@ import { ToggleButton } from "kriedombu-ui"
 <PrintButton />`,
   },
   "back-button": {
-    when: "상위 화면으로 — 웹 머리의 상위 링크(페이지 템플릿 header.parentLink가 그림) · 문서 템플릿 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
+    when: "상위 화면으로 — 웹 헤더의 상위 링크(페이지 템플릿 header.parentLink가 그림) · 문서 템플릿 앱 바 · 오류 알림 안 되돌아가기 · 다시 시도 — 실패한 일을 한 번 더 · 화면 새로고침(ReloadButton) — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 지금 주소의 문서를 다시 엶",
     avoid:
-      "현재 위치가 있는 셸(AdminFrame)의 머리 뒤로는 두지 않음(상단 바 Breadcrumb · SetCrumb parentHref) · 실행 취소는 UndoList · 화면 새로고침을 지금 주소 링크(<a href> · TextLink)로 그리지 않음 — 동작이라 ReloadButton(명령 결과는 reload: true) · 서버 화면만 다시 받을 때는 useListQuery refresh",
+      "현재 위치가 있는 셸(AdminFrame)의 헤더 뒤로는 두지 않음(상단 바 Breadcrumb · SetCrumb parentHref) · 실행 취소는 UndoList · 화면 새로고침을 지금 주소 링크(<a href> · TextLink)로 그리지 않음 — 동작이라 ReloadButton(명령 결과는 reload: true) · 서버 화면만 다시 받을 때는 useListQuery refresh",
     props: [
       { name: "href", of: "BackButton", note: "돌아갈 주소(목록 쿼리 그대로)" },
       {
@@ -203,7 +203,7 @@ import { ToggleButton } from "kriedombu-ui"
       {
         name: "iconPlacement",
         of: "RetryButton",
-        note: "도는 화살표의 자리 — start(글 앞 · 기본) · end(글 뒤)",
+        note: "도는 화살표의 위치 — start(글 앞 · 기본) · end(글 뒤)",
       },
     ],
     code: `import { BackButton, ReloadButton, RetryButton } from "kriedombu-ui"
@@ -214,7 +214,7 @@ import { ToggleButton } from "kriedombu-ui"
   },
   "back-to-top": {
     when: "긴 목록이 있는 화면에서 맨 위로 — 화면 템플릿에 한 번",
-    avoid: "페이지 안의 특정 자리로 가면 AnchorNav",
+    avoid: "페이지 안의 특정 위치로 가면 AnchorNav",
     props: [
       {
         name: "mainId",
@@ -266,7 +266,7 @@ const { mode, setMode } = useTheme()
       {
         name: "isVisible",
         of: "BusyMark",
-        note: "보일 때만 렌더 — 자리는 지킴",
+        note: "보일 때만 렌더 — 영역은 지킴",
       },
     ],
     propsNote: "속성이 둘뿐 — 버튼 안은 Button isPending이 표시",

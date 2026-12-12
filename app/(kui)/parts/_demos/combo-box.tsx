@@ -54,7 +54,7 @@ export default function ComboBoxDemo() {
           <Early id="early-left" label="거래처(치고 떠남)" />
           <Early id="early-empty" label="거래처(비우고 떠남)" />
           <Button variant="outline" data-testid="early-after">
-            다음 칸
+            다음 필드
           </Button>
         </div>
       </Section>
@@ -77,7 +77,7 @@ export default function ComboBoxDemo() {
           <TestOut data-testid="base-value">{v}</TestOut>
           <TestOut data-testid="base-count">{n}</TestOut>
           <Button variant="outline" data-testid="after">
-            다음 칸
+            다음 필드
           </Button>
           <Button
             variant="outline"
@@ -138,7 +138,7 @@ export default function ComboBoxDemo() {
           </div>
         </form>
       </Section>
-      <Section id="states" title="읽기 전용 · 저장 중 · 비활성 · 주의 · 감춤">
+      <Section id="states" title="읽기 전용 · 저장 중 · 비활성 · 주의 · 숨김">
         <div className="demo-col">
           <ComboBox
             data-testid="ro"
@@ -179,7 +179,7 @@ export default function ComboBoxDemo() {
           />
           <ComboBox
             data-testid="hidden"
-            label="감춘 라벨"
+            label="숨긴 라벨"
             isLabelHidden
             placeholder="이름으로 검색"
             options={ACC}

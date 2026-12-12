@@ -1,4 +1,4 @@
-// 72 NavProgress · ProgressBar · BusyNote — 명세 50의 테스트 줄 · UC-72
+// 72 NavProgress · ProgressBar · BusyNote — 명세 50의 테스트 · UC-72
 import { axe } from "../axe.mjs"
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 import { focusIsHeld } from "../overlay-lib.mjs"
@@ -6,7 +6,7 @@ import { focusIsHeld } from "../overlay-lib.mjs"
 const BAR = '[data-slot="nav-progress"]'
 const STATUS = '[data-slot="nav-progress-status"]'
 
-/** 막대가 나오고 사라진 때와 읽은 글을 쪽 안에서 적는다(누른 때부터 ms — 쥔 시계(t.openHeld)면 performance.now도 쥔 시각) */
+/** 진행 바가 나오고 사라진 때와 읽은 글을 페이지 안에서 적는다(누른 때부터 ms — 쥔 시계(t.openHeld)면 performance.now도 쥔 시각) */
 const watch = (t) =>
   t.page.evaluate(
     ([bar, status]) => {
@@ -37,13 +37,13 @@ const watch = (t) =>
   )
 const log = (t) => t.page.evaluate(() => window.__log)
 /**
- * 막대가 붙을 · 떨어질 때까지(조건). 쥔 시계에서는 타이머가 t.tick 안에서 돌고 그림은 그 뒤에 붙으므로 읽기 전에 기다린다
+ * 진행 바가 붙을 · 떨어질 때까지(조건). 쥔 시계에서는 타이머가 t.tick 안에서 돌고 그림은 그 뒤에 붙으므로 읽기 전에 기다린다
  * — 쥔 시각은 다음 t.tick까지 서 있어 적힌 때는 그 tick의 끝이다
  */
 const barIs = (t, state) =>
   t.page.locator(BAR).waitFor({ state, timeout: WAIT_MS })
 const said = (t) => t.page.evaluate(() => window.__said)
-// 역할 · 값은 막대(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
+// 역할 · 값은 진행 바(Track)에 — 라벨이 역할 밖 글로 읽히게(결정 174 C7). 루트에는 역할이 없다
 const bar = (t, id) =>
   t.$(`@${id}`).evaluate((root) => {
     const el = root.querySelector('[role="progressbar"]')
@@ -60,7 +60,7 @@ export default [
     slug: "progress",
     tests: {
       "0.1초 이동 — 막대 0번 · 읽기 0번": async (t) => {
-        // 데모의 0.06초 이동 · 막대의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 막대가 잠깐 뜬다
+        // 데모의 0.06초 이동 · 진행 바의 150ms 지연(setTimeout) — 쥔 시계로. 실제 시간이면 주 스레드가 0.15초 넘게 막힐 때 두 타이머가 한꺼번에 돌아 진행 바가 잠깐 뜬다
         await t.openHeld()
         await watch(t)
         await t.$("@fast").click()
@@ -74,7 +74,7 @@ export default [
       },
       "3초 이동 — 150ms 뒤 보이고 주소가 바뀌면 바로 사라짐 · 한 번 읽힘":
         async (t) => {
-          // 막대의 150ms 지연 · 데모의 3초 이동(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 읽기가 3초를 넘겨 막대가 먼저 사라진다
+          // 진행 바의 150ms 지연 · 데모의 3초 이동(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 읽기가 3초를 넘겨 진행 바가 먼저 사라진다
           await t.openHeld({ theme: "web" })
           await watch(t)
           await t.$("@slow").click()
@@ -138,7 +138,7 @@ export default [
           )
         },
       "응답 없는 이동 — 15초 뒤 거둠": async (t) => {
-        // 막대의 15초 거둠(setTimeout) — 쥔 시계로(실제 14 · 15.8초 쉼은 부하에서 늦은 타이머에 15.6초가 됐다)
+        // 진행 바의 15초 거둠(setTimeout) — 쥔 시계로(실제 14 · 15.8초 쉼은 부하에서 늦은 타이머에 15.6초가 됐다)
         await t.openHeld()
         await watch(t)
         await t.$("@never").click()
@@ -153,7 +153,7 @@ export default [
         t.near(l.at(-1)[1], 15000, 300, "누른 때부터 15초")
       },
       "도는 중 다른 링크 — 시간을 다시 세고 깜박이지 않음": async (t) => {
-        // 막대의 15초 거둠(setTimeout) — 쥔 시계로
+        // 진행 바의 15초 거둠(setTimeout) — 쥔 시계로
         await t.openHeld()
         await watch(t)
         await t.$("@never").click()
@@ -210,14 +210,14 @@ export default [
       "진짜 이동(앱 링크) — 기다리는 동안 보이고 도착하면 사라짐": async (
         t
       ) => {
-        // 미리 불러오기까지 붙잡아 서버를 기다리게 한다 — 막대를 읽은 뒤 놓는다(실제 1.5초 늦춤은 부하에서 읽기보다 먼저 풀려 도착했다)
+        // 미리 불러오기까지 붙잡아 서버를 기다리게 한다 — 진행 바를 읽은 뒤 놓는다(실제 1.5초 늦춤은 부하에서 읽기보다 먼저 풀려 도착했다)
         let answer
         const held = new Promise((r) => (answer = r))
         await t.page.route("**/*_rsc=*", async (r) => {
           await held
           await r.continue().catch(() => {})
         })
-        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.7초 쉼은 늦은 타이머에 막대가 아직 없었다)
+        // 진행 바의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.7초 쉼은 늦은 타이머에 진행 바가 아직 없었다)
         await t.openHeld()
         await watch(t)
         await t.$("@real").click()
@@ -232,10 +232,10 @@ export default [
       "뒤로 가기 — 주소가 바뀐 바로 뒤(그림 전)에 뒤로 · 막대가 남지 않음":
         async (t) => {
           // 느린 기계에서 주소가 바뀐 그림이 그려지기 전에 뒤로 가면 currentKey가 누르기 전 값 그대로다(웹킷은 둘이 한 번에 그려짐) —
-          // 스팀덱 리눅스 웹킷에서 막대가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
+          // 스팀덱 리눅스 웹킷에서 진행 바가 15초 돌았다(2026-12-03). 그 늦음을 주입한다: 주소가 바뀐 그 타이머 안에서 뒤로
           await t.open()
           await watch(t)
-          // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15벌 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
+          // 관찰(스팀덱 firefox 한 번 15초 · 맥 firefox 부하 15회 0 · 2026-12-06 — 원인 확인 못 함): popstate · 주소 · 「여기」 글이 바뀐 때(누른 때부터 ms)
           await t.page.evaluate(() => {
             window.__trace = []
             let t0 = performance.now()
@@ -273,9 +273,9 @@ export default [
                 }, 0)
               })
           )
-          // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
+          // 진행 바가 떨어질 때까지(조건) — 옛 패턴은 15초 거둠에야 떨어진다. 그래서 떨어진 때(누른 때부터)를 본다: 3초 이동 + 그림 몇 백 ms
           await barIs(t, "detached")
-          // 막대는 주소가 바뀐 그림에서 떨어지고 뒤로 가기는 그 뒤에 닿는다(파이어폭스는 history.back이 비동기 — 관찰 3012 → 3022ms) — 돌아옴은 조건으로
+          // 진행 바는 주소가 바뀐 그림에서 떨어지고 뒤로 가기는 그 뒤에 닿는다(파이어폭스는 history.back이 비동기 — 관찰 3012 → 3022ms) — 돌아옴은 조건으로
           await t.page.waitForFunction(
             () =>
               document.querySelector('[data-testid="here"]').textContent ===
@@ -298,10 +298,10 @@ export default [
       "뒤로 가기 — 막대를 그린 전환 그리기가 끊긴 뒤(주입) · 막대가 남지 않음":
         async (t) => {
           // 결정 154: 주소가 바뀐 전환 그리기가 「옮겨졌다」(그리는 중 setState)로 go를 지운 뒤 커밋 전에 뒤로 가기에 끊기면, useState는 그 버려진 값
-          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 막대 — 스팀덱 리눅스 firefox 30벌 중 2-6). 그 순서를 주입한다:
-          // 샘플 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 막대보다 먼저 그림) 뒤로 가기를 부르고 popstate가 줄에 서도록 50ms 붙잡은 뒤
-          // 시계(performance.now — React 스케줄러가 양보를 잼)를 멈춰 막대(NavProgress)까지 양보 없이 그리고, 그 뒤 토스트 자리(Region의 placement.startsWith)에서
-          // 시계를 풀어 양보 → 줄에 선 popstate가 그 그리기를 끊는다. 옛 꼴(useState) chromium 4/4 빨강 · 새 꼴(useRenderState) 5/5 초록(2026-12-06)
+          // (lastRenderedState)과 비교해 onPop의 지움을 삼켰다(루트 예약 0 · 15초 거둠까지 진행 바 — 스팀덱 리눅스 firefox 30회 중 2-6). 그 순서를 주입한다:
+          // 샘플 화면이 go=slow를 읽을 때(URLSearchParams.toString — 화면은 진행 바보다 먼저 그림) 뒤로 가기를 호출하고 popstate가 줄에 서도록 50ms 붙잡은 뒤
+          // 시계(performance.now — React 스케줄러가 양보를 잼)를 멈춰 진행 바(NavProgress)까지 양보 없이 그리고, 그 뒤 토스트 영역(Region의 placement.startsWith)에서
+          // 시계를 풀어 양보 → 줄에 선 popstate가 그 그리기를 끊는다. 옛 패턴(useState) chromium 4/4 실패 · 새 패턴(useRenderState) 5/5 통과(2026-12-06)
           await t.page.addInitScript(() => {
             window.__inj = []
             const real = performance.now.bind(performance)
@@ -342,7 +342,7 @@ export default [
           await t.open()
           await watch(t)
           await t.$("@slow").click()
-          // 주입이 두 자리를 다 지났다 — 샘플 화면 · 토스트 자리가 바뀌어 주입이 조용히 빠지면 빨강
+          // 주입이 두 위치를 다 지났다 — 샘플 화면 · 토스트 영역이 바뀌어 주입이 조용히 빠지면 실패
           await t.page.waitForFunction(() => window.__inj.length === 2, null, {
             timeout: WAIT_MS,
           })
@@ -358,7 +358,7 @@ export default [
             null,
             { timeout: WAIT_MS }
           )
-          // 막대가 떨어질 때까지(조건) — 옛 꼴은 15초 거둠에야 떨어진다
+          // 진행 바가 떨어질 때까지(조건) — 옛 패턴은 15초 거둠에야 떨어진다
           await barIs(t, "detached")
           const l = await log(t)
           t.eq(l.map((x) => x[0]).at(-1), "off", "마지막은 꺼짐")
@@ -375,7 +375,7 @@ export default [
         t.eq([await log(t), await said(t)], [[], []], "0번")
       },
       "useNavBusy — 같은 막대가 보였다 사라짐": async (t) => {
-        // 막대의 150ms 지연 · 데모의 0.9초 바쁨(setTimeout) — 쥔 시계로
+        // 진행 바의 150ms 지연 · 데모의 0.9초 바쁨(setTimeout) — 쥔 시계로
         await t.openHeld()
         await watch(t)
         await t.$("@list").click()
@@ -394,7 +394,7 @@ export default [
         t.eq(await said(t), ["페이지를 불러오는 중입니다"], "한 번 읽힘")
       },
       "useNavBusy — 응답이 없으면 15초 뒤 거둠": async (t) => {
-        // 막대의 15초 거둠(setTimeout) — 쥔 시계로
+        // 진행 바의 15초 거둠(setTimeout) — 쥔 시계로
         await t.openHeld()
         await watch(t)
         await t.$("@stuck").click()
@@ -411,7 +411,7 @@ export default [
         t.near(l[1][1], 15000, 300, "15초")
       },
       "막대가 도는 동안 창을 열고 닫음 — 포커스를 빼앗지 않음": async (t) => {
-        // 막대의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 막대가 아직 없었다). 창의 포커스 옮김(rAF)도 쥔 시계 안
+        // 진행 바의 150ms 지연(setTimeout) — 쥔 시계로(실제 0.4초 쉼은 늦은 타이머에 진행 바가 아직 없었다). 창의 포커스 옮김(rAF)도 쥔 시계 안
         await t.openHeld()
         await t.$("@never").click()
         await t.tick(400)
@@ -617,7 +617,7 @@ export default [
           const b = t.$('[data-testid="busy"] button')
           t.eq((await b.innerText()).trim().split("\n")[0], "중단", "글")
           const w = (await t.rect('[data-testid="busy"] button')).w
-          // 처리 중 보장: 첫 누름이 isAborting을 켜고 풀지 않는다(ProgressBar.tsx BusyNote — 타이머 없는 걸쇠)
+          // 처리 중 보장: 첫 클릭이 isAborting을 켜고 풀지 않는다(ProgressBar.tsx BusyNote — 타이머 없는 걸쇠)
           await t.dbl(b)
           await b.click({ force: true })
           t.eq(await t.$("@aborts").textContent(), "1", "한 번")

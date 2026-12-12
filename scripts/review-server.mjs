@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// 검토 서버 — 사용자가 컴포넌트 쪽을 보는 서버를 세션이 켜고 끈다(2026-12-02 사용자 「review.command 지워버리고 그냥 필요할때 네가 서버 끄고 켜고 해」 · 결정 117)
+// 검토 서버 — 사용자가 컴포넌트 페이지를 보는 서버를 세션이 켜고 끈다(2026-12-02 사용자 「review.command 지워버리고 그냥 필요할때 네가 서버 끄고 켜고 해」 · 결정 117)
 //   pnpm review:start  — 검토 빌드(NEXT_PUBLIC_REVIEW=1)를 .next-review에 만들고 http://localhost:3210 에 띄운다(떠 있으면 끄고 새로)
 //   pnpm review:stop   — 끈다
 //   pnpm review:status — 떠 있는지 · 어느 커밋을 빌드했는지
-// 빌드 폴더를 .next와 나눈다(next.config.ts distDir ← KUI_DIST_DIR): 게이트 · 검사의 빌드가 .next를 덮어써도 이 서버는 제 묶음만 내보낸다.
+// 빌드 폴더를 .next와 나눈다(next.config.ts distDir ← KUI_DIST_DIR): 게이트 · 검사의 빌드가 .next를 덮어써도 이 서버는 제 번들만 내보낸다.
 //   예전 결함: review.command 서버와 검사 빌드가 .next 하나를 같이 써서, 사용자가 고친 뒤 화면을 옛 것으로 봄(2026-12-02 D9 판정).
-// 서버는 제 프로세스 묶음(detached)으로 떠서 이 명령이 끝나도 남는다 — 끄는 길은 review:stop 하나(pid 파일의 묶음만 끈다 · 남의 프로세스는 건드리지 않음).
+// 서버는 제 프로세스 그룹(detached)으로 떠서 이 명령이 끝나도 남는다 — 끄는 길은 review:stop 하나(pid 파일의 그룹만 끈다 · 남의 프로세스는 건드리지 않음).
 //   포트에 pid 파일 밖의 서버가 답하면 끄지 않고 멈춘다.
 import { execFileSync, spawn } from "node:child_process"
 import fs from "node:fs"

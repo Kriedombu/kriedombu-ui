@@ -110,14 +110,14 @@
       "tsType": {
         "name": "\"vertical\" | \"horizontal\""
       },
-      "description": "vertical · horizontal(그림 왼쪽 96 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · 꼴 variant flush · inset도 대개 CardGrid가 정함"
+      "description": "vertical · horizontal(그림 왼쪽 96 — 리스트) — 그리드 밖 카드만. CardGrid 안에서는 그리드 orientation이 정함 · variant flush · inset도 대개 CardGrid가 정함"
     },
     "media": {
       "required": true,
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "photo 대신 아무 그림(Photo 시드 색 표지 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
+      "description": "photo 대신 아무 그림(Photo 시드 색 플레이스홀더 등 — 그림 비율을 템플릿에 맞춤) · 위 글 eyebrow · 설명 description · 배지(badges)는 그림 밖 값 다음 줄(세로 photo만 사진 위)",
       "only": "갈래 2"
     }
   },

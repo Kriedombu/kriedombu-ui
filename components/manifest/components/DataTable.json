@@ -3,8 +3,8 @@
   "name": "DataTable",
   "path": "dist/table/DataTable.d.ts",
   "import": "import { DataTable } from \"kriedombu-ui\"",
-  "summary": "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
-  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+  "summary": "같은 형식의 행이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+  "avoid": "이름과 값 읽기는 DetailList · 열이 하나면 List · 셀에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -38,7 +38,7 @@
       "tsType": {
         "name": "readonly T[]"
       },
-      "description": "줄 데이터"
+      "description": "행 데이터"
     },
     "sort": {
       "required": false,
@@ -63,14 +63,14 @@
       "tsType": {
         "name": "(sort: TableSort) => string"
       },
-      "description": "열 머리 정렬을 주소로(링크)"
+      "description": "열 헤더 정렬을 주소로(링크)"
     },
     "rowMenu": {
       "required": false,
       "tsType": {
         "name": "(row: T) => ReactNode"
       },
-      "description": "줄 끝 동작 메뉴(RowMenu)"
+      "description": "행 끝 동작 메뉴(RowMenu)"
     },
     "rowName": {
       "required": false,
@@ -101,7 +101,7 @@
       "tsType": {
         "name": "\"list\" | \"scroll\""
       },
-      "description": "좁을 때 꼴 — 리스트(기본) · 가로 스크롤"
+      "description": "좁을 때 형태 — 리스트(기본) · 가로 스크롤"
     },
     "listItem": {
       "required": false,

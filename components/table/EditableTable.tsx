@@ -1,7 +1,7 @@
 "use client"
 
-// 115 EditableTable — 표의 칸을 늘 입력 칸으로 두고 그 자리에서 고친다(명세 30의 115 · 05 30-14 · 30-18 · 30-24 - 30-30)
-// HTML 표 — 그리드(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 칸 · onSubmitRow 줄)
+// 115 EditableTable — 표의 셀을 늘 입력 칸으로 두고 그 자리에서 고친다(명세 30의 115 · 05 30-14 · 30-18 · 30-24 - 30-30)
+// HTML 표 — 그리드(react-aria grid)를 쓰지 않는다: 화살표가 글자 사이를 옮겨야 한다. 저장 시점은 앱(onChange 글자마다 · onCommit 셀 · onSubmitRow 행)
 // 원본: 대런에 없음. 데모 데모.jsx:50-51 · 137 · 비교7.jsx:14-15 · 컴포넌트.css:144 · 154
 import { Check, X } from "lucide-react"
 import {
@@ -29,7 +29,7 @@ export type EditableColumn = {
   options?: readonly { value: string; label: string }[]
   /** 기본 number면 true */
   isNumeric?: boolean
-  /** 칸 최소 너비(px) — 기본 72 */
+  /** 셀 최소 너비(px) — 기본 72 */
   minWidth?: number
 }
 export type EditableCellValue = {
@@ -41,7 +41,7 @@ export type EditableCellValue = {
 }
 export type EditableRow = {
   id: string
-  /** 칸 이름 「{줄 이름} {열 이름}」의 앞 */
+  /** 셀 이름 「{행 이름} {열 이름}」의 앞 */
   name: string
   cells: Record<string, EditableCellValue>
   isReadOnly?: boolean
@@ -60,11 +60,11 @@ export type EditableTableProps = DomProps & {
   rows: readonly EditableRow[]
   /** 글자마다 */
   onChange: (rowId: string, colId: string, value: string) => void
-  /** 칸을 떠날 때 · Enter — 값이 들어올 때와 같으면 부르지 않는다(05 30-25) */
+  /** 셀을 떠날 때 · Enter — 값이 들어올 때와 같으면 호출하지 않는다(05 30-25) */
   onCommit?: (rowId: string, colId: string, value: string) => void
-  /** 줄 저장 결과(첫 칸 아래) — 「저장함」은 앱이 지울 때까지(05 30-28) */
+  /** 행 저장 결과(첫 셀 아래) — 「저장함」은 앱이 지울 때까지(05 30-28) */
   rowStatus?: Record<string, RowStatus | undefined>
-  /** 줄 끝 버튼 — 있으면 그 버튼과 마지막 칸의 Enter가 onSubmitRow(05 30-29) */
+  /** 행 끝 버튼 — 있으면 그 버튼과 마지막 셀의 Enter가 onSubmitRow(05 30-29) */
   rowAction?: { label: string }
   onSubmitRow?: (rowId: string) => void
   isReadOnly?: boolean
@@ -90,7 +90,7 @@ export function EditableTable({
   const t = copy.editTable
   const ready = useReady()
   const base = useId()
-  // 칸에 들어올 때의 값(Esc) · 마지막으로 알린 값(onCommit을 두 번 부르지 않게)
+  // 셀에 들어올 때의 값(Esc) · 마지막으로 알린 값(onCommit을 두 번 호출하지 않게)
   const entry = useRef(new Map<string, string>())
   const sent = useRef(new Map<string, string>())
   const key = (r: string, c: string) => `${r}\u0000${c}`
@@ -110,7 +110,7 @@ export function EditableTable({
   }
   const editable = columns.filter((c) => c.kind !== "read")
   const last = editable.at(-1)?.id
-  // 열 너비는 칸 최소 너비의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 너비 변화 0(웹킷은 자동 배치에서 메시지가 너비를 흔든다)
+  // 열 너비는 셀 최소 너비의 비율로 고정한다 — 메시지 · 값이 바뀌어도 열 너비 변화 0(웹킷은 자동 배치에서 메시지가 너비를 흔든다)
   const widths = [
     ...columns.map((c) => (c.minWidth ?? 72) + 16),
     ...(rowAction ? [96] : []),
@@ -324,7 +324,7 @@ export function EditableTable({
                                   onSubmitRow?.(row.id)
                               } else if (e.key === "Escape") {
                                 const was = entry.current.get(k)
-                                // 바뀐 칸만 되돌리고 거기서 멈춘다(05 30-26) — 안 바뀌었으면 창의 것
+                                // 바뀐 셀만 되돌리고 거기서 멈춘다(05 30-26) — 안 바뀌었으면 창의 것
                                 if (
                                   was !== undefined &&
                                   was !== e.currentTarget.value

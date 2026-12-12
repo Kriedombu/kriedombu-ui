@@ -3,7 +3,7 @@
   "name": "FileField",
   "path": "dist/input/FileField.d.ts",
   "import": "import { FileField } from \"kriedombu-ui\"",
-  "summary": "폼에 싣는 파일 칸(점선) — 고르고 검사해 앱에 넘김(저장 · 업로드는 앱)",
+  "summary": "폼에 포함하는 파일 필드(점선) — 고르고 검사해 앱에 전달(저장 · 업로드는 앱)",
   "avoid": "버튼 하나로 고르면 FileButton · 사진 순서 관리는 PhotoManager",
   "description": "",
   "jsDocTags": {},
@@ -11,7 +11,7 @@
   "layerEn": "Molecules",
   "part": {
     "slug": "file-field",
-    "title": "파일 칸"
+    "title": "파일 필드"
   },
   "props": {
     "id": {

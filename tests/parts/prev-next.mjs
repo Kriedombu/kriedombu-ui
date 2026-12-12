@@ -1,4 +1,4 @@
-// 120 PrevNext — 명세 60의 테스트 줄 · UC-120 · 05 60·70-11
+// 120 PrevNext — 명세 60의 테스트 · UC-120 · 05 60·70-11
 import { axe } from "../axe.mjs"
 
 const btn = (t, id, name) =>

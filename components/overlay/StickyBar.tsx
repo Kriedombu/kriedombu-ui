@@ -1,6 +1,6 @@
 "use client"
 
-// 60 아래 고정 막대 — 대런 웹 product/cart-picker.tsx:277-862 · 복원-A 60r. 담기 · 거절 · 서버 확인은 앱
+// 60 하단 고정 바 — 대런 웹 product/cart-picker.tsx:277-862 · 복원-A 60r. 담기 · 거절 · 서버 확인은 앱
 import { ChevronDown, ChevronUp } from "lucide-react"
 import {
   Children,
@@ -44,20 +44,20 @@ export type StickyBarProps = DomProps & {
   isExpanded?: boolean
   defaultExpanded?: boolean
   onExpandedChange?: (isExpanded: boolean) => void
-  /** 전체 비우기 — 확인 창은 앱이 연다 */
+  /** 전체 비우기 — 확인 다이얼로그는 앱이 연다 */
   onClear?: () => void
   clearLabel?: string
   /** 거절 · 오류(65) */
   notice?: ReactNode
-  /** 저장 막대(60+) — 바뀐 곳의 수. 0이면 감춘다 */
+  /** 저장 바(60+) — 바뀐 곳의 수. 0이면 숨긴다 */
   changed?: number
-  /** 막대가 사라진 뒤 */
+  /** 바가 사라진 뒤 */
   onHidden?: () => void
-  /** 막대가 사라질 때 포커스 — 없으면 막대 밖 마지막 칸, 그것도 없으면 본문 */
+  /** 바가 사라질 때 포커스 — 없으면 바 밖 마지막 필드, 그것도 없으면 본문 */
   returnFocus?: RefObject<HTMLElement | null>
 }
 
-/** 두 번 누름이 밀려 올라온 다음 줄까지 제거하지 않게 하는 때(ms) */
+/** 두 번 클릭이 밀려 올라온 다음 항목까지 제거하지 않게 하는 때(ms) */
 const AGAIN_MS = 500
 
 type ButtonLike = { isPending?: boolean; isDisabled?: boolean }
@@ -120,10 +120,10 @@ function Bar({
   const open = isExpanded ?? own
   const hasDetail = flat(detail).length > 0
 
-  // 막대 높이를 적는다 — 템플릿 안 sticky는 그 템플릿에, 아니면 쪽 변수 장부(114 usePageVar와 같은 장부)에.
-  //  --kui-float-h(막대 윗변 · 키버전 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 막대 위에 둔다.
-  //  고정(fixed)이면 쉬는 높이(막대 + 띄움 — 키버전 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
-  //  문서 끝 여백은 html padding-bottom 한 곳(결정 161 G14 · WCAG C43). 앱 막대가 아래에 있으면 그 위로 쌓인다(--_below)
+  // 바 높이를 적는다 — 템플릿 안 sticky는 그 템플릿에, 아니면 페이지 변수 장부(114 usePageVar와 같은 장부)에.
+  //  --kui-float-h(바 윗변 · 키버전 올림 포함)는 scroll-padding-bottom · 토스트가 읽어 Tab 포커스와 앵커를 바 위에 둔다.
+  //  고정(fixed)이면 쉬는 높이(바 + 띄움 — 키버전 올림 뺌)를 --kui-bottom-h에 더한다 — 화면 높이가 그만큼 줄고
+  //  문서 끝 여백은 html padding-bottom 한 곳(결정 161 G14 · WCAG C43). 앱 바가 아래에 있으면 그 위로 쌓인다(--_below)
   useEffect(() => {
     const el = bar.current
     if (!el) return
@@ -159,7 +159,7 @@ function Bar({
     }
     write()
     const stop = observeSize(el, write)
-    // 문서에 붙은 sticky — 화면 아래 고정 막대(앱 막대 · 다른 StickyBar) 위에 붙는다
+    // 문서에 붙은 sticky — 화면 하단 고정 바(앱 바 · 다른 StickyBar) 위에 붙는다
     const unlisten =
       position === "sticky" && !frame
         ? onBottomTotal((total) => {
@@ -198,7 +198,7 @@ function Bar({
     }
   }, [position])
 
-  // 키보드 포커스가 막대에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
+  // 키보드 포커스가 바에 가리면 올린다. 마우스 · 터치로 누르는 도중 화면을 옮기면 손을 뗄 때 다른 곳이 눌린다
   useEffect(() => {
     let byPointer = false
     const onPointer = () => {
@@ -215,7 +215,7 @@ function Bar({
         isInside.current = true
         return
       }
-      // 확인 창 · 토스트는 막대가 사라진 뒤 돌아갈 곳이 아니다
+      // 확인 다이얼로그 · 토스트는 바가 사라진 뒤 돌아갈 곳이 아니다
       if (t.closest(OUTSIDE)) return
       isInside.current = false
       last.current =
@@ -236,7 +236,7 @@ function Bar({
     }
   }, [])
 
-  // 막대가 사라지면 그 안의 포커스가 갈 곳을 잃는다 — 열린 창이 다 닫힌 뒤 막대 밖 마지막 칸으로
+  // 바가 사라지면 그 안의 포커스가 갈 곳을 잃는다 — 열린 다이얼로그가 다 닫힌 뒤 바 밖 마지막 필드로
   const hidden = useEffectEvent((el: HTMLElement | null) => {
     const wasInside = isInside.current
     const to = last.current
@@ -268,7 +268,7 @@ function Bar({
     return () => hidden(el)
   }, [])
 
-  // 줄을 제거하면 다음(없으면 앞) 줄의 같은 버튼으로
+  // 항목을 제거하면 다음(없으면 앞) 항목의 같은 버튼으로
   useEffect(() => {
     const g = gone.current
     if (!g || g.li.isConnected) return
@@ -385,12 +385,12 @@ function Bar({
   )
 }
 
-/** 아래 고정 막대 — 합계와 주요 액션을 늘 보인다. changed를 주면 저장 막대(60+) */
+/** 하단 고정 바 — 합계와 주요 액션을 늘 보인다. changed를 주면 저장 바(60+) */
 export function StickyBar(props: StickyBarProps) {
   const copy = useCopy()
   const { changed } = props
   const isShown = changed === undefined || changed > 0
-  // 나타날 때 한 번만 읽는다(05 50-8) — 늘 있는 자리에 처음 수만 적는다
+  // 나타날 때 한 번만 읽는다(05 50-8) — 늘 있는 영역에 처음 수만 적는다
   const [seen, setSeen] = useState(isShown)
   const [first, setFirst] = useState(0)
   if (seen !== isShown) {

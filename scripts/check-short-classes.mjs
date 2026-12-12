@@ -3,7 +3,7 @@
 // 보는 것: 컴포넌트(components/)이 새로 만드는 클래스.
 //   ① components/styles/*.css(그리고 components/ 아래 다른 CSS)의 선택자 속 클래스 ② components/의 TSX · TS에서 className=… 과 cx(…) 안의 글자.
 //   kui-로 시작하면 통과. 아니면 HeroUI 클래스(node_modules/@heroui/styles/dist의 CSS 선택자에서 뽑은 목록)여야 한다 — HeroUI 컴포넌트를 감싸며
-//   그 클래스를 쓰거나 덮는 것은 허용(00-공통 1-3 「HeroUI 3.2.6 컴포넌트를 감싼다」). Tailwind 유틸리티도 짧은 클래스로 본다(패키지가 앱의 Tailwind에 기댐).
+//   그 클래스를 쓰거나 오버라이드하는 것은 허용(00-공통 1-3 「HeroUI 3.2.6 컴포넌트를 감싼다」). Tailwind 유틸리티도 짧은 클래스로 본다(패키지가 앱의 Tailwind에 기댐).
 // 허용 없음. 환경: CLASS_ROOT(위반 주입 테스트용 — 기본 components)
 import { existsSync } from "node:fs"
 
@@ -118,7 +118,7 @@ for (const f of codeFiles) {
             )
           continue
         }
-        // 클래스가 아닌 글자(cx 안의 조건 글 등)는 클래스 꼴이 아니면 넘긴다
+        // 클래스가 아닌 글자(cx 안의 조건 글 등)는 클래스 형식이 아니면 넘긴다
         if (!/^-?[_a-zA-Z][\w:/[\].%-]*$/.test(tok)) continue
         const key = `${index}:${tok}`
         if (seen.has(key)) continue

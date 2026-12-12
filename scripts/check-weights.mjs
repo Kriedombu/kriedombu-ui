@@ -3,10 +3,10 @@
 // 두 쪽을 본다(이유: CSS만 보면 브라우저 기본(h · th · b · strong)과 HeroUI · 앱 Tailwind가 굵게 만든 글을 놓치고, 그려진 쪽만 보면 올림 · 선택처럼
 //   데모가 그 상태로 띄우지 않은 규칙을 놓친다).
 //   ① CSS — components/styles/*.css에서 font-weight 600 이상(수 · bold · bolder · var(--kui-weight-title|strong))인 규칙의 선택자가 PLACES에 있는가
-//   ② 그려진 쪽 — pnpm build:review 뒤 데모 앱의 컴포넌트 쪽마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
+//   ② 그려진 쪽 — pnpm build:review 뒤 데모 앱의 컴포넌트 페이지마다(1280 · 라이트 · web · 촘촘) 글이 있는 요소 가운데 계산된 굵기 600 이상이
 //      PLACES의 선택자 안이거나 제목(h1-h6 · role=heading) · 표 헤더(th · role=columnheader) 안인가
-// PLACES의 줄마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "컴포넌트 명세"는 컴포넌트 명세 줄만, "데모"은 데모(05 머리 「데모 전체 승인」)만 근거라
-//   05에 예외 줄이 필요한 것(보고에 적는다). app: true는 패키지 CSS가 아니라 앱 글의 자리 — ②에서만 본다(①의 자리 · 쓰이지 않은 자리에 넣지 않음).
+// PLACES의 항목마다 근거. tier "공통"은 00-공통 3 · 05가 근거, "컴포넌트 명세"는 컴포넌트 명세 줄만, "데모"은 데모(05 머리 「데모 전체 승인」)만 근거라
+//   05에 예외 줄이 필요한 것(보고에 적는다). app: true는 패키지 CSS가 아니라 앱 글의 위치 — ②에서만 본다(①의 위치 · 쓰이지 않은 위치에 넣지 않음).
 // 환경: WEIGHTS_STATIC=1(①만) · ONLY=slug,… · STYLES_DIR · KUI_BASE
 import { chromium } from "playwright"
 
@@ -53,7 +53,7 @@ const PLACES = [
       // 디스플레이 스케일(결정 161 G5 · 규칙 4.8 — Radix 7 · 8 · 9 · 굵기 700): 첫 화면 밴드 제목(G4-9 — OverviewPage hero) · 큰 제목 PageHead size="display"
       ".kui-display-hero",
       ".kui-display-head",
-      // 푸터 열 제목(h2 — 결정 161 G1-5 다 · GOV.UK footer navigation 열 제목) — 묶음 제목
+      // 푸터 열 제목(h2 — 결정 161 G1-5 다 · GOV.UK footer navigation 열 제목) — 그룹 제목
       ".kui-site-frame-group-title",
     ],
   },
@@ -237,7 +237,7 @@ for (const f of walk(DIR, /\.css$/))
   }
 const unused = [...ALL.keys()].filter((k) => !used.has(k))
 
-// 시간 제한 단위 = 한 쪽(/parts/<slug> — 굵은 글 한 번 훑기). 상한 = 30초 — 2026-12-01 잰 가장 긴 쪽 0.7초(/parts/grid)의 약 43배 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 페이지(/parts/<slug> — 굵은 글 한 번 훑기). 상한 = 30초 — 2026-12-01 측정한 가장 긴 페이지 0.7초(/parts/grid)의 약 43배 · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(30_000)
 // ② 그려진 쪽
 let pages = 0
@@ -266,7 +266,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         .map((s) => s.replace(/:hover/g, ""))
         .join(", "),
     }))
-    const seen = new Map() // 같은 자리(컴포넌트 · 요소)는 한 번만
+    const seen = new Map() // 같은 위치(컴포넌트 · 요소)는 한 번만
     const one = async (own, slug) => {
       const ctx = own(
         await browser.newContext({
@@ -337,7 +337,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
     await Promise.all(
       Array.from({ length: 4 }, async () => {
         while (queue.length) {
-          // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
+          // 페이지 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 페이지 이름으로 실패
           const slug = queue.shift()
           await runUnit(`/parts/${slug}`, LIMIT, (own) => one(own, slug)).catch(
             (e) => bad.push(failLine(`/parts/${slug}`, e))
@@ -351,7 +351,7 @@ if (process.env.WEIGHTS_STATIC !== "1") {
         `② 그려진 쪽 [${f.slot || "슬롯 없음"}] ${f.tag}${f.cls ? "." + f.cls : ""} ${f.w} 「${f.text}」 — ${f.slugs.slice(0, 4).join(" · ")}${f.slugs.length > 4 ? ` 외 ${f.slugs.length - 4}` : ""}`
       )
   } catch (e) {
-    // 목차 단위가 넘거나 쪽이 없음 — 이름 있는 실패 한 줄로
+    // 목차 단위가 넘거나 페이지가 없음 — 이름 있는 실패 한 줄로
     bad.push(failLine("② 실행 오류", e))
   } finally {
     server.stop()

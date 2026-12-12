@@ -1,9 +1,9 @@
 "use client"
 
-// 54 SummaryPanel · AsidePanel · ActivityPanel — 요약 판 · 사이드 영역 · 활동 카드(명세 40의 54 · 05 40-15 · 40-16 · 40-17)
-// 원본: 대런 어드민 components/kit/side-panel.tsx:12-61 · 77-126 · 웹 checkout-form.tsx:510-533(따라오는 판)
-// 따라옴(isSticky)은 제거했다 — 따라오는 길은 템플릿 하나(DetailPage · FormPage asideSticky · 결정 161 G7-8). 판 · 카드에 따라옴을 두는 레퍼런스가 없고(Polaris Card · Carbon Tile · Radix Card)
-// 한 사이드 영역 안 판 둘이 같은 top에 겹쳐 올라타는 꼴을 막는다
+// 54 SummaryPanel · AsidePanel · ActivityPanel — 요약 패널 · 사이드 영역 · 활동 카드(명세 40의 54 · 05 40-15 · 40-16 · 40-17)
+// 원본: 대런 어드민 components/kit/side-panel.tsx:12-61 · 77-126 · 웹 checkout-form.tsx:510-533(sticky 패널)
+// sticky(isSticky)는 제거했다 — sticky로 두는 길은 템플릿 하나(DetailPage · FormPage asideSticky · 결정 161 G7-8). 패널 · 카드에 sticky를 두는 레퍼런스가 없고(Polaris Card · Carbon Tile · Radix Card)
+// 한 사이드 영역 안 패널 둘이 같은 top에 겹쳐 올라타는 패턴을 막는다
 // 활동의 아바타는 88 Avatar(크기 text — 본문 줄 + 보조 줄, 장식)
 import type { ReactNode } from "react"
 
@@ -19,7 +19,7 @@ export type SummaryPanelProps = DomProps & {
   /** 제목 아래 번호 등 */
   meta?: ReactNode
   children?: ReactNode
-  /** 버튼 그룹 — 판(부모 480 이하)에서 꽉 찬다 */
+  /** 버튼 그룹 — 패널(부모 480 이하)에서 꽉 찬다 */
   footer?: ReactNode
 }
 
@@ -63,7 +63,7 @@ export type AsidePanelProps = DomProps & {
   children: ReactNode
 }
 
-/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 판은 section이 된다 */
+/** 상세 오른쪽 열 — 카드들을 세로로. 안의 요약 패널은 section이 된다 */
 export function AsidePanel({ children, ...rest }: AsidePanelProps) {
   return (
     <aside {...domProps(rest, "aside-panel")} className="kui-aside">
@@ -77,7 +77,7 @@ export type Activity = {
   who: string
   /** 무엇을 */
   what: ReactNode
-  /** 언제 — 글 꼴은 앱 */
+  /** 언제 — 글 형식은 앱 */
   when: ReactNode
 }
 

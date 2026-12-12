@@ -1,10 +1,10 @@
-// 빈줄 탐침(결정 183 · 스크린 리더 N2) — 결정 177의 시각적으로 숨긴 텍스트 앞뒤 공백 의사 요소(.kui-sr-only ::before · ::after "\00a0")가 블록 자리에서
-// NVDA 「빈줄」을 만든 꼴(22 → 91)과 고침 후보를 한 페이지에 모아 스크린 리더가 읽은 말을 남긴다.
+// 빈줄 탐침(결정 183 · 스크린 리더 N2) — 결정 177의 시각적으로 숨긴 텍스트 앞뒤 공백 의사 요소(.kui-sr-only ::before · ::after "\00a0")가 블록 위치에서
+// NVDA 「빈줄」을 만든 패턴(22 → 91)과 고침 후보를 한 페이지에 모아 스크린 리더가 읽은 말을 남긴다.
 // 근거: NVDA speech.py BLANK_CHUNK_CHARS(nbsp 포함 — 그 글자만 든 줄은 「빈줄」) · gecko_ia2.cpp(display가 inline류가 아니면 블록 —
 // 절대 위치 span은 CSS blockification으로 block) · Drupal #3591112 댓글 31(content: "\00a0" / "" — 대체 글을 비우면 Chromium이
 // 접근성 트리에서 의사 요소를 뺌 · Blink web_tests accessibility/css-alt-text.html) · GOV.UK PR #3836
-// 가르는 것: ① 블록 자리(1–9) — 지금 꼴은 빈줄, 의사 요소 없음 · 대체 글 비움은 빈줄이 없어야 고침 후보
-//            ② 띄어쓰기 자리(10–15) — 대체 글 비움에서도 띄어 읽혀야 클래스 하나로 끝남(아니면 인라인용 · 블록용 둘로 나눔)
+// 가르는 것: ① 블록 위치(1–9) — 지금 패턴은 빈줄, 의사 요소 없음 · 대체 글 비움은 빈줄이 없어야 고침 후보
+//            ② 띄어쓰기 위치(10–15) — 대체 글 비움에서도 띄어 읽혀야 클래스 하나로 끝남(아니면 인라인용 · 블록용 둘로 나눔)
 // 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record blank-probe` → .sr-out/<스크린 리더>-probe/blank-probe.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -25,7 +25,7 @@ const CSS = `
 .b{display:block}
 `
 const TABLE = `<table><caption>주간 매출</caption><tr><th>1주</th><td>10건</td></tr><tr><th>2주</th><td>12건</td></tr></table>`
-// [번호, 무엇, 갈래(빈줄 · 띄움), 기대, HTML]
+// [번호, 무엇, 종류(빈줄 · 띄움), 기대, HTML]
 export const CASES = [
   [
     "1",

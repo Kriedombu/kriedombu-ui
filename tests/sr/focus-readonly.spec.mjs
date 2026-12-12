@@ -1,6 +1,6 @@
-// 읽기 전용 포커스 탐침(결정 184 뒤) — 날짜 · 시간 칸의 읽기 전용이 Tab으로 들어갔을 때(포커스 모드)도 들리는지 남긴다.
+// 읽기 전용 포커스 탐침(결정 184 뒤) — 날짜 · 시간 필드의 읽기 전용이 Tab으로 들어갔을 때(포커스 모드)도 들리는지 남긴다.
 // 브라우즈 모드(↓)에서는 바로 앞 라벨 줄 「… 읽기 전용」으로 들렸고(NVDA 4차), Tab으로 바로 들어가면 그 줄을 지나치므로
-// 구획을 읽을 때 묶음 이름에서 들려야 한다. 대조로 쪽마다 읽기 전용이 아닌 첫 칸도 함께 잰다
+// 세그먼트를 읽을 때 그룹 이름에서 들려야 한다. 대조로 페이지마다 읽기 전용이 아닌 첫 필드도 함께 검사한다
 // 돌리기: `pnpm sr:record focus-readonly.spec` → .sr-out/<스크린 리더>-probe/focus-readonly-<slug>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -38,7 +38,7 @@ for (const slug of SLUGS)
   test(`읽기 전용 포커스 — ${slug}`, async ({ page, sr, browserName }) => {
     await openReady(page, `/parts/${slug}`)
     await enterWebContent(page, sr, browserName)
-    // 잴 칸마다 앞에 포커스 자리(버튼)를 두고 표시한다 — 거기서 Tab을 누르면 그 칸의 첫 구획이다
+    // 검사할 필드마다 앞에 포커스 위치(버튼)를 두고 표시한다 — 거기서 Tab을 누르면 그 필드의 첫 세그먼트이다
     const groups = await page.evaluate(() => {
       const nameOf = (g) =>
         g.getAttribute("aria-label") ??
@@ -79,14 +79,14 @@ for (const slug of SLUGS)
       for (let n = 0; n < g.segments; n++) {
         await sr.clearSpokenPhraseLog()
         // capture: true — 말이 1초 끊길 때까지 모두 받는다. 기본("initial")은 첫 마디 하나만 받고 뒷말을 버려(guidepup NVDAClient.js),
-        // 보통 칸의 첫 Tab에서 그룹 이름만 남았다(2026-12-11 — 읽기 모드가 바뀌며 말이 둘로 나뉘는 자리인지 이것으로 가른다)
+        // 보통 필드의 첫 Tab에서 그룹 이름만 남았다(2026-12-11 — 읽기 모드가 바뀌며 말이 둘로 나뉘는 위치인지 이것으로 가른다)
         await sr.press("Tab", { capture: true })
         const said = await sr.spokenPhraseLog()
         g.steps.push({
           said,
-          // 구획의 역할 말(값조절기)이 없음
+          // 세그먼트의 역할 말(값조절기)이 없음
           noRole: !said.join(" ").includes("값조절기"),
-          // 정말 그 칸의 구획에 섰는지
+          // 정말 그 필드의 세그먼트에 섰는지
           focus: await page.evaluate(() => {
             const e = document.activeElement
             return `${e?.getAttribute("role") ?? e?.localName} ${e?.getAttribute("aria-label") ?? ""} readonly=${e?.getAttribute("aria-readonly") ?? "-"}`

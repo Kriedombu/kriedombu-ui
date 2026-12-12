@@ -17,7 +17,7 @@ export const STATUS: Part[] = [
     no: "65",
     slug: "alert",
     name: "Alert",
-    title: "본문 알림",
+    title: "본문 얼럿",
     group: notice,
     layer: "분자",
     load: () => import("../_demos/alert"),

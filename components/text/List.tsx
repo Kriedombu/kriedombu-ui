@@ -5,7 +5,7 @@ import { Children, type ReactNode } from "react"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 type ListBase = DomProps & {
-  /** 줄 — items 또는 children 가운데 하나 */
+  /** 항목 — items 또는 children 가운데 하나 */
   items?: readonly ReactNode[]
   children?: ReactNode
 }

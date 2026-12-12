@@ -2,8 +2,8 @@
 
 // 51 Disclosure · DisclosureGroup · LatestFold — 펼치는 카드 · 공지 접기(명세 40의 51 · 05 40-7 · 40-8 · 40-9)
 // line = HeroUI Accordion · card · divided = details/summary(자바스크립트 없이 열림) · Disclosure · LatestFold = HeroUI Disclosure
-// 펼침 모션은 모든 꼴이 같은 값(W2 판정 2-2 · W2 D2 51 — 150ms · card.css 「51 펼침 모션」). card · divided는 line(HeroUI Accordion ·
-// react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 재어 주고 CSS가 높이 · 투명도를 전환한다(세 엔진).
+// 펼침 모션은 모든 variant가 같은 값(W2 판정 2-2 · W2 D2 51 — 150ms · card.css 「51 펼침 모션」). card · divided는 line(HeroUI Accordion ·
+// react-aria useDisclosure)과 같은 법: 자바스크립트가 펼친 안의 높이를 측정해 주고 CSS가 높이 · 투명도를 전환한다(세 엔진).
 // ::details-content + interpolate-size는 Chromium만이라 쓰지 않는다. 자바스크립트가 없으면 모션 없이 열림
 // 원본: 대런 웹 components/home/notice-fold.tsx:29-109 · app/(site)/faq/page.tsx:67-90 · components/kit/narrow-fold.tsx:19-75 · 복원-D:250-252
 import { Accordion, Disclosure as HeroDisclosure } from "@heroui/react"
@@ -39,7 +39,7 @@ const GroupContext = createContext<GroupValue>({
 })
 
 export type DisclosureGroupProps = DomProps & {
-  /** line = 상세 아래 내용 · card = 질문마다 흰 판 · divided = 줄만(묶음 사이 선 · 머리 600). 펼침 모션은 모든 꼴 같음(150ms) */
+  /** line = 상세 아래 내용 · card = 질문마다 흰 패널 · divided = 줄만(그룹 사이 선 · 헤더 600). 펼침 모션은 모든 variant 같음(150ms) */
   variant?: "line" | "card" | "divided"
   /** 펼친 것 — 조절할 때(card · divided는 details의 open) */
   expandedKeys?: Keys
@@ -47,7 +47,7 @@ export type DisclosureGroupProps = DomProps & {
   onExpandedChange?: (keys: Set<string>) => void
   /** line만 — card · divided는 늘 여럿을 함께 펼칠 수 있다 */
   allowsMultipleExpanded?: boolean
-  /** 머리의 제목 단계(line) */
+  /** 헤더의 제목 단계(line) */
   headingLevel?: HeadingLevel
   "aria-label"?: string
   children: ReactNode
@@ -179,7 +179,7 @@ export function DisclosureItem({
   )
 }
 
-/** 전환 시간(ms) — 계산된 transition-duration 가운데 가장 긴 것. 모션 줄이기(base.css 0.01ms · 꼴의 none)면 0 */
+/** 전환 시간(ms) — 계산된 transition-duration 가운데 가장 긴 것. 모션 줄이기(base.css 0.01ms · variant의 none)면 0 */
 const motionMs = (el: Element) => {
   const ms = Math.max(
     ...getComputedStyle(el)
@@ -190,8 +190,8 @@ const motionMs = (el: Element) => {
 }
 
 /**
- * card · divided의 한 칸 — details/summary(자바스크립트 없이 열림). 펼친 안(.kui-faq-panel)에 전환이 있으면(동작 줄이기가 아닐 때) 누를 때
- * 높이를 재어 0 ↔ 내용 높이로 옮긴다: 열 때는 바로 open을 켜고 높이 0에서, 접을 때는 모션이 끝난 뒤 open을 끈다(그동안 data-closing —
+ * card · divided의 한 항목 — details/summary(자바스크립트 없이 열림). 펼친 안(.kui-faq-panel)에 전환이 있으면(동작 줄이기가 아닐 때) 누를 때
+ * 높이를 측정해 0 ↔ 내용 높이로 옮긴다: 열 때는 바로 open을 켜고 높이 0에서, 접을 때는 모션이 끝난 뒤 open을 끈다(그동안 data-closing —
  * 꺾쇠가 함께 돈다). 움직이는 동안만 펼친 안을 자른다(data-moving — 다 펼치면 안의 포커스 링이 잘리지 않게)
  */
 function FoldDetails({
@@ -225,7 +225,7 @@ function FoldDetails({
       d.open = true
     } else d.dataset.closing = ""
     p.dataset.moving = ""
-    // 처음 값은 전환 없이 놓는다 — 투명도 1 → 0을 전환으로 놓으면 곧 0 → 1로 돌아가 「되돌림」으로 셈해 모션이 지워진다(세 엔진에서 잼)
+    // 처음 값은 전환 없이 놓는다 — 투명도 1 → 0을 전환으로 놓으면 곧 0 → 1로 돌아가 「되돌림」으로 계산해 모션이 지워진다(세 엔진에서 잼)
     const fromOpacity = open && from === 0 ? "0" : getComputedStyle(p).opacity
     p.style.transition = "none"
     p.style.height = `${from}px`
@@ -308,7 +308,7 @@ export type DisclosureProps = DomProps & {
   children: ReactNode
 }
 
-/** 두 줄 머리 하나 */
+/** 두 줄 헤더 하나 */
 export function Disclosure({
   title,
   subtitle,
@@ -323,7 +323,7 @@ export function Disclosure({
 }: DisclosureProps) {
   const root = useRef<HTMLDivElement>(null)
   const [inner, setInner] = useState(defaultExpanded)
-  // 좁은 너비에서만 접는 칸 — 하이드레이션 전에는 펼친 채(서버 · 자바스크립트 꺼짐), 붙은 뒤 너비를 재서 정한다
+  // 좁은 너비에서만 접는 영역 — 하이드레이션 전에는 펼친 채(서버 · 자바스크립트 꺼짐), 하이드레이션 후 너비를 측정해 정한다
   const [wide, setWide] = useState<boolean | null>(null)
   const [userOpen, setUserOpen] = useState<boolean | null>(null)
   useEffect(() => {
@@ -398,7 +398,7 @@ export type LatestFoldProps = DomProps & {
   /** 「공지」 */
   title: string
   headingLevel?: HeadingLevel
-  /** 게시일이 가장 늦은 것(앱이 골라 넘김) */
+  /** 게시일이 가장 늦은 것(앱이 골라 전달) */
   latest: { title: string; href: string }
   items: readonly LatestFoldItem[]
   /** 「공지 모두 보기」 */
@@ -418,7 +418,7 @@ export function LatestFold({
   const [open, setOpen] = useState(false)
   const titleId = useId()
   const Heading = `h${headingLevel}` as const
-  // 목록에 최신이 들어 있으면 뺀다 · 0개면 최신 한 줄만(05 40-9)
+  // 목록에 최신이 들어 있으면 뺀다 · 0개면 최신 한 항목만(05 40-9)
   const rows = items.filter((i) => i.href !== latest.href)
   const head = (
     <div className="kui-latest-head">
@@ -448,7 +448,7 @@ export function LatestFold({
       )}
     </div>
   )
-  // 바깥 상자가 부모 너비를 재는 컨테이너(판의 여백을 빼지 않고 부모 560을 본다)
+  // 바깥 상자가 부모 너비를 측정하는 컨테이너(패널의 여백을 빼지 않고 부모 560을 본다)
   return (
     <div className="kui-latest-box">
       <section

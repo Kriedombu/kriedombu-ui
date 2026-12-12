@@ -217,7 +217,7 @@ export default function FieldDemo() {
           <TestOut data-testid="sent">{sent}</TestOut>
         </form>
       </Section>
-      <Section id="submit" title="첫 오류 칸으로 포커스">
+      <Section id="submit" title="첫 오류 필드로 포커스">
         <form
           data-testid="form"
           noValidate
@@ -441,7 +441,7 @@ export default function FieldDemo() {
           className="demo-scroll"
           data-scroll-x=""
           role="region"
-          aria-label="좁은 묶음 399"
+          aria-label="좁은 그룹 399"
           tabIndex={0}
         >
           <div style={{ width: 399 }}>

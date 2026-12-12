@@ -1,4 +1,4 @@
-// CHANGELOG.md 판 절 읽기 — GitHub 릴리스 본문(scripts/release-notes.mjs)이 쓴다(결정 196 후속)
+// CHANGELOG.md 버전 섹션 읽기 — GitHub 릴리스 본문(scripts/release-notes.mjs)이 쓴다(결정 196 후속)
 
 /** CHANGELOG 글 → [{ version, body }](위에서 아래 순서) */
 export function changelogSections(text) {

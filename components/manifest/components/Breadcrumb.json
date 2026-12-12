@@ -25,7 +25,7 @@
       "tsType": {
         "name": "readonly Crumb[]"
       },
-      "description": "{ label, href? } — 첫 칸 「홈」 · 마지막은 href 없이"
+      "description": "{ label, href? } — 첫 항목 「홈」 · 마지막은 href 없이"
     },
     "placement": {
       "required": false,
@@ -42,7 +42,7 @@
       "tsType": {
         "name": "number"
       },
-      "description": "마지막 칸 최대 글자 — 넘치면 말줄임"
+      "description": "마지막 항목 최대 글자 — 넘치면 말줄임"
     },
     "label": {
       "required": false,

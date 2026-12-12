@@ -161,7 +161,7 @@ export default function SearchFieldDemo() {
               setOpen(false)
             }}
           >
-            <Log id="esc" label="창 안 검색" />
+            <Log id="esc" label="다이얼로그 안 검색" />
           </div>
         )}
         <TestOut data-testid="esc-count">{esc}</TestOut>
@@ -203,7 +203,7 @@ export default function SearchFieldDemo() {
           />
           <SearchField
             data-testid="hidden"
-            label="결과 글을 감춘 검색"
+            label="결과 글을 숨긴 검색"
             resultText="3개"
             showResult={false}
           />

@@ -1,10 +1,10 @@
 // 하위 컴포넌트 이름 내보내기 검사(D6 설치 테스트 결함 · 명세 00-공통 2) — "use client" 파일이 내보낸 컴포넌트의 점 붙은 하위 컴포넌트
-// (Object.assign(루트, { Root }) · 루트.Root = … 꼴의 SideNav.Root)마다 같은 진입점에 이름 내보내기 <컴포넌트><하위>(SideNavRoot)가 있는가.
+// (Object.assign(루트, { Root }) · 루트.Root = … 형식의 SideNav.Root)마다 같은 진입점에 이름 내보내기 <컴포넌트><하위>(SideNavRoot)가 있는가.
 //   이유: "use client" 파일의 내보낸 값은 서버 컴포넌트에서 클라이언트 참조 하나라 속성이 없다 — 서버에서 SideNav.Root는 undefined
 //   (prerender 「Element type is invalid」). React 문서 「'use client'」 — 직렬화되는 것은 내보낸 이름뿐
 // 보는 것: package.json exports의 JS 진입점마다(contract-kui.mjs와 같은 짝) 내보낸 값 → 선언한 파일 머리에 "use client"가 있으면
 //   그 값의 타입에서 대문자로 시작하고 부를 수 있는 속성(계약의 parts와 같은 기준)마다 속성 값의 선언을 찾아
-//   같은 진입점이 이름 <컴포넌트><하위>로 같은 선언을 내보내는지 본다. 이름이 다르거나 · 없거나 · 이름 없는 함수(속성 자리에 바로 쓴 화살표)면 실패
+//   같은 진입점이 이름 <컴포넌트><하위>로 같은 선언을 내보내는지 본다. 이름이 다르거나 · 없거나 · 이름 없는 함수(속성 위치에 바로 쓴 화살표)면 실패
 // 서버 파일(Prose — "use client" 없음)의 점 붙은 이름은 서버에서도 열리므로 보지 않는다
 import { readFileSync } from "node:fs"
 import path from "node:path"

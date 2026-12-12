@@ -37,7 +37,7 @@ export default function CharacterCountDemo() {
       <Section
         id="over"
         title="넘겨 적고 오류(23+)"
-        note="「상호」의 오류 글은 앱이 서버의 답(이미 등록된 상호)을 넘긴 것 — 글자 수가 넘치면 넘침(컴포넌트의 글)이 앱의 오류 · 주의보다 앞섬"
+        note="「상호」의 오류 글은 앱이 서버의 답(이미 등록된 상호)을 전달한 것 — 글자 수가 넘치면 넘침(컴포넌트의 글)이 앱의 오류 · 주의보다 앞섬"
       >
         <div style={COLS}>
           <TextArea

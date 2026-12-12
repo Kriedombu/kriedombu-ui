@@ -3,8 +3,8 @@
   "name": "EditableTable",
   "path": "dist/table/EditableTable.d.ts",
   "import": "import { EditableTable } from \"kriedombu-ui\"",
-  "summary": "여러 줄 · 여러 칸을 표에서 함께 고칠 때 — 품목 · 가격",
-  "avoid": "한 줄씩 깊게 고치면 FormDialog · EditableSection · 읽는 표는 DataTable",
+  "summary": "여러 행 · 여러 셀을 표에서 함께 고칠 때 — 품목 · 가격",
+  "avoid": "한 행씩 깊게 고치면 FormDialog · EditableSection · 읽는 표는 DataTable",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -38,7 +38,7 @@
       "tsType": {
         "name": "readonly EditableRow[]"
       },
-      "description": "줄 데이터"
+      "description": "행 데이터"
     },
     "onChange": {
       "required": true,
@@ -51,14 +51,14 @@
       "tsType": {
         "name": "(rowId: string, colId: string, value: string) => void"
       },
-      "description": "칸을 떠날 때 저장"
+      "description": "셀을 떠날 때 저장"
     },
     "rowStatus": {
       "required": false,
       "tsType": {
         "name": "Record<string, RowStatus | undefined>"
       },
-      "description": "줄마다 저장 중 · 오류"
+      "description": "행마다 저장 중 · 오류"
     },
     "rowAction": {
       "required": false,
@@ -118,7 +118,7 @@
     {
       "id": "editable-table--2",
       "name": "데모 앱 /parts/editable-table",
-      "snippet": "import { EditableTable } from \"kriedombu-ui\"\n\n<EditableTable\n  label=\"창 안 품목\"\n  columns={[{ id: \"item\", label: \"품목\", kind: \"text\", minWidth: 160 }]}\n  rows={rows.map((r) => ({\n    id: r.id,\n    name: r.name,\n    cells: { item: { value: r.item } },\n  }))}\n  onChange={(r, _c, v) =>\n    setRows((all) => all.map((x) => (x.id === r ? { ...x, item: v } : x)))\n  }\n/>"
+      "snippet": "import { EditableTable } from \"kriedombu-ui\"\n\n<EditableTable\n  label=\"다이얼로그 안 품목\"\n  columns={[{ id: \"item\", label: \"품목\", kind: \"text\", minWidth: 160 }]}\n  rows={rows.map((r) => ({\n    id: r.id,\n    name: r.name,\n    cells: { item: { value: r.item } },\n  }))}\n  onChange={(r, _c, v) =>\n    setRows((all) => all.map((x) => (x.id === r ? { ...x, item: v } : x)))\n  }\n/>"
     },
     {
       "id": "editable-table--3",

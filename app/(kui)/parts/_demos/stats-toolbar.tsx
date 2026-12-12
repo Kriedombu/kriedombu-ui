@@ -53,7 +53,7 @@ function Toolbar() {
   const [b, setB] = useState(to)
   const [error, setError] = useState("")
   const periodRef = useRef<HTMLDivElement>(null)
-  // 칸마다 감싼 자리 — 틀린 칸의 첫 구획에 포커스(105 focusFirstError — 컴포넌트 안쪽을 부르지 않는다)
+  // 필드마다 감싼 영역 — 틀린 필드의 첫 세그먼트에 포커스(105 focusFirstError — 컴포넌트 안쪽을 import하지 않는다)
   const startWrap = useRef<HTMLDivElement>(null)
   const endWrap = useRef<HTMLDivElement>(null)
   const back = () =>
@@ -66,7 +66,7 @@ function Toolbar() {
     back()
   }
   const apply = () => {
-    // 차례: 시작 → 끝 → 앞뒤 → 오늘 → 한도(05 30-37). 포커스는 틀린 첫 칸
+    // 차례: 시작 → 끝 → 앞뒤 → 오늘 → 한도(05 30-37). 포커스는 틀린 첫 필드
     const why = !a
       ? "시작일을 입력해 주십시오"
       : !b
@@ -98,7 +98,7 @@ function Toolbar() {
   const csv = `/parts/stats-toolbar?csv=1&unit=${unit.key}&period=${period}`
   return (
     <div className="grid gap-[var(--kui-k)]">
-      {/* 단위 링크(nav) · 기간 버튼 · 내려받기를 묶은 툴바 — 탐색 랜드마크 안에 탐색을 겹치지 않는다(결정 174 G6) */}
+      {/* 단위 링크(nav) · 기간 버튼 · 내려받기를 묶은 툴바 — 탐색 랜드마크 안에 탐색을 겹치지 않는다 */}
       <div
         role="group"
         aria-label="통계 도구"

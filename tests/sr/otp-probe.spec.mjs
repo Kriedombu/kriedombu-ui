@@ -1,14 +1,14 @@
 // OTP 탐침(D17 · VoiceOver R4) — otp-field 데모 「상태 · 채움」(6칸 중 「123」) 칸에서 VoiceOver 다음 이동이 「123」 ↔ 빈 말을 맴돌아
-// 페이지 끝으로 못 간다(맥 2026-12-10 · 옛 기록도 같은 자리 · 바로 앞 「빈 칸」은 지나감). 원인 꼴을 가르려고 칸 하나만 남긴 꼴 다섯을 듣는다:
-//   채움-그대로(지금) · 채움-정적복제(같은 DOM을 복제 — input-otp 스크립트 없음) · 채움-칸감춤제거(슬롯 묶음 aria-hidden 뺌 — 결정 174 C5 앞 꼴) ·
-//   가득-그대로(6칸 다 참) · 빈칸-그대로(지나가던 꼴 — 대조)
+// 페이지 끝으로 못 간다(맥 2026-12-10 · 옛 기록도 같은 위치 · 바로 앞 「빈 칸」은 지나감). 원인 패턴을 가르려고 칸 하나만 남긴 variant 다섯을 듣는다:
+//   채움-그대로(지금) · 채움-정적복제(같은 DOM을 복제 — input-otp 스크립트 없음) · 채움-칸감춤제거(슬롯 그룹 aria-hidden 뺌 — 결정 174 C5 앞 패턴) ·
+//   가득-그대로(6칸 다 참) · 빈칸-그대로(지나가던 variant — 대조)
 // 정적복제만 지나가면 겹친 구조가 아니라 스크립트(포커스 · 선택 영역 처리) 탓이다
 // 2차(2026-12-11 · 결정 183 OTP): 1차에서 정적복제만 지나갔다 → 스크립트의 어느 것인지 가른다. 후보 셋(input-otp 1.5.0 src/input.tsx):
 //   포커스 때 선택 다시 잡기(_focusListener 313–322줄) · selectionchange 때 다시 잡기(102–164줄) · 값 · 포커스가 바뀐 뒤 input 사건 보내기(250–268줄)
-//   선택끔(setSelectionRange를 모두 무시) · 포커스선택끔(포커스 사건 안에서 부른 것만 무시) · 사건끔(input 사건 보내기를 무시) ·
+//   선택끔(setSelectionRange를 모두 무시) · 포커스선택끔(포커스 사건 안에서 호출한 것만 무시) · 사건끔(input 사건 보내기를 무시) ·
 //   복제-포커스선택(정적 복제에 「포커스 때 끝으로 선택」만 더함 — 갇히면 그것만으로 충분하다는 뜻)
-//   꼴마다 쪽 안 사건(포커스 · 선택 · setSelectionRange 부름)을 log에 남긴다
-// 꼴 고르기: OTP_CASES=이름,…(기본은 2차 꼴)
+//   variant마다 페이지 안 사건(포커스 · 선택 · setSelectionRange 호출)을 log에 남긴다
+// variant 고르기: OTP_CASES=이름,…(기본은 2차 variant)
 // 돌리기: `SR_SKIP_BUILD=1 pnpm sr:record otp-probe` → .sr-out/<스크린 리더>-probe/otp-<꼴>.json
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -21,7 +21,7 @@ mkdirSync(OUT, { recursive: true })
 
 test.use({ extraHTTPHeaders: { "x-kui-view": "canvas" } })
 
-// [꼴, 남길 칸 data-testid, 바꾸기]
+// [variant, 남길 칸 data-testid, 바꾸기]
 const ALL = [
   ["채움-그대로", "s-part", "none"],
   ["채움-정적복제", "s-part", "clone"],
@@ -44,7 +44,7 @@ const CASES = ALL.filter(([name]) => PICK.includes(name))
 for (const [name, id, how] of CASES)
   test(`OTP 탐침 — ${name}`, async ({ page, sr, browserName }) => {
     await openReady(page, "/parts/otp-field")
-    // 칸 하나만 남긴다 — 다른 절 · 칸은 hidden(읽히지 않음). 칸 앞에 제목 · 뒤에 다음 제목과 글을 둔다
+    // 칸 하나만 남긴다 — 다른 섹션 · 칸은 hidden(읽히지 않음). 칸 앞에 제목 · 뒤에 다음 제목과 글을 둔다
     await page.evaluate(
       ([id, how]) => {
         const field = document.querySelector(`[data-testid="${id}"]`)
@@ -81,7 +81,7 @@ for (const [name, id, how] of CASES)
         target.before(before)
         target.after(next, tail)
 
-        // 쪽 안 사건 기록과 끄기
+        // 페이지 안 사건 기록과 끄기
         const el = target.querySelector("input")
         const t0 = performance.now()
         const log = (window.__otpLog = [])

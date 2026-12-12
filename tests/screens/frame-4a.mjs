@@ -1,4 +1,4 @@
-// 4A 안내 한 장 — 명세 70 4A의 테스트 줄(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 템플릿 공통
+// 4A 안내 한 페이지 — 명세 70 4A의 테스트(제목 60자 넘침 0 · 폰 세로 스크롤 0) · UC-4A-01-10 · 템플릿 공통
 import { pressWhilePending } from "../behavior-lib.mjs"
 import {
   addressCheck,
@@ -35,10 +35,10 @@ export default {
         const acts = await box(t, `${err} .kui-error-actions`)
         t.ok(code.y < title.y && title.y < text.y && text.y < acts.y, "차례")
         const gap = acts.y - text.bottom
-        // 68 page는 사이 8 + 위 16 = 24(50:495). 70:347 「위 8」과 다름은 05 줄 — 완료 꼴(앱)이 같은 값인지 잰다
+        // 68 page는 사이 8 + 위 16 = 24(50:495). 70:347 「위 8」과 다름은 05 줄 — 완료 형태(앱)가 같은 값인지 검사한다
         t.near(gap, 24, 1, "버튼 그룹 위(68 page)")
         await t.open({ kind: "done" })
-        // 완료 꼴도 68 page(overline) — 같은 컴포넌트이라 같은 간격
+        // 완료 형태도 68 page(overline) — 같은 컴포넌트이라 같은 간격
         const dt = await box(t, `${err} .kui-error-text`)
         const da = await box(t, `${err} .kui-error-actions`)
         t.near(da.y - dt.bottom, gap, 1, "완료 꼴도 같은 간격")
@@ -120,7 +120,7 @@ export default {
         const home = await box(t, '[data-slot="error-state"] a')
         const retry = await btn.boundingBox()
         t.ok(home.x < retry.x, "보조 왼쪽 · 주 오른쪽")
-        // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+        // 두 번째 클릭은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
         t.eq(await pressWhilePending(t, btn), 1, "다시 받기 한 번")
       },
     "UC-4A-05 권한 없음 — 같은 템플릿 · 버튼 둘(보조 왼쪽 · 주 오른쪽)": async (
@@ -210,7 +210,7 @@ export default {
       })
       const page = await off.newPage()
       try {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await page.goto(`${t.base}/screens/notice?kind=404`)
         t.ok(
           (await page.locator("h1").textContent()).includes(

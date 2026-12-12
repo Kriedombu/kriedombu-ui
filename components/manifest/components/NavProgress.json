@@ -29,7 +29,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 막대는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)"
+      "description": "지금 주소 — 바뀌면 다 옮긴 것으로 봄. 진행 바는 루트 레이아웃에 한 번(클라이언트 컴포넌트 — 없으면 useNavBusy가 보이지 않음)"
     }
   },
   "passthrough": [

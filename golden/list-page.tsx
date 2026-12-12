@@ -1,6 +1,6 @@
-// 예제 페이지 · 목록 템플릿 ListPage(D10 ⑤) — 같은 종류의 객체 여럿을 찾고 고르는 화면(상품 목록). 셸은 SiteFrame(site-frame.tsx)
-// 영역: 필터 칸(filter) → 머리(header) → 본문. 너비 · 간격은 템플릿과 배치 컴포넌트의 열거형만 — className · 임의 너비가 없다
-// 필터는 링크(주소)라 자바스크립트 없이도 되고, 좁은 너비에서는 ListPageFilterToggle 안의 FilterDrawer가 같은 묶음을 연다
+// 예제 페이지 · 목록 템플릿 ListPage — 같은 종류의 객체 여럿을 찾고 고르는 화면(상품 목록). 셸은 SiteFrame(site-frame.tsx)
+// 영역: 필터 영역(filter) → 헤더(header) → 본문. 너비 · 간격은 템플릿과 배치 컴포넌트의 열거형만 — className · 임의 너비가 없다
+// 필터는 링크(주소)라 자바스크립트 없이도 되고, 좁은 너비에서는 ListPageFilterToggle 안의 FilterDrawer가 같은 그룹을 연다
 import {
   CardGrid,
   FilterDrawer,

@@ -1,8 +1,8 @@
 "use client"
 
-// 주소 칸(명세 21) — 우편번호 + 주소(잠긴 칸, 검색으로 채움) + 상세 주소. 대런 웹 address-fields.tsx · postcode-button.tsx
-//  - 우편번호 창은 앱이 넣는다(패키지는 어떤 서비스도 부르지 않는다)
-//  - 잠긴 칸은 비활성이 아니라 읽기 전용 — 비활성이면 보낼 값에서 빠진다
+// 주소 필드(명세 21) — 우편번호 + 주소(잠긴 필드, 검색으로 채움) + 상세 주소. 대런 웹 address-fields.tsx · postcode-button.tsx
+//  - 우편번호 창은 앱이 넣는다(패키지는 어떤 서비스도 호출하지 않는다)
+//  - 잠긴 필드는 비활성이 아니라 읽기 전용 — 비활성이면 보낼 값에서 빠진다
 import { Input } from "@heroui/react"
 import { Search } from "lucide-react"
 import {
@@ -26,9 +26,9 @@ import { useRenderState } from "../core/render-state.ts"
 
 export type AddressValue = { zip: string; address: string; detail: string }
 export type Postcode = {
-  /** 잠긴 칸에 포커스가 오면 — 창을 미리 불러 둔다 */
+  /** 잠긴 필드에 포커스가 오면 — 창을 미리 로드해 둔다 */
   preload?: () => void
-  /** 창이 뜨면 이행, 불러오지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
+  /** 창이 뜨면 이행, 로드하지 못하면 거절. 고르면 done, 고르지 않고 닫으면 closed */
   open: (
     done: (zip: string, address: string) => void,
     closed: () => void
@@ -40,13 +40,13 @@ export type AddressFieldsProps = DomProps & {
   defaultValue?: AddressValue
   onChange?: (v: AddressValue) => void
   postcode: Postcode
-  /** false(회사 주소) — 주소 칸은 눌러도 열리지 않고 Tab에서 빠진다 */
+  /** false(회사 주소) — 주소 필드는 눌러도 열리지 않고 Tab에서 빠진다 */
   addressOpensSearch?: boolean
   errors?: { zip?: ReactNode; address?: ReactNode; detail?: ReactNode }
   /** 폼 이름 */
   names?: { zip: string; address: string; detail: string }
   form?: string
-  /** 주소 칸의 라벨(회사 꼴은 앱의 글) */
+  /** 주소 필드의 라벨(회사 꼴은 앱의 글) */
   addressLabel?: string
   /** 길이 상한 — 앱 */
   maxLengths?: { address?: number; detail?: number }
@@ -62,7 +62,7 @@ const NAMES = { zip: "zip", address: "address", detail: "detail" }
 
 /**
  * 앱의 창이 사라진 다음 포커스를 한 번 준다 — 창 · 앱과 같은 giveFocusBack 한 길(05 「동작」 102 · 56 빼앗지 않음).
- * 기다리는 창은 이 칸을 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
+ * 기다리는 창은 이 필드를 담지 않은 맨 위 창(60프레임까지). 연 자리는 react-aria가 돌려줄 수 있는 자리
  */
 function afterDialogs(
   root: Element | null,
@@ -100,7 +100,7 @@ function AddressInput({
     | "aria-haspopup"
   >
   inputRef?: Ref<HTMLInputElement>
-  /** 잠긴 칸 — search 누르면 창, hold 포커스를 받지 않음 */
+  /** 잠긴 필드 — search 누르면 창, hold 포커스를 받지 않음 */
   opens?: "search" | "hold"
   maxLength?: number
   inputMode?: "numeric"
@@ -150,7 +150,7 @@ export function AddressFields({
   const root = useRef<HTMLDivElement>(null)
   const detail = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
-  // 고르면 우편번호 · 주소의 오류를 감춘다 — 앱이 오류를 거두면 다시 보일 수 있다
+  // 고르면 우편번호 · 주소의 오류를 숨긴다 — 앱이 오류를 거두면 다시 보일 수 있다
   const [hidden, setHidden] = useRenderState<
     Pick<typeof errors, "zip" | "address">
   >({})
@@ -262,7 +262,7 @@ export function AddressFields({
               {copy.search}
             </Button>
           )}
-          {/* 늘 있는 자리 — 불러오지 못하면 한 번 읽는다 */}
+          {/* 늘 있는 라이브 리전 — 로드하지 못하면 한 번 읽는다 */}
           <div role="status" className="kui-address-failed">
             {failed && (
               <>

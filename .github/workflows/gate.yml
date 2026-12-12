@@ -1,7 +1,7 @@
 # CI — 팩토리 이월 장부 C-005. push · PR · 매주 월요일 09:00(한국 시간).
 # 브라우저 없이 도는 검사만: gate:fast · 잔재 · 화면 용어 · 운영 의존성 감사 · 파생 테스트(컴파일 · 린트) · 계약 ↔ 생성 타입 · 목 데이터 · 일반 빌드.
 # 브라우저 게이트(레이아웃 · 접근성 · 컴포넌트 테스트 · 토큰 등)는 로컬 `pnpm gate`에서 — 브라우저 설치로 분량이 크다. 응답 헤더(check:headers)는 D1 ②로 뺐다.
-# 예외: gate:fast의 check:kit가 도는 scripts/line-timeout.test.mjs(결정 141)는 chromium을 일부러 죽여 엔진 기록을 잰다 — chromium 헤드리스 셸만 설치한다(브라우저 게이트는 여전히 로컬)
+# 예외: gate:fast의 check:kit가 도는 scripts/line-timeout.test.mjs(결정 141)는 chromium을 일부러 죽여 엔진 기록을 검사한다 — chromium 헤드리스 셸만 설치한다(브라우저 게이트는 여전히 로컬)
 # 비공개 레포는 무료 분량 안에서 — 넘을 것 같으면 먼저 알린다
 name: gate
 
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      # 이 레포 package.json에는 packageManager가 없다 — 로컬에서 쓰는 판(2026-10-22 확인)을 적는다
+      # 이 레포 package.json에는 packageManager가 없다 — 로컬에서 쓰는 버전(2026-10-22 확인)을 적는다
       - uses: pnpm/action-setup@v4
         with:
           version: 11.24.0
@@ -31,7 +31,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # 브라우저: --with-deps(apt)를 쓰지 않는다 — ubuntu-24.04 러너에는 chromium 헤드리스 셸의 시스템 라이브러리가 이미 있고,
       # apt 미러가 느린 날 이 단계가 938초 걸려 20분 제한에 걸림(2026-12-08 run 48108285872 · 평소 14초 · WordPress Core #62822도 같은 이유로 뺌).
-      # 브라우저 파일은 잠금 파일(= Playwright 판)마다 캐시하고, 받기는 5분 안에 끝나야 한다
+      # 브라우저 파일은 잠금 파일(= Playwright 버전)마다 캐시하고, 받기는 5분 안에 끝나야 한다
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright

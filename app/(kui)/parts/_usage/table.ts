@@ -3,26 +3,26 @@ import type { Usage } from "../usage.ts"
 
 export const TABLE: Record<string, Usage> = {
   "data-table": {
-    when: "같은 꼴의 줄이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
+    when: "같은 형식의 행이 여럿이고 열로 견줄 때 — 좁으면 리스트나 가로 스크롤로 변함",
     avoid:
-      "이름과 값 읽기는 DetailList · 열이 하나면 List · 칸에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
+      "이름과 값 읽기는 DetailList · 열이 하나면 List · 셀에서 바로 고치면 EditableTable · 두 값 대조는 ValueCompare",
     props: [
       {
         name: "columns",
         of: "DataTable",
         note: "열 정의 — { id, label, cell(row) }",
       },
-      { name: "rows", of: "DataTable", note: "줄 데이터" },
+      { name: "rows", of: "DataTable", note: "행 데이터" },
       {
         name: "sortHref",
         of: "DataTable",
-        note: "열 머리 정렬을 주소로(링크)",
+        note: "열 헤더 정렬을 주소로(링크)",
       },
-      { name: "rowMenu", of: "DataTable", note: "줄 끝 동작 메뉴(RowMenu)" },
+      { name: "rowMenu", of: "DataTable", note: "행 끝 동작 메뉴(RowMenu)" },
       {
         name: "narrow",
         of: "DataTable",
-        note: "좁을 때 꼴 — 리스트(기본) · 가로 스크롤",
+        note: "좁을 때 형태 — 리스트(기본) · 가로 스크롤",
       },
     ],
     code: `import { CellLink, DataTable, type Column } from "kriedombu-ui"
@@ -38,8 +38,8 @@ const columns: Column<Order>[] = [
     avoid: "항목 앞뒤 이동은 PrevNext",
     props: [
       { name: "page", of: "Pagination", note: "지금 페이지" },
-      { name: "size", of: "Pagination", note: "한 페이지의 줄 수" },
-      { name: "total", of: "Pagination", note: "전체 줄 수" },
+      { name: "size", of: "Pagination", note: "한 페이지의 행 수" },
+      { name: "total", of: "Pagination", note: "전체 행 수" },
       {
         name: "path",
         of: "Pagination",
@@ -48,7 +48,7 @@ const columns: Column<Order>[] = [
       {
         name: "pageSizes",
         of: "Pagination",
-        note: "한 페이지 줄 수 선택(20 · 50 · 100)",
+        note: "한 페이지 행 수 선택(20 · 50 · 100)",
       },
     ],
     code: `import { Pagination } from "kriedombu-ui"
@@ -61,8 +61,8 @@ const columns: Column<Order>[] = [
       "열을 견주면 DataTable · 사진 · 수량 · 삭제가 있으면 LineCard · 점 목록은 BulletList",
     props: [
       { name: "label", of: "List", note: "목록 이름" },
-      { name: "title", of: "ListRow", note: "줄 제목" },
-      { name: "href", of: "ListRow", note: "줄 전체가 링크" },
+      { name: "title", of: "ListRow", note: "행 제목" },
+      { name: "href", of: "ListRow", note: "행 전체가 링크" },
       { name: "meta", of: "ListRow", note: "오른쪽 값(날짜 · 금액)" },
     ],
     code: `import { List, ListRow } from "kriedombu-ui"
@@ -79,15 +79,15 @@ const columns: Column<Order>[] = [
       {
         name: "renderLine",
         of: "LineCardList",
-        note: "줄마다 LineCard를 렌더",
+        note: "항목마다 LineCard를 렌더",
       },
       {
         name: "onRemove",
         of: "LineCardList",
         note: "삭제 — 실행 취소가 함께",
       },
-      { name: "quantity", of: "LineCard", note: "수량 칸 자리" },
-      { name: "amount", of: "LineCard", note: "금액 자리" },
+      { name: "quantity", of: "LineCard", note: "수량 필드 슬롯" },
+      { name: "amount", of: "LineCard", note: "금액 슬롯" },
     ],
     code: `import { LineCard, LineCardList } from "kriedombu-ui"
 
@@ -144,11 +144,11 @@ const columns: Column<Order>[] = [
 />`,
   },
   "totals-list": {
-    when: "금액 줄과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
-    avoid: "이름과 값은 DetailList · 아래 고정 막대의 한 줄 합계는 StickyBar",
+    when: "금액 행과 마지막 합계 — 장바구니 · 주문서 · 주문 상세",
+    avoid: "이름과 값은 DetailList · 하단 고정 바의 한 줄 합계는 StickyBar",
     props: [
-      { name: "items", of: "TotalsList", note: "금액 줄 — { label, value }" },
-      { name: "total", of: "TotalsList", note: "합계 줄(굵게)" },
+      { name: "items", of: "TotalsList", note: "금액 행 — { label, value }" },
+      { name: "total", of: "TotalsList", note: "합계 행(굵게)" },
       { name: "note", of: "TotalsList", note: "합계 아래 보조 줄" },
     ],
     code: `import { TotalsList } from "kriedombu-ui"
@@ -175,18 +175,18 @@ const columns: Column<Order>[] = [
 <Timeline label="주문 이력" items={events} />`,
   },
   "editable-table": {
-    when: "여러 줄 · 여러 칸을 표에서 함께 고칠 때 — 품목 · 가격",
+    when: "여러 행 · 여러 셀을 표에서 함께 고칠 때 — 품목 · 가격",
     avoid:
-      "한 줄씩 깊게 고치면 FormDialog · EditableSection · 읽는 표는 DataTable",
+      "한 행씩 깊게 고치면 FormDialog · EditableSection · 읽는 표는 DataTable",
     props: [
       {
         name: "columns",
         of: "EditableTable",
         note: "열 — { id, label, kind: text · number · select · read }",
       },
-      { name: "rows", of: "EditableTable", note: "줄 데이터" },
-      { name: "onCommit", of: "EditableTable", note: "칸을 떠날 때 저장" },
-      { name: "rowStatus", of: "EditableTable", note: "줄마다 저장 중 · 오류" },
+      { name: "rows", of: "EditableTable", note: "행 데이터" },
+      { name: "onCommit", of: "EditableTable", note: "셀을 떠날 때 저장" },
+      { name: "rowStatus", of: "EditableTable", note: "행마다 저장 중 · 오류" },
     ],
     code: `import { EditableTable } from "kriedombu-ui"
 
@@ -199,7 +199,7 @@ const columns: Column<Order>[] = [
       { name: "toolbar", of: "ListPanel", note: "툴바(검색 · 필터)" },
       { name: "conditions", of: "ListPanel", note: "적용된 필터 줄" },
       { name: "total", of: "ListPanel", note: "결과 수" },
-      { name: "pagination", of: "ListPanel", note: "아래 페이지 자리" },
+      { name: "pagination", of: "ListPanel", note: "아래 페이지네이션 슬롯" },
     ],
     code: `import { DataTable, ListPanel, Pagination, SearchField } from "kriedombu-ui"
 
@@ -213,12 +213,12 @@ const columns: Column<Order>[] = [
 </ListPanel>`,
   },
   sales: {
-    when: "큰 값 하나 아래 이름 - 값 두 줄 — 대시보드 오늘 · 이번 달 매출(새 컴포넌트가 아니라 컴포지션)",
+    when: "큰 값 하나 아래 이름 - 값 두 행 — 대시보드 오늘 · 이번 달 매출(새 컴포넌트가 아니라 컴포지션)",
     avoid: "여러 상태 건수는 StatTiles · 금액 합계는 TotalsList",
     props: [
       { name: "title", of: "Panel", note: "패널 제목(「매출」)" },
       { name: "items", of: "DetailList", note: "큰 값 아래 이름 - 값" },
-      { name: "variant", of: "DetailList", note: "lined — 줄 사이 선" },
+      { name: "variant", of: "DetailList", note: "lined — 행 사이 선" },
     ],
     code: `import { DetailList, Panel } from "kriedombu-ui"
 
@@ -229,7 +229,7 @@ const columns: Column<Order>[] = [
   },
   "stats-toolbar": {
     when: "통계 화면의 툴바 — 단위 링크 · 기간 선택 · 범위 글 · CSV(새 컴포넌트가 아니라 컴포지션)",
-    avoid: "목록의 필터 줄은 FilterBar",
+    avoid: "목록의 필터 바는 FilterBar",
     props: [
       { name: "items", of: "StatusTabs", note: "집계 단위 링크(일 · 주 · 월)" },
       { name: "options", of: "FilterPick", note: "기간 선택" },
@@ -243,7 +243,7 @@ const columns: Column<Order>[] = [
   },
   "value-compare": {
     when: "같은 항목의 두 값을 나란히 놓고 다른 곳을 드러낼 때 — 동시 수정 충돌 · 서류 대조",
-    avoid: "값이 하나면 DetailList · 여러 줄 자료는 DataTable",
+    avoid: "값이 하나면 DetailList · 여러 행 데이터는 DataTable",
     props: [
       {
         name: "items",
@@ -260,7 +260,7 @@ const columns: Column<Order>[] = [
         of: "ValueCompare",
         note: "오른쪽 열 이름(「저장된 값」)",
       },
-      { name: "showSame", of: "ValueCompare", note: "같은 줄도 보임" },
+      { name: "showSame", of: "ValueCompare", note: "같은 행도 보임" },
     ],
     code: `import { ValueCompare } from "kriedombu-ui"
 

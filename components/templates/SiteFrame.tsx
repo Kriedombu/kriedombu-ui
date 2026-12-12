@@ -1,11 +1,11 @@
 // 템플릿 · 웹 셸(위 내비게이션 진행 바) — 영역 [위 밴드] → header(brand → nav → 검색 → tools → 모드 → 주요 액션 → 계정 → 드로어) → main → footer(D10 ④ · 결정 161 G1)
-// 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 뼈대로. 셸만 칸 너비(640 · 768 · 1024)로 바뀐다(Shell 칸으로 잼 — 00-공통 8)
+// 80 StickyHeader · NavLinks · NavDrawer · HeaderIconLink · 82 Footer를 한 페이지 레이아웃으로. 셸만 컨테이너 너비(640 · 768 · 1024)로 바뀐다(Shell 컨테이너로 잼 — 00-공통 8)
 // 랜드마크 순서 = DOM 순서 = Tab 순서: [위 밴드 note] → banner(header) → navigation → main(id="main" · tabIndex -1) → contentinfo(footer)
 // 로고 글은 14/20 · 600 · 고리↔글 12(W2 판정 7 — 어드민 사이드바 로고와 같은 값). 앱은 지금 위치 공급자(kriedombu-ui/next NextNavLocation)로 감싼다
-// 닫힌 꼴(결정 161 G1-1 A) — 헤더 · 푸터 자리는 자료(글 · 주소 · 켬/끔)만 받고 그리기 · 자리 순서 · 좁은 너비 옮김은 템플릿이 한다. 요소(ReactNode) 자리를 열지 않는다
-//   (Polaris TopBar.UserMenu · GOV.UK footer navigation · meta · Atlassian 자리 고정 · Primer SubdomainNavBar.Search · PrimaryAction — 조사 docs/누락-기능-G-조사.md G1)
+// 닫힌 패턴(결정 161 G1-1 A) — 헤더 · 푸터 슬롯은 데이터(글 · 주소 · 켬/끔)만 받고 그리기 · 슬롯 순서 · 좁은 너비 옮김은 템플릿이 한다. 요소(ReactNode) 슬롯을 열지 않는다
+//   (Polaris TopBar.UserMenu · GOV.UK footer navigation · meta · Atlassian 슬롯 고정 · Primer SubdomainNavBar.Search · PrimaryAction — 조사 docs/누락-기능-G-조사.md G1)
 // 위 밴드(사이트 공지 · 체험 안내)는 붙은 헤더 밖 위 — 문서 흐름 안이라 내리면 사라진다(G1-6 가 · WCAG 2.4.11 — 붙은 높이를 늘리지 않음 · GOV.UK가 sticky 안내를 제거)
-// 셸은 짧은 쪽에서도 화면 높이(− 위 밴드 · 앱의 상단 바)를 채워 푸터가 화면 아래에 선다(AdminFrame · FocusPage와 같은 식 — 근거 없음: 패키지 안 선례만)
+// 셸은 짧은 페이지에서도 화면 높이(− 위 밴드 · 앱의 상단 바)를 채워 푸터가 화면 아래에 선다(AdminFrame · FocusPage와 같은 식 — 근거 없음: 패키지 안 선례만)
 // 근거: Atlassian navigation-system(슬롯은 정해진 순서 · 그 순서가 Tab · 화면 읽기 순서) · Primer PageLayout Header · Footer · 70 템플릿 공통
 import type { ReactNode } from "react"
 
@@ -31,7 +31,7 @@ export type {
   SiteFrameTool,
 } from "./site-bar.tsx"
 
-/** 헤더 위 밴드(결정 161 G1-6) — 55 Banner strip 자료. 사이트 공지 · 체험 안내처럼 모든 쪽에 같은 한 줄 */
+/** 헤더 위 밴드(결정 161 G1-6) — 55 Banner strip 데이터. 사이트 공지 · 체험 안내처럼 모든 페이지에 같은 한 줄 */
 export type SiteFrameTop = {
   /** 밴드의 이름(role="note" — 「사이트 안내」) */
   label: string
@@ -48,13 +48,13 @@ export type SiteFrameFooterGroup = {
   links: readonly FooterLink[]
 }
 
-/** 푸터(결정 161 G1-5 다) — 위에서부터 여러 열 링크 → 로고 줄 → 글 줄, 맨 아래 하단 메뉴 */
+/** 푸터(결정 161 G1-5 다) — 위에서부터 여러 열 링크 → 로고 행 → 글 행, 맨 아래 하단 메뉴 */
 export type SiteFrameFooter = {
   /** 상호 · 사업자 정보 줄 */
   lines: readonly string[]
   /** 하단 메뉴(이용약관 · 개인정보 처리방침) */
   links?: readonly FooterLink[]
-  /** 로고 줄 — 헤더 로고(brand의 그림 + 이름)를 글 줄 위에 한 번 더 */
+  /** 로고 행 — 헤더 로고(brand의 그림 + 이름)를 글 행 위에 한 번 더 */
   logo?: boolean
   /** 여러 열 링크 — 열마다 제목 + 링크. 좁으면 템플릿이 열 수를 줄인다 */
   groups?: readonly SiteFrameFooterGroup[]
@@ -65,23 +65,23 @@ export type SiteFrameProps = DomProps & {
   brand: DomProps & { name: string; href: string; logo?: ReactNode }
   /** 메뉴 — 넓으면 가로 링크, 좁으면 드로어 */
   nav: readonly NavItem[]
-  /** 드로어 머리 */
+  /** 드로어 헤더 */
   navTitle: string
-  /** 가로 메뉴가 보이기 시작하는 칸 너비(기본 1024). 이 아래는 메뉴 · 모드 · 계정이 드로어로 간다 */
+  /** 가로 메뉴가 보이기 시작하는 컨테이너 너비(기본 1024). 이 아래는 메뉴 · 모드 · 계정이 드로어로 간다 */
   navWideFrom?: 768 | 1024
   /** 헤더 오른쪽 아이콘 링크 */
   tools?: readonly SiteFrameTool[]
-  /** 라이트 · 다크 버튼(기본 보임 — 좁으면 드로어 줄) */
+  /** 라이트 · 다크 버튼(기본 보임 — 좁으면 드로어 항목) */
   themeToggle?: boolean
-  /** 헤더 검색 — 넓으면 칸, 좁으면 돋보기 → 위 드로어 */
+  /** 헤더 검색 — 넓으면 필드, 좁으면 돋보기 → 위 드로어 */
   search?: SiteFrameSearch
-  /** 주요 액션 — solid 버튼 하나(칸 640부터 헤더, 아래는 드로어 줄) */
+  /** 주요 액션 — solid 버튼 하나(컨테이너 640부터 헤더, 아래는 드로어 항목) */
   action?: SiteFrameAction
   /** 계정 메뉴(로그인한 때) — 헤더자 + 이름 메뉴 버튼 */
   account?: SiteFrameAccount
   /** 헤더 위 밴드 — 붙은 헤더 밖, 내리면 사라짐 */
   top?: SiteFrameTop
-  /** 푸터 — 여러 열 링크 · 로고 줄 · 상호 · 사업자 정보 줄 · 하단 메뉴 */
+  /** 푸터 — 여러 열 링크 · 로고 행 · 상호 · 사업자 정보 줄 · 하단 메뉴 */
   footer: SiteFrameFooter
   /** 본문(템플릿 — ListPage · DetailPage …) */
   children: ReactNode

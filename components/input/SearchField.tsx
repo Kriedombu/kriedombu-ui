@@ -1,6 +1,6 @@
 "use client"
 
-// 검색 칸(명세 19) — 대런 웹 search-form.tsx · 어드민 toolbar.tsx. 글 · 기다림 · 조합 · 하이드레이션은 useSearchText(101)
+// 검색 필드(명세 19) — 대런 웹 search-form.tsx · 어드민 toolbar.tsx. 글 · 기다림 · 조합 · 하이드레이션은 useSearchText(101)
 //  - leading(2A 기본): 왼쪽 돋보기 → 글 → 삭제 / inside: (종류 — 31 Select) → 글 → 삭제 → 오른쪽 돋보기
 //  - 종류를 바꾸면 기다리던 알림을 버리고 지금 글로 바로(글이 비고 걸린 검색어도 없으면 종류만 — 어드민 useSearchField)
 //  - 거르는 비교와 주소는 앱(useInstantSearch · useListQuery). 자바스크립트가 없으면 GET 폼
@@ -16,13 +16,13 @@ import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type SearchFieldProps = DomProps & {
   layout?: "leading" | "inside"
-  /** 검색 구역과 칸의 접근 가능한 이름(보이지 않음) */
+  /** 검색 영역과 필드의 접근 가능한 이름(보이지 않음) */
   label: string
   /** 걸린 검색어 */
   value?: string
   /** 앞뒤 빈칸을 뗀 검색어와 종류(종류가 없으면 "") — 없으면 폼이 그대로 나간다 */
   onSearch?: (q: string, field: string) => void
-  /** 검색 종류 — inside 배치에서 칸 앞에. 첫 보기가 기본(「전체」) */
+  /** 검색 종류 — inside 배치에서 필드 앞에. 첫 보기가 기본(「전체」) */
   fields?: readonly SearchKind[]
   /** 고른 종류(id) — 없으면 안에서 들고 첫 보기로 시작 */
   field?: string
@@ -30,7 +30,7 @@ export type SearchFieldProps = DomProps & {
   /** 적는 대로(0.3초) — false면 Enter · 버튼으로만(삭제는 바로) */
   isInstant?: boolean
   placeholder?: string
-  /** 개수 글 — aria-live 자리에 */
+  /** 개수 글 — aria-live 영역에 */
   resultText?: string
   showResult?: boolean
   isDisabled?: boolean
@@ -43,7 +43,7 @@ export type SearchFieldProps = DomProps & {
 
 export type SearchKind = { id: string; label: string }
 
-/** 자바스크립트 없이 GET으로 갈 때 종류가 실리는 이름(첫 보기면 싣지 않음 — 대런 웹 fieldName) */
+/** 자바스크립트 없이 GET으로 갈 때 종류가 포함되는 이름(첫 보기면 포함하지 않음 — 대런 웹 fieldName) */
 const FIELD_NAME = "field"
 
 /** 기다림 없이 Enter · 버튼으로만 알릴 때 — setTimeout이 셀 수 있는 가장 긴 시간 */
@@ -69,7 +69,7 @@ export function SearchField({
   ...rest
 }: SearchFieldProps) {
   const copy = useCopy().search
-  // 바깥 검색 구역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 칸 이름은 그대로(결정 174 D3)
+  // 바깥 검색 영역 안이면 form은 역할 · 이름 없이(이름 있는 form은 form 랜드마크) — 필드 이름은 그대로(결정 174 D3)
   const inSearch = useInSearch()
   const resultId = `${useId()}-result`
   const composing = useRef(false)
@@ -79,7 +79,7 @@ export function SearchField({
   const first = kinds?.[0]?.id ?? ""
   const [own, setOwn] = useState(first)
   const kind = kinds ? (field ?? own) : ""
-  // 앱에 마지막으로 알린 검색어 — 칸이 비었어도 걸린 것이 있으면 종류를 바꿀 때 알린다
+  // 앱에 마지막으로 알린 검색어 — 필드가 비었어도 걸린 것이 있으면 종류를 바꿀 때 알린다
   const told = useRef((value ?? "").trim())
   const {
     text,
@@ -114,7 +114,7 @@ export function SearchField({
     if (text.trim() === "" && told.current === "") cancel("")
     else changeField(next)
   }
-  // 상자의 고리는 글 칸에 포커스가 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
+  // 상자의 고리는 텍스트 필드에 포커스가 있을 때 하나 — 종류 · 돋보기는 제 고리(안쪽 -2)
   const [inner, setInner] = useState(false)
   const go = (
     <button
@@ -167,7 +167,7 @@ export function SearchField({
           className="kui-search-keys"
           onFocus={(e) => setInner(e.target !== inputRef.current)}
           onBlur={() => setInner(false)}
-          // 조합 중의 Enter · Esc는 입력기의 것 — 검색을 부르거나 비우지 않는다
+          // 조합 중의 Enter · Esc는 입력기의 것 — 검색을 호출하거나 비우지 않는다
           onKeyDownCapture={(e) => {
             if (e.key !== "Enter" && e.key !== "Escape") return
             if (
@@ -220,7 +220,7 @@ export function SearchField({
           </HeroSearchField.Group>
         </div>
       </HeroSearchField>
-      {/* 늘 있는 자리 — 바뀐 개수를 한 번 읽는다 */}
+      {/* 늘 있는 라이브 리전 — 바뀐 개수를 한 번 읽는다 */}
       <p
         id={resultId}
         aria-live="polite"

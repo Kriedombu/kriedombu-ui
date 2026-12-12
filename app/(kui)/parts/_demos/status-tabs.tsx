@@ -19,7 +19,7 @@ const ITEMS = [
 function Live() {
   const sp = useSearchParams()
   const now = sp.get("state") ?? ""
-  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 꼴
+  // 앱이 바꿀 수 있다 — 뒤로 가기로 앞 조건에 가는 패턴
   const push = sp.get("history") === "push"
   return (
     <>
@@ -45,7 +45,7 @@ export default function StatusTabsDemo() {
   return (
     <>
       <div style={{ height: 600 }} data-testid="spacer" />
-      <Section id="live" title="주소를 바꾸는 링크 — 보던 자리에 머문다">
+      <Section id="live" title="주소를 바꾸는 링크 — 보던 위치에 머문다">
         <Live />
         <div style={{ height: 900 }} />
       </Section>
@@ -98,8 +98,8 @@ export default function StatusTabsDemo() {
       </Section>
       <Section
         id="one-line"
-        title="한 줄 — wrap={false} · 높이 40 막대에서 제 안 가로 스크롤"
-        note="줄을 바꾸지 않습니다. 넘친 칩은 칩 줄 안에서 가로로 밀어 봅니다(Tab으로 옮기면 보이는 자리로 밀림)"
+        title="한 줄 — wrap={false} · 높이 40 바에서 제 안 가로 스크롤"
+        note="줄을 바꾸지 않습니다. 넘친 칩은 칩 줄 안에서 가로로 밀어 봅니다(Tab으로 옮기면 보이는 위치로 밀림)"
       >
         <div
           data-testid="bar"

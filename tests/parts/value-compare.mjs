@@ -1,4 +1,4 @@
-// 117 ValueCompare — 명세 30의 117 테스트 줄 · 05 30-14 · 30-30 · 30-31 · UC-117
+// 117 ValueCompare — 명세 30의 117 테스트 · 05 30-14 · 30-30 · 30-31 · UC-117
 const css = (t, s, p) =>
   t.page
     .locator(s)
@@ -76,7 +76,7 @@ export default [
                 `${row("conflict", 2)} td:nth-of-type(1) [aria-hidden="true"]`
               )
               .textContent(),
-            // 보이는 「—」 — 빈 값은 EmptyValue(감춘 「값 없음」과 함께 · 결정 174 C6)
+            // 보이는 「—」 — 빈 값은 EmptyValue(숨긴 「값 없음」과 함께 · 결정 174 C6)
             "—",
             "없는 쪽 —"
           )
@@ -193,7 +193,7 @@ export default [
             "빈 글"
           )
         },
-      "비교 열 너비 — 같음만과 다름만이 같음 · 60자 줄바꿈 · 50줄(UC-117-06)":
+      "비교 열 너비 — 같음만과 다름만이 같음 · 60자 줄바꿈 · 50행(UC-117-06)":
         async (t) => {
           await t.open()
           const a = (
@@ -211,7 +211,7 @@ export default [
           t.eq(
             await t.page.locator('[data-testid="long"] tbody tr').count(),
             50,
-            "50줄"
+            "50행"
           )
           const cell = await t.page
             .locator(`${row("long", 0)} td:nth-of-type(1)`)

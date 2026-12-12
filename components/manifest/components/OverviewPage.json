@@ -3,15 +3,15 @@
   "name": "OverviewPage",
   "path": "dist/templates/OverviewPage.d.ts",
   "import": "import { OverviewPage } from \"kriedombu-ui\"",
-  "summary": "판 여럿을 위에서 아래로(대시보드 · 설정 · 보고서) — 머리 · 알림 · 판",
+  "summary": "패널 여럿을 위에서 아래로(대시보드 · 설정 · 보고서) — 헤더 · 얼럿 · 패널",
   "avoid": "한 객체의 상세는 DetailPage · 목록은 ListPage",
-  "description": "개요 템플릿 — 머리(또는 첫 화면 밴드) · 알림 · 본문을 위에서 아래로",
+  "description": "개요 템플릿 — 헤더(또는 첫 화면 밴드) · 얼럿 · 본문을 위에서 아래로",
   "jsDocTags": {},
   "layer": "템플릿",
   "layerEn": "Templates",
   "part": {
     "slug": "overview-page",
-    "title": "개요 템플릿(판 여럿)"
+    "title": "개요 템플릿(패널 여럿)"
   },
   "props": {
     "id": {
@@ -63,21 +63,21 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "머리 아래 알림 자리"
+      "description": "헤더 아래 얼럿 슬롯"
     },
     "loading": {
       "required": false,
       "tsType": {
         "name": "DomProps & { label: string }"
       },
-      "description": "불러오는 중 — 머리(header)가 없으면 제목 자리 뼈대도 템플릿이 그림"
+      "description": "불러오는 중 — 헤더(header)가 없으면 제목 위치 스켈레톤도 템플릿이 그림"
     },
     "hero": {
       "required": true,
       "tsType": {
         "name": "PageHero"
       },
-      "description": "첫 화면 밴드 — 머리 대신 템플릿 맨 위 화면 너비 밴드(표지 글 eyebrow · 제목 h1 · 설명 · 주요 액션 · 보조 액션 · 끝까지 닿는 그림). 글 60 : 그림 40 · 밴드 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 템플릿이 정함. 표지 글은 글만(h1 밖 위 · 흐린 작은 글) · 설명은 한 단계 큰 보조 텍스트(--kui-s)로 제목 아래 24. header와 함께 받지 않음",
+      "description": "첫 화면 밴드 — 헤더 대신 템플릿 맨 위 화면 너비 밴드(eyebrow · 제목 h1 · 설명 · 주요 액션 · 보조 액션 · 끝까지 닿는 그림). 글 60 : 그림 40 · 밴드 760 아래는 그림이 글 아래 16:9 · 제목 크기 · 바탕 · 여백은 템플릿이 정함. eyebrow는 글만(h1 밖 위 · 흐린 작은 글) · 설명은 한 단계 큰 보조 텍스트(--kui-s)로 제목 아래 24. header와 함께 받지 않음",
       "only": "갈래 2"
     }
   },

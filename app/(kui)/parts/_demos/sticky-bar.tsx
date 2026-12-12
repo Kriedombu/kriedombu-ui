@@ -29,7 +29,7 @@ const FIRST: Pick[] = [
 ]
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`
 
-/** 담기 막대 — 펼친 목록 · 합계 · 버튼 둘 · 거절 알림 · 전체 비우기 */
+/** 담기 바 — 펼친 목록 · 합계 · 버튼 둘 · 거절 알림 · 전체 비우기 */
 function Cart({
   many = 0,
   hasReturn = false,
@@ -164,7 +164,7 @@ function Cart({
   )
 }
 
-/** 저장 막대(60+) */
+/** 저장 바(60+) */
 function Save({ position }: { position: "fixed" | "sticky" }) {
   const [n, setN] = useState(0)
   return (
@@ -195,7 +195,7 @@ function Save({ position }: { position: "fixed" | "sticky" }) {
   )
 }
 
-/** 키판 · 안전 영역 없이도 접힌 채 시작하는 꼴(제어됨) */
+/** 키판 · 안전 영역 없이도 접힌 채 시작하는 형태(제어됨) */
 function Folded() {
   const [isOpen, setOpen] = useState(false)
   return (
@@ -203,7 +203,7 @@ function Folded() {
       className="demo-box"
       tabIndex={0}
       role="region"
-      aria-label="접힌 막대 템플릿"
+      aria-label="접힌 바 템플릿"
       style={{ maxHeight: 200, overflowY: "auto" }}
     >
       <p style={{ height: 160 }}>본문</p>
@@ -266,7 +266,7 @@ export default function StickyBarDemo() {
       <Section id="folded" title="접힌 채 · 제어됨">
         <Folded />
       </Section>
-      <Section id="save-frame" title="저장 막대 — 바뀐 곳">
+      <Section id="save-frame" title="저장 바 — 바뀐 곳">
         <div
           style={{ height: 240, overflowY: "auto" }}
           tabIndex={0}
@@ -276,7 +276,7 @@ export default function StickyBarDemo() {
           {bar !== "save" && <Save position="sticky" />}
         </div>
       </Section>
-      <Section id="cart" title="담기 막대 — 화면 아래에 고정">
+      <Section id="cart" title="담기 바 — 화면 아래에 고정">
         {bar === "cart" && (
           <Cart
             many={Number(q.get("many") ?? 0)}

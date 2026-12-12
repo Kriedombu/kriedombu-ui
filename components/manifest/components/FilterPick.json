@@ -11,7 +11,7 @@
   "layerEn": "Organisms",
   "part": {
     "slug": "filter",
-    "title": "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
+    "title": "필터 바 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어"
   },
   "props": {
     "id": {

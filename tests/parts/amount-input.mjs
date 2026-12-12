@@ -1,4 +1,4 @@
-// 15 AmountInput — 명세 15의 테스트 줄과 유즈케이스 UC-15
+// 15 AmountInput — 명세 15의 테스트 케이스와 유즈케이스 UC-15
 import {
   beforeHydration,
   checkStates,
@@ -12,7 +12,7 @@ import {
 const INT = "숫자만 입력해 주십시오. 소수점과 글자는 쓸 수 없습니다."
 const DEC = "숫자만 입력해 주십시오. 소수 2째 자리까지 쓸 수 있습니다."
 const NEG = "0 이상의 숫자를 입력해 주십시오."
-/** 데모 앱의 규칙(100원 이상) — 앱이 errorMessage로 넘긴 글(W2 D2 15) */
+/** 데모 앱의 규칙(100원 이상) — 앱이 errorMessage로 전달한 글(W2 D2 15) */
 const APP = "공급 단가는 100원 이상이어야 합니다."
 const err = (t, id) =>
   t.page

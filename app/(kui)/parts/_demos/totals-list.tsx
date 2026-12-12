@@ -12,7 +12,7 @@ const BASE = [
 export default function TotalsListDemo() {
   return (
     <>
-      <Section id="basic" title="금액 줄 · 합계 · 지난 합계">
+      <Section id="basic" title="금액 행 · 합계 · 지난 합계">
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <TotalsList
             data-testid="basic"
@@ -53,7 +53,7 @@ export default function TotalsListDemo() {
           />
         </div>
       </Section>
-      <Section id="busy" title="다시 세는 중 — 앱이 값 자리에 스피너">
+      <Section id="busy" title="다시 세는 중 — 앱이 값 위치에 스피너">
         <div className="demo-box" style={{ maxWidth: 360 }}>
           <TotalsList
             data-testid="busy"
@@ -65,7 +65,7 @@ export default function TotalsListDemo() {
           />
         </div>
       </Section>
-      <Section id="empty" title="줄도 합계도 없음">
+      <Section id="empty" title="행도 합계도 없음">
         <TotalsList data-testid="empty" items={[]} total={null} />
       </Section>
     </>

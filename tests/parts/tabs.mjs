@@ -1,4 +1,4 @@
-// 77 Tabs — 명세 60의 테스트 줄 · UC-77 · 05 60-2 · 60·70-36
+// 77 Tabs — 명세 60의 테스트 · UC-77 · 05 60-2 · 60·70-36
 import { axe } from "../axe.mjs"
 
 const tabs = (t, id) => t.page.locator(`[data-testid="${id}"] [role="tab"]`)
@@ -164,7 +164,7 @@ export default {
     "첫 렌더에서 둘째 탭 — 표시가 둘째 칸에 바로(옮겨 오지 않음)": async (
       t
     ) => {
-      // 하이드레이션 전 HTML에서도 고른 칸이 칠해져 있다
+      // 하이드레이션 전 HTML에서도 고른 탭이 칠해져 있다
       const res = await t.page.request.get(`${t.base}/parts/tabs`)
       t.ok((await res.text()).includes("kui-tab"), "서버 HTML")
       await t.page.addInitScript(() => {
@@ -263,7 +263,7 @@ export default {
       await t.page.setViewportSize({ width: 360, height: 800 })
       await t.open()
       t.eq(await t.overflow(), 0, "넘침")
-      // 탭 줄은 넘김 칸(.kui-scroll — 스크롤에 매인 바램 모션이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 칸의 스크롤 값으로 본다
+      // 탭 목록은 스크롤 컨테이너(.kui-scroll — 스크롤에 매인 바램 모션이 늘 걸려 t.still(":focus")은 끝나지 않음)이라 그 컨테이너의 스크롤 값으로 본다
       const scroller = '[data-testid="many"] .kui-scroll'
       await tabs(t, "many").nth(0).focus()
       // 포커스가 건 스크롤이 멈출 때까지(웹킷 · 파이어폭스는 다음 그림 템플릿에 굴림 — check:test-waits ⑪)

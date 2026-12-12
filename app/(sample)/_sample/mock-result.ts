@@ -12,7 +12,7 @@ export function toApiResult<T>(r: MockResponse<unknown>): ApiResult<T> {
   return { ok: false, status: r.status, problem: r.body as Problem }
 }
 
-/** 이름 꼴(/admin/orders/:id) ↔ 이름 — 맞으면 칸 값, 아니면 null */
+/** 이름 패턴(/admin/orders/:id) ↔ 이름 — 맞으면 칸 값, 아니면 null */
 export function matchAt(
   at: string,
   path: string

@@ -1,8 +1,8 @@
 "use client"
 
 // 3A 본문 — 표 1fr + 패널 400(왼쪽 1px border · 바탕 surface), 전체 높이 템플릿 안에서 표와 패널이 따로 스크롤하고 패널 아래 [취소][저장]은 움직이지 않는다
-// 지금 줄은 39 currentId(aria-current · sel · 왼쪽 2px). 넓은 너비에서 줄을 바꾸면 포커스는 목록에 남고 패널 제목을 role=status로 한 번 읽는다
-// 바뀐 값이 있는 채 다른 줄 · 메뉴 · 뒤로는 61. 저장 뒤 머무름(05 60·70-29). 부모 800 아래는 상세가 화면 전체 — 뒤로 가면 그 줄에 포커스
+// 지금 행은 39 currentId(aria-current · sel · 왼쪽 2px). 넓은 너비에서 행을 바꾸면 포커스는 목록에 남고 패널 제목을 role=status로 한 번 읽는다
+// 바뀐 값이 있는 채 다른 행 · 메뉴 · 뒤로는 61. 저장 뒤 머무름(05 60·70-29). 부모 800 아래는 상세가 화면 전체 — 뒤로 가면 그 행에 포커스
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
@@ -38,7 +38,7 @@ import { AutoSubmit } from "../../../_sample/auto-submit"
 import { post, toSave } from "../../../_sample/client-api"
 
 const c = screenCopy.applications
-/** 이탈 확인(61)이 보는 칸 — 처음 값과 다르면 바뀜(31 선택 칸 포함) */
+/** 이탈 확인(61)이 보는 필드 — 처음 값과 다르면 바뀜(31 선택 필드 포함) */
 const APP_FIELDS = ["status", "people", "memo"]
 const PATH = "/screens/admin/applications"
 const TONE: Record<Application["status"], StatusTone> = {
@@ -206,11 +206,11 @@ export function ApplicationsView({
   useEffect(() => {
     const prev = last.current
     last.current = currentId
-    // 좁은 너비에서 뒤로 — 목록의 그 줄에 포커스
+    // 좁은 너비에서 뒤로 — 목록의 그 행에 포커스
     if (!currentId && prev)
       document.querySelector<HTMLElement>(`[data-row-link="${prev}"]`)?.focus()
   }, [currentId])
-  // 넓은 너비에서 줄을 바꿈 — 포커스는 목록에 남고 패널 제목을 role=status로 한 번(70 3A). 바뀐 때 그리는 중에 정한다
+  // 넓은 너비에서 행을 바꿈 — 포커스는 목록에 남고 패널 제목을 role=status로 한 번(70 3A). 바뀐 때 그리는 중에 정한다
   const [shown, setShown] = useState(currentId)
   if (shown !== currentId) {
     setShown(currentId)
@@ -224,7 +224,7 @@ export function ApplicationsView({
       label: c.columns.title,
       isRowHeader: true,
       cell: (a) => (
-        // 39 CellLink replace — 넓은 너비의 줄 바꿈은 같은 화면 안 조건(05 60·70-29), 좁은 너비는 상세가 화면 전체라 기록을 더함
+        // 39 CellLink replace — 넓은 너비의 행 바꿈은 같은 화면 안 조건(05 60·70-29), 좁은 너비는 상세가 화면 전체라 기록을 더함
         <CellLink
           href={`${PATH}?id=${a.id}`}
           replace={!narrow}
@@ -255,7 +255,7 @@ export function ApplicationsView({
     },
   ]
   const empty = data.items.length === 0
-  // 목록 옆 상세 템플릿 ListDetailPage(D10 ④) — 머리 → 목록 칸(표) → 상세 칸 400. 부모 800 아래는 고른 줄이 있으면 상세만
+  // 목록 옆 상세 템플릿 ListDetailPage(D10 ④) — 헤더 → 목록 영역(표) → 상세 영역 400. 부모 800 아래는 고른 행이 있으면 상세만
   return (
     <ListDetailPage
       ref={box}

@@ -13,7 +13,7 @@ export function ok<T>(body: T, status = 200): MockResponse<T, never> {
   return { status, ok: true, body }
 }
 
-/** 실패 결과 — detail은 「이유 + 다음에 할 일」. code는 넘긴 값의 타입 그대로(문자열 리터럴) */
+/** 실패 결과 — detail은 「이유 + 다음에 할 일」. code는 전달한 값의 타입 그대로(문자열 리터럴) */
 export function problem<C extends string, E extends object = object>(
   status: number,
   code: C,

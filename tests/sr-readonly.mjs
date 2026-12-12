@@ -1,10 +1,10 @@
-// 읽기 전용 이름 검사(결정 184) — NVDA가 말하지 않는 읽기 전용을 찾는다. check:a11y가 장마다 부른다(Chromium만).
+// 읽기 전용 이름 검사(결정 184) — NVDA가 말하지 않는 읽기 전용을 찾는다. check:a11y가 페이지마다 호출한다(Chromium만).
 // 근거: NVDA 2026.3.2 processAndLabelStates.py 84–85줄 — 편집창 · 체크박스 밖 역할의 READONLY 상태를 버린다(스위치는 체크박스로 읽음).
-//   NVDA 2차 기록(.sr-out/nvda-text): 라디오 묶음 「라디오 버튼, 체크함」 · 날짜 · 시각 조각 「값조절기, 오후」 · 콤보 「편집 가능」 —
+//   NVDA 2차 기록(.sr-out/nvda-text): 라디오 그룹 「라디오 버튼, 체크함」 · 날짜 · 시각 조각 「값조절기, 오후」 · 콤보 「편집 가능」 —
 //   읽기 전용이라는 말이 없다. 고침: 이름에 「읽기 전용」 시각적으로 숨긴 텍스트(SaidLabel · copy select.readOnly — 05 정-18) · 콤보는 글로(결정 182)
-// 보는 것: 읽기 전용인 요소(aria-readonly="true" · readonly 입력)마다 Chromium이 스크린 리더에 넘기는 역할 · 이름(CDP 접근성 트리 —
+// 보는 것: 읽기 전용인 요소(aria-readonly="true" · readonly 입력)마다 Chromium이 스크린 리더에 전달하는 역할 · 이름(CDP 접근성 트리 —
 //   트리에는 읽기 전용 속성이 없어 DOM에서 고른다)을 받아, 역할이 편집창 · 체크박스 · 스위치가 아니면 이름에 「읽기 전용」이 있어야 한다.
-//   저장 중(data-pending-field — 잠깐 막힌 것 · 상태 글이 따로 알림) · 감춘 것은 뺀다
+//   저장 중(data-pending-field — 잠깐 막힌 것 · 상태 글이 따로 알림) · 숨긴 것은 뺀다
 // 스크린 리더가 실제로 그렇게 읽는지는 sr:record로 다시 기록해 확인한다 — 이 검사는 다시 생기는 것을 막는 그물이다
 
 /** NVDA가 읽기 전용을 말하는 역할(Chromium 역할 이름) */
@@ -30,7 +30,7 @@ export async function srReadOnly(page) {
   )
   if (!where.some(Boolean)) return []
   // 보이는 글의 「읽기 전용」은 세지 않는다 — 데모 라벨이 「읽기 전용」이면 시각적으로 숨긴 텍스트 없이도 통과했다(결정 184 훑기).
-  // 재는 동안만 시각적으로 숨긴 텍스트(.kui-sr-only) 밖 글 마디의 그 낱말을 가리고 끝에 되돌린다
+  // 검사하는 동안만 시각적으로 숨긴 텍스트(.kui-sr-only) 밖 글 마디의 그 낱말을 가리고 끝에 되돌린다
   await page.evaluate((WORD) => {
     const keep = []
     const walker = document.createTreeWalker(

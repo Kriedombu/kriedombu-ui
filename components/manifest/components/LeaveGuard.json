@@ -8,7 +8,7 @@
   "description": "",
   "jsDocTags": {
     "root": [
-      "앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 창이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
+      "앱 루트에 하나 — 없으면 useLeaveGuard의 떠날 때 다이얼로그가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
     ]
   },
   "layer": "유기체",
@@ -48,7 +48,7 @@
     {
       "id": "leave-guard--1",
       "name": "사용법",
-      "snippet": "import { LeaveGuard, useLeaveGuard } from \"kriedombu-ui\"\n\n// 앱 루트 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다(docs/getting-started.md 5절)\n<LeaveGuard />\n\n// 폼마다\nconst guard = useLeaveGuard({ formRef, fields: [\"name\", \"phone\"] })"
+      "snippet": "import { LeaveGuard, useLeaveGuard } from \"kriedombu-ui\"\n\n// 앱 루트 레이아웃에 한 번 — 없으면 useLeaveGuard만으로는 다이얼로그가 뜨지 않습니다(docs/getting-started.md 5절)\n<LeaveGuard />\n\n// 폼마다\nconst guard = useLeaveGuard({ formRef, fields: [\"name\", \"phone\"] })"
     },
     {
       "id": "leave-guard--2",

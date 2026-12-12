@@ -1,4 +1,4 @@
-// 90 Gallery — 명세 40의 테스트 줄 · 유즈케이스 UC-90 · 05 40-20
+// 90 Gallery — 명세 40의 테스트 케이스 · 유즈케이스 UC-90 · 05 40-20
 import { easeNums, easeOf } from "../lib.mjs"
 
 const EASE_OUT = easeNums("out-css")
@@ -16,7 +16,7 @@ const visible = (t, id) =>
       (els) =>
         els.filter((el) => getComputedStyle(el).visibility === "visible").length
     )
-/** animate 부름을 적는다 — 시각에 매이지 않게 부른 것 자체를 본다 */
+/** animate 호출을 적는다 — 시각에 매이지 않게 호출한 것 자체를 본다 */
 const record = (t) =>
   t.page.addInitScript(() => {
     window.__anims = []
@@ -236,7 +236,7 @@ export default {
       async (t) => {
         await t.open()
         await next(t, "g5")
-        // 알림은 감춘 칸 — 보이는 위치 글은 낭독에서 감춤(결정 174 C11)
+        // 알림은 숨긴 영역 — 보이는 위치 글은 낭독에서 숨김(결정 174 C11)
         const p = t.$(q("g5", '[data-slot="gallery-said"]'))
         t.eq(await p.getAttribute("aria-live"), "polite", "live")
         t.eq(await p.getAttribute("aria-atomic"), "true", "atomic")

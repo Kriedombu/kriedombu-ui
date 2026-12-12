@@ -1,14 +1,14 @@
 // 컴포넌트 바깥 여백 검사(액션플랜 D10 ③ · 보고서 「에이전트 화면 컴포지션 안정화」 3단계 「컴포넌트 바깥 margin 0 정적 검사」)
 //   규칙: 컴포넌트는 바깥 여백을 내지 않는다 — 형제 사이 간격은 배치 컴포넌트(Stack · Row · Columns …)의 gap 열거형이 쥔다
 //   (Braid Layout 「컴포넌트는 주변 여백을 내지 않는다 … 요소 사이 간격은 전적으로 배치 컴포넌트가 쥔다」 · Every Layout Stack 「컨텍스트를 꾸민다」).
-// 컴포넌트 루트: components/의 JSX 가운데 받은 속성(domProps( · rootDomProps( 부름 · 그 값을 담은 이름)을 펼친 요소의 className에 있는 kui-* 클래스.
-//   루트 className을 받은 값으로 넘기는 컴포넌트(className={className …})는 그 컴포넌트를 부르는 자리의 className 글도 루트로 센다(PanelFrame → kui-summary 등).
+// 컴포넌트 루트: components/의 JSX 가운데 받은 속성(domProps( · rootDomProps( 호출 · 그 값을 담은 이름)을 펼친 요소의 className에 있는 kui-* 클래스.
+//   루트 className을 받은 값으로 전달하는 컴포넌트(className={className …})는 그 컴포넌트를 쓰는 위치의 className 글도 루트로 센다(PanelFrame → kui-summary 등).
 // 보는 것: 패키지 CSS(components/styles)의 margin · margin-*(scroll-margin 아님) 선언 가운데 선택자의 주어(마지막 덩어리)가 컴포넌트 루트 클래스인 것.
 //   허용 ① 값이 0 · auto뿐(가운데 맞춤은 Every Layout Center의 margin-inline: auto — 사이가 아님)
-//        ② 부모 컨텍스트 — 주어 앞이 자손 · 자식 결합자이고 앞 덩어리에 kui 클래스(부모 컴포넌트가 제 안의 자리 사이를 쥠 — `.kui-alert-content > .kui-alert-actions`)
+//        ② 부모 컨텍스트 — 주어 앞이 자손 · 자식 결합자이고 앞 덩어리에 kui 클래스(부모 컴포넌트가 제 안의 슬롯 사이를 쥠 — `.kui-alert-content > .kui-alert-actions`)
 //        ③ 번짐(bleed) — margin-inline · margin-block 한 값이 음수(양쪽 같은 만큼 — Braid Button bleed: 바탕을 둘레로 번지게 해 글을 옆 글과 맞춤)
-//        ④ 억제 주석 `kui-allow outer-margin: 이유`(그 선언 줄이나 바로 윗줄 주석 · 이유 없으면 빨강 — D10 ② 억제 주석 하나)
-//   빨강: 그 밖 — 루트 혼자 선 선택자의 0 아닌 margin · 형제 결합자(+ · ~) 뒤 루트의 margin(형제 사이를 컴포넌트가 정함) · 한쪽만 음수 · 이유 없는 억제
+//        ④ 억제 주석 `kui-allow outer-margin: 이유`(그 선언 줄이나 바로 윗줄 주석 · 이유 없으면 실패 — D10 ② 억제 주석 하나)
+//   실패: 그 밖 — 루트 혼자 선 선택자의 0 아닌 margin · 형제 결합자(+ · ~) 뒤 루트의 margin(형제 사이를 컴포넌트가 정함) · 한쪽만 음수 · 이유 없는 억제
 // 환경: OUTER_MARGIN_CSS(CSS 폴더 · 위반 주입 테스트용 — 기본 components/styles) · OUTER_MARGIN_TSX(컴포넌트 폴더 — 기본 components)
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -29,9 +29,9 @@ const rel = (p) => relPath(root, p)
 // ── 컴포넌트 루트 클래스 ─────────────────────────────────────────
 const PICK = /^(domProps|rootDomProps)$/
 const KUI = /kui-[a-z0-9-]+/g
-const roots = new Map() // 클래스 → 자리
-const forwards = new Set() // 루트 className을 받은 값으로 넘기는 컴포넌트 이름
-const tagged = [] // [컴포넌트 이름, 클래스들, 자리]
+const roots = new Map() // 클래스 → 위치
+const forwards = new Set() // 루트 className을 받은 값으로 전달하는 컴포넌트 이름
+const tagged = [] // [컴포넌트 이름, 클래스들, 위치]
 let rootElements = 0
 for (const file of existsSync(TSX_DIR) ? walk(TSX_DIR, /\.tsx$/) : []) {
   const src = readFileSync(file, "utf8")

@@ -161,7 +161,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "칸 뒤 단위(「원」 · 「kg」)"
+      "description": "필드 뒤 단위(「원」 · 「kg」)"
     },
     "maxFractionDigits": {
       "required": false,
@@ -181,7 +181,7 @@
       "defaultValue": {
         "value": "true"
       },
-      "description": "칸을 떠날 때 세 자리 쉼표 · 앞자리 0 정리(치는 동안은 그대로)"
+      "description": "필드를 떠날 때 세 자리 쉼표 · 앞자리 0 정리(치는 동안은 그대로)"
     },
     "maxDigits": {
       "required": false,

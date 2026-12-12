@@ -23,7 +23,7 @@ export default function BreadcrumbDemo() {
           ]}
         />
       </Section>
-      <Section id="sample" title="시안 76과 같은 칸 — 주문 › OR-1124-03">
+      <Section id="sample" title="시안 76과 같은 항목 — 주문 › OR-1124-03">
         <Breadcrumb
           data-testid="sample-page"
           items={[
@@ -79,7 +79,7 @@ export default function BreadcrumbDemo() {
           ))}
         </div>
       </Section>
-      <Section id="set" title="SetCrumb — 화면이 정한 마지막 칸">
+      <Section id="set" title="SetCrumb — 화면이 정한 마지막 항목">
         <div className="demo-box" style={{ display: "flex" }}>
           <Breadcrumb
             data-testid="set"
@@ -92,7 +92,7 @@ export default function BreadcrumbDemo() {
           />
         </div>
         {crumb && <SetCrumb label="A-012 한빛식품" />}
-        {/* 둘째는 바로 위 칸 주소도 — 온 목록의 조건(쪽 · 거름)을 복원 */}
+        {/* 둘째는 바로 위 항목 주소도 — 온 목록의 조건(페이지 · 거름)을 복원 */}
         {crumb2 && (
           <SetCrumb
             label="B-034 바른유통"

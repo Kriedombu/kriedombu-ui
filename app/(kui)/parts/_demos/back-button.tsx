@@ -55,7 +55,7 @@ export default function BackButtonDemo() {
       <Section
         id="retry"
         title="다시 시도"
-        note="처리 중에는 글과 화살표가 그대로 있고 화살표만 돎(가운데 스피너로 바꾸지 않음). 화살표 자리는 iconPlacement — 글 앞(start · 기본) · 글 뒤(end)"
+        note="처리 중에는 글과 화살표가 그대로 있고 화살표만 돎(가운데 스피너로 바꾸지 않음). 화살표 위치는 iconPlacement — 글 앞(start · 기본) · 글 뒤(end)"
       >
         <div className="demo-row">
           <RetryButton
@@ -109,7 +109,7 @@ export default function BackButtonDemo() {
       <Section
         id="reload"
         title="화면 새로고침"
-        note="지금 주소(질의 · 조각 그대로)의 문서를 다시 엶 — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에. 글 · 테두리 꼴 · 하는 일은 시스템이 정하고 크기만 고름 — md · sm(결과 창)"
+        note="지금 주소(질의 · 조각 그대로)의 문서를 다시 엶 — 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에. 글 · 테두리 스타일 · 하는 일은 시스템이 정하고 크기만 고름 — md · sm(결과 창)"
       >
         <div className="demo-row">
           <ReloadButton data-testid="reload" />

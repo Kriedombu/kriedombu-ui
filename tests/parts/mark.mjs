@@ -1,4 +1,4 @@
-// 74 Mark · DueText — 명세 50의 테스트 줄 · UC-74
+// 74 Mark · DueText — 명세 50의 테스트 케이스 · UC-74
 import { axe } from "../axe.mjs"
 
 const TONE = {

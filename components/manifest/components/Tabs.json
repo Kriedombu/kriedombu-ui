@@ -3,7 +3,7 @@
   "name": "Tabs",
   "path": "dist/nav/Tabs.d.ts",
   "import": "import { Tabs } from \"kriedombu-ui\"",
-  "summary": "같은 자리의 내용을 바꿔 보일 때",
+  "summary": "같은 위치의 내용을 바꿔 보일 때",
   "avoid": "주소가 다른 화면으로 가면 StatusTabs · 상품 상세 아래 내용은 Disclosure · 값 선택은 SegmentedControl",
   "description": "",
   "jsDocTags": {},

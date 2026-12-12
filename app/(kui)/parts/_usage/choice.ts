@@ -21,7 +21,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "errorMessage",
         of: "CheckboxGroup",
-        note: "오류 글 — 도움말 자리에 나옴",
+        note: "오류 글 — 도움말 위치에 나옴",
       },
     ],
     code: `import { Checkbox, CheckboxGroup } from "kriedombu-ui"
@@ -78,7 +78,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "columns",
         of: "ChoiceCard",
-        note: "한 줄 칸 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)",
+        note: "한 행의 열 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)",
       },
       { name: "onChange", of: "ChoiceCard", note: "선택이 바뀔 때" },
       { name: "value", of: "ChoiceCard", note: "선택한 값(제어됨)" },
@@ -97,7 +97,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "width",
         of: "Select",
-        note: "칸 너비 — full · half · quarter · fit",
+        note: "필드 너비 — full · half · quarter · fit",
       },
       { name: "options", of: "SortMenu", note: "정렬 보기 — 목록 위 오른쪽" },
     ],
@@ -123,7 +123,7 @@ export const CHOICE: Record<string, Usage> = {
 <ComboBox label="거래처" name="client" options={CLIENTS} onChange={setClient} />`,
   },
   "multi-select": {
-    when: "보기 5개 이상이고 자리가 좁을 때 펼친 목록에서 여럿을 선택",
+    when: "보기 5개 이상이고 영역이 좁을 때 펼친 목록에서 여럿을 선택",
     avoid: "보기가 적으면 CheckboxGroup · 목록 필터는 FilterPick · FilterChips",
     props: [
       { name: "options", of: "MultiSelect", note: "옵션 목록" },
@@ -131,7 +131,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "formatValue",
         of: "MultiSelect",
-        note: "닫힌 칸에 보일 글(「3개 선택」)",
+        note: "닫힌 필드에 보일 글(「3개 선택」)",
       },
     ],
     code: `import { MultiSelect } from "kriedombu-ui"
@@ -180,7 +180,7 @@ export const CHOICE: Record<string, Usage> = {
     avoid:
       "적용된 필터를 보이고 해제하면 FilterChips · 값 하나를 주소 칩으로는 StatusTabs",
     props: [
-      { name: "sort", of: "FilterBar", note: "툴바 오른쪽 정렬 자리" },
+      { name: "sort", of: "FilterBar", note: "툴바 오른쪽 정렬 슬롯" },
       {
         name: "options",
         of: "FilterPick",
@@ -199,7 +199,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "placement",
         of: "FilterDrawer",
-        note: "right(기본) · left · bottom(bottom sheet) · auto(화면 768 아래 bottom sheet · 위 오른쪽 — 한 벌로). 왼쪽 필터 칸 옆이면 FilterToggle 안에 둠",
+        note: "right(기본) · left · bottom(bottom sheet) · auto(화면 768 아래 bottom sheet · 위 오른쪽 — 한 벌로). 왼쪽 필터 영역 옆이면 FilterToggle 안에 둠",
       },
     ],
     code: `import { FilterBar, FilterPick, SortMenu } from "kriedombu-ui"
@@ -237,7 +237,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "items",
         of: "StatusTabs",
-        note: "줄마다 { label, href, isCurrent?, count? }",
+        note: "항목마다 { label, href, isCurrent?, count? }",
       },
       {
         name: "replace",
@@ -247,7 +247,7 @@ export const CHOICE: Record<string, Usage> = {
       {
         name: "wrap",
         of: "StatusTabs",
-        note: "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 막대 · 좁은 헤더 행)",
+        note: "false면 한 줄 — 넘치면 제 안에서 가로 스크롤(높이가 정해진 바 · 좁은 헤더 행)",
       },
     ],
     code: `import { StatusTabs } from "kriedombu-ui"

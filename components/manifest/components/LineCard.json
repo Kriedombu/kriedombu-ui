@@ -73,7 +73,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "수량 칸 자리"
+      "description": "수량 필드 슬롯"
     },
     "adjusted": {
       "required": false,
@@ -86,7 +86,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "금액 자리"
+      "description": "금액 슬롯"
     }
   },
   "passthrough": [

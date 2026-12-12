@@ -3,8 +3,8 @@
   "name": "AdminFrame",
   "path": "dist/templates/AdminFrame.d.ts",
   "import": "import { AdminFrame } from \"kriedombu-ui\"",
-  "summary": "어드민 셸 — 사이드바(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단 바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 자료와 플랫 속성으로 받음(결정 161 G2)",
-  "avoid": "웹은 SiteFrame. SideNav.Root · Shell을 앱이 직접 짜지 않음(kui/no-page-skeleton). 사용자 메뉴(Menu · Button · Person)를 손으로 구성하지 않음 — user.items 자료로. 접힘 쿠키는 패키지가 쓰지 않음 — 앱이 읽고 적음",
+  "summary": "어드민 셸 — 사이드바(로고 · 메뉴 · 사람 · 사용자 메뉴) · 상단 바(메뉴 버튼 · 접기 · 지금 위치 · 모드) · 본문. 앱 레이아웃에 하나. 사용자 메뉴 · 접힘 · 지금 위치는 데이터와 플랫 속성으로 받음",
+  "avoid": "웹은 SiteFrame. SideNav.Root · Shell을 앱이 직접 짜지 않음(kui/no-page-skeleton). 사용자 메뉴(Menu · Button · Person)를 직접 구성하지 않음 — user.items 데이터로. 접힘 쿠키는 패키지가 쓰지 않음 — 앱이 읽고 적음",
   "description": "어드민 셸 템플릿",
   "jsDocTags": {},
   "layer": "템플릿",
@@ -25,21 +25,21 @@
       "tsType": {
         "name": "DomProps & { name: string; logo?: ReactNode }"
       },
-      "description": "로고 줄 — 이름 · 그림"
+      "description": "로고 행 — 이름 · 그림"
     },
     "nav": {
       "required": true,
       "tsType": {
         "name": "readonly SideNavGroup[]"
       },
-      "description": "사이드 내비게이션 묶음(SideNavGroup) — 지금 위치는 current(href · 안 주면 NavLocation 주소로 가장 구체적인 링크 하나)"
+      "description": "사이드 내비게이션 그룹(SideNavGroup) — 지금 위치는 current(href · 안 주면 NavLocation 주소로 가장 구체적인 링크 하나)"
     },
     "user": {
       "required": false,
       "tsType": {
         "name": "AdminFrameUser"
       },
-      "description": "아래 자리의 사람 — name · description · avatar · items(사용자 메뉴 묶음 배열 — 링크 href · 누름 onPress · 묶음 사이 구분선). items가 있으면 사람 줄이 메뉴 버튼(접힌 막대에서는 얼굴 + 이름 툴팁)"
+      "description": "아래 영역의 사람 — name · description · avatar · items(사용자 메뉴 그룹 배열 — 링크 href · press onPress · 그룹 사이 구분선). items가 있으면 사람 행이 메뉴 버튼(접힌 사이드바에서는 얼굴 + 이름 툴팁)"
     },
     "crumbs": {
       "required": true,
@@ -59,7 +59,7 @@
       "tsType": {
         "name": "boolean"
       },
-      "description": "첫 접힘 — 서버 레이아웃이 쿠키를 읽어 넘기면 첫 렌더부터 그 너비. 바꿀 때는 onRailChange(앱이 쿠키에 적음) · 제어는 isRail"
+      "description": "첫 접힘 — 서버 레이아웃이 쿠키를 읽어 전달하면 첫 렌더부터 그 너비. 바꿀 때는 onRailChange(앱이 쿠키에 적음) · 제어는 isRail"
     },
     "onRailChange": {
       "required": false,
@@ -114,7 +114,7 @@
     {
       "id": "admin-frame--1",
       "name": "사용법",
-      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n// 접힘 기억은 앱 몫 — 서버 레이아웃이 (await cookies()).get(\"adminnav\")로 읽어 initialRail을 넘기고, 바뀌면 쿠키에 적는다\n<AdminFrame\n  brand={{ name: \"관리\" }}\n  nav={groups}\n  crumbs={[{ label: \"대시보드\" }]}\n  user={{\n    name: me.name,\n    description: me.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  defaultIsRail={initialRail}\n  onRailChange={(rail) => {\n    document.cookie = `adminnav=${rail ? \"rail\" : \"open\"}; path=/; max-age=31536000; samesite=lax`\n  }}\n>\n  {children}\n</AdminFrame>"
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n// 접힘 기억은 앱이 맡음 — 서버 레이아웃이 (await cookies()).get(\"adminnav\")로 읽어 initialRail을 전달하고, 바뀌면 쿠키에 적는다\n<AdminFrame\n  brand={{ name: \"관리\" }}\n  nav={groups}\n  crumbs={[{ label: \"대시보드\" }]}\n  user={{\n    name: me.name,\n    description: me.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  defaultIsRail={initialRail}\n  onRailChange={(rail) => {\n    document.cookie = `adminnav=${rail ? \"rail\" : \"open\"}; path=/; max-age=31536000; samesite=lax`\n  }}\n>\n  {children}\n</AdminFrame>"
     },
     {
       "id": "admin-frame--2",

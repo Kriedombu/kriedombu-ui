@@ -55,7 +55,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "그림 자리(Photo 자리표시 · 표지) — card만"
+      "description": "이미지 영역(Photo 자리 표시자 · 표지) — card만"
     },
     "eyebrow": {
       "required": false,

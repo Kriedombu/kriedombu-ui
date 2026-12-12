@@ -1,4 +1,4 @@
-// 페이지 템플릿 데모의 본문 조각 — 템플릿이 정하는 것(영역 · 순서 · 너비 · 사이)이 보이게 판 몇 장만
+// 페이지 템플릿 데모의 본문 조각 — 템플릿이 정하는 것(영역 · 순서 · 너비 · 사이)이 보이게 패널 몇 개만
 import { DetailList, List, ListRow, Panel } from "kriedombu-ui"
 
 export const ROWS = [

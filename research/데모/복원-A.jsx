@@ -1,4 +1,4 @@
-// 복원 A — 대런 패키징(웹 · 어드민)에서 다듬은 컴포넌트를 데모 토큰으로 옮긴 것. 원본 자리는 절마다 적음
+// 복원 A — 대런 패키징(웹 · 어드민)에서 다듬은 컴포넌트를 데모 토큰으로 옮긴 것. 원본 위치는 섹션마다 적음
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import * as H from "@heroui/react"
 import { ArrowDown, ArrowUp, Box, Cable, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Disc, Hand, ImageOff, ImagePlus, Layers, LoaderCircle, Mail, Minus, PackageOpen, Plus, ReceiptText, Replace, RotateCcw, ShoppingCart, Star, Tag, Trash2, Ban } from "lucide-react"
@@ -28,10 +28,10 @@ const Photo = ({ src, alt = "", cat = "box" }) => {
 }
 const Thumb = ({ src, cat, alt = "" }) => <div className="rva-thumb" aria-hidden={alt ? undefined : true}><Photo src={src} cat={cat} alt={alt} /></div>
 
-/* 60r · 92r 확인 창 — 웹 components/kit/confirm.tsx(× 없이 닫기 · 확인. Esc로 닫힘, 바깥 누르기로는 안 닫힘) */
+/* 60r · 92r 확인 다이얼로그 — 웹 components/kit/confirm.tsx(× 없이 닫기 · 확인. Esc로 닫힘, 바깥 클릭으로는 안 닫힘) */
 const Confirm = ({ open, onOpenChange, title, body, action, cancel = "닫기", onConfirm }) => <AlertDialog.Backdrop isOpen={open} onOpenChange={onOpenChange} isDismissable={false} isKeyboardDismissDisabled><AlertDialog.Container><AlertDialog.Dialog><AlertDialog.Header><AlertDialog.Heading>{title}</AlertDialog.Heading></AlertDialog.Header>{body && <AlertDialog.Body>{body}</AlertDialog.Body>}<AlertDialog.Footer><Button variant="outline" onPress={() => onOpenChange(false)}>{cancel}</Button><Button variant="danger" onPress={onConfirm}>{action}</Button></AlertDialog.Footer></AlertDialog.Dialog></AlertDialog.Container></AlertDialog.Backdrop>
 
-/* ── 90r 사진 넘김 — 웹 components/product/product-gallery.tsx */
+/* ── 90r 사진 슬라이드 — 웹 components/product/product-gallery.tsx */
 const SWIPE = 40, SLIDE_MS = 300
 function Gallery({ name, images }) {
   const n = images.length, id = useId()
@@ -70,7 +70,7 @@ function Gallery({ name, images }) {
   </section>
 }
 
-/* ── 16r 수량 칸 — 웹 cart-picker.tsx:177-273 · cart-view.tsx:322-372 · basket-view.tsx:250-280 · qty-note.ts */
+/* ── 16r 수량 필드 — 웹 cart-picker.tsx:177-273 · cart-view.tsx:322-372 · basket-view.tsx:250-280 · qty-note.ts */
 const adjustNote = (typed, v, moq, step) => {
   const t = typed.trim().replace(/,/g, ""), n = Number(t)
   if (!t) return null
@@ -80,7 +80,7 @@ const adjustNote = (typed, v, moq, step) => {
 }
 function Qty({ name, value, onChange, onEmpty, moq = 1, step = 1, off, ro, full, hint, placeholder = "수량", label }) {
   const typed = useRef(""), [note, setNote] = useState(null), has = Number.isFinite(value), atMin = has && value <= moq
-  // 주문 단위에 어긋난 값(단위가 나중에 바뀐 줄)은 react-aria가 말없이 맞춰 그려 금액과 어긋난다 — 그 동안은 단위를 풀어 저장된 값을 그대로 보이고, 바꾸는 순간 단위에 맞춘다
+  // 주문 단위에 어긋난 값(단위가 나중에 바뀐 항목)은 react-aria가 말없이 맞춰 그려 금액과 어긋난다 — 그 동안은 단위를 풀어 저장된 값을 그대로 보이고, 바꾸는 순간 단위에 맞춘다
   const odd = has && (value < moq || value % step !== 0)
   const fit = (v) => (odd ? Math.max(moq, (v === value + 1 ? Math.ceil(v / step) : v === value - 1 ? Math.floor(v / step) : Math.round(v / step)) * step) : v)
   return <div className={cx("rva-q", full && "rva-q-full")} data-qty={name} onPointerDownCapture={(e) => {
@@ -160,9 +160,9 @@ function Cards({ p }) {
     <p className="rva-hint">재고 없음 · 손님 · 승인 전</p><div className="cards"><Card {...{ p, x: PRODUCTS[4], picks, setPick, won: p.won }} /><Card {...{ p, x: PRODUCTS[1], viewer: "guest" }} won={p.won} /><Card {...{ p, x: PRODUCTS[2], viewer: "waiting" }} won={p.won} /></div></>
 }
 
-/* ── 65r 줄마다 붙는 글 버튼 — 웹 cart-picker.tsx:521-600 · 757-775 */
+/* ── 65r 항목마다 붙는 글 버튼 — 웹 cart-picker.tsx:521-600 · 757-775 */
 const TextBtn = ({ className, ...q }) => <Button variant="ghost" className={cx("rva-tb", className)} {...q} />
-// 누른 줄이 사라져도 포커스가 BODY로 떨어지지 않게 다음(없으면 앞) 줄의 같은 버튼으로, 줄이 없으면 묶음으로
+// 누른 항목이 사라져도 포커스가 BODY로 떨어지지 않게 다음(없으면 앞) 항목의 같은 버튼으로, 항목이 없으면 그룹으로
 const nextFocus = (e, box) => { const li = e.target.closest("li"), ul = li.parentElement, i = [...ul.children].indexOf(li), sel = e.target.closest(".rva-rm") ? ".rva-rm" : ".rva-tb", home = ul.closest(box); requestAnimationFrame(() => requestAnimationFrame(() => { const a = document.activeElement; if (a && a !== document.body && a.isConnected) return; const n = ul.isConnected ? ul.children[Math.min(i, ul.children.length - 1)]?.querySelector(sel) : null; (n ?? home?.querySelector(".rva-tb,.rva-bar-t") ?? (home?.isConnected ? home : null))?.focus() })) }
 const Rejects = ({ rows, onDrop }) => <ul className="rva-rej">{rows.map(([id, why]) => <li key={id} data-rejected={id}><span>{byId[id].name} — {why}</span><TextBtn aria-label={`『${byId[id].name}』 품목 제거`} onPress={(e) => { nextFocus(e, "[data-rej-demo],[data-bar]"); onDrop(id) }}>제거</TextBtn></li>)}</ul>
 const PRE = [["cb", "판매 중지된 상품입니다"], ["pb", "최소 주문 수량보다 적습니다"]]
@@ -177,7 +177,7 @@ function RejectDemo({ p }) {
   </div>
 }
 
-/* ── 60r 아래 담기 막대 — 웹 cart-picker.tsx:277-858 */
+/* ── 60r 하단 담기 바 — 웹 cart-picker.tsx:277-858 */
 const OUTCOME = [["part", "일부 거절"], ["all", "모두 담김"], ["down", "연결 끊김"]]
 function PickFrame({ p }) {
   const { won, notify } = p
@@ -190,7 +190,7 @@ function PickFrame({ p }) {
       const t = e.target, bar = frame.current.querySelector(".rva-bar")
       if (bar?.contains(t)) return
       last.current = t.closest("[data-qty]")?.querySelector("input") ?? t
-      // 키보드 포커스가 막대 밑에 깔리지 않게(손가락 · 마우스는 누르는 도중 화면을 옮기지 않는다)
+      // 키보드 포커스가 바 밑에 깔리지 않게(손가락 · 마우스는 누르는 도중 화면을 옮기지 않는다)
       if (bar && t.matches(":focus-visible") && t.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) t.scrollIntoView({ block: "nearest" })
     }}>
       <div className="rva-frame-in"><div className="cards">{PRODUCTS.map((x) => <Card key={x.id} {...{ p, x, picks, setPick, won }} />)}</div></div>
@@ -209,7 +209,7 @@ function Bar({ p, picks, setPick, setAll, mode, setMode, frame, last, won, notif
     set(); const ro = new ResizeObserver(set); ro.observe(el)
     return () => { ro.disconnect(); f.style.removeProperty("--rva-float") }
   }, [visible])
-  // 막대가 사라지면 포커스는 마지막으로 만진 수량 칸으로(R35)
+  // 바가 사라지면 포커스는 마지막으로 만진 수량 필드로(R35)
   const keepFocus = () => { const el = bar.current, back = last.current; let k = 0; const tick = () => { if (el?.isConnected) return void (++k < 60 && requestAnimationFrame(tick)); const a = document.activeElement; if (a && a !== document.body) return; (back?.isConnected ? back : frame.current?.querySelector("input"))?.focus() }; requestAnimationFrame(tick) }
   const rows = [...picks].sort(([a], [b]) => a.localeCompare(b)), bad = rej.filter(([id]) => picks.has(id))
   const total = rows.reduce((a, [, q]) => a + q, 0), amount = rows.reduce((a, [id, q]) => a + byId[id].price * q, 0)
@@ -240,7 +240,7 @@ function Bar({ p, picks, setPick, setAll, mode, setMode, frame, last, won, notif
         <Button variant="ghost" className="rva-bar-t" aria-expanded={open} aria-controls={uid + "l"} onPress={() => setOpen(!open)}><span><strong className="n">{rows.length}</strong>개 품목 · <span className="n">{num(total)}</span>묶음</span><span className="vh2">{open ? " — 선택한 품목 접기" : " — 선택한 품목 보기"}</span>{open ? <ChevronDown aria-hidden /> : <ChevronUp aria-hidden />}</Button>
         <Button variant="ghost" className="rva-clear" onPress={() => setClear(true)}>전체 비우기</Button>
       </div>
-      {/* 펼침 · 접음 200ms(줄 높이 0fr ↔ 1fr). 접힌 동안 inert */}
+      {/* 펼침 · 접음 200ms(행 높이 0fr ↔ 1fr). 접힌 동안 inert */}
       <div className="rva-fold" data-open={open} inert={!open}><div className="rva-fold-in"><ul id={uid + "l"} className="rva-list" aria-label="선택한 품목">{rows.map(([id, q]) => { const x = byId[id], min = q <= x.moq
         return <li key={id} data-pick={id}>
           <a href={"#상품-" + id} onClick={stay} className="rva-list-n" title={x.name}>{x.name}</a>
@@ -262,7 +262,7 @@ function Bar({ p, picks, setPick, setAll, mode, setMode, frame, last, won, notif
   </>
 }
 
-/* ── 42r 담은 줄 카드 — 웹 cart-view.tsx:255-398 · basket-view.tsx:194-296 */
+/* ── 42r 담은 항목 카드 — 웹 cart-view.tsx:255-398 · basket-view.tsx:194-296 */
 const LINES = [
   { id: "bx", qty: 4, notice: "price" }, { id: "fl", qty: 3, down: true }, { id: "pb", qty: 12, notice: "rule" }, { id: "cb", qty: 10000, notice: "short" }, { id: "tp", qty: 1, notice: "gone" },
 ]

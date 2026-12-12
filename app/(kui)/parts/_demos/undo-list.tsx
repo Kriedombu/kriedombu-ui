@@ -43,10 +43,10 @@ function Live({ id, layout }: { id: string; layout?: "list" | "grid" }) {
 export default function UndoListDemo() {
   return (
     <>
-      <Section id="list" title="삭제하면 그 자리에 글 + 실행 취소">
+      <Section id="list" title="삭제하면 그 위치에 글 + 실행 취소">
         <Live id="list" />
       </Section>
-      <Section id="grid" title="grid — 칸 아래 버튼">
+      <Section id="grid" title="grid — 셀 아래 버튼">
         <Live id="grid" layout="grid" />
       </Section>
       <Section id="refuse" title="서버가 거절하면(onRemove가 false) 되살아남">
@@ -79,7 +79,7 @@ export default function UndoListDemo() {
           items={make(["하나뿐인 상품"])}
         />
       </Section>
-      <Section id="sample" title="시안 43과 같은 줄 — 이름 한 줄">
+      <Section id="sample" title="시안 43과 같은 항목 — 이름 한 줄">
         <UndoList
           data-testid="sample-one"
           label="데모 한 줄"

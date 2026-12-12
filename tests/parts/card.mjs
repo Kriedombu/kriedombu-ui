@@ -1,4 +1,4 @@
-// 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 테스트 줄과 유즈케이스
+// 48 Panel · 54 SummaryPanel · AsidePanel · ActivityPanel · 55 Banner — 명세 40의 테스트 케이스와 유즈케이스
 import { checkRender } from "../../components/testing/index.ts"
 import { SZ } from "../lib.mjs"
 
@@ -73,7 +73,7 @@ const panel = {
           /region "품목 24개"/.test(await t.aria("@label-only")),
           "구역 이름"
         )
-        t.eq(await tag("@no-name"), "DIV", "이름 없는 판")
+        t.eq(await tag("@no-name"), "DIV", "이름 없는 패널")
         t.eq(await tag("@as-div"), "DIV", "as=div")
         t.eq(
           await t.$("@as-div").getAttribute("aria-labelledby"),
@@ -229,7 +229,7 @@ const panel = {
   },
 }
 
-/** 요소 글색과 판 바탕의 WCAG 대비 — 계산된 색을 캔버스에 칠해 sRGB로 읽는다(색 표기와 상관없이) */
+/** 요소 글색과 패널 바탕의 WCAG 대비 — 계산된 색을 캔버스에 칠해 sRGB로 읽는다(색 표기와 상관없이) */
 const contrastOf = (t, fg, bg) =>
   t.page.evaluate(
     ([f, b]) => {
@@ -257,7 +257,7 @@ const contrastOf = (t, fg, bg) =>
     },
     [fg, bg]
   )
-/** 데모 절 하나만 남김(null이면 모두 숨김) — 렌더 검사가 쪽 전체를 세므로(주요 액션 수 · 서피스 겹침) 다른 절을 숨기고 잰다 */
+/** 데모 섹션 하나만 남김(null이면 모두 숨김) — 렌더 검사가 페이지 전체를 세므로(주요 액션 수 · 서피스 겹침) 다른 섹션을 숨기고 검사한다 */
 const only = (t, id) =>
   t.page.evaluate((keep) => {
     for (const s of document.querySelectorAll("[data-demo]"))
@@ -310,7 +310,7 @@ const summary = {
           )
         }
       },
-    // 따라옴(UC-54-02 · 03 · D-16)은 판에서 제거해 템플릿 사이드 영역으로 — tests/parts/templates.mjs detail-page 「사이드 영역 따라옴」(결정 161 G7-8)
+    // sticky(UC-54-02 · 03 · D-16)는 패널에서 제거해 템플릿 사이드 영역으로 — tests/parts/templates.mjs detail-page 「사이드 영역 따라옴」(결정 161 G7-8)
     "D-15 한 열(부모 600)은 본문 아래 · 판은 붙지 않음": async (t) => {
       await t.open()
       t.ok((await t.css("@one", "position")) !== "sticky", "판은 붙지 않음")
@@ -661,7 +661,7 @@ const banner = {
       const b = await link.boundingBox()
       t.ok(b.height >= 24 && b.width >= 24, "24 이상")
       await t.page.keyboard.press("Enter")
-      // 데모 링크는 지금 쪽과 다른 주소 — 같은 주소를 기다리면 누름 앞뒤를 가르지 못한다(guardPage 앞 단계 주소 · check:test-waits ⑳)
+      // 데모 링크는 지금 페이지와 다른 주소 — 같은 주소를 기다리면 클릭 앞뒤를 가르지 못한다(guardPage 앞 단계 주소 · check:test-waits ⑳)
       await t.page.waitForURL(/\/parts\/banner\?from=strip-641$/)
     },
     "UC-55-10 --kui-top-h = 밴드 높이의 합 · --kui-float-h는 그대로": async (
@@ -865,7 +865,7 @@ const banner = {
           3,
           "장마다 그림"
         )
-        // 데모 쪽 템플릿(머리 · 목차)의 주요 액션은 빼고 센다 — 절을 모두 숨긴 수가 바탕
+        // 데모 페이지 템플릿(헤더 · 목차)의 주요 액션은 빼고 센다 — 섹션을 모두 숨긴 수가 바탕
         await only(t, null)
         const base = await checkRender(t.page, { font: false })
         await only(t, "rail")
@@ -918,7 +918,7 @@ const banner = {
         const pic = await t.rect('[data-testid="profile"] .kui-link-card-media')
         t.eq(pic.w, 96, "그림 칸 96")
         t.ok(pic.y >= card.y && pic.x >= card.x, "그림이 카드 안쪽(걸침 없음)")
-        t.ok(/heading "내 현황"/.test(await t.aria("@profile")), "판 제목")
+        t.ok(/heading "내 현황"/.test(await t.aria("@profile")), "패널 제목")
         await only(t, null)
         const base = await checkRender(t.page, { font: false })
         await only(t, "profile")

@@ -1,4 +1,4 @@
-// 83 PageHead · SectionHead — 명세 60의 테스트 줄 · UC-83 · 05 60·70-1
+// 83 PageHead · SectionHead — 명세 60의 테스트 케이스 · UC-83 · 05 60·70-1
 import { K } from "../lib.mjs"
 import { axe } from "../axe.mjs"
 
@@ -99,7 +99,7 @@ export default {
           t.eq(await t.css(n, "font-size"), "28px", `${d} 좁은 칸 크기`)
           t.eq(await t.css(n, "line-height"), "36px", `${d} 좁은 칸 줄`)
           t.eq(await t.css(n, "letter-spacing"), "-0.21px", `${d} 좁은 칸 자간`)
-          // 헤더 행 사이 8 + (12 − 제목 줄 반 여백 (40 − 35) / 2) — 위 「다 있는 머리」와 같은 셈
+          // 헤더 행 사이 8 + (12 − 제목 줄 반 여백 (40 − 35) / 2) — 위 「다 있는 머리」와 같은 계산
           const link = await t.rect(
             '[data-testid="display"] [data-slot="page-parent"] a'
           )
@@ -125,7 +125,7 @@ export default {
     },
     "size display — 확대(WCAG 1.4.4): 1280에서 확대 200 · 300 · 400% 가운데 처음 크기의 두 배에 닿는 배율이 있음(임계값 내림이 확대를 막지 않음)":
       async (t) => {
-        // 확대는 CSS 뷰포트를 줄인다(1280 ÷ 배율) — 그린 크기 = 잰 font-size × 배율(Roselli 「Responsive Type and Zoom」 · F94 테스트 꼴)
+        // 확대는 CSS 뷰포트를 줄인다(1280 ÷ 배율) — 그린 크기 = 측정한 font-size × 배율(Roselli 「Responsive Type and Zoom」 · F94 테스트 패턴)
         await t.open()
         const base = parseFloat(
           await t.css('[data-testid="display"] h1', "font-size")
@@ -172,7 +172,7 @@ export default {
           } else t.ok(box.w < 300, `${w} 글 길이 ${box.w}`)
         }
       },
-    "빈 것 없음 — badge · meta · actions가 없으면 빈 칸 · 여분 사이 없음 · 상위 링크 없으면 그 줄도 없고 제목이 왼쪽 끝":
+    "빈 것 없음 — badge · meta · actions가 없으면 빈 슬롯 · 여분 사이 없음 · 상위 링크 없으면 그 줄도 없고 제목이 왼쪽 끝":
       async (t) => {
         await t.open()
         t.eq(
@@ -182,7 +182,7 @@ export default {
             )
             .count(),
           0,
-          "빈 칸"
+          "빈 슬롯"
         )
         const h = await t.rect('[data-testid="min"] h2')
         const box = await t.rect("@min")

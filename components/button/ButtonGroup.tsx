@@ -21,7 +21,7 @@ import { observeSize } from "../core/observe-size.ts"
 export type ButtonGroupProps = DomProps & {
   /** 적은 순서 = 읽는 순서 = 왼쪽부터. 취소 먼저, primary 버튼 끝 */
   children: ReactNode
-  /** 폼 끝은 start, 창 바닥과 머리는 end */
+  /** 폼 끝은 start, 다이얼로그 바닥과 헤더는 end */
   align?: "start" | "end"
   /** 부모 480 이하에서 같은 너비로 나눠 채움 */
   stackNarrow?: boolean
@@ -76,12 +76,12 @@ export function ButtonGroup({
       )
   ).length
 
-  // 나눈 칸에 한 줄로 안 들어가는 글이 있으면 한 열로 쌓는다
+  // 나눈 열에 한 줄로 안 들어가는 글이 있으면 한 열로 쌓는다
   const measure = useCallback(() => {
     const el = ref.current
     if (!el) return
     const style = getComputedStyle(el)
-    // 숨은 칸(템플릿 액션 바의 접힌 쪽 — display: none)은 재지 않는다
+    // 숨은 칸(템플릿 액션 바의 접힌 쪽 — display: none)은 측정하지 않는다
     const buttons = [...el.querySelectorAll<HTMLElement>(".kui-button")].filter(
       (b) => b.getClientRects().length > 0
     )

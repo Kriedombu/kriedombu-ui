@@ -1,19 +1,19 @@
 // 컴포지션 지표 측정기(액션플랜 D10 ⑥ 「효과 재기」의 기준선) — 앱 폴더의 TSX · TS · CSS를 정적으로 읽어
-// 에이전트 · 사람이 화면을 「시스템 컴포넌트로 구성했는가」를 수로 낸다. react-scanner 꼴(JSX 요소를 import 출처별로 센다)에
-// React Doctor no-nested-card-surface(rounded + border + p 조합 = 손으로 만든 카드) · no-raw-colors · no-arbitrary-values(출처 docs/권고-기록.md D10 ②) ·
+// 에이전트 · 사람이 화면을 「시스템 컴포넌트로 구성했는가」를 수로 낸다. react-scanner 형식(JSX 요소를 import 출처별로 센다)에
+// React Doctor no-nested-card-surface(rounded + border + p 조합 = 직접 만든 카드) · no-raw-colors · no-arbitrary-values(출처 docs/권고-기록.md D10 ②) ·
 // eslint-plugin-react forbid-component-props(className · style)를 한 번에 센다 — 근거: reports/에이전트 화면 컴포지션 안정화.md 「지키게 하는 장치」 · 「6단계」
 //
 //   node scripts/measure-assembly.mjs <앱 폴더> [--only <하위 폴더>]… [--contract <openapi.yaml>] [--json] [--evidence <n>]
-//     --only     잴 하위 폴더(여러 번). 없으면 app · components · lib · hooks · src 가운데 있는 것. `@/` 별칭은 언제나 <앱 폴더> 기준
+//     --only     검사할 하위 폴더(여러 번). 없으면 app · components · lib · hooks · src 가운데 있는 것. `@/` 별칭은 언제나 <앱 폴더> 기준
 //     --contract kriedombu-ui 계약(x-kui 컴포넌트 이름 · x-kui-tokens 색 역할). 없으면 KUI_CONTRACT → 이 레포의 contract/openapi.yaml
 //     --json     결과 전체(근거 목록 포함)를 JSON으로. 없으면 표 + 지표마다 근거 n개(기본 5)
 //
-// 지표 정의는 METRICS(아래)가 글로 들고 있고, 기준선 문서도 그 글을 그대로 쓴다. 모두 정적 근사다 — 렌더 뒤 DOM 측정은 D10 ②의 몫
+// 지표 정의는 METRICS(아래)가 글로 들고 있고, 기준선 문서도 그 글을 그대로 쓴다. 모두 정적 근사다 — 렌더 뒤 DOM 측정은 D10 ②의 담당
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 import ts from "typescript"
 
-// ── 판정 자료 — 린트(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin check와 같은 곳(components/lint/assembly.ts · D10 ②) ──
+// ── 판정 데이터 — 린트(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin check와 같은 곳(components/lint/assembly.ts · D10 ②) ──
 // 계약 읽기는 scripts/lib/contract-read.mjs(경로를 받아 이전 버전 · 테스트 계약도 읽는다)
 import {
   CONTROL_TAGS as CONTROL_LIST,
@@ -225,7 +225,7 @@ function rootElements(expr, out = []) {
     return rootElements(expr.whenFalse, out)
   }
   if (ts.isBinaryExpression(expr)) return rootElements(expr.right, out)
-  // items.map((x) => <Card />) — 넘긴 함수가 돌려주는 바깥 요소
+  // items.map((x) => <Card />) — 전달한 함수가 돌려주는 바깥 요소
   if (ts.isCallExpression(expr)) {
     for (const a of expr.arguments)
       if (ts.isArrowFunction(a) || ts.isFunctionExpression(a))
@@ -438,7 +438,7 @@ export const METRICS = {
     "임의 너비 값 — w · min-w · max-w · size-[…] class 수(모든 글 조각에서). 괄호 안이 var(…) · --로 시작하면 「토큰」으로 따로",
 }
 
-/** 파일 묶음 → 지표. files: { 상대경로: 글 } · contract: readContract 결과 */
+/** 파일 세트 → 지표. files: { 상대경로: 글 } · contract: readContract 결과 */
 export function measureFiles(files, contract) {
   const { roles, surfaces: KUI_SURF, shadows = KUI_SHADOWS } = contract
   const ev = Object.fromEntries(
@@ -661,7 +661,7 @@ export function measureFiles(files, contract) {
             `<${tag.getText()}> ${surf.kind}`
           )
         } else if (surf && surf.kind !== "채움") {
-          // 린트 reachesElement와 같은 받는 쪽 — kui 컴포넌트 말고 모두(앱 컴포넌트 · HeroUI에 넘긴 class도 날 요소에 닿음 · 결함 F8). kui 컴포넌트는 1′ 덧칠
+          // 린트 reachesElement와 같은 받는 쪽 — kui 컴포넌트 말고 모두(앱 컴포넌트 · HeroUI에 전달한 class도 네이티브 요소에 닿음 · 결함 F8). kui 컴포넌트는 1′ 덧칠
           if (src !== "kui") {
             m.handSurface.count++
             if (surf.kind === "필") m.handSurface.pill++
@@ -865,7 +865,7 @@ export function measureFiles(files, contract) {
 
     // 주석
     const seen = new Set()
-    // 주석 = 모든 노드 · 토큰의 앞(leading)과 뒤(trailing) trivia. TS는 앞 토큰과 같은 줄의 주석을 뒤 trivia로 둔다({/* … */} 꼴).
+    // 주석 = 모든 노드 · 토큰의 앞(leading)과 뒤(trailing) trivia. TS는 앞 토큰과 같은 줄의 주석을 뒤 trivia로 둔다({/* … */} 형식).
     // JSX 글(<p>// 글</p>)을 주석으로 읽지 않게 — JSX 글 안에서 시작하는 범위는 버린다
     const jsxText = []
     const collectText = (n) => {
@@ -920,7 +920,7 @@ export function measureFiles(files, contract) {
     const css = raw.replace(/\/\*[\s\S]*?\*\//g, (s) =>
       s.replace(/[^\n]/g, " ")
     )
-    // 선언은 줄이 아니라 글 전체에서 찾는다(`.y { color: red; }` 한 줄 꼴도) — 이름: 값 꼴이고 값에 { } ; 가 없는 것
+    // 선언은 줄이 아니라 글 전체에서 찾는다(`.y { color: red; }` 한 줄 형식도) — 이름: 값 형식이고 값에 { } ; 가 없는 것
     const lineAt = (idx) => css.slice(0, idx).split("\n").length
     for (const d of css.matchAll(
       /(^|[{;\s])(--[\w-]+|[a-z-]+)\s*:\s*([^;{}]+)/g
@@ -1034,7 +1034,7 @@ export function measureFiles(files, contract) {
   }
   for (const page of pages.sort()) {
     // 화면 = page에서 import를 따라간 앱 파일. 위쪽 layout · template(껍데기)은 따로 — 껍데기가 변형 전부를 import하면(프리셋 셸)
-    // 모든 화면이 같은 값 묶음이 되어 화면 사이 차이가 사라진다(2026-12-03 user-web 첫 측정 23/23 · 화면마다 파일 43~64)
+    // 모든 화면이 같은 값 세트가 되어 화면 사이 차이가 사라진다(2026-12-03 user-web 첫 측정 23/23 · 화면마다 파일 43~64)
     const shell = []
     let dir = path.posix.dirname(page)
     while (/(^|\/)app(\/|$)/.test(dir)) {
@@ -1139,7 +1139,7 @@ export function measure(root, { only = [], contractPath } = {}) {
   }
 }
 
-/** 표 한 줄 — 지표마다 보이는 수 */
+/** 표 한 행 — 지표마다 보이는 수 */
 export function summaryRows(m) {
   const pct = (x) => (x == null ? "—" : x.toFixed(3))
   return [

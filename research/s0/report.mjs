@@ -1,4 +1,4 @@
-// 전수 점검 결과(web · admin · sake json)를 정적 HTML 한 장으로(이월 C-019 — 외부 스크립트 없음 · 캡처는 상대 경로)
+// 전수 점검 결과(web · admin · sake json)를 정적 HTML 한 페이지로(이월 C-019 — 외부 스크립트 없음 · 캡처는 상대 경로)
 import fs from "node:fs"
 const A = ["web", "admin", "sake"], NAME = { web: "대런 웹", admin: "대런 어드민", sake: "사케" }, D = Object.fromEntries(A.map((a) => [a, JSON.parse(fs.readFileSync(a + ".json")).rows.filter((r) => !r.missing)]))
 const sum = (rows, k) => { const m = {}; rows.forEach((r) => Object.entries(r[k]).forEach(([x, n]) => (m[x] = (m[x] || 0) + n))); return m }
@@ -15,8 +15,8 @@ body{margin:0;padding:32px 24px 64px;max-width:1240px;margin-inline:auto;font:14
 table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:600;padding:4px 0}th,td{border-bottom:1px solid #dfe3e1;padding:4px 8px;text-align:left;position:relative}th{font-weight:600;color:#5b6461}td i{position:absolute;left:0;top:4px;bottom:4px;background:#d8e8e8;z-index:0}td b{position:relative;font-weight:500}tr.off td:first-child{color:#a3201b}tr.sum td{border-top:2px solid #1a1f1e}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 32px}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}figure{margin:0}.pair{display:flex;gap:8px;height:300px;overflow:auto;border:1px solid #dfe3e1;align-items:flex-start}.pair img:first-child{width:72%}.pair img:last-child{width:26%}figcaption{color:#5b6461;font-size:12px;padding:4px 0}.wrap{overflow-x:auto}</style>
 <h1>S0 전수 점검 — 대런 웹 · 대런 어드민 · 사케</h1>
-<p>실제로 그려진 화면을 같은 방법으로 잰 값입니다(360 · 1280 · 라이트). 막대는 그 앱에서 차지하는 비율이고, 붉은 숫자는 레퍼런스(Radix Themes 3.2.1)에 없는 값입니다. 글자는 글자 수, 간격과 높이는 쓰인 횟수로 셉니다.</p>
-<p>웹 11쪽 · 어드민 11쪽 · 사케 5쪽. 사케는 86e5cc2 복사본을 빌드해 목 데이터로 쟀습니다. 다크와 눌림 · 오류 같은 상태는 아직 재지 않았습니다.</p>
+<p>실제로 그려진 화면을 같은 방법으로 측정한 값입니다(360 · 1280 · 라이트). 막대는 그 앱에서 차지하는 비율이고, 붉은 숫자는 레퍼런스(Radix Themes 3.2.1)에 없는 값입니다. 글자는 글자 수, 간격과 높이는 쓰인 횟수로 셉니다.</p>
+<p>웹 11페이지 · 어드민 11페이지 · 사케 5페이지. 사케는 86e5cc2 복사본을 빌드해 목 데이터로 측정했습니다. 다크와 눌림 · 오류 같은 상태는 아직 측정하지 않았습니다.</p>
 <h2>글자</h2>${tbl("size", R.size, "", "글자 크기", 0)}<div class="wrap"><table><caption>굵기와 조합</caption><tr><th>앱</th><th>굵은 글(600 이상)의 비</th><th>크기 · 줄 높이 · 굵기 조합(전체)</th><th>한 화면 최대 조합</th><th>한 화면 최대 테두리 상자(1280)</th><th>radius 값</th></tr>${bold}</table></div>
 <h2>간격</h2><div class="two">${tbl("gap", R.gap, "", "컴포넌트 사이(gap)", 0)}${tbl("pad", R.gap, "", "안쪽 여백(padding)", 0)}</div>
 <h2>누르는 것의 높이</h2><div class="two">${tbl("ctl", R.ctl, "", "360", 360)}${tbl("ctl", R.ctl, "", "1280", 1280)}</div>

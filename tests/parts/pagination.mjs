@@ -1,4 +1,4 @@
-// 41 Pagination — 명세 30의 41 테스트 줄 · UC-41
+// 41 Pagination — 명세 30의 41 테스트 케이스 · UC-41
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -371,7 +371,7 @@ export default [
           const top = (await t.rect('[data-testid="list"]')).y
           // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에(웹킷 — 헤더 밑으로 들어가지 않음 · 맨 위로 가지 않음)
           t.ok(top >= pad - 2 && top <= pad + 24, `목록 맨 위로 ${top}/${pad}`)
-          // 맨 위가 보이면 그대로 — 0이 아닌 자리에서(문서 맨 위로 옮겨지지 않음)
+          // 맨 위가 보이면 그대로 — 0이 아닌 위치에서(문서 맨 위로 옮겨지지 않음)
           await t.page.setViewportSize({ width: 1280, height: 1000 })
           await t.scrolledTo(0)
           const listY = (await t.rect('[data-testid="list"]')).y
@@ -465,7 +465,7 @@ export default [
         await t.page.mouse.up()
       },
       "자바스크립트 끔 — 링크로 넘김(UC-41-11)": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/pagination?page=5`, {
           waitUntil: "load",
         })

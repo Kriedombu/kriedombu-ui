@@ -1,4 +1,4 @@
-// 14 TextArea — 명세 14의 테스트 줄과 유즈케이스 UC-14
+// 14 TextArea — 명세 14의 테스트와 유즈케이스 UC-14
 import {
   beforeHydration,
   checkStates,
@@ -10,7 +10,7 @@ import {
 } from "../input-tools.mjs"
 import { WAIT_MS, setLook } from "../lib.mjs"
 
-/** 요소 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 빨강 */
+/** 요소 글이 want가 될 때까지(쥔 시계를 옮긴 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 실패 */
 const textIs = async (t, id, want, what) => {
   await t.page
     .waitForFunction(
@@ -29,7 +29,7 @@ const size = (loc) =>
     scroll: el.scrollHeight - el.clientHeight,
   }))
 /**
- * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(그림 템플릿 둘 동안 같을 때 · 5초 넘으면 빨강).
+ * 브라우저가 스스로 거는 스크롤이 끝난 뒤의 scrollTop — 공용 t.settledScroll(그림 템플릿 둘 동안 같을 때 · 5초 넘으면 실패).
  * 파이어폭스는 select() 뒤 다음 그림 템플릿에 선택 끝을 보이게 굴린다(잼 2026-11-29: select() 직후 0 → 첫 템플릿 전에 152).
  * 그 굴림보다 먼저 scrollTop을 넣으면 덮여 「스크롤: 152 ≠ 40」으로 흔들렸다
  */
@@ -71,7 +71,7 @@ export default {
           "줄바꿈이 든 값"
         )
       },
-    "UC-14-02 Enter는 줄을 바꾸고 폼을 내지 않음 · Tab은 다음 칸": async (
+    "UC-14-02 Enter는 줄을 바꾸고 폼을 내지 않음 · Tab은 다음 필드": async (
       t
     ) => {
       await t.open()
@@ -84,7 +84,7 @@ export default {
       t.eq(await t.$("@sent").textContent(), "0", "제출 0")
       t.ok(
         await control(t, "two").evaluate((x) => x === document.activeElement),
-        "다음 칸"
+        "다음 필드"
       )
     },
     "UC-14-03 손잡이 — 세로로만 · 자라는 칸에는 없음 · 360에서 글을 가리지 않음":
@@ -184,11 +184,11 @@ export default {
         await el.evaluate((x) => x.selectionEnd - x.selectionStart > 20),
         "선택"
       )
-      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 자리가 그림 템플릿이 지나도 남는지 잰다
+      // 선택이 건 스크롤이 끝난 뒤에 굴리고, 굴린 위치가 그림 템플릿이 지나도 남는지 검사한다
       await scrollTop(t, el)
       await el.evaluate((x) => (x.scrollTop = 40))
       t.eq(await scrollTop(t, el), 40, "스크롤")
-      // 사람이 하는 스크롤(UC-14-05 마우스 사용자) — 맨 위에서 칸 위의 휠 120. 굴기 시작하기를 기다린 뒤(최대 2초 · 안 굴면 아래 단언이 빨강) 멈춘 자리를 잰다
+      // 사람이 하는 스크롤(UC-14-05 마우스 사용자) — 맨 위에서 필드 위의 휠 120. 굴기 시작하기를 기다린 뒤(최대 2초 · 안 굴면 아래 단언이 실패) 멈춘 위치를 측정한다
       await el.evaluate((x) => (x.scrollTop = 0))
       t.eq(await scrollTop(t, el), 0, "휠 앞 맨 위")
       await el.hover()
@@ -217,7 +217,7 @@ export default {
     },
     "UC-14-07 · 08 필수를 비우고 냄 — 포커스 · 한 번 · 저장 중 읽기 전용 · 거절 뒤 글 그대로":
       async (t) => {
-        // 데모의 저장 흉내 0.5초(setTimeout) · 첫 오류 칸 포커스(requestAnimationFrame) — 쥔 시계로
+        // 데모의 저장 흉내 0.5초(setTimeout) · 첫 오류 필드 포커스(requestAnimationFrame) — 쥔 시계로
         await t.openHeld()
         await spyLive(t, "reason")
         await t.$("@save").click()

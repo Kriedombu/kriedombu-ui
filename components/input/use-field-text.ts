@@ -1,6 +1,6 @@
 "use client"
 
-// 글 칸의 값(명세 20의 0-7 · 0-8 · 23) — 제어됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
+// 텍스트 필드의 값(명세 20의 0-7 · 0-8 · 23) — 제어됨 · 조절 안 됨, 하이드레이션 전에 친 글 받기, 글자 한도
 import { useLayoutEffect, useRef, useState, type RefObject } from "react"
 
 import {
@@ -96,7 +96,7 @@ export function useFieldText({
 
   return {
     text,
-    /** 글 칸의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
+    /** 텍스트 필드의 onChange — 조합 중에는 한도를 막지 않는다(05 20-30) */
     change: (v: string) => set(composing.current === null ? fit(text, v) : v),
     composition: {
       onCompositionStart: () => {

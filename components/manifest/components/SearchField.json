@@ -11,7 +11,7 @@
   "layerEn": "Molecules",
   "part": {
     "slug": "search-field",
-    "title": "검색 칸"
+    "title": "검색 필드"
   },
   "props": {
     "id": {
@@ -53,7 +53,7 @@
       "tsType": {
         "name": "readonly SearchKind[]"
       },
-      "description": "검색 종류(「전체 · 주문 번호」) — 칸 앞에"
+      "description": "검색 종류(「전체 · 주문 번호」) — 필드 앞에"
     },
     "field": {
       "required": false,
@@ -82,7 +82,7 @@
       "tsType": {
         "name": "string"
       },
-      "description": "빈 칸의 안내 글"
+      "description": "빈 필드의 안내 글"
     },
     "resultText": {
       "required": false,

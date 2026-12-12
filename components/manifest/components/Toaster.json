@@ -8,7 +8,7 @@
   "description": "",
   "jsDocTags": {
     "root": [
-      "앱 루트에 하나 — 없으면 notify의 알림이 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
+      "앱 루트에 하나 — 없으면 notify의 토스트가 뜨지 않는다(docs/getting-started.md 5절 · check:usage ⑪)"
     ]
   },
   "layer": "분자",
@@ -37,7 +37,7 @@
       "tsType": {
         "name": "ToasterPlacement"
       },
-      "description": "뜨는 자리 — 앱에 한 번 둔 Toaster에서"
+      "description": "뜨는 위치 — 앱에 한 번 둔 Toaster에서"
     },
     "maxVisible": {
       "required": false,

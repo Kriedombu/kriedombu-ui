@@ -3,7 +3,7 @@
   "name": "TextLink",
   "path": "dist/nav/TextLink.d.ts",
   "import": "import { TextLink } from \"kriedombu-ui\"",
-  "summary": "글 안이나 패널 · 표 · 알림 안에서 다른 곳으로 가는 글",
+  "summary": "글 안이나 패널 · 표 · 얼럿 안에서 다른 곳으로 가는 글",
   "avoid": "일을 시키면 Button · 버튼 모양 링크는 ButtonLink",
   "description": "",
   "jsDocTags": {},

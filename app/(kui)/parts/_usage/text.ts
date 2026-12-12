@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const TEXT: Record<string, Usage> = {
   "page-head": {
-    when: "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 자리) · 패널과 섹션의 h2 · h3 줄",
+    when: "화면의 h1과 그 줄(상위 링크 · 배지 · 보조 줄 · 동작 슬롯) · 패널과 섹션의 h2 · h3 줄",
     avoid: "패널 안 제목만이면 Panel title",
     props: [
       { name: "title", of: "PageHead", note: "화면 제목(h1)" },
@@ -15,7 +15,7 @@ export const TEXT: Record<string, Usage> = {
       {
         name: "size",
         of: "PageHead",
-        note: "page(기본 · 밀도의 제목 크기) · display(디스플레이 스케일 큰 제목 — 칸 1024 아래 28 · 위 35 · 밀도와 상관없음)",
+        note: "page(기본 · 밀도의 제목 크기) · display(디스플레이 스케일 큰 제목 — 영역 1024 아래 28 · 위 35 · 밀도와 상관없음)",
       },
       {
         name: "actions",
@@ -35,7 +35,7 @@ export const TEXT: Record<string, Usage> = {
   },
   price: {
     when: "금액과 그 아래 묶음 · 부가세 글(가격 규칙은 앱)",
-    avoid: "합계 줄은 TotalsList",
+    avoid: "합계 행은 TotalsList",
     props: [
       { name: "value", of: "Price", note: "금액 글" },
       { name: "note", of: "Price", note: "아래 글(「부가세 별도」)" },
@@ -47,7 +47,7 @@ export const TEXT: Record<string, Usage> = {
 <Price value="12,000원" note="6병 묶음 · 부가세 별도" />`,
   },
   truncate: {
-    when: "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+    when: "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 영역 안에서 끊음",
     avoid: "긴 글 전체가 중요하면 자르지 않음(Prose)",
     props: [
       { name: "lines", of: "Truncate", note: "보일 줄 수" },
@@ -70,7 +70,7 @@ export const TEXT: Record<string, Usage> = {
       { name: "isStrong", of: "Num", note: "굵게(합계 · 열쇠 값)" },
       { name: "label", of: "EmptyValue", note: "「—」 대신 접근 가능한 이름" },
     ],
-    propsNote: "속성이 둘뿐 — 꼴은 글자 너비만 정함",
+    propsNote: "속성이 둘뿐 — 형태는 글자 너비만 정함",
     code: `import { EmptyValue, Num } from "kriedombu-ui"
 
 <Num>1,240</Num>
@@ -143,7 +143,11 @@ export const TEXT: Record<string, Usage> = {
     when: "약관 · 안내 · 메일 초안처럼 문단 · 제목 · 목록 · 표가 섞인 글",
     avoid: "화면의 짧은 글에는 쓰지 않음",
     props: [
-      { name: "children", of: "Prose", note: "HTML 글 — 꼴은 컴포넌트가 정함" },
+      {
+        name: "children",
+        of: "Prose",
+        note: "HTML 글 — 형태는 컴포넌트가 정함",
+      },
     ],
     propsNote: "속성이 하나뿐 — 안의 글 모양을 한 번에 정함",
     code: `import { Prose } from "kriedombu-ui"
@@ -151,10 +155,10 @@ export const TEXT: Record<string, Usage> = {
 <Prose>{terms}</Prose>`,
   },
   quote: {
-    when: "원문에서 옮긴 글과 그 자리로 가는 링크(원문이 없어진 때의 꼴까지)",
+    when: "원문에서 옮긴 글과 그 위치로 가는 링크(원문이 없어진 때의 형태까지)",
     avoid: "그냥 강조는 Alert · 글 속 링크는 TextLink",
     props: [
-      { name: "source", of: "Quote", note: "원문 자리 — { label, href? }" },
+      { name: "source", of: "Quote", note: "원문 위치 — { label, href? }" },
       { name: "isGone", of: "Quote", note: "원문이 없어짐" },
       { name: "goneText", of: "Quote", note: "없어진 때의 글" },
     ],

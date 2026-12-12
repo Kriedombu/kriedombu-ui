@@ -1,9 +1,9 @@
-// 스크린샷 비교의 찍기 · 기준 목록 — check:visual · visual:approve · visual:restore가 같이 부른다(찍는 법은 scripts/lib/visual.mjs 머리)
-// - 찍기(shootAll): 일감 = 조합 × 컴포넌트 쪽. 쪽마다 조각(markUnits)을 나눠 찍고 { 경로: 「바이트 너비x높이 sha256」 | 「안 보임」 }를 돌려준다
+// 스크린샷 비교의 찍기 · 기준 목록 — check:visual · visual:approve · visual:restore가 같이 import한다(찍는 법은 scripts/lib/visual.mjs 머리)
+// - 찍기(shootAll): 일감 = 조합 × 컴포넌트 페이지. 페이지마다 조각(markUnits)을 나눠 찍고 { 경로: 「바이트 너비x높이 sha256」 | 「안 보임」 }를 돌려준다
 //   경로 = <번호>-<slug>/<조각>-<조합>.png. 그림은 keep(경로, 줄)이 참인 것만 out에 쓴다(바뀐 것 · 새것 · VISUAL_KEEP=all이면 모두)
-//   목록의 줄과 sha256이 같은 그림은 기준 캐시(BASE_CACHE/<sha256>.png)에 없으면 넣는다 — 승인한 그림과 바이트까지 같으므로 기준 이미지 그 자체
-// - 범위(scope): 이번에 찍은 조합 × 쪽 — 목록 대조 · 승인은 이 범위의 줄만 본다
-//   좁히기: PARTS=<slug,…>(scripts/lib/paths.mjs parts()) · VISUAL_PART=<k>/<n>(컴포넌트 쪽 목록을 n코드 예로 끊어 k번째) · THEME · WIDTH · RADIUS · COMBOS(visual.mjs combos)
+//   목록의 항목과 sha256이 같은 그림은 기준 캐시(BASE_CACHE/<sha256>.png)에 없으면 넣는다 — 승인한 그림과 바이트까지 같으므로 기준 이미지 그 자체
+// - 범위(scope): 이번에 찍은 조합 × 페이지 — 목록 대조 · 승인은 이 범위의 항목만 본다
+//   좁히기: PARTS=<slug,…>(scripts/lib/paths.mjs parts()) · VISUAL_PART=<k>/<n>(컴포넌트 페이지 목록을 n코드 예로 끊어 k번째) · THEME · WIDTH · RADIUS · COMBOS(visual.mjs combos)
 import {
   copyFileSync,
   existsSync,
@@ -40,7 +40,7 @@ import {
 } from "./visual.mjs"
 import { openReady } from "../../tests/lib.mjs"
 
-// 시간 제한 단위 = 일감 하나(조합 × 컴포넌트 쪽 — 그 쪽의 조각을 모두 찍음). 상한 = 180초 — 2026-12-01 잰 가장 긴 일감 6.6초(94-grid 촘촘-web-light-1280-base · 페이지 4)의 약 27배. 동작 하나의 상한 SHOT_TIMEOUT(120초)보다 길게 — 찍기 하나가 늦은 것은 그 오류로, 일감 전체가 멈춘 것은 이 상한으로 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 일감 하나(조합 × 컴포넌트 페이지 — 그 페이지의 조각을 모두 찍음). 상한 = 180초 — 2026-12-01 측정한 가장 긴 일감 6.6초(94-grid 촘촘-web-light-1280-base · 페이지 4)의 약 27배. 동작 하나의 상한 SHOT_TIMEOUT(120초)보다 길게 — 찍기 하나가 늦은 것은 그 오류로, 일감 전체가 멈춘 것은 이 상한으로 · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(180_000)
 
 /** VISUAL_PART=<k>/<n> — 없으면 null */
@@ -53,7 +53,7 @@ export function partOf() {
   return { k: +m[1], n: +m[2] }
 }
 
-/** 이번에 찍을 컴포넌트 쪽 — 목차 순서 · PARTS · VISUAL_PART를 건 것 { no, slug } */
+/** 이번에 찍을 컴포넌트 페이지 — 목차 순서 · PARTS · VISUAL_PART를 건 것 { no, slug } */
 export function slugsInScope() {
   const all = parts().map((p) => ({ no: p.no, slug: p.slug }))
   const part = partOf()
@@ -62,10 +62,10 @@ export function slugsInScope() {
   return all.slice((part.k - 1) * size, part.k * size)
 }
 
-/** 목록 줄의 글 — 「바이트 너비x높이 sha256」 또는 「안 보임」 */
+/** 목록 항목의 글 — 「바이트 너비x높이 sha256」 또는 「안 보임」 */
 export const entry = (v) =>
   v.안보임 ? "안 보임" : `${v.바이트} ${v.w}x${v.h} ${v.sha256}`
-/** 목록 줄을 읽는다 → { 안보임 } | { 바이트, w, h, sha256 } */
+/** 목록 항목을 읽는다 → { 안보임 } | { 바이트, w, h, sha256 } */
 export const parseEntry = (s) => {
   if (s === "안 보임") return { 안보임: true }
   const m = s.match(/^(\d+) (\d+)x(\d+) ([0-9a-f]{64})$/)
@@ -87,13 +87,13 @@ export function readShaList() {
   return JSON.parse(readFileSync(SHA_FILE, "utf8"))
 }
 
-/** 범위 안인가 — 이번 조합 이름 집합 · 이번 쪽 폴더 집합 */
+/** 범위 안인가 — 이번 조합 이름 집합 · 이번 페이지 폴더 집합 */
 export const inScope = (rel, scope) => {
   const s = splitRel(rel)
   return !!s && scope.combos.has(s.combo) && scope.folders.has(s.folder)
 }
 
-/** 레포에 설치된 Playwright 판 */
+/** 레포에 설치된 Playwright 버전 */
 export const playwrightVersion = () =>
   JSON.parse(
     readFileSync(
@@ -102,12 +102,12 @@ export const playwrightVersion = () =>
     )
   ).version
 
-/** 캐시의 기준 이미지 자리 */
+/** 캐시의 기준 이미지 위치 */
 export const cachePath = (sha256) => path.join(BASE_CACHE, `${sha256}.png`)
 
 /**
  * 찍는다. base = 서버 주소 · list = 조합 · slugs = slugsInScope() · out = 그림을 쓸 폴더 ·
- * want = 목록의 그림 줄(경로 → 글 · 없으면 {}) · keepAll = 모든 그림을 out에 씀
+ * want = 목록의 그림 항목(경로 → 글 · 없으면 {}) · keepAll = 모든 그림을 out에 씀
  * 돌려줌: { files: {경로: 줄 글}, kept: {경로: out 안 파일}, fail: [], chromium, ms }
  */
 export async function shootAll({
@@ -140,7 +140,7 @@ export async function shootAll({
       try {
         await prepare(page, widthCss(c.w))
         await openReady(page, oursUrl(base, p.slug, c))
-        // networkidle: 닫힌 데모 쪽(/parts/<slug>)만 찍는다 — 링크는 모두 있는 주소라 미리 받기 · 사진 받기가 끝난 뒤 찍는다(없는 주소 링크가 생기면 runUnit 멈춤으로 드러남)
+        // networkidle: 닫힌 데모 페이지(/parts/<slug>)만 찍는다 — 링크는 모두 있는 주소라 미리 받기 · 사진 받기가 끝난 뒤 찍는다(없는 주소 링크가 생기면 runUnit 멈춤으로 드러남)
         await page.waitForLoadState("networkidle")
         await settle(page)
         const units = await page.evaluate(markUnits)

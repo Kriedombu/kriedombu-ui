@@ -1,6 +1,6 @@
 "use client"
 
-// 119 인용 글(명세 60의 119 · 05 60-15) — 원문에서 옮긴 글과 그 자리로 가는 링크. 왼쪽 줄 하나(6A)
+// 119 인용 글(명세 60의 119 · 05 60-15) — 원문에서 옮긴 글과 그 위치로 가는 링크. 왼쪽 줄 하나(6A)
 // 원문이 사라지면 글이 흐리고 링크가 없으며 이유 글(기본 quote.gone, 앱이 goneText로)을 보인다
 // 원본: 대런에 없음 · 데모 데모.jsx:56 · 189 · 컴포넌트.css:148
 import type { ReactNode } from "react"
@@ -14,7 +14,7 @@ export type QuoteSource = {
   /** 「3페이지 원문 보기」 */
   label: string
   href?: string
-  /** 그 자리로 가는 일(PDF 쪽 · 앵커) — 앱 */
+  /** 그 위치로 가는 일(PDF 페이지 · 앵커) — 앱 */
   onPress?: () => void
 }
 

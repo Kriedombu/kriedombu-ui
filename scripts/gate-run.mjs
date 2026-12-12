@@ -1,16 +1,16 @@
-// 게이트 실행기(결정 136) — 게이트 한 바퀴를 끝까지 돌리고 짧은 결과 파일 하나를 쓴다. Claude는 그 파일만 읽는다(토큰 아낌)
+// 게이트 실행기(결정 136) — 게이트 전체를 한 번 끝까지 돌리고 짧은 결과 파일 하나를 쓴다. Claude는 그 파일만 읽는다(토큰 아낌)
 //   node scripts/gate-run.mjs [--part all|mac|deck] [--fresh] [--only 단계,…] [--no-notify]
-//   맥은 VS Code 터미널에서 `pnpm gate:mac`(맥 몫) · `node scripts/gate-run.mjs --part all`(맥 혼자 전부) · 스팀덱은 scripts/gate-deck.sh(WSL — .bat이 부름)
+//   맥은 VS Code 터미널에서 `pnpm gate:mac`(맥 담당) · `node scripts/gate-run.mjs --part all`(맥 혼자 전부) · 스팀덱은 scripts/gate-deck.sh(WSL — .bat이 호출함)
 // 단계 목록은 package.json "gate"에서 읽는다 — 게이트를 고치면 실행기도 따라온다(따로 적은 목록 없음)
-// 몫(결정 133 — 맥 ↔ 스팀덱 동시):
+// 담당(결정 133 — 맥 ↔ 스팀덱 동시):
 //   all   게이트 그대로(한 기계)
 //   mac   게이트 그대로 + 컴포넌트 테스트 · 판정은 chromium만
-//   deck  검토 빌드 · 묶음 앱 + 컴포넌트 테스트 · 판정의 firefox · webkit(스크린샷 비교 없음 — 기준 이미지가 맥 바이트)
+//   deck  검토 빌드 · 패키지 앱 + 컴포넌트 테스트 · 판정의 firefox · webkit(스크린샷 비교 없음 — 기준 이미지가 맥 바이트)
 //   mac ∪ deck = all(gate-run.test.mjs가 본다)
 // 동시 실행(명령 하나 안의 자식 프로세스 — 백그라운드 아님):
 //   정적 단계(build:review 앞)는 STATIC_CONCURRENCY(기본 4)개씩 함께 — 레포 dist를 다시 쓰는 check:pkg만 그 뒤에 홀로
-//   브라우저 단계는 차례대로, 단계 안의 브라우저 동시 수는 기계마다(맥 2 · 스팀덱 3 — 잰 값 · BROWSERS로 바꿈)
-// 이어 돌기: 결과 자리의 state.json — 같은 커밋 · 같은 고친 내용 · 같은 몫이면 통과한 단계는 건너뜀(다시 더블클릭 = 실패 · 건너뜀 · 안 돈 단계만). --fresh는 처음부터
+//   브라우저 단계는 차례대로, 단계 안의 브라우저 동시 수는 기계마다(맥 2 · 스팀덱 3 — 측정한 값 · BROWSERS로 바꿈)
+// 이어 돌기: 결과 위치의 state.json — 같은 커밋 · 같은 고친 내용 · 같은 담당이면 통과한 단계는 건너뜀(다시 더블클릭 = 실패 · 건너뜀 · 안 돈 단계만). --fresh는 처음부터
 // 끝나면: 결과.md(단계 · 원시 종료 코드 · 초 · 실패 줄) · 전역 discord-notify.sh로 알림(주소 파일은 그 스크립트가 읽음 — 이 파일은 열지 않음)
 import { spawn, spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
@@ -46,8 +46,8 @@ const SPLIT = ["check:parts", "check:judgement"]
 const DECK_CHAIN = ["build:review", "pkg:app"]
 const CHAIN = new Set(["build:review", "pkg:app", "build"])
 /** 앞 단계가 실패하면 뜻이 없는 단계 — 그 단계가 기대는 앞 단계(사슬)
- *  검토 빌드(.next-review)를 띄워 재는 브라우저 단계 → build:review · 묶음 앱을 재는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app ·
- *  check:tokens → build. pkg:app은 묶음 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음) */
+ *  검토 빌드(.next-review)를 띄워 검사하는 브라우저 단계 → build:review · 패키지 앱을 검사하는 단계(예제 페이지 앱 · 판정의 pack) → pkg:app ·
+ *  check:tokens → build. pkg:app은 패키지 앱 안에서 스스로 검토 빌드를 한다(레포 build:review에 기대지 않음) */
 const NEEDS_PACK = new Set(["check:golden-app", "check:judgement"])
 const NO_REVIEW = new Set([
   "build:review",
@@ -65,7 +65,7 @@ function needs(stage, stages) {
   return out
 }
 
-/** 몫의 계획 — [{ stage, env, group: "static" | "solo" | "seq" }] */
+/** 담당의 계획 — [{ stage, env, group: "static" | "solo" | "seq" }] */
 export function plan(part, stages = gateStages()) {
   const first = stages.indexOf("build:review")
   const isStatic = (s) => stages.indexOf(s) < first
@@ -217,7 +217,7 @@ async function main() {
   )
   for (const r of rows.filter((r) => r.group === "solo" && !skipDone(r)))
     await runStage(r)
-  // 차례대로 — 앞 사슬(검토 빌드 · 묶음 앱 · 빌드)이 실패하면 그것에 기대는 단계는 건너뜀
+  // 차례대로 — 앞 사슬(검토 빌드 · 패키지 앱 · 빌드)이 실패하면 그것에 기대는 단계는 건너뜀
   const stages = rows.map((r) => r.stage)
   for (const r of rows.filter((r) => r.group === "seq")) {
     if (skipDone(r)) continue

@@ -1,4 +1,4 @@
-// 복원 D — 목록 판 · 표 · 숫자 타일 · 매출 · 막대 차트 · 사이드 영역 · 상세와 등록 · 파일 값 · 확인 창 · 공지 접기 · FAQ · 카드 줄 · 통계 · 오류 · 링크 · 이름과 값
+// 복원 D — 목록 패널 · 표 · 숫자 타일 · 매출 · 막대 차트 · 사이드 영역 · 상세와 등록 · 파일 값 · 확인 다이얼로그 · 공지 접기 · FAQ · 카드 리스트 · 통계 · 오류 · 링크 · 이름과 값
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import * as H from "@heroui/react"
 import { clearAnnouncer } from "react-aria/private/live-announcer/LiveAnnouncer"
@@ -10,7 +10,7 @@ const num = (n) => n.toLocaleString("ko-KR")
 const won = (n) => num(n) + "원"
 const TODAY = "2026-11-25"
 
-/* ── 자료 ── */
+/* ── 데이터 ── */
 const CO = ["나란상사", "한빛식품", "가온물류 남동센터", "도담문구", "온누리 농산물 영농조합법인 경기남부지점"]
 const PM = ["무통장 입금", "카드", "월말 청구"]
 const SS = ["승인 대기", "출고 준비", "배송 중", "배송 완료", "취소"]
@@ -22,18 +22,18 @@ const PERIOD = [["1", "오늘"], ["7", "최근 7일"], ["30", "최근 30일"]]
 /* ── 공용 ── */
 /** 글 링크(75) — 본문 크기(촘촘 14) · 600 · 밑줄 띄움. 인쇄에서는 글로 */
 const TL = ({ children, className = "", onClick, ...r }) => <a href="#n75r" {...r} className={"rvd-tl " + className} onClick={(e) => { e.preventDefault(); onClick?.(e) }}>{children}</a>
-/** 이름 칸 링크 — 한 줄 말줄임 + title · 옅은 밑줄 */
+/** 이름 셀 링크 — 한 줄 말줄임 + title · 옅은 밑줄 */
 const CellLink = ({ children, onOpen, className = "", ...r }) => <a href="#n39r" title={children} {...r} className={"rvd-cl " + className} onClick={(e) => { e.preventDefault(); onOpen?.(children) }}>{children}</a>
-/** 이름 - 값(44): 이름 칸은 가장 긴 이름에 맞춤 */
+/** 이름 - 값(44): 이름 열은 가장 긴 이름에 맞춤 */
 const KVd = ({ d, className = "" }) => <dl className={"kv rvd-kv " + className}>{d.flatMap(([k, v]) => [<dt key={k}>{k}</dt>, <dd key={k + "v"}>{v ?? "—"}</dd>])}</dl>
 const Cond = ({ label, items, value, onChange }) => <div role="radiogroup" aria-label={label} className="seg">{items.map(([id, t], i) => <button key={id} type="button" role="radio" aria-checked={value === id} tabIndex={value === id ? 0 : -1} onClick={() => onChange(id)} onKeyDown={(e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const j = (i + k + items.length) % items.length; onChange(items[j][0]); e.currentTarget.parentElement.children[j].focus() }}>{t}</button>)}</div>
 /** 열린 메뉴가 다 닫힌 뒤에 */
 function afterMenusClose(fn) { let n = 0; requestAnimationFrame(function t() { if (!document.querySelector('[role="menu"]') || n++ > 20) fn(); else requestAnimationFrame(t) }) }
-/** 확인 창이 다 닫힌 뒤 연 자리로 포커스 */
+/** 확인 다이얼로그가 다 닫힌 뒤 연 위치로 포커스 */
 function refocusAfterDialog(el) { let n = 0; requestAnimationFrame(function t() { if (document.querySelector('[role="alertdialog"]:not(.toast-region *)') && n++ < 60) return void requestAnimationFrame(t); if (el?.isConnected) { el.focus(); requestAnimationFrame(() => { if (document.activeElement !== el) el.focus() }) } }) }
 function ClearAnnouncer() { useEffect(() => () => clearAnnouncer("assertive"), []); return null }
 
-/* ── 56 확인 창 ── */
+/* ── 56 확인 다이얼로그 ── */
 function Confirm({ p, trigger, isOpen, onOpenChange, opener, title, body, notes, icon = "danger", action, pendingLabel = "처리 중", tone = "danger", onConfirm, busyNote, onAbort, error }) {
   const [busy, setBusy] = useState(false), ac = useRef(null), was = useRef(isOpen)
   useEffect(() => { if (was.current && isOpen === false && opener) refocusAfterDialog(opener); was.current = isOpen }, [isOpen, opener])
@@ -105,7 +105,7 @@ function DataTable({ label, cols, rows, sort, onSort, menu, empty, loading, min 
   return <>{table}{list && !scrollOnly && <div className="rvd-ls" aria-busy={loading || undefined}>{loading ? Array.from({ length: skeletons }, (_, i) => <div key={i} className="rvd-lr"><div className="sk" style={{ width: SK[i % 6] + "%" }} /><div className="sk" style={{ width: "40%" }} /></div>) : rows.length ? <ul aria-label={label}>{rows.map((r) => <li key={r.id} className="rvd-lr">{list(r)}</li>)}</ul> : empty}</div>}</>
 }
 
-/* ── 화면2 목록 판 ── */
+/* ── 화면2 목록 패널 ── */
 const norm = (v) => v.replace(/[\s-]/g, "").toLowerCase()
 function ListPanel({ p }) {
   const [q, setQ] = useState({ q: "", st: "", pm: "", pd: "", co: "", sort: "-day", page: 1 }), [go, setGo] = useState("")

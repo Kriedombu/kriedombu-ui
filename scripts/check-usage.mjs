@@ -1,31 +1,31 @@
 // 사용법 · 가이드 검사(액션플랜-디자인시스템 D4 「문서 쪽 · 검사(링크 · 빠진 컴포넌트) 0」) — 서버 없이 돈다
 //  ① 컴포넌트 목차(app/(kui)/parts/_registry)의 모든 컴포넌트에 쓰는 법(app/(kui)/parts/usage.ts)이 있고, 레지스트리에 없는 slug의 사용법이 없다
-//  ② 칸: 언제 · 사용하지 않을 때 · 코드가 빈 글이 아니고, 속성은 5개까지 — 셋보다 적으면 이유(propsNote)
+//  ② 필드: 언제 · 사용하지 않을 때 · 코드가 빈 글이 아니고, 속성은 5개까지 — 셋보다 적으면 이유(propsNote)
 //  ③ 속성 이름이 계약(contract/openapi.yaml x-kui)에 있다 — 컴포넌트는 공개 속성(갈래형도 갈래마다 계약에 있음 — 원본 파일 정규식 대조는 D5에서 제거),
-//     훅 · 함수는 부르는 꼴 안의 이름, 「토큰」은 x-kui-tokens. 속성의 주인(of)은 그 컴포넌트 줄의 이름이거나 코드 예가 부른 이름
+//     훅 · 함수는 호출하는 형식 안의 이름, 「토큰」은 x-kui-tokens. 속성의 주인(of)은 그 컴포넌트 항목의 이름이거나 코드 예가 호출한 이름
 //  ④ 코드 예(사용법 · 가이드의 js): import한 이름이 그 진입점(package.json exports = 계약 entries)에서 나간다 ·
-//     부르는 모듈은 kriedombu-ui 진입점 · react · react-dom · next/* · lucide-react · pretendard/* · ./globals.css만 · kriedombu-ui를 하나 이상 부름 ·
+//     import하는 모듈은 kriedombu-ui 진입점 · react · react-dom · next/* · lucide-react · pretendard/* · ./globals.css만 · kriedombu-ui를 하나 이상 import함 ·
 //     JSX 태그(대문자)는 모두 import됨 · 계약에 있는 이름을 쓰면 import됨 ·
-//     앱 공용 컴포넌트(레지스트리 entry)는 그 진입점에서 부름. 가이드의 css 코드 예는 @import "kriedombu-ui/…"가 exports에 있다
-//  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 층 대표 데모 slug(층도 같음) · 절 id 겹침 없음
+//     앱 공용 컴포넌트(레지스트리 entry)는 그 진입점에서 import함. 가이드의 css 코드 예는 @import "kriedombu-ui/…"가 exports에 있다
+//  ⑤ 한 페이지 설명(app/(kui)/guide/data.ts)의 이름: 색 역할 · 토큰(--kui-*) · 단계 대표 데모 slug(단계도 같음) · 섹션 id 겹침 없음
 //  ⑥ 패키지 문서(README.md + docs/ 영어 이름 문서 10 — scripts/lib/docs.mjs · 결정 196)에 가이드 ⑥(설치 · 사용법)의 코드 예가 글자 그대로 있다
-//  ⑦ 코드 블록(121 CodeBlock): 사용법 lang(tsx · ts)이 코드 예와 맞음 · 가이드 lang = 문서 울타리 언어 · 문서 쪽 코드는 CodeBlock lang으로(<pre> 0)
+//  ⑦ 코드 블록(121 CodeBlock): 사용법 lang(tsx · ts)이 코드 예와 맞음 · 가이드 lang = 문서 울타리 언어 · 문서 페이지 코드는 CodeBlock lang으로(<pre> 0)
 //  ⑧ 가이드 7절(정한 기준 · 넓히는 법): 근거 줄(파일:줄)에 근거 낱말이 있음 · 따른 곳 = 원칙 2의 다섯 · 넓히는 법 코드 예 대조
 //  ⑨ 코드 예를 컴파일(D5 찾은 것 1 · 2): 사용법 · 가이드(js · ts · tsx) · 패키지 문서의 ts · tsx · js 울타리 코드 예를 레포 밖 임시 폴더에 파일로 뽑아
-//     kriedombu-ui 진입점을 레포 원본에 잇고 tsc — 정의 안 한 이름(TS2304 · TS2552 · TS18004 — 코드 예 밖 데이터 · 상태)만 거르고 나머지 오류는 빨강(속성 · 필수 속성 · 형).
-//     코드 예가 부르는 바깥 패키지(import · css @import)는 설치 줄(가이드 add · 문서에 같은 글)의 pnpm add에 있다
+//     kriedombu-ui 진입점을 레포 원본에 잇고 tsc — 정의 안 한 이름(TS2304 · TS2552 · TS18004 — 코드 예 밖 데이터 · 상태)만 거르고 나머지 오류는 실패(속성 · 필수 속성 · 형).
+//     코드 예가 import하는 바깥 패키지(import · css @import)는 설치 줄(가이드 add · 문서에 같은 글)의 pnpm add에 있다
 //  ⑩ 내보낸 이름(형 말고 — 컴포넌트 · 훅 · 함수 · 값)은 모두 문서 어딘가에 있다(D5 권고 12): 패키지 문서 · 가이드(data · page) · 사용법 · 컴포넌트 목록 레지스트리.
-//     목차의 「Cell*」 꼴은 앞이 같은 이름. 사용법에 없는 도우미는 docs/api.md 「Additional exports」에 적는다
-//  ⑪ 앱 루트에 한 번 두는 컴포넌트(components의 내보낸 함수 중 JSDoc @root)는 루트 레이아웃 절(가이드 root · docs/getting-started.md 「## 5.」 절)에 이름이 있다(D8 후속)
+//     목차의 「Cell*」 형식은 앞이 같은 이름. 사용법에 없는 도우미는 docs/api.md 「Additional exports」에 적는다
+//  ⑪ 앱 루트에 한 번 두는 컴포넌트(components의 내보낸 함수 중 JSDoc @root)는 루트 레이아웃 섹션(가이드 root · docs/getting-started.md 「## 5.」 섹션)에 이름이 있다(D8 후속)
 //  ⑫ 템플릿 선택(D10 ④ · ⑤): 가이드 TEMPLATE_PICK = 내보낸 템플릿(…Page · …Frame) · 예제 페이지(golden · file) = 예제 페이지 레지스트리 golden/golden.json
-//     (페이지 템플릿은 /golden/<slug> · 셸 템플릿은 그 셸을 쓰는 첫 페이지) · 샘플 화면(samples) = 샘플 화면 레지스트리 경로 · docs/templates.md 갈래 표에 템플릿 줄 · 예제 페이지 표 줄(경로 · 파일 · 샘플 화면)이 같은 값 · 린트 안내가 페이지 템플릿을 모두 부름
-//  ⑭ 코드 예를 쓰는 앱의 린트 꼴로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 코드 예 모두(사용법 · 가이드 · README · 추가 코드 예)를
+//     (페이지 템플릿은 /golden/<slug> · 셸 템플릿은 그 셸을 쓰는 첫 페이지) · 샘플 화면(samples) = 샘플 화면 레지스트리 경로 · docs/templates.md 종류 표에 템플릿 행 · 예제 페이지 표 행(경로 · 파일 · 샘플 화면)이 같은 값 · 린트 안내가 페이지 템플릿을 모두 부름
+//  ⑭ 코드 예를 쓰는 앱의 린트 형식으로(D10 ⑥ 고침 1 — README 12절 예시가 next 린트 경고였음): ⑨의 코드 예 모두(사용법 · 가이드 · README · 추가 코드 예)를
 //     scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고 0(앱의 --max-warnings 0). 코드 예이라 생기는 것(쓰는 곳이 코드 예 밖인 값 ·
-//     컴포넌트 몸통 없이 적은 훅)과 컴포넌트 자기 쪽 사용법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
-//  ⑮ useSearchParams를 부르는 코드 예는 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
-//  ⑯ 설치 줄의 버전 태그(#v<판>)가 package.json version과 같다 — 패키지 문서 · 가이드(결정 167) · CHANGELOG 맨 위 판 절도 같다(결정 196)
-//  ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 줄 이름 · 가이드 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 손으로 적은 수가 규칙을 더할 때마다 어긋났다)
-// 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 묶음 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 테스트용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 사용법 블록 · 가이드 화면)
+//     컴포넌트 몸통 없이 적은 훅)과 컴포넌트 자기 페이지 사용법의 자기 뼈대만 뺌(scripts/lib/lint-snippets.mjs)
+//  ⑮ useSearchParams를 호출하는 코드 예는 Suspense 경계를 보인다(D10 ⑥ 고침 2 — 정적 경로의 next build 실패를 가르치지 않게)
+//  ⑯ 설치 줄의 버전 태그(#v<버전>)가 package.json version과 같다 — 패키지 문서 · 가이드(결정 167) · CHANGELOG 맨 위 버전 섹션도 같다(결정 196)
+//  ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES(components/lint/rules.ts) — docs/checks.md 「### N rules」의 N · 표 행 이름 · 가이드 lint 안내의 「규칙 N」과 규칙 이름(결정 198 ③ — 직접 적은 수가 규칙을 더할 때마다 어긋났다)
+// 환경: USAGE_FILE · GUIDE_FILE · DOCS_FILE(문서 세트 대신 파일 하나) · CODE_VIEW_FILES · TEMPLATES_INDEX · ASSEMBLY_FILE(위반 주입 테스트용 — 기본 app/(kui)/parts/usage.ts · app/(kui)/guide/data.ts · 사용법 블록 · 가이드 화면)
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -56,7 +56,7 @@ const P = parts()
 const S = screens()
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
 
-// 속성이 계약에 있는가 — 컴포넌트는 계약의 공개 속성(갈래형은 갈래마다) · aria-* · data-*, 훅 · 함수는 부르는 꼴 안의 이름
+// 속성이 계약에 있는가 — 컴포넌트는 계약의 공개 속성(갈래형은 갈래마다) · aria-* · data-*, 훅 · 함수는 호출하는 형식 안의 이름
 const hasProp = (name, prop) => {
   const m = M[name]
   if (!m) return false
@@ -111,7 +111,7 @@ function jsxTags(code) {
   return out
 }
 
-/** 코드 예 검사 — where: 「사용법 button」 꼴 · wantEntry: 그 진입점에서 불러야 하는 것(앱 공용) */
+/** 코드 예 검사 — where: 「사용법 button」 형식 · wantEntry: 그 진입점에서 import해야 하는 것(앱 공용) */
 function checkCode(where, code, { wantEntry } = {}) {
   const imported = new Map() // 이름 → 모듈
   const mods = []
@@ -169,7 +169,7 @@ function checkCode(where, code, { wantEntry } = {}) {
     .split("\n")
     .filter((l) => !/^import\s/.test(l))
     .join("\n")
-  // 코드 예 안에서 정의한 컴포넌트(function 이름 — 읽는 사용하는 앱을 Suspense로 감싸는 꼴 · ⑮)는 import가 아님
+  // 코드 예 안에서 정의한 컴포넌트(function 이름 — 읽는 사용하는 앱을 Suspense로 감싸는 패턴 · ⑮)는 import가 아님
   const local = new Set(
     [...body.matchAll(/(?:^|\n)(?:export\s+)?function\s+([A-Z]\w*)/g)].map(
       (m) => m[1]
@@ -243,7 +243,7 @@ for (const p of P) {
   }
 }
 
-// ⑤ 가이드 — 절 id는 겹치지 않는다(목차 · 앵커가 절 id로 간다. 「누가 무엇을」 세 줄은 D4-1에서 제거)
+// ⑤ 가이드 — 섹션 id는 겹치지 않는다(목차 · 앵커가 섹션 id로 간다. 「누가 무엇을」 세 줄은 D4-1에서 제거)
 const sectionIds = guide.SECTIONS.map((s) => s.id)
 for (const id of new Set(sectionIds))
   if (sectionIds.filter((x) => x === id).length > 1)
@@ -300,7 +300,7 @@ for (const c of guide.INSTALL) {
     }
 }
 
-// ⑥ 패키지 문서(README + docs/ 10 — 묶음에 실림)에 가이드 ⑥의 코드 예가 글자 그대로 — 두 곳이 갈라지지 않게
+// ⑥ 패키지 문서(README + docs/ 10 — 패키지에 포함됨)에 가이드 ⑥의 코드 예가 글자 그대로 — 두 곳이 갈라지지 않게
 const README = readDocs(root)
 for (const c of guide.INSTALL)
   if (!README.includes(c.code))
@@ -308,8 +308,8 @@ for (const c of guide.INSTALL)
       `패키지 문서(README · docs/) — 가이드 사용법 ${c.id}(${c.title})의 코드 예가 없다(글자 그대로)`
     )
 
-// ⑯ 설치 줄의 버전 태그(github:…#v<판>) = package.json version — 패키지 문서 · 가이드 모두(2026-12-09 결정 167:
-//    README · 가이드가 v0.1.0을 v0.6.1까지 그대로 가르쳤음). 판을 올리는 커밋(changeset version)에서 함께 고치게 한다
+// ⑯ 설치 줄의 버전 태그(github:…#v<버전>) = package.json version — 패키지 문서 · 가이드 모두(2026-12-09 결정 167:
+//    README · 가이드가 v0.1.0을 v0.6.1까지 그대로 가르쳤음). 버전을 올리는 커밋(changeset version)에서 함께 고치게 한다
 const PKG_VERSION = JSON.parse(
   readFileSync(path.resolve(root, "package.json"), "utf8")
 ).version
@@ -334,7 +334,7 @@ for (const [where, pins] of [
       fail(
         `${where} 설치 줄의 버전 태그 #v${v}가 package.json version ${PKG_VERSION}과 다르다 — #v${PKG_VERSION}로`
       )
-// ⑯ 덧: CHANGELOG.md 맨 위 판 절 = package.json version — Changesets는 버전 번호만 올리고 CHANGELOG는 손으로 쓴다(결정 196)
+// ⑯ 덧: CHANGELOG.md 맨 위 버전 섹션 = package.json version — Changesets는 버전 번호만 올리고 CHANGELOG는 직접 쓴다(결정 196)
 const topLog = /^## \[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(
   readFileSync(
     path.resolve(root, process.env.CHANGELOG_FILE ?? "CHANGELOG.md"),
@@ -348,7 +348,7 @@ if (topLog !== PKG_VERSION)
 
 // ⑦ 코드 블록(121 CodeBlock — D4 사용자 말 2026-12-01 「복사 버튼 우측 상단」 · 「어떤 언어인지 좌측 상단」)
 //   사용법의 lang은 tsx(기본) · ts뿐이고, JSX가 없는 코드 예는 ts · 있는 코드 예는 tsx — 보이는 언어가 코드와 어긋나지 않는다
-//   가이드 ⑥의 lang은 패키지 문서의 같은 코드 예 울타리(```lang)와 같다 · 문서 쪽 코드는 모두 CodeBlock(<pre>를 손으로 그리지 않는다)
+//   가이드 ⑥의 lang은 패키지 문서의 같은 코드 예 울타리(```lang)와 같다 · 문서 페이지 코드는 모두 CodeBlock(<pre>를 직접 그리지 않는다)
 const hasJsx = (code) =>
   /(^|[^\w.])<[A-Za-z]/.test(
     code
@@ -426,7 +426,7 @@ const SNIPPETS = [
   ...P.filter((p) => USAGE[p.slug]?.code).map((p) => ({
     where: `사용법 ${p.slug}`,
     code: USAGE[p.slug].code,
-    // ⑭ 컴포넌트 자기 쪽은 자기 뼈대를 보여도 된다(템플릿을 짜는 쪽의 참조 — 앱이 옮겨 쓰는 매니페스트는 대신 쓰는 템플릿의 코드 예)
+    // ⑭ 컴포넌트 자기 페이지는 자기 뼈대를 보여도 된다(템플릿을 짜는 쪽의 참조 — 앱이 옮겨 쓰는 매니페스트는 대신 쓰는 템플릿의 코드 예)
     allowSkeleton: p.name.split(" · ").map((n) => n.replace(/\*$/, "")),
   })),
   ...guide.INSTALL.filter((c) => ["tsx", "ts", "js"].includes(c.lang)).map(
@@ -477,12 +477,12 @@ for (const m of README.matchAll(/```(tsx|ts|js)\n([\s\S]*?)\n```/g)) {
 const compiled = compileSnippets(SNIPPETS)
 for (const e of compiled.errors)
   fail(`${e.where}${e.line ? `:${e.line}` : ""} — 컴파일 TS${e.code} ${e.text}`)
-// ⑭ 코드 예를 쓰는 앱의 린트 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 — 오류 · 경고 0(앱의 --max-warnings 0)
+// ⑭ 코드 예를 쓰는 앱의 린트 형식(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 — 오류 · 경고 0(앱의 --max-warnings 0)
 for (const h of await lintSnippets(SNIPPETS))
   fail(
     `${h.where}:${h.line} — 앱 린트 ${h.severity === 2 ? "오류" : "경고"} ${h.ruleId} ${h.message}`
   )
-// ⑮ useSearchParams를 부르는 코드 예는 읽는 사용하는 앱을 Suspense 경계로 감싼 꼴을 보인다(D10 ⑥ 고침 2 — Next: 정적으로 미리 그리는 경로에서 경계가 없으면
+// ⑮ useSearchParams를 호출하는 코드 예는 읽는 사용하는 앱을 Suspense 경계로 감싼 패턴을 보인다(D10 ⑥ 고침 2 — Next: 정적으로 미리 그리는 경로에서 경계가 없으면
 //     next build 실패 missing-suspense-with-csr-bailout. 코드 예는 앱 레이아웃 · 페이지에 그대로 옮겨진다)
 for (const x of SNIPPETS)
   if (/\buseSearchParams\s*\(/.test(x.code) && !/<Suspense\b/.test(x.code))
@@ -541,9 +541,9 @@ if (undocumented.length)
     `내보냈는데 문서(README · docs/ · 가이드 · 사용법 · 컴포넌트 목록)에 없는 이름 ${undocumented.length} — 사용법이나 docs/api.md 「Additional exports」에: ${undocumented.join(" · ")}`
   )
 
-// ⑪ 앱 루트에 한 번 두는 컴포넌트(JSDoc @root)는 루트 레이아웃 절(가이드 root · docs/getting-started.md 「## 5.」 절)의 코드 예이나 설명에 이름이 있다
+// ⑪ 앱 루트에 한 번 두는 컴포넌트(JSDoc @root)는 루트 레이아웃 섹션(가이드 root · docs/getting-started.md 「## 5.」 섹션)의 코드 예이나 설명에 이름이 있다
 //    (D8 후속 — admin-web 보고 「README 5절에 LeaveGuard를 앱 루트에 한 번 두라는 자리가 없습니다. 없으면 useLeaveGuard만으로는 창이 뜨지 않습니다」.
-//    원인 꼴: 훅이 기대는 루트 컴포넌트가 설치 안내에 없어 앱이 빠뜨리면 조용히 아무 일도 없음 — LeaveGuard · NavProgress가 같은 꼴)
+//    원인 패턴: 훅이 기대는 루트 컴포넌트가 설치 안내에 없어 앱이 빠뜨리면 조용히 아무 일도 없음 — LeaveGuard · NavProgress가 같은 패턴)
 const ROOT_PARTS = []
 {
   const walkTsx = (d) =>
@@ -591,7 +591,7 @@ for (const n of ROOT_PARTS) {
 }
 
 // ⑫ 템플릿 선택(D10 ④): 가이드 TEMPLATE_PICK의 이름 = components/templates의 내보낸 템플릿(…Page · …Frame — 하위 컴포넌트 빼고) ·
-//    예제 페이지는 샘플 화면 레지스트리 경로 · docs/templates.md 갈래 표 · 예제 페이지 표 줄(결정 196 — 글은 다시 써도 사실은 같게) · 컴포지션 린트 안내(TEMPLATE_GUIDE)가 페이지 템플릿을 모두 부름
+//    예제 페이지는 샘플 화면 레지스트리 경로 · docs/templates.md 종류 표 · 예제 페이지 표 행(결정 196 — 글은 다시 써도 사실은 같게) · 컴포지션 린트 안내(TEMPLATE_GUIDE)가 페이지 템플릿을 모두 부름
 const TEMPLATES_INDEX = path.resolve(
   root,
   process.env.TEMPLATES_INDEX ?? "components/templates/index.ts"
@@ -641,9 +641,9 @@ const goldenOf = (name) => {
     }
   return null
 }
-// 템플릿 문서(docs/templates.md — 결정 196)는 글을 사람에게 맞춰 다시 쓴다. 갈라지면 안 되는 사실만 줄마다 대조한다:
-//   ① 갈래 표(셸 템플릿 「## Shell frames」 · 페이지 템플릿 「## Page frames」)에 그 템플릿 줄이 있다
-//   ② 예제 페이지 표 줄 = 예제 페이지 경로 · 패키지 파일 · 샘플 화면(가이드와 같은 값 · 같은 순서)
+// 템플릿 문서(docs/templates.md — 결정 196)는 글을 사람에게 맞춰 다시 쓴다. 갈라지면 안 되는 사실만 행마다 대조한다:
+//   ① 종류 표(셸 템플릿 「## Shell frames」 · 페이지 템플릿 「## Page frames」)에 그 템플릿 행이 있다
+//   ② 예제 페이지 표 행 = 예제 페이지 경로 · 패키지 파일 · 샘플 화면(가이드와 같은 값 · 같은 순서)
 const TPL_DOC = process.env.DOCS_FILE
   ? README
   : readFileSync(path.resolve(root, "docs/templates.md"), "utf8")
@@ -694,7 +694,7 @@ for (const r of pick.filter((x) => x.kind === "페이지"))
       `컴포지션 린트 안내(TEMPLATE_GUIDE)가 페이지 템플릿 ${r.name}을 부르지 않는다`
     )
 
-// ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES — 문서 · 가이드가 손으로 적은 수 · 이름이 규칙을 더할 때 어긋나지 않게(결정 198 ③)
+// ⑰ 컴포지션 린트 규칙 목록 = 원본 RULES — 문서 · 가이드가 직접 적은 수 · 이름이 규칙을 더할 때 어긋나지 않게(결정 198 ③)
 const RULE_NAMES = Object.keys(RULES)
 const KO_NUM = (n) =>
   (n >= 20 ? ["", "", "스물"][Math.floor(n / 10)] : n >= 10 ? "열" : "") +

@@ -196,7 +196,7 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "글이 늘면 칸도 늘어남"
+      "description": "글이 늘면 필드도 늘어남"
     },
     "placeholder": {
       "required": false,

@@ -141,7 +141,7 @@ function MenuDrawer({
   )
 }
 
-/** 너비마다 다른 드로어 — 감춘 쪽은 defaultOpen이어도 열리지 않는다 */
+/** 너비마다 다른 드로어 — 숨긴 쪽은 defaultOpen이어도 열리지 않는다 */
 function Twin() {
   const first = useSearchParams().get("first") === "1"
   return (
@@ -188,7 +188,7 @@ function Twin() {
   )
 }
 
-/** 헤더 검색 — 돋보기 버튼 → 위에서 내려오는 드로어(D9 · 결정 115). 앱이 검색을 받으면(onSearch) 보낼 때 닫히고 연 버튼으로 */
+/** 헤더 검색 — 돋보기 버튼 → 위에서 내려오는 드로어. 앱이 검색을 받으면(onSearch) 보낼 때 닫히고 연 버튼으로 */
 function HeaderSearch() {
   const [q, setQ] = useState("")
   return (

@@ -1,7 +1,7 @@
 "use client"
 
-// 등록r 폼 — form(라벨) → 83(뒤로 · 제목 · 설명 · 오른쪽 [취소][저장]) → 116 오류 요약 → 65 거절 알림 → 두 열(본문 구역 판 + 사이드 영역 판매 설정)
-// 저장: 검사 → 오류면 요약에 포커스(항목을 누르면 그 칸) · 처리 중 취소 잠김 · 저장 너비 그대로 · 한 시도 한 키(useSave) ·
+// 등록r 폼 — form(라벨) → 83(뒤로 · 제목 · 설명 · 오른쪽 [취소][저장]) → 116 오류 요약 → 65 거절 얼럿 → 두 열(본문 섹션 패널 + 사이드 영역 판매 설정)
+// 저장: 검사 → 오류면 요약에 포커스(항목을 누르면 그 필드) · 처리 중 취소 잠김 · 저장 너비 그대로 · 한 시도 한 키(useSave) ·
 // 성공은 토스트(링크) 뒤 옮김(replace) · 이탈 확인(61). 사진은 92 PhotoManager — 업로드 · 삭제 · 순서 바꾸기가 그 자리에서 저장된다
 import { useEffect, useRef, useState } from "react"
 import {
@@ -87,7 +87,7 @@ function Photos({
       }
       onArrange={async (ch) => {
         let cur = set
-        // 빠진 사진은 삭제 — 한 장씩(판을 이어 받는다)
+        // 빠진 사진은 삭제 — 한 장씩(버전을 이어 받는다)
         for (const k of ch.base.filter((x) => !ch.keys.includes(x))) {
           const r = await post<PhotoSet>(
             `/admin/photos/${k}/delete`,
@@ -167,7 +167,7 @@ export function CreateForm({
         notify.success(c.created, {
           link: { href: "/screens/products", label: c.view },
         })
-        // 61 done — 더해 둔 기록 칸을 제거한 뒤 옮긴다
+        // 61 done — 더해 둔 기록 항목을 제거한 뒤 옮긴다
         guard.done("/screens/admin", "replace")
       }
     )
@@ -255,7 +255,7 @@ export function CreateForm({
       />
     </Panel>
   )
-  // 폼 템플릿 FormPage full(D10 ④) — 두 열은 머리 오른쪽 [취소][저장] · 본문(기본 · 사진) + 사이드 영역 320(판매), 한 열은 560 · 버튼 맨 아래(05 70-5)
+  // 폼 템플릿 FormPage full(D10 ④) — 두 열은 헤더 오른쪽 [취소][저장] · 본문(기본 · 사진) + 사이드 영역 320(판매), 한 열은 560 · 버튼 맨 아래(05 70-5)
   const page = {
     width: "full",
     header: {

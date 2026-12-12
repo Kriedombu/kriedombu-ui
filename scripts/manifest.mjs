@@ -1,27 +1,27 @@
 // 컴포넌트 매니페스트(액션플랜 D10 ⑤ 「에이전트 지식을 계약에서 생성」) — 계약 · 레지스트리 · 사용법 · 컴포지션 필드에서 컴포넌트(템플릿 포함)마다 JSON 하나를 만든다
-//   나오는 곳: components/manifest/index.json(목차 · 그룹) + components/manifest/components/<이름>.json → 묶음 dist/manifest/…(pkg-build가 JSON을 그대로 옮김)
-//   꼴은 Storybook 컴포넌트 매니페스트(components.json — id · name · path · import · summary · description · jsDocTags · stories[{ id · name · snippet }])를 따르고,
-//   속성은 react-docgen 속성 꼴({ required · tsType: { name } · defaultValue: { value } · description })로 계약(contract/openapi.yaml x-kui)에서 옮긴다.
-//   표준에 없는 컴포지션 필드(layer · allowedIn · mustNotContain · replaces · surface · template · golden)는 같은 이름으로 덧붙인다 — 손으로 적는 곳은 components/lint/assembly-fields.ts 하나
+//   나오는 곳: components/manifest/index.json(목차 · 그룹) + components/manifest/components/<이름>.json → 패키지 dist/manifest/…(pkg-build가 JSON을 그대로 옮김)
+//   형식은 Storybook 컴포넌트 매니페스트(components.json — id · name · path · import · summary · description · jsDocTags · stories[{ id · name · snippet }])를 따르고,
+//   속성은 react-docgen 속성 형식({ required · tsType: { name } · defaultValue: { value } · description })로 계약(contract/openapi.yaml x-kui)에서 옮긴다.
+//   표준에 없는 컴포지션 필드(layer · allowedIn · mustNotContain · replaces · surface · template · golden)는 같은 이름으로 덧붙인다 — 직접 적는 곳은 components/lint/assembly-fields.ts 하나
 //   읽는 곳(한 자료):
-//     계약 x-kui components            이름 · 진입점 · 원본 · 속성(형 · 필수 · 기본 · 갈래)
-//     컴포넌트 목록 레지스트리 _registry          층(layer) · 쪽(slug · 제목) — 레지스트리 줄이 없는 하위 컴포넌트는 같은 원본 파일의 레지스트리 줄
+//     계약 x-kui components            이름 · 진입점 · 원본 · 속성(형 · 필수 · 기본 · 종류)
+//     컴포넌트 목록 레지스트리 _registry          단계(layer) · 페이지(slug · 제목) — 레지스트리 항목이 없는 하위 컴포넌트는 같은 원본 파일의 레지스트리 항목
 //     사용법 usage.ts(check:usage 출처) summary(언제) · avoid(사용하지 않을 때) · 속성 설명 · 첫 코드 예
 //     원본 JSDoc                       description · jsDocTags
-//     컴포지션 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 자료)
-//     판정 자료 kui-names.json          surface(서피스 컴포넌트 — 「@surface」를 mustNotContain에)
+//     컴포지션 필드 assembly-fields.ts      replaces · allowedIn · mustNotContain · notSurface · template(린트 · 렌더 검사가 읽는 같은 데이터)
+//     판정 데이터 kui-names.json          surface(서피스 컴포넌트 — 「@surface」를 mustNotContain에)
 //     예제 페이지 golden/golden.json    템플릿마다 예제 페이지 파일(dist/golden/<slug>.tsx)
-//   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 쪽(_demos) · 샘플 화면 · 데모 앱 루트에서
+//   코드 토막 셋(stories — 이름은 개발자 글 용어(결정 112): 데모 앱 · 샘플 화면): 쓰는 법 코드 → 패키지 문서(README · docs/ 10) 울타리 → 황금 페이지 · 데모 앱 부품 페이지(_demos) · 샘플 화면 · 데모 앱 루트에서
 //     그 컴포넌트가 그려진 JSX 조각(TS 구문 트리로 잘라 패키지 import만 다시 붙임 · data-testid · className · key를 제거하고 · 데모 앱 안쪽 컴포넌트가 든 조각은 버림 ·
 //     30줄이 넘으면 깊은 자식을 「<>{/* … */}</>」로 접음) → 사용법 추가-코드-예(app/(kui)/parts/_usage/examples.ts) 순서로 모아
-//     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
-//     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 템플릿 안에서만 그리는 뼈대(allowedIn @templates) · 후보가 템플릿 밖 뼈대에 걸린 컴포넌트 · 주인이 뼈대인 하위 컴포넌트는
-//     그 뼈대를 대신하는 템플릿의 코드 예(「대신 쓰는 템플릿 …」)로 채운다 — 앱 코드는 그 템플릿을 쓴다
+//     ① check:usage와 같은 compileSnippets(레포 밖 임시 폴더 · tsc)로 컴파일하고 ② 앱의 형태(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로
+//     check:usage ⑭와 같은 lintSnippet(scripts/lib/lint-snippets.mjs)으로 린트해 오류 · 경고(next 규칙 포함 — D10 ⑥ 고침 1)가 없는 앞 셋을 쓴다(같은 글은 하나). 템플릿 안에서만 그리는 페이지 레이아웃(allowedIn @templates) · 후보가 템플릿 밖 페이지 레이아웃에 걸린 컴포넌트 · 주인이 페이지 레이아웃인 하위 컴포넌트는
+//     그 페이지 레이아웃을 대신하는 템플릿의 코드 예(「대신 쓰는 템플릿 …」)로 채운다 — 앱 코드는 그 템플릿을 쓴다
 // 사용: pnpm manifest(쓰기) · pnpm check:manifest(= node scripts/manifest.mjs --check — 다시 만든 것 = 커밋한 것 · 아래 대조)
-//   대조: 계약 컴포넌트마다 매니페스트 · 매니페스트마다 계약 컴포넌트 · 코드 예 셋 · 컴포지션 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 컴포넌트 · 그룹 · 뼈대 요소 ·
+//   대조: 계약 컴포넌트마다 매니페스트 · 매니페스트마다 계약 컴포넌트 · 코드 예 셋 · 컴포지션 필드의 이름(필드 키 · allowedIn · mustNotContain · skeleton)이 계약 컴포넌트 · 그룹 · 레이아웃 요소 ·
 //     「@templates」를 쓰는 컴포넌트 = 템플릿의 skeleton에 적힌 컴포넌트 · 예제 페이지 레지스트리 ↔ golden/*.tsx ↔ 샘플 화면 레지스트리 ↔ 경로 지도(app/golden/[slug]) ·
-//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 묶음 자리에 있음 · 패키지 문서가 그 데모를 가리킴
-// 환경: MANIFEST_DIR(쓰는 · 읽는 자리 — 위반 주입 테스트용 · 기본 components/manifest)
+//     앱 AGENTS.md 샘플(components/manifest/AGENTS.md)의 경로가 패키지 위치에 있음 · 패키지 문서가 그 데모를 가리킴
+// 환경: MANIFEST_DIR(쓰는 · 읽는 위치 — 위반 주입 테스트용 · 기본 components/manifest)
 import {
   existsSync,
   mkdirSync,
@@ -80,7 +80,7 @@ const walk = (dir) =>
         )
     : []
 
-// ── 계약 x-kui components — 속성의 형 · 필수 · 기본 · 갈래(only) · 출처(from)까지 ──
+// ── 계약 x-kui components — 속성의 형 · 필수 · 기본 · 종류(only) · 출처(from)까지 ──
 function contractComponents() {
   const L = readFileSync(CONTRACT, "utf8").split("\n")
   const start = L.indexOf("x-kui:")
@@ -312,7 +312,7 @@ async function fragment(file, el) {
   return format(`${lines.join("\n")}\n\n${body}`)
 }
 
-// ── 자료 읽기 ──
+// ── 데이터 읽기 ──
 const C = contractComponents()
 const KUI = JSON.parse(readFileSync(NAMES, "utf8"))
 const P = parts()
@@ -326,8 +326,8 @@ const rowNames = (p) => p.name.split(" · ").map((s) => s.trim())
 const rowOfName = new Map()
 for (const p of P)
   for (const n of rowNames(p)) if (!rowOfName.has(n)) rowOfName.set(n, p)
-/** 레지스트리 줄 — ① 이름이 레지스트리 줄에 있음 ② 「Cell*」 꼴 ③ 레지스트리 이름으로 시작하는 하위 컴포넌트(가장 긴 이름 — AlertActions → Alert · Toaster → Toast)
- *  ④ 같은 원본 파일의 컴포넌트가 ①-③으로 얻은 줄. 그래도 없으면 null(층 없음 — 공급자 · 라우터처럼 그리지 않는 기반 컴포넌트) */
+/** 레지스트리 항목 — ① 이름이 레지스트리 항목에 있음 ② 「Cell*」 패턴 ③ 레지스트리 이름으로 시작하는 하위 컴포넌트(가장 긴 이름 — AlertActions → Alert · Toaster → Toast)
+ *  ④ 같은 원본 파일의 컴포넌트가 ①-③으로 얻은 항목. 그래도 없으면 null(단계 없음 — 공급자 · 라우터처럼 그리지 않는 기반 컴포넌트) */
 const ROW_CACHE = new Map()
 function rowOf(name, seen = new Set()) {
   if (ROW_CACHE.has(name)) return ROW_CACHE.get(name)
@@ -391,7 +391,7 @@ for (const [outer, inner] of NESTING_ALLOWED_PAIRS)
       fail(
         `겹침 허용 짝 ${outer} › ${inner} — 「${n}」가 계약의 서피스 컴포넌트가 아니다(components/lint/assembly-fields.ts NESTING_ALLOWED_PAIRS)`
       )
-// 컴포지션 필드 대조 — 이름이 계약 컴포넌트 · 그룹 · 뼈대 요소에 있는가
+// 컴포지션 필드 대조 — 이름이 계약 컴포넌트 · 그룹 · 레이아웃 요소에 있는가
 for (const [name, f] of Object.entries(ASSEMBLY_FIELDS)) {
   if (!C[name])
     fail(
@@ -449,7 +449,7 @@ const goldenSlugs = [
   ...GOLD.frames.map((f) => f.slug),
   // 오류 화면 셋(결정 198 ④ E2) — 앱 루트의 Next 파일 · file이 app/<slug>.tsx
   ...(GOLD.errors ?? []).map((e) => e.slug),
-  // 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지(beside)와 같은 폴더 · 페이지가 ./<slug>로 부름
+  // 페이지 옆 도우미(결정 198 ④ E5) — 그 페이지(beside)와 같은 폴더 · 페이지가 ./<slug>로 import
   ...(GOLD.helpers ?? []).map((h) => h.slug),
 ]
 for (const h of GOLD.helpers ?? []) {
@@ -580,7 +580,7 @@ const fragLabel = (f) =>
 /** 그 컴포넌트의 후보 — 앞이 먼저 */
 async function candidates(name, row, own) {
   const out = []
-  // 템플릿 안에서만 그리는 뼈대(allowedIn @templates) — 앱 코드는 그 뼈대를 대신하는 템플릿을 쓴다: 코드 예도 그 템플릿의 것
+  // 템플릿 안에서만 그리는 페이지 레이아웃(allowedIn @templates) — 앱 코드는 그 페이지 레이아웃을 대신하는 템플릿을 쓴다: 코드 예도 그 템플릿의 것
   if ((ASSEMBLY_FIELDS[name]?.allowedIn ?? []).includes("@templates")) {
     for (const t of Object.keys(ASSEMBLY_FIELDS).filter((t) =>
       (ASSEMBLY_FIELDS[t].replaces?.skeleton ?? []).some(
@@ -689,7 +689,7 @@ for (const name of comps) {
       : null,
     props,
     passthrough: c.passthrough,
-    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 컴포넌트의 놓일 자리에
+    // 겹침 허용 짝(NESTING_ALLOWED_PAIRS — 렌더 검사 · 측정기와 같은 목록)의 바깥을 안쪽 컴포넌트의 놓일 위치에
     allowedIn: [
       ...(f.allowedIn ?? []),
       ...NESTING_ALLOWED_PAIRS.filter(([, inner]) => inner === name).map(
@@ -716,7 +716,7 @@ for (const name of comps) {
 const all = pending.flatMap((p) =>
   p.cands.map((c, k) => ({ where: `${p.name}#${k}`, code: c.code }))
 )
-// TS7006 — 데모에서 잘라 낸 조각의 정의 안 한 이름(setRows …)에 넘긴 되부름 인자는 형을 받지 못한다(정의 안 한 이름과 같은 갈래)
+// TS7006 — 데모에서 잘라 낸 조각의 정의 안 한 이름(setRows …)에 전달한 되부름 인자는 형을 받지 못한다(정의 안 한 이름과 같은 종류)
 const compiled = compileSnippets(all, { ignore: [7006] })
 const bad = new Set(compiled.errors.map((e) => e.where))
 if (process.env.MANIFEST_DEBUG)
@@ -725,10 +725,10 @@ if (process.env.MANIFEST_DEBUG)
     const c = pending.find((p) => p.name === n).cands[k]
     console.error(`${e.where} ${c.name}:${e.line} TS${e.code} ${e.text}`)
   }
-// 앱 린트 — 컴파일한 후보를 앱의 꼴(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고가 있으면 버린다
-// (코드 예가 린트가 막는 컴포지션 · next 린트가 경고하는 꼴을 가르치지 않게 — 에이전트가 옮겨 쓰는 글). 코드 예이라 생기는 것만 뺌 — check:usage ⑭와 같은 lintSnippet
+// 앱 린트 — 컴파일한 후보를 앱의 형태(scripts/fixtures/kit-app — eslint-config-next 뒤에 kuiLint)로 린트해 오류 · 경고가 있으면 버린다
+// (코드 예가 린트가 막는 컴포지션 · next 린트가 경고하는 패턴을 가르치지 않게 — 에이전트가 옮겨 쓰는 글). 코드 예이라 생기는 것만 뺌 — check:usage ⑭와 같은 lintSnippet
 const linted = new Set()
-const skeletonHit = new Map() // 컴포넌트 → 후보가 템플릿 밖에서 그린 뼈대 이름(no-page-skeleton)
+const skeletonHit = new Map() // 컴포넌트 → 후보가 템플릿 밖에서 그린 페이지 레이아웃 이름(no-page-skeleton)
 for (const p of pending)
   for (const [k, c] of p.cands.entries()) {
     const where = `${p.name}#${k}`
@@ -739,7 +739,7 @@ for (const p of pending)
       for (const m of hits) {
         const sk =
           m.ruleId === "kui/no-page-skeleton" &&
-          m.message.match(/페이지 뼈대 ([\w.]+?)(?:를|을) /)?.[1]
+          m.message.match(/페이지 레이아웃 ([\w.]+?)(?:를|을) /)?.[1]
         if (sk)
           skeletonHit.set(
             p.name,
@@ -760,8 +760,8 @@ const goodOf = new Map(
   ])
 )
 for (const p of pending) {
-  // 후보가 템플릿 밖 뼈대(no-page-skeleton)에 걸려 모자라거나 주인 컴포넌트(하위 컴포넌트의 레지스트리 이름)가 템플릿 안에서만 그리는 뼈대면
-  // 그 뼈대를 대신하는 템플릿의 코드 예로 채운다(앱 코드는 그 템플릿을 쓴다)
+  // 후보가 템플릿 밖 페이지 레이아웃(no-page-skeleton)에 걸려 모자라거나 주인 컴포넌트(하위 컴포넌트의 레지스트리 이름)가 템플릿 안에서만 그리는 페이지 레이아웃이면
+  // 그 페이지 레이아웃을 대신하는 템플릿의 코드 예로 채운다(앱 코드는 그 템플릿을 쓴다)
   const good = [...goodOf.get(p.name)]
   const owner = rowOf(p.name).parent
   const skeletons = new Set([
@@ -857,7 +857,7 @@ if (CHECK) {
   for (const [rel, v] of files) writeFileSync(path.join(OUT, rel), text(v))
 }
 
-// ── 앱 AGENTS.md 샘플 — 경로가 묶음 자리(dist · bin · 패키지 문서)에 있고 패키지 문서가 가리킨다 ──
+// ── 앱 AGENTS.md 샘플 — 경로가 패키지 위치(dist · bin · 패키지 문서)에 있고 패키지 문서가 가리킨다 ──
 if (!existsSync(AGENTS))
   fail(`앱 AGENTS.md 샘플이 없다 — ${relPath(root, AGENTS)}`)
 else {

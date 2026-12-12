@@ -38,7 +38,7 @@ export type ChoiceCardOption = {
 
 type Common = ChoiceFieldProps & {
   options: readonly ChoiceCardOption[]
-  /** 한 줄에 놓을 칸 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 자리 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
+  /** 한 줄에 놓을 칸 — "auto"(기본 · 카드 최소 240 · 들어가는 만큼) · 1(늘 하나) · 2(놓인 영역 640 이상에서 둘 · 좁으면 하나 — RadioGroup · Checkbox와 같음) */
   columns?: 1 | 2 | "auto"
 }
 export type ChoiceCardProps = Common &
@@ -78,12 +78,12 @@ function One({
   ...props
 }: Extract<ChoiceCardProps, { type?: "single" }>) {
   const f = splitField(props)
-  // 읽기 전용은 이름에 — NVDA는 라디오 묶음의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
+  // 읽기 전용은 이름에 — NVDA는 라디오 그룹의 읽기 전용을 말하지 않는다(결정 184 · 여럿은 체크박스가 말함)
   const readOnly = useCopy().select.readOnly
   const said = f.isReadOnly && readOnly
   const [picked, setPicked] = useControlled(value, defaultValue, onChange)
   const first = options.find((o) => !o.isDisabled)?.value
-  // 하이드레이션 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+  // 하이드레이션 전에 누른 카드 — 하이드레이션 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 그룹은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyOne(
     box,
@@ -139,7 +139,7 @@ function Many({
   )
   const first = options.find((o) => !o.isDisabled)?.value
   const locked = options.filter((o) => o.isDisabled).map((o) => o.value)
-  // 하이드레이션 전에 누른 카드 — 붙은 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 묶음은 받지 않는다
+  // 하이드레이션 전에 누른 카드 — 하이드레이션 직후 받는다(05 20-5). 막힌 카드 · 마감 · 비활성 그룹은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyMany(
     box,

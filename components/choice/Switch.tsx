@@ -14,7 +14,7 @@ export type SwitchProps = DomProps & {
   children: ReactNode
   isSelected?: boolean
   defaultSelected?: boolean
-  /** 즉시 적용 — 여기서 서버를 부르고, 실패하면 앱이 값을 되돌린다 */
+  /** 즉시 적용 — 여기서 서버에 요청하고, 실패하면 앱이 값을 되돌린다 */
   onChange?: (isSelected: boolean) => void
   description?: ReactNode
   isDisabled?: boolean

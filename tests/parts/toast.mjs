@@ -1,4 +1,4 @@
-// 64 Toast · 공통 다 · 라 — 명세 50의 테스트 줄 · UC-64 · UC-다 · UC-라-01
+// 64 Toast · 공통 다 · 라 — 명세 50의 테스트 · UC-64 · UC-다 · UC-라-01
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
@@ -14,7 +14,7 @@ const LIVE = `${TOAST}:not([data-exiting])`
 const VISIBLE = `${LIVE}:not([data-hidden])`
 const TIMER = '[data-slot="toast-timer"]'
 
-/** 토스트마다 뜬 때와 닫히기 시작한 때를 쪽 안에서 적는다(동작 줄이기는 바로 사라짐) — 막대 시계를 쥐었으면(t.holdToasts) 쥔 시각으로 */
+/** 토스트마다 뜬 때와 닫히기 시작한 때를 페이지 안에서 적는다(동작 줄이기는 바로 사라짐) — 막대 시계를 쥐었으면(t.holdToasts) 쥔 시각으로 */
 const watch = (t) =>
   t.page.evaluate(() => {
     window.__log = {}
@@ -45,8 +45,8 @@ const life = (t, k) =>
   }, k)
 const count = (t, sel = LIVE) => t.page.locator(sel).count()
 /**
- * 열고 알림 막대 시계를 쥔다(t.holdToasts) — 토스트 수명(막대 Web Animation 3초)의 「아직 · 이미」를 실제 시간(t.wait)으로 재지 않고
- * t.toastTick(ms)로만 옮긴다. 부하에서 누름 · 읽기가 3초를 넘겨 토스트가 먼저 닫혔다(옛 꼴 SLOWMO=1000 · 막대 10배속 탐침에서 빨강)
+ * 열고 알림 막대 시계를 쥔다(t.holdToasts) — 토스트 수명(막대 Web Animation 3초)의 「아직 · 이미」를 실제 시간(t.wait)으로 측정하지 않고
+ * t.toastTick(ms)로만 옮긴다. 부하에서 클릭 · 읽기가 3초를 넘겨 토스트가 먼저 닫혔다(옛 패턴 SLOWMO=1000 · 막대 10배속 탐침에서 실패)
  */
 const openHeld = async (t, q) => {
   await t.open(q)
@@ -115,7 +115,7 @@ const press = async (t, s) => {
 }
 /**
  * 토스트가 뜨고 들어오는 · 쌓이는 모션이 끝날 때까지 — 닫히는 중이 아닌 토스트마다 상자가 그림 템플릿 둘 동안 같고 그것이나 감싼 것에 도는 모션이 없을 때,
- * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 막대(긴 모션)는 토스트의 자리를 바꾸지 않아 세지 않는다.
+ * 그 한 바퀴 앞뒤로 토스트 수가 같을 때까지. 안쪽 남은 시간 진행 바(긴 모션)는 토스트의 위치를 바꾸지 않아 세지 않는다.
  * 시각을 세지 않는다 — 고정 0.5초는 부하에서 들어오는 중에 쟀다
  */
 const settle = async (t) => {
@@ -942,7 +942,9 @@ export default [
               }
               await open("")
               t.eq(
-                errors.filter((e) => /Toaster|패키지가 두 벌/.test(e)),
+                errors.filter((e) =>
+                  /Toaster|패키지가 중복으로 로드되어/.test(e)
+                ),
                 [],
                 "하나면 없음"
               )
@@ -986,7 +988,7 @@ export default [
         const dev = run("development")
         t.eq(dev.stdout.trim(), "true 3", "같은 저장소")
         t.eq(
-          dev.stderr.split("패키지가 두 벌").length - 1,
+          dev.stderr.split("패키지가 중복으로 로드되어").length - 1,
           1,
           "개발 오류 한 번"
         )

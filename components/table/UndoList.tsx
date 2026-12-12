@@ -1,7 +1,7 @@
 "use client"
 
 // 43 UndoList — 묻지 않고 지우고 그 자리에서 실행 취소(명세 30의 43 · 05 30-3 · 30-15 · 30-19 · 30-20)
-// 지운 줄 그 자리에 「『이름』 항목을 삭제했습니다 · 실행 취소」가 남는다 — 줄마다 따로, 다음 삭제가 앞 것을 지우지 않는다. 토스트를 쓰지 않는다(WCAG 2.2.1)
+// 지운 항목 그 자리에 「『이름』 항목을 삭제했습니다 · 실행 취소」가 남는다 — 항목마다 따로, 다음 삭제가 앞 것을 지우지 않는다. 토스트를 쓰지 않는다(WCAG 2.2.1)
 // 원본: 대런 웹 kit/undo-list.tsx:27-163 · 데모 데모.jsx:67(그 줄 자리) · 복원-A.jsx:282-287
 import { RotateCcw, Trash2 } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
@@ -23,10 +23,10 @@ export type UndoListProps = DomProps & {
   items: readonly UndoItem[]
   /** 목록 이름 */
   label: string
-  /** grid = 칸 아래 버튼 */
+  /** grid = 셀 아래 버튼 */
   layout?: "list" | "grid"
-  /** 서버에 알림 — 실패하면 되돌리는 일은 앱(items를 다시 넘김) */
-  /** false(약속이면 false로 풀림)를 돌려주면 서버가 거절한 것 — 그 줄을 복원한다 */
+  /** 서버에 알림 — 실패하면 되돌리는 일은 앱(items를 다시 전달) */
+  /** false(약속이면 false로 풀림)를 돌려주면 서버가 거절한 것 — 그 항목을 복원한다 */
   onRemove?: (id: string) => void | boolean | Promise<void | boolean>
   onUndo?: (id: string) => void
   /** 다 지웠을 때(자리의 글이 남아 있는 동안은 나오지 않음) */
@@ -35,10 +35,10 @@ export type UndoListProps = DomProps & {
 
 type Entry = { item: UndoItem; gone: boolean }
 
-/** 누른 때(ms) — 사건 처리에서만 부른다 */
+/** 누른 때(ms) — 사건 처리에서만 호출한다 */
 const clock = () => performance.now()
 
-/** 새 items에 지운 줄의 자리를 지킨다 — 앱이 지운 줄을 빼고 넘겨도 그 자리에 글이 남는다 */
+/** 새 items에 지운 항목의 위치를 지킨다 — 앱이 지운 항목을 빼고 전달해도 그 자리에 글이 남는다 */
 function merge(prev: Entry[], items: readonly UndoItem[]): Entry[] {
   const ids = new Set(items.map((i) => i.id))
   const was = new Map(prev.map((e) => [e.item.id, e]))
@@ -89,7 +89,7 @@ export function UndoList({
   }, [entries])
 
   const remove = (id: string) => {
-    // 같은 줄의 두 번째 누름은 버린다 — 복원한 뒤 0.5초 안의 누름은 실행 취소의 두 번째 누름
+    // 같은 항목의 두 번째 클릭은 버린다 — 복원한 뒤 0.5초 안의 클릭은 실행 취소의 두 번째 클릭
     if (asked.current.has(id)) return
     if (clock() - (goneAt.current.get(id) ?? -1e9) < 500) return
     asked.current.add(id)
@@ -115,7 +115,7 @@ export function UndoList({
   }
   const undo = (id: string) => {
     if (!asked.current.has(id)) return
-    // 실행 취소는 삭제 버튼 자리에 나타난다 — 0.5초 안의 누름은 삭제의 두 번째 누름이라 버린다
+    // 실행 취소는 삭제 버튼 위치에 나타난다 — 0.5초 안의 클릭은 삭제의 두 번째 클릭이라 버린다
     if (clock() - (goneAt.current.get(id) ?? 0) < 500) return
     asked.current.delete(id)
     goneAt.current.set(id, clock())

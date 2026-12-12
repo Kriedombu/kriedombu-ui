@@ -26,17 +26,17 @@ const EVENTS = [
 const AGREES = ["이용 약관", "개인정보 처리방침", "광고 메일"]
 
 type Lock = { isReadOnly?: boolean; isPending?: boolean; isDisabled?: boolean }
-/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 칸 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 */
+/** 하이드레이션 전에 눌러도 바뀌지 않아야 하는 체크박스 — 마감(읽기 전용 · 저장 중) · 비활성 낱개 */
 const LOCKED_ONE: [string, string, Lock][] = [
   ["early-ro", "읽기 전용", { isReadOnly: true }],
   ["early-pend", "저장 중", { isPending: true }],
   ["early-dis", "비활성", { isDisabled: true }],
 ]
-/** 묶음 — 마감 · 비활성 묶음 · 막힌 보기(문자 알림) */
+/** 그룹 — 마감 · 비활성 그룹 · 막힌 보기(문자 알림) */
 const LOCKED_GROUP: [string, string, Lock, typeof EVENTS][] = [
-  ["early-g-ro", "읽기 전용 묶음", { isReadOnly: true }, EVENTS.slice(0, 3)],
-  ["early-g-pend", "저장 중 묶음", { isPending: true }, EVENTS.slice(0, 3)],
-  ["early-g-dis", "비활성 묶음", { isDisabled: true }, EVENTS.slice(0, 3)],
+  ["early-g-ro", "읽기 전용 그룹", { isReadOnly: true }, EVENTS.slice(0, 3)],
+  ["early-g-pend", "저장 중 그룹", { isPending: true }, EVENTS.slice(0, 3)],
+  ["early-g-dis", "비활성 그룹", { isDisabled: true }, EVENTS.slice(0, 3)],
   ["early-g-opt", "막힌 보기", {}, EVENTS],
 ]
 
@@ -277,7 +277,7 @@ export default function CheckboxDemo() {
             <Button type="submit">저장</Button>
           </div>
         </form>
-        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 잰다 */}
+        {/* 컨테이너가 아닌 부모 — 컴포넌트가 제 너비를 스스로 측정한다 */}
         <div style={{ maxWidth: 500 }}>
           <CheckboxGroup
             data-testid="plain"
@@ -349,7 +349,7 @@ export default function CheckboxDemo() {
             options={EVENTS.slice(0, 2)}
           />
           <CheckboxGroup
-            aria-label="라벨 없는 묶음"
+            aria-label="라벨 없는 그룹"
             options={EVENTS.slice(0, 1)}
           />
           <CheckboxGroup data-testid="g-none" label="보기 없음" options={[]} />

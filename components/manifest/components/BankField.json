@@ -11,7 +11,7 @@
   "layerEn": "Molecules",
   "part": {
     "slug": "bank-field",
-    "title": "은행 칸"
+    "title": "은행 필드"
   },
   "props": {
     "id": {
@@ -54,7 +54,7 @@
       "tsType": {
         "name": "number"
       },
-      "description": "직접 입력 칸의 최대 글자 수"
+      "description": "직접 입력 필드의 최대 글자 수"
     },
     "errors": {
       "required": false,

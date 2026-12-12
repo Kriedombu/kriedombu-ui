@@ -21,7 +21,7 @@ export type Problem = {
   status: number
   code: string
   detail?: string
-  /** 칸마다 오류 — 서버 검사 */
+  /** 필드마다 오류 — 서버 검사 */
   errors?: Record<string, string>
   /** 로그인 거절의 남은 시도 */
   remaining?: number
@@ -32,7 +32,7 @@ export type ApiResult<T> =
   | { ok: true; status: number; data: T }
   | { ok: false; status: number; problem: Problem }
 
-/** 강제한 명령 결과(거절 · 성공 · 성공 + 경고) — 검토 모드에서 조회 응답에 실린다 */
+/** 강제한 명령 결과(거절 · 성공 · 성공 + 경고) — 검토 모드에서 조회 응답에 포함된다 */
 export type Outcome =
   | { kind: "reject"; problem: Problem }
   | { kind: "success" }

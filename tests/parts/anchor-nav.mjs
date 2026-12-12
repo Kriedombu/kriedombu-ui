@@ -1,9 +1,9 @@
-// 78 AnchorNav — 명세 60의 테스트 줄 · UC-78
+// 78 AnchorNav — 명세 60의 테스트 케이스 · UC-78
 import { axe } from "../axe.mjs"
 
 const link = (t, id, name) =>
   t.page.locator(`[data-testid="${id}"] a`, { hasText: name })
-/** 스크롤이 멈출 때까지 — 공용 t.settledScroll(문서 · 그림 템플릿 일곱 동안 같을 때 · 5초 넘으면 빨강). 약속을 돌려주는 판정을 waitForFunction에 넘기던 것을 바꿈 */
+/** 스크롤이 멈출 때까지 — 공용 t.settledScroll(문서 · 그림 템플릿 일곱 동안 같을 때 · 5초 넘으면 실패). 약속을 돌려주는 판정을 waitForFunction에 전달하던 것을 바꿈 */
 const settle = (t) => t.settledScroll(null, { frames: 7 })
 const gap = (t, id) =>
   t.page.evaluate((h) => {
@@ -19,7 +19,7 @@ export default {
     "누르면 그 구역으로 — 제목이 헤더 아래 12 이상(헤더 두 높이) · 포커스가 제목으로":
       async (t) => {
         await t.open()
-        // 헤더가 두꺼운 때(처음) — 맨 위에서 누름
+        // 헤더가 두꺼운 때(처음) — 맨 위에서 클릭
         await link(t, "nav", "담당자").click()
         await settle(t)
         let g = await gap(t, "person")
@@ -30,7 +30,7 @@ export default {
           "-1",
           "tabIndex -1을 줌"
         )
-        // 얇아진 때 — 다른 구역에서 위로 올라가 누름
+        // 얇아진 때 — 다른 섹션에서 위로 올라가 클릭
         await t.page.evaluate(() => window.scrollTo(0, 400))
         await t.wait(300)
         t.eq(
@@ -38,7 +38,7 @@ export default {
           "",
           "얇아진 헤더"
         )
-        // 링크로 스크롤해 가면 헤더가 다시 두꺼워진다 — 그 자리에서 누름 사건만
+        // 링크로 스크롤해 가면 헤더가 다시 두꺼워진다 — 그 자리에서 클릭 사건만
         await link(t, "nav", "배송").evaluate((el) => el.click())
         await settle(t)
         t.eq(
@@ -109,7 +109,7 @@ export default {
     ),
     "새로고침 — 해시 구역이 헤더에 가리지 않음 · 뒤로는 누르기 전 자리(서버 부름 없음)":
       async (t) => {
-        // 하이드레이션 전 읽기: 새로고침 직후 브라우저가 해시로 내린 자리 — 붙기와 상관없이 가리지 않아야 한다
+        // 하이드레이션 전 읽기: 새로고침 직후 브라우저가 해시로 내린 위치 — 하이드레이션과 상관없이 가리지 않아야 한다
         await t.page.goto(`${t.base}/parts/anchor-nav#password`, {
           waitUntil: "load",
         })

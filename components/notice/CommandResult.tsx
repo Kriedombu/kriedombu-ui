@@ -1,6 +1,6 @@
 "use client"
 
-// 66 명령 결과 자리 — 대런 웹 command-result.tsx. 명령한 줄은 목록에서 사라질 수 있어 결과를 목록 위 같은 자리에 둔다
+// 66 명령 결과 슬롯 — 대런 웹 command-result.tsx. 명령한 항목은 목록에서 사라질 수 있어 결과를 목록 위 같은 위치에 둔다
 import {
   createContext,
   useCallback,
@@ -48,9 +48,9 @@ export type CommandResult = {
 export type ShowResult = (
   result: CommandResult | null,
   options?: {
-    /** 명령한 버튼이 사라질 때 — 자리로 포커스. 그때는 포커스로만 읽힌다 */
+    /** 명령한 버튼이 사라질 때 — 슬롯으로 포커스. 그때는 포커스로만 읽힌다 */
     focus?: boolean
-    /** 자리가 둘일 때 — Slot의 id */
+    /** 슬롯이 둘일 때 — Slot의 id */
     slot?: string
   }
 ) => void
@@ -90,10 +90,10 @@ export function CommandResultProvider({
   )
 }
 
-/** 결과를 자리에 놓는다 — null이면 비운다 */
+/** 결과를 슬롯에 놓는다 — null이면 비운다 */
 export const useCommandResult = () => useContext(ShowContext)
 
-/** 결과 자리 — 목록 위에 둔다. 늘 있어야 바뀔 때 읽힌다. 비었으면 흐름에서 빠진다 */
+/** 결과 슬롯 — 목록 위에 둔다. 늘 있어야 바뀔 때 읽힌다. 비었으면 흐름에서 빠진다 */
 export function CommandResultSlot({ id, ...rest }: DomProps) {
   const copy = useCopy()
   const entry = useContext(EntriesContext)[id ?? DEFAULT]
@@ -102,12 +102,12 @@ export function CommandResultSlot({ id, ...rest }: DomProps) {
   const textId = useId()
   const n = entry?.n ?? 0
   const isFocused = entry?.isFocused ?? false
-  // 포커스를 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 자리를 NVDA가 「빈줄」로 읽는다.
+  // 포커스를 받을 때만 tabindex를 단다(결정 189 — GOV.UK Frontend setFocus). 늘 달면 빈 슬롯을 NVDA가 「빈줄」로 읽는다.
   // 옮길 결과가 오면 달고, 포커스가 떠나면 뗀다. 포커스가 있는 동안은 다음 결과 · 비우기에도 떼지 않는다(포커스가 본문으로 사라지지 않게)
   const [isHere, setHere] = useState(false)
   const [left, setLeft] = useState(0)
   useEffect(() => {
-    // 확인 창이 닫히며 포커스를 연 버튼에 돌려준 뒤에 옮긴다
+    // 확인 다이얼로그가 닫히며 포커스를 연 버튼에 돌려준 뒤에 옮긴다
     if (n && isFocused) refocusAfterOverlay(ref.current)
   }, [n, isFocused])
   const r = entry?.result
@@ -190,7 +190,7 @@ export function StatusLine({
   ...rest
 }: DomProps & {
   children?: ReactNode
-  /** 주면 69 배지 꼴 */
+  /** 주면 69 배지 형태 */
   tone?: StatusTone
 }) {
   return (

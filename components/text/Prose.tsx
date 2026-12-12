@@ -25,7 +25,7 @@ function Pre({ children, ...rest }: DomProps & { children: string }) {
   )
 }
 
-/** 글 표 — 좁으면 가로로 넘긴다(넘칠 때만 Tab이 서는 구역). 머리 칸의 scope는 앱이 단다 */
+/** 글 표 — 좁으면 가로로 스크롤한다(넘칠 때만 Tab이 서는 영역). 헤더 셀의 scope는 앱이 단다 */
 function Table({
   label,
   children,

@@ -78,7 +78,7 @@ export const CHOICE: Part[] = [
     no: "36",
     slug: "filter",
     name: "FilterBar · FilterPick · FilterPanel · FilterDrawer",
-    title: "필터 줄 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어",
+    title: "필터 바 · 필터 버튼 · 왼쪽 필터 패널 · 필터 드로어",
     group,
     layer: "유기체",
     load: () => import("../_demos/filter"),

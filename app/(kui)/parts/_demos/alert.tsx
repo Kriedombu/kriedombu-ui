@@ -21,7 +21,7 @@ const ROWS = [
   ["tp", "감열 라벨지", "재고가 모자랍니다"],
 ] as const
 
-/** 담지 못한 품목 — vanish면 다 지웠을 때 알림째 사라진다 */
+/** 담지 못한 품목 — vanish면 다 지웠을 때 얼럿째 사라진다 */
 function Rejects({
   id,
   count = 3,
@@ -92,7 +92,7 @@ export default function AlertDemo() {
         ))}
         <Alert tone="success" title="주문을 받았습니다" />
       </Section>
-      <Section id="late" title="나중에 생기는 알림">
+      <Section id="late" title="나중에 생기는 얼럿">
         <div className="demo-row">
           <Button
             variant="outline"
@@ -160,13 +160,13 @@ export default function AlertDemo() {
           />
         </Alert>
       </Section>
-      <Section id="rejects" title="줄마다 이유가 있는 거절">
+      <Section id="rejects" title="항목마다 이유가 있는 거절">
         <Rejects id="rej" />
         <Rejects id="vanish" vanish />
         <Rejects id="one" count={1} />
         <Rejects id="many" count={99} />
         <Rejects id="hundred" count={100} />
-        <Alert tone="warning" title="모두 제거가 없는 꼴">
+        <Alert tone="warning" title="모두 제거가 없는 형태">
           <AlertRejects
             data-testid="no-all"
             items={[
@@ -180,7 +180,7 @@ export default function AlertDemo() {
           />
         </Alert>
       </Section>
-      <Section id="form" title="폼 위 알림 — 성공은 토스트, 거절만 위에">
+      <Section id="form" title="폼 위 얼럿 — 성공은 토스트, 거절만 위에">
         {form === "bad" && (
           <Alert
             live="alert"

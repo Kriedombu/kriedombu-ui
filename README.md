@@ -15,7 +15,7 @@
 규칙을 문서에만 두지 않고 컴포지션 린트, 렌더 검사, Claude Code 훅으로 지키게 합니다.
 사람이 구성하든 AI 에이전트가 구성하든 같은 규칙 안에서 화면이 만들어집니다.
 
-- **화면은 고르기만 합니다.** 화면이 정하는 것은 색, 밀도, 배치뿐입니다. 컴포넌트 모양을 덮으면 린트가 막습니다.
+- **화면은 고르기만 합니다.** 화면이 정하는 것은 색, 밀도, 배치뿐입니다. 컴포넌트 모양을 오버라이드하면 린트가 막습니다.
 - **페이지는 템플릿에서 시작합니다.** 셸 템플릿 3개와 페이지 템플릿 7개가 영역을 정해 두고, 앱은 데이터만 넣습니다.
 - **에이전트도 같은 규칙을 읽습니다.** 컴포넌트 매니페스트와 템플릿마다의 정답 예 페이지가 패키지에 함께 실립니다.
 
@@ -23,7 +23,7 @@
 
 - [Introduction](./docs/intro.md) — 설계 원칙, 시스템 구성, 규모, 이 문서의 용어
 - [Getting started](./docs/getting-started.md) — 요구 환경, 설치, 앱 설정
-- [Composition](./docs/composition.md) — 간격, 카드 그리드, 칸 나눔
+- [Composition](./docs/composition.md) — 간격, 카드 그리드, 영역 나눔
 - [Templates](./docs/templates.md) — 셸 템플릿과 페이지 템플릿 10개
 - [Theming](./docs/theming.md) — 내 테마, 스코프, UI 문구
 - [Lint and checks](./docs/checks.md) — 컴포지션 린트, 컴포지션 검사, 렌더 검사
@@ -42,7 +42,7 @@ pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.8.0
 ```
 
 피어 의존성, PostCSS, 앱 CSS, 루트 레이아웃까지 붙이는 전체 순서는 [시작하기](./docs/getting-started.md)에 있습니다.
-설정을 마치면 컴포넌트를 부릅니다.
+설정을 마치면 컴포넌트를 import합니다.
 
 ```tsx
 import { Button, Field, FormFrame } from "kriedombu-ui"

@@ -108,7 +108,7 @@ export default function TimeFieldDemo() {
             <TimeField
               key={id}
               data-testid={`s-${id}`}
-              label={`칸 ${id}`}
+              label={`필드 ${id}`}
               defaultValue="14:30"
               {...p}
             />

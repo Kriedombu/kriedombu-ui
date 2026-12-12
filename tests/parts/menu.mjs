@@ -1,4 +1,4 @@
-// 62 Popover · Menu — 명세 50의 테스트 줄 · UC-62
+// 62 Popover · Menu — 명세 50의 테스트 케이스 · UC-62
 import { openAxe } from "../open-axe.mjs"
 import {
   focus,
@@ -24,11 +24,11 @@ const openMenu = async (t, id, key = "Enter") => {
   await t.$(`@${id}`).focus()
   await t.page.keyboard.press(key)
   await t.page.locator(MENU).waitFor()
-  // 들어오는 모션이 끝나고 판이 제자리에 멈출 때까지(시각을 세지 않는다)
+  // 들어오는 모션이 끝나고 패널이 제자리에 멈출 때까지(시각을 세지 않는다)
   await settle(t)
   await t.still(PANEL)
 }
-/** 웹킷에서 react-aria의 판 자리 잡기가 내는 ResizeObserver 경고 — 그것 하나만 거른다(남은 것에 적음) */
+/** 웹킷에서 react-aria의 패널 위치 잡기가 내는 ResizeObserver 경고 — 그것 하나만 거른다(남은 것에 적음) */
 const quietResize = (t) =>
   t.page.addInitScript(() =>
     window.addEventListener(
@@ -109,7 +109,7 @@ export default [
           }
           await t.$("@untitled").click()
           await t.page.locator(POP).waitFor()
-          t.eq((await named(t, POP)).name, "설명", "제목 없는 판")
+          t.eq((await named(t, POP)).name, "설명", "제목 없는 패널")
         },
       "조절된 판 — 안의 버튼으로 닫고 알림": async (t) => {
         await t.open()
@@ -392,12 +392,12 @@ export default [
         t.ok((await t.page.locator(MENU).count()) <= 1, "판 하나 이하")
       },
       "트리거 더블클릭 — 판은 열린 채 하나(UC-62-11 · 결정 188)": async (t) => {
-        // 쥔 시계 — 두 누름 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 둘째 누름은 판 바깥 막에 떨어져 삼켜진다
+        // 쥔 시계 — 두 클릭 사이 performance.now가 0이라 부하에서도 같은 더블클릭. 두 번째 클릭은 패널 바깥 막에 떨어져 삼켜진다
         await t.openHeld()
         await hydrated(t, '[data-testid="row"]')
         await t.dbl(t.$("@row"))
         await t.page.locator(MENU).waitFor()
-        // 닫히는 판도 모션이 끝날 때까지 문서에 있다 — 들고 나는 모션이 다 끝난 뒤 센다
+        // 닫히는 패널도 모션이 끝날 때까지 문서에 있다 — 들고 나는 모션이 다 끝난 뒤 센다
         await settle(t)
         t.eq(await t.page.locator(MENU).count(), 1, "열린 채 하나")
       },

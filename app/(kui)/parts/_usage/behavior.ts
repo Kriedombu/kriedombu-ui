@@ -1,6 +1,6 @@
 // 사용법 — 화면 없는 동작(100-108) · 파일r · 원문 docs/명세/70-화면-템플릿-동작.md
 // 화면이 없는 동작(100-108 · 114 — 114는 _usage/layout.ts)의 「사용할 때」는 쉬운 한 줄(D4 지시 — 사장님 · 디자이너도 읽음)
-// 101 · 103 · 104 · 105는 앱 공용 진입점(kriedombu-ui/app · kriedombu-ui/app/next — 결정 104 ②) — 코드 예도 그 진입점에서 부른다(check:usage)
+// 101 · 103 · 104 · 105는 앱 공용 진입점(kriedombu-ui/app · kriedombu-ui/app/next) — 코드 예도 그 진입점에서 import한다(check:usage)
 import type { Usage } from "../usage.ts"
 
 export const BEHAVIOR: Record<string, Usage> = {
@@ -17,7 +17,7 @@ export const BEHAVIOR: Record<string, Usage> = {
       {
         name: "locale",
         of: "NextRouter",
-        note: "글 · 날짜 꼴의 말(기본 ko-KR)",
+        note: "글 · 날짜 형식의 말(기본 ko-KR)",
       },
       {
         name: "timeZone",
@@ -36,7 +36,7 @@ export const BEHAVIOR: Record<string, Usage> = {
   "list-query": {
     when: "검색 조건을 주소에 남김(앱 공용)",
     avoid:
-      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 부르는 컴포넌트를 Suspense 안에)",
+      "디자인 시스템 진입점(kriedombu-ui)에는 없음 — kriedombu-ui/app · kriedombu-ui/app/next에서 import · 정적으로 미리 그리는 경로에서 Suspense 경계 밖(next build 실패 — 호출하는 컴포넌트를 Suspense 안에)",
     props: [
       {
         name: "history",
@@ -137,7 +137,7 @@ const key = attempt.keyFor(JSON.stringify(body))`,
       {
         name: "focus",
         of: "useSave",
-        note: "오류 때 포커스 — field(첫 칸) · summary(요약)",
+        note: "오류 때 포커스 — field(첫 필드) · summary(요약)",
       },
       { name: "form", of: "fieldsOf", note: "폼 → 이름으로 값을 읽는 함수" },
     ],
@@ -202,12 +202,12 @@ const reduce = useReducedMotion()
       {
         name: "--kui-float-h",
         of: "토큰",
-        note: "아래 막대 높이 — 포커스가 그 위로",
+        note: "하단 바 높이 — 포커스가 그 위로",
       },
       {
         name: "--kui-bottom-h",
         of: "토큰",
-        note: "화면 아래 고정 막대의 쉬는 높이 합 — 포커스 여백 · 화면 높이 · 문서 끝 여백",
+        note: "화면 아래 고정 바의 쉬는 높이 합 — 포커스 여백 · 화면 높이 · 문서 끝 여백",
       },
       {
         name: "--kui-focus-offset",
@@ -216,12 +216,12 @@ const reduce = useReducedMotion()
       },
     ],
     lang: "ts",
-    code: `/* 패키지 CSS를 부르면 포커스 링 · 앵커 여백이 걸립니다 */
+    code: `/* 패키지 CSS를 import하면 포커스 링 · 앵커 여백이 걸립니다 */
 import "kriedombu-ui/styles.css"`,
   },
   "file-value": {
-    when: "정보 목록(DetailList)의 값 자리에 파일 하나(여러 파일은 반복)",
-    avoid: "파일을 고르는 칸은 FileField",
+    when: "정보 목록(DetailList)의 값 위치에 파일 하나(여러 파일은 반복)",
+    avoid: "파일을 고르는 필드는 FileField",
     props: [
       { name: "name", of: "FileValue", note: "파일 이름" },
       { name: "size", of: "FileValue", note: "크기 글" },

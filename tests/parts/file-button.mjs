@@ -1,4 +1,4 @@
-// 20 FileButton · FileList — 명세 20의 테스트 줄과 유즈케이스 UC-20(버튼 · 목록) · 05 20-26
+// 20 FileButton · FileList — 명세 20의 테스트 케이스와 유즈케이스 UC-20(버튼 · 목록) · 05 20-26
 import { WAIT_MS } from "../lib.mjs"
 
 const input = (t, id) =>
@@ -235,7 +235,7 @@ export default {
         )
       },
     "UC-20-10 다시 시도 — 빠르게 두 번 눌러도 1회 · 크기 그대로": async (t) => {
-      // 데모의 다시 시도 0.9초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 · 셋째 누름이 일이 끝난 뒤에 와 다시 시도가 늘었다(SLOWMO=1500 옛 꼴)
+      // 데모의 다시 시도 0.9초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 두 번째 · 세 번째 클릭이 일이 끝난 뒤에 와 다시 시도가 늘었다(SLOWMO=1500 옛 패턴)
       await t.openHeld()
       const b = row(t, "계획서").getByRole("button")
       const w = (await b.boundingBox()).width

@@ -39,7 +39,7 @@ export default {
           .evaluate((e) => getComputedStyle(e).fontSize)
         t.eq(h, "16px", "제목 --s")
       },
-    "UC-5A-02 · 70 테스트 표 이름 = 판 제목 · 넷이 서로 다름": async (t) => {
+    "UC-5A-02 · 70 테스트 표 이름 = 패널 제목 · 넷이 서로 다름": async (t) => {
       await begin(t)
       await t.open()
       const names = await t.page
@@ -55,7 +55,7 @@ export default {
       const titles = await t.page.locator(`${PANELS} h2`).allTextContents()
       t.eq(names.filter(Boolean).length, 4, "이름 넷")
       t.eq(new Set(names).size, 4, "서로 다름")
-      t.eq(names, titles, "판 제목")
+      t.eq(names, titles, "패널 제목")
     },
     "UC-5A-03 숫자 열 — 오른쪽 + tabular-nums · 빈 칸 「—」": async (t) => {
       await begin(t)
@@ -120,7 +120,7 @@ export default {
         const b = t.page.locator('[data-testid="table-accounts"] button', {
           hasText: "다시 시도",
         })
-        // 둘째 누름은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
+        // 두 번째 클릭은 첫 받기를 붙잡아 둔 동안 — 실제 시간에 맡기면 부하에서 첫 받기가 끝난 뒤에 온다(pressWhilePending)
         t.eq(await pressWhilePending(t, b), 1, "한 번")
       },
     "UC-5A-06 많음(표마다 200줄) — 판마다 이어지고 화면 하나만 스크롤": async (
@@ -141,7 +141,9 @@ export default {
         "화면 스크롤"
       )
     },
-    "UC-5A-07 긴 문자열 — 표 칸만 잘림(툴팁) · 판 제목은 줄바꿈": async (t) => {
+    "UC-5A-07 긴 문자열 — 표 칸만 잘림(툴팁) · 패널 제목은 줄바꿈": async (
+      t
+    ) => {
       await begin(t)
       await t.page.setViewportSize({ width: 768, height: 900 })
       await t.open({ state: "long" })

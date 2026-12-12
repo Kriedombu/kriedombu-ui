@@ -35,7 +35,7 @@ export type FileItem = {
 
 export type FileListProps = DomProps & {
   items: readonly FileItem[]
-  /** 줄을 다 지웠을 때 포커스 — 올리기 버튼 */
+  /** 항목을 다 지웠을 때 포커스 — 올리기 버튼 */
   fallbackRef?: RefObject<HTMLElement | null>
 }
 
@@ -66,7 +66,7 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
   const gone = useRef<{ id: string; index: number; action: Action } | null>(
     null
   )
-  // 줄이 사라진 뒤 — 다음 줄의 같은 버튼, 없으면 올리기 버튼
+  // 항목이 사라진 뒤 — 다음 항목의 같은 버튼, 없으면 올리기 버튼
   useEffect(() => {
     const g = gone.current
     if (!g || items.some((x) => x.id === g.id)) return
@@ -184,7 +184,7 @@ export function FileList({ items, fallbackRef, ...rest }: FileListProps) {
                 </div>
               ) : (
                 x.meta && (
-                  // 낭독 경계는 글 첫머리에 — 이름 뒤에 두면 잘린 이름(포커스 자리)과 버튼 사이에서 「빈줄」로 읽힌다(결정 194)
+                  // 낭독 경계는 글 첫머리에 — 이름 뒤에 두면 잘린 이름(포커스 위치)과 버튼 사이에서 「빈줄」로 읽힌다(결정 194)
                   <div className="kui-file-meta">
                     <SrGap />
                     {x.meta}

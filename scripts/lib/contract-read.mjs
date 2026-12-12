@@ -1,5 +1,5 @@
-// 계약(contract/openapi.yaml)의 x-kui · x-kui-tokens를 글에서 읽는다 — pnpm contract:kui가 쓰는 꼴(들여쓰기 고정)만 안다.
-// YAML 해석기를 직접 의존으로 두지 않으려고 이 꼴만 읽는다. 읽은 수가 0이면 던진다(꼴이 바뀌면 검사가 헛돌지 않게)
+// 계약(contract/openapi.yaml)의 x-kui · x-kui-tokens를 글에서 읽는다 — pnpm contract:kui가 쓰는 형식(들여쓰기 고정)만 안다.
+// YAML 해석기를 직접 의존으로 두지 않으려고 이 형식만 읽는다. 읽은 수가 0이면 던진다(형식이 바뀌면 검사가 헛돌지 않게)
 //   entries(kinds?): { "kriedombu-ui": Set(이름), "kriedombu-ui/next": …, "kriedombu-ui/styles.css": Set() … } — 진입점 → 내보내는 이름
 //                    (Map을 주면 이름 → components · hooks · functions · values · types를 채운다)
 //   members(): { 이름 → { kind: "components" | "hooks" | "functions", entry, source, attributes: Set, signature: string } }
@@ -16,7 +16,7 @@ const ind = (l) => l.match(/^ */)[0].length
 
 const lines = (file = CONTRACT) => readFileSync(file, "utf8").split("\n")
 
-/** 진입점 이름(package.json 꼴 "kriedombu-ui/next") → 내보내는 이름의 집합 · kinds: 이름 → 갈래(components · hooks · functions · values · types) */
+/** 진입점 이름(package.json 형식 "kriedombu-ui/next") → 내보내는 이름의 집합 · kinds: 이름 → 종류(components · hooks · functions · values · types) */
 export function entries(kinds, file) {
   const L = lines(file)
   const out = {}

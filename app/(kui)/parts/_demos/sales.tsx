@@ -1,5 +1,5 @@
 // 매출r — 매출 칸(새 컴포넌트가 아니라 48 Panel + 큰 값 + 44 DetailList lined로 앱이 짠다 · 05 40-11 · 30-36)
-// 구역 id는 글이 아니라 고정 이름(대런 page.tsx:23 — 빈칸이 든 id를 둘로 읽던 것)
+// 섹션 id는 글이 아니라 고정 이름(대런 page.tsx:23 — 빈칸이 든 id를 둘로 읽던 것)
 import type { ReactNode } from "react"
 import {
   Button,
@@ -86,7 +86,7 @@ function Block({
       className="grid min-w-0 content-start gap-2"
       data-testid={id}
     >
-      {/* 「매출」 판(h3) 안의 칸이라 한 층 아래(결정 174 G6) */}
+      {/* 「매출」 패널(h3) 안의 영역이라 한 단계 아래 */}
       <h4
         id={id}
         className="m-0 text-[length:var(--kui-x)] leading-[var(--kui-x-lh)] font-semibold"
@@ -147,7 +147,7 @@ export default function SalesDemo() {
           today={{
             sale: { net: "0원", paid: "0원", count: "0건", back: "0원" },
           }}
-          // 모르는 값은 EmptyValue — 「—」만 두면 스크린 리더가 홀로 선 줄표로 읽는다(결정 183 · NVDA 3차 sales 27 · 29)
+          // 모르는 값은 EmptyValue — 「—」만 두면 스크린 리더가 홀로 선 줄표로 읽는다
           month={{
             sale: {
               net: <EmptyValue />,
@@ -175,7 +175,7 @@ export default function SalesDemo() {
           />
         </div>
       </Section>
-      {/* 판 안쪽 너비 640 = 판 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
+      {/* 패널 안쪽 너비 640 = 패널 666(촘촘 여백 12 × 2 + 선 1 × 2) */}
       <Section id="narrow" title="패널 안쪽 640 · 639 · 360">
         <div
           className="demo-scroll"

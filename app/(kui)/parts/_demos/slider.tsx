@@ -71,7 +71,7 @@ export default function SliderDemo() {
           />
         </div>
       </Section>
-      <Section id="with" title="값 칸(15)과 함께">
+      <Section id="with" title="값 필드(15)와 함께">
         <div className="demo-col" style={{ maxWidth: 448 }}>
           <Slider
             data-testid="with"

@@ -1,9 +1,9 @@
-// 컴포지션 린트 규칙(액션플랜 D10 ② · 결정 121) — 앱이 kriedombu-ui/eslint로 켠다. 메시지에 대신 쓸 kui 이름을 넣는다(보고서 「검사 메시지에 대체 컴포넌트 이름」).
-// 판정 자료(서피스 · 대체 컴포넌트 · 테마 역할)는 assembly.ts · kui-names.json — 컴포지션 측정기(scripts/measure-assembly.mjs)와 같은 곳.
-// 규칙 이름 · 꼴의 출처: 공개 린트 규칙 no-restyle · no-raw-colors · no-arbitrary-values(출처 이름은 docs/권고-기록.md D10 ② — 잔재 검사가 코드에 옛 UI 이름을 막음), eslint-plugin-react forbid-component-props,
+// 컴포지션 린트 규칙 — 앱이 kriedombu-ui/eslint로 켠다. 메시지에 대신 쓸 kui 이름을 넣는다(보고서 「검사 메시지에 대체 컴포넌트 이름」).
+// 판정 데이터(서피스 · 대체 컴포넌트 · 테마 역할)는 assembly.ts · kui-names.json — 컴포지션 측정기(scripts/measure-assembly.mjs)와 같은 곳.
+// 규칙 이름 · 패턴의 출처: 공개 린트 규칙 no-restyle · no-raw-colors · no-arbitrary-values(잔재 검사가 코드에 옛 UI 이름을 막음), eslint-plugin-react forbid-component-props,
 // React Doctor no-nested-card-surface(직접 만든 카드 = rounded + border + p), Atlassian no-html-* · ensure-design-token-usage,
-// Builder.io 「억제 주석 금지」, 결정 121 「런타임 ICU 날짜 · 시각 글」
-// 억제: 주석 `kui-allow 규칙이름: 이유`(같은 줄 또는 바로 윗줄) — 이유가 없으면 넘기지 않고 no-suppression이 잡는다
+// Builder.io 「억제 주석 금지」, 「런타임 ICU 날짜 · 시각 글」
+// 억제: 주석 `kui-allow 규칙이름: 이유`(같은 줄 또는 바로 윗줄) — 이유가 없으면 억제하지 않고 no-suppression이 잡는다
 import type { Rule } from "eslint"
 
 import {
@@ -62,7 +62,7 @@ const kindOf = (spec: string): Exclude<Source, "html" | "unknown"> =>
         ? "app"
         : "other"
 
-/** 지역 이름 → 부른 곳 · 원래 이름 */
+/** 지역 이름 → import한 곳 · 원래 이름 */
 function importsOf(
   program: N
 ): Map<string, { spec: string; imported: string }> {
@@ -119,8 +119,8 @@ const report = (
     context.report({ node, message })
 }
 
-/** 이름이 가리키는 같은 파일 변수의 초기 식들(const · let · var 선언의 init — 매개변수 · import는 뺌). 상수 풀기의 공용 도우미(결함 F8):
- *  글 조각(stringsIn) · 판 제목(no-stat-panel) · 날짜 값(no-runtime-date-format)이 모두 이것으로 이름을 푼다.
+/** 이름이 가리키는 같은 파일 변수의 초기 식들(const · let · var 선언의 init — 매개변수 · import는 뺌). 상수 풀기의 공용 도우미:
+ *  글 조각(stringsIn) · 패널 제목(no-stat-panel) · 날짜 값(no-runtime-date-format)이 모두 이것으로 이름을 푼다.
  *  근거: ESLint 문서 Custom Rules 「Accessing Variable Scopes」(sourceCode.getScope) · Scope Manager Interface(Scope#set · Scope#upper · Variable#defs ·
  *  Definition#type "Variable" · Definition#node = VariableDeclarator) — 가장 가까운 scope에서 위로 올라가며 이름을 찾는다 */
 function declsOf(context: Rule.RuleContext, id: N): N[] {
@@ -138,7 +138,7 @@ const initsOf = (context: Rule.RuleContext, id: N): N[] =>
     .filter((d: N) => d.type === "Variable" && d.node.init)
     .map((d: N) => d.node.init)
 
-/** 식 안의 글 조각(cn() · clsx() · twMerge() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 꼴 */
+/** 식 안의 글 조각(cn() · clsx() · twMerge() 인자 · 조건 양쪽 · 템플릿 · 배열 · 객체의 글 키와 값 · 같은 파일 상수 4단까지) — 측정기 stringsIn과 같은 패턴 */
 function stringsIn(
   context: Rule.RuleContext,
   node: N,
@@ -242,7 +242,7 @@ const noHerouiImport: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "@heroui/*를 바로 부르지 않는다 — kriedombu-ui가 감싼 컴포넌트를 쓴다(대신 쓸 이름을 알린다)",
+        "@heroui/*를 바로 import하지 않는다 — kriedombu-ui가 감싼 컴포넌트를 쓴다(대신 쓸 이름을 알린다)",
     },
     schema: [],
   },
@@ -255,7 +255,7 @@ const noHerouiImport: Rule.RuleModule = {
         context,
         "no-heroui-import",
         node,
-        `${spec}를 바로 부르지 않습니다 — ${shown
+        `${spec}를 바로 import하지 않습니다 — ${shown
           .map((n) => `${n} 대신 ${replacementOf(n, KUI_COMPONENTS)}`)
           .join(
             " / "
@@ -276,7 +276,7 @@ const noHerouiImport: Rule.RuleModule = {
       ImportDeclaration(node: N) {
         if (node.importKind === "type") return
         const names = named(node)
-        if (node.specifiers.length && !names.length) return // 형만 부름
+        if (node.specifiers.length && !names.length) return // 형만 import
         check(node, names)
       },
       ExportNamedDeclaration(node: N) {
@@ -301,7 +301,7 @@ const noRestyle: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "kriedombu-ui 컴포넌트에 className · style을 넘기지 않는다 — 모양은 컴포넌트가 정한다(forbid-component-props · no-restyle)",
+        "kriedombu-ui 컴포넌트에 className · style을 전달하지 않는다 — 모양은 컴포넌트가 정한다(forbid-component-props · no-restyle)",
     },
     schema: [],
   },
@@ -321,7 +321,7 @@ const noRestyle: Rule.RuleModule = {
               context,
               "no-restyle",
               a,
-              `kriedombu-ui 컴포넌트 ${s.imported}에 ${n}를 넘기지 않습니다 — 모양은 컴포넌트가 정합니다(속성 · variant로 고르고, 둘레 간격은 감싼 배치 컴포넌트 Stack · Row · Columns · CardGrid의 gap으로)`
+              `kriedombu-ui 컴포넌트 ${s.imported}에 ${n}를 전달하지 않습니다 — 모양은 컴포넌트가 정합니다(속성 · variant로 고르고, 둘레 간격은 감싼 배치 컴포넌트 Stack · Row · Columns · CardGrid의 gap으로)`
             )
         }
       },
@@ -329,7 +329,7 @@ const noRestyle: Rule.RuleModule = {
   },
 }
 
-// 인라인 style · SVG 색 속성의 날 색 — no-raw-colors가 함께 본다
+// 인라인 style · SVG 색 속성의 하드코딩 색 — no-raw-colors가 함께 본다
 const inlineColors: Rule.RuleModule["create"] = (context) => ({
   JSXAttribute(node: N) {
     const n = attrName(node)
@@ -339,7 +339,7 @@ const inlineColors: Rule.RuleModule["create"] = (context) => ({
         context,
         "no-raw-colors",
         at,
-        `${what}에 날 색 — 색은 테마 역할 var(--역할)로 씁니다(역할 목록 kriedombu-ui/tokens.json · /guide 「테마」)`
+        `${what}에 하드코딩 색 — 색은 테마 역할 var(--역할)로 씁니다(역할 목록 kriedombu-ui/tokens.json · /guide 「테마」)`
       )
     const raw = (v: string) =>
       RAW_COLOR_IN.test(v) ||
@@ -369,11 +369,11 @@ const inlineColors: Rule.RuleModule["create"] = (context) => ({
 })
 const noRawColors = tokenRule(
   "no-raw-colors",
-  "날 색(Tailwind 팔레트 · 임의 색 값)을 쓰지 않는다 — 테마 역할로(no-raw-colors)",
+  "하드코딩 색(Tailwind 팔레트 · 임의 색 값)을 쓰지 않는다 — 테마 역할로(no-raw-colors)",
   (tok) => {
     const k = offThemeClass(tok)
     return k
-      ? `날 색 ${tok}(${k}) — 색은 테마 역할로 씁니다: 역할 이름 class(bg-surface · text-muted · border-separator · bg-accent …) 또는 var(--역할). 역할 목록은 kriedombu-ui/tokens.json · /guide 「테마」`
+      ? `하드코딩 색 ${tok}(${k}) — 색은 테마 역할로 씁니다: 역할 이름 class(bg-surface · text-muted · border-separator · bg-accent …) 또는 var(--역할). 역할 목록은 kriedombu-ui/tokens.json · /guide 「테마」`
       : null
   },
   inlineColors
@@ -386,11 +386,11 @@ const noArbitraryWidth = tokenRule(
     arbitraryWidthOf(tok) !== "날 값"
       ? null
       : /^grid-cols-/.test(utilityOfToken(tok))
-        ? `임의 열 너비 ${tok} — ${GRID_REPLACES}, 본문 사이드 영역은 템플릿의 사이드 영역 너비 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
-        : `임의 너비 ${tok} — 너비는 ${WIDTH_REPLACES}로 정합니다(토큰을 부르는 [var(--kui-…)]는 됩니다)`
+        ? `임의 열 너비 ${tok} — ${GRID_REPLACES}, 본문 사이드 영역은 템플릿의 사이드 영역 너비 열거형(DetailPage · FormPage asideWidth)으로 정합니다(토큰을 참조하는 [var(--kui-…)]는 됩니다)`
+        : `임의 너비 ${tok} — 너비는 ${WIDTH_REPLACES}로 정합니다(토큰을 참조하는 [var(--kui-…)]는 됩니다)`
 )
 
-/** 변형 접두를 뗀 유틸리티(메시지 갈래용 — assembly.ts utilityOf와 같은 꼴: 괄호 밖 마지막 「:」 뒤) */
+/** 변형 접두를 뗀 유틸리티(메시지 분기용 — assembly.ts utilityOf와 같은 형식: 괄호 밖 마지막 「:」 뒤) */
 function utilityOfToken(token: string): string {
   let depth = 0
   let cut = 0
@@ -403,13 +403,13 @@ function utilityOfToken(token: string): string {
   return token.slice(cut).replace(/^!|!$/g, "")
 }
 
-/** class를 받는 속성 — className · classNames · 앱 컴포넌트가 안쪽 요소로 넘기는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
+/** class를 받는 속성 — className · classNames · 앱 컴포넌트가 안쪽 요소로 전달하는 *ClassName(itemClassName …) — 측정기 CLASS_ATTR과 같음 */
 const CLASS_ATTR = /^(?:className|classNames|[a-z][A-Za-z0-9]*ClassName)$/
-/** class 글이 날 요소에 닿는 받는 쪽 — 날 요소 · 바깥 패키지 · HeroUI · 앱 컴포넌트(className을 제 요소로 넘김 — 결함 F8: 웹 `<RowCards className={cards}>`).
- *  kui 컴포넌트는 no-restyle이 class 자체를 잡는다. className 글을 보는 직접 만든 꼴 규칙(그리드 · 서피스 · sticky · 막대 · 걸침)이 모두 이 판정 하나를 쓴다 */
+/** class 글이 네이티브 요소에 닿는 받는 쪽 — 네이티브 요소 · 바깥 패키지 · HeroUI · 앱 컴포넌트(className을 제 요소로 전달함 — 웹 `<RowCards className={cards}>`).
+ *  kui 컴포넌트는 no-restyle이 class 자체를 잡는다. className 글을 보는 직접 만든 패턴 규칙(그리드 · 서피스 · sticky · 바 · 오버랩)이 모두 이 판정 하나를 쓴다 */
 const reachesElement = (s: { src: Source }) =>
   s.src !== "kui" && s.src !== "unknown"
-/** 직접 만든 서피스 · 직접 만든 그리드에서 빼는 날 컨트롤(버튼 · 입력 — 측정기는 손 컨트롤로 따로 셈) */
+/** 직접 만든 서피스 · 직접 만든 그리드에서 빼는 네이티브 컨트롤(버튼 · 입력 — 측정기는 직접 만든 컨트롤로 따로 셈) */
 const isControl = (s: { src: Source; name: string }) =>
   s.src === "html" && CONTROL_TAGS.includes(s.name)
 
@@ -443,13 +443,13 @@ function stylePropsOf(opening: N): { key: string; prop: N }[] {
   return out
 }
 
-/** style의 글 크기 · 줄 높이 · 자간 — 날 요소(kui 컴포넌트는 no-restyle이 style 자체를 잡는다) */
+/** style의 글 크기 · 줄 높이 · 자간 — 네이티브 요소(kui 컴포넌트는 no-restyle이 style 자체를 잡는다) */
 const TYPE_STYLE_PROPS: Readonly<Record<string, string>> = {
   fontSize: "글 크기",
   lineHeight: "줄 높이",
   letterSpacing: "자간",
 }
-/** 이 글이면 시스템 값을 부르거나 물려받는 것 — 날 값이 아님 */
+/** 이 글이면 시스템 값을 참조하거나 물려받는 것 — 하드코딩 값이 아님 */
 const TYPE_STYLE_OK = /var\(--kui-|^(?:inherit|normal|unset|initial)$/
 const typeStyle: Rule.RuleModule["create"] = (context) => {
   let imports = new Map<string, { spec: string; imported: string }>()
@@ -487,20 +487,20 @@ const typeStyle: Rule.RuleModule["create"] = (context) => {
 
 const noRawFontSize = tokenRule(
   "no-raw-font-size",
-  "날 글자 크기(text-sm · text-[13px] · text-[clamp(…)] · style.fontSize …) · 줄 높이 · 자간(leading-* · tracking-*)과 디스플레이 스케일(--kui-display-*)을 앱이 쓰지 않는다 — 시스템의 글 크기로",
+  "하드코딩 글자 크기(text-sm · text-[13px] · text-[clamp(…)] · style.fontSize …) · 줄 높이 · 자간(leading-* · tracking-*)과 디스플레이 스케일(--kui-display-*)을 앱이 쓰지 않는다 — 시스템의 글 크기로",
   (tok) => {
     const u = rawFontSizeOf(tok)
     if (u)
-      return `날 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
+      return `하드코딩 글자 크기 ${tok} — 글 크기는 시스템이 정합니다: ${FONT_SIZE_REPLACES}`
     if (displayStepOf(tok))
-      return `디스플레이 스케일 ${tok}를 앱이 부르지 않습니다(닫힌 꼴 — 결정 161) — ${DISPLAY_REPLACES}`
+      return `디스플레이 스케일 ${tok}를 앱이 참조하지 않습니다(닫힌 형식) — ${DISPLAY_REPLACES}`
     const l = rawLineStepOf(tok)
     return l ? `날 ${l} ${tok} — ${LINE_STEP_REPLACES}` : null
   },
   typeStyle
 )
 
-/** 날 요소 class 코드 예를 보는 규칙의 템플릿(직접 만든 그리드 · 직접 만든 sticky · 직접 만든 링크 꼴) — 요소마다 한 번 */
+/** 네이티브 요소 class 코드 예를 보는 규칙의 템플릿(직접 만든 그리드 · 직접 만든 sticky · 직접 만든 링크 스타일) — 요소마다 한 번 */
 function handClassRule(
   name: string,
   description: string,
@@ -531,12 +531,12 @@ function handClassRule(
 
 const noHandGrid = handClassRule(
   "no-hand-grid",
-  "날 요소 · 앱 컴포넌트에 넘긴 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 직접 만든 그리드를 만들지 않는다 — 배치 컴포넌트 CardGrid · Columns로(Atlassian use-primitives 꼴 · 결함 F8)",
+  "네이티브 요소 · 앱 컴포넌트에 전달한 열 수 class(grid-cols-N — 같은 파일 상수 포함)로 직접 만든 그리드를 만들지 않는다 — 배치 컴포넌트 CardGrid · Columns로(Atlassian use-primitives 패턴)",
   (s, classes) => {
     if (!reachesElement(s) || isControl(s)) return null
     const cols = classes.filter(handGridOf)
     return cols.length
-      ? `직접 만든 그리드 <${s.name}>(${s.src === "html" ? "" : "넘긴 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
+      ? `직접 만든 그리드 <${s.name}>(${s.src === "html" ? "" : "전달한 class · "}${cols.join(" ")}) — ${GRID_REPLACES}`
       : null
   }
 )
@@ -546,7 +546,7 @@ const noHandSticky: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 요소를 손으로 sticky 고정하지 않는다(class sticky · style position: sticky) — 템플릿의 따라옴 · StickyBar로(Primer PageLayout.Pane sticky 꼴)",
+        "네이티브 요소를 직접 sticky 고정하지 않는다(class sticky · style position: sticky) — 템플릿의 sticky · StickyBar로(Primer PageLayout.Pane sticky 패턴)",
     },
     schema: [],
   },
@@ -579,7 +579,7 @@ const noHandSticky: Rule.RuleModule = {
 
 const noHandLink = handClassRule(
   "no-hand-link",
-  "날 <a> · next/link · AppLink에 링크 꼴 class(text-link · underline)를 붙여 TextLink를 흉내 내지 않는다(Atlassian no-html-anchor 꼴)",
+  "네이티브 <a> · next/link · AppLink에 링크 스타일 class(text-link · underline)를 붙여 TextLink를 흉내 내지 않는다(Atlassian no-html-anchor 패턴)",
   (s, classes) => {
     const anchor =
       (s.src === "html" && s.name === "a") ||
@@ -588,7 +588,7 @@ const noHandLink = handClassRule(
     if (!anchor) return null
     const look = classes.map(handLinkOf).filter((x): x is string => !!x)
     return look.length
-      ? `직접 만든 링크 꼴 <${s.src === "html" ? "a" : s.name}>(${[...new Set(look)].join(" ")}) — ${LINK_REPLACES}`
+      ? `직접 만든 링크 스타일 <${s.src === "html" ? "a" : s.name}>(${[...new Set(look)].join(" ")}) — ${LINK_REPLACES}`
       : null
   }
 )
@@ -598,7 +598,7 @@ const noHandSurface: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 요소 · 앱 컴포넌트에 넘긴 class(같은 파일 상수 포함)의 둥근 radius + 테두리(그림자) + 안쪽 여백으로 직접 만든 카드 · 칩을, 둥근 radius + 판 바탕(bg-surface · bg-(--panel) …) + 여백으로 직접 만든 판을 만들지 않는다 — kui 서피스 컴포넌트로(no-nested-card-surface 꼴 · 결함 F8)",
+        "네이티브 요소 · 앱 컴포넌트에 전달한 class(같은 파일 상수 포함)의 둥근 radius + 테두리(그림자) + 안쪽 여백으로 직접 만든 카드 · 칩을, 둥근 radius + 패널 바탕(bg-surface · bg-(--panel) …) + 여백으로 직접 만든 패널을 만들지 않는다 — kui 서피스 컴포넌트로(no-nested-card-surface 패턴)",
     },
     schema: [],
   },
@@ -618,7 +618,7 @@ const noHandSurface: Rule.RuleModule = {
           context,
           "no-hand-surface",
           node,
-          `손으로 만든 ${surf.kind === "필" ? "칩(필)" : surf.kind === "판" ? "판(둥근 radius + 판 바탕)" : "카드"} <${s.name}>(${classes
+          `직접 만든 ${surf.kind === "필" ? "칩(필)" : surf.kind === "판" ? "패널(둥근 radius + 패널 바탕)" : "카드"} <${s.name}>(${classes
             .filter(
               (c) =>
                 /rounded|border|shadow|(^|:)p[xytrblse]?-/.test(c) ||
@@ -633,7 +633,7 @@ const noHandSurface: Rule.RuleModule = {
   },
 }
 
-/** JSX 요소의 자식 요소 여는 태그 — 글 · 식 안의 조건(&& · ? :) · 묶음(<>)까지, 요소 안으로는 내려가지 않음(바로 자식) */
+/** JSX 요소의 자식 요소 여는 태그 — 글 · 식 안의 조건(&& · ? :) · Fragment(<>)까지, 요소 안으로는 내려가지 않음(바로 자식) */
 function childOpenings(element: N): N[] {
   const out: N[] = []
   const visit = (n: N) => {
@@ -680,7 +680,7 @@ const tagName = (opening: N): string => {
   return n.type === "JSXIdentifier" ? n.name : ""
 }
 
-/** 채우는 너비가 값을 따르는가 — style.width · inlineSize가 식(템플릿 · 이름 · 셈)이거나 100%가 아닌 % 글 · transform의 scaleX · translateX 식 */
+/** 채우는 너비가 값을 따르는가 — style.width · inlineSize가 식(템플릿 · 이름 · 계산)이거나 100%가 아닌 % 글 · transform의 scaleX · translateX 식 */
 function fillsByValue(context: Rule.RuleContext, opening: N): string | null {
   for (const { key, prop } of stylePropsOf(opening)) {
     const v = prop.value
@@ -710,7 +710,7 @@ const noHandMeter: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "낮은 둥근 막대(overflow-hidden + rounded-full + h-px … h-3) 안 자식의 style 너비(%) · transform으로 진행 막대를 손으로 만들지 않는다 — Meter · ProgressBar로(누락 기능 F13)",
+        "낮은 둥근 바(overflow-hidden + rounded-full + h-px … h-3) 안 자식의 style 너비(%) · transform으로 진행 바를 직접 만들지 않는다 — Meter · ProgressBar로",
     },
     schema: [],
   },
@@ -733,7 +733,7 @@ const noHandMeter: Rule.RuleModule = {
           context,
           "no-hand-meter",
           node,
-          `손으로 만든 진행 막대 <${s.name}>(${track.join(" ")} · 자식 ${fill}) — kriedombu-ui의 ${METER_REPLACES}`
+          `직접 만든 진행 바 <${s.name}>(${track.join(" ")} · 자식 ${fill}) — kriedombu-ui의 ${METER_REPLACES}`
         )
       },
     }
@@ -745,7 +745,7 @@ const noHandOverlap: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "absolute + 음수 위치(-top-N · -left-N · -inset-N · -translate-y-N …)로 그림(Photo · 이름이 Photo로 끝나는 컴포넌트)을 판 밖에 걸치지 않는다 — 그림은 판 안 칸에(누락 기능 F13)",
+        "absolute + 음수 위치(-top-N · -left-N · -inset-N · -translate-y-N …)로 그림(Photo · 이름이 Photo로 끝나는 컴포넌트)을 패널 밖에 오버랩하지 않는다 — 그림은 패널 안 열에",
     },
     schema: [],
   },
@@ -771,7 +771,7 @@ const noHandOverlap: Rule.RuleModule = {
           context,
           "no-hand-overlap",
           node,
-          `그림 <${photo}>을 음수 위치로 판 밖에 걸친 직접 만든 배치 <${s.name}>(absolute ${neg.join(" ")}) — ${OVERLAP_REPLACES}`
+          `그림 <${photo}>을 음수 위치로 패널 밖에 오버랩한 직접 만든 배치 <${s.name}>(absolute ${neg.join(" ")}) — ${OVERLAP_REPLACES}`
         )
       },
     }
@@ -808,12 +808,12 @@ const noSuppression: Rule.RuleModule = {
   },
 }
 
-/** 런타임 ICU(CLDR)로 날짜 · 시각 글을 만드는 길 — 닫은 목록(D10 ⑥ 고침 3 · 결정 121). 레포 eslint.config.mjs와 앱 kuiLint가 이 규칙 하나를 쓴다.
+/** 런타임 ICU(CLDR)로 날짜 · 시각 글을 만드는 길 — 닫은 목록. 레포 eslint.config.mjs와 앱 kuiLint가 이 규칙 하나를 쓴다.
  *  근거: ECMA-402(Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · Date.prototype.toLocale*String ·
  *  Temporal의 toLocaleString — 모두 지역 글을 ICU · CLDR에서 가져옴) · @internationalized/date DateFormatter · react-aria useDateFormatter ·
- *  react-aria-components DateSegment(글을 주지 않으면 segment.text — 브라우저 Intl). 숫자 toLocaleString(Number.prototype)은 결정 121 밖이라
+ *  react-aria-components DateSegment(글을 주지 않으면 segment.text — 브라우저 Intl). 숫자 toLocaleString(Number.prototype)은 이 규칙 밖이라
  *  toLocaleString은 날짜임이 보일 때만 — new Date(…) · new Date로 만든 · Date 형을 적은 이름 · Temporal에서 나온 값 · 날짜 · 시각 선택지(month · hour …).
- *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 */
+ *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 실패를 확인하는 위반 패턴 */
 export const RUNTIME_DATE_PATHS = [
   {
     what: "Intl.DateTimeFormat",
@@ -960,13 +960,13 @@ const noRuntimeDateFormat: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날짜 · 시각 글을 런타임 ICU(Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · Date · Temporal의 toLocale*String · DateFormatter · useDateFormatter · 글 없는 DateSegment)에 맡기지 않는다 — 결정 121",
+        "날짜 · 시각 글을 런타임 ICU(Intl.DateTimeFormat · RelativeTimeFormat · DurationFormat · DisplayNames dateTimeField · Date · Temporal의 toLocale*String · DateFormatter · useDateFormatter · 글 없는 DateSegment)에 맡기지 않는다",
     },
     schema: [],
   },
   create(context) {
     const why = (what: string) =>
-      `${what}는 ICU · CLDR 판마다 글이 달라 서버와 브라우저가 갈립니다(React #418) — ${DATE_REPLACES}를 씁니다`
+      `${what}는 ICU · CLDR 버전마다 글이 달라 서버와 브라우저가 갈립니다(React #418) — ${DATE_REPLACES}를 씁니다`
     return {
       // Intl.DateTimeFormat · Intl["RelativeTimeFormat"] · globalThis.Intl.DurationFormat
       MemberExpression(node: N) {
@@ -1035,14 +1035,14 @@ const noRuntimeDateFormat: Rule.RuleModule = {
         if (/^(DateFormatter|useDateFormatter)$/.test(n))
           report(context, "no-runtime-date-format", node, why(n))
       },
-      // 글 없는 DateSegment — react-aria가 브라우저 Intl로 만든 구획 글(오전/오후 「AM · PM」)을 그린다(2026-12-03 리눅스 웹킷 #418)
+      // 글 없는 DateSegment — react-aria가 브라우저 Intl로 만든 세그먼트 글(오전/오후 「AM · PM」)을 그린다(2026-12-03 리눅스 웹킷 #418)
       JSXOpeningElement(node: N) {
         if (node.selfClosing && node.name?.name === "DateSegment")
           report(
             context,
             "no-runtime-date-format",
             node,
-            why("글 없는 DateSegment(react-aria의 구획 글)")
+            why("글 없는 DateSegment(react-aria의 세그먼트 글)")
           )
       },
     }
@@ -1054,7 +1054,7 @@ const noPageSkeleton: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "페이지 뼈대(main · 페이지 제목 h1 · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 템플릿 밖에서 그리지 않는다 — 셸 템플릿 · 페이지 템플릿을 쓴다(D10 ④ · Primer PageLayout · Polaris s-page)",
+        "페이지 레이아웃(main · 페이지 제목 h1 · Shell · StickyHeader · SideNavRoot · Container · PageHead)를 템플릿 밖에서 그리지 않는다 — 셸 템플릿 · 페이지 템플릿을 쓴다(Primer PageLayout · Polaris s-page)",
     },
     schema: [],
   },
@@ -1067,17 +1067,17 @@ const noPageSkeleton: Rule.RuleModule = {
       JSXOpeningElement(node: N) {
         const s = sourceOf(node, imports)
         if (s.src !== "html" && s.src !== "kui") return
-        // 페이지 제목(날 h1) — 템플릿이 h1 하나를 그린다(결정 161 ④ · Atlassian use-heading · Primer PageHeader.Title 꼴)
+        // 페이지 제목(네이티브 h1) — 템플릿이 h1 하나를 그린다(Atlassian use-heading · Primer PageHeader.Title 패턴)
         if (s.src === "html" && s.name === "h1") {
           report(
             context,
             "no-page-skeleton",
             node,
-            `페이지 뼈대 <h1>(페이지 제목)을 템플릿 밖에서 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
+            `페이지 레이아웃 <h1>(페이지 제목)을 템플릿 밖에서 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
           )
           return
         }
-        // 구역 머리로 만든 페이지 제목(SectionHead level 1) — 같은 일(페이지 h1)의 두 번째 길(결정 162 G15 · 가운데 한 장은 FocusPage header)
+        // 섹션 헤더로 만든 페이지 제목(SectionHead level 1) — 같은 일(페이지 h1)의 두 번째 길(가운데 한 페이지는 FocusPage header)
         if (
           s.src === "kui" &&
           s.imported === "SectionHead" &&
@@ -1093,7 +1093,7 @@ const noPageSkeleton: Rule.RuleModule = {
             context,
             "no-page-skeleton",
             node,
-            `페이지 제목(h1)을 구역 머리(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
+            `페이지 제목(h1)을 섹션 헤더(SectionHead level 1)로 그리지 않습니다 — ${H1_REPLACES}. 템플릿 선택: ${TEMPLATE_GUIDE}`
           )
           return
         }
@@ -1114,18 +1114,18 @@ const noPageSkeleton: Rule.RuleModule = {
           context,
           "no-page-skeleton",
           node,
-          `페이지 뼈대 ${s.src === "html" ? "<main>" : name}를 템플릿 밖에서 그리지 않습니다 — ${use}를 씁니다. 템플릿 선택: ${TEMPLATE_GUIDE}`
+          `페이지 레이아웃 ${s.src === "html" ? "<main>" : name}를 템플릿 밖에서 그리지 않습니다 — ${use}를 씁니다. 템플릿 선택: ${TEMPLATE_GUIDE}`
         )
       },
     }
   },
 }
 
-/** 손으로 셈한 날짜 · 시각 글의 길 — 닫은 목록(결정 161 ④ · 누락 기능 G9 구멍). 정규식 짐작이 아니라 식의 꼴로 본다(헛 빨강을 줄임 — 테스트가 정상 꼴 0을 함께 잼).
- *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 빨강을 확인하는 위반 꼴 · clean은 걸리지 않아야 하는 비슷한 꼴 */
+/** 직접 계산한 날짜 · 시각 글의 길 — 닫은 목록. 정규식 짐작이 아니라 식의 패턴으로 본다(헛 실패를 줄임 — 테스트가 정상 패턴 0을 함께 검사함).
+ *  example은 테스트(scripts/lint-kit.test.mjs)이 목록마다 실패를 확인하는 위반 패턴 · clean은 걸리지 않아야 하는 비슷한 패턴 */
 export const HAND_DATE_PATHS = [
   {
-    what: "월 셈 getMonth() + 1",
+    what: "월 계산 getMonth() + 1",
     example: `<p>{d.getMonth() + 1}</p>`,
     head: `const d = new Date(0)\n`,
   },
@@ -1144,7 +1144,7 @@ export const HAND_DATE_PATHS = [
     example: `<p>{iso.slice(0, 10).replaceAll("-", ".")}</p>`,
     head: `const iso = "2026-11-25"\n`,
   },
-  // 결정 162 G19 구멍: 축 짧은 날짜 「10.12」를 패키지 글을 잘라 · ISO 글 조각을 이어 만드는 길(짧은 꼴은 style: "short")
+  // 구멍: 축 짧은 날짜 「10.12」를 패키지 글을 잘라 · ISO 글 조각을 이어 만드는 길(짧은 형식은 style: "short")
   {
     what: "패키지 날짜 글 자르기(dateText(…).slice · split · replace)",
     example: `<p>{dateText(iso).slice(5)}</p>`,
@@ -1156,7 +1156,7 @@ export const HAND_DATE_PATHS = [
     head: `const iso = "2026-10-12"\n`,
   },
 ] as const
-/** 걸리지 않아야 하는 비슷한 꼴(헛 빨강 테스트) */
+/** 걸리지 않아야 하는 비슷한 패턴(헛 실패 테스트) */
 export const HAND_DATE_CLEAN = [
   {
     what: "버전 번호 이어 붙임",
@@ -1164,7 +1164,7 @@ export const HAND_DATE_CLEAN = [
     head: `const major = 1\nconst minor = 2\nconst patch = 3\n`,
   },
   {
-    what: "달 셈 아닌 + 1",
+    what: "달 계산 아닌 + 1",
     example: `<p>{items.length + 1}</p>`,
     head: `const items = [1]\n`,
   },
@@ -1189,7 +1189,7 @@ export const HAND_DATE_CLEAN = [
     head: `import { dateText, dateTimeText } from "kriedombu-ui"\n`,
   },
   {
-    what: "패키지 짧은 꼴을 글에 이어 붙임",
+    what: "패키지 짧은 형식을 글에 이어 붙임",
     example:
       '<p>{`${dateText(iso, { style: "short" })}부터 ${dateText(iso)}까지`}</p>',
     head: `import { dateText } from "kriedombu-ui"\nconst iso = "2026-10-12"\n`,
@@ -1211,7 +1211,7 @@ const isCall = (n: N, re: RegExp) =>
   n?.type === "CallExpression" &&
   n.callee.type === "MemberExpression" &&
   re.test(keyName(n.callee.property) ?? "")
-/** 식 안의 날짜 getter 부름 수(얕게 — 함수 몸 안은 보지 않음) */
+/** 식 안의 날짜 getter 호출 수(얕게 — 함수 몸 안은 보지 않음) */
 function dateGetterCalls(n: N, depth = 0): number {
   if (!n || typeof n !== "object" || depth > 12) return 0
   if (n.type === "FunctionExpression" || n.type === "ArrowFunctionExpression")
@@ -1231,7 +1231,7 @@ const KO_DATE_FRAME =
 const isLit = (n: N, v: string) => n?.type === "Literal" && n.value === v
 const isDashRegex = (n: N) =>
   n?.type === "Literal" && n.regex?.pattern === "-" && /g/.test(n.regex.flags)
-/** 패키지 날짜 글 함수 부름 — dateText(…) · kui.dateText(…) */
+/** 패키지 날짜 글 함수 호출 — dateText(…) · kui.dateText(…) */
 const DATE_FNS = /^(?:dateText|dateRangeText|dateTimeText|timeText)$/
 const isDateFnCall = (n: N) =>
   n?.type === "CallExpression" &&
@@ -1242,7 +1242,7 @@ const isDateFnCall = (n: N) =>
         ? (keyName(n.callee.property) ?? "")
         : ""
   )
-/** 글 자르기 · 바꾸기 — 패키지 날짜 글의 꼴을 손으로 바꾸는 길(짧은 꼴은 style: "short" — 결정 162 G19) */
+/** 글 자르기 · 바꾸기 — 패키지 날짜 글의 형식을 직접 바꾸는 길(짧은 형식은 style: "short") */
 const CUT = /^(?:slice|substring|substr|split|replace|replaceAll)$/
 const isNumLit = (n: N) =>
   (n?.type === "Literal" && typeof n.value === "number") ||
@@ -1263,14 +1263,14 @@ const noHandDate: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        '날짜 · 시각 글을 손으로 셈하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".") · 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임) — dateText · dateTimeText · timeText로(결정 161 G9 · 결정 162 G19 짧은 꼴 · 꼴 · 요일 · 연도는 시스템)',
+        '날짜 · 시각 글을 직접 계산하지 않는다(getMonth() + 1 · get…() 이어 붙임 · 「${m}월 ${d}일」 · replaceAll("-", ".") · 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임) — dateText · dateTimeText · timeText로(짧은 형식 · 형식 · 요일 · 연도는 시스템)',
     },
     schema: [],
   },
   create(context) {
     const flagged = new Set<N>()
     const why = (what: string) =>
-      `손으로 셈한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(꼴 넷 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 — 결정 161 G9 · 차트 축 짧은 꼴 「10.12」는 style: "short" — 결정 162 G19)`
+      `직접 계산한 날짜 · 시각 글(${what}) — ${DATE_REPLACES}를 씁니다(형식 넷 · 요일 · 다른 해 연도 · 12시간 시각은 시스템이 정함 · 차트 축 짧은 형식 「10.12」는 style: "short")`
     const inFlagged = (node: N) =>
       context.sourceCode.getAncestors(node).some((a: N) => flagged.has(a))
     return {
@@ -1311,7 +1311,7 @@ const noHandDate: Rule.RuleModule = {
           (isCall(node.left, month) && node.right?.value === 1) ||
           (isCall(node.right, month) && node.left?.value === 1)
         if (!hit || inFlagged(node)) return
-        report(context, "no-hand-date", node, why("월 셈 getMonth() + 1"))
+        report(context, "no-hand-date", node, why("월 계산 getMonth() + 1"))
       },
       CallExpression(node: N) {
         if (isCall(node, CUT) && isDateFnCall(node.callee.object)) {
@@ -1322,7 +1322,7 @@ const noHandDate: Rule.RuleModule = {
             "no-hand-date",
             node,
             why(
-              `패키지 날짜 글 자르기 ${keyName(node.callee.property)}() — 꼴은 style로(차트 축 「10.12」는 style: "short")`
+              `패키지 날짜 글 자르기 ${keyName(node.callee.property)}() — 형식은 style로(차트 축 「10.12」는 style: "short")`
             )
           )
           return
@@ -1347,7 +1347,7 @@ const noHandDate: Rule.RuleModule = {
   },
 }
 
-/** 값을 넣은 판 제목 — 「이름 — 값」 · 「이름: 값」(식이 구분 기호 뒤) · 숫자 · 「${n}건」(식 뒤 단위) */
+/** 값을 넣은 패널 제목 — 「이름 — 값」 · 「이름: 값」(식이 구분 기호 뒤) · 숫자 · 「${n}건」(식 뒤 단위) */
 const LABEL_SEP = /(?:\s[—–-]|:)\s*$/
 const UNIT_AFTER = /^\s*(?:건|개|원|명|%|점|회|일|시간|분|위)/
 const NUMERIC_TITLE = /^[\d,.\s]+(?:건|개|원|명|%|점|회|위)?$/
@@ -1365,7 +1365,7 @@ function valueTitle(context: Rule.RuleContext, v: N): string | null {
     return typeof e.value === "number"
       ? `숫자 제목 ${e.value}`
       : valueTitle(context, e)
-  // 같은 파일 상수에 담은 제목(결함 F8 — 상수 풀기 공용 도우미)
+  // 같은 파일 상수에 담은 제목(상수 풀기 공용 도우미)
   if (e.type === "Identifier") {
     // 한 단만 — 이름이 다른 이름을 가리키면 멈춤(돌아오는 선언에서 끝나지 않게)
     for (const init of initsOf(context, e)) {
@@ -1398,7 +1398,7 @@ const noStatPanel: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "내용 없는 Panel의 title에 값을 넣어 숫자 칸처럼 쓰지 않는다(「등급 — 플러스」 · 「12건」) — StatTiles(글 값 — 결정 161 G8) · DetailList로",
+        "내용 없는 Panel의 title에 값을 넣어 숫자 칸처럼 쓰지 않는다(「등급 — 플러스」 · 「12건」) — StatTiles(글 값) · DetailList로",
     },
     schema: [],
   },
@@ -1426,7 +1426,7 @@ const noStatPanel: Rule.RuleModule = {
   },
 }
 
-// 날 <form>의 기본 제출(결정 198 · 결함 F18) — method를 적지 않으면 GET이라 값이 주소 · 기록 · 리퍼러에 남고, action이 없으면 지금 주소로 간다.
+// 네이티브 <form>의 기본 제출 — method를 적지 않으면 GET이라 값이 주소 · 기록 · 리퍼러에 남고, action이 없으면 지금 주소로 간다.
 // 자바스크립트가 늦거나 끝내 실패해도(하이드레이션 전) 브라우저가 이 기본 제출을 한다(GOV.UK 「The JavaScript layer is not fault-tolerant」 · OWASP 「Information exposure through query strings」)
 const FORM_METHOD_FIX =
   '값을 보내는 폼은 method="post" · 자바스크립트로만 처리하는 폼은 FormFrame(하이드레이션 전 제출을 스스로 막음) 또는 method="dialog" · 주소에 남아도 되는 검색 폼만 method="get"'
@@ -1436,7 +1436,7 @@ const literalOf = (v: N): string | null =>
     : v?.type === "JSXExpressionContainer" && v.expression.type === "Literal"
       ? String(v.expression.value)
       : null
-/** 폼 요소 안(같은 JSX 나무)에 비밀번호 칸이 있는가 — kui PasswordField · 날 input type="password" */
+/** 폼 요소 안(같은 JSX 나무)에 비밀번호 필드가 있는가 — kui PasswordField · 네이티브 input type="password" */
 function hasPassword(
   el: N,
   imports: Map<string, { spec: string; imported: string }>
@@ -1468,7 +1468,7 @@ function isPassword(
     )
   )
 }
-/** 식 · 조각 안의 JSX 요소(조건 · 목록 그리기 안의 칸까지) */
+/** 식 · 조각 안의 JSX 요소(조건 · 목록 그리기 안의 필드까지) */
 function jsxIn(n: N): N[] {
   const out: N[] = []
   const walk = (x: N) => {
@@ -1490,7 +1490,7 @@ const noImplicitGet: Rule.RuleModule = {
     type: "problem",
     docs: {
       description:
-        "날 <form>은 method를 적고, GET 폼에 비밀번호 칸을 두지 않는다 — 기본 GET은 값을 주소에 싣는다(결정 198 · F18)",
+        "네이티브 <form>은 method를 적고, GET 폼에 비밀번호 필드를 두지 않는다 — 기본 GET은 값을 주소에 포함한다",
     },
     schema: [],
   },
@@ -1505,7 +1505,7 @@ const noImplicitGet: Rule.RuleModule = {
         const raw = s.src === "html" && s.name === "form"
         const frame = s.src === "kui" && s.imported === "FormFrame"
         if (!raw && !frame) return
-        // 펼친 속성(...props)은 method를 모른다 — 넘긴다
+        // 펼친 속성(...props)은 method를 모른다 — 건너뛴다
         if (node.attributes.some((a: N) => a.type === "JSXSpreadAttribute"))
           return
         const m = node.attributes.find((a: N) => attrName(a) === "method")
@@ -1514,7 +1514,7 @@ const noImplicitGet: Rule.RuleModule = {
             context,
             "no-implicit-get",
             node,
-            `날 <form>에 method가 없습니다 — 기본은 GET이라 자바스크립트가 하이드레이션 전 · 실패했을 때 값이 주소에 실립니다: ${FORM_METHOD_FIX}`
+            `네이티브 <form>에 method가 없습니다 — 기본은 GET이라 자바스크립트가 하이드레이션 전 · 실패했을 때 값이 주소에 포함됩니다: ${FORM_METHOD_FIX}`
           )
           return
         }
@@ -1527,7 +1527,7 @@ const noImplicitGet: Rule.RuleModule = {
             context,
             "no-implicit-get",
             node,
-            `GET 폼에 비밀번호 칸 — 비밀번호가 주소 · 기록 · 리퍼러에 남습니다: method="post" 또는 FormFrame`
+            `GET 폼에 비밀번호 필드 — 비밀번호가 주소 · 기록 · 리퍼러에 남습니다: method="post" 또는 FormFrame`
           )
       },
     }

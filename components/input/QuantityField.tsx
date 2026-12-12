@@ -1,6 +1,6 @@
 "use client"
 
-// 수량 칸(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 복원-A 16r
+// 수량 필드(명세 16) — 대런 웹 cart-picker.tsx:177-273 · qty-note.ts · 복원-A 16r
 //  - 확정(떠남 · Enter)할 때 최소 · 단위에 맞추고 말없이 바꾸지 않는다. 단위의 기준은 대런(HeroUI NumberField)대로 최소값, 가까운 쪽으로(같으면 위)
 //  - 저장된 값이 단위에 어긋나면 그대로 보이고, 바꾸는 순간 단위에 맞춘다
 import { NumberField } from "@heroui/react"
@@ -34,12 +34,12 @@ export type QuantityFieldProps = DomProps & {
   itemName?: string
   /** 라벨을 보인다 */
   showLabel?: boolean
-  /** 빈 칸은 NaN */
+  /** 빈 필드는 NaN */
   value?: number
   defaultValue?: number
   /** 0보다 큰 수만 알린다 */
   onChange?: (v: number) => void
-  /** 칸을 비우고 떠났을 때 — 앞 값은 복원하고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
+  /** 필드를 비우고 떠났을 때 — 앞 값은 복원하고 돌려준 글을 보인다(had = 앞 값이 있었는지) */
   onEmpty?: (had: boolean) => string | null
   /** 최소 주문 수량 · 최대 · 주문 단위 */
   minValue?: number
@@ -276,7 +276,7 @@ export function QuantityField({
             setNote(copy.notNumber)
             return
           }
-          // 칸의 글을 모두 바꾸면 react-aria가 바로 확정한다
+          // 필드의 글을 모두 바꾸면 react-aria가 바로 확정한다
           typed.current = text
         }}
         className="kui-qty-field"

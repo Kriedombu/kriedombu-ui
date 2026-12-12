@@ -1,4 +1,4 @@
-// 26 TimeField — 명세 26의 테스트 줄(17의 앞 넷 + 오전/오후)과 유즈케이스 UC-26
+// 26 TimeField — 명세 26의 테스트(17의 앞 넷 + 오전/오후)과 유즈케이스 UC-26
 import { axe } from "../axe.mjs"
 import {
   beforeHydration,
@@ -38,7 +38,7 @@ const put = async (t, id, isPm, digits) => {
 }
 const kind = (t) =>
   t.page.evaluate(() => document.activeElement?.getAttribute("data-type"))
-/** 칸 옆 「오전 | 오후」(W2 D2 26 · 결정 104 ①) */
+/** 필드 옆 「오전 | 오후」(W2 D2 26 · 결정 104 ①) */
 const period = (t, id) =>
   t.page.locator(`[data-testid="${id}"] [data-slot="time-period"]`)
 const radio = (t, id, name) =>
@@ -131,7 +131,7 @@ export default {
         await t.$("@reset").click()
         t.eq(await shown(t, "b"), "오전 9:05", "밖에서 복원")
       },
-    "W2 D2 26 칸 옆 「오전 | 오후」 — radiogroup 이름 · 고른 칸 = 구획 글 · 칸과 같은 높이 · 사이 8 · 칸 오른쪽 · 세 밀도":
+    "W2 D2 26 칸 옆 「오전 | 오후」 — radiogroup 이름 · 고른 칸 = 세그먼트 글 · 칸과 같은 높이 · 사이 8 · 칸 오른쪽 · 세 밀도":
       async (t) => {
         for (const [d, h] of [
           ["compact", 32],
@@ -161,7 +161,7 @@ export default {
           t.near(p.x - box.right, 8, 0.5, `${d} 칸 오른쪽 8`)
         }
       },
-    "W2 D2 26 「오전 | 오후」를 누르면 바뀜 — 09:05 → 21:05 → 09:05 · 구획 글도 · 빈 칸은 오전/오후 구획만 채움(값 빔) · 폼에 따로 나가지 않음":
+    "W2 D2 26 「오전 | 오후」를 누르면 바뀜 — 09:05 → 21:05 → 09:05 · 세그먼트 글도 · 빈 칸은 오전/오후 구획만 채움(값 빔) · 폼에 따로 나가지 않음":
       async (t) => {
         await t.open()
         await radio(t, "b", "오후").click()
@@ -170,7 +170,7 @@ export default {
             document.querySelector('[data-testid="b-out"]').textContent ===
             "21:05"
         )
-        t.eq(await shown(t, "b"), "오후 9:05", "구획 글")
+        t.eq(await shown(t, "b"), "오후 9:05", "세그먼트 글")
         t.eq(await checked(t, "b"), ["오후"], "오후 고름")
         await radio(t, "b", "오전").click()
         await t.page.waitForFunction(
@@ -250,7 +250,7 @@ export default {
         )
         await tab(t, "Shift+")
         t.eq(await kind(t), "minute", "Shift+Tab — 분 구획")
-        // 빈 칸: Tab이 첫 칸(오전)에 오고 Space로 고름
+        // 빈 필드: Tab이 첫 칸(오전)에 오고 Space로 고름
         await segs(t, "a").last().focus()
         await tab(t)
         t.eq(await focused(t), ["radio", "오전", "a"], "빈 칸 — 첫 칸")
@@ -261,7 +261,7 @@ export default {
               ?.textContent === "오전"
         )
         t.eq(await checked(t, "a"), ["오전"], "Space — 고름")
-        // 구획의 방향키도 그대로 — 나눔 버튼이 따라옴
+        // 세그먼트의 방향키도 그대로 — 나눔 버튼이 따라옴
         await segs(t, "b").first().focus()
         await t.page.keyboard.press("ArrowUp")
         await t.page.waitForFunction(
@@ -550,7 +550,7 @@ export default {
           "오후",
           "친 뒤 읽는 글"
         )
-        // 오전/오후 구획에 「오」 — 엔진의 글(AM · PM)과 상관없이 오전(react-aria의 한국어 동작과 같음)
+        // 오전/오후 세그먼트에 「오」 — 엔진의 글(AM · PM)과 상관없이 오전(react-aria의 한국어 동작과 같음)
         await segs(t, "a").first().focus()
         await t.type("오")
         t.eq(await shown(t, "a"), "오전 2:30", "「오」 치기")

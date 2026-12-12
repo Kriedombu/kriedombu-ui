@@ -1,4 +1,4 @@
-// 13 Field · 폼 템플릿 — 명세 20의 0절 · 13의 테스트 줄과 유즈케이스 UC-13
+// 13 Field · 폼 템플릿 — 명세 20의 0절 · 13의 테스트 케이스와 유즈케이스 UC-13
 import { ABSENT_MS, K, WAIT_MS, setLook } from "../lib.mjs"
 import {
   axName,
@@ -12,7 +12,7 @@ import {
   spyLive,
 } from "../input-tools.mjs"
 
-/** 데모의 저장 흉내 0.6초(setTimeout)를 쥔 시계로 옮긴 뒤 — 보낸 수 · 성공 수가 want가 될 때까지(React 그리기). 끝내 아니면 읽는 자리에서 빨강 */
+/** 데모의 저장 흉내 0.6초(setTimeout)를 쥔 시계로 옮긴 뒤 — 보낸 수 · 성공 수가 want가 될 때까지(React 그리기). 끝내 아니면 읽는 위치에서 실패 */
 const outIs = (t, want) =>
   t.page
     .waitForFunction(
@@ -21,7 +21,7 @@ const outIs = (t, want) =>
       { timeout: WAIT_MS }
     )
     .catch(() => {})
-/** 쥔 시계를 옮긴 뒤 — 그 칸 안에 포커스가 올 때까지 */
+/** 쥔 시계를 옮긴 뒤 — 그 필드 안에 포커스가 올 때까지 */
 const focusIn = (t, id) =>
   t.page
     .waitForFunction(
@@ -269,7 +269,7 @@ export default [
       "UC-13-06 첫 오류 칸으로 포커스 · 한 번만 읽음(낼 때는 live 아님)":
         async (t) => {
           await t.open()
-          // 앞서 들렀다 떠난 칸(b)의 오류도 낼 때 생긴 것이면 읽지 않는다
+          // 앞서 들렀다 떠난 필드(b)의 오류도 낼 때 생긴 것이면 읽지 않는다
           await control(t, "b").focus()
           await t.page.keyboard.press("Tab")
           await spyLive(t, "a")
@@ -479,7 +479,7 @@ export default [
           await t.wait(50)
           t.eq(await el.inputValue(), "안녕하세요", "끝나면 자름")
         }
-        // 막힌 글자 때문에 글자 자리가 끝으로 튀지 않음
+        // 막힌 글자 때문에 글자 위치가 끝으로 튀지 않음
         await el.evaluate((x) => {
           x.focus()
           x.setSelectionRange(2, 2)
@@ -552,7 +552,7 @@ export default [
       },
       "W2 판정 5-1 칸 너비 — full 1/1 · half (부모 − --k) ÷ 2 · quarter (부모 − 3 --k) ÷ 4 · 칸 상자도 같은 너비 · 부모 400 아래 1/1 · 세 밀도":
         async (t) => {
-          // 부모 안쪽 너비 대비 — 틈 --k를 넣고 셈한 비율(20 0-1). 부모가 400 아래면 1/1
+          // 부모 안쪽 너비 대비 — 틈 --k를 넣고 계산한 비율(20 0-1). 부모가 400 아래면 1/1
           const want = (box, k, w) =>
             box < 400
               ? box
@@ -587,7 +587,7 @@ export default [
               )
               const at = `${vw} ${d} ${id}`
               t.near((await t.rect(`@${id}`)).w, want(box, k, w), 0.5, at)
-              // 칸 상자도 루트를 따라 줄어든다(라벨 · 아래 글과 같은 너비)
+              // 필드 상자도 루트를 따라 줄어든다(라벨 · 아래 글과 같은 너비)
               const inner = await t
                 .$(`@${id}`)
                 .evaluate(
@@ -682,7 +682,7 @@ export default [
             t.near(f["g-h1"].w, (g.w - k) / 2, 0.5, `${d} 1/2 너비`)
             t.near(f["g-q3"].w, (g.w - 3 * k) / 4, 0.5, `${d} 1/4 너비`)
             t.near(f["g-full"].w, g.w, 0.5, `${d} 1/1 너비`)
-            // 묶음 399 — 모두 한 줄씩 1/1
+            // 그룹 399 — 모두 한 줄씩 1/1
             t.near(m.n, 399, 0.5, `${d} 좁은 묶음 399`)
             for (const id of ["n-h1", "n-h2", "n-q1"])
               t.near(f[id].w, 399, 0.5, `${d} 좁은 ${id} 1/1`)
@@ -706,7 +706,7 @@ export default [
           })
           try {
             const page = await off.newPage()
-            // 하이드레이션 전: 자바스크립트 끔 — 끝내 붙지 않는 쪽의 서버 그림 · 브라우저 기본 제출을 잰다
+            // 하이드레이션 전: 자바스크립트 끔 — 끝내 하이드레이션되지 않는 페이지의 서버 그림 · 브라우저 기본 제출을 검사한다
             await page.goto(`${t.base}/parts/form-frame`, { waitUntil: "load" })
             const frame = page.locator('[data-testid="frame"]')
             t.eq(

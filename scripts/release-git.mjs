@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-// 릴리스(D7) — 묶음(`pnpm pack` 결과)만 담은 커밋을 `release` 줄기에 쌓고 `v<판>` 태그를 붙인다.
+// 릴리스(D7) — 패키지 파일(`pnpm pack` 결과)만 담은 커밋을 `release` 줄기에 쌓고 `v<판>` 태그를 붙인다.
 // 앱은 `pnpm add github:Kriedombu/kriedombu-ui#v<판>`으로 설치한다 — 태그 커밋에 빌드된 dist가 들어 있어
-// 설치할 때 이 레포의 개발 도구(Next · Playwright …)를 받거나 빌드하지 않는다(비공개 git 레포를 패키지로 나누는 흔한 꼴 —
+// 설치할 때 이 레포의 개발 도구(Next · Playwright …)를 받거나 빌드하지 않는다(비공개 git 레포를 패키지로 나누는 흔한 패턴 —
 // cloudfour 「How to Distribute a Pattern Library as an npm Package from a Private Git Repo」 · npm 문서 「scripts」의 git 의존성).
-// 묶음 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
+// 패키지 package.json에는 scripts가 없다(scripts/lib/pkg-manifest.mjs) — 설치 때 도는 것이 없다.
 //
 // 순서: 버전 올리기는 Changesets(`pnpm changeset` → `pnpm changeset version`(버전 번호만 — CHANGELOG는 쓰지 않음 · 결정 196) →
-//   CHANGELOG.md 맨 위에 「## [<판>](…/tree/v<판>) — 날짜」 절을 손으로(소비한 changeset 글을 Breaking · Features · Fixes · Migration 꼴로) →
+//   CHANGELOG.md 맨 위에 「## [<판>](…/tree/v<판>) — 날짜」 섹션을 직접(소비한 changeset 글을 Breaking · Features · Fixes · Migration 형식으로) →
 //   `pnpm contract:kui` → 커밋) · 그 뒤 `pnpm release`(만들기만) → 확인 → `pnpm release --push`(태그 뒤 GitHub 릴리스까지 — scripts/release-notes.mjs)
-// 지키는 것: 작업 트리 깨끗 · master 또는 유지 줄기 · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 묶음 파일 목록(바이트까지)
-// 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 이전 버전 줄에 고침만 내는 흔한 꼴(semantic-release 「Workflow configuration」의
-// maintenance branch `N.N.x` — 그 줄기는 범위 안 판만 낸다 · Node.js `v20.x` 줄). package.json 판의 major.minor가 줄기 이름과 같을 때만
+// 지키는 것: 작업 트리 깨끗 · master 또는 유지 줄기 · 그 태그가 아직 없음(이 컴퓨터 · 원격) · 태그 트리 = 패키지 파일 목록(바이트까지)
+// 유지 줄기: `v<major>.<minor>.x`(예 v0.1.x) — 이전 버전 줄에 고침만 내는 흔한 패턴(semantic-release 「Workflow configuration」의
+// maintenance branch `N.N.x` — 그 줄기는 범위 안 버전만 낸다 · Node.js `v20.x` 줄). package.json 버전의 major.minor가 줄기 이름과 같을 때만
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
@@ -36,7 +36,7 @@ const die = (m) => {
 
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const tag = `v${pkg.version}`
-// 계약(contract/openapi.yaml)의 판이 package.json 판을 따라왔는가 — `changeset version`은 계약을 다시 만들지 않는다
+// 계약(contract/openapi.yaml)의 버전이 package.json 버전을 따라왔는가 — `changeset version`은 계약을 다시 만들지 않는다
 // (v0.1.1 · v0.2.0 두 번 계약이 이전 버전에 남은 채 태그가 나감). 태그 전에 막는다
 try {
   sh("node", ["scripts/contract-kui.mjs", "--check"])
@@ -45,7 +45,7 @@ try {
     `계약 검사 실패 — pnpm contract:kui 뒤 커밋\n${String(e.stderr ?? "").trim()}`
   )
 }
-// CHANGELOG 맨 위 판 절이 이 판인가 — Changesets가 CHANGELOG를 쓰지 않으므로(결정 196) 손으로 쓴 절이 빠지면 막는다
+// CHANGELOG 맨 위 버전 섹션이 이 버전인가 — Changesets가 CHANGELOG를 쓰지 않으므로(결정 196) 직접 쓴 섹션이 빠지면 막는다
 const topLog = /^## \[(\d+\.\d+\.\d+[^\]]*)\]/m.exec(
   fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8")
 )?.[1]
@@ -75,7 +75,7 @@ const head = git(["rev-parse", "--short", "HEAD"])
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kui-release-"))
 const wt = path.join(tmp, "wt")
 try {
-  // ① 묶음 — prepack이 dist를 다시 만들고 .pnpmfile.mjs가 package.json을 줄인다
+  // ① 패키지 파일 — prepack이 dist를 다시 만들고 .pnpmfile.mjs가 package.json을 줄인다
   sh("pnpm", ["pack", "--pack-destination", tmp], { stdio: "pipe" })
   const tgz = fs.readdirSync(tmp).find((f) => f.endsWith(".tgz"))
   if (!tgz) die("묶음 tgz가 없다")
@@ -99,7 +99,7 @@ try {
   try {
     base = git(["rev-parse", "--verify", "release"])
   } catch {
-    /* 첫 판 */
+    /* 첫 버전 */
   }
   if (base) git(["worktree", "add", wt, "release"])
   else {
@@ -125,7 +125,7 @@ try {
     cwd: wt,
   })
 
-  // ③ 확인 — 태그 트리의 파일 목록 · 내용이 묶음과 같은가
+  // ③ 확인 — 태그 트리의 파일 목록 · 내용이 패키지 파일과 같은가
   const inTag = git(["ls-tree", "-r", "--name-only", tag]).split("\n").sort()
   if (JSON.stringify(inTag) !== JSON.stringify(files))
     die(`태그 트리 ≠ 묶음(${inTag.length} ↔ ${files.length})`)
@@ -143,7 +143,7 @@ try {
     console.log(
       `올림 — origin release · ${tag}. 앱: pnpm add github:Kriedombu/${pkg.name}#${tag}`
     )
-    // GitHub 릴리스 = CHANGELOG 판 절(결정 196 후속) — 실패하면 태그는 올라간 채 알림
+    // GitHub 릴리스 = CHANGELOG 버전 섹션(결정 196 후속) — 실패하면 태그는 올라간 채 알림
     try {
       sh("node", ["scripts/release-notes.mjs", tag], { stdio: "inherit" })
     } catch {

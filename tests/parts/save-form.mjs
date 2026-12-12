@@ -1,4 +1,4 @@
-// 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 테스트 줄 · UC-105 · 05 60·70-21 · 05 「useSave」
+// 105 useReady · useSave · fieldsOf · focusFirstError — 명세 70의 테스트 · UC-105 · 05 60·70-21 · 05 「useSave」
 import { pick } from "../behavior-lib.mjs"
 import { described } from "../input-tools.mjs"
 import { WAIT_MS, untouched } from "../lib.mjs"
@@ -48,7 +48,7 @@ export default {
         t.page.on("request", (r) => {
           if (r.resourceType() === "document") docs++
         })
-        // 하이드레이션 전: 스크립트를 붙잡아 하이드레이션 전 상태를 잰 뒤 놓고 ready를 기다린다
+        // 하이드레이션 전: 스크립트를 붙잡아 하이드레이션 전 상태를 검사한 뒤 놓고 ready를 기다린다
         await t.page.goto(`${t.base}/parts/save-form`, {
           waitUntil: "commit",
         })
@@ -61,7 +61,7 @@ export default {
         )
         t.eq(await t.css("@save", "opacity"), "1", "흐리지 않음")
         await input(t, "name").fill("나란상사")
-        // aria-disabled는 Playwright가 막힘으로 본다 — 사람의 누름처럼 밀어 누른다
+        // aria-disabled는 Playwright가 막힘으로 본다 — 사람의 클릭처럼 밀어 누른다
         await t.$("@save").click({ force: true })
         await input(t, "name").press("Enter")
         await t.wait(300)
@@ -109,7 +109,7 @@ export default {
       },
     "UC-105-03 두 번 누름 — 전송 1 · isPending(흐리지 않음 · 너비 그대로 · 처리 중 글)":
       async (t) => {
-        // 데모의 응답 0.4초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 누름이 응답 뒤에 와 처리 중을 놓쳤다(SLOWMO=1500 옛 꼴 빨강).
+        // 데모의 응답 0.4초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다시 클릭이 응답 뒤에 와 처리 중을 놓쳤다(SLOWMO=1500 옛 패턴 실패).
         // 쥔 시계는 다시 연 문서에도 이어진다(page.clock — 심기 · 멈춤을 새 문서에 다시 건다)
         await t.openHeld()
         await hydrated(t, '[data-testid="save"]')

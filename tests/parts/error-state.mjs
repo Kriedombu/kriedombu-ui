@@ -1,4 +1,4 @@
-// 68 ErrorState — 명세 50의 테스트 줄 · UC-68 (다시 시도의 한 바퀴는 9 RetryButton과 함께)
+// 68 ErrorState — 명세 50의 테스트 케이스 · UC-68 (다시 시도의 한 바퀴는 9 RetryButton과 함께)
 import { axe } from "../axe.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -354,7 +354,7 @@ export default [
         )
       },
       "뒤로 — 기록이 있으면 앞 화면": async (t) => {
-        // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+        // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
         await t.page.goto(`${t.base}/parts/busy-mark`)
         await t.open()
         await t.$("@back").click()

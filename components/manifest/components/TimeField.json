@@ -3,7 +3,7 @@
   "name": "TimeField",
   "path": "dist/input/TimeField.d.ts",
   "import": "import { TimeField } from \"kriedombu-ui\"",
-  "summary": "시각 하나를 시 · 분 칸으로 받을 때(옆에 「오전 | 오후」)",
+  "summary": "시각 하나를 시 · 분 세그먼트로 받을 때(옆에 「오전 | 오후」)",
   "avoid": "날짜는 DateField",
   "description": "",
   "jsDocTags": {},

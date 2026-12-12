@@ -1,7 +1,7 @@
 // 데모 데이터의 상태 — 정적 값(seed)에서 시작한다. HTTP 목 API · 목 리셋 · 테스트 로그인은 뺐다(결정 97)
 // - 화면(서버)은 이 값을 읽기만 한다 — 고치는 명령은 브라우저 쪽 사본에서만 돈다(새로 고침하면 처음 값)
 // - 내보낼 때는 늘 복사본(C-026 ①) — 받은 쪽이 고쳐도 상태가 바뀌지 않는다
-// - 누구인가: 검토 모드에서만 그 화면의 기본 사용자(웹 member · 어드민 admin) 또는 검토 막대가 고른 사용자(쿠키 kui-user). 일반 빌드는 손님
+// - 누구인가: 검토 모드에서만 그 화면의 기본 사용자(웹 member · 어드민 admin) 또는 검토 바가 고른 사용자(쿠키 kui-user). 일반 빌드는 손님
 import type { Me, Order, Photo, Role } from "@/lib/screens/types"
 
 import {
@@ -114,7 +114,7 @@ function seed(): Db {
   }
 }
 
-/** 검토 막대가 고른 사용자 쿠키 — 검토 모드에서만 읽는다(일반 빌드는 값이 있어도 손님) */
+/** 검토 바가 고른 사용자 쿠키 — 검토 모드에서만 읽는다(일반 빌드는 값이 있어도 손님) */
 export const USER_COOKIE = "kui-user"
 /** 고른 사용자 값 — 데모 사용자 id 또는 손님(guest) */
 export type UserChoice = Role | "guest"

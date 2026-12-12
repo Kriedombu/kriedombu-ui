@@ -2,7 +2,7 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   // 빌드 폴더 — 기본 .next. 검토 서버(scripts/review-server.mjs)만 KUI_DIST_DIR=.next-review로 따로 빌드 · 서빙한다:
-  // 게이트 · 검사의 빌드(pnpm build · build:review)가 .next를 덮어써도 사람이 보는 서버는 옛 묶음을 섞어 내보내지 않는다
+  // 게이트 · 검사의 빌드(pnpm build · build:review)가 .next를 덮어써도 사람이 보는 서버는 이전 번들을 섞어 내보내지 않는다
   distDir: process.env.KUI_DIST_DIR || ".next",
   // 서버 이름을 흘리지 않는다 — 기본은 문서 응답에 X-Powered-By: Next.js (backlog 64)
   poweredByHeader: false,
@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   experimental: { mcpServer: false },
   // 보안 응답 헤더 — 모든 경로(문서 · Route Handler · 정적 파일). CSP는 frame-ancestors · base-uri · form-action · object-src만:
   // script-src · style-src는 건드리지 않는다(Next의 인라인 스크립트 · 스타일을 깨지 않으려고). X-Frame-Options는 frame-ancestors를
-  // 모르는 옛 브라우저 몫. HSTS(https 배포에서만) · 스테이징 noindex는 사용하는 앱의 배포 설정 몫이라 여기 넣지 않는다 (backlog 64)
+  // 모르는 옛 브라우저용. HSTS(https 배포에서만) · 스테이징 noindex는 사용하는 앱의 배포 설정 담당이라 여기 넣지 않는다 (backlog 64)
   async headers() {
     return [
       {
@@ -27,8 +27,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
-      // 셸 템플릿 데모(D10 ④)만 같은 출처의 컴포넌트 쪽(/parts/<slug>)이 iframe으로 띄운다 — 셸 템플릿은 main을 그려 컴포넌트 쪽(main 안)에 바로 둘 수 없음.
-      // 같은 열쇠는 뒤 항목이 앞을 덮는다(Next headers 「Header Overriding Behavior」) — 같은 출처만 · 다른 경로는 그대로 'none' · DENY
+      // 셸 템플릿 데모(D10 ④)만 같은 출처의 컴포넌트 페이지(/parts/<slug>)이 iframe으로 띄운다 — 셸 템플릿은 main을 그려 컴포넌트 페이지(main 안)에 바로 둘 수 없음.
+      // 같은 열쇠는 뒤 항목이 앞을 오버라이드한다(Next headers 「Header Overriding Behavior」) — 같은 출처만 · 다른 경로는 그대로 'none' · DENY
       {
         source: "/frame-demo/:path*",
         headers: [
@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  // 검토 모드(상태 스위치 · 검토 막대 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어
+  // 검토 모드(상태 스위치 · 검토 바 · 목 리셋)를 빌드 때 값으로 박는다 — 정의하지 않으면 서버 번들이 실행 때 env를 읽어
   // 일반 빌드도 실행 env 하나로 다시 켜진다(Next 16.3.4 실측 — components/review/mode.ts). 기본은 꺼짐 "0"
   env: { NEXT_PUBLIC_REVIEW: process.env.NEXT_PUBLIC_REVIEW ?? "0" },
 }

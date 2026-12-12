@@ -16,7 +16,7 @@ export type RadarChartProps = DomProps & {
   formatValue?: (v: number) => string
 }
 
-/** 그리드 반지름(px) · 축 이름 자리 · 줄바꿈 너비(em) · 셈에 쓰는 글자 크기(--x의 큰 값) */
+/** 그리드 반지름(px) · 축 이름 위치 · 줄바꿈 너비(em) · 계산에 쓰는 글자 크기(--x의 큰 값) */
 const R = 78
 const LR = 96
 const WRAP = 4

@@ -1,4 +1,4 @@
-// 93 Container · Stack · Row · 95 Divider · 114 쪽 변수 — 명세 40의 테스트 줄과 유즈케이스
+// 93 Container · Stack · Row · 95 Divider · 114 페이지 변수 — 명세 40의 테스트 케이스와 유즈케이스
 import { K, SZ } from "../lib.mjs"
 const noJs = (f) => Object.assign(f, { context: { javaScriptEnabled: false } })
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
@@ -257,10 +257,10 @@ const pageVars = {
   tests: {
     "UC-114-01 · 09 자바스크립트 없이 — 기본값 4rem · 0px · 위 여백 76": noJs(
       async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/page-vars`)
         t.eq(await htmlVar(t, "--kui-header-h"), "4rem", "헤더")
-        t.eq(await htmlVar(t, "--kui-float-h"), "0px", "아래 막대")
+        t.eq(await htmlVar(t, "--kui-float-h"), "0px", "하단 바")
         t.eq(await htmlVar(t, "--kui-top-h"), "0px", "위 밴드")
         t.eq(await htmlVar(t, "--kui-bottom-h"), "0px", "아래 고정 막대")
         t.ok(
@@ -273,7 +273,7 @@ const pageVars = {
         t.eq(await pad(t, "bottom"), "12px", "아래 여백")
       }
     ),
-    // 아래 고정 막대 몫을 뺀 식 — 막대가 없으면 0px(G14)
+    // 아래 고정 바 몫을 뺀 식 — 바가 없으면 0px(G14)
     "UC-114-01 화면 높이는 100dvh(되는 브라우저)": async (t) => {
       await t.open()
       const ok = await t.page.evaluate(() => CSS.supports("height", "100dvh"))
@@ -301,7 +301,7 @@ const pageVars = {
       t.ok(h2 < h, "얇아짐")
       t.eq(await htmlVar(t, "--kui-header-h"), `${h2}px`, "얇은 헤더")
     },
-    "UC-114-02 Tab · Shift+Tab — 헤더 · 아래 막대 밑에 숨은 포커스 0": async (
+    "UC-114-02 Tab · Shift+Tab — 헤더 · 하단 바 밑에 숨은 포커스 0": async (
       t
     ) => {
       await t.page.setViewportSize({ width: 1280, height: 600 })
@@ -755,7 +755,7 @@ const grid = {
             await t.token(`[data-testid="filter-760"]`, "separator"),
             `${d} 선 색 separator`
           )
-          // 선의 오른쪽 끝 = 칸 오른쪽 + 16 → 선은 사이 32의 가운데(왼쪽 15 · 오른쪽 16)
+          // 선의 오른쪽 끝 = 열 오른쪽 + 16 → 선은 사이 32의 가운데(왼쪽 15 · 오른쪽 16)
           t.eq(m.wide.line.right, "-16px", `${d} 사이 가운데`)
         }
       },

@@ -12,7 +12,7 @@ import { useMode, type ModeProps } from "./use-mode.ts"
 export type ThemeMenuProps = DomProps &
   ModeProps & {
     variant?: "ghost" | "outline"
-    /** 보일 줄 */
+    /** 보일 항목 */
     modes?: readonly ModeChoice[]
   }
 

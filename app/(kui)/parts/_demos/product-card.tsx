@@ -15,10 +15,10 @@ import {
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 비율 여섯(110 PhotoRatio — 결정 161 G10-2) */
+/** 비율 여섯(110 PhotoRatio) */
 const RATIOS = ["1:1", "4:5", "2:3", "3:4", "4:3", "16:9"] as const
 
-/** 값 자리는 84 Price — 설명(묶음 · 부가세)은 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
+/** 값 슬롯은 84 Price — 설명(묶음 · 부가세)은 카드가 늘 다음 줄에 둔다(50 · 84 isStacked) */
 function Won({ value, unit }: { value: number; unit?: string }) {
   const copy = useCopy()
   return (
@@ -245,8 +245,8 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="media"
-        title="그림 자리 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 템플릿"
-        note="media에 89 Photo의 시드 색 표지(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
+        title="이미지 영역 · 위 글 · 설명(D9) — 사진 대신 아무 그림 · 1:1 템플릿"
+        note="media에 89 Photo의 시드 색 플레이스홀더(장식 — alt 빈 글) · 위 글은 이름 위 · 설명은 규격 아래 두 줄까지. 값 · 동작은 그대로 링크 밖"
       >
         <CardGrid size="md">
           <ProductCard
@@ -296,7 +296,7 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="horizontal"
-        title="가로 꼴(D9) — 그림 열 96 · 글 열(위 링크 글 · 아래 값 · 버튼) · 두 꼴 모두 안쪽 여백 둘레"
+        title="가로 형태(D9) — 그림 열 96 · 글 열(위 링크 글 · 아래 값 · 버튼) · 두 형태 모두 안쪽 여백 둘레"
       >
         <div
           style={{ display: "grid", gap: 12, maxWidth: 560 }}
@@ -351,8 +351,8 @@ export default function ProductCardDemo() {
       </Section>
       <Section
         id="ratio"
-        title="그림 비율 — 그리드 하나가 정함(CardGrid photoRatio · 기본 1:1 · 결정 161 G10)"
-        note="그리드마다 비율 하나 — 사진(photo) · 그림 자리(media) 모두 그 템플릿이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도). 그리드 밖 카드는 ratio. 가로 꼴은 위 절 그대로(안 그림 비율)"
+        title="그림 비율 — 그리드 하나가 정함(CardGrid photoRatio · 기본 1:1)"
+        note="그리드마다 비율 하나 — 사진(photo) · 이미지 영역(media) 모두 그 템플릿이고 카드 너비를 다 씀(세로로 긴 2:3 · 3:4도). 그리드 밖 카드는 ratio. 가로 형태는 위 섹션 그대로(안 그림 비율)"
       >
         <div style={{ display: "grid", gap: 24 }}>
           {RATIOS.map((r, i) => (

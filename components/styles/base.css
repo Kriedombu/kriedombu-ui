@@ -7,7 +7,7 @@
       max(var(--kui-float-h), var(--kui-bottom-h), var(--btt-reach, 0px)) +
         12px
     );
-    /* 화면 아래 고정 막대의 자리 — 문서 끝 여백을 여기 한 곳에(WCAG C43 · 결정 161 G14). 화면 높이(--kui-screen-h)도 같은 값만큼 준다 */
+    /* 화면 하단 고정 바의 자리 — 문서 끝 여백을 여기 한 곳에(WCAG C43 · 결정 161 G14). 화면 높이(--kui-screen-h)도 같은 값만큼 준다 */
     padding-bottom: var(--kui-bottom-h);
   }
   /* 붙은 헤더 안에 포커스가 있는 동안 — 헤더(80)가 켜고 끈다(:has() 없이) */
@@ -37,13 +37,13 @@
     outline: 2px solid var(--focus);
     outline-offset: var(--kui-focus-offset, 2px);
   }
-  /* 구역 — 다크로 감싼 구역은 쪽의 글색을 물려받지 않는다(제 테마의 글색). 자리는 차지하지 않는다(display: contents) */
+  /* 스코프 — 다크로 감싼 스코프는 페이지의 글색을 물려받지 않는다(제 테마의 글색). 자리는 차지하지 않는다(display: contents) */
   .kui-scope {
     display: contents;
     color: var(--foreground);
   }
-  /* 본문 건너뛰기 링크(결정 174 D4)도 포커스 전에는 같은 감춤.
-     .kui-sr-block — 블록(표 · 목록)을 싸는 감춤: 아래 공백 의사 요소가 없다. 블록 앞뒤의 공백만 든 줄을 NVDA가 「빈줄」로 읽었다
+  /* 본문 건너뛰기 링크(결정 174 D4)도 포커스 전에는 같은 숨김.
+     .kui-sr-block — 블록(표 · 목록)을 싸는 숨김: 아래 공백 의사 요소가 없다. 블록 앞뒤의 공백만 든 줄을 NVDA가 「빈줄」로 읽었다
      (결정 183 N2 — 스팀덱 NVDA 2026.3.2 빈줄 탐침 4번 · 원인 가르기 chart-bars 16 · chart-area-donut 6이 의사 요소를 끄면 0 · tests/sr-blanks.mjs) */
   .kui-sr-only,
   .kui-sr-block,
@@ -73,7 +73,7 @@
   }
   /* 낭독 경계(결정 174 A) — NVDA + Chromium은 시각적으로 숨긴 텍스트와 옆 글 사이 공백(시각적으로 숨긴 텍스트 안 앞 공백 · 밖 공백 마디 모두)을 버려 「수정처리 중」 · 「은행필수」로
      붙여 읽는다. 앞뒤에 줄바꿈 없는 공백을 둔다(Drupal #3591112 · #3592976 — 스팀덱 NVDA 2026.3.2 탐침 tests/sr/gap-probe 2 · 6번).
-     내용 없는 감춘 요소(SrGap)는 이 공백만으로 블록 · flex · grid 칸 사이와 서버 그림 글 마디 사이를 띄운다(탐침 25 · 26번) */
+     내용 없는 숨긴 요소(SrGap)는 이 공백만으로 블록 · flex · grid 셀 사이와 서버 그림 글 마디 사이를 띄운다(탐침 25 · 26번) */
   .kui-sr-only::before,
   .kui-sr-only::after {
     content: "\00a0";

@@ -1,4 +1,4 @@
-// 16 QuantityField — 명세 16의 테스트 줄과 유즈케이스 UC-16. 단위의 기준은 최소값(대런), 가까운 쪽(같으면 위)
+// 16 QuantityField — 명세 16의 테스트와 유즈케이스 UC-16. 단위의 기준은 최소값(대런), 가까운 쪽(같으면 위)
 import { DENSITIES, THEMES, beforeHydration, control } from "../input-tools.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -355,7 +355,7 @@ export default {
       ),
     "UC-16-10 저장 중 + 다섯 번 — 되돌아가지 않음 · 모양 그대로 · 거절 글":
       async (t) => {
-        // 데모의 저장 흉내 0.5초(setTimeout) — 쥔 시계로. 다섯 번 누름이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 누름이 벌어져 저장 밖으로 나간다
+        // 데모의 저장 흉내 0.5초(setTimeout) — 쥔 시계로. 다섯 번 클릭이 저장 안에 드는지를 실제 시간에 맡기면 부하에서 클릭이 벌어져 저장 밖으로 나간다
         await t.openHeld({ theme: "web" })
         const el = control(t, "save")
         const bg = await t.css(

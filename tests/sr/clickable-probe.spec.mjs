@@ -1,8 +1,8 @@
-// 「클릭 가능」 탐침(스크린 리더 고칠 것 E) — 모든 쪽 맨 끝에 내용 없이 읽히는 「클릭 가능」 한 줄이 어느 요소에서 오는지 요소를 하나씩 꺼 가른다.
-// 쪽: /frame-demo/plain-frame(걸음 넷짜리 짧은 앱 쪽 — 끝줄이 「클릭 가능」 · 2026-12-11 스팀덱) — 본문 뒤에 있는 것은
+// 「클릭 가능」 탐침(스크린 리더 고칠 것 E) — 모든 페이지 맨 끝에 내용 없이 읽히는 「클릭 가능」 한 줄이 어느 요소에서 오는지 요소를 하나씩 꺼 가른다.
+// 페이지: /frame-demo/plain-frame(걸음 넷짜리 짧은 앱 페이지 — 끝줄이 「클릭 가능」 · 2026-12-11 스팀덱) — 본문 뒤에 있는 것은
 //   경로 알림(route-announcer) · 이동 알림(nav-progress-status) · Next의 알림(next-route-announcer) 셋이고 셋 다 비어 있다.
 //   클릭 리스너는 문서(React)에만 달려 있다(맥 Chromium으로 확인)
-// 순수 HTML 넷: 문서에 클릭 리스너를 단 것 · 빈 알림 자리(앞뒤 공백 의사 요소)를 둔 것 · 둘 다 · 아무것도 없는 것
+// 순수 HTML 넷: 문서에 클릭 리스너를 단 것 · 빈 라이브 리전(앞뒤 공백 의사 요소)를 둔 것 · 둘 다 · 아무것도 없는 것
 // 그 줄에서 NVDA가 지금 무엇 위에 있는지(reportCurrentObject)도 묻는다
 // 돌리기: `pnpm sr:record clickable-probe.spec` → .sr-out/<스크린 리더>-probe/clickable/<이름>--<n>.json · CLICK_REPEAT=n
 import { mkdirSync, writeFileSync } from "node:fs"
@@ -22,7 +22,7 @@ const hide = (sel) => [
   },
   sel,
 ]
-// [이름, [쪽 안에서 할 일, 인자]] — 스크린 리더가 들어간 뒤
+// [이름, [페이지 안에서 할 일, 인자]] — 스크린 리더가 들어간 뒤
 const APP = [
   ["앱-그대로", null],
   ["앱-경로알림끔", hide('[data-slot="route-announcer"]')],

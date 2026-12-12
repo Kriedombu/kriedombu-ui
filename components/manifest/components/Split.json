@@ -4,8 +4,8 @@
   "path": "dist/layout/Grid.d.ts",
   "import": "import { Split } from \"kriedombu-ui\"",
   "summary": "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
-  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
-  "description": "본문과 사이드 영역 · 반반 · 왼쪽 필터 칸 — 칸마다 따로 세로로 쌓이고, 사이드 영역 안의 요약 판이 따라올 자리를 가진다",
+  "avoid": "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 열은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 숨기지 않음 — 마지막 행 빈칸은 두고, 행을 맞추려면 카드 개수(데이터)로",
+  "description": "본문과 사이드 영역 · 반반 · 왼쪽 필터 영역 — 영역마다 따로 세로로 쌓이고, 사이드 영역 안의 요약 패널이 sticky로 붙을 공간을 가진다",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
@@ -43,7 +43,7 @@
       "defaultValue": {
         "value": "\"aside\""
       },
-      "description": "aside 본문 + 사이드 영역 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 너비의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)"
+      "description": "aside 본문 + 사이드 영역 320 · 256(주 + 보조 — 2 : 1 영역도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 영역(영역이 숨는 너비의 드로어 버튼은 FilterToggle 안 — 영역과 같은 기준)"
     },
     "asideAt": {
       "required": false,

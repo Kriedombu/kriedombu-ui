@@ -29,7 +29,7 @@ function useLeft(start: boolean) {
   return left === null ? "--" : String(left).padStart(2, "0")
 }
 
-/** 홍보 판 데모 자료 — 표지 글 · 액션 둘 · 그림(결정 161 G6) */
+/** 홍보 패널 데모 데이터 — eyebrow · 액션 둘 · 그림 */
 const SLIDES: {
   eyebrow: string
   title: string
@@ -139,8 +139,8 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="actions"
-        title="홍보 판 — 표지 글 · 액션 둘 · 하나(바탕 옅은 판)"
-        note="액션이 있으면 바탕은 옅은 판입니다 — 주 버튼이 강조색이라 강조색 바탕에 묻히기 때문입니다"
+        title="홍보 패널 — eyebrow · 액션 둘 · 하나(바탕 옅은 패널)"
+        note="액션이 있으면 바탕은 옅은 패널입니다 — 주 버튼이 강조색이라 강조색 바탕에 묻히기 때문입니다"
       >
         <Stack gap="section">
           <Banner
@@ -169,7 +169,7 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="media"
-        title="그림 끝 칸 — 넓으면 글 3 : 그림 2 · 판 640 아래 장식은 숨김 · 뜻 있으면 위로"
+        title="그림 끝 영역 — 넓으면 글 3 : 그림 2 · 패널 640 아래 장식은 숨김 · 뜻 있으면 위로"
       >
         <Stack gap="section">
           <Banner
@@ -193,7 +193,7 @@ export default function BannerDemo() {
             <Banner
               data-testid="media-deco"
               title="연말 단가표가 나왔습니다"
-              description="장식 그림 — 판 640에서 숨습니다."
+              description="장식 그림 — 패널 640에서 숨습니다."
               media={{ alt: "", seed: "banner-2", cover: SLIDES[1].cover }}
             />
           </div>
@@ -201,7 +201,7 @@ export default function BannerDemo() {
             <Banner
               data-testid="media-meant"
               title="첫 주문 배송비 무료"
-              description="뜻 있는 그림 — 판 640에서 글 위로 쌓입니다."
+              description="뜻 있는 그림 — 패널 640에서 글 위로 쌓입니다."
               actions={[SLIDES[2].actions[0]]}
               media={{
                 alt: "첫 주문 무료 배송 안내 그림",
@@ -247,8 +247,8 @@ export default function BannerDemo() {
       </Section>
       <Section
         id="profile"
-        title="사이드 영역 회원 판(D-L3) — 새 컴포넌트가 아니라 지금 컴포넌트 컴포지션"
-        note="AsidePanel 안 판 셋 — 머리(Person + 보조 버튼) · 내 현황(DetailList) · 종료 임박(LinkCard 가로 꼴 · 그림 96 안쪽). 판 안에 카드를 넣지 않습니다(렌더 검사 「서피스 안 서피스」)"
+        title="사이드 영역 회원 패널(D-L3) — 새 컴포넌트가 아니라 지금 컴포넌트 컴포지션"
+        note="AsidePanel 안 패널 셋 — 헤더(Person + 보조 버튼) · 내 현황(DetailList) · 종료 임박(LinkCard 가로 variant · 그림 96 안쪽). 패널 안에 카드를 넣지 않습니다(렌더 검사 「서피스 안 서피스」)"
       >
         <div style={{ width: "min(320px, 100%)" }}>
           <AsidePanel data-testid="profile" aria-label="회원 현황">

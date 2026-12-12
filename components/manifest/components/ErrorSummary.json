@@ -3,8 +3,8 @@
   "name": "ErrorSummary",
   "path": "dist/notice/ErrorSummary.d.ts",
   "import": "import { ErrorSummary } from \"kriedombu-ui\"",
-  "summary": "제출했는데 틀린 칸이 여럿일 때 맨 위에 모아 보이고 그 칸으로 보낼 때",
-  "avoid": "칸 한둘은 첫 오류 칸에 포커스(focusFirstError) · 서버 거절은 Alert",
+  "summary": "제출했는데 틀린 필드가 여럿일 때 맨 위에 모아 보이고 그 필드로 보낼 때",
+  "avoid": "필드 한둘은 첫 오류 필드에 포커스(focusFirstError) · 서버 거절은 Alert",
   "description": "",
   "jsDocTags": {},
   "layer": "유기체",
@@ -31,7 +31,7 @@
       "tsType": {
         "name": "readonly ErrorSummaryItem[]"
       },
-      "description": "틀린 칸 목록 — 이름과 칸 id"
+      "description": "틀린 필드 목록 — 이름과 필드 id"
     },
     "title": {
       "required": false,
@@ -51,7 +51,7 @@
       "tsType": {
         "name": "(key: string) => void"
       },
-      "description": "줄을 누를 때(기본은 그 칸으로)"
+      "description": "항목을 클릭할 때(기본은 그 필드로)"
     }
   },
   "passthrough": [

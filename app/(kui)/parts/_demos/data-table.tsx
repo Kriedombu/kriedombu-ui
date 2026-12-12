@@ -1,4 +1,4 @@
-// 39 DataTable · 40 RowMenu — 서버 컴포넌트 데모(칸 내용은 여기서, 줄 · 칸 요소는 컴포넌트의 클라이언트 파일이 만든다 · 명세 0.6)
+// 39 DataTable · 40 RowMenu — 서버 컴포넌트 데모(셀 내용은 여기서, 행 · 셀 요소는 컴포넌트의 클라이언트 파일이 만든다 · 명세 0.6)
 import { Suspense } from "react"
 import { CellLink, DataTable, StatusBadge, type Column } from "kriedombu-ui"
 
@@ -33,7 +33,7 @@ const columns: Column<Order>[] = [
   { id: "day", label: "주문일", isNowrap: true, cell: (o) => o.day },
 ]
 
-/** 스트림을 열어 두는 늦은 조각 — 이 동안 표가 줄을 잃지 않는지(UC-0-13) */
+/** 스트림을 열어 두는 늦은 조각 — 이 동안 표가 행을 잃지 않는지(UC-0-13) */
 async function Slow() {
   await new Promise((r) => setTimeout(r, 1200))
   return <p data-testid="slow">늦게 온 조각을 받았습니다.</p>
@@ -45,7 +45,7 @@ export default function DataTableDemo() {
       <Sections />
       <Section
         id="server"
-        title="서버에서 그린 50줄 — 스트리밍 중에도 줄이 빠지지 않음"
+        title="서버에서 그린 50행 — 스트리밍 중에도 행이 빠지지 않음"
       >
         <DataTable
           data-testid="server"
@@ -63,7 +63,7 @@ export default function DataTableDemo() {
       </Section>
       <Section
         id="cell-link"
-        title="이름 칸 링크 — replace(같은 화면 안 조건) · 기본(기록을 더함)"
+        title="이름 셀 링크 — replace(같은 화면 안 조건) · 기본(기록을 더함)"
       >
         <p className="demo-row">
           <CellLink

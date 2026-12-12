@@ -1,39 +1,39 @@
 // 레이아웃 게이트 — "반응형 = 너비마다 레이아웃이 바뀐다"를 수치로 막는다. 대상은 이 레포의 데모 앱(scripts/lib/paths.mjs):
-//   목차 첫 화면(/) · 샘플 화면 레지스트리(registry.ts)의 화면 · 템플릿 · 컴포넌트 목록의 컴포넌트 쪽(/parts/<slug>)
+//   목차 첫 화면(/) · 샘플 화면 레지스트리(registry.ts)의 화면 · 템플릿 · 컴포넌트 목록의 컴포넌트 페이지(/parts/<slug>)
 //   템플릿은 셋이다 — 웹 셸(data-demo="web": 80 StickyHeader + NavLinks · NavDrawer + 82) · 어드민 셸(data-demo="admin": 81 SideNav + 상단 바) ·
-//   셸 밖(data-demo="bare": 로그인 · 안내 한 장). 컴포넌트 쪽은 셸이 없다(데모 칸만). 셸에 걸리는 줄은 그 셸이 있는 쪽에서만 잰다
+//   셸 밖(data-demo="bare": 로그인 · 안내 한 페이지). 컴포넌트 페이지는 셸이 없다(데모 영역만). 셸에 걸리는 항목은 그 셸이 있는 페이지에서만 검사한다
 //   1. 모든 너비에서 가로 넘침이 없다 (WCAG 2.2 SC 1.4.10 Reflow — 최소 요건)
 //   2. 1280px에서 본문이 넓게 쓰인다 — main이 960 이상이고, 샘플 화면 · 템플릿의 본문 Container(93)는 제 크기(data-size: page 1200 · wide 880 ·
-//      text 688 · form 448 · full)만큼 실제로 넓다(데스크톱에서 모바일 한 줄 레이아웃이면 실패)
-//   3. 이동이 너비에 맞게 바뀐다 — 셸 칸 너비가 data-wide-from(768 · 1024) 이상이면 가로 메뉴(nav-links) · 사이드바(side-nav)가 보이고 메뉴 버튼이 없다.
+//      text 688 · form 448 · full)만큼 실제로 넓다(데스크톱에서 모바일 1열 레이아웃이면 실패)
+//   3. 이동이 너비에 맞게 바뀐다 — 셸 컨테이너 너비가 data-wide-from(768 · 1024) 이상이면 가로 메뉴(nav-links) · 사이드바(side-nav)가 보이고 메뉴 버튼이 없다.
 //      아래면 거꾸로. 가로 메뉴 · 사이드바의 지금 있는 곳(aria-current="page")은 하나 이하
 //   4. 좁은 너비의 드로어 메뉴(웹 NavDrawer · 어드민 SideNav.Trigger) — 링크마다: 누르면 드로어가 닫히고, 도착 화면에서 다시 열면 그 링크만 aria-current="page"
 //      (가로 메뉴 · 사이드바도 그 링크만) — backlog 10 · B2 · 45
-//   5. 불러올 때 브라우저 오류(pageerror)가 없다 — 화면이 죽으면 Next 오류 화면을 재고 다른 검사가 통과해 버린다
-//   6. 응답이 200대다 — 경로가 없으면 404 화면을 재고 넘침 · 너비 검사가 통과해 버린다(레지스트리의 틀린 주소를 여기서 막는다)
-//   7. 필터 드로어(36 FilterDrawer가 있는 화면 — 화면1) — 360은 버튼이 보이고 누르면 「필터」 창이 하나 열린다, 1280은 버튼이 감춰지고(왼쪽 패널 필터)
-//      「필터」 창이 열리지 않는다(너비마다 다른 드로어를 두고 감춘 쪽까지 열던 결함 · backlog 49). 보일러플레이트의 ?state=filters 스위치는 이 레포에 없어 버튼으로 연다
+//   5. 불러올 때 브라우저 오류(pageerror)가 없다 — 화면이 죽으면 Next 오류 화면을 검사하고 다른 검사가 통과해 버린다
+//   6. 응답이 200대다 — 경로가 없으면 404 화면을 검사하고 넘침 · 너비 검사가 통과해 버린다(레지스트리의 틀린 주소를 여기서 막는다)
+//   7. 필터 드로어(36 FilterDrawer가 있는 화면 — 화면1) — 360은 버튼이 보이고 누르면 「필터」 다이얼로그가 하나 열린다, 1280은 버튼이 숨겨지고(왼쪽 패널 필터)
+//      「필터」 다이얼로그가 열리지 않는다(너비마다 다른 드로어를 두고 숨긴 쪽까지 열던 결함 · backlog 49). 보일러플레이트의 ?state=filters 스위치는 이 레포에 없어 버튼으로 연다
 //   8. 고정 헤더(웹 80 [data-slot=site-header] · 어드민 상단 바 [data-slot=top-bar] · backlog 36 · 납품 조건 4-7) —
-//      ① 360 · 1280에서 스크롤 뒤 헤더가 화면 위(top 0)에 남는다(짧아 스크롤이 안 되는 화면은 건너뛰고, 너비마다 잰 곳이 하나는 있어야).
+//      ① 360 · 1280에서 스크롤 뒤 헤더가 화면 위(top 0)에 남는다(짧아 스크롤이 안 되는 화면은 건너뛰고, 너비마다 검사한 곳이 하나는 있어야).
 //         웹 헤더는 높이가 줄고 양옆 — 360은 얇아진 헤더 안쪽 여백 8px, 1280은 내용이 옆으로 움직이지 않는다(05 60·70-10).
 //         어드민 상단 바는 높이가 그대로다(05 60·70-4 — 헤더와 같은 식의 고정 높이)
 //      ② Tab으로 앞으로 · Shift+Tab으로 뒤로 돌며 포커스 요소가 헤더 밑에 통째로 숨지 않는다(WCAG 2.2 SC 2.4.11)
 //      ③ 200% 확대(640 × 450 CSS px)에서 내린 뒤 헤더가 화면 높이의 20% 이하 — 정한 값
-//      ④ 동작 줄이기면 헤더 · 안쪽 칸에 전환이 없다
+//      ④ 동작 줄이기면 헤더 · 안쪽 컨테이너에 전환이 없다
 //      ② · ③ · ④는 템플릿마다(웹 · 어드민) 레지스트리 앞의 두 화면에서
-//   9. 맨 위로 떠 있는 버튼(10 BackToTop [data-slot=back-to-top] — 샘플 화면은 쓰지 않아 컴포넌트 쪽 /parts/back-to-top에서 잰다 · backlog 37) —
+//   9. 맨 위로 떠 있는 버튼(10 BackToTop [data-slot=back-to-top] — 샘플 화면은 쓰지 않아 컴포넌트 페이지 /parts/back-to-top에서 검사한다 · backlog 37) —
 //      ① 360 · 1280 맨 위에서는 없고, 한 화면 넘게 내리면 보인다 ② 24 × 24 이상(SC 2.5.8) · 접근 가능한 이름이 한국어 ③ 맨 아래에서 다른 누르는 요소를
-//      가리지 않고, 중간에서 떠 있는 누르는 요소를 가리지 않는다 ④ Tab으로 닿고 Enter면 맨 위 + 포커스가 <main> ⑤ 알림(토스트)이 떠도 상자가
-//      겹치지 않는다(쪽의 「알림」 버튼) ⑥ 드로어 · 확인 창이 열리면 겹치지 않는다(같은 쪽에 메뉴 드로어 버튼이 있을 때 — 없으면 「대상 없음」을 찍는다)
-//      ⑦ 아래 고정 액션 막대([data-float-avoid])가 생겨도 겹치지 않는다(테스트가 막대를 넣는다)
-//  10. 아래 고정 막대가 쓸 수 있는 화면 높이를 줄인다(결정 161 G14 · WCAG C43 · 2.4.11) — 아래 막대 사례(주소에 bottom= — scripts/paths/frames.json:
-//      FocusPage · 오류 쪽 · 목록 옆 상세 800+ 옆 StickyBar · 앱 막대 + 저장 막대) 360 · 1280에서
+//      가리지 않고, 중간에서 떠 있는 누르는 요소를 가리지 않는다 ④ Tab으로 닿고 Enter면 맨 위 + 포커스가 <main> ⑤ 토스트가 떠도 상자가
+//      겹치지 않는다(페이지의 「알림」 버튼) ⑥ 드로어 · 확인 다이얼로그가 열리면 겹치지 않는다(같은 페이지에 메뉴 드로어 버튼이 있을 때 — 없으면 「대상 없음」을 찍는다)
+//      ⑦ 하단 고정 액션 바([data-float-avoid])가 생겨도 겹치지 않는다(테스트가 바를 넣는다)
+//  10. 하단 고정 바가 쓸 수 있는 화면 높이를 줄인다(결정 161 G14 · WCAG C43 · 2.4.11) — 하단 바 사례(주소에 bottom= — scripts/paths/frames.json:
+//      FocusPage · 오류 페이지 · 목록 옆 상세 800+ 옆 StickyBar · 앱 바 + 저장 바) 360 · 1280에서
 //      ① `--kui-screen-h`를 잠깐 늘려 상자 높이가 따라 변하는 요소(화면 높이에 묶인 최소 높이 · 높이)만 고르고, 그 아래 끝(문서 맨 위에서) +
-//         아래 막대 자리(화면 아래 고정 · 너비 절반 넘는 막대 가운데 가장 높은 윗변까지)가 화면 높이를 넘으면 실패 — 짧은 쪽 헛 스크롤 · 칸 아래 끝 가림
-//      ② 막대끼리 겹치지 않는다(쌓아 올림 — G14-2) ③ `--kui-bottom-h` = 막대 자리(쉬는 높이 합 · 띄움 포함)
-//      ④ 따라 변하는 요소 · 막대가 하나는 있어야(주소마다 — 아니면 「잰 것 없음」 실패)
+//         하단 바 영역(화면 아래 고정 · 너비 절반 넘는 바 가운데 가장 높은 윗변까지)가 화면 높이를 넘으면 실패 — 짧은 페이지 헛 스크롤 · 칸 아래 끝 가림
+//      ② 바끼리 겹치지 않는다(스택 — G14-2) ③ `--kui-bottom-h` = 바 영역(쉬는 높이 합 · 띄움 포함)
+//      ④ 따라 변하는 요소 · 바가 하나는 있어야(주소마다 — 아니면 「잰 것 없음」 실패)
 // 환경: LAYOUT_PATHS(쉼표 — 그것만 · 8-②③④는 그 가운데 템플릿이 있는 앞 둘) · SCREENS · PARTS(레지스트리를 좁힘 · back-to-top이 빠지면 9는 「대상 없음」) ·
-//       LAYOUT_PART=k/n(경로를 n몫으로 나눈 k번째 — 모든 몫이 0이어야 통과)
+//       LAYOUT_PART=k/n(경로를 n샤드로 나눈 k번째 — 모든 샤드가 0이어야 통과)
 // 사용: pnpm build 뒤 `pnpm check:layout` (next start를 빈 포트에 스스로 띄우고 끈다 — scripts/lib/server.mjs)
 import { chromium } from "playwright"
 
@@ -59,7 +59,7 @@ const NAV_WIDE = "[data-slot=nav-links], [data-slot=side-nav]"
 const NAV_NARROW = "[data-slot=nav-drawer], [data-slot=side-nav-trigger]"
 const ZOOM_MAX_RATIO = 0.2 // 200% 확대에서 내린 뒤 헤더 높이 / 화면 높이 상한(8-③)
 // 시간 제한 단위 = 경로 × 너비 한 장(1-3 · 5 · 6 · 8-① · 9-①-③) 또는 검사 하나(4 드로어 메뉴 · 7 필터 드로어 너비 하나 · 8-② · 8-③④ · 9-④-⑦ 하나).
-//   상한 = 120초 — 2026-12-01 잰 가장 긴 단위 2.4초(/screens/products 드로어 메뉴 — 링크 4)의 50배. 어드민 사이드바처럼 링크가 많은 드로어(링크마다 누름 · 옮김 10초 · 닫힘 3초까지)를 덮게 · LINE_TIMEOUT_MS로 덮음
+//   상한 = 120초 — 2026-12-01 측정한 가장 긴 단위 2.4초(/screens/products 드로어 메뉴 — 링크 4)의 50배. 어드민 사이드바처럼 링크가 많은 드로어(링크마다 클릭 · 옮김 10초 · 닫힘 3초까지)를 덮게 · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(120_000)
 /** 단위 하나(scripts/lib/line-timeout.mjs) — 멈추면 그 단위 이름으로 실패 한 줄 */
 const unit = (name, fn) =>
@@ -67,12 +67,12 @@ const unit = (name, fn) =>
 
 const failures = []
 const notes = []
-const seenMenus = new Set() // 잰 드로어 메뉴(링크 묶음)
+const seenMenus = new Set() // 검사한 드로어 메뉴(링크 그룹)
 const frameOf = new Map() // 경로 → web · admin · bare · parts
 const server = await startServer("LAYOUT_PORT")
 const BASE = server.base
 
-/** 맥락 하나에 쪽 하나 — 맥락은 단위(own)에 맡겨 단위가 끝나든 넘든 닫힌다 */
+/** 맥락 하나에 페이지 하나 — 맥락은 단위(own)에 맡겨 단위가 끝나든 넘든 닫힌다 */
 async function newPage(own, browser, viewport, extra = {}) {
   const ctx = own(
     await browser.newContext({ viewport, locale: "ko-KR", ...extra })
@@ -95,9 +95,9 @@ const menuTrigger = (page) =>
     .filter({ visible: true })
     .first()
 
-// 4. 드로어 메뉴 — 같은 메뉴(링크 묶음)는 한 번만 잰다. 링크마다(바깥 주소 · #해시 링크는 건너뛴다) 지금 페이지가 아닌 첫 링크부터 한 바퀴 돌아
+// 4. 드로어 메뉴 — 같은 메뉴(링크 그룹)는 한 번만 검사한다. 링크마다(바깥 주소 · #해시 링크는 건너뛴다) 지금 페이지가 아닌 첫 링크부터 한 바퀴 돌아
 //    늘 다른 화면으로 옮겨 간다. 도착 화면에서는 드로어 메뉴와 가로 메뉴 · 사이드바(좁은 너비에서는 감춰졌지만 문서에 있다) 모두 그 링크만 aria-current
-//    페이지를 새로 불러오면(없는 페이지 404 · Next 이동이 아닌 링크) 드로어가 저절로 사라져 닫힘을 잴 수 없다 — 그것도 실패로 적는다
+//    페이지를 새로 불러오면(없는 페이지 404 · Next 이동이 아닌 링크) 드로어가 저절로 사라져 닫힘을 검사할 수 없다 — 그것도 실패로 적는다
 async function checkMenuDrawer(own, browser, path, seen) {
   const at = `${path} @ 360px 드로어 메뉴`
   const page = await newPage(own, browser, { width: 360, height: 900 })
@@ -106,8 +106,8 @@ async function checkMenuDrawer(own, browser, path, seen) {
     const trigger = menuTrigger(page)
     if (!(await trigger.count())) return // 셸이 없거나 버튼이 없으면 3번 검사가 이미 적는다
     const menu = page.getByRole("dialog").first()
-    // 접힌 묶음(사이드바의 하위 메뉴 — 81 Disclosure)을 모두 펼쳐 링크를 다 보이게 한다
-    //   메뉴 버튼(aria-haspopup — 드로어 안 계정 메뉴 · 결정 161 G1)은 펼침 묶음이 아니다: 누르면 팝오버가 드로어를 덮어 링크를 누를 수 없다
+    // 접힌 그룹(사이드바의 하위 메뉴 — 81 Disclosure)을 모두 펼쳐 링크를 다 보이게 한다
+    //   메뉴 버튼(aria-haspopup — 드로어 안 계정 메뉴 · 결정 161 G1)은 펼침 그룹이 아니다: 누르면 팝오버가 드로어를 덮어 링크를 누를 수 없다
     const expand = async () => {
       for (let i = 0; i < 10; i++) {
         const closed = menu
@@ -205,7 +205,7 @@ async function checkMenuDrawer(own, browser, path, seen) {
         return
       }
       await page.waitForTimeout(200)
-      // 셸 밖 화면(로그인 · 안내 한 장)으로 옮겼으면 메뉴가 없다 — 처음 화면으로 돌아가 다음 링크를 잰다
+      // 셸 밖 화면(로그인 · 안내 한 페이지)으로 옮겼으면 메뉴가 없다 — 처음 화면으로 돌아가 다음 링크를 검사한다
       if (!(await menuTrigger(page).count())) {
         await openReady(page, BASE + path)
         await open()
@@ -232,13 +232,13 @@ async function checkMenuDrawer(own, browser, path, seen) {
   }
 }
 
-// 8-① 고정 헤더 — 지금 페이지를 내려 헤더의 자리 · 높이를 잰다. 짧은 화면(더 내릴 곳이 200px 미만)은 null(건너뜀). 내린 채로 둔다
+// 8-① 고정 헤더 — 지금 페이지를 내려 헤더의 위치 · 높이를 측정한다. 짧은 화면(더 내릴 곳이 200px 미만)은 null(건너뜀). 내린 채로 둔다
 async function measureStickyHeader(page) {
   return page.evaluate(async (sel) => {
     const header = document.querySelector(sel)
     if (!header) return { missing: true }
     const before = header.getBoundingClientRect().height
-    // 양옆 — 웹 헤더의 안쪽 칸(.kui-site-header-in)의 여백 · 첫 링크(로고)의 왼쪽 끝
+    // 양옆 — 웹 헤더의 안쪽 컨테이너(.kui-site-header-in)의 여백 · 첫 링크(로고)의 왼쪽 끝
     const frame = header.querySelector(":scope > .kui-site-header-in")
     const side = () =>
       frame && {
@@ -250,7 +250,7 @@ async function measureStickyHeader(page) {
     const room = document.documentElement.scrollHeight - window.innerHeight
     if (room < 200) return null
     window.scrollTo(0, Math.min(400, room))
-    await new Promise((r) => setTimeout(r, 400)) // 얇아지는 전환(200ms)이 끝난 자리
+    await new Promise((r) => setTimeout(r, 400)) // 얇아지는 전환(200ms)이 끝난 시점
     const box = header.getBoundingClientRect()
     return {
       shrinks: header.matches("[data-slot=site-header]"),
@@ -264,7 +264,7 @@ async function measureStickyHeader(page) {
 }
 const stickyMeasured = { 360: 0, 1280: 0 }
 
-// 8-② 포커스가 헤더 밑에 숨지 않는다 — Tab STEPS번 · Shift+Tab STEPS번. 헤더 안 · 떠 있는(fixed) 요소 · 대화 상자 안은 재지 않는다
+// 8-② 포커스가 헤더 밑에 숨지 않는다 — Tab STEPS번 · Shift+Tab STEPS번. 헤더 안 · 떠 있는(fixed) 요소 · 대화 상자 안은 검사하지 않는다
 const FOCUS_STEPS = 40
 let focusChecked = 0
 async function checkFocusObscured(own, browser, path, width) {
@@ -326,7 +326,7 @@ async function checkFocusObscured(own, browser, path, width) {
 }
 
 // 8-③ 200% 확대 — 640 × 450 CSS px. 내린 뒤 헤더가 위에 남고 화면 높이의 ZOOM_MAX_RATIO 이하
-// 8-④ 동작 줄이기 — 헤더와 그 안쪽 칸에 걸린 전환 시간이 0
+// 8-④ 동작 줄이기 — 헤더와 그 안쪽 컨테이너에 걸린 전환 시간이 0
 let zoomChecked = 0
 async function checkZoomAndMotion(own, browser, path) {
   const at = `${path} @ 200%(640 × 450)`
@@ -443,7 +443,7 @@ const scrollTo = (page, where) =>
     return { room, inner: window.innerHeight }
   }, where)
 
-// 9-① · ② · ③ — 지금 페이지(맨 위)에서. 버튼이 문서에 한 번도 나오지 않는 쪽(맨 위로 버튼을 두지 않은 쪽)은 null
+// 9-① · ② · ③ — 지금 페이지(맨 위)에서. 버튼이 문서에 한 번도 나오지 않는 페이지(맨 위로 버튼을 두지 않은 페이지)은 null
 async function checkBackToTop(page, at, width, path) {
   await page.addScriptTag({ content: FAB_HELPER })
   const atTop = await page.evaluate(() => window.__fab.visible())
@@ -566,7 +566,7 @@ async function checkBackToTopKeys(own, browser, path, width) {
   }
 }
 
-// 9-⑤ 알림 — 맨 아래에서 알림 버튼(화면 밖이어도 누름 — 스크롤하지 않게 element.click())를 누르고, 알림과 버튼의 상자가 겹치지 않는다
+// 9-⑤ 토스트 — 맨 아래에서 알림 버튼(화면 밖이어도 클릭 — 스크롤하지 않게 element.click())를 누르고, 토스트와 버튼의 상자가 겹치지 않는다
 async function checkBackToTopToast(own, browser, path, width) {
   const at = `${path} @ ${width}px 맨 위로 · 알림`
   const page = await newPage(own, browser, {
@@ -596,7 +596,7 @@ async function checkBackToTopToast(own, browser, path, width) {
       return
     }
     await page.locator(TOAST).first().waitFor({ timeout: WAIT_MS })
-    await settle(page, 900) // 알림이 들어오는 모션 + 버튼이 비키는 재기(450ms)
+    await settle(page, 900) // 토스트가 들어오는 모션 + 버튼이 비키는 재기(450ms)
     const r = await page.evaluate(
       (t) => ({
         shown: window.__fab.visible(),
@@ -617,7 +617,7 @@ async function checkBackToTopToast(own, browser, path, width) {
   }
 }
 
-// 9-⑦ 아래 고정 액션 막대 — 맨 아래에서 너비 전체 · 높이 72px 막대([data-float-avoid] · 오른쪽 끝에 버튼)를 문서에 넣고, 버튼이 그 위로 비켜 겹치지 않는지
+// 9-⑦ 하단 고정 액션 바 — 맨 아래에서 너비 전체 · 높이 72px 바([data-float-avoid] · 오른쪽 끝에 버튼)를 문서에 넣고, 버튼이 그 위로 비켜 겹치지 않는지
 async function checkBackToTopBar(own, browser, path, width) {
   const at = `${path} @ ${width}px 맨 위로 · 아래 고정 막대`
   const page = await newPage(own, browser, {
@@ -665,7 +665,7 @@ async function checkBackToTopBar(own, browser, path, width) {
   }
 }
 
-// 9-⑥ 드로어 · 확인 창 — 맨 아래에서 360 메뉴 드로어를 열면 버튼 상자가 열린 창과 겹치지 않는다(덮개 아래 · 또는 감춤)
+// 9-⑥ 드로어 · 확인 다이얼로그 — 맨 아래에서 360 메뉴 드로어를 열면 버튼 상자가 열린 다이얼로그와 겹치지 않는다(덮개 아래 · 또는 숨김)
 async function checkBackToTopDialog(own, browser, path) {
   const at = `${path} @ 360px 맨 위로 · 드로어`
   const page = await newPage(own, browser, { width: 360, height: 800 })
@@ -704,7 +704,7 @@ async function checkBackToTopDialog(own, browser, path) {
   }
 }
 
-// 7. 필터 드로어 — 360은 버튼이 보이고 누르면 「필터」 창이 하나 열린다 · 1280은 버튼이 감춰지고 열린 「필터」 창이 없다
+// 7. 필터 드로어 — 360은 버튼이 보이고 누르면 「필터」 다이얼로그가 하나 열린다 · 1280은 버튼이 숨겨지고 열린 「필터」 다이얼로그가 없다
 let filterChecks = 0
 async function checkFilterDrawer(own, browser, path, width, height) {
   {
@@ -759,9 +759,9 @@ async function checkFilterDrawer(own, browser, path, width, height) {
   }
 }
 
-// 10. 아래 고정 막대 — 화면 높이에 묶인 요소 + 막대 자리 ≤ 화면(결정 161 G14). 위반 주입: tokens 식에서 `- var(--kui-bottom-h)`를 뺌
+// 10. 하단 고정 바 — 화면 높이에 묶인 요소 + 바 영역 ≤ 화면(결정 161 G14). 위반 주입: tokens 식에서 `- var(--kui-bottom-h)`를 뺌
 const BOTTOM_PATHS = PATHS.filter((p) => /[?&]bottom=/.test(p))
-const bottomSeen = new Map() // 경로 → 따라 변하는 요소를 잰 너비 수
+const bottomSeen = new Map() // 경로 → 따라 변하는 요소를 검사한 너비 수
 async function checkBottomBars(own, browser, path, width) {
   const at = `${path} @ ${width}px 아래 막대 · 화면 높이`
   const page = await newPage(own, browser, { width, height: 800 })
@@ -789,7 +789,7 @@ async function checkBottomBars(own, browser, path, width) {
         .map((e, i) => ({ e, r: before[i], grew: after[i] - before[i].height }))
         .filter((x) => x.grew > BUMP / 2)
         .map((x) => ({ name: name(x.e), bottom: x.r.bottom + window.scrollY }))
-      // 아래 막대 — 화면 아래에 고정 · 너비 절반 넘음 · 화면 아래 절반
+      // 하단 바 — 화면 아래에 고정 · 너비 절반 넘음 · 화면 아래 절반
       const H = window.innerHeight
       const bars = [...document.body.querySelectorAll("*")]
         .filter((e) => getComputedStyle(e).position === "fixed")
@@ -864,7 +864,7 @@ try {
           failures.push(
             `${path}: 응답 ${res?.status() ?? "없음"} — ${(res?.status() ?? 0) >= 500 ? "화면이 죽었다(서버 오류)" : "없는 경로다(샘플 화면 레지스트리 · 컴포넌트 목록의 주소를 확인한다)"}`
           )
-        await page.waitForTimeout(150) // 그린 뒤 첫 재기(ResizeObserver 등)에서 나는 오류까지
+        await page.waitForTimeout(150) // 그린 뒤 첫 측정(ResizeObserver 등)에서 나는 오류까지
         const m = await page.evaluate(
           ({ wideSel, narrowSel }) => {
             const shown = (el) => {
@@ -921,7 +921,7 @@ try {
         const at = `${path} @ ${width}px`
         if (width === WIDTHS[0]) frameOf.set(path, m.frame)
         if (width === WIDTHS[0] && m.filter && SCREEN_PATHS.has(path))
-          filterPaths.push(path) // 샘플 화면만 — 컴포넌트 쪽(36 데모)은 드로어를 너비마다 늘어놓는다
+          filterPaths.push(path) // 샘플 화면만 — 컴포넌트 페이지(36 데모)은 드로어를 너비마다 늘어놓는다
         // 5. 브라우저 오류
         if (errors.length)
           failures.push(
@@ -929,8 +929,8 @@ try {
           )
         // 1. 가로 넘침
         if (m.overflow > 0) failures.push(`${at}: 가로 넘침 ${m.overflow}px`)
-        // 3. 이동 — 셸 칸 너비와 data-wide-from으로 보일 쪽을 정한다
-        // 셸(웹 · 어드민)에 걸리는 줄 — 컴포넌트 쪽(셸 없음)의 데모 막대(80 · 81 데모는 지금 위치를 일부러 고정해 늘어놓는다)는 컴포넌트 테스트가 잰다
+        // 3. 이동 — 셸 컨테이너 너비와 data-wide-from으로 보일 쪽을 정한다
+        // 셸(웹 · 어드민)에 걸리는 항목 — 컴포넌트 페이지(셸 없음)의 데모 바(80 · 81 데모는 지금 위치를 일부러 고정해 늘어놓는다)는 컴포넌트 테스트가 검사한다
         const shellFrame = m.frame === "web" || m.frame === "admin"
         if (shellFrame && m.currentPerNav.some((n) => n > 1))
           failures.push(
@@ -1043,7 +1043,7 @@ try {
         checkFilterDrawer(own, browser, p, width, height)
       )
   // 8-② · ③ · ④ — 템플릿마다(웹 · 어드민) 레지스트리 앞의 두 화면. LAYOUT_PATHS면 그 가운데 템플릿(헤더)이 있는 앞 둘 —
-  //   컴포넌트 쪽(/parts/<slug>)은 셸이 없어 헤더 · 본문 포커스를 잴 것이 없다(D5 권고 10 — 컴포넌트 하나만 좁히면 건너뜀)
+  //   컴포넌트 페이지(/parts/<slug>)는 셸이 없어 헤더 · 본문 포커스를 검사할 것이 없다(D5 권고 10 — 컴포넌트 하나만 좁히면 건너뜀)
   const focusPaths = process.env.LAYOUT_PATHS
     ? PATHS.filter((p) => ["web", "admin"].includes(frameOf.get(p))).slice(0, 2)
     : ["web", "admin"].flatMap((f) =>
@@ -1078,7 +1078,7 @@ try {
       checkBackToTopDialog(own, browser, path)
     )
   }
-  // 10. 아래 고정 막대 — 사례마다 360 · 1280
+  // 10. 하단 고정 바 — 사례마다 360 · 1280
   for (const path of BOTTOM_PATHS)
     for (const width of [360, 1280])
       await unit(`${path} @ ${width}px 아래 막대 · 화면 높이`, (own) =>
@@ -1089,9 +1089,9 @@ try {
       failures.push(
         `${path}: 화면 높이에 묶인 요소를 한 너비에서도 찾지 못했다 — 아래 막대 사례가 재는 것이 없다`
       )
-  // 몫으로 나눠 돌면 그 몫에 그 대상이 없을 수 있다 — 몫이 없을 때만 「하나는 재야」를 본다
+  // 샤드로 나눠 돌면 그 샤드에 그 대상이 없을 수 있다 — 샤드가 없을 때만 「하나는 재야」를 본다
   if (!process.env.LAYOUT_PART && !process.env.LAYOUT_PATHS) {
-    // PARTS로 좁혀 맨 위로 버튼 쪽이 빠졌으면 잴 대상이 없다 — 「대상 없음」을 찍고 넘긴다(D5 권고 10)
+    // PARTS로 좁혀 맨 위로 버튼 페이지가 빠졌으면 검사할 대상이 없다 — 「대상 없음」을 찍고 넘긴다(D5 권고 10)
     if (
       process.env.PARTS &&
       !PATHS.some((p) => p.startsWith("/parts/back-to-top"))

@@ -2,9 +2,9 @@
 
 // 36 필터 드로어(FilterDrawer) — 버튼(걸린 수 70) + 드로어 58(오른쪽 기본 · 왼쪽) 또는 bottom sheet 59. 안의 조건은 바꾸는 즉시 적용(앱)
 // 아래 버튼 둘: 「초기화」(테두리) · 닫고 결과로(primary 버튼 — 「24개 보기」는 앱의 글)(05 10-22 · 26 · 29). onReset이 없으면 primary 버튼 하나
-// 초기화하면 그 자리에 「실행 취소」가 다음 조건을 걸거나 화면을 떠날 때까지 남는다(05 10-28 — 초를 세지 않음)
+// 초기화하면 같은 위치에 「실행 취소」가 다음 조건을 걸거나 화면을 떠날 때까지 남는다(05 10-28 — 초를 세지 않음)
 // 원본: 대런 웹 kit/filter-drawer.tsx:19-116 · 데모 데모.jsx:42 · 130(Dr) · 컴포넌트.css:392-396
-// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 칸이 아니라 화면 너비로 놓임을 고른다(M3 bottom sheet ↔ 옆 시트 · 임계값 768 = Radix sm).
+// placement="auto"(결정 162 G23-2 · 3): 시트는 화면을 덮는 겹침이라 영역이 아니라 화면 너비로 놓임을 고른다(M3 bottom sheet ↔ 옆 시트 · 임계값 768 = Radix sm).
 //   서버 · 첫 렌더는 bottom sheet · 열린 채 임계값을 넘으면 닫지 않고 놓임만 바꾼다(열림은 이 컴포넌트가 쥠 — 앱의 isOpen이 있으면 그것)
 import { SlidersHorizontal } from "lucide-react"
 import { useState, useSyncExternalStore, type ReactNode } from "react"
@@ -36,7 +36,7 @@ export type FilterDrawerProps = DomProps & {
   onReset?: () => void
   /** 링크 꼴 초기화 — 조건을 모두 뺀 주소 */
   resetHref?: string
-  /** 초기화한 조건을 복원한다 — 있으면 초기화 뒤 그 자리에 「실행 취소」 */
+  /** 초기화한 조건을 복원한다 — 있으면 초기화 뒤 같은 위치에 「실행 취소」 */
   onUndo?: () => void
   /** 링크 꼴 — 초기화 앞의 주소. 없으면 누를 때의 주소를 기억한다 */
   undoHref?: string
@@ -53,7 +53,7 @@ export type FilterDrawerProps = DomProps & {
 /** auto 놓임의 임계값 — 화면 768부터 오른쪽 드로어 */
 const WIDE = "(min-width: 768px)"
 
-/** 화면이 임계값 위인가 — 서버 · 첫 렌더는 아래(false). on이 아니면 재지 않음 */
+/** 화면이 임계값 위인가 — 서버 · 첫 렌더는 아래(false). on이 아니면 측정하지 않음 */
 function useWideScreen(on: boolean) {
   return useSyncExternalStore(
     (cb) => {

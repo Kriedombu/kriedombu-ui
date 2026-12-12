@@ -1,4 +1,4 @@
-// 119 Quote — 명세 60의 테스트 줄 · UC-119 · 05 60-15
+// 119 Quote — 명세 60의 테스트 · UC-119 · 05 60-15
 import { axe } from "../axe.mjs"
 
 export default {

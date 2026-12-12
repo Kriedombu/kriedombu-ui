@@ -1,6 +1,6 @@
 import type { Part } from "../registry"
 
-const group = "창과 시트"
+const group = "다이얼로그와 시트"
 export const OVERLAY: Part[] = [
   {
     no: "56",

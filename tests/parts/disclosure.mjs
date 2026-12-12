@@ -1,4 +1,4 @@
-// 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 테스트 줄과 유즈케이스
+// 51 Disclosure · DisclosureGroup · LatestFold — 명세 40의 테스트 케이스와 유즈케이스
 import {
   WAIT_MS,
   ease,
@@ -26,8 +26,8 @@ const DIV = '[data-testid="divided"]'
 const divItem = (n) => `${DIV} .kui-faq-item:nth-child(${n}) details`
 /**
  * HeroUI 펼침(line · Disclosure · LatestFold) — 이름이 name인 버튼을 누르고, 펼친 안(aria-controls)에 전환이 생기는 그때(transitionrun)
- * 모션을 at(ms)에 멈춰 높이 · 투명도를 잰다(늦은 기계에서도 같은 자리 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께.
- * 붙은 뒤(t.open)에 누른다 — react-aria useDisclosure는 useIsSSR가 false가 되기 전에 열면 모션 없이 바로 펼친다(처음 그림과 같은 길)
+ * 모션을 at(ms)에 멈춰 높이 · 투명도를 측정한다(늦은 기계에서도 같은 위치 · W2 D2 51). 꺾쇠의 시간 · 곡선도 함께.
+ * 하이드레이션 후(t.open)에 누른다 — react-aria useDisclosure는 useIsSSR가 false가 되기 전에 열면 모션 없이 바로 펼친다(처음 그림과 같은 길)
  */
 const panelAt = async (t, group, name, at = 75) => {
   await t.page.evaluate(
@@ -63,7 +63,7 @@ const panelAt = async (t, group, name, at = 75) => {
     },
     [group, name, at]
   )
-  // 붙은 뒤(t.open — hydratedPage)에 누르면 전환은 늘 시작된다. 오지 않으면 30초를 기다리지 않고 그 자리의 상태를 적어 빨강
+  // 하이드레이션 후(t.open — hydratedPage)에 누르면 전환은 늘 시작된다. 오지 않으면 30초를 기다리지 않고 그 자리의 상태를 적어 실패
   const ok = await t.page
     .waitForFunction(() => window.__fold, null, { timeout: WAIT_MS })
     .then(() => true)
@@ -226,7 +226,7 @@ export default [
       },
       "UC-51-08 card — 자바스크립트 없이 눌러서 열림 · 여럿 함께": noJs(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/disclosure`)
           const s = t.page.locator('[data-testid="faq"] summary')
           await s.nth(0).click()
@@ -497,7 +497,7 @@ export default [
         },
       "W2 D2 51 붙은 뒤 표시(html data-kui-hydrated) — 찍힌 그때 펼친 안이 모두 모션 준비를 마침(react-aria useIsSSR 뒤 hidden=until-found)":
         async (t) => {
-          // 표시가 하이드레이션 그림(useIsSSR 아직 true)에 찍히면 t.open 뒤 누른 펼침이 모션 없이 열린다 — 표시의 자리를 지킨다
+          // 표시가 하이드레이션 그림(useIsSSR 아직 true)에 찍히면 t.open 뒤 누른 펼침이 모션 없이 열린다 — 표시의 위치를 지킨다
           await t.page.addInitScript(() => {
             new MutationObserver((_, o) => {
               if (!document.documentElement?.hasAttribute("data-kui-hydrated"))
@@ -541,7 +541,7 @@ export default [
           t.eq([o.open, o.now.h], [true, o.body], "card 누른 그때 다 펼침")
         }),
       "W2 판정 2-2 divided — 자바스크립트 없이 눌러서 열림": noJs(async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/disclosure`)
         await t.page.locator(`${DIV} summary`).nth(1).click()
         t.eq(
@@ -656,7 +656,7 @@ export default [
       },
       "UC-51-12 자바스크립트가 꺼진 폰 — 펼친 채 모두 보임": Object.assign(
         noJs(async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/disclosure`)
           t.eq(await shown(t, '[data-testid="cb-767-body"]'), true, "767")
           t.eq(await shown(t, '[data-testid="cb-768-body"]'), true, "768")

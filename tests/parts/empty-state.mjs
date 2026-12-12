@@ -1,4 +1,4 @@
-// 67 EmptyState — 명세 50의 테스트 줄 · UC-67
+// 67 EmptyState — 명세 50의 테스트 케이스 · UC-67
 const focusables = (t, s) =>
   t
     .$(s)

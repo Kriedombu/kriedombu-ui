@@ -1,15 +1,15 @@
 // 잔재 검사 — 납품물에 템플릿 · 데모 · 옛 UI의 흔적이 남지 않게 한다 (backlog 6 · B23)
 // 모드는 package.json의 name으로 정한다:
 //   템플릿(이 레포, name이 fullstack-boilerplate-user-web) — 안 쓰는 의존성 · 옛 UI(shadcn · Base UI) 흔적 · 무시 파일 끝 줄바꿈 ·
-//     컴포넌트 안쪽 칸을 바깥에서 덮는 선택자(backlog 28)
-//   사용하는 앱(파생 레포, name을 바꾼 뒤) — 위 넷 + 자리표시 값 · 데모(/kit)을 가리키는 메뉴 · 자리표시 첫 화면 · 데모 데이터 · backlog ·
-//     create-next-app 기본 파비콘 · problem type의 자리 주소(example.com/problems/)가 남았는지 ·
-//     CLAUDE.md를 사용하는 앱 판으로 바꿨는지(「[템플릿 전용]」 표시 · 규칙 7 템플릿 문장이 없고 「## 파생 기록」 표가 있다) ·
+//     컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자(backlog 28)
+//   사용하는 앱(파생 레포, name을 바꾼 뒤) — 위 넷 + 자리 표시자 값 · 데모(/kit)을 가리키는 메뉴 · 자리 표시자 첫 화면 · 데모 데이터 · backlog ·
+//     create-next-app 기본 파비콘 · problem type의 자리 표시자 주소(example.com/problems/)가 남았는지 ·
+//     CLAUDE.md를 사용하는 앱 버전으로 바꿨는지(「[템플릿 전용]」 표시 · 규칙 7 템플릿 문장이 없고 「## 파생 기록」 표가 있다) ·
 //     이월(docs/이월.md에 이월 장부의 「열림」 ID가 모두 — 장부가 없는 기계면 건너뜀 · scripts/lib/ledger.mjs) ·
-//     리서치 산출물(규칙 2 — docs/시안-대장.md: 갤러리 둘 이상 · 원본 링크가 있는 줄 9건 이상 / docs/decisions.md: 사용자 「판정」 줄)
+//     리서치 산출물(규칙 2 — docs/시안-대장.md: 갤러리 둘 이상 · 원본 링크가 있는 행 9건 이상 / docs/decisions.md: 사용자 「판정」 행)
 //   두 모드 모두 — 샘플 화면 레지스트리(app/(sample)/_sample/registry.ts)과 샘플 화면 파일 · 테스트 · 셸(80 · 81 · 82)이 맞는지
 //     (보일러플레이트의 프리셋 레지스트리 검사를 바꿔 남김 — W1-첫일 5절 5) ·
-//     사용하는 앱에 남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(데모 · 프리셋 데모)을 부르지 않는지(backlog 31 · B38)
+//     사용하는 앱에 남는 코드(components · lib/presets · 셸 레이아웃)가 템플릿 전용(데모 · 프리셋 데모)을 import하지 않는지(backlog 31 · B38)
 // 사용: pnpm check:residue (gate에 들어 있다)
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
@@ -80,8 +80,8 @@ for (const f of [".prettierignore", ".gitignore"])
   if (existsSync(f) && !read(f).endsWith("\n"))
     failures.push(`${f} 끝에 줄바꿈이 없다`)
 
-// 4. 컴포넌트 안쪽 칸을 바깥에서 덮는 선택자 — 「[&_[data-slot=…]]:…」 · 같은 뜻의 「**:data-[slot=…]:…」 (backlog 28 · B42)
-//    컴포넌트는 안쪽 칸마다 classNames 자리를 연다(components/kit/slots.ts). 바깥에서 덮으면 컴포넌트 구조가 바뀔 때 소리 없이 깨진다
+// 4. 컴포넌트 안쪽 슬롯을 바깥에서 오버라이드하는 선택자 — 「[&_[data-slot=…]]:…」 · 같은 뜻의 「**:data-[slot=…]:…」 (backlog 28 · B42)
+//    컴포넌트는 안쪽 슬롯마다 classNames 자리를 연다(components/kit/slots.ts). 바깥에서 오버라이드하면 컴포넌트 구조가 바뀔 때 소리 없이 깨진다
 //    템플릿 · 사용하는 앱 모두 — app · components에서 세어 0이 아니면 실패
 const SLOT_OVERRIDE = /\[&_\[data-slot|\*\*:data-\[slot/g
 for (const f of ["app", "components"]
@@ -95,21 +95,21 @@ for (const f of ["app", "components"]
 }
 
 // 5. 샘플 화면 레지스트리 — 프리셋 레지스트리(보일러플레이트 backlog 30 · B39)를 이 레포의 샘플 화면 레지스트리로 바꿔 남긴다(W1-첫일 5절 5 「프리셋」)
-//    레지스트리 = app/(sample)/_sample/registry.ts의 SCREENS(첫 화면 목차 · 검토 막대 · 공통 테스트가 읽는 표). 셸은 프로젝트에 남는 것이라
+//    레지스트리 = app/(sample)/_sample/registry.ts의 SCREENS(첫 화면 목차 · 검토 바 · 공통 테스트가 읽는 표). 셸은 프로젝트에 남는 것이라
 //    데모 앱은 80 · 81 · 82의 뼈대로 그린다
-//    가. 레지스트리 줄의 주소(path · steps)마다 샘플 화면 파일(page.tsx)이 있다
+//    가. 레지스트리 항목의 주소(path · steps)마다 샘플 화면 파일(page.tsx)이 있다
 //    나. 샘플 화면 파일(app/(sample)/screens/**/page.tsx · 예제 페이지 app/golden/**/page.tsx — D10 ⑤)마다 레지스트리 줄이 있다 — 레지스트리 밖 화면은 목차 · 테스트에 잡히지 않는다
-//    다. 레지스트리 줄마다 테스트 파일(tests/screens/<slug>.mjs)이 있다
+//    다. 레지스트리 항목마다 테스트 파일(tests/screens/<slug>.mjs)이 있다
 //    라. 셸 — 웹 데모 레이아웃은 WebShell(템플릿 SiteFrame — 80 StickyHeader · 82 Footer), 어드민은 AdminShell(템플릿 AdminFrame — 81 SideNav),
-//       셸 없는 화면은 템플릿 PlainFrame으로 그린다(D10 ④ — 셸 뼈대는 패키지 templates 층의 템플릿이 쥔다)
+//       셸 없는 화면은 템플릿 PlainFrame으로 그린다(D10 ④ — 셸 레이아웃은 패키지 templates 단계의 템플릿이 쥔다)
 const SCREEN_REG = "app/(sample)/_sample/registry.ts"
 const SCREEN_DIR = "app/(sample)/screens"
-// 화면 파일을 찾는 자리와 그 주소의 루트 — 예제 페이지(D10 ⑤)는 데모 셸 밖 /golden/<slug>(패키지 golden/*.tsx를 그 셸 템플릿 안에 그림)
+// 화면 파일을 찾는 위치와 그 주소의 루트 — 예제 페이지(D10 ⑤)는 데모 셸 밖 /golden/<slug>(패키지 golden/*.tsx를 그 셸 템플릿 안에 그림)
 const SCREEN_ROOTS = [
   [SCREEN_DIR, "app/(sample)"],
   ["app/golden", "app"],
 ]
-// 파일 → 주소 꼴(경로 묶음 「(…)」은 주소에 없고, [이름]은 한 칸)
+// 파일 → 주소 형식(경로 그룹 「(…)」은 주소에 없고, [이름]은 한 세그먼트)
 const routeOf = (f, base) =>
   "/" +
   relPath(base, path.dirname(f))
@@ -130,7 +130,7 @@ const routeRe = (r) =>
 if (!existsSync(SCREEN_REG))
   failures.push(`샘플 화면 레지스트리가 없다 — ${SCREEN_REG}`)
 else {
-  // 줄 = slug에 글자 값이 있는 객체(타입 선언 「slug: string」은 줄이 아니다)
+  // 항목 = slug에 글자 값이 있는 객체(타입 선언 「slug: string」은 항목이 아니다)
   const rows = [
     ...read(SCREEN_REG).matchAll(/\{[^{}]*\bslug:\s*["'`][^{}]*\}/g),
   ].map(([body]) => ({
@@ -214,7 +214,7 @@ else {
         )
   }
 }
-// 5 마. 제거한 보일러플레이트 잔재(docs/보일러플레이트-짝.md — 끝에 남는 것 0)가 다시 생기지 않고, 코드가 부르지 않는다
+// 5 마. 제거한 보일러플레이트 잔재(docs/보일러플레이트-짝.md — 끝에 남는 것 0)가 다시 생기지 않고, 코드가 import하지 않는다
 const WALKED = [
   "app/_base",
   "app/presets.css",
@@ -242,7 +242,7 @@ for (const f of code) {
 
 // 6. 템플릿 전용 — 사용하는 앱은 지운다(목록은 scripts/lib/template-only.mjs).
 //    보일러플레이트에서는 프리셋 레지스트리 · 변형 컴포넌트가 사용하는 앱에 남지만, 이 레포는 짝을 확인하며 제거했다(5 마)
-//    사용하는 앱에 남는 코드가 템플릿 전용을 부르면 사용하는 앱에서 지울 때 깨진다(두 모드 모두 — 템플릿에서 먼저 막는다)
+//    사용하는 앱에 남는 코드가 템플릿 전용을 import하면 사용하는 앱에서 지울 때 깨진다(두 모드 모두 — 템플릿에서 먼저 막는다)
 const KEEP = [
   ...walk("components"),
   ...walk("lib/presets").filter((f) => !f.startsWith("lib/presets/samples")),
@@ -262,7 +262,7 @@ for (const f of KEEP) {
     )
 }
 
-// 7. 사용하는 앱에서만 — 템플릿에서 받은 자리표시 · 데모 · 대기열이 남았나
+// 7. 사용하는 앱에서만 — 템플릿에서 받은 자리 표시자 · 데모 · 대기열이 남았나
 if (!TEMPLATE) {
   const site = existsSync("lib/site.ts") ? read("lib/site.ts") : ""
   if (/사이트 이름|파생 레포에서 교체|회사명/.test(site))
@@ -286,7 +286,7 @@ if (!TEMPLATE) {
     failures.push(
       "create-next-app 기본 파비콘이 남았다 — app/favicon.ico(지우고 제 아이콘을 app/icon.* · apple-icon.*로)"
     )
-  // problem type URI의 자리 주소 — 사용하는 앱은 실제 문서 주소로 바꾼다(RFC 9457 §3.1.1 · lib/mock/http.ts의 PROBLEM_BASE) (backlog 57)
+  // problem type URI의 자리 표시자 주소 — 사용하는 앱은 실제 문서 주소로 바꾼다(RFC 9457 §3.1.1 · lib/mock/http.ts의 PROBLEM_BASE) (backlog 57)
   for (const f of code) {
     if (f.endsWith("check-residue.mjs")) continue
     if (/example\.com\/problems\//.test(read(f)))
@@ -296,10 +296,10 @@ if (!TEMPLATE) {
   }
 }
 
-// 8. CLAUDE.md 사용하는 앱 판(backlog 62) — 템플릿 문장에는 「[템플릿 전용]」 표시가 달려 있다(규칙 7 · 파생 체크리스트 섹션 제목).
-//    템플릿: 표시가 그 자리에 있어야 사용하는 앱 검사가 잡을 수 있다 / 사용하는 앱: 표시 · 규칙 7 템플릿 문장이 남지 않고 「## 파생 기록」 표가 있다
-//    파생 체크리스트 절(backlog 66): 표시는 섹션 제목에만 있어 「표시가 달린 줄」만 지우면 본문 1~10이 남는다 — 본문에만 있는 문장(지문)으로 찾는다.
-//    템플릿: 지문이 그 절 안에 있다(문구를 고쳐 사용하는 앱 검사가 조용히 죽지 않게) / 사용하는 앱: 머리 · 지문이 남지 않았다
+// 8. CLAUDE.md 사용하는 앱 버전(backlog 62) — 템플릿 문장에는 「[템플릿 전용]」 표시가 달려 있다(규칙 7 · 파생 체크리스트 섹션 제목).
+//    템플릿: 표시가 그 위치에 있어야 사용하는 앱 검사가 잡을 수 있다 / 사용하는 앱: 표시 · 규칙 7 템플릿 문장이 남지 않고 「## 파생 기록」 표가 있다
+//    파생 체크리스트 섹션(backlog 66): 표시는 섹션 제목에만 있어 「표시가 달린 줄」만 지우면 본문 1~10이 남는다 — 본문에만 있는 문장(지문)으로 찾는다.
+//    템플릿: 지문이 그 섹션 안에 있다(문구를 고쳐 사용하는 앱 검사가 조용히 죽지 않게) / 사용하는 앱: 섹션 헤더 · 지문이 남지 않았다
 const MARK = "[템플릿 전용]"
 const CHECKLIST_HEAD = "## 사용하는 앱으로 파생할 때"
 const CHECKLIST_PRINTS = [
@@ -404,7 +404,7 @@ if (!TEMPLATE) {
     : ""
   const skipped = /^\|\s*시안 대장\s*\|\s*뺌\s*\|/m.test(gateDoc)
   if (sian === null && skipped) {
-    // 뺌 — 판정 줄 검사는 아래에서 그대로
+    // 뺌 — 판정 행 검사는 아래에서 그대로
   } else if (sian === null)
     failures.push(
       "docs/시안-대장.md가 없다 — 규칙 2: 갤러리 셋(Dribbble · siteinspire · Web Design Inspiration)에서 시안 9~15건을 원본 링크와 함께 고른다"

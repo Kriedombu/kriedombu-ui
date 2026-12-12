@@ -18,10 +18,10 @@ import { requestLeave } from "./leave-guard-store.ts"
 
 export type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   ref?: Ref<HTMLAnchorElement>
-  /** 앱 링크의 이동 뒤 자리(Next의 scroll) — 기본 링크에는 넘기지 않는다 */
+  /** 앱 링크의 이동 뒤 위치(Next의 scroll) — 기본 링크에는 전달하지 않는다 */
   scroll?: boolean
   prefetch?: boolean
-  /** 기록을 더하지 않고 바꾼다 — 기본 링크에는 넘기지 않는다 */
+  /** 기록을 더하지 않고 바꾼다 — 기본 링크에는 전달하지 않는다 */
   replace?: boolean
 }
 

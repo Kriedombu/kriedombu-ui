@@ -21,7 +21,7 @@ import { TestOut } from "./_test-out"
 const LINK = { display: "inline-block", minHeight: 24 }
 const FIELDS = ["name", "memo", "mail"] as const
 
-/** 조절 안 된 폼 — 칸 값이 처음 값과 다르면 바뀜 */
+/** 조절 안 된 폼 — 필드 값이 처음 값과 다르면 바뀜 */
 function Form({ id }: { id: string }) {
   const form = useRef<HTMLFormElement>(null)
   const [saved, setSaved] = useState(0)
@@ -69,7 +69,7 @@ function Form({ id }: { id: string }) {
   )
 }
 
-/** formRef 꼴 + 안에서 조절되는 칸(13 Field) · 입력 사건 없이 바뀌는 선택 칸(31) — 처음 값은 붙을 때 기억 */
+/** formRef 패턴 + 안에서 조절되는 필드(13 Field) · 입력 사건 없이 바뀌는 선택 필드(31) — 처음 값은 붙을 때 기억 */
 function Inner() {
   const form = useRef<HTMLFormElement>(null)
   const [saved, setSaved] = useState(0)
@@ -118,7 +118,7 @@ function Inner() {
   )
 }
 
-/** 조절된 폼 — 어드민 꼴 */
+/** 조절된 폼 — 어드민 패턴 */
 function Controlled() {
   const [v, setV] = useState("")
   const guard = useLeaveGuard({ isDirty: v !== "" })
@@ -198,14 +198,14 @@ function Moves() {
   )
 }
 
-/** 입력 창 안의 바뀐 값 — 61에 함께 등록된다 */
+/** 입력 다이얼로그 안의 바뀐 값 — 61에 함께 등록된다 */
 function InDialog() {
   const [v, setV] = useState("")
   return (
     <FormDialog
       trigger={
         <Button variant="outline" data-testid="dialog">
-          입력 창
+          입력 다이얼로그
         </Button>
       }
       title="담당자 정보"
@@ -229,7 +229,7 @@ export default function LeaveGuardDemo() {
       <Section id="second" title="폼 둘">
         <Form id="b" />
       </Section>
-      <Section id="inner" title="안에서 조절되는 칸 · 셀렉트(formRef)">
+      <Section id="inner" title="안에서 조절되는 필드 · 셀렉트(formRef)">
         <Inner />
       </Section>
       <Section id="controlled" title="조절된 폼">

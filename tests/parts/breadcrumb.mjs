@@ -1,4 +1,4 @@
-// 76 Breadcrumb · SetCrumb — 명세 60의 테스트 줄 · UC-76
+// 76 Breadcrumb · SetCrumb — 명세 60의 테스트 케이스 · UC-76
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
@@ -23,7 +23,7 @@ const crumbs = (t, id) =>
       }))
     )
 
-/** @set 상단 바의 마지막 칸이 그 글이 될 때까지(5초) — 끝내 다르면 그때 글로 실패 */
+/** @set 상단 바의 마지막 항목이 그 글이 될 때까지(5초) — 끝내 다르면 그때 글로 실패 */
 async function setLast(t, want) {
   const sel = '[data-testid="set"] [aria-current="page"]'
   await t.page
@@ -112,7 +112,7 @@ export default {
           ["roomy", "16px"],
         ]) {
           await t.open({ density: d })
-          // 바쁜 기계의 웹킷은 붙은 직후 한 번 너비 0으로 잴 때가 있다 — 그려질 때까지 기다린 뒤 잰다
+          // 바쁜 기계의 웹킷은 하이드레이션 직후 한 번 너비 0으로 측정할 때가 있다 — 그려질 때까지 기다린 뒤 측정한다
           await t.page.waitForFunction(
             () =>
               document

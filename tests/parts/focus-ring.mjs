@@ -1,4 +1,4 @@
-// 108 포커스 링 · 앵커 자리 — 명세 70의 테스트 줄 · UC-108(앵커 여백은 명세대로 --kui-header-h + 12)
+// 108 포커스 링 · 앵커 위치 — 명세 70의 테스트 케이스 · UC-108(앵커 여백은 명세대로 --kui-header-h + 12)
 import { hydrated } from "../overlay-lib.mjs"
 
 const start = async (t) => {
@@ -14,7 +14,7 @@ const ring = (t) =>
     const all = [el, ...root.querySelectorAll("*"), root]
     for (let x = el; x && x !== root.parentElement; x = x.parentElement)
       all.unshift(x)
-    // 바래는 칸(96)은 고리를 바깥 상자에 그린다(05 40-96)
+    // 바래는 영역(96)은 고리를 바깥 상자에 그린다(05 40-96)
     all.push(root.parentElement, root.parentElement?.parentElement)
     for (const x of all.filter(Boolean)) {
       const s = getComputedStyle(x)
@@ -30,7 +30,7 @@ const ring = (t) =>
     }
     return { width: "0px", style: "none", slot: root.getAttribute("data-slot") }
   })
-/** 포커스를 키보드로 그 자리까지 */
+/** 포커스를 키보드로 그 위치까지 */
 const tabTo = async (t, testid) => {
   for (let i = 0; i < 60; i++) {
     await t.page.keyboard.press("Tab")
@@ -119,7 +119,7 @@ export default {
           const hidden = []
           const check = async (key) => {
             await t.page.keyboard.press(key)
-            // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 자리
+            // 브라우저의 포커스 스크롤 · 웹킷 보정의 밀기(page-vars — 포커스 다음 그림 템플릿)가 끝난 뒤의 위치
             await t.still(":focus", { frames: 3 })
             const r = await t.page.evaluate(() => {
               const el = document.activeElement
@@ -146,9 +146,9 @@ export default {
     "UC-108-05 헤더 안 칸에 포커스 — 화면이 끌려가지 않음 · 표지 켜고 끔 · CSS에 :has() 0":
       async (t) => {
         await start(t)
-        // 내린 뒤 스크롤 · 헤더가 멈춘 자리에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
+        // 내린 뒤 스크롤 · 헤더가 멈춘 위치에서 칸의 좌표를 읽는다(움직이는 중의 좌표를 누르면 옆을 누른다)
         const { y } = await t.scrolledTo(1200)
-        // 사람처럼 그 자리를 눌러 포커스 — locator.click은 누르기 전에 스스로 스크롤해(붙은 요소도) 재는 값을 흐린다
+        // 사람처럼 그 위치를 눌러 포커스 — locator.click은 누르기 전에 스스로 스크롤해(sticky 요소도) 측정하는 값을 흐린다
         const box = await t.rect('[data-testid="header-search"] input')
         await t.page.mouse.click(box.x + 8, box.y + box.h / 2)
         t.eq(
@@ -223,7 +223,7 @@ export default {
               .getPropertyValue("--kui-float-h")
               .trim() === "56px"
         )
-        // item-20을 반쯤 막대 뒤(위 끝이 막대 위 6px — 화면 안이라 엔진이 「보인다」고 볼 자리)에 두고 그 앞 칸에서 Tab
+        // item-20을 반쯤 바 뒤(위 끝이 바 위 6px — 화면 안이라 엔진이 「보인다」고 볼 위치)에 두고 그 앞 항목에서 Tab
         const place = async () => {
           await t.page.evaluate(() => {
             const el = document.querySelector('[data-testid="item-20"]')
@@ -248,7 +248,7 @@ export default {
         const r = await t.rect("@item-20")
         const bar = await t.rect("@bar")
         t.ok(r.bottom <= bar.y - 12 + 1, `막대 + 12 위 ${r.bottom}/${bar.y}`)
-        // Tab이 아닌 포커스(코드 포커스 · preventScroll)는 밀지 않음 — 앱이 고른 자리를 지킴
+        // Tab이 아닌 포커스(코드 포커스 · preventScroll)는 밀지 않음 — 앱이 고른 위치를 지킴
         await t.page.evaluate(() => document.activeElement?.blur())
         await t.wait(600)
         await place()
@@ -326,7 +326,7 @@ export default {
     "UC-108-09 하이드레이션 전(자바스크립트 없음) #id로 들어옴 — 기본 헤더 높이 4rem + 12":
       Object.assign(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(`${t.base}/parts/focus-ring#sec-far`, {
             waitUntil: "load",
           })

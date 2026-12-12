@@ -43,7 +43,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "오류 글 — 도움말 자리에 나옴"
+      "description": "오류 글 — 도움말 위치에 나옴"
     },
     "warningMessage": {
       "required": false,

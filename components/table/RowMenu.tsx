@@ -24,7 +24,7 @@ export type RowMenuProps = DomProps & {
   /** 항목 이름 — 버튼과 메뉴의 이름은 「『{label}』 행 메뉴」(05 명세끼리 어긋난 것) */
   label: string
   items: readonly RowMenuItem[]
-  /** opener는 ⋯ 버튼 — 확인 창이 닫힌 뒤 포커스를 돌려줄 자리 */
+  /** opener는 ⋯ 버튼 — 확인 다이얼로그가 닫힌 뒤 포커스를 돌려줄 위치 */
   onAction?: (id: string, opener: HTMLElement | null) => void
   isDisabled?: boolean
   isOpen?: boolean

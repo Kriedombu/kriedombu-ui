@@ -1,13 +1,13 @@
-// 컴포지션 검사 자료 만들기(D10 ②) — 계약(contract/openapi.yaml)과 컴포넌트 원본(components/)에서 components/lint/kui-names.json을 쓴다.
-// 린트 규칙(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin `check`가 이 JSON 하나를 읽는다(묶음에는 dist/lint/kui-names.json으로 — pkg-build가 JSON을 그대로 옮김).
+// 컴포지션 검사 데이터 만들기(D10 ②) — 계약(contract/openapi.yaml)과 컴포넌트 원본(components/)에서 components/lint/kui-names.json을 쓴다.
+// 린트 규칙(kriedombu-ui/eslint) · 렌더 검사(kriedombu-ui/testing) · bin `check`가 이 JSON 하나를 읽는다(패키지에는 dist/lint/kui-names.json으로 — pkg-build가 JSON을 그대로 옮김).
 // 컴포지션 측정기(scripts/measure-assembly.mjs)는 같은 판정 함수(components/lint/assembly.ts)에 계약을 직접 준다 — 이름이 같은 곳에서 나온다
 //   components  계약 x-kui.entries의 컴포넌트 이름(모든 진입점)
 //   roles       계약 x-kui-tokens.roles.names(색 역할)
 //   slots       components/의 data-slot 이름(domProps(…, "이름") · data-slot="이름" · slot="이름") — 오버라이드 검사 라 · 마
-//   surfaces    서피스 컴포넌트 → 루트 자리 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 자리 이름이 slots에 없으면 실패
+//   surfaces    서피스 컴포넌트 → 루트 슬롯 이름(assembly.ts SURFACE_SUFFIX · NOT_SURFACE · slotOf) — 슬롯 이름이 slots에 없으면 실패
 //   shadows     테마 그림자 이름(--shadow-이름 — HeroUI 테마 · components/styles). Tailwind 4는 `shadow-이름`을 이 이름이면 그림자로 읽는다 — 색 역할과 겹쳐도(surface) 그림자(D10 F1)
-//   placement   컴포지션 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 자리 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
-//               그룹 @frame · @page는 원소의 자리로, @templates(앱 코드가 그리지 않음 — 린트 몫) · @surface(서피스 겹침 — ①이 따로 셈)는 뺀다
+//   placement   컴포지션 필드(assembly-fields.ts)의 allowedIn · mustNotContain을 슬롯 이름으로 편 것(D10 ⑤ — 렌더 검사 ⑤가 읽음).
+//               그룹 @frame · @page는 원소의 슬롯으로, @templates(앱 코드가 그리지 않음 — 린트 담당) · @surface(서피스 겹침 — ①이 따로 계산)는 뺀다
 // 검사: REPLACES · NOT_SURFACE · PLAIN_PARTS의 이름이 계약에 있다(없는 이름을 안내하지 않게)
 // 사용: pnpm lint-data(다시 씀) · pnpm check:kit의 첫 줄 `node scripts/lint-data.mjs --check`(어긋나면 1)
 import { readFileSync, writeFileSync } from "node:fs"
@@ -60,7 +60,7 @@ for (const [h, targets] of Object.entries(REPLACES))
 for (const n of [...Object.keys(NOT_SURFACE), ...PLAIN_PARTS])
   if (!all.has(n)) fail.push(`${n}이 계약에 없다(NOT_SURFACE · PLAIN_PARTS)`)
 
-// shadows — 테마 그림자 이름. HeroUI 테마 파일이 없거나 읽은 수가 0이면 실패(꼴이 바뀌면 판정이 헛돌지 않게)
+// shadows — 테마 그림자 이름. HeroUI 테마 파일이 없거나 읽은 수가 0이면 실패(형식이 바뀌면 판정이 헛돌지 않게)
 const shadows = new Set()
 const shadowFiles = [
   path.join(root, "node_modules/@heroui/styles/dist/themes/shared/theme.css"),
@@ -79,7 +79,7 @@ for (const f of shadowFiles) {
 if (!shadows.size)
   fail.push("테마 그림자 이름(--shadow-*)을 하나도 읽지 못했다")
 
-// placement — 컴포넌트 이름 · 그룹 → 자리 이름
+// placement — 컴포넌트 이름 · 그룹 → 슬롯 이름
 const slotOfPart = (n) => ASSEMBLY_FIELDS[n]?.slot ?? slotOf(n)
 const groupMembers = (g) =>
   Object.entries(ASSEMBLY_FIELDS)

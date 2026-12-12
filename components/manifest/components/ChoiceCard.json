@@ -128,7 +128,7 @@
       "tsType": {
         "name": "1 | 2 | \"auto\""
       },
-      "description": "한 줄 칸 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)"
+      "description": "한 행의 열 — auto(기본 · 들어가는 만큼) · 1 · 2(640부터 둘)"
     },
     "type": {
       "required": false,

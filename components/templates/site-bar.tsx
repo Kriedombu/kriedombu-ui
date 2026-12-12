@@ -1,10 +1,10 @@
 "use client"
 
-// 웹 셸 헤더 한 줄(SiteFrame 안쪽 — 결정 161 G1). 자리 순서는 템플릿이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 → 드로어 버튼
-// 좁은 너비 옮김도 템플릿이 한다(Shell 칸 너비 하나로 — Atlassian navigation-system 「container widths」 · Carbon 햄버거 · Material overflow):
-//  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 줄 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 꼴)
-//  - 검색은 칸 1024 아래 돋보기 버튼 → 위 드로어(G1-2 가 · 사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
-//  - 주요 액션은 칸 640부터 헤더에(G1-3 나), 그 아래는 드로어 줄 — 드로어 줄은 헤더에서 숨긴 것만(같은 액션이 두 번 보이지 않게)
+// 웹 셸 헤더 한 줄(SiteFrame 안쪽 — 결정 161 G1). 슬롯 순서는 템플릿이 고정한다: 로고 → 메뉴 → 빈칸 → 검색 → 아이콘 링크 → 모드 → 주요 액션 → 계정 → 드로어 버튼
+// 좁은 너비 옮김도 템플릿이 한다(Shell 컨테이너 너비 하나로 — Atlassian navigation-system 「container widths」 · Carbon 햄버거 · Material overflow):
+//  - 메뉴 · 모드 · 계정은 navWideFrom(768 · 1024) 아래 드로어로(모드는 드로어 항목 · 계정은 드로어 안 같은 메뉴 버튼 — 어드민 사이드바 드로어의 사용자 메뉴와 같은 패턴)
+//  - 검색은 컨테이너 1024 아래 돋보기 버튼 → 위 드로어(G1-2 가 · 사용하는 앱 기본 프리셋 · Primer SubdomainNavBar.Search · Atlassian Search 아이콘)
+//  - 주요 액션은 컨테이너 640부터 헤더에(G1-3 나), 그 아래는 드로어 항목 — 드로어 항목은 헤더에서 숨긴 것만(같은 액션이 두 번 보이지 않게)
 // 계정은 헤더자 + 이름 메뉴 버튼(G1-4 다 · Polaris TopBar.UserMenu · APG Menu Button — 링크 항목 + 동작 항목)
 import { Search as SearchIcon } from "lucide-react"
 import {
@@ -48,29 +48,29 @@ export type SiteFrameTool = {
   count?: number
 }
 
-/** 헤더 검색(결정 161 G1-2) — 결과 화면 주소로 보내는 GET 폼. 칸 1024부터 헤더 안 넓은 칸, 그 아래는 돋보기 버튼 → 위 드로어 */
+/** 헤더 검색(결정 161 G1-2) — 결과 화면 주소로 보내는 GET 폼. 컨테이너 1024부터 헤더 안 넓은 필드, 그 아래는 돋보기 버튼 → 위 드로어 */
 export type SiteFrameSearch = {
   /** 결과 화면 주소 — 검색어는 name(기본 q)으로 붙는다 */
   action: string
-  /** 검색 구역 · 칸 · 돋보기 버튼 · 위 드로어 제목의 이름(「상품 검색」) */
+  /** 검색 영역 · 필드 · 돋보기 버튼 · 위 드로어 제목의 이름(「상품 검색」) */
   label: string
   placeholder?: string
   /** 검색어 이름 — 기본 q */
   name?: string
 }
 
-/** 주요 액션(결정 161 G1-3) — 다른 화면으로 가는 solid 버튼 하나(「견적 요청」). 칸 640부터 헤더, 그 아래는 드로어 줄 */
+/** 주요 액션(결정 161 G1-3) — 다른 화면으로 가는 solid 버튼 하나(「견적 요청」). 컨테이너 640부터 헤더, 그 아래는 드로어 항목 */
 export type SiteFrameAction = { label: string; href: string }
 
-/** 계정 자리(로그인한 때 — 결정 161 G1-4) — 헤더자(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 묶음 배열(묶음 사이 구분선).
- *  로그인 전에는 넘기지 않는다(로그인은 메뉴 nav 항목이나 action으로) */
+/** 계정 슬롯(로그인한 때 — 결정 161 G1-4) — 헤더자(그림이 있으면 얼굴) + 이름 메뉴 버튼. 항목은 그룹 배열(그룹 사이 구분선).
+ *  로그인 전에는 전달하지 않는다(로그인은 메뉴 nav 항목이나 action으로) */
 export type SiteFrameAccount = {
   name: string
-  /** 이름 아래 보조 글(드로어 줄 · 접근 가능한 이름) — 역할 · 회사 */
+  /** 이름 아래 보조 글(드로어 항목 · 접근 가능한 이름) — 역할 · 회사 */
   description?: string
   /** 얼굴 그림 주소 — 없으면 헤더자 */
   avatar?: string
-  /** 메뉴 항목 묶음 — 링크(href)와 누름(onPress — 로그아웃)을 섞을 수 있다 */
+  /** 메뉴 항목 그룹 — 링크(href)와 press(onPress — 로그아웃)을 섞을 수 있다 */
   items: readonly UserMenuGroup[]
 }
 
@@ -86,7 +86,7 @@ export type SiteBarProps = {
   account?: SiteFrameAccount
 }
 
-/** 주요 액션이 헤더에 보이기 시작하는 칸 너비(G1-3 나 — CSS의 @container kui-shell 640과 같은 값) */
+/** 주요 액션이 헤더에 보이기 시작하는 컨테이너 너비(G1-3 나 — CSS의 @container kui-shell 640과 같은 값) */
 const ACTION_FROM = 640
 
 const NO_KEYS = {
@@ -96,7 +96,7 @@ const NO_KEYS = {
   shiftKey: false,
 }
 
-/** 헤더 검색 폼 — 자바스크립트 전에는 GET 폼, 붙은 뒤에는 앱 안 이동(헤더 · 드로어 상태가 남음 — 사용하는 앱 search-form 꼴) */
+/** 헤더 검색 폼 — 자바스크립트 전에는 GET 폼, 하이드레이션 후에는 앱 안 이동(헤더 · 드로어 상태가 남음 — 사용하는 앱 search-form 패턴) */
 function SiteSearch({
   search,
   autoFocus,
@@ -127,7 +127,7 @@ function SiteSearch({
   )
 }
 
-/** 계정 메뉴 버튼 — bar는 헤더(얼굴 + 이름) · row는 드로어 줄(얼굴 + 이름 + 보조 · 꽉 참) */
+/** 계정 메뉴 버튼 — bar는 헤더(얼굴 + 이름) · row는 드로어 항목(얼굴 + 이름 + 보조 · 꽉 참) */
 function AccountMenu({
   account,
   variant,
@@ -169,7 +169,7 @@ function AccountMenu({
   )
 }
 
-/** 웹 셸 헤더 — 자리 · 순서 · 좁은 너비 옮김은 템플릿이 정하고 앱은 자료만 넘긴다 */
+/** 웹 셸 헤더 — 슬롯 · 순서 · 좁은 너비 옮김은 템플릿이 정하고 앱은 데이터만 전달한다 */
 export function SiteBar({
   brand,
   nav,
@@ -182,7 +182,7 @@ export function SiteBar({
   account,
 }: SiteBarProps) {
   const { name, href, logo, ...brandRest } = brand
-  // 주요 액션이 헤더에서 숨는 칸 너비인가 — 드로어(문서 밖 판)는 칸 질의를 못 받아 Shell 칸 너비를 재서 줄을 고른다
+  // 주요 액션이 헤더에서 숨는 컨테이너 너비인가 — 드로어(문서 밖 패널)는 컨테이너 쿼리를 못 받아 Shell 컨테이너 너비를 측정해 줄을 고른다
   const probe = useRef<HTMLSpanElement>(null)
   const [narrow, setNarrow] = useState(false)
   useEffect(() => {

@@ -1,9 +1,9 @@
 // 컴포지션 린트(kriedombu-ui/eslint) · bin check · 훅의 테스트(D10 ② — pnpm check:kit)
 //  ① 규칙마다 위반 하나를 넣으면 그 규칙만 1, 빼면 0(위반 주입) · 이유 있는 억제이면 0 · 이유 없는 억제이면 규칙 그대로 + no-suppression 1
 //  ② 억제 주석은 noInlineConfig로 효과가 없다(eslint-disable로 규칙을 끄지 못함)
-//  ③ 린트와 컴포지션 측정기(scripts/measure-assembly.mjs)가 같은 자료로 같은 수를 낸다 — 직접 만든 서피스 · 날 색 · 임의 너비 · 덧칠 · 억제 · HeroUI import
+//  ③ 린트와 컴포지션 측정기(scripts/measure-assembly.mjs)가 같은 데이터로 같은 수를 낸다 — 직접 만든 서피스 · 하드코딩 색 · 임의 너비 · 덧칠 · 억제 · HeroUI import
 //  ④ bin check(오버라이드 · 장부 · 이유 없는 억제) · hook lint(PostToolUse — 종료 2와 표준 오류) · hook stop(Stop)
-// 쓰는 앱의 꼴: scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)
+// 쓰는 앱의 형태: scripts/fixtures/kit-app(eslint-config-next 뒤에 kuiLint)
 import assert from "node:assert/strict"
 import { spawn, spawnSync } from "node:child_process"
 import {
@@ -68,7 +68,7 @@ const CASES = [
   ["no-arbitrary-width", `<div className="max-w-[480px]" />`],
   ["no-raw-font-size", `<p className="text-sm">x</p>`],
   ["no-raw-font-size", `<p className="text-[13px]">x</p>`],
-  // 디스플레이 스케일(결정 161 G5 — 닫힌 꼴): 토큰을 class · style 글로 부르거나 패키지 클래스를 빌림
+  // 디스플레이 스케일(결정 161 G5 — 닫힌 패턴): 토큰을 class · style 글로 부르거나 패키지 클래스를 빌림
   ["no-raw-font-size", `<p className="text-(length:--kui-display-9)">x</p>`],
   [
     "no-raw-font-size",
@@ -96,7 +96,7 @@ const CASES = [
     "no-runtime-date-format",
     `<p>{new Intl.DateTimeFormat("ko").format(0)}</p>`,
   ],
-  // 템플릿 밖 페이지 뼈대(D10 ④)
+  // 템플릿 밖 페이지 레이아웃(D10 ④)
   ["no-page-skeleton", `<main>x</main>`],
   [
     "no-page-skeleton",
@@ -119,20 +119,20 @@ const CASES = [
     `import { StickyHeader } from "kriedombu-ui"\n`,
   ],
   ["no-runtime-date-format", `<DateSegment segment={s} />`],
-  // 결정 161 ④ 린트 구멍 — 원인 꼴 「배치 · 글 컴포넌트가 있는데 손으로 같은 일」
-  // 1 날 h1(페이지 제목은 템플릿이 그림)
+  // 결정 161 ④ 린트 구멍 — 원인 패턴 「배치 · 글 컴포넌트가 있는데 직접 같은 일」
+  // 1 네이티브 h1(페이지 제목은 템플릿이 그림)
   ["no-page-skeleton", `<h1>상품</h1>`],
-  // 결정 162 G15 — 구역 머리로 만든 페이지 제목(SectionHead level 1 — 가운데 한 장은 FocusPage header)
+  // 결정 162 G15 — 섹션 헤더로 만든 페이지 제목(SectionHead level 1 — 가운데 한 페이지는 FocusPage header)
   [
     "no-page-skeleton",
     `<SectionHead title="로그인" level={1} />`,
     `import { SectionHead } from "kriedombu-ui"\n`,
   ],
-  // 2 함수 꼴 글 크기
+  // 2 함수 형식 글 크기
   ["no-raw-font-size", `<p className="text-[clamp(2rem,5vw,3rem)]">x</p>`],
   ["no-raw-font-size", `<p className="text-[calc(var(--kui-t)*2)]">x</p>`],
   ["no-raw-font-size", `<p className="lg:text-[length:calc(1rem+2vw)]">x</p>`],
-  // 3 날 요소 style 글 크기 · 줄 높이 · 자간 · class 줄 높이 · 자간
+  // 3 네이티브 요소 style 글 크기 · 줄 높이 · 자간 · class 줄 높이 · 자간
   ["no-raw-font-size", `<p style={{ fontSize: "3rem" }}>x</p>`],
   ["no-raw-font-size", `<p style={{ fontSize: 48 }}>x</p>`],
   ["no-raw-font-size", `<p style={{ lineHeight: 1.18 }}>x</p>`],
@@ -143,13 +143,13 @@ const CASES = [
   // 5 직접 만든 sticky
   ["no-hand-sticky", `<aside className="md:sticky md:top-20">x</aside>`],
   ["no-hand-sticky", `<div style={{ position: "sticky", top: 0 }}>x</div>`],
-  // 6 손 셈 날짜(길마다는 ①-직접 만든 날짜 테스트)
+  // 6 직접 계산 날짜(길마다는 ①-직접 만든 날짜 테스트)
   [
     "no-hand-date",
     `<p>{iso.replaceAll("-", ".")}</p>`,
     `const iso = "2026-11-25"\n`,
   ],
-  // 7 날 <a> · next/link · AppLink에 직접 만든 링크 꼴
+  // 7 네이티브 <a> · next/link · AppLink에 직접 만든 링크 스타일
   ["no-hand-link", `<a href="/x" className="text-link underline">x</a>`],
   ["no-hand-link", `<Link href="/x" className="hover:underline">x</Link>`],
   ["no-hand-link", `<AppLink href="/" className="underline">링크</AppLink>`],
@@ -170,8 +170,8 @@ const CASES = [
     `const t = { label: "등급", value: "플러스" }\n`,
   ],
   ["no-stat-panel", "<Panel title={`${n}건`} />", `const n = 12\n`],
-  // 누락 기능 F13 린트 구멍(웹 d-l3 profile.tsx 166–197) — 직접 만든 판 · 손 진행 막대 · 그림을 판 밖에 걸친 음수 위치
-  // 10 둥근 radius + 판 바탕(테두리 · 그림자 없음)
+  // 누락 기능 F13 린트 구멍(웹 d-l3 profile.tsx 166–197) — 직접 만든 패널 · 직접 만든 진행 바 · 그림을 패널 밖에 오버랩한 음수 위치
+  // 10 둥근 radius + 패널 바탕(테두리 · 그림자 없음)
   [
     "no-hand-surface",
     `<div className="rounded-(--card-radius) bg-surface py-4 pr-4 pl-6">x</div>`,
@@ -180,7 +180,7 @@ const CASES = [
     "no-hand-surface",
     `<section className="rounded-(--panel-radius) bg-(--panel) p-6">x</section>`,
   ],
-  // 11 낮은 둥근 막대 안 자식의 값 너비
+  // 11 낮은 둥근 바 안 자식의 값 너비
   [
     "no-hand-meter",
     '<div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-(--gauge-track)"><div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(100, p * 100)}%` }} /></div>',
@@ -196,7 +196,7 @@ const CASES = [
     '<div className="h-[6px] overflow-clip rounded-full"><div className="h-full bg-accent" style={{ transform: `translateX(-${100 - p}%)` }} /></div>',
     `const p = 40\n`,
   ],
-  // 12 absolute + 음수 위치로 그림을 걸침(앱의 *Photo 컴포넌트 · kui Photo)
+  // 12 absolute + 음수 위치로 그림을 오버랩(앱의 *Photo 컴포넌트 · kui Photo)
   [
     "no-hand-overlap",
     `<div className="relative mt-6"><div className="absolute -top-6 left-4 w-19"><CoverPhoto /></div></div>`,
@@ -212,8 +212,8 @@ const CASES = [
     `<div className="absolute top-[-1.5rem] start-4">{show ? <Photo alt="" /> : null}</div>`,
     `import { Photo } from "kriedombu-ui"\nconst show = true\n`,
   ],
-  // 결함 F8(웹 D12 me.tsx · profile.tsx) — 원인 꼴: 직접 만든 꼴 규칙이 받는 쪽을 날 요소로 좁혀 앱 컴포넌트에 넘긴 class를 보지 않음 · 상수 풀기는 공용 도우미 하나(declsOf)
-  // 13 앱 컴포넌트 className에 상수로 넘긴 그리드(웹 <RowCards className={cards}>) · 앱 컴포넌트의 *ClassName · 템플릿 상수 · clsx 인자 상수
+  // 결함 F8(웹 D12 me.tsx · profile.tsx) — 원인 패턴: 직접 만든 형태 규칙이 받는 쪽을 네이티브 요소로 좁혀 앱 컴포넌트에 전달한 class를 보지 않음 · 상수 풀기는 공용 도우미 하나(declsOf)
+  // 13 앱 컴포넌트 className에 상수로 전달한 그리드(웹 <RowCards className={cards}>) · 앱 컴포넌트의 *ClassName · 템플릿 상수 · clsx 인자 상수
   [
     "no-hand-grid",
     `<RowCards rows={[]} className={cards} />`,
@@ -234,7 +234,7 @@ const CASES = [
     `<ul className={clsx(cols, "gap-4")}><li>x</li></ul>`,
     `import clsx from "clsx"\nconst cols = "grid lg:grid-cols-4"\n`,
   ],
-  // 14 상수에 담은 직접 만든 판 — 날 요소(웹 profile.tsx — cn(panel, className)) · 앱 컴포넌트
+  // 14 상수에 담은 직접 만든 패널 — 네이티브 요소(웹 profile.tsx — cn(panel, className)) · 앱 컴포넌트
   [
     "no-hand-surface",
     `<section className={cn(panel, className)}>x</section>`,
@@ -245,7 +245,7 @@ const CASES = [
     `<Box className={panel}>x</Box>`,
     `import { Box } from "@/components/box"\nconst panel = "rounded-lg border p-4"\n`,
   ],
-  // 15 앱 컴포넌트에 넘긴 직접 만든 막대 · 상수 class의 걸침
+  // 15 앱 컴포넌트에 전달한 직접 만든 바 · 상수 class의 오버랩
   [
     "no-hand-meter",
     '<Track className="h-1.5 overflow-hidden rounded-full"><div style={{ width: `${p}%` }} /></Track>',
@@ -256,13 +256,13 @@ const CASES = [
     `<div className={pin}><CoverPhoto /></div>`,
     `const CoverPhoto = () => null\nconst pin = "absolute -top-6 left-4"\n`,
   ],
-  // 16 상수에 담은 판 제목 값(no-stat-panel — 같은 도우미)
+  // 16 상수에 담은 패널 제목 값(no-stat-panel — 같은 도우미)
   [
     "no-stat-panel",
     `<Panel title={label} />`,
     `const label = "등급 — 플러스"\n`,
   ],
-  // kui 컴포넌트의 class는 no-restyle 하나만(직접 만든 꼴 규칙은 kui 컴포넌트를 받는 쪽으로 보지 않음)
+  // kui 컴포넌트의 class는 no-restyle 하나만(직접 만든 형태 규칙은 kui 컴포넌트를 받는 쪽으로 보지 않음)
   ["no-restyle", `<Button className="grid grid-cols-2">b</Button>`],
   // 17 기본 GET 폼(결정 198 · 결함 F18 — 예제 로그인이 비밀번호를 주소에 실음)
   ["no-implicit-get", `<form onSubmit={() => {}}><input name="q" /></form>`],
@@ -300,7 +300,7 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
     r.messages.find((m) => m.ruleId === "kui/no-heroui-import").message,
     /Chip 대신 Tag · StatusBadge · FilterChips/
   )
-  // 구역 머리 level 2 이하는 구역 제목 — 페이지 뼈대가 아님(결정 162 G15)
+  // 섹션 헤더 level 2 이하는 섹션 제목 — 페이지 레이아웃이 아님(결정 162 G15)
   assert.deepEqual(
     kui(
       await lint(
@@ -312,7 +312,7 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
     ),
     {}
   )
-  // 페이지 뼈대 — 메시지에 쓸 템플릿 이름과 템플릿 선택
+  // 페이지 레이아웃 — 메시지에 쓸 템플릿 이름과 템플릿 선택
   const [m] = await eslint.lintText(page("<main>x</main>"), {
     filePath: path.join(APP, "app/x.tsx"),
   })
@@ -322,7 +322,7 @@ test("① 깨끗한 쪽은 0 · 규칙마다 위반 하나 → 그 규칙 1 · �
   )
 })
 
-// ①-날짜(D10 ⑥ 고침 3): 런타임 ICU 날짜 · 시각 길의 닫은 목록(RUNTIME_DATE_PATHS)마다 위반 하나 → 1 · 날짜임이 보이는 toLocaleString 꼴 → 1 ·
+// ①-날짜(D10 ⑥ 고침 3): 런타임 ICU 날짜 · 시각 길의 닫은 목록(RUNTIME_DATE_PATHS)마다 위반 하나 → 1 · 날짜임이 보이는 toLocaleString 패턴 → 1 ·
 // 숫자 toLocaleString(결정 121 밖) → 0
 test("①-날짜 런타임 ICU 날짜 · 시각 길 목록마다 1 · 숫자 toLocaleString 0", async () => {
   for (const p of RUNTIME_DATE_PATHS)
@@ -332,7 +332,7 @@ test("①-날짜 런타임 ICU 날짜 · 시각 길 목록마다 1 · 숫자 toL
       `${p.what} — ${p.example}`
     )
   const hits = [
-    // new Date로 만든 이름 · Date 형을 적은 매개변수 · 날짜 선택지 · Intl을 다르게 부름
+    // new Date로 만든 이름 · Date 형을 적은 매개변수 · 날짜 선택지 · Intl을 다르게 호출
     [`<p>{d.toLocaleString()}</p>`, `const d = new Date(0)\n`],
     [
       `<p>{f(new Date(0))}</p>`,
@@ -401,8 +401,8 @@ test("① 허용 — 모양 없는 컴포넌트 · 토큰 너비 · 역할 색 �
     assert.deepEqual(kui(await lint(page(jsx, head))), {}, jsx)
 })
 
-// ①-구멍 헛 빨강(결정 161 ④) — 새 규칙 · 넓힌 규칙이 정상 꼴을 잡지 않는다: 타이포그래피 스케일 · 줄 높이 토큰 · 토큰 열 너비 · 그리드 없는 grid ·
-// 다른 위치(relative · fixed 아님) · 링크 아닌 요소의 밑줄 · TextLink · 템플릿 머리 · h2 · 내용 있는 Panel · 이름만 제목 · 컨텍스트 판(…·…)
+// ①-구멍 오탐(결정 161 ④) — 새 규칙 · 넓힌 규칙이 정상 패턴을 잡지 않는다: 타이포그래피 스케일 · 줄 높이 토큰 · 토큰 열 너비 · 그리드 없는 grid ·
+// 다른 위치(relative · fixed 아님) · 링크 아닌 요소의 밑줄 · TextLink · 템플릿 헤더 · h2 · 내용 있는 Panel · 이름만 제목 · 컨텍스트 패널(…·…)
 test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () => {
   for (const [jsx, head = ""] of [
     [`<h2>절</h2>`],
@@ -439,8 +439,8 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
       `<CardGrid label="상품">x</CardGrid>`,
       `import { CardGrid } from "kriedombu-ui"\n`,
     ],
-    // 누락 기능 F13 — 직접 만든 판 · 직접 만든 막대 · 걸침과 비슷하지만 정상: radius 없는 판 바탕 밴드 · 여백 없는 판 바탕 radius · 필 꼴 바탕 · 판 바탕 아닌 채움 ·
-    // 둥근 그림 칸(높이 큼) · 값 너비 없는 장식 막대 · 100% 채움 · 높은 둥근 칸 · 배지 겹침(그림 없음) · 가운데 맞춤 -translate-1/2 · 음수 없는 absolute 그림
+    // 누락 기능 F13 — 직접 만든 패널 · 직접 만든 바 · 오버랩과 비슷하지만 정상: radius 없는 패널 바탕 밴드 · 여백 없는 패널 바탕 radius · 필 형태 바탕 · 패널 바탕 아닌 채움 ·
+    // 둥근 그림 영역(높이 큼) · 값 너비 없는 장식 바 · 100% 채움 · 높은 둥근 영역 · 배지 겹침(그림 없음) · 가운데 맞춤 -translate-1/2 · 음수 없는 absolute 그림
     [`<p className="bg-surface p-4">밴드</p>`],
     [`<div className="overflow-hidden rounded-lg bg-surface">x</div>`],
     [`<span className="rounded-full bg-surface px-2">칩 바탕</span>`],
@@ -496,8 +496,8 @@ test("①-구멍 헛 빨강 — 비슷하지만 정상인 꼴은 0", async () =>
 })
 
 // ①-직접 만든 날짜(결정 161 ④ · 누락 기능 G9 구멍 · 결정 162 G19 짧은 날짜 구멍 — 패키지 날짜 글 자르기 · ISO 글 조각 이어 붙임): 닫은 목록(HAND_DATE_PATHS)마다 1 ·
-// 비슷한 정상 꼴(HAND_DATE_CLEAN — 버전 번호 · + 1 · get 하나 · 개수 글 · 하이픈 공백 · 패키지 날짜 함수 · 짧은 꼴 이어 붙임 · 앞뒤 줄임 · 날짜 아닌 글 자르기)은 0.
-// 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 꼴 목록으로 잼
+// 비슷한 정상 패턴(HAND_DATE_CLEAN — 버전 번호 · + 1 · get 하나 · 개수 글 · 하이픈 공백 · 패키지 날짜 함수 · 짧은 형식 이어 붙임 · 앞뒤 줄임 · 날짜 아닌 글 자르기)은 0.
+// 조사 문서가 걱정한 「정규식 짐작이라 헛 빨강」을 정상 패턴 목록으로 검사함
 test("①-직접 만든 날짜 손 셈 날짜 길 목록마다 1 · 비슷한 정상 꼴 0", async () => {
   for (const p of HAND_DATE_PATHS)
     assert.deepEqual(
@@ -563,7 +563,7 @@ test("② eslint-disable로 끄지 못한다(noInlineConfig) — 규칙 1 + 억�
   assert.equal((await lint(all))["kui/no-arbitrary-width"], 1)
 })
 
-// 결함 F8: 앱 컴포넌트에 넘긴 class(className · *ClassName — 상수 포함)도 둘 다 직접 만든 서피스로 셈(kui 컴포넌트만 1′ 덧칠)
+// 결함 F8: 앱 컴포넌트에 전달한 class(className · *ClassName — 상수 포함)도 둘 다 직접 만든 서피스로 셈(kui 컴포넌트만 1′ 덧칠)
 test("③ 린트 수 = 컴포지션 측정 스크립트 수(같은 자료) — 섞은 쪽 하나", async () => {
   const code = `import { Chip } from "@heroui/react"
 import { Button, Panel } from "kriedombu-ui"
@@ -677,7 +677,7 @@ test("④ bin check — 깨끗한 폴더 0 · 오버라이드 1 · 이유 없는
   assert.equal(bad.status, 1)
   assert.match(
     bad.stderr,
-    /나\. 컴포넌트에 넘김 bad\/page\.tsx:7 <Panel> className/
+    /나\. 컴포넌트에 전달함 bad\/page\.tsx:7 <Panel> className/
   )
 })
 
@@ -692,7 +692,7 @@ test("④ bin check — 루트(<html>)에만 묶인 테마 블록 빨강 · 생�
       writeFileSync(path.join(dir, name, "theme.css"), text)
       return path.join(dir, name)
     }
-    // 사용하는 앱(웹) 꼴 — 선택자를 손으로 루트에 묶음(docs/누락-기능-G-조사.md G12 1-2)
+    // 사용하는 앱(웹) 형태 — 선택자를 직접 루트에 묶음(docs/누락-기능-G-조사.md G12 1-2)
     const leaf = css(
       "leaf",
       [
@@ -710,7 +710,7 @@ test("④ bin check — 루트(<html>)에만 묶인 테마 블록 빨강 · 생�
     assert.match(bad.stderr, /테마 블록 검사 실패 4건/)
     for (const line of [2, 3, 4, 5])
       assert.match(bad.stderr, new RegExp(`leaf/theme\\.css:${line} `))
-    // 고침 — 생성기 root 꼴 · 이름 테마 · 이름 없는 기본 · Atlassian 꼴 짝(html 규칙 + 같은 값의 구역 규칙) · 이유 있는 억제
+    // 고침 — 생성기 root 형식 · 이름 테마 · 이름 없는 기본 · Atlassian 형식 짝(html 규칙 + 같은 값의 스코프 규칙) · 이유 있는 억제
     const fixed = css(
       "fixed",
       [
@@ -759,7 +759,7 @@ const hookLintRun = (file, env = {}) =>
   })
 
 test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표준 오류에 대신 쓸 것) · 잴 것이 아니면 0", () => {
-  // bad/는 기본 잴 폴더(app …) 밖 — 컴포지션 검사(나. 컴포넌트에 넘김)까지 보려고 잴 폴더에 넣음(결함 F16)
+  // bad/는 기본 검사할 폴더(app …) 밖 — 컴포지션 검사(나. 컴포넌트에 전달함)까지 보려고 검사할 폴더에 넣음(결함 F16)
   const hook = (file) => hookLintRun(file, { KUI_CHECK_DIRS: "app,bad" })
   const ok = hook(path.join(APP, "app/page.tsx"))
   assert.equal(ok.status, 0, ok.stderr)
@@ -769,7 +769,7 @@ test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표�
     /kui\/no-heroui-import/,
     /kui\/no-hand-surface/,
     /kui\/no-restyle/,
-    /나\. 컴포넌트에 넘김/,
+    /나\. 컴포넌트에 전달함/,
     /Chip 대신 Tag/,
   ])
     assert.match(bad.stderr, want)
@@ -777,20 +777,20 @@ test("④ hook lint — 고친 파일 하나: 깨끗하면 0 · 걸리면 2(표�
   assert.equal(hook(path.join(ROOT, "README.md")).status, 0)
 })
 
-// 결함 F16(웹 scripts/check-layout.mjs 9곳): hook lint의 컴포지션 검사는 hook stop과 같은 잴 폴더(checkDirs) 안 파일만 — 밖이면 ESLint만(앱 설정 그대로)
+// 결함 F16(웹 scripts/check-layout.mjs 9곳): hook lint의 컴포지션 검사는 hook stop과 같은 검사할 폴더(checkDirs) 안 파일만 — 밖이면 ESLint만(앱 설정 그대로)
 test("④ hook lint — 잴 폴더 밖 파일은 컴포지션 검사를 돌리지 않음(0) · 같은 파일이 잴 폴더 안이면 2 · 잴 폴더 설명은 hook stop과 하나", () => {
   const script = path.join(APP, "scripts/check-layout.mjs")
-  // 기본 잴 폴더(있는 app …) 밖 → ESLint만 · 0
+  // 기본 검사할 폴더(있는 app …) 밖 → ESLint만 · 0
   const outside = hookLintRun(script)
   assert.equal(outside.status, 0, outside.stderr)
-  // 같은 파일을 잴 폴더에 넣으면 컴포지션 검사가 선택자를 「라. 딥 임포트」으로 잡음 → 2
+  // 같은 파일을 검사할 폴더에 넣으면 컴포지션 검사가 선택자를 「라. 딥 임포트」으로 잡음 → 2
   const inside = hookLintRun(script, { KUI_CHECK_DIRS: "app,scripts" })
   assert.equal(inside.status, 2, inside.stderr)
   assert.match(
     inside.stderr,
     /라\. 딥 임포트 scripts\/check-layout\.mjs:3 \[data-slot=panel\]/
   )
-  // 파일 하나를 잴 폴더로 적어도(./ 붙임 · 끝 /) 같은 설명
+  // 파일 하나를 검사할 폴더로 적어도(./ 붙임 · 끝 /) 같은 설명
   assert.equal(
     hookLintRun(script, { KUI_CHECK_DIRS: "./scripts/check-layout.mjs" })
       .status,
@@ -884,14 +884,14 @@ test("④ hook stop — 앱 check: 깨끗하면 0 · 걸리면 2 · 못 잰 rend
   assert.equal(stop({}).status, 0)
   const bad = stop({ KUI_CHECK_DIRS: "bad" })
   assert.equal(bad.status, 2)
-  assert.match(bad.stderr, /끝내지 못합니다[\s\S]*나\. 컴포넌트에 넘김/)
-  // 못 잰 것을 통과로 두지 않는다(D10 ⑥ 둘째 묶음 #7 — 꺼진 서버면 「건너뜀」으로 통과해 바퀴 4-5에서 render가 한 번도 돌지 않음)
+  assert.match(bad.stderr, /끝내지 못합니다[\s\S]*나\. 컴포넌트에 전달함/)
+  // 못 검사한 것을 통과로 두지 않는다(D10 ⑥ 둘째 묶음 #7 — 꺼진 서버면 「건너뜀」으로 통과해 4-5회차에서 render가 한 번도 돌지 않음)
   const down = stop({ KUI_RENDER_URLS: "http://127.0.0.1:9/" })
   assert.equal(down.status, 2, down.stdout)
-  assert.match(down.stderr, /render를 재지 못했습니다/)
+  assert.match(down.stderr, /render를 검사하지 못했습니다/)
   const again = stop({ KUI_RENDER_URLS: "http://127.0.0.1:9/" }, true)
   assert.equal(again.status, 0, again.stderr)
-  assert.match(again.stdout, /render를 재지 못했습니다[\s\S]*막지 않음/)
+  assert.match(again.stdout, /render를 검사하지 못했습니다[\s\S]*막지 않음/)
 })
 
 /** render 설정이 있는 임시 앱 — node_modules를 이으면(withNext) 레포의 next를 쓴다(페이지가 없어 next build는 곧바로 실패) */
@@ -953,13 +953,16 @@ test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 �
   const other = await countingServer()
   const dirs = []
   try {
-    // ① 옛 baseURL(남의 서버) — 부르지 않는다. next가 없으니 「재지 못했습니다」로 막음
+    // ① 옛 baseURL(남의 서버) — 요청하지 않는다. next가 없으니 「검사하지 못했습니다」로 막음
     const a = tmpApp({ baseURL: other.url, paths: ["/"] })
     dirs.push(a)
     const ra = await stopIn(a)
     assert.equal(other.hits(), 0, "남의 서버를 불렀다")
     assert.equal(ra.status, 2, ra.stdout)
-    assert.match(ra.stderr, /render를 재지 못했습니다: next를 찾지 못했습니다/)
+    assert.match(
+      ra.stderr,
+      /render를 검사하지 못했습니다: next를 찾지 못했습니다/
+    )
     // ② 이 앱의 next dev lock(살아 있는 pid · 응답하는 appUrl) — 그 주소를 쓴다
     const b = tmpApp(
       { paths: ["/"] },
@@ -993,7 +996,7 @@ test("④ hook stop — 잴 서버는 이 앱의 것만: render.baseURL에 떠 �
   }
 })
 
-// 가짜 next — build는 받은 KUI_T_MODE를 built.txt에 적고, start는 -p 포트에 그 값을 그린 쪽을 띄운다(결정 159 · 훅이 넘긴 환경을 본다)
+// 가짜 next — build는 받은 KUI_T_MODE를 built.txt에 적고, start는 -p 포트에 그 값을 그린 페이지를 띄운다(결정 159 · 훅이 전달한 환경을 본다)
 const FAKE_NEXT = `const fs = require("fs"), http = require("http"), path = require("path")
 const [cmd, ...a] = process.argv.slice(2)
 const mode = String(process.env.KUI_T_MODE)
@@ -1038,7 +1041,7 @@ test("④ hook stop · appServer — render.env를 훅이 띄우는 next build �
     } finally {
       await s.stop?.()
     }
-    // 훅 — env 없이는 setup 모듈이 로그인하지 못해 재지 못함(어드민이 겪은 것) · env를 적으면 0
+    // 훅 — env 없이는 setup 모듈이 로그인하지 못해 검사하지 못함(어드민이 겪은 것) · env를 적으면 0
     const plain = fakeNextApp({ paths: ["/"], setup: "login.mjs" })
     const review = fakeNextApp({
       paths: ["/"],
@@ -1049,10 +1052,13 @@ test("④ hook stop · appServer — render.env를 훅이 띄우는 next build �
     dirs.push(plain, review, wrong)
     const rp = await stopIn(plain)
     assert.equal(rp.status, 2, rp.stdout)
-    assert.match(rp.stderr, /render를 재지 못했습니다: .*검토 모드가 아닌 서버/)
+    assert.match(
+      rp.stderr,
+      /render를 검사하지 못했습니다: .*검토 모드가 아닌 서버/
+    )
     const rr = await stopIn(review)
-    // 준비가 로그인하고 쪽을 잼(가짜 앱이라 글꼴 등 컴포지션 검사는 걸림 — 여기서 보는 것은 「재지 못함」이 없는지)
-    assert.doesNotMatch(rr.stderr, /재지 못했습니다/, rr.stderr)
+    // 준비가 로그인하고 페이지를 검사함(가짜 앱이라 글꼴 등 컴포지션 검사는 걸림 — 여기서 보는 것은 「재지 못함」이 없는지)
+    assert.doesNotMatch(rr.stderr, /검사하지 못했습니다/, rr.stderr)
     assert.match(rr.stderr, /http:\/\/127\.0\.0\.1:\d+\/ — /, rr.stderr)
     assert.match(
       rr.stdout,
@@ -1062,7 +1068,7 @@ test("④ hook stop · appServer — render.env를 훅이 띄우는 next build �
     assert.equal(rw.status, 2, rw.stdout)
     assert.match(
       rw.stderr,
-      /render\.env는 \{ 이름: "글" \} 꼴이어야 합니다 — KUI_T_MODE/
+      /render\.env는 \{ 이름: "글" \} 형식이어야 합니다 — KUI_T_MODE/
     )
   } finally {
     for (const d of dirs) rmSync(d, { recursive: true, force: true })
@@ -1102,7 +1108,7 @@ test("④ hook stop · render — setup 모듈(render.setup · --setup)로 로�
       dirs.push(d)
       writeFileSync(
         path.join(d, "login.mjs"),
-        // 하이드레이션 전: setup 모듈은 로그인 응답의 쿠키만 받으면 됨(쪽 스크립트가 붙을 것이 없는 글 쪽)
+        // 하이드레이션 전: setup 모듈은 로그인 응답의 쿠키만 받으면 됨(페이지 스크립트가 하이드레이션할 것이 없는 글 페이지)
         "export default async (page, { baseURL }) => { await page.goto(`${baseURL}/login`) }\n"
       )
       writeFileSync(
@@ -1111,21 +1117,21 @@ test("④ hook stop · render — setup 모듈(render.setup · --setup)로 로�
       )
       return d
     }
-    // 준비 없이 — 로그인 앞 화면(primary 버튼 하나)만 잰다
+    // 준비 없이 — 로그인 앞 화면(primary 버튼 하나)만 검사한다
     const plain = await stopIn(app({ paths: ["/orders"] }))
     assert.doesNotMatch(plain.stderr, /주요 액션 3개/, plain.stderr)
-    // setup 모듈 — 로그인 쿠키가 이어져 로그인 뒤 화면(primary 버튼 셋)을 잰다
+    // setup 모듈 — 로그인 쿠키가 이어져 로그인 뒤 화면(primary 버튼 셋)을 검사한다
     const login = await stopIn(app({ paths: ["/orders"], setup: "login.mjs" }))
     assert.equal(login.status, 2, login.stdout)
     assert.match(login.stderr, /주요 액션 3개/)
-    // 준비가 실패 · 모듈이 없음 — 통과로 두지 않고 재지 못함
+    // 준비가 실패 · 모듈이 없음 — 통과로 두지 않고 검사하지 못함
     const broken = await stopIn(
       app({ paths: ["/orders"], setup: "broken.mjs" })
     )
     assert.equal(broken.status, 2, broken.stdout)
     assert.match(
       broken.stderr,
-      /render를 재지 못했습니다: render — setup 모듈 broken\.mjs이 실패했습니다: 비밀번호 칸이 없음/
+      /render를 검사하지 못했습니다: render — setup 모듈 broken\.mjs이 실패했습니다: 비밀번호 칸이 없음/
     )
     const missing = await stopIn(app({ paths: ["/orders"], setup: "없음.mjs" }))
     assert.equal(missing.status, 2, missing.stdout)

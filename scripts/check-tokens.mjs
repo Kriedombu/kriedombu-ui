@@ -1,18 +1,18 @@
-// 토큰 검사 — 테마 토큰 쌍의 대비를 실제 브라우저 색으로 잰다 + 다크 블록 빠짐 + @theme 이름공간 충돌을 막는다 (backlog 7 · B18 · B43)
-// axe는 화면에 그려진 글자만 잰다 — 이 검사는 아직 쓰이지 않은 조합(입력칸 경계 · 고른 칸 · 옅은 글자)까지 토큰에서 막는다
+// 토큰 검사 — 테마 토큰 쌍의 대비를 실제 브라우저 색으로 검사한다 + 다크 블록 빠짐 + @theme 이름공간 충돌을 막는다 (backlog 7 · B18 · B43)
+// axe는 화면에 그려진 글자만 검사한다 — 이 검사는 아직 쓰이지 않은 조합(입력칸 경계 · 선택한 셀 · 옅은 글자)까지 토큰에서 막는다
 // 이 레포의 토큰(보일러플레이트의 프리셋 레지스트리 · app/presets.css는 제거했다 — docs/보일러플레이트-짝.md):
-//   크기 토큰 components/tokens/source.mjs → components/styles/tokens.css(층 kriedombu.tokens) · 테마 넷 —
-//   프리셋 테마 components/themes/darren-web.css(:root 기본 — 데모 앱이 부른다) · darren-admin.css(:root — 어드민 앱이 부르는 것을 같은 층에 덧대어 잰다) ·
+//   크기 토큰 components/tokens/source.mjs → components/styles/tokens.css(레이어 kriedombu.tokens) · 테마 넷 —
+//   프리셋 테마 components/themes/darren-web.css(:root 기본 — 데모 앱이 import한다) · darren-admin.css(:root — 어드민 앱이 import하는 것을 같은 레이어에 덧대어 검사한다) ·
 //   데모 이름 테마 app/_themes/named.css(web · admin) · 데모 시드 테마 app/_themes/seeds.css(seed-1~15 — app/_themes/seeds.json)
-// 범위마다 잰다: 범위 = 프리셋 테마 둘 + 이름 테마([data-kui-theme]) 둘 + 시드 15. 범위마다 라이트 · 다크(<html data-theme class>)
+// 범위마다 검사한다: 범위 = 프리셋 테마 둘 + 이름 테마([data-kui-theme]) 둘 + 시드 15. 범위마다 라이트 · 다크(<html data-theme class>)
 //   다크 블록 빠짐도 막는다: 테마 파일마다 라이트 블록(…[data-theme="light"])이 정한 색 토큰을 그 테마의 다크 블록이 모두 다시 정해야 한다
 //   — 라이트 블록이 :root · [data-kui-theme]에도 걸려, 빠진 색은 라이트 값이 다크에 남는다(대비는 우연히 통과할 수 있다). 인쇄 블록(@media print)은 보지 않는다
-//   크기 토큰에는 색이 없다 — tokens.css에 색 값이 들어가면(테마가 아닌 곳의 색) 빨강
-// 89 자리표시(결정 96 — 보일러플레이트 「자리표시 색 고르게」를 이 레포의 89 Photo 자리표시를 재는 검사로 다시 씀 · 건너뜀 없음):
-//   샘플 화면 /parts/photo의 실제 컴포넌트(사진 없음 · 받지 못함 · 「이미지 준비 중」 글)를 범위마다 라이트 · 다크로 그려 잰다 —
-//   ① 역할 변수: 자리 바탕 = surface-secondary · 자리 그림과 글 = muted(명세 40 「라. 사진」) ② 글 대비 4.5:1(글 --x — WCAG 1.4.3)
-//   ③ 자리 그림 대비 3:1(흐림 0.8을 겹친 색 — WCAG 1.4.11) ④ 자리 바탕이 페이지 바탕과 갈림(명세 89 테스트 「다크에서 자리 바탕과 쪽이 갈림」을 모든 범위 · 두 모드로)
-//   — 기준 ②-④의 수와 범위는 05 「89 자리표시 검사」 [권고]. 잴 칸이 없으면(데모가 바뀜) 빨강
+//   크기 토큰에는 색이 없다 — tokens.css에 색 값이 들어가면(테마가 아닌 곳의 색) 실패
+// 89 자리 표시자(결정 96 — 보일러플레이트 「자리표시 색 고르게」를 이 레포의 89 Photo 자리 표시자를 측정하는 검사로 다시 씀 · 건너뜀 없음):
+//   샘플 화면 /parts/photo의 실제 컴포넌트(사진 없음 · 받지 못함 · 「이미지 준비 중」 글)를 범위마다 라이트 · 다크로 그려 검사한다 —
+//   ① 역할 변수: 자리 표시자 바탕 = surface-secondary · 자리 표시자 그림과 글 = muted(명세 40 「라. 사진」) ② 글 대비 4.5:1(글 --x — WCAG 1.4.3)
+//   ③ 자리 표시자 그림 대비 3:1(흐림 0.8을 겹친 색 — WCAG 1.4.11) ④ 자리 표시자 바탕이 페이지 바탕과 갈림(명세 89 테스트 「다크에서 자리 바탕과 쪽이 갈림」을 모든 범위 · 두 모드로)
+//   — 기준 ②-④의 수와 범위는 05 「89 자리표시 검사」 [권고]. 검사할 영역이 없으면(데모가 바뀜) 실패
 // 사용: pnpm build 뒤 `pnpm check:tokens` · THEMES=web,seed-3 처럼 범위를 좁힌다
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { chromium } from "playwright"
@@ -27,7 +27,7 @@ import { startServer } from "./lib/server.mjs"
 import { WAIT_MS, openReady } from "../tests/lib.mjs"
 
 const failures = []
-// 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 덮는다)
+// 1. @theme 이름공간 충돌 — 레이아웃 변수는 :root에(@theme의 --container-*는 Tailwind 크기 이름이 되어 w-max를 오버라이드한다)
 //    데모 앱의 CSS와 패키지 CSS(컴포넌트 · 토큰 · 테마)를 모두 본다 — 패키지 CSS는 쓰는 앱의 Tailwind와 같은 문서에 들어간다
 const cssIn = (dir) =>
   existsSync(dir)
@@ -119,7 +119,7 @@ for (const file of THEME_FILES) {
       )
   }
 }
-// 크기 토큰(components/styles/tokens.css — 원본 components/tokens/source.mjs)에는 색이 없다 — 색은 테마 몫(00-공통 · 01-테마)
+// 크기 토큰(components/styles/tokens.css — 원본 components/tokens/source.mjs)에는 색이 없다 — 색은 테마가 맡음(00-공통 · 01-테마)
 for (const b of cssBlocks("components/styles/tokens.css"))
   for (const [k, v] of decls(b.body))
     if (COLOR.test(v))
@@ -127,10 +127,10 @@ for (const b of cssBlocks("components/styles/tokens.css"))
         `components/styles/tokens.css ${b.sel} ${k}: ${v.trim()} — 크기 토큰에 색이 들었다(색은 테마 파일에서 — components/tokens/source.mjs)`
       )
 
-// 2. 대비 — [이름, 글자 토큰, 바탕 토큰, 기준]. 바탕이 반투명이면 --background 위에 겹친 색으로 잰다
-//    보일러플레이트의 쌍 가운데 이 레포 테마에 있는 토큰은 그대로, 프리셋 변형 쌍(그림 위 배지 · 자리표시)은 이 레포에서 같은 자리를 칠하는
-//    토큰으로(113 Gallery · 89 Photo), 여기에 명세 01-테마의 대비 쌍(components/theme/generate.ts measure의 ratios — 선택한 줄 ·
-//    진행 · 삭제 버튼 · 페이지 바탕)과 「X-foreground는 X 위」 쌍을 더한다. 첫 화면 칸(hero) 쌍은 이 레포에 그 칸이 없다(대상 없음)
+// 2. 대비 — [이름, 글자 토큰, 바탕 토큰, 기준]. 바탕이 반투명이면 --background 위에 겹친 색으로 검사한다
+//    보일러플레이트의 쌍 가운데 이 레포 테마에 있는 토큰은 그대로, 프리셋 변형 쌍(그림 위 배지 · 자리 표시자)은 이 레포에서 같은 위치를 칠하는
+//    토큰으로(113 Gallery · 89 Photo), 여기에 명세 01-테마의 대비 쌍(components/theme/generate.ts measure의 ratios — 선택한 행 ·
+//    진행 · 삭제 버튼 · 페이지 바탕)과 「X-foreground는 X 위」 쌍을 더한다. 첫 화면 영역(hero) 쌍은 이 레포에 그 영역이 없다(대상 없음)
 const PAIRS = [
   ["본문 글자", "--foreground", "--background", 4.5],
   ["보조 글자", "--muted", "--background", 4.5],
@@ -163,21 +163,21 @@ const PAIRS = [
   ["옅은 칸 링크", "--link", "--panel", 4.5],
   ["옅은 밴드 글자", "--foreground", "--band", 4.5],
   ["옅은 밴드 보조 글자", "--muted", "--band", 4.5],
-  // 지금 위치(81 사이드바 · 80 드로어 지금 줄 — D10 ① 결정 122): 바탕 nav-active 위 accent-soft-foreground 글(아이콘도 같은 색)
+  // 지금 위치(81 사이드바 · 80 드로어 지금 항목 — D10 ① 결정 122): 바탕 nav-active 위 accent-soft-foreground 글(아이콘도 같은 색)
   [
     "지금 위치 글(81 · 80 드로어)",
     "--accent-soft-foreground",
     "--nav-active",
     4.5,
   ],
-  // 보일러플레이트 「그림 위 배지」 → 113 Gallery 자리 칩(.kui-gallery-position — 서피스 90% 위 본문 글)
+  // 보일러플레이트 「그림 위 배지」 → 113 Gallery 위치 칩(.kui-gallery-position — 서피스 90% 위 본문 글)
   [
     "그림 위 자리 칩(113)",
     "--foreground",
     "color-mix(in srgb, var(--surface) 90%, transparent)",
     4.5,
   ],
-  // 보일러플레이트 「자리표시 글자」 → 89 Photo · 110 AspectRatio 자리표시(.kui-aspect — 회색 칸 위 보조 글)
+  // 보일러플레이트 「자리표시 글자」 → 89 Photo · 110 AspectRatio 자리 표시자(.kui-aspect — 회색 영역 위 보조 글)
   ["자리표시 그림 글자(89 · 110)", "--muted", "--surface-secondary", 4.5],
   // 명세 01-테마 대비 쌍(generate.ts measure) 가운데 위에 없는 것
   ["본문 · 페이지 바탕", "--foreground", "--page", 4.5],
@@ -201,7 +201,7 @@ const PAIRS = [
   ["주의 칸 글자", "--warning-foreground", "--warning", 4.5],
   ["옅은 회색 칸 글자", "--default-soft-foreground", "--default-soft", 4.5],
   ["입력 칸 글자", "--field-foreground", "--field-background", 4.5],
-  // 89 시드 색 자리표시(D9 결정 115) — 표지 글은 제 칸 위(placeholder-n-foreground는 placeholder-n 위)
+  // 89 시드 색 자리 표시자(D9 결정 115) — 자리 표시자 글은 제 바탕 위(placeholder-n-foreground는 placeholder-n 위)
   ...[1, 2, 3, 4, 5, 6].map((n) => [
     `시드 색 자리표시 ${n} 글(89)`,
     `--placeholder-${n}-foreground`,
@@ -234,7 +234,7 @@ if (SKIPPED.length)
   )
 const MEASURED = PAIRS.filter((p) => !SKIPPED.includes(p))
 
-// 범위 — [이름, data-kui-theme 값(null = :root 기본), 같은 층에 덧댈 CSS 파일]
+// 범위 — [이름, data-kui-theme 값(null = :root 기본), 같은 레이어에 덧댈 CSS 파일]
 const seedThemes = JSON.parse(readFileSync("app/_themes/seeds.json", "utf8"))
 const ALL_SCOPES = [
   ["darren-web(:root 기본)", null, null],
@@ -256,7 +256,7 @@ if (!SCOPES.length)
 const MODES = ["light", "dark"]
 const BACKGROUNDS = new Map()
 const seedBacks = new Set()
-// 89 자리표시 — [데모 칸, 상태, 글이 있는가]: 사진 없음(이름 · 장식) · 받지 못함(이름 · 장식) · 「이미지 준비 중」(없음 · 받지 못함)
+// 89 자리 표시자 — [데모 영역, 상태, 글이 있는가]: 사진 없음(이름 · 장식) · 받지 못함(이름 · 장식) · 「이미지 준비 중」(없음 · 받지 못함)
 const PHOTO_PATH = "/parts/photo"
 const PHOTO_CELLS = [
   ["none", "none", false],
@@ -267,8 +267,8 @@ const PHOTO_CELLS = [
   ["text160", "failed", true],
 ]
 let photoCells = 0
-// 시간 제한 단위 = 쪽 열기 하나(목차 · 89 데모) 또는 범위 하나의 한 모드(대비 · 89 자리표시). 상한 = 60초 — 2026-12-01 잰 가장 긴 단위 0.5초(/parts/photo 열기)의 120배. 89 데모 열기는 받지 못함을 15초까지 기다리므로(waitForFunction) 그것의 네 배 · LINE_TIMEOUT_MS로 덮음
-//   쪽은 범위마다 같이 쓴다(테마만 바꿔 잰다) — 넘으면 그 단위 이름으로 빨강, 쪽은 끝에 닫는다
+// 시간 제한 단위 = 페이지 열기 하나(목차 · 89 데모) 또는 범위 하나의 한 모드(대비 · 89 자리 표시자). 상한 = 60초 — 2026-12-01 측정한 가장 긴 단위 0.5초(/parts/photo 열기)의 120배. 89 데모 열기는 받지 못함을 15초까지 기다리므로(waitForFunction) 그것의 네 배 · LINE_TIMEOUT_MS로 오버라이드
+//   페이지는 범위마다 같이 쓴다(테마만 바꿔 검사한다) — 넘으면 그 단위 이름으로 실패, 페이지는 끝에 닫는다
 const LIMIT = unitLimit(60_000)
 const unit = (name, fn) =>
   runUnit(name, LIMIT, fn).catch((e) => failures.push(failLine(name, e)))
@@ -277,7 +277,7 @@ const server = await startServer("TOKENS_PORT")
 try {
   const browser = await chromium.launch()
   const page = await browser.newPage()
-  // 붙은 뒤에 테마 속성을 바꾼다 — 하이드레이션 전에 바꾸면 테마 공급자가 붙으며 덮는다(check:test-waits ⑰)
+  // 하이드레이션 후에 테마 속성을 바꾼다 — 하이드레이션 전에 바꾸면 테마 공급자가 하이드레이션되며 오버라이드한다(check:test-waits ⑰)
   await unit("목차 열기", () => openReady(page, server.base + "/"))
   for (const [scopeName, id, extra] of SCOPES)
     for (const mode of MODES)
@@ -288,10 +288,10 @@ try {
             html.setAttribute("data-theme", mode)
             html.classList.remove("light", "dark")
             html.classList.add(mode)
-            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 셈 — ResizeObserver가 건 다시 그림과 무관)
+            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 계산 — ResizeObserver가 건 다시 그림과 무관)
             if (id === null) html.removeAttribute("data-kui-theme")
             else html.setAttribute("data-kui-theme", id)
-            // 덧댈 테마(darren-admin — :root)는 같은 층(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 덮는다
+            // 덧댈 테마(darren-admin — :root)는 같은 레이어(kriedombu.theme)에 나중에 들어와 기본(darren-web)을 오버라이드한다
             document.getElementById("__tokens-extra")?.remove()
             if (extraCss) {
               const st = document.createElement("style")
@@ -345,7 +345,7 @@ try {
             extraCss: extra ? readFileSync(extra, "utf8") : null,
           }
         )
-        // 모드가 걸렸는가 — 같은 범위의 라이트 · 다크 바탕이 달라야(같으면 다크 블록이 안 걸려 라이트를 두 번 잰 것)
+        // 모드가 걸렸는가 — 같은 범위의 라이트 · 다크 바탕이 달라야(같으면 다크 블록이 안 걸려 라이트를 두 번 검사한 것)
         if (
           mode === "dark" &&
           BACKGROUNDS.get(`${scopeName} light`) === r.background
@@ -364,11 +364,11 @@ try {
           seedBacks.add(r.background)
       })
 
-  // 0. 89 자리표시 — 샘플 화면의 실제 컴포넌트를 범위 × 모드마다 잰다(머리 주석 ①-④)
+  // 0. 89 자리 표시자 — 샘플 화면의 실제 컴포넌트를 범위 × 모드마다 검사한다(머리 주석 ①-④)
   const photo = await browser.newPage()
   await unit(`${PHOTO_PATH} 열기`, async () => {
     await openReady(photo, server.base + PHOTO_PATH)
-    // 받지 못함은 붙은 뒤에 정해진다 — 기다려도 오지 않으면 그 칸이 없는 것으로 빨강(아래)
+    // 받지 못함은 하이드레이션 후에 정해진다 — 기다려도 오지 않으면 그 영역이 없는 것으로 실패(아래)
     await photo
       .waitForFunction(
         (ids) =>
@@ -391,7 +391,7 @@ try {
             html.setAttribute("data-theme", mode)
             html.classList.remove("light", "dark")
             html.classList.add(mode)
-            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 셈 — ResizeObserver가 건 다시 그림과 무관)
+            // 크기 안 읽음: 같은 evaluate 안에서 계산된 색만 읽는다(색은 바꾼 즉시 다시 계산 — ResizeObserver가 건 다시 그림과 무관)
             if (id === null) html.removeAttribute("data-kui-theme")
             else html.setAttribute("data-kui-theme", id)
             document.getElementById("__tokens-extra")?.remove()
@@ -428,7 +428,7 @@ try {
               const [a, b] = [lum(x), lum(y)].sort((p, q) => q - p)
               return (a + 0.05) / (b + 0.05)
             }
-            /** 그 요소에서 본 역할 변수의 값 — 범위 · 모드가 같은 자리에서 푼다 */
+            /** 그 요소에서 본 역할 변수의 값 — 범위 · 모드가 같은 위치에서 푼다 */
             const role = (el, name) => {
               const probe = document.createElement("span")
               probe.style.color = `var(${name})`

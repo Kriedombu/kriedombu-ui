@@ -1,9 +1,9 @@
 "use client"
 
-// 예제 페이지 · 루트 오류 화면 app/global-error.tsx(결정 198 ④ E2 · E9) — 루트 레이아웃까지 던지면 이 파일이 루트 레이아웃을 바꿔 그린다.
+// 예제 페이지 · 루트 오류 화면 app/global-error.tsx — 루트 레이아웃까지 던지면 이 파일이 루트 레이아웃을 바꿔 그린다.
 // 그래서 루트 레이아웃(docs/getting-started.md 5절)의 <html> 속성 · 글꼴 · 전역 CSS · 테마(ThemeScript · ThemeConfigProvider)를 여기 다시 둔다 —
 // Next 「global-error … do not include your global styles」. metadata를 낼 수 없어 <title>을 그린다.
-// 링크 라우터(NextRouter)가 없어 「홈으로」는 날 링크로 쪽을 새로 불러온다
+// 링크 라우터(NextRouter)가 없어 「홈으로」는 네이티브 링크로 페이지를 새로 불러온다
 import localFont from "next/font/local"
 import "./globals.css"
 import { useEffect } from "react"

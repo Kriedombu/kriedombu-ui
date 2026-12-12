@@ -1,4 +1,4 @@
-// 10 BackToTop — 명세 10의 테스트 줄 · UC-10
+// 10 BackToTop — 명세 10의 테스트 케이스 · UC-10
 import { WAIT_MS } from "../lib.mjs"
 
 const BTT = '[data-slot="back-to-top"]'
@@ -16,7 +16,7 @@ const down = async (t) => {
   await t.open()
   await to(t, 2200)
   await t.page.locator(BTN).waitFor()
-  // 누르기 전에 스크롤이 멈춘 자리에서
+  // 누르기 전에 스크롤이 멈춘 위치에서
   await t.scrolledTo(null)
 }
 const mainFocused = (t) =>
@@ -201,8 +201,8 @@ export default {
     "두 번 빠르게 · 동작 줄이기 — 버튼이 바로 사라져도 둘째 누름은 아래 본문에 닿지 않음 · 포커스는 본문(UC-10-14 · 결정 186)":
       Object.assign(
         async (t) => {
-          // 동작 줄이기면 첫 누름에 바로 맨 위 → 버튼이 문서에서 빠진다 → 같은 자리 둘째 누름이 그 아래 본문에 떨어진다(고스트 클릭).
-          // 쥔 시계라 두 누름 사이 performance.now가 0 — 부하로 사이가 늘어도 같은 연속 클릭(components/behavior/ghost-click.ts)
+          // 동작 줄이기면 첫 클릭에 바로 맨 위 → 버튼이 문서에서 빠진다 → 같은 위치 두 번째 클릭이 그 아래 본문에 떨어진다(고스트 클릭).
+          // 쥔 시계라 두 클릭 사이 performance.now가 0 — 부하로 사이가 늘어도 같은 연속 클릭(components/behavior/ghost-click.ts)
           await t.openHeld()
           await to(t, 2200)
           await t.page.locator(BTN).waitFor()
@@ -230,8 +230,8 @@ export default {
       ),
     "두 번 빠르게 — 맨 위 · 포커스는 본문": async (t) => {
       await down(t)
-      // 첫 누름의 부드러운 스크롤이 맨 위에 닿으면 버튼이 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 누름 사이가
-      // 부하에서 늘면 둘째 누름이 사라진 버튼 아래의 본문에 닿아 포커스를 옮겼다(DOUBLE_GAP=1500 옛 꼴 「포커스」 빨강) — 두 누름을 쪽 안 한 번에(사이 0)
+      // 첫 클릭의 부드러운 스크롤이 맨 위에 닿으면 버튼이 사라진다(BackToTop — 실제 시간의 스크롤 · 쥔 시계 밖). Playwright 두 클릭 사이가
+      // 부하에서 늘면 두 번째 클릭이 사라진 버튼 아래의 본문에 닿아 포커스를 옮겼다(DOUBLE_GAP=1500 옛 패턴 「포커스」 실패) — 두 클릭을 페이지 안 한 번에(사이 0)
       await t.$(BTN).evaluate((b) => {
         b.click()
         b.click()
@@ -283,7 +283,7 @@ export default {
         }
       },
     "들어오며 움직인 것은 450 뒤 다시 잼": async (t) => {
-      // 다시 재는 AGAIN_MS 450(setTimeout) · 재기(requestAnimationFrame) · 토스트가 올라오는 0.2초 — 쥔 시계로(실제 시간 1초로 재면 부하에서 다시 재기가 늦어 버튼이 토스트 밑에 남았다)
+      // 다시 측정하는 AGAIN_MS 450(setTimeout) · 측정(requestAnimationFrame) · 토스트가 올라오는 0.2초 — 쥔 시계로(실제 시간 1초로 검사하면 부하에서 다시 측정이 늦어 버튼이 토스트 밑에 남았다)
       await t.openHeld()
       await to(t, 2200)
       await t.page.locator(BTN).waitFor()
@@ -299,7 +299,7 @@ export default {
         setTimeout(() => (d.style.bottom = "16px"), 200)
       })
       await t.tick(1000)
-      // 다시 잰 자리가 그려질 때까지
+      // 다시 측정한 위치가 그려질 때까지
       await t.page
         .waitForFunction(
           (b) => {

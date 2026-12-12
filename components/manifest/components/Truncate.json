@@ -3,7 +3,7 @@
   "name": "Truncate",
   "path": "dist/text/Truncate.d.ts",
   "import": "import { Truncate } from \"kriedombu-ui\"",
-  "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 칸 안에서 끊음",
+  "summary": "Truncate — n줄로 자르고 전체를 툴팁으로 · Wrap — 넘치는 낱말을 영역 안에서 끊음",
   "avoid": "긴 글 전체가 중요하면 자르지 않음(Prose)",
   "description": "",
   "jsDocTags": {},

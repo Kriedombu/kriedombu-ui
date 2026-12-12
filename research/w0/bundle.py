@@ -15,7 +15,7 @@ ap=doc('액션플랜.md'); i=ap.index('## 원칙'); k=ap.index('## 훅 · 원문
 out+=sh('1. 원칙 · 과정 20 · 검증 · 문제 14',ap[i:k]+ap[m:n])
 out+=sh('2. 사케 문제 원본',clean(g))
 out+=sh('3. S0 기준(글자 · 간격 · 높이 · radius · 명암비)',doc('S0-기준.md'))
-out+=sh('4. 토큰(DTCG 꼴)','```json\n'+open(R+'research/s0/토큰.json').read()+'```')
+out+=sh('4. 토큰(DTCG 형식)','```json\n'+open(R+'research/s0/토큰.json').read()+'```')
 for t,nm in (('5. 컴포넌트 목록','컴포넌트-목록.md'),('6. 화면 정리','화면-정리.md'),('7. 업계 대조','업계-대조.md'),('8. 나머지 기초','기초-나머지.md'),('9. 팔레트 재료','팔레트.md')): out+=sh(t,doc(nm))
 b=''
 for it in C:

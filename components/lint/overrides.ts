@@ -1,14 +1,14 @@
 // 오버라이드 검사의 몸(시스템 검사 2 — W1-첫일 3절 11 · CLAUDE.md 원칙 1 「시스템이 정하고 화면이 따른다 — 사용하는 앱은 컴포넌트 모양을 덮지 않는다」 ·
 //   00-공통 1-4 「className으로 모양을 덮는 길을 열지 않는다」 · 컴포넌트-사용법 규칙 「className · style을 받지 않는다」).
-// 앱이 `kriedombu-ui check`로 돌리고, 레포의 `pnpm check:overrides`(scripts/check-overrides.mjs)도 같은 bin으로 데모 앱(app/)을 잰다 — 몸은 여기 하나(D10 ②).
-// 파일을 읽지 않는다(bin이 읽어 넘김) — 브라우저 · Node 어디서든 같은 결과
-//   가. CSS 선택자가 컴포넌트 클래스(.kui-*) · 컴포넌트 자리([data-slot]) · HeroUI 클래스(컴포넌트가 감싼 것)를 타기팅
-//   나. kriedombu-ui에서 부른 컴포넌트에 className · style · UNSAFE_className · UNSAFE_style을 넘김
+// 앱이 `kriedombu-ui check`로 돌리고, 레포의 `pnpm check:overrides`(scripts/check-overrides.mjs)도 같은 bin으로 데모 앱(app/)을 검사한다 — 몸은 여기 하나.
+// 파일을 읽지 않는다(bin이 읽어 전달) — 브라우저 · Node 어디서든 같은 결과
+//   가. CSS 선택자가 컴포넌트 클래스(.kui-*) · 컴포넌트 슬롯([data-slot]) · HeroUI 클래스(컴포넌트가 감싼 것)를 타기팅
+//   나. kriedombu-ui에서 import한 컴포넌트에 className · style · UNSAFE_className · UNSAFE_style을 전달함
 //   다. 앱 요소의 className에 컴포넌트 클래스(kui-…) — 컴포넌트의 모양을 빌려 씀 · Tailwind 임의 선택자([&_.kui-…])
-//   라. 앱 코드 글자 속 `.kui-` · `[data-slot="컴포넌트 자리"]` 선택자(querySelector · <style> 글) — 컴포넌트 안쪽을 부름
+//   라. 앱 코드 글자 속 `.kui-` · `[data-slot="컴포넌트 자리"]` 선택자(querySelector · <style> 글) — 컴포넌트 안쪽을 참조함
 //   마. 앱 요소에 컴포넌트의 data-slot(컴포넌트가 쓰는 이름)을 달아 컴포넌트 규칙(인쇄 · 포커스 등)을 빌림
 //   바. style 안에서 컴포넌트 토큰(--kui-*) · 역할 색(--accent …) · HeroUI 변수(--disabled-opacity …)를 다시 정함
-//   사. 디스플레이 스케일 토큰(--kui-display-* — 결정 161 G5 닫힌 꼴)을 앱 CSS · 코드 글자가 부름 — 읽기만 해도 막는다(쓰는 길은 템플릿 자료 header.size="display" · 히어로 · 배너 자리)
+//   사. 디스플레이 스케일 토큰(--kui-display-* — 닫힌 형식)을 앱 CSS · 코드 글자가 참조함 — 읽기만 해도 막는다(쓰는 길은 템플릿 데이터 header.size="display" · 히어로 · 배너 슬롯)
 // 허용: 데모 배치 클래스(demo-*) · 토큰을 읽기만 하는 것(var(--kui-…)) · 테마 · 밀도 · radius 컨텍스트(data-kui-theme · data-density · data-radius) ·
 //   모양 없는 컴포넌트(PLAIN_PARTS) · 억제 주석(`kui-allow overrides: 이유` — 같은 줄 또는 윗줄 · 장부에 셈)
 import { ESCAPE, PLAIN_PARTS } from "./assembly.ts"
@@ -21,7 +21,7 @@ export type OverrideFinding = {
   text: string
 }
 export type OverrideData = {
-  /** 컴포넌트 자리 이름(data-slot) */
+  /** 컴포넌트 슬롯 이름(data-slot) */
   slots: ReadonlySet<string>
   /** HeroUI 클래스 이름(@heroui/styles CSS에서) */
   hero: ReadonlySet<string>
@@ -33,7 +33,7 @@ const PKG = /^kriedombu-ui(\/.*)?$/
 /** 디스플레이 스케일 토큰 이름(사.) */
 const DISPLAY_TOKEN = /--kui-display-[\w-]*/g
 
-/** <Tag … > 의 깊이 0 속성 이름 · 자리(중괄호 · 문자열 안은 건너뜀) */
+/** <Tag … > 의 깊이 0 속성 이름 · 위치(중괄호 · 문자열 안은 건너뜀) */
 function attrsAt(
   text: string,
   start: number
@@ -82,7 +82,7 @@ export function escaped(lines: readonly string[], line: number, rule: string) {
   return false
 }
 
-/** 파일 묶음 → 오버라이드 찾은 것 · 억제로 넘긴 것 · 모양 없는 컴포넌트 사용 수 */
+/** 파일 세트 → 오버라이드 찾은 것 · 억제한 것 · 모양 없는 컴포넌트 사용 수 */
 export function findOverrides(
   files: readonly { file: string; text: string }[],
   data: OverrideData
@@ -109,7 +109,7 @@ export function findOverrides(
       for (const s of selectors(src, file)) {
         const why: string[] = []
         if (/\.kui-/.test(s.text)) why.push("컴포넌트 클래스")
-        if (/\[data-slot/.test(s.text)) why.push("컴포넌트 자리")
+        if (/\[data-slot/.test(s.text)) why.push("컴포넌트 슬롯")
         const heroHit = [...s.text.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)]
           .map((m) => m[1])
           .filter((c) => data.hero.has(c) && !c.startsWith("demo-"))
@@ -152,7 +152,7 @@ export function findOverrides(
         if (/^(className|style|UNSAFE_className|UNSAFE_style)$/.test(a.name))
           add(
             lineOf(text, a.index),
-            "나. 컴포넌트에 넘김",
+            "나. 컴포넌트에 전달함",
             `<${m[1]}${m[2] ?? ""}> ${a.name}`
           )
     }
@@ -184,7 +184,7 @@ export function findOverrides(
       if (data.slots.has(m[2]) && !m[2].startsWith("demo-"))
         add(
           lineOf(text, m.index),
-          "마. 컴포넌트 자리를 빌림",
+          "마. 컴포넌트 슬롯을 빌림",
           `<${m[1]} data-slot="${m[2]}">`
         )
     // 바. style 안 변수 다시 정하기 — 객체 열쇠 "--이름": 또는 setProperty("--이름"

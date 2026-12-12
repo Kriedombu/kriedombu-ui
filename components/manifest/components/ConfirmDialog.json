@@ -5,7 +5,7 @@
   "import": "import { ConfirmDialog } from \"kriedombu-ui\"",
   "summary": "되돌릴 수 없거나 크게 바꾸는 일 전에 물을 때 — 삭제 · 취소 · 입금 확인",
   "avoid": "복원할 수 있으면 묻지 않음(UndoList · 토스트) · 입력 칸이 있으면 FormDialog",
-  "description": "확인 창 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다",
+  "description": "확인 다이얼로그 — 되돌릴 수 없거나 크게 바꾸는 일을 하기 전에 묻는다",
   "jsDocTags": {},
   "layer": "유기체",
   "layerEn": "Organisms",

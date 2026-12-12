@@ -25,7 +25,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "라벨(필수 — 칸의 접근 가능한 이름)"
+      "description": "라벨(필수 — 필드의 접근 가능한 이름)"
     },
     "aria-label": {
       "required": false,
@@ -45,7 +45,7 @@
       "tsType": {
         "name": "ReactNode"
       },
-      "description": "오류 글 — 도움말 자리에 나와 아래가 밀리지 않음"
+      "description": "오류 글 — 도움말 위치에 나와 아래가 밀리지 않음"
     },
     "warningMessage": {
       "required": false,
@@ -119,7 +119,7 @@
       "tsType": {
         "name": "FieldWidth"
       },
-      "description": "칸 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)"
+      "description": "필드 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)"
     },
     "showCount": {
       "required": false,

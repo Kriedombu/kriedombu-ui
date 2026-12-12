@@ -3,7 +3,7 @@
   "name": "SideNavRailToggle",
   "path": "dist/nav/SideNav.d.ts",
   "import": "import { SideNavRailToggle } from \"kriedombu-ui\"",
-  "summary": "어드민 왼쪽 막대 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
+  "summary": "어드민 왼쪽 사이드바 — 접기 · 펼침 · 하위 펼침 · 좁으면 드로어(모양은 대런 어드민 그대로)",
   "avoid": "웹 헤더 메뉴는 NavLinks · NavDrawer · 점 표기(SideNav.Root)는 서버 컴포넌트에서 undefined — 이름 SideNavRoot · SideNavTrigger · SideNavRailToggle로(서버에서도 됨)",
   "description": "상단 바 접기 · 펼치기 버튼 — 넓은 너비에서만. SideNav.RailToggle과 같다",
   "jsDocTags": {},
@@ -43,7 +43,7 @@
     {
       "id": "side-nav-rail-toggle--2",
       "name": "대신 쓰는 템플릿 AdminFrame — 사용법",
-      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n// 접힘 기억은 앱 몫 — 서버 레이아웃이 (await cookies()).get(\"adminnav\")로 읽어 initialRail을 넘기고, 바뀌면 쿠키에 적는다\n<AdminFrame\n  brand={{ name: \"관리\" }}\n  nav={groups}\n  crumbs={[{ label: \"대시보드\" }]}\n  user={{\n    name: me.name,\n    description: me.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  defaultIsRail={initialRail}\n  onRailChange={(rail) => {\n    document.cookie = `adminnav=${rail ? \"rail\" : \"open\"}; path=/; max-age=31536000; samesite=lax`\n  }}\n>\n  {children}\n</AdminFrame>"
+      "snippet": "import { AdminFrame } from \"kriedombu-ui\"\n\n// 접힘 기억은 앱이 맡음 — 서버 레이아웃이 (await cookies()).get(\"adminnav\")로 읽어 initialRail을 전달하고, 바뀌면 쿠키에 적는다\n<AdminFrame\n  brand={{ name: \"관리\" }}\n  nav={groups}\n  crumbs={[{ label: \"대시보드\" }]}\n  user={{\n    name: me.name,\n    description: me.email,\n    items: [\n      [{ label: \"내 계정\", href: \"/me\" }],\n      [{ label: \"로그아웃\", onPress: signOut }],\n    ],\n  }}\n  defaultIsRail={initialRail}\n  onRailChange={(rail) => {\n    document.cookie = `adminnav=${rail ? \"rail\" : \"open\"}; path=/; max-age=31536000; samesite=lax`\n  }}\n>\n  {children}\n</AdminFrame>"
     },
     {
       "id": "side-nav-rail-toggle--3",

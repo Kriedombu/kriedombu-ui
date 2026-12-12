@@ -1,7 +1,7 @@
 "use client"
 
-// 57 입력 창 · 안내 창 — Esc · 바깥 · ×로 닫힌다. 바뀐 것이 있으면 넷(Esc · 바깥 · × · 취소) 모두 안내를 거친다(명세 50 공통 가 2).
-// 칸 검사와 거절 처리는 대런 웹 order-actions.tsx · 어드민 suspend-dialogs.tsx에서, 닫는 법은 판정에서
+// 57 폼 다이얼로그 · 안내 다이얼로그 — Esc · 바깥 · ×로 닫힌다. 바뀐 것이 있으면 넷(Esc · 바깥 · × · 취소) 모두 안내를 거친다(명세 50 공통 가 2).
+// 필드 검사와 거절 처리는 대런 웹 order-actions.tsx · 어드민 suspend-dialogs.tsx에서, 닫는 법은 판정에서
 import { Modal } from "@heroui/react"
 import {
   useEffect,
@@ -40,9 +40,9 @@ type Common = DomProps &
   OverlayProps & {
     title: ReactNode
     children: ReactNode
-    /** 입력 창에서는 버튼 그룹 왼쪽, 안내 창에서는 아래 줄 */
+    /** 폼 다이얼로그에서는 버튼 그룹 왼쪽, 안내 다이얼로그에서는 아래 줄 */
     footer?: ReactNode
-    /** 연 버튼이 사라졌을 때 포커스가 갈 자리(없으면 본문) */
+    /** 연 버튼이 사라졌을 때 포커스가 갈 위치(없으면 본문) */
     returnFocus?: RefObject<HTMLElement | null>
   }
 export type FormDialogProps = Common &
@@ -56,7 +56,7 @@ export type FormDialogProps = Common &
         /** 쓰는 쪽이 정하면 안의 상태를 쓰지 않는다 — 처리 중이 끝나면(error가 없으면) 닫힌다 */
         isPending?: boolean
         pendingLabel?: string
-        /** 처리 중 글 옆 스피너의 자리(1 Button spinnerPlacement · W2 D2 1) */
+        /** 처리 중 글 옆 스피너의 위치(1 Button spinnerPlacement · W2 D2 1) */
         spinnerPlacement?: SpinnerPlacement
         submitLabel?: string
         cancel?: string
@@ -112,7 +112,7 @@ function FormContent({
   const pendingEnd = usePendingEnd(isPending)
   useFieldLock(content, isWorking)
 
-  // 처음 포커스는 첫 칸 — 앱이 autoFocus를 준 칸이 있으면 그대로
+  // 처음 포커스는 첫 필드 — 앱이 autoFocus를 준 필드가 있으면 그대로
   useEffect(() => {
     const el = content.current
     if (!el || el.contains(document.activeElement)) return
@@ -138,7 +138,7 @@ function FormContent({
         isOk = !latestError.current
       } else isOk = true
     } catch {
-      // 열린 채 둔다 — 값은 그대로, 이유는 error나 칸의 오류로
+      // 열린 채 둔다 — 값은 그대로, 이유는 error나 필드의 오류로
     }
     running.current = false
     setBusy(false)
@@ -189,7 +189,7 @@ function FormContent({
   )
 }
 
-/** 입력 창 · 안내 창(kind="info") */
+/** 폼 다이얼로그 · 안내 다이얼로그(kind="info") */
 export function FormDialog(props: FormDialogProps) {
   const {
     trigger,
@@ -289,7 +289,7 @@ export function FormDialog(props: FormDialogProps) {
                 )}
               </>
             )}
-            {/* 창 위의 안내 — 이 창 안에 두어야 포커스가 위 창에만 돈다 */}
+            {/* 다이얼로그 위의 안내 — 이 다이얼로그 안에 두어야 포커스가 위 다이얼로그에만 돈다 */}
             <ConfirmInner
               data-leave="dialog"
               isOpen={isAsking}

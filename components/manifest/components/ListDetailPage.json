@@ -3,7 +3,7 @@
   "name": "ListDetailPage",
   "path": "dist/templates/ListDetailPage.d.ts",
   "import": "import { ListDetailPage } from \"kriedombu-ui\"",
-  "summary": "목록 옆에 고른 줄의 상세를 붙이는 화면(신청서 검토) — 부모 800부터 표 1fr + 상세 400, 아래는 한 번에 하나",
+  "summary": "목록 옆에 고른 행의 상세를 붙이는 화면(신청서 검토) — 부모 800부터 표 1fr + 상세 400, 아래는 한 번에 하나",
   "avoid": "상세를 다른 주소로 여는 목록은 ListPage + DetailPage",
   "description": "목록 옆 상세 템플릿",
   "jsDocTags": {},
@@ -31,14 +31,14 @@
       "tsType": {
         "name": "{ label: string; children: ReactNode; isEmpty?: boolean }"
       },
-      "description": "목록 칸 — 이름 · 내용 · 비었는지"
+      "description": "목록 영역 — 이름 · 내용 · 비었는지"
     },
     "detail": {
       "required": false,
       "tsType": {
         "name": "DomProps & { label: string; children: ReactNode }"
       },
-      "description": "상세 칸 — 이름 · 내용(없으면 한 열)"
+      "description": "상세 영역 — 이름 · 내용(없으면 한 열)"
     },
     "showDetail": {
       "required": false,
@@ -48,14 +48,14 @@
       "defaultValue": {
         "value": "false"
       },
-      "description": "좁은 너비에서 상세만 보임(머리 · 목록 숨음)"
+      "description": "좁은 너비에서 상세만 보임(헤더 · 목록 숨음)"
     },
     "announce": {
       "required": false,
       "tsType": {
         "name": "string"
       },
-      "description": "줄을 바꿨을 때 한 번 읽는 글"
+      "description": "행을 바꿨을 때 한 번 읽는 글"
     },
     "ref": {
       "required": false,

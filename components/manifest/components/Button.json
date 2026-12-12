@@ -50,7 +50,7 @@
       "defaultValue": {
         "value": "\"md\""
       },
-      "description": "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 자리의 작은 버튼 그룹 — SplitPane 너비 버튼)"
+      "description": "md(기본) · sm(섹션의 「수정」 · 표 안 처리) · xs(좁은 영역의 작은 버튼 그룹 — SplitPane 너비 버튼)"
     },
     "fullWidth": {
       "required": false,
@@ -91,7 +91,7 @@
       "defaultValue": {
         "value": "\"start\""
       },
-      "description": "처리 중 글을 보일 때 스피너의 자리 — start(글 앞) · end(글 뒤)"
+      "description": "처리 중 글을 보일 때 스피너의 위치 — start(글 앞) · end(글 뒤)"
     },
     "labels": {
       "required": false,

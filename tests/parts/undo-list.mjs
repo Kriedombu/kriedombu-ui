@@ -1,4 +1,4 @@
-// 43 UndoList — 명세 30의 43 테스트 줄 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
+// 43 UndoList — 명세 30의 43 테스트 · 05 30-3 · 30-15 · 30-19 · 30-20 · UC-43
 import { hydrated } from "../overlay-lib.mjs"
 import { WAIT_MS } from "../lib.mjs"
 
@@ -19,8 +19,8 @@ export default [
     tests: {
       "삭제 — 묻지 않고 그 자리에 글과 실행 취소 · onRemove 한 번 · 포커스는 그 실행 취소(UC-43-01 · 05 30-19)":
         async (t) => {
-          // 0.5초 막음은 performance.now로 잰다(UndoList.tsx) — 쥔 시계로. 실제 시간이면 부하에서 두 누름 사이가 0.5초를 넘어
-          // 둘째 누름이 그 자리에 생긴 실행 취소를 눌렀다(DOUBLE_GAP=600 옛 꼴 30초 멈춤)
+          // 0.5초 막음은 performance.now로 측정한다(UndoList.tsx) — 쥔 시계로. 실제 시간이면 부하에서 두 클릭 사이가 0.5초를 넘어
+          // 두 번째 클릭이 같은 위치에 생긴 실행 취소를 눌렀다(DOUBLE_GAP=600 옛 패턴 30초 멈춤)
           await t.openHeld()
           await hydrated(t, del("list", "친환경 완충재"))
           const y = (await t.rect(item("list", 1))).y
@@ -63,11 +63,11 @@ export default [
         },
       "실행 취소 — 같은 자리 · onUndo 한 번 · 「복원했습니다」 · 포커스는 살린 줄의 삭제(UC-43-02 · 05 30-15)":
         async (t) => {
-          // 0.5초 막음은 performance.now로 잰다 — 쥔 시계로(두 번 누름 사이가 부하에서 0.5초를 넘으면 두 번째 누름이 다시 지운다)
+          // 0.5초 막음은 performance.now로 측정한다 — 쥔 시계로(두 번 클릭 사이가 부하에서 0.5초를 넘으면 두 번째 클릭이 다시 지운다)
           await t.openHeld()
           await hydrated(t, del("list", "친환경 완충재"))
           await t.page.locator(del("list", "친환경 완충재")).click()
-          // 0.5초 안의 누름은 삭제의 두 번째 누름으로 버린다
+          // 0.5초 안의 클릭은 삭제의 두 번째 클릭으로 버린다
           await t.tick(600)
           await t.dbl(t.page.locator(undoBtn("list", "친환경 완충재")))
           await t.page.locator(del("list", "친환경 완충재")).waitFor()

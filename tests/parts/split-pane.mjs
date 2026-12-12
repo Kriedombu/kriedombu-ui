@@ -1,4 +1,4 @@
-// 94 SplitPane — 명세 40의 94 · 05 40-14 · 40-28-30의 테스트 줄과 유즈케이스
+// 94 SplitPane — 명세 40의 94 · 05 40-14 · 40-28-30의 테스트와 유즈케이스
 const forced = (f) => Object.assign(f, { context: { forcedColors: "active" } })
 const bar = (id) => `[data-testid="${id}"] [role="separator"]`
 const w = (t, s) => t.$(s).evaluate((e) => e.getBoundingClientRect().width)
@@ -109,7 +109,7 @@ export default [
               .split(" ")
               .map((id) => document.getElementById(id)?.dataset.pane),
           }))
-          // APG Window Splitter — aria-controls는 앞 칸(primary pane) 하나
+          // APG Window Splitter — aria-controls는 앞 영역(primary pane) 하나
           t.eq(
             [m.orient, m.now, m.controls],
             ["vertical", "50", ["start"]],
@@ -253,7 +253,7 @@ export default [
           0,
           "다른 칸은 그대로"
         )
-        // 따로 스크롤하는 칸은 키로 닿는다(넘칠 때만) · 이름은 구역 이동 버튼의 글
+        // 따로 스크롤하는 영역은 키로 닿는다(넘칠 때만) · 이름은 영역 이동 버튼의 글
         t.eq(await cells.first().getAttribute("tabindex"), "0", "넘친 칸 Tab")
         t.eq(await cells.last().getAttribute("tabindex"), null, "안 넘친 칸")
         t.ok(

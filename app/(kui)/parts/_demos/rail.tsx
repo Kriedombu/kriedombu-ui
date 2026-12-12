@@ -42,7 +42,7 @@ function Card({ i, hidden }: { i: number; hidden?: string }) {
 }
 const cards = (n: number) =>
   Array.from({ length: n }, (_, i) => <Card key={i} i={i} />)
-/** 스크린샷 비교 짝(데모 91 — 상품 카드 넷 × 2)과 같은 칸: 자리표시 사진 · 재고 꼬리 · 이름 · 규격 · 금액 */
+/** 스크린샷 비교 짝(데모 91 — 상품 카드 넷 × 2)과 같은 칸: 자리 표시자 사진 · 재고 꼬리 · 이름 · 규격 · 금액 */
 const SAMPLE_PRODUCTS = [
   ["이중골 택배 박스 A-12", "25개 묶음", 14500, "재고 있음", "success"],
   ["친환경 완충재 벌집지 롤", "너비 500mm · 100m", 23900, "", ""],
@@ -214,7 +214,7 @@ export default function RailDemo() {
   const closed = useCallback(() => setPhase("closed"), [])
   return (
     <>
-      <Section id="twelve" title="열두 장 — 머리 버튼 · 점">
+      <Section id="twelve" title="열두 장 — 헤더 버튼 · 점">
         <Rail
           data-testid="r12"
           title="추천 상품"
@@ -283,7 +283,7 @@ export default function RailDemo() {
       <Section
         id="sides"
         title="앞뒤 화살표 — controls sides"
-        note="리스트 양 끝 위에 겹친 이전 · 다음 버튼(Gallery 화살표와 같은 모양). 끝에 닿은 화살표는 감추고 키보드 포커스가 닿으면 보입니다"
+        note="리스트 양 끝 위에 겹친 이전 · 다음 버튼(Gallery 화살표와 같은 모양). 끝에 닿은 화살표는 숨기고 키보드 포커스가 닿으면 보입니다"
       >
         <Rail
           data-testid="rsides"

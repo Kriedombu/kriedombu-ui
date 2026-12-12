@@ -35,15 +35,15 @@ const STATES = [
 /** 기준 날 — 그림이 날마다 바뀌지 않게 고정(컴포넌트는 시계를 보지 않는다 · 앱이 서버 시각 하나로 준다) */
 const TODAY = "2026-12-07"
 
-/** 판정 G9-1 … G9-8(docs/누락-기능-G-판정.md) · G19-1 … 4(docs/누락-기능-G15-G27-판정.md) 꼴 사례 — 서버와 브라우저가 같은 글(런타임 ICU 없음 · 결정 121) */
+/** 날짜 형식 사례 — 서버와 브라우저가 같은 글(런타임 ICU 없음) */
 const DATE_TEXTS = [
-  { label: "숫자 꼴(기본)", value: dateText("2026-10-12") },
+  { label: "숫자 형식(기본)", value: dateText("2026-10-12") },
   {
-    label: "월일 꼴",
+    label: "월일 형식",
     value: dateText("2026-10-12", { style: "monthDay", today: TODAY }),
   },
   {
-    label: "월일 꼴 + 요일",
+    label: "월일 형식 + 요일",
     value: dateText("2026-10-12", {
       style: "monthDay",
       weekday: true,
@@ -59,11 +59,11 @@ const DATE_TEXTS = [
     }),
   },
   {
-    label: "긴 꼴 + 요일",
+    label: "긴 형식 + 요일",
     value: dateText("2026-10-12", { style: "long", weekday: true }),
   },
   {
-    label: "기간(월일 꼴)",
+    label: "기간(월일 형식)",
     value: dateRangeText("2026-12-29", "2027-01-04", {
       style: "monthDay",
       today: TODAY,
@@ -72,15 +72,15 @@ const DATE_TEXTS = [
   { label: "시각이 든 값의 날짜", value: dateText("2026-12-06T15:30:00Z") },
   { label: "날짜 + 시각", value: dateTimeText("2026-12-07T00:05:00Z") },
   {
-    label: "짧은 꼴(차트 축)",
+    label: "짧은 형식(차트 축)",
     value: dateText("2026-10-12", { style: "short", today: TODAY }),
   },
   {
-    label: "짧은 꼴 · 기준 날과 다른 해",
+    label: "짧은 형식 · 기준 날과 다른 해",
     value: dateText("2025-12-29", { style: "short", today: TODAY }),
   },
   {
-    label: "짧은 꼴 기간(툴팁 · 글 요약)",
+    label: "짧은 형식 기간(툴팁 · 글 요약)",
     value: dateRangeText("2026-11-16", "2026-11-22", {
       style: "short",
       today: TODAY,
@@ -252,10 +252,7 @@ export default function DateFieldDemo() {
           />
         </div>
       </Section>
-      <Section
-        id="date-text"
-        title="날짜 글 — 꼴 넷 · 요일 · 연도 · 시각(누락 기능 G9 · G19)"
-      >
+      <Section id="date-text" title="날짜 글 — 형식 넷 · 요일 · 연도 · 시각">
         <DetailList data-testid="date-text" items={DATE_TEXTS} />
       </Section>
       <Section id="early" title="하이드레이션 전">

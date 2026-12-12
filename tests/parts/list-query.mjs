@@ -1,4 +1,4 @@
-// 101 useListQuery 묶음 — 명세 70의 테스트 줄 · UC-101 · 05 70-7 · 05 60·70-17
+// 101 useListQuery 세트 — 명세 70의 테스트 케이스 · UC-101 · 05 70-7 · 05 60·70-17
 import { countRsc, holdScripts, pick, press } from "../behavior-lib.mjs"
 import { hydrated } from "../overlay-lib.mjs"
 import { CLOCK_T0, WAIT_MS } from "../lib.mjs"
@@ -9,7 +9,7 @@ const start = async (t, query = "") => {
   await t.page.goto(`${t.base}/parts/list-query${query}`, { waitUntil: "load" })
   await hydrated(t, '[data-testid="q"]')
 }
-/** 시계를 테스트가 쥐고 연다(t.openHeld와 같은 차례 — 이 묶음은 start로 연다). 디바운스 300은 그 뒤 t.tick으로만 간다 */
+/** 시계를 테스트가 쥐고 연다(t.openHeld와 같은 차례 — 이 세트는 start로 연다). 디바운스 300은 그 뒤 t.tick으로만 간다 */
 const startHeld = async (t, query = "") => {
   await t.page.clock.install({ time: new Date(CLOCK_T0) })
   await start(t, query)
@@ -17,7 +17,7 @@ const startHeld = async (t, query = "") => {
 }
 const instant = async (t) =>
   ((await t.$("@instant-log").textContent()) ?? "").split("|").filter(Boolean)
-/** 알린 차례가 want가 될 때까지(쥔 시계에서 알림 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 빨강 */
+/** 알린 차례가 want가 될 때까지(쥔 시계에서 알림 뒤 React가 그리기를 기다림) — 끝내 아니면 그 값으로 실패 */
 const instantIs = async (t, want, what) => {
   await t.page
     .waitForFunction(
@@ -38,7 +38,7 @@ const urlHas = (t, re) =>
   })
 /** 앞 화면(미리 받기 없는 파일)을 두고 데모로 — 뒤로 갈 곳 */
 const fromBlank = async (t, query = "") => {
-  // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+  // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
   await t.page.goto(`${t.base}/icon.svg`)
   await start(t, query)
 }
@@ -245,7 +245,7 @@ export default {
             document.querySelector('[data-testid="count"]')?.textContent ?? ""
           )
         )
-        // 거른 글이 뜬 때 = 디바운스가 돌아 브라우저에서 거르기로 정한 때(서버로 보낸다면 같은 자리에서 나감) — 나간 요청이 끝난 뒤 센다
+        // 거른 글이 뜬 때 = 디바운스가 돌아 브라우저에서 거르기로 정한 때(서버로 보낸다면 같은 위치에서 나감) — 나간 요청이 끝난 뒤 센다
         await rsc.settled()
         t.eq(rsc.n, 0, "서버 요청 0")
         t.ok(!search(t).has("q"), "주소에 검색어 없음")
@@ -266,7 +266,7 @@ export default {
     "UC-101-13 자바스크립트 없이 검색 폼 — GET · keepFor가 다른 조건을 싣고 검색어 · 페이지는 뺌":
       Object.assign(
         async (t) => {
-          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+          // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
           await t.page.goto(
             `${t.base}/parts/list-query?status=ship&sort=name&page=2&q=old`
           )
@@ -355,7 +355,7 @@ export default {
       await hydrated(t, '[data-testid="q"]')
       t.eq([await t.$("@count").textContent(), await rows(t)], a, "새로고침")
       const other = await t.page.context().newPage()
-      // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(누름 · 표시 없음)
+      // 하이드레이션 전 읽기: 서버가 그린 글 · 값만 읽는다(클릭 · 표시 없음)
       await other.goto(
         `${t.base}/parts/list-query?status=ship&sort=name&page=2`
       )

@@ -1,4 +1,4 @@
-// 99 RadarChart · AxisBars — 명세 40의 테스트 줄 · 유즈케이스 UC-99 · 05 40-35 · 36
+// 99 RadarChart · AxisBars — 명세 40의 테스트 · 유즈케이스 UC-99 · 05 40-35 · 36
 import { axe } from "../axe.mjs"
 import { ease, motionS } from "../lib.mjs"
 
@@ -237,7 +237,7 @@ export default {
       async (t) => {
         await t.open()
         const rows = t.page.locator(q("axis", ".kui-axis-row"))
-        // 자라는 모션이 끝난 뒤 잰다
+        // 자라는 모션이 끝난 뒤 측정한다
         await t.page.waitForFunction(() =>
           document.getAnimations().every((a) => a.playState !== "running")
         )

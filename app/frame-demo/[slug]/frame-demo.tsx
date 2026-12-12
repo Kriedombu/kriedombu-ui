@@ -1,10 +1,10 @@
 "use client"
 
 // 셸 템플릿 셋의 데모 — SiteFrame(웹) · AdminFrame(어드민) · PlainFrame(셸 없음). 본문은 페이지 템플릿 하나(OverviewPage · FocusPage)
-// ?shell= — 웹 셸 자리(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문) · 어드민 사용자 메뉴(G2 — 없으면 user.items · bare 사람만)
-// ?current= — 어드민 지금 위치를 앱이 정함(G2 current) · 접힘 기억은 쿠키(서버 page.tsx가 읽음 · onRailChange가 적음 — 앱 몫)
-// ?bottom= · ?body= — 아래 고정 막대 사례(결정 161 G14 · check:layout 10): 화면 높이 템플릿(FocusPage · 오류 쪽 · 목록 옆 상세 800+) 옆에
-//   StickyBar(bar) · 앱 막대 + 저장 막대(two — 쌓음). 짧은 쪽이 막대 높이만큼 헛 스크롤되거나 칸 아래 끝이 막대에 가리면 빨강
+// ?shell= — 웹 셸 슬롯(결정 161 G1 — 없으면 모두 · bare 꼭 받는 것만 · long 긴 본문) · 어드민 사용자 메뉴(G2 — 없으면 user.items · bare 사람만)
+// ?current= — 어드민 지금 위치를 앱이 정함(G2 current) · 접힘 기억은 쿠키(서버 page.tsx가 읽음 · onRailChange가 적음 — 앱이 맡음)
+// ?bottom= · ?body= — 하단 고정 바 사례(결정 161 G14 · check:layout 10): 화면 높이 템플릿(FocusPage · 오류 페이지 · 목록 옆 상세 800+) 옆에
+//   StickyBar(bar) · 앱 바 + 저장 바(two — 스택). 짧은 페이지가 바 높이만큼 헛 스크롤되거나 영역 아래 끝이 바에 가리면 실패
 import { useRef } from "react"
 import { BarChart3, Home, Package, ShoppingCart } from "lucide-react"
 import {
@@ -68,16 +68,16 @@ function Body({ title }: { title: string }) {
   return (
     <OverviewPage
       width="full"
-      header={{ title, description: "본문 자리 — 페이지 템플릿 하나를 둡니다" }}
+      header={{ title, description: "본문 슬롯 — 페이지 템플릿 하나를 둡니다" }}
     >
-      <Panel title="첫 판" headingLevel={2} data-testid="body-panel">
-        <p>템플릿은 영역(머리 · 메뉴 · 본문 · 바닥)과 그 순서만 정합니다.</p>
+      <Panel title="첫 패널" headingLevel={2} data-testid="body-panel">
+        <p>템플릿은 영역(헤더 · 메뉴 · 본문 · 바닥)과 그 순서만 정합니다.</p>
       </Panel>
     </OverviewPage>
   )
 }
 
-/** 앱의 아래 고정 막대(어드민 검토 막대 꼴 — 40) — 높이를 --kui-bottom-h에 적기만 한다(114 usePageVar · G14) */
+/** 앱의 하단 고정 바(어드민 검토 바 형태 — 40) — 높이를 --kui-bottom-h에 적기만 한다(114 usePageVar · G14) */
 function AppBar() {
   const ref = useRef<HTMLDivElement>(null)
   usePageVar("--kui-bottom-h", ref)
@@ -99,12 +99,12 @@ function AppBar() {
         background: "var(--surface)",
       }}
     >
-      검토 막대(앱) — 화면 아래 고정
+      검토 바(앱) — 화면 아래 고정
     </div>
   )
 }
 
-/** 아래 고정 막대 — bar는 담기 막대 하나, two는 앱 막대 위에 저장 막대, app은 앱 막대 하나 */
+/** 하단 고정 바 — bar는 담기 바 하나, two는 앱 바 위에 저장 바, app은 앱 바 하나 */
 function Bottom({ q }: { q: FrameQuery }) {
   if (!q.bottom) return null
   if (q.bottom === "app") return <AppBar />
@@ -125,13 +125,13 @@ function Bottom({ q }: { q: FrameQuery }) {
   )
 }
 
-/** 목록 옆 상세의 줄 — 칸보다 길게(목록 칸이 따로 스크롤) */
+/** 목록 옆 상세의 행 — 영역보다 길게(목록 영역이 따로 스크롤) */
 const APPLICATIONS = Array.from({ length: 30 }, (_, i) => ({
   id: `AP-${String(i + 1).padStart(3, "0")}`,
   title: `신청서 ${i + 1}`,
 }))
 
-/** 목록 옆 상세(800부터 화면 높이 템플릿 · 칸마다 따로 스크롤) */
+/** 목록 옆 상세(800부터 화면 높이 템플릿 · 영역마다 따로 스크롤) */
 function ListDetail() {
   return (
     <ListDetailPage
@@ -164,7 +164,7 @@ function ListDetail() {
   )
 }
 
-/** 웹 셸 본문 사례(결정 161 G4) — hero: 첫 화면 밴드(글 · 끝까지 닿는 그림) + 판 · band: 밴드 머리 상세(상위 링크 · 상태 · 번호) + 사이드 영역 */
+/** 웹 셸 본문 사례(결정 161 G4) — hero: 첫 화면 밴드(글 · 끝까지 닿는 그림) + 패널 · band: 밴드 헤더 상세(상위 링크 · 상태 · 번호) + 사이드 영역 */
 function SiteBody({ q }: { q: FrameQuery }) {
   if (q.body === "hero")
     return (
@@ -218,7 +218,7 @@ function SiteBody({ q }: { q: FrameQuery }) {
   return <Body title="웹 셸 템플릿" />
 }
 
-/** 웹 셸 자리(결정 161 G1) — 판정한 자리 모두. 로그아웃은 누름(onPress — 데모는 주소만 바꿈) */
+/** 웹 셸 슬롯(결정 161 G1) — 판정한 슬롯 모두. 로그아웃은 press(onPress — 데모는 주소만 바꿈) */
 const SITE_ALL = {
   search: {
     action: HERE("site-frame"),
@@ -269,7 +269,7 @@ function LongBody({
       {Array.from({ length: count }, (_, i) => (
         <Panel
           key={i}
-          title={`판 ${i + 1}`}
+          title={`패널 ${i + 1}`}
           headingLevel={2}
           data-testid={i ? undefined : "body-panel"}
         >
@@ -280,7 +280,7 @@ function LongBody({
   )
 }
 
-/** 어드민 사용자 메뉴(결정 161 G2) — 두 묶음(내 계정 / 로그아웃). 데모에는 세션이 없어 로그아웃은 주소만 바꾼다 */
+/** 어드민 사용자 메뉴(결정 161 G2) — 두 그룹(내 계정 / 로그아웃). 데모에는 세션이 없어 로그아웃은 주소만 바꾼다 */
 const ADMIN_USER = {
   name: "김담당",
   description: "관리자",
@@ -295,7 +295,7 @@ const ADMIN_USER = {
   ],
 }
 
-/** 접힘을 이 데모 주소의 쿠키에 적는다(앱 몫 — 한 해 · SameSite=Lax는 데모가 고른 값) */
+/** 접힘을 이 데모 주소의 쿠키에 적는다(앱이 맡음 — 한 해 · SameSite=Lax는 데모가 고른 값) */
 const rememberRail = (rail: boolean) => {
   document.cookie = `${FRAME_RAIL_COOKIE}=${rail ? "rail" : "open"}; path=${HERE("admin-frame")}; max-age=31536000; samesite=lax`
 }
@@ -413,7 +413,7 @@ export function FrameDemo({
         />
       ) : (
         <FocusPage header={{ title: "셸 없는 템플릿" }}>
-          <p>로그인 · 안내 한 장처럼 헤더 · 사이드바 없이 한 가지 일만.</p>
+          <p>로그인 · 안내 한 페이지처럼 헤더 · 사이드바 없이 한 가지 일만.</p>
           <TextLink href={HERE("site-frame")}>웹 셸 템플릿 보기</TextLink>
         </FocusPage>
       )}

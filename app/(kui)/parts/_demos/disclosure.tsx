@@ -153,7 +153,7 @@ export default function DisclosureDemo() {
         <DisclosureGroup
           variant="divided"
           data-testid="divided"
-          aria-label="상품 정보 묶음"
+          aria-label="상품 정보 그룹"
           defaultExpandedKeys={["info"]}
         >
           <DisclosureItem id="info" title="상품 정보">
@@ -177,7 +177,7 @@ export default function DisclosureDemo() {
           </DisclosureItem>
         </DisclosureGroup>
       </Section>
-      <Section id="one" title="두 줄 머리 하나(Disclosure)">
+      <Section id="one" title="두 줄 헤더 하나(Disclosure)">
         <Disclosure
           data-testid="one"
           title="배송지"
@@ -188,7 +188,7 @@ export default function DisclosureDemo() {
       </Section>
       <Section
         id="narrow-fold"
-        title="좁은 너비에서만 접는 칸(collapseBelow) — 부모 768 · 767 · 1024"
+        title="좁은 너비에서만 접는 영역(collapseBelow) — 부모 768 · 767 · 1024"
       >
         {[768, 767].map((w) => (
           <div key={w} style={{ width: `min(${w}px, 100%)` }}>

@@ -1,10 +1,10 @@
 "use client"
 
-// 템플릿 액션 바의 브라우저 쪽 두 버튼(안쪽 도우미 — 내보내지 않음). 템플릿(page-head.tsx)은 서버에서도 그리므로 함수 · 아이콘 컴포넌트를 여기로 넘기지 않고
-// 그린 아이콘(요소)과 글 · 주소만 넘긴다 — 누름 · 메뉴 함수는 앱이 브라우저 컴포넌트일 때만 있다
+// 템플릿 액션 바의 브라우저 쪽 두 버튼(안쪽 도우미 — 내보내지 않음). 템플릿(page-head.tsx)은 서버에서도 그리므로 함수 · 아이콘 컴포넌트를 여기로 전달하지 않고
+// 그린 아이콘(요소)과 글 · 주소만 전달한다 — press · 메뉴 함수는 앱이 브라우저 컴포넌트일 때만 있다
 //   PageMore  넘친 보조를 담는 「더보기」(결정 161 G3-6 — 글 + 꺾쇠 · Polaris Page 「More actions」 · IBM Products pageActionsOverflowLabel).
 //             섹션은 적은 순서대로 — 이어진 버튼 액션은 한 섹션 · 이름 붙은 메뉴(MenuAction)는 제 섹션(이름은 메뉴 이름) · 위험(tone danger)은 맨 아래 섹션(Carbon overflow menu)
-//   PagePrint 인쇄 — 9 PrintButton 꼴. 그림은 줄을 따른다(한 줄에서 아이콘을 섞지 않음 — 결정 161 G3-2)
+//   PagePrint 인쇄 — 9 PrintButton 형태. 그림은 줄을 따른다(한 줄에서 아이콘을 섞지 않음 — 결정 161 G3-2)
 import { ChevronDown, Printer } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -13,7 +13,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 import { Menu, type MenuItem, type MenuSection } from "../overlay/Menu.tsx"
 
-/** 「더보기」 안 한 액션 — 템플릿이 보조 액션 자료에서 만든다 */
+/** 「더보기」 안 한 액션 — 템플릿이 보조 액션 데이터에서 만든다 */
 export type MoreItem =
   | {
       kind: "link"

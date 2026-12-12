@@ -1,4 +1,4 @@
-// kui-allow-file dev-throw: 앱 설정 함수(createTheme · themeToCss) — 그리는 중이 아니라 모듈 맨 위 · 빌드에서 부르며, 틀린 테마 설정은 빌드에서 멈춰야 한다
+// kui-allow-file dev-throw: 앱 설정 함수(createTheme · themeToCss) — 그리는 중이 아니라 모듈 맨 위 · 빌드에서 호출하며, 틀린 테마 설정은 빌드에서 멈춰야 한다
 import {
   generate,
   measure,
@@ -16,9 +16,9 @@ export type CreateThemeOptions = {
   info?: string
   /** overrides.action의 짧은 이름 — solid 버튼을 잉크 색으로 바꾸는 앱 */
   ink?: string
-  /** 역할마다 덮을 값 */
+  /** 역할마다 오버라이드할 값 */
   overrides?: Record<string, Override>
-  /** 덮은 값이 검사에 걸려도 통과시키는 이유 — 역할 이름 → 이유(결과에 남는다) */
+  /** 오버라이드한 값이 검사에 걸려도 통과시키는 이유 — 역할 이름 → 이유(결과에 남는다) */
   allow?: Record<string, string>
 }
 export type Theme = {
@@ -63,7 +63,7 @@ export function createTheme(options: CreateThemeOptions): Theme {
   }
   const L = apply("light")
   const D = apply("dark")
-  // 반전 판(G12-5)은 덮은 글 · 바탕을 따라 다시 고른다 — 반전 판 역할을 직접 덮었으면 그 값
+  // 반전 패널(G12-5)은 오버라이드한 글 · 바탕을 따라 다시 고른다 — 반전 패널 역할을 직접 오버라이드했으면 그 값
   if (touched)
     for (const [mode, own, other] of [
       ["light", L.roles, D.roles],
@@ -107,7 +107,7 @@ export type CssOptions = {
   name?: string
   /**
    * 앱이 고른 루트 선택자(<html>에 맞는 겹이 하나 — `:root` · `html`로 시작, 예: `:root[data-preset="sale"]`). 주면 라이트 · 다크 값을
-   * 루트와 그 아래 구역(`Scope mode` · 포털) 두 꼴로 낸다 — 프리셋 테마를 쪽마다 고르는 앱도 구역 모드가 그 테마의 값을 따른다(누락 기능 G12-2). name과 함께 쓰지 않는다
+   * 루트와 그 아래 스코프(`Scope mode` · 포털) 두 형식으로 낸다 — 프리셋 테마를 페이지마다 고르는 앱도 스코프 모드가 그 테마의 값을 따른다(누락 기능 G12-2). name과 함께 쓰지 않는다
    */
   root?: string
   /** 역할 밖 앱 값(--이름) — 같은 블록에 모드마다 함께 낸다. 글 하나면 두 모드 같은 값 */
@@ -176,9 +176,9 @@ export function themeToCss(
       : []),
     ...Object.entries(theme.allowed ?? {}).map(([k, v]) => `통과 ${k} — ${v}`),
   ].filter(Boolean)
-  // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 꼴이라 겹친 구역도 가장 가까운 표시를 따른다.
-  // 루트(root): 같은 값을 루트와 그 아래 구역 두 꼴로(Atlassian html + subtree 꼴) — 루트에만 묶으면 Scope mode · 포털이 받지 못한다(누락 기능 G12).
-  // 이름 테마: 조상의 다크 표시를 읽는 꼴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 구역(G12-3 · MDN @scope 「scoping proximity」의 결함 꼴)
+  // 이름 없는 테마: 라이트 :root · [data-theme="light"], 다크 [data-theme="dark"] — 모드 표시가 붙은 요소 자신에 거는 패턴이라 겹친 스코프도 가장 가까운 표시를 따른다.
+  // 루트(root): 같은 값을 루트와 그 아래 스코프 두 형식으로(Atlassian html + subtree 패턴) — 루트에만 묶으면 Scope mode · 포털이 받지 못한다(누락 기능 G12).
+  // 이름 테마: 조상의 다크 표시를 읽는 패턴은 라이트 표시를 단 요소를 거른다 — 다크 쪽 안 라이트 스코프(G12-3 · MDN @scope 「scoping proximity」의 결함 패턴)
   const light = rooted
     ? `${root},\n${root}[data-theme="light"],\n${root} [data-theme="light"]`
     : `${root},\n${scope}[data-theme="light"],\n${scope} [data-theme="light"]`

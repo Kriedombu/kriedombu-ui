@@ -1,4 +1,4 @@
-// 9 BackButton · RetryButton · ReloadButton — 명세 10의 테스트 줄 · UC-9 · 결정 161 G11(화면 새로고침)
+// 9 BackButton · RetryButton · ReloadButton — 명세 10의 테스트 케이스 · UC-9 · 결정 161 G11(화면 새로고침)
 import { SZ } from "../lib.mjs"
 
 const path = (t) => {
@@ -17,7 +17,7 @@ const watch = (t, id) =>
       const svg = el.querySelector(".kui-retry-icon")
       const icon = getComputedStyle(svg)
       const dot = el.querySelector(".kui-busy-dot")
-      // 감싼 자리(돌지 않음) — 도는 그림의 상자는 각마다 커진다
+      // 감싼 영역(돌지 않음) — 도는 그림의 상자는 각마다 커진다
       const r = svg.closest(".kui-button-icon").getBoundingClientRect()
       return {
         at: performance.now(),
@@ -31,11 +31,11 @@ const watch = (t, id) =>
         // 돌고 있는 각(행렬) — 멈춘 화살표는 none
         angle: icon.transform,
         dot: Boolean(dot && getComputedStyle(dot).display !== "none"),
-        // 글 자리 — 쉬는 동안의 글(W2 D2 71)로 너비를 잡아 겹친 글(.kui-stable)이 된다
+        // 글 영역 — 쉬는 동안의 글(W2 D2 71)로 너비를 잡아 겹친 글(.kui-stable)이 된다
         label: getComputedStyle(
           el.querySelector(":scope > .kui-label, :scope > .kui-stable")
         ).opacity,
-        // 화살표를 감싼 자리(버튼이 처리 중에 감추는 자리)
+        // 화살표를 감싼 영역(버튼이 처리 중에 숨기는 영역)
         iconShown: getComputedStyle(svg.closest(".kui-button-icon")).opacity,
         iconAt: [r.x, r.y],
         box: [b.x, b.y, b.width, b.height],
@@ -43,7 +43,7 @@ const watch = (t, id) =>
     }
     window.__log = [read()]
     window.__frames = []
-    // 시작은 누른 때 — 관찰이 늦게 적혀도 재는 값이 짧아지지 않는다
+    // 시작은 누른 때 — 관찰이 늦게 적혀도 측정하는 값이 짧아지지 않는다
     el.addEventListener(
       "click",
       () => {
@@ -71,7 +71,7 @@ const freed = (t) =>
   )
 const log = (t) => t.page.evaluate(() => window.__log)
 const pressed = (t) => t.page.evaluate(() => window.__at)
-/** 쪽의 주소(질의 · 조각) · 기록 수 · 문서를 연 시각 · 이 문서에만 있는 값 */
+/** 페이지의 주소(질의 · 조각) · 기록 수 · 문서를 연 시각 · 이 문서에만 있는 값 */
 const doc = (t) =>
   t.page.evaluate(() => ({
     url: location.pathname + location.search + location.hash,
@@ -81,7 +81,7 @@ const doc = (t) =>
   }))
 /**
  * 화면 새로고침(G11) — 질의를 붙여 열고 조각을 바꿔 끼운 뒤(기록은 그대로) press로 누르고, 다시 열린 문서를 본다.
- * 문서째인지는 이 문서에만 둔 값(__kept)이 사라지고 문서를 연 시각(performance.timeOrigin)이 늦어진 것으로 잰다
+ * 문서째인지는 이 문서에만 둔 값(__kept)이 사라지고 문서를 연 시각(performance.timeOrigin)이 늦어진 것으로 검사한다
  */
 const reloadsBy = async (t, what, press) => {
   await t.open({ from: "list", k: "1" })
@@ -104,7 +104,7 @@ const reloadsBy = async (t, what, press) => {
 }
 /** 앞 화면이 있는 채로 연다 */
 const openFrom = async (t) => {
-  // 하이드레이션 전: 앞 화면(기록 한 칸)만 만든다 — 다음 줄에서 이 쪽을 다시 연다
+  // 하이드레이션 전: 앞 화면(기록 한 항목)만 만든다 — 다음 줄에서 이 페이지를 다시 연다
   await t.page.goto(`${t.base}/parts/busy-mark`)
   await t.open()
 }
@@ -224,7 +224,7 @@ export default {
     },
     "자바스크립트가 없어도 href 뒤로는 이동": Object.assign(
       async (t) => {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await t.page.goto(`${t.base}/parts/back-button`)
         await t.$("@href").click()
         await t.page.waitForURL("**/parts/button?from=list")
@@ -253,9 +253,9 @@ export default {
             [false, "1", "1"],
             "글 · 화살표 그대로 · 가운데 스피너 0"
           )
-          t.eq(x.iconAt, idle.iconAt, "화살표 자리")
+          t.eq(x.iconAt, idle.iconAt, "화살표 위치")
         }
-        // 첫 바퀴(0.6초) 뒤에도 돈다 — 옛 꼴은 여기서 가운데 스피너로 바뀌었다
+        // 첫 바퀴(0.6초) 뒤에도 돈다 — 옛 패턴은 여기서 가운데 스피너로 바뀌었다
         const later = busy.filter((x) => x.at - at > 700)
         t.ok(later.length > 3, `0.7초 뒤 처리 중 ${later.length}`)
         t.ok(
@@ -327,12 +327,12 @@ export default {
               ["kui-turn", false, "1", "1"],
               "end 도는 중 · 글 그대로"
             )
-            t.eq(x.iconAt, idle.iconAt, "end 화살표 자리")
+            t.eq(x.iconAt, idle.iconAt, "end 화살표 위치")
           }
         }
       },
     "연달아 다섯 번 — 한 번만": async (t) => {
-      // 데모의 일 2초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다섯 누름 · Enter가 2초를 넘겨 다시 실행됐다(SLOWMO=1500 옛 꼴 「3 ≠ 1」)
+      // 데모의 일 2초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 다섯 클릭 · Enter가 2초를 넘겨 다시 실행됐다(SLOWMO=1500 옛 패턴 「3 ≠ 1」)
       await t.openHeld()
       for (let i = 0; i < 5; i++) await t.$("@slow").click({ force: true })
       await t.page.keyboard.press("Enter")
@@ -359,7 +359,7 @@ export default {
     },
     "먼저 끝나도 한 바퀴는 다 돎": async (t) => {
       // 일(데모 0.05초 setTimeout)과 바퀴(CSS kui-turn 0.6초)를 둘 다 쥔다 — 일은 쥔 시계(t.tick), 바퀴는 도는 그 자리(data-turning이 붙는 관찰)에서
-      // 멈춰 두었다가 일이 끝난 뒤 놓는다(모션 붙잡기). 실제 시간으로 재면 부하에서 일이 첫 바퀴 끝(0.6초)을 넘겨 두 바퀴가 됐다(LATE_TIMERS=600 · 1205-1247ms).
+      // 멈춰 두었다가 일이 끝난 뒤 놓는다(모션 붙잡기). 실제 시간으로 검사하면 부하에서 일이 첫 바퀴 끝(0.6초)을 넘겨 두 바퀴가 됐다(LATE_TIMERS=600 · 1205-1247ms).
       // 한 바퀴는 화살표 모션의 바퀴 끝 사건(animationiteration · elapsedTime)으로 센다 — 풀릴 때 [600]ms 하나(0이면 바퀴 전에 풀림 · 둘이면 두 바퀴)
       await t.openHeld()
       await watch(t, "fast")

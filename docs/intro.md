@@ -14,7 +14,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 - 밀도: `compact`, `regular`, `roomy`
 - 배치
 
-앱이 컴포넌트에 `className`이나 `style`을 넘겨 모양을 덮으면 컴포지션 린트(`no-restyle`)가 막습니다.
+앱이 컴포넌트에 `className`이나 `style`을 전달해 모양을 오버라이드하면 컴포지션 린트(`no-restyle`)가 막습니다.
 
 ### 2. Pick from references, don't invent
 
@@ -33,7 +33,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 
 ### 4. Agent-built screens stay consistent
 
-컴포넌트 매니페스트(사용할 때, 속성, 놓일 자리)와 템플릿마다의 정답 예(예제 페이지)를 패키지에 함께 싣습니다.
+컴포넌트 매니페스트(사용할 때, 속성, 놓일 위치)와 템플릿마다의 정답 예(예제 페이지)를 패키지에 함께 포함합니다.
 
 ### 5. Code in the docs actually runs
 
@@ -42,9 +42,9 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 
 ## System overview
 
-층 이름은 Atomic Design을 따릅니다. 아래 층이 위 층을 받치고, 맨 위의 검사가 앱의 컴포지션을 봅니다.
+단계 이름은 Atomic Design을 따릅니다. 아래 단계가 위 단계를 받치고, 맨 위의 검사가 앱의 컴포지션을 봅니다.
 
-| 층 | 무엇 | 예 |
+| 단계 | 무엇 | 예 |
 | --- | --- | --- |
 | 기초 | 토큰, 색 역할, 테마, 글꼴 Pretendard | `kriedombu-ui/tokens.json`, `kriedombu-ui/theme` |
 | 원자 | 더 나누지 않는 컴포넌트 | `Button`, `StatusBadge`, `Photo` |
@@ -57,11 +57,11 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 - 토큰은 크기, 간격, radius, 모션을 담습니다.
 - 테마는 시드 색 하나로 라이트와 다크를 함께 만듭니다.
 - 템플릿은 영역 이름이 닫혀 있고 데이터만 받습니다.
-- 배치(`Stack`, `Row`, `Columns`, `Split`, `CardGrid`)도 컴포넌트입니다. 간격과 칸 나눔은 부모 컴포넌트가 열거형으로 쥐고, 앱은 margin이나 직접 짠 그리드를 쓰지 않습니다.
+- 배치(`Stack`, `Row`, `Columns`, `Split`, `CardGrid`)도 컴포넌트입니다. 간격과 열 나눔은 부모 컴포넌트가 열거형으로 쥐고, 앱은 margin이나 직접 짠 그리드를 쓰지 않습니다.
 
 ## Scale
 
-2026-12-09에 잰 값입니다.
+2026-12-09에 측정한 값입니다.
 
 | 무엇 | 수 |
 | --- | --- |
@@ -74,18 +74,18 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 컴포지션 린트 규칙 | 16 |
 | 컴포넌트 매니페스트 | 204 |
 | 브라우저 컴포넌트 테스트 | 엔진마다 2,244건 (chromium, firefox, webkit) |
-| 스크린샷 비교 조각 | 12,128장 — 컴포넌트 페이지 135개를 절(조각) 758개로 나눠 16조합(테마 4 × 너비 2 × radius 2)으로 찍은 수 |
+| 스크린샷 비교 조각 | 12,128장 — 컴포넌트 페이지 135개를 섹션(조각) 758개로 나눠 16조합(테마 4 × 너비 2 × radius 2)으로 찍은 수 |
 | 게이트 단계 | 49 |
 
 ## Glossary
 
 | 용어 | 업계 용어 | 뜻 |
 | --- | --- | --- |
-| 템플릿 | template | 영역 이름이 닫힌 페이지 뼈대. 앱 전체를 감싸는 셸 템플릿과 화면 하나를 맡는 페이지 템플릿이 있습니다 |
+| 템플릿 | template | 영역 이름이 닫힌 페이지 레이아웃. 앱 전체를 감싸는 셸 템플릿과 화면 하나를 맡는 페이지 템플릿이 있습니다 |
 | 예제 페이지 | golden page | 템플릿마다 하나씩 둔 정답 예 페이지. 패키지 `dist/golden/`과 데모 앱 `/golden/<템플릿>`에 있습니다 |
-| 판 | panel | 테두리와 바탕이 있는 서피스 하나(`Panel`) |
-| 서피스 안 서피스 | nested surface | 판 안에 또 판(카드 안 카드). 렌더 검사가 잡습니다 |
-| 칸 | cell, slot | 그리드나 나눔의 한 자리 |
-| 꼴 | variant | 같은 컴포넌트의 모양 갈래(`cardVariant` 등) |
+| 패널 | panel | 테두리와 바탕이 있는 서피스 하나(`Panel`) |
+| 서피스 안 서피스 | nested surface | 패널 안에 또 패널(카드 안 카드). 렌더 검사가 잡습니다 |
+| 셀, 슬롯 | cell, slot | 그리드나 나눔의 한 위치 |
+| variant | variant | 같은 컴포넌트의 모양 종류(`cardVariant` 등) |
 | 밴드 | band | 화면 너비 끝까지 닿는 가로 영역(헤더 밴드, 첫 화면 밴드) |
-| 억제 목록 | escape-hatch ledger | 린트를 이유와 함께 넘긴 자리(`kui-allow`)의 목록과 수 |
+| 억제 목록 | escape-hatch ledger | 린트를 이유와 함께 억제한 위치(`kui-allow`)의 목록과 수 |

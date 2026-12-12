@@ -12,7 +12,7 @@ const ANSWERS = [
   { value: "ok", label: "성공" },
   { value: "warn", label: "성공 + 경고" },
   { value: "reject", label: "거절" },
-  { value: "fields", label: "칸 오류" },
+  { value: "fields", label: "필드 오류" },
   { value: "offline", label: "끊김" },
   { value: "500", label: "500" },
   { value: "move", label: "다시 확인" },
@@ -113,7 +113,7 @@ function SaveForm() {
         }}
         actions={
           <>
-            {/* 하이드레이션 전 제출은 FormFrame이 막는다(action 없음 → method="dialog" · 제출 버튼은 모양 그대로 aria-disabled — 결정 198 ③) */}
+            {/* 하이드레이션 전 제출은 FormFrame이 막는다(action 없음 → method="dialog" · 제출 버튼은 모양 그대로 aria-disabled) */}
             <Button type="submit" isPending={save.isPending} data-testid="save">
               저장
             </Button>
@@ -144,9 +144,9 @@ function SaveForm() {
         />
       </FormFrame>
       <p>
-        붙음 <TestOut data-testid="ready">{String(ready)}</TestOut> · 보낸 키{" "}
-        <TestOut data-testid="sent">{sent.join(" ")}</TestOut> · 새로고침{" "}
-        <TestOut data-testid="refreshes">{refreshes}</TestOut> · 옮김{" "}
+        하이드레이션 <TestOut data-testid="ready">{String(ready)}</TestOut> ·
+        보낸 키 <TestOut data-testid="sent">{sent.join(" ")}</TestOut> ·
+        새로고침 <TestOut data-testid="refreshes">{refreshes}</TestOut> · 옮김{" "}
         <TestOut data-testid="moved">{moved}</TestOut>
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client"
 
-// 36 Filter — 필터 줄(FilterBar) · 필터 버튼(FilterPick) · 왼쪽 필터 칸(FilterPanel) · 필터 드로어(FilterDrawer)
+// 36 Filter — 필터 바(FilterBar) · 필터 버튼(FilterPick) · 왼쪽 필터 패널(FilterPanel) · 필터 드로어(FilterDrawer)
 // 주소에 묶은 것은 101 useListQuery(필터 · 정렬 replace · scroll: false — 05 70-7)
 import { useRef, useState } from "react"
 import {
@@ -34,7 +34,7 @@ const ALL = Array.from({ length: 24 }, (_, i) => ({
   pm: PM[i % 3],
 }))
 
-/** 주소에 묶은 목록 — 검색 · 필터 버튼 둘 · 정렬 · 조건 줄 · 목록 */
+/** 주소에 묶은 목록 — 검색 · 필터 버튼 둘 · 정렬 · 조건 행 · 목록 */
 function Listing() {
   const nav = useListQuery({ sortDefault: "-day" })
   const sp = nav.params
@@ -52,7 +52,7 @@ function Listing() {
     pm && { key: "pm", label: `수단: ${pm}` },
   ].filter(Boolean) as { key: string; label: string }[]
   return (
-    <section className="demo-col" aria-label="주문 목록 판">
+    <section className="demo-col" aria-label="주문 목록 패널">
       <FilterBar
         data-testid="bar"
         label="주문 필터"
@@ -267,7 +267,7 @@ function Panel({ testId }: { testId: string }) {
             ].map((x) => ({ ...x, isCurrent: picked.includes(x.key) })),
             onChange: setPicked,
           },
-          { title: "빈 묶음", items: [] },
+          { title: "빈 그룹", items: [] },
         ]}
       />
       <TestOut data-testid={`${testId}-state`}>{picked.join(",")}</TestOut>
@@ -275,7 +275,7 @@ function Panel({ testId }: { testId: string }) {
   )
 }
 
-/** 링크 꼴 드로어 — 왼쪽 패널을 드로어 안에(좁은 너비의 웹) · 초기화는 주소 */
+/** 링크 방식 드로어 — 왼쪽 패널을 드로어 안에(좁은 너비의 웹) · 초기화는 주소 */
 function LinkDrawer() {
   const nav = useListQuery()
   const sp = nav.params
@@ -297,7 +297,7 @@ function LinkDrawer() {
 export default function FilterDemo() {
   return (
     <>
-      <Section id="bar" title="필터 줄 — 검색 · 필터 버튼 · 정렬(주소)">
+      <Section id="bar" title="필터 바 — 검색 · 필터 버튼 · 정렬(주소)">
         <Listing />
       </Section>
       <Section
@@ -366,7 +366,7 @@ export default function FilterDemo() {
           />
         </div>
       </Section>
-      <Section id="chip" title="칩 줄 옆 — 필터 · 정렬 32">
+      <Section id="chip" title="칩 행 옆 — 필터 · 정렬 32">
         <div className="demo-row" data-height="chip" data-testid="chip-row">
           <FilterChips
             items={[{ key: "st", label: "상태: 배송 중" }]}
@@ -387,7 +387,7 @@ export default function FilterDemo() {
       </Section>
       <Section
         id="panel"
-        title="왼쪽 필터 패널 — 링크 줄 · 체크 줄 · 켜고 끄기"
+        title="왼쪽 필터 패널 — 링크 항목 · 체크 항목 · 켜고 끄기"
       >
         <div style={{ maxWidth: 240 }}>
           <Panel testId="panel" />

@@ -1,8 +1,8 @@
 "use client"
 
-// 웹 셸 — 패키지 템플릿 SiteFrame(80 + 본문 + 82 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 아이콘 링크 · 계정 · 푸터 글뿐(자료 — 결정 161 G1)
+// 웹 셸 — 패키지 템플릿 SiteFrame(80 + 본문 + 82 · D10 ④). 앱이 넣는 것은 로고 · 메뉴 · 아이콘 링크 · 계정 · 푸터 글뿐(데이터 — 결정 161 G1)
 // 계정(로그인한 사람)은 헤더자 + 이름 메뉴 버튼 — 데모에는 세션이 없어 로그아웃은 로그인 화면으로 옮기기만 한다
-// 지금 위치는 NextNavLocation이 Next 이동을 따라 넘긴다. 셸만 화면 너비(768 · 1024)로 바뀐다(Shell 칸으로 잼)
+// 지금 위치는 NextNavLocation이 Next 이동을 따라 전달한다. 셸만 화면 너비(768 · 1024)로 바뀐다(Shell 영역으로 측정)
 import type { ReactNode } from "react"
 import { useRouter } from "next/navigation"
 import { ShoppingCart } from "lucide-react"

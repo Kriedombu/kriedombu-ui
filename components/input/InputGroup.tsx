@@ -15,13 +15,13 @@ export type InputGroupProps = DomProps & {
   suffixId?: string
   placeholder?: string
   inputRef?: Ref<HTMLInputElement>
-  /** 라벨 칸(13) 없이 혼자 쓸 때 안쪽 입력의 읽는 이름 — 칸 안에서는 칸의 라벨이 잇는다(05-사람 14) */
+  /** 라벨 필드(13) 없이 혼자 쓸 때 안쪽 입력의 읽는 이름 — 필드 안에서는 필드의 라벨이 잇는다(05-사람 14) */
   inputLabel?: string
   /** 수 — 오른쪽 맞춤 · 같은 너비 숫자 */
   isNumeric?: boolean
   /** 글 붙임과 입력 사이의 선 — 금액의 단위(15)는 없다 */
   hasLine?: boolean
-  /** 칸이 비활성 — 흐린 붙임이 쓸 수 없는 칸의 글임을 알린다(흐림은 칸이) */
+  /** 필드가 비활성 — 흐린 붙임이 쓸 수 없는 필드의 글임을 알린다(흐림은 필드가) */
   isDisabled?: boolean
   /** 입력 대신 그릴 것(react-aria Input) — 주지 않으면 감싼 TextField의 입력 */
   children?: ReactNode
@@ -49,7 +49,7 @@ function Affix({
       data-kind={isText ? "text" : "node"}
       data-line={hasLine ? undefined : "none"}
       aria-disabled={isDisabled || undefined}
-      // HeroUI InputGroup은 안쪽 누름을 모두 입력 포커스로 돌린다 — 버튼은 자기 포커스를 지킨다
+      // HeroUI InputGroup은 안쪽 press를 모두 입력 포커스로 돌린다 — 버튼은 자기 포커스를 지킨다
       onClick={isText ? undefined : (e) => e.stopPropagation()}
     >
       {isText ? (

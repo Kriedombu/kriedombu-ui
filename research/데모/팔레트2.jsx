@@ -5,7 +5,7 @@ import { I18nProvider } from "react-aria-components"
 import { V, T, Web, Adm, N9, F } from "./팔레트-조각.jsx"
 const { Button } = H
 const F3 = [2, 5, 8].map((i) => [i, V.neut[i]])
-// 화면 캡처 픽셀에서 잰 값(OKLCH 채도 0.1 넘는 면적 · 평균 채도) — 웹/어드민
+// 화면 캡처 픽셀에서 측정한 값(OKLCH 채도 0.1 넘는 면적 · 평균 채도) — 웹/어드민
 const MZ = { 2: "선명한 색의 면적: 라이트 1.6/1.9% · 다크 1.5/1.8% · 평균 채도 라이트 0.006 · 다크 0.011", 5: "선명한 색의 면적: 라이트 1.6/1.9% · 다크 1.5/1.7% · 평균 채도 라이트 0.007 · 다크 0.014", 8: "선명한 색의 면적: 라이트 1.5/1.6% · 다크 1.2/1.2% · 평균 채도 라이트 0.006 · 다크 0.009" }
 const Bt = ({ c }) => <div className="col">{["admin-light", "admin-dark"].map((b) => <T key={b} b={b} v={V.fin[b]} className={c}><div className="pin"><div className="row"><Button variant="outline">필터</Button><Button variant="outline" className="hv">올린 모습</Button><Button variant="outline">다운로드</Button></div><div className="panel"><F label="이름" value="김민지" /><div className="row"><Button>저장</Button><Button variant="outline">취소</Button><Button variant="outline" className="hv">올린 모습</Button></div></div></div></T>)}</div>
 const OPT = [["지금: 바탕 없음, 올리면 회색", "bx0"], ["대런 보조 버튼: 흰 바탕, 올리면 아주 옅게", "bx2"], ["흰 바탕, 올리면 판과 쪽 바탕 둘 다와 갈리게(대런 테두리 색)", "bx3", 1]]

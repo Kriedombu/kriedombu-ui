@@ -11,7 +11,7 @@ import { useMode, type ModeProps } from "./use-mode.ts"
 
 export type ThemeToggleProps = DomProps &
   ModeProps & {
-    /** text 글 버튼 · icon 그림만 · row 드로어와 메뉴의 한 줄 */
+    /** text 글 버튼 · icon 그림만 · row 드로어와 메뉴의 한 항목 */
     variant?: "text" | "icon" | "row"
   }
 

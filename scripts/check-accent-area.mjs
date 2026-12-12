@@ -1,13 +1,13 @@
-// 시스템 검사 8 — 선명한 색의 면적과 자리(W1-첫일 3절 11 · 00-공통 4 · 05 60-6 · 05 50-1 · 2 · 01-테마 열린 것 「화면 사진으로 면적(선명한 색의 비율)을
+// 시스템 검사 8 — 선명한 색의 면적과 위치(W1-첫일 3절 11 · 00-공통 4 · 05 60-6 · 05 50-1 · 2 · 01-테마 열린 것 「화면 사진으로 면적(선명한 색의 비율)을
 //   재는 것은 W1」 · docs/팔레트.md 「근거 없음: 면적 비」)
 // 선명한 역할 = 강조 · 뜻 채움: action · action-hover · accent · accent-hover · danger · danger-fill · danger-fill-hover · success · warning
-//   (옅은 칸 *-soft · 글 · 선 · 포커스 링은 바탕이 아니라 뺌. 다크의 action은 채도가 낮아도 역할로 셈)
-// 데모 앱의 쪽마다 —
-//   가. 자리 — 웹 테마 · 라이트 · 1280 · 촘촘에서, 배경색(::before · ::after 포함)이나 SVG 채움이 그 요소 컨텍스트의 선명한 역할 값과 같은 요소가
-//       PLACES(00-공통 4 · 05의 자리)의 컴포넌트 자리(data-slot) 안인가. 아니면 위반
-//   나. 면적 — 네 테마(웹 · 어드민 × 라이트 · 다크) · 1280에서 글을 투명하게 한 전체 쪽 사진의 화소 가운데 선명한 역할 색(±2)의 비율.
-//       임계값 AREA_MAX(기본 아래 값)를 넘으면 위반. **임계값은 명세에 근거가 없어 만든 쪽이 잰 값으로 제안한 것 — 사람이 정할 것**
-// 환경: ONLY=slug,… · AREA_MAX(%) · KUI_BASE · ACCENT_DUMP=1(자리 밖 요소를 모두 보임)
+//   (보조 서피스 *-soft · 글 · 선 · 포커스 링은 바탕이 아니라 뺌. 다크의 action은 채도가 낮아도 역할로 계산)
+// 데모 앱의 페이지마다 —
+//   가. 위치 — 웹 테마 · 라이트 · 1280 · 촘촘에서, 배경색(::before · ::after 포함)이나 SVG 채움이 그 요소 컨텍스트의 선명한 역할 값과 같은 요소가
+//       PLACES(00-공통 4 · 05의 위치)의 컴포넌트 슬롯(data-slot) 안인가. 아니면 위반
+//   나. 면적 — 네 테마(웹 · 어드민 × 라이트 · 다크) · 1280에서 글을 투명하게 한 전체 페이지 사진의 화소 가운데 선명한 역할 색(±2)의 비율.
+//       임계값 AREA_MAX(기본 아래 값)를 넘으면 위반. **임계값은 명세에 근거가 없어 만든 쪽이 측정한 값으로 제안한 것 — 사람이 정할 것**
+// 환경: ONLY=slug,… · AREA_MAX(%) · KUI_BASE · ACCENT_DUMP=1(위치 밖 요소를 모두 보임)
 import { chromium } from "playwright"
 
 import {
@@ -30,7 +30,7 @@ const VIVID = [
   "success",
   "warning",
 ]
-// 자리 — 요소가 slots 가운데 하나의 안이고(cls가 있으면 요소 클래스도 맞고, roles가 있으면 그 역할만) tier "공통"은 00-공통 4 · 05가 근거,
+// 위치 — 요소가 slots 가운데 하나의 안이고(cls가 있으면 요소 클래스도 맞고, roles가 있으면 그 역할만) tier "공통"은 00-공통 4 · 05가 근거,
 //   "컴포넌트 명세"는 컴포넌트 명세 줄만 근거라 05(00-공통 4의 목록)에 더할 줄이 필요한 것
 const ACCENT = ["action", "action-hover", "accent", "accent-hover"]
 const PLACES = [
@@ -38,7 +38,7 @@ const PLACES = [
     place: "primary 버튼 · 위험 버튼",
     tier: "공통",
     basis: "00-공통 4 「primary 버튼」 · 01-테마 2 `danger-fill`(삭제 버튼)",
-    // 어느 컴포넌트 안이든 solid 버튼 꼴 — HeroUI 꼴 클래스(컴포넌트가 직접 감싼 HeroUI Button) 또는 1 · 2의 data-variant="primary"(ButtonLink 포함)
+    // 어느 컴포넌트 안이든 solid 버튼 variant — HeroUI variant 클래스(컴포넌트가 직접 감싼 HeroUI Button) 또는 1 · 2의 data-variant="primary"(ButtonLink 포함)
     slots: null,
     test: (f) =>
       /\bbutton--(primary|danger)\b/.test(f.cls) ||
@@ -145,11 +145,11 @@ const PLACES = [
     cls: /\bkui-side-item\b/,
   },
 ]
-// 면적 임계값 — 명세에 근거 없음. docs/팔레트.md W0 실측(1280 라이트 · 데모 밴드 뺌) 웹 4.4% · 어드민 0.9%와 이 검사의 컴포넌트 쪽 최대(배너 8.04%)를 보고
+// 면적 임계값 — 명세에 근거 없음. docs/팔레트.md W0 실측(1280 라이트 · 데모 밴드 뺌) 웹 4.4% · 어드민 0.9%와 이 검사의 컴포넌트 페이지 최대(배너 8.04%)를 보고
 //   만든 쪽이 제안하는 값 [사람이 정할 것]
 const AREA_MAX = Number(process.env.AREA_MAX ?? 10)
 
-// 시간 제한 단위 = 한 쪽(/parts/<slug> — 자리 한 번 + 네 테마 쪽 전체 사진 · 화소 셈). 상한 = 60초 — 2026-12-01 잰 가장 긴 쪽 2.1초(/parts/button)의 약 29배. 긴 쪽은 전체 쪽 사진 넷이 커지므로 넉넉히 · LINE_TIMEOUT_MS로 덮음
+// 시간 제한 단위 = 한 페이지(/parts/<slug> — 위치 한 번 + 네 테마 페이지 전체 사진 · 화소 계산). 상한 = 60초 — 2026-12-01 측정한 가장 긴 페이지 2.1초(/parts/button)의 약 29배. 긴 페이지는 전체 페이지 사진 넷이 커지므로 넉넉히 · LINE_TIMEOUT_MS로 오버라이드
 const LIMIT = unitLimit(60_000)
 const only = process.env.ONLY?.split(",").filter(Boolean)
 const server = process.env.KUI_BASE
@@ -195,7 +195,7 @@ try {
         theme: mode,
       })
     }
-    // 가. 자리
+    // 가. 위치
     await set("web", "light")
     const found = await page.evaluate((VIVID) => {
       const cv = document.createElement("canvas").getContext("2d")
@@ -363,7 +363,7 @@ try {
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       while (queue.length) {
-        // 쪽 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 쪽 이름으로 빨강
+        // 페이지 하나가 시간 제한 단위(scripts/lib/line-timeout.mjs) — 멈추면 그 페이지 이름으로 실패
         const slug = queue.shift()
         await runUnit(`/parts/${slug}`, LIMIT, (own) => one(own, slug)).catch(
           (e) => bad.push(failLine(`/parts/${slug}`, e))
@@ -394,7 +394,7 @@ if (!areas.length) {
 }
 const sorted = [...areas].sort((a, b) => b.pct - a.pct)
 const pct = (q) => sorted[Math.floor((sorted.length - 1) * q)].pct.toFixed(2)
-// 쪽마다 네 테마 가운데 큰 값
+// 페이지마다 네 테마 가운데 큰 값
 const perSlug = new Map()
 for (const a of areas)
   if (!perSlug.has(a.slug) || perSlug.get(a.slug).pct < a.pct)

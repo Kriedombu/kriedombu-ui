@@ -7,13 +7,13 @@ import { Section } from "./_section"
 import { InfoPanel, Rows } from "./_page-fill"
 
 export default function ListDetailPageDemo() {
-  // ?detail=1 — 좁은 너비(부모 800 아래)에서 상세만 보이는 꼴
+  // ?detail=1 — 좁은 너비(부모 800 아래)에서 상세만 보이는 형태
   const show = useSearchParams().get("detail") === "1"
   return (
     <>
       <Section
         id="basic"
-        title="목록 칸 1fr + 상세 칸 400 — 부모 800부터 화면 높이 템플릿 · 칸마다 따로 스크롤"
+        title="목록 영역 1fr + 상세 영역 400 — 부모 800부터 화면 높이 템플릿 · 영역마다 따로 스크롤"
         note="목록 옆 상세(Material 3 list-detail · Fiori Flexible Column Layout). 부모 800 아래는 한 번에 하나"
       >
         <ListDetailPage
@@ -43,7 +43,7 @@ export default function ListDetailPageDemo() {
       </Section>
       <Section
         id="empty"
-        title="빈 목록 — 상세 칸 없음 · 목록 칸은 Tab에 서지 않음"
+        title="빈 목록 — 상세 영역 없음 · 목록 영역은 Tab에 서지 않음"
       >
         <ListDetailPage
           data-testid="ld-empty"

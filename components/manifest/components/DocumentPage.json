@@ -3,7 +3,7 @@
   "name": "DocumentPage",
   "path": "dist/templates/DocumentPage.d.ts",
   "import": "import { DocumentPage } from \"kriedombu-ui\"",
-  "summary": "화면 높이를 다 쓰는 작업 자리(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
+  "summary": "화면 높이를 다 쓰는 작업 영역(문서 검토 · 작성) — 위 줄(뒤로 · 제목 · 앞뒤 이동) + 남은 높이(SplitPane)",
   "avoid": "글을 읽기만 하는 화면은 DetailPage",
   "description": "문서 + 패널 템플릿",
   "jsDocTags": {},

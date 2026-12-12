@@ -1,5 +1,5 @@
-// 50 ProductCard 그림 템플릿 비율 셈(components/card/product-ratio.ts · 결정 161 G10 — 판정 G10-1 … G10-6)
-// 브라우저 테스트(tests/parts/product-card.mjs)은 검토 빌드(운영)에서 돌아 개발 경고가 나오지 않는다 — 경고 조건은 여기서 잰다
+// 50 ProductCard 그림 템플릿 비율 계산(components/card/product-ratio.ts · 결정 161 G10 — 판정 G10-1 … G10-6)
+// 브라우저 테스트(tests/parts/product-card.mjs)은 검토 빌드(운영)에서 돌아 개발 경고가 나오지 않는다 — 경고 조건은 여기서 검사한다
 import assert from "node:assert/strict"
 import { test } from "node:test"
 

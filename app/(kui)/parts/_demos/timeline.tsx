@@ -48,7 +48,7 @@ export default function TimelineDemo() {
       >
         <Timeline data-testid="dots" label="주문 진행 이력" items={ORDER} />
       </Section>
-      <Section id="reverse" title="최근 것부터(넘긴 차례 그대로)">
+      <Section id="reverse" title="최근 것부터(전달한 차례 그대로)">
         <Timeline
           data-testid="reverse"
           label="최근 이력"

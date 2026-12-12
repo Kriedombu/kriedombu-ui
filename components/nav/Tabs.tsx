@@ -1,9 +1,9 @@
 "use client"
 
-// 77 탭(명세 60의 77 · 05 60-2 · 60·70-36) — 같은 자리의 내용을 바꿔 보인다. HeroUI Tabs, 상자(primary · 기본) · 밑줄(secondary)
-// 고른 상자는 데모대로 흰 칸(segment), 밑줄은 본문색 2px(강조색 아님 — 11A). 굵기는 바뀌지 않는다(500)
+// 77 탭(명세 60의 77 · 05 60-2 · 60·70-36) — 같은 위치의 내용을 바꿔 보인다. HeroUI Tabs, 상자(primary · 기본) · 밑줄(secondary)
+// 고른 상자는 데모대로 흰 세그먼트(segment), 밑줄은 본문색 2px(강조색 아님 — 11A). 굵기는 바뀌지 않는다(500)
 // 넘치면 HeroUI ListContainer 대신 96 ScrollShadow로 감싼다 — 그 화살표 버튼의 이름이 영어로 박혀 있다(tabs.js 「Scroll tabs left」)
-// 표시(Indicator)는 붙은 뒤에만 그린다 — 첫 렌더부터 둘째 탭을 고르면 표시가 첫 탭에서 옮겨 오다 멈춰 글을 가렸다(명세 실측). 하이드레이션 전에는 고른 탭이 같은 칸을 스스로 칠한다
+// 표시(Indicator)는 하이드레이션 후에만 그린다 — 첫 렌더부터 둘째 탭을 고르면 표시가 첫 탭에서 옮겨 오다 멈춰 글을 가렸다(명세 실측). 하이드레이션 전에는 고른 탭이 같은 영역을 스스로 칠한다
 // 고른 탭이 없거나 막혔으면 첫 쓸 수 있는 탭, 모두 막혔으면 내용 없음, 탭이 없으면 그리지 않는다(05 60·70-36)
 // 원본: 어드민 excel/_components/excel-view.tsx:111-125 · 181-208 · 데모 데모.jsx:72 · 176 · 컴포넌트.css:51 · 89 · 96 · 100 · 106
 import { Tabs as HeroTabs } from "@heroui/react"
@@ -22,7 +22,7 @@ export type TabItem = {
 }
 
 export type TabsProps = DomProps & {
-  /** 탭 줄의 이름 */
+  /** 탭 목록의 이름 */
   label: string
   items: readonly TabItem[]
   /** box 회색 상자(기본 — 3A) · underline 밑줄 */
@@ -70,8 +70,8 @@ export function Tabs({
           ))}
         </HeroTabs.List>
       </ScrollShadow>
-      {/* 모두 막혔으면 내용 없음 — react-aria는 그래도 첫 탭을 고른 것으로 두므로 내용 칸은 비워 그린다(aria-controls가 가리킬 곳).
-          빈 칸에 포커스가 서고 NVDA가 「빈줄」로 읽지 않게 inert(결정 189) */}
+      {/* 모두 막혔으면 내용 없음 — react-aria는 그래도 첫 탭을 고른 것으로 두므로 내용 영역은 비워 그린다(aria-controls가 가리킬 곳).
+          빈 영역에 포커스가 서고 NVDA가 「빈줄」로 읽지 않게 inert(결정 189) */}
       {items.map((t) => (
         <HeroTabs.Panel
           key={t.id}

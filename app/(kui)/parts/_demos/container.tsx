@@ -5,7 +5,7 @@ import { EN60, KO60, Section } from "./_section"
 const SIZES = ["page", "wide", "text", "form", "full"] as const
 const GAPS = ["none", "tight", "item", "card", "section"] as const
 
-/** 칸 하나 — 너비가 보이게 옅은 바탕 */
+/** 영역 하나 — 너비가 보이게 옅은 바탕 */
 const Box = ({ children }: { children: React.ReactNode }) => (
   <div style={FILL}>{children}</div>
 )

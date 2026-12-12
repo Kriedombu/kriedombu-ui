@@ -35,7 +35,7 @@ const NAMES = [
   "완충재 롤",
 ]
 type Row = { id: string; name: string; status: "wait" | "ship" | "done" }
-/** 37줄 — 완료는 6줄(한 페이지 안: 브라우저에서 거름) */
+/** 37행 — 완료는 6행(한 페이지 안: 브라우저에서 거름) */
 const ROWS: Row[] = Array.from({ length: 37 }, (_, i) => ({
   id: `ORD-${String(i + 1).padStart(4, "0")}`,
   name: NAMES[i % NAMES.length],
@@ -124,7 +124,7 @@ const PURE: [string, string][] = [
 
 function List() {
   const [log, setLog] = useState<string[]>([])
-  /** 필터 · 정렬의 기록 — 데모는 ?history=push로 어드민 꼴을 본다(앱이 훅에 고른 기록을 준다) */
+  /** 필터 · 정렬의 기록 — 데모는 ?history=push로 어드민 패턴을 본다(앱이 훅에 고른 기록을 준다) */
   const { params } = useListQuery()
   const history = params.get("history") === "push" ? "push" : "replace"
   const query = useListQuery({ sortDefault: "new", history })

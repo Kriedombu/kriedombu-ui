@@ -15,16 +15,16 @@ import {
 import { EN60, KO60, Section } from "./_section"
 import { TestOut } from "./_test-out"
 
-/** 구역 안에서 부르는 것 — 구역의 밀도 · 테마를 물려받는다 */
+/** 스코프 안에서 호출하는 것 — 스코프의 밀도 · 테마를 물려받는다 */
 function InScope({ id }: { id: string }) {
   const here = useNotify()
   return (
     <Button
       variant="outline"
       data-testid={id}
-      onPress={() => here.success("구역에서 저장했습니다", { timeout: 0 })}
+      onPress={() => here.success("스코프에서 저장했습니다", { timeout: 0 })}
     >
-      구역에서 띄우기
+      스코프에서 띄우기
     </Button>
   )
 }
@@ -266,7 +266,7 @@ export default function ToastDemo() {
           </Button>
         </div>
       </Section>
-      <Section id="over" title="다이얼로그 위 · 아래 막대 위">
+      <Section id="over" title="다이얼로그 위 · 하단 바 위">
         <div className="demo-row">
           <Popover
             title="남은 한도"
@@ -280,10 +280,10 @@ export default function ToastDemo() {
               variant="outline"
               data-testid="pop-toast"
               onPress={() =>
-                notify.success("창에서 저장했습니다", { timeout: 0 })
+                notify.success("다이얼로그에서 저장했습니다", { timeout: 0 })
               }
             >
-              창에서 띄우기
+              다이얼로그에서 띄우기
             </Button>
           </Popover>
           <Button
@@ -291,7 +291,7 @@ export default function ToastDemo() {
             data-testid="float"
             onPress={() => setFloating((v) => !v)}
           >
-            아래 막대 56
+            하단 바 56
           </Button>
         </div>
       </Section>

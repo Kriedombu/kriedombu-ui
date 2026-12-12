@@ -162,7 +162,7 @@ export default function FormFrameDemo() {
         </div>
       </Section>
       <Section id="section" title="그룹 · 필수 표시 방식">
-        <FormFrame aria-label="묶음이 둘인 폼" requiredMark="optional">
+        <FormFrame aria-label="그룹이 둘인 폼" requiredMark="optional">
           <FormSection
             data-testid="sec"
             title="담당자"
@@ -171,7 +171,7 @@ export default function FormFrameDemo() {
             <Field data-testid="f1" label="이름" isRequired />
             <Field data-testid="f2" label="부서" isOptional />
           </FormSection>
-          <FormSection title="별표로 바꾼 묶음" requiredMark="asterisk">
+          <FormSection title="별표로 바꾼 그룹" requiredMark="asterisk">
             <Field data-testid="f3" label="이름" isRequired />
           </FormSection>
         </FormFrame>

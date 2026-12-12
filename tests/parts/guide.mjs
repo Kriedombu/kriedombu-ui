@@ -1,7 +1,7 @@
 // 한 페이지 설명(/guide — 액션플랜-디자인시스템 D4 「가이드(사장님 · 개발자 · 디자이너)」)
-//  절 차례(데이터 SECTIONS) · 목차(78 세로 — 넓으면 왼쪽에 붙고 지금 절 표시 · 390은 위 링크 줄) · 「누가 무엇을」 세 줄 제거(D4-1) ·
-//  녹색 강조(웹 테마 강조 역할 · 대비 글 4.5 · 선 3 · 라이트 · 다크) · 링크가 다 열림(페이지 안 앵커는 그 절이 있음) · 첫 화면(/)에서 링크
-//  토큰 값 = tokens.json(DTCG — 페이지가 적은 수를 원본과 견줌) · 테마 넷의 색 = docs/명세/테마-값.json · 층별 수 = 레지스트리
+//  섹션 차례(데이터 SECTIONS) · 목차(78 세로 — 넓으면 왼쪽에 붙고 지금 섹션 표시 · 390은 위 링크 행) · 「누가 무엇을」 세 줄 제거(D4-1) ·
+//  녹색 강조(웹 테마 강조 역할 · 대비 글 4.5 · 선 3 · 라이트 · 다크) · 링크가 다 열림(페이지 안 앵커는 그 섹션이 있음) · 첫 화면(/)에서 링크
+//  토큰 값 = tokens.json(DTCG — 페이지가 적은 수를 원본과 견줌) · 테마 넷의 색 = docs/명세/테마-값.json · 단계별 수 = 레지스트리
 //  axe 0(라이트 · 미리 보기 다크 · 기기 다크) · 너비 390 가로 넘침 0(라이트 · 다크) · 설치 코드 예 = 데이터 · 7절 정한 기준 · 넓히는 법 = 데이터(근거 줄 · 코드 블록)
 import { readFileSync } from "node:fs"
 
@@ -47,14 +47,14 @@ const hexRgb = (h) =>
 const TOC = '[data-testid="toc"]'
 const tocLink = (t, title) =>
   t.page.locator(`${TOC} a`).filter({ hasText: title })
-/** 목차에서 지금 절로 표시된 링크 — [href, aria-current] */
+/** 목차에서 지금 섹션으로 표시된 링크 — [href, aria-current] */
 const currentOf = (t) =>
   t.page
     .locator(`${TOC} a[aria-current]`)
     .evaluateAll((a) =>
       a.map((x) => [x.getAttribute("href"), x.getAttribute("aria-current")])
     )
-/** 지금 절 표시가 그 제목 하나가 될 때까지 */
+/** 지금 섹션 표시가 그 제목 하나가 될 때까지 */
 const waitCurrent = (t, id) =>
   t.page.waitForFunction(
     ([sel, href]) => {
@@ -64,7 +64,7 @@ const waitCurrent = (t, id) =>
     [TOC, `#${id}`],
     { timeout: WAIT_MS }
   )
-/** 두 목차(세로 · 좁은 줄)가 보이는가 */
+/** 두 목차(세로 · 좁은 행)가 보이는가 */
 const shown = (t) =>
   t.page.evaluate(() =>
     ["toc", "toc-narrow"].map((id) =>
@@ -72,7 +72,7 @@ const shown = (t) =>
     )
   )
 
-/** 강조 자리의 색과 대비 — 글은 그 바탕, 밴드(안쪽 그림자)는 안쪽 바탕 · 바깥 바탕 둘과 */
+/** 강조 영역의 색과 대비 — 글은 그 바탕, 밴드(안쪽 그림자)는 안쪽 바탕 · 바깥 바탕 둘과 */
 const accentCheck = (t) =>
   t.page.evaluate((toc) => {
     const rgb = (s) =>
@@ -146,7 +146,7 @@ const accentCheck = (t) =>
     }
   }, TOC)
 
-/** 미리 보기의 테마 · 모드를 누르고, 그려진 칸에서 읽은 색 글이 원본과 같아질 때까지 */
+/** 미리 보기의 테마 · 모드를 누르고, 그려진 영역에서 읽은 색 글이 원본과 같아질 때까지 */
 async function pick(t, theme, mode) {
   const seg = (id, text) =>
     t.page
@@ -168,7 +168,7 @@ async function pick(t, theme, mode) {
       { timeout: WAIT_MS }
     )
     .catch(() => {})
-  // 테마를 바꾸면 색이 옮겨 가는 전환이 돈다 — 끝난 뒤에 잰다(전환 중의 색으로 대비를 재지 않게)
+  // 테마를 바꾸면 색이 옮겨 가는 전환이 돈다 — 끝난 뒤에 검사한다(전환 중의 색으로 대비를 검사하지 않게)
   await t.page.waitForFunction(() => document.getAnimations().length === 0)
   return t.page.evaluate(
     (roles) =>
@@ -263,22 +263,22 @@ export default {
           })
           await t.scrolledTo(y)
           await waitCurrent(t, "tokens-h")
-          // 붙음 — 내려도 목차가 화면 위쪽에 남음
+          // sticky — 내려도 목차가 화면 위쪽에 남음
           const r = await t.rect(TOC)
           t.ok(r.y >= 0 && r.y < 80 && r.bottom <= 900, `붙은 목차 위 ${r.y}`)
-          // 누름 — 그 절로 가고 포커스가 제목 · 주소 해시 · 지금 절
+          // 클릭 — 그 섹션으로 가고 포커스가 제목 · 주소 해시 · 지금 섹션
           await tocLink(t, "5. 배치 규칙").click()
           await t.settledScroll(null, { frames: 7 })
           await waitCurrent(t, "layout-h")
           t.eq(await t.focused(), "5. 배치 규칙", "포커스가 절 제목")
           t.ok(t.page.url().endsWith("#layout-h"), "주소 해시")
-          // 쪽 끝 — 해시 절이 화면 밖이면 마지막 절
+          // 페이지 끝 — 해시 섹션이 화면 밖이면 마지막 섹션
           await t.scrolledTo(
             await t.page.evaluate(() => document.documentElement.scrollHeight)
           )
           await waitCurrent(t, "version-h")
-          // 쪽 끝에서 짧은 끝 절을 누름 — 스크롤이 일지 않아도 누른 절
-          await tocLink(t, "8. 새 컴포넌트를 만드는 자리").click()
+          // 페이지 끝에서 짧은 끝 섹션을 클릭 — 스크롤이 일지 않아도 누른 섹션
+          await tocLink(t, "8. 새 컴포넌트를 만드는 위치").click()
           await t.settledScroll(null, { frames: 7 })
           await waitCurrent(t, "new-part-h")
           t.eq(await currentOf(t), [["#new-part-h", "location"]], "표시는 하나")
@@ -343,7 +343,7 @@ export default {
               1,
               `${layer} 대표 ${s}`
             )
-        // 붙은 뒤에 눌러 앱 이동 길을 잰다(하이드레이션 전이면 브라우저 이동 — check:test-waits ⑰)
+        // 하이드레이션 후에 눌러 앱 이동 길을 검사한다(하이드레이션 전이면 브라우저 이동 — check:test-waits ⑰)
         await openReady(t.page, `${t.base}/`)
         const link = t.page.locator(
           '[data-testid="guide-link"] a[href="/guide"]'
@@ -437,7 +437,7 @@ export default {
           MOTION_ROWS.map((r) => [r.token, true]),
           "모션 시간"
         )
-        // 밀도 셋 데모 — 구역의 밀도대로 버튼 높이
+        // 밀도 셋 데모 — 스코프의 밀도대로 버튼 높이
         const h = await t.page
           .locator('[data-testid="density-live"] [data-density-sample] button')
           .evaluateAll((b) => b.map((x) => x.getBoundingClientRect().height))
@@ -472,7 +472,7 @@ export default {
             "",
             `${theme}-${mode} axe`
           )
-          // 미리 보기는 그 칸만 — 쪽의 녹색 강조(목차 지금 절)는 쪽 테마(웹 · 라이트) 그대로
+          // 미리 보기는 그 영역만 — 페이지의 녹색 강조(목차 지금 섹션)는 페이지 테마(웹 · 라이트) 그대로
           t.eq(
             await t.page
               .locator(`${TOC} a[aria-current]`)
@@ -603,7 +603,7 @@ export default {
           CRITERIA_REFS.map((r) => `${r.file}:${r.line}`),
           "근거 줄"
         )
-        // 근거 줄은 절 끝의 작은 글(--x · 보조 텍스트 색)
+        // 근거 줄은 섹션 끝의 작은 글(--x · 보조 텍스트 색)
         const [fs, xs, last] = await t.page
           .locator(`${sec} [data-testid="criteria-refs"]`)
           .evaluate((p) => [

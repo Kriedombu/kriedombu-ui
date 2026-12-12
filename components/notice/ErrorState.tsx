@@ -1,7 +1,7 @@
 "use client"
 
 // 68 오류 · 없음 · 권한 — 대런 어드민 error-frame.tsx(page) · problem-body.tsx(block). 메시지 · 스택 · 코드값은 보이지 않는다
-// 4A 안내 한 장(70)의 완료 꼴도 이 템플릿 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
+// 4A 전체 페이지 안내(70)의 완료 형태도 이 템플릿 — 위 작은 글(overline) · 셸 안 최소 420(inShell — 대런 어드민 result.tsx InlineResult)
 import { useEffect, useRef, type ReactNode } from "react"
 
 import { RetryButton } from "../button/RetryButton.tsx"
@@ -9,7 +9,7 @@ import { useCopy } from "../copy/copy-context.tsx"
 import { domProps, type DomProps } from "../core/dom-props.ts"
 
 export type ErrorStateProps = DomProps & {
-  /** page 가운데 한 장 · block 카드나 셸 안(왼쪽 + 점선) */
+  /** page 전체 페이지 가운데 · block 카드나 셸 안(왼쪽 + 점선) */
   variant?: "page" | "block"
   code?: string | number
   title?: string
@@ -20,18 +20,18 @@ export type ErrorStateProps = DomProps & {
   onRetry?: () => void | Promise<unknown>
   /** 다시 시도 글 — 기본 retry.label */
   retryLabel?: string
-  /** 다시 시도 화살표의 자리 — start 글 앞 · end 글 뒤(9 RetryButton iconPlacement · W2 D2 71) */
+  /** 다시 시도 화살표의 위치 — start 글 앞 · end 글 뒤(9 RetryButton iconPlacement · W2 D2 71) */
   retryIconPlacement?: "start" | "end"
   level?: 1 | 2 | 3 | 4 | 5 | 6
   /** 나중에 생긴 실패면 role="alert" */
   live?: boolean
-  /** 제목 위 작은 글(4A 완료 꼴의 「접수번호 A-012」 — --x · muted · tabular-nums). 큰 숫자(code)와 함께 쓰지 않는다 */
+  /** 제목 위 작은 글(4A 완료 형태의 「접수번호 A-012」 — --x · muted · tabular-nums). 큰 숫자(code)와 함께 쓰지 않는다 */
   overline?: ReactNode
   /** page를 셸(헤더 · 사이드바) 안에 놓을 때 — 전체 높이 대신 최소 높이 420(70 4A) */
   inShell?: boolean
-  /** 덧붙임 — 설명 아래 · 버튼 그룹 위(성공 + 경고의 65 알림 · 불러오는 중의 71 등) */
+  /** 덧붙임 — 설명 아래 · 버튼 그룹 위(성공 + 경고의 65 얼럿 · 불러오는 중의 71 등) */
   children?: ReactNode
-  /** 그려지면 제목에 포커스(tabIndex -1) — 안내 한 장(05 정한 것 34 「4A는 제목에 포커스」) · 앱 오류 화면(error.tsx · global-error.tsx · not-found.tsx).
+  /** 그려지면 제목에 포커스(tabIndex -1) — 전체 페이지 안내(05 정한 것 34 「4A는 제목에 포커스」) · 앱 오류 화면(error.tsx · global-error.tsx · not-found.tsx).
    *  그리다 던져 화면이 바뀌면 누른 버튼이 사라져 포커스가 body로 떨어지고 스크린 리더는 말하지 않는다(세 엔진 잼 — 결정 198 ④ E4) */
   focusTitle?: boolean
 }

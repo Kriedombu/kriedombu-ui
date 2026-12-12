@@ -1,4 +1,4 @@
-// 56 ConfirmDialog — 명세 50의 테스트 줄 · UC-56 · UC-가 · UC-나
+// 56 ConfirmDialog — 명세 50의 테스트 케이스 · UC-56 · UC-가 · UC-나
 import { axe } from "../axe.mjs"
 import { WAIT_MS, busyBeside } from "../lib.mjs"
 import { openAxe } from "../open-axe.mjs"
@@ -178,7 +178,7 @@ export default [
         },
       "처리 중 — 한 번만 · 너비 그대로 · 흐리지 않음 · 닫는 길 모두 잠김 · 포커스 그대로(UC-56-05 · UC-나-01 · 02 · 07)":
         async (t) => {
-          // 데모의 삭제 흉내 1.2초(setTimeout) — 쥔 시계로. 누름 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 창이 닫힌다
+          // 데모의 삭제 흉내 1.2초(setTimeout) — 쥔 시계로. 클릭 · 읽기가 처리 중 안에 드는지를 실제 시간에 맡기면 부하에서 처리가 먼저 끝나 다이얼로그가 닫힌다
           await t.openHeld()
           await open(t, "slow")
           const a = await t.rect(ACT)
@@ -266,7 +266,7 @@ export default [
         },
       "중단 — 글이 바뀌고 이것만 눌림 · 너비 그대로 · 한 번 · 닫히고 포커스(UC-56-06 · 07 · 05 50-3)":
         async (t) => {
-          // 데모의 처리 흉내 4초 · 중단을 알아차리는 0.5초(setTimeout) — 쥔 시계로. 누름 · 읽기가 0.5초 안에 드는지를 실제 시간에 맡기면 부하에서 창이 먼저 닫힌다
+          // 데모의 처리 흉내 4초 · 중단을 알아차리는 0.5초(setTimeout) — 쥔 시계로. 클릭 · 읽기가 0.5초 안에 드는지를 실제 시간에 맡기면 부하에서 다이얼로그가 먼저 닫힌다
           await t.openHeld()
           await open(t, "abort")
           const c = await t.rect(CAN)
@@ -306,7 +306,7 @@ export default [
       "진행 글 — role=status로 바뀌고 아래가 밀리지 않음(UC-56-08)": async (
         t
       ) => {
-        // 데모의 진행 글 바꿈 0.3초(setTimeout) — 쥔 시계로(실제 0.12 · 0.47초로 재면 부하에서 앞 · 뒤가 어긋난다)
+        // 데모의 진행 글 바꿈 0.3초(setTimeout) — 쥔 시계로(실제 0.12 · 0.47초로 검사하면 부하에서 앞 · 뒤가 어긋난다)
         await t.openHeld()
         await open(t, "abort")
         const st = `${DLG} [role="status"]`
@@ -424,7 +424,7 @@ export default [
           t.eq(await focus(t), S, "처음 포커스 창")
           const input = t.page.locator(`${DLG} input`)
           t.eq(await input.count(), 1, "칸 하나")
-          // 창이 넘긴 자리 이름이 칸 루트에 남는다 — Field가 제 이름(field)으로 덮지 않는다(D8 후속)
+          // 다이얼로그가 전달한 슬롯 이름이 필드 루트에 남는다 — Field가 제 이름(field)으로 오버라이드하지 않는다(D8 후속)
           t.eq(
             await t.page
               .locator(`${DLG} [data-slot="confirm-type"] input`)
@@ -747,7 +747,7 @@ export default [
       "앱이 처리 중을 정함 — 끝나면 닫힘 · 이유가 있으면 열린 채": async (
         t
       ) => {
-        // 데모의 처리 중 0.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 둘째 누름이 처리 중이 끝난 뒤에 와 다시 불렸다(DOUBLE_GAP=600 옛 꼴 「2 ≠ 1」)
+        // 데모의 처리 중 0.5초(setTimeout) — 쥔 시계로. 실제 시간이면 부하에서 두 번째 클릭이 처리 중이 끝난 뒤에 와 다시 호출됐다(DOUBLE_GAP=600 옛 패턴 「2 ≠ 1」)
         await t.openHeld()
         await open(t, "pending-app")
         await t.dbl(t.$(ACT))

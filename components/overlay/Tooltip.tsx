@@ -56,7 +56,7 @@ export function Tooltip({
   const anchor = useRef<HTMLSpanElement>(null)
   const trigger = useRef<Element | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  /** 포커스로 미뤄 둔 열기(그림 템플릿 둘) — 닫힘(포커스 떠남 · Esc · 누름)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 포커스의 열기가 다시 연다(D10 ⑤ 79 stepper · 부하 40벌에 1) */
+  /** 포커스로 미뤄 둔 열기(그림 템플릿 둘) — 닫힘(포커스 떠남 · Esc · 클릭)이 지운다. 안 지우면 Esc로 닫은 뒤 앞 포커스의 열기가 다시 연다(D10 ⑤ 79 stepper · 부하 40회에 1) */
   const frame = useRef(0)
   const [isOpen, setOpen] = useState(false)
   const [skip, setSkip] = useState(false)
@@ -87,7 +87,7 @@ export function Tooltip({
   }, [stop, close])
   /**
    * 키보드 포커스로 열기 — 포커스가 건 스크롤이 지난 뒤(두 번째 그림 템플릿)에 연다. 그 사이의 닫힘은 이 열기를 지운다(stop).
-   * 「두 템플릿이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 부른다(UC-63-06 「닫혀 버리지 않음」)
+   * 「두 템플릿이면 스크롤이 끝난다」는 가정이 아니다 — 연 뒤에 온 스크롤로 닫히면 scrolled가 다시 호출한다(UC-63-06 「닫혀 버리지 않음」)
    */
   const openByFocus = useCallback(
     (el: Element, { inView = false } = {}) => {
@@ -114,8 +114,8 @@ export function Tooltip({
     [stop, open]
   )
   /**
-   * 열린 동안 트리거 둘레의 스크롤 — react-aria useCloseOnScroll이 부른다(트리거의 조상이면 어떤 스크롤이든 · 연 뒤부터 들음).
-   * 키보드 포커스가 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 자리에 다시 연다 — 부하 걸린 리눅스 webkit에서 포커스가 건
+   * 열린 동안 트리거 둘레의 스크롤 — react-aria useCloseOnScroll이 호출한다(트리거의 조상이면 어떤 스크롤이든 · 연 뒤부터 들음).
+   * 키보드 포커스가 아직 트리거에 있으면 닫았다가 스크롤이 지난 뒤 그 위치에 다시 연다 — 부하 걸린 리눅스 webkit에서 포커스가 건
    * 문서 스크롤이 두 템플릿 뒤에 와 열린 툴팁이 닫힌 채 남았다(스팀덱 게이트 9fd15b84e36d tooltip UC-63-10 · 결정 143).
    * 마우스로 연 것 · 포커스가 떠난 것 · 트리거가 화면 밖으로 간 것은 그대로 닫는다
    */
@@ -141,7 +141,7 @@ export function Tooltip({
   }, [stop])
 
   const shown = isOpen && !isDisabled
-  // Esc는 툴팁만 닫는다 — 아래 창으로 넘기지 않는다. 마우스로 열려 포커스가 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
+  // Esc는 툴팁만 닫는다 — 아래 다이얼로그로 전달하지 않는다. 마우스로 열려 포커스가 다른 곳에 있어도 닫힌다(WCAG 1.4.13).
   // 그리기 전에 건다(useLayoutEffect) — 툴팁이 보인 그때 누른 Esc도 닫는다(useEffect는 그린 뒤라 그 사이의 Esc를 놓친다)
   useLayoutEffect(() => {
     if (!shown) return
@@ -193,7 +193,7 @@ export function Tooltip({
           openByFocus(e.target as Element)
         }}
         onKeyDown={(e) => {
-          // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(넘기지는 않는다 — 툴팁이 없으니 아래 창의 Esc다)
+          // 뜨기 전에 누른 Esc — 미뤄 둔 열기를 지운다(전달하지는 않는다 — 툴팁이 없으니 아래 다이얼로그의 Esc다)
           if (e.key === "Escape") stop()
         }}
         onBlur={close}

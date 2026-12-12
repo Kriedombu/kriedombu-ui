@@ -150,7 +150,7 @@ function Live({ id, rowAction }: { id: string; rowAction?: boolean }) {
       <EditableTable
         data-testid={id}
         label="품목 표"
-        // 줄 끝 버튼이 있는 표는 마지막 칸이 글 칸(선택 칸의 Enter는 목록을 연다)
+        // 행 끝 버튼이 있는 표는 마지막 셀이 글 셀(선택 셀의 Enter는 목록을 연다)
         columns={
           rowAction ? COLUMNS.filter((c) => c.kind !== "select") : COLUMNS
         }
@@ -196,7 +196,7 @@ function InDialog() {
       >
         <EditableTable
           data-testid="in-dialog"
-          label="창 안 품목"
+          label="다이얼로그 안 품목"
           columns={[{ id: "item", label: "품목", kind: "text", minWidth: 160 }]}
           rows={rows.map((r) => ({
             id: r.id,
@@ -220,7 +220,7 @@ export default function EditableTableDemo() {
     <>
       <Section
         id="live"
-        title="바로 저장 — 칸을 떠날 때 · Enter · 저장 중 · 저장함 · 실패 · 다시 시도"
+        title="바로 저장 — 셀을 떠날 때 · Enter · 저장 중 · 저장함 · 실패 · 다시 시도"
       >
         <form
           onSubmit={(e) => {
@@ -234,13 +234,13 @@ export default function EditableTableDemo() {
       </Section>
       <Section
         id="row"
-        title="줄 끝 버튼 — 버튼과 마지막 칸의 Enter가 onSubmitRow"
+        title="행 끝 버튼 — 버튼과 마지막 셀의 Enter가 onSubmitRow"
       >
         <Live id="row" rowAction />
       </Section>
       <Section
         id="states"
-        title="읽기 전용 · 비활성 · 표 전체 · 긴 글 · 한 줄 · 0줄"
+        title="읽기 전용 · 비활성 · 표 전체 · 긴 글 · 한 행 · 0행"
       >
         <div className="demo-col">
           <EditableTable
@@ -253,7 +253,7 @@ export default function EditableTableDemo() {
                 name: "읽기",
                 isReadOnly: true,
                 cells: {
-                  item: { value: "읽기 전용 줄" },
+                  item: { value: "읽기 전용 행" },
                   qty: { value: "1" },
                   price: { value: "2" },
                 },
@@ -262,7 +262,7 @@ export default function EditableTableDemo() {
                 id: "b",
                 name: "비활성",
                 cells: {
-                  item: { value: "비활성 칸", isDisabled: true },
+                  item: { value: "비활성 셀", isDisabled: true },
                   qty: { value: "1" },
                   price: { value: "2", isReadOnly: true },
                 },
@@ -304,7 +304,7 @@ export default function EditableTableDemo() {
       </Section>
       <Section
         id="dialog"
-        title="입력 다이얼로그 안 — 바뀐 칸의 Esc는 되돌리고 다이얼로그를 닫지 않음"
+        title="입력 다이얼로그 안 — 바뀐 셀의 Esc는 되돌리고 다이얼로그를 닫지 않음"
       >
         <InDialog />
       </Section>

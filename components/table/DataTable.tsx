@@ -1,5 +1,5 @@
-// 39 DataTable — 표(폰 너비이면 리스트 · 반 화면 너비는 표 그대로 가로 스크롤 — W2 판정 3-5). "use client"가 없다: 칸 내용만 여기서 만들고 줄 · 칸 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
-// 서버가 줄 · 칸 요소를 만들면 스트림 중에 줄이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
+// 39 DataTable — 표(폰 너비이면 리스트 · 반 화면 너비는 표 그대로 가로 스크롤 — W2 판정 3-5). "use client"가 없다: 셀 내용만 여기서 만들고 행 · 셀 요소는 DataTableView(클라이언트)가 만든다(명세 30의 0.6)
+// 서버가 행 · 셀 요소를 만들면 스트림 중에 행이 빠진다(React #418 — 대런 웹 kit/table-view.tsx:3-9)
 // 원본: 대런 어드민 kit/data-table.tsx:37-344 · 웹 kit/responsive-table.tsx:27-125
 import type { ReactNode } from "react"
 
@@ -17,7 +17,7 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   label: string
   columns: Column<T>[]
   rows: readonly T[]
-  /** 지금 정렬 — sort · defaultSort · onSortChange · sortHref가 다 없으면 정렬 머리를 그리지 않는다. 정렬은 앱(서버)이 한다 */
+  /** 지금 정렬 — sort · defaultSort · onSortChange · sortHref가 다 없으면 정렬 헤더를 그리지 않는다. 정렬은 앱(서버)이 한다 */
   sort?: TableSort
   defaultSort?: TableSort
   onSortChange?: (sort: TableSort) => void
@@ -25,26 +25,26 @@ export type DataTableProps<T extends { id: string }> = DomProps & {
   sortHref?: (sort: TableSort) => string
   /** 끝 열에 40 RowMenu */
   rowMenu?: (row: T) => ReactNode
-  /** 줄 이름 — 선택 · 행 메뉴가 있으면 필수(05 30-5) */
+  /** 행 이름 — 선택 · 행 메뉴가 있으면 필수(05 30-5) */
   rowName?: (row: T) => string
   /** 줄이 없을 때 — 기본 67 */
   empty?: ReactNode
   isLoading?: boolean
-  /** 뼈대 줄 수 — 페이지 크기를 넘긴다(대런 10) */
+  /** 스켈레톤 행 수 — 페이지 크기를 전달한다(대런 10) */
   skeletonRows?: number
   /** 좁을 때 — list: 부모 400 아래(폰) 리스트 · 400-639는 표 그대로 가로 스크롤(W2 판정 3-5) / scroll: 늘 가로 스크롤 */
   narrow?: "list" | "scroll"
-  /** 리스트 한 칸 — 없으면 열에서 만든다 */
+  /** 리스트 한 항목 — 없으면 열에서 만든다 */
   listItem?: (row: T) => ReactNode
   /** 이보다 좁으면 표 안에서 넘김 */
   minWidth?: number
-  /** 지금 줄(상세 패널과 이어진 줄) */
+  /** 지금 행(상세 패널과 이어진 행) */
   currentId?: string
   selectionMode?: "none" | "multiple"
   selectedKeys?: readonly string[]
   defaultSelectedKeys?: readonly string[]
   onSelectionChange?: (keys: string[]) => void
-  /** card = 바깥 테두리 + radius · flush = 판 안 */
+  /** card = 바깥 테두리 + radius · flush = 패널 안 */
   variant?: "card" | "flush"
 }
 
@@ -60,14 +60,14 @@ export function DataTable<T extends { id: string }>({
   selectionMode = "none",
   ...rest
 }: DataTableProps<T>) {
-  // 개발 때만 던진다 — 운영에서는 줄 id로 이름을 대신한다(DataTableView r.name ?? r.id · 결정 198 ④)
+  // 개발 때만 던진다 — 운영에서는 행 id로 이름을 대신한다(DataTableView r.name ?? r.id · 결정 198 ④)
   if (
     process.env.NODE_ENV !== "production" &&
     (selectionMode !== "none" || rowMenu) &&
     !rowName
   )
     throw new Error("DataTable: 선택이나 행 메뉴가 있으면 rowName이 필요합니다")
-  // 함수(cell)는 클라이언트로 넘기지 않는다
+  // 함수(cell)는 클라이언트로 전달하지 않는다
   const cols = columns.map(
     (c) =>
       Object.fromEntries(
@@ -75,7 +75,7 @@ export function DataTable<T extends { id: string }>({
       ) as ViewColumn
   )
   const now = sort ?? defaultSort
-  // 열마다 머리를 누르면 갈 곳(next)과 리스트의 정렬 메뉴가 갈 두 방향
+  // 열마다 헤더를 누르면 갈 곳(next)과 리스트의 정렬 메뉴가 갈 두 방향
   const sortHrefs = sortHref
     ? Object.fromEntries(
         columns

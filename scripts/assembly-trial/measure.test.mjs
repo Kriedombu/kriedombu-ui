@@ -1,4 +1,4 @@
-// 컴포지션 비교 실험 장치의 테스트(액션플랜 D10 ⑥) — 재는 장치가 가짜 결과 둘(직접 만든 카드 많은 것 · kui만 쓴 것)을 맞게 세는지,
+// 컴포지션 비교 실험 장치의 테스트(액션플랜 D10 ⑥) — 측정 장치가 가짜 결과 둘(직접 만든 카드 많은 것 · kui만 쓴 것)을 맞게 세는지,
 // 위반 하나를 넣으면 값이 오르고 빼면 돌아오는지(위반 주입) 본다. 분포 · 순서 · 기록 읽기도 고정 입력으로
 //   node --test scripts/assembly-trial/measure.test.mjs
 // S5 kuiLint 테스트 · 빈 앱 파일 테스트는 준비(prepare.mjs all — TRIAL_DIR의 apps/S5 · packs)가 있어야 돈다. 없으면 건너뛴다(이유를 적음)
@@ -71,7 +71,7 @@ test("회차 순서 — 시드가 같으면 같고, 바퀴마다 조건 여섯�
     )
   assert.equal(a[0].id, `01-${a[0].cond}`)
   assert.notDeepEqual(a, makeOrder(ids, 3, 1))
-  // 바퀴 늘림(결정 135) — 5바퀴의 앞 18회는 3바퀴 계획과 같다(이미 돈 회차의 조건이 바뀌지 않음)
+  // 반복 늘림(결정 135) — 5회 반복의 앞 18회는 3회 반복 계획과 같다(이미 돈 회차의 조건이 바뀌지 않음)
   const b = makeOrder(ids, 5, 20261204)
   assert.equal(b.length, 30)
   assert.deepEqual(b.slice(0, 18), a)
@@ -181,7 +181,7 @@ test(
       assert.equal(k1.kui, 1)
       writeFileSync(file, orig)
       assert.equal(lintS5(kui).kui, 0)
-      // 테스트용 설정 파일은 재고 나면 지운다
+      // 테스트용 설정 파일은 측정하고 나면 지운다
       assert.equal(
         existsSync(path.join(kui, "eslint.trial-s5.config.mjs")),
         false
@@ -374,7 +374,7 @@ test(
 )
 
 test("요약 — 렌더 재기가 실패한 회는 0이 아니라 확인 못 함(null)", () => {
-  // 2026-12-04 첫 바퀴: 18회 모두 networkidle 60초 넘김 → render.routes가 빈 배열인 채 「위반 0 · 200 수 0」으로 셈
+  // 2026-12-04 첫 실행: 18회 모두 networkidle 60초 넘김 → render.routes가 빈 배열인 채 「위반 0 · 200 수 0」으로 셈
   const get = (key) => ROWS.find(([k]) => k === key)[2]
   const viol = get("renderViol")
   const ok200 = get("routes200")

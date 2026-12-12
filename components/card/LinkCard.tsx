@@ -1,9 +1,9 @@
 "use client"
 
 // 49 LinkCard · LinkTiles — 누르는 카드 · 분류 타일(명세 40의 49 · 05 여쭘-5 · 40-3 · 40-4)
-// 상자 전체가 링크 하나 — 안에 다른 포커스 자리가 없다. 원본: 대런 웹 components/home/home-sections.tsx:224-264(타일) · :94-221(내 거래 칸)
-// card의 그림 자리 · 위 글 · 가로 꼴(D9 결정 115 — 웹 보일러플레이트 ItemCard): 세로는 그림이 위 · 양옆 끝까지(Radix Card + Inset side="top"),
-//   가로는 그림 칸 96(기초 5 크기 단계)이 안쪽 여백 안 왼쪽 · 위 맞춤 · 글은 오른쪽
+// 상자 전체가 링크 하나 — 안에 다른 포커스 위치가 없다. 원본: 대런 웹 components/home/home-sections.tsx:224-264(타일) · :94-221(내 거래 영역)
+// card의 이미지 영역 · 위 글 · 가로 형태(D9 결정 115 — 웹 보일러플레이트 ItemCard): 세로는 그림이 위 · 양옆 끝까지(Radix Card + Inset side="top"),
+//   가로는 그림 열 96(기초 5 크기 단계)이 안쪽 여백 안 왼쪽 · 위 맞춤 · 글은 오른쪽
 import { Check, ChevronRight } from "lucide-react"
 import {
   Children,
@@ -28,11 +28,11 @@ export type LinkCardProps = DomProps & {
   title: string
   /** card의 보조 글 · tile의 수 글 */
   description?: ReactNode
-  /** card의 그림 자리(Photo 자리표시 · 표지 · 아무 그림) — 장식이면 그 안에서 alt="" */
+  /** card의 이미지 영역(Photo 자리 표시자 · 플레이스홀더 · 아무 그림) — 장식이면 그 안에서 alt="" */
   media?: ReactNode
   /** card의 제목 위 짧은 글(분류 · 상태) */
   eyebrow?: ReactNode
-  /** card의 꼴 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트). 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고 — 결정 162 G21) */
+  /** card의 형태 — vertical 그림 위 · 글 아래(기본) · horizontal 그림 왼쪽 · 글 오른쪽(리스트). 94 CardGrid 안에서는 그리드 orientation이 정한다(다르게 적으면 그리드가 이김 · 개발 경고 — 결정 162 G21) */
   orientation?: "vertical" | "horizontal"
   /** tile의 그림(24 · 선 1.6) */
   icon?: ReactNode
@@ -44,7 +44,7 @@ export type LinkCardProps = DomProps & {
   isPending?: boolean
 }
 
-/** 잘렸는지 — 너비가 바뀌거나 글꼴이 늦게 와도 다시 잰다 */
+/** 잘렸는지 — 너비가 바뀌거나 글꼴이 늦게 와도 다시 측정한다 */
 function useCut(ref: React.RefObject<HTMLElement | null>, text: string) {
   const [cut, setCut] = useState(false)
   useEffect(() => {
@@ -170,7 +170,7 @@ export function LinkCard({
   )
 }
 
-/** card의 글 — 그림 자리가 있으면 그림 칸 + 글 칸(가로 꼴이 글을 한 칸으로 묶음), 없으면 글 그대로 */
+/** card의 글 — 이미지 영역이 있으면 그림 열 + 글 열(가로 형태가 글을 한 열로 묶음), 없으면 글 그대로 */
 function CardBody({
   media,
   children,

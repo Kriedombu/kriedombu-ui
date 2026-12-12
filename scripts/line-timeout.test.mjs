@@ -1,6 +1,6 @@
 // 시간 제한 단위(scripts/lib/line-timeout.mjs runUnit)의 엔진 쪽 사라짐 기록 테스트(결정 141)
-//   원인 꼴: 「page.evaluate: Target page, context or browser has been closed」만 남으면 엔진 충돌 · 브라우저 끊김 · 테스트의 닫음을 가를 수 없다
-//   (스팀덱 webkit tooltip UC-63-04 · 게이트 ae6ca8c). runUnit이 맡은 맥락의 쪽 충돌 · 브라우저 끊김을 실패 줄에 붙이는지 본다 — chromium으로 일부러 일으킨다
+//   원인 패턴: 「page.evaluate: Target page, context or browser has been closed」만 남으면 엔진 충돌 · 브라우저 끊김 · 테스트의 닫음을 가를 수 없다
+//   (스팀덱 webkit tooltip UC-63-04 · 게이트 ae6ca8c). runUnit이 맡은 맥락의 페이지 충돌 · 브라우저 끊김을 실패 줄에 붙이는지 본다 — chromium으로 일부러 일으킨다
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
@@ -28,14 +28,14 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async (t) => {
     const line = await fail(async (own) => {
       const ctx = own(await browser.newContext())
       const page = await ctx.newPage()
-      // chromium 쪽 프로세스를 죽인다(엔진의 쪽 충돌 흉내) — 뒤의 evaluate가 거절된다
-      // 하이드레이션 전: chrome://crash는 쪽 프로세스를 죽이는 주소라 붙을 앱이 없다
+      // chromium 페이지 프로세스를 죽인다(엔진의 페이지 충돌 흉내) — 뒤의 evaluate가 거절된다
+      // 하이드레이션 전: chrome://crash는 페이지 프로세스를 죽이는 주소라 붙을 앱이 없다
       await page.goto("chrome://crash").catch(() => {})
       await page.evaluate(() => 1)
     })
     t.diagnostic(`실패 줄: ${line}`) // 기계마다 붙는 증거를 로그에서 본다
     assert.match(line, /엔진: .*페이지 충돌/, line)
-    // 결정 157 — 충돌이면 엔진 판과 운영체제 쪽 증거가 같은 줄에
+    // 결정 157 — 충돌이면 엔진 버전과 운영체제 쪽 증거가 같은 줄에
     assert.match(line, /판 chromium \d+\./, line)
     assert.match(
       line,
@@ -51,7 +51,7 @@ test("페이지 충돌 — 실패 줄에 「페이지 충돌」", async (t) => {
   }
 })
 
-// 스팀덱 커널 기록(2026-12-06 22:06:30 · 게이트 e8b5736 check:parts webkit)과 같은 꼴 — journalctl -k -o short-iso
+// 스팀덱 커널 기록(2026-12-06 22:06:30 · 게이트 e8b5736 check:parts webkit)과 같은 형식 — journalctl -k -o short-iso
 const KERNEL = [
   "2026-12-06T22:06:20+0900 deck kernel: usb 1-1: new device",
   "2026-12-06T22:06:30+0900 deck kernel: eadedCompositor[10677]: segfault at 0 ip 00007f3a1c2b4e10 sp 00007f39f8bfe6a0 error 4 in libWPEWebKit-2.0.so.1.12.0[7f3a1b000000+2a00000] likely on CPU 3 (core 3, socket 0)",
@@ -116,7 +116,7 @@ test("브라우저 끊김 — 실패 줄에 「브라우저 끊김」", async ()
   const line = await fail(async (own) => {
     const ctx = own(await browser.newContext())
     const page = await ctx.newPage()
-    // 브라우저 프로세스가 죽은 꼴 — 테스트 밖에서 브라우저가 닫힌다
+    // 브라우저 프로세스가 죽은 패턴 — 테스트 밖에서 브라우저가 닫힌다
     await browser.close()
     await page.evaluate(() => 1)
   })

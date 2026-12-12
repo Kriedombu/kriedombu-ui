@@ -14,7 +14,7 @@ import { WAIT_MS } from "../lib.mjs"
 const WRAP = '[data-testid="filter-wrap"]'
 const CARDS = '[data-slot="product-card"]'
 const box = (t, sel) => t.page.locator(sel).first().boundingBox()
-/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 칸 너비(W2 판정 2-6) */
+/** 툴바 · 41의 보이는 조각 — 세로 가운데(한 줄이면 모두 같음) · 검색 필드 너비(W2 판정 2-6) */
 const lineOf = (t, tools, pager) =>
   t.page.evaluate(
     ([ts, ps]) => {
@@ -27,7 +27,7 @@ const lineOf = (t, tools, pager) =>
       const nav = document.querySelector(ps)
       return {
         tools: [...tool.children].filter(vis).map(mid),
-        // 조각 높이 — 검색 칸이 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
+        // 조각 높이 — 검색 필드가 세로로 늘지 않음(규칙이 안쪽 search-field까지 닿으면 224)
         hs: [...tool.children]
           .filter(vis)
           .map((e) => e.getBoundingClientRect().height),
@@ -150,7 +150,7 @@ export default {
         await t.$('[data-testid="filter-drawer-box"] button').click()
         const dlg = t.page.getByRole("dialog")
         await dlg.waitFor()
-        // 오른쪽에서 들어오는 동안에도 「오른쪽 끝 ≥ 화면 − 1」은 맞다 — 다 들어온 뒤의 자리(오른쪽 끝 = 화면 ±1)를 잰다
+        // 오른쪽에서 들어오는 동안에도 「오른쪽 끝 ≥ 화면 − 1」은 맞다 — 다 들어온 뒤의 위치(오른쪽 끝 = 화면 ±1)를 측정한다
         const d = await t.box(dlg)
         t.near(
           d.x + d.width,
@@ -295,7 +295,7 @@ export default {
       await hydrated(t, '[data-slot="pagination"] a')
       // 글꼴이 늦게 와 헤더 높이(scroll-padding-top)가 바뀌지 않게
       await t.page.evaluate(() => document.fonts.ready)
-      // 끝까지 내리고 헤더가 다 줄어든 뒤에 누른다 — 줄어드는 0.2초 동안 누르면 번호의 자리가 16 옮겨 간다
+      // 끝까지 내리고 헤더가 다 줄어든 뒤에 누른다 — 줄어드는 0.2초 동안 누르면 번호의 위치가 16 옮겨 간다
       await t.scrolledTo(
         await t.page.evaluate(() => document.body.scrollHeight),
         { scrolled: true }
@@ -305,7 +305,7 @@ export default {
         .first()
         .click()
       await t.page.waitForURL(/page=2/)
-      // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에 — 웹킷에서 Next가 쪽 맨 위로 옮기던 것을 41이 되돌림
+      // 세 엔진 모두 목록 맨 위가 화면 위(scroll-padding-top) 줄에 — 웹킷에서 Next가 페이지 맨 위로 옮기던 것을 41이 되돌림
       await until(t, () => {
         const top =
           document.getElementById("product-grid")?.getBoundingClientRect()
@@ -411,7 +411,7 @@ export default {
       await t.page.getByRole("dialog").waitFor()
       await t.page.keyboard.press("Escape")
       await t.page.getByRole("dialog").waitFor({ state: "detached" })
-      // 포커스 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 빨강(잼 2026-11-29: chromium 6번째 바퀴에서 떨어진 직후 읽어 빨강)
+      // 포커스 되돌림은 창이 떨어진 뒤의 정리(효과)에서 온다 — 될 때까지 다시 읽고(5초) 끝까지 아니면 아래에서 실패(측정 2026-11-29: chromium 6번째 실행에서 떨어진 직후 읽어 실패)
       await t.page
         .waitForFunction(
           () =>
@@ -433,7 +433,7 @@ export default {
       const off = await ctx.browser().newContext({ javaScriptEnabled: false })
       const page = await off.newPage()
       try {
-        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+        // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
         await page.goto(`${t.base}/screens/products`)
         await page.locator('input[name="q"]').fill("테이프")
         await page.keyboard.press("Enter")

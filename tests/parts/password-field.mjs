@@ -1,4 +1,4 @@
-// 24 PasswordField — 명세 24의 테스트 줄과 유즈케이스 UC-24
+// 24 PasswordField — 명세 24의 테스트와 유즈케이스 UC-24
 import {
   beforeHydration,
   checkStates,
@@ -116,7 +116,7 @@ export default {
     "UC-24-06 로그인 처리 중 비활성(칸 · 버튼) · 실패해도 값이 남음": async (
       t
     ) => {
-      // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 재면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
+      // 데모의 처리 흉내 0.6초(setTimeout) — 쥔 시계로(실제 시간으로 측정하면 부하에서 0.1초 앞 · 1초 뒤가 어긋난다)
       await t.openHeld()
       const el = control(t, "login")
       await el.fill("secret12")

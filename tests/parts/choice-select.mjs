@@ -1,4 +1,4 @@
-// 31 Select · SortMenu · 33 MultiSelect — 명세 10의 테스트 줄과 유즈케이스
+// 31 Select · SortMenu · 33 MultiSelect — 명세 10의 테스트 케이스와 유즈케이스
 
 import { axeViolations } from "../axe.mjs"
 import { openAxe } from "../open-axe.mjs"
@@ -16,17 +16,17 @@ const opt = (n) => `.kui-list-panel .kui-option >> nth=${n}`
 const open = async (t, id) => {
   await t.$(trig(id)).click()
   await t.page.locator(panel).waitFor()
-  // 나타나는 모션이 끝나고 판이 제자리에 멈춘 뒤(시각을 세지 않는다)
+  // 나타나는 모션이 끝나고 패널이 제자리에 멈춘 뒤(시각을 세지 않는다)
   await t.still(panel)
 }
 const closed = async (t) => {
   await t.page.locator(panel).waitFor({ state: "detached", timeout: WAIT_MS })
-  // 포커스가 칸으로 돌아오는 그림 템플릿
+  // 포커스가 필드로 돌아오는 그림 템플릿
   await t.wait(80)
 }
 const focusIs = (t, sel) =>
   t.$(sel).evaluate((el) => el === document.activeElement)
-/** 지금 포커스가 있는 줄의 글 */
+/** 지금 포커스가 있는 항목의 글 */
 const line = (t) =>
   t.page.evaluate(() => {
     const el = document.activeElement
@@ -183,7 +183,7 @@ const select = {
       await t.wait(100)
       t.ok(await focusIs(t, trig("base")), "바깥 포커스")
     },
-    "Tab은 판을 닫고 다음 칸": async (t) => {
+    "Tab은 판을 닫고 다음 필드": async (t) => {
       await t.open()
       await t.$(trig("base")).focus()
       await t.page.keyboard.press("Enter")
@@ -192,7 +192,7 @@ const select = {
       await t.page.keyboard.press("Tab")
       await closed(t)
       await t.wait(100)
-      t.eq(await t.focused(), "after", "다음 칸")
+      t.eq(await t.focused(), "after", "다음 필드")
       t.eq(await t.$("@base-value").textContent(), "null", "값 그대로")
     },
     "UC-31-04 감춘 라벨도 이름 · 필수가 읽힘 · 별표 안 읽힘 · 오류 이어짐 · axe 0":
@@ -229,7 +229,7 @@ const select = {
             })
           ).length
         t.eq(await run(), 0, "axe")
-        // 잰 것: 버튼에 aria-required를 붙이면 걸린다 — 그래서 이름에 넣는다(05 정-18)
+        // 검사한 것: 버튼에 aria-required를 붙이면 걸린다 — 그래서 이름에 넣는다(05 정-18)
         await t
           .$(trig("req"))
           .evaluate((el) => el.setAttribute("aria-required", "true"))
@@ -253,7 +253,7 @@ const select = {
         await t.$(opt(0)).click()
         await closed(t)
         t.eq(await t.$("@inco-last").textContent(), "null", "null")
-        t.eq(await t.$(text("inco")).textContent(), "정하지 않음", "칸의 글")
+        t.eq(await t.$(text("inco")).textContent(), "정하지 않음", "필드의 글")
         t.ok(
           !(await t.$(text("inco")).getAttribute("data-empty")) &&
             (await t.$(text("inco")).getAttribute("data-empty")) === null,
@@ -456,7 +456,7 @@ const select = {
       },
     "UC-31-11 빠르게 두 번 누르면 값 그대로": async (t) => {
       await t.open()
-      // 시계무관: 누를 때마다 판을 열고 닫는다 — 고르기가 없어 값 · onChange는 사이와 무관
+      // 시계무관: 누를 때마다 패널을 열고 닫는다 — 고르기가 없어 값 · onChange는 사이와 무관
       await t.dbl(t.$(trig("base")))
       await t.wait(400)
       t.eq(await t.$("@base-count").textContent(), "0", "onChange")
@@ -512,7 +512,7 @@ const select = {
       )
     },
     "UC-31-13 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/city=/)
@@ -689,7 +689,7 @@ const multi = {
         t.ok(await focusIs(t, trig("base")), "포커스")
         t.eq(await t.$("@base-value").textContent(), "ready", "값 유지")
       },
-    "05 10-20 열린 채 Tab은 판을 닫고 다음 칸": async (t) => {
+    "05 10-20 열린 채 Tab은 판을 닫고 다음 필드": async (t) => {
       await t.open()
       await t.$(trig("base")).focus()
       await t.page.keyboard.press("Enter")
@@ -699,7 +699,7 @@ const multi = {
       await t.page.keyboard.press("Tab")
       await closed(t)
       await t.wait(100)
-      t.eq(await t.focused(), "after", "다음 칸")
+      t.eq(await t.focused(), "after", "다음 필드")
       t.eq(await t.$("@base-value").textContent(), "wait", "값 유지")
     },
     "UC-33-05 잘려도 전체 글이 읽힘 · aria-multiselectable · 줄마다 선택":
@@ -773,7 +773,7 @@ const multi = {
       )
     },
     "UC-33-08 자바스크립트 없이도 처음 값이 나감": noJs(async (t) => {
-      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 잰다
+      // 하이드레이션 전: 자바스크립트 끔 — 서버 HTML · 브라우저 기본 동작을 검사한다
       await t.page.goto(`${t.base}/parts/multi-select`)
       await t.page.locator('[data-testid="echo"] button[type="submit"]').click()
       await t.page.waitForURL(/state=/)
@@ -782,7 +782,7 @@ const multi = {
     "UC-33-09 같은 줄을 빠르게 두 번 — 켰다 꺼짐 · 열린 채": async (t) => {
       await t.open()
       await open(t, "base")
-      // 시계무관: 같은 줄을 누를 때마다 켜고 끈다(여러 고르기 · 판은 열린 채) — 사이와 무관
+      // 시계무관: 같은 항목을 누를 때마다 켜고 끈다(여러 고르기 · 패널은 열린 채) — 사이와 무관
       await t.dbl(t.$(opt(2)))
       t.eq(await t.$("@base-value").textContent(), "", "값")
       t.eq(await t.page.locator(panel).count(), 1, "열린 채")

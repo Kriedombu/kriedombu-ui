@@ -1,4 +1,4 @@
-// 50 ProductCard — 명세 40의 테스트 줄과 유즈케이스
+// 50 ProductCard — 명세 40의 테스트와 유즈케이스
 import { RADIUS } from "../../components/tokens/source.mjs"
 import { K, SZ } from "../lib.mjs"
 
@@ -172,7 +172,7 @@ export default [
             t.ok(h <= lh * 2 + 0.5, `${s} 두 줄 ${h}`)
             t.ok(w <= (await t.rect(s)).right + 0.5, `${s} 카드 안`)
           }
-          // 이름 칸은 블록 상자로 제목 너비를 채운다(짧은 이름도 — 85 여러 줄 꼴보다 50의 규칙이 이긴다)
+          // 이름 영역은 블록 상자로 제목 너비를 채운다(짧은 이름도 — 85 여러 줄 형태보다 50의 규칙이 이긴다)
           for (const s of ["@box", "@broken"]) {
             const [d, w, full] = await t
               .$(s)
@@ -345,7 +345,7 @@ export default [
             mid.top + mid.height / 2
           )
           await t.page.waitForFunction(() => location.hash === "#p-long")
-          // 규격 → 가격 4 — 가장 키 큰 카드(이름 두 줄)의 규격 줄 아래에서 값 줄 위까지. 정보 글줄 사이(품번 → 이름 → 규격)와 같고 카드 줄 사이보다 좁다(W2 판정 2-1)
+          // 규격 → 가격 4 — 가장 키 큰 카드(이름 두 줄)의 규격 줄 아래에서 값 줄 위까지. 정보 글줄 사이(품번 → 이름 → 규격)와 같고 카드 행 사이보다 좁다(W2 판정 2-1)
           const [spec, price, lines, rowGap] = await t
             .$("@long")
             .evaluate((e) => {
@@ -370,7 +370,7 @@ export default [
             t.near(price - spec, g, 0.5, `규격 → 가격 = 글줄 사이 ${i}(${g})`)
           if (rowGap !== null)
             t.ok(price - spec < rowGap, `카드 줄 사이(${rowGap})보다 좁음`)
-          // 배지 없는 카드 — 배지 칸이 그려지지 않음
+          // 배지 없는 카드 — 배지 영역이 그려지지 않음
           t.eq(
             await t
               .$("@en")
@@ -433,7 +433,7 @@ export default [
                 }
               })
               const at = `${d} ${s}`
-              // radius 토큰은 데모 쪽의 radius 단계(base · up)를 따른다 — 그 쪽의 --kui-card-r 값이 단계 표의 하나인지도 본다
+              // radius 토큰은 데모 페이지의 radius 단계(base · up)를 따른다 — 그 페이지의 --kui-card-r 값이 단계 표의 하나인지도 본다
               const r = m.r
               t.ok(
                 [RADIUS.base, RADIUS.up].some((x) => x["card-r"][i] === r),
@@ -485,7 +485,7 @@ export default [
                   color: after.borderTopColor,
                   width: after.borderTopWidth,
                   border,
-                  // 겹친 선이 카드 선 자리 그대로(-1 · 카드 테두리 상자) — 테두리 상자 너비로 견줌(box-sizing에 따라 width가 다름)
+                  // 겹친 선이 카드 선 위치 그대로(-1 · 카드 테두리 상자) — 테두리 상자 너비로 견줌(box-sizing에 따라 width가 다름)
                   box: ["width", "height"].map(
                     (k) =>
                       parseFloat(after[k]) +
@@ -705,7 +705,7 @@ export default [
               )
               t.ok(g.bottom >= p + 1 - 0.5, `${d} ${id} 아래 여백 ${g.bottom}`)
               if (g.badge) {
-                // 배지는 그림 밖 값 구역(D10 ① — 앞 D9는 그림 오른쪽 위 8이라 표지 글을 가림)
+                // 배지는 그림 밖 값 영역(D10 ① — 앞 D9는 그림 오른쪽 위 8이라 eyebrow를 가림)
                 t.ok(
                   g.badge[0] > g.mediaRight + 0.5,
                   `${d} ${id} 배지는 그림 밖(오른쪽 끝 ${g.badge[0]} · 그림 ${g.mediaRight})`
@@ -747,7 +747,7 @@ export default [
                   kids: kids.map(box),
                   wrap: box(R(wrap)),
                   price: box(price),
-                  // 값 구역의 안쪽 시작(flush 세로는 좌우 --card-p)
+                  // 값 영역의 안쪽 시작(flush 세로는 좌우 --card-p)
                   buyLeft:
                     buy.left +
                     parseFloat(
@@ -790,8 +790,8 @@ export default [
               `${d} 세로 photo`
             )
           }
-          // 배지를 눌러도 상품으로 — 누름을 받지 않아 밑의 것이 받는다. 값 구역은 링크 밖이라 이동 0
-          // force — 누름을 받지 않는 요소라 액션 검사(「누름을 받는가」)를 건너뛰고 그 자리를 누른다
+          // 배지를 눌러도 상품으로 — 클릭을 받지 않아 밑의 것이 받는다. 값 영역은 링크 밖이라 이동 0
+          // force — 클릭을 받지 않는 요소라 액션 검사(「클릭을 받는가」)를 건너뛰고 그 위치를 누른다
           await t
             .$("@m-book")
             .locator(".kui-product-badges > :not(.kui-sr-only)")
@@ -818,7 +818,7 @@ export default [
               t.ok(note.top >= value.bottom - 0.5, `${w} ${s} 설명은 다음 줄`)
               ys.push(value.top)
             }
-            // 같은 줄의 넷은 넓은 너비에서(좁은 너비는 두 열이라 줄이 갈림)
+            // 같은 행의 넷은 넓은 너비에서(좁은 너비는 두 열이라 행이 갈림)
             if (w === 1280)
               t.ok(
                 Math.max(...ys) - Math.min(...ys) < 0.5,
@@ -917,7 +917,7 @@ export default [
             "4:3": 4 / 3,
             "16:9": 16 / 9,
           }
-          // 카드의 그림 템플릿(링크 첫 자식 — 사진 갈래는 89 템플릿 · media는 그림 자리)과 안 그림
+          // 카드의 그림 템플릿(링크 첫 자식 — 사진 종류는 89 템플릿 · media는 이미지 영역)과 안 그림
           const frameOf = (s) =>
             t.$(s).evaluate((c) => {
               const f = c.querySelector(".kui-product-link > :first-child")
@@ -974,7 +974,7 @@ export default [
             const solo = await frameOf("@r-solo")
             t.eq(solo.ratio, "3:4", `${w} 그리드 밖 카드 ratio`)
             t.near(solo.h, (solo.w * 4) / 3, 1, `${w} 그리드 밖 3:4 템플릿`)
-            // 가로 꼴(G10-6) — 그림 열 96 · media는 안 그림 2:3 그대로
+            // 가로 variant(G10-6) — 그림 열 96 · media는 안 그림 2:3 그대로
             const h = await t
               .$("@h-inset")
               .locator(".kui-product-media")

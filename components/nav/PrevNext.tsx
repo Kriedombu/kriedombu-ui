@@ -1,7 +1,7 @@
 "use client"
 
 // 120 앞뒤 항목 이동(명세 60의 120 · 05 60·70-11) — 이전 · 몇 번째 · 다음(7A). 버튼은 테두리 Button, 화살표는 그림 속 빈자리만큼 당긴다(B)
-// prevHref · nextHref 가운데 하나라도 주면 링크 꼴 — 없는(null) 쪽은 자리만 남기고 감춘다. 아니면 onChange 버튼 꼴 — 끝에서 그 버튼이 꺼지고
+// prevHref · nextHref 가운데 하나라도 주면 링크 스타일 — 없는(null) 쪽은 자리만 남기고 숨긴다. 아니면 onChange 버튼 스타일 — 끝에서 그 버튼이 꺼지고
 // 포커스가 사라지지 않게 가운데 글(tabIndex -1)로 옮긴다. 전체 0이면 그리지 않고, 값은 1-전체로 자른다
 // 원본: 대런에 같은 것 없음 · 데모 데모.jsx:57 · 180 · 컴포넌트.css:149 · 162 · 비교10.jsx · 비교10.css B
 import { ChevronLeft, ChevronRight } from "lucide-react"

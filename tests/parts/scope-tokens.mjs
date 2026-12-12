@@ -1,9 +1,9 @@
-// 구역(Scope) 공용 — 05 60-33 · 00-공통 3. 데모 쪽 하나를 빌려 쪽의 밀도 · radius 위에 구역을 얹어 잰다
-// 누락 기능 G12 — 구역 모드가 그 앱 테마(themeToCss root · 이름 테마)의 다크 · 라이트 값을 따르는가 · 반전 판 역할이 모드마다 뒤집히는가(셈이 아니라 계산된 값으로)
+// 스코프(Scope) 공용 — 05 60-33 · 00-공통 3. 데모 페이지 하나를 빌려 페이지의 밀도 · radius 위에 스코프를 얹어 검사한다
+// 누락 기능 G12 — 스코프 모드가 그 앱 테마(themeToCss root · 이름 테마)의 다크 · 라이트 값을 따르는가 · 반전 패널 역할이 모드마다 뒤집히는가(직접 계산이 아니라 계산된 값으로)
 import { createTheme, themeToCss } from "../../components/theme/create-theme.ts"
 import { darrenWeb } from "../../components/theme/darren.ts"
 
-// 재는 역할 — 조사 G12 1-3 표의 짝(판 · 글 · 고른 칸 · 올린 칸 · primary 버튼 · 링크 · 포커스 · 강조)과 반전 판
+// 검사하는 역할 — 조사 G12 1-3 표의 짝(패널 · 글 · 고른 칸 · 올린 칸 · primary 버튼 · 링크 · 포커스 · 강조)과 반전 패널
 const ROLES = [
   "surface",
   "foreground",
@@ -20,7 +20,7 @@ const ROLES = [
 const PRESET = createTheme({ seed: "#dc284c" })
 const ROOT = ':root[data-kui-test-preset="d-l1"]'
 const PRESET_CSS = themeToCss(PRESET, { root: ROOT })
-/** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 데모 쪽 구역 안에 붙였다 뗌 */
+/** 겹친 상자(바깥 → 안 속성 목록)의 맨 안에서 역할 값들 — 상자는 데모 페이지 스코프 안에 붙였다 뗌 */
 const rolesIn = (t, chain) =>
   t.page
     .evaluate(
@@ -48,7 +48,7 @@ const rolesIn = (t, chain) =>
     .then((out) =>
       Object.fromEntries(Object.entries(out).map(([k, v]) => [k, hex(v)]))
     )
-/** 같은 색의 표기 차(#fff ↔ #ffffff · 대소문자)를 제거 — 테마 CSS는 짧은 hex로 쓰고 테마 자료는 긴 hex를 들고 있다 */
+/** 같은 색의 표기 차(#fff ↔ #ffffff · 대소문자)를 제거 — 테마 CSS는 짧은 hex로 쓰고 테마 데이터는 긴 hex를 들고 있다 */
 const hex = (v) =>
   typeof v === "string" && /^#[0-9a-f]{3}$/i.test(v)
     ? `#${[...v.slice(1)].map((c) => c + c).join("")}`.toLowerCase()
@@ -56,7 +56,7 @@ const hex = (v) =>
       ? v.toLowerCase()
       : v
 const pick = (roles) => Object.fromEntries(ROLES.map((n) => [n, hex(roles[n])]))
-/** 앱 프리셋 CSS를 붙이고 <html>에 루트 속성 — 데모 테마(대런)와 같은 kriedombu.theme 층에 들어감 */
+/** 앱 프리셋 CSS를 붙이고 <html>에 루트 속성 — 데모 테마(대런)와 같은 kriedombu.theme 레이어에 들어감 */
 const attachPreset = (t) =>
   t.page.evaluate(
     ([css]) => {

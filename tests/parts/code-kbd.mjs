@@ -1,4 +1,4 @@
-// 112 Code · Kbd — 명세 60의 테스트 줄 · UC-112 · 05 60-13
+// 112 Code · Kbd — 명세 60의 테스트 케이스 · UC-112 · 05 60-13
 import { axe } from "../axe.mjs"
 
 export default {
@@ -81,7 +81,7 @@ export default {
           t.eq(await t.$("@esc").evaluate((e) => e.tagName), "KBD", "요소")
           t.eq((await t.rect("@esc")).h, 24, "높이")
           t.eq(await t.css("@esc", "padding-left"), "8px", "좌우")
-          // HeroUI 기본 빈칸(word-spacing -0.25rem) — 데모 「⌘ K」 너비 38(스크린샷 비교 2026-11-28 · 덮으면 너비 +4)
+          // HeroUI 기본 빈칸(word-spacing -0.25rem) — 데모 「⌘ K」 너비 38(스크린샷 비교 2026-11-28 · 오버라이드하면 너비 +4)
           t.eq(await t.css("@cmd", "word-spacing"), "-4px", "빈칸")
           t.eq(
             [

@@ -32,14 +32,14 @@
       "tsType": {
         "name": "readonly StatTile[]"
       },
-      "description": "칸 목록 — { id, label, value(숫자 · 짧은 글 · null), unit?(숫자만), hint?, href?, tone? }"
+      "description": "타일 목록 — { id, label, value(숫자 · 짧은 글 · null), unit?(숫자만), hint?, href?, tone? }"
     },
     "total": {
       "required": false,
       "tsType": {
         "name": "number"
       },
-      "description": "합계 — 숫자 칸마다 「전체의 n%」"
+      "description": "합계 — 숫자 타일마다 「전체의 n%」"
     },
     "formatValue": {
       "required": false,

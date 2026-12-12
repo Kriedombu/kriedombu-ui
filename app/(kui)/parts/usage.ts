@@ -1,5 +1,5 @@
 // 컴포넌트마다 사용법(액션플랜-디자인시스템 D4 「컴포넌트마다 사용법(언제 · 사용하지 않을 때 · 속성 · 짧은 코드)」) — 컴포넌트 페이지 헤더 블록이 이 데이터를 그린다
-// 한 곳: 사용법은 여기(묶음마다 _usage/<묶음>.ts)에만 둔다. 층은 레지스트리 줄(_registry)의 layer를 그대로 쓴다(두 번 적지 않음)
+// 한 곳: 사용법은 여기(그룹마다 _usage/<묶음>.ts)에만 둔다. 단계는 레지스트리 항목(_registry)의 layer를 그대로 쓴다(두 번 적지 않음)
 // 문장은 명세(docs/명세/10-70)의 「하는 일 · 쓰는 때 · 쓰지 않는 때」와 속성 표에서 옮겨 쉬운 말로 · 속성 이름은 계약(contract/openapi.yaml x-kui)에 있는 이름만
 // 검사: pnpm check:usage(서버 없이 — 모든 컴포넌트에 블록 · 속성 이름 · 코드 예의 import가 진입점에서 나가는지) · 테스트 tests/parts/usage.mjs(브라우저 — 모든 컴포넌트 페이지에 블록)
 // Node가 바로 읽게(형 지우기) 안쪽 import는 확장자까지 적는다
@@ -18,7 +18,7 @@ import { TABLE } from "./_usage/table.ts"
 import { TEMPLATES } from "./_usage/templates.ts"
 import { TEXT } from "./_usage/text.ts"
 
-/** 사용법 추가 코드 예(D10 ⑤) — 컴포넌트 매니페스트의 코드 예 셋을 채우는 손 코드 예(계약 컴포넌트 이름 → 코드 예) */
+/** 사용법 추가 코드 예 — 컴포넌트 매니페스트의 코드 예 셋을 채우는 직접 만든 코드 예(계약 컴포넌트 이름 → 코드 예) */
 export { EXAMPLES } from "./_usage/examples.ts"
 
 export type UsageProp = {

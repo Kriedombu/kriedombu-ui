@@ -1,6 +1,6 @@
 "use client"
 
-// 차트의 동작 — 너비 · 글 크기 재기 · 고른 칸(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
+// 차트의 동작 — 너비 · 글 크기 측정 · 고른 칸(키 · 포인터) · 처음 한 번 들어오는 모션. 대런 어드민 charts/hooks.ts · svg.tsx:88-136
 import {
   useEffect,
   useLayoutEffect,
@@ -38,7 +38,7 @@ export function useBox(ref: RefObject<HTMLElement | null>) {
       )
     }
     const stop = observeSize(el, read)
-    // 밀도가 바뀌면 글 크기만 바뀐다 — 구역의 data-density를 본다
+    // 밀도가 바뀌면 글 크기만 바뀐다 — 스코프의 data-density를 본다
     const mo = new MutationObserver(read)
     mo.observe(document.documentElement, {
       attributes: true,

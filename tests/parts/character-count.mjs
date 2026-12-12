@@ -1,4 +1,4 @@
-// 23 CharacterCount — 명세 23의 테스트 줄과 유즈케이스 UC-23
+// 23 CharacterCount — 명세 23의 테스트 케이스와 유즈케이스 UC-23
 import { control, described, liveLog, spyLive } from "../input-tools.mjs"
 
 const count = (t, id) =>

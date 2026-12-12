@@ -12,7 +12,7 @@ const CELL = {
   whiteSpace: "nowrap",
 } as const
 
-/** 39 DataTable이 오기 전의 표 조각 — 끝 칸에 링크 */
+/** 39 DataTable이 오기 전의 표 조각 — 끝 셀에 링크 */
 function Table({
   width,
   pin = false,
@@ -83,7 +83,7 @@ export default function ScrollShadowDemo() {
     <>
       <Section
         id="basic"
-        title="표 860 / 칸 668 — 남은 방향만 바램 24 · 키로 스크롤"
+        title="표 860 / 영역 668 — 남은 방향만 바램 24 · 키로 스크롤"
       >
         <div style={{ width: "min(668px, 100%)" }}>
           <ScrollShadow label="주문 목록" data-testid="basic">
@@ -91,13 +91,13 @@ export default function ScrollShadowDemo() {
           </ScrollShadow>
         </div>
       </Section>
-      <Section id="resize" title="칸을 넓히면 바램 없음">
+      <Section id="resize" title="영역을 넓히면 바램 없음">
         <Button
           variant="outline"
           data-testid="widen"
           onPress={() => setWide((v) => !v)}
         >
-          칸 {wide ? "좁게" : "넓게"}
+          영역 {wide ? "좁게" : "넓게"}
         </Button>
         <div
           style={{ width: wide ? 900 : "min(668px, 100%)", maxWidth: "100%" }}

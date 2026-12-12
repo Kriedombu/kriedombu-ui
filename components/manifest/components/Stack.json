@@ -3,15 +3,15 @@
   "name": "Stack",
   "path": "dist/layout/Container.d.ts",
   "import": "import { Stack } from \"kriedombu-ui\"",
-  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+  "summary": "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
   "avoid": "열 나누기는 Columns · Split",
-  "description": "세로 쌓기",
+  "description": "세로 스택",
   "jsDocTags": {},
   "layer": "원자",
   "layerEn": "Atoms",
   "part": {
     "slug": "container",
-    "title": "페이지 너비 · 쌓기"
+    "title": "페이지 너비 · 스택"
   },
   "props": {
     "id": {

@@ -142,22 +142,22 @@ function TwoSlots() {
         variant="outline"
         data-testid="to-a"
         onPress={() =>
-          show({ kind: "success", title: "위 자리의 결과" }, { slot: "slot-a" })
+          show({ kind: "success", title: "위 슬롯의 결과" }, { slot: "slot-a" })
         }
       >
-        위 자리
+        위 슬롯
       </Button>
       <Button
         variant="outline"
         data-testid="to-b"
         onPress={() =>
           show(
-            { kind: "error", title: "아래 자리의 결과" },
+            { kind: "error", title: "아래 슬롯의 결과" },
             { slot: "slot-b", focus: true }
           )
         }
       >
-        아래 자리
+        아래 슬롯
       </Button>
     </div>
   )
@@ -167,10 +167,10 @@ export default function CommandResultDemo() {
   const [line, setLine] = useState("")
   return (
     <>
-      <Section id="slot" title="목록 위 결과 자리">
+      <Section id="slot" title="목록 위 결과 슬롯">
         <CommandResultProvider>
           <CommandResultSlot data-testid="slot" />
-          <p data-testid="after-slot">결과 자리 아래의 줄</p>
+          <p data-testid="after-slot">결과 슬롯 아래의 줄</p>
           <Commands />
         </CommandResultProvider>
       </Section>
@@ -181,7 +181,7 @@ export default function CommandResultDemo() {
           <CommandResultSlot data-testid="initial" />
         </CommandResultProvider>
       </Section>
-      <Section id="two" title="자리 둘">
+      <Section id="two" title="슬롯 둘">
         <CommandResultProvider>
           <CommandResultSlot id="slot-a" data-testid="slot-a" />
           <TwoSlots />
@@ -217,7 +217,7 @@ export default function CommandResultDemo() {
         <StatusLine data-testid="badge" tone="success">
           {line}
         </StatusLine>
-        <p data-testid="after-badge">배지 꼴 아래의 줄</p>
+        <p data-testid="after-badge">배지 variant 아래의 줄</p>
       </Section>
     </>
   )

@@ -13,9 +13,9 @@ export type RetryButtonProps = DomProps & {
   label?: string
   /** 오류 화면의 주요 액션은 primary */
   variant?: "outline" | "primary"
-  /** md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 창(66)은 sm(W2 D2 66) */
+  /** md 버튼 높이(--kui-c-h) · sm 얇은 버튼(--kui-c-h-sm — 1 Button의 sm · 촘촘 28) — 결과 다이얼로그(66)은 sm(W2 D2 66) */
   size?: "md" | "sm"
-  /** 도는 화살표의 자리 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 꼴 · W2 D2 71) */
+  /** 도는 화살표의 위치 — start 글 앞 · end 글 뒤(1 Button spinnerPlacement와 같은 패턴 · W2 D2 71) */
   iconPlacement?: "start" | "end"
 }
 
@@ -36,7 +36,7 @@ const retryRest = (n: number) =>
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
-/** 실패는 부르는 쪽의 오류 자리가 알린다 — 여기서는 다시 누를 수 있게만 */
+/** 실패는 호출하는 쪽의 오류 영역이 알린다 — 여기서는 다시 누를 수 있게만 */
 const quiet = (e: unknown) => {
   if (process.env.NODE_ENV !== "production") console.error(e)
 }
@@ -108,7 +108,7 @@ export function RetryButton({
     const restMs = retryRest(s.n)
     s.at = Date.now()
     if (restMs) {
-      // 쉬는 동안도 누름은 나가지 않는다 — 끝나면 위 효과가 idle로
+      // 쉬는 동안도 press는 나가지 않는다 — 끝나면 위 효과가 idle로
       running.current = true
       restEnd.current = Date.now() + restMs
       setLeft(Math.ceil(restMs / 1000))

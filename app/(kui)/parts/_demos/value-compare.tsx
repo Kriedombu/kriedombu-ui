@@ -75,7 +75,7 @@ export default function ValueCompareDemo() {
           ]}
         />
       </Section>
-      <Section id="hide-same" title="같은 항목 감춤 · 모두 같으면 빈 글">
+      <Section id="hide-same" title="같은 항목 숨김 · 모두 같으면 빈 글">
         <ValueCompare
           data-testid="hide-same"
           label="다른 것만"
@@ -109,7 +109,7 @@ export default function ValueCompareDemo() {
           items={CONFLICT.slice(0, 1)}
         />
       </Section>
-      <Section id="long" title="긴 값 · 큰 금액 · 50줄">
+      <Section id="long" title="긴 값 · 큰 금액 · 50행">
         <ValueCompare
           data-testid="long"
           label="긴 값"

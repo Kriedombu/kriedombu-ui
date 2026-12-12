@@ -3,7 +3,7 @@ import type { Usage } from "../usage.ts"
 
 export const LAYOUT: Record<string, Usage> = {
   container: {
-    when: "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 쌓기 · Row는 가로 줄",
+    when: "모든 화면 — Container는 페이지 최대 너비와 좌우 여백 · Stack은 세로 스택 · Row는 가로 행",
     avoid: "열 나누기는 Columns · Split",
     props: [
       {
@@ -33,7 +33,7 @@ export const LAYOUT: Record<string, Usage> = {
   grid: {
     when: "카드 줄 세우기(CardGrid — 그림 + 글 가로 줄 카드 목록도 orientation) · 같은 너비 두세 열(Columns) · 본문과 사이드 열(Split)",
     avoid:
-      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 칸은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 감추지 않음 — 마지막 줄 빈칸은 두고, 줄을 맞추려면 카드 개수(자료)로",
+      "한 줄 가로 스크롤은 Rail · 표는 DataTable · 2 : 1 비율 열은 두지 않음 — 주 + 보조는 Split aside · 좁은 너비에서 n번째부터 카드를 숨기지 않음 — 마지막 행 빈칸은 두고, 행을 맞추려면 카드 개수(데이터)로",
     props: [
       {
         name: "size",
@@ -43,7 +43,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "orientation",
         of: "CardGrid",
-        note: "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 칸 256으로 채움) — 그리드 하나에 방향 하나(카드에는 적지 않음)",
+        note: "vertical(기본) · horizontal 줄 카드(그림 96 + 글 — 최소 열 256으로 채움) — 그리드 하나에 방향 하나(카드에는 적지 않음)",
       },
       {
         name: "cardVariant",
@@ -58,7 +58,7 @@ export const LAYOUT: Record<string, Usage> = {
       {
         name: "layout",
         of: "Split",
-        note: "aside 본문 + 사이드 영역 320 · 256(주 + 보조 — 2 : 1 자리도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 칸(칸이 숨는 너비의 드로어 버튼은 FilterToggle 안 — 칸과 같은 잣대)",
+        note: "aside 본문 + 사이드 영역 320 · 256(주 + 보조 — 2 : 1 영역도 · 좁은 그림 + 글은 asideAt start로 왼쪽(시작)) · half 반반 · filter 왼쪽 필터 영역(영역이 숨는 너비의 드로어 버튼은 FilterToggle 안 — 영역과 같은 기준)",
       },
     ],
     code: `import { CardGrid, FilterDrawer, FilterToggle, Split, Stack } from "kriedombu-ui"
@@ -110,7 +110,7 @@ export const LAYOUT: Record<string, Usage> = {
 <Divider />`,
   },
   "scroll-shadow": {
-    when: "가로로 넘치는 칸의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
+    when: "가로로 넘치는 영역의 남은 방향 가장자리를 바래게 해 더 있음을 알릴 때 — 표의 가로 스크롤",
     avoid: "좁은 너비의 표는 리스트가 기본(DataTable narrow)",
     props: [
       {
@@ -132,16 +132,16 @@ export const LAYOUT: Record<string, Usage> = {
 </ScrollShadow>`,
   },
   "page-vars": {
-    when: "위아래에 sticky 바가 가리지 않게 막대 높이만큼 비워 둠",
+    when: "위아래에 sticky 바가 가리지 않게 바 높이만큼 비워 둠",
     avoid:
-      "컴포넌트가 아니라 변수와 규칙 — 헤더 · 아래 막대 컴포넌트가 스스로 적으므로 앱이 따로 재지 않음",
+      "컴포넌트가 아니라 변수와 규칙 — 헤더 · 하단 바 컴포넌트가 스스로 적으므로 앱이 따로 측정하지 않음",
     props: [
       {
         name: "name",
         of: "usePageVar",
-        note: "적을 변수 — 헤더 높이 · 아래 막대 높이(포커스 여백) · 위 밴드 높이 · 화면 아래 고정 막대 높이(--kui-bottom-h — 화면 높이 · 문서 끝 여백을 패키지가 맞춤)",
+        note: "적을 변수 — 헤더 높이 · 하단 바 높이(포커스 여백) · 위 밴드 높이 · 화면 아래 고정 바 높이(--kui-bottom-h — 화면 높이 · 문서 끝 여백을 패키지가 맞춤)",
       },
-      { name: "ref", of: "usePageVar", note: "높이를 잴 요소" },
+      { name: "ref", of: "usePageVar", note: "높이를 측정할 요소" },
       { name: "isActive", of: "usePageVar", note: "보일 때만 적음" },
       {
         name: "ref",
@@ -152,7 +152,7 @@ export const LAYOUT: Record<string, Usage> = {
     lang: "ts",
     code: `import { usePageVar } from "kriedombu-ui"
 
-// 화면 아래에 고정한 앱 막대 — 높이를 적기만 하면 화면 높이 템플릿 · 문서 끝 여백이 맞춰짐
+// 화면 아래에 고정한 앱 바 — 높이를 적기만 하면 화면 높이 템플릿 · 문서 끝 여백이 맞춰짐
 usePageVar("--kui-bottom-h", barRef)`,
   },
 }

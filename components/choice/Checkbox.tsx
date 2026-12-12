@@ -1,6 +1,6 @@
 "use client"
 
-// 체크박스와 묶음(명세 28) — 원본 대런 어드민 form-fields.tsx ChecksInput · 웹 checkout-form.tsx 모두 동의
+// 체크박스와 그룹(명세 28) — 원본 대런 어드민 form-fields.tsx ChecksInput · 웹 checkout-form.tsx 모두 동의
 import {
   Checkbox as HeroCheckbox,
   CheckboxGroup as HeroCheckboxGroup,
@@ -30,7 +30,7 @@ export type CheckboxProps = Omit<
   ChoiceFieldProps,
   "label" | "isLabelHidden" | "isOptional" | "hideRequiredMark" | "autoComplete"
 > & {
-  /** 글 — 누르는 자리. 링크는 밖에 둔다 */
+  /** 글 — 클릭 영역. 링크는 밖에 둔다 */
   children: ReactNode
   isSelected?: boolean
   defaultSelected?: boolean
@@ -130,7 +130,7 @@ export function CheckboxGroup({
     onChange && ((v) => onChange([...v]))
   )
   const first = options.find((o) => !o.isDisabled)?.value
-  // 하이드레이션 전에 누른 보기 — 붙은 직후 받는다(05 20-5). 보기의 차례대로. 막힌 보기 · 마감 · 비활성 묶음은 받지 않는다
+  // 하이드레이션 전에 누른 보기 — 하이드레이션 직후 받는다(05 20-5). 보기의 차례대로. 막힌 보기 · 마감 · 비활성 그룹은 받지 않는다
   const box = useRef<HTMLDivElement>(null)
   useEarlyMany(
     box,
@@ -161,7 +161,7 @@ export function CheckboxGroup({
           }
         : {})}
     >
-      {/* 「하나 이상」 필수는 묶음 이름에 — 낱개마다 aria-required면 넷 모두 「필요함」으로 들린다(결정 174 B7) */}
+      {/* 「하나 이상」 필수는 그룹 이름에 — 낱개마다 aria-required면 넷 모두 「필요함」으로 들린다(결정 174 B7) */}
       <FieldLabel
         {...f.labelProps}
         label={
@@ -199,9 +199,9 @@ function CheckOption({
     <HeroCheckbox
       value={option.value}
       isDisabled={option.isDisabled}
-      // 묶음에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 popover가 뜨고 aria-required가 빠진다
+      // 그룹에 준 것을 낱개가 물려받지 않는다(1.21.1) — 없으면 브라우저 popover가 뜨고 aria-required가 빠진다
       validationBehavior="aria"
-      // 필수는 묶음 이름이 말한다(결정 174 B7) — 낱개가 묶음의 isRequired를 물려받지 않게
+      // 필수는 그룹 이름이 말한다(결정 174 B7) — 낱개가 그룹의 isRequired를 물려받지 않게
       isRequired={false}
       inputRef={inputRef}
       className="kui-choice"

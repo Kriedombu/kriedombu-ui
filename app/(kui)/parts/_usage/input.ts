@@ -10,18 +10,18 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "label",
         of: "Field",
-        note: "라벨(필수 — 칸의 접근 가능한 이름)",
+        note: "라벨(필수 — 필드의 접근 가능한 이름)",
       },
       { name: "description", of: "Field", note: "아래 도움말" },
       {
         name: "errorMessage",
         of: "Field",
-        note: "오류 글 — 도움말 자리에 나와 아래가 밀리지 않음",
+        note: "오류 글 — 도움말 위치에 나와 아래가 밀리지 않음",
       },
       {
         name: "width",
         of: "Field",
-        note: "칸 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)",
+        note: "필드 너비 — full(1/1 · 기본) · half(1/2) · quarter(1/4)",
       },
       {
         name: "isRequired",
@@ -37,24 +37,24 @@ export const INPUT: Record<string, Usage> = {
   "form-frame": {
     when: "저장하는 폼 하나의 템플릿 — 필드 그룹 · 결과 안내 · 끝 버튼 그룹",
     avoid:
-      "다이얼로그 안의 칸 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
+      "다이얼로그 안의 필드 몇 개는 FormDialog · 패널 안에서 보다가 고치면 EditableSection",
     props: [
       { name: "onSubmit", of: "FormFrame", note: "제출할 때" },
       {
         name: "action",
         of: "FormFrame",
-        note: "받는 곳(주소 · 서버 함수) — 있으면 하이드레이션 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 하이드레이션 전 제출을 템플릿이 막고 붙은 뒤엔 onSubmit만",
+        note: "받는 곳(주소 · 서버 함수) — 있으면 하이드레이션 전에도 브라우저가 보냄(주소는 기본 POST) · 없으면 하이드레이션 전 제출을 템플릿이 막고 하이드레이션 후엔 onSubmit만",
       },
       {
         name: "notice",
         of: "FormFrame",
-        note: "맨 위 결과 · 거절 안내 자리",
+        note: "맨 위 결과 · 거절 안내 슬롯",
       },
       { name: "actions", of: "FormFrame", note: "끝 버튼 그룹" },
       {
         name: "requiredMark",
         of: "FormFrame",
-        note: "필수 표시 방식 — 칸마다 별표 · 필수가 아닌 칸에 「선택」",
+        note: "필수 표시 방식 — 필드마다 별표 · 필수가 아닌 필드에 「선택」",
       },
     ],
     code: `import { Button, Field, FormFrame, FormSection } from "kriedombu-ui"
@@ -70,7 +70,7 @@ export const INPUT: Record<string, Usage> = {
     avoid: "한 줄이면 Field",
     props: [
       { name: "rows", of: "TextArea", note: "처음 줄 수" },
-      { name: "autoGrow", of: "TextArea", note: "글이 늘면 칸도 늘어남" },
+      { name: "autoGrow", of: "TextArea", note: "글이 늘면 필드도 늘어남" },
       { name: "showCount", of: "TextArea", note: "글자 수(「15 / 100」)" },
       { name: "maxLength", of: "TextArea", note: "최대 글자 수" },
     ],
@@ -82,7 +82,11 @@ export const INPUT: Record<string, Usage> = {
     when: "자유롭게 치는 수 — 금액 · 재고 · 도수 · 중량",
     avoid: "−/+ 버튼이 있는 주문 수량은 QuantityField",
     props: [
-      { name: "unit", of: "AmountInput", note: "칸 뒤 단위(「원」 · 「kg」)" },
+      {
+        name: "unit",
+        of: "AmountInput",
+        note: "필드 뒤 단위(「원」 · 「kg」)",
+      },
       {
         name: "maxFractionDigits",
         of: "AmountInput",
@@ -91,7 +95,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "groupOnBlur",
         of: "AmountInput",
-        note: "칸을 떠날 때 세 자리 쉼표 · 앞자리 0 정리(치는 동안은 그대로)",
+        note: "필드를 떠날 때 세 자리 쉼표 · 앞자리 0 정리(치는 동안은 그대로)",
       },
       {
         name: "errorMessage",
@@ -128,7 +132,7 @@ export const INPUT: Record<string, Usage> = {
 <QuantityField itemName="준마이 720ml" minValue={6} step={6} value={qty} onChange={setQty} />`,
   },
   "date-field": {
-    when: "날짜 하나를 년 · 월 · 일 칸으로 받을 때(달력 패널은 선택)",
+    when: "날짜 하나를 년 · 월 · 일 세그먼트로 받을 때(달력 패널은 선택)",
     avoid: "기간은 DateRange · 시각은 TimeField",
     props: [
       {
@@ -137,12 +141,12 @@ export const INPUT: Record<string, Usage> = {
         note: "달력 패널 버튼을 붙임",
       },
       { name: "minValue", of: "DateField", note: "선택할 수 있는 첫날" },
-      { name: "value", of: "DateField", note: "값(「2026-12-01」 꼴)" },
+      { name: "value", of: "DateField", note: "값(「2026-12-01」 형식)" },
       { name: "onChange", of: "DateField", note: "바뀔 때" },
       {
         name: "options",
         of: "dateText",
-        note: "날짜 글의 꼴 — 숫자 「2026.10.12」(기본) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · short 「10.12」 · weekday 「(월)」 · today와 다른 해만 연도. 표 · 목록 줄 · 카드 · 머리 meta는 숫자, 정의 목록 · 안내 문장 · 기간은 월일, 차트 축 · 툴팁 · 글 요약의 기간은 짧은 꼴(결정 162 G19). 하이픈 「2026-10-12」 · 24시간은 내지 않음 — 결정 162 G18",
+        note: "날짜 글의 형식 — 숫자 「2026.10.12」(기본) · monthDay 「10월 12일」 · long 「2026년 10월 12일」 · short 「10.12」 · weekday 「(월)」 · today와 다른 해만 연도. 표 · 목록 항목 · 카드 · 헤더 meta는 숫자, 정의 목록 · 안내 문장 · 기간은 월일, 차트 축 · 툴팁 · 글 요약의 기간은 짧은 형식. 하이픈 「2026-10-12」 · 24시간은 내지 않음",
       },
     ],
     code: `import { DateField, dateText } from "kriedombu-ui"
@@ -178,16 +182,16 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "fields",
         of: "SearchField",
-        note: "검색 종류(「전체 · 주문 번호」) — 칸 앞에",
+        note: "검색 종류(「전체 · 주문 번호」) — 필드 앞에",
       },
-      { name: "placeholder", of: "SearchField", note: "빈 칸의 안내 글" },
+      { name: "placeholder", of: "SearchField", note: "빈 필드의 안내 글" },
     ],
     code: `import { SearchField } from "kriedombu-ui"
 
 <SearchField label="주문 검색" placeholder="주문 번호 · 거래처" onSearch={search} />`,
   },
   "file-field": {
-    when: "폼에 싣는 파일 칸(점선) — 고르고 검사해 앱에 넘김(저장 · 업로드는 앱)",
+    when: "폼에 포함하는 파일 필드(점선) — 고르고 검사해 앱에 전달(저장 · 업로드는 앱)",
     avoid: "버튼 하나로 고르면 FileButton · 사진 순서 관리는 PhotoManager",
     props: [
       { name: "accept", of: "FileField", note: "받을 형식(「.pdf,.png」)" },
@@ -205,7 +209,7 @@ export const INPUT: Record<string, Usage> = {
   },
   "file-button": {
     when: "버튼 하나 + 옆 글로 파일을 고를 때(어드민 CSV · 다이얼로그 안) · 파일마다 상태 목록",
-    avoid: "폼에 싣는 칸은 FileField",
+    avoid: "폼에 포함하는 필드는 FileField",
     props: [
       { name: "buttonLabel", of: "FileButton", note: "버튼 글" },
       { name: "accept", of: "FileButton", note: "받을 형식" },
@@ -226,7 +230,7 @@ export const INPUT: Record<string, Usage> = {
 <FileList items={files} />`,
   },
   "address-fields": {
-    when: "우편번호 + 주소(검색으로 채움) + 상세 주소 세 칸을 받을 때",
+    when: "우편번호 + 주소(검색으로 채움) + 상세 주소 세 필드를 받을 때",
     avoid: "주소 한 줄만 보이면 DetailList",
     props: [
       {
@@ -235,7 +239,7 @@ export const INPUT: Record<string, Usage> = {
         note: "우편번호 다이얼로그를 여는 법 — 앱이 넣음(패키지는 서비스를 호출하지 않음)",
       },
       { name: "value", of: "AddressFields", note: "{ zip, address, detail }" },
-      { name: "errors", of: "AddressFields", note: "칸마다 오류 글" },
+      { name: "errors", of: "AddressFields", note: "필드마다 오류 글" },
       { name: "isRequired", of: "AddressFields", note: "필수(기본 켬)" },
     ],
     code: `import { AddressFields } from "kriedombu-ui"
@@ -251,7 +255,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "otherMaxLength",
         of: "BankField",
-        note: "직접 입력 칸의 최대 글자 수",
+        note: "직접 입력 필드의 최대 글자 수",
       },
     ],
     code: `import { BankField } from "kriedombu-ui"
@@ -260,7 +264,7 @@ export const INPUT: Record<string, Usage> = {
   },
   "character-count": {
     when: "글자 수를 「15 / 100」으로 보일 때 — Field · TextArea의 옵션",
-    avoid: "따로 두지 않음 — 칸의 showCount를 켬",
+    avoid: "따로 두지 않음 — 필드의 showCount를 켬",
     props: [
       { name: "showCount", of: "TextArea", note: "글자 수를 보임" },
       { name: "maxLength", of: "TextArea", note: "최대 — 넘게 적을 수 없음" },
@@ -281,7 +285,7 @@ export const INPUT: Record<string, Usage> = {
   },
   "password-field": {
     when: "비밀번호를 가려 받고, 눌러서 볼 때",
-    avoid: "다른 글 칸에는 쓰지 않음 — Field",
+    avoid: "다른 글 필드에는 쓰지 않음 — Field",
     props: [
       {
         name: "autoComplete",
@@ -309,7 +313,7 @@ export const INPUT: Record<string, Usage> = {
 <OTPField label="인증번호" name="otp" onComplete={verify} />`,
   },
   "time-field": {
-    when: "시각 하나를 시 · 분 칸으로 받을 때(옆에 「오전 | 오후」)",
+    when: "시각 하나를 시 · 분 세그먼트로 받을 때(옆에 「오전 | 오후」)",
     avoid: "날짜는 DateField",
     props: [
       {
@@ -323,7 +327,7 @@ export const INPUT: Record<string, Usage> = {
       {
         name: "value",
         of: "dateTimeText",
-        note: "날짜 + 시각 글 「2026.12.07 오전 9:05」 — 시각이 든 ISO(Z · +09:00은 서울 시각) · 시각은 timeText와 같은 12시간. 하이픈 · 24시간은 내지 않음 — 결정 162 G18",
+        note: "날짜 + 시각 글 「2026.12.07 오전 9:05」 — 시각이 든 ISO(Z · +09:00은 서울 시각) · 시각은 timeText와 같은 12시간. 하이픈 · 24시간은 내지 않음",
       },
     ],
     code: `import { TimeField, dateTimeText } from "kriedombu-ui"
@@ -346,12 +350,12 @@ export const INPUT: Record<string, Usage> = {
 <Slider label="도수" minValue={0} maxValue={20} step={0.5} value={abv} onChange={setAbv} />`,
   },
   "input-group": {
-    when: "칸 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
-    avoid: "검색 칸은 SearchField · 우편번호 버튼은 AddressFields",
+    when: "필드 앞 · 뒤에 단위 · 「https://」 같은 글이나 버튼 하나를 붙일 때",
+    avoid: "검색 필드는 SearchField · 우편번호 버튼은 AddressFields",
     props: [
-      { name: "prefix", of: "InputGroup", note: "칸 앞 글" },
-      { name: "suffix", of: "InputGroup", note: "칸 뒤 글 · 버튼" },
-      { name: "isNumeric", of: "InputGroup", note: "수 칸 — 오른쪽 정렬" },
+      { name: "prefix", of: "InputGroup", note: "필드 앞 글" },
+      { name: "suffix", of: "InputGroup", note: "필드 뒤 글 · 버튼" },
+      { name: "isNumeric", of: "InputGroup", note: "수 필드 — 오른쪽 정렬" },
       { name: "prefix", of: "Field", note: "Field에서 바로 쓰는 앞 글" },
     ],
     code: `import { Field } from "kriedombu-ui"
