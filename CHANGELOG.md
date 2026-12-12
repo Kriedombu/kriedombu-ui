@@ -11,7 +11,7 @@
 ### ⚠️ Breaking changes
 
 - **컴포지션 린트 `no-implicit-get`**: `method` 없는 네이티브 `form`(기본 GET이라 친 값이 주소에 포함됨)과 비밀번호 필드가 든 `method="get"` 폼을 오류로 막습니다. 규칙은 열일곱입니다([Lint and checks](./docs/checks.md)).
-- **`ProductCard`의 `photo.ratio` 제거**: 0.6.0부터 제거 예정이던 것입니다. 그림 템플릿 비율은 카드 `ratio` 하나로 적고, `CardGrid` 안에서는 그리드 `photoRatio`가 정합니다.
+- **`ProductCard`의 `photo.ratio` 제거**: 0.6.0부터 제거 예정이던 것입니다. 이미지 영역 비율은 카드 `ratio` 하나로 적고, `CardGrid` 안에서는 그리드 `photoRatio`가 정합니다.
 - **`FormFrame`이 하이드레이션 전 제출을 막음**: `action` 없는 `FormFrame`은 자바스크립트가 하이드레이션 전에는 아무것도 보내지 않고(안의 제출 `Button`은 `aria-disabled` · 모양 그대로), 하이드레이션 후에는 브라우저 제출을 늘 막고 `onSubmit`만 호출합니다. 앱이 직접 막던 것(숨은 꺼진 버튼 등)은 제거해도 됩니다.
 
 ### Features
@@ -83,7 +83,7 @@
 
 #### Templates
 
-- **본문 건너뛰기 링크**: `SiteFrame` · `AdminFrame`의 첫 포커스에 「본문 건너뛰기 링크」 링크가 생깁니다. `#main`으로 가고, 포커스 전에는 보이지 않습니다.
+- **본문 건너뛰기 링크**: `SiteFrame` · `AdminFrame`의 첫 포커스에 「본문 바로 가기」 링크가 생깁니다. `#main`으로 가고, 포커스 전에는 보이지 않습니다.
 
 #### Components
 
@@ -124,7 +124,7 @@
 <Panel as="section" title="배송 정보">…</Panel>
 ```
 
-- 앱이 따로 그리던 「본문 건너뛰기 링크」가 있으면 제거합니다(두 번 나옵니다).
+- 앱이 따로 그리던 「본문 바로 가기」가 있으면 제거합니다(두 번 나옵니다).
 - `CommandResultSlot`에 직접 `focus()`를 호출하던 곳은 `show(결과, { focus: true })`로 바꿉니다.
 - `ComboBox`가 포커스에 열린다고 기대하던 테스트는 ↓ 키나 클릭으로 엽니다.
 - `ProductCard` 배지를 자식 순서로 찾던 테스트는 배지 글이나 역할로 찾습니다.
@@ -288,7 +288,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 앱에서 새 실패가 날 수 있습니다. 메시지가 고칠 것과 대신 쓸 컴포넌트를 가리킵니다. 정말 예외인 린트 위치는 그 줄 위에 `kui-allow 규칙: 이유`를 적습니다(`kriedombu-ui check`가 억제 목록으로 집계).
 
-- **렌더 검사 ⑨ 크기 0인 그림**: `kriedombu-ui render` · `kriedombu-ui/testing` `checkRender` · `hook stop`이 보이는 그림 템플릿(`Photo` — `data-slot="photo"` · 사진 관리 칸 `data-photo`)의 너비이나 높이가 1px 아래면 위반으로 봅니다. 세로 flex 패널 안에서 `mx-auto max-w-…`로만 감싸면 비율만 있는 그림 템플릿이 0×0이 됩니다. 래퍼에 너비를 주거나 `Row` · `Split`의 영역에 둡니다. 보고서에 `zeroPhotos`가 생깁니다.
+- **렌더 검사 ⑨ 크기 0인 그림**: `kriedombu-ui render` · `kriedombu-ui/testing` `checkRender` · `hook stop`이 보이는 이미지 영역(`Photo` — `data-slot="photo"` · 사진 관리 칸 `data-photo`)의 너비이나 높이가 1px 아래면 위반으로 봅니다. 세로 flex 패널 안에서 `mx-auto max-w-…`로만 감싸면 비율만 있는 이미지 영역이 0×0이 됩니다. 래퍼에 너비를 주거나 `Row` · `Split`의 영역에 둡니다. 보고서에 `zeroPhotos`가 생깁니다.
 - **렌더 검사 ⑩ 잘린 글**: 글 줄이 잘라 내는 상자(`overflow: hidden` · `clip`)에 걸쳐 일부만 보이면 위반입니다(줄의 세로 끝은 줄 높이 · 임계값 1px). 스크롤 영역, `position: fixed` 바깥, 스크린 리더 전용 숨김, 말줄임(`text-overflow: ellipsis`)의 가로 접힘, 줄 제한으로 모두 가려진 줄은 세지 않습니다. 보고서에 `clippedText`가 생깁니다.
 - **`no-hand-surface`**: 테두리 · 그림자 없는 직접 만든 패널도 잡습니다. 둥근 radius + 패널 바탕(`bg-surface` · `bg-surface-secondary` · `bg-surface-tertiary` · `bg-panel` · `bg-(--panel…)` · `bg-(--surface…)` · `bg-[var(--…)]`) + 여백은 `Panel`을 씁니다. `rounded-full`뿐인 바탕과 다른 역할 바탕(채움)은 잡지 않습니다.
 - **새 규칙 `no-hand-meter`**: 낮은 둥근 바(`overflow-hidden` + `rounded-full` + `h-px` … `h-3`) 안 자식의 `style` 너비(식 · 100% 아닌 %)이나 `transform`(scaleX · translateX 식)으로 만든 진행 바를 잡습니다. 양 · 한도는 `Meter`, 일의 진행은 `ProgressBar`를 씁니다. 매니페스트 `Meter` · `ProgressBar`의 `replaces.hand`에 「막대」를 더했습니다.
@@ -350,11 +350,11 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **`Banner` 바탕**: 컴포넌트가 고릅니다. 액션이 있으면 옅은 패널(`--sel` · 글 `--foreground`)으로 주 버튼이 묻히지 않게 하고, 없으면 지금처럼 `--action`입니다.
 - **`Banner` 바뀌는 모양**: 제목이 `--kui-s` → `--kui-t`로 커집니다(밀도를 따라감). 최소 높이가 없고, 패널 밖으로 오버랩된 그림도 없습니다.
 - **`Banner` DOM**: block 패널을 너비를 측정하는 영역(`.kui-banner-box`)이 한 겹 감쌉니다. `data-slot="banner"` · `id` · `data-*` · `aria-*`는 그대로 패널 요소에 있습니다.
-- **`CardGrid photoRatio`**: 안의 `ProductCard` 세로 그림 템플릿 비율을 그리드가 정합니다(`PhotoRatio` · 기본 `"1:1"`). 비율 여섯(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 가운데 하나를 고르고 카드는 모두 따릅니다(`ul`의 `data-photo-ratio`).
+- **`CardGrid photoRatio`**: 안의 `ProductCard` 세로 이미지 영역 비율을 그리드가 정합니다(`PhotoRatio` · 기본 `"1:1"`). 비율 여섯(1:1 · 4:5 · 2:3 · 3:4 · 4:3 · 16:9) 가운데 하나를 고르고 카드는 모두 따릅니다(`ul`의 `data-photo-ratio`).
 - **`ProductCard ratio`**: 그리드 밖 카드만 적습니다. 그리드 안에서 다르게 적으면 그리드가 이기고 개발 중 경고가 납니다.
-- **`ProductCard` 세로 그림 템플릿**: 사진(`photo`) · 이미지 영역(`media`) 모두 그 비율로 카드 너비를 다 씁니다. 세로로 긴 2:3 · 3:4가 너무 길면 그리드 `size`로 카드 너비를 줄입니다.
-- **`ProductCard` 비율 불일치 경고**: 넣은 그림의 비율(안 `Photo`의 `ratio`)이 템플릿과 다르면 템플릿이 이기고 개발 중 경고가 납니다. 지금까지 16:9 그림이 말없이 1:1이 되던 것이 경고로 보입니다. 가로 variant(`orientation="horizontal"`)은 그대로입니다.
-- **`ProductCard` `photo.ratio` 제거 예정(deprecated)**: `ratio`로 옮깁니다. 지금은 `ratio`가 없을 때만 씁니다. 기본은 1:1 그대로라 비율을 적지 않은 화면은 고칠 것이 없습니다. 2:3 표지를 1:1 템플릿에 넣던 화면은 `CardGrid photoRatio="2:3"`(그리드 밖은 카드 `ratio="2:3"`)을 고릅니다.
+- **`ProductCard` 세로 이미지 영역**: 사진(`photo`) · 이미지 영역(`media`) 모두 그 비율로 카드 너비를 다 씁니다. 세로로 긴 2:3 · 3:4가 너무 길면 그리드 `size`로 카드 너비를 줄입니다.
+- **`ProductCard` 비율 불일치 경고**: 넣은 그림의 비율(안 `Photo`의 `ratio`)이 이미지 영역과 다르면 이미지 영역이 이기고 개발 중 경고가 납니다. 지금까지 16:9 그림이 말없이 1:1이 되던 것이 경고로 보입니다. 가로 variant(`orientation="horizontal"`)은 그대로입니다.
+- **`ProductCard` `photo.ratio` 제거 예정(deprecated)**: `ratio`로 옮깁니다. 지금은 `ratio`가 없을 때만 씁니다. 기본은 1:1 그대로라 비율을 적지 않은 화면은 고칠 것이 없습니다. 2:3 표지를 1:1 이미지 영역에 넣던 화면은 `CardGrid photoRatio="2:3"`(그리드 밖은 카드 `ratio="2:3"`)을 고릅니다.
 - **`ReloadButton`**: 누르면 지금 주소(질의 · 조각 그대로)의 문서를 다시 엽니다(`window.location.reload()`). 글 「화면 새로고침」(`copy.command.refresh`) · 테두리 스타일은 고정이고, 크기만 `size`(`md` · `sm`)로 고릅니다. 동작이므로 링크(`<a href>` · `TextLink`)로 새로고침을 그리지 않습니다.
 - **`CommandResult` `reload: true`**: 다시 해도 소용없는 실패(모르는 거절 · 예상 밖 응답)에 다시 시도와 같은 위치 · 같은 크기(`sm`)로 「화면 새로고침」을 그립니다(`data-slot` `command-reload`). `retry`와 함께 둘 수 없습니다(타입으로 막음).
 - **새로고침 옮기기**: 앱이 `action`에 넣던 직접 만든 새로고침 링크 · 버튼은 `reload: true`로 바꿉니다. `usePathname()`으로 만든 주소는 질의를 버려 다른 주소로 가므로 쓰지 않습니다.
@@ -402,7 +402,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **새 규칙 `no-hand-link`**: 네이티브 `<a>` · `next/link` · `AppLink`에 링크 스타일(`text-link` · `underline`)을 주면 잡습니다. `TextLink`를 씁니다.
 - **새 규칙 `no-hand-date`**: 직접 계산한 날짜 · 시각 글(`getMonth() + 1` · `get…()` 둘 이상 이어 붙임 · 「`${m}월 ${d}일`」 · `replaceAll("-", ".")`)을 잡습니다. `dateText` · `dateRangeText` · `dateTimeText` · `timeText`를 씁니다. 잡는 패턴은 닫은 목록 `HAND_DATE_PATHS`이고, 버전 번호 · 개수 글 · 하이픈 공백 같은 비슷한 패턴은 걸지 않습니다(`HAND_DATE_CLEAN`).
 - **새 규칙 `no-stat-panel`**: 내용 없는 `Panel`의 `title`에 값(「등급 — 플러스」 · 「12건」)을 넣으면 잡습니다. `StatTiles`(글 값) · `DetailList`를 씁니다.
-- **렌더 검사 ⑧ 상품 사진 비율**: `kriedombu-ui render` · `checkRender`가 한 페이지에 보이는 세로 상품 카드의 그림 템플릿 비율이 둘 이상이면 위반으로 봅니다. 보고에 `photoRatios`(비율 → 카드 수)를 더했습니다.
+- **렌더 검사 ⑧ 상품 사진 비율**: `kriedombu-ui render` · `checkRender`가 한 페이지에 보이는 세로 상품 카드의 이미지 영역 비율이 둘 이상이면 위반으로 봅니다. 보고에 `photoRatios`(비율 → 카드 수)를 더했습니다.
 - **렌더 검사 ⑦ 액션 바 아이콘 섞임**: 한 줄에 아이콘 있는 액션과 없는 액션이 섞이면 위반입니다.
 - **`kriedombu-ui check` 테마 루트**: `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`에만 적은 규칙)을 실패로 봅니다. `themeToCss`의 `root`로 만들면 됩니다. 예외는 `kui-allow theme-root: 이유`입니다.
 
@@ -618,7 +618,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`Photo placeholder="tone"`**: 사진이 없거나 받지 못하면 시드 색 칸을 그립니다. `seed`(같은 시드는 늘 같은 색 — 없으면 `cover.title` → `alt`)로 색 여섯 가운데 하나를 고르고, `cover={{ title, sub }}`로 표지 글을 얹습니다.
 - **`Photo placeholder="stripes"`**: 줄무늬 자리 표시자입니다(`fallbackText`는 가운데). 기본 `placeholder="icon"`은 지금 모양 그대로입니다.
 - **`LinkCard`(card)**: `media`(이미지 영역 — 세로는 카드 위 끝까지) · `eyebrow`(제목 위 짧은 글) · `orientation="horizontal"`(그림 96 왼쪽 · 글 오른쪽)을 받습니다.
-- **`ProductCard` `media`**: `photo` 대신 아무 그림을 넣습니다(둘 가운데 하나). 세로 variant에서는 1:1 템플릿을 채웁니다.
+- **`ProductCard` `media`**: `photo` 대신 아무 그림을 넣습니다(둘 가운데 하나). 세로 variant에서는 1:1 이미지 영역을 채웁니다.
 - **`ProductCard` `eyebrow` · `description`**: 제목 위 짧은 글과 두 줄 설명을 받습니다.
 - **`ProductCard` `orientation="horizontal"`**: 그림 열 96 · 글 열이고, 위는 링크 글, 아래는 값 · 버튼입니다. 두 variant 모두 안쪽 여백으로 둘러쌉니다.
 - **`Rail itemSize="sm | md | lg | full"`**: 항목 너비 160(기본 · 지금과 같음) · 200 · 240입니다. `full`은 한 항목이 리스트 너비 전체인 배너입니다(항목 사이 0 · 한 번에 한 항목씩 멈춤 · 점 수 = 항목 수).

@@ -67,7 +67,7 @@ export default function DashboardPage() {
             <DataTable label="최근 주문" columns={COLUMNS} rows={ORDERS} />
           </PanelBoundary>
         </Panel>
-        <Panel title="건너뛰기 링크" headingLevel={2}>
+        <Panel title="바로 가기" headingLevel={2}>
           <Stack gap="tight">
             <TextLink href="/examples/list-detail-page">신청서 검토</TextLink>
             <TextLink href="/examples/document-page">계약서 검토</TextLink>

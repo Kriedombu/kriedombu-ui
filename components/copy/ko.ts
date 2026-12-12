@@ -568,7 +568,7 @@ export const ko = {
   nav: {
     loading: "페이지를 불러오는 중입니다",
     main: "주 메뉴",
-    skip: "본문 건너뛰기 링크",
+    skip: "본문 바로 가기",
     open: "메뉴 열기",
     close: "메뉴 닫기",
     dialog: "메뉴",

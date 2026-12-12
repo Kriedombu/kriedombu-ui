@@ -477,7 +477,7 @@ const skipLink = async (t) => {
   const a = f.locator('[data-slot="skip-link"]')
   t.eq(await a.count(), 1, "하나")
   t.eq(await a.getAttribute("href"), "#main", "#main으로")
-  t.eq((await a.textContent()).trim(), "본문 건너뛰기 링크", "글")
+  t.eq((await a.textContent()).trim(), "본문 바로 가기", "글")
   t.eq(
     await f
       .locator("body")
