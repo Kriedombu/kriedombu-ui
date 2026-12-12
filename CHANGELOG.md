@@ -2,6 +2,68 @@
 
 버전 번호는 주.부.수를 따릅니다. 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.8.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.8.0) — 2026-12-12
+
+성능과 회복력을 다뤘습니다. 앱 묶음이 작아지고, 자바스크립트가 붙기 전에 누른 제출이 값을 주소에 싣지 않으며, 오류 화면과 판 하나만 실패할 때의 경계를 황금 페이지로 싣습니다. 문서는 짧은 README와 `docs/` 문서 10개로 나눴습니다. 호환되지 않는 변경이 있습니다 — 조립 린트 규칙 `no-implicit-get`이 더해지고, `ProductCard`의 옛 `photo.ratio`를 걷었습니다. 아래 「Migration」을 따릅니다.
+
+출시 2026-12-12 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
+
+### ⚠️ Breaking changes
+
+- **조립 린트 `no-implicit-get`**: `method` 없는 날 `form`(기본 GET이라 친 값이 주소에 실림)과 비밀번호 칸이 든 `method="get"` 폼을 오류로 막습니다. 규칙은 열일곱입니다([Lint and checks](./docs/checks.md)).
+- **`ProductCard`의 `photo.ratio` 걷음**: 0.6.0부터 제거 예정이던 것입니다. 그림 틀 비율은 카드 `ratio` 하나로 적고, `CardGrid` 안에서는 격자 `photoRatio`가 정합니다.
+- **`FormFrame`이 붙기 전 제출을 막음**: `action` 없는 `FormFrame`은 자바스크립트가 붙기 전에는 아무것도 보내지 않고(안의 제출 `Button`은 `aria-disabled` · 모양 그대로), 붙은 뒤에는 브라우저 제출을 늘 막고 `onSubmit`만 부릅니다. 앱이 손으로 막던 것(숨은 꺼진 버튼 등)은 걷어도 됩니다.
+
+### Features
+
+#### Components
+
+- **`ErrorState` `focusTitle`**: 그려지면 제목에 포커스를 줍니다. 그리다 실패해 누른 버튼이 사라져도 화면 낭독기가 제목을 읽습니다.
+- **제출 `Button`의 기다림**: 폼 안 제출 `Button`이 `useFormStatus`로 보내는 동안 스스로 기다림 꼴이 됩니다.
+- **`FormFrame` `action`**: 주소 `action`을 주면 막지 않고 브라우저가 보내며, 기본 method는 `post`입니다.
+
+#### Golden pages
+
+- **오류 화면 셋**: 앱 루트의 `not-found.tsx` · `error.tsx` · `global-error.tsx`(`PlainFrame` + `ErrorState page` · 제목에 포커스)를 싣습니다([Error screens](./docs/getting-started.md#6-error-screens)).
+- **판 경계**: `panel-boundary.tsx`(Next `catchError` + `ErrorState block` · 안에 `Suspense`)는 판 하나가 실패해도 그 판만 바꿉니다. `overview-page.tsx`가 씁니다.
+- **로그인 · 주문서 폼**: `method="post"`입니다. 전에는 자바스크립트가 붙기 전 제출이 비밀번호를 주소에 실었습니다.
+
+#### Docs
+
+- 짧은 README와 `docs/` 문서 10개(시작하기 · 조립 · 템플릿 · 테마 · 린트와 검사 · AI 에이전트 · API · 지원 …)로 나눴습니다. 앱 AGENTS.md 샘플, 조립 검사와 렌더 검사 메시지가 새 문서 자리를 가리킵니다. 라이선스는 MIT입니다.
+- 오류 화면 절: 실패를 보이는 자리 표와 오류 기록 자리를 적었습니다.
+
+### Fixes
+
+- **앱 묶음 크기**: 묶음 `package.json`의 `sideEffects`를 CSS만으로 적어, 쓰지 않는 컴포넌트가 앱 묶음에서 빠집니다. 황금 앱의 빈 페이지 첫 로드 JS가 334.8KB에서 약 260KB로 줄었습니다.
+- **운영에서 던지지 않음**: `SideNav`(루트 밖 하위 컴포넌트)와 `DataTable`(`rowName` 없음)은 운영에서 화면을 깨뜨리지 않고 개발 때만 알립니다.
+
+### Migration
+
+**method 없는 폼**
+
+```tsx
+// 전 — 기본 GET이라 친 값이 주소에 실립니다
+<form action="/login">…</form>
+
+// 뒤 — 서버로 보내면 post, 브라우저에서만 처리하면 FormFrame
+<form action="/login" method="post">…</form>
+```
+
+**옛 `photo.ratio`**
+
+```tsx
+// 전
+<ProductCard href={href} name={name} photo={{ src, ratio: "4:5" }} />
+
+// 뒤 — 1:1(기본)이면 ratio를 빼고, 다른 비율은 카드에
+<ProductCard href={href} name={name} photo={{ src }} ratio="4:5" />
+```
+
+- 앱 루트에 오류 화면이 없으면 황금 페이지 셋을 옮깁니다.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.7.0...v0.8.0
+
 ## [0.7.0](https://github.com/Kriedombu/kriedombu-ui/releases/tag/v0.7.0) — 2026-12-12
 
 화면 낭독기(NVDA 2026.3.2 · VoiceOver)로 컴포넌트 페이지를 끝까지 들어 보고 나온 결함을 고쳤습니다([Accessibility](./docs/support.md#screen-readers)). 그림이 바뀌는 곳은 읽기 전용 `ComboBox`와 주소 검색 칸 설명 글뿐입니다. 호환되지 않는 변경이 있습니다 — `Panel`의 기본 뿌리가 `section`에서 `div`로 바뀌고, `ComboBox`가 포커스만으로 열리지 않습니다. 아래 「Migration」을 따릅니다.
