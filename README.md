@@ -2,7 +2,7 @@
 
 **디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 React 디자인 시스템입니다.**
 
-[![version v0.7.0](https://img.shields.io/badge/version-v0.7.0-2f6feb)](./CHANGELOG.md)
+[![version v0.8.0](https://img.shields.io/badge/version-v0.8.0-2f6feb)](./CHANGELOG.md)
 [![license MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
 
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-6f42c1)](./docs/support.md#accessibility)

@@ -41,7 +41,7 @@ pnpm add -D @tailwindcss/postcss@4.3.3
 - **`pretendard`:** 피어 의존성입니다. 앱이 `next/font/local`로 싣고([5. Root layout](#font-pretendard)), `kriedombu-ui check`가 1.3.9인지 봅니다.
 - 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)에 있습니다.
 
-**확인:** `pnpm ls kriedombu-ui`에 `0.7.0`이 나옵니다.
+**확인:** `pnpm ls kriedombu-ui`에 `0.8.0`이 나옵니다.
 
 ## 2. PostCSS
 
